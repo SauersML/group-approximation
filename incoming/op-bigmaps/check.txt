@@ -1,7 +1,0 @@
-# op-bigmaps, 2026-12-16 21:35: Loch Ness monster surface, every finite group: a namespace was not open in the last file
-GroupApproximation.LochNess.Homologous GroupApproximation.LochNess.PingPong.map_circleGen
-GroupApproximation.LochNess.LoopWinding GroupApproximation.LochNess.HalfPlane.exists_direction GroupApproximation.LochNess.HalfPlane.conj_eq_of_conj_eq_or_inv
-GroupApproximation.LochNess.SideKeep GroupApproximation.LochNess.PingPong.above_iff_of_fix GroupApproximation.LochNess.HalfPlane.above_iff_of_lifts
-GroupApproximation.LochNess.SignedCross GroupApproximation.LochNess.Interlace.exists_sign GroupApproximation.LochNess.Interlace.exists_turning
-GroupApproximation.LochNess.SignedCircle GroupApproximation.LochNess.HalfPlane.exists_turning_curve GroupApproximation.LochNess.HalfPlane.exists_signs
-GroupApproximation.LochNess.AllFinite GroupApproximation.LochNess.mappingClassGroup_exists_hom_finite GroupApproximation.LochNess.lochNessMonster_every_finite_group

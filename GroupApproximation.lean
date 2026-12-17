@@ -6088,6 +6088,7 @@ import GroupApproximation.LeftOrderLaw.NearTop
 import GroupApproximation.LeftOrderLaw.TopOrder
 import GroupApproximation.LeftOrderLaw.Translation
 import GroupApproximation.LeftOrderLaw.Walk
+import GroupApproximation.LochNess.AllFinite
 import GroupApproximation.LochNess.Annulus
 import GroupApproximation.LochNess.Axis
 import GroupApproximation.LochNess.AxisChart
@@ -6120,6 +6121,7 @@ import GroupApproximation.LochNess.HalfPlane.Turn
 import GroupApproximation.LochNess.HalfPlane.TwistClasses
 import GroupApproximation.LochNess.HomExtend
 import GroupApproximation.LochNess.HomSurface
+import GroupApproximation.LochNess.Homologous
 import GroupApproximation.LochNess.Hopf
 import GroupApproximation.LochNess.IndexTwo
 import GroupApproximation.LochNess.Inner
@@ -6135,6 +6137,7 @@ import GroupApproximation.LochNess.LevelsCover
 import GroupApproximation.LochNess.LiftTwist
 import GroupApproximation.LochNess.LineTwist
 import GroupApproximation.LochNess.Lines
+import GroupApproximation.LochNess.LoopWinding
 import GroupApproximation.LochNess.MainCover
 import GroupApproximation.LochNess.Malnormal
 import GroupApproximation.LochNess.Moebius
@@ -6150,6 +6153,9 @@ import GroupApproximation.LochNess.ProjectionStrong
 import GroupApproximation.LochNess.Projections
 import GroupApproximation.LochNess.Reading
 import GroupApproximation.LochNess.Rings
+import GroupApproximation.LochNess.SideKeep
+import GroupApproximation.LochNess.SignedCircle
+import GroupApproximation.LochNess.SignedCross
 import GroupApproximation.LochNess.Strip
 import GroupApproximation.LochNess.Surface
 import GroupApproximation.LochNess.SurfaceLines
