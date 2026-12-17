@@ -40,7 +40,7 @@ theorem sign_sq (θ : Bool) : sign θ ^ 2 = 1 := by cases θ <;> norm_num [sign]
 theorem abs_sign (θ : Bool) : |sign θ| = 1 := by cases θ <;> norm_num [sign]
 
 /-- The part of `m` that the check `w` turns into its negative (`θ = true`) or leaves alone (`θ = false`). -/
-def half (θ : Bool) (w : UMat d) : Mat d →ₗ[ℝ] Mat d where
+def half (θ : Bool) (w : UMat d) : Mat d →ₗ[ℂ] Mat d where
   toFun m := (1 / 2 : ℝ) • (m + sign θ • ((w : Mat d) * m * (w : Mat d)ᴴ))
   map_add' m n := by
     show (1 / 2 : ℝ) • (m + n + sign θ • ((w : Mat d) * (m + n) * (w : Mat d)ᴴ))
@@ -51,8 +51,7 @@ def half (θ : Bool) (w : UMat d) : Mat d →ₗ[ℝ] Mat d where
   map_smul' c m := by
     show (1 / 2 : ℝ) • (c • m + sign θ • ((w : Mat d) * (c • m) * (w : Mat d)ᴴ))
       = c • ((1 / 2 : ℝ) • (m + sign θ • ((w : Mat d) * m * (w : Mat d)ᴴ)))
-    rw [Matrix.mul_smul, Matrix.smul_mul]
-    module
+    rw [Matrix.mul_smul, Matrix.smul_mul, smul_comm (sign θ) c, ← smul_add, smul_comm (1 / 2 : ℝ) c]
 
 theorem half_apply (θ : Bool) (w : UMat d) (m : Mat d) :
     half θ w m = (1 / 2 : ℝ) • (m + sign θ • ((w : Mat d) * m * (w : Mat d)ᴴ)) := rfl
@@ -142,12 +141,12 @@ theorem lnorm_half_comm_le (θ : Bool) (v w : UMat d) {Z : ι → Mat d} (hZ : B
 /-! ### Several checks -/
 
 /-- The product of the projections `half (b α) (w α)`, the first check on the left. -/
-def sift : {N : ℕ} → (Fin N → UMat d) → (Fin N → Bool) → Mat d →ₗ[ℝ] Mat d
+def sift : {N : ℕ} → (Fin N → UMat d) → (Fin N → Bool) → Mat d →ₗ[ℂ] Mat d
   | 0, _, _ => LinearMap.id
   | _ + 1, w, b => (half (b 0) (w 0)).comp (sift (fun α => w α.succ) fun α => b α.succ)
 
 /-- The same projections in the reverse order. -/
-def unsift : {N : ℕ} → (Fin N → UMat d) → (Fin N → Bool) → Mat d →ₗ[ℝ] Mat d
+def unsift : {N : ℕ} → (Fin N → UMat d) → (Fin N → Bool) → Mat d →ₗ[ℂ] Mat d
   | 0, _, _ => LinearMap.id
   | _ + 1, w, b => (unsift (fun α => w α.succ) fun α => b α.succ).comp (half (b 0) (w 0))
 
