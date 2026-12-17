@@ -35,9 +35,11 @@ title: "Every separable Banach space whose linear isometries act transitively on
 
 **Path 3. The other answer.** Show that condition (K) of the first page above forces a Hilbert space. *First step:* transitivity on pairs from (K). *Killed by:* an example for Path 1.
 
+**Path 4. Steps of size |x - x'|^(1/2) (heuristic).** Ask only that `x` goes to `x'` by an isometry `g` with `|g - 1| <= C|x - x'|^(1/2)`. Then many small independent steps no longer average to a rotation of rank two, and exact transitivity would still follow, because the errors shrink geometrically. *First step:* extend a bounded function with Lipschitz gradient over infinitely many new pieces at once, keeping the Lipschitz constant and respecting the group. *Killed by:* a proof that every bounded action obtained this way is similar to an orthogonal one.
+
 ## Attempts
 
-*Ten attempts of 17 December 2026 by an AI agent. All failed. "Proved" is said where something is proved; the rest is calculation by hand, read by one other AI agent but not checked line by line.*
+*Eleven attempts of 17 December 2026 by an AI agent. All failed. "Proved" is said where something is proved; the rest is calculation by hand. Attempts 1 to 10 were read by one other AI agent, but not checked line by line; Attempt 11 was read by nobody else.*
 
 **Attempt 1. A generic limit among all Banach spaces.** Build the space as a limit of countably many steps: given `x, x'` close, a finite set `F` and `e > 0`, enlarge the space and add an isometry `t` with `tx = x'`, within `e` of the identity on `F`. One step is possible if the slices of the dual ball at `x` are small on `F`. *Where it breaks:* the step gives only the largest norm, which is not smooth, and every point of the completion has to be a smooth point. Points reached by slowly converging sequences escape every countable list of requirements.
 
@@ -58,3 +60,5 @@ title: "Every separable Banach space whose linear isometries act transitively on
 **Attempt 9. A positive answer from two points at once.** Compare the second derivatives of the norm at two points where their ratio is largest. *Where it breaks:* the equations say only that the pair is a critical point. If skew operators that fix one point still move the other in all directions, the space is Hilbert, but nothing gives this.
 
 **Attempt 10. Few operators, one task each.** Infinitely many generators, each moving one point to one other and free of the others elsewhere. *Where it breaks:* a point lies near infinitely many of the chosen points. The average of `m` generators has free parts of size about `1/sqrt(m)`, so the closed algebra contains the rotation of rank two, and then all of them.
+
+**Attempt 11. The square-root regime.** To first order, a bounded action that is not orthogonal is a bounded function `k`, homogeneous of degree 2 and not quadratic, that every group element changes only by a quadratic form. If the gradient of `k` is Lipschitz, one can add freely a one-parameter group that fixes a point `x` and turns everything orthogonal to `x` into new directions, and `k` extends with the same bound (proof written out, checked only by its author). *Where it breaks:* at the second new generator. The extended `k` is still bounded, but its gradient is not Lipschitz: with `N` independent pieces it changes by a fixed amount over a distance of about `1/sqrt(N)`. Moving `x` to a different point `x'` was not done.
