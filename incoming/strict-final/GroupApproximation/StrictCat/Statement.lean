@@ -13,7 +13,9 @@ set_option autoImplicit false
 
 Definitions only; nothing is proved here.
 
-* `streetNerve`: the functor `C ↦ Hom(O_n, C)`, where `O_n` are R. Street's orientals.
+* `streetNerve`: the functor `C ↦ Hom(O_n, C)`, where `O_n` are R. Street's orientals. They are
+  defined here by the chain complexes of the simplices; that this gives Street's orientals is
+  R. Steiner's Example 3.8 (arXiv:math/0403237), which is cited and not proved.
 * `NerveIsNotAnEquivalence`: the nerve takes fibrant categories to Kan complexes and trivial
   fibrations to trivial fibrations, but the functor that it induces between the two localizations
   at the trivial fibrations is not an equivalence.
