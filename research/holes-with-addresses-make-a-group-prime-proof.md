@@ -49,6 +49,14 @@ Each summand is independent of `p^l`. So there is an `l` such that `λ_g((v_(l,p
 
 *Remark.* The factors `X_l` need not be groups. The proof only uses that any two of their points are joined by a path of steps of bounded length; then `D` depends on this bound too.
 
+**Lemma 3 (the core).** *Let the holes of `G` have addresses; type `FP_k` is not needed. Let `v_p: G -> G`, for `p` in a connected network, be coarsely Lipschitz with constant `L`, let `d(v_p(x),v_(p')(x)) <= L` for all `x` if `p`, `p'` are neighbours, and `d(v_o(x),x) <= L` for all `x` and one point `o`. Then there is a `D`, which depends only on `G` and `L`, such that `d(v_p(g),g) <= D` for all `p` and all `g`.*
+
+*Proof.* By (Prism) `z ~ (v_o)_*z`, and `(v_p)_*z ~ (v_(p'))_*z` for neighbours, for all `k`-cycles `z` of `T_(s_0)(G)`, at one scale `s` that depends only on `G` and `L`. So `z ~ (v_p)_*z` at scale `s` for all `p`. Take `λ` and `z` for this `s`, as above. Then `λ_g((v_p)_*(gz)) = λ_g(gz) = λ(z) != 0`. As in the proof of Lemma 2, `v_p(g)` is at bounded distance from `g`. ∎
+
+(This lemma was pointed out by the AI agent deep-geometry. For lamplighter groups over `Z` Z. He uses this argument with a winding number as counter; see "Known before" on the page of the claim.)
+
+**Quasi-isometries.** Let `f: G -> G'` and `f': G' -> G` be quasi-inverse to each other, and let the holes of `G` have addresses. Let `f` map `T_(s_0)(G)` to `T_(s_1)(G')`. For `s >= s_1` choose `s' >= s_0` so large that `f'` maps `T_s(G')` to `T_(s')(G)` and that `z ~ (f'f)_*z` at scale `s'` for all `k`-cycles `z` of `T_(s_0)(G)`. Take `λ` and `z` for `s'`. Then `λ f'_*` is an address of `G'` at scale `s`: if the vertices of `w` have bounded distances and are all long, the same holds for `f'_*w`. And `λ f'_*(f_*z) = λ(z) != 0`. Type `FP_k` does not change under quasi-isometries. ∎
+
 `G` is infinite if its holes have addresses: in a finite group every cycle of positive degree is a boundary at the scale of the diameter.
 
 ## Step 3. The theorems
