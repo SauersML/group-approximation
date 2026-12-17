@@ -12,7 +12,7 @@ Sets `A_n ⊂ X` of positive measure are *asymptotically invariant* if `μ(gA_n 
 
 ## 1. What a uniquely ergodic model must do
 
-**Lemma 1.** Let `A_n` be asymptotically invariant, and let `π: X → Y` be a factor map onto `(Y,ν)`, where `Y` is a compact Hausdorff space with a continuous action and `ν` is its only invariant regular Borel probability measure. Then `E_{A_n}(f∘π) → ∫ f dν` for every continuous `f` on `Y`.
+**Lemma 1.** Let `A_n` be asymptotically invariant, and let `π: X → Y` be a factor map onto `(Y,ν)`, where `Y` is a compact Hausdorff space with a continuous action and `ν` is its only invariant regular Borel probability measure. Then `E_{A_n}(f∘π) → ∫ f dν` for every continuous `f` on `Y`. (If `Y` is not metrizable there may be no map `π`. Then `f∘π` means the image of `f` under the embedding of `C(Y)` in `L^∞(X)`, here and below.)
 
 *Proof.* Let `ω` be a free ultrafilter on the natural numbers and `m(h) = lim_ω E_{A_n}(h)` for `h ∈ L^∞(X)`. This is a positive functional with `m(1) = 1`. We have `∫_{A} gh dμ = ∫_{g^{-1}A} h dμ`, so
 
@@ -159,3 +159,37 @@ By part 1, applied to `α`, `E` and the error `τ/(1 + ||ψ||_∞ |K|^{|E|})`, t
 `Ψ(β') − Ψ(β) ≤ μ(A_n) (E_{A_n}(ψ∘γ^G) − E_{A_n}(h)) + 4 ||ψ||_∞ μ(B_n) ≤ μ(A_n) (5τ − 1 + o(1))`.
 
 On the other hand, `Ψ(β') − Ψ(β) ≥ −d(β,β')/4 ≥ −μ(A_n)/4` by (3). So `1 − 5τ ≤ 1/4 + o(1)`, which is false because `τ ≤ 1/10`. ∎
+
+## 8. A second example for the free group on two generators, on tori
+
+Found by `fm-domino`, an AI agent, for the Lean proof. It replaces the Bernoulli shift by a torus. The gap comes from a count of integer vectors, and the theorem of Kesten and Hulanicki is not needed.
+
+**The matrices.** Let `u = (1 3; 0 1)`, `v = (1 0; 3 1)`, `a = uv = (10 3; 3 1)` and `b = v` in `SL_2(Z)`. On the nonzero vectors in `Z²` let `X_u = {|x| > |y|, xy ≥ 0}`, `Y_u = {|x| > |y|, xy < 0}`, and let `X_v`, `Y_v` be the same with `x` and `y` exchanged. Then `u` maps the complement of `Y_u` into `X_u`, and `u^{-1}` maps the complement of `X_u` into `Y_u`; the same holds for `v`. By the ping-pong lemma `u, v` are free generators of a free group `F`, and so are `a, b`.
+
+**The torus.** Let `K = (R/Z)² × (R/Z)²` with Haar measure `λ`. A matrix acts on both factors in the same way. The characters of `K` are the pairs `(k,l)` of vectors in `Z²`. For `f ∈ L²(K)` with Fourier coefficients `c`, the coefficients of `f∘g` are `c∘g'`, where `g'` is the transpose of `g^{-1}`, acting on `k` and on `l`.
+
+**(1) Gap.** *`λ(C)(1 − λ(C)) ≤ 64 (λ(a^{-1}C Δ C) + λ(b^{-1}C Δ C))` for every measurable `C ⊂ K`.*
+
+*Proof.* Let `c` be the coefficients of `1_C`, with `c(0)` replaced by `0`. Then `V = Σ|c|² = λ(C) − λ(C)²`, and `η_g = Σ|c∘g' − c|² = λ(g^{-1}C Δ C)`. For a pair `(k,l) ≠ 0` let `p(k,l)` be `k` if `k ≠ 0`, and `l` otherwise. This map commutes with `SL_2(Z)`. Let `P` be the set of pairs with `xy ≤ 0` for `(x,y) = p(k,l)`, and `Q` the set of pairs with `xy ≥ 0`. We have `u'(x,y) = (x, y − 3x)` and `v'(x,y) = (x − 3y, y)`. So `u'P` lies in `P` and in `|y| ≥ 3|x|`, and `v'P` lies in `P` and in `|x| ≥ 3|y|`. Hence `u'P` and `v'P` are disjoint subsets of `P`. In the same way the inverses of `u'` and `v'` map `Q` onto disjoint subsets of `Q`.
+
+Let `m(A) = Σ_{A}|c|²`. From `| |s|² − |t|² | ≤ 8|s − t|² + (|s|² + |t|²)/16` we get `|m(g'A) − m(A)| ≤ 8η_g + V/8` for every set `A` and `g = u, v, u^{-1}, v^{-1}`. So `2m(P) − 8(η_u + η_v) − V/4 ≤ m(u'P) + m(v'P) ≤ m(P)`, and the same holds for `Q`. Hence `V ≤ m(P) + m(Q) ≤ 16(η_u + η_v) + V/2`, so `V ≤ 32(η_u + η_v)`. Since `u = ab^{-1}`, `η_u ≤ η_a + η_b`. ∎
+
+**(2) `a` is ergodic on `K`.** Let `C` be invariant under `a`. Then `c∘a' = c`. For `n ≠ 0` in `Z⁴` let `e_k = |a'^k n|²`. As `a` is symmetric with determinant 1 and trace 11, `e_{k+1} + e_{k−1} = 119 e_k`. So `e_k` is strictly monotone for `k ≥ 1` or for `k ≤ −1`, and the orbit of `n` is infinite. Since `Σ|c|² < ∞`, `c(n) = 0`. So `V = 0`.
+
+**The space and the links.** Let `X` be the union of copies `K_0, K_1, ...` of `K`, where `K_n` has the measure `2^{-n-1}λ`. Let `J_0, J_1, ...` be nonempty disjoint open arcs in `R/Z`. Write a point of `K` as `z = (x_1, x_2, w)` with `w ∈ (R/Z)²`. Let `θ: X → X` be the involution that exchanges
+
+`P_n = {z ∈ K_n : x_1 ∈ [0,1/2), x_2 ∈ J_n}`  with  `Q_{n+1} = {z ∈ K_{n+1} : x_2 ∈ J_n}`
+
+by `x_1 ↦ 2x_1`, for all `n ≥ 0`, and fixes all other points. `P_n` and `Q_n` are disjoint, because `J_n` and `J_{n−1}` are. Doubling maps `[0,1/2)` onto `R/Z` and doubles lengths, and the weight of `K_{n+1}` is half of that of `K_n`. So `θ` preserves the measure `μ` of `X`.
+
+**The action.** Let `T^a` be `a` on each `K_n`, and `T^b = b∘θ`. This defines an action `T` of the free group.
+
+- *`T` is close to the matrices on `K_n`.* Let `δ_n(g)` be the measure `λ` of the set of `z ∈ K_n` with `T^g z ≠ gz`. Then `δ_n(gh) ≤ δ_n(h) + δ_n(g)` and `δ_n(g^{-1}) = δ_n(g)`. Also `δ_n(a) = 0` and `δ_n(b) ≤ |J_n| + |J_{n−1}| → 0`. So `δ_n(g) → 0` for every `g`. In particular the sets `K_n` are asymptotically invariant: `μ(gK_n Δ K_n) ≤ 2δ_n(g) μ(K_n)`.
+- *`T` is ergodic.* Let `B` be invariant. By (2), `B ∩ K_n` is null or conull in `K_n`. `T^b` maps `Q_{n+1}`, a set of positive measure in `K_{n+1}`, into `K_n`. So the answer is the same for all `n`.
+- *`T` is essentially free.* `θ` does not change `w`, so `T^g` acts on `w` by the matrix of `g`. If `g ≠ 1`, the matrix is not 1, and `{w : gw = w}` is the kernel of a homomorphism that is not trivial, so a proper closed subgroup of a connected group. So it is null.
+
+**No model.** Suppose that `X` has a uniquely ergodic model. By Theorem 2 it reappears in the sets `K_n`. Apply this to the indicator function of `K_m`, to `F = {1, a^{-1}, b^{-1}}` and to a small `ε`. For large `n` this gives `C ⊂ K` such that `λ(C)`, `λ(a^{-1}C Δ C)` and `λ(b^{-1}C Δ C)` are, up to `ε` and `δ_n(a) + δ_n(b)`, equal to `μ(K_m)`, `μ(a^{-1}K_m Δ K_m)` and `μ(b^{-1}K_m Δ K_m)` (under `T`). With (1) this gives, for `ε → 0` and `n → ∞`,
+
+`μ(K_m)(1 − μ(K_m)) ≤ 64 · 2(δ_m(a) + δ_m(b)) μ(K_m)`.
+
+Since `μ(K_m) ≤ 1/2`, we get `1/2 ≤ 128 (δ_m(a) + δ_m(b))`, which is false for large `m`. ∎
