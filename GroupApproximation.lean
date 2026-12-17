@@ -6015,6 +6015,12 @@ import GroupApproximation.HalfEigenvalue.Lamps
 import GroupApproximation.HalfEigenvalue.Main
 import GroupApproximation.HalfEigenvalue.ModelTests
 import GroupApproximation.HalfEigenvalue.Spectral
+import GroupApproximation.Hierarchies.Blocks
+import GroupApproximation.Hierarchies.Coin
+import GroupApproximation.Hierarchies.Comparison
+import GroupApproximation.Hierarchies.Main
+import GroupApproximation.Hierarchies.Pullback
+import GroupApproximation.Hierarchies.Statement
 import GroupApproximation.HomotopyDomination.Answer
 import GroupApproximation.HomotopyDomination.AnswerDimTwo
 import GroupApproximation.HomotopyDomination.Assembly

@@ -1,6 +1,0 @@
-# hierarchies, 2026-12-16 22:59: No rate for matching dyadic hierarchies: statement, blocks, coin measure, pullback, comparison, main theorem
-GroupApproximation.Hierarchies.Blocks NoRateForHierarchies.agree_of_psi_agree NoRateForHierarchies.ty_eq_of_psi_agree NoRateForHierarchies.psi_add_bump
-GroupApproximation.Hierarchies.Coin NoRateForHierarchies.isDyadicHierarchy_standard NoRateForHierarchies.exists_forall_measureReal_ne_le
-GroupApproximation.Hierarchies.Pullback NoRateForHierarchies.isDyadicHierarchy_pull
-GroupApproximation.Hierarchies.Comparison NoRateForHierarchies.measureReal_same_le_add
-GroupApproximation.Hierarchies.Main NoRateForHierarchies.noRate
