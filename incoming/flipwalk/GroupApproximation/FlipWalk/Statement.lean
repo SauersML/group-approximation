@@ -10,12 +10,19 @@ A triangulation of a convex polygon with `n` corners is a maximal set of diagona
 cross. One step of the walk picks one of its `n - 3` diagonals, each with the same chance, takes it
 out, and puts in the other diagonal of the quadrilateral that is left.
 
-David Aldous asks to show that the relaxation time `1 / (1 - λ₂)` of this walk is at most of order
-`n ^ (3/2)` ("Mixing Times for the Branch-Rotation Chain on Cladograms (or the Triangulation Walk)",
-open problems page, text of 2003). The statement `SlowerThanThreeHalves` below says that it is at
-least a constant times `n ^ (3/2) * log n`; so the order `n ^ (3/2)` is not true.
+David Aldous ("Mixing Times for the Branch-Rotation Chain on Cladograms (or the Triangulation Walk)",
+item 4 of "Some Open Problems", May 2003) describes two chains, this one and one on cladograms, and
+writes: "For each chain, show that the relaxation time is at most order `n ^ (3/2)`." The relaxation
+time is `1 / (1 - λ₂)`. This file is about the triangulations only; the chain on cladograms is in
+`CladoStatement`.
 
-This file has only the definitions and the statement.
+There are two statements. `SlowerThanThreeHalves`: the relaxation time is at least a constant times
+`n ^ (3/2) * log n`. `SlowerByAPower`: it is at least a constant times `n ^ (3/2 + ε)`, for some
+`ε > 0`; this is stronger. By each of them the upper bound asked for does not hold for this walk.
+
+This file has only the definitions and the statements, no proofs of them. The file `Main` is about
+the first statement. For the second one there is no complete Lean proof in these files: `Power`
+derives it from the statement `ProfilesExist`, which is not proved here.
 -/
 
 set_option autoImplicit false
@@ -80,8 +87,14 @@ def SlowerThanThreeHalves : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
     c * (n : ℝ) ^ (3 / 2 : ℝ) * Real.log n ≤ relaxationTime (walk n)
 
-/-- What the problem asks for: the relaxation time is at most of order `n ^ (3/2)`. The main theorem
-says that this is false. -/
+/-- There are `c > 0` and `ε > 0` such that for all large `n` the flip walk on the triangulations of
+the polygon with `n` corners has a relaxation time of at least `c * n ^ (3/2 + ε)`. -/
+def SlowerByAPower : Prop :=
+  ∃ c ε : ℝ, 0 < c ∧ 0 < ε ∧ ∀ᶠ n : ℕ in atTop,
+    c * (n : ℝ) ^ (3 / 2 + ε : ℝ) ≤ relaxationTime (walk n)
+
+/-- The upper bound that the problem asks for, for this walk: the relaxation time is at most of order
+`n ^ (3/2)`. -/
 def AtMostThreeHalves : Prop :=
   ∃ C : ℝ, ∀ᶠ n : ℕ in atTop, relaxationTime (walk n) ≤ C * (n : ℝ) ^ (3 / 2 : ℝ)
 

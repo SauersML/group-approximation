@@ -225,7 +225,7 @@ without reading the file:
 
 | input | owner | where |
 |---|---|---|
-| `CoronaEmbeddingInput`, **or** `NuclearAmenableTraceInput` + `TikuisisWhiteWinterCoreInput` | Tikuisis--White--Winter 2017 (and Connes--Haagerup) | `Analysis.TikuisisWhiteWinterDerivation`, `Analysis.TikuisisWhiteWinterCore` |
+| `CoronaEmbeddingInput`, **or** `NuclearAmenableTraceInput` + `TikuisisWhiteWinterCoreInput` | Tikuisis--White--Winter 2017 (`NuclearAmenableTraceInput` is due to Connes and Haagerup and is proved in `NonMFNotes.Full.TWWSchafhauser.EmbeddingNuclearInput`) | `Analysis.TikuisisWhiteWinterDerivation`, `Analysis.TikuisisWhiteWinterCore` |
 | `KK.KasparovTheory` | Kasparov 1980--88 | `Analysis.KKTheoryKasparov` |
 | `KK.DadarlatEilersInput` | Dadarlat--Eilers 2002 | `Analysis.DadarlatEilers` |
 | `OrderZero.WinterZachariasInput` | Winter--Zacharias 2009 | `Analysis.KirchbergRordamOrderZeroLift` |

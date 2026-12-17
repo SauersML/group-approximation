@@ -5,9 +5,9 @@ import GroupApproximation.FlipWalk.Gap
 # The flip walk on triangulations is slower than `n ^ (3/2)`
 
 The relaxation time of the flip walk on the triangulations of the polygon with `n` corners is at
-least a constant times `n ^ (3/2) * log n` (`slowerThanThreeHalves`). The upper bound of order
+least a constant times `n ^ (3/2) * log n` (`slowerThanThreeHalves`). So the upper bound of order
 `n ^ (3/2)` that David Aldous asks for ("Mixing Times for the Branch-Rotation Chain on Cladograms (or
-the Triangulation Walk)", 2003) is therefore not true (`not_atMostThreeHalves`).
+the Triangulation Walk)", May 2003) does not hold for this walk (`not_atMostThreeHalves`).
 
 The test functions are the sums of the square roots of the sizes of all side branches along the path
 from the root of the binary tree to one fixed leaf. The variational bound is used for every leaf, and
@@ -62,7 +62,7 @@ theorem isWalk_walk {m : ℕ} (hm : 1 ≤ m) : IsWalk (walk (m + 1 + 2)) where
     obtain ⟨t', rfl⟩ := (eqv m).surjective T'
     rw [walk_eqv, walk_eqv]
     exact if_congr mem_nb_comm rfl rfl
-  nonneg T T' := by
+  nonneg T T' _ := by
     obtain ⟨t, rfl⟩ := (eqv m).surjective T
     obtain ⟨t', rfl⟩ := (eqv m).surjective T'
     rw [walk_eqv]
@@ -122,30 +122,39 @@ end Transfer
 
 section Bound
 
-/-- The variational bound for all leaves together. -/
+/-- The variational bound for all leaves together, for every function `ψ` of trees. -/
+theorem gap_mul_sum_variance_le_path (ψ : BinaryTree Unit → ℝ) {m : ℕ} (hm : 1 ≤ m) :
+    (1 - secondEigenvalue (walk (m + 1 + 2))) *
+      ∑ h ∈ range (m + 1 + 1), ∑ t ∈ trees (m + 1),
+        (path ψ t h - treeMean (path ψ) (m + 1) h) ^ 2 ≤
+      (∑ ij ∈ antidiagonal m, 2 * (∑ t ∈ trees ij.1, (inside ψ t + 2 * join ψ t)) * 4 ^ ij.2) *
+        (1 / (m : ℝ)) / 2 := by
+  have h1 : ∀ h ∈ range (m + 1 + 1), (1 - secondEigenvalue (walk (m + 1 + 2))) *
+      ∑ t ∈ trees (m + 1), (path ψ t h - treeMean (path ψ) (m + 1) h) ^ 2 ≤
+      (∑ t ∈ trees (m + 1), path (fun s => inside ψ s + 2 * join ψ s) t h) *
+        (1 / (m : ℝ)) / 2 := by
+    intro h hh
+    rw [mem_range] at hh
+    have h2 := gap_mul_variance_le (isWalk_walk hm) (walk_connected hm)
+      (fun T => path ψ ((eqv m).symm T).1 h) (treeMean (path ψ) (m + 1) h)
+      ((sum_tree m fun t => path ψ t h - treeMean (path ψ) (m + 1) h).trans
+        (sum_sub_treeMean (path ψ) (m + 1) h))
+    rw [energy_tree m fun t => path ψ t h, sum_energy ψ (m + 1) (by omega)] at h2
+    rw [← sum_tree m fun t => (path ψ t h - treeMean (path ψ) (m + 1) h) ^ 2]
+    exact h2
+  rw [mul_sum]
+  refine (sum_le_sum h1).trans (le_of_eq ?_)
+  rw [← sum_div, ← sum_mul, sum_comm, sum_path]
+
+/-- The same for the square root of the number of leaves. -/
 theorem gap_mul_sum_variance_le {m : ℕ} (hm : 1 ≤ m) :
     (1 - secondEigenvalue (walk (m + 1 + 2))) *
       ∑ h ∈ range (m + 1 + 1), ∑ t ∈ trees (m + 1),
         (path rt t h - treeMean (path rt) (m + 1) h) ^ 2 ≤
       4 ^ (m + 1) * harm m * (1 / (m : ℝ)) / 2 := by
-  have h1 : ∀ h ∈ range (m + 1 + 1), (1 - secondEigenvalue (walk (m + 1 + 2))) *
-      ∑ t ∈ trees (m + 1), (path rt t h - treeMean (path rt) (m + 1) h) ^ 2 ≤
-      (∑ t ∈ trees (m + 1), path (fun s => inside rt s + 2 * join rt s) t h) *
-        (1 / (m : ℝ)) / 2 := by
-    intro h hh
-    rw [mem_range] at hh
-    have h2 := gap_mul_variance_le (isWalk_walk hm) (walk_connected hm)
-      (fun T => path rt ((eqv m).symm T).1 h) (treeMean (path rt) (m + 1) h)
-      ((sum_tree m fun t => path rt t h - treeMean (path rt) (m + 1) h).trans
-        (sum_sub_treeMean (path rt) (m + 1) h))
-    rw [energy_tree m fun t => path rt t h, sum_energy rt (m + 1) (by omega)] at h2
-    rw [← sum_tree m fun t => (path rt t h - treeMean (path rt) (m + 1) h) ^ 2]
-    exact h2
-  rw [mul_sum]
-  refine (sum_le_sum h1).trans ?_
-  rw [← sum_div, ← sum_mul, sum_comm, sum_path]
   have h4 : (0 : ℝ) ≤ 1 / (m : ℝ) := by positivity
   have h5 := mul_le_mul_of_nonneg_right (sum_join_rt_le m) h4
+  refine (gap_mul_sum_variance_le_path rt hm).trans ?_
   linarith
 
 /-- The numbers in the last step. -/
@@ -197,9 +206,12 @@ theorem final_numbers {g V Q H m z s : ℝ} (hg : 0 ≤ g) (hQ : 0 < Q) (hH : 32
       _ ≤ 98304 * ((m + 3) * s) := by linarith
   exact le_of_mul_le_mul_right h8 (by positivity)
 
-theorem gap_bound {m : ℕ} (hm : 1 ≤ m) (hH : 320 ≤ harm m) :
-    (1 - secondEigenvalue (walk (m + 1 + 2))) * (((m : ℝ) + 3) * √((m : ℝ) + 3)) * harm m ≤
-      98304 := by
+/-- A variational bound for all leaves together gives a bound for the gap `g`. -/
+theorem bound_of_variance {m : ℕ} {g : ℝ} (hg : 0 ≤ g) (hm : 1 ≤ m) (hH : 320 ≤ harm m)
+    (hA : g * ∑ h ∈ range (m + 1 + 1), ∑ t ∈ trees (m + 1),
+        (path rt t h - treeMean (path rt) (m + 1) h) ^ 2 ≤
+      4 ^ (m + 1) * harm m * (1 / (m : ℝ)) / 2) :
+    g * (((m : ℝ) + 3) * √((m : ℝ) + 3)) * harm m ≤ 98304 := by
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
   have hp : (0 : ℝ) < 4 ^ (m + 1) := by positivity
   have hQ : (4 : ℝ) ^ (m + 1) * zz (m + 1) = (m + 1).centralBinom := by
@@ -214,10 +226,15 @@ theorem gap_bound {m : ℕ} (hm : 1 ≤ m) (hH : 320 ≤ harm m) :
     nlinarith [mul_le_mul_of_nonneg_left hH (show (0 : ℝ) ≤ m by linarith)]
   have hB := sq_le_variance rt rt_nonneg m hL (sum_rt_ge m)
   rw [← hQ] at hB
-  exact final_numbers
-    (sub_pos.2 (secondEigenvalue_lt_one (isWalk_walk hm) (walk_connected hm))).le hp hH hm1
-    (zz_pos _).le hz (Real.sqrt_pos.2 (by positivity)) (Real.sq_sqrt (by positivity))
-    (gap_mul_sum_variance_le hm) hB
+  exact final_numbers hg hp hH hm1 (zz_pos _).le hz (Real.sqrt_pos.2 (by positivity))
+    (Real.sq_sqrt (by positivity)) hA hB
+
+theorem gap_bound {m : ℕ} (hm : 1 ≤ m) (hH : 320 ≤ harm m) :
+    (1 - secondEigenvalue (walk (m + 1 + 2))) * (((m : ℝ) + 3) * √((m : ℝ) + 3)) * harm m ≤
+      98304 :=
+  bound_of_variance
+    (sub_pos.2 (secondEigenvalue_lt_one (isWalk_walk hm) (walk_connected hm))).le hm hH
+    (gap_mul_sum_variance_le hm)
 
 end Bound
 
@@ -253,10 +270,12 @@ theorem slowerThanThreeHalves : SlowerThanThreeHalves := by
   rw [h7, relaxationTime, le_div_iff₀ h6]
   linarith
 
-/-- **The order `n ^ (3/2)` that the problem asks for is not true.** -/
-theorem not_atMostThreeHalves : ¬AtMostThreeHalves := by
+/-- A sequence of order at least `n ^ (3/2) * log n` is not of order at most `n ^ (3/2)`. -/
+theorem not_atMost_of_slower {τ : ℕ → ℝ} (h : ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
+    c * (n : ℝ) ^ (3 / 2 : ℝ) * Real.log n ≤ τ n) :
+    ¬∃ C : ℝ, ∀ᶠ n : ℕ in atTop, τ n ≤ C * (n : ℝ) ^ (3 / 2 : ℝ) := by
   rintro ⟨C, hC⟩
-  obtain ⟨c, hc, hslow⟩ := slowerThanThreeHalves
+  obtain ⟨c, hc, hslow⟩ := h
   obtain ⟨n, h1, h2, h3, h4⟩ := (hC.and (hslow.and
     ((tendsto_log_nat.eventually_gt_atTop (C / c)).and (eventually_ge_atTop 1)))).exists
   have hpos : (0 : ℝ) < (n : ℝ) ^ (3 / 2 : ℝ) :=
@@ -264,5 +283,9 @@ theorem not_atMostThreeHalves : ¬AtMostThreeHalves := by
   rw [div_lt_iff₀ hc] at h3
   have h5 := mul_lt_mul_of_pos_right h3 hpos
   linarith
+
+/-- **The upper bound of order `n ^ (3/2)` does not hold for the walk on triangulations.** -/
+theorem not_atMostThreeHalves : ¬AtMostThreeHalves :=
+  not_atMost_of_slower (τ := fun n => relaxationTime (walk n)) slowerThanThreeHalves
 
 end GroupApproximation.FlipWalk

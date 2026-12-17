@@ -4,7 +4,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.Backward.Rela
 /-!
 # The value of the configuration words in the KMS model group
 
-Input for the "if" direction of KMS Theorem `tmm`(b) (`l654`, `l789` of
+Input for the direction from the group to the machine of KMS Theorem 4.3(b) (`l654`, `l789` of
 Kharlampovich--Myasnikov--Sapir, arXiv:1204.6506, Sec. 4.1), used in
 `thm:fixed-radical-membership` of `non_mf_group_notes.tex`.
 
@@ -176,8 +176,8 @@ theorem ev_injective {C : Type*} (v : Fin K → Tri) {c d : C}
   rw [if_pos (rfl : c = c), if_neg (fun e : d = c ↦ hne e.symm)] at h2
   exact absurd h2 (by decide)
 
-/-- **The "if" direction of KMS Theorem `tmm`(b).**  Configurations with the same element of
-`G(M)` are equivalent under `M`. -/
+/-- **From the group to the machine, KMS Theorem 4.3(b).**  Configurations with the same
+element of `G(M)` are equivalent under `M`. -/
 theorem equiv_of_configElem_eq {c d : Minsky.Cfg K N}
     (h : configElem M c = configElem M d) : M.Equiv c d := by
   have h1 : mF M (configWord c) = mF M (configWord d) :=

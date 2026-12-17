@@ -1,0 +1,10 @@
+# markov-chain, 2026-12-17 12:03: Markov chains on finite sets: weak Poincaré inequalities, contraction, birth and death chains, monotone spin dynamics
+GroupApproximation.MarkovChain.Semigroup FiniteMarkov.hasDerivAt_variance FiniteMarkov.IsGenerator.semigroup_nonneg
+GroupApproximation.MarkovChain.Moves FiniteMarkov.reversible_ofMoves FiniteMarkov.energy_ofMoves
+GroupApproximation.MarkovChain.TotalVariation FiniteMarkov.IsKernel.tv_push_le FiniteMarkov.IsGenerator.isKernel_semigroup
+GroupApproximation.MarkovChain.WeakPoincare FiniteMarkov.WeakPoincare.tv_push_le FiniteMarkov.tv_chain_le FiniteMarkov.variance_le_of_cut
+GroupApproximation.MarkovChain.Contraction FiniteMarkov.variance_le_of_contraction
+GroupApproximation.MarkovChain.BirthDeath FiniteMarkov.variance_le_of_birthDeath FiniteMarkov.variance_le_of_family
+GroupApproximation.MarkovChain.Monotone FiniteMarkov.evolve_le_evolve FiniteMarkov.tv_heatBath_le FiniteMarkov.reversible_heatBath FiniteMarkov.rule_le
+GroupApproximation.MarkovChain.Attractive FiniteMarkov.mean_mul_mean_le FiniteMarkov.pairWeight_lattice FiniteMarkov.mean_pairWeight_mono
+GroupApproximation.MarkovChain.Paths FiniteMarkov.sum_jumps_le

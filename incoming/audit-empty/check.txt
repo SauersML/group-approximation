@@ -1,0 +1,3 @@
+# audit-empty, 2026-12-17 12:02: Two theorems whose conclusion was their premise are taken out; the two uses of one of them take the premise itself
+GroupApproximation.Analysis.LIXObstructionComplementUnitary GroupApproximation.STW59.unitary_of_complementary_partialIsometry
+GroupApproximation.Manuscript.MFRecognition.CompilerIntroSentences GroupApproximation.Manuscript.MFRecognition.Sentences.twistedRope_base_injective_sentence

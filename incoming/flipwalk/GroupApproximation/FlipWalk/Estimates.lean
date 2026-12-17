@@ -1,5 +1,6 @@
 import GroupApproximation.FlipWalk.Catalan
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Data.Rat.BigOperators
 import Mathlib.NumberTheory.Harmonic.Bounds
 
 /-!
@@ -65,11 +66,12 @@ theorem covariance_ge (ψ : BinaryTree Unit → ℝ) (hψ : ∀ t, 0 ≤ ψ t) (
   have hg16 : g ≤ 16 := by
     rw [hg, div_le_iff₀ p0]
     linarith
-  have hk0 : 0 ≤ k := by positivity
+  have hk0 : 0 ≤ k := by
+    rw [hk]
+    positivity
   have hkm : k * (m + 1) ≤ 12 := by
     have e : k * (m + 1) = 3 * c₁ * (m + 1) / (((m : ℝ) + 1 + 3) * c₀) := by
-      rw [hk]
-      field_simp
+      rw [hk, div_div, div_mul_eq_mul_div]
     rw [e, div_le_iff₀ (by positivity)]
     have h3 : (0 : ℝ) < (m : ℝ) + 1 + 2 := by positivity
     refine le_of_mul_le_mul_left ?_ h3
@@ -86,9 +88,9 @@ theorem covariance_ge (ψ : BinaryTree Unit → ℝ) (hψ : ∀ t, 0 ≤ ψ t) (
       treeMean (bin 2) (m + 1) h = g + k * lam ((m + 1 : ℕ) : ℝ) h := by
     intro h hh
     rw [mem_range] at hh
-    rw [treeMean, sum_bin_two (m + 1) h (by omega), lam, hg, hk]
+    rw [treeMean, sum_bin_two (m + 1) h (by omega), ← hc₀, ← hc₁, ← hc₂, lam, hg, hk]
     push_cast
-    field_simp
+    ring
   have hsum : ∑ t ∈ trees (m + 1), ∑ h ∈ range (m + 1 + 1),
         path ψ t h * (bin 2 t h - treeMean (bin 2) (m + 1) h) =
       ∑ t ∈ trees (m + 1), ∑ h ∈ range (m + 1 + 1), path ψ t h * bin 2 t h -
@@ -114,7 +116,6 @@ theorem covariance_ge (ψ : BinaryTree Unit → ℝ) (hψ : ∀ t, 0 ≤ ψ t) (
     mul_nonneg (sum_nonneg fun t _ => hψ t) (by positivity)
   have hmij : (m : ℝ) = i + j := by exact_mod_cast hij.symm
   have hi0 : (0 : ℝ) ≤ i := Nat.cast_nonneg i
-  have hj0 : (0 : ℝ) ≤ j := Nat.cast_nonneg j
   have hkj : k * j ≤ 12 := by
     refine le_trans (mul_le_mul_of_nonneg_left ?_ hk0) hkm
     linarith
@@ -151,7 +152,9 @@ theorem sq_le_variance (ψ : BinaryTree Unit → ℝ) (hψ : ∀ t, 0 ≤ ψ t) 
       rw [← mul_sum, hp, sum_sub_treeMean, mul_zero]
     rw [← sub_zero (∑ t ∈ trees (m + 1), path ψ t h * (bin 2 t h - p h)), ← this,
       ← sum_sub_distrib]
-    exact sum_congr rfl fun t _ => by ring
+    refine sum_congr rfl fun t _ => ?_
+    dsimp only
+    ring
   have h3 : ∑ x ∈ range (m + 1 + 1) ×ˢ trees (m + 1), (bin 2 x.2 x.1 - p x.1) ^ 2 ≤
       6 * (((m : ℝ) + 2) * (2 * m + 3) * (m + 1).centralBinom) := by
     have h4 := sum_bin_two_sq_le (m + 1)
@@ -204,7 +207,6 @@ theorem zz_sq_le (n : ℕ) : zz n ^ 2 * (2 * n + 1) ≤ 1 := by
   induction n with
   | zero => simp [zz]
   | succ n ih =>
-    have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     have e : (2 * (n : ℝ) + 2) ^ 2 * (zz (n + 1) ^ 2 * (2 * (n + 1) + 1)) =
         (2 * n + 3) * (2 * n + 1) * (zz n ^ 2 * (2 * n + 1)) := by
       linear_combination (2 * (n : ℝ) + 3) *
@@ -221,7 +223,6 @@ theorem le_zz_succ_sq (n : ℕ) : 1 ≤ 4 * ((n : ℝ) + 1) * zz (n + 1) ^ 2 := 
   induction n with
   | zero => norm_num [zz, Nat.centralBinom, Nat.choose]
   | succ n ih =>
-    have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     have hr := zz_rec (n + 1)
     push_cast at hr ⊢
     have e : ((n : ℝ) + 2) * (4 * (n + 1 + 1) * zz (n + 1 + 1) ^ 2) =
@@ -294,6 +295,9 @@ theorem be_sqrt_sq (i : ℕ) : 16 * ((i : ℝ) + 1) * (be i * √((i : ℝ) + 1)
   rw [mul_pow, h2, ← h1]
   ring
 
+theorem sq_mul_sq_of_inv {p u y : ℝ} (hu : p * u = 1) : u ^ 2 * (p * p * y ^ 2) = y ^ 2 := by
+  linear_combination y ^ 2 * (p * u + 1) * hu
+
 theorem le_be_sqrt (i : ℕ) : ((i : ℝ) + 1)⁻¹ / 8 ≤ be i * √((i : ℝ) + 1) := by
   have h1 := be_sqrt_sq i
   have h2 := le_zz_sq i
@@ -301,10 +305,11 @@ theorem le_be_sqrt (i : ℕ) : ((i : ℝ) + 1)⁻¹ / 8 ≤ be i * √((i : ℝ)
   have h3 : 0 ≤ be i * √((i : ℝ) + 1) := mul_nonneg (be_nonneg i) (Real.sqrt_nonneg _)
   refine (pow_le_pow_iff_left₀ (by positivity) h3 two_ne_zero).1 ?_
   rw [← h1] at h2
-  have h4 : (((i : ℝ) + 1)⁻¹ / 8) ^ 2 = 1 / (64 * ((i : ℝ) + 1) ^ 2) := by
-    field_simp
-    norm_num
-  rw [h4, div_le_iff₀ (by positivity)]
+  have hu : ((i : ℝ) + 1) * ((i : ℝ) + 1)⁻¹ = 1 := mul_inv_cancel₀ hp.ne'
+  have h4 := mul_le_mul_of_nonneg_left h2 (sq_nonneg ((i : ℝ) + 1)⁻¹)
+  have h5 := sq_mul_sq_of_inv (y := be i * √((i : ℝ) + 1)) hu
+  have h6 : (((i : ℝ) + 1)⁻¹ / 8) ^ 2 = ((i : ℝ) + 1)⁻¹ ^ 2 / 64 := by ring
+  rw [h6]
   linarith
 
 theorem be_sqrt_le (i : ℕ) : be i * √((i : ℝ) + 1) ≤ ((i : ℝ) + 1)⁻¹ / 4 := by
@@ -314,14 +319,15 @@ theorem be_sqrt_le (i : ℕ) : be i * √((i : ℝ) + 1) ≤ ((i : ℝ) + 1)⁻�
   have hp : (0 : ℝ) < (i : ℝ) + 1 := by positivity
   have h3 : 0 ≤ be i * √((i : ℝ) + 1) := mul_nonneg (be_nonneg i) (Real.sqrt_nonneg _)
   refine (pow_le_pow_iff_left₀ h3 (by positivity) two_ne_zero).1 ?_
-  have h4 : (((i : ℝ) + 1)⁻¹ / 4) ^ 2 = 1 / (16 * ((i : ℝ) + 1) ^ 2) := by
-    field_simp
-    norm_num
-  rw [h4, le_div_iff₀ (by positivity)]
   have h5 : zz i ^ 2 * (i + 1) ≤ 1 := by
     refine le_trans (mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)) h2
     linarith
   rw [← h1] at h5
+  have hu : ((i : ℝ) + 1) * ((i : ℝ) + 1)⁻¹ = 1 := mul_inv_cancel₀ hp.ne'
+  have h4 := mul_le_mul_of_nonneg_left h5 (sq_nonneg ((i : ℝ) + 1)⁻¹)
+  have h6 := sq_mul_sq_of_inv (y := be i * √((i : ℝ) + 1)) hu
+  have h7 : (((i : ℝ) + 1)⁻¹ / 4) ^ 2 = ((i : ℝ) + 1)⁻¹ ^ 2 / 16 := by ring
+  rw [h7]
   linarith
 
 /-- The harmonic number, as a real number. -/
@@ -330,9 +336,9 @@ noncomputable def harm (m : ℕ) : ℝ := ∑ i ∈ range (m + 1), ((i : ℝ) + 
 theorem log_le_harm (m : ℕ) : Real.log ((m : ℝ) + 2) ≤ harm m := by
   have h := log_add_one_le_harmonic (m + 1)
   have e : ((harmonic (m + 1) : ℚ) : ℝ) = harm m := by
-    rw [harmonic, harm]
-    push_cast
-    rfl
+    rw [harmonic, harm, Rat.cast_sum]
+    refine sum_congr rfl fun i _ => ?_
+    rw [Rat.cast_inv, Rat.cast_natCast, Nat.cast_add, Nat.cast_one]
   rw [e] at h
   have e2 : ((m + 1 + 1 : ℕ) : ℝ) = (m : ℝ) + 2 := by
     push_cast
@@ -356,8 +362,8 @@ theorem sum_rt_ge (m : ℕ) : 4 ^ (m + 1) * ((m : ℝ) / 8 * harm m - 10 * (m + 
   have hp : (0 : ℝ) < (i : ℝ) + 1 := by positivity
   have e2 : (∑ t ∈ trees i, rt t) * 4 ^ (m - i) = 4 ^ (m + 1) * (be i * √((i : ℝ) + 1)) := by
     rw [sum_rt, be, show m + 1 = (i + 1) + (m - i) by omega, pow_add]
-    have : (4 : ℝ) ^ (i + 1) ≠ 0 := by positivity
-    field_simp
+    have hq : (4 : ℝ) ^ (i + 1) * (4 ^ (i + 1))⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
+    linear_combination (-(catalan i * √((i : ℝ) + 1) * 4 ^ (m - i))) * hq
   rw [e2, mul_assoc]
   refine mul_le_mul_of_nonneg_left ?_ (by positivity)
   have h1 := mul_le_mul_of_nonneg_right (le_be_sqrt i) hm
@@ -373,7 +379,11 @@ theorem sum_rt_ge (m : ℕ) : 4 ^ (m + 1) * ((m : ℝ) / 8 * harm m - 10 * (m + 
 square root of the smaller number. -/
 theorem sqrt_join_sq_le {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :
     (√x + √y - √(x + y)) ^ 2 ≤ x := by
-  have h1 : √(x + y) ≤ √x + √y := Real.sqrt_add_le_add_sqrt hx (hx.trans hxy)
+  have hy : 0 ≤ y := hx.trans hxy
+  have h1 : √(x + y) ≤ √x + √y := by
+    refine Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩
+    nlinarith [Real.sq_sqrt hx, Real.sq_sqrt hy, mul_nonneg (Real.sqrt_nonneg x)
+      (Real.sqrt_nonneg y)]
   have h2 : √y ≤ √(x + y) := Real.sqrt_le_sqrt (by linarith)
   calc (√x + √y - √(x + y)) ^ 2 ≤ √x ^ 2 :=
         pow_le_pow_left₀ (by linarith) (by linarith) 2
@@ -396,29 +406,42 @@ theorem loss_le_right {a b : ℕ} (h : b ≤ a) : loss a b ≤ (b : ℝ) + 1 := 
 theorem inside_rt (t : BinaryTree Unit) : inside rt t = 0 := by
   rw [inside]
   refine sum_eq_zero fun x hx => ?_
-  rw [rt, rt, numNodes_of_mem_nb t x hx, sub_self]
-  norm_num
+  rw [rt, rt, numNodes_of_mem_nb t x hx, sub_self, sq, mul_zero]
 
 theorem sum_join_rt_zero : ∑ t ∈ trees 0, join rt t = 0 := by
   rw [trees, BinaryTree.treesOfNumNodesEq_zero, sum_singleton, join]
 
-theorem sum_join_rt_succ (i : ℕ) : (∑ t ∈ trees (i + 1), join rt t) / 4 ^ (i + 1 + 1) =
-    ∑ ab ∈ antidiagonal i, be ab.1 * be ab.2 * loss ab.1 ab.2 := by
-  rw [sum_trees_succ, sum_div]
-  refine sum_congr rfl fun ab hab => ?_
+theorem sum_join_rt_trees (i : ℕ) : ∑ t ∈ trees (i + 1), join rt t =
+    ∑ ab ∈ antidiagonal i, (catalan ab.1 : ℝ) * catalan ab.2 * loss ab.1 ab.2 := by
+  rw [sum_trees_succ]
+  refine sum_congr rfl fun ab _ => ?_
   obtain ⟨a, b⟩ := ab
-  rw [mem_antidiagonal] at hab
-  dsimp only at hab ⊢
+  dsimp only
   have h1 : ∀ l ∈ trees a, ∀ r ∈ trees b, join rt (l △ r) = loss a b := by
     intro l hl r hr
     rw [BinaryTree.mem_treesOfNumNodesEq] at hl hr
     rw [join_node, rt, rt, rt, numNodes_node, hl, hr, loss]
     push_cast
     rw [show (a : ℝ) + b + 1 + 1 = (a : ℝ) + 1 + ((b : ℝ) + 1) by ring]
-  rw [sum_congr rfl fun l hl => sum_congr rfl fun r hr => h1 l hl r hr]
-  simp only [sum_const, BinaryTree.treesOfNumNodesEq_card_eq_catalan, nsmul_eq_mul]
+  have h2 : ∀ l ∈ trees a, ∑ r ∈ trees b, join rt (l △ r) = catalan b * loss a b := by
+    intro l hl
+    rw [sum_congr rfl fun r hr => h1 l hl r hr, sum_const,
+      BinaryTree.treesOfNumNodesEq_card_eq_catalan, nsmul_eq_mul]
+  rw [sum_congr rfl h2, sum_const, BinaryTree.treesOfNumNodesEq_card_eq_catalan, nsmul_eq_mul,
+    mul_assoc]
+
+theorem sum_join_rt_succ (i : ℕ) : (∑ t ∈ trees (i + 1), join rt t) / 4 ^ (i + 1 + 1) =
+    ∑ ab ∈ antidiagonal i, be ab.1 * be ab.2 * loss ab.1 ab.2 := by
+  rw [sum_join_rt_trees, sum_div]
+  refine sum_congr rfl fun ab hab => ?_
+  obtain ⟨a, b⟩ := ab
+  rw [mem_antidiagonal] at hab
+  dsimp only at hab ⊢
   rw [be, be, show i + 1 + 1 = (a + 1) + (b + 1) by omega, pow_add]
-  field_simp
+  ring
+
+theorem loss_comm (a b : ℕ) : loss a b = loss b a := by
+  rw [loss, loss, add_comm (√((a : ℝ) + 1)), add_comm ((a : ℝ) + 1)]
 
 theorem loss_nonneg (a b : ℕ) : 0 ≤ loss a b := sq_nonneg _
 
@@ -471,8 +494,8 @@ theorem sum_join_rt_le (m : ℕ) : ∑ ij ∈ antidiagonal m,
     refine sum_congr rfl fun k hk => ?_
     rw [mem_range] at hk
     rw [show m + 1 = (k + 1) + (m - k) by omega, pow_add]
-    field_simp
-    ring
+    have hq : (4 : ℝ) ^ (k + 1) * (4 ^ (k + 1))⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
+    linear_combination (-(4 * (∑ t ∈ trees k, join rt t) * 4 ^ (m - k))) * hq
   dsimp only
   rw [e2]
   refine mul_le_mul_of_nonneg_left ?_ (by positivity)
@@ -481,8 +504,8 @@ theorem sum_join_rt_le (m : ℕ) : ∑ ij ∈ antidiagonal m,
   have e3 : ∑ i ∈ range m, ∑ ab ∈ antidiagonal i, be ab.1 * be ab.2 * loss ab.1 ab.2 =
       ∑ a ∈ range m, ∑ b ∈ range (m - a), be a * be b * loss a b := by
     rw [← sum_range_diag_flip m fun a b => be a * be b * loss a b]
-    refine sum_congr rfl fun i _ => ?_
-    rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+    exact sum_congr rfl fun i _ =>
+      Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun a b => be a * be b * loss a b) i
   have h0 : ∀ a b, 0 ≤ be a * be b * loss a b := fun a b =>
     mul_nonneg (mul_nonneg (be_nonneg a) (be_nonneg b)) (loss_nonneg a b)
   have h1 : ∑ a ∈ range m, ∑ b ∈ range (m - a), be a * be b * loss a b ≤
@@ -502,12 +525,12 @@ theorem sum_join_rt_le (m : ℕ) : ∑ ij ∈ antidiagonal m,
     · rw [if_pos h]
       refine le_add_of_le_of_nonneg (mul_le_mul_of_nonneg_left (loss_le_left h) hab) ?_
       split_ifs
-      · positivity
+      · exact mul_nonneg hba (by positivity)
       · exact le_rfl
     · rw [if_pos h, mul_comm (be b) (be a)]
       refine le_add_of_nonneg_of_le ?_ (mul_le_mul_of_nonneg_left (loss_le_right h) hab)
       split_ifs
-      · positivity
+      · exact mul_nonneg hab (by positivity)
       · exact le_rfl
   have h3 : ∑ a ∈ range m, ∑ b ∈ range m, (if b ≤ a then be b * be a * ((b : ℝ) + 1) else 0) =
       ∑ a ∈ range m, ∑ b ∈ range m, (if a ≤ b then be a * be b * ((a : ℝ) + 1) else 0) :=

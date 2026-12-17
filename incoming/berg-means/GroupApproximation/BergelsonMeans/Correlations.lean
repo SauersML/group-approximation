@@ -101,7 +101,8 @@ lemma exists_bounded_rep {f : X → 𝕜} (hf : MemLp f ∞ μ) :
   refine ⟨fun x => if ‖h x‖ ≤ C then h x else 0,
     Measurable.ite (measurableSet_le hh.norm measurable_const) hh measurable_const,
     ⟨C, fun x => ?_⟩, ?_⟩
-  · by_cases hx : ‖h x‖ ≤ C
+  · change ‖(if ‖h x‖ ≤ C then h x else 0 : 𝕜)‖ ≤ C
+    by_cases hx : ‖h x‖ ≤ C
     · rw [if_pos hx]
       exact hx
     · rw [if_neg hx, norm_zero]
@@ -367,8 +368,7 @@ theorem mem_span_of_bounded (hT : CommutingActions μ k T) (e : Γ ≃* G) (f : 
             r t j (composite T (b⁻¹ * g * b) j x) ∂μ : ℝ) : 𝕜) := by
     funext g
     rw [hcorr]
-    refine Eq.trans ?_ (Finset.sum_apply _ _ _).symm
-    rfl
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   rw [h3]
   refine Submodule.sum_mem _ fun t _ => Submodule.smul_mem _ _ (Submodule.subset_span ?_)
   refine ⟨fun g => ∫ x, ∏ j ∈ Finset.range (k + 1), r t j (composite T (b⁻¹ * e g * b) j x) ∂μ,

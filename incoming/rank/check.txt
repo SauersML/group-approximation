@@ -1,0 +1,13 @@
+# rank, 2026-12-17 12:03: Fixed price: the rank bound for row systems and random finite models, first draft
+GroupApproximation.FixedPrice.Statement
+GroupApproximation.FixedPrice.CycleCount GroupApproximation.FixedPrice.Sph.split GroupApproximation.FixedPrice.Sph.repair GroupApproximation.FixedPrice.Sph.add_edge
+GroupApproximation.FixedPrice.Picture GroupApproximation.FixedPrice.exists_fill
+GroupApproximation.FixedPrice.Weights GroupApproximation.FixedPrice.face_sum
+GroupApproximation.FixedPrice.Greendlinger GroupApproximation.FixedPrice.greendlinger
+GroupApproximation.FixedPrice.Exterior GroupApproximation.FixedPrice.exists_shortcut
+GroupApproximation.FixedPrice.Graph GroupApproximation.FixedPrice.Least.cut
+GroupApproximation.FixedPrice.RankBound GroupApproximation.FixedPrice.rankBound GroupApproximation.FixedPrice.rankBound_union
+GroupApproximation.FixedPrice.Words
+GroupApproximation.FixedPrice.FixedPoints GroupApproximation.FixedPrice.eventually_few_fixed
+GroupApproximation.FixedPrice.Expansion GroupApproximation.FixedPrice.eventually_expands
+GroupApproximation.FixedPrice.RandomModels GroupApproximation.FixedPrice.randomModels GroupApproximation.FixedPrice.modelsOfLargeRank GroupApproximation.FixedPrice.models_union_rank

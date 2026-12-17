@@ -166,7 +166,7 @@ def serve():
             idle = time.time()
             if all(r["status"] == "completed" for r in runs):
                 # One machine for all lanes, also while registry runs wait: there is never a second run of this builder.
-                if hold(): pass
+                if hold() or os.path.exists(D + "/noround"): pass   # noround: lanes may be pushed, but no new run of the builder starts by itself
                 elif gh("workflow", "run", "lean-check.yml", *REPO) is not None: print(time.strftime("%T"), "started for", *want, flush=True); time.sleep(60)
         ring(); time.sleep(300)
 

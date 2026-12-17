@@ -1,0 +1,3 @@
+# ising-true-law, 2026-12-17 12:03: Ising model: paths of equal spins cross contours, long contours are rare, events of the interface and of the configuration
+GroupApproximation.Ising.Crossing ColdIsing.TrueLaw.exists_surround ColdIsing.TrueLaw.notMem_of_not_joined ColdIsing.TrueLaw.exists_contour_up ColdIsing.TrueLaw.exists_contour_down
+GroupApproximation.Ising.InterfaceLaw ColdIsing.TrueLaw.sum_law_le_prob ColdIsing.TrueLaw.sum_long_le ColdIsing.TrueLaw.prob_le_sum_law

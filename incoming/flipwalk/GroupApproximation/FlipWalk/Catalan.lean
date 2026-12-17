@@ -4,7 +4,6 @@ import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.RingTheory.PowerSeries.Catalan
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # Exact sums over all trees and leaves
@@ -141,9 +140,10 @@ theorem sum_bin_two (m h : ℕ) (hh : h ≤ m) :
     ∑ t ∈ trees m, (bin 2 t h : ℝ) =
       (catalan (m + 2) - catalan (m + 1) : ℝ) +
         3 * catalan (m + 1) / (m + 3) * ((h : ℝ) * (m - h)) := by
-  set A : ℝ := catalan (m + 1) with hA
-  set B : ℝ := catalan (m + 2) with hB
-  set b : ℝ := 3 * A / (m + 3) with hb
+  obtain ⟨A, hA⟩ : ∃ A : ℝ, A = catalan (m + 1) := ⟨_, rfl⟩
+  obtain ⟨B, hB⟩ : ∃ B : ℝ, B = catalan (m + 2) := ⟨_, rfl⟩
+  obtain ⟨b, hb⟩ : ∃ b : ℝ, b = 3 * A / (m + 3) := ⟨_, rfl⟩
+  rw [← hA, ← hB, ← hb]
   have hm3 : (m : ℝ) + 3 ≠ 0 := by positivity
   have hrec : ((m : ℝ) + 3) * B = 2 * (2 * m + 3) * A := by
     have := catalan_rec (m + 1)
@@ -152,7 +152,7 @@ theorem sum_bin_two (m h : ℕ) (hh : h ≤ m) :
     linear_combination this
   have e2 : b * (m + 3) = 3 * A := by
     rw [hb]
-    field_simp
+    exact div_mul_cancel₀ _ hm3
   have e1 : B - A = b * (m + 1) := by
     apply mul_left_cancel₀ hm3
     linear_combination hrec - (m + 1) * e2
@@ -172,10 +172,12 @@ theorem sum_bin_two (m h : ℕ) (hh : h ≤ m) :
     PowerSeries.coeff_C_mul, PowerSeries.coeff_rescale, PowerSeries.coeff_C_mul,
     show m + 2 = (m + 1) + 1 from rfl, PowerSeries.coeff_succ_X_mul, coeff_catX_succ,
     PowerSeries.coeff_one, if_neg (by omega), coeff_marked, coeff_marked] at key
-  have cA : ((catalan (m + 1) : ℕ) : Polynomial ℝ) = Polynomial.C A :=
-    (Polynomial.C_eq_natCast _).symm
-  have cB : ((catalan (m + 1 + 1) : ℕ) : Polynomial ℝ) = Polynomial.C B :=
-    (Polynomial.C_eq_natCast _).symm
+  have cA : ((catalan (m + 1) : ℕ) : Polynomial ℝ) = Polynomial.C A := by
+    rw [hA]
+    exact (Polynomial.C_eq_natCast _).symm
+  have cB : ((catalan (m + 1 + 1) : ℕ) : Polynomial ℝ) = Polynomial.C B := by
+    rw [hB]
+    exact (Polynomial.C_eq_natCast _).symm
   rw [cA, cB] at key
   have g1 := sub_one_mul_geom (Polynomial.X : Polynomial ℝ) (m + 1 + 1 + 1)
   have g2 := sub_one_mul_geom (Polynomial.X : Polynomial ℝ) (m + 1 + 1)
@@ -214,10 +216,9 @@ theorem sum_bin_two (m h : ℕ) (hh : h ≤ m) :
       Polynomial.C_eq_natCast, Polynomial.C_eq_natCast]
   rw [hl, hr] at heq
   have hlt : h < m + 1 := by omega
-  have := congrArg (fun q : Polynomial ℝ => q.coeff h) heq
-  dsimp only at this
-  rw [coeff_sum_X_pow _ _ _ hlt, coeff_sum_X_pow _ _ _ hlt] at this
-  exact this
+  exact (coeff_sum_X_pow (fun k => ∑ t ∈ trees m, (bin 2 t k : ℝ)) (m + 1) h hlt).symm.trans
+    ((congrArg (fun q : Polynomial ℝ => q.coeff h) heq).trans
+      (coeff_sum_X_pow (fun k : ℕ => B - A + b * ((k : ℝ) * (m - k))) (m + 1) h hlt))
 
 end Quadratic
 

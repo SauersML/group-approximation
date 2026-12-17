@@ -18,10 +18,10 @@ open Finset
 
 variable {α : Type*} [Fintype α]
 
-/-- A symmetric transition matrix. -/
+/-- A symmetric transition matrix. (The entries on the diagonal play no role below.) -/
 structure IsWalk (P : Matrix α α ℝ) : Prop where
   symm : ∀ x y, P x y = P y x
-  nonneg : ∀ x y, 0 ≤ P x y
+  nonneg : ∀ x y, x ≠ y → 0 ≤ P x y
   row_sum : ∀ x, ∑ y, P x y = 1
 
 /-- The Dirichlet form for the counting measure. -/
@@ -52,9 +52,14 @@ theorem energy_eq {P : Matrix α α ℝ} (h : IsWalk P) (f : α → ℝ) :
   rw [energy, h4, h1, h2, h3]
   ring
 
+theorem term_nonneg {P : Matrix α α ℝ} (h : IsWalk P) (f : α → ℝ) (x y : α) :
+    0 ≤ P x y * (f x - f y) ^ 2 := by
+  rcases eq_or_ne x y with rfl | hne
+  · rw [sub_self, sq, mul_zero, mul_zero]
+  · exact mul_nonneg (h.nonneg x y hne) (sq_nonneg _)
+
 theorem energy_nonneg {P : Matrix α α ℝ} (h : IsWalk P) (f : α → ℝ) : 0 ≤ energy P f :=
-  div_nonneg (sum_nonneg fun x _ => sum_nonneg fun y _ =>
-    mul_nonneg (h.nonneg x y) (sq_nonneg _)) (by norm_num)
+  div_nonneg (sum_nonneg fun x _ => sum_nonneg fun y _ => term_nonneg h f x y) (by norm_num)
 
 /-- A function that `P` fixes has the same value at two neighbours. -/
 theorem eq_of_fixed {P : Matrix α α ℝ} (h : IsWalk P) {f : α → ℝ} (hf : P.mulVec f = f) {x y : α}
@@ -66,9 +71,8 @@ theorem eq_of_fixed {P : Matrix α α ℝ} (h : IsWalk P) {f : α → ℝ} (hf :
     rw [energy] at h1
     linarith
   have h3 := (sum_eq_zero_iff_of_nonneg fun x _ => sum_nonneg fun y _ =>
-    mul_nonneg (h.nonneg x y) (sq_nonneg (f x - f y))).1 h2 x (mem_univ x)
-  have h4 := (sum_eq_zero_iff_of_nonneg fun y _ =>
-    mul_nonneg (h.nonneg x y) (sq_nonneg (f x - f y))).1 h3 y (mem_univ y)
+    term_nonneg h f x y).1 h2 x (mem_univ x)
+  have h4 := (sum_eq_zero_iff_of_nonneg fun y _ => term_nonneg h f x y).1 h3 y (mem_univ y)
   have h5 := (mul_eq_zero.1 h4).resolve_left hxy.ne'
   exact sub_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h5)
 
@@ -95,7 +99,8 @@ section Basis
 
 variable [DecidableEq α]
 
-theorem inner_eq_sum (x y : EuclideanSpace ℝ α) : inner ℝ x y = ∑ i, x i * y i := by
+omit [DecidableEq α] in
+theorem inner_eq_sum(x y : EuclideanSpace ℝ α) : inner ℝ x y = ∑ i, x i * y i := by
   rw [PiLp.inner_apply]
   exact sum_congr rfl fun i _ => by simp [mul_comm]
 
@@ -117,7 +122,8 @@ theorem exists_eigenbasis {P : Matrix α α ℝ} (h : IsWalk P) :
     simp only [inner_eq_sum] at this
     exact this
 
-/-- Expansion of `∑ f (P g)` in the eigenbasis. -/
+omit [DecidableEq α] in
+/-- A symmetric matrix can be moved to the other factor. -/
 theorem sum_mul_mulVec {P : Matrix α α ℝ} (h : IsWalk P) (f g : α → ℝ) :
     ∑ x, f x * P.mulVec g x = ∑ x, P.mulVec f x * g x := by
   have e : ∀ (u : α → ℝ) x, P.mulVec u x = ∑ y, P x y * u y := fun _ _ => rfl
@@ -206,7 +212,7 @@ theorem secondEigenvalue_lt_one {P : Matrix α α ℝ} (h : IsWalk P)
     rw [← hdef] at hf
     obtain ⟨x, hx⟩ : ∃ x, f x ≠ 0 := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       exact hf0 (funext hcon)
     have hpos : 0 < ∑ x, f x ^ 2 :=
       sum_pos' (fun x _ => sq_nonneg _) ⟨x, mem_univ x, by positivity⟩
@@ -217,7 +223,7 @@ theorem secondEigenvalue_lt_one {P : Matrix α α ℝ} (h : IsWalk P)
     rw [energy_eq h, h1] at h2
     have h3 : secondEigenvalue P ≤ 1 := by
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       nlinarith
     refine lt_of_le_of_ne h3 fun h4 => hx ?_
     rw [h4, one_smul] at hf

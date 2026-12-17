@@ -1,4 +1,4 @@
-# uct-retract, 2026-12-17 03:24: The definition of the UCT class: a direct summand, in the sense of KK, of a commutative algebra with unit; before, algebras such as the CAR algebra were left out
+# uct-retract, 2026-12-17 12:02: The definition of the UCT class: a direct summand, in the sense of KK, of a commutative algebra with unit; before, algebras such as the CAR algebra were left out
 GroupApproximation.Analysis.UniversalCoefficientTheorem GroupApproximation.KK.KasparovTheory.KKRetract.trans GroupApproximation.KK.KasparovTheory.SatisfiesUCT.of_kkRetract GroupApproximation.KK.KasparovTheory.SatisfiesUCT.of_kkEquivalent GroupApproximation.KK.KasparovTheory.kZero_of_satisfiesUCT
 GroupApproximation.Manuscript.NonMF.RelatedTWW.KasparovDegenerate GroupApproximation.Manuscript.NonMF.RelatedTWW.satisfiesUCT_trivialKasparovTheory
 GroupApproximation.Manuscript.NonMF.RelatedTWW.Definitions
@@ -14,4 +14,3 @@ GroupApproximation.Manuscript.NonMF.TWWLanes.TraceKernelInterface.UltraHomDischa
 GroupApproximation.Manuscript.NonMF.TWWLanes.SubclassAnswer.Answer
 GroupApproximation.Manuscript.NonMF.TWWLanes.SubclassAnswer.AFClosedAnswer
 GroupApproximation.Manuscript.NonMF.TWWLanes.SubclassAnswer.CommQDTraceAnswer
-GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ObstructionVanish

@@ -1,3 +1,2 @@
-# zz-limits2, 2026-12-17 02:38: Two proofs outside the hourly build without their raised limits; lands file by file where the build passes
-GroupApproximation.BooneHigman.Metabelian.PureCharPrimeEHighArtinHasseAlg
-GroupApproximation.BooneHigman.Metabelian.SuslinR2IndDilate
+# zz-limits2, 2026-12-17 12:02: Finite commutative algebras from function spaces: the proof without its raised limit
+GroupApproximation.BooneHigman.Metabelian.PureCharPrimeEHighArtinHasseAlg GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_conjB GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_exists_units_of_polyFun

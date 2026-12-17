@@ -1,9 +1,17 @@
-# flipwalk, 2026-12-17 10:53: The flip walk on triangulations of a polygon has a relaxation time of at least n^(3/2) log n
+# flipwalk, 2026-12-17 12:03: The walks on triangulations and on cladograms have relaxation times of at least n^(3/2) log n
+GroupApproximation.FlipWalk.Shape GroupApproximation.FlipWalk.shape
 GroupApproximation.FlipWalk.Statement GroupApproximation.FlipWalk.SlowerThanThreeHalves
 GroupApproximation.FlipWalk.Gap GroupApproximation.FlipWalk.gap_mul_variance_le
 GroupApproximation.FlipWalk.Geometry GroupApproximation.FlipWalk.isFlip_iff
 GroupApproximation.FlipWalk.Flips GroupApproximation.FlipWalk.mem_nb_iff GroupApproximation.FlipWalk.card_nb
 GroupApproximation.FlipWalk.Paths GroupApproximation.FlipWalk.series_path_eq GroupApproximation.FlipWalk.sum_energy
+GroupApproximation.FlipWalk.Profile GroupApproximation.FlipWalk.ProfilesExist
 GroupApproximation.FlipWalk.Catalan GroupApproximation.FlipWalk.sum_bin_two
 GroupApproximation.FlipWalk.Estimates GroupApproximation.FlipWalk.sq_le_variance
 GroupApproximation.FlipWalk.Main GroupApproximation.FlipWalk.slowerThanThreeHalves GroupApproximation.FlipWalk.not_atMostThreeHalves GroupApproximation.FlipWalk.walk_row_sum
+GroupApproximation.FlipWalk.Power GroupApproximation.FlipWalk.slowerByAPower_of_profiles
+GroupApproximation.FlipWalk.CladoStatement GroupApproximation.FlipWalk.RotationSlowerThanThreeHalves
+GroupApproximation.FlipWalk.CladoSplit GroupApproximation.FlipWalk.sum_clads
+GroupApproximation.FlipWalk.CladoSum GroupApproximation.FlipWalk.sum_len GroupApproximation.FlipWalk.sum_side GroupApproximation.FlipWalk.sum_cuts
+GroupApproximation.FlipWalk.CladoMove GroupApproximation.FlipWalk.exists_switch GroupApproximation.FlipWalk.sum_exchange_le GroupApproximation.FlipWalk.eq_of_exchange_invariant
+GroupApproximation.FlipWalk.CladoMain GroupApproximation.FlipWalk.rotationSlowerThanThreeHalves GroupApproximation.FlipWalk.not_rotationAtMostThreeHalves GroupApproximation.FlipWalk.isWalk_rotation

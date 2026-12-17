@@ -1,0 +1,2 @@
+# asph-slice, 2026-12-17 12:02: tool, not to be landed: list the declarations that the theorems of LargeAnswer use
+GroupApproximation.Aspherical.Slice

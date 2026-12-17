@@ -262,7 +262,7 @@ theorem exists_tree (n : ℕ) : ∀ (i : ℕ) (S : Finset (ℕ × ℕ)),
     intro c hc
     have b := hb c hc
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨h1, h2, h3⟩ := hcon
     by_cases h4 : c.1 = i
     · by_cases h5 : c.2 = i + n + 2
@@ -311,6 +311,8 @@ theorem exists_tree (n : ℕ) : ∀ (i : ℕ) (S : Finset (ℕ × ℕ)),
         unfold Cross
         omega
       · exact h4 c (mem_filter.2 ⟨hc, h⟩))
+  have hab : i + (a + b) + 2 = i + a + b + 2 := by omega
+  rw [hab] at hroot hsplit
   refine ⟨l △ r, by rw [numNodes_node, hl, hr], ?_⟩
   ext c
   rw [mem_chords_node, hl, hr, hlS, hrS, mem_filter, mem_filter]
