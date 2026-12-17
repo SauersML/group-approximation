@@ -16,8 +16,8 @@ circle of `y` counterclockwise.  `wallRetract`: this wall is, up to deformation,
 vertices joined to `y`.
 
 `isAsph_QQ`: **for a finite graph the spaces `QQ` are aspherical.**  This is the theorem that the
-complex of a right-angled Artin group is aspherical.  The proof is an induction with the wall lemma.  Loops
-inject because one can forget coordinates.  No group and no normal form occurs.
+complex of a right-angled Artin group is aspherical.  The proof is an induction with the wall
+lemma.  Loops inject because one can forget coordinates.  No group and no normal form occurs.
 -/
 
 namespace GroupApproximation.Aspherical
