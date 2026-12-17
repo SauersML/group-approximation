@@ -20,6 +20,19 @@ of `2`.
 * At a high level they agree for few `x`, for some `w` (`exists_measureReal_eq_le`).
 * From one level to the next the measure of agreement grows only by a small number, and the sum of
   these numbers is small (`Link.measureReal_agree_le_add`).
+
+## Earlier work
+
+The nearest earlier statement known to us is part 2 of Proposition 4.2.1 of A. M. Vershik, *Four
+definitions of the scale of an automorphism*, Funct. Anal. Appl. 7 (1973), 169-181.  It is stated
+there; we found no printed proof.  For every ergodic `T` and all `r₁, r₂, …` there is an ergodic `S`
+such that no conjugate of `S` has the form `x ↦ T ^ t(x) x` with `μ(|t| > qₙ) = o(1 / qₙ)`, where
+`qₙ = r₁ ⋯ rₙ`.  This is about one cocycle and another kind of bound.  It does not imply the
+theorems of this file: if `φ` grows slowly, then `φ(|t|)` can be integrable without such a bound.
+
+Vershik's example of a dyadic sequence of measurable partitions that is not standard (Soviet Math.
+Dokl. 11 (1970), 1007-1011; known to us from Vershik's survey arXiv:1705.06619, Section 6.2) is
+related.  The proof here does not use it.
 -/
 
 open Filter Finset MeasureTheory

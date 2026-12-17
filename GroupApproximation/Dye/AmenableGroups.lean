@@ -13,6 +13,9 @@ finite subsets of the group.
 
 With `noRateForGroupsWithOdometerOrbits` it follows that no infinite, finitely generated amenable
 group has a common rate for its free ergodic actions (`noRateForGroup_of_isAmenable`).
+
+For single transformations the nearest earlier statement known to us is due to A. M. Vershik (1973).
+The header of `Main` quotes it and says why it does not imply the theorem there.
 -/
 
 namespace NoQuantitativeDye
