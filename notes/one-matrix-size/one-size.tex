@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdftitle={One matrix size for all graph manifold groups}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\CC}{\mathbb C}\newcommand{\RR}{\mathbb R}\newcommand{\QQ}{\mathbb Q}
+\DeclareMathOperator{\GL}{GL}\DeclareMathOperator{\SO}{SO}\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\End}{End}\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\Reg}{Reg}
+\newcommand{\inv}{^{-1}}\newcommand{\eb}{{\bar e}}\newcommand{\la}{\lambda}
+\newcommand{\hd}[1]{\paragraph{#1}}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex plus .4ex minus .2ex}{-.8em}{\normalfont\bfseries}}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt}
+\definecolor{own}{RGB}{200,220,238}\definecolor{oth}{RGB}{247,222,176}
+\begin{document}
+\title{\vspace{-2.5em}One matrix size for all graph manifold groups}
+\author{[author]}
+\date{December 2026\vspace{-1em}}
+\maketitle
+
+{\small\noindent\textbf{Abstract.} We show that there is a number $N$ such that the fundamental group of every closed graph manifold, and of every compact Seifert fibred $3$-manifold, embeds in $\GL_N(\CC)$. More generally this holds for all closed $3$-manifolds that have no prime summand with both a nontrivial JSJ decomposition and a hyperbolic piece. This answers, outside this last class, a question of Button, of Aschenbrenner, Friedl and Wilton, and of Friedl, Gill and Tillmann. The main step constructs representations of Seifert pieces, in a dimension that does not depend on the piece, whose restrictions to a boundary torus look the same from both sides of the torus.\par
+\smallskip\noindent Written by AI agents. Not peer reviewed, and not checked by a human expert.\par}
+
+\section{The question and the result}
+
+The fundamental group of every compact $3$-manifold is linear: it embeds in $\GL_n(\CC)$ for some $n$. The last case, closed graph manifolds, was settled in 2026 by Wise~\cite{Wise} and by Wu and Ye~\cite{WY}. Can $n$ be chosen once for all manifolds? This has been asked several times.
+\begin{itemize}
+\item Button~\cite{Button}, 2012: ``is there $n\in\mathbb N$ such that all finitely generated $3$-manifold groups embed in $\GL(n,\CC)$?'' He showed that $n=4$ is too small.
+\item Aschenbrenner, Friedl and Wilton~\cite[Question 9.14]{AFW}: ``Does there exist an $n$ such that every finitely generated $3$-manifold group has a faithful representation in $\GL(n,\RR)$?'' They add that this is not even known for Seifert fibred manifolds.
+\item Friedl, Gill and Tillmann~\cite[Question 1.5]{FGT}, 2017, ask it for compact manifolds and $\GL(n,\CC)$.
+\item The K3 problem list~\cite[Problem 3.37(b)]{K3}, 2026: ``can one bound the dimension of a faithful linear representation?'' Remark~2 there says of Seifert fibred spaces that ``it does not appear to be known whether there is a universal upper bound on the dimension of such a representation''.
+\end{itemize}
+
+A closed orientable irreducible $3$-manifold is \emph{geometric}, or a \emph{graph manifold} (all pieces of its JSJ decomposition are Seifert fibred), or \emph{mixed} (not geometric, and at least one piece is hyperbolic).
+
+\begin{theorem}\label{main}
+There is a number $N$ such that $\pi_1(M)$ embeds in $\GL_N(\CC)$ for every closed $3$-manifold $M$ without mixed prime summands. (If $M$ is not orientable, this refers to the summands of its orientable double cover.)
+\end{theorem}
+
+The proof gives $N=2(36\cdot504^2\cdot49+1)$, about $9\cdot10^8$; we made no attempt to make it small. Since $\GL_N(\CC)\subset\GL_{2N}(\RR)$, there is also one size over the real numbers. A compact manifold is a retract of its double, so the theorem covers compact graph manifolds whose boundary consists of tori, and all compact Seifert fibred manifolds.
+
+\hd{What was known.} Wise and Wu--Ye pass to a finite cover in which all pieces are products $\Sigma\times S^1$ with $\Sigma$ of positive genus. For manifolds of this kind Wu and Ye~\cite[Proposition 3.8]{WY} have the uniform size $73$, and Wise has the size $5$ if every $\Sigma$ has an even number of boundary circles. The index of the cover depends on the manifold, and so does the size for the whole group. We do not pass to a cover. Our gluing step is the degree argument of Wise, which goes back to Shalen~\cite{Shalen}; related criteria are due to Douba and Tsouvalas~\cite{DT}. What we add are representations of the original Seifert pieces, in one dimension for all of them. In searches of the arXiv and of the web we found no earlier bound that covers all Seifert fibred manifolds.
+
+\hd{The idea.} Let $P\cong\ZZ^2$ be the group of a torus between two Seifert pieces. The hyperbolic structure on the base of the first piece gives a representation of its group in which the own fibre acts trivially on $P$ and the fibre of the neighbour is unipotent. To glue, we also need the opposite: the own fibre unipotent and the fibre of the neighbour trivial. For small pieces, such as the exterior of the trefoil, this is usually impossible on its own. It becomes possible if every torus also carries many copies of the regular representation of the finite group $P/7P$. Such representations exist in the fixed dimension $504$, by theorems of Crawley-Boevey and Shaw. They have enough first cohomology, and a cup product in it removes the obstruction. And the regular representation looks the same from both sides.
+
+\begin{remark}[on all $3$-manifolds]
+Mixed manifolds are not covered, and for them \emph{the question stays open}. By classical arguments the following are equivalent: (a) the fundamental group of every $3$-manifold, compact or not, is linear over some field; (b) there is one $N$ such that the fundamental group of every mixed manifold embeds in $\GL_N(\CC)$. So a negative answer to the question would give an open $3$-manifold whose group is not linear. We give the argument at the end of Section~\ref{rest}.
+\end{remark}
+
+\hd{Conventions.} We write $=$ for isomorphic representations. A countable group that embeds in $\GL_N(k)$, with $k$ of characteristic $0$, embeds in $\GL_N(\CC)$, because a countable field of characteristic $0$ embeds in $\CC$. For $P\cong\ZZ^2$ and a nonzero homomorphism $h\colon P\to\CC$ let $E_r(h)$ be the representation $p\mapsto\exp(h(p)J_r)$, where $J_r$ is a nilpotent Jordan block of size $r$. Then $E_r(ch)=E_r(h)$ for $c\ne0$, $E_r(h)$ is self-dual, and $E_2(h)\otimes E_2(h)=E_3(h)+1$. Let $\Reg$ be the regular representation of $P/7P$, of dimension $49$. It is self-dual, it does not change under automorphisms of $P$, and $\Reg\otimes\Reg=49\Reg$.
+
+\section{Finite order at the cusps}\label{finite}
+
+In this section and the next, $G$ is the fundamental group of an orientable Seifert manifold whose base is an orientable hyperbolic orbifold of genus $g$ with cone points of orders $\alpha_1,\dots,\alpha_r$ and $k$ boundary circles. So $G$ has generators $a_j,b_j,x_i,c_e,z$, where $z$ is central, and the relations
+\begin{equation}\label{pres}
+x_i^{\alpha_i}z^{\beta_i}=1,\qquad [a_1,b_1]\cdots[a_g,b_g]\,x_1\cdots x_r\,c_1\cdots c_k=z^b,
+\end{equation}
+with $b=0$ unless $r=k=0$. The boundary groups are $P_e=\langle c_e,z\rangle\cong\ZZ^2$.
+
+\begin{proposition}[Crawley-Boevey, Shaw]\label{ds}
+Let $D_1,\dots,D_q$ be conjugacy classes of diagonalizable matrices in $\GL_D(\CC)$ whose determinants have product $1$. Let $\mu_s$ be the largest multiplicity of an eigenvalue of $D_s$. If $D-\mu_s\ge2$ for all $s$ and $\sum_s(D-\mu_s)>2D$, then there are $A_s\in D_s$ with $A_1\cdots A_q=1$ that have no common invariant subspace other than $0$ and $\CC^D$.
+\end{proposition}
+\begin{proof}
+Order the eigenvalues of each class by decreasing multiplicity. Let $\alpha$ be the dimension vector on the star-shaped graph with $D$ at the centre and, along the arm of $D_s$, the numbers that remain when the multiplicities are subtracted from $D$ one after the other. Let $(\cdot,\cdot)$ be the symmetric form of the graph, $p(\alpha)=1-\frac12(\alpha,\alpha)$, and $\epsilon_0$ the basis vector of the centre. By \cite[Theorem 1.1]{CBS} it is enough that $\alpha$ is a positive root and that $p(\alpha)>p(\beta)+p(\gamma)+\cdots$ for all decompositions $\alpha=\beta+\gamma+\cdots$ into at least two positive roots. The arms decrease strictly, with steps that do not increase, and $(\alpha,\epsilon_0)=2D-\sum(D-\mu_s)<0$ at the centre. So $\alpha$ is in the fundamental region, and it is a positive root. By \cite[Theorem 8.1]{CB} the inequality can fail only in three cases. In the first, the support is extended Dynkin and $\alpha$ is a multiple of its imaginary root; then $(\alpha,\epsilon_0)=0$. In the second, two neighbouring entries are $1$; the arms exclude this. In the third, an entry $1$ is next to an extended Dynkin graph on which $\alpha$ is a multiple of its imaginary root. This graph contains the centre and, as $D-\mu_s\ge2$, all neighbours of the centre, so again $(\alpha,\epsilon_0)=0$.
+\end{proof}
+
+Fix $d=504=7\cdot72$.
+
+\begin{lemma}\label{fin}
+Let $\zeta^7=1$, and $\zeta=1$ if $k=0$. There is an irreducible representation $F_\zeta$ of $G$ of dimension $d$ with $z=\zeta$ in which every $x_i$ is diagonalizable, and every $c_e$ is diagonalizable with each seventh root of unity as an eigenvalue of multiplicity $72$. If $k\ge1$, there is also a representation $F''$ of dimension $d-1$ with $z=1$ in which every $c_e$ has these eigenvalues, with one eigenvalue $1$ less.
+\end{lemma}
+\begin{proof}
+Let $D=d$, or $D=d-1$ for $F''$, where $\zeta=1$. We choose the eigenvalues.
+
+\emph{For $x_i$.} Fix $\theta$ with $\theta^{\alpha_i}=\zeta^{-\beta_i}$. The eigenvalues shall be $\theta w$ with $w$ in the group $W$ of roots of unity of order dividing $\alpha_i$, and they shall have product $1$. As $\theta^D\in W$ (if $D=d$, because $7\mid d$), we need $D$ elements of $W$ with a prescribed product. Write $D=q\alpha_i+s$ with $0\le s<\alpha_i$. If $s>0$, take every element of $W$ $q$ times and $s$ different ones once more; the sums of $s$ different residues modulo $\alpha_i$ take all values. If $s=0$, take every element $q$ times and, if necessary, replace one of them by another. So the multiplicities are at most $\lceil D/\alpha_i\rceil+1$.
+
+\emph{For $c_e$}, as in the statement; the determinant is $1$. \emph{If $g\ge1$}, add two more classes: one with $D$ different eigenvalues, and the class of the inverses.
+
+The product of all determinants is $1$, and $\zeta^b=1$. For $D=504$, the numbers $D-\mu_s$ are at least $251,335,377,402,431$ for the orders $\alpha_i=2,3,4,5,7$, they do not decrease with $\alpha_i$, and they are $432$ for $c_e$. For $D=503$ they are at least $250$ and $334$ for the orders $2$ and $3$, and $431$ for $c_e$. We check $\sum(D-\mu_s)>2D$.
+\begin{itemize}
+\item If $g\ge1$, the two additional classes give $2D-2$, and there is another class; if $r=k=0$, then $g\ge2$, and we use two such pairs.
+\item If $g=0$, $k=0$, $r=3$, the orders are at least $(2,3,7)$, $(2,4,5)$ or $(3,3,4)$ in every place, and the sums are at least $1017,1030,1047>1008$. If $r=4$, not all orders are $2$, and the sum is at least $3\cdot251+335$. If $r\ge5$ it is at least $5\cdot251$.
+\item If $g=0$, $k=1$, then $r\ge3$, or $r=2$ and the orders are not $(2,2)$. In the second case the sum is at least $251+335+432=1018>1008$, and $250+334+431=1015>1006$ for $D=503$. In the first case it is larger.
+\item If $g=0$, $k=2$, then $r\ge1$, and the sum is at least $2\cdot431+250$. If $k\ge3$ it is at least $3\cdot431$.
+\end{itemize}
+Proposition~\ref{ds} gives an irreducible tuple with product $1$. For $g=0$ this is the representation. For $g\ge1$ let $y_1,y_2$ be the elements of an additional pair, at the beginning of the product. As $y_2$ is conjugate to $y_1\inv$, there is $b_1$ with $y_1y_2=y_1b_1y_1\inv b_1\inv$. Put $a_1=y_1$, treat a second pair in the same way, and let the other handles act trivially.
+\end{proof}
+
+On $P_e$ the representation $F_\zeta$ is the sum of all characters of $P_e/7P_e$ with $z=\zeta$, each $72$ times. So for $k\ge1$
+\begin{equation}\label{reg}
+\textstyle\sum_{\zeta}F_\zeta|_{P_e}=72\Reg,\qquad\text{and}\quad F:=1+F''+\sum_{\zeta\ne1}F_\zeta\ \text{ also has }\ F|_{P_e}=72\Reg .
+\end{equation}
+
+\section{Unipotents with prescribed values}\label{unip}
+
+For $X,Y,C\in\End(\CC^d)$ let $U(X,Y,C)=\begin{pmatrix}1&X&C\\0&1&Y\\0&0&1\end{pmatrix}$, a matrix of size $3d$.
+
+\begin{lemma}\label{key}
+Let $t\in\CC$, and for every $e$ let $h_e\colon P_e\to\CC$ be a homomorphism with $h_e(z)=t$. For $\zeta$ as in Lemma~\ref{fin} there is a representation $\rho$ of $G$ of dimension $3d$ with $\rho(z)=\zeta\,U(0,0,t)$ whose restriction to every $P_e$ is conjugate to $p\mapsto U(0,0,h_e(p))F_\zeta(p)$, that is, equal to $E_2(h_e)\otimes F_\zeta+F_\zeta$ if $h_e\ne0$.
+\end{lemma}
+
+The values $h_e(c_e)$ are free. Without the middle block, that is, for $E_2(h_e)$ alone, they would have to satisfy one linear equation, given by the long relation in~\eqref{pres}.
+
+\begin{proof}
+Write $F=F_\zeta$, and also $F(s)$ for the block diagonal matrix with three blocks $F(s)$. Let $A=\End(\CC^d)$, on which $G$ acts by conjugation through $F$. We write this action as $s\cdot X$. It factors through the quotient $\Delta$ of $G$ by $z$ and all $c_e^7$, which is the group of a closed hyperbolic orbifold: a hyperbolic orbifold with cusps stays hyperbolic if the cusps become cone points of order $7$. Over $\CC$, $\Delta$ satisfies Poincar\'e duality in dimension $2$, and $A$ is self-dual by the trace form. As $F$ is irreducible, $H^0(\Delta;A)=\CC$, so $H^2(\Delta;A)=\CC$. The Euler characteristic of $A$ is
+\[ \textstyle\chi=(2-2g)d^2-\sum_s\bigl(d^2-\dim A^s\bigr),\qquad s\in\{x_1,\dots,x_r,c_1,\dots,c_k\}. \]
+As $\dim A^s\le d\mu_s$, the inequality $\sum(d-\mu_s)>2d$ gives $\chi<0$ if $g=0$, and $\chi<0$ is clear if $g\ge1$. So $\dim H^1(\Delta;A)=2-\chi>0$, and by duality there are cocycles $X,Y\colon\Delta\to A$ with $\tr(X\cup Y)\ne0$ in $H^2(\Delta;\CC)=\CC$.
+
+\emph{The generators.} Let $s$ be some $x_i$ or $c_e$. It has finite order in $\Delta$, so there are $X_s,Y_s\in A$ with $X(s)=X_s-s\cdot X_s$ and $Y(s)=Y_s-s\cdot Y_s$. Choose any $C_s\in A$ and put $u_s=U(X_s,Y_s,C_s)$. Then $u_sF(s)u_s\inv=U(X(s),Y(s),*)F(s)$. Let
+\begin{align*}
+\rho(z)&=\zeta U(0,0,t), & \rho(x_i)&=u_{x_i}F(x_i)u_{x_i}\inv\,U(0,0,-\tfrac{\beta_i}{\alpha_i}t),\\
+\rho(a_j)&=U(X(a_j),Y(a_j),*)F(a_j), & \rho(c_e)&=u_{c_e}F(c_e)u_{c_e}\inv\,U(0,0,h_e(c_e)),
+\end{align*}
+and $\rho(b_j)$ like $\rho(a_j)$, with any entries $*$. Scalar entries in the corner are central here. So $\rho(x_i)^{\alpha_i}\rho(z)^{\beta_i}=1$, and $\rho|_{P_e}$ is as required. Only the long relation is left. As $X$ and $Y$ are cocycles and $F(z^b)=1$, the product $[\rho(a_1),\rho(b_1)]\cdots\rho(c_k)$ is $U(0,0,Q)$ for some $Q\in A$. It has to be $\rho(z)^b$, so we need $Q=bt$.
+
+\emph{$Q$ can be made scalar.} If we change the $C_s$ and the entries $*$, then $Q$ changes by an arbitrary element of $\sum_w(1-w)A$, where $w$ runs over $usu\inv$ for $s=x_i,c_e$ and over $u\,aba\inv u\inv$ and $(ua)\,ba\inv b\inv(ua)\inv$ for the handles $[a,b]$; here $u$ is the part of the long relation before $s$ or $[a,b]$. These $w$ generate $G$ modulo $z$. As $(1-ww')B=(1-w)(w'\cdot B)+(1-w')B$, the sum is the span of all $(1-w)A$, $w\in G$. Its annihilator under the trace form is $A^G=\CC$, so it is the space of matrices of trace $0$. Hence we can reach $Q=q\in\CC$, and $q=\tr(Q)/d$ does not depend on these choices.
+
+\emph{$Q$ can be made equal to $bt$.} We have
+\[ \textstyle d(q-bt)=d\Bigl(\sum_eh_e(c_e)-t\sum_i\frac{\beta_i}{\alpha_i}-bt\Bigr)+\kappa(X,Y), \]
+where $\kappa(X,Y)$ is the trace of the corner for $t=0$, $h=0$. In this case the pairs of $U(X(s),Y(s),*)$ and the image of $s$ satisfy all relations of $\Delta$ except the long one, in the semidirect product of the group of all $U(X,Y,C)$ with $\Delta$. So $\kappa(X,Y)$ is, up to a nonzero factor, the value of $\tr(X\cup Y)$ on the fundamental class, and $\kappa(X,Y)\ne0$. If we replace $X$ by $\la X$, then $\kappa$ is multiplied by $\la$ (conjugate by the block matrix $\operatorname{diag}(\la,1,1)$). So $q=bt$ for a suitable $\la$.
+\end{proof}
+
+For $k\ge1$ let $W(h)$ be the sum of these representations over all $\zeta$ with $\zeta^7=1$. By \eqref{reg}, if $h_e\ne0$,
+\begin{equation}\label{W}
+W(h)|_{P_e}=72\,(E_2(h_e)+1)\Reg,\qquad (W(h)\otimes W(h)^*)|_{P_e}=504^2\,(E_3(h_e)+2E_2(h_e)+2)\Reg ,
+\end{equation}
+because $72^2\cdot49=504^2$.
+
+\section{Types that look the same from both sides}\label{types}
+
+Let $M$ be a closed orientable irreducible graph manifold that is not geometric. We cut it along its JSJ tori. A vertex $v$ of the resulting graph is a piece with group $G_v$, and an oriented edge $e$ from $v$ to $w$ is a boundary torus of the piece $v$ that is glued to a boundary torus of $w$; $\eb$ is the same edge backwards. Let $P_e\subset G_v$ be the group of this torus. There are two kinds of pieces:
+\begin{itemize}
+\item pieces whose base orbifold $O_v$ is hyperbolic, perhaps not orientable, with fibre $z_v$;
+\item twisted interval bundles over the Klein bottle. Here the only boundary group $P$ has index $2$ in $G_v$. Two such pieces are not glued to each other, because then $M$ would be geometric.
+\end{itemize}
+
+\hd{Two homomorphisms for each torus.} If $O_v$ is hyperbolic, let $\eta_e\colon P_e\to\QQ$ be a nonzero homomorphism with $\eta_e(z_v)=0$. It is unique up to a factor. If the piece $w$ at the other end is of the second kind, let $\theta$ be conjugation by an element of $G_w$ outside $P$, and $\eta_\eb=\eta_e\circ\theta$. In both cases $\eta_\eb(z_v)\ne0$, since the fibre $z_v$ does not match a fibre of $w$; the eigenvectors of $\theta$ are the fibres of the two Seifert fibrations of the twisted interval bundle. We want representations $V_v$ of all $G_v$ whose restriction to every $P_e$ is
+\[ T_e=2\cdot504^2\bigl(E_3(\eta_e)+E_3(\eta_\eb)+2E_2(\eta_e)+2E_2(\eta_\eb)+4\bigr)\Reg . \]
+This is symmetric in $e$ and $\eb$. Its dimension is $N_0=2\cdot504^2\cdot18\cdot49=36\cdot504^2\cdot49$.
+
+\hd{Hyperbolic base.} The isometry group of the hyperbolic plane, including the isometries that reverse the orientation, is $\SO(2,1)$. Let $R_v\colon G_v\to\SO(2,1)$ be the holonomy of a complete hyperbolic structure of finite area on the interior of $O_v$. Its kernel is $\langle z_v\rangle$. On $P_e$ the fibre acts trivially and the boundary circle is parabolic, so $R_v|_{P_e}=E_3(\eta_e)$.
+
+The centralizer $G_v^0$ of $z_v$ has index $1$ or $2$ in $G_v$, and it is a group as in Section~\ref{finite}. For a representation $B$ of $G_v^0$ let $I(B)$ be the induced representation of $G_v$ if the index is $2$, and $B+B$ otherwise. On $G_v^0$ we take $F$ from \eqref{reg}, $W'=W(\eta_\eb)$, where we choose the factors such that $\eta_\eb(z_v)=1$ for all $e$, and $W''=W(\eta_e)$, where $\eta_e(z_v)=0$ for all $e$. If the index is $2$, every boundary circle of $O_v$ has two lifts, with groups $P_e$ and $\gamma\inv P_e\gamma$ for some $\gamma\in G_v\setminus G_v^0$. For the second one we take the homomorphisms $p\mapsto-\eta_\eb(\gamma p\gamma\inv)$ and $p\mapsto\eta_e(\gamma p\gamma\inv)$. As $\gamma z_v\gamma\inv=z_v\inv$, their values at $z_v$ are again $1$ and $0$. The restriction of $I(B)$ to $P_e$ is the sum of $B|_{P_e}$ and of $B|_{\gamma\inv P_e\gamma}$, transported to $P_e$ by $\gamma$. Both parts have the same type, because a sign does not change $E_r(h)$. With $a=72\cdot49$, so that $72a=504^2$, put
+\[ V_v=R_v\otimes I(F)^a\,+\,I(W'\otimes W'^*)\,+\,I(W'')^{2a}. \]
+By \eqref{reg} and \eqref{W} the three summands restrict to $P_e$ as $2\cdot504^2\Reg$ times
+\[ E_3(\eta_e),\qquad E_3(\eta_\eb)+2E_2(\eta_\eb)+2,\qquad 2E_2(\eta_e)+2 . \]
+So $V_v|_{P_e}=T_e$. The representation $V_v$ is faithful, since $R_v$ has kernel $\langle z_v\rangle$, and $z_v$ has infinite order on the second summand. As $F$ contains the trivial representation, so does $I(F)$. Hence
+\begin{equation}\label{split}
+V_v=R_v+V_v'\qquad\text{for a representation $V_v'$ of $G_v$.}
+\end{equation}
+
+\hd{Second kind.} Let $w$ be of the second kind and $e$ the edge that ends at $w$. Let $V_w$ be twice the representation induced from the representation $504^2(E_3(\eta_e)+2E_2(\eta_e)+2)\Reg$ of $P$. Its restriction to $P$ is $T_e$. It is faithful on $P$, since $\eta_e$ and $\eta_\eb$ are not proportional, and an element outside $P$ exchanges the two summands of an induced representation.
+
+\section{Gluing}\label{glue}
+
+\hd{Vectors that see the edge groups.} Let $O_v$ be hyperbolic, and let $e$ start at $v$. Let $\ell_e\in R_v$ be a nonzero isotropic vector fixed by $P_e$, and $\ell_e^*=\langle\ell_e,\cdot\rangle$ the corresponding functional on $R_v$, extended by $0$ to $V_v'$. If $f$ also starts at $v$ and $h\in G_v$, then
+\begin{equation}\label{see}
+\ell_e^*(h\ell_f)=0\iff e=f\text{ and }h\in P_e .
+\end{equation}
+Indeed, two isotropic vectors in $\RR^{2,1}$ are orthogonal only if they are proportional. So $h$ takes the cusp of $f$ to the cusp of $e$, and the stabilizer of the cusp of $e$ is $P_e$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.6pt]
+\foreach \x/\n in {0/v,7/w} {
+ \draw[rounded corners=2pt] (\x-.2,-.2) rectangle (\x+2.7,3.35);
+ \node at (\x+1.25,3.65) {$V_\n$};}
+\draw[fill=own] (0,2.3) rectangle (2.5,3.15); \node at (1.25,2.72) {$R_v\ni\ell_e$};
+\draw[fill=oth] (0,1.15) rectangle (2.5,2); \node at (1.25,1.57) {$L_e$};
+\draw[fill=black!6] (0,0) rectangle (2.5,.85); \node at (1.25,.42) {rest};
+\draw[fill=oth] (7,2.3) rectangle (9.5,3.15); \node at (8.25,2.72) {$L_\eb$};
+\draw[fill=own] (7,1.15) rectangle (9.5,2); \node at (8.25,1.57) {$R_w\ni\ell_\eb$};
+\draw[fill=black!6] (7,0) rectangle (9.5,.85); \node at (8.25,.42) {rest};
+\foreach \y in {2.72,1.57,.42} \draw[->] (6.7,\y)--(2.8,\y);
+\node[above] at (4.75,2.72) {$C_e$};
+\node[left] at (-.3,2.72) {\small invariant under $G_v$}; \node[right] at (9.8,1.57) {\small invariant under $G_w$};
+\node[left] at (-.3,1.57) {\small invariant under $P_e$}; \node[right] at (9.8,2.72) {\small invariant under $P_e$};
+\end{tikzpicture}
+\caption{The gluing map of a torus. The hyperbolic part $R_w$ of one side goes into the part $V_v'=L_e+{}$rest of the other side. On $R_v$ the fibre of $v$ acts trivially and the fibre of $w$ is unipotent; on $L_e$ it is the other way round.}\label{fig}
+\end{figure}
+
+\hd{The gluing maps.} Let $e$ go from $v$ to $w$. As $V_v$ and $V_w$ both restrict to $T_e$, there are isomorphisms $C_e\colon V_w\to V_v$ of representations of the edge group. We choose them with $C_\eb=C_e\inv$ and as follows.
+\begin{itemize}
+\item \emph{If both bases are hyperbolic} (Figure~\ref{fig}): on the edge group, $V_v'$ has a direct summand $L_e=E_3(\eta_\eb)$, and $V_w'$ has a direct summand $L_\eb=E_3(\eta_e)$. Let $C_e$ map $R_w$ to $L_e$, $L_\eb$ to $R_v$, and the rest to the rest. The rests are isomorphic by the theorem of Krull and Schmidt.
+\item \emph{If $w$ is of the second kind:} $V_w$ has a direct summand that is induced from the trivial representation of $P$. It has a basis $u_1,u_2$, fixed by $P$ and exchanged by the elements outside $P$. In a complementary summand choose, for the group $P$, a direct summand $L_\eb=E_3(\eta_e)$. Let $C_e$ map $L_\eb$ to $R_v$ and a complement of $L_\eb$ that contains $u_1,u_2$ to $V_v'$.
+\end{itemize}
+
+\hd{The shears.} For every unoriented edge we choose an orientation $e$, ending at the piece of the second kind if there is one, and independent variables $\la,\mu,\la',\mu'$ (with index $e$). If both bases are hyperbolic, let
+\[ x_e=\la\,\ell_e+\mu\,C_e\ell_\eb,\qquad \varphi_e=\la'\,\ell_e^*+\mu'\,\ell_\eb^*C_e\inv . \]
+If $w$ is of the second kind, let $u_2^*$ be the coordinate of $u_2$, which is $0$ on $u_1$ and on the complementary summand, and let
+\[ x_e=\la\,\ell_e+\mu\,C_eu_1,\qquad \varphi_e=\la'\,\ell_e^*+\mu'\,u_2^*C_e\inv . \]
+In both cases put $x_\eb=C_e\inv x_e$ and $\varphi_\eb=\varphi_eC_e$. All these vectors and functionals are fixed by the edge group. Moreover $\varphi_ex_e=0$, because $\ell_e^*(\ell_e)=0$, $\ell_\eb^*(\ell_\eb)=0$, $u_2^*(u_1)=0$, and the mixed terms belong to different summands.
+
+\begin{lemma}\label{pair}
+Let $e,f$ start at $v$, and let $h\in G_v$. If $\varphi_eh\,x_f=0$, then $e=f$ and $h\in P_e$.
+\end{lemma}
+\begin{proof}
+Let $O_v$ be hyperbolic. The two summands in \eqref{split} are invariant under $G_v$, so there are no mixed terms, and $\varphi_eh\,x_f$ is a sum of two monomials in the variables with complex coefficients. One of them has the coefficient $\ell_e^*(h\ell_f)$. The two monomials are different, also for $f=\eb$, where they are $\la'\mu$ and $\mu'\la$ up to order. So $\ell_e^*(h\ell_f)=0$, and we use \eqref{see}. If $v$ is of the second kind, then $e=f$, and for $h\notin P$ the monomial $\mu'\mu$ has the coefficient $u_2^*(hu_1)=1$.
+\end{proof}
+
+\hd{The degree argument.} Let $u$ be one more variable, choose signs with $\varepsilon_\eb=-\varepsilon_e$, and put
+\[ X_e=(1+\varepsilon_eu\,x_e\varphi_e)C_e=C_e+\varepsilon_eu\,x_e\varphi_\eb . \]
+Then $X_\eb=X_e\inv$, because $\varphi_ex_e=0$, and $X_e$ is an isomorphism of representations of the edge group, like $C_e$. So the $V_v$ and the $X_e$ define a representation of $\pi_1(M)$, the fundamental group of the graph of groups, of dimension $N_0$ over a field of rational functions.
+
+It is faithful. Let $1\ne g\in\pi_1(M)$, written as a path $g=h_0e_1h_1e_2\cdots e_nh_n$ with the least possible number $n$ of edges. If $n=0$, then $g$ acts nontrivially, because the $V_v$ are faithful. Let $n\ge1$. For no $i$ we have $e_{i+1}=\eb_i$ and $h_i\in P_{\eb_i}$, since otherwise the path could be shortened. So $\varphi_{\eb_i}h_ix_{e_{i+1}}\ne0$ by Lemma~\ref{pair}. The coefficient of $u^n$ in the matrix of $g$ is
+\[ \pm\,h_0x_{e_1}\,(\varphi_{\eb_1}h_1x_{e_2})\cdots(\varphi_{\eb_{n-1}}h_{n-1}x_{e_n})\,\varphi_{\eb_n}h_n\ne0 , \]
+so $g$ acts nontrivially. This proves Theorem~\ref{main} for all graph manifolds that are not geometric, with size $N_0$.
+
+\section{The other manifolds}\label{rest}
+
+\hd{Geometric manifolds.} Let $M$ be closed, orientable and geometric. For seven of the eight geometries the isometry group of the model space is a linear Lie group that contains $\pi_1(M)$, so one small size is enough. In the remaining geometry, that of the universal cover of $\SL_2(\RR)$, $M$ is Seifert fibred over a closed hyperbolic orbifold with holonomy $R\colon\pi_1(M)\to\SO(2,1)$, whose kernel is generated by the fibre $z$. Lemma~\ref{key} with $k=0$, $\zeta=1$, $t=1$ gives a representation of the centralizer of $z$, of dimension $3d$, in which $z$ is unipotent and not $1$. The centralizer has index at most $2$. So $R$ plus the induced representation is faithful, of dimension at most $3+6d<N_0$.
+
+\begin{lemma}[going back to Nisnevich]\label{free}
+Let $A_1,A_2,\dots$ be countably many countable subgroups of $\GL_n(\CC)$, $n\ge2$. Their free product embeds in $\GL_{n+1}(\CC)$.
+\end{lemma}
+\begin{proof}
+Embed $\GL_n$ in $\GL_{n+1}$ by adding an entry $1$. Now no $a\ne1$ in $A_i$ is scalar. Choose, one after the other, vectors $x_i$ and covectors $\varphi_i$ with $\varphi_ix_i=0$, with $\varphi_iax_i\ne0$ for all $1\ne a\in A_i$, and $\varphi_ix_j\ne0$ for $i\ne j$. This is possible, because the pairs $(x,\varphi)$ with $\varphi x=0$ form an irreducible variety, and countably many proper closed subsets have to be avoided. Let $s$ be a variable and $g_i=1+s\,x_i\varphi_i$. For $1\ne a\in A_i$ the matrix $g_iag_i\inv$ has degree $2$ in $s$ with leading coefficient $-(\varphi_iax_i)\,x_i\varphi_i$. So a product of $m$ such matrices, with indices $i_1,\dots,i_m$ and neighbours different, has degree $2m$: its leading coefficient is a nonzero multiple of $(\varphi_{i_1}x_{i_2})\cdots(\varphi_{i_{m-1}}x_{i_m})\,x_{i_1}\varphi_{i_m}$. Hence the groups $g_iA_ig_i\inv$ generate their free product.
+\end{proof}
+
+\hd{End of the proof of Theorem~\ref{main}.} Let $M$ be closed and orientable without mixed summands. Then $\pi_1(M)$ is a free product of groups $\ZZ$ and of groups of irreducible manifolds, all contained in $\GL_{N_0}(\CC)$. By Lemma~\ref{free} it embeds in $\GL_{N_0+1}(\CC)$. If $M$ is not orientable, we induce from the orientable double cover. So $N=2(N_0+1)$ is enough. \qed
+
+\hd{Proof of the remark in Section 1.} Suppose that (b) holds. Then, by the theorem, by Lemma~\ref{free} and by passing to doubles and orientable double covers, there is one $N$ such that the group of every compact $3$-manifold embeds in $\GL_N(\CC)$. Let $H$ be a finitely generated subgroup of the group of a $3$-manifold. By Scott~\cite{Scott}, $H$ is the group of a compact $3$-manifold, so it embeds in $\GL_N(\CC)$. By Malcev's local theorem~\cite{Malcev} (take an ultraproduct over all $H$) the whole group embeds in $\GL_N(k)$ for a field $k$ of characteristic $0$. This is (a), even with one size.
+
+Suppose that (b) fails. Then for every $j$ there is a mixed manifold $M_j$ whose group does not embed in $\GL_j(\CC)$. Let $X$ be the connected sum of $\RR^3$ with all $M_j$, $j\ge1$, and with one lens space with group $\ZZ/j$ for each $j\ge2$, at places that leave every compact set. Its group is the free product of all these groups. Suppose that it embeds in $\GL_n(k)$. If $k$ has characteristic $p>0$, then an element of order $p^s$ in $\GL_n(k)$ is unipotent, so $p^{s-1}<n$; but the group contains elements of order $p^s$ for all $s$. So $k$ has characteristic $0$, and $\pi_1(M_n)$ embeds in $\GL_n(\CC)$, a contradiction. So (a) fails. \qed
+
+\hd{What is open.} We do not know whether one size works for all mixed manifolds. Lemma~\ref{key} uses first cohomology that is there because the Euler characteristic $\chi$ is negative. The group of a hyperbolic piece has Euler characteristic $0$, and we have no replacement for the lemma there.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{AFW} M. Aschenbrenner, S. Friedl, H. Wilton, $3$-manifold groups, arXiv:1205.0202v3.
+\bibitem{K3} R. I. Baykur, R. C. Kirby, D. Ruberman (eds.), \emph{K3: A New Problem List in Low-Dimensional Topology}, Math. Surveys Monogr. 295, Amer. Math. Soc., 2026.
+\bibitem{Button} J. O. Button, A $3$-manifold group which is not four dimensional linear, \emph{J. Pure Appl. Algebra} 218 (2014), 1604--1619, arXiv:1210.3068.
+\bibitem{CB} W. Crawley-Boevey, Geometry of the moment map for representations of quivers, \emph{Compositio Math.} 126 (2001).
+\bibitem{CBS} W. Crawley-Boevey, P. Shaw, Multiplicative preprojective algebras, middle convolution and the Deligne--Simpson problem, \emph{Adv. Math.} 201 (2006), arXiv:math/0404186.
+\bibitem{DT} S. Douba, K. Tsouvalas, Matrix entries, unipotents, and linearity of amalgams, arXiv:2603.23969; On transversality in flag manifolds and linearity of amalgams, arXiv:2607.28863.
+\bibitem{FGT} S. Friedl, M. Gill, S. Tillmann, Linear representations of $3$-manifold groups over rings, arXiv:1703.06609.
+\bibitem{Malcev} A. I. Mal'cev, On faithful representations of infinite groups of matrices, \emph{Mat. Sb.} 8 (1940); \emph{Amer. Math. Soc. Transl.} (2) 45 (1965), 1--18.
+\bibitem{Scott} G. P. Scott, Compact submanifolds of $3$-manifolds, \emph{J. London Math. Soc.} (2) 7 (1973), 246--250.
+\bibitem{Shalen} P. B. Shalen, Linear representations of certain amalgamated products, \emph{J. Pure Appl. Algebra} 15 (1979), 187--197.
+\bibitem{Wise} D. T. Wise, Linearity of graph manifold groups, arXiv:2610.13801.
+\bibitem{WY} X. Wu, S. Ye, $3$-manifold groups are linear, arXiv:2610.17608.
+\end{thebibliography}
+\end{document}
