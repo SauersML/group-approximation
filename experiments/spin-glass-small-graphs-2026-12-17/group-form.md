@@ -1,6 +1,6 @@
 # The flip inequality as a statement about a group
 
-*Written by AI agents on 17 December 2026. The parts marked "proved" are by hand and checked with fractions (`group_check.py`); sections 2, 3 and 5 have not been read by a second agent, except where it says so. Not yet searched for in the literature.*
+*Written by AI agents on 17 December 2026. The parts marked "proved" are by hand and checked with fractions (`group_check.py`); sections 2, 3 and 5 were read by a second agent and found correct. Not yet searched for in the literature. Nobody is working on it at the moment: section 7 says where to go on.*
 
 ## 1. The sentence
 
@@ -66,12 +66,26 @@ and `AD > BC` means `A/B > C/D`, which means `(A−B)/(A+B) > (C−D)/(C+D)`. �
 
 So the question of section 1 is true to first order when the steps with sign `−1` are rare, for every `r` and `h`. The same computation with a finite share of steps `(s, −)` can be negative for general positive functions; beyond first order the walk has to come in.
 
+**Beyond first order: all steps of sign `−1` in one direction `s`, any share.** *(Found by the second AI agent; checked by hand by the first, and with fractions on 10,428 orbits, `beyond_check.py`.)* Let `κ` be the law of the steps with sign `+` (none along `h`), and `u, u'` two different ones of `h, s, h+s`.
+
+1. If an orbit of the shifts by `h` and `s` has a point `w` with `κ(w)κ(w+u) ≥ κ(w+u')κ(w+u+u')` for `u = h, s, h+s`, then its part of `−Σ H ν_h φ(t)` is at least 0, for every increasing odd `φ`.
+2. The orbit of 0 always has such a point, `w = 0`.
+
+*Proof of 1.* Put `x = κ(w)`, `y = κ(w+s)`, `x' = κ(w+h)`, `y' = κ(w+s+h)`, `G² = xy/(x'y')`, `m_1 = ν(w)/ν(w+h)`, `m_2 = ν(w+s)/ν(w+s+h)`, `φ_i = φ((m_i−1)/(m_i+1))`. Up to a positive factor the part is `φ_1 B_1 + φ_2 B_2` with `B_i = m_i − G²/m_i`. The conditions give `G ≥ 1`, `m_1 ≥ m_2` and `m_1 m_2 ≥ G²`; the last because `(x²+y²)x'y' − (x'²+y'²)xy = (xx' − yy')(xy' − yx')`. So `m_1 ≥ G`, `φ_1 B_1 ≥ 0`, and `B_1 + B_2 = (m_1+m_2)(1 − G²/(m_1m_2)) ≥ 0`. If `m_2 ≤ 1` or `m_2 ≥ G`, then `φ_2 B_2 ≥ 0`. If `1 < m_2 < G`, then `0 < φ_2 ≤ φ_1` and the part is at least `φ_2 (B_1 + B_2)`. ∎
+
+*Proof of 2.* Write `κ(0)κ(u) − κ(u')κ(u+u')` with the transform `f` of `κ` as a sum over characters `χ` and `χρ`. Only `ρ` with `ρ(u') = −1`, `ρ(u) = 1` remain, each with a positive factor times `Σ_χ f(χ) f(χρ) χ(u)`. As a function of `χ`, `f(χ) f(χρ)` is a constant times the transform of a walk, so this sum is at least 0. ∎
+
+For `r = 2` there is only the orbit of 0. For `r = 3` there are two, and the other one can be negative, almost as large as the orbit of 0: ratio −0.9977 at an exact example, where `T_0 > 0` all the same (`orbits_check.py`).
+
 ## 6. What failed
 
 * *Each power of `t` for itself.* Without `Var(η|w)` in the denominator, `Σ_w P² t^(2i+1) Cov(ε,η|w) Cov(εη,η|w) ≥ 0` for every `i ≥ 0` would give everything. **False** for `i = 0` and `i = 1`, already when `V/{0,h}` has two points: one step for each pair of signs `(ε,η)`, strengths 0.99, 0.97, 0.96, 0.96 for `(+,+), (−,+), (+,−), (−,−)`; the values are −5.3·10⁻⁵ and −3.9·10⁻⁶. With `Var(η|w)` in the denominator they are +6.7·10⁻⁴ and +7.2·10⁻⁴. When all steps are rare, both points contribute to the same order only with this denominator, so its power 1 cannot be lowered. In the form with `φ` this is `φ(t) = t^(2i+1)(1 − t²)`, which is not increasing.
 * *Every increasing odd `φ`, or: level by level.* This would say that for every `ρ ≥ 1` the sum of `ν(w)ν(w+h)(g(w)² − g(w+h)²)` over the `w` with `ν(w) > ρ ν(w+h)` is at least 0. For rare steps it is true by section 5, and for `r = 2` the search found nothing against it. **False for `r = 3`**, exactly: `h = 1`, strengths 0.1 for the steps `(2,±), (3,+), (5,+), (6,+)`, 0.9 for `(3,−), (5,−), (6,−)`, 0.1368 and 0.1364 for `(4,+), (4,−)`, 0.1085 and 0.1084 for `(7,+), (7,−)`: the four terms, largest ratio first, are 7.8, −7.1, −7.1, −7.1 times 10⁻⁸. There `T(y) = 1.2·10⁻¹¹ > 0` all the same. So `φ` has to be special: `t^(2j+1)` seems to be allowed, a jump is not.
+* *Positive definiteness on the quotient (attempt 12).* With one direction `s`, let `F` be the sum over an orbit, a function on `V/{0,h,s,h+s}`; `T_0` is the sum of `F`. The extreme values found for `r = 3` and `r = 4` look like those of a positive definite function, whose sum would be at least 0. **False for `r = 3`**, exactly: `h = 1`, steps `(2,+), (5,+), (6,+)` of strengths 2/3, 3/5, 3/5 and `(2,−)` of strength 9/10. The orbit of 0 gives `38/40625 = 0.00094`, the other one 0.0030, so the difference is negative. Only the plain sum keeps its sign.
 * *Positive definiteness in `h`.* `Σ_w g(w)² ν(w+h)²` is not a positive definite function of `h`: the transform of `g²` has negative values (attempt 7).
 
 ## 7. What is missing
 
-`T(y) ≥ 0` for `r ≥ 3`, or only `T(y) ≥ −(1−y) Σ (PQL)²/(K D²)`, or by section 2 the question itself with a loss `e^(o(r))`. The nearest open case is `T_j ≥ 0`, first `j = 0`, with the steps of sign `−1` not rare. As odd powers of `t` seem to be allowed and jumps are not, the proof should use that `t^(2j+1) = E[η_1 ⋯ η_(2j+1) | all end at w]` for independent copies of the walk.
+**The best sign so far: all coefficients are non-negative.** Multiply `T_0` by `νν_h(ν + ν_h)` for each of the four pairs of `r = 3`. The result is a polynomial, homogeneous of degree 14 in `(u_e, 1 − u_e)` for every step. For *each* of the 417 choices of four different signed steps that generate `V`, none along `h`, at least one with sign `−1`, **all its coefficients are `≥ 0`** (`bern.c`, whole numbers, so `T_0 ≥ 0` is proved for these). With all twelve signed steps at once, two to four strengths as variables and the others at random, no negative coefficient was found for `r = 3`, and none with two or three variables for `r = 4` (`bern2.c`, rounding with an error bound). The same test on a false statement does show negative ones. So a proof may be a count: find what the coefficients count.
+
+`T(y) ≥ 0` for `r ≥ 3`, or only `T(y) ≥ −(1−y) Σ (PQL)²/(K D²)`, or by section 2 the question itself with a loss `e^(o(r))`. The nearest open case is `T_j ≥ 0`, first `j = 0`. The smallest one is `r = 3` with all steps of sign `−1` in one direction: two orbits, and the orbit of 0 has to pay for the other one. As odd powers of `t` seem to be allowed and jumps are not, the proof should use that `t^(2j+1) = E[η_1 ⋯ η_(2j+1) | all end at w]` for independent copies of the walk.

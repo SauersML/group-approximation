@@ -30,3 +30,7 @@ for `G(0,x)`, and the Poincare inequality gives an upper bound, both in terms of
 - `walk2.c`, `walk2_check.py`: the reduced sum `T(y)`, no violation for `r <= 4` (the negative values of `walk2.c` for `r = 4` are rounding, see the check). `cov.c`: each power of `t` for itself, false; with `-DVAR`: the coefficients `T_j`, no violation.
 - `level.c`, `level_check.py`: the form level by level, false for `r = 3` (exact example); `T_j` at random points.
 - `walk.c`, `walk_all.sh`: the walk form on `(Z/2)^r` with all possible steps, `r <= 4`, search with rounding: no violation.
+- `orbits.c`, `orbits_check.py`: all steps of sign `-1` in one direction: the parts of the single orbits. The orbits other than that of 0 can be negative and nearly cancel it; the sum stays positive.
+- `beyond_check.py`: the proof for the orbit of 0 and an exact example against positive definiteness on the quotient, with fractions. `twist.c`, `twist_all.sh`: the search that found it.
+- `bern.c`, `bern_all.sh`: exact, `r = 3`, `T_0` cleared of denominators, four signed steps: 417 choices, all coefficients `>= 0`. With `ctl` a false statement, which does show negative ones.
+- `bern2.c`, `bern2_all.sh`: the same with all signed steps at once, two to four of them as variables, rounding with an error bound: no negative coefficient for `r <= 4`; the false statement has some in 7 of 600 trials.
