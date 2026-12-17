@@ -1,7 +1,4 @@
-# Light Steiner spanners in dimension three and higher (in work)
-
-This package has not been compiled as a whole yet. Until this paragraph is gone, the theorem does not count as
-proved in Lean.
+# Light Steiner spanners in dimension three and higher
 
 ## The question
 

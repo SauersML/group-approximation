@@ -51,7 +51,7 @@ sources:
       any d at least 3, and D. Frost, K. Kokado and C. D. Tóth still say on page 1 of arXiv:2605.26633
       (26 May 2026) that there is a gap between the bounds for d at least 3. OpenAlex, MathSciNet, Google
       Scholar and MathOverflow were not searched.
-      The last search before a submission is still to come. This is not a claim of priority.
+      One more search is still to come. This is not a claim of priority.
 
   - title: Light Euclidean Steiner spanners in the plane
     authors: [Sujoy Bhore, Csaba D. Tóth]
@@ -277,11 +277,12 @@ related_formalizations:
 
 status:
   scope: >-
-    LightRoadNetworks/Challenge.lean states, and LightRoadNetworks/Solution.lean is to prove, the upper bound for
+    LightRoadNetworks/Challenge.lean states, and LightRoadNetworks/Solution.lean proves, the upper bound for
     every d at least 3 and every epsilon with 0 < epsilon <= 1/2, with a constant that depends on d only.
     Everything the proof uses beyond Mathlib is proved in the package, also the theorem of Jones and
-    Okikiolu for finite unions of segments. Not formalized: the case d = 2 and the lower bound.
-  # In work: the package has not been compiled as a whole yet. The numbers say what the build has to confirm.
+    Okikiolu for finite unions of segments. Not formalized: the case d = 2 and the lower bound. All files
+    were compiled with Lean and Mathlib 4.37.0 on 17 December 2026, and Lean's kernel then checked every
+    proof of the package a second time.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -312,9 +313,10 @@ fidelity:
 review:
   status: agent-reviewed
   notes: >-
-    In work: the package has not been compiled as a whole yet. Separate AI agents compared parts of the
-    proof with the written one. A separate AI agent compared the Lean statement with the printed question and
-    found that it says the same for every d at least 3. No human expert has reviewed this work.
+    Lean checked the proof. A separate AI agent compared the Lean statement with the printed question and
+    found that it says the same for every d at least 3. An AI agent that had not written them compared the
+    files Window.lean and Main.lean in the folder Crowded with the written proof, step by step. Not every
+    file had a second reader. No human expert has reviewed this work.
 
 alignment:
   namespace: LightRoadNetworks
@@ -322,7 +324,7 @@ alignment:
     - source: "Bhore and Tóth, arXiv:2012.02216v2, Question 1, page 3, for d at least 3"
       lean: LightRoadNetworks.exists_light_steinerSpanner
       module: LightRoadNetworks.Challenge
-      status: "in work: not compiled as a whole yet"
+      status: "proved; compiled with Lean and Mathlib 4.37.0 on 17 December 2026"
       note: >-
         The answer yes for every d at least 3. The definitions of the length of a spanning tree and of a
         Steiner spanner are written out in the file; graphs, walks and trees are Mathlib's.
