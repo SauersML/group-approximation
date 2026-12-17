@@ -6,7 +6,8 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 /-!
 # Bowen and Burton's section conjecture: the definitions and the statement
 
-Source: L. Bowen and P. Burton, *Locally compact sofic groups*, arXiv:2106.09118v3.
+Source: L. Bowen and P. Burton, *Locally compact sofic groups*, arXiv:2106.09118v3 (Israel J. Math.
+251 (2022), 239-270). The pages given here are those of the arXiv version.
 The definitions are those printed there, on top of Mathlib only, with two exceptions, which are
 explained at their places: `IsSofic` asks for nonempty spaces, and `IsSoficRelation` is not printed
 in the paper.
@@ -23,8 +24,8 @@ The conjecture (Problem 18, page 30), in their words:
 > a section `S ⊂ X` as above such that the discrete measured equivalence relation `(S, ν, R^S_G)`
 > is sofic then `G` is sofic."
 
-`SoficSectionConjecture` below is this sentence. Here "lcsc" is locally compact, second countable and
-Hausdorff.
+`SoficSectionConjecture` below is this sentence. Here "lcsc" is locally compact, second countable
+and Hausdorff.
 -/
 
 namespace SectionConjecture
@@ -209,18 +210,13 @@ a map `Θ` from `[[R]]` to the bijections between subsets of `V` which
 * preserves on `F` the normalised trace, up to `ε`: the proportion of the points of `V` fixed by
   `Θ(φ)` is the proportion `ν {x : φ(x) = x} / ν(S)` of the points fixed by `φ`.
 
-Bowen and Burton do not print a definition. They cite G. Elek and G. Lippner, *Sofic equivalence
-relations* (2010), L. Păunescu, *On sofic actions and equivalence relations* (2011), and K. Dykema,
-D. Kerr and M. Pichot, *Sofic dimension for discrete measured groupoids* (2014).
-
-The definition here is closest to Definition 2.1 of the third paper (arXiv:1111.2842v2), which asks
-in addition for products of `n` elements, adjoints and linear maps. The second paper
-(arXiv:1002.0605v5) uses embeddings into ultraproducts of matrix algebras and proves that this
-agrees with the first (arXiv:0906.3619). A relation which is sofic in the sense here is sofic in
-the sense of these papers; this was checked by hand, not in Lean. The reason: in the ultraproduct
-the maps `Θ` become a multiplicative map on `[[R]]` which preserves the trace. Such a map preserves
-inverses, and it extends to a trace-preserving embedding of the von Neumann algebra of the
-relation. -/
+Bowen and Burton do not print a definition; they refer to G. Elek and G. Lippner, *Sofic equivalence
+relations* (arXiv:0906.3619). The definition here is Definition 2.1 of L. Cordeiro, *An elementary
+approach to sofic equivalence relations* (arXiv:1608.05608v2), who takes it from N. Ozawa, without
+his condition (i), which he calls unnecessary, and with the measure divided by `ν(S)`. By the remark
+after his Proposition 2.4 it is equivalent to the definition of L. Păunescu, *On sofic actions and
+equivalence relations* (arXiv:1002.0605), who proves that his agrees with the one of Elek and
+Lippner. These equivalences are not proved in Lean here. -/
 def IsSoficRelation (ν : Measure S) (R : S → S → Prop) : Prop :=
   ∀ F : Finset (S ≃. S), (∀ φ ∈ F, IsPartialIsomorphism R φ) → ∀ ε : ℝ, 0 < ε →
     ∃ (V : Type) (_ : Finite V) (_ : Nonempty V) (Θ : (S ≃. S) → (V ≃. V)),

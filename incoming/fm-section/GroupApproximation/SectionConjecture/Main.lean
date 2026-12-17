@@ -11,8 +11,8 @@ L. Bowen and P. Burton, *Locally compact sofic groups*, arXiv:2106.09118v3, Prob
 > "We conjecture: if there exists a pmp action `G ↷ (X, μ)` and a section `S ⊂ X` as above such that
 > the discrete measured equivalence relation `(S, ν, R^S_G)` is sofic then `G` is sofic."
 
-`not_soficSectionConjecture` is the negation of this sentence; the definitions are in `Defs.lean`. No
-hypothesis is left open.
+`not_soficSectionConjecture` is the negation of this sentence; the definitions are in `Defs.lean`.
+No hypothesis is left open.
 
 The example. For a commutative ring `R` let `thomG0 R` be the group of the matrices
 
@@ -31,10 +31,16 @@ the profinite group `thomG0 R` by left translations, and `S` is the set of the m
 
 * The relation on `S` is sofic because `thomG0 R` has many finite quotients (`isSoficRelation`).
 * The group `G` is not sofic (`not_isSofic`). A sofic approximation is cut along the orbits of the
-  clock. This gives almost actions of `thomG0 ℤ` on finite sets, together with an almost cocycle with
-  values in the clock. The group `thomG0 ℤ` has property (T), so by the theorem of G. Kun
+  clock. This gives almost actions of `thomG0 ℤ` on finite sets, together with an almost cocycle
+  with values in the clock. The group `thomG0 ℤ` has property (T), so by the theorem of G. Kun
   (arXiv:1606.04471) the almost actions are close to disjoint unions of expanders; but the clock,
   read in finite cyclic groups of even order, gives almost invariant halves.
+
+The nearest earlier results. The second step is close to Lemma 18 of Kun's paper (version 5), where
+long cyclic covers of a sofic approximation are cut into halves in the same way. The group `G` here
+is not discrete. The converse of the conjecture fails too, by an earlier result: G. Kun and A. Thom
+(arXiv:2608.06222, Corollary 3.2 and the paragraph after it) give a residually finite, hence sofic,
+group with a free action whose orbit relation is not sofic.
 -/
 
 set_option linter.unusedSectionVars false
