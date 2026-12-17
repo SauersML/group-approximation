@@ -533,10 +533,12 @@ theorem FP.perm {n : ℕ} (X : Type) [MulAction G X]
   funext ω
   rw [Pi.smul_apply, rep_smul, rep_smul]
   refine Finsupp.ext fun q => ?_
-  change L (Finsupp.mapDomain (g • ·) x) ω q =
-    Finsupp.mapDomain (g • ·) (L x ω) q
-  rw [mapDomain_smul_apply, hL, hL, mapDomain_smul_apply, he, he,
-    MulAction.ofQuotientStabilizer_smul]
+  have key : ∀ y : X →₀ ℤ, L (Finsupp.mapDomain (g • ·) y) ω q =
+      Finsupp.mapDomain (g • ·) (L y ω) q := by
+    intro y
+    rw [mapDomain_smul_apply, hL, hL, mapDomain_smul_apply, he, he,
+      MulAction.ofQuotientStabilizer_smul]
+  exact key x
 
 end Induced
 
@@ -783,14 +785,16 @@ theorem GroupFP.of_ascending_pow (A : Subgroup G) (t : G)
       (augLin_surjective ⟨((1 : G) : G ⧸ A)⟩) ?_ ?_ (hFP n) (hFP (n + 1))
     · rw [injective_iff_map_eq_zero]
       exact hDi
-    · intro x
-      change aug _ (D x) = 0
-      rw [hD, map_sub, aug_mapDomain, sub_self]
-    · intro z hz
-      have hz' : aug _ (z : G ⧸ A →₀ ℤ) = 0 := hz
-      have h5 := h4 z
-      rw [hz', Finsupp.single_zero, sub_zero] at h5
-      exact AddMonoidHom.mem_range.1 h5
+    · have key : ∀ y : G ⧸ A →₀ ℤ, aug (G ⧸ A) (D y) = 0 := by
+        intro y
+        rw [hD, map_sub, aug_mapDomain, sub_self]
+      exact fun x => key x
+    · have key : ∀ y : G ⧸ A →₀ ℤ, aug (G ⧸ A) y = 0 → ∃ a, D a = y := by
+        intro y hy
+        have h5 := h4 y
+        rw [hy, Finsupp.single_zero, sub_zero] at h5
+        exact AddMonoidHom.mem_range.1 h5
+      exact fun z hz => key z hz
   exact FP.pred n hS
 
 /-- **Ascending HNN extensions**, with a homomorphism to the integers that vanishes

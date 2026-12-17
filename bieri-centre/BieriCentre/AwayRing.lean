@@ -8,6 +8,7 @@ public import Mathlib.Algebra.CharP.Algebra
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.RingTheory.Finiteness.Nakayama
 public import Mathlib.RingTheory.Nakayama
 public import Mathlib.Tactic.NormNum.Basic
 

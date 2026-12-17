@@ -289,14 +289,14 @@ lemma clear_outside (hs : ∀ u v, r u v → r v u) (hi : ∀ u, ¬ r u u) {G : 
     · obtain ⟨h1, h2⟩ := h v hv hvG
       obtain ⟨a, ha, b, hb, rfl⟩ := decomp hs v hz
       have ha0 : bd a = 0 := decomp_cycle hi ha hb h0
-      obtain ⟨c, hc, hca⟩ := h2 a (chains_mono (fun u hu => ⟨Or.elim hu.1 (fun h => hW h)
+      obtain ⟨c, hc, hca⟩ := h2 a (chains_mono (by exact fun u hu => ⟨Or.elim hu.1 (fun h => hW h)
         (fun h => hG h), hu.2⟩) ha) ha0
       have h3 : vx v * c ∈ chains r A (q + 2) := vx_mul_mem hv (fun u hu => hu) hc
       have h4 : vx v * a + b + bd (vx v * c) = c + b := by
         rw [bd_vx_mul, hca]
         abel
       have h5 : c + b ∈ chains r ((W : Set V) ∪ G) (q + 1) := by
-        refine Submodule.add_mem _ (chains_mono (fun u hu => Or.inr (h1 u hu.1 hu.2)) hc)
+        refine Submodule.add_mem _ (chains_mono (by exact fun u hu => Or.inr (h1 u hu.1 hu.2)) hc)
           (chains_mono ?_ hb)
         rintro u ⟨hu | hu, hne⟩
         · rcases Finset.mem_insert.1 (Finset.mem_coe.1 hu) with h | h
@@ -351,7 +351,7 @@ lemma replace_outside (hs : ∀ u v, r u v → r v u) (hi : ∀ u, ¬ r u u) {E 
           · exact absurd h hne
           · exact Or.inl (Finset.mem_coe.2 h)
         · exact Or.inr hu
-      obtain ⟨c, hc, hca⟩ := h2 a (chains_mono (fun u hu => ⟨hE u hu.1, hu.2⟩) ha) ha0
+      obtain ⟨c, hc, hca⟩ := h2 a (chains_mono (by exact fun u hu => ⟨hE u hu.1, hu.2⟩) ha) ha0
       have h3 : vx v * c - vx v' * c ∈ chains r A (q + 2) :=
         Submodule.sub_mem _
           (vx_mul_mem (A := {u | u ∈ E ∧ r v u}) (hEA (hGE hv)) (fun u hu => ⟨hEA hu.1, hu.2⟩) hc)
@@ -362,7 +362,7 @@ lemma replace_outside (hs : ∀ u v, r u v → r v u) (hi : ∀ u, ¬ r u u) {E 
         abel
       have h5 : vx v' * a + b ∈ chains r ((W : Set V) ∪ H) (q + 1) := by
         refine Submodule.add_mem _ (vx_mul_mem (Or.inr hv') ?_ ha)
-          (chains_mono (fun u hu => hdrop u hu.1 hu.2) hb)
+          (chains_mono (by exact fun u hu => hdrop u hu.1 hu.2) hb)
         rintro u ⟨hu, hvu⟩
         refine ⟨hdrop u hu ?_, h1 u (hE u hu) hvu⟩
         rintro rfl
@@ -393,7 +393,7 @@ theorem acycAt_succ (hs : ∀ u v, r u v → r v u) (hi : ∀ u, ¬ r u u) {E G 
       exact ⟨v', ⟨h6, h7⟩, h8, h9⟩) h3 h4
   have h6 : bd (z + bd c₁ + bd c₂) = 0 := by rw [map_add, h4, bd_bd, add_zero]
   refine ⟨vx w * (z + bd c₁ + bd c₂) - c₁ - c₂, Submodule.sub_mem _ (Submodule.sub_mem _
-    (vx_mul_mem hw (fun u hu => ⟨hEA (hGE hu.1), hu.2⟩) h5) hc₁) hc₂, ?_⟩
+    (vx_mul_mem hw (by exact fun u hu => ⟨hEA (hGE hu.1), hu.2⟩) h5) hc₁) hc₂, ?_⟩
   rw [map_sub, map_sub, bd_vx_mul, h6, mul_zero, sub_zero]
   abel
 
