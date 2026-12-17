@@ -9,7 +9,7 @@ The index category `Γ × Δⁿ` for symmetric monoidal (∞,n)-categories, with
 
 set_option autoImplicit false
 
-open CategoryTheory Simplicial Opposite
+open CategoryTheory Opposite
 
 namespace GroupApproximation.Cobordism
 
@@ -28,7 +28,6 @@ instance : Category.{0} FinPt where
   id_comp _ := rfl
   comp_id f := by
     funext i
-    change (f i).bind some = f i
     rcases f i with _ | j <;> rfl
   assoc f g h := by
     funext i

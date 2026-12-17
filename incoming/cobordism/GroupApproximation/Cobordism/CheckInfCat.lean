@@ -11,11 +11,16 @@ import GroupApproximation.Cobordism.InfCat
 
 set_option autoImplicit false
 
-open CategoryTheory Simplicial Opposite MonoidalCategory CartesianMonoidalCategory
+open CategoryTheory Opposite MonoidalCategory CartesianMonoidalCategory
 
 universe u
 
 namespace GroupApproximation.Cobordism
+
+-- `open Simplicial` would also bring in `|X|` for the geometric realization, and then `{x : T | p x}` is not
+-- understood any more.
+local notation "⦋" n "⦌" => SimplexCategory.mk n
+local notation "Δ[" n "]" => SSet.stdSimplex.obj (SimplexCategory.mk n)
 
 /-! ## Homotopies -/
 
@@ -102,7 +107,7 @@ lemma eq_of_homotopy {Y : SSet.{u}} {S : Type u} {f g : Y ⟶ discrete S} (H : S
     obtain ⟨s, hs⟩ := exists_eq_toDiscrete (lift (SSet.const y) (𝟙 Δ[1]) ≫ H.h)
     have hy : Y.map (SimplexCategory.const ⦋0⦌ ⦋0⦌ 0).op y = y :=
       (congrArg (fun θ : ⦋0⦌ ⟶ ⦋0⦌ => Y.map θ.op y) SimplexCategory.const_eq_id).trans
-        (ConcreteCategory.congr_hom (Functor.map_id Y (op ⦋0⦌)) y)
+        (ConcreteCategory.congr_hom (CategoryTheory.Functor.map_id Y (op ⦋0⦌)) y)
     have e : ∀ v : (Δ[1] : SSet.{u}).obj (op ⦋0⦌), H.h.app (op ⦋0⦌) (y, v) = s := fun v => by
       have h1 : H.h.app (op ⦋0⦌) (Y.map (SimplexCategory.const ⦋0⦌ ⦋0⦌ 0).op y, v) = s :=
         ConcreteCategory.congr_hom (congr_app hs (op ⦋0⦌)) v

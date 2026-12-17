@@ -20,7 +20,7 @@ proof would break.
 
 set_option autoImplicit false
 
-open CategoryTheory Simplicial Opposite
+open CategoryTheory Opposite
 open scoped ContDiff Topology
 
 universe u
@@ -28,6 +28,10 @@ universe u
 noncomputable section
 
 namespace GroupApproximation.Cobordism
+
+-- `open Simplicial` would also bring in `|X|` for the geometric realization, and then `{x : T | p x}` is not
+-- understood any more.
+local notation "⦋" n "⦌" => SimplexCategory.mk n
 
 /-! ## Framed curves given by a quadratic equation -/
 
@@ -618,7 +622,7 @@ lemma par_cut_zero : (-1 : ℝ) = 2 * (((0 : Fin 2).val : ℕ) : ℝ) - 1 := by 
 
 /-- At time 0 `leave` is the parabola at its upper end. -/
 lemma leave_zero : restr leave.toCell some one₀ (vertex 0) = restr par.toCell some (vertex 1) one₀ := by
-  refine pull_toCell_eq _ _ _ _ _ _ _ _ (fun s _ v x c => and_congr (Eq.congr ?_ rfl) Iff.rfl)
+  refine pull_toCell_eq _ _ _ _ _ _ _ _ (fun s _ v x _ => and_congr (Eq.congr ?_ rfl) Iff.rfl)
     (fun _ _ _ _ _ _ => ⟨rfl, rfl⟩) fun _ _ _ => par_cut_one
   change (1 - time 0 s) * (1 - time 0 s) * (v * v) + 0 * v + (1 - time 0 s) * (1 - time 0 s) * x +
     time 0 s * time 0 s = 1 * (v * v) + 0 * v + 1 * x + 0
@@ -642,7 +646,7 @@ lemma leave_one : restr leave.toCell some one₀ (vertex 1) =
 
 /-- At time 0 `bend` is the parabola at its lower end. -/
 lemma bend_zero : restr bend.toCell some one₀ (vertex 0) = restr par.toCell some (vertex 0) one₀ := by
-  refine pull_toCell_eq _ _ _ _ _ _ _ _ (fun s _ v x c => and_congr (Eq.congr ?_ rfl) Iff.rfl)
+  refine pull_toCell_eq _ _ _ _ _ _ _ _ (fun s _ v x _ => and_congr (Eq.congr ?_ rfl) Iff.rfl)
     (fun s _ _ _ _ _ => ⟨?_, rfl⟩) fun _ _ _ => par_cut_zero
   · change 1 * (v * v) + 0 * v + (1 - time 0 s) * x + -time 0 s = 1 * (v * v) + 0 * v + 1 * x + 0
     rw [time_zero]
@@ -653,7 +657,7 @@ lemma bend_zero : restr bend.toCell some one₀ (vertex 0) = restr par.toCell so
 /-- At time 1 `bend` consists of the two lines, as one part. -/
 lemma bend_one : restr bend.toCell some one₀ (vertex 1) =
     restr two.toCell (fun _ => some (0 : Fin 1)) one₀ one₀ := by
-  refine pull_toCell_eq _ _ _ _ _ _ _ _ (fun s hs v x c => and_congr (Eq.congr ?_ rfl) Iff.rfl)
+  refine pull_toCell_eq _ _ _ _ _ _ _ _ (fun s hs v x _ => and_congr (Eq.congr ?_ rfl) Iff.rfl)
     (fun s hs _ _ _ _ => ⟨?_, rfl⟩) fun _ _ _ => rfl
   · change 1 * (v * v) + 0 * v + (1 - time 1 s) * x + -time 1 s = 1 * (v * v) + 0 * v + 0 * x + -1
     rw [time_one s hs]

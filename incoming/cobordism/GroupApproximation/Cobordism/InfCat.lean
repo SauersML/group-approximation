@@ -16,11 +16,15 @@ Nothing in this file is a claim about the cobordism hypothesis. It only contains
 
 set_option autoImplicit false
 
-open CategoryTheory Simplicial Opposite
+open CategoryTheory Opposite
 
 universe u
 
 namespace GroupApproximation.Cobordism
+
+-- `open Simplicial` would also bring in `|X|` for the geometric realization, and then `{x : T | p x}` is not
+-- understood any more.
+local notation "⦋" n "⦌" => SimplexCategory.mk n
 
 /-! ## Weak equivalences and fibrant presheaves -/
 
@@ -50,9 +54,9 @@ def power (Y : SSet.{u}) (m : ℕ) : SSet.{u} where
   obj L := Fin m → Y.obj L
   map θ := ↾fun y i => Y.map θ (y i)
   map_id L := ConcreteCategory.hom_ext _ _ fun y => funext fun i =>
-    ConcreteCategory.congr_hom (Functor.map_id Y L) (y i)
+    ConcreteCategory.congr_hom (CategoryTheory.Functor.map_id Y L) (y i)
   map_comp θ θ' := ConcreteCategory.hom_ext _ _ fun y => funext fun i =>
-    ConcreteCategory.congr_hom (Functor.map_comp Y θ θ') (y i)
+    ConcreteCategory.congr_hom (CategoryTheory.Functor.map_comp Y θ θ') (y i)
 
 /-- The comparison map `X⟨m⟩ → (X⟨1⟩)ᵐ`. -/
 def gammaMap {n : ℕ} (X : Idx n ⥤ SSet.{u}) (m : ℕ) (K : Fin n → SimplexCategoryᵒᵖ) :
@@ -72,11 +76,11 @@ def fibProd {A B C : SSet.{u}} (f : A ⟶ C) (g : B ⟶ C) : SSet.{u} where
       ((congrArg (fun z => C.map θ z) p.2).trans
         (ConcreteCategory.congr_hom (g.naturality θ) p.1.2).symm)⟩
   map_id L := ConcreteCategory.hom_ext _ _ fun p => Subtype.ext (Prod.ext
-    (ConcreteCategory.congr_hom (Functor.map_id A L) p.1.1)
-    (ConcreteCategory.congr_hom (Functor.map_id B L) p.1.2))
+    (ConcreteCategory.congr_hom (CategoryTheory.Functor.map_id A L) p.1.1)
+    (ConcreteCategory.congr_hom (CategoryTheory.Functor.map_id B L) p.1.2))
   map_comp θ θ' := ConcreteCategory.hom_ext _ _ fun p => Subtype.ext (Prod.ext
-    (ConcreteCategory.congr_hom (Functor.map_comp A θ θ') p.1.1)
-    (ConcreteCategory.congr_hom (Functor.map_comp B θ θ') p.1.2))
+    (ConcreteCategory.congr_hom (CategoryTheory.Functor.map_comp A θ θ') p.1.1)
+    (ConcreteCategory.congr_hom (CategoryTheory.Functor.map_comp B θ θ') p.1.2))
 
 lemma last_vertex_eq (k : ℕ) :
     SimplexCategory.const ⦋0⦌ ⦋k⦌ (Fin.last k) ≫ SimplexCategory.δ (Fin.last (k + 1)) =

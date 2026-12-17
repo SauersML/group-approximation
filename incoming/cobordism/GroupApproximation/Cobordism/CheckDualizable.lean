@@ -14,11 +14,15 @@ together: a wrong face or degeneracy would make the equations contradictory.
 
 set_option autoImplicit false
 
-open CategoryTheory Simplicial Opposite
+open CategoryTheory Opposite
 
 universe u
 
 namespace GroupApproximation.Cobordism
+
+-- `open Simplicial` would also bring in `|X|` for the geometric realization, and then `{x : T | p x}` is not
+-- understood any more.
+local notation "⦋" n "⦌" => SimplexCategory.mk n
 
 section Faces
 

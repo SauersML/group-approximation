@@ -15,11 +15,15 @@ Nothing here is a claim that it is proved.
 
 set_option autoImplicit false
 
-open CategoryTheory Simplicial Opposite
+open CategoryTheory Opposite
 
 universe u
 
 namespace GroupApproximation.Cobordism
+
+-- `open Simplicial` would also bring in `|X|` for the geometric realization, and then `{x : T | p x}` is not
+-- understood any more.
+local notation "⦋" n "⦌" => SimplexCategory.mk n
 
 /-! ## Mapping spaces of simplicial presheaves -/
 
@@ -50,7 +54,7 @@ def mapSpace (A : J ⥤ SSet.{0}) (X : J ⥤ SSet.{u}) : SSet.{u} where
         intro j _ L' g θ a
         exact (congrArg (fun φ => h.app j L' φ ((A.obj j).map g a))
           (Category.assoc g.unop θ t.unop)).trans (h.simplex j g (θ ≫ t.unop) a) }
-  map_id l := ConcreteCategory.hom_ext _ _ fun h => MapSimplex.ext
+  map_id _ := ConcreteCategory.hom_ext _ _ fun h => MapSimplex.ext
     (funext fun j => funext fun L => funext fun θ => congrArg (h.app j L) (Category.comp_id θ))
   map_comp t t' := ConcreteCategory.hom_ext _ _ fun h => MapSimplex.ext
     (funext fun j => funext fun L => funext fun θ =>
@@ -63,7 +67,7 @@ def degenerate (Y : SSet.{0}) (a : Y.obj (op ⦋0⦌)) (L : SimplexCategoryᵒ�
 lemma map_degenerate (Y : SSet.{0}) (a : Y.obj (op ⦋0⦌)) {L L' : SimplexCategoryᵒᵖ} (g : L ⟶ L') :
     Y.map g (degenerate Y a L) = degenerate Y a L' :=
   (ConcreteCategory.congr_hom
-    (Functor.map_comp Y (SimplexCategory.const L.unop ⦋0⦌ 0).op g) a).symm
+    (CategoryTheory.Functor.map_comp Y (SimplexCategory.const L.unop ⦋0⦌ 0).op g) a).symm
 
 /-- Evaluation at a vertex `a` of `A` over the index `j`. -/
 def evalAt (A : J ⥤ SSet.{0}) (X : J ⥤ SSet.{u}) (j : J) (a : (A.obj j).obj (op ⦋0⦌)) :

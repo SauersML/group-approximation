@@ -23,7 +23,7 @@ equivalent to the one with intervals is stated by Calaque and Scheimbauer; it is
 
 set_option autoImplicit false
 
-open CategoryTheory Simplicial Opposite
+open CategoryTheory Opposite
 open scoped ContDiff Topology
 
 noncomputable section
@@ -361,7 +361,7 @@ def bordSpace (n : ℕ) (I : Idx n) : SSet.{0} where
 def Bord (n : ℕ) : Idx n ⥤ SSet.{0} where
   obj I := bordSpace n I
   map f :=
-    { app := fun L => ↾fun c => c.pull f.1 (fun i => (f.2 i).unop.toOrderHom) id
+    { app := fun _ => ↾fun c => c.pull f.1 (fun i => (f.2 i).unop.toOrderHom) id
       naturality := fun _ _ θ => ConcreteCategory.hom_ext _ _ fun c =>
         (c.pull_pull some (fun _ => OrderHom.id) θ.unop.toOrderHom f.1
             (fun i => (f.2 i).unop.toOrderHom) id).trans

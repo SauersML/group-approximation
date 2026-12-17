@@ -16,11 +16,15 @@ simplices exist as soon as the equations hold in the homotopy 2-category.
 
 set_option autoImplicit false
 
-open CategoryTheory Simplicial Opposite
+open CategoryTheory Opposite
 
 universe u
 
 namespace GroupApproximation.Cobordism
+
+-- `open Simplicial` would also bring in `|X|` for the geometric realization, and then `{x : T | p x}` is not
+-- understood any more.
+local notation "⦋" n "⦌" => SimplexCategory.mk n
 
 /-! ## Adjunctions in a bisimplicial set -/
 
@@ -217,7 +221,7 @@ def fullyDualizable : (X.obj (cell n 0)).Subcomplex where
         (X.obj (cell n 0)).map (SimplexCategory.const ⦋0⦌ L'.unop v).op
           ((X.obj (cell n 0)).map θ σ) :=
       ConcreteCategory.congr_hom
-        (Functor.map_comp (X.obj (cell n 0)) θ (SimplexCategory.const ⦋0⦌ L'.unop v).op) σ
+        (CategoryTheory.Functor.map_comp (X.obj (cell n 0)) θ (SimplexCategory.const ⦋0⦌ L'.unop v).op) σ
     have h := hσ (θ.unop.toOrderHom v)
     rw [e] at h
     exact h
