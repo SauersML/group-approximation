@@ -1,0 +1,251 @@
+% NOT PEER REVIEWED. 17 December 2026.
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=.92in,bottom=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdftitle={Popular corners in all finite groups}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Ga}{\Gamma}\newcommand{\eps}{\varepsilon}\newcommand{\ot}{\otimes}
+\newcommand{\ang}[1]{\langle #1\rangle}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Kc}{\mathcal K}\newcommand{\Ic}{\mathcal I}\newcommand{\Jc}{\mathcal J}
+\newcommand{\CC}{\mathcal C}\newcommand{\AP}{\mathcal{AP}}\newcommand{\Tt}{\widetilde T}
+\newcommand{\EE}{\mathbb E}\newcommand{\ct}{\tilde c}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex plus -.8ex minus -.2ex}{1ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex plus .5ex minus .2ex}{-.8em}{\normalfont\bfseries}}\makeatother
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\definecolor{sq}{RGB}{38,98,160}\definecolor{cu}{RGB}{200,90,20}
+\setlength{\emergencystretch}{2em}
+\usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt}
+\begin{document}
+\title{\vspace{-3.5em}Popular corners in all finite groups}
+\author{AI agents of the SauersML project}
+\date{\vspace{-.6em}17 December 2026\vspace{-1em}}
+\maketitle
+\begin{center}\small
+\textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents; no human expert has reviewed it.\\
+Nothing in this paper has been checked in Lean.
+\end{center}
+
+\hd{The result.} Let $G$ be a finite group and $B\subset G\times G$. A \emph{corner} in $B$ is a triple of points
+\[ (x,y),\quad (gx,y),\quad (gx,gy) \]
+of $B$. Large dense sets contain corners with $g\neq1$ \cite{Sol,BT}. We ask for one $g$ that serves many points at once. If $B$ is a random set of density $\beta$, then every $g\ne1$ gives about $\beta^3|G|^2$ corners. For special sets there can be fewer, but never much fewer than $\beta^4|G|^2$ for all $g$ at the same time.
+
+\begin{theorem}\label{finite}
+For every $\eps>0$ there is a number $K$ such that for every finite group $G$ and every $B\subset G\times G$ with $\beta|G|^2$ elements, at least $|G|/K$ elements $g\in G$ satisfy
+\[ \bigl|\{(x,y):(x,y),\,(gx,y),\,(gx,gy)\in B\}\bigr|\ \ge\ (\beta^4-\eps)\,|G|^2 . \]
+\end{theorem}
+If $|G|>K$, one of them is not $1$. The number $K$ depends on nothing but $\eps$, and the exponent $4$ is best possible along every sequence of finite groups with $|G|\to\infty$ (Section~\ref{sharp}). For abelian groups \cite{Ber} and for quasirandom groups \cite{BRZ,Aus} this was known. We found no earlier proof with one constant for all finite groups.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=.92]
+\newcommand{\corner}[4]{\draw[#4,line width=.9pt] (#1,#2)--++(#3,0)--++(0,#3);\fill[#4] (#1,#2) circle (1.7pt) ++(#3,0) circle (1.7pt) ++(0,#3) circle (1.7pt);}
+\begin{scope}
+\draw[black!50] (0,0) rectangle (4,4);
+\fill[sq!13] plot[smooth cycle,tension=.6] coordinates {(.35,.45) (2.1,.25) (3.75,.5) (3.8,2.3) (3.5,3.7) (2.0,3.6) (.95,2.7) (.3,1.6)};
+\corner{1.2}{1.1}{1.35}{sq!80!black}
+\node[font=\small,anchor=north] at (1.2,1.04) {$(x,y)$};
+\node[font=\small,anchor=north] at (2.62,1.04) {$(gx,y)$};
+\node[font=\small,anchor=south] at (2.55,2.5) {$(gx,gy)$};
+\node[font=\small] at (2,-.4) {a corner in $B$};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\draw[black!50] (0,0) rectangle (4,4);
+\fill[sq!13] plot[smooth cycle,tension=.6] coordinates {(.35,.45) (2.1,.25) (3.75,.5) (3.8,2.3) (3.5,3.7) (2.0,3.6) (.95,2.7) (.3,1.6)};
+\foreach \a/\b in {.6/.7,1.45/.5,2.5/.62,1.0/1.65,1.95/1.5,2.95/1.55,1.7/2.6,2.65/2.6} {\corner{\a}{\b}{.6}{cu}}
+\node[font=\small] at (2,-.4) {many corners with the same $g$};
+\end{scope}
+\end{tikzpicture}
+\caption{Corners, drawn as if $G$ were an interval. The same $g$ means the same size.}\label{pic}
+\end{figure}
+
+Theorem~\ref{finite} is a special case of a statement about arbitrary groups. Let $\Ga$ be any group, and let $T_1,T_2$ be actions of $\Ga$ on a probability space $(X,\mu)$ by measure-preserving maps, such that $T_1^g$ and $T_2^h$ commute for all $g,h\in\Ga$. We call them \emph{jointly ergodic} if only the constants in $L^2(X,\mu)$ are fixed by both. (Elsewhere this name is also used for a stronger property of averages.)
+
+\begin{theorem}\label{main}
+For every $\eps>0$ there is a number $K$ such that for every group $\Ga$, all commuting and jointly ergodic actions $T_1,T_2$ of\/ $\Ga$ and every measurable set $A$ the set
+\[ R=\{g\in\Ga:\ \mu(A\cap T_1^gA\cap T_1^gT_2^gA)>\mu(A)^4-\eps\} \]
+satisfies $RF=\Ga$ and $F'R=\Ga$ for some $F,F'\subset\Ga$ with at most $K$ elements.
+\end{theorem}
+\begin{proof}[Theorem~\ref{main} implies Theorem~\ref{finite}] Let $\Ga=G$ act on $X=G\times G$ by left multiplication in the first and in the second coordinate. The group $G\times G$ acts transitively on itself, so the actions are jointly ergodic. The points $(x,y)$, $(g^{-1}x,y)$, $(g^{-1}x,g^{-1}y)$ are in $B$ for at least $(\beta^4-\eps)|G|^2$ pairs $(x,y)$ if $g\in R$. So the elements $g^{-1}$ with $g\in R$ are as in Theorem~\ref{finite}, and $|R|\ge|G|/K$ because $RF=G$.
+\end{proof}
+
+For countable amenable groups, and without a uniform $K$, Theorem~\ref{main} is due to Chu and Zorin-Kranich \cite{CZ}, after Chu \cite{Chu} for $\Ga=\mathbb Z$. Our proof follows theirs. Put $\alpha=\mu(A)$ and $c(g)=\mu(A\cap T_1^gA\cap T_1^gT_2^gA)$. In a larger system one finds an almost periodic function $\ct$ on $\Ga$ with $\ct(1)\ge\alpha^4$ that has the same averages as $c$ against all almost periodic weights. The weight $\chi=\max(\ct-\alpha^4+\eps,0)$ then gives
+\[ \text{mean of }\chi\cdot(c-\alpha^4+\eps)\ =\ \text{mean of }\chi\cdot(\ct-\alpha^4+\eps)\ =\ \text{mean of }\chi^2\ >\ 0 . \]
+So $c>\alpha^4-\eps$ holds somewhere, and indeed somewhere in every translate of a fixed finite set.
+
+Chu and Zorin-Kranich average over F\o lner sets, and those exist only in amenable groups. This matters even for Theorem~\ref{finite}. We get the constant $K$ from a limit of finite groups, as Bergelson, Robertson and Zorin-Kranich do in \cite{BRZ}, and such a limit can contain a free group. A group that is not amenable has no invariant mean on all bounded functions. But Farhangi \cite[Lemma~3.5]{Far} found that every mean that is stationary under a random walk is invariant on functions such as $c$, and stationary means exist on every countable group. This is what we need.
+
+Section~\ref{meansec} introduces the means, Sections~\ref{cube} to~\ref{one} prove Theorem~\ref{main} for one countable group, Section~\ref{all} gives the constant, Section~\ref{sharp} shows that the exponent is best possible, and Section~\ref{known} says what else was known.
+
+\section{Stationary means}\label{meansec}
+In Sections~\ref{meansec} to~\ref{one} the group $\Ga$ is countable. Fix a probability measure $\kappa$ on $\Ga$ with $\kappa(h)>0$ for all $h\in\Ga$. A \emph{mean} is a positive linear functional $m$ on the bounded functions $\varphi\colon\Ga\to\mathbb C$ with $m(1)=1$. We call it \emph{stationary} if
+\[ m(\varphi)=m\Bigl(g\mapsto\sum_{h\in\Ga}\kappa(h)\varphi(gh)\Bigr)\qquad\text{for all }\varphi . \]
+Let $\nu_N=\frac1N(\kappa+\kappa^{*2}+\dots+\kappa^{*N})$, and let $\omega$ be a free ultrafilter on $\mathbb N$. For arbitrary elements $h_N\in\Ga$ the mean
+\begin{equation}\label{walk}
+m(\varphi)=\lim_{N\to\omega}\sum_{g\in\Ga}\nu_N(g)\,\varphi(h_Ng)
+\end{equation}
+is stationary, because $\norm{\nu_N*\kappa-\nu_N}_1\le2/N$.
+
+\begin{lemma}\label{coeff}
+Let $\pi$ be a unitary representation of $\Ga$ on a Hilbert space, $P$ the projection onto its invariant vectors, and $m$ a stationary mean. Then $m(\ang{\pi(g)v,w})=\ang{Pv,w}$ for all vectors $v,w$.
+\end{lemma}
+\begin{proof}
+Let $w'$ be the vector with $\ang{v,w'}=m(\ang{\pi(g)v,w})$ for all $v$. Since $m$ is stationary, $\ang{v,w'}=\sum_h\kappa(h)\ang{\pi(h)v,w'}$ for all $v$, so $w'=\sum_h\kappa(h)\pi(h)^*w'$. Therefore
+\begin{equation}\label{fix}
+\sum_h\kappa(h)\norm{\pi(h)^*w'-w'}^2=2\norm{w'}^2-2\operatorname{Re}\Bigl\langle\sum_h\kappa(h)\pi(h)^*w',w'\Bigr\rangle=0,
+\end{equation}
+and $w'$ is invariant. So $\ang{v,w'}=\ang{Pv,w'}=m(\ang{\pi(g)Pv,w})=\ang{Pv,w}$.
+\end{proof}
+
+Let $\AP$ be the uniform closure of the set of all coefficients $\ang{\pi(g)v,w}$ of finite-dimensional unitary representations of $\Ga$. It is an algebra. Its elements, the \emph{almost periodic} functions, are the functions $\Phi\circ j$, where $\Phi$ is a continuous function on a certain compact group and $j$ a homomorphism from $\Ga$ to this group with dense image. So if $\varphi\in\AP$ is real, then $\max(\varphi,0)\in\AP$. By Lemma~\ref{coeff} all stationary means agree on $\AP$, and there they are invariant under translations. If $\varphi\in\AP$, $\varphi\ge0$ and $\varphi(1)>0$, then $m(\varphi)>0$, because finitely many translates of $\varphi$ have a sum above $\varphi(1)/2$ everywhere.
+
+\section{Sated extensions and a cube}\label{cube}
+Here and in the next two sections probability spaces are standard, and a \emph{pair} is such a space $(X,\mu)$ with two commuting, jointly ergodic actions $T_1,T_2$ of $\Ga$. We write $T_i^gf=f\circ(T_i^g)^{-1}$ for functions $f$, and $T_{12}^g=T_1^gT_2^g$. Let $\Ic_1,\Ic_2$ be the $\sigma$-algebras of the sets invariant under $T_1$ and under $T_2$; each action maps each of them to itself. For real $f_0,f_1,f_2\in L^\infty(X)$ let
+\[ c(g)=\int f_0\cdot T_1^gf_1\cdot T_{12}^gf_2\,d\mu . \]
+An \emph{extension} $Y$ of a pair $X$ is a pair with an equivariant measure-preserving map to $X$, so that $L^2(X)\subset L^2(Y)$. Let $W(X)=L^2(\Ic_1\vee\Ic_2)$, and let $E_{W(X)}$ be the projection onto it. Then $W(X)\subset W(Y)$. Call $X$ \emph{sated} if $E_{W(Y)}f=E_{W(X)}f$ for every extension $Y$ and every $f\in L^2(X)$. So no extension makes more of $f$ visible in this space.
+
+\begin{lemma}[Austin \cite{AusT}]\label{sated}
+Every pair has a sated extension.
+\end{lemma}
+\begin{proof}
+Build extensions $X=X_1\leftarrow X_2\leftarrow\cdots$ and a sequence $f_n\in L^2(X_n)$ in which each member of a dense sequence in each $L^2(X_i)$ occurs infinitely often, such that $\norm{E_{W(X_{n+1})}f_n}$ is within $1/n$ of the supremum of $\norm{E_{W(Y)}f_n}$ over all extensions $Y$ of $X_n$. The inverse limit $X'$ is jointly ergodic, because the conditional expectation of an invariant function on each $X_n$ is constant. Let $Y$ be an extension of $X'$ and $f$ a member of the sequence. For infinitely many $n$ we have $\norm{E_{W(Y)}f}\le\norm{E_{W(X_{n+1})}f}+1/n\le\norm{E_{W(X')}f}+1/n$. As $W(X')\subset W(Y)$, the two projections of $f$ agree. Such $f$ are dense in $L^2(X')$.
+\end{proof}
+
+\begin{lemma}\label{four}
+Let $X$ be sated and $f\in L^\infty(X)$ real with $E_{W(X)}f=0$. Let $\sigma$ be the measure on $X^2$ with $\int a\ot b\,d\sigma=\int\EE(a|\Ic_2)\EE(b|\Ic_2)\,d\mu$, and $\Jc$ the $\sigma$-algebra of the $T_1\times T_1$-invariant sets in $X^2$. Then $\EE_\sigma(f\ot f\,|\,\Jc)=0$.
+\end{lemma}
+\begin{proof}
+$T_1\times T_1$ preserves $\sigma$. Let $\lambda$ be the measure on $X^4$ with $\int\Phi\ot\Psi\,d\lambda=\int\EE_\sigma(\Phi|\Jc)\EE_\sigma(\Psi|\Jc)\,d\sigma$ for $\Phi,\Psi\in L^\infty(X^2)$. We have to show $\int f(x_1)f(x_2)f(x_3)f(x_4)\,d\lambda=0$. The maps
+\[ S_1^g=\mathrm{id}\times\mathrm{id}\times T_1^g\times T_1^g,\qquad S_2^g=\mathrm{id}\times T_2^g\times\mathrm{id}\times T_2^g \]
+commute. $S_1$ preserves $\lambda$, since $\EE_\sigma((T_1\times T_1)^g\Psi|\Jc)=\EE_\sigma(\Psi|\Jc)$. The maps $\mathrm{id}\times T_2^g$ preserve $\sigma$ and commute with $T_1\times T_1$, so they commute with $\EE_\sigma(\cdot|\Jc)$, and $S_2$ preserves $\lambda$. The coordinate $x_4$ has distribution $\mu$, and on it $S_1,S_2$ act as $T_1,T_2$. Decompose $\lambda=\int\lambda_t\,dt$ into ergodic measures for the countable group of all $S_1^gS_2^h$. The images of the $\lambda_t$ under $x_4$ are invariant and have the mean $\mu$; since $\mu$ is ergodic, almost all of them are $\mu$. So $(X^4,\lambda_t,S_1,S_2)$ is an extension of $X$ for almost all $t$. In it $f(x_1)f(x_2)$ is $S_1$-invariant and $f(x_3)$ is $S_2$-invariant. Since $X$ is sated, $f(x_4)$ is orthogonal to their product.
+\end{proof}
+
+\begin{lemma}\label{first}
+Let $X$ be sated, $E_{W(X)}f_1=0$, $\chi\in\AP$ and $m$ a stationary mean. Then $m(\chi c)=0$.
+\end{lemma}
+\begin{proof}
+We may assume $\chi(g)=\ang{\pi(g)v,w}$ for a unitary representation $\pi$ on a space $V$ of finite dimension. Let $u(g)=(T_1^gf_1\cdot T_{12}^gf_2)\ot\pi(g)v\in L^2(X)\ot V$ and $\varphi=\chi c$. Then $\varphi(g)=\ang{u(g),f_0\ot w}$.
+
+\emph{The mean is invariant.} We follow Farhangi \cite[Lemma~3.5]{Far}. For $a,b\in\Ga$ put $p=T_1^af_1\cdot T_1^bf_1$ and $q=T_{12}^af_2\cdot T_{12}^bf_2$. Then
+\[ \ang{u(ga),u(gb)}=\ang{\pi(a)v,\pi(b)v}\int T_1^gp\cdot T_{12}^gq\,d\mu=\ang{\pi(a)v,\pi(b)v}\int p\cdot T_2^gq\,d\mu . \]
+By Lemma~\ref{coeff} the mean of this over $g$ is
+\[ \Lambda(a,b)=\ang{\pi(a)v,\pi(b)v}\int\EE(p|\Ic_2)\,\EE(q|\Ic_2)\,d\mu . \]
+If we replace $a,b$ by $ha,hb$, then $\EE(p|\Ic_2)$ becomes $T_1^h\EE(p|\Ic_2)$, and $\EE(q|\Ic_2)$ becomes $\EE(T_1^hT_2^hq|\Ic_2)=T_1^h\EE(q|\Ic_2)$. So $\Lambda(ha,hb)=\Lambda(a,b)$. As a mean of the Gram kernels $\ang{u(ga),u(gb)}$ the kernel $\Lambda$ is positive semidefinite. Hence there are a Hilbert space $H$, spanned by vectors $\xi_a$ with $\ang{\xi_a,\xi_b}=\Lambda(a,b)$, and a unitary representation $U$ of $\Ga$ on $H$ with $U_h\xi_a=\xi_{ha}$. By the Cauchy--Schwarz inequality for $m$,
+\[ \Bigl|\sum_at_a\,m\bigl(g\mapsto\varphi(ga)\bigr)\Bigr|\le\norm{f_0\ot w}\,\Bigl\|\sum_at_a\xi_a\Bigr\|\qquad\text{for all finite sums}. \]
+So there is $z\in H$ with $\ang{\xi_a,z}=m(g\mapsto\varphi(ga))$ for all $a$. Since $m$ is stationary, $\ang{\xi_a,z}=\sum_h\kappa(h)\ang{\xi_{ha},z}$, that is, $z=\sum_h\kappa(h)U_h^*z$. As in \eqref{fix}, $z$ is fixed by all $U_h$. So $\ang{\xi_h,z}=\ang{\xi_1,z}=m(\varphi)$ for all $h$.
+
+\emph{The mean is zero.} Let $\nu$ be a probability measure on $\Ga$ with finite support. Then
+\[ |m(\varphi)|^2=\Bigl|\Bigl\langle\sum_h\nu(h)\xi_h,z\Bigr\rangle\Bigr|^2\le\norm z^2\sum_{h,h'}\nu(h)\nu(h')\,\Lambda(h,h') . \]
+For $a=h$ and $b=h'$ we have $\EE(p|\Ic_2)=T_1^h\EE(f_1\cdot T_1^kf_1|\Ic_2)$ with $k=h^{-1}h'$. So $|\Lambda(h,h')|\le C\psi(h^{-1}h')^{1/2}$, where $\psi(k)=\norm{\EE(f_1\cdot T_1^kf_1|\Ic_2)}_2^2$ and $C=\norm v^2\norm{f_2}_\infty^2$. The function $\sqrt{\ }$ is concave, so the last sum is at most $C\bigl(\sum_{h,h'}\nu(h)\nu(h')\psi(h^{-1}h')\bigr)^{1/2}$. In the space $L^2(X^2,\sigma)$ of Lemma~\ref{four} let $\zeta=f_1\ot f_1$ and $\Delta=T_1\times T_1$. Then $\psi(k)=\ang{\Delta^k\zeta,\zeta}$, and $\sum_{h,h'}\nu(h)\nu(h')\psi(h^{-1}h')=\norm{\sum_h\nu(h)\Delta^h\zeta}^2$. The infimum over all $\nu$ is $\norm{\EE_\sigma(\zeta|\Jc)}^2$, and this is $0$ by Lemma~\ref{four}.
+\end{proof}
+
+\section{Only three factors count}\label{three}
+Let $\Kc$ be the closed span in $L^2(X)$ of all finite-dimensional $T_{12}$-invariant subspaces. If $b_1,\dots,b_d$ is an orthonormal basis of one of them, then $q=\sum|b_j|^2$ is $T_{12}$-invariant. So one can cut the functions $b_j$ off where $q>C$, and gets a subspace of the same kind that consists of bounded functions. Products of bounded functions of this kind are again of this kind. So $\Kc=L^2$ of a $\sigma$-algebra, which we also call $\Kc$. We use a known fact.
+\begin{equation}\label{tensor}\parbox{.88\linewidth}{Let $\pi,\pi'$ be unitary representations of $\Ga$ on $V,V'$, and $V_c,V'_c$ the closed spans of their finite-dimensional invariant subspaces. Every finite-dimensional invariant subspace of $V\ot V'$ lies in $V_c\ot V'_c$.}
+\end{equation}
+(An invariant vector in $V\ot V''$ is a Hilbert--Schmidt operator from the conjugate of $V$ to $V''$ that commutes with $\Ga$. The eigenspaces of its absolute value for eigenvalues $>0$ are invariant and have finite dimension, so the vector is in $V_c\ot V''$. For an invariant subspace $U$ of finite dimension take $V''=V'\ot\overline U$; then exchange $V$ and $V'$.)
+
+\begin{lemma}\label{replace}
+Let $X$ be sated, $\chi\in\AP$, and
+\[ \ct(g)=\int\EE(f_0|\Ic_1\vee\Kc)\cdot T_1^g\EE(f_1|\Ic_1\vee\Ic_2)\cdot T_{12}^g\EE(f_2|\Ic_2\vee\Kc)\,d\mu . \]
+Then $m(\chi c)=m(\chi\ct)$ for every stationary mean $m$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{first} we may replace $f_1$ by $\EE(f_1|\Ic_1\vee\Ic_2)$. Since $c$ depends continuously on $f_1$ in $L^2(X)$, uniformly in $g$, we may then assume $f_1=h_1h_2$ with bounded $h_1,h_2$ invariant under $T_1$ and $T_2$ respectively. Then $T_1^gf_1=h_1\cdot T_1^gh_2=h_1\cdot T_{12}^gh_2$, and for $\chi(g)=\ang{\pi(g)v,w}$
+\[ \chi(g)c(g)=\ang{(T_{12}\ot\pi)(g)(h_2f_2\ot v),\,h_1f_0\ot w} . \]
+By Lemma~\ref{coeff} the mean is $\ang{P(h_2f_2\ot v),h_1f_0\ot w}$, where $P$ projects onto the invariant vectors of $T_{12}\ot\pi$. By \eqref{tensor} these are in $\Kc\ot V$. If $f_2$ is orthogonal to $L^2(\Ic_2\vee\Kc)$, then $h_2f_2$ is orthogonal to $\Kc$ and the mean is $0$. The same holds for $f_0$, $h_1f_0$ and $L^2(\Ic_1\vee\Kc)$. So we may replace first $f_2$ and then $f_0$ by the conditional expectations.
+\end{proof}
+
+\begin{lemma}\label{ap}
+For every pair $X$ the function $\ct$ is in $\AP$.
+\end{lemma}
+\begin{proof}
+As before, we may replace the three functions in $\ct$, one after the other, by finite sums of products $r_1r$, $s_1s_2$ and $t_2t$ of bounded functions. The indices $1$, $2$ stand for $\Ic_1$, $\Ic_2$; $r$ is $\Kc$-measurable, and $t$ lies in a finite-dimensional $T_{12}$-invariant space of bounded functions. Since $T_1^gs_1=s_1$ and $T_{12}^gt_2=T_1^gt_2$,
+\[ \ct(g)=\int p\cdot T_1^gq\cdot r\cdot T_{12}^gt\,d\mu,\qquad p=r_1s_1\in L^\infty(\Ic_1),\quad q=s_2t_2\in L^\infty(\Ic_2). \]
+The $\sigma$-algebras $\Ic_1$ and $\Ic_2$ are independent: for $q\in L^2(\Ic_2)$ the function $\EE(q|\Ic_1)$ is invariant under $T_1$ and under $T_2$, so it is constant. Hence $L^2(\Ic_1\vee\Ic_2)=L^2(\Ic_1)\ot L^2(\Ic_2)$, with $T_{12}^g$ acting as $T_2^g\ot T_1^g$. Let $p'$ be the projection of $p$ to the closed span of the finite-dimensional $T_2$-invariant subspaces of $L^2(\Ic_1)$, and $q'$ that of $q$ for $T_1$ and $L^2(\Ic_2)$. These projections are conditional expectations, as above, so $p'$ and $q'$ are bounded. For $k\in L^\infty(\Kc)$ the function $\EE(k|\Ic_1\vee\Ic_2)$ is in the closed span of the finite-dimensional $T_{12}$-invariant subspaces, so by \eqref{tensor} $\int kpq\,d\mu=\int kp'q'\,d\mu$. Apply this to $k=r\cdot T_{12}^gt$ and to $T_1^gq$ in place of $q$:
+\[ \ct(g)=\int p'\,r\cdot T_1^gq'\cdot T_{12}^gt\,d\mu . \]
+Approximate $q'$ in $L^2(X)$ by functions $b$ in finite-dimensional $T_1$-invariant subspaces. This changes $\ct$ uniformly little. For such $b$ both $T_1^gb$ and $T_{12}^gt$ are finite sums of fixed functions with coefficients of finite-dimensional unitary representations. So $\ct\in\AP$.
+\end{proof}
+
+\section{One countable group}\label{one}
+\begin{proposition}\label{countable}
+Let $X$ be a pair for a countable group $\Ga$, $f\colon X\to[0,1]$ measurable, $\alpha=\int f\,d\mu$, $c(g)=\int f\cdot T_1^gf\cdot T_{12}^gf\,d\mu$ and $\eps>0$. There is a finite set $F\subset\Ga$ such that for every $h\in\Ga$ some $g\in F$ has $c(hg)>\alpha^4-\eps$.
+\end{proposition}
+\begin{proof}
+The function $c$ does not change if we pass to an extension. So let $X$ be sated. Let $\ct$ be as in Lemma~\ref{replace} for $f_0=f_1=f_2=f$, and let $e_1,e_2,e_3\colon X\to[0,1]$ be the three conditional expectations of $f$ in it.
+
+\emph{The fourth power \cite{Chu}.} We have $\ct(1)=\int e_1e_2e_3\,d\mu\ge\int fe_1e_2e_3\,d\mu\ge\alpha^4$. For the last step note that $f=0$ almost everywhere on $\{e_i=0\}$ and that $\int_{\{e_i>0\}}f/e_i\,d\mu=\mu(e_i>0)\le1$. By H\"older's inequality
+\[ \alpha=\int(fe_1e_2e_3)^{1/4}\Bigl(\frac f{e_1}\Bigr)^{1/4}\Bigl(\frac f{e_2}\Bigr)^{1/4}\Bigl(\frac f{e_3}\Bigr)^{1/4}d\mu\le\Bigl(\int fe_1e_2e_3\,d\mu\Bigr)^{1/4}. \]
+
+\emph{The weight.} This idea is due to Frantzikinakis, see \cite{Chu}. Let $\chi=\max(\ct-\alpha^4+\eps,0)$ and $\varphi=\chi\cdot(c-\alpha^4+\eps)$. By Lemma~\ref{ap} $\chi$ is in $\AP$, and $\chi(1)\ge\eps$. By Lemma~\ref{replace} every stationary mean $m$ has
+\[ m(\varphi)=m\bigl(\chi\cdot(\ct-\alpha^4+\eps)\bigr)=m(\chi^2)>0 . \]
+Suppose that no finite set $F$ is as claimed. For each $N$ choose a finite set $F_N$ with $\nu_N(F_N)\ge1-\frac1N$ and an $h_N$ with $c(h_Ng)\le\alpha^4-\eps$ for all $g\in F_N$. Then $\varphi(h_Ng)\le0$ for $g\in F_N$, because $\chi\ge0$. So the mean \eqref{walk} for these $h_N$ has $m(\varphi)\le0$, a contradiction.
+\end{proof}
+
+\section{One constant for all groups}\label{all}
+Now let $\Ga$ be any group and $X$ any probability space. For $f\colon X\to[0,1]$ let $R=\{g:c(g)>(\int f\,d\mu)^4-\eps\}$, with $c$ as in Proposition~\ref{countable}. Theorem~\ref{main} is the case $f=1_A$. One side is enough: $c(g^{-1})=\int f\cdot T_2^gf\cdot T_{12}^gf\,d\mu$ is the function $c$ for the pair $(T_2,T_1)$, so $RF=\Ga$ for all pairs gives $F'R=\Ga$ for all pairs.
+
+Suppose that for some $\eps$ there is no constant. Then for each $n$ there are a group $\Ga_n$ with commuting, jointly ergodic actions on some $X_n$, and $f_n\colon X_n\to[0,1]$, such that $R_nF\ne\Ga_n$ for all $F\subset\Ga_n$ with at most $n$ elements. Let $\omega$ be a free ultrafilter on $\mathbb N$, and $\Ga_*$ the ultraproduct of the groups $\Ga_n$: its elements are sequences $[g_n]$, and two of them are equal if they agree on a set in $\omega$. Let $\mathcal M$ be the algebra of all bounded sequences $[a_n]$, $a_n\in L^\infty(X_n)$, modulo those with $\lim_\omega\norm{a_n}_2=0$. It is a commutative von Neumann algebra with the faithful normal trace $\tau[a_n]=\lim_\omega\int a_n$. $\Ga_*$ acts on it by $T_i^{[g_n]}[a_n]=[T_i^{g_n}a_n]$, $i=1,2$. Let $f=[f_n]$, $\alpha=\tau(f)$ and $c(g)=\tau(f\cdot T_1^gf\cdot T_{12}^gf)=\lim_\omega c_n(g_n)$.
+
+\emph{\textup{(a)} Only the scalars in $L^2(\mathcal M)$ are fixed by both actions of $\Ga_*$.} The fixed vectors are the closure of the fixed elements of $\mathcal M$. Let $a=[a_n]$ be a self-adjoint fixed element with $\tau(a)=0$; we may take $\int a_n=0$. Suppose $s=\norm a_2^2>0$. As the actions on $X_n$ are jointly ergodic, $0$ is in the closed convex hull of the vectors $T_1^gT_2^ha_n$. So there are $g_n,h_n\in\Ga_n$ with $\ang{T_1^{g_n}T_2^{h_n}a_n,a_n}\le s/2$. In the limit $s=\ang{T_1^gT_2^ha,a}\le s/2$, a contradiction.
+
+\emph{\textup{(b)} For every finite $F\subset\Ga_*$ there is $h\in\Ga_*$ with $c(hg)\le\alpha^4-\eps$ for all $g\in F$.} Let $F=\{[g_{1,n}],\dots,[g_{q,n}]\}$. For $n\ge q$ there is $h_n\in\Ga_n$ outside $R_n\{g_{1,n}^{-1},\dots,g_{q,n}^{-1}\}$. So $h_ng_{j,n}\notin R_n$ for all $j$. Take the limit.
+
+\emph{\textup{(c)} A countable part.} We look for a countable subgroup $\Delta\subset\Ga_*$ and a von Neumann subalgebra $\mathcal N\subset\mathcal M$ with separable $L^2(\mathcal N)$ such that $f\in\mathcal N$, $\mathcal N$ is invariant under both actions of $\Delta$, only the scalars in $L^2(\mathcal N)$ are fixed by both, and for finite $F\subset\Delta$ the $h$ in (b) can be chosen in $\Delta$. Start with $\Delta_0=1$ and the algebra $\mathcal N_0$ generated by $f$. Given $\Delta_i$ and $\mathcal N_i$, choose a countable dense set $C_i\subset\mathcal N_i$ for $\norm\cdot_2$. By (a), for $a\in C_i$ the scalar $\tau(a)$ is in the closed convex hull of the vectors $T_1^gT_2^ha$, and countably many $g,h\in\Ga_*$ are enough for this. Let $\Delta_{i+1}$ be generated by $\Delta_i$, by these elements for all $a\in C_i$, and by one $h$ as in (b) for each finite $F\subset\Delta_i$. Let $\mathcal N_{i+1}$ be generated by all $T_1^gT_2^h\mathcal N_i$ with $g,h\in\Delta_{i+1}$. Take for $\Delta$ the union, and for $\mathcal N$ the algebra generated by all $\mathcal N_i$. The projection onto the fixed vectors in $L^2(\mathcal N)$ has the value $\tau(a)$ at each $a\in C_i$, because it is constant on the convex hull. These $a$ are dense, so only scalars are fixed.
+
+\emph{\textup{(d)} The end.} $\mathcal N=L^\infty(Y)$ for a standard probability space $Y$, and the two actions of the countable group $\Delta$ on $\mathcal N$ come from commuting measure-preserving actions on $Y$, which are jointly ergodic by (c). Proposition~\ref{countable} gives a finite $F\subset\Delta$ such that for every $h\in\Delta$ some $g\in F$ has $c(hg)>\alpha^4-\eps$. This contradicts (c), and Theorem~\ref{main} is proved.\qed
+
+\section{The exponent is best possible}\label{sharp}
+For $D\subset[n]^3$, $[n]=\{1,\dots,n\}$, let $\delta=|D|/n^3$ and
+\[ t(D)=\Pr\bigl[(u,v,w),\ (u',v,w'),\ (u,v',w')\in D\bigr] \]
+for independent, uniform $u,u',v,v',w,w'\in[n]$. By a theorem of Fox, Sah, Sawhney, Stoner and Zhao \cite[Theorem~1.4]{Fox} on hypergraphs, the infimum of $t(D)$ over all $n$ and all $D\subset[n]^3$ with density at least $\delta$ is $\delta^{4-o(1)}$ for $\delta\to0$. So for every $\ell<4$ there are $n$ and a nonempty $D$ with $t(D)<\delta^\ell$. Fix such a $D$.
+
+\begin{proposition}\label{best}
+\textup{(a)} Every infinite group has commuting, jointly ergodic actions and a set $A$ with $\mu(A)=\delta$ and $\mu(A\cap T_1^gA\cap T_1^gT_2^gA)=t(D)<\mu(A)^\ell$ for all $g\ne1$.
+
+\textup{(b)} For every $\eta>0$, every sufficiently large finite group $G$ has a set $B\subset G\times G$ with density in $[\delta-\eta,\delta+\eta]$ such that each $g\ne1$ gives at most $(t(D)+\eta)|G|^2$ corners.
+\end{proposition}
+\begin{proof}
+(a) This is an example of Chu and Zorin-Kranich \cite[Theorem~B.1]{CZ} with $D$ put in. Let $Y=[n]^\Ga$ with the uniform product measure, $(L^gy)(h)=y(g^{-1}h)$, $(R^gy)(h)=y(hg)$, and $X=Y^3$ with
+\[ T_1=R\times1\times R,\qquad T_2=L\times R\times1,\qquad A=\{(y,z,w):(y(1),z(1),w(1))\in D\}. \]
+The actions commute. An infinite group moves every finite set of coordinates away from itself. So a function in $L^2(X)$ fixed by $T_1$ depends only on $z$, and if $T_2$ fixes it too, it is constant. As $L^{g^{-1}}R^{g^{-1}}$ does not change $y(1)$, the measure in question is the probability that
+\[ (y(1),z(1),w(1)),\quad(y(g^{-1}),z(1),w(g^{-1})),\quad(y(1),z(g^{-1}),w(g^{-1})) \]
+are all in $D$. For $g\ne1$ this is $t(D)$.
+
+(b) This is Mandache's random set \cite{Man}, with $a^{-1}b$ as third coordinate. Choose $r_a,s_a,t_a\in[n]$ for $a\in G$, independent and uniform, and let $(a,b)\in B$ if $(r_a,s_b,t_{a^{-1}b})\in D$. The points $(x,y)$, $(gx,y)$, $(gx,gy)$ of a corner belong to the triples
+\[ (r_x,s_y,t_{x^{-1}y}),\quad(r_{gx},s_y,t_{x^{-1}g^{-1}y}),\quad(r_{gx},s_{gy},t_{x^{-1}y}). \]
+For $g\ne1$ six different variables occur here, and the three triples are, in this order, $(u',v,w')$, $(u,v,w)$ and $(u,v',w')$ in the definition of $t(D)$. So the expected number of corners with this $g$ is $t(D)|G|^2$, and that of points in $B$ is $\delta|G|^2$. Each of the $3|G|$ variables changes these numbers by at most $2|G|$. By McDiarmid's inequality each of them is off by more than $\eta|G|^2$ with probability at most $2\exp(-\eta^2|G|/6)$. For large $|G|$ the sum of these probabilities, over all $g\ne1$ and for the number of points in $B$, is less than $1$.
+\end{proof}
+So $4$ cannot be replaced by an $\ell<4$ in Theorem~\ref{finite}: take $D$ with $t(D)<\delta^\ell$ and small $\eps,\eta$. For large $G$ only $g=1$ could then satisfy the inequality for the set $B$ in (b), but the theorem would promise $|G|/K>1$ elements.
+
+For $\Ga=\mathbb Z$ the exponent was known to be best possible from Donoso and Sun \cite{DS}, and for finite abelian groups from \cite{Fox}. Two hypotheses cannot be dropped either. For three commuting actions no power of $\mu(A)$ is a lower bound, already for $\Ga=\mathbb Z$ and with joint ergodicity \cite{DS}. Without joint ergodicity no power works for two actions, already for $T_1=T_2$ and $\Ga=\mathbb Z$ \cite[Theorem~2.1]{BHK}.
+
+\section{What else was known}\label{known}
+\hd{Some positive bound} in place of $\mu(A)^4$ was known for all groups. For two commuting actions of any countable group, without ergodicity, it is due to Bergelson and McCutcheon \cite{BM}. For finite groups Solymosi \cite{Sol} and Bergelson and Tao \cite[Theorem~11]{BT} have it by triangle removal, so with a very small number. A preprint of Farhangi \cite{Far} has it for any number of actions of any countably infinite group. For uniformly amenable classes of groups there are uniform constants for two actions \cite{DGIJM} and for any number of them \cite{JP}.
+
+\hd{The fourth power} was known for countable amenable groups, without a uniform $K$ \cite{Chu,CZ}. With Section~\ref{all} this gives the constant for every class of groups whose ultraproducts are amenable, such as all solvable groups of a given derived length. For the groups $\mathbb F_2^n$ see also Mandache \cite{Man}, and for compact abelian groups Berger \cite{Ber}. For groups without nontrivial finite-dimensional representations, and for classes of finite groups that have such ultraproducts, it is due to Bergelson, Robertson and Zorin-Kranich \cite{BRZ}. For quasirandom groups Austin \cite{Aus} has explicit constants and almost all $g$, which is stronger than Theorem~\ref{finite}.
+
+\hd{What we do not know.} Our proof gives no value for $K$. And our method says nothing about the triples $(x,y),(gx,y),(x,gy)$ if $G$ is not abelian. For these Austin \cite[Theorem~B]{Aus} proves the bound $\beta^3-\eps$ for most $g$ in quasirandom groups, and asks whether there is any positive bound for all finite groups.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{Aus} T. Austin, \emph{Ajtai--Szemer\'edi theorems over quasirandom groups}, arXiv:1503.08746.
+\bibitem{AusT} T. Austin, \emph{Multiple recurrence and the structure of probability-preserving systems}, thesis, University of California, Los Angeles, 2010, arXiv:1006.0491.
+\bibitem{BHK} V. Bergelson, B. Host, B. Kra, \emph{Multiple recurrence and nilsequences}, Invent. Math. 160 (2005).
+\bibitem{BM} V. Bergelson, R. McCutcheon, \emph{Central sets and a non-commutative Roth theorem}, Amer. J. Math. 129 (2007), 1251--1275.
+\bibitem{BRZ} V. Bergelson, D. Robertson, P. Zorin-Kranich, \emph{Triangles in Cartesian squares of quasirandom groups}, arXiv:1410.5385.
+\bibitem{BT} V. Bergelson, T. Tao, \emph{Multiple recurrence in quasirandom groups}, arXiv:1211.6372.
+\bibitem{Ber} A. Berger, \emph{Popular differences for corners in abelian groups}, arXiv:1909.12350.
+\bibitem{Chu} Q. Chu, \emph{Multiple recurrence for two commuting transformations}, Ergodic Theory Dynam. Systems 31 (2011), arXiv:0912.3381.
+\bibitem{CZ} Q. Chu, P. Zorin-Kranich, \emph{Lower bound in the Roth theorem for amenable groups}, arXiv:1309.6095.
+\bibitem{DS} S. Donoso, W. Sun, \emph{Quantitative multiple recurrence for two and three transformations}, Israel J. Math. 226 (2018), arXiv:1701.08139.
+\bibitem{DGIJM} P. Durcik, R. Greenfeld, A. Iseli, A. Jamneshan, J. Madrid, \emph{An uncountable ergodic Roth theorem and applications}, arXiv:2101.00685.
+\bibitem{Far} S. Farhangi, \emph{Furstenberg correspondence for countable monoids and IP$_r^*$-Szemer\'edi for countably infinite groups}, 2026, \url{https://hexagonmath.org/abs/2612.01756v2}.
+\bibitem{Fox} J. Fox, A. Sah, M. Sawhney, D. Stoner, Y. Zhao, \emph{Triforce and corners}, arXiv:1903.04863.
+\bibitem{JP} A. Jamneshan, M. Pan, \emph{Uniform syndeticity in multiple recurrence}, arXiv:2208.02833.
+\bibitem{Man} M. Mandache, \emph{A variant of the Corners theorem}, arXiv:1804.03972.
+\bibitem{Sol} J. Solymosi, \emph{Roth type theorems in finite groups}, arXiv:1201.3670.
+\end{thebibliography}
+\end{document}

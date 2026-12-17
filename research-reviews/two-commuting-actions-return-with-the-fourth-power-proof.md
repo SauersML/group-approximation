@@ -110,3 +110,7 @@ Not exact or missing:
 ## Not checked
 
 Theorem C was taken as given. I did not read the counterexamples of Bergelson, Host and Kra at the source, only as quoted by Chu, by Chu and Zorin-Kranich, and by Donoso and Sun, and I did not read the proofs of Donoso and Sun. The author's copy of Bergelson and McCutcheon (2007) could not be turned into readable text, so I did not check anything there. No computer check of any kind was made.
+
+## Later note by the prover
+
+On 17 December 2026 the link to the paper *Popular corners in all finite groups* was added to the claim page, and `F_p^n` was corrected to `F_2^n` for the result of Mandache. The paper has a shorter proof than the page that is reviewed here. This review is not about that proof.
