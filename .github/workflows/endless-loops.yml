@@ -1,4 +1,4 @@
-# Builds the package palomar-packages/endless-loops: random stirring on Z^d has infinite cycles for d >= 3.
+# Builds the package palomar-packages/endless-loops: two halves of an argument about random stirring on Z^d.
 # A project of its own with its own toolchain (Lean 4.35.0), because it requires the library elboim-sly.
 # Lake goes on after an error, so one run shows the errors of all files whose imports are fine.
 name: Endless loops

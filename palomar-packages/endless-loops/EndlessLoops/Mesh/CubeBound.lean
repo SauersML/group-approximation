@@ -10,7 +10,7 @@ time mesh. Here it is applied to the mesh of the cube, whose ticks run through a
 once per round, with the coin probability `ringProb β k`.
 
 `cube_return_step`: if all problems with the points of `U` pinned as well satisfy the bound with `p`,
-then the mean share of points of `U` whose line returns to `U` before it reaches `E` is at most `p`.
+then the mean share of points of `U` whose line returns to `U` before it reaches `E` is at most `p/2`.
 
 This file does not prove `MeshBound`, which is a hypothesis of the main theorem of this package.
 -/
@@ -28,27 +28,27 @@ attribute [-instance] instDecidableEqFin
 
 /-! ## The cube and its edges -/
 
-lemma startAt_fin (d n : ℕ) (j : Fin (edgeCount d n)) :
+private lemma startAt_fin (d n : ℕ) (j : Fin (edgeCount d n)) :
     startAt d n j.val = (edgeAt d n j).val.1 := by
   have h : Fin.ofNat (edgeCount d n) j.val = j := Fin.ext (Nat.mod_eq_of_lt j.isLt)
   rw [startAt, h]
 
-lemma endAt_fin (d n : ℕ) (j : Fin (edgeCount d n)) :
+private lemma endAt_fin (d n : ℕ) (j : Fin (edgeCount d n)) :
     endAt d n j.val = (edgeAt d n j).val.2 := by
   have h : Fin.ofNat (edgeCount d n) j.val = j := Fin.ext (Nat.mod_eq_of_lt j.isLt)
   rw [endAt, h]
 
-lemma startAt_mod (d n j : ℕ) : startAt d n (j % edgeCount d n) = startAt d n j := by
+private lemma startAt_mod (d n j : ℕ) : startAt d n (j % edgeCount d n) = startAt d n j := by
   have h : Fin.ofNat (edgeCount d n) (j % edgeCount d n) = Fin.ofNat (edgeCount d n) j :=
     Fin.ext (Nat.mod_mod _ _)
   rw [startAt, startAt, h]
 
-lemma endAt_mod (d n j : ℕ) : endAt d n (j % edgeCount d n) = endAt d n j := by
+private lemma endAt_mod (d n j : ℕ) : endAt d n (j % edgeCount d n) = endAt d n j := by
   have h : Fin.ofNat (edgeCount d n) (j % edgeCount d n) = Fin.ofNat (edgeCount d n) j :=
     Fin.ext (Nat.mod_mod _ _)
   rw [endAt, endAt, h]
 
-lemma inner_subset_cube (d n : ℕ) : inner d n ⊆ cube d n := by
+private lemma inner_subset_cube (d n : ℕ) : inner d n ⊆ cube d n := by
   intro x hx
   rw [Geometry.mem_boxFinset] at hx ⊢
   have hx' : ∀ j, |x j| ≤ (n : ℤ) := hx
@@ -57,7 +57,7 @@ lemma inner_subset_cube (d n : ℕ) : inner d n ⊆ cube d n := by
   push_cast
   linarith
 
-lemma step_mem_cube {d n : ℕ} {z w : Fin (d+1) → ℤ} (hz : z ∈ inner d n)
+private lemma step_mem_cube {d n : ℕ} {z w : Fin (d+1) → ℤ} (hz : z ∈ inner d n)
     (h : Geometry.Step z w) : w ∈ cube d n := by
   rw [Geometry.mem_boxFinset] at hz ⊢
   have hz' : ∀ j, |z j| ≤ (n : ℤ) := hz
@@ -74,18 +74,18 @@ lemma step_mem_cube {d n : ℕ} {z w : Fin (d+1) → ℤ} (hz : z ∈ inner d n)
 
 /-! ## The probability of a coin -/
 
-lemma ringProb_pos {β : ℝ} (hβ : 0 < β) (k : ℕ) : 0 < ringProb β k := by
+private lemma ringProb_pos {β : ℝ} (hβ : 0 < β) (k : ℕ) : 0 < ringProb β k := by
   have h : 0 < β / (2 * ((k : ℝ) + 1)) := by positivity
   have h' : Real.exp (-(β / (2 * ((k : ℝ) + 1)))) < 1 := Real.exp_lt_one (neg_lt_zero.2 h)
   unfold ringProb
   linarith
 
-lemma ringProb_le_one (β : ℝ) (k : ℕ) : ringProb β k ≤ 1 := by
+private lemma ringProb_le_one (β : ℝ) (k : ℕ) : ringProb β k ≤ 1 := by
   have h := Real.exp_pos (-(β / (2 * ((k : ℝ) + 1))))
   unfold ringProb
   linarith
 
-lemma tendsto_ringProb (β : ℝ) : Tendsto (fun k : ℕ => 2 * ringProb β k) atTop (𝓝 0) := by
+private lemma tendsto_ringProb (β : ℝ) : Tendsto (fun k : ℕ => 2 * ringProb β k) atTop (𝓝 0) := by
   have h0 : Tendsto (fun k : ℕ => 2 * ((k : ℝ) + 1)) atTop atTop :=
     Tendsto.const_mul_atTop (by norm_num)
       (tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop)
@@ -100,7 +100,7 @@ lemma tendsto_ringProb (β : ℝ) : Tendsto (fun k : ℕ => 2 * ringProb β k) a
   exact h3
 
 /-- A period of length `β ≥ 8 s` has room for two stretches of length `s` on a fine mesh. -/
-lemma eventually_room {s β : ℝ} (hs : 0 < s) (hβ : 8 * s ≤ β) :
+private lemma eventually_room {s β : ℝ} (hs : 0 < s) (hβ : 8 * s ≤ β) :
     ∀ᶠ k : ℕ in atTop, 2 * (⌊s / (2 * ringProb β k)⌋₊ + 1) ≤ k + 1 := by
   have hβ0 : 0 < β := by linarith
   filter_upwards [eventually_ge_atTop 3, eventually_ge_atTop ⌈β⌉₊] with k hk3 hkβ
@@ -149,16 +149,16 @@ def missProb (d n : ℕ) (β : ℝ) (k : ℕ) (E : Set (Tick d n k × Slot d n))
     if ∀ j ∈ U, ¬ Return.HasHit (meshPerm d n k c) E j then coinWeight d n β k c else 0
 
 /-- Sums over a finite type do not depend on the way in which it is seen to be finite. -/
-lemma sum_univ_eq {α : Type*} (i₁ i₂ : Fintype α) {f g : α → ℝ} (h : ∀ a, f a = g a) :
+private lemma sum_univ_eq {α : Type*} (i₁ i₂ : Fintype α) {f g : α → ℝ} (h : ∀ a, f a = g a) :
     @Finset.sum α ℝ _ (@Finset.univ α i₁) f = @Finset.sum α ℝ _ (@Finset.univ α i₂) g :=
   Finset.sum_congr (by ext x; simp) fun a _ => h a
 
-lemma coinWeight_sum (d n : ℕ) (β : ℝ) (k : ℕ) : ∑ c, coinWeight d n β k c = 1 :=
+private lemma coinWeight_sum (d n : ℕ) (β : ℝ) (k : ℕ) : ∑ c, coinWeight d n β k c = 1 :=
   (sum_univ_eq _ _ fun _ => rfl).trans
     (LayeredExchange.layerWeight_sum (fun _ : Tick d n k => ringProb β k))
 
 /-- With weight one for every cycle the law does not depend on the pins. -/
-lemma pinDensity_eq {V Ω : Type*} [Fintype V] [Fintype Ω] (μ : Ω → ℝ) (π : Ω → Equiv.Perm V)
+private lemma pinDensity_eq {V Ω : Type*} [Fintype V] [Fintype Ω] (μ : Ω → ℝ) (π : Ω → Equiv.Perm V)
     (P : Set V) (h : ∑ ω, μ ω = 1) (ω : Ω) : Pin.pinDensity μ π P ω = μ ω := by
   unfold Pin.pinDensity Pin.pinPartition
   simp only [one_pow, mul_one, h, div_one]
@@ -175,7 +175,7 @@ theorem cube_return_step (d : ℕ) (hd : 2 ≤ d) :
           (∀ V : Finset (Tick d n k × Slot d n), Admissible d n k V →
             Disjoint (E ∪ (U : Set (Tick d n k × Slot d n))) (V : Set (Tick d n k × Slot d n)) →
             missProb d n β k (E ∪ (U : Set (Tick d n k × Slot d n))) V ≤ p ^ V.card) →
-          Pin.returnFraction (coinWeight d n β k) (meshPerm d n k) E U ≤ p := by
+          Pin.returnFraction (coinWeight d n β k) (meshPerm d n k) E U ≤ p / 2 := by
   obtain ⟨p, s, hp, hp4, hs, -, hstep⟩ :=
     Bootstrap.mesh_return_step d hd Unit ((2 * (d + 1) : ℕ) : ℝ) le_rfl
   refine ⟨p, hp, hp4, 8 * s, by positivity, ?_⟩
@@ -204,7 +204,7 @@ theorem cube_return_step (d : ℕ) (hd : 2 ≤ d) :
     refine le_trans (le_of_eq ?_) (hIH V hV hdisV)
     refine Finset.sum_congr rfl fun c _ => ?_
     rw [pinDensity_eq _ _ _ (coinWeight_sum d n β k)]
-  have h : Pin.returnFraction (coinWeight d n β k) (meshPerm d n k) E U ≤ p / 2 :=
+  exact
     hk hδ (lastTick d n k) (edgeCount d n) hq le_rfl hdvd
       (fun t => startAt d n t.val) (fun t => endAt d n t.val)
       (fun j _ => ⟨(startAt_mod d n j.val).symm, (endAt_mod d n j.val).symm⟩)
@@ -213,7 +213,6 @@ theorem cube_return_step (d : ℕ) (hd : 2 ≤ d) :
       (fun _ _ => (mul_div_cancel_left₀ _ two_ne_zero).symm)
       (inner_subset_cube d n) (fun z hz w hw => step_mem_cube hz hw) hroom'
       E (fun z hz => hE hz) U hU hadm hdis hIH'
-  linarith
 
 end
 

@@ -45,8 +45,9 @@ def DirectedClocks (d : ℕ) : Prop :=
         (ElboimSly.ringIntensity (d+1) β) P ∧
       ∀ᵐ ω ∂P, ∀ (n k : ℕ) (t : Tick d n k), ∃ i : ℕ, M ω (tickSet d n k β t) = i
 
-/-- If the origin lies on a finite cycle of the stirring, then in every large cube and on every fine
-mesh its line stays inside. -/
+/-- If the origin lies on a finite cycle of the stirring, then its line stays inside every large cube on
+every mesh that is fine enough for this cube. The numbers of rings with a given direction have to be
+whole numbers, so that exactly one of the two directions shows a ring. -/
 def LinesOnTheMesh (d : ℕ) : Prop :=
   ∀ (β : ℝ) [Fact (0 < β)] (m : Measure (Bool × ElboimSly.RingSpace (d+1) β)),
     m.map Prod.snd ∈ ElboimSly.finZeroEvent (d+1) β →
@@ -62,7 +63,8 @@ def FiniteCycleBound (d : ℕ) : Prop :=
         P {ω | N ω ∈ ElboimSly.finZeroEvent (d+1) β} ≤ ENNReal.ofReal p
 
 /-- Almost surely the stirring has an infinite cycle: the conclusion of Theorem 1 of Elboim and Sly,
-word for word as in `ElboimSly.root_R2`. -/
+word for word as in `ElboimSly.root_R2`. Every edge rings at rate one. Unlike the statements above, this
+one is about the dimension `d` and not `d+1`. -/
 def InfiniteCycles (d : ℕ) : Prop :=
   ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, β₀ ≤ β → ∀ [Fact (0 < β)],
     ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω)
