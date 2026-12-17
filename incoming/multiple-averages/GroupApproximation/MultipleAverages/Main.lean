@@ -67,15 +67,19 @@ instance (X : Type u) : DiscreteTopology (Disc X) := ⟨rfl⟩
 
 variable (X : Type u) [MeasurableSpace X]
 
-/-- The bounded measurable real functions on `X`. -/
-def BM : Subalgebra ℝ (Disc X →ᵇ ℝ) where
+/-- The bounded measurable real functions on `X`, as a subalgebra of all bounded functions. -/
+def bmAlg : Subalgebra ℝ (Disc X →ᵇ ℝ) where
   carrier := {f | Measurable fun x : X => f x}
   mul_mem' := fun {f g} (hf : Measurable fun x : X => f x) (hg : Measurable fun x : X => g x) =>
     show Measurable fun x : X => f x * g x from hf.mul hg
   add_mem' := fun {f g} (hf : Measurable fun x : X => f x) (hg : Measurable fun x : X => g x) =>
     show Measurable fun x : X => f x + g x from hf.add hg
   algebraMap_mem' := fun r =>
-    show Measurable fun _ : X => r • (1 : ℝ) from measurable_const
+    show Measurable fun x : X => (algebraMap ℝ (Disc X →ᵇ ℝ) r) x from
+      measurable_const' fun _ _ => rfl
+
+/-- The type of the bounded measurable real functions on `X`. -/
+abbrev BM : Type u := bmAlg X
 
 variable {X}
 
@@ -84,7 +88,9 @@ def BM.ev (f : BM X) (x : X) : ℝ := (f : Disc X →ᵇ ℝ) x
 
 /-- A bounded measurable function as an element of `BM X`. -/
 def BM.mk (f : X → ℝ) (hf : Measurable f) (C : ℝ) (hC : ∀ x, ‖f x‖ ≤ C) : BM X :=
-  ⟨mkB (Γ := Disc X) f C hC, hf⟩
+  ⟨BoundedContinuousFunction.ofNormedAddCommGroup (α := Disc X) f
+      continuous_of_discreteTopology C hC,
+    show Measurable fun x : X => f x from hf⟩
 
 @[simp]
 lemma BM.ev_mk (f : X → ℝ) (hf : Measurable f) (C : ℝ) (hC : ∀ x, ‖f x‖ ≤ C) (x : X) :
@@ -158,8 +164,7 @@ lemma isL2_toL2 : IsL2 (intState μ) (toL2 μ) where
     refine integral_congr_ae ?_
     filter_upwards [coeFn_toL2 μ f, coeFn_toL2 μ g] with x hf hg
     rw [hf, hg, BM.ev_mul]
-    change g.ev x * f.ev x = _
-    ring
+    exact Real.inner_apply _ _
 
 end Algebra
 
@@ -236,11 +241,11 @@ noncomputable def actW (hT : CommutingActions μ T) (k : ℕ) :
   toFun x :=
     { toFun := fun f => BM.mk (fun p => f.ev (multi T k x⁻¹ p))
         (f.measurable_ev.comp (multi_preserves hT k x⁻¹).measurable) ‖f‖ fun p => f.norm_ev_le _
-      map_one' := rfl
-      map_mul' := fun _ _ => rfl
-      map_zero' := rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+      map_one' := BM.ext fun _ => rfl
+      map_mul' := fun _ _ => BM.ext fun _ => rfl
+      map_zero' := BM.ext fun _ => rfl
+      map_add' := fun _ _ => BM.ext fun _ => rfl
+      commutes' := fun _ => BM.ext fun _ => rfl }
   map_one' := by
     refine AlgHom.ext fun f => BM.ext fun p => ?_
     change f.ev (multi T k 1⁻¹ p) = f.ev p
@@ -263,7 +268,9 @@ lemma actW_isAction [IsProbabilityMeasure μ] (hT : CommutingActions μ T) (k : 
       (f := f.ev) f.measurable_ev.aestronglyMeasurable
     rw [h.map_eq] at e
     exact e.symm
-  norm_le x f := (BoundedContinuousFunction.norm_le (norm_nonneg _)).2 fun _ => f.norm_ev_le _
+  norm_le x f :=
+    show ‖((actW hT k x f : BM X) : Disc X →ᵇ ℝ)‖ ≤ ‖f‖ from
+      (BoundedContinuousFunction.norm_le (norm_nonneg _)).2 fun _ => f.norm_ev_le _
 
 /-- The abstract products are the products of the statement. -/
 lemma U_ev (hT : CommutingActions μ T) (k : ℕ) (f : ℕ → BM X) (g : Γ) (p : X) :
