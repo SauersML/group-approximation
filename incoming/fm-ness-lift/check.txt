@@ -1,3 +1,0 @@
-# fm-ness-lift, 2026-12-16 17:41: Loch Ness monster: the surface has all its properties, and homomorphisms extend from the stabilizer of a point
-GroupApproximation.LochNess.Monster GroupApproximation.LochNess.isLochNessMonster_surface GroupApproximation.LochNess.hasHolomorphicAtlas_surface GroupApproximation.LochNess.oneEnd_surface GroupApproximation.LochNess.infiniteGenus_surface GroupApproximation.LochNess.noncompactSpace_surface GroupApproximation.LochNess.OneEnd.subset_isCompact GroupApproximation.LochNess.not_oneEnd_real
-GroupApproximation.LochNess.HomExtend GroupApproximation.LochNess.Twist.hom_extends GroupApproximation.LochNess.exists_hom_quotient
