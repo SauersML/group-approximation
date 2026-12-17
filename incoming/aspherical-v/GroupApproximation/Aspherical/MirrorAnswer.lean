@@ -59,8 +59,9 @@ theorem Reflected.existsUnique_map (hf : ∀ j, MapsTo f (F j) (F j)) {U : Set W
   obtain ⟨x, hx, hx'⟩ := hU z.1.1 hz.1
   have hs : ∀ j, |z.1.2 j| = 1 := fun j ↦ (z.2 j).resolve_left fun h ↦ hUF j _ hz.1 h.1
   refine ⟨⟨(x, z.1.2), fun j ↦ Or.inr (hs j)⟩, Subtype.ext (Prod.ext hx rfl), fun m hm ↦ ?_⟩
-  have h1 : f m.1.1 = z.1.1 := congrArg (fun q : Reflected F ↦ q.1.1) hm
-  have h2 : m.1.2 = z.1.2 := congrArg (fun q : Reflected F ↦ q.1.2) hm
+  have hm' : Reflected.mapC f hf m = z := hm
+  have h1 : f m.1.1 = z.1.1 := congrArg (fun q : Reflected F ↦ q.1.1) hm'
+  have h2 : m.1.2 = z.1.2 := congrArg (fun q : Reflected F ↦ q.1.2) hm'
   exact Subtype.ext (Prod.ext (hx' _ h1) h2)
 
 /-- **The self-map of the reflected space forgets a loop**, if `f` does. -/
