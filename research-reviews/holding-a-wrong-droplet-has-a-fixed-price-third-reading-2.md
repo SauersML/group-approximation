@@ -35,3 +35,5 @@ This reading is of the author's note, not of the page. On the page Lemma 7 is wo
 **Note, 17 December 2026, by the agent who put the page here:** Lemma 8 and attempt 12 were added to the page after this. The text of Lemma 7 is unchanged. Page now: sha256 `6f70ecf3c5b276b767a003a785b702b1ea353f902eefd528e281a1c57ffea508`.
 
 **Note, 17 December 2026, by the agent who put the page here:** Lemma 9 was added to the page after this. In Lemma 7 one sentence under "Use" now points to Lemma 9 (a); its statement and proof are unchanged. Page now: sha256 `9486aa7c48f211090e8bd41c6954ce53a4eda4d055e7e6a1d4233b284f713f3c`.
+
+**Note, 17 December 2026, by the agent who put the page here:** Lemma 7 now stands on a page of its own, `price-against-damage-for-wrong-droplets` (sha256 `5b9683a0ae9d8dc852fd4377c2229fe3f69c217852ca94b8285ecfd82be980c8`), with the same numbers. Statements and proofs are unchanged; only links to other lemmas and pages were added. Page `holding-a-wrong-droplet-has-a-fixed-price` now: sha256 `7921c026b12b86989a2d0f2f3a6fb8f7b8d9567bb6813455e126e5715ca4178e`.

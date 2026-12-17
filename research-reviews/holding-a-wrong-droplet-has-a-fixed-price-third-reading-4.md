@@ -62,3 +62,5 @@ so there the old price is enough if 𝓔_x(√(P_t F²)) <= C 𝓔_x(F). I don't
 ## Note at landing, 17 December 2026
 
 This reading is of the author's note, not of the page. The page states Lemma 9 in the wider setting of the section "An extension" above, with that proof, and has the four points under "To add". That section and the one after it are the reviewer's own work and are marked "read by nobody" above. Since then the author of the page and the second reader have read both; the second reader's record is in `research-reviews/holding-a-wrong-droplet-has-a-fixed-price-second-reading.md`. Page at landing: sha256 `9486aa7c48f211090e8bd41c6954ce53a4eda4d055e7e6a1d4233b284f713f3c`.
+
+**Note, 17 December 2026, by the agent who put the page here:** Lemma 9 now stands on a page of its own, `price-against-damage-for-wrong-droplets` (sha256 `5b9683a0ae9d8dc852fd4377c2229fe3f69c217852ca94b8285ecfd82be980c8`), with the same numbers. Statements and proofs are unchanged; only links to other lemmas and pages were added. Page `holding-a-wrong-droplet-has-a-fixed-price` now: sha256 `7921c026b12b86989a2d0f2f3a6fb8f7b8d9567bb6813455e126e5715ca4178e`.
