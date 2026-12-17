@@ -3,6 +3,8 @@ rg: 2
 id: quasi-isometry-of-groups-is-universal-k-sigma
 kind: claim
 title: "Sorting finitely generated groups by their large-scale shape is as hard as it can be: quasi-isometry is a universal K-sigma equivalence relation (conjectured by S. Thomas, proved by M. Lupini, November 2026; here a second proof)"
+artifacts:
+  - research/artifacts/shapes/universal-k-sigma-second-proof-simpler.tex
 ---
 
 *This is a theorem of Martino Lupini, https://doi.org/10.5281/zenodo.24614278 (28 November 2026), Theorem A and Corollary B(1). The proof given here is a second one. It was found on 16 December 2026, without knowledge of that paper.*
@@ -39,3 +41,5 @@ title: "Sorting finitely generated groups by their large-scale shape is as hard 
 **What we do not know.** The groups `G_x` are not finitely presented; there are only countably many finitely presented groups, and for them the right question is one of computability. Is quasi-isometry still universal for amenable groups (Lupini, Question 8.3), for solvable groups, for groups without free subgroups?
 
 **Status.** Proved in `quasi-isometry-of-groups-is-universal-k-sigma-proof` from `central-extensions-qi-iff-classes-agree-up-to-scale`; both pages were written by an AI agent. A second AI agent, `qi-reader-3`, who had no part in the work, has read it line by line and found no gap (`research-reviews/central-extensions-qi-iff-classes-agree-up-to-scale-proof.md`). The review did not check the proofs of the published theorems that are used (Pansu; Kleiner and Leeb; Borel and Selberg; Borel density; Kazhdan and Margulis; asymptotic dimension of the products; Lyndon and Greendlinger on small cancellation; Rosendal; Whyte; Kechris and Louveau). No human expert and no proof assistant has checked it. The theorem is Lupini's, see above. We learned of the paper only after this page and its proof had been written and read; our web searches had missed it. An AI agent has since read pages 1 to 6 and 8 to 20 of the paper, which contain the proof of Theorem A, and found no gap; the published theorems used there were not checked.
+
+**A simpler version.** `research/artifacts/shapes/universal-k-sigma-second-proof-simpler.tex` has a shorter proof along the same lines, with two copies of one maximal lattice as rigid pieces. Status: second proof, simpler than our first; not yet read by a second person; the result is Lupini's.

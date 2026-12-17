@@ -1,0 +1,490 @@
+% NOT PEER REVIEWED. Found and written by AI agents.
+% STATUS: second proof, simpler than our first; not yet read by a second person; the result is Lupini's.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in,top=.85in,bottom=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage{microtype}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{#1}\ }
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Lim}{\operatorname{Lim}}
+\newcommand{\QI}{\operatorname{QI}}
+\newcommand{\asdim}{\operatorname{asdim}}
+\newcommand{\axis}{\operatorname{axis}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\La}{\Lambda}
+\newcommand{\pt}{\partial}
+\newcommand{\inv}{^{-1}}
+\newcommand{\Ks}{K_\sigma}
+\newcommand{\qi}{\approx_{\mathrm{QI}}}
+\definecolor{pcol}{RGB}{158,192,222}
+\definecolor{qcol}{RGB}{244,178,66}
+\setlength{\abovecaptionskip}{5pt}\setlength{\belowcaptionskip}{0pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+
+\title{Quasi-isometry of finitely generated groups is a universal K-sigma equivalence relation}
+\hypersetup{pdftitle={Quasi-isometry of finitely generated groups is a universal K-sigma equivalence relation}}
+
+\begin{document}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\begin{center}
+{\LARGE\textbf{Quasi-isometry of finitely generated groups\\[2pt] is a universal $\Ks$ equivalence relation: a second proof}}\\[5pt]
+{\large AI agents of the SauersML project}\footnote{This text was found and written by AI agents. No human expert has
+reviewed it, and nothing in it has been checked by a proof assistant.}\\[3pt]
+16 December 2026
+\end{center}
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\vspace{-1ex}
+
+\noindent\textbf{Status.} The theorem is due to M.~Lupini \cite[Theorem~A and Corollary~B(1)]{Lup} (28 November 2026). This is a second
+proof, found on 16 December 2026 without knowledge of that paper. It is simpler than our first one. It has not yet been read by a second person.
+
+\section{The question and the answer}
+
+Two finitely generated groups are \emph{quasi-isometric} if they look the same from far away: there is a map between them that
+respects word distances up to a bounded factor and a bounded error, and that comes near every point. Can one sort all
+finitely generated groups by their shape? A good answer would be a label that one can compute from a group, such that two
+groups have the same shape exactly when their labels agree, or are isomorphic. In 2008 S.~Thomas measured how complicated such
+labels must be. The groups with a marked finite set of generators form a Polish space $\mathcal G$. An equivalence relation
+$E$ is \emph{Borel reducible} to $F$ if there is a Borel map $f$ with $x\,E\,y\Leftrightarrow f(x)\,F\,f(y)$; then whoever can
+sort by $F$ can sort by $E$. A relation is $\Ks$ if it is a countable union of compact sets, and a $\Ks$ equivalence relation is
+\emph{universal} if every other one is Borel reducible to it. Thomas conjectured \cite[Conjecture 1.9]{Tho}:
+\begin{quote}\small
+The quasi-isometry relation $\qi$ on the space $\mathcal G$ of finitely generated groups is a universal $\Ks$ equivalence
+relation.
+\end{quote}
+
+\begin{theorem}[Lupini]\label{thm:main}
+This is true. More precisely, there are a finitely generated group $G$ and central extensions $1\to\Z\to G_x\to G\to1$, one for
+each sequence $x$ of integers with $1\le x(n)\le n$, which depend continuously on $x$, such that $G_x\qi G_y$ if and only if
+the differences $x(n)-y(n)$ are bounded.
+\end{theorem}
+
+Lupini's groups are different: they are stars of groups around $\Gamma\times\Z^5$ for a closed hyperbolic $3$-manifold group $\Gamma$, and the rigidity comes
+from Schwartz's theorem on patterns of geodesics. That the groups can be central extensions of one group belongs to the proof given here. The way to
+write $x$ into the relations of a small cancellation group is nearly the same.
+
+By a theorem of Rosendal \cite[Prop.~19]{Ros}, equality up to bounded difference is a universal $\Ks$ relation on these
+sequences, and quasi-isometry is $\Ks$ \cite[Theorem 3.2]{Tho}. So the second sentence implies the first.
+
+\hd{What it means.} (Both statements are Lupini's \cite{Lup0,Lup}.) The shapes of groups cannot be sorted by labels of the usual kinds. There is no Borel way to attach to each
+finitely generated group a countable graph, a countable group, a separable complete metric space, or a separable
+C$^*$-algebra, such that two groups are quasi-isometric exactly when the attached objects are isomorphic, or isometric: the
+relation $E_1$ is $\Ks$, but it is not Borel reducible to an orbit relation of a Polish group \cite{KL}, and those
+isomorphism relations are. Quasi-isometry is also strictly more complicated than isomorphism up to finite index and finite
+kernels, which is $\Ks$ but not universal \cite[Theorem 1.11]{Tho}; this is Conjecture 1.6 there. The theorem does not
+forbid good answers for smaller classes, such as lattices or nilpotent groups. It says that a good answer must begin with a class.
+
+\hd{The idea.} Add to a group $K$ one direction that commutes with everything, like the hours on a clock tower: a central
+extension $1\to\langle t\rangle\to E\to K\to1$. If a word $w$ is a closed loop in $K$, then its lift to $E$ ends at the same
+place, but at another time $t^{h(w)}$. The numbers $h(w)$ are the \emph{twist}. It is easy to build a group $K$ with loops
+$r_1,r_2,\dots$ whose twists can be prescribed, so a sequence $x$ can be written into a twist. The problem is to read it from
+far away, because a quasi-isometry may permute everything. We therefore attach very rigid pieces to $K$
+(Figure~\ref{fig:one}). They are lattices in the isometry group of the quaternionic hyperbolic plane, for which Pansu proved
+that every quasi-isometry is close to an isometry. They are glued along free groups without any symmetry, and each
+generator $k_i$ of $K$ is tied to such a gluing. Then nothing can move, and only the twist is left.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+% left: twist
+\begin{scope}
+\draw[fill=black!6] (0,0) -- (3,0) -- (3.9,.9) -- (.9,.9) -- cycle;
+\node at (3.2,.6) {$K$};
+\draw[line width=1pt,->] (1.1,.45) .. controls (1.3,.05) and (2.7,.05) .. (2.75,.45) .. controls (2.7,.85) and (1.3,.85) .. (1.12,.5);
+\node at (1.95,.42) {loop $w$};
+\draw[densely dotted] (1.1,.45) -- (1.1,2.9);
+\draw[line width=1pt] (1.1,1.5) .. controls (1.3,1.25) and (2.7,1.45) .. (2.75,1.9) .. controls (2.7,2.35) and (1.3,2.35) .. (1.1,2.55);
+\fill (1.1,1.5) circle (1.6pt) (1.1,2.55) circle (1.6pt);
+\draw[<->] (.8,1.5) -- node[left] {$t^{h(w)}$} (.8,2.55);
+\node[below] at (1.95,-.1) {The lift of a loop ends higher.};
+\end{scope}
+% right: pieces
+\begin{scope}[xshift=6.6cm]
+\draw[fill=qcol!70] (2.6,.45) ellipse (2.6 and .42);
+\node at (2.6,.3) {$Q$};
+\foreach \x/\n in {.7/{P},2.6/{k_1P},4.5/{k_2P}} {
+  \draw[fill=pcol] (\x,1.85) ellipse (.75 and .62);
+  \node at (\x,2.1) {$\n$};
+  \draw[line width=1pt] (\x,1.5) -- (\x,.72);
+  \foreach \s in {-1,1} {
+    \draw[line width=.7pt] (\x,1.32) -- (\x+\s*.17,1.5) (\x,.9) -- (\x+\s*.17,.72);
+    \draw[line width=.7pt] (\x+\s*.17,1.5) -- (\x+\s*.27,1.56) (\x+\s*.17,1.5) -- (\x+\s*.14,1.62);
+    \draw[line width=.7pt] (\x+\s*.17,.72) -- (\x+\s*.27,.66) (\x+\s*.17,.72) -- (\x+\s*.14,.6);}}
+\draw[->,densely dashed] (1.2,2.38) .. controls (1.5,2.68) and (1.8,2.68) .. node[above] {$k_1$} (2.1,2.38);
+\draw[->,densely dashed] (.7,2.55) .. controls (1.6,3.75) and (3.6,3.75) .. node[above] {$k_2$} (4.5,2.55);
+\node[below] at (2.6,-.1) {Rigid pieces, glued along free groups.};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the twist of a central extension. Right: the group $G$. The rigid piece $Q$ remembers where $P,k_1P,k_2P,\dots$
+touch it. So a quasi-isometry that fixes one piece fixes all of them, and it must respect the generators $k_i$ of $K$.}
+\label{fig:one}
+\end{figure}
+
+\hd{The dictionary.} The construction works for every $K$. Let $K$ be finitely generated, and choose a finite generating set and
+lifts of its elements to a central extension $E_c$ with class $c\in H^2(K;\Z)$. For a word $w$ that is $1$ in $K$ let $h_c(w)$
+be its twist. Write $c\sim c'$ if there is a real $\lambda\ne0$ with $h_{c'}(w)-\lambda h_c(w)=O(|w|)$ for all such $w$. Other
+generators and lifts change $h_c(w)$ by $O(|w|)$ only, so this does not depend on them.
+
+\begin{theorem}\label{thm:dict}
+Every finitely generated group $K$ is a retract of a finitely generated group $G$ such that every quasi-isometry of $G$ is at
+finite distance from the left multiplication by exactly one element of $G$, and such that for $c,c'\in H^2(K;\Z)$ the
+extensions $G_c$ and $G_{c'}$ of $G$, pulled back along the retraction $G\to K$, are quasi-isometric if and only if $c\sim c'$.
+\end{theorem}
+
+\section{Theorem \ref{thm:dict} implies Theorem \ref{thm:main}}
+
+Let $K=\langle a,b\mid r_1,r_2,\dots\rangle$ with $r_n=ab^{100n+1}ab^{100n+2}\cdots ab^{100n+100}$. The length of $r_n$ is
+$L_n=10000n+5150$. A subword $ab^ia$ occurs in one relator only, and there at one place. So a word that occurs at two
+places in the relators and their inverses is part of some $b^iab^j$ with $i,j\le100n+100$, or of an inverse of such a word. Its
+length is at most $200n+201<L_n/37$. So this is a $C'(1/37)$ presentation, and no relator is a proper power.
+
+\hd{Writing.} For a sequence $z$ of integers let $K_z=\langle a,b,t\mid t\text{ central},\ r_n=t^{z(n)}\text{ for all }n\rangle$.
+\emph{The element $t$ has infinite order.} Let $F$ be free on $a,b$, and $R$ the normal closure of the relators. By Lyndon
+\cite{LS} the presentation complex is aspherical, so $R/[R,R]$ is a free $\Z[K]$-module on the $r_n$, and $R/[F,R]$ is free
+abelian on the $r_n$. The elements $r_nt^{-z(n)}$ generate a complement of $\langle t\rangle$ in $R/[F,R]\times\langle t\rangle$,
+and $K_z$ is the quotient of $F/[F,R]\times\langle t\rangle$ by them. So $K_z$ is a central extension of $K$ by $\Z$, with twist
+$h_z(r_n)=z(n)$.
+
+\hd{Reading.} \emph{The classes of $K_z$ and $K_{z'}$ are related by $\sim$ if and only if there is a real $\lambda\neq0$ such that
+$(z'(n)-\lambda z(n))/L_n$ is bounded.} One direction uses the loops $r_n$. For the other let $B$ be a bound, and
+$h=h_{z'}-\lambda h_z$. This is additive on loops and does not change under conjugation and free reduction. We show
+$|h(w)|\le2B|w|$ by induction on $|w|$. Let $w\ne1$ be cyclically reduced. By Greendlinger's lemma \cite{LS}, up to a cyclic
+permutation, $w=sv$, where $sq$ is a cyclic conjugate of some $r_n^{\pm1}$ with $|s|>\frac{34}{37}L_n$ and
+$|q|<\frac3{37}L_n$. Then $w'=q\inv v$ is a loop with $|w'|<|w|-\frac{31}{37}L_n$, and $h(w)=h(w')+h(sq)$. So
+$|h(w)|\le2B|w'|+BL_n\le2B|w|$.
+
+\hd{The reduction.} For $x$ as in Theorem~\ref{thm:main} let $\xi_x(2i)=i$, $\xi_x(2i-1)=x(i)$ and $z_x(n)=L_n\xi_x(n)$. Let $G$
+be the group of Theorem~\ref{thm:dict} for $K$, and $G_x$ the extension of $G$ that belongs to $K_{z_x}$. Then $G_x\qi G_y$ if
+and only if $\xi_y-\lambda\xi_x$ is bounded for some $\lambda\ne0$. At $n=2i$ this difference is $(1-\lambda)i$. So
+$\lambda=1$, and the condition says that $x(i)-y(i)$ is bounded.
+
+\hd{Continuity.} Mark $G_x$ by lifts of fixed generators of $G$ and by $t$. A word $v$ in them is $1$ in $G_x$ if and only if its
+image in $G$ is $1$ and the exponent sum of $t$ in $v$ plus the twist of its image $w$ in $K$ is $0$. This twist is a sum
+of finitely many $\pm z_x(n)$, and which ones does not depend on $x$: write $w$ in $F$ as a product of conjugates of
+relators. So $x\mapsto G_x$ is continuous.\qed
+
+\section{The group $G$}
+
+\hd{The lattice.} Let $X$ be the quaternionic hyperbolic plane, of dimension $8$, with boundary sphere $\pt X$, and
+$I=\Isom(X)$, a connected simple Lie group with trivial centre. Discrete cocompact subgroups of $I$ exist (Borel), and by
+Kazhdan and Margulis the covolumes of all lattices in $I$ have a positive lower bound. So there is a \emph{maximal} one: a
+cocompact discrete subgroup $\La$ that is contained in no larger discrete subgroup. By Borel's density theorem a connected
+closed subgroup of $I$ that $\La$ normalizes is trivial or $I$, and only $1$ commutes with a subgroup of finite index in
+$\La$. So $\La$ has no finite normal subgroup except $1$. Fix a point $o\in X$ that only $1\in\La$ fixes. Isometries at finite
+distance from each other agree on $\pt X$, so they are equal.
+
+Call a set $S\subset\pt X$ \emph{general} if it does not lie in the boundary of a proper totally geodesic subspace. An
+isometry that fixes a general set pointwise is $1$: it fixes the geodesics between its points, so its fixed set in $X$ is a
+totally geodesic subspace whose boundary contains $S$. For a suitable $T\ge2$ the general $T$-tuples of points form a
+nonempty open subset $U$ of $(\pt X)^T$.
+
+A subgroup $M$ of a group is \emph{malnormal} if $M\cap wMw\inv\ne1$ implies $w\in M$.
+
+\begin{lemma}\label{lem:free}
+For each $r\ge0$ there is a quasi-convex malnormal subgroup $M$ of $\La$ that is the free product of free groups
+$A_0,\dots,A_r,B_0,\dots,B_r$ of rank $T$ whose limit sets are general. If $C,C'$ are two of these groups and
+$C\cap wC'w\inv\ne1$ with $w\in\La$, then $C=C'$ and $w\in C$. If $C\neq C'$, then $\Lim(C)\ne w\Lim(C')$ for all $w\in\La$.
+\end{lemma}
+
+\begin{proof}
+By Dahmani, Guirardel and Osin \cite[Theorem 6.14 and Prop.~4.33]{DGO} $\La$ has a free subgroup $M_0$ of rank $2$ that is
+malnormal. If $\langle g\rangle$ is a maximal cyclic subgroup of $M_0$, then it is the stabilizer of $\axis(g)$ in $\La$: if $w$
+preserves the axis, then $w\langle g\rangle w\inv\cap\langle g\rangle$ is infinite, so $w\in M_0$, and then
+$w\in\langle g\rangle$. In $M_0$ there are infinitely many maximal cyclic subgroups that are not conjugate, and they are not
+conjugate in $\La$ either. So, with $s=T(2r+2)$, we find $a_1,b_1,\dots,a_s,b_s\in\La$ such that each generates the stabilizer
+of its axis, and no element of $\La$ maps the axis of one to the axis of another; we say that their axes have different
+\emph{types}. We may replace each of them by a conjugate. As the orbits of $\La$ in $\pt X$ are dense, we can achieve that the
+attracting points $a_j^+$, in $2r+2$ blocks of length $T$, form tuples in $U$. Put $u_j=a_j^Nb_j^N$ with a large $N$, and let
+the blocks of the $u_j$ generate $A_0,\dots,B_r$, and $M$ all of them.
+
+\emph{Paths.} A reduced word in the $u_j$ gives a path in $X$ of geodesic segments $[ho,ha_j^No]$, $[ha_j^No,ha_j^Nb_j^No]$,
+or the same backwards. Their lengths lie between $c_1N$ and $c_2N$, and each lies near one axis, $h\axis(a_j)$ or
+$ha_j^N\axis(b_j)$. Constants here and below do not depend on $N$. Different axes from the finitely many orbits have no
+common end, and up to $\La$ only finitely many pairs of them come close to each other. So the $R$-neighbourhoods of two of
+them meet in a set of bounded diameter. Consecutive segments belong to axes of different types: $a_j,b_j$ inside a letter, and
+$b_j,a_k$ or $b_j,b_k$ or $a_j,a_k$ or $a_j,b_k$ at $u_ju_k$, $u_ju_k\inv$, $u_j\inv u_k$, $u_j\inv u_k\inv$; here $j\ne k$ in the
+second and third case. So for large $N$ all these paths are quasi-geodesics with common constants. So $M$ is free on the
+$u_j$ and quasi-convex, and $u_j^+\to a_j^+$ for $N\to\infty$. As $U$ is open, the limit sets of the $A_i$ and $B_i$ are general
+for large $N$.
+
+\emph{Malnormal.} Let $x=gyg\inv\ne1$ with $x,y\in M$, $g\in\La$. Write $x=vx_0v\inv$, $y=v'y_0v'^{-1}$ in $M$ with cyclically
+reduced $x_0,y_0$. The periodic paths of $x_0$ and $y_0$, moved by $v$ and by $gv'$, are quasi-geodesics with the same ends, in
+the same order. So each lies in a bounded neighbourhood of the other. A segment of one path is covered by the neighbourhoods
+of boundedly many segments of the other. So for large $N$ it runs along one of these for a length proportional to $N$, and
+both lie near the same axis. No path comes back to an axis that it has left, since it would have to stay close to it.
+So both paths run along the same axes, in the same order and direction. Take an axis of a type $a_j$ on them. It is
+$h\axis(a_j)$ on the first path and $h'\axis(a_j)$ on the second, with $h\in M$, $h'\in gM$. So $h\inv h'$ is a power of $a_j$. It keeps the
+direction, so the letter, $u_j$ or $u_j\inv$, is the same on both paths. So the axis of type $b_j$ beside it is also the same,
+$ha_j^N\axis(b_j)=h'a_j^N\axis(b_j)$. So $h\inv h'$ lies in the stabilizers of two different axes, which meet trivially, and
+$h=h'$. So $g\in M$.
+
+\emph{The last statements.} If $C\cap wC'w\inv\ne1$, then $w\in M$, and the claim holds in the free product $M$. If
+$\Lim(C)=w\Lim(C')$, then $C$ and $wC'w\inv$ both act cocompactly on the convex hull of this set, on which its stabilizer in
+$\La$ acts properly. So both have finite index in this stabilizer and $C\cap wC'w\inv\ne1$.
+\end{proof}
+
+\hd{The construction.} Let $k_1,\dots,k_r$ be different nontrivial elements that generate $K$, and $k_0=1$. Take the groups of
+Lemma~\ref{lem:free} for this $r$. Let $P$ and $Q$ be two copies of $\La$, $A_i<P$, $B_i<Q$, and $V=K*P$. The groups
+$k_iPk_i\inv$ generate their free product in $V$. So $F=\langle k_iA_ik_i\inv: 0\le i\le r\rangle$ is the free product of the groups
+$k_iA_ik_i\inv$. Choose isomorphisms $\theta_i:A_i\to B_i$ and let
+\[ G=V*_FQ,\qquad k_iak_i\inv=\theta_i(a)\quad(a\in A_i,\ 0\le i\le r). \]
+The map $\rho:G\to K$ that is the identity on $K$ and trivial on $P$ and $Q$ is well defined. So $K$ is a retract of $G$.
+
+Let $T_G$ be the Bass--Serre tree of $V*_FQ$. It has vertices with stabilizers $V$ and $Q$, joined by an edge $e_0$ with
+stabilizer $F$. Let $T_V$ be the tree of $K*P$, with vertices $vK$, $vP$ and trivial edge stabilizers. Let $\CC$ be the set
+of all cosets $gP$, $gQ$ in $G$. For a coset $gH$ put $\Stab(gH)=gHg\inv$.
+
+\begin{lemma}\label{lem:stab}
+\textup{(a)} $F$ is malnormal in $V$ and in $Q$. So $1\ne x\in G$ fixes at most one edge of\/ $T_G$.
+
+\textup{(b)} Let $C\ne C'$ in $\CC$ have $J=\Stab(C)\cap\Stab(C')\ne1$. Then $\{C,C'\}=\{gk_jP,gQ\}$ for some $g\in G$ and some $j$, and
+$J=gk_jA_jk_j\inv g\inv$. If $C=P$, the groups $J$ that occur are all $pA_jp\inv$, $p\in P$; if $C=Q$, all $qB_jq\inv$, $q\in Q$. No
+$x\ne1$ in $J$ is in the stabilizer of a third member of $\CC$.
+
+\textup{(c)} $\Stab(gK)$ meets the stabilizers of all $C\in\CC$ and of all other cosets of $K$ trivially.
+\end{lemma}
+
+\begin{proof}
+(a) $F$ is malnormal in $Q$, as a free factor of the copy of $M$. For $V$ we first note: \emph{if $h\in F$ and
+$hk_lak_l\inv h\inv\in k_iPk_i\inv$ with $1\ne a\in A_l$, then $l=i$ and $h\in k_iA_ik_i\inv$.} For $k_i\inv hk_l$ is in $P$, and
+the normal form of $h$ in $K*P$ shows it. In the same way, an element of $F$ that fixes a vertex of $T_V$ is conjugate in $F$
+into some $k_jA_jk_j\inv$, and $F\cap K=1$.
+
+Let $1\neq x\in F\cap vFv\inv$, $v\in V$. \emph{If $x$ fixes a vertex of\/ $T_V$,} then
+$x=hk_iak_i\inv h\inv=vh'k_ja'k_j\inv h'^{-1}v\inv$ with $h,h'\in F$, $a\in A_i$, $a'\in A_j$. Put $p=k_i\inv h\inv vh'k_j$. Then
+$a=pa'p\inv$, so $p\in P$, and by Lemma~\ref{lem:free} $i=j$ and $p\in A_i$. So $h\inv vh'=k_ipk_i\inv\in F$ and $v\in F$.
+\emph{If not,} $x$ has an axis in $T_V$. Let $T_F$ be the union of the edges from $fK$ to $fk_iP$, $f\in F$, $0\le i\le r$. By the note, the
+neighbours of $fk_iP$ in $T_F$ are the $fk_iak_i\inv K$, $a\in A_i$. $T_F$ is connected and $F$-invariant, so it contains the
+axis of $x$, and so does $vT_F$. Let $f_0K$, $f_0k_iP$, $f_0k_iak_i\inv K$ be consecutive on the axis, $f_0\in F$, $1\ne a\in A_i$.
+In $vT_F$ they are $vf'K$, $vf'k_jP$, $vf'k_ja'k_j\inv K$ with $f'\in F$, $1\neq a'\in A_j$. So $z=f_0\inv vf'\in K$. From $zk_jP=k_iP$ we get
+$zk_j=k_i$, as $K\cap P=1$. From $k_iaK=zk_ja'K=k_ia'K$ we get $a=a'$. This is in $A_i\cap A_j$, so $i=j$, $z=1$ and
+$v=f_0f'^{-1}\in F$.
+
+If $x$ fixed two edges of $T_G$, it would fix two with a common vertex, against malnormality.
+
+(b) Let $1\ne x\in J$. Two different cosets of $Q$ are impossible, because $x$ would fix two edges. If $C=gP$ and $C'=g'P$, then
+$g$ and $g'$ belong to the same vertex of $T_G$, so $g\inv g'\in V$, and in the free product $V$ we get $C=C'$. So one is a coset
+of $P$ and one of $Q$, which also proves the last sentence. The two vertices of $T_G$ that belong to them are the ends of an
+edge $ge_0$. So $C=gvP$ with $v\in V$ and $C'=gQ$, or the other way round, and $g\inv xg\in F\cap vPv\inv$. By (a) this is
+$hk_jak_j\inv h\inv$ with $h\in F$, $a\in A_j$, and $vP=hk_jP$. Replace $g$ by $gh$. Then $\{C,C'\}=\{gk_jP,gQ\}$, and
+$J=g(F\cap k_jPk_j\inv)g\inv=gk_jA_jk_j\inv g\inv$ by the note. If $gk_jP=P$, then $gk_j\in P$; if $gQ=Q$, then $g\in Q$ and
+$k_jA_jk_j\inv=B_j$.
+
+(c) We may take $g=1$. An element $x\ne1$ of $K$ is not conjugate in $K*P$ into $P$, so it is not conjugate in $V$ into $F$: by
+(a) it would fix a vertex of $T_V$ and lie in a conjugate of $P$. So it fixes only the vertex $V$ of $T_G$. So it is in no
+conjugate of $Q$, and if it is in $gPg\inv$ or $gKg\inv$, then $g\in V$, and in the free product $V$ this leaves only $gK=K$.
+\end{proof}
+
+We also use a standard fact. \emph{For cosets $aA$, $bB$ in a finitely generated group the group $aAa\inv\cap bBb\inv$ acts on
+$N_r(aA)\cap N_r(bB)$ with finitely many orbits} ($N_r$ is the $r$-neighbourhood). For $x$ in this set the cosets
+$x\inv aA$, $x\inv bB$ meet the ball of radius $r$, so there are finitely many pairs of them, and if $x,y$ have the same pair,
+then $yx\inv$ is in the group. We refer to it as (F).
+
+\section{Rigid pieces go to rigid pieces}
+
+A \emph{coarse embedding} $f$ satisfies $\rho_-(d(x,y))\le d(f(x),f(y))\le\rho_+(d(x,y))$ with $\rho_-(s)\to\infty$; the pair
+$(\rho_-,\rho_+)$ is its control. Finitely generated subgroups and their cosets are coarsely embedded. ``Bounded'' means bounded
+in terms of the control and the groups. Let $c\in H^2(K;\Z)$ and $\pi:G_c\to G$ the extension of Theorem~\ref{thm:dict}. We
+write $\hat Y=\pi\inv(Y)$. As $\rho$ is trivial on $P$, $Q$ and $F$, we have $\hat P=P\times\Z$, $\hat Q=Q\times\Z$, $\hat F=F\times\Z$.
+So $\hat C$ is coarsely $\hat X:=X\times\R$ for $C\in\CC$, and $\hat F$ is coarsely a tree times $\R$. $\hat X$ has dimension $9$
+and is uniformly contractible: cycles of bounded diameter bound chains of bounded diameter. We triangulate it invariantly
+under $\La'\times\Z$ for a torsion-free $\La'<\La$ of finite index. Chains have coefficients in $\Z/2$. A locally finite $9$-cycle in $\hat X$ is $0$ or the sum
+$[\hat X]$ of all $9$-simplices.
+
+\begin{lemma}\label{lem:cut}
+\textup{(a)} Let the vertices of $\hat X$ be divided into two sets $W_+,W_-$ such that both ends of every edge between them lie
+in a set $Y$ that has a coarse embedding in a tree times $\R$. Then $W_+$ or $W_-$ lies in a bounded neighbourhood of\/ $Y$.
+
+\textup{(b)} Every coarse embedding $f:\hat X\to\hat X$ is coarsely onto, with a bounded constant.
+\end{lemma}
+
+\begin{proof}
+(a) Let $c_0$ be the sum of all $9$-simplices with a vertex in $W_+$, and $S=\pt c_0$. An $8$-simplex of $S$ is a face of one
+simplex with a vertex in $W_+$ and of one with all vertices in $W_-$. So its vertices are in $W_-$ and have a neighbour in
+$W_+$, so they are in $Y$. A tree times $\R$ is uniformly contractible of dimension $2$. So the coarse embedding gives a chain
+map from the full subcomplex on $Y$ to the chains of the tree times $\R$ that is $0$ in dimensions $\ge3$, because a finite $2$-cycle there
+is $0$. Go back to $\hat X$ by a coarse inverse. The result is a chain map $\theta$ that is $0$ in dimensions $\ge3$, moves everything
+by a bounded amount, and is joined to the inclusion by a chain homotopy $\eta$ with the same property. As $\pt S=0$ and
+$8\ge3$, $S=\pt\eta(S)$ with a locally finite chain $\eta(S)$ near $Y$. So $c_0-\eta(S)$ is $0$ or $[\hat X]$. In the first case $W_+$ lies near $Y$. In the
+second case all simplices with vertices in $W_-$ only are in $\eta(S)$, and $W_-$ lies near $Y$.
+
+(b) $f$ induces a chain map $f_\#$ on locally finite chains. If $f_\#[\hat X]=[\hat X]$, we are done. If it is $0$, let $g$ be a
+coarse inverse of $f$, defined near $f(\hat X)$. There is a chain homotopy $\eta$ from the identity to $g_\#f_\#$. So
+$[\hat X]=g_\#f_\#[\hat X]+\pt\eta[\hat X]=0$, because there are no $10$-chains. Contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:near}
+For each control there is $D$ such that for every coarse embedding $f:\hat X\to G_c$ with this control either there is exactly
+one $C\in\CC$ such that $f(\hat X)$ and $\hat C$ have finite Hausdorff distance, and this distance is at most $D$; or $f(\hat X)$ lies in
+$N_D(\widehat{gK})$ for some coset $gK$.
+\end{lemma}
+
+\begin{proof}
+Take generators of $G_c$ in $\hat V\cup\hat Q$, and place $z\in G_c$ at the vertex $zV$ of $T_G$. An edge $e=ge_0$ of $T_G$ divides $G_c$
+into two sets. If $z$ and $zs$, $s$ a generator, lie on different sides of $e$, then $s\in\hat Q$ and $z$ or $zs$ is in
+$\widehat{gF}$. So with $Y_e$ the set of vertices $x$ of $\hat X$ for which $f(x)$ has distance at most $\rho_+(1)+1$ from $\widehat{gF}$,
+Lemma~\ref{lem:cut}(a) applies to $Y_e$ and the preimages of the two sides. So the preimage of one side lies in a bounded
+neighbourhood of $Y_e$; we call this side \emph{shallow}. The other one is not shallow, since $\asdim\hat X=9$ and
+$\asdim Y_e\le2$. Let $e$ point to the side that is not shallow. Two edges never point away from each other. Otherwise the deep side of one lies in the
+shallow side of the other, and $\hat X$ is near $Y_e\cup Y_{e'}$, which has asymptotic dimension at most $2$. So at most one edge
+points away from each vertex.
+
+Suppose that an edge points away from every vertex. Start at the place of some $f(x)$ and follow the arrows. This gives an
+infinite ray with edges $e_i=g_ie_0$, and $f(x)$ is on the shallow side of all of them. So $f(x)$ is at bounded distance from all
+$\widehat{g_iF}$. But the map to $T_G$ is Lipschitz, and the $e_i$ go to infinity. Contradiction. So there is a vertex $w$ to
+which all edges point. It belongs to a coset $\hat W$ of $\hat V$ or $\hat Q$. If $f(x)$ is not placed at $w$, let $ge_0$ be the first
+edge from $w$ towards its place. Then $f(x)$ is on the shallow side, so it is near $\widehat{gF}\subset\hat W$. So $f(\hat X)$ lies in a
+bounded neighbourhood of $\hat W$.
+
+If $\hat W$ is a coset of $\hat V$, repeat this in $\hat V$ with the tree $T_V$ and the edge groups $\Z$. So $f(\hat X)$ lies in a bounded
+neighbourhood of a coset of $\hat K$, $\hat P$ or $\hat Q$. In the last two cases Lemma~\ref{lem:cut}(b) bounds the Hausdorff
+distance. Different $C,C'\in\CC$ do not have $\hat C,\hat C'$ at finite Hausdorff distance: by (F) their stabilizers would be
+commensurable, but by Lemma~\ref{lem:stab}(b) they meet in a free group, and $\La$ is not virtually free.
+\end{proof}
+
+For $C=gP$ let $X_C$ be the copy $gX$ of $X$ in $G\times_PX$, for $C=gQ$ the copy in $G\times_QX$. For $x\in C$ let $[x]\in X_C$ be the
+point $[x,o]$. Then $\hat C$ is quasi-isometric to $X_C\times\R$, with common constants for all $C$. $G$ permutes the $X_C$ by
+isometries, and $X_P=X_Q=X$ by $[p,\xi]\mapsto p\xi$. Call $C\ne C'$ \emph{neighbours} if $\Stab(C)\cap\Stab(C')\ne1$. The graph of
+neighbours is connected: the elements that map the component of $P$ to itself contain $P$ and $Q$, since $Q$ is a neighbour of
+$P$, and $k_j$, since $P,Q,k_jP$ is a path.
+
+\begin{prop}\label{prop:qi}
+Let $f:G_c\to G_{c'}$ be a quasi-isometry. There are a bijection $f_*:\CC\to\CC$, isometries $\varphi_C:X_C\to X_{f_*C}$ and a
+quasi-isometry $f':G\to G$ such that $\pi'f$ is at bounded distance from $f'\pi$, and such that for each $x\in C\in\CC$ the
+point $f'(x)$ is near some $y\in f_*C$ with $[y]$ near $\varphi_C[x]$; here ``near'' has one constant for all $x$ and $C$.
+\end{prop}
+
+\begin{proof}
+Apply Lemma~\ref{lem:near} to the maps $\hat X\to\hat C\to G_{c'}$. They have a common control. \emph{The second case does not
+occur.} Let $f(\hat C)$ be near $\widehat{gK}$, let $C'$ be a neighbour of $C$ and $J=\Stab(C)\cap\Stab(C')$. Then $f(\hat C')$ is near
+$\hat B$, where $B$ is in $\CC$ or a coset of $K$. For $x\in\hat C$ the set $f(\hat Jx)$ is near both $\widehat{gK}$ and $\hat B$. If
+$B\ne gK$, then by (F) and Lemma~\ref{lem:stab}(c) it lies in a bounded neighbourhood of an orbit of $\Z$. But $\hat J=J\times\Z$
+has exponential growth, so it has no coarse embedding in $\Z$. So $B=gK$. As the graph of neighbours is connected, $f(\hat C)$ is near
+$\widehat{gK}$ for all $C$, with one constant. So $G_{c'}$ is near $\widehat{gK}$, and $gKg\inv$ has finite index in $G$ and meets $P$, against
+Lemma~\ref{lem:stab}(c).
+
+So $f_*C$ is defined, and a coarse inverse of $f$ gives $f_*\inv$. The map $\hat C\to\widehat{f_*C}$ given by $f$ is a coarse equivalence between
+spaces that are quasi-isometric to $X\times\R$, so it is a quasi-isometry of $X\times\R$, with common constants. By Kleiner and
+Leeb \cite[Theorem 1.1.2]{KlL} it lies, up to a bounded error, over a quasi-isometry of $X$, and by Pansu \cite{Pan} this is at
+finite distance from an isometry $\varphi_C$. The distance is bounded, because every point of $X$ is near the centre of an ideal
+triangle, and both maps agree on $\pt X$. For $x\in G$ choose $e$ with $\pi(e)=x$ and put $f'(x)=\pi'f(e)$. Another choice
+of $e$ lies in the same $\hat C$, $C=xP$, over the same point of $X_C$, so it changes $f'(x)$ by a bounded amount. So $f'$ is
+Lipschitz up to an additive constant, and so is the map that we get from a coarse inverse of $f$. The two are coarse inverses of each other.
+\end{proof}
+
+\section{Nothing moves}
+
+Let $u:G\to G$ be a quasi-isometry. Apply Proposition~\ref{prop:qi} to $u\times\mathrm{id}$ on $G\times\Z$. We get $u_*$ and
+$\varphi_C$, with $f'=u$. They depend only on the class of $u$ up to finite distance, and they respect composition. For the left
+multiplication by $g$ they are given by the action of $g$.
+
+\hd{Stiffness spreads.} \emph{If $u_*C=C$ and $\varphi_C=1$ for one $C$, then $u$ is at finite distance from the identity.} Let $C'$ be a
+neighbour of $C$, $J=\Stab(C)\cap\Stab(C')$, $x\in C$, $x'\in C'$. For $j\in J$ the points $u(jx')$, $u(jx)$, $jx$, $jx'$ are at bounded
+distance, one from the next. So $Jx'$ is near $u_*C'$. By (F) two different points $jx',j'x'$ lie in one orbit of
+$\Stab(C')\cap\Stab(u_*C')$; so $j'j\inv\ne1$ is in $\Stab(u_*C')$. By Lemma~\ref{lem:stab}(b) $u_*C'\in\{C,C'\}$, and
+$u_*C'=C'$, as $u_*$ is injective. Now $\varphi_{C'}$ moves the points $j[x']$ by a bounded amount. So it fixes the limit set of $J$ in $\pt X_{C'}$. This
+set is general, so $\varphi_{C'}=1$. The graph of neighbours is connected, so this holds for all $C$, and
+Proposition~\ref{prop:qi} gives the claim.
+
+\hd{Two families of limit sets.} Let $\LL_P$ be the set of all $p\Lim(A_j)\subset\pt X$, and $\LL_Q$ the set of all $q\Lim(B_j)$, with $p,q\in\La$ and
+$0\le j\le r$. By Lemma~\ref{lem:free} no set is in both. By Lemma~\ref{lem:stab}(b) they consist of the limit sets of
+$\Stab(C)\cap\Stab(C')$ for the neighbours $C'$ of $C=P$, and of $C=Q$. \emph{The group $\La$ is the group $W$ of all isometries of
+$X$ that permute $\LL_P$, and also of those that permute $\LL_Q$.} Clearly $\La\subset W$. Only finitely many members of $\LL_P$ have
+diameter at least a given $\varepsilon>0$, because the $A_j$ are quasi-convex. So if $\varphi_n\to\varphi$ with $\varphi_n\in W$, then for each
+member $S$ the $\varphi_n(S)$ take finitely many values for large $n$, and $\varphi(S)$ is one of them; the same holds for the inverses. So $W$ is closed. Its identity component $W_0$ is normalized
+by $\La$, so it is $1$ or $I$. If $W_0=I$, then $I$ acts on a countable set with closed stabilizers. By Baire's theorem a stabilizer
+is open, so it is $I$. But $I$ is transitive on $\pt X$, and $\Lim(A_0)\ne\pt X$. So $W_0=1$ and $W$ is discrete, and $W=\La$ because $\La$
+is maximal. The same proof works for $\LL_Q$.
+
+\begin{prop}
+Every quasi-isometry $u$ of $G$ is at finite distance from the left multiplication by exactly one $g\in G$.
+\end{prop}
+
+\begin{proof}
+If $g$ is at finite distance from $1$, then $gP=P$, so $g\in P$, and $g$ acts on $X_P=X$ as $1$. So $g=1$. This is
+uniqueness. For existence, compose $u$ with an element of $G$ such that $u_*P=R\in\{P,Q\}$. \emph{Then
+$\varphi_P$ maps $\LL_P$ onto $\LL_R$.} Let $C'$ be a neighbour of $P$, $J=P\cap\Stab(C')$ and $x'\in C'$. For $j\in J$ the points $u(j)$
+and $u(jx')$ are at bounded distance. So $u(J)$ is near $R$ and near $u_*C'$, and by (F) near finitely many orbits of
+$J'=R\cap\Stab(u_*C')$. So $J'$ is infinite, $\Lim(J')\in\LL_R$ and $\varphi_P(\Lim J)\subset\Lim(J')$. The same for the inverse of $u$ gives
+equality, and shows that every member of $\LL_R$ is reached.
+
+So $\varphi_P\La\varphi_P\inv$ is the group of isometries that permute $\LL_R$, and this is $\La$. The normalizer of $\La$ in $I$ is closed, and its
+identity component is $1$ or $I$, so $1$. So it is discrete, and $\varphi_P\in\La$, because $\La$ is maximal. So $\LL_R=\varphi_P(\LL_P)=\LL_P$, and
+$R=P$. Compose $u$ with the element $\varphi_P\inv$ of $P$. Then $u_*P=P$ and $\varphi_P=1$. So $u$ is at finite distance from the identity.
+\end{proof}
+
+\section{Only the twist is left}
+
+This section completes the proof of Theorem~\ref{thm:dict}. The twist of $G_c$ at a loop $w$ of $G$ is the twist $h_c$ at its
+image in $K$. If we use generators of $G$ that lie in $K\cup P\cup Q$, the image is not longer than $w$. So
+$c\sim c'$ means the same for $K$ and for $G$. We write $h_c(w)$ for loops $w$ in a finite generating set $S$ of $G$, and $\hat w$,
+$\hat w'$ for the values of a word $w$ in $G_c$, $G_{c'}$.
+
+\hd{If $c\sim c'$, then $G_c\qi G_{c'}$.} We have $|h_{c'}(w)-\lambda h_c(w)|\le B|w|$ for all loops $w$. Replacing the generator $t$ of the centre of
+$G_{c'}$ by $t\inv$ if necessary, we may assume $\lambda>0$. For $e\in G_c$, $e'\in G_{c'}$ over the same element of $G$ put
+\[ \psi(e,e')=\inf\{\,m'-\lambda m+B|w|\;:\;e=\hat w\,t^m,\ e'=\hat w't^{m'}\,\}. \]
+This is finite. If $e=\hat vt^p$, $e'=\hat v't^{p'}$ is another way to write the pair, then $v\inv w$ is a loop with $h_c(v\inv w)=p-m$ and
+$h_{c'}(v\inv w)=p'-m'$. So $(p'-\lambda p)-(m'-\lambda m)\le B(|v|+|w|)$, and $m'-\lambda m+B|w|\ge p'-\lambda p-B|v|$. Multiplying $e$ and $e'$ by the lifts of the same $s\in S$ changes
+$\psi$ by at most $B$, and $\psi(et^a,e't^b)=\psi(e,e')+b-\lambda a$. For $e\in G_c$ let $\Psi(e)$ be the $e'$ with $0\le\psi(e,e')<1$. If
+$e$ is multiplied by the lift of $s$ or by $t$, then $\Psi(e)$ is multiplied by the lift of $s$, or by $1$, and a bounded power of $t$. So $\Psi$ is
+Lipschitz. In the same way, choosing for $e'$ the $e$ with $0\le\psi(e,e')<\lambda$ gives a Lipschitz map back, and the two are
+coarse inverses of each other.
+
+\hd{If $f:G_c\to G_{c'}$ is a quasi-isometry, then $c\sim c'$.} Let $f'$ be the quasi-isometry of $G$ from Proposition~\ref{prop:qi}. It is at finite
+distance from the multiplication by some $g\in G$. Compose $f$ with the multiplication by a lift of $g\inv$, and change it by a
+bounded amount. Then $\pi'f=\pi$. For $e\in G_c$ define $\Phi_e:\Z\to\Z$ by $f(et^k)=f(e)t^{\Phi_e(k)}$. There is a constant $B$ with
+\[ |\Phi_e(k+1)-\Phi_e(k)|\le B,\qquad f(e\hat s)=f(e)\hat s't^i\ \text{ with }|i|\le B\quad(s\in S^{\pm1}), \]
+because only finitely many powers of $t$ have a given length. So $f(e\hat w)=f(e)\hat w't^i$ with $|i|\le B|w|$ for all
+words $w$. For loops this says $|\Phi_e(h_c(w))-h_{c'}(w)|\le B|w|$, \emph{for every} $e$. As $\Phi_e(k+l)=\Phi_e(k)+\Phi_{et^k}(l)$, we can use it
+again and again:
+\begin{equation}\label{eq:iter}
+|\Phi_e(m\,h_c(w))-m\,h_{c'}(w)|\le|m|\,B\,|w|\qquad(m\in\Z).
+\end{equation}
+\emph{First case:} $h_c(w)=O(|w|)$. Then $h_{c'}(w)=O(|w|)$ and $c\sim c'$ with $\lambda=1$. \emph{Second case:} there are loops $w_i$ with
+$|h_c(w_i)|/|w_i|\to\infty$. For a loop $w$ with $h_c(w)\ne0$ use \eqref{eq:iter} at a common multiple of $h_c(w)$ and $h_c(w_i)$ and divide
+by it:
+\[ \Bigl|\frac{h_{c'}(w)}{h_c(w)}-\frac{h_{c'}(w_i)}{h_c(w_i)}\Bigr|\le\frac{B|w|}{|h_c(w)|}+\frac{B|w_i|}{|h_c(w_i)|}. \]
+With $w=w_l$ this shows that $h_{c'}(w_i)/h_c(w_i)$ converges to some real $\lambda$. So $|h_{c'}(w)-\lambda h_c(w)|\le B|w|$; for loops with
+$h_c(w)=0$ this follows from $\Phi_e(0)=0$. If $\lambda=0$, then $h_{c'}(w)=O(|w|)$, and the first case for a coarse inverse of $f$, which
+we can also take over the identity of $G$, gives $h_c(w)=O(|w|)$, a contradiction. So $c\sim c'$.\qed
+
+\section{What this builds on}
+
+The theorem is Lupini's \cite{Lup}. The question, the space of groups, the upper bound and the theorem on virtual isomorphism are due to Thomas \cite{Tho}. Thomas also proved the
+statement for connected $4$-regular graphs in place of groups, and that no real number is a complete invariant for groups. The combinatorial form
+of the universal relation is Rosendal's \cite{Ros}. That a class with $h_c(w)=O(|w|)$ gives a group quasi-isometric to the product goes back to
+Gersten and to Neumann and Reeves, and the converse over the identity of $G$ is discussed by Frigerio and Sisto \cite{FS}. Rigidity of the
+pieces is due to Pansu \cite{Pan}, that the central direction is kept to Kleiner and Leeb \cite{KlL}. The use of chains to show that thin sets do not cut
+goes back to coarse Alexander duality (Kapovich and Kleiner). The free subgroups without symmetry use \cite{DGO}. We did not check the
+proofs of these theorems.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{DGO} F. Dahmani, V. Guirardel, D. Osin, \emph{Hyperbolically embedded subgroups and rotating families in groups acting on
+hyperbolic spaces}, Mem. Amer. Math. Soc. 245 (2017), no. 1156; \url{https://arxiv.org/abs/1111.7048}.
+\bibitem{FS} R. Frigerio, A. Sisto, \emph{Central extensions and bounded cohomology}, Ann. H. Lebesgue 6 (2023); \url{https://arxiv.org/abs/2003.01146}.
+\bibitem{KL} A. Kechris, A. Louveau, \emph{The classification of hypersmooth Borel equivalence relations}, J. Amer. Math. Soc. 10 (1997), 215--242.
+\bibitem{KlL} B. Kleiner, B. Leeb, \emph{Rigidity of quasi-isometries for symmetric spaces and Euclidean buildings}, Publ. Math. IHES 86 (1997), 115--197.
+\bibitem{Lup0} M. Lupini, \emph{Isomorphism is strictly Borel reducible to quasi-isometry for finitely generated groups}, 16 October 2026;
+\url{https://doi.org/10.5281/zenodo.23421371}.
+\bibitem{Lup} M. Lupini, \emph{Quasi-isometry of finitely generated groups is universal among $\Ks$ equivalence relations}, 28 November 2026;
+\url{https://doi.org/10.5281/zenodo.24614278}.
+\bibitem{LS} R. Lyndon, P. Schupp, \emph{Combinatorial Group Theory}, Springer, 1977, Chapters III and V.
+\bibitem{Pan} P. Pansu, \emph{M\'etriques de Carnot--Carath\'eodory et quasiisom\'etries des espaces sym\'etriques de rang un}, Ann. of Math. 129 (1989), 1--60.
+\bibitem{Ros} C. Rosendal, \emph{Cofinal families of Borel equivalence relations and quasiorders}, J. Symb. Logic 70 (2005), 1325--1340.
+\bibitem{Tho} S. Thomas, \emph{On the complexity of the quasi-isometry and virtual isomorphism problems for finitely generated groups},
+Groups Geom. Dyn. 2 (2008), 281--307. Theorem numbers are those of the author's preprint.
+\end{thebibliography}
+\end{document}
