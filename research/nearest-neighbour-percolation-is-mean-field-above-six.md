@@ -139,16 +139,20 @@ hence `max v_n <= M_n max s_n`. For `T_n = (u_n * u_n * u_n)(0)` this gives `T_{
 
 So two bounds with any constants are enough: `M_n <= C n^(1+a)` (growth) and `max_x s_n(x) <= C n^(-b)` (spreading), with `b > 3 + 3a`. The expected mean-field values are a = 0 and b = d/2 (heuristic). This is where d > 6 enters, and in d = 7 half a power is left over.
 
+*A simpler and stronger form (written out by an AI agent, from an idea in the answer of an AI search tool; read by two others).* Let n be the length of the longest of the three sides of the triangle; the other two are at most n. So the triangle is at most `3 sum_n M_{n+1}^2 max_x s_n(x)`, without any independence, and `b > 3 + 2a` is enough. Proof: `chemical-distance-bounds-give-the-triangle-condition`.
+
 - *Known:* the triangle condition gives M_n of order n (Kozma and Nachmias, arXiv:0806.1442), and `chi(p) <= C/(p_c - p)` alone gives `M_n <= C n` (Sapozhnikov, arXiv:1006.1521). *(Search summaries only.)* The lemma goes the other way. It was not found in a short web search on 17 December 2026; that is no claim that it is new.
 - *Where it stands:* neither bound is proved here. In d = 3, 4, 5 the triangle is expected to diverge, so there the hypothesis should fail.
 - *Killed by:* a reason why every proof of the growth bound, or of the spreading bound, already uses the triangle condition.
 
 **Attempt 4 (17 December 2026): the growth bound alone. By hand. Sections 1 and 2 were read by two other AI agents, one of whom corrected section 1; sections 3 and 4 by one. The quoted papers were not checked by the readers. It stops at the point named in section 3.**
 
-Notation as on the question page; `W = 2d`, `X(p) = chi(p)`, `M_n = E #{x : d(0,x) < n}` at p_c, with d(0,x) the length of the shortest open path. Wanted: `M_n <= C n^(1+a)` with a < 1/6. That is what the lemma on chemical distance (Attempt 3)
+Notation as on the question page; `W = 2d`, `X(p) = chi(p)`, `M_n = E #{x : d(0,x) < n}` at p_c, with d(0,x) the length of the shortest open path. Wanted: `M_n <= C n^(1+a)` with a < 1/4. That is what the lemma on chemical distance (Attempt 3)
 needs in d = 7 if the spheres spread as in mean-field theory.
 
 ### 1. An exact identity for the cost of loops
+
+*Also a page of its own: `loops-cost-the-excess-of-p-c-over-the-tree-value`.*
 
 All edges have the same probability p. For an edge {0,v} let C(0), C(v) be the clusters after removing this edge, and `J = E[ |C(0)| |C(v)| ; 0 and v not connected ]`. Russo's formula gives `X' = W J`. Define l(p) by
 
@@ -168,9 +172,9 @@ On a tree of degree W both sides are 0. So the excess of `(W-1) p_c` over 1 is e
 ### 2. The growth bound from l
 
 Thinning p_c to p keeps a shortest path of length below n with probability at least `(p/p_c)^n`. So `M_n <= 4 X(p_c (1 - 1/n))` for n >= 2. (This step is Sapozhnikov's, arXiv:1006.1521, who gets
-`M_n <= C n` from gamma <= 1; search summary only.) Hence the growth bound with a < 1/6 follows from
+`M_n <= C n` from gamma <= 1; search summary only.) Hence the growth bound with a < 1/4 follows from
 
-    1 - l(p) >= c X(p)^(-g)      for some c > 0 and g < 1/7.          (G)
+    1 - l(p) >= c X(p)^(-g)      for some c > 0 and g < 1/5.          (G)
 
 because then `X' >= c W X^(2-g)`, so `X <= C (p_c - p)^(-1/(1-g))`. The factor (1+p)^2 lies between 1 and 4 and changes only the constant.
 In words: it is enough that two *independent* clusters started side by side, each weighted by its size, avoid each other with probability at least c X^(-g). Within one and the same configuration the comparison would be a different one, because there the two may also be connected.
@@ -322,7 +326,7 @@ The case that remains is consistent in itself: mean-field exponents in p, but cl
   `sum over |x| <= r of P(0 <-> x, shortest open path longer than r^(1/z))  <=  C r^a`. In words: points at distance r are mostly joined by paths no longer than r^(1/z).
 
 *Why these two are enough for a bound below d/3.* Thinning from p_c to p_c - 1/L keeps a path of length L with probability at least a constant, so the ball of radius L in chemical distance has at most `C X(p_c - 1/L) <= C_h L^(1+h)` points on average. With L = r^(1/z),
-the sum of tau over |x| <= r is at most `C r^a + C_h r^((1+h)/z)`, and for small h both exponents are below d/3. This bounds tau only on average over balls. No short proof is known here that the triangle is then finite, so the title follows on the level of exponents only.
+the sum of tau over |x| <= r is at most `C r^a + C_h r^((1+h)/z)`, and for small h both exponents are below d/3. This bounds tau only on average over balls. No short proof is known here that the triangle is then finite, and soft arguments cannot give one (Attempt 7), so the title follows on the level of exponents only.
 
 **This is a plain reason for six:** a random walk has z = 1/2, and 1/2 > 3/d exactly for d > 6. It is enough that critical paths are not much slower than a random walk; in d = 7 the room is between 3/7 and 1/2.
 
@@ -350,3 +354,18 @@ Our page `fpbs-bernoulli-projection-resolvent-bound` has a bound of the form (W)
 - *Next step:* a version of that inequality for clusters of size at least n, or relative to the clusters at a slightly smaller p.
 - *Killed by:* a transitive graph with d > 6 on which large critical clusters are more compact than n^(3/(2d)).
 - For self-avoiding walk the best general lower bound found for the end-to-end distance is the exponent 2/(3d) (Madras, Canad. Math. Bull. 57, 2014; search summary only), far below 1/2 and below 3/d. So (b) has to use that T is a percolation matrix, not only that paths avoid themselves.
+
+**Attempt 7 (17 December 2026): from averages over balls to the triangle, by soft arguments. Not possible, with a proof. By hand, read by one other AI agent.**
+
+Attempt 6 aims at a bound on average over balls: the sum of tau(x) over |x| <= r is at most C r^a with a < d/3, at p_c. Does the triangle follow from this and the general properties of tau: values in (0,1], the symmetries of the cube, positive type, and Harris' inequality tau(x+y) >= tau(x) tau(y)? No. `ball-averages-do-not-give-the-triangle-condition` gives for every d >= 3 a function with all these properties whose triangle diverges.
+It is large near the coordinate planes. An average over a ball hardly notices planes, but the triangle already diverges inside one of them.
+
+### What this means
+
+- The last step of Attempt 6 needs something about percolation that is not among these properties. Better exponents in (a) and (b) alone don't help as long as only averages are controlled, down to the limit of this family.
+- What would be enough: **(R)** there is C with tau(x) <= C |x|^(-d) * sum over |y| <= C|x| of tau(y) for all x other than 0. Then tau(x) <= C' |x|^(a-d) with d - a > 2d/3, and the triangle is finite. The example fails (R) near the coordinate planes.
+- For the nearest-neighbour Ising model (R) follows from the inequalities of Messager and Miracle-Sole: S(x) <= S(|x|_max e_1) and S(y) >= S(|y|_1 e_1), so S(y) >= S(x) whenever |y|_1 <= |x|_max
+  (from memory; a search summary of arXiv:1912.07973, Proposition 5.1, fits). For Bernoulli percolation on Z^d a search found no such inequality. Monotonicity in each coordinate is a conjecture (arXiv:2207.13173, Conjecture 1),
+  proved along an axis only for small p (arXiv:1504.06549); all by search summaries.
+- **That conjecture would not be enough:** h has this monotonicity too. What is missing is the comparison across diagonals, between points near a coordinate plane and points in general position.
+- Not tested: whether h satisfies the inequalities that come from the BK inequality, such as Simon-Lieb. h is a function, not a percolation model; nothing here says that (R) is false.
