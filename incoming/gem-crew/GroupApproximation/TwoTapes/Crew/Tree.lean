@@ -37,12 +37,10 @@ theorem nd_or (b : Bool) (k : Fin 4) : nd1 b k = true ∨ nd2 b k = true := by
   · exact Or.inl (Bool.or_true _)
   · exact Or.inr (Bool.or_true _)
 
-/-- If a child is in the generation `k + 1`, and no parent comes later than `k`, then some parent is in the generation `k`. -/
-theorem parent_of_blab {κ : Type*} {l : κ → ℕ} {k : ℕ} (hl : ∀ i, l i ≤ k) {b : Bool} {c : Fin 4} {i j : κ}
+/-- If a child is in the generation `k + 1`, then some parent is in the generation `k`. -/
+theorem parent_of_blab {κ : Type*} {l : κ → ℕ} {k : ℕ} {b : Bool} {c : Fin 4} {i j : κ}
     (h : blab l (b, (c, (i, j))) = k + 1) : (nd1 b c = true ∧ l i = k) ∨ (nd2 b c = true ∧ l j = k) := by
   have h1 : max (cond (nd1 b c) (l i) 0) (cond (nd2 b c) (l j) 0) = k := Nat.succ.inj h
-  have hi := hl i
-  have hj := hl j
   have h2 := nd_or b c
   cases h3 : nd1 b c
   · cases h4 : nd2 b c
@@ -82,7 +80,7 @@ theorem lost_nonneg {J : Type} (h1 : η < 1) (k : ℕ) (l : J → ℕ) (j : J) :
   · exact le_rfl
 
 /-- A child with an unknown origin inherits enough weight from a parent with an unknown origin. -/
-theorem lost_child_le {J : Type} (h1 : η < 1) {k : ℕ} {l : J → ℕ} (hl : ∀ j, l j ≤ k)
+theorem lost_child_le {J : Type} (h1 : η < 1) {k : ℕ} {l : J → ℕ}
     (q : (Fin n × (Bool × (Fin 4 × ((Fin n × J) × (Fin n × J))))) ⊕ Unit) :
     lost η (k + 1) (childLab n l) q ≤ childWeight n η (lost η k l) q := by
   have h2 : (0 : ℝ) < 1 - η := by linarith
@@ -96,13 +94,15 @@ theorem lost_child_le {J : Type} (h1 : η < 1) {k : ℕ} {l : J → ℕ} (hl : �
       rw [lost, if_pos h, hw, e]
       refine mul_le_mul_of_nonneg_left ?_ (inv_nonneg.2 h2.le)
       have h3 : blab (copyLab n l) (b, (c, (p, p'))) = k + 1 := h
-      rcases parent_of_blab (l := copyLab n l) (fun p => hl p.2) h3 with ⟨h4, h5⟩ | ⟨h4, h5⟩
+      rcases parent_of_blab (l := copyLab n l) h3 with ⟨h4, h5⟩ | ⟨h4, h5⟩
       · have h6 : cond (nd1 b c) (lost η k l p.2) 0 = ((1 - η) ^ k)⁻¹ := by
           rw [h4]
+          show lost η k l p.2 = _
           exact if_pos h5
         linarith
       · have h6 : cond (nd2 b c) (lost η k l p'.2) 0 = ((1 - η) ^ k)⁻¹ := by
           rw [h4]
+          show lost η k l p'.2 = _
           exact if_pos h5
         linarith
     · rw [lost, if_neg h, hw]
@@ -129,15 +129,15 @@ theorem exists_family (hn : 2 ≤ n) (h : Patterns R.w R.x a) (h0 : 0 < η) (h1 
     obtain ⟨J, _, X, l, e, hG, hc, hl, ht, hh⟩ := ih
     have hc' : cov (R.child η a X) = cov X₀ := (R.cov_child_congr hc).trans hown
     have hcc : cov X = cov (R.child η a X) := hc.trans hc'.symm
-    refine ⟨_, inferInstance, R.child η a X, childLab n l, childTurn n e, R.gens_child hn h h0 h1.le hG, hc', fun q => ?_,
-      fun t htk => ?_, ?_⟩
+    refine ⟨(Fin n × (Bool × (Fin 4 × ((Fin n × J) × (Fin n × J))))) ⊕ Unit, inferInstance, R.child η a X, childLab n l,
+      childTurn n e, R.gens_child hn h h0 h1.le hG, hc', fun q => ?_, fun t htk => ?_, ?_⟩
     · rcases q with ⟨i, b, c, p, p'⟩ | q
       · exact (blab_le_iff (copyLab n l) k b c p p').2 ⟨fun _ => hl p.2, fun _ => hl p'.2⟩
       · exact Nat.zero_le _
     · cases t with
       | zero => exact R.cov_cut_child_zero l (childLab n l) hcc
       | succ t => exact R.cov_cut_child_succ hcc (ht t (Nat.lt_of_succ_lt_succ htk))
-    · exact (R.honest_child hn h h1 hG.full.bdd (lost_nonneg h1 k l) hh).mono (lost_child_le h1 hl)
+    · exact (R.honest_child hn h h1 hG.full.bdd (lost_nonneg h1 k l) hh).mono (lost_child_le h1)
 
 end CrewRooms
 

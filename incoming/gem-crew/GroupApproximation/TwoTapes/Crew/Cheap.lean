@@ -91,7 +91,7 @@ def crewOf (hs : ∀ t, s t * s t = 1) (hσ : σ * σ = 1)
   plus_mem t := by
     obtain ⟨w, -, h⟩ := R.price t
     rw [h]
-    refine Subgroup.list_prod_mem _ fun x hx => ?_
+    refine list_prod_mem fun x hx => ?_
     obtain ⟨t', -, rfl⟩ := List.mem_map.1 hx
     exact gen_mem s t'
   copy_comm i j hij t t' := rooms_comm hm R (Nat.succ_le_of_lt i.isLt) (Nat.succ_le_succ (Nat.zero_le _))
@@ -105,7 +105,10 @@ theorem commute_of_price_zero (hσ : σ * σ = 1) (R : Unseen.Rooms s σ n 0) (h
   have hp := R.p_sq 1 hn
   have h1 := R.rest_comm b (s b') (gen_mem s b') 1 le_rfl hn
   obtain ⟨w, hw, h2⟩ := R.price b
-  have hw0 : w = [] := List.eq_nil_of_length_eq_zero (Nat.le_zero.1 hw)
+  have hw0 : w = [] := by
+    cases w with
+    | nil => rfl
+    | cons x v => exact absurd hw (Nat.not_succ_le_zero _)
   rw [h2, hw0, List.map_nil, List.prod_nil, one_mul] at h1
   have h3 : Unseen.copyBy σ (R.p 1) (s b * s b') = Unseen.copyBy σ (R.p 1) (s b' * s b) := by
     rw [copyBy_mul hσ hp, copyBy_mul hσ hp, h1.eq]
@@ -187,7 +190,8 @@ theorem late_turned (hσ : σ * σ = 1) (hp : p * p = 1) {b b' : G} (hb : b * b 
   have e : seen σ p b M * seen σ p b' M
       = (hermU σ M * hermU p M)⁻¹ * (M.2 b * M.2 b') * (hermU σ M * hermU p M) := by
     rw [seen, seen]
-    group
+    generalize hermU σ M * hermU p M = T
+    simp only [mul_assoc, mul_inv_cancel_left]
   rwa [e] at h4
 
 /-- Two copies in the same room get in each other's way as much as the originals. -/
@@ -238,7 +242,9 @@ theorem exists_crewRooms [Fintype S] {s : S → G} {σ : G} {n l : ℕ} (hS : No
         Q.w = hermU (Unseen.copyBy σ (R.p 0) (s b)) M ∧ Q.x = hermU (Unseen.copyBy σ (R.p 0) (s b')) M := by
   obtain ⟨q, C₁, hC₁, hfree⟩ := (crewOf hs hσ hm R).free (boundedLists G) hS R.price
   have h0 : 0 ≤ n := Nat.zero_le n
-  have hp : ∀ i : Fin n, R.p ((i : ℕ) + 1) * R.p ((i : ℕ) + 1) = 1 := fun i => R.p_sq _ (Nat.succ_le_of_lt i.isLt)
+  have hle : ∀ i : Fin n, (i : ℕ) + 1 ≤ n := fun i => Nat.succ_le_of_lt i.isLt
+  have hge : ∀ i : Fin n, 1 ≤ (i : ℕ) + 1 := fun i => Nat.le_add_left 1 i
+  have hp : ∀ i : Fin n, R.p ((i : ℕ) + 1) * R.p ((i : ℕ) + 1) = 1 := fun i => R.p_sq _ (hle i)
   have hmem : ∀ t, Unseen.copyBy σ (R.p 0) (s t) ∈ Subgroup.closure (Set.range s) := fun t =>
     R.copy_mem 0 h0 _ (gen_mem s t)
   have hsq : ∀ t, Unseen.copyBy σ (R.p 0) (s t) * Unseen.copyBy σ (R.p 0) (s t) = 1 := fun t =>
@@ -257,21 +263,36 @@ theorem exists_crewRooms [Fintype S] {s : S → G} {σ : G} {n l : ℕ} (hS : No
     have h1 := h ι Z hZ
     simp only [act_eq] at h1
     exact h1
-  have e1 := (eventually_all (ι := {m : Fin n × Fin n // m.2 ≠ m.1} × S)).2 fun m =>
-    late_hang (b := s m.2) hσ (hp m.1.1.1) (hp m.1.1.2) (R.p_comm _ (Nat.succ_le_of_lt m.1.1.1.isLt) _
-      (Nat.succ_le_succ (Nat.zero_le _)) (Nat.succ_le_of_lt m.1.1.2.isLt)
-      (fun h => m.1.2 (Fin.ext (Nat.succ_injective h)).symm) (s m.2) (gen_mem s m.2)) hε
-  have e2 := (eventually_all (ι := Fin n × S × S)).2 fun m =>
-    late_blind (b := s m.2.1) hσ (hp m.1) (hsq m.2.2) (rooms_comm hm R h0 (Nat.succ_le_succ (Nat.zero_le _))
-      (Nat.succ_le_of_lt m.1.isLt) (Nat.succ_ne_zero _).symm (gen_mem s m.2.2) (gen_mem s m.2.1)).symm hε
-  have e3 := (eventually_all (ι := Fin n × S)).2 fun m =>
-    late_still (hp m.1) (hsq m.2) (R.p_comm 0 h0 _ (Nat.succ_le_succ (Nat.zero_le _)) (Nat.succ_le_of_lt m.1.isLt)
-      (Nat.succ_ne_zero _).symm (s m.2) (gen_mem s m.2)) hC₂ (hctl m.2) hε
+  have e1 : ∀ᶠ M in TwoTapes.late G, ∀ (i j : Fin n) (t : S), j ≠ i → ∀ (ι : Type) [Fintype ι] (Z : ι → Mat M.1), Bdd Z →
+      lnorm (lconj (seen σ (R.p ((i : ℕ) + 1)) (s t) M) (lconj (hermU (R.p ((j : ℕ) + 1)) M) Z)
+          - lconj (hermU (R.p ((j : ℕ) + 1)) M) Z)
+        ≤ lnorm (lconj (M.2 (Unseen.copyBy σ (R.p ((i : ℕ) + 1)) (s t))) Z - Z) + ε := by
+    refine eventually_all.2 fun i => eventually_all.2 fun j => eventually_all.2 fun t => ?_
+    rcases eq_or_ne j i with hij | hij
+    · exact Eventually.of_forall fun M h => absurd hij h
+    · have hc : Commute (R.p ((j : ℕ) + 1)) (Unseen.copyBy σ (R.p ((i : ℕ) + 1)) (s t)) :=
+        R.p_comm _ (hle i) _ (hge j) (hle j) (fun h => hij (Fin.ext (Nat.add_right_cancel h)).symm) (s t) (gen_mem s t)
+      filter_upwards [late_hang hσ (hp i) (hp j) hc hε] with M h _ using h
+  have e2 : ∀ᶠ M in TwoTapes.late G, ∀ (i : Fin n) (t t' : S),
+      mnorm (((seen σ (R.p ((i : ℕ) + 1)) (s t) M * hermU (Unseen.copyBy σ (R.p 0) (s t')) M
+          * (seen σ (R.p ((i : ℕ) + 1)) (s t) M)⁻¹ : UMat M.1) : Mat M.1)
+        - (hermU (Unseen.copyBy σ (R.p 0) (s t')) M : Mat M.1)) ≤ ε := by
+    refine eventually_all.2 fun i => eventually_all.2 fun t => eventually_all.2 fun t' => ?_
+    have hc : Commute (Unseen.copyBy σ (R.p 0) (s t')) (Unseen.copyBy σ (R.p ((i : ℕ) + 1)) (s t)) :=
+      rooms_comm hm R h0 (hge i) (hle i) (Nat.succ_ne_zero _).symm (gen_mem s t') (gen_mem s t)
+    exact late_blind hσ (hp i) (hsq t') hc.symm hε
+  have e3 : ∀ᶠ M in TwoTapes.late G, ∀ (i : Fin n) (t : S) (ι : Type) [Fintype ι] (Z : ι → Mat M.1), Bdd Z →
+      lnorm (lconj (hermU (Unseen.copyBy σ (R.p 0) (s t)) M) (lconj (hermU (R.p ((i : ℕ) + 1)) M) Z)
+        - lconj (hermU (R.p ((i : ℕ) + 1)) M) Z) ≤ C₂ * energy (Lamps.fam M s) Z + ε := by
+    refine eventually_all.2 fun i => eventually_all.2 fun t => ?_
+    have hc : Commute (R.p ((i : ℕ) + 1)) (Unseen.copyBy σ (R.p 0) (s t)) :=
+      R.p_comm 0 h0 _ (hge i) (hle i) (Nat.succ_ne_zero _).symm (s t) (gen_mem s t)
+    exact late_still (hp i) (hsq t) hc hC₂ (hctl t) hε
   filter_upwards [e0, e1, e2, e3] with M h1 h2 h3 h4
   have hstill : ∀ (t : S) (i : Fin n) (ι : Type) [Fintype ι] (Z : ι → Mat M.1), Bdd Z →
       lnorm (lconj (hermU (Unseen.copyBy σ (R.p 0) (s t)) M) (lconj (hermU (R.p ((i : ℕ) + 1)) M) Z)
         - lconj (hermU (R.p ((i : ℕ) + 1)) M) Z) ≤ (C₁ + C₂) * energy (Lamps.fam M s) Z + ε := fun t i ι _ Z hZ =>
-    (h4 (i, t) ι Z hZ).trans
+    (h4 i t ι Z hZ).trans
       (add_le_add (mul_le_mul_of_nonneg_right (by linarith) (energy_nonneg _ _)) le_rfl)
   exact ⟨{
     g := Lamps.fam M s
@@ -295,9 +316,9 @@ theorem exists_crewRooms [Fintype S] {s : S → G} {σ : G} {n l : ℕ} (hS : No
     near := fun i ι _ Z hZ => ((h1 ι Z hZ).2 i).trans
       (add_le_add (mul_le_mul_of_nonneg_right (by linarith) (energy_nonneg _ _)) le_rfl)
     free := fun ι _ Z hZ => (h1 ι Z hZ).1
-    hang := fun i j hj t ι _ Z hZ => h2 (⟨(i, j), hj⟩, t) ι Z hZ
-    blind_w := fun i t => h3 (i, t, b)
-    blind_x := fun i t => h3 (i, t, b')
+    hang := fun i j hj t ι _ Z hZ => h2 i j t hj ι Z hZ
+    blind_w := fun i t => h3 i t b
+    blind_x := fun i t => h3 i t b'
     check_w := fun i ι _ Z hZ => hstill b i ι Z hZ
     check_x := fun i ι _ Z hZ => hstill b' i ι Z hZ }, rfl, rfl⟩
 
@@ -334,9 +355,7 @@ theorem exists_price {m δ : ℝ} (hm : 1 ≤ m) (hδ : 0 < δ) (hδ1 : δ ≤ 1
     exact mul_le_mul_of_nonneg_right (by linarith) he0.le
   refine ⟨?_, ?_, ?_⟩
   · have h7 : e ^ 2 * n ≤ 1 / 2 * n := mul_le_mul_of_nonneg_right (by linarith) hn0.le
-    have h8 : ((2 : ℕ) : ℝ) ≤ n := by
-      rw [Nat.cast_ofNat]
-      linarith
+    have h8 : (2 : ℝ) ≤ n := by linarith
     exact_mod_cast h8
   · have h7 : m * (l : ℝ) ^ 2 ≤ m * (e ^ 2 * n) := mul_le_mul_of_nonneg_left h3 (by linarith)
     have h8 : 1 ≤ m * (e ^ 2 * n) := h5.trans (le_mul_of_one_le_left (by linarith) hm)
@@ -461,7 +480,13 @@ theorem late_commute_iff {a b : G} : (∀ ε : ℝ, 0 < ε → ∀ᶠ M in TwoTa
     filter_upwards [h _ (half_pos hε), hV _ (half_pos hε)] with M h1 h2
     obtain ⟨A, hA⟩ : ∃ A : UMat M.1, A = M.2 a := ⟨_, rfl⟩
     obtain ⟨B, hB⟩ : ∃ B : UMat M.1, B = M.2 b := ⟨_, rfl⟩
-    rw [← hA, ← hB] at h1 h2
+    have h3 : mnorm ((A : Mat M.1) * (B : Mat M.1) - (B : Mat M.1) * (A : Mat M.1)) ≤ ε / 2 := by
+      rw [hA, hB]
+      exact h1
+    have h4 : mnorm (((A * B * (B * A)⁻¹ : UMat M.1) : Mat M.1) - (M.2 (a * b * (b * a)⁻¹) : Mat M.1)) ≤ ε / 2 := by
+      rw [hA, hB]
+      exact h2
+    show mnorm (((1 : UMat M.1) : Mat M.1) - (M.2 (a * b * (b * a)⁻¹) : Mat M.1)) ≤ ε
     have e1 : (((1 : UMat M.1) : Mat M.1) - ((A * B * (B * A)⁻¹ : UMat M.1) : Mat M.1)) * ((B * A : UMat M.1) : Mat M.1)
         = (B : Mat M.1) * (A : Mat M.1) - (A : Mat M.1) * (B : Mat M.1) := by
       have e2 : ((A * B * (B * A)⁻¹ : UMat M.1) : Mat M.1) * ((B * A : UMat M.1) : Mat M.1)
@@ -469,10 +494,11 @@ theorem late_commute_iff {a b : G} : (∀ ε : ℝ, 0 < ε → ∀ᶠ M in TwoTa
       have e3 : ((1 : UMat M.1) : Mat M.1) = 1 := rfl
       have e5 : ((B * A : UMat M.1) : Mat M.1) - ((A * B : UMat M.1) : Mat M.1)
           = (B : Mat M.1) * (A : Mat M.1) - (A : Mat M.1) * (B : Mat M.1) := rfl
-      rw [Matrix.sub_mul, e2, inv_mul_cancel_right, e3, Matrix.one_mul, e5]
+      have e6 : A * B * (B * A)⁻¹ * (B * A) = A * B := inv_mul_cancel_right _ _
+      rw [Matrix.sub_mul, e2, e6, e3, Matrix.one_mul, e5]
     have e4 : mnorm (((1 : UMat M.1) : Mat M.1) - ((A * B * (B * A)⁻¹ : UMat M.1) : Mat M.1)) ≤ ε / 2 := by
       rw [← mnorm_mul_unitary _ (B * A), e1, mnorm_sub_rev]
-      exact h1
+      exact h3
     linarith [mnorm_sub_le ((1 : UMat M.1) : Mat M.1) ((A * B * (B * A)⁻¹ : UMat M.1) : Mat M.1)
       (M.2 (a * b * (b * a)⁻¹) : Mat M.1)]
   · intro h ε hε
@@ -494,8 +520,9 @@ theorem late_commute_closure {s : S → G} (h : ∀ (t t' : S) (ε : ℝ), 0 < �
     ⟨QuotientGroup.mk' _, fun g => QuotientGroup.eq_one_iff g⟩
   have hf2 : ∀ x y : G, Commute (f x) (f y) ↔ x * y * (y * x)⁻¹ ∈ unseen G := by
     intro x y
-    rw [← hf, map_mul, map_inv, mul_inv_eq_one, map_mul, map_mul]
-    exact Iff.rfl
+    have h0 : x * y * (y * x)⁻¹ ∈ unseen G ↔ f x * f y = f y * f x := by
+      rw [← hf, map_mul, map_inv, mul_inv_eq_one, map_mul, map_mul]
+    exact h0.symm
   have h1 : ∀ t t', Commute (f (s t)) (f (s t')) := fun t t' => (hf2 _ _).2 (late_commute_iff.1 (h t t'))
   have h2 : ∀ t, Commute (f a) (f (s t)) := by
     intro t

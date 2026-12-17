@@ -129,7 +129,9 @@ theorem no_rooms (hd : 0 < d) (hn : 2 ≤ n) (hC : 0 ≤ C) (hε : 0 ≤ ε) (h�
   rw [← h4] at h3
   have h5 := h3.trans h2
   -- the numbers
-  have h6 : ρ ^ 2 ≤ ρ := by nlinarith
+  have h6 : ρ ^ 2 ≤ ρ := by
+    rw [sq]
+    exact mul_le_of_le_one_left hρ0 hρ1
   have h7 : 1 / 2 + δ / 60 ≤ 1 / 2
       + 1 / 128 * msq ((R.w : Mat d) * (R.x : Mat d) - (R.x : Mat d) * (R.w : Mat d))
         - 4 * (11 * (5 * ρ) + 2 * (5 * ρ) ^ 2 + (d : ℝ) ^ 2 * (1 - δ / 64) ^ k) - 2 * (2 * √(2 / n) + 5 * ρ) := by
@@ -137,7 +139,8 @@ theorem no_rooms (hd : 0 < d) (hn : 2 ≤ n) (hC : 0 ≤ C) (hε : 0 ≤ ε) (h�
     rw [h8]
     linarith
   have h9 := (mul_le_mul_of_nonneg_left h7 (by linarith : 0 ≤ 1 - δ / 64)).trans h5
-  nlinarith
+  have h10 : δ * δ ≤ δ * 1 := mul_le_mul_of_nonneg_left hδ1 hδ.le
+  linarith
 
 end CrewRooms
 

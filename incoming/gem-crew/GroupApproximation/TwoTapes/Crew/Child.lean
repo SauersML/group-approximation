@@ -82,7 +82,7 @@ theorem lnorm_comm_eq (v : UMat d) (Y : κ → Mat d) : lnorm (comm (v : Mat d) 
   show msq (Y k * (v : Mat d) - (v : Mat d) * Y k) = msq ((v : Mat d) * Y k * (v : Mat d)ᴴ - Y k)
   have e : ((v : Mat d) * Y k * (v : Mat d)ᴴ - Y k) * (v : Mat d) = (v : Mat d) * Y k - Y k * (v : Mat d) := by
     rw [Matrix.sub_mul, Matrix.mul_assoc ((v : Mat d) * Y k), coe_conjTranspose_mul, Matrix.mul_one]
-  rw [← msq_mul_unitary _ v, e, ← mnorm_sq, ← mnorm_sq, mnorm_sub_rev]
+  rw [← msq_mul_unitary ((v : Mat d) * Y k * (v : Mat d)ᴴ - Y k) v, e, ← mnorm_sq, ← mnorm_sq, mnorm_sub_rev]
 
 /-- The form of a filling, up to some generation. -/
 theorem cov_cut_fill {l : κ → ℕ} (η : ℝ) (V : κ → Mat d) (t : ℕ) :
@@ -95,10 +95,12 @@ theorem cov_cut_fill {l : κ → ℕ} (η : ℝ) (V : κ → Mat d) (t : ℕ) :
     · show cut (fun q => Sum.elim l (fun _ : Unit => 0) q ≤ t) (fill η V) (Sum.inl q)
         = √(1 - η) • cut (fun q => l q ≤ t) V q
       by_cases hP : l q ≤ t
-      · rw [cut_pos (P := fun q => Sum.elim l (fun _ : Unit => 0) q ≤ t) hP, cut_pos (P := fun q => l q ≤ t) hP]
+      · rw [cut_pos (P := fun q => Sum.elim l (fun _ : Unit => 0) q ≤ t) (k := Sum.inl q) hP,
+          cut_pos (P := fun q => l q ≤ t) hP]
         rfl
-      · rw [cut_neg (P := fun q => Sum.elim l (fun _ : Unit => 0) q ≤ t) hP, cut_neg (P := fun q => l q ≤ t) hP, smul_zero]
-    · exact cut_pos (P := fun q => Sum.elim l (fun _ : Unit => 0) q ≤ t) (Nat.zero_le t)
+      · rw [cut_neg (P := fun q => Sum.elim l (fun _ : Unit => 0) q ≤ t) (k := Sum.inl q) hP,
+          cut_neg (P := fun q => l q ≤ t) hP, smul_zero]
+    · exact cut_pos (P := fun q => Sum.elim l (fun _ : Unit => 0) q ≤ t) (k := Sum.inr q) (Nat.zero_le t)
   rw [e, cov_sum, cov_rsmul]
 
 end Lists
@@ -317,7 +319,8 @@ theorem gens_child (h : Patterns R.w R.x a) (h0 : 0 < η) (h1 : η ≤ 1) {l : J
   · rcases q with q | q
     · show √(1 - η) • R.view a X (viewTurn n e q) = (√(1 - η) • R.view a X q)ᴴ
       rw [R.view_star h hX.star, conjTranspose_smul, star_trivial]
-    · exact (root_spec hB h0.le h1).1.symm
+    · show root η (gramR (R.view a X)) = (root η (gramR (R.view a X)))ᴴ
+      exact (root_spec hB h0.le h1).1.symm
   · rcases q with q | q
     · exact blab_turn (l := copyLab n l) (e := (Equiv.refl (Fin n)).prodCongr e) (fun p => hX.lab p.2) q.2
     · rfl
@@ -400,7 +403,8 @@ theorem exists_own_child (h : Patterns R.w R.x a) (h0 : 0 < η) (h1 : η ≤ 1) 
   · rcases q with q | q
     · show ContinuousOn (fun X : Vx d → Mat d => √(1 - η) • R.view a X q) (fullLists (Vx d) d)
       exact ((R.continuous_view q).const_smul _).continuousOn
-    · exact continuousOn_root h0 h1 (fun k => (R.continuous_view k).continuousOn) fun X hX => R.bdd_view hn h hX.2.bdd
+    · show ContinuousOn (fun X : Vx d → Mat d => root η (gramR (R.view a X))) (fullLists (Vx d) d)
+      exact continuousOn_root h0 h1 (fun k => (R.continuous_view k).continuousOn) fun X hX => R.bdd_view hn h hX.2.bdd
   · have hB := R.bdd_view hn h hX.2.bdd
     have hS := R.lsym_view h hX.1
     exact ⟨lsym_fill h0 h1 hB hS, full_fill h0 h1 hB hS⟩
@@ -423,10 +427,10 @@ theorem esq_own_le (h : Patterns R.w R.x a) (h0 : 0 < η) (h1 : η ≤ 1) (hε :
     rw [div_le_iff₀ (by linarith)]
     have h8 := mul_le_mul_of_nonneg_right hnum hE
     have h9 : 4 * ε * 1 ≤ 4 * ε * n := mul_le_mul_of_nonneg_left hn0 (by linarith)
-    nlinarith
+    linarith
   rw [le_div_iff₀ h0]
   have h10 : 0 ≤ (Fintype.card S : ℝ) * ε := mul_nonneg (Nat.cast_nonneg _) hε
-  nlinarith
+  linarith
 
 /-! ### `H_i` is close to `H` -/
 
