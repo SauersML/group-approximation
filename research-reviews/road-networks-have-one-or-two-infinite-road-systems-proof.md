@@ -149,9 +149,11 @@ Compared by diff with the versions above. **All six changes are made and hold.**
 
 - `road-networks-have-one-or-two-infinite-road-systems`: sha256 `06cc6bf59d0f40f928d3351ba23354d0df138a207605677a3701565b3c37c2d2`
 - `road-networks-have-one-or-two-infinite-road-systems-proof`: sha256 `e4bf4c4ea8e3044a4a23a59c07f32e32ef9dee0b40af238bbad5a3a908f8c78a`
-- `six-answers-on-scale-invariant-road-networks`: sha256 `948891840d39a1bc3ff004e9e06b3481f2223c2eec107dd77ee9ac84c49d4cd0`
+- `six-answers-on-scale-invariant-road-networks`: sha256 `26197967a1f7a149f49f7ef59e738ff8ec422486c50f109f07aeafab6c87f3fa`
 - `six-answers-on-scale-invariant-road-networks-proof`: sha256 `39ac1468eb946bb074a136feff0a1f5d90a599f28a0ce5d913ef780c008a6076`
 
 Later on 17 December 2026 the claim page `six-answers-on-scale-invariant-road-networks` got more exact words on the paper of A. Ferudun and pointers to `infinite-routes-merge-in-scale-invariant-networks` for question 6 (ii) and (iii). Its statements and both proof pages did not change.
 
 Later on 17 December 2026 the page `six-answers-on-scale-invariant-road-networks` got two pointers to `one-route-to-infinity-does-not-force-merging`, an open claim with an unread draft on question 6 (ii). The reader did not read the new lines.
+
+Still later on 17 December 2026 the proofs of `one-route-to-infinity-does-not-force-merging` and `merging-routes-do-not-force-a-common-exit` were read and found correct. The page `six-answers-on-scale-invariant-road-networks` now names them as the answers to question 6 (ii) and (iii), and `traffic-on-major-roads-can-be-infinite`, an open claim with an unread draft, for question 5 with `β > 3`. The reader did not read the new lines.

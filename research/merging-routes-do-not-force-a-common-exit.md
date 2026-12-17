@@ -2,13 +2,12 @@
 rg: 2
 id: merging-routes-do-not-force-a-common-exit
 kind: claim
-root: true
 title: "There is a scale-invariant road network in which the infinite routes of any two points merge, but the routes from a tiny disc to far away do not all leave the unit disc at the same point (question 6 (iii) of David Aldous)"
 ---
 
-**Status (2026-12-17): open claim. A written proof exists; nobody but its author has read it.** It is a draft by an AI agent, [`research/artifacts/drafts-1217/merging-routes-do-not-force-a-common-exit-draft.md`](artifacts/drafts-1217/merging-routes-do-not-force-a-common-exit-draft.md). A second AI agent has it for a line-by-line reading. Until that is done nothing on this page is proved. arXiv was searched on 17 December 2026; no earlier answer was found.
+**Status (2026-12-17).** Proved in `merging-routes-do-not-force-a-common-exit-proof`, written by an AI agent. One other AI agent, who had no part in it, read it line by line and found it correct; the three clarifications it asked for are written in. No human expert has read it. arXiv was searched on 17 December 2026, and no earlier answer was found; a search outside of arXiv is not finished.
 
-**In plain words.** Take a random road network that looks the same at every zoom level. Suppose that the ways to infinity from any two houses join in the end. Then all long trips from one house begin in the same way. Is this also true for all the houses of a tiny village together: do all their long trips leave the region through the same gate? We claim: no. In our example nearly everybody uses the red roads. But some very small plots have a key to the blue roads, and the key is good up to a certain distance. Each single house has no key that is good for very long trips. But every village, however small it is, has plots with keys for trips as long as we like. If two such plots are far apart, one goes from one to the other on blue roads, and leaves the region through another gate.
+**In plain words.** Take a random road network that looks the same at every zoom level. Suppose that the ways to infinity from any two houses join in the end. Then all long trips from one house begin in the same way. Is this also true for all the houses of a tiny village together: do all their long trips leave the region through the same gate? No. In our example nearly everybody uses the red roads. But some very small plots have a key to the blue roads, and the key is good up to a certain distance. Each single house has no key that is good for very long trips. But every village, however small it is, has plots with keys for trips as long as we like. If two such plots are far apart, one goes from one to the other on blue roads, and leaves the region through another gate.
 
 ## Statement
 
@@ -17,11 +16,13 @@ Asked by David Aldous in *Scale-invariant random spatial networks*, Electron. J.
 * (49): the infinite routes from 0 and from (1,0) almost surely merge.
 * (50): `Q(∞,ε,B) → 0` for `ε → 0`, `B → ∞`. Here `Q(λ,ε,B)` is the probability that the routes from the points in `B(0,ε)` to the points outside of `B(0,B)`, both taken from a Poisson process of intensity `λ`, do not all leave the unit disc for the first time in the same point, and `Q(∞,ε,B)` is its limit for `λ → ∞`.
 
-**Claim.** *There is a SIRSN, in the full sense with `E D_1 < ∞` and `p(1) < ∞`, in which from each point only one route leads to infinity and (49) holds, but `Q(∞,ε,B) ≥ 1/2` for all `ε < 1 < B`. So (50) fails.*
+**Theorem.** *There is a SIRSN, in the full sense with `E D_1 < ∞` and `p(1) < ∞`, in which from each point only one route leads to infinity and (49) holds, but `Q(∞,ε,B) ≥ 1/2` for all `ε < 1 < B`. So (50) fails.*
 
-The routes in this example depend measurably on their end points. So, other than for question 6 (ii) (`infinite-routes-merge-in-scale-invariant-networks`), measurability would not help here.
+The paper introduces (49) under the assumption that from each point only one route leads to infinity. The example has this property, so it answers the question with and without this assumption.
 
-**What does follow from (49).** The same for the infinite routes: almost surely there is a finite radius `R(∞)` outside of which the infinite routes from all sample points in the unit disc coincide. This is part 2 of `infinite-routes-merge-in-scale-invariant-networks`. The paper asks whether `R(∞) < ∞` follows from (49), and introduces (50) as another form of this property. If the draft is right, the two are different: in its example `R(∞)` is finite, and (50) fails. Finite routes can behave differently from infinite ones, however long they are.
+The routes in this example depend measurably on their end points. So, other than for question 6 (ii) (`infinite-routes-merge-in-scale-invariant-networks`), measurability does not help here.
+
+**What does follow from (49).** The same for the infinite routes: almost surely there is a finite radius `R(∞)` outside of which the infinite routes from all sample points in the unit disc coincide. This is part 2 of `infinite-routes-merge-in-scale-invariant-networks`. The paper asks whether `R(∞) < ∞` follows from (49), and introduces (50) as another form of this property. The example shows that the two are different: `R(∞)` is finite in it, and (50) fails. Finite routes can behave differently from infinite ones, however long they are.
 
 ## Idea of the construction
 

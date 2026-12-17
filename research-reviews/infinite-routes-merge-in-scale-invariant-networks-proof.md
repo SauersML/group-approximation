@@ -28,9 +28,11 @@ That the networks of Poisson lines have a measurable choice of routes (it is pla
 
 ## Names and versions on main
 
-- `infinite-routes-merge-in-scale-invariant-networks`: sha256 `153f44b27258d2625059961c903158d9a403575f452d2d72d3d392f9314f5c7f`
+- `infinite-routes-merge-in-scale-invariant-networks`: sha256 `8ef3d24c2fb6726696b558862dad63b955dfac4bd9430e1a40b9445869572d54`
 - `infinite-routes-merge-in-scale-invariant-networks-proof`: sha256 `f1f42bb7504f8a40133684b2c0e83aa71be277fa96da1b2f1bced4bc6e3dda83`
 
 Later on 17 December 2026 the claim page got the credits to W. S. Kendall and to E. Gwynne, J. Pfeffer and S. Sheffield, from the report of the agent who searched for earlier work. The reviewer of the proof did not open these two papers. The theorem and the proof page did not change.
 
 Later on 17 December 2026 the claim page got pointers to `one-route-to-infinity-does-not-force-merging`, a proposed counterexample without the assumption of measurability whose draft proof is not yet read, and a sentence on the search in arXiv. Question 6 (ii) without the assumption stays open until that draft has been checked. The theorem and the proof page did not change, and the reader did not read the new lines.
+
+Still later on 17 December 2026 the proofs of `one-route-to-infinity-does-not-force-merging` and `merging-routes-do-not-force-a-common-exit` were read and found correct. The claim page now gives them as the answers to question 6 (ii) without the assumption of measurability and to 6 (iii) as printed. The theorem and the proof page here did not change, and the reader did not read the new lines.
