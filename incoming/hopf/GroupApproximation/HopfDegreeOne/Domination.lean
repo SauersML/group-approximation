@@ -7,7 +7,7 @@ import GroupApproximation.HopfDegreeOne.Relabel
 
 `SelfDominationExists` follows from four statements on complexes of presentations, each proved in a
 file of its own, and from the groups of `exists_productData`.  They are propositions here, so that
-this file shows that the parts fit before they are finished.
+one sees how the parts fit together.  The file `Main` puts the proofs in.
 -/
 
 namespace GroupApproximation.HopfDegreeOne

@@ -129,8 +129,9 @@ theorem unique (hs : face K s ∈ K.faces) (ha : IsMean K s x a) (hb : IsMean K 
     rw [Finset.sum_sub_distrib, sum_eq_univ s ha.eq_zero, sum_eq_univ s hb.eq_zero, ha.sum_eq,
       hb.sum_eq, sub_self]
   have h1 : ∑ e ∈ face K s, c e • e = 0 := by
-    refine (Finset.sum_map s _ fun e ↦ c e • e).trans ((Finset.sum_congr rfl fun v _ ↦
-      (congrArg (· • (v : E)) (hc v)).trans (sub_smul (a v) (b v) (v : E))).trans ?_)
+    refine (Finset.sum_map s _ fun e ↦ c e • e).trans ((Finset.sum_congr rfl
+      fun (v : K.vertices) _ ↦ (congrArg (· • (v : E)) (hc v)).trans
+        (sub_smul (a v) (b v) (v : E))).trans ?_)
     rw [Finset.sum_sub_distrib,
       sum_eq_univ s fun v hv ↦ (by rw [ha.eq_zero v hv, zero_smul] : a v • (v : E) = 0),
       sum_eq_univ s fun v hv ↦ (by rw [hb.eq_zero v hv, zero_smul] : b v • (v : E) = 0),

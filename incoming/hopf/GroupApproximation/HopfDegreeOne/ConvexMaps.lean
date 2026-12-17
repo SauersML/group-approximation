@@ -5,20 +5,17 @@ import GroupApproximation.HopfDegreeOne.ConvexUnion
 
 Let `Q j` and `Q' j` be two finite families of closed convex sets in normed spaces, with the same
 index set.  Suppose that there are maps `ω` and `ω'` between the two spaces, *continuous or not*,
-with
-`ω (Q j) ⊆ Q' j` and `ω' (Q' j) ⊆ Q j` for all `j`.  Then the two unions are homotopy equivalent
-(`nonempty_homotopyEquiv_of_maps`).
+with `ω (Q j) ⊆ Q' j` and `ω' (Q' j) ⊆ Q j` for all `j`.  Then the two unions are homotopy
+equivalent (`nonempty_homotopyEquiv_of_maps`).
 
 Such maps exist as soon as the same subfamilies have common points.  So the homotopy type of the
 union depends only on which of the sets meet; this is a version of the nerve theorem that does not
 speak of the nerve.
 
-The proof.  Choose one point in each nonempty intersection.  A point `x` of the union is a weighted
-mean of these points, with weights that are continuous in `x` and vanish unless the chosen point
-lies
-in every `Q j` that contains `x` (`ConvexUnion.weight`).  Take the mean of the images under `ω`
-instead.  The result depends continuously on `x`, and it lies in `Q' j` for every `j` with `x ∈ Q
-j`.
+The proof.  Choose one point in each nonempty intersection.  Every point `x` of the union gives
+weights on the chosen points, which are continuous in `x` and vanish unless the chosen point lies in
+every `Q j` that contains `x` (`ConvexUnion.weight`).  Take the mean of the images under `ω` with
+these weights.  It depends continuously on `x`, and it lies in `Q' j` for every `j` with `x ∈ Q j`.
 Going forth and back we never leave a `Q j` that contains `x`, so a straight line leads back to `x`.
 -/
 
