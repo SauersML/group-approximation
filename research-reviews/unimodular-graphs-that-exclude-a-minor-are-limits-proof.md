@@ -8,7 +8,7 @@ AI review, by hand, 17 December 2026, by an agent that had no part in the proof.
 
 Files read, as they are on main (sha256):
 
-- `unimodular-graphs-that-exclude-a-minor-are-limits`: `ca892c82b7cc1aa3691c0f8c013b7abb874c39e21b39c567e2ac79be81e0b8fe`. The sentences on the two readings are mine; the rest is the author's text.
+- `unimodular-graphs-that-exclude-a-minor-are-limits`: `3c814366f4d58f6a8874e19b9a19a691f82165f1a839a15d9a9dfd2263848236`. The sentences on the two readings are mine; the rest is the author's text.
 - `unimodular-graphs-that-exclude-a-minor-are-limits-proof`: `369bcab929c0efc4394b4bd0760c590dac245c09c379aa9d47a66e504427fa16`
 
 ## The four corrections
@@ -33,3 +33,5 @@ Files read, as they are on main (sha256):
 ## Not checked
 
 The proofs of the quoted theorems, and their wording in the sources; the first reader opened the most important ones. Whether the result is known: a separate search found nothing earlier, see the page of the claim.
+
+Later the same day the paragraph on the search was changed on the claim page. The reviewer read it but did not repeat the search.

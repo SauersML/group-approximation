@@ -76,6 +76,19 @@ For the torus, with the notation of item 10 of `labellings-with-few-peaks-grow-i
 
 (C) "No" follows if there are `eta, eps > 0` with `M(eps n) <= (1 - eta) M(n)` for large `n`. For there are at most `N` near pairs per vertex, `F` and `H` differ by powers of `N`, and `M(n) >= c n/log n` is known. So the gain of close peaks only has to be smaller than the largest gain by a fixed factor; neither (A) nor (B) is needed in full.
 
+(L) *Comparing with a smaller torus.* Write `M_n(r)` for `M(r)` on the `n x n` torus and `G(n) = M_n(n)` for the largest gain. To refute convergence to 0, infinitely many `n` are enough. So one may assume that close peaks win on every large torus, and compare different sizes. **Claim:** for all `K >= 1` and `c, eta` in `(0,1)` there is an `eps_0` such that `rho_n/n` does not tend to 0 on the torus, if for one `eps <= eps_0` and all large `n`
+
+    M_n(eps n) <= eps^(-(1-c)) G(n') + (1 - eta) G(n),   n' = K eps n rounded up.
+
+*Proof.* Suppose `rho_n/n -> 0`. For large `n` the near pairs have most of the weight. There are at most `N` of them per vertex, so `G(n) <= M_n(eps n) + C log n`. With the assumption, and because `G(n) >= c' n/log n`, we get `G(n') >= (eta/2) eps^(1-c) G(n)` for all `n >= n_0`. For `g(n) = G(n)/n` this says `g(n') >= (eta/(3K)) eps^(-c) g(n) >= 2 g(n)`, if `eps` is small. Go from a huge `n` down through `n, n', n'', ...` to a size below `n_0`. This takes at least `c'' log n` steps, so `g` at the end is at least `n^(c''') / log n` with a fixed `c''' > 0`. But `g` takes only finitely many values below `n_0`. QED
+
+The page `gain-of-a-second-peak-is-local` shows that `M_n(eps n)` is at most the largest gain in a box of side at most `4 eps n + 1`, plus `C eps n`, without a logarithm. The box carries loads on its boundary and roads through the outside. So "no" on the torus follows from two statements, both **not proved**:
+
+* (i) `G(n) >= c n` for infinitely many `n` and a fixed `c > 0`. This is (A) for infinitely many `n` only. By item 5 of that page it is enough that a ring around the peak at distance about `n/8` to `n/4` can be made fast at a bounded price per vertex.
+* (ii) For arbitrarily small `eps` and all large `n`, loads and outer roads raise the largest gain of a box of side about `4 eps n` by at most a factor `1/(20 eps)`, compared with the torus of that side. This speaks about one size only. For a single heavy boundary vertex, with all other loads bounded and no outer roads, the factor is at most `(2 log(1/eps))^10`, up to `log n`, by item 6 of that page. But this compares the box with the same box with a load of order `(eps n)^2` at that vertex, not yet with the torus. Many boundary vertices with loads of middle size are open, and so are the outer roads.
+
+*Why (i) and (ii) are enough.* Suppose `rho_n/n -> 0`. Then `G(n) <= G(n')/(20 eps) + C eps n + C log n` for large `n`, with `n' = 4 eps n` rounded up. Take `eps` so small that `c >= 4 C eps`, and start at a huge `n` from (i). As `g(n) >= 4 C eps`, the last two terms are at most `G(n)/2`, and so `g(n') >= 10 eps (n/n') g(n) >= 2 g(n)`. So `g(n') >= 4 C eps` again, and one can go on as in (L), to the same contradiction.
+
 (R) *Repulsion:* a peak feeds at least as much expected territory on the side away from the other peak as on the side towards it. By item 11 this would settle the case in which the peaks carry the two highest labels. For all pairs one would let the cluster of the higher peak grow first; then one needs in addition that the expected territory of the second peak stays at least `c N`. Neither is proved. (R) holds in every case on the tori 4x4, 4x6, 5x5, 3x8, 3x5 and 3x6, counted exactly.
 
 (B''') (B) follows if there is a `C` such that for all `x, y'` at distance `2 <= d <= n/2` some neighbour `y` of `y'` closer to `x` has `s_y >= (d/n)^C N` with probability at least `(d/n)^C`, given that all peaks lie in `{x,y'}`. By items 1 and 8 each step towards `x` then costs `O(1 + log(n/d))`, in all `O(eps (1 + log(1/eps))) n` from distance `eps n`. No path and no winding is left in this condition. In a small simulation (`n <= 32`, not in this repository) the price of a step looked bounded at `d/n = 1/4`; at `1/8` it still grew a little, which decides nothing.
@@ -170,4 +183,17 @@ If (B) fails, some close peaks must stand back to back: at a share of at least a
    on the one side, on the other side and on the line, and 0 otherwise. The sign is
    wrong for reflection positivity, which would need models that favour peaks.
 
-**Status (2026-12-17).** Open. Searched: Burdzy's page, this repository, a few web searches. A second AI agent read the reductions and agrees that (A) and (B) are enough. (A') and (B') use Lemmas 2.1 and 2.2 of Shmalo's paper; both were compared with the text in the paper's repository. The program was read, not run again. The lemmas behind (A'') and (B'') are on their own page with a proof, each read line by line by an AI agent who did not write it. A form of item 3 there was found by both agents separately. No human expert has looked at them. Attempts 5 to 7, attempt 10 and the screening estimate are heuristics. In attempts 8 and 9 the implication for the torus, the counterexample and the exchange of places were found by one AI agent and checked by a second and a third. The third also corrected the conclusion in attempt 9, where the condition on the step was missing, checked it exactly on four small graphs, and read attempts 10 and 11.
+12. *Exchanging a cluster between two tori.* Item 3 of `gain-of-a-second-peak-is-local`
+   compares the gain of `z` on two tori exactly, up to `log 1/(1-q)`, where `q` is the
+   probability that the exchanged cluster `D` leaves the common part. But `D` is
+   typically large. In a simulation (not in this repository) it contained 57 to 73 per
+   cent of the vertices, and it stayed within distance `n/4` of `z` with probability
+   0.08 for `n = 8`, `z` at distance 2, and 0.0003 for `n = 32`, distance 4. So one needs
+   a lower bound for a rare event, and the law has no FKG inequality that we know of.
+13. *Cutting two tori along a circle and exchanging the insides.* A branch that
+   crosses the circle of radius `r` at time `t` has to be joined to a road inside, over a
+   distance of about `1/t`. There are about `r t` such branches. So every dyadic `t`
+   costs about `r`, in all `r log r`, which is the known loss again. Keeping the
+   loads, as in `gain-of-a-second-peak-is-local`, avoids this.
+
+**Status (2026-12-17).** Open. Searched: Burdzy's page, this repository, a few web searches. A second AI agent read the reductions and agrees that (A) and (B) are enough. (A') and (B') use Lemmas 2.1 and 2.2 of Shmalo's paper; both were compared with the text in the paper's repository. The program was read, not run again. The lemmas behind (A'') and (B'') are on their own page with a proof, each read line by line by an AI agent who did not write it. A form of item 3 there was found by both agents separately. No human expert has looked at them. Attempts 5 to 7, attempt 10 and the screening estimate are heuristics. In attempts 8 and 9 the implication for the torus, the counterexample and the exchange of places were found by one AI agent and checked by a second and a third. The third also corrected the conclusion in attempt 9, where the condition on the step was missing, checked it exactly on four small graphs, and read attempts 10 and 11. The claim under (L) was found by both of the first two agents separately, and each read the other's version. A third read (L) and the proof that (i) and (ii) are enough, and found both right. Attempts 12 and 13 are heuristics.
