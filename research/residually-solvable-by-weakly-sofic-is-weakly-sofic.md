@@ -27,7 +27,7 @@ Glebsky, Rev. Mat. Iberoam. 39 (2023), 1097--1104, Theorem 1.1, has the roles ex
 
 ## Attempts
 
-**Arbitrary weakly sofic kernel and quotient, 2026-12-16 (not settled, not continued).** By Krasner--Kaloujnine an extension of `N` by `Q` embeds in the unrestricted wreath product `N^Q x| Q`, so this is the case to decide. The first test is a finite nonabelian simple group `N` and a weakly sofic `Q` that is not known to be sofic.
+**Arbitrary weakly sofic kernel and quotient, 2026-12-16 (this attempt failed; the statement was proved on 2026-12-17, see `gem-weakly-sofic-groups-closed-under-extensions`).** By Krasner--Kaloujnine an extension of `N` by `Q` embeds in the unrestricted wreath product `N^Q x| Q`, so this is the case to decide. The first test is a finite nonabelian simple group `N` and a weakly sofic `Q` that is not known to be sofic.
 
 - *What was tried.* Take a finite group `K` with an invariant length that approximates `Q`, and map a function `f : Q -> N` to a function on `K` that agrees with `f` near the identity and is cut off gradually further away, in a power of `N` with the normalized Hamming length. For residually finite `Q` this works, because the relations of `Q` hold exactly in `K`.
 - *Where it breaks.* For other `Q` some relator of `Q` goes to an element `r != 1` of `K` of small length, and no invariant length `L` on `N^K x| K` allows that without being small on all of `N^K`. Let `E` be a subset of `K` with `rE` disjoint from `E`, and let `b, c in N^E`. Then `[r, b] = (r.b) b^-1` has length at most `2 L(r)` and

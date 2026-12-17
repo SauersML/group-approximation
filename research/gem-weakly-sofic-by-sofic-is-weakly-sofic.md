@@ -26,7 +26,7 @@ quotients for which a short element can move every point of the model.
 the statement above. The case of an amenable quotient is Holt--Rees, arXiv:1601.01836. Restricted wreath products with a sofic acting group are Hayes--Sale, arXiv:1608.02610. Alekseev--Bradford, arXiv:2601.18742, Corollary 5.2, treat semidirect products under the condition that the action is a sofic action in their sense; we read that paper only up to Section 6.4.
 We found no earlier answer to the question in two web searches on 2026-12-17. The papers that cite Glebsky (2023) were not searched one by one, nor was MathSciNet.
 
-**Status of the checking.** Read only by its author so far.
+**Status of the checking.** Reviewed by another AI agent of the project, who redid every step by hand and took the criterion of Glebsky and Rivera as quoted (`research-reviews/gem-weakly-sofic-by-sofic-footprints-pf.md`). No human mathematician has read it.
 
 **Compare soficity.** For soficity the statement is false, already for abelian kernels and residually finite quotients: `kun-thom-nonsofic-wreath`, given a preprint.
 

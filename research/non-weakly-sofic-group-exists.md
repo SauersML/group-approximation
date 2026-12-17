@@ -12,8 +12,9 @@ root: true
 
 **OPEN.** There is a countable group that is not weakly sofic: it cannot be imitated by finite groups with bi-invariant distances, whatever finite groups and whatever distances one takes. This is Conjecture 4.5 of Glebsky and
 Rivera, J. Algebra 320 (2008), with weak soficity as in their Definition 4.1. Nothing on this page is known to work.
+It is equivalent to ask for one group that is not sofic, not hyperlinear, not MF, not linear sofic over any field and not weakly sofic: `gem-one-group-defeats-five-imitations`.
 
-*Unread* below means: a proof is written down, and nobody but its author has read it. All reviews mentioned here are by AI agents, not by human experts.
+*Unread* below means: a proof is written down, and no review of it is on record. All reviews mentioned here are by AI agents, not by human experts. The labels are those of 2026-12-17.
 
 ## The same question in four forms
 
@@ -32,7 +33,7 @@ Rivera, J. Algebra 320 (2008), with weak soficity as in their Definition 4.1. No
 - if `M` stops, then `w` is not `1` in `<X | R>`;
 - if `M` runs forever, then for some `k`, which may depend on `M`, `w` is a product of at most `k` conjugates of elements of `R` and their inverses in every finite group, for all values of the letters.
 
-Page: `gem-halting-width-gap`. The equivalence for finite groups is proved there, unread. It buys one thing: nobody has to say which program gives the bad group.
+Page: `gem-halting-width-gap`. The equivalence for finite groups is proved there (reviewed). It buys one thing: nobody has to say which program gives the bad group.
 
 **4. No quotient.** Some group other than `1` has no weakly sofic quotient except `1`.
 - *This is enough* for a trivial reason: a group is a quotient of itself.
@@ -40,8 +41,8 @@ Page: `gem-halting-width-gap`. The equivalence for finite groups is proved there
 - *What is new (2026-12-17).* One need not leave the group. Weakly sofic groups are closed under extensions (`gem-weakly-sofic-groups-closed-under-extensions`). So in every group `G` the part `D(G)` that dies in all imitations has no weakly sofic quotient
   except `1`, and `D(G)` is not `1` if `G` is not weakly sofic.
 - *A test for candidates.* If `G` has a normal subgroup `N` such that `N` and `G/N` are weakly sofic, then `G` is weakly sofic. Central elements, sign flips and weakly sofic lamps over any action never help, nor do finitely many such layers. For rank models this is not known: there such layers may still matter.
-- *What it rests on.* Two agents read the main step, `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic`, independently and found no mistake (`notes/short-proof/one-stroke/cards/PROOF-weak-ash.md` and the two answers next to it). For a sofic quotient this step is
-  complete and cites no deep theorem; a second proof of that case, `gem-weakly-sofic-by-sofic-is-weakly-sofic`, is unread. For all weakly sofic quotients, and so for the statement about `D(G)`, one also needs `every-weakly-sofic-group-is-in-class-s`, which uses the
+- *What it rests on.* Three agents read the main step, `gem-weakly-sofic-by-cover-sofic-is-weakly-sofic`, and found no mistake. For a sofic quotient this step is
+  complete and cites no deep theorem; there is a second, independent proof of that case, `gem-weakly-sofic-by-sofic-is-weakly-sofic` (reviewed). For all weakly sofic quotients, and so for the statement about `D(G)`, one also needs `every-weakly-sofic-group-is-in-class-s`, which uses the
   theorem of Nikolov and Segal and so the classification of finite simple groups.
 
 **Fixed tests.** By `universal-local-approximation-fixed-two-generator-test-group` and `fixed-finite-relator-quotient-tests-local-permanence`, the claim holds iff one fixed two-generator finitely presented group is not weakly sofic, iff weak soficity is not closed
@@ -84,7 +85,8 @@ one explicit weakly sofic group might refute it (`clifford-cover-anti-half-skew-
 ### Road 3. Halting (resting since 2026-12-17)
 - **Missing.** The computable map of form 3. The part that nobody has is damage of a fixed size: a wrong step of the program has to hurt at a fixed share of all places, in every finite group and for every distance.
 
-*What is known.* If one wrong step among `T` costs only `1/T`, no `k` works. The frame, a mirror version and these tests are on `gem-halting-width-gap`.
+*What is known.* If one wrong step among `T` costs only `1/T`, no `k` works. The frame, a mirror version and these tests are on `gem-halting-width-gap`. In the mirror version, where the bound is
+needed for the programs that stop, a bound `k(M)` that can be computed from `M` is enough; it need not be the same for all `M` (a remark of the reviewer).
 
 ### Road 4. Codes: colourings in place of points
 *Idea.* A finite group colours the free group `F` with finitely many colours. Join `w` to `w a z a^-1 q` for all `a` in `F` and all products `q` of at most `A` conjugates of relators and their inverses. If two joined words have the same colour, `z` costs at most `A` relators.
@@ -93,7 +95,7 @@ one explicit weakly sofic group might refute it (`clifford-cover-anti-half-skew-
 
 *What is known.*
 - Such a graph gives the claim: `chromatic-codes-kill-marks-in-every-bi-invariant-approximation`. The exact form, and why this may be harder than the claim itself, is on `gem-codes-ask-katznelsons-question-in-free-groups` (unread).
-- Complete graphs and shift graphs do not occur: `gem-bounded-pigeonhole-gives-nothing` (unread); for `z` of finite order see also `gem-finite-order-marks-have-bounded-cliques` (unread). What is left are graphs with many colours and without these.
+- Complete graphs and shift graphs do not occur: `gem-bounded-pigeonhole-gives-nothing` (reviewed, given a theorem of Sela); for `z` of finite order see also `gem-finite-order-marks-have-bounded-cliques` (unread). What is left are graphs with many colours and without these.
 - Counting what points pass on to each other, by a rule that looks the same from every point, never works, by the mass transport principle: `gem-local-point-counts-balance-in-every-group` (unread).
 - *The way to close the road:* a finite colouring for every such graph.
 
@@ -122,13 +124,13 @@ Concrete groups for which the question is open: the binary Leavitt unit group (`
 ## Attempts
 
 ### Closed on 2026-12-17
-- **Pigeonhole at bounded cost.** `gem-bounded-pigeonhole-gives-nothing` (unread; it cites a theorem of Sela).
+- **Pigeonhole at bounded cost.** `gem-bounded-pigeonhole-gives-nothing` (reviewed; it cites a theorem of Sela, which was not checked again).
   - *Plan.* In an endless queue of words `x_1, x_2, ...` two have the same value in a finite group. If `x_i = x_j` always forced `z = 1` with at most `C` broken relators, one `C` for all pairs, then `z` would die in every imitation.
   - *Where it breaks.* If one bounded formula does this for all pairs of a long enough queue, then `z = 1` in the group already.
   - *What would revive it.* A queue that depends on the finite group and is not given by words, or an estimate that comes from the distance and not from counting relators.
-- **Invariant lengths alone.** Four pages, all unread.
+- **Invariant lengths alone.** Three pages with proofs (reviewed) and one open question.
   - *Few lengths are no obstacle.* Some infinite sofic group has no invariant length except the multiples of the trivial one: `gem-rigid-norms-do-not-stop-imitation`.
-  - *One error for all pairs* gives a contradiction in half a page, for all compact groups at once. But an imitation has a small error only on a finite list of pairs: `gem-one-error-for-all-pairs-is-impossible`.
+  - *One error for all pairs* gives a contradiction in half a page, for every compact group with a bi-invariant distance that gives its topology. But an imitation has a small error only on a finite list of pairs: `gem-one-error-for-all-pairs-is-impossible`.
   - *A law of finite groups that free groups break* exists, by Nikolov and Segal. It gives no group, because the trivial length is allowed on every group, and so only relators can be forced to be short: `gem-free-group-length-beyond-finite-groups`.
   - *What is left* is a question: is some infinite finitely generated group with only two conjugacy classes weakly sofic? If not, this claim holds: `gem-fg-group-with-two-classes-is-imitable`.
 - **Counting free choices** (unread; `notes/short-proof/one-stroke/cards/weak-willow-2.md`).
