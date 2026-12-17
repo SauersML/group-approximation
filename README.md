@@ -118,6 +118,7 @@
 - **Can a nonabelian simple group be approximated by finite solvable groups?** (Nikolov, Schneider and Thom, 2017) [Yes](research/simple-group-sofic-by-finite-p-groups.md).
 - **Is soficity of a monoid determined by its units and how they act from the right?** (Kambites, 2014) [No](research/soficity-of-monoids-depends-on-nonunit-products.md). [[Lean](palomar-packages/kambites-question-5-4)]
 - **Is every torsion group Ulam stable?** (Fournier-Facio and Rangarajan, 2023) [No](research/torsion-groups-need-not-be-ulam-stable.md).
+- **Do Cannizzo's four notions of a sofic monoid agree, and is every N-action sofic?** (Cannizzo, 2015) [No, only two agree; yes, every N-action](research/open-remarks-of-cannizzo-on-sofic-monoids.md).
 - **Is there a residually finite Frobenius stable group without property (T₂)?** (Fournier-Facio, 2026) [Yes](research/rf-frobenius-stable-kazhdan-group-without-t2.md).
 - **Is every extension of a sofic group by a weakly sofic kernel weakly sofic?** (Glebsky, 2023) [Yes](research/gem-weakly-sofic-by-sofic-is-weakly-sofic.md).
 - **Is there a periodic minimal non-sofic group of unbounded exponent?** (Ersoy, 2026) [Yes, continuum many](research/periodic-minimal-nonsofic-unbounded-exponent.md).
@@ -211,6 +212,7 @@
 - **Does the construction of incubulable 3-pseudomanifold groups work with polyhedral metrics?** (Manning and Ruffoni, 2026) [Yes](research/cone-offs-piecewise-hyperbolic-cat-minus-one.md).
 - **Are the homology classes of ℓ¹-seminorm zero always spanned by rational classes?** (Löh, 2022) [No](research/bounded-classes-of-degree-three-not-rational.md).
 - **Can a smooth locally CAT(−1) manifold with sphere at infinity have no nonpositively curved Riemannian metric?** (Davis, Januszkiewicz and Lafont, 2012) [Yes, in every dimension n ≥ 4](research/smooth-cat-minus-one-n-manifolds-not-riemannian.md).
+- **Are the kernels of quantum representations modulo an ideal congruence subgroups?** (Detcherry, Godfard and Santharoubane, 2026) [Yes, for closed surfaces of genus at least 2](research/tqft-quotients-of-mcgs-are-congruence.md).
 - **Do quasi-isometries of nilpotent groups without Heisenberg factors coarsely keep the lower central cosets?** (Xie, 2013) [No, never if the group is nonabelian](research/nilpotent-qi-may-lose-fibres-logarithmically.md).
 - **Is every quasi-isometry of a quaternionic Heisenberg group near a generalized affine map?** (Xie, 2013) [No](research/nilpotent-qi-may-lose-fibres-logarithmically.md).
 - **Can a biLipschitz map of the Heisenberg group carry vertical lines infinitely far from vertical lines?** (Xie, 2013) [Yes, all of them at once](research/nilpotent-qi-may-lose-fibres-logarithmically.md).
@@ -284,6 +286,7 @@
 - **Is there a group whose spheres are disconnected for every finite generating set?** (Brieussel and Gournay, 2016) [Yes, even an amenable one](research/tidy-walks-through-one-ended-groups.md).
 - **Is conjugacy decidable in Kohl's group CT(Z)?** (Kohl, Kourovka 21.73, 2026) [No](research/ct-z-conjugacy-problem-is-undecidable.md).
 - **Is a twisted Brin–Thompson group of type F_n exactly when its action is of type (A_n)?** (Belk and Zaremsky, 2020) [Yes, for every n](research/twisted-brin-thompson-type-fn-criterion.md).
+- **Which groups of polynomial growth have a finite tile that never tiles periodically?** (Coulbois, Gajardo, Guillon and Lutfalla, 2024) [All of degree 3 or more, none below 2](research/never-periodic-tiles-by-growth-degree.md).
 - **Does asymptotic dimension equal Hirsch length for every elementary amenable group?** (Engel and Marcinkowski, 2016) [Yes](research/elementary-amenable-asdim-equals-hirsch-length.md).
 - **Does every non-amenable group expand finite-dimensional spaces of decaying functions linearly?** (Gromov, 2008) [Not over R; yes over ultrametric fields](research/gromov-decaying-functions-question-depends-on-field.md).
 - **Is every finitely generated branch group a branch polyspinal group?** (Petschick and Thillaisundaram, 2022) [No](research/branch-groups-need-not-be-polyspinal.md).
