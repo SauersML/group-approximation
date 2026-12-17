@@ -1,6 +1,7 @@
-# grow-frame, 2026-12-17T20:10Z: Random growth: the model, the statements between the pieces, the countable set of fronts of a box
+# grow-frame, 2026-12-17T20:24Z: Random growth: the model, the statements between the pieces, the countable set of fronts of a box
 GroupApproximation.Growth.Frame.Defs GroupApproximation.Growth.Front.redrawn_step
 GroupApproximation.Growth.Frame.Statement GroupApproximation.Growth.Front.add_sum_newStep
 GroupApproximation.Growth.Frame.Tidy GroupApproximation.Growth.Tidy.move GroupApproximation.Growth.TidyFront.countable GroupApproximation.Growth.semi_tidyRule GroupApproximation.Growth.isAdjoint_tidyRule GroupApproximation.Growth.tsum_boxWeight
 GroupApproximation.Growth.Frame.Size GroupApproximation.Growth.sizeOfGrowth_of
 GroupApproximation.Growth.Frame.Least GroupApproximation.Growth.falls_of GroupApproximation.Growth.leastSize_of GroupApproximation.Growth.sizeFromBelow_of
+GroupApproximation.Growth.Frame.ByStart GroupApproximation.Growth.startByStart_of

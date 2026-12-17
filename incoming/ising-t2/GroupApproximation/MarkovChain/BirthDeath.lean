@@ -12,7 +12,7 @@ added to `y`, if every object is removed at rate one and `μ` is in detailed bal
 * `variance_le_of_birthDeath`: suppose that an additional object of kind `b` changes the rates `r`
   only little, namely by at most `(1 - κ) * size b` in total, where a change of `r · a` counts
   `size a` times.  Then `κ * variance f` is at most the mean of the sum of `(f x - f y) ^ 2` over
-  the states `y` that arise from `x` by removing one object.
+  the objects of `x`, each counted with its multiplicity, where `y` is `x` without the object.
 * `variance_le_of_family`: the same for families of finite sets, without multiplicities.
 
 Examples are gases of polymers with a hard core at low density, such as the contours of the Ising
@@ -460,8 +460,9 @@ noncomputable def birthRate (F : Finset (Finset A)) (w : Finset A → ℝ) (S : 
 
 /-- **Removing the elements of a random set one at a time.**  `F` is a family of finite sets that
 contains with a set all its subsets, and `w` a probability on `F`.  If an additional element `b`
-changes the rates of the others only little, then the variance is at most `κ⁻¹` times the mean of
-the sum of `(f S - f (S.erase a)) ^ 2` over the elements `a` of `S`. -/
+changes the rates, its own included, only little, then the variance is at most `κ⁻¹` times the mean
+of the sum of `(f S - f (S.erase a)) ^ 2` over the elements `a` of `S`.  The own rate of `b` falls
+to zero, since an element is present at most once. -/
 theorem variance_le_of_family {F : Finset (Finset A)}
     (hF : ∀ S ∈ F, ∀ a ∈ S, S.erase a ∈ F) {w : Finset A → ℝ} (hw : ∀ S ∈ F, 0 < w S)
     (hw1 : ∑ S ∈ F, w S = 1) (hsize : ∀ a, 0 < size a) {κ : ℝ}
