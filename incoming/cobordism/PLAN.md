@@ -37,8 +37,8 @@ All structure maps only reindex or compose, so functoriality is short. No charts
 framings Def. 9.10, Γ-structure Def. 7.1); Lurie's weaker condition fails constancy (their Example 6.8). Cut points instead of intervals: their §6.2.3,
 and Schommer-Pries (arXiv:1712.08029, Def. 5.8, with a cylinder condition). Families over affine simplices go back to
 Galatius, Madsen, Tillmann and Weiss.
-**Open point.** Calaque and Scheimbauer say that cut points and intervals give equivalent answers, but leave the details to the reader. This must be
-written out before the statement is called right. If it fails, we take their intervals.
+**Cut points and intervals.** Calaque and Scheimbauer say that the two give equivalent answers, but leave the details to the reader. A proof is written out in
+`CUTPOINTS.md`.
 
 ## 4. Size, honestly
 **The statement for all n: about 700 lines**, plus 300 for the checks. This is doable now.

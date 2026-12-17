@@ -18,8 +18,9 @@ An `l`-simplex over `(⟨m⟩, [k₀], …, [kₙ₋₁])` consists of
 such that over a cut point of the direction `i` the map from `M` to the coordinates `i, …, n - 1` is a
 submersion.
 
-Only the part between the first and the last cut point matters up to homotopy. That this version is
-equivalent to the one with intervals is stated by Calaque and Scheimbauer; it is not proved here.
+Only the part between the first and the last cut point matters up to homotopy. This version is equivalent to
+the one with intervals: Calaque and Scheimbauer state it, and `CUTPOINTS.md` in the folder of this development has
+a proof on paper. It is not a theorem in these files.
 -/
 
 set_option autoImplicit false

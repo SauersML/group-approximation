@@ -24,6 +24,6 @@ A second reader (an AI agent, like the author) has compared the five files of th
 
 ## What to look at when reading the statement
 
-* **Bordisms with cut points.** The manifold is given over all of `ℝⁿ`, and the cut points only mark where one bordism ends and the next begins. Calaque and Scheimbauer (arXiv:1509.08906, Section 6.2.3) state that this version is equivalent to their version with intervals and leave the details to the reader. Until that is written out, the statement here is the cobordism hypothesis for the version with cut points.
+* **Bordisms with cut points.** The manifold is given over all of `ℝⁿ`, and the cut points only mark where one bordism ends and the next begins. Calaque and Scheimbauer (arXiv:1509.08906, Definitions 5.1 and 9.10) use intervals instead. `CUTPOINTS.md` proves that the two presheaves of framed bordisms are equivalent at every multi-index, so the statement does not depend on the choice. This is a proof on paper, checked by one second reader (an AI agent, like the author), not a theorem in these files.
 * **`Bord n` is not shown to be an (∞,n)-category.** This is not needed for the statement: maps into an injectively fibrant presheaf compute the derived mapping space from any presheaf.
 * **Strict simplices in `AdjData`.** The adjunction equations are written with strict equalities of simplices, which is harmless for injectively fibrant presheaves. This is an argument on paper, not a theorem in these files.
