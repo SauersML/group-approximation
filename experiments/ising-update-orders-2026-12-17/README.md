@@ -1,11 +1,19 @@
 # Ising models with a fixed order of updates: a search on small graphs
 
-Five programs, 17 December 2026, and the output of two of them. They need `numpy`, the last one also `mpmath`, and print what they find. Before, they stood only on two side branches.
+Six programs, 17 December 2026, and the output of three of them. They need `numpy`, the last one also `mpmath`, and print what they find. Before, they stood only on two side branches.
 
 Take a ferromagnetic Ising model without a field on 3 to 7 vertices, and renew the spins one at a time by the heat-bath rule, in a
 fixed order. Let `F(x)` be the expected value of one spin at the end, if the start is `x`. The programs look for couplings and
 orders that make certain quotients large. All of them compare `F` with the correlations in equilibrium between the start and the spin.
 
+- `search-0.py`: the oldest one, in two parts. Output: `output-0.txt`.
+  - Hitting times on the complete bipartite graph with `m` vertices on each side, `n = 2m`, all couplings equal to `β`: the time from
+    all plus to all minus, in single updates, when whole sides are renewed in turn, divided by the time with a random vertex at each step.
+    For odd `m` the quotient grows about like `n`: at `β = 2` it is 0.126 `n` at `m = 15`, and still falls slowly in proportion to `n`.
+    For even `m` it grows about like the square root of `n`, near 0.24 times it. Computed up to `m = 16` for `β = 2` and `m = 23` for
+    `β = 1`; not proved.
+  - The first search for the effect of a single flip and for the start "all plus". For sequences of updates on 6 vertices a single flip
+    counts up to 1.405 times as much as in equilibrium.
 - `search-1.py`: the effect of a single flip; the value of `F` at the start "all plus", divided by the sum of the correlations; the
   effect of one spin when some others are fixed to plus; the joint third-order correlation of `F` with two spins, in a field. It prints one example in which a single flip
   counts for more than in equilibrium. The last part compares with updates at random times.
@@ -31,4 +39,4 @@ its printed values before it is quoted.
 
 The search is random and uses floating-point numbers. A largest value that it finds is a lower bound for the true maximum, up to
 rounding, and never an upper bound. The programs prove nothing. The findings of `search-1.py`, `search-2.py` and `search-4.py` are as their
-author reported them; those of `search-3.py` and `search-5.py` are read off the output.
+author reported them; those of `search-0.py`, `search-3.py` and `search-5.py` are read off the output.
