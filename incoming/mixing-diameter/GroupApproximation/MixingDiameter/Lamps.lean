@@ -19,7 +19,7 @@ noncomputable section
 
 namespace MixingDiameter
 
-open Matrix
+open scoped Matrix
 
 /-- The states of all lamps, and the place of the walker. -/
 @[ext]
@@ -184,7 +184,7 @@ theorem turn_mul_turn {c : P3} (hc : c * c = 1) (o : ZMod (4 * q)) : turn o c * 
   exact Function.update_eq_self o fun _ => (1 : P3)
 
 theorem right_mul_left : right q * left q = 1 :=
-  (mk_mul_left (fun _ => 1) 1).trans (Conf.ext rfl (add_neg_cancel (1 : ZMod (4 * q))))
+  (mk_mul_left (q := q) (fun _ => 1) 1).trans (Conf.ext rfl (add_neg_cancel (1 : ZMod (4 * q))))
 
 /-- The set of generators contains the inverse of each generator, but not the unit. -/
 theorem isSymm_gens (hq : 0 < q) : IsSymm (gens q) := by

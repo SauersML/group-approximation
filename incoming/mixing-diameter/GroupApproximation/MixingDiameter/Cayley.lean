@@ -13,7 +13,7 @@ noncomputable section
 
 namespace MixingDiameter
 
-open Matrix
+open scoped Matrix
 
 universe u
 

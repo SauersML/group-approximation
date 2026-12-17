@@ -19,7 +19,7 @@ noncomputable section
 
 namespace MixingDiameter
 
-open Matrix
+open scoped Matrix
 
 /-! ### The event -/
 
