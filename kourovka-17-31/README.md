@@ -83,8 +83,7 @@ Works marked ° were not opened; they are cited from the others.
   Raad](https://arxiv.org/abs/2611.16079). Step 1 is the argument of Lemma 4 of [A. Eisenmann and N.
   Monod](https://arxiv.org/abs/1206.6638). We know of no earlier source for step 2 or for the second theorem in general.
 * **Step 4** is a special case of Theorem 3.1 of [Y. Antolín and C. Rivas](https://arxiv.org/abs/1802.05217) on relative orders, with a
-  different proof. Convex hulls of normal subgroups, counting powers with a bounded error, and the argument on commutators are in Chiswell
-  and Kropholler. Other parts have forerunners in work of O. Hölder°, J. F. Plante° (explained by [B. Farb and J.
+  different proof. Its parts are close to Chiswell and Kropholler and to work of O. Hölder°, J. F. Plante° (explained by [B. Farb and J.
   Franks](https://arxiv.org/abs/math/0102025)), A. S. Sikora°, Ghys, and [J. Brum, N. Matte Bon, C. Rivas and M.
   Triestino](https://arxiv.org/abs/2209.00091).
 * **Right-ordered groups** were studied by P. Conrad° (1959). Bergman's examples are in Pacific J. Math. 147 (1991)°.

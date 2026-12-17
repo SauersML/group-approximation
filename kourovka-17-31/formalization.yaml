@@ -25,7 +25,6 @@ project:
     literature is assumed. The proof uses the axioms propext, Classical.choice and Quot.sound. AI
     agents, directed by Sauers, found the argument and wrote the Lean proof and this text. No human
     expert has reviewed it.
-  # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
