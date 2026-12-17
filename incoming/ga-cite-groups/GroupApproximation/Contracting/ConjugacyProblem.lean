@@ -31,12 +31,9 @@ We looked for an answer to the question on 16 December 2026 and found none. Near
   branch group with solvable word problem and unsolvable conjugacy problem. The paper does not say that this group is
   contracting.
 * I. Bondarenko, N. Bondarenko, S. Sidki and F. Zapata, *On the conjugacy problem for finite-state automorphisms of
-  regular rooted trees*, arXiv:1011.2227: algorithms for conjugacy in *large* groups, namely in the group of all bounded
-  automorphisms, and, for contracting automorphisms with finite orbit-signalizers, in the group of all automorphisms of
-  the tree or of all finite-state ones. This does not decide conjugacy inside a given contracting group. Later papers
-  quote it in a wider form: arXiv:1712.07408 says that the conjugacy problem is decidable in "the contracting case", and
-  arXiv:2509.12161 that it is solvable in every finitely generated group of bounded automata. The first of these two
-  sentences, read as a statement on conjugacy inside every contracting group, contradicts the theorem below.
+  regular rooted trees*, arXiv:1011.2227: algorithms for conjugacy in the group of all bounded automorphisms, and, for
+  contracting automorphisms with finite orbit-signalizers, in the group of all automorphisms of the tree or of all
+  finite-state ones. Conjugacy inside a given contracting group is a different question; this file is about that one.
 -/
 
 set_option autoImplicit false
