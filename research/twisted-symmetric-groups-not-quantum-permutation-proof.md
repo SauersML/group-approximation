@@ -147,7 +147,7 @@ Not covered: `n > 2` and `A` without a direct summand `Z/p`, `p` odd, for exampl
 
 ## 6. A second proof for finite sets (the one in Lean)
 
-This proof gives the answer to the question and uses neither (H1) nor the classification of the finite subgroups of `SO(3)`. Let `Ω` be a finite set with `|Ω| >= 7`, `G = Sym(Ω)`, and let `x, y` generate the four-group `A` that is regular on four points of `Ω` and fixes the others. Put `F = ½(1⊗1 + x⊗1 + 1⊗y - x⊗y)`; then `F² = 1`. An action of the twisted `G` on a finite set `X` is a representation `V` of the ordinary group `G` on `D = C^X` with `V_g 1 = 1` and `V_g m = m F (V_g ⊗ V_g) F`, where `m` is the pointwise product and `F` acts through `V ⊗ V`.
+This proof gives the answer to the question and uses neither (H1) nor the classification of the finite subgroups of `SO(3)`. Let `Ω` be a finite set with `|Ω| >= 7`, let `G` be `Sym(Ω)` or `Alt(Ω)`, and let `x, y` generate the four-group `A` that is regular on four points of `Ω` and fixes the others. The conjugates of `A` are the same for both groups, because the transposition of two points that `A` fixes is odd and commutes with `A`. Put `F = ½(1⊗1 + x⊗1 + 1⊗y - x⊗y)`; then `F² = 1`. An action of the twisted `G` on a finite set `X` is a representation `V` of the ordinary group `G` on `D = C^X` with `V_g 1 = 1` and `V_g m = m F (V_g ⊗ V_g) F`, where `m` is the pointwise product and `F` acts through `V ⊗ V`.
 
 **Proposition 7.** *Every even permutation acts trivially: `V_g = 1` for `g ∈ Alt(Ω)`.*
 
@@ -169,4 +169,4 @@ The functions that vanish on `O` are the `u` with `τ(u ∘ v) = 0` for all `v`.
 
 *Step 4.* So `ξ = η = 1` and `V_x = V_y = 1`. The kernel of `V` is normal in `G` and contains `A`, so it contains `Alt(Ω)`. ∎
 
-**The answer to the question.** A homomorphism of Hopf algebras `A_s(m) → C(G)^σ` gives an action of the twisted `G` on `m` points, whose matrix entries are the images of the generators. By Proposition 7 these entries are constant on the cosets of `Alt(Ω)`. The functions with this property are closed under the twisted product, so the image contains no other functions, and the homomorphism is not surjective.
+**The answer to the question.** A homomorphism of Hopf algebras `A_s(m) → C(G)^σ` gives an action of the twisted `G` on `m` points, whose matrix entries are the images of the generators. By Proposition 7 these entries are constant on the cosets of `Alt(Ω)`. For `G = Alt(Ω)` they are constants, so the action is trivial. For `G = Sym(Ω)` they are combinations of 1 and the sign, so the action factors through the sign. The functions that are constant on these cosets are closed under the twisted product, so the image contains no other functions, and the homomorphism is not surjective.
