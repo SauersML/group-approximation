@@ -7,6 +7,11 @@ An object is fully dualizable if it has a dual, the evaluation and the coevaluat
 sides, the units and counits of these adjunctions have adjoints on both sides, and so on up to
 dimension `n - 1` (Lurie, arXiv:0905.0465, Section 2.3).
 
+Lurie defines this through the largest part of the category that has duals (Claim 2.3.19 and Definition 2.3.21).
+Here it is a family of morphisms closed under adjoints (`ClosedUnderAdjoints`). Both give the same objects,
+since closing such a family under tensor products and composition gives a part with duals. This is an argument on
+paper, not a theorem in these files.
+
 A symmetric monoidal category is treated as a category with one object, so that a dual is an adjoint.
 All adjunctions are then the same thing in a bisimplicial set `W`: the first direction composes the
 morphisms in question, the second one the morphisms between them. The adjunction equations are

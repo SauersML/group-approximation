@@ -8,7 +8,10 @@ import GroupApproximation.Cobordism.InfCat
 `CobordismHypothesis n` is a proposition, not a theorem. It says that for every symmetric monoidal
 (∞,n)-category `C` the evaluation at the framed point is a weak equivalence from the space of symmetric
 monoidal functors `Bord n → C` onto the space of fully dualizable objects of `C`
-(Baez and Dolan; Lurie, arXiv:0905.0465, Theorem 2.4.6).
+(Baez and Dolan; Lurie, arXiv:0905.0465, Theorem 2.4.6 for `C` with duals, and Remark 2.4.8 for all `C`).
+
+The space of symmetric monoidal functors is `mapSpace`. That is part (b) of Lurie's Remark 2.4.7. Part (a), that all
+morphisms between such functors are invertible, is not in the statement.
 
 Nothing here is a claim that it is proved.
 -/

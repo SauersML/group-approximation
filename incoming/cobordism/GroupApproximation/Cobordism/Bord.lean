@@ -5,8 +5,9 @@ import GroupApproximation.Cobordism.Index
 
 The presheaf `Bord n` on `Γ × Δⁿ` of framed `n`-dimensional bordisms. The definition is the one of
 Calaque and Scheimbauer (arXiv:1509.08906), in the version with cut points instead of intervals
-(their Section 6.2.3), after Lurie (arXiv:0905.0465); the families over affine simplices are as in
-Galatius, Madsen, Tillmann and Weiss.
+(their Section 6.2.3). The idea is Lurie's (arXiv:0905.0465), but the condition at the cut points is the one of
+Calaque and Scheimbauer, which asks for more; they compare the two in their Section 6.3. The families over
+affine simplices are as in Galatius, Madsen, Tillmann and Weiss.
 
 An `l`-simplex over `(⟨m⟩, [k₀], …, [kₙ₋₁])` consists of
 * a family `M` of `n`-manifolds without boundary over the affine `l`-simplex, embedded in

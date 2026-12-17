@@ -1,7 +1,7 @@
 # The cobordism hypothesis in Lean: plan
 
 Goal: for every n, the space of symmetric monoidal functors from the framed bordism (∞,n)-category to C is the space of fully dualizable
-objects of C, by F ↦ F(point). Not built yet, not part of the library, nothing here is a claim. State of the sources: 16 December 2026.
+objects of C, by F ↦ F(point). This is the plan from before the Lean files; what exists now is in README.md. Nothing here is a claim that the hypothesis is proved. State of the sources: 16 December 2026.
 
 ## 1. What exists
 **Mathlib** (commit a04ee16d). Present: simplicial sets, horns, Kan complexes, quasicategories, nerves, lifting properties, the general theory of

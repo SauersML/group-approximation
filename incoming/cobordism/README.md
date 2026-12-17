@@ -20,6 +20,8 @@ The checks are meant to fail if a definition is wrong. They do not prove the hyp
 
 `PLAN.md` says what exists, which definitions are used and why, whom they come from, and how large the work is.
 
+A second reader (an AI agent, like the author) has compared the five files of the statement with the papers of Lurie and of Calaque and Scheimbauer and found nothing wrong. The check files were not part of that reading.
+
 ## What to look at when reading the statement
 
 * **Bordisms with cut points.** The manifold is given over all of `ℝⁿ`, and the cut points only mark where one bordism ends and the next begins. Calaque and Scheimbauer (arXiv:1509.08906, Section 6.2.3) state that this version is equivalent to their version with intervals and leave the details to the reader. Until that is written out, the statement here is the cobordism hypothesis for the version with cut points.

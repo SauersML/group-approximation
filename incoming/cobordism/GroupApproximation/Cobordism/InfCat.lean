@@ -8,6 +8,10 @@ one more factor for smooth parameters): simplicial presheaves on `Γ × Δⁿ` t
 satisfy Segal's condition on finite pointed sets, the Segal condition and Rezk's completeness in each
 of the `n` directions, and constancy after a zero.
 
+The conditions are closest to Definitions 2.4, 2.7 and 3.3 of Calaque and Scheimbauer (arXiv:1509.08906).
+As there, completeness in a direction is only asked for where zeros follow; Grady and Pavlov ask for it at
+every multi-index.
+
 Direction `0` is the direction in which 1-morphisms are composed, direction `n - 1` the one of
 `n`-morphisms.
 
