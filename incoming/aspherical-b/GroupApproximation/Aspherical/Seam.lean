@@ -7,9 +7,9 @@ import GroupApproximation.Aspherical.Hang
 * `Seam`: group elements for new edges that run between two disjoint sets `R` and `R'` of vertices.
   Together with the group elements on `K` they are again multiplicative on triangles (`Seam.sew`).
 
-In a cylinder `R` and `R'` are two circles of vertices (`Cylinder.lean`).  The conditions `apart`
-and `full` say that every clique that meets both sides lies in their union.  So the points with half
-of their weight on each side form a wall.
+In a cylinder `R` and `R'` are two circles of vertices (`CliqueCylinder.lean`).  The conditions
+`apart` and `full` say that every clique that meets both sides lies in their union.  So the points
+with half of their weight on each side form a wall.
 -/
 
 namespace GroupApproximation.Aspherical

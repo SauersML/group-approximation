@@ -24,6 +24,14 @@ noncomputable section
 
 /-! ## Pulling back the group elements -/
 
+/-- Two choices of group elements are equal if all their elements are. -/
+theorem Voltage.ext_g {V : Type} {G : SimpleGraph V} {Γ : Type} [Group Γ] {γ γ' : Voltage G Γ}
+    (h : ∀ v w, γ.g v w = γ'.g v w) : γ = γ' := by
+  obtain ⟨g, _, _, _⟩ := γ
+  obtain ⟨g', _, _, _⟩ := γ'
+  obtain rfl : g = g' := funext fun v ↦ funext fun w ↦ h v w
+  rfl
+
 namespace Voltage
 
 variable {U V : Type} {H : SimpleGraph U} {G : SimpleGraph V} {Γ : Type} [Group Γ]

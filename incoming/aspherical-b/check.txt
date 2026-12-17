@@ -1,11 +1,11 @@
-# aspherical-b, 2026-12-16 17:56: Graphs with group elements on their edges: the transport on the complex of cliques, folds, circles hung on closed walks, cylinders between them, and the theorem that attaching a cylinder gives the HNN extension. Independent of the page Interface.lean
+# aspherical-b, 2026-12-16 18:21: Graphs with group elements on their edges: the transport on the complex of cliques, folds, cylinders, and the theorem that attaching a cylinder gives the HNN extension and keeps the complex aspherical. Independent of the page Interface.lean
 GroupApproximation.Aspherical.Glue GroupApproximation.Aspherical.gluesOverCover
 GroupApproximation.Aspherical.WallTransport GroupApproximation.Aspherical.extendsOverWall GroupApproximation.Aspherical.faithfulOverWall
 GroupApproximation.Aspherical.VoltageTransport GroupApproximation.Aspherical.Voltage.exists_transport GroupApproximation.Aspherical.Voltage.hol_star GroupApproximation.Aspherical.Voltage.hol_segment
 GroupApproximation.Aspherical.Fold GroupApproximation.Aspherical.pushFun_comp GroupApproximation.Aspherical.IsFold.homotopyEquiv
 GroupApproximation.Aspherical.Hang GroupApproximation.Aspherical.Voltage.transport_push GroupApproximation.Aspherical.hang_isFold GroupApproximation.Aspherical.fineOdd_isFold GroupApproximation.Aspherical.fine_isFold
 GroupApproximation.Aspherical.Seam GroupApproximation.Aspherical.Seam.val_over GroupApproximation.Aspherical.Seam.sew
-GroupApproximation.Aspherical.Cylinder GroupApproximation.Aspherical.adj_cSide GroupApproximation.Aspherical.adj_mSide GroupApproximation.Aspherical.cylinderVoltage
+GroupApproximation.Aspherical.CliqueCylinder GroupApproximation.Aspherical.adj_cSide GroupApproximation.Aspherical.adj_mSide GroupApproximation.Aspherical.cylinderVoltage
 GroupApproximation.Aspherical.Letter GroupApproximation.Aspherical.letter_lift GroupApproximation.Aspherical.zpowers_t GroupApproximation.Aspherical.seamElt_step GroupApproximation.Aspherical.attachVoltage
 GroupApproximation.Aspherical.Loops GroupApproximation.Aspherical.Lap.mul GroupApproximation.Aspherical.around_copy GroupApproximation.Aspherical.grow_adj GroupApproximation.Aspherical.grow_old GroupApproximation.Aspherical.growVoltage GroupApproximation.Aspherical.letterLap GroupApproximation.Aspherical.oldLap
 GroupApproximation.Aspherical.Transfer GroupApproximation.Aspherical.injectiveOnLoops_of_homotopy GroupApproximation.Aspherical.IsFold.full GroupApproximation.Aspherical.IsFold.faithful GroupApproximation.Aspherical.Transport.Faithful.comap
@@ -13,3 +13,6 @@ GroupApproximation.Aspherical.Cut GroupApproximation.Aspherical.IsCut.wall Group
 GroupApproximation.Aspherical.CutTransport GroupApproximation.Aspherical.IsCut.hol_cross GroupApproximation.Aspherical.IsCut.faithful GroupApproximation.Aspherical.IsCut.full
 GroupApproximation.Aspherical.Tower GroupApproximation.Aspherical.exists_wall_loop GroupApproximation.Aspherical.attach_spec GroupApproximation.Aspherical.grow_full GroupApproximation.Aspherical.grow_faithful
 GroupApproximation.Aspherical.Realized GroupApproximation.Aspherical.isRealized_unit GroupApproximation.Aspherical.isRealized_int GroupApproximation.Aspherical.IsRealized.hnn GroupApproximation.Aspherical.IsRealized.congr
+GroupApproximation.Aspherical.Necklace GroupApproximation.Aspherical.IsFold.isAsph GroupApproximation.Aspherical.IsCut.isAsph GroupApproximation.Aspherical.Transport.faithful_of_power GroupApproximation.Aspherical.necklace_spec
+GroupApproximation.Aspherical.LineGraph GroupApproximation.Aspherical.IsLine.push_mul_push GroupApproximation.Aspherical.IsLine.spread_collect GroupApproximation.Aspherical.IsLine.collect_spread GroupApproximation.Aspherical.IsLine.wall
+GroupApproximation.Aspherical.TowerAspherical GroupApproximation.Aspherical.cylinder_isLine GroupApproximation.Aspherical.attach_isAsph GroupApproximation.Aspherical.grow_isAsph

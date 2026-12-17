@@ -1,4 +1,4 @@
-import GroupApproximation.Aspherical.Cylinder
+import GroupApproximation.Aspherical.CliqueCylinder
 import Mathlib.GroupTheory.HNNExtension
 
 /-!
