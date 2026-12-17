@@ -72,7 +72,7 @@ For the walk on a finite Cayley graph with diameter `D` and degree `d` it is kno
 
 * The bound `C d D^2` for all `p` was our first guess. Theorem 4 is the place where it broke.
 * A first proof with `log(π_p(e) / min π_p)` in place of the entropy works on finite groups only, since this number is infinite on infinite groups.
-* On groups of polynomial growth `H(k)` has order `log k`, so Theorem 1 gives `log(1/p)/p`. On the integers the truth is `1/p`. We did not remove the logarithm in general. For abelian groups the estimate of Hermon, Huang, Pedrotti and Salez may help; we have not tried it.
+* On groups of polynomial growth `H(k)` has order `log k`, so Theorem 1 gives only `log(1/p)/p`. The logarithm is not real: on infinite groups of polynomial growth `τ(p)` has the exact order `1/p`, see `metropolis-relaxes-diffusively-on-polynomial-growth`.
 * We do not know whether `p^2 τ(p)` always converges, and to what. On free groups it does, see the first remark. The proof suggests a number computed on the Poisson boundary.
 
 Proof: `metropolis-relaxation-on-groups-is-entropy-proof`.

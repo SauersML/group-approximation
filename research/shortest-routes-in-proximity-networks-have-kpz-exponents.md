@@ -6,6 +6,8 @@ title: "OPEN: in planar proximity networks on random points (Gabriel graph and i
 root: true
 ---
 
+**A longer proof exists, not yet accepted (2026-12-17).** A written proof of the exact orders, `r^(1/3)` for the length and `r^(2/3)` for the wandering without logarithms, exists in four chapters (`research/artifacts/drafts-1217/exact-orders-chapter-1-draft.md` to `-4-draft.md`). One reader, an AI agent, has read every line and asked for one condition to be corrected and for small changes; they are made, not yet confirmed. A second reading is under way. Until both accept it, this question stays open.
+
 **OPEN, as far as we know.** We found no earlier answer for these networks. The exponent `1/3` for the length was conjectured by Hirsch, Neuhäuser and Schmidt (2016) for the Delaunay triangulation. The upper half, up to powers of `log r`, is in `planar-road-nets-fluctuate-at-most-by-cube-root`; the exponents `1/3` and `2/3` themselves, from both sides up to powers of `log r`, are in `planar-road-nets-have-exponents-one-third-two-thirds`. Both are as reliable as recent texts of others on which they rest. The exact orders below, without logarithms, are open.
 
 **In plain words.** Scatter towns at random over a plane and join two towns by a straight road when no other town lies in a certain region between them. The shortest route between two far towns is not straight. How far does it stray from the straight line, and how much does its length change from one random map to another?
@@ -52,7 +54,9 @@ Two readers who did not write the proof found it correct, given that text; the f
 
 **The lower half (December 2026).** `planar-road-nets-have-exponents-one-third-two-thirds` gives `sd(D_r) >= r^(1/3) (log r)^(-C)`, and wandering at least `r^(2/3) (log r)^(-C)` with probability at least `1 - C/r`. The length at special distances follows the draft `separating.tex` named above: move one of two sources far away and compare loss and gain over many scales. All other distances follow by cutting a long route into pieces. For the wandering, two parallel strips would otherwise give two independent lengths that are almost equal.
 
-*Open:* removing the logarithms.
+**Removing the logarithms (December 2026, not yet accepted).** The logarithm came in because one margin for local irregularities had to serve the whole map, and the largest irregularity on it grows with `log r`. The four draft chapters named at the top measure the irregularity at each place separately. Three things had to change with it. The network is cut along two lines, and these lines become paved roads, so that every route ends on the line. A contact between two routes gets separate allowances for place and for time. And two routes are shown to meet at a place whose irregularity has a fixed size. For the wandering from below, a route that stays close to the straight line would be a chain of `k` independent pieces, and their sum would vary by `k^(1/6) r^(1/3)`, more than the length does.
+
+*Mistakes found so far in these drafts.* The author had a safety margin that could be larger than the gain it protects. A repair of another line then asked for a town outside a region in every small disc, also in discs inside this region, which is impossible; a reader found this. Both are corrected.
 
 **A mistake in our first draft of the lower half, found by a reader.** In the text for bounded densities routes end on the far side of the strip. In a network they end at the last town before it, and another route can slip through the gap. We had written "as there" and missed it.
 
