@@ -1,0 +1,3 @@
+# aspherical-n, 2026-12-16 21:20: The conical neighbourhood of a full subcomplex in a sphere given by a fan, and its core
+GroupApproximation.Aspherical.FanCone GroupApproximation.Aspherical.Sphere.isConical_radius
+GroupApproximation.Aspherical.FanChart GroupApproximation.Aspherical.Sphere.isOpenEmbedding_toSphere GroupApproximation.Aspherical.Sphere.isEmbedding_coreMap GroupApproximation.Aspherical.Sphere.range_coreMap GroupApproximation.Aspherical.Sphere.coreProj_coreMap
