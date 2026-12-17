@@ -55,9 +55,11 @@ This reviewer proposed: `ρ(u) = 0` for `ud <= 1` in section 2, the remark on `2
 
 ## Names and versions on main
 
-- `a-full-deck-mixes-abruptly-from-degree-six-thousand-on`: sha256 `6e5fcc4b34d89e42f00ecbaf37b225a62e398076b1e10f34684e31c8ef498e98`
+- `a-full-deck-mixes-abruptly-from-degree-six-thousand-on`: sha256 `d06e9b8a4efaff516e910c114ae78ef580b5f2426bd997716e9c3a2031164a9e`
 - `a-deck-mixes-abruptly-from-degree-six-thousand-on-proof`: sha256 `a8bcf47152c102bda27a979e1bbee5c740c41fff2b358b39cb27c507907e6b89`
 
 Later on 17 December 2026, on the claim page: the cutoff of the full deck in the chi-squared sense, at a time without a name, is now credited to H. Zhu (November 2026), and a question of R. Oliveira is named. The reader has not read these lines. No theorem and no step of the proof changed.
 
 Later on 17 December 2026 `a-full-deck-mixes-abruptly-from-degree-six-thousand-on` got links to `a-full-deck-mixes-abruptly-from-degree-five-hundred-on`, which has the theorem for every fixed degree from 500 on. The reader has not read these lines. No statement and no step of a proof changed.
+
+Later on 17 December 2026 `a-full-deck-mixes-abruptly-from-degree-six-thousand-on` got a pointer to `a-full-deck-on-cubic-graphs-mixes-abruptly`, where the full deck on cubic graphs is settled in total variation, and now says that the degrees from 4 to 499 are open. The reader has not read these lines. No statement and no step of a proof changed.
