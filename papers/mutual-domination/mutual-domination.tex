@@ -1,6 +1,6 @@
 % NOT PEER REVIEWED. 16 December 2026.
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=1in,top=.9in,bottom=.85in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,tikz}
@@ -48,12 +48,12 @@ For every prime $p$ there are a hyperbolic group $\Gamma$ and finite $3$-dimensi
 \end{theorem}
 Here the spaces differ in the torsion of $\pi_2$, which is a $p$-group. A group is \emph{Hopfian} if every homomorphism from it onto itself is an isomorphism. Hyperbolic groups are Hopfian \cite[Corollary~7.9]{RW}. So the theorem answers a second question of Komendarczyk, Kwasik and Rosicki with no \cite[Question~2.3]{KKR}: whether two finite complexes that dominate each other are homotopy equivalent if their fundamental group is Hopfian. (They ask whether the two are a ``Hopfian pair'', and they show that this means the same.) For Hopfian groups dimension~$3$ is the smallest possible (Proposition~\ref{two}). The proof, in Section~\ref{five}, does not use Theorem~\ref{main}. It rests on this: over the group ring of a hyperbolic group, with coefficients in a finite field, there can be square matrices with $AB=1$ and $BA\neq1$. Groups of this kind were unknown until autumn 2026, and we take ours from a recent preprint of Jaikin-Zapirain \cite{JZ}.
 
-Both theorems answer a question of M.~Moron, Problem~1436 in \emph{Open Problems in Topology~II} (2007, p.~672), quoted in \cite[Problem~3, p.~51]{Kol18}: ``Is there a polyhedron $P$ dominating a sequence of polyhedra $\{P_i\}$ where $P_i$ homotopy dominates $P_{i+1}$, but $P_i$ and $P_{i+1}$ have different homotopy types, for every $i\in N$?'' Yes: take the two complexes of Theorem~\ref{main} in turn, or $X_0,X_1,X_2,\dots$, where no type occurs twice. This also answers Problem~1 of \cite{Kol18}, on infinitely many dominations in a row that are not homotopy equivalences. For this, one such domination of a complex over itself is enough, and Henriksson found one before us \cite[Proposition~2 and Section~4]{Hen}.
+Both theorems answer a question of M.~Moron, Problem~1436 in \emph{Open Problems in Topology~II} (2007), quoted in \cite[Problem~3, p.~51]{Kol18}: ``Is there a polyhedron $P$ dominating a sequence of polyhedra $\{P_i\}$ where $P_i$ homotopy dominates $P_{i+1}$, but $P_i$ and $P_{i+1}$ have different homotopy types, for every $i\in N$?'' Yes: take the two complexes of Theorem~\ref{main} in turn, or $X_0,X_1,X_2,\dots$, where no type occurs twice. This also answers Problem~1 of \cite{Kol18}, on infinitely many dominations in a row that are not homotopy equivalences. For this, one such domination of a complex over itself is enough, and Henriksson found one before us \cite[Proposition~2 and Section~4]{Hen}.
 
 \begin{theorem}\label{mani}
 For every $n\ge5$ there are two closed oriented smooth manifolds of dimension $n$ with the fundamental groups $U$ and $U\times G$, and maps of degree $1$ from each to the other. For $\Gamma$ as in Theorem~\ref{many} and every $n\ge7$ there are infinitely many closed oriented smooth manifolds of dimension $n$ with the fundamental group $\Gamma$, no two of them homotopy equivalent, and maps of degree $1$ from each to every other one. All these manifolds are stably parallelizable.
 \end{theorem}
-C.~Neofytidis asks \cite[Problem~2.5, p.~4]{Neo}: ``Suppose that $M\ge_1N\ge_1M$. Are $M$ and $N$ homotopy equivalent?'' Here $M\ge_1N$ means that there is a map $M\to N$ of degree~$1$. By Theorem~\ref{mani} they need not be.
+C.~Neofytidis asks \cite[Problem~2.5, p.~4]{Neo}: ``Suppose that $M\ge_1N\ge_1M$. Are $M$ and $N$ homotopy equivalent?'' Here $M\ge_1N$ means that there is a map $M\to N$ of degree~$1$. By Theorem~\ref{mani} they need not be. The first self-map of degree $1$ that we know and that is not a homotopy equivalence is due to Henriksson \cite[Theorem~1]{Hen}.
 
 All dominations so far can be reversed. The next theorem is about those that cannot.
 \begin{theorem}\label{deep}
@@ -231,6 +231,7 @@ There are maps $d\colon X\to Y$ and $b\colon Y\to X$ with right inverses up to h
 \end{proof}
 
 \section{Closed manifolds}\label{manifolds}
+Part (b) of the next lemma, with its proof, is a version for two complexes of a result of Henriksson \cite[Proposition~3]{Hen}. The small copy in one half of a double is also in \cite[Lemma~6]{AX}.
 \begin{lemma}\label{double}
 Let $k\ge2$ and $n\ge2k+1$. For a finite connected simplicial complex $X$ of dimension at most $k$ let $W_X$ be a smooth regular neighbourhood of $X$ in $\RR^n$, and let $M_X$ be its double, that is, two copies of $W_X$ glued along the boundary, with the orientation of $\RR^n$ on the first copy.
 \begin{enumerate}[label=\textup{(\alph*)}]
@@ -275,7 +276,7 @@ We know the references with a $\dagger$ only from reviews or from papers that qu
 
 \hd{The group $G$.} Hirshon and Meier called it open whether a finitely presented group can satisfy $1\ne G\cong G\times G$ \cite[p.~513]{HM}. The first one that we know is due to Ji and Yang \cite{JY}. Another one, found two days later and independently, is the Steinberg group $\mathrm{St}_5(R)$ of a finitely presented ring $R\cong R\times R$. The way from such a ring to a group, by elementary matrices, was taken before in \cite[Theorem~5.3]{CDI}.
 
-\hd{Group rings that are not directly finite.} Kaplansky conjectured that there are none over a field. The first counterexamples, in characteristic~$2$ and in odd characteristic, are due to OpenAI \cite{OAI}. We use recent preprints: the statements in \cite{BLMM} and \cite{MD}, and from \cite{JZ} also the method, that a projective module and a proper summand of it can each be a summand of the other \cite[Lemma~3.9 and Corollary~3.7]{JZ}.
+\hd{Group rings that are not directly finite.} Kaplansky conjectured that there are none over a field. The first counterexamples, in characteristic~$2$ and in odd characteristic, are due to OpenAI \cite{OAI}. We use recent preprints: the statements in \cite{BLMM} and \cite{MD}, and from \cite{JZ} also the method, that a projective module and a proper summand of it can each be a summand of the other \cite[Lemma~3.9 and Corollary~3.7]{JZ}. Henriksson realized matrices over such rings by maps of complexes before us, much as in Proposition~\ref{cells}: \cite[Proposition~2]{Hen}, and in dimension~$3$ \cite[Section~7.2]{Hen2}.
 
 \hd{Lemma~\ref{realize}.} That $2$-complexes with the same fundamental group and Euler characteristic become homotopy equivalent when $2$-spheres are added goes back to J.~H.~C.~Whitehead; Step~1 is the version of this for a homomorphism.
 
@@ -290,10 +291,12 @@ We know the references with a $\dagger$ only from reviews or from papers that qu
 \bibitem{BLMM} E.~I.~Bunina, W.~Lee, A.~Miasnikov, K.~Muliarchyk, \emph{Failure of direct finiteness for group algebras in every odd characteristic}, arXiv:2610.22536 (2026).
 \bibitem{Brown} K.~S.~Brown, \emph{Cohomology of Groups}, Graduate Texts in Mathematics 87, Springer, 1982.
 \bibitem{CDI} I.~Chifan, D.~Drimbe, A.~Ioana, \emph{Property (T) groups with arbitrarily long direct product decompositions}, arXiv:2612.06551 (3 December 2026).
+\bibitem{AX} GPT-6.2 Astra, submitted by D.~M.~Hamdy, \emph{A proposed counterexample to Hopf's degree-one self-map problem}, \href{https://aixiv.online/abs/2612.02318}{aiXiv:2612.02318} (6 December 2026).
+\bibitem{Hen} A.~Henriksson, \emph{Degree-one self-maps of closed manifolds from one-sided inverses}, preprint, 26 November 2026, \href{https://doi.org/10.5281/zenodo.24571309}{doi:10.5281/zenodo.24571309}.
+\bibitem{Hen2} A.~Henriksson, \emph{Degree-one self-maps with a rational kernel on the universal cover}, preprint, 11 December 2026, \href{https://doi.org/10.5281/zenodo.25106089}{doi:10.5281/zenodo.25106089}.
 \bibitem{Hi} M.~W.~Hirsch, \emph{Immersions of manifolds}, Trans.\ Amer.\ Math.\ Soc.\ 93 (1959), 242--276.$^\dagger$
 \bibitem{Hir} R.~Hirshon, \emph{Direct decompositions of groups with finitely generated commutator quotient group}, J.~Austral.\ Math.\ Soc.\ 28 (1979), 315--320.
 \bibitem{HM} R.~Hirshon, D.~Meier, \emph{Groups with a quotient that contains the original group as a direct factor}, Bull.\ Austral.\ Math.\ Soc.\ 45 (1992), 513--520.
-\bibitem{Hen} A.~Henriksson, \emph{Degree-one self-maps of closed manifolds from one-sided inverses}, preprint, 26 November 2026, \href{https://doi.org/10.5281/zenodo.24571309}{doi:10.5281/zenodo.24571309}.
 \bibitem{JZ} A.~Jaikin-Zapirain, \emph{A note on OpenAI's construction of counterexamples to Kaplansky's direct-finiteness conjecture}, arXiv:2611.08268 (2026).
 \bibitem{JY} W.~Ji, J.~Yang, \emph{A universal finitely presented Kazhdan group isomorphic to its direct square}, preprint, 14 December 2026, \href{https://doi.org/10.13140/RG.2.2.26320.14080}{doi:10.13140/RG.2.2.26320.14080}.
 \bibitem{Kap} I.~Kaplansky, \emph{Fields and Rings}, University of Chicago Press, 1969, pp.~122--123.$^\dagger$
