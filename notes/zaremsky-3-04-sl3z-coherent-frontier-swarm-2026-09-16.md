@@ -180,6 +180,8 @@ Nodes written: 4 claims (one of them refuted), 5 routes (one dead), and
    - estimate `vcd ρ_k(Γ)` and the index of `ρ_k(F)` in `ρ_k(Γ)`.
    - Theorem 5.1 of Long–Reid already gives failure of the finitely generated
      intersection property whenever `ρ_k(z)` has no power in `ρ_k(F)`.
+     (2026-12-16: that failure is now known without this hypothesis, by
+     S. Ye and Q. Zhang; see `sl3z-is-not-howson`.)
 4. **Surface-by-free with closed fibre.** Bieri already forbids a closed
    surface group from being normal of infinite index in a cd-2 group. In
    `SL_3(Z)` the cd-3 case (`π_1(S_g)`-by-`F_m`) is what matters for the

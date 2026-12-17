@@ -122,10 +122,26 @@ Inside `SL_3(Z)`:
 
 If `B_0, B_1 <= SL_3(Z)` are finitely presented and generate `B_0 *_C B_1`
 with `C` not finitely generated, then that subgroup is finitely generated and
-not finitely presented. Intersections inside parabolic subgroups are finitely
-generated: GL_2(Z) is virtually free, and free groups have the Howson
-property. So `C` must be thin. Combination theorems for thin subgroups of
-`SL_3` would be needed.
+not finitely presented. So it is Zariski dense, because finitely generated
+subgroups that are not Zariski dense are finitely presented
+(`non-zariski-dense-subgroups-of-sl3z-are-coherent`). In particular `B_0` and
+`B_1` do not lie in one parabolic subgroup. This says nothing about `C`
+alone, and we cannot exclude that `C` lies in a parabolic subgroup.
+Intersections that are not finitely generated do occur there: `Z^2 x| SL_2(Z)`
+contains two free subgroups of rank 2 whose intersection is not finitely
+generated (S. Ye and Q. Zhang, arXiv:2605.25080, Theorem 1.1;
+`sl3z-is-not-howson`). But those two generate a finitely presented group,
+because parabolic subgroups are coherent
+(`sl3z-parabolic-subgroups-are-coherent`), so they do not generate their
+amalgam over the intersection.
+Combination theorems for pairs `B_0, B_1` that generate a Zariski-dense
+subgroup would be needed.
+
+*Correction, 2026-12-16.* This section used to say that intersections inside
+parabolic subgroups are finitely generated, and concluded that `C` must be
+thin. The first sentence was our mistake: the theorem of Ye and Zhang
+contradicts it. The conclusion has no proof. A search of this repository on
+that day found no other page that uses either of them.
 
 ## 5. Sharpest next targets
 
