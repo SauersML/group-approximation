@@ -1,5 +1,4 @@
-import GroupApproximation.StrictCat.Cat
-import GroupApproximation.Steiner.Relation
+import GroupApproximation.StrictCat.CatMathlib
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.SplitIfs
@@ -185,10 +184,10 @@ def infCat (A : Type u) [AddCommGroup A] (n : ℕ) : InfCat (EMCell A n) where
   comp_tgt_self k x _ := cp_bd_self k x
   src_comp _ _ _ h := bd_cp h
   tgt_comp _ _ _ h := (bd_cp h).trans h
-  src_comp_gt {k m} x y h hk := by
+  src_comp_gt x y h hk := by
     refine ⟨?_, bd_cp_lt x y⟩
     rw [bd_bd_le hk.le, bd_bd_le hk.le, h]
-  tgt_comp_gt {k m} x y h hk := by
+  tgt_comp_gt x y h hk := by
     refine ⟨?_, bd_cp_lt x y⟩
     rw [bd_bd_le hk.le, bd_bd_le hk.le, h]
   assoc k x y z h₁ h₂ := by
@@ -197,7 +196,7 @@ def infCat (A : Type u) [AddCommGroup A] (n : ℕ) : InfCat (EMCell A n) where
   assoc' k x y z h₃ h₄ := by
     have h₁ : bd k y = bd k z := ((bd_cp h₃).trans h₃).symm.trans h₄
     exact ⟨h₁, h₃.trans (bd_cp h₁).symm, (cp_assoc k x y z).symm⟩
-  interchange {k m} x y z w h₁ h₂ h₃ hk := by
+  interchange := @fun k m x y z w h₁ h₂ h₃ hk => by
     have h₄ : bd k x = bd k z :=
       ((bd_low hk.le (bd_cp h₁)).symm.trans h₃).trans (bd_low hk.le (bd_cp h₂))
     have h₅ : bd k y = bd k w :=
@@ -274,6 +273,9 @@ theorem dim_src (k : ℕ) (x : (EM A n).carrier) :
 
 theorem val_src_lt {k : ℕ} (hk : k < n) (x : (EM A n).carrier) :
     val ((EM A n).str.src k x) = 0 := EMCell.val_bd_lt hk x
+
+theorem val_tgt_lt {k : ℕ} (hk : k < n) (x : (EM A n).carrier) :
+    val ((EM A n).str.tgt k x) = 0 := EMCell.val_bd_lt hk x
 
 theorem val_eq_zero {x : (EM A n).carrier} (h : dim x < n) : val x = 0 := EMCell.low x h
 

@@ -33,7 +33,8 @@ variable {K : Type*} [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ 
 theorem measurable_visual_density : Measurable (Function.uncurry fun (y : Hyp K n) (ξ : Bdry K n) =>
     ENNReal.ofReal (Real.exp (-(entropy K n * buse ξ y)))) := by
   have h1 : Continuous fun p : Hyp K n × Bdry K n => buse p.2 p.1 :=
-    (continuous_buse (K := K) (n := n)).comp' (continuous_snd.prodMk continuous_fst)
+    (continuous_buse (K := K) (n := n)).comp' (f := fun p : Hyp K n × Bdry K n => (p.2, p.1))
+      (continuous_snd.prodMk continuous_fst)
   have h2 : Continuous fun p : Hyp K n × Bdry K n => Real.exp (-(entropy K n * buse p.2 p.1)) :=
     Real.continuous_exp.comp (continuous_const.mul h1).neg
   rw [Function.uncurry_def]

@@ -200,15 +200,18 @@ theorem buse_isom_smul_eq (g : Hyp K n ≃ᵢ Hyp K n) (ξ : Bdry K n) (z : Hyp 
 
 theorem isInducing_buse : IsInducing fun (ξ : Bdry K n) (y : Hyp K n) => buse ξ y := by
   have hc : Continuous fun (ξ : Bdry K n) (y : Hyp K n) => buse ξ y :=
-    continuous_pi fun y => continuous_buse.comp (continuous_id.prodMk continuous_const)
+    continuous_pi fun y => (continuous_buse (K := K) (n := n)).comp' (f := fun ξ => (ξ, y))
+      (continuous_id.prodMk continuous_const)
   exact (hc.isClosedEmbedding fun ξ η h => buse_injective fun y => congrFun h y).isInducing
 
 instance : ContinuousSMul (Hyp K n ≃ᵢ Hyp K n) (Bdry K n) := by
   refine ⟨isInducing_buse.continuous_iff.2 (continuous_pi fun z => ?_)⟩
   have h : ∀ w : Hyp K n, Continuous fun p : (Hyp K n ≃ᵢ Hyp K n) × Bdry K n =>
       buse p.2 (p.1⁻¹ w) := fun w =>
-    continuous_buse.comp (continuous_snd.prodMk
-      ((IsomGroup.continuous_eval w).comp (continuous_inv.comp continuous_fst)))
+    (continuous_buse (K := K) (n := n)).comp'
+      (f := fun p : (Hyp K n ≃ᵢ Hyp K n) × Bdry K n => (p.2, p.1⁻¹ w))
+      (continuous_snd.prodMk
+        ((IsomGroup.continuous_eval w).comp (continuous_inv.comp continuous_fst)))
   exact ((h z).sub (h 0)).congr fun p => (buse_isom_smul_eq p.1 p.2 z).symm
 
 /-- The opposite point. -/

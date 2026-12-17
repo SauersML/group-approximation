@@ -49,6 +49,7 @@ theorem abs_ind_le (y z : Ω) : |ind y z| ≤ 1 := by
   · rw [ind_of_ne h, abs_zero]
     exact zero_le_one
 
+omit [Fintype I] in
 theorem tame_ind (R : Rings Ω I) (y : Ω) : R.Tame (ind y) :=
   tame_of_bounded (abs_ind_le y)
 
@@ -159,7 +160,7 @@ theorem IsAdjoint.jump_withIdle (h : IsAdjoint μ R R' c) (x y : Ω) :
   by_cases hxy : x = y
   · subst hxy
     rw [ind_self, jump_self, jump_self]
-    linear_combination -(h.leave_eq x)
+    linear_combination h.leave_eq x
   · rw [ind_of_ne (Ne.symm hxy), mul_zero, zero_add]
     exact h.jump_eq x y hxy
 

@@ -1,4 +1,10 @@
 import GroupApproximation.Treeable.Cut
+import Mathlib.Algebra.BigOperators.Finsupp.Basic
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Combinatorics.SimpleGraph.Metric
+import Mathlib.Topology.CompactOpen
+import Mathlib.Topology.Homotopy.Contractible
+import Mathlib.Topology.Homotopy.Lifting
 
 /-!
 # A graph is contractible exactly if it is a tree
@@ -122,7 +128,8 @@ theorem coord_add_coord {v : Realization F} {p q : V} (hpq : p ≠ q)
 theorem continuous_of_coord {Z : Type*} [TopologicalSpace Z] {u : Z → Realization F} (s : Finset V)
     (hs : ∀ z, (u z).coord.support ⊆ s) (hc : ∀ p, Continuous fun z => (u z).coord p) :
     Continuous u :=
-  continuous_to_weak s hs hc
+  continuous_to_weak (c := fun (v : Realization F) p => v.coord p)
+    (S := fun v => v.coord.support) s hs hc
 
 /-- A map from the realization is continuous if on each closed simplex it is a continuous function
 of one coordinate.  This is all that is needed for graphs. -/
@@ -130,7 +137,8 @@ theorem continuous_of_cells {Y : Type*} [TopologicalSpace Y] {f : Realization F 
     (h : ∀ ρ ∈ F, ∃ (q : V) (ψ : ℝ → Y), Continuous ψ ∧
       ∀ v : Realization F, v.coord.support ⊆ ρ → f v = ψ (v.coord q)) : Continuous f := by
   classical
-  refine continuous_from_weak fun s _ hc => ?_
+  refine continuous_from_weak (c := fun (v : Realization F) p => v.coord p)
+    (S := fun v => v.coord.support) fun s _ hc => ?_
   have h1 : ∀ ρ : Finset V,
       IsClosed {z : {v : Realization F // v.coord.support ⊆ s} | z.1.coord.support ⊆ ρ} := by
     intro ρ
@@ -435,8 +443,7 @@ theorem isAcyclic_of_contractible [ContractibleSpace (Realization F)] (hF : IsCo
         (funext fun t => ?_) 0 ?_
       · change Circle.exp (G (edge F a b t)) = Circle.exp (G (edge F a b 0))
         rw [hG, hG, h3, h3]
-      · change G (edge F a b ((0 : I) : ℝ)) = G (edge F a b 0)
-        rw [Set.Icc.coe_zero]
+      · rw [Set.Icc.coe_zero]
     have h5 : G (edge F a b ((1 : I) : ℝ)) = G (edge F a b 0) := congrFun h4 1
     rw [Set.Icc.coe_one, edge_one hF h2, edge_zero hF h2] at h5
     exact h5.symm
@@ -463,8 +470,7 @@ theorem isAcyclic_of_contractible [ContractibleSpace (Realization F)] (hF : IsCo
         rw [Set.Icc.coe_zero, mul_zero, Circle.exp_zero] at h5
         exact h5
       rw [Circle.exp_add, hG, hG, h2, h4, one_mul]
-    · change G (edge F p q ((0 : I) : ℝ)) = G (edge F p q 0) + 2 * Real.pi * ((0 : I) : ℝ)
-      rw [Set.Icc.coe_zero, mul_zero, add_zero]
+    · rw [Set.Icc.coe_zero, mul_zero, add_zero]
   have h4 : G (edge F p q ((1 : I) : ℝ)) = G (edge F p q 0) + 2 * Real.pi * ((1 : I) : ℝ) :=
     congrFun h3 1
   have h5 : G (vert F p) = G (vert F q) := eq_of_reachable (f := fun a => G (vert F a)) h1 hr
@@ -565,7 +571,7 @@ theorem contractibleSpace_of_isRooted [Nonempty (Realization F)] (hF : IsComplex
     obtain ⟨p, hp, hp'⟩ := h.top ρ hρ
     refine ⟨p, ⇑(ψ p ⟨ρ, hρ, hp⟩), (ψ p ⟨ρ, hρ, hp⟩).continuous, fun v hvρ =>
       ContinuousMap.ext fun τ => ?_⟩
-    rw [hH, hψ]
+    rw [hH, hψ p ⟨ρ, hρ, hp⟩]
     rcases hp' (t v) (hvρ (ht v)) with h1 | h1
     · rw [h1]
     by_cases hpr : p = r
@@ -718,7 +724,7 @@ theorem contractibleSpace_iff {F : Set (Finset V)} (hF : IsComplex F)
     classical
     obtain ⟨r, hr⟩ := hF.nonempty_of_mem ρ hρ
     have h3 : (Finsupp.single r (1 : ℝ)).support = {r} :=
-      Finsupp.support_single_ne_zero r one_ne_zero
+      Finsupp.support_single r one_ne_zero
     have h4 : ∀ p, 0 ≤ Finsupp.single r (1 : ℝ) p := by
       intro p
       rw [Finsupp.single_apply]

@@ -407,6 +407,7 @@ theorem geometricDimensionLE_one_iff : GeometricDimensionLE a 1 ↔ IsTreeable a
 
 /-! ### Dimension zero -/
 
+omit [StandardBorelSpace X] in
 /-- In dimension `0` there is one vertex over almost every orbit, so a measurable set meets almost
 every orbit in one point.  Its translates have the same measure and fill the space, and they are
 disjoint, because the action is free. -/

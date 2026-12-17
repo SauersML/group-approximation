@@ -102,7 +102,8 @@ theorem boxWeight_congr {N : ℕ} {a b : ℝ} {h g : Front} (h1 : ∀ x : ℤ, x
     exact and_congr (forall₂_congr fun x hx ↦ by rw [h1 x hx])
       (forall₂_congr fun x hx ↦ by rw [h2 x hx])
   unfold boxWeight
-  simp only [ht, h1 (-N) le_rfl, h2 N le_rfl]
+  rw [h1 (-N) le_rfl, h2 N le_rfl]
+  exact if_congr ht rfl rfl
 
 theorem boxWeight_of_tidy {N : ℕ} {h : Front} (ht : Tidy N h) (a b : ℝ) : boxWeight N a b h =
     Real.exp (b * h N - a * h (-N)) / ((2 * Real.cosh a) ^ N * (2 * Real.cosh b) ^ N) :=
@@ -304,14 +305,14 @@ theorem right_balance {N : ℕ} (hN : 0 < N) (a b r : ℝ) {h g : Front} (hne : 
     rw [e1, e2]
 
 /-- A window lies inside the box. -/
-theorem boxWeight_of_sameOutside {N m : ℕ} (hN : 0 < N) (x : Place N m) (a b : ℝ) {h g : Front}
+theorem boxWeight_of_sameOutside {N m : ℕ} (x : Place N m) (a b : ℝ) {h g : Front}
     (hg : SameOutside m x h g) : boxWeight N a b g = boxWeight N a b h := by
   have hx := mem_Icc.1 x.2
   exact boxWeight_congr (fun z hz ↦ hg z (by omega)) fun z hz ↦ hg z (by omega)
 
 open Classical in
 /-- Windows: the weights agree and the move is symmetric. -/
-theorem window_balance {N m : ℕ} (hN : 0 < N) (a b r : ℝ) (h g : Front) :
+theorem window_balance {N m : ℕ} (a b r : ℝ) (h g : Front) :
     boxWeight N a b h * ∑ w : Place N m × Equiv.Perm (Fin (m + 1)),
         (if h.redraw w.1 w.2 = g then r else 0) =
       boxWeight N a b g * ∑ w : Place N m × Equiv.Perm (Fin (m + 1)),
@@ -321,7 +322,7 @@ theorem window_balance {N m : ℕ} (hN : 0 < N) (a b r : ℝ) (h g : Front) :
   dsimp only
   rw [sum_redraw_symm m x h g r]
   by_cases hg : SameOutside m x h g
-  · rw [boxWeight_of_sameOutside hN x a b hg]
+  · rw [boxWeight_of_sameOutside x a b hg]
   · have h2 : ∀ σ : Equiv.Perm (Fin (m + 1)), g.redraw x σ ≠ h := by
       rintro σ rfl
       exact hg (sameOutside_redraw _ σ g).symm
@@ -516,7 +517,7 @@ theorem isAdjoint_boxRule (hN : 0 < N) (m : ℕ) (a b p q k : ℝ) :
     have b2 := Front.left_balance hN a b q hne.symm
     have c1 := Front.right_balance hN a b p hne
     have c2 := Front.right_balance hN a b q hne.symm
-    have d := Front.window_balance (m := m) hN a b (k / ((m + 1)! : ℝ)) h g
+    have d := Front.window_balance (N := N) (m := m) a b (k / ((m + 1)! : ℝ)) h g
     linear_combination a1 - a2 + b1 - b2 + c1 - c2 + d
   leave_eq h := by
     by_cases ht : Tidy N h

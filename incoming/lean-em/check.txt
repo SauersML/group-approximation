@@ -1,5 +1,7 @@
-# lean-em, 2026-12-17T20:43Z: The strict category with one abelian group in one dimension; functors into it are cocycles
-GroupApproximation.StrictCat.EM Simpson.EMCell.infCat Simpson.EMCell.nonUnital Simpson.EM.value_glue
-GroupApproximation.StrictCat.EMFibrant Simpson.EM.extend_anodyne
-GroupApproximation.StrictCat.Cocycle Simpson.DirCx.toHom Simpson.DirCx.homEquivOfGenerated
+# lean-em, 2026-12-17T20:56Z: The strict category with one abelian group in one dimension: it is fibrant, and functors into it are cocycles; cup product; roofs in a localization
+GroupApproximation.StrictCat.EM Simpson.EM Simpson.EM.value_glue
+GroupApproximation.StrictCat.EMPath Simpson.EMPath.exists_fills Simpson.EM.diag
+GroupApproximation.StrictCat.EMFibrant Simpson.EM_fibrant
+GroupApproximation.StrictCat.Cocycle Simpson.EM_homEquiv
 GroupApproximation.StrictCat.Roof Simpson.exists_roof Simpson.exists_roof_of_isLocalizedEquivalence
+GroupApproximation.SemiSimplicial.Cup Simpson.SSSet.δ_cup Simpson.SSSet.cup_app
