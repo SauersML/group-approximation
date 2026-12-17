@@ -148,8 +148,8 @@ theorem sqrt_two_smul_mul (b d : K) : √2 • b * √2 • d = b * d + b * d :=
 /-- The order in `K × K` of the pairs `(a + √2 b, a - √2 b)`. -/
 noncomputable def twist (A : Subring K) : Subring (K × K) where
   carrier := {p | ∃ a ∈ A, ∃ b ∈ A, p = (a + √2 • b, a - √2 • b)}
-  one_mem' := ⟨1, A.one_mem, 0, A.zero_mem, by simp⟩
-  zero_mem' := ⟨0, A.zero_mem, 0, A.zero_mem, by simp⟩
+  one_mem' := ⟨1, A.one_mem, 0, A.zero_mem, Prod.ext (by simp) (by simp)⟩
+  zero_mem' := ⟨0, A.zero_mem, 0, A.zero_mem, Prod.ext (by simp) (by simp)⟩
   add_mem' := by
     rintro _ _ ⟨a, ha, b, hb, rfl⟩ ⟨c, hc, d, hd, rfl⟩
     refine ⟨a + c, A.add_mem ha hc, b + d, A.add_mem hb hd, Prod.ext ?_ ?_⟩
@@ -188,9 +188,9 @@ theorem star_mem_twist {A : Subring K} (hA : IsScalarOrder A) {p : K × K} (hp :
   obtain ⟨a, ha, b, hb, rfl⟩ := hp
   refine ⟨star a, hA.star_mem a ha, star b, hA.star_mem b hb, Prod.ext ?_ ?_⟩
   · change star (a + √2 • b) = star a + √2 • star b
-    rw [star_add, star_smul, star_trivial]
+    rw [star_add, star_smul, star_trivial (√2)]
   · change star (a - √2 • b) = star a - √2 • star b
-    rw [star_sub, star_smul, star_trivial]
+    rw [star_sub, star_smul, star_trivial (√2)]
 
 /-- `a = ± √2 b` is possible in an order only for `a = b = 0`. -/
 theorem eq_zero_of_eq_sqrt_two_smul {A : Subring K} (hA : IsScalarOrder A) {a b : K} (ha : a ∈ A)
@@ -345,11 +345,10 @@ variable [Fintype ι]
 
 theorem pair_mul (A B C D : Matrix ι ι K) : pair A B * pair C D = pair (A * C) (B * D) := by
   ext i j
-  refine Prod.ext ?_ ?_
   · change (∑ k, (A i k, B i k) * (C k j, D k j) : K × K).1 = ∑ k, A i k * C k j
-    rw [Prod.fst_sum]
+    exact Prod.fst_sum ..
   · change (∑ k, (A i k, B i k) * (C k j, D k j) : K × K).2 = ∑ k, B i k * D k j
-    rw [Prod.snd_sum]
+    exact Prod.snd_sum ..
 
 theorem fstM_mul (M N : Matrix ι ι (K × K)) : fstM (M * N) = fstM M * fstM N := by
   ext i j
@@ -446,7 +445,6 @@ theorem godement_twist {A : Subring K} (hA : IsScalarOrder A) {s t : ι → ℝ}
       rw [zero_smul]
       exact congrArg Prod.snd h1
     have h3 := smul_one_injective (K := K) h2
-    simp only at h3
     have h4 : ∑ i, -(t i * ‖(x i).2‖ ^ 2) = 0 := by rw [Finset.sum_neg_distrib, h3, neg_zero]
     have h5 : ∀ i, 0 ≤ -(t i * ‖(x i).2‖ ^ 2) := fun i => by
       nlinarith [ht i, sq_nonneg ‖(x i).2‖]
@@ -466,7 +464,7 @@ theorem godement_twist {A : Subring K} (hA : IsScalarOrder A) {s t : ι → ℝ}
         intro r z
         rw [hform_realDiag, inner_sum]
         refine Finset.sum_congr rfl fun i _ => ?_
-        rw [star_smul, star_trivial, smul_mul_assoc, IsHypScalar.star_mul_self_eq, smul_smul,
+        rw [star_smul, star_trivial (r i), smul_mul_assoc, IsHypScalar.star_mul_self_eq, smul_smul,
           smul_smul, inner_smul_right, real_inner_self_eq_norm_sq, norm_one]
         ring
       rw [hform_pair, traceForm_apply]

@@ -156,7 +156,11 @@ theorem scale_form : scale K n * realDiag K (headTail 1 (-1)) * scale K n =
 theorem unscale_form : unscale K n * realDiag K (headTail (√2) (-1)) * unscale K n =
     realDiag K (headTail 1 (-1)) := by
   rw [← scale_form]
-  exact conj_conj (unscale_mul_scale K n) _
+  calc unscale K n * (scale K n * realDiag K (headTail 1 (-1)) * scale K n) * unscale K n
+      = unscale K n * scale K n * realDiag K (headTail 1 (-1)) * (scale K n * unscale K n) := by
+        simp only [Matrix.mul_assoc]
+    _ = realDiag K (headTail 1 (-1)) := by
+      rw [unscale_mul_scale, scale_mul_unscale, Matrix.one_mul, Matrix.mul_one]
 
 theorem conjTranspose_scale : (scale K n)ᴴ = scale K n := conjTranspose_realDiag _
 
@@ -431,8 +435,11 @@ theorem exists_isCompact_twistLattice (hA : IsScalarOrder A) :
         fstM (pair (unscale K n * b.1.1 * scale K n) 1 * γ) := by
       rw [fstM_mul, ← hh]
       exact (conj_mul_conj (scale_mul_unscale K n) _ _).symm
-    rw [← unscale_mul_scale_apply_zero, h11]
-    exact (norm_fst_le ((pair (unscale K n * b.1.1 * scale K n) 1 * γ) 0 0)).trans (h7 0 0)
+    calc ‖(b * h).1.1 0 0‖ = ‖(unscale K n * (b * h).1.1 * scale K n) 0 0‖ :=
+          congrArg norm (unscale_mul_scale_apply_zero (b * h).1.1).symm
+      _ = ‖(fstM (pair (unscale K n * b.1.1 * scale K n) 1 * γ)) 0 0‖ :=
+          congrArg (fun M : Matrix (Fin (n + 1)) (Fin (n + 1)) K => ‖M 0 0‖) h11
+      _ ≤ ρ := (norm_fst_le ((pair (unscale K n * b.1.1 * scale K n) 1 * γ) 0 0)).trans (h7 0 0)
   have h12 : h⁻¹ • y = (b * h)⁻¹ • (0 : Hyp K n) := by
     rw [mul_inv_rev, mul_smul, hb, inv_inv, boost_smul_zero]
   have h13 := norm_entry_zero_zero (b * h)⁻¹
@@ -598,7 +605,7 @@ theorem isScalarOrder_quatInt : IsScalarOrder quatInt where
     have h4 : b = 0 := int_eq_zero_of_sq_lt (by linarith)
     have h5 : c = 0 := int_eq_zero_of_sq_lt (by linarith)
     have h6 : d = 0 := int_eq_zero_of_sq_lt (by linarith)
-    refine Quaternion.ext ?_ ?_ ?_ ?_
+    apply Quaternion.ext
     · rw [ha, h3, Int.cast_zero, Quaternion.re_zero]
     · rw [hb, h4, Int.cast_zero, Quaternion.imI_zero]
     · rw [hc, h5, Int.cast_zero, Quaternion.imJ_zero]

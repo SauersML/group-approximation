@@ -72,7 +72,7 @@ lemma lattice_Icc_le {ε : ℝ} (hε : 0 < ε) {w : ℝ → ℝ} {W ρ : ℝ} (h
         · rw [indicator_of_mem hk, Pi.one_apply, mul_one]
           exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left (hW _ hk) hε.le)
         · rw [indicator_of_notMem hk, mul_zero]
-          exact zero_le _
+          exact zero_le
     _ = ENNReal.ofReal (((2 * n + 1 : ℕ) : ℝ) * (ε * W)) := by
         rw [Finset.sum_const, hcard, nsmul_eq_mul, ENNReal.ofReal_mul (Nat.cast_nonneg _),
           ENNReal.ofReal_natCast]
@@ -239,7 +239,7 @@ lemma exists_centred_eq_zero {F : J → (S → ℝ) → ℝ} (hF : ∀ j, IsTest
   have hK' : 0 ≤ ∑ j, |K j| := Finset.sum_nonneg fun j _ ↦ abs_nonneg _
   have hz' : ∀ i, |z i| ≤ ‖z‖ := fun i ↦ norm_le_pi_norm z i
   have hzn : 0 ≤ ‖z‖ := norm_nonneg z
-  unfold centred
+  change several F (fun i ↦ u + z i) - (Ici (0 : ℝ)).indicator 1 (u + z i₀) = 0
   rw [hz, add_zero]
   rcases le_or_gt 0 u with h | h
   · rw [abs_of_nonneg h] at hu
@@ -273,7 +273,7 @@ lemma integrable_centred {F : J → (S → ℝ) → ℝ} (hF : ∀ j, IsTest (F 
           exact ENNReal.ofReal_le_ofReal (abs_centred_le hF i₀ _)
         · change ‖centred F i₀ fun i ↦ u + z i‖ₑ ≤ _
           rw [hzero z u hz (not_le.1 fun h ↦ hu (abs_le.1 h)), enorm_zero]
-          exact zero_le _
+          exact zero_le
     _ = lattice ε (fun _ ↦ 1) (Icc (-(K + ‖z‖)) (K + ‖z‖)) :=
         lintegral_indicator_one measurableSet_Icc
     _ ≤ ENNReal.ofReal ((K + ‖z‖ + ε) * 1) :=
@@ -292,7 +292,8 @@ lemma integral_centred {F : J → (S → ℝ) → ℝ} (hF : ∀ j, IsTest (F j)
   congr 1
   refine tsum_congr fun u ↦ ?_
   rw [one_mul]
-  unfold centred
+  change several F (fun i ↦ ε * (2 * (u : ℝ)) + z i) -
+    (Ici (0 : ℝ)).indicator 1 (ε * (2 * (u : ℝ)) + z i₀) = _
   rw [hz0, add_zero]
   congr 1
   by_cases hu : 0 ≤ u

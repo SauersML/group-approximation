@@ -1,4 +1,4 @@
-# taut-quotient, 2026-12-17T21:26Z: Taut, quotients: the degree of an equivariant family of maps of hyperbolic space
+# taut-quotient, 2026-12-17T21:46Z: Taut, quotients: the degree of an equivariant family of maps of hyperbolic space
 GroupApproximation.Taut.Quotient.Degree GroupApproximation.Taut.Quotient.EquivariantFamily.exists_degree
 GroupApproximation.Taut.Quotient.Domains GroupApproximation.Taut.Quotient.isFundamentalDomain_prod GroupApproximation.Taut.Quotient.boundedMultiplicity
 GroupApproximation.Taut.Quotient.Adjugate GroupApproximation.Taut.Quotient.exists_norm_adj_le

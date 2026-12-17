@@ -30,6 +30,7 @@ namespace GroupApproximation.Taut.Boundary
 variable {K : Type*} [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K] [IsHypScalar K]
   [MeasurableSpace K] [BorelSpace K] {n : ℕ}
 
+omit [MeasurableSpace K] [BorelSpace K] in
 theorem measurable_visual_density : Measurable (Function.uncurry fun (y : Hyp K n) (ξ : Bdry K n) =>
     ENNReal.ofReal (Real.exp (-(entropy K n * buse ξ y)))) := by
   have h1 : Continuous fun p : Hyp K n × Bdry K n => buse p.2 p.1 :=

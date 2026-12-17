@@ -19,12 +19,11 @@ namespace GroupApproximation.Taut.Ergodic
 
 section Whole
 
-variable {G B : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-  [TopologicalSpace B] [TopologicalSpace.MetrizableSpace B] [MeasurableSpace B] [BorelSpace B]
-  [MulAction G B] [ContinuousSMul G B]
+variable {G B : Type*} [Group G] [TopologicalSpace G] [TopologicalSpace B]
+  [TopologicalSpace.MetrizableSpace B] [MeasurableSpace B] [BorelSpace B] [MulAction G B]
+  [ContinuousSMul G B]
 
-omit [IsTopologicalGroup G] [TopologicalSpace.MetrizableSpace B] [MeasurableSpace B]
-  [BorelSpace B] in
+omit [TopologicalSpace.MetrizableSpace B] [MeasurableSpace B] [BorelSpace B] in
 theorem NorthSouth.tendsto_pow_smul (N : NorthSouth G B) {b : B} (hb : b ≠ N.q) :
     Tendsto (fun n : ℕ ↦ N.a ^ n • b) atTop (𝓝 N.p) := by
   obtain ⟨u, -, hup, hu⟩ := N.exists_fix_q b hb

@@ -1,0 +1,3 @@
+# sset-transfer, 2026-12-17T21:46Z: On a finite diagram of low dimension the strict cup product vanishes
+GroupApproximation.StrictCat.DiagramColumns Simpson.Diagram.Represents.exists_eq Simpson.Diagram.Represents.exists_eq_of_zero
+GroupApproximation.StrictCat.Transfer Simpson.transfer_of_hasNerveMap

@@ -121,7 +121,7 @@ theorem withDensity_map_eq {α β : Type*} [MeasurableSpace α] [MeasurableSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MeasurableSpace V]
   [BorelSpace V]
 
-omit [InnerProductSpace ℝ V] in
+omit [InnerProductSpace ℝ V] [BorelSpace V] in
 /-- A sum of two measures with densities as the image of one measure with a density. -/
 theorem weighted_sumElim (ν : Measure (Boundary V)) {Ψ : Boundary V → Boundary V}
     (hΨ : Measurable Ψ) {f g : Boundary V → ℝ} (hf : Measurable f) (hg : Measurable g) :
@@ -173,17 +173,21 @@ theorem withDensity_const_mul (L : Lines V) (ν : Measure (Boundary V)) (h : ℝ
 
 variable [FiniteDimensional ℝ V]
 
+omit [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] in
 theorem continuous_exp_busemann (L : Lines V) (h : ℝ) {y : V} (hy : y ∈ ball (0 : V) 1) :
     Continuous fun ξ : Boundary V => Real.exp (-h * L.busemann ξ y) :=
   Real.continuous_exp.comp (continuous_const.mul (continuous_left L.continuousOn_busemann hy))
 
+omit [FiniteDimensional ℝ V] in
 theorem weighted_mixDensity (L : Lines V) (ν : Measure (Boundary V)) (h : ℝ)
     {Ψ : Boundary V → Boundary V} (hΨ : Measurable Ψ) {p : ℝ × V × V} (hp : p ∈ mixDomain V) :
     weighted (ν.map Sum.inl + ν.map Sum.inr) (Sum.elim id Ψ) (L.mixDensity h p) =
       L.mixed ν h Ψ p := by
-  rw [mixDensity, weighted_sumElim ν hΨ
-    (continuous_const.mul (L.continuous_exp_busemann h hp.2.1)).measurable
-    (continuous_const.mul (L.continuous_exp_busemann h hp.2.2)).measurable,
+  have hf : ∀ (c : ℝ) (y : V), y ∈ ball (0 : V) 1 →
+      Measurable fun ξ : Boundary V => c * Real.exp (-h * L.busemann ξ y) := fun c y hy =>
+    (continuous_const.mul (L.continuous_exp_busemann h hy)).measurable
+  rw [mixDensity, weighted_sumElim ν hΨ (hf (Real.cos p.1 ^ 2) p.2.1 hp.2.1)
+      (hf (Real.sin p.1 ^ 2) p.2.2 hp.2.2),
     withDensity_const_mul L ν h (sq_nonneg _), withDensity_const_mul L ν h (sq_nonneg _),
     Measure.map_smul, mixed]
 
@@ -217,13 +221,14 @@ theorem exists_mixDeriv (L : Lines V) (ν : Measure (Boundary V)) (h : ℝ) :
   refine ⟨_, h4.sumElim h5, fun p ξ v v' => ?_, fun p ξ v v' => ?_⟩
   · change Real.cos p.1 ^ 2 • (Real.exp (-h * L.busemann ξ p.2.1) • (-h) • ⟪L.grad ξ p.2.1, v⟫) +
       fderiv ℝ (fun s : ℝ => Real.cos s ^ 2) p.1 0 • Real.exp (-h * L.busemann ξ p.2.1) = _
-    simp only [map_zero, zero_smul, add_zero, smul_eq_mul]
+    simp only [map_zero, smul_eq_mul, zero_mul, add_zero]
   · change Real.sin p.1 ^ 2 • (Real.exp (-h * L.busemann ξ p.2.2) • (-h) • ⟪L.grad ξ p.2.2, v'⟫) +
       fderiv ℝ (fun s : ℝ => Real.sin s ^ 2) p.1 0 • Real.exp (-h * L.busemann ξ p.2.2) = _
-    simp only [map_zero, zero_smul, add_zero, smul_eq_mul]
+    simp only [map_zero, smul_eq_mul, zero_mul, add_zero]
 
 variable {L : Lines V} {ν : Measure (Boundary V)} {h : ℝ}
 
+omit [FiniteDimensional ℝ V] in
 theorem IsVisual.isProbabilityMeasure_mixed (hL : L.Homogeneous) (hν : L.IsVisual ν h)
     {Ψ : Boundary V → Boundary V} (hΨ : Measurable Ψ) {p : ℝ × V × V} (hp : p ∈ mixDomain V) :
     IsProbabilityMeasure (L.mixed ν h Ψ p) := by
@@ -235,6 +240,7 @@ theorem IsVisual.isProbabilityMeasure_mixed (hL : L.Homogeneous) (hν : L.IsVisu
     smul_eq_mul, smul_eq_mul, mul_one, mul_one,
     ← ENNReal.ofReal_add (sq_nonneg _) (sq_nonneg _), Real.cos_sq_add_sin_sq, ENNReal.ofReal_one]
 
+omit [FiniteDimensional ℝ V] in
 theorem IsVisual.smallAtoms_mixed (hL : L.Homogeneous) (hν : L.IsVisual ν h)
     {Ψ : Boundary V → Boundary V} (hΨ : Admissible ν Ψ) {p : ℝ × V × V} (hp : p ∈ mixDomain V) :
     SmallAtoms (L.mixed ν h Ψ p) := by
@@ -246,6 +252,7 @@ theorem IsVisual.smallAtoms_mixed (hL : L.Homogeneous) (hν : L.IsVisual ν h)
   rw [mixed, Measure.add_apply, Measure.smul_apply, Measure.smul_apply, h1, h2, smul_zero,
     smul_zero, add_zero]
 
+omit [FiniteDimensional ℝ V] in
 theorem integral_visual_eq (L : Lines V) (ν : Measure (Boundary V)) (h : ℝ) {y : V}
     (hy : y ∈ ball (0 : V) 1) {F : Boundary V → ℝ} (hF : AEStronglyMeasurable F ν) :
     ∫ ξ, F ξ ∂(L.visual ν h y) = ∫ ξ, Real.exp (-h * L.busemann ξ y) * F ξ ∂ν := by
@@ -319,10 +326,12 @@ theorem mixed_smooth (hL : L.Homogeneous) (hν : L.IsVisual ν h) {Ψ : Boundary
   have hgrad : ∀ {y : V} (_ : y ∈ ball (0 : V) 1) (v : V),
       Continuous fun ξ : Boundary V => ⟪L.grad ξ y, v⟫ := fun hy v =>
     (continuous_left L.continuousOn_grad hy).inner continuous_const
-  rw [L.integral_visual_eq ν h hp.2.1 ((hgrad hp.2.1 v).measurable.mul
-      (hgm measurable_id)).aestronglyMeasurable,
-    L.integral_visual_eq ν h hp.2.2 ((hgrad hp.2.2 v').measurable.mul
-      (hgm hΨ.measurable)).aestronglyMeasurable]
+  have m1 : Measurable fun ξ : Boundary V => ⟪L.grad ξ p.2.1, v⟫ * ⟪(g.bd ξ : V), u⟫ :=
+    (hgrad hp.2.1 v).measurable.mul (hgm measurable_id)
+  have m2 : Measurable fun ξ : Boundary V => ⟪L.grad ξ p.2.2, v'⟫ * ⟪(g.bd (Ψ ξ) : V), u⟫ :=
+    (hgrad hp.2.2 v').measurable.mul (hgm hΨ.measurable)
+  rw [L.integral_visual_eq ν h hp.2.1 m1.aestronglyMeasurable,
+    L.integral_visual_eq ν h hp.2.2 m2.aestronglyMeasurable]
   simp only [← integral_const_mul]
   refine congrArg₂ (· + ·) (integral_congr_ae (ae_of_all _ fun ξ => ?_))
     (integral_congr_ae (ae_of_all _ fun ξ => ?_))

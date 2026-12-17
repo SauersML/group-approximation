@@ -130,7 +130,7 @@ theorem toSphere_map (A : E ≃ₗᵢ[ℝ] E) (e : Boundary E ≃ₜ Boundary E)
       exact ⟨r, hr, e ξ, ⟨e ξ, hξ, rfl⟩, by rw [he, map_smul]⟩
     · rintro ⟨r, hr, -, ⟨η, hη, rfl⟩, hx⟩
       refine ⟨r, hr, e.symm η, ⟨e.symm η, ?_, rfl⟩, A.injective ?_⟩
-      · rw [mem_preimage, e.apply_symm_apply]
+      · rw [e.apply_symm_apply]
         exact hη
       · rw [map_smul, ← he, e.apply_symm_apply, hx]
   rw [Measure.map_apply e.measurable hs, Measure.toSphere_apply' _ (e.measurable hs),
@@ -212,6 +212,7 @@ theorem measurable_hypBar : Measurable (hypBar : Measure (Bdry K n) → Hyp K n)
   chart.continuous.measurable.comp
     (IsModel.measurable_cbar (homogeneous_hypLines K n) (bdEquiv K n))
 
+omit [StarRing K] [IsHypScalar K] [MeasurableSpace K] [BorelSpace K] in
 theorem symm_chart (x : Hyp K n) : chart.symm x = ofBall (x : V K n) := by
   rw [Homeomorph.symm_apply_eq]
   exact Hyp.ext (toBall_ofBall (mem_ball_zero_iff.2 x.norm_lt)).symm

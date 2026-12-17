@@ -11,21 +11,26 @@ set_option autoImplicit false
 /-!
 # Torsion-free cocompact lattices: the statements
 
+This file only defines structures and propositions and proves none of them. Where a comment states a
+fact, that fact is not proved in this file.
+
 `IsUniformLattice Γ` says that `Γ` is a torsion-free cocompact lattice in the group of the
 hyperbolic form over `K`.
 
 First part. `IsUniformAction Γ H` lists what is used of such a lattice: it acts on `H` freely,
 properly discontinuously and cocompactly. The consequences are a Borel fundamental domain with
 compact closure, a smooth function with compact support whose translates sum to 1, and a finite set
-of generators. They are stated for any space `H`; smoothness is expressed in one global chart, an
-open embedding `φ : H → E` in a finite-dimensional space. For `Hyp K n` this is `Hyp.val`.
+of generators. Each is a proposition here, stated for any space `H`; smoothness is expressed in one
+global chart, an open embedding `φ : H → E` in a finite-dimensional space. For `Hyp K n` this is
+`Hyp.val`.
 
-Second part. `ExistsUniformLattice K n` says that there is such a lattice. The example is
+Second part. `ExistsUniformLattice K n` says that there is such a lattice. The example meant is
 arithmetic: the group of the form `√2 |x₀|² - |x₁|² - ... - |x_n|²` over the integers of `ℚ(√2)`,
 or over the complex numbers or quaternions with such coefficients, and in it the matrices congruent
 to 1 modulo 3. That such groups are cocompact is due to A. Borel and Harish-Chandra, and to
 G. D. Mostow and T. Tamagawa; that the congruence subgroup has no torsion goes back to
-H. Minkowski. `Godement` is the compactness statement in the generality in which it is proved here.
+H. Minkowski. `Godement` is the compactness statement in the generality in which it is to be proved
+for this example.
 -/
 
 open scoped Matrix ContDiff

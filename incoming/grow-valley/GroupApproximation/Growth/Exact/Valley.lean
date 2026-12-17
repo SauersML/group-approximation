@@ -27,13 +27,16 @@ variable {V : Type*} [CommRing V] [DecidableEq V]
 
 /-! ### Changing a height -/
 
+omit [CommRing V] in
 theorem upd_comm {s t : V} (e : s ≠ t) (v w : ℤ) (f : V → ℤ) :
     update (update f s v) t w = update (update f t w) s v :=
   update_comm e v w f
 
+omit [CommRing V] in
 theorem upd_idem (s : V) (v w : ℤ) (f : V → ℤ) : update (update f s v) s w = update f s w :=
   update_idem v w f
 
+omit [CommRing V] in
 theorem upd_same {f : V → ℤ} {s : V} {v : ℤ} (e : f s = v) : update f s v = f := by
   subst e
   exact update_eq_self s f
@@ -42,10 +45,12 @@ theorem upd_pull {x y z : V} (hy : x ≠ y) (hz : x ≠ z) (α β v : ℤ) (h : 
     update (update (update h y α) z β) x v = update (update (update h x v) y α) z β := by
   rw [upd_comm hz.symm β v (update h y α), upd_comm hy.symm α v h]
 
+omit [CommRing V] in
 theorem pair_apply {y z t : V} (hy : t ≠ y) (hz : t ≠ z) (α β : ℤ) (h : V → ℤ) :
     update (update h y α) z β t = h t := by
   rw [update_of_ne hz, update_of_ne hy]
 
+omit [DecidableEq V] in
 /-- Two sites are different if their distance is less than seven steps. -/
 theorem apart (hL : Long V) {d s t : V} (hd : d = 1 ∨ d = -1) (k : ℕ) (h0 : 0 < k) (h7 : k < 7)
     (e : t - s = k * d) : s ≠ t := by
@@ -626,7 +631,7 @@ theorem staysValley : StaysValley := by
 
 /-! ### The height -/
 
-theorem valley_height (hL : Long V) (x : V) : Valley c fun h : V → ℤ ↦ (h x : ℝ) where
+theorem valley_height (x : V) : Valley c fun h : V → ℤ ↦ (h x : ℝ) where
   mixed_nonneg h y z a b h0 _ _ _ _ _ _ := by
     unfold mixed
     by_cases hz : x = z
@@ -710,6 +715,6 @@ theorem tame_height (site : J → V) (c : ℝ) (x : V) :
 /-- See `MeanHeightValley`. -/
 theorem meanHeightValley : MeanHeightValley := by
   intro V J _ _ _ site c t x hL hc ht
-  exact staysValley site hL hc ht (tame_height site c x) (valley_height hL x)
+  exact staysValley site hL hc ht (tame_height site c x) (valley_height x)
 
 end GroupApproximation.Growth.Exact

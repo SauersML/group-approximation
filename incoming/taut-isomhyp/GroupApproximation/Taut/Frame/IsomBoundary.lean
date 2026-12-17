@@ -227,7 +227,8 @@ theorem exists_isom_smul_eq (ξ η : Bdry K n) :
   obtain ⟨hc, hv⟩ := quasiRefl_data (ξ.norm_eq.trans η.norm_eq.symm) he
   obtain ⟨h, hh⟩ := exists_isometryEquiv_quasiRefl hc hv
   have key : ∀ ω : Bdry K n, ((h • ω : Bdry K n) : V K n) =
-      quasiRefl ((ξ : V K n) - η) (hdot ((ξ : V K n) - η) ξ) ω := by
+      quasiRefl ((ξ : V K n) - (η : V K n)) (hdot ((ξ : V K n) - (η : V K n)) (ξ : V K n))
+        (ω : V K n) := by
     intro ω
     have h1 : h • ω = Bdry.mk _ ((norm_quasiRefl hc hv (ω : V K n)).trans ω.norm_eq) := by
       refine isom_smul_eq (C := 0) fun y => ?_

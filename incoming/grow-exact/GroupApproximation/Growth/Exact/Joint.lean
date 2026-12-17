@@ -246,7 +246,6 @@ theorem tendsto_ramps {K : ℝ} (hK : 0 < K) (s s' : S) (hε : ∀ᶠ T in l, 0 
     have c : 0 ≤ dist x y := dist_nonneg
     linarith [(abs_le.1 b).1]
   have main := tendsto_sub_of_difference hM h₀ h₁ hh (hq.div_const 2) fun z ↦ by
-    change (mass (several F) z - z (0, s) / 2) / 2 = q (z (1, s') - z (0, s)) / 2
     rw [e z, add_sub_cancel_right]
   have mean : ∀ ρ : ProbabilityMeasure (Heights S),
       ∫⁻ z, ENNReal.ofReal (‖z‖ ^ 2) ∂(ρ : Measure (Heights S)) ≤ ENNReal.ofReal M →

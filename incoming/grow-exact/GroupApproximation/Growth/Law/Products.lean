@@ -18,11 +18,10 @@ namespace GroupApproximation.Growth.Law
 variable {Θ J S : Type} [Fintype J]
 
 /-- A product of multiples of differences, as a sum of products minus an arbitrary number. -/
-lemma several_eq_sum [Nonempty J] {f F₁ F₀ : J → (S → ℝ) → ℝ} {c : J → ℝ}
+lemma several_eq_sum [DecidableEq J] [Nonempty J] {f F₁ F₀ : J → (S → ℝ) → ℝ} {c : J → ℝ}
     (h : ∀ j z, f j z = c j * (F₁ j z - F₀ j z)) (a : ℝ) (z : J × S → ℝ) :
     several f z = ∑ σ : J → Bool, (∏ j, c j * bif σ j then 1 else -1) *
       (several (fun j ↦ bif σ j then F₁ j else F₀ j) z - a) := by
-  classical
   have h1 : ∑ σ : J → Bool, ∏ j, c j * (bif σ j then (1 : ℝ) else -1) = 0 := by
     have h0 := Fintype.prod_sum fun (j : J) (b : Bool) ↦ c j * (bif b then (1 : ℝ) else -1)
     rw [← h0]

@@ -118,32 +118,36 @@ section Arcs
 
 variable {N : ℕ} {y z : ZMod N} {a b : ZMod N → ℤ}
 
-/-- A closed path with a maximum of height `1` at `y`, so with the height `0` at the two neighbours
-of `y`. -/
-structure IsArc (y : ZMod N) (h : ZMod N → ℤ) : Prop where
-  step : ∀ x, h (x + 1) = h x + 1 ∨ h (x + 1) = h x - 1
-  top : h y = 1
-  left : h (y - 1) = 0
-  right : h (y + 1) = 0
+/-- A closed path: heights on the ring with steps `1` and `-1`. -/
+def IsLoop (h : ZMod N → ℤ) : Prop :=
+  ∀ x, h (x + 1) = h x + 1 ∨ h (x + 1) = h x - 1
 
-theorem IsArc.step_left (ha : IsArc y a) (x : ZMod N) :
+theorem IsLoop.step_left (ha : IsLoop a) (x : ZMod N) :
     a (x - 1) = a x + 1 ∨ a (x - 1) = a x - 1 := by
-  have h := ha.step (x - 1)
+  have h := ha (x - 1)
   rw [sub_add_cancel] at h
   omega
 
-theorem IsArc.walk (ha : IsArc y a) (n : ℕ) :
-    a (y + n) ≤ 1 + n ∧ 1 - n ≤ a (y + n) ∧ (a (y + n) - n) % 2 = 1 := by
+theorem IsLoop.walk (ha : IsLoop a) (y : ZMod N) (n : ℕ) :
+    a (y + n) ≤ a y + n ∧ a y - n ≤ a (y + n) ∧ (a (y + n) - a y - n) % 2 = 0 := by
   induction n with
   | zero =>
-    rw [Nat.cast_zero, Nat.cast_zero, add_zero, ha.top]
+    have e : y + ((0 : ℕ) : ZMod N) = y := by rw [Nat.cast_zero, add_zero]
+    rw [e]
     omega
   | succ n ih =>
-    have h := ha.step (y + n)
+    have h := ha (y + n)
     have e : y + ((n + 1 : ℕ) : ZMod N) = y + n + 1 := by push_cast; ring
     rw [e]
-    push_cast
     omega
+
+/-- A closed path with a maximum of height `1` at `y`, so with the height `0` at the two neighbours
+of `y`. -/
+structure IsArc (y : ZMod N) (h : ZMod N → ℤ) : Prop where
+  step : IsLoop h
+  top : h y = 1
+  left : h (y - 1) = 0
+  right : h (y + 1) = 0
 
 theorem exists_walk [NeZero N] (x y : ZMod N) : ∃ n : ℕ, n < N ∧ y + (n : ZMod N) = x :=
   ⟨(x - y).val, ZMod.val_lt _, by rw [ZMod.natCast_zmod_val]; ring⟩
@@ -151,17 +155,24 @@ theorem exists_walk [NeZero N] (x y : ZMod N) : ∃ n : ℕ, n < N ∧ y + (n : 
 theorem IsArc.parity [NeZero N] (ha : IsArc y a) (hb : IsArc y b) (x : ZMod N) :
     (a x - b x) % 2 = 0 := by
   obtain ⟨n, -, rfl⟩ := exists_walk x y
-  have h1 := (ha.walk n).2.2
-  have h2 := (hb.walk n).2.2
+  have h1 := (ha.step.walk y n).2.2
+  have h2 := (hb.step.walk y n).2.2
+  have h3 := ha.top.trans hb.top.symm
   omega
 
-theorem finite_arcs [NeZero N] (y : ZMod N) : {h : ZMod N → ℤ | IsArc y h}.Finite := by
-  refine (Set.finite_Icc (fun _ : ZMod N ↦ -(N : ℤ)) fun _ ↦ (N : ℤ) + 1).subset fun h hh ↦ ?_
-  have key : ∀ x, -(N : ℤ) ≤ h x ∧ h x ≤ (N : ℤ) + 1 := fun x ↦ by
+/-- Closed paths with a given height at one site are finitely many. -/
+theorem finite_loops [NeZero N] (y : ZMod N) (v : ℤ) :
+    {h : ZMod N → ℤ | IsLoop h ∧ h y = v}.Finite := by
+  refine (Set.finite_Icc (fun _ : ZMod N ↦ v - N) fun _ ↦ v + N).subset fun h hh ↦ ?_
+  have key : ∀ x, v - N ≤ h x ∧ h x ≤ v + N := fun x ↦ by
     obtain ⟨n, hn, rfl⟩ := exists_walk x y
-    have h1 := IsArc.walk hh n
+    have h1 := IsLoop.walk hh.1 y n
+    rw [hh.2] at h1
     omega
   exact Set.mem_Icc.2 ⟨fun x ↦ (key x).1, fun x ↦ (key x).2⟩
+
+theorem finite_arcs [NeZero N] (y : ZMod N) : {h : ZMod N → ℤ | IsArc y h}.Finite :=
+  (finite_loops y 1).subset fun _ hh ↦ ⟨IsArc.step hh, IsArc.top hh⟩
 
 /-- All arcs at `y`. -/
 noncomputable def arcs [NeZero N] (y : ZMod N) : Finset (ZMod N → ℤ) :=
@@ -239,8 +250,8 @@ theorem IsArc.raise (ha : IsArc y a) (hz : CanRise y z a) : IsArc y (update a z 
   left := by rw [update_of_ne hz.ne_left.symm, ha.left]
   right := by rw [update_of_ne hz.ne_right.symm, ha.right]
 
-/-- Below a higher arc there is a site that can be raised: a lowest one among those at which the arcs
-differ. -/
+/-- Below a higher arc there is a site that can be raised: a lowest one among those at which the
+arcs differ. -/
 theorem IsArc.exists_canRise [NeZero N] (ha : IsArc y a) (hb : IsArc y b) (hab : a ≤ b)
     (hne : a ≠ b) : ∃ z, CanRise y z a ∧ a z + 2 ≤ b z := by
   have h0 : ({z | a z < b z} : Finset (ZMod N)).Nonempty := by
@@ -259,8 +270,8 @@ theorem IsArc.exists_canRise [NeZero N] (ha : IsArc y a) (hb : IsArc y b) (hab :
   have r1 := ha.step z
   have r2 := hb.step z
   have r3 := h3 (z + 1)
-  have l1 := ha.step_left z
-  have l2 := hb.step_left z
+  have l1 := ha.step.step_left z
+  have l2 := hb.step.step_left z
   have l3 := h3 (z - 1)
   exact ⟨z, ⟨h4 y (ha.top.trans hb.top.symm), h4 (y - 1) (ha.left.trans hb.left.symm),
     h4 (y + 1) (ha.right.trans hb.right.symm), by omega, by omega⟩, by omega⟩

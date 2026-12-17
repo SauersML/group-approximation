@@ -122,8 +122,7 @@ def LawFromBumps : Prop :=
     ⦃j₀ : J⦄ ⦃s₀ : S⦄, Spreads l ν →
     (∀ᶠ T in l, (∀ᵐ z ∂(P T : Measure (J × S → ℝ)), z (j₀, s₀) = 0) ∧
       ∀ᵐ z ∂(P' T : Measure (J × S → ℝ)), z (j₀, s₀) = 0) →
-    Agree l (bumps S) (fun _ _ ↦ 0)
-      (fun T ↦ spread (ν T) (P T : Measure (J × S → ℝ)))
+    Agree l (bumps S) (fun _ _ ↦ 0) (fun T ↦ spread (ν T) (P T : Measure (J × S → ℝ)))
       (fun T ↦ spread (ν T) (P' T : Measure (J × S → ℝ))) →
     Tendsto P' l (𝓝 Q) → Tendsto P l (𝓝 Q)
 
@@ -136,8 +135,7 @@ def LawFromTests : Prop :=
     (∀ᶠ T in l, (∀ᵐ z ∂(P T : Measure (J × S → ℝ)), z (j₀, s₀) = 0) ∧
       ∀ᵐ z ∂(P' T : Measure (J × S → ℝ)), z (j₀, s₀) = 0) →
     tests S ⊆ 𝒞 ∨ cotests S ⊆ 𝒞 →
-    Agree l 𝒞 a
-      (fun T ↦ spread (ν T) (P T : Measure (J × S → ℝ)))
+    Agree l 𝒞 a (fun T ↦ spread (ν T) (P T : Measure (J × S → ℝ)))
       (fun T ↦ spread (ν T) (P' T : Measure (J × S → ℝ))) →
     Tendsto P' l (𝓝 Q) → Tendsto P l (𝓝 Q)
 
@@ -180,19 +178,20 @@ def LawFromLattice : Prop :=
 /-- **From fixed starts to random starts.**  `E n` is the set of starts on the `n`-th scale, `ι n v`
 is the rescaled start, a point of a space `X`, and `D n v` is a number that depends on the start
 `v`, for instance the difference of two means.  Suppose that `D` tends to `0` along all fixed starts
-that converge after rescaling and stay in one of the compact sets `K ∈ 𝒦`.  If the random starts
-with the laws `μ n` are tight, with compact sets from `𝒦`, then the mean of `|D|` tends to `0`.  The
-class `𝒦` makes room for a bound of the growth of the starts. -/
+that converge after rescaling and stay in one of the compact sets `K ∈ 𝒦`.  Let the start `v` have
+the weight `p n v`.  If the weights have bounded sums and are tight, with compact sets from `𝒦`,
+then the sum of `|D|` with these weights tends to `0`.  The class `𝒦` makes room for a bound of the
+growth of the starts. -/
 def MeansOfRandomStarts : Prop :=
-  ∀ ⦃X : Type⦄ [TopologicalSpace X] [FirstCountableTopology X] ⦃E : ℕ → Type⦄
-    [∀ n, MeasurableSpace (E n)] (ι : ∀ n, E n → X) (D : ∀ n, E n → ℝ) (μ : ∀ n, Measure (E n))
-    [∀ n, IsProbabilityMeasure (μ n)] (𝒦 : Set (Set X)) (C : ℝ),
-    (∀ n v, |D n v| ≤ C) → (∀ K ∈ 𝒦, IsCompact K) →
+  ∀ ⦃X : Type⦄ [TopologicalSpace X] [FirstCountableTopology X] ⦃E : ℕ → Type⦄ (ι : ∀ n, E n → X)
+    (D p : ∀ n, E n → ℝ) (𝒦 : Set (Set X)) (C B : ℝ),
+    (∀ n v, |D n v| ≤ C) → (∀ n v, 0 ≤ p n v) → (∀ n, Summable (p n)) →
+    (∀ᶠ n in atTop, ∑' v, p n v ≤ B) → (∀ K ∈ 𝒦, IsCompact K) →
     (∀ K ∈ 𝒦, ∀ (φ : ℕ → ℕ) (v : ∀ i, E (φ i)) (f : X), StrictMono φ →
       (∀ i, ι (φ i) (v i) ∈ K) → Tendsto (fun i ↦ ι (φ i) (v i)) atTop (𝓝 f) →
         Tendsto (fun i ↦ D (φ i) (v i)) atTop (𝓝 0)) →
-    (∀ ε > 0, ∃ K ∈ 𝒦, ∀ᶠ n in atTop, (μ n).real {v | ι n v ∉ K} ≤ ε) →
-    Tendsto (fun n ↦ ∫ v, |D n v| ∂μ n) atTop (𝓝 0)
+    (∀ ε > 0, ∃ K ∈ 𝒦, ∀ᶠ n in atTop, ∑' v, {v | ι n v ∉ K}.indicator (p n) v ≤ ε) →
+    Tendsto (fun n ↦ ∑' v, p n v * |D n v|) atTop (𝓝 0)
 
 /-! ### Random continuous functions, and densities -/
 

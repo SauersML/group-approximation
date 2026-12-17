@@ -38,7 +38,7 @@ theorem modularCharacterFun_eq_one_of_fixes (x₀ : X) {k : X ≃ᵢ X} (hk : k 
     intro μ _
     have hS : IsCompact {g : X ≃ᵢ X | dist (g x₀) x₀ ≤ 1} := isCompact_setOf_dist_le x₀ 1
     have h0 : μ {g : X ≃ᵢ X | dist (g x₀) x₀ ≤ 1} ≠ 0 :=
-      (measure_pos_of_mem_nhds μ (setOf_dist_le_mem_nhds x₀)).ne'
+      (Measure.measure_pos_of_mem_nhds μ (setOf_dist_le_mem_nhds x₀)).ne'
     have ht : μ {g : X ≃ᵢ X | dist (g x₀) x₀ ≤ 1} ≠ ∞ := hS.measure_lt_top.ne
     have hp : (fun g : X ≃ᵢ X => g * k) ⁻¹' {g : X ≃ᵢ X | dist (g x₀) x₀ ≤ 1} =
         {g : X ≃ᵢ X | dist (g x₀) x₀ ≤ 1} := by

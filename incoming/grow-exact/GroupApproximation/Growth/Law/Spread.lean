@@ -63,6 +63,7 @@ lemma several_times [DecidableEq J] (j₀ : J) (s₀ : S) (g : ℝ → ℝ) (f :
   unfold several times
   rw [Finset.prod_mul_distrib, Finset.prod_ite_eq', if_pos (Finset.mem_univ j₀)]
 
+omit [Fintype J] in
 lemma times_mem_bumps [Fintype S] [DecidableEq J] (j₀ : J) (s₀ : S) {g : ℝ → ℝ}
     (hg : ContDiff ℝ ∞ g) {f : J → (S → ℝ) → ℝ} (hf : ∀ j, f j ∈ bumps S) (j : J) :
     times j₀ s₀ g f j ∈ bumps S := by
@@ -133,7 +134,8 @@ theorem agree_of_spread [Fintype S] {l : Filter Θ} {ν : Θ → Measure ℝ}
     {P P' : Θ → ProbabilityMeasure (J × S → ℝ)} {j₀ : J} {s₀ : S} (hν : Spreads l ν)
     (h0 : ∀ᶠ T in l, (∀ᵐ z ∂(P T : Measure (J × S → ℝ)), z (j₀, s₀) = 0) ∧
       ∀ᵐ z ∂(P' T : Measure (J × S → ℝ)), z (j₀, s₀) = 0)
-    (h : Agree l (bumps S) (fun _ _ ↦ 0) (fun T ↦ spread (ν T) (P T : Measure (J × S → ℝ)))
+    (h : Agree l (bumps S) (fun _ _ ↦ 0)
+      (fun T ↦ spread (ν T) (P T : Measure (J × S → ℝ)))
       fun T ↦ spread (ν T) (P' T : Measure (J × S → ℝ))) :
     Agree l (bumps S) (fun _ _ ↦ 0) (fun T ↦ (P T : Measure (J × S → ℝ)))
       fun T ↦ (P' T : Measure (J × S → ℝ)) := by
@@ -165,8 +167,9 @@ theorem agree_of_spread [Fintype S] {l : Filter Θ} {ν : Θ → Measure ℝ}
   obtain ⟨b, hb, hbT⟩ := hν.mass (r / 4) (by positivity)
   have hT := (h (times j₀ s₀ χ f) (times_mem_bumps j₀ s₀ χ.contDiff hf)).2
   have hT' : Tendsto (fun T ↦ ∫ z, χ (z (j₀, s₀)) * several f z
-      ∂spread (ν T) (P T : Measure (J × S → ℝ)) -
-      ∫ z, χ (z (j₀, s₀)) * several f z ∂spread (ν T) (P' T : Measure (J × S → ℝ))) l (𝓝 0) := by
+        ∂spread (ν T) (P T : Measure (J × S → ℝ)) -
+      ∫ z, χ (z (j₀, s₀)) * several f z
+        ∂spread (ν T) (P' T : Measure (J × S → ℝ))) l (𝓝 0) := by
     refine hT.congr fun T ↦ ?_
     simp only [several_times, sub_zero]
   filter_upwards [Metric.tendsto_nhds.1 hT' (ε / 4 * b) (by positivity), hbT, hν.finite, h0]

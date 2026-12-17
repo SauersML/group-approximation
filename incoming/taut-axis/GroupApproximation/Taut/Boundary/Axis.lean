@@ -110,7 +110,7 @@ theorem form_shear (hP : form P P = 0) (hv : form P v = 0) (hσ : star σ + σ =
   have h2 : form X v = star (form v X) := (star_form v X).symm
   simp only [shear, form_sub_left, form_sub_right, form_add_left, form_add_right,
     form_colMul_left, form_colMul_right, hP, hv, hv', ← hσ, h1, h2, star_add, star_mul, mul_zero,
-    zero_mul, sub_zero, add_zero, mul_add, add_mul, mul_assoc]
+    sub_zero, add_zero, mul_add, add_mul, mul_assoc]
   abel
 
 theorem shear_shear (hP : form P P = 0) (hv : form P v = 0) (hσ : star σ + σ = form v v)
@@ -121,7 +121,8 @@ theorem shear_shear (hP : form P P = 0) (hv : form P v = 0) (hσ : star σ + σ 
       add_zero, sub_zero]
   have h2 : form (-v) (shear P v σ X) = -(form v X + (star σ + σ) * form P X) := by
     simp only [shear, form_neg_left, form_sub_right, form_add_right, form_colMul_right, hv', ← hσ,
-      zero_mul, sub_zero]
+      neg_zero, zero_mul, sub_zero]
+    rw [neg_mul, neg_add]
   have h3 : shear P (-v) (star σ) (shear P v σ X) =
       shear P v σ X + colMul (-v) (form P (shear P v σ X)) -
         colMul P (form (-v) (shear P v σ X) + star σ * form P (shear P v σ X)) := rfl
@@ -182,12 +183,15 @@ theorem exists_shear {Q B : Fin (n + 1) → K} (hP : form P P = 0) (hQ : form Q 
   · rw [hv, form_add_right, form_sub_right, form_colMul_right, h1, hPQ, hP, sub_self, zero_mul,
       add_zero]
   · simp only [hv, form_add_left, form_sub_left, form_add_right, form_sub_right, form_colMul_left,
-      form_colMul_right, h1, h1', h2, h3, h4, hP, hQ, hPQ, hQP, mul_one, one_mul, mul_zero,
-      zero_mul]
+      form_colMul_right, h1, h1', h2, h3, h4, hP, hQ, hPQ, hQP, mul_one, mul_zero, zero_mul,
+      sub_self, add_zero]
     abel
   · rw [← hC]
+    have h7 : shear P v σ Q = Q + colMul v 1 - colMul P σ := by
+      rw [shear, hPQ, h6, mul_one, zero_add]
+    rw [h7, hv]
     funext i
-    simp only [shear, hPQ, h6, hv, Pi.sub_apply, Pi.add_apply, colMul_apply, mul_one, zero_add]
+    simp only [Pi.sub_apply, Pi.add_apply, colMul_apply, mul_one]
     abel
 
 /-! ### Null vectors and points at infinity -/
@@ -471,7 +475,7 @@ theorem boost_geo_inv_perp {ξ : Bdry K n} (a : ℝ) {X : Fin (n + 1) → K}
 
 theorem abs_exp_neg_one_lt : |Real.exp (-1)| < 1 := by
   rw [abs_of_pos (Real.exp_pos _)]
-  exact Real.exp_lt_one (by norm_num)
+  exact Real.exp_lt_one_iff.2 (by norm_num)
 
 /-- The translation along the line from `-ξ` to `ξ`, and the unipotent elements it contracts. -/
 noncomputable def northSouth (ξ : Bdry K n) : Ergodic.NorthSouth (hypGroup K n) (Bdry K n) where

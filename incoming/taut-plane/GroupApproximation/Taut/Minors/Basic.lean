@@ -168,7 +168,8 @@ theorem continuous_minorNorm (k : ℕ) : Continuous fun A : E →L[ℝ] F => min
       (ContinuousAlternatingMap.compContinuousLinearMapCLM A :
         (F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] (E [⋀^Fin k]→L[ℝ] ℝ)) :=
     ContinuousAlternatingMap.continuous_compContinuousLinearMapCLM
-  have h1 := h.norm
+  have hn := continuous_norm (E := (F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] (E [⋀^Fin k]→L[ℝ] ℝ))
+  have h1 := hn.comp h
   exact h1
 
 section Mixed
