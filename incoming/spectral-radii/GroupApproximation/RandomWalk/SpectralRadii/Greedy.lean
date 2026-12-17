@@ -140,10 +140,10 @@ theorem greedy {n0 k0 : ℕ}
     exact hkU (mem_UU ((le_max_right _ _).trans hk)
       (bound_mono (Set.insert_subset_insert (SS_subset k)) hr h3))
   · -- all large numbers are taken
-    push_neg at hinf
+    push Not at hinf
     by_cases hall : ∀ k, k0 ≤ k → k ∈ UU k0 r
     · exact h1 (bound_mono (fun k hk => hall k hk) hr hU)
-    · push_neg at hall
+    · push Not at hall
       obtain ⟨k1, hk1, hk1U⟩ := hall
       classical
       obtain ⟨m, hm⟩ : ∃ m, m = Nat.find hinf := ⟨_, rfl⟩

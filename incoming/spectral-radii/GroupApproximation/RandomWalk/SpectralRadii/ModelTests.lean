@@ -18,7 +18,6 @@ namespace SpectralRadii.ModelTests
 def two (_ : Fin 1) : Multiplicative (ZMod 2) := Multiplicative.ofAdd 1
 
 theorem cogrowth_two (n : ℕ) : cogrowth two n = if Even n then 1 else 0 := by
-  classical
   have h : ∀ w : Fin n → Fin 1,
       (List.ofFn fun j => two (w j)).prod = Multiplicative.ofAdd (n : ZMod 2) := by
     intro w
@@ -27,10 +26,10 @@ theorem cogrowth_two (n : ℕ) : cogrowth two n = if Even n then 1 else 0 := by
   have h2 : Multiplicative.ofAdd (n : ZMod 2) = 1 ↔ Even n := by
     rw [ofAdd_eq_one, ZMod.natCast_eq_zero_iff_even]
   unfold cogrowth
+  simp only [h, h2]
   by_cases hn : Even n
-  · rw [if_pos hn, filter_true_of_mem fun w _ => (h w).trans (h2.2 hn), card_univ]
-    simp
-  · rw [if_neg hn, filter_false_of_mem fun w _ h3 => hn (h2.1 ((h w).symm.trans h3)), card_empty]
+  · simp [hn]
+  · simp [hn]
 
 theorem spectralRadius_two : spectralRadius two = 1 := by
   have hs : ∃ τ : Equiv.Perm (Fin 1), ∀ i, two (τ i) = (two i)⁻¹ := ⟨Equiv.refl _, by decide⟩
