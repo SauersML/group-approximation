@@ -1,0 +1,24 @@
+---
+rg: 2
+id: critical-percolation-near-a-solved-lattice-is-universal
+kind: claim
+title: "Every critical model close to a solved symmetric one has Cardy's formula: the class of critical percolation is open"
+---
+
+**OPEN until the reading is finished (17 December 2026).** A written AI proof exists: [draft](artifacts/drafts-1217/critical-percolation-near-a-solved-lattice-is-universal-draft.md). One other AI agent has read all of it, with the verdict "correct after the listed repairs"; the repairs are in, and the second reading is running. No human expert has read it. First searches found no earlier result of this kind; the search on arXiv is not finished.
+
+**In plain words.** Colour the points of the triangular lattice black or white with fair coins. Seen from far away this is the best understood random picture in the plane (Smirnov 2001). Now make the coins unfair in a repeating pattern, some a little towards black, some a little towards white, so that neither colour wins and the pattern still looks the same after a turn by 120 degrees. All exact identities are gone. The claim says that the picture from far away does not change at all.
+
+**Setting.** `T` is a triangulation of the plane, periodic under a lattice `Lambda` and symmetric under the rotation by `2 pi/m` around 0, where `m` is 3, 4 or 6. A *weight* is a function `p : V(T) -> [0,1]` with the same periods and the same rotation symmetry; each vertex `v` is black with probability `p(v)`, independently, otherwise white. `p` is *critical* if there is `c > 0` such that at every large scale every rectangle of side ratio 2, in every direction, is crossed the long way with probability at least `c` by black and at least `c` by white. `p` *has Cardy's formula* if for every Jordan domain `Q` with four marked boundary points the probability of a black crossing of `rQ` tends to Cardy's value as `r -> infinity`.
+
+**Statement.** Let `p_0` be a weight that has Cardy's formula. Then there is `sigma > 0`, depending on `T`, `Lambda` and `p_0`, such that every critical weight `p` with `|p - p_0| <= sigma`, and `p = p_0` where `p_0` is 0 or 1, has Cardy's formula.
+
+**Unconditional case.** `T` the triangular lattice, `p_0 = 1/2` (Smirnov 2001), `Lambda` any lattice of periods with a rotation symmetry of order 3 or 6. For example: colour the triangular lattice with three classes `A, B, C` so that neighbours are in different classes, and give them the probabilities `1/2 + s`, `1/2 - s`, `1/2`. A reflection that exchanges `A` and `B`, together with exchange of the colours, shows that a rhombus that is symmetric under it is crossed with probability exactly 1/2 for every `s`. For small `s` the proof turns this into criticality in the sense above. No exact identity is known to us for `s` strictly between 0 and 1/2. (At `s = 1/2` the class `A` is black, `B` is white, and `C` is again site percolation on a triangular lattice.) For small `s` the model now has Cardy's formula. With more classes the critical weights near 1/2 form a hypersurface with no known formula, and all of them near `1/2` are covered.
+
+**Conditional cases.** Every symmetric periodic triangulation with fair coins, if `fair-coin-triangulations-have-cardys-formula` is accepted: this is then the statement of `critical-models-near-fair-coins-keep-cardys-formula`. Bond percolation on the square lattice with slightly different bond weights in a pattern with a symmetry of order 4, if the preprints on the square lattice are accepted.
+
+**Consequences.** Cardy's formula for all domains, with box crossing, is the input for SLE(6), for the loop ensemble CLE(6) and for the arm exponents (Camia-Newman, Smirnov-Werner). So all of these hold for the weights `p` above.
+
+**What it does not say.** `sigma` comes from a compactness argument and is not explicit. So the theorem gives open families of models, but no answer for one lattice named in advance, such as sites of the square lattice. For that see `critical-planar-percolation-has-one-scaling-limit`.
+
+**Why it is true.** Move the weights along a critical curve. The crossing probability of a domain of size `R` changes at the rate `sum_v p'(v) P(v is pivotal)`. The part of this sum that comes from "more black" cancels because the curve is critical. The next possible part, order `R^(-2)` per cell, is a stretching of the plane, and the rotation symmetry forbids it. All other parts are smaller than `R^(-2-e)`, so the sum over the domain tends to 0. The proof shows this for the lattice without any rate of convergence: if it failed, a limit object would exist that the exact calculation for SLE(6) excludes.
