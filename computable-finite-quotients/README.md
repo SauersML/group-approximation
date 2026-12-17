@@ -61,18 +61,26 @@ by one place, and let `ρ` turn the three cards at place `2^j`. Then `ρ` commut
    subgroup of that group. So the stable letter of an HNN extension of the product of that group with `W` turns the first
    into the second, the base still embeds, and the assignment extends.
 4. The assignment can be computed from `j`. So an algorithm for the finite quotients would solve the halting problem.
-5. An algorithm for one generating family gives one for every other, and an algorithm for presentations gives one for
-   tables. The matrices `(1 2; 0 1)` and `(1 0; 2 1)` generate a free group, and two diagonal blocks give `F₂ × F₂`.
+5. An algorithm for one generating family gives one for every other (Rauzy, Proposition 4), and an algorithm for
+   presentations gives one for tables. The matrices `(1 2; 0 1)` and `(1 0; 2 1)` generate a free group, and two diagonal blocks give `F₂ × F₂`.
 
 ## What this builds on
 
 With the embedding theorem of [Higman (1961)](https://doi.org/10.1098/rspa.1961.0132) and the construction of
-[Mihailova (1966)](https://mathnet.ru/eng/sm4223) as given, the proof takes about one page. What we add on this page are
-the cards, by which a finite group singles out one program, and the stable letter in step 3 that turns one homomorphism
-into another. The case of Higman's theorem in step 2 is proved directly.
+[Mihailova (1958, 1966)](https://mathnet.ru/eng/sm4223) as given, the proof takes about one page. What we add on this page
+is how the parts work together inside a product of two free groups: the exchange and the turn of three cards, and a stable
+letter that changes a homomorphism only inside an abelian normal subgroup. Two of the ideas have close relatives. That the
+residue of `2^j` modulo `2^(j+1)` singles out program `j` is also the key in Nie's paper, for other groups. A stable letter
+that conjugates the graph of one homomorphism to the graph of another is the device in Higman's proof that R. C. Lyndon and
+P. E. Schupp call the Higman rope trick; there one of the two homomorphisms is trivial. The case of Higman's theorem in
+step 2 is proved directly.
 
 * **What was known.** Rauzy (Theorem 2) has a residually finite group with solvable word problem and without CFQ. Dong and
-  Rauzy (Theorem 3) show that no single algorithm works for all finitely generated groups of integer matrices.
+  Rauzy (Theorem 3) show that no single algorithm works for all finitely generated groups of integer matrices. They use a
+  construction of M. R. Bridson and H. Wilton (2011). For the finitely generated subgroups of `F₂ × F₂` the same follows
+  from [Bridson and C. F. Miller III (2009)](https://doi.org/10.1112/plms/pdn039), Corollary 3.4 and its proof: no
+  algorithm finds their first homology. Theorems 1 and 2 of Dong and Rauzy already use Mihailova's subgroups of
+  `SL(4, ℤ)`, for torsion and for square roots.
   [Zirun Nie (9 December 2026)](https://ghoulrabbit.github.io/finite-quotients-subgroup-spectrum/) has a residually finite
   group with CFQ and finitely generated subgroups without. This was public before our proof and answers Problem 6.2.1 of
   the thesis. The large group there is not finitely presented, and linear groups are left open.
@@ -87,12 +95,16 @@ into another. The case of Higman's theorem in step 2 is proved directly.
 * **The free group of matrices** is I. N. Sanov's (1947), the halting problem A. M. Turing's, the normal form
   S. C. Kleene's.
 * **Lean 4 and Mathlib,** in particular Mario Carneiro's partial recursive functions with their compiler to stack machines,
-  and Chris Hughes's HNN extensions.
+  Chris Hughes's HNN extensions, the finitely presented groups of Hang Lu Su, Riccardo Brasca and others, Thomas Browning's
+  residually finite groups, and the ping-pong lemma of David Wärn and Joachim Breitner. Related work in Lean, not used
+  here: Kegel, Li and Ren, *Small undecidable groups* (Palomar registry, 2026).
 
-We opened the two papers with the questions, the thesis and Nie's paper. The other works are cited from reference lists and
+We opened the two papers with the questions, the thesis, Nie's paper and the paper of Bridson and Miller. The other works are cited from reference lists and
 surveys. We claim no approval by anybody cited here.
 
 ## Theorems that others can use
+
+The second and the third are well-known facts on HNN extensions.
 
 * `exists_twist`. Let `S` be a subgroup of `W`, and let `α, β : S → D` be homomorphisms that agree modulo an abelian normal
   subgroup `V` of `D`. Then `D × W` embeds in a group with an element that conjugates `(d, x)` to `(d α(x)⁻¹ β(x), x)`

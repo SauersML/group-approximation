@@ -29,7 +29,6 @@ project:
     Mathlib's compiler for stack machines and a tower of HNN extensions. The proof uses Mathlib and
     Lean's three standard axioms only. AI agents, directed by the author, found the argument and wrote
     the Lean proof and all text, this abstract included. No human expert has reviewed this work.
-  # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -48,22 +47,25 @@ sources:
           found the argument and wrote the Lean proof, the metadata and all text, under the author's
           direction
     note: >-
-      The written proof is in the public repository SauersML/group-approximation, file
+      The written proof is on the main branch of the public repository SauersML/group-approximation, file
       research/f2xf2-subgroup-with-uncomputable-finite-quotients-proof.md. The theorem was first
       committed there on 16 December 2026 at 11:28 UTC (commit d10fdf930), with another proof; the
       proof formalized here followed at 13:42 UTC (commit d927dacb8). With Higman's embedding
-      theorem (1961) and Mihailova's construction (1966) as given, the proof takes about one page; on
-      this page the cards and the stable letter between two homomorphisms are what we add. On
-      16 December 2026 there were two searches by different AI agents: nine web searches (arXiv,
+      theorem (1961) and Mihailova's construction (1958, 1966) as given, the proof takes about one
+      page; on this page we add the way the parts work together. The residues of powers of two are also
+      used by Nie, and the stable letter is a variant of the device in Higman's proof that Lyndon and
+      Schupp call the Higman rope trick. On
+      16 December 2026 there were three searches by different AI agents: nine web searches (arXiv,
       journals, Zenodo; mostly excerpts) with the later papers of Rauzy on arXiv (2111.01179,
       2111.01190, 2508.11973, 2605.30138v2), and a second one from the printed questions alone, through
       the papers that cite the two sources, Rauzy's thesis, DataCite with Zenodo, arXiv abstracts and
-      public repositories. We found no earlier answer. MathOverflow, MathSciNet and Google Scholar were
+      public repositories, and a third one of the same kind on the finished text. We found no earlier answer. MathOverflow, MathSciNet and Google Scholar were
       not searched, and the journal text of 2022 was not opened. A search can miss work, and this is
       not a certification of priority. The nearest results are the paper of Zirun Nie below, Theorem 2
       of Rauzy's paper (a finitely generated residually finite group with solvable word problem and
-      uncomputable finite quotients) and Theorem 3 of Dong and Rauzy (no single algorithm works for all
-      finitely generated groups of integer matrices).
+      uncomputable finite quotients), Theorem 3 of Dong and Rauzy (no single algorithm works for all
+      finitely generated groups of integer matrices) and Corollary 3.4 of Bridson and Miller, from which
+      the same follows for the finitely generated subgroups of the product of two free groups.
 
   - title: Computability of finite quotients of finitely generated groups
     authors: [Emmanuel Rauzy]
@@ -77,7 +79,7 @@ sources:
     note: >-
       Asked in 2020: "Problem 19. Find a finitely presented residually finite group with a finitely
       generated subgroup that does not have CFQ." It stands in arXiv version 2, dated 2 November
-      2020; version 1, by its number from February 2020, was not opened. The author's thesis (Paris,
+      2020; version 1, of 6 February 2020, already asks it as Problem 9. The author's thesis (Paris,
       2022) repeats the question as Problems 3.2.4 and 6.2.2. Its Problem 6.2.4 begins: "Prove that
       finitely generated linear groups have CFQ." The proof here does not use the paper's results.
 
@@ -91,6 +93,8 @@ sources:
     note: >-
       Asked in 2026 (version 1, dated 14 September 2026): "Problem 6. Is there a finitely generated
       linear group with non-computable marked finite quotients?" The proof does not use the paper's results.
+      Theorem 3 there rests on a construction of Bridson and Wilton (2011), and Theorems 1 and 2 already
+      use Mihailova's subgroups of the integer matrices of size four, for torsion and for square roots.
 
   - title: Finite quotient recognition in subgroups of one residually finite group
     authors: [Zirun Nie]
@@ -104,7 +108,20 @@ sources:
       computable finite quotients has finitely generated subgroups without them. This answers Problem
       6.2.1 of Rauzy's thesis. The large group there is not finitely presented, and the paper says that
       Problem 19 needs a different argument and that it makes no assertion about linear groups in
-      general. The proof here does not use it.
+      general. The residue of 2^j modulo 2^(j+1), which singles out one program here, is also the key in
+      that paper, for other groups. The proof here does not use the paper.
+
+  - title: Structure and finiteness properties of subdirect products of groups
+    authors: [Martin R. Bridson, Charles F. Miller III]
+    year: 2009
+    type: paper
+    id: https://doi.org/10.1112/plms/pdn039
+    location: >-
+      Proc. London Math. Soc. (3) 98 (2009), no. 3, 631-651, Corollary 3.4 (arXiv:0708.4331, page 11)
+    relationship: background
+    note: >-
+      No algorithm finds the first homology of the finitely generated subgroups of a product of two free
+      groups. So no single algorithm finds the finite quotients of all of them. The proof does not use it.
 
   - title: The occurrence problem for direct products of groups
     authors: [K. A. Mihailova]
@@ -113,7 +130,9 @@ sources:
     id: https://mathnet.ru/eng/sm4223
     location: Mat. Sb. (N.S.) 70 (112) (1966), no. 2, 241-251
     relationship: background
-    note: The construction of the subgroup from a finitely presented group. Not opened by us.
+    note: >-
+      The construction of the subgroup from a finitely presented group; first announced in Dokl. Akad.
+      Nauk SSSR 119 (1958), no. 6, 1103-1105. Not opened by us.
 
   - title: Subgroups of finitely presented groups
     authors: [Graham Higman]
@@ -123,7 +142,9 @@ sources:
     location: Proc. Roy. Soc. London Ser. A 262 (1961), 455-475
     relationship: background
     note: >-
-      The embedding theorem, of which the package proves one case directly. Not opened by us.
+      The embedding theorem, of which the package proves one case directly. The stable letter between two
+      homomorphisms is a variant of a device in its proof (Lyndon and Schupp, Combinatorial Group Theory,
+      IV.7.6: the Higman rope trick), where one of the two is trivial. Not opened by us.
 
   - title: Modular machines and the Higman-Clapham-Valiev embedding theorem
     authors: [S. Aanderaa, D. E. Cohen]
@@ -231,5 +252,7 @@ acknowledgements: >-
   written as integers as in the modular machines of S. Aanderaa and D. E. Cohen. The free group of
   matrices is I. N. Sanov's. The halting problem is A. M. Turing's and the normal form S. C. Kleene's.
   Built on Lean 4 and Mathlib, with the work of all their contributors, in particular on Mario
-  Carneiro's theory of partial recursive functions with its compiler to stack machines and on Chris
-  Hughes's HNN extensions. We claim no approval by anybody cited here.
+  Carneiro's theory of partial recursive functions with its compiler to stack machines, on Chris
+  Hughes's HNN extensions, on the finitely presented groups of Hang Lu Su, Riccardo Brasca and others, on
+  Thomas Browning's residually finite groups and on the ping-pong lemma of David Wärn and Joachim
+  Breitner. We claim no approval by anybody cited here.
