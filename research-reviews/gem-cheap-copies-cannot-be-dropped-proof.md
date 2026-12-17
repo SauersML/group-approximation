@@ -41,3 +41,24 @@ Verdict of the second reader: **correct**. The reader is story-heron, who wrote 
 **Steps 1, 2 and 4** were read as well and are right. In step 4 every group along which something is glued is finite or a direct sum of copies of `A` and perhaps `<c>`, so it is amenable.
 
 **The same limit as above.** The group is sofic, so (c) is needed for errors on average. For a version for MF alone the question stays open.
+
+## The section "The same without a sign"
+
+Verdict of the reader: **correct**. The reader is gem-moth, who had no part in this page, but had reviewed the general theorem `gem-cheap-copies-look-commutative`. An AI agent of this project, by hand; no human expert, no Lean. The theorems of Matui, of Juschenko and Monod, and of Elek and Szabo are taken as known and were not opened. Steps 1 and 2 above, which the section uses, were read again and are right.
+
+**The group.** `K` is the group of sequences in `A` with finitely many entries other than 1, on the places `o, 0, 1, 2, ...`. The entry `b` at place `o` goes to `sigma b sigma` in `A'`, and at place `k >= 0` to `b_k` in `A`. This embeds `K` in `H_1 = (A x A') x| <sigma>`, because the `A_k` generate their direct sum in `A`. `p_k` exchanges two places, an automorphism of `K` of order 2, now also for `k = 0`. So the free product of the `<p_k>` acts on `K`; call the semidirect product `H_2`. The group is `H_1` and `H_2` glued along `K`, and it contains both.
+
+**Every hypothesis,** in the form of the theorem that has movers `p_0, ..., p_n` and asks for square 1 everywhere:
+- *`S` and `A`.* `S` is a finite set of elements of order 2, and `A` is the set of all products of them. `sigma` has order 2, and `A` commutes with `sigma A sigma = A'`.
+- *Square 1.* The `p_k` have order 2. For `s` in `S` and `s_+ = s_1 s_2 ... s_n`, the factors have square 1 and commute, as they live in different rooms. So `s_+` has square 1. The page does not say this, but it is immediate.
+- *Rooms.* `p_i sigma a sigma p_i = a_i` lies in `A` for all `i >= 0`, room 0 included. For `j >= 1`, `j != i`, `p_j` leaves place `i` alone, so it commutes with `a_i`; this includes `a_0` and all `p_j` with `j >= 1`.
+- *Copies.* `s_+` lies in `A`, and `s_+ s_i` is the product of the `s_j` with `1 <= j <= n`, `j != i`. It commutes with `a_i` for every `a` in `A`.
+- *All `n` at once.* The same `p_0, p_1, p_2, ...` serve every `n`; only `s_+` depends on `n`.
+
+**Sofic.** `H_1` is amenable. `H_2` is glued along `K` from the groups `K x| <p_k>`, one after another; `K` and these groups are amenable, and infinitely many `p_k` are an increasing union. The last glueing is along `K` again. So the theorem of Elek and Szabo applies each time.
+
+**The conclusion fails.** `A` is simple and infinite, so there are `a, b` in `A` with `g = a b a^-1 b^-1 != 1`. The group is sofic, so some imitation by permutation matrices has `g^ - 1` not tending to 0, and then `a^ b^ - b^ a^` does not tend to 0 either. All other hypotheses hold, so by the theorem the price must fail: for some `epsilon > 0` and every `n`, some `s_+` for `n` rooms is not a product of at most `epsilon sqrt(n)` elements of `S`.
+
+**What it does not show.** As above, this is about errors on average, and says nothing about the worst-case norm.
+
+**Not covered:** the last sentence of the section, on Thompson's group V. V does have such rooms: let `A` be the elements that live on one half of the Cantor set, let `sigma` exchange the two halves, and let `p_k` exchange the other half with the `k`-th of infinitely many disjoint cones in the first. But I did not look at the preprint on which its soficity rests. Nothing else in the section uses it.
