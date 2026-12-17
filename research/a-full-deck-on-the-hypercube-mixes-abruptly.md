@@ -26,7 +26,7 @@ Fix `ℓ >= 2`. Let `G = G_1 x ... x G_n`, where each `G_i` is a connected graph
 
 ## Where the credit goes
 
-* **J. Hermon and J. Salez**, [The interchange process on high-dimensional products](https://arxiv.org/abs/1905.02146), 2021, proved that the mixing time is of order `n` in exactly this setting, which settled a conjecture of D. Wilson (2004), and so had cutoff up to a constant factor. In Remark 1 they call the step to a true cutoff "a fascinating open problem". Their comparison with the complete graph is used here for the high layers.
+* **J. Hermon and J. Salez**, [The interchange process on high-dimensional products](https://arxiv.org/abs/1905.02146), 2021, proved that the mixing time is of order `n` in exactly this setting, which settled a conjecture of D. Wilson (2004), and so had cutoff up to a constant factor. In Remark 1, which speaks of the Hamming graphs, the hypercube included, they call the step to a true cutoff "a fascinating open problem". Their comparison with the complete graph is used here for the high layers.
 * **D. B. Wilson**, [arXiv:math/0102193](https://arxiv.org/abs/math/0102193) (Ann. Appl. Probab. 14, 2004), Section 9.1: the lower half of the theorem for the cube, with the sharp constant. In single steps it is `(1-o(1)) (log 2/8) n² 2^n`; with rate 1 on each of the `n 2^(n-1)` edges this is the time `(log 2) n/4`.
 * **J. Hermon, G. Kozma, J. Salez**, [Universality of cutoff for the Exclusion Process](https://arxiv.org/abs/2609.31187), September 2026: the comparison with the heat kernel, and the plan to treat low and high layers differently.
 * **G. Alon**, [Spectral comparison on Specht modules and mixing of the interchange process](https://arxiv.org/abs/2610.22151), October 2026: the energy bound for a layer.

@@ -23,6 +23,8 @@ Then the whole deck has cutoff at `(1/2) t_rel log N`, in total variation and in
 
 **Corollary (all tori).** Let `n >= 2` and `d` depend on each other in any way, with `n^d -> infinity`. Then the whole deck on the torus `(Z/n)^d` has cutoff at `(1/2) t_rel log N`.
 
+For `d = 1`, in total variation, this is the theorem of C. Defant, [Cutoff for the Adjacent Transposition Shuffle on a Cycle](https://arxiv.org/abs/2609.40076), September 2026, which has a [Lean proof](https://github.com/AxiomMath/CycleCutoff).
+
 **Examples.** (R°) holds for tori and grids of side `n -> infinity` in every dimension `d`, also when `d` grows with `n`. The condition of Theorem B holds in addition for the hypercube. Both fail for expanders and for the complete graph.
 
 ## What this adds
@@ -30,3 +32,7 @@ Then the whole deck has cutoff at `(1/2) t_rel log N`, in total variation and in
 J. Hermon, G. Kozma and J. Salez, [Universality of cutoff for the Exclusion Process](https://arxiv.org/abs/2609.31187), have two colours when the left side of (R°) stays bounded. `whole-decks-on-roomy-networks-mix-abruptly` has the whole deck under the same condition. Here it may grow, as long as it grows more slowly than every power of `N`.
 
 This is a way from the right order of the mixing time to cutoff. Oliveira's inequality, proved by Haoran Zhu ([Random walks versus the interchange process](https://haoran-horace-zhu.github.io/assets/pdf/zhu-random-walks-versus-interchange-process.pdf), November 2026), gives the right order on every network. Together with (R°), a condition on a single card, it gives the sharp moment.
+
+In the `L^p` distances, `1 < p < infinity`, H. Zhu ([The interchange process versus independent random walks](https://haoran-horace-zhu.github.io/assets/pdf/zhu-interchange-process-versus-independent-random-walks.pdf), November 2026, Section 6) has cutoff for the whole deck on every sequence of networks, with a window of order `t_rel` and the time up to a constant factor. So in the chi-squared distance only the exact time is added here, and of that only the upper bound.
+
+R. Patkó and G. Pete conjectured in 2019 ([arXiv:1908.09406](https://arxiv.org/abs/1908.09406), Conjecture 1.2) that the interchange process on finite graphs has cutoff exactly when the product condition holds. J. Hermon and J. Salez ([arXiv:1905.02146](https://arxiv.org/abs/1905.02146), Remark 1) call cutoff on the Hamming graphs, the hypercube included, "a fascinating open problem".

@@ -55,5 +55,7 @@ J. Hermon, G. Kozma, J. Salez, arXiv:2609.31187v2: condition (R) is their (iii),
 
 ## Names and versions on main
 
-- `whole-decks-on-roomy-networks-mix-abruptly`: sha256 `565b0283dfda9cf666ecf8719d0312a3470ed719cc133903bd64cbc518dea93f`
+- `whole-decks-on-roomy-networks-mix-abruptly`: sha256 `33a3895dfb973bcf2976134b2f2a7bac4f0a6a4bd3effc541d7b2fd3ef7dfc05`
 - `whole-decks-on-roomy-networks-mix-abruptly-proof`: sha256 `545776747a61ee6bfd25bcd193e2ca4e585715a63a25d279a3e34c991382f943`
+
+Later on 17 December 2026 the claim page got more exact credits after a separate search for earlier sources, and its hash above was renewed. The theorem and the proof page did not change, and the readers did not read the new lines.
