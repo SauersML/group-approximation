@@ -407,6 +407,7 @@ For Poisson points `E √X = ∞` is Theorem 2 in A. Holroyd, R. Pemantle, Y. Pe
 - *Moving everything to infinity in a group:* weight `1/d` for growth degree `d`, weight 0 for exponential growth; the test is exact ([integral-test-for-random-primitives](../research/integral-test-for-random-primitives.md)).
 - *Untwisting central extensions of nilpotent groups:* weight `1 - 1/D` for distortion `m^(1/D)`; exact.
 - *Moving lines in the Heisenberg group:* weight `2/3` ([moving-lines-to-infinity-sees-more-than-growth](../research/moving-lines-to-infinity-sees-more-than-growth.md)).
+- *Orbit equivalences between `Z^n` and `Z^m`, `n > m`:* the cocycle from `Z^n` to `Z^m` has weight `1 - m/n`, because it is injective; the test is exact, and all pairs of free odometers reach it ([free-lattice-odometers-meet-the-integral-test](../research/free-lattice-odometers-meet-the-integral-test.md)).
 - *Forests in which every tree has one end,* with a unimodular law and all degrees at most `Δ`: the number of descendants has `P(D > t) >= 1/(1 + (Δ-1)t)`.
 - *Closed manifolds:* a random invariant primitive of a closed form that is not exact below has `P(max |η| > t) >= ε/t`, also where a bounded primitive exists that is not invariant.
 
@@ -414,9 +415,9 @@ For Poisson points `E √X = ∞` is Theorem 2 in A. Holroyd, R. Pemantle, Y. Pe
 
 - With vertices of unbounded degree the bound `1/t` is false.
 - For groups that are not amenable the lower bound can be far from the truth: some classes have no random solution at all.
-- If only fluctuations of the same size as the boundary are available (`ℓ` and `m` comparable), step 2 gives only that `K(m)` stays above a constant, and step 4 then gives nothing. This is the case of red and blue points in the plane.
+- If only fluctuations of the same size as the boundary are available (`ℓ` and `m` comparable), step 2 gives only that `K(m)` stays above a constant, and step 4 then gives nothing. This is the case of red and blue points in the plane; see the next paragraph for what helps there.
 
-**An open door.** The plane, exactly this last case. There one should not use one box but a function on the box that is chosen after the colours are known, with slopes at most 1, and all scales together. The theorem of M. Ajtai, J. Komlós and G. Tusnády suggests that `K(m)` is of the order `√(log m)`. Is that right for matchings with invariant law, and what is the exact test? For Poisson points in the plane two bounds are known from the paper of Holroyd, Pemantle, Peres and Schramm: `E X = ∞` for every invariant matching, so `K(m)` tends to infinity; and there is one with `P(X > t) <= C/t`, so for it `K(m) <= C log m`.
+**The plane, exactly this last case.** Here one box is not enough. One uses a function on the box that is chosen after the colours are known, with slopes at most 1, and all scales together. This is the lower bound of M. Ajtai, J. Komlós and G. Tusnády, in the local form of M. Huesmann, F. Mattesini and F. Otto. *The best invariant matching of red and blue Poisson points in the plane has `K(m)` of the order `√(log m)`, and `E φ(X)` can be finite exactly if the integral of `φ(t) / (t^2 √(log t))` converges* ([exact-test-for-invariant-matchings-in-the-plane](../research/exact-test-for-invariant-matchings-in-the-plane.md)). So step 4 also works with a lower bound for `K` that is not a power.
 
 **Pages.** [large-fillings-force-heavy-tails](../research/large-fillings-force-heavy-tails.md); [integral-test-for-random-primitives](../research/integral-test-for-random-primitives.md); [extensions-split-just-short-of-a-first-moment](../research/extensions-split-just-short-of-a-first-moment.md); [growth-is-the-price-of-moving-everything-to-infinity](../research/growth-is-the-price-of-moving-everything-to-infinity.md).
 
