@@ -33,8 +33,8 @@ From 1 to 2: `w(a,c)` is a product of a fixed number of letters `a, c` and their
 above, applied to finitely many words. The same equivalence holds for shuffles. So to make four gears collapse it is enough to show that opposite
 gears almost satisfy one solvable law, of any derived length that one likes.
 
-**What it does not give.** It does not decide 1 or 2, and no case of weak soficity follows. It rests on `higman-virtually-solvable-edge-images-collapse`,
-for which we found no review on main. Derived length 1 does not need that page, see `almost-commuting-opposite-higman-generators-force-collapse`.
+**What it does not give.** It does not decide 1 or 2, and no case of weak soficity follows. It rests on part 1 of
+`higman-virtually-solvable-edge-images-collapse`, whose proof has a review on main. Derived length 1 does not need that page, see `almost-commuting-opposite-higman-generators-force-collapse`.
 For `k = 2`, `m = 1` there is a proof by hand that quotes nothing, `gem-opposite-gears-are-never-almost-metabelian`.
 
 ## Attempts
