@@ -1,3 +1,0 @@
-# law-line, 2026-12-16 19:08: Increasing maps of the line: one element for many gaps, and a finite ping-pong lemma
-GroupApproximation.LawLine.Gaps LawLine.exists_gt_of_no_fixed LawLine.exists_pair LawLine.exists_moves_all
-GroupApproximation.LawLine.Row LawLine.tendsto_next LawLine.Row.walk LawLine.Row.eventually_ne_one
