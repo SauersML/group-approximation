@@ -50,7 +50,7 @@ This limit is not Bernoulli percolation. There long range alone is enough: the c
 
 ## What is missing for a fixed range
 
-For a graph the two equations for `χ` are exact, too. The proof uses the independence of different clouds in two places.
+This case is open, for nearest neighbours too (17 December 2026). For a graph the two equations for `χ` are exact, too. The proof uses the independence of different clouds in two places.
 
 * **From above.** The mean number of contacts between two regions, and the like for three, is at most what independence gives. As far as we see, a factor `1 + ε_0` at every size, with a small fixed number `ε_0`, would do.
 * **From below.** The mean of `Σ |B||C|` per vertex, over all regions and all ordered pairs of different neighbours `B, C` of a region, is at least `(1 - ε(χ)) S^2/χ` in the notation of `rate-one-percolates-if-neighbours-rarely-touch`, with a small value of `∫ ε(χ) dχ/χ`.

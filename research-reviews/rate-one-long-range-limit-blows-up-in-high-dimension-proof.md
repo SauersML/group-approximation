@@ -92,9 +92,11 @@ None of these is needed for landing.
 
 ## Names and versions on main
 
-- `rate-one-long-range-limit-blows-up-in-high-dimension`: sha256 `5fc420651f48b1fdc67e6aec0fa5a6e788d2cc4b297d12416a7ff028179bb43f`
+- `rate-one-long-range-limit-blows-up-in-high-dimension`: sha256 `9caad3606330596b7ed704d2ef9a496dc6ac0eb029828d450ae698d3c85712c1`
 - `rate-one-long-range-limit-blows-up-in-high-dimension-proof`: sha256 `ff4007e660d7891ce38994da8f01ec47ce6310435e7329804de32d95cead0058`
 
 The two files on small graphs are in `experiments/merging-regions`. `constants.py`, which the review mentions, is not on main.
 
 Later on 17 December 2026 the example against the inequality got a page of its own, `bk-inequality-fails-for-merging-regions-at-rate-one`, and the claim page now links to it. The reader has not read this line. No statement and no step of the proof changed.
+
+Later on 17 December 2026 one sentence was added at the start of "What is missing for a fixed range" on the claim page: this case is open, for nearest neighbours too. The reader has not read this line. No statement and no step of the proof changed.
