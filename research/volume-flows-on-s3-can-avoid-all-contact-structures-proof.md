@@ -2,38 +2,39 @@
 rg: 2
 id: volume-flows-on-s3-can-avoid-all-contact-structures-proof
 kind: route
-title: "Cut a closed symplectic four-manifold along the three-sphere: a contact structure of either sign would make one of the two pieces look like a ball, and the Chern number of the core sphere forbids it"
+title: "A contact structure transverse to the flow would be filled by the symplectic manifold on one side of the three-sphere, so it would be the standard one; the Chern number of the core sphere forbids it"
 target: volume-flows-on-s3-can-avoid-all-contact-structures
 requires: []
 ---
 
-**Quoted,** with the places where the author and a reader found the statements on 17 December 2026:
+Notation as in the claim. `F` is the tubular neighbourhood of `A`, and `C = Y - F` is the other side.
 
-- A contact structure with a symplectic filling is tight: Y. Eliashberg, *Contact 3-manifolds twenty years since J. Martinet's work*, Ann. Inst. Fourier 42 (1992), Section 1.5, with reference to Gromov; also H. Geiges, *Contact geometry*, arXiv:math/0307242, Theorem 3.23.
-- `S^3` has exactly one tight positive contact structure up to isotopy: Eliashberg, same paper, Theorem 2.1.1; Geiges, Theorem 3.28.
-- `c1^2 = 2 chi + 3 sigma` for closed almost complex four-manifolds (Wu), as quoted by Etnyre and Ghrist, (5). That the number `T` below depends only on the homotopy class of the planes on the boundary: R. Gompf, *Handlebody construction of Stein surfaces*, arXiv:math/9803019, Definition 4.2 and Theorem 4.5, where it is called `theta`.
+## The reason
 
-Not opened: Gromov 1985 and Eliashberg, *Filling by holomorphic discs and its applications*, where the first theorem is proved.
+A plane field is transverse to X exactly if w is nowhere zero on it. So a contact structure transverse to X is filled by the symplectic manifold on one side of S^3: by F if it is positive, by C = Y - F if it is negative. On S^3 only one structure has a filling, the standard one. So X would lie in the class of the Hopf field or of its mirror image, and c1(A) says that it doesn't.
 
-Notation as in the claim: `Y`, `A`, `w = i_X vol = dl`.
+## Proof of the theorem
 
-Let F be the neighbourhood of A and C = Y - F. Suppose X is transverse to ker a, with a(X) > 0.
+Let Z be a contact structure transverse to X.
+1. If Z is positive, it is positive for S^3 as the boundary of F. The symplectic form is nowhere zero on Z. So (F, Z) is a filling in the sense of (S1), and Z is isotopic to the standard structure of S^3 by (S1) and (S2).
+2. If Z is negative, it is positive for -S^3, which is the boundary of C. In the same way Z is isotopic to the standard structure of -S^3.
+3. For an oriented plane field on S^3 let T be the number of (S3): T = c1^2 - 2 chi - 3 sigma of any compact almost complex manifold with boundary S^3 whose complex tangent lines there form the plane field. The ball gives T = 0 - 2 - 0 = -2 for the standard structure. Reversing the orientation of S^3 changes the sign, so T(Z) = -2 in case 1 and T(Z) = +2 in case 2.
+4. Take an almost complex structure on F that is compatible with the symplectic form. The form is positive on its complex tangent lines along S^3, so these planes are transverse to X too, and homotopic to Z. So T(Z) = c1(F)^2 - 2 chi(F) - 3 sigma(F) = -c1(A)^2 - 4 + 3 = -c1(A)^2 - 1. This is -2 only for c1(A) = 1 or -1, and never +2. QED
 
-**Positive: a ^ da > 0.** On [0,R] x S^3 the form O = d(l + ta) satisfies O ^ O = 2 dt ^ (a(X) vol + t a ^ da) > 0. Glue it to F at t = 0. For large R the upper end is convex with contact form l + Ra, whose planes are isotopic to ker a. So ker a is fillable, tight, and standard. X is transverse to it, so the planes TS^3/X are in the class of the standard structure of S^3.
+The negative half needs no condition on c1(A).
 
-**Negative: a ^ da < 0.** On [-R,0] x S^3 the same formula is positive because t <= 0. Glue it to C at t = 0. The end t = -R has the orientation -vol, and l - Ra is a positive contact form for it when R is large. So ker a is fillable and tight on -S^3, and TS^3/X is in the class of the standard structure of -S^3.
+## Proof of the corollary
 
-**Counting.** For a compact almost complex 4-manifold with boundary S^3 put T = c1^2 - 2 chi - 3 sigma. It adds up under gluing along S^3 when the planes on the boundary are homotopic, and it is 0 for closed manifolds. The projective plane minus a ball has T = 9 - 4 - 3 = 2, with the standard planes on its boundary.
-- In the positive case F can be closed up by this piece, so T(F) = -2.
-- In the negative case C can be closed up by it, so T(C) = -2. As F and C together are Y, T(F) = 2.
-- But c1(F)^2 = -c1(A)^2, chi(F) = 2, sigma(F) = -1, so T(F) = -c1(A)^2 - 1. This is -2 only for c1(A) = 1 or -1, and it is never 2.
-Both cases are impossible. QED
+*Proof.* Let X be tangent to the contact structure ker n, so n(X) = 0 and n ^ dn has no zeros. Take a 1-form a with a(X) = 1 and put b = a + A n. Then b(X) = 1 and b ^ db = A^2 n ^ dn + A (a ^ dn + n ^ da) + a ^ da has no zeros for large A. So X is transverse to the contact structure ker b, against the theorem. QED
 
-A has odd c1, as A.A is odd; so |c1(A)| > 1 means at least 3.
+## The quoted theorems, with sources opened on 17 December 2026
 
-## Remarks from the second reading
+| Used | Statement in the source | Hypotheses here |
+|---|---|---|
+| (S1) fillable implies tight | Y. Eliashberg, *Contact 3-manifolds twenty years since J. Martinet's work*, Ann. Inst. Fourier 42 (1992), Section 1.5, pages 168-169. Fillable means: M bounds a symplectic W, the form is nowhere zero on the planes, and the two orientations of M agree. Also H. Geiges, *Contact geometry*, arXiv math/0307242, Theorem 3.23, with W compact | F and C are compact. No collar and no convex boundary is needed |
+| (S2) S^3 has one tight structure | Eliashberg, same paper, Theorem 2.1.1: for positive structures, up to isotopy. Geiges, Theorem 3.28 | used for S^3 and for -S^3, each with its own orientation |
+| (S3) T depends only on the homotopy class | R. Gompf, *Handlebody construction of Stein surfaces*, arXiv math/9803019, Definition 4.2 and Theorem 4.5. T is his theta. It doesn't depend on the orientation of the planes, and changes sign with the orientation of M | c1 of the planes is torsion, because H^2(S^3) = 0. Etnyre and Ghrist use the same number in the same way (Theorem 3.1, Example 3.2: -2 and +2) to show that S^3 has no Anosov flow; Geiges and Zehmisch use a quarter of it |
 
-- *Gluing* uses the neighbourhood theorem for hypersurfaces in symplectic four-manifolds.
-- *The complex tangent planes* along `S^3` are in the class of `TS^3/X` because `JX` is normal to `S^3` if `J` is compatible with the symplectic form.
-- *The negative half* needs no condition on `c1(A)`.
-- *A shorter way.* Eliashberg calls a contact structure fillable already if the symplectic form of a compact filling vanishes nowhere on its planes, and such structures are tight. Here that holds for `F` in the positive case and for `C` in the negative case, because `ker w` is transverse to the planes. So the collars are not needed.
+**Not opened:** the proofs behind (S1), Gromov 1985, 2.4.D2', and Eliashberg, *Filling by holomorphic discs and its applications*, Theorem 3.2.1 (numbers as Geiges cites them); and Hirzebruch-Hopf, on which Gompf's theorem rests.
+
+**Volume and smoothness.** That X preserves volume isn't used beyond "X spans ker w". The symplectic form, S^3 and w are smooth. The quoted theorems are for smooth contact structures. If Z is the kernel of a form that is only C^1, a smooth form close to it in C^1 is still contact and still transverse to X, so the theorem holds for it too.
