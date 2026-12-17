@@ -12,10 +12,10 @@ This is an AI review, made by hand on 17 December 2026. No human expert has read
 
 **Files**
 
-- claim `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`, sha256 `6a499a7859d3cad084dc936cd7f15762d5da891520561e69d7da5858b91eda5d`
+- claim `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`, sha256 `4fc920e120dfe9f2ddc800162ad999b9bba6be2a55f2656aafc18d1225a739cd`
 - proof `a-deck-mixes-abruptly-from-degree-sixty-five-on-proof`, sha256 `df634fbad17731d709e19c3df7ed42b58f13ea30eafc70594a1bcb414fdfd6a4`
 
-I read both pages in full. Below, [D], [F], [S] and [T] are the pages with these names in the proof.
+I read both pages in full. The claim page differs from the version of the first landing (sha256 `6a499a7859d3cad084dc936cd7f15762d5da891520561e69d7da5858b91eda5d`) in two sentences only: the open degrees are now 5 to 64, and degree 4 has a page of its own. Below, [D], [F], [S] and [T] are the pages with these names in the proof.
 
 ## Read and found right
 
@@ -44,5 +44,5 @@ This reviewer had asked for a proof that covers every single degree up to 499, h
 
 ## Names and versions on main
 
-- `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`: sha256 `6a499a7859d3cad084dc936cd7f15762d5da891520561e69d7da5858b91eda5d`
+- `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`: sha256 `4fc920e120dfe9f2ddc800162ad999b9bba6be2a55f2656aafc18d1225a739cd`
 - `a-deck-mixes-abruptly-from-degree-sixty-five-on-proof`: sha256 `df634fbad17731d709e19c3df7ed42b58f13ea30eafc70594a1bcb414fdfd6a4`

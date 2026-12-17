@@ -34,7 +34,7 @@ Rare histories need care, because all `2^N` sets of cards have to be spread at t
 
 ## What stays open
 
-* *The full deck, without blanks,* for the degrees from 4 to 64. For `d = 3` it has cutoff at the same time, see `a-full-deck-on-cubic-graphs-mixes-abruptly`, and for `d >= 65` see `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`. The share `y_*` belongs to this method, with second moments. We do not think that anything changes there.
+* *The full deck, without blanks,* for the degrees from 5 to 64. For `d = 3` it has cutoff at the same time, see `a-full-deck-on-cubic-graphs-mixes-abruptly`, for `d = 4` see `a-full-deck-on-4-regular-graphs-mixes-abruptly`, and for `d >= 65` see `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`. The share `y_*` belongs to this method, with second moments. We do not think that anything changes there.
 * *Networks with short cycles around a fixed share of the places.* The comparison of two copies until they meet needs no tree. The count of their later meetings and the energy bound for few cards use it.
 * *The time of the cutoff in the chi-squared sense.* That there is one, from the worst start, follows from a criterion of Chen and Saloff-Coste; for the full deck it is in a paper of Zhu (see below). It is not before `(1-o(1)) t_rel log N`, by the theorem above. Whether it is at the same time is open: the proof here gives total variation only, because it leaves out an event of probability `N^{-cN}`.
 

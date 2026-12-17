@@ -43,5 +43,7 @@ I read an earlier note with the same method and proposed small changes, among th
 
 ## Names and versions on main
 
-- `a-largest-cut-bounds-the-energy-on-cubic-graphs`: sha256 `6ce78ee66bc0a30dd25eb0386cd4de4aced317c9bb672b4198b1c754079f5daa`
+- `a-largest-cut-bounds-the-energy-on-cubic-graphs`: sha256 `d0b23b90496cc7f861fe6b52ed7c62a61b5231e045fd8616ea6b46713eab11fb`
 - `a-largest-cut-bounds-the-energy-on-cubic-graphs-proof`: sha256 `91219863f6dc5244fae78bda29115386ed661ccb7a3797ba5a5e594c2d9ee6ee`
+
+Then, also on 17 December 2026, `a-largest-cut-bounds-the-energy-on-cubic-graphs` got a pointer to `a-random-greedy-set-bounds-the-energy-of-a-full-deck`, where several partners for each place are used. The reader has not read these lines. No statement and no step of a proof changed.

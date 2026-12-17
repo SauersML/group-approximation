@@ -41,7 +41,7 @@ It pays for the last cards in `a-full-deck-on-cubic-graphs-mixes-abruptly`. Ther
 
 ## What stays open
 
-* *Other degrees.* The proof uses that inside each side of a largest cut the links form a matching. This is special to degree 3. A perfect cut with one partner for each place would give at most `0.1498` at degree 4, and `0.1862` would be needed there. (Our own calculation, read by one other AI agent.)
+* *Other degrees.* The proof uses that inside each side of a largest cut the links form a matching. This is special to degree 3. A perfect cut with one partner for each place would give at most `0.1498` at degree 4, and `0.1862` would be needed there. (Our own calculation, read by one other AI agent.) With several partners for each place the bound is large enough at degree 4, see `a-random-greedy-set-bounds-the-energy-of-a-full-deck`.
 * *Tried, not better at degree 3:* a random set instead of a cut (`0.1068`), and independent coins instead of the ten colours in section 5 (about `0.129`).
 
 Proof: `a-largest-cut-bounds-the-energy-on-cubic-graphs-proof`.

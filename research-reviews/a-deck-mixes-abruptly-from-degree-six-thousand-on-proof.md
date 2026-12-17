@@ -55,7 +55,7 @@ This reviewer proposed: `ρ(u) = 0` for `ud <= 1` in section 2, the remark on `2
 
 ## Names and versions on main
 
-- `a-full-deck-mixes-abruptly-from-degree-six-thousand-on`: sha256 `63471f0aa14748b44343defbf671c686fc2d7814d34b0f23239f70f83811b742`
+- `a-full-deck-mixes-abruptly-from-degree-six-thousand-on`: sha256 `6737b1ff411d6ebf1a8880bbacc518255a589d6fa95e9cb7121bc093736f5023`
 - `a-deck-mixes-abruptly-from-degree-six-thousand-on-proof`: sha256 `a8bcf47152c102bda27a979e1bbee5c740c41fff2b358b39cb27c507907e6b89`
 
 Later on 17 December 2026, on the claim page: the cutoff of the full deck in the chi-squared sense, at a time without a name, is now credited to H. Zhu (November 2026), and a question of R. Oliveira is named. The reader has not read these lines. No theorem and no step of the proof changed.
@@ -65,3 +65,5 @@ Later on 17 December 2026 `a-full-deck-mixes-abruptly-from-degree-six-thousand-o
 Later on 17 December 2026 `a-full-deck-mixes-abruptly-from-degree-six-thousand-on` got a pointer to `a-full-deck-on-cubic-graphs-mixes-abruptly`, where the full deck on cubic graphs is settled in total variation, and now says that the degrees from 4 to 499 are open. The reader has not read these lines. No statement and no step of a proof changed.
 
 Later on 17 December 2026 `a-full-deck-mixes-abruptly-from-degree-six-thousand-on` got a pointer to `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`, where the full deck is settled in total variation from degree 65 on, and now says that the degrees from 4 to 64 are open. The reader has not read these lines. No statement and no step of a proof changed.
+
+Then, also on 17 December 2026, `a-full-deck-mixes-abruptly-from-degree-six-thousand-on` got a pointer to `a-full-deck-on-4-regular-graphs-mixes-abruptly`, where the full deck is settled in total variation for degree 4, and now says that the degrees from 5 to 64 are open. The reader has not read these lines. No statement and no step of a proof changed.

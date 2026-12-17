@@ -65,7 +65,7 @@ The proof uses no theorem from outside: (B) is proved on the page, Zhu's theorem
 
 ## Names and versions on main
 
-- `a-full-deck-mixes-abruptly-when-one-card-relaxes-at-once`: sha256 `4f21a3a956645af5cffa4a3ec7871f324ce4c6c8ac55eecee8a0e57928daf3d4`
+- `a-full-deck-mixes-abruptly-when-one-card-relaxes-at-once`: sha256 `4e89fbc3204d918982e655a55d2679ba930adabaf1278f7368c2fb426d36b405`
 - `a-deck-mixes-abruptly-when-one-card-relaxes-at-once-proof`: sha256 `f5dc7cab49517b16d6f4507156320001de7cb692df4545c2d5788cf3b9a3b722`
 
 Later on 17 December 2026 the claim page got a new version. One credit was wrong and is corrected: Proposition 5.1 on the complete bipartite graph is in the paper of H. Zhu that is linked there, not in the other one. New are the links to `a-full-deck-mixes-abruptly-from-degree-six-thousand-on`, the step for the chi-squared sense, a question of J. Hermon and J. Salez, a conjecture of J. Hermon and R. Pymar, and the status of the search. ref-chains has read this version, see the review of `a-deck-mixes-abruptly-from-degree-six-thousand-on-proof`, but did not open the papers. The theorems and the proof page are unchanged.
@@ -77,3 +77,5 @@ Later on 17 December 2026 `a-full-deck-mixes-abruptly-when-one-card-relaxes-at-o
 Later on 17 December 2026 `a-full-deck-mixes-abruptly-when-one-card-relaxes-at-once` got a pointer to `a-full-deck-on-cubic-graphs-mixes-abruptly`, where the full deck on cubic graphs is settled in total variation, and now says that the degrees from 4 to 499 are open. The reader has not read these lines. No statement and no step of a proof changed.
 
 Later on 17 December 2026 `a-full-deck-mixes-abruptly-when-one-card-relaxes-at-once` got a pointer to `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`, where the full deck is settled in total variation from degree 65 on, and now says that the degrees from 4 to 64 are open. The reader has not read these lines. No statement and no step of a proof changed.
+
+Then, also on 17 December 2026, `a-full-deck-mixes-abruptly-when-one-card-relaxes-at-once` got a pointer to `a-full-deck-on-4-regular-graphs-mixes-abruptly`, where the full deck is settled in total variation for degree 4, and now says that the degrees from 5 to 64 are open. The reader has not read these lines. No statement and no step of a proof changed.

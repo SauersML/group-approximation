@@ -150,7 +150,7 @@ of that page were not new to me.
 
 ## Names and versions on main
 
-- `number-of-colours-sets-the-cutoff-time-on-expanders`: sha256 `83abcf6d08a234beca4ff5c98a96a2033761fe236a310a8edfd4849c97fe74f6`
+- `number-of-colours-sets-the-cutoff-time-on-expanders`: sha256 `f404efa860e0664576ad4f69e18a0fac82a0cfbc0da8860870323816f91a15be`
 - `number-of-colours-sets-the-cutoff-time-on-expanders-proof`: sha256 `67fc4aac0dc39cb978f0f0a8e62334808482fc425d34fdccacaa9c8756ac1f80`
 
 On 17 December 2026, after a systematic search for earlier work, the claim page was corrected: it now says that for two colours the lower half from the worst start on random regular graphs is, by a theorem of J. Hermon and R. Pymar (2020), a short step from print, and it names H. Lacoin for typical starts. No reviewer has seen the new passages, and the hash above is that of the new page. The theorem and the proof page are the same.
@@ -162,3 +162,5 @@ Later on 17 December 2026 this changed on the claim page: the constant `1/39` th
 Later on 17 December 2026 `number-of-colours-sets-the-cutoff-time-on-expanders` got a pointer to `a-full-deck-on-cubic-graphs-mixes-abruptly`, where the full deck on cubic graphs is settled in total variation, and now says that the degrees from 4 to 499 are open. The reader has not read these lines. No statement and no step of a proof changed.
 
 Later on 17 December 2026 `number-of-colours-sets-the-cutoff-time-on-expanders` got a pointer to `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`, where the full deck is settled in total variation from degree 65 on, and now says that the degrees from 4 to 64 are open. The reader has not read these lines. No statement and no step of a proof changed.
+
+Then, also on 17 December 2026, `number-of-colours-sets-the-cutoff-time-on-expanders` got a pointer to `a-full-deck-on-4-regular-graphs-mixes-abruptly`, where the full deck is settled in total variation for degree 4. The reader has not read these lines. No statement and no step of a proof changed.
