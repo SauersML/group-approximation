@@ -128,12 +128,69 @@ Both additions are correct. The rest of the proof was read once more and is as r
 - *Wording.* On the claim page, "The core" should say that neighbours give maps of bounded distance with one bound for all pairs.
   Lemma 3 says it (the constant `L`), and the proof needs it.
 
-The sections "Known before" and "Attempts" of the claim, and He's paper, were not reviewed.
+The sections "Known before" and "Attempts" of the claim were not reviewed, except for what is said about He (next section).
+
+## The short paper, 16 December 2026 (`paper.tex`, sha256 89b2eaddb2a9)
+
+Read line by line; every statement in it is correct as proved there: Theorems A to D, the lemmas on the counter, the drift and the main
+lemma with `L' = L^2 + L`, the core, quasi-isometries, "Quasi-isometries follow one coordinate", Lemma `fp`, and the three corollaries.
+"Pieces" is only a sketch there; the full proof is on the proof page. Points of wording: say that `s_0 >= 1` may be assumed (Lemma 2.1
+asks for `s >= 1`); in Theorem D (ii) the existence of a filling uses `H_k(B;R) = 0`, its uniqueness `H_(k+1)(B;R) = 0`.
+
+*Credit to He.* The reviewer read He's paper (five pages, version 1.0). What the claim and the paper say about it is right: the closed walk
+is the same up to its starting point, the map to a circle and the constancy of the winding number are there, and condition 3 of He's
+Lemma 1 asks that each single map has finite distance from the identity. One addition is fair: He's Lemma 1 is stated for maps of
+`Z^k x (G wr Z)`, not only of `G wr Z`. It follows from the core if `Z^k` is counted among the parameters. None of the things listed as "not
+in it" is in it. He's proofs were not checked line by line.
+
+## The wider paper, 16 December 2026 (`paper-wide.tex`, sha256 a4f01e7bf302)
+
+Here a counter knows only a region `S_i`, and there are `n` counters whose regions cross in bounded sets. This covers `A wr Q` for every
+finitely generated `A != 1` and infinite `Q`. All theorems, lemmas, corollaries and their proofs are correct in this form. **One side
+remark in "Limits and questions" is false for the new definition** (see below); no proof uses it.
+
+- *Definition.* An address in `{1}` can be taken `n` times, as `N_D({1})` is bounded. It has to exist at every scale `s >= s_0`.
+- *Reading two counters.* `D` depends on `G`, `L`, `n`, `s` only, since `S_i`, `λ_i`, `z_i` are fixed for each `s` and `n`. The point
+  `g^-1 v(g)` lies in `N_D'(S_i)` and in `N_D'(S_j)`, so in a bounded set.
+- *Core.* `n = 2`; one scale for all steps. *Main lemma.* The scale `s` is fixed first, from `G`, `L`, `m`; then `m + 1` counters are
+  taken at this scale. For each counter the summand number `l` does not depend on `p^l`, and one of them is not 0. Two counters
+  share the same `l`, and this holds for all `p` at once. So `D` is uniform in `g` and `p`.
+- *Quasi-isometries.* `f(S_i)` is the new region; both "far" and "cross in bounded sets" pass through `f'`.
+- *Lemma `follow`, Lemma `fp`, Theorems A, B, C.* They use the main lemma, that `G` is infinite, and a single counter that is not 0.
+- *Theorem D (i).* `ω_i` vanishes on closed walks of length at most `t = 3s`, also for infinite `A`: a closed walk that meets `h_i` stays
+  in `U_i`, and `1` is not in `U_i`. The address has `D = s` for every `r`. `λ_i(z_i) = -1`. Two streets: for `u` in `U_i` the second
+  street gives `|f(u)| <= D`, because `U_i` does not meet `{1}` and `U_j`; this needs nothing about `D` and `d(h_i,h_j)`. Balls in `A`
+  and `Q` are finite, so the crossing is finite. For finite `A` each `S_i` is finite, so one counter is enough.
+- *Pieces.* The regions lie in `H`, and points of `H` that are close in `G` are close in `H`. Correct.
+- *Wreath products over `Z^k`.* `Z^n wr_(Z^k) Z^d = Z^(d-k) x (Z^n wr Z^k)`, and the subgroup of index `n` is right. For `k, k' >= 1` and
+  `n, n' >= 1` the corollary gives `d - k = d' - k'`, and the Følner function `N^(N^k)` gives `k`. In Dumoncel's thesis the question
+  asks for `d` and `k` only, with different `n` allowed. Remark 5.2 of arXiv:2502.01849 agrees with what is said about `n`
+  (read through a page-reading helper). Question 7.5 in arXiv:2409.20159v3 itself was not seen.
+- *Kapovich, Kleiner, Leeb.* The sentence on `A wr Z`, `A` finite, is right. In a space of type I (Definition 2.19 in arXiv:2410.05042)
+  a point inside a leaf separates two points of this leaf. Drutu and Sapir say in their introduction that groups with a law that are not
+  virtually cyclic have no cut points in any cone, and point to Corollary 6.14; its own text was not seen. Buildings are contractible.
+
+*The false remark.* "`(A wr Z) x Z` has large holes, but they have no address." With the new definition they do have one: compose the
+counter of `A wr Z` with the projection; it is an address in `{1} x Z`. What is true, with a short proof: let `c` generate the second
+factor, `s >= s_0 + 1`, and `λ(z) != 0` for an address in `S`. By (Prism) `c^n z ~ z` for all `n`, so all `c^n` lie in one `N_D(S)`. So any
+two such regions share a whole line up to a bounded distance, and the holes of the group do not "have addresses".
+
+## The wider paper, final version, 16 December 2026 (`paper-wide.tex`, sha256 fc3df6cd860c)
+
+Compared line by line with a4f01e7bf302. All changes are correct, and no proof was changed.
+
+- *The false remark* on `(A wr Z) x Z` is replaced by the true one. "At every scale `s >= s_0`" is added after the definition.
+- *Single factors.* Corollary I of arXiv:2502.01849v2 (seen through a page-reading helper): for infinite, finitely generated, virtually abelian
+  `A_1, A_2, B_1, B_2` the groups `A_1 wr B_1` and `A_2 wr B_2` are quasi-isometric if and only if `B_1` and `B_2` have the same growth degree. The paper
+  quotes it correctly. With the corollary on products it gives the classification that is claimed in these two cases.
+- *`Z^n wr_(Z^k) Z^d`.* Now "if and only if". "Only if": `d - k` by the corollary, `k` by Corollary I. "If": Remark 5.2 there. Erschler is not needed.
+- *Question 7.5* in version 3 was read by the author, not by the reviewer. Question 3.7.5 of the thesis asks for `d` and `k`, as the paper says.
+- *Cut points, Drutu-Sapir, the paragraph on the agents:* correct, as far as they concern this reviewer.
 
 ## Not checked
 
 - The proofs of the cited theorems (Brown, Eilenberg-Zilber, Eskin-Fisher-Whyte, Bux-Wortman, Bux-Köhl-Witzel, Sisto,
-  Buyalo-Dranishnikov-Schroeder), and Theorem B of Bux-Wortman in the paper itself.
+  Buyalo-Dranishnikov-Schroeder, Erschler, Drutu-Sapir, Gromov), and Theorem B of Bux-Wortman in the paper itself.
 - The other pages of the graph that the claim refers to, the section "Known before", and the open questions.
 
 VERDICT: correct
