@@ -1,8 +1,6 @@
 # Borsuk's question on homotopy domination
 
-Not finished, nothing here is a claim yet.
-
-K. Borsuk (*Theory of Retracts*, 1967, Ch. IX, Problem (12.7)), as quoted by D. Kołodziejczyk (arXiv:1411.1032, p. 1), asks whether two ANRs that homotopy dominate each other have the same homotopy type. We have not seen the book. The written proof that the answer is no, for finite complexes of dimension two, is `research/mutual-domination-without-homotopy-equivalence-dim-2.md`. The files in this folder are a draft of a formal proof.
+K. Borsuk (*Theory of Retracts*, 1967, Ch. IX, Problem (12.7)), as quoted by D. Kołodziejczyk (arXiv:1411.1032, p. 1), asks whether two ANRs that homotopy dominate each other have the same homotopy type. We have not seen the book. The written proof that the answer is no, for finite complexes of dimension two, is `research/mutual-domination-without-homotopy-equivalence-dim-2.md`. A formal proof that two such polyhedra exist, and so that the answer is no, is in the library, in `GroupApproximation/HomotopyDomination`. This folder holds copies of these files and the work on dimension two. The formal proof goes another way than the written one: the maps are given on loops and discs, and no homology is used.
 
 Namespace `GroupApproximation.HomotopyDomination`:
 
@@ -15,9 +13,9 @@ Namespace `GroupApproximation.HomotopyDomination`:
 - `Geometric`: the realization used here is homeomorphic to the space of a finite `Geometry.SimplicialComplex` in some `ℝⁿ`.
 - `Answer`: the two final statements, `polyhedraAnswer` and `not_borsukQuestion`.
 
-All parts are written. `Statement`, `Kill`, `Groups`, `Invariance`, `FinitePolyhedron` and `Geometric` compile, without `sorry`; `Assembly` and `Answer`, and with them the final statements, do not yet. No published theorem is assumed as a hypothesis.
+These eight files compile, without `sorry`. The final statements use only the axioms `propext`, `Classical.choice` and `Quot.sound`, and no published theorem is assumed as a hypothesis.
 
-The statements do not say which dimension the polyhedra have. That it can be two is in the written proof only.
+The statements do not say which dimension the polyhedra have. That it can be two is in the written proof only. A formal proof of this is being written: `Segments` and `Cells` cut the complex of a finite presentation into simplices with at most four corners. They have not been built yet and are not a claim.
 
 The files import `GroupApproximation.HopfDegreeOne` and `GroupApproximation.MutualRetracts`.
 
