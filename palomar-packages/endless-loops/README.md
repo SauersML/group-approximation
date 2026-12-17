@@ -1,7 +1,7 @@
 # Endless loops: two halves of an argument about random stirring in dimension three and higher (in work)
 
-Every edge of the grid Z^d carries an independent Poisson clock; when it rings, the two particles at its ends change
-places. After time β this gives a random permutation of Z^d. For d ≥ 5 and large β it almost surely has an infinite
+Every edge of the grid Z^d carries an independent Poisson clock of rate one; when it rings, the two particles at its ends
+change places. After time β this gives a random permutation of Z^d. For d ≥ 5 and large β it almost surely has an infinite
 cycle (D. Elboim and A. Sly, arXiv:2211.17023). This package is about d ≥ 3.
 
 **This is not a Lean proof that infinite cycles exist for d ≥ 3.** The package is in work and has two halves:

@@ -25,7 +25,7 @@ universe u
 /-- **Infinite cycles from the estimate in the cube.** If `MeshBound` holds in the dimension `d+1`,
 then for all large `β` the random stirring on `ℤ^(d+1)` almost surely has an infinite cycle. -/
 theorem infiniteCycles_of_meshBound (d : ℕ) (h : MeshBound d) : InfiniteCycles.{u} (d+1) :=
-  infiniteCycles (finiteCycleBound h (coinLaw d) (directedClocks d)
+  infiniteCycles d (finiteCycleBound d h (coinLaw d) (directedClocks d)
     (linesOnTheMesh d (oneRingPerRound d) (roundOnTheMesh d) (pathInARound (d+1))))
 
 end EndlessLoops

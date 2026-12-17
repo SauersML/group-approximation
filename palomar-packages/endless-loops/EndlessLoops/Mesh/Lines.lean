@@ -2,25 +2,26 @@ import EndlessLoops.Mesh.Statements
 import EndlessLoops.Mesh.LineStatements
 import ElboimSly.Foundations.Interchange.TrajProps
 import ElboimSly.Foundations.Interchange.RingTimes
+import ElboimSly.Frozen.Defs.EdgeInstMeasurableSingletonClass
 
 /-!
 # A finite cycle of the origin stays inside every large cube, on every fine mesh
 
 Fix one configuration of clocks for which the origin lies on a finite cycle. The line of the origin
 is a periodic function of time (`fwdTraj_periodic`), so it meets only finitely many sites, and they
-all lie in one cube (`exists_box`). We show that the line of the origin on the mesh follows it: at the
-beginning of every round both are at the same site, and in between the line on the mesh is at one of
-the two sites at which the round begins and ends.
+all lie in one cube (`exists_box`). The line of the origin on the mesh follows it: at the beginning
+of every round both are at the same site, and in between the line on the mesh is at one of the two
+sites at which the round begins and ends.
 
-For one round this is `line_in_round`. On a fine mesh the round contains at most one ring in the cube.
+For one round this is `line_in_round`. On a fine mesh a round has at most one ring in the cube.
 
 * A ring on an edge shows in the coin of exactly one of the two directions of this edge
   (`exists_direction_of_ring`, `not_both_directions`): the numbers of rings with the two directions
-  are whole numbers, and together they are one. Behind this is the fact that a good configuration has
-  no mass on an edge except at its rings (`measure_off_rings`).
-* The line of the stirring waits at its site until this ring, crosses the edge if it is at one of its
-  ends, and waits again (`path_after_ring`). Its new site lies in the inner cube because the whole line
-  does, so all edges there belong to the cube and none of them rings during the rest of the round.
+  are whole numbers, and together they are one. This uses that a good configuration has no mass on
+  an edge except at its rings (`measure_off_rings`).
+* The line of the stirring waits at its site until this ring, crosses the edge if it is at one of
+  its ends, and waits again (`path_after_ring`). Its new site lies in the inner cube because the
+  whole line does, so all edges there belong to the cube, and none of them rings again in this round.
 -/
 
 namespace EndlessLoops
@@ -48,8 +49,11 @@ lemma step_of_latticeAdj {D : ℕ} {x y : Fin D → ℤ} (h : ElboimSly.LatticeA
   unfold ElboimSly.LatticeAdj at h
   obtain ⟨j, hj⟩ : ∃ j, x j - y j ≠ 0 := by
     by_contra hn
-    have hn' : ∀ i, x i - y i = 0 := fun i => by_contra fun hi => hn ⟨i, hi⟩
-    rw [Finset.sum_eq_zero (fun i _ => by rw [hn' i, abs_zero])] at h
+    have hn' : ∀ i, x i - y i = 0 := fun i =>
+      Classical.byContradiction fun hi => hn ⟨i, hi⟩
+    have h0 : ∑ i, |x i - y i| = 0 :=
+      Finset.sum_eq_zero fun i _ => by rw [hn' i, abs_zero]
+    rw [h0] at h
     exact zero_ne_one h
   have hpos : 1 ≤ |x j - y j| := Int.one_le_abs hj
   have hsplit : |x j - y j| + ∑ i ∈ Finset.univ.erase j, |x i - y i| = ∑ i, |x i - y i| :=
@@ -58,7 +62,7 @@ lemma step_of_latticeAdj {D : ℕ} {x y : Fin D → ℤ} (h : ElboimSly.LatticeA
     Finset.sum_nonneg fun i _ => abs_nonneg _
   have h1 : |x j - y j| = 1 := by linarith
   refine ⟨j, ?_, fun k hk => ?_⟩
-  · rcases (abs_eq (zero_le_one' ℤ)).mp h1 with h2 | h2
+  · rcases (abs_eq zero_le_one).mp h1 with h2 | h2
     · right; linarith
     · left; linarith
   · have h2 : |x k - y k| ≤ ∑ i ∈ Finset.univ.erase j, |x i - y i| :=
@@ -192,7 +196,8 @@ lemma measure_off_rings {ν : Measure (ElboimSly.RingSpace D β)} (hν : ElboimS
   have hS : MeasurableSet (ElboimSly.ringSet ν g)ᶜ :=
     (ElboimSly.Interchange.ringSet_finite hν g).measurableSet.compl
   have hemb : MeasurableEmbedding
-      (Prod.mk g : AddCircle β → ElboimSly.Edge D × AddCircle β) := measurableEmbedding_prodMk_left g
+      (Prod.mk g : AddCircle β → ElboimSly.Edge D × AddCircle β) :=
+    measurableEmbedding_prodMk_left g
   obtain ⟨ρ, hρ⟩ : ∃ ρ : Measure (AddCircle β), ∀ A, MeasurableSet A →
       ρ A = ν (({g} : Set (ElboimSly.Edge D)) ×ˢ (A ∩ (ElboimSly.ringSet ν g)ᶜ)) := by
     refine ⟨(Measure.comap (Prod.mk g) ν).restrict (ElboimSly.ringSet ν g)ᶜ, fun A hA => ?_⟩
@@ -252,11 +257,15 @@ lemma exists_ring_of_one_le (hν : ElboimSly.Good (m.map Prod.snd)) {b : Bool}
     ∃ θ ∈ S, θ ∈ ElboimSly.ringSet (m.map Prod.snd) g := by
   by_contra hn
   have hS : S ⊆ (ElboimSly.ringSet (m.map Prod.snd) g)ᶜ := fun θ hθ hr => hn ⟨θ, hθ, hr⟩
+  have hsub : ({b} : Set Bool) ×ˢ (({g} : Set (ElboimSly.Edge D)) ×ˢ S) ⊆ Prod.snd ⁻¹'
+      (({g} : Set (ElboimSly.Edge D)) ×ˢ (ElboimSly.ringSet (m.map Prod.snd) g)ᶜ) := by
+    rintro ⟨b', g', θ⟩ ⟨-, hg, hθ⟩
+    exact (⟨hg, hS hθ⟩ : (g', θ) ∈ ({g} : Set (ElboimSly.Edge D)) ×ˢ
+      (ElboimSly.ringSet (m.map Prod.snd) g)ᶜ)
   have h0 : m (({b} : Set Bool) ×ˢ (({g} : Set (ElboimSly.Edge D)) ×ˢ S)) = 0 :=
-    measure_mono_null (fun p hp => (⟨hp.2.1, hS hp.2.2⟩ : p.2 ∈ ({g} : Set (ElboimSly.Edge D)) ×ˢ
-      (ElboimSly.ringSet (m.map Prod.snd) g)ᶜ)) (measure_off_rings_directed hν g)
+    measure_mono_null hsub (measure_off_rings_directed hν g)
   rw [h0] at h
-  exact not_le.mpr zero_lt_one h
+  exact absurd h (not_le.mpr (zero_lt_one : (0 : ℝ≥0∞) < 1))
 
 /-- If `θ₀` is the only possible ring of the edge `g` in `S`, then the mass over `S` is at `θ₀`. -/
 lemma one_le_at_ring (hν : ElboimSly.Good (m.map Prod.snd)) {b : Bool}
@@ -277,10 +286,9 @@ lemma one_le_at_ring (hν : ElboimSly.Good (m.map Prod.snd)) {b : Bool}
     · right
       exact (⟨hg, hr⟩ : (g', θ) ∈ ({g} : Set (ElboimSly.Edge D)) ×ˢ
         (ElboimSly.ringSet (m.map Prod.snd) g)ᶜ)
-  calc 1 ≤ m (({b} : Set Bool) ×ˢ (({g} : Set (ElboimSly.Edge D)) ×ˢ S)) := h
-    _ ≤ _ := measure_mono hsub
-    _ ≤ _ := measure_union_le _ _
-    _ = m {(b, (g, θ₀))} := by rw [measure_off_rings_directed hν g, add_zero]
+  have h1 := (h.trans (measure_mono hsub)).trans (measure_union_le _ _)
+  rw [measure_off_rings_directed hν g, add_zero] at h1
+  exact h1
 
 /-- A ring shows in the coin of one of the two directions of its edge. -/
 lemma exists_direction_of_ring {g : ElboimSly.Edge D} {S : Set (AddCircle β)} {θ : AddCircle β}
@@ -312,7 +320,7 @@ lemma exists_direction_of_ring {g : ElboimSly.Edge D} {S : Set (AddCircle β)} {
     · exact Or.inr (Set.mk_mem_prod (Set.mem_singleton _) hmem)
     · exact Or.inl (Set.mk_mem_prod (Set.mem_singleton _) hmem)
   rw [hmap, h2] at h1
-  exact not_le.mpr zero_lt_one h1
+  exact absurd h1 (not_le.mpr (zero_lt_one : (0 : ℝ≥0∞) < 1))
 
 /-- A single ring does not show in the coins of both directions. -/
 lemma not_both_directions (hν : ElboimSly.Good (m.map Prod.snd)) {b b' : Bool} (hne : b ≠ b')
@@ -330,16 +338,16 @@ lemma not_both_directions (hν : ElboimSly.Good (m.map Prod.snd)) {b b' : Bool} 
       Prod.snd ⁻¹' {(g, θ₀)} := by
     rintro p (hp | hp)
     · show p.2 = (g, θ₀)
-      rw [Set.mem_singleton_iff.mp hp]
+      exact congrArg Prod.snd (Set.mem_singleton_iff.mp hp)
     · show p.2 = (g, θ₀)
-      rw [Set.mem_singleton_iff.mp hp]
+      exact congrArg Prod.snd (Set.mem_singleton_iff.mp hp)
   have hle : m {(b, (g, θ₀))} + m {(b', (g, θ₀))} ≤ 1 := by
     rw [← measure_union hdis (measurableSet_singleton _)]
     exact ((measure_mono hsub).trans
       (Measure.le_map_apply measurable_snd.aemeasurable _)).trans (hν.2.2.1.1 g θ₀)
   have h3 : (1 : ℝ≥0∞) + 1 ≤ 1 := (add_le_add h1 h2).trans hle
   rw [one_add_one_eq_two] at h3
-  exact not_le.mpr ENNReal.one_lt_two h3
+  exact absurd h3 (not_le.mpr ENNReal.one_lt_two)
 
 end Rings
 
@@ -560,9 +568,9 @@ end Ticks
 
 /-! ## One round -/
 
-/-- **One round.** Let `f` be a line of the stirring during round `i`, inside the inner cube, and let
-the round contain at most one ring in the cube. Then the line on the mesh that begins the round at the
-site of `f` ends it at the site of `f`, and in between it is at one of these two sites. -/
+/-- **One round.** Let `f` be a line of the stirring during round `i`, inside the inner cube, and
+let the round contain at most one ring in the cube. Then the line on the mesh that begins the round
+at the site of `f` ends it at the site of `f`, and in between it is at one of these two sites. -/
 theorem line_in_round {d n k : ℕ} (hR : RoundOnTheMesh d) (hP : PathInARound (d+1)) {β : ℝ}
     [Fact (0 < β)] {m : Measure (Bool × ElboimSly.RingSpace (d+1) β)}
     (hν : ElboimSly.Good (m.map Prod.snd))
@@ -771,13 +779,13 @@ theorem linesOnTheMesh (d : ℕ) (h1 : OneRingPerRound d) (h2 : RoundOnTheMesh d
         refine ⟨q + 1, finRotate (k+1) j, ?_, hnext⟩
         calc i + 1 = q * (k+1) + k + 1 := by rw [hi, hjk]
           _ = (q + 1) * (k+1) + 0 := by ring
-          _ = _ := by rw [hv]
+          _ = (q + 1) * (k+1) + ((finRotate (k+1) j : Fin (k+1)) : ℕ) := by rw [hv]
       · have hv : ((finRotate (k+1) j : Fin (k+1)) : ℕ) = j.val + 1 :=
           (coe_finRotate j).trans (if_neg hj)
         refine ⟨q, finRotate (k+1) j, ?_, hnext⟩
         calc i + 1 = q * (k+1) + j.val + 1 := by rw [← hi]
           _ = q * (k+1) + (j.val + 1) := Nat.add_assoc _ _ _
-          _ = _ := by rw [hv]
+          _ = q * (k+1) + ((finRotate (k+1) j : Fin (k+1)) : ℕ) := by rw [hv]
   unfold Inside
   rintro ⟨N, hN⟩
   rw [← hπ₀] at hN
