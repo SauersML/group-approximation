@@ -5,6 +5,7 @@ kind: claim
 title: "Aldous's open problem on local weak limits and unimodularity is solved, by others: the answer is no, some unimodular random graphs are not local weak limits of finite graphs"
 distinct_from:
   typical-infinite-networks-have-no-finite-models: "That describes how large the set of counterexamples is. This page records the question, who answered it, and what is left of it."
+  unimodular-graphs-that-exclude-a-minor-are-limits: "That is a class of graphs for which the answer is yes."
   rigid-graphs-are-limits-iff-their-group-is-sofic: "That is a theorem on single graphs with many symmetries. It gives the second route here."
   openai-leavitt-unit-nonsofic: "That is about a group. Here the subject is random graphs; the group is an input of the second route."
 ---
@@ -41,11 +42,10 @@ What one can still ask is *which* unimodular graphs are limits. This is not on h
 
 - **Yes** for trees and for graphs with a treelike structure (treeable), and for graphs that fall into finite pieces after a few cuts (hyperfinite), as reported in the next two papers.
 - **Yes** for all planar graphs: H. Ishikura, *Tracks on planar complexes and soficity*, https://arxiv.org/abs/2606.08279.
-- **Yes** for graphs with one end that exclude a finite minor: O. Solé-Pi, *Minor-excluded graphs and soficity*, https://arxiv.org/abs/2508.06731.
-- **Open**, as far as we found: graphs that exclude a finite minor and have infinitely many ends. Solé-Pi conjectures yes.
+- **Yes** for all graphs that exclude a finite minor. For graphs with one end this is a theorem of O. Solé-Pi, *Minor-excluded graphs and soficity*, https://arxiv.org/abs/2508.06731, who conjectured the general case. It was named as open here until 2026-12-17; see `unimodular-graphs-that-exclude-a-minor-are-limits`, which uses Ishikura's theorem.
 - **No** for some graphs with three neighbours at each vertex in which all vertices, and even all directed edges, look alike: `a-cubic-symmetric-graph-is-not-a-limit-of-finite-graphs`. This was named as open here until 2026-12-17.
 - **How many are limits?** Among infinite networks of bounded degree the limits are a thin set: `typical-infinite-networks-have-no-finite-models`.
 
-The open point is named here so that nobody takes it for the question of Aldous.
+These points are named here so that nobody takes them for the question of Aldous.
 
 **Status (2026-12-16).** Record of the literature by an AI agent. Of the papers of 2024 and of Gelander's paper we read abstracts, introductions and the statements used, not the proofs. For the papers of Ishikura and Solé-Pi we saw only the abstracts and excerpts. Searched: this repository, the titles of OpenAI's manuscripts, and eight web searches.
