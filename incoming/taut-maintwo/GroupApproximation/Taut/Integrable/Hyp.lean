@@ -100,9 +100,7 @@ theorem isRightIntegrable_of_integrability (hI : IntegrabilityStatement.{u, u', 
   · have h1 := (hfi a).lintegral_lt_top
     rw [lintegral_smul_measure, smul_eq_mul] at h1
     have h2 : ∫⁻ x, ENNReal.ofReal ((wordNorm (T : Set B) (f (a • x) * ret a x * (f x)⁻¹) : ℝ) ^ p)
-        ∂domMeasure A B X m ≠ ∞ := fun h3 => by
-      rw [h3, ENNReal.mul_top ht0] at h1
-      exact lt_irrefl _ h1
+        ∂domMeasure A B X m ≠ ∞ := (ENNReal.lt_top_of_mul_ne_top_right h1.ne ht0).ne
     rw [← hmap]
     refine ne_top_of_le_ne_top h2 ((lintegral_map_le _ _).trans (lintegral_mono fun x => ?_))
     refine iInf₂_le_of_le (f (a • x) * ret a x * (f x)⁻¹) ⟨a • x, ?_⟩

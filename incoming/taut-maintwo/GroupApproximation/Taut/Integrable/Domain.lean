@@ -262,8 +262,10 @@ theorem smulInvariantMeasure_dom (hX : MeasurableSet X) :
   ext x
   refine ⟨fun h => ⟨a • x, h, rfl⟩, fun ⟨y, hy, hyx⟩ => ?_⟩
   have h4 : y = a • x := pt_injective hyx
-  rw [← h4]
-  exact hy
+  have h5 : a • x ∈ s := by
+    rw [← h4]
+    exact hy
+  exact h5
 
 /-- The action on the domain is ergodic. -/
 theorem ergodicSMul_dom (hX : MeasurableSet X) (he : IsErgodic A B m) :

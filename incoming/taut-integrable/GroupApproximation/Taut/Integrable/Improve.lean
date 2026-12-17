@@ -372,7 +372,7 @@ theorem exists_better (hsys : IsSystem S T c) (hδ : IsFourPointHyperbolic T δ)
         lam ^ q * (3 * τ) ^ q * ((S.card + 1) * C₀ * ε) + lam ^ q * (2 * R) ^ q * (τ * ε) := by
       ring
     rw [h5, h6]
-    linarith
+    linarith only [h1, h2, h3, h4]
 
 /-- **No large scale is tame** for a section that cannot be improved. The number `δ₀` does not
 depend on the section. -/
