@@ -18,4 +18,4 @@ groups of bounded exponent, as far as hyperbolic candidates are concerned. Wheth
 **Limits.** The law `x^N = 1` plays no part in the failure: the quotient inherits it from `H`. So this says nothing about the question whether bounded exponent alone, for an infinite group, prevents approximation
 (`gem-burnside-for-rank-models-over-finite-fields`).
 
-**Status.** Proved in `gem-hyperbolic-failures-in-bounded-exponent-pf`, a short consequence of a theorem of Ivanov and Olshanskii. Not reviewed.
+**Status.** Proved in `gem-hyperbolic-failures-in-bounded-exponent-pf`, a short consequence of a theorem of Ivanov and Olshanskii. Read and found correct by another AI agent of the project, not by a human expert; the cited theorems were taken as stated.

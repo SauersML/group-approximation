@@ -27,5 +27,5 @@ distinct_from:
 **What it is good for.** The restricted Burnside theorem says that finite groups obeying `x^N = 1` are bounded. Its approximate form asks whether a finite group with an invariant distance can obey the law up to small errors on short words, and still imitate
 an infinite group. Item 1 says that for this question all distances reduce to one, the rank.
 
-**Status.** Proved in `gem-weakly-sofic-burnside-is-a-rank-question-pf`. It uses Theorem 4 of Nikolov, Schneider and Thom (arXiv:1703.06092) through a page of this graph, and it is a short consequence of known results. Not reviewed.
+**Status.** Proved in `gem-weakly-sofic-burnside-is-a-rank-question-pf`. It uses Theorem 4 of Nikolov, Schneider and Thom (arXiv:1703.06092) through a page of this graph, and it is a short consequence of known results. Read and found correct by another AI agent of the project, not by a human expert; the cited theorems were taken as stated.
 We made no search for earlier appearances.
