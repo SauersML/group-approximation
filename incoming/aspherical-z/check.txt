@@ -1,3 +1,0 @@
-# aspherical-z, 2026-12-17 04:52: Closed aspherical manifolds with a degree-one self-map that is not injective on the fundamental group, in every large dimension
-GroupApproximation.Aspherical.ExchangeAnswer GroupApproximation.Aspherical.answerIn_of_exchange
-GroupApproximation.Aspherical.LargeAnswer GroupApproximation.Aspherical.answerIn_of_row GroupApproximation.Aspherical.largeAnswer GroupApproximation.Aspherical.not_asphericalHopfQuestion
