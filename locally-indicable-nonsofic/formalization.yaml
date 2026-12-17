@@ -25,7 +25,6 @@ project:
     Pestov's survey. The formal proof uses Mathlib and Lean's three standard axioms only. AI agents,
     directed by the author, found the argument and wrote the Lean proof and all text, this abstract
     included. No human expert has reviewed this work.
-  # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -45,10 +44,13 @@ sources:
           direction
     note: >-
       Made on 16 December 2026 and published on the same day in the public repository
-      SauersML/group-approximation, with a written proof. On that day we searched arXiv,
+      SauersML/group-approximation, with a written proof on the main branch
+      (research/locally-indicable-not-hyperlinear-from-a-free-group-proof.md, and the test in
+      research/nonhyperlinear-by-copies-of-a-perfect-group.md). On that day we searched arXiv,
       MathOverflow, zbMATH, DataCite, the Palomar registry, OpenAI's list of results, several
       preprint and solver sites, and the papers that cite Kielak and Sun and 17 related papers. No
-      earlier answer was found, and no left-orderable group that was proved before not to be sofic.
+      earlier answer was found, and no left-orderable group that was proved before not to be sofic. A
+      last search on the finished text, by another AI agent on the same day, gave the same.
       MathSciNet and Google Scholar were not searched. A search can miss
       work, and this is not a certification of priority.
 
@@ -64,6 +66,29 @@ sources:
       The list 𝒫 contains left orderability and local indicability. With the theorem here, the second
       case holds for both. The definition of left-orderable is taken from this paper. Not used in the
       proof.
+
+  - title: The strong Atiyah and Lück approximation conjectures for one-relator groups
+    authors: [Andrei Jaikin-Zapirain, Diego López-Álvarez]
+    year: 2018
+    type: paper
+    id: https://arxiv.org/abs/1810.12135
+    location: "Introduction; Math. Ann. 376 (2020), 1741-1793"
+    relationship: background
+    note: >-
+      "All the previous instances of both conjectures concerned groups which are known to be sofic. This
+      is not the case of locally indicable groups." An older statement of the question. Not used in the
+      proof.
+
+  - title: Approximations of groups, characterizations of sofic groups, and equations over groups
+    authors: [Lev Glebsky]
+    year: 2017
+    type: paper
+    id: https://arxiv.org/abs/1506.06940
+    location: "J. Algebra 477 (2017), 147-162"
+    relationship: background
+    note: >-
+      Goldbring, Kunnawalkam Elayavalli and Lodha credit the alternative for the class of all groups to
+      Glebsky (their Remark 1.3.8). Not opened; cited from there.
 
   - title: Agrarian and ℓ²-Betti numbers of locally indicable groups, with a twist
     authors: [Dawid Kielak, Bin Sun]
@@ -159,7 +184,8 @@ sources:
     location: "arXiv version 1, Theorem A"
     relationship: background
     note: >-
-      A torsion-free hyperbolic group that is not sofic. The paper does not discuss local
+      A torsion-free hyperbolic group that is not sofic. By its acknowledgments Sandhu
+      obtained the construction with AI on 7 October 2026. The paper does not discuss local
       indicability; we know no answer in print to whether the group has this property.
       Not used in the proof.
 
@@ -184,7 +210,28 @@ sources:
     relationship: background
     note: >-
       Theorem 14 is a lemma of the same shape as our lemma on trees, for left orders in the place of
-      homomorphisms to the integers.
+      homomorphisms to the integers. The first condition of our lemma tame_hnn is "left relatively convex"
+      in the sense of this paper, and the second is close to Theorem 5 and Remark 6.
+
+  - title: The subgroups of a free product of two groups with an amalgamated subgroup
+    authors: [A. Karrass, D. Solitar]
+    year: 1970
+    type: paper
+    location: "Theorem 9; Trans. Amer. Math. Soc. 150 (1970), 227-255"
+    relationship: background
+    note: >-
+      Local indicability passes to graphs of groups with cyclic edge groups. Not opened; cited from
+      Fisher, Gardam and Sánchez-Peralta, Section 5.
+
+  - title: On locally indicable groups
+    authors: [James Howie]
+    year: 1982
+    type: paper
+    location: "Theorem 4.2, on one-relator products; Math. Z. 180 (1982), 445-461"
+    relationship: background
+    note: >-
+      Generalizes the theorem of Karrass and Solitar. Not opened; cited from Fisher, Gardam and
+      Sánchez-Peralta, Section 5.
 
   - title: Stable finiteness and combination theorems for Hughes-free embeddings
     authors: [Sam P. Fisher, Giles Gardam, Pablo Sánchez-Peralta]
@@ -226,6 +273,26 @@ sources:
     note: >-
       Among them are torsion-free groups. Their proper subgroups are cyclic, so they are not locally
       indicable. Not used in the proof.
+
+  - title: Permutation stability of the integral special linear group and applications
+    authors: [Andreas Thom]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2612.24298
+    relationship: background
+    note: >-
+      Further groups that are not sofic, 15 December 2026, among them Deligne's central extension of
+      Sp(2g, Z) for g >= 5. They contain infinite groups with property (T), so they are not locally
+      indicable. Not used in the proof.
+
+  - title: The dyadic de Cornulier-Thom group is hyperlinear and nonsofic
+    authors: [Peter Burton, Kate Juschenko]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2612.02968
+    relationship: background
+    note: >-
+      A hyperlinear group that is not sofic. Not used in the proof.
 
   - title: A conditional construction of a nonhyperlinear group and the centralizer problem
     authors: [Andreas Thom]
@@ -383,7 +450,21 @@ sources:
     note: >-
       The result that Antolín, Dicks and Šunić generalize. Not opened.
 
-related_formalizations: []
+related_formalizations:
+  - id: https://github.com/openai/ten-proofs
+    relationship: independent
+    note: >-
+      Lean proof by OpenAI that a group that is not sofic exists (NonSoficGroup.lean). Not used here.
+  - id: https://github.com/peterburton1728/hyperlinear-not-sofic
+    relationship: independent
+    note: >-
+      Lean proof, in a repository of Peter Burton, of a countable group that is hyperlinear and not sofic
+      (PALOMAR-2026-11-26-000010). Not used here.
+  - id: https://github.com/Apsiape/hyperbolic-group-not-sofic
+    relationship: independent
+    note: >-
+      Lean core of the proof by Seth Douglas and Nidhal Mghirbi that a torsion-free hyperbolic group of
+      OpenAI is not sofic. Not used here.
 
 status:
   scope: >-
@@ -471,8 +552,8 @@ acknowledgements: >-
   the method goes back to that of OpenAI and of G. Kun and A. Thom. Groups that are not hyperlinear were
   found by J. Liu and by V. Alekseev, J. Liu and A. Thom, after a conditional construction by A. Thom.
   The alternative that is decided here is due to I. Goldbring, S. Kunnawalkam Elayavalli and Y. Lodha
-  (2020), and the question about locally indicable groups is taken from a paper of D. Kielak and B. Sun
-  (2024). The notions are
+  (2020), for the class of all groups they credit L. Glebsky. The question about locally indicable groups
+  was put by A. Jaikin-Zapirain and D. López-Álvarez (2018) and by D. Kielak and B. Sun (2024). The notions are
   due to G. Higman, R. G. Burns and V. W. D. Hale (locally indicable), M. Gromov and B. Weiss (sofic), and
   A. Connes and F. Rădulescu (hyperlinear); the form used here is from V. G. Pestov's survey. That
   sofic groups are hyperlinear is due to G. Elek and E. Szabó. The proof uses the minimax theorem of
@@ -480,7 +561,9 @@ acknowledgements: >-
   extensions of G. Higman, B. H. Neumann and H. Neumann with the lemma of J. L. Britton (in Mathlib by
   C. Hughes), and groups that act on trees, after J.-P. Serre and H. Bass; a similar lemma on trees is
   due to Y. Antolín, W. Dicks and Z. Šunić, after W. Dicks and Z. Šunić and I. M. Chiswell; other
-  conditions are due to S. P. Fisher, G. Gardam and P. Sánchez-Peralta. Similar
+  conditions are due to A. Karrass and D. Solitar, J. Howie, and S. P. Fisher, G. Gardam and P.
+  Sánchez-Peralta. Splitting one homomorphism into two that commute is known from the mitotic and binate
+  groups of G. Baumslag, E. Dyer and A. Heller, K. Varadarajan and A. J. Berrick. Similar
   constructions with wreath products are due to B. H. Neumann and H. Neumann, and with recursions
   to V. Nekrashevych and others. Built on Lean 4 and Mathlib, with the work of all their contributors.
   We claim no approval by anybody cited here.
