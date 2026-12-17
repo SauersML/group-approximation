@@ -1,7 +1,0 @@
-# dye-cheap, 2026-12-17 06:16: Cheap steps do not add up: integrable orbit equivalence for a concave rate is not transitive
-GroupApproximation.Dye.FolnerTowerLimit NoQuantitativeDye.FolnerTower.hasOdometerOrbits NoQuantitativeDye.exists_action_of_relation
-GroupApproximation.Dye.Walks NoQuantitativeDye.Walk.exists_follows NoQuantitativeDye.follows_odometer
-GroupApproximation.Dye.TwoWalks NoQuantitativeDye.Scales.odometer_long NoQuantitativeDye.Scales.long_short NoQuantitativeDye.Scales.typ_eq_typeAt
-GroupApproximation.Dye.Matching NoQuantitativeDye.exists_matching NoQuantitativeDye.Matching.measureReal_bad_le
-GroupApproximation.Dye.Step NoQuantitativeDye.Matching.agree_le
-GroupApproximation.Dye.CheapSteps NoQuantitativeDye.cheapStepsDoNotAddUp NoQuantitativeDye.cheapStepsDoNotAddUp_rpow

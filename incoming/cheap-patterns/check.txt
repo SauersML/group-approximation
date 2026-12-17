@@ -1,2 +1,0 @@
-# cheap-patterns, 2026-12-17 05:59: Patterns with few common letters, from cubic polynomials over a finite field
-GroupApproximation.Dye.Patterns NoQuantitativeDye.exists_patterns
