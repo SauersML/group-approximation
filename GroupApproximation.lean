@@ -6076,6 +6076,17 @@ import GroupApproximation.HopfDegreeOne.SubspaceHomology
 import GroupApproximation.HopfDegreeOne.Tests
 import GroupApproximation.HopfDegreeOne.Tietze
 import GroupApproximation.HopfDegreeOne.Triangulate
+import GroupApproximation.JewettKrieger.Action
+import GroupApproximation.JewettKrieger.Averages
+import GroupApproximation.JewettKrieger.Circle
+import GroupApproximation.JewettKrieger.Fixed
+import GroupApproximation.JewettKrieger.Generators
+import GroupApproximation.JewettKrieger.Links
+import GroupApproximation.JewettKrieger.Main
+import GroupApproximation.JewettKrieger.Necessary
+import GroupApproximation.JewettKrieger.PingPong
+import GroupApproximation.JewettKrieger.Statement
+import GroupApproximation.JewettKrieger.Torus
 import GroupApproximation.KassabovPak.Basic
 import GroupApproximation.KassabovPak.Cheeger
 import GroupApproximation.KassabovPak.Free
