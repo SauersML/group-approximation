@@ -4,15 +4,19 @@ import GroupApproximation.Aspherical.PermHomology
 /-!
 # The quotient of an acyclic space by an acyclic group
 
-**Theorem** (`isZero_homology_quotient`).  Let `Q` act on `E` such that `p : E → X` is the covering
-map to the quotient.  If `E` is path connected with `H_i(E; ℤ) = 0` for `i > 0`, and
-`H_i(Q; ℤ) = 0` for `i > 0`, then `H_i(X; ℤ) = 0` for `i > 0`.
+Let `Q` act on `E` such that `p : E → X` is the covering map to the quotient, and let `E` be path
+connected with `H_i(E; ℤ) = 0` for `i > 0`.
+
+* `isZero_homology_quotient_of_isZero`: if `H_i(Q; ℤ) = 0` for one `i > 0`, then `H_i(X; ℤ) = 0` for
+  the same `i`.
+* `isZero_homology_quotient`: if `H_i(Q; ℤ) = 0` for all `i > 0`, then `H_i(X; ℤ) = 0` for all `i > 0`.
 
 The proof is a shift of dimension and needs no spectral sequence.  The chains of `E` are permutation
 modules of free `Q`-sets, so they have no homology in positive degree, and
-`… → C₁(E) → C₀(E) → ℤ → 0` is exact.  So the module of cycles of any degree has no homology in
-positive degree, as `ℤ` has none (`ker_acyclic`).  Therefore a cycle of `E` that becomes zero in `X`
-is a sum of differences `q z - z`, where the `z` are cycles and not only chains.
+`… → C₁(E) → C₀(E) → ℤ → 0` is exact.  So if the homology of `Q` vanishes in degree `i + n + 1`, that of
+the module of cycles of degree `n` vanishes in degree `i`, for `i > 0` (`ker_shift`).  And if
+`H_(n+1)(Q; ℤ) = 0`, then a cycle of degree `n` in `E` that becomes zero in `X` is a sum of differences
+`q z - z`, where the `z` are cycles and not only chains.
 
 Now let `c` be a cycle in `X`.  Lift it to a chain `c'` of `E`.  The boundary of `c'` becomes zero
 in `X`, so it is a sum of differences `q z - z` of cycles `z = ∂ b`.  Subtract the `q b - b` from
@@ -52,24 +56,27 @@ abbrev kerRep {A B : Rep.{0} k G} (f : A ⟶ B) : Rep.{0} k G :=
 def diffs {A B : Rep.{0} k G} (f : A ⟶ B) : Submodule k A :=
   Submodule.span k {y | ∃ (g : G) (z : A), f.hom z = 0 ∧ y = A.ρ g z - z}
 
-/-- **Shift of dimension.**  Let `q : A → M` be onto, with the same kernel as `f`.  If `A` and `M`
-have no homology in positive degree, then the kernel has none.  An element of the kernel that is a
-sum of differences in `A` is a sum of differences of elements of the kernel. -/
-theorem ker_acyclic {A B M : Rep.{0} k G} (f : A ⟶ B) (q : A ⟶ M) (hq : Function.Surjective q.hom)
-    (hfq : ∀ a, q.hom a = 0 ↔ f.hom a = 0) (hA : IsAcyclicRep A) (hM : IsAcyclicRep M) :
-    IsAcyclicRep (kerRep f) ∧
-      ∀ x : A, f.hom x = 0 → x ∈ Coinvariants.ker A.ρ → x ∈ diffs f := by
+/-- **Shift of dimension.**  Let `q : A → M` be onto, with the same kernel as `f`, and let `A` have no
+homology in positive degree.  If the homology of `M` vanishes in degree `n + 2`, then that of the kernel
+vanishes in degree `n + 1`.  If it vanishes in degree `1`, then an element of the kernel that is a sum
+of differences in `A` is a sum of differences of elements of the kernel. -/
+theorem ker_shift {A B M : Rep.{0} k G} (f : A ⟶ B) (q : A ⟶ M) (hq : Function.Surjective q.hom)
+    (hfq : ∀ a, q.hom a = 0 ↔ f.hom a = 0) (hA : IsAcyclicRep A) :
+    (∀ n, IsZero (groupHomology M (n + 2)) → IsZero (groupHomology (kerRep f) (n + 1))) ∧
+      (IsZero (groupHomology M 1) →
+        ∀ x : A, f.hom x = 0 → x ∈ Coinvariants.ker A.ρ → x ∈ diffs f) := by
   let i : kerRep f ⟶ A := Rep.subtype A (LinearMap.ker f.hom.toLinearMap) (le_comap_ker f)
   let S : ShortComplex (Rep.{0} k G) := ShortComplex.mk i q
     (Rep.hom_ext (IntertwiningMap.ext (LinearMap.ext fun x ↦ (hfq x.1).2 x.2)))
   have hS : S.ShortExact := shortExact_of_elements (S := S) (fun _ _ h ↦ Subtype.ext h)
     (fun b hb ↦ ⟨⟨b, (hfq b).1 hb⟩, rfl⟩) hq
-  refine ⟨fun n ↦ ?_, fun x hx hxA ↦ ?_⟩
+  refine ⟨fun n hM ↦ ?_, fun hM x hx hxA ↦ ?_⟩
   · haveI := epi_δ_of_isZero hS (n + 1) (hA n)
-    exact IsZero.of_epi (groupHomology.δ hS (n + 1 + 1) (n + 1) rfl) (hM (n + 1))
+    exact IsZero.of_epi (groupHomology.δ hS (n + 1 + 1) (n + 1) rfl) hM
   · -- the coinvariants of the kernel inject
+    have hM' : IsZero (groupHomology M (0 + 1)) := hM
     haveI h1 : Mono (groupHomology.map (MonoidHom.id G) i 0) :=
-      (mapShortComplex₁_exact hS (rfl : 0 + 1 = 1)).mono_g ((hM 0).eq_of_src _ _)
+      (mapShortComplex₁_exact hS (rfl : 0 + 1 = 1)).mono_g (hM'.eq_of_src _ _)
     have h2 : (Rep.coinvariantsFunctor k G).map i =
         (H0Iso (kerRep f)).inv ≫ groupHomology.map (MonoidHom.id G) i 0 ≫ (H0Iso A).hom := by
       rw [map_id_comp_H0Iso_hom, Iso.inv_hom_id_assoc]
@@ -90,14 +97,15 @@ theorem ker_acyclic {A B M : Rep.{0} k G} (f : A ⟶ B) (q : A ⟶ M) (hq : Func
     exact h7 ((Coinvariants.mk_eq_zero _).1 h5)
 
 /-- The case of an exact sequence `A → B → C`. -/
-theorem ker_acyclic_of_exact {A B C : Rep.{0} k G} (f : A ⟶ B) (g : B ⟶ C)
-    (h : ∀ b, g.hom b = 0 ↔ ∃ a, f.hom a = b) (hA : IsAcyclicRep A)
-    (hg : IsAcyclicRep (kerRep g)) : IsAcyclicRep (kerRep f) ∧
-      ∀ x : A, f.hom x = 0 → x ∈ Coinvariants.ker A.ρ → x ∈ diffs f := by
+theorem ker_shift_of_exact {A B C : Rep.{0} k G} (f : A ⟶ B) (g : B ⟶ C)
+    (h : ∀ b, g.hom b = 0 ↔ ∃ a, f.hom a = b) (hA : IsAcyclicRep A) :
+    (∀ n, IsZero (groupHomology (kerRep g) (n + 2)) → IsZero (groupHomology (kerRep f) (n + 1))) ∧
+      (IsZero (groupHomology (kerRep g) 1) →
+        ∀ x : A, f.hom x = 0 → x ∈ Coinvariants.ker A.ρ → x ∈ diffs f) := by
   let q : A ⟶ kerRep g := Rep.ofHom
     ⟨f.hom.toLinearMap.codRestrict (LinearMap.ker g.hom.toLinearMap) fun a ↦ (h _).2 ⟨a, rfl⟩,
       fun γ ↦ LinearMap.ext fun a ↦ Subtype.ext (Rep.hom_comm_apply f γ a)⟩
-  refine ker_acyclic f q (fun b ↦ ?_) (fun a ↦ ?_) hA hg
+  refine ker_shift f q (fun b ↦ ?_) (fun a ↦ ?_) hA
   · obtain ⟨a, ha⟩ := (h b.1).1 b.2
     exact ⟨a, Subtype.ext ha⟩
   · exact ⟨fun h1 ↦ congrArg Subtype.val h1, fun h1 ↦ Subtype.ext h1⟩
@@ -150,47 +158,56 @@ theorem augment_eq_zero_iff (c : Chain 0 E) :
   · rintro ⟨b, rfl⟩
     exact total_bdry b
 
-theorem augment_acyclic (hfree : ∀ (q : Q) (e : E), q • e = e → q = 1)
-    (hQ : IsAcyclicRep (Rep.trivial ℤ Q ℤ)) :
-    IsAcyclicRep (kerRep (augment Q C(Simp 0, E))) ∧
-      ∀ x : Chain 0 E, (augment Q C(Simp 0, E)).hom x = 0 →
-        x ∈ Coinvariants.ker (perm Q C(Simp 0, E)).ρ → x ∈ diffs (augment Q C(Simp 0, E)) := by
-  refine ker_acyclic _ (augment Q C(Simp 0, E)) (fun m ↦ ?_) (fun _ ↦ Iff.rfl)
-    (isAcyclicRep_perm hfree 0) hQ
+theorem augment_shift (hfree : ∀ (q : Q) (e : E), q • e = e → q = 1) :
+    (∀ i, IsZero (groupHomology (Rep.trivial ℤ Q ℤ) (i + 2)) →
+      IsZero (groupHomology (kerRep (augment Q C(Simp 0, E))) (i + 1))) ∧
+      (IsZero (groupHomology (Rep.trivial ℤ Q ℤ) 1) →
+        ∀ x : Chain 0 E, (augment Q C(Simp 0, E)).hom x = 0 →
+          x ∈ Coinvariants.ker (perm Q C(Simp 0, E)).ρ → x ∈ diffs (augment Q C(Simp 0, E))) := by
+  refine ker_shift _ (augment Q C(Simp 0, E)) (fun m ↦ ?_) (fun _ ↦ Iff.rfl)
+    (isAcyclicRep_perm hfree 0)
   obtain ⟨x⟩ := (inferInstance : Nonempty E)
   refine ⟨(Finsupp.single (ContinuousMap.const _ x) m : Chain 0 E), ?_⟩
   change Finsupp.linearCombination ℤ (fun _ : C(Simp 0, E) ↦ (1 : ℤ)) (Finsupp.single _ m) = m
   rw [Finsupp.linearCombination_single, smul_eq_mul, mul_one]
 
-theorem bdryRep_acyclic (hfree : ∀ (q : Q) (e : E), q • e = e → q = 1)
-    (hQ : IsAcyclicRep (Rep.trivial ℤ Q ℤ))
+theorem bdryRep_shift (hfree : ∀ (q : Q) (e : E), q • e = e → q = 1)
     (hE : ∀ i : ℕ, 0 < i → IsZero (Homology i E)) (n : ℕ) :
-    IsAcyclicRep (kerRep (bdryRep Q E n)) ∧
-      ∀ x : Chain (n + 1) E, (bdryRep Q E n).hom x = 0 →
-        x ∈ Coinvariants.ker (perm Q C(Simp (n + 1), E)).ρ → x ∈ diffs (bdryRep Q E n) := by
+    (∀ i, IsZero (groupHomology (Rep.trivial ℤ Q ℤ) (i + n + 3)) →
+      IsZero (groupHomology (kerRep (bdryRep Q E n)) (i + 1))) ∧
+      (IsZero (groupHomology (Rep.trivial ℤ Q ℤ) (n + 2)) →
+        ∀ x : Chain (n + 1) E, (bdryRep Q E n).hom x = 0 →
+          x ∈ Coinvariants.ker (perm Q C(Simp (n + 1), E)).ρ → x ∈ diffs (bdryRep Q E n)) := by
   induction n with
   | zero =>
-    exact ker_acyclic_of_exact _ _ augment_eq_zero_iff (isAcyclicRep_perm hfree 1)
-      (augment_acyclic hfree hQ).1
+    have h := ker_shift_of_exact (bdryRep Q E 0) (augment Q C(Simp 0, E)) augment_eq_zero_iff
+      (isAcyclicRep_perm hfree 1)
+    exact ⟨fun i hi ↦ h.1 i ((augment_shift hfree).1 (i + 1) hi),
+      fun h2 ↦ h.2 ((augment_shift hfree).1 0 h2)⟩
   | succ n ih =>
-    exact ker_acyclic_of_exact _ _ (bdryRep_eq_zero_iff hE n) (isAcyclicRep_perm hfree (n + 2)) ih.1
+    have h := ker_shift_of_exact (bdryRep Q E (n + 1)) (bdryRep Q E n) (bdryRep_eq_zero_iff hE n)
+      (isAcyclicRep_perm hfree (n + 2))
+    refine ⟨fun i hi ↦ h.1 i (ih.1 (i + 1) ?_), fun h2 ↦ h.2 (ih.1 0 ?_)⟩
+    · rwa [show i + 1 + n + 3 = i + (n + 1) + 3 by omega]
+    · rwa [show 0 + n + 3 = n + 1 + 2 by omega]
 
-/-- **A boundary that is a sum of differences of chains is a sum of differences of boundaries.** -/
+/-- **A boundary that is a sum of differences of chains is a sum of differences of boundaries**, if the
+homology of the group vanishes one degree higher. -/
 theorem mem_span_of_mem_ker (hfree : ∀ (q : Q) (e : E), q • e = e → q = 1)
-    (hQ : IsAcyclicRep (Rep.trivial ℤ Q ℤ))
-    (hE : ∀ i : ℕ, 0 < i → IsZero (Homology i E)) (n : ℕ) (c : Chain (n + 1) E)
+    (hE : ∀ i : ℕ, 0 < i → IsZero (Homology i E)) (n : ℕ)
+    (hQ : IsZero (groupHomology (Rep.trivial ℤ Q ℤ) (n + 1))) (c : Chain (n + 1) E)
     (h : bdry n c ∈ Coinvariants.ker (perm Q C(Simp n, E)).ρ) :
     bdry n c ∈ Submodule.span ℤ {y : Chain n E | ∃ (q : Q) (b : Chain (n + 1) E),
       y = permRho Q C(Simp n, E) q (bdry n b) - bdry n b} := by
   cases n with
   | zero =>
-    refine Submodule.span_mono ?_ ((augment_acyclic hfree hQ).2 (bdry 0 c) (total_bdry c) h)
+    refine Submodule.span_mono ?_ ((augment_shift hfree).2 hQ (bdry 0 c) (total_bdry c) h)
     rintro _ ⟨q, z, hz, rfl⟩
     obtain ⟨b, rfl⟩ := exists_bdry_of_total_eq_zero z hz
     exact ⟨q, b, rfl⟩
   | succ n =>
     refine Submodule.span_mono ?_
-      ((bdryRep_acyclic hfree hQ hE n).2 (bdry (n + 1) c) (bdry_bdry c) h)
+      ((bdryRep_shift hfree hE n).2 hQ (bdry (n + 1) c) (bdry_bdry c) h)
     rintro _ ⟨q, z, hz, rfl⟩
     obtain ⟨b, rfl⟩ := (isZero_homology_iff n).1 (hE (n + 1) n.succ_pos) z hz
     exact ⟨q, b, rfl⟩
@@ -302,14 +319,13 @@ end Lifts
 
 /-! ## 4. The theorem -/
 
-/-- **Quotients of acyclic spaces.**  Let `Q` act on a path connected space `E` without homology in
-positive degrees, such that `p : E → X` is a quotient covering with group `Q`.  If `Q` has no homology
-in positive degrees, then `X` has none. -/
-theorem isZero_homology_quotient {Q E X : Type} [Group Q] [TopologicalSpace E] [TopologicalSpace X]
+/-- **Quotients of acyclic spaces, one degree at a time.**  Let `Q` act on a path connected space `E`
+without homology in positive degrees, such that `p : E → X` is a quotient covering with group `Q`.  If
+the homology of `Q` vanishes in one positive degree, then so does that of `X`. -/
+theorem isZero_homology_quotient_of_isZero {Q E X : Type} [Group Q] [TopologicalSpace E] [TopologicalSpace X]
     [MulAction Q E] {p : E → X} (hp : IsQuotientCoveringMap p Q) (hc : PathConnectedSpace E)
-    (hE : ∀ i : ℕ, 0 < i → IsZero (Homology i E))
-    (hQ : IsAcyclicRep (Rep.trivial ℤ Q ℤ)) (i : ℕ) (hi : 0 < i) :
-    IsZero (Homology i X) := by
+    (hE : ∀ i : ℕ, 0 < i → IsZero (Homology i E)) (i : ℕ) (hi : 0 < i)
+    (hQ : IsZero (groupHomology (Rep.trivial ℤ Q ℤ) i)) : IsZero (Homology i X) := by
   haveI := hp.toContinuousConstSMul
   have hfree : ∀ (q : Q) (e : E), q • e = e → q = 1 := fun q e h ↦ by
     obtain ⟨U, hU, h1⟩ := hp.disjoint e
@@ -322,7 +338,7 @@ theorem isZero_homology_quotient {Q E X : Type} [Group Q] [TopologicalSpace E] [
   obtain ⟨c, rfl⟩ := pushChain_surjective hp.isCoveringMap hp.surjective P (fun _ ↦ rfl) z
   -- the boundary of the lift is a sum of differences of boundaries
   have h1 : pushChain n P (bdry n c) = 0 := by rw [pushChain_bdry, hz]
-  have h2 := mem_span_of_mem_ker hfree hQ hE n c
+  have h2 := mem_span_of_mem_ker hfree hE n hQ c
     (mem_ker_of_pushChain_eq_zero hp P (fun _ ↦ rfl) (bdry n c) h1)
   -- so it is the boundary of a chain that becomes zero
   let T : Submodule ℤ (Chain n E) := (LinearMap.ker (pushChain (n + 1) P)).map (bdry n)
@@ -341,6 +357,17 @@ theorem isZero_homology_quotient {Q E X : Type} [Group Q] [TopologicalSpace E] [
   have h5 : bdry n (c - b) = 0 := by rw [map_sub, hbc, sub_self]
   obtain ⟨w, hw⟩ := (isZero_homology_iff n).1 (hE (n + 1) n.succ_pos) (c - b) h5
   exact ⟨pushChain (n + 2) P w, by rw [← pushChain_bdry, hw, map_sub, hb', sub_zero]⟩
+
+/-- **Quotients of acyclic spaces.**  Let `Q` act on a path connected space `E` without homology in
+positive degrees, such that `p : E → X` is a quotient covering with group `Q`.  If `Q` has no homology
+in positive degrees, then `X` has none. -/
+theorem isZero_homology_quotient {Q E X : Type} [Group Q] [TopologicalSpace E] [TopologicalSpace X]
+    [MulAction Q E] {p : E → X} (hp : IsQuotientCoveringMap p Q) (hc : PathConnectedSpace E)
+    (hE : ∀ i : ℕ, 0 < i → IsZero (Homology i E))
+    (hQ : IsAcyclicRep (Rep.trivial ℤ Q ℤ)) (i : ℕ) (hi : 0 < i) :
+    IsZero (Homology i X) := by
+  obtain ⟨n, rfl⟩ : ∃ n, i = n + 1 := ⟨i - 1, by omega⟩
+  exact isZero_homology_quotient_of_isZero hp hc hE (n + 1) hi (hQ n)
 
 end
 

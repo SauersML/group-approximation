@@ -5381,6 +5381,7 @@ import GroupApproximation.Aspherical.CubeSimplex
 import GroupApproximation.Aspherical.Cut
 import GroupApproximation.Aspherical.CutTransport
 import GroupApproximation.Aspherical.CyclicFibre
+import GroupApproximation.Aspherical.CyclicQuotient
 import GroupApproximation.Aspherical.Cylinder
 import GroupApproximation.Aspherical.Davis
 import GroupApproximation.Aspherical.DoubleCone
@@ -5392,6 +5393,7 @@ import GroupApproximation.Aspherical.Extension
 import GroupApproximation.Aspherical.Fan
 import GroupApproximation.Aspherical.FanChart
 import GroupApproximation.Aspherical.FanCone
+import GroupApproximation.Aspherical.FiniteCopies
 import GroupApproximation.Aspherical.Fold
 import GroupApproximation.Aspherical.FreeAction
 import GroupApproximation.Aspherical.GaugeAtlas

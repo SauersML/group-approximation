@@ -1,4 +1,0 @@
-# aspherical-i, 2026-12-17 00:52: Quotients of acyclic spaces one degree at a time, infinite cyclic groups, finitely many copies
-GroupApproximation.Aspherical.Bridge GroupApproximation.Aspherical.isZero_homology_quotient_of_isZero GroupApproximation.Aspherical.isZero_homology_quotient
-GroupApproximation.Aspherical.CyclicQuotient GroupApproximation.Aspherical.isZero_groupHomology_of_infinite_cyclic GroupApproximation.Aspherical.isZero_homology_quotient_of_infinite_cyclic
-GroupApproximation.Aspherical.FiniteCopies GroupApproximation.Aspherical.isZero_homology_prod_finite
