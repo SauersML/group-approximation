@@ -39,4 +39,6 @@ for `G(0,x)`, and the Poincare inequality gives an upper bound, both in terms of
 - `planted.c`, `planted_all.sh`, `planted_check.py`: is the mean of `<s_0 s_x>^2` for fair signs at most that for signs with weight `Zhat`? No violation on 3 to 5 points (search with rounding, with a control), and yes at five exact points of the graph of attempt 5.
 - `temps.py`: the temperatures that the mean over `h` would give for couplings `+-1`.
 - `threshold.c`: from which `n` on is the mean of `<s_0 s_x>^2` with weight `Zhat^n` above the one for fair signs? On 4 points somewhere between 0.25 and 0.5.
+- `bridge.md`, `bridge_check.py`: proof of the same order for all graphs that have no minor `W_4` once the bond `0x` is added; its steps at 150,000 random strengths.
+- `five_bonds.py`: exact counterexamples when some products of signs are fixed, and for `<s_S>` with its sign. `steps_check.py`: exact counterexample for interactions of more than two spins and `|g|`.
 - `convex.c`: the same for all increasing convex functions of `|<s_0 s_x>|` and `n = 1`: no violation on 3 to 5 points, with a control; and the threshold `1 - 2^-k` for `k` double bonds in series.

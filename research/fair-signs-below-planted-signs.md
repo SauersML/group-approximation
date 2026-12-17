@@ -6,7 +6,7 @@ root: true
 title: "In a symmetric Ising spin glass on any graph, correlations are weaker for fair signs than for planted signs"
 ---
 
-**OPEN in general; proved for all series-parallel graphs.** It would give upper bounds for the temperature below which spin glass order is possible. It gives no transition. *(Search of 17 December 2026 for the flip inequality: this comparison was not found; it was not searched for by itself.)*
+**OPEN in general; proved whenever the graph together with the bond `0x` has no minor `W_4`** (wheel with four spokes), for example for all bonds on 4 points and for all graphs with at most two independent cycles. It would give upper bounds for the temperature below which spin glass order is possible. It gives no transition. *(Search of 17 December 2026 for the flip inequality: this comparison was not found; it was not searched for by itself.)*
 
 ## Statement
 
@@ -18,7 +18,13 @@ Notation of [the flip inequality](spin-glass-flip-inequality.md): a finite graph
 
 **What it would give.** For planted signs the mean of `g²` is at most the probability that `0` and `x` are joined in percolation with probabilities `τ_e`, on every graph: Abbe and Boix-Adserà, [arXiv:1806.03227](https://arxiv.org/abs/1806.03227), and Polyanskiy and Wu, [arXiv:1806.04195](https://arxiv.org/abs/1806.04195) *(as reported by another AI agent from abstracts and excerpts)*. The same bound would hold for fair signs. For couplings `±1` this excludes spin glass order for `T > 1.135` on `Z²` and for `T` above about 1.83 on `Z³`.
 
-## Proof for series-parallel graphs
+## What is proved
+
+* **Graphs without a wheel.** The stronger statement holds if the graph with the bond `0x` added has no minor `W_4`. Proof: `experiments/spin-glass-small-graphs-2026-12-17/bridge.md`. *(By hand, by an AI agent; read line by line and found correct by a second one.)* It has two parts. *Substitution:* if the statement holds for a graph at all strengths, it still holds after bonds are replaced by pieces with two ends for which it holds. *The bridge:* it holds for the square with one diagonal between two opposite corners.
+* **So a smallest counterexample has at least 5 points,** and with the bond `0x` it is 3-connected. The next cases are the wheel with four spokes without one spoke or without one rim bond, `0` and `x` being the ends of the missing bond.
+* **The base case** is the next section: graphs that are series-parallel with `0` and `x` as the two ends.
+
+## Proof for graphs that are series-parallel with 0 and x as the two ends
 
 Build the graph from single bonds by joining pieces in series and in parallel; `0` and `x` are its two ends. The stronger statement holds, by induction. For a single bond `|g| = u` and there is nothing to show. Let two pieces have correlations `a, b` and sums `Ẑ_1, Ẑ_2`. The laws of `a` and `b` are symmetric and independent, also given `|a|, |b|, Ẑ_1, Ẑ_2`: flip the signs of all bonds of one piece at the point `0`.
 
@@ -33,7 +39,7 @@ Build the graph from single bonds by joining pieces in series and in parallel; `
 * By the induction hypothesis for the first piece, then for the second, `E Ẑ_1 Ẑ_2 H(α,β) ≥ E H(α,β)`.
 * `(α+β)/(1+αβ) ≥ |α−β|/(1−αβ)`, so moving weight from the second value to the first raises the mean: `H(α,β) ≥ ½ φ( (α+β)/(1+αβ) ) + ½ φ( |α−β|/(1−αβ) )`, and the mean of the right side is `E φ(|g|)`. ∎
 
-*(By hand, by an AI agent, not yet read by a second one.)*
+*(By hand, by an AI agent; read by a second one and found correct.)*
 
 ## The exponent 1 is sharp
 
@@ -43,11 +49,19 @@ So moving the weight slowly from fair to planted cannot work, and neither can an
 
 ## Evidence for general graphs
 
-A search with rounding over all strengths on 3, 4 and 5 points, all bonds present, found nothing against the stronger question (`convex.c`, functions `(|g| − c)_+` for all `c`); with the sides exchanged it finds violations at once. The question with `g²` holds exactly at five points of a graph with a double bond (`planted_check.py`).
+On 3 and 4 points the stronger statement is proved, see above. On 5 points a search with rounding over all strengths, all bonds present, found nothing against it (`convex.c`, functions `(|g| − c)_+` for all `c`); with the sides exchanged it finds violations at once. *This is weak evidence:* a search of the same kind for attempt 17 found no violation either, and there is one. The question with `g²` holds exactly at five points of a graph with a double bond (`planted_check.py`).
 
 A warning: by the abstract of Pei, [doi:10.5281/zenodo.25026035](https://doi.org/10.5281/zenodo.25026035) (9 December 2026), planted signs do not dominate fair ones for some other quantities on a cycle of four. So the proof has to use that `g` belongs to two points.
 
 ## Paths
 
 1. **One more bond at a time.** Let `Ẑ', b, c, d` be the sum and the correlations `⟨s_e⟩, ⟨s_0 s_x⟩, ⟨s_e s_0 s_x⟩` without the bond `e`. Replacing its fair sign by the planted one, when all others are planted, changes the mean of `g²` by `2u² E Ẑ' b (d − bc)(c − u²bd)/(1 − u²b²)²`. This is the formula of the flip inequality with `Ẑ'` in place of `Ẑ'²`. *It can be negative for a single bond:* the inequality for each flip pattern is false for exponents below 2. So the bonds have to be taken in a good order, or all together. *Killed if* for some graph every order has a negative step.
-2. **Star and triangle.** Series and parallel steps preserve the convex order. If the step from a star to a triangle also does, all graphs follow that can be reduced in this way, among them all planar ones with `0` and `x` on one face. *Killed by* one star or triangle for which the order fails after the step. It needs a form of the statement for three marked points, which is not written down yet.
+2. **The wheel.** Prove the stronger statement for `W_4` without a spoke and without a rim bond. A point with three bonds of strengths `p, q, u` may be summed out: it becomes a triangle whose strengths do not depend on the signs and whose product of signs is always `+`. So these cases are about 4 points with one or two triangles without frustration. *Killed by* one choice of strengths.
+
+## Attempts
+
+The numbers continue those of [the page on the phase transition](edwards-anderson-spin-glass-has-a-phase-transition.md).
+
+16. **The statement for signs that are uniform on a subgroup.** The star step leads to signs with some products fixed to `+`. The natural general statement would be: `E g² · E Ẑ ≤ E Ẑ g²` for signs uniform on any subgroup of `{±1}^E` that contains all flips at single points. *It breaks here:* **false**, already on a series-parallel graph. Take a bond of strength `1/2` between `0` and `x`, a bond of strength `1/10` between `0` and `y`, and five bonds of strength `1/2` between `y` and `x`; the signs are uniform on the patterns whose product over all seven bonds is `+`. Then the fair mean of `g²` is 0.25729 and the planted one 0.25616 (exact, `five_bonds.py`). With all signs fair the statement is true for this graph. So a proof that sums out points has to use more than the group: the fixed products there belong to triangles.
+17. **One statement for `g` with its sign.** Let `S` be a set of bonds and `ε_S` the product of their signs. If the mean of `ε_S ⟨s_S⟩` over fair signs were always at most its value for planted signs, `∏_(e in S) u_e`, and the same held on subgroups, then two copies with common signs would give the open bound `E g² ≤ E N²/E Ẑ²` at once. *It breaks here:* **false** for five parallel bonds, `S` all of them. For small `u` the term of degree 5 in `tanh` gives `16u⁵` in place of `u⁵`; for `u = 1/2` the values are 0.0843 and 0.03125 (exact, `five_bonds.py`). It is true for one or two bonds in `S`. This is also what drives attempt 16.
+18. **Interactions of more than two spins.** The stronger statement can be written for products of any number of spins, all signs fair. *It breaks here:* false for `φ(t) = t`; an exact example with 13 interactions and three independent sign products is in `steps_check.py` (planted/fair = 0.990). For `φ(t) = t²` this example is no counterexample. So the stronger statement needs that the bonds have two ends.
