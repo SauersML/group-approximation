@@ -50,7 +50,7 @@ exists n such that <<g^n>> is free". Delzant's own text has not been looked up.)
   this is Magnus' theorem).
 - So `x` is not in `N_k` for some `k`. Any `g != 1` in this `N_k` will do. QED
 
-This section was rewritten after the review and has not been read by a second person.
+This section has been read by the same second AI agent: correct, if Delzant's theorem is as quoted. The reviewer did not look up the quotation.
 
 ## Attempts
 
