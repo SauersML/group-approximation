@@ -43,9 +43,9 @@ What one can still ask is *which* unimodular graphs are limits. This is not on h
 - **Yes** for all planar graphs: H. Ishikura, *Tracks on planar complexes and soficity*, https://arxiv.org/abs/2606.08279.
 - **Yes** for graphs with one end that exclude a finite minor: O. Solé-Pi, *Minor-excluded graphs and soficity*, https://arxiv.org/abs/2508.06731.
 - **Open**, as far as we found: graphs that exclude a finite minor and have infinitely many ends. Solé-Pi conjectures yes.
-- **Open here:** is there a graph with three neighbours at each vertex, in which all vertices look alike, that is unimodular and not a limit?
+- **No** for some graphs with three neighbours at each vertex in which all vertices, and even all directed edges, look alike: `a-cubic-symmetric-graph-is-not-a-limit-of-finite-graphs`. This was named as open here until 2026-12-17.
 - **How many are limits?** Among infinite networks of bounded degree the limits are a thin set: `typical-infinite-networks-have-no-finite-models`.
 
-We do not work on the two open points now. They are named here so that nobody takes them for the question of Aldous.
+The open point is named here so that nobody takes it for the question of Aldous.
 
 **Status (2026-12-16).** Record of the literature by an AI agent. Of the papers of 2024 and of Gelander's paper we read abstracts, introductions and the statements used, not the proofs. For the papers of Ishikura and Solé-Pi we saw only the abstracts and excerpts. Searched: this repository, the titles of OpenAI's manuscripts, and eight web searches.
