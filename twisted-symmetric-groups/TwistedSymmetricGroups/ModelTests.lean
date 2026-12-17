@@ -132,7 +132,7 @@ lemma isMagic_permMatrix (n : ℕ) : IsMagic (permMatrix n) where
 /-- `S_n` is a quantum permutation group on `n` points. -/
 theorem isQuantumPermutationAlgebra (n : ℕ) :
     IsQuantumPermutationAlgebra (FunctionAlgebra (Equiv.Perm (Fin n))) := by
-  refine ⟨n, permMatrix n, isMagic_permMatrix n, fun i j => ?_, fun i j => ?_, ?_⟩
+  refine ⟨n, permMatrix n, ⟨isMagic_permMatrix n, fun i j => ?_, fun i j => ?_⟩, ?_⟩
   · refine tensor_ext fn fun g h => ?_
     rw [evalTwo_comul, map_sum, Finset.sum_eq_single (h j)]
     · rw [evalTwo_tmul, fn_permMatrix, fn_permMatrix, fn_permMatrix, if_pos (rfl : h j = h j),
@@ -164,7 +164,7 @@ theorem isQuantumPermutationAlgebra (n : ℕ) :
 
 /-- All conditions of the question hold together for `C(S_n)`. -/
 example (n : ℕ) : IsFiniteQuantumGroup (FunctionAlgebra (Equiv.Perm (Fin n))) ∧
-    IsTwistOfSymmetricGroup n (FunctionAlgebra (Equiv.Perm (Fin n))) ∧
+    IsTwistOfGroup (Equiv.Perm (Fin n)) (FunctionAlgebra (Equiv.Perm (Fin n))) ∧
     IsQuantumPermutationAlgebra (FunctionAlgebra (Equiv.Perm (Fin n))) :=
   ⟨isFiniteQuantumGroup, ⟨_, _, _, isFunctionAlgebra, isTwistOf_self⟩,
     isQuantumPermutationAlgebra n⟩
@@ -180,6 +180,36 @@ example : ¬ IsMagic (fun _ _ : Fin 1 => (0 : ℂ)) := fun h => by
 example : ¬ IsQuantumPermutationAlgebra
     (KleinTwist (kleinPair (Function.Embedding.refl (Fin 7)))) :=
   not_isQuantumPermutationAlgebra _
+
+/-- Every quantum group has the trivial action: all points are fixed. -/
+example {H : Type} [Ring H] [HopfAlgebra ℂ H] (m : ℕ) :
+    IsAction fun i j : Fin m => if i = j then (1 : H) else 0 where
+  magic :=
+    { row := fun i j k => by
+        rcases eq_or_ne j k with rfl | h
+        · by_cases h' : i = j <;> simp [h']
+        · by_cases h' : i = j
+          · subst h'
+            simp [h]
+          · simp [h', h]
+      col := fun i j k => by
+        rcases eq_or_ne i k with rfl | h
+        · by_cases h' : i = j <;> simp [h']
+        · by_cases h' : i = j
+          · subst h'
+            simp [h, h.symm]
+          · simp [h', h]
+      row_sum := fun i => by simp
+      col_sum := fun i => by simp }
+  comul_eq i j := by
+    rw [Finset.sum_eq_single i]
+    · by_cases h : i = j <;> simp [h, Algebra.TensorProduct.one_def]
+    · intro k _ hk
+      simp [Ne.symm hk]
+    · intro h
+      exact absurd (Finset.mem_univ i) h
+  counit_eq i j := by
+    by_cases h : i = j <;> simp [h]
 
 /-- The functions on a group with one element are not the function algebra of a group with two
 elements: the dimensions differ. -/

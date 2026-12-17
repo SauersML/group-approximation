@@ -1,6 +1,6 @@
 {
   "challenge_module": "TwistedSymmetricGroups.Challenge",
   "solution_module": "TwistedSymmetricGroups.Solution",
-  "theorem_names": ["TwistedSymmetricGroups.main_result"],
+  "theorem_names": ["TwistedSymmetricGroups.twisted_alternatingGroup_acts_trivially", "TwistedSymmetricGroups.twisted_symmetricGroup_acts_through_sign", "TwistedSymmetricGroups.not_banicaBichonCollinsQuestion"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }
