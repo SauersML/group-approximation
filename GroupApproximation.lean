@@ -6724,6 +6724,12 @@ import GroupApproximation.NearGrowth.Growth
 import GroupApproximation.NearGrowth.Main
 import GroupApproximation.NearGrowth.Space
 import GroupApproximation.NearGrowth.UpperBound
+import GroupApproximation.NetworkMemory.Average
+import GroupApproximation.NetworkMemory.Cut
+import GroupApproximation.NetworkMemory.Dichotomy
+import GroupApproximation.NetworkMemory.Erase
+import GroupApproximation.NetworkMemory.Hold
+import GroupApproximation.NetworkMemory.Statement
 import GroupApproximation.PerfectOrGuessing.Algebra
 import GroupApproximation.PerfectOrGuessing.Blocks
 import GroupApproximation.PerfectOrGuessing.Compress
