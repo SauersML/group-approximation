@@ -1,6 +1,24 @@
 # incoming/cobordism
 
-Not built yet, not part of the library, nothing here is a claim.
+**Statement only. Nothing here is a claim that it is proved.** Not built yet, not part of the library.
 
-Aim: the exact statement of the cobordism hypothesis in Lean 4 with Mathlib, for every dimension n, with nothing assumed, and then as much of the
-proof as can honestly be done. `PLAN.md` says what exists, which definitions are used and why, whom they come from, and how large the work is.
+Aim: the exact statement of the cobordism hypothesis (framed, for every dimension n, for every symmetric monoidal (∞,n)-category) in Lean 4 with Mathlib, with nothing assumed. `CobordismHypothesis n` in `Statement.lean` is a proposition, not a theorem. A proof is not planned here for now.
+
+| File | Content |
+| --- | --- |
+| `Index.lean` | finite pointed sets, the simplicial circle, multi-indices |
+| `InfCat.lean` | weak equivalences, injectively fibrant presheaves, symmetric monoidal (∞,n)-categories |
+| `Dualizable.lean` | adjunctions with explicit simplices, fully dualizable objects |
+| `Bord.lean` | framed bordisms with cut points, the presheaf `Bord n`, the point |
+| `Statement.lean` | mapping spaces, evaluation at the point, the statement |
+| `CheckInfCat.lean` | checks: `IsWeakEq` on sets is bijectivity; every commutative monoid is an example |
+
+Still to come: checks for `Dualizable.lean` and for `Bord.lean`, among them the case n = 1 with values in a commutative monoid.
+
+`PLAN.md` says what exists, which definitions are used and why, whom they come from, and how large the work is.
+
+## What to look at when reading the statement
+
+* **Bordisms with cut points.** The manifold is given over all of `ℝⁿ`, and the cut points only mark where one bordism ends and the next begins. Calaque and Scheimbauer (arXiv:1509.08906, Section 6.2.3) state that this version is equivalent to their version with intervals and leave the details to the reader. Until that is written out, the statement here is the cobordism hypothesis for the version with cut points.
+* **`Bord n` is not shown to be an (∞,n)-category.** This is not needed for the statement: maps into an injectively fibrant presheaf compute the derived mapping space from any presheaf.
+* **Strict simplices in `AdjData`.** The adjunction equations are written with strict equalities of simplices, which is harmless for injectively fibrant presheaves. This is an argument on paper, not a theorem in these files.
