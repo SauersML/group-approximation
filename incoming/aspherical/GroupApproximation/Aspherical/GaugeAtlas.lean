@@ -157,7 +157,6 @@ theorem ev_of_isPotential {γ : C(I, X)} {h : I → G} (H : A.IsPotential γ h) 
     obtain ⟨i, hi, c, hc⟩ := H t₀
     have h0 : h t₀ = c * A.k i (γ t₀) := hc.self_of_nhds
     filter_upwards [hc, A.eventually_ev_seg γ t₀ hi] with t h1 h2
-    change h t * (A.transport.ev (seg γ 0 t))⁻¹ = h t₀ * (A.transport.ev (seg γ 0 t₀))⁻¹
     rw [h1, h2, h0]
     group
   have e : h 0 * (A.transport.ev (seg γ 0 0))⁻¹ = h 1 * (A.transport.ev (seg γ 0 1))⁻¹ :=

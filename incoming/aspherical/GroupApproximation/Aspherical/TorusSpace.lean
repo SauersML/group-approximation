@@ -293,6 +293,7 @@ noncomputable def turnHomeo (h : Turnable A y) :
     change Function.update (Function.update f.1.1 y ((f.1.1 y).1, -1)) y
       ((Function.update f.1.1 y ((f.1.1 y).1, -1) y).1, kap (sig (f.1.1 y).2)) = f.1.1
     rw [Function.update_self, Function.update_idem, kap_sig (h.unit _ f.1.2) f.2]
+    exact Function.update_eq_self y f.1.1
   continuous_toFun := by
     have h1 : Continuous fun q : AtWall A y × ℝ ↦ q.1.1.1 :=
       continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst)
@@ -420,7 +421,7 @@ noncomputable def wallRetract (S : WallShape G A B y) : Retract (AtWall A y) B w
   i := ⟨fun b ↦ ⟨⟨Function.update b.1 y (1, -1), S.add b.1 b.2⟩, by
       change (Function.update b.1 y (1, -1) y).2 = -1
       rw [Function.update_self]⟩,
-    ((continuous_subtype_val.update y continuous_const).subtype_mk _).subtype_mk _⟩
+    by exact ((continuous_subtype_val.update y continuous_const).subtype_mk _).subtype_mk _⟩
   r := S.forgetMap.comp ⟨Subtype.val, continuous_subtype_val⟩
   H := ⟨fun q ↦ ⟨⟨Function.update q.2.1.1 y ((1 - (q.1 : ℝ)) * (q.2.1.1 y).1 + q.1, -1),
       S.deepen _ q.2.1.2 q.2.2 _ (depth_mix ((S.torus _ q.2.1.2).1 y).2.1 q.1).1
