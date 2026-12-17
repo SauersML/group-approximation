@@ -72,7 +72,59 @@ Status paragraph describes this check correctly.
 - Whether the statement is known, and all credits and quotations on the claim page.
 - No formal proof exists or was looked at, and no example was computed.
 
+---
+
+# Second review
+
+VERDICT: correct
+REVIEWER: ref-counting
+PROVER: mix-shuffles
+
+# Review: exclusion on expanders has cutoff from the worst start
+
+17 December 2026. Read by hand as an attack, line by line:
+- `exclusion-on-expanders-has-cutoff.md` sha256 4c46024f7ee9072490728ec7ce356d5e1184539f7e74bee929244d2c3665b332
+- `exclusion-on-expanders-has-cutoff.md` sha256 a55869add8fde7e9e4b6c509e55a94727eebf4039011562da804414f09f3d127 (the same page with one more line of credit, Hermon and Pymar 2020; either version is accepted)
+- `exclusion-on-expanders-has-cutoff-proof.md` sha256 c98e79674cd04bd725eb9997a5234e4f3eee7493335c9c3e1d6c028cf1b114bb
+
+**Result: theorem, proposition and both cases of the lower half are correct as stated,** given Oliveira's inequality on the shapes (N-k,k) with some universal constant, and Friedman's theorem. I found no step that breaks. I did not open the review of mix-diameter.
+
+## The energy bound
+- **Step 1.** The identity with the angles is exact; the angle changes by at most pi/(2(R-1)); the error is pi^2/(8(R-1)^2) k|f|^2. Right.
+- **Step 2.** phi vanishes when a card has a neighbour among the others, so the missing terms (x outside B, y in B) are zero and E_1 is the full energy of h_B. Condition (1) turns the sum of h_B into a sum over fewer than kV places. Right, also for k = 1.
+- **Step 3.** 2 eps(1-kappa) - kappa(1-eps) = eps(2-kappa) - kappa. Both exponents in (2) are at most -eta_1/4. tau >= eta_1, because eps(1-eps) <= 1/4 and 2-kappa >= 1. So nu and T depend on eta_1 and N only, not on k. (a), (b), (c) are right.
+- **Step 4.** The weight w_B is the same set function before and after the move, because B does not change; this is why it has to be defined on B too. Exchanging omega and omega^xy gives (3). Integration by parts has no term from s = 0, because x is not in B. The last sum in (4) has the right sign. A card with psi != 0 has another card within R-1, so w_B >= c_R.
+- **Step 5.** For two neighbouring cards both distances are 1, so both weights are 1, and every pair is counted once from each side. (6) is the exact difference. If a < m, then b >= m^2/a > m. The bound A_x >= H(A_y - e_1) uses only paths that reach y before time u, and m <= Hb + e_2 splits at the same event. The main terms add up to (ab - m^2)(1 + A_x/m). Right. The loss is at most k e_3, because the rows of P have sum 1.
+- **Step 6.** 1 - eps = 2(1-kappa)/(2-kappa) - eta_1. Order R, u, N_0; none depends on k or on f. Right.
+
+## Transitivity
+Used in case 1 of the lower half only, and named there. In step 5 it would give a = b >= m; the strong Markov argument replaces this. Nothing else in the upper half needs it.
+
+## All starts at once
+X_k(A,0) = dim S^k is an equality for every A, because S_N acts transitively on the patterns and S^k occurs once. So the bound is the same number for all starts and all a. Layers above N^(1-c): exponent c - c_0(1+delta) < 0. Layers below: exponent at most -3c delta/4. Both sums tend to 0. Right.
+
+## The lower half
+- **One pattern.** 1 - 4/Q(A) needs no condition on the network. Right.
+- **Transitive.** The variances of the invariant Gaussian vector are equal by transitivity. E of (sum|xi|)^2 - (2N/pi) sum xi^2 is not negative, and xi != 0 almost surely, so such a vector exists. The sum over the a largest values is at least min(a/N, 1-a/N) times the positive part, for a below and above the number of positive values. Q(A) >= rho^2 N^delta/(2 pi). Right.
+- **Close to Ramanujan.** Follows from the theorem and Corollary 2 of the two-colour page; the total variation distance decreases in time, so (1-delta)/2 t_rel log N is covered. Right.
+- **Friedman's theorem** is used only for the second largest eigenvalue, at most 2 sqrt(d-1) + o(1) with probability tending to 1. The other direction is Serre's theorem, proved on the two-colour page.
+
+## Claim page
+- The remark on the full deck is right: (2-kappa)^2 <= 4(1+delta)(1-kappa) means kappa^2 <= 4 delta (1-kappa).
+- The first version (a1b98c61) named one reader, said that a search was missing, and described the theorem of Hermon, Kozma and Salez as one about polynomial growth. All three are changed; the statement of the theorem is the same. A second look at version 2 of arXiv:2609.31187 by a helper agrees with the new description: N max_i P_t(i,i) bounded for t = u t_rel, each u > 0; tori and transitive graphs of bounded degree and polynomially large diameter; colours down to N^(1-o(1)); the sentence on expanders and the hypercube as quoted; o(sqrt N) particles for the work in preparation.
+- Possible without new work: the lower half also holds if each colour has N^(1-o(1)) cards, since only rho^2 N^delta -> infinity (case 1) and rho^2 M -> infinity (case 2) are used.
+
+- After the version 572cac81 two places changed, checked by script: a credit for Haoran Zhu's earlier paper on two colours, and the list of what was searched. A helper read the abstract: at most 34 times the one-particle time at error eps/k, on every finite connected graph with symmetric rates; "This settles a conjecture of Oliveira". So the order t_rel log N was known, and the page says so.
+- Hermon and Pymar (2020) had O(log n log log n) on expanders before that, by their abstract.
+
+## Not checked
+Novelty: two short web searches and the text of arXiv:2609.31187 v2 showed no statement about cutoff for exclusion on expanders; this is not a thorough search. Zhu's text, Friedman's text, the in-house proof of Oliveira's inequality. Nothing was computed. The older transitive pages were not read, since this version replaces them.
+
+---
+
 ## Names and versions on main
 
-- `exclusion-on-expanders-has-cutoff`: sha256 `a1b98c61c9cf2546b181ac9eef0192f591453b92e7e4bbc7936564a9f7c4861e`
+- `exclusion-on-expanders-has-cutoff`: sha256 `4c46024f7ee9072490728ec7ce356d5e1184539f7e74bee929244d2c3665b332`
 - `exclusion-on-expanders-has-cutoff-proof`: sha256 `c98e79674cd04bd725eb9997a5234e4f3eee7493335c9c3e1d6c028cf1b114bb`
+
+The first reviewer read the claim page before its last changes (`a1b98c61c9cf`), which concern the number of readers, what was searched, the description of the paper by Hermon, Kozma and Salez with a quotation, and credits to earlier work. The theorem and the proof are the same.
