@@ -1,6 +1,6 @@
 # Borsuk's question on homotopy domination
 
-K. Borsuk (*Theory of Retracts*, 1967, Ch. IX, Problem (12.7)), as quoted by D. Kołodziejczyk (arXiv:1411.1032, p. 1), asks whether two ANRs that homotopy dominate each other have the same homotopy type. We have not seen the book. The written proof that the answer is no, for finite complexes of dimension two, is `research/mutual-domination-without-homotopy-equivalence-dim-2.md`. A formal proof that two such polyhedra exist, and so that the answer is no, is in the library, in `GroupApproximation/HomotopyDomination`. This folder holds copies of these files and the work on dimension two. The formal proof goes another way than the written one: the maps are given on loops and discs, and no homology is used.
+K. Borsuk (*Theory of Retracts*, 1967, Ch. IX, Problem (12.7)), as quoted by D. Kołodziejczyk (arXiv:1411.1032, p. 1), asks whether two ANRs that homotopy dominate each other have the same homotopy type. We have not seen the book. The written proof that the answer is no, for finite complexes of dimension two, is `research/mutual-domination-without-homotopy-equivalence-dim-2.md`. A formal proof that two such polyhedra exist, also in dimension two, and so that the answer is no, is in the library, in `GroupApproximation/HomotopyDomination`. This folder holds copies of these files. The formal proof goes another way than the written one: the maps are given on loops and discs, and no homology is used.
 
 Namespace `GroupApproximation.HomotopyDomination`:
 
@@ -13,9 +13,19 @@ Namespace `GroupApproximation.HomotopyDomination`:
 - `Geometric`: the realization used here is homeomorphic to the space of a finite `Geometry.SimplicialComplex` in some `ℝⁿ`.
 - `Answer`: the two final statements, `polyhedraAnswer` and `not_borsukQuestion`.
 
-These eight files compile, without `sorry`. The final statements use only the axioms `propext`, `Classical.choice` and `Quot.sound`, and no published theorem is assumed as a hypothesis.
+Dimension two:
 
-The statements do not say which dimension the polyhedra have. That it can be two is in the written proof only. A formal proof of this is being written: `Segments` and `Cells` cut the complex of a finite presentation into simplices with at most four corners. They have not been built yet and are not a claim.
+- `StatementDimTwo`: the statement; every simplex has at most three corners.
+- `Segments`, `Cells`: the complex of a finite presentation, cut into simplices with at most four corners.
+- `Nerve`: a union of closed convex sets is homotopy equivalent to the complex of given corners.
+- `Collapse`: tetrahedra with a free side are pushed in from there.
+- `DimTwo`: the complex of a finite presentation is homotopy equivalent to a finite simplicial complex of dimension at most two.
+- `GeometricDim`: its polyhedron in `ℝⁿ` has the same dimension.
+- `AnswerDimTwo`: the final statement, `polyhedraAnswerDimTwo`.
+
+These sixteen files compile, without `sorry`. The final statements use only the axioms `propext`, `Classical.choice` and `Quot.sound`, and no published theorem is assumed as a hypothesis.
+
+The statements do not say which fundamental groups the polyhedra have. That is in the written proof only.
 
 The files import `GroupApproximation.HopfDegreeOne` and `GroupApproximation.MutualRetracts`.
 
