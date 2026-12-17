@@ -61,7 +61,7 @@ Counting quotients cannot decide this, because the expected number of finite sim
 
 ## Open problems
 
-1. **The dimension of the finite simple groups.** Which sets of words of length `l` can be shattered by maps onto finite simple groups? The exponent lies between `1/6` and `1/2`. Already the alternating groups are open here: how many words can be made trivial or nontrivial at will by permutations?
+1. **The dimension of the finite simple groups.** Which sets of words of length `l` can be shattered by maps onto finite simple groups? The exponent lies between `1/6` and `1/2`; for `M >= 3` generators it is at least `log M / (4 log(2M-1))`, which tends to `1/4` as `M` grows (`finite-group-dimension-is-near-a-quarter-or-more`). Already the alternating groups are open here: how many words can be made trivial or nontrivial at will by permutations?
 2. **Is the dimension the truth?** For which classes does a random group keep a map until the number of relations reaches the dimension? Find a natural class for which it does not.
 3. **A fixed hyperbolic target.** Let `H` be a hyperbolic group. Do random groups at every positive density have only trivial maps to `H`? If `H` is torsion-free, there are only finitely many maps up to conjugacy (Dahmani, Guirardel and Przytycki, [0904.3854](https://arxiv.org/abs/0904.3854), Corollary 1.6). None survives if `H` is virtually residually `p`, for example linear. A proof for all `H` probably needs the method for actions on trees.
 4. **A threshold strictly inside, computed.** Find a natural class of targets with a threshold strictly between `0` and `1/2` that can be determined. The torsion-free groups with the Haagerup property are a candidate, with `1/6` and `1/4` as bounds.
