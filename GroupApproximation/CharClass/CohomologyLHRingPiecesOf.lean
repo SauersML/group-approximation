@@ -174,7 +174,6 @@ def degFunOf (K : Type) [CommRing K] (X : TopCat.{0}) (r n : ℕ) (c : Fin r →
     (i : ℕ) → Hmod K X (n - 2 * i) :=
   fun i => if h : i < r then TotalHOf.component K X (n - 2 * i) (c ⟨i, h⟩) else 0
 
-set_option maxHeartbeats 1000000 in
 /-- **The degree-`n` component of `lhFunOf` is `lhMap` on the componentwise coefficients**, over
 any ring. -/
 theorem component_lhFunOf (K : Type) [CommRing K] (π : P ⟶ X) (ξ : Hmod K P 2) (r n : ℕ)

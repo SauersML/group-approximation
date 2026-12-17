@@ -103,7 +103,6 @@ def sigOddOf (K : Type) [Field K] (Y : Type) [TopologicalSpace Y] (n : ℕ) :
 
 /-! ## 2. The degreewise statement -/
 
-set_option maxHeartbeats 1000000 in
 /-- **Künneth uniqueness for `z = t x` over a field, in a single degree, for any nonzero sphere
 classes.**  For nonzero top classes `σ₁` of `S¹` and `σodd` of `S^{2n+1}`, if
 `pr_Y^* α + pr_{S¹}^* σ₁ ⌣ (pr_{S^{2n+1}}^* σodd ⌣ pr_Y^* β) = 0` then `β = 0`. -/

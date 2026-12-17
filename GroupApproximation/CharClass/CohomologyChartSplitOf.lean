@@ -59,7 +59,6 @@ theorem pull_interToPunct_snd_eq_zeroOf (c : Hmod K (CPtop d) 2) :
 
 /-! ## 3. Flatness, hence surjectivity -/
 
-set_option maxHeartbeats 1000000 in
 /-- **Flatness from the product form**, over `K`. -/
 theorem flat_of_cpSplitOf (h : Hmod K (CPtop d) 2) (h0 : h ≠ 0) (hsplit : CPSplitOf K d)
     (k m : ℕ) (hk : 2 + m = k) (w : Hmod K (TopCat.of ↥(punctUSet U d)) k) :
@@ -79,7 +78,6 @@ theorem flat_of_cpSplitOf (h : Hmod K (CPtop d) 2) (h0 : h ≠ 0) (hsplit : CPSp
   rw [hres, hzay, pull_add, ← pull_comp, interToPunctModel_comp_fst, pull_cup,
     pull_interToPunct_snd_eq_zeroOf K U d h, zero_cup, add_zero]
 
-set_option maxHeartbeats 1000000 in
 /-- **Surjectivity of the restriction from the product form**, over `K`. -/
 theorem mvResVOf_surjective_of_cpSplitOf (h : Hmod K (CPtop d) 2) (h0 : h ≠ 0)
     (hsplit : CPSplitOf K d) (m : ℕ) (w : Hmod K (TopCat.of ↥(punctUSet U d)) (2 + m)) :
@@ -90,7 +88,6 @@ theorem mvResVOf_surjective_of_cpSplitOf (h : Hmod K (CPtop d) 2) (h0 : h ≠ 0)
 
 /-! ## 4. Uniqueness of the `cpTopOf`-coefficient -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The `cpTopOf`-coefficient is unique**, over the product form, over `K`. -/
 theorem cpTop_cup_injectiveOf (hd : 1 ≤ d) (h : Hmod K (CPtop d) 2) (h0 : h ≠ 0)
     (hsplit : CPSplitOf K d) (m : ℕ) (b : Hmod K (TopCat.of U) m)

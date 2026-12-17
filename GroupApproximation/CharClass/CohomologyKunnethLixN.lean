@@ -121,7 +121,6 @@ theorem tx_inj (n : ℕ) (dd : Fin ℓ → ℕ) :
     map_hom_sphereClass]
   exact h
 
-set_option maxHeartbeats 1000000 in
 /-- **Every even class of the rank-`n` base splits in the ring**, mod 2: `x = pr_Y^* α +
 t x pr_Y^* β` with `β` of degree `d − (2n + 2)`, and `β = 0` below `2n + 2`. -/
 theorem chern_split (n : ℕ) (dd : Fin ℓ → ℕ) (d : ℕ) (hd : Even d)

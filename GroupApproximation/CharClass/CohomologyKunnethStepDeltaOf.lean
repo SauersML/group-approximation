@@ -35,7 +35,6 @@ noncomputable section
 
 namespace KnHemi
 
-set_option maxHeartbeats 1000000 in
 /-- **The Künneth induction step over `K`.**  If `t₀` detects classes on the base up to a
 pullback, then its suspension detects them outright. -/
 theorem injective_sphereNextOf (K : Type) [Field K] (n : ℕ)

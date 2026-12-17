@@ -33,7 +33,6 @@ variable (K : Type) [Field K] (U : Type) [TopologicalSpace U] (d : ℕ)
 
 /-! ## 1. One peel, with the class on the right -/
 
-set_option maxHeartbeats 1000000 in
 /-- **`cpSplitOf_closed` with the class cupped on the right**, and the degree written as `m + 2`. -/
 theorem peel_rightOf (hring : CPRingOf K) (h : Hmod K (CPtop (d + 1)) 2) (h0 : h ≠ 0) (m : ℕ)
     (z : Hmod K (cpProdTop U d) (m + 2)) :
@@ -93,7 +92,6 @@ theorem peelTower_succ_ofOf (h : Hmod K (CPtop (d + 1)) 2) (m k : ℕ)
 
 /-! ## 3. Existence -/
 
-set_option maxHeartbeats 1000000 in
 /-- **Every class on `U × ℂP^{d+1}` is a tower**, over the ring input, for any nonzero class. -/
 theorem exists_peelTowerOf (hring : CPRingOf K) (h : Hmod K (CPtop (d + 1)) 2) (h0 : h ≠ 0) :
     ∀ (N : ℕ) (z : Hmod K (cpProdTop U d) N),

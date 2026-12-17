@@ -255,7 +255,6 @@ theorem evalRingHom_zero_leftInverse_C :
     Function.LeftInverse (Polynomial.evalRingHom (0 : A)) (Polynomial.C : A →+* Polynomial A) :=
   fun a => by simp
 
-set_option maxHeartbeats 800000 in
 /-- `St_I(A[X]) ≅ 𝔑_I(A[X]) ⋊ St_I(A)`, split by the constants. -/
 noncomputable def polySplitEquiv :
     relSt I (Polynomial.evalRingHom (0 : A)) ⋊[relAct (Polynomial.C : A →+* Polynomial A)
@@ -263,7 +262,6 @@ noncomputable def polySplitEquiv :
   splitEquiv (Polynomial.C : A →+* Polynomial A) (Polynomial.evalRingHom (0 : A))
     (evalRingHom_zero_leftInverse_C A)
 
-set_option maxHeartbeats 800000 in
 /-- `𝔑_I(A[X])` is the normal closure of the `x_ij(p)` with `p(0) = 0`. -/
 theorem polyRelSt_eq_normalClosure :
     polyRelSt I A = relNC I (Polynomial.evalRingHom (0 : A)) :=

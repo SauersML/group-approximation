@@ -74,7 +74,6 @@ theorem lhMap_zeroOf {K : Type} [CommRing K] (π : P ⟶ X) (ξ : Hmod K P 2) (r
 
 /-! ## 2. Injectivity -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The ring-level combination is injective**, over any ring.  Reach the `i`-th coefficient in
 degree `m` by looking at degree `2i + m`, where `i` is in range. -/
 theorem lhFunOf_injective {K : Type} [CommRing K] {π : P ⟶ X} {ξ : Hmod K P 2} {r : ℕ}
@@ -95,7 +94,6 @@ theorem lhFunOf_injective {K : Type} [CommRing K] {π : P ⟶ X} {ξ : Hmod K P 
 
 /-! ## 3. Surjectivity -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The ring-level combination is onto**, over any ring.  Additivity reduces it to the
 concentrated elements, where the witness is finite and explicit. -/
 theorem lhFunOf_surjective {K : Type} [CommRing K] {π : P ⟶ X} {ξ : Hmod K P 2} {r : ℕ}
@@ -194,7 +192,6 @@ theorem coe_lhFunEvenOf (K : Type) [CommRing K] (π : P ⟶ X) (r : ℕ) (ξ : H
     exact Finset.sum_congr rfl (fun i _ => by rw [map_mul, map_pow])
   exact h
 
-set_option maxHeartbeats 1000000 in
 /-- **Even combinations have even coefficients.**  In an odd degree `2i + m` the combination
 reads the odd component `m` of the `i`-th coefficient. -/
 theorem isEven_coeff_of_lhFunOf {K : Type} [CommRing K] {π : P ⟶ X} {ξ : Hmod K P 2} {r : ℕ}
@@ -216,7 +213,6 @@ theorem isEven_coeff_of_lhFunOf {K : Type} [CommRing K] {π : P ⟶ X} {ξ : Hmo
   rw [← hm']
   exact hval
 
-set_option maxHeartbeats 1000000 in
 /-- **Leray–Hirsch on the even parts, from the degreewise statement**, over any ring: the `free`
 field of `LerayHirschDataEvenOf`. -/
 theorem lhFunEvenOf_bijective_of_graded {K : Type} [CommRing K] {π : P ⟶ X} {ξ : Hmod K P 2}

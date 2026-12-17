@@ -34,7 +34,6 @@ theorem pull_cpFst_injectiveOf (k : ℕ) :
   have h := congrArg (pull (cpSliceGen U d p) k) hc
   rwa [← pull_comp, ← pull_comp, cpSliceGen_comp_cpFst, pull_id, pull_id] at h
 
-set_option maxHeartbeats 1000000 in
 /-- **Below degree two every class is pulled back from the base**, at any rank, over `K`. -/
 theorem exists_pull_cpFst_of_ltOf (k : ℕ) (hk : k < 2) :
     ∀ z : Hmod K (TopCat.of (U × CP d)) k,

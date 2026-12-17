@@ -60,7 +60,6 @@ namespace KnCP
 
 variable (K : Type) [Field K]
 
-set_option maxHeartbeats 1000000 in
 /-- **The induction step over `K`.**  If `U` and `U × ℂP^d` have no odd `K`-cohomology, neither
 does `U × ℂP^{d+1}`. -/
 theorem eq_zero_odd_prod_CP_succOf (U : Type) [TopologicalSpace U] (d : ℕ)
@@ -149,7 +148,6 @@ theorem cup_pull_prSoddOfK (c : ℕ) (b : Hmod K (TopCat.of Y) c) :
           (cup (knSigmaOf K Y (2 * n + 1) (by omega)) (pull (knPrY Y (2 * n + 1)) c b)) := by
   rw [pull_cup, knSigmaOf, prSoddOf, prYOf, pull_comp, pull_comp]
 
-set_option maxHeartbeats 1000000 in
 /-- **The two-term decomposition in even degree at rank `n`, over a field**, at the fundamental
 classes of the two spheres. -/
 theorem decomp_even_topOfK (hodd : KnHemi.NoOddCohomologyOf K Y) (c : ℕ) (hc : Even c)
@@ -173,7 +171,6 @@ theorem decomp_even_topOfK (hodd : KnHemi.NoOddCohomologyOf K Y) (c : ℕ) (hc :
   simp only [pull_zero, cup_zero, CharClass.cohCast_zero, add_zero, zero_add, cohCast_self]
   rw [pull_prYOf_compK, cup_pull_prSoddOfK, knSigmaOf_midBaseOf]
 
-set_option maxHeartbeats 1000000 in
 /-- **Below degree `2n + 2` an even class is a pullback**, over a field. -/
 theorem decomp_even_lowOfK (hodd : KnHemi.NoOddCohomologyOf K Y) (k : ℕ) (hk : Even k)
     (hlt : k < 2 * n + 2) (z : Hmod K (TopCat.of (torusBaseOf Y n)) k) :
@@ -193,7 +190,6 @@ theorem decomp_even_lowOfK (hodd : KnHemi.NoOddCohomologyOf K Y) (k : ℕ) (hk :
     simp only [pull_zero, cup_zero, CharClass.cohCast_zero, add_zero]
     rw [pull_prYOf_compK]
 
-set_option maxHeartbeats 1000000 in
 /-- **Every even class of the model splits in the ring, over a field**, at the fundamental
 classes: in degree `2k`, `z = pr_Y^* α + z_{t x} pr_Y^* β` with `β` in degree `2(k − (n+1))` and
 `β = 0` for `k < n + 1`. -/
@@ -247,7 +243,6 @@ theorem map_hom_zClassOfK (n : ℕ) (dd : Fin ℓ → ℕ)
   rw [← ChernSplittingOf.totalHOf_map_comp, ← ChernSplittingOf.totalHOf_map_comp]
   rfl
 
-set_option maxHeartbeats 1000000 in
 /-- **Every even class of the rank-`n` base splits over a field.**  The statement is the body of
 `Gen.EvenKunnethSplitOf n K (KnLix.prY n dd) (KnLix.prS1 n dd) (KnLix.prSodd n dd)
 (sphereTopClassOf K 1 _) (sphereTopClassOf K (2n+1) _)` verbatim (lane `lx-bundleP`). -/

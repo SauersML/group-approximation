@@ -40,7 +40,6 @@ theorem cpTop_cup_injective_allOf (hring : CPRingOf K) (m : ℕ) (b : Hmod K (To
   | 0 => exact cpTop_cup_injective_zeroOf K U m b hcup
   | (e + 1) => exact cpTop_cup_injective_closedOf K U (e + 1) hring (by omega) m b hcup
 
-set_option maxHeartbeats 1000000 in
 /-- **The escaping index**, over `K`. -/
 theorem peelTower_top_index_eq_zero_allOf (hring : CPRingOf K) (h : Hmod K (CPtop (d + 1)) 2)
     (h0 : h ≠ 0) (m j₀ : ℕ) (a : (j : ℕ) → Hmod K (TopCat.of U) (m + 2 * j))
@@ -81,7 +80,6 @@ theorem peelTower_succ_eqOf (h : Hmod K (CPtop (d + 1)) 2) (m k : ℕ)
 
 /-! ## 3. A tower restricts to the tower -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The restriction of a tower is the tower at the smaller rank**, with the same coefficients,
 against the restricted class. -/
 theorem pull_sInclusion_peelTowerOf (h : Hmod K (CPtop (d + 1 + 1)) 2) (m : ℕ)
@@ -109,7 +107,6 @@ theorem pull_sInclusion_peelTowerOf (h : Hmod K (CPtop (d + 1 + 1)) 2) (m : ℕ)
 
 /-! ## 4. Freeness -/
 
-set_option maxHeartbeats 1000000 in
 /-- **Freeness of the tower over `K`, at every rank, over the ring input.** -/
 theorem peelFreeAtOf (hring : CPRingOf K) (d : ℕ) : PeelFreeAtOf K d := by
   induction d with

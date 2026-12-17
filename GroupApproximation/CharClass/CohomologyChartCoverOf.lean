@@ -127,7 +127,6 @@ theorem pull_cpPrSub_inter_injectiveOf (m : ℕ) :
   rw [pull_interHE_prUOf, pull_interHE_prUOf]
   exact hc
 
-set_option maxHeartbeats 1000000 in
 /-- **The asymmetric step over `K`.**  A class vanishing on the punctured piece vanishes on the
 chart piece as well. -/
 theorem mvResUOf_eq_zero_of_mvResVOf_eq_zero (m : ℕ) (z : Hmod K (cpProdTop U d) m)
@@ -160,7 +159,6 @@ theorem pull_sInclusion_cpPrUOf (S : Set ↥(cpProdTop U d)) (k : ℕ)
     pull (sInclusion S) k (pull (cpPrU U d) k v) = pull (cpPrSub U d S) k v := by
   rw [← pull_comp, sInclusion_comp_cpPrSub]
 
-set_option maxHeartbeats 1000000 in
 /-- **A class restricting to zero on the punctured piece is a multiple of `cpTopOf`**, over
 `K`. -/
 theorem exists_of_mvResVOf_eq_zero (m : ℕ)
@@ -202,7 +200,6 @@ theorem exists_flat_of_ltOf (k : ℕ) (hk : k < 2 * d + 1)
   refine ⟨e, ?_⟩
   rw [← hx', he, pull_interHE_prUOf]
 
-set_option maxHeartbeats 1000000 in
 /-- **A class on the punctured piece extends when its restriction to the intersection is a
 pullback from the base**, over `K`. -/
 theorem mvResVOf_surjective_of_flat (k : ℕ)
@@ -216,7 +213,6 @@ theorem mvResVOf_surjective_of_flat (k : ℕ)
     (by rw [mvResWUOf_pull_cpPrSub, he])
   exact ⟨z, hz⟩
 
-set_option maxHeartbeats 1000000 in
 /-- **Surjectivity of the restriction below the sphere dimension**, over `K`. -/
 theorem mvResVOf_surjective_of_lt (k : ℕ) (hk : k < 2 * d + 1)
     (w : Hmod K (TopCat.of ↥(punctUSet U d)) k) :

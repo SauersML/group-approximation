@@ -47,7 +47,6 @@ theorem peelTower_top_coeff_eq_zeroOf (h : Hmod K (CPtop (d + 1)) 2) (m k : ℕ)
   | 0 => exact peelTower_zero_eq_zeroOf K U d h m a hz
   | (k' + 1) => exact (peelTower_succ_top_eq_zeroOf K U d h m k' a hz).1
 
-set_option maxHeartbeats 1000000 in
 /-- Below the escaping index every power has run past the fibre dimension, so only the escaping
 coefficient survives the top power. -/
 theorem cup_peelTower_cupPowE_topOf (h : Hmod K (CPtop (d + 1)) 2) (m j₀ : ℕ)

@@ -76,7 +76,6 @@ theorem pull_cpIncl_ne_zeroOf (hd : 1 ≤ d) (h : Hmod K (CPtop (d + 1)) 2) (h0 
 
 /-! ## 2. Restriction to the punctured piece -/
 
-set_option maxHeartbeats 1000000 in
 /-- **Surjectivity of the restriction in every degree**, over the product form, over `K`. -/
 theorem mvResVOf_surjective_of_cpSplit_allOf (hd : 1 ≤ d) (h : Hmod K (CPtop d) 2)
     (h0 : h ≠ 0) (hsplit : CPSplitOf K d) (k : ℕ)
@@ -88,7 +87,6 @@ theorem mvResVOf_surjective_of_cpSplit_allOf (hd : 1 ≤ d) (h : Hmod K (CPtop d
   · obtain ⟨j, rfl⟩ : ∃ j, k = 2 + j := ⟨k - 2, by omega⟩
     exact mvResVOf_surjective_of_cpSplitOf K U d h h0 hsplit j w
 
-set_option maxHeartbeats 1000000 in
 /-- **Injectivity of the restriction below `2d+2`**, over `K`. -/
 theorem eq_zero_of_mvResVOf_eq_zero_of_lt (k : ℕ) (hk : k < 2 * d + 2)
     (z : Hmod K (cpProdTop U d) k)
@@ -106,7 +104,6 @@ theorem eq_zero_of_mvResVOf_eq_zero_of_lt (k : ℕ) (hk : k < 2 * d + 2)
 
 /-! ## 3. The top class is the class cupped with something -/
 
-set_option maxHeartbeats 1000000 in
 /-- **`cpTopOf` is a multiple of the pulled-back class**, given generation on the fibre. -/
 theorem exists_cup_gen_cpTopOf (hgen : CPGenHypOf K (d + 1)) (h : Hmod K (CPtop (d + 1)) 2)
     (h0 : h ≠ 0) :
@@ -123,7 +120,6 @@ theorem exists_cup_gen_cpTopOf (hgen : CPGenHypOf K (d + 1)) (h : Hmod K (CPtop 
 
 /-! ## 4. The base of the induction -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The product form at rank two over `K`**, unconditionally. -/
 theorem cpSplitOf_one : CPSplitOf K 1 := by
   intro V _inst h h0 m z
@@ -138,7 +134,6 @@ theorem cpSplitOf_one : CPSplitOf K 1 := by
 
 /-! ## 5. The inductive step -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The inductive step over `K`.** -/
 theorem cpSplitOf_succ (hd : 1 ≤ d) (hgen : CPGenHypOf K (d + 1)) (hsplit : CPSplitOf K d) :
     CPSplitOf K (d + 1) := by

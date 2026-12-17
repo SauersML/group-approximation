@@ -131,7 +131,6 @@ theorem sum_towerSumFun_range_leOf (h : Hmod K (CPtop (d + 1)) 2) (m k : ℕ)
       = ∑ i ∈ Finset.range M, towerSumFunOf K U d h m k t i :=
   sum_lhTerm_range_leOf _ _ _ (towerCoeffOf K U m k t) N M hNM hvan
 
-set_option maxHeartbeats 1000000 in
 /-- **Every class is a column of length the rank**, over `K`, over the ring input. -/
 theorem exists_freeTupleOf (hring : KnCP.CPRingOf K) (h : Hmod K (CPtop (d + 1)) 2)
     (h0 : h ≠ 0) (n : ℕ) (z : Hmod K (KnCP.cpProdTop U d) n) :

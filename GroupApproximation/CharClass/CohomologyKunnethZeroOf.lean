@@ -89,7 +89,6 @@ theorem pull_const_zeroGen_negOf (K : Type) [Field K] (Y : Type) [TopologicalSpa
 
 /-! ## 3. The base case -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The base of the Künneth induction over `K`.** -/
 theorem knGen_zeroGenOf (K : Type) [Field K] : KnGenOf K 0 (zeroGenOf K) := by
   intro Y _ m v c hc

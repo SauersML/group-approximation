@@ -118,7 +118,6 @@ theorem chartSquareOf (K : Type) [Field K] (p : Bundle X ι) (U : Set X) (n : �
     (fun v hv => (Bundle.projInclOn_mem_notZeroOpensSet_iff p U _).mpr
       (bridgeChartIncl_mapsTo (p.restrictTo U) v hv))
 
-set_option maxHeartbeats 1000000 in
 /-- **The Thom bridge over a field is natural in the base.** -/
 theorem bridgeTotalRestrictOf (K : Type) [Field K] [CompactSpace X] [T2Space X]
     (p : Bundle X ι) (U : Set X) [CompactSpace ↥U] [T2Space ↥U] (n : ℕ)

@@ -74,7 +74,6 @@ theorem cup_sigOddN_pull (c : ℕ) (b : Hmod2 (TopCat.of Y) c) :
 
 /-! ## 2. Künneth uniqueness for `z = t x` -/
 
-set_option maxHeartbeats 1000000 in
 /-- **Künneth uniqueness for `z = t x` at rank `n`, in a single degree, mod 2.**  If
 `pr_Y^* uu + t ⌣ (x ⌣ pr_Y^* vv) = 0` on `(Y × S^{2n+1}) × S¹` then `vv = 0`.  Stated in the
 right-nested, cast-free shape of the hypothesis of `Gen.tx_inj_of_degreewise`. -/
@@ -123,7 +122,6 @@ theorem tx_injN :
 
 /-! ## 3. The two-term decomposition in even degree -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The two-term decomposition in even degree at rank `n`, mod 2.**  With no odd cohomology on
 `Y`, a class of degree `1 + ((2n+1) + c)` with `c` even is a pullback from `Y` plus
 `t ⌣ (x ⌣ pr_Y^* b)`: the `t`- and `x`-coordinates live in the odd degrees `(2n+1) + c` and
@@ -147,7 +145,6 @@ theorem decomp_evenN (hodd : KnHemi.NoOddCohomology Y) (c : ℕ) (hc : Even c)
   simp only [pull_zero, cup_zero, cohCast_zero, add_zero, zero_add, cohCast_self]
   rw [pull_prYOf_comp, ← cup_sigOddN_pull, sig1N_eq]
 
-set_option maxHeartbeats 1000000 in
 /-- **Below degree `2n + 2` an even class is simply a pullback**, mod 2: there is no `t x` part,
 and the `t`-coordinate has odd degree. -/
 theorem decomp_even_lowN (hodd : KnHemi.NoOddCohomology Y) (k : ℕ) (hk : Even k)
@@ -170,7 +167,6 @@ theorem decomp_even_lowN (hodd : KnHemi.NoOddCohomology Y) (k : ℕ) (hk : Even 
 
 /-! ## 4. The split in the ring -/
 
-set_option maxHeartbeats 1000000 in
 /-- **Every even class of the rank-`n` model splits in the ring**, mod 2.  With no odd
 cohomology on `Y`, a class `z` of even degree `d` is `pr_Y^* α + t x pr_Y^* β` in `TotalH`, with
 `β` of degree `d − (2n + 2)` and `β = 0` when `d < 2n + 2`.  This is the shape of the field

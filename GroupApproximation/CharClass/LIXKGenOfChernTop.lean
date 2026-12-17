@@ -115,7 +115,6 @@ theorem cohCast_negOf {Y : TopCat.{0}} {m m' : ℕ} (h : m = m') (a : Hmod K Y m
   subst h
   rw [cohCast_self, cohCast_self]
 
-set_option maxHeartbeats 400000 in
 /-- **The ring Chern class, read in its own degree, is the negated Leray–Hirsch coordinate**, over
 any commutative ring, for `1 ≤ k ≤ r`. -/
 theorem component_chernEven_eq_neg_gammaOf {X P : TopCat.{0}} {π : P ⟶ X} {ξ : Hmod K P 2}

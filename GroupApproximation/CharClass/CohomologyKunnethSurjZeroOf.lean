@@ -92,7 +92,6 @@ theorem pull_sInclusion_knPrY_posOf (K : Type) [CommRing K] (Y : Type) [Topologi
 
 /-! ## 3. The base case -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The base of the Künneth decomposition over `K`.** -/
 theorem knTop_zeroOf (K : Type) [Field K] : KnHemi.KnTopOf K 0 (KnHemi.zeroGenOf K) := by
   intro Y _ k m hk z

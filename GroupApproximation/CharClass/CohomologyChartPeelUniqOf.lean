@@ -32,7 +32,6 @@ theorem lhLow_genOf (n : ℕ) (hn : n < 2) :
     Function.Bijective (pull (K := K) (cpPrU U d) n) :=
   lhLow_generalOf K U (d + 1) n hn
 
-set_option maxHeartbeats 1000000 in
 /-- **The base coefficient of a peel is determined**, over `K`, for any degree-two class. -/
 theorem peel_base_eq_zeroOf (h : Hmod K (CPtop (d + 1)) 2) (n : ℕ)
     (a : Hmod K (TopCat.of U) (2 + n)) (y : Hmod K (cpProdTop U d) n)

@@ -33,7 +33,6 @@ variable (K : Type) [Field K] (U : Type) [TopologicalSpace U] (d : ℕ)
 
 /-! ## 1. The top coefficient always dies -/
 
-set_option maxHeartbeats 1000000 in
 /-- The slice argument with the class on the right, over `K`. -/
 theorem peel_base_eq_zero_rightOf (h : Hmod K (CPtop (d + 1)) 2) (n : ℕ)
     (a : Hmod K (TopCat.of U) (n + 2)) (y : Hmod K (cpProdTop U d) n)
@@ -56,7 +55,6 @@ theorem peelTower_zero_eq_zeroOf (h : Hmod K (CPtop (d + 1)) 2) (m : ℕ)
   rw [pull_zero]
   exact hz
 
-set_option maxHeartbeats 1000000 in
 /-- **The top coefficient of a vanishing tower vanishes, with no bound**, and what is left is the
 shorter tower cupped with the class. -/
 theorem peelTower_succ_top_eq_zeroOf (h : Hmod K (CPtop (d + 1)) 2) (m k : ℕ)
@@ -73,7 +71,6 @@ theorem peelTower_succ_top_eq_zeroOf (h : Hmod K (CPtop (d + 1)) 2) (m k : ℕ)
 
 /-! ## 2. The connecting class and the top power -/
 
-set_option maxHeartbeats 1000000 in
 /-- **The connecting class of the chart cover is nonzero at every rank**, over the ring input. -/
 theorem cpTopPtOf_ne_zeroOf (hring : CPRingOf K) (d : ℕ) : cpTopPtOf K d ≠ 0 := by
   match d with

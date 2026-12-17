@@ -116,7 +116,6 @@ def KnTopOf (K : Type) [CommRing K] (n : ℕ) (t : Hmod K (TopCat.of (Sphere n))
 
 /-! ## 6. The two restrictions come from one class on the base -/
 
-set_option maxHeartbeats 1000000 in
 theorem exists_common_restrictionOf (K : Type) [Field K] (Y : Type) [TopologicalSpace Y]
     (n k : ℕ) (z : Hmod K (prodTop Y n) k) :
     ∃ a : Hmod K (TopCat.of Y) k,
@@ -139,7 +138,6 @@ theorem exists_common_restrictionOf (K : Type) [Field K] (Y : Type) [Topological
 
 /-! ## 7. Every class is a pullback plus a connecting-map image -/
 
-set_option maxHeartbeats 1000000 in
 theorem exists_delta_of_subOf (K : Type) [Field K] (Y : Type) [TopologicalSpace Y] (n j : ℕ)
     (z : Hmod K (prodTop Y n) (j + 1)) :
     ∃ (a : Hmod K (TopCat.of Y) (j + 1)) (w : Hmod K (TopCat.of ↥(bandSet Y n)) j),
@@ -188,7 +186,6 @@ theorem exists_band_transportOf (K : Type) [CommRing K] (Y : Type) [TopologicalS
       pull (cmap (bandHomotopyEquiv Y n).toFun) j w' = w :=
   ⟨(bandPullEquivOf K Y n j).symm w, (bandPullEquivOf K Y n j).apply_symm_apply w⟩
 
-set_option maxHeartbeats 1000000 in
 /-- **The low step over `K`.** -/
 theorem knLow_succOf (K : Type) [Field K] (n : ℕ) (hlow : KnLowOf K n) : KnLowOf K (n + 1) := by
   intro Y _ k hk z
@@ -201,7 +198,6 @@ theorem knLow_succOf (K : Type) [Field K] (n : ℕ) (hlow : KnLowOf K n) : KnLow
     refine ⟨a, ?_⟩
     rw [hz, ← hw', hc, pull_bandHE_knPrYOf, mvDeltaOf_pull_prSub_band, add_zero]
 
-set_option maxHeartbeats 1000000 in
 /-- **The top step over `K`.** -/
 theorem knTop_succOf (K : Type) [Field K] (n : ℕ) (t₀ : Hmod K (TopCat.of (Sphere n)) n)
     (htop : KnTopOf K n t₀) : KnTopOf K (n + 1) (sphereNextOf K n t₀) := by

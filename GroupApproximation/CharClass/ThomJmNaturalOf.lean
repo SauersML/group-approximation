@@ -62,7 +62,6 @@ open LH
     (ξ : Hmod K P 2) (r : ℕ) (a : (i : Fin (r + 1)) → Hmod K X (2 * r - 2 * (i : ℕ))) :
     lhSumTopOf π ξ r a = ∑ i : Fin (r + 1), lhTerm π ξ (2 * r) (i : ℕ) (a i) := rfl
 
-set_option maxHeartbeats 1000000 in
 /-- **The Leray–Hirsch coordinates of a relative class are natural**, over any commutative
 ring. -/
 theorem thomJm_naturalOf {K : Type} [CommRing K] {X X' P P' : TopCat.{0}} {π : P ⟶ X}
@@ -118,7 +117,6 @@ theorem thomJmTotalOf_apply (K : Type) [Field K] [CompactSpace X] [T2Space X] (p
       = thomJmOf K (lhTopEquivOf L) (Set.range (Bundle.projIncl p))
           (bridgeTotalOf K p (2 * r) a) := rfl
 
-set_option maxHeartbeats 1000000 in
 /-- **The Thom coordinates under a base restriction, over a field.**  Coordinate by
 coordinate, the coordinates of the restricted class are the restrictions of the coordinates. -/
 theorem thomJmTotal_restrictOf (K : Type) [Field K] [CompactSpace X] [T2Space X]

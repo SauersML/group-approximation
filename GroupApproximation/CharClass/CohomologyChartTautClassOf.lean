@@ -54,7 +54,6 @@ theorem cpTopOf_eq_pull_cpTopPtOf :
   exact MVDelta.mvDeltaOf_naturality K (cpPrCP U d) (chartOpen d) (punctOpen d)
     (chartOpen_sup_punctOpen d) (2 * d + 1) (interSigmaPtOf K d)
 
-set_option maxHeartbeats 1000000 in
 /-- **Uniqueness of the `cpTopOf`-coefficient at rank two**, over `K` and unconditionally: at
 `d = 0` flatness is `exists_flat_zeroOf`. -/
 theorem cpTop_cup_injective_zeroOf (m : ℕ) (b : Hmod K (TopCat.of U) m)

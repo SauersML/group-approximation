@@ -35,7 +35,6 @@ open LH
 
 variable {X P : TopCat.{0}}
 
-set_option maxHeartbeats 1000000 in
 /-- **A homogeneous class has homogeneous Leray–Hirsch coordinates**, over any ring: the `i`-th
 coordinate of a class of degree `n` can be taken in degree `n − 2i`. -/
 theorem exists_homog_preimage_lhFunOf {K : Type} [CommRing K] {π : P ⟶ X} {ξ : Hmod K P 2}
@@ -86,7 +85,6 @@ private theorem totalHOf_of_cohCast_eq {K : Type} [CommRing K] {X : TopCat.{0}} 
   subst h
   rw [cohCast_self]
 
-set_option maxHeartbeats 400000 in
 /-- **The Chern classes over `K` are homogeneous**: `γ_k` is concentrated in degree `2k`, over any
 commutative ring. -/
 theorem LerayHirschDataEvenOf.chern_eq_of_graded {K : Type} [CommRing K] {X P : TopCat.{0}}

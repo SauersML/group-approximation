@@ -65,7 +65,6 @@ theorem rank_plusOne_cpTaut (d : ℕ) (z : CP d) : (cpTaut d).plusOne.rank z = 2
     exact_mod_cast h.symm
   rw [rank_plusOne, h1]
 
-set_option maxHeartbeats 400000 in
 /-- **The Gysin step over a field.**  The complement's reading of the tautological class of
 `P(taut ⊕ 1)` has nonzero powers up to the dimension, for every nonzero `hgen`, over the free tuple
 of `U × ℂP^1`. -/

@@ -77,7 +77,6 @@ theorem pull_cpPrSub_punct_zero_injectiveOf (k : ℕ) :
     pull_punctHE_prUOf]
   exact hc
 
-set_option maxHeartbeats 1000000 in
 theorem exists_pull_cpPrU_of_ltOf (k : ℕ) (hk : k < 2) (z : Hmod K (cpProdTop U 0) k) :
     ∃ a : Hmod K (TopCat.of U) k, z = pull (cpPrU U 0) k a := by
   obtain ⟨a, ha⟩ := exists_pull_cpPrSub_punct_zeroOf K U k
@@ -117,7 +116,6 @@ theorem exists_of_mvResVOf_eq_zero' (d k m : ℕ) (hk : 2 * d + 1 + m + 1 = k)
   subst hk
   exact exists_of_mvResVOf_eq_zero K U d m z h
 
-set_option maxHeartbeats 1000000 in
 /-- **Existence of the rank-two decomposition over `K`**, against any nonzero `h`. -/
 theorem lhSurjOf (h : Hmod K (CPtop 1) 2) (h0 : h ≠ 0) (n : ℕ)
     (z : Hmod K (cpProdTop U 0) (n + 2)) :
@@ -146,7 +144,6 @@ theorem pull_sInclusion_punct_cpPrCP_zeroOf (c : Hmod K (CPtop 1) 2) :
       (fun n hn => by omega) _
   rw [← pull_comp, ← punctToPunctSpace_comp_punctIncl, pull_comp, hz, pull_zero]
 
-set_option maxHeartbeats 1000000 in
 /-- **Uniqueness of the rank-two decomposition over `K`**, against any nonzero `h`. -/
 theorem lhUniqOf (h : Hmod K (CPtop 1) 2) (h0 : h ≠ 0) (n : ℕ)
     (a : Hmod K (TopCat.of U) (n + 2)) (b : Hmod K (TopCat.of U) n)

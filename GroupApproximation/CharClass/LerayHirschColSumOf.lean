@@ -89,7 +89,6 @@ theorem towerSumFun_colTowerOf (h : Hmod K (CPtop (d + 1)) 2) (m k : ℕ)
   · rw [towerSumFunOf, towerCoeff_of_gtOf K U m k _ hik,
       hside ⟨i, hi⟩ (by show m + 2 * k < 2 * i; omega)]
 
-set_option maxHeartbeats 1000000 in
 /-- **Uniqueness of the column over `K`**, over the ring input: present it as a tower, apply the
 freeness of the tower, and read the coefficients back. -/
 theorem freeTuple_uniqueOf (hring : KnCP.CPRingOf K) (h : Hmod K (CPtop (d + 1)) 2)

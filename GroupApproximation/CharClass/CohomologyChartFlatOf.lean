@@ -60,7 +60,6 @@ theorem pull_cpPrCP_inter_eq_zeroOf (i : ℕ) (hi : i ≠ 0)
 
 /-! ## 2. Flatness -/
 
-set_option maxHeartbeats 1000000 in
 /-- **A class that extends is flat**, over `K`. -/
 theorem exists_flat_of_mvResVOf (k : ℕ) (z : Hmod K (cpProdTop U d) k) :
     ∃ e : Hmod K (TopCat.of U) k,
@@ -72,7 +71,6 @@ theorem exists_flat_of_mvResVOf (k : ℕ) (z : Hmod K (cpProdTop U d) k) :
   refine ⟨e, ?_⟩
   rw [mvResWVOf_mvResVOf_cp, ← mvResWUOf_mvResUOf_cp, ← he, mvResWUOf_pull_cpPrSub]
 
-set_option maxHeartbeats 1000000 in
 /-- At `d = 0` the punctured piece is the base, over `K`: `ℂP^0` is a point. -/
 theorem exists_pull_cpPrSub_punct_zeroOf (k : ℕ)
     (w : Hmod K (TopCat.of ↥(punctUSet U 0)) k) :
@@ -92,7 +90,6 @@ theorem exists_pull_cpPrSub_punct_zeroOf (k : ℕ)
   refine ⟨c, ?_⟩
   rw [← hy, ← hc, pull_punctHE_prUOf]
 
-set_option maxHeartbeats 1000000 in
 /-- **Flatness at the bottom of the loop**, over `K`. -/
 theorem exists_flat_zeroOf (k : ℕ) (w : Hmod K (TopCat.of ↥(punctUSet U 0)) k) :
     ∃ e : Hmod K (TopCat.of U) k,
@@ -112,7 +109,6 @@ theorem mvResVOf_surjective_zero (k : ℕ) (w : Hmod K (TopCat.of ↥(punctUSet 
   obtain ⟨c, hc⟩ := exists_pull_cpPrSub_punct_zeroOf K U k w
   exact ⟨pull (cpPrU U 0) k c, by rw [mvResVOf_pull_cpPrU, hc]⟩
 
-set_option maxHeartbeats 1000000 in
 /-- **The Künneth decomposition with a `ℂP^1` factor**, over `K`. -/
 theorem decomposition_zeroOf (m : ℕ)
     (z : Hmod K (cpProdTop U 0) (2 * 0 + 1 + m + 1)) :

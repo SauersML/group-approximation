@@ -68,7 +68,6 @@ theorem pull_lixTopCoeff_ne_zero (n : ℕ) (dd : Fin ℓ → ℕ) {Y : TopCat.{0
   rw [LH.pull_cohCast, pull_one]
   exact ThomChernDeg.cohCast_ne_zero _ (one_ne_zero_cohZero Y)
 
-set_option maxHeartbeats 1000000 in
 /-- **The Thom class survives the restriction to the neighbourhood of `z_i`.** -/
 theorem lixKRes_lixThomClassTerm_ne_zero (n k : ℕ) (dd : Fin ℓ → ℕ) (i : Fin (k + 1))
     {G : Gen.baseM n dd → Matrix (Gen.VIdx n dd) (Gen.VIdx n dd) ℂ}

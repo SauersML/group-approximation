@@ -32,7 +32,6 @@ def PeelFreeAtOf (K : Type) [Field K] (d : ℕ) : Prop :=
 
 variable (K : Type) [Field K] (U : Type) [TopologicalSpace U] (d : ℕ)
 
-set_option maxHeartbeats 1000000 in
 /-- **A tower whose coefficients above `j₀` all vanish is the tower truncated at `j₀`, cupped with
 a power of the class.** -/
 theorem peelTower_eq_cup_powOf (h : Hmod K (CPtop (d + 1)) 2) (m j₀ : ℕ)
