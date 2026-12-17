@@ -6,13 +6,13 @@ title: "OPEN: in planar proximity networks on random points (Gabriel graph and i
 root: true
 ---
 
-**OPEN, as far as we know.** We found no earlier answer for these networks. The exponent `1/3` for the length was conjectured by Hirsch, Neuhäuser and Schmidt (2016) for the Delaunay triangulation. Under Attempts there is a draft of an upper bound that still has to be checked.
+**OPEN, as far as we know.** We found no earlier answer for these networks. The exponent `1/3` for the length was conjectured by Hirsch, Neuhäuser and Schmidt (2016) for the Delaunay triangulation. The upper half, up to powers of `log r`, is in `planar-road-nets-fluctuate-at-most-by-cube-root`; it is as reliable as a recent text of others on which it rests. The lower half is open.
 
 **In plain words.** Scatter towns at random over a plane and join two towns by a straight road when no other town lies in a certain region between them. The shortest route between two far towns is not straight. How far does it stray from the straight line, and how much does its length change from one random map to another?
 
 ## The question
 
-David Aldous asks it on his [list of open problems](https://www.stat.berkeley.edu/~aldous/Research/OP/random_proximity.html) (the page shows no year; it cites a study of 2019). In our words, for a proximity graph on a Poisson process in the plane, let `D_r` be the length of the shortest route between two vertices at distance `r`, and `T_r` the largest distance of this route from the straight line. What are the orders of magnitude of `T_r` and of `Var D_r`?
+David Aldous asks it in a public [list of open problems](https://www.stat.berkeley.edu/~aldous/Research/OP/random_proximity.html) (the page shows no year; it cites a study of 2019). In our words, for a proximity graph on a Poisson process in the plane, let `D_r` be the length of the shortest route between two vertices at distance `r`, and `T_r` the largest distance of this route from the straight line. What are the orders of magnitude of `T_r` and of `Var D_r`?
 
 **The precise statement we aim at.** Let `A` be a convex template between the open disc with diameter `xy` and the lune of `x, y`, symmetric and moved along by similarities. Two Poisson points are joined when their template holds no other point. This covers the Gabriel graph, the relative neighbourhood graph and the beta-skeletons with `1 <= beta <= 2`. The Delaunay triangulation is to be treated in the same way. Then there should be `mu > 1` and `0 < c < C` with, for all large `r`,
 
@@ -43,13 +43,14 @@ All these graphs are planar. That matters: two routes that cross must meet in a 
 
 ## Attempts
 
-**Carrying the bounded-density proofs over to networks (December 2026, in progress).** We have a full draft for an upper bound with a logarithm: `sd(D_r) <= C r^(1/3) (log r)^C`, and routes stray at most `C r^(2/3) (log r)^C` with high probability, for all networks named above. It follows the proof for bounded densities in the repository above; that one can pass to Poisson points without a fixed range at the price of a logarithm was shown first in the draft on the Howard-Newman model there. **It is not a result yet:** a first reader found the part on local routes correct and gaps in the main part. They have been repaired, and the same reader accepts the repaired text. An independent second reader is still missing. If it holds, the two exponents are at most `1/3` and `2/3`. Its steps:
+**The upper half: carrying the bounded-density proof over to networks (December 2026).** `planar-road-nets-fluctuate-at-most-by-cube-root` states that `sd(D_r) <= C r^(1/3) (log r)^C`, and that routes stray at most `C r^(2/3) (log r)^C` with high probability, for all networks named above. So the two exponents are at most `1/3` and `2/3`. It follows the proof for bounded densities in the repository above, statement by statement, and is as reliable as that text, which nobody here has refereed. That one can pass to Poisson points without a fixed range at the price of a logarithm was shown first in the draft on the Howard-Newman model there.
+Two readers who did not write the proof found it correct, given that text; the first of them had found gaps in an earlier draft, see below. Its steps:
 
-1. *Local routes.* For the relative neighbourhood graph, if `uv` is not a road there is a town `w` with `|uw|, |wv| < |uv|`. Repeating this gives chains with decreasing steps, and long chains are very unlikely. A spanning forest made of roads then gives linear route lengths with exponential tails.
+1. *Local routes* (`proximity-network-routes-are-at-most-linear`). For the relative neighbourhood graph, if `uv` is not a road there is a town `w` with `|uw|, |wv| < |uv|`. Repeating this gives chains with decreasing steps, and long chains are very unlikely. A spanning forest made of roads then gives linear route lengths with exponential tails.
 2. *Exploring without a fixed range.* On scale `r` all local irregularities are smaller than a power of `log r`, outside an event of probability smaller than every power of `r`. The exploration from two sources reveals the plane with this margin.
 3. *Contacts between two routes* are counted from an allowance `(log r)^C` upwards. This is where the logarithm enters.
 
-*Not done:* the lower bound of the matching order, a lower bound for the wandering, and removing the logarithm.
+*Open:* a lower bound of the matching order for the length and for the wandering (none is claimed here), and removing the logarithm. For the lower bounds, again up to logarithms, there is a draft that is still being read; it is not here.
 
 **Two mistakes in our first draft, found by a reader.** We bounded the cost of many bad places along a route as if they were nearly independent. They are not: one long bad region touches many steps and was counted in each of them. It has to be counted once. And a change of the points inside a disc can destroy roads far outside it, so the disc needs a ring of short roads around it which no change inside can touch.
 
