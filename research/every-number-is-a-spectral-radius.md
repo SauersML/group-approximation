@@ -42,7 +42,7 @@ Part 1 answers the open problem of Kassabov and Pak: the claim is true. Part 3 a
 
 1. Does every number from `2 sqrt 2` on occur as `|S| rho(G,S)`? The `y_0` of the proof is very large.
 2. For fixed `k`, is the set of spectral radii closed? Is it the whole interval from the value of the tree to `1`? For the quotients of one free group with one fixed step distribution, Tamuz and Zheng (end of Section 1.2) write: "It is not known whether this set of spectral radii is closed." By their theorem every value of a proper quotient is a limit of smaller values. We say nothing about this question.
-3. The groups here are given by infinitely many relations. A finitely presented group has only countably many possibilities. Which numbers are spectral radii of finitely presented groups? Such a number can be approximated from below by an algorithm, and it can be transcendental (Bodart and Osin).
+3. The groups here are given by infinitely many relations. A finitely presented group has only countably many possibilities. Which numbers are spectral radii of finitely presented groups? Such a number can be approximated from below by an algorithm, and it can be transcendental (Bodart and Osin). Whether it is transcendental for the surface groups with their standard generators is an open question of P. Sarnak: `surface-group-spectral-radius-is-transcendental`.
 
 ## Attempts
 
