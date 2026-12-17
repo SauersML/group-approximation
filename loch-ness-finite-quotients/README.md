@@ -92,8 +92,8 @@ this one. Nearest to our words are Fujiwara and M. Kapovich ([2016](https://arxi
 elements of a free group in the order in which patterns occur, instead of counting them. Finite quotients by an ultrafilter are in
 C. Rosendal (2009, Example 1.4), and for surfaces with infinitely many ends in K. Mann ([2020](https://arxiv.org/abs/2003.01173),
 Example 2.3) and, for the pure mapping class group, in Dickmann ([2023](https://arxiv.org/abs/2306.02599)). Domat and Dickmann
-also add a point and remove it. The papers of Paris, Masur and Minsky, Behrstock, Brooks, Hull and Osin, and that of 2015 by
-Bestvina, Bromberg and Fujiwara are cited through later ones; we did not open them.
+also add a point and remove it. The works of Kerékjártó, Richards, Paris, Masur and Minsky, Behrstock, Brooks, Hull and Osin, and
+that of 2015 by Bestvina, Bromberg and Fujiwara are cited through later ones; we did not open them.
 
 Added here: words with values in a finite group, the limit over infinitely many circles, and so finite quotients for a surface with
 one end. We found no earlier answer to the question. Everything rests on Mathlib.

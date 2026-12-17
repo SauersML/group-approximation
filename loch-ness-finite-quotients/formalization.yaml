@@ -118,7 +118,8 @@ sources:
     relationship: background
     note: >-
       The classification theorem of B. Kerékjártó. It says that the properties in the first compared
-      theorem determine the surface. No theorem of the package uses it. Not opened.
+      theorem determine the surface. No theorem of the package uses it. Neither this paper nor Kerékjártó's
+      book of 1923 was opened.
 
   - title: Acylindrical actions on projection complexes
     authors: [Mladen Bestvina, Ken Bromberg, Koji Fujiwara, Alessandro Sisto]
@@ -133,6 +134,16 @@ sources:
       the elements on the way is Lemma 2.2 and Proposition 2.3 there. That a third element disturbs only few
       of them is close to Lemma 3.6 there, a variant of a lemma of M. Hull and D. Osin (2013).
 
+  - title: Induced quasicocycles on groups with hyperbolically embedded subgroups
+    authors: [Michael Hull, Denis Osin]
+    year: 2013
+    type: paper
+    id: https://arxiv.org/abs/1203.5436
+    location: "Algebr. Geom. Topol. 13 (2013), 2635-2665"
+    relationship: background
+    note: >-
+      Not opened; cited through Lemma 3.6 of the paper of Bestvina, Bromberg, Fujiwara and Sisto.
+
   - title: Constructing group actions on quasi-trees and applications to mapping class groups
     authors: [Mladen Bestvina, Ken Bromberg, Koji Fujiwara]
     year: 2015
@@ -142,6 +153,16 @@ sources:
     relationship: background
     note: >-
       The projection axioms. Not opened; cited through the paper of the same authors with Sisto.
+
+  - title: Some remarks on bounded cohomology
+    authors: [Robert Brooks]
+    year: 1981
+    type: paper
+    location: "Riemann surfaces and related topics, Ann. of Math. Studies 97 (1981), 53-63"
+    relationship: background
+    note: >-
+      Counting along a way, forth and back. Not opened; cited through Bestvina, Bromberg and Fujiwara (2016)
+      and Fujiwara and Kapovich (2016).
 
   - title: Stable commutator length on mapping class groups
     authors: [Mladen Bestvina, Ken Bromberg, Koji Fujiwara]
@@ -198,6 +219,16 @@ sources:
     note: >-
       Finite quotients of an infinite power of a finite group that are not continuous, by an ultrafilter. Not
       used in the proof.
+
+  - title: Small index subgroups of the mapping class group
+    authors: [Luis Paris]
+    year: 2010
+    type: paper
+    id: https://arxiv.org/abs/0712.2153
+    location: "J. Group Theory 13 (2010), 613-618"
+    relationship: background
+    note: >-
+      Not opened; cited through Proposition 4.6 of Patel and Vlamis (2017).
 
   - title: Algebraic and topological properties of big mapping class groups
     authors: [Priyam Patel, Nicholas G. Vlamis]
@@ -363,6 +394,15 @@ alignment:
       note: >-
         The homomorphisms take all their values on homeomorphisms that preserve the orientation, so the
         answer does not come from the orientation.
+    - source: >-
+        Y. Chandran, P. Patel, N. G. Vlamis, Infinite-type surfaces and mapping class groups: open problems
+        (2021), Question 2.8, for finite groups
+      lean: LochNessFiniteQuotients.lochNessMonster_every_finite_group
+      module: LochNessFiniteQuotients.Challenge
+      status: "proved"
+      note: >-
+        Every finite group is a quotient of this one mapping class group. For countable groups this surface is
+        no example, by Lanier and Vlamis (2021), Corollary 1.1.
 
 acknowledgements: >-
   The question is due to Yassin Chandran, Priyam Patel and Nicholas G. Vlamis; Tyrone Ghaswala asked it again
