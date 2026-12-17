@@ -1,6 +1,0 @@
-# aspherical-z0, 2026-12-17 02:02: W has a thick neighbourhood and mirrors, Theta slides near a flat subcomplex, a row of groups over a graph, and charts of the circle times a sphere
-GroupApproximation.Aspherical.Thick GroupApproximation.Aspherical.Sphere.exists_thick
-GroupApproximation.Aspherical.MirrorExists GroupApproximation.Aspherical.Sphere.exists_boundary_Theta GroupApproximation.Aspherical.Sphere.nonempty_mirror
-GroupApproximation.Aspherical.WSlide GroupApproximation.Aspherical.Sphere.exists_slide_W
-GroupApproximation.Aspherical.RowQuotient GroupApproximation.Aspherical.exists_rowQuotient
-GroupApproximation.Aspherical.CircleSphere GroupApproximation.Aspherical.exists_chart_circle_sphere

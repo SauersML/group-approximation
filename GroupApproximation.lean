@@ -5362,6 +5362,7 @@ import GroupApproximation.Aspherical.Bridge
 import GroupApproximation.Aspherical.Chambers
 import GroupApproximation.Aspherical.CircleComplement
 import GroupApproximation.Aspherical.CircleDeformation
+import GroupApproximation.Aspherical.CircleSphere
 import GroupApproximation.Aspherical.CliqueComplex
 import GroupApproximation.Aspherical.CliqueCover
 import GroupApproximation.Aspherical.CliqueCylinder
@@ -5419,6 +5420,7 @@ import GroupApproximation.Aspherical.Loops
 import GroupApproximation.Aspherical.Match
 import GroupApproximation.Aspherical.MatchHNN
 import GroupApproximation.Aspherical.MirrorExchange
+import GroupApproximation.Aspherical.MirrorExists
 import GroupApproximation.Aspherical.MirrorLifts
 import GroupApproximation.Aspherical.MirrorMoves
 import GroupApproximation.Aspherical.MirrorSelfMap
@@ -5441,6 +5443,7 @@ import GroupApproximation.Aspherical.RetractPieces
 import GroupApproximation.Aspherical.Row
 import GroupApproximation.Aspherical.RowDef
 import GroupApproximation.Aspherical.RowGroup
+import GroupApproximation.Aspherical.RowQuotient
 import GroupApproximation.Aspherical.RowStep
 import GroupApproximation.Aspherical.Seam
 import GroupApproximation.Aspherical.SelfMap
@@ -5461,6 +5464,7 @@ import GroupApproximation.Aspherical.ThetaCover
 import GroupApproximation.Aspherical.ThetaHeight
 import GroupApproximation.Aspherical.ThetaLocal
 import GroupApproximation.Aspherical.ThetaRetract
+import GroupApproximation.Aspherical.Thick
 import GroupApproximation.Aspherical.TorusAtlas
 import GroupApproximation.Aspherical.TorusGroup
 import GroupApproximation.Aspherical.TorusInduction
@@ -5478,6 +5482,7 @@ import GroupApproximation.Aspherical.WChart
 import GroupApproximation.Aspherical.WCorner
 import GroupApproximation.Aspherical.WCover
 import GroupApproximation.Aspherical.WReflect
+import GroupApproximation.Aspherical.WSlide
 import GroupApproximation.Aspherical.WSpace
 import GroupApproximation.Aspherical.WallAspherical
 import GroupApproximation.Aspherical.WallStatement
