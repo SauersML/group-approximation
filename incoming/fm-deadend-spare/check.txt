@@ -1,4 +1,4 @@
-# fm-deadend-spare, 2026-12-16 18:14: retreat depth: a general criterion, and examples
+# fm-deadend-spare, 2026-12-16 19:10: retreat depth: the general criterion, two steps repaired
 GroupApproximation.DeepDeadEnds.Examples DeadEnds.retreatDepth_num
 GroupApproximation.DeepDeadEnds.WordLength DeadEnds.lt_retreatDepth_iff
 GroupApproximation.DeepDeadEnds.Criterion DeadEnds.exists_lt_retreatDepth

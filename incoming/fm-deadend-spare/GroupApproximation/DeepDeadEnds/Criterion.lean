@@ -77,8 +77,9 @@ lemma left_mul (u v : L ⋊[φ] Q) : (u * v).left = u.left * φ (pos φ u) v.lef
 lemma conj_inl (u : L ⋊[φ] Q) (n : L) : u * inl n * u⁻¹ = inl (φ (pos φ u) n) := by
   refine SemidirectProduct.ext ?_ ?_
   · change u.left * φ u.right n * φ (u.right * 1) (φ u.right⁻¹ u.left⁻¹) = φ u.right n
-    rw [mul_one, ← MulAut.mul_apply (φ u.right) (φ u.right⁻¹), ← map_mul φ, mul_inv_cancel,
-      map_one, MulAut.one_apply, mul_comm u.left, mul_inv_cancel_right]
+    have h : φ u.right (φ u.right⁻¹ u.left⁻¹) = u.left⁻¹ := by
+      rw [← MulAut.mul_apply, ← map_mul φ, mul_inv_cancel, map_one φ, MulAut.one_apply]
+    rw [mul_one, h, mul_comm u.left, mul_inv_cancel_right]
   · change u.right * 1 * u.right⁻¹ = 1
     rw [mul_one, mul_inv_cancel]
 
@@ -225,7 +226,9 @@ lemma exit_bound (hS : Subgroup.closure S = ⊤) {l : List (L ⋊[φ] Q)} (hl : 
     rw [conj_inl, h5, h2, hpos]
     refine SemidirectProduct.ext ?_ ?_
     · change z.left = l.prod.left * φ (pos φ l.prod) (φ ((pos φ l.prod)⁻¹ * p) a)
-      rw [hz, ← MulAut.mul_apply (φ (pos φ l.prod)), ← map_mul φ, mul_inv_cancel_left]
+      have h : φ (pos φ l.prod) (φ ((pos φ l.prod)⁻¹ * p) a) = φ p a := by
+        rw [← MulAut.mul_apply, ← map_mul φ, mul_inv_cancel_left]
+      rw [hz, h]
     · change pos φ z = pos φ l.prod * 1
       rw [mul_one, hpos]
   have h7 := wordLength_mul_le hS l.prod (m'.prod * inl a * m'.prod⁻¹)

@@ -204,7 +204,7 @@ example {L Q : Type*} [CommGroup L] [Group Q] (φ : Q →* MulAut L) (a : L) (ha
   by_cases h4 : p {1} 1 = 1
   · have h5 : ∏ h ∈ (∅ : Finset Q), φ h a = x := by
       rw [← h2, h4, Finset.prod_singleton, ← map_mul (φ 1), ha, map_one (φ 1), Finset.prod_empty]
-    exact Finset.singleton_ne_empty _ (hinj _ _ (h3.trans h5.symm))
+    exact (Finset.singleton_nonempty _).ne_empty (hinj _ _ (h3.trans h5.symm))
   · have h5 : ∏ h ∈ ({p {1} 1, 1} : Finset Q), φ h a = x := by
       rw [Finset.prod_singleton] at h2
       rw [Finset.prod_pair h4]

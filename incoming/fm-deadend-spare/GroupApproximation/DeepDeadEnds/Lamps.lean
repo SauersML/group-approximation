@@ -44,7 +44,8 @@ def patterns : Subgroup (Conf → Multiplicative (ZMod 2)) where
     rintro f g ⟨A, hA⟩ ⟨B, hB⟩
     refine ⟨symmDiff A B, fun c => ?_⟩
     rw [Pi.mul_apply, hA, hB, sum_symmDiff, ofAdd_add]
-  one_mem' := ⟨∅, fun _ => (congrArg Multiplicative.ofAdd Finset.sum_empty).symm⟩
+  one_mem' := ⟨∅, fun c => congrArg (fun z : ZMod 2 => Multiplicative.ofAdd z)
+    (Finset.sum_empty (f := c.1)).symm⟩
   inv_mem' := by
     rintro f ⟨A, hA⟩
     refine ⟨A, fun c => ?_⟩
@@ -72,8 +73,8 @@ instance : MulDistribMulAction F Pattern where
 abbrev act : F →* MulAut Pattern := MulDistribMulAction.toMulAut F Pattern
 
 /-- The lamp at `1`. -/
-def lamp : Pattern := ⟨fun c => Multiplicative.ofAdd (c.1 1), {1}, fun _ =>
-  congrArg Multiplicative.ofAdd (Finset.sum_singleton _ _).symm⟩
+def lamp : Pattern := ⟨fun c => Multiplicative.ofAdd (c.1 1), {1}, fun c =>
+  congrArg (fun z : ZMod 2 => Multiplicative.ofAdd z) (Finset.sum_singleton c.1 1).symm⟩
 
 lemma act_lamp_apply (h : F) (c : Conf) : (act h lamp).1 c = Multiplicative.ofAdd (c.1 h) := by
   have e : (act h lamp).1 c = Multiplicative.ofAdd (c.1 (h * 1)) := rfl
@@ -86,13 +87,14 @@ lemma prod_lamp (A : Finset F) (c : Conf) :
     have e : (1 : Pattern).1 c = Multiplicative.ofAdd (0 : ZMod 2) := rfl
     rw [Finset.prod_empty, Finset.sum_empty, e]
   | insert h A hA ih =>
-    have e : (act h lamp * ∏ k ∈ A, act k lamp).1 c =
-        (act h lamp).1 c * (∏ k ∈ A, act k lamp).1 c := rfl
-    rw [Finset.prod_insert hA, Finset.sum_insert hA, ofAdd_add, e, ih, act_lamp_apply]
+    have e : (∏ k ∈ insert h A, act k lamp).1 c =
+        (act h lamp).1 c * (∏ k ∈ A, act k lamp).1 c :=
+      congrArg (fun n : Pattern => n.1 c) (Finset.prod_insert hA)
+    rw [e, Finset.sum_insert hA, ofAdd_add, ih, act_lamp_apply]
 
 lemma lamp_mul_lamp : lamp * lamp = 1 :=
   Subtype.ext (funext fun c =>
-    congrArg Multiplicative.ofAdd (CharTwo.add_self_eq_zero (c.1 1)))
+    congrArg (fun z : ZMod 2 => Multiplicative.ofAdd z) (CharTwo.add_self_eq_zero (c.1 1)))
 
 lemma exists_prod_lamp (n : Pattern) : ∃ A : Finset F, ∏ h ∈ A, act h lamp = n := by
   obtain ⟨A, hA⟩ := n.2
@@ -111,6 +113,7 @@ lemma relation {Y : Level} {i k : Idx} (hi : i ∈ Y) (hk : k ∈ Y) :
         (act (pt Y i) lamp).1 c * (∏ h ∈ i.1, act h lamp).1 c := rfl
     rw [h2, act_lamp_apply, prod_lamp, h1, one_mul, ofAdd_add]
   exact Subtype.ext (funext fun c => ((e i c).trans
-    (congrArg Multiplicative.ofAdd (c.2 Y 1 i hi k hk))).trans (e k c).symm)
+    (congrArg (fun z : ZMod 2 => Multiplicative.ofAdd z) (c.2 Y 1 i hi k hk))).trans
+      (e k c).symm)
 
 end DeadEnds
