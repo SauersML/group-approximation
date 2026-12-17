@@ -17,9 +17,9 @@ the shape of `K/⟨z⟩ × ℤ`.  Up to scale, `K` is the group of all lifts of 
 homeomorphisms of the circle.  That such a group of lifts is quasi-isometric to the product is
 Corollary 3.8 of F. Fournier-Facio and A. Genevois, arXiv:2208.07102v3.
 
-On the other hand `K` is generated, as a normal subgroup, by one
-commutator `[s, h]` such that `h` commutes with `g^i s g^-i` for all `i ≥ 1`.  So there are finitely
-generated groups `P'` and `P` that swallow `K` and `K/⟨z⟩`, and `G = P × P'` swallows the integers
+On the other hand `K` is generated, as a normal subgroup, by one commutator `[s, h]` such that `h`
+commutes with `g^i s g^-i` for all `i ≥ 1`.  So there are finitely generated groups `P'` and `P`
+that swallow `K` and `K/⟨z⟩`, and `G = P × P'` has the shape of `G × ℤ`
 (`exists_sameShape_prod_int`).
 -/
 

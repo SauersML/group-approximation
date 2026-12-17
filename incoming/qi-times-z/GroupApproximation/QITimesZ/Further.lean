@@ -3,6 +3,10 @@ import GroupApproximation.QITimesZ.Main
 /-!
 # Two additions to the answer
 
+Two groups have the *same shape* (`SameShape`) if there is a bijection between them that
+changes the word metrics at most by a constant factor, for all finite generating sets of both
+groups (`SameShape.bilipschitz`).
+
 * If a group has the shape of its product with the integers, it has the shape of its product with
   `ℤ^n` for every `n` (`SameShape.prod_int_pow`).
 * No finitely generated group is isomorphic to its product with the integers
@@ -30,7 +34,8 @@ def powSucc (G Z : Type*) [Group G] [Group Z] (n : ℕ) :
     · rfl
     · rfl
 
-/-- A group that swallows the integers swallows every finite power of them. -/
+/-- A group with the shape of its product with the integers has the shape of its product with every
+finite power of them. -/
 theorem SameShape.prod_int_pow {G : Type*} [Group G] (h : SameShape G (G × Multiplicative ℤ))
     (n : ℕ) : SameShape G (G × (Fin n → Multiplicative ℤ)) := by
   induction n with

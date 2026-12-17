@@ -1,4 +1,4 @@
-# qi-times-z, 2026-12-16 18:25: A finitely generated group quasi-isometric to its product with the integers (Bridson's question)
+# qi-times-z, 2026-12-16 19:09: A finitely generated group quasi-isometric to its product with the integers (Bridson's question)
 GroupApproximation.QITimesZ.Statement
 GroupApproximation.QITimesZ.Coarse QITimesZ.Controlled.lipschitz QITimesZ.SameShape.bilipschitz QITimesZ.isQuasiIsometry_of_bilipschitz
 GroupApproximation.QITimesZ.Swallow QITimesZ.exists_swallow QITimesZ.sameShape_of_central QITimesZ.exists_sameShape_prod_int
