@@ -5598,6 +5598,7 @@ import GroupApproximation.Dye.Cocycles
 import GroupApproximation.Dye.Construct
 import GroupApproximation.Dye.Contradiction
 import GroupApproximation.Dye.Counting
+import GroupApproximation.Dye.Digits
 import GroupApproximation.Dye.Equidistribution
 import GroupApproximation.Dye.Ergodic
 import GroupApproximation.Dye.Factor
