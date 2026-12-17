@@ -58,7 +58,7 @@ Measured in points, `θ_f` has breaks at the ends of the pieces of length `R`, o
 
     Θ_(j,f)(kH_i + h) = θ_f(k) H_i + Θ_(i,l)(h).
 
-Since `θ_f` preserves the letters, the maps are compatible: `(ℓ_j, h_j) -> (ℓ_j, Θ_(j,ℓ_j)(h_j))` for all `j` together define an isomorphism `Ψ` of the space of `T` onto the space of `Q`. (At each level all towers have the same measure in both spaces.) For almost every `x` the points `x` and `Tx` are in the same block of level `j` for all large `j`, so `Ψ(x)` and `Ψ(Tx)` are in the same block of level `j`, thus in the same orbit of `Q`. By symmetry `Ψ` maps orbits onto orbits.
+Since `θ_f` preserves the letters, the maps are compatible: `(ℓ_j, h_j) -> (ℓ_j, Θ_(j,ℓ_j)(h_j))` for all `j` together define an isomorphism `Ψ` of the space of `T` onto the space of `Q`. (At each level all towers have the same measure in both spaces.) For almost every `x` the points `x` and `Tx` are in the same block of level `j` for all large `j`, so `Ψ(x)` and `Ψ(Tx)` are in the same block of level `j`, and the difference of their heights is the same for all large `j`. So they are in the same orbit of `Q`. By symmetry `Ψ` maps orbits onto orbits.
 
 *The price.* Let `j` be the first level at which `x` and `Tx` are in the same block, `j >= 2`, `i = j - 1`. Then `x` is the last point of a block of level `i`, say at the place `k` of `B_f`, and `Tx` is in the block at the place `k+1`. So the distance of `Ψ(x)` and `Ψ(Tx)` along `Q` is at most `(|θ_f(k+1) - θ_f(k)| + 1) H_i`. If there is no break after `k`, this is `2H_i`; the set of these `x` has measure at most `1/H_i`. If there is one, the distance is at most `2qρ + H_i <= 4qρ`; the set of these `x` has measure at most `1/R`. So
 

@@ -45,12 +45,12 @@ If most pairs of names are close to each other, the condition holds: take one of
 ## What was known
 
 - The idea of one common centre for the names is old. Transformations of entropy 0 whose names are close to one word in the `f`-bar distance (order preserving matchings) are the loosely Bernoulli ones of entropy 0, also called loosely Kronecker: J. Feldman (1976), A. Katok, D. Ornstein, D. Rudolph and B. Weiss. They are exactly those that are evenly Kakutani equivalent to an odometer. The theorem above has the same shape, with reorderings at a price in place of order preserving matchings.
-- D. Rudolph's *restricted orbit equivalence* (Mem. AMS 323, 1985; J. Kammeyer and D. Rudolph, Cambridge Tracts 146, 2002) is a general theory of orbit equivalences with a price, called a size. Its equivalence theorem has a similar shape. A size has to satisfy the triangle inequality, which is not clear for `d_φ`. We have not read these books in full and do not know whether one direction can be derived from them.
+- D. Rudolph's *restricted orbit equivalence* (Mem. AMS 323, 1985; J. Kammeyer and D. Rudolph, Cambridge Tracts 146, 2002) is a general theory of orbit equivalences with a price, called a size. Its equivalence theorem has a similar shape. A size has to satisfy a triangle inequality, and leads to an equivalence relation. By `cheap-orbit-equivalences-do-not-compose` `φ`-integrable orbit equivalence is not one for unbounded `φ`, so it does not come from a size. We have not read these books in full.
 - A. Vershik's standardness criterion for filtrations is a statement of this kind for tiles.
 - Web searches on 16 December 2026 found no earlier criterion of this kind for integrable orbit equivalence. MathSciNet and zbMATH were not searched.
 
 ## What is not claimed
 
-- Nothing is said about two transformations that are both not odometers.
-- Not every loosely Bernoulli transformation of entropy 0 is claimed to satisfy the condition for all sublinear `φ`. This is open here.
+- Nothing is said here about two transformations that are both not odometers. By `cheap-orbit-equivalences-do-not-compose` the condition cannot be replaced by a distance between transformations.
+- The condition does not follow from loosely Bernoulli and entropy 0. By `kakutani-equivalence-gives-no-rate` this fails for every unbounded `φ`.
 - Nothing is said about other groups than `Z`.
