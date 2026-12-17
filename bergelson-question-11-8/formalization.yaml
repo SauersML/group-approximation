@@ -17,7 +17,9 @@ project:
     translates from both sides, on which the left invariant and the right invariant mean are both unique and agree. It was known for k = 1
     (R. Godement, C. Ryll-Nardzewski) and for k = 2 if G is amenable (V. Bergelson, R. McCutcheon, Q. Zhang);
     for amenable groups and all k it follows in a few lines from a convergence theorem of P. Zorin-Kranich.
-    What is added here is the case k >= 2 without amenability. (For a group that is amenable only with its
+    Without amenability, the existence of an invariant mean follows from a lemma of S. Farhangi (December
+    2026). Added here is that there is only one, for k >= 2 on groups that are not amenable. For k = 2 a short argument
+    from the case k = 1 would do; for k >= 3 the proof is an induction on k, by Walsh's and Austin's method. (For a group that is amenable only with its
     topology, such as SO(3), the theorem of Zorin-Kranich gives the answer for continuous actions only.)
     The proof: on a countable group the expected values of the products along a random walk, averaged over time, converge
     in mean square, uniformly over all starting points. This is Walsh's induction in the form that Austin
@@ -54,8 +56,8 @@ sources:
       amenable and k >= 2 no answer to the question and no proof that the mean is unique was found. Not
       opened: V. Bergelson and B. Rothschild, A selection of open problems (Topology Appl. 156 (2009),
       2674-2681), which may repeat the question, and the papers of Godement, Ryll-Nardzewski and Schmidt.
-      MathSciNet and Google Scholar were not searched. OpenAlex and MathOverflow were not
-      searched either. A search can miss work, and this is not a claim or certification of
+      MathSciNet and Google Scholar were not searched; OpenAlex and
+      MathOverflow are still to be searched. A search can miss work, and this is not a claim or certification of
       priority.
 
   - title: Questions on amenability
@@ -73,8 +75,8 @@ sources:
       the functions of the form" followed by the correlations of k commuting actions. The remark beside
       the question says that the answer is yes for k = 1 and all locally compact groups, and for k = 2 if
       the group is amenable. The words are quoted from the machine-read text of the journal's scan, page 34.
-      The formula cannot be read there; it is taken from an earlier copy with the page numbers 28-30, in which
-      the bracket on "commuting" is shorter.
+      The formula cannot be read there; it is taken from the author's own copy, with the page numbers 28-30,
+      whose text of the question is the same.
 
   - title: Les fonctions de type positif et la théorie des groupes
     authors: [Roger Godement]
@@ -181,9 +183,34 @@ sources:
     location: "Amer. J. Math. 129 (2007), 1251-1275, Theorem 5.1"
     relationship: background
     note: >-
-      The same products for every group, without averages: under a hypothesis of weak mixing the
+      The same products without averages, with limits along idempotent ultrafilters: for k = 2 on every countable group;
+      and for every k, under a hypothesis of weak mixing the
       correlations tend to the product of the integrals along every minimal idempotent. Read in the
       author's copy.
+
+  - title: "Van der Corput's difference theorem: some modern developments"
+    authors: [Vitaly Bergelson, Joel Moreira]
+    year: 2016
+    type: paper
+    id: https://arxiv.org/abs/1510.07332
+    location: "Theorem 7.12; printed in Indag. Math. (N.S.) 27 (2016), 437-479"
+    relationship: background
+    note: >-
+      For every k and every idempotent ultrafilter on a countable group: the products tend weakly along it to the product of
+      the integrals exactly if all the actions T^(i) ... T^(j) with i <= j are mixing along it. An induction on k with van der
+      Corput's trick, without averages and without amenability. It says nothing about means, and nothing without the mixing
+      hypothesis.
+
+  - title: Triangles in Cartesian squares of quasirandom groups
+    authors: [Vitaly Bergelson, Donald Robertson, Pavel Zorin-Kranich]
+    year: 2014
+    type: paper
+    id: https://arxiv.org/abs/1410.5385
+    location: Theorems 1.8 and 1.9
+    relationship: background
+    note: >-
+      Describes the limits along minimal idempotent ultrafilters for two commuting actions of a minimally
+      almost periodic group, amenable or not.
 
   - title: "Furstenberg correspondence for countable monoids and IP_r^*-Szemerédi for countably infinite groups"
     authors: [Sohail Farhangi]
@@ -198,13 +225,35 @@ sources:
       The lemma does not say that two such means agree, and it does not say that averages converge. The
       first half of the convergence proof here is also in the proof of that lemma.
 
+  - title: On the convergence of spherical multiergodic averages for Markov action groups
+    authors: [Alejandro M. Mesón, Fernando Vericat]
+    year: 2015
+    type: paper
+    id: "Applied Sciences 17 (2015), 62-74 (Zbl 1358.37059)"
+    location: Theorem 1.1
+    relationship: background
+    note: >-
+      States that averages of such products over spheres converge for Markov groups, among them the free
+      groups. It is not used here.
+
+  - title: Ergodic theorems for convolutions of a measure on a group
+    authors: [Roger L. Jones, Joseph Rosenblatt, Arkady Tempelman]
+    year: 1994
+    type: paper
+    id: "Illinois J. Math. 38 (1994), 521-553"
+    location: abstract
+    relationship: background
+    note: >-
+      Averages along a random walk for a single action; before them V. I. Oseledets (1965). Both are known
+      to us only from their abstracts.
+
 related_formalizations: []
 
 status:
   scope: >-
-    The library files are compiled with Lean and Mathlib 4.37.0; the whole package is not yet compiled.
+    Not yet compiled as a whole with Lean and Mathlib 4.37.0.
     BergelsonQuestion118/Challenge.lean states two theorems: for every group, every probability space and
-    all commuting measure-preserving actions there is exactly one invariant mean on the algebra generated
+    all commuting measure-preserving actions, with laws that need to hold only almost everywhere, there is exactly one invariant mean on the algebra generated
     by the multiple correlations; and, beyond the question, on the algebra generated by their translates from both sides there is
     exactly one left invariant and exactly one right invariant mean, and they agree.
     BergelsonQuestion118/Solution.lean proves them. The convergence of the averages along random walks is
@@ -213,12 +262,12 @@ status:
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
-    - declaration: BergelsonQuestion118.existsUnique_invariant_mean_of_group
+    - declaration: BergelsonQuestion118.existsUnique_invariant_mean_of_group_ae
       file: BergelsonQuestion118/Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator-bergelson-question-11-8.json
-    - declaration: BergelsonQuestion118.existsUnique_two_sided_invariant_mean_of_group
+    - declaration: BergelsonQuestion118.existsUnique_two_sided_invariant_mean_of_group_ae
       file: BergelsonQuestion118/Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -241,7 +290,9 @@ fidelity:
     without a topology. The question does not say on which side the mean is invariant. The algebra is
     closed under the translations g -> a g, and the first theorem uses these; the second one treats both
     sides on a larger algebra. The question does not say whether the functions are real or complex; both
-    are covered. The laws of the actions are assumed at every point and not only almost everywhere. The
+    are covered. The laws of the actions are assumed only for almost every
+    point, and the null set may depend on the group elements. The actions are given by maps of points;
+    actions on the measure algebra that are not given by such maps are not covered. The
     functions f_i are essentially bounded functions and not classes, which changes no correlation.
     The actions are numbered from 0 to k - 1. A mean is a linear functional that is 1 at the constant 1
     and nonnegative on nonnegative functions; the question does not define the word.
@@ -250,19 +301,20 @@ review:
   status: agent-reviewed
   notes: >-
     Two AI agents that did not write the proof read the written version, and an AI agent that did not
-    write the Lean statement compared it with the printed question and found that it matches. The
-    step from countable groups to all groups was read by two AI agents that did not write it; one of them
-    had proposed such a step for second countable groups. The final Challenge.lean was compared with the printed
-    question once more by the same AI agent as before. No human
-    expert has reviewed this work.
+    write the Lean statement compared it with the text of the question in the copy on the author's page
+    and found that it matches. The step from countable groups to all groups was read by two AI agents that did not write it; one of them
+    had proposed such a step for second countable groups. The final
+    Challenge.lean was compared with that copy once more by the same AI agent as before; one sentence on
+    the scope, which that agent had suggested, was added to its comments afterwards. No human expert has
+    reviewed this work.
 
 alignment:
   namespace: BergelsonQuestion118
   statements:
     - source: Bergelson, Questions on amenability, Question 11.8, page 34
-      lean: BergelsonQuestion118.existsUnique_invariant_mean_of_group
+      lean: BergelsonQuestion118.existsUnique_invariant_mean_of_group_ae
       module: BergelsonQuestion118.Challenge
-      status: "proof written, not yet compiled as a whole"
+      status: "not yet compiled as a whole with Lean and Mathlib 4.37.0"
       note: >-
         The theorem gives the answer yes, for every group, with "invariant" read as invariant under the
         translations phi -> phi(a .), under which the algebra of the question is closed. For k = 1 and for
@@ -274,7 +326,8 @@ acknowledgements: >-
   and all k is due to Pavel Zorin-Kranich, with a second proof for countable groups by Tim Austin, and for
   commuting transformations to Terence Tao.
   The method of the convergence proof is Miguel Walsh's, in the form that Tim Austin gave it. Sohail Farhangi
-  showed that stationary means are invariant on these functions. Vitaly Bergelson and Randall McCutcheon
-  studied the products on groups that are not amenable, and the subject goes back to Hillel Furstenberg.
-  A. M. Mesón and F. Vericat treated averages over spheres. Built on Lean 4 and Mathlib, with the work of all
+  showed that stationary means are invariant on these functions. Vitaly Bergelson and Randall McCutcheon,
+  and later Bergelson, Donald Robertson and Pavel Zorin-Kranich, studied the products on groups that are not amenable. The subject goes back to Hillel Furstenberg.
+  Averages along a random walk for a single action are due to V. I. Oseledets and to Roger Jones, Joseph
+  Rosenblatt and Arkady Tempelman. A. M. Mesón and F. Vericat treated averages over spheres. Built on Lean 4 and Mathlib, with the work of all
   their contributors. We claim no approval by anybody cited here.

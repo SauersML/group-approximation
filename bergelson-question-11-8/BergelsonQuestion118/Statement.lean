@@ -14,8 +14,8 @@ public import Mathlib.RingTheory.Adjoin.Basic
 # Multiple correlations of commuting actions: the question of V. Bergelson
 
 V. Bergelson, *Questions on amenability*, in: Guido's Book of Conjectures, L'Enseignement
-Math. (2) 54 (2008), 32-34, doi:10.5169/seals-109880, asks on p. 34 (the formula after an earlier
-copy, on the author's page, with the page numbers 28-30):
+Math. (2) 54 (2008), 32-34, doi:10.5169/seals-109880, asks on p. 34 (quoted from the copy on the
+author's page, which has the page numbers 28-30):
 
 > QUESTION 11.8. Let `G` be a locally compact group, let `k ∈ ℕ` and let `(T_g^(1))_{g∈G}`,
 > `(T_g^(2))_{g∈G}`, ..., `(T_g^(k))_{g∈G}` be `k` commuting measure-preserving actions of `G` on a
@@ -26,8 +26,10 @@ copy, on the author's page, with the page numbers 28-30):
 > where `f_i ∈ L^∞(X, B, μ)`, `i = 0, 1, ..., k`.
 
 This file has the definitions that are needed to state the question. They do not use a topology on
-`G`. The answer is in `BergelsonQuestion118.Solution`, and the case of countable
-groups, on which it rests, in `BergelsonQuestion118.Main`.
+`G`. The answer is in `BergelsonQuestion118.Solution`, and the case of countable groups,
+on which it rests, in `BergelsonQuestion118.Main`. The laws of the actions are assumed almost
+everywhere (`CommutingActionsAE`). In the last definition, `CommutingActions`, they hold at every
+point; only the proof needs it, not the question.
 
 * The actions are numbered from `0`: `T 0, ..., T (k - 1)` are the `T^(1), ..., T^(k)` above.
 * The actions are fixed, and the functions `f_i` vary, as in the question.
@@ -58,14 +60,16 @@ section Functions
 
 variable {G X : Type*} [Group G] [MeasurableSpace X]
 
-/-- `T 0, ..., T (k - 1)` are `k` commuting measure-preserving actions of the group `G` on `(X, μ)`.
-Different actions commute with each other; the maps of one and the same action need not commute.
-Nothing is said about `T i` for `i ≥ k`. -/
-structure CommutingActions (μ : Measure X) (k : ℕ) (T : ℕ → G → X → X) : Prop where
-  one : ∀ i < k, ∀ x, T i 1 x = x
-  mul : ∀ i < k, ∀ g h x, T i (g * h) x = T i g (T i h x)
+/-- `T 0, ..., T (k - 1)` are measure-preserving maps for each `g`, and they are commuting actions
+of `G` up to null sets: each law holds for almost every `x`, for each choice of the group elements.
+Actions whose laws hold at every point are a special case. Different actions commute with each
+other; the maps of one and the same action need not commute. Nothing is said about `T i` for
+`i ≥ k`. -/
+structure CommutingActionsAE (μ : Measure X) (k : ℕ) (T : ℕ → G → X → X) : Prop where
+  one : ∀ i < k, ∀ᵐ x ∂μ, T i 1 x = x
+  mul : ∀ i < k, ∀ g h, ∀ᵐ x ∂μ, T i (g * h) x = T i g (T i h x)
   preserves : ∀ i < k, ∀ g, MeasurePreserving (T i g) μ μ
-  comm : ∀ i < k, ∀ j < k, i ≠ j → ∀ g h x, T i g (T j h x) = T j h (T i g x)
+  comm : ∀ i < k, ∀ j < k, i ≠ j → ∀ g h, ∀ᵐ x ∂μ, T i g (T j h x) = T j h (T i g x)
 
 /-- `composite T g j x = T (j - 1) g (⋯ (T 1 g (T 0 g x)))`, with `j` maps. -/
 def composite (T : ℕ → G → X → X) (g : G) : ℕ → X → X
@@ -119,5 +123,22 @@ structure IsRightInvariantMean (m : 𝒜 →ₗ[𝕜] 𝕜) : Prop extends IsMea
 end Means
 
 -- END SHARED BLOCK
+
+/-! ### Actions whose laws hold at every point -/
+
+section Pointwise
+
+variable {G X : Type*} [Group G] [MeasurableSpace X]
+
+/-- `T 0, ..., T (k - 1)` are `k` commuting measure-preserving actions of the group `G` on `(X, μ)`.
+Different actions commute with each other; the maps of one and the same action need not commute.
+Nothing is said about `T i` for `i ≥ k`. -/
+structure CommutingActions (μ : Measure X) (k : ℕ) (T : ℕ → G → X → X) : Prop where
+  one : ∀ i < k, ∀ x, T i 1 x = x
+  mul : ∀ i < k, ∀ g h x, T i (g * h) x = T i g (T i h x)
+  preserves : ∀ i < k, ∀ g, MeasurePreserving (T i g) μ μ
+  comm : ∀ i < k, ∀ j < k, i ≠ j → ∀ g h x, T i g (T j h x) = T j h (T i g x)
+
+end Pointwise
 
 end BergelsonQuestion118

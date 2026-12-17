@@ -8,6 +8,7 @@ import BergelsonQuestion118.Solution
 import Mathlib.Algebra.Group.End
 import Mathlib.Algebra.Group.Units.Equiv
 import Mathlib.Logic.Equiv.Basic
+import Mathlib.MeasureTheory.Measure.Dirac.Basic
 import Mathlib.Tactic.NormNum
 
 /-!
@@ -29,30 +30,57 @@ namespace BergelsonQuestion118
 
 /-- Actions that move no point commute and preserve every measure. -/
 example {G X : Type*} [Group G] [MeasurableSpace X] (μ : Measure X) (k : ℕ) :
-    CommutingActions (G := G) μ k (fun _ _ x => x) where
-  one _ _ _ := rfl
-  mul _ _ _ _ _ := rfl
+    CommutingActionsAE (G := G) μ k (fun _ _ x => x) where
+  one _ _ := ae_of_all _ fun _ => rfl
+  mul _ _ _ _ := ae_of_all _ fun _ => rfl
   preserves _ _ _ := MeasurePreserving.id μ
-  comm _ _ _ _ _ _ _ _ := rfl
+  comm _ _ _ _ _ _ _ := ae_of_all _ fun _ => rfl
 
 /-- One action alone is enough, also if its own maps do not commute: a group that acts on itself by
 multiplication from the left. -/
 example {G : Type*} [Group G] [MeasurableSpace G] (μ : Measure G)
     (hμ : ∀ g : G, MeasurePreserving (fun x => g * x) μ μ) :
-    CommutingActions μ 1 (fun _ g x => g * x) where
-  one _ _ x := one_mul x
-  mul _ _ g h x := mul_assoc g h x
+    CommutingActionsAE μ 1 (fun _ g x => g * x) where
+  one _ _ := ae_of_all _ fun x => one_mul x
+  mul _ _ g h := ae_of_all _ fun x => mul_assoc g h x
   preserves _ _ g := hμ g
   comm _ hi _ hj hij := (hij (by omega)).elim
 
-/-- Two copies of this action do not commute if the group is not commutative. -/
-example [MeasurableSpace (Equiv.Perm (Fin 3))] (μ : Measure (Equiv.Perm (Fin 3))) :
-    ¬ CommutingActions μ 2 (fun _ (g x : Equiv.Perm (Fin 3)) => g * x) := by
+/-- Two copies of this action do not commute if the group is not commutative and the measure is not
+zero. -/
+example [MeasurableSpace (Equiv.Perm (Fin 3))] (μ : Measure (Equiv.Perm (Fin 3))) [NeZero μ] :
+    ¬ CommutingActionsAE μ 2 (fun _ (g x : Equiv.Perm (Fin 3)) => g * x) := by
   intro h
-  have h1 := h.comm 0 (by norm_num) 1 (by norm_num) (by norm_num)
-    (Equiv.swap 0 1) (Equiv.swap 1 2) 1
-  have h2 := congrArg (fun e : Equiv.Perm (Fin 3) => e 0) h1
+  obtain ⟨x, hx⟩ := (h.comm 0 (by norm_num) 1 (by norm_num) (by norm_num)
+    (Equiv.swap 0 1) (Equiv.swap 1 2)).exists
+  have h1 : (Equiv.swap 0 1 : Equiv.Perm (Fin 3)) * Equiv.swap 1 2 * x
+      = Equiv.swap 1 2 * Equiv.swap 0 1 * x := by
+    rw [mul_assoc, mul_assoc]
+    exact hx
+  have h2 := congrArg (fun e : Equiv.Perm (Fin 3) => e 0) (mul_right_cancel h1)
   simp [Equiv.Perm.mul_apply, Equiv.swap_apply_def] at h2
+
+/-- Actions whose laws hold at every point are a special case. -/
+example {G X : Type*} [Group G] [MeasurableSpace X] {μ : Measure X} {k : ℕ} {T : ℕ → G → X → X}
+    (hT : CommutingActions μ k T) : CommutingActionsAE μ k T := hT.ae
+
+/-- So the first theorem holds for them too. -/
+example {𝕜 G X : Type*} [RCLike 𝕜] [Group G] [MeasurableSpace X] {μ : Measure X}
+    [IsProbabilityMeasure μ] {k : ℕ} {T : ℕ → G → X → X} (hT : CommutingActions μ k T) :
+    ∃! m : correlationAlgebra 𝕜 μ k T →ₗ[𝕜] 𝕜, IsLeftInvariantMean m :=
+  existsUnique_invariant_mean_of_group_ae hT.ae
+
+/-- The laws may fail on a null set. The measure here is concentrated at the point `true`, and all
+maps send `false` to `true`, so the map of `1` moves the point `false`. -/
+example {G : Type*} [Group G] :
+    CommutingActionsAE (Measure.dirac true) 1 (fun _ (_ : G) _ => true) ∧
+      ¬ CommutingActions (Measure.dirac true) 1 (fun _ (_ : G) _ => true) := by
+  have h1 : MeasurableSet {x : Bool | true = x} := MeasurableSet.of_discrete
+  refine ⟨⟨fun _ _ => (ae_dirac_iff h1).2 rfl, fun _ _ _ _ => ae_of_all _ fun _ => rfl,
+    fun _ _ _ => ⟨measurable_const, Measure.map_dirac true⟩,
+    fun _ _ _ _ _ _ _ => ae_of_all _ fun _ => rfl⟩, fun h => ?_⟩
+  have h2 : true = false := h.one 0 (by norm_num) false
+  exact absurd h2 (by decide)
 
 /-! ### Correlations and their algebras -/
 
