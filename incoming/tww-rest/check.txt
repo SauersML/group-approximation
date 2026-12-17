@@ -1,4 +1,4 @@
-# tww-rest, 2026-12-17 02:50: TWWLanes: the modules that nothing imports yet, and: faithful traces on separable nuclear C*-algebras are amenable
+# tww-rest, 2026-12-17 02:59: TWWLanes: the modules that nothing imports yet, and: faithful traces on separable nuclear C*-algebras are amenable
 GroupApproximation.Manuscript.NonMF.TWWLanes.AmenableUltraHom.Endpoint GroupApproximation.Manuscript.NonMF.TWWLanes.AmenableUltraHom.ultratraceCLM_tailHom GroupApproximation.Manuscript.NonMF.TWWLanes.AmenableUltraHom.manuscriptSentence_existsTracialQuotientHomOfIsAmenableTrace GroupApproximation.Manuscript.NonMF.TWWLanes.AmenableUltraHom.exists_tracialQuotientHom_of_isAmenableTrace GroupApproximation.Manuscript.NonMF.TWWLanes.AmenableUltraHom.manuscriptSentence_existsInjectiveTracialQuotientHomOfIsAmenableTrace
 GroupApproximation.Manuscript.NonMF.TWWLanes.CoronaChoiEffros.Endpoint GroupApproximation.Manuscript.NonMF.TWWLanes.CoronaChoiEffros.exists_ucpCoordinates_of_starHom_normMatrixCorona
 GroupApproximation.Manuscript.NonMF.TWWLanes.CoronaChoiEffros.Interface GroupApproximation.Manuscript.NonMF.TWWLanes.CoronaChoiEffros.coronaUCPCoordinatesStatement

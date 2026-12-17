@@ -9,8 +9,14 @@ import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearAmenable.LocAmenTrace
 
 Lane TWWSch3b1 (work order WO-TWWSch-3b-1).  Manuscript: `non_mf_group_notes.tex`, the
 Tikuisis--White--Winter input "every faithful trace on a separable nuclear C⋆-algebra is
-amenable".  Source: Brown--Ozawa, *C⋆-algebras and finite-dimensional approximations*,
-Thm 6.2.7 and Prop 2.2.6.
+amenable".
+
+This is known mathematics; only the formal proof is ours.  Amenable traces and their
+description by finite-dimensional approximations go back to A. Connes (injective factors) and
+E. Kirchberg.  That every trace on a nuclear C⋆-algebra is amenable is standard; see
+N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*, Mem. Amer.
+Math. Soc. 184 (2006), no. 865, and N. P. Brown and N. Ozawa, *C⋆-algebras and
+finite-dimensional approximations*, Section 6.2 (and Prop 2.2.6 for unital maps).
 
 The chain is:
 
@@ -33,7 +39,8 @@ namespace GroupApproximation.Full.TWWSchafhauser
 
 universe u
 
-/-- **Tikuisis--White--Winter input** (Brown--Ozawa 6.2.7).  Every faithful tracial state
+/-- **Tikuisis--White--Winter input** (known; Connes, Kirchberg, Brown).
+Every faithful tracial state
 on a separable nuclear C⋆-algebra is amenable.  (Faithfulness is not used.) -/
 theorem isAmenableTrace_of_isNuclearCStarAlgebra {A : Type u} [CStarAlgebra A]
     [TopologicalSpace.SeparableSpace A]

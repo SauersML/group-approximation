@@ -5,8 +5,10 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingEnd
 # Separable nuclear C⋆-algebras embed tracially into `Q^ω`
 
 Lane TWWSch3b1 (work order WO-TWWSch-3b-1).  Manuscript: `non_mf_group_notes.tex`, the
-Tikuisis--White--Winter input.  Sources: Brown--Ozawa, Thm 6.2.7, and C. Schafhauser,
-*A new proof of the Tikuisis--White--Winter theorem*, J. reine angew. Math. 759 (2020), §3.
+Tikuisis--White--Winter input.  This is known mathematics; only the formal proof is ours.
+Sources: C. Schafhauser, *A new proof of the Tikuisis--White--Winter theorem*, J. reine
+angew. Math. 759 (2020), §3, and, for the amenable trace, the references in
+`EmbeddingConnes.lean`.
 
 A faithful trace on a separable nuclear C⋆-algebra is amenable
 (`isAmenableTrace_of_isNuclearCStarAlgebra`), so it has a trace-preserving embedding with
@@ -17,8 +19,8 @@ namespace GroupApproximation.Full.TWWSchafhauser
 
 universe u
 
-/-- **Tracial embedding of a separable nuclear C⋆-algebra** (Schafhauser §3 with
-Brown--Ozawa 6.2.7). -/
+/-- **Tracial embedding of a separable nuclear C⋆-algebra** (known;
+Schafhauser §3). -/
 theorem hasTracialEmbedding_of_isNuclearCStarAlgebra {A : Type u} [CStarAlgebra A]
     [TopologicalSpace.SeparableSpace A]
     (hnuc : CStarExactness.IsNuclearCStarAlgebra A) (τ : FaithfulTracialState A) :
