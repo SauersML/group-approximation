@@ -138,7 +138,7 @@ theorem exists_rowG : ∃ (E : RowG ≃* RowGroup.Gam) (e : RowA ≃* RowGroup.A
 /-- **Part B: a finite aspherical complex and a full aspherical subcomplex whose groups form a
 row.** -/
 theorem exists_rowGraph_isRow : ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (_ : Nonempty V)
-    (G : SimpleGraph V) (Γ : Type) (_ : Group Γ) (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ)
+    (G : SimpleGraph V) (Γ : Type) (_ : Group Γ) (_ : Countable Γ) (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ)
     (A : Subgroup Γ) (V₁ : Set V), γ.IsUniversal ∧ γ.IsSub A V₁ ∧ IsRow l A := by
   obtain ⟨V, i₁, i₂, i₃, G, γ, V₁, hu, hs⟩ := exists_rowGraph
   obtain ⟨E, e, h⟩ := exists_rowG
@@ -153,7 +153,7 @@ theorem exists_rowGraph_isRow : ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq 
       refine ⟨RowGroup.inA (e a), ⟨e a, rfl⟩, ?_⟩
       change E.symm (RowGroup.inA (e a)) = (HNNExtension.of a : RowG)
       rw [MulEquiv.symm_apply_eq, h]
-  refine ⟨V, i₁, i₂, i₃, G, RowG, inferInstance, γ, RowGroup.l.comp E.toMonoidHom, _, V₁, hu, hs, ?_⟩
+  refine ⟨V, i₁, i₂, i₃, G, RowG, inferInstance, Countable.of_equiv _ E.symm.toEquiv, γ, RowGroup.l.comp E.toMonoidHom, _, V₁, hu, hs, ?_⟩
   rw [← hA]
   exact RowStep.isRow_map E.symm (fun g ↦ congrArg RowGroup.l (MulEquiv.apply_symm_apply E g))
     RowGroup.isRow

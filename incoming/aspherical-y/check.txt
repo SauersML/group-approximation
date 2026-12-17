@@ -1,3 +1,5 @@
-# aspherical-y, 2026-12-16 23:29: A finite aspherical complex and a full aspherical subcomplex whose groups form a row
+# aspherical-y, 2026-12-16 23:39: A finite aspherical complex and a full aspherical subcomplex whose groups form a row
 GroupApproximation.Aspherical.RowGraph GroupApproximation.Aspherical.exists_rowGraph
 GroupApproximation.Aspherical.RowIso GroupApproximation.Aspherical.exists_equiv_hnn GroupApproximation.Aspherical.exists_rowGraph_isRow
+GroupApproximation.Aspherical.RowQuotient GroupApproximation.Aspherical.exists_rowQuotient
+GroupApproximation.Aspherical.CircleSphere GroupApproximation.Aspherical.exists_chart_circle_sphere
