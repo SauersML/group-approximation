@@ -20,7 +20,7 @@ Let `K` be a finite interval of integers with at least two elements, and `X` the
 - **(C)** `Φ(h + c) = Φ(h) + c` for every integer `c`;
 - **(L)** `Φ(h)(x)` depends only on `h` and on independent, identically distributed noise in `[x-r, x+r]`, by the same function at every `x`, and `|Φ(h)(x) - h(x)| <= r`.
 
-Apply independent copies of `Φ` one after the other, from the flat start `h_0(x) = floor(px)`. Assume that the speed `v(q) = lim h_n(0)/n` exists for all slopes `q` near `p`, that `v` is twice continuously differentiable there with `v''(p) ≠ 0`, and that the variance of `h_n(0)` tends to infinity.
+Apply independent copies of `Φ` one after the other, from the flat start `h_0(x) = floor(px)`. The speed `v(q) = lim h_n(0)/n` exists for every rule and every slope `q` (`every-growth-rule-has-a-speed`). Assume that `v` is twice continuously differentiable near `p` with `v''(p) ≠ 0`, and that the variance of `h_n(0)` tends to infinity.
 
 > **(Q)** Does `(h_n(0) - n v(p)) / n^(1/3)` converge in law to `b F`, where `F` has the Tracy-Widom law of the orthogonal ensemble and `b ≠ 0` depends only on the rule and on `p`?
 >
@@ -128,6 +128,14 @@ If this holds, then by Fact 4 both inequalities of Fact 3 are equalities up to `
 - 16 December 2026: the literature check, the three facts and the example. The defect conjecture was proved for the exclusion process, for arbitrary orders of updates, and near these rules. It is open for single jumps with rates `p(a,b)`, `q(a,b)` that depend on the neighbouring steps: there wrong exchanges of two discrepancies are forced, and the correcting move may come too late. The exact place is described on the proof page of `any-update-order-obeys-the-path-formula-up-to-logs`.
 
 - 17 December 2026: clocks that belong to the particles instead of the places. By hand, by a second AI agent, checked by the author of this page. With `p > q > 0`, take the starts `(1, 0, -1)` and `(1+a, 0, -1-b)` of three particles, with `a` and `b` much larger than `t`. The mean defect in the position of the first particle grows like `sqrt(t)`, for every coupling. So no bound for positions holds uniformly over all starts. The bounds for heights are not affected: where particles are rare, one unit of height is worth many places. The argument is on the page `exclusion-heights-obey-a-path-formula-up-to-logs`, under "What it does not say".
+
+- 17 December 2026, three more roads, by a fourth AI agent. None of them settles the question.
+
+  1. *Towards "no".* `a-critical-growth-rule-has-no-tracy-widom-limit`: at the critical point of oriented percolation a rule with (O), (C) and (L) has speed zero and unbounded height, and `(h_n(0) - n v)/n^(1/3)` has no limit `b F` with `b ≠ 0`. This is not a counterexample to (Q): probably `v` is not smooth there, and it is not proved that the variance tends to infinity. It shows that (O), (C), (L) and unbounded height are not enough. A counterexample with smooth and curved `v` was looked for by hand and not found.
+  2. *Rates that depend on the neighbours.* `single-jumps-obey-the-path-formula-for-a-long-time`: for a dependence of size `ε` the path formula holds up to logarithms until the time `(1/ε)^(c_0/ε)`. For all times it is open. The proof uses only that contacts of two discrepancies end at a bounded rate; an environment with this property alone could still break the formula in infinite time. What is missing is stated on the proof page.
+  3. *All rules, without labels (heuristic).* Let two profiles with the slopes `p - a` and `p + a` cross, and let heights fluctuate by `T^(1/3)` in time `T`. A bump of height `M` at the crossing is overgrown after a time of order `M/a^2`. So the defect should stay of order `1/a`, for every rule. But rough profiles cross with `a` of order `l^(-1/2)` at every length `l`, and there `1/a` is as large as the fluctuations. So one has to exclude that the defect is a fixed fraction of the fluctuations at every scale. We have no argument for that. It would revive this road to show that every random flow of maps with (O), (C), independence in time, exact composition, the scaling 1:2:3 and a curved speed preserves maxima.
+
+  *What a path formula would give.* In the project of Bou-Rabee, Yang and Zhang (history repository, folder `agents/astra-universality`, `results/criterion.tex`, AI-generated and unverified) it is claimed that order, composition by maxima, stationarity, independence in time, tightness and one condition on peaks together give the directed landscape. If that is right, then for a rule with the path formula up to `o(n^(1/3))` only tightness and the condition on peaks remain. We read the statement, not its proof.
 
 ### Replacing the weights of a solvable model by general ones
 
