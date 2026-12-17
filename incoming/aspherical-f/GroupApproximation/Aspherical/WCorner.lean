@@ -208,7 +208,8 @@ theorem exists_inside {C : Finset V} {y₀ : V} (h₀ : y₀ ∈ C) (hC : G.IsCl
   have hV : IsOpen {q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ) | ‖q.2‖ < 1} :=
     isOpen_lt continuous_snd.norm continuous_const
   have L : Looks q (⟨q.1, q.2.1⟩ : ↥{q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ) | q.2 ∈ S.Core C}) :=
-    Looks.ofSets (A := S.Model C y₀) (B := {q | q.2 ∈ S.Core C}) (U := Set.univ) (V := {q | ‖q.2‖ < 1})
+    Looks.ofSets (A := S.Model C y₀) (B := {q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ) | q.2 ∈ S.Core C})
+      (U := Set.univ) (V := {q : (↥(C.erase y₀) → ℂ) × (S.U → ℝ) | ‖q.2‖ < 1})
       (f := fun q => q) (g := fun q => q) isOpen_univ hV continuousOn_id continuousOn_id
       (fun _ h _ _ => h.1) (fun q h h' _ => ⟨h, le_of_lt (h' : ‖q.2‖ < 1)⟩) (fun _ _ _ _ => rfl)
       (fun _ _ _ _ => rfl) q (Set.mem_univ _) _ rfl h1
