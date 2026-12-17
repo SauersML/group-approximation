@@ -8,8 +8,8 @@ Here the words are the infinite sequences `t` of integers, and `push k t` is the
 lamp `t` for every sequence, written `(false, t)`, and a lamp `*t`, written `(true, t)`.  Room `k` consists of the lamps `k t`,
 and room `*` of the lamps `*t`.  The group of the ten moves is `PaperGroup e`, which is `hotelGroup words e`.
 
-This is what the ten moves do.  The theorems about the programs `f`, `f'`, `ι`, `z` and about `σ`, `p₀` are in `Eleven/Words.lean`;
-`seven_spec` and `ten_spec` say that the moves are the same here.
+This is what the ten moves do.  The theorems about the programs `f`, `f'`, `ι`, `z` and about `σ`, `p₀` are in
+`Eleven/Words.lean`; `seven_spec` and `ten_spec` say that the moves are the same here.
 
 | move | what it does | theorem |
 |---|---|---|
@@ -84,7 +84,7 @@ theorem flipSign_ne_one : flipSign e ≠ 1 := cg_ne_one words e
 theorem flipSign_spec (F : State (Bool × (ℕ → ℤ))) :
     ((flipSign e : Perm (State (Bool × (ℕ → ℤ)))) F).1 = F.1 ∧ ((flipSign e : Perm (State (Bool × (ℕ → ℤ)))) F).2 = -F.2 := ⟨rfl, rfl⟩
 
-/-- It satisfies the rules (1) to (4). -/
+/-- It satisfies the rules (1) to (4) of the structure `Rules`. -/
 def paperRules : Rules Seven (PaperGroup e) := rules words e
 
 /-- The ten moves as elements of `G`. -/
@@ -100,9 +100,9 @@ theorem exists_ten : ∃ m : Fin 10 → PaperGroup e, (∀ i, m i * m i = 1) ∧
   rw [(Fintype.equivFinOfCardEq card_ten).symm.surjective.range_comp (paperMove e)]
   exact closure_paperMove e
 
-/-- **The ten moves of the hotel.**  There are ten of them, each undoes itself, and they generate `G`.  The move `c` that flips the
-sign is not `1`.  And the rules (1) to (4) hold with this `c`, with the first seven moves as the elements of `S`, and with the
-moves `σ` and `x`. -/
+/-- **The ten moves of the hotel.**  They have ten names, each undoes itself, and they generate `G`.  The move `c` that flips
+the sign is not `1`.  And the rules of the structure `Rules` hold with this `c`, with the first seven moves as the elements of
+`S`, and with the moves `σ` and `x`. -/
 theorem ten_moves : (Fintype.card (Seven ⊕ Extra) = 10 ∧ (∀ i, paperMove e i * paperMove e i = 1) ∧
       Subgroup.closure (Set.range (paperMove e)) = ⊤) ∧ flipSign e ≠ 1 ∧
     ∃ R : Rules Seven (PaperGroup e), R.c = flipSign e ∧ (∀ i, R.s i = paperMove e (.inl i)) ∧ R.σ = paperMove e (.inr .σ) ∧

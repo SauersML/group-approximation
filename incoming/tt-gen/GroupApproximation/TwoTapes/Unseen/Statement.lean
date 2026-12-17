@@ -5,17 +5,17 @@ import Mathlib.GroupTheory.Perm.Support
 /-!
 # A move that matrices cannot see: definitions and statements
 
-This file has the definitions and the statements of the paper with this title that do not speak of the hotel.  It has no
-proofs.  The hotel, its ten moves and the theorem about it are in `Ten.lean`, `Words.lean` and `Theorem.lean`.
+This file has definitions and statements for the paper with this title.  It has no proofs.  The hotel, its ten moves and the
+theorem about it are in `Ten.lean`, `Words.lean` and `Theorem.lean`.  The general form of that theorem, for every group with cheap
+copies, is in `General.lean`.
 
-* `Rules S G`: the rules (1) to (4);
-* `WorstCase`: from the rules, no imitation whose errors are small in the operator norm sees `c`;
-* `AverageCase`: from the rules, no imitation whose errors are small on average sees `c`.  These two together are the sentence
-  "More generally, if a countable group has elements that satisfy the rules (1) to (4), then no imitation of it sees `c`";
-* `Rooms s σ n l`: `n` rooms and copies, where each `s_+` is a product of at most `l` elements of `S`;
-* `CheapCopies`: the theorem "Cheap copies look commutative", which is another way to the average case for the hotel;
-* `Priced m c`: the corollary with finitely many relations and one constant.  It says something only if `c` is a product of the
-  moves `m` and `c ≠ 1`, so the theorem about the hotel says these two things as well.
+* `Rooms s σ n l`: the conditions *Rooms*, *Copies* and *Price*, where each `s_+` is a product of at most `l` elements of `S`;
+* `CheapCopies`: Theorem 1 of the paper, "Cheap copies look commutative";
+* `Priced m c`: what Corollary 3 says, with finitely many relations and one constant.  It says something only if `c` is a
+  product of the moves `m` and `c ≠ 1`, so the theorem about the hotel says these two things as well;
+* `Rules S G`: other conditions, the rules (1) to (4), which are enough for the operator norm.  The paper does not have them.  A
+  second and shorter proof for the operator norm uses them, the one with twice as many matrices;
+* `WorstCase`: from these rules, no imitation whose errors are small in the operator norm sees `c`.
 
 What the words of the paper mean here:
 
@@ -39,8 +39,8 @@ def copyBy {G : Type} [Group G] (σ p b : G) : G := p * (σ * b * σ) * p
 
 /-! ### The rules -/
 
-/-- **The rules (1) to (4)** of the paper.  The rooms `1, 2, 3, …` have the numbers `0, 1, 2, …` here: `p i` is the
-`p_{i+1}` of the paper, and `copyBy σ (p i) (s t)` is its `s_{i+1}`. -/
+/-- **The rules (1) to (4)** for the worst case.  The rooms `1, 2, 3, …` have the numbers `0, 1, 2, …` here: `p i` belongs to
+room `i + 1`, and `copyBy σ (p i) (s t)` is the copy of `s t` there. -/
 structure Rules (S G : Type) [Group G] where
   /-- the elements of `S` -/
   s : S → G
@@ -80,11 +80,6 @@ structure Rules (S G : Type) [Group G] where
 def WorstCase : Prop :=
   ∀ (S G : Type) [Fintype S] [Group G] (R : Rules S G) (φ : Text.Seq G), φ.IsOpModel →
     Tendsto (fun n => ‖(φ.map n R.c : Mat (φ.d n)) - 1‖) atTop (𝓝 0)
-
-/-- **The average case.**  From the rules: no imitation whose errors are small on average sees `c`. -/
-def AverageCase : Prop :=
-  ∀ (S G : Type) [Fintype S] [Group G] (R : Rules S G) (φ : Text.Seq G), φ.IsModel →
-    Tendsto (fun n => mnorm ((φ.map n R.c : Mat (φ.d n)) - 1)) atTop (𝓝 0)
 
 /-! ### Cheap copies look commutative -/
 

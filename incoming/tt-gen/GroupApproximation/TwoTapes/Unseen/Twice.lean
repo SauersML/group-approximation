@@ -119,11 +119,11 @@ theorem lsq_twins_ge {x w : UMat d} {κ : ℝ} (hκ : κ ≤ 1 / 300)
   have h : ∀ θ, 97 / 100 ≤ lnorm fun i => half θ w ((lamp x θ : Mat d) * Y i) := fun θ => by
     have h1 : ‖(w : Mat d) * (lamp x θ : Mat d) - sign θ • ((lamp x θ : Mat d) * (w : Mat d))‖ ≤ 1 / 300 := by
       cases θ
-      · rw [lamp, if_neg Bool.false_ne_true, sign, if_neg Bool.false_ne_true, one_smul]
+      · rw [lamp, if_neg Bool.false_ne_true, Labels.sign, if_neg Bool.false_ne_true, one_smul]
         show ‖(w : Mat d) * 1 - 1 * (w : Mat d)‖ ≤ 1 / 300
         rw [Matrix.mul_one, Matrix.one_mul, sub_self, norm_zero]
         norm_num
-      · rw [lamp, if_pos rfl, sign, if_pos rfl, neg_one_smul, sub_neg_eq_add]
+      · rw [lamp, if_pos rfl, Labels.sign, if_pos rfl, neg_one_smul, sub_neg_eq_add]
         exact hwx.trans hκ
     have h2 := lnorm_factor_le w (lamp x θ) (sign_sq θ) Y
     have h3 := mul_le_mul h1 hY (lnorm_nonneg Y) (by norm_num)

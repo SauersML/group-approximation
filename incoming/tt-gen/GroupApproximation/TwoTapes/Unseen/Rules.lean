@@ -4,13 +4,14 @@ import GroupApproximation.TwoTapes.Unseen.Statement
 /-!
 # First consequences of the rules, in the group
 
-These are the facts about the group that both proofs use, the one for the worst case and the one for the average.
+These are the facts about the group that the proof for the worst case uses.
 
 * `copyBy_sq`: a copy undoes itself;
 * `copyBy_carry`: `σ p` carries what runs in a room to what runs in the whole hotel, `s σ p = σ p (p σ s σ p)`;
 * `exists_word`: every element of `A` is a product of elements of `S`;
 * `Rules.exists_length`: there is a number `L` such that every `s_+` is a product of at most `L` elements of `S`;
 * `Rules.crew`: the rules give a crew with `n` rooms, for every `n`.  So "Copies are free" (`Crew.free`) applies;
+* `Rules.c_eq`: `c = z₀ x z₀ x`;
 * `Rules.c_eq_one`: if `S` is empty, then `c = 1`.
 -/
 
@@ -76,6 +77,12 @@ def crew (R : Rules S G) (n : ℕ) : Crew S G n where
   plus_mem := R.plus_mem
   copy_comm i j h := R.copy_comm i j fun h' => h (Fin.ext h')
   copy_comm_rest i := R.copy_comm_rest i
+
+/-- `c = z₀ x z₀ x`. -/
+theorem c_eq (R : Rules S G) : R.c = R.z₀ * R.x * R.z₀ * R.x := by
+  have h : ∀ g, R.z₀ * (R.z₀ * g) = g := fun g => by rw [← mul_assoc, R.z₀_sq, one_mul]
+  rw [R.notice]
+  simp only [mul_assoc, h, R.x_sq, mul_one]
 
 /-- If `S` is empty, then `c = 1`: the check is trivial, and it still notices the switch. -/
 theorem c_eq_one (R : Rules S G) (hS : ¬ Nonempty S) : R.c = 1 := by

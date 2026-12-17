@@ -5,8 +5,8 @@ import GroupApproximation.TwoTapes.Unseen.Twice
 /-!
 # The worst case
 
-From the rules (1) to (4): no imitation whose errors are small in the operator norm sees `c`.  This is the theorem `worstCase`,
-the statement `WorstCase` of `Statement.lean`.
+From the rules of the structure `Rules`: no imitation whose errors are small in the operator norm sees `c`.  This is the theorem
+`worstCase`, the statement `WorstCase` of `Statement.lean`.
 
 * `exists_check`: near the matrix of the check there is a self-adjoint unitary matrix;
 * `Rules.awayOp`: in no good enough model for the operator norm the matrix of `c` is near `-1`.  Otherwise all conditions of
@@ -194,7 +194,8 @@ theorem Rules.awayOp (R : Rules S G) (hS : Nonempty S) : Lamps.AwayOp R.c := by
     have h14 := lnorm_sub_le (lconj w Z) (lconj (M.2 R.z₀) Z) Z
     linarith
 
-/-- **The worst case.**  From the rules (1) to (4), no imitation whose errors are small in the operator norm sees `c`. -/
+/-- **The worst case.**  From the rules of the structure `Rules`, no imitation whose errors are small in the operator norm sees
+`c`. -/
 theorem worstCase : WorstCase := by
   intro S G _ _ R φ hφ
   by_cases hS : Nonempty S

@@ -17,7 +17,7 @@ integers.
 * `room_mem`, `z₀_mem`: with a program, `A` contains its copy in any one room, and `A` contains the check of room `0`;
 * `plus_mem`, `plusWord`: `A` contains `s_+` for every `s` in `S`, and `s_+` is a product of at most five elements of `S`;
 * `ten`: the ten moves, that is, `S` and `σ`, `p₀`, `x`; `hotelGroup` is the group of all their products;
-* `rules`: in this group the rules (1) to (4) hold;
+* `rules`: in this group the rules (1) to (4) of the structure `Rules` hold;
 * `rooms`: for every `n` it has `n` rooms with copies, where every `s_+` is a product of at most five elements of `S`.
 
 The bijection `β` from the pairs of integers `k, l ≥ 0` to the negative integers is given by a bijection `e : ℕ × ℕ ≃ ℕ`, by
@@ -371,8 +371,8 @@ theorem pg_comm {j k : ℕ} (h : j ≠ k) {a : SPerm T} (ha : L.part {k} a ∈ p
   show move (ofPerm (swp L j)) * run (L.part {k} a) = run (L.part {k} a) * move (ofPerm (swp L j))
   rw [run_apply, ← map_mul move, ← map_mul move, swp_comm L h])
 
-/-- **The rules (1) to (4) hold in the hotel.**  The room `i` of `Rules` is the room `i + 1` of the hotel, which has the number
-`2 i + 3`. -/
+/-- **The rules (1) to (4) of the structure `Rules` hold in the hotel.**  The room `i` of `Rules` is the room `i + 1` of the
+hotel, which has the number `2 i + 3`. -/
 noncomputable def rules : Rules Seven (hotelGroup L e) where
   s := prog L e
   plus i := inG L e (L.part evens (seven L e i)) (plus_mem L e i)
