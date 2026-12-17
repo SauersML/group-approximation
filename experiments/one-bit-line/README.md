@@ -15,4 +15,15 @@ A one-dimensional cellular automaton with a prepared start can keep one bit alth
 - `gap` did not see the mistake 0: the longest run was 25 instead of 24. In the small constants R = 24 is hardly more than the 20 steps between two orders, and in this time the wrong value 0 has nearly been repaired. In the draft R = 1000. So `gap` now runs with s = 40, R = 135. New forecast: with R no change; with 0 runs of about 2R = 270.
 - `foreign` reported 8 deaths against the law in 4 runs. All of them are blocks on which the foreign block had been put by hand in the same period. If both sides lose cells in this act, nobody survives, and no axiom speaks about it. Such periods are now counted, but not judged. New forecast: no violation.
 
+**How the first run counts.** As failed in its two side checks, `gap` and `foreign`, also if a later run is clean. Both runs are reported here.
+
+**What counts as passed in the second run** (written down while it was running, before any of its output was read; seed 7, commit b55cf597bec). All of the following:
+1. `validate`: the two ways of computing agree in every run.
+2. `random` and `search`: no violation, with at least 1000 big steps judged in each.
+3. `foreign`: no violation, with at least 100 big steps judged. The number of periods that were counted but not judged is reported; if it is larger than the number of judged ones, the mode counts as not tested.
+4. `gap` with the value R = 135: every hole of at most 2R cells closes, no wider one closes, and no run of provisional cells is longer than R.
+5. `gap` with the wrong value 0: some run is longer than 200 cells (forecast: about 270). If this is not seen, the test is blind for the very mistake that it should see, and the whole run counts as failed, whatever the other modes say.
+
+If one of these fails, the page about the law keeps the sentence that the test has not been passed, and the reason is written here. A run that passes says only that the test found no mistake in small constants.
+
 **Not tested:** the machine inside a pass (one sweep collects, one sweep writes), the recursion theorem, different phases of the small cells, two cells of different classes on exactly the same body, islands together with a foreign block. The constants are much smaller than in the draft. The law of the big cells is a test law that mixes everything it reads, so that a false reading shows up. One small deviation: a repair order is not given at all if the new cell would be farther than R from the permanent cells.
