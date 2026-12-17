@@ -47,7 +47,7 @@ so `1/(3k - 2)` for the `k`-fold product of the horocycle flow, and `1/4` for `H
 ## What is not claimed
 
 - We do not expect `7/8` to be sharp. The proof counts lattice elements in a simple way. The reader of the proof sketched a better count in Lemma 2 (large lattice elements have thinner neighbourhoods), which would give `5/6`; it is not written out here, and nobody has checked it.
-- It is not shown here that `H` is orbit equivalent to an odometer with cocycles in `L^p` for some `p > 0`.
+- That `H` is orbit equivalent to every odometer with cocycles in `L^p` for some `p > 0` is shown on the page `polynomial-mixing-gives-power-orbit-equivalence`. The exact exponent is not known.
 - Quotients that are not compact, and lattices of `PSL_2(R)^2` that are not products, are not treated.
 
 **What was searched.** Two web searches on 2026-12-16 (restricted orbit equivalence and integrable cocycles; horocycle products, unipotent flows and quantitative orbit equivalence). We found no earlier answer. MathSciNet and zbMATH were not searched. Of the paper by Kanigowski, Vinhage and Wei we read the introduction and Sections 4 and 5; Ratner's paper is known to us only through it.
