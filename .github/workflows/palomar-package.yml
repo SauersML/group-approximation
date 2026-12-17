@@ -7,7 +7,8 @@ name: Palomar package
 #   [preflight NAME]   the same, and then the registry's own complete workflow,
 #                      pinned to one commit, on this exact commit
 #   [library NAME]     only compile the files of an unfinished package
-# Without one of the three nothing runs.
+#   [kernel NAME]      compile the package, then name the declarations that are slow in Lean's kernel
+# Without one of the four nothing runs.
 # The options of the preflight say "I am a responsible author or maintainer",
 # and only the person named as maintainer can agree to that sentence.
 # The workflow files inside the package folders are those of the old branches.
@@ -22,7 +23,7 @@ permissions:
 
 jobs:
   pick:
-    if: ${{ contains(github.event.head_commit.message, '[build-only ') || contains(github.event.head_commit.message, '[preflight ') || contains(github.event.head_commit.message, '[library ') }}
+    if: ${{ contains(github.event.head_commit.message, '[build-only ') || contains(github.event.head_commit.message, '[preflight ') || contains(github.event.head_commit.message, '[library ') || contains(github.event.head_commit.message, '[kernel ') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -42,7 +43,7 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import json, os, pathlib, re, sys
-          found = re.findall(r"\[(build-only|preflight|library) ([a-z0-9]+(?:-[a-z0-9]+)*)\]", os.environ["MESSAGE"])
+          found = re.findall(r"\[(build-only|preflight|library|kernel) ([a-z0-9]+(?:-[a-z0-9]+)*)\]", os.environ["MESSAGE"])
           if len(found) != 1:
               sys.exit(f"the message must name exactly one package, found {found}")
           mode, name = found[0]
@@ -90,6 +91,12 @@ jobs:
           "$RUNNER_TEMP/elan/elan-init" -y --no-modify-path --default-toolchain none
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      # A mistake in the tool shows here, before the build.
+      - name: Test the tool for slow declarations
+        if: ${{ needs.pick.outputs.mode == 'kernel' }}
+        timeout-minutes: 10
+        run: lean -M 0 --run "$GITHUB_WORKSPACE/.github/palomar/Slow.lean" Init.Data.Nat.Basic Nat.add_comm
 
       - name: Fetch the Mathlib files the package imports
         run: |
@@ -153,8 +160,22 @@ jobs:
                   print("stopped after 15 minutes", flush=True)
           PY
 
+      # For reading only, when the comparison below does not come to an end: every declaration behind the compared theorems is
+      # checked by itself, with a limit, starting from an empty environment as in the comparison. Slow ones are named.
+      - name: Find the declarations that are slow in the kernel
+        if: ${{ needs.pick.outputs.mode == 'kernel' }}
+        timeout-minutes: 150
+        run: |
+          (while sleep 60; do echo "memory in MB: $(free -m | sed -n 2p)"; done) &
+          watch=$!
+          mapfile -t names < <(python3 -c 'import json,sys; c=json.load(open(sys.argv[1])); print("\n".join([c["solution_module"]] + c["theorem_names"]))' "$CONFIG")
+          result=0
+          lake env lean -M 0 --run "$GITHUB_WORKSPACE/.github/palomar/Slow.lean" "${names[@]}" || result=$?
+          kill "$watch"
+          exit "$result"
+
       - name: Print and check the axioms of every compared declaration
-        if: ${{ needs.pick.outputs.mode != 'library' }}
+        if: ${{ needs.pick.outputs.mode != 'library' && needs.pick.outputs.mode != 'kernel' }}
         run: |
           set -o pipefail
           python3 - "$CONFIG" > "$RUNNER_TEMP/Axioms.lean" <<'PY'
@@ -184,11 +205,11 @@ jobs:
       # The registry compares the two copies of every definition, with all lemmas behind them, letter by letter.
       # This is the same tool, without its sandbox: on this machine it judges only our own files.
       - name: Compare the Challenge with the Solution as the registry does
-        if: ${{ needs.pick.outputs.mode != 'library' }}
+        if: ${{ needs.pick.outputs.mode != 'library' && needs.pick.outputs.mode != 'kernel' }}
         run: lake comparator --config "$CONFIG" --inadvisably-no-sandbox
 
       - name: Check every proof again in Lean's kernel
-        if: ${{ needs.pick.outputs.mode != 'library' }}
+        if: ${{ needs.pick.outputs.mode != 'library' && needs.pick.outputs.mode != 'kernel' }}
         run: |
           mapfile -t modules < <(git ls-files '*.lean' | grep / | grep -v '/Challenge\.lean$' | sed 's|/|.|g; s|\.lean$||')
           test "${#modules[@]}" -gt 0
