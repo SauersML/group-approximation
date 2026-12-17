@@ -13,10 +13,11 @@ namespace DeadEnds
 
 --BEGIN criterion
 /-- **Lamps that can be traded for one far lamp give deep dead ends, for every finite generating
-set.** Let `Q` act on the commutative group `L`, let `a * a = 1`, and let each element of `L` be a
-finite product of translates `φ h a` (a finite set of lamps, one at each `h`). Suppose that for each
-finite generating set `T` of `Q` there is a constant `K` such that for each finite `D ⊆ Q` and each
-`R` some `x` in `L` has these three properties, for all `A ⊆ D` and all `w` of length `R`:
+set.** Let the infinite group `Q` act on the commutative group `L`, let `a * a = 1`, and let each
+element of `L` be a finite product of translates `φ h a` (a finite set of lamps, one at each `h`).
+Suppose that for each finite generating set `T` of `Q` there is a constant `K` such that for each
+finite `D ⊆ Q` and each `R` some `x` in `L` has these three properties, for all `A ⊆ D` and all `w`
+of length `R`:
 
 * `x` is the set `A` of lamps together with one lamp at a place `p A w`;
 * `p A w` lies behind `w`: `|w| + |w⁻¹ (p A w)| ≤ |p A w| + K`;
