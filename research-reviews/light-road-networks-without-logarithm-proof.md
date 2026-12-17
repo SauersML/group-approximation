@@ -176,9 +176,11 @@ The verdict holds with or without them.
 
 # Names and versions on main
 
-- `light-road-networks-without-logarithm`: sha256 `f1eaa78bafef4be81d8236886950afe5d86b0d26d4c84a13d155238a678829ee`
+- `light-road-networks-without-logarithm`: sha256 `56231a61dd6e65ccb8f1f60f38ca240306a0ba180d43ba30ad4b826fc539c1b0`
 - `light-road-networks-without-logarithm-proof`: sha256 `f4d22170f910645b31e6b94c2418f142a13bf46ed401a614a66d5d15151497ce`
 
 On 17 December 2026 the claim page got more exact credits (who asked, the upper bound before). The readers did not read these lines. The proof page is the author's text with the wording changes named at the top.
 
 After that only one heading on the claim page changed, in the explanation of the proof ("A large ball uses little of a small one").
+
+Later on 17 December 2026 `light-road-networks-without-logarithm` got a paragraph that names the self-contained text in `papers/light-steiner-spanners`. The reader has not read this. No statement and no step of a proof changed.

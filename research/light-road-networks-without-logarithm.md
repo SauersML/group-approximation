@@ -36,6 +36,8 @@ Let `K = ε^(-(d-1)/2)` be the number of directions that matter.
 
 In the plane `d-2 = 0`, and both arguments say nothing; there the theorem is that of Bhore and Tóth.
 
+**In one text.** The whole proof, without reference to the older one, is written out in `papers/light-steiner-spanners/light-steiner-spanners.pdf` (10 pages). It starts from a graph on the points without junctions, of stretch at most 2 and length at most a constant times `MST(P)`, in place of the spanning tree; such graphs exist by theorems of Das, Heffernan and Narasimhan for `d = 3` and of Das, Narasimhan and Salowe for all `d`. This makes the step about gaps between the points of a flat piece shorter.
+
 **What it is built on.** The rest is the older proof. Its way of paying for bends, by the numbers `β` and by starting to count again each time their sum has reached a threshold, is that of J. Azzam and R. Schul, *How to take shortcuts in Euclidean space: making a given set into a short quasi-convex set*, Proc. London Math. Soc. 105 (2012), 367–392, [arXiv:0912.1356](https://arxiv.org/abs/0912.1356), section 3.2. The theorem on the numbers `β` is due to P. Jones and K. Okikiolu.
 
 ## Attempts
