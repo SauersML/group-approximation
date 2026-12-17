@@ -9,6 +9,7 @@ public import HotelGroupNotHyperlinear.Matrices
 public import HotelGroupNotHyperlinear.Models
 public import HotelGroupNotHyperlinear.Games
 public import HotelGroupNotHyperlinear.Rules
+public import HotelGroupNotHyperlinear.OneRoom
 
 /-!
 # The child of a family

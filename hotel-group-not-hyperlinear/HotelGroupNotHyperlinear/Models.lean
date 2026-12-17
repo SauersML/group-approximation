@@ -29,6 +29,67 @@ set_option backward.isDefEq.respectTransparency.types false
 
 set_option autoImplicit false
 
+/-! ## Averages -/
+
+section
+
+namespace HotelGroupNotHyperlinear.Proof
+
+open scoped InnerProductSpace
+
+set_option linter.unusedSectionVars false
+
+noncomputable section
+
+/-- Uniform average of a finite family. -/
+def uavg {κ A : Type*} [Fintype κ] [AddCommGroup A] [Module ℝ A] (f : κ → A) : A := (Fintype.card κ : ℝ)⁻¹ • ∑ k, f k
+
+section uavg
+
+variable {κ A A' : Type*} [Fintype κ] [AddCommGroup A] [Module ℝ A] [AddCommGroup A'] [Module ℝ A']
+
+theorem map_uavg {F : Type*} [FunLike F A A'] [LinearMapClass F ℝ A A'] (T : F) (f : κ → A) :
+    T (uavg f) = uavg fun k => T (f k) := by simp [uavg]
+
+theorem uavg_apply {H : Type*} [AddCommGroup H] [Module ℝ H] (f : κ → Module.End ℝ H) (v : H) :
+    (uavg f) v = uavg fun k => f k v := by simp [uavg, LinearMap.sum_apply]
+
+theorem uavg_const [Nonempty κ] (a : A) : uavg (fun _ : κ => a) = a := by
+  rw [uavg, Finset.sum_const, Finset.card_univ, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul,
+    inv_mul_cancel₀ (Nat.cast_ne_zero.2 Fintype.card_ne_zero), one_smul]
+
+theorem uavg_sub (f g : κ → A) : uavg f - uavg g = uavg fun k => f k - g k := by
+  simp [uavg, Finset.sum_sub_distrib, smul_sub]
+
+end uavg
+
+variable {H : Type*} [SeminormedAddCommGroup H] [InnerProductSpace ℝ H] {κ σ ι : Type*} [Fintype κ] [Fintype σ] [Fintype ι]
+
+theorem norm_uavg_le [Nonempty κ] {f : κ → H} {r : ℝ} (h : ∀ k, ‖f k‖ ≤ r) : ‖uavg f‖ ≤ r := by
+  have hc : (0 : ℝ) < Fintype.card κ := Nat.cast_pos.2 Fintype.card_pos
+  rw [uavg, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.2 hc), inv_mul_le_iff₀ hc]
+  calc ‖∑ k, f k‖ ≤ ∑ k, ‖f k‖ := norm_sum_le _ _
+    _ ≤ ∑ _k : κ, r := Finset.sum_le_sum fun k _ => h k
+    _ = Fintype.card κ * r := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+
+theorem norm_sq_uavg_le (f : κ → H) : ‖uavg f‖ ^ 2 ≤ (Fintype.card κ : ℝ)⁻¹ * ∑ k, ‖f k‖ ^ 2 := by
+  rcases isEmpty_or_nonempty κ with hκ | hκ
+  · simp [uavg]
+  have hc : (0 : ℝ) < Fintype.card κ := Nat.cast_pos.2 Fintype.card_pos
+  have h1 : ‖∑ k, f k‖ ^ 2 ≤ Fintype.card κ * ∑ k, ‖f k‖ ^ 2 :=
+    (pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le _ _) 2).trans (by
+      simpa using sq_sum_le_card_mul_sum_sq (s := Finset.univ) (f := fun k => ‖f k‖))
+  rw [uavg, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+  calc ((Fintype.card κ : ℝ)⁻¹) ^ 2 * ‖∑ k, f k‖ ^ 2 ≤ ((Fintype.card κ : ℝ)⁻¹) ^ 2 * (Fintype.card κ * ∑ k, ‖f k‖ ^ 2) := by
+        gcongr
+    _ = (Fintype.card κ : ℝ)⁻¹ * ∑ k, ‖f k‖ ^ 2 := by field_simp
+
+end
+
+end HotelGroupNotHyperlinear.Proof
+
+end
+
 /-! ## Good models -/
 
 section
@@ -236,6 +297,47 @@ end HotelGroupNotHyperlinear.Proof
 
 end
 
+/-! ## Lists one after the other, and averages of averages -/
+
+section
+
+open Filter Matrix
+
+open scoped Matrix ComplexOrder
+
+namespace HotelGroupNotHyperlinear.Proof
+
+set_option linter.unusedSectionVars false
+
+noncomputable section
+
+theorem lnorm_lcat_le {d : ℕ} {ι κ : Type*} [Fintype ι] [Fintype κ] (X : κ → ι → Mat d) :
+    lnorm (lcat X) ≤ ∑ k, lnorm (X k) := by
+  classical
+  refine Real.sqrt_le_iff.2 ⟨Finset.sum_nonneg fun _ _ => lnorm_nonneg _, ?_⟩
+  rw [lsq_lcat]
+  simp only [← lnorm_sq]
+  exact Finset.sum_sq_le_sq_sum_of_nonneg fun k _ => lnorm_nonneg _
+
+theorem lnorm_lcat_unit {d : ℕ} {ι : Type*} [Fintype ι] (X : ι → Mat d) : lnorm (lcat fun _ : Unit => X) = lnorm X := by
+  rw [lnorm, lsq_lcat]; simp [lnorm]
+
+variable {G : Type} [Group G]
+
+theorem IsAvg.uavg {κ : Type} [Fintype κ] [Nonempty κ] {f : κ → MonoidAlgebra ℝ G} (h : ∀ k, IsAvg (f k)) : IsAvg (uavg f) :=
+  IsAvg.avg h
+
+theorem IsAvg.pow {a : MonoidAlgebra ℝ G} (h : IsAvg a) (k : ℕ) : IsAvg (a ^ k) := by
+  induction k with
+  | zero => rw [pow_zero]; exact IsAvg.single 1
+  | succ k ih => rw [pow_succ]; exact ih.mul h
+
+end
+
+end HotelGroupNotHyperlinear.Proof
+
+end
+
 /-! ## Unitary matrices close to the matrix of an element -/
 
 section
@@ -373,6 +475,18 @@ theorem gl_apply_mul (g h : G) (v : H) : Φ (gl g) (Φ (gl h) v) = Φ (gl (g * h
 theorem gl_apply_one (v : H) : Φ (gl (1 : G)) v = v := by rw [gl_one, map_one, Module.End.one_apply]
 
 end iso
+
+section proj
+
+variable {Γ : Type} [Group Γ] [Fintype Γ] (θ : Γ →* G)
+
+theorem mul_uavg {κ : Type*} [Fintype κ] (a : MonoidAlgebra ℝ G) (f : κ → MonoidAlgebra ℝ G) :
+    a * uavg f = uavg fun k => a * f k := by rw [uavg, uavg, mul_smul_comm, Finset.mul_sum]
+
+theorem uavg_mul {κ : Type*} [Fintype κ] (a : MonoidAlgebra ℝ G) (f : κ → MonoidAlgebra ℝ G) :
+    uavg f * a = uavg fun k => f k * a := by rw [uavg, uavg, smul_mul_assoc, Finset.sum_mul]
+
+end proj
 
 end
 
@@ -584,6 +698,20 @@ theorem Ctl.comp {a a' : MonoidAlgebra ℝ G} {C C' : ℝ} (h : Ctl u a C) (h' :
   have h1 : Φ a (Φ a' v) - v = Φ a (Φ a' v - v) + (Φ a v - v) := by rw [map_sub]; abel
   rw [h1, add_mul, add_comm (C * _)]
   exact (norm_add_le _ _).trans (add_le_add (((h H Φ hΦ _).1).trans (h' H Φ hΦ v).2) (h H Φ hΦ v).2)
+
+theorem ctl_avg {κ : Type*} [Fintype κ] [Nonempty κ] {f : κ → MonoidAlgebra ℝ G} {C : ℝ}
+    (h : ∀ k, Ctl u (f k) C) : Ctl u (uavg f) C := by
+  intro H _ _ Φ hΦ v
+  rw [map_uavg, uavg_apply]
+  refine ⟨norm_uavg_le fun k => (h k H Φ hΦ v).1, ?_⟩
+  have e : (uavg fun k => Φ (f k) v) - v = uavg fun k => Φ (f k) v - v := by
+    rw [← uavg_sub, uavg_const]
+  rw [e]; exact norm_uavg_le fun k => (h k H Φ hΦ v).2
+
+theorem Ctl.npow {a : MonoidAlgebra ℝ G} {C : ℝ} (h : Ctl u a C) (k : ℕ) : Ctl u (a ^ k) (k * C) := by
+  induction k with
+  | zero => simpa using (ctl_one : Ctl u 1 0)
+  | succ k ih => rw [pow_succ]; exact (ih.comp h).weaken (by push_cast; linarith)
 
 /-- Every element of the group generated by the family is controlled. -/
 theorem exists_ctl {g : G} (hg : g ∈ Subgroup.closure (Set.range u)) : ∃ C, 0 ≤ C ∧ Ctl u (gl g) C := by

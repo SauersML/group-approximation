@@ -10,6 +10,7 @@ public import HotelGroupNotHyperlinear.Corner
 public import HotelGroupNotHyperlinear.Models
 public import HotelGroupNotHyperlinear.Games
 public import HotelGroupNotHyperlinear.Rules
+public import HotelGroupNotHyperlinear.OneRoom
 public import HotelGroupNotHyperlinear.SilentRooms
 
 /-!

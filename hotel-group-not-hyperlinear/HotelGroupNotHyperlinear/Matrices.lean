@@ -1046,34 +1046,3 @@ end
 end HotelGroupNotHyperlinear.Proof.Hotel
 
 end
-
-/-! ## Lists one after the other -/
-
-section
-
-open Filter Matrix
-
-open scoped Matrix ComplexOrder
-
-namespace HotelGroupNotHyperlinear.Proof
-
-set_option linter.unusedSectionVars false
-
-noncomputable section
-
-theorem lnorm_lcat_le {d : ℕ} {ι κ : Type*} [Fintype ι] [Fintype κ] (X : κ → ι → Mat d) :
-    lnorm (lcat X) ≤ ∑ k, lnorm (X k) := by
-  classical
-  refine Real.sqrt_le_iff.2 ⟨Finset.sum_nonneg fun _ _ => lnorm_nonneg _, ?_⟩
-  rw [lsq_lcat]
-  simp only [← lnorm_sq]
-  exact Finset.sum_sq_le_sq_sum_of_nonneg fun k _ => lnorm_nonneg _
-
-theorem lnorm_lcat_unit {d : ℕ} {ι : Type*} [Fintype ι] (X : ι → Mat d) : lnorm (lcat fun _ : Unit => X) = lnorm X := by
-  rw [lnorm, lsq_lcat]; simp [lnorm]
-
-end
-
-end HotelGroupNotHyperlinear.Proof
-
-end

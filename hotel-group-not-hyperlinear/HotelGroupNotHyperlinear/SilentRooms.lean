@@ -11,6 +11,7 @@ public import HotelGroupNotHyperlinear.Models
 public import HotelGroupNotHyperlinear.Games
 public import HotelGroupNotHyperlinear.Hotel
 public import HotelGroupNotHyperlinear.Rules
+public import HotelGroupNotHyperlinear.OneRoom
 
 /-!
 # One room is silent
