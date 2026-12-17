@@ -16,7 +16,7 @@ class in their problem list of 1981.
 A stricter form is older. In 1946 Borsuk asked about two ANRs, each of them homeomorphic to a retract of the other: are their homotopy
 groups isomorphic, and are they of the same homotopy type? T. Ganea quotes this in 1952 ([*Remark on R-equivalent
 spaces*](https://real-j.mtak.hu/7426/), p. 295) after S. Eilenberg's problem list of 1949, and proves that the answer is yes under a
-further condition. For ANRs that are not compact, T. E. Stewart's examples of 1958 give the answer no (arXiv:1410.5465, Remark 3.11).
+further condition.
 
 Next to it stands a question posed by M. Moron, published by J. M. Sanjurjo in *Open Problems in Topology II* (edited by E. Pearl,
 2007) as Problem 1436. D. Kołodziejczyk gives it in 2018 (p. 51) as
@@ -27,8 +27,9 @@ Next to it stands a question posed by M. Moron, published by J. M. Sanjurjo in *
 **The answers.** No to Borsuk's question, already for finite polyhedra of dimension two, and yes to Moron's. In dimension one the answer
 to Borsuk's question is yes (arXiv:1411.1032, p. 2), so two is the smallest possible dimension.
 
-The two questions of 1946, as Ganea quotes them, are about ANRs and do not ask for compactness. Both have the answer no, already for
-compact ANRs. This follows from the construction by a short argument that is not in Lean (see Scope).
+The two questions of 1946, as Ganea quotes them, are about ANRs and do not ask for compactness. With ANRs that are not compact T. E.
+Stewart gave the answer no in 1958 (*On R-equivalent spaces*; see arXiv:1410.5465, Remark 3.11). For compact ANRs the answer to both is
+no as well. This follows from the construction by a short argument that is not in Lean (see Scope).
 
 **Why it is interesting.** For sets there is the theorem of Cantor and Bernstein: if each of two sets fits into the other, they have
 the same size. Borsuk asks for the same in topology, where "fits into" means "is a retract up to homotopy". It holds for closed
