@@ -69,8 +69,8 @@ The argument is short and uses standard tools. Known classifications can also be
 finite sets: Viktor Ostrik's of module categories ([arXiv:math/0202130](https://arxiv.org/abs/math/0202130), Section 3) and
 the description of twisted algebras by double cosets of Pavel Etingof and Shlomo Gelaki
 ([arXiv:math/9812118](https://arxiv.org/abs/math/9812118)). Sébastien Palcoux works in this way
-for five points. The proof of Theorem 9.9 of that paper (see "What this builds on") notes, for the four-group used here, that
-the twisted functions on an orbit of four points are the 2 x 2 matrices; this is the algebra of step 4.
+for five points. The proof of Theorem 9.9 of the 2026 paper named below notes, for the four-group used here, that the twisted
+functions on an orbit of four points are the 2 x 2 matrices; this is the algebra of step 4.
 
 ## What this builds on
 
