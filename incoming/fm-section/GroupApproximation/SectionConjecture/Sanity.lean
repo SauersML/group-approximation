@@ -188,7 +188,7 @@ theorem not_isSoficRelation_dirac :
     intro hx
     have hx' : PEquiv.single false false true = some true := hx
     rw [PEquiv.single_apply_of_ne Bool.false_ne_true] at hx'
-    exact Option.noConfusion hx'
+    exact Option.some_ne_none true hx'.symm
   have m3 : (Measure.dirac true : Measure Bool) univ = 1 :=
     Measure.dirac_apply_of_mem (mem_univ true)
   rw [m1, m3, ENNReal.toReal_one, div_one, abs_le] at h3

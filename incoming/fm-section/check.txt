@@ -1,4 +1,4 @@
-# fm-section, 2026-12-16 22:24: Bowen and Burton: one group against the conjecture of Problem 18, and against Problem 2 if linear means an injective continuous homomorphism to GL_n(Q_p)
+# fm-section, 2026-12-16 23:08: Bowen and Burton: one group against the conjecture of Problem 18, and against Problem 2 if linear means an injective continuous homomorphism to GL_n(Q_p)
 GroupApproximation.SectionConjecture.Defs
 GroupApproximation.SectionConjecture.Contradiction SectionConjecture.false_of_halves
 GroupApproximation.SectionConjecture.Unroll SectionConjecture.false_of_cocycleModels
