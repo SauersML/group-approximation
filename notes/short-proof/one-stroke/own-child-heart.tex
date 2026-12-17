@@ -1,4 +1,5 @@
-% STATUS: written by one author, not yet read as a whole by anybody else, not compiled.
+% STATUS: read as a whole by one other AI agent, by hand: no error found. No human expert has read it. Not compiled.
+% Shorter complete texts exist by now, see the pages gem-cheap-copies-and-a-hidden-switch and gem-one-switch-heights-read-off-afterwards.
 % THE HEART, version 2: complete proof that the hotel group has no model. Fits into the text of the paper in place of the open slot.
 % Needs: \abs \norm \hd from there, and
 %   \newcommand{\ip}[1]{\langle #1\rangle}  \DeclareMathOperator{\sgn}{sgn}
@@ -41,7 +42,7 @@ There is a number $q$ such that the maps $\Lambda_i=M_i^q$ satisfy, for all boun
 \[ \sum_{s\in S}\sum_{i=1}^n\abs{s_i\Lambda_iZ-\Lambda_iZ}^2\le201\,E(Z)^2+o(1) . \]
 \end{lemma}
 \begin{proof}
-Suppose that no $q$ will do. Then for each $q$ there is a $\delta_q>0$ such that at infinitely many terms of the model the left side is greater than $201\,E(Z)^2+\delta_q$ for some bounded list $Z$. The left side is at most $m\,E(Z)^2+o(1)$ with a number $m$ that depends only on $n$, since the $s_i$ are products of elements of $S$ and commute with $\Lambda_i$. So for fixed $q$ these $E(Z)$ stay away from $0$, while the errors of the model tend to $0$. Hence we can choose for each $q=1,2,\dots$ a term, and a list $Z=Z_q$ at this term, such that the vectors $b(g)=\frac1{E(Z)}(gZ-Z)$ satisfy, as $q\to\infty$,
+Suppose that no $q$ will do. Then for each $q$ there is a $\delta_q>0$ such that at infinitely many terms of the model the left side is greater than $201\,E(Z)^2+\delta_q$ for some bounded list $Z$. The left side is at most $m\,E(Z)^2+o(1)$ with a number $m$ that depends only on $n$, since the $s_i$ are products of elements of $S$ and commute with $\Lambda_i$. So for fixed $q$ these $E(Z)$ stay away from $0$, while the errors of the model tend to $0$. Number the pairs of elements of $A$. For each $q=1,2,\dots$ take a term so late that the errors in $g(kZ)=(gk)Z$ for the first $q$ pairs $(g,k)$, and in the exchange of the $s_i$ with $\Lambda_i$, are at most $E(Z)/q$ for a list $Z=Z_q$ of this kind at this term. Then the vectors $b(g)=\frac1{E(Z)}(gZ-Z)$ satisfy, as $q\to\infty$,
 \[ b(gk)=b(g)+g\,b(k)+o(1)\ \ (g,k\in A),\qquad \sum_{s\in S}\sum_{i=1}^n\abs{M_i^q\,b(s_i)}^2\ge201-o(1) . \]
 If $s\in S$, then $\abs{b(s)}\le1$. So if $g$ is a product of $m$ elements of $S$, then $\abs{b(g)}\le m+o(1)$. We pass to a subsequence of the $q$ along which all the numbers $\ip{b(g),b(k)}$, $g,k\in A$, converge. The limits are the inner products of vectors in a Hilbert space $\mathcal H$, which they span. We call them $b(g)$ again. By the rule for $b(gk)$, $A$ acts on $\mathcal H$ by unitary maps, $g\,b(k)=b(gk)-b(g)$. In $\mathcal H$ there are no errors.
 

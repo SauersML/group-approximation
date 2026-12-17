@@ -21,7 +21,7 @@ distinct_from:
 **Where the parts come from.** The matrices are dealt with in `gem-cheap-copies-and-a-hidden-switch`. That theorem has three hypotheses: rooms, a hidden switch, cheap copies. Everything in them that concerns `A` alone says that `A` houses itself. The rest costs nothing: any element of order 2 can be given a switch, that is, an element `x` with `z x = c x z`, by gluing on a dihedral group of order 8. For the operator norm there is a second, shorter proof, `gem-fair-bundles-double-in-the-hotel`.
 
 **Three examples.**
-1. *The hotel with six programs and no lamps.* Permutations `f`, `f'`, `i` of the set of integer sequences, and `f_+`, `f'_+`, `i_+`. The two programs that count lamps are not needed.
+1. *The hotel with six programs and no lamps.* Permutations `f`, `f'`, `i` of the set of integer sequences, and `f_+`, `f'_+`, `i_+`. No program counts lamps, since the switch is glued on. With lamps six programs are enough, too, if a mirror also counts (`gem-six-programs-run-the-hotel`).
 2. *A finitely presented group that contains all finitely presented groups* (Higman), enlarged so that elements of order 2 generate it. That it houses itself is one sentence: `A^oo` has a recursive presentation, so it is one of the groups that `A` contains. (That this group has no imitations is no news, since finitely presented groups without imitations are known. The point is the reason.)
 3. *A group defined by housing itself.* Four generators of order 2; certain words `w_1, w_2, ...` in them satisfy exactly the relations of `A^oo`. This is a definition of `A` by means of `A`, and it has a solution, by HNN extensions only.
 
@@ -32,5 +32,5 @@ distinct_from:
 **Open.** Is a finitely generated group that houses itself always without imitations, without any surroundings? What is the smallest number of generators of order 2?
 
 ## Attempts
-- *Fewer than six programs in the hotel.* `f` and `f'` make the step from room to room, and `i` turns pairs of rooms into rooms, so that `(s_+)_+` is again a product of programs. We did not find one program that does the work of two of them.
+- *Fewer than six programs in the hotel.* `f` and `f'` make the step from room to room, and `i` turns pairs of rooms into rooms, so that `(s_+)_+` is again a product of programs. We did not find one program that does the work of two of them. A remark on `gem-six-programs-run-the-hotel` describes four programs, one of them of order 6; that needs a version of this theorem for generators of finite order.
 - *Only programs that count and never move anything.* Fails: such groups are amenable, see `gem-hotel-programs-must-be-non-amenable`.
