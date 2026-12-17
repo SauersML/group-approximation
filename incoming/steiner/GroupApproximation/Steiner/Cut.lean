@@ -34,6 +34,9 @@ theorem comb_eq_zero {m : K.B → ℕ} {e : Bool} {a : K.B} (h : ∀ b, m b ≠ 
   · rw [hb, zero_mul]
   · rw [h b hb, mul_zero]
 
+theorem comb_zero (e : Bool) (a : K.B) : K.comb 0 e a = 0 :=
+  comb_eq_zero fun _ hb => absurd rfl hb
+
 theorem comb_single (b : K.B) (e : Bool) (a : K.B) :
     K.comb (Pi.single b 1) e a = K.atomX b e a := by
   simp [comb, Pi.single_apply]
@@ -117,11 +120,11 @@ structure Above (s : ℕ) (x : K.Cell) (m : K.B → ℕ) : Prop where
 
 theorem above_zero {s : ℕ} {x : K.Cell} (h : ∀ e a, s ≤ K.dim a → x.x e a = 0) : Above s x 0 where
   dim_le _ hb := absurd rfl hb
-  eq e a ha := by rw [h e a ha, comb_eq_zero fun _ hb => absurd rfl hb]
+  eq e a ha := by rw [h e a ha, comb_zero]
 
 theorem Above.eq_zero {s : ℕ} {x : K.Cell} (h : Above s x 0) (e : Bool) {a : K.B}
     (ha : s ≤ K.dim a) : x.x e a = 0 := by
-  rw [h.eq e a ha, comb_eq_zero fun _ hb => absurd rfl hb]
+  rw [h.eq e a ha, comb_zero]
 
 theorem above_cut {s k : ℕ} (e : Bool) (x : K.Cell) (hk : k < s) : Above s (x.cut e k) 0 :=
   above_zero fun e' _ ha => Cell.cut_gt x e' (by omega)
@@ -181,7 +184,8 @@ theorem Above.unique {s : ℕ} {x : K.Cell} {m m' : K.B → ℕ} (h : Above s x 
           rcases Nat.lt_or_ge (K.dim b) (K.dim c) with hd | hd
           · rw [ih c (by omega)]
           · rw [atomX_eq_zero true hd (Finset.ne_of_mem_erase hc).symm, mul_zero, mul_zero]
-        rw [comb, comb, ← Finset.add_sum_erase _ _ (Finset.mem_univ b),
+        rw [comb, comb,
+          ← Finset.add_sum_erase _ (fun c => m c * K.atomX c true b) (Finset.mem_univ b),
           ← Finset.add_sum_erase _ (fun c => m' c * K.atomX c true b) (Finset.mem_univ b), e2,
           atomX_self] at e1
         omega

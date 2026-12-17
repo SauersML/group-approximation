@@ -399,7 +399,7 @@ theorem bring_front (hC : Cover hK C g θ) {r : K.B → ℕ} (hr : K.IsOrder r) 
   obtain ⟨t, ht, hat⟩ := h.assoc_right hay
   have gt : C.Gen g t := .comp ht gy' hz
   have At := hC.above_comp ht (Nat.lt_succ_self s) Ay' az
-  rw [add_comm] at At
+  rw [add_comm p'] at At
   have hsz : ∑ b, (Pi.single i 1 + p' : K.B → ℕ) b < k := by
     rw [size_add, size_single] at hpk ⊢
     exact hpk
