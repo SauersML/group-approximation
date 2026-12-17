@@ -25,9 +25,9 @@ direct summand, in the sense of `T`, of a commutative separable algebra with
 unit.  For Kasparov's `KK` this agrees with Rosenberg--Schochet's
 characterization, by an argument on paper that is not proved in Lean; see
 `Analysis.UniversalCoefficientTheorem`.
-The endpoints are proved at the concrete Kasparov theory `kasparovKK` in
-`Full/TWWCore`.  Nothing here is a hypothesis of any theorem: these are
-definitions only.
+The file `Endpoints` in this folder is a draft of the endpoints at the concrete
+Kasparov theory `kasparovKK`; it needs two theorems that are not in the library
+yet.  Nothing here is a hypothesis of any theorem: these are definitions only.
 
 `stablyFinite_of_mem_answerClass` records that, in the restricted class, the
 stable-finiteness clause is automatic: a faithful tracial state forces it.

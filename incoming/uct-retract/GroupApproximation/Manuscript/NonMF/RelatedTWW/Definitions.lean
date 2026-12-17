@@ -40,7 +40,7 @@ This module fixes the vocabulary of the sentence.
   UCT read as `T.SatisfiesUCT`: in the Kasparov theory `T` the algebra is a
   direct summand of a commutative separable C⋆-algebra with unit. Once `T` is
   Kasparov's `KK`, this agrees with Rosenberg--Schochet's characterization of the
-  bootstrap class, `KK`-equivalence to a commutative C⋆-algebra with or without
+  UCT class, `KK`-equivalence to a commutative C⋆-algebra with or without
   unit, by an argument on paper that is not proved in Lean (see
   `Analysis.UniversalCoefficientTheorem`). It is equivalent to the corpus's
   `QuasidiagonalMF.TikuisisWhiteWinterTheorem T` (`tikuisisWhiteWinterStatement_iff`).

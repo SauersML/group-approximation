@@ -19,7 +19,7 @@ equivalent:
 1. for every `σ`-unital `B` the natural sequence
    `0 → Ext¹(K_*(A), K_{*+1}(B)) → KK(A,B) → Hom(K_*(A), K_*(B)) → 0`
    is exact --- "`A` satisfies the UCT";
-2. `A` belongs to the bootstrap class `N`;
+2. `A` is `KK`-equivalent to an algebra in the bootstrap class `N`;
 3. **`A` is `KK`-equivalent to a commutative C⋆-algebra.**
 
 The definition here (`SatisfiesUCT`) is form 3, adapted to algebras with a unit.
@@ -81,7 +81,7 @@ universe u
 
 variable (T : KasparovTheory.{u})
 
-/-! ## The bootstrap class -/
+/-! ## The UCT class -/
 
 /-- **`A` is a direct summand of `C` in the sense of `KK`**: there are classes
 from `A` to `C` and back whose product is the identity class of `A`. -/
