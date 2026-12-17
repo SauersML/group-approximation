@@ -149,9 +149,11 @@ sources:
       Borsuk's problem, Summa Brasil. Math. 3 (1952), 13-20, is about it according to J. de Groot, Canad. J.
       Math. 9 (1957), 291-297, p. 292. E. Sasiada, Negative solution of I. Kaplansky's first test problem for
       abelian groups and a problem of K. Borsuk concerning cohomology groups, Bull. Acad. Polon. Sci. 9
-      (1961), 331-334, is about it by its title. Neither was opened. Not opened either is the thesis of C. E.
-      Robinson (Alabama, 1962), which by an extract has two spaces of different homotopy type that are
-      retracts of each other; the extract does not say whether they are compact ANRs.
+      (1961), 331-334, is about it by its title. Neither was opened. The thesis of C. E. Robinson (A
+      Generalization of Retracts, University of Alabama, 1962), Example 2.15, has two compact metric spaces
+      of different homotopy type that are retracts of each other: the product of countably many figure
+      eights, and the product of that space with a circle. They are not ANRs. We know the example from
+      extracts of the thesis, which was not opened.
 
   - title: Remark on spaces dominated by manifolds
     authors: [I. Berstein, T. Ganea]
@@ -484,6 +486,6 @@ acknowledgements: >-
   for moves between presentations, J. H. C. Whitehead for complexes that agree after adding spheres, S.
   Hartman and J. Mycielski for spaces of step functions, and K. Borsuk, J. Leray and A. Weil for the nerve
   theorem; J. M. Tyrer Jones, D. Meier and R. Hirshon for groups isomorphic to their squares, and G.
-  Baumslag and C. F. Miller for one that maps onto its square; I. Berstein, T. Ganea, S. Kwasik and T. E.
-  Stewart for the cases known before, and W. T. Gowers for the same question on Banach spaces. Built on
+  Baumslag and C. F. Miller for one that maps onto its square; I. Berstein, T. Ganea, S. Kwasik, T. E.
+  Stewart and C. E. Robinson for the cases known before, and W. T. Gowers for the same question on Banach spaces. Built on
   Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by anybody cited here.
