@@ -33,11 +33,10 @@ structure Seam {U : Type} {K : SimpleGraph U} {Γ : Type} [Group Γ] (κ : Volta
   disjoint : ∀ u, u ∈ R → u ∉ R'
   /-- In `K` nothing joins the two sides. -/
   apart : ∀ u u', u ∈ R → u' ∈ R' → ¬ K.Adj u u'
-  /-- A vertex joined in `K` to one end of a new edge, and in any way to the other end, is on the
-  same side as the first end. -/
+  /-- On a triangle with two new edges and one edge of `K` the group elements multiply. -/
   leftSide : ∀ u v u', S u u' → K.Adj u v → S v u' → κ.g u v * e v u' = e u u'
   rightSide : ∀ u u' v, S u u' → K.Adj u' v → S u v → e u u' * κ.g u' v = e u v
-  /-- No vertex outside of the new edges is joined to both ends. -/
+  /-- No vertex is joined in `K` to both ends of a new edge. -/
   full : ∀ u u' v, S u u' → K.Adj u v → ¬ K.Adj v u'
 
 namespace Seam
