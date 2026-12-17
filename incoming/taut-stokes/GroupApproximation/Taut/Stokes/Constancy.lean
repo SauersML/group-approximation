@@ -18,9 +18,8 @@ support in `U` such that every locally integrable function `D` with `∫ D div �
 *The reason.* The fields are `x ↦ φ_n (y - x) • b_j`, with a sequence of bump functions `φ_n` whose
 supports shrink to `0`, the points `y` of a countable dense set, and a basis `b_j`. The integral of
 `D` against their divergences is, up to the sign, the `j`-th derivative at `y` of the mean of `D`
-with the weight `φ_n`. This mean is a smooth function whose derivative vanishes on a dense set. So it
-is constant on small balls, and for `n → ∞` it converges to `D` almost everywhere.
--/
+with the weight `φ_n`. This mean is a smooth function whose derivative vanishes on a dense set. So
+it is constant on small balls, and for `n → ∞` it converges to `D` almost everywhere. -/
 
 set_option autoImplicit false
 
@@ -35,8 +34,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### The test fields -/
 
-/-- The bump function that is `1` on the ball of radius `1 / (n + 1)` and has its support in the ball
-of radius `2 / (n + 1)`. -/
+/-- The bump function that is `1` on the ball of radius `1 / (n + 1)` and has its support in the
+ball of radius `2 / (n + 1)`. -/
 def bump (E : Type*) [NormedAddCommGroup E] (n : ℕ) : ContDiffBump (0 : E) where
   rIn := 1 / ((n : ℝ) + 1)
   rOut := 2 / ((n : ℝ) + 1)

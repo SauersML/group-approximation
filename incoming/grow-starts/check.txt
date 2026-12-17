@@ -1,0 +1,4 @@
+# grow-starts, 2026-12-17T19:42Z: Growth: walks with a small drift, and only the start in the box counts
+GroupApproximation.Growth.Starts.Walk GroupApproximation.Growth.Walk.staysAbove GroupApproximation.Growth.Walk.staysBelow GroupApproximation.Growth.Walk.movesLittle
+GroupApproximation.Growth.Starts.Hit GroupApproximation.Growth.Walk.hits
+GroupApproximation.Growth.Starts.Local GroupApproximation.Growth.chain_sameIn

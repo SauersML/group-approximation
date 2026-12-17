@@ -86,12 +86,12 @@ open Classical in
 noncomputable def leave (x : Ω) : ℝ :=
   ∑ i, if R.move i x = x then 0 else R.rate i
 
-/-- `R'` is the adjoint of `R` for the measure with the weights `μ`, up to the growth constant `c`: the
-jumps of `R'` under `μ` are those of `R` with the time reversed, and every state is left by `R'` at
-the rate of `R` plus `c`.  Then `R` multiplies the measure `μ` by `exp (c * t)` up to time `t`.  For
-`c = 0` it is invariant.  The two rules may have different clocks. -/
-structure IsAdjoint {I' : Type*} [Fintype I'] (μ : Ω → ℝ) (R : Rings Ω I) (R' : Rings Ω I') (c : ℝ) :
-    Prop where
+/-- `R'` is the adjoint of `R` for the measure with the weights `μ`, up to the growth constant `c`:
+the jumps of `R'` under `μ` are those of `R` with the time reversed, and every state is left by
+`R'` at the rate of `R` plus `c`.  Then `R` multiplies the measure `μ` by `exp (c * t)` up to time
+`t`.  For `c = 0` it is invariant.  The two rules may have different clocks. -/
+structure IsAdjoint {I' : Type*} [Fintype I'] (μ : Ω → ℝ) (R : Rings Ω I) (R' : Rings Ω I')
+    (c : ℝ) : Prop where
   /-- a jump of `R` from `x` to `y` is as frequent as a jump of `R'` from `y` to `x` -/
   jump_eq : ∀ x y, x ≠ y → μ x * R.jump x y = μ y * R'.jump y x
   /-- the two rates at which a state is left differ by `c` -/

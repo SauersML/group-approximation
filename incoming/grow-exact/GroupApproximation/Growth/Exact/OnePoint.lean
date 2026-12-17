@@ -4,20 +4,22 @@ import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 /-!
 # One height at a time decides the joint law: proofs
 
-A function `f` of finitely many heights that is Lipschitz and vanishes outside a box does not change if
-every height is clipped to the box.  So a large multiple of the sum of the clipped heights, plus or
-minus `f`, is increasing.  For `P = (ℓ + f) w`, `N = (ℓ - f) w` and in the same way `Q`, `N'` for `g`
+A function `f` of finitely many heights that is Lipschitz and vanishes outside a box does not
+change if every height is clipped to the box.  So a large multiple of the sum of the clipped
+heights, plus or minus `f`, is increasing.  For `P = (ℓ + f) w`, `N = (ℓ - f) w` and in the same
+way `Q`, `N'` for `g`
 
 `P Q + N N' = 2 ℓ ℓ' w w' + 2 w w' f g`,   `P N' + N Q = 2 ℓ ℓ' w w' - 2 w w' f g`,
 
 and the difference of the two measures is nonnegative on every product on the left.  Hence the
-difference of the means of `f g` is at most that of `ℓ ℓ'`, which is a sum over pairs of single heights.
-The idea is that of C. M. Newman, Comm. Math. Phys. 74 (1980).
+difference of the means of `f g` is at most that of `ℓ ℓ'`, which is a sum over pairs of single
+heights. The idea is that of C. M. Newman, Comm. Math. Phys. 74 (1980).
 -/
 
 set_option autoImplicit false
 
 open Filter MeasureTheory Topology
+open scoped NNReal
 
 namespace GroupApproximation.Growth.Exact
 
@@ -32,9 +34,10 @@ noncomputable def clip (K x : ℝ) : ℝ :=
 theorem clip_mono (K : ℝ) : Monotone (clip K) := fun _ _ h ↦
   max_le_max le_rfl (min_le_min le_rfl h)
 
-@[fun_prop]
-theorem continuous_clip (K : ℝ) : Continuous (clip K) :=
-  continuous_const.max (continuous_const.min continuous_id)
+theorem abs_clip_sub_le (K x y : ℝ) : |clip K x - clip K y| ≤ |x - y| := by
+  have h1 : LipschitzWith 1 (clip K) := (LipschitzWith.id.const_min K).const_max (-K)
+  have h2 := h1.dist_le_mul x y
+  rwa [Real.dist_eq, Real.dist_eq, NNReal.coe_one, one_mul] at h2
 
 theorem clip_of_abs_lt {K x : ℝ} (h : |x| < K) : clip K x = x := by
   obtain ⟨h1, h2⟩ := abs_lt.1 h
@@ -46,13 +49,24 @@ theorem clip_of_le {K x : ℝ} (hK : 0 < K) (h : K ≤ x) : clip K x = K := by
 theorem clip_of_le_neg {K x : ℝ} (hK : 0 < K) (h : x ≤ -K) : clip K x = -K := by
   rw [clip, min_eq_right (by linarith), max_eq_left h]
 
-theorem climbs_ramp {K : ℝ} (hK : 0 < K) (i : ι) : Climbs K fun z : ι → ℝ ↦ ramp K (z i) where
+theorem climbs_ramp [Fintype ι] {K : ℝ} (hK : 0 < K) (i : ι) :
+    Climbs K fun z : ι → ℝ ↦ ramp K (z i) where
   mono x y h := by
     have h0 : 0 < 2 * K := by linarith
     have h1 : clip K (x i) ≤ clip K (y i) := clip_mono K (h i)
     change (clip K (x i) + K) / (2 * K) ≤ (clip K (y i) + K) / (2 * K)
     exact (div_le_div_iff_of_pos_right h0).2 (by linarith)
-  cont := (((continuous_clip K).comp (continuous_apply i)).add continuous_const).div_const _
+  lipschitz := by
+    have h0 : 0 < 2 * K := by linarith
+    refine ⟨⟨(2 * K)⁻¹, (inv_pos.2 h0).le⟩, LipschitzWith.of_dist_le_mul fun x y ↦ ?_⟩
+    change |(clip K (x i) + K) / (2 * K) - (clip K (y i) + K) / (2 * K)| ≤ (2 * K)⁻¹ * dist x y
+    have e : (clip K (x i) + K) / (2 * K) - (clip K (y i) + K) / (2 * K) =
+        (2 * K)⁻¹ * (clip K (x i) - clip K (y i)) := by ring
+    have h1 : |x i - y i| ≤ dist x y := by
+      rw [← Real.dist_eq]
+      exact dist_le_pi_dist x y i
+    rw [e, abs_mul, abs_of_pos (inv_pos.2 h0)]
+    exact mul_le_mul_of_nonneg_left ((abs_clip_sub_le K _ _).trans h1) (inv_pos.2 h0).le
   nonneg z := by
     have h1 : -K ≤ clip K (z i) := le_max_left _ _
     change 0 ≤ (clip K (z i) + K) / (2 * K)
@@ -165,9 +179,38 @@ theorem Bump.climbs (hK : 0 < K) (hL : 0 < L) (hf : Bump K L f) : Climbs K (onRa
       hf.zero z ⟨Classical.arbitrary ι, (le_neg.1 (hz _)).trans (neg_le_abs _)⟩
     rw [onRamps, Finset.sum_eq_zero e, h1, mul_zero, add_zero, zero_mul]
   refine ⟨mono, ?_, fun z ↦ ?_, fun z ↦ ?_, top, bot⟩
-  · have h1 := hf.continuous
-    unfold onRamps
-    fun_prop
+  · have hB : 0 ≤ 2 * L * (Fintype.card ι : ℝ) * (2 * K * L * Fintype.card ι)⁻¹ :=
+      mul_nonneg (mul_nonneg (by linarith) (Nat.cast_nonneg _)) (inv_nonneg.2 hd.le)
+    refine ⟨⟨_, hB⟩, LipschitzWith.of_dist_le_mul fun x y ↦ ?_⟩
+    change |(L * ∑ i, (clip K (x i) + K) + f x) * (2 * K * L * Fintype.card ι)⁻¹ -
+      (L * ∑ i, (clip K (y i) + K) + f y) * (2 * K * L * Fintype.card ι)⁻¹| ≤
+        2 * L * (Fintype.card ι : ℝ) * (2 * K * L * Fintype.card ι)⁻¹ * dist x y
+    have h1 : ∀ i, |x i - y i| ≤ dist x y := fun i ↦ by
+      rw [← Real.dist_eq]
+      exact dist_le_pi_dist x y i
+    have h2 : ∑ i, |x i - y i| ≤ Fintype.card ι * dist x y := by
+      refine (Finset.sum_le_sum fun i _ ↦ h1 i).trans_eq ?_
+      rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    have h3 := abs_le.1 ((hf.lip x y).trans (mul_le_mul_of_nonneg_left h2 hL.le))
+    have h4 : |∑ i, (clip K (x i) + K) - ∑ i, (clip K (y i) + K)| ≤
+        Fintype.card ι * dist x y := by
+      rw [← Finset.sum_sub_distrib]
+      refine (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_sum fun i _ ↦ ?_).trans h2)
+      rw [add_sub_add_right_eq_sub]
+      exact abs_clip_sub_le K _ _
+    have h5 := mul_le_mul_of_nonneg_left (abs_le.1 h4).1 hL.le
+    have h6 := mul_le_mul_of_nonneg_left (abs_le.1 h4).2 hL.le
+    have e : (L * ∑ i, (clip K (x i) + K) + f x) * (2 * K * L * Fintype.card ι)⁻¹ -
+        (L * ∑ i, (clip K (y i) + K) + f y) * (2 * K * L * Fintype.card ι)⁻¹ =
+          (L * (∑ i, (clip K (x i) + K) - ∑ i, (clip K (y i) + K)) + (f x - f y)) *
+            (2 * K * L * Fintype.card ι)⁻¹ := by ring
+    have h7 : |L * (∑ i, (clip K (x i) + K) - ∑ i, (clip K (y i) + K)) + (f x - f y)| ≤
+        2 * L * Fintype.card ι * dist x y :=
+      abs_le.2 ⟨by linarith [h3.1], by linarith [h3.2]⟩
+    rw [e, abs_mul, abs_of_nonneg (inv_nonneg.2 hd.le)]
+    calc _ ≤ 2 * L * Fintype.card ι * dist x y * (2 * K * L * Fintype.card ι)⁻¹ :=
+          mul_le_mul_of_nonneg_right h7 (inv_nonneg.2 hd.le)
+      _ = _ := by ring
   · have h1 : (fun i ↦ min (z i) (-K)) ≤ z := fun i ↦ min_le_left _ _
     have h2 := mono h1
     rwa [bot (fun i ↦ min (z i) (-K)) fun i ↦ min_le_right _ _] at h2
@@ -201,7 +244,18 @@ end Bump
 
 section Means
 
-variable {K : ℝ} {a : (ι → ℝ) × (κ → ℝ) → ℝ} {ρ : Measure ((ι → ℝ) × (κ → ℝ))}
+variable [Fintype ι] [Fintype κ] {K : ℝ} {a : (ι → ℝ) × (κ → ℝ) → ℝ}
+  {ρ : Measure ((ι → ℝ) × (κ → ℝ))}
+
+/-- The two functions with a bump up and the two with a bump down. -/
+theorem onRamps_add (K L M : ℝ) (f : (ι → ℝ) → ℝ) (g : (κ → ℝ) → ℝ) (p : (ι → ℝ) × (κ → ℝ)) :
+    onRamps K L f p.1 * onRamps K M g p.2 +
+      onRamps K L (fun z ↦ -f z) p.1 * onRamps K M (fun z ↦ -g z) p.2 =
+        2 * (onRamps K L (fun _ ↦ 0) p.1 * onRamps K M (fun _ ↦ 0) p.2) +
+          2 * (2 * K * L * (Fintype.card ι : ℝ))⁻¹ * (2 * K * M * (Fintype.card κ : ℝ))⁻¹ *
+            (f p.1 * g p.2) := by
+  simp only [onRamps]
+  ring
 
 /-- Two products of increasing functions, compared with twice a third one. -/
 theorem integral_eq_of_split
@@ -229,7 +283,31 @@ theorem integral_eq_of_split
   exact (congrArg (fun F : (ι → ℝ) × (κ → ℝ) → ℝ ↦ ∫ p, F p ∂ρ) e').trans
     (i3.trans (by rw [i1, i2]))
 
-variable [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
+variable [Nonempty ι] [Nonempty κ]
+
+/-- If the means of products of increasing functions exist, so do those of products of bumps. -/
+theorem Bump.integrable_mul {L M : ℝ} (hK : 0 < K) (hL : 0 < L) (hM : 0 < M)
+    (h : ∀ F G, Climbs K F → Climbs K G → Integrable (fun p ↦ F p.1 * G p.2 - a p) ρ)
+    {f : (ι → ℝ) → ℝ} {g : (κ → ℝ) → ℝ} (hf : Bump K L f) (hg : Bump K M g) :
+    Integrable (fun p ↦ f p.1 * g p.2) ρ := by
+  have h1 := h _ _ (hf.climbs hK hL) (hg.climbs hK hM)
+  have h2 := h _ _ (hf.neg.climbs hK hL) (hg.neg.climbs hK hM)
+  have h0 := h _ _ ((bump_zero (ι := ι) (K := K) hL).climbs hK hL)
+    ((bump_zero (ι := κ) (K := K) hM).climbs hK hM)
+  obtain ⟨c, hc⟩ : ∃ c : ℝ, c = 2 * (2 * K * L * (Fintype.card ι : ℝ))⁻¹ *
+    (2 * K * M * (Fintype.card κ : ℝ))⁻¹ := ⟨_, rfl⟩
+  have hc0 : 0 < c := by
+    rw [hc]
+    exact mul_pos (mul_pos two_pos (inv_pos.2 (width_pos hK hL))) (inv_pos.2 (width_pos hK hM))
+  refine (((h1.add h2).sub (h0.const_mul 2)).const_mul c⁻¹).congr
+    (Eventually.of_forall fun p ↦ ?_)
+  have e := onRamps_add K L M f g p
+  rw [← hc] at e
+  have e2 : onRamps K L f p.1 * onRamps K M g p.2 - a p +
+      (onRamps K L (fun z ↦ -f z) p.1 * onRamps K M (fun z ↦ -g z) p.2 - a p) -
+        2 * (onRamps K L (fun _ ↦ 0) p.1 * onRamps K M (fun _ ↦ 0) p.2 - a p) =
+          c * (f p.1 * g p.2) := by linarith
+  exact (congrArg (fun t : ℝ ↦ c⁻¹ * t) e2).trans (inv_mul_cancel_left₀ hc0.ne' _)
 
 /-- For the sums of ramps the mean is the average over all pairs of single heights. -/
 theorem pairMean_onRamps_zero {L M : ℝ} (hK : 0 < K) (hL : 0 < L) (hM : 0 < M)
@@ -294,8 +372,8 @@ theorem onePointBound : OnePointBound := by
       onRamps K L (fun z ↦ -f z) p.1 * onRamps K M (fun z ↦ -g z) p.2 =
         2 * (onRamps K L (fun _ ↦ 0) p.1 * onRamps K M (fun _ ↦ 0) p.2) +
           2 * v⁻¹ * w⁻¹ * (f p.1 * g p.2) := fun p ↦ by
-    simp only [onRamps, ← hv', ← hw']
-    ring
+    rw [hv', hw']
+    exact onRamps_add K L M f g p
   have e2 : ∀ p : (ι → ℝ) × (κ → ℝ), onRamps K L f p.1 * onRamps K M (fun z ↦ -g z) p.2 +
       onRamps K L (fun z ↦ -f z) p.1 * onRamps K M g p.2 =
         2 * (onRamps K L (fun _ ↦ 0) p.1 * onRamps K M (fun _ ↦ 0) p.2) +
@@ -347,15 +425,12 @@ theorem onePointBound : OnePointBound := by
         rw [hn, hm, mul_one, mul_one]
 
 theorem onePointDecides : OnePointDecides := by
-  intro α ι κ _ _ _ _ l K L M s a ρ₀ ρ₁ f g hK hL hM hs h hf hg hlim
+  intro α ι κ _ _ _ _ l K L M a ρ₀ ρ₁ f g hK hL hM h hf hg hlim
   have h1 := hlim.const_mul (4 * K ^ 2 * L * M)
   rw [mul_zero] at h1
-  refine squeeze_zero_norm (fun t ↦ ?_) h1
-  rw [Real.norm_eq_abs, ← mul_sub, abs_mul, abs_of_nonneg (hs t)]
-  calc s t * |∫ p, f p.1 * g p.2 ∂ρ₀ t - ∫ p, f p.1 * g p.2 ∂ρ₁ t|
-      ≤ s t * (4 * K ^ 2 * L * M * onePoint K (a t) (ρ₀ t) (ρ₁ t)) :=
-        mul_le_mul_of_nonneg_left (onePointBound hK hL hM (h t) hf hg) (hs t)
-    _ = 4 * K ^ 2 * L * M * (s t * onePoint K (a t) (ρ₀ t) (ρ₁ t)) := by ring
+  refine squeeze_zero_norm' (h.mono fun t ht ↦ ?_) h1
+  rw [Real.norm_eq_abs]
+  exact onePointBound hK hL hM ht hf hg
 
 theorem largeRateDecides : LargeRateDecides := by
   intro J r j hJ hr h0 h1 c hc

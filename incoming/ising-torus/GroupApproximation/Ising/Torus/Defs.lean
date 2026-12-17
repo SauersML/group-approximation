@@ -10,8 +10,8 @@ A configuration gives each site a spin, `true` for plus and `false` for minus.  
 dynamics each spin is drawn anew at rate one from its conditional law, given the other spins.
 
 * `RandomStart d`: started from all plus or from all minus, with probability `1 / 2` each, the
-  dynamics at low temperature is close to its equilibrium after a time that is a power of `n`.  The
-  exponent depends on `d` and on the accuracy, and not on `b`.
+  dynamics at low temperature is within `ε` of its equilibrium after a time that is a power of
+  `n / ε`.  The exponent depends on `d` alone.
 * `PlusPhase`: what the proof needs to know about the configurations that are plus with small
   islands: a set `G` that a single flip leaves only through rare configurations, and in which the
   chance of a plus is almost as large as in a small box with plus outside.
@@ -67,13 +67,14 @@ def lawFromBoth [NeZero n] (b t : ℝ) (τ : Config d n) : ℝ :=
   (semigroup (glauber (d := d) (n := n) b) t (fun _ ↦ true) τ +
     semigroup (glauber (d := d) (n := n) b) t (fun _ ↦ false) τ) / 2
 
-/-- **The theorem on the torus.**  There is `b₁` such that for each `K ≥ 0` there is an exponent `c`
-such that the following holds for each `b ≥ b₁` and all large `n`: started from all plus or from all
-minus, with probability `1 / 2` each, the dynamics is within `n ^ (-K)` of its equilibrium at all
-times `t ≥ n ^ c`. -/
+/-- **The theorem on the torus.**  There are `b₁` and an exponent `c` such that the following holds
+for each `b ≥ b₁` and all large `n`, and for each `ε` between `exp (-a * n)` and `1`, where `a > 0`
+may depend on `b`: started from all plus or from all minus, with probability `1 / 2` each, the
+dynamics is within `ε` of its equilibrium at all times `t ≥ (n / ε) ^ c`. -/
 def RandomStart (d : ℕ) : Prop :=
-  ∃ b₁ : ℝ, ∀ K : ℝ, 0 ≤ K → ∃ c : ℝ, ∀ b ≥ b₁, ∃ n₀ : ℕ, ∀ (n : ℕ) [NeZero n], n₀ ≤ n →
-    ∀ t : ℝ, (n : ℝ) ^ c ≤ t → tv (lawFromBoth (d := d) (n := n) b t) (gibbs b) ≤ (n : ℝ) ^ (-K)
+  ∃ b₁ c : ℝ, ∀ b ≥ b₁, ∃ a : ℝ, 0 < a ∧ ∃ n₀ : ℕ, ∀ (n : ℕ) [NeZero n], n₀ ≤ n →
+    ∀ ε : ℝ, Real.exp (-(a * n)) ≤ ε → ε ≤ 1 → ∀ t : ℝ, ((n : ℝ) / ε) ^ c ≤ t →
+      tv (lawFromBoth (d := d) (n := n) b t) (gibbs b) ≤ ε
 
 /-! ## 2. A small box with plus outside -/
 
@@ -114,12 +115,12 @@ structure PlusPhase [NeZero n] (b : ℝ) (r : ℕ) (δ : ℝ) (G : Finset (Confi
   rest : chance b (univ.filter fun σ ↦ σ ∉ G ∧ mirror σ ∉ G) ≤ δ
   above : ∀ v, plusInBox d r b * chance b G ≤ ∑ σ ∈ G, gibbs b σ * spinAt v σ + δ
 
-/-- At low temperature there is a plus phase, with an error that is any given power of `1 / n` and
-with a box whose radius is a multiple of `log n`. -/
+/-- At low temperature there is a plus phase for each error `δ` between `exp (-a * n)` and `1`, with
+a box whose radius is at most a multiple of `log (n / δ)`. -/
 def HasPlusPhase (d : ℕ) : Prop :=
-  ∃ b₁ : ℝ, ∀ K : ℝ, 0 ≤ K → ∃ C : ℝ, ∀ b ≥ b₁, ∃ n₀ : ℕ, ∀ (n : ℕ) [NeZero n], n₀ ≤ n →
-    ∃ (r : ℕ) (G : Finset (Config d n)), (r : ℝ) ≤ C * Real.log n ∧
-      PlusPhase b r ((n : ℝ) ^ (-K)) G
+  ∃ b₁ C : ℝ, ∀ b ≥ b₁, ∃ a : ℝ, 0 < a ∧ ∃ n₀ : ℕ, ∀ (n : ℕ) [NeZero n], n₀ ≤ n →
+    ∀ δ : ℝ, Real.exp (-(a * n)) ≤ δ → δ ≤ 1 → ∃ (r : ℕ) (G : Finset (Config d n)),
+      (r : ℝ) ≤ C * Real.log (n / δ) ∧ PlusPhase b r δ G
 
 end
 

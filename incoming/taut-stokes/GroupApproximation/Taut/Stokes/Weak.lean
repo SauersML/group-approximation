@@ -14,9 +14,8 @@ function `χ`, `∫ χ det(DQ) (div ξ)(Q) = - ∫ dχ (adj(DQ) ξ(Q))`.
 *The reason.* Change `Q` to `Q + ψ w`, where `ψ` is a Lipschitz function with compact support and
 `w` a vector. The determinant changes by `dψ (adj(DQ) w)`, and its integral does not change
 (`jacobianIntegralEq`). So `∫ dψ (adj(DQ) w) = 0`: the columns of the adjugate have divergence `0`
-in the weak sense. Take `ψ = χ ξ_j(Q)` and `w` the `j`-th basis vector, and add over `j`: the product
-rule and `DQ ∘ adj(DQ) = det(DQ)` give the formula.
--/
+in the weak sense. Take `ψ = χ ξ_j(Q)` and `w` the `j`-th basis vector, and add over `j`: the
+product rule and `DQ ∘ adj(DQ) = det(DQ)` give the formula. -/
 
 set_option autoImplicit false
 
@@ -237,8 +236,8 @@ end Global
 
 variable (μ) in
 /-- **Stokes' formula with a cut-off function for locally Lipschitz maps between open sets.** Near
-the support of `χ` the map is equal to a Lipschitz map of the whole space, and near the image of this
-support the field is equal to one with compact support. -/
+the support of `χ` the map is equal to a Lipschitz map of the whole space, and near the image of
+this support the field is equal to one with compact support. -/
 theorem weakStokes : WeakStokes μ := by
   intro U V Q ξ χ hU hV hQ hQV hξ hχ hχs hχU
   have hK : IsCompact (tsupport χ) := hχs
