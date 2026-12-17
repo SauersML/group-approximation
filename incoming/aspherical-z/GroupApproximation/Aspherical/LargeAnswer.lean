@@ -11,7 +11,7 @@ import GroupApproximation.Aspherical.ThetaCover
 import GroupApproximation.Aspherical.TopW
 
 /-!
-# Closed aspherical manifolds with a degree-one self-map that is not injective on the group
+# Closed aspherical topological manifolds with a degree-one self-map that is not injective on the group
 
 * `answerIn_of_row`: a finite graph with an aspherical complex and a full aspherical subcomplex, whose
   groups form a row, gives a closed orientable aspherical manifold of dimension `2 |V| + m + 2`, for
@@ -20,7 +20,8 @@ import GroupApproximation.Aspherical.TopW
 * `not_asphericalHopfQuestion`: so a self-map of a closed orientable aspherical manifold that is an
   isomorphism on the top homology need not be a homotopy equivalence.
 
-Nothing is assumed.
+Nothing is assumed.  The manifolds are topological; no smooth structure is claimed, and no value of the
+bound for the dimension.
 -/
 
 namespace GroupApproximation.Aspherical
@@ -43,7 +44,13 @@ theorem Sphere.mir_lam_pos {V I : Type} [Fintype V] [Nonempty V] {G : SimpleGrap
   rw [h1] at h3
   norm_num at h3
 
-/-- **From a row on a finite complex to the manifold.** -/
+/-- **From a row on a finite complex to the manifold.**
+
+* `V` is the set of vertices of a finite graph `G`, and it is not empty.  The group `Γ` is countable.
+* `hu`: the elements `γ` on the edges make `Γ` the group of the complex of cliques of `G`, and this complex
+  is aspherical (`Voltage.IsUniversal`).
+* `hsub`: the same holds for the full subcomplex on `V₁` and the subgroup `A` (`Voltage.IsSub`).
+* `hA`: `A` and the homomorphism `l : Γ → ℤ` form a row (`IsRow`). -/
 theorem answerIn_of_row {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] {G : SimpleGraph V}
     {Γ : Type} [Group Γ] [Countable Γ] {γ : Voltage G Γ} {l : Γ →* Multiplicative ℤ} {A : Subgroup Γ}
     {V₁ : Set V} (hu : γ.IsUniversal) (hsub : γ.IsSub A V₁) (hA : IsRow l A) (m : ℕ) :

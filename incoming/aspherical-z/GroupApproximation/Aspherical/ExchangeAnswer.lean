@@ -168,7 +168,9 @@ theorem exists_lift_of_core {X Q : Type} [TopologicalSpace X] [Group Q] (h : IsC
   show g x = g (unitInterval.toNNReal 1 • x)
   rw [unitInterval.toNNReal_one, one_smul]
 
-/-- **Outside of the core there is a loop that does not go to `1`.** -/
+/-- **Outside of the core there is a loop that does not go to `1`**, if the classifying map lifts to the
+infinite cyclic covering of `O` (`Φ`), compatible with an injective homomorphism `μ : ℤ → Q`, and the thin
+part of this covering is path connected. -/
 theorem exists_loop_outside {S E W N Q : Type} [TopologicalSpace S] [TopologicalSpace E]
     [TopologicalSpace W] [Group N] [Group Q] [MulAction N E] {p : E → W} {φ : N →* Q}
     {F : C(E, StepFun Q)} {c : C(W, Cls Q)} (hp : IsQuotientCoveringMap p N)
@@ -203,7 +205,12 @@ theorem exists_loop_outside {S E W N Q : Type} [TopologicalSpace S] [Topological
 
 end IsConical
 
-/-! ## 3. The parts of the assembly -/
+/-! ## 3. The parts of the assembly
+
+The letters and the hypotheses are those of `answerIn_of_exchange` below, and its comment explains them.
+Each lemma of this section needs only some of them; its own comment names only the main ones.  Three letters
+are new: `c : W → Cls Q` is the classifying map of `φ`, `F : E → StepFun Q` is a lift of it, compatible with
+`φ`, and `c'` is a classifying map of the new space that agrees with `c` away from the piece. -/
 
 namespace IsConical
 
@@ -332,7 +339,8 @@ variable {O W S E N Q J : Type} [TopologicalSpace O] [MulAction ℝ≥0 O] [Topo
   {F : C(E, StepFun Q)} {c : C(W, Cls Q)} {ρ : O → ℝ≥0} {i : O → W} {i' : O → Circle × S}
   {m : J → W → ℝ} {ε : ℝ}
 
-/-- **The new space, reflected, has top homology.** -/
+/-- **The new space, reflected, has top homology**, if `W` reflected has it, and what comes in has no
+homology in the degree `k`. -/
 theorem not_isZero_exchange_of_corners [CompactSpace W] [T2Space W] [PathConnectedSpace W] [T2Space S]
     [Finite J] [Nonempty J] {k : ℕ} (hk : 2 ≤ k) (h : IsConical ρ) (hi : IsOpenEmbedding i)
     (hi' : IsOpenEmbedding i') (hm : ∀ q, Continuous (m q)) (hε : ∀ q x, ε ≤ m q (i x)) (h0 : 0 < ε)
@@ -354,7 +362,9 @@ theorem not_isZero_exchange_of_corners [CompactSpace W] [T2Space W] [PathConnect
     (one_le_two.trans hk) finrank_euclideanSpace_fin (hasBalls_of_chartedSpace _ _) htop hcore hout hz
 
 /-- **The answer from the new space.**  Here `c'` is a classifying map of the new space whose covering is
-weakly contractible, and the reflected new space has top homology. -/
+weakly contractible, and the reflected new space has top homology.  Two hypotheses are not in
+`answerIn_of_exchange`: in `O`, outside of the core, there is a loop that does not go to `1` (`hloop`), and
+`β` takes the loops of `O` to loops that go to `1` (`hβ`). -/
 theorem answerIn_of_cover [CompactSpace W] [T2Space W] [CompactSpace S] [T2Space S] [PathConnectedSpace O]
     [Finite J] [PartialOrder J] [Nonempty J] {k : ℕ} (hk : 2 ≤ k) (hp : IsQuotientCoveringMap p N)
     (hφ : Function.Surjective φ) (hF : ∀ (n : N) (e : E), F (n • e) = φ n • F e)
@@ -426,16 +436,21 @@ positive degrees.  The homomorphism `φ : N → Q` is onto, with an acyclic kern
 *The conical space.*  `O` is an open part of `W` by `i`, and of `Circle × S` by `i'`.  Its core is `X`, with
 the embedding `j` and the retraction `r`, and `u` is the angle on the core.
 
-*The core.*  `L` is a path connected covering of `X` with group `A`, and `κ : A → ℤ` belongs to `u`.  The
-map `l : L → E` lies over the core, compatible with `α : A → N`.  The elements `a` with `φ (α a) = 1` are
-those with `κ a = 1`, and their images generate the kernel of `φ` as a normal subgroup.  The infinite
-cyclic covering of the core has no homology in positive degrees.  That of its complement in `Circle × S` is
-simply connected and has none either.
+*The core.*  `L` is path connected, and `A` acts on it.  `π` is a quotient map from `L` to the infinite
+cyclic covering of `X` that belongs to `u`.  It is compatible with `κ : A → ℤ`, which is onto, and two
+points of `L` with the same image differ by an element of the kernel of `κ`.  The map `l : L → E` lies over
+the core, compatible with `α : A → N`.  The elements `a` with `φ (α a) = 1` are those with `κ a = 1`, and
+their images generate the kernel of `φ` as a normal subgroup.  The infinite cyclic covering of the core has
+no homology in positive degrees.  That of the complement of the core in `Circle × S` is simply connected
+and has none either.
 
-*The mirrors* are the zeros of `m q`, for `q` in the finite ordered set `J`, which is not empty.  They are
-not empty, they are the walls of corner coordinates of `ℝ^(k+1)`, and they do not meet `O`.
-Mirrors that meet are comparable.  A lift of a mirror, cut with smaller mirrors, is simply connected and has no homology in positive degrees.  An element of the
-kernel of `φ` that maps a lift of a mirror to itself is `1`.  The reflected space has top homology.
+*The mirrors* are the zeros of the functions `m q`, which are continuous and not negative, for `q` in the
+finite ordered set `J`, which is not empty.  No mirror is empty, and they are the walls of corner
+coordinates of `ℝ^(k+1)`.  On `O` all `m q` are at least a fixed `ε > 0`, so no mirror meets `O`.  Mirrors
+that meet are comparable.  A lift of a mirror `q`, cut with finitely many mirrors `q' ≤ q` that are
+comparable with each other, is not empty, simply connected, and has no homology in positive degrees.  An
+element of the kernel of `φ` that maps a lift of a mirror to itself is `1`.  The reflected space has top
+homology.
 
 *The homeomorphism* `β` of `W` keeps the mirrors, and `β (O)` does not meet them.  It lifts to `b : E → E`,
 compatible with `τ : N → N`, and `τ` maps the group of the core into the kernel of `φ`. -/
