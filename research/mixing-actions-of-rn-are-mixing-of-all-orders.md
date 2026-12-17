@@ -16,7 +16,7 @@ distinct_from:
 
 when all differences `d_i - d_j`, `i ≠ j`, leave every compact subset of `G`.
 
-By the structure theorem for locally compact abelian groups the condition on `G` means that `G` contains a closed subgroup isomorphic to `R`.
+By the structure theorem for locally compact abelian groups the condition on `G` means that `G` contains a closed subgroup isomorphic to `R`. For groups with a compact open subgroup the answer depends on the group: `locally-compact-abelian-groups-mixing-of-all-orders`, and for discrete groups `which-abelian-groups-have-mixing-of-all-orders`.
 
 **The question it answers.** Rokhlin asked in 1949 whether mixing implies mixing of all orders. For actions of `Z²` the answer is no (F. Ledrappier 1978). For several real times the question is V. Ryzhikov's:
 - *Stochastic intertwinings and joinings of dynamical systems*, Mat. Zametki 52:3 (1992), 130-140 (in Russian). Page 138 says that Ledrappier settled the matter for `Z²`, and that "for actions of `R²` the question is open". Page 139 conjectures that mixing flows are mixing of all orders.

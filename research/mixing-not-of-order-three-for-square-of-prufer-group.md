@@ -17,7 +17,7 @@ This relation connects three places that move away from each other. The two copi
 
 **What it means.** For `Z²` the failure of order 3 is Ledrappier's example of 1978, where the relation `1 + x + y = 0` is carried to far places by taking `p`-th powers. Here it is carried to far places by taking `p`-th **roots**. This needs no element of infinite order. Together with what is known (see `mixing-implies-mixing-of-all-orders`) it follows: if mixing implies mixing of all orders for a countable abelian group `G`, then `G` has torsion-free rank at most 1, and its torsion subgroup is the sum of a finite group and of Prüfer groups for finitely many **different** primes.
 
-**What is open here.** Whether the converse of the last sentence holds. This page says nothing about it, not even for one Prüfer group.
+**The converse** of the last sentence is true: `which-abelian-groups-have-mixing-of-all-orders`.
 
 **What was searched.** On 17 December 2026: this graph and web searches, of which we saw excerpts only. We found no earlier example for this group.
 
