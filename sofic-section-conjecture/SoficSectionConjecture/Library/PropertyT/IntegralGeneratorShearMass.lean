@@ -237,7 +237,7 @@ theorem sqrt_measureReal_regionA_le_regionB
     have hset : ((lowerCharacterMeasurableEquiv rho
         (1 : FreeAlgebra ℤ X)).toEquiv).symm '' A =
         (lowerCharacterMeasurableEquiv rho (-(1 : FreeAlgebra ℤ X))) '' A :=
-      Set.image_congr' hfun
+      Set.image_congr' rfl hfun
     rw [hset]
     rw [hset] at himage
     exact hginv A hA himage
@@ -272,7 +272,7 @@ theorem sqrt_measureReal_regionC_le_regionB
     have hset : ((upperCharacterMeasurableEquiv rho
         (1 : FreeAlgebra ℤ X)).toEquiv).symm '' A =
         (upperCharacterMeasurableEquiv rho (-(1 : FreeAlgebra ℤ X))) '' A :=
-      Set.image_congr' hfun
+      Set.image_congr' rfl hfun
     rw [hset]
     rw [hset] at himage
     exact hginv A hA himage

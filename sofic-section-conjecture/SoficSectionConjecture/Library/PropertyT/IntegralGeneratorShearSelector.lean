@@ -175,8 +175,7 @@ theorem measurableSet_descentPiece (b : Fin 2) (n : ℕ)
     (i : Fin (Fintype.card X)) :
     MeasurableSet (descentPiece rho b n i) := by
   refine (measurableSet_descentSet rho b n _).diff ?_
-  apply MeasurableSet.biUnion (Set.to_countable _)
-  intro j _
+  refine MeasurableSet.biUnion (Set.to_countable {j : Fin (Fintype.card X) | j < i}) fun j _ ↦ ?_
   exact measurableSet_descentSet rho b n _
 
 theorem descentPiece_subset (b : Fin 2) (n : ℕ)

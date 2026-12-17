@@ -334,7 +334,15 @@ theorem measurableSet_finitePlaneNontrivialSet
           {chi : Spectrum rho | chi ((P rho).coordinate q) ≠ 1} ∪
             finitePlaneNontrivialSet rho s := by
         ext chi
-        simp [finitePlaneNontrivialSet]
+        constructor
+        · rintro ⟨r, hr, hne⟩
+          rcases Finset.mem_insert.1 hr with h | h
+          · rw [h] at hne
+            exact Set.mem_union_left _ hne
+          · exact Set.mem_union_right _ ⟨r, h, hne⟩
+        · rintro (hne | ⟨r, hr, hne⟩)
+          · exact ⟨q, Finset.mem_insert_self q s, hne⟩
+          · exact ⟨r, Finset.mem_insert_of_mem hr, hne⟩
       rw [hunion]
       exact hsingle.union ih
 

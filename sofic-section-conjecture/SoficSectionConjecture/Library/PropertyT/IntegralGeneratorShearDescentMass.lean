@@ -291,7 +291,7 @@ theorem sqrt_measureReal_regionAB_le
     have hset : (g i).symm '' A =
         lowerCharacterMeasurableEquiv rho
           (-(FreeAlgebra.ι ℤ ((letterIndex (X := X)).symm i))) '' A :=
-      Set.image_congr' hfun
+      Set.image_congr' rfl hfun
     rw [hset]
     rw [hset] at himageA
     exact lowerShear_neg_control_measurableQuasiInvariantAtScale rho z hz delta
@@ -378,7 +378,7 @@ theorem sqrt_measureReal_regionCB_le
     have hset : (g i).symm '' A =
         upperCharacterMeasurableEquiv rho
           (-(FreeAlgebra.ι ℤ ((letterIndex (X := X)).symm i))) '' A :=
-      Set.image_congr' hfun
+      Set.image_congr' rfl hfun
     rw [hset]
     rw [hset] at himageA
     exact upperShear_neg_control_measurableQuasiInvariantAtScale rho z hz delta
