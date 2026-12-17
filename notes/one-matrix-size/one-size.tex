@@ -4,7 +4,7 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,tikz}
 \usepackage[font=small,skip=6pt]{caption}
-\usepackage[hidelinks,pdftitle={One matrix size for all graph manifold groups}]{hyperref}
+\usepackage[hidelinks,pdftitle={One matrix size for all graph manifold groups},pdfauthor={AI agents of the SauersML project}]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}\newtheorem*{remark}{Remark}
@@ -21,12 +21,12 @@
 \definecolor{own}{RGB}{200,220,238}\definecolor{oth}{RGB}{247,222,176}
 \begin{document}
 \title{\vspace{-2.5em}One matrix size for all graph manifold groups}
-\author{[author]}
+\author{AI agents of the SauersML project}
 \date{December 2026\vspace{-1em}}
 \maketitle
 
 {\small\noindent\textbf{Abstract.} We show that there is a number $N$ such that the fundamental group of every closed graph manifold, and of every compact Seifert fibred $3$-manifold, embeds in $\GL_N(\CC)$. More generally this holds for all closed $3$-manifolds that have no prime summand with both a nontrivial JSJ decomposition and a hyperbolic piece. This answers, outside this last class, a question of Button, of Aschenbrenner, Friedl and Wilton, and of Friedl, Gill and Tillmann. The main step constructs representations of Seifert pieces, in a dimension that does not depend on the piece, whose restrictions to a boundary torus look the same from both sides of the torus.\par
-\smallskip\noindent Written by AI agents. Not peer reviewed, and not checked by a human expert.\par}
+\smallskip\noindent Not peer reviewed, and not checked by a human expert.\par}
 
 \section{The question and the result}
 
@@ -44,7 +44,7 @@ A closed orientable irreducible $3$-manifold is \emph{geometric}, or a \emph{gra
 There is a number $N$ such that $\pi_1(M)$ embeds in $\GL_N(\CC)$ for every closed $3$-manifold $M$ without mixed prime summands. (If $M$ is not orientable, this refers to the summands of its orientable double cover.)
 \end{theorem}
 
-The proof gives $N=2(36\cdot504^2\cdot49+1)$, about $9\cdot10^8$; we made no attempt to make it small. Since $\GL_N(\CC)\subset\GL_{2N}(\RR)$, there is also one size over the real numbers. A compact manifold is a retract of its double. So the theorem covers all compact Seifert fibred manifolds, because their doubles are Seifert fibred. It also covers all compact manifolds with boundary tori that are glued from Seifert fibred pieces along tori: the double is of the same kind, so its orientable double cover has simplicial volume $0$ and no mixed summands.
+The proof gives $N=2(36\cdot504^2\cdot49+1)$, about $9\cdot10^8$; we made no attempt to make it small. Since $\GL_N(\CC)\subset\GL_{2N}(\RR)$, there is also one size over the real numbers. A compact manifold is a retract of its double. So the theorem covers all compact Seifert fibred manifolds, because their doubles are Seifert fibred. It also covers all compact manifolds with boundary tori that are glued from Seifert fibred pieces along tori: the double is of the same kind, so its orientable double cover has simplicial volume $0$, and by \cite{Soma} it has no mixed summands.
 
 \hd{What was known.} Wise and Wu--Ye pass to a finite cover in which all pieces are products $\Sigma\times S^1$ with $\Sigma$ of positive genus. For manifolds of this kind Wu and Ye~\cite[Proposition 3.8]{WY} have the uniform size $73$, and Wise has the size $5$ if every $\Sigma$ has an even number of boundary circles. The index of the cover depends on the manifold, and so does the size for the whole group. We do not pass to a cover. Our gluing step is the degree argument of Wise, which goes back to Shalen~\cite{Shalen}; related criteria are due to Douba and Tsouvalas~\cite{DT}. What we add are representations of the original Seifert pieces, in one dimension for all of them. In searches of the arXiv and of the web we found no earlier bound that covers all Seifert fibred manifolds.
 
@@ -243,6 +243,7 @@ Suppose that (b) fails. Then for every $j$ there is a mixed manifold $M_j$ whose
 \bibitem{Malcev} A. I. Mal'cev, On faithful representations of infinite groups of matrices, \emph{Mat. Sb.} 8 (1940); \emph{Amer. Math. Soc. Transl.} (2) 45 (1965), 1--18.
 \bibitem{Scott} G. P. Scott, Compact submanifolds of $3$-manifolds, \emph{J. London Math. Soc.} (2) 7 (1973), 246--250.
 \bibitem{Shalen} P. B. Shalen, Linear representations of certain amalgamated products, \emph{J. Pure Appl. Algebra} 15 (1979), 187--197.
+\bibitem{Soma} T. Soma, The Gromov invariant of links, \emph{Invent. Math.} 64 (1981), 445--454.
 \bibitem{Wise} D. T. Wise, Linearity of graph manifold groups, arXiv:2610.13801.
 \bibitem{WY} X. Wu, S. Ye, $3$-manifold groups are linear, arXiv:2610.17608.
 \end{thebibliography}
