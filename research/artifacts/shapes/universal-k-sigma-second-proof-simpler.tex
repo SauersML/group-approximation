@@ -1,5 +1,5 @@
 % NOT PEER REVIEWED. Found and written by AI agents.
-% STATUS: second proof, simpler than our first; not yet read by a second person; the result is Lupini's.
+% STATUS: second proof, simpler than our first; read by a second AI agent, no gap found; the result is Lupini's.
 \documentclass[10pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -49,7 +49,8 @@ reviewed it, and nothing in it has been checked by a proof assistant.}\\[3pt]
 \vspace{-1ex}
 
 \noindent\textbf{Status.} The theorem is due to M.~Lupini \cite[Theorem~A and Corollary~B(1)]{Lup} (28 November 2026). This is a second
-proof, found on 16 December 2026 without knowledge of that paper. It is simpler than our first one. It has not yet been read by a second person.
+proof, found on 16 December 2026 without knowledge of that paper. It is simpler than our first one. A second AI agent, who had no part in the work, has read it line by line and found no gap; the proofs of the
+quoted theorems were not checked.
 
 \section{The question and the answer}
 
@@ -83,7 +84,7 @@ sequences, and quasi-isometry is $\Ks$ \cite[Theorem 3.2]{Tho}. So the second se
 finitely generated group a countable graph, a countable group, a separable complete metric space, or a separable
 C$^*$-algebra, such that two groups are quasi-isometric exactly when the attached objects are isomorphic, or isometric: the
 relation $E_1$ is $\Ks$, but it is not Borel reducible to an orbit relation of a Polish group \cite{KL}, and those
-isomorphism relations are. Quasi-isometry is also strictly more complicated than isomorphism up to finite index and finite
+relations are: for countable structures this is well known, for metric spaces see \cite{GK}, for C$^*$-algebras \cite{EFPRTT}. Quasi-isometry is also strictly more complicated than isomorphism up to finite index and finite
 kernels, which is $\Ks$ but not universal \cite[Theorem 1.11]{Tho}; this is Conjecture 1.6 there. The theorem does not
 forbid good answers for smaller classes, such as lattices or nilpotent groups. It says that a good answer must begin with a class.
 
@@ -187,8 +188,9 @@ $\La$. So $\La$ has no finite normal subgroup except $1$. Fix a point $o\in X$ t
 distance from each other agree on $\pt X$, so they are equal.
 
 Call a set $S\subset\pt X$ \emph{general} if it does not lie in the boundary of a proper totally geodesic subspace. An
-isometry that fixes a general set pointwise is $1$: it fixes the geodesics between its points, so its fixed set in $X$ is a
-totally geodesic subspace whose boundary contains $S$. For a suitable $T\ge2$ the general $T$-tuples of points form a
+isometry that fixes a general set $S$ pointwise is $1$. Indeed $S$ has at least three points, as two points bound a geodesic. If an isometry
+fixes $x,y,z\in\pt X$, then it maps the geodesic from $x$ to $y$ to itself and fixes the projection of $z$ to it, so it fixes this geodesic
+pointwise. So its fixed set in $X$ is a totally geodesic subspace whose boundary contains $S$. For a suitable $T\ge3$ the general $T$-tuples of points form a
 nonempty open subset $U$ of $(\pt X)^T$.
 
 A subgroup $M$ of a group is \emph{malnormal} if $M\cap wMw\inv\ne1$ implies $w\in M$.
@@ -259,8 +261,8 @@ $x\ne1$ in $J$ is in the stabilizer of a third member of $\CC$.
 
 \begin{proof}
 (a) $F$ is malnormal in $Q$, as a free factor of the copy of $M$. For $V$ we first note: \emph{if $h\in F$ and
-$hk_lak_l\inv h\inv\in k_iPk_i\inv$ with $1\ne a\in A_l$, then $l=i$ and $h\in k_iA_ik_i\inv$.} For $k_i\inv hk_l$ is in $P$, and
-the normal form of $h$ in $K*P$ shows it. In the same way, an element of $F$ that fixes a vertex of $T_V$ is conjugate in $F$
+$k_i\inv hk_l\in P$, then $l=i$ and $h\in k_iA_ik_i\inv$.} The normal form of $h$ in $K*P$ shows it. As $P$ is malnormal in $K*P$, the
+condition holds if $hk_lak_l\inv h\inv\in k_iPk_i\inv$ for some $1\ne a\in A_l$. In the same way, an element of $F$ that fixes a vertex of $T_V$ is conjugate in $F$
 into some $k_jA_jk_j\inv$, and $F\cap K=1$.
 
 Let $1\neq x\in F\cap vFv\inv$, $v\in V$. \emph{If $x$ fixes a vertex of\/ $T_V$,} then
@@ -301,7 +303,7 @@ in terms of the control and the groups. Let $c\in H^2(K;\Z)$ and $\pi:G_c\to G$ 
 write $\hat Y=\pi\inv(Y)$. As $\rho$ is trivial on $P$, $Q$ and $F$, we have $\hat P=P\times\Z$, $\hat Q=Q\times\Z$, $\hat F=F\times\Z$.
 So $\hat C$ is coarsely $\hat X:=X\times\R$ for $C\in\CC$, and $\hat F$ is coarsely a tree times $\R$. $\hat X$ has dimension $9$
 and is uniformly contractible: cycles of bounded diameter bound chains of bounded diameter. We triangulate it invariantly
-under $\La'\times\Z$ for a torsion-free $\La'<\La$ of finite index. Chains have coefficients in $\Z/2$. A locally finite $9$-cycle in $\hat X$ is $0$ or the sum
+under $\La'\times\Z$ for a torsion-free $\La'<\La$ of finite index, with edges of length at most $1$. Chains have coefficients in $\Z/2$. A locally finite $9$-cycle in $\hat X$ is $0$ or the sum
 $[\hat X]$ of all $9$-simplices.
 
 \begin{lemma}\label{lem:cut}
@@ -342,7 +344,7 @@ $\asdim Y_e\le2$. Let $e$ point to the side that is not shallow. Two edges never
 shallow side of the other, and $\hat X$ is near $Y_e\cup Y_{e'}$, which has asymptotic dimension at most $2$. So at most one edge
 points away from each vertex.
 
-Suppose that an edge points away from every vertex. Start at the place of some $f(x)$ and follow the arrows. This gives an
+Suppose that every vertex has an edge that points away from it. Start at the place of some $f(x)$ and follow the arrows. This gives an
 infinite ray with edges $e_i=g_ie_0$, and $f(x)$ is on the shallow side of all of them. So $f(x)$ is at bounded distance from all
 $\widehat{g_iF}$. But the map to $T_G$ is Lipschitz, and the $e_i$ go to infinity. Contradiction. So there is a vertex $w$ to
 which all edges point. It belongs to a coset $\hat W$ of $\hat V$ or $\hat Q$. If $f(x)$ is not placed at $w$, let $ge_0$ be the first
@@ -422,7 +424,7 @@ $J'=R\cap\Stab(u_*C')$. So $J'$ is infinite, $\Lim(J')\in\LL_R$ and $\varphi_P(\
 equality, and shows that every member of $\LL_R$ is reached.
 
 So $\varphi_P\La\varphi_P\inv$ is the group of isometries that permute $\LL_R$, and this is $\La$. The normalizer of $\La$ in $I$ is closed, and its
-identity component is $1$ or $I$, so $1$. So it is discrete, and $\varphi_P\in\La$, because $\La$ is maximal. So $\LL_R=\varphi_P(\LL_P)=\LL_P$, and
+identity component is $1$ or $I$. It is not $I$, because a discrete normal subgroup of the connected group $I$ is central, so trivial. So the normalizer is discrete, and $\varphi_P\in\La$, because $\La$ is maximal. So $\LL_R=\varphi_P(\LL_P)=\LL_P$, and
 $R=P$. Compose $u$ with the element $\varphi_P\inv$ of $P$. Then $u_*P=P$ and $\varphi_P=1$. So $u$ is at finite distance from the identity.
 \end{proof}
 
@@ -476,7 +478,10 @@ proofs of these theorems.
 \begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
 \bibitem{DGO} F. Dahmani, V. Guirardel, D. Osin, \emph{Hyperbolically embedded subgroups and rotating families in groups acting on
 hyperbolic spaces}, Mem. Amer. Math. Soc. 245 (2017), no. 1156; \url{https://arxiv.org/abs/1111.7048}.
+\bibitem{EFPRTT} G. Elliott, I. Farah, V. Paulsen, C. Rosendal, A. Toms, A. T\"ornquist, \emph{The isomorphism relation for separable
+C$^*$-algebras}, Math. Res. Lett. 20 (2013), 1071--1080; \url{https://arxiv.org/abs/1301.7108}.
 \bibitem{FS} R. Frigerio, A. Sisto, \emph{Central extensions and bounded cohomology}, Ann. H. Lebesgue 6 (2023); \url{https://arxiv.org/abs/2003.01146}.
+\bibitem{GK} S. Gao, A. Kechris, \emph{On the classification of Polish metric spaces up to isometry}, Mem. Amer. Math. Soc. 161 (2003), no. 766.
 \bibitem{KL} A. Kechris, A. Louveau, \emph{The classification of hypersmooth Borel equivalence relations}, J. Amer. Math. Soc. 10 (1997), 215--242.
 \bibitem{KlL} B. Kleiner, B. Leeb, \emph{Rigidity of quasi-isometries for symmetric spaces and Euclidean buildings}, Publ. Math. IHES 86 (1997), 115--197.
 \bibitem{Lup0} M. Lupini, \emph{Isomorphism is strictly Borel reducible to quasi-isometry for finitely generated groups}, 16 October 2026;
