@@ -50,6 +50,8 @@ index and rank at least 2. All sandwich relations are treeable.
 **Open question.** Does fixed price for all countable groups imply this
 statement?
 
+**Note (2026-12-17).** Not every countable group has fixed price (OpenAI, *A group without fixed price*, 5 October 2026, not refereed; `fpbs-rank-100-amalgam-has-no-fixed-price`). So the question, as asked, has the empty answer yes and says nothing about any group.
+
 ## Attempts
 
 **Openness plus weak containment (September 17, 2026, b-t-nonamgen).**
