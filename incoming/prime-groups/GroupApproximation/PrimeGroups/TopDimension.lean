@@ -62,6 +62,13 @@ theorem inFace_anti {V : Type w} {faces : Set (Finset V)} (A B : Set V) (h : A �
   obtain ⟨σ, hσ, hB⟩ := hB
   exact ⟨σ, hσ, fun v hv ↦ hB v (h hv)⟩
 
+theorem cone_mem_len {R : Type u} [CommRing R] {X : Type v} (x : X) {n : ℕ} {c : Chain R X}
+    (hc : c ∈ Finsupp.supported R R (len n)) :
+    cone x c ∈ Finsupp.supported R R (len (n + 1)) := by
+  refine map_mem (fun l hl ↦ ?_) hc
+  rw [cone_simplex]
+  exact simplex_mem (congrArg Nat.succ hl)
+
 section Map
 
 variable {R : Type u} [CommRing R] {G : Type v} [Group G] {V : Type w} [MulAction G V]
@@ -90,12 +97,6 @@ theorem push_mul_mem_len (g : G) {n : ℕ} {c : Chain R G}
   refine map_mem (fun l hl ↦ ?_) hc
   rw [push_simplex]
   exact simplex_mem ((List.length_map _).trans hl)
-
-theorem cone_mem_len (g : G) {n : ℕ} {c : Chain R G} (hc : c ∈ Finsupp.supported R R (len n)) :
-    cone g c ∈ Finsupp.supported R R (len (n + 1)) := by
-  refine map_mem (fun l hl ↦ ?_) hc
-  rw [cone_simplex]
-  exact simplex_mem (congrArg Nat.succ hl)
 
 /-! ## 2. An equivariant chain map -/
 
