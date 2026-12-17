@@ -87,6 +87,35 @@ static u64 alex(const Mat& b) { // det(1 - b)
   return det;
 }
 static Rep R[2];
+// colourings by a conjugacy class C: tuples in C^N fixed by the Hurwitz action of the braid; the two-component unlink has |C|^2
+struct Class { std::string name; int n; std::vector<int> up, down; }; // up[a*n+b] = b^-1 a b, down[a*n+b] = b a b^-1
+static std::vector<Class> classes;
+static void addClass(const std::string& name, int deg, std::vector<std::vector<int>> gens, std::vector<int> x) {
+  auto con = [&](const std::vector<int>& a, const std::vector<int>& b) { std::vector<int> r(deg); for (int i = 0; i < deg; i++) r[b[i]] = b[a[i]]; return r; };
+  std::vector<std::vector<int>> c{x}; std::map<std::vector<int>, int> id{{x, 0}};
+  for (size_t i = 0; i < c.size(); i++) for (auto& g : gens) { auto y = con(c[i], g); if (!id.count(y)) { id[y] = c.size(); c.push_back(y); } }
+  Class k; k.name = name; k.n = c.size(); k.up.assign(k.n * k.n, 0); k.down = k.up;
+  for (int a = 0; a < k.n; a++) for (int b = 0; b < k.n; b++) { int z = id.at(con(c[a], c[b])); k.up[a * k.n + b] = z; k.down[z * k.n + b] = a; }
+  classes.push_back(k);
+}
+static long colourings(const Class& c, const std::vector<int>& w) {
+  long tot = 1, fix = 0; for (int i = 0; i < N; i++) tot *= c.n;
+  int v[16], u[16];
+  for (long m = 0; m < tot; m++) {
+    long q = m; for (int i = 0; i < N; i++) { v[i] = u[i] = q % c.n; q /= c.n; }
+    for (int l : w) { int i = abs(l) - 1, a = u[i], b = u[i + 1]; if (l > 0) { u[i] = b; u[i + 1] = c.up[a * c.n + b]; } else { u[i + 1] = a; u[i] = c.down[b * c.n + a]; } }
+    bool ok = true; for (int i = 0; i < N && ok; i++) ok = u[i] == v[i]; fix += ok;
+  }
+  return fix;
+}
+static std::vector<int> braid(const std::vector<int>& g, int e, int s) {
+  std::vector<int> w(g.rbegin(), g.rend()); for (int i = 0; i + 1 < N; i++) w.push_back(e >> i & 1 ? -(i + 1) : i + 1);
+  for (int x : g) w.push_back(-x); if (s < 2) w.push_back(s ? -1 : 1); return w;
+}
+static std::string notUnlink(const std::vector<int>& w) {
+  for (auto& c : classes) { double z = 1; for (int i = 0; i < N; i++) z *= c.n; if (z > 25000) continue; long f = colourings(c, w); if (f != (long)c.n * c.n) return c.name + " " + std::to_string(f); }
+  return "";
+}
 struct Node { std::vector<Mat> m[2]; Mat b; };
 static Node conj(const Node& x, int i, int s) {
   Node y; for (int v = 0; v < 2; v++) for (size_t k = 0; k < x.m[v].size(); k++) y.m[v].push_back(times(times(R[v].s[s][k][i], x.m[v][k]), R[v].s[1 - s][k][i]));
@@ -106,7 +135,9 @@ static void test(const Node& x, const std::vector<int>& g, int e, int wr, Stat& 
     for (int v = 0; v < 2 && ok; v++) ok = closureTimes(x, v, 0, s) == mul(ipw(R[v].m3, w), mul(R[v].d, R[v].d));
     S.tested++; if (!ok) continue;
     S.hits++; u64 a = alex(times(x.b, burau[s][0]));
-    if (a) { S.certain++; if (S.sure.size() < 40) S.sure.push_back(word(g, e, s)); } else if (S.maybe.size() < 12) S.maybe.push_back(word(g, e, s));
+    if (a) { S.certain++; if (S.sure.size() < 40) S.sure.push_back(word(g, e, s) + " Alexander"); continue; }
+    std::string f = notUnlink(braid(g, e, s));
+    if (!f.empty()) { S.certain++; if (S.sure.size() < 40) S.sure.push_back(word(g, e, s) + " " + f); } else if (S.maybe.size() < 12) S.maybe.push_back(word(g, e, s));
   }
 }
 static void dfs(const Node& x, std::vector<int>& g, int e, int wr, Stat& S) {
@@ -130,6 +161,17 @@ int main(int c, char** v) {
   for (int i = 0; i + 1 < N; i++) { Node a = right(right(unit(), i, 0), i, 1), u = unit(); for (int q = 0; q < 2; q++) for (size_t k = 0; k < a.m[q].size(); k++) good &= a.m[q][k].a == u.m[q][k].a; good &= a.b.a == u.b.a; }
   std::vector<Node> start; std::vector<int> wr;
   for (int e = 0; e < (1 << (N - 1)); e++) { Node x = unit(); int w = 0; for (int i = 0; i + 1 < N; i++) { int s = e >> i & 1; x = right(x, i, s); w += s ? -1 : 1; } start.push_back(x); wr.push_back(w); for (int q = 0; q < 2; q++) good &= closure(x, q) == mul(ipw(R[q].m3, w), R[q].d); good &= alex(x.b) != 0; }
+  addClass("S4-transpositions", 4, {{1, 0, 2, 3}, {1, 2, 3, 0}}, {1, 0, 2, 3});
+  addClass("S4-4-cycles", 4, {{1, 0, 2, 3}, {1, 2, 3, 0}}, {1, 2, 3, 0});
+  addClass("A5-5-cycles", 5, {{1, 2, 0, 3, 4}, {1, 2, 3, 4, 0}}, {1, 2, 3, 4, 0});
+  addClass("S5-transpositions", 5, {{1, 0, 2, 3, 4}, {1, 2, 3, 4, 0}}, {1, 0, 2, 3, 4});
+  good &= classes[0].n == 6 && classes[1].n == 6 && classes[2].n == 12 && classes[3].n == 10;
+  for (auto& k : classes) { // unknots have |C| colourings, the trivial braid |C|^N, and the trefoil must be seen by one class
+    if (k.n > 6 && N > 4) continue;
+    long all = 1; for (int i = 0; i < N; i++) all *= k.n; good &= colourings(k, {}) == all;
+    for (int e = 0; e < (1 << (N - 1)); e++) good &= colourings(k, braid({1, 2, -1}, e, 2)) == k.n;
+  }
+  { std::vector<int> w{1, 1, 1}; for (int i = 2; i < N; i++) w.push_back(i); good &= colourings(classes[0], w) > classes[0].n; }
   printf("strands %d, depth %d, self-test %s\n", N, DEPTH, good ? "passed" : "FAILED"); if (!good) return 1;
   struct Job { int e, l; }; std::vector<Job> jobs; for (int e = 0; e < (1 << (N - 1)); e++) for (int l = 0; l < 2 * (N - 1); l++) jobs.push_back({e, l});
   Stat A; for (size_t e = 0; e < start.size(); e++) { std::vector<int> g; test(start[e], g, e, wr[e], A); }
