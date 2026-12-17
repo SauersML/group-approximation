@@ -48,8 +48,9 @@ sources:
       Lean proof for Lean 4.32.0 is in the folder GroupApproximation/Kourovka639 there. Literature: on 16
       December 2026 two searches by different AI agents found no earlier answer to the first question.
       A later search the same day in GitHub, alphaXiv, ResearchGate, DataCite, HAL and preprint sites
-      found none either; MathOverflow, Reddit and code on GitHub could not be searched.
-      A last search on the finished text, by another AI agent on the same day, found none.
+      found none either; Reddit could not be searched.
+      A last search on the finished text, by another AI agent on the same day, found none, and neither
+      did a wider one on 17 December 2026, which included MathOverflow and Math StackExchange.
       The edition of the Notebook of December 2026 prints it without a solution or a comment. Searched
       without a hit: zbMATH, the publication list and unpublished notes of G. M. Bergman, and two
       surveys by B. J. Gardner (Kurosh-Amitsur radical theory for groups, 2010; Radical classes closed
@@ -178,6 +179,20 @@ sources:
       product of nonabelian simple groups. The sentence is a different one, and it is about finite
       groups only. Not used in the formal proof.
 
+  - title: An axiomatic formation that is not a variety
+    authors: [Keith A. Kearnes]
+    year: 2010
+    type: paper
+    id: https://doi.org/10.1515/jgt.2009.049
+    location: "J. Group Theory 13 (2010), 233-241"
+    relationship: background
+    note: >-
+      On Problem 14.32 of the Kourovka Notebook. For a smallest finite nonsolvable group A, the groups in
+      the variety of A whose normal subgroups are all perfect are defined by equations and one
+      first-order sentence, with a bounded number of commutators and of conjugates. The nearest printed
+      relative of condition (a) that we know. All these groups are locally finite, and radical classes
+      are not mentioned. Not used in the formal proof.
+
 related_formalizations: []
 
 status:
@@ -277,6 +292,7 @@ acknowledgements: >-
   Snider use that every ring has a largest biregular ideal, and J. Guo showed that the biregular rings
   are not a radical class in the sense of Kurosh and Amitsur. Y. Cornulier and J. S. Wilson gave one
   first-order sentence for the finite direct products of nonabelian simple groups among the finite
-  groups. First-order logic in Mathlib is by Aaron
+  groups. K. A. Kearnes defined by first-order sentences a class of locally finite groups in which every
+  normal subgroup is perfect. First-order logic in Mathlib is by Aaron
   Anderson, Jesse Michael Han and Floris van Doorn. Built on Lean 4 and Mathlib, with the work of all
   their contributors. The README says which works were opened. We claim no approval by anybody cited here.

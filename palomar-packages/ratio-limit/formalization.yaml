@@ -49,15 +49,16 @@ sources:
       SauersML/group-approximation, file research/strong-ratio-limit-property-can-fail.md (commit 8255b1bda,
       16 December 2026, 14:17 UTC). The theorem there is stronger and its proof is another one. The proof
       formalized here was found on the same day. An earlier form of it, without the factor K, is written out
-      in Section 8 of research/strong-ratio-limit-property-can-fail-proof.md (commit 3af49499904); the
-      README has the present form. Literature search by two different AI agents, both on 16 December 2026.
-      The first: the web for "strong ratio limit property" and for "ratio limit" with random walks on
-      groups; later papers that cite arXiv:2104.11565, arXiv:2303.10769 and arXiv:2603.05967. The second
-      searched again and named most of the related work below. We found no earlier answer for groups. The
-      newest related work that was seen is that of Wu and Peng of 2 December 2026. Not opened: Chung's book
-      on Markov chains and P. Gerl, Arch. Math. 31 (1978), 611-619. The papers of Gerl and of Y. Guivarc'h
-      in Asterisque 74 (1980) were only searched by a program. AI agents compared the bibliographic details
-      of all works named here with Crossref, arXiv or printed reference lists on 16 and 17 December 2026.
+      in Section 8 of research/strong-ratio-limit-property-can-fail-proof.md (commit 3af49499904); the README
+      has the present form. Literature search by two different AI agents, both on 16 December 2026. The first:
+      the web for "strong ratio limit property" and for "ratio limit" with random walks on groups; later
+      papers that cite arXiv:2104.11565, arXiv:2303.10769 and arXiv:2603.05967. The second searched again and
+      named much of the related work below. On 17 December a third agent looked for earlier sources of the
+      method. We found no earlier answer for groups. The newest related work that was seen is that of Wu and
+      Peng of 2 December 2026. Not opened: Chung's book on Markov chains and P. Gerl, Arch. Math. 31 (1978),
+      611-619. The papers of Gerl and of Y. Guivarc'h in Asterisque 74 (1980) were only searched by a program.
+      AI agents compared the bibliographic details of all works named here with Crossref, arXiv or printed
+      reference lists on 16 and 17 December 2026.
 
   - title: "Toeplitz quotient C*-algebras and ratio limits for random walks"
     authors: ["A. Dor-On"]
@@ -79,11 +80,12 @@ sources:
     location: "page 3 and Remark 2.2, page 7, arXiv version 4"
     relationship: background
     note: >-
-      Prints the question again: "It is not known whether these limits exist in general". The second
-      question of Remark 2.2, whether the ratio-limit boundary depends on the ultrafilter, is not
-      answered here. The paper also names the cases in which SRLP is known (page 3), among them classes of
-      symmetric aperiodic walks on relatively hyperbolic groups (Corollary 5.1), used there for walks on the
-      free product of Z^5 and Z (Section 7).
+      Prints the question again: "It is not known whether these limits exist in general". The second question
+      of Remark 2.2, whether the ratio-limit boundary depends on the ultrafilter, is not answered here. The
+      paper also names the cases in which SRLP is known (page 3), among them classes of symmetric aperiodic
+      walks on relatively hyperbolic groups (Corollary 5.1), which it takes from M. Dussaule (Compos. Math.
+      158, 2022, 764-830) and M. Dussaule, M. Peigné and S. Tapie (arXiv:2202.11339), neither opened by us; it
+      is used there for walks on the free product of Z^5 and Z (Section 7).
 
   - title: "Space-time boundaries for random walks and their application to operator algebras"
     authors: ["A. Dor-On", "I. Gekhtman", "P. Prudnikov"]
@@ -104,10 +106,11 @@ sources:
     relationship: background
     note: >-
       A connected graph with bounded weights and two vertices for which the quotient of the two return
-      probabilities does not converge. Two halves take turns for ever in being the better place for a
-      return; this idea is used here. On a group that quotient is always 1. The paper also describes an
-      older example of F. J. Dyson, an aperiodic recurrent Markov chain that is not reversible, printed
-      in K. L. Chung's book on Markov chains (1960).
+      probabilities does not converge. Two halves take turns for ever in being the better place for a return;
+      this idea is used here. On a group that quotient is always 1. The paper also describes an older example
+      of F. J. Dyson, an aperiodic recurrent Markov chain that is not reversible, printed in K. L. Chung's
+      book on Markov chains (1960). The paper starts from a conjecture of E. B. Davies on heat kernels of
+      manifolds (J. London Math. Soc. 55, 1997, 105-125, not opened by us).
 
   - title: "Strong ratio limit property"
     authors: ["S. Orey"]
@@ -134,6 +137,10 @@ sources:
       Cartwright and Soardi, W. Woess (Boll. Un. Mat. Ital. (6) 5-B, 1986, 961-982), D. Voiculescu (J. Funct.
       Anal. 66, 1986, 323-346) and J. C. McLaughlin (thesis, New York University), according to L. Gilch
       (arXiv:0708.3763). The proof uses such a recursion for finite sums. None of the four was opened by us.
+      That one factor can govern the return probabilities, and that the weights decide this, is due to D. I.
+      Cartwright (Monatsh. Math. 107, 1989, 287-290, not opened by us), E. Candellero and L. A. Gilch (Random
+      Structures Algorithms 40, 2012, 150-181, arXiv:0909.1893) and M. Dussaule, M. Peigné and S. Tapie
+      (Electron. J. Probab. 29, 2024, no. 84, arXiv:2303.05818).
 
   - title: "Full Banach mean values on countable groups"
     authors: ["H. Kesten"]
@@ -157,10 +164,27 @@ sources:
     location: "Izv. Akad. Nauk SSSR Ser. Mat. 48 (1984), 939-985; in English in Math. USSR-Izv. 25 (1985), 259-300"
     relationship: background
     note: >-
-      The compact space of groups with marked generators, after C. Chabauty (Bull. Soc. Math. France 78,
-      1950, 143-151) and M. Gromov (Publ. Math. IHES 53, 1981, 53-78). The proof applies the theorem of R.
-      Baire (1899) in a space of this kind; this has been done before, for example by D. Osin
-      (arXiv:2004.07479). These papers of Chabauty, Gromov, Grigorchuk and Baire were not read by us.
+      The compact space of groups with marked generators, after C. Chabauty (Bull. Soc. Math. France 78, 1950,
+      143-151) and M. Gromov (Publ. Math. IHES 53, 1981, 53-78). The proof applies the theorem of R. Baire
+      (1899) in a space of this kind; the pattern, two dense sets of groups with opposite behaviour and one
+      group that shows both for ever, is that of M. G. Benli, R. Grigorchuk and Y. Vorobets (Groups Geom. Dyn.
+      8, 2014, 643-667, arXiv:1303.1560, Theorem 3) for the growth of groups, who name A. M. Stepin (1996) for
+      the use of category in spaces of marked groups; see also D. Osin (arXiv:2004.07479). Stepin's paper was
+      not opened by us. These papers of Chabauty, Gromov, Grigorchuk and Baire were not read by us.
+
+  - title: "Speed of random walks, isoperimetry and compression of finitely generated groups"
+    authors: ["J. Brieussel", "T. Zheng"]
+    year: "2021"
+    type: paper
+    id: "https://arxiv.org/abs/1510.08040"
+    location: "Section 2.1; Ann. of Math. (2) 193 (2021), 1-105"
+    relationship: background
+    note: >-
+      Diagonal products of lamp groups over the integers whose two kinds of lamp generators stand at places
+      far apart. The groups of this package are built in the same way, with lamps in SL_2(Z). The idea is in
+      J. Brieussel, arXiv:1505.03294 (2015). Both papers say that the construction is reminiscent of groups of
+      A. Erschler (Duke Math. J. 134, 2006, 591-613) and of M. Kassabov and I. Pak (Ann. of Math. 177, 2013,
+      arXiv:1108.0262). Erschler's paper was not opened by us.
 
   - title: "A two-ended warped product manifold does not satisfy the strong ratio limit property"
     authors: ["B. Li"]
@@ -193,6 +217,18 @@ sources:
     note: >-
       On an amenable group every symmetric aperiodic walk has SRLP. Known to us through later papers; not opened
       by us.
+
+  - title: "On a theorem of Avez"
+    authors: ["M. Elder", "C. Rogers"]
+    year: "2019"
+    type: paper
+    id: "https://arxiv.org/abs/1605.04065"
+    location: "Theorems 4.1 and 4.2; J. Group Theory 22 (2019), 383-395"
+    relationship: background
+    note: >-
+      For every symmetric aperiodic walk on a finitely generated group, the elements x for which the quotient
+      of the chances to be at x and at 1 tends to 1 form an amenable subgroup, which is the whole group
+      exactly if the group is amenable.
 
   - title: "A non-symmetric Kesten criterion and ratio limit theorem for random walks on amenable groups"
     authors: ["R. Dougall", "R. Sharp"]
@@ -278,11 +314,11 @@ review:
   notes: >-
     On 16 December 2026 a separate AI agent compared the statement with the printed text and with the
     definitions in arXiv:2104.11565v2. Its verdict was "same". On 17 December the same agent read
-    RatioLimit.exists_swinging_quotient, which was added after that, in the form with 2 in place of K, and
-    found that it says what was written here; it also compared the statements and the header of this package
-    with the text. It did not check the proof, and it did not compare the journal version. Another AI agent,
-    which had not found the proof, wrote an earlier form of it out in words and derived each step again by
-    hand while doing so. No human expert has reviewed this work.
+    RatioLimit.exists_swinging_quotient, which was added after that, first with 2 in place of K and then in
+    the present form, and found that it says what is written here; it also compared the statements, the header
+    and the README of this package with the text. It did not check the proof, and it did not compare the
+    journal version. Another AI agent, which had not found the proof, wrote an earlier form of it out in words
+    and derived each step again by hand while doing so. No human expert has reviewed this work.
 
 alignment:
   namespace: RatioLimit
@@ -306,9 +342,11 @@ acknowledgements: >-
   The question is due to Adam Dor-On, who printed it again with Matthieu Dussaule, Ilya Gekhtman and Pavel
   Prudnikov; the definitions are Dor-On's, and the notion goes back to S. Orey and W. E. Pruitt, with first
   results by K. L. Chung and P. Erdős and by H. Kesten. The idea that two parts take turns for ever in being
-  the better place for a return is due to Gady Kozma, after an older example of F. J. Dyson. The recursion
-  for free products is of the kind used by D. I. Cartwright and P. M. Soardi, J. C. McLaughlin, W. Woess and
-  D. Voiculescu, the link between amenability and return probabilities is due to H. Kesten, the ping-pong
-  argument goes back to F. Klein, and the compact space of groups to C. Chabauty, M. Gromov and R. I.
-  Grigorchuk; in it the theorem of R. Baire is used, as by D. Osin before. Built on Lean 4 and Mathlib, with
-  the work of all their contributors. We claim no approval by anybody cited here.
+  the better place for a return is due to Gady Kozma, after an older example of F. J. Dyson and a conjecture
+  of E. B. Davies. The groups are built like the diagonal products of J. Brieussel and T. Zheng, after A.
+  Erschler, M. Kassabov and I. Pak. The recursion for free products is of the kind used by D. I. Cartwright
+  and P. M. Soardi, J. C. McLaughlin, W. Woess and D. Voiculescu, the link between amenability and return
+  probabilities is due to H. Kesten, the ping-pong argument goes back to F. Klein, and the compact space of
+  groups to C. Chabauty, M. Gromov and R. I. Grigorchuk; in it the theorem of R. Baire is used, in the way of
+  M. G. Benli, R. Grigorchuk and Y. Vorobets, after A. M. Stepin. Built on Lean 4 and Mathlib, with the work
+  of all their contributors. We claim no approval by anybody cited here.

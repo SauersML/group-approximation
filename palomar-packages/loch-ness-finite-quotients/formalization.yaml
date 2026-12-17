@@ -63,6 +63,9 @@ sources:
       class group for which every countable (or finite) group is a quotient?", is answered here for finite
       groups. Question 2.7, page 4, asks for a finite (or countable) group that is not the quotient of a
       (finite-index subgroup of a) mapping class group of an infinite-genus surface: there is no finite one.
+      For subgroups of finite index this is quick: the mapping class group of a surface with n ends, all of
+      infinite genus, permutes the ends in every way, and every finite group lies in a symmetric group. For
+      quotients of the whole mapping class group it follows from the first theorem.
       Question 2.3, page 2, asks whether a subgroup of finite or countable index is necessarily a pullback
       from the homeomorphism group of the end space or from the abelianization: for this surface no, since it
       has one end and the alternating group on five letters is a quotient. For two ends the answer no follows

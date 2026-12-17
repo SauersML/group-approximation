@@ -80,6 +80,11 @@ perhaps like a different one each time. Condition (c) prevents this, because two
 * **Simple groups in first-order logic.** [Y. Cornulier and J. S. Wilson](https://arxiv.org/abs/1911.01976) give one
   first-order sentence that holds in a finite group exactly when the group is a finite direct product of nonabelian simple
   groups (Proposition 5.1). Their sentence is a different one, and it is about finite groups only.
+* **A formation defined by first-order sentences.** The printed condition nearest to (a) that we know is due to K. A. Kearnes
+  ([*An axiomatic formation that is not a variety*](https://doi.org/10.1515/jgt.2009.049), 2010, on Problem 14.32 of the
+  Notebook). Inside the variety of a smallest finite nonsolvable group, that paper takes the groups in which every normal
+  subgroup is perfect, and defines them by equations and one sentence that bounds numbers of commutators and of conjugates.
+  These groups are locally finite, and radical classes are not mentioned.
 * **Products.** Every radical class defined by first-order sentences is closed under Cartesian products. J. R. Fisher proves this
   for rings, with a theorem of model theory from G. Grätzer's *Universal Algebra*, which goes back, as far as we know, to
   [S. Feferman and R. L. Vaught](https://doi.org/10.4064/fm-47-1-57-103). Here it is proved directly.
@@ -90,8 +95,8 @@ perhaps like a different one each time. Condition (c) prevents this, because two
   nilpotent groups.
 * **Added here:** the three conditions, the proof that they define a radical class, and the example.
 
-We read the problem in the Notebook, J. R. Fisher's paper, parts of Gardner's two surveys, and the cited places in the papers of J. W.
-Fisher and Snider and of Cornulier and Wilson; of Guo's paper we read the summary in zbMATH. The other works were not opened; they are
+We read the problem in the Notebook, J. R. Fisher's paper, parts of Gardner's two surveys, Kearnes's paper, and the cited places in the papers of
+J. W. Fisher and Snider and of Cornulier and Wilson; of Guo's paper we read the summary in zbMATH. The other works were not opened; they are
 cited from later papers, from abstracts or by title. The formal proof rests on Lean 4 and Mathlib, with the work of all their
 contributors; first-order logic in Mathlib is by Aaron Anderson, Jesse Michael Han and Floris van Doorn. We claim no
 approval by anybody cited here.

@@ -71,10 +71,18 @@ Write `p_n` for the probability of being back after `n` steps, and `U(w) = Σ p_
 
 ## What this builds on
 
-* Kassabov and Pak show that there are continuum many spectral radii, that those for eight generators contain a Cantor set
-  (Section 7.4), and that for each number `k ≥ 3` of generators no value is isolated (Theorem 1.2). Corentin Bodart and Denis
-  Osin ([2024](https://arxiv.org/abs/2404.17840), Remark 5.5) obtain continuum many values from small cancellation groups
-  with two generators.
+* Kassabov and Pak show that there are continuum many spectral radii, that those for eight generators contain a Cantor
+  set (Section 7.4), and that for each number `k ≥ 3` of generators no value is isolated (Theorem 1.2). Kassabov
+  announced the results on spectral radii in a [talk](https://www.slmath.org/workshops/770/schedules/21638) in 2016.
+  Their method is also the frame of our proof: a family of groups `G_J`, one for every set `J` of natural numbers, that
+  is monotone and continuous in `J` (Lemma 1.11). They use sparse sets `J` and get a Cantor set of values. Here there
+  are so many relations that from some number on each is outweighed by all later ones together, and this gives an
+  interval.
+* Corentin Bodart and Denis Osin ([2024](https://arxiv.org/abs/2404.17840), Remark 5.5) obtain continuum many values
+  from small cancellation groups with two generators. Such groups, one for every set of natural numbers, go back to
+  Brian Bowditch (1998) and to Anna Erschler ([2001](https://arxiv.org/abs/math/0103178)), whose paper asks which
+  numbers are rates of growth of groups and shows that there are continuum many. Erschler also showed Kassabov and Pak
+  how to obtain continuum many spectral radii from such groups (Section 7.9 of their paper).
 * Omer Tamuz and Tianyi Zheng ([2019](https://arxiv.org/abs/1903.01312), Theorem 1.4) show that below the spectral radius of
   a proper quotient of a free group there are others, as near as one likes.
 * Bell, Liu and Mishna show that `|S| ρ(G,S)` is never strictly between 1 and 2 or between 2 and `2√2`.
@@ -83,18 +91,28 @@ Write `p_n` for the probability of being back after `n` steps, and `U(w) = Σ p_
   free group of rank `r`. Rémi Coulon and the same authors ([2026](https://arxiv.org/abs/2607.02147)) and Sanghoon Kwon
   ([2026](https://arxiv.org/abs/2607.21294)) go further in this direction. These subgroups are not normal in general, so they
   lead to graphs and not to groups.
+* The same kind of theorem is known for the ℓ²-Betti numbers that arise from finitely generated groups; these are
+  dimensions of kernels of matrices over the group ring. Tim Austin ([2009](https://arxiv.org/abs/0909.2360)) took lamp
+  groups over a free group with relations chosen by a set `I` of natural numbers, and such a dimension that grows
+  strictly with `I` in the lexicographic order. After this Łukasz Grabowski ([2010](https://arxiv.org/abs/1004.2030))
+  and Mikaël Pichot, Thomas Schick and Andrzej Żuk ([2010](https://arxiv.org/abs/1005.1147)) showed that every real
+  number from 0 on occurs.
 
 We found no earlier answer to Open Problem 7.1.
 
-The tools have their own history. The interval lemma is, for sums of subseries, a theorem of S. Kakeya (1914). Families of
-groups in which one kills any chosen set of central commutators go back to P. Hall (1954). Our groups `A_I` are lamp groups in
-which two reflections of a dihedral group stand at distant places, as in work of Jérémie Brieussel
-([2015](https://arxiv.org/abs/1505.03294)) and of Brieussel and Zheng ([2015](https://arxiv.org/abs/1510.08040)). The formula
-for free products is of the kind that D. I. Cartwright and P. M. Soardi, W. Woess, D. Voiculescu and J. C. McLaughlin found
-around 1986. The link between return probabilities and a quadratic form is Kesten's.
+The tools have their own history. The interval lemma is, for sums of subseries, a theorem of S. Kakeya (1914). Families
+of groups in which one kills any chosen set of central commutators go back to P. Hall (1954). Our groups `A_I` are lamp
+groups over `F` in which two reflections of a dihedral group stand at distant places, for all `k ∉ I` at once. Such
+diagonal products, with the integers in place of `F`, are a construction of Jérémie Brieussel
+([2015](https://arxiv.org/abs/1505.03294)), who showed with them that every number in `[1/2, 1]` is the upper speed
+exponent of a random walk on a group, and of Brieussel and Zheng ([2015](https://arxiv.org/abs/1510.08040)). The idea of
+taking products of groups with marked generators goes back to B. H. Neumann (1937), as Kassabov and Pak note. The
+formula for free products is of the kind that P. M. Soardi, then D. I. Cartwright and Soardi, and independently W.
+Woess, D. Voiculescu and J. C. McLaughlin found around 1986. The link between return probabilities and a quadratic form
+is Kesten's.
 
-We did not open the works of Kakeya, Hall, Cartwright and Soardi, Woess, Voiculescu and McLaughlin, nor Kesten's paper on
-amenable groups. We claim no approval by anybody cited here.
+We did not open the works of Kakeya, Hall, Bowditch, Neumann, Soardi, Cartwright and Soardi, Woess, Voiculescu and
+McLaughlin, nor Kesten's paper on amenable groups. We claim no approval by anybody cited here.
 
 ## What can be reused
 

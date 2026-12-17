@@ -35,7 +35,9 @@ this is quoted and not proved here. The first theorem also answers neighbouring 
   finite) group is a quotient?" For countable groups this surface is no example (J. Lanier and Vlamis
   [2021](https://arxiv.org/abs/2105.11280), Corollary 1.1).
 - Question 2.7 of that list asks for a finite (or countable) group that is not the quotient of a (finite-index subgroup of a)
-  mapping class group of a surface of infinite genus. There is no finite one.
+  mapping class group of a surface of infinite genus. There is no finite one. For subgroups of finite index this is quick: the
+  mapping class group of a surface with n ends, all of infinite genus, permutes the ends in every way, and every finite group lies
+  in a symmetric group. For quotients of the whole mapping class group it follows from the first theorem.
 - Question 2.3 of that list asks whether every subgroup of finite or countable index is the pullback of a subgroup of the
   homeomorphism group of the end space or of the abelianization. For this surface the answer is no: it has one end, and the
   alternating group on five letters is a quotient. For two ends the answer no follows quickly from work of J. Aramayona, Patel and
