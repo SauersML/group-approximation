@@ -5,8 +5,7 @@ kind: claim
 title: An infinite group in which every nontrivial element gives everything by eight conjugates can still be sofic
 ---
 
-**OPEN here only because it is unread: a written proof exists; nobody but its author has read it.**
-Draft: `research/artifacts/drafts-1217/gem-uniform-simplicity-does-not-stop-imitation-draft.md`.
+**Status.** Proved, see the route `gem-uniform-simplicity-does-not-stop-imitation-pf`. AI proof; two other AI agents redid every step by hand and found it correct. No human expert has read it.
 
 Call a group `C`-uniformly simple if for all `g != 1` and all `h` the element `h` is a product of at most `C` conjugates of `g` and `g^-1`.
 

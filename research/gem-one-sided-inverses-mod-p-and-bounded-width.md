@@ -8,8 +8,7 @@ distinct_from:
   strict-reverse-words-lie-in-bounded-width-profinite-closures: "That is the open statement that a bound exists for all automata over finite alphabets. This is an equivalence for one given pair of matrices over F_p, and it asserts no bound."
   weakly-sofic-group-algebras-are-stably-finite: "That is the open statement that ba = 1 always follows for weakly sofic groups. This turns each single case of it into a statement about finite groups."
 ---
-**Status: open in this graph.** A written proof exists: `research/artifacts/drafts-1217/gem-one-sided-inverses-mod-p-and-bounded-width-draft.md`. A second reader has checked the
-argument in outline and found no error; nobody but its author has read the written text.
+**Status.** Proved, see the route `gem-one-sided-inverses-mod-p-and-bounded-width-proof`. AI proof, read line by line by a second AI agent and in outline by a third one; no error found. No human expert has read it. No search for earlier work is recorded, so nothing is said about novelty.
 
 ## Statement
 

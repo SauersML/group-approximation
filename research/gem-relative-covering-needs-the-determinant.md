@@ -7,7 +7,7 @@ distinct_from:
   liebeck-shalev-normal-subset-covering: "That is the absolute statement: how many conjugates of h cover the whole group. This is the relative one: how many are needed for one given x."
   gem-every-distance-inequality-is-bounded-width: "That turns inequalities between lengths into products of conjugates. This computes the number of conjugates in PSL_n(q) for two single elements. It gives no words."
 ---
-**Status: open in this graph.** A written proof exists: `research/artifacts/drafts-1217/gem-relative-covering-needs-the-determinant-draft.md`. Nobody but its author has read it. It quotes two
+**Status.** Proved, see the route `gem-relative-covering-needs-the-determinant-proof`. AI proof, read line by line by a second AI agent, who found it correct. No human expert has read it. It quotes two
 lemmas of Schneider and Thom (Proc. AMS 149 (2021), 1929-1942, arXiv:1709.06286).
 
 **Credit.** That the determinant destroys a naive relative covering is theirs: their Example 1 does it in `SL_q(q)`, which is `PSL_q(q)`. Relative covering for elements of `SL_n(q)` measured by

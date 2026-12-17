@@ -47,7 +47,7 @@ Each page says itself whether somebody other than its author has read the proof.
 - `gem-two-laws-of-a-finite-world`: a finite world obeys two laws, fair prices and no infinite crowd. Without either of them everything can be imitated.
 - `gem-covering-models-with-all-shuffles-are-sofic`: a wall for models made by hand: if their shuffles generate all even shuffles, the model is already a sofic one. Not yet read by a second agent.
 - `gem-weakly-sofic-is-sofic-with-submeasures`: weakly sofic is sofic with "a few sets cover everything" in place of "the shares add up to one".
-- `gem-relative-covering-needs-the-determinant`: in `PSL_n(q)` the price of one element in conjugates of another is a ratio of ranks plus a term from the determinant. Not yet read by a second agent.
+- `gem-relative-covering-needs-the-determinant`: in `PSL_n(q)` the price of one element in conjugates of another is a ratio of ranks plus a term from the determinant.
 - `gem-weakly-sofic-burnside-is-a-rank-question`: for groups of a fixed exponent, weak soficity is a question about ranks over finite fields.
 - `gem-opposite-gears-are-never-almost-metabelian`: the first case of the next line, with a proof that shows where four gears are used.
 - `gem-opposite-gears-stay-far-from-solvable-laws`: in Higman's ring of four gears it would be enough to show that opposite gears almost satisfy one solvable law. This holds for every distance.

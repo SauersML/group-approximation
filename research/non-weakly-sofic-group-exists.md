@@ -78,7 +78,7 @@ finitely many lists of coincidences.
 - **Missing.** For one such pair, with finitely many relations of `K` added to the rules if one likes, a number `C` such that in every finite group, for all values of the constants, all words of some list that gives `ba = 1` are products of at most `C` conjugates of rules and their
   inverses.
 
-*What is known.* For given rules, such a bound exists exactly if `ba = 1` in every weakly sofic group whose constants satisfy them: `gem-one-sided-inverses-mod-p-and-bounded-width` (a second reader checked the argument in outline only). For permutations and for ranks in characteristic `p` an imitation of `K` is excluded.
+*What is known.* For given rules, such a bound exists exactly if `ba = 1` in every weakly sofic group whose constants satisfy them: `gem-one-sided-inverses-mod-p-and-bounded-width`. For permutations and for ranks in characteristic `p` an imitation of `K` is excluded.
 *Where it is hard:* `PSL_N(q)` with `N` large and `q` prime to `p`. No argument is known there. The bound for all pairs at once is `weakly-sofic-group-algebras-are-stably-finite`. It is open, and
 one explicit weakly sofic group might refute it (`clifford-cover-anti-half-skew-ring-not-directly-finite`, open).
 
@@ -187,7 +187,7 @@ given. Each item is a plan or a step that was tried, the point where it breaks, 
 - **One price per move in `PSL_n(q)`: replace every length by the logarithm of the class size, and compare two small elements by it.**
   - *Breaks:* class sizes do not see the determinant of the lift near `1`. A transvection `t` and the image `x` of `lambda diag(lambda^(-n), 1, ..., 1)`, `lambda^n != 1`, have nearly equal class sizes, but `x` is no product of fewer than
     `n - 1` conjugates of `t^(+-1)`. Schneider and Thom (arXiv:1709.06286, Example 1) have the same effect in `SL_q(q)`.
-  - *Revives it:* the determinant is the only obstruction and vanishes on commutators, so there only ranks matter (`gem-relative-covering-needs-the-determinant`, unread). This gives no words: whether some `w`, not a consequence of
+  - *Revives it:* the determinant is the only obstruction and vanishes on commutators, so there only ranks matter (`gem-relative-covering-needs-the-determinant`). This gives no words: whether some `w`, not a consequence of
     `r_1, ..., r_k`, has rank at most `C` times the largest rank of an `r_i` in all `PSL_n(q)` stays open.
 - **Contradictions made of rules for ranks over `C` or `Z`, or of `ab = 1`.**
   - *Breaks:* for every group `C[G]` has the rank of von Neumann, with `rank(g - 1) >= 1/2` for `g` not `1`. A certificate of one fixed size cannot work for all large `p`
