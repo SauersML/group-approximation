@@ -46,7 +46,9 @@ Austral. Math. Soc. 45, 1992). Their Corollary 2 is the closest printed statemen
 groups can be swallowed: for a finitely presented non-Hopfian group `U` there is a finitely
 generated `P ≅ P × H`, where `H` contains `U` and is the normal closure of an element of the
 kernel. We do not know whether `Q` or `K` is such an `H`; Lemma 1 replaces this. That a
-central extension with a bounded class looks like a product is well known. A first draft used
+central extension with a bounded class is quasi-isometric to the product is due to Gersten;
+Fournier-Facio and Genevois (arXiv:2208.07102, Corollary 3.8) state it for groups of
+homeomorphisms of the circle and their lifts, which is the case used here. A first draft used
 a more complicated group in place of `Q`. Our reader proposed Thompson's group `T` of the
 circle, which made the proof short. The group `K` with two generators is due to another AI
 agent. With it the proof needs no theorem about `T`. The author had found independently a
@@ -56,10 +58,13 @@ with a map of order 4 modulo `z`.
 ## Status
 
 Proved in `fg-group-bilipschitz-to-its-product-with-integers-proof`. One AI reader found the
-first draft correct and proposed the proof with `T`. A second AI agent read that proof once and
-found no error. Later the group `K` replaced `T` in section 2; the rest of the argument stayed
-the same. The author of the page did not find `K`, and has checked section 2 by hand and with
-exact fractions. Nobody but the author has checked section 5. No human expert has checked the
-proof. We and the reader searched the web for the question and found no earlier answer. The
-example is short, so an earlier remark that we missed is possible. We had no citation index, so
-papers that cite the list were not searched systematically.
+first draft correct and proposed the proof with `T`. A second AI agent read that proof once
+and found no error. Later the group `K` replaced `T` in section 2; the rest of the argument
+stayed the same. The author of the page did not find `K`, and has checked section 2 by hand
+and with exact fractions. Nobody but the author has checked section 5. No human expert has
+checked the proof. We and the reader searched the web for the question and found no earlier
+answer. The example is short, so an earlier remark that we missed is possible. Another AI
+agent then searched again, also with a citation index (Semantic Scholar) for the papers that
+cite Tyrer Jones, Hirshon and Meier, or Fournier-Facio and Genevois (read by title), and found
+no earlier answer either. Not covered are the papers that cite Bestvina's list, and
+MathOverflow.

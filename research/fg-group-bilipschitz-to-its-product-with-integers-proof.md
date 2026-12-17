@@ -101,9 +101,14 @@ conditions of Lemma 1. Their images in `Q = K/<z>` satisfy them too. So Lemma 1 
 
 ## 3. `K` is bilipschitz equivalent to `Q × Z`
 
-This is a case of the well-known fact that a central extension with a bounded class is
-quasi-isometric to the product (see Gersten, *Bounded cocycles and combings of groups*,
-Internat. J. Algebra Comput. 2, 1992). Here it is explicit. Let
+Up to quasi-isometry this is known. A central extension with a bounded class is
+quasi-isometric to the product, by Gersten (*Bounded cocycles and combings of groups*,
+Internat. J. Algebra Comput. 2, 1992). Fournier-Facio and Genevois (*No quasi-isometric
+rigidity for proper actions on CAT(0) cube complexes*, arXiv:2208.07102, Corollary 3.8) state
+the case that is needed here: for a finitely generated group of orientation-preserving
+homeomorphisms of the circle, the group of all lifts to the line is quasi-isometric to the
+product with `Z`. Our `K` is the group of all lifts of `Q`, because `z ∈ K`. The following
+explicit map is moreover a bijection, so the equivalence is bilipschitz. Let
 
 `Ψ : K → Q × Z`, `Ψ(k) = (k mod <z>, ⌊k(0)/4⌋)`.
 
