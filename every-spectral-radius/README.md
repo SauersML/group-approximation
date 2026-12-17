@@ -89,7 +89,9 @@ Write `p_n` for the probability of being back after `n` steps, and `U(w) = Σ p_
 * For subgroups the same kind of statement is known. Michail Louvaris, Daniel Wise and Gal Yehuda
   ([2025](https://arxiv.org/abs/2505.10650)) show that every number in `[1, 2r − 1]` is the growth rate of a subgroup of the
   free group of rank `r`. Rémi Coulon and the same authors ([2026](https://arxiv.org/abs/2607.02147)) and Sanghoon Kwon
-  ([2026](https://arxiv.org/abs/2607.21294)) go further in this direction. These subgroups are not normal in general, so they
+  ([2026](https://arxiv.org/abs/2607.21294)) go further in this direction. Kwon had shown already in
+  [2018](https://arxiv.org/abs/1807.01572) that every number from 0 to half of the largest possible one is the critical
+  exponent of a discrete group acting on a regular tree. These subgroups are not normal in general, so they
   lead to graphs and not to groups.
 * The same kind of theorem is known for the ℓ²-Betti numbers that arise from finitely generated groups; these are
   dimensions of kernels of matrices over the group ring. Tim Austin ([2009](https://arxiv.org/abs/0909.2360)) took lamp

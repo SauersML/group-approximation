@@ -146,7 +146,9 @@ sources:
     location: "Theorem 1.1, arXiv version 2"
     relationship: background
     note: >-
-      The same kind of statement for groups that act on biregular trees.
+      The same kind of statement for groups that act on biregular trees. Kwon had shown in 2018
+      (arXiv:1807.01572) that every number from 0 to half of the largest possible one is the critical
+      exponent of a discrete group acting on a regular tree.
 
   - title: "Rational group ring elements with kernels having irrational dimension"
     authors: ["T. Austin"]
