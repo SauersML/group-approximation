@@ -3,10 +3,10 @@ import GroupApproximation.NearGrowth.Growth
 /-!
 # A near action does not grow at a larger exponential rate than the group
 
-Let `S` be a finite generating set of the group `Γ`, and let `b n` be the number of elements of `Γ`
-in the ball of radius `n`. Let `H` be a near Schreier graph of a near action of `Γ` for the same
-`S`, made connected by finitely many new edges, and `f n` the number of points at distance at most
-`n` from a base point.
+Let `S` be a finite subset of the group `Γ`, for example a generating set, and let `b n` be the
+number of elements of `Γ` that are products of at most `n` elements of `S` and inverses of elements
+of `S`. Let `H` be the graph of a near action of `Γ` for the same `S`, made connected by finitely
+many new edges, and `f n` the number of points at distance at most `n` from a base point.
 
 * `eventually_ncard_ball_le`: for each `m`, the ball of radius `m` around `x` has at most `b m`
   points, for all but finitely many points `x`. How many points are left out depends on `m`.
@@ -17,10 +17,12 @@ in the ball of radius `n`. Let `H` be a near Schreier graph of a near action of 
   its near actions.
 * `exists_growth_le_exp_div`: for Grigorchuk's group this means that each growth function `f` of a
   near action satisfies `f r ≤ exp (r / h r)` for all large `r`, for some function `h` that tends to
-  infinity. By `exists_fast_nearAction` each such `h` really occurs as a lower bound.
+  infinity. By `exists_fast_nearAction` (in `Main.lean`) no single `h` is enough for all near
+  actions.
 
 That near actions of groups of subexponential growth have subexponential growth is stated in
-Y. Cornulier, *Near actions*, arXiv:1901.05065v1, 8.B.
+Y. Cornulier, *Near actions*, arXiv:1901.05065v1, Section 8.B. To compare balls far out with balls
+of the group is the idea of that section too.
 -/
 
 open Filter Topology
@@ -206,8 +208,9 @@ section Rate
 
 variable {α : NearAction Γ X} {S : Set Γ} {u : Γ → CofiniteBijection X} {H : SimpleGraph X}
 
-/-- **The growth inequality.** Let `f` be the growth function of a near action, for a generating set
-`S`, and `b` the growth function of the group for the same `S`. For each `m` there is a `K` with
+/-- **The growth inequality.** Let `f` be the growth function of the graph of a near action for a
+finite set `S`, made connected by finitely many new edges, and `b m` the number of products of at
+most `m` elements of `S` and inverses of elements of `S`. For each `m` there is a `K` with
 `f (n + m) ≤ f n * b m` for all `n ≥ K`. -/
 theorem exists_growth_add_le (hS : S.Finite) (hu : ∀ s ∈ S, NearPerm.mk (u s) = α s)
     (hH : IsKeyFobCompletion (schreierGraph S u) H) (x₀ : X) (m : ℕ) :
@@ -326,9 +329,10 @@ theorem exists_log_growth_le (hS : S.Finite) (hu : ∀ s ∈ S, NearPerm.mk (u s
   linarith
 
 /-- **A near action does not grow at a larger exponential rate than the group.** Let `S` be a finite
-subset of `Γ`, and `f` the growth function of a near Schreier graph for `S`, made connected by
-finitely many new edges. Then `limsup (log (f n) / n) ≤ liminf (log (b n) / n)`, where `b n` is the
-number of elements of `Γ` in the ball of radius `n`. The limits are taken in the extended real
+subset of `Γ`; it need not generate `Γ`. Let `f` be the growth function of the graph of a near
+action for `S`, made connected by finitely many new edges. Then
+`limsup (log (f n) / n) ≤ liminf (log (b n) / n)`, where `b n` is the number of products of at most
+`n` elements of `S` and inverses of elements of `S`. The limits are taken in the extended real
 numbers, where they always exist. -/
 theorem growth_rate_le (hS : S.Finite) (hu : ∀ s ∈ S, NearPerm.mk (u s) = α s)
     (hH : IsKeyFobCompletion (schreierGraph S u) H) (x₀ : X) :
@@ -437,6 +441,7 @@ theorem tendsto_log_div_grigorchukGroup {g : ℕ → ℝ}
     obtain ⟨S, hS, -, rfl⟩ := hg
     intro n
     have h := one_le_ncard_wordBall hS n
+    change (1 : ℝ) ≤ ((wordBall S n).ncard : ℝ)
     exact_mod_cast h
   obtain ⟨C, hC, h⟩ := growth_le_exp hg
   have hC0 : (0 : ℝ) < C := Nat.cast_pos.2 hC
@@ -482,9 +487,9 @@ theorem tendsto_log_div_grigorchukGroup {g : ℕ → ℝ}
   filter_upwards [eventually_gt_atTop 0] with n hn
   exact h1 n hn
 
-/-- **The bound of `exists_fast_nearAction` is sharp.** For each growth function `f` of each near
-action of Grigorchuk's group there is a function `h` that tends to infinity such that
-`f r ≤ exp (r / h r)` for all large `r`. -/
+/-- **The condition that `h` tends to infinity in `exists_fast_nearAction` (in `Main.lean`) cannot
+be dropped.** For each growth function `f` of each near action of Grigorchuk's group there is a
+function `h` that tends to infinity such that `f r ≤ exp (r / h r)` for all large `r`. -/
 theorem exists_growth_le_exp_div {α : NearAction grigorchukGroup X} {f : ℕ → ℝ}
     (hf : IsGrowthFunction α f) : ∃ h : ℕ → ℝ, Tendsto h atTop atTop ∧
       ∀ᶠ r : ℕ in atTop, f r ≤ Real.exp ((r : ℝ) / h r) := by

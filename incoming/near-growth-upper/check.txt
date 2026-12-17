@@ -1,2 +1,2 @@
-# near-growth-upper, 2026-12-16 22:15: NearGrowth: a near action does not grow at a larger exponential rate than the group
+# near-growth-upper, 2026-12-16 23:05: NearGrowth: a near action does not grow at a larger exponential rate than the group
 GroupApproximation.NearGrowth.UpperBound NearGrowth.eventually_ncard_ball_le NearGrowth.exists_growth_add_le NearGrowth.growth_rate_le NearGrowth.IsGrowthFunction.tendsto_log_div NearGrowth.exists_growth_le_exp_div
