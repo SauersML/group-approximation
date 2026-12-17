@@ -400,7 +400,7 @@ theorem hasOdometerOrbits [Countable G] : HasOdometerOrbits G := by
     exact ⟨a, b, c⟩
   obtain ⟨t, ht, htm, hgood⟩ := Filter.Eventually.exists_measurable_mem h1
   have ht' : ∀ᵐ x ∂haar, x ∈ t := ht
-  have hae : ∀ᵐ x ∂haar, ∀ l : ℤ, x + l ∈ t := ae_add_int ht'
+  have hae : ∀ᵐ (x : ℤ_[2]) ∂haar, ∀ l : ℤ, x + l ∈ t := ae_add_int (p := fun x ↦ x ∈ t) ht'
   have hSm : MeasurableSet {x : ℤ_[2] | ∀ l : ℤ, x + l ∈ t} := by
     have h2 : {x : ℤ_[2] | ∀ l : ℤ, x + l ∈ t} = ⋂ l : ℤ, (fun x : ℤ_[2] ↦ x + l) ⁻¹' t := by
       ext x
