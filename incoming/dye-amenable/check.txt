@@ -1,9 +1,0 @@
-# dye-amenable, 2026-12-17 05:32: No quantitative Dye theorem for infinite amenable groups
-GroupApproximation.Dye.OdometerOrbits NoQuantitativeDye.noRateForGroupsWithOdometerOrbits
-GroupApproximation.Dye.Quasitiling NoQuantitativeDye.exists_quasitiling
-GroupApproximation.Dye.Fills NoQuantitativeDye.exists_fills
-GroupApproximation.Dye.FolnerTowerExists NoQuantitativeDye.nonempty_tower
-GroupApproximation.Dye.FolnerTowerLimit NoQuantitativeDye.FolnerTower.hasOdometerOrbits
-GroupApproximation.Dye.Products NoQuantitativeDye.HasOdometerOrbits.prod
-GroupApproximation.Dye.Lattices NoQuantitativeDye.noRateForGroup_int_pow
-GroupApproximation.Dye.AmenableGroups NoQuantitativeDye.hasOdometerOrbits_of_isAmenable NoQuantitativeDye.noRateForGroup_of_isAmenable

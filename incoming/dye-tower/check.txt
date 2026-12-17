@@ -1,2 +1,0 @@
-# dye-tower, 2026-12-17 02:39: Towers of almost invariant finite sets exist if invariant sets can be filled with patches
-GroupApproximation.Dye.FolnerTowerExists NoQuantitativeDye.nonempty_tower_of_patches
