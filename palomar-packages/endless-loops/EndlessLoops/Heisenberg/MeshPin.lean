@@ -80,6 +80,7 @@ theorem mesh_return_step (d : ℕ) (hd : 2≤d) (B : Type) [Fintype B] [Nonempty
   let P:=E∪(U:Set (Fin (N+1)×Slots (B:=B) Λ))
   have hdis' : Disjoint E (U:Set (Fin (N+1)×Slots (B:=B) Λ)) := by
     with_reducible convert hdis using 1
+    congr! 20
   have hJP : ∀ j∈J,(t,j)∈P := by
     intro j hj
     exact Or.inr (Finset.mem_image.mpr ⟨j,hj,rfl⟩)
@@ -103,7 +104,7 @@ theorem mesh_return_step (d : ℕ) (hd : 2≤d) (B : Type) [Fintype B] [Nonempty
     · intro V hV hv
       have hv' : Disjoint (E∪((J.image (fun j=>(t,j))):Set (Fin (N+1)×Slots (B:=B) Λ))) (V:Set (Fin (N+1)×Slots (B:=B) Λ)) := by
         with_reducible convert hv using 1
-      with_reducible convert hIH V hV (by with_reducible convert hv' using 1) using 1
+      with_reducible convert hIH V hV (by with_reducible convert hv' using 1; congr! 20) using 1
       congr! 20
   have hcount:=hδret hδ N Q hQ hqQ hdiv a b hab hsite rates hrates hrate P hP t (testPins E U) J
     (by with_reducible convert hTJ using 1) hJpos hJF hJP hF hframe
@@ -116,6 +117,7 @@ theorem mesh_return_step (d : ℕ) (hd : 2≤d) (B : Type) [Fintype B] [Nonempty
     have hcardpos : (0:ℝ)<J.card := by exact_mod_cast Finset.card_pos.mpr hJpos
     exact (div_le_iff₀ hcardpos).mpr hcount
   with_reducible convert hfinal using 1
+  congr! 20
 
 end Heisenberg.Bootstrap
 end

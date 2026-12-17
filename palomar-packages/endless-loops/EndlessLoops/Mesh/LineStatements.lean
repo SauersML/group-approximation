@@ -23,7 +23,7 @@ def OneRingPerRound (d : ℕ) : Prop :=
           θ = θ' ∧ gridEdge e = gridEdge f
 
 /-- The first tick of round `j`. -/
-def firstTick (d n k : ℕ) (j : Fin (k+1)) : Tick d n k :=
+noncomputable def firstTick (d n k : ℕ) (j : Fin (k+1)) : Tick d n k :=
   ⟨j.val * edgeCount d n, by
     rw [lastTick_succ]
     exact Nat.mul_lt_mul_of_pos_right j.isLt (NeZero.pos (edgeCount d n))⟩
