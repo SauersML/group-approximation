@@ -11,7 +11,7 @@ distinct_from:
 
 **OPEN.** Let `A` and `B` be weakly sofic groups with a common finite subgroup `C`. Is `A *_C B` weakly sofic? Equivalently: do two embeddings of a finite group in weakly sofic groups become conjugate in some weakly sofic group? The same question for infinite cyclic and for amenable `C` is open too, as far as this graph shows.
 
-**What is known.** `gem-weak-glue-needs-only-the-edge-groups` (a written proof, not yet read by anybody else): yes if `C` embeds in a sofic image of `A` and in a sofic image of `B`. For `C` of prime order only one case is left: `C` lies in a subgroup of `A` or of `B` that has no nontrivial sofic quotient. A first test: `A` a finitely generated simple weakly sofic group that is not sofic, with an element of
+**What is known.** `gem-weak-glue-needs-only-the-edge-groups` (proved, with a review by another AI agent): yes if `C` embeds in a sofic image of `A` and in a sofic image of `B`. For `C` of prime order only one case is left: `C` lies in a subgroup of `A` or of `B` that has no nontrivial sofic quotient. A first test: `A` a finitely generated simple weakly sofic group that is not sofic, with an element of
 order 2, and `B` finite.
 
 ## Attempts
