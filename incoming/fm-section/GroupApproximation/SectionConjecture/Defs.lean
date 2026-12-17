@@ -31,9 +31,11 @@ The conjecture (Problem 18, page 30), in their words:
 and Hausdorff.
 
 The other question is Problem 2, page 26: "If `G` is linear and unimodular then is `G` sofic?" The
-paper does not define "linear". `LinearUnimodularSofic` below is the statement for groups with an
-injective continuous homomorphism to a group `GL_n(ℚ_p)`. The image need not be closed; this is the
-reading which contains the countable linear groups, which the paper names in the same problem.
+paper does not define "linear". Here a group is called linear if it has an injective continuous
+homomorphism to a group `GL_n(K)` over a topological field `K`; the image need not be closed.
+`LinearUnimodularSofic` below is the case `K = ℚ_p`, so a counterexample to it is one for this
+reading. Another reading asks for closed subgroups of one group `GL_n(k)` over a local field `k`;
+nothing is said about it here.
 -/
 
 namespace SectionConjecture

@@ -14,9 +14,12 @@ Problem 18 (page 30):
 > "We conjecture: if there exists a pmp action `G ↷ (X, μ)` and a section `S ⊂ X` as above such that
 > the discrete measured equivalence relation `(S, ν, R^S_G)` is sofic then `G` is sofic."
 
-One group answers both in the negative (`exists_not_isSofic_with_sofic_section`); the definitions
-are in `Defs.lean`. No hypothesis is left open. `not_linearUnimodularSofic` and
-`not_soficSectionConjecture` are the negations of the two statements.
+One group is a counterexample to the conjecture of Problem 18, and to Problem 2 if "linear" means
+that there is an injective continuous homomorphism to a group of matrices over a local field
+(`exists_not_isSofic_with_sofic_section`). For closed subgroups of one group `GL_n(k)` Problem 2
+stays open here. The definitions are in `Defs.lean`. No hypothesis is left open.
+`not_linearUnimodularSofic` and `not_soficSectionConjecture` are the negations of the two
+statements.
 
 The example. Let `p` be a prime. The group `G` consists of the matrices
 
@@ -161,8 +164,9 @@ theorem exists_not_isSofic_with_sofic_section :
     D.isSoficRelation, D.isFreeOrbitRelation
       (residuallyFinite_of_integral (quotientHom ℤ_[p]) (quotientHom_injective ℤ_[p]))⟩
 
-/-- **Linear unimodular groups need not be sofic.** The answer to Problem 2 is negative for matrices
-over `ℚ_p`, for every prime `p`. -/
+/-- **Linear unimodular groups need not be sofic**, for every prime `p`, if "linear" is read as in
+`Defs.lean`: there is an injective continuous homomorphism to a group `GL_n(ℚ_p)`, whose image need
+not be closed. -/
 theorem not_linearUnimodularSofic : ¬LinearUnimodularSofic p := by
   intro h
   obtain ⟨G, _, _, _, _, _, _, _, _, hu, hs, hl, -, -⟩ := exists_not_isSofic_with_sofic_section p
