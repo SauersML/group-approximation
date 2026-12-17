@@ -175,7 +175,7 @@ theorem eq_zero_of_invariant_aux {c : I → ℂ} (hc : Summable fun i => ‖c i�
     | succ k ih => rw [Function.iterate_succ_apply', hA, ih]
   have hsum : Summable fun k : ℕ => ‖c (A^[k + 1] i)‖ ^ 2 := hc.comp_injective hinj
   simp only [hconst] at hsum
-  have h5 := summable_const_iff.mp hsum
+  have h5 := (summable_const_iff _).mp hsum
   exact norm_eq_zero.mp ((pow_eq_zero_iff two_ne_zero).mp h5)
 
 /-- Let the square summable function `c` be invariant under the permutation `A`, and let `e` be
@@ -231,7 +231,7 @@ theorem applyVec_ne_zero (M : SL2Z) {w : ℤ × ℤ} (hw : w ≠ 0) : applyVec M
   simp [applyVec]
 
 /-- `SL₂(ℤ)` acts on the nonzero vectors. -/
-def vectorAction : MulAction SL2Z NonzeroVector where
+@[reducible] def vectorAction : MulAction SL2Z NonzeroVector where
   smul M w := ⟨applyVec M w.1, applyVec_ne_zero M w.2⟩
   one_smul w := Subtype.ext (applyVec_one w.1)
   mul_smul M N w := Subtype.ext (applyVec_mul M N w.1)

@@ -272,8 +272,9 @@ theorem reappears_of_isomorphic {Y : Type v} [TopologicalSpace Y] [CompactSpace 
   have hq : ∀ i, ∫ x, |f i (φ x) - if α x = i then 1 else 0| ∂μ ≤ δ := by
     intro i
     refine le_of_eq_of_le ?_ (hfδ i)
-    rw [← hφ.map_eq, integral_map hφm.aemeasurable
-      ((hfm i).sub (measurable_colour hβ i)).abs.aestronglyMeasurable]
+    have hm : Measurable fun y : Y => |f i y - if α (ψ y) = i then (1 : ℝ) else 0| :=
+      ((hfm i).sub (measurable_colour hβ i)).abs
+    rw [← hφ.map_eq, integral_map hφm.aemeasurable hm.aestronglyMeasurable]
     refine integral_congr_ae ?_
     filter_upwards [hψφ] with x hx
     rw [hx]
@@ -403,12 +404,21 @@ theorem measureReal_event (m : Measure X) [IsFiniteMeasure m] {k : ℕ} {γ : X 
     m.real {x | patternAt F γ x ∈ W} = ∑ w ∈ W, m.real {x | patternAt F γ x = w} := by
   have hm : Measurable (patternAt (X := X) F γ) :=
     measurable_pi_lambda _ fun _ => hγ.comp (measurable_const_smul _)
-  rw [← measureReal_biUnion_finset
-    (fun _ _ _ _ hne => Set.disjoint_left.mpr fun _ hx hx' => hne (hx.symm.trans hx'))
-    fun w _ => hm (measurableSet_singleton w)]
-  congr 1
-  ext x
-  simp
+  have hd : Set.PairwiseDisjoint (↑W : Set ({g // g ∈ F} → Fin k))
+      fun w => {x | patternAt F γ x = w} := by
+    intro w _ w' _ hne
+    refine Set.disjoint_left.mpr fun x hx hx' => hne ?_
+    have h1 : patternAt F γ x = w := hx
+    have h2 : patternAt F γ x = w' := hx'
+    exact h1.symm.trans h2
+  have h : m.real (⋃ w ∈ W, {x | patternAt F γ x = w})
+      = ∑ w ∈ W, m.real {x | patternAt F γ x = w} :=
+    measureReal_biUnion_finset hd fun w _ => hm (measurableSet_singleton w)
+  have e : {x | patternAt F γ x ∈ W} = ⋃ w ∈ W, {x | patternAt F γ x = w} := by
+    ext x
+    simp
+  rw [e]
+  exact h
 
 omit [SMulInvariantMeasure G X μ] in
 /-- The condition for events: for every `ε > 0` there is for all large `n` a colouring `γ` such
@@ -471,6 +481,7 @@ section Ergodic
 variable {G : Type u} [Group G] {X : Type w} [MeasurableSpace X] [MulAction G X]
   [MeasurableConstSMul G X] {μ : Measure X} [IsProbabilityMeasure μ] [SMulInvariantMeasure G X μ]
 
+omit [MeasurableConstSMul G X] in
 /-- **Only ergodic actions have uniquely ergodic models.** So the question about all
 measure-preserving actions is a question about ergodic ones. -/
 theorem HasUniquelyErgodicModel.ergodic (h : HasUniquelyErgodicModel.{u, v, w} G μ) :

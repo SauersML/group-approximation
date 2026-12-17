@@ -6,7 +6,8 @@ import GroupApproximation.JewettKrieger.Action
 
 * `freeGroup_exists_action_without_model`: there is a free ergodic measure-preserving action of the
   free group on two generators on a standard probability space that has no uniquely ergodic
-  topological model, not even on a compact Hausdorff space.
+  topological model, not even on a compact Hausdorff space (with isomorphisms that are measurable
+  point maps in both directions).
 * `freeGroup_not_everyErgodicActionHasModel`: so the answer to the question is no.
 
 **Idea of the proof.** The levels of the space are asymptotically invariant, and on far levels the
@@ -285,7 +286,8 @@ universe v
 
 /-- **The Jewett-Krieger theorem fails for the free group on two generators.** There is a free
 ergodic measure-preserving action of this group on a standard probability space that has no
-uniquely ergodic topological model, on a compact metrizable or only compact Hausdorff space. -/
+uniquely ergodic topological model, on a compact metrizable or only compact Hausdorff space.
+Isomorphisms are measurable point maps in both directions. -/
 theorem freeGroup_exists_action_without_model :
     ExistsFreeErgodicActionWithoutModel.{0, v} (FreeGroup (Fin 2)) :=
   ⟨Space, inferInstance, inferInstance, inferInstance, inferInstance, mu, inferInstance,

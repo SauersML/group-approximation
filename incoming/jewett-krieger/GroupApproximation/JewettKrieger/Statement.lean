@@ -77,7 +77,10 @@ def HasUniquelyErgodicModel (G : Type u) [Group G] {X : Type w} [MeasurableSpace
 
 /-- A weaker property: the space `Y` is compact and Hausdorff, not necessarily metrizable, and `ν`
 is the only invariant probability measure among the *regular* Borel measures. On a compact
-metrizable space every Borel probability measure is regular. -/
+metrizable space every Borel probability measure is regular.
+
+`Isomorphic` means by measurable point maps in both directions; for spaces that are not metrizable
+this is narrower than an isomorphism of measure algebras. -/
 def HasUniquelyErgodicCompactModel (G : Type u) [Group G] {X : Type w} [MeasurableSpace X]
     [MulAction G X] (μ : Measure X) : Prop :=
   ∃ (Y : Type v) (_ : TopologicalSpace Y) (_ : CompactSpace Y) (_ : T2Space Y)
@@ -97,10 +100,11 @@ def EveryErgodicActionHasModel (G : Type u) [Group G] : Prop :=
 
 /-- **The counterexample.** There is an ergodic and essentially free measure-preserving action of
 `G` on a standard probability space that has no uniquely ergodic topological model, not even on a
-compact Hausdorff space that is not metrizable.
+compact Hausdorff space that is not metrizable; there too the isomorphisms are measurable point
+maps in both directions, see `HasUniquelyErgodicCompactModel`.
 
-To be proved for `G = FreeGroup (Fin 2)`; so `EveryErgodicActionHasModel (FreeGroup (Fin 2))` is
-false. -/
+The theorem `freeGroup_exists_action_without_model` in `Main.lean` is this statement for
+`G = FreeGroup (Fin 2)`. -/
 def ExistsFreeErgodicActionWithoutModel (G : Type u) [Group G] : Prop :=
   ∃ (X : Type) (_ : MeasurableSpace X) (_ : StandardBorelSpace X) (_ : MulAction G X)
     (_ : MeasurableConstSMul G X) (μ : Measure X) (_ : IsProbabilityMeasure μ),
@@ -122,8 +126,8 @@ measurable colouring `α` of `X` with finitely many colours, every finite `F ⊆
 there is for all large `n` a measurable colouring `γ` such that every pattern `w` on `F` has in
 `A_n`, for `γ`, up to `ε` the same frequency as in the whole space for `α`.
 
-To be proved for every action of every group that has a uniquely ergodic model, also on a compact
-Hausdorff space. -/
+The theorem `HasUniquelyErgodicCompactModel.reappears` in `Necessary.lean` states this for every
+measure-preserving action that has a uniquely ergodic model, also on a compact Hausdorff space. -/
 def ReappearsInAlmostInvariantParts (G : Type u) [Group G] {X : Type w} [MeasurableSpace X]
     [MulAction G X] (μ : Measure X) : Prop :=
   ∀ A : ℕ → Set X, AsymptoticallyInvariant G μ A →

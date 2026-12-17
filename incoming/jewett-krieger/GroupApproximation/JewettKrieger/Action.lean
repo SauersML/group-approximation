@@ -1,4 +1,4 @@
-import GroupApproximation.JewettKrieger.Statement
+import GroupApproximation.JewettKrieger.Generators
 import GroupApproximation.JewettKrieger.Links
 
 /-!
@@ -21,9 +21,6 @@ open scoped symmDiff ENNReal
 noncomputable section
 
 namespace JewettKrieger
-
-/-- The free group on two generators. -/
-abbrev F2 := FreeGroup (Fin 2)
 
 /-! ### Matrices on each level -/
 
@@ -89,50 +86,25 @@ theorem of_zero_smul (x : Space) : (FreeGroup.of 0 : F2) • x = levelwise (gen 
 theorem of_one_smul (x : Space) : (FreeGroup.of 1 : F2) • x = levelwise (gen 1) (link x) :=
   DFunLike.congr_fun tau_one x
 
-/-- Induction over the free group on two generators. -/
-theorem free_induction {p : F2 → Prop} (h1 : p 1) (h0 : p (FreeGroup.of 0))
-    (h0' : p (FreeGroup.of 1)) (hinv : ∀ g, p g → p g⁻¹) (hmul : ∀ g h, p g → p h → p (g * h)) :
-    ∀ g, p g := by
-  intro g
-  refine FreeGroup.induction_on g h1 ?_ ?_ ?_
-  · exact Fin.forall_fin_two.mpr ⟨h0, h0'⟩
-  · exact fun _ hi => hinv _ hi
-  · exact fun g h hg hh => hmul g h hg hh
-
 /-- **The action preserves the measure.** -/
 theorem measurePreserving_action (g : F2) : MeasurePreserving (fun x : Space => g • x) mu mu := by
-  have h : ∀ g : F2, MeasurePreserving (fun x : Space => g • x) mu mu ∧
-      MeasurePreserving (fun x : Space => g⁻¹ • x) mu mu := by
-    refine free_induction ?_ ?_ ?_ ?_ ?_
-    · have e : (fun x : Space => (1 : F2) • x) = id := funext fun x => one_smul F2 x
-      rw [inv_one, e]
-      exact ⟨MeasurePreserving.id mu, MeasurePreserving.id mu⟩
-    · have e1 : (fun x : Space => (FreeGroup.of 0 : F2) • x) = levelwise (gen 0) :=
-        funext of_zero_smul
-      have e2 : (fun x : Space => (FreeGroup.of 0 : F2)⁻¹ • x) = levelwise (gen 0)⁻¹ :=
-        funext fun _ => inv_smul_eq_iff.mpr (by rw [of_zero_smul, levelwise_inv_right])
-      rw [e1, e2]
-      exact ⟨measurePreserving_levelwise _, measurePreserving_levelwise _⟩
-    · have e1 : (fun x : Space => (FreeGroup.of 1 : F2) • x) = levelwise (gen 1) ∘ link :=
-        funext of_one_smul
-      have e2 : (fun x : Space => (FreeGroup.of 1 : F2)⁻¹ • x) = link ∘ levelwise (gen 1)⁻¹ := by
-        refine funext fun x => inv_smul_eq_iff.mpr ?_
-        rw [of_one_smul, Function.comp_apply, link_link, levelwise_inv_right]
-      rw [e1, e2]
-      exact ⟨(measurePreserving_levelwise _).comp measurePreserving_link,
-        measurePreserving_link.comp (measurePreserving_levelwise _)⟩
-    · intro g hg
-      rw [inv_inv]
-      exact ⟨hg.2, hg.1⟩
-    · intro g h hg hh
-      have e1 : (fun x : Space => (g * h) • x) = (fun x => g • x) ∘ fun x => h • x :=
-        funext fun x => mul_smul g h x
-      have e2 : (fun x : Space => (g * h)⁻¹ • x) = (fun x => h⁻¹ • x) ∘ fun x => g⁻¹ • x := by
-        rw [mul_inv_rev]
-        exact funext fun x => mul_smul h⁻¹ g⁻¹ x
-      rw [e1, e2]
-      exact ⟨hg.1.comp hh.1, hh.2.comp hg.2⟩
-  exact (h g).1
+  have e0 : (fun x : Space => (FreeGroup.of 0 : F2) • x) = levelwise (gen 0) := funext of_zero_smul
+  have e0' : (fun x : Space => (FreeGroup.of 0 : F2)⁻¹ • x) = levelwise (gen 0)⁻¹ :=
+    funext fun _ => inv_smul_eq_iff.mpr (by rw [of_zero_smul, levelwise_inv_right])
+  have e1 : (fun x : Space => (FreeGroup.of 1 : F2) • x) = levelwise (gen 1) ∘ link :=
+    funext of_one_smul
+  have e1' : (fun x : Space => (FreeGroup.of 1 : F2)⁻¹ • x) = link ∘ levelwise (gen 1)⁻¹ := by
+    refine funext fun x => inv_smul_eq_iff.mpr ?_
+    rw [of_one_smul, Function.comp_apply, link_link, levelwise_inv_right]
+  refine measurePreserving_of_generators ?_ ?_ ?_ ?_ g
+  · rw [e0]
+    exact measurePreserving_levelwise _
+  · rw [e0']
+    exact measurePreserving_levelwise _
+  · rw [e1]
+    exact (measurePreserving_levelwise _).comp measurePreserving_link
+  · rw [e1']
+    exact measurePreserving_link.comp (measurePreserving_levelwise _)
 
 instance : MeasurableConstSMul F2 Space := ⟨fun g => (measurePreserving_action g).measurable⟩
 
