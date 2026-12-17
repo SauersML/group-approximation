@@ -89,7 +89,7 @@ group exists that is not weakly sofic.
 |---|---|---|---|---|
 | 4.1 | Thompson's F, T, V | Sofic. Chaudkhari-Juschenko-Muliarchyk arXiv:2610.25415 | `thompson-f-is-sofic`, `thompson-t-is-sofic`, `thompson-v-is-sofic`: established by citation, reviewed | Nothing |
 | 4.2 | Is F amenable? | No. OpenAI, 23 Sep 2026, a preprint with a Lean proof | `thompson-f-is-not-amenable`: established by citation | Nothing |
-| 4.3 | Brin-Thompson nV | For large n: (T), and not sofic, hyperlinear or MF, arXiv:2610.09524v2. Its Question 1.3 asks whether 2V has (T) | `brin-2v-has-kazhdan-t`, `brin-2v-tracial-collapse`: established. For 2V both are proved in Lean with only the three standard axioms: not hyperlinear, not sofic and not MF on main (`GroupApproximation/TwoTapes/Main.lean`), (T) on the branch `palomar/brin-2v-kazhdan`. (T) of nV for n at least 3 has only a written proof here, reviewed by AI agents. No human expert has read any of this. The two reviews of the written proofs of (T) are those of `two-tapes-standalone-rigidity` and `two-tapes-linear-diagonal-proof` | A check by an outside expert |
+| 4.3 | Brin-Thompson nV | For large n: (T), and not sofic, hyperlinear or MF, arXiv:2610.09524v2. Its Question 1.3 asks whether 2V has (T) | `brin-2v-has-kazhdan-t`, `brin-2v-tracial-collapse`: established. For 2V both are proved in Lean with only the three standard axioms: not hyperlinear, not sofic and not MF on main (`GroupApproximation/TwoTapes/Main.lean`), (T) in the folder `palomar-packages/brin-2v-kazhdan`. (T) of nV for n at least 3 has only a written proof here, reviewed by AI agents. No human expert has read any of this. The two reviews of the written proofs of (T) are those of `two-tapes-standalone-rigidity` and `two-tapes-linear-diagonal-proof` | A check by an outside expert |
 | 4.4 | One-relator groups (Pestov 4.10) | Sofic. Son arXiv:2610.02213v3 | `one-relator-groups-sofic`: established by citation, reviewed | Nothing |
 | 4.5 | Hyperbolic groups | A non-residually-finite and a nonsofic one exist: OpenAI, 23 Sep 2026; Sandhu-Thom arXiv:2610.24836 | `nonsofic-hyperbolic-group`, `non-residually-finite-hyperbolic-group`: established by citation | Nothing |
 | 4.6 | Is there a nonhyperlinear hyperbolic group? | I found no answer | `nonhyperlinear-hyperbolic-group`: open | Open |
@@ -153,7 +153,7 @@ Ten questions that older notes here may still call open were answered by OpenAI 
 
 Ranked by value times closeness. The ranking is my judgment.
 
-1. **2V has (T) and is not hyperlinear (4.3).** Both are proved in Lean, the second on main and (T) on the branch `palomar/brin-2v-kazhdan`; the written proofs were reviewed by AI agents of this program. No human expert has read them.
+1. **2V has (T) and is not hyperlinear (4.3).** Both are proved in Lean, the second in the library and (T) in the folder `palomar-packages/brin-2v-kazhdan`; the written proofs were reviewed by AI agents of this program. No human expert has read them.
 2. **A finitely presented linear sofic group that is not sofic (2.2).** The example in row 2.2, `EL_3(Z[N])` for an explicit sofic group `N`
    (`linear-sofic-nonsofic-in-every-characteristic`), is finitely generated and has property (T). A finitely presented example in every positive characteristic: `fp-linear-sofic-nonsofic-group`. Over the complex numbers that is open here. Not continued.
 3. **Recognizing soficity is Pi-0-2 complete for finite presentations (6.3).** Only the finite-presentation compiler
