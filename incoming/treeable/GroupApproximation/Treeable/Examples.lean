@@ -75,6 +75,7 @@ section FreeGroup
 
 variable {S : Type*} [Countable S] {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
+omit [Countable S] in
 /-- The steps along the basis elements form a treeing. -/
 theorem isWordTreeing_basis [MulAction (FreeGroup S) X] :
     IsWordTreeing μ fun (_ : X) (g : FreeGroup S) => ∃ s, FreeGroup.of s = g := by

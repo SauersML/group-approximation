@@ -149,6 +149,7 @@ theorem transport_class (hμ : Invariant G μ) {S : Z → G → Prop} (hS : IsSu
   congr 1
   exact (Equiv.inv G).tsum_eq fun h => Set.indicator {z | S z h} (1 : Z → ℝ≥0∞) z
 
+omit [Countable G] [MeasurableSpace Z] in
 theorem size_inv_smul {S : Z → G → Prop} (hS : IsSubrel S) (z : Z) (h : G) (h1 : S z h) :
     (size S (h • z))⁻¹ = (size S z)⁻¹ := by rw [size_smul hS h1]
 
@@ -234,10 +235,11 @@ theorem measure_le_kappa [IsFiniteMeasure μ] (hμ : Invariant G μ) {S : Z → 
       ≤ ∫⁻ z, size S z * (Set.indicator {z | B z} (1 : Z → ℝ≥0∞) z * (size S z)⁻¹) ∂μ := by
         refine lintegral_mono_ae ?_
         filter_upwards [h3] with z hz
+        have hz' : size S z * (Set.indicator {z | B z} (1 : Z → ℝ≥0∞) z * 1) < ∞ := hz
         by_cases h5 : z ∈ {z | B z}
         · rw [Set.indicator_of_mem h5, Pi.one_apply, one_mul]
-          rw [Set.indicator_of_mem h5, Pi.one_apply, mul_one, mul_one] at hz
-          rw [ENNReal.mul_inv_cancel (size_ne_zero hS z) hz.ne]
+          rw [Set.indicator_of_mem h5, Pi.one_apply, mul_one, mul_one] at hz'
+          rw [ENNReal.mul_inv_cancel (size_ne_zero hS z) hz'.ne]
         · rw [Set.indicator_of_notMem h5]
           exact zero_le
     _ = _ := h4.symm

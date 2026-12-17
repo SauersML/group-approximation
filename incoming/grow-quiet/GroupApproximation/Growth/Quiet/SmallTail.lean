@@ -37,6 +37,7 @@ theorem hitAt_of_mem_block {V I : Type*} [Fintype V] {adj : V → V → Prop} {s
     (hadj : ∀ u v, adj u v → e v = e u + 1 ∨ e v = e u - 1)
     (hW : ∀ v ∈ W, z₀ < e v ∧ e v ≤ z₁) {v : V} (hv : v ∈ block adj supp W l) :
     (∀ z, e v ≤ z → z ≤ z₀ → HitAt supp e l z) ∧ ∀ z, z₁ < z → z ≤ e v → HitAt supp e l z := by
+  classical
   obtain ⟨-, x, hx, h⟩ := Finset.mem_filter.1 hv
   clear hv
   induction h with
@@ -156,6 +157,7 @@ theorem ringProb_hitAt_le (he : Function.Injective e) (hm : 0 < m)
         exact hz ⟨u, hu⟩
       exact if_neg hn
 
+omit [Fintype V] in
 /-- The clocks that act inside a set of `n` sites ring on average at most `n` times. -/
 theorem sum_inside_le (hne : ∀ i, (supp i).Nonempty)
     (hρ : ∀ v, ∑ i, (if v ∈ supp i then ρ i else 0) ≤ (1 / 16) ^ m) (S : Finset V) :

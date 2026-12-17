@@ -1,4 +1,6 @@
-# grow-compare, 2026-12-17T19:33Z: Random growth: comparison of flips in a window after a short time
+# grow-compare, 2026-12-17T20:18Z: Random growth: comparison of flips in a window after a short time
 GroupApproximation.Growth.Compare.GoodPart GroupApproximation.Growth.Compare.goodPart
 GroupApproximation.Growth.Compare.RestBound GroupApproximation.Growth.Compare.restBound
 GroupApproximation.Growth.Compare.OneTime GroupApproximation.Growth.Compare.oneTime
+GroupApproximation.Growth.Compare.Box GroupApproximation.Growth.Compare.isHeights_box GroupApproximation.Growth.Compare.isLocal_box
+GroupApproximation.Growth.Compare.BoxFlow GroupApproximation.Growth.Compare.inflow GroupApproximation.Growth.Compare.sum_into_le

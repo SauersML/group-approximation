@@ -206,6 +206,7 @@ theorem exists_reduced {D : X → G → Prop} {w : List (G × Bool)} {x : X} (hw
   exact ⟨FreeGroup.reduce w, hw.red FreeGroup.reduce.red,
     FreeGroup.IsReduced.of_reduce_eq (FreeGroup.reduce.idem), FreeGroup.reduce.self⟩
 
+omit [Group G] in
 theorem eq_nil_of_isReduced {w : List (G × Bool)} (h : FreeGroup.IsReduced w)
     (h1 : FreeGroup.mk w = 1) : w = [] := by
   classical
@@ -419,6 +420,8 @@ theorem treeing_graphOf [Countable G] (hμ : Invariant G μ) {r : X → ℝ}
       (hT.forest x _ ⟨w, hw, rfl⟩ (by rw [prod_mk_eq, h1]))
     have h4 := hc.isCircuit.three_le_length
     rw [← SimpleGraph.Walk.length_edges, ← ht, h3] at h4
+    have h5 : (trace x ([] : List (G × Bool))).length = 0 := rfl
+    rw [h5] at h4
     exact absurd h4 (by decide)
 
 /-! ### Finite groups -/

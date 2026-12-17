@@ -3,10 +3,13 @@ import Mathlib
 /-!
 # Typical families of groups
 
-An interface at low temperature is described by a random finite family of *groups* of walls.  All
-that is used here is that groups are rare (`IsRare`): the probability that given groups are all
-present is at most the product of their activities, and the activity of `G` is
-`exp (-(b * size G))`.
+An interface at low temperature is described by a random finite family of *groups* of walls.  Two
+things are assumed about it, and neither is proved here for the Ising model:
+
+* groups are rare (`IsRare`): the probability that given groups are all present is at most the
+  product of their activities;
+* from `Setting.mass_load_le` on, also `4 ≤ b` and that there are few groups near each cell
+  (`Setting.FewGroups`).  The activity of `G` is then `exp (-(b * size G))`.
 
 A family is *typical* (`Setting.IsTypical`) if each of its groups is small, if the groups around any
 cell are small together, and if the *load* of certain sets `J` of cells is at most of the order of
@@ -263,8 +266,8 @@ noncomputable def activity (b : ℝ) (G : X) : ℝ :=
   Real.exp (-(b * S.size G))
 
 open scoped Classical in
-/-- **Few groups.**  At the inverse temperature `b / 2` the activities of all groups over a given
-cell add up to at most `1`, and so do those of all groups that cover or surround it. -/
+/-- **Few groups.**  With `b / 2` in place of `b`, the activities of all groups over or next to a
+given cell add up to at most `1`, and so do those of all groups that cover or surround it. -/
 structure FewGroups (b : ℝ) : Prop where
   over_le : ∀ v ∈ S.cells,
     ∑ G ∈ S.groups, (if S.amount G v = 0 then 0 else S.activity (b / 2) G) ≤ 1
@@ -577,7 +580,7 @@ theorem mass_around_le {b : ℝ} (hb : 4 ≤ b) (hS : S.FewGroups b)
   have h3 := hS.around_le u hu
   linarith
 
-/-- All groups together, at half the inverse temperature. -/
+/-- The activities of all groups together, with `b / 2` in place of `b`. -/
 theorem sum_activity_le {b : ℝ} (hS : S.FewGroups b) :
     ∑ G ∈ S.groups, S.activity (b / 2) G ≤ #S.cells := by
   have h0 : ∀ G v, (0 : ℝ) ≤ if S.amount G v = 0 then 0 else S.activity (b / 2) G := by

@@ -226,6 +226,7 @@ theorem leastC_spec (w : Wsp N M) (c' : Cyc M) :
     Finite.exists_min fun c : Cyc M => embeddingReal (Wsp N M) (inC N M c • w)
   exact first_spec h c'
 
+omit [NeZero M] in
 theorem inC_injective : Function.Injective (inC N M) := fun _ _ h =>
   congrArg Prod.snd (PushoutI.of_injective (glue_injective N M) false h)
 

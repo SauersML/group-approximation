@@ -140,6 +140,7 @@ section Truncate
 variable {G Z ι : Type*} [Group G] [MulAction G Z] [Countable G] [Countable ι] [MeasurableSpace Z]
   {μ : Measure Z}
 
+omit [Countable G] [MeasurableSpace Z] in
 theorem gen_iUnion {D : ℕ → Z → G → Prop} (hD : ∀ i j, i ≤ j → ∀ z g, D i z g → D j z g) {z : Z}
     {g : G} (h : Gen (fun z g => ∃ k, D k z g) z g) : ∃ k, Gen (D k) z g :=
   Gen.le (isSubrel_iUnion (fun k => isSubrel_gen (D k)) fun i j hij z g h => h.mono (hD i j hij))
@@ -229,10 +230,10 @@ theorem exists_pieces [IsFiniteMeasure μ] (hact : ∀ g : G, Measurable fun z :
   · -- the cost
     have h1 : (L₁.map fun p => μ {z | p.dom z}).sum = ∑ i ∈ S k, μ {z | dom i z} := by
       rw [List.map_map]
-      exact Finset.sum_toList (S k) fun i => μ {z | dom i z}
+      exact Finset.sum_map_toList (S k) fun i => μ {z | dom i z}
     have h2 : (L₂.map fun p => μ {z | p.dom z}).sum = ∑ n ∈ N, μ {z | bad k n z} := by
       rw [List.map_map]
-      exact Finset.sum_toList N fun n => μ {z | bad k n z}
+      exact Finset.sum_map_toList N fun n => μ {z | bad k n z}
     have h3 : ∑' i, μ {z | dom i z} = wordCost μ E := by
       have h4 : ∑' i, μ {z | dom i z} = ∑' (g : G) (w : List (ι × Bool)),
           μ {z | E z g ∧ first (q z g) = w} :=
@@ -254,7 +255,7 @@ theorem exists_pieces [IsFiniteMeasure μ] (hact : ∀ g : G, Measurable fun z :
       exact List.mem_toFinset.2 (List.mem_map.2 ⟨a, ha, rfl⟩)
     · exact ⟨hRA n (Finset.mem_union_left _ hn) z hz.1, trivial⟩
 
-omit [Countable G] [Countable ι] in
+omit [MulAction G Z] [Countable G] [Countable ι] in
 /-- A graph of pieces does not cost more than its pieces. -/
 theorem wordCost_tot_le (L : List (Piece G Z)) :
     wordCost μ (tot (fun _ _ _ => False) L) ≤ (L.map fun p => μ {z | p.dom z}).sum := by

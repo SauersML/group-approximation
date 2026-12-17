@@ -118,6 +118,7 @@ theorem conf_smul (K : Y → G → Prop) (g : G) (y : Y) : conf K (g • y) = g 
   change K (p.1 • g • y) p.2 = K ((p.1 * g) • y) p.2
   rw [mul_smul]
 
+omit [Group G] in
 theorem meas_conf_apply (p : G × G) : Meas fun ω : Conf G => ω p :=
   meas_iff_measurableSet.2 (measurableSet_setOf.2 (measurable_pi_apply (X := fun _ => Prop) p))
 
@@ -130,6 +131,7 @@ theorem measurable_smul_conf (g : G) : Measurable fun ω : Conf G => g • ω :=
   measurable_pi_lambda (X := fun _ => Prop) _ fun p =>
     measurable_pi_apply (X := fun _ => Prop) (p.1 * g, p.2)
 
+omit [Group G] in
 /-- Compactness: a decreasing sequence of nonempty events, each looking at finitely many places, has
 a common point. -/
 theorem exists_forall_mem {s : ℕ → Set (Conf G)}
@@ -192,7 +194,7 @@ theorem fst_mem_cyl {B : Set Y} (hB : MeasurableSet B) :
 omit [MulAction G Y] in
 theorem snd_mem_cyl {W : Finset (G × G)} {q : (G × G → Prop) → Prop} (hq : DependsOn q (W : Set _)) :
     {z : Y × Conf G | q z.2} ∈ cyl Y G :=
-  ⟨fun _ => MeasurableSet.const _, W, fun _ _ _ h =>
+  ⟨fun ω => (MeasurableSet.const (q ω) : MeasurableSet {_y : Y | q ω}), W, fun _ _ _ h =>
     iff_of_eq (hq fun p hp => h p (Finset.mem_coe.1 hp))⟩
 
 theorem smul_mem_cyl (hact : ∀ g : G, Measurable fun y : Y => g • y) (g : G)
@@ -257,7 +259,8 @@ theorem generateFrom_cyl :
     rw [MeasurableSpace.comap_iSup]
     refine iSup_le fun p => ?_
     rintro _ ⟨_, ⟨B, _, rfl⟩, rfl⟩
-    refine MeasurableSpace.measurableSet_generateFrom ⟨fun ω => MeasurableSet.const _, {p}, ?_⟩
+    refine MeasurableSpace.measurableSet_generateFrom
+      ⟨fun ω => (MeasurableSet.const (ω p ∈ B) : MeasurableSet {_y : Y | ω p ∈ B}), {p}, ?_⟩
     intro y ω ω' h
     change ω p ∈ B ↔ ω' p ∈ B
     rw [h p (Finset.mem_singleton_self p)]

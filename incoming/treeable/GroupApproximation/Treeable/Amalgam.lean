@@ -61,6 +61,7 @@ omit [Group G] [MulAction G Z] in
 theorem size_mono {S T : Z → G → Prop} (h : ∀ z g, S z g → T z g) (z : Z) : size S z ≤ size T z :=
   ENat.toENNReal_le.2 (Set.encard_le_encard fun g hg => h z g hg)
 
+omit [MulAction G Z] in
 theorem size_one (z : Z) : size (fun (_ : Z) (g : G) => g = 1) z = 1 := by
   have h : ({g | g = 1} : Set G) = {1} := rfl
   rw [size, h, Set.encard_singleton, ENat.toENNReal_one]
@@ -126,6 +127,7 @@ structure Supply.Next (s s' : Supply G Z) (P₀ : Z → G → Prop) (i : Bool) :
   gen : ∀ j z g, Gen (join s.S (s.E j)) z g → Gen (join s'.S (s'.E j)) z g
   base : ∀ z g, Gen (join s.S (s.E i)) z g → P₀ z g → s'.S z g
 
+omit [Group G] [MulAction G Z] [Countable G] [MeasurableSpace Z] in
 theorem join_mono {S S' E E' : Z → G → Prop} (h : ∀ z g, S z g → S' z g)
     (h' : ∀ z g, E z g → E' z g) (z : Z) (g : G) (hg : join S E z g) : join S' E' z g :=
   hg.imp (h z g) (h' z g)

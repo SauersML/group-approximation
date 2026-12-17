@@ -1,8 +1,5 @@
-# grow-squeeze, 2026-12-17T19:33Z: Random growth: the squeeze between two exclusion processes and the limit
-GroupApproximation.Growth.Squeeze.Path GroupApproximation.Growth.Squeeze.squeezeOnRing GroupApproximation.Growth.Squeeze.falls_of_deriv
+# grow-squeeze, 2026-12-17T20:18Z: Random growth: a step of the squeeze, the limit, and what the two indicators measure
 GroupApproximation.Growth.Squeeze.Limit GroupApproximation.Growth.Squeeze.tendsto_of_squeezedBelow GroupApproximation.Growth.Squeeze.sameSize
 GroupApproximation.Growth.Squeeze.Mass GroupApproximation.Growth.Squeeze.Profile.abs_latticeMass_sub_mass_le GroupApproximation.Growth.Squeeze.Profile.lipschitz_mass
 GroupApproximation.Growth.Squeeze.Moments GroupApproximation.Growth.Squeeze.tendsto_integral_of_lipschitz
-GroupApproximation.Growth.Squeeze.ToLine GroupApproximation.Growth.Squeeze.squeezedBelow_of_rings
 GroupApproximation.Growth.Squeeze.Size GroupApproximation.Growth.Squeeze.tsum_indicators GroupApproximation.Growth.Squeeze.measures_of_mean_zero
-GroupApproximation.Growth.Squeeze.Main GroupApproximation.Growth.Squeeze.sameLimit GroupApproximation.Growth.Squeeze.tendsto_of_rings GroupApproximation.Growth.Squeeze.tendsto_size_of_rings

@@ -30,8 +30,8 @@ noncomputable def wordCost {G X : Type*} [MeasurableSpace X] (μ : Measure X) (D
 /-- **Mass transport.** The mass sent out is the mass received. -/
 theorem mass_transport (hμ : Invariant G μ) {f : X → G → ℝ≥0∞} (hf : ∀ g, Measurable fun x => f x g) :
     ∫⁻ x, ∑' g, f x g ∂μ = ∫⁻ x, ∑' g, f (g⁻¹ • x) g ∂μ := by
-  rw [lintegral_tsum fun g => (hf g).aemeasurable,
-    lintegral_tsum fun g => ((hf g).comp (hμ.measurable g⁻¹)).aemeasurable]
+  have h : ∀ g : G, Measurable fun x => f (g⁻¹ • x) g := fun g => (hf g).comp (hμ.measurable g⁻¹)
+  rw [lintegral_tsum fun g => (hf g).aemeasurable, lintegral_tsum fun g => (h g).aemeasurable]
   exact tsum_congr fun g => ((hμ g⁻¹).lintegral_comp (hf g)).symm
 
 omit [Group G] [Countable G] [MulAction G X] [MeasurableSpace X] in
@@ -53,7 +53,9 @@ theorem measurable_encard {D : X → G → Prop} (hD : ∀ g, Meas fun x => D x 
   have e : (fun x => ((({g | D x g} : Set G).encard : ℕ∞) : ℝ≥0∞))
       = fun x => ∑' g, Set.indicator {x | D x g} (1 : X → ℝ≥0∞) x := funext (encard_eq_tsum D)
   rw [e]
-  exact Measurable.ennreal_tsum fun g => measurable_one.indicator (hD g).measurableSet
+  simp_rw [ENNReal.tsum_eq_iSup_sum]
+  exact Measurable.iSup fun s => Finset.measurable_fun_sum s fun g _ =>
+    measurable_one.indicator (hD g).measurableSet
 
 omit [Group G] [MulAction G X] in
 theorem lintegral_encard {D : X → G → Prop} (hD : ∀ g, Meas fun x => D x g) :
@@ -62,11 +64,13 @@ theorem lintegral_encard {D : X → G → Prop} (hD : ∀ g, Meas fun x => D x g
     lintegral_tsum fun g => (measurable_one.indicator (hD g).measurableSet).aemeasurable]
   exact tsum_congr fun g => lintegral_indicator_one (hD g).measurableSet
 
+omit [Countable G] in
 /-- The edges that arrive cost as much as the edges that leave. -/
 theorem wordCost_in (hμ : Invariant G μ) {D : X → G → Prop} (hD : ∀ g, Meas fun x => D x g) :
     wordCost μ (fun x g => D (g⁻¹ • x) g) = wordCost μ D :=
   tsum_congr fun g => (hμ g⁻¹).measure_preimage (hD g).measurableSet.nullMeasurableSet
 
+omit [Countable G] in
 theorem wordCost_inv (hμ : Invariant G μ) {D : X → G → Prop} (hD : ∀ g, Meas fun x => D x g) :
     wordCost μ (fun x g => D (g • x) g⁻¹) = wordCost μ D := by
   have h1 : wordCost μ (fun x g => D (g • x) g⁻¹) = ∑' g : G, μ {x | D x g⁻¹} :=
@@ -79,7 +83,7 @@ theorem wordCost_mono {D E : X → G → Prop} (h : ∀ x g, D x g → E x g) :
     wordCost μ D ≤ wordCost μ E :=
   ENNReal.tsum_le_tsum fun g => measure_mono fun x hx => h x g hx
 
-omit [Group G] [MulAction G X] in
+omit [Group G] [Countable G] [MulAction G X] in
 theorem wordCost_congr {D E : X → G → Prop} (h : ∀ᵐ x ∂μ, ∀ g, D x g ↔ E x g) :
     wordCost μ D = wordCost μ E :=
   tsum_congr fun g => measure_congr (by
