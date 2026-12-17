@@ -5,15 +5,19 @@ import Mathlib
 
 H. Dye (1959): any two ergodic measure-preserving transformations of standard probability spaces
 without atoms are orbit equivalent.  T. Delabie, J. Koivisto, F. Le Maître and R. Tessera
-(arXiv:2002.00719, Question 1.5, for the group `ℤ`) ask whether one unbounded function `φ` works
-for all pairs: can the orbit equivalence always be chosen with `φ`-integrable cocycles?  The answer
-is no, for every nondecreasing unbounded `φ`, and for every `φ` that tends to infinity.
+(arXiv:2002.00719, Question 1.5, for the group `ℤ`) ask whether one unbounded increasing function
+`φ` works for all pairs: can the orbit equivalence always be chosen with `φ`-integrable cocycles?
+The answer is no, for every nondecreasing unbounded `φ` (`NoRateForDye`), and for every `φ` that
+tends to infinity (`NoRateForOdometer`, `NoRateForExtensions`).  One of the two transformations can
+always be the odometer of the `2`-adic integers, which is ergodic (`OdometerIsErgodic`).
 
 This file contains the definitions and the statements only, everything from Mathlib.
 
 * Both cocycles have to be integrable.  Nothing is said here about one of them alone.
 * A constant `C` is allowed inside `φ`.  So the notion is weaker than the one without `C`, and the
   theorem is stronger.
+* "Tends to infinity" cannot be replaced by "unbounded".  If `φ` vanishes outside the whole numbers
+  and `C` is irrational, then every orbit equivalence has `φ`-integrable cocycles.
 * "Without atoms" means that every point has measure zero, `NullSingletonClass` in Mathlib.
 * The transformation `T` in the proof has entropy zero.  This is not stated, since Mathlib has no
   entropy of measure-preserving maps.
@@ -36,9 +40,9 @@ cocycles `α, β : X → ℤ`: for almost every `x`
 For some constant `C > 0` both `φ(|α| / C)` and `φ(|β| / C)` have a finite integral.
 
 The powers are those of the group of permutations, with exponents in `ℤ`.  If almost all orbits are
-infinite, as they are for ergodic maps of spaces without atoms, then `S`, `T` and `F` determine `α`
-and `β` almost everywhere, and `α` and `β` are measurable up to a null set.  So measurability is not
-asked for. -/
+infinite, as they are for ergodic maps of standard probability spaces without atoms, then `S`, `T`
+and `F` determine `α` and `β` almost everywhere, and `α` and `β` are measurable up to a null set.
+So measurability is not asked for. -/
 def IntegrablyOrbitEquivalent (φ : ℝ≥0 → ℝ≥0) {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
     (μ : Measure X) (S : X ≃ᵐ X) (ν : Measure Y) (T : Y ≃ᵐ Y) : Prop :=
   ∃ (F : X → Y) (G : Y → X) (α β : X → ℤ) (C : ℝ≥0),
@@ -79,6 +83,10 @@ noncomputable def haar : Measure ℤ_[2] :=
 noncomputable def odometer : ℤ_[2] ≃ᵐ ℤ_[2] :=
   MeasurableEquiv.addRight 1
 
+/-- The odometer is an ergodic transformation of a probability space without atoms. -/
+def OdometerIsErgodic : Prop :=
+  IsProbabilityMeasure haar ∧ NullSingletonClass haar ∧ Ergodic odometer haar
+
 /-- For every `φ` that tends to infinity there is an ergodic transformation `T` of a standard
 probability space without atoms that is not `φ`-integrably orbit equivalent to the `2`-adic
 odometer. -/
@@ -87,5 +95,14 @@ def NoRateForOdometer : Prop :=
     ∃ (Y : Type) (_ : MeasurableSpace Y) (_ : StandardBorelSpace Y) (ν : Measure Y)
       (_ : IsProbabilityMeasure ν) (_ : NullSingletonClass ν) (T : Y ≃ᵐ Y),
       Ergodic T ν ∧ ¬ IntegrablyOrbitEquivalent φ haar odometer ν T
+
+/-- The same, and `T` is an extension of the odometer: there is a measure-preserving map `π` to the
+`2`-adic integers with `π (T y) = π y + 1`. -/
+def NoRateForExtensions : Prop :=
+  ∀ φ : ℝ≥0 → ℝ≥0, Tendsto φ atTop atTop →
+    ∃ (Y : Type) (_ : MeasurableSpace Y) (_ : StandardBorelSpace Y) (ν : Measure Y)
+      (_ : IsProbabilityMeasure ν) (_ : NullSingletonClass ν) (T : Y ≃ᵐ Y) (π : Y → ℤ_[2]),
+      Ergodic T ν ∧ MeasurePreserving π ν haar ∧ (∀ᵐ y ∂ν, π (T y) = odometer (π y)) ∧
+      ¬ IntegrablyOrbitEquivalent φ haar odometer ν T
 
 end NoQuantitativeDye
