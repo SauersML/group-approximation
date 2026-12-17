@@ -216,12 +216,12 @@ alignment:
     - source: M. R. Bridson, M. Tweedale and H. Wilton, arXiv:math/0511275v2, last paragraph
       lean: CyclicMeasureFreeFactors.bridsonTweedaleWilton
       module: CyclicMeasureFreeFactors.Challenge
-      status: proof written, not yet compiled
+      status: proved
       note: The answer to the question is yes, in every countable free group. The paper does not say which rank is meant.
     - source: D. Gaboriau, arXiv:math/0503181v2, Question 3.9
       lean: CyclicMeasureFreeFactors.isMeasureFreeFactor_zpowers_iff
       module: CyclicMeasureFreeFactors.Challenge
-      status: proof written, not yet compiled
+      status: proved
       note: >-
         The answer for cyclic subgroups, in every countable free group. Subgroups that are not cyclic are not
         treated.
