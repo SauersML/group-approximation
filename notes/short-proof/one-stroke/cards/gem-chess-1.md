@@ -1,4 +1,9 @@
 # gem-chess-1: The smallest player who can still win (infinite descent for imitations)
+STATUS: DEAD for average rulers (shuffles, Hilbert-Schmidt, rank), killed by gem-frost, checked by me. Not decided for the operator norm.
+WHY: let H act on a finite quotient Q of itself by multiplication. There each element moves everything or nothing, so (c) with q < 1 gives f(r) = 1
+in Q, for every Q, hence in H. By (d) f(w) is w modulo <<r>>, so f(w) is not 1. Some finite action of H sees f(w); composed with f it is an exact
+finite action of G that sees w. Step 4 says there is none. So no H, f, r, w, c with (a)-(d) exist.
+ALSO: in step 3 "an imitation of G is a homomorphism from H" is not a definition, it is the stability of H.
 
 1. **One sentence.** If any finite player could imitate the group, take the smallest one; the group hides a copy of the whole game on one
    half of the table, so half of that player already plays just as well, and that is a smaller one.

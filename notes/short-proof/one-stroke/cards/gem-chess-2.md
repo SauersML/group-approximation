@@ -10,10 +10,13 @@
 
 4. **Without errors.** Let H act on a finite set V and S = the points moved by r, |S| = e|V|. Always |supp [a,b]| <= 3 |supp a ∩ supp b|.
    - Shaking: if for the g,h that occur |gS ∩ hS| <= t|S| with 3mt < 1, then |S| = |supp r| <= 3mt|S| < |S|, so S is empty.
-   - Scissors: otherwise there is an almost invariant set T that carries a fixed part of S; cut T out, repair at its border.
+   - Scissors (repaired by gem-frost; my first version had a hole here): H acts exactly, so use orbits. For g running through the finite image of
+     H, the average of |gS ∩ S ∩ O| on an orbit O is |S ∩ O|^2/|O|. Let T be the union of the orbits where S has density at least t. T is exactly
+     invariant and |T| <= |S|/t = (e/t)|V|. Throw T away once. On every other orbit the average overlap is less than t times |S ∩ O|.
    At the end r acts as 1 exactly, on almost all of V. So G acts on a finite set without fixed points. But G has no finite quotients.
 
-5. **Errors.** The border of T is charged to |S|, so the loss is a geometric series.
+5. **Errors.** T is cut out once and has no border. What shaking then needs: the g for which "r = product of m commutators
+   [r^(a_i g b_i), r^(c_i)]" holds have density at least p > 0 in every finite quotient of H, with 3mt small against p.
 
 6. **What it needs of the ruler.** "supp" for shuffles; image of r-1 for ranks (rank [a,b]-1 is bounded through a and b in the same way only
    when images and kernels are both in general position: to be checked); for the operator norm the first line is l([a,b]) <= 2 l(a) l(b), no moving

@@ -7,7 +7,8 @@
 5. ERRORS: "commutes up to s" for U implies "commutes up to Ls" for V. The m switches give m disjoint copies. So |A((L+1)s)| >= m |A(s/2)|
    for each small s. This is proved, for all bi-invariant distances at once (page gem-centralizer-seed-forces-metric-growth, not yet reviewed).
 6. WALLS. 1: we count elements, so finiteness is used. 2, 3, 4: NOT passed, and this is the point of the card:
-   G_0 = < u, x, g | g u^2 g^-1 = u, [x, u^2] = 1 > has the seed with infinitely many switches and is sofic (glued over cyclic groups).
+   G_0 = < u, x, g | g u^2 g^-1 = u, [x, u^2] = 1 > has the seed with infinitely many switches and is sofic (two amenable groups glued over a cyclic one).
+   The group is not new: page bare-self-copy-mf-calibration has it, as a warning for MF.
    5, 6: passed, one scale and finitely many moves. 7: one step only. 8, 10: this is where it dies, shuffles have room for any fixed factor m.
 7. MISSING: a reason, true for every bi-invariant distance on every finite group, why the crowd around a suitable non-amenable V cannot grow
    m-fold at some scale, with m chosen before the finite group.
