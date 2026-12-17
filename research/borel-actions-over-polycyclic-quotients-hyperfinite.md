@@ -28,6 +28,8 @@ Let `G` be a group with a finite symmetric generating set that contains 1, let `
 
 Then every free Borel action of a group `G` in `𝒟` has finite Borel asymptotic dimension, at most that of the group of the first kind from which `G` is built, and every free Borel action of a countable group that is an increasing union of groups in `𝒟` has a hyperfinite orbit equivalence relation. This holds in particular for `L_1 wr (L_2 wr (... (L_m wr Q)))` with countable locally finite groups `L_i` and `Q` polycyclic-by-finite.
 
+(Added later on the same day: for these wreath products, and for many groups in `𝒟`, freeness is not needed. See `borel-actions-finite-hirsch-length-hyperfinite`.)
+
 **What was known.** See also the list on the page `locally-finite-by-nilpotent-borel-actions-hyperfinite`.
 - `N = 1`: all Borel actions of polycyclic groups are in [CJMST], Corollary 7.5, with a reduction to free actions by S. Schneider and B. Seward (arXiv:1308.5853). The proof here gives this case without that reduction.
 - After their main theorem (Theorem 6.4) the authors of [CJMST] name two improvements that they could not make. For locally finite factors in the normal series "a different method would be needed". And for actions that are not free "we were not able to find any way of doing this". Theorem A does both for the groups named in it.
