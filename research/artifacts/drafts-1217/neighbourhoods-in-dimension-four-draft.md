@@ -1,14 +1,18 @@
 # Draft: neighbourhoods of the set of curvature tensors in dimension 4
 
-*Status, 17 December 2026: a proof with two open inputs, (I1) and (I2) below, read by nobody but its author. The statement is OPEN. Question page: `research/curvature-identifies-closed-manifolds.md`.*
+*Status, 17 December 2026: a plan with three open inputs, (I1), (I2) and (I3) below, read by nobody but its author. The statement is OPEN. Question page: `research/curvature-identifies-closed-manifolds.md`.*
+
+*Correction.* Earlier versions of this draft measured the oscillation of the curvature in the maximum norm, and claimed a rate for it. That claim was wrong. If the curvature is within `ε` of `A`, its part along `A` is a singular integral of the error, and such an integral of a bounded function can grow by `ε` at every scale without a bound. The proof for `n >= 5` is not affected: it uses the mean square oscillation, and averages the curvature before it constructs the covering. With the mean square oscillation the step near the surface `Σ` has a gap, which is now (I3).
 
 **Statement wanted.** *Every closed 4-manifold `M` has a metric `g` and an `ε > 0` such that every closed 4-manifold `N` with a metric `h` with `A(h)` in the `ε`-neighbourhood of `A(g)` is a finite cover of `M`.*
 
 Notation as in `curvature-set-identifies-closed-4-manifolds-proof` ("the exact text"): `C` = curvature tensors, dimension 20; `Λ_ξ = {ξ^2∧H}`, dimension 6; `T = so·R + S(V)` = tangent space of `A = A(g)`, dimension 10; `Du = β(∂u)`, a system with constant coefficients on `R^4`, whose symbol at `ζ` has the kernel `Λ_ζ`. Only real `ζ` matter here, because we use Fourier transforms.
 
-**The two open inputs.**
+**The three open inputs.**
 - **(I1)** *The set of all `R` for which a map from flat `R^4` into the orbit `O(4)·R` can satisfy the Bianchi identity without being constant has codimension at least 5.* Section 4 reduces this to the rank of one explicit matrix with 360 columns that is linear in `R`; the rank is 360 for a generic `R`, but the codimension is not known, and the obvious certificate for it is too large to compute.
 - **(I2)** *The self-crossings of `A` are harmless.* `A` crosses itself over the finitely many points of `M` where `R` is fixed by an involution `γ` with two eigenvalues -1. Section 2, case 4 gives a sufficient condition, an inequality for the 1-jet of the curvature at these points. It fails for all 900 random 1-jets that were tried, and it holds for the special ones constructed there. What is missing is a metric that has such 1-jets at all its crossings.
+
+- **(I3)** *Oscillation near `Σ` does not decay arbitrarily slowly.* Section 1 excludes that the oscillation decays like a power of the scale down to a size much larger than `ε^(1/2)`. It does not exclude a decay that is slower than every power, over a number of scales that tends to infinity with `1/ε`. Such a decay would come from two nearly constant values of the curvature, on both sides of a thin layer.
 
 ## 0. The metric
 
@@ -26,42 +30,40 @@ Notation as in `curvature-set-identifies-closed-4-manifolds-proof` ("the exact t
 
 ## 1. One blow-up
 
-Fix `α` with `1/3 < α < 1/2`. For a metric `h` on `N` with `A(h)` in the `ε`-neighbourhood of `A`, let `φ(s)` be the largest oscillation of the curvature on balls of radius at most `s`, in frames that are parallel along radii, as in the proof for `n >= 5`.
+Let `0 < α < 1/2`. For a metric `h` on `N` with `A(h)` in the `ε`-neighbourhood of `A` let `φ(s)` be the largest mean square oscillation of the curvature on balls of radius at most `s`, as in the proof for `n >= 5`. What is wanted: *for every `δ > 0` there are `s_0` and `ε_0` with `φ(s) <= δ` for all `s <= s_0`, `ε <= ε_0`.*
 
-**Proposition 1.** *There are `C` and `s_0`, depending on `g` only, with `φ(s) <= C( s^α + ε^(1/3) )` for `s <= s_0`.*
+Suppose not, for a sequence `h_j`, `ε_j -> 0`. Let `s_j` maximize `φ_j(s)/s^α` over all `s` in `(0,s_0]`. The maximum `m_j` is attained, because `φ_j(s) = O(s)` for the smooth metric `h_j`, and one may assume `m_j -> ∞`, so `s_j -> 0`. With `φ_j = φ_j(s_j)`
 
-*Proof, first part.* Suppose not. For a sequence `h_j`, `ε_j`, let `s_j` maximize `(φ_j(s) - jε_j^(1/3)) / s^α` over `(0,s_0]`; the maximum `m_j` tends to infinity, and it is attained, because `φ_j(s) = O(s)` for the fixed smooth metric `h_j`. So `s_j -> 0`, and with `φ_j = φ_j(s_j)`
+    φ_j(s) <= (s/s_j)^α φ_j  for all s <= s_0,      φ_j = m_j s_j^α.                                          (2)
 
-    φ_j(s) <= 2 (s/s_j)^α φ_j  for all s_j <= s <= s_0,  and for s <= s_j up to a term jε_j^(1/3) <= φ_j;     φ_j >= m_j s_j^α.    (2)
+**Lemma 1 (given (I1) and (I2)).** *It is impossible that `ε_j/φ_j^2 -> 0`.*
 
-*A detail:* the term `jε_j^(1/3)` may be as large as `φ_j` itself. Take the maximum of `φ_j(s)/s^α` over all `s` with `φ_j(s) >= jε_j^(1/3)` instead; below `s_j` one then has `φ_j(s) <= max( (s/s_j)^α φ_j, jε_j^(1/3) )`. If `jε_j^(1/3)/φ_j` does not tend to 0, replace `j` by a sequence that tends to infinity more slowly. So we may assume `ε_j = o(φ_j^3)`, and the limits below satisfy the bound for all scales.
+*Proof.* Rescale by `s_j` around the centre of a ball where `φ_j` is attained. The functions `u_j` live on balls of radius `ρ_j = s_0/s_j -> ∞`, with `Du_j = O(s_j^2)` up to polynomial growth. By (2) and Campanato's theorem `(u_j - const)/φ_j` is bounded in the Hölder space `C^α` on every ball, so it converges locally uniformly for a subsequence.
+*If `φ_j -> δ' > 0`:* the limit `u : R^4 -> A` is Hölder continuous, not constant, and `Du = 0`. Sections 3 and 4 exclude this.
+*If `φ_j -> 0`:* choose `a_j` in `A` within `O(ε_j)` of the value at the centre, `a_j -> a`, `W_j = (u_j - a_j)/φ_j`. The limit `W : R^4 -> C` satisfies `DW = 0`, is not constant, grows at most like `r^α`, and has values tangent to `A` at `a`. Section 2 shows that `W` is constant, a contradiction. []
 
-Rescale by `s_j` around the centre of a ball where the oscillation `φ_j` is attained. The rescaled functions `u_j`, on balls of radius `ρ_j = s_0/s_j -> ∞`, satisfy `Du_j = O(s_j^2)` with at most polynomial growth. A subsequence converges locally uniformly in the sense of (2).
-
-*If `φ_j -> δ > 0`:* the limit `u : R^4 -> A` is Hölder continuous, not constant, and `Du = 0`. Section 3 and Section 4 exclude this.
-
-*If `φ_j -> 0`:* choose `a_j` in `A` within `O(ε_j)` of the value at the centre, `a_j -> a`, `W_j = (u_j - a_j)/φ_j`. The limit `W : R^4 -> C` satisfies `DW = 0`,
-
-    osc of W on balls of radius r is at most r^α for ALL r > 0, and equal to 1 for one ball of radius 1,          (3)
-
-up to a constant, and its values are tangent to `A` at `a`. Section 2 shows that `W` is constant, a contradiction. []
+**What is missing, (I3).** So the maximum of `φ_j(s)/s^α` is reached at a scale where `φ_j` is at most `Cε_j^(1/2)`, for every `α < 1/2`. At points away from `Σ` and `Σ_0` this is no problem: there the decay lemma of the proof for `n >= 5` holds, by a weak limit. Near `Σ` weak limits lose information. Let `W_j = f_jw_0 + ...` be a blow-up at a scale where `φ_j` decays slowly, near a point as in case 2 below. The equation of second order still gives `f_j^2 -> m` in `L^2`, with a constant `m`, and the mean square oscillation of `f_j` on a ball `B` is `m - (mean_B f_j)^2` in the limit. If it is largest, equal to 1, on the unit ball, then `m = 1` and the mean of `f_j` there is 0: for `m > 1` the means of `f_j` on all smaller balls would be away from 0, so `f_j` would have one sign by continuity, and `f_j` would converge to a constant. So the picture is `f = ±1`, two values with a layer between them. In the layer `f_j` passes through 0, where `f_j^2 = 0`. As `f_j^2 - 1` is only small in `BMO`, this is not a contradiction by itself. The mean of the jump over the layer is conserved from one scale to the next up to a small error, but the number of scales is not bounded. *A quantity that is conserved without a loss, or an example where the jump dies out slowly, would settle (I3).*
+*A model.* Let `F(t,x)` be of class `C^1` with `|F_t + F_x^2| <= η` everywhere. Then `F_x` is close to a constant in the mean square, on long time intervals: for every path `F(t,x) <= min_y( F(0,y) + (x-y)^2/4t ) + ηt`, and along a solution of `X' = 2F_x(t,X)`, which exists because `F_x` is continuous, one gets the same bound from below. So `F` is nearly affine, `F_t` and `-F_x^2` have nearly the same mean, and the variance of `F_x` is small. In our case the error is a singular integral of a bounded function, so it is not small along a single curve, and the bound from below fails.
 
 ## 2. The linear limits
 
-**Case 1: `a` is not over `Σ` or `Σ_0`.** The values of `W` are in `T`, and `T ∩ Λ_ζ = 0` for all real `ζ ≠ 0`. So the Fourier transform of `W` has the support `{0}`, `W` is a polynomial, and by (3) constant.
+**Case 1: `a` is not over `Σ` or `Σ_0`.** The values of `W` are in `T`, and `T ∩ Λ_ζ = 0` for all real `ζ ≠ 0`. So the Fourier transform of `W` has the support `{0}`, `W` is a polynomial, and by the growth constant.
 
-**Case 2: `a` is over a point of `Σ` that is neither exceptional nor double.** The Fourier transform of `W` is supported on the line `Rξ`. So `W` is a polynomial in the coordinates other than `x_1 = <ξ,x>`, with coefficients that are distributions in `x_1`; by (3) `W = f(x_1)`, and `ξ⊗f'` is in the kernel of `β`. So `W = f(x_1) w_0` up to a constant, with a Hölder continuous function `f`. Say `<e_4, k(w_0,w_0)> ≠ 0`, where `k` is the second fundamental form of `A` at `a`; this is the derivative of `p_4` along `w_0`, up to a factor. Let `a'_j` be the point of `A_Σ` next to `a_j`, `d_j` its distance.
+**Case 2: `a` is over a point of `Σ` that is neither exceptional nor double.** The Fourier transform of `W` is supported on the line `Rξ`. So `W` is a polynomial in the coordinates other than `x_1 = <ξ,x>`, with coefficients that are distributions in `x_1`; by the growth `W = f(x_1)`, and `ξ⊗f'` is in the kernel of `β`. So `W = f(x_1) w_0` up to a constant, with a Hölder continuous function `f`. Say `<e_4, k(w_0,w_0)> ≠ 0`, where `k` is the second fundamental form of `A` at `a`; this is the derivative of `p_4` along `w_0`, up to a factor. Let `a'_j` be the point of `A_Σ` next to `a_j`, `d_j` its distance.
 - *`d_j = O(φ_j)`.* Use `a'_j` as base point; this adds a bounded constant to `W_j`. Write `A` near `a'_j` as a graph `a'_j + t + k_j(t,t)/2 + O(|t|^3)`. By (1), with the operator that belongs to `a'_j`, the linear term `t` drops out, and `y_4(∂)·( φ_j^2 k_j(W_j,W_j)/2 + O(φ_j^3) + O(ε_j) ) = O(s_j^2)`. Divide by `φ_j^2`. As `s_j <= φ_j^(1/α)` and `1/α > 2`, the limit is `∂_1^q ( <e_4,k(w_0,w_0)> (f+c)^2 ) = 0`. So `(f+c)^2` is a polynomial of growth `2α < 1`, hence constant, and `f` is constant.
 - *`φ_j = o(d_j)`.* Now the linear term of `A` at `a_j`, seen from `a'_j`, gives `y_i(∂)·( <N_j, W_j> φ_j )` with `N_j = O(d_j)`, and the quadratic term is `O(φ_j^2) = o(d_jφ_j)`. Divide by `d_jφ_j`: the limit is `∂_1^q( c_i f ) = 0` with `c_i = lim p_i(a_j)/d_j`, and `(c_4,c_5) ≠ 0`. So `f` is constant.
 
-**Case 2', double points.** `W = f(x_1)w_0 + f'(x_1')w_0'` with `x_1' = <ξ',x>`. The same computation gives `c_1∂_1^q f^2 + c_2 ∂_1'^q f'^2 + P(∂)(f f') = 0` with a form `P` in two variables that is not 0 for generic `g`, and `c_1, c_2 ≠ 0`. Differentiating by `x_1` and `x_1'` one sees that the Fourier transform of `f f'` lies on finitely many lines. So one of `f, f'` is constant, which leads back to case 2, or both are trigonometric polynomials with `P(∂)(ff')` of frequencies different from those of `f^2`; then `∂_1^q f^2 = 0`. *To be written out.*
+**Case 2', double points.** `W = f(x_1)w_0 + h(x_1')w_0'` with `x_1' = <ξ',x>`. Let the base point be the double point, at a distance `O(φ_j)`. The Fourier transform of `k(W,W)` at a covector `ζ` off the lines `Rξ`, `Rξ'` comes only from the product `fh`, and it has to vanish on `(T + Λ_ζ)^⊥`. For generic `g`, `k(w_0,w_0')` is in no `T + Λ_ζ` with `ζ` in the plane of `ξ, ξ'`: these are four conditions for one parameter, at finitely many points. So the transform of `fh`, the product of those of `f` and `h`, lives on the two lines, and one of `f, h` is constant. This leads back to case 2. *If the double point is much farther away than `φ_j`,* at least one of the two sheets of `A_Σ` is too, and the linear equation of case 2 for this sheet shows that its function is constant.
 
-**Case 3: exceptional points.** Now `<e_i,k(w_0,w_0)> = 0` for `i = 4, 5` at `a`, and for one `i` the coefficient of third order is not 0. Here rates are needed.
-- *The smooth part is negligible.* On the ball of radius `ρ_j` write `W_j` as a singular integral of the nonlinear terms, plus a solution of the linear equation. The second part is `F(x_1)w_0` plus a smooth function whose slope near the centre is `O(ρ_j^(α-1)) = O(s_j^(1-α))`. By (2) `s_j^α = o(φ_j)`, and `α < 1/2`, so `s_j^(1-α) = o(φ_j)`.
-- *So* `W_j = f_j w_0 + φ_j G_j + o(φ_j)`, where `G_j` is an operator of order 0 applied to `k(W_j,W_j)`, and `∂_a f_j = φ_j ∂_1( c_a f_j^2 + O(φ_j) )` for the directions `a ≠ 1`. This is the equation of a plane wave whose direction turns with its phase.
-- *The equation of third order.* Insert this into (1). All terms converge at once after division by `φ_j^3`, except `φ_j^(-1)∂_a(f_j^2)`.
-- *A chain rule.* **Lemma 2.** *`φ_j^(-1)∂_a(f_j^2) - (4/3) c_a ∂_1(f_j^3) -> 0` as distributions.* *Proof.* Mollify with length `l_j`. For functions that are uniformly in `C^α` the commutators satisfy `(f^2)^l - (f^l)^2 = O(l^(2α))` and `∂f^l = O(l^(α-1))` (Constantin, E and Titi used this for the Euler equations). So `f^l∂_a f^l = φ_j( (2/3)c_a∂_1(f^l)^3 + O(l^(3α-1)) + O(φ_j l^(α-1)) )` in the sense of distributions, and the replacement of `f_j^2` by `(f_j^l)^2` on the left costs `O(l^(2α)/φ_j)`. All errors tend to 0 if `φ_j^(1/(1-α)) << l_j << φ_j^(1/(2α))`. This is possible because `1/(1-α) > 1/(2α)`, that is, `α > 1/3`. []
-- *Conclusion.* The limit equation is `∂_1^q Q(f) = 0` with a polynomial `Q` of degree at most 3 that is not constant: divide by the largest of `|p(a_j)|φ_j`, `|<e,k_j(w_0,w_0)>|φ_j^2`, `φ_j^3`. So `Q(f)` is a polynomial of growth `3α`; if it is not constant, it is of first degree at least, and `f` grows at least like `r^(1/3)` and has a root singularity or is smooth of growth `>= 1`; compare with (3) for small and for large `r`. *To be written out:* `α > 1/3` excludes a growth or a singularity of exponent exactly 1/3 or 1/2 only by using both ends of (3).
+**Case 3: exceptional points, or: the direction of a wave turns with its phase.** This argument works at every point of `Σ` where the vector `c = (c_2,c_3,c_4)` below is not 0. These are three conditions on a surface, so for generic `g` it is never 0. As in case 2 one may take the base point on `A_Σ`, at a distance `O(φ_j)` from `a_j`. Write `W_j = f_jw_0 + r_j + φ_jk(W_j,W_j)/2 + O(φ_j^2)`, with `r_j` in a complement of `w_0` in `T`.
+- *Where the tangent space meets the waves.* As `T` meets the spaces `Λ_ζ` only in `Rw_0` at `[ξ]`, and transversally, there are for large `q` operators of order `q` that annihilate the kernel of `D` and give `∂_a∂_1^(q-1)f` for `a = 2,3,4`, up to terms with `k`. This is Serre's theorem again. In the same way for `∂_b∂_1^(q-1)ρ(r)` with every `ρ` on `T` that vanishes at `w_0`.
+- *Slow variables.* So `∂_af_j` and `∂_br_j` are `φ_j` times an operator of order 1 applied to `k(W_j,W_j)`, plus errors. After an average at scale 1 they are at most `Cφ_j(1 + |W_j|)`, because `2α < 1`. The errors are smaller than `φ_j`: they are `O(ε_j/φ_j)`, `O(s_j^2/φ_j)`, and the smooth part from the boundary of the large ball, `O(s_j^(1-α))`; here `α < 1/2` and `ε_j = o(φ_j^2)` are used. So `W_j(x_1, X/φ_j)`, `X` in `R^3`, converges locally uniformly to a continuous function `f(x_1,X)w_0 + r(X)`.
+- *The limit* satisfies, for `a = 2,3,4`,
+
+        ∂f/∂X_a = ∂/∂x_1 ( c_a f^2 + b_a(X) f ) + p_a(X),                                             (3)
+
+  where `c_a` comes from `k(w_0,w_0)`. Polynomials in `x_1` of higher degree do not occur on the right, because `f` grows at most like `|x_1|^α`, uniformly for bounded `X`.
+- *Characteristics.* Let `c_a ≠ 0`. A continuous solution of (3) changes along the curves `dx_1/dX_a = -2c_af - b_a` only by a function of `X` (Dafermos). Two such curves do not cross, for positive and for negative `X_a`. So `|f(x_1,0) - f(x_1',0)| <= |x_1 - x_1'| / (2|c_a|X_a)` for all `X_a > 0`, and `f` does not depend on `x_1`. So the limit `W = f(x_1,0)w_0 + r(0)` is constant. []
 
 **Case 4: self-crossings.** Let `a` be over a point of `Σ_0`, fixed by `γ`. Then `W` has values in `T ∪ γT`. Let `C = C_+ + C_-` be the eigenspaces of `γ`, of dimension 12 and 8, and `so = so_+ + so_-`. As `W = τR + S(v)` or `τR + γS(v)`,
 
@@ -71,7 +73,7 @@ The sign may change where `v = 0`. Suppose
 
 - **(I2)** for all real `ζ ≠ 0` the space `(Λ_ζ)_+` of the parts in `C_+` of all elements of `Λ_ζ` meets `T_+ = so_+·R + S(V)_+` only in 0.
 
-`T_+` has dimension 6, and `(Λ_ζ)_+` has dimension at most 6. `W_+` has values in `T_+`, and `DW = 0`. So the Fourier transform of `W_+` is supported in `{0}`, and `W_+` is constant by (3). As `S(v)_+ + τ_+R` determines `v` (for generic `S`), `v` is constant. If `v ≠ 0`, the sign is constant too, by continuity. So `W` has values in `so·R` plus a constant, and `so·R ∩ Λ_ζ = 0`. So `W` is constant.
+`T_+` has dimension 6, and `(Λ_ζ)_+` has dimension at most 6. `W_+` has values in `T_+`, and `DW = 0`. So the Fourier transform of `W_+` is supported in `{0}`, and `W_+` is constant by the growth. As `S(v)_+ + τ_+R` determines `v` (for generic `S`), `v` is constant. If `v ≠ 0`, the sign is constant too, by continuity. So `W` has values in `so·R` plus a constant, and `so·R ∩ Λ_ζ = 0`. So `W` is constant.
 *1-jets with (I2).* Let `Π_1`, `Π_2` be the eigenplanes of `γ` for -1 and 1. An element of `C_+` consists of `A = R_1212`, `B = R_3434`, a form `q(x,y) = R(x,y,x,y)` of bidegree (2,2) on `Π_1 × Π_2`, and `R_1234`, which is 0 on `T_+`. Let `ζ = (p,r)` with `p, r ≠ 0`, `t = |r|^2/|p|^2`, and `p', r'` orthogonal to `p, r`. Then `(A,B,q)` is in `(Λ_ζ)_+` if and only if `q`, its two first derivatives and its mixed second derivative vanish at the point `(p',r')` of the torus `RP^1 × RP^1`, and `tA = β`, `B = tα`, where `α`, `β` are the coefficients of the two pure squares in the expansion of `q` at this point.
 The elements of `K_1` with values in `C_+` are given by `c` in `S^3Π_1⊗S^2Π_2`, `c'` in `S^2Π_1⊗S^3Π_2` and two linear functions `l`, `l'`: `S(a) = (l(a), 0, D_a c)` for `a` in `Π_1`, `S(b) = (0, l'(b), D_b c')` for `b` in `Π_2`. Take bases `a_0, a_1` and `b_0, b_1` with `l(a_0) = l'(b_0) = 0`, `l(a_1) = l'(b_1) = L`.
 Let `U = S^2_0Π_1 ⊗ S^2_0Π_2`, the forms that are traceless in both variables, of dimension 4. As `cos 2θ, sin 2θ` have a constant Wronskian, `q -> (q, q_x, q_y, q_xy)` is an isomorphism from `U` to `R^4` at every point of the torus. Suppose that the form of `R` is in `U` and not conformal; then the two rotations give two independent elements of `U`. Choose `c`, `c'` so that `D_{a_0}c` and `D_{b_0}c'` complete them to a basis of a space `U'` near `U`, and so that the traces are `tr_2 c = -x_1^3/3 - e x_0^2x_1`, `tr_1 c' = -y_1^3/3 - e y_0^2y_1` with a small `e > 0`. An element of `T_+` with the four conditions at `(p',r')` is determined by its values `A = xL`, `B = yL`, and `β = β_1x + β_2y`, `α = α_1x + α_2y` with bounded coefficients. So the condition on `(x,y)` has the determinant
@@ -106,7 +108,7 @@ Take the products of two components of `Γ` (300) and the symmetric part of `e_d
 
 ## 5. The end
 
-By Proposition 1 the curvatures of `N_i`, `ε_i -> 0`, are equicontinuous up to errors that tend to 0. So balls of a fixed radius `ρ` converge, for a subsequence, in `C^(1,α)` to balls with a metric `h_∞` with curvature in `A`, which is Hölder continuous.
+Suppose that the oscillation `φ(s)` of the curvatures of `N_i`, `ε_i -> 0`, is small for small `s`, uniformly in `i`, as wanted in Section 1. Then the curvatures are precompact in `L^2`, and balls of a fixed radius `ρ` converge, for a subsequence, in `C^(1,α)` to balls with a metric `h_∞` with curvature in `A`. *That this curvature is continuous has to be shown too.*
 
 **Lemma 4.** *The map `f_∞` below the curvature of `h_∞` is constant or a local isometry.*
 
@@ -126,5 +128,6 @@ The left side is `∫ χ Pf(R) dν_i + o(1)` times `vol(N_i)`, where `ν_i` is t
 
 1. (I1): the codimension. The next step is to count how often `𝓜(R)` has a smaller rank over small finite fields, which suggests the codimension and shows the types, and then a proof for each type.
 2. (I2): the convex integration in Section 2, case 4.
-3. The places marked "to be written out", and the smoothing at the end of Section 5 near the points of `Σ_0`.
-4. A reader for the analysis (Sections 1, 2, 5) and one for the algebra (Sections 0, 3, 4).
+3. (I3): the thin layers.
+4. The places marked "to be written out", and the smoothing at the end of Section 5 near the points of `Σ_0`.
+5. A reader for the analysis (Sections 1, 2, 5) and one for the algebra (Sections 0, 3, 4).
