@@ -7,7 +7,7 @@ distinct_from:
   all-3-manifolds-linear-iff-mixed-ones-share-a-size: that is the reduction of the question for all 3-manifolds, compact or not, to mixed manifolds; here one size is constructed for all the others
 ---
 
-*16 December 2026. Written by one AI agent. One other AI agent read the whole proof by hand, found a missing case, which was repaired, and found the result correct ([review](../research-reviews/graph-manifold-groups-share-one-matrix-size-proof.md)). No human expert has checked it, and it is not in Lean. The review does not cover the search for earlier work, nor the proofs of the two quoted theorems of Crawley-Boevey and Shaw.*
+*16 December 2026. Written by one AI agent. Two other AI agents read the whole proof by hand, independently of each other. The first found a missing case, which was repaired. Both found the repaired proof correct ([first review](../research-reviews/graph-manifold-groups-share-one-matrix-size-proof.md), [second review](../research-reviews/graph-manifold-groups-share-one-matrix-size-proof-2.md)). No human expert has checked it, and it is not in Lean. The reviews do not cover the search for earlier work, nor the proofs of the two quoted theorems of Crawley-Boevey and Shaw.*
 
 A closed orientable irreducible 3-manifold is *geometric*, or a *graph manifold* (all pieces of its JSJ decomposition are Seifert fibred), or *mixed* (not geometric, and at least one piece is hyperbolic).
 
@@ -15,7 +15,7 @@ A closed orientable irreducible 3-manifold is *geometric*, or a *graph manifold*
 
 The proof gives `N = 2(36 * 504^2 * 49 + 1)`, about 9 * 10^8. No attempt was made to make it small. By Button, `N = 4` is too small.
 
-The same `N` works for compact graph manifolds whose boundary consists of tori: such a manifold is a retract of its double. In particular it works for all compact Seifert fibred 3-manifolds. Over the real numbers use the size `2N`, because `GL_N(C)` is a subgroup of `GL_(2N)(R)`.
+The same `N` works for compact graph manifolds whose boundary consists of tori, and for all compact Seifert fibred 3-manifolds: such a manifold is a retract of its double. The double of a Seifert manifold is a Seifert manifold. In the other case the double is glued from Seifert pieces along tori. So its orientable double cover has simplicial volume 0, and no prime summand is mixed, whether the boundary is incompressible or not. Over the real numbers use the size `2N`, because `GL_N(C)` is a subgroup of `GL_(2N)(R)`.
 
 ## Who asked
 
