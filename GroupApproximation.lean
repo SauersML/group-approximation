@@ -6613,6 +6613,12 @@ import GroupApproximation.MonodShalom.Regular
 import GroupApproximation.MonodShalom.Statement
 import GroupApproximation.MonodShalom.Tower
 import GroupApproximation.MonodShalom.WeakLimit
+import GroupApproximation.MultipleAverages.Basic
+import GroupApproximation.MultipleAverages.LimitState
+import GroupApproximation.MultipleAverages.Main
+import GroupApproximation.MultipleAverages.Products
+import GroupApproximation.MultipleAverages.RandomWalk
+import GroupApproximation.MultipleAverages.Step
 import GroupApproximation.MutualRetracts.FreeProduct
 import GroupApproximation.MutualRetracts.Group
 import GroupApproximation.MutualRetracts.Main
