@@ -5,16 +5,12 @@ import GroupApproximation.Growth.Frame.Defs
 # Reversible moves do not change the limit of a growing front: statements
 
 The model is in `Defs.lean`.  This file has the statements that connect the parts of the proof, and
-the two kinds of theorem at the end of it.
+the squeeze itself.  None of them takes a hypothesis from the literature.
 
-**Without any hypothesis.**  `EquilibriumSqueeze` and `CornerSqueeze`: for the rule with asymmetry
-`c` and window moves at rate `k`, the quantity `J` lies between its values for two exclusion
-processes (`k = 0`), one with the same `c` and one with a larger one, up to an error with an
-arbitrarily small factor.  The upper bound has no error.
-
-**Relative to a theorem of the literature.**  `SameLimit`: if the exclusion processes with all fixed
-asymmetries have a common limit from every start of linear growth (`ExclusionLimit`), then the rules
-with window moves have the same limit.  This is not a proof of the limit for the exclusion process.
+`EquilibriumSqueeze` and `CornerSqueeze`: for the rule with asymmetry `c` and window
+moves at rate `k`, the quantity `J` lies between its values for two exclusion processes (`k = 0`),
+one with the same `c` and one with a larger one, up to an error with an arbitrarily small factor.
+The upper bound has no error.
 
 The proof of the squeeze is one interpolation.  Let `R₀` and `R₁` be two rules.  Run `R₁` up to a
 time and `R₀` afterwards; moving this time from one end to the other changes `J R₁` into `J R₀`
@@ -131,7 +127,7 @@ def Comparison : Prop :=
 beginning and at time `T`.  The number `K` is the width of both, `boxSize` the mean size of the
 fluctuation of the exclusion process with the larger asymmetry `c'`. -/
 def EquilibriumSqueeze : Prop :=
-  ∀ (m : ℕ) (c k ε : ℝ), 0 < c → 0 ≤ k → 0 < ε → ∃ c' : ℝ, c ≤ c' ∧ ∀ T : ℝ, 1 ≤ T →
+  ∀ (m : ℕ) (c k ε : ℝ), 0 ≤ c → 0 ≤ k → 0 < ε → ∃ c' : ℝ, c ≤ c' ∧ ∀ T : ℝ, 1 ≤ T →
     ∀ (A : Finset ℤ) (K : ℝ), 0 ≤ K → A.Nonempty → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ F G : Front → ℝ,
       IsTest A 0 K F → IsTest A (T / 2) K G →
       boxJ N 0 0 (grow N m 0 0 c k) [(F, T)] G ≤ boxJ N 0 0 (grow N m 0 0 c 0) [(F, T)] G ∧
@@ -154,7 +150,7 @@ def OnScale (Q ρ : ℝ) : ℝ → List ((Front → ℝ) × ℝ) → (Front → 
 distances in units of `ρ ^ 2` and times in units of `ρ ^ 3`; the slopes are `a / ρ` and `b / ρ` with
 `a ≠ b`.  No bound for the fluctuations enters. -/
 def CornerSqueeze : Prop :=
-  ∀ (m n : ℕ) (c k ε a b Q : ℝ), 0 < c → 0 ≤ k → 0 < ε → a ≠ b → 1 ≤ Q →
+  ∀ (m n : ℕ) (c k ε a b Q : ℝ), 0 ≤ c → 0 ≤ k → 0 < ε → a ≠ b → 1 ≤ Q →
     ∃ c' : ℝ, c ≤ c' ∧ ∃ ρ₀ : ℝ, ∀ ρ ≥ ρ₀, ∃ N₀ : ℕ, ∀ N ≥ N₀,
       ∀ (l : List ((Front → ℝ) × ℝ)) (G : Front → ℝ), l.length = n → OnScale Q ρ 0 l G →
         boxJ N (a / ρ) (b / ρ) (grow N m (a / ρ) (b / ρ) c k) l G ≤
@@ -171,7 +167,7 @@ noncomputable def lineGen (m : ℕ) (p q k : ℝ) (G : Front → ℝ) (h : Front
   ∑' y : ℤ, (p * (G (h.up y) - G h) + q * (G (h.down y) - G h) + k * (windowMean m y G h - G h))
 
 /-- `G` is bounded and depends on the heights at finitely many sites. -/
-def IsLocal (G : Front → ℝ) : Prop :=
+def FewSites (G : Front → ℝ) : Prop :=
   (∃ M, ∀ h, |G h| ≤ M) ∧
     ∃ A : Finset ℤ, ∀ h g : Front, (∀ x ∈ A, h x = g x) → G h = G g
 
@@ -184,8 +180,8 @@ structure GrowsFrom {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) (m : ℕ
   measurable : ∀ t, Measurable (X t)
   start : ∀ᵐ ω ∂P, X 0 ω = h₀
   right : ∀ ω t (x : ℤ), ∀ᶠ s in 𝓝[>] t, X s ω x = X t ω x
-  martingale : ∀ G : Front → ℝ, IsLocal G → ∀ s t : ℝ≥0, s ≤ t → ∀ (l : List ((Front → ℝ) × ℝ≥0)),
-    (∀ g ∈ l, IsLocal g.1 ∧ g.2 ≤ s) →
+  martingale : ∀ G : Front → ℝ, FewSites G → ∀ s t : ℝ≥0, s ≤ t → ∀ (l : List ((Front → ℝ) × ℝ≥0)),
+    (∀ g ∈ l, FewSites g.1 ∧ g.2 ≤ s) →
       ∫ ω, (G (X t ω) - G (X s ω) - ∫ r in (s : ℝ)..t, lineGen m (1 + c) c k G (X r.toNNReal ω)) *
         (l.map fun g ↦ g.1 (X g.2 ω)).prod ∂P = 0
 
@@ -213,52 +209,5 @@ def BoxesFollow : Prop :=
         ∀ h g : Front, (∀ x ∈ A, h x = g x) → F h = F g) →
       (∀ g ∈ l, 0 ≤ g.2 ∧ g.2 ≤ t₀) →
       |chain (grow N m a b c k) l G h₀ - ∫ ω, lineChain X 0 l G ω ∂P| ≤ ε
-
-/-! ## Theorem B: the limit, relative to the limit of the exclusion processes -/
-
-/-- The rescaled height, with the scaling of arXiv:2412.18117 for the velocity `0` and `ε = 2 / T`,
-at the place `p.1` and the time `p.2`:
-`-(T/2)^(-1/3) * (h_{tT}(2 x (T/2)^(2/3)) - t T / 2)`, read at the nearest site on the left. -/
-noncomputable def rescaled (T : ℝ) (X : ℝ≥0 → Front) (p : ℝ × ℝ) : ℝ :=
-  -((T / 2) ^ (-(1 / 3) : ℝ) *
-    (X (p.2 * T).toNNReal ⌊2 * p.1 * (T / 2) ^ (2 / 3 : ℝ)⌋ - p.2 * T / 2))
-
-/-- The starts `h n`, rescaled with the times `T n → ∞`, converge to `f` uniformly on compact sets,
-and all lie between two lines `± A (1 + |x|)`. -/
-structure StartsConverge (T : ℕ → ℝ) (h : ℕ → Front) (f : C(ℝ, ℝ)) : Prop where
-  times : Tendsto T atTop atTop
-  bound : ∃ A : ℝ, ∀ n x, |rescaled (T n) (fun _ ↦ h n) (x, 0)| ≤ A * (1 + |x|)
-  conv : ∀ B : ℝ, TendstoUniformlyOn (fun n x ↦ rescaled (T n) (fun _ ↦ h n) (x, 0)) (⇑f) atTop
-    (Icc (-B) B)
-
-/-- `limit f pts` is the limit law of the rescaled heights at the finitely many places and times
-`pts`, for all rules with the rates `1 + c`, `c`, `k`, where `(c, k)` is in `S`, and for all starts
-that converge to `f`. -/
-def HasLimit (m : ℕ) (S : Set (ℝ × ℝ))
-    (limit : C(ℝ, ℝ) → (n : ℕ) → (Fin n → ℝ × ℝ) → ProbabilityMeasure (Fin n → ℝ)) : Prop :=
-  ∀ q ∈ S, ∀ (f : C(ℝ, ℝ)) (T : ℕ → ℝ) (h : ℕ → Front), StartsConverge T h f →
-    ∀ (n : ℕ) (pts : Fin n → ℝ × ℝ), (∀ i, 0 < (pts i).2) →
-      ∀ (Ω : ℕ → Type) (_ : ∀ j, MeasurableSpace (Ω j)) (P : ∀ j, Measure (Ω j))
-        (X : ∀ j, ℝ≥0 → Ω j → Front), (∀ j, GrowsFrom (P j) m q.1 q.2 (h j) (X j)) →
-        ∀ g : BoundedContinuousFunction (Fin n → ℝ) ℝ,
-          Tendsto (fun j ↦ ∫ ω, g (fun i ↦ rescaled (T j) (fun t ↦ X j t ω) (pts i)) ∂(P j)) atTop
-            (𝓝 (∫ z, g z ∂(limit f n pts : Measure (Fin n → ℝ))))
-
-/-- **Hypothesis from the literature.**  The exclusion processes with rates `1 + c` and `c`, for
-all fixed `c ≥ 0`, have a common limit from every start of linear growth.  This is A. Aggarwal, I.
-Corwin, M. Hegde, arXiv:2412.18117, Theorem 2.10, for the velocity `0`; there the limit is
-identified: it is the KPZ fixed point started from `f`.  Here only its existence and its
-independence of `c` are used. Nothing in this library proves it. -/
-structure ExclusionLimit where
-  /-- the limit law, for a start and for finitely many places and times -/
-  limit : C(ℝ, ℝ) → (n : ℕ) → (Fin n → ℝ × ℝ) → ProbabilityMeasure (Fin n → ℝ)
-  /-- it is the limit for every fixed asymmetry -/
-  hasLimit : HasLimit 0 {q | 0 ≤ q.1 ∧ q.2 = 0} limit
-
-/-- **Theorem B, relative to `ExclusionLimit`.**  Windows of any size, drawn anew at any rate, do
-not change the limit of the exclusion process, from any start of linear growth, at finitely many
-places and times jointly. -/
-def SameLimit : Prop :=
-  ∀ (H : ExclusionLimit) (m : ℕ), HasLimit m {q | 0 ≤ q.1 ∧ 0 ≤ q.2} H.limit
 
 end GroupApproximation.Growth

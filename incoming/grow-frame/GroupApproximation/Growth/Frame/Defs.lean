@@ -13,14 +13,14 @@ The *box* of size `N` has the inner sites `-N < y < N`.  In it
   `q`;
 * for each window `{x + 1, ..., x + m}` in the middle half of the box, at rate `k`, the heights in
   the window are drawn anew, uniformly among all that fit to the heights outside;
-* at the two ends the whole part of the front beyond the end moves up or down by two, with the rates
-  that one more independent step beyond the end would give.
+* at the two ends the height moves up or down by two, with the rates that one more independent step
+  beyond the end would give, and the part of the front beyond the end moves with it.
 
-The steps outside the box never change.  The measure `boxWeight N a b` lives on the fronts whose
-steps outside the box alternate.  Seen from height `0` at the site `0`, the front is a walk with
-independent steps, of mean `tanh a` on the left of `0` and of mean `tanh b` on its right: a
-*corner*, and for `a = b = 0` equilibrium at slope `0`.  The height `u` at the site `0` has the
-weight `exp (-(a - b) * u)`.
+Beyond the ends the front alternates, or does so after the first move there.  The measure
+`boxWeight N a b` lives on the fronts whose steps outside the box alternate.  Seen from height `0`
+at the site `0`, the front is a walk with independent steps, of mean `tanh a` on the left of `0`
+and of mean `tanh b` on its right: a *corner*, and for `a = b = 0` equilibrium at slope `0`.  The
+height `u` at the site `0` has the weight `exp (-(a - b) * u)`.
 
 So one model serves for equilibrium (`a = b = 0`) and for corners (`a ≠ b`), and boxes of all sizes
 and the whole line have the same set of states. -/
@@ -114,48 +114,77 @@ def up (y : ℤ) (h : Front) : Front :=
 def down (y : ℤ) (h : Front) : Front :=
   if h.Peak y then h.flip y else h
 
+/-! ### Parity (goes before the ends of a box) -/
+
+/-- Heights have the parity of the site. -/
+theorem two_dvd_sub (h : Front) (z : ℤ) : (2 : ℤ) ∣ h z - z := by
+  induction z using Int.induction_on with
+  | zero =>
+    rw [sub_zero]
+    exact h.2.1.two_dvd
+  | succ i ih =>
+    have e := h.step i
+    omega
+  | pred i ih =>
+    have e := h.step_left (-(i : ℤ))
+    omega
+
 /-! ### The ends of a box -/
 
-/-- The heights at all sites `x ≤ n` change by `2 * s`, if the step from `n` to `n + 1` is `s`. -/
-def liftLeft (n s : ℤ) (h : Front) : Front :=
-  if hs : h (n + 1) = h n + s then
-    ⟨fun x ↦ if x ≤ n then h x + 2 * s else h x, by
-      constructor
-      · dsimp only
-        split_ifs
-        · exact h.2.1.add (even_two_mul s)
-        · exact h.2.1
-      · intro x
-        have h1 := h.step x
-        dsimp only
-        by_cases h2 : x = n
-        · subst h2
-          have h3 : ¬ x + 1 ≤ x := by omega
-          rw [if_neg h3, if_pos (le_refl x)]
-          omega
-        · split_ifs <;> omega⟩
-  else h
+/-- The heights of the alternating front: `0` at even sites and `1` at odd sites. -/
+def zigzag (x : ℤ) : ℤ :=
+  if Even x then 0 else 1
 
-/-- The heights at all sites `x ≥ n` change by `2 * s`, if the step from `n` to `n - 1` is `s`. -/
+theorem zigzag_eq (x : ℤ) : zigzag x = x % 2 := by
+  unfold zigzag
+  split_ifs with h
+  · exact (Int.even_iff.1 h).symm
+  · exact (Int.odd_iff.1 (Int.not_even_iff_odd.1 h)).symm
+
+/-- The height at `n` changes by `2 * s`, if the step from `n` to `n + 1` is `s`, and the front on
+the left of `n` is the alternating one that fits to it. -/
+def liftLeft (n s : ℤ) (h : Front) : Front :=
+  ⟨fun x ↦ if x ≤ n then h n + (if h (n + 1) = h n + s then 2 * s else 0) + (zigzag x - zigzag n)
+      else h x, by
+    have h0 := h.two_dvd_sub n
+    constructor
+    · dsimp only
+      rw [Int.even_iff]
+      have h1 := Int.even_iff.1 h.2.1
+      simp only [zigzag_eq]
+      split_ifs <;> omega
+    · intro x
+      have h1 := h.step x
+      have h2 := h.step n
+      dsimp only
+      simp only [zigzag_eq]
+      by_cases h3 : x = n
+      · subst h3
+        split_ifs <;> omega
+      · split_ifs <;> omega⟩
+
+/-- The height at `n` changes by `2 * s`, if the step from `n` to `n - 1` is `s`, and the front on
+the right of `n` is the alternating one that fits to it. -/
 def liftRight (n s : ℤ) (h : Front) : Front :=
-  if hs : h (n - 1) = h n + s then
-    ⟨fun x ↦ if n ≤ x then h x + 2 * s else h x, by
-      constructor
-      · dsimp only
-        split_ifs
-        · exact h.2.1.add (even_two_mul s)
-        · exact h.2.1
-      · intro x
-        have h1 := h.step x
-        dsimp only
-        by_cases h2 : x + 1 = n
-        · subst h2
-          rw [add_sub_cancel_right] at hs
-          have h3 : ¬ x + 1 ≤ x := by omega
-          rw [if_pos (le_refl (x + 1)), if_neg h3]
-          omega
-        · split_ifs <;> omega⟩
-  else h
+  ⟨fun x ↦ if n ≤ x then h n + (if h (n - 1) = h n + s then 2 * s else 0) + (zigzag x - zigzag n)
+      else h x, by
+    have h0 := h.two_dvd_sub n
+    constructor
+    · dsimp only
+      rw [Int.even_iff]
+      have h1 := Int.even_iff.1 h.2.1
+      simp only [zigzag_eq]
+      split_ifs <;> omega
+    · intro x
+      have h1 := h.step x
+      have h2 := h.step_left n
+      dsimp only
+      simp only [zigzag_eq]
+      by_cases h3 : x + 1 = n
+      · subst h3
+        rw [add_sub_cancel_right] at h2 ⊢
+        split_ifs <;> omega
+      · split_ifs <;> omega⟩
 
 /-! ### Drawing the heights in a window anew -/
 
