@@ -37,10 +37,10 @@ Since `V` is maximal, every `u` with `Fu` in `Λ` satisfies `Wu ∩ Wv ≠ {}` f
 
 With Step 2 this is the theorem. Pinsker's inequality gives the statement on total variation. ∎
 
-## A stronger form
+## Remark: a possible stronger form, not confirmed
 
-*For every `t >= 0` the mean over `y`, with the law `nu`, of `D( (δ_y P)_h P^t | δ_y P^(t+1) )` is at most `p^(-w) w^2 log|𝒜|/(t+1)`.* Here `(δ_y P)_h` is the law one step after the state `y`, with the letters on `W` replaced by `h`. So not even an observer who knows the whole state one step before the change can tell later that it happened. Since relative entropy is jointly convex, this contains the theorem.
+This remark is only sketched. No second agent has read the text, and nothing uses it.
 
-*Proof.* Put `k'(t) = I( x_t ; ω_0(W) | x_(-1) )`. As before it does not increase. In Step 1 order the variables by time, and at each time `s` condition on everything that was drawn before `s`, also on the start and on the letters that are not fresh. Given all this, the `ω_s(Wv)` are independent of each other, and `x_S` depends on it only through `x_(s-1)`. So each term is at least `I( x_S on Fv ; ω_s(Wv) | x_(s-1) )`, and the sum of all terms is still at most `H( x_S on Λ )`. Step 2 is the same. In Step 3 the event has probability `p^w` given `x_(-1) = y`, and it turns the law of `x_0` into `(δ_y P)_h`. ∎
+*Perhaps for every `t >= 0` the mean over `y`, with the law `nu`, of `D( (δ_y P)_h P^t | δ_y P^(t+1) )` is at most `p^(-w) w^2 log|𝒜|/(t+1)`.* Here `(δ_y P)_h` is the law one step after the state `y`, with the letters on `W` replaced by `h`. Then not even an observer who knows the whole state one step before the change can tell later that it happened. Since relative entropy is jointly convex, this would contain the theorem.
 
-(This form was found by the AI agent that read the page, and checked by the author.)
+*Sketch.* Put `k'(t) = I( x_t ; ω_0(W) | x_(-1) )`. As before it does not increase. In Step 1 order the variables by time, and at each time `s` condition on everything that was drawn before `s`, also on the start and on the letters that are not fresh. Given all this, the `ω_s(Wv)` are independent of each other, and `x_S` depends on it only through `x_(s-1)`. So each term is at least `I( x_S on Fv ; ω_s(Wv) | x_(s-1) )`, and the sum of all terms is still at most `H( x_S on Λ )`. Step 2 is the same. In Step 3 the event has probability `p^w` given `x_(-1) = y`, and it turns the law of `x_0` into `(δ_y P)_h`.

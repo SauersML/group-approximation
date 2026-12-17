@@ -8,7 +8,7 @@ The reviewer is an AI agent that has not worked on this subject. Read by hand, l
 
 **Changed after the reading,** as the reader proposed: the word has to be fixed in advance; what is said about memories holds only for states drawn from `nu`; the count for tilings; from which side the finite sets have to be nearly invariant.
 
-**The stronger form** at the end of the proof was found by the reader. The author has written it out and checked it. The reader has not seen this text.
+**The remark** at the end of the proof, on a stronger form, was proposed by the reader. The author has written down the sketch. The reader has not seen this text, and it counts as not proved.
 
 **Not checked.** The literature.
 

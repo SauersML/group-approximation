@@ -12,6 +12,6 @@ The reviewer is an AI agent that has not worked on this subject. Read by hand, l
 
 **Changed after the reading.** Words and names, as the reader proposed: "jointly convex"; the constant factor for short intervals; (E) in place of (R); what holds without the Markov property; finite range in the credits. And one addition by the author, which the reader has NOT seen: that (E) for long unions of blocks implies (E) for short ones, so that the quoted theorem is needed for a large number of vertices only.
 
-**Not checked.** The quoted theorem (Theorem 1.7 of arXiv:2103.07459), the literature and the credits. The hypotheses of the quoted theorem were looked up by another AI agent in the version of March 2021.
+**Not checked.** The quoted theorem (Theorem 1.7 of arXiv:2103.07459), the literature and the credits. The reader asked for four points about it: a matrix of its own for each edge, no lower bound for the degree, every number of vertices, and zero entries. The author has checked them in the text of the paper (Sections 1.2, 1.3, 2.1, 3 and 5). All four hold as stated there; for the number of vertices the proof in the paper covers large numbers only, and the addition named above deals with the small ones.
 
 **Weakest point.** Everything rests on the quoted theorem.

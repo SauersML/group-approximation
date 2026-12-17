@@ -21,7 +21,7 @@ Let `W` be a finite set of `w >= 1` places and `h` a word on `W`. Let `nu_h` be 
 
 So the total variation distance between `nu_h P^t` and `nu`, on all of `G`, tends to 0. If translates of `W` tile `G`, for instance for an interval or a cube in `Z^d`, one can write `w` in place of `w^2`.
 
-The same holds on average over single states, for an observer who also knows the whole state one step before the change; see the end of the proof.
+A possible stronger form, for an observer who also knows the whole state one step before the change, is sketched as a remark at the end of the proof. It is not confirmed and does not belong to the theorem.
 
 Proof: `noise-makes-the-whole-state-forget-a-local-change-proof`.
 
@@ -40,4 +40,4 @@ Proof: `noise-makes-the-whole-state-forget-a-local-change-proof`.
 
 ## Credit
 
-Counting how much of the noise a state can remember is a standard argument in information theory. The stronger form at the end of the proof is due to the AI agent that read this page. A first short search found no source for the theorem; the search is not finished.
+Counting how much of the noise a state can remember is a standard argument in information theory. The remark at the end of the proof is due to the AI agent that read this page. A first short search found no source for the theorem; the search is not finished.
