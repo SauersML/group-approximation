@@ -7829,6 +7829,9 @@ import GroupApproximation.Taut.Hyperbolic.Main
 import GroupApproximation.Taut.Hyperbolic.Space
 import GroupApproximation.Taut.Lattice.Proper
 import GroupApproximation.Taut.Lattice.Statement
+import GroupApproximation.Taut.Minors.Basic
+import GroupApproximation.Taut.Minors.Frames
+import GroupApproximation.Taut.Minors.LemmaTwo
 import GroupApproximation.Taut.Minors.Statement
 import GroupApproximation.Taut.Model.Action
 import GroupApproximation.Taut.Model.Boost
