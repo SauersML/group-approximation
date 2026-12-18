@@ -78,5 +78,7 @@ Step 3 can do without areas. Each of the five polygons is one or more uses of (F
 
 ## Names and versions on main
 
-- `jumps-over-a-place-keep-numbers-diffusive`: sha256 `76e10cc73e581f05e07e8fb2a15ea36cbf694854dd10d60229708c1a084196c4`
+- `jumps-over-a-place-keep-numbers-diffusive`: sha256 `ae29e491cfa648c01be49877a98dd3f1b72a0eb068ff41626adc7dc5a7fab668`
 - `jumps-over-a-place-keep-numbers-diffusive-proof`: sha256 `c19793c921ae3d0cc1d4718502a847539e43d87520213ee9ad083dc258f6cc27`
+
+Later on 18 December 2026 one remark in brackets on the claim page was replaced: it now names `k-step-exclusion-and-rare-jumps-by-two-leave-no-gaps`, a page on jumps by two places that are rare. No theorem and no step was changed. This reviewer has not read the new remark.
