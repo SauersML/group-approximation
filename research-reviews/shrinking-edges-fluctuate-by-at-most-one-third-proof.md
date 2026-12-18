@@ -94,5 +94,7 @@ The page `inserted-time-fails-for-edges-that-shrink`, about a failed attempt at 
 
 ## Names and versions on main
 
-- `shrinking-edges-fluctuate-by-at-most-one-third`: sha256 `d9ad009cfd869efae2010194fb62f254f319a9811691944d0cbb9c22aa7aa3b7`
+- `shrinking-edges-fluctuate-by-at-most-one-third`: sha256 `5e972e9859fd9e1c9c6056aa60b6c6314a442a0b15c763bb46cdeab455f3b189`
 - `shrinking-edges-fluctuate-by-at-most-one-third-proof`: sha256 `182f4120ae3ca271d6ef49d1d482d486412945dc6d29fb20b3c2ef72a062f7fd`
+
+Later on 17 December 2026 the page `shrinking-edges-fluctuate-by-at-most-one-third` got a new sentence about the bound from below, with a link to `shrinking-edges-fluctuate-at-least-by-one-third`, and `order-preserving-growth-has-one-law` a longer line in "Attempts". This reviewer has not read the changes.
