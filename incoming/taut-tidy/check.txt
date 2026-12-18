@@ -1,0 +1,4 @@
+# taut-tidy, 2026-12-18T02:48Z: Rigidity of couplings of lattices: comments say where the theorems are proved; one tautness theorem instead of two
+GroupApproximation.Taut.Couplings.Isom GroupApproximation.Taut.Couplings.isTaut_of_theoremTwo GroupApproximation.Taut.Couplings.rigidity_of_theoremTwo
+GroupApproximation.Taut.Frame.Main GroupApproximation.Taut.theoremOne
+GroupApproximation.Taut.Frame.MainTwo GroupApproximation.Taut.theoremTwo GroupApproximation.Taut.allGroups GroupApproximation.Taut.allGroups_self GroupApproximation.Taut.isTaut
