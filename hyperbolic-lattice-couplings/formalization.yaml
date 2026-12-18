@@ -47,8 +47,18 @@ sources:
       The Lean proof for Lean 4.32.0 is in the public repository SauersML/group-approximation, folder GroupApproximation/Taut; the
       theorem on all groups, with property (T) of the lattices proved and not assumed: commit 97acbe094a1, 18 December 2026, 05:47
       UTC. The library files of the package were taken from there at commits 0a45a7d7724d and 9ae225bf559d and moved to Lean 4.37.0.
-      The literature searches are not finished; this note will say what was
-      searched and what was not.
+      The written argument was first committed on 17 December 2026, 18:52 UTC (970cc263542).
+      Two searches for earlier proofs were made by two different AI agents, on 17 December 2026 and in the night to 18 December (US
+      Central time). Neither found an earlier proof of one of the two theorems, or an announcement other than the withdrawn paper of
+      Savini, which claimed integrable cases only. Both looked for measure equivalence and orbit equivalence together with quaternionic
+      hyperbolic, complex hyperbolic, rank one, taut, cocycle superrigidity, integrable, and property (T). Searched: arXiv's own search,
+      the arXiv, thesis and Zenodo records at DataCite, the titles on hexagonmath.org, MathOverflow, public GitHub repositories, several
+      public lists of problems and results found with AI, the web, and the works that cite Bader, Furman and Sauer, Fisher and
+      Hitchman, Kim and Kim, and Savini (Semantic Scholar, OpenCitations). About thirty papers were searched in full text, among them
+      those of Bader, Furman and Sauer, Furman, Savini, Fisher and Hitchman, Fisher and Margulis, Kim and Kim, and Ma and Messaci. The
+      newest paper looked at is arXiv:2612.25591 (17 December 2026; abstract). Not searched: Google Scholar, and MathSciNet and zbMATH
+      except for single reviews. Not opened: the papers marked so below, and arXiv:2607.22303, whose authors do not want it read by AI.
+      Talks are easy to miss. OpenAlex has not been searched yet.
 
   - title: "Integrable measure equivalence and rigidity of hyperbolic lattices"
     authors: ["Uri Bader", "Alex Furman", "Roman Sauer"]
@@ -289,8 +299,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Proved with Lean 4.32.0 and moved to 4.37.0. The library files, the solution and the tests compile with Lean and
-    Mathlib 4.37.0 (18 December 2026); this is the second build of the whole package. HyperbolicLatticeCouplings/Challenge.lean states the two
+    Compiled with Lean and Mathlib 4.37.0 on 18 December 2026 (08:45 UTC); the comparison of Challenge and Solution, the axioms and
+    all proofs in Lean's kernel were checked in the same run. HyperbolicLatticeCouplings/Challenge.lean states the two
     theorems and HyperbolicLatticeCouplings/Solution.lean proves them from the other modules of the package. Property (T) of the
     torsion-free cocompact lattices in Sp(n,1), n at least 2, is proved in the package and not assumed. Not treated in the package:
     the case of the Cayley plane, and the complex case for lattices that are not cocompact or have torsion.
@@ -329,8 +339,7 @@ review:
   status: "agent-reviewed"
   notes: >-
     An AI agent that had no part in the proof compared every definition and both theorems with the source and
-    found that they agree. The finished package has not been reviewed yet. No human expert has
-    reviewed this work.
+    found that they agree. No human expert has reviewed this work.
 
 alignment:
   namespace: HyperbolicLatticeCouplings
@@ -338,12 +347,12 @@ alignment:
     - source: "arXiv:1006.5193v2, page 2, on relaxing or removing the integrability assumption for Sp(n,1)"
       lean: HyperbolicLatticeCouplings.measureEquivalent_quaternionic_lattice
       module: HyperbolicLatticeCouplings.Challenge
-      status: "proved with Lean 4.32.0, being moved to 4.37.0"
+      status: "proved"
       note: "For all lattices in the isometry group and all countable groups, without any assumption on the coupling."
     - source: "arXiv:1006.5193v2, page 10, on the complex hyperbolic spaces"
       lean: HyperbolicLatticeCouplings.complex_integrable
       module: HyperbolicLatticeCouplings.Challenge
-      status: "proved with Lean 4.32.0, being moved to 4.37.0"
+      status: "proved"
       note: "The integrable case, for torsion-free cocompact lattices in U(n,1) and their ergodic couplings with themselves."
 
 acknowledgements: >-
@@ -351,8 +360,9 @@ acknowledgements: >-
   unchanged; the question goes back to R. J. Zimmer. The plan of the proof with natural maps for couplings is A. Savini's, after
   Sungwoon Kim and Inkang Kim; natural maps are due to G. Besson, G. Courtois and S. Gallot, in measured families to J. Boland,
   C. Connell and B. Farb. Fixed points in L^r for groups with property (T) are due to D. Fisher and G. A. Margulis and to Bader, Furman,
-  T. Gelander and N. Monod; cocycles into trees were treated by S. Adams and R. Spatzier, and earlier results for real
-  and complex hyperbolic spaces are listed by A. Navas (arXiv:math/0508640). The square integrable case is due to Fisher
+  T. Gelander and N. Monod; cocycles into trees were treated by S. Adams and R. Spatzier, and into groups with
+  Haagerup's property, such as the isometry groups of real and complex hyperbolic spaces, by P. Jolissaint (2000, as told in
+  A. Navas, arXiv:math/0508640). The square integrable case is due to Fisher
   and T. Hitchman with Bader, Furman and Sauer. Property (T) of the groups and lattices is due to B. Kostant and D. Kazhdan. The kind of proof given here is not new: the identity is
   due to K. Corlette and to N. Mok, Y.-T. Siu and S.-K. Yeung, and Mok and P. Pansu deduced property (T) from it. The lattices are due to A. Borel,
   Harish-Chandra, G. D. Mostow and T. Tamagawa. Tools: H. Furstenberg, G. A. Margulis, R. J. Zimmer, M. Burger, S. Mozes, N. Monod and

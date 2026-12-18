@@ -78,10 +78,12 @@ withdrawn paper is used; step 6 replaces the comparison with bounded cohomology.
 ([2023](https://arxiv.org/abs/1909.07712)).
 
 **Property (T) and cocycles.** S. Adams and R. Spatzier (1990) proved that cocycles of groups with property (T) into the isometries
-of a tree are trivial, up to stabilizers; the tree in step 2 is used in the same spirit. Ma and Messaci
-([2025](https://arxiv.org/abs/2506.19043), Theorem 7.1) give this in a general form, which covers real and complex hyperbolic spaces. Results of this kind for the isometries of
-real and complex hyperbolic spaces, also without integrability, are listed by A. Navas ([2005](https://arxiv.org/abs/math/0508640));
-they do not treat Sp(n,1). Fixed points in Lʳ for r slightly above 2 are
+of a tree are trivial, up to stabilizers; the tree in step 2 is used in the same spirit. B. Ma and L. Messaci
+([2025](https://arxiv.org/abs/2506.19043), Theorem 7.1) credit them with a more general form: if the distance of the target is a
+negative definite function, as on trees and on real and complex hyperbolic spaces, there is an invariant family of bounded sets. For targets with Haagerup's
+property such a cocycle is cohomologous to one with values in a compact subgroup, without a condition of integrability: this is due to
+P. Jolissaint (2000), after R. J. Zimmer (1984) for amenable targets, as A. Navas ([2005](https://arxiv.org/abs/math/0508640), page 1)
+tells it. The isometry groups of real and complex hyperbolic spaces have this property; Sp(n,1), n ≥ 2, does not. Fixed points in Lʳ for r slightly above 2 are
 due to Fisher and G. A. Margulis, and to Bader, Furman, T. Gelander and N. Monod
 ([2007](https://arxiv.org/abs/math/0506361)). Fisher and Margulis ([2003](https://arxiv.org/abs/math/0303236)) call a cocycle
 quasi-integrable if other coordinates make it integrable; there it is an assumption.
@@ -102,8 +104,9 @@ Y. Shalom (2004). Barycentres of measures at infinity were used by A. Douady and
 S. J. Patterson and D. Sullivan. The determinant inequality behind step 4 is due to Besson, Courtois and Gallot. One step of our
 proof of it is the case of matrices of a theorem of S. Nayak ([2018](https://arxiv.org/abs/1704.05421)); for the Cayley plane the
 inequality is due to Y. Ruan ([2024](https://arxiv.org/abs/2203.14418)). Ergodicity is shown with an argument of F. Mautner (1957),
-later part of a theorem of R. Howe and C. C. Moore (1979). That affine actions of groups with property (T) have fixed points is due
-to P. Delorme, with I. J. Schoenberg's positive definite functions; A. Guichardet proved the converse. The best piece in step 2 is
+later part of a theorem of R. Howe and C. C. Moore (1979). That groups with property (T) have fixed points
+when they act on Hilbert spaces by affine isometries is due to P. Delorme (1977); the converse, for σ-compact locally compact groups,
+is due to A. Guichardet (1972). The proof here uses the positive definite functions of I. J. Schoenberg. The best piece in step 2 is
 found with the variational principle of I. Ekeland (1974). The lattice is a hyperbolic group by V. A. Efremovich, A. S. Schwarz,
 J. Milnor and Gromov, here with a criterion of B. H. Bowditch; one lemma on thin polygons is from F. Dahmani, V. Guirardel and
 D. Osin. Compact quotients: the criterion of R. Godement. Integration over them: M. Gaffney (1954). Degrees: the area formula of
@@ -114,7 +117,11 @@ B. L. van der Waerden (1928). One file, on isometries between Lᵖ spaces, is ad
 
 **Added here:** step 2, integrability for all groups with property (T) and hyperbolic targets; step 6; and with them the two theorems.
 
-The list of the papers that were not opened is not finished yet; it will stand here. We claim no approval by anybody cited here.
+**Not opened:** Zimmer 1980 and 1984, Jolissaint 2000, Kostant 1969, Kazhdan 1967, Corlette 1992, Mok 1995, Corlette and Zimmer 1994, Cowling and Zimmer 1989,
+Adams and Spatzier 1990, Besson, Courtois and Gallot 1995 and 1999, Boland and Connell 2002, the papers of 1962 on lattices, and all
+texts named under *Tools* except Bader, Furman and Sauer, Nayak and Ruan. What is said about them follows the papers and books that
+cite them, for Kostant, Kazhdan, Delorme, Guichardet and Mautner the book of B. Bekka, P. de la Harpe and A. Valette, *Kazhdan's
+Property (T)* (2008). We claim no approval by anybody cited here.
 
 ## What can be used elsewhere
 
