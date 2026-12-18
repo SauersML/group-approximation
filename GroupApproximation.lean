@@ -7925,6 +7925,7 @@ import GroupApproximation.Taut.Couplings.Fibre
 import GroupApproximation.Taut.Couplings.Haar
 import GroupApproximation.Taut.Couplings.ICC
 import GroupApproximation.Taut.Couplings.Image
+import GroupApproximation.Taut.Couplings.Isom
 import GroupApproximation.Taut.Couplings.Nonergodic
 import GroupApproximation.Taut.Couplings.Quotient
 import GroupApproximation.Taut.Couplings.Rigidity
