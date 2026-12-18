@@ -156,7 +156,7 @@ theorem one_le_sq_of_ne_one {m : ℕ} (hm : m ≠ 1) : (1 : ℝ) ≤ m * m - 2 *
 
 /-- Windows `B c` that are almost a partition define a label. The error is measured by the second
 moment of the number of sets that contain a point. -/
-theorem exists_label_of_sets {Γ : Type} [Group Γ] {C : Type} [Fintype C] [Nonempty C]
+theorem exists_label_of_sets {Γ : Type} [Group Γ] {C : Type} [Fintype C] (hC : Nonempty C)
     (B : C → Set (Γ → unitInterval)) (hB : ∀ c, IsWindow fun z => z ∈ B c) :
     ∃ L : (Γ → unitInterval) → C, IsWindow L ∧ ∀ (g : Γ) (c d : C),
       |(cube Γ).real {z | z ∈ B c ∧ (fun h => z (g * h)) ∈ B d}
@@ -165,7 +165,7 @@ theorem exists_label_of_sets {Γ : Type} [Group Γ] {C : Type} [Fintype C] [None
   classical
   have hBm : ∀ c, MeasurableSet (B c) := fun c => (hB c).measurableSet
   have hψ : ∃ ψ : (C → Prop) → C, ∀ u c, (∀ d, u d ↔ d = c) → ψ u = c := by
-    refine ⟨fun u => if h : ∃ c, ∀ d, u d ↔ d = c then h.choose else Classical.arbitrary C,
+    refine ⟨fun u => if h : ∃ c, ∀ d, u d ↔ d = c then h.choose else hC.some,
       fun u c h => ?_⟩
     have he : ∃ c, ∀ d, u d ↔ d = c := ⟨c, h⟩
     have h1 : c = he.choose := (he.choose_spec c).mp ((h c).mpr rfl)
@@ -295,12 +295,13 @@ theorem exists_label_of_sets {Γ : Type} [Group Γ] {C : Type} [Fintype C] [None
 and its translates are limits of joint distributions of labels on the Bernoulli shift. -/
 theorem exists_label {Γ : Type} [Group Γ] {X : Type*} [MeasurableSpace X] {μ : Measure X}
     [IsProbabilityMeasure μ] (a : PMPAction Γ μ) (ha : WeaklyContained a (bernoulliShift Γ))
-    {C : Type} [Fintype C] [Nonempty C] (P : X → C) (hP : ∀ c, MeasurableSet (P ⁻¹' {c}))
+    {C : Type} [Fintype C] (P : X → C) (hP : ∀ c, MeasurableSet (P ⁻¹' {c}))
     (F : Finset Γ) {ε : ℝ} (hε : 0 < ε) :
     ∃ L : (Γ → unitInterval) → C, IsWindow L ∧ ∀ g ∈ F, ∀ p : C × C,
       |μ.real {x | (P x, P (a.act g⁻¹ x)) = p}
         - (cube Γ).real {z | (L z, L fun h => z (g * h)) = p}| < ε := by
   classical
+  have hC : Nonempty C := (nonempty_of_isProbabilityMeasure μ).map P
   obtain ⟨n, hn⟩ : ∃ n : ℝ, n = Fintype.card C := ⟨_, rfl⟩
   have hn0 : 0 ≤ n := by
     rw [hn]
@@ -316,7 +317,7 @@ theorem exists_label {Γ : Type} [Group Γ] {X : Type*} [MeasurableSpace X] {μ 
       exact mul_div_cancel_left₀ ε hK.ne'
     linarith
   obtain ⟨B, hB, hclose⟩ := exists_sets a ha P hP (insert 1 F) hδ0
-  obtain ⟨L, hL, hLB⟩ := exists_label_of_sets B hB
+  obtain ⟨L, hL, hLB⟩ := exists_label_of_sets hC B hB
   -- the sets `B c` are almost a partition
   have hdiag : ∀ c d, μ.real {x | P x = c ∧ P (a.act 1⁻¹ x) = d}
       = if c = d then μ.real {x | P x = c} else 0 := by

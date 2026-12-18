@@ -1298,11 +1298,17 @@ def linkedResults : CommandElabM (Array Name × List String) := do
   for m in env.header.modules, d in env.header.moduleData do
     unless links.any (linkCovers · m.module) do continue
     open_ := open_.filter (!linkCovers · m.module)
+    -- Lean writes a lemma such as `f.congr_simp` into every module that needs it, and
+    -- `getModuleIdxFor?` names only one of them.  So one name says nothing about the
+    -- order of the two lists, but a module that owns none of its names does.
+    let owns := fun (n : Name) =>
+      ((env.getModuleIdxFor? n).bind fun i => env.header.modules[i.toNat]?).any
+        (·.module == m.module)
+    unless d.constNames.isEmpty || d.constNames.any owns do
+      throwError "no declaration in {m.module} is its own: the modules are not in the \
+order this expects"
     for n in d.constNames do
       if let some (.thmInfo _) := env.find? n then
-        let source := (env.getModuleIdxFor? n).bind fun i => env.header.modules[i.toNat]?
-        unless source.any (·.module == m.module) do
-          throwError "{n} is not from {m.module}: the modules are not in the order this expects"
         if Audit.userWritten env n then out := out.push n
   return (out, open_)
 

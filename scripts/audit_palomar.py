@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The strict rules of the kernel audit for the statements in Palomar/.
 
-    audit_palomar.py       after `lake build` and `lake build Audit`
+    audit_palomar.py       after `lake build` and `lake build Audit`; it builds the modules that
+                           `lake build` leaves out
 
 `scripts/Audit.lean` reads the library GroupApproximation only.  The theorems that the
 Comparator configurations in Palomar/ select are proved in modules of their own, so they
@@ -59,6 +60,13 @@ def pairs() -> bool:
             continue
         data = load(config)
         module, names = data["solution_module"], data["theorem_names"]
+        build = subprocess.run(["lake", "build", module], cwd=ROOT, text=True,
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if build.returncode:
+            ok = False
+            print(f"::error::[palomar] {name}: {module} does not build")
+            print(build.stdout[-6000:])
+            continue
         with tempfile.TemporaryDirectory() as folder:
             driver = Path(folder) / "Driver.lean"
             driver.write_text(DRIVER.format(module=module, names=", ".join("`" + n for n in names)),
@@ -67,8 +75,7 @@ def pairs() -> bool:
                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if run.returncode:
             ok = False
-            print(f"::error::[palomar] {name}: a compared statement breaks a rule of the audit, "
-                  f"or {module} is not built")
+            print(f"::error::[palomar] {name}: a compared statement breaks a rule of the audit")
             print(run.stdout[:6000])
         else:
             read += len(names)

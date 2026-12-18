@@ -4,7 +4,7 @@
 
 For every declaration a manuscript margin note names, the number of **repository-local** constants its statement transitively depends on, and the number of source lines those constants occupy.  Mathlib and core constants are not counted; definitions are unfolded and theorem proofs are not.  See `scripts/StatementClosure.lean` for what the number is for and why it is the first half of the `leanprover/comparator` protocol.
 
-Whole development: **805 local constants, 6334 source lines** in the union of every mapped statement's closure.
+Whole development: **805 local constants, 6335 source lines** in the union of every mapped statement's closure.
 
 ## Soficity manuscript
 
@@ -437,13 +437,13 @@ GroupApproximation.window_defect_eq                                             
 
 ## Non-MF manuscript
 
-Roster: `metadata/NON_MF_CLAIM_DECLS.txt` (49 declarations).  Union of all statement closures: **344 local constants, 2566 source lines**.
+Roster: `metadata/NON_MF_CLAIM_DECLS.txt` (49 declarations).  Union of all statement closures: **344 local constants, 2567 source lines**.
 
 ```
 declaration                                                                                                                                        constants  lines
-GroupApproximation.AmenableExtensionTrace.manuscriptPrintedAmenableExtensionTrace                                                                  35         278
-GroupApproximation.AmenableTraceTheorem.manuscriptAmenableNonquasidiagonalTrace                                                                    43         332
-GroupApproximation.AmenableTraceTheorem.manuscriptCliffordLocallyRF                                                                                83         670
+GroupApproximation.AmenableExtensionTrace.manuscriptPrintedAmenableExtensionTrace                                                                  35         279
+GroupApproximation.AmenableTraceTheorem.manuscriptAmenableNonquasidiagonalTrace                                                                    43         333
+GroupApproximation.AmenableTraceTheorem.manuscriptCliffordLocallyRF                                                                                83         671
 GroupApproximation.AmenableTraceTheorem.manuscriptMFNotClosedUnderIntSemidirect                                                                    9          63
 GroupApproximation.AmenableTraceTheorem.manuscriptShiftKernelIsOperatorMF                                                                          80         380
 GroupApproximation.AmenableTraceTheorem.manuscriptWSoficFromLocallyRFExtension                                                                     4          24
@@ -451,7 +451,7 @@ GroupApproximation.CliffordWitnessDirectDefect.manuscriptCliffordWitnessNotIsOpe
 GroupApproximation.CliffordWitnessDirectDefect.manuscriptMapSignEqOneOfIsOperatorMFTarget                                                          47         328
 GroupApproximation.CliffordWitnessLocallyRFByInt.manuscriptAmbientEquivShiftKernelForByInt                                                         38         312
 GroupApproximation.CliffordWitnessLocallyRFByInt.manuscriptShiftKernelForIsLocallyResiduallyFinite                                                 36         251
-GroupApproximation.CliffordWitnessLocallyRFByInt.witnessCanonicalMaximalTrace_isAmenableTrace                                                      99         513
+GroupApproximation.CliffordWitnessLocallyRFByInt.witnessCanonicalMaximalTrace_isAmenableTrace                                                      99         514
 GroupApproximation.CommutingLampCollapse.gammaBar_hasKazhdanPropertyT                                                                              30         63
 GroupApproximation.ExplicitIntegralLinearModel.gammaBar_residuallyFinite                                                                           28         47
 GroupApproximation.Manuscript.OneSidedMFRadical.CentralCoronaCornerPrintedRoute.manuscriptPrintedCentralCoronaCorner                               34         334
@@ -484,9 +484,9 @@ GroupApproximation.Manuscript.OneSidedMFRadical.manuscriptOneSidedCompressionCri
 GroupApproximation.Manuscript.OneSidedMFRadical.manuscriptPrintedDefectFunctorial                                                                  4          23
 GroupApproximation.Manuscript.OneSidedMFRadical.manuscriptPrintedDefectShadowInclusion                                                             22         220
 GroupApproximation.MaximalCStarPrintedHypotheses.manuscriptMaximalCStarRemarkFromPrintedHypotheses                                                 51         426
-GroupApproximation.NinetyNineProblems.canonicalMaximalTrace_amenable_not_isQuasidiagonalTrace_of_not_isOperatorMF                                  39         302
+GroupApproximation.NinetyNineProblems.canonicalMaximalTrace_amenable_not_isQuasidiagonalTrace_of_not_isOperatorMF                                  39         303
 GroupApproximation.NinetyNineProblems.manuscriptCanonicalMaximalTraceNotIsQuasidiagonalTraceOfNotIsOperatorMF                                      38         274
-GroupApproximation.NinetyNineProblems.witnessCanonicalTrace_amenable_not_quasidiagonal                                                             101        552
+GroupApproximation.NinetyNineProblems.witnessCanonicalTrace_amenable_not_quasidiagonal                                                             101        553
 GroupApproximation.QuasiRegularWitness.baseVector_apply_base                                                                                       6          44
 GroupApproximation.isCDEOperatorMF_of_faithful_corona_map                                                                                          27         200
 GroupApproximation.manuscriptProperIsometryStrictOrder                                                                                             1          12

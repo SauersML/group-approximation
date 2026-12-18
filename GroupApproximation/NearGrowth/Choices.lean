@@ -334,11 +334,11 @@ theorem IsGrowthFunction.asympLE {α : NearAction Γ X} {f g : ℕ → ℝ}
   exact .of_le hg.monotone hg.nonneg K c h
 
 /-- A near action of finite type on a nonempty set has a growth function. -/
-theorem exists_isGrowthFunction [Nonempty X] {α : NearAction Γ X} (h : IsFiniteType α) :
+theorem exists_isGrowthFunction (hX : Nonempty X) {α : NearAction Γ X} (h : IsFiniteType α) :
     ∃ f, IsGrowthFunction α f := by
   obtain ⟨G, hG, hfin⟩ := h
   choose out hout using fun c : G.ConnectedComponent ↦ Quot.exists_rep c
-  obtain ⟨x₀⟩ := ‹Nonempty X›
+  obtain ⟨x₀⟩ := hX
   let E : Set (Sym2 X) := Set.range fun c ↦ s(x₀, out c)
   have hconn : (G ⊔ SimpleGraph.fromEdgeSet E).Connected := by
     rw [SimpleGraph.connected_iff_exists_forall_reachable]

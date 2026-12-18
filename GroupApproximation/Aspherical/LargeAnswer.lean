@@ -34,8 +34,9 @@ open scoped NNReal
 noncomputable section
 
 /-- The copy of the complex in `W` meets no mirror. -/
-theorem Sphere.mir_lam_pos {V I : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} (S : Sphere G I)
-    {f : V → ℝ} (h0 : ∀ y, 0 ≤ f y) (hf : f ≠ 0) (r : HalfCube.Cell S.U) : 0 < S.mir r (S.lam f) := by
+theorem Sphere.mir_lam_pos {V I : Type} [Fintype V] {G : SimpleGraph V} (S : Sphere G I)
+    (hV : Nonempty V) {f : V → ℝ} (h0 : ∀ y, 0 ≤ f y) (hf : f ≠ 0) (r : HalfCube.Cell S.U) : 0 < S.mir r (S.lam f) := by
+  haveI := hV
   have h1 : ‖S.lam f‖ = 3 / 8 := Sphere.norm_lam (S := S) h0 hf
   have h2 : ‖S.lam f‖ ≤ 1 := by
     rw [h1]
@@ -47,15 +48,16 @@ theorem Sphere.mir_lam_pos {V I : Type} [Fintype V] [Nonempty V] {G : SimpleGrap
 
 /-- **From a row on a finite complex to the manifold.**
 
-* `V` is the set of vertices of a finite graph `G`, and it is not empty.  The group `Γ` is countable.
+* `V` is the set of vertices of a finite graph `G`.  The group `Γ` is countable.
 * `hu`: the elements `γ` on the edges make `Γ` the group of the complex of cliques of `G`, and this complex
   is aspherical (`Voltage.IsUniversal`).
 * `hsub`: the same holds for the full subcomplex on `V₁` and the subgroup `A` (`Voltage.IsSub`).
 * `hA`: `A` and the homomorphism `l : Γ → ℤ` form a row (`IsRow`). -/
-theorem ontoAnswerIn_of_row {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] {G : SimpleGraph V}
+theorem ontoAnswerIn_of_row {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     {Γ : Type} [Group Γ] [Countable Γ] {γ : Voltage G Γ} {l : Γ →* Multiplicative ℤ} {A : Subgroup Γ}
     {V₁ : Set V} (hu : γ.IsUniversal) (hsub : γ.IsSub A V₁) (hA : IsRow l A) (m : ℕ) :
     OntoAnswerIn (2 * Fintype.card V + m + 1 + 1) := by
+  have hV : Nonempty V := ⟨hsub.nonempty.some⟩
   -- the groups
   obtain ⟨χ, hχ, hrow, hinj, ⟨e, he⟩, hcount⟩ := RowTower.exists_isRow γ hA
   obtain ⟨Q, _, φ, α, c, hα, hφ, hφk, hc, hck, hαc, hR, hK, hnext⟩ := exists_rowQuotient hinj hrow
@@ -97,7 +99,7 @@ theorem ontoAnswerIn_of_row {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] 
       exact hx
     obtain ⟨f, h1, h2⟩ := Sphere.exists_extend ξ
     rw [hi₀c ξ f h1 h2]
-    refine S.mir_lam_pos (fun y ↦ ?_) (Sphere.ne_zero_of_extend ξ h1) r.1
+    refine S.mir_lam_pos hV (fun y ↦ ?_) (Sphere.ne_zero_of_extend ξ h1) r.1
     by_cases hy : y ∈ V₁
     · rw [h1 y hy]
       exact ξ.2.1.1 _

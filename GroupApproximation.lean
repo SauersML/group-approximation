@@ -8227,6 +8227,7 @@ import GroupApproximation.Treeable.Truncate
 import GroupApproximation.Treeable.Weak
 import GroupApproximation.Treeable.Words
 import GroupApproximation.BooneHigman.Join.HigmanVCalibCore
+import GroupApproximation.BooneHigman.Join.HigmanVCalibration
 import GroupApproximation.BooneHigman.Statement.API
 import GroupApproximation.BooneHigman.Statement.ModelTests
 import GroupApproximation.BooneHigmanLinear.CharZero.ElementaryFactor
