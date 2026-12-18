@@ -268,8 +268,8 @@ status:
     The Challenge states the bound for the torus, started from all plus or all
     minus with probability 1/2 each, the bound for the box with plus outside,
     started from all plus, and a weak Poincaré inequality for a flat interface in
-    dimension three. This version for Lean 4.37 has not been compiled as a whole yet, and the counts
-    and axioms below are those we expect. All three are proved in full, with no assumption beyond
+    dimension three. Compiled with Lean and Mathlib 4.37.0 on 18 December 2026 (01:00 UTC); the comparison of Challenge and
+    Solution, the axioms and all proofs in Lean's kernel were checked in the same run. All three are proved in full, with no assumption beyond
     those in the statements. The Challenge lists what the theorems do not say:
     they need low temperature, the first two are about these starts only, the
     third has an error term and gives no spectral gap, and time is continuous.
@@ -326,17 +326,17 @@ alignment:
     - source: "arXiv:2106.11296v4, section 1.4, first open problem; arXiv:1806.11548v4, section 7.3"
       lean: ColdIsingPlusStart.torus_random_start
       module: ColdIsingPlusStart.Challenge
-      status: "proof written; this version has not been compiled as a whole yet"
+      status: "proved"
       note: "The answer polynomial at low temperature, for errors not below exp(-a n)."
     - source: "The box with plus outside, started from all plus; for dimension two see arXiv:0905.3040, Corollary 1.9, and arXiv:2611.31180, Lemma 3.9"
       lean: ColdIsingPlusStart.plus_start
       module: ColdIsingPlusStart.Challenge
-      status: "proof written; this version has not been compiled as a whole yet"
+      status: "proved"
       note: "In every dimension at least 2, at low temperature. The exponent does not depend on the temperature. A stronger bound was stated in version 1 of arXiv:2106.11296 (Theorem 1.5) and is not in the later versions."
     - source: "A flat interface in dimension three; not a printed question"
       lean: ColdIsingPlusStart.flat_interface
       module: ColdIsingPlusStart.Challenge
-      status: "proof written; this version has not been compiled as a whole yet"
+      status: "proved"
       note: "A weak Poincaré inequality with one fixed error."
 
 acknowledgements: >-
