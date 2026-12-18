@@ -1,2 +1,0 @@
-# grow-variance, 2026-12-18T01:30Z: Growth: the variance of the height of the exclusion process in equilibrium, as one theorem
-GroupApproximation.Growth.Variance.Main GroupApproximation.Growth.Variance.variance_bound GroupApproximation.Growth.Variance.size_bound

@@ -6435,6 +6435,7 @@ import GroupApproximation.Growth.Variance.Coin
 import GroupApproximation.Growth.Variance.Exact
 import GroupApproximation.Growth.Variance.Exchange
 import GroupApproximation.Growth.Variance.Flips
+import GroupApproximation.Growth.Variance.Main
 import GroupApproximation.Growth.Variance.MeanHeight
 import GroupApproximation.Growth.Variance.Mix
 import GroupApproximation.Growth.Variance.Size
