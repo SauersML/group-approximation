@@ -115,4 +115,6 @@ The checksums at the top are those of the version that was read. Proposals 1 to 
 ## Names and versions on main
 
 - `neighbour-rules-have-diffusive-distances-proof`: sha256 `0b0594c2871c5204e5f54038c4f2c57c46362977e1afd51062fd4ea532143029`
-- `neighbour-rules-have-diffusive-distances`: sha256 `1b087b63408f45fc8226df39b4a1c0f1c100e059d3503b9f815fdeb61db3e0d5`
+- `neighbour-rules-have-diffusive-distances`: sha256 `0b38200b2f21630552ff9b141f9026fdd92ebb6879e28d531c838d4e6d4777f5`
+
+Later on 17 December 2026 one more credit was added to the section "What was known" of the claim page, which this reviewer has not read.

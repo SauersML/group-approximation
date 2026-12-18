@@ -35,7 +35,9 @@ This reader read Steps 1 to 6 of an earlier version (checksums above). Steps 1 t
 
 ## Names and versions on main
 
-- `edges-forget-their-start`: sha256 `ec754821a2be3ffd77836037f4c2a2607d91d5692cdaf4cee836f2a01d146e1e`
+- `edges-forget-their-start`: sha256 `c99569c634f633e7bd582b3b16481c462acb535be74c1fbfc0a9b21d8e639555`
 - `edges-forget-their-start-proof`: sha256 `97355890c4de97699c2e02292f55db773294b2fb3a263c3453490fc2dd76d9ee`
 
 Later on 17 December 2026 a sentence with a link to `wedges-fluctuate-in-almost-every-direction` was put into the claim page (into each of them, if several are listed here). It had been left out until that page was on main. This reviewer has not read that page for this review.
+
+Later on 17 December 2026 the text about earlier work on the claim page `edges-forget-their-start` was corrected, and theorems by others were added there. The statement and the proof are unchanged. This reviewer has not read the new lines.

@@ -1,6 +1,8 @@
 VERDICT: correct
-REVIEWER: grow-compare-fresh-reader
+REVIEWER: unnamed-agent
 PROVER: grow-compare
+
+The reviewer is an AI agent without a name and without a part in the work.
 
 Correct. Nothing needs to change.
 
