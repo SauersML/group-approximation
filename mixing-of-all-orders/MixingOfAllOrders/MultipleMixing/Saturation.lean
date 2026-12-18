@@ -2,7 +2,7 @@
 Source: OpenAI, https://github.com/openai/math, commit d8a83e95f2784780115951f4e26343f0de305676,
 file lean/OAI/Dynamics/MultipleMixing/Saturation.lean, written for Lean and Mathlib 4.34.1.
 Apache License 2.0, see the file LICENSE.
-Changed here: this head, the module header and the names of the imports. Besides these, time is a
+Changed here: this head, the module header and the names of the imports. Besides these, 1 place was repaired for Mathlib 4.37.0. Besides these, time is a
 family of maps indexed by a group and no longer one map, and its continuity is part of every object.
 -/
 module
@@ -113,7 +113,7 @@ variable {X : ℕ → Type*}
     (θ : ∀ n, X (n + 1) → X n)
 
 def bond {n m : ℕ} (h : n ≤ m) : X m → X n :=
-  Nat.leRecOn (C := fun j => X j → X n) h (fun {j} f => f ∘ θ j) id
+  Nat.leRecOn (motive := fun j => X j → X n) h (fun {j} f => f ∘ θ j) id
 
 @[simp] lemma bond_self (n : ℕ) : bond θ (le_refl n) = id := by
   exact Nat.leRecOn_self _

@@ -90,7 +90,8 @@ theorem tendsto_exp_cocompact {Y : Matrix (Fin n) (Fin n) ℝ} (hY : IsNilpotent
           if 1 = i then (i.factorial : ℝ)⁻¹ * (Y ^ i) p q else 0 := fun i _ =>
       Polynomial.coeff_C_mul_X_pow _ i 1
     rw [hP, Polynomial.finsetSum_coeff, Finset.sum_congr rfl h1, Finset.sum_ite_eq,
-      if_pos (Finset.mem_range.2 hr1), Nat.factorial_one, Nat.cast_one, inv_one, one_mul, pow_one]
+      ite_eq_left (Finset.mem_range.2 hr1), Nat.factorial_one, Nat.cast_one, inv_one, one_mul,
+      pow_one]
   have hdeg : 0 < P.degree := by
     have h1 : P.coeff 1 ≠ 0 := by
       rw [hcoeff]
@@ -250,7 +251,7 @@ theorem exists_shear_units [FiniteDimensional ℝ A]
       (continuous_expUnit.tendsto _).comp (hYl l)
     refine h1.congr fun b => ?_
     have h2 : ∀ u w z : H, u * w⁻¹ * z * (u * w⁻¹)⁻¹ = u * (w⁻¹ * z * w) * u⁻¹ := fun u w z => by
-      simp only [mul_inv_rev, inv_inv, mul_assoc]
+      simp only [_root_.mul_inv_rev, inv_inv, mul_assoc]
     rw [hV', expUnit_conjLin, hE, ← he]
     exact congrArg Subtype.val (h2 (d (ψ (χ b)) l) (d (ψ (χ b)) j) (e b))
   · have hY0 : Y l ≠ 0 := fun h => hl (hv0 l h)
@@ -259,7 +260,7 @@ theorem exists_shear_units [FiniteDimensional ℝ A]
     have h1 : Tendsto (fun m : ℕ => (((v l ^ m : H) : Aˣ) : A)) atTop (cocompact A) :=
       (hexp (Y l) (hYnil l) hY0).congr h0
     have h2 : Continuous fun h : H => ((h : Aˣ) : A) :=
-      Units.continuous_val.comp continuous_subtype_val
+      Units.continuous_val.comp continuous_subtypeVal
     have h3 : Tendsto (fun m : ℕ => v l ^ m) atTop
         ((cocompact A).comap fun h : H => ((h : Aˣ) : A)) := tendsto_comap_iff.2 h1
     exact h3.mono_right (comap_cocompact_le h2)
@@ -293,7 +294,7 @@ theorem exists_shear (H : Subgroup (GL (Fin n) ℝ)) (hclosed : IsClosed (H : Se
   have hinv : ∀ b, (((d b i * (d b j)⁻¹ : H) : GL (Fin n) ℝ))⁻¹ =
       ((d b j * (d b i)⁻¹ : H) : GL (Fin n) ℝ) := by
     intro b
-    have h1 : (d b i * (d b j)⁻¹)⁻¹ = d b j * (d b i)⁻¹ := by rw [mul_inv_rev, inv_inv]
+    have h1 : (d b i * (d b j)⁻¹)⁻¹ = d b j * (d b i)⁻¹ := by rw [_root_.mul_inv_rev, inv_inv]
     exact congrArg Subtype.val h1
   have hconj : ∀ b, conjLin ((d b i * (d b j)⁻¹ : H) : GL (Fin n) ℝ) X =
       (((d b i * (d b j)⁻¹ : H) : GL (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ) * X *

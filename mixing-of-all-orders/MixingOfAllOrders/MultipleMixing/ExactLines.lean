@@ -2,7 +2,7 @@
 Source: OpenAI, https://github.com/openai/math, commit d8a83e95f2784780115951f4e26343f0de305676,
 file lean/OAI/Dynamics/MultipleMixing/ExactLines.lean, written for Lean and Mathlib 4.34.1.
 Apache License 2.0, see the file LICENSE.
-Changed here: this head, the module header and the names of the imports. Besides these, time is a
+Changed here: this head, the module header and the names of the imports. Besides these, 4 places were repaired for Mathlib 4.37.0. Besides these, time is a
 family of maps indexed by a group and no longer one map, and its continuity is part of every object.
 -/
 module
@@ -1223,7 +1223,7 @@ theorem ae_map_descent {Ω S : Type*} [MeasurableSpace Ω] [MeasurableSpace S]
   let κ := condDistrib id f μ
   have hnull : NullMeasurableSet {ω | P (f ω)} μ := by
     exact NullMeasurableSet.congr (nullMeasurableSet_univ (μ := μ))
-      (by filter_upwards [hP] with ω hω; exact propext (iff_of_true trivial hω))
+      (by filter_upwards [hP] with ω hω; exact iff_of_true (Set.mem_univ _) hω)
   obtain ⟨t,ht,htm,hte⟩ := hnull.exists_measurable_subset_ae_eq
   have hta : ∀ᵐ ω ∂μ, ω ∈ t := by
     filter_upwards [hP,hte] with ω hω he
@@ -1513,7 +1513,7 @@ lemma exists_good_tuple_set (hI : 2 ≤ Fintype.card I) (r : I) :
   have hp : ∀ᵐ p ∂M.parameterLaw 1, P p := (slotTuple_marginal M hI r).and (slotTuple_proper M r)
   have hn : NullMeasurableSet {p | P p} (M.parameterLaw 1) := by
     exact NullMeasurableSet.congr (nullMeasurableSet_univ (μ := M.parameterLaw 1))
-      (by filter_upwards [hp] with p h; exact propext (iff_of_true trivial h))
+      (by filter_upwards [hp] with p h; exact iff_of_true (Set.mem_univ _) h)
   obtain ⟨D,hD,hDm,he⟩ := hn.exists_measurable_subset_ae_eq
   refine ⟨D,hDm,?_,fun p h => (hD h).1,fun p h => (hD h).2⟩
   filter_upwards [hp,he] with p hp he
@@ -1547,7 +1547,7 @@ lemma exists_good_tuple_kernel (μ : Measure P)
   have hq : ∀ᵐ p ∂μ, Q p := hm.and hind
   have hn : NullMeasurableSet {p | Q p} μ :=
     NullMeasurableSet.congr (nullMeasurableSet_univ (μ := μ))
-      (by filter_upwards [hq] with p h; exact propext (iff_of_true trivial h))
+      (by filter_upwards [hq] with p h; exact iff_of_true (Set.mem_univ _) h)
   obtain ⟨D,hD,hDm,he⟩ := hn.exists_measurable_subset_ae_eq
   let L := Kernel.piecewise hDm Λ (productTupleKernel κ u hu)
   have hlm (p) (i) : MeasurePreserving (fun y : I → Y => y i) (L p) (κ (u p i)) := by
@@ -4555,7 +4555,7 @@ lemma exists_localLineGraph (i : I) :
       exact rawLineGraph_separated M hk Λ hm hind p i q r ((heq q).mpr hq) ((heq r).mpr hr) hne
   have hn : NullMeasurableSet {u | Q u} (M.parameterLaw 0) :=
     NullMeasurableSet.congr (nullMeasurableSet_univ (μ := M.parameterLaw 0))
-      (by filter_upwards [hQ] with u h; exact propext (iff_of_true trivial h))
+      (by filter_upwards [hQ] with u h; exact iff_of_true (Set.mem_univ _) h)
   obtain ⟨A,hA,hAm,hAe⟩ := hn.exists_measurable_subset_ae_eq
   let S : Set (Arr I M.U 0 × HilbertCode (M.ownKernel 0)) := (Prod.fst ⁻¹' A) ∩ S₀
   have hS : MeasurableSet S := (hAm.preimage measurable_fst).inter hS₀

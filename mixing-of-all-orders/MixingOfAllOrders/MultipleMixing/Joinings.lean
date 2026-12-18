@@ -2,7 +2,7 @@
 Source: OpenAI, https://github.com/openai/math, commit d8a83e95f2784780115951f4e26343f0de305676,
 file lean/OAI/Dynamics/MultipleMixing/Joinings.lean, written for Lean and Mathlib 4.34.1.
 Apache License 2.0, see the file LICENSE.
-Changed here: this head, the module header and the names of the imports. Besides these, time is a
+Changed here: this head, the module header and the names of the imports. Besides these, 8 places were repaired for Mathlib 4.37.0. Besides these, time is a
 family of maps indexed by a group and no longer one map, and its continuity is part of every object.
 -/
 module
@@ -373,7 +373,9 @@ lemma splitRowScreen (hM : M.IsSaturated) (P A R S D : Finset I)
     HasCondDistrib (cells M A D n)
       (fun y => (wholeGroupData M P R n y, planes (n+1) S y))
       ((splitRowKernel M P A R S D n).comap
-        (Prod.map id (columnRestrict M A S n)) (by fun_prop)) (M.law (n+2)) := by
+        (Prod.map id (columnRestrict M A S n))
+        (show Measurable (Prod.map (id : WholeGroupData M P R n → WholeGroupData M P R n)
+          (columnRestrict M A S n)) by fun_prop)) (M.law (n+2)) := by
   apply ConditionalTransport.recondition (measurable_wholeGroupData M P (R∪S) n)
     (by fun_prop) (measurable_cells M A D n)
     (fullGroupedLocality M hM P A (R∪S) D hP hPA hcard hproper hCD hcover hD n)
@@ -698,13 +700,17 @@ theorem conditional_square_rectangle
       (MeasurePreserving Prod.fst (K (v q)) νa ∧ MeasurePreserving Prod.snd (K (v q)) νb) ∧
       (MeasurePreserving Prod.fst (N (w q)) νc ∧ MeasurePreserving Prod.snd (N (w q)) νd))
     (hα : HasCondDistrib c (fun ω => (u ω, (a ω, b ω)))
-      (α.comap (fun p : U × (A × B) => (p.1, p.2.1)) (by fun_prop)) μ)
+      (α.comap (fun p : U × (A × B) => (p.1, p.2.1))
+        (show Measurable (fun p : U × (A × B) => (p.1, p.2.1)) by fun_prop)) μ)
     (hβ : HasCondDistrib d (fun ω => (u ω, (a ω, b ω)))
-      (β.comap (fun p : U × (A × B) => (p.1, p.2.2)) (by fun_prop)) μ)
+      (β.comap (fun p : U × (A × B) => (p.1, p.2.2))
+        (show Measurable (fun p : U × (A × B) => (p.1, p.2.2)) by fun_prop)) μ)
     (hγ : HasCondDistrib a (fun ω => (u ω, (c ω, d ω)))
-      (γ.comap (fun p : U × (C × D) => (p.1, p.2.1)) (by fun_prop)) μ)
+      (γ.comap (fun p : U × (C × D) => (p.1, p.2.1))
+        (show Measurable (fun p : U × (C × D) => (p.1, p.2.1)) by fun_prop)) μ)
     (hδ : HasCondDistrib b (fun ω => (u ω, (c ω, d ω)))
-      (δ.comap (fun p : U × (C × D) => (p.1, p.2.2)) (by fun_prop)) μ) :
+      (δ.comap (fun p : U × (C × D) => (p.1, p.2.2))
+        (show Measurable (fun p : U × (C × D) => (p.1, p.2.2)) by fun_prop)) μ) :
     ∀ᵐ q ∂μ.map u,
       family F νa νc (x q) ∘L family N νc νd (w q) =
         family K νa νb (v q) ∘L family G νb νd (y q) ∧
@@ -1175,7 +1181,8 @@ variable {U Y : Type*} [MeasurableSpace U] [MeasurableSpace Y]
 
 def weightedTest (hy : MeasurePreserving Prod.snd m ρ)
     (A : Set U) (hA : MeasurableSet A) (h : Lp ℂ 2 ρ) : Lp ℂ 2 m :=
-  (((Lp.memLp h).comp_measurePreserving hy).indicator (measurable_fst hA)).toLp _
+  (((Lp.memLp h).comp_measurePreserving hy).indicator
+    (measurable_fst hA : MeasurableSet (Prod.fst ⁻¹' A : Set (U × Y))).nullMeasurableSet).toLp _
 
 lemma coe_weightedTest (hy : MeasurePreserving Prod.snd m ρ)
     (A : Set U) (hA : MeasurableSet A) (h : Lp ℂ 2 ρ) :
@@ -3571,7 +3578,6 @@ theorem strict_positive_integral {F : X → H →L[ℂ] H}
   apply (integral_pos_iff_support_of_nonneg_ae ((hp v hv).mono fun _ h => h.le) hreal).2
   have : Function.support (fun x => (inner ℂ v (F x v)).re) =ᵐ[μ] Set.univ := by
     filter_upwards [hp v hv] with x hx
-    apply propext
     change ((inner ℂ v (F x v)).re ≠ 0) ↔ True
     exact iff_of_true (ne_of_gt hx) trivial
   rw [measure_congr this, measure_univ]
@@ -3811,7 +3817,7 @@ theorem continuous_conjugate_compactSeed {G : Type*} [TopologicalSpace G]
   refine continuous_tsum (u := fun n => (1 / 2 : ℝ) ^ n) (fun n => ?_)
     summable_geometric_two (fun n g => ?_)
   · simp only [rankOne_def]
-    exact (((ContinuousLinearMap.smulRightL ℂ H H).continuous.comp
+    exact (((StrongDual.smulRightL ℂ H H).continuous.comp
       ((innerSL ℂ).continuous.comp (hU (w n)))).clm_apply (hU (w n))).const_smul
         (compactSeedWeight w n : ℂ)
   ·

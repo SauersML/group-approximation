@@ -2,7 +2,7 @@
 Source: OpenAI, https://github.com/openai/math, commit d8a83e95f2784780115951f4e26343f0de305676,
 file lean/OAI/Dynamics/MultipleMixing/Arrays.lean, written for Lean and Mathlib 4.34.1.
 Apache License 2.0, see the file LICENSE.
-Changed here: this head, the module header and the names of the imports. Besides these, time is a
+Changed here: this head, the module header and the names of the imports. Besides these, 2 places were repaired for Mathlib 4.37.0. Besides these, time is a
 family of maps indexed by a group and no longer one map, and its continuity is part of every object.
 -/
 module
@@ -429,7 +429,7 @@ lemma IsSaturated.indicator (hM : M.IsSaturated) (e : Extension M N)
   have hg : MemLp (fun y => (f y : ℂ)) 2 (M.law (n + 1)) := by
     rw [hfeq]
     exact
-      memLp_indicator_const (μ := M.law (n + 1)) 2 hS (1 : ℂ) (Or.inr (measure_ne_top _ _))
+      memLp_indicator_const (μ := M.law (n + 1)) 2 hS.nullMeasurableSet (1 : ℂ) (Or.inr (measure_ne_top _ _))
   have h := hM.condExp e n d (fun y => (f y : ℂ)) hg
   have hnew := Complex.ofRealCLM.comp_condExp_comm (m := N.data n d)
     ((e.measurePreserving (n + 1)).integrable_comp_of_integrable hf)
@@ -1568,7 +1568,7 @@ theorem local_conditioning {P : Measure Ω} [SFinite P]
     (ho : HasCondDistrib o x (pi (fun i => (κ i).comap (e i) (he i))) P)
     (hb : HasCondDistrib b (fun ω => (x ω, o ω))
       (L.comap (fun p : X × (∀ i, O i) => (p.1, fun i => a i (e i p.1, p.2 i)))
-        (by fun_prop)) P) :
+        (show Measurable (fun p : X × (∀ i, O i) => (p.1, fun i => a i (e i p.1, p.2 i))) by fun_prop)) P) :
     HasCondDistrib o (fun ω => ((x ω, fun i => a i (e i (x ω), o ω i)), b ω))
       ((pi (fun i => (observe (κ i) (a i) (ha i)).condKernel.comap
         (fun p : X × (∀ i, C i) => (e i p.1, p.2 i)) (by fun_prop))).prodMkRight B) P := by

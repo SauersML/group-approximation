@@ -120,6 +120,7 @@ lemma abs_prod_sub_prod_le {K : Type*} (s : Finset K) {x y : K → ℝ} {C : ℝ
 variable {K Z : Type*} [Fintype K] [TopologicalSpace Z] [CompactSpace Z]
   [SecondCountableTopology Z] [MeasurableSpace Z] [BorelSpace Z]
 
+omit [CompactSpace Z] in
 /-- A law on a finite product is known if the integrals of all products of continuous functions
 of the single coordinates are known. -/
 lemma ext_of_integral_prod [MetrizableSpace Z] {ρ σ : ProbabilityMeasure (K → Z)}
@@ -187,9 +188,9 @@ lemma abs_integral_prod_sub_le (ρ : ProbabilityMeasure (K → Z)) (μ : Probabi
     _ = C ^ (Finset.univ : Finset K).card *
           ∑ k, ∫ x, |w k (s k x) - w k x| ∂(μ : Measure Z) := by
         refine congrArg _ (Finset.sum_congr rfl fun k _ => ?_)
+        have hk : Measurable fun z : K → Z => z k := measurable_pi_apply k
         rw [← hρ k]
-        exact (integral_map_of_stronglyMeasurable (measurable_pi_apply k)
-          (hc3 k).stronglyMeasurable).symm
+        exact (integral_map_of_stronglyMeasurable hk (hc3 k).stronglyMeasurable).symm
 
 end Products
 
@@ -257,17 +258,20 @@ lemma weakLaw_tendsto (n : ℕ) :
       (𝓝 (weakLaw a U μ (n + 1))) :=
   (U.map _).le_nhds_lim
 
+omit [CompactSpace X] [MetrizableSpace X] in
 lemma weakLaw_zero_entry (v : Index I 0) : (weakLaw a U μ 0).map (fun y => y v) = μ := by
   change (μ.map fun (x : X) (_ : Index I 0) => x).map (fun y => y v) = μ
   rw [map_comp_map μ (measurable_pi_apply v) measurable_const_array]
   exact map_id_eq μ
 
+omit [CompactSpace X] [MetrizableSpace X] in
 lemma weakLaw_zero_zeroEquiv :
     (weakLaw a U μ 0 : Measure (Arr I X 0)).map (zeroEquiv I X) = (μ : Measure X) :=
   congrArg ProbabilityMeasure.toMeasure (weakLaw_zero_entry a U μ Fin.elim0)
 
 variable {a U μ}
 
+omit [CompactSpace X] [MetrizableSpace X] in
 lemma map_firstDuplicate_entry {c : I → X → X} (hc : ∀ i, Continuous (c i))
     (hμ : ∀ i, μ.map (c i) = μ) {n : ℕ} {ν : ProbabilityMeasure (Arr I X n)}
     (hν : ∀ v, ν.map (fun y => y v) = μ) (v : Index I (n + 1)) :
@@ -326,6 +330,7 @@ theorem weakLaw_consistent (ha : ∀ b i, Continuous (a b i))
         ← map_comp_map _ (continuous_firstDuplicate (ha b) n).measurable (measurable_plane n m i),
         ih m]
 
+omit [CompactSpace X] [MetrizableSpace X] in
 /-- Mixing of lower order, carried to the arrays of level 1. -/
 lemma tendsto_planes_zero (hU : (U : Filter ℕ) ≤ atTop) (ha : ∀ b i, Continuous (a b i))
     (J : Finset I)
@@ -470,7 +475,7 @@ lemma tendsto_integral_abs_sub (hcont : ContinuousTime (fun g => ⇑(T g)) (μ :
   change ‖((w (T h x) : ℝ) : ℂ) - ((w x : ℝ) : ℂ)‖ = |w (T h x) - w x|
   rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
 
-omit [TopologicalSpace Γ] in
+omit [TopologicalSpace Γ] [MetrizableSpace X] in
 /-- One step of the induction before the limit: `g` changes the law of the new array only through
 the small times that are left when it is moved past the times `c i`. -/
 lemma abs_integral_firstDuplicate_sub_le (hmul : ∀ g h, ⇑(T (g * h)) = T g ∘ T h)
@@ -634,7 +639,8 @@ theorem exists_limitLaws (T : Γ → X ≃ₜ X) (hmul : ∀ g h, ⇑(T (g * h))
         δ ≤ ∫ y, ∏ i, f i (zeroEquiv I X (plane 0 0 i y)) ∂base.law 1 :=
   ⟨LimitLaws.initialLaws T hmul μ hcont d (Ultrafilter.of atTop) (Ultrafilter.of_le atTop)
       (LimitLaws.weakLaw_invariant hmul hμ hcont hcentral (Ultrafilter.of_le atTop)) hrect,
-    LimitLaws.weakLaw_zero_zeroEquiv _ _ μ,
-    fun f δ hδ => LimitLaws.le_integral_weakLaw_one (fun b i => (T (d b i)).continuous) f δ hδ⟩
+    LimitLaws.weakLaw_zero_zeroEquiv (fun b i => ⇑(T (d b i))) (Ultrafilter.of atTop) μ,
+    fun f δ hδ => LimitLaws.le_integral_weakLaw_one (a := fun b i => ⇑(T (d b i)))
+      (U := Ultrafilter.of atTop) (fun b i => (T (d b i)).continuous) f δ hδ⟩
 
 end OAI.Rokhlin.ArrayObjects

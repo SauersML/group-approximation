@@ -107,7 +107,7 @@ theorem tendsto_of_isOpenEmbedding {L : Type*} [Group L] [TopologicalSpace L] {G
     { e.toEquiv with
       continuous_toFun := he
       continuous_invFun := he' }
-  letI : MulAction f.range Ω := MulAction.compHom Ω e.symm.toMonoidHom
+  let : MulAction f.range Ω := MulAction.compHom Ω e.symm.toMonoidHom
   have hsmul : ∀ (l : L) (x : Ω), e l • x = l • x := by
     intro l x
     change e.symm (e l) • x = l • x
@@ -164,8 +164,8 @@ theorem tendsto_of_extension {P : Type u} [Group P] [TopologicalSpace P] [IsTopo
       (c i : P)⁻¹ * (d b i : P) * (e : P) * ((c i : P)⁻¹ * (d b i : P))⁻¹) atTop (𝓝 (e : P)))
     {A : Fin k → Set Ω} (hA : ∀ i, MeasurableSet (A i)) :
     Tendsto (fun b => μ (⋂ i, (fun x => d b i • x) ⁻¹' A i)) atTop (𝓝 (∏ i, μ (A i))) := by
-  letI : TopologicalSpace Q := ⊥
-  haveI : DiscreteTopology Q := ⟨rfl⟩
+  let : TopologicalSpace Q := ⊥
+  have : DiscreteTopology Q := ⟨rfl⟩
   obtain ⟨G, hG⟩ : ∃ G : Subgroup (P × Q), ∀ (x : P) (y : Q),
       (x, y) ∈ G ↔ ∃ e : E, (e : P) = x ∧ q e = y :=
     ⟨(E.subtype.prod q).range, fun x y => by
@@ -203,11 +203,18 @@ theorem tendsto_of_extension {P : Type u} [Group P] [TopologicalSpace P] [IsTopo
     rw [MonoidHom.mem_range, hrange] at hg ⊢
     change (x : P × Q).2 * (g : P × Q).2 * ((x : P × Q).2)⁻¹ = 1
     rw [hg, mul_one, mul_inv_cancel]
-  haveI : LocallyCompactSpace H := hclosed.isClosedEmbedding_subtypeVal.locallyCompactSpace
+  have : LocallyCompactSpace H := hclosed.isClosedEmbedding_subtypeVal.locallyCompactSpace
   obtain ⟨K, hK, hK1⟩ := exists_compact_mem_nhds (1 : H)
-  haveI : LocallyCompactSpace G :=
+  have : LocallyCompactSpace G :=
     (hK.image hf.continuous).locallyCompactSpace_of_mem_nhds_of_group
       (hf.isOpenMap.image_mem_nhds hK1)
+  have hQ : SecondCountableTopology Q :=
+    (isTopologicalBasis_singletons Q).secondCountableTopology
+      ((Set.countable_range fun x : Q => ({x} : Set Q)).mono (by
+        rintro _ ⟨x, rfl⟩
+        exact Set.mem_range_self x))
+  have hval : Topology.IsEmbedding ((↑) : G → P × Q) := Topology.IsEmbedding.subtypeVal
+  have hG2 : SecondCountableTopology G := hval.secondCountableTopology
   let c' : Fin k → G := fun i => ⟨((c i : P), q (c i)), (hG _ _).2 ⟨c i, rfl, rfl⟩⟩
   have hcentral' : ∀ i, AsymptoticallyCentral fun b => (c' i)⁻¹ * f (d b i) := by
     intro i g
@@ -215,7 +222,7 @@ theorem tendsto_of_extension {P : Type u} [Group P] [TopologicalSpace P] [IsTopo
     have h1 := hcentral i e
     rw [he1] at h1
     have h2 : Tendsto (fun _ : ℕ => (g : P × Q).2) atTop (𝓝 (g : P × Q).2) := tendsto_const_nhds
-    refine tendsto_subtype_rng.2 ((h1.prodMk_nhds h2).congr fun b => Prod.ext rfl ?_)
+    refine tendsto_subtype_rng.2 ((Prod.tendsto_iff _ _).2 ⟨h1, h2.congr fun b => ?_⟩)
     change (g : P × Q).2 = (q (c i))⁻¹ * 1 * (g : P × Q).2 * ((q (c i))⁻¹ * 1)⁻¹
     rw [← he2, mul_one, inv_inv, mul_assoc, ← hcomm, inv_mul_cancel_left]
   exact tendsto_of_isOpenEmbedding f hf hn hopen hmp hcont hmix d c' hfar hcentral' hA
@@ -225,7 +232,8 @@ in every subgroup that contains the images of the `c i`. -/
 theorem map_closure_mem {P Q : Type*} [Group P] [Group Q] {H : Subgroup P} {k : ℕ} {c : Fin k → P}
     (hc : ∀ i, c i ∈ Subgroup.closure ((H : Set P) ∪ Set.range c))
     (q : Subgroup.closure ((H : Set P) ∪ Set.range c) →* Q)
-    (hq : ∀ e, (e : P) ∈ H → q e = 1) (R : Subgroup Q) (hR : ∀ i, q ⟨c i, hc i⟩ ∈ R)
+    (hq : ∀ e : Subgroup.closure ((H : Set P) ∪ Set.range c), (e : P) ∈ H → q e = 1)
+    (R : Subgroup Q) (hR : ∀ i, q ⟨c i, hc i⟩ ∈ R)
     (x : P) (hx : x ∈ Subgroup.closure ((H : Set P) ∪ Set.range c)) : q ⟨x, hx⟩ ∈ R := by
   induction hx using Subgroup.closure_induction with
   | mem x hx =>
@@ -270,7 +278,7 @@ theorem tendsto_of_normalizing {P : Type u} [Group P] [TopologicalSpace P] [IsTo
     Subgroup.subset_closure (Set.mem_union_left _ hh)
   have hcE : ∀ i, c i ∈ Subgroup.closure ((H : Set P) ∪ Set.range c) := fun i =>
     Subgroup.subset_closure (Set.mem_union_right _ (Set.mem_range_self i))
-  haveI hN : (H.subgroupOf (Subgroup.closure ((H : Set P) ∪ Set.range c))).Normal := by
+  have hN : (H.subgroupOf (Subgroup.closure ((H : Set P) ∪ Set.range c))).Normal := by
     refine (Subgroup.normal_subgroupOf_iff_le_normalizer hHE).2 ((Subgroup.closure_le _).2 ?_)
     refine Set.union_subset (SetLike.coe_subset_coe.2 Subgroup.le_normalizer) ?_
     rintro _ ⟨i, rfl⟩
@@ -281,7 +289,7 @@ theorem tendsto_of_normalizing {P : Type u} [Group P] [TopologicalSpace P] [IsTo
     rwa [h2] at h1
   let C : Fin k → Subgroup.closure ((H : Set P) ∪ Set.range c) := fun i => ⟨c i, hcE i⟩
   let q := QuotientGroup.mk' (H.subgroupOf (Subgroup.closure ((H : Set P) ∪ Set.range c)))
-  have hq : ∀ e, q e = 1 ↔ (e : P) ∈ H := fun e =>
+  have hq : ∀ e : Subgroup.closure ((H : Set P) ∪ Set.range c), q e = 1 ↔ (e : P) ∈ H := fun e =>
     (QuotientGroup.eq_one_iff e).trans Subgroup.mem_subgroupOf
   have hgen : ∀ R : Subgroup (_ ⧸ H.subgroupOf (Subgroup.closure ((H : Set P) ∪ Set.range c))),
       (∀ i, q (C i) ∈ R) → ∀ e, q e ∈ R := fun R hR e =>
@@ -298,7 +306,7 @@ theorem tendsto_of_normalizing {P : Type u} [Group P] [TopologicalSpace P] [IsTo
       rw [Set.mem_singleton_iff.1 hy]
       exact hcomm' i j
     exact Subgroup.mem_centralizer_iff.1 h1 _ (Set.mem_singleton _)
-  haveI : Countable (FreeGroup (Fin k)) :=
+  have : Countable (FreeGroup (Fin k)) :=
     (Quot.mk_surjective : Function.Surjective
       (FreeGroup.mk : List (Fin k × Bool) → FreeGroup (Fin k))).countable
   have hsurj : Function.Surjective (FreeGroup.lift fun i => q (C i)) := by
@@ -306,7 +314,7 @@ theorem tendsto_of_normalizing {P : Type u} [Group P] [TopologicalSpace P] [IsTo
     obtain ⟨e, rfl⟩ := QuotientGroup.mk'_surjective _ y
     exact MonoidHom.mem_range.1 (hgen (FreeGroup.lift fun i => q (C i)).range
       (fun i => ⟨FreeGroup.of i, FreeGroup.lift_apply_of⟩) e)
-  haveI := hsurj.countable
+  have := hsurj.countable
   exact tendsto_of_extension H hclosed hopen hmp hcont hmix _ hHE q hq d C hfar hcomm''
     (fun i e => hcentral i e.1 e.2) hA
 

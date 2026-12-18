@@ -27,17 +27,17 @@ section Exp
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
 theorem exp_mul_exp_neg (X : A) : NormedSpace.exp X * NormedSpace.exp (-X) = 1 := by
-  letI : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
+  let : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
   rw [← NormedSpace.exp_add_of_commute (Commute.refl X).neg_right, add_neg_cancel,
     NormedSpace.exp_zero]
 
 theorem exp_neg_mul_exp (X : A) : NormedSpace.exp (-X) * NormedSpace.exp X = 1 := by
-  letI : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
+  let : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
   rw [← NormedSpace.exp_add_of_commute (Commute.refl X).neg_left, neg_add_cancel,
     NormedSpace.exp_zero]
 
 theorem continuous_exp_real : Continuous (NormedSpace.exp : A → A) := by
-  letI : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
+  let : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
   exact NormedSpace.exp_continuous
 
 /-- `exp X` as a unit. -/
@@ -52,14 +52,14 @@ theorem val_expUnit (X : A) : (expUnit X : A) = NormedSpace.exp X := rfl
 theorem expUnit_neg (X : A) : expUnit (-X) = (expUnit X)⁻¹ := Units.ext rfl
 
 theorem expUnit_nsmul (n : ℕ) (X : A) : expUnit (n • X) = expUnit X ^ n := by
-  letI : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
+  let : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
   refine Units.ext ?_
   rw [Units.val_pow_eq_pow_val, val_expUnit, val_expUnit, NormedSpace.exp_nsmul]
 
 theorem expUnit_zsmul (z : ℤ) (X : A) : expUnit (z • X) = expUnit X ^ z := by
   obtain ⟨n, rfl | rfl⟩ := z.eq_nat_or_neg
   · rw [natCast_zsmul, zpow_natCast, expUnit_nsmul]
-  · rw [neg_smul, natCast_zsmul, expUnit_neg, expUnit_nsmul, zpow_neg, zpow_natCast]
+  · rw [neg_smul, natCast_zsmul, expUnit_neg, expUnit_nsmul, _root_.zpow_neg, zpow_natCast]
 
 theorem continuous_expUnit : Continuous (expUnit : A → Aˣ) :=
   (Units.isOpenEmbedding_val (R := A)).isEmbedding.continuous_iff.2 continuous_exp_real
@@ -211,7 +211,7 @@ theorem exists_submodule_eq_oneParameter_units (H : Subgroup Aˣ)
 /-- Conjugation and `exp`. -/
 theorem conjLin_exp (u : Aˣ) (X : A) :
     conjLin u (NormedSpace.exp X) = NormedSpace.exp (conjLin u X) := by
-  letI : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
+  let : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
   rw [conjLin_apply, conjLin_apply]
   exact (NormedSpace.exp_units_conj u X).symm
 
@@ -254,14 +254,14 @@ theorem eventually_mem_closure_exp (H : Subgroup Aˣ) (hclosed : IsClosed (H : S
     exact hX
   obtain ⟨log, hlog, hlog1, hexp⟩ := exists_log A
   have hval : Tendsto (fun g : Aˣ => (g : A)) (𝓝 1) (𝓝 1) := Units.continuous_val.tendsto 1
-  haveI : FirstCountableTopology Aˣ :=
+  have : FirstCountableTopology Aˣ :=
     (Units.isOpenEmbedding_val (R := A)).isEmbedding.isInducing.firstCountableTopology
   obtain ⟨g, hg, hgb⟩ := exists_seq_forall_of_frequently (h1.and_eventually (hval.eventually hexp))
   obtain ⟨q, hq⟩ := 𝔥.subtype.exists_leftInverse_of_injective (Submodule.ker_subtype 𝔥)
   have hq' : ∀ x ∈ 𝔥, ((q x : 𝔥) : A) = x := fun x hx =>
     congrArg (fun y : 𝔥 => (y : A)) (LinearMap.congr_fun hq ⟨x, hx⟩)
   have hqc : Continuous fun x => ((q x : 𝔥) : A) :=
-    continuous_subtype_val.comp q.continuous_of_finiteDimensional
+    continuous_subtypeVal.comp q.continuous_of_finiteDimensional
   have hL : Tendsto (fun b => log (g b : A)) atTop (𝓝 0) := by
     have h2 : Tendsto (fun b => log (g b : A)) atTop (𝓝 (log 1)) :=
       hlog.continuousAt.tendsto.comp (hval.comp hg)
@@ -367,10 +367,10 @@ theorem closure_exp_eq_units (H : Subgroup Aˣ) (hclosed : IsClosed (H : Set Aˣ
     have h1 : h = expUnit X := Units.ext hhX
     rw [h1]
     exact expUnit_mem hX
-  · haveI : ConnectedSpace H := isConnected_iff_connectedSpace.1 hconn
+  · have : ConnectedSpace H := isConnected_iff_connectedSpace.1 hconn
     let K : Subgroup H :=
       (Subgroup.closure {h : Aˣ | ∃ X ∈ oneParameter H, (h : A) = NormedSpace.exp X}).subgroupOf H
-    have hval : Tendsto (fun x : H => (x : Aˣ)) (𝓝 1) (𝓝 1) := continuous_subtype_val.tendsto 1
+    have hval : Tendsto (fun x : H => (x : Aˣ)) (𝓝 1) (𝓝 1) := continuous_subtypeVal.tendsto 1
     have hnhds : (K : Set H) ∈ 𝓝 (1 : H) :=
       Filter.mem_of_superset (hval.eventually (eventually_mem_closure_exp H hclosed))
         fun x hx => Subgroup.mem_subgroupOf.2 (hx x.2)
@@ -429,7 +429,7 @@ theorem exists_bound_conjLin_of_oneParameter (H : Subgroup Aˣ) (hclosed : IsClo
       rw [inv_one]
       exact ⟨h1, h1⟩
     | mul x y _ _ hx hy =>
-      rw [mul_inv_rev, Units.val_mul, Units.val_mul]
+      rw [_root_.mul_inv_rev, Units.val_mul, Units.val_mul]
       exact ⟨exists_bound_conjLin_mul hx.1 hy.1, exists_bound_conjLin_mul hy.2 hx.2⟩
     | inv x _ hx =>
       rw [inv_inv]

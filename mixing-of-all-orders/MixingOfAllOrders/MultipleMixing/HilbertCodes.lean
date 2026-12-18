@@ -2,7 +2,7 @@
 Source: OpenAI, https://github.com/openai/math, commit d8a83e95f2784780115951f4e26343f0de305676,
 file lean/OAI/Dynamics/MultipleMixing/HilbertCodes.lean, written for Lean and Mathlib 4.34.1.
 Apache License 2.0, see the file LICENSE.
-Changed here: this head, the module header and the names of the imports. Besides these, one lemma was added,
+Changed here: this head, the module header and the names of the imports. Besides these, 2 places were repaired for Mathlib 4.37.0. Besides these, one lemma was added,
 `transport_comp`.
 -/
 module
@@ -306,6 +306,7 @@ instance intertwinerAlgebra_isClosed (N : E →L[ℂ] H) :
     IsClosed (intertwinerAlgebra N : Set ((H →L[ℂ] H) × (E →L[ℂ] E))) := by
   change IsClosed {p : (H →L[ℂ] H) × (E →L[ℂ] E) |
     p.1 ∘L N = N ∘L p.2 ∧ star p.1 ∘L N = N ∘L star p.2}
+  rw [Set.ofPred_and]
   apply IsClosed.inter
   · exact isClosed_eq (by fun_prop) (by fun_prop)
   · exact isClosed_eq (by fun_prop) (by fun_prop)
@@ -886,8 +887,8 @@ def HilbertCode := {p : U × (ℕ → ℝ) //
 
 instance : MeasurableSpace (HilbertCode κ) := inferInstanceAs (MeasurableSpace (Subtype _))
 instance [StandardBorelSpace U] : StandardBorelSpace (HilbertCode κ) := by
-  apply MeasurableSet.standardBorel
-  exact measurableSet_distanceCode _ (hilbertTests_dist_measurable κ)
+  exact MeasurableSet.standardBorel (measurableSet_distanceCode
+    (fun u n m => dist (hilbertTests (κ u) n) (hilbertTests (κ u) m)) (hilbertTests_dist_measurable κ))
 
 namespace HilbertCode
 variable {κ}
@@ -2238,22 +2239,22 @@ lemma transport_comp (F F' : U → U) (E E' : Y ≃ᵐ Y) (q : HilbertCode κ)
     transport F' E' (transport F E q) = transport (F' ∘ F) (E.trans E') q := by
   obtain ⟨c,hc1,hr⟩ := transport_representative F E q hq hE
   obtain ⟨d,hd1,hs⟩ := transport_representative F' E' (transport F E q)
-    (transport_unimodular F E q) hE'
-  obtain ⟨e,he1,ht⟩ := transport_representative (F' ∘ F) (E.trans E') q hq (hE'.comp hE)
+    (transport_unimodular F E q) (by simpa only [transport_base] using hE')
+  obtain ⟨e,he1,ht⟩ := transport_representative (F' ∘ F) (E.trans E') q hq (hE.trans hE')
+  simp only [transport_base] at hs
+  simp only [Function.comp_apply] at ht
   have he0 : e ≠ 0 := by
     intro he
     rw [he,norm_zero] at he1
     exact zero_ne_one he1
-  apply eq_of_decode_smul (by rfl) (transport_canonical _ _ _) (transport_canonical _ _ _)
-    (a := d*c*e⁻¹) (by rw [norm_mul,norm_mul,norm_inv,hd1,hc1,he1,inv_one,mul_one,mul_one])
-  change (fun y => representative (transport F' E' (transport F E q),y)) =ᵐ[κ (F' (F q.base))]
-    (fun y => d*c*e⁻¹ * representative (transport (F' ∘ F) (E.trans E') q,y))
+  apply eq_of_decode_smul (by simp only [transport_base,Function.comp_apply])
+    (transport_canonical _ _ _) (transport_canonical _ _ _) (a := d*c*e⁻¹)
+    (by rw [norm_mul,norm_mul,norm_inv,hd1,hc1,he1,inv_one,mul_one,mul_one])
+  simp only [transport_base]
   filter_upwards [hs,(MeasurePreserving.symm E' hE').quasiMeasurePreserving.ae hr,ht]
     with y h1 h2 h3
-  rw [h1,h2,h3]
-  change d * (c * representative (q,E.symm (E'.symm y))) =
-    d*c*e⁻¹ * (e * representative (q,E.symm (E'.symm y)))
-  rw [mul_assoc (d*c) e⁻¹,inv_mul_cancel_left₀ he0,mul_assoc d c]
+  have h4 : (E.trans E').symm y = E.symm (E'.symm y) := rfl
+  rw [h1,h2,h3,h4,mul_assoc (d*c) e⁻¹,inv_mul_cancel_left₀ he0,mul_assoc d c]
 end HilbertCode
 
 open MeasureTheory ProbabilityTheory Set

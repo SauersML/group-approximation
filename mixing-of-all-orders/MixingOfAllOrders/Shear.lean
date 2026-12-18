@@ -32,7 +32,7 @@ theorem abs_prod_le_one (s : Finset ι) {u : ι → ℝ} (hu : ∀ i, |u i| ≤ 
     rw [Finset.prod_insert ha, abs_mul]
     exact (mul_le_mul (hu a) ih (abs_nonneg _) zero_le_one).trans_eq (one_mul 1)
 
-theorem abs_prod_sub_prod_le (s : Finset ι) {u v : ι → ℝ} (hu : ∀ i, |u i| ≤ 1)
+theorem abs_prod_sub_prod_le_sum (s : Finset ι) {u v : ι → ℝ} (hu : ∀ i, |u i| ≤ 1)
     (hv : ∀ i, |v i| ≤ 1) : |∏ i ∈ s, u i - ∏ i ∈ s, v i| ≤ ∑ i ∈ s, |u i - v i| := by
   classical
   induction s using Finset.induction_on with
@@ -123,6 +123,7 @@ theorem integral_label {L : Type*} [MeasurableSpace L] [MeasurableSingletonClass
         refine Finset.sum_congr rfl fun p _ => ?_
         rw [integral_indicator_const (W p) (hm p), smul_eq_mul]
 
+omit [IsProbabilityMeasure μ] in
 /-- The integral of a product of indicator functions. -/
 theorem integral_prod_indicator {k : ℕ} {s : Fin k → Ω → Ω} (hs : ∀ i, Measurable (s i))
     {A : Fin k → Set Ω} (hA : ∀ i, MeasurableSet (A i)) :
@@ -152,11 +153,11 @@ theorem abs_integral_mul_le {Φ Θ : Ω → ℝ} (hΦ : Measurable Φ) (hΘ : Me
     (h1 : ∀ x, |Φ x| ≤ 1) {C : ℝ} (hC : ∀ x, |Θ x| ≤ C) {l : ℝ} (hl : 0 < l) :
     |∫ x, Φ x * Θ x ∂μ| ≤ ((∫ x, Θ x * Θ x ∂μ) / l + l) / 2 := by
   have hint : Integrable (fun x => Θ x * Θ x) μ :=
-    integrable_of_abs_le (hΘ.mul hΘ) (C := C * C) fun x => by
+    integrable_of_abs_le (hΘ.fun_mul hΘ) (C := C * C) fun x => by
       rw [abs_mul]
       exact mul_le_mul (hC x) (hC x) (abs_nonneg _) ((abs_nonneg _).trans (hC x))
   have hint' : Integrable (fun x => Φ x * Θ x) μ :=
-    integrable_of_abs_le (hΦ.mul hΘ) (C := C) fun x => by
+    integrable_of_abs_le (hΦ.fun_mul hΘ) (C := C) fun x => by
       rw [abs_mul]
       exact (mul_le_of_le_one_left (abs_nonneg _) (h1 x)).trans (hC x)
   have h2 : ∫ x, (Θ x * Θ x * (1 / (2 * l)) + l / 2) ∂μ =
@@ -260,10 +261,10 @@ theorem tendsto_integral_prod_of_sets {k : ℕ} (s : ℕ → Fin k → Ω → Ω
         (Finset.measurable_fun_prod _ fun i _ => (hwm i).comp (hs b i).measurable)
         fun x => abs_prod_le_one _ fun i => hw1 i _
     rw [← integral_sub h1 h2]
-    exact (abs_integral_le_of_abs_le fun x => (abs_prod_sub_prod_le _ (fun i => hb i _)
+    exact (abs_integral_le_of_abs_le fun x => (abs_prod_sub_prod_le_sum _ (fun i => hb i _)
       fun i => hw1 i _).trans (hsum _ fun i => hfw i _)).trans hkN
   have hL : |∏ i, ∫ x, f i x ∂μ - ∏ i, ∫ x, w (c i x) ∂μ| ≤ ε / 4 := by
-    refine ((abs_prod_sub_prod_le _ (fun i => abs_integral_le_of_abs_le (hb i))
+    refine ((abs_prod_sub_prod_le_sum _ (fun i => abs_integral_le_of_abs_le (hb i))
       fun i => abs_integral_le_of_abs_le (hw1 i)).trans (hsum _ fun i => ?_)).trans hkN
     rw [← integral_sub (integrable_of_abs_le (hf i) (hb i)) (integrable_of_abs_le (hwm i) (hw1 i))]
     exact abs_integral_le_of_abs_le fun x => hfw i x
@@ -332,7 +333,7 @@ theorem tendsto_integral_shift (hmp : ∀ g : G, MeasurePreserving (fun x : Ω =
   have h3 : ∫ y, |f ((u b * w⁻¹) • (w • y)) - f (w • y)| ∂μ =
       ∫ y, |f ((u b * w⁻¹) • y) - f y| ∂μ :=
     integral_comp_of_mp (hmp w) (f := fun y => |f ((u b * w⁻¹) • y) - f y|)
-      (continuous_abs.measurable.comp ((hf.comp (hmp (u b * w⁻¹)).measurable).sub hf))
+      (continuous_abs.measurable.comp ((hf.comp (hmp (u b * w⁻¹)).measurable).fun_sub hf))
   have h4 : ∀ y, ‖((f ((u b * w⁻¹) • y) : ℝ) : ℂ) - ((f y : ℝ) : ℂ)‖ =
       |f ((u b * w⁻¹) • y) - f y| := fun y => by
     rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
@@ -341,6 +342,7 @@ theorem tendsto_integral_shift (hmp : ∀ g : G, MeasurePreserving (fun x : Ω =
   exact ((integral_congr_ae (ae_of_all μ h4)).trans h3.symm).trans
     (integral_congr_ae (ae_of_all μ h5))
 
+omit [IsTopologicalGroup G] in
 /-- The lower orders of mixing, for bounded functions and for some of the places. -/
 theorem tendsto_integral_prod_subset (hmp : ∀ g : G, MeasurePreserving (fun x : Ω => g • x) μ μ)
     {k : ℕ} (hlow : ∀ j < k, ∀ a : ℕ → Fin j → G,
@@ -365,6 +367,7 @@ theorem tendsto_integral_prod_subset (hmp : ∀ g : G, MeasurePreserving (fun x 
   rw [h3] at h1
   exact h1.congr fun b => integral_congr_ae (ae_of_all μ fun x => h2 fun i => f i (a b i • x))
 
+omit [IsTopologicalGroup G] in
 /-- Mixing, for one bounded function and the powers of one element. -/
 theorem tendsto_correlation (hmp : ∀ g : G, MeasurePreserving (fun x : Ω => g • x) μ μ)
     (hmix : MixingAlong (fun (g : G) (x : Ω) => g • x) μ (cocompact G)) {f : Ω → ℝ}
@@ -438,7 +441,7 @@ theorem tendsto_zero_of_shear (hmp : ∀ g : G, MeasurePreserving (fun x : Ω =>
     have h5 : ∀ i, ∫ y, |f i (u b i • a b i • y) - f i (v i ^ m • a b i • y)| ∂μ =
         ∫ y, |f i (u b i • y) - f i (v i ^ m • y)| ∂μ := fun i =>
       integral_comp_of_mp (hmp (a b i)) (f := fun y => |f i (u b i • y) - f i (v i ^ m • y)|)
-        (continuous_abs.measurable.comp ((hfm _ i).sub (hfm _ i)))
+        (continuous_abs.measurable.comp ((hfm _ i).fun_sub (hfm _ i)))
     have h6 : Integrable (fun y => ∏ i, f i (u b i • a b i • y)) μ :=
       integrable_of_abs_le (Finset.measurable_fun_prod _ fun i _ => hfm2 _ _ i)
         fun y => abs_prod_le_one _ fun i => hb i _
@@ -447,15 +450,15 @@ theorem tendsto_zero_of_shear (hmp : ∀ g : G, MeasurePreserving (fun x : Ω =>
         fun y => abs_prod_le_one _ fun i => hb i _
     have h8 : ∀ i ∈ (Finset.univ : Finset (Fin k)),
         Integrable (fun y => |f i (u b i • a b i • y) - f i (v i ^ m • a b i • y)|) μ := fun i _ =>
-      ((integrable_of_abs_le (hfm2 _ _ i) fun y => hb i _).sub
+      ((integrable_of_abs_le (hfm2 _ _ i) fun y => hb i _).sub'
         (integrable_of_abs_le (hfm2 _ _ i) fun y => hb i _)).abs
     rw [h4, ← integral_sub h6 h7]
     calc |∫ y, (∏ i, f i (u b i • a b i • y) - ∏ i, f i (v i ^ m • a b i • y)) ∂μ|
         ≤ ∫ y, |∏ i, f i (u b i • a b i • y) - ∏ i, f i (v i ^ m • a b i • y)| ∂μ :=
           abs_integral_le_integral_abs
       _ ≤ ∫ y, ∑ i, |f i (u b i • a b i • y) - f i (v i ^ m • a b i • y)| ∂μ :=
-          integral_mono (h6.sub h7).abs (integrable_finsetSum _ h8) fun y =>
-            abs_prod_sub_prod_le _ (fun i => hb i _) fun i => hb i _
+          integral_mono (h6.sub' h7).abs (integrable_finsetSum _ h8) fun y =>
+            abs_prod_sub_prod_le_sum _ (fun i => hb i _) fun i => hb i _
       _ = ∑ i, ∫ y, |f i (u b i • a b i • y) - f i (v i ^ m • a b i • y)| ∂μ :=
           integral_finsetSum _ h8
       _ = ∑ i, ∫ y, |f i (u b i • y) - f i (v i ^ m • y)| ∂μ := Finset.sum_congr rfl fun i _ => h5 i
@@ -535,7 +538,7 @@ theorem tendsto_zero_of_shear (hmp : ∀ g : G, MeasurePreserving (fun x : Ω =>
     have h2 : ∫ y, f i₀ (v i₀ ^ (r * q) • y) * f i₀ (v i₀ ^ (r * q') • y) ∂μ =
         ∫ y, f i₀ y * f i₀ (v i₀ ^ (r * (q' - q)) • y) ∂μ := by
       refine Eq.trans ?_ (integral_comp_of_mp (hmp (v i₀ ^ (r * q)))
-        (f := fun y => f i₀ y * f i₀ (v i₀ ^ (r * (q' - q)) • y)) ((hf i₀).mul (hfm _ i₀)))
+        (f := fun y => f i₀ y * f i₀ (v i₀ ^ (r * (q' - q)) • y)) ((hf i₀).fun_mul (hfm _ i₀)))
       refine integral_congr_ae (ae_of_all μ fun y => ?_)
       have h3 : v i₀ ^ (r * q') • y = v i₀ ^ (r * (q' - q)) • v i₀ ^ (r * q) • y := by
         rw [h1, pow_add, mul_smul]
@@ -562,12 +565,12 @@ theorem tendsto_zero_of_shear (hmp : ∀ g : G, MeasurePreserving (fun x : Ω =>
           ≤ ∑ q' ∈ Finset.range M, ((if q = q' then (1 : ℝ) else 0) + η ^ 2) := by
             refine Finset.sum_le_sum fun q' _ => ?_
             by_cases h : q = q'
-            · rw [if_pos h]
+            · rw [ite_eq_left h]
               linarith [(abs_le.1 (hc1 q q')).2]
-            · rw [if_neg h]
+            · rw [ite_eq_right h]
               linarith [(abs_le.1 (hc2 q q' h)).2]
         _ = 1 + M * η ^ 2 := by
-            rw [Finset.sum_add_distrib, Finset.sum_ite_eq, if_pos hq, Finset.sum_const,
+            rw [Finset.sum_add_distrib, Finset.sum_ite_eq, ite_eq_left hq, Finset.sum_const,
               Finset.card_range, nsmul_eq_mul]
     refine (Finset.sum_le_sum h1).trans_eq ?_
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
@@ -578,7 +581,7 @@ theorem tendsto_zero_of_shear (hmp : ∀ g : G, MeasurePreserving (fun x : Ω =>
     refine tendsto_finsetSum _ fun q _ => tendsto_finsetSum _ fun q' _ => ?_
     have h1 := tendsto_integral_prod_subset hmp hlow a hfar S hcard
       (fun i y => f i (v i ^ (r * q) • y) * f i (v i ^ (r * q') • y))
-      (fun i => (hfm _ i).mul (hfm _ i)) fun i y => hff i _ _
+      (fun i => (hfm _ i).fun_mul (hfm _ i)) fun i y => hff i _ _
     rw [hc]
     refine h1.congr fun b => integral_congr_ae (ae_of_all μ fun y => ?_)
     have h2 : Ψ b (r * q) y * Ψ b (r * q') y =
@@ -603,11 +606,11 @@ theorem tendsto_zero_of_shear (hmp : ∀ g : G, MeasurePreserving (fun x : Ω =>
   filter_upwards [hJev, hAev] with b hJb hAb
   rw [Real.dist_eq, sub_zero]
   have hΦΨ : ∀ q ∈ Finset.range M, Integrable (fun y => Φ b y * Ψ b (r * q) y) μ := fun q _ =>
-    integrable_of_abs_le ((hΦm b).mul (hΨm b _)) (C := 1) fun y => by
+    integrable_of_abs_le ((hΦm b).fun_mul (hΨm b _)) (C := 1) fun y => by
       rw [abs_mul]
       exact (mul_le_mul (hΦ1 b y) (hΨ1 b _ y) (abs_nonneg _) zero_le_one).trans_eq (one_mul 1)
   have hint : ∀ q q', Integrable (fun y => Ψ b (r * q) y * Ψ b (r * q') y) μ := fun q q' =>
-    integrable_of_abs_le ((hΨm b _).mul (hΨm b _)) fun y => hΨΨ b _ _ y
+    integrable_of_abs_le ((hΨm b _).fun_mul (hΨm b _)) fun y => hΨΨ b _ _ y
   have h1 : ∑ q ∈ Finset.range M, ∫ y, Φ b y * Ψ b (r * q) y ∂μ =
       ∫ y, Φ b y * ∑ q ∈ Finset.range M, Ψ b (r * q) y ∂μ := by
     rw [← integral_finsetSum _ hΦΨ]
@@ -711,13 +714,13 @@ theorem tendsto_of_shear (hmp : ∀ g : G, MeasurePreserving (fun x : Ω => g �
   -- subtract the mean of the function at the place `i₀`
   obtain ⟨F, hF⟩ : ∃ F : Fin k → Ω → ℝ, ∀ i y, F i y = if i = i₀ then f i y - t else f i y :=
     ⟨fun i y => if i = i₀ then f i y - t else f i y, fun _ _ => rfl⟩
-  have hF0 : ∀ y, F i₀ y = f i₀ y - t := fun y => by rw [hF, if_pos rfl]
-  have hF1 : ∀ i, i ≠ i₀ → F i = f i := fun i hi => funext fun y => by rw [hF, if_neg hi]
+  have hF0 : ∀ y, F i₀ y = f i₀ y - t := fun y => by rw [hF, ite_eq_left rfl]
+  have hF1 : ∀ i, i ≠ i₀ → F i = f i := fun i hi => funext fun y => by rw [hF, ite_eq_right hi]
   have hFm : ∀ i, Measurable (F i) := by
     intro i
     by_cases hi : i = i₀
     · rw [hi, funext hF0]
-      exact (hf i₀).sub measurable_const
+      exact (hf i₀).fun_sub measurable_const
     · rw [hF1 i hi]
       exact hf i
   have hFb : ∀ i y, |F i y| ≤ 1 := by

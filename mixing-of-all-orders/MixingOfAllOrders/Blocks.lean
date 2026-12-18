@@ -43,7 +43,11 @@ variable {U Y : Type*} [MeasurableSpace U] [MeasurableSpace Y]
 
 lemma measurable_circleRep_coe :
     Measurable (fun p : HilbertCode κ × Y => (circleRep p.1 p.2 : ℂ)) :=
-  measurable_subtype_coe.comp measurable_circleRep
+  measurable_subtypeVal.comp measurable_circleRep
+
+lemma measurable_circleRep_line (q : HilbertCode κ) :
+    Measurable (fun y : Y => (circleRep q y : ℂ)) :=
+  measurable_subtypeVal.comp (measurable_circleRep_fixed q)
 
 /-- The transported line, seen from the old point, is the old line up to a factor. -/
 lemma circleRep_transport (F : U → U) (E : Y ≃ᵐ Y) (q : HilbertCode κ) (hq : q.IsUnimodular)
@@ -60,6 +64,33 @@ lemma circleRep_transport (F : U → U) (E : Y ≃ᵐ Y) (q : HilbertCode κ) (h
   exact h1.trans (h2.trans (congrArg (fun z => c * z) h3.symm))
 
 end HilbertCode
+
+section Coefficient
+
+open MeasureTheory ProbabilityTheory Filter MixingOfAllOrders
+open scoped ComplexConjugate Topology
+
+variable {U Y : Type*} [MeasurableSpace U] [MeasurableSpace Y]
+  [MeasurableSpace.CountablyGenerated Y] {κ : Kernel U Y} [IsMarkovKernel κ]
+
+/-- Along mixing times the coefficient on one fixed line tends to zero. This is 5.3 on the fibre,
+with `χ` the conjugate of the line. -/
+lemma tendsto_absoluteCoefficient {a : U} (q : HilbertCode κ) {Z : Type*} [MeasurableSpace Z]
+    {μ : Measure Z} [IsProbabilityMeasure μ] {x : Y → Z} (hx : MeasurePreserving x (κ a) μ)
+    {t : ℕ → Z → Z} (ht : ∀ n, MeasurePreserving (t n) μ μ) (hmix : MixingAlong t μ atTop)
+    {φ : Z → ℂ} (hφ : Measurable φ) (hφb : ∀ z, ‖φ z‖ ≤ 1) (hcenter : ∫ z, φ z ∂μ = 0)
+    {h : ℕ → Y → ℂ} (hh : ∀ n y, h n y = φ (t n (x y))) :
+    Tendsto (fun n => absoluteCoefficient κ (h n) (a, q)) atTop (𝓝 0) := by
+  have hχ : Measurable fun y : Y => conj (HilbertCode.circleRep q y : ℂ) :=
+    Complex.continuous_conj.measurable.comp (HilbertCode.measurable_circleRep_line q)
+  have hχb : ∀ y : Y, ‖conj (HilbertCode.circleRep q y : ℂ)‖ ≤ 1 := fun y => by
+    rw [Complex.norm_conj, Circle.norm_coe]
+  have h1 := (tendsto_integral_comp_mul hx ht hmix hφ hφb hcenter hχ hχb).norm
+  rw [norm_zero] at h1
+  simp only [absoluteCoefficient, hh]
+  exact h1
+
+end Coefficient
 
 namespace ArrayObjects.Object.Rolled
 
@@ -283,7 +314,7 @@ lemma integral_line_moved (i : I) (E : BorelFibreEnumeration S) {f : Arr I M.Y 0
       refine integrable_of_norm_le (C := 1)
         (hm2.mul (Complex.continuous_conj.measurable.comp hm1)) fun y => ?_
       rw [norm_mul, Complex.norm_conj]
-      exact mul_le_one₀ (hle _) (norm_nonneg _) (hle _)
+      exact (mul_le_of_le_one_right (norm_nonneg _) (hle _)).trans (hle _)
     simp only [sub_mul, hself]
     rw [integral_sub (integrable_const _) hi, hcross, integral_const, probReal_univ, one_smul,
       sub_zero, Set.indicator_of_mem ha]
@@ -366,17 +397,20 @@ theorem isOpen_blockStabilizer (i : I) (E : BorelFibreEnumeration S) {f : Arr I 
         (Eventually.of_forall fun y => hGle _ _)
       rw [norm_norm]
       exact hG2 _ _
+    have hdz : Measurable fun z : M.Y => ‖χ (M.timeY g z) - χ z‖ :=
+      ((hχm.comp (M.timeY g).measurable).sub hχm).norm
     have h3 : ∫ z, ‖χ (M.timeY g z) - χ z‖ ∂(M.law 0).map (zeroEquiv I M.Y) = ∫ y,
         ‖lineFunction M L n (amap (M.timeU g) 0 (amap M.par 0 y), amap (M.timeY g) 0 y) -
           lineFunction M L n (amap M.par 0 y, y)‖ ∂M.law 0 := by
-      rw [integral_map (zeroEquiv I M.Y).measurable.aemeasurable
-        ((hχm.comp (M.timeY g).measurable).sub hχm).norm.aestronglyMeasurable]
-      refine integral_congr_ae (Eventually.of_forall fun y => ?_)
+      refine (integral_map (μ := M.law 0) (zeroEquiv I M.Y).measurable.aemeasurable
+        hdz.aestronglyMeasurable).trans (integral_congr_ae (Eventually.of_forall fun y => ?_))
       have e1 : (zeroEquiv I M.Y).symm (zeroEquiv I M.Y y) = y :=
         (zeroEquiv I M.Y).symm_apply_apply y
       have e2 : (zeroEquiv I M.Y).symm (M.timeY g (zeroEquiv I M.Y y)) =
-          amap (M.timeY g) 0 y :=
-        funext fun v => congrArg (fun w => M.timeY g (y w)) (Subsingleton.elim _ v)
+          amap (M.timeY g) 0 y := by
+        funext v
+        have hv : (Fin.elim0 : Index I 0) = v := Subsingleton.elim _ _
+        exact congrArg (fun w => M.timeY g (y w)) hv
       simp only [hχ, e1, e2, hpar]
     rw [h3]
     rwa [Complex.norm_real, Real.norm_of_nonneg hpos.le] at h2
@@ -478,6 +512,29 @@ lemma integral_blockSum_time (i : I) (E : BorelFibreEnumeration S) {f : Arr I M.
 
 end Lines
 
+omit [DecidableEq I] [IsTopologicalGroup Γ] [Countable Γ] in
+/-- Time on the extension lies over time on the base, on level 0. -/
+lemma x_zeroEquiv_time (g : Γ) (y : Arr I M.Y 0) :
+    M.x (zeroEquiv I M.Y (amap (M.timeY g) 0 y)) = T g (M.x (zeroEquiv I M.Y y)) :=
+  congrFun (M.time_x g) (zeroEquiv I M.Y y)
+
+omit [DecidableEq I] [IsTopologicalGroup Γ] [Countable Γ] in
+/-- Almost every fibre lies over the base with its own measure. -/
+lemma measurePreserving_fibre {μ : Measure X} (hμ : M.localLaw.map M.x = μ) :
+    ∀ᵐ a ∂M.parameterLaw 0,
+      MeasurePreserving (fun y => M.x (zeroEquiv I M.Y y)) (M.ownKernel 0 a) μ := by
+  filter_upwards [M.ownKernel_zero_image] with a ha
+  exact ⟨M.measurable_x.comp (zeroEquiv I M.Y).measurable, ha.trans hμ⟩
+
+omit [DecidableEq I] [IsTopologicalGroup Γ] in
+/-- Over a point with finitely many lines in the block, the block sum is a finite sum. -/
+lemma blockSum_eq_sum {S : Set (RawLabel M)} {E : BorelFibreEnumeration S}
+    {f : Arr I M.Y 0 → ℂ} (P : PositiveRawBlock M S E f) (h : Arr I M.Y 0 → ℂ)
+    {a : Arr I M.U 0} (hfin : {q | (a, q) ∈ S ∧ P.ψ (a, q) = P.b}.Finite) :
+    blockSum M P h a =
+      ∑ q ∈ hfin.toFinset, absoluteCoefficient (M.ownKernel 0) h (a, q) :=
+  (E.restrictLevel P.ψ P.measurable_ψ P.b).fibreSum_eq_finite_sum _ a hfin
+
 omit [DecidableEq I] [IsTopologicalGroup Γ] in
 /-- Along times that go far away, the correlation of a block with the system tends to zero over
 almost every point. -/
@@ -490,34 +547,22 @@ lemma tendsto_blockSum {S : Set (RawLabel M)} {E : BorelFibreEnumeration S}
     {f : Arr I M.Y 0 → ℂ} (hf : ∀ y, f y = φ (M.x (zeroEquiv I M.Y y))) :
     ∀ᵐ a ∂M.parameterLaw 0,
       Tendsto (fun n => blockSum M P (f ∘ amap (M.timeY (t n)) 0) a) atTop (𝓝 0) := by
-  filter_upwards [P.finite_block, M.ownKernel_zero_image] with a ha hxa
+  have hh : ∀ (n : ℕ) (y : Arr I M.Y 0), (f ∘ amap (M.timeY (t n)) 0) y =
+      φ (T (t n) (M.x (zeroEquiv I M.Y y))) := fun n y =>
+    (hf (amap (M.timeY (t n)) 0 y)).trans (congrArg φ (x_zeroEquiv_time M (t n) y))
+  filter_upwards [P.finite_block, measurePreserving_fibre M hμ] with a ha hx
   obtain ⟨hfin, _⟩ := ha
-  have hx : MeasurePreserving (fun y => M.x (zeroEquiv I M.Y y)) (M.ownKernel 0 a) μ :=
-    ⟨M.measurable_x.comp (zeroEquiv I M.Y).measurable, hxa.trans hμ⟩
-  have hsum : ∀ n, blockSum M P (f ∘ amap (M.timeY (t n)) 0) a = ∑ q ∈ hfin.toFinset,
-      absoluteCoefficient (M.ownKernel 0) (f ∘ amap (M.timeY (t n)) 0) (a, q) := fun n =>
-    (E.restrictLevel P.ψ P.measurable_ψ P.b).fibreSum_eq_finite_sum _ a hfin
   have hone : ∀ q : HilbertCode (M.ownKernel 0), Tendsto (fun n =>
-      absoluteCoefficient (M.ownKernel 0) (f ∘ amap (M.timeY (t n)) 0) (a, q)) atTop (𝓝 0) := by
-    intro q
-    have hχ : Measurable fun y : Arr I M.Y 0 => conj (HilbertCode.circleRep q y : ℂ) :=
-      Complex.continuous_conj.measurable.comp
-        (HilbertCode.measurable_circleRep_coe.comp measurable_prodMk_left)
-    have hχb : ∀ y : Arr I M.Y 0, ‖conj (HilbertCode.circleRep q y : ℂ)‖ ≤ 1 := fun y => by
-      rw [Complex.norm_conj, Circle.norm_coe]
-    have h1 := (tendsto_integral_comp_mul hx (fun n => hT (t n)) hmix hφ hφb hcenter hχ hχb).norm
-    rw [norm_zero] at h1
-    have h2 : ∀ (n : ℕ) (y : Arr I M.Y 0), (f ∘ amap (M.timeY (t n)) 0) y =
-        φ (T (t n) (M.x (zeroEquiv I M.Y y))) := by
-      intro n y
-      have h3 : M.x (zeroEquiv I M.Y (amap (M.timeY (t n)) 0 y)) =
-          T (t n) (M.x (zeroEquiv I M.Y y)) := congrFun (M.time_x (t n)) (zeroEquiv I M.Y y)
-      rw [Function.comp_apply, hf, h3]
-    simp only [absoluteCoefficient, h2]
-    exact h1
-  simp only [hsum]
-  have h4 := tendsto_finsetSum hfin.toFinset fun q _ => hone q
-  rwa [Finset.sum_const_zero] at h4
+      absoluteCoefficient (M.ownKernel 0) (f ∘ amap (M.timeY (t n)) 0) (a, q)) atTop (𝓝 0) :=
+    fun q => tendsto_absoluteCoefficient (κ := M.ownKernel 0) (a := a) q hx
+      (t := fun n => ⇑(T (t n))) (fun n => hT (t n)) hmix hφ hφb hcenter
+      (h := fun n => f ∘ amap (M.timeY (t n)) 0) hh
+  have h1 : Tendsto (fun n => ∑ q ∈ hfin.toFinset,
+      absoluteCoefficient (M.ownKernel 0) (f ∘ amap (M.timeY (t n)) 0) (a, q)) atTop
+      (𝓝 (∑ _q ∈ hfin.toFinset, (0 : ℝ))) :=
+    tendsto_finsetSum hfin.toFinset fun q _ => hone q
+  rw [Finset.sum_const_zero] at h1
+  exact h1.congr fun n => (blockSum_eq_sum M P (f ∘ amap (M.timeY (t n)) 0) hfin).symm
 
 /-- 5.4 The end of the piece. The preconditions of the blocks are put together as in OpenAI's
 `saturated_correlation_zero` (OrbitCancellation, end of the file). Let `t n` go far away in the

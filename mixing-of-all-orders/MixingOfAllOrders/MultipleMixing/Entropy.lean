@@ -2,7 +2,7 @@
 Source: OpenAI, https://github.com/openai/math, commit d8a83e95f2784780115951f4e26343f0de305676,
 file lean/OAI/Dynamics/MultipleMixing/Entropy.lean, written for Lean and Mathlib 4.34.1.
 Apache License 2.0, see the file LICENSE.
-Changed here: this head, the module header and the names of the imports. No other line was changed.
+Changed here: this head, the module header and the names of the imports. Besides these, 3 places were repaired for Mathlib 4.37.0. No statement was changed.
 -/
 module
 
@@ -221,7 +221,6 @@ lemma randomEntropy_congr_ae {F G : Ω → A} (h : F =ᵐ[μ] G) : randomEntropy
   funext a
   apply measureReal_congr
   filter_upwards [h] with x hx
-  apply propext
   change F x = a ↔ G x = a
   rw [hx]
 
@@ -370,7 +369,6 @@ lemma randomConditionalEntropy_congr_ae {F F' : Ω → A} {G G' : Ω → B}
   funext b a
   apply measureReal_congr
   filter_upwards [hF,hG] with x hx hy
-  apply propext
   rw [hx,hy]
 end
 
@@ -795,7 +793,6 @@ lemma set_approx_iSup_completed (m : ℕ → MeasurableSpace Ω) (hm : ∀ n, m 
   rw [trim_measurableSet_eq hle (ht.symmDiff hrAll)] at hr
   have he' : s ∆ r =ᵐ[μ] t ∆ r := by
     filter_upwards [he] with x hx
-    apply propext
     simp only [Set.mem_symmDiff,hx]
   refine ⟨n,r,hn,?_⟩
   have her : μ.real (s ∆ r) = μ.real (t ∆ r) := measureReal_congr he'

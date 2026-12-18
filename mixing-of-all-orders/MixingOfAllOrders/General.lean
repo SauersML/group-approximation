@@ -43,9 +43,10 @@ lemma tendsto_prod_iff_real {ι I : Type*} [Fintype I] {l : Filter ι} {s : ι �
 lemma measure_iInter_of_subsingleton {I : Type*} [Fintype I] [Subsingleton I]
     {s : I → Ω → Ω} (hs : ∀ i, MeasurePreserving (s i) μ μ) {A : I → Set Ω}
     (hA : ∀ i, MeasurableSet (A i)) : μ (⋂ i, s i ⁻¹' A i) = ∏ i, μ (A i) := by
-  rcases isEmpty_or_nonempty I with h | ⟨i⟩
+  rcases isEmpty_or_nonempty I with h | hI
   · simp
-  · have h1 : (⋂ j, s j ⁻¹' A j) = s i ⁻¹' A i := by
+  · obtain ⟨i⟩ := hI
+    have h1 : (⋂ j, s j ⁻¹' A j) = s i ⁻¹' A i := by
       ext x
       rw [Set.mem_iInter]
       refine ⟨fun h => h i, fun h j => ?_⟩
@@ -150,7 +151,8 @@ lemma shift_code (hmul : ∀ g h, t (g * h) = t g ∘ t h) (A : I → Set Ω) (g
     shift g (code t A x) = code t A (t g x) := by
   funext h i
   have h1 : t (h * g) x = t h (t g x) := congrFun (hmul h g) x
-  simp only [shift_apply, code, h1]
+  simp only [shift_apply, code]
+  rw [decide_eq_decide, h1]
 
 lemma measurable_code (ht : ∀ g, Measurable (t g)) {A : I → Set Ω}
     (hA : ∀ i, MeasurableSet (A i)) : Measurable (code t A) := by
@@ -214,7 +216,7 @@ lemma tendsto_of_three_le_card [TopologicalSpace Γ] [IsTopologicalGroup Γ] [Co
   -- the system of codes
   have htm : ∀ g, Measurable (t g) := fun g => (ht g).measurable
   have hcode : Measurable (code t A) := measurable_code htm hA
-  have hshift : ∀ g, Measurable (shift (I := I) g) := fun g => (shift g).continuous.measurable
+  have hshift : ∀ g : Γ, Measurable (shift (I := I) g) := fun g => (shift g).continuous.measurable
   obtain ⟨ν, hν⟩ : ∃ ν, ν = μ.map (code t A) := ⟨_, rfl⟩
   haveI : IsProbabilityMeasure ν := by
     rw [hν]
@@ -222,17 +224,17 @@ lemma tendsto_of_three_le_card [TopologicalSpace Γ] [IsTopologicalGroup Γ] [Co
   have hνapp : ∀ B, MeasurableSet B → ν B = μ (code t A ⁻¹' B) := by
     intro B hB
     rw [hν, Measure.map_apply hcode hB]
-  have hνinv : ∀ g, MeasurePreserving (shift (I := I) g) ν ν := by
+  have hνinv : ∀ g : Γ, MeasurePreserving (shift (I := I) g) ν ν := by
     intro g
     refine ⟨hshift g, Measure.ext fun B hB => ?_⟩
     rw [Measure.map_apply (hshift g) hB, hνapp _ (hshift g hB), hνapp _ hB, code_preimage hmul,
       (ht g).measure_preimage (hcode hB).nullMeasurableSet]
-  have hνcont : ContinuousTime (fun g => ⇑(shift (I := I) g)) ν := by
+  have hνcont : ContinuousTime (fun g : Γ => ⇑(shift (I := I) g)) ν := by
     intro B hB
     rw [hνapp B hB]
     refine (hcont _ (hcode hB)).congr fun g => ?_
     rw [hνapp _ (hB.inter (hshift g hB)), Set.preimage_inter, code_preimage hmul]
-  have hνmix : MixingAlong (fun g => ⇑(shift (I := I) g)) ν F := by
+  have hνmix : MixingAlong (fun g : Γ => ⇑(shift (I := I) g)) ν F := by
     intro B C hB hC
     rw [hνapp B hB, hνapp C hC]
     refine (hmix _ _ (hcode hB) (hcode hC)).congr fun g => ?_

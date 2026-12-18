@@ -2,7 +2,7 @@
 Source: OpenAI, https://github.com/openai/math, commit d8a83e95f2784780115951f4e26343f0de305676,
 file lean/OAI/Dynamics/MultipleMixing/Tensors.lean, written for Lean and Mathlib 4.34.1.
 Apache License 2.0, see the file LICENSE.
-Changed here: this head, the module header and the names of the imports. Besides these, time is a
+Changed here: this head, the module header and the names of the imports. Besides these, 5 places were repaired for Mathlib 4.37.0. Besides these, time is a
 family of maps indexed by a group and no longer one map, and its continuity is part of every object.
 -/
 module
@@ -63,7 +63,7 @@ omit [SFinite μ] in
 lemma tensorLp_add_left (g g' : Lp ℂ 2 μ) (h : Lp ℂ 2 ν) :
     tensorLp (g + g') h = tensorLp g h + tensorLp g' h := by
   apply Lp.ext
-  have hf : Measure.QuasiMeasurePreserving Prod.fst (μ.prod ν) μ :=
+  have hf : QuasiMeasurePreserving Prod.fst (μ.prod ν) μ :=
     Measure.quasiMeasurePreserving_fst
   filter_upwards [coe_tensorLp (g + g') h, coe_tensorLp g h, coe_tensorLp g' h,
     Lp.coeFn_add (tensorLp g h) (tensorLp g' h), hf.ae (Lp.coeFn_add g g')]
@@ -75,7 +75,7 @@ omit [SFinite μ] in
 lemma tensorLp_smul_left (c : ℂ) (g : Lp ℂ 2 μ) (h : Lp ℂ 2 ν) :
     tensorLp (c • g) h = c • tensorLp g h := by
   apply Lp.ext
-  have hf : Measure.QuasiMeasurePreserving Prod.fst (μ.prod ν) μ :=
+  have hf : QuasiMeasurePreserving Prod.fst (μ.prod ν) μ :=
     Measure.quasiMeasurePreserving_fst
   filter_upwards [coe_tensorLp (c • g) h, coe_tensorLp g h,
     Lp.coeFn_smul c (tensorLp g h), hf.ae (Lp.coeFn_smul c g)] with p ha hb hc hd
@@ -87,7 +87,7 @@ omit [SFinite μ] in
 lemma tensorLp_add_right (g : Lp ℂ 2 μ) (h h' : Lp ℂ 2 ν) :
     tensorLp g (h + h') = tensorLp g h + tensorLp g h' := by
   apply Lp.ext
-  have hf : Measure.QuasiMeasurePreserving Prod.snd (μ.prod ν) ν :=
+  have hf : QuasiMeasurePreserving Prod.snd (μ.prod ν) ν :=
     Measure.quasiMeasurePreserving_snd
   filter_upwards [coe_tensorLp g (h + h'), coe_tensorLp g h, coe_tensorLp g h',
     Lp.coeFn_add (tensorLp g h) (tensorLp g h'), hf.ae (Lp.coeFn_add h h')]
@@ -99,7 +99,7 @@ omit [SFinite μ] in
 lemma tensorLp_smul_right (c : ℂ) (g : Lp ℂ 2 μ) (h : Lp ℂ 2 ν) :
     tensorLp g (c • h) = c • tensorLp g h := by
   apply Lp.ext
-  have hf : Measure.QuasiMeasurePreserving Prod.snd (μ.prod ν) ν :=
+  have hf : QuasiMeasurePreserving Prod.snd (μ.prod ν) ν :=
     Measure.quasiMeasurePreserving_snd
   filter_upwards [coe_tensorLp g (c • h), coe_tensorLp g h,
     Lp.coeFn_smul c (tensorLp g h), hf.ae (Lp.coeFn_smul c h)] with p ha hb hc hd
@@ -233,9 +233,9 @@ lemma tensorLp_indicator (A : Set X) (hA : MeasurableSet A) (B : Set Y) (hB : Me
       (indicatorConstLp 2 hB (measure_ne_top ν B) (1 : ℂ)) =
         indicatorConstLp 2 (hA.prod hB) (measure_ne_top (μ.prod ν) _) (1 : ℂ) := by
   apply Lp.ext
-  have hf : Measure.QuasiMeasurePreserving Prod.fst (μ.prod ν) μ :=
+  have hf : QuasiMeasurePreserving Prod.fst (μ.prod ν) μ :=
     Measure.quasiMeasurePreserving_fst
-  have hs : Measure.QuasiMeasurePreserving Prod.snd (μ.prod ν) ν :=
+  have hs : QuasiMeasurePreserving Prod.snd (μ.prod ν) ν :=
     Measure.quasiMeasurePreserving_snd
   filter_upwards [coe_tensorLp (indicatorConstLp 2 hA (measure_ne_top μ A) (1 : ℂ))
     (indicatorConstLp 2 hB (measure_ne_top ν B) (1 : ℂ)),

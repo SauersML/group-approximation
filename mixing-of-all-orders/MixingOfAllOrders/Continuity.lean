@@ -136,7 +136,8 @@ lemma ContinuousTime.tendsto_lintegral_simpleFunc (h : ContinuousTime t ν)
             exact ENNReal.ofReal_le_ofReal
               ((norm_sub_le _ _).trans (add_le_add (hC _) (hC _)))
         _ = (φ ⁻¹' {φ y} \ t g ⁻¹' (φ ⁻¹' {φ y})).indicator
-              (fun _ => ENNReal.ofReal (C + C)) y := (Set.indicator_of_mem hm _).symm
+              (fun _ => ENNReal.ofReal (C + C)) y :=
+            (Set.indicator_of_mem hm fun _ => ENNReal.ofReal (C + C)).symm
         _ ≤ _ := hs
   have hm : ∀ c, MeasurableSet (φ ⁻¹' {c} \ t g ⁻¹' (φ ⁻¹' {c})) := fun c =>
     (hA c).diff (ht g (hA c))
@@ -238,11 +239,15 @@ theorem ContinuousTime.of_generate (ht : ∀ g, MeasurePreserving (t g) ν ν)
   have htm : ∀ g, Measurable (t g) := fun g => (ht g).measurable
   have key : ∀ A, MeasurableSet A →
       MeasurableSet A ∧ Tendsto (fun g => ν (A \ t g ⁻¹' A)) (𝓝 1) (𝓝 0) := by
+    have hgen' : MeasurableSpace.generateFrom
+        {B | ∃ j, MeasurableSet[MeasurableSpace.comap (π j) inferInstance] B} =
+        ‹MeasurableSpace Y› :=
+      (MeasurableSpace.measurableSpace_iSup_eq
+        fun j => MeasurableSpace.comap (π j) inferInstance).symm.trans hgen
     intro A hA
     have hA' : MeasurableSet[MeasurableSpace.generateFrom
-        {B | ∃ j, MeasurableSet[MeasurableSpace.comap (π j) inferInstance] B}] A := by
-      rw [← MeasurableSpace.measurableSpace_iSup_eq, hgen]
-      exact hA
+        {B | ∃ j, MeasurableSet[MeasurableSpace.comap (π j) inferInstance] B}] A :=
+      hgen'.symm.le A hA
     refine MeasurableSpace.generateFrom_induction _
       (fun A _ => MeasurableSet A ∧ Tendsto (fun g => ν (A \ t g ⁻¹' A)) (𝓝 1) (𝓝 0))
       ?_ ?_ ?_ ?_ A hA'

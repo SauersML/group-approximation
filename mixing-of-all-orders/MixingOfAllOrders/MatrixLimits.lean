@@ -51,7 +51,7 @@ theorem exists_uniform_error (Φ : ℕ → V →ₗ[ℝ] W) (Φ₀ : V →ₗ[�
 /-- A pointwise bounded family of linear maps is bounded. -/
 theorem exists_uniform_bound {ι : Type*} (Ψ : ι → V →ₗ[ℝ] W)
     (h : ∀ v, ∃ C : ℝ, ∀ b, ‖Ψ b v‖ ≤ C) : ∃ K : ℝ, ∀ b v, ‖Ψ b v‖ ≤ K * ‖v‖ := by
-  haveI : CompleteSpace V := FiniteDimensional.complete ℝ V
+  have : CompleteSpace V := FiniteDimensional.completeSpace ℝ V
   obtain ⟨K, hK⟩ := banach_steinhaus (g := fun b => LinearMap.toContinuousLinearMap (Ψ b)) h
   exact ⟨K, fun b v => ((LinearMap.toContinuousLinearMap (Ψ b)).le_opNorm v).trans
     (mul_le_mul_of_nonneg_right (hK b) (norm_nonneg v))⟩
@@ -231,7 +231,7 @@ theorem conjLin_mul (u : Aˣ) (a b : A) : conjLin u (a * b) = conjLin u a * conj
   simp only [conjLin_apply, mul_assoc, Units.inv_mul_cancel_left]
 
 theorem conjLin_mul_left (u v : Aˣ) (a : A) : conjLin (u * v) a = conjLin u (conjLin v a) := by
-  simp only [conjLin_apply, Units.val_mul, mul_inv_rev, mul_assoc]
+  simp only [conjLin_apply, Units.val_mul, _root_.mul_inv_rev, mul_assoc]
 
 theorem conjLin_inv_apply (u : Aˣ) (a : A) : conjLin u⁻¹ (conjLin u a) = a := by
   rw [← conjLin_mul_left, inv_mul_cancel, conjLin_apply, inv_one, Units.val_one, one_mul, mul_one]
@@ -385,7 +385,7 @@ theorem exists_centralFor_tendsto_one (H : Subgroup Aˣ) (e : ℕ → Aˣ) (he :
   choose z hz hz' using hex
   refine ⟨z, hz, ?_⟩
   have h1 : Tendsto (fun b => ((w b : T) : A)) atTop (𝓝 ((one : T) : A)) :=
-    (continuous_subtype_val.tendsto one).comp hw
+    (continuous_subtypeVal.tendsto one).comp hw
   exact h1.congr' (hw0.mono fun b hb => hz' b hb)
 
 /-- `c` corrects the sequence `d`: up to factors in the centre of the algebra that `H` spans, `d b`
@@ -411,7 +411,7 @@ theorem exists_corrects (H : Subgroup Aˣ) (d : ℕ → Aˣ) (hd : ∀ b, d b �
     (hbdd : ∀ h ∈ H, ∃ C : ℝ, ∀ b, ‖conjLin (d b) (h : A)‖ ≤ C)
     (hbdd' : ∀ h ∈ H, ∃ C : ℝ, ∀ b, ‖conjLin (d b)⁻¹ (h : A)‖ ≤ C) :
     ∃ (φ : ℕ → ℕ) (c : Aˣ), StrictMono φ ∧ Corrects H (fun b => d (φ b)) c := by
-  haveI : CompleteSpace A := FiniteDimensional.complete ℝ A
+  have : CompleteSpace A := FiniteDimensional.completeSpace ℝ A
   let T : Submodule ℝ A := Subalgebra.toSubmodule (spanAlgebra H)
   obtain ⟨K, hK⟩ := exists_uniform_bound (fun b => (conjLin (d b)⁻¹).domRestrict T)
     fun v => exists_bound_conjLin hbdd' v.2
