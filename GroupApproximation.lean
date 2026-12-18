@@ -7991,6 +7991,7 @@ import GroupApproximation.Taut.Frame.Assembly
 import GroupApproximation.Taut.Frame.Chart
 import GroupApproximation.Taut.Frame.Coupling
 import GroupApproximation.Taut.Frame.Defs
+import GroupApproximation.Taut.Frame.Explicit
 import GroupApproximation.Taut.Frame.Interface
 import GroupApproximation.Taut.Frame.IsomBoundary
 import GroupApproximation.Taut.Frame.IsomGroup
