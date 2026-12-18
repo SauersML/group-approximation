@@ -113,7 +113,8 @@ theorem sum_le_of_two_sides {A : Finset ℤ} {f : ℤ → ℝ} {θ θ' ℓ G : �
       (ℓ ≤ θ' - y ∧ f y * (θ' - y) ^ (m + 2) ≤ G)) :
     ∑ y ∈ A, f y ≤ 4 * G / ℓ ^ (m + 1) := by
   classical
-  obtain ⟨P, hP⟩ : ∃ P : ℤ → Prop, P = fun y ↦ ℓ ≤ y - θ ∧ f y * (y - θ) ^ (m + 2) ≤ G := ⟨_, rfl⟩
+  obtain ⟨P, hP⟩ : ∃ P : ℤ → Prop, P = fun y : ℤ ↦
+      ℓ ≤ (y : ℝ) - θ ∧ f y * ((y : ℝ) - θ) ^ (m + 2) ≤ G := ⟨_, rfl⟩
   have h1 := sum_le_of_right (A := A.filter P) (f := f) (θ := θ) hℓ hG m fun y hy ↦ by
     have h2 := (Finset.mem_filter.1 hy).2
     rwa [hP] at h2

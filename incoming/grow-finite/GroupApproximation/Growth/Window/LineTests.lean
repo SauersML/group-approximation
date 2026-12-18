@@ -111,46 +111,63 @@ theorem tsum_sq_le (he : Even N) (hF : LocalClimb S D F) (hF' : LocalClimb S D F
 
 end LocalClimb
 
+/-- The differences of the two functions of each entry, with the times. -/
+def differences (L : List ((Front → ℝ) × (Front → ℝ) × ℝ)) : List ((Front → ℝ) × ℝ) :=
+  L.map fun e ↦ (fun f ↦ e.1 f - e.2.1 f, e.2.2)
+
+section Differences
+
+variable {S : Finset ℤ} {D : ℕ}
+
+theorem LocalClimb.test_sub {F F' : Front → ℝ} (hF : LocalClimb S D F) (hF' : LocalClimb S D F') :
+    (∀ f, |F f - F' f| ≤ 1) ∧ Line.Sees S fun f ↦ F f - F' f :=
+  ⟨hF.abs_sub_le_one hF', hF.sees_sub hF'⟩
+
 /-- What `ringsConverge` asks of the functions, for differences of such functions. -/
-theorem tests_differences {S : Finset ℤ} {D : ℕ}
-    {L : List ((Front → ℝ) × (Front → ℝ) × ℝ)}
+theorem tests_differences {L : List ((Front → ℝ) × (Front → ℝ) × ℝ)}
     (hL : ∀ e ∈ L, (LocalClimb S D e.1 ∧ LocalClimb S D e.2.1) ∧ 0 ≤ e.2.2) :
-    ∀ g ∈ L.map fun e ↦ (fun f ↦ e.1 f - e.2.1 f, e.2.2),
-      ((∀ f, |g.1 f| ≤ 1) ∧ Line.Sees S g.1) ∧ 0 ≤ g.2 := by
+    ∀ g ∈ differences L, ((∀ f, |g.1 f| ≤ 1) ∧ Line.Sees S g.1) ∧ 0 ≤ g.2 := by
   intro g hg
   obtain ⟨e, he, rfl⟩ := List.mem_map.1 hg
   obtain ⟨⟨h1, h2⟩, h3⟩ := hL e he
-  exact ⟨⟨h1.abs_sub_le_one h2, h1.sees_sub h2⟩, h3⟩
+  exact ⟨h1.test_sub h2, h3⟩
+
+theorem tests_all {F G : Front → ℝ} {l : List ((Front → ℝ) × ℝ)}
+    (hF : (∀ f, |F f| ≤ 1) ∧ Line.Sees S F) (hG : (∀ f, |G f| ≤ 1) ∧ Line.Sees S G)
+    (hl : ∀ g ∈ l, ((∀ f, |g.1 f| ≤ 1) ∧ Line.Sees S g.1) ∧ 0 ≤ g.2) :
+    ∀ E ∈ F :: G :: l.map Prod.fst, (∀ f, |E f| ≤ 1) ∧ Line.Sees S E := by
+  intro E hE
+  rcases List.mem_cons.1 hE with e | hE
+  · rw [e]
+    exact hF
+  rcases List.mem_cons.1 hE with e | hE
+  · rw [e]
+    exact hG
+  · obtain ⟨g, hg, e⟩ := List.mem_map.1 hE
+    rw [← e]
+    exact (hl g hg).1
+
+theorem LocalClimb.sub_eq_zero' {F F' : Front → ℝ} (hF : LocalClimb S D F) (hF' : LocalClimb S D F')
+    (f : Front) (hf : ((D : ℕ) : ℝ) < |((f 0 : ℤ) : ℝ)|) : F f - F' f = 0 := by
+  refine hF.sub_eq_zero hF' ?_
+  have h : ((D : ℤ) : ℝ) < ((|f 0| : ℤ) : ℝ) := by
+    rw [Int.cast_natCast, Int.cast_abs]
+    exact hf
+  exact Int.cast_lt.1 h
 
 /-- **The correlations of differences of such functions converge as the ring grows.** -/
-theorem climbs_converge {q : ℤ →₀ ℝ} (hq : ∀ v, 0 ≤ q v) {S : Finset ℤ} {D : ℕ}
-    {H H' G G' : Front → ℝ} {t : ℝ} {L : List ((Front → ℝ) × (Front → ℝ) × ℝ)}
-    (hH : LocalClimb S D H) (hH' : LocalClimb S D H') (ht : 0 ≤ t)
-    (hL : ∀ e ∈ L, (LocalClimb S D e.1 ∧ LocalClimb S D e.2.1) ∧ 0 ≤ e.2.2)
+theorem climbs_converge {q : ℤ →₀ ℝ} (hq : ∀ v, 0 ≤ q v) {F F' G G' : Front → ℝ} {t : ℝ}
+    {L : List ((Front → ℝ) × (Front → ℝ) × ℝ)} (hF : LocalClimb S D F) (hF' : LocalClimb S D F')
+    (ht : 0 ≤ t) (hL : ∀ e ∈ L, (LocalClimb S D e.1 ∧ LocalClimb S D e.2.1) ∧ 0 ≤ e.2.2)
     (hG : LocalClimb S D G) (hG' : LocalClimb S D G') :
     ∃ y : ℝ, ∀ ε > 0, ∃ N₀ : ℕ, ∀ (N : ℕ) [NeZero N], N₀ ≤ N → Even N →
       |(shapes N)⁻¹ * ∑' h : RingHeight N, Sign.chain (exclusionRings N q).gen
-        (pull N ((fun f ↦ H f - H' f, t) :: L.map fun e ↦ (fun f ↦ e.1 f - e.2.1 f, e.2.2)))
-          (fun h ↦ G (unroll h) - G' (unroll h)) h - y| ≤ ε := by
-  have h1 := tests_differences hL
-  have h2 : ∀ E ∈ (fun f ↦ H f - H' f) :: (fun f ↦ G f - G' f) ::
-      (L.map fun e ↦ (fun f ↦ e.1 f - e.2.1 f, e.2.2)).map Prod.fst,
-      (∀ f, |E f| ≤ 1) ∧ Line.Sees S E := by
-    intro E hE
-    rcases List.mem_cons.1 hE with rfl | hE
-    · exact ⟨hH.abs_sub_le_one hH', hH.sees_sub hH'⟩
-    rcases List.mem_cons.1 hE with rfl | hE
-    · exact ⟨hG.abs_sub_le_one hG', hG.sees_sub hG'⟩
-    · obtain ⟨g, hg, rfl⟩ := List.mem_map.1 hE
-      exact (h1 g hg).1
-  have h3 : ∀ f : Front, (D : ℝ) < |(f 0 : ℝ)| → H f - H' f = 0 := by
-    intro f hf
-    refine hH.sub_eq_zero hH' ?_
-    have h4 : ((D : ℤ) : ℝ) < ((|f 0| : ℤ) : ℝ) := by
-      rw [Int.cast_natCast, Int.cast_abs]
-      exact hf
-    exact Int.cast_lt.1 h4
-  exact ringsConverge_holds q hq S D 1 (fun f ↦ H f - H' f) (fun f ↦ G f - G' f) t
-    (L.map fun e ↦ (fun f ↦ e.1 f - e.2.1 f, e.2.2)) h2 h3 ht fun g hg ↦ (h1 g hg).2
+        (pull N ((fun f ↦ F f - F' f, t) :: differences L)) (fun h ↦ G (unroll h) - G' (unroll h)) h -
+          y| ≤ ε :=
+  ringsConverge_holds q hq S (D : ℝ) 1 (fun f ↦ F f - F' f) (fun f ↦ G f - G' f) t (differences L)
+    (tests_all (hF.test_sub hF') (hG.test_sub hG') (tests_differences hL)) (hF.sub_eq_zero' hF') ht
+    fun g hg ↦ (tests_differences hL g hg).2
+
+end Differences
 
 end GroupApproximation.Growth.Window

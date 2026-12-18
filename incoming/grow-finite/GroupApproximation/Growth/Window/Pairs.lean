@@ -168,6 +168,7 @@ theorem exists_flow_map (hR : Dual ν R R') (hRa : Summable fun h ↦ ν h * R a
   refine ⟨fun t ↦ NormedSpace.exp (t • T), fun s t e ↦ ?_, fun t e f h ↦ hT.rep_exp t h⟩
   have h1 : Commute (s • T) (t • T) := ((Commute.refl T).smul_left s).smul_right t
   change NormedSpace.exp (s • T) (NormedSpace.exp (t • T) e) = NormedSpace.exp ((s + t) • T) e
+  letI : NormedAlgebra ℚ (Sign.Pairs X →L[ℝ] Sign.Pairs X) := NormedAlgebra.restrictScalars ℚ ℝ _
   rw [add_smul, NormedSpace.exp_add_of_commute h1]
   rfl
 

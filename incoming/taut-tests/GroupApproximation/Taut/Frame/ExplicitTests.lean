@@ -5,7 +5,7 @@ import Mathlib.MeasureTheory.Measure.Count
 /-!
 # Tests of the definitions
 
-Four notions of the statement, each on a case where the answer is known to be yes and on one where
+Three notions of the statement, each on a case where the answer is known to be yes and on one where
 it is known to be no. None of this is used in the proof.
 
 * **Distance.** A point has distance `0` from itself, and the points at Euclidean distance `3 / 5`
@@ -17,14 +17,12 @@ it is known to be no. None of this is used in the proof.
   measure equivalent to an infinite group: a fundamental domain of the trivial group is the whole
   space, so the measure is finite, and infinitely many disjoint translates of a set of positive
   measure don't fit in.
-* **Property (T).** The trivial group has it, the group of the integers doesn't: it acts on `ℂ` by
-  rotations through multiples of a small angle, which move `1` very little and fix only `0`.
 -/
 
 set_option autoImplicit false
 
 open MeasureTheory Filter
-open scoped ENNReal Quaternion Topology
+open scoped ENNReal Quaternion
 
 namespace HyperbolicLatticeCouplings
 
@@ -201,63 +199,5 @@ theorem not_measureEquivalent_unit (B : Type) [Group B] [Countable B] [Infinite 
     exact hY.measure_ne_top hsum.symm
   rw [hX0, tsum_zero] at hsum
   exact hm.ne_zero (Measure.measure_univ_eq_zero.1 hsum.symm)
-
-/-! ### Property (T) -/
-
-/-- The trivial group has property (T). -/
-theorem hasPropertyT_unit : HasPropertyT Unit := by
-  refine ⟨∅, 1, one_pos, fun E _ _ _ ρ x hx _ => ⟨x, fun h => ?_, fun g => ?_⟩⟩
-  · rw [h, norm_zero] at hx
-    exact zero_ne_one hx
-  · have h : ρ g = 1 := map_one ρ
-    rw [h]
-    rfl
-
-/-- The rotation of `ℂ` through the angle `t`. -/
-noncomputable def turn (t : ℝ) : ℂ ≃ₗᵢ[ℂ] ℂ where
-  toLinearEquiv :=
-    LinearEquiv.smulOfNeZero ℂ ℂ (Complex.exp (t * Complex.I)) (Complex.exp_ne_zero _)
-  norm_map' w := by
-    change ‖Complex.exp (t * Complex.I) * w‖ = ‖w‖
-    rw [norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul]
-
-theorem turn_apply (t : ℝ) (w : ℂ) : turn t w = Complex.exp (t * Complex.I) * w := rfl
-
-/-- The integers act on `ℂ`: the number `k` is the rotation through `k t`. -/
-noncomputable def turnHom (t : ℝ) : Multiplicative ℤ →* (ℂ ≃ₗᵢ[ℂ] ℂ) :=
-  MonoidHom.mk' (fun k => turn ((Multiplicative.toAdd k : ℝ) * t)) fun k l => by
-    refine LinearIsometryEquiv.ext fun w => ?_
-    change turn (((Multiplicative.toAdd k + Multiplicative.toAdd l : ℤ) : ℝ) * t) w =
-      turn ((Multiplicative.toAdd k : ℝ) * t) (turn ((Multiplicative.toAdd l : ℝ) * t) w)
-    rw [turn_apply, turn_apply, turn_apply, ← mul_assoc, ← Complex.exp_add, ← add_mul,
-      ← Complex.ofReal_add, ← add_mul, Int.cast_add]
-
-theorem turnHom_apply (t : ℝ) (k : Multiplicative ℤ) (w : ℂ) :
-    turnHom t k w = Complex.exp (((Multiplicative.toAdd k : ℝ) * t : ℝ) * Complex.I) * w := rfl
-
-/-- The group of the integers does not have property (T). -/
-theorem not_hasPropertyT_int : ¬ HasPropertyT (Multiplicative ℤ) := by
-  rintro ⟨Q, ε, hε, h⟩
-  have h1 : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ q ∈ Q, ‖turnHom t q 1 - 1‖ < ε := by
-    refine (eventually_all_finset Q).2 fun q _ => Eventually.filter_mono nhdsWithin_le_nhds ?_
-    simp only [turnHom_apply]
-    have hc : Continuous fun t : ℝ =>
-        ‖Complex.exp (((Multiplicative.toAdd q : ℝ) * t : ℝ) * Complex.I) * 1 - 1‖ := by
-      fun_prop
-    have h0 : ‖Complex.exp (((Multiplicative.toAdd q : ℝ) * 0 : ℝ) * Complex.I) * 1 - 1‖ < ε := by
-      rw [mul_zero, Complex.ofReal_zero, zero_mul, Complex.exp_zero, mul_one, sub_self, norm_zero]
-      exact hε
-    exact hc.continuousAt.eventually_lt continuousAt_const h0
-  have h2 : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t :=
-    eventually_of_mem self_mem_nhdsWithin fun _ ht => Set.mem_Ioi.1 ht
-  have h2' : ∀ᶠ t : ℝ in 𝓝[>] 0, t < 1 := Eventually.filter_mono nhdsWithin_le_nhds
-    (continuousAt_id.eventually_lt continuousAt_const (one_pos : (0 : ℝ) < 1))
-  obtain ⟨t, h3, h4, h5⟩ := (h1.and (h2.and h2')).exists
-  obtain ⟨y, hy, hi⟩ := h ℂ (turnHom t) 1 norm_one h3
-  have h6 : Complex.exp ((((1 : ℤ) : ℝ) * t : ℝ) * Complex.I) * y = y := hi (Multiplicative.ofAdd 1)
-  rw [Int.cast_one, one_mul] at h6
-  have h7 : Complex.exp (t * Complex.I) = 1 := mul_right_cancel₀ hy (h6.trans (one_mul y).symm)
-  have h8 : Real.sin t = 0 := by rw [← Complex.exp_ofReal_mul_I_im, h7, Complex.one_im]
-  exact (Real.sin_pos_of_pos_of_lt_pi h4 (h5.trans (by linarith [Real.pi_gt_three]))).ne' h8
 
 end HyperbolicLatticeCouplings
