@@ -54,7 +54,7 @@ classification:
 
 sources:
   - title: Multiple correlations have exactly one invariant mean on every group
-    type: original-proof
+    type: other
     relationship: other
     contributors:
       - name: AI agents
@@ -62,6 +62,9 @@ sources:
           found the argument and wrote the Lean proof, the metadata and all text, directed by
           Sauers
     note: >-
+      The case k = 1, and the case k = 2 for amenable groups, were known and are not contributions of
+      this project; see the entries for Godement, for Ryll-Nardzewski and for Bergelson, McCutcheon and
+      Zhang below.
       The written proof was first committed to SauersML/group-approximation on 2026-12-16 at 23:18 UTC
       for countable groups (commit 09fa517ed344) and on 2026-12-17 at 18:06 UTC for all groups (commit
       c095d0ea12c3), both in research/multiple-averages-converge-for-every-countable-group.md.
@@ -102,7 +105,7 @@ sources:
     year: 1948
     type: paper
     location: "Trans. Amer. Math. Soc. 63 (1948), 1-84, Chapter III"
-    relationship: background
+    relationship: independently-proves
     note: >-
       The unique invariant mean on the matrix coefficients of unitary representations of a locally compact
       group, and so the case k = 1. Cited after U. Haagerup, S. Knudby and T. de Laat (arXiv:1412.3033,
@@ -113,7 +116,7 @@ sources:
     year: 1967
     type: paper
     location: "Proc. Fifth Berkeley Sympos. Math. Statist. and Probability (1967)"
-    relationship: background
+    relationship: independently-proves
     note: >-
       The weakly almost periodic functions on a locally compact group have exactly one invariant mean. This is
       the case k = 1, as Bergelson explains before the question; for the step from unitary representations
@@ -125,7 +128,7 @@ sources:
     year: 1997
     type: paper
     location: "Amer. J. Math. 119 (1997), no. 6, 1173-1211"
-    relationship: background
+    relationship: independently-proves
     note: >-
       The theorem is about countable amenable groups. The case k = 2 for amenable groups follows from it, as
       Bergelson writes beside the question. Read in part, in the author's copy.
