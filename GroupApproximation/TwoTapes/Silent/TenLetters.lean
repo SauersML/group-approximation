@@ -7,6 +7,10 @@ import Mathlib.Tactic.DeriveFintype
 /-!
 # The hotel with ten moves, and finitely many of its relations
 
+That there are groups which are not sofic, not hyperlinear and not MF is a theorem of R. Sauer and E. Schesler, with an
+appendix by F. Fournier-Facio (*Higher Brin-Thompson groups are Kazhdan*, arXiv:2610.09524, Theorem 1.4).  The finitely
+presented group of this file is another example, with another proof.
+
 The ten letters are the seven programs `f`, `f'`, `ι`, `f_+`, `f'_+`, `ι_+`, `z_+` of the hotel in `Unseen/Ten.lean`, the swap
 `σ` of room `*` with all other rooms, the swap `p` of room `*` with room `0`, and the switch `x` of a lamp in room `*`.
 `TenGroup n` is given by these letters and finitely many relations.  Everything that the proof uses about the rooms `1, …, n`

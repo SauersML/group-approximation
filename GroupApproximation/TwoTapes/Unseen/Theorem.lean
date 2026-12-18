@@ -4,6 +4,10 @@ import GroupApproximation.TwoTapes.Unseen.NotMF
 /-!
 # The theorem about the hotel and its corollary: Theorem 2 and Corollary 3
 
+That there are groups which are not sofic, not hyperlinear and not MF is a theorem of R. Sauer and E. Schesler, with an
+appendix by F. Fournier-Facio (*Higher Brin-Thompson groups are Kazhdan*, arXiv:2610.09524, Theorem 1.4).  Here are
+another group and another proof.
+
 `G = PaperGroup e` is the group of the ten moves of the hotel (`Words.lean`), and `flipSign e` is the move `c` that flips the
 sign.
 

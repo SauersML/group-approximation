@@ -5,6 +5,10 @@ import GroupApproximation.TwoTapes.Unseen.Seen
 /-!
 # The group of the hotel: no imitation sees the move that turns the coin
 
+That there are groups which are not sofic, not hyperlinear and not MF is a theorem of R. Sauer and E. Schesler, with an
+appendix by F. Fournier-Facio (*Higher Brin-Thompson groups are Kazhdan*, arXiv:2610.09524, Theorem 1.4).  Here are
+another group and another proof.
+
 `Unseen.PaperGroup e` is the group of the ten moves of the hotel in `Unseen/Words.lean`: the seven programs `f`, `f'`, `ι`, `f_+`,
 `f'_+`, `ι_+`, `z_+`, the swaps `σ` and `p₀`, and the switch `x` of the lamp `000…` in room `0`.  The move `c = Unseen.flipSign e`
 turns the coin.
