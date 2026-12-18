@@ -77,9 +77,11 @@ The bound for the angle between `e` and `Ae` is the known one for positive symme
 
 ## Names and versions on main
 
-- `what-can-decide-elastic-boundedness`: sha256 `6114ffca4bf5f2f9db8810cfe4a4ca7af32b9e27f9dfd87bc4553193db49623d`
+- `what-can-decide-elastic-boundedness`: sha256 `9ddd521d096f7c8342fce07f95ed39e824e292d4cd450f5e7d6f17f4e18fd4b3`
 - `what-can-decide-elastic-boundedness-proof`: sha256 `4b6ea9e18dada49e3abfbcf8e09878438ef5cd11c12d0223c2e04ca0640dabe5`
 
 Later on 18 December 2026 the claim pages `thin-held-sets-never-lengthen-displacements` and `what-can-decide-elastic-boundedness` got sentences that name a newer result: fields are bounded near held sets that lie in a plane or a smooth surface, `elastic-fields-stay-bounded-near-held-sets-in-surfaces`. No statement and no proof was changed there. This reviewer has not read these sentences.
 
 Later on 18 December 2026 credits were added on the claim pages: V. G. Maz'ya and B. A. Plamenevskii (1983) for domains with a piecewise smooth boundary, and on some of them M. Costabel, M. Dauge and R. Duduchava (2003) and J. M. Scott (2022); two pages say in more detail where earlier work was searched for. No statement and no proof was changed. This reviewer has not read the added credits.
+
+Later on 18 December 2026 one sentence was changed on the claim page `what-can-decide-elastic-boundedness`: the guess that the answer is yes for every `α > -0.90616...` was taken back, and the question is called open for the values in the table. No statement and no proof was changed. This reviewer has not read the new sentence.

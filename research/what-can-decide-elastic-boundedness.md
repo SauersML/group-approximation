@@ -36,7 +36,7 @@ Proof: `what-can-decide-elastic-boundedness-proof`.
 
 By `unbounded-elastic-fields-for-alpha-near-minus-one`, Theorem 1 of its proof, boundedness for one `α` would imply `|u| <= |e|` for every held body at every point, and one body and one point with `|u| > |e|` would refute it.
 
-**Guess.** The answer is yes for every `α > -0.90616...`.
+Earlier versions of this page guessed that the answer is yes for every `α > -0.90616...`. That is no longer our view. The question is open for the values in the table.
 
 ## What was tried and didn't decide it
 
