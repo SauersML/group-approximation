@@ -161,6 +161,19 @@ jobs:
                   print("stopped after 15 minutes", flush=True)
           PY
 
+      # An unfinished package has no compared theorem yet. So every declaration of its files is looked at.
+      - name: Check the axioms of all library files
+        if: ${{ needs.pick.outputs.mode == 'library' }}
+        timeout-minutes: 30
+        run: |
+          mapfile -t modules < <(git ls-files '*.lean' | grep / | sed 's|/|.|g; s|\.lean$||')
+          missing=0
+          for m in "${modules[@]}"; do
+            test -e ".lake/build/lib/lean/${m//.//}.olean" || { echo "the library build does not reach $m: no .olean"; missing=1; }
+          done
+          test "$missing" -eq 0
+          lake env lean -M 0 --run "$GITHUB_WORKSPACE/.github/palomar/LibraryAxioms.lean" "${modules[@]}"
+
       # For a package whose comparison below does not come to an end: every declaration behind the compared theorems is
       # checked by itself, with a limit, starting from an empty environment as in the comparison. Slow ones are named.
       - name: Find the declarations that are slow in the kernel
