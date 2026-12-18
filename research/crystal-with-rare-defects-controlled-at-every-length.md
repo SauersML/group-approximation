@@ -29,15 +29,22 @@ Up to lengths `exp(cκw²)` one can work with springs that never leave the well,
 6. **One lattice for the whole system.** *Wanted:* cut the springs off around one lattice, then remove clusters scale by scale. *Not defined:* while large defects are left there is no such lattice, and over long ways the directions of the crystal turn.
 7. **Swap instead of mix.** *Wanted:* exchange two samples with their true springs, taking the whole shape of one sample wherever a bond is stretched. *Blocks:* the map that keeps some clusters and swaps others is not a contraction when the clusters feel each other. And which clusters were kept must be readable from one new sample; near the threshold this costs an entropy linear in the difference of the samples, while everything that pays is quadratic.
 
-## What is left of the plan
+8. **An equilibrium in the well.** *Wanted:* with the defects held in place, the springs around them have an equilibrium in which no bond leaves the well. *False:* hold the crystal at distance `h` from a small group of particles, shift the group by `wh/2` and hold it there. This is possible with all bonds in the well, but at least energy a bond next to the group is strained by a multiple of `wh`. Replaced by the minimum of a convex energy, see below.
+9. **A held set that grows until its surroundings are quiet.** *Wanted:* true springs everywhere, a lattice only between two fixed parts of one shell. *Block:* the fixed set swallows balls with ordinary stretched bonds in them, and these would have to be summed exactly again.
+10. **A convex energy with bounded second derivatives** in the plan below. *Block:* the volume of a cell grows like the cube of its size, so an energy that grows like the square doesn't dominate it. The energy has to grow like the cube.
 
-Hold the outer and the inner part of one shell fixed at their true placements, cut the springs off only between them, let the fixed part grow until its surroundings are quiet at every scale, and use the exchange there. In outline this gives an induction over the scales with true springs. Open in it:
+## The plan now
 
-- **Rough edges.** Near a fixed set of irregular shape that is quiet at every scale, stretched bonds are as rare as elsewhere. Only sketched.
-- **An equilibrium in the well.** With the defects held in place, the springs around them have an equilibrium in which no bond leaves the well. If not, one can hold a few more particles, paid by elastic energy, for lengths up to about `exp(cκw²)`. Beyond that it is open.
-- **Stretched bonds on a strained torus**, summed exactly.
-- **Pieces of crystal in empty space:** the sum over inner clusters for a given outer surface.
+**In outline, checked by nobody yet.** The volume of the crystal between fixed particles does not depend on where the others are. So a constant pressure can be added to the energy at no cost. For one tetrahedron or octahedron of the fcc lattice, springs plus pressure times volume is convex near every rotation. Far from rotations, where no true sample goes, one may change it to something convex.
+
+This gives an energy that is convex for all placements, sees shapes only, and agrees with the springs on every true sample. A bond outside the well becomes a factor `1 - 1(out)`, which is never large. No lattice and no reference placement is needed when clusters are removed scale by scale.
+
+Open in it:
+
+- **One bulk bound.** With the defects held in place, the integral is at most that of the perfect crystal, times `exp(-(half the elastic energy) + C Σ_d N_d d^τ)`, where `N_d` is the number of cubes of side `d` that meet the defects. Shown so far only for springs that are close to linear.
+- **The exchange of insides** for an energy that grows like the cube.
+- **Pieces of crystal in empty space:** the same with the outer surface held from the first scale to the last.
 
 ## Used
 
-Friesecke, James and Müller (2002) and F. John (1961) for rigidity; John and Nirenberg for few bad bonds; Fröhlich and Spencer for removing isolated clusters scale by scale; Braun, Duong and Ortner (2020) for the entropy of one defect as a sum over sites. All quoted from memory.
+Friesecke and Theil (2002) and Conti, Dolzmann, Kirchheim and Müller (2006), who added a term with fixed boundary values to a lattice energy to find a convex lower bound; Friesecke, James and Müller (2002) and F. John (1961) for rigidity; Fröhlich and Spencer for removing isolated clusters scale by scale; Braun, Duong and Ortner (2020) for the entropy of one defect as a sum over sites. Quoted from memory, except that for the first two papers abstracts and excerpts were looked at.
