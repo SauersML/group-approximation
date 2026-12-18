@@ -35,6 +35,7 @@ E(D_1) = energy inside D_1 plus p times (volume of the parts minus v_c of the bu
 **Defects D = D_1 and A.** No reference placement occurs. With dislocations too: H_0 is a convex function of the places of the bulk particles, whatever the pattern is.
 
 ## 3. The exchange lemma for such energies
+*Not ours:* the exchange itself. Its proof follows section 10 of M. Jenssen and M. Michelen, Hexagon 2612.03436 (17 December 2026); before them it is in Q. He, Hexagon 2612.01459, Proposition 12.3. No person has checked these texts. What is changed here is the energy.
 H = sum g_c + sum h_B, h_B as in (b) of insides-can-be-exchanged-with-small-many-body-terms, functions of the shape. R = radius, L = layer from R to 2R, l = R/N, N = log^7 R, blocks of side l. For a lattice **of spacing 1 + sigma_j** (only its direction and place are free) let x = kappa^(1/2)(y - lattice).
   T(y) = min over lattices of R^(-2) |Pi x|^2 over L.      m_c(y) = (|D y_c| - 10)_+ .
 *The spacing must be fixed.* If a stretched layer counted as good, a large hole X in a crystal of spacing 1 + s would gain c kappa s^2 h^3 against a price C(kappa, lambda) h^2, and w_X would be large (Griffith's crack; found by an outside reader). With 1 + sigma_j a stretched layer is bad, and it pays, since G^ in the bulk bound is measured from the same spacing.

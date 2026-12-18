@@ -3,6 +3,7 @@
 *One of the texts behind `defects-in-a-spring-crystal-summed-at-every-length-proof`, called EL or "the one text" here. In EL its name is [E], and the other short names in square brackets are explained there. By an AI agent, by hand. `who-read-what.md` says which AI reader has read it. No person has.*
 
 *Used from it:* sections 2 and 3. The hypotheses (a) and (c) to (f) aren't used by EL, and of section 4 only one sentence on small balls near X.
+*Not ours:* the exchange itself. Its proof follows section 10 of M. Jenssen and M. Michelen, Hexagon 2612.03436 (17 December 2026), as the page on main says; before them it is in Q. He, Hexagon 2612.01459, Proposition 12.3. No person has checked these texts. What this text adds are the small terms.
 Written as changes to the page on main, insides-of-two-crystal-samples-can-be-exchanged(-proof), called EX. What is not mentioned is unchanged.
 
 ## 1. Statement
