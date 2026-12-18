@@ -1,8 +1,0 @@
-# grow-bound, 2026-12-18T00:27Z: Random growth: the variance of the height at the origin when heights only rise
-GroupApproximation.Growth.GrowthBound.Elementary GroupApproximation.Growth.Variance.sub_cube_le_tanh
-GroupApproximation.Growth.GrowthBound.Mean GroupApproximation.Growth.Variance.riseMean_opened_le
-GroupApproximation.Growth.GrowthBound.Cut GroupApproximation.Growth.Variance.riseMean_cut
-GroupApproximation.Growth.GrowthBound.Moments GroupApproximation.Growth.Variance.riseMean_exp
-GroupApproximation.Growth.GrowthBound.Concave GroupApproximation.Growth.Variance.concaveOn_rise
-GroupApproximation.Growth.GrowthBound.Second GroupApproximation.Growth.Variance.flat_le
-GroupApproximation.Growth.GrowthBound.Main GroupApproximation.Growth.Variance.growth_window GroupApproximation.Growth.Variance.growthBound

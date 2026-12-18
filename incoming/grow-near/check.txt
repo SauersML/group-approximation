@@ -1,4 +1,0 @@
-# grow-near, 2026-12-18T00:33Z: Growth: exclusion processes on long rings seen through a finite window
-GroupApproximation.Growth.Exact.Near GroupApproximation.Growth.Exact.exists_window
-GroupApproximation.Growth.Exact.WindowStart GroupApproximation.Growth.Exact.coin_window
-GroupApproximation.Growth.Exact.RingWindow GroupApproximation.Growth.Exact.ring_limit

@@ -1,7 +1,0 @@
-# strict-table, 2026-12-17T23:59Z: Diagrams of pasting shapes from finite tables
-GroupApproximation.StrictCat.Pieces Simpson.StrictCup.isEmpty_of_pieces
-GroupApproximation.StrictCat.OfCells Simpson.CellTable.push_eq Simpson.CellTable.cellCertificate_of_table
-GroupApproximation.StrictCat.Glob Simpson.Glob.good Simpson.Glob.exists_map
-GroupApproximation.StrictCat.Arrows Simpson.Part.exists_chMap
-GroupApproximation.StrictCat.OfParts Simpson.cellCertificate_of_parts
-GroupApproximation.StrictCat.BarArrowTable Simpson.Cells.Drawn.table

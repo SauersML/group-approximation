@@ -1,2 +1,0 @@
-# grow-agree, 2026-12-18T01:07Z: Growth: exclusion processes with different parameters agree on the large scale
-GroupApproximation.Growth.Exact.Exclusions GroupApproximation.Growth.Exact.tier_scale GroupApproximation.Growth.Exact.pairsLe_stages GroupApproximation.Growth.Exact.boxJ_trim_sub_le GroupApproximation.Growth.Exact.agree_zero GroupApproximation.Growth.Exact.exclusionsAgree

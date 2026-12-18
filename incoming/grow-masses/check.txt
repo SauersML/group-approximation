@@ -1,2 +1,0 @@
-# grow-masses, 2026-12-18T00:29Z: Growth: the mass of the fronts of a corner whose height at a place is close to a given one
-GroupApproximation.Growth.Exact.Masses GroupApproximation.Growth.Exact.mass_le
