@@ -7833,6 +7833,8 @@ import GroupApproximation.Taut.Minors.Statement
 import GroupApproximation.Taut.Model.Action
 import GroupApproximation.Taut.Model.Boost
 import GroupApproximation.Taut.Model.Busemann
+import GroupApproximation.Taut.Model.DeformSpace
+import GroupApproximation.Taut.Model.Frame
 import GroupApproximation.Taut.Model.Geodesic
 import GroupApproximation.Taut.Model.Group
 import GroupApproximation.Taut.Model.Linear
