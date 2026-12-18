@@ -717,7 +717,7 @@ theorem gr_le (hs : Small K θ l) {k : ℕ} (hk : k < n) {κ c : ℝ} (hκ : 0 �
   have hK := hs.params.K_large
   have hq2 := (inv_pow_bounds hK (k + 1)).2.2
   refine green_le hs.params (one_le_up_psi hs.double (k + 1))
-    ((up_two_le hs (Nat.succ_le_of_lt hk)).trans (ENNReal.ofReal_le_ofReal ?_)) hκ hc hκc s
+    ((up_two_le hs (h := k + 1) hk).trans (ENNReal.ofReal_le_ofReal ?_)) hκ hc hκc s
   have hq3 : 0 ≤ K⁻¹ ^ (k + 1 + 1) := (inv_pow_bounds hK (k + 1 + 1)).1.le
   have h1 := mul_le_mul_of_nonneg_right (show 384 * l ≤ 384 by linarith [hs.l_small]) hq3
   linarith
@@ -940,7 +940,8 @@ theorem energy_step (hs : Small K θ l) {k : ℕ} (hk : k < n) (L : ℕ) :
         θ / (nor K θ k * K ^ (k + 1)) *
           (cross (K ^ (k + 1)) (psi K θ k) t x + cross (K ^ (k + 1)) (psi K θ k) x t) at h1
     have h2 := mul_le_mul_of_nonneg_left
-      (factor_le hs k (add_pos (mass_pos (K := K) (θ := θ) k t) (mass_pos k x)).le)
+      (factor_le hs k (add_pos (mass_pos (K := K) (θ := θ) k t)
+        (mass_pos (K := K) (θ := θ) k x)).le)
       (abs_nonneg (psi K θ k x - psi K θ k t))
     rw [← hE] at h2
     rw [hT] at h1 h2

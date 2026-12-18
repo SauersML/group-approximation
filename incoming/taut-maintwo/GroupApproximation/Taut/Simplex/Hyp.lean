@@ -28,37 +28,6 @@ open Deform WordMetric
 variable {K : Type*} [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K] [IsHypScalar K]
   {n : ℕ} {Γ : Subgroup (hypGroup K n)} {N : ℕ}
 
-/-! ### Measurability of the centre of mass -/
-
-/-- A map that is continuous on `s` stays measurable after a measurable map into `s`. -/
-theorem measurable_comp_of_continuousOn {Ω E F : Type*} [MeasurableSpace Ω] [TopologicalSpace E]
-    [MeasurableSpace E] [OpensMeasurableSpace E] [TopologicalSpace F] [MeasurableSpace F]
-    [BorelSpace F] {f : E → F} {s : Set E} (hf : ContinuousOn f s) {g : Ω → E}
-    (hg : Measurable g) (hgs : ∀ ω, g ω ∈ s) : Measurable fun ω => f (g ω) := by
-  refine measurable_of_isOpen fun t ht => ?_
-  obtain ⟨u, hu, h⟩ := continuousOn_iff'.1 hf t ht
-  have h1 : (fun ω => f (g ω)) ⁻¹' t = g ⁻¹' u := by
-    ext ω
-    have h2 : g ω ∈ f ⁻¹' t ∩ s ↔ g ω ∈ u ∩ s := by rw [h]
-    exact ⟨fun h3 => (h2.1 ⟨h3, hgs ω⟩).1, fun h3 => (h2.2 ⟨h3, hgs ω⟩).1⟩
-  rw [h1]
-  exact hg hu.measurableSet
-
-/-- The centre of mass depends measurably on the points and the weights. -/
-theorem measurable_centre {E F G Δ Ω : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F]
-    [InnerProductSpace ℝ F] [Group G] [Group Δ] [Countable Δ] [MeasurableSpace Ω]
-    {P : Pairing E F} {A : Motions P G} {j : Δ →* G} (c : CentreMap A j N) {ζ : Ω → Δ → E}
-    {y : Ω → E} (hζ : ∀ γ, Measurable fun ω => ζ ω γ) (hy : Measurable y)
-    (hζb : ∀ ω γ, ζ ω γ ∈ ball (0 : E) 1) (hyb : ∀ ω, y ω ∈ ball (0 : E) 1) :
-    Measurable fun ω => c.S (ζ ω) (y ω) := by
-  haveI : ProperSpace E := FiniteDimensional.proper ℝ E
-  haveI : SecondCountableTopology E := inferInstance
-  have h1 : Measurable fun ω => (ζ ω, y ω) := (measurable_pi_iff.2 hζ).prodMk hy
-  have h2 := measurable_comp_of_continuousOn c.continuous h1
-    fun ω => mk_mem_prod (hζb ω) (hyb ω)
-  exact h2
-
 /-! ### The centre of mass in the chart -/
 
 omit [StarRing K] [InnerProductSpace ℝ K] [IsHypScalar K] in
@@ -128,16 +97,33 @@ theorem chartS_smul (ζ : Γ → Hyp K n) (g h : Γ) (y : V K n) :
     chart_smul (h : hypGroup K n) _
   rw [h2, chart_chartS, chart_chartS, h1, hypS_smul]
 
+/-- A map that is continuous on a set, after a measurable map into this set. -/
+theorem measurable_comp_of_continuousOn {α β E : Type*} [MeasurableSpace α] [TopologicalSpace β]
+    [MeasurableSpace β] [OpensMeasurableSpace β] [TopologicalSpace E] [MeasurableSpace E]
+    [BorelSpace E] {f : β → E} {s : Set β} (hf : ContinuousOn f s) {u : α → β} (hu : Measurable u)
+    (hs : ∀ a, u a ∈ s) : Measurable fun a => f (u a) :=
+  (continuousOn_iff_continuous_restrict.1 hf).measurable.comp (hu.subtype_mk (h := hs))
+
+/-- The same for a map of countably many points of a ball and one more. -/
+theorem measurable_of_continuousOn_balls {ι α E : Type*} [Countable ι] [MeasurableSpace α]
+    [NormedAddCommGroup E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E]
+    {F : (ι → E) → E → E} (hF : ContinuousOn (fun q : (ι → E) × E => F q.1 q.2)
+      ({ζ | ∀ γ, ζ γ ∈ ball (0 : E) 1} ×ˢ ball 0 1))
+    {u : α → ι → E} {v : α → E} (hu : ∀ γ, Measurable fun a => u a γ) (hv : Measurable v)
+    (hub : ∀ a γ, u a γ ∈ ball (0 : E) 1) (hvb : ∀ a, v a ∈ ball (0 : E) 1) :
+    Measurable fun a => F (u a) (v a) := by
+  have h1 : Measurable fun a => ((u a, v a) : (ι → E) × E) := (measurable_pi_iff.2 hu).prodMk hv
+  exact measurable_comp_of_continuousOn hF h1 fun a => Set.mk_mem_prod (hub a) (hvb a)
+
 theorem measurable_chartS [MeasurableSpace K] [BorelSpace K] [Countable Γ] {Ω : Type*}
     [MeasurableSpace Ω] {ζ : Ω → Γ → Hyp K n} (hζ : ∀ γ, Measurable fun ω => ζ ω γ) :
     Measurable fun p : Ω × V K n => chartS c (ζ p.1) p.2 := by
-  have h1 : ∀ γ, Measurable fun p : Ω × V K n => (ζ p.1 γ : V K n) := fun γ =>
-    Hyp.continuous_val.measurable.comp ((hζ γ).comp measurable_fst)
-  have h2 : Measurable fun p : Ω × V K n => (chart p.2 : V K n) :=
-    (Hyp.continuous_val.comp chart.continuous).measurable.comp measurable_snd
   have h3 : Measurable fun p : Ω × V K n => c.S (fun γ => ζ p.1 γ) (chart p.2 : V K n) :=
-    measurable_centre c (ζ := fun (p : Ω × V K n) γ => (ζ p.1 γ : V K n)) h1 h2
-      (fun _ _ => val_mem_ball _) fun _ => val_mem_ball _
+    measurable_of_continuousOn_balls (F := c.S) c.continuous
+      (u := fun (p : Ω × V K n) γ => (ζ p.1 γ : V K n)) (v := fun p : Ω × V K n => (chart p.2 : V K n))
+      (fun γ => Hyp.continuous_val.measurable.comp ((hζ γ).comp measurable_fst))
+      ((Hyp.continuous_val.comp chart.continuous).measurable.comp measurable_snd)
+      (fun p γ => val_mem_ball (ζ p.1 γ)) (fun p => val_mem_ball (chart p.2))
   have h4 : Measurable fun p : Ω × V K n => hypS c (ζ p.1) (chart p.2) :=
     Hyp.isOpenEmbedding_val.measurableEmbedding.measurable_comp_iff.1 h3
   exact chart.symm.continuous.measurable.comp h4
@@ -229,11 +215,13 @@ theorem exists_logCosh_family_le {S : Finset Γ} (hS : IsSymmetricGeneratingSet 
   haveI : IsIsometricSMul Γ (Hyp K n) := ⟨fun g => isometry_smul (Hyp K n) (g : hypGroup K n)⟩
   obtain ⟨C, hC, h⟩ := exists_dist_smul_le hS (0 : Hyp K n)
   refine ⟨C, hC, fun i X ω γ γ' => (logCosh_le_dist _ _).trans ?_⟩
-  have h1 := h (ret (Γ := Γ) i X (onSides i γ⁻¹ 1 • ω))⁻¹
-  have h2 := h (ret (Γ := Γ) i X (onSides i γ'⁻¹ 1 • ω))⁻¹
-  rw [wordNorm_inv hS] at h1 h2
+  have h1 : ∀ δ : Γ, dist (family (K := K) i X ω δ) (0 : Hyp K n) ≤
+      C * wordNorm (S : Set Γ) (ret i X (onSides i δ⁻¹ 1 • ω)) := fun δ => by
+    have h2 := h (ret i X (onSides i δ⁻¹ 1 • ω))⁻¹
+    rw [wordNorm_inv hS] at h2
+    exact h2
   rw [mul_add]
-  exact (dist_triangle_right _ _ (0 : Hyp K n)).trans (add_le_add h1 h2)
+  exact (dist_triangle_right _ _ (0 : Hyp K n)).trans (add_le_add (h1 γ) (h1 γ'))
 
 variable [MeasurableSpace Ω] {m : Measure Ω} {i : Bool} {X : Set Ω}
 
@@ -241,27 +229,25 @@ theorem measurable_family [Countable Γ] (hc : IsCoupling Γ Γ m) (hX : Measura
     Measurable fun ω => family (K := K) i X ω γ := by
   letI : MeasurableSpace Γ := ⊤
   have h1 : Measurable fun b : Γ => b⁻¹ • (0 : Hyp K n) := measurable_from_top
-  have h2 : Measurable (ret (Γ := Γ) i X) := measurable_ret hc.measurable_smul hX
-  have h3 : Measurable fun ω : Ω => onSides i γ⁻¹ 1 • ω := hc.measurable_smul _
-  exact h1.comp (h2.comp h3)
+  have h2 : Measurable fun ω => ret (Γ := Γ) i X (onSides i γ⁻¹ 1 • ω) :=
+    (measurable_ret hc.measurable_smul hX).comp (hc.measurable_smul (onSides i γ⁻¹ 1))
+  exact h1.comp h2
 
 theorem ae_family_smul [Countable Γ] (hc : IsCoupling Γ Γ m) (hX : IsSideDomain (Γ := Γ) m i X)
     (γ : Γ × Γ) : ∀ᵐ ω ∂m, family (K := K) i X (γ • ω) =
       fun δ => side (!i) γ • family (K := K) i X ω ((side i γ)⁻¹ * δ) := by
   filter_upwards [ae_ret_smul hc hX γ] with ω hω
   funext δ
-  change (ret (Γ := Γ) i X (onSides i δ⁻¹ 1 • γ • ω))⁻¹ • (0 : Hyp K n) = side (!i) γ •
-    (ret (Γ := Γ) i X (onSides i ((side i γ)⁻¹ * δ)⁻¹ 1 • ω))⁻¹ • (0 : Hyp K n)
-  rw [hω δ, mul_inv_rev, inv_inv, mul_smul]
+  rw [family, hω δ, mul_inv_rev, inv_inv, mul_smul, family]
 
 end Family
 
 open scoped ChartAction in
-/-- **Lemma 5.** For each side `i` of an integrable coupling of a torsion-free cocompact lattice
-with itself there are a fundamental domain `X` in `Ω` and a measurable family of smooth maps `S ω`
-of hyperbolic space, equivariant from side `i` to the other side, whose minors of every order are
-integrable over `X × D`, for every measurable `D` with compact closure. Here the space is read in
-the chart, with any `Space` whose frame is `frame`. -/
+/-- **Lemma 5.** For each side `i` of an integrable coupling of a torsion-free cocompact lattice with
+itself there are a fundamental domain `X` in `Ω` and a measurable family of smooth maps `S ω` of
+hyperbolic space, equivariant from side `i` to the other side, whose minors of every order are
+integrable over `X × D`, for every measurable `D` with compact closure. Here the space is read in the
+chart, with any `Space` whose frame is `frame`. -/
 theorem exists_integrable_family [MeasurableSpace K] [BorelSpace K]
     (𝓗 : Space (V K n) (Bdry K n)) (hL : ∀ y, (𝓗.L y : V K n →L[ℝ] V K n) = frame y)
     (hΓ : IsUniformLattice Γ) {Ω : Type*} [MeasurableSpace Ω] [MulAction (Γ × Γ) Ω]

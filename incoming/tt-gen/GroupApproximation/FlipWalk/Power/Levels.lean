@@ -178,9 +178,8 @@ theorem numbers_step {k : ℕ} {A Q V : ℝ} (hK : 1 ≤ K) (hA : exp 3 * K ^ 2 
   have h4 : exp ((k : ℝ) + 1 + 1) * exp (-((k : ℝ) + 1 + 1)) = 1 := by
     rw [← exp_add, add_neg_cancel, exp_zero]
   have hV0 : 0 < V := (exp_pos _).trans_le hV
-  have h5 : 1 ≤ exp ((k : ℝ) + 1 + 1) * V := by
-    rw [← h4]
-    exact mul_le_mul_of_nonneg_left hV (exp_pos _).le
+  have h5 : 1 ≤ exp ((k : ℝ) + 1 + 1) * V :=
+    h4.ge.trans (mul_le_mul_of_nonneg_left hV (exp_pos _).le)
   have h6 := mul_le_mul h3 hX zero_le_one (exp_pos _).le
   have h7 := mul_le_mul_of_nonneg_right h2 (zero_le_one.trans hX)
   have h8 : exp ((k : ℝ) + 1 + 1) * (K ^ 2) ^ (k + 1) ≤ 3 * (Q - 1) := by linarith
@@ -384,23 +383,18 @@ theorem moments (h0 : 0 ≤ θ) (h1 : θ ≤ 1) (hK : 12 ≤ K) (hc : 0 < c) (hl
       (fun i t => div_nonneg (psi_nonneg h0 h1 i t) (pow_pos hK0 _).le) hβ hY hpt hZ
       (fun h => mul_nonneg (mul_nonneg (by norm_num) hl.le) (hq _)) (fun i _ => ?_)
       (fun i hi => ?_) (fun i _ => ?_) (fun i _ => ?_) (fun i hi => ?_) L
-    · change 2 * (K⁻¹ ^ (i + 1) / 4) ≤ 1
-      linarith [hq' (i + 1)]
-    · change av (fun t => exp (-(pot K θ i t))) ≤ ENNReal.ofReal (1 - 2 * (K⁻¹ ^ (i + 1) / 4))
-      rw [show 1 - 2 * (K⁻¹ ^ (i + 1) / 4) = 1 - K⁻¹ ^ (i + 1) / 2 by ring]
+    · linarith [hq' (i + 1)]
+    · rw [show 1 - 2 * (K⁻¹ ^ (i + 1) / 4) = 1 - K⁻¹ ^ (i + 1) / 2 by ring]
       exact hdec i hi
-    · change 192 * l * K⁻¹ ^ (i + 1 + 1) ≤ K⁻¹ ^ (i + 1) / 4
-      have h2 : 192 * l * K⁻¹ ≤ 1 / 4 := by
+    · have h2 : 192 * l * K⁻¹ ≤ 1 / 4 := by
         have h3 := mul_le_mul hl1 hq1 hq0 (by norm_num)
         linarith
       have h3 := mul_le_mul_of_nonneg_right h2 (hq (i + 1))
       rw [pow_succ K⁻¹ (i + 1)]
       linarith
-    · change 16 * l * K⁻¹ ^ (i + 1) ≤ K⁻¹ ^ (i + 1) / 4
-      have h3 := mul_le_mul_of_nonneg_right hl1 (hq (i + 1))
+    · have h3 := mul_le_mul_of_nonneg_right hl1 (hq (i + 1))
       linarith
-    · change part (ex l K θ) (pot K θ) n i .nil ≤ K⁻¹ ^ (i + 1) / 4 * (16 * l * K⁻¹ ^ (i + 1))
-      refine (part_nil_le h0 h1 (by linarith) hl (by linarith) i hi).trans (le_of_eq ?_)
+    · refine (part_nil_le h0 h1 (by linarith) hl (by linarith) i hi).trans (le_of_eq ?_)
       rw [inv_pow]
       generalize K ^ (i + 1) = r
       ring

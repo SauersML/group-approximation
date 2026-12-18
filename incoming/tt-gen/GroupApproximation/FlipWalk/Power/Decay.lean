@@ -405,8 +405,8 @@ theorem decay_list (hp : Params K θ l) {v : BinaryTree Unit → ℝ} (hv : ∀ 
           have h1 : K⁻¹ ^ (j' + 1) = K ^ (m + 1) * q := by
             have h2 : K ^ (m + 1) * K⁻¹ ^ (m + 1) = 1 := by
               rw [← mul_pow, mul_inv_cancel₀ hK0.ne', one_pow]
-            rw [← hq, hm, show j' + (m + 1) + 1 = (m + 1) + (j' + 1) by omega, pow_add,
-              ← mul_assoc, h2, one_mul]
+            rw [← hq, hm, show j' + (m + 1) + 1 = (m + 1) + (j' + 1) by omega,
+              pow_add _ (m + 1) (j' + 1), ← mul_assoc, h2, one_mul]
           rw [h1]
           refine mul_le_mul_of_nonneg_right ?_ hqp.le
           have h3 : 1 + ((m + 1 : ℕ) : ℝ) * (K - 1) ≤ K ^ (m + 1) := by
@@ -549,7 +549,8 @@ theorem green_eq {v : BinaryTree Unit → ℝ} (hv : ∀ t, 0 ≤ v t) (k : ℕ)
     rw [lmean_succ, pow_succ', mul_assoc, ← mix_mul_left]
     congr 1
     refine mix_congr fun p => ?_
-    rw [mul_left_comm, ← lmean_mul_left]
+    rw [mul_left_comm, ← lmean_mul_left i (ENNReal.ofReal
+      (exp (-(putDrop (psi K θ k) s p / K ^ (k + 1))) * v p.2))]
     refine congrArg (ENNReal.ofReal κ ^ i * ·) (congrArg (lmean i) (funext fun L => ?_))
     rw [← ENNReal.ofReal_mul (mul_nonneg (exp_pos _).le (hv p.2)), far_cons, prodL, add_div,
       neg_add, exp_add]

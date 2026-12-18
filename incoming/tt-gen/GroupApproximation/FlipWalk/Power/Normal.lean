@@ -460,8 +460,8 @@ theorem decay_of (hp : Params K θ l) {k : ℕ} (hone : av (psi K θ k) = 1)
       _ ≤ 1 + ENNReal.ofReal (q ^ 2 / 2) * ENNReal.ofReal (38400 / l * K ^ k) :=
           add_le_add le_rfl (mul_le_mul' le_rfl hsq)
       _ = ENNReal.ofReal (1 + q ^ 2 / 2 * (38400 / l * K ^ k)) := by
-          rw [ENNReal.ofReal_add zero_le_one (by positivity), ENNReal.ofReal_one,
-            ENNReal.ofReal_mul (by positivity)]
+          rw [← ENNReal.ofReal_mul (by positivity),
+            ENNReal.ofReal_add zero_le_one (by positivity), ENNReal.ofReal_one]
   have h2 : q * (38400 / l * K ^ k) ≤ 1 := by
     have h3 := mul_le_mul_of_nonneg_right hp.K_ge (pow_nonneg hK0.le k)
     have h4 := mul_le_mul_of_nonneg_left h3 hq0

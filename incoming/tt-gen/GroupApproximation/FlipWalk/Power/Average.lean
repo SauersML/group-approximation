@@ -84,9 +84,7 @@ theorem avTo_succ_le_of_step {f u : BinaryTree Unit → ℝ} {v y : ℝ} {L : �
     (h : avTo L f ≤ ENNReal.ofReal y) : avTo (L + 1) f ≤ ENNReal.ofReal y := by
   have h2 : (0 : ℝ) ≤ 2⁻¹ := inv_nonneg.2 two_pos.le
   refine meanTo_succ_le_of_step (u := fun t => ENNReal.ofReal (u t)) (fun a b => ?_) hu ?_ h
-  · change ENNReal.ofReal (f (a △ b)) ≤ ENNReal.ofReal (f a) * ENNReal.ofReal (u b) +
-      ENNReal.ofReal (u a) * ENNReal.ofReal (f b) + ENNReal.ofReal (f a) * ENNReal.ofReal (f b)
-    rw [← ENNReal.ofReal_mul (hf0 a), ← ENNReal.ofReal_mul (hu0 a), ← ENNReal.ofReal_mul (hf0 a),
+  · rw [← ENNReal.ofReal_mul (hf0 a), ← ENNReal.ofReal_mul (hu0 a), ← ENNReal.ofReal_mul (hf0 a),
       ← ENNReal.ofReal_add (mul_nonneg (hf0 a) (hu0 b)) (mul_nonneg (hu0 a) (hf0 b)),
       ← ENNReal.ofReal_add (add_nonneg (mul_nonneg (hf0 a) (hu0 b)) (mul_nonneg (hu0 a) (hf0 b)))
         (mul_nonneg (hf0 a) (hf0 b))]
