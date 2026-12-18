@@ -1,8 +1,0 @@
-# simp-whole, 2026-12-18T02:16Z: The general Simpson conjecture as stated by S. Henry is false: the whole proof
-GroupApproximation.StrictCat.Poly.ConjectureFails GeneralSimpson.conjecture641IsFalse
-GroupApproximation.StrictCat.Poly.OrientalsQuillen GeneralSimpson.quillenPair_and_not_conjecture641
-GroupApproximation.StrictCat.Poly.OrientalsExist GeneralSimpson.isOrientals
-GroupApproximation.StrictCat.Poly.PolyNotAnEquivalence Simpson.Polygraph.not_isLocalizedEquivalence
-GroupApproximation.StrictCat.Poly.AnyOrientals GeneralSimpson.conjecture641IsFalse_of
-GroupApproximation.StrictCat.Poly.BridgePoly GeneralSimpson.Polygraph.fibrant_toLib_iff
-GroupApproximation.StrictCat.Poly.BridgeSSet GeneralSimpson.SSSet.fibrant_iff_kan
