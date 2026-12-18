@@ -1,7 +1,6 @@
 # Mixing of all orders for actions of groups (in work)
 
-Library files of an unfinished package, for a build on Lean and Mathlib 4.37.0. Nothing here is a claim: some proofs are still
-missing, and the files that build on them are here only to be compiled.
+Library files of an unfinished package, for a build on Lean and Mathlib 4.37.0. Nothing here is a claim yet.
 
 * **Source.** The folder `MixingOfAllOrders/MultipleMixing` and parts of `Defs`, `LimitLaws`, `Blocks` and `Core` come from OpenAI's
   formal proof that a mixing transformation which preserves a probability measure is mixing of all orders:

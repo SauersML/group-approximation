@@ -247,7 +247,7 @@ lemma tendsto_of_three_le_card [TopologicalSpace Γ] [IsTopologicalGroup Γ] [Co
       Finset.prod_congr rfl fun j _ => hνapp _ (hs j)
     rw [h1]
     refine (hrect J hJ (fun j => code t A ⁻¹' s j) fun j => hcode (hs j)).congr fun b => ?_
-    rw [hνapp _ (MeasurableSet.iInter fun j => hshift (d b j) (hs j)), Set.preimage_iInter]
+    rw [hνapp _ (MeasurableSet.iInter fun j : J => hshift (d b j) (hs j)), Set.preimage_iInter]
     simp only [code_preimage hmul]
   -- the functions
   have hcφ : ∀ j : I, Continuous fun c : Γ → I → Bool => if c 1 j then (1 : ℝ) else 0 := by
@@ -340,6 +340,7 @@ lemma tendsto_of_three_le_card [TopologicalSpace Γ] [IsTopologicalGroup Γ] [Co
             rw [hJ] at hj
             rw [hf1 j (Finset.ne_of_mem_erase hj), hφS]
           rw [Finset.prod_congr rfl h3, Finset.prod_ite_zero, Finset.prod_const_one]
+          exact if_congr Iff.rfl rfl rfl
         have m1 : (⋂ j, S b j).indicator (fun _ => (1 : ℝ)) y =
             if y ∈ S b i₀ ∧ ∀ j ∈ J, y ∈ S b j then (1 : ℝ) else 0 := by
           rw [Set.indicator_apply]
