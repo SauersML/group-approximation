@@ -171,7 +171,9 @@ Not checked: the sentence on the claim page about what was searched (I did not t
 
 ## Names and versions on main
 
-- `efficient-markov-couplings-in-every-triangle`: sha256 `e6fbd60edd5d510cfb3b221670d8d3c837a5464074ed3d163dc471106bf36e0b`
+- `efficient-markov-couplings-in-every-triangle`: sha256 `80a0c8cf49e9c5e16f0c80129ada8b78faf540520b1236c419a37b75cda669fe`
 - `efficient-markov-couplings-in-every-triangle-proof`: sha256 `b8ff1e08c42d4b5845a88284472bed6f7bf3fc0306511b37dc12ead58706b814`
 
-Both reviewers confirmed these versions. Neither checked what the claim page says about the searches.
+Both reviewers confirmed the proof in this version, and the claim page in its earlier version with the sha256 `e6fbd60edd5d510cfb3b221670d8d3c837a5464074ed3d163dc471106bf36e0b`. Neither checked what the claim page says about the searches.
+
+Added later on 17 December 2026 by the author of the proof: the claim page was changed once more, only in its account of the searches for earlier proofs (arXiv and MathOverflow have now been searched). The reviewers have not seen this change. The claim page now has the sha256 `80a0c8cf49e9c5e16f0c80129ada8b78faf540520b1236c419a37b75cda669fe`; the proof is unchanged.
