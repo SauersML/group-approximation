@@ -10,7 +10,7 @@ converge to their supremum `lineHeight K t z h` (`tendsto_lineHeight`), which is
 over all finite sets of clocks (`meanHeight_le_lineHeight`).
 
 The supremum does not see where the boxes lie, so all places of the line are alike
-(`lineHeight_shift`).  For the start `line u`, which is `u * x` at `x`, the mean raise of the height
+(`lineHeight_shift`).  For the start `line u`, which is `u * x` at `x`, the rise of the mean height
 is therefore the same number `lineMean K t u` at every place (`tendsto_line`).  In a large box the
 means are right up to one for all times up to `T` and all places up to `Z` at once
 (`eventually_good`).
@@ -307,7 +307,7 @@ theorem lineHeight_shift (hh : Admissible K h) (hK : 0 ≤ K) (ht : 0 ≤ t) (z 
 
 /-! ### Straight starts -/
 
-/-- The mean raise of the height up to the time `t` on the whole line, for the start `line u`. -/
+/-- The rise of the mean height up to the time `t` on the whole line, for the start `line u`. -/
 noncomputable def lineMean (K t u : ℝ) : ℝ :=
   lineHeight K t 0 (line u)
 
@@ -335,7 +335,7 @@ theorem lineMean_mem (hu : 0 ≤ u) (huK : u ≤ K) (ht : 0 ≤ t) :
   rw [h2, zero_add] at h1
   exact h1
 
-/-- The mean raise on the line grows with the time, at most at speed one. -/
+/-- The rise of the mean height on the line grows with the time, at most at speed one. -/
 theorem lineMean_time (hu : 0 ≤ u) (huK : u ≤ K) {t' : ℝ} (ht : 0 ≤ t) (htt : t ≤ t') :
     lineMean K t u ≤ lineMean K t' u ∧ lineMean K t' u ≤ lineMean K t u + (t' - t) :=
   lineHeight_time (admissible_line hu huK) (hu.trans huK) 0 ht htt
@@ -345,8 +345,8 @@ theorem meanHeight_line_le (hu : 0 ≤ u) (huK : u ≤ K) (ht : 0 ≤ t) (s : Fi
   rw [← lineHeight_line hu huK ht z]
   exact meanHeight_le_lineHeight (admissible_line hu huK) (hu.trans huK) ht s z
 
-/-- **For a straight start the mean raise in the boxes converges, and the limit is the same at every
-place.** -/
+/-- **For a straight start the rise of the mean height in the boxes converges, and the limit is the
+same at every place.** -/
 theorem tendsto_line (hu : 0 ≤ u) (huK : u ≤ K) (ht : 0 ≤ t) (z : ℤ) :
     Tendsto (fun n : ℕ ↦ meanHeight K (wide n) t z (line u)) atTop
       (𝓝 (u * (z : ℝ) + lineMean K t u)) := by

@@ -3,7 +3,7 @@ import GroupApproximation.KExclusion.Line.Boxes
 import GroupApproximation.KExclusion.Means
 
 /-!
-# K-exclusion: the mean number of crossings in a box is a mean height
+# K-exclusion: the mean number of crossings in a box is the rise of a mean height
 
 There are two descriptions of the process with the clocks of finitely many bonds.  In
 `KExclusion/Line` the clocks show times, and `crossings` counts the particles that have crossed a
@@ -11,9 +11,10 @@ bond.  In `KExclusion/Means` heights are moved by a list of rings, and `meanHeig
 these lists.
 
 If `h` is a height function whose steps are the numbers of particles at the start, then `h` plus the
-numbers of crossings is the height later on (`run_box_add`).  So the mean number of crossings is the
-mean height minus the height at the start (`integral_crossings`), and the mean number of crossings
-on the whole line is the limit of these differences in the boxes (`tendsto_meanHeight`).
+numbers of crossings is the height later on (`run_box_add`).  So the mean number of crossings up to
+the time `T` is the rise of the mean height up to `T`, which is the mean height at `T` minus the
+height at the start (`integral_crossings`).  For a fixed `T` the mean number of crossings on the
+whole line is the limit of these rises in the boxes (`tendsto_meanHeight`).
 -/
 
 set_option autoImplicit false
@@ -120,7 +121,8 @@ theorem run_box_add (hh : StepsOf η h) (s : Finset ℤ) (q : ℤ → ℝ) (l : 
 
 /-! ### The means -/
 
-/-- **The mean number of crossings with the clocks in `s` is the mean raise of the height.** -/
+/-- **The mean number of crossings up to the time `T`, with the clocks in `s`, is the rise of the
+mean height up to the time `T`.** -/
 theorem integral_crossings (hη : ∀ i, η i ≤ K) (hh : StepsOf η h) (s : Finset ℤ) (T : ℝ≥0)
     (z : ℤ) : ∫ ω, (crossings K η (s : Set ℤ) T z ω : ℝ) ∂law =
       meanHeight (K : ℝ) s T z h - h z := by
@@ -161,8 +163,9 @@ theorem integral_crossings (hη : ∀ i, η i ≤ K) (hh : StepsOf η h) (s : Fi
   rw [integral_congr_ae h2, h3] at h1
   linarith
 
-/-- **On the whole line the mean number of crossings is the limit of the mean raises of the height
-in the boxes.** -/
+/-- **On the whole line the mean number of crossings up to the time `T` is the limit of the rises of
+the mean height in the boxes.**  This is for a fixed time `T`; nothing is said here about large
+`T`. -/
 theorem tendsto_meanHeight (hη : ∀ i, η i ≤ K) (hh : StepsOf η h) (T : ℝ≥0) :
     Tendsto (fun n : ℕ ↦ meanHeight (K : ℝ) (Finset.Icc (-(n : ℤ)) n) T 0 h - h 0) atTop
       (𝓝 (∫ ω, (crossed K η T ω : ℝ) ∂law)) := by
