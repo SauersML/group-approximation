@@ -7989,6 +7989,7 @@ import GroupApproximation.Taut.Cayley.Skew
 import GroupApproximation.Taut.Cayley.Statement
 import GroupApproximation.Taut.Couplings.Choice
 import GroupApproximation.Taut.Couplings.Compose
+import GroupApproximation.Taut.Couplings.Conjugation
 import GroupApproximation.Taut.Couplings.Discrete
 import GroupApproximation.Taut.Couplings.Domain
 import GroupApproximation.Taut.Couplings.Ergodic
@@ -8044,6 +8045,7 @@ import GroupApproximation.Taut.Frame.IsomICC
 import GroupApproximation.Taut.Frame.IsomLattice
 import GroupApproximation.Taut.Frame.Main
 import GroupApproximation.Taut.Frame.MainTwo
+import GroupApproximation.Taut.Frame.Mostow
 import GroupApproximation.Taut.Frame.PlaneAllGroups
 import GroupApproximation.Taut.Frame.PlaneICC
 import GroupApproximation.Taut.Frame.PlaneMain
