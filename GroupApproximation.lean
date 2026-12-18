@@ -7565,6 +7565,7 @@ import GroupApproximation.Taut.Area.Pieces
 import GroupApproximation.Taut.Area.Statement
 import GroupApproximation.Taut.Area.Transfer
 import GroupApproximation.Taut.Boundary.Atoms
+import GroupApproximation.Taut.Boundary.Coupling
 import GroupApproximation.Taut.Boundary.Domain
 import GroupApproximation.Taut.Boundary.Ergodic
 import GroupApproximation.Taut.Boundary.Main
