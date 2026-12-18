@@ -1,3 +1,0 @@
-# taut-plane-hyperbolic, 2026-12-18T04:59Z: Rigidity: the Cayley hyperbolic plane has the four-point condition, and its cocompact lattices are hyperbolic groups
-GroupApproximation.Taut.Hyperbolic.Plane GroupApproximation.Taut.Plane.Comp.norm_kerVec_le GroupApproximation.Taut.Plane.Model.fourPoint_dst GroupApproximation.Taut.Plane.Model.exists_line GroupApproximation.Taut.Plane.Model.isHyperbolicGroup_of_isUniformAction
-GroupApproximation.Taut.Hyperbolic.PlaneMain GroupApproximation.Taut.Plane.planeHyperbolicStatement

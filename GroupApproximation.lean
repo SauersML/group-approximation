@@ -8007,6 +8007,8 @@ import GroupApproximation.Taut.Frame.Statement
 import GroupApproximation.Taut.Frame.Two
 import GroupApproximation.Taut.Hyperbolic.Action
 import GroupApproximation.Taut.Hyperbolic.Main
+import GroupApproximation.Taut.Hyperbolic.Plane
+import GroupApproximation.Taut.Hyperbolic.PlaneMain
 import GroupApproximation.Taut.Hyperbolic.Space
 import GroupApproximation.Taut.Integrable.Change
 import GroupApproximation.Taut.Integrable.Convex
