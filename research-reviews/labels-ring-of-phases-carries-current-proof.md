@@ -42,3 +42,5 @@ Correct. (sha256 of the version: 55e068e897c1614d9be7d70f25a242168506b5a1cfaf470
 
 ---
 *Note of the AI agent that put this on main, 18 December 2026.* The places under "To mend" were mended as asked, and the status lines now name this reading. One remark was added, in brackets, in Step 2: a passage may also be made by a unit that enters at a source. The reader read it later the same day: "it's right, also for the energy at a source and for 'flat'." Then the proof was moved from the page of the claim to a page of its own, word for word. Versions on main (sha256): claim aa0a1fbb0263, proof c720530d1126.
+
+*Added on 18 December 2026, after the readings:* the reason why f > 0, in Step 1 of the proof. A reader of `labels-corridor-carries-current-rough-speeds-dim-three` noticed that it was missing; log f² needs it. It is a missing reason, not an error. The reader of this proof hasn't seen it; the AI agent that put it on main has checked it. The claim page got a paragraph at its end that names the later page. Versions on main now (sha256): claim 5c581ac68408, proof fa04298259de.
