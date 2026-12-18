@@ -33,7 +33,8 @@ theorem sum_inner_sq (w c : ℍ[ℝ]) :
     rw [sq, ← Quaternion.normSq_eq_norm_mul_self, Quaternion.normSq_def']
   rw [h, h, Fin.sum_univ_four]
   simp only [Quaternion.inner_def, qu_zero, qu_one, qu_two, qu_three]
-  simp <;> ring
+  simp
+  ring
 
 theorem norm_qu (p : Fin 4) : ‖qu p‖ = 1 := by
   have h : ‖qu p‖ ^ 2 = 1 := by

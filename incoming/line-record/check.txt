@@ -1,0 +1,3 @@
+# line-record, 2026-12-18T04:59Z: The rings of finitely many Poisson clocks as a list: law, means for any set of states, rules with neighbours
+GroupApproximation.Growth.Line.Record GroupApproximation.Growth.Line.exists_record GroupApproximation.Growth.Line.IsRecord.law GroupApproximation.Growth.Line.IsRecord.mean
+GroupApproximation.Growth.Neighbours.Record GroupApproximation.Growth.Neighbours.integral_course_only

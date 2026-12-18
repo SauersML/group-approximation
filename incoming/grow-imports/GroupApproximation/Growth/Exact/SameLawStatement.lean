@@ -1,4 +1,5 @@
 import Mathlib.Topology.ContinuousMap.Bounded.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import GroupApproximation.Growth.Exact.RingBoxStatement
 
 /-!

@@ -1,27 +1,30 @@
-import GroupApproximation.Growth.Analytic.Tests
+import GroupApproximation.Growth.Analytic.Follow
+import GroupApproximation.Growth.Analytic.Mean
 import GroupApproximation.Growth.Window.RuleFront
 
 /-!
-# From growth with strong moves to exclusion processes of finite range, on rings
+# Exclusion processes of finite range follow growth at local minima, on rings
 
-`exclusion_limit` is a comparison and has two hypotheses that are not proved here: the limit for
-growth with strong moves, and that for each time the correlations of the mixtures of the two rules
-converge as the ring grows.  Let `p` be a jump
-law of finite range with positive drift whose symmetrised law is irreducible.  There is a window for
-which the following holds.  *If* the correlations of growth with strong moves in this window have a
-limit that does not depend on the rate of the strong moves, *then* the correlations of the exclusion
-process with jump law `p`, divided by its drift, have the same limit.
+`exclusion_follows_growth` is a comparison and has one hypothesis that is not proved here: that
+window moves do not matter in the limit.  Let `p` be a jump law of finite range with positive drift
+whose symmetrised law is irreducible.  There is a window for which the following holds.  *If* growth
+at local minima, with and without window moves at a fixed rate, has the same values of `J` in the
+limit, *then* the exclusion process with jump law `p`, divided by its drift, has in the limit the
+same correlations as growth at local minima.  A window move takes a uniform path with the same ends
+in one window.
 
-The limits are taken in two steps, first in the size of the ring and then in the time, along any two
-filters.  The hypothesis is stated for the quantity `J` with increasing test functions, the
-conclusion for the differences of such functions.
+There is one index for the size of the ring, the time and the test functions, and one filter.  No
+limit has to exist: the hypothesis and the conclusion say that a difference goes to zero.  The
+hypothesis is stated for the quantity `J` with increasing test functions, the conclusion for the
+differences of such functions.
 
-The proof puts together three things.  For a small part `k` of the exclusion process the quantity
-`J` lies between its values for growth with strong moves at two rates (`Statement.comparable`).  The
-correlation of differences is a finite sum of values of `J` with signs (`Rings.hasSum_diff`).  The
-correlations are bounded analytic functions of `k` in a complex neighbourhood of `[0, 1]` that does
-not depend on the size of the ring, so a limit for small `k` is the limit for `k = 1`
-(`Rings.tendsto_of_small_tests`).
+The proof puts together four things.  For growth with strong moves `J` lies between its values for
+growth with window moves at the same rate and for growth alone (`strong_between`).  For a small part
+`k` of the exclusion process `J` lies between its values for growth with strong moves at two rates
+(`Statement.comparable`).  The correlation of differences is a finite sum of values of `J` with
+signs (`Rings.hasSum_diff`).  The correlations are bounded analytic functions of `k` in a complex
+neighbourhood of `[0, 1]` that does not depend on the size of the ring, so what holds for small `k`
+holds for `k = 1` (`Rings.tendsto_sub_of_small_tests`).
 
 The Kardar-Parisi-Zhang limit for these processes was stated by J. Quastel and S. Sarkar,
 *Convergence of exclusion processes and the KPZ equation to the KPZ fixed point* (this part was
@@ -41,7 +44,7 @@ open Filter Topology
 
 namespace GroupApproximation.Growth.Window
 
-open Rings (diff pick sign words)
+open Rings (diff pick words)
 open Sign (Bdd Factor J)
 
 /-! ### Test functions with values between zero and one -/
@@ -74,84 +77,71 @@ theorem tests_pick {N : ℕ} {L : List ((RingHeight N → ℝ) × (RingHeight N 
   exact ⟨fun e he ↦ (h e he).1.factor, fun e he ↦ (h e he).1.mono, fun e he ↦ (h e he).1.nonneg,
     fun e he ↦ (h e he).2, hG.bdd, hG.mono, hG.nonneg, hGa⟩
 
-/-- One function that gives the limits wherever they exist. -/
-theorem exists_limits {τ κ ν : Type*} {lN : Filter ν} (F : τ → κ → ν → ℝ) :
-    ∃ Φ : τ → κ → ℝ, ∀ T k, (∃ y, Tendsto (F T k) lN (𝓝 y)) → Tendsto (F T k) lN (𝓝 (Φ T k)) := by
-  have h : ∀ T k, ∃ z, (∃ y, Tendsto (F T k) lN (𝓝 y)) → Tendsto (F T k) lN (𝓝 z) := by
-    intro T k
-    by_cases h1 : ∃ y, Tendsto (F T k) lN (𝓝 y)
-    · obtain ⟨y, hy⟩ := h1
-      exact ⟨y, fun _ ↦ hy⟩
-    · exact ⟨0, fun h2 ↦ absurd h2 h1⟩
-  choose Φ hΦ using h
-  exact ⟨Φ, hΦ⟩
-
 /-! ### The comparison -/
 
-/-- **If growth with strong moves has a limit, the exclusion process has the same one.**
+/-- Growth at local minima is the exclusion process in which particles jump one step at rate one. -/
+theorem gen_exclusion_single {N : ℕ} [NeZero N] (hN : 2 < N) :
+    (exclusionRings N (Finsupp.single 1 1)).gen = grow N := by
+  rw [gen_exclusion (r := 1) (q := Finsupp.single 1 1) hN fun v h ↦ natAbs_le_of_single h le_rfl]
+  exact LinearMap.ext fun G ↦ funext fun h ↦ (grow_eq hN G h).symm
 
-For `p` there are a window with `m` inner sites and a least size `N₀`.  The rings have the sizes
-`size i > N₀`, and `T` stands for the time.  For each `T` and `i` there are test functions: the
-first difference is `H - H'`, the list `L` has the other ones with their times, the last one is `G -
-G'`. All of them are differences of increasing functions between `0` and `1`.  The number `c T` is
-the scale.  In this order the hypotheses are:
+/-- **If window moves do not matter in the limit, the exclusion process follows growth.**
+
+For `p` there are a window with `m` inner sites and a least size `N₀`.  For each index `i` there are
+a ring of size `size i > N₀` and test functions: the first difference is `H - H'`, the list `L` has
+the other ones with their times, the last one is `G - G'`.  All of them are differences of
+increasing functions between `0` and `1`.  The number `c i` is the scale.  The sums are over all
+heights with weight `1`; `c i` contains the factor that makes them means.  In this order the
+hypotheses are:
 
 * the sizes, the signs and the conditions on the test functions,
-* `c T` times the norms of the first and of the last difference in `ℓ²` is bounded,
-* for each mixture of the two rules the correlation has a limit in `i`,
-* **the limit for growth with strong moves**: for every rate `M' ≥ 0` and every choice `w` of the
-  test functions, `c T * J` is close to `j w`, or to `j' w` with `G'` in the place of `G`, for late
-  `T` and then late `i`.  These numbers do not depend on `M'`.
+* `c i` times the norms of the first and of the last difference in `ℓ²` is bounded for late `i`,
+* **window moves do not matter**: for every rate `M' ≥ 0` and every choice `w` of the test functions
+  `c i` times the difference of `J` for growth without and with window moves at rate `M'` goes to
+  zero, with `G` and with `G'` in the last place.
 
-Then the correlations of the exclusion process have limits `Ψ T` in `i`, and `Ψ T` converges in `T`
-to the sum of the numbers `j w - j' w` with signs. -/
-theorem exclusion_limit {p : ℤ →₀ ℝ} (hp : ∀ v, 0 ≤ p v) (hd : 0 < Loops.drift p)
+Then `c i` times the difference of the correlations of the exclusion process and of growth goes to
+zero. -/
+theorem exclusion_follows_growth {p : ℤ →₀ ℝ} (hp : ∀ v, 0 ≤ p v) (hd : 0 < Loops.drift p)
     (hirr : Loops.SymmIrreducible p) :
-    ∃ m N₀ : ℕ, ∀ {τ ν : Type*} {lT : Filter τ} {lN : Filter ν} [lT.NeBot] [lN.NeBot]
-      {size : ν → ℕ} [∀ i, NeZero (size i)] {n : ℕ} {c : τ → ℝ} {M : ℝ}
-      {H H' : τ → ∀ i, RingHeight (size i) → ℝ} {t : τ → ν → ℝ}
-      {L : τ → ∀ i, List ((RingHeight (size i) → ℝ) × (RingHeight (size i) → ℝ) × ℝ)}
-      {G G' : τ → ∀ i, RingHeight (size i) → ℝ} {j j' : List Bool → ℝ},
-      (∀ i, N₀ < size i) → (∀ T, 0 ≤ c T) → (∀ T i, (L T i).length = n) →
-      (∀ T i, ∀ e ∈ (H T i, H' T i, t T i) :: L T i, (Climbs e.1 ∧ Climbs e.2.1) ∧ 0 ≤ e.2.2) →
-      (∀ T i, Climbs (G T i) ∧ Climbs (G' T i)) →
-      (∀ T i, (Summable fun h ↦ G T i h - front h) ∧ Summable fun h ↦ G' T i h - front h) →
-      (∀ T i, (Summable fun h ↦ (H T i - H' T i) h ^ 2) ∧
-        Summable fun h ↦ (G T i - G' T i) h ^ 2) →
-      (∀ᶠ T in lT, ∀ᶠ i in lN, c T *
-        (√(∑' h, (H T i - H' T i) h ^ 2) * √(∑' h, (G T i - G' T i) h ^ 2)) ≤ M) →
-      (∀ᶠ T in lT, ∀ k ∈ Set.Icc (0 : ℝ) 1, ∃ y, Tendsto (fun i ↦ c T *
-        ∑' h, Sign.chain
-          ((strongRule (size i) m).blend (exclusionRings (size i) ((Loops.drift p)⁻¹ • p)) k).gen
-          (diff ((H T i, H' T i, t T i) :: L T i)) (G T i - G' T i) h) lN (𝓝 y)) →
+    ∃ m N₀ : ℕ, ∀ {ι : Type*} {l : Filter ι} [l.NeBot] {size : ι → ℕ} [∀ i, NeZero (size i)]
+      {n : ℕ} {c : ι → ℝ} {M : ℝ} {H H' : ∀ i, RingHeight (size i) → ℝ} {t : ι → ℝ}
+      {L : ∀ i, List ((RingHeight (size i) → ℝ) × (RingHeight (size i) → ℝ) × ℝ)}
+      {G G' : ∀ i, RingHeight (size i) → ℝ},
+      (∀ i, N₀ < size i) → (∀ i, 0 ≤ c i) → (∀ i, (L i).length = n) →
+      (∀ i, ∀ e ∈ (H i, H' i, t i) :: L i, (Climbs e.1 ∧ Climbs e.2.1) ∧ 0 ≤ e.2.2) →
+      (∀ i, Climbs (G i) ∧ Climbs (G' i)) →
+      (∀ i, (Summable fun h ↦ G i h - front h) ∧ Summable fun h ↦ G' i h - front h) →
+      (∀ i, (Summable fun h ↦ (H i - H' i) h ^ 2) ∧ Summable fun h ↦ (G i - G' i) h ^ 2) →
+      (∀ᶠ i in l, c i * (√(∑' h, (H i - H' i) h ^ 2) * √(∑' h, (G i - G' i) h ^ 2)) ≤ M) →
       (∀ M' : ℝ, 0 ≤ M' → ∀ w ∈ words (n + 1),
-        Tendsto (fun e : τ × ν ↦ c e.1 * J (fun _ ↦ 1) front
-          (grow (size e.2) + M' • total (size e.2) (strong m - 1))
-          (pick w ((H e.1 e.2, H' e.1 e.2, t e.1 e.2) :: L e.1 e.2)) (G e.1 e.2))
-          (lT.curry lN) (𝓝 (j w)) ∧
-        Tendsto (fun e : τ × ν ↦ c e.1 * J (fun _ ↦ 1) front
-          (grow (size e.2) + M' • total (size e.2) (strong m - 1))
-          (pick w ((H e.1 e.2, H' e.1 e.2, t e.1 e.2) :: L e.1 e.2)) (G' e.1 e.2))
-          (lT.curry lN) (𝓝 (j' w))) →
-      ∃ Ψ : τ → ℝ,
-        (∀ᶠ T in lT, Tendsto (fun i ↦ c T *
-          ∑' h, Sign.chain (exclusionRings (size i) ((Loops.drift p)⁻¹ • p)).gen
-            (diff ((H T i, H' T i, t T i) :: L T i)) (G T i - G' T i) h) lN (𝓝 (Ψ T))) ∧
-        Tendsto Ψ lT (𝓝 ((words (n + 1)).map fun w ↦ sign w * (j w - j' w)).sum) := by
+        Tendsto (fun i ↦ c i *
+          (J (fun _ ↦ 1) front (grow (size i)) (pick w ((H i, H' i, t i) :: L i)) (G i) -
+            J (fun _ ↦ 1) front (grow (size i) + M' • total (size i) (meanMat m - 1))
+              (pick w ((H i, H' i, t i) :: L i)) (G i))) l (𝓝 0) ∧
+        Tendsto (fun i ↦ c i *
+          (J (fun _ ↦ 1) front (grow (size i)) (pick w ((H i, H' i, t i) :: L i)) (G' i) -
+            J (fun _ ↦ 1) front (grow (size i) + M' • total (size i) (meanMat m - 1))
+              (pick w ((H i, H' i, t i) :: L i)) (G' i))) l (𝓝 0)) →
+      Tendsto (fun i ↦
+        c i * ∑' h, Sign.chain (exclusionRings (size i) ((Loops.drift p)⁻¹ • p)).gen
+            (diff ((H i, H' i, t i) :: L i)) (G i - G' i) h -
+          c i * ∑' h, Sign.chain (grow (size i)) (diff ((H i, H' i, t i) :: L i)) (G i - G' i) h)
+        l (𝓝 0) := by
   obtain ⟨m, N₀, ε, C, C', k₁, hε, hC, hC', hk₁, hcomp⟩ := comparable_holds p hp hd hirr
-  refine ⟨m, N₀, ?_⟩
-  intro τ ν lT lN _ _ size _ n c M H H' t L G G' j j' hsize hc hn hL hG hGa hsq hM hex hstrong
+  refine ⟨m, max N₀ (m + 2), ?_⟩
+  intro ι l _ size _ n c M H H' t L G G' hsize' hc hn hL hG hGa hsq hM hwindow
+  have hsize : ∀ i, m + 2 < size i := fun i ↦ (le_max_right _ _).trans_lt (hsize' i)
+  have hN : ∀ i, m + 1 < size i := fun i ↦ Nat.lt_of_succ_lt (hsize i)
+  have hN' : ∀ i, 2 < size i := fun i ↦ (Nat.le_add_left 2 m).trans_lt (hsize i)
   have hq : ∀ v, 0 ≤ ((Loops.drift p)⁻¹ • p) v := by
     intro v
     rw [Finsupp.smul_apply, smul_eq_mul]
     exact mul_nonneg (inv_nonneg.2 hd.le) (hp v)
-  have h := fun i ↦ hcomp (size i) (hsize i) ((Loops.drift p)⁻¹ • p) rfl
-  -- the limits in the size of the ring, as one function
-  obtain ⟨Φ, hΦ⟩ := exists_limits (lN := lN) fun (T : τ) (k : ℝ) (i : ν) ↦ c T *
-    ∑' h, Sign.chain
-      ((strongRule (size i) m).blend (exclusionRings (size i) ((Loops.drift p)⁻¹ • p)) k).gen
-      (diff ((H T i, H' T i, t T i) :: L T i)) (G T i - G' T i) h
-  have hlim := hex.mono fun T hT k hk ↦ hΦ T k (hT k hk)
+  have h := fun i ↦ hcomp (size i) ((le_max_left _ _).trans_lt (hsize' i))
+    ((Loops.drift p)⁻¹ • p) rfl
+  have hgen : ∀ i, (exclusionRings (size i) (Finsupp.single 1 1)).gen = grow (size i) := fun i ↦
+    gen_exclusion_single (hN' i)
   -- the squeeze for small `k`
   have hk₂ : 0 < min k₁ (1 / (1 + C')) := lt_min hk₁ (one_div_pos.2 (by linarith))
   have hrates : ∀ k ∈ Set.Icc (0 : ℝ) (min k₁ (1 / (1 + C'))),
@@ -161,59 +151,64 @@ theorem exclusion_limit {p : ℤ →₀ ℝ} (hp : ∀ v, 0 ≤ p v) (hd : 0 < L
       (le_div_iff₀ (by linarith)).1 (hk.2.trans (min_le_right _ _))
     have h2 : 0 ≤ C' * k := mul_nonneg hC'.le hk.1
     exact ⟨hk.2.trans (min_le_left _ _), by linarith, by linarith⟩
-  have key : ∀ (F : τ → ∀ i, RingHeight (size i) → ℝ) (z : ℝ) (w : List Bool),
-      (∀ T i, Tests (pick w ((H T i, H' T i, t T i) :: L T i)) (F T i)) →
-      (∀ M' : ℝ, 0 ≤ M' → Tendsto (fun e : τ × ν ↦ c e.1 * J (fun _ ↦ 1) front
-        (grow (size e.2) + M' • total (size e.2) (strong m - 1))
-        (pick w ((H e.1 e.2, H' e.1 e.2, t e.1 e.2) :: L e.1 e.2)) (F e.1 e.2))
-        (lT.curry lN) (𝓝 z)) →
-      ∀ k ∈ Set.Icc (0 : ℝ) (min k₁ (1 / (1 + C'))),
-        Tendsto (fun e : τ × ν ↦ c e.1 * J (fun _ ↦ 1) front
-          ((strongRule (size e.2) m).blend
-            (exclusionRings (size e.2) ((Loops.drift p)⁻¹ • p)) k).gen
-          (pick w ((H e.1 e.2, H' e.1 e.2, t e.1 e.2) :: L e.1 e.2)) (F e.1 e.2))
-          (lT.curry lN) (𝓝 z) := by
-    intro F z w hF hz k hk
+  have key : ∀ (F : ∀ i, RingHeight (size i) → ℝ) (w : List Bool),
+      (∀ i, Tests (pick w ((H i, H' i, t i) :: L i)) (F i)) →
+      (∀ M' : ℝ, 0 ≤ M' → Tendsto (fun i ↦ c i *
+        (J (fun _ ↦ 1) front (grow (size i)) (pick w ((H i, H' i, t i) :: L i)) (F i) -
+          J (fun _ ↦ 1) front (grow (size i) + M' • total (size i) (meanMat m - 1))
+            (pick w ((H i, H' i, t i) :: L i)) (F i))) l (𝓝 0)) →
+      ∀ k ∈ Set.Icc (0 : ℝ) (min k₁ (1 / (1 + C'))), Tendsto (fun i ↦ c i *
+        (J (fun _ ↦ 1) front (exclusionRings (size i) (Finsupp.single 1 1)).gen
+            (pick w ((H i, H' i, t i) :: L i)) (F i) -
+          J (fun _ ↦ 1) front ((strongRule (size i) m).blend
+            (exclusionRings (size i) ((Loops.drift p)⁻¹ • p)) k).gen
+            (pick w ((H i, H' i, t i) :: L i)) (F i))) l (𝓝 0) := by
+    intro F w hF hz k hk
     obtain ⟨h1, h2, h3⟩ := hrates k hk
-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le (hz _ h3) (hz _ h2) (fun e ↦ ?_) fun e ↦ ?_
-    · exact mul_le_mul_of_nonneg_left
-        ((h e.2).2.2.2 k hk.1 h1 _ _ (hF e.1 e.2)).1 (hc e.1)
-    · exact mul_le_mul_of_nonneg_left
-        ((h e.2).2.2.2 k hk.1 h1 _ _ (hF e.1 e.2)).2 (hc e.1)
-  have hmain := Rings.tendsto_of_small_tests (lT := lT) (lN := lN)
+    have hb := fun i ↦ (h i).2.2.2 k hk.1 h1 _ _ (hF i)
+    simp only [hgen]
+    refine squeeze_zero (fun i ↦ ?_) (fun i ↦ ?_) (hz _ h3)
+    · exact mul_nonneg (hc i)
+        (sub_nonneg.2 ((hb i).2.trans (strong_between (hN i) (hN' i) h2 (hF i)).2))
+    · exact mul_le_mul_of_nonneg_left (sub_le_sub_left
+        ((strong_between (hN i) (hN' i) h3 (hF i)).1.trans (hb i).1) _) (hc i)
+  have hmain := Rings.tendsto_sub_of_small_tests (l := l)
     (A := fun i ↦ strongRule (size i) m) (A' := fun i ↦ strongBack (size i) m)
     (B := fun i ↦ exclusionRings (size i) ((Loops.drift p)⁻¹ • p))
     (B' := fun i ↦ exclusionBack (size i) ((Loops.drift p)⁻¹ • p))
+    (R := fun i ↦ exclusionRings (size i) (Finsupp.single 1 1))
+    (R' := fun i ↦ exclusionBack (size i) (Finsupp.single 1 1))
     (D := fun i ↦ raiseEnergy (size i)) (M := M)
     (a := fun i ↦ (front : RingHeight (size i) → ℝ)) (n := n) (H := H) (H' := H') (t := t)
-    (L := L) (G := G) (G' := G') (c := c) (Φ := Φ) (j := j) (j' := j')
-    (fun i ↦ (h i).1) (fun i ↦ (h i).2.1) (fun i ↦ strongRule_nonneg)
-    (fun i ↦ exclusionRings_nonneg hq) hε hC
+    (L := L) (G := G) (G' := G') (c := c)
+    (fun i ↦ (h i).1) (fun i ↦ (h i).2.1)
+    (fun i ↦ isAdjoint_exclusion (r := 1) (q := Finsupp.single 1 1) (hN' i)
+      fun _ h1 ↦ natAbs_le_of_single h1 le_rfl)
+    (fun i ↦ strongRule_nonneg) (fun i ↦ exclusionRings_nonneg hq)
+    (fun i ↦ exclusionRings_nonneg single_nonneg) hε hC
     (fun i F hF ↦ ((h i).2.2.1 F hF).1) (fun i F hF ↦ ((h i).2.2.1 F hF).2.1)
-    (fun i F hF ↦ ((h i).2.2.1 F hF).2.2) (fun i k ↦ summable_blend_front _ m k) hn
-    (fun T i ↦ (hL T i _ List.mem_cons_self).2)
-    (fun T i e he ↦ ⟨(hL T i e (List.mem_cons_of_mem _ he)).2,
-      (hL T i e (List.mem_cons_of_mem _ he)).1.1.abs_sub_le
-        (hL T i e (List.mem_cons_of_mem _ he)).1.2⟩)
-    (fun T i e he ↦ ⟨(hL T i e he).1.1.factor, (hL T i e he).1.2.factor⟩)
-    (fun T i ↦ (hG T i).1.bdd) (fun T i ↦ (hG T i).2.bdd)
-    (fun T i ↦ by simpa only [one_mul] using (hGa T i).1)
-    (fun T i ↦ by simpa only [one_mul] using (hGa T i).2)
-    (fun T i ↦ (hsq T i).1) (fun T i ↦ (hsq T i).2)
-    (hM.mono fun T h1 ↦ h1.mono fun i h2 ↦ by rwa [abs_of_nonneg (hc T)]) hlim hk₂
-    (fun k hk w hw ↦ key G (j w) w (fun T i ↦ tests_pick (hL T i) (hG T i).1 (hGa T i).1 w)
-      (fun M' hM' ↦ (hstrong M' hM' w hw).1) k hk)
-    (fun k hk w hw ↦ key G' (j' w) w (fun T i ↦ tests_pick (hL T i) (hG T i).2 (hGa T i).2 w)
-      (fun M' hM' ↦ (hstrong M' hM' w hw).2) k hk)
+    (fun i F hF ↦ ((h i).2.2.1 F hF).2.2) (fun i k ↦ summable_blend_front _ m k)
+    (fun i ↦ summable_gen_front _ (c := 2) fun e g ↦ abs_jumpPath_sub_le e.1 e.2.1 g 0) hn
+    (fun i ↦ (hL i _ List.mem_cons_self).2)
+    (fun i e he ↦ ⟨(hL i e (List.mem_cons_of_mem _ he)).2,
+      (hL i e (List.mem_cons_of_mem _ he)).1.1.abs_sub_le
+        (hL i e (List.mem_cons_of_mem _ he)).1.2⟩)
+    (fun i e he ↦ ⟨(hL i e he).1.1.factor, (hL i e he).1.2.factor⟩)
+    (fun i ↦ (hG i).1.bdd) (fun i ↦ (hG i).2.bdd)
+    (fun i ↦ by simpa only [one_mul] using (hGa i).1)
+    (fun i ↦ by simpa only [one_mul] using (hGa i).2)
+    (fun i ↦ (hsq i).1) (fun i ↦ (hsq i).2)
+    (hM.mono fun i h1 ↦ by rwa [abs_of_nonneg (hc i)]) hk₂
+    (fun k hk w hw ↦ key G w (fun i ↦ tests_pick (hL i) (hG i).1 (hGa i).1 w)
+      (fun M' hM' ↦ (hwindow M' hM' w hw).1) k hk)
+    (fun k hk w hw ↦ key G' w (fun i ↦ tests_pick (hL i) (hG i).2 (hGa i).2 w)
+      (fun M' hM' ↦ (hwindow M' hM' w hw).2) k hk)
     1 ⟨zero_le_one, le_rfl⟩
-  refine ⟨fun T ↦ Φ T 1, ?_, hmain⟩
   -- for `k = 1` the mixture is the exclusion process
   have e : ∀ i, ((strongRule (size i) m).blend
       (exclusionRings (size i) ((Loops.drift p)⁻¹ • p)) 1).gen =
         (exclusionRings (size i) ((Loops.drift p)⁻¹ • p)).gen := fun i ↦ by
     rw [Rings.blend_gen, sub_self, zero_smul, zero_add, one_smul]
-  filter_upwards [hlim] with T hT
-  have h1 := hT 1 ⟨zero_le_one, le_rfl⟩
-  simpa only [e] using h1
+  simpa only [e, hgen] using hmain
 
 end GroupApproximation.Growth.Window

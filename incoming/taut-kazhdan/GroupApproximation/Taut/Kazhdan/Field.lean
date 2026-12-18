@@ -55,19 +55,21 @@ theorem mem_test {φ : Col n → ℝ} :
 theorem Test.contDiff (φ : Test n) : ContDiff ℝ ∞ φ.1 := (mem_test.1 φ.2).1
 
 theorem Test.differentiableAt (φ : Test n) (c : Col n) : DifferentiableAt ℝ φ.1 c :=
-  (φ.contDiff.differentiable (by simp)) c
+  (contDiff_infty_iff_fderiv.1 (Test.contDiff φ)).1 c
 
 theorem Test.differentiableAt_fderiv (φ : Test n) (c : Col n) :
     DifferentiableAt ℝ (fderiv ℝ φ.1) c :=
-  ((φ.contDiff.fderiv_right (m := ∞) le_rfl).differentiable (by simp)) c
+  (contDiff_infty_iff_fderiv.1 (contDiff_infty_iff_fderiv.1 (Test.contDiff φ)).2).1 c
 
 theorem der_mem (L : Col n →L[ℝ] Col n) (φ : Test n) :
     (fun c => -fderiv ℝ φ.1 c (L c)) ∈ Test n := by
   obtain ⟨R, hR⟩ := (mem_test.1 φ.2).2
   refine mem_test.2
-    ⟨((φ.contDiff.fderiv_right (m := ∞) le_rfl).clm_apply L.contDiff).neg, R, fun c hc => ?_⟩
+    ⟨((contDiff_infty_iff_fderiv.1 (Test.contDiff φ)).2.clm_apply L.contDiff).neg, R,
+      fun c hc => ?_⟩
+  have ho : IsOpen {d : Col n | R < ‖d 0‖} := isOpen_lt continuous_const (continuous_apply 0).norm
   have h1 : φ.1 =ᶠ[𝓝 c] fun _ => (0 : ℝ) := by
-    filter_upwards [(isOpen_lt continuous_const (continuous_apply 0).norm).mem_nhds hc] with d hd
+    filter_upwards [ho.mem_nhds hc] with d hd
     exact hR d hd
   rw [h1.fderiv_eq]
   simp
@@ -83,11 +85,10 @@ def der : (Col n →L[ℝ] Col n) →ₗ[ℝ] Test n →ₗ[ℝ] Test n :=
       rw [map_smul, smul_neg])
     (fun L φ ψ => Subtype.ext <| funext fun c => by
       change -fderiv ℝ (φ.1 + ψ.1) c (L c) = -fderiv ℝ φ.1 c (L c) + -fderiv ℝ ψ.1 c (L c)
-      rw [fderiv_add (φ.differentiableAt c) (ψ.differentiableAt c), ContinuousLinearMap.add_apply,
-        neg_add])
+      rw [fderiv_add (Test.differentiableAt φ c) (Test.differentiableAt ψ c), add_apply, neg_add])
     (fun a L φ => Subtype.ext <| funext fun c => by
       change -fderiv ℝ (a • φ.1) c (L c) = a • -fderiv ℝ φ.1 c (L c)
-      rw [fderiv_const_smul (φ.differentiableAt c), ContinuousLinearMap.smul_apply, smul_neg])
+      rw [fderiv_const_smul (Test.differentiableAt φ c), smul_apply, smul_neg])
 
 theorem der_apply (L : Col n →L[ℝ] Col n) (φ : Test n) (c : Col n) :
     (der L φ).1 c = -fderiv ℝ φ.1 c (L c) := rfl
@@ -101,10 +102,10 @@ theorem fderiv_der (M : Col n →L[ℝ] Col n) (φ : Test n) (c v : Col n) :
     fderiv ℝ (der M φ).1 c v =
       -(fderiv ℝ (fderiv ℝ φ.1) c v (M c) + fderiv ℝ φ.1 c (M v)) := by
   have h1 : HasFDerivAt (der M φ).1 _ c :=
-    ((φ.differentiableAt_fderiv c).hasFDerivAt.clm_apply (M.hasFDerivAt (x := c))).neg
+    ((Test.differentiableAt_fderiv φ c).hasFDerivAt.clm_apply (M.hasFDerivAt (x := c))).neg
   rw [h1.fderiv]
-  simp only [ContinuousLinearMap.neg_apply, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
+  simp only [neg_apply, add_apply, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.flip_apply]
   rw [add_comm]
 
 /-- The derivatives along linear vector fields are a representation of the bracket. -/
@@ -112,7 +113,8 @@ theorem der_comm (L M : Col n →L[ℝ] Col n) (φ : Test n) :
     der L (der M φ) - der M (der L φ) = der (br L M) φ := by
   refine Subtype.ext (funext fun c => ?_)
   change (der L (der M φ)).1 c - (der M (der L φ)).1 c = _
-  have h1 : ContDiffAt ℝ 2 φ.1 c := φ.contDiff.contDiffAt.of_le (mod_cast le_top)
+  have h1 : ContDiffAt ℝ 2 φ.1 c := by
+    exact_mod_cast (contDiff_infty.1 (Test.contDiff φ) 2).contDiffAt
   have h2 := (h1.isSymmSndFDerivAt minSmoothness_of_isRCLikeNormedField.le).eq (L c) (M c)
   rw [der_apply, der_apply, der_apply, fderiv_der, fderiv_der, h2, br_apply, map_sub]
   ring
@@ -181,12 +183,12 @@ theorem br_br (i j k : Fin n) (y z t : ℍ[ℝ]) :
         (if i = j then mv k (t * (star y * z - star z * y)) else 0) := by
   refine ContinuousLinearMap.ext fun c => funext fun m => ?_
   rw [br_apply]
-  simp only [ContinuousLinearMap.sub_apply, Pi.sub_apply, ite_clm_apply]
+  simp only [sub_apply, Pi.sub_apply, ite_clm_apply]
   refine Fin.cases ?_ (fun m => ?_) m
-  · simp only [mv_zero, mv_succ, br_mv_zero, br_mv_succ, star_mul, star_sub, star_star,
+  · simp only [mv_zero, br_mv_zero, br_mv_succ, star_mul, star_sub, star_star,
       eq_comm (a := k) (b := i), eq_comm (a := k) (b := j)]
     split_ifs <;> noncomm_ring
-  · simp only [mv_zero, mv_succ, br_mv_zero, br_mv_succ]
+  · simp only [mv_succ, br_mv_zero, br_mv_succ]
     split_ifs <;> noncomm_ring
 
 /-! ### The function `b (‖c 0‖ ^ 2)` -/
@@ -250,12 +252,13 @@ theorem IsProfile.differentiable (hb : IsProfile b) : Differentiable ℝ b :=
 
 theorem der_base_apply (hb : IsProfile b) (L : Col n →L[ℝ] Col n) (c : Col n) :
     (der L (base hb)).1 c = -(deriv b (‖c 0‖ ^ 2) * (2 * inner ℝ (c 0) (L c 0))) := by
-  rw [der_apply, fderiv_eq_of_line ((base hb).differentiableAt c)
+  rw [der_apply, fderiv_eq_of_line (Test.differentiableAt (base hb) c)
     (hasDerivAt_profile_line hb.differentiable c (L c))]
 
 theorem inner_im_mul (y z w : ℍ[ℝ]) : inner ℝ w ((star y * z - star z * y) * w) = 0 := by
   rw [Quaternion.inner_def]
-  simp <;> ring
+  simp
+  ring
 
 /-- The brackets of the part `𝔭` kill the function `b (‖c 0‖ ^ 2)`. -/
 theorem der_br_base (hb : IsProfile b) (i j : Fin n) (y z : ℍ[ℝ]) :
@@ -317,7 +320,7 @@ theorem der_der_base_apply (hb : IsProfile b) (L : Col n →L[ℝ] Col n) (c : C
     simp only [zero_smul, add_zero] at h6
     rw [h5]
     exact h6
-  rw [der_apply, fderiv_eq_of_line ((der L (base hb)).differentiableAt c) h4,
+  rw [der_apply, fderiv_eq_of_line (Test.differentiableAt (der L (base hb)) c) h4,
     real_inner_self_eq_norm_sq]
   ring
 

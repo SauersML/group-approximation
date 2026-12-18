@@ -45,7 +45,8 @@ instance : Nontrivial Octonion := ⟨⟨cayleyModel.one, 0, fun h => by
 
 namespace IsPlaneLattice
 
-variable {Γ : Type*} [Group Γ] [MulAction Γ Tangent] (hΓ : IsPlaneLattice Γ)
+variable [MeasurableSpace Tangent] [BorelSpace Tangent] {Γ : Type*} [Group Γ]
+  [MulAction Γ Tangent] (hΓ : IsPlaneLattice Γ)
 
 /-- The embedding of a lattice of the plane in the isometry group. -/
 noncomputable def toIsom : Γ →* CayleyIsom := Model.isomHom (M := cayleyModel) hΓ.dist_eq
@@ -68,8 +69,8 @@ theorem isLattice_and_stronglyICC : Countable Γ ∧
   exact ⟨inferInstance, fun μ _ => IsomGroup.isLattice_range ha μ, Model.stronglyICC_isomHom ha⟩
 
 /-- A coupling that is given by isometries has an equivariant map to the isometry group. -/
-theorem exists_isTautening [MeasurableSpace Tangent] [BorelSpace Tangent] {Ω : Type*}
-    [MeasurableSpace Ω] [MulAction (Γ × Γ) Ω] {m : Measure Ω} (h : IsGivenByPlaneIsometries Γ m) :
+theorem exists_isTautening {Ω : Type*} [MeasurableSpace Ω] [MulAction (Γ × Γ) Ω] {m : Measure Ω}
+    (h : IsGivenByPlaneIsometries Γ m) :
     ∃ Φ : Ω → CayleyIsom, Couplings.IsTautening hΓ.toIsom m Φ := by
   letI : MulAction Γ cayleyModel.Point := MulAction.compHom cayleyModel.Point hΓ.toIsom
   haveI : IsIsometricSMul Γ cayleyModel.Point := ⟨fun g => (hΓ.toIsom g).isometry⟩

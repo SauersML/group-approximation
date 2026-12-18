@@ -1,0 +1,5 @@
+# grow-analytic, 2026-12-18T04:59Z: Growth, the analytic part: one filter for size and time, and a scale that depends on both
+GroupApproximation.Growth.Analytic.Main GroupApproximation.Growth.Analytic.vitali GroupApproximation.Growth.Analytic.contracts GroupApproximation.Growth.Analytic.stripIsDomain GroupApproximation.Growth.Analytic.nonpositiveInStrip GroupApproximation.Growth.Analytic.energyOfKernel GroupApproximation.Growth.Analytic.chainComparison GroupApproximation.Growth.Analytic.fromSmallToAll
+GroupApproximation.Growth.Analytic.Tests GroupApproximation.Growth.Rings.chain_eq_later GroupApproximation.Growth.Rings.chain_diff GroupApproximation.Growth.Rings.hasSum_diff GroupApproximation.Growth.Rings.tendsto_diff GroupApproximation.Growth.Rings.blend_isAdjoint GroupApproximation.Growth.Rings.tendsto_of_small_tests
+GroupApproximation.Growth.Analytic.Blend GroupApproximation.Growth.Rings.tendsto_of_small_blend
+GroupApproximation.Growth.Analytic.Follow GroupApproximation.Growth.Analytic.tendsto_of_small_along GroupApproximation.Growth.Rings.tendsto_sub_of_small_blend GroupApproximation.Growth.Rings.tendsto_sub_of_small_tests

@@ -81,6 +81,19 @@ theorem pow_le_four_pow {ρ a b c d : ℝ} (hρ : 0 ≤ ρ) (ha : 0 ≤ a) (hb :
   rw [h5]
   ring
 
+/-- A ring raises a later height by at most one. -/
+theorem after_ringAt_le (K : ℝ) (l : List ℤ) (y : ℤ) (h : ℤ → ℝ) (z : ℤ) :
+    after K l (ringAt K y h) z ≤ after K l h z + 1 := by
+  have h1 : ringAt K y h ≤ fun x ↦ h x + 1 := by
+    intro x
+    have h2 : ringAt K y h x ≤ h x + 1 := by
+      refine (ringAt_le K y h x).trans ?_
+      split_ifs <;> linarith
+    exact h2
+  have h3 := after_mono (K := K) l h1 z
+  rw [after_add_const] at h3
+  exact h3
+
 /-- One state and one list of later rings: a felt ring takes one of the four heights at least a
 quarter of `ρ` away from the numbers `a₁`, `a₂`, `a₃`, `a₄`. -/
 theorem raise_mul_pow_le {ρ a₁ a₂ a₃ a₄ : ℝ} (hρ : 0 ≤ ρ) (ha : a₁ - a₂ - (a₃ - a₄) ≤ -ρ)
@@ -95,16 +108,7 @@ theorem raise_mul_pow_le {ρ a₁ a₂ a₃ a₄ : ℝ} (hρ : 0 ≤ ρ) (ha : a
   · exact (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.2 hf) (pow_nonneg hρ n)).trans hr
   · have h1 : after K l e z - e y ≤ after K l h z - h y :=
       hd.elim (fun h1 ↦ felt_of_fewer h1 hf) fun h1 ↦ felt_of_more h1 hf
-    have h2 : after K l (ringAt K y h) z ≤ after K l h z + 1 := by
-      have h3 : ringAt K y h ≤ fun x ↦ h x + 1 := by
-        intro x
-        have h4 : ringAt K y h x ≤ h x + 1 := by
-          refine (ringAt_le K y h x).trans ?_
-          split_ifs <;> linarith
-        exact h4
-      have h5 := after_mono (K := K) l h3 z
-      rw [after_add_const] at h5
-      exact h5
+    have h2 := after_ringAt_le K l y h z
     have h3 : (after K l (ringAt K y h) z - after K l h z) * ρ ^ n ≤ ρ ^ n :=
       mul_le_of_le_one_left (pow_nonneg hρ n) (by linarith)
     refine h3.trans (pow_le_four_pow hρ (abs_nonneg _) (abs_nonneg _) (abs_nonneg _)

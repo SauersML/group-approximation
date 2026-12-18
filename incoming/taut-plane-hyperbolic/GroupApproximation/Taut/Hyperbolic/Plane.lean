@@ -10,7 +10,7 @@ set_option autoImplicit false
 `Model E W V` is a hyperbolic plane over a product that multiplies the norms, in particular the
 Cayley hyperbolic plane, with the distance `dst`. It has Gromov's four-point condition
 (`fourPoint_dst`), and any two points lie on a geodesic line (`exists_line`). So a group that acts
-on it by isometries, properly and with compact quotient, is a hyperbolic group
+on it by isometries, freely, properly and with compact quotient, is a hyperbolic group
 (`isHyperbolicGroup_of_isUniformAction`). For the Cayley plane this is a case of a theorem of
 M. Gromov, since the plane has negative curvature.
 
@@ -21,9 +21,9 @@ quaternions. But on the Siegel domain the kernel is the square of the norm of a 
   `K(x, z) = K(x, y) + K(y, z) - K(y, y) - 2 star (z₂ - y₂) (x₂ - y₂)`.
 
 The real part of `K(x, y)` is the sum of the heights and of `‖x₂ - y₂‖²`. So
-`‖K(x, z)‖ ≤ 6 max ‖K(x, y)‖ ‖K(y, z)‖`. A function with this property satisfies
-`k(w,x) k(y,z) ≤ 36 max (k(w,y) k(x,z)) (k(w,z) k(x,y))`, and `2 cosh (dst x y)` is `‖K(x, y)‖` up
-to a factor for each point. This gives the condition for four points.
+`‖K(x, z)‖ ≤ 6 max ‖K(x, y)‖ ‖K(y, z)‖`. A symmetric function with values `≥ 0` and this property
+satisfies `k(w,x) k(y,z) ≤ 36 max (k(w,y) k(x,z)) (k(w,z) k(x,y))`, and `2 cosh (dst x y)` is
+`‖K(x, y)‖` up to a factor for each point. This gives the condition for four points.
 -/
 
 open scoped RealInnerProductSpace
@@ -230,7 +230,7 @@ theorem fourPoint_dst (w x y z : E) : M.dst w x + M.dst y z ≤
       exact hk y w z
     · rw [hs x y]
       exact hk y x z
-  have h4 : Real.cosh (M.dst w x) * Real.cosh (M.dst y z) ≤ 144 * Real.exp m := by
+  have h4 : Real.cosh (M.dst w x) * Real.cosh (M.dst y z) ≤ 36 * Real.exp m := by
     refine le_of_mul_le_mul_right ?_ hR0
     rw [norm_kerVec_sie, norm_kerVec_sie] at h3
     rw [hR] at h3 ⊢
@@ -249,12 +249,6 @@ theorem fourPoint_dst (w x y z : E) : M.dst w x + M.dst y z ≤
   exact Real.exp_le_exp.1 h5
 
 /-! ### Geodesic lines -/
-
-theorem dst_triangle [Nontrivial E] (x y z : E) : M.dst x z ≤ M.dst x y + M.dst y z := by
-  obtain ⟨b, hb⟩ := exists_busemann_sub_eq (M := M) x z
-  have h1 := busemann_sub_le (M := M) b x y
-  have h2 := busemann_sub_le (M := M) b y z
-  linarith
 
 theorem norm_tanh_smul_lt (ξ : Bary.Boundary E) (c : ℝ) : ‖Real.tanh c • (ξ : E)‖ < 1 := by
   rw [norm_smul, norm_eq_of_mem_sphere ξ, mul_one, Real.norm_eq_abs]
@@ -316,17 +310,8 @@ theorem exists_line [Nontrivial E] (y z : E) : ∃ c : ℝ → E, c 0 = y ∧ c 
 
 /-! ### Groups that act on the plane -/
 
-variable (M) in
-/-- The plane, in the chart, as a metric space. -/
-@[reducible]
-noncomputable def metric [Nontrivial E] : PseudoMetricSpace E where
-  dist := M.dst
-  dist_self := dst_self
-  dist_comm := dst_comm
-  dist_triangle := dst_triangle
-
-/-- **A group is hyperbolic if it acts on the plane by isometries, properly and with compact
-quotient.** -/
+/-- **A group is hyperbolic if it acts on the plane by isometries, freely, properly and with compact
+quotient.** That the action is free is part of `IsUniformAction`; the proof doesn't need it. -/
 theorem isHyperbolicGroup_of_isUniformAction [Nontrivial E] [FiniteDimensional ℝ E] {Γ : Type*}
     [Group Γ] [MulAction Γ E] (hiso : ∀ (g : Γ) (y z : E), M.dst (g • y) (g • z) = M.dst y z)
     (hΓ : IsUniformAction Γ E) : Hyperbolic.IsHyperbolicGroup Γ := by
@@ -342,7 +327,16 @@ theorem isHyperbolicGroup_of_isUniformAction [Nontrivial E] [FiniteDimensional �
     rw [← hiso g, smul_inv_smul]
     exact hR (Set.mem_image_of_mem _ hg)
   have hlog : 0 ≤ Real.log 12 := Real.log_nonneg (by norm_num)
-  letI : PseudoMetricSpace E := M.metric
+  have htri : ∀ x y z : E, M.dst x z ≤ M.dst x y + M.dst y z := fun x y z => by
+    obtain ⟨b, hb⟩ := exists_busemann_sub_eq (M := M) x z
+    have h1 := busemann_sub_le (M := M) b x y
+    have h2 := busemann_sub_le (M := M) b y z
+    linarith
+  letI : PseudoMetricSpace E :=
+    { dist := M.dst
+      dist_self := dst_self
+      dist_comm := dst_comm
+      dist_triangle := htri }
   refine isHyperbolicGroup_of_action (X := E) hiso (o := 0) hfin horb (fun y z => ?_) hlog
     (fourPoint_dst (M := M))
   obtain ⟨c, h0, h1, h⟩ := exists_line (M := M) y z

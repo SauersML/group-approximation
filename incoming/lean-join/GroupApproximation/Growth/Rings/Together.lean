@@ -31,6 +31,7 @@ theorem Tame.together {R : Rings Ω I} {f : Ω → ℝ} (hf : R.Tame f) {κ : Ty
   intro x
   obtain ⟨C, B, hC, hB, h⟩ := hf (x a)
   refine ⟨C, B, hC, hB, fun l ↦ ?_⟩
+  change |f ((R.together κ).run x l a)| ≤ _
   rw [run_together]
   exact h l
 

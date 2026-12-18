@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # Sums over all finite lists, and exponential series

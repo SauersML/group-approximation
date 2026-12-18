@@ -38,6 +38,7 @@ theorem tame_admissibleBox (hK : 0 ≤ K) (s : Finset ℤ) (z : ℤ) :
   refine ⟨C, B, hC, hB, fun l ↦ ?_⟩
   have h2 : (((admissibleBox hK s).run h l : {h | Admissible K h}) : ℤ → ℝ) = (box K s).run h l :=
     coe_run_restrict _ _ _ h l
+  change |(((admissibleBox hK s).run h l : {h | Admissible K h}) : ℤ → ℝ) z| ≤ _
   rw [h2]
   exact h1 l
 

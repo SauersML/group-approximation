@@ -33,7 +33,7 @@ variable {n : ℕ}
 def fn (φ : Test n) (g : hypGroup ℍ[ℝ] n) : ℝ := φ.1 (col g)
 
 theorem continuous_fn (φ : Test n) : Continuous (fn φ) :=
-  φ.contDiff.continuous.comp continuous_col
+  (Test.contDiff φ).continuous.comp continuous_col
 
 theorem hasCompactSupport_fn (φ : Test n) : HasCompactSupport (fn φ) := by
   obtain ⟨R, hR⟩ := (mem_test.1 φ.2).2
@@ -81,8 +81,8 @@ theorem hasDerivAt_smear {u : V ℍ[ℝ] n} (hu : ‖u‖ = 1) (v : H) (φ : Tes
   let K : Set (hypGroup ℍ[ℝ] n) := {g | ‖g.1.1 0 0‖ ≤ 2 * Real.cosh 1 * R}
   have hK : IsCompact K := isCompact_setOf_norm_entry_le _
   have hsm : ∀ (ψ : Test n) (t : ℝ), Continuous fun g => ψ.1 (flow u (-t) (col g)) • ρ g v :=
-    fun ψ t => (ψ.contDiff.continuous.comp ((continuous_flow u (-t)).comp continuous_col)).smul
-      (hρ v)
+    fun ψ t => ((Test.contDiff ψ).continuous.comp
+      ((continuous_flow u (-t)).comp continuous_col)).smul (hρ v)
   have h0 : ∀ ψ : Test n, (fun g => ψ.1 (flow u (-0) (col g)) • ρ g v) =
       fun g => fn ψ g • ρ g v := fun ψ => funext fun g => by
     rw [neg_zero, flow_zero]

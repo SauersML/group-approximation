@@ -169,7 +169,7 @@ theorem semi_exp_le (hR : R.Nonneg) (hT : 0 ≤ T) (hf : R.Tame f)
     rw [hψ]
     exact h9
   have hc : ContinuousOn ψ (Icc 0 T) := by
-    intro s hs
+    intro s _
     rw [hψ]
     refine tendsto_semi (tendsto_id.mono_left nhdsWithin_le_nhds) (hev s x) fun y ↦ ?_
     have h1 : Continuous fun r ↦ Real.exp (θ * R.semi (T - r) f y) :=

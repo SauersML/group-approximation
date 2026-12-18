@@ -1,3 +1,4 @@
+import Mathlib.Data.Pi.Interval
 import GroupApproximation.Growth.Rings.BoxAdjoint
 import GroupApproximation.Growth.Rings.Rising
 import GroupApproximation.Growth.Energy.Cost

@@ -75,6 +75,11 @@ theorem EvenlyTame.mul (h : R.EvenlyTame 𝓕 v x) (h' : R.EvenlyTame 𝓕 w x) 
   rw [abs_mul, mul_pow, mul_mul_mul_comm]
   exact mul_le_mul (h1 l) (h2 l) (abs_nonneg _) (mul_nonneg hC (pow_nonneg hB _))
 
+/-- Products of tame functions are tame. -/
+theorem Tame.mul {f g : Ω → ℝ} (hf : R.Tame f) (hg : R.Tame g) : R.Tame fun y ↦ f y * g y :=
+  EvenlyTame.tame (𝓕 := pure ()) (a := ()) (w := fun _ y ↦ f y * g y)
+    (fun x ↦ (hf.evenly _ x).mul (hg.evenly _ x)) le_rfl
+
 theorem EvenlyTame.const_mul (h : R.EvenlyTame 𝓕 w x) (c : ℝ) :
     R.EvenlyTame 𝓕 (fun a y ↦ c * w a y) x :=
   EvenlyTame.mul (v := fun _ _ ↦ c) ((tame_const c).evenly 𝓕 x) h
@@ -187,7 +192,7 @@ theorem summable_of_bound {f : Ω → ℝ} {x : Ω} {C B : ℝ} (hC : 0 ≤ C) (
     Summable fun l : List I ↦ R.weight t l * f (R.run x l) := by
   refine Summable.of_norm_bounded (R.summable_bound (abs_nonneg t) hC hB) fun l ↦ ?_
   rw [Real.norm_eq_abs, abs_mul]
-  have h1 := R.abs_weight_le le_rfl l
+  have h1 := R.abs_weight_le (le_refl |t|) l
   exact mul_le_mul h1 (h l) (abs_nonneg _) ((abs_nonneg _).trans h1)
 
 /-- **Limits can be taken inside the mean**, in the time and in the function together. -/

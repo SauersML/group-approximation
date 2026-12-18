@@ -95,12 +95,12 @@ theorem sum_mul_sub (r : ℍ[ℝ]) :
 theorem sum_mul_star_unit {q : ℍ[ℝ]} (hq : IsImUnit q) (t : ℍ[ℝ]) :
     ∑ p, qu p * star (qu p * q) * t = 0 := by
   rw [Fin.sum_univ_four]
-  rcases hq with rfl | rfl | rfl <;> ext <;> simp <;> ring
+  rcases hq with rfl | rfl | rfl <;> ext <;> simp
 
 theorem sum_unit_mul_star {q : ℍ[ℝ]} (hq : IsImUnit q) (t : ℍ[ℝ]) :
     ∑ p, qu p * q * star (qu p) * t = 0 := by
   rw [Fin.sum_univ_four]
-  rcases hq with rfl | rfl | rfl <;> ext <;> simp <;> ring
+  rcases hq with rfl | rfl | rfl <;> ext <;> simp
 
 theorem sum_unit_sub {q : ℍ[ℝ]} (hq : IsImUnit q) (t : ℍ[ℝ]) :
     ∑ p, t * (star (qu p) * (qu p * q) - star (qu p * q) * qu p) = (8 : ℝ) • (t * q) := by

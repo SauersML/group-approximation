@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+import Mathlib.Data.Fintype.Perm
 import GroupApproximation.Growth.Rings.Defs
 
 /-!

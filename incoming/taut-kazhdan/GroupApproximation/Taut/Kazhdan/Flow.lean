@@ -4,7 +4,6 @@ import GroupApproximation.Taut.Model.Action
 import GroupApproximation.Taut.Model.Boost
 import Mathlib.Analysis.SpecialFunctions.Artanh
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 
 set_option autoImplicit false
@@ -30,11 +29,11 @@ variable {n : ℕ}
 def mvV (u : V ℍ[ℝ] n) : Col n →L[ℝ] Col n := ∑ i, mv i (u i)
 
 theorem mvV_zero (u : V ℍ[ℝ] n) (c : Col n) : mvV u c 0 = hdot u (tl c) := by
-  rw [mvV, ContinuousLinearMap.sum_apply, Finset.sum_apply]
+  rw [mvV, sum_apply, Finset.sum_apply]
   rfl
 
 theorem mvV_succ (u : V ℍ[ℝ] n) (c : Col n) (m : Fin n) : mvV u c m.succ = u m * c 0 := by
-  rw [mvV, ContinuousLinearMap.sum_apply, Finset.sum_apply]
+  rw [mvV, sum_apply, Finset.sum_apply]
   simp only [mv_succ]
   rw [Finset.sum_ite_eq, if_pos (Finset.mem_univ m)]
 
@@ -67,8 +66,8 @@ theorem flow_zero (u : V ℍ[ℝ] n) (c : Col n) : flow u 0 c = c := by
 
 theorem continuous_flow (u : V ℍ[ℝ] n) (t : ℝ) : Continuous (flow u t) := by
   unfold flow
-  exact (continuous_id.add ((mvV u).continuous.const_smul _)).add
-    (((mvV u).continuous.comp (mvV u).continuous).const_smul _)
+  exact (continuous_id.add ((mvV u).continuous.const_smul (Real.sinh t))).add
+    (((mvV u).continuous.comp (mvV u).continuous).const_smul (Real.cosh t - 1))
 
 theorem mvV_flow {u : V ℍ[ℝ] n} (hu : ‖u‖ = 1) (t : ℝ) (c : Col n) :
     mvV u (flow u t c) = Real.cosh t • mvV u c + Real.sinh t • mvV u (mvV u c) := by
@@ -99,7 +98,7 @@ theorem hasDerivAt_flow_neg {u : V ℍ[ℝ] n} (hu : ‖u‖ = 1) (φ : Test n) 
     rw [neg_smul, one_smul] at h2
     exact h2
   have h3 := HasFDerivAt.comp_hasDerivAt (f := fun s => flow u (-s) c) t
-    (φ.differentiableAt (flow u (-t) c)).hasFDerivAt h1
+    (Test.differentiableAt φ (flow u (-t) c)).hasFDerivAt h1
   rw [map_neg] at h3
   exact h3
 
@@ -143,18 +142,20 @@ theorem rot_mulVec {u : V ℍ[ℝ] n} (hu : ‖u‖ = 1) (t : ℝ) (c : Col n) :
   refine Fin.cases ?_ (fun m => ?_) m
   · rw [boostCol_zero, ch_tanh_smul hu, hdot_smul_left, flow]
     simp only [Pi.add_apply, Pi.smul_apply, mvV_zero u c, mvV_mvV_zero hu]
-    linear_combination (exp := 1) e1 • hdot u (tl c)
+    rw [← e1]
+    module
   · rw [flow]
     simp only [Pi.add_apply, Pi.smul_apply, mvV_succ u c, mvV_mvV_succ]
-    change (Real.tanh t • u) m * (ch (Real.tanh t • u) • c 0 +
+    change ((Real.tanh t • u) m : ℍ[ℝ]) * (ch (Real.tanh t • u) • c 0 +
       (ch (Real.tanh t • u) ^ 2 / (1 + ch (Real.tanh t • u))) •
         hdot (Real.tanh t • u) (tl c)) + c m.succ = _
     rw [ch_tanh_smul hu, hdot_smul_left, PiLp.smul_apply, smul_mul_assoc, mul_add, mul_smul_comm,
       mul_smul_comm, mul_smul_comm]
-    linear_combination (exp := 1) e1 • (u m * c 0) + e2 • (u m * hdot u (tl c))
+    rw [← e1, ← e2]
+    module
 
 theorem ext_mulVec {g h : hypGroup ℍ[ℝ] n} (H : ∀ c : Col n, g.1.1 *ᵥ c = h.1.1 *ᵥ c) : g = h :=
-  Subtype.ext (Units.ext (Matrix.ext_of_mulVec_single fun i => H _))
+  Subtype.ext (Units.ext (Matrix.ext_of_mulVec_single fun _ => H _))
 
 theorem mul_mulVec (g h : hypGroup ℍ[ℝ] n) (c : Col n) :
     (g * h).1.1 *ᵥ c = g.1.1 *ᵥ (h.1.1 *ᵥ c) := by
@@ -183,7 +184,7 @@ theorem exists_rot_mul (hn : 1 ≤ n) (g : hypGroup ℍ[ℝ] n) :
       ((g • (0 : Hyp ℍ[ℝ] n) : Hyp ℍ[ℝ] n) : V ℍ[ℝ] n) = r • u := by
     have h1 := (g • (0 : Hyp ℍ[ℝ] n)).norm_lt
     rcases eq_or_ne ((g • (0 : Hyp ℍ[ℝ] n) : Hyp ℍ[ℝ] n) : V ℍ[ℝ] n) 0 with h0 | h0
-    · refine ⟨EuclideanSpace.single ⟨0, hn⟩ 1, by simp, 0, le_rfl, one_pos, ?_⟩
+    · refine ⟨PiLp.single 2 ⟨0, hn⟩ 1, by rw [PiLp.norm_single, norm_one], 0, le_rfl, one_pos, ?_⟩
       rw [h0, zero_smul]
     · have h2 := norm_ne_zero_iff.2 h0
       refine ⟨‖((g • (0 : Hyp ℍ[ℝ] n) : Hyp ℍ[ℝ] n) : V ℍ[ℝ] n)‖⁻¹ •
@@ -225,7 +226,7 @@ theorem sum_col_sq (g : hypGroup ℍ[ℝ] n) :
     ∑ i : Fin n, ‖col g i.succ‖ ^ 2 = ‖col g 0‖ ^ 2 - 1 := by
   have h1 := sq_mulVec g (Pi.single 0 1)
   rw [← col_eq] at h1
-  simp [single_zero_succ] at h1
+  simp at h1
   linarith
 
 theorem norm_tl_col_le (g : hypGroup ℍ[ℝ] n) : ‖tl (col g)‖ ≤ ‖col g 0‖ := by

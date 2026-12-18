@@ -149,7 +149,8 @@ theorem exists_near_ker (S : H →L[ℝ] H) (hS : ∀ v w, inner ℝ (S v) w = i
     {κ : ℝ} (hκ : 0 ≤ κ) (hf : ∀ w, |inner ℝ f (S w)| ≤ κ * ‖S w‖) :
     ∃ f₂, S f₂ = 0 ∧ ‖f - f₂‖ ≤ κ := by
   let W : Submodule ℝ H := (LinearMap.range (S : H →ₗ[ℝ] H)).topologicalClosure
-  haveI : CompleteSpace W := W.isClosed_topologicalClosure.completeSpace_coe
+  have hWc : IsClosed (W : Set H) := Submodule.isClosed_topologicalClosure _
+  haveI : CompleteSpace W := hWc.completeSpace_coe
   obtain ⟨f₁, hf₁, f₂, hf₂, hff⟩ := W.exists_add_mem_mem_orthogonal f
   have hW : ∀ w, S w ∈ W := fun w => Submodule.le_topologicalClosure _ ⟨w, rfl⟩
   have h1 : ∀ x ∈ W, inner ℝ f x ≤ κ * ‖x‖ := by

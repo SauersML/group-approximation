@@ -1,2 +1,2 @@
-# grow-analytic-ring, 2026-12-18T03:31Z: Growth: from growth with strong moves to exclusion processes of finite range, a comparison on rings
+# grow-analytic-ring, 2026-12-18T04:59Z: Growth: exclusion processes of finite range follow growth at local minima, a comparison on rings (build only, do not land)
 GroupApproximation.Growth.Analytic.Ring

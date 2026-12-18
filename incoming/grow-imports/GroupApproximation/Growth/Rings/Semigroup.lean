@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 import GroupApproximation.Growth.Rings.Defs
 import GroupApproximation.Growth.Rings.Lists
 

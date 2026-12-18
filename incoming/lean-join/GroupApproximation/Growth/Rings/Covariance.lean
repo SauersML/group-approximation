@@ -97,25 +97,24 @@ theorem hasDerivAt_semi_product (hf : R.Tame f) (hg : R.Tame g) (T s : ℝ) (x :
   refine h7.congr_deriv ((Variance.semi_add_fun t3.gen t4 s x).symm.trans ?_)
   exact congrFun (congrArg (R.semi s) (funext h6)) x
 
+theorem continuous_semi_influence (hf : R.Tame f) (hg : R.Tame g) (T : ℝ) (x : Ω) :
+    Continuous fun s ↦ R.semi s (R.influence (R.semi (T - s) f) (R.semi (T - s) g)) x := by
+  refine continuous_iff_continuousAt.2 fun s ↦
+    tendsto_semi tendsto_id (evenlyTame_influence hf hg T s x) fun y ↦ ?_
+  have h : Continuous fun r ↦ R.influence (R.semi (T - r) f) (R.semi (T - r) g) y :=
+    continuous_finsetSum _ fun i _ ↦ continuous_const.mul
+      (((continuous_semi_sub hf T _).sub (continuous_semi_sub hf T _)).mul
+        ((continuous_semi_sub hg T _).sub (continuous_semi_sub hg T _)))
+  exact h.tendsto s
+
 /-- **The covariance is the integral of the mean influences.** -/
 theorem integral_influence (hf : R.Tame f) (hg : R.Tame g) (T : ℝ) (x : Ω) :
     ∫ s in (0 : ℝ)..T, R.semi s (R.influence (R.semi (T - s) f) (R.semi (T - s) g)) x =
       R.semi T (fun y ↦ f y * g y) x - R.semi T f x * R.semi T g x := by
-  have hc : Continuous fun s ↦
-      R.semi s (R.influence (R.semi (T - s) f) (R.semi (T - s) g)) x := by
-    refine continuous_iff_continuousAt.2 fun s ↦
-      tendsto_semi tendsto_id (evenlyTame_influence hf hg T s x) fun y ↦ ?_
-    have h : Continuous fun r ↦ R.influence (R.semi (T - r) f) (R.semi (T - r) g) y :=
-      continuous_finsetSum _ fun i _ ↦ continuous_const.mul
-        (((continuous_semi_sub hf T _).sub (continuous_semi_sub hf T _)).mul
-          ((continuous_semi_sub hg T _).sub (continuous_semi_sub hg T _)))
-    exact h.tendsto s
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
-    (fun s _ ↦ hasDerivAt_semi_product hf hg T s x) (hc.intervalIntegrable 0 T)]
-  have h0 : R.Tame fun y ↦ R.semi (T - 0) f y * R.semi (T - 0) g y :=
-    EvenlyTame.tame (𝓕 := pure ()) (a := ())
-      (w := fun _ y ↦ R.semi (T - 0) f y * R.semi (T - 0) g y)
-      (fun x ↦ ((hf.semi (T - 0)).evenly _ x).mul ((hg.semi (T - 0)).evenly _ x)) le_rfl
-  rw [semi_zero h0, sub_zero, sub_self, semi_zero hf, semi_zero hg]
+    (fun s _ ↦ hasDerivAt_semi_product hf hg T s x)
+    ((continuous_semi_influence hf hg T x).intervalIntegrable 0 T)]
+  rw [semi_zero ((hf.semi (T - 0)).mul (hg.semi (T - 0))), sub_zero, sub_self,
+    semi_zero hf, semi_zero hg]
 
 end GroupApproximation.Growth.Rings

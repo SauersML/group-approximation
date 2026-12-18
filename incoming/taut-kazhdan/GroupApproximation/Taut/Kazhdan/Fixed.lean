@@ -35,8 +35,9 @@ variable {n : ℕ}
 
 theorem der_vanish {R : ℝ} {φ : Test n} (h : ∀ c, R < ‖c 0‖ → φ.1 c = 0) (L : Col n →L[ℝ] Col n)
     (c : Col n) (hc : R < ‖c 0‖) : (der L φ).1 c = 0 := by
+  have ho : IsOpen {d : Col n | R < ‖d 0‖} := isOpen_lt continuous_const (continuous_apply 0).norm
   have h1 : φ.1 =ᶠ[𝓝 c] fun _ => (0 : ℝ) := by
-    filter_upwards [(isOpen_lt continuous_const (continuous_apply 0).norm).mem_nhds hc] with d hd
+    filter_upwards [ho.mem_nhds hc] with d hd
     exact h d hd
   rw [der_apply, h1.fderiv_eq]
   simp
@@ -44,13 +45,13 @@ theorem der_vanish {R : ℝ} {φ : Test n} (h : ∀ c, R < ‖c 0‖ → φ.1 c 
 theorem mv_eq_smul (i : Fin n) {y : ℍ[ℝ]} (hy : y ≠ 0) :
     ∃ u : V ℍ[ℝ] n, ‖u‖ = 1 ∧ mv i y = ‖y‖ • mvV u := by
   have h0 := norm_ne_zero_iff.2 hy
-  refine ⟨EuclideanSpace.single i (‖y‖⁻¹ • y), ?_, ?_⟩
+  refine ⟨PiLp.single 2 i (‖y‖⁻¹ • y), ?_, ?_⟩
   · rw [PiLp.norm_single, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ h0]
-  · have h1 : mvV (EuclideanSpace.single i (‖y‖⁻¹ • y)) = mv i (‖y‖⁻¹ • y) := by
+  · have h1 : mvV (PiLp.single 2 i (‖y‖⁻¹ • y)) = mv i (‖y‖⁻¹ • y) := by
       rw [mvV, Finset.sum_eq_single i]
-      · simp [PiLp.single_apply]
+      · rw [PiLp.single_eq_same]
       · intro j _ hj
-        simp [PiLp.single_apply, hj]
+        rw [PiLp.single_eq_of_ne hj, map_zero]
       · intro h
         exact absurd (Finset.mem_univ i) h
     rw [h1, map_smul, smul_smul, mul_inv_cancel₀ h0, one_smul]
@@ -144,7 +145,8 @@ theorem abs_inner_lap_le (hn : 2 ≤ n) (v w : H) :
       √(energy μ hb hρ v) * ‖smear μ hρ w (lap op (base hb))‖ := by
   have h1 : ∀ x : H, energy μ hb hρ x =
       ∑ a : Fin n × Fin 4, ‖smear μ hρ x (op a.1 (qu a.2) (base hb))‖ ^ 2 := fun x =>
-    (Fintype.sum_prod_type _).symm
+    (Fintype.sum_prod_type fun a : Fin n × Fin 4 =>
+      ‖smear μ hρ x (op a.1 (qu a.2) (base hb))‖ ^ 2).symm
   rw [inner_lap, abs_neg]
   calc |∑ j, ∑ r, inner ℝ (smear μ hρ v (op j (qu r) (base hb)))
         (smear μ hρ w (op j (qu r) (base hb)))|
