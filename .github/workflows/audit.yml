@@ -29,6 +29,9 @@ jobs:
             /scripts/
             /metadata/
             /*.tex
+            /README.md
+            /Palomar/
+            /palomar-packages/
             /lean-toolchain
             /lakefile.toml
             /lake-manifest.json
@@ -71,6 +74,7 @@ jobs:
             echo "== $s: exit $code after $((SECONDS - start)) seconds"
             ((code == 0)) || failed=1
           done
+          python3 scripts/audit_palomar.py 2>&1 | tee "$RUNNER_TEMP/out/palomar.txt" || failed=1
           git diff --stat
           git diff > "$RUNNER_TEMP/out/written.diff"
           exit "$failed"

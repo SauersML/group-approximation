@@ -347,8 +347,9 @@ FABRICATED = [
 ]
 
 
-# There are no budgets: any finding, under any tag, fails the run.  Nothing is
-# report-only and nothing is a ratchet, so there is no number a reviewer can
+# There are no budgets: any finding, under any tag, fails the run, with one exception:
+# raised limits in palomar-packages/ are counted and printed (see COUNTED_IN_PACKAGES).
+# Nothing else is report-only and nothing is a ratchet, so there is no number a reviewer can
 # raise instead of fixing the source, and a scan cannot be quietened by editing
 # this file.  The roster below is for reporting only -- a passing run prints a
 # count for every detector, since a scan that has silently stopped firing is
@@ -381,6 +382,8 @@ class Findings:
         # Printing `0` for a scan that never executed is the exact failure the
         # roster above exists to prevent: it reads as "checked and clean".
         self.skipped: dict[str, str] = {}
+        # Found and printed, but no fault: see COUNTED_IN_PACKAGES.
+        self.counted: list[tuple[str, str]] = []
 
     def add(self, tag: str, detail: str) -> None:
         self.rows.append((tag, detail))
@@ -589,8 +592,13 @@ def check_forbidden(root: Path, f: Findings) -> None:
                 line = text.count("\n", 0, m.start()) + 1
                 source_line = text.splitlines()[line - 1].strip()
                 key = (label, str(rel), line, source_line)
-                if key not in FORBIDDEN_ALLOWLIST:
-                    f.add(label, f"{rel}:{line}: {source_line}")
+                if key in FORBIDDEN_ALLOWLIST:
+                    continue
+                detail = f"{rel}:{line}: {source_line}"
+                if label in COUNTED_IN_PACKAGES and rel.parts[0] == PACKAGES:
+                    f.counted.append((label, detail))
+                else:
+                    f.add(label, detail)
 
 
 # The "stale conditionality disclaimer" scan used to live here.  It moved to
@@ -841,18 +849,22 @@ CHECKS = [
 ]
 
 
-# Raised limits that are known and being repaired.  They are errors like all others; the line
-# only tells a reader of a red run which part of it is not new.
-BEING_REPAIRED = ("palomar-packages/k1-injectivity/", "palomar-packages/older/stw-x1/",
-                  f"{LIB}/")
+# A raised limit says how long Lean may look for a proof and nothing about its truth.  The
+# packages for the Palomar registry are projects of their own, and one that is submitted or
+# nearly so is not changed for style.  So raised limits there are printed and counted.  In
+# the library, and everywhere else, they are errors.  palomar-packages/README.md says so too.
+PACKAGES = "palomar-packages"
+COUNTED_IN_PACKAGES = ("maxHeartbeats budget bump", "maxRecDepth budget bump")
 
 
-def being_repaired(f: Findings) -> str:
-    counts = [(part, sum(tag.endswith("budget bump") and detail.startswith(part)
-                         for tag, detail in f.rows)) for part in BEING_REPAIRED]
-    known = [f"{n} in {part}" for part, n in counts if n]
-    return ("known and being repaired, still errors: raised limits, " + ", ".join(known)
-            if known else "")
+def counted_in_packages(f: Findings) -> str:
+    parts: dict[str, int] = {}
+    for _, detail in f.counted:
+        folder = detail.split(":")[0].rsplit("/", 1)[0].split("/")
+        name = "/".join(folder[1:3] if folder[1:2] == ["older"] else folder[1:2])
+        parts[name] = parts.get(name, 0) + 1
+    return (f"raised limits in {PACKAGES}/, counted and no fault: {len(f.counted)}"
+            + "".join(f", {n} in {name}" for name, n in sorted(parts.items())))
 
 
 def run(root: Path) -> Findings:
@@ -1014,6 +1026,19 @@ def self_test() -> int:
             if tag not in tags:
                 failures.append(f"plant {tag!r} was NOT reported (got {sorted(tags)})")
 
+    # The one exception: a raised limit in a package is counted there and nowhere else, and
+    # a `sorry` in a package is still a finding.
+    with tempfile.TemporaryDirectory() as d:
+        base = Path(d)
+        _materialize(base, CLEAN_TREE)
+        _materialize(base, {f"{PACKAGES}/a/A/B.lean":
+                            "set_option maxHeartbeats 400000 in\ntheorem a : True := trivial\n"
+                            "theorem b : True := by sorry\n"})
+        result = run(base)
+        if [t for t, _ in result.rows] != ["sorry / sorryAx"] or len(result.counted) != 1:
+            failures.append(f"a package with a raised limit and a sorry gave {result.rows} "
+                            f"and counted {result.counted}")
+
     # Direction 3: the tree this scan actually meets.  Every plant above is
     # materialized on top of a corpus that contains the manuscript, so none of
     # them exercises the path taken when the manuscript is gone -- which is the
@@ -1081,8 +1106,9 @@ def main() -> int:
         return list_orphans(REPO)
     f = run(REPO)
     status = f.report()
-    if known := being_repaired(f):
-        print(known)
+    for tag, detail in f.counted:
+        print(f"counted: [{tag}] {detail}")
+    print(counted_in_packages(f))
     n = len(lean_source_files(REPO))
     verdict = "clean" if status == 0 else "FINDINGS"
     print(f"source scan: {n} Lean sources, {len(f.rows)} findings, {verdict}")

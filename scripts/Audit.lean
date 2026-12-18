@@ -1258,6 +1258,65 @@ def statementConstants (env : Environment) (n : Name) : List Name :=
   | some ci => ci.type.getUsedConstants.toList
   | none => []
 
+/-! ### What the main README links to
+
+A result that stands in the main README is advertised, whether or not somebody has added
+it to one of the two lists above.  So its links are read, and every theorem in a file that
+a result there links to is under the same rules as the lists. -/
+
+/-- The Lean files and folders of this library that the main README gives as proofs: the
+links in the lines that state a result, which begin with `- **`.  The tables at the end of
+the README name every folder of the library and claim nothing about it. -/
+def readmeLinks (readme : String) : List String :=
+  ((readme.splitOn "\n").filter fun line => line.startsWith "- **").flatMap fun line =>
+    ((line.splitOn "](").drop 1).filterMap fun rest =>
+      let target := (rest.splitOn ")").headD ""
+      let parts := (target.splitOn "/").filter (· != "")
+      if parts.head? == some "GroupApproximation" then some ("/".intercalate parts) else none
+
+/-- Does a link cover this module?  A link to a file means the file, a link to a folder
+means every file in it. -/
+def linkCovers (target : String) (module : Name) : Bool :=
+  let path := "/".intercalate (module.components.map toString)
+  path ++ ".lean" == target || path.startsWith (target ++ "/")
+
+#guard readmeLinks "- **A?** [Yes](research/a.md). [[Lean](GroupApproximation/A/B.lean)]\n\
+  | [`C`](GroupApproximation/C) | a table |\n- **D?** [Yes](GroupApproximation/D/), twice."
+  == ["GroupApproximation/A/B.lean", "GroupApproximation/D"]
+#guard linkCovers "GroupApproximation/A/B.lean" `GroupApproximation.A.B
+#guard !linkCovers "GroupApproximation/A/B.lean" `GroupApproximation.A.B.C
+#guard linkCovers "GroupApproximation/D" `GroupApproximation.D.E
+#guard !linkCovers "GroupApproximation/D" `GroupApproximation.DE
+
+/-- The theorems in the files that the main README links to, and the links that cover no
+file of the library. -/
+def linkedResults : CommandElabM (Array Name × List String) := do
+  let env ← getEnv
+  let links := (readmeLinks (← IO.FS.readFile "README.md")).eraseDups
+  let mut out := #[]
+  let mut open_ := links
+  for m in env.header.modules, d in env.header.moduleData do
+    unless links.any (linkCovers · m.module) do continue
+    open_ := open_.filter (!linkCovers · m.module)
+    for n in d.constNames do
+      if let some (.thmInfo _) := env.find? n then
+        let source := (env.getModuleIdxFor? n).bind fun i => env.header.modules[i.toNat]?
+        unless source.any (·.module == m.module) do
+          throwError "{n} is not from {m.module}: the modules are not in the order this expects"
+        if Audit.userWritten env n then out := out.push n
+  return (out, open_)
+
+run_cmd do
+  let links := (readmeLinks (← IO.FS.readFile "README.md")).eraseDups
+  if links.isEmpty then
+    throwError "the main README links to no file of the library, so its results cannot be found"
+  let (names, missing) ← linkedResults
+  logInfo m!"advertised by the main README: {names.size} theorems in the files behind \
+{links.length - missing.length} of {links.length} links to the library"
+  unless missing.isEmpty do
+    throwError "the main README gives these files as proofs, but GroupApproximation.lean does \
+not import them, so no build and no audit has seen them: {missing}"
+
 run_cmd do
   let env ← getEnv
   for pkg in literaturePackages do
@@ -1269,7 +1328,7 @@ replaced it"
     unless Audit.inCorpusModule env `GroupApproximation pkg do
       throwError "literature quarantine: `{pkg}` is not from this library, and \
 the walk only sees names that are"
-  let roots := headlineTheorems ++ zeroInputEndpoints
+  let roots := headlineTheorems ++ zeroInputEndpoints ++ (← linkedResults).1.toList
   for r in roots do
     unless env.contains r do
       throwError "literature quarantine: advertised result `{r}` does not \
@@ -1305,8 +1364,8 @@ fire; this section runs them on the real corpus and decides the exit code.
 
 **There are no budgets.**  A finding fails the run, with two exceptions since
 17 December 2026.  The three rules of style, RFL, ASSUMPTION_INSTANCE and UNUSED, fail
-it only for an advertised result (`headlineTheorems` and `zeroInputEndpoints`) and are
-counted for every other lemma.  Repeated statements, DUPLICATE, are compared over the
+it only for an advertised result (`headlineTheorems`, `zeroInputEndpoints` and every
+theorem in a file that the main README links to) and are counted for every other lemma.  Repeated statements, DUPLICATE, are compared over the
 whole library and only counted; the log lists the advertised results that have a twin.
 `scripts/Audit/README.md` gives the reasons.  Whatever touches truth fails the run for
 every declaration.  Nothing is a ratchet, so there is no number a reviewer can
@@ -1345,15 +1404,18 @@ def scanTags : List String :=
 sample of them. -/
 def examplesPerTag : Nat := 64
 
-/-- The advertised results: a new row in either list is under every rule at once. -/
-def advertised : Std.HashSet Name :=
-  Std.HashSet.ofList (headlineTheorems ++ zeroInputEndpoints)
+/-- The advertised results: the two lists and what the main README links to.  A new row in
+a list or a new line in the README is under every rule at once. -/
+def advertisedResults : CommandElabM (Std.HashSet Name) := do
+  let linked := (← linkedResults).1
+  return Std.HashSet.ofList (headlineTheorems ++ zeroInputEndpoints ++ linked.toList)
 
 /-- The verdict, factored out of the scan commands.  Each scan command below
 reports its own findings through this; `Audit.Finding.fails` says which of them
 fail the run, and both numbers are printed. -/
 def reportFindings (label : String) (findings : Array Audit.Finding) :
     CommandElabM Unit := do
+  let advertised ← advertisedResults
   let failing := findings.filter (Audit.Finding.fails advertised.contains)
   for tag in scanTags do
     let hits := findings.filter (fun f => f.tag == tag)
@@ -1431,6 +1493,7 @@ run_cmd do
 
 run_cmd do
   let env ← getEnv
+  let advertised ← advertisedResults
   let findings := Audit.duplicateScan env (Audit.corpusNames env `GroupApproximation)
     advertised.contains
   reportFindings "library" findings

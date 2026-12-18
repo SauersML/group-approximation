@@ -22,7 +22,15 @@ therefore not found nothing: it has found no fault of truth, and the counts belo
    advertised result that has a twin, with the twin.
 
 - The advertised results are the names in `headlineTheorems` and `zeroInputEndpoints` in
-  `scripts/Audit.lean`. A lemma that is added there is under the strict rules at once.
+  `scripts/Audit.lean`, and every theorem in a file or folder of the library that a result
+  in the main README links to. The links are read from the README in each run, so a new line
+  there is under the strict rules at once, and a link to a file that the library does not
+  import fails the run.
+- The compared statements in `Palomar/` are read by `scripts/audit_palomar.py`, from the
+  configurations there, and all rules are strict for them. The packages in
+  `palomar-packages/` are Lean projects of their own that this audit cannot load; their
+  builds check axioms and statements, and here the premises in brackets of their statement
+  files are only printed and counted.
 - All counts are at the end of the log. `counts.txt` and `repeated.txt` hold what was counted
   last. If a count has grown by more than a tenth since then, or if a new advertised result
   has a twin, the log says so; the run does not fail for it. After a look, bring the two

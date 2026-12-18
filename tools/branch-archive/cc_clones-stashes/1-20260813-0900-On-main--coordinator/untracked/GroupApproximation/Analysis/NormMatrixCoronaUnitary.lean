@@ -19,8 +19,6 @@ canonically isomorphic to the unitary group of the C-star corona.
 
 namespace GroupApproximation
 
-set_option synthInstance.maxHeartbeats 100000
-
 open Filter Matrix
 open scoped Matrix.Norms.L2Operator ENNReal
 
