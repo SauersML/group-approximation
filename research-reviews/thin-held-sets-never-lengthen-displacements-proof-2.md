@@ -8,5 +8,5 @@ The report covers this proof and that of `held-bodies-shorten-far-displacements`
 
 ## Names and versions on main
 
-- `thin-held-sets-never-lengthen-displacements`: sha256 `4c9c2ec0f672fb56a1c34954a106c8cb2536b9ca7ea17703aaf730b723a12d06`
+- `thin-held-sets-never-lengthen-displacements`: sha256 `69d9f0df62d314b72d796b8edc3f784ad3d01e3121aae9ad3f060943e3d6871c`
 - `thin-held-sets-never-lengthen-displacements-proof`: sha256 `4be0ab8059119612f6bb4be5b4e2b6e5e58dfd7e23f195627297dce947f10aab`

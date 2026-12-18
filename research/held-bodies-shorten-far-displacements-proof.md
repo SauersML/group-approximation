@@ -24,6 +24,8 @@ Here "`w = e` on `S`" is meant up to a set of capacity zero. `e` is a unit vecto
 
 *and the mean of `e·C_S(α)e` over all directions is at most `(8/3) cap S`.*
 
+For each single `α` Theorem 5 in Section 6 gives a better constant, `(4α+6)/(α+6)`. It is built on the field of this section.
+
 *Proof.* The lower bound is clear from (1), component by component. For the upper bound let `S` first have a smooth boundary. (In general `S` is the intersection of a falling sequence of such sets `S_j`, `cap S_j -> cap S`, and `C_S <= C_{S_j}`.)
 
 *Two functions that vanish on `S`.* Let `η = 1 - h`, and let `v` be the harmonic function outside `S` with `v = 0` on `S` and `v = e·x + O(1/r)` at infinity. Both are set to 0 on `S`, and they are 0 in the closed rooms of `S`, if there are any. Elsewhere `η > 0`. Let
@@ -50,7 +52,7 @@ does not fall when `r` grows. Near `z` the function `V` is linear up to second o
 
 *Remark.* `u = ηb`, so (3) also says `|u(x)| <= 1 - h(x)` at every point: this field is nowhere longer than `e`. It is a trial field and not the elastic field.
 
-*Other `α`, and which constants are sharp.* For `-1 < α <= 0` the Lemma on the page `what-can-decide-elastic-boundedness-proof` gives `(2(1+α)/(2+α)) cap S <= e·C_Se <= cap S`. For `α >= 0` one also has `e·C_Se <= (1+α) cap S`, because `∫(div w)^2 <= ∫|∇w|^2`; for `α < 3` this is better than 4. Now let `S` be a needle with half length 1 and radius `ε`. Lemma 2 of `unbounded-elastic-fields-for-alpha-near-minus-one-proof`, whose proof holds for every `α > -1` as it stands, says that `|log ε|C_S/(8π(α+1))` tends to a matrix with the eigenvalues `1/(2α+2)` along the needle and `1/(α+2)` across it. For `α = 0` this is `|log ε| cap S -> 4π`. So `e·C_Se/cap S` tends to 1 along the needle and to `(2α+2)/(α+2)` across it. Hence both bounds for `α <= 0` are sharp, and so is the lower bound for `α >= 0`. The upper constant for `α >= 0` can't be less than `(2α+2)/(α+2)`, which tends to 2 for `α -> ∞`.
+*Other `α`, and which constants are sharp.* For `-1 < α <= 0` the Lemma on the page `what-can-decide-elastic-boundedness-proof` gives `(2(1+α)/(2+α)) cap S <= e·C_Se <= cap S`. For `α > 0` the constant `(4α+6)/(α+6)` of Theorem 5 is less than 4 and also less than the simple one, `1+α`, that comes from `∫(div w)^2 <= ∫|∇w|^2`. Now let `S` be a needle with half length 1 and radius `ε`. Lemma 2 of `unbounded-elastic-fields-for-alpha-near-minus-one-proof`, whose proof holds for every `α > -1` as it stands, says that `|log ε|C_S/(8π(α+1))` tends to a matrix with the eigenvalues `1/(2α+2)` along the needle and `1/(α+2)` across it. For `α = 0` this is `|log ε| cap S -> 4π`. So `e·C_Se/cap S` tends to 1 along the needle and to `(2α+2)/(α+2)` across it. Hence both bounds for `α <= 0` are sharp, and so is the lower bound for `α >= 0`. The upper constant for `α >= 0` can't be less than `(2α+2)/(α+2)`, which tends to 2 for `α -> ∞`. At `α = 0` this and the constant of Theorem 5 have the same value 1 and the same slope 1/2.
 
 *Numbers.* For the unit ball (2) is `12/7 cap S`; the true value for `α -> ∞` is `3/2 cap S`. For a flat set and `e` normal to it `v = e·x`, and (2) is `2 cap S`, the true value. For ten clusters of 2 to 25 balls the right side of (2), calculated with an error of about 1 %, was between `1.49` and `1.86 cap S`, and `|b|` stayed below 1.
 
@@ -165,3 +167,35 @@ For a prolate spheroid with eccentricity `η` and `e` across the axis the known 
 `2 cap S/(e·C_Se) = 1 + (2η - (1-η^2)ℓ)/(2η^2ℓ) > 1`,
 
 and this tends to `1 + 1/ℓ` for `η -> 1`. So here the difference to `2 cap` isn't of second order in a change of shape, it is there from the start, a share `1/ℓ` of the whole, and it goes to 0 only as slowly as the logarithm of the slenderness.
+
+## 6. A better constant for each material
+
+This section is due to the first reader of these pages, who found the mixture of two fields below and with it both bounds for general `S`.
+
+**Lemma 2.** *Let `w_0` be a field with divergence 0, `w_0 = e` on `S`, `w_0 -> 0` at infinity and `∫|∇w_0|^2 = K cap S`. Then `K >= 1`, and for `α > 0`*
+
+`e·C_S(α)e <= (1 + (K-1)α/(2(K-1)+α)) cap S`.    (11)
+
+*If there are such fields for three orthogonal directions `e`, and `M` is the mean of the three `K`, then the mean of `e·C_S(α)e` over all directions is at most `(1 + (M-1)α/(3(M-1)+α)) cap S`.*
+
+*Proof.* `K >= 1` by (1). For `0 <= t <= 1` let `w_t = (1-t)he + tw_0`. It is `e` on `S`. As `w_0·e = 1 = h` on `S` and `h` is harmonic outside, `∫∇(he):∇w_0 = ∫∇h·∇(w_0·e) = cap S`. So
+
+`∫|∇w_t|^2 = ((1-t)^2 + 2t(1-t) + Kt^2) cap S = (1 + (K-1)t^2) cap S`.
+
+Further `div w_t = (1-t)∂_e h`, and `∫(∂_e h)^2 <= (1/2) cap S` by Lemma 1. So (1) gives
+
+`e·C_S(α)e <= (1 + (K-1)t^2 + (α/2)(1-t)^2) cap S`.
+
+The right side is smallest for `t = α/(2(K-1)+α)`, with the value in (11). For the mean take the same `t` for the three directions. The three integrals `∫(∂_e h)^2` add up to `cap S`, so `1/3` stands in place of `1/2` and `M` in place of `K`. The smallest value is now at `t = α/(3(M-1)+α)`. ∎
+
+**Theorem 5.** *Let `S` be compact, of positive capacity, and `α >= 0`. Then*
+
+`e·C_S(α)e <= ((4α+6)/(α+6)) cap S`,
+
+*and the mean over all directions is at most `(1 + 5α/(3(α+5))) cap S`. For convex `S` the two constants can be replaced by `(3α+4)/(α+4)` and `(2α+3)/(α+3)`.*
+
+*Proof.* The right sides in Lemma 2 grow with `K` and `M`. For smooth `S` the field of Theorem 1 has `K <= 4` and `M <= 8/3`. For convex `S` as in Theorem 3 its field has `K <= 3` and `M <= 2`. For all other `S` use a falling sequence of such sets, as before. For `α = 0` all four constants are 1, and `C_S(0) = cap S`. ∎
+
+*The unit ball.* Here `∫(∂_e h)^2 = (1/3) cap S` for every `e`, and the best `w_0` has `K = 3/2`. The mixture then gives `3(α+1)/(2α+3)`, which is the true value.
+
+*What is left to ask.* If for `α -> ∞` the constant 2 is enough for every `S`, so if there is always a `w_0` with `K <= 2`, then (11) gives `e·C_S(α)e <= ((2α+2)/(α+2)) cap S` for every `α >= 0`, and this is sharp, by the needles in Section 1. So the best constant for all materials is a question about the limit `α -> ∞` alone.
