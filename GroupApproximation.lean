@@ -6419,6 +6419,8 @@ import GroupApproximation.Growth.Loops.Put
 import GroupApproximation.Growth.Loops.Statement
 import GroupApproximation.Growth.Loops.Tests
 import GroupApproximation.Growth.Loops.WindowForm
+import GroupApproximation.Growth.Neighbours.Measurable
+import GroupApproximation.Growth.Neighbours.Path
 import GroupApproximation.Growth.Quiet.Box
 import GroupApproximation.Growth.Quiet.Marked
 import GroupApproximation.Growth.Quiet.Runs
