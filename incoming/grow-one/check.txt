@@ -1,4 +1,4 @@
-# grow-one, 2026-12-18T00:24Z: Growth: the law of one height of the exclusion process hardly depends on the asymmetry
+# grow-one, 2026-12-18T00:33Z: Growth: the law of one height of the exclusion process hardly depends on the asymmetry
 GroupApproximation.Growth.Exact.BoxOrder GroupApproximation.Growth.Exact.boxOrder_of
 GroupApproximation.Growth.Exact.OneHeight GroupApproximation.Growth.Exact.oneHeight_of GroupApproximation.Growth.Exact.oneHeightBound_of
 GroupApproximation.Growth.Exact.SameLaw GroupApproximation.Growth.Exact.sameOneHeight_of

@@ -2,10 +2,10 @@ import GroupApproximation.Growth.Exact.Ring
 import GroupApproximation.Growth.Exact.Rises
 
 /-!
-# The fluctuations with asymmetry `c` against those with asymmetry `0`: proof
+# The fluctuations with parameter `c` against those with parameter `0`: proof
 
-Let `u` be the mean height at the site `0` for the asymmetry `c`, and `v x` the mean height at the
-site `x` for the asymmetry `0`.  The difference of the two second moments is `c` times an integral
+Let `u` be the mean height at the site `0` for the parameter `c`, and `v x` the mean height at the
+site `x` for the parameter `0`.  The difference of the two second moments is `c` times an integral
 over the time of `∑ y, ∑ s, jump u * jump (v x)`: the influence of the site `y` on the end, upside
 down and backwards in time, times its influence forwards (`energy_eq`, from `hasDerivAt_cross`).
 
@@ -410,7 +410,7 @@ theorem Shape.spin_spin (x : ZMod N) (s : Shape N) : (s.spin x).spin x = s := by
   rw [sub_sub_cancel, sub_self, s.2.2]
   ring
 
-/-- The start value of `cross` is the second moment for the asymmetry `c`. -/
+/-- The start value of `cross` is the second moment for the parameter `c`. -/
 theorem cross_start (c T k : ℝ) (x : ZMod N) :
     cross (surface (0 : ZMod N)) (surface x) (fun s : Shape N ↦ (s.1 x : ℝ)) c T k 0 =
       ∑ s : Shape N, (ringRule N c).semi T (fun h ↦ ((h x : ℝ) - k) ^ 2) s.1 := by
@@ -434,7 +434,7 @@ theorem cross_start (c T k : ℝ) (x : ZMod N) :
   rw [e] at h1
   exact h1.trans (semi_about x (s.1 x) c T (fun h ↦ ((h x : ℝ) - k) ^ 2) (pose (-1) 0 s.1)).symm
 
-/-- The end value of `cross` is the second moment for the asymmetry `0`. -/
+/-- The end value of `cross` is the second moment for the parameter `0`. -/
 theorem cross_finish (c T k : ℝ) (x : ZMod N) :
     cross (surface (0 : ZMod N)) (surface x) (fun s : Shape N ↦ (s.1 x : ℝ)) c T k T =
       ∑ s : Shape N, (ringRule N 0).semi T (fun h ↦ ((h x : ℝ) - k) ^ 2) s.1 := by

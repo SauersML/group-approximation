@@ -108,7 +108,6 @@ theorem exists_gap_window {f : ℤ → ℝ} (hf : Mild f) {c t : ℝ} (hc : 0 �
   have ha' : 0 ≤ a * Real.exp (b * |(x : ℝ)|) := mul_nonneg ha (Real.exp_pos _).le
   obtain ⟨M, hM, h2⟩ := exists_window ha' hb hc ht z |(z : ℝ)| x.natAbs hε
   refine ⟨M, by omega, fun k hk ↦ h2 _ fun u ↦ ?_⟩
-  change |f (u - k)| ≤ _
   refine (h1 (u - k)).trans ?_
   rw [mul_assoc, ← Real.exp_add]
   refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) ha

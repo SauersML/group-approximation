@@ -4,8 +4,8 @@ import GroupApproximation.Growth.Exact.RingStatement
 # The fluctuations at one site for all asymmetries: statement
 
 `RingPoint`: for a closed path that starts in equilibrium, the standard deviation of `h_T(x)`
-around any number `k` for the asymmetry `c` is at least that for the asymmetry `0`, and at most that
-for the asymmetry `0` plus `2 * √R + √(4 * c * T / R)`, for every whole number `R` up to the length
+around any number `k` for the parameter `c` is at least that for the parameter `0`, and at most that
+for the parameter `0` plus `2 * √R + √(4 * c * T / R)`, for every whole number `R` up to the length
 of the ring.  With `R` close to `√(c * T)` this is a constant times `(c * T) ^ (1 / 4)`.
 
 The fluctuations themselves have the order `T ^ (1 / 3)`.  So to leading order they are the same for

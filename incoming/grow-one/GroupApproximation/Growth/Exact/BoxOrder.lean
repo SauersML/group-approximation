@@ -3,15 +3,15 @@ import GroupApproximation.Growth.Exact.RingBox
 import GroupApproximation.Growth.Frame.Statement
 
 /-!
-# Convex functions of one height difference have larger means for larger asymmetry
+# Convex functions of one height difference have larger means for larger rates
 
 Let `ψ` be a `Bowl` and `d y = ψ y - ψ (y + 2)`, a falling function between `S` and `0`.  Then
 `ψ y` is the sum of `d (y + 2 * v)` over all `v ≥ 0` (`hasSum_drop`).  Take the integral over all
 starts, the height counted, of the indicator that the first height is at least `r`, times the mean
 of `d` of the second height minus `r`.  Sorted by the height of the start, this is the mean of
 `ψ (h_T(z) - h_0(x))` (`hasSum_start`).  Up to a constant that does not depend on the rule it is
-`-S * J` for the two increasing functions `h_0(x) ≥ r` and `1 - d / S`, and `J` falls in the
-asymmetry (`Falls`).
+`-S * J` for the two increasing functions `h_0(x) ≥ r` and `1 - d / S`, and `J` falls
+if `c` grows (`Falls`).
 -/
 
 set_option autoImplicit false

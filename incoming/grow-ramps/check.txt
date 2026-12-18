@@ -1,0 +1,3 @@
+# grow-ramps, 2026-12-18T00:33Z: Growth: the loss of two ramps of single heights in one box
+GroupApproximation.Growth.Exact.Tier GroupApproximation.Growth.Exact.cover_tier GroupApproximation.Growth.Exact.sinks_cap GroupApproximation.Growth.Exact.goes_tierAt GroupApproximation.Growth.Exact.tanh_sub_le
+GroupApproximation.Growth.Exact.Ramps GroupApproximation.Growth.Exact.sum_loss_le GroupApproximation.Growth.Exact.one_box
