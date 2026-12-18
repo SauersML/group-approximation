@@ -4,9 +4,9 @@ import GroupApproximation.KExclusion.Price.Rate
 # Pairs of a saving and a length
 
 Take the chord from the place `z` at the time `m` to the place `z + Y` at the time `m + L`.
-`tube z m L Y d` is the set of the clocks that are at most `d` away from it.  `along z m L Y d` has
-all clocks before the time `m` and from the time `m + L` on, too, so that a price in this region is
-the price of the best way that stays in the tube in the meantime.
+`chordTube z m L Y d` is the set of the clocks that are at most `d` away from it.
+`along z m L Y d` has all clocks before the time `m` and from the time `m + L` on, too, so that a
+price in this region is the price of the best way that stays in the tube in the meantime.
 
 `Serves a b M x β θ h₁ V` is what the comparison of one cheap way with two needs.  Let `h ≥ h₁`, let
 `L` be `M * h / x`, rounded up, and let the chord have a direction in `V`.  Then
@@ -29,7 +29,7 @@ open MeasureTheory
 namespace GroupApproximation.KExclusion.Price
 
 /-- The clocks at a distance of at most `d` from the chord from `(z, m)` to `(z + Y, m + L)`. -/
-def tube (z : ℤ) (m L : ℕ) (Y : ℤ) (d : ℝ) : Set (ℤ × ℕ) :=
+def chordTube (z : ℤ) (m L : ℕ) (Y : ℤ) (d : ℝ) : Set (ℤ × ℕ) :=
   {e | m ≤ e.2 ∧ e.2 ≤ m + L ∧ |(e.1 : ℝ) - z - Y / L * ((e.2 : ℝ) - m)| ≤ d}
 
 /-- The tube and all clocks outside its time. -/
@@ -46,12 +46,14 @@ structure Serves (a b M x β θ h₁ : ℝ) (V : Set ℝ) : Prop where
         typical a b L Y - M * h}
   /-- A single cheap way between two points of the tube. -/
   single : ∀ h, h₁ ≤ h → ∀ (L : ℕ) (Y : ℤ), L = ⌈M * h / x⌉₊ → (Y : ℝ) / L ∈ V →
-    ∀ (z : ℤ) (m : ℕ), ∀ e ∈ tube z m L Y (θ * L), ∀ e' ∈ tube z m L Y (θ * L), e.2 ≤ e'.2 →
+    ∀ (z : ℤ) (m : ℕ), ∀ e ∈ chordTube z m L Y (θ * L),
+      ∀ e' ∈ chordTube z m L Y (θ * L), e.2 ≤ e'.2 →
       blockLaw.real {ω | price a b Set.univ ω e.2 (e'.2 - e.2) e.1 e'.1 <
         typical a b (e'.2 - e.2) (e'.1 - e.1) - (M - 4) * h} ≤ Real.exp (-(9 / 10 * (β * h)))
   /-- A way between two points of the tube with a large saving. -/
   large : ∀ h, h₁ ≤ h → ∀ (L : ℕ) (Y : ℤ), L = ⌈M * h / x⌉₊ → (Y : ℝ) / L ∈ V →
-    ∀ (z : ℤ) (m : ℕ), ∀ e ∈ tube z m L Y (θ * L), ∀ e' ∈ tube z m L Y (θ * L), e.2 ≤ e'.2 →
+    ∀ (z : ℤ) (m : ℕ), ∀ e ∈ chordTube z m L Y (θ * L),
+      ∀ e' ∈ chordTube z m L Y (θ * L), e.2 ≤ e'.2 →
       blockLaw.real {ω | price a b Set.univ ω e.2 (e'.2 - e.2) e.1 e'.1 <
         typical a b (e'.2 - e.2) (e'.1 - e.1) - 11 / 5 * (M * h)} ≤
           Real.exp (-(19 / 10 * (β * h)))

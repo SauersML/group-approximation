@@ -29,6 +29,10 @@ independent ones, because rows that change slowly are few.
 OpenAI, *Strict convexity and differentiability of the planar exponential first-passage limit shape*
 (24 September 2026), and S. Armstrong and A. Bou-Rabee, *Geodesics and the limit shape in planar
 first-passage percolation* (28 November 2026), Part V.
+Going around in two ways has relatives in Part V, read in the text of its public repository.
+Lemma 4.2 there compares the prices at two neighboring cuts, once along a path near them and once
+along paths far ahead, which use other weights; the error has the size of the unit.  Section 9.1
+takes two crossings at different heights, whose prices differ with large probability.
 What is different here: the excess grows like about the square root of the time, so there is one
 scale at which everything can be measured in one unit, and going around once in two ways is enough.
 -/

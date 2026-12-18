@@ -301,7 +301,7 @@ theorem mem_channel {f : ℕ → ℤ} {τ : ℕ → ℝ} {M e k : ℕ} (hM : 0 <
 
 /-! ### How many channels there are -/
 
-theorem sum_pow_natAbs_le (M D : ℕ) :
+theorem sum_ratio_pow_le (M D : ℕ) :
     ∑ z ∈ Finset.Icc (-(D : ℤ)) D, ((M : ℝ) / (M + 1)) ^ z.natAbs ≤ 2 * (M + 1) := by
   obtain ⟨q, hq⟩ : ∃ q : ℝ, q = M / (M + 1) := ⟨_, rfl⟩
   have hM : (0 : ℝ) < M + 1 := by positivity
@@ -380,7 +380,7 @@ theorem card_codes_le {M : ℕ} (hM : 0 < M) (m B : ℕ) :
         rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
         refine pow_le_pow_left₀ (Finset.sum_nonneg fun z _ ↦ pow_nonneg hq0.le _) ?_ m
         rw [hq]
-        exact sum_pow_natAbs_le M B
+        exact sum_ratio_pow_le M B
     _ = (2 * (M + 1)) ^ m * (1 + 1 / M) ^ B := by
         rw [hq1, mul_comm]
 

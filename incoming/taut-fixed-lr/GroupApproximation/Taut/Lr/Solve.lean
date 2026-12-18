@@ -201,7 +201,8 @@ theorem exists_start (hd : DiscreteTopology Γ) (D : Domain μ Γ) (hD : IsCompa
   · have h2 : ∑ᶠ γ : Γ, χ (γ • δ • g) • b γ⁻¹ = ∑ᶠ γ : Γ, χ (γ • g) • b (δ * γ⁻¹) := by
       rw [← finsum_comp_equiv (Equiv.mulRight δ) (f := fun γ : Γ => χ (γ • g) • b (δ * γ⁻¹))]
       refine finsum_congr fun γ => ?_
-      rw [Equiv.coe_mulRight, mul_smul, mul_inv_rev, mul_inv_cancel_left]
+      change χ (γ • δ • g) • b γ⁻¹ = χ ((γ * δ) • g) • b (δ * (γ * δ)⁻¹)
+      rw [mul_smul, mul_inv_rev, mul_inv_cancel_left]
     have h3 : ∀ γ : Γ, χ (γ • g) • b (δ * γ⁻¹) = π δ (χ (γ • g) • b γ⁻¹) + χ (γ • g) • b δ :=
       fun γ => by rw [hb, smul_add, map_smul]
     have h4 : (Function.support fun γ : Γ => π δ (χ (γ • g) • b γ⁻¹)).Finite :=

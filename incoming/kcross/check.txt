@@ -1,0 +1,6 @@
+# kcross, 2026-12-18T08:40Z: K-exclusion: two routes that do not meet, and later contacts
+GroupApproximation.KExclusion.Price.Strand GroupApproximation.KExclusion.Price.exists_strand
+GroupApproximation.KExclusion.Price.Cross GroupApproximation.KExclusion.Price.exists_exchange GroupApproximation.KExclusion.Price.exists_apart_routes
+GroupApproximation.KExclusion.Apart.Pieces GroupApproximation.KExclusion.Price.pathPrice_congr
+GroupApproximation.KExclusion.Price.Flat GroupApproximation.KExclusion.Price.exists_best
+GroupApproximation.KExclusion.Price.Later GroupApproximation.KExclusion.Price.Route.exists_saves GroupApproximation.KExclusion.Price.exists_saves_of_flat_lt GroupApproximation.KExclusion.Price.exists_two_saves GroupApproximation.KExclusion.Price.Contact.mem_Icc
