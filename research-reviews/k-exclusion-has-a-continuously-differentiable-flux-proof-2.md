@@ -49,5 +49,7 @@ The quoted pages in this reading; the quotations from the literature that the se
 
 ## Names and versions on main
 
-- `k-exclusion-has-a-continuously-differentiable-flux`: sha256 `57314bb62f9f33fd9be9b4339c46263926defcacf5801bb86310298f2980bebc`
-- `k-exclusion-has-a-continuously-differentiable-flux-proof`: sha256 `dac1e43337cac26b8b8442e6f43b5ce2000ad5e6c17b9ed3d0d63f59d5ae59fd`
+- `k-exclusion-has-a-continuously-differentiable-flux`: sha256 `1e264cc0224f922b4a7e203d72c7b83bc4da35ce06da4b4a56def78ff23c44ee`
+- `k-exclusion-has-a-continuously-differentiable-flux-proof`: sha256 `639493c313636dfcdd76acd4a7ccb1f1dac3bd79aab323ac36702c2b4e8cf0cd`
+
+Later on 18 December 2026 two sentences about the proof were corrected on these pages, after another reader: the test with a made-up corner at `K = 1`, and where a percolation cone escapes. The squares in Section 4 have the side `3f` now. No step of the proof was changed. This reviewer has not read these lines.
