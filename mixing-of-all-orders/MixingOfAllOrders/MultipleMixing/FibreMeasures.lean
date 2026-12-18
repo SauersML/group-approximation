@@ -4,6 +4,7 @@ file lean/OAI/Dynamics/MultipleMixing/FibreMeasures.lean, written for Lean and M
 Apache License 2.0, see the file LICENSE.
 Changed here: this head, the module header and the names of the imports. Besides these, time is a
 family of maps indexed by a group and no longer one map, and its continuity is part of every object.
+The lemma `measurable_subtype_coe` is used under its new name, `measurable_subtypeVal`.
 -/
 module
 
@@ -46,10 +47,10 @@ instance : StandardBorelSpace E.indexDomain := E.measurable_indexDomain.standard
 def point (x : E.indexDomain) : U × Z := (x.val.1,E.section_ x.val.2 x.val.1)
 omit [StandardBorelSpace U] [StandardBorelSpace Z] in
 lemma measurable_point : Measurable E.point := by
-  apply measurable_subtype_coe.fst.prodMk
+  apply measurable_subtypeVal.fst.prodMk
   have h : Measurable (fun x : U × ℕ => E.section_ x.2 x.1) :=
     measurable_from_prod_countable_left (fun n => E.measurable_section n)
-  exact h.comp measurable_subtype_coe
+  exact h.comp measurable_subtypeVal
 omit [StandardBorelSpace U] [StandardBorelSpace Z] in
 lemma injective_point : Function.Injective E.point := by
   intro x y h
@@ -67,7 +68,7 @@ def indexMeasure (ν : Measure U) : Measure E.indexDomain :=
   (ν.prod Measure.count).comap Subtype.val
 
 instance indexMeasure_sigmaFinite (ν : Measure U) [SigmaFinite ν] : SigmaFinite (E.indexMeasure ν) := by
-  apply SigmaFinite.of_map (E.indexMeasure ν) measurable_subtype_coe.aemeasurable
+  apply SigmaFinite.of_map (E.indexMeasure ν) measurable_subtypeVal.aemeasurable
   change SigmaFinite (Measure.map Subtype.val ((ν.prod Measure.count).comap Subtype.val))
   rw [map_comap_subtype_coe E.measurable_indexDomain]
   infer_instance
@@ -306,9 +307,9 @@ lemma exactSquare_enumeration (hu : Measurable u) (hrow : Measurable row) (hcol 
   let : StandardBorelSpace A := (measurableSet_exactSquareSet κ Λ u row col hu hrow hcol).standardBorel
   obtain ⟨i₀⟩ : Nonempty I := Fintype.card_pos_iff.mp (by omega)
   obtain ⟨C,_,hcover,_,hemb⟩ := HilbertCode.separated_branches
-    (fun t : A => t.1.1) measurable_subtype_coe.fst
+    (fun t : A => t.1.1) measurable_subtypeVal.fst
     (fun t : A => t.1.2 i₀ i₀)
-    ((measurable_pi_apply i₀).comp ((measurable_pi_apply i₀).comp measurable_subtype_coe.snd))
+    ((measurable_pi_apply i₀).comp ((measurable_pi_apply i₀).comp measurable_subtypeVal.snd))
     (by
       intro x y he
       exact ((x.property.1 i₀).1 i₀).trans
@@ -327,7 +328,7 @@ lemma exactSquare_enumeration (hu : Measurable u) (hrow : Measurable row) (hcol 
     exact MeasurableSection.zero (((measurable_pi_apply s).comp hu).comp
       ((measurable_pi_apply a).comp hrow))
   obtain ⟨D,sec,hD,hs,_,hmem,hcov⟩ := measurable_branch_sections
-    (fun t : A => t.1.1) (fun t => t.1.2) measurable_subtype_coe.snd d hd C hcover hemb
+    (fun t : A => t.1.1) (fun t => t.1.2) measurable_subtypeVal.snd d hd C hcover hemb
   have hm' (n) (e) (he : e ∈ D n) : (e,sec n e) ∈ A := by
     obtain ⟨t,ht,he⟩ := hmem n e he
     rw [he,←ht]

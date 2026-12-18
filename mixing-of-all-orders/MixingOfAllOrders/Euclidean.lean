@@ -38,7 +38,7 @@ lemma isCountablyGenerated_cocompact (G : Type*) [TopologicalSpace G]
 lemma isCountablyGenerated_farApart (G : Type*) [Group G] [TopologicalSpace G]
     [WeaklyLocallyCompactSpace G] [SigmaCompactSpace G] (k : ℕ) :
     (farApart G k).IsCountablyGenerated := by
-  haveI := isCountablyGenerated_cocompact G
+  have := isCountablyGenerated_cocompact G
   unfold farApart
   infer_instance
 
@@ -59,7 +59,7 @@ theorem mixing_of_all_orders_of_commGroup {G : Type*} [CommGroup G] [Topological
     {k : ℕ} {A : Fin k → Set Ω} (hA : ∀ i, MeasurableSet (A i)) :
     Tendsto (fun a : Fin k → G => μ (⋂ i, (fun x => a i • x) ⁻¹' A i))
       (farApart G k) (𝓝 (∏ i, μ (A i))) := by
-  haveI := isCountablyGenerated_farApart G k
+  have := isCountablyGenerated_farApart G k
   refine tendsto_of_seq_tendsto fun a ha => ?_
   unfold farApart at ha
   refine tendsto_of_central hopen hmp hcont hmix a (fun i j hij => ?_) (fun i g => ?_) hA
@@ -79,7 +79,7 @@ lemma tendsto_farApart_of_compactSpace {G : Type*} [Group G] [TopologicalSpace G
     rw [cocompact_eq_bot, Filter.comap_bot] at h
     rw [le_bot_iff.1 h]
     exact tendsto_bot
-  · haveI : Subsingleton (Fin k) := ⟨fun i j => not_not.1 fun h => hk ⟨i, j, h⟩⟩
+  · have : Subsingleton (Fin k) := ⟨fun i j => not_not.1 fun h => hk ⟨i, j, h⟩⟩
     exact tendsto_const_nhds.congr fun a =>
       (measure_iInter_of_subsingleton (fun i => hmp (a i)) hA).symm
 
@@ -97,17 +97,17 @@ theorem tendsto_farApart_euclidean (n : ℕ)
         μ (⋂ i, (fun x => a i • x) ⁻¹' A i))
       (farApart (Multiplicative (EuclideanSpace ℝ (Fin n))) k) (𝓝 (∏ i, μ (A i))) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
-  · haveI : Subsingleton (EuclideanSpace ℝ (Fin 0)) :=
+  · have : Subsingleton (EuclideanSpace ℝ (Fin 0)) :=
       ⟨fun x y => by
         ext i
         exact i.elim0⟩
-    haveI : CompactSpace (EuclideanSpace ℝ (Fin 0)) := inferInstance
+    have : CompactSpace (EuclideanSpace ℝ (Fin 0)) := inferInstance
     exact tendsto_farApart_of_compactSpace hmp hA
-  · haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
-    haveI : NoncompactSpace (EuclideanSpace ℝ (Fin n)) := NormedSpace.noncompactSpace ℝ _
-    haveI : PreconnectedSpace (EuclideanSpace ℝ (Fin n)) :=
+  · have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+    have : NoncompactSpace (EuclideanSpace ℝ (Fin n)) := NormedSpace.noncompactSpace ℝ _
+    have : PreconnectedSpace (EuclideanSpace ℝ (Fin n)) :=
       ⟨(convex_univ : Convex ℝ (Set.univ : Set (EuclideanSpace ℝ (Fin n)))).isPreconnected⟩
-    haveI : PreconnectedSpace (Multiplicative (EuclideanSpace ℝ (Fin n))) :=
+    have : PreconnectedSpace (Multiplicative (EuclideanSpace ℝ (Fin n))) :=
       inferInstanceAs (PreconnectedSpace (EuclideanSpace ℝ (Fin n)))
     refine mixing_of_all_orders_of_commGroup (fun H hH hcompact => ?_) hmp hcont hmix hA
     have huniv : (H : Set (Multiplicative (EuclideanSpace ℝ (Fin n)))) = Set.univ :=
@@ -165,7 +165,7 @@ theorem mixing_of_all_orders_of_closedEmbedding (n : ℕ) {G : Type*} [Group G]
     {k : ℕ} {A : Fin k → Set Ω} (hA : ∀ i, MeasurableSet (A i)) :
     Tendsto (fun a => μ (⋂ i, (fun x => φ (a i) • x) ⁻¹' A i))
       (farApart (Multiplicative (EuclideanSpace ℝ (Fin n))) k) (𝓝 (∏ i, μ (A i))) := by
-  letI : MulAction (Multiplicative (EuclideanSpace ℝ (Fin n))) Ω := MulAction.compHom Ω φ
+  let : MulAction (Multiplicative (EuclideanSpace ℝ (Fin n))) Ω := MulAction.compHom Ω φ
   exact tendsto_farApart_euclidean n (fun v => hmp (φ v))
     (fun B hB => (hcont B hB).comp (hφ.continuous.tendsto' 1 1 (map_one φ)))
     (fun B C hB hC => (hmix B C hB hC).comp hφ.tendsto_cocompact) hA

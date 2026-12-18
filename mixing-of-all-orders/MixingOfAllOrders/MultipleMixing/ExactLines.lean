@@ -4,6 +4,7 @@ file lean/OAI/Dynamics/MultipleMixing/ExactLines.lean, written for Lean and Math
 Apache License 2.0, see the file LICENSE.
 Changed here: this head, the module header and the names of the imports. Besides these, 4 places were repaired for Mathlib 4.37.0. Besides these, time is a
 family of maps indexed by a group and no longer one map, and its continuity is part of every object.
+The lemma `measurable_subtype_coe` is used under its new name, `measurable_subtypeVal`.
 -/
 module
 
@@ -467,9 +468,9 @@ lemma ternary_unit_const_of_nonzero_mean
   let F := fun ω => (f (z ω) : ℂ)
   let G := fun ω => (g (x ω) : ℂ)
   let H := fun ω => (h (y ω) : ℂ)
-  have hf' : Measurable (fun q => (f q : ℂ)) := measurable_subtype_coe.comp hf
-  have hg' : Measurable (fun q => (g q : ℂ)) := measurable_subtype_coe.comp hg
-  have hh' : Measurable (fun q => (h q : ℂ)) := measurable_subtype_coe.comp hh
+  have hf' : Measurable (fun q => (f q : ℂ)) := measurable_subtypeVal.comp hf
+  have hg' : Measurable (fun q => (g q : ℂ)) := measurable_subtypeVal.comp hg
+  have hh' : Measurable (fun q => (h q : ℂ)) := measurable_subtypeVal.comp hh
   have hfm : AEStronglyMeasurable F μ := (hf'.comp_aemeasurable hz).aestronglyMeasurable
   have hgm : AEStronglyMeasurable G μ := (hg'.comp_aemeasurable hx).aestronglyMeasurable
   have hhm : AEStronglyMeasurable H μ := (hh'.comp_aemeasurable hy).aestronglyMeasurable
@@ -1833,13 +1834,13 @@ lemma exactCircleTuples_constant_of_slot (hk : 3 ≤ Fintype.card I)
     (i : I) (hi : projectiveCircle (ν i) (f i) (measurableCircle_measurable Y (f i)) = 1) :
     ∀ j, projectiveCircle (ν j) (f j) (measurableCircle_measurable Y (f j)) = 1 := by
   have hpm (j : I) : Measurable (fun y : I → Y => (f j (y j) : ℂ)) :=
-    measurable_subtype_coe.comp ((measurableCircle_measurable Y (f j)).comp (measurable_pi_apply j))
+    measurable_subtypeVal.comp ((measurableCircle_measurable Y (f j)).comp (measurable_pi_apply j))
   have hpn (j : I) : ∀ᵐ y ∂μ, ‖(f j (y j) : ℂ)‖ = 1 :=
     Filter.Eventually.of_forall fun _ => Circle.norm_coe _
   have hpi (j : I) : iIndepFun (fun t : (Finset.univ.erase j : Finset I) =>
       fun y : I → Y => (f t (y t) : ℂ)) μ :=
     (hind j).comp (fun t y => (f t y : ℂ))
-      (fun t => measurable_subtype_coe.comp (measurableCircle_measurable Y (f t)))
+      (fun t => measurable_subtypeVal.comp (measurableCircle_measurable Y (f t)))
   obtain ⟨c,hc⟩ := hf
   have hc' : ∀ᵐ y ∂μ, ∏ j, (f j (y j) : ℂ) = (c : ℂ) := by
     filter_upwards [hc] with y hy
@@ -2015,7 +2016,7 @@ lemma exactCode_slot_embedding (hu : Measurable u) (hk : 3 ≤ Fintype.card I)
   let : StandardBorelSpace (ExactCodeTuple κ Λ u) :=
     (measurableSet_exactCodeSet κ Λ u hu).standardBorel
   apply Measurable.measurableEmbedding
-    (measurable_subtype_coe.fst.prodMk ((measurable_pi_apply i).comp measurable_subtype_coe.snd))
+    (measurable_subtypeVal.fst.prodMk ((measurable_pi_apply i).comp measurable_subtypeVal.snd))
   intro a b hab
   have hp : a.1.1 = b.1.1 := congrArg (fun x : P × HilbertCode κ => x.1) hab
   have hi : a.1.2 i = b.1.2 i := congrArg (fun x : P × HilbertCode κ => x.2) hab
@@ -2032,7 +2033,7 @@ lemma measurable_exactMatching (hu : Measurable u) (hk : 3 ≤ Fintype.card I)
       fun y : I → Y => y j) (Λ p)) (i : I) :
     Measurable (exactMatching κ Λ u i) := by
   apply (exactCode_slot_embedding κ Λ u hu hk hm hind i).measurable_extend
-    measurable_subtype_coe.snd
+    measurable_subtypeVal.snd
   apply Measurable.of_eval
   intro j
   exact MeasurableSection.zero (((measurable_pi_apply j).comp hu).comp measurable_fst)
@@ -3773,7 +3774,7 @@ lemma MeasurableSection.circle (u : P → U) (hu : Measurable u) (f : P → Y �
     MeasurableSection (fun p => circleLp (κ (u p)) (f p)
       (hf.comp (measurable_const.prodMk measurable_id))) := by
   apply measurable_hilbert_encode u hu _ (fun py : P × Y => (f py.1 py.2 : ℂ))
-    (measurable_subtype_coe.comp hf)
+    (measurable_subtypeVal.comp hf)
   intro p
   exact circleLp_coe _ _ _
 
@@ -4408,8 +4409,8 @@ lemma separated_family_sections (S : Set (U × HilbertCode κ)) (hS : Measurable
       (∀ u q, (u,q) ∈ S → ∃ n, u ∈ D n ∧ s n u = q) := by
   let : StandardBorelSpace S := hS.standardBorel
   obtain ⟨C,_,hcover,_,hemb⟩ := HilbertCode.separated_branches
-    (fun x : S => x.1.1) measurable_subtype_coe.fst
-    (fun x : S => x.1.2) measurable_subtype_coe.snd
+    (fun x : S => x.1.1) measurable_subtypeVal.fst
+    (fun x : S => x.1.2) measurable_subtypeVal.snd
     (fun x y he => (hb _ _ x.property).trans (he.trans (hb _ _ y.property).symm))
     1 (by norm_num) (by
       intro x y he hne
@@ -4419,7 +4420,7 @@ lemma separated_family_sections (S : Set (U × HilbertCode κ)) (hS : Measurable
       · intro h
         exact hne (Subtype.ext (Prod.ext he h)))
   obtain ⟨D,s,hD,hs,hzero,hmem,hcov⟩ := measurable_branch_sections
-    (fun x : S => x.1.1) (fun x : S => x.1.2) measurable_subtype_coe.snd
+    (fun x : S => x.1.1) (fun x : S => x.1.2) measurable_subtypeVal.snd
     (fun u => HilbertCode.encode u 0) (MeasurableSection.zero measurable_id) C hcover hemb
   refine ⟨D,s,hD,hs,?_,?_,?_⟩
   · intro n u
@@ -4702,9 +4703,9 @@ lemma independent_circle_product_constant
     ∀ i, ∃ d : Circle, f i =ᵐ[μ] fun _ => d := by
   classical
   let g : I → Ω → ℂ := fun i x => (f i x : ℂ)
-  have hg (i) : Measurable (g i) := measurable_subtype_coe.comp (hf i)
+  have hg (i) : Measurable (g i) := measurable_subtypeVal.comp (hf i)
   have hgi : iIndepFun g μ := by
-    exact hind.comp (fun (_ : I) (z : Circle) => (z : ℂ)) (fun _ => measurable_subtype_coe)
+    exact hind.comp (fun (_ : I) (z : Circle) => (z : ℂ)) (fun _ => measurable_subtypeVal)
   have hprod : (∏ i, ∫ x, g i x ∂μ) = (c : ℂ) := by
     rw [←hgi.integral_fun_prod_eq_prod_integral (fun i => (hg i).aestronglyMeasurable)]
     have he' : (fun x => ∏ i, g i x) =ᵐ[μ] fun _ => (c : ℂ) := by

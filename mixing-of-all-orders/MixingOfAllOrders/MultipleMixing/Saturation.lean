@@ -4,6 +4,7 @@ file lean/OAI/Dynamics/MultipleMixing/Saturation.lean, written for Lean and Math
 Apache License 2.0, see the file LICENSE.
 Changed here: this head, the module header and the names of the imports. Besides these, 1 place was repaired for Mathlib 4.37.0. Besides these, time is a
 family of maps indexed by a group and no longer one map, and its continuity is part of every object.
+The lemma `measurable_subtype_coe` is used under its new name, `measurable_subtypeVal`.
 -/
 module
 
@@ -226,7 +227,7 @@ def eval (θ : ∀ n, X (n + 1) → X n) (n : ℕ) : Path θ → X n := fun x =>
 
 @[fun_prop] lemma measurable_eval {θ : ∀ n, X (n + 1) → X n}
     [∀ n, MeasurableSpace (X n)] (n : ℕ) : Measurable (eval θ n) :=
-  (measurable_pi_apply n).comp measurable_subtype_coe
+  (measurable_pi_apply n).comp measurable_subtypeVal
 
 variable [∀ n, MeasurableSpace (X n)] [∀ n, StandardBorelSpace (X n)]
   (θ : ∀ n, X (n + 1) → X n) (hθ : ∀ n, Measurable (θ n))
@@ -261,7 +262,7 @@ lemma map_val_law : (law θ μ).map Subtype.val = SequentialLimit.law μ θ := b
 include hθ hp in
 lemma map_eval_law (n : ℕ) : (law θ μ).map (eval θ n) = μ n := by
   change (law θ μ).map ((fun x : ∀ n, X n => x n) ∘ Subtype.val) = _
-  rw [← Measure.map_map (measurable_pi_apply n) measurable_subtype_coe,
+  rw [← Measure.map_map (measurable_pi_apply n) measurable_subtypeVal,
     map_val_law θ hθ μ hp, map_eval μ θ hθ hp]
 
 include hθ hp in
@@ -275,13 +276,13 @@ lemma unique {ρ σ : Measure (Path θ)} [IsFiniteMeasure ρ] [IsFiniteMeasure �
     (hmap : ∀ n, ρ.map (eval θ n) = σ.map (eval θ n)) : ρ = σ := by
   apply (MeasurableEmbedding.subtype_coe (measurableSet_path θ hθ)).map_injective
   apply unique_of_compatible θ hθ
-  · exact (ae_map_iff measurable_subtype_coe.aemeasurable
+  · exact (ae_map_iff measurable_subtypeVal.aemeasurable
       (measurableSet_path θ hθ)).mpr (Filter.Eventually.of_forall Subtype.property)
-  · exact (ae_map_iff measurable_subtype_coe.aemeasurable
+  · exact (ae_map_iff measurable_subtypeVal.aemeasurable
       (measurableSet_path θ hθ)).mpr (Filter.Eventually.of_forall Subtype.property)
   · intro n
-    rw [Measure.map_map (measurable_pi_apply n) measurable_subtype_coe,
-      Measure.map_map (measurable_pi_apply n) measurable_subtype_coe]
+    rw [Measure.map_map (measurable_pi_apply n) measurable_subtypeVal,
+      Measure.map_map (measurable_pi_apply n) measurable_subtypeVal]
     exact hmap n
 
 section Map

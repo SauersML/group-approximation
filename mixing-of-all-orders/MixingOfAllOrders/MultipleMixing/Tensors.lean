@@ -4,6 +4,7 @@ file lean/OAI/Dynamics/MultipleMixing/Tensors.lean, written for Lean and Mathlib
 Apache License 2.0, see the file LICENSE.
 Changed here: this head, the module header and the names of the imports. Besides these, 5 places were repaired for Mathlib 4.37.0. Besides these, time is a
 family of maps indexed by a group and no longer one map, and its continuity is part of every object.
+The lemma `measurable_subtype_coe` is used under its new name, `measurable_subtypeVal`.
 -/
 module
 
@@ -1237,7 +1238,7 @@ lemma measurable_iff_eigenCoords [MeasurableSpace X]
   · intro hγ
     apply measurable_of_eigenvalues b U (fun i x => (γ x i : ℂ)) _ he
     intro i
-    exact measurable_subtype_coe.comp ((measurable_pi_apply i).comp hγ)
+    exact measurable_subtypeVal.comp ((measurable_pi_apply i).comp hγ)
 
 lemma comap_eigenCoords (b : HilbertBasis I ℂ H)
     (U : X → H ≃ₗᵢ[ℂ] H) (γ : X → I → Circle)

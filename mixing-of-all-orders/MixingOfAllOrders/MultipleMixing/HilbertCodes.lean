@@ -4,6 +4,7 @@ file lean/OAI/Dynamics/MultipleMixing/HilbertCodes.lean, written for Lean and Ma
 Apache License 2.0, see the file LICENSE.
 Changed here: this head, the module header and the names of the imports. Besides these, 2 places were repaired for Mathlib 4.37.0. Besides these, one lemma was added,
 `transport_comp`.
+The lemma `measurable_subtype_coe` is used under its new name, `measurable_subtypeVal`.
 -/
 module
 
@@ -894,9 +895,9 @@ namespace HilbertCode
 variable {κ}
 def base (p : HilbertCode κ) : U := p.val.1
 def code (p : HilbertCode κ) : ℕ → ℝ := p.val.2
-lemma measurable_base : Measurable (base (κ := κ)) := measurable_fst.comp measurable_subtype_coe
+lemma measurable_base : Measurable (base (κ := κ)) := measurable_fst.comp measurable_subtypeVal
 lemma measurable_code (n : ℕ) : Measurable (fun p : HilbertCode κ => p.code n) :=
-  ((measurable_pi_apply n).comp measurable_snd).comp measurable_subtype_coe
+  ((measurable_pi_apply n).comp measurable_snd).comp measurable_subtypeVal
 
 def decode (p : HilbertCode κ) : Lp ℂ 2 (κ p.base) := p.property.exists_eq.choose
 lemma decode_dist (p : HilbertCode κ) (n : ℕ) :
@@ -1140,7 +1141,7 @@ lemma borel_injective_cover_branches (p : T → P) (hp : Measurable p)
   · rwa [iUnion_disjointed]
   · intro n
     let : StandardBorelSpace ↥(disjointed U n) := MeasurableSet.standardBorel (MeasurableSet.disjointed hU n)
-    apply (hp.comp measurable_subtype_coe).measurableEmbedding
+    apply (hp.comp measurable_subtypeVal).measurableEmbedding
     intro x y hxy
     apply Subtype.ext
     exact hinj n (disjointed_subset U n x.property) (disjointed_subset U n y.property) hxy
@@ -1606,8 +1607,8 @@ lemma exactCodeTuple_branches (hu : Measurable u) (hk : 3 ≤ Fintype.card I)
     (measurableSet_exactCodeSet κ Λ u hu).standardBorel
   obtain ⟨i₀⟩ : Nonempty I := Fintype.card_pos_iff.mp (by omega)
   refine HilbertCode.separated_branches (fun t : ExactCodeTuple κ Λ u => t.1.1)
-    measurable_subtype_coe.fst (fun t => t.1.2 i₀)
-    ((measurable_pi_apply i₀).comp measurable_subtype_coe.snd) ?_ 1 zero_lt_one ?_
+    measurable_subtypeVal.fst (fun t => t.1.2 i₀)
+    ((measurable_pi_apply i₀).comp measurable_subtypeVal.snd) ?_ 1 zero_lt_one ?_
   · intro x y hxy
     exact (x.property.1 i₀).trans ((congrArg (fun p => u p i₀) hxy).trans (y.property.1 i₀).symm)
   · intro x y hxy hne
@@ -1643,7 +1644,7 @@ lemma measurable_branch_sections (f : T → P) (g : T → Z) (hg : Measurable g)
   let s (n : ℕ) := Function.extend (F n) (fun t => g t) d
   refine ⟨D,s,fun n => (hemb n).measurableSet_range,?_,?_,?_,?_⟩
   · intro n
-    exact (hemb n).measurable_extend (hg.comp measurable_subtype_coe) hd
+    exact (hemb n).measurable_extend (hg.comp measurable_subtypeVal) hd
   · intro n p hp
     exact Function.extend_apply' _ _ p hp
   · intro n p hp
@@ -1836,7 +1837,7 @@ lemma exactCode_sections (hu : Measurable u) (hk : 3 ≤ Fintype.card I)
     intro i
     exact MeasurableSection.zero ((measurable_pi_apply i).comp hu)
   obtain ⟨D,s,hD,hs,hzero,hhas,hevery⟩ := measurable_branch_sections
-    (fun t : T => t.1.1) (fun t : T => t.1.2) measurable_subtype_coe.snd d hd C hcover hemb
+    (fun t : T => t.1.1) (fun t : T => t.1.2) measurable_subtypeVal.snd d hd C hcover hemb
   have hmem (n) (p) (hp : p ∈ D n) : (p,s n p) ∈ exactCodeSet κ Λ u := by
     obtain ⟨t,ht,hs⟩ := hhas n p hp
     rw [hs,←ht]
@@ -1861,7 +1862,7 @@ lemma measurableSet_exactCodeSlot (hu : Measurable u) (hk : 3 ≤ Fintype.card I
     MeasurableSection.zero ((measurable_pi_apply i).comp hu)
   have h := measurableSet_branched_relation
     (fun t : ExactCodeTuple κ Λ u => t.1.1) (fun t : ExactCodeTuple κ Λ u => t.1.2 i)
-    ((measurable_pi_apply i).comp measurable_subtype_coe.snd) _ hd C hcover hemb
+    ((measurable_pi_apply i).comp measurable_subtypeVal.snd) _ hd C hcover hemb
   convert h using 1
   ext pz
   constructor
@@ -1880,7 +1881,7 @@ variable {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
 
 lemma circle_memLp (f : X → Circle) (hf : Measurable f) :
     MemLp (fun x => (f x : ℂ)) 2 μ :=
-  MemLp.of_bound (measurable_subtype_coe.comp hf).aestronglyMeasurable 1
+  MemLp.of_bound (measurable_subtypeVal.comp hf).aestronglyMeasurable 1
     (Filter.Eventually.of_forall fun x => (Circle.norm_coe (f x)).le)
 
 def circleLp (f : X → Circle) (hf : Measurable f) : Lp ℂ 2 μ :=
@@ -2081,14 +2082,14 @@ lemma unitCode_exists_coefficient (q : UnitCode κ) : ∃ n, coefficient q.val n
 def firstCoefficient (q : UnitCode κ) : ℕ := Nat.find (unitCode_exists_coefficient q)
 lemma measurable_firstCoefficient : Measurable (firstCoefficient (κ := κ)) :=
   measurable_find unitCode_exists_coefficient (fun n =>
-    (measurableSet_eq_fun ((measurable_coefficient n).comp measurable_subtype_coe) measurable_const).compl)
+    (measurableSet_eq_fun ((measurable_coefficient n).comp measurable_subtypeVal) measurable_const).compl)
 
 def unitPhase (q : UnitCode κ) : ℂ :=
   (‖coefficient q.val (firstCoefficient q)‖ : ℂ) / coefficient q.val (firstCoefficient q)
 lemma measurable_unitPhase : Measurable (unitPhase (κ := κ)) := by
   have hm : Measurable (fun q : UnitCode κ => coefficient q.val (firstCoefficient q)) :=
-    Measurable.find (fun n => (measurable_coefficient n).comp measurable_subtype_coe)
-      (fun n => (measurableSet_eq_fun ((measurable_coefficient n).comp measurable_subtype_coe)
+    Measurable.find (fun n => (measurable_coefficient n).comp measurable_subtypeVal)
+      (fun n => (measurableSet_eq_fun ((measurable_coefficient n).comp measurable_subtypeVal)
         measurable_const).compl) unitCode_exists_coefficient
   exact (Complex.continuous_ofReal.measurable.comp hm.norm).div hm
 
@@ -2137,10 +2138,10 @@ lemma normalizeUnit_unimodular (q : UnitCode κ) : (normalizeUnit q).IsUnimodula
 
 lemma measurable_normalizeUnit : Measurable (normalizeUnit (κ := κ)) := by
   apply measurable_hilbert_encode (fun q : UnitCode κ => q.val.base)
-    (measurable_base.comp measurable_subtype_coe) _
+    (measurable_base.comp measurable_subtypeVal) _
     (fun qy => unitPhase qy.1 * representative (qy.1.val,qy.2))
   · exact (measurable_unitPhase.comp measurable_fst).mul
-      (measurable_representative.comp ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd))
+      (measurable_representative.comp ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd))
   · intro q
     filter_upwards [Lp.coeFn_smul (unitPhase q) q.val.decode,representative_eq_decode q.val]
       with y h1 h2
@@ -2183,7 +2184,7 @@ lemma measurable_transportRaw (F : U → U) (hF : Measurable F) (E : Y ≃ᵐ Y)
     (fun q => circleLp (κ (F q.base)) (circleRep (κ := κ) q ∘ E.symm)
       ((measurable_circleRep_fixed q).comp E.symm.measurable))
     (fun qy : HilbertCode κ × Y => (circleRep (κ := κ) qy.1 (E.symm qy.2) : ℂ))
-  · exact measurable_subtype_coe.comp (measurable_circleRep_comp (κ := κ) E)
+  · exact measurable_subtypeVal.comp (measurable_circleRep_comp (κ := κ) E)
   · intro q
     exact circleLp_coe _ _ _
 

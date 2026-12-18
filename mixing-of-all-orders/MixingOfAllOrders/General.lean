@@ -188,12 +188,12 @@ lemma no_witness_unbundled [TopologicalSpace Γ] [IsTopologicalGroup Γ] [Counta
     (δ : ℝ) (hδ : 0 < δ) (hc : ∀ b, δ ≤ ∫ x, ∏ j, f j (T (d b j) x) ∂ν) : False := by
   let S : OAI.Rokhlin.ArrayObjects.StandardSpace.{u} :=
     ⟨X, inferInstance, inferInstance, inferInstance⟩
-  letI : TopologicalSpace S := ‹TopologicalSpace X›
-  haveI : CompactSpace S := ‹CompactSpace X›
-  haveI : T2Space S := ‹T2Space X›
-  haveI : SecondCountableTopology S := ‹SecondCountableTopology X›
-  haveI : TopologicalSpace.MetrizableSpace S := ‹TopologicalSpace.MetrizableSpace X›
-  haveI : BorelSpace S := ‹BorelSpace X›
+  let : TopologicalSpace S := ‹TopologicalSpace X›
+  have : CompactSpace S := ‹CompactSpace X›
+  have : T2Space S := ‹T2Space X›
+  have : SecondCountableTopology S := ‹SecondCountableTopology X›
+  have : TopologicalSpace.MetrizableSpace S := ‹TopologicalSpace.MetrizableSpace X›
+  have : BorelSpace S := ‹BorelSpace X›
   exact OAI.Rokhlin.ArrayObjects.no_witness (X := S) hk T hmul ⟨ν, inferInstance⟩ hν hcont hmix
     hreach d hcentral hrect i f hb hcenter δ hδ hc
 
@@ -218,7 +218,7 @@ lemma tendsto_of_three_le_card [TopologicalSpace Γ] [IsTopologicalGroup Γ] [Co
   have hcode : Measurable (code t A) := measurable_code htm hA
   have hshift : ∀ g : Γ, Measurable (shift (I := I) g) := fun g => (shift g).continuous.measurable
   obtain ⟨ν, hν⟩ : ∃ ν, ν = μ.map (code t A) := ⟨_, rfl⟩
-  haveI : IsProbabilityMeasure ν := by
+  have : IsProbabilityMeasure ν := by
     rw [hν]
     exact (Measure.isProbabilityMeasure_map_iff hcode.aemeasurable).2 inferInstance
   have hνapp : ∀ B, MeasurableSet B → ν B = μ (code t A ⁻¹' B) := by
@@ -444,7 +444,7 @@ theorem tendsto_of_central_countable {Γ : Type u} [Group Γ] [TopologicalSpace 
       intro I _ hn d hfar hcentral A hA
       rcases Nat.lt_or_ge n 3 with h3 | h3
       · rcases Nat.lt_or_ge n 2 with h2 | h2
-        · haveI : Subsingleton I := Fintype.card_le_one_iff_subsingleton.1 (by omega)
+        · have : Subsingleton I := Fintype.card_le_one_iff_subsingleton.1 (by omega)
           exact tendsto_const_nhds.congr fun b =>
             (measure_iInter_of_subsingleton (fun i => ht (d b i)) hA).symm
         · exact tendsto_of_card_eq_two hmul ht hmix (by omega) d hfar hA
@@ -473,7 +473,7 @@ lemma exists_countable_dense_subgroup (G : Type*) [Group G] [TopologicalSpace G]
     [TopologicalSpace.SeparableSpace G] :
     ∃ Γ : Subgroup G, Countable Γ ∧ Dense (Γ : Set G) := by
   obtain ⟨s, hs, hd⟩ := TopologicalSpace.exists_countable_dense G
-  haveI := hs.to_subtype
+  have := hs.to_subtype
   refine ⟨Subgroup.closure s, ?_, hd.mono Subgroup.subset_closure⟩
   rw [FreeGroup.closure_eq_range]
   exact (MonoidHom.rangeRestrict_surjective _).countable

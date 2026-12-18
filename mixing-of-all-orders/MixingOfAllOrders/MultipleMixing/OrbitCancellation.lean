@@ -5,6 +5,7 @@ Apache License 2.0, see the file LICENSE.
 Changed here: this head, the module header and the names of the imports. Besides these, time is a
 family of maps indexed by a group and no longer one map, and its continuity is part of every object.
 The part after the blocks, which used entropy, is left out.
+The lemma `measurable_subtype_coe` is used under its new name, `measurable_subtypeVal`.
 -/
 module
 
@@ -743,7 +744,7 @@ def projectiveCharacter (g : ProjectiveCircle μ) (y : Y) : ℂ := projectiveRep
 
 lemma projectiveCharacter_measurable (g : ProjectiveCircle μ) :
     Measurable (projectiveCharacter μ g) :=
-  measurable_subtype_coe.comp (measurableCircle_measurable Y _)
+  measurable_subtypeVal.comp (measurableCircle_measurable Y _)
 
 lemma projectiveCharacter_mul (g h : ProjectiveCircle μ) :
     ∃ c : ℂ, ‖c‖ = 1 ∧
@@ -790,7 +791,7 @@ lemma measurable_absoluteCoefficient (f : Y → ℂ) (hf : Measurable f) :
     (HilbertCode.measurable_representative (κ := κ)).comp hm
   have hr : Measurable (fun p : (U × HilbertCode κ) × Y =>
       (HilbertCode.circleRep p.1.2 p.2 : ℂ)) :=
-    measurable_subtype_coe.comp (measurable_circleOfValue.comp hrep)
+    measurable_subtypeVal.comp (measurable_circleOfValue.comp hrep)
   exact ((hf.comp measurable_snd).mul (continuous_star.measurable.comp hr)).stronglyMeasurable.integral_kernel_prod_right
     (κ := κ.comap Prod.fst measurable_fst) |>.norm.measurable
 
@@ -918,7 +919,7 @@ lemma slotExact_coefficient_zero (p : Arr I M.U 1) (i : I)
   · have hmeas : AEStronglyMeasurable (fun y => (f ∘ unpadCell M i) y * conj (g y : ℂ))
         (slotLocal M i (tupleParameter M p i)) := by
       apply hf.aestronglyMeasurable.mul
-      exact (continuous_star.measurable.comp (measurable_subtype_coe.comp hg)).aestronglyMeasurable
+      exact (continuous_star.measurable.comp (measurable_subtypeVal.comp hg)).aestronglyMeasurable
     simpa only [slotLocal,Kernel.map_apply _ (measurable_padCell M i)] using hmeas
 
 lemma slotActive_orthogonal_of_coefficients_zero (p : Arr I M.U 1) (i : I)
@@ -1343,7 +1344,7 @@ lemma exactCircleTuples_mean_zero (hk : 3 ≤ Fintype.card I)
     (i : I) (hi : projectiveCircle (ν i) (f i) (measurableCircle_measurable Y (f i)) ≠ 1) :
     ∫ y, (f i y : ℂ) ∂ν i = 0 := by
   have hfm (j : I) : Measurable (fun y : Y => (f j y : ℂ)) :=
-    measurable_subtype_coe.comp (measurableCircle_measurable Y (f j))
+    measurable_subtypeVal.comp (measurableCircle_measurable Y (f j))
   have hpm (j : I) : Measurable (fun y : I → Y => (f j (y j) : ℂ)) :=
     (hfm j).comp (measurable_pi_apply j)
   have hpn (j : I) : ∀ᵐ y ∂μ, ‖(f j (y j) : ℂ)‖ = 1 :=
