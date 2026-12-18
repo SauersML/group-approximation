@@ -24,11 +24,13 @@ open Corner Rings Variance
 
 /-- **The loss of two ramps is small against `ρ`.**  In the use of it `E` is the growth constant
 times the first time, `C` half of the first time and `C'` half of the second one; then the two
-conditions on `E` hold, because `tanh` has the slope one at the origin and less elsewhere. -/
+conditions on `E` hold, because `tanh` has the slope one at the origin and less elsewhere.  The
+bound is uniform in the parameter `c`, as long as `ρ` is larger than a constant times `1 + c`. -/
 def RampsSmall (a b : ℝ) : Prop :=
-  ∀ ⦃c K Q R B ε : ℝ⦄, 0 ≤ c → 0 < K → 0 ≤ Q → 0 ≤ R → 0 < ε → ∃ ρ₀ : ℝ, 0 < ρ₀ ∧ ∀ ρ, ρ₀ ≤ ρ →
-    ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ (m : ℕ) (x z : ℤ) (C C' T E : ℝ), |(x : ℝ)| ≤ Q * ρ ^ 2 →
-      |(z : ℝ)| ≤ Q * ρ ^ 2 → 0 ≤ T → T ≤ R * ρ ^ 3 → E ≤ (a / ρ - b / ρ) * C + B →
+  ∀ ⦃K Q R B ε : ℝ⦄, 0 < K → 0 ≤ Q → 0 ≤ R → 0 < ε → ∃ ρ₀ : ℝ, 0 < ρ₀ ∧ ∀ c, 0 ≤ c → ∀ ρ,
+    ρ₀ * (1 + c) ≤ ρ → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ (m : ℕ) (x z : ℤ) (C C' T E : ℝ),
+      |(x : ℝ)| ≤ Q * ρ ^ 2 → |(z : ℝ)| ≤ Q * ρ ^ 2 → 0 ≤ T → T ≤ R * ρ ^ 3 →
+      E ≤ (a / ρ - b / ρ) * C + B →
       E + cornerRate (a / ρ) (b / ρ) * T ≤ (a / ρ - b / ρ) * C' + B →
         Real.exp E * loss N m (a / ρ) (b / ρ) c T (tierAt (K * ρ) C x) (tierAt (K * ρ) C' z) ≤
           ε * ρ
@@ -161,7 +163,7 @@ end Terms
 
 /-- See the head of the file. -/
 theorem rampsSmall_of_lt (hC : Converges) {a b : ℝ} (hab : b < a) : RampsSmall a b := by
-  intro c K Q R B ε hc hK hQ hR hε
+  intro K Q R B ε hK hQ hR hε
   obtain ⟨δ, hδ⟩ : ∃ δ, δ = a - b := ⟨_, rfl⟩
   obtain ⟨S, hS⟩ : ∃ S, S = |a| + |b| := ⟨_, rfl⟩
   obtain ⟨A, hA⟩ : ∃ A, A = Real.exp (Q * S ^ 2 / 2) := ⟨_, rfl⟩
@@ -202,19 +204,30 @@ theorem rampsSmall_of_lt (hC : Converges) {a b : ℝ} (hab : b < a) : RampsSmall
     rw [le_div_iff₀ (by positivity)] at h1
     linarith
   -- the scale
-  obtain ⟨A₂, hA₂⟩ : ∃ q, q = 12 * c * R * Real.exp B * A / (K * σ ^ 2) := ⟨_, rfl⟩
-  have A₂0 : 0 ≤ A₂ := by
-    rw [hA₂]
+  obtain ⟨A₁, hA₁⟩ : ∃ q, q = 12 * R * Real.exp B * A / (K * σ ^ 2) := ⟨_, rfl⟩
+  have A₁0 : 0 ≤ A₁ := by
+    rw [hA₁]
     positivity
-  have q1 : 0 ≤ 4 * δ * (1 + c) := by positivity
-  have q2 : 0 ≤ 2 * P * A₂ / ε := by positivity
-  refine ⟨1 + 2 * S + 2 * δ + 4 * δ * (1 + c) + 2 * P * A₂ / ε, by linarith, fun ρ hρ ↦ ?_⟩
-  have ρ0 : 0 < ρ := by linarith
-  have rS : S ≤ ρ := by linarith
-  have rδ : 2 * δ ≤ ρ := by linarith
-  have r4 : 4 * δ * (1 + c) ≤ ρ := by linarith
+  have q2 : 0 ≤ 2 * P * A₁ / ε := by positivity
+  obtain ⟨r, hr₀⟩ : ∃ r, r = 1 + 2 * S + 6 * δ + 2 * P * A₁ / ε := ⟨_, rfl⟩
+  refine ⟨r, by linarith, fun c hc ρ hρ ↦ ?_⟩
+  obtain ⟨A₂, hA₂⟩ : ∃ q, q = 12 * c * R * Real.exp B * A / (K * σ ^ 2) := ⟨_, rfl⟩
+  have eA : A₂ = c * A₁ := by
+    rw [hA₂, hA₁]
+    ring
+  have part : ∀ t, t ≤ r → t * (1 + c) ≤ ρ := fun t ht ↦
+    (mul_le_mul_of_nonneg_right ht (by linarith)).trans hρ
+  have more : ∀ t, 0 ≤ t → t ≤ t * (1 + c) := fun t ht ↦ le_mul_of_one_le_right ht (by linarith)
+  have ρ0 : 0 < ρ := one_pos.trans_le ((more 1 zero_le_one).trans (part 1 (by linarith)))
+  have rS : S ≤ ρ := (more S S0).trans (part S (by linarith))
+  have rδ : 2 * δ ≤ ρ := (more (2 * δ) (by linarith)).trans (part (2 * δ) (by linarith))
+  have r4 : 4 * δ * (1 + c) ≤ ρ := part (4 * δ) (by linarith)
   have rA : 2 * P * A₂ ≤ ρ * ε := by
-    rw [← div_le_iff₀ hε]
+    have h1 := part (2 * P * A₁ / ε) (by linarith)
+    rw [div_mul_eq_mul_div, div_le_iff₀ hε] at h1
+    have h2 : 0 ≤ 2 * P * A₁ := by positivity
+    have h3 : 2 * P * A₁ * (1 + c) = 2 * P * (c * A₁) + 2 * P * A₁ := by ring
+    rw [eA]
     linarith
   have κ0 : 0 < K * ρ := mul_pos hK ρ0
   have hd : a / ρ - b / ρ = δ / ρ := by rw [hδ, sub_div]

@@ -16,7 +16,10 @@ The steps:
   pairs of ramps count (`lag_le`).  The condition on all pairs follows from a bound for each pair
   (`pairsLe_stages`).
 * The loss of a pair of ramps is small against `ρ` (`rampsSmall`).
-* This compares every parameter `c` with `c = 0`, and so any two with each other.
+* This compares every parameter `c` with `c = 0` (`GrowingAgree`), and so any two with each other.
+
+The comparison with `c = 0` is uniform in `c`, as long as `ρ` is larger than a constant times
+`1 + c`.  So `c` may grow with `ρ`, if it grows more slowly than `ρ`.
 -/
 
 set_option autoImplicit false
@@ -381,15 +384,24 @@ theorem inRange_scale (hN : 0 < N) (hρ : 0 < ρ) (h : |a| + |b| + 2 * |a - b| �
 
 /-! ### The result -/
 
-/-- The parameter `c` against the parameter `0`. -/
-theorem agree_zero [Nonempty S] (hO : Falls) (hT : TestRises) (hC : Converges) (hA : AdjointRule)
-    (m : ℕ) (hab : a ≠ b) (hc : 0 ≤ c) (y : S → ℝ) (hl : ∀ p ∈ l, Law.IsTest p.1 ∧ 0 < p.2)
-    (hΨ : Law.IsTest Ψ) : Small fun ρ N ↦
-      boxJ N (a / ρ) (b / ρ) (grow N m (a / ρ) (b / ρ) 0 0) (onFronts (place y ρ) ρ 0 l)
+/-- **The parameter `c` against the parameter `0`, uniformly in `c`.**  From a corner with slopes
+`a / ρ` and `b / ρ`, `a ≠ b`, and tested with increasing functions at finitely many times, the two
+exclusion processes differ by at most `ε * ρ`, for all `c ≥ 0` and all `ρ` that are larger than a
+constant times `1 + c`, in large boxes.  The constant depends on `ε`, the slopes and the tests. -/
+def GrowingAgree : Prop :=
+  ∀ (m : ℕ) (a b : ℝ) ⦃S : Type⦄ [Fintype S] [Nonempty S] (y : S → ℝ)
+    (l : List (((S → ℝ) → ℝ) × ℝ)) (Ψ : (S → ℝ) → ℝ), a ≠ b →
+    (∀ p ∈ l, Law.IsTest p.1 ∧ 0 < p.2) → Law.IsTest Ψ →
+    ∀ ε > 0, ∃ ρ₀ : ℝ, 0 < ρ₀ ∧ ∀ c, 0 ≤ c → ∀ ρ, ρ₀ * (1 + c) ≤ ρ → ∃ N₀ : ℕ, ∀ N ≥ N₀,
+      |boxJ N (a / ρ) (b / ρ) (grow N m (a / ρ) (b / ρ) 0 0) (onFronts (place y ρ) ρ 0 l)
           (atEnd (place y ρ) ρ 0 l Ψ) -
         boxJ N (a / ρ) (b / ρ) (grow N m (a / ρ) (b / ρ) c 0) (onFronts (place y ρ) ρ 0 l)
-          (atEnd (place y ρ) ρ 0 l Ψ) := by
-  intro ε hε
+          (atEnd (place y ρ) ρ 0 l Ψ)| ≤ ε * ρ
+
+/-- See `GrowingAgree`. -/
+theorem growingAgree (hO : Falls) (hT : TestRises) (hC : Converges) (hA : AdjointRule) :
+    GrowingAgree := by
+  intro m a b S _ _ y l Ψ hab hl hΨ ε hε
   have d0 : 0 < |a - b| := abs_pos.2 (sub_ne_zero.2 hab)
   obtain ⟨L, hL, hLl⟩ := Law.exists_lipschitz (fun p hp ↦ ⟨(hl p hp).1.soft, (hl p hp).2⟩) hΨ.soft
   obtain ⟨K, hK, hKl⟩ := exists_level (fun p hp ↦ (hl p hp).1) hΨ
@@ -413,14 +425,17 @@ theorem agree_zero [Nonempty S] (hO : Falls) (hT : TestRises) (hC : Converges) (
     ((C + 1) ^ 2 * (((l.length + 1) * Fintype.card S : ℕ) : ℝ) ^ 2) := ⟨_, rfl⟩
   have X0 : 0 ≤ X := by rw [hX]; positivity
   have ε2 : 0 < ε / (2 * (X + 1)) := by positivity
-  obtain ⟨ρ₁, h1, h2⟩ := rampsSmall hC hab hc k0 Q0 U0
+  obtain ⟨ρ₁, h1, h2⟩ := rampsSmall hC hab k0 Q0 U0
     (B := (|a| ^ 3 + |b| ^ 3) / 2 * U) ε2
   have a0 := abs_nonneg a
   have b0 := abs_nonneg b
-  refine ⟨ρ₁ + 1 + (|a| + |b| + 2 * |a - b|), fun ρ hρ ↦ ?_⟩
+  refine ⟨ρ₁ + 1 + (|a| + |b| + 2 * |a - b|), by linarith, fun c hc ρ hρ' ↦ ?_⟩
+  have hρ : ρ₁ + 1 + (|a| + |b| + 2 * |a - b|) ≤ ρ :=
+    (le_mul_of_one_le_right (by linarith) (by linarith)).trans hρ'
   have ρ1 : 1 ≤ ρ := by linarith
   have ρ0 : 0 < ρ := by linarith
-  obtain ⟨N₀, h3⟩ := h2 ρ (by linarith)
+  obtain ⟨N₀, h3⟩ := h2 c hc ρ
+    ((mul_le_mul_of_nonneg_right (by linarith) (by linarith)).trans hρ')
   obtain ⟨Y, hY⟩ : ∃ Y : ℕ, Y = ⌈Q * ρ ^ 2⌉₊ := ⟨_, rfl⟩
   have Y1 : Q * ρ ^ 2 ≤ Y := by
     rw [hY]
@@ -478,18 +493,27 @@ theorem agree_zero [Nonempty S] (hO : Falls) (hT : TestRises) (hC : Converges) (
     linarith
   rw [e1] at g1 g2
   have g4 := g3.trans e2
-  dsimp only
   rw [← hsite]
   rw [abs_le] at g1 g2 g4 ⊢
   exact ⟨by linarith [g1.1, g2.2, g4.1], by linarith [g1.2, g2.1, g4.2]⟩
 
+/-- The parameter `c` against the parameter `0`, for fixed `c`. -/
+theorem agree_zero [Nonempty S] (hG : GrowingAgree) (m : ℕ) (hab : a ≠ b) (hc : 0 ≤ c) (y : S → ℝ)
+    (hl : ∀ p ∈ l, Law.IsTest p.1 ∧ 0 < p.2) (hΨ : Law.IsTest Ψ) : Small fun ρ N ↦
+      boxJ N (a / ρ) (b / ρ) (grow N m (a / ρ) (b / ρ) 0 0) (onFronts (place y ρ) ρ 0 l)
+          (atEnd (place y ρ) ρ 0 l Ψ) -
+        boxJ N (a / ρ) (b / ρ) (grow N m (a / ρ) (b / ρ) c 0) (onFronts (place y ρ) ρ 0 l)
+          (atEnd (place y ρ) ρ 0 l Ψ) := by
+  intro ε hε
+  obtain ⟨ρ₀, -, h⟩ := hG m a b y l Ψ hab hl hΨ ε hε
+  exact ⟨ρ₀ * (1 + c), fun ρ hρ ↦ h c hc ρ hρ⟩
+
 /-- **Exclusion processes with different parameters agree on the large scale.** -/
-theorem exclusionsAgree (hO : Falls) (hT : TestRises) (hC : Converges) (hA : AdjointRule) :
-    Law.ExclusionsAgree := by
+theorem exclusionsAgree (hG : GrowingAgree) : Law.ExclusionsAgree := by
   intro m a b c c' S _ _ y l Ψ hab hc hc' hl hΨ ε hε
   have ε2 : 0 < ε / 2 := by linarith
-  obtain ⟨ρ₁, h1⟩ := agree_zero hO hT hC hA m hab hc y hl hΨ (ε / 2) ε2
-  obtain ⟨ρ₂, h2⟩ := agree_zero hO hT hC hA m hab hc' y hl hΨ (ε / 2) ε2
+  obtain ⟨ρ₁, h1⟩ := agree_zero hG m hab hc y hl hΨ (ε / 2) ε2
+  obtain ⟨ρ₂, h2⟩ := agree_zero hG m hab hc' y hl hΨ (ε / 2) ε2
   refine ⟨max ρ₁ ρ₂, fun ρ hρ ↦ ?_⟩
   obtain ⟨N₁, h3⟩ := h1 ρ ((le_max_left _ _).trans hρ)
   obtain ⟨N₂, h4⟩ := h2 ρ ((le_max_right _ _).trans hρ)

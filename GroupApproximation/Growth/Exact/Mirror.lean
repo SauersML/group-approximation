@@ -335,14 +335,17 @@ theorem loss_turned {κ C C' T : ℝ} {x z : ℤ} (hr : InRange N a b c) (hab : 
 
 /-- See the head of the file. -/
 theorem rampsSmall_of_gt (hC : Converges) {a b : ℝ} (hab : a < b) : RampsSmall a b := by
-  intro c K Q R B ε hc hK hQ hR hε
-  obtain ⟨ρ₁, h1, h2⟩ := rampsSmall_of_lt hC (neg_lt_neg hab) hc hK hQ hR (B := B) hε
+  intro K Q R B ε hK hQ hR hε
+  obtain ⟨ρ₁, h1, h2⟩ := rampsSmall_of_lt hC (neg_lt_neg hab) hK hQ hR (B := B) hε
   have a0 := abs_nonneg a
   have b0 := abs_nonneg b
   have d0 := abs_nonneg (a - b)
-  refine ⟨ρ₁ + |a| + |b| + 2 * |a - b|, by linarith, fun ρ hρ ↦ ?_⟩
+  refine ⟨ρ₁ + |a| + |b| + 2 * |a - b|, by linarith, fun c hc ρ hρ' ↦ ?_⟩
+  have hρ : ρ₁ + |a| + |b| + 2 * |a - b| ≤ ρ :=
+    (le_mul_of_one_le_right (by linarith) (by linarith)).trans hρ'
   have ρ0 : 0 < ρ := by linarith
-  obtain ⟨N₀, h3⟩ := h2 ρ (by linarith)
+  obtain ⟨N₀, h3⟩ := h2 c hc ρ
+    ((mul_le_mul_of_nonneg_right (by linarith) (by linarith)).trans hρ')
   obtain ⟨X, hX⟩ : ∃ X : ℕ, X = ⌈Q * ρ ^ 2⌉₊ := ⟨_, rfl⟩
   have X1 : Q * ρ ^ 2 ≤ X := by
     rw [hX]
