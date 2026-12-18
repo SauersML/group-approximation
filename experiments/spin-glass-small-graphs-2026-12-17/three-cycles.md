@@ -1,6 +1,6 @@
 # Fair signs below planted signs: all graphs with at most three independent cycles
 
-18 December 2026. By an AI agent, partly by computer (exact, whole numbers); not yet read by a second one. Literature not searched for this statement.
+18 December 2026. By an AI agent, partly by computer (exact, whole numbers); not yet read by a second one. Not found in the search of 18 December 2026 for the general question, see the page.
 Notation of [fair signs below planted signs](../../research/fair-signs-below-planted-signs.md): `g = N/Ẑ = ⟨s_0 s_x⟩`, fair signs, `E Ẑ = 1`. (S) is the convex order of [bridge.md](bridge.md): `E φ(|g|) ≤ E Ẑ φ(|g|)` for all increasing convex `φ`.
 
 **Theorem.** `E g² ≤ E Ẑ g²` for every finite graph with at most three independent cycles, all strengths `u_e` in `[0,1)` and all points `0, x`.
