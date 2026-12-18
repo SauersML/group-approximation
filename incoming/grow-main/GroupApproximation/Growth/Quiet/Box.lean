@@ -8,7 +8,8 @@ The clocks of the box act on intervals of at most `m` sites, and each site belon
 the bounds on a line hold in the box, uniformly in the size of the box and in the two slopes.  Only the
 rates of the clocks matter here, so the rule may act on any set of states.
 
-* `exists_shortTime`: in a short time each site is touched on average at most `16 ^ (-m)` times.
+* `sum_support_le`: how often a site is touched on average in the time `d`.  In a short time this is at
+  most `16 ^ (-m)`, which the other two ask for.
 * `smallTail_box`: long blocks, and blocks with many rings, are rare.
 * `ringProb_end_le`: the block of a window in the middle half reaches an end of the box with
   probability at most `2 * 16 ^ (-N / 2)`.
@@ -140,7 +141,8 @@ theorem sum_support_le (R : Rings Ω (BoxClock N m)) (a b : ℝ) (p q k d : ℝ�
             ⟨Finset.mem_Ico.2 ⟨h3, h2.1⟩, Finset.mem_univ _⟩)
         · intro w _ w' _ h
           have h3 : (w.1.1, w.2) = (w'.1.1, w'.2) := h
-          exact Prod.ext (Subtype.ext (congrArg Prod.fst h3)) (congrArg Prod.snd h3)
+          obtain ⟨h4, h5⟩ : w.1.1 = w'.1.1 ∧ w.2 = w'.2 := Prod.mk.inj h3
+          exact Prod.ext (Subtype.ext h4) h5
       rw [Finset.card_product, Int.card_Ico, Finset.card_univ, Fintype.card_perm,
         Fintype.card_fin] at h1
       refine h1.trans (Nat.mul_le_mul_right _ ?_)
@@ -158,27 +160,6 @@ theorem sum_support_le (R : Rings Ω (BoxClock N m)) (a b : ℝ) (p q k d : ℝ�
   refine (add_le_add (add_le_add b1 b2) (add_le_add (add_le_add b3 b4) b5)).trans (le_of_eq ?_)
   push_cast
   ring
-
-/-- In a short time each site is touched on average at most `16 ^ (-m)` times, for all sizes of the
-box and all slopes at once. -/
-theorem exists_shortTime (m : ℕ) {p q k : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hk : 0 ≤ k) :
-    ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ {Ω : Type*} (N : ℕ) (R : Rings Ω (BoxClock N m)) (a b δ : ℝ),
-      R.rate = (boxRule N m a b p q k).rate → 0 ≤ δ → δ ≤ δ₀ → ∀ v : Site N,
-        ∑ i, (if v ∈ support N m i then hits R δ i else 0) ≤ (1 / 16) ^ m := by
-  lift p to ℝ≥0 using hp
-  lift q to ℝ≥0 using hq
-  lift k to ℝ≥0 using hk
-  obtain ⟨c, hc⟩ : ∃ c : ℝ≥0, c = 5 * (p + q) + m * k := ⟨_, rfl⟩
-  have hc1 : 0 < c + 1 := lt_of_lt_of_le one_pos le_add_self
-  have h16 : (0 : ℝ≥0) < (1 / 16) ^ m := pow_pos (NNReal.coe_pos.1 (by norm_num)) m
-  refine ⟨(((1 / 16) ^ m / (c + 1) : ℝ≥0) : ℝ), NNReal.coe_pos.2 (div_pos h16 hc1), ?_⟩
-  intro Ω N R a b δ hR hδ hδ₀ v
-  lift δ to ℝ≥0 using hδ
-  refine (sum_support_le R a b p q k δ hR v).trans ?_
-  rw [← hc]
-  calc δ * c ≤ (1 / 16) ^ m / (c + 1) * (c + 1) :=
-        mul_le_mul' (NNReal.coe_le_coe.1 hδ₀) le_self_add
-    _ = (1 / 16) ^ m := div_mul_cancel₀ _ hc1.ne'
 
 /-! ## The block in the box -/
 

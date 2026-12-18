@@ -710,9 +710,9 @@ theorem sum_into_le {a b p q k : ℝ} (hpq : |p - q| ≤ 1) {l r : ℤ} (hl : -(
           rw [if_neg c5, if_neg c5, if_neg c6, if_neg c6, if_neg c2, if_neg c4]
           ring
     have k2 : (if P (Sum.inr (Sum.inl (Sum.inl true))) then
-          into a b p q k (Sum.inr (Sum.inl (Sum.inl true))) g else 0) +
+          into (m := m) a b p q k (Sum.inr (Sum.inl (Sum.inl true))) g else 0) +
         (if P (Sum.inr (Sum.inl (Sum.inl false))) then
-          into a b p q k (Sum.inr (Sum.inl (Sum.inl false))) g else 0) -
+          into (m := m) a b p q k (Sum.inr (Sum.inl (Sum.inl false))) g else 0) -
         ((if P (Sum.inr (Sum.inl (Sum.inl true))) then
           (boxRule N m a b p q k).rate (Sum.inr (Sum.inl (Sum.inl true))) else 0) +
         if P (Sum.inr (Sum.inl (Sum.inl false))) then
@@ -746,9 +746,9 @@ theorem sum_into_le {a b p q k : ℝ} (hpq : |p - q| ≤ 1) {l r : ℤ} (hl : -(
         have n2 : ¬ P (Sum.inr (Sum.inl (Sum.inl false))) := fun h ↦ c ((h1 false).1 h)
         rw [if_neg n1, if_neg n2, if_neg n1, if_neg n2, if_neg c, add_zero, sub_zero]
     have k3 : (if P (Sum.inr (Sum.inl (Sum.inr true))) then
-          into a b p q k (Sum.inr (Sum.inl (Sum.inr true))) g else 0) +
+          into (m := m) a b p q k (Sum.inr (Sum.inl (Sum.inr true))) g else 0) +
         (if P (Sum.inr (Sum.inl (Sum.inr false))) then
-          into a b p q k (Sum.inr (Sum.inl (Sum.inr false))) g else 0) -
+          into (m := m) a b p q k (Sum.inr (Sum.inl (Sum.inr false))) g else 0) -
         ((if P (Sum.inr (Sum.inl (Sum.inr true))) then
           (boxRule N m a b p q k).rate (Sum.inr (Sum.inl (Sum.inr true))) else 0) +
         if P (Sum.inr (Sum.inl (Sum.inr false))) then
@@ -787,7 +787,8 @@ theorem sum_into_le {a b p q k : ℝ} (hpq : |p - q| ≤ 1) {l r : ℤ} (hl : -(
     have k4 := Finset.sum_congr rfl fun (y : Inner N) (_ : y ∈ Finset.univ) ↦ k1 y
     simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum] at k4
     have k5 : ∑ w : Place N m × Equiv.Perm (Fin (m + 1)),
-        (if P (Sum.inr (Sum.inr w)) then into a b p q k (Sum.inr (Sum.inr w)) g else 0) =
+        (if P (Sum.inr (Sum.inr w)) then
+          into (m := m) a b p q k (Sum.inr (Sum.inr w)) g else 0) =
         ∑ w : Place N m × Equiv.Perm (Fin (m + 1)), if P (Sum.inr (Sum.inr w)) then
           (boxRule N m a b p q k).rate (Sum.inr (Sum.inr w)) else 0 := rfl
     linarith [k2, k3, k4, k5]
@@ -810,7 +811,9 @@ theorem sum_into_le {a b p q k : ℝ} (hpq : |p - q| ≤ 1) {l r : ℤ} (hl : -(
       · linarith [(hs a).1, (hu01 (l - 1)).2]
       · linarith [(hs a).2, (hu01 (l - 1)).1]
     · have h0 : ∀ y : Inner N, ¬ (-(N : ℤ) < y.1 ∧ y.1 < l) := fun y h ↦ c (h.1.trans h.2)
-      rw [if_neg c, Finset.sum_eq_zero fun (y : Inner N) _ ↦ if_neg (h0 y), mul_zero, add_zero]
+      have z : ∑ y : Inner N, (if -(N : ℤ) < y.1 ∧ y.1 < l then u (y.1 - 1) - u y.1 else 0) = 0 :=
+        Finset.sum_eq_zero fun y _ ↦ if_neg (h0 y)
+      rw [if_neg c, z, mul_zero, add_zero]
       exact zero_le_one
   have right : (p - q) *
       (∑ y : Inner N, (if r < y.1 ∧ y.1 < N then u (y.1 - 1) - u y.1 else 0)) +
@@ -824,7 +827,9 @@ theorem sum_into_le {a b p q k : ℝ} (hpq : |p - q| ≤ 1) {l r : ℤ} (hl : -(
       · linarith [(hs b).2, (hu01 r).1]
       · linarith [(hs b).1, (hu01 r).2]
     · have h0 : ∀ y : Inner N, ¬ (r < y.1 ∧ y.1 < N) := fun y h ↦ c (h.1.trans h.2)
-      rw [if_neg c, Finset.sum_eq_zero fun (y : Inner N) _ ↦ if_neg (h0 y), mul_zero, add_zero]
+      have z : ∑ y : Inner N, (if r < y.1 ∧ y.1 < N then u (y.1 - 1) - u y.1 else 0) = 0 :=
+        Finset.sum_eq_zero fun y _ ↦ if_neg (h0 y)
+      rw [if_neg c, z, mul_zero, add_zero]
       exact zero_le_one
   linarith
 

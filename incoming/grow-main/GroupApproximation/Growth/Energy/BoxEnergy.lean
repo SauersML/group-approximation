@@ -168,7 +168,7 @@ theorem summable_variance (hC : Converges) (hab : |a - b| ≤ 1 / 2) (hp : 0 ≤
     split_ifs
     · exact Or.inr rfl
     · exact Or.inl rfl
-  have h3 := Energy.sub_sq_le h2
+  have h3 := Energy.sub_sq_le (u := (boxRule N m a b p q k).semi t G h) h2
   refine mul_le_mul_of_nonneg_left (le_trans (le_of_eq ?_) h3) (hw h)
   ring
 
