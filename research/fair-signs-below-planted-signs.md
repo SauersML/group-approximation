@@ -6,7 +6,7 @@ root: true
 title: "In a symmetric Ising spin glass on any graph, correlations are weaker for fair signs than for planted signs"
 ---
 
-**OPEN in general; proved whenever the graph together with the bond `0x` has no minor `W_4`** (wheel with four spokes), for example for all bonds on 4 points and for all graphs with at most two independent cycles. The proof gives more than the claim, and this stronger form is false on the wheel without a rim bond. So other graphs need another idea. It would give upper bounds for the temperature below which spin glass order is possible. It gives no transition. *(Search of 17 December 2026 for the flip inequality: this comparison was not found; it was not searched for by itself.)*
+**OPEN in general; proved for all graphs with at most three independent cycles, and whenever the graph together with the bond `0x` has no minor `W_4`** (wheel with four spokes), for example for all bonds on 4 points. The proof without a wheel gives more than the claim, and this stronger form is false on the wheel without a rim bond. The proof for three cycles is partly by computer. It would give upper bounds for the temperature below which spin glass order is possible. It gives no transition. *(Search of 17 December 2026 for the flip inequality: this comparison was not found; it was not searched for by itself.)*
 
 ## Statement
 
@@ -22,7 +22,8 @@ Notation of [the flip inequality](spin-glass-flip-inequality.md): a finite graph
 
 * **Graphs without a wheel.** The convex order holds if the graph with the bond `0x` added has no minor `W_4`. Proof: `experiments/spin-glass-small-graphs-2026-12-17/bridge.md`. *(By hand, by an AI agent; read line by line and found correct by a second one.)* It has two parts. *Substitution:* if the statement holds for a graph at all strengths, it still holds after bonds are replaced by pieces with two ends for which it holds. *The bridge:* it holds for the square with one diagonal between two opposite corners.
 * **The convex order stops there.** It is false for the wheel with four spokes without one rim bond, `0` and `x` being the ends of the missing bond (attempt 19). For the wheel without a spoke no violation was found.
-* **For the claim itself,** a smallest counterexample has at least 5 points, and with the bond `0x` it is 3-connected.
+* **At most three independent cycles.** The claim itself holds. Proof: `experiments/spin-glass-small-graphs-2026-12-17/three-cycles.md`. *(By an AI agent; not yet read by a second one.)* Five graphs are done by computer, exactly and for all strengths at once: the wheel, the prism and `K_(3,3)`, each without one bond. After multiplication with all `Ẑ²` the difference is a polynomial with only non-negative coefficients in the products of powers of `u_e²` and `1 − u_e²`. All other graphs follow by substitution.
+* **So a counterexample to the claim** has at least 5 points and at least four independent cycles. It is not shown that a smallest one is 3-connected together with the bond `0x`: for pieces side by side the claim for the pieces is not enough (path 2).
 * **The base case** is the next section: graphs that are series-parallel with `0` and `x` as the two ends.
 
 ## Proof for graphs that are series-parallel with 0 and x as the two ends
@@ -59,7 +60,9 @@ A warning: by the abstract of Pei, [doi:10.5281/zenodo.25026035](https://doi.org
 ## Paths
 
 1. **One more bond at a time.** Let `Ẑ', b, c, d` be the sum and the correlations `⟨s_e⟩, ⟨s_0 s_x⟩, ⟨s_e s_0 s_x⟩` without the bond `e`. Replacing its fair sign by the planted one, when all others are planted, changes the mean of `g²` by `2u² E Ẑ' b (d − bc)(c − u²bd)/(1 − u²b²)²`. This is the formula of the flip inequality with `Ẑ'` in place of `Ẑ'²`. *It can be negative for a single bond:* the inequality for each flip pattern is false for exponents below 2. So the bonds have to be taken in a good order, or all together. *Killed if* for some graph every order has a negative step.
-2. **Even powers in place of convex functions.** Put in one bond `e` of strength `u` with its planted sign. With `b, c, d` as in path 1, the mean of `g²` over this sign, with its weight, is `Ẑ' (c² + u² (d − bc)²/(1 − u²b²))`. This is a power series in `u²` with coefficients `≥ 0`. So if the claim holds for a graph, it still holds after bonds are replaced by pieces with two ends for which `E g^(2j) ≤ E Ẑ g^(2j)` for all `j ≥ 1`. *Next step:* prove these inequalities for the wheel without a rim bond, where the convex order fails. *Killed by* one graph on which an even power fails.
+2. **Even powers in place of convex functions.** Put in one bond `e` of strength `u` with its planted sign. With `b, c, d` as in path 1, the mean of `g²` over this sign, with its weight, is `Ẑ' (c² + u² (d − bc)²/(1 − u²b²))`. This is a power series in `u²` with coefficients `≥ 0`. So if the claim holds for a graph, it still holds after bonds are replaced by pieces with two ends for which `E g^(2j) ≤ E Ẑ g^(2j)` for all `j ≥ 1`. *Next step:* prove these inequalities for the wheel without a rim bond, where the convex order fails; `j = 1` is done. *Killed by* one graph on which an even power fails.
+
+3. **A count.** In all five graphs done by computer every coefficient is non-negative, as for the flip inequality on 4 points. If this holds for every graph, the coefficients should count something. *Next step:* find what they count for a single loop, where the difference is a short polynomial, and then for two. *Killed by* one graph with a negative coefficient, which would not refute the claim.
 
 ## Attempts
 

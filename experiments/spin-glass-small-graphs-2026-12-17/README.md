@@ -40,6 +40,7 @@ for `G(0,x)`, and the Poincare inequality gives an upper bound, both in terms of
 - `temps.py`: the temperatures that the mean over `h` would give for couplings `+-1`.
 - `threshold.c`: from which `n` on is the mean of `<s_0 s_x>^2` with weight `Zhat^n` above the one for fair signs? On 4 points somewhere between 0.25 and 0.5.
 - `bridge.md`, `bridge_check.py`: proof of the same order for all graphs that have no minor `W_4` once the bond `0x` is added; its steps at 150,000 random strengths.
+- `three-cycles.md`: proof that the mean of `<s_0 s_x>^2` for fair signs is at most the planted one on every graph with at most three independent cycles. `three_cycles.c`, `three_cycles.sh`: its exact computation for five graphs, 139 million coefficients, none negative, with a control. `three_cycles_check.py`: its formula against sums over all signs and spins.
 - `five_bonds.py`: exact counterexamples when some products of signs are fixed, and for `<s_S>` with its sign. `steps_check.py`: exact counterexample for interactions of more than two spins and `|g|`.
 - `grid.c`, `grid_all.sh`: the same comparison on full grids of strengths on 5 points: true for the powers 1 to 6 of `|<s_0 s_x>|`, false for some convex functions on the wheel without a rim bond. `wheel_exact.py`: an exact example.
 - `gridflip.c`, `gridflip_all.sh`: the flip inequality on the same grids and for few random steps on `(Z/2)^r`, `r <= 5`, no violation, with a control that fails often; and the comparison of fair and planted signs for squares with general steps, no violation.
