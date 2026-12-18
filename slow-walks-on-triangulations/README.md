@@ -31,7 +31,7 @@ The usual way to see how slowly a tree changes is to watch the length of a path 
 
 **What was known.**
 
-* *Lower bounds.* The order n^(3/2) for both relaxation times is due to Aldous. S. M. Cioabă and V. Gupta ([arXiv:2210.08516](https://arxiv.org/abs/2210.08516), Theorem 5.1) write out a proof for triangulations. For the mixing time of the triangulation walk the lower bound n^(3/2) is due to M. Molloy, B. Reed and W. Steiger (*On the mixing rate of the triangulation walk*, 1999, Theorem 2), who also gave the first polynomial upper bound. The search for larger lower bounds is not finished: MathOverflow and OpenAlex have not been searched yet.
+* *Lower bounds.* The order n^(3/2) for both relaxation times is due to Aldous. S. M. Cioabă and V. Gupta ([arXiv:2210.08516](https://arxiv.org/abs/2210.08516), Theorem 5.1) write out a proof for triangulations. For the mixing time of the triangulation walk the lower bound n^(3/2) is due to M. Molloy, B. Reed and W. Steiger (*On the mixing rate of the triangulation walk*, 1999, Theorem 2), who also gave the first polynomial upper bound. We found no larger lower bound for either walk.
 * *Numerical values pointing to a larger exponent.* R. Gotlieb's thesis [*Counting Catalan*](https://digitalcommons.calpoly.edu/theses/2933/) (Cal Poly San Luis Obispo, 2024) concludes from experiments that the mixing time for triangulations is likely higher than n^(3/2). G. Barbalinardo ([arXiv:2612.21123](https://arxiv.org/abs/2612.21123), December 2026) computes eigenvalues for the triangulation walk and for trees without labels, proves the lower bound n^(3/2) with an explicit constant, and asks again whether it is the right order.
 * *Upper bounds.* For triangulations V. L. Alev, D. Frishberg, M. Sarantis and P. Tetali ([arXiv:2605.02067](https://arxiv.org/abs/2605.02067), 2026) have n² up to logarithms. Before them there are bounds of L. McShine and P. Tetali (1999) and of D. Eppstein and D. Frishberg ([arXiv:2207.09972](https://arxiv.org/abs/2207.09972)). For cladograms D. A. Spade, R. Herbei and L. S. Kubatko (Statist. Probab. Lett. 84, 2014) have an upper bound.
 * *The question in print.* J. Schweinsberg (Random Structures Algorithms 20, 2002, 59–70) mentions it, in a paper on another walk, which moves single leaves. E. Cohen's thesis (Georgia Tech, 2016) and A. Caraceni and A. Stauffer ([arXiv:1809.05092](https://arxiv.org/abs/1809.05092)) discuss forms of it with logarithms.
@@ -56,6 +56,6 @@ Of Gotlieb's thesis only the abstract was read, and the paper of Spade, Herbei a
 
 The theorems are about relaxation times, not about mixing times. They do not give the true exponents, and they give no upper bounds.
 
-AI agents, directed by Sauers, found and formalized the argument and wrote this text. The AI systems used are not named here. The package has not been compiled as a whole yet. No human expert has checked this work.
+AI agents, directed by Sauers, found and formalized the argument and wrote this text. The AI systems used are not named here. No human expert has checked this work.
 
 Released under the Apache License 2.0.

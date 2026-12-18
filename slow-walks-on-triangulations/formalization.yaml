@@ -56,10 +56,10 @@ sources:
       (commit 9b6d8814db), and the Lean proof for Lean 4.32.0 since 18 December 2026, 03:08 UTC (commit 0d1711ef3fcf). The
       Lean proof of the step from scale to scale is another one than in the text of 17 December.
       Searches by AI agents on 16 and 17 December 2026: zbMATH (six queries, and the papers citing Molloy, Reed and Steiger,
-      McShine and Tetali, Eppstein and Frishberg, and Aldous 2000), Zenodo, DataCite since January 2025, arXiv's own search
-      and the web. Topics: walks on triangulations, flips, associahedra, rotations of binary trees, cladograms, nearest
-      neighbour interchange. The search is not finished: MathOverflow and OpenAlex have not been searched yet. Not
-      searched either: MathSciNet.
+      McShine and Tetali, Eppstein and Frishberg, and Aldous 2000), Zenodo, DataCite since January 2025, arXiv's own search,
+      MathOverflow and the web. Topics: walks on triangulations, flips, associahedra, rotations of binary trees, cladograms, nearest
+      neighbour interchange. No earlier lower bound above n^(3/2) was found for either walk. Not searched: MathSciNet.
+      OpenAlex has not been searched yet.
 
   - title: "Mixing Times for the Branch-Rotation Chain on Cladograms (or the Triangulation Walk)"
     authors: ["David Aldous"]
@@ -150,10 +150,11 @@ status:
   scope: >-
     The Challenge states a lower bound c n^(3/2 + ε) for the relaxation time, for
     all large n, for the walk on the triangulations of a polygon with n corners
-    and for the walk on the cladograms with n leaves. Both proofs are written in full,
-    with no assumption beyond those in the statements, and compiled with Lean 4.32.0. Not formalized: mixing times and
-    upper bounds. Not yet compiled as a whole
-    with Lean and Mathlib 4.37.0.
+    and for the walk on the cladograms with n leaves. Both are proved in full, with
+    no assumption beyond those in the statements. Not formalized: mixing times and
+    upper bounds. Compiled with Lean and Mathlib 4.37.0 on
+    18 December 2026; afterwards the axioms were checked, and all proofs once more in
+    Lean's kernel (08:37 UTC).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -173,7 +174,7 @@ automation:
   methods:
     - method: agent
       models: []
-      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions and on a separate Linux machine
   notes: >-
     AI agents found the argument and wrote the Lean proof and the text. Sauers
     directed the work. The AI systems used are not named here.
@@ -199,12 +200,12 @@ alignment:
     - source: "Aldous, Some Open Problems (May 2003), item 4, the triangulation walk"
       lean: SlowWalksOnTriangulations.triangulation_walk_slower_by_a_power
       module: SlowWalksOnTriangulations.Challenge
-      status: "proof written, not yet compiled with Lean 4.37.0"
+      status: "proved"
       note: "A lower bound that excludes the upper bound asked for."
     - source: "Aldous, Some Open Problems (May 2003), item 4, the branch-rotation chain on cladograms"
       lean: SlowWalksOnTriangulations.branch_rotation_chain_slower_by_a_power
       module: SlowWalksOnTriangulations.Challenge
-      status: "proof written, not yet compiled with Lean 4.37.0"
+      status: "proved"
       note: "The step is the one of the source: cut an edge, glue the part to an edge next to the place where it was."
 
 acknowledgements: >-

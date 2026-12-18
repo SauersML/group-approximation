@@ -71,12 +71,12 @@ theorem not_isFlip_self {n : ℕ} (T : Triangulation n) : ¬IsFlip T T := fun h 
 
 /-- In the square the flip has the probability 1. -/
 example : walk 4 ⟨{(0, 2)}, square_one⟩ ⟨{(1, 3)}, square_two⟩ = 1 := by
-  simp only [walk, square_flip, if_true]
+  simp only [walk, square_flip, ↓reduceIte]
   norm_num
 
 /-- The walk never stays where it is. -/
 example (n : ℕ) (T : Triangulation n) : walk n T T = 0 := by
-  simp only [walk, not_isFlip_self, if_false]
+  simp only [walk, not_isFlip_self, ↓reduceIte]
 
 /-! ### Cladograms with two and three leaves -/
 
@@ -134,10 +134,15 @@ example : glue comb {1} {0} = {{0}, {1}, {2}, {0, 1}, {0, 1, 2}} := by decide +k
 /-- Glued to the edge at the root, the leaf 1 becomes the neighbour of all others. -/
 example : glue comb {1} {0, 2} = {{0}, {1}, {2}, {0, 2}, {0, 1, 2}} := by decide +kernel
 
+/-- The definition of `places`, written out. -/
+theorem mem_places_iff {α : Type*} [DecidableEq α] {T : Finset (Finset α)} {D x : Finset α} :
+    x ∈ places T D ↔ x ∈ prune T D ∧ ∃ s, Siblings T D s ∧ Adjacent (prune T D) s x := by
+  classical
+  rw [places, mem_filter]
+
 /-- The edge of the leaf 0 is next to the place where the leaf 1 was. -/
 example : ({0} : Finset (Fin 3)) ∈ places comb {1} := by
-  unfold places
-  refine mem_filter.2 ⟨by decide +kernel, {2}, ?_, ?_⟩
+  refine mem_places_iff.2 ⟨by decide +kernel, {2}, ?_, ?_⟩
   · unfold Siblings
     decide +kernel
   · unfold Adjacent Siblings
@@ -145,8 +150,7 @@ example : ({0} : Finset (Fin 3)) ∈ places comb {1} := by
 
 /-- The merged edge is not next to itself. -/
 example : ({2} : Finset (Fin 3)) ∉ places comb {1} := by
-  unfold places
-  refine fun h => absurd (mem_filter.1 h).2 ?_
+  refine fun h => absurd (mem_places_iff.1 h).2 ?_
   unfold Adjacent Siblings
   decide +kernel
 
@@ -163,21 +167,24 @@ example : relaxationTime (1 : Matrix Unit Unit ℝ) = 1 := by
     simpa using h2
   rw [relaxationTime, secondEigenvalue, h, Real.sSup_empty, sub_zero, div_one]
 
-/-- Two states that are exchanged in every step, as for the square: `λ₂ = -1`, and the relaxation time
-is `1 / 2`. -/
-example : relaxationTime (fun x y => if x = y then 0 else 1 : Matrix Bool Bool ℝ) = 1 / 2 := by
+/-- Two states that are exchanged in every step, as for the square. -/
+noncomputable def twoStates : Matrix Bool Bool ℝ :=
+  fun x y => if x = y then 0 else 1
+
+/-- For these two states `λ₂ = -1`, and the relaxation time is `1 / 2`. -/
+example : relaxationTime twoStates = 1 / 2 := by
   have h : {l : ℝ | ∃ f : Bool → ℝ, f ≠ 0 ∧ ∑ x, f x = 0 ∧
-      Matrix.mulVec (fun x y => if x = y then 0 else 1 : Matrix Bool Bool ℝ) f = l • f} = {-1} := by
+      twoStates.mulVec f = l • f} = {-1} := by
     refine Set.eq_singleton_iff_unique_mem.2 ⟨⟨fun x => if x then 1 else -1, ?_, ?_, ?_⟩, ?_⟩
     · intro h
       simpa using congrFun h true
     · simp
     · funext x
-      cases x <;> simp [Matrix.mulVec, dotProduct]
+      cases x <;> simp [twoStates, Matrix.mulVec, dotProduct]
     · rintro l ⟨f, h1, h2, h3⟩
       have h4 : f true + f false = 0 := by simpa using h2
       have h5 : f false = l * f true := by
-        simpa [Matrix.mulVec, dotProduct] using congrFun h3 true
+        simpa [twoStates, Matrix.mulVec, dotProduct] using congrFun h3 true
       have h6 : f true ≠ 0 := fun h => h1 (funext fun x => by
         cases x
         · simpa [h] using h4
