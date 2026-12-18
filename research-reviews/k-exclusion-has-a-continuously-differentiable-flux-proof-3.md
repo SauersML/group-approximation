@@ -86,7 +86,7 @@ What is taken from [R]: noise from below at the density of the corner itself. In
 
 ## Names and versions on main
 
-- `k-exclusion-has-a-continuously-differentiable-flux`: sha256 `728483fbaaf2ecab2043a0049ba011714d03f5b4b5adcaa94fb141cbc4c7e0c2`
+- `k-exclusion-has-a-continuously-differentiable-flux`: sha256 `11ce4d9ba65ad91d4c981742bed4ebf43ded9a2b3c7ee33e4bd721e33dfcb5df`
 - `k-exclusion-has-a-continuously-differentiable-flux-proof`: sha256 `0220239ba20f75cebb3fdfecb7d679b64c56983c3a0afb6c31be76af0cf10e2f`
 
 Later on 18 December 2026 two sentences about the proof were corrected on these pages, after another reader: the test with a made-up corner at `K = 1`, and where a percolation cone escapes. The squares in Section 4 have the side `3f` now. No step of the proof was changed. This reviewer has not read these lines.
@@ -104,3 +104,5 @@ Later on 18 December 2026 two passages were added that no theorem on these pages
 Later on 18 December 2026 a credit was added at the top of Section 5 of the proof on the flux without corners: Lemma 4.2 in Part V of Armstrong and Bou-Rabee also uses two ways around a rectangle that have to agree. No step was changed. This reviewer has not read the new sentences.
 
 Later on 18 December 2026 a sentence was added on the claim page: that the flux has a continuous derivative is also proved in Lean, for the function `f` of T. Seppäläinen's paper, too. No theorem and no step was changed. This reviewer has not read the new sentence.
+
+After that two credits were added on the claim page, on 18 December 2026: S. Armstrong, and H.-G. Kwak and Y. Zong, for the noise from below; and Lean proofs for first passage percolation that are registered at Palomar. No theorem and no step was changed. This reviewer has not read the new lines.
