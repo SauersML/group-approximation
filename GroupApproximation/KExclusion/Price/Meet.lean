@@ -104,8 +104,8 @@ theorem toll_le_mul (hp : 0 ≤ p) (hpK : p ≤ K) (hl : 0 ≤ l) :
   rw [Int.cast_zero, zero_sub, sub_zero, mul_neg, mul_neg]
   exact ⟨max_le (by linarith) (by linarith), max_le (by linarith) (by linarith)⟩
 
-/-- If the tilt of the ends grows, then the advantage of the start `0` over the start `l`
-falls. -/
+/-- If the tilt of the ends grows, then the price from `0` minus the price from `l` doesn't grow:
+the advantage of the start `0` over the start `l` doesn't fall. -/
 theorem tilted_gap_nonneg (hp : 0 < p) (hpK : p < K) (hl : 0 ≤ l) (hθ : 0 ≤ θ)
     (hθa : θ < K - p) (hθp : θ < p) (hE : Exchange (K - p) p ω) :
     0 ≤ tilted (K - p) p (-θ) ω t 0 - tilted (K - p) p (-θ) ω t l -

@@ -14,8 +14,12 @@ the line of the slope `K - p`, for the straight start of the slope `K - p + s`
 * `HeightsArePrices.tilted_far_le`: after `n = X ^ 60` units of time the tilted price is
   `s * x + n * speed K (K - p + s)`, up to a constant times `X ^ 50`, except with a probability of
   at most a constant divided by `X`, uniformly in the tilt and in the place.
-* `HeightsArePrices.tilted_gap_le`: from tilt to tilt the advantage of the start `0` over the start
-  `l` changes in the mean by the change of the tilt times `l`.
+* `HeightsArePrices.tilted_gap_le`: if the tilt goes from `-s` to `s`, then the advantage of the
+  start `0` over the start `l` changes by `2 * s * l` in the mean, so by at least one only with a
+  probability of at most `2 * s * l`.
+
+That heights of growth rules of this kind are least prices of ways is due to T. Seppäläinen
+(Ann. Probab. 27 (1999), 361-415).
 -/
 
 set_option autoImplicit false

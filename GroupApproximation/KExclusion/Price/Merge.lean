@@ -5,11 +5,11 @@ import GroupApproximation.KExclusion.Price.Tilt
 # Two families of ways meet early
 
 Best ways to a flat end start at the places `0` and `l`, with `l ≤ L`.  At the time `L ^ 60000` some
-place lies on a best way from both, up to a probability of at most a constant divided by `L`,
-wherever the end is after this time (`exists_merge_le`, `earlyMeeting`).
+place lies on a best way from both, up to a probability of at most a constant divided by `L`, for
+all large `L`, wherever the end is after twice this time (`exists_merge_le`, `earlyMeeting`).
 
-*Assumption.*  The increments of the flat end have the size of a random walk, in all moments
-(`FlatMoments`).
+*Assumption.*  The increments of the flat end have at most the size of a random walk, in all moments
+(`FlatMoments`).  For whole `K` this is proved in `KExclusion/Price/FlatEnd` (`flatMoments`).
 
 *Proof.*  Let `T = L ^ 60000`, `X = L ^ 1000` and `θ = 1 / L ^ 2`.  The conditions of
 `meetsAt_of_good` hold with high probability:
@@ -19,10 +19,13 @@ wherever the end is after this time (`exists_merge_le`, `earlyMeeting`).
 * the tilted prices are given by the speed up to a constant times `X ^ 50`
   (`HeightsArePrices.tilted_far_le`), and the speed is bent by at least a power of `θ`
   (`exists_bend_ge`), so by much more than `X ^ 50 / T`;
-* between the outer tilts the advantage of the start `0` over `l` changes by less than `6 / L` in
+* between the outer tilts the advantage of the start `0` over `l` changes by at most `6 / L` in
   the mean (`HeightsArePrices.tilted_gap_le`).
 
 The powers are far from the truth.  What counts is that they are powers.
+
+The plan of the proof that rows of K-exclusion are rough, of which this is a part, is that of
+S. Armstrong, hexagon:2612.02098, for first passage percolation.
 -/
 
 set_option autoImplicit false
@@ -306,9 +309,9 @@ theorem exists_merge_le (K : ℕ) {p : ℝ} (hp : 0 < p) (hpK : p < K) (hM : Fla
     rw [r6]
     linarith
 
-/-- **Early meeting.**  Two families of ways that start at places at the distance at most `L` have
-met at the time `L ^ 60000`, with probability close to one, if the increments of the flat end have
-the size of a random walk. -/
+/-- **Early meeting.**  Best ways from two places at the distance at most `L` have a common best
+place at the time `L ^ 60000`, with probability close to one, if the increments of the flat end
+have at most the size of a random walk. -/
 theorem earlyMeeting (K : ℕ) {p : ℝ} (hp : 0 < p) (hpK : p < K) (hM : FlatMoments K p) :
     EarlyMeeting K p := by
   obtain ⟨C, hC⟩ := exists_merge_le K hp hpK hM
