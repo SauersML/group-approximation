@@ -62,6 +62,7 @@ They have the same standing as the papers above: written and read by AI agents, 
 
 | PDF | What it is |
 |---|---|
+| [Critical percolation forgets small periodic changes](../notes/critical-percolation/forgets.pdf) ([TeX](../notes/critical-percolation/forgets.tex)) | 10 pages: a critical periodic model of site percolation with a rotation symmetry of order 3, 4 or 6 has Cardy's formula if it is close enough to one that has it; and so has the triangular lattice with a sparse periodic pattern of holes, at its own critical density. How close is not said, so no lattice named in advance is settled. Three AI agents read a longer version of the first proof; one of them also read the second and this text. Nothing of it is in Lean. The search for earlier work is not finished |
 | [One matrix size for all graph manifold groups](../notes/one-matrix-size/one-size.pdf) ([TeX](../notes/one-matrix-size/one-size.tex)) | 8 pages: one number N such that the group of every closed graph manifold embeds in the invertible complex N x N matrices |
 | [Does every finite set in a group fit into a tile?](../notes/tiles/tiles.pdf) ([TeX](../notes/tiles/tiles.tex)) | 8 pages, on a question of Chou: yes for several classes of groups |
 | [Integer matrices whose finite shadows no program can compute](../notes/finite-shadows/shadows.pdf) ([TeX](../notes/finite-shadows/shadows.tex)) | 2 pages |

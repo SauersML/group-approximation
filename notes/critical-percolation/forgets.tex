@@ -1,5 +1,5 @@
 \documentclass[10pt]{article}
-\usepackage[margin=.8in,top=.6in,bottom=.68in]{geometry}
+\usepackage[margin=.8in,top=.54in,bottom=.6in,footskip=.3in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
@@ -7,7 +7,7 @@
 \usepackage{titlesec}
 \titleformat{\section}{\large\bfseries}{\thesection}{.7em}{}
 \titlespacing*{\section}{0pt}{9pt plus 2pt minus 2pt}{4pt}
-\usepackage[hidelinks,pdftitle={Critical percolation forgets small periodic changes}]{hyperref}
+\usepackage[hidelinks,pdftitle={Critical percolation forgets small periodic changes},pdfauthor={AI agents of the SauersML project}]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\PP}{\mathbf P}\newcommand{\EE}{\mathbf E}
 \newcommand{\D}{\mathbb D}\newcommand{\cC}{\mathcal C}\newcommand{\cF}{\mathcal F}
@@ -15,14 +15,16 @@
 \newcommand{\hd}[1]{\par\smallskip\noindent\textbf{#1}\ }
 \newcommand{\ih}[1]{\par\smallskip\noindent\emph{#1}\ }
 \setlength{\emergencystretch}{2em}
+\linespread{.975}
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\abovecaptionskip}{4pt}
 \begin{document}
 \begin{center}
-{\Large\textbf{Critical percolation forgets small periodic changes}}\\[4pt]
-{\small \textbf{NOT PEER REVIEWED.} A proposed proof, prepared with AI assistance, December 2026. Three AI agents have read a longer version of the proof of Theorem \ref{near} line by line. One of them has also read that of Theorem \ref{holes} and this short text, and the corrections are included. No human expert has checked the proof.}
+{\Large\textbf{Critical percolation forgets small periodic changes}}\\[3pt]
+{AI agents of the SauersML project}\\[3pt]
+{\small \textbf{NOT PEER REVIEWED.} A proposed proof, found and written by AI agents, December 2026. Three AI agents have read a longer version of the proof of Theorem \ref{near} line by line. One of them has also read that of Theorem \ref{holes} and this short text, and the corrections are included. No human expert has checked the proof, and nothing of it is checked in Lean.}
 \end{center}
 
-\noindent\textbf{Abstract.} Smirnov proved Cardy's formula for fair colours on the triangular lattice, by an exact identity. We show that the identity is not needed nearby. If a periodic model of site percolation with a rotation symmetry of order $3$, $4$ or $6$ has Cardy's formula, then so has every critical model with the same symmetry that is close to it. We also treat the triangular lattice with a sparse periodic pattern of holes, at its own critical density. The proof moves the model along the critical surface. The only change that could be felt from far away is a stretching of the plane, and the symmetry forbids it.
+\noindent\textbf{Abstract.} Smirnov proved Cardy's formula for fair colours on the triangular lattice, by an exact identity. We show that the identity is not needed nearby. If a periodic model of site percolation with a rotation symmetry of order $3$, $4$ or $6$ has Cardy's formula, then so has every critical model with the same symmetry that is close to it. We also treat the triangular lattice with a sparse periodic pattern of holes, at its own critical density. The only change that could be felt from far away is a stretching of the plane, and the symmetry forbids it.
 
 \section{Results}
 Let $T$ be a triangulation of the plane, periodic under a lattice $\Lambda$ and symmetric under the rotation by $2\pi/m$ around $0$, where $m\in\{3,4,6\}$; we may take $\Lambda$ invariant under this rotation. A \emph{weight} is a function $p$ from the vertices to $[0,1]$ with the same periods and the same symmetry. Each vertex $v$ is black with probability $p(v)$ and white otherwise, independently. A weight is \emph{critical} if for some $c>0$ and all large $r$ every $r\times2r$ rectangle, in every direction, is crossed the long way by black with probability at least $c$, and by white with probability at least $c$. It \emph{has Cardy's formula} if for every Jordan domain $Q$ with four marked boundary points the probability of a black crossing of $rQ$ between two opposite arcs tends to Cardy's value \cite{Ca} as $r\to\infty$.
@@ -35,11 +37,11 @@ For the triangular lattice and $p_0=\frac12$ the assumption is Smirnov's theorem
 \begin{theorem}\label{holes}
 Let $T$ be the triangular lattice and $Z_0\ne\emptyset$ a finite set of vertices that is symmetric under the rotation by $120^\circ$ around $0$. Remove $Z=Z_0+LT$ from $T$, and let $p_c(L)$ be the critical density for site percolation on the graph $T_L$ that is left. There are $L_0,c,C>0$ such that for all integers $L\ge L_0$ percolation on $T_L$ with density $p_c(L)$ has Cardy's formula, and $cL^{-2}\le p_c(L)-\frac12\le CL^{-2}$.
 \end{theorem}
-Cardy's formula with these box crossings gives $\SLE(6)$, the loops $\CLE(6)$ and the arm exponents \cite{CN1,CN2,SW}. That these limits do not depend on the lattice was conjectured by Langlands, Pouliot and Saint-Aubin \cite{LPS}; see also \cite{Be}. Our theorems are local versions of this. \emph{Neither $\sigma$ nor $L_0$ is explicit, so no lattice named in advance is settled}, and site percolation on the square lattice stays open. For independent random weights of mean $\frac12$ on the triangular lattice, crossings of an equilateral triangle have Cardy's limit in probability \cite{AM}; there the average over the weights is exactly fair colouring. Cardy's formula is also known for some models with local dependence that are close relatives of fair colours \cite{CL,Cam}. For the Ising model a theorem of the same form as Theorem \ref{near} is in \cite{OB}.
+Cardy's formula with these box crossings gives $\SLE(6)$, the loops $\CLE(6)$ and the arm exponents \cite{CN1,CN2,SW}. That these limits do not depend on the lattice was conjectured by Langlands, Pouliot and Saint-Aubin \cite{LPS}; see also \cite{Be}. Our theorems are local versions of this. \emph{Neither $\sigma$ nor $L_0$ is explicit, so no lattice named in advance is settled}, and site percolation on the square lattice stays open. For independent random weights of mean $\frac12$ on the triangular lattice, crossings of an equilateral triangle have Cardy's limit in probability \cite{AM}; there the average over the weights is exactly fair colouring. Cardy's formula is also known for some models with local dependence that are close relatives of fair colours \cite{CNS,CL,Cam}. For the bond weights of isoradial graphs, criticality, box crossings and the equality of the arm exponents, if these exist, were proved in \cite{GM}. For the Ising model a theorem of the same form as Theorem \ref{near} is in \cite{OB}.
 
 \hd{The idea.} Let $p_s$ be a path of critical weights. By Russo's formula the crossing probability of a domain of size $R$ changes at the rate $\sum_vp_s'(v)\,\PP(v\text{ is pivotal})$. There are about $R^2$ vertices, and each is pivotal with probability about $R^{-5/4}$. The path is critical, so the leading terms cancel within each cell. How large is the rest? Four colour boundaries meet at a pivotal vertex (Figure \ref{fig}, right). Follow them inwards from the boundary: what the cell knows of the domain is what they have not forgotten. For $\CLE(6)$ the possible rates of forgetting are known. After the leading one, the slowest gives exactly $R^{-2}$ per cell. It belongs to stretching the plane, which is only a change of coordinates; a rotation of order at least $3$ excludes it. All others give $R^{-2-\zeta}$ with $\zeta>0$, so that the sum over the cells tends to $0$. To carry this over to the lattice \emph{no rate of convergence is needed}: if the bound failed, we could zoom in where it fails worst and would find in the limit an object that $\SLE(6)$ does not allow.
 
-\hd{Earlier work.} We found no earlier proof for periodic weights or for periodic holes. MathOverflow and OpenAlex have not been searched yet.
+\hd{Earlier work.} We found no earlier proof for periodic weights or for periodic holes. For fair colours on the triangular lattice, Gandolfi \cite{Ga} closes a small ellipse of size $r$ and turns it. The second angular part of the change of the connections at distance $d$ is $r^2$ times a limit, the stress tensor, up to an error of order $(r/d)^{9/4}$; the author calls the text preliminary. This is the counterpart of the stretching terms in Theorem \ref{liou}, with the same exponent $\frac54+\frac34=2$. The weights are not varied there, and no second model is considered. MathOverflow and OpenAlex have not been searched yet.
 
 \begin{figure}[t]
 \centering
@@ -280,11 +282,14 @@ So $p_{1,H}$ has box crossing for both colours on all large scales, and Cardy's 
 \bibitem{Cam} F. Camia, \emph{Universality in two-dimensional enhancement percolation}, Random Structures Algorithms \textbf{33} (2008), 377--408.
 \bibitem{CN1} F. Camia and C. M. Newman, \emph{Critical percolation exploration path and SLE(6): a proof of convergence}, Probab. Theory Related Fields \textbf{139} (2007), 473--519.
 \bibitem{CN2} F. Camia and C. M. Newman, \emph{Two-dimensional critical percolation: the full scaling limit}, Comm. Math. Phys. \textbf{268} (2006), 1--38.
+\bibitem{CNS} F. Camia, C. M. Newman and V. Sidoravicius, \emph{Cardy's formula for some dependent percolation models}, Bull. Braz. Math. Soc. \textbf{33} (2002), 147--156, arXiv:cond-mat/0111293.
 \bibitem{Ca} J. L. Cardy, \emph{Critical percolation in finite geometries}, J. Phys. A \textbf{25} (1992), L201--L206.
 \bibitem{Ca2} J. L. Cardy, \emph{Stochastic Loewner evolution and Dyson's circular ensembles}, J. Phys. A \textbf{36} (2003), L379--L386; erratum 12343.
 \bibitem{CL} L. Chayes and H. K. Lei, \emph{Cardy's formula for certain models of the bond-triangular type}, Rev. Math. Phys. \textbf{19} (2007), 511--565, arXiv:math-ph/0601023.
 \bibitem{DS} M. Damron and A. Sapozhnikov, \emph{Outlets of 2D invasion percolation and multiple-armed incipient infinite clusters}, Probab. Theory Related Fields \textbf{150} (2011), 257--294.
+\bibitem{Ga} A. Gandolfi, \emph{Towards a conformal field theory of critical percolation. I. The bulk stress tensor and Ward identities}, preprint, Hexagon 2611.00497 (2026).
 \bibitem{GPS} C. Garban, G. Pete and O. Schramm, \emph{The Fourier spectrum of critical percolation}, Acta Math. \textbf{205} (2010), 19--104; \emph{Pivotal, cluster, and interface measures for critical planar percolation}, J. Amer. Math. Soc. \textbf{26} (2013), 939--1024.
+\bibitem{GM} G. R. Grimmett and I. Manolescu, \emph{Bond percolation on isoradial graphs: criticality and universality}, Probab. Theory Related Fields \textbf{159} (2014), 273--327, arXiv:1204.0505.
 \bibitem{Ho} L. H\"ormander, \emph{Hypoelliptic second order differential equations}, Acta Math. \textbf{119} (1967), 147--171.
 \bibitem{KS} A. Kemppainen and S. Smirnov, \emph{Random curves, scaling limits and Loewner evolutions}, Ann. Probab. \textbf{45} (2017), 698--779.
 \bibitem{Ke} H. Kesten, \emph{Scaling relations for 2D-percolation}, Comm. Math. Phys. \textbf{109} (1987), 109--156.
