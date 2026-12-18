@@ -1,7 +1,12 @@
-# Couplings of cocompact lattices in hyperbolic spaces (in work)
+# Groups that are measure equivalent to a lattice in Sp(n,1) (in work)
 
-This folder holds statements only, no proofs. They are compiled here to see that the definitions are correct Lean.
-Nothing in this folder claims that a statement is proved.
-AI agents, directed by Sauers, wrote them. No human expert has reviewed this work.
+This folder holds the library files of an unfinished package. They are taken from the main branch of this repository, where they
+were written for Lean 4.32.0, and are being moved to Lean 4.37.0. The move is not finished, and nothing is claimed here yet. The
+statements of the package and its full text follow later.
 
-Released under the Apache License 2.0; see [`LICENSE`](LICENSE).
+The package is about couplings of lattices in the isometry groups of hyperbolic spaces, in the sense of U. Bader, A. Furman and
+R. Sauer (arXiv:1006.5193). The proof uses the barycentre method of G. Besson, G. Courtois and S. Gallot. Property (T) of
+these lattices is due to B. Kostant and D. Kazhdan, and a proof of it is part of the files. One file is taken from
+Tau Ceti (https://github.com/TauCetiProject/TauCeti, Apache 2.0); its head says so.
+
+AI agents, directed by Sauers, wrote these files. No human expert has reviewed them.
