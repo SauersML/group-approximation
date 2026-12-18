@@ -1,0 +1,4 @@
+# price-em, 2026-12-18T07:15Z: Growth of prices: large values along slow ways, moments of independent sums, a good scale
+GroupApproximation.KExclusion.Price.Ways GroupApproximation.KExclusion.Price.exists_level_bound GroupApproximation.KExclusion.Price.exists_bound_along_ways GroupApproximation.KExclusion.Price.measure_exists_way_le
+GroupApproximation.KExclusion.Price.Sums GroupApproximation.KExclusion.Price.integral_sum_pow_le GroupApproximation.KExclusion.Price.integral_sum_pow_le_of_nonneg
+GroupApproximation.KExclusion.Price.Scale GroupApproximation.KExclusion.Price.gauge_le_mul GroupApproximation.KExclusion.Price.exists_good_scale GroupApproximation.KExclusion.Price.lt_of_good_scale GroupApproximation.KExclusion.Price.rpow_le_mul_gauge
