@@ -15,6 +15,8 @@ Let r*(n) = 2 + 2 [ (4n-1)(n+1) + (2n+1) sqrt((n+1)(5n+1)) ] / (n+2)^2 for n >= 
 L^p(Z,m) has a fixed point. The same holds for every lattice in G. [(Z,m) is a standard measure space, and the linear part is complex linear. Real L^p spaces are included, by complexification.]
 In the notation of Marrakchi and de la Salle: p_G >= r* and p_Gamma >= r*. (">=", not ">": nothing is said about p = r*.)
 
+**In Lean.** A part of this is proved in Lean. Let Γ be a discrete subgroup with compact quotient of Sp(n,1), n >= 2, or of the isometry group of the Cayley hyperbolic plane, and let r* = r*(n) in the first case and r* = (26 + 4 sqrt 33)/3 in the second. Let Γ act by isometries on the real or the complex space L^r of a sigma-finite measure space. For 2 <= r < r* the action has a fixed point. For 1 <= r < 2 its orbits are bounded; the step from bounded orbits to a fixed point is not in these files. The theorems are `exists_fixed_point_quaternion`, `exists_fixed_point_cayley`, `exists_bound_quaternion` and `exists_bound_cayley`, and the same names with `_complex`, in `GroupApproximation/Taut/Isometries/Lattices.lean`. The files were built on our own machine; the full check on GitHub has not covered them yet. Not in Lean: lattices without compact quotient, and the groups G themselves.
+
 | G | r* | known upper bound (Pansu) |
 |---|---|---|
 | Sp(2,1) | (37 + 5 sqrt 33)/8 = 8.215... | 10 |

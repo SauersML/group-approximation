@@ -60,7 +60,9 @@ Marrakchi and de la Salle, arXiv:2001.02490: Theorem 4.3, Question 4.5, Theorem 
 
 ## Names and versions on main
 
-- `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p`: sha256 `31530b29364789a885989e46c836faef92699e37a487e78f61f2aba840b1d697`
+- `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p`: sha256 `b39766fa08f090ffc348ea3199d5c8efcaeee4d79e22ebb3c85e08bbbbe7c3ef`
 - `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p-proof`: sha256 `e0d5d898f00e0eacd1b9b106f7d5dfc3fb7ebbe94c4adf3659a96c3f15566033`
 
 Later on 18 December 2026 credits were added on both pages (C. Druţu and P. Nowak; K. Boucher and G. Grützner; C. Blacker and S. Seto), and the claim page says that the search for earlier work is not finished. No statement and no step was changed. This reviewer has not read the new lines.
+
+Later on 18 December 2026 one paragraph was added on the claim page `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p`: it says which part is proved in Lean. No statement and no proof was changed. This reviewer has not read the new paragraph and has not seen the Lean files.
