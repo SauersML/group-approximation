@@ -119,7 +119,9 @@ With R4, R5 and R6 put in as written, nothing else has to be read again. I then 
 
 ## Names and versions on main
 
-- `the-shape-has-no-straight-piece-for-almost-all-rates`: sha256 `9f851a734e459a82529ef04e5e2b663a7e5b882e74de9e7550a2ec4f79414a29`
+- `the-shape-has-no-straight-piece-for-almost-all-rates`: sha256 `e785697a20e9483b99acd124d5aa9686093161f1aeed408f772ee1b184132561`
 - `the-shape-has-no-straight-piece-for-almost-all-rates-pf`: sha256 `af2a754c1f3c65eef650a0aa7584f9a02eaa84ed2925e8f43828f23700e1ed26`
 
 Later on 17 December 2026 more earlier work was named in "What was known" on the claim page `the-shape-has-no-straight-piece-for-almost-all-rates`. The statement and the proof are unchanged. This reviewer has not read the new lines.
+
+Late on 17 December 2026 a pointer to `the-speed-has-no-corner-at-any-rate` was added to the claim page: the statement holds at every rate, by another argument. This reviewer has not read the new lines.

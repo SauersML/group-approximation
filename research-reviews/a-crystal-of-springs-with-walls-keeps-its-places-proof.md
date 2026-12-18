@@ -21,10 +21,10 @@ Read completely: the claim page and the proof page. After that the credits on bo
 * **Step 1.** Right. If all `|D_b v| <= w/2`, all cells are in `W`. For `p(s)`, the probability that all are at most `s`, (2) gives `-(log p)' <= C N e^(-cκs²)/s`, and the integral from `w/2` on is at most `e^(-cκw²)` with a smaller `c`, for `κw² >= C_0`. *Formula (2):* the map `x -> (z+x)/2` has the Jacobian `1/8`, so half of the mass gives `1/16`; its image lies in `|x| >= s/16 - r/2 >= s/32`. A ray from a point `z` with `|z| <= s/8` meets the sphere almost at a right angle, so its last piece is shorter than `2ε`; the piece of length `s/4` before it has at least the distance `s/2` from `z`, so the volume element changes by a bounded factor.
 * **Step 2.** Right. `|j|² <= C/R`. The copies have no bond in common, so their exponents add up in (1). The Gaussian average gives a factor per copy that is at most `e²` for a small `c`. The condition `G` costs the factor `1/μ(G)` once for all `M` copies together, and this is the point of the step: each copy bears the share `C R³ e^(-cκw²)`. The conditioned measure is invariant under shifts, so all terms are equal.
 * **Step 3.** Right. With paths along three lattice directions a bond is used by at most `C2^(4k)` of the pairs, so `|j_b| <= C2^(-2k)`. The sum over `k` is geometric in both terms, and its square gives the bound of the claim. `v` is periodic, so the shortest way around the torus may be used.
+* **The number `0.236` in the setting.** Right; the author sent me the calculation, and I did it again. For the regular tetrahedron take `X = (1-w)X_0` and `Y = QX`. The six edges give `Σ e⊗e = 2·1`, so `h(Y) - h(X) - h'(X)(Y-X) = (κ/2)(1-w)|Q-1|² (w_1v_0(1-w)² - w/2)` with `v_0 = √2/12`. This is negative for `w > 2v_0w_1 = 0.2357 w_1`.
 
 ## Not checked
 
-* The number `0.236` in the setting (for which width the lemma becomes false). Nothing in the proof uses it.
 * The theorem of Conti, Dolzmann, Kirchheim and Müller at its source, and the other texts named on the claim page. What the page says about them was checked by somebody else, not by me.
 
 ## Names and versions on main

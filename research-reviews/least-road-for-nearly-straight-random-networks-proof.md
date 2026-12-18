@@ -61,9 +61,11 @@ No human expert has read the proof, and there is no Lean proof. I did not check 
 
 ## Names and versions on main
 
-- `least-road-for-nearly-straight-random-networks`: sha256 `6b75a5abd05717d1596ce25da0e575b113b3d0ac079bbd6d5164a90227491757`
+- `least-road-for-nearly-straight-random-networks`: sha256 `1e379fb9291dcd38e40e9a569999251f3c15fb1d189b2ed0c190194ec498a814`
 - `least-road-for-nearly-straight-random-networks-proof`: sha256 `5a9e4b5e0ce0a6a4a4c04294a501ba18b3f83ff8dbdd0393532b48c2739e5672`
 
 Later on 17 December 2026: the sentence on the search for earlier answers on `least-road-for-nearly-straight-random-networks` now says what was searched and what was not. The reader has not read this. No statement changed.
 
 Later on 17 December 2026 `least-road-for-nearly-straight-random-networks` got a link to `optimal-scale-invariant-road-networks-are-balanced`. The reader has not read this. No statement and no step of a proof changed.
+
+Late on 17 December 2026 the last sentence of the status line on the claim page was changed: a few searches by words on MathOverflow found nothing. This reviewer has not read the new sentence.
