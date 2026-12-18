@@ -10,8 +10,10 @@ hyperbolic plane over this algebra is
 
   `2 * d * (d - 2)`,
 
-that is 0, 16 or 96. So the isometry groups of the last two have property (T), and for the complex
-numbers there is no gap.
+that is 0, 16 or 96. For `d = 4` and `d = 8` this is a gap, and the isometry groups have property
+(T) (`kazhdan_Sp_n_1` for `n = 2`, by another formula in the file `Gap`, and `kazhdan_cayleyIsom`).
+For the complex numbers the formula gives nothing, and in fact that group does not have property
+(T).
 
 Let `x u`, for `u` in the plane `ℝ^(2 d)`, be skew operators whose double brackets are given by the
 curvature, and let `β` be a vector that is killed by all brackets `[x u, x v]`. With
@@ -30,9 +32,9 @@ side (`products`). It is `‖Δ β‖² + (5 d - 4) D` for `R = 1`, and
 `∑ i, ⟪S i v, v⟫ • S i v = ‖v‖² • v` gives one more relation between these `d + 2` sums
 (`IsNine.sum_turned`), and together they are the identity.
 
-The gap was found by B. Kostant. Formulas of this kind, from a parallel tensor that is orthogonal to
-the curvature, are due to K. Corlette, and property (T) was derived from them by N. Mok (1995) and
-P. Pansu (1998).
+The numbers 16 and 96 follow from B. Kostant's list of the spherical unitary representations.
+Formulas of this kind, from a parallel tensor that is orthogonal to the curvature, are due to
+K. Corlette, and property (T) was derived from them by N. Mok (1995) and P. Pansu (1998).
 -/
 
 open scoped RealInnerProductSpace
