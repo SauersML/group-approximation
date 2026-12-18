@@ -8267,9 +8267,12 @@ import GroupApproximation.KExclusion.Price.Cone
 import GroupApproximation.KExclusion.Price.Defs
 import GroupApproximation.KExclusion.Price.Ends
 import GroupApproximation.KExclusion.Price.Gap
+import GroupApproximation.KExclusion.Price.Heights
 import GroupApproximation.KExclusion.Price.Least
+import GroupApproximation.KExclusion.Price.Link
 import GroupApproximation.KExclusion.Price.Moments
 import GroupApproximation.KExclusion.Price.Near
+import GroupApproximation.KExclusion.Price.Nearly
 import GroupApproximation.KExclusion.Price.Regions
 import GroupApproximation.KExclusion.Price.RoughRows
 import GroupApproximation.KExclusion.Price.Rule
