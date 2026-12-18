@@ -3,6 +3,8 @@ rg: 2
 id: order-preserving-growth-has-one-law
 kind: claim
 root: true
+artifacts:
+  - research/artifacts/one-law-for-growth-plan-2026-12-17.md
 title: "Every order-preserving growth rule on a line, also one that can shrink, has the same rough edge at large scale: the Tracy-Widom law and the KPZ fixed point"
 ---
 
@@ -126,6 +128,8 @@ If this holds, then by Fact 4 both inequalities of Fact 3 are equalities up to `
 **Size of the fluctuations, for some growth that shrinks and has no known formula.** Add reversible moves to a solved rule with the same equilibrium. Then the variance in equilibrium changes at most by a constant factor, at every time and for every strength: `reversible-moves-keep-the-cube-root`. For the totally asymmetric exclusion process whose blocks of `k` steps are also reordered at random, this gives fluctuations of order `t^(1/3)` from above and below. Order is not used, and neither the flat start nor the law is covered. *(17 December 2026, one AI agent, by hand; read step by step by a second one.)*
 
 ## Attempts
+
+- 17 December 2026: **a plan with its open rows,** `research/artifacts/one-law-for-growth-plan-2026-12-17.md`. For three rules whose equilibrium nobody knows, a table says what is written, what has been read, and what is missing. Missing for all three: that the increments of the equilibrium are Brownian in the limit, and that the heights are tight at exactly one scale. The plan is not a proof.
 
 - 16 December 2026: the literature check, the three facts and the example. The defect conjecture was proved for the exclusion process, for arbitrary orders of updates, and near these rules. It is open for single jumps with rates `p(a,b)`, `q(a,b)` that depend on the neighbouring steps: there wrong exchanges of two discrepancies are forced, and the correcting move may come too late. The exact place is described on the proof page of `any-update-order-obeys-the-path-formula-up-to-logs`.
 
