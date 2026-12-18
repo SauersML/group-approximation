@@ -18,7 +18,7 @@ finite field and let `1 + M` be a matrix that it sends to 1. If `(1 + M) ^ l = 1
 in the field, then `M = 0` (`eq_zero_of_pow_eq_one`): from `l M = - M² S` it follows that the
 entries of `M` lie in every power of the kernel, and by W. Krull's theorem they are 0. So a matrix
 of prime order `l` in the kernel shows that `l` is the characteristic of the field. Two fields with
-different characteristics leave no matrix of finite order.
+different characteristics leave no matrix of finite order other than 1.
 
 There is an earlier proof of Selberg's lemma in Lean in the library facebookresearch/atlas-lean.
 This file was written without use of it.
