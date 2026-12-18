@@ -38,10 +38,10 @@ A spin system on $\mathbb Z^{d}$ flips single spins at rates that obey detailed 
 The rates lie between two positive constants. The theorem says nothing about couplings that are the same everywhere, and nothing about $d = 3$.
 
 
-\hd{The printed questions.} After their theorem for $d=1,2$, which is Theorem~1.7 in [1], Holley and Stroock write: ``What one really wants is to know whether Theorem~1.7 holds when $d \ge 3$'' [1, p.~44]. T.~M.~Liggett's book asks the same as Problem 1, and as Problem 2 whether a system with only one Gibbs measure is ergodic, also if it isn't attractive [12, p.~224]. All this is asked for potentials that may depend on the place. As printed, our theorem answers each of these questions with no, the first two for $d \ge 4$. Section~9 compares the assumptions.
+\hd{The printed questions.} After their theorem for $d=1,2$, Theorem~1.7 in [1], Holley and Stroock write: ``What one really wants is to know whether Theorem~1.7 holds when $d \ge 3$'' [1, p.~44]. T.~M.~Liggett's book asks the same, and also whether a system with only one Gibbs measure is always ergodic [12, p.~224, Problems 1 and 2]. All this is asked for potentials that may depend on the place. As printed, the answer to each of these questions is no, to the first two for $d \ge 4$ (Section~9).
 
 
-\hd{Against an expectation.} For $d=1,2$ B.~Jahnel and J.~Köppl [5] proved that all stationary measures are Gibbs measures under assumptions that our system meets in every point except the dimension, and for higher dimensions they write: ``We expect that a similar result should also hold in dimensions $d \ge 3$, but the method of proof breaks down and one needs to proceed differently.'' Their sentence stands in a paragraph on periodic orbits, about which our theorem says nothing; in this generality, with couplings that depend on the place, the conclusion on stationary measures fails from $d = 4$ on. For couplings that are the same everywhere it remains open.
+\hd{Against an expectation.} For $d=1,2$ B.~Jahnel and J.~Köppl [5] proved that all stationary measures are Gibbs measures under assumptions that our system meets in every point except the dimension. For higher dimensions they write: ``We expect that a similar result should also hold in dimensions $d \ge 3$, but the method of proof breaks down and one needs to proceed differently.'' This stands in a paragraph on periodic orbits, about which our theorem says nothing. For stationary measures it fails from $d = 4$ on, if couplings may depend on the place.
 
 
 \hd{The reason.} A cold Ising strip whose width grows like $\log r$ is almost always all $+$ or all $-$, piece by piece. Between two pieces sits a domain wall. The walls move at random, and they are born and annihilate in pairs. Join such strips into a tree that grows as fast as $\mathbb Z^{d}$ allows. Three things then come together.
@@ -65,18 +65,11 @@ So a fixed part of the current reaches the root, however far away the source is.
 \caption{(a) A wall in a tube. (b) The tree with a current from far away. (c) The function $\widehat N$ of Section~6. In (b) the signs are not shown. A schematic picture, not a simulation.}
 \end{figure}
 
-\hd{The one delicate point.} Two walls close to each other are a critical case, as in Hardy's inequality: the constant must not depend on the scale. It doesn't, because one number, the mobility of a wall, bounds the loss from above and the entropy production from below (Sections~5 and 6).
-
-
-\hd{Where does the entropy argument for $d=1,2$ break?} This is what an expert will ask first. The argument goes back to Holley and Stroock [1]; we follow the form in [5, (5.5)]. Let $\delta _{k}$ be the entropy production of a stationary measure in the layer at distance $k$ from a fixed place, as far as the spins up to this layer show it (and up to bounded weights), and $S_{n} = \delta _{1} + \dots + \delta _{n}$. What is produced inside can only be balanced through the surface, which has about $n^{d-1}$ sites. By Cauchy-Schwarz this gives
+\hd{Where does the entropy argument for $d=1,2$ break?} The argument goes back to Holley and Stroock [1]; we follow the form in [5, (5.5)]. Let $\delta _{k}$ be the entropy production of a stationary measure in the layer at distance $k$ from a fixed place, as far as the spins up to this layer show it (and up to bounded weights), and $S_{n} = \delta _{1} + \dots + \delta _{n}$. What is produced inside can only be balanced through the surface, which has about $n^{d-1}$ sites. By Cauchy-Schwarz this gives
 
 \[S_{n}^2 \le C n^{d-1} \delta _{n} ,\qquad \text{ and so }\qquad n^{-(d-1)} \le C ( 1/S_{n-1} - 1/S_{n} ) .\]
 \noindent
-Sum over $n$. The right side stays bounded. For $d=1,2$ the left side diverges, so there is no entropy production at all, and the measure is Gibbs. For $d \ge 3$ the sum converges, and nothing follows, except that a layer must produce at least about $n^{-(d-1)}$. \emph{Our system in numbers:} the current $J$ is spread over about $r^{d-1}$ strips at distance $r$, and a cell there has the resistance $r^{E+\kappa}$, $\kappa > 0$ small. So the layer produces about
-
-\[r^{d-1} \cdot ( J r^{-(d-1)} )^2 \cdot r^{E+\kappa} = J^2 r^{E+\kappa -(d-1)} .\]
-\noindent
-This is more than the argument demands, and its sum over $r$ is finite, because $E+\kappa < d-2$. For $d = 4$ with $E = 1.7$ and $\kappa = 0.1$ it is $r^{-1.2}$, and the demand is $r^{-3}$. For $d = 2$ one would need $E+\kappa < 0$. For $d = 3$ the entropy argument leaves room too, but there our walls would need $E < 1$ for the current and $E > 1$ for the losses. (These numbers are a count that explains the proof. They are not used in it.)
+Sum over $n$. The right side stays bounded. For $d=1,2$ the left side diverges, so there is no entropy production at all, and the measure is Gibbs. For $d \ge 3$ the sum converges, and nothing follows, except that a layer must produce at least about $n^{-(d-1)}$. \emph{Our system} produces more than that, and its sum is still finite: the current $J$ is spread over about $r^{d-1}$ strips at distance $r$, and a cell there has the resistance $r^{E+\kappa}$, $\kappa > 0$ small. So the layer produces about $J^2 r^{E+\kappa -(d-1)}$, and $E+\kappa < d-2$. (This count explains the proof and isn't used in it.)
 
 
 \section{The model}
@@ -273,34 +266,30 @@ Let $D_{n}$ be the cells of the generations up to $n$, $\gamma _{\omega}$ the Gi
 Each spin is in at most four terms of size at most $2K$. So the rates lie between $\exp (-8K)$ and $\exp (8K)$.
 
 
+\hd{Sites outside the tubes} are in no term of $H$, also if they lie between two strips side by side. Their spins flip at rate 1, and no other spin reads them. In a Gibbs measure they are fair coins, independent of all the rest. So Sections~3 to 7 speak of the tree only.
+
+
 \section{Earlier work}
-\hd{The questions.} Theorem~1.7 of Holley and Stroock [1] is about spins $\pm 1$, a potential of finite range with bounded sums, which needn't be invariant under translations, and rates that are an exponential factor of the energy times a function $b_{k}$. This function doesn't depend on the spin at $k$, has finite range, and lies between two positive constants. For our rates $b_{k} = 1$. So the theorem fails for $d \ge 4$. They also say that they don't know whether dimension really plays a role or ``merely appears to as a consequence of our technique'' [1, p.~38].
+\hd{The questions.} Theorem~1.7 of Holley and Stroock [1] is about spins $\pm 1$, a potential of finite range with bounded sums, which may depend on the place, and rates that are an exponential factor of the energy times a function $b_{k}$. This function doesn't depend on the spin at $k$, has finite range, and lies between two positive constants. For our rates $b_{k} = 1$. So the theorem fails for $d \ge 4$.
 
-Problem 1 in Chapter IV of Liggett's book [12, p.~224] reads: ``Is the conclusion of Theorem~5.14 true in dimensions greater than two?'' By this theorem every stationary measure is a Gibbs measure in $d=1,2$. It is assumed that the rates are bounded and have a positive infimum, and that the influence of the spin at $x+v$ on the energy and the rate at $x$, multiplied by its distance, has a finite sum over $v$, with the supremum over $x$ taken first. So potential and rates may depend on the place. Our system meets all this, as it has finite range, bounded terms and rates between two positive constants. The rates of our theorem are his first example $(2.4)$. Problem 2 reads: ``Is the final statement in Theorem~2.16 true without the attractiveness assumption?'' The statement is: ``the stochastic Ising model is ergodic if and only if there is no phase transition for that potential.'' No phase transition means exactly one Gibbs measure. So in our system the statement fails.
-
-Between the two D.~W.~Stroock asked in his Kyoto lectures [2, p.~70, Problem (2)(ii)]: ``If $G(J)$ has exactly one element, is $\{ T_{t}, t > 0\}$ ergodic? For $d = 1$ or 2, the results of section XII provides us with an affirmative answer. Is the restriction on dimension necessary?'' There the potentials have finite range and may depend on the place. Which rates are meant is left open. For the rates of our theorem the answer is no, in general, for $d \ge 4$.
+Liggett's Problem 1 [12, p.~224] reads: ``Is the conclusion of Theorem~5.14 true in dimensions greater than two?'' The conclusion is that every stationary measure is a Gibbs measure. It is assumed that the rates are bounded and have a positive infimum, and that the influence of the spin at $x+v$ on the energy and the rate at $x$, multiplied by its distance, has a finite sum over $v$, with the supremum over $x$ taken first. Our system meets all this. Problem 2 reads: ``Is the final statement in Theorem~2.16 true without the attractiveness assumption?'' The statement is: ``the stochastic Ising model is ergodic if and only if there is no phase transition for that potential.'' No phase transition means exactly one Gibbs measure. So in our system it fails. D.~W.~Stroock had asked the same as Problem 2 in his Kyoto lectures, without saying which rates are meant [2, p.~70, Problem (2)(ii)].
 
 
-\hd{What was known.} R.~Holley and D.~Stroock [1] proved that in $d=1,2$ every stationary measure is a Gibbs measure, for every potential of finite range, also one that depends on the place, if the rates lie between two positive constants. It is also in Section XII of [2] and in [12, Theorem~5.14]. If the potential is the same everywhere, then in every dimension each stationary measure that is also invariant under translations is a Gibbs measure (Holley [3], Higuchi and Shiga [4]). B.~Jahnel and J.~Köppl [5, Theorem~3.1] go further: in $d=1,2$, if some reversible measure is a Gibbs measure, then all stationary measures, and all measures that lie on a periodic orbit of the dynamics, are Gibbs measures. They need short range and rates between two positive constants, but neither invariance under translations nor a unique Gibbs measure. What they expect for $d \ge 3$ is quoted in Section~1.
+\hd{What was known.} The theorem for $d=1,2$ is also in Section XII of [2] and in [12, Theorem~5.14]. If the potential is the same everywhere, then in every dimension each stationary measure that is also invariant under translations is a Gibbs measure (Holley [3], Higuchi and Shiga [4]). B.~Jahnel and J.~Köppl [5, Theorem~3.1] go further in $d=1,2$: if some reversible measure is a Gibbs measure, then so are all stationary measures and all measures on a periodic orbit of the dynamics. They need short range and rates between two positive constants, but neither invariance under translations nor a unique Gibbs measure.
 
 
-\hd{The first examples.} P.~Lammers and F.~Toninelli [6] found the first stationary measure that is not Gibbs in a model of this kind. It lives on a regular tree, with couplings that grow without bound. Our tubes form a tree too, but inside $\mathbb Z^{d}$ and with bounded couplings. For the Ising model on $\mathbb Z^{d}$, $d \ge 3$, they call the question open and expect the same answer as for $d=1,2$. We read this as a sentence about equal couplings; it is not touched here.
-
-
-\hd{The nearest ideas.}
+\hd{The nearest examples and ideas.}
 
 \begin{itemize}
-\item \emph{A current through space.} Entry 0002 of J.~Köppl's collection of counterexamples [7] describes a stationary current of particles in $\mathbb Z^{3}$ from one half-space to another through a single bond. There the particles are conserved. The entry asks whether anything but conservation can sustain a current in a spin system with positive rates on $\mathbb Z^{3}$. For $\mathbb Z^{3}$ this stays open. For $d \ge 4$ our theorem gives such a system, with couplings that depend on the place: walls are born and annihilate, but rarely enough.
-\item \emph{A linear model.} J.-D.~Deuschel, J.~Köppl, Y.~Steenbeck and T.~Worschech [8] study real spins with a linear dynamics. If the conductances lie between two positive constants and $d \ge 3$, every stationary measure on configurations of at most polynomial growth is a Gibbs measure (their Theorem~2.7). For walls this fails, as the birth and annihilation of pairs is not linear.
+\item \emph{On a tree.} P.~Lammers and F.~Toninelli [6] found the first stationary measure that is not Gibbs in a model of this kind, on a regular tree, with couplings that grow without bound. For the Ising model on $\mathbb Z^{d}$, $d \ge 3$, they call the question open and expect the same answer as for $d=1,2$. We read this as a sentence about equal couplings; it is not touched here.
+\item \emph{A current through space.} Entry 0002 of J.~Köppl's collection of counterexamples [7] describes a stationary current of conserved particles in $\mathbb Z^{3}$ through a single bond, and asks whether anything but conservation can sustain a current in a spin system with positive rates. For $\mathbb Z^{3}$ this stays open. For $d \ge 4$ our theorem gives such a system, with couplings that depend on the place: walls are born and annihilate, but rarely enough.
+\item \emph{A linear model.} For real spins with a linear dynamics, $d \ge 3$ and conductances between two positive constants, every stationary measure on configurations of at most polynomial growth is a Gibbs measure (J.-D.~Deuschel, J.~Köppl, Y.~Steenbeck and T.~Worschech [8, Theorem~2.7]). Walls are not linear: they are born and annihilate in pairs.
 \end{itemize}
 
 \hd{Still open.} Is there such a measure for $d = 3$? And for couplings that are the same everywhere? The second question is asked by R.~Durrett [9, p.~131] and, for the Ising model, by T.~Liggett [10, p.~16413].
 
 
-\hd{A theorem about other processes.} S.~Tang [11] proves for certain spin-flip processes that all stationary measures are reversible. We know this paper only from its reviews. By R.~Holley's review it studies models ``in which the flip rates go to zero at sites near infinity so rapidly'' that the generator is bounded. Our rates lie between two positive constants, so it says nothing about them.
-
-
-\hd{Earlier sources.} We found none for the theorem, and no proof of the opposite. A search can miss something, so we don't say that the theorem is new.
+\hd{Earlier sources.} We found none for the theorem, and no proof of the opposite. A search can miss something, so we don't say that the theorem is new. S.~Tang's theorem that all stationary measures are reversible [11] is about other processes: there the rates go to zero near infinity, and ours lie between two positive constants.
 
 
 
@@ -316,7 +305,7 @@ Between the two D.~W.~Stroock asked in his Kyoto lectures [2, p.~70, Problem (2)
 \item J.-D.~Deuschel, J.~Köppl, Y.~Steenbeck, T.~Worschech, \emph{On the stationary measures of the critical Ornstein-Uhlenbeck process}, arXiv:2609.07622 (2026).
 \item R.~Durrett, \emph{An introduction to infinite particle systems}, Stochastic Process. Appl. 11 (1981), 109--150.
 \item T.~M.~Liggett, \emph{Stochastic models for large interacting systems and related correlation inequalities}, Proc. Natl. Acad. Sci. USA 107 (2010), 16413--16419.
-\item S.~Tang, \emph{The set of the invariant measures of bounded spin-flip processes with potential}, Acta Math. Sci. 6 (1986), 213--222. Reviewed by R.~Holley, Mathematical Reviews, MR0924663.
+\item S.~Tang, \emph{The set of the invariant measures of bounded spin-flip processes with potential}, Acta Math. Sci. 6 (1986), 213--222. Known to us only from reviews, above all R.~Holley's, Mathematical Reviews, MR0924663.
 \item T.~M.~Liggett, \emph{Interacting Particle Systems}, Springer, New York, 1985. Chapter IV, pp. 179--225.
 \end{enumerate}
 \end{document}
