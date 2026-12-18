@@ -74,9 +74,11 @@ theorem disjoint_cell {k : ℕ} {j j' : Fin (k + 1)} (h : j ≠ j') :
   · exact key j' j h t ht' ht
 
 theorem rings_eq_ringsIn (r : Reading) (s t : ℝ) : rings r s t = ringsIn r (Ioc s t) := by
-  classical
+  have key : ∀ (p : Fin r.1 → Prop) (d d' : DecidablePred p),
+      (@Finset.filter _ p d Finset.univ).card = (@Finset.filter _ p d' Finset.univ).card :=
+    fun p d d' ↦ by rw [Subsingleton.elim d d']
   unfold rings ringsIn
-  exact congrArg Finset.card (Finset.filter_congr fun _ _ ↦ Iff.rfl)
+  exact key _ _ _
 
 /-- The moments of a unit of time at which a way is at the place `i`. -/
 def Way.times (w : Way) (i : ℤ) : Set ℝ :=
@@ -167,7 +169,7 @@ theorem price_eq (a b : ℝ) (ω : Blocks) (ρ : Route) :
       Disjoint (cell (ρ.w i.1).1 i.2) (cell (ρ.w i'.1).1 i'.2) := by
     rintro ⟨k, j⟩ ⟨k', j'⟩ h hne
     obtain rfl : k = k' := Fin.ext (Nat.add_left_cancel (congrArg Prod.snd h))
-    exact disjoint_cell fun e ↦ hne (by rw [e])
+    exact disjoint_cell fun e ↦ hne (congrArg (fun i ↦ (⟨k, i⟩ : ρ.Part)) e)
   have h1 : ∑ k : Fin ρ.n, wayPrice a b (fun i ↦ ω (i, ρ.m + k)) (ρ.z k.castSucc) (ρ.z k.succ)
       (ρ.w k) = ∑ k : Fin ρ.n, waySteps a b (ρ.z k.castSucc) (ρ.z k.succ) (ρ.w k) +
         ∑ k : Fin ρ.n, ∑ j : Fin ((ρ.w k).1 + 1), (rings (ω ((ρ.w k).2 j, ρ.m + k))

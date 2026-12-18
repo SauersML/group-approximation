@@ -294,7 +294,7 @@ theorem HeightsArePrices.exists_meanExcess_le_line (H : HeightsArePrices K p) (h
     have h5 : (n : ℝ) ^ 2 * (x ^ 30) ^ (119 + 1) = x ^ 31 * (x ^ 31) ^ 119 := by
       have h6 : (60 * 2 + 30 * (119 + 1) : ℕ) = 31 + 31 * 119 := by norm_num
       calc (n : ℝ) ^ 2 * (x ^ 30) ^ (119 + 1) = x ^ (60 * 2 + 30 * (119 + 1)) := by
-            rw [hnx, pow_add, pow_mul, pow_mul]
+            rw [hnx, ← pow_mul, ← pow_mul, ← pow_add]
         _ = x ^ (31 + 31 * 119) := by rw [h6]
         _ = x ^ 31 * (x ^ 31) ^ 119 := by rw [pow_add, pow_mul]
     obtain ⟨P, hP⟩ : ∃ P, P = (x ^ 30) ^ (119 + 1) := ⟨_, rfl⟩

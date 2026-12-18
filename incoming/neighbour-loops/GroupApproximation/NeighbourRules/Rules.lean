@@ -16,14 +16,15 @@ continued to such a rule (`Rule.ofOrdered`).
 
 *Unit squares.*  Take a profile and two neighbouring places, and raise none, the left one, the right
 one, or both.  These four profiles are the corners of a unit square.  After any rings the four
-heights at a place differ by at most 1, and influences do not cross: if the right step alone lifts a
-place higher than the left step alone, then the left step has no influence at all further to the
-right, and the other way round.  This is `Square`, and a ring keeps it (`Square.ringAt`).
+heights at a place still differ by at most 1, and what the left step raises lies left of what the
+right step raises, whichever of the two comes first.  This is `Square`, and a ring keeps it
+(`Square.ringAt`).
 
-*The sign.*  For places `i < j` and a nondecreasing `ψ` the weight of a step from `p` to `p'` is
-`(p' j - p j) * ψ (p j - p i)`.  The way around a square by the left step first has at most the
-weight of the other way (`Square.curl`), and that way has at most the weight of the step across
-(`Square.diag`).
+*The sign.*  Let `i < j`.  A step that raises the place `j` has a weight that depends on the
+distance `d` from `i` to `j` before the step: `α d` if `i` stays, and `β d` if `i` rises, too
+(`weight`).  Let `β d ≤ α d ≤ β (d + 1)` (`Interlaced`).  Then the way around a unit square with the
+left step first has at most the weight of the step across (`Square.left_le`), and the step across
+has at most the weight of the way with the right step first (`Square.le_right`).
 
 That influences of neighbours do not cross is the total positivity of products of matrices with
 entries next to the diagonal only; here it is said and proved for whole numbers.
@@ -83,6 +84,9 @@ theorem within_ofOrdered {g : ℤ → ℤ → ℤ → ℤ}
     change g (min a b) b (max b c) ≤ b
     rwa [max_eq_left h] at h₁ ⊢
 
+theorem Within.nonneg {G : Rule} {R : ℤ} (hG : G.Within R) : 0 ≤ R :=
+  (abs_nonneg _).trans (hG.near 0 0 0)
+
 theorem Within.le_add {G : Rule} {R : ℤ} (hG : G.Within R) (a b c : ℤ) : G.g a b c ≤ b + R := by
   have h := (abs_le.1 (hG.near a b c)).2
   omega
@@ -128,6 +132,40 @@ theorem ring_le_add_one {p p' : ℤ → ℤ} (h : ∀ q, p' q ≤ p q + 1) (k q 
   · rw [G.ring_ne hq, G.ring_ne hq]
     exact h q
 
+/-- If a ring makes a place higher for `p'` than for `p`, then `p'` is higher at this place or next
+to it. -/
+theorem exists_lt_of_ring_lt {p p' : ℤ → ℤ} {k : ℤ} (h : G.ringAt k p k < G.ringAt k p' k) :
+    ∃ x, k - 1 ≤ x ∧ x ≤ k + 1 ∧ p x < p' x := by
+  by_contra hcon
+  have key : ∀ x, k - 1 ≤ x → x ≤ k + 1 → p' x ≤ p x := fun x h₁ h₂ ↦
+    not_lt.1 fun h₃ ↦ hcon ⟨x, h₁, h₂, h₃⟩
+  rw [G.ring_self, G.ring_self] at h
+  exact absurd h (not_lt.2 (G.mono (key _ (by omega) (by omega)) (key _ (by omega) (by omega))
+    (key _ (by omega) (by omega))))
+
+/-- **Influences do not cross.**  Let every place that is raised from `p` to `p'` lie left of every
+place that is raised from `s` to `s'`.  This stays so after a ring that is not felt by both
+steps. -/
+theorem ring_apart {p p' s s' : ℤ → ℤ} (h : ∀ q q', p q < p' q → s q' < s' q' → q < q') {k : ℤ}
+    (hk : ¬ (G.ringAt k p k < G.ringAt k p' k ∧ G.ringAt k s k < G.ringAt k s' k)) :
+    ∀ q q', G.ringAt k p q < G.ringAt k p' q → G.ringAt k s q' < G.ringAt k s' q' → q < q' := by
+  intro q q' h₁ h₂
+  by_cases hq : q = k
+  · rw [hq] at h₁
+    have hq' : q' ≠ k := fun e ↦ hk ⟨h₁, by rwa [e] at h₂⟩
+    rw [G.ring_ne hq', G.ring_ne hq'] at h₂
+    obtain ⟨x, hx, -, hlt⟩ := G.exists_lt_of_ring_lt h₁
+    have := h x q' hlt h₂
+    omega
+  · rw [G.ring_ne hq, G.ring_ne hq] at h₁
+    by_cases hq' : q' = k
+    · rw [hq'] at h₂
+      obtain ⟨x, -, hx, hlt⟩ := G.exists_lt_of_ring_lt h₂
+      have := h q x h₁ hlt
+      omega
+    · rw [G.ring_ne hq', G.ring_ne hq'] at h₂
+      exact h q q' h₁ h₂
+
 end Rule
 
 /-- Rings of a list, the first one first.  Every ring has its own rule and its place. -/
@@ -164,36 +202,16 @@ structure Square (p₀ p₁ p₂ p₃ : ℤ → ℤ) : Prop where
   le₁₃ : ∀ q, p₁ q ≤ p₃ q
   le₂₃ : ∀ q, p₂ q ≤ p₃ q
   top : ∀ q, p₃ q ≤ p₀ q + 1
-  /-- Right of a place where the right step counts more, the left step does nothing. -/
-  right : ∀ q q', q < q' → p₁ q < p₂ q → p₁ q' = p₀ q' ∧ p₂ q' = p₃ q'
-  /-- Left of a place where the left step counts more, the right step does nothing. -/
-  left : ∀ q q', q < q' → p₂ q' < p₁ q' → p₂ q = p₀ q ∧ p₁ q = p₃ q
+  /-- The left step first: it raises only places left of those that the right step raises. -/
+  apart₁ : ∀ q q', p₀ q < p₁ q → p₁ q' < p₃ q' → q < q'
+  /-- The same with the right step first. -/
+  apart₂ : ∀ q q', p₂ q < p₃ q → p₀ q' < p₂ q' → q < q'
 
 namespace Square
 
 variable {p₀ p₁ p₂ p₃ : ℤ → ℤ}
 
-theorem right' (S : Square p₀ p₁ p₂ p₃) {q q' : ℤ} (hq : q ≤ q') (h : p₁ q < p₂ q) :
-    p₁ q' = p₀ q' ∧ p₂ q' = p₃ q' := by
-  rcases hq.lt_or_eq with hlt | heq
-  · exact S.right q q' hlt h
-  · rw [← heq]
-    have h₁ := S.le₁ q
-    have h₂ := S.le₂₃ q
-    have h₃ := S.top q
-    omega
-
-theorem left' (S : Square p₀ p₁ p₂ p₃) {q q' : ℤ} (hq : q ≤ q') (h : p₂ q' < p₁ q') :
-    p₂ q = p₀ q ∧ p₁ q = p₃ q := by
-  rcases hq.lt_or_eq with hlt | heq
-  · exact S.left q q' hlt h
-  · rw [heq]
-    have h₁ := S.le₂ q'
-    have h₂ := S.le₁₃ q'
-    have h₃ := S.top q'
-    omega
-
-/-- **Influences do not cross.**  A ring takes unit squares to unit squares. -/
+/-- A ring takes unit squares to unit squares. -/
 theorem ringAt (S : Square p₀ p₁ p₂ p₃) (G : Rule) (k : ℤ) :
     Square (G.ringAt k p₀) (G.ringAt k p₁) (G.ringAt k p₂) (G.ringAt k p₃) where
   le₁ := G.ring_mono S.le₁ k
@@ -201,52 +219,12 @@ theorem ringAt (S : Square p₀ p₁ p₂ p₃) (G : Rule) (k : ℤ) :
   le₁₃ := G.ring_mono S.le₁₃ k
   le₂₃ := G.ring_mono S.le₂₃ k
   top := G.ring_le_add_one S.top k
-  right := by
-    intro q q' hq hlt
-    by_cases h₁ : q = k
-    · -- one of the three places that the ring sees has the same order
-      rw [h₁, G.ring_self, G.ring_self] at hlt
-      have hne : q' ≠ k := by omega
-      rw [G.ring_ne hne, G.ring_ne hne, G.ring_ne hne, G.ring_ne hne]
-      by_contra hcon
-      have key : ∀ x, x ≤ q' → p₂ x ≤ p₁ x := fun x hx ↦
-        not_lt.1 fun h ↦ hcon (S.right' hx h)
-      exact absurd hlt (not_lt.2
-        (G.mono (key _ (by omega)) (key _ (by omega)) (key _ (by omega))))
-    · rw [G.ring_ne h₁, G.ring_ne h₁] at hlt
-      by_cases h₂ : q' = k
-      · -- the left step changes nothing that the ring sees
-        obtain ⟨a₁, a₂⟩ := S.right' (show q ≤ k - 1 by omega) hlt
-        obtain ⟨b₁, b₂⟩ := S.right' (show q ≤ k by omega) hlt
-        obtain ⟨c₁, c₂⟩ := S.right' (show q ≤ k + 1 by omega) hlt
-        rw [h₂]
-        constructor
-        · rw [G.ring_self, G.ring_self, a₁, b₁, c₁]
-        · rw [G.ring_self, G.ring_self, a₂, b₂, c₂]
-      · rw [G.ring_ne h₂, G.ring_ne h₂, G.ring_ne h₂, G.ring_ne h₂]
-        exact S.right q q' hq hlt
-  left := by
-    intro q q' hq hlt
-    by_cases h₁ : q' = k
-    · rw [h₁, G.ring_self, G.ring_self] at hlt
-      have hne : q ≠ k := by omega
-      rw [G.ring_ne hne, G.ring_ne hne, G.ring_ne hne, G.ring_ne hne]
-      by_contra hcon
-      have key : ∀ x, q ≤ x → p₁ x ≤ p₂ x := fun x hx ↦
-        not_lt.1 fun h ↦ hcon (S.left' hx h)
-      exact absurd hlt (not_lt.2
-        (G.mono (key _ (by omega)) (key _ (by omega)) (key _ (by omega))))
-    · rw [G.ring_ne h₁, G.ring_ne h₁] at hlt
-      by_cases h₂ : q = k
-      · obtain ⟨a₁, a₂⟩ := S.left' (show k - 1 ≤ q' by omega) hlt
-        obtain ⟨b₁, b₂⟩ := S.left' (show k ≤ q' by omega) hlt
-        obtain ⟨c₁, c₂⟩ := S.left' (show k + 1 ≤ q' by omega) hlt
-        rw [h₂]
-        constructor
-        · rw [G.ring_self, G.ring_self, a₁, b₁, c₁]
-        · rw [G.ring_self, G.ring_self, a₂, b₂, c₂]
-      · rw [G.ring_ne h₂, G.ring_ne h₂, G.ring_ne h₂, G.ring_ne h₂]
-        exact S.left q q' hq hlt
+  apart₁ := G.ring_apart S.apart₁ fun h ↦ by
+    have := G.ring_le_add_one S.top k k
+    omega
+  apart₂ := G.ring_apart S.apart₂ fun h ↦ by
+    have := G.ring_le_add_one S.top k k
+    omega
 
 theorem rings (L : List (Rule × ℤ)) :
     ∀ {p₀ p₁ p₂ p₃ : ℤ → ℤ}, Square p₀ p₁ p₂ p₃ →
@@ -292,90 +270,133 @@ theorem square_two (p : ℤ → ℤ) (r u v : ℤ) :
   le₁₃ q := by unfold two; split_ifs <;> omega
   le₂₃ q := by unfold two; split_ifs <;> omega
   top q := by unfold two; split_ifs <;> omega
-  right q q' hq h := by
-    have h₁ : q = r + 1 := by
+  apart₁ q q' h h' := by
+    have h₁ : q = r := by
       by_contra hne
       unfold two at h
       split_ifs at h <;> omega
-    have h₂ : q' ≠ r := by omega
-    have h₃ : q' ≠ r + 1 := by omega
-    constructor <;> rw [two_ne h₂ h₃, two_ne h₂ h₃]
-  left q q' hq h := by
-    have h₁ : q' = r := by
+    have h₂ : q' = r + 1 := by
+      by_contra hne
+      unfold two at h'
+      split_ifs at h' <;> omega
+    omega
+  apart₂ q q' h h' := by
+    have h₁ : q = r := by
       by_contra hne
       unfold two at h
       split_ifs at h <;> omega
-    have h₂ : q ≠ r := by omega
-    have h₃ : q ≠ r + 1 := by omega
-    constructor <;> rw [two_ne h₂ h₃, two_ne h₂ h₃]
+    have h₂ : q' = r + 1 := by
+      by_contra hne
+      unfold two at h'
+      split_ifs at h' <;> omega
+    omega
 
 /-! ### The weight of a step -/
 
-/-- The weight of a step from the profile `p` to the profile `p'`. -/
-def weight (ψ : ℤ → ℝ) (i j : ℤ) (p p' : ℤ → ℤ) : ℝ :=
-  ((p' j - p j : ℤ) : ℝ) * ψ (p j - p i)
+/-- The weight of a step from the profile `p` to the profile `p'`, for steps that raise a place by 0
+or 1.  If `j` rises, it depends on the distance from `i` to `j` before the step: by `α` if `i`
+stays, by `β` if `i` rises, too. -/
+def weight (α β : ℤ → ℝ) (i j : ℤ) (p p' : ℤ → ℤ) : ℝ :=
+  if p' j = p j then 0 else if p' i = p i then α (p j - p i) else β (p j - p i)
 
-variable {ψ : ℤ → ℝ} {i j : ℤ}
+/-- The condition on the weights.  Both functions are then nondecreasing.  An example is `α = β`,
+nondecreasing.  Another one is the integral of a nondecreasing function from `d` to `d + 1` for
+`α d`, and its value at `d` for `β d`. -/
+structure Interlaced (α β : ℤ → ℝ) : Prop where
+  both_le : ∀ d, β d ≤ α d
+  le_both : ∀ d, α d ≤ β (d + 1)
 
-theorem weight_of_eq {p p' : ℤ → ℤ} (h : p' j = p j) : weight ψ i j p p' = 0 := by
-  rw [weight, h, sub_self, Int.cast_zero, zero_mul]
+theorem interlaced_self {ψ : ℤ → ℝ} (hψ : Monotone ψ) : Interlaced ψ ψ where
+  both_le _ := le_rfl
+  le_both d := hψ (show d ≤ d + 1 by omega)
 
-theorem weight_of_succ {p p' : ℤ → ℤ} (h : p' j = p j + 1) :
-    weight ψ i j p p' = ψ (p j - p i) := by
-  rw [weight, h, add_sub_cancel_left, Int.cast_one, one_mul]
+variable {α β : ℤ → ℝ} {i j : ℤ}
+
+theorem weight_of_eq {p p' : ℤ → ℤ} (h : p' j = p j) : weight α β i j p p' = 0 :=
+  if_pos h
+
+theorem weight_alone {p p' : ℤ → ℤ} (hj : p' j = p j + 1) (hi : p' i = p i) :
+    weight α β i j p p' = α (p j - p i) := by
+  unfold weight
+  rw [if_neg (show p' j ≠ p j by omega), if_pos hi]
+
+theorem weight_both {p p' : ℤ → ℤ} (hj : p' j = p j + 1) (hi : p' i = p i + 1) :
+    weight α β i j p p' = β (p j - p i) := by
+  unfold weight
+  rw [if_neg (show p' j ≠ p j by omega), if_neg (show p' i ≠ p i by omega)]
+
+/-- The weight depends only on the heights at `i` and `j`. -/
+theorem weight_congr {p p' s s' : ℤ → ℤ} (h₁ : p i = s i) (h₂ : p j = s j) (h₃ : p' i = s' i)
+    (h₄ : p' j = s' j) : weight α β i j p p' = weight α β i j s s' := by
+  unfold weight
+  rw [h₁, h₂, h₃, h₄]
 
 namespace Square
 
 variable {p₀ p₁ p₂ p₃ : ℤ → ℤ}
 
-/-- **The sign of a unit square.** -/
-theorem curl (S : Square p₀ p₁ p₂ p₃) (hψ : Monotone ψ) (hij : i < j) :
-    weight ψ i j p₀ p₁ + weight ψ i j p₁ p₃ ≤ weight ψ i j p₀ p₂ + weight ψ i j p₂ p₃ := by
+/-- **The left step first is cheapest.** -/
+theorem left_le (S : Square p₀ p₁ p₂ p₃) (hw : Interlaced α β) (hij : i < j) :
+    weight α β i j p₀ p₁ + weight α β i j p₁ p₃ ≤ weight α β i j p₀ p₃ := by
   have a₁ := S.le₁ j
-  have a₂ := S.le₂ j
-  have a₃ := S.le₁₃ j
-  have a₄ := S.le₂₃ j
-  have a₅ := S.top j
+  have a₂ := S.le₁₃ j
+  have a₃ := S.top j
   have b₁ := S.le₁ i
+  have b₂ := S.le₁₃ i
+  have b₃ := S.top i
   rcases (show p₃ j = p₀ j ∨ p₃ j = p₀ j + 1 by omega) with h₃ | h₃
   · rw [weight_of_eq (show p₁ j = p₀ j by omega), weight_of_eq (show p₃ j = p₁ j by omega),
-      weight_of_eq (show p₂ j = p₀ j by omega), weight_of_eq (show p₃ j = p₂ j by omega)]
-  · rcases (show p₁ j = p₀ j ∨ p₁ j = p₀ j + 1 by omega) with h₁ | h₁ <;>
-      rcases (show p₂ j = p₀ j ∨ p₂ j = p₀ j + 1 by omega) with h₂ | h₂
-    · -- only both steps together lift `j`; then `i` does not prefer the right step
-      rw [weight_of_eq h₁, weight_of_eq h₂, weight_of_succ (show p₃ j = p₁ j + 1 by omega),
-        weight_of_succ (show p₃ j = p₂ j + 1 by omega), zero_add, zero_add]
-      refine hψ ?_
-      have h : ¬ p₁ i < p₂ i := fun h ↦ by
-        have := (S.right i j hij h).2
-        omega
+      weight_of_eq h₃, add_zero]
+  rcases (show p₁ j = p₀ j ∨ p₁ j = p₀ j + 1 by omega) with h₁ | h₁
+  · have h₂ : p₃ j = p₁ j + 1 := by omega
+    rw [weight_of_eq h₁, zero_add]
+    rcases (show p₃ i = p₀ i ∨ p₃ i = p₀ i + 1 by omega) with c₃ | c₃
+    · rw [weight_alone h₂ (show p₃ i = p₁ i by omega), weight_alone h₃ c₃]
+      exact le_of_eq (congrArg α (by omega))
+    rcases (show p₁ i = p₀ i ∨ p₁ i = p₀ i + 1 by omega) with c₁ | c₁
+    · rw [weight_both h₂ (show p₃ i = p₁ i + 1 by omega), weight_both h₃ c₃]
+      exact le_of_eq (congrArg β (by omega))
+    · -- `i` rises first, and then `j` alone from a smaller distance
+      rw [weight_alone h₂ (show p₃ i = p₁ i by omega), weight_both h₃ c₃]
+      exact (hw.le_both _).trans_eq (congrArg β (by omega))
+  · rw [weight_of_eq (show p₃ j = p₁ j by omega), add_zero]
+    have h : ¬ p₁ i < p₃ i := fun h ↦ by
+      have := S.apart₁ j i (by omega) h
       omega
-    · rw [weight_of_eq h₁, weight_of_succ h₂, weight_of_succ (show p₃ j = p₁ j + 1 by omega),
-        weight_of_eq (show p₃ j = p₂ j by omega), zero_add, add_zero]
-      exact hψ (by omega)
-    · -- only the left step lifts `j`; then the right step does not move `i`
-      rw [weight_of_succ h₁, weight_of_eq h₂, weight_of_eq (show p₃ j = p₁ j by omega),
-        weight_of_succ (show p₃ j = p₂ j + 1 by omega), zero_add, add_zero]
-      have := (S.left i j hij (by omega)).1
-      exact hψ (by omega)
-    · rw [weight_of_succ h₁, weight_of_succ h₂, weight_of_eq (show p₃ j = p₁ j by omega),
-        weight_of_eq (show p₃ j = p₂ j by omega)]
+    rcases (show p₃ i = p₀ i ∨ p₃ i = p₀ i + 1 by omega) with c₃ | c₃
+    · rw [weight_alone h₁ (show p₁ i = p₀ i by omega), weight_alone h₃ c₃]
+    · rw [weight_both h₁ (show p₁ i = p₀ i + 1 by omega), weight_both h₃ c₃]
 
-/-- The step across has at least the weight of the right step followed by the left one. -/
-theorem diag (S : Square p₀ p₁ p₂ p₃) (hψ : Monotone ψ) :
-    weight ψ i j p₀ p₂ + weight ψ i j p₂ p₃ ≤ weight ψ i j p₀ p₃ := by
-  have a₂ := S.le₂ j
-  have a₄ := S.le₂₃ j
-  have a₅ := S.top j
-  have b₂ := S.le₂ i
+/-- **The right step first is dearest.** -/
+theorem le_right (S : Square p₀ p₁ p₂ p₃) (hw : Interlaced α β) (hij : i < j) :
+    weight α β i j p₀ p₃ ≤ weight α β i j p₀ p₂ + weight α β i j p₂ p₃ := by
+  have a₁ := S.le₂ j
+  have a₂ := S.le₂₃ j
+  have a₃ := S.top j
+  have b₁ := S.le₂ i
+  have b₂ := S.le₂₃ i
+  have b₃ := S.top i
+  rcases (show p₃ j = p₀ j ∨ p₃ j = p₀ j + 1 by omega) with h₃ | h₃
+  · rw [weight_of_eq (show p₂ j = p₀ j by omega), weight_of_eq (show p₃ j = p₂ j by omega),
+      weight_of_eq h₃, add_zero]
   rcases (show p₂ j = p₀ j ∨ p₂ j = p₀ j + 1 by omega) with h₂ | h₂
-  · rcases (show p₃ j = p₀ j ∨ p₃ j = p₀ j + 1 by omega) with h₃ | h₃
-    · rw [weight_of_eq h₂, weight_of_eq h₃, weight_of_eq (show p₃ j = p₂ j by omega), add_zero]
-    · rw [weight_of_eq h₂, weight_of_succ h₃, weight_of_succ (show p₃ j = p₂ j + 1 by omega),
-        zero_add]
-      exact hψ (by omega)
-  · rw [weight_of_succ h₂, weight_of_eq (show p₃ j = p₂ j by omega),
-      weight_of_succ (show p₃ j = p₀ j + 1 by omega), add_zero]
+  · have h₁ : p₃ j = p₂ j + 1 := by omega
+    have h : ¬ p₀ i < p₂ i := fun h ↦ by
+      have := S.apart₂ j i (by omega) h
+      omega
+    rw [weight_of_eq h₂, zero_add]
+    rcases (show p₃ i = p₀ i ∨ p₃ i = p₀ i + 1 by omega) with c₃ | c₃
+    · rw [weight_alone h₁ (show p₃ i = p₂ i by omega), weight_alone h₃ c₃]
+      exact le_of_eq (congrArg α (by omega))
+    · rw [weight_both h₁ (show p₃ i = p₂ i + 1 by omega), weight_both h₃ c₃]
+      exact le_of_eq (congrArg β (by omega))
+  · rw [weight_of_eq (show p₃ j = p₂ j by omega), add_zero]
+    rcases (show p₃ i = p₀ i ∨ p₃ i = p₀ i + 1 by omega) with c₃ | c₃
+    · rw [weight_alone h₂ (show p₂ i = p₀ i by omega), weight_alone h₃ c₃]
+    rcases (show p₂ i = p₀ i ∨ p₂ i = p₀ i + 1 by omega) with c₂ | c₂
+    · rw [weight_alone h₂ c₂, weight_both h₃ c₃]
+      exact hw.both_le _
+    · rw [weight_both h₂ c₂, weight_both h₃ c₃]
 
 end Square
 

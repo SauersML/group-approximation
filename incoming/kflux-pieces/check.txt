@@ -1,0 +1,3 @@
+# kflux-pieces, 2026-12-18T08:05Z: Pieces of routes, cut at the first and the last visit to a region
+GroupApproximation.KExclusion.Apart.Pieces GroupApproximation.KExclusion.Price.pathPrice_congr GroupApproximation.KExclusion.Price.Piece.price_eq GroupApproximation.KExclusion.Price.blockLaw_piece_apart GroupApproximation.KExclusion.Price.blockLaw_piece_apart_le GroupApproximation.KExclusion.Price.Piece.exists_visit
+GroupApproximation.KExclusion.Apart.RoutePieces GroupApproximation.KExclusion.Price.Route.price_toPiece_le GroupApproximation.KExclusion.Price.Route.times_toPiece GroupApproximation.KExclusion.Price.Route.exists_visit

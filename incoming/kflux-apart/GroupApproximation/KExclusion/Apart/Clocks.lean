@@ -97,7 +97,7 @@ theorem measurableSet_some [Countable Λ] :
   have h1 : {n : I → ℕ | ∃ l, ∑ p ∈ J l, n p ∈ G l} =
       ⋃ l, (fun n : I → ℕ ↦ ∑ p ∈ J l, n p) ⁻¹' G l := by
     ext n
-    exact mem_iUnion.symm
+    exact ⟨fun ⟨l, hl⟩ ↦ mem_iUnion.2 ⟨l, hl⟩, fun h ↦ mem_iUnion.1 h⟩
   rw [h1]
   exact MeasurableSet.iUnion fun _ ↦
     (Finset.measurable_fun_sum _ fun p _ ↦ measurable_pi_apply p) (Set.to_countable _).measurableSet

@@ -1,5 +1,6 @@
-# neighbour-loops, 2026-12-18T07:55Z: The lemma on loops for all rules that see two neighbours: rings lower the integral along the shift of a profile, and the condition is sharp
+# neighbour-loops, 2026-12-18T08:05Z: The lemma on loops for all rules that see two neighbours: rings lower the integral along the shift of a profile, and the condition is sharp
 GroupApproximation.NeighbourRules.Rules GroupApproximation.NeighbourRules.Rule.within_ofOrdered GroupApproximation.NeighbourRules.Square.rings
 GroupApproximation.NeighbourRules.Plane GroupApproximation.NeighbourRules.Plane.one_loop
 GroupApproximation.NeighbourRules.Loops GroupApproximation.NeighbourRules.loops_ends GroupApproximation.NeighbourRules.sum_along_ringAt_le GroupApproximation.NeighbourRules.sum_along_ringAt_le_of_length
+GroupApproximation.NeighbourRules.Integral GroupApproximation.NeighbourRules.sum_integral_ringAt_le
 GroupApproximation.NeighbourRules.Sharp GroupApproximation.NeighbourRules.Sharp.condition_sharp

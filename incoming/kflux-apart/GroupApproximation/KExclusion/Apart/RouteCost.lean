@@ -93,12 +93,12 @@ theorem cost_le_ofReal_price (ha : 0 ≤ a) (hb : 0 ≤ b) (A : Set (ℤ × ℕ)
     have h3 := (toll_nonneg ha hb _ _).trans (toll_le_wayPrice a b (fun i ↦ ω (i, m + n))
       (z (Fin.last n).castSucc) (z (Fin.last (n + 1))) (w (Fin.last n)))
     have h4 := toll_nonneg ha hb (z (Fin.last (n + 1))) y
-    rw [Route.price_succ, ENNReal.ofReal_add (add_nonneg h1 h3) h4, ENNReal.ofReal_add h1 h3,
-      cost_succ, add_assoc]
-    refine ⟨add_nonneg (add_nonneg h1 h3) h4, iInf_le_of_le (z (Fin.last n).castSucc)
-      (add_le_add h2 ?_)⟩
-    refine (unitCost_le_add_toll ha hb _ _ _ (z (Fin.last (n + 1))) y).trans
-      (add_le_add ?_ le_rfl)
+    rw [Route.price_succ]
+    refine ⟨add_nonneg (add_nonneg h1 h3) h4, ?_⟩
+    rw [ENNReal.ofReal_add (add_nonneg h1 h3) h4, ENNReal.ofReal_add h1 h3, cost_succ]
+    refine iInf_le_of_le (z (Fin.last n).castSucc) ?_
+    refine (add_le_add h2 ((unitCost_le_add_toll ha hb _ _ _ (z (Fin.last (n + 1))) y).trans
+      (add_le_add ?_ le_rfl))).trans (add_assoc _ _ _).symm.le
     exact iInf_le_of_le ⟨w (Fin.last n), fun j ↦ hs (Fin.last n) j⟩ le_rfl
 
 theorem exists_route_of_cost_lt (ha : 0 ≤ a) (hb : 0 ≤ b) (A : Set (ℤ × ℕ)) (ω : Blocks) (m : ℕ)

@@ -154,6 +154,7 @@ theorem memLp_const_onDom (v : E) : MemLp (fun _ : D => v) 2 (onDom m D) :=
 /-- The constant function on the domain `D`. -/
 noncomputable def constLp (v : E) : Lp E 2 (onDom m D) := (memLp_const_onDom h v).toLp _
 
+omit [InnerProductSpace ℝ E] in
 theorem constLp_ae (v : E) : ⇑(constLp h v) =ᵐ[onDom m D] fun _ => v :=
   MemLp.coeFn_toLp (memLp_const_onDom h v)
 

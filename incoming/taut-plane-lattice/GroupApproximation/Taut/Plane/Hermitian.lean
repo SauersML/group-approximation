@@ -137,7 +137,7 @@ theorem exists_norm_le_of_sq {P F : Type*} [TopologicalSpace P] [NormedAddCommGr
   have hS : IsCompact (Metric.sphere (0 : F) 1) := isCompact_sphere 0 1
   obtain ⟨ε, hε, h1⟩ : ∃ ε : ℝ, 0 < ε ∧ ∀ q ∈ L ×ˢ Metric.sphere (0 : F) 1, ε ≤ σ q.1 q.2 :=
     (hL.prod hS).exists_forall_le' hc.continuousOn fun q hq =>
-      hpos q.1 q.2 (ne_of_mem_sphere hq.2 one_ne_zero)
+      hpos q.1 q.2 (Metric.ne_of_mem_sphere hq.2 one_ne_zero)
   have hc' : Continuous fun p => σ p Y := hc.comp (continuous_id.prodMk continuous_const)
   obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn hc'.continuousOn
   refine ⟨√(B / ε), fun p hp r hr Z hZ => ?_⟩
@@ -1109,8 +1109,10 @@ theorem exists_norm_le [FiniteDimensional ℝ W] [FiniteDimensional ℝ V] [Nont
     {K L : Set (W × V)} (hK : IsCompact K) (hL : IsCompact L) (Y : Herm W V) :
     ∃ C : ℝ, ∀ h : Herm W V ≃ₗ[ℝ] Herm W V, IsAut A h → ∀ p ∈ K, ∀ r ∈ L,
       h (lift A p) = lift A r → ‖h Y‖ ≤ C := by
-  have hc : Continuous fun q : (W × V) × Herm W V => size A (lift A q.1) q.2 :=
-    (continuous_size A).comp (((continuous_lift A).comp continuous_fst).prodMk continuous_snd)
+  have h1 : Continuous fun q : (W × V) × Herm W V => (lift A q.1, q.2) :=
+    ((continuous_lift A).comp continuous_fst).prodMk continuous_snd
+  have h2 := (continuous_size A).comp h1
+  have hc : Continuous fun q : (W × V) × Herm W V => size A (lift A q.1) q.2 := h2
   obtain ⟨C, hC⟩ := exists_norm_le_of_sq (σ := fun p Z => size A (lift A p) Z) hc
     (fun p _ hZ => size_pos A p hZ) (fun p c Z => size_smul A c (lift A p) Z) hK hL Y
   refine ⟨C, fun h hh p hp r hr hpr => hC p hp r hr (h Y) ?_⟩

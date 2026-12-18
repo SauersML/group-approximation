@@ -9,22 +9,24 @@ moves a place by at most `R`, and moves no place beyond its neighbours (`Rule`, 
 
 The *shift* by `l` is a path of profiles: place after place from the left, the height at the place
 `r` goes from `h r` to `h (r + 1) + l` in unit steps (`shift`, `stage`).  Let `L` be the list of all
-later rings, each with its own rule, and `Q` the profile that they make.  For places `i < j` and a
-nondecreasing `ψ` a step from `p` to `p'` on this path has the weight
-`(Q p' j - Q p j) * ψ (Q p j - Q p i)`, and `along` is the sum of the weights along the path.
+later rings, each with its own rule, and `Q` the profile that they make.  Let `i < j`.  A step on
+this path has a weight if `Q j` rises.  It depends on the distance `d = Q j - Q i` before the step:
+`α d` if `Q i` stays, `β d` if `Q i` rises, too, with `β d ≤ α d ≤ β (d + 1)` (`weight`,
+`Interlaced`).  `along` is the sum of the weights along the path.  For a nondecreasing function `φ`
+the integral of `φ (Q j - Q i)` over the rise of `Q j` is of this form (file `Integral`).
 
-**The lemma** (`sum_along_ringAt_le`).  Let `R ≤ l + 1`.  Sum over all places `k` the integral along
-the shift of the profile after a ring at `k`.  This is at most the sum over `k` of the integrals
-along the shift of `h`, if the ring at `k` is applied to every profile on the path.
+**The lemma** (`sum_along_ringAt_le`).  Let `R ≤ l`.  Sum over all places `k` the integral along the
+shift of the profile after a ring at `k`.  This is at most the sum over `k` of the integrals along
+the shift of `h`, if the ring at `k` is applied to every profile on the path.
 
 *The sums are finite.*  `m` and `n` are places such that `Q p i` and `Q p j` depend only on the
 heights between them (`Sees`).  Such places exist for every list (`sees_of_length`).  Then all rings
-at `k ≤ m` and `n < k`, and all stages `r < m` and `n < r`, contribute the same on both sides.
+at `k ≤ m` and `n < k`, and all stages `r < m` and `n < r`, contribute the same on both sides.  So
+the difference of the two sides does not depend on `m` and `n`: it is the sum of the differences
+over all `k`.
 
-*The condition.*  `R ≤ l + 1` is needed: for every `l ≥ 0` the lemma fails for a rule that moves a
-place by up to `l + 2` (file `Sharp`).  For real heights and integrals the condition would be
-`R ≤ l`; one unit is gained because the heights are whole and every step is weighed at its start.
-For `l < 0` the condition leaves only the ring that changes nothing.
+*The condition.*  `R ≤ l` is needed: for every `l ≥ 0` the lemma fails for a rule that moves a place
+by up to `l + 1` (file `Sharp`).
 
 *Proof.*  Behind the ring, the ring at `k` on the path does what the ring at `k + 1` does before it
 (`stage_rung_of_gt`), so most stages cancel.  What is left sorts into planes, in which only the
@@ -227,13 +229,13 @@ theorem sum_gain {m t r : ℤ} (hmt : m ≤ t) :
 variable {F l}
 
 /-- **The plane `r`.** -/
-theorem stage_le (hF : Flow F) {R : ℤ} (hG : G.Within R) (hl : 0 ≤ l) (hR : R ≤ l + 1) {r : ℤ}
+theorem stage_le (hF : Flow F) {R : ℤ} (hG : G.Within R) (hR : R ≤ l) {r : ℤ}
     (h₁ : h r ≤ h (r + 1)) (h₂ : h (r + 1) ≤ h (r + 1 + 1)) :
     stage l F (G.ringAt (r + 1) h) r + stage l F (G.ringAt (r + 1) h) (r + 1) +
         stage l F h (r + 1) + edge G l F h r ≤
       stage l (rung G (r + 1) F) h r + stage l (rung G (r + 1) F) h (r + 1) +
         stage l (rung G r F) h (r + 1) + edge G l F h (r + 1) := by
-  have key := (hF.plane (shift l h r 0) r).one_loop hG hl hR h₁ h₂
+  have key := (hF.plane (shift l h r 0) r).one_loop hG hR h₁ h₂
   have e₁ : stage l F (G.ringAt (r + 1) h) r =
       ∑ x ∈ Ico (h r) (G.g (h r) (h (r + 1)) (h (r + 1 + 1)) + l),
         F (two (shift l h r 0) r x (G.g (h r) (h (r + 1)) (h (r + 1 + 1))))
@@ -295,8 +297,8 @@ variable {h}
 /-- **The lemma on loops with both ends.**  One ring at each place `k` with `m < k ≤ t`, and the
 stages `m ≤ r ≤ t`.  The first sum is what a ring at `m` would change; the two edges are what is
 open at the left and at the right end. -/
-theorem loops_ends (hF : Flow F) {R : ℤ} (hG : G.Within R) (hl : 0 ≤ l) (hR : R ≤ l + 1)
-    (hh : Monotone h) {m t : ℤ} (hmt : m ≤ t) :
+theorem loops_ends (hF : Flow F) {R : ℤ} (hG : G.Within R) (hR : R ≤ l) (hh : Monotone h)
+    {m t : ℤ} (hmt : m ≤ t) :
     ∑ r ∈ Ico (m + 1) (t + 1), (stage l F h r - stage l (rung G m F) h r) + edge G l F h m ≤
       ∑ k ∈ Ico (m + 1) (t + 1), ∑ r ∈ Ico m (t + 1), gain G l F h k r + edge G l F h t := by
   induction t, hmt using Int.leInduction with
@@ -314,7 +316,7 @@ theorem loops_ends (hF : Flow F) {R : ℤ} (hG : G.Within R) (hl : 0 ≤ l) (hR 
     have e₃ : ∑ r ∈ Ico m (t + 1 + 1), gain G l F h (t + 1) r =
         gain G l F h (t + 1) t + gain G l F h (t + 1) (t + 1) := by
       rw [sum_Ico_succ _ (show m ≤ t + 1 by omega), sum_Ico_succ _ ht, e₂, zero_add]
-    have e₄ := stage_le G h hF hG hl hR (hh (show t ≤ t + 1 by omega))
+    have e₄ := stage_le G h hF hG hR (hh (show t ≤ t + 1 by omega))
       (hh (show t + 1 ≤ t + 1 + 1 by omega))
     have e₅ : gain G l F h (t + 1) t =
       stage l (rung G (t + 1) F) h t - stage l F (G.ringAt (t + 1) h) t := rfl
@@ -329,21 +331,20 @@ end Stages
 /-! ### The weights that are used -/
 
 /-- The weight of a step after the later rings `L`. -/
-def weightAfter (L : List (Rule × ℤ)) (ψ : ℤ → ℝ) (i j : ℤ) (p p' : ℤ → ℤ) : ℝ :=
-  weight ψ i j (rings L p) (rings L p')
+def weightAfter (L : List (Rule × ℤ)) (α β : ℤ → ℝ) (i j : ℤ) (p p' : ℤ → ℤ) : ℝ :=
+  weight α β i j (rings L p) (rings L p')
 
-theorem flow_weightAfter (L : List (Rule × ℤ)) {ψ : ℤ → ℝ} (hψ : Monotone ψ) {i j : ℤ}
-    (hij : i < j) : Flow (weightAfter L ψ i j) where
+theorem flow_weightAfter (L : List (Rule × ℤ)) {α β : ℤ → ℝ} (hw : Interlaced α β) {i j : ℤ}
+    (hij : i < j) : Flow (weightAfter L α β i j) where
   plane p r :=
     { same := fun _ _ ↦ weight_of_eq rfl
-      curl := fun u v ↦ (Square.rings L (square_two p r u v)).curl hψ hij
-      diag := fun u v ↦ (Square.rings L (square_two p r u v)).diag hψ }
+      left_le := fun u v ↦ (Square.rings L (square_two p r u v)).left_le hw hij
+      le_right := fun u v ↦ (Square.rings L (square_two p r u v)).le_right hw hij }
 
-/-- The integral along the shift of `h`, while the places `r` with `m ≤ r ≤ n` move: the sum of
-`(Q p' j - Q p j) * ψ (Q p j - Q p i)` over the steps from `p` to `p'`, where `Q` is what the rings
-`L` make of a profile. -/
-def along (l : ℤ) (L : List (Rule × ℤ)) (ψ : ℤ → ℝ) (i j m n : ℤ) (h : ℤ → ℤ) : ℝ :=
-  ∑ r ∈ Icc m n, stage l (weightAfter L ψ i j) h r
+/-- The integral along the shift of `h`, while the places `r` with `m ≤ r ≤ n` move: the sum of the
+weights of the steps after the later rings `L`. -/
+def along (l : ℤ) (L : List (Rule × ℤ)) (α β : ℤ → ℝ) (i j m n : ℤ) (h : ℤ → ℤ) : ℝ :=
+  ∑ r ∈ Icc m n, stage l (weightAfter L α β i j) h r
 
 /-- After the rings `L` the height at `i` depends only on the heights between `m` and `n`. -/
 def Sees (L : List (Rule × ℤ)) (m n i : ℤ) : Prop :=
@@ -357,49 +358,32 @@ theorem sees_of_length {L : List (Rule × ℤ)} {m n i : ℤ} (hm : m + L.length
 /-- **The lemma on loops.**  One ring lowers the integral along the shift, on the sum over all
 places where it can happen.  On the left the ring at `k` comes before the shift, on the right it
 comes after it, as the first one of the later rings. -/
-theorem sum_along_ringAt_le {G : Rule} {R l : ℤ} (hG : G.Within R) (hR : R ≤ l + 1)
-    (L : List (Rule × ℤ)) {ψ : ℤ → ℝ} (hψ : Monotone ψ) {i j : ℤ} (hij : i < j) {h : ℤ → ℤ}
+theorem sum_along_ringAt_le {G : Rule} {R l : ℤ} (hG : G.Within R) (hR : R ≤ l)
+    (L : List (Rule × ℤ)) {α β : ℤ → ℝ} (hw : Interlaced α β) {i j : ℤ} (hij : i < j) {h : ℤ → ℤ}
     (hh : Monotone h) {m n : ℤ} (hi : Sees L m n i) (hj : Sees L m n j) :
-    ∑ k ∈ Ioc m n, along l L ψ i j m n (G.ringAt k h) ≤
-      ∑ k ∈ Ioc m n, along l ((G, k) :: L) ψ i j m n h := by
+    ∑ k ∈ Ioc m n, along l L α β i j m n (G.ringAt k h) ≤
+      ∑ k ∈ Ioc m n, along l ((G, k) :: L) α β i j m n h := by
   rcases le_or_gt n m with hnm | hmn
   · rw [Finset.Ioc_eq_empty (not_lt.2 hnm), Finset.sum_empty, Finset.sum_empty]
-  rcases lt_or_ge l 0 with hl | hl
-  · -- then `R ≤ 0`, and the ring changes nothing
-    have g : ∀ a b c, G.g a b c = b := fun a b c ↦ by
-      have h₁ := hG.le_add a b c
-      have h₂ := hG.sub_le a b c
-      omega
-    have e : ∀ (k : ℤ) (p : ℤ → ℤ), G.ringAt k p = p := fun k p ↦ funext fun q ↦ by
-      by_cases hq : q = k
-      · rw [hq, G.ring_self, g]
-      · exact G.ring_ne hq p
-    have e' : ∀ k : ℤ, weightAfter ((G, k) :: L) ψ i j = weightAfter L ψ i j := fun k ↦ by
-      funext p p'
-      change weight ψ i j (rings L (G.ringAt k p)) (rings L (G.ringAt k p')) =
-        weight ψ i j (rings L p) (rings L p')
-      rw [e, e]
-    refine le_of_eq (Finset.sum_congr rfl fun k _ ↦ ?_)
-    rw [e, along, along, e']
   -- a step at a place that is not seen has no weight
-  have zero : ∀ p p' : ℤ → ℤ, (∀ q, m < q → q < n → p q = p' q) → weightAfter L ψ i j p p' = 0 :=
-    fun p p' hp ↦ weight_of_eq (hj p p' hp).symm
-  have e₁ : edge G l (weightAfter L ψ i j) h m = 0 :=
+  have zero : ∀ p p' : ℤ → ℤ, (∀ q, m < q → q < n → p q = p' q) →
+      weightAfter L α β i j p p' = 0 := fun p p' hp ↦ weight_of_eq (hj p p' hp).symm
+  have e₁ : edge G l (weightAfter L α β i j) h m = 0 :=
     Finset.sum_eq_zero fun x _ ↦ zero _ _ fun q hq _ ↦ shift_ne (show q ≠ m by omega) _
-  have e₂ : edge G l (weightAfter L ψ i j) h n = 0 :=
+  have e₂ : edge G l (weightAfter L α β i j) h n = 0 :=
     Finset.sum_eq_zero fun x _ ↦ zero _ _ fun q _ hq ↦ shift_ne (show q ≠ n by omega) _
   -- a ring at `m` is not seen
-  have e₃ : ∑ r ∈ Ico (m + 1) (n + 1), (stage l (weightAfter L ψ i j) h r -
-      stage l (rung G m (weightAfter L ψ i j)) h r) = 0 := by
+  have e₃ : ∑ r ∈ Ico (m + 1) (n + 1), (stage l (weightAfter L α β i j) h r -
+      stage l (rung G m (weightAfter L α β i j)) h r) = 0 := by
     have ring_m : ∀ p : ℤ → ℤ, ∀ q, m < q → q < n → G.ringAt m p q = p q :=
       fun p q hq _ ↦ G.ring_ne (show q ≠ m by omega) p
-    have e : rung G m (weightAfter L ψ i j) = weightAfter L ψ i j := by
+    have e : rung G m (weightAfter L α β i j) = weightAfter L α β i j := by
       funext p p'
-      rw [rung, weightAfter, weightAfter, weight, weight, hi _ _ (ring_m p), hj _ _ (ring_m p),
-        hj _ _ (ring_m p')]
+      exact weight_congr (hi _ _ (ring_m p)) (hj _ _ (ring_m p)) (hi _ _ (ring_m p'))
+        (hj _ _ (ring_m p'))
     refine Finset.sum_eq_zero fun r _ ↦ ?_
     rw [e, sub_self]
-  have key := loops_ends G (flow_weightAfter L hψ hij) hG hl hR hh hmn.le
+  have key := loops_ends G (flow_weightAfter L hw hij) hG hR hh hmn.le
   have i₁ : Ico (m + 1) (n + 1) = Ioc m n := by
     ext x
     rw [Finset.mem_Ico, Finset.mem_Ioc]
@@ -415,12 +399,12 @@ theorem sum_along_ringAt_le {G : Rule} {R l : ℤ} (hG : G.Within R) (hR : R ≤
   rfl
 
 /-- The same with explicit ends, for every list of later rings. -/
-theorem sum_along_ringAt_le_of_length {G : Rule} {R l : ℤ} (hG : G.Within R)
-    (hR : R ≤ l + 1) (L : List (Rule × ℤ)) {ψ : ℤ → ℝ} (hψ : Monotone ψ) {i j : ℤ} (hij : i < j)
-    {h : ℤ → ℤ} (hh : Monotone h) {m n : ℤ} (hm : m + L.length < i) (hn : j + L.length < n) :
-    ∑ k ∈ Ioc m n, along l L ψ i j m n (G.ringAt k h) ≤
-      ∑ k ∈ Ioc m n, along l ((G, k) :: L) ψ i j m n h :=
-  sum_along_ringAt_le hG hR L hψ hij hh (sees_of_length hm (by omega))
+theorem sum_along_ringAt_le_of_length {G : Rule} {R l : ℤ} (hG : G.Within R) (hR : R ≤ l)
+    (L : List (Rule × ℤ)) {α β : ℤ → ℝ} (hw : Interlaced α β) {i j : ℤ} (hij : i < j) {h : ℤ → ℤ}
+    (hh : Monotone h) {m n : ℤ} (hm : m + L.length < i) (hn : j + L.length < n) :
+    ∑ k ∈ Ioc m n, along l L α β i j m n (G.ringAt k h) ≤
+      ∑ k ∈ Ioc m n, along l ((G, k) :: L) α β i j m n h :=
+  sum_along_ringAt_le hG hR L hw hij hh (sees_of_length hm (by omega))
     (sees_of_length (by omega) hn)
 
 end GroupApproximation.NeighbourRules
