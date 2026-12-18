@@ -6,18 +6,19 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 /-!
 # The rigidity theorems, stated with explicit definitions only
 
-The four theorems at the end are cases of `Taut.theoremOne` and `Taut.theoremTwo`. All that their
+The two theorems at the end follow from `Taut.allGroups` and `Taut.theoremOne`. All that their
 statements use, besides Mathlib, is defined in the first part of this file: the hyperbolic distance
 is a formula on the unit ball, an isometry is a map of the ball, the integrability of a coupling is
 stated with a cocycle, and property (T) with unitary representations on complex Hilbert spaces.
 
 The second part goes from these definitions to those of the library. The equation for the family of
 isometries has the two groups in the other order there, so the family is replaced by its inverse;
-`measurable_symm_apply` shows that this is measurable too.
+`measurable_symm_apply` shows that this is measurable too. `isomEquiv` is the isomorphism of the two
+isometry groups. It is a homeomorphism, so it carries Haar measures and lattices along.
 
-Of the four theorems, `real_integrable` is contained in Theorem B with Proposition 2.9 of U. Bader,
-A. Furman and R. Sauer (arXiv:1006.5193). Property (T) is a hypothesis of
-`quaternionic_of_propertyT`; it always holds (B. Kostant, D. Kazhdan), which is not proved here.
+In `measureEquivalent_quaternionic_lattice` it is a hypothesis that some torsion-free cocompact lattice
+in `Sp(n,1)` has Kazhdan's property (T). All of them have it (B. Kostant, D. Kazhdan), which is not
+proved here.
 -/
 
 
@@ -30,10 +31,9 @@ namespace HyperbolicLatticeCouplings
 
 universe u
 
-/-! ### Hyperbolic space and its group
+/-! ### Hyperbolic space and its groups
 
-`K` is `ℝ`, `ℂ` or `ℍ` in the theorems. Scalars act on columns from the right, matrices from the
-left. -/
+`K` is `ℂ` or `ℍ` in the theorems. Scalars act on columns from the right, matrices from the left. -/
 
 section Space
 
@@ -103,12 +103,42 @@ structure IsUniformLattice (Γ : Subgroup (hypGroup K n)) : Prop where
   cocompact : ∃ C : Set (Vec K n), IsCompact C ∧ C ⊆ hypSpace K n ∧
     ∀ y ∈ hypSpace K n, ∃ g ∈ Γ, act g y ∈ C
 
-/-- For the real numbers: the elements of `Γ` preserve the orientation of hyperbolic space, that is,
-they act on the ball with positive Jacobian. -/
-def PreservesOrientation (Γ : Subgroup (hypGroup ℝ n)) : Prop :=
-  ∀ g ∈ Γ, ∀ x ∈ hypSpace ℝ n, 0 < (fderiv ℝ (act g) x).det
+variable (K n) in
+/-- The isometry group of hyperbolic space: all maps of the ball onto itself, one to one, that keep the
+hyperbolic distance. -/
+def isomGroup : Subgroup (Equiv.Perm (hypSpace K n)) where
+  carrier := {T | ∀ x y : hypSpace K n, hypDist (T x).1 (T y).1 = hypDist x.1 y.1}
+  one_mem' := by
+    change ∀ x y : hypSpace K n, hypDist x.1 y.1 = hypDist x.1 y.1
+    exact fun _ _ => rfl
+  mul_mem' := by
+    intro S T hS hT
+    have hS' : ∀ x y : hypSpace K n, hypDist (S x).1 (S y).1 = hypDist x.1 y.1 := hS
+    have hT' : ∀ x y : hypSpace K n, hypDist (T x).1 (T y).1 = hypDist x.1 y.1 := hT
+    change ∀ x y : hypSpace K n, hypDist (S (T x)).1 (S (T y)).1 = hypDist x.1 y.1
+    exact fun x y => (hS' (T x) (T y)).trans (hT' x y)
+  inv_mem' := by
+    intro T hT
+    have hT' : ∀ x y : hypSpace K n, hypDist (T x).1 (T y).1 = hypDist x.1 y.1 := hT
+    change ∀ x y : hypSpace K n, hypDist (T.symm x).1 (T.symm y).1 = hypDist x.1 y.1
+    intro x y
+    rw [← hT' (T.symm x) (T.symm y), Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+
+/-- The topology of pointwise convergence on the isometry group. -/
+instance isomTopology : TopologicalSpace (isomGroup K n) :=
+  TopologicalSpace.induced (fun T (x : hypSpace K n) => (T.1 x).1) inferInstance
+
+/-- The Borel sets of the isometry group. -/
+instance isomMeasurableSpace : MeasurableSpace (isomGroup K n) := borel (isomGroup K n)
 
 end Space
+
+/-- `Γ` is a lattice in the group `G` with Haar measure `μ`: it is discrete, and some set of finite
+measure meets every coset `g Γ`. -/
+structure IsLattice {G : Type*} [Group G] [TopologicalSpace G] [MeasurableSpace G] (μ : Measure G)
+    (Γ : Subgroup G) : Prop where
+  discrete : DiscreteTopology Γ
+  covolume : ∃ F : Set G, MeasurableSet F ∧ μ F ≠ ∞ ∧ ∀ g : G, ∃ γ ∈ Γ, g * γ ∈ F
 
 /-! ### Couplings -/
 
@@ -170,9 +200,16 @@ def IsIntegrable (m : Measure Ω) : Prop := IsRightIntegrable A B m ∧ IsLeftIn
 
 end Couplings
 
+/-- `A` and `B` are *measure equivalent*: there is a coupling of the two groups on a standard Borel
+space. -/
+def MeasureEquivalent (A B : Type) [Group A] [Group B] : Prop :=
+  ∃ (Ω : Type) (_ : MeasurableSpace Ω) (_ : StandardBorelSpace Ω) (_ : MulAction (A × B) Ω)
+    (m : Measure Ω), IsCoupling A B m
+
 /-- The coupling `(Ω, m)` of `Γ` with itself is *given by isometries*: there is a measurable family of
 isometries `Φ ω` of hyperbolic space with `Φ ((g, h) ω) = g ∘ Φ ω ∘ h⁻¹` for all `g`, `h` in `Γ` and
-almost every `ω`. Measurable means that `ω ↦ Φ ω y` is a Borel function for every point `y`. -/
+almost every `ω`. Measurable means that `ω ↦ Φ ω y` is a Borel function for every point `y`. That the
+family is unique is not stated. -/
 def IsGivenByIsometries {K : Type*} [NormedDivisionRing K] [StarRing K] {n : ℕ}
     (Γ : Subgroup (hypGroup K n)) {Ω : Type*} [MeasurableSpace Ω] [MulAction (Γ × Γ) Ω]
     (m : Measure Ω) : Prop :=
@@ -295,8 +332,10 @@ theorem hypDist_val (x y : Taut.Hyp K n) : hypDist x.val y.val = dist x y := by
   rw [Taut.Hyp.dist_eq, Taut.hdist, Taut.coshD, Taut.ch, Taut.ch, ← mul_inv, ← div_eq_mul_inv,
     hypDist, h]
 
+omit [StarRing K] [InnerProductSpace ℝ K] [Taut.IsHypScalar K] in
 theorem val_mem (x : Taut.Hyp K n) : x.val ∈ hypSpace K n := mem_ball_zero_iff.2 x.norm_lt
 
+omit [StarRing K] [InnerProductSpace ℝ K] [Taut.IsHypScalar K] in
 theorem exists_val {x : Vec K n} (hx : x ∈ hypSpace K n) : ∃ z : Taut.Hyp K n, z.val = x :=
   ⟨Taut.Hyp.mk x (mem_ball_zero_iff.1 hx), rfl⟩
 
@@ -374,24 +413,125 @@ theorem integrable_of_taut (hn : 2 ≤ n) (hN : 4 ≤ n * Module.finrank ℝ K)
 
 end Space
 
-/-- The quaternionic case with property (T). -/
-theorem propertyT_of_taut {n : ℕ} (hn : 2 ≤ n) {Γ : Subgroup (Taut.hypGroup ℍ n)}
-    (hΓ : IsUniformLattice (K := ℍ) (n := n) Γ) (hT : HasPropertyT Γ) {Ω : Type*}
-    [MeasurableSpace Ω] [StandardBorelSpace Ω] {act' : MulAction (Γ × Γ) Ω} {m : Measure Ω}
-    (hm : IsCoupling Γ Γ m) (he : IsErgodic Γ Γ m) :
-    @IsGivenByIsometries ℍ _ _ n Γ Ω _ act' m :=
-  isGivenByIsometries_of_taut (Taut.theoremTwo n hn Γ hΓ.toTaut hT.toTaut Ω m hm.toTaut he.toTaut)
+theorem MeasureEquivalent.toTaut {A B : Type} [Group A] [Group B] (h : MeasureEquivalent A B) :
+    Taut.MeasureEquivalent A B := by
+  obtain ⟨Ω, mΩ, sb, act, m, hm⟩ := h
+  exact ⟨Ω, mΩ, sb, act, m, hm.toTaut⟩
 
-theorem orientedInChart_of_preserves {n : ℕ} {Γ : Subgroup (Taut.hypGroup ℝ n)}
-    (h : PreservesOrientation (n := n) Γ) :
-    Taut.OrientedInChart Γ (Taut.Hyp.val : Taut.Hyp ℝ n → Taut.V ℝ n) := by
-  intro g
-  refine ⟨fun y => Taut.frac g.1 y, ?_, fun y => (Taut.Hyp.val_smul g.1 y).symm,
-    fun y => h g.1 g.2 y.val (val_mem y)⟩
-  rw [Taut.range_hypVal]
-  exact Taut.contDiffOn_frac_ball g.1
+/-- An isomorphism of groups that is a homeomorphism carries lattices to lattices. -/
+theorem IsLattice.map {G G' : Type*} [Group G] [TopologicalSpace G] [MeasurableSpace G]
+    [BorelSpace G] [Group G'] [TopologicalSpace G'] [MeasurableSpace G'] [BorelSpace G']
+    {μ : Measure G} {Γ : Subgroup G} (h : IsLattice μ Γ) (e : G ≃* G') (he : Continuous e)
+    (he' : Continuous e.symm) : IsLattice (μ.map e) (Γ.map (e : G →* G')) := by
+  obtain ⟨F, hF, hFμ, hFc⟩ := h.covolume
+  haveI := h.discrete
+  have h1 : ∀ g : Γ.map (e : G →* G'), e.symm g.1 ∈ Γ := by
+    rintro ⟨_, γ, hγ, rfl⟩
+    change e.symm (e γ) ∈ Γ
+    rw [e.symm_apply_apply]
+    exact hγ
+  have hc : Continuous fun g : Γ.map (e : G →* G') => (⟨e.symm g.1, h1 g⟩ : Γ) :=
+    (he'.comp continuous_subtype_val).subtype_mk _
+  refine ⟨DiscreteTopology.of_continuous_injective hc fun a b hab =>
+    Subtype.ext (e.symm.injective (congrArg Subtype.val hab)), e.symm ⁻¹' F,
+    he'.measurable hF, ?_, fun g => ?_⟩
+  · have h2 : e ⁻¹' (e.symm ⁻¹' F) = F := by
+      ext g
+      change e.symm (e g) ∈ F ↔ g ∈ F
+      rw [e.symm_apply_apply]
+    rw [Measure.map_apply he.measurable (he'.measurable hF), h2]
+    exact hFμ
+  · obtain ⟨γ, hγ, hg⟩ := hFc (e.symm g)
+    refine ⟨e γ, Subgroup.mem_map_of_mem (e : G →* G') hγ, ?_⟩
+    change e.symm (g * e γ) ∈ F
+    rw [map_mul, e.symm_apply_apply]
+    exact hg
+
+section Isometries
+
+variable {K : Type*} [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K]
+  [Taut.IsHypScalar K] {n : ℕ}
+
+theorem toEquiv_mem (S : Taut.Hyp K n ≃ᵢ Taut.Hyp K n) :
+    (S.toEquiv : Equiv.Perm (hypSpace K n)) ∈ isomGroup K n := by
+  have h : ∀ x y : Taut.Hyp K n, hypDist (S x).val (S y).val = hypDist x.val y.val := fun x y => by
+    rw [hypDist_val, hypDist_val, S.dist_eq]
+  exact h
+
+theorem isometry_of_mem {T : Equiv.Perm (hypSpace K n)} (hT : T ∈ isomGroup K n) :
+    Isometry (fun x : Taut.Hyp K n => (T x : Taut.Hyp K n)) := by
+  have h : ∀ x y : hypSpace K n, hypDist (T x).1 (T y).1 = hypDist x.1 y.1 := hT
+  exact isometry_iff_dist_eq.2 fun x y =>
+    (hypDist_val (T x) (T y)).symm.trans ((h x y).trans (hypDist_val x y))
+
+variable (K n) in
+/-- The group of the isometries of the ball is the isometry group of the hyperbolic space of the
+library. -/
+noncomputable def isomEquiv : isomGroup K n ≃* (Taut.Hyp K n ≃ᵢ Taut.Hyp K n) where
+  toFun T := ⟨T.1, isometry_of_mem T.2⟩
+  invFun S := ⟨S.toEquiv, toEquiv_mem S⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_mul' _ _ := rfl
+
+theorem continuous_isomEquiv : Continuous (isomEquiv K n) := by
+  refine Taut.IsomGroup.continuous_iff.2 fun x => ?_
+  rw [Taut.Hyp.isOpenEmbedding_val.isInducing.continuous_iff]
+  have h : Continuous fun (T : isomGroup K n) (y : hypSpace K n) => (T.1 y).1 :=
+    continuous_induced_dom
+  exact continuous_pi_iff.1 h x
+
+theorem continuous_isomEquiv_symm : Continuous (isomEquiv K n).symm :=
+  continuous_induced_rng.2 (continuous_pi fun x =>
+    Taut.Hyp.continuous_val.comp (Taut.IsomGroup.continuous_eval (X := Taut.Hyp K n) x))
+
+instance : BorelSpace (isomGroup K n) := ⟨rfl⟩
+
+instance : IsTopologicalGroup (isomGroup K n) :=
+  Topology.IsInducing.topologicalGroup (isomEquiv K n)
+    (Homeomorph.mk (isomEquiv K n).toEquiv continuous_isomEquiv continuous_isomEquiv_symm).isInducing
+
+end Isometries
+
+/-- The statement on all groups, from the one of the library. -/
+theorem measureEquivalent_of_taut {n : ℕ} (hn : 2 ≤ n) {Δ : Subgroup (Taut.hypGroup ℍ n)}
+    (hΔ : IsUniformLattice (K := ℍ) (n := n) Δ) (hT : HasPropertyT Δ)
+    (μ : Measure (isomGroup ℍ n)) [μ.IsHaarMeasure] {Γ : Subgroup (isomGroup ℍ n)}
+    (hΓ : IsLattice μ Γ) (Λ : Type) [Group Λ] [Countable Λ] (h : MeasureEquivalent Λ Γ) :
+    ∃ ρ : Λ →* isomGroup ℍ n, Finite ρ.ker ∧ IsLattice μ ρ.range := by
+  have he := continuous_isomEquiv (K := ℍ) (n := n)
+  have he' := continuous_isomEquiv_symm (K := ℍ) (n := n)
+  haveI : (μ.map (isomEquiv ℍ n)).IsHaarMeasure := (isomEquiv ℍ n).isHaarMeasure_map μ he he'
+  have h1 := hΓ.map (isomEquiv ℍ n) he he'
+  obtain ⟨ρ, hρ, hρL⟩ := Taut.allGroups hn hΔ.toTaut hT.toTaut (μ.map (isomEquiv ℍ n)) Λ _
+    ⟨h1.discrete, h1.covolume⟩ (h.toTaut.congr_right ((isomEquiv ℍ n).subgroupMap Γ))
+  refine ⟨((isomEquiv ℍ n).symm : _ →* isomGroup ℍ n).comp ρ, ?_, ?_⟩
+  · have h2 : (((isomEquiv ℍ n).symm : _ →* isomGroup ℍ n).comp ρ).ker = ρ.ker := by
+      ext l
+      rw [MonoidHom.mem_ker, MonoidHom.mem_ker]
+      exact (isomEquiv ℍ n).symm.map_eq_one_iff
+    rw [h2]
+    exact hρ
+  · have h2 : IsLattice (μ.map (isomEquiv ℍ n)) ρ.range := ⟨hρL.discrete, hρL.covolume⟩
+    have h3 := h2.map (isomEquiv ℍ n).symm he' he
+    have h4 : (isomEquiv ℍ n).symm ∘ (isomEquiv ℍ n) = id :=
+      funext (isomEquiv ℍ n).symm_apply_apply
+    rw [Measure.map_map he'.measurable he.measurable, h4, Measure.map_id, MonoidHom.map_range] at h3
+    exact h3
 
 /-! ### The theorems -/
+
+/-- **All groups that are measure equivalent to a lattice.** Let `n ≥ 2`, and let some torsion-free
+cocompact lattice in `Sp(n,1)` have Kazhdan's property (T). Let `Γ` be any lattice in the isometry group
+of the quaternionic hyperbolic space of dimension `n`, and let `Λ` be a countable group that is measure
+equivalent to `Γ`. Then `Λ` has a homomorphism to the isometry group with finite kernel whose image is a
+lattice. -/
+theorem measureEquivalent_quaternionic_lattice {n : ℕ} (hn : 2 ≤ n)
+    (hT : ∃ Δ : Subgroup (hypGroup ℍ n), IsUniformLattice Δ ∧ HasPropertyT Δ)
+    (μ : Measure (isomGroup ℍ n)) [μ.IsHaarMeasure] (Γ : Subgroup (isomGroup ℍ n))
+    (hΓ : IsLattice μ Γ) (Λ : Type) [Group Λ] [Countable Λ] (h : MeasureEquivalent Λ Γ) :
+    ∃ ρ : Λ →* isomGroup ℍ n, Finite ρ.ker ∧ IsLattice μ ρ.range :=
+  hT.elim fun _ hΔ => measureEquivalent_of_taut hn hΔ.1 hΔ.2 μ hΓ Λ h
 
 /-- **Complex hyperbolic spaces.** Let `n ≥ 2` and let `Γ` be a torsion-free cocompact lattice in
 `U(n,1)`. Every integrable ergodic coupling of `Γ` with itself is given by isometries. -/
@@ -401,34 +541,5 @@ theorem complex_integrable {n : ℕ} (hn : 2 ≤ n) (Γ : Subgroup (hypGroup ℂ
     (hi : IsIntegrable Γ Γ m) : IsGivenByIsometries Γ m :=
   integrable_of_taut hn (by rw [Complex.finrank_real_complex]; omega) hΓ
     (fun g => Taut.orientedAction_complex n g.1) hm he hi
-
-/-- **Quaternionic hyperbolic spaces.** Let `n ≥ 2` and let `Γ` be a torsion-free cocompact lattice in
-`Sp(n,1)`. Every integrable ergodic coupling of `Γ` with itself is given by isometries. -/
-theorem quaternionic_integrable {n : ℕ} (hn : 2 ≤ n) (Γ : Subgroup (hypGroup ℍ n))
-    (hΓ : IsUniformLattice Γ) {Ω : Type u} [MeasurableSpace Ω] [StandardBorelSpace Ω]
-    [MulAction (Γ × Γ) Ω] (m : Measure Ω) (hm : IsCoupling Γ Γ m) (he : IsErgodic Γ Γ m)
-    (hi : IsIntegrable Γ Γ m) : IsGivenByIsometries Γ m :=
-  integrable_of_taut hn (by rw [Quaternion.finrank_eq_four]; omega) hΓ
-    (fun g => Taut.orientedAction_quaternion n g.1) hm he hi
-
-/-- **Quaternionic hyperbolic spaces, without integrability.** Let `n ≥ 2` and let `Γ` be a torsion-free
-cocompact lattice in `Sp(n,1)` that has Kazhdan's property (T). Every ergodic coupling of `Γ` with
-itself is given by isometries. -/
-theorem quaternionic_of_propertyT {n : ℕ} (hn : 2 ≤ n) (Γ : Subgroup (hypGroup ℍ n))
-    (hΓ : IsUniformLattice Γ) (hT : HasPropertyT Γ) {Ω : Type u} [MeasurableSpace Ω]
-    [StandardBorelSpace Ω] [MulAction (Γ × Γ) Ω] (m : Measure Ω) (hm : IsCoupling Γ Γ m)
-    (he : IsErgodic Γ Γ m) : IsGivenByIsometries Γ m :=
-  propertyT_of_taut hn hΓ hT hm he
-
-/-- **Real hyperbolic spaces** (contained in Theorem B with Proposition 2.9 of Bader,
-Furman and Sauer). Let `n ≥ 4` and let
-`Γ` be a torsion-free cocompact lattice in `O(n,1)` that preserves the orientation. Every integrable
-ergodic coupling of `Γ` with itself is given by isometries. -/
-theorem real_integrable {n : ℕ} (hn : 4 ≤ n) (Γ : Subgroup (hypGroup ℝ n))
-    (hΓ : IsUniformLattice Γ) (ho : PreservesOrientation Γ) {Ω : Type u} [MeasurableSpace Ω]
-    [StandardBorelSpace Ω] [MulAction (Γ × Γ) Ω] (m : Measure Ω) (hm : IsCoupling Γ Γ m)
-    (he : IsErgodic Γ Γ m) (hi : IsIntegrable Γ Γ m) : IsGivenByIsometries Γ m :=
-  integrable_of_taut (by omega) (by rw [Module.finrank_self]; omega) hΓ
-    (orientedInChart_of_preserves ho) hm he hi
 
 end HyperbolicLatticeCouplings
