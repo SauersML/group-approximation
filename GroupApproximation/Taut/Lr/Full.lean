@@ -22,10 +22,10 @@ have torsion. For torsion-free cocompact lattices this is `exists_fixed_point_Lr
 For `n = 2` this number is `(37 + 5 √33) / 8`, about `8.2`, for `n = 3` it is `10`, and for large
 `n` it tends to `10 + 4 √5`, about `18.9`.
 
-This is not every action by isometries: those that also rescale the measure are not covered. So this
-file says nothing about the critical exponent for all isometric actions on `L ^ p`. The step from
-those to actions like these is a theorem of A. Marrakchi and M. de la Salle (arXiv:2001.02490) and
-is not in Lean.
+This is not every action by isometries: those that also rescale the measure are not covered here.
+The step from those to actions like these is a theorem of A. Marrakchi and M. de la Salle
+(arXiv:2001.02490). It is carried out in the folder `Taut/Isometries`, and the result for all
+isometric actions of these lattices is in `Taut/Isometries/Lattices.lean`.
 
 The cocycle has its values in the closed subspace `moving` of `L ^ r` without invariant vectors, and
 there property (T) makes averages contract (`exists_contraction_rpow`). So there is an equivariant

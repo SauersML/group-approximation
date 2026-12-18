@@ -18,10 +18,10 @@ linear part moves the norms of the values by the action on `X`. If `2 < r < (26 
 `16.3`, there is a fixed point (`exists_fixed_point_cayley`). The group `CayleyIsom` is the
 exceptional group `F₄(-20)`; that fact is neither proved nor used here.
 
-This is not every action by isometries: those that also rescale the measure are not covered. So this
-file says nothing about the critical exponent for all isometric actions on `L ^ p`. The step from
-those to actions like these is a theorem of A. Marrakchi and M. de la Salle (arXiv:2001.02490) and
-is not in Lean.
+This is not every action by isometries: those that also rescale the measure are not covered here.
+The step from those to actions like these is a theorem of A. Marrakchi and M. de la Salle
+(arXiv:2001.02490). It is carried out in the folder `Taut/Isometries`, and the result for all
+isometric actions of these lattices is in `Taut/Isometries/Lattices.lean`.
 
 The proof is the one of the file `Full` for `Sp(n,1)`. The cocycle has its values in the closed
 subspace `moving` of `L ^ r` without invariant vectors, and there property (T) makes averages
