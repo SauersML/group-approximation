@@ -26,7 +26,7 @@
 | (loss), lists, Propositions A and B, the count | nothing new | no |
 
 *Three remarks.*
-1. *The gain* is the only entry without a formula for where it starts. It is a fixed number all the same: if it failed for every pair of constants from every size on, there would be failures with durations that go to infinity, and their limit would contradict 4.7. The constants are common to all slopes with the same `m`, `γ` and constants in (R1) to (R3); the size from which on they hold depends on `u`. So `N_0(u)` can't be given explicitly.
+1. *The gain* is the only entry without a formula for where it starts. It is a fixed number all the same: if it failed for every pair of constants from every size on, there would be failures with durations that go to infinity, and their limit would contradict 4.7. *The proof of 4.7 is not in this repository.* The constants are common to all slopes with the same `m`, `γ` and constants in (R1) to (R3); the size from which on they hold depends on `u`. So `N_0(u)` can't be given explicitly.
 2. *`δ(u)` is the one place that asks something of the model.* A way of length `l(N)` within one slab of `κN` steps has the rate `l(N)/(κN) <= C_uN^(-θ)/κ`. **So `κ` has to be larger than `N^(-θ)`**, `θ = γ/(2+γ)`: the slabs must be longer for small `γ`. [O], Section 0, has this now.
 3. *Not claimed:* slopes that move with `N`. Then `t_0(u)`, `1/s_0(u)` and `1/δ(u)` would have to be below small powers of `N`, and `N_0(u)` for the gain would have to be common.
 
@@ -37,7 +37,7 @@
 
 **Two kinds of errors, and they must not be mixed.** Theorem 1° has to hold for fixed `ζ` and `N -> ∞`. So no power of `log N` may stand in front of a main term. *With fixed constants* are used: (T1), (T2), (loss), the gain, (a1), (a2), the count, and the walls, all with exceptions `C exp(-cM^c) + C_AN^(-A)`. *With powers of `log N`* only: the modulus, near ties, and `err`; each comes with a power of `N`.
 
-**Given,** at size `N`, on the line and in tubes. From [O]: the first four; one agent has read the modulus and near ties, in the first version, and nobody the rest. From [CS]: the last two; one agent has read it: right after small repairs, given what it takes from [O]. One of them is the condition on `κ` that is used here.
+**Given,** at size `N`, on the line and in tubes. From [O]: the first four, all in its Sections 1 to 3; one agent has read these sections in the fifth version: right, given the pages quoted there, with four sentences to add, which are in. From [CS]: the last two; one agent has read it: right after small repairs, given what it takes from [O]. One of them is the condition on `κ` that is used here.
 * **(L°)** walls at natural distance `d` change a value by at most `2β` steps, except with probability `C exp(-cd^c) + C_AN^(-A)`. **(T°)** the tails with fixed constants.
 * **(W°)** `K^T >= -CP_1(D) - M` between two intervals of length 1 at distance `D`, walls included, except with probability `C exp(-cM^c) + C_AN^(-A)`.
 * **(Mod)** Proposition 1″: `|K^T(y,z) - K^T(y,z')| <= QR^C r^(1/2)`, `r = max(|z-z'|, l(κ))`, for places of size at most `R <= N^c`.
