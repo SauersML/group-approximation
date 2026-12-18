@@ -13,11 +13,11 @@ height `t / 2` at the time `t` has been subtracted, times are measured in units 
 places in units of `ρ ^ 2`.
 
 * `ExclusionsAgree`: for exclusion processes with two different fixed asymmetries the values of `J`
-  differ by less than any multiple of `ρ`.  This is **not proved in the library**: it follows from
-  the convergence of the exclusion process to a common limit, a theorem of the literature.
+  differ by less than any multiple of `ρ`.
 * `WeightsAgree`: the rule with window moves and the exclusion process have nearly the same mean, if
-  the start has a weight that is a Lipschitz function with compact support.  It is proved relative
-  to `ExclusionsAgree`.
+  the start has a weight that is a Lipschitz function with compact support.  It is proved
+  **relative to** the convergence of the exclusion process to a common limit (`ExclusionLimit`), a
+  theorem of the literature that is not proved in this library.
 -/
 
 set_option autoImplicit false

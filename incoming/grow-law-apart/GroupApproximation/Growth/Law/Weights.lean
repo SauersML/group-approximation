@@ -346,7 +346,7 @@ lemma cut_tiny (hS : SeveralTimes) (hT : TestRises) (hA : ApartVanishes) {m : �
     have i1 := mul_le_mul_of_nonneg_left b2 (Real.exp_pos (-(r * (σ * ρ ^ 3)))).le
     rwa [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul] at i1
   have len : (onFronts (place y ρ) ρ 0 (cutList a b ((χ, τ) :: l))).length ≤ n := by
-    rw [onFronts_length, cutList, List.length_map, hn]
+    rw [length_onFronts, cutList, List.length_map, hn]
   have key := hN₂ N n2 (a / ρ) (b / ρ) _ (onFronts (place y ρ) ρ 0 (cutList a b ((χ, τ) :: l)))
     (atEnd (place y ρ) ρ 0 (cutList a b ((χ, τ) :: l)) (cutAt a b Ψ)) (slope a hρa) (slope b hρb)
     hM len (fun p hp ↦ ⟨(times_onFronts (place y ρ) pos.le hσρ htimes 0 p hp).1,

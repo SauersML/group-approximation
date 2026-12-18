@@ -1,5 +1,5 @@
-# grow-same, 2026-12-18T01:13Z: Random growth: from test functions to the limit law, relative to the limit of the exclusion process
-GroupApproximation.Growth.Frame.Same GroupApproximation.Growth.hasLimit_of
+# grow-same, 2026-12-18T01:16Z: Random growth: from test functions to the limit law, relative to the limit of the exclusion process
+GroupApproximation.Growth.Frame.Same GroupApproximation.Growth.hasLimit_of_near GroupApproximation.Growth.hasLimit_of
 GroupApproximation.Growth.Frame.Limit GroupApproximation.Growth.sameLimit_of
 GroupApproximation.Growth.Starts.Every GroupApproximation.Growth.Starts.startsAgree
 GroupApproximation.Growth.Frame.MainLimit GroupApproximation.Growth.sameLimit

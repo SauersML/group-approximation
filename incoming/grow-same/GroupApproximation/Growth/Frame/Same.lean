@@ -5,15 +5,16 @@ import GroupApproximation.Growth.Starts.Reading
 /-!
 # From test functions to the limit law
 
-**Relative to `ExclusionLimit`**, the convergence of the exclusion process, which is a theorem of
-the literature and is not proved here.
+**Relative to the convergence of one exclusion process**, with the parameter `c₀`:
+`HasLimit 0 {(c₀, 0)} limit`.  It is a theorem of the literature and is not proved here.
 
-`StartsAgree` says that window moves do not change the limits of the means of products of
-increasing test functions, one for each time.  The rescaled heights at finitely many places and
-times are a random point of `J × S → ℝ`, with `J` the set of the times and `S` the set of the
-places (`point`).  For the exclusion process its law converges (`exists_limit_law`).  Products of
-increasing test functions determine the limit of the law (`lawOfFixedStart`), so with window moves
-the law has the same limit (`hasLimit_of`). -/
+`StartsNear c k c₀` says that the rule with the parameters `c` and `k` and this exclusion process
+have the same limits of the means of products of increasing test functions, one for each time.  The
+rescaled heights at finitely many places and times are a random point of `J × S → ℝ`, with `J` the
+set of the times and `S` the set of the places (`point`).  For the exclusion process its law
+converges (`exists_limit_law`).  Products of increasing test functions determine the limit of the
+law (`lawOfFixedStart`), so the law for `c` and `k` has the same limit (`hasLimit_of_near`).
+`hasLimit_of` is the case `c₀ = c` for all `c` at once, relative to `ExclusionLimit`. -/
 
 set_option autoImplicit false
 
@@ -70,13 +71,15 @@ theorem integral_law [Fintype J] [Fintype S] [MeasurableSpace Ω] {P : Measure �
 
 /-! ### The limit law of the exclusion process -/
 
-/-- Without window moves the law of the point converges, and the limit depends on the limit of the
-starts only. -/
-theorem exists_limit_law [Fintype J] [Fintype S] (H : ExclusionLimit) (y : S → ℝ) {t : J → ℝ}
+/-- For the exclusion process with the parameter `c₀` the law of the point converges, and the limit
+depends on the limit of the starts only. -/
+theorem exists_limit_law [Fintype J] [Fintype S] {c₀ : ℝ}
+    {limit : C(ℝ, ℝ) → (n : ℕ) → (Fin n → ℝ × ℝ) → ProbabilityMeasure (Fin n → ℝ)}
+    (H : HasLimit 0 {(c₀, 0)} limit) (y : S → ℝ) {t : J → ℝ}
     (ht : ∀ a, 0 < t a) (f : C(ℝ, ℝ)) : ∃ Q : ProbabilityMeasure (J × S → ℝ),
-      ∀ (m : ℕ) (c : ℝ), 0 ≤ c → ∀ (T : ℕ → ℝ) (h : ℕ → Front), StartsConverge T h f →
+      ∀ (m : ℕ) (T : ℕ → ℝ) (h : ℕ → Front), StartsConverge T h f →
         ∀ (Ω : ℕ → Type) (_ : ∀ j, MeasurableSpace (Ω j)) (P : ∀ j, Measure (Ω j))
-          (X : ∀ j, ℝ≥0 → Ω j → Front), (∀ j, GrowsFrom (P j) m c 0 (h j) (X j)) →
+          (X : ∀ j, ℝ≥0 → Ω j → Front), (∀ j, GrowsFrom (P j) m c₀ 0 (h j) (X j)) →
           ∀ L : ℕ → ProbabilityMeasure (J × S → ℝ),
             (∀ j, (L j : Measure (J × S → ℝ)) = (P j).map (point (T j) (X j) y t)) →
               Tendsto L atTop (𝓝 Q) := by
@@ -93,14 +96,14 @@ theorem exists_limit_law [Fintype J] [Fintype S] (H : ExclusionLimit) (y : S →
     rw [Equiv.symm_apply_apply]
   have hΦ : Continuous fun (z : Fin n → ℝ) (i : J × S) ↦ -z (e i) :=
     continuous_pi fun i ↦ (continuous_apply (e i)).neg
-  refine ⟨(H.limit f n pts).map hΦ.measurable.aemeasurable,
-    fun m c hc T h hconv Ω _ P X hX L hL ↦ ?_⟩
+  refine ⟨(limit f n pts).map hΦ.measurable.aemeasurable,
+    fun m T h hconv Ω _ P X hX L hL ↦ ?_⟩
   refine ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.2 fun φ ↦ ?_
-  have h1 := H.hasLimit (c, 0) ⟨hc, rfl⟩ f T h hconv n pts hpts0 Ω _ P X
+  have h1 := H (c₀, 0) (Set.mem_singleton _) f T h hconv n pts hpts0 Ω _ P X
     (fun j ↦ growsFrom_windows (hX j) 0)
     (φ.compContinuous ⟨fun (z : Fin n → ℝ) (i : J × S) ↦ -z (e i), hΦ⟩)
-  have h2 : ∫ z, φ z ∂((H.limit f n pts).map hΦ.measurable.aemeasurable : Measure (J × S → ℝ)) =
-      ∫ z, φ (fun i ↦ -z (e i)) ∂(H.limit f n pts : Measure (Fin n → ℝ)) := by
+  have h2 : ∫ z, φ z ∂((limit f n pts).map hΦ.measurable.aemeasurable : Measure (J × S → ℝ)) =
+      ∫ z, φ (fun i ↦ -z (e i)) ∂(limit f n pts : Measure (Fin n → ℝ)) := by
     rw [ProbabilityMeasure.toMeasure_map, integral_map hΦ.measurable.aemeasurable
       φ.continuous.aestronglyMeasurable]
   rw [h2]
@@ -237,15 +240,17 @@ end Same
 
 open Same
 
-/-! ### The limit with window moves -/
+/-! ### The same limit for another rule -/
 
-/-- **Relative to `ExclusionLimit`.**  If window moves do not change the limits of the means of test
-functions, from every start of linear growth, then they do not change the limit law. -/
-theorem hasLimit_of (H : ExclusionLimit) (hS : StartsAgree) (hE : LineExists) (m : ℕ) :
-    HasLimit m {q | 0 ≤ q.1 ∧ 0 ≤ q.2} H.limit := by
-  rintro ⟨c, k⟩ ⟨hc, hk⟩ f T h hconv n pts hpts Ω mΩ P X hX g
-  change 0 ≤ c at hc
-  change 0 ≤ k at hk
+/-- **Relative to the limit of one exclusion process**, with the parameter `c₀`.  If the rule with
+the parameters `c` and `k` has the same limits of the means of test functions, from every start of
+linear growth, then it has the same limit law. -/
+theorem hasLimit_of_near {c k c₀ : ℝ}
+    {limit : C(ℝ, ℝ) → (n : ℕ) → (Fin n → ℝ × ℝ) → ProbabilityMeasure (Fin n → ℝ)}
+    (H : HasLimit 0 {(c₀, 0)} limit) (hc₀ : 0 ≤ c₀) (hS : StartsNear c k c₀) (hE : LineExists)
+    (m : ℕ) : HasLimit m {(c, k)} limit := by
+  intro q hq f T h hconv n pts hpts Ω mΩ P X hX g
+  obtain rfl : q = (c, k) := hq
   change ∀ j, GrowsFrom (P j) m c k (h j) (X j) at hX
   haveI hP : ∀ j, IsProbabilityMeasure (P j) := fun j ↦ (hX j).prob
   rcases Nat.eq_zero_or_pos n with hn | hn
@@ -257,7 +262,7 @@ theorem hasLimit_of (H : ExclusionLimit) (hS : StartsAgree) (hE : LineExists) (m
       have h1 : (fun ω ↦ g fun i ↦ rescaled (T j) (fun t ↦ X j t ω) (pts i)) = fun _ ↦ g 0 :=
         funext fun ω ↦ e _
       rw [h1, integral_const, probReal_univ, one_smul]
-    have e2 : ∫ z, g z ∂(H.limit f 0 pts : Measure (Fin 0 → ℝ)) = g 0 := by
+    have e2 : ∫ z, g z ∂(limit f 0 pts : Measure (Fin 0 → ℝ)) = g 0 := by
       have h1 : (fun z ↦ g z) = fun _ ↦ g 0 := funext e
       rw [h1, integral_const, probReal_univ, one_smul]
     rw [e2]
@@ -279,11 +284,11 @@ theorem hasLimit_of (H : ExclusionLimit) (hS : StartsAgree) (hE : LineExists) (m
       rw [h2]
       ring
   -- the exclusion process from the same starts
-  choose Ω' mΩ' P' X' hX' using fun j ↦ hE m c 0 (h j) hc le_rfl
+  choose Ω' mΩ' P' X' hX' using fun j ↦ hE m c₀ 0 (h j) hc₀ le_rfl
   choose L hL using fun j ↦ exists_law (hX j) (T j) y t
   choose L' hL' using fun j ↦ exists_law (hX' j) (T j) y t
   obtain ⟨Q, hQ⟩ := exists_limit_law H y ht0 f
-  have hLQ' : Tendsto L' atTop (𝓝 Q) := hQ m c hc T h hconv Ω' mΩ' P' X' hX' L' hL'
+  have hLQ' : Tendsto L' atTop (𝓝 Q) := hQ m T h hconv Ω' mΩ' P' X' hX' L' hL'
   -- the two laws agree on products of increasing test functions
   have hA : Agree atTop (tests (Fin n)) (fun _ _ ↦ 0)
       (fun j ↦ (L j : Measure (Fin (r + 1) × Fin n → ℝ)))
@@ -293,7 +298,7 @@ theorem hasLimit_of (H : ExclusionLimit) (hS : StartsAgree) (hE : LineExists) (m
     refine ⟨Eventually.of_forall fun j ↦
       ⟨integrable_product hF' (L j), integrable_product hF' (L' j)⟩, ?_⟩
     obtain ⟨l, Ψ, hl, hΨ, e⟩ := exists_list r t F ht hF'
-    refine (hS m c k hc hk f T h hconv y (t 0) l Ψ (ht0 0) hl hΨ Ω Ω' mΩ mΩ' P P' X X' hX
+    refine (hS m f T h hconv y (t 0) l Ψ (ht0 0) hl hΨ Ω Ω' mΩ mΩ' P P' X X' hX
       hX').congr' ?_
     filter_upwards [hconv.times.eventually_gt_atTop 0] with j hj
     exact congrArg₂ (· - ·)
@@ -316,7 +321,7 @@ theorem hasLimit_of (H : ExclusionLimit) (hS : StartsAgree) (hE : LineExists) (m
     rw [neg_neg, hpt]
   have a1 := ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.1 hLQ G
   have a2 := ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.1 hLQ' G
-  have a3 := H.hasLimit (c, 0) ⟨hc, rfl⟩ f T h hconv n pts hpts Ω' mΩ' P' X'
+  have a3 := H (c₀, 0) (Set.mem_singleton _) f T h hconv n pts hpts Ω' mΩ' P' X'
     (fun j ↦ growsFrom_windows (hX' j) 0) g
   have e1 : ∀ j, ∫ z, G z ∂(L j : Measure (Fin (r + 1) × Fin n → ℝ)) =
       ∫ ω, g (fun i ↦ rescaled (T j) (fun s ↦ X j s ω) (pts i)) ∂(P j) := by
@@ -331,5 +336,19 @@ theorem hasLimit_of (H : ExclusionLimit) (hS : StartsAgree) (hE : LineExists) (m
   have e3 := tendsto_nhds_unique (a2.congr e2) a3
   rw [← e3]
   exact a1.congr e1
+
+/-- **Relative to `ExclusionLimit`.**  If window moves do not change the limits of the means of test
+functions, from every start of linear growth, then they do not change the limit law. -/
+theorem hasLimit_of (H : ExclusionLimit) (hS : StartsAgree) (hE : LineExists) (m : ℕ) :
+    HasLimit m {q | 0 ≤ q.1 ∧ 0 ≤ q.2} H.limit := by
+  rintro ⟨c, k⟩ ⟨hc, hk⟩
+  change 0 ≤ c at hc
+  change 0 ≤ k at hk
+  have h1 : HasLimit 0 {(c, 0)} H.limit := by
+    intro q hq
+    obtain rfl : q = (c, 0) := hq
+    exact H.hasLimit (c, 0) ⟨hc, rfl⟩
+  have h2 : StartsNear c k c := fun m' ↦ hS m' c k hc hk
+  exact hasLimit_of_near h1 hc h2 hE m (c, k) (Set.mem_singleton _)
 
 end GroupApproximation.Growth

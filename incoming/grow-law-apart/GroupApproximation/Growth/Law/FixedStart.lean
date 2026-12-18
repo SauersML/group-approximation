@@ -216,7 +216,7 @@ lemma exists_box (hB : BoxesFollow.{0}) (hE : LineExists) {m : ℕ} {c : ℝ} (h
     exact (hl p hp).2.le
   have h2 := h1 N hN a b h (((fun _ ↦ 1), s * ρ ^ 3) :: onFronts (place y ρ) ρ s l)
     (atEnd (place y ρ) ρ s l Ψ) Ω hΩ P X hX
-    (congrArg (· + 1) (onFronts_length (place y ρ) ρ l s)) ?_ ?_
+    (congrArg (· + 1) (length_onFronts (place y ρ) ρ l s)) ?_ ?_
   · have e1 : chain (grow N m a b c 0) (((fun _ ↦ 1), s * ρ ^ 3) :: onFronts (place y ρ) ρ s l)
         (atEnd (place y ρ) ρ s l Ψ) h = later N m a b c 0 y ρ s l Ψ h := one_mul _
     have e2 : ∀ ω, lineChain X 0 (((fun _ ↦ 1), s * ρ ^ 3) :: onFronts (place y ρ) ρ s l)
