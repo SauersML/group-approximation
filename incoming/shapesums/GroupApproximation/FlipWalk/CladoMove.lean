@@ -660,6 +660,44 @@ theorem exch_right {T₁ T₂ T₂' : Finset (Finset α)} (hA : A ⊆ S) (n₁ :
     (by rwa [Finset.sdiff_sdiff_eq_self hA]) h₂ h₂' (by rwa [Finset.sdiff_sdiff_eq_self hA]) h
   rwa [union_comm T₂, union_comm T₂'] at h3
 
+/-- Two families that differ only in one member, `a` against `b`, are an exchange. -/
+theorem exch_regraft {S a b d : Finset α} {L U : Finset (Finset α)} (g1 : a ≠ S) (g2 : b ≠ S)
+    (g3 : a ≠ b) (g4 : a ∉ L) (g5 : a ∉ U) (g6 : a ≠ d) (g7 : b ∉ L) (g8 : b ∉ U) (g9 : b ≠ d) :
+    Exch (insert S (L ∪ insert a (U ∪ {d}))) (insert S (insert b (L ∪ U) ∪ {d})) := by
+  have hA (C : Finset α) : C ∈ insert S (L ∪ insert a (U ∪ {d})) ↔
+      C = S ∨ C ∈ L ∨ C = a ∨ C ∈ U ∨ C = d := by
+    simp only [mem_insert, mem_union, mem_singleton]
+  have hB (C : Finset α) : C ∈ insert S (insert b (L ∪ U) ∪ {d}) ↔
+      C = S ∨ (C = b ∨ C ∈ L ∨ C ∈ U) ∨ C = d := by
+    simp only [mem_insert, mem_union, mem_singleton]
+  constructor
+  · refine card_eq_one.2 ⟨a, ext fun C => ?_⟩
+    rw [mem_sdiff, hA, hB, mem_singleton]
+    constructor
+    · rintro ⟨h | h | h | h | h, h2⟩
+      · exact (h2 (Or.inl h)).elim
+      · exact (h2 (Or.inr (Or.inl (Or.inr (Or.inl h))))).elim
+      · exact h
+      · exact (h2 (Or.inr (Or.inl (Or.inr (Or.inr h))))).elim
+      · exact (h2 (Or.inr (Or.inr h))).elim
+    · intro h
+      rw [h]
+      exact ⟨Or.inr (Or.inr (Or.inl rfl)), fun h => h.elim g1 fun h => h.elim
+        (fun h => h.elim g3 fun h => h.elim g4 g5) g6⟩
+  · refine card_eq_one.2 ⟨b, ext fun C => ?_⟩
+    rw [mem_sdiff, hB, hA, mem_singleton]
+    constructor
+    · rintro ⟨h | (h | h | h) | h, h2⟩
+      · exact (h2 (Or.inl h)).elim
+      · exact h
+      · exact (h2 (Or.inr (Or.inl h))).elim
+      · exact (h2 (Or.inr (Or.inr (Or.inr (Or.inl h))))).elim
+      · exact (h2 (Or.inr (Or.inr (Or.inr (Or.inr h))))).elim
+    · intro h
+      rw [h]
+      exact ⟨Or.inr (Or.inl (Or.inl rfl)), fun h => h.elim g2 fun h => h.elim g7
+        fun h => h.elim g3.symm fun h => h.elim g8 g9⟩
+
 /-- **Exchanges connect all cladograms:** a function that does not change under exchanges is
 constant. -/
 theorem eq_of_exchange_invariant (m : ℕ) : ∀ (S : Finset α), S.card = m + 1 →
@@ -771,29 +809,7 @@ theorem eq_of_exchange_invariant (m : ℕ) : ∀ (S : Finset α), S.card = m + 1
             exact (mem_sdiff.1 (cU.subset _ h (hsub hz))).2 hz
           have g9 : S.erase x ≠ {x} := fun e =>
             (mem_erase.1 (e.symm ▸ mem_singleton_self x : x ∈ S.erase x)).1 rfl
-          constructor
-          · rw [card_eq_one]
-            refine ⟨S \ A, ?_⟩
-            ext C
-            simp only [mem_sdiff, mem_insert, mem_union, mem_singleton]
-            constructor
-            · rintro ⟨h1, h2⟩
-              tauto
-            · intro h
-              rw [h]
-              exact ⟨Or.inr (Or.inr (Or.inl rfl)), fun h => h.elim g1 fun h => h.elim
-                (fun h => h.elim g3 fun h => h.elim g4 g5) g6⟩
-          · rw [card_eq_one]
-            refine ⟨S.erase x, ?_⟩
-            ext C
-            simp only [mem_sdiff, mem_insert, mem_union, mem_singleton]
-            constructor
-            · rintro ⟨h1, h2⟩
-              tauto
-            · intro h
-              rw [h]
-              exact ⟨Or.inr (Or.inl (Or.inl rfl)), fun h => h.elim g2 fun h => h.elim g7
-                fun h => h.elim g3.symm fun h => h.elim g8 g9⟩
+          exact exch_regraft g1 g2 g3 g4 g5 g6 g7 g8 g9
         rw [hG _ _ c1 c2 hE]
         exact free _ hR _ _ _ _ cR (mem_clads.1 hW) (by rwa [hxR]) (by rwa [hxR])
     intro T T' hT hT'

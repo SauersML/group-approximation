@@ -1,0 +1,3 @@
+# lean-bridge, 2026-12-18T02:04Z: The nerve is not a Quillen equivalence: from the library to the statement
+GroupApproximation.StrictCat.Poly.BridgeLocal GeneralSimpson.isLocalizedEquivalence_of_square GeneralSimpson.isLocalizedEquivalence_restrict GeneralSimpson.ModelData.isLocalizedEquivalence_of_onFibrant
+GroupApproximation.StrictCat.Poly.BridgeEnd GeneralSimpson.not_isQuillenEquivalence
