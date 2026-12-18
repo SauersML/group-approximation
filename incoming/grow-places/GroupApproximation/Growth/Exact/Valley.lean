@@ -669,7 +669,6 @@ theorem valley_site {f : ℤ → ℝ}
 
 theorem valley_height (x : V) : Valley c fun h : V → ℤ ↦ (h x : ℝ) :=
   valley_site (f := fun u ↦ (u : ℝ)) (fun b ↦ by
-    change c * ((b : ℝ) - ((b - 2 : ℤ) : ℝ)) ≤ (1 + c) * (((b + 2 : ℤ) : ℝ) - b)
     push_cast
     linarith) x
 

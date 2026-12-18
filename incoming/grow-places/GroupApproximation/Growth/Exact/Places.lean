@@ -144,17 +144,20 @@ theorem heightMean_mono (hs : 0 ≤ s) : Monotone (heightMean N m a b s z) :=
   semi_boxRule_mono (by norm_num) le_rfl le_rfl hs (tame_at mild_id z) fun g h hgh ↦
     Int.cast_le.2 (Front.le_iff.1 hgh z)
 
+theorem abs_le_exp_abs (u : ℤ) : |(u : ℝ)| ≤ 1 * Real.exp (1 * |(u : ℝ)|) := by
+  have h3 := Real.add_one_le_exp |(u : ℝ)|
+  rw [one_mul, one_mul]
+  linarith
+
 theorem bowed_heightMean (hN : 1 ≤ N) (hs : 0 ≤ s) (h1 : -(N : ℤ) ≤ z) (h2 : z ≤ N) :
     Bowed N (heightMean N m a b s z) := by
   refine boxValley m a b (φ := fun u ↦ (u : ℝ)) hN le_rfl hs h1 h2
     ⟨1, 1, zero_le_one, zero_le_one, fun u ↦ ?_⟩ fun u ↦ ?_
-  · change |(u : ℝ)| ≤ 1 * Real.exp (1 * |(u : ℝ)|)
-    have h3 := Real.add_one_le_exp |(u : ℝ)|
-    rw [one_mul, one_mul]
-    linarith
-  · change 0 * ((u : ℝ) - ((u - 2 : ℤ) : ℝ)) ≤ (1 + 0) * (((u + 2 : ℤ) : ℝ) - u)
-    push_cast
-    linarith
+  · exact abs_le_exp_abs u
+  · have h3 : 0 * ((u : ℝ) - ((u - 2 : ℤ) : ℝ)) ≤ (1 + 0) * (((u + 2 : ℤ) : ℝ) - u) := by
+      push_cast
+      linarith
+    exact h3
 
 /-- The mean height at `z` is, up to `ε`, the one in a window around `z`. -/
 theorem heightMean_near {M : ℕ} {ε : ℝ} (hM : 0 < M) (hs : 0 ≤ s)
@@ -166,13 +169,12 @@ theorem heightMean_near {M : ℕ} {ε : ℝ} (hM : 0 < M) (hs : 0 ≤ s)
   have k1 : |(h.shift u) (z + 0)| ≤ 1 := by
     rw [add_zero z, Front.shift_apply]
     exact abs_le.2 ⟨by omega, by omega⟩
+  have k0 : ∀ y : ℤ, -(M : ℤ) < y → y < M → (h.shift u) (z + y) = g y + 2 * u := fun y h3 h4 ↦ by
+    rw [Front.shift_apply, hv y h3 h4]
   have k2 : |(boxRule N m a b (1 + 0) 0 0).semi s (fun ω : Front ↦ ((ω (z + 0) : ℤ) : ℝ))
       (h.shift u) - midMean M s fun y ↦ g y + 2 * u| ≤ ε :=
     midMean_near hS (shows_box_at le_rfl h1 h2 m a b) (ω := h.shift u) trivial
-      (steps_add hg (2 * u))
-      (fun y h3 h4 ↦ by
-        change (h.shift u) (z + y) = g y + 2 * u
-        rw [Front.shift_apply, hv y h3 h4]) k1
+      (steps_add hg (2 * u)) k0 k1
   rw [add_zero z] at k2
   change |heightMean N m a b s z (h.shift u) - midMean M s fun y ↦ g y + 2 * u| ≤ ε at k2
   rw [heightMean_shift, midMean_add hM hs hg] at k2
@@ -354,10 +356,11 @@ theorem swing_close (hM : 0 < M) (hs : 0 ≤ s) (hS : Settles M (fun u ↦ (u : 
   rw [s1] at k4
   rw [s2] at k3
   rw [← hA', ← hh, ← hB]
-  unfold swing turnover
-  change _ ≤ midMean M s (climb M (insert j (B.erase (j + 1)))) -
-    midMean M s (climb M (insert (j + 1) (B.erase j))) + 2 * ε
-  linarith
+  have key : heightMean (L + 1) m a b s z (raise (L + 1) (siteOf L k) h) -
+      heightMean (L + 1) m a b s z h ≤ midMean M s (climb M (insert j (B.erase (j + 1)))) -
+        midMean M s (climb M (insert (j + 1) (B.erase j))) + 2 * ε := by
+    linarith
+  exact key
 
 /-- The mean change of the height in the middle of the window, if the kink is at `j`. -/
 noncomputable def midTurn (M : ℕ) (a b s : ℝ) (j : ℕ) : ℝ :=
@@ -436,11 +439,7 @@ theorem sum_meanSwing_le (t : ℝ) (hab : b ≤ a) (hε : 0 < ε) :
     (le_refl (0 : ℝ)) 0 1 1 (half_pos hε)
   have hM : 0 < M := hM
   refine ⟨M, fun s hs hst L m k Z hk hZ ↦ ?_⟩
-  have hS := hS s hs hst (fun u ↦ (u : ℝ)) fun u ↦ by
-    change |(u : ℝ)| ≤ 1 * Real.exp (1 * |(u : ℝ)|)
-    have h3 := Real.add_one_le_exp |(u : ℝ)|
-    rw [one_mul, one_mul]
-    linarith
+  have hS := hS s hs hst (fun u ↦ (u : ℝ)) abs_le_exp_abs
   obtain ⟨J, hJ⟩ : ∃ J : ℤ → ℕ, J = fun z ↦ (siteOf L k - z + M - 1).toNat := ⟨_, rfl⟩
   obtain ⟨W, hW⟩ : ∃ W : Finset ℤ,
       W = {z ∈ Z | ¬ (siteOf L k ≤ z - M ∨ z + M ≤ siteOf L k)} := ⟨_, rfl⟩
@@ -448,8 +447,7 @@ theorem sum_meanSwing_le (t : ℝ) (hab : b ≤ a) (hε : 0 < ε) :
     rw [hW, mem_filter]
   have eJ : ∀ z ∈ W, (J z : ℤ) = siteOf L k - z + M - 1 ∧ J z + 1 < 2 * M := fun z hz ↦ by
     have h1 := ((mW z).1 hz).2
-    rw [hJ]
-    change (((siteOf L k - z + M - 1).toNat : ℕ) : ℤ) = _ ∧ (siteOf L k - z + M - 1).toNat + 1 < _
+    have h2 : J z = (siteOf L k - z + M - 1).toNat := by rw [hJ]
     omega
   -- each site
   have one : ∀ z ∈ Z, meanSwing L k a b (heightMean (L + 1) m a b s z) ≤

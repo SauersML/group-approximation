@@ -51,8 +51,8 @@ theorem steps_climb (M : ℕ) (A : Finset ℕ) : Steps M (climb M A) := by
 theorem steps_add {g : ℤ → ℤ} (hg : Steps M g) (u : ℤ) : Steps M fun y ↦ g y + u := by
   intro y h1 h2
   have h3 := hg y h1 h2
-  change g (y + 1) + u = g y + u + 1 ∨ g (y + 1) + u = g y + u - 1
-  omega
+  have h4 : g (y + 1) + u = g y + u + 1 ∨ g (y + 1) + u = g y + u - 1 := by omega
+  exact h4
 
 /-- For steps `1` and `-1` a rise is a minimum of heights. -/
 theorem fromLeft_lift {g : ℤ → ℤ} (hg : Steps M g) {j : ℕ} (hj : j + 1 < 2 * M) :
