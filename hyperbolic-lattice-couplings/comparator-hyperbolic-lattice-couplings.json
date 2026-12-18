@@ -1,0 +1,13 @@
+{
+  "challenge_module": "HyperbolicLatticeCouplings.Challenge",
+  "solution_module": "HyperbolicLatticeCouplings.Solution",
+  "theorem_names": [
+    "HyperbolicLatticeCouplings.measureEquivalent_quaternionic_lattice",
+    "HyperbolicLatticeCouplings.complex_integrable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
