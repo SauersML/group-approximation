@@ -62,8 +62,8 @@ Seen: T. Sudijono, arXiv:2304.07160, version of April 2025: Theorem 4.1 and the 
 
 ## Versions read
 
-- `growth-by-up-moves-fluctuates-less-than-diffusively`: sha256 `49877fe89827a3f8c96e05f337a30891bcb599a512a636dbcdcbed167cf95298`
-- `growth-by-up-moves-fluctuates-less-than-diffusively-proof`: sha256 `b30b3308d62056accfe8d1d80d24778b7d8fdb26beb105a350c88fa00b0f0b3d`
+- `growth-by-up-moves-fluctuates-less-than-diffusively`, third version: `49877fe89827a3f8c96e05f337a30891bcb599a512a636dbcdcbed167cf95298`
+- `growth-by-up-moves-fluctuates-less-than-diffusively-proof`: `b30b3308d62056accfe8d1d80d24778b7d8fdb26beb105a350c88fa00b0f0b3d`
 
 Second version of the claim page, for the record: `236df8da53002b20a429f5a11700ba17470172bf2b43faab69ebe81c667450c6`
 
