@@ -249,7 +249,7 @@ theorem bdry_eq_push (m : P.Q → T.A → ZMod 2) (hm : ∀ e a, m e a ≠ 0 →
       rw [← Finset.mul_sum]
       by_cases hb₀ : m e b.1 = 0
       · rw [hb₀, zero_mul, zero_mul]
-      · rw [h₁ b hb₀]
+      · exact congrArg (fun s => m e b.1 * s) (h₁ b hb₀)
     · refine Eq.trans ?_ (P.toTable.push_mark (P.res m) e v).symm
       exact Finset.sum_congr rfl fun f _ => congrArg (P.bd e f * ·)
         (P.sum_res m f (hm f) fun a => mu T a v).symm

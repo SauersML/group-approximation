@@ -7,9 +7,9 @@ set_option autoImplicit false
 # Shapes cut out of one table of arrows
 
 `ArrowTable D`: finitely many arrows of a category `D`, closed under sources and targets, with
-marks. The mark of an arrow says how often each element of a common set `V` occurs in its source and in
-its target half; `V` stands for the cells of one big picture. `Comp k a b c` is a list of composites
-`c = a #_k b` that hold in `D` and for the marks.
+marks. The mark of an arrow says how often each element of a common set `V` occurs in its source
+half and in its target half; `V` stands for the cells of one big picture. `Comp k a b c` is a list
+of composites `c = a #_k b` that hold in `D` and for the marks.
 
 `Part`: a set of arrows of the table, closed under sources and targets, without loops, whose marks
 are linearly independent in each dimension. It gives a shape `S.glob` and a functor `S.map` from it
@@ -273,7 +273,8 @@ theorem marks_atom_ge (a : S.glob.B) (e : Bool) (v : T.V) (hv : T.dim a.1 ≤ T.
       · exact T.mk_top a.1 v hv₀
       · rfl
     rw [h₁, Finset.sum_eq_single a]
-    · have h₂ : (DirCx.atom S.good a).x e a = 1 := DirCx.atomX_self a e
+    · have h₂ : (DirCx.atom S.good a).x e a = 1 :=
+        DirCx.atomX_self (K := S.glob.cx) a e
       rw [if_pos hv₀.symm, h₂, one_mul]
     · intro b _ hb
       by_cases hd : T.dim b.1 = T.vdim v

@@ -94,8 +94,6 @@ theorem bd1_bd1 (c a : G.B) : ∑ b, ((G.bd1 true c b : ℤ) - G.bd1 false c b) 
   by_cases hc : 0 < G.dim c
   · refine (G.sum_bd1_sub (fun b => (G.bd1 true b a : ℤ) - G.bd1 false b a) hc).trans ?_
     refine sub_eq_zero.2 ?_
-    change (G.bd1 true (G.f true c) a : ℤ) - G.bd1 false (G.f true c) a =
-      (G.bd1 true (G.f false c) a : ℤ) - G.bd1 false (G.f false c) a
     rw [G.bd1_ff true hc, G.bd1_ff false hc]
   · refine Finset.sum_eq_zero fun b _ => ?_
     rw [G.bd1_zero hc, G.bd1_zero hc, sub_self, zero_mul]
@@ -122,18 +120,34 @@ def cx : DirCx where
 
 /-! ## Good -/
 
+/-- A sum over the multiples of one basis element. -/
+theorem sum_single {B : Type} [Fintype B] [DecidableEq B] (c : B) (F : B → ℤ) :
+    ∑ b, ((Pi.single (M := fun _ : B => ℕ) c 1 b : ℕ) : ℤ) * F b = F c := by
+  refine Eq.trans (Finset.sum_eq_single c (fun b _ hb => ?_) fun h => ?_) ?_
+  · have h₁ : ((0 : ℕ) : ℤ) * F b = 0 := by rw [Nat.cast_zero, zero_mul]
+    exact (congrArg (fun n : ℕ => (n : ℤ) * F b)
+      (Pi.single_eq_of_ne (M := fun _ : B => ℕ) hb 1)).trans h₁
+  · exact absurd (Finset.mem_univ c) h
+  · have h₁ : ((1 : ℕ) : ℤ) * F c = F c := by rw [Nat.cast_one, one_mul]
+    exact (congrArg (fun n : ℕ => (n : ℤ) * F c)
+      (Pi.single_eq_same (M := fun _ : B => ℕ) c 1)).trans h₁
+
+/-- One basis element, counted among those with a property that it has. -/
+theorem sum_single_filter {B : Type} [Fintype B] [DecidableEq B] (P : B → Prop)
+    [DecidablePred P] (c : B) (h : P c) :
+    ∑ b with P b, Pi.single (M := fun _ : B => ℕ) c 1 b = 1 := by
+  refine Eq.trans (Finset.sum_eq_single_of_mem c ?_ fun b _ hb => ?_) ?_
+  · exact Finset.mem_filter.2 ⟨Finset.mem_univ c, h⟩
+  · exact Pi.single_eq_of_ne (M := fun _ : B => ℕ) hb 1
+  · exact Pi.single_eq_same (M := fun _ : B => ℕ) c 1
+
 theorem half_single (e : Bool) {c : G.B} (hc : 0 < G.dim c) :
     G.cx.half e (Pi.single (M := fun _ : G.cx.B => ℕ) c 1) =
       Pi.single (M := fun _ : G.cx.B => ℕ) (G.f e c) 1 := by
   funext a
   have h₁ : ∑ b : G.cx.B, ((Pi.single (M := fun _ : G.cx.B => ℕ) c 1 b : ℕ) : ℤ) * G.cx.d b a =
-      (G.bd1 true c a : ℤ) - G.bd1 false c a := by
-    rw [Finset.sum_eq_single (c : G.cx.B)]
-    · rw [Pi.single_eq_same, Nat.cast_one, one_mul]
-      rfl
-    · intro b _ hb
-      rw [Pi.single_eq_of_ne hb, Nat.cast_zero, zero_mul]
-    · exact fun h => absurd (Finset.mem_univ _) h
+      (G.bd1 true c a : ℤ) - G.bd1 false c a :=
+    sum_single (B := G.cx.B) c fun b => G.cx.d b a
   have h₂ : Pi.single (M := fun _ : G.cx.B => ℕ) (G.f e c) 1 a = G.bd1 e c a := by
     by_cases h : a = G.f e c
     · rw [h, G.bd1_self hc]
@@ -180,9 +194,9 @@ theorem good : G.cx.Good where
     obtain ⟨h₁, h₂⟩ := G.half_iterate e b (G.dim b) le_rfl
     have h₃ : G.dim ((G.f e)^[G.dim b] b) = 0 := by omega
     change ∑ a : G.cx.B with G.cx.dim a = 0, (G.cx.half e)^[G.dim b] _ a = 1
-    rw [h₁, Finset.sum_eq_single_of_mem ((G.f e)^[G.dim b] b : G.cx.B)
-      (Finset.mem_filter.2 ⟨Finset.mem_univ _, h₃⟩) fun a _ ha => Pi.single_eq_of_ne ha 1]
-    exact Pi.single_eq_same (M := fun _ : G.cx.B => ℕ) _ 1
+    rw [h₁]
+    exact sum_single_filter (B := G.cx.B) (fun a => G.cx.dim a = 0)
+      ((G.f e)^[G.dim b] b) h₃
 
 /-! ## Functors -/
 
@@ -237,7 +251,8 @@ theorem gen_cut (hs : ∀ b, 0 < G.dim b → D.str.src (G.dim b - 1) (γ b) = γ
     have hn : n < G.dim b - 1 := by omega
     have d₁ := G.dim_f false b h₀
     have d₂ := G.dim_f true b h₀
-    have s₁ : (DirCx.atom G.good b).cut false n = (DirCx.atom G.good (G.f false b)).cut false n := by
+    have s₁ : (DirCx.atom G.good b).cut false n =
+        (DirCx.atom G.good (G.f false b)).cut false n := by
       rw [← G.atom_cut false h₀]
       exact (G.cx.cat.src_src_lt (DirCx.atom G.good b) hn).symm
     have t₁ : (DirCx.atom G.good b).cut true n = (DirCx.atom G.good (G.f true b)).cut true n := by

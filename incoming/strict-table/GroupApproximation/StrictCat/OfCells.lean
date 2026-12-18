@@ -171,6 +171,14 @@ noncomputable def incl {p r : T.Q} (h : p ≤ r) : DirCx.ChMap (T.shape p) (T.sh
 
 theorem fits_incl {p r : T.Q} (h : p ≤ r) : Fits (incl h) := Classical.choose_spec (exists_fits h)
 
+/-- For a boundary pair the coefficients are those of the table. -/
+theorem coef_incl {p r : T.Q} (hs : T.bd r p ≠ 0) (h : p ≤ r) (b : (T.shape p).B)
+    (a : (T.shape r).B) : ((incl h).c b a : ZMod 2) = T.coef r p b a := by
+  obtain ⟨c, hc, hf⟩ := T.step r p hs
+  have hf' : Fits c := hf
+  rw [(fits_incl h).unique hf']
+  exact hc b a
+
 /-! ## The diagram and the cycle -/
 
 variable (T)
@@ -219,12 +227,7 @@ theorem push_eq (m : T.Chain) (e : T.Q) (a : (T.shape e).B) :
   · have hlt : T.cycle.place f < T.cycle.place e := lt_of_step hb
     rw [dif_pos hlt]
     refine congrArg (T.bd e f * ·) (Finset.sum_congr rfl fun b _ => congrArg (m f b * ·) ?_)
-    have hle : (f : T.Q) ≤ e := (lt_of_step hb).le
-    obtain ⟨c, hc, hf⟩ := T.step e f hb
-    have hf' : Fits c := hf
-    change ((incl hle).c b a : ZMod 2) = _
-    rw [(fits_incl hle).unique hf']
-    exact hc b a
+    exact coef_incl hb (lt_of_step hb).le b a
 
 /-- It is enough to give a table over every strict cup product. -/
 theorem cellCertificate_of_table
