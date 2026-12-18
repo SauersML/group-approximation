@@ -1,3 +1,0 @@
-# taut-fixed, 2026-12-17T21:42Z: Property (T): almost fixed convex combinations for seminorms near the quadratic ones
-GroupApproximation.Taut.Integrable.FixedQuadratic GroupApproximation.Taut.Integrable.IsInvariantSeminorm.exists_almost_fixed
-GroupApproximation.Taut.Integrable.Fixed GroupApproximation.Taut.Integrable.fixedStatement

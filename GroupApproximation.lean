@@ -7870,6 +7870,9 @@ import GroupApproximation.Taut.Frame.Two
 import GroupApproximation.Taut.Hyperbolic.Action
 import GroupApproximation.Taut.Hyperbolic.Main
 import GroupApproximation.Taut.Hyperbolic.Space
+import GroupApproximation.Taut.Integrable.Fixed
+import GroupApproximation.Taut.Integrable.FixedQuadratic
+import GroupApproximation.Taut.Integrable.Statement
 import GroupApproximation.Taut.Lattice.Action
 import GroupApproximation.Taut.Lattice.Hyp
 import GroupApproximation.Taut.Lattice.Orientation
