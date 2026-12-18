@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
 E=$GQ/work/bh-pal-integrate/scratch/errindex-3c8b417428.txt
 W=$GQ/work/fix-bh-a; mkdir -p $W/research
 : > $W/paths.txt; : > $W/fixgraph-lines.txt

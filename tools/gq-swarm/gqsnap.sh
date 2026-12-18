@@ -2,8 +2,8 @@
 # gqsnap.sh: snapshot swarm coordination files (lander, RULES, ROSTER, boards, landed.log) to origin/main under tools/gq-swarm/.
 # Additions/modifications only, private index, guarded like gqland.sh. Usage: gqsnap.sh
 set -u
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
-cd /Users/user/nonsofic_existence || exit 1
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+cd /MAC/home/nonsofic_existence || exit 1
 exec 9>"$GQ/state/land.lock"; flock -w 600 9 || { echo "lock timeout"; exit 1; }
 FREE=$(df -k / | awk 'NR==2{print $4}'); [ "$FREE" -gt 2097152 ] || { echo "REFUSED: under 2 GiB free"; exit 2; }
 for f in 1 2 3; do timeout 60 git fetch -q origin main 2>/dev/null && break; sleep 2; done

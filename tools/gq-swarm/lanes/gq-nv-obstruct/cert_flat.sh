@@ -5,7 +5,7 @@
 # Lane gq-nv-obstruct, 2026-09-18. MSI only; single core; each call <= 10 min.
 # Usage: bash cert_flat.sh FROM        (1-based line of s63_undecided.txt; output appended to s63_cert_flat.out)
 set -u
-cd /projects/standard/hsiehph/sauer354/gqsrc/gq-nv-obstruct
+cd /CLUSTER/group/gqsrc/gq-nv-obstruct
 [ -s s63_undecided.txt ] || grep -E 'n_mod8=\{0,\}|returns_n=\[\]' s63_recur_flat.out > s63_undecided.txt
 FROM=$1; i=0; S=$(date +%s); mkdir -p s63_cf
 while read -r line; do

@@ -2,8 +2,8 @@
 
 **Verdict: PASS for m = 3, 5, 7, 9, 11**, with every planted negative failing as it should.
 
-- Run on MSI acn112, single core, under `nice` and `timeout`, with `/usr/bin/python3.11`. Each m took at most 3.1 s.
-- Output is on `/projects/standard/hsiehph/sauer354/bh-free-18/`. No job was left running.
+- Run on MSI NODE, single core, under `nice` and `timeout`, with `/usr/bin/python3.11`. Each m took at most 3.1 s.
+- Output is on `/CLUSTER/group/bh-free-18/`. No job was left running.
 - The run was approved by the coordinator (09-18).
 - Script md5: `9cbd32b03a1accd058489a7825c47a5f` (the verbatim copy is below).
 

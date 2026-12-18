@@ -17,11 +17,11 @@
 # Verdicts: PROBE GREEN / PROBE FAILED (error index) / PROBE DEFERRED (queue or MSI trouble; re-probe later).
 # Run with Bash run_in_background: true. Keep targets narrow and never build the whole library.
 set -uo pipefail
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
-REPO=/Users/user/nonsofic_existence
-MSI=/Users/user/msi-node/msi; SOCK=/tmp/msi-login.sock; ALIAS=${MSI_LOGIN_HOST:?set MSI_LOGIN_HOST to the cluster login host}
-MUSER=sauer354; LOGIN=128.101.190.100
-PHOME=/projects/standard/hsiehph/sauer354; REMOTE=$PHOME/nonsofic_existence
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+REPO=/MAC/home/nonsofic_existence
+MSI=/MAC/home/msi-node/msi; SOCK=/tmp/msi-login.sock; ALIAS=${MSI_LOGIN_HOST:?set MSI_LOGIN_HOST to the cluster login host}
+MUSER=USER; LOGIN=MACHINE-ADDRESS
+PHOME=/CLUSTER/group; REMOTE=$PHOME/nonsofic_existence
 PQ=$GQ/state/pq
 [ -f "$GQ/state/SLURM-BLOCKED" ] && { echo "PROBE DEFERRED: Slurm submission is blocked (see $GQ/state/SLURM-BLOCKED). Do not re-probe until that file is gone; wait, or work on proofs meanwhile."; exit 5; }
 LANE=${1:?usage: gqprobe-lean.sh <lane> <Module.Name...>}; shift

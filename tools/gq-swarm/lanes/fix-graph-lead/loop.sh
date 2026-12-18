@@ -6,9 +6,9 @@
 #      with one gqprobe-lean.sh run and an empty overlay. Modules that build green get RESOLVED.
 # Never builds locally, never fetches (gqprobe-lean.sh and gqland.sh refresh origin themselves), never touches the root.
 set -uo pipefail
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
-W=$GQ/work/fix-graph-lead; B=$GQ/board/FIX-GRAPH.md; REPO=/Users/user/nonsofic_existence
-MSI=/Users/user/msi-node/msi; PHOME=/projects/standard/hsiehph/sauer354
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+W=$GQ/work/fix-graph-lead; B=$GQ/board/FIX-GRAPH.md; REPO=/MAC/home/nonsofic_existence
+MSI=/MAC/home/msi-node/msi; PHOME=/CLUSTER/group
 LOG=$W/loop.log; SEEN=$W/seen-logs.txt; LAST=$W/last-red-blob.tsv
 touch $SEEN $LAST; : > $W/overlay.files
 cd $REPO || exit 2

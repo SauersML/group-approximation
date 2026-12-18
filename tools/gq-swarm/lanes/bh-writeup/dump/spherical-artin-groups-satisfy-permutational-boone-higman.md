@@ -28,7 +28,7 @@ in a finitely presented simple twisted Brin--Thompson group.
   Aut(F_n) theorem (`aut-free-groups-satisfy-permutational-boone-higman`).
 - **New here:** E_6, E_7, E_8, F_4, H_3 and H_4.
 - **Who lists them as open.** BFFHZ, l.67--68 of the extracted text
-  (`/scratch.global/sauer354/bh-reviewer/2503.21882.txt`, read 2026-09-13): "For
+  (`/CLUSTER/scratch/bh-reviewer/2503.21882.txt`, read 2026-09-13): "For
   spherical and Euclidean Artin groups, the Boone–Higman conjecture remains open
   for the exceptional type spherical Artin groups". The plain form is already
   settled in `spherical-artin-groups-satisfy-boone-higman`. This node adds the

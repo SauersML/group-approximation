@@ -23,9 +23,9 @@
 #     this lane's requests in flight: node modules changed since last seen red or UNKNOWN, all module lines, and
 #     rechecks. Grouped requests, empty overlay.
 set -uo pipefail
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
-W=$GQ/work/fix-graph-lead; B=$GQ/board/FIX-GRAPH.md; PQ=$GQ/state/pq; REPO=/Users/user/nonsofic_existence
-MSI=/Users/user/msi-node/msi; PHOME=/projects/standard/hsiehph/sauer354; M=refs/remotes/origin/main
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+W=$GQ/work/fix-graph-lead; B=$GQ/board/FIX-GRAPH.md; PQ=$GQ/state/pq; REPO=/MAC/home/nonsofic_existence
+MSI=/MAC/home/msi-node/msi; PHOME=/CLUSTER/group; M=refs/remotes/origin/main
 LOG=$W/loop.log; SEEN=$W/seen-results3.txt; LAST=$W/last-red-blob.tsv; UNK=$W/unknown.txt; BLK=$W/blocked.txt
 RECHECK=$W/recheck.txt; LASTPROBE=$W/last-probe-epoch; SCAN=$W/scan-sha; T0=$(date +%s)
 touch $SEEN $LAST $UNK $BLK $RECHECK; : > $W/overlay.files; [ -f $LASTPROBE ] || echo 0 > $LASTPROBE

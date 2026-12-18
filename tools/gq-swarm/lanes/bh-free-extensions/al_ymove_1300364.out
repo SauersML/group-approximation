@@ -1,4 +1,4 @@
-node acn64 Fri Sep 18 10:16:31 CDT 2026 python Python 3.6.8
+node NODE Fri Sep 18 10:16:31 CDT 2026 python Python 3.6.8
 ff4059af10239ecb9630a741181279df  al_ymove.py
 === d = 9: l = 17, n = 8, |V(O_d)| = 24310, setup 0.6s
   check |A'| = d-1                                                 OK

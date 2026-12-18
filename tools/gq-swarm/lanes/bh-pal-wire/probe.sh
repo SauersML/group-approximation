@@ -7,10 +7,10 @@
 # 3. Otherwise run one trusted, mutexed probe build of the seven endpoints via
 #    scripts/remote-build.sh, record the new red set, and print UPSTREAM GREEN or STILL RED.
 set -u
-W=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq/work/bh-pal-wire
-REPO=/Users/user/nonsofic_existence
-MSI=/Users/user/msi-node/msi
-RLOG=/projects/standard/hsiehph/sauer354/nonsofic_existence/.lake/last-build-bhpalwire-probe.log
+W=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq/work/bh-pal-wire
+REPO=/MAC/home/nonsofic_existence
+MSI=/MAC/home/msi-node/msi
+RLOG=/CLUSTER/group/nonsofic_existence/.lake/last-build-bhpalwire-probe.log
 TOPS="GroupApproximation.BooneHigman.Metabelian.ChainWiredFrontierThree GroupApproximation.BooneHigman.Metabelian.ChainWiredFrontierTwo GroupApproximation.BooneHigman.Products.Hosts GroupApproximation.BooneHigman.Metabelian.PureCharPrimeEHighWittEWire GroupApproximation.BooneHigman.Metabelian.ElemFPFieldK2BruhatBigCellEndpoint GroupApproximation.BooneHigman.Metabelian.EnvelopeRelatorsNormalFormFinal GroupApproximation.BooneHigman.Metabelian.EnvelopeVPerfect"
 cd "$REPO" || exit 3
 modpath() { echo "$1" | tr . /; }

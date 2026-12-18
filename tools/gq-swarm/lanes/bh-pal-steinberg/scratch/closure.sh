@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # BFS over project imports at a commit, reading files with git show only.  usage: closure.sh <sha> <module>...
-cd /Users/user/nonsofic_existence
+cd /MAC/home/nonsofic_existence
 SHA=$1; shift
 seen=$(mktemp); todo=$(mktemp); printf '%s\n' "$@" > "$todo"
 while [ -s "$todo" ]; do

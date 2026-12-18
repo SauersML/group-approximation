@@ -22,7 +22,7 @@ and every edge inclusion has finite index, so `L ∈ BS_G`. The subgraph for `K`
 injects, so `K <= L`.
 
 BLIW, arXiv:2408.05673v2, end of the proof of Theorem 11.1 (text extracted on MSI,
-`/scratch.global/sauer354/orbh-lit/2408.05673.txt`, read 2026-09-18):
+`/CLUSTER/scratch/orbh-lit/2408.05673.txt`, read 2026-09-18):
 "HΓ ≤ LΔ is a subgraph of groups whose fundamental group acts faithfully on its
 associated Bass–Serre tree. Thus, it follows from Lemma 10.1 that L acts faithfully
 on its Bass–Serre tree."

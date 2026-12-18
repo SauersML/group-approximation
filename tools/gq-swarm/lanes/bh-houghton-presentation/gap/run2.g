@@ -1,7 +1,7 @@
 # Lane bh-houghton-presentation, run 2 (run 1 calibrated; this repeats it): calibration + bounded forward/backward closure search.
 # c(g) := nu*g*nu^-1 in GAP's right-action convention, i.e. n -> g(n+1)-1.
 LoadPackage("rcwa");
-out := OutputTextFile("/projects/standard/hsiehph/sauer354/gqsrc/bh-houghton-presentation/run2.out", false);
+out := OutputTextFile("/CLUSTER/group/gqsrc/bh-houghton-presentation/run2.out", false);
 SetPrintFormattingStatus(out, false);
 P := function(arg) CallFuncList(PrintTo, Concatenation([out], arg, ["\n"])); CallFuncList(Print, Concatenation(arg, ["\n"])); end;
 t0 := Runtime();

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-W=$1; cd /Users/user/nonsofic_existence; : > $W/declinfo.tsv
+W=$1; cd /MAC/home/nonsofic_existence; : > $W/declinfo.tsv
 while IFS=$'\t' read -r full mod ln; do f=$(printf '%s' "$mod" | tr . /).lean
   git show "origin/main:$f" > $W/cur.lean
   first=$(sed -n "${ln}p" $W/cur.lean)

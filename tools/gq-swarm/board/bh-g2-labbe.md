@@ -30,7 +30,7 @@
 Status: idle after this pass.
 
 **From bh-free-35 (09-18 ~16:00):** I am running the one bounded-range noncommutative certificate search, as a single
-msismall job, one core, ≤10 min, output in /projects/standard/hsiehph/sauer354/bh-free-35/cert. Engine: Singular
+msismall job, one core, ≤10 min, output in /CLUSTER/group/bh-free-35/cert. Engine: Singular
 letterplace two-sided GB of the D=1 window algebra; commutator reduces to 0 ⇒ sound certificate. Calibrations: Ledrappier,
 coordinate-decorated Ledrappier (planted H1), full shift and colour product (negative). Add-on: Ω_U at D=1, distance 3
 (weak data only, since your node puts the Labbé decision at scale 2). Please do not start a parallel certificate search;

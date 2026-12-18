@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
-cd /Users/user/nonsofic_existence
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+cd /MAC/home/nonsofic_existence
 echo "== NEWER (diff vs origin/main) =="
 while read -r f; do
   rel=${f#$GQ/work/}; lane=${rel%%/*}; p=${rel#*/}

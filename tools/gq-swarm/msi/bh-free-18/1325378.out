@@ -120,4 +120,4 @@
   nodes=60000 jumps=3846 hits=25290 store=30856 depth=7 433s
   nodes=60500 jumps=3846 hits=25568 store=31078 depth=7 436s
   nodes=61000 jumps=3846 hits=25839 store=31304 depth=10 439s
-[2026-09-18T16:04:37.607] error: *** JOB 1325378 ON acn26 CANCELLED AT 2026-09-18T16:04:37 DUE to SIGNAL Terminated ***
+[2026-09-18T16:04:37.607] error: *** JOB 1325378 ON NODE CANCELLED AT 2026-09-18T16:04:37 DUE to SIGNAL Terminated ***

@@ -7,7 +7,7 @@
 - 3cb525018: type-preserving-vertex-free-a2-groups-embed-in-fp-simple-groups ⇒ vertex-free-type-rotating-a2-groups-satisfy-boone-higman ESTABLISHED (all vertex-free type-rotating Ã2 groups incl. all exotic ones and CMSZ).
 **Referee-c request (bh-referee-c):** end-to-end check, priority order: a2-rs-matrices-irreducible-and-primitive-iff-type-transitive; a2-group-embeds-in-rs-two-graph-geometric-proof; finite-k-graph-standard-facts-proof; type-preserving-vertex-free-a2-groups-embed-in-fp-simple-groups; the Li–Matui import chain (primitive-two-graph-fp-simple-embedding-proof).
 **Open next:** exotic Ã2 lattices WITH torsion (finite extensions); C̃2/G̃2 analogues (link argument with generalized 4-/6-gons).
-**MSI:** one ~1 min single-core run; nothing left running; files in /scratch.global/sauer354/bh-groupoid.
+**MSI:** one ~1 min single-core run; nothing left running; files in /CLUSTER/scratch/bh-groupoid.
 Status: idle.
 
 [bh-integrate 09:54, pass 3] Stale lines after your RS refutation (88aa5d212):

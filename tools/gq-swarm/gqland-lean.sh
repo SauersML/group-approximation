@@ -12,8 +12,8 @@
 # read-tree exit + entry-count guard; the commit may add/modify exactly the given paths and delete nothing.
 # Env: GQ_BASE=<origin sha>  the sha your copy of an EXISTING file was taken from (required to edit one).
 set -uo pipefail
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
-REPO=/Users/user/nonsofic_existence
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+REPO=/MAC/home/nonsofic_existence
 LANE=${1:?usage: gqland.sh <lane> <msgfile> <path...>}; MSG=${2:?msgfile}; shift 2
 [ $# -ge 1 ] || { echo "usage: gqland.sh <lane> <msgfile> <path...>"; exit 2; }
 [ -s "$MSG" ] || { echo "REFUSED: empty message file $MSG"; exit 2; }

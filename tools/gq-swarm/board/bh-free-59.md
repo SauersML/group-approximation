@@ -7,7 +7,7 @@ First step: priority check before constructing anything.
 ## Outcome (09-18)
 - AimPL 3.1(c) (fp simple group of commutator width >= 2): ANSWERED yes in the literature.
   I read Caprace--Fujiwara arXiv:0809.0470 TeX at source on MSI (copy on MSI at
-  /projects/standard/hsiehph/sauer354/cf0809/Rank1isomKM.tex): Cor cor:KM:CommutatorWidth
+  /CLUSTER/group/cf0809/Rank1isomKM.tex): Cor cor:KM:CommutatorWidth
   (TeX l.262-267) and Cor cor:KM:simple (TeX l.292-295, "infinite family of pairwise
   non-isomorphic finitely presented simple groups ... infinite commutator width"),
   presented there as answering Bardakov, Kourovka Problem 14.13.

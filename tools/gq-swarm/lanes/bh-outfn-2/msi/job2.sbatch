@@ -4,8 +4,8 @@
 #SBATCH --mem 8G
 #SBATCH --time 20:00
 #SBATCH -J bhoutfn2b
-#SBATCH -o /projects/standard/hsiehph/sauer354/bh-outfn-2/job2-%j.out
-cd /projects/standard/hsiehph/sauer354/bh-outfn-2 || exit 1
+#SBATCH -o /CLUSTER/group/bh-outfn-2/job2-%j.out
+cd /CLUSTER/group/bh-outfn-2 || exit 1
 PY=/usr/bin/python3.11
 $PY -c 'import py_compile; py_compile.compile("density.py", doraise=True)' || exit 2
 $PY density.py 2 20000 90 dens2.json 24

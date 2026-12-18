@@ -5,7 +5,7 @@
 # Lane gq-nv-obstruct, 2026-09-18. MSI only; single core; each call <= 10 min.
 # Usage: bash recur_flat.sh FROM        (1-based line of s63_flat32m.txt; output appended to s63_recur_flat.out)
 set -u
-cd /projects/standard/hsiehph/sauer354/gqsrc/gq-nv-obstruct
+cd /CLUSTER/group/gqsrc/gq-nv-obstruct
 FROM=$1; i=0; S=$(date +%s); mkdir -p s63_rf
 while read -r line; do
   i=$((i + 1)); [ $i -lt $FROM ] && continue

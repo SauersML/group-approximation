@@ -162,7 +162,7 @@ class Master:
         self.facts = [(n, k, o) for n in range(NL) for k in FREE[n] for o in FOUT[n]]
         self.kind = "dfs"
         try:
-            sys.path.append("/projects/standard/hsiehph/sauer354/.local/lib/python3.10/site-packages")
+            sys.path.append("/CLUSTER/group/.local/lib/python3.10/site-packages")
             import z3
             self.z3 = z3
             self.v = {f: z3.Bool("x_%d_%s_%d_%d_%s" % (f[0], f[1][0], f[1][1], f[2][0], f[2][1])) for f in self.facts}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
 E=$GQ/work/bh-pal-integrate/scratch/errindex-3c8b417428.txt
-cd /Users/user/nonsofic_existence || exit 2
+cd /MAC/home/nonsofic_existence || exit 2
 grep -oE 'GroupApproximation/BooneHigman/Metabelian/[A-Za-z0-9_/]+\.lean' $E | sort -u | while read -r p; do
   first=$(grep -m1 -F "$p" $E | sed "s|error: $p:||" | cut -c1-110)
   n=$(grep -cF "$p" $E)

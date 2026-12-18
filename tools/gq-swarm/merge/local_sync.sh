@@ -5,8 +5,8 @@
 #   exact disk content is saved on main under wip/sync-*/disk/, restore main's copy (tracked) or remove it (untracked).
 #   Every other local edit stays.  DO=1 applies; otherwise it prints the plan.
 set -uo pipefail
-REPO=/Users/user/nonsofic_existence
-S=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/merge
+REPO=/MAC/home/nonsofic_existence
+S=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/merge
 DO=${DO:-0}
 cd "$REPO" || exit 1
 die() { unset GIT_INDEX_FILE; echo "ABORT: $*" >&2; exit 1; }

@@ -6,7 +6,7 @@ per pass and never alongside other heavy work.
 **Each pass:**
 1. `git log origin/main` for gq landings (see `$GQ/state/landed.log`); list which gq nodes are not in the shared checkout
    yet, since `bin/cairn check` reads the checkout.
-2. `bin/cairn check` once in /Users/user/nonsofic_existence; triage any errors or warnings on gq nodes (bad ids,
+2. `bin/cairn check` once in /MAC/home/nonsofic_existence; triage any errors or warnings on gq nodes (bad ids,
    missing `distinct_from`, dangling requires/targets/artifacts).
 3. Fix lint by relanding corrected copies through `$GQ/gqland.sh gq-integrate …` with `GQ_BASE=<sha>`.
 4. Wire routes to `gl-n-q-embeds-in-fp-simple-group` wherever lanes forgot to.

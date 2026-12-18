@@ -1,9 +1,9 @@
 #!/bin/bash
 # Lock-free check of the edited Palomar BH solution against the shared warm build (writes only private files).
-W=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq/work/bh-pal-steinberg
-PD=/projects/standard/hsiehph/sauer354/gqsrc/bh-pal-steinberg/palcheck
-REMOTE=/projects/standard/hsiehph/sauer354/nonsofic_existence
-MSI=/Users/user/msi-node/msi
+W=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq/work/bh-pal-steinberg
+PD=/CLUSTER/group/gqsrc/bh-pal-steinberg/palcheck
+REMOTE=/CLUSTER/group/nonsofic_existence
+MSI=/MAC/home/msi-node/msi
 timeout 60 $MSI "rm -rf $PD && mkdir -p $PD/src/Palomar $PD/olean/Palomar && echo SENTINEL_MK" < /dev/null | tail -1
 timeout 60 $MSI put $W/Palomar/BooneHigmanSolution.lean $PD/src/Palomar/BooneHigmanSolution.lean < /dev/null > /dev/null || { echo PUTFAIL1; exit 1; }
 timeout 60 $MSI put $W/scripts/PalomarBooneHigmanAxioms.lean $PD/src/PalomarBooneHigmanAxioms.lean < /dev/null > /dev/null || { echo PUTFAIL2; exit 1; }

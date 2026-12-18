@@ -34,7 +34,7 @@ Status: done.
 - Product closure and (JE) now rest on Khanh's preprint plus recalled classical inputs; no unrefereed open step is known.
 
 ## Batch 4
-- Khanh arXiv:2609.08428v1, read at source (MSI `/scratch.global/sauer354/bhrefmisc/khanh/`): PASS. At p = 2 the inputs are used as stated. At odd p, Thm 2.2 and Lem 2.4 are also transfers; the (T1)/(T2) bookkeeping is now corrected, and every char-2 point was checked. Khanh is credited on the audit and host nodes.
+- Khanh arXiv:2609.08428v1, read at source (MSI `/CLUSTER/scratch/bhrefmisc/khanh/`): PASS. At p = 2 the inputs are used as stated. At odd p, Thm 2.2 and Lem 2.4 are also transfers; the (T1)/(T2) bookkeeping is now corrected, and every char-2 point was checked. Khanh is credited on the audit and host nodes.
 - Thompson T one-word basis (7a4b5cb7a): PASS, including the squeeze step.
 
 ## Batch 5 (d1a5012563, wording fix after it)

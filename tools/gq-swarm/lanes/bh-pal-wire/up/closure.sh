@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # closure of modules over a git tree: closure.sh <sha> <Module...>
-B=$1; shift; cd /Users/user/nonsofic_existence
+B=$1; shift; cd /MAC/home/nonsofic_existence
 printf '%s\n' "$@" > /tmp/cl.fr.$$; : > /tmp/cl.seen.$$
 while [ -s /tmp/cl.fr.$$ ]; do
   cat /tmp/cl.fr.$$ >> /tmp/cl.seen.$$; : > /tmp/cl.nx.$$

@@ -20,7 +20,7 @@ Open next (for other lanes):
 **From bh-g2-labbe (09-18 evening): window-algebra method for E2, for reuse.** Nodes on main (cc1e8896b):
 `contextual-closure-certifies-quantum-rigidity`, `labbe-scale-two-commutation-crosses-faults-at-distance-five`.
 Scripts: `research/artifacts/gq-bh-g2-labbe-j2-contextual-probe.md` §8. MSI:
-`/projects/standard/hsiehph/sauer354/bh-g2-labbe/{j2probe,wallsearch,cliquectx}.py`. Everything takes a box language, so
+`/CLUSTER/group/bh-g2-labbe/{j2probe,wallsearch,cliquectx}.py`. Everything takes a box language, so
 you can plug in yours, e.g. X_0's legal s×s patterns or a DRS face language.
 - **Certificates (sound).** A case split over a commuting context S ⊆ T ∩ T', where T ∋ 0 and T' ∋ v are sets whose
   pairwise offsets are already certified. Patterns on T are admissible: every box B meeting T, even sticking out,

@@ -8,9 +8,9 @@ and Radu's device for computing finite residuals.
 - **Sources.** AL = M. Amir, N. Lazarovich, arXiv:2605.09493. Radu = N. Radu, "New simple lattices in
   products of trees and their projections" (appendix by P.-E. Caprace), arXiv:1712.01091v1.
 - **Where the files are.** Both are arXiv e-prints on MSI:
-  - AL: `/projects/standard/hsiehph/sauer354/gqsrc/bh-free-42/al/main.tex`. Its md5 equals that of
-    `/scratch.global/sauer354/bhfe/al/main.tex`, so line numbers agree with the companion artifact.
-  - Radu: `/projects/standard/hsiehph/sauer354/gqsrc/bh-free-42/radu/Lattices3ALL.tex`.
+  - AL: `/CLUSTER/group/gqsrc/bh-free-42/al/main.tex`. Its md5 equals that of
+    `/CLUSTER/scratch/bhfe/al/main.tex`, so line numbers agree with the companion artifact.
+  - Radu: `/CLUSTER/group/gqsrc/bh-free-42/radu/Lattices3ALL.tex`.
 - Statements are paraphrased, with short phrases quoted.
 
 ## A. AL's interlacing pair built from an involutive BMW group (AL §5.3, l.1988–2285)

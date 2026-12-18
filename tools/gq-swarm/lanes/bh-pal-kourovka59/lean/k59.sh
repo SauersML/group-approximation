@@ -2,8 +2,8 @@
 # Lane scratch compiler: private oleans under $R/build, never the shared .lake.
 set -u
 export PATH=$HOME/.elan/bin:$PATH
-R=/projects/standard/hsiehph/sauer354/k1759
-cd /projects/standard/hsiehph/sauer354/nonsofic_existence || exit 1
+R=/CLUSTER/group/k1759
+cd /CLUSTER/group/nonsofic_existence || exit 1
 mkdir -p $R/build/GroupApproximation/Kourovka1759
 for m in "$@"; do
   echo "== $m"

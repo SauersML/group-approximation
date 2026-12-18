@@ -4,7 +4,7 @@
 # Calibrations on the same candidate list: relA c(y) = y^-1 (expected hits, e.g. slides);
 #   relP c(y) = y^2 or y^-2 with y <> 1 (lemma no-nontrivial-germ-is-shift-conjugate-to-a-proper-power predicts 0 hits).
 LoadPackage("rcwa");
-out := OutputTextFile("/projects/standard/hsiehph/sauer354/gqsrc/bh-houghton-presentation/run3.out", false);
+out := OutputTextFile("/CLUSTER/group/gqsrc/bh-houghton-presentation/run3.out", false);
 SetPrintFormattingStatus(out, false);
 P := function(arg) CallFuncList(PrintTo, Concatenation([out], arg, ["\n"])); CallFuncList(Print, Concatenation(arg, ["\n"])); end;
 t0 := Runtime();

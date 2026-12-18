@@ -3,7 +3,7 @@
 # rank by per-type overhead growth (single scanned start), and run the return-time test on the bounded ones.
 # Lane gq-nv-obstruct, 2026-09-18. MSI only; single core; stage argument selects one step (each <= 10 min).
 set -u
-cd /projects/standard/hsiehph/sauer354/gqsrc/gq-nv-obstruct
+cd /CLUSTER/group/gqsrc/gq-nv-obstruct
 case "$1" in
   dedupe)
     cat s63/*.out | grep '^PASS' | awk '{ sig=$0; sub(/.*t:/, "", sig); if (!(sig in seen)) { seen[sig]=1; print } }' > s63_uniq.txt

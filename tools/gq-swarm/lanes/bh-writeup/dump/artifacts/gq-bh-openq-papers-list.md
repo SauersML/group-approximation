@@ -13,7 +13,7 @@ Complements the lists already on main:
 Questions already recorded there are not repeated here.
 
 **Method.** arXiv search API; TeX e-prints fetched on MSI
-(`/projects/standard/hsiehph/sauer354/gqsrc/bh-openq/`); `\begin{question|problem|conjecture}`
+(`/CLUSTER/group/gqsrc/bh-openq/`); `\begin{question|problem|conjecture}`
 environments and "we do not know / remains open / natural to ask" passages
 extracted and read. Wording below is verbatim from the TeX, quoted with its TeX line.
 Papers read with no printed open question in scope:

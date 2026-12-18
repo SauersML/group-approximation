@@ -4,7 +4,7 @@
 # filter: it also counts non-Y types. Lane gq-nv-obstruct, 2026-09-18. MSI only; single core; each call <= 10 min.
 # Usage: bash ygap_all.sh CHUNK | summary
 set -u
-cd /projects/standard/hsiehph/sauer354/gqsrc/gq-nv-obstruct
+cd /CLUSTER/group/gqsrc/gq-nv-obstruct
 N=$(wc -l < s63_all.txt); mkdir -p s63_yg
 if [ "$1" = summary ]; then
   echo "candidates: $N  chunks done: $(grep -l YGAP_DONE s63_yg/*.out | wc -l)"

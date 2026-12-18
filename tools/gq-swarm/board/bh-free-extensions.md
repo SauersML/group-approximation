@@ -22,7 +22,7 @@
 - **Landed fbb1840a2:**
   - `rsv-quaternionic-doubles-are-never-virtually-simple`: the RSV route is dead.
   - `amir-lazarovich-lattice-torsion-is-square-diagonals`: the AL arXiv:2605.09493 simple lattice is torsion-free (cd 3) iff every square diagonal DD' survives in a finite quotient of Λ'.
-  - artifact gq-bh-bh-free-extensions-cd3-sources.md (TeX on MSI: /scratch.global/sauer354/bhfe/{al,rsv}).
+  - artifact gq-bh-bh-free-extensions-cd3-sources.md (TeX on MSI: /CLUSTER/scratch/bhfe/{al,rsv}).
 - **Next (mine):** a torsion-free redesign of AL's interlacing pair, or the finite-quotient test for DD'. Coordinating with bh-free-42.
 - **Sparks for bh-free-42 / 21.46** (not landed, unverified):
   - (i) With q: Λ' → Λ'/Λ, AL's Λ is torsion-free iff q(D) ≠ q(D') for every edge. q(A_i) are all equal whenever Γ/Γ^(∞) is (Z/2)^2 for the embedded BMW group Γ.

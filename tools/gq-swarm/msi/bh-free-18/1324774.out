@@ -159,4 +159,4 @@
   nodes=79500 jumps=39336 depth=9 409s
   nodes=80000 jumps=39593 depth=14 411s
   nodes=80500 jumps=39852 depth=14 413s
-[2026-09-18T15:55:07.683] error: *** JOB 1324774 ON acn14 CANCELLED AT 2026-09-18T15:55:07 DUE to SIGNAL Terminated ***
+[2026-09-18T15:55:07.683] error: *** JOB 1324774 ON NODE CANCELLED AT 2026-09-18T15:55:07 DUE to SIGNAL Terminated ***

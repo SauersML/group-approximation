@@ -4,8 +4,8 @@
 #SBATCH --mem=6G
 #SBATCH --time=00:09:30
 #SBATCH --job-name=bhf54-spinechk
-#SBATCH --output=/projects/standard/hsiehph/sauer354/bh-free-54/%j.out
-cd /projects/standard/hsiehph/sauer354/bh-free-54
+#SBATCH --output=/CLUSTER/group/bh-free-54/%j.out
+cd /CLUSTER/group/bh-free-54
 python3 -c "import ast; [ast.parse(open(f).read()) for f in ('ore.py','spineG.py','revlib.py','spinecheck.py')]; print('syntax ok')"
 python3 - <<'PY'
 import threading, sys, runpy

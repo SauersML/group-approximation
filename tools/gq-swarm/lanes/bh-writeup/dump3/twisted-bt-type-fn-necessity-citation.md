@@ -9,7 +9,7 @@ requires: []
 
 Source: F. Fournier-Facio, X. Wu, M. C. B. Zaremsky, *Abstract twisted Brin--Thompson
 groups*, arXiv:2603.24687v2. Read 2026-09-18 from the PDF text extracted on MSI,
-`/scratch.global/sauer354/bh-reviewer/2603.24687.txt` (line numbers refer to that file).
+`/CLUSTER/scratch/bh-reviewer/2603.24687.txt` (line numbers refer to that file).
 
 - **Definition 1.3, lines 83–91.** "For n ∈ N, we say the action is of type [A_n] if the
   following hold: (i) G is of type F_n. (ii) For any finite T ⊆ S, Stab_G(T) is of type

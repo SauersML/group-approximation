@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Land lane copies that are NEWER than main's last change to the same path (lane mtime > main commit time).
 # The lander's clobber guard refuses any path whose last main change was not this lane's own landing.
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
-cd /Users/user/nonsofic_existence || exit 2
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+cd /MAC/home/nonsofic_existence || exit 2
 T=$GQ/state/unlanded2.tsv; C=$GQ/state/diff-newer.tsv; : > $C
 awk -F'\t' '$1=="DIFF"' $T | while IFS=$'\t' read -r st kind lane p mt; do
   case "$p" in */.!*) continue;; esac

@@ -4,7 +4,7 @@
 # record of THIS lane in $GQ/state/green/<lane>.* (written by gqprobe-lean.sh). If you edit after a green, probe again.
 # Non-Lean paths (research/*.md, artifacts, Palomar json, yaml) need no record.
 set -uo pipefail
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
 LANE=${1:?usage: gqland-lean-green.sh <lane> <msgfile> <path...>}; MSG=${2:?msgfile}; shift 2
 [ $# -ge 1 ] || { echo "usage: gqland-lean-green.sh <lane> <msgfile> <path...>"; exit 2; }
 for p in "$@"; do

@@ -14,7 +14,7 @@ distinct_from:
 
 **The printed question.** Cornulier--Guyot--Pitsch, *On the isolated points
 in the space of groups*, arXiv:math/0511714, read on 2026-09-13 from the TeX
-source on MSI (`/scratch.global/sauer354/bh-isolated/math_0511714.tex`). It is
+source on MSI (`/CLUSTER/scratch/bh-isolated/math_0511714.tex`). It is
 the fourth `question` environment, lines 828–834, verbatim:
 
 > "Does every finitely generated group with solvable word problem embed into

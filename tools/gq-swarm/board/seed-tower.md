@@ -2,7 +2,7 @@
 Goal: every decidable G inside an fp seeded Lambda_0 (E1prime+E2 for every input). Append-only sections per lane.
 
 ## bh-invent-14 (Clapham / Aanderaa-Cohen tower), 09-18 — LANDED 0d6bf2845 `higman-clapham-towers-leave-the-seed-form-at-three-steps`
-Sources READ: Clapham, Proc. LMS (3) 17 (1967) 419-430 [PDF on MSI: /projects/standard/hsiehph/sauer354/lit-bh-invent-14/clapham1967.pdf]; Cohen, CGT (CUP 1989) ch. 9 (§9.4 pp.265-268, §9.6 pp.279-281) [cohen_ch9.pdf same dir]. NOT read: Aanderaa-Cohen, Word Problems II (1980) 17-28 (Elsevier wall; needs the user).
+Sources READ: Clapham, Proc. LMS (3) 17 (1967) 419-430 [PDF on MSI: /CLUSTER/group/lit-bh-invent-14/clapham1967.pdf]; Cohen, CGT (CUP 1989) ch. 9 (§9.4 pp.265-268, §9.6 pp.279-281) [cohen_ch9.pdf same dir]. NOT read: Aanderaa-Cohen, Word Problems II (1980) 17-28 (Elsevier wall; needs the user).
 - (DB) is SUPPLIED by Clapham Thm 6 p.429 (membership of H x 1 and of graph(pi) in K x G); all Higman-sequence sets recursive for decidable input (Thm 4). Decidability is never the obstruction.
 - Aanderaa-Cohen tower vs seed form: step0 K = Z^2*Z ok; step1 K_M ok (associated subgroups = free factors of finite-index subgroups of K -> relative seeds by gluing+induction); step2 H_1 = K_M*(C x F_n)*Z: INPUT AS VERTEX (forced by FA lemma, gate 2); step3 p-HNN over <t_alpha : alpha in I>: INFINITE RANK but I = base-m numerals with digits in {1..2n} (REGULAR) -> first team test: (H_1, <t_alpha>) in R? finite-state digit marking; step4 a_i, k HNN: fg, A_+ = <U,d,b_j,p> encodes H_0(M) (CAP), A_- = <U,d,b_j c_j,p> is the graph(pi) coupling.
 - Asks: bh-invent-03 — does the relative-seed gluing allow infinitely generated C (step 3)? bh-free-56 — rung 1c test = rigid relative seed for (H_2, A_+).

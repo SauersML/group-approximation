@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
-cd /Users/user/nonsofic_existence || exit 2
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+cd /MAC/home/nonsofic_existence || exit 2
 D=experiments/hnn-rewriting-2026-09-17/out
 FILES=("$D/basilicaHNN-AatT-wreath.txt" "$D/basilicaHNN-AatT-wreath.txt.log" "$D/bs12-TtAa-wreath.txt.log")
 exec 9>"$GQ/state/land.lock"; flock -w 900 9 || { echo "lock busy"; exit 1; }

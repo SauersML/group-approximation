@@ -1,6 +1,6 @@
 # GL_n(Q) swarm (gq), 2026-09-17 — lane rules
 
-`GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq`
+`GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq`
 
 ## 0. You are a lane, not the coordinator
 You are lane `<your name>`. The coordinator is `team-lead`; its SendMessage address is `main` (use `team-lead` only if `main` fails). Do not write fleet summaries, do not send rule
@@ -30,9 +30,9 @@ Root `gl-n-q-embeds-in-fp-simple-group` (landed 2598812b3; read it first):
   arXiv:2407.03149); Kojima–Sheng Q ≤ 2V; Mikaelian's explicit Higman embedding of Q.
 
 ## 2. Read Cairn first (user order), cheaply
-- Read nodes with the Read tool at `/Users/user/nonsofic_existence/research/<id>.md` (checkout = main as of
-  09-17 afternoon) or `git -C /Users/user/nonsofic_existence show origin/main:research/<id>.md` for newer files.
-  Search with the Grep/Glob tools over `/Users/user/nonsofic_existence/research`, or `git grep` on origin/main.
+- Read nodes with the Read tool at `/MAC/home/nonsofic_existence/research/<id>.md` (checkout = main as of
+  09-17 afternoon) or `git -C /MAC/home/nonsofic_existence show origin/main:research/<id>.md` for newer files.
+  Search with the Grep/Glob tools over `/MAC/home/nonsofic_existence/research`, or `git grep` on origin/main.
 - Before inventing anything, read the nodes nearest your approach, their `## Attempts`, and any
   `research/artifacts/*` they cite. Starting points: `type-a-action-gives-boone-higman-for-subgroups`,
   `boone-higman-type-a-class-closed-under-finite-extensions`,
@@ -47,7 +47,7 @@ Root `gl-n-q-embeds-in-fp-simple-group` (landed 2598812b3; read it first):
 - **NEVER run `bin/cairn`, `bin/cairn-live`, python, lean, lake, latex, or any computation locally.** One
   `bin/cairn search` costs 524 MB; seventy of them crash the machine. `gq-integrate` alone may run `bin/cairn check`.
 - **Never `git fetch`** (the lander keeps `origin/main` fresh). Never `git worktree`, `stash`, `reset`, `checkout`,
-  `commit`, `push`, `add`, or any write to `/Users/user/nonsofic_existence`. Never read multi-page PDFs locally:
+  `commit`, `push`, `add`, or any write to `/MAC/home/nonsofic_existence`. Never read multi-page PDFs locally:
   use arXiv abs/HTML pages via WebFetch.
 - Allowed: Read, Grep, Glob, `git show/log/grep/cat-file` (read-only), Write/Edit inside `$GQ/work/<lane>/` and
   `$GQ/board/<lane>.md`, WebSearch/WebFetch, SendMessage, and `$GQ/gqland.sh`.
@@ -127,7 +127,7 @@ emails anywhere, clobbering someone else's edit. Never write model names or ids 
 - Lean lander: `$GQ/gqland-lean.sh <lane> <msgfile> <paths>` (same guards as gqland.sh; also allows GroupApproximation/**, GroupApproximation.lean, Palomar/**, scripts/PalomarBooneHigman*.lean, scripts/check_palomar_submission.py, formalization.yaml, lakefile.lean). Land Lean ONLY after a GREEN trusted MSI build of the affected modules via scripts/remote-build.sh (fleet mutex); an unmutexed or stale build is not evidence. Read memory: msi-build-workflow, fleet-mutex-only-remote-build, root-docstring-import-trap, cyclecheck-preflight, stale-artifact-trap, memory-index-lean-gotchas, submission-metadata-one-config-american-no-md-refs, lix-palomar-submission-2026-09-10, formalization-yaml-has-six-sections-we-skipped.
 - No sorry, no new axioms, no local builds. Submission surface: American English, no research/*.md references, credit wording "under the user's direction", human names only in authors/maintainers.
 - NEVER put `python3` in any command, even a no-op: a bare `python3 -` blocks on stdin and hangs your tool call (09-18: several lanes hit this). Edit files with the Edit/Write tools or plain sed/awk/heredocs.
-- MSI (USER 09-18 ~10:10): use the `msi` wrapper. Fast-signal jobs only, with no job spam and no very long runs; if something is slow, fix speed or the iteration strategy. Kill your own unused, hung or outdated jobs, and never touch other users' jobs. sioux = acn112 + acl42 (128 cores, 503 GiB, shared): direct ssh or `sbatch --partition=sioux --nodelist=...`; other SLURM partitions are fine too. Never oversubscribe or use all the CPUs. Use /projects/standard or scratch, never /users/0 and never /tmp or other RAM dirs (/tmp there is RAM tmpfs) for builds or storage. `--output` goes on shared storage. Always use the existing warm caches and builds. Nothing heavy locally; emitting and reading ASM/IR/PTX locally is fine.
+- MSI (USER 09-18 ~10:10): use the `msi` wrapper. Fast-signal jobs only, with no job spam and no very long runs; if something is slow, fix speed or the iteration strategy. Kill your own unused, hung or outdated jobs, and never touch other users' jobs. PARTITION = NODE + acl42 (128 cores, 503 GiB, shared): direct ssh or `sbatch --partition=PARTITION --nodelist=...`; other SLURM partitions are fine too. Never oversubscribe or use all the CPUs. Use /projects/standard or scratch, never /users/0 and never /tmp or other RAM dirs (/tmp there is RAM tmpfs) for builds or storage. `--output` goes on shared storage. Always use the existing warm caches and builds. Nothing heavy locally; emitting and reading ASM/IR/PTX locally is fine.
 
 ## INSIGHT FIRST (USER ORDER 09-18 10:48)
 User: "make sure we extract insights to beautifully solve general BH not just mindless cexample spam. we want to do powerful learns that help us solve fully".
@@ -179,8 +179,8 @@ User: "make sure agents are formalizing entire manuscript in Lean for simple kaz
   - bh-pal-surface owns Palomar/BooneHigman*, Palomar/comparator-boone-higman.json, scripts/PalomarBooneHigman*, formalization.yaml; other lanes send it statements and never edit its files;
   - T4 (lean-eval higman_infinite_simple) is OUT: not our result.
 - NEVER stop, kill or TaskStop a background task or process that you did not start yourself in this lane, even if you see its ID in your inherited context. The coordinator's sync loop and other lanes' gqprobe-lean.sh runs are not yours (09-18 14:47: a lane's cleanup killed both). Kill only MSI jobs whose names or paths you created.
-- MSI COMPUTE (09-18 ~14:55: a lane ran 16 unpinned processes on the shared node acn112, load ~165, and another team had to re-pin them). Anything beyond one core or a few minutes goes through SLURM: `sbatch -p msismall -c <=16 --time=<=01:00:00 --output=/projects/standard/hsiehph/sauer354/<lane>/%j.out`. Never run multi-process compute directly on acn112 or acl42. Lean builds only through gqprobe-lean.sh, which is pinned and serialized.
-- MSI STORAGE (09-18 ~15:45): the hsiehph quotas are at 98% (/projects) and 96% (/scratch.global), and a cleanup agent is deleting stale sauer354 files. Write small outputs only, delete your own scratch when you finish, and never copy the warm .lake. The live dirs (nonsofic_existence, gq-slurm, .elan, bh-free-18) are on the keep-list; tell team-lead if you need another dir kept.
+- MSI COMPUTE (09-18 ~14:55: a lane ran 16 unpinned processes on the shared node NODE, load ~165, and another team had to re-pin them). Anything beyond one core or a few minutes goes through SLURM: `sbatch -p msismall -c <=16 --time=<=01:00:00 --output=/CLUSTER/group/<lane>/%j.out`. Never run multi-process compute directly on NODE or acl42. Lean builds only through gqprobe-lean.sh, which is pinned and serialized.
+- MSI STORAGE (09-18 ~15:45): the GROUP quotas are at 98% (/projects) and 96% (/scratch.global), and a cleanup agent is deleting stale USER files. Write small outputs only, delete your own scratch when you finish, and never copy the warm .lake. The live dirs (nonsofic_existence, gq-slurm, .elan, bh-free-18) are on the keep-list; tell team-lead if you need another dir kept.
 - gqprobe-lean.sh is now v2: it syncs by checksum (fast) and builds as a SLURM job on msismall (-c 16), polling until done. Same interface. PROBE DEFERRED means MSI contact was lost, so check before re-probing.
 
 ## EVERYTHING ON MAIN, RED OK; CAIRN FIX GRAPH (USER ORDER 09-18 ~16:10)

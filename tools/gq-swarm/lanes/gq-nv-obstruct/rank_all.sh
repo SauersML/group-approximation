@@ -5,7 +5,7 @@
 # Usage: bash rank_all.sh CHUNK        (CHUNK = 0, 1, ...; prints NOCHUNK past the end)
 #        bash rank_all.sh summary      (growth histogram over all ranked chunks; writes s63_bounded_all.txt)
 set -u
-cd /projects/standard/hsiehph/sauer354/gqsrc/gq-nv-obstruct
+cd /CLUSTER/group/gqsrc/gq-nv-obstruct
 [ -s s63_all.txt ] || cat s63/*.out | grep '^PASS' > s63_all.txt
 N=$(wc -l < s63_all.txt); mkdir -p s63_rk
 if [ "$1" = summary ]; then

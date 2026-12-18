@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Land every NEW (absent from origin/main) lane file under its own lane name. Red Lean is fine (user order 09-18).
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
-cd /Users/user/nonsofic_existence || exit 2
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+cd /MAC/home/nonsofic_existence || exit 2
 T=$GQ/state/unlanded2.tsv
 for lane in $(awk -F'\t' '$1=="NEW"{print $3}' $T | sort -u); do
   [ "$lane" = team-lead ] && continue

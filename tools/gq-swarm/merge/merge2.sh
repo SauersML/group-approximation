@@ -4,8 +4,8 @@
 #   R   save the four unlanded SK census files from the shared checkout under wip/sync-2026-09-17/disk/
 # A lost push race rebuilds both on the new tip.  Never touches .git/index, HEAD or the working tree.
 set -uo pipefail
-REPO=/Users/user/nonsofic_existence
-S=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/merge
+REPO=/MAC/home/nonsofic_existence
+S=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/merge
 PUSH=${PUSH:-0}
 B1=claude/scale-agents-high-impact-erol9w; P1=28fc55683a6a6de5d5ed6466cb26ef2a7a306dca
 RESCUE=wip/sync-2026-09-17/disk

@@ -3,8 +3,8 @@
 # already-deleted branch whose tip main lacks, and drop stale local refs and dead worktree metadata.
 # DO=1 acts; otherwise it only reports.
 set -uo pipefail
-REPO=/Users/user/nonsofic_existence
-S=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/merge
+REPO=/MAC/home/nonsofic_existence
+S=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/merge
 DO=${DO:-0}
 cd "$REPO" || exit 1
 run() { if [ "$DO" = 1 ]; then "$@"; else echo "WOULD: $*"; fi; }

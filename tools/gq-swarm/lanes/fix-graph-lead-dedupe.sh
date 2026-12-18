@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Merge fix-bh-a's duplicate BH fix nodes into fix-graph-lead's, and mark theirs superseded (text only).
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
 W=$GQ/work/fix-graph-lead; mkdir -p $W/research
-cd /Users/user/nonsofic_existence || exit 2
+cd /MAC/home/nonsofic_existence || exit 2
 BASE=$(git rev-parse refs/remotes/origin/main); echo "$BASE" > $W/GQ_BASE
 : > $W/dedupe-map.tsv
 for f in $(git ls-tree --name-only $BASE research/ | grep '^research/fix-bh-met-'); do

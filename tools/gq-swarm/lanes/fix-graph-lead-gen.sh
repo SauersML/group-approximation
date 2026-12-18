@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Generate Cairn fix nodes for the red modules of the 3c8b417428 trusted build (text generation only).
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
 E=$GQ/work/bh-pal-integrate/scratch/errindex-3c8b417428.txt
 W=$GQ/work/fix-graph-lead; mkdir -p $W/research
-cd /Users/user/nonsofic_existence || exit 2
+cd /MAC/home/nonsofic_existence || exit 2
 RED=$W/red.txt
 grep -oE 'GroupApproximation/[A-Za-z0-9_/]+\.lean' $E | awk '!s[$0]++' > $RED
 slug() { # path -> fix id (<=64 chars)

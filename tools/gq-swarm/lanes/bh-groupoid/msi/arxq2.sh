@@ -1,4 +1,4 @@
-cd /scratch.global/sauer354/bh-groupoid/arxq
+cd /CLUSTER/scratch/bh-groupoid/arxq
 q() { curl -s -A 'Mozilla/5.0' "https://export.arxiv.org/api/query?search_query=$1&start=0&max_results=80&sortBy=submittedDate&sortOrder=descending" -o "$2.xml"; sleep 3; }
 q 'abs:building%20AND%20abs:%22simple%20group%22%20AND%20abs:%22finitely%20presented%22' b2
 q 'abs:%22affine%20building%22%20AND%20abs:%22full%20group%22' b3

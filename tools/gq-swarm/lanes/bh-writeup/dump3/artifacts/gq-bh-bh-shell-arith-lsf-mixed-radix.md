@@ -140,7 +140,7 @@ independent free-product implementation of the enumeration.
 - Inverses, the order of `lambda_x`, and 1000 composition-versus-pointwise checks all passed.
 
 **Runs** (single core, the `msi` wrapper, each at most 10 minutes, about 20 minutes in total; nothing
-left running; files in `/projects/standard/hsiehph/sauer354/gqsrc/bh-shell-arith/`):
+left running; files in `/CLUSTER/group/gqsrc/bh-shell-arith/`):
 
 | run | group | result |
 |---|---|---|

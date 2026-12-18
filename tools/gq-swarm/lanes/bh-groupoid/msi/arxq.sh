@@ -1,4 +1,4 @@
-cd /scratch.global/sauer354/bh-groupoid && mkdir -p arxq && cd arxq
+cd /CLUSTER/scratch/bh-groupoid && mkdir -p arxq && cd arxq
 q() { curl -s -A 'Mozilla/5.0' "http://export.arxiv.org/api/query?search_query=$1&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending" -o "$2.xml"; sleep 3; }
 q 'all:%22Boone-Higman%22' bh
 q 'abs:%22finitely%20presented%20simple%22%20AND%20abs:building' fpsb

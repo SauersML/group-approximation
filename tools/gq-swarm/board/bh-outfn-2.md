@@ -28,4 +28,4 @@ Answer so far: no natural faithful PIP action is known; the only live candidate 
 ## Pass 5 (09-18 ~17:20): rank-3 enumeration (Slurm 1328498, 4.3 min, done; no jobs of mine left)
 Landed 8433f12ef: artifact gq-bh-outfn-2-sphere-normal-coordinates (script plus data) and a computation section on the PIP claim. Rank 2: 15 classes, stable, filled (calibrates). Rank 3: 990 classes by depth 9 and growing, max class rank 8 > 6, top classes filled. Polyhedrality not decided.
 Next: a density test in the largest filled rank-3 class. Glue pieces, keep spheres (tree piece graphs), and count against admissible integral points up to a norm bound (one more short job; needs coordinator OK).
-Note: squeue shows 113 other jobs under sauer354 (not this lane's; not touched).
+Note: squeue shows 113 other jobs under USER (not this lane's; not touched).

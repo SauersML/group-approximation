@@ -4,11 +4,11 @@
 #SBATCH --mem=4G
 #SBATCH --time=00:20:00
 #SBATCH -J gq-bh-pal-surface-gate
-#SBATCH --output=/projects/standard/hsiehph/sauer354/bh-pal-surface/gate-%j.out
+#SBATCH --output=/CLUSTER/group/bh-pal-surface/gate-%j.out
 set -u
-cd /projects/standard/hsiehph/sauer354/bh-pal-surface || exit 3
+cd /CLUSTER/group/bh-pal-surface || exit 3
 PY=""
-for c in /usr/bin/python3.11 /usr/bin/python3.12 /usr/bin/python3.9 $(ls -d /common/software/install/*/*/python*/bin/python3 /projects/standard/hsiehph/sauer354/*/bin/python3 2>/dev/null); do
+for c in /usr/bin/python3.11 /usr/bin/python3.12 /usr/bin/python3.9 $(ls -d /common/software/install/*/*/python*/bin/python3 /CLUSTER/group/*/bin/python3 2>/dev/null); do
   [ -x "$c" ] || continue
   if "$c" -c 'import sys, yaml; assert sys.version_info >= (3, 9)' 2>/dev/null; then PY=$c; break; fi
 done

@@ -1,6 +1,6 @@
 #!/bin/bash
 # For each fetched paper, print question/problem/conjecture environments and "open" sentences with TeX line numbers.
-cd /projects/standard/hsiehph/sauer354/gqsrc/bh-openq/hunt2
+cd /CLUSTER/group/gqsrc/bh-openq/hunt2
 out=extract2.txt; : > $out
 for d in src_*; do
   id=${d#src_}

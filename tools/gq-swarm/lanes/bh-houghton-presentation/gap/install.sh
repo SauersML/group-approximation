@@ -1,7 +1,7 @@
 #!/bin/bash
 # User-space GAP install for lane bh-houghton-presentation (approved by coordinator 09-18).
 set -e
-D=/projects/standard/hsiehph/sauer354/gqsrc/bh-houghton-presentation/gap
+D=/CLUSTER/group/gqsrc/bh-houghton-presentation/gap
 mkdir -p $D && cd $D
 V=4.13.1
 if [ ! -f gap-$V.tar.gz ]; then

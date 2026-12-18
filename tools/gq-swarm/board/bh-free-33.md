@@ -20,7 +20,7 @@ rather than the input side, which is already reduced.
 - AimPL 3.1(c), fp simple group of commutator width >= 2: already ANSWERED on main via
   Caprace–Fujiwara (`fp-simple-group-with-commutator-width-at-least-two`); I re-read
   arXiv:0809.0470 TeX (Cor `cor:KM:simple`, answering Kourovka 14.13) before finding the node.
-  Source at /projects/standard/hsiehph/sauer354/gqsrc/bh-free-33/cf.tex.
+  Source at /CLUSTER/group/gqsrc/bh-free-33/cf.tex.
 - "BH reduces to a computable sequence of single groups, one per exact Dehn bound":
   blocked, and already documented. Exact-bound classes D_f have uniformly solvable WP but are
   co-c.e., not c.e., so part 2 of `common-decidable-hosts-iff-uniform-word-problem` does not

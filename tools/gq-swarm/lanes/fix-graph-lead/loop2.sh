@@ -11,9 +11,9 @@
 #  B. At most every 45 min, if no request of this lane is in flight: probe the OPEN modules whose main bytes changed
 #     since they were last seen red (one background gqprobe-lean.sh request, empty overlay).
 set -uo pipefail
-GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
-W=$GQ/work/fix-graph-lead; B=$GQ/board/FIX-GRAPH.md; PQ=$GQ/state/pq; REPO=/Users/user/nonsofic_existence
-MSI=/Users/user/msi-node/msi; PHOME=/projects/standard/hsiehph/sauer354
+GQ=/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
+W=$GQ/work/fix-graph-lead; B=$GQ/board/FIX-GRAPH.md; PQ=$GQ/state/pq; REPO=/MAC/home/nonsofic_existence
+MSI=/MAC/home/msi-node/msi; PHOME=/CLUSTER/group
 LOG=$W/loop.log; SEEN=$W/seen-results.txt; LAST=$W/last-red-blob.tsv; LASTPROBE=$W/last-probe-epoch
 touch $SEEN $LAST; : > $W/overlay.files; [ -f $LASTPROBE ] || echo 0 > $LASTPROBE
 cd $REPO || exit 2

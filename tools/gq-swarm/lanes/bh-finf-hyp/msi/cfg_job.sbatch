@@ -4,10 +4,10 @@
 #SBATCH -c 4
 #SBATCH --mem=12G
 #SBATCH --time=00:20:00
-#SBATCH -o /projects/standard/hsiehph/sauer354/bh-finf-hyp/cfg-%j.out
-#SBATCH -e /projects/standard/hsiehph/sauer354/bh-finf-hyp/cfg-%j.err
+#SBATCH -o /CLUSTER/group/bh-finf-hyp/cfg-%j.out
+#SBATCH -e /CLUSTER/group/bh-finf-hyp/cfg-%j.err
 set -u
-cd /projects/standard/hsiehph/sauer354/bh-finf-hyp || exit 1
+cd /CLUSTER/group/bh-finf-hyp || exit 1
 PY=/usr/bin/python3.11
 [ -x "$PY" ] || PY=$(command -v python3)
 echo "host $(hostname) python $PY start $(date)"

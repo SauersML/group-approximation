@@ -7,7 +7,7 @@ Landed b5c7787d69: Referee sections on four nodes.
 - minimal-free-sft-overgroups-via-storage-column-free-subshifts
 
 Source read: Durand–Romashchenko arXiv:1802.01461 (TeX v4, on MSI at
-/projects/standard/hsiehph/sauer354/bh-ref-e1-b/src/arxiv-4.tex), §3.2 (p1)–(p4), Cases 1–3, the
+/CLUSTER/group/bh-ref-e1-b/src/arxiv-4.tex), §3.2 (p1)–(p4), Cases 1–3, the
 slot frame, §4.1 letter delegation, and minimal-simulation Claims 1–5.
 
 Verdicts:
