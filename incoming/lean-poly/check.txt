@@ -1,4 +1,0 @@
-# lean-poly, 2026-12-18T02:06Z: The bridge to the statement of the conjecture: for the orientals of the library, the inclusion is left Quillen and not a Quillen equivalence
-GroupApproximation.StrictCat.Poly.BridgeSSet GeneralSimpson.SSSet.horn_eq GeneralSimpson.SSSet.fibrant_iff_kan GeneralSimpson.SSSet.acyclic_of_trivFib
-GroupApproximation.StrictCat.Poly.BridgePoly GeneralSimpson.Polygraph.anodyne_toLib_iff GeneralSimpson.Polygraph.fibrant_toLib_iff GeneralSimpson.Polygraph.acyclicFib_ofLib
-GroupApproximation.StrictCat.Poly.OrientalsQuillen GeneralSimpson.isRightAdjoint_R GeneralSimpson.isQuillenPair_R GeneralSimpson.not_conjecture641 GeneralSimpson.quillenPair_and_not_conjecture641

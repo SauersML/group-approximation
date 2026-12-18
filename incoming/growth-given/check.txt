@@ -1,6 +1,0 @@
-# growth-given, 2026-12-18T02:27Z: Growth: theorem B as a library of its own, given that the exclusion process converges
-GrowthGivenExclusion
-GrowthGivenExclusion.MainLimit GroupApproximation.Growth.sameLimit
-GrowthGivenExclusion.OneParameter GroupApproximation.Growth.hasLimit_all GroupApproximation.Growth.hasLimit_exclusions GroupApproximation.Growth.exclusionLimit_of_one
-GrowthGivenExclusion.AnyStartMain GroupApproximation.Growth.Law.same_limit_controlled GroupApproximation.Growth.Law.same_limit_walks
-GrowthGivenExclusion.Relative
