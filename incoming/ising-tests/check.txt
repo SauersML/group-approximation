@@ -1,2 +1,0 @@
-# ising-tests, 2026-12-17T20:53Z: Trial build: tests of the definitions of the cold Ising package on small cases
-GroupApproximation.Ising.ModelTests ColdIsingPlusStart.ModelTests.gibbs_reversible ColdIsingPlusStart.ModelTests.sum_lawAt ColdIsingPlusStart.ModelTests.torus_one_minus ColdIsingPlusStart.ModelTests.unequalPairs_one_minus ColdIsingPlusStart.ModelTests.mem_tower

@@ -143,13 +143,16 @@ theorem measurableSet_exists_rung {Y : Type*} [MeasurableSpace Y] (e : E) {Q : Y
     MeasurableSet {p : Y × (E → Reading) | ∃ v, Rung p.2 e v ∧ Q p.1 v} := by
   have h1 : Measurable fun p : Reading × Y ↦ ∃ i, Q p.2 (p.1.2 i) := by
     refine measurable_rings_prod fun k ↦ ?_
-    have h2 : Measurable fun p : (Fin k → ℝ) × Y ↦ ∃ i, Q p.2 (p.1 i) :=
-      Measurable.exists fun i ↦ measurableSet_setOf.1
-        ((measurable_snd.prodMk ((measurable_pi_apply i).comp measurable_fst)) hQ)
+    have h2 : Measurable fun p : (Fin k → ℝ) × Y ↦ ∃ i, Q p.2 (p.1 i) := by
+      refine Measurable.exists fun i ↦ measurableSet_setOf.1 ?_
+      have h3 : Measurable fun p : (Fin k → ℝ) × Y ↦ (p.2, p.1 i) :=
+        measurable_snd.prodMk ((measurable_pi_apply i).comp measurable_fst)
+      exact h3 hQ
     exact h2
-  have h2 : MeasurableSet {p : Y × (E → Reading) | ∃ i, Q p.1 ((p.2 e).2 i)} :=
-    measurableSet_setOf.2
-      (h1.comp (((measurable_pi_apply e).comp measurable_snd).prodMk measurable_fst))
+  have h2 : MeasurableSet {p : Y × (E → Reading) | ∃ i, Q p.1 ((p.2 e).2 i)} := by
+    have h3 : Measurable fun p : Y × (E → Reading) ↦ (p.2 e, p.1) :=
+      ((measurable_pi_apply e).comp measurable_snd).prodMk measurable_fst
+    exact measurableSet_setOf.2 (h1.comp h3)
   have h3 : {p : Y × (E → Reading) | ∃ v, Rung p.2 e v ∧ Q p.1 v} =
       {p : Y × (E → Reading) | ∃ i, Q p.1 ((p.2 e).2 i)} := by
     ext p
@@ -228,9 +231,9 @@ theorem ring_induction (Λ : Finset E) (ω : E → Reading) {motive : ℝ × Boo
       intro c hc
       refine h c fun e he v hv hb ↦ ih _ ?_
       have h1 : rungs Λ (v, false) ω ⊂ rungs Λ c ω := by
-        refine (ssubset_iff_of_subset fun w hw ↦ ⟨hb.trans hw.1, hw.2⟩).2
-          ⟨v, ⟨hb, e, he, hv⟩, fun h2 ↦ ?_⟩
-        exact lt_irrefl v (before_false.1 h2.1)
+        have h2 : rungs Λ (v, false) ω ⊆ rungs Λ c ω := fun w hw ↦ ⟨hb.trans hw.1, hw.2⟩
+        refine (ssubset_iff_of_subset h2).2 ⟨v, ⟨hb, e, he, hv⟩, fun h3 ↦ ?_⟩
+        exact lt_irrefl v (before_false.1 h3.1)
       have h2 := ncard_lt_ncard h1 (finite_rungs Λ c ω)
       omega
   exact key _ c le_rfl

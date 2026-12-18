@@ -173,9 +173,10 @@ theorem IsState.balance [Countable E] (hν : ∀ e t, ν e {t} = 0) (hY : IsStat
         integral_finsetSum _ fun e _ ↦ (integral_ring_sum ν e (h1 e) (h3 e)).1
     _ = ∑ e ∈ Λ, ∫ v, (Ioc s t).indicator (meanGain ν mv Y G W e) v ∂ν e := by
         refine Finset.sum_congr rfl fun e _ ↦ (integral_ring_sum ν e (h1 e) (h3 e)).2.trans ?_
-        rw [integral_prod _ (Integrable.of_bound (h1 e).aestronglyMeasurable ((B + B) * C)
-          (Eventually.of_forall fun z ↦ h3 e z.1 z.2))]
-        exact integral_congr_ae (Eventually.of_forall fun v ↦ h6 e v)
+        have h7 := integral_prod (μ := ν e) (ν := field ν) _
+          (Integrable.of_bound (h1 e).aestronglyMeasurable ((B + B) * C)
+            (Eventually.of_forall fun z ↦ h3 e z.1 z.2))
+        exact h7.trans (integral_congr_ae (Eventually.of_forall fun v ↦ h6 e v))
 
 /-! ### The clocks of a rule -/
 
@@ -274,8 +275,8 @@ theorem IsState.martingale [DecidableEq J] [Countable J] (hR : R.Nonneg)
       refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ ↦ ?_)
       rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (hR j)]
       exact mul_le_mul_of_nonneg_left (h6 j _ _) (hR j)
-  have h9 : ∫ ω, ∫ r in Ioc s t,
-      ∑ j ∈ A, R.rate j * gain (fun e : J × ℕ ↦ R.move e.1) Y G W true (j, 0) r ω ∂field (times R) =
+  have h9 : ∫ ω, (∫ r in Ioc s t,
+      ∑ j ∈ A, R.rate j * gain (fun e : J × ℕ ↦ R.move e.1) Y G W true (j, 0) r ω) ∂field (times R) =
       ∑ j ∈ A, R.rate j *
         ∫ v in s..t, meanGain (times R) (fun e : J × ℕ ↦ R.move e.1) Y G W (j, 0) v := by
     refine (integral_integral_swap h8).trans ?_
@@ -283,18 +284,22 @@ theorem IsState.martingale [DecidableEq J] [Countable J] (hR : R.Nonneg)
         ∑ j ∈ A, R.rate j * gain (fun e : J × ℕ ↦ R.move e.1) Y G W true (j, 0) r ω ∂field (times R) =
         ∑ j ∈ A, R.rate j * meanGain (times R) (fun e : J × ℕ ↦ R.move e.1) Y G W (j, 0) r := by
       intro r
-      rw [integral_finsetSum]
-      · exact Finset.sum_congr rfl fun j _ ↦ integral_const_mul _ _
-      · intro j _
-        exact (Integrable.of_bound ((h5 j).comp measurable_prodMk_left).aestronglyMeasurable
-          ((B + B) * C) (Eventually.of_forall fun ω ↦ h6 j r ω)).const_mul _
-    refine (integral_congr_ae (Eventually.of_forall h10)).trans ?_
-    rw [integral_finsetSum]
-    · refine Finset.sum_congr rfl fun j _ ↦ ?_
-      rw [integral_const_mul, intervalIntegral.integral_of_le hst]
-    · intro j _
-      exact (Integrable.of_bound (h2 j).aestronglyMeasurable ((B + B) * C)
-        (Eventually.of_forall fun v ↦ h3 j v)).const_mul _
+      have hi : ∀ j, Integrable (fun ω ↦ gain (fun e : J × ℕ ↦ R.move e.1) Y G W true (j, 0) r ω)
+          (field (times R)) := fun j ↦ by
+        have hm : Measurable fun ω ↦ gain (fun e : J × ℕ ↦ R.move e.1) Y G W true (j, 0) r ω :=
+          (h5 j).comp measurable_prodMk_left
+        exact Integrable.of_bound hm.aestronglyMeasurable ((B + B) * C)
+          (Eventually.of_forall fun ω ↦ h6 j r ω)
+      exact Eq.trans (integral_finsetSum A fun j _ ↦ (hi j).const_mul (R.rate j))
+        (Finset.sum_congr rfl fun j _ ↦ integral_const_mul _ _)
+    have hi : ∀ j, Integrable (meanGain (times R) (fun e : J × ℕ ↦ R.move e.1) Y G W (j, 0))
+        (volume.restrict (Ioc s t)) := fun j ↦
+      Integrable.of_bound (h2 j).aestronglyMeasurable ((B + B) * C)
+        (Eventually.of_forall fun v ↦ h3 j v)
+    refine Eq.trans (integral_congr_ae (Eventually.of_forall h10)) ?_
+    refine Eq.trans (integral_finsetSum A fun j _ ↦ (hi j).const_mul (R.rate j))
+      (Finset.sum_congr rfl fun j _ ↦ ?_)
+    rw [integral_const_mul, intervalIntegral.integral_of_le hst]
   have h11 : ∀ ω, (G (Y (t, true) ω) - G (Y (s, true) ω) -
       ∫ r in s..t, ∑ j ∈ A, part R j G (Y (r, true) ω)) * W ω =
       (G (Y (t, true) ω) - G (Y (s, true) ω)) * W ω - ∫ r in Ioc s t,
@@ -314,8 +319,8 @@ theorem IsState.martingale [DecidableEq J] [Countable J] (hR : R.Nonneg)
   have h15 : ∫ ω, ((G (Y (t, true) ω) - G (Y (s, true) ω)) * W ω - ∫ r in Ioc s t,
       ∑ j ∈ A, R.rate j * gain (fun e : J × ℕ ↦ R.move e.1) Y G W true (j, 0) r ω) ∂field (times R) =
       ∫ ω, (G (Y (t, true) ω) - G (Y (s, true) ω)) * W ω ∂field (times R) -
-        ∫ ω, ∫ r in Ioc s t, ∑ j ∈ A,
-          R.rate j * gain (fun e : J × ℕ ↦ R.move e.1) Y G W true (j, 0) r ω ∂field (times R) :=
+        ∫ ω, (∫ r in Ioc s t, ∑ j ∈ A,
+          R.rate j * gain (fun e : J × ℕ ↦ R.move e.1) Y G W true (j, 0) r ω) ∂field (times R) :=
     integral_sub h13 h8.integral_prod_left
   exact (integral_congr_ae (Eventually.of_forall h11)).trans (h15.trans (by rw [h4, h9, sub_self]))
 

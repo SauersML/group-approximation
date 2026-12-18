@@ -1,4 +1,4 @@
-# grow-line, 2026-12-17T21:15Z: Growth: from boxes to the line
+# grow-line, 2026-12-18T01:19Z: Growth: from boxes to the line
 GroupApproximation.Growth.Line.Box GroupApproximation.Growth.Line.exists_agree GroupApproximation.Growth.Line.lineGen_pow_le
 GroupApproximation.Growth.Line.Process GroupApproximation.Growth.Line.hasDerivWithinAt_mean
 GroupApproximation.Growth.Line.BoxesFollow GroupApproximation.Growth.boxesFollow

@@ -30,37 +30,39 @@ abbrev Reading : Type := Σ k : ℕ, (Fin k → ℝ)
 noncomputable def poissonClock (ν : Measure ℝ) : Measure Reading :=
   Measure.sum fun k : ℕ ↦
     (ENNReal.ofReal (Real.exp (-ν.real Set.univ)) / (k.factorial : ℝ≥0∞)) •
-      (Measure.pi fun _ : Fin k ↦ ν).map (Sigma.mk k)
+      (Measure.pi fun _ : Fin k ↦ ν).map (@Sigma.mk ℕ (fun k ↦ Fin k → ℝ) k)
 
 /-! ## The measurable space of readings -/
 
 theorem measurableSet_rings {s : Set Reading} :
-    MeasurableSet s ↔ ∀ k, MeasurableSet ((Sigma.mk k : (Fin k → ℝ) → Reading) ⁻¹' s) := by
+    MeasurableSet s ↔ ∀ k, MeasurableSet (@Sigma.mk ℕ (fun k ↦ Fin k → ℝ) k ⁻¹' s) := by
   constructor
   · intro h k
     exact (MeasurableSpace.measurableSet_iInf.1 h) k
   · intro h
     exact MeasurableSpace.measurableSet_iInf.2 h
 
-theorem measurable_mk (k : ℕ) : Measurable (Sigma.mk k : (Fin k → ℝ) → Reading) :=
+theorem measurable_mk (k : ℕ) : Measurable (@Sigma.mk ℕ (fun k ↦ Fin k → ℝ) k) :=
   fun _ hs ↦ measurableSet_rings.1 hs k
 
-theorem measurableEmbedding_mk (k : ℕ) :
-    MeasurableEmbedding (Sigma.mk k : (Fin k → ℝ) → Reading) where
+theorem measurableEmbedding_mk (k : ℕ) : MeasurableEmbedding (@Sigma.mk ℕ (fun k ↦ Fin k → ℝ) k) where
   injective := sigma_mk_injective
   measurable := measurable_mk k
   measurableSet_image' := by
     intro s hs
+    have h1 : ∀ i, Function.Injective (@Sigma.mk ℕ (fun k ↦ Fin k → ℝ) i) := fun _ ↦ sigma_mk_injective
     rw [measurableSet_rings]
     intro j
     by_cases h : j = k
     · subst h
-      rwa [Set.preimage_image_eq _ sigma_mk_injective]
-    · convert MeasurableSet.empty
-      ext f
-      simp only [Set.mem_preimage, Set.mem_image, Set.mem_empty_iff_false, iff_false]
-      rintro ⟨g, -, hg⟩
-      exact h (congrArg Sigma.fst hg).symm
+      rw [Set.preimage_image_eq _ (h1 _)]
+      exact hs
+    · have h2 : @Sigma.mk ℕ (fun k ↦ Fin k → ℝ) j ⁻¹' (@Sigma.mk ℕ (fun k ↦ Fin k → ℝ) k '' s) = ∅ := by
+        refine Set.eq_empty_of_forall_notMem ?_
+        rintro _ ⟨_, _, hg⟩
+        exact h (congrArg Sigma.fst hg).symm
+      rw [h2]
+      exact MeasurableSet.empty
 
 /-- A function of a reading and of a further variable is measurable if it is so for each number of
 rings. -/
@@ -68,7 +70,7 @@ theorem measurable_rings_prod {Y Z : Type*} [MeasurableSpace Y] [MeasurableSpace
     {f : Reading × Y → Z} (h : ∀ k, Measurable fun p : (Fin k → ℝ) × Y ↦ f (⟨k, p.1⟩, p.2)) :
     Measurable f := by
   intro s hs
-  have key : f ⁻¹' s = ⋃ k, Prod.map (Sigma.mk k : (Fin k → ℝ) → Reading) (id : Y → Y) ''
+  have key : f ⁻¹' s = ⋃ k, Prod.map (@Sigma.mk ℕ (fun k ↦ Fin k → ℝ) k) (id : Y → Y) ''
       ((fun p : (Fin k → ℝ) × Y ↦ f (⟨k, p.1⟩, p.2)) ⁻¹' s) := by
     ext ⟨⟨k, g⟩, y⟩
     simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_image]
@@ -93,7 +95,7 @@ theorem lintegral_poissonClock (ν : Measure ℝ) (f : Reading → ℝ≥0∞) :
       ∑' k, ringWeight ν k * ∫⁻ g : Fin k → ℝ, f ⟨k, g⟩ ∂Measure.pi fun _ ↦ ν := by
   rw [poissonClock, lintegral_sum_measure]
   refine tsum_congr fun k ↦ ?_
-  rw [lintegral_smul_measure, (measurableEmbedding_mk k).lintegral_map]
+  rw [lintegral_smul_measure, (measurableEmbedding_mk k).lintegral_map, smul_eq_mul]
   rfl
 
 theorem ringWeight_succ (ν : Measure ℝ) (k : ℕ) :
@@ -136,14 +138,18 @@ theorem measurable_dropRing (k : ℕ) (i : Fin k) :
   cases k with
   | zero => exact i.elim0
   | succ k =>
-    exact (measurable_mk k).comp (measurable_pi_iff.2 fun j ↦ measurable_pi_apply (i.succAbove j))
+    have h1 : Measurable fun (g : Fin (k + 1) → ℝ) (j : Fin k) ↦ g (i.succAbove j) :=
+      measurable_pi_iff.2 fun j ↦ measurable_pi_apply (i.succAbove j)
+    exact (measurable_mk k).comp h1
 
 theorem lintegral_sum_rings (ν : Measure ℝ) [IsFiniteMeasure ν] (Φ : ℝ → Reading → ℝ≥0∞)
     (hΦ : Measurable (Function.uncurry Φ)) :
     ∫⁻ r, ∑ i : Fin r.1, Φ (r.2 i) (dropRing r i) ∂poissonClock ν =
       ∫⁻ t, ∫⁻ r, Φ t r ∂poissonClock ν ∂ν := by
-  have hsec : ∀ k, Measurable fun p : ℝ × (Fin k → ℝ) ↦ Φ p.1 ⟨k, p.2⟩ := fun k ↦
-    hΦ.comp (measurable_fst.prodMk ((measurable_mk k).comp measurable_snd))
+  have hsec : ∀ k, Measurable fun p : ℝ × (Fin k → ℝ) ↦ Φ p.1 ⟨k, p.2⟩ := fun k ↦ by
+    have h1 : Measurable fun p : ℝ × (Fin k → ℝ) ↦ (p.1, (⟨k, p.2⟩ : Reading)) :=
+      measurable_fst.prodMk ((measurable_mk k).comp measurable_snd)
+    exact hΦ.comp h1
   have hterm : ∀ k : ℕ, ∫⁻ g : Fin (k + 1) → ℝ, ∑ i : Fin (k + 1),
       Φ (g i) ⟨k, fun j ↦ g (i.succAbove j)⟩ ∂Measure.pi (fun _ ↦ ν) =
         ((k + 1 : ℕ) : ℝ≥0∞) *
@@ -159,8 +165,11 @@ theorem lintegral_sum_rings (ν : Measure ℝ) [IsFiniteMeasure ν] (Φ : ℝ �
       exact h
     rw [lintegral_finsetSum _ fun i _ ↦ ?_, Finset.sum_congr rfl fun i _ ↦ hi i, Finset.sum_const,
       Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-    exact (hsec k).comp ((measurable_pi_apply i).prodMk
-      (measurable_pi_iff.2 fun j ↦ measurable_pi_apply (i.succAbove j)))
+    have h1 : Measurable fun (g : Fin (k + 1) → ℝ) (j : Fin k) ↦ g (i.succAbove j) :=
+      measurable_pi_iff.2 fun j ↦ measurable_pi_apply (i.succAbove j)
+    have h2 : Measurable fun g : Fin (k + 1) → ℝ ↦ (g i, fun j : Fin k ↦ g (i.succAbove j)) :=
+      (measurable_pi_apply i).prodMk h1
+    exact (hsec k).comp h2
   have hleft : ∫⁻ r, ∑ i : Fin r.1, Φ (r.2 i) (dropRing r i) ∂poissonClock ν =
       ∑' k, ringWeight ν k * ∫⁻ t, ∫⁻ g : Fin k → ℝ, Φ t ⟨k, g⟩ ∂Measure.pi (fun _ ↦ ν) ∂ν := by
     rw [lintegral_poissonClock, tsum_eq_zero_add' ENNReal.summable]

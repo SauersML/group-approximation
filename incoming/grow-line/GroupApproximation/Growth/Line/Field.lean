@@ -80,8 +80,11 @@ theorem lintegral_update (ν : E → Measure ℝ) [∀ e, IsFiniteMeasure (ν e)
       ∫⁻ ω, ∫⁻ r, f (Function.update ω e r) ∂poissonClock (ν e) ∂field ν := by
   have h := lintegral_map (μ := (field ν).prod (poissonClock (ν e))) hf
     (measurable_update' (a := e))
-  rw [map_update ν e, lintegral_prod _ (hf.comp measurable_update').aemeasurable] at h
-  exact h
+  have h1 : Measurable fun p : (E → Reading) × Reading ↦ f (Function.update p.1 e p.2) :=
+    hf.comp measurable_update'
+  have h2 := lintegral_prod (μ := field ν) (ν := poissonClock (ν e)) _ h1.aemeasurable
+  rw [map_update ν e] at h
+  exact h.trans h2
 
 /-! ### Sums over the rings of one clock -/
 
@@ -103,8 +106,10 @@ theorem measurable_sumAt {Φ : ℝ → (E → Reading) → ℝ≥0∞} (h : Meas
   exact h2
 
 theorem measurable_ring_sum {Φ : ℝ → (E → Reading) → ℝ≥0∞} (h : Measurable (Function.uncurry Φ))
-    (e : E) : Measurable fun ω : E → Reading ↦ ∑ i, Φ ((ω e).2 i) (drop ω e i) :=
-  (measurable_sumAt h e).comp ((measurable_pi_apply e).prodMk measurable_id)
+    (e : E) : Measurable fun ω : E → Reading ↦ ∑ i, Φ ((ω e).2 i) (drop ω e i) := by
+  have h1 : Measurable fun ω : E → Reading ↦ (ω e, ω) :=
+    (measurable_pi_apply e).prodMk measurable_id
+  exact (measurable_sumAt h e).comp h1
 
 /-- **Mecke's formula** for one ring of the clock `e`. -/
 theorem lintegral_ring_sum (ν : E → Measure ℝ) [∀ e, IsFiniteMeasure (ν e)] (e : E)

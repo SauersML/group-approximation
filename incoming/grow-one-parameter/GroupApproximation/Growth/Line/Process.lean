@@ -134,20 +134,29 @@ paths are constant for a while after every time, so one may replace the time by 
 with countably many values. -/
 theorem measurable_path (hX : GrowsFrom P m c k h₀ X) {S : Finset ℤ} {F : Front → ℝ}
     (hF : Sees S F) : Measurable fun z : ℝ × Ω ↦ F (X z.1.toNNReal z.2) := by
+  -- the time as a function `u` of a natural number `v z`
+  have h2 : ∀ u : ℕ → ℝ≥0, Measurable fun y : ℕ × Ω ↦ F (X (u y.1) y.2) := fun u ↦
+    measurable_from_prod_countable_right fun j ↦ hF.measurable.comp (hX.measurable (u j))
+  have h3 : ∀ (u : ℕ → ℝ≥0) (v : ℝ × Ω → ℕ), Measurable v →
+      Measurable fun z : ℝ × Ω ↦ F (X (u (v z)) z.2) := fun u v hv ↦ by
+    have h4 : Measurable fun z : ℝ × Ω ↦ (v z, z.2) := hv.prodMk measurable_snd
+    exact (h2 u).comp h4
+  have h5 : ∀ n : ℕ, Measurable fun z : ℝ × Ω ↦ ⌊(z.1.toNNReal : ℝ) * (n + 1)⌋₊ := fun n ↦ by
+    have h4 : Measurable fun z : ℝ × Ω ↦ (z.1.toNNReal : ℝ) :=
+      (measurable_real_toNNReal.comp measurable_fst).coe_nnreal_real
+    exact (h4.mul_const ((n : ℝ) + 1)).nat_floor
   have h1 : ∀ n : ℕ, Measurable fun z : ℝ × Ω ↦
-      F (X (((⌊(z.1.toNNReal : ℝ) * (n + 1)⌋₊ : ℝ) + 1) / (n + 1)).toNNReal z.2) := fun n ↦ by
-    have h2 : Measurable fun y : ℕ × Ω ↦ F (X (((y.1 : ℝ) + 1) / (n + 1)).toNNReal y.2) :=
-      measurable_from_prod_countable_right fun j ↦
-        hF.measurable.comp (hX.measurable (((j : ℝ) + 1) / (n + 1)).toNNReal)
-    have h3 : Measurable fun z : ℝ × Ω ↦ ⌊(z.1.toNNReal : ℝ) * (n + 1)⌋₊ :=
-      Nat.measurable_floor.comp
-        ((measurable_real_toNNReal.comp measurable_fst).coe_nnreal_real.mul_const _)
-    exact h2.comp (h3.prodMk measurable_snd)
+      F (X (((⌊(z.1.toNNReal : ℝ) * (n + 1)⌋₊ : ℝ) + 1) / (n + 1)).toNNReal z.2) := fun n ↦
+    h3 (fun j ↦ (((j : ℝ) + 1) / (n + 1)).toNNReal)
+      (fun z ↦ ⌊(z.1.toNNReal : ℝ) * (n + 1)⌋₊) (h5 n)
   refine measurable_of_tendsto_metrizable h1 (tendsto_pi_nhds.2 fun z ↦ ?_)
   have h4 : ∀ᶠ s in 𝓝[>] z.1.toNNReal, F (X s z.2) = F (X z.1.toNNReal z.2) := by
     filter_upwards [(eventually_all_finset S).2 fun x _ ↦ hX.right z.2 z.1.toNNReal x] with s hs
     exact hF _ _ hs
-  exact tendsto_const_nhds.congr' (((tendsto_grid z.1.toNNReal).eventually h4).mono fun _ hn ↦ hn.symm)
+  have h6 : ∀ᶠ n : ℕ in atTop, F (X z.1.toNNReal z.2) =
+      F (X (((⌊(z.1.toNNReal : ℝ) * (n + 1)⌋₊ : ℝ) + 1) / (n + 1)).toNNReal z.2) :=
+    ((tendsto_grid z.1.toNNReal).eventually h4).mono fun _ hn ↦ hn.symm
+  exact tendsto_const_nhds.congr' h6
 
 theorem measurable_past (hX : ∀ t, Measurable (X t)) (L : List ((Front → ℝ) × ℝ≥0))
     (hL : ∀ g ∈ L, FewSites g.1) : Measurable (past X L) := by
@@ -228,13 +237,14 @@ theorem mean_sub (hX : GrowsFrom P m c k h₀ X) {L : List ((Front → ℝ) × �
   have h8 : ∫ ω, (past X L ω * G (X t.toNNReal ω) - past X L ω * G (X s.toNNReal ω) -
       ∫ r in Ioc s t, past X L ω * lineGen m (1 + c) c k G (X r.toNNReal ω)) ∂P =
       ∫ ω, (past X L ω * G (X t.toNNReal ω) - past X L ω * G (X s.toNNReal ω)) ∂P -
-        ∫ ω, ∫ r in Ioc s t, past X L ω * lineGen m (1 + c) c k G (X r.toNNReal ω) ∂P :=
+        ∫ ω, (∫ r in Ioc s t, past X L ω * lineGen m (1 + c) c k G (X r.toNNReal ω)) ∂P :=
     integral_sub ((h3 t).sub (h3 s)) h1.integral_prod_left
   have h9 : ∫ ω, (past X L ω * G (X t.toNNReal ω) - past X L ω * G (X s.toNNReal ω)) ∂P =
       mean P X L G t - mean P X L G s := integral_sub (h3 t) (h3 s)
-  have h10 : ∫ ω, ∫ r in Ioc s t, past X L ω * lineGen m (1 + c) c k G (X r.toNNReal ω) ∂P =
-      ∫ r in s..t, mean P X L (lineGen m (1 + c) c k G) r :=
-    h2.trans (intervalIntegral.integral_of_le hst).symm
+  have h10 : ∫ ω, (∫ r in Ioc s t, past X L ω * lineGen m (1 + c) c k G (X r.toNNReal ω)) ∂P =
+      ∫ r in s..t, mean P X L (lineGen m (1 + c) c k G) r := by
+    rw [intervalIntegral.integral_of_le hst]
+    exact h2
   rw [h8, h9, h10] at h7
   exact sub_eq_zero.1 h7
 
@@ -268,8 +278,6 @@ theorem hasDerivWithinAt_mean (hX : GrowsFrom P m c k h₀ X) {L : List ((Front 
     rw [Real.norm_eq_abs] at h3
     rwa [(key (lineGen m (1 + c) c k G) (hG 1) (hG 2) s r hs hr).2]
   refine hasDerivWithinAt_of_quadratic (K := D * C) fun s hs ↦ ?_
-  change |mean P X L G (σ + s) - mean P X L G (σ + t) -
-    (s - t) * mean P X L (lineGen m (1 + c) c k G) (σ + t)| ≤ _
   have ht' : σ ≤ σ + t := le_add_of_nonneg_right ht
   have hs' : σ ≤ σ + s := le_add_of_nonneg_right hs
   obtain ⟨h2, h3⟩ := key G (hG 0) (hG 1) (σ + t) (σ + s) ht' hs'

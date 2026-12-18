@@ -97,8 +97,6 @@ theorem hasDerivWithinAt_chain (hR : R.Nonneg) {B C : ℝ} {l : List ((Front →
   obtain ⟨C₁, h1⟩ := gen_bounded R hG
   obtain ⟨C₂, h2⟩ := gen_bounded R h1
   refine hasDerivWithinAt_of_quadratic (K := B ^ l.length * (B * C₂)) fun s hs ↦ ?_
-  change |chain R (l ++ [(F, s)]) G h₀ - chain R (l ++ [(F, t)]) G h₀ -
-    (s - t) * chain R (l ++ [(F, t)]) (R.gen G) h₀| ≤ _
   -- the bound in the last interval, for all heights at its beginning
   have h3 : ∀ h, |R.semi s G h - R.semi t G h - (s - t) * R.semi t (R.gen G) h| ≤
       C₂ * |s - t| ^ 2 := fun h ↦
