@@ -15,8 +15,8 @@ public import Mathlib.CategoryTheory.MorphismProperty.Composition
 * `Polygraph`: a category without identities that is free on a set of generators; the maps take
   generators to generators (S. Henry, arXiv:1807.02627, 2.2.4 and 2.2.1).
 * `Polygraph.Cofibration`: maps that are injective on generators. S. Henry, arXiv:1807.02627, 6.1.1,
-  has the monomorphisms. That these are the same maps is printed in arXiv:1711.00744v2, 1.2.5, for
-  polygraphs with identities; it is not proved here.
+  has the monomorphisms. These are the same maps, `Polygraph.mono_iff` in `Mono.lean`; for
+  polygraphs with identities this is printed in arXiv:1711.00744v2, 1.2.5.
 * `Polygraph.Anodyne`: a map that adds a generator `x` of dimension `n` and a generator `t` of
   dimension `n + 1`, such that `x` occurs once in one end of `t` and not in the other. By 6.1.3 in
   arXiv:1807.02627 these are the pushouts of the generating anodyne maps of 6.1.1, and by 6.1.2
