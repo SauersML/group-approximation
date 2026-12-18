@@ -1,6 +1,7 @@
 import Mathlib
 import GroupApproximation.Ising.PlusStartPower
 import GroupApproximation.Ising.Torus.Cube
+import GroupApproximation.Ising.Torus.Phase
 
 /-!
 # The torus, started from all plus or from all minus
@@ -35,9 +36,6 @@ variable {d n : ℕ}
 
 /-! ## 1. Plus and minus exchanged -/
 
-private theorem mirror_mirror (σ : Config d n) : mirror (mirror σ) = σ :=
-  funext fun v ↦ Bool.not_not (σ v)
-
 theorem mirror_update (σ : Config d n) (v : Site d n) (c : Bool) :
     mirror (Function.update σ v c) = Function.update (mirror σ) v (!c) := by
   funext u
@@ -58,11 +56,6 @@ variable [NeZero n]
 
 theorem sum_mirror (f : Config d n → ℝ) : ∑ σ, f (mirror σ) = ∑ σ, f σ :=
   Equiv.sum_comp (Function.Involutive.toPerm mirror mirror_mirror) f
-
-private theorem unequal_mirror (σ : Config d n) : unequal (mirror σ) = unequal σ := by
-  have h : ∀ p q : Bool, (!p) ≠ (!q) ↔ p ≠ q := by decide
-  unfold unequal
-  exact filter_congr fun e _ ↦ h (σ e.1) (σ (tip e))
 
 theorem weight_mirror (b : ℝ) (σ : Config d n) : weight b (mirror σ) = weight b σ := by
   unfold weight
