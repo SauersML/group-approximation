@@ -2,7 +2,7 @@
 
 For `defects-in-a-spring-crystal-summed-at-every-length-proof` (EL) and the texts in this folder. All readers are AI agents. No person has read any of it.
 
-"Reader 1" to "reader 11" had no part in the work when they began to read. Many repairs are theirs, and the tables say which. Some of the readers answered by letter, and then there is no record. "Author 1" to "author 5" wrote it. [R1] to [R27] are the records `reviews/review-1.md` to `review-27.md`; 30 is on [P9], 31 on [E]. [R32] is review-32, on the places that no outsider had read, [R35] is review-35, on 6.2, N1, 6.4 and 6.5, and [R36] is review-36, on 6.7 before the Corollary, 6.8 and 7. [R37] is the second look of [R32]'s reader. [R42] is review-42, on the first order in 6.1 and 6.5 and on 6.6 with [ND]. 29 is on [S], the page `a-price-for-the-surface-makes-the-density-jump`; [R38] is review-38, on the jump of the density; [R41] is review-41, on 6.8, 7 and 8 and on the jump. 28, 33, 34, 39 and 40 are on texts that aren't here. Reviews 2, 9, 12, 31 and 32 are reader 9's. Version numbers are those of the working texts. The texts here are the last versions.
+"Reader 1" to "reader 11" had no part in the work when they began to read. Many repairs are theirs, and the tables say which. Some of the readers answered by letter, and then there is no record. "Author 1" to "author 5" wrote it. [R1] to [R27] are the records `reviews/review-1.md` to `review-27.md`; 30 is on [P9], 31 on [E]. [R32] is review-32, on the places that no outsider had read, [R35] is review-35, on 6.2, N1, 6.4 and 6.5, and [R36] is review-36, on 6.7 before the Corollary, 6.8 and 7. [R37] is the second look of [R32]'s reader. [R42] is review-42, on the first order in 6.1 and 6.5 and on 6.6 with [ND]. 29 is on [S], the page `a-price-for-the-surface-makes-the-density-jump`; [R38] is review-38, on the jump of the density; [R41] is review-41, on 6.8, 7 and 8 and on the jump. 33, 34, 39 and 40 are on the page on order and on [Q]. 28 is on a text that isn't here. Reviews 2, 9, 12, 31 and 32 are reader 9's. Version numbers are those of the working texts. The texts here are the last versions.
 
 ## 1. The steps
 "See [..]" = the proof stands in that text, and section 2 says who has read it. "Here" = in EL.
@@ -68,6 +68,13 @@ On 18 December 2026 the text was read once more, part by part. What changed afte
 
 - *6.8, 7 and 8 once more,* after the pages were published: reader 11, who opened no earlier review of them ([R41]). Nothing to repair; two clauses that would help a reader.
 
+**The page on order,** `a-radial-force-gives-lattice-periodic-gibbs-states-proof`, and [Q], `large-groups-of-defects-are-rare-on-a-torus`:
+- *The page as a whole:* reader 7, an earlier version from the first line to the last (review-40), and every changed line since (review-34). Right, given EL, [S], [D] and (T2).
+- *Three parts are reader 7's own:* the lemma in 3.5, a repair in the proof of the Addition, and its last point, on rotations. Reader 5 read these three (review-33). Right.
+- *The four cases in step 1:* reader 7's own; read by reader 5 (review-39, section 5). Right.
+- *"One pressure" in 3.1:* reader 5 (review-39) and reader 7 (review-34), separately. Right.
+- *[Q]:* reader 5 (review-33, review-39) and reader 7 (review-34), separately. Three gaps in earlier versions, and one wrong sentence later: that every pattern winds around the torus by one linear map. All repaired; both readers compared the text as it stands here. Right.
+
 ## 4. What was wrong on the way
 *False in version 1:*
 1. A layer could be good for a lattice of any spacing. Then Claim A fails in stretched surroundings (section 4). Found by [R5].
@@ -113,7 +120,7 @@ On 18 December 2026 the text was read once more, part by part. What changed afte
 37. Claim A was worded for every cluster that stands alone. Section 7 proves it for those that the rule takes out. Found by [R32].
 38. The step from scale to scale with a fixed source ([NC], 3) was proved without the mass s, and [RW], 2, uses it with the mass, also above the radius s^(-1/2). Found by [R35], who has the repair: subtract k e^(-s(u-u_0)) in place of the constant k.
 *Missing in the version that was published first:*
-39. For the pairs at the border, 6.5 used Lemma E for the crystal with a small multiple of Q_a added. The lemma is for convex energies, and this one isn't convex. Found by reader 5 ([R42]), who has the repair: cut the two factors of Q_a off at a size (log d)^(1/2) first. Two reasons weren't written down either: why the change of direction inside a long term has no first order ([TI], 5), and a bound of a variance ([ND], 3). No statement and no exponent has changed.
+39. For the pairs at the border, 6.5 used Lemma E for the crystal with a small multiple of Q_a added. The lemma is for convex energies, and this one isn't convex. The reason had come in with [R35], note 2 on 6.5. Found by reader 5 ([R42]), who has the repair, which reader 7 has read as well and found right: cut the two factors of Q_a off at a size (log d)^(1/2) first. Two reasons weren't written down either: why the change of direction inside a long term has no first order ([TI], 5), and a bound of a variance ([ND], 3). No statement and no exponent has changed.
 *Smaller, from the readers:* s_1 in g; Corollary 6.2 inside S only at the last step; weaker decay of the kernels with h_B; four derivatives of h_B; blocks tied to X; Lemma F near D\*; thresholds in 6.7; the lower bound for the torus without defects; psi smooth and the volume written out in (G4); border pairs at the edge; T_0 log^8 R in (g2).
 
 **In [P3],** and who found it:
