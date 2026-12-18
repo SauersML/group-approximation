@@ -6410,6 +6410,7 @@ import GroupApproximation.Growth.Line.LineRule
 import GroupApproximation.Growth.Line.Powers
 import GroupApproximation.Growth.Line.Process
 import GroupApproximation.Growth.Line.Reach
+import GroupApproximation.Growth.Line.Record
 import GroupApproximation.Growth.Line.States
 import GroupApproximation.Growth.Loops.Balance
 import GroupApproximation.Growth.Loops.Chains
@@ -6421,6 +6422,7 @@ import GroupApproximation.Growth.Loops.Tests
 import GroupApproximation.Growth.Loops.WindowForm
 import GroupApproximation.Growth.Neighbours.Measurable
 import GroupApproximation.Growth.Neighbours.Path
+import GroupApproximation.Growth.Neighbours.Record
 import GroupApproximation.Growth.Quiet.Box
 import GroupApproximation.Growth.Quiet.Marked
 import GroupApproximation.Growth.Quiet.Runs
