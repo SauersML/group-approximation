@@ -18,6 +18,9 @@ comes from an inequality for the second derivatives of one function (`IsGapData.
 `exists_fixed`), and the second part from the representation induced from the lattice
 (`hasKazhdanPropertyT_of_isLattice`).
 
+Property (T) of a lattice is stated for real Hilbert spaces in `Type`. A lattice is countable, so
+this covers all real Hilbert spaces; that step is not proved here.
+
 The method is known: N. Mok (1995) and P. Pansu (1998) deduced property (T) from identities of this
 kind. The references are in the file `Gap`.
 -/

@@ -12,9 +12,10 @@ theorem `late_tests` compares two processes on a ring: the exclusion process wit
 by its drift, and growth at local minima, the totally asymmetric process.  Both start from all closed
 paths with weight `1`, so the shape of the start has the uniform law and the height at `0` is counted.
 At finitely many times of the order `R ^ 3` one reads heights at sites at a distance of the order `R ^ 2`,
-each by the difference of two increasing functions of width `A * R` around the mean height.  The two
-correlations, divided by the number of shapes, differ by at most `ε * R` for every `ε > 0`, for all
-large `R` and all rings of even length that are large enough for `R`.
+each by the difference of two functions that increase from `0` to `1` within the distance `A * R` of the
+mean height, in steps of at most `A / R`.  The two correlations, divided by the number of shapes, differ by
+at most `ε * R` for every `ε > 0`, for all large `R` and all rings of even length that are large enough for
+`R`.
 
 Nothing is assumed about the limit of either process.  This is `exclusion_follows_growth` together with
 its one hypothesis, that window moves do not matter: that is proved here by `J_sub_mean_le`, which

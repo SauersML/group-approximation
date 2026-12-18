@@ -8,7 +8,8 @@ import GroupApproximation.Growth.Window.PairNear
 
 A `Look` waits for some time, then reads the height at one site and applies a function to it.  The waiting
 time is counted in units of `R ^ 3`, the site may depend on the scale `R`, and the function sees the
-height minus its mean, divided by `R` (`Look.value`).  `ringMean N q R P` is the mean of the product of
+height minus `s * R ^ 3 / 2`, divided by `R`, where `s * R ^ 3` is the time (`Look.value`).  This is the mean
+height on the line for a jump law with drift `1`.  `ringMean N q R P` is the mean of the product of
 the looks `P` for the exclusion process with jump law `q` on the ring `ZMod N`, started from a uniform closed path
 with the height `0` at the site `0`.
 
@@ -254,10 +255,11 @@ structure Look where
   wait : ℝ
   /-- the site, which may depend on the scale -/
   site : ℝ → ℤ
-  /-- a function of the height minus its mean, divided by `R` -/
+  /-- a function of the height minus `s * R ^ 3 / 2`, divided by `R`, at the time `s * R ^ 3` -/
   test : ℝ → ℝ
 
-/-- The value of a look at the time `s * R ^ 3`.  The mean height grows at the rate `1 / 2`. -/
+/-- The value of a look at the time `s * R ^ 3`.  For a jump law with drift `1` the mean height on the line
+grows at the rate `1 / 2`. -/
 noncomputable def Look.value (r : Look) (R s : ℝ) (h : Front) : ℝ :=
   r.test ((((h (r.site R) : ℤ) : ℝ) - s * R ^ 3 / 2) / R)
 

@@ -8,10 +8,12 @@ import Mathlib.Topology.UrysohnsLemma
 /-!
 # Property (T) goes down to a lattice
 
-Let `G` be a unimodular group in which every vector that is moved by at most `s` on a compact set
-`K` lies within `C s` of a fixed vector, for every orthogonal representation.  Then every lattice
-`Γ` in `G` has Kazhdan's property (T) (`hasKazhdanPropertyT_of_isLattice`).  The lattice may have
-torsion, and the quotient need not be compact.
+Let `G` be a Hausdorff, locally compact, second countable, unimodular group.  Suppose that there are
+a compact set `K` and a constant `C` such that, for every strongly continuous representation of `G`
+by isometries of a real Hilbert space, every vector that `K` moves by at most `s` lies within `C s`
+of a fixed vector.  Then every lattice `Γ` in `G` has Kazhdan's property (T)
+(`hasKazhdanPropertyT_of_isLattice`).  The lattice may have torsion, and the quotient need not be
+compact.
 
 Let `D` be a fundamental domain of finite measure, and let `A` be a part of `D` with compact closure
 that is almost all of `D`.  Let `v` be a unit vector of a representation `π` of `Γ` that is moved
@@ -288,10 +290,12 @@ end Start
 
 universe u v
 
-/-- **Property (T) goes down to a lattice.** Let `Γ` be a lattice in a unimodular group `G`, that
-is, a discrete subgroup of finite covolume. The premise `h` is property (T) of `G`: there are a
-compact set `K` and a constant `C` such that a vector that is moved by at most `s` by the elements
-of `K` has a fixed vector at distance at most `C s`. Then `Γ` has property (T). -/
+/-- **Property (T) goes down to a lattice.** Let `G` be a Hausdorff, locally compact, second
+countable, unimodular group, and `Γ` a lattice in `G`, that is, a discrete subgroup of finite
+covolume. The premise `h` is property (T) of `G`: for the compact set `K` and the constant `C`, and
+for every strongly continuous representation of `G` by isometries of a real Hilbert space, a vector
+that is moved by at most `s` by the elements of `K` has a fixed vector at distance at most `C s`.
+Then `Γ` has property (T). -/
 theorem hasKazhdanPropertyT_of_isLattice
     {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
     [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]

@@ -19,8 +19,9 @@ The *excess* of a way is its price minus `w` times its time.
 * the mean price is never below its limit (`mean_ge`), and at the two ends of the cone the mean
   price for each unit of time tends to `w` (`tendsto_lo`, `tendsto_hi`);
 * prices are close to their means (`tail`);
-* inside the cone the excess is smaller than some power of the time below one (`size_le`), and at
-  least as large as some positive power of the time (`size_ge`).
+* inside the cone the mean square of the excess is at most about the time to the power `31 / 30`
+  (`size_le`), and it is at least the time to every power below one, for some time that is not
+  larger (`size_ge`).  So the excess is about the square root of the time.
 
 The aim is to show that this is impossible.  For K-exclusion it follows that the flux has no corner:
 at a corner of the flux there is such a cone, with `a = K - p` and `b = p` for the density `p`, and
@@ -74,12 +75,13 @@ structure Cone (a b w lo hi : ℝ) (g : ℝ → ℝ) : Prop where
   tail : ∃ c C : ℝ, 0 < c ∧ ∀ (n : ℕ) (y : ℤ) (s : ℝ), 1 ≤ n → 0 ≤ s → s ≤ n →
     blockLaw.real {ω | s ≤ |excess a b w ω 0 n 0 y - ∫ ω', excess a b w ω' 0 n 0 y ∂blockLaw|} ≤
       C * Real.exp (-(c * s ^ 2 / n))
-  /-- Inside the cone the excess is smaller than a power of the time below one. -/
-  size_le : ∃ α C : ℝ, α < 1 ∧ ∀ (n : ℕ) (y : ℤ), 1 ≤ n → Inner lo hi (y / n) →
-    ∫ ω, excess a b w ω 0 n 0 y ^ 2 ∂blockLaw ≤ C * (n : ℝ) ^ (2 * α)
-  /-- Inside the cone the excess is, for some time up to `n`, at least a positive power of `n`. -/
-  size_ge : ∃ α : ℝ, 0 < α ∧ ∀ᶠ n : ℕ in atTop, ∃ (m : ℕ) (y : ℤ), 1 ≤ m ∧ m ≤ n ∧
-    Inner lo hi (y / m) ∧ (n : ℝ) ^ (2 * α) ≤ ∫ ω, excess a b w ω 0 m 0 y ^ 2 ∂blockLaw
+  /-- Inside the cone the excess is hardly larger than the square root of the time. -/
+  size_le : ∃ C : ℝ, ∀ (n : ℕ) (y : ℤ), 1 ≤ n → Inner lo hi (y / n) →
+    ∫ ω, excess a b w ω 0 n 0 y ^ 2 ∂blockLaw ≤ C * (n : ℝ) ^ (31 / 30 : ℝ)
+  /-- Inside the cone the excess is, for some time up to `n`, hardly smaller than the square root of
+  `n`. -/
+  size_ge : ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∃ (m : ℕ) (y : ℤ), 1 ≤ m ∧ m ≤ n ∧
+    Inner lo hi (y / m) ∧ (n : ℝ) ^ (1 - ε) ≤ ∫ ω, excess a b w ω 0 m 0 y ^ 2 ∂blockLaw
 
 /-- **There is no such cone.** -/
 def NoCone : Prop :=

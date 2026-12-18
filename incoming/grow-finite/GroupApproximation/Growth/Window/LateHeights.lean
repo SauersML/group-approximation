@@ -355,7 +355,8 @@ theorem list_eventually {α : Type*} {Q : α → ℝ → ℕ → Prop} : ∀ l :
 /-- **Exclusion of finite range has the late heights of the totally asymmetric process**, on rings.
 
 `P` is a list of looks at the height, at times of the order `R ^ 3` and at sites at a distance of at most
-`A * R ^ 2`, each through a function that is bounded by `B` and Lipschitz with the constant `Λ`. -/
+`A * R ^ 2`, each through a function that is bounded by `B` and Lipschitz with the constant `Λ`.  The scale
+`R₀` depends on the list `P` and on `ε`, and the size `N₀` on `R` as well. -/
 theorem ring_heights_agree {p : ℤ →₀ ℝ} (hp : ∀ v, 0 ≤ p v) (hd : 0 < Loops.drift p)
     (hirr : Loops.SymmIrreducible p) {A B Λ : ℝ} {P : List Look} (hP : ∀ r ∈ P, r.Tame B Λ)
     (hA : ∀ r ∈ P, ∀ R, 1 ≤ R → |((r.site R : ℤ) : ℝ)| ≤ A * R ^ 2) {ε : ℝ} (hε : 0 < ε) :

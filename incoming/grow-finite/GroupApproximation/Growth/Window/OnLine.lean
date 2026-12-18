@@ -7,19 +7,22 @@ import GroupApproximation.Growth.Window.RingsConverge
 `lineProduct q R P` is the mean of a product of looks at the height (`Look`) for the exclusion process
 with jump law `q` on the whole line, started in equilibrium at density `1 / 2`, with the height `0` at the
 site `0`.  It is the limit of the means on the rings of even length; the limit exists by
-`ringsConverge_holds` (`lineProduct_spec`).
+`ringsConverge_holds` (`lineProduct_spec`).  This limit is the definition here.  The process on the line is
+not constructed for general jump laws; that its means are these limits is classical and not proved in
+Lean.
 
 * `late_heights_agree`: let `p` be a jump law of finite range with positive drift whose symmetrised law is
   irreducible.  Look at the height finitely many times, at times of the order `R ^ 3` and at sites at a distance of
   the order `R ^ 2`, each time through a bounded Lipschitz function of the height minus its mean, divided by
-  `R`.  Then the mean of the product for the exclusion process with jump law `p`, slowed down by its
-  drift, minus that for the totally asymmetric process goes to zero as `R` grows.  Nothing is assumed about
+  `R`.  Then the mean of the product for the exclusion process with jump law `p`, with the time divided by
+  its drift, minus that for the totally asymmetric process goes to zero as `R` grows.  Nothing is assumed about
   the limit of either process.
 * `late_limit_given_growth_limit`: so if the means for the totally asymmetric process converge, those for `p` converge
   to the same number.
 
-The limit of the totally asymmetric process is a theorem of the literature, by K. Matetski, J. Quastel and
-D. Remenik, *The KPZ fixed point*, Acta Math. 227 (2021), 115-203.  It is not used here.
+The limit of the totally asymmetric process is known.  It follows from Theorems 3.13 and 3.9 of
+K. Matetski, J. Quastel and D. Remenik, *The KPZ fixed point*, Acta Math. 227 (2021), 115-203 (numbers of
+arXiv:1701.00018), by small steps that are not in Lean.  It is not used here.
 For the history of this limit for exclusion processes with finite jumps see
 `GroupApproximation.Growth.Window.RuleStatement`.
 -/
@@ -143,7 +146,9 @@ theorem exists_line_mean {q : ℤ →₀ ℝ} (hq : ∀ v, 0 ≤ q v) {B : ℝ} 
   exact h5
 
 /-- **The mean of a product of looks on the line**, for the exclusion process with jump law `q` in
-equilibrium at density `1 / 2`: the limit of the means on the rings of length `2 M + 2`. -/
+equilibrium at density `1 / 2`: the limit of the means on the rings of length `2 M + 2`.  The limit exists
+if the rates `q`, the scale `R` and the waiting times are not negative and the functions are bounded
+(`lineProduct_spec`); otherwise the value means nothing. -/
 noncomputable def lineProduct (q : ℤ →₀ ℝ) (R : ℝ) (P : List Look) : ℝ :=
   limUnder atTop fun M : ℕ ↦
     haveI : NeZero (2 * M + 2) := ⟨by omega⟩
@@ -170,7 +175,11 @@ theorem lineProduct_spec {q : ℤ →₀ ℝ} (hq : ∀ v, 0 ≤ q v) {B : ℝ} 
 equilibrium at density `1 / 2`.  `P` is a list of looks at the height, at times of the order `R ^ 3` and at sites
 at a distance of at most `A * R ^ 2`, each through a bounded Lipschitz function of the height minus its mean, divided
 by `R`.  As `R` grows, the means of the product of these functions for the exclusion process with jump law `p`, with
-the time divided by the drift, and for the totally asymmetric process differ by something that goes to zero. -/
+the time divided by the drift, and for the totally asymmetric process differ by something that goes to zero.
+
+Both means are those of `lineProduct`, that is, limits over rings of even length for fixed `R`.  The totally
+asymmetric process is the jump law `Finsupp.single 1 1`.  Each function sees one height; a function of several
+heights at once is not covered directly. -/
 theorem late_heights_agree {p : ℤ →₀ ℝ} (hp : ∀ v, 0 ≤ p v) (hd : 0 < Loops.drift p)
     (hirr : Loops.SymmIrreducible p) {A B Λ : ℝ} {P : List Look} (hP : ∀ r ∈ P, r.Tame B Λ)
     (hA : ∀ r ∈ P, ∀ R, 1 ≤ R → |((r.site R : ℤ) : ℝ)| ≤ A * R ^ 2) :

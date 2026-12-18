@@ -8,8 +8,8 @@ import GroupApproximation.Growth.Window.Looks
 
 For the totally asymmetric process on a large ring the height at the time `s * R ^ 3`, at a site at a
 distance of at most `A * R ^ 2`, minus its mean and divided by `R`, is seldom larger than `W`: a function `κ`
-with `1 - κ u ≤ (u / W) ^ 2` has a mean of at least `1 - V / W ^ 2 - ε`, where `V` depends on `s` and `A`
-only (`exists_growth_tail`).
+with `1 - κ u ≤ (u / W) ^ 2` has a mean of at least `1 - V / W ^ 2 - ε`, where `V` does not depend on `W`,
+`κ`, `ε` or `R` (`exists_growth_tail`).
 
 One look at a large ring and one look at a large box have nearly the same mean (`exists_single_near`), and the
 means in large boxes have the limit `Exact.lineMean`.  Its second moment is bounded by `Variance.growthBound`.
