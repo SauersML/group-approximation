@@ -59,7 +59,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`never-bounded-retreat-depth`](never-bounded-retreat-depth/README.md) | A group in which no finite generating set has bounded retreat depth |
 | [`ratio-limit`](ratio-limit/README.md) | An aperiodic random walk on a group without the strong ratio limit property |
 | [`sigma1-artin`](sigma1-artin/README.md) | The Σ¹-conjecture for Artin groups is false |
-| [`slow-walks-on-triangulations`](slow-walks-on-triangulations/README.md) | Aldous's walks on triangulations and on cladograms (in work) |
+| [`slow-walks-on-triangulations`](slow-walks-on-triangulations/README.md) | Random walks on triangulations and on evolutionary trees are slower than n^(3/2) |
 | [`sofic-section-conjecture`](sofic-section-conjecture/README.md) | A group of matrices with one p-adic entry that is not sofic, although a section of its action is |
 | [`treeable-not-strongly-treeable`](treeable-not-strongly-treeable/README.md) | A treeable group that is not strongly treeable |
 | [`twisted-symmetric-groups`](twisted-symmetric-groups/README.md) | A finite quantum group that acts on finite sets only trivially |

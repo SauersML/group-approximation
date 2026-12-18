@@ -1,0 +1,220 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Random walks on triangulations of a polygon and on cladograms have relaxation times above n^(3/2) by a power of n
+  description: >-
+    D. Aldous ("Some Open Problems", item 4, text of May 2003, posed since around
+    2000) describes two random walks on trees. In the first a triangulation of a
+    convex polygon with n corners is changed by flipping a random diagonal. In the
+    second a cladogram, a rooted binary tree with n labelled leaves, is changed by
+    cutting a random branch and gluing it back one place further. For both walks
+    the relaxation time 1/(1 - λ₂) is noted there to be at least of order n^(3/2),
+    and one is asked to show that it is at most of this order.
+
+    Compared theorem one: there are c > 0 and ε > 0 such that for all large n the
+    walk on triangulations has a relaxation time of at least c n^(3/2 + ε).
+    Compared theorem two is the same statement for the walk on cladograms. So
+    neither relaxation time is at most of order n^(3/2), nor of this order times a
+    power of log n. No value of ε is given.
+
+    The proof uses a test function: the sum of ψ over the branches that hang on
+    the path from the root to a leaf, for a function ψ of trees. For ψ = 1 this is
+    the length of the path and gives the order n^(3/2). A better ψ changes less in
+    one step. It is built on about log n scales, one after the other; at each scale
+    a small share of ψ is replaced by the number of leaves at a height of about
+    this scale, where the height is measured by the present ψ. Each scale lowers
+    the mean squared change by a constant factor, and this gives a power of n.
+
+    The theorems are about relaxation times, not about mixing times, and they give
+    no upper bounds. Numerical values pointing to a larger exponent than 3/2 were
+    printed by R. Gotlieb (2024) and by G. Barbalinardo (arXiv:2612.21123, 2026).
+
+    The proofs use only the axioms propext, Classical.choice and Quot.sound. AI
+    agents, directed by Sauers, found the argument and wrote the Lean proof and
+    this text. No human expert has reviewed it.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.PR, math.CO]
+  msc2020: [60J10, 60C05, 05C81, 05C05]
+
+sources:
+  - title: "Relaxation times above n^(3/2) by a power of n for the flip walk on triangulations and the branch-rotation walk on cladograms"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof and wrote the prose, under the
+          author's direction
+    note: >-
+      In the public repository SauersML/group-approximation the written proof is there since 17 December 2026, 06:22 UTC
+      (commit 9b6d8814db), and the Lean proof for Lean 4.32.0 since 18 December 2026, 03:08 UTC (commit 0d1711ef3fcf). The
+      Lean proof of the step from scale to scale is another one than in the text of 17 December.
+      Searches by AI agents on 16 and 17 December 2026: zbMATH (six queries, and the papers citing Molloy, Reed and Steiger,
+      McShine and Tetali, Eppstein and Frishberg, and Aldous 2000), Zenodo, DataCite since January 2025, arXiv's own search
+      and the web. Topics: walks on triangulations, flips, associahedra, rotations of binary trees, cladograms, nearest
+      neighbour interchange. The search is not finished: MathOverflow and OpenAlex have not been searched yet. Not
+      searched either: MathSciNet.
+
+  - title: "Mixing Times for the Branch-Rotation Chain on Cladograms (or the Triangulation Walk)"
+    authors: ["David Aldous"]
+    year: "2003"
+    type: other
+    id: "https://www.stat.berkeley.edu/~aldous/Research/OP/clad-mix.pdf"
+    location: "Some Open Problems, item 4, May 2003 (number and date in problems_old.pdf on the same site)"
+    relationship: background
+    note: >-
+      The question: "In each chain it is easy to show (by the usual technique of applying the variational characterization of
+      λ2 to a suitable test function) that the relaxation is at least order n^{3/2} as n → ∞. PROBLEM. For each chain, show
+      that the relaxation time is at most order n^{3/2}." The problem has been posed since around 2000, according to this
+      text. The definitions of both walks, the lower bound of order n^(3/2) and the method of test functions are from here.
+
+  - title: "On the mixing rate of the triangulation walk"
+    authors: ["Michael Molloy", "Bruce Reed", "William Steiger"]
+    year: "1999"
+    type: paper
+    id: "https://doi.org/10.1090/dimacs/043/11"
+    location: "DIMACS Series 43 (1999), 179-190, Theorem 2"
+    relationship: background
+    note: >-
+      The lower bound of order n^(3/2) for the mixing time of the walk on triangulations, and the first polynomial upper
+      bound. Read in part, in the authors' copy of 1998; the printed version was not opened.
+
+  - title: "Counting Catalan: An Experimental Evaluation of the Mixing Time for the Triangulation Markov Chain"
+    authors: ["Roy Gotlieb"]
+    year: "2024"
+    type: other
+    id: "https://digitalcommons.calpoly.edu/theses/2933/"
+    location: "master's thesis, California Polytechnic State University, San Luis Obispo, abstract"
+    relationship: background
+    note: >-
+      Numerical values pointing to a larger exponent: the experiment suggests "that the true mixing time is likely higher
+      than Ω(n^{3/2}), the known lower bound". Only the abstract was read.
+
+  - title: "Catalan Criticality in the Prime-Leaf Tree Gas: Entanglement Scaling, Quantum Bush Collapse, and Complex Airy Universality"
+    authors: ["Giuseppe Barbalinardo"]
+    year: "2026"
+    type: preprint
+    id: "https://arxiv.org/abs/2612.21123"
+    location: "version 1, Theorems 3.1 and 3.2, Question 6.1(a), appendices A.2 and A.3"
+    relationship: background
+    note: >-
+      The lower bound of order n^(3/2) with an explicit constant, also for trees without labels; computed eigenvalues that
+      point to a larger exponent; and the question again whether n^(3/2) is the right order for the walk on triangulations.
+      Sections 1, 3 and 6 and the two appendices were read.
+
+  - title: "Faster Mixing for Triangulations via Transport Flows"
+    authors: ["Vedat Levi Alev", "Daniel Frishberg", "Michail Sarantis", "Prasad Tetali"]
+    year: "2026"
+    type: paper
+    id: "https://arxiv.org/abs/2605.02067"
+    relationship: background
+    note: >-
+      The best upper bound found for triangulations: order n^2 up to logarithms. The passages on bounds and on the
+      question were read.
+
+  - title: "Improved mixing for the convex polygon triangulation flip walk"
+    authors: ["David Eppstein", "Daniel Frishberg"]
+    year: "2022"
+    type: paper
+    id: "https://arxiv.org/abs/2207.09972"
+    relationship: background
+    note: "An earlier upper bound for triangulations, order n^3 up to logarithms for the mixing time. Read in part."
+
+  - title: "A lower bound for the smallest eigenvalue of a graph and an application to the associahedron graph"
+    authors: ["Sebastian M. Cioabă", "Vishal Gupta"]
+    year: "2022"
+    type: paper
+    id: "https://arxiv.org/abs/2210.08516"
+    location: "Theorem 5.1"
+    relationship: background
+    note: "A written proof of the lower bound of order n^(3/2) for the relaxation time on triangulations. Read in part."
+
+  - title: "A note on the relaxation time of two Markov chains on rooted phylogenetic tree spaces"
+    authors: ["David A. Spade", "Radu Herbei", "Laura S. Kubatko"]
+    year: "2014"
+    type: paper
+    id: "https://doi.org/10.1016/j.spl.2013.09.017"
+    location: "Statistics and Probability Letters 84 (2014), 247-252"
+    relationship: background
+    note: "An upper bound for the relaxation time of the walk on cladograms. Only the abstract was read."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The Challenge states a lower bound c n^(3/2 + ε) for the relaxation time, for
+    all large n, for the walk on the triangulations of a polygon with n corners
+    and for the walk on the cladograms with n leaves. Both proofs are written in full,
+    with no assumption beyond those in the statements, and compiled with Lean 4.32.0. Not formalized: mixing times and
+    upper bounds. Not yet compiled as a whole
+    with Lean and Mathlib 4.37.0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: SlowWalksOnTriangulations.triangulation_walk_slower_by_a_power
+      file: SlowWalksOnTriangulations/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-slow-walks-on-triangulations.json
+    - declaration: SlowWalksOnTriangulations.branch_rotation_chain_slower_by_a_power
+      file: SlowWalksOnTriangulations/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-slow-walks-on-triangulations.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument and wrote the Lean proof and the text. Sauers
+    directed the work. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The problem asks to show an upper bound of order n^(3/2); the theorems are
+    lower bounds of order n^(3/2 + ε), which exclude it, for both walks. A tree is
+    written as the family of its clusters, a triangulation as its set of diagonals.
+    Leaves and corners are numbered from 0. Each theorem has its own c and ε.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    An AI agent that had no part in the proof compared the Lean statements with
+    the printed problem, definition by definition, and worked out the smallest
+    cases by hand. The finished package has not been reviewed yet. No human expert
+    has reviewed this work.
+
+alignment:
+  namespace: SlowWalksOnTriangulations
+  statements:
+    - source: "Aldous, Some Open Problems (May 2003), item 4, the triangulation walk"
+      lean: SlowWalksOnTriangulations.triangulation_walk_slower_by_a_power
+      module: SlowWalksOnTriangulations.Challenge
+      status: "proof written, not yet compiled with Lean 4.37.0"
+      note: "A lower bound that excludes the upper bound asked for."
+    - source: "Aldous, Some Open Problems (May 2003), item 4, the branch-rotation chain on cladograms"
+      lean: SlowWalksOnTriangulations.branch_rotation_chain_slower_by_a_power
+      module: SlowWalksOnTriangulations.Challenge
+      status: "proof written, not yet compiled with Lean 4.37.0"
+      note: "The step is the one of the source: cut an edge, glue the part to an edge next to the place where it was."
+
+acknowledgements: >-
+  The question, both walks, the lower bound of order n^(3/2) and the method of
+  test functions are due to D. Aldous. The lower bound for the mixing time on
+  triangulations is due to M. Molloy, B. Reed and W. Steiger. S. M. Cioabă and
+  V. Gupta wrote out a proof for the relaxation time, R. Gotlieb and
+  G. Barbalinardo printed numerical values pointing to a larger exponent, and
+  L. McShine and P. Tetali, D. Eppstein and D. Frishberg, V. L. Alev, D. Frishberg,
+  M. Sarantis and P. Tetali, and D. A. Spade, R. Herbei and L. S. Kubatko proved
+  upper bounds. D. D. Sleator, R. E. Tarjan and W. P. Thurston studied rotations of
+  binary trees as flips of triangulations. Built on Lean 4 and Mathlib, with the
+  work of all their contributors. We claim no approval by anybody cited here.

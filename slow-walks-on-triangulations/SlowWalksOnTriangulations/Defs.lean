@@ -16,7 +16,7 @@ These are the definitions of `Challenge.lean`, without a change.
 
 @[expose] public section
 
--- BEGIN SHARED BLOCK (byte-identical in `SlowWalksOnTriangulations/Challenge.lean` and `SlowWalksOnTriangulations/Solution.lean`)
+-- BEGIN SHARED BLOCK (byte-identical in `SlowWalksOnTriangulations/Challenge.lean` and `SlowWalksOnTriangulations/Defs.lean`)
 
 set_option autoImplicit false
 

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "SlowWalksOnTriangulations.Challenge",
+  "solution_module": "SlowWalksOnTriangulations.Solution",
+  "theorem_names": [
+    "SlowWalksOnTriangulations.triangulation_walk_slower_by_a_power",
+    "SlowWalksOnTriangulations.branch_rotation_chain_slower_by_a_power"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

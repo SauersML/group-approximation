@@ -74,12 +74,12 @@ section Sums
 
 variable {F : BinaryTree Unit → ℝ}
 
-theorem nonneg_level (hF : ∀ t, 0 ≤ F t) (i : ℕ) : 0 ≤ FlipWalk.level F i := by
-  rw [FlipWalk.level]
+theorem nonneg_level (hF : ∀ t, 0 ≤ F t) (i : ℕ) : 0 ≤ SlowWalksOnTriangulations.level F i := by
+  rw [SlowWalksOnTriangulations.level]
   exact div_nonneg (sum_nonneg fun t _ => hF t) (by positivity)
 
 theorem ofReal_level (hF : ∀ t, 0 ≤ F t) (i : ℕ) :
-    ENNReal.ofReal (FlipWalk.level F i) =
+    ENNReal.ofReal (SlowWalksOnTriangulations.level F i) =
       2⁻¹ * ∑ t ∈ trees i, wt t * ENNReal.ofReal (F t) := by
   have h1 : ∀ t ∈ trees i, wt t = ENNReal.ofReal (2⁻¹ ^ (2 * i + 1)) := by
     intro t ht
@@ -92,7 +92,8 @@ theorem ofReal_level (hF : ∀ t, 0 ≤ F t) (i : ℕ) :
   have e : (2 : ℝ)⁻¹ ^ (2 * i + 1) * 2⁻¹ = (4 ^ (i + 1))⁻¹ := by
     rw [← pow_succ, show 2 * i + 1 + 1 = 2 * (i + 1) by ring, pow_mul, ← inv_pow,
       show ((2 : ℝ)⁻¹) ^ 2 = 4⁻¹ by norm_num]
-  rw [h2, inv_two_eq, ← ENNReal.ofReal_mul (by norm_num), FlipWalk.level, div_eq_mul_inv, ← e]
+  rw [h2, inv_two_eq, ← ENNReal.ofReal_mul (by norm_num),
+    SlowWalksOnTriangulations.level, div_eq_mul_inv, ← e]
   congr 1
   ring
 
@@ -117,13 +118,14 @@ theorem meanTo_eq_sum (L : ℕ) (f : BinaryTree Unit → ℝ≥0∞) :
   rw [upTo, if_pos h2]
 
 theorem ofReal_sum_level (hF : ∀ t, 0 ≤ F t) (L : ℕ) :
-    ENNReal.ofReal (∑ i ∈ range (L + 1), FlipWalk.level F i) = 2⁻¹ * avTo L F := by
+    ENNReal.ofReal (∑ i ∈ range (L + 1), SlowWalksOnTriangulations.level F i) =
+      2⁻¹ * avTo L F := by
   rw [ENNReal.ofReal_sum_of_nonneg fun i _ => nonneg_level hF i, avTo, meanTo_eq_sum, mul_sum]
   exact sum_congr rfl fun i _ => ofReal_level hF i
 
 theorem sum_level_le (hF : ∀ t, 0 ≤ F t) {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ L, avTo L F ≤ ENNReal.ofReal (2 * c)) (M : ℕ) :
-    ∑ i ∈ range M, FlipWalk.level F i ≤ c := by
+    ∑ i ∈ range M, SlowWalksOnTriangulations.level F i ≤ c := by
   cases M with
   | zero =>
     rw [range_zero, sum_empty]
@@ -137,16 +139,16 @@ theorem sum_level_le (hF : ∀ t, 0 ≤ F t) {c : ℝ} (hc : 0 ≤ c)
     ring
 
 theorem tendsto_sum_level (hF : ∀ t, 0 ≤ F t) (h : av F = 1) :
-    Tendsto (fun M => ∑ i ∈ range M, FlipWalk.level F i) atTop (𝓝 (1 / 2)) := by
-  have hmono : Monotone fun M => ∑ i ∈ range M, FlipWalk.level F i := fun M M' hM =>
-    sum_le_sum_of_subset_of_nonneg (range_mono hM) fun i _ _ => nonneg_level hF i
+    Tendsto (fun M => ∑ i ∈ range M, SlowWalksOnTriangulations.level F i) atTop (𝓝 (1 / 2)) := by
+  have hmono : Monotone fun M => ∑ i ∈ range M, SlowWalksOnTriangulations.level F i :=
+    fun M M' hM => sum_le_sum_of_subset_of_nonneg (range_mono hM) fun i _ _ => nonneg_level hF i
   refine tendsto_atTop_isLUB hmono ⟨?_, ?_⟩
   · rintro _ ⟨M, rfl⟩
     have h1 : av F = ENNReal.ofReal (2 * (1 / 2)) := by
       rw [h, show (2 : ℝ) * (1 / 2) = 1 by norm_num, ENNReal.ofReal_one]
     exact sum_level_le hF (by norm_num) (fun L => (avTo_le_av L F).trans h1.le) M
   · intro b hb
-    have h1 : ∀ M, ∑ i ∈ range M, FlipWalk.level F i ≤ b := fun M => hb ⟨M, rfl⟩
+    have h1 : ∀ M, ∑ i ∈ range M, SlowWalksOnTriangulations.level F i ≤ b := fun M => hb ⟨M, rfl⟩
     have h2 : av F ≤ ENNReal.ofReal (2 * b) := by
       refine av_le_of_avTo fun L => ?_
       have h3 := ENNReal.ofReal_le_ofReal (h1 (L + 1))
