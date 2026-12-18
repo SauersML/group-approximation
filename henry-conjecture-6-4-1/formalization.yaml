@@ -26,7 +26,8 @@ project:
     the value 0 on our cycle, because each diagram has the homology of a point and none has a cell of
     dimension 6. The cup product has the value 1 on it. The diagram of the crossing bars and its
     loop of interchange laws are Zhenyu Sun's (Counterexamples to homotopical pasting for positive
-    polygraphs, 15 December 2026, Zenodo 25218849); Sun uses them for another question. At
+    polygraphs, 15 December 2026, Zenodo 25218849); Sun uses them for another question and also
+    shows that the crossing stands in the way of one method for weak units in dimension five. At
     three places the statement uses a description that is equivalent to Henry's words by printed
     results, which are cited and not proved: condition (ii) for a Quillen equivalence, the maps that
     define fibrations of polygraphs, and Steiner's form of the orientals. That the polygraphs of the
@@ -68,15 +69,19 @@ sources:
       homotopy types with strict, Whitehead product, cup product with strict, Eilenberg-MacLane with
       strict, augmented directed complexes, Eckmann-Hilton; the names Henry, Hadzihasanovic, Steiner
       and Zhenyu Sun. Newest texts checked: arXiv 2612.29340 and Hexagon 2612.03770 (17 December),
-      Zenodo 25365852 (18 December, 02:39 UTC). Opened as full text and read in part: S. Henry,
+      Zenodo 25365852 (18 December, 02:39 UTC). A second search, 18 December 2026, by another AI
+      agent that wrote no part of the statement or the proof but proposed sentences on the credits:
+      again no earlier answer was found. Places: arXiv (6 lists), Hexagon (13 words in titles and
+      abstracts of all works since 1 September), Zenodo (8 phrases), DataCite, zbMATH (10 questions), nLab and about 20 web searches. Newest
+      texts there: Hexagon 2612.03810 and Chen and Sun's 2612.03719. Opened as full text and read in part: S. Henry,
       arXiv:1807.02627v1, arXiv:1711.00744v1, v2 and the journal version, and slides of 2018; S.
       Forest and S. Mimram 2019; S. Forest, arXiv:1903.00282v3; Hadzihasanovic, arXiv:2404.07273v2
       (8.2.18 to 8.2.20); Cheng and Corner, arXiv:2606.12357; the texts of Zhenyu Sun named below.
       Of Campion, arXiv:2311.00200, Chanavat, arXiv:2603.22242 and arXiv:2509.26563, and Chanavat
       and Hadzihasanovic, arXiv:2507.00146, the introductions were read. Not searched: MathOverflow,
-      OpenAlex, MathSciNet, zbMATH, Google Scholar and Henry's present home page. Papers that cite
-      Henry's were therefore looked up only in OpenCitations, in Crossref and, by title and by
-      another agent, in a list of Semantic Scholar. The search did not check the proofs in the papers
+      OpenAlex, MathSciNet, Google Scholar and Henry's present home page. Papers that cite Henry's
+      were therefore looked up only in Crossref and, by title and by another agent, in a list of
+      Semantic Scholar; OpenCitations shows no citing works for arXiv numbers. The search did not check the proofs in the papers
       named here.
 
   - title: Regular polygraphs and the Simpson conjecture
@@ -117,14 +122,15 @@ sources:
     year: 2017
     type: paper
     id: https://arxiv.org/abs/1711.00744
-    location: "arXiv version 2 (26 September 2018), Definition 1.1.1, 1.2.1, 1.2.5, 2.5.3, A.5, A.9; printed in Higher Structures 3(1) (2019), 248-291"
+    location: "arXiv version 2 (26 September 2018), Definition 1.1.1, 1.2.1, 1.2.5, 2.5.3, A.5, A.8, A.9; printed in Higher Structures 3(1) (2019), 248-291"
     relationship: background
     note: >-
       Source of the definition of infinity-categories without identities. A.5 says that positive
       polygraphs can be built inside them; the package proves this. A.9 has an earlier form of the
       conjecture, with a geometric realization functor, which Henry later calls "essentially
       equivalent"; it is not treated here. 2.5.3 prints the crossing of two bars one dimension lower,
-      with credit to S. Forest.
+      with credit to S. Forest. A.8 has an example of a single bar, one dimension lower, that is not
+      contractible.
 
   - title: Homotopy types of strict 3-groupoids
     authors: [Carlos Simpson]
@@ -135,12 +141,35 @@ sources:
     note: >-
       The question goes back to this paper. We know it from Henry's introduction and its abstract.
 
+  - title: Weak units and homotopy 3-types
+    authors: [André Joyal, Joachim Kock]
+    year: 2007
+    type: paper
+    id: https://arxiv.org/abs/math/0602084
+    location: "Contemp. Math. 431 (2007), 257-276"
+    relationship: background
+    note: >-
+      A version of the conjecture in dimension three: 3-groupoids with one object that are strict
+      except for the identity of the object give all connected, simply connected homotopy 3-types.
+      The proof was not checked. Not used here.
+
+  - title: Semi-strictification of (infinity, n)-categories
+    authors: [Clémence Chanavat, Amar Hadzihasanovic]
+    year: 2025
+    type: preprint
+    id: https://arxiv.org/abs/2507.00146
+    relationship: background
+    note: >-
+      Proves that their weak model of (infinity, n)-categories is equivalent to one in which round
+      diagrams are composed strictly, as in Henry's regular form of the conjecture. The introduction
+      was read, the proofs were not. Not used here.
+
   - title: Counterexamples to homotopical pasting for positive polygraphs
     authors: [Zhenyu Sun]
     year: 2026
     type: paper
     id: https://doi.org/10.5281/zenodo.25218849
-    location: "15 December 2026, Theorem 1.2, Sections 4.4 and 5; also Hexagon 2612.02211"
+    location: "15 December 2026, Theorem 1.2, Sections 4.4, 5 and 6; also Hexagon 2612.02211"
     relationship: background
     note: >-
       The diagram behind the proof is Zhenyu Sun's: two crossing bars and the loop of interchange laws
@@ -153,14 +182,22 @@ sources:
       polygraph need not be freely built as a weak one. T. Campion (arXiv:2311.00200, abstract) calls
       the opposite, for non-unital computads, Henry's conjecture. Added here is that, because of this
       diagram, the inclusion in Conjecture 6.4.1 is not a left Quillen equivalence, with a proof by a
-      cup product. Conjecture 6.4.1 is not treated in Sun's text. The introduction, Sections 4.4, 5
+      cup product. Conjecture 6.4.1 is not treated in Sun's text. In Section 6
+      Sun shows, for free resolutions that satisfy two hypotheses, that the crossing also stands in
+      the way of one method for weak units in dimension five, the extension of arbitrary labels;
+      whether specially chosen labels or a different resolution suffice is left open there. That
+      question continues Sun's construction in dimension four, in which only cells of the same
+      dimension are composed (Strict composition and weak units in dimension four, page 2). The
+      theorem of this package is about Henry's categories, in which cells of different dimensions
+      are composed too, and it does not decide it. The introduction, Sections 4.4, 5
       and 6 and the statements were read. Sun has published other texts on neighbouring questions in the
       same days. Strict composition and weak units in dimension four (version 1, 12 December 2026,
       https://doi.org/10.5281/zenodo.25134091) also proposes a proof of a recursive form of Simpson's
       conjecture in dimension four. That form is not Conjecture 6.4.1, and the theorem of this package
-      says nothing about it. Another one is on connected homotopy 3-types
-      (https://doi.org/10.5281/zenodo.25335608). Of these two texts only parts were read, not
-      the proofs; neither is used here. Sun's later text, Failure of homotopical pasting for
+      says nothing about it. Two others are Strict composition and weak object units for
+      tricategories (https://doi.org/10.5281/zenodo.25314937) and a text on connected homotopy
+      3-types (https://doi.org/10.5281/zenodo.25335608). Of these three texts only parts were read,
+      not the proofs; none is used here. Sun's later text, Failure of homotopical pasting for
       regular 4-polygraphs (17 December 2026, https://doi.org/10.5281/zenodo.25337574), shows that
       pasting can fail for regular polygraphs too. The composite in question does not have spherical
       boundary (Proposition 3.3 there). Our conclusion from this: Henry's regular categories compose
@@ -168,6 +205,19 @@ sources:
       the regular form is not touched. The introduction, the statements and the proof of Proposition
       3.3 were read, the other proofs were not. The text does not mention Conjecture 6.4.1 and is
       not used here.
+
+  - title: Fundamental spine localization in finite dimensions
+    authors: [Chen Chen, Zhenyu Sun]
+    year: 2026
+    type: preprint
+    id: https://hexagonmath.org/abs/2612.03719
+    location: "18 December 2026, Corollary 1.2"
+    relationship: background
+    note: >-
+      Another comparison, of saturated n-complicial sets with the marked diagrammatic sets of
+      Chanavat and Hadzihasanovic, is a Quillen equivalence for n = 0 and 1 and for no other finite
+      n. The introduction was read, the proofs were not checked. The text does not treat Conjecture
+      6.4.1 and is not used here.
 
   - title: Omega-categories and chain complexes
     authors: [Richard Steiner]
@@ -189,7 +239,24 @@ sources:
     location: "J. Pure Appl. Algebra 49 (1987), 283-335"
     relationship: background
     note: >-
-      The orientals and the nerve were introduced here. Not opened.
+      The orientals and the nerve were introduced here. Not opened. That functors on the orientals
+      can be read as cocycles is told, with the part of J. E. Roberts, in Street's survey An
+      Australian conspectus of higher categories, page 10
+      (https://ncatlab.org/nlab/files/Street-Conspectus.pdf).
+
+  - title: Higher-dimensional word problems with applications to equational logic
+    authors: [Albert Burroni]
+    year: 1993
+    type: paper
+    id: https://doi.org/10.1016/0304-3975(93)90054-W
+    location: "Theoret. Comput. Sci. 115 (1993), 43-62"
+    relationship: background
+    note: >-
+      Polygraphs have their name from this paper. They go back to R. Street, who introduced them for
+      2-categories under the name computads (Limits indexed by category-valued 2-functors, J. Pure Appl.
+      Algebra 8 (1976), 149-181); in all dimensions they are first spelled out in M. Johnson, The
+      combinatorics of n-categorical pasting, J. Pure Appl. Algebra 62 (1989), 211-225. This is Henry's
+      account, arXiv:1807.02627, 2.2.1. None of the three papers was opened.
 
   - title: Unifying notions of pasting diagrams
     authors: [Simon Forest]
@@ -213,6 +280,17 @@ sources:
       Strict interchange kills the product of pi_2 with itself in pi_3 for categories with one object
       and one arrow, even if the units are weak: a result of the same kind, one dimension lower. Not
       used in the proof.
+
+  - title: A higher-order Eckmann-Hilton argument
+    authors: [Eugenia Cheng, Alexander S. Corner]
+    year: 2026
+    type: preprint
+    id: https://arxiv.org/abs/2606.12357
+    location: "Theorem 3.1"
+    relationship: background
+    note: >-
+      Three products on a category, with suitable interchange, force the braiding to be a symmetry: a
+      result of the same kind. The proof was not checked. Not used here.
 
   - title: Strict n-categories and augmented directed complexes model homotopy types
     authors: [Andrea Gagna]
@@ -255,16 +333,16 @@ related_formalizations:
     relationship: other
     note: >-
       A Lean project of Zhenyu Sun on strict composition and weak units in dimension four. Not used
-      here. It will be looked at again before a submission. On 17
+      here. On 17
       December 2026, 19:31, its README and the names of its files had nothing on Conjecture 6.4.1; its
       Lean statements were not read.
 
 status:
   scope: >-
-    Compiled with Lean and Mathlib 4.37.0 on 18 December 2026 (03:07 UTC). In the same run the
-    theorem in Solution.lean was compared with the statement in Challenge.lean, the axioms of the
-    compared theorem were checked, and Lean's kernel checked all proofs of the package again,
-    without those of Mathlib. Since then only comments and the file ModelTests.lean have changed.
+    Compiled with Lean and Mathlib 4.37.0 on 18 December 2026 (06:33 UTC). In the same run the theorem
+    in Solution.lean was compared with the statement in Challenge.lean, the axioms of the compared
+    theorem were checked, and Lean's kernel checked all proofs of the package again, without those of
+    Mathlib.
     HenryConjecture641/Challenge.lean states that Steiner's orientals exist as a functor to positive
     polygraphs, and that for every functor with this description the inclusion of semi-simplicial sets
     exists, is the left adjoint in a Quillen pair and is not a Quillen equivalence.
@@ -338,11 +416,13 @@ alignment:
 
 acknowledgements: >-
   The question, the homotopy theory of positive polygraphs and most definitions are Simon Henry's; the
-  conjecture is named after Carlos Simpson. The orientals are Ross Street's, and the formulas for them
+  conjecture is named after Carlos Simpson. Polygraphs go back to Ross Street, Michael Johnson and
+  Albert Burroni. The orientals are Ross Street's, and the formulas for them
   and the theorem on free categories are Richard Steiner's. The diagram of two crossing bars and its
   loop of interchange laws, on which the proof rests, are Zhenyu Sun's; the crossing one dimension
   lower is due to Simon Forest and Samuel Mimram. Joachim Kock proved a result of the same kind for categories
-  with one object and one arrow. The description of the monomorphisms of polygraphs is due to Michael
+  with one object and one arrow, and Eugenia Cheng and Alexander S. Corner proved one for three products.
+  In dimension three André Joyal and Joachim Kock proved a version of the conjecture. The description of the monomorphisms of polygraphs is due to Michael
   Makkai. The cup product is computed by the formula of J. W. Alexander and H. Whitney, and
   semi-simplicial sets are used as in the work of C. P. Rourke and B. J. Sanderson. Built on Lean 4 and
   Mathlib, with the work of all their contributors. We claim no approval by anybody cited here.
