@@ -18,6 +18,7 @@
 **Chance, physics and networks**
 
 - **Does random stirring of space have endless loops in dimensions 3 and 4?** (Bálint Tóth; Angel, 2003; Elboim and Sly, 2022) [Yes, at every large time](papers/random-stirring/random-stirring.pdf).
+- **Is every stationary state of a stochastic Ising model with short-range forces an equilibrium (Gibbs) state in dimensions d ≥ 3?** (Holley and Stroock, 1977; Liggett, 1985) [No, for every d ≥ 4](research/finite-range-allows-stationary-without-gibbs.md), with couplings that depend on the place. [[Paper](papers/one-equilibrium/one-equilibrium.pdf)]
 - **Does a cold Ising magnet in a cube, held at plus outside, forget its start in polynomial time?** (after Levin, Peres and Wilmer) [Yes in dimension 3](research/cold-ising-plus-boundary-mixes-fast-in-dimension-3.md), at low temperature.
 - **Started from all plus or all minus with probability 1/2 each, is the cold Ising model on the torus near equilibrium after polynomial time in dimension d ≥ 3?** (Gheissari and Sinclair, 2021) [Yes, at low temperature](research/cold-ising-on-the-torus-is-fast-from-a-ground-state.md). [[Lean](GroupApproximation/Ising/Torus)]
 - **Does exclusion keep its KPZ limit if pieces are redrawn at random?** (Quastel and Sarkar, 2020) [Yes, from every start of linear growth](research/reversible-moves-keep-the-limit-from-every-start.md). [[Lean, given the limit of one exclusion process](GrowthGivenExclusion/OneParameter.lean)]
