@@ -48,5 +48,7 @@ PROVER: new-growth
 
 ## Names and versions on main
 
-- `a-dense-set-of-slopes-fluctuates-by-at-least-one-third`: sha256 `f222f39c11d7e71d15b87826d5fd072032fc2b75f3691999532c4bbad9e8bf95`
-- `a-dense-set-of-slopes-fluctuates-by-at-least-one-third-pf`: sha256 `337908dd6cc9852597f8d15784d96fc0ebb59db040e3914454d83e973933ef96`
+- `a-dense-set-of-slopes-fluctuates-by-at-least-one-third`: sha256 `e7b7c5073c78fb2e6e13c686e8fe3d24ccae760019282e1e10a5d65c737cccab`
+- `a-dense-set-of-slopes-fluctuates-by-at-least-one-third-pf`: sha256 `f90e81a36469961e32a19a6fbf70145af1906b3bdc4c0d031799108f8c08ccff`
+
+Later on 18 December 2026 the first paragraphs, the list of what these pages had before, and the line on the searches were worded anew on the claim page, and a second reader asked for four wordings, which are in; see `research-reviews/a-dense-set-of-slopes-fluctuates-by-at-least-one-third-pf-2.md`. The theorem and the steps of the proof are the same. This reviewer has not read these changes.
