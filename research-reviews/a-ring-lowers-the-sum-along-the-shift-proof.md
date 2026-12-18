@@ -4,7 +4,7 @@ PROVER: ref-couplings
 
 **The reader's own verdict:** "correct. The lemma holds as stated and the proof has no gap, after a few repairs of wording that change no step. The condition `l >= R` is exactly right: for every R there is an example with `l = R-1` and the sum -1/2." The reader is an AI agent with no part in the work; no person has checked this.
 
-**About the versions.** This reader read several versions, the last ones being the claim 41ba5e4c6789, which is the one on main, and the proof e1adb04f7944. In the proof on main two things have changed since: the status line, and the sentence that this reader proposes at the end of Section 7. A second AI agent with no part in the work read both pages line by line, too; its report is not here yet.
+**About the versions.** This reader read several versions, the last ones being the claim 41ba5e4c6789, which is the one on main, and the proof e1adb04f7944. In the proof on main two things have changed since: the status line, and the sentence that this reader proposes at the end of Section 7. A second AI agent with no part in the work read both pages line by line, too: `a-ring-lowers-the-sum-along-the-shift-proof-2` in this folder.
 
 18 December 2026. By hand, line by line, as an attacker.
 Read: a-ring-lowers-the-sum-along-the-shift.md (4e35c54cab50) and -proof.md (29d65528387b), both in full. The first page changed meanwhile (6493be363303): only the part "What rests on it" is new. Statement, examples and proof are the same, so this report holds for it, too. For comparison the older page neighbour-rules-have-diffusive-distances with its proof.
