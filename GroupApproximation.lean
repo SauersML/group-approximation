@@ -8281,6 +8281,7 @@ import GroupApproximation.KExclusion.Price.Dip
 import GroupApproximation.KExclusion.Price.Ends
 import GroupApproximation.KExclusion.Price.Excess
 import GroupApproximation.KExclusion.Price.Flat
+import GroupApproximation.KExclusion.Price.FlatEnd
 import GroupApproximation.KExclusion.Price.FlatLaw
 import GroupApproximation.KExclusion.Price.Gap
 import GroupApproximation.KExclusion.Price.Heights
@@ -8294,6 +8295,7 @@ import GroupApproximation.KExclusion.Price.Moments
 import GroupApproximation.KExclusion.Price.Monge
 import GroupApproximation.KExclusion.Price.Near
 import GroupApproximation.KExclusion.Price.Nearly
+import GroupApproximation.KExclusion.Price.Onward
 import GroupApproximation.KExclusion.Price.Rates
 import GroupApproximation.KExclusion.Price.Regions
 import GroupApproximation.KExclusion.Price.Resample
