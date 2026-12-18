@@ -8008,6 +8008,7 @@ import GroupApproximation.Taut.Frame.IsomLattice
 import GroupApproximation.Taut.Frame.Main
 import GroupApproximation.Taut.Frame.MainTwo
 import GroupApproximation.Taut.Frame.PlaneStatement
+import GroupApproximation.Taut.Frame.Quaternionic
 import GroupApproximation.Taut.Frame.Sides
 import GroupApproximation.Taut.Frame.Statement
 import GroupApproximation.Taut.Frame.Two
@@ -8048,7 +8049,10 @@ import GroupApproximation.Taut.Kazhdan.Field
 import GroupApproximation.Taut.Kazhdan.Fixed
 import GroupApproximation.Taut.Kazhdan.Flow
 import GroupApproximation.Taut.Kazhdan.Gap
+import GroupApproximation.Taut.Kazhdan.Induce
+import GroupApproximation.Taut.Kazhdan.InduceSpace
 import GroupApproximation.Taut.Kazhdan.Laplace
+import GroupApproximation.Taut.Kazhdan.Main
 import GroupApproximation.Taut.Kazhdan.Smear
 import GroupApproximation.Taut.Kazhdan.Unitary
 import GroupApproximation.Taut.Lattice.Action
