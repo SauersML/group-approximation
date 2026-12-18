@@ -8044,6 +8044,13 @@ import GroupApproximation.Taut.Integrable.Statement
 import GroupApproximation.Taut.Integrable.Tail
 import GroupApproximation.Taut.Integrable.TreeKernel
 import GroupApproximation.Taut.Kazhdan.Data
+import GroupApproximation.Taut.Kazhdan.Field
+import GroupApproximation.Taut.Kazhdan.Fixed
+import GroupApproximation.Taut.Kazhdan.Flow
+import GroupApproximation.Taut.Kazhdan.Gap
+import GroupApproximation.Taut.Kazhdan.Laplace
+import GroupApproximation.Taut.Kazhdan.Smear
+import GroupApproximation.Taut.Kazhdan.Unitary
 import GroupApproximation.Taut.Lattice.Action
 import GroupApproximation.Taut.Lattice.Cutoff
 import GroupApproximation.Taut.Lattice.Example

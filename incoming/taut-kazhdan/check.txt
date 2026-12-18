@@ -1,8 +1,0 @@
-# taut-kazhdan, 2026-12-18T05:29Z: Rigidity: property (T) of Sp(n,1), n at least 2, without representation theory
-GroupApproximation.Taut.Kazhdan.Gap GroupApproximation.Taut.Kazhdan.IsGapData.gap
-GroupApproximation.Taut.Kazhdan.Field GroupApproximation.Taut.Kazhdan.op_symm GroupApproximation.Taut.Kazhdan.op_third GroupApproximation.Taut.Kazhdan.der_der_base_apply
-GroupApproximation.Taut.Kazhdan.Unitary GroupApproximation.Taut.Kazhdan.avg_adjoint GroupApproximation.Taut.Kazhdan.exists_near_ker
-GroupApproximation.Taut.Kazhdan.Laplace GroupApproximation.Taut.Kazhdan.isGapData GroupApproximation.Taut.Kazhdan.lap_base
-GroupApproximation.Taut.Kazhdan.Flow GroupApproximation.Taut.Kazhdan.exists_rot_mul GroupApproximation.Taut.Kazhdan.hasDerivAt_flow_neg
-GroupApproximation.Taut.Kazhdan.Smear GroupApproximation.Taut.Kazhdan.hasDerivAt_smear GroupApproximation.Taut.Kazhdan.rot_smear
-GroupApproximation.Taut.Kazhdan.Fixed GroupApproximation.Taut.Kazhdan.exists_fixed
