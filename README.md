@@ -45,6 +45,7 @@
 
 **Rigidity and dynamics**
 
+- **Is every mixing action of a connected subgroup on a homogeneous space mixing of all orders?** (Starkov, 1993) [Yes, and so is every mixing action of a connected locally compact group](research/continuous-mixing-actions-of-connected-lie-groups.md). [[Paper](papers/mixing-in-connected-time/mixing-in-connected-time.pdf)]
 - **Is every mixing action of R^n, n ≥ 2, mixing of all orders?** (Ryzhikov, 1992 for R²; 2024 for R^n) [Yes](research/mixing-actions-of-rn-are-mixing-of-all-orders.md). [[Paper](papers/mixing-in-continuous-time/mixing-in-continuous-time.pdf)]
 - **For which countable abelian groups does mixing imply mixing of all orders?** (Tikhonov, 2016) [Exactly for those that contain neither Z², nor the square of a Prüfer group, nor an infinite direct sum of nontrivial finite groups](research/which-abelian-groups-have-mixing-of-all-orders.md). [The answer for continuous actions of all locally compact abelian groups](research/locally-compact-abelian-groups-mixing-of-all-orders.md). [[Paper](papers/mixing-and-groups/mixing-and-groups.pdf)]
 - **For which countable infinite linear groups does mixing imply mixing of all orders?** (Tikhonov, 2016, for a given group) [Exactly for the finite extensions of infinite subgroups of Q plus finitely many Prüfer groups for different primes; among finitely generated groups, only for the virtually infinite cyclic ones](research/linear-groups-for-which-mixing-gives-all-orders.md).
