@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.PlusStartPower
 import GroupApproximation.Ising.Torus.Cube
 import GroupApproximation.Ising.Torus.Phase

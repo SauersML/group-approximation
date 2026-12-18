@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.ClusterExpansion.LinkedSets
 import GroupApproximation.Ising.Contours
 import GroupApproximation.MarkovChain.Attractive

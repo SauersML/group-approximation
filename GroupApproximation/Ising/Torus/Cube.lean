@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.PlusStart
 import GroupApproximation.Ising.Torus.Roll
 import GroupApproximation.Ising.Torus.Weight

@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Order.Interval.Finset.Box
 import GroupApproximation.Ising.Frame.Theorems
 
 /-!

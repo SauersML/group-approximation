@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Contours
 import GroupApproximation.Ising.Torus.Defs
 import GroupApproximation.Ising.Torus.Roll

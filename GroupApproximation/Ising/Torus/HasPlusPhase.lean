@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Torus.Above
 import GroupApproximation.Ising.Torus.Contours
 import GroupApproximation.Ising.Torus.Peierls
