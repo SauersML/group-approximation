@@ -1,0 +1,6 @@
+{
+  "challenge_module": "ColdIsingPlusStart.Challenge",
+  "solution_module": "ColdIsingPlusStart.Solution",
+  "theorem_names": ["ColdIsingPlusStart.torus_random_start", "ColdIsingPlusStart.plus_start", "ColdIsingPlusStart.flat_interface"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
