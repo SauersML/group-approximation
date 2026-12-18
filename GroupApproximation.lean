@@ -8321,6 +8321,7 @@ import GroupApproximation.KExclusion.Rough
 import GroupApproximation.KExclusion.RoundOne
 import GroupApproximation.KExclusion.RoundTwo
 import GroupApproximation.KExclusion.Rule
+import GroupApproximation.KExclusion.Smooth
 import GroupApproximation.KExclusion.Speed
 import GroupApproximation.KExclusion.SpeedEnds
 import GroupApproximation.KExclusion.SpeedUpper
