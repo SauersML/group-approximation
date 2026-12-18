@@ -7979,10 +7979,16 @@ import GroupApproximation.Taut.Integrable.Fixed
 import GroupApproximation.Taut.Integrable.FixedQuadratic
 import GroupApproximation.Taut.Integrable.Statement
 import GroupApproximation.Taut.Lattice.Action
+import GroupApproximation.Taut.Lattice.Cutoff
+import GroupApproximation.Taut.Lattice.Example
+import GroupApproximation.Taut.Lattice.Godement
 import GroupApproximation.Taut.Lattice.Hyp
 import GroupApproximation.Taut.Lattice.Orientation
 import GroupApproximation.Taut.Lattice.Proper
+import GroupApproximation.Taut.Lattice.ShortVectors
 import GroupApproximation.Taut.Lattice.Statement
+import GroupApproximation.Taut.Lattice.Torsion
+import GroupApproximation.Taut.Lattice.Twist
 import GroupApproximation.Taut.Minors.Basic
 import GroupApproximation.Taut.Minors.Frames
 import GroupApproximation.Taut.Minors.LemmaTwo
