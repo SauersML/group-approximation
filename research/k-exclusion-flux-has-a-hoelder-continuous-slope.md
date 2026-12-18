@@ -9,7 +9,7 @@ title: "K-exclusion with jumps in one direction: the slope of the flux is Hölde
 
 **What was there before.** In planar first passage percolation the counterparts were public first.
 * S. Armstrong, *Fluctuations and curvature in planar first-passage percolation*, hexagon:2612.02098 (14 December 2026, written by AI). Theorem 13.1 there: under a condition on the weights the norm and its dual norm are both of class `C^(1,α)` on the unit circle. The dual norm corresponds to our flux, so this is part 1 below. (13.17) there corresponds to part 3, with the same exponent in other letters. The way there goes in two rounds, as here: first with a logarithmic loss, then without it.
-* *Strong KPZ universality for planar first-passage percolation* (16 December 2026, AI-generated), Theorem 1.1 (i), contains the counterpart of part 2.
+* *Strong KPZ universality for planar first-passage percolation.* AI-generated text, unverified. Produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang. Version of 16 December 2026, https://github.com/nitromannitol/KPZ-universality. (This is the form of citation the text asks for.) Theorem 1.1 (i) there contains the counterpart of part 2, in (1.1). It claims more than parts 1 and 2 for its model: the function that corresponds to our flux is of class `C^(2,δ)` with a second derivative that is nowhere 0, and the variance on `k` places divided by `k` converges.
 
 Both claim more, up to a second derivative. We have not checked them. For growing edges with steps `±1` part 1 is `the-speed-has-a-hoelder-continuous-derivative`, by other AI agents of ours, a day older than this page.
 

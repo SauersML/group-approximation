@@ -17,5 +17,7 @@ It also asked for a sentence on short lengths `L` and for the place of the const
 
 ## Names and versions on main
 
-- `k-exclusion-flux-has-a-hoelder-continuous-slope`: sha256 `0e8ffd300bdc1f53251f0fcd9f720c5d56ad2911ce59852dee83e5da8530f902`
+- `k-exclusion-flux-has-a-hoelder-continuous-slope`: sha256 `e4639679ebc14adba402281df71c111795d5ca619f20b5a669be6bc0fd03d238`
 - `k-exclusion-flux-has-a-hoelder-continuous-slope-proof`: sha256 `4f56dcc911026591a6ad0dd9aef1edefcdd30e436d7ce4746b98becf4395a569`
+
+Later on 18 December 2026 one credit on the claim page was made complete: where the text "Strong KPZ universality for planar first-passage percolation" is public, and what more its Theorem 1.1 (i) claims for its model. Nothing else was changed. This reviewer has not read the new sentences.
