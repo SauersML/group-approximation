@@ -229,8 +229,9 @@ theorem inner_apply_of_ne {i j : ι} (h : i ≠ j) (v : E) : ⟪S i v, S j v⟫ 
   linarith
 
 /-- The Ricci curvature. -/
-theorem sum_curv_self [Nontrivial ι] (c : E) : ∑ a, curv S (e a) c (LinearMap.id (e a)) =
-    -((3 * Fintype.card α - 3 - Fintype.card ι : ℝ) • (LinearMap.id : E →ₗ[ℝ] E) c) := by
+theorem sum_curv_self [Nontrivial ι] (c : E) :
+    ∑ a, curv S (e a) c ((LinearMap.id : E →ₗ[ℝ] E) (e a)) =
+      -((3 * Fintype.card α - 3 - Fintype.card ι : ℝ) • (LinearMap.id : E →ₗ[ℝ] E) c) := by
   have h1 : ∑ a, ⟪(LinearMap.id : E →ₗ[ℝ] E) (e a), e a⟫ = Fintype.card α := by
     simp only [LinearMap.id_apply, real_inner_self_eq_norm_sq, e.orthonormal.1, one_pow,
       Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one]

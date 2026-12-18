@@ -1,3 +1,6 @@
-# taut-kazhdan-plane, 2026-12-18T06:10Z: Rigidity: the gap 96 of the Cayley hyperbolic plane, as an identity
+# taut-kazhdan-plane, 2026-12-18T06:20Z: Rigidity: the gap 96 of the Cayley hyperbolic plane, and a fixed vector from a gap for any group
 GroupApproximation.Taut.Kazhdan.PlaneNine GroupApproximation.Taut.Kazhdan.isNine_gen GroupApproximation.Taut.Kazhdan.IsNine.fierz₃ GroupApproximation.Taut.Kazhdan.IsNine.sum_curv_turned
 GroupApproximation.Taut.Kazhdan.PlaneGap GroupApproximation.Taut.Kazhdan.IsPlaneGapData.gap_eq GroupApproximation.Taut.Kazhdan.IsPlaneGapData.gap
+GroupApproximation.Taut.Kazhdan.OrbitField GroupApproximation.Taut.Kazhdan.Orbit.der_comm GroupApproximation.Taut.Kazhdan.Orbit.der_der_base_apply
+GroupApproximation.Taut.Kazhdan.Orbit GroupApproximation.Taut.Kazhdan.Orbit.exists_fixed
+GroupApproximation.Taut.Kazhdan.PlaneField GroupApproximation.Taut.Kazhdan.br_br_field GroupApproximation.Taut.Kazhdan.sum_der_le GroupApproximation.Taut.Kazhdan.lap_field
