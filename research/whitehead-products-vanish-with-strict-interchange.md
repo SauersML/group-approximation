@@ -25,6 +25,6 @@ be linked any more. But there are spaces in which linking matters.
 **What it does not say.**
 - *The regular form*, where only diagrams that are balls have a strict composite, is a theorem of Henry and is not touched.
 - Simpson's two conjectures of 1998 (arXiv:math/9810059) are not settled by this. Please never quote this page as "Simpson's conjecture is false".
-- *Dimensions three and four.* The statement is empty for them. Joyal and Kock describe all simply connected 3-types with a weak unit at the object only, and Z. Sun states the same for all connected 3-types (Zenodo 25335608, 17 December 2026). Z. Sun, *Strict composition and weak units in dimension four*, Zenodo 25134091, 12 December 2026, states that weak 4-categories with a set of 4-arrows for each boundary have models with weak units, where only cells of equal dimension are composed.
+- *Dimensions three and four.* The statement is empty for them. Joyal and Kock describe all simply connected 3-types with a weak unit at the object only, and Z. Sun states that every connected 3-type has a model with one object, in which only the unit at that object is weak (Zenodo 25335608, 17 December 2026). Z. Sun, *Strict composition and weak units in dimension four*, Zenodo 25134091, 12 December 2026, states that weak 4-categories with a set of 4-arrows for each boundary have models with weak units, where only cells of equal dimension are composed.
 
 Question: `henry-general-simpson-conjecture-for-spaces`.

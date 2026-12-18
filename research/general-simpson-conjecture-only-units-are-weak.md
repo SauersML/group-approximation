@@ -41,7 +41,7 @@ strict infinity-categories. A form that makes fewer compositions strict, the *re
 - **Dimension three.** A. Joyal and J. Kock, *Weak units and homotopy 3-types*, 2006 (arXiv:math/0602084): 3-groupoids with one object, strict
   except that the object has only a weak unit, describe all connected, simply connected 3-types. They call this a version of Simpson's
   conjecture in dimension three. Two preprints by Z. Sun of 17 December 2026 go further. *Weak units and connected homotopy 3-types*,
-  Zenodo 25335608, states the same for all connected 3-types. *Strict composition and weak object units for tricategories*, Zenodo 25314937,
+  Zenodo 25335608, states that every connected 3-type has a model with one object, in which only the unit at that object is weak. *Strict composition and weak object units for tricategories*, Zenodo 25314937,
   states that every tricategory is triequivalent to one with strict composition, in which only the units at objects are weak. By their
   introductions, neither settles Simpson's conjectures, which also compare the maps. None of this conflicts with the proof named at the
   top, whose obstruction lies in `pi_5`. We have read only the abstracts and introductions, of Joyal and Kock only the abstract.
