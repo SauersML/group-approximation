@@ -7817,6 +7817,7 @@ import GroupApproximation.StrictCat.Poly.ConjectureTests
 import GroupApproximation.StrictCat.Poly.Dim
 import GroupApproximation.StrictCat.Poly.Extend
 import GroupApproximation.StrictCat.Poly.Family
+import GroupApproximation.StrictCat.Poly.FibrantEM
 import GroupApproximation.StrictCat.Poly.PolyCat
 import GroupApproximation.StrictCat.Poly.PolyOf
 import GroupApproximation.StrictCat.Poly.Polygraph
