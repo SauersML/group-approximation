@@ -7843,7 +7843,6 @@ import GroupApproximation.StrictCat.Poly.Agree
 import GroupApproximation.StrictCat.Poly.AnyOrientals
 import GroupApproximation.StrictCat.Poly.AtomsFree
 import GroupApproximation.StrictCat.Poly.Bridge
-import GroupApproximation.StrictCat.Poly.BridgeMono
 import GroupApproximation.StrictCat.Poly.BridgePoly
 import GroupApproximation.StrictCat.Poly.BridgeSSet
 import GroupApproximation.StrictCat.Poly.Cells

@@ -21,8 +21,10 @@ K. Matetski, J. Quastel, D. Remenik, arXiv:1701.00018, Theorem 3.13, at density 
 for finitely many times.  The differences between that theorem and `H`:
 
 * Starts: theirs are upper semicontinuous with one upper bound of linear growth, and converge in the
-  local topology of hypographs.  For continuous limits this is uniform convergence on compact sets,
-  so the starts of `H` are a special case.
+  local topology of hypographs.  Uniform convergence on compact sets with one linear bound implies
+  this, so the starts of `H` are a special case.  There the height at the site `0` starts at `0`;
+  here `h n 0` is subtracted first, and its rescaled value, which tends to `f 0`, is added at the
+  end.
 * Values: the convergence there is one of functions, in a topology in which the value at a place is
   not continuous.  Their Theorem 3.9, tightness for uniform convergence on compact sets at each
   time, gives the values at finitely many places.
