@@ -10,9 +10,9 @@ import Mathlib.Logic.Relation
 /-!
 # Exclusion processes of finite range as growth rules: definitions and statements
 
-These are definitions of propositions, not theorems.  Proved so far, in the other files of this
-folder: `TwoPointLaws`, `LoopOfPlaces`, `LoopBalance` and `WindowForm`.  `ChainsOfMoves` is not
-proved yet.
+These are definitions of propositions, not theorems.  The proofs are in the other files of this
+folder: `twoPointLaws` and `loopOfPlaces` in `Law`, `loopBalance` in `Balance`, `windowForm` in
+`WindowForm`, `chainsOfMoves` in `Chains`.
 
 Particles sit on the steps of a height function on the ring `ZMod N`: the step from `i` to `i + 1`
 goes down if it carries a particle, and up if it is empty.  In the exclusion process with the jump

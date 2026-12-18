@@ -13,7 +13,7 @@ The weight of the pair `(u, w)` is `gcd u w * q u * q (-w) / D`, where `D` is th
 part of `q`.  With `u = g a`, `w = g b` and `g` the greatest common divisor, the loop is `g` times the
 walk `k ↦ k a` modulo `a + b`: adding `a` modulo `a + b` is `+a` or `-b`.
 
-The decomposition of mean-zero laws into loops is due to S. R. S. Varadhan and L. Xu.
+The decomposition of mean-zero laws into loops is due to L. Xu and S. R. S. Varadhan.
 -/
 
 set_option autoImplicit false
