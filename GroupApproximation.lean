@@ -6442,6 +6442,7 @@ import GroupApproximation.Growth.Rings.Moving
 import GroupApproximation.Growth.Rings.Noise
 import GroupApproximation.Growth.Rings.Order
 import GroupApproximation.Growth.Rings.Rising
+import GroupApproximation.Growth.Rings.Same
 import GroupApproximation.Growth.Rings.Semigroup
 import GroupApproximation.Growth.Rings.Tails
 import GroupApproximation.Growth.Rings.Together
@@ -8174,6 +8175,7 @@ import GroupApproximation.KExclusion.Felt
 import GroupApproximation.KExclusion.Influence
 import GroupApproximation.KExclusion.Line.Boxes
 import GroupApproximation.KExclusion.Line.Exists
+import GroupApproximation.KExclusion.Line.Law
 import GroupApproximation.KExclusion.Line.Path
 import GroupApproximation.KExclusion.Means
 import GroupApproximation.KExclusion.Noise
