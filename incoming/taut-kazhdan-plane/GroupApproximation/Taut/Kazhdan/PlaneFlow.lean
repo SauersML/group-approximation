@@ -65,7 +65,6 @@ theorem linFlow_add (s t : ℝ) (x : F) : linFlow L (s + t) x = linFlow L s (lin
   have h1 : (fun r => linFlow L (r + t) x) = fun r => linFlow L r (linFlow L t x) :=
     eq_of_linear_ode L (fun r => (hasDerivAt_linFlow L x (r + t)).comp_add_const r t)
       (fun r => hasDerivAt_linFlow L (linFlow L t x) r) (by
-        change linFlow L (0 + t) x = linFlow L 0 (linFlow L t x)
         rw [zero_add, linFlow_zero])
   exact congrFun h1 s
 
@@ -304,7 +303,6 @@ theorem onCone_planeFlow {c : Cone ι E} (hc : OnCone S c) (u : E) (t : ℝ) :
     have h5 := is_const_of_deriv_eq_zero (fun r => (h4 r).differentiableAt)
       (fun r => (h4 r).deriv) s 0
     refine h5.trans ?_
-    change (planeFlow S u 0 c).1 - (planeFlow S u 0 c).2.2.1 = 1
     rw [planeFlow_zero, hc.sub_eq]
   have h6 : ∀ s, 0 ≤ (planeFlow S u s c).1 * ((planeFlow S u s c).1 - 1) := fun s => by
     have h7 : (planeFlow S u s c).2.2.1 = (planeFlow S u s c).1 - 1 := by linarith [h3 s]
@@ -369,7 +367,6 @@ theorem pair_planeFlow (u : E) (t : ℝ) (c c' : Cone ι E) :
   have h2 := is_const_of_deriv_eq_zero (fun s => (h1 s).differentiableAt)
     (fun s => (h1 s).deriv) t 0
   refine h2.trans ?_
-  change pair (planeFlow S u 0 c) (planeFlow S u 0 c') = _
   rw [planeFlow_zero, planeFlow_zero]
 
 /-! ### The chart -/

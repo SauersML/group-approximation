@@ -1,4 +1,4 @@
-# kbend, 2026-12-18T07:10Z: K-exclusion: the flux is bent by at least a power of the length; comments
+# kbend, 2026-12-18T07:20Z: K-exclusion: the flux is bent by at least a power of the length; comments
 GroupApproximation.KExclusion.RoundOne GroupApproximation.KExclusion.exists_moments_le
 GroupApproximation.KExclusion.RoundTwo GroupApproximation.KExclusion.exists_curved GroupApproximation.KExclusion.not_straight
 GroupApproximation.KExclusion.Bend GroupApproximation.KExclusion.second_difference_le GroupApproximation.KExclusion.exists_bend_ge

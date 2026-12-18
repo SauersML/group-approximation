@@ -283,7 +283,7 @@ theorem abs_ringMean_cut_le (he : Even N) {q : ℤ →₀ ℝ} (hq : ∀ v, 0 �
   refine mul_le_mul_of_nonneg_left ?_ (inv_nonneg.2 s0.le)
   have s1 := (summable_zero (N := N) fun h ↦
     ((singles κ 0 P).map fun e ↦ 1 - oneMean N q R e h).sum).mul_left (B ^ P.length)
-  refine tsum_of_norm_bounded s1.hasSum fun h ↦ ?_
+  refine (Real.norm_eq_abs _).symm.trans_le (tsum_of_norm_bounded s1.hasSum fun h ↦ ?_)
   rw [Real.norm_eq_abs]
   by_cases h0 : h.1 0 = 0
   · rw [if_pos h0, if_pos h0, if_pos h0]
@@ -325,7 +325,7 @@ theorem plateau_lipschitz {W : ℝ} (hW : 0 < W) (u v : ℝ) :
     rw [sub_self, abs_zero]
     exact abs_nonneg _
   refine h2.trans ?_
-  rw [← mul_sub, abs_mul, abs_of_pos two_pos]
+  rw [← mul_sub, abs_mul, abs_of_pos (two_pos : (0 : ℝ) < 2)]
   refine (mul_le_mul_of_nonneg_left h1 zero_le_two).trans (le_of_eq ?_)
   have h3 : 2 * (1 / (2 * W)) = 1 / W := by
     rw [one_div, one_div, mul_inv, ← mul_assoc, mul_inv_cancel₀ two_ne_zero, one_mul]

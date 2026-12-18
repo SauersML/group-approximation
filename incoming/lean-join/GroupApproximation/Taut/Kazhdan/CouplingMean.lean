@@ -145,6 +145,7 @@ section Const
 
 variable (h : StrictCoupling L Q m Y D)
 
+include h in
 theorem memLp_const_onDom (v : E) : MemLp (fun _ : D => v) 2 (onDom m D) :=
   haveI := isFiniteMeasure_onDom h
   memLp_const v
@@ -423,8 +424,7 @@ theorem setIntegral_sq_le (h : StrictCoupling L Q m Y D) (π : Q →* (E ≃ₗ�
       rw [hv] at h2
       linarith [hgb z]
     exact (pow_le_pow_left₀ (norm_nonneg _) h1 2).trans_eq (by norm_num)
-  · change ‖g z - v‖ ^ 2 ≤ 2 * ε ^ 2 + 2 * ‖g (((1 : L), q) • z) - v‖ ^ 2
-    have h1 : ‖g z - v‖ ≤ ‖g (((1 : L), q) • z) - v‖ + ε := by
+  · have h1 : ‖g z - v‖ ≤ ‖g (((1 : L), q) • z) - v‖ + ε := by
       have h2 := norm_sub_le_norm_sub_add_norm_sub (π q (g z)) v (π q v)
       rw [← map_sub (π q), (π q).norm_map, norm_sub_rev v] at h2
       rw [hgq]

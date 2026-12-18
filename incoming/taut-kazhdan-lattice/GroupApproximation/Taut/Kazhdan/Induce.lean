@@ -49,12 +49,12 @@ variable {μ : Measure G} [μ.IsHaarMeasure] {D : Domain μ Γ} (A : Core D) (π
 
 /-- The mean over a part of the fundamental domain, extended to the completion. -/
 noncomputable def meanExt : Completion (Ind D π) →L[ℝ] E :=
-  (mean A π).extend Completion.toComplL
+  (mean π A).extend Completion.toComplL
 
 variable {A π}
 
-theorem meanExt_coe (Φ : Ind D π) : meanExt A π (Φ : Completion (Ind D π)) = mean A π Φ :=
-  ContinuousLinearMap.extend_eq (f := mean A π) (e := Completion.toComplL)
+theorem meanExt_coe (Φ : Ind D π) : meanExt A π (Φ : Completion (Ind D π)) = mean π A Φ :=
+  ContinuousLinearMap.extend_eq (f := mean π A) (e := Completion.toComplL)
     Completion.denseRange_coe (Completion.isUniformInducing_coe _) Φ
 
 theorem norm_meanExt_le (x : Completion (Ind D π)) :
@@ -98,22 +98,22 @@ theorem meanExt_fixed {u : Completion (Ind D π)}
       refine (norm_add_le _ _).trans ?_
       rw [LinearIsometryEquiv.norm_map, norm_sub_rev (Φ : Completion (Ind D π)) u]
       linarith
-    have h2 : ‖π γ (mean A π Φ) - mean A π Φ‖ ≤ √q * (2 * ε) := by
+    have h2 : ‖π γ (mean π A Φ) - mean π A Φ‖ ≤ √q * (2 * ε) := by
       refine (sq_le_sq₀ (norm_nonneg _)
         (mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg zero_le_two hε.le))).1 ?_
       rw [mul_pow, Real.sq_sqrt hq0, hq]
       exact norm_mean_sub_sq_le A γ Φ h1
-    have h3 : ‖meanExt A π u - mean A π Φ‖ ≤ V * ε := by
+    have h3 : ‖meanExt A π u - mean π A Φ‖ ≤ V * ε := by
       rw [← meanExt_coe, ← map_sub, hV]
       exact (norm_meanExt_le _).trans (mul_le_mul_of_nonneg_left hΦ.le (Real.sqrt_nonneg _))
     have e : π γ (meanExt A π u) - meanExt A π u =
-        π γ (meanExt A π u - mean A π Φ) + (π γ (mean A π Φ) - mean A π Φ) +
-          (mean A π Φ - meanExt A π u) := by
+        π γ (meanExt A π u - mean π A Φ) + (π γ (mean π A Φ) - mean π A Φ) +
+          (mean π A Φ - meanExt A π u) := by
       rw [map_sub]
       abel
     rw [e]
     refine norm_add₃_le.trans ?_
-    rw [LinearIsometryEquiv.norm_map, norm_sub_rev (mean A π Φ)]
+    rw [LinearIsometryEquiv.norm_map, norm_sub_rev (mean π A Φ)]
     linarith
   by_contra hne
   have ha : 0 < ‖π γ (meanExt A π u) - meanExt A π u‖ := norm_pos_iff.2 (sub_ne_zero.2 hne)
@@ -307,7 +307,7 @@ theorem hasKazhdanPropertyT_of_isLattice
     fun L L' hL hL' => finite_translates hΓ.discrete hL hL'
   obtain ⟨D₀, hD, hDf, hDu⟩ := Couplings.exists_left_domain (μ := μ) (ι := Γ.subtype)
     Γ.subtype_injective (by rw [Subgroup.range_subtype]; exact hΓ)
-  let D : Domain μ Γ := ⟨D₀, hD, hDf, hDu⟩
+  obtain ⟨D⟩ : Nonempty (Domain μ Γ) := ⟨⟨D₀, hD, hDf, hDu⟩⟩
   obtain ⟨V, hVe⟩ : ∃ V, V = μ.real D.carrier := ⟨_, rfl⟩
   have hV : 0 < V := by
     rw [hVe]
@@ -410,16 +410,16 @@ theorem hasKazhdanPropertyT_of_isLattice
       exact move k hk
   refine ⟨meanExt A π u, fun h0 => ?_, meanExt_fixed hu2⟩
   -- the mean of the fixed vector is close to `a • v`
-  have a1 : ‖meanExt A π u - mean A π Φ‖ ≤ √a * (C * (4 * ε * √a)) := by
+  have a1 : ‖meanExt A π u - mean π A Φ‖ ≤ √a * (C * (4 * ε * √a)) := by
     rw [← meanExt_coe, ← map_sub]
     refine (norm_meanExt_le _).trans ?_
     rw [← hae]
     exact mul_le_mul_of_nonneg_left hu1 (Real.sqrt_nonneg _)
-  have a2 : ‖mean A π Φ - a • v‖ ≤ ε * a := by
+  have a2 : ‖mean π A Φ - a • v‖ ≤ ε * a := by
     have i1 : Integrable Φ.fn (μ.restrict A.carrier) := A.integrable Φ.continuous
     have hau : (μ.restrict A.carrier).real Set.univ = a := by
       rw [measureReal_restrict_apply_univ, hae]
-    have e : mean A π Φ - a • v = ∫ g in A.carrier, (Φ.fn g - v) ∂μ := by
+    have e : mean π A Φ - a • v = ∫ g in A.carrier, (Φ.fn g - v) ∂μ := by
       rw [integral_sub i1 (integrable_const _), integral_const, hau]
       rfl
     have b := norm_integral_le_of_norm_le_const (μ := μ.restrict A.carrier)
@@ -430,10 +430,10 @@ theorem hasKazhdanPropertyT_of_isLattice
     exact b
   have a3 : ‖a • v‖ = a := by rw [norm_smul, hv, mul_one, Real.norm_of_nonneg ha.le]
   rw [h0, zero_sub, norm_neg] at a1
-  have a4 : a ≤ ‖mean A π Φ - a • v‖ + ‖mean A π Φ‖ := by
+  have a4 : a ≤ ‖mean π A Φ - a • v‖ + ‖mean π A Φ‖ := by
     calc a = ‖a • v‖ := a3.symm
-      _ = ‖mean A π Φ - (mean A π Φ - a • v)‖ := by rw [sub_sub_cancel]
-      _ ≤ ‖mean A π Φ‖ + ‖mean A π Φ - a • v‖ := norm_sub_le _ _
+      _ = ‖mean π A Φ - (mean π A Φ - a • v)‖ := by rw [sub_sub_cancel]
+      _ ≤ ‖mean π A Φ‖ + ‖mean π A Φ - a • v‖ := norm_sub_le _ _
       _ = _ := add_comm _ _
   have a5 : √a * (C * (4 * ε * √a)) = 4 * C * ε * a := by
     calc √a * (C * (4 * ε * √a)) = 4 * C * ε * (√a * √a) := by ring

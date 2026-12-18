@@ -224,7 +224,7 @@ theorem exists_root {t : ℝ} (ht : 1 ≤ t) : ∃ x : ℝ, 1 ≤ x ∧ x ^ 60 =
   exact Real.one_le_rpow ht (by positivity)
 
 /-- All constants of the first round together are at most a constant times `q ^ 76`, `q = 1 / e`. -/
-theorem constant_le {C₁ C₂ b q : ℝ} (h1 : 0 ≤ C₁) (h2 : 0 ≤ C₂) (hb : 0 ≤ b) (hq : 1 ≤ q) :
+theorem constant_le {C₁ C₂ b q : ℝ} (h1 : 0 ≤ C₁) (h2 : 0 ≤ C₂) (hq : 1 ≤ q) :
     C₂ * (2 * (4 + 8 * C₁ * q + 32 * q)) + 8 * (b * q ^ 76) +
         (16 * (C₂ * (2 * (4 + 8 * C₁ * q + 32 * q)) ^ 2) + 1680 * (b * q ^ 76)) + 144 ≤
       (C₂ * (2 * (36 + 8 * C₁)) + 16 * (C₂ * (2 * (36 + 8 * C₁)) ^ 2) + 1688 * b + 144) *
@@ -299,7 +299,7 @@ theorem exists_moments_le (K : ℕ) {d : ℝ} (hd : 0 < d) : ∃ C : ℝ, 0 ≤ 
     positivity
   -- the constant, as a power of `1 / e`
   have hconst : M₁ + M₂ + 144 ≤ C / e ^ 76 := by
-    have h3 := constant_le hC₁ hC₂ hb0 ((one_le_inv₀ he).2 he1)
+    have h3 := constant_le (b := b) hC₁ hC₂ ((one_le_inv₀ he).2 he1)
     have h4 : A = 4 + 8 * C₁ * e⁻¹ + 32 * e⁻¹ := by rw [hA, div_eq_mul_inv, div_eq_mul_inv]
     have h5 : B = b * e⁻¹ ^ 76 := by rw [hB, hbe, div_eq_mul_inv, mul_pow, mul_assoc]
     rw [← h4, ← h5, ← hC] at h3

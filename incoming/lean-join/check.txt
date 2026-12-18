@@ -1,4 +1,4 @@
-# lean-join, 2026-12-18T06:55Z: Property (T) is invariant under measure equivalence, and all lattices of quaternionic hyperbolic space
+# lean-join, 2026-12-18T07:20Z: Property (T) is invariant under measure equivalence, and all lattices of quaternionic hyperbolic space
 GroupApproximation.Kazhdan.KernelRange GroupApproximation.hasRelativePropertyT_of_subgroup GroupApproximation.hasKazhdanPropertyT_of_ker_of_range GroupApproximation.hasKazhdanPropertyT_of_finite_ker
 GroupApproximation.Taut.Kazhdan.CouplingRep GroupApproximation.Taut.Kazhdan.Coupling.eq_spread GroupApproximation.Taut.Kazhdan.Coupling.lpRep_apply
 GroupApproximation.Taut.Kazhdan.CouplingMean GroupApproximation.Taut.Kazhdan.Coupling.norm_lpRep_constLp_sub_sq_le GroupApproximation.Taut.Kazhdan.Coupling.exists_invariant_map GroupApproximation.Taut.Kazhdan.Coupling.apply_setIntegral_eq GroupApproximation.Taut.Kazhdan.Coupling.setIntegral_sq_le

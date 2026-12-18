@@ -5,8 +5,10 @@ import GroupApproximation.Growth.Window.RuleFront
 /-!
 # Exclusion processes of finite range follow growth at local minima, on rings
 
-`exclusion_follows_growth` is a comparison and has one hypothesis that is not proved here: that
-window moves do not matter in the limit.  Let `p` be a jump law of finite range with positive drift
+`exclusion_follows_growth` is a comparison and has one hypothesis, that window moves do not matter
+in the limit.  It is not proved in this file.  For heights read at late times, on rings that are
+large enough for the time, `late_tests` in `Growth/Window/LateTests` proves it and has the
+comparison without it.  Let `p` be a jump law of finite range with positive drift
 whose symmetrised law is irreducible.  There is a window for which the following holds.  *If* growth
 at local minima, with and without window moves, has the same values of `J` in the limit at each
 fixed rate of the window moves, *then* the exclusion process with jump law `p`, divided by its
@@ -99,7 +101,7 @@ place at time `T` it is `T ^ (-1 / 3)` divided by the number of closed paths tha
 * `c i` times the norms of the first and of the last difference in `ℓ²` is bounded for late `i`,
 * **window moves do not matter**: for every rate `M' ≥ 0` and every choice `w` of the test functions
   `c i` times the difference of `J` for growth without and with window moves at rate `M'` goes to
-  zero, with `G` and with `G'` in the last place.
+  zero, with `G` and with `G'` in the last place.  `late_tests` proves this at late times.
 
 Then `c i` times the difference of the correlations of the exclusion process and of growth goes to
 zero. -/

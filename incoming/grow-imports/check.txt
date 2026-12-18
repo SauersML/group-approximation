@@ -1,4 +1,4 @@
-# grow-imports, 2026-12-18T07:00Z: Growth: single Mathlib imports; only import lines change, and one idle tactic line goes
+# grow-imports, 2026-12-18T07:20Z: Growth: single Mathlib imports; only import lines change, and one idle tactic line goes
 GroupApproximation.Growth.Analytic.Main
 GroupApproximation.Growth.Analytic.Tests
 GroupApproximation.Growth.Exact.BoxOrder
@@ -34,3 +34,4 @@ GroupApproximation.Growth.Window.LateMoments
 GroupApproximation.Growth.Window.LineTests
 GroupApproximation.Growth.Window.MovesLose
 GroupApproximation.KExclusion.Main
+GroupApproximation.KExclusion.Noisy.Gain

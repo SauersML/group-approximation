@@ -1,4 +1,5 @@
-# grow-finite, 2026-12-18T06:55Z: Growth: exclusion of finite range has the late heights of growth
+# grow-finite, 2026-12-18T07:20Z: Growth: exclusion of finite range has the late heights of growth
+GroupApproximation.Growth.Analytic.Ring GroupApproximation.Growth.Window.exclusion_follows_growth
 GroupApproximation.Growth.Window.WindowNear GroupApproximation.Growth.Window.exists_pow_unroll
 GroupApproximation.Growth.Window.FlowNear GroupApproximation.Growth.Window.exists_ring_box_close
 GroupApproximation.Growth.Window.BoxStart GroupApproximation.Growth.Window.box_start

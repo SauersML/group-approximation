@@ -62,9 +62,10 @@ theorem exists_single_near (S : Finset ℤ) (T : ℝ) {ε : ℝ} (hε : 0 < ε) 
     · exact ⟨le_rfl, zero_le_one⟩
   have highE : ∀ f : Front, ((0 : ℕ) : ℤ) < |f 0| → E f = 0 := by
     intro f hf
-    rw [hE, if_neg fun a ↦ ?_]
-    rw [a, abs_zero] at hf
-    exact absurd hf (lt_irrefl _)
+    have h0 : f 0 ≠ 0 := fun a ↦ by
+      rw [a, abs_zero] at hf
+      exact absurd hf (lt_irrefl _)
+    rw [hE, if_neg h0]
   have seesE : Sees (Icc (-(L : ℤ)) L) E := by
     intro f g e
     have h0 : f 0 = g 0 := e 0 (mem_Icc.2 ⟨by omega, by omega⟩)
@@ -122,7 +123,8 @@ theorem exists_single_near (S : Finset ℤ) (T : ℝ) {ε : ℝ} (hε : 0 < ε) 
     have s1 : HasSum (fun h : RingHeight N ↦ if h.1 0 = 0 then (1 : ℝ) else 0) (shapes N) := by
       rw [← tsum_shapes]
       exact (summable_zero fun _ ↦ (1 : ℝ)).hasSum
-    refine tsum_of_norm_bounded (s1.mul_right (ε / 3)) fun h ↦ ?_
+    refine (Real.norm_eq_abs _).symm.trans_le
+      (tsum_of_norm_bounded (s1.mul_right (ε / 3)) fun h ↦ ?_)
     rw [Real.norm_eq_abs]
     by_cases h0 : h.1 0 = 0
     · rw [if_pos h0, if_pos h0, if_pos h0, one_mul, flow_eq, hΦ]
@@ -143,7 +145,6 @@ theorem lineMean_zero : lineMean 0 0 0 0 (fun u ↦ ((u : ℝ) - 0) ^ 2) = 0 := 
   have h1 : (boxRule (L + 1) 0 0 0 (1 + 0) 0 0).Tame
       fun g : Front ↦ (((g 0 - h 0 : ℤ) : ℝ) - 0) ^ 2 := Exact.tame_front_gap (mild_sq 0) h
   refine Eq.trans ?_ (congrFun (Rings.semi_zero h1) h).symm
-  change (0 : ℝ) = (((h 0 - h 0 : ℤ) : ℝ) - 0) ^ 2
   rw [sub_self, Int.cast_zero, sub_zero, zero_pow two_ne_zero]
 
 /-- **Second moments for the totally asymmetric process**, at a time `s * R ^ 3`. -/
@@ -254,7 +255,6 @@ theorem exists_growth_tail {s : ℝ} (hs : 0 ≤ s) {A : ℝ} {x : ℝ → ℤ}
   have e1 : gapMean (L' + 1) 0 0 (s * R ^ 3) 0 (x R) φ =
       cornerMean (L' + 1) 0 0 ((boxRule (L' + 1) 0 0 0 1 0 0).semi (s * R ^ 3) G) := by
     refine flat_congr fun h hh ↦ ?_
-    change (boxRule (L' + 1) 0 0 0 (1 + 0) 0 0).semi (s * R ^ 3) (fun g ↦ φ (g (x R) - h 0)) h = _
     rw [add_zero, hh, hG]
     exact congrArg (fun F ↦ (boxRule (L' + 1) 0 0 0 1 0 0).semi (s * R ^ 3) F h) (funext fun g ↦ by
       rw [sub_zero])

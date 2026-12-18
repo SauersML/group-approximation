@@ -67,8 +67,6 @@ noncomputable def move (l : L) (φ : D → E) (d : D) : E :=
 theorem spread_move (l : L) (φ : D → E) (z : Z) :
     spread hD π (move hD π l φ) z = spread hD π φ ((l⁻¹, (1 : Q)) • z) :=
   (eq_spread hD π (f := fun z => spread hD π φ ((l⁻¹, (1 : Q)) • z)) (fun q z => by
-    change spread hD π φ ((l⁻¹, (1 : Q)) • ((1 : L), q) • z) =
-      π q (spread hD π φ ((l⁻¹, (1 : Q)) • z))
     rw [smul_comm_prod, spread_smul]) z).symm
 
 theorem move_mul (l l' : L) (φ : D → E) :

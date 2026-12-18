@@ -10,7 +10,7 @@ set_option autoImplicit false
 The group of all isometries of the Cayley hyperbolic plane has Kazhdan's property (T), with a fixed
 vector close to every vector that a certain compact set moves little (`kazhdan_cayleyIsom`). This
 group is the exceptional group `F₄(-20)`; that fact is neither proved nor used here. So every
-torsion-free cocompact lattice of the plane that preserves the orientation has property (T)
+torsion-free cocompact lattice of the plane has property (T)
 (`hasKazhdanPropertyT_of_isPlaneLattice`).
 
 With this the theorems on such lattices no longer assume property (T): every ergodic coupling of a
@@ -18,9 +18,8 @@ lattice with itself is given by isometries (`planeTheoremTwo_of_isPlaneLattice`)
 is taut (`planeIsTaut_of_isPlaneLattice`), and a countable group that is measure equivalent to a
 lattice in the isometry group is itself a lattice there, up to a finite kernel
 (`planeAllGroups_of_isPlaneLattice`). The last two take one torsion-free cocompact lattice of the
-plane that preserves the orientation as a premise. That there is a torsion-free cocompact lattice is
-a theorem of A. Borel (1963), and it preserves the orientation because the isometry group is
-connected. Neither is proved here.
+plane as a premise. That there is such a lattice is a theorem of A. Borel (1963), which is not
+proved here.
 
 Property (T) of this group is due to B. Kostant, and that lattices inherit it to D. Kazhdan. The
 proof by a formula for second derivatives follows N. Mok (1995) and P. Pansu (1998); the formula for
@@ -105,8 +104,7 @@ theorem isUniformAction_isom {E W V : Type*} [NormedAddCommGroup E] [InnerProduc
 
 variable [MeasurableSpace Tangent] [BorelSpace Tangent]
 
-/-- **A torsion-free cocompact lattice of the Cayley hyperbolic plane** that preserves the
-orientation **has property (T).** -/
+/-- **A torsion-free cocompact lattice of the Cayley hyperbolic plane has property (T).** -/
 theorem hasKazhdanPropertyT_of_isPlaneLattice {Γ : Type v} [Group Γ] [MulAction Γ Tangent]
     (hΓ : IsPlaneLattice Γ) : HasKazhdanPropertyT.{v, 0} Γ := by
   obtain ⟨μ, hμ⟩ : ∃ μ : Measure CayleyIsom, μ.IsHaarMeasure := ⟨Measure.haar, inferInstance⟩
@@ -123,7 +121,7 @@ theorem hasKazhdanPropertyT_of_isPlaneLattice {Γ : Type v} [Group Γ] [MulActio
 /-! ### The theorems on couplings, without property (T) as a premise -/
 
 /-- **Theorem 2 for the Cayley hyperbolic plane.** Every ergodic coupling with itself of a
-torsion-free cocompact lattice that preserves the orientation is given by isometries. -/
+torsion-free cocompact lattice is given by isometries. -/
 theorem planeTheoremTwo_of_isPlaneLattice {Γ : Type} [Group Γ] [MulAction Γ Tangent]
     (hΓ : IsPlaneLattice Γ) (Ω : Type v) [MeasurableSpace Ω] [StandardBorelSpace Ω]
     [MulAction (Γ × Γ) Ω] (m : Measure Ω) (hc : IsCoupling Γ Γ m) (he : IsErgodic Γ Γ m) :
@@ -133,15 +131,15 @@ theorem planeTheoremTwo_of_isPlaneLattice {Γ : Type} [Group Γ] [MulAction Γ T
 variable {Γ : Type} [Group Γ] [MulAction Γ Tangent]
 
 /-- **The isometry group of the Cayley hyperbolic plane is taut**, if the plane has a torsion-free
-cocompact lattice `Γ` that preserves the orientation. -/
+cocompact lattice `Γ`. -/
 theorem planeIsTaut_of_isPlaneLattice (hΓ : IsPlaneLattice Γ) (μ : Measure CayleyIsom)
     [μ.IsHaarMeasure] : Couplings.IsTaut μ :=
   planeIsTaut hΓ (hasKazhdanPropertyT_of_isPlaneLattice hΓ) μ
 
 /-- **All groups that are measure equivalent to a lattice.** Every countable group that is measure
 equivalent to a lattice in the isometry group of the Cayley hyperbolic plane is a lattice in it, up
-to a finite kernel, if the plane has a torsion-free cocompact lattice `Γ` that preserves the
-orientation. The lattice `Γ` occurs only in the hypotheses. -/
+to a finite kernel, if the plane has a torsion-free cocompact lattice `Γ`. The lattice `Γ` occurs
+only in the hypotheses. -/
 theorem planeAllGroups_of_isPlaneLattice (hΓ : IsPlaneLattice Γ) (μ : Measure CayleyIsom)
     [μ.IsHaarMeasure] (Λ : Type) [Group Λ] [Countable Λ] (Γ' : Subgroup CayleyIsom)
     (hΓ' : Couplings.IsLattice μ Γ') (h : MeasureEquivalent Λ Γ') :

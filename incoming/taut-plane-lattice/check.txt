@@ -1,0 +1,4 @@
+# taut-plane-lattice, 2026-12-18T07:20Z: Rigidity: a torsion-free cocompact lattice of the Cayley hyperbolic plane, with nothing assumed
+GroupApproximation.Taut.Lattice.Tensor GroupApproximation.Taut.Tensor.Datum.exists_bound
+GroupApproximation.Taut.Plane.Hermitian GroupApproximation.Taut.Plane.Herm.exists_norm_le
+GroupApproximation.Taut.Plane.Lattice GroupApproximation.Taut.Plane.Herm.exists_uniformAction

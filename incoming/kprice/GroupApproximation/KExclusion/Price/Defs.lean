@@ -1,6 +1,7 @@
 import GroupApproximation.Growth.Line.Field
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.Probability.Independence.InfinitePi
 
 /-!
 # Prices of ways through independent rings

@@ -246,12 +246,14 @@ theorem exists_graph_coupling (hι : Function.Injective ι) (hκ : Function.Inje
     have hr' : Measurable fun d : ((univ : Set G) ×ˢ F₂ : Set (G × G)) =>
         (rep hD' (d : G × G) : G × G) :=
       measurable_subtype_coe.comp ((measurable_rep hD' hm hDm').comp measurable_subtype_coe)
-    refine ⟨F₁, inferInstance, μ.comap (↑), hfin F₁ hF₁m hF₁fin,
+    have hb : MeasurePreserving (fun p : G × F₁ => rep hD ((p.2 : G), p.1))
+        (μ.prod (μ.comap (↑))) ((μ.prod μ).comap (↑)) :=
+      (measurePreserving_rep hM hD hD' hDm hDm').comp hk
+    refine ⟨F₁, inferInstance, μ.comap (Subtype.val : F₁ → G), hfin F₁ hF₁m hF₁fin,
       fun p => rep hD ((p.2 : G), p.1),
       fun d => ((rep hD' (d : G × G) : G × G).2,
         ⟨(rep hD' (d : G × G) : G × G).1, (rep hD' (d : G × G)).2.1⟩),
-      (measurePreserving_rep hM hD hD' hDm hDm').comp hk,
-      (measurable_snd.comp hr').prodMk (measurable_fst.comp hr').subtype_mk,
+      hb, (measurable_snd.comp hr').prodMk (measurable_fst.comp hr').subtype_mk,
       Filter.Eventually.of_forall fun p => ?_, Filter.Eventually.of_forall fun d => ?_,
       fun g => Filter.Eventually.of_forall fun p => ?_⟩
     · have e : rep hD' (rep hD ((p.2 : G), p.1) : G × G) =

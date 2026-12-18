@@ -470,13 +470,13 @@ noncomputable def mean : Ind D π →L[ℝ] E :=
 
 variable {π}
 
-theorem mean_apply (Φ : Ind D π) : mean A π Φ = ∫ g in A.carrier, Φ.fn g ∂μ := rfl
+theorem mean_apply (Φ : Ind D π) : mean π A Φ = ∫ g in A.carrier, Φ.fn g ∂μ := rfl
 
 /-- If no translation moves `Φ` by more than `δ`, then `γ` moves the mean of `Φ` by at most a
 constant times `δ`. -/
 theorem norm_mean_sub_sq_le [CompleteSpace E] [Countable Γ] [μ.IsMulRightInvariant] (γ : Γ)
     (Φ : Ind D π) {δ : ℝ} (hδ : ∀ k, ‖shiftRep D π k Φ - Φ‖ ≤ δ) :
-    ‖π γ (mean A π Φ) - mean A π Φ‖ ^ 2 ≤
+    ‖π γ (mean π A Φ) - mean π A Φ‖ ^ 2 ≤
       μ.real ((closure A.carrier)⁻¹ * ({(γ : G)} * closure A.carrier)) * δ ^ 2 := by
   obtain ⟨Q, hQ⟩ : ∃ Q : Set G, Q = (closure A.carrier)⁻¹ * ({(γ : G)} * closure A.carrier) :=
     ⟨_, rfl⟩
@@ -493,7 +493,7 @@ theorem norm_mean_sub_sq_le [CompleteSpace E] [Countable Γ] [μ.IsMulRightInvar
   have hΦ := Φ.continuous
   have i1 : Integrable (fun g => Φ.fn (γ • g)) (μ.restrict A.carrier) :=
     A.integrable (hΦ.comp (continuous_const_mul (γ : G)))
-  obtain ⟨b, hb⟩ : ∃ b, b = π γ (mean A π Φ) := ⟨_, rfl⟩
+  obtain ⟨b, hb⟩ : ∃ b, b = π γ (mean π A Φ) := ⟨_, rfl⟩
   have hb' : ∫ g in A.carrier, Φ.fn (γ • g) ∂μ = b := by
     have h := ((π γ).toContinuousLinearEquiv : E →L[ℝ] E).integral_comp_comm (A.integrable hΦ)
     rw [hb, mean_apply]
@@ -573,7 +573,7 @@ theorem norm_mean_sub_sq_le [CompleteSpace E] [Countable Γ] [μ.IsMulRightInvar
           (s1 g).trans (mul_le_mul_of_nonneg_left (s2 g hg) hV.le))
     rw [integral_const_mul] at h
     exact h.trans (mul_le_mul_of_nonneg_left s3 hV.le)
-  have s5 : ‖V • (b - mean A π Φ)‖ ^ 2 ≤ V * (V * (μ.real Q * δ ^ 2)) := by
+  have s5 : ‖V • (b - mean π A Φ)‖ ^ 2 ≤ V * (V * (μ.real Q * δ ^ 2)) := by
     have i2 : Integrable (fun g => V • Φ.fn g) (μ.restrict A.carrier) :=
       A.integrable (hΦ.const_smul V)
     have hc : Continuous fun g => b - V • Φ.fn g := continuous_const.sub (hΦ.const_smul V)
@@ -584,7 +584,7 @@ theorem norm_mean_sub_sq_le [CompleteSpace E] [Countable Γ] [μ.IsMulRightInvar
     exact h.trans (mul_le_mul_of_nonneg_left s4 hV.le)
   rw [norm_smul, mul_pow, Real.norm_of_nonneg hV.le] at s5
   rw [← hb]
-  have s6 : V ^ 2 * ‖b - mean A π Φ‖ ^ 2 ≤ V ^ 2 * (μ.real Q * δ ^ 2) := by linarith
+  have s6 : V ^ 2 * ‖b - mean π A Φ‖ ^ 2 ≤ V ^ 2 * (μ.real Q * δ ^ 2) := by linarith
   exact le_of_mul_le_mul_left s6 (pow_pos hV 2)
 
 end GroupApproximation.Taut.Kazhdan
