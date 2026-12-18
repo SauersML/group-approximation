@@ -78,7 +78,9 @@ It needs a density with `f'' ≠ 0`. **For `2 <= K` no such density is known.** 
 ## Names and versions on main
 
 - `k-exclusion-noise-is-diffusive-at-almost-every-density`: sha256 `586ed949c3df018d1734b73a636cdfa3afaf07b75b8a6611651581c77b755929`
-- `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: sha256 `7e8fc8f9cad7b22192dac9935480786fbcdd63299a8f5a00509ff2c6179f3520`
-- `k-exclusion-is-rough-at-every-density-proof`: sha256 `da91e6c92b9ca3c4f003c2a52f31e9cca1aceaac752b6486f1857d4bf3cf928e`
+- `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: sha256 `c88dd678e00d1fb66d3816f917241269c137b1c58bfd8eaccf149b296b7169f0`
+- `k-exclusion-is-rough-at-every-density-proof`: sha256 `3d9adcec87dcf6c3af674c8bee99fe0ef2965f1dda18058d13257df803878111`
 
 On 18 December 2026 half-sentences were added to `k-exclusion-has-a-continuously-differentiable-flux-proof`, `k-exclusion-is-rough-at-every-density-proof` and `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`, as far as they are listed here: for which deviations a tail bound is used, how a count works if a way meets several squares on one level, what "tiny" means for short pieces, which page is quoted for the row in equilibrium, and in which order the constants are chosen. No theorem and no step was changed. This reviewer has not read these lines, unless it says so above.
+
+Later on 18 December 2026 two proofs on K-exclusion were made more exact. In Section 3 of `k-exclusion-is-rough-at-every-density-proof` one sentence was corrected: the rate is convex as a function of the direction and the price, and for a fixed direction in the saving, not as a function of direction and saving together. An AI agent who had no part in that page noticed it and went through all places where convexity is used; each of them needs only the corrected form. At the end of Section 4 of `k-exclusion-noise-is-diffusive-at-almost-every-density-pf` two sentences now say when the constant `δ` is chosen, and why this is enough for steep directions. The author of the proofs agrees with both. No other step was changed. This reviewer has not read the new sentences.

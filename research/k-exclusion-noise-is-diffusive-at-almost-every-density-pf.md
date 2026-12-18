@@ -69,7 +69,7 @@ By (5) the claim of Step 3 can be used for it, with `q = min(q*, q_0)`, `R_0 = C
 
 *Why no logarithm is lost:* a tail that turns slowly over many scales pays on each of them. It is enough to look at the scale `ρ*` from which on it gets straighter by a power. The turn there is paid at the rate `q*^(P_0)`, and buying back is cheaper than any power of `q*`, because behind `ρ*` the route is straight and near `V` savings cost next to nothing.
 
-*Order of constants:* `P_0`; `c_2`; `A'`; `C_2`; `κ`; `q_0`; `A`; then for `b <= 1`: `L_2`, `ε_0`, `L_1`, `c_1`; last `h_1`; and `Q` in Step 5 after `b`. (Bad contacts use `ε_0` only through (5), and `h_1` takes care of it.)
+*Order of constants:* `P_0`; `c_2`; `A'`; `C_2`; `κ`; `q_0`; `A`; then for `b <= 1`: `L_2`, `ε_0`, `L_1`, `c_1`; last `h_1`; and `Q` in Step 5 after `b`. (Bad contacts use `ε_0` only through (5), and `h_1` takes care of it.) `δ` of 0 (d) is chosen after `κ`, so small that `δ 4^(1/κ)` is small against the `c` in `g >= cρ*` for steep directions; `h_1` takes care of `large ρ`. (In case 1, for a steep direction, `H(ρ*) = q*ρ*` is itself at least a constant times `ρ*`.)
 
 ## 5. The two ends, and Steps 5 and 6 of [R] with constants
 

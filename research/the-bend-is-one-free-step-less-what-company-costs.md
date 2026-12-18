@@ -45,7 +45,7 @@ Let `K` be the number of clusters of plus steps in a row, and `S` the number of 
 
 * *To first order in `e`* `L(n)` is a positive multiple of `(n-1)(N-n-1)`, for every `N`.
 * *The size of `L` is free:* `|L(n)| <= (2(p-q)+8e)/N` in every row and at all rates. This doesn't help, as `L` could still jump by `1/N` from one `n` to the next.
-* **Missing is a formula for the change of `L` from `n` to `n+1` in terms of one row at rest.** The balance equations of one row don't close, because double moves always bring in longer patterns. The next attempt should start here.
+* **Missing is a formula for the change of `L` from `n` to `n+1` in terms of one row at rest.** The usual balance equation, with a quadratic function of the distances between minus steps, doesn't close, because double moves always bring in longer patterns. Without down-moves (`q = 0`) and with three minus steps, a cubic function does close it. That is a statement about one row, not about this change. (An earlier version of this page said that the equations of one row don't close at all. That was too strong.) The next attempt should start here.
 
 ## Tried for the open question, and it fails
 *By hand and by program, 18 December 2026; this section has no second reader.*

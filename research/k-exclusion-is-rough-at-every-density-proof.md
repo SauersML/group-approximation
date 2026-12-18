@@ -67,7 +67,7 @@ A best path of type 1 is still there with the same price, and one of type 2, mov
 
 ## 3. A small saving is cheap, in every direction that is not extreme
 
-`I(v,x) = lim -(1/n) log P( D(0,0;vn,n) <= n(G(v) - x) )`. Paths can be put one after the other, so the limit exists, `P <= e^(-nI)` for every `n`, and `I`, made homogeneous, is convex. By 0, `I(v,x) >= c x^2`. `I(v,x)/x` does not decrease in `x`.
+`I(v,x) = lim -(1/n) log P( D(0,0;vn,n) <= n(G(v) - x) )`. Paths can be put one after the other, so the limit exists, `P <= e^(-nI)` for every `n`, and the rate as a function of the direction and the price, `(v,r) -> I(v, G(v)-r)`, is convex. (Not as a function of `v` and `x`, since `G` is curved.) For a fixed `v`, `I` is convex in `x`. By 0, `I(v,x) >= c x^2`. `I(v,x)/x` does not decrease in `x`.
 
 **`I(v,x)/x -> 0` as `x -> 0`, uniformly for `|v| <= 1-ε_1`,** for every `ε_1 > 0`.
 

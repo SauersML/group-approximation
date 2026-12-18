@@ -43,18 +43,19 @@ This is the relative speed of the plus and the minus steps, times `2(N-1)/N`. Fo
 ## What is known about (J)
 
 * **It holds for `n = 2`, all `m`, all rates,** and **for every `n` to first order in `e`** (for fixed `n, m`; the error isn't uniform in them). Both are proved on the proof page, in a few lines.
-* *Tests.* For all rates at once in exact integers up to `N = 9`. By a second program, written from the text alone, for 17 sets of rates with `e` from 1/1000 to 100, `q = 0` and `q = p` among them: `n = 2` to `5` with `m` up to 14, and on to `n = 10` with `m` up to 7. A third program has the polynomials up to `N = 8`. No wrong sign. This is no evidence for large `n` and `m` together.
+* **It holds for `m = 2` without down-moves,** `q = 0`: `R(n,3) + R(n,1) >= 2R(n,2)` for every `n` and every `e`. Section 6 of the proof page. It says nothing about the line, where `m` has to grow with `n`, and nothing about the bend from below.
+* *Tests.* For all rates at once in exact integers up to `N = 9`. By a second program, written from the text alone, for 17 sets of rates with `e` from 1/1000 to 100, `q = 0` and `q = p` among them: `n = 2` to `5` with `m` up to 14, and on to `n = 10` with `m` up to 7. For `m = 2` a search by program went up to `n = 130`. A third program has the polynomials up to `N = 8`. No wrong sign. This is no evidence for large `n` and `m` together.
 * **The roles can't be exchanged.** With `m` fixed, the second difference of `R` in `n` has both signs. The double move is not the same for plus and for minus steps.
 
 ## The block: (J) itself
 
-*This section is a list of attempts, by the same two AI agents. Nobody else has read it.*
+*This section is a list of attempts, by the same two AI agents. Nobody without a part in the work has read it.*
 
 **What is missing.** Call the `n` plus steps *places* and the `m` minus steps *jobs*; the jobs at a place are the minus steps between this plus step and the next. In the row at rest let `E` be the chance that a place is empty, and `D` the chance that a place is full and the next one is empty. Every full place sends out jobs at the net rate `p-q+2e`, and `e` more if the next place is empty. So
 
 `R(n,m) = (2(N-1)/m) · ( (p-q+2e)(1-E) + eD )`.
 
-(J) is a sign for the second difference of this in `m`. For it one needs to know how `E` and `D` change if there is one job more. *No formula for this change is known that uses one row at rest only.* The balance equations of one row don't close: a double move always brings in longer patterns.
+(J) is a sign for the second difference of this in `m`. For it one needs to know how `E` and `D` change if there is one job more. *No formula for this change is known that uses one row at rest only.* With the usual quadratic function the balance equation of one row doesn't close: a double move brings in longer patterns. For `q = 0` and three jobs a cubic function closes it, and this gives the case `m = 2` above. But there the rows with one and with two jobs are explicit, so only one mean is unknown.
 
 **What was tried, and where it broke.**
 
@@ -69,7 +70,7 @@ This is the relative speed of the plus and the minus steps, times `2(N-1)/N`. Fo
 **Ways to go on.**
 
 1. **Three places, all `m`.** The first case that isn't one-dimensional. The errors of the explicit weight then sit in the three corners of a triangle, where at most one job isn't at the fullest place. *First step:* write `R - R_κ` as `(2(m+2)/m) g(m)/Z(m)`, `Z` the explicit sum of the weights, and show `g(m+1) - g(m) <= c/m` with a small `c`; near a corner a large triangle looks like a quarter plane. *What would end it:* rates and an `m` with the wrong sign. For `m <= 40` the tests show none.
-2. **Two jobs, all `n`.** There is the least room. *First step:* one and two jobs are explicit; the row with three jobs is a walk of two distances on a circle, with changed rates where they are 0 or 1. Find the limit of the share that is taken back for `n -> ∞`. *What would end it:* a limit above 1. Then (J) is false at `m = 2` for large `n`, and (J') is left, which is enough.
+2. **`m = 2` with down-moves, all `n`.** For `q = 0` it is proved. For `q > 0` a close pair also takes a move back from the minus step in front, and the cubic function leaves a mean square of a distance that doesn't cancel. *First step:* a second relation for this mean square at the close pairs. *What would end it:* a `q > 0` with the wrong sign for large `n`. Then (J) is false there at `m = 2`, and (J') is left, which is enough.
 3. **One job more, by one equation.** Take the row at rest with `m` jobs and add one by an explicit rule. The result isn't at rest with `m+1` jobs, but its errors are local. *First step:* do this for `n = 2`, where everything is known, and find a rule for which the errors have a sign. *What would end it:* for `n = 3` no local rule with this property.
 4. **Only what the line needs, (J').** There `n` and `m` grow together, and an error `K/N²` is allowed. For an explicit smooth function like `R_κ` that is no difficulty. *First step:* a bound `K/N²` for the second difference of `R - R_κ`, from the chance of the few patterns at which the balance fails. *What would end it:* rings on which `N²` times this second difference falls without bound.
 

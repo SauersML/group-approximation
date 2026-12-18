@@ -78,7 +78,9 @@ The proof of [N] (only its statement); the second half of the proof of strict co
 
 - `k-exclusion-noise-when-the-slope-is-hoelder-continuous`: sha256 `2bfdf168481ccc353e0cd88c3d5684921cf83597bd8a125e4d39e230947fc31a`
 - `k-exclusion-noise-when-the-slope-is-hoelder-continuous-pf`: sha256 `586f20d0688ac1bcaa443c4695a4332e4ab9d9fd8097ed70d3879084e9d44e40`
-- `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: sha256 `7e8fc8f9cad7b22192dac9935480786fbcdd63299a8f5a00509ff2c6179f3520`
-- `k-exclusion-is-rough-at-every-density-proof`: sha256 `da91e6c92b9ca3c4f003c2a52f31e9cca1aceaac752b6486f1857d4bf3cf928e`
+- `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: sha256 `c88dd678e00d1fb66d3816f917241269c137b1c58bfd8eaccf149b296b7169f0`
+- `k-exclusion-is-rough-at-every-density-proof`: sha256 `3d9adcec87dcf6c3af674c8bee99fe0ef2965f1dda18058d13257df803878111`
 
 Later on 18 December 2026 the claim page got its link to `k-exclusion-exact-order-or-no-order-at-all` back. Nothing else was changed.
+
+Later on 18 December 2026 two proofs on K-exclusion were made more exact. In Section 3 of `k-exclusion-is-rough-at-every-density-proof` one sentence was corrected: the rate is convex as a function of the direction and the price, and for a fixed direction in the saving, not as a function of direction and saving together. An AI agent who had no part in that page noticed it and went through all places where convexity is used; each of them needs only the corrected form. At the end of Section 4 of `k-exclusion-noise-is-diffusive-at-almost-every-density-pf` two sentences now say when the constant `δ` is chosen, and why this is enough for steep directions. The author of the proofs agrees with both. No other step was changed. This reviewer has not read the new sentences.

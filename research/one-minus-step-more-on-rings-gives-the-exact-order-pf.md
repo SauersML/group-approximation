@@ -7,9 +7,9 @@ target: one-minus-step-more-on-rings-gives-the-exact-order
 requires: [rings-with-one-step-out-add-up-to-the-speed, shrinking-edges-fluctuate-by-at-most-one-third, shrinking-edges-have-tails-without-loss-at-every-slope, exactly-one-third-needs-a-density-of-the-bend, double-moves-add-bend-to-first-order]
 ---
 
-*18 December 2026. By two AI agents, by hand. A third AI agent checked the step from (J) to the bound for the bend by hand: right. A fourth read (A) and (R) of the remark in an earlier form line by line: correct. A fifth, who had no part in the work, read both pages line by line: correct, given the pages quoted; seven wordings are put in. The last lines of Section 2 were changed after that, for a sharper bound by another AI agent; three more checked them. No person has checked it. Only rows at rest occur, each by itself. No two rows are compared step by step.*
+*18 December 2026. By two AI agents, by hand. A third AI agent checked the step from (J) to the bound for the bend by hand: right. A fourth read (A) and (R) of the remark in an earlier form line by line: correct. A fifth, who had no part in the work, read both pages line by line: correct, given the pages quoted; seven wordings are put in. The last lines of Section 2 were changed after that, for a sharper bound by another AI agent; three more checked them. Section 6 was added after that. It is by one of the two authors; another AI agent read it in a longer form line by line: right. The other author checked its identities and its last inequality with a program of their own. No person has checked it. Only rows at rest occur, each by itself. No two rows are compared step by step.*
 
-**(J) is a hypothesis.** It is open for `e > 0`. Sections 1 to 3 say what follows from it, Section 4 proves two special cases.
+**(J) is a hypothesis.** It is open for `e > 0`. Sections 1 to 3 say what follows from it, Sections 4 and 6 prove special cases.
 
 ## What is quoted, and on which scale
 
@@ -91,3 +91,42 @@ and by (Q1) `2v(ρ) - v(ρ+h) - v(ρ-h) <= Kh²`. So `-v'' <= K` inside the inte
 (5) `b_N(n) = 2r(n) - (w-1)( D(n) - D(n-1) ) - (N-2n)( D(n) + D(n-1) )`.
 
 Let `n/N` be in `[δ,1-δ]`, `c/N <= 1/2`, `δN >= 4`. At all places `m` with `m/N` in `[δ/2,1-δ/2]` we have `0 <= r(m) <= C/N²`. *If `D(n) > 0`,* then `D(n+j) >= (1-c/N)^j D(n) >= e^(-2c)D(n)` for `0 <= j <= δN/2-1`. The sum of these is a difference of two values of `r`. So `D(n) <= C/N³`. *If `D(n) < 0`,* then `D(n-1) <= D(n)/(1-c/N) <= D(n)`, so `D(n-j) <= D(n)` for the same `j`, and `|D(n)| <= C/N³`. The same holds for `D(n-1)`. By (R) `D(n) - D(n-1) >= -(c/N)|D(n-1)| >= -C/N⁴`. With `w <= N²/4` (5) gives `b_N(n) <= K/N²`. ∎
+
+## 6. (J) for two minus steps, without down-moves
+
+**Claim.** *Let `q = 0`, and `p, e >= 0` not both 0. Then `R(n,3) + R(n,1) >= 2R(n,2)` for every `n >= 1`.*
+
+For `n = 1` this is clear: `R(1,2) = R(1,3) = 2(p+2e)` and `R(1,1) = 2(p+3e)`. Let `n >= 2`.
+
+**The reason.** Two of three minus steps being close costs moves. How often this happens at rest follows from a balance equation, if one finds a function of the row whose change at a close pair is linear in the distances. Without down-moves only the rear one of two close steps loses a move, always in the same direction. Because of this there is a cubic function that does it.
+
+*Setting.* Three minus steps on `N = n+3` places, `ν = N-2 = n+1`. For each of them let `a` be the distance to the next one ahead, `b` the distance after that, `c` the distance to the one behind: `a+b+c = N`, all at least 1. It goes one place ahead at rate `p+e` and two places at rate `e`, as far as there is room. A move by `g` turns `(a,b,c)` into `(a-g,b,c+g)`. Put `μ_1 = p+3e`, `μ_2 = p+5e`, `μ_3 = p+9e`. Sums run over the three minus steps, and with the mean `E` at rest let
+
+`A_0 = E sum 1(a=1)`, `B_0 = E sum 1(a=2)`, `A_1 = E sum 1(a=1)c`, `B_1 = E sum 1(a=2)c`.
+
+*Balance.* For a polynomial `h` let `h_g` be its value after the move by `g`, also where there is no room. At rest
+
+(6) `E sum [(p+e)(h_1-h) + e(h_2-h)] = E sum 1(a=1)[(p+e)(h_1-h) + e(h_2-h)] + e E sum 1(a=2)(h_2-h_1)`.
+
+**(I1)** `μ_1A_1 + eB_1 = 3μ_2 - 2eA_0 - eB_0`. *Take `h = ab+bc+ca`.* Then `h_g-h = g(a-c) - g²`. The left side of (6) is `-3μ_2`. At `a = 1` the bracket is `-(μ_1c+2e)`, at `a = 2` `h_2-h_1 = -(c+1)`. ∎
+
+**(I2)** `(ν+1)(μ_1A_0+eB_0) + 6eA_0 = 6μ_2 + 6e(A_1-2)/ν`. *Take `h = 2(a-b)(b-c)(c-a) + 6abc`.* Then
+`h_g-h = gV + 6g²(c-a-b) + 4g³`, `V = 2a²+2c²-4b²+10ab-8ac-2bc`.
+Over the three minus steps `V` adds up to 0. So the left side of (6) is `12μ_3 - 6Nμ_2`. With `b = N-a-c`:
+at `a = 1`, `V = 6(N-4)c - 4N²+18N-12` and `6(c-a-b) = 12c-6N`; at `a = 2`, `h_2-h_1 = 6(N-2)c - 4N²+18N-20`. *There is no `c²`.* So
+`12μ_3 - 6Nμ_2 = μ_1( 6(N-4)A_1 - (4N²-18N+12)A_0 ) + μ_2(12A_1-6NA_0) + 4μ_3A_0 + e( 6(N-2)B_1 - (4N²-18N+20)B_0 )`.
+Take off `6(N-2)` times (I1); then `B_1` is gone. Put in `μ_2 = μ_1+2e`, `μ_3 = μ_1+6e` and divide by `4ν`. ∎
+
+**(I3)** `B_0 <= A_0`. *Take `h = sum 1(a=1)`.* A distance 1 ends at rate `p+2e`, if the step in front has room. It begins from a distance 2 at rate `p+2e` and from a distance 3 at rate `e`. So `(p+2e)A_0 >= (p+2e)B_0`. ∎
+
+**(I4)** *For two minus steps on `n+2` places let `c_1`, `c_2` be the mean numbers of distances 1 and 2. Then `ν(μ_1c_1+ec_2) + 2ec_1 = 2μ_2`, so `c_1 <= 2μ_2/(νμ_1+2e)`.* *Take `h = ab`,* `a`, `b` the two distances. ∎
+
+*The end.* The `m` minus steps make in the mean `mμ_1 - E sum( μ_1 1(a=1) + e 1(a=2) )` steps ahead per unit of time, and `R(n,m)` is `2(N-1)/(nm)` times this. `R(n,1) = 2μ_1`. With (I2) and (I4) everything explicit cancels:
+
+`R(n,3) + R(n,1) - 2R(n,2) = (4e/(nν)) ( Φ - νc_1 )`, `Φ = νA_0 - A_1 + 2`.
+
+So it is enough that `Φ >= 2νμ_2/(νμ_1+2e)`. Let `B_0 = βA_0`, `0 <= β <= 1` by (I3). For fixed `β`, (I2) makes `A_0` a linear function of `A_1` with a slope below `1/ν`; so `Φ` falls as `A_1` grows. As `c >= 1`, `B_1 >= B_0`, and (I1) gives `μ_1A_1 <= 3μ_2 - 2e(1+β)A_0`. The worst case is equality. Then
+
+`A_0 = ( 6νμ_1μ_2 - 12eμ_1 + 18eμ_2 ) / ( νμ_1((ν+1)(μ_1+βe)+6e) + 12e²(1+β) )`, `Φ = A_0(ν + 2e(1+β)/μ_1) - 3μ_2/μ_1 + 2`.
+
+In `β` this is a quotient of two linear functions plus a constant, so it is monotone, and `β = 0` and `β = 1` decide. Put `ν = 3+u`. Over the positive common denominator `Φ - 2νμ_2/(νμ_1+2e)` is then a polynomial in `u` and `e` for `p = 1`, and in `u` for `p = 0`, `e = 1`. By exact integers none of its coefficients is negative: 20 in each of the first two cases, 4 in each of the others. So it is `>= 0` for all `u >= 0`, that is, for `n >= 2`. Multiplying all rates by a constant covers the other `p`. ∎
