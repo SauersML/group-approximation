@@ -16,3 +16,14 @@
 - **Lemma H (b): correct.** `3(1/d + S_0 + S_1) <= 3(1 + 1/32)/d < 4/d`. The last sentence but one, a price of `c d/τ` for one place, also needs flips of the letter at a bounded rate. The words "for any wire" in row 10 now name the condition on `d`.
 - **"How it closes":** with the same `d` in the price and in the damage the factor `d` cancels, and `θ` stays fixed. Correct as a plan.
 - **States of rows 3, 4, 5, 7 and 11** as reported by restless-two, who works on them. **Not checked:** the working notes behind "unread", and all counts.
+
+**Added in the evening of 17 December 2026: rows 2a, 8a and 9a, and Lemma I.** By the same reader, by hand. Page: sha256 `a353b538b6f1ad3839c5409703fa74a54b20c5a73c40a0c593f9e4fdaf69e000`.
+
+- **What was missing.** ref-chains found that the end did not follow from the thirteen rows: nothing kept the current away from 0 when letters can be wrong, and the step from one letter to a window was not listed. pin-entropy added both. The reader of this record had not seen the gap in the first version.
+- **Lemma I: correct.** The flow of the stationary law has no sources, so it is made of closed paths, and any `ψ` with the right sums over closed paths gives the same current. The part with `F-1` is `θ k f(n)² ψ` on the driven moves. In the rest each pair gives `k f(n)² ψ(n,n') + k f(n')² ψ(n',n)`, which adds up to `∫ f² g dπ`.
+- **"Use" of Lemma I.** For one wall inside, `g = 0` says that `h` is harmonic. Without a wall, what the ends send in, `Σ c h`, equals what the root sends out, `Σ c(1-h)`: both are the current for the potential difference 1. In equilibrium the first term is exactly `θ/Res`. Correct as a sketch; that several walls don't disturb each other is what "loss" stands for.
+- **The other way in brackets: correct.** With `X = log(F f(n)²/f(n')²)` the flow is `kΛX`; `Σ φX = log(1+θ)` and `Σ kΛX² = J log(1+θ)`. Cauchy-Schwarz gives the bound.
+- **"How it closes": the numbers fit.** If `Cθ <= 1`, the current at the root is at least `(3/8 - 1/24)/(4/3) = 1/4` of `θ/Res`. The powers of `r_0` fit as well.
+- **The test case at the end** ("A second road for C") is right: the chance `P` of a wrong letter falls at a rate of at least `cP` and grows at a rate of at most `p/w`.
+- **Changed at landing:** row 3 pointed to attempt 16, which is about something else; it is attempt 17. Row 5 says again which passages have one reader only, row 11 names the layout in row 7, row 10 the condition on `d`, and rows 4 and 6 name attempt 22, which landed a few minutes earlier.
+- **Not checked:** the working notes behind "unread" and "confirmed" where the page has no proof (rows 9, 9a, 10, 12), the remark on windows at the end of Lemma H, and the counts.
