@@ -1,0 +1,2 @@
+# taut-kazhdan-identity, 2026-12-18T03:31Z: Rigidity: the gap 8n for Sp(n,1) by linear algebra, for property (T)
+GroupApproximation.Taut.Kazhdan.Identity GroupApproximation.Taut.Kazhdan.gap GroupApproximation.Taut.Kazhdan.gap_mul GroupApproximation.Taut.Kazhdan.sum_hessian GroupApproximation.Taut.Kazhdan.sum_hessian_turned

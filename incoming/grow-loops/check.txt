@@ -1,0 +1,2 @@
+# grow-loops, 2026-12-18T03:31Z: Growth, loops: the rates are the rates of the generator, and they are nonnegative
+GroupApproximation.Growth.Loops.Tests GroupApproximation.Growth.Loops.exclusion_indicator GroupApproximation.Growth.Loops.rate_nonneg GroupApproximation.Growth.Loops.exclusion_single_one GroupApproximation.Growth.Loops.symmIrreducible_iff

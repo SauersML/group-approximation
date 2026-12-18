@@ -4,7 +4,9 @@ import GroupApproximation.Growth.Window.RuleFront
 /-!
 # From growth with strong moves to exclusion processes of finite range, on rings
 
-`exclusion_limit` is a comparison and has a hypothesis that is not proved here.  Let `p` be a jump
+`exclusion_limit` is a comparison and has two hypotheses that are not proved here: the limit for
+growth with strong moves, and that for each time the correlations of the mixtures of the two rules
+converge as the ring grows.  Let `p` be a jump
 law of finite range with positive drift whose symmetrised law is irreducible.  There is a window for
 which the following holds.  *If* the correlations of growth with strong moves in this window have a
 limit that does not depend on the rate of the strong moves, *then* the correlations of the exclusion

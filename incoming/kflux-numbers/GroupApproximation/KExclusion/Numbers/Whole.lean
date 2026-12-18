@@ -19,8 +19,6 @@ theorem cast_ringAt (hh : Admissible (K : ℝ) fun x ↦ (h x : ℝ)) (i : ℤ) 
     (fun x ↦ ((Rule.exclusion K).ringAt i h x : ℝ)) =
       KExclusion.ringAt (K : ℝ) i fun x ↦ (h x : ℝ) := by
   funext x
-  change (((Rule.exclusion K).ringAt i h x : ℤ) : ℝ) =
-    KExclusion.ringAt (K : ℝ) i (fun x ↦ (h x : ℝ)) x
   by_cases hx : x = i
   · have a₁ : (h (i - 1) : ℝ) ≤ h i := hh.up (show i - 1 ≤ i by omega)
     have a₂ : (h i : ℝ) ≤ h (i + 1) := hh.up (show i ≤ i + 1 by omega)

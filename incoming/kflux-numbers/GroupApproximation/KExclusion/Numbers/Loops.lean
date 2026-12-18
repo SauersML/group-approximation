@@ -81,7 +81,7 @@ theorem along (P : Plane f) {φ : ℤ → ℤ} (h₀ : ∀ x, φ x ≤ φ (x + 1
     (h₁ : ∀ x, φ (x + 1) ≤ φ x + 1) (u : ℤ) {s m : ℤ} (h : s ≤ m) :
     φ s ≤ φ m ∧ ∑ x ∈ Ico s m, f u (φ x) u (φ (x + 1)) =
       ∑ v ∈ Ico (φ s) (φ m), f u v u (v + 1) := by
-  induction m, h using Int.le_induction with
+  induction m, h using Int.leInduction with
   | base => exact ⟨le_rfl, by rw [sum_Ico_self, sum_Ico_self]⟩
   | succ m hm ih =>
     obtain ⟨i₁, i₂⟩ := ih
@@ -99,7 +99,7 @@ theorem row (P : Plane f) {φ : ℤ → ℤ} {a b : ℤ} (h₀ : ∀ x, b ≤ φ
     (h₂ : ∀ x, φ x ≤ φ (x + 1)) (ha : φ a = b) {m : ℤ} (h : a ≤ m) :
     ∑ x ∈ Ico a m, f x b (x + 1) b + (if φ m = b then 0 else f m b m (b + 1)) ≤
       ∑ x ∈ Ico a m, f x (φ x) (x + 1) (φ (x + 1)) := by
-  induction m, h using Int.le_induction with
+  induction m, h using Int.leInduction with
   | base => rw [sum_Ico_self, sum_Ico_self, if_pos ha, add_zero]
   | succ m hm ih =>
     rw [sum_Ico_succ _ hm, sum_Ico_succ _ hm]
@@ -128,7 +128,7 @@ theorem col (P : Plane f) {φ : ℤ → ℤ} {a b : ℤ} (h₀ : ∀ v, b ≤ φ
     f b a (b + 1) a + ∑ v ∈ Ico a m, f (b + 1) v (b + 1) (v + 1) ≤
       ∑ v ∈ Ico a m, f (φ v) v (φ (v + 1)) (v + 1) +
         (if φ m = b then f b m (b + 1) m else 0) := by
-  induction m, h using Int.le_induction with
+  induction m, h using Int.leInduction with
   | base => rw [sum_Ico_self, sum_Ico_self, if_pos ha, add_zero, zero_add]
   | succ m hm ih =>
     rw [sum_Ico_succ _ hm, sum_Ico_succ _ hm]
@@ -412,7 +412,7 @@ theorem stage_rung_of_gt {k r : ℤ} (hr : k + 1 < r) :
 theorem sum_gain {m l r : ℤ} (hml : m ≤ l) :
     l < r → ∑ k ∈ Ico (m + 1) (l + 1), gain G F h k r =
       stage (rung G l F) h r - stage (rung G m F) h r := by
-  induction l, hml using Int.le_induction with
+  induction l, hml using Int.leInduction with
   | base => exact fun _ ↦ by rw [sum_Ico_self, sub_self]
   | succ l hl ih =>
     intro hr
@@ -477,7 +477,7 @@ variable {h}
 theorem loops_succ (hF : Flow F) (hh : Monotone h) {m t : ℤ} (hmt : m ≤ t) :
     ∑ r ∈ Ico (m + 1) (t + 1), (stage F h r - stage (rung G m F) h r) ≤
       ∑ k ∈ Ico (m + 1) (t + 1), ∑ r ∈ Ico m (t + 1), gain G F h k r := by
-  induction t, hmt using Int.le_induction with
+  induction t, hmt using Int.leInduction with
   | base => rw [sum_Ico_self, sum_Ico_self]
   | succ t ht ih =>
     have e₁ : ∑ k ∈ Ico (m + 1) (t + 1), ∑ r ∈ Ico m (t + 1 + 1), gain G F h k r =
