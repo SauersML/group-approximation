@@ -7877,6 +7877,12 @@ import GroupApproximation.Taut.Plane.Motion
 import GroupApproximation.Taut.Plane.Siegel
 import GroupApproximation.Taut.Plane.Space
 import GroupApproximation.Taut.Plane.Visual
+import GroupApproximation.Taut.Stokes.Algebra
+import GroupApproximation.Taut.Stokes.Constancy
+import GroupApproximation.Taut.Stokes.Jacobian
+import GroupApproximation.Taut.Stokes.Pull
+import GroupApproximation.Taut.Stokes.Statement
+import GroupApproximation.Taut.Stokes.Weak
 import GroupApproximation.Treeable.Alternating
 import GroupApproximation.Treeable.Amalgam
 import GroupApproximation.Treeable.Blocks
