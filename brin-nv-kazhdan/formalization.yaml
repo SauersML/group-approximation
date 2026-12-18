@@ -44,7 +44,7 @@ classification:
 
 sources:
   - title: "Kazhdan's property (T) for Brin's groups nV, and a criterion"
-    type: original-proof
+    type: other
     relationship: other
     contributors:
       - name: AI agents
@@ -52,6 +52,12 @@ sources:
           found the argument, wrote the written proof, the Lean statement, the
           Lean proof and all text, under the author's direction
     note: >-
+      The contributions of this project are two: nV has property (T) for every n
+      at least 2, the case 2V included, and the criterion for an arbitrary group
+      (hasPropertyT_of_cheapCopies). The case n = 1 of hasPropertyT_brinV_iff is
+      not one of them. That Thompson's group V does not have property (T) was
+      known; see the entries for Farley, for Hughes and for Robertson and Steger
+      below.
       The argument for 2V was first committed to SauersML/group-approximation on
       2026-12-14 (b857da511c; the plan of the proof is in 623d732485 of the same
       day). The proof for all n at least 2 stands there since 2026-12-16
@@ -320,10 +326,14 @@ sources:
     type: paper
     id: https://doi.org/10.1155/S107379280321014X
     location: "Int. Math. Res. Not. 2003, no. 45, 2409-2414; corrigendum: 2023, no. 3, 2698-2700"
-    relationship: background
+    relationship: independently-proves
     note: >-
+      The known result behind the case n = 1 of hasPropertyT_brinV_iff.
       Thompson's group V = 1V has the Haagerup property. It is infinite, so it
-      does not have property (T). Cited as on page 2 of arXiv:2610.09524v2; not
+      does not have property (T). Only this last statement is proved here again,
+      and not through the Haagerup property: the bound of Robertson and Steger
+      is applied to the action described by Hughes, both listed below. Farley's
+      paper is cited as on page 2 of arXiv:2610.09524v2; not
       opened. The corrigendum (doi 10.1093/imrn/rnab325) corrects Theorem 2.4 and
       its proof; only its abstract was read.
 
@@ -333,7 +343,7 @@ sources:
     type: paper
     id: https://arxiv.org/abs/0804.0610
     location: "Definition 5.1, Theorem 5.3, Section 6 and Example 6.6; Groups Geom. Dyn. 3 (2009), 299-315"
-    relationship: background
+    relationship: adapts
     contributors:
       - name: Daniel S. Farley
         role: author of the appendix
@@ -345,7 +355,8 @@ sources:
       to the choice of the source, and the subset of the closed balls. In the Lean
       proof these are the maps of the Cantor set into itself and the maps that put
       a word in front of a sequence. That the number of changed points is not
-      bounded is enough here.
+      bounded is enough here: with property (T) it would be bounded, by the
+      theorem of Robertson and Steger in the next entry.
 
   - title: "Negative definite kernels and a dynamical characterization of property (T) for countable groups"
     authors: [Guyan Robertson, Tim Steger]
@@ -358,7 +369,8 @@ sources:
       Title as in the journal; the arXiv listing has "functions" for "kernels".
       A countable group has property (T) if and only if, in every measure
       preserving action, a set S for which all S△gS have finite measure is moved
-      by a bounded measure. The Lean theorem
+      by a bounded measure. This is used here for n = 1 only, for the action in
+      the entry before. The Lean theorem
       HasPropertyT.exists_ncard_symmDiff_le is the direction from property (T) to
       the bound, for the counting measure. There it is deduced from the theorem
       of P. Delorme and A. Guichardet; here the unitary representation is written
@@ -572,7 +584,23 @@ sources:
       Korevaar and R. M. Schoen, Comm. Anal. Geom. 5 (1997), 333-387, Proposition
       4.1.1; Proposition 4.2.1 there is nearer to this step.
 
-related_formalizations: []
+related_formalizations:
+  - id: https://github.com/SauersML/group-approximation/tree/a0a4773fbc66768818cb37cb920042e1df446e28/brin-2v-kazhdan
+    title: Kazhdan's property (T) for Brin's group 2V, the folder brin-2v-kazhdan
+    relationship: adapts
+    note: >-
+      The package on 2V by the same AI agents in the same repository, commit
+      a0a4773fbc66768818cb37cb920042e1df446e28. Its Comparator configuration
+      selects the criterion for an arbitrary group and the theorem on 2V.
+      Lean code carried over: the declarations of the files Bessel, Cesaro,
+      Hull, Local, Spread and Words are the same here, and so are parts of
+      Challenge, Defs, ModelTests and Solution. Results carried over: the
+      criterion, with its proof. The theorem on 2V is the case n = 2 here and
+      is proved again as part of the theorem for all n. The files on bricks,
+      cells, copies, exchanges, generators and spreading were written anew for
+      the n-th power of the Cantor set, some with the names used there. The
+      files Commensurated and OneTape, for n = 1, and Patterns, for Brin's
+      definition by patterns, have no counterpart there.
 
 status:
   scope: >-
