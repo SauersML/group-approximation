@@ -3,23 +3,36 @@ import GroupApproximation.Taut.Kazhdan.PlaneNine
 set_option autoImplicit false
 
 /-!
-# The gap `96` of the Cayley hyperbolic plane, as an identity
+# One formula for the gap of the three hyperbolic planes
 
-Let `x u`, for `u` in `𝕆²`, be skew operators whose double brackets are given by the curvature of
-the Cayley hyperbolic plane, and let `β` be a vector that is killed by all brackets `[x u, x v]`.
-With `Δ = ∑ (x a)²`, the sum over an orthonormal basis of `𝕆²`, and the nine operators `S i` of the
-file `PlaneNine`,
+Let `d` be 2, 4 or 8, for the complex numbers, the quaternions or the octonions. The gap of the
+hyperbolic plane over this algebra is
 
-  `‖Δ β‖² = 96 * ∑ ‖x a β‖² + ∑ i, ‖∑ a, x a (x (S i a) β)‖²`   (`IsPlaneGapData.gap_eq`).
+  `2 * d * (d - 2)`,
+
+that is 0, 16 or 96. So the isometry groups of the last two have property (T), and for the complex
+numbers there is no gap.
+
+Let `x u`, for `u` in the plane `ℝ^(2 d)`, be skew operators whose double brackets are given by the
+curvature, and let `β` be a vector that is killed by all brackets `[x u, x v]`. With
+`Δ = ∑ (x a)²`, the sum over an orthonormal basis, and the `d + 1` operators `S i` of the file
+`PlaneNine`,
+
+  `‖Δ β‖² = 2 * d * (d - 2) * ∑ ‖x a β‖² + ∑ i, ‖∑ a, x a (x (S i a) β)‖²`
+
+(`IsPlaneGapData.gap_eq_dim`). That there are such operators is proved in `PlaneNine` for `d = 8`
+only (`isNine_gen`), and this case is `IsPlaneGapData.gap_eq`.
 
 The second derivatives `h a b = x a (x b β)` are symmetric in `a` and `b`. For a symmetric
 involution `R` the sum of `⟪h a b, h (R a) (R b)⟫` is found by moving one operator to the other
-side (`products`). It is `‖Δ β‖² + 36 D` for `R = 1`, and `‖∑ a, x a (x (S i a) β)‖² + 20 D` for
-`R = S i`, where `D = ∑ ‖x a β‖²`. The rule `∑ i, ⟪S i v, v⟫ • S i v = ‖v‖² • v` gives one more
-relation between these ten sums (`IsNine.sum_turned`), and the three together are the identity.
+side (`products`). It is `‖Δ β‖² + (5 d - 4) D` for `R = 1`, and
+`‖∑ a, x a (x (S i a) β)‖² + (3 d - 4) D` for `R = S i`, where `D = ∑ ‖x a β‖²`. The rule
+`∑ i, ⟪S i v, v⟫ • S i v = ‖v‖² • v` gives one more relation between these `d + 2` sums
+(`IsNine.sum_turned`), and together they are the identity.
 
-The gap was found by B. Kostant. A formula of this kind for the Cayley plane, from a parallel tensor
-that is orthogonal to the curvature, is due to K. Corlette.
+The gap was found by B. Kostant. Formulas of this kind, from a parallel tensor that is orthogonal to
+the curvature, are due to K. Corlette, and property (T) was derived from them by N. Mok (1995) and
+P. Pansu (1998).
 -/
 
 open scoped RealInnerProductSpace
@@ -176,20 +189,27 @@ theorem products {R : E →ₗ[ℝ] E} (hR : ∀ v, R (R v) = v) {κ : ℝ}
     rfl
   rw [Finset.sum_congr rfl fun b _ => h1 b, Finset.sum_add_distrib, h2, ← Finset.mul_sum]
 
-/-- **The gap, with the rest.** The square of the Laplacian is `96` times the square of the
-gradient, plus a sum of nine squares. -/
-theorem gap_eq (hS : IsNine S) (hι : Fintype.card ι = 9) (hα : Fintype.card α = 16) :
+/-- **The gap, with the rest, for the three planes.** For the plane over an algebra of dimension `d`
+the square of the Laplacian is `2 * d * (d - 2)` times the square of the gradient, plus a sum of
+`d + 1` squares. -/
+theorem gap_eq_dim (hS : IsNine S) {d : ℕ} (hd : 0 < d) (hι : Fintype.card ι = d + 1)
+    (hα : Fintype.card α = 2 * d) :
     ‖T (turned e x β LinearMap.id)‖ ^ 2 =
-      96 * ∑ a, ‖T (x (e a) β)‖ ^ 2 + ∑ i, ‖T (turned e x β (S i))‖ ^ 2 := by
+      2 * (d : ℝ) * (d - 2) * ∑ a, ‖T (x (e a) β)‖ ^ 2 +
+        ∑ i, ‖T (turned e x β (S i))‖ ^ 2 := by
   haveI : Nontrivial ι := Fintype.one_lt_card_iff_nontrivial.1 (by omega)
-  have h1 := hX.products e (R := LinearMap.id) (fun _ => rfl) (κ := 36) fun c =>
-    (hS.sum_curv_self e c).trans (by
-      rw [hι, hα]
-      norm_num)
-  have h2 := fun i => hX.products e (hS.sq i) (κ := 20) fun c =>
-    (hS.sum_curv_turned e i c).trans (by
-      rw [hι, hα]
-      norm_num)
+  have k1 : (3 * Fintype.card α - 3 - Fintype.card ι : ℝ) = 5 * d - 4 := by
+    rw [hι, hα]
+    push_cast
+    ring
+  have k2 : (Fintype.card α + Fintype.card ι - 5 : ℝ) = 3 * d - 4 := by
+    rw [hι, hα]
+    push_cast
+    ring
+  have h1 := hX.products e (R := LinearMap.id) (fun _ => rfl) (κ := 5 * d - 4) fun c =>
+    (hS.sum_curv_self e c).trans (by rw [k1])
+  have h2 := fun i => hX.products e (hS.sq i) (κ := 3 * d - 4) fun c =>
+    (hS.sum_curv_turned e i c).trans (by rw [k2])
   obtain ⟨H, hH⟩ : ∃ H : E →ₗ[ℝ] E →ₗ[ℝ] F, ∀ u v, H u v = T (x u (x v β)) :=
     ⟨LinearMap.mk₂ ℝ (fun u v => T (x u (x v β)))
       (fun u u' v => by rw [map_add, LinearMap.add_apply, map_add])
@@ -202,19 +222,28 @@ theorem gap_eq (hS : IsNine S) (hι : Fintype.card ι = 9) (hα : Fintype.card �
     (map_sum T _ _).symm
   have h5 : ∑ a, T (x (e a) (x (e a) β)) = T (turned e x β LinearMap.id) := h4 LinearMap.id
   have h6 : ∑ i, ∑ b, ∑ a, ⟪T (x (e a) (x (e b) β)), T (x (S i (e a)) (x (S i (e b)) β))⟫ =
-      ∑ i, ‖T (turned e x β (S i))‖ ^ 2 + 9 * (20 * ∑ a, ‖T (x (e a) β)‖ ^ 2) := by
+      ∑ i, ‖T (turned e x β (S i))‖ ^ 2 +
+        ((d : ℝ) + 1) * ((3 * d - 4) * ∑ a, ‖T (x (e a) β)‖ ^ 2) := by
     refine (Finset.sum_congr rfl fun i _ => h2 i).trans ?_
-    rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, hι, nsmul_eq_mul]
-    norm_num
+    rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, hι, nsmul_eq_mul,
+      Nat.cast_add, Nat.cast_one]
   have h7 : ∑ b, ∑ a, ‖T (x (e a) (x (e b) β))‖ ^ 2 =
-      ‖T (turned e x β LinearMap.id)‖ ^ 2 + 36 * ∑ a, ‖T (x (e a) β)‖ ^ 2 := by
+      ‖T (turned e x β LinearMap.id)‖ ^ 2 + (5 * d - 4) * ∑ a, ‖T (x (e a) β)‖ ^ 2 := by
     refine Eq.trans ?_ h1
     exact Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun a _ =>
       (real_inner_self_eq_norm_sq _).symm
   have h8 : ∑ i, ‖∑ a, T (x (e a) (x (S i (e a)) β))‖ ^ 2 = ∑ i, ‖T (turned e x β (S i))‖ ^ 2 :=
     Finset.sum_congr rfl fun i _ => by rw [h4 (S i)]
   rw [h6, h7, h8, h5] at h3
-  linarith
+  linear_combination (-1 / 3 : ℝ) * h3
+
+/-- **The gap of the Cayley hyperbolic plane, with the rest.** The case `d = 8`. -/
+theorem gap_eq (hS : IsNine S) (hι : Fintype.card ι = 9) (hα : Fintype.card α = 16) :
+    ‖T (turned e x β LinearMap.id)‖ ^ 2 =
+      96 * ∑ a, ‖T (x (e a) β)‖ ^ 2 + ∑ i, ‖T (turned e x β (S i))‖ ^ 2 := by
+  have h := hX.gap_eq_dim e hS (d := 8) (by norm_num) hι hα
+  have k : 2 * ((8 : ℕ) : ℝ) * (((8 : ℕ) : ℝ) - 2) = 96 := by norm_num
+  rwa [k] at h
 
 /-- **The gap of the Cayley hyperbolic plane.** -/
 theorem gap (hS : IsNine S) (hι : Fintype.card ι = 9) (hα : Fintype.card α = 16) :

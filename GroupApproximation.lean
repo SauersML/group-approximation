@@ -8070,6 +8070,7 @@ import GroupApproximation.Taut.Integrable.Start
 import GroupApproximation.Taut.Integrable.Statement
 import GroupApproximation.Taut.Integrable.Tail
 import GroupApproximation.Taut.Integrable.TreeKernel
+import GroupApproximation.Taut.Kazhdan.Cocompact
 import GroupApproximation.Taut.Kazhdan.Data
 import GroupApproximation.Taut.Kazhdan.Field
 import GroupApproximation.Taut.Kazhdan.Fixed
@@ -8082,8 +8083,11 @@ import GroupApproximation.Taut.Kazhdan.Main
 import GroupApproximation.Taut.Kazhdan.Orbit
 import GroupApproximation.Taut.Kazhdan.OrbitField
 import GroupApproximation.Taut.Kazhdan.PlaneField
+import GroupApproximation.Taut.Kazhdan.PlaneFlow
 import GroupApproximation.Taut.Kazhdan.PlaneGap
+import GroupApproximation.Taut.Kazhdan.PlaneMain
 import GroupApproximation.Taut.Kazhdan.PlaneNine
+import GroupApproximation.Taut.Kazhdan.PlaneOrbit
 import GroupApproximation.Taut.Kazhdan.Smear
 import GroupApproximation.Taut.Kazhdan.Unitary
 import GroupApproximation.Taut.Lattice.Action
