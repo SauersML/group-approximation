@@ -1,0 +1,2 @@
+# grow-mirror, 2026-12-18T00:43Z: Growth: the loss of two ramps is small against the scale, for all slopes
+GroupApproximation.Growth.Exact.Mirror GroupApproximation.Growth.Exact.semi_turned GroupApproximation.Growth.Exact.loss_turned GroupApproximation.Growth.Exact.rampsSmall

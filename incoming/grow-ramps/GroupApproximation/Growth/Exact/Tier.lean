@@ -161,7 +161,7 @@ theorem sinks_cap {c : ℝ} (hc : 0 ≤ c) (hd : 0 ≤ d) (h1 : c * Real.exp (4 
 
 /-! ### A multiple of the exponential function covers the ramp -/
 
-theorem cap_gap (hκ : 0 < κ) (hd : 0 < d) {k k' : ℝ} (h1 : C - κ ≤ k) (h2 : k ≤ k')
+theorem cap_gap (hd : 0 < d) {k k' : ℝ} (h1 : C - κ ≤ k) (h2 : k ≤ k')
     (h3 : k' ≤ C + κ) :
     2 * d * (k' - k) ≤ Real.exp (4 * d * κ) * (cap d (C + κ) k' - cap d (C + κ) k) := by
   rw [cap_exp h3, cap_exp (h2.trans h3)]
@@ -212,7 +212,7 @@ theorem cover_tier_step (hκ : 0 < κ) (hd : 0 < d) (C : ℝ) (h : u ≤ v) :
         rw [cap_one (le_refl (C + κ))]
         exact cap_le_one hd.le _ _
     have h7 : k ≤ k' := by linarith
-    have h8 := cap_gap hκ hd k4 h7 k2
+    have h8 := cap_gap hd k4 h7 k2
     have h9 := mul_le_mul_of_nonneg_left (sub_le_sub (le_of_eq k3) k5) E0
     have e3 : 2 * d * (2 * κ * tier κ C v - 2 * κ * tier κ C u) = 2 * d * (k' - k) := by
       rw [e1, e2]
@@ -238,6 +238,20 @@ theorem cover_tier (hκ : 0 < κ) (hd : 0 < d) (C : ℝ) (h : u ≤ v) :
   unfold coverFactor
   rw [div_mul_eq_mul_div, le_div_iff₀ h0, mul_comm]
   exact h1
+
+/-- The ramp itself is at most a multiple of the exponential function. -/
+theorem tier_le_cap (hκ : 0 < κ) (hd : 0 ≤ d) (C u : ℝ) :
+    tier κ C u ≤ Real.exp (4 * d * κ) * cap d (C + κ) u := by
+  rcases le_total u (C - κ) with h | h
+  · rw [tier_zero hκ h]
+    exact (mul_pos (Real.exp_pos _) (cap_pos _ _ _)).le
+  · refine (tier_le_one hκ C u).trans ?_
+    unfold cap
+    rw [← Real.exp_add]
+    refine Real.one_le_exp ?_
+    have h1 : -(2 * κ) ≤ min (u - (C + κ)) 0 := le_min (by linarith) (by linarith)
+    have h2 := mul_le_mul_of_nonneg_left h1 (by positivity : 0 ≤ 2 * d)
+    linarith
 
 /-! ### Two heights -/
 

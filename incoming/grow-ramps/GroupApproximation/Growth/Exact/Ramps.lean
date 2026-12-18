@@ -1,6 +1,7 @@
 import GroupApproximation.Growth.Exact.Places
 import GroupApproximation.Growth.Exact.Tier
 import GroupApproximation.Growth.Exact.Times
+import GroupApproximation.Growth.Frame.Several
 
 /-!
 # The loss of two ramps in one box
@@ -263,7 +264,7 @@ theorem loss_sub_le {G' : Front → ℝ} (hC : Converges) (hr : InRange N a b c)
   have bD : ∀ h, |G h - G' h| ≤ 1 := fun h ↦ abs_le.2
     ⟨by linarith [hG.nonneg h, hG'.le_one h], by linarith [hG.le_one h, hG'.nonneg h]⟩
   have sD : Summable fun h ↦ boxWeight N a b h * |D h| := by
-    refine (hG.diff hG' hC hr.close).congr fun h ↦ ?_
+    refine (hG.diff (N := N) hG' hC hr.close).congr fun h ↦ ?_
     rw [hD, abs_abs]
   have row : ∀ q : ℝ, 0 ≤ q →
       (∀ h, |(grow N m a b q 0).semi t G h - (grow N m a b q 0).semi t G' h| ≤
@@ -317,7 +318,7 @@ theorem loss_sub_le {G' : Front → ℝ} (hC : Converges) (hr : InRange N a b c)
 noncomputable def capAt (d v : ℝ) (x : ℤ) (h : Front) : ℝ :=
   cap d v (h x)
 
-theorem capAt_mono {d : ℝ} (hd : 0 ≤ d) (v : ℝ) (x : ℤ) : Monotone (capAt d v x) := fun f g hfg ↦
+theorem capAt_mono {d : ℝ} (hd : 0 ≤ d) (v : ℝ) (x : ℤ) : Monotone (capAt d v x) := fun _ _ hfg ↦
   cap_mono hd v (Int.cast_le.2 (Front.le_iff.1 hfg x))
 
 theorem abs_capAt_le {d : ℝ} (hd : 0 ≤ d) (v : ℝ) (x : ℤ) (h : Front) : |capAt d v x h| ≤ 1 := by
