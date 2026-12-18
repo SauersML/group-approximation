@@ -8017,6 +8017,7 @@ import GroupApproximation.Taut.Lattice.Example
 import GroupApproximation.Taut.Lattice.Godement
 import GroupApproximation.Taut.Lattice.Hyp
 import GroupApproximation.Taut.Lattice.Orientation
+import GroupApproximation.Taut.Lattice.Oriented
 import GroupApproximation.Taut.Lattice.Proper
 import GroupApproximation.Taut.Lattice.ShortVectors
 import GroupApproximation.Taut.Lattice.Statement
