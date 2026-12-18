@@ -8013,6 +8013,7 @@ import GroupApproximation.Taut.Cusp.BallNull
 import GroupApproximation.Taut.Cusp.BallRep
 import GroupApproximation.Taut.Cusp.BallShear
 import GroupApproximation.Taut.Cusp.BallTurn
+import GroupApproximation.Taut.Cusp.CayleyPlane
 import GroupApproximation.Taut.Cusp.Chain
 import GroupApproximation.Taut.Cusp.Cover
 import GroupApproximation.Taut.Cusp.Decay
