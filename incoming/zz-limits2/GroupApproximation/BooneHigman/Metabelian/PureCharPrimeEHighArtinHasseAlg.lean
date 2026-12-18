@@ -321,7 +321,8 @@ theorem eHighArtinHasse_theta_act (act : Q → M → M)
 theorem eHighArtinHasse_alg_finite (V : Submodule L (M → L)) [FiniteDimensional L V]
     (htrans : ∀ m : M, ∀ f ∈ V, (fun x => f (x + m)) ∈ V) :
     Module.Finite L (eHighArtinHasse_alg V htrans) :=
-  FiniteDimensional.finiteDimensional_subalgebra _
+  FiniteDimensional.finiteDimensional_subalgebra (F := L) (E := Module.End L V)
+    (eHighArtinHasse_alg V htrans)
 
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_alg_finite
 
