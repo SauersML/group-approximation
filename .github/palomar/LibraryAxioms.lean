@@ -24,11 +24,11 @@ def main (args : List String) : IO UInt32 := do
   let mine : NameHashSet := modules.foldl (fun s m => s.insert m) {}
   let mut todo : Array Name := #[]
   let mut theorems : Nat := 0
-  for (n, c) in src.constants.map₁.toList do
-    if let some i := env.getModuleIdxFor? n then
-      if mine.contains env.header.moduleNames[i.toNat]! then
-        todo := todo.push n
-        if let .thmInfo _ := c then theorems := theorems + 1
+  for (m, data) in env.header.moduleNames.zip env.header.moduleData do
+    if mine.contains m then
+      for c in data.constants do
+        todo := todo.push c.name
+        if let ConstantInfo.thmInfo _ := c then theorems := theorems + 1
   let own := todo.size
   let mut seen : NameHashSet := {}
   let mut axioms : Array Name := #[]
@@ -38,8 +38,8 @@ def main (args : List String) : IO UInt32 := do
     unless seen.contains n do
       seen := seen.insert n
       let some c := src.find? n | throw <| IO.userError s!"there is no constant {n}"
-      if let .axiomInfo _ := c then axioms := axioms.push n
-      if let .inductInfo v := c then todo := todo ++ v.ctors.toArray
+      if let ConstantInfo.axiomInfo _ := c then axioms := axioms.push n
+      if let ConstantInfo.inductInfo v := c then todo := todo ++ v.ctors.toArray
       todo := todo ++ c.type.getUsedConstants
       if let some v := c.value? (allowOpaque := true) then todo := todo ++ v.getUsedConstants
   IO.println s!"{modules.size} files, {own} declarations, {theorems} of them theorems, {seen.size} with all they need"

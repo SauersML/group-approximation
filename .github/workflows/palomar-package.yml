@@ -172,6 +172,16 @@ jobs:
             test -e ".lake/build/lib/lean/${m//.//}.olean" || { echo "the library build does not reach $m: no .olean"; missing=1; }
           done
           test "$missing" -eq 0
+          # The README names the main theorems in one point of its list.
+          python3 - "${modules[@]}" > "$RUNNER_TEMP/Main.lean" <<'PY'
+          import re, sys
+          found = re.search(r"^\* \*\*Main theorems\.\*\*.*?(?=^\S|\Z)", open("README.md", encoding="utf-8").read(), re.M | re.S)
+          for m in sys.argv[1:]:
+              print("import " + m)
+          for n in re.findall(r"`([\w.]+)`", found[0]) if found else []:
+              print("#print axioms " + n)
+          PY
+          lake env lean "$RUNNER_TEMP/Main.lean"
           lake env lean -M 0 --run "$GITHUB_WORKSPACE/.github/palomar/LibraryAxioms.lean" "${modules[@]}"
 
       # For a package whose comparison below does not come to an end: every declaration behind the compared theorems is
