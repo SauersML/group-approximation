@@ -43,3 +43,7 @@ The proof is on `mean-height-of-hexagon-tilings-is-locally-quadratic-proof`.
 - **What this page gives that isn't in arXiv:1310.5844:** *as a result nothing, since (12) there is sharper and uniform as well. What it adds is a short proof that can be checked by hand, without the exact kernel and its contour integrals, in which one difference equation gives both the means and the fluctuations.*
 - **The ideas are known.** That the hexagon is a Hahn ensemble is known (K. Johansson, from memory). That limits of kernels can be read off from the difference operator is due to A. Borodin and G. Olshanski, arXiv:math/0610240. V. Gorin, arXiv:0708.2349, found the bulk limit in the hexagon from the Hahn polynomials. We know the last two papers from their abstracts. No search was made for the statement itself, so nothing here is called new.
 - Theorem 4.4 of arXiv:1310.5844 (each slope with each bend occurs exactly once) is used for (B) and is theirs. That h̄ is the limit shape comes from H. Cohn, M. Larsen, J. Propp and from H. Cohn, R. Kenyon, J. Propp.
+
+## What it is for
+
+It is a second source for the mean heights in (S3) of `cold-ising-gap-in-dimension-3-power-of-log-proof`. There r²/M is a large constant K_1 times (log r)^(3/2), up to constants. So the error in (B) is at most (log r)^(3/2) for large r, whatever K_1 is.
