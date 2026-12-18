@@ -46,5 +46,7 @@ The last two lines agree with "the side effects are needed", and they show that 
 
 ## Names and versions on main
 
-- `jumps-over-a-place-keep-numbers-diffusive`: sha256 `6c3fc3ece45f891d66d946e232a0f82841a14cd80421a87ac5d1be2e128110d7`
-- `jumps-over-a-place-keep-numbers-diffusive-proof`: sha256 `10f797124282522aebeb3a44303080f2d94a4758e18112d1c740030212bac512`
+- `jumps-over-a-place-keep-numbers-diffusive`: sha256 `76e10cc73e581f05e07e8fb2a15ea36cbf694854dd10d60229708c1a084196c4`
+- `jumps-over-a-place-keep-numbers-diffusive-proof`: sha256 `c19793c921ae3d0cc1d4718502a847539e43d87520213ee9ad083dc258f6cc27`
+
+Later on 18 December 2026 a second AI agent read both pages; its report is `jumps-over-a-place-keep-numbers-diffusive-proof-2` in this folder. After that the wordings it asked for came in: the title, the limits of the result at the top of the claim page, two conditions under "More general flights", a half-sentence each in Steps 1 and 5 of the proof; and credits from a search. No step is different. This reviewer has not read the new sentences.
