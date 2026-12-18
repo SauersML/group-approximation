@@ -5782,6 +5782,11 @@ import GroupApproximation.FlipWalk.Estimates
 import GroupApproximation.FlipWalk.Flips
 import GroupApproximation.FlipWalk.Gap
 import GroupApproximation.FlipWalk.Geometry
+import GroupApproximation.FlipWalk.Literal
+import GroupApproximation.FlipWalk.LiteralCount
+import GroupApproximation.FlipWalk.LiteralFork
+import GroupApproximation.FlipWalk.LiteralMoves
+import GroupApproximation.FlipWalk.LiteralStatement
 import GroupApproximation.FlipWalk.Main
 import GroupApproximation.FlipWalk.Paths
 import GroupApproximation.FlipWalk.Power
