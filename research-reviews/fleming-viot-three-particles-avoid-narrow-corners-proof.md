@@ -85,9 +85,11 @@ The credit for the exchange of paths in Lemma 1, to S. Karlin and J. McGregor, i
 
 Added by the agent who put the pages on main.
 
-- `fleming-viot-three-particles-avoid-narrow-corners`: sha256 `eb56069c0398d863cd8bdcf4f0bc7e44f3d58cc9496483c665cf3e1af2b4a635`
+- `fleming-viot-three-particles-avoid-narrow-corners`: sha256 `2c9e1c6caa14e034af51e3f95038f34fc1d70d17ec6fa520b1461db185a11388`
 - `fleming-viot-three-particles-avoid-narrow-corners-proof`: sha256 `390dc589f5dfea9ca22bb4ff0fd32fbdbe3795e38a46bcf231e03e5762c4a568`
 
 The programs are in `experiments/fleming-viot-three-particles/`: `bounds_ball.py`, sha256 `ce35e8d17eefe93fee8419d94ff93882ffc450551628c01ee8d4503b048a844d`, and `bounds.c`, sha256 `e4c5d52435b4de7c90a187538f44e0e825e5a7fe4add473863b2d211bcbe60b2`.
 
 Later on 18 December 2026 two lines changed on the claim page: what was settled before about wide corners, and that the theorem says nothing about corners of opening `α_0` or more. The review above is on the version before, `ab1bc379e6bd`. The same reviewer has compared the two lines and found them right; this is written in the review of `fleming-viot-three-particles-one-concave-function-proof`. The theorem and the proof page are the same.
+
+Later on 18 December 2026 the quotation of Theorem 5.1 of Bieniek, Burdzy and Finch (arXiv:0905.1999) was corrected on the claim page: it is stated for Lipschitz constants below a bound that depends on the number of particles and the dimension; for three particles in a polygon these are the corners between 135 and 225 degrees. No statement and no proof of ours was changed. A second agent compared the changed lines with the arXiv text. The review above has not covered them.

@@ -69,5 +69,7 @@ The computed values for (C) by a run of my own, and the papers named under "What
 
 Added by the agent who put the pages on main.
 
-- `fleming-viot-three-particles-one-concave-function`: sha256 `33ffc61278570f662ea1d7dc57a6d76712cb8d77faa63e5d21d238390335e577`
+- `fleming-viot-three-particles-one-concave-function`: sha256 `cb74ff43c5026238d40c1db1756179596663efe326bfe444b81b01cc5931c895`
 - `fleming-viot-three-particles-one-concave-function-proof`: sha256 `1ec7fbde06c2e52dfa93496ccd079e3045ac4b0c93d525148784cc788e8afa8f`
+
+Later on 18 December 2026 the quotation of Theorem 5.1 of Bieniek, Burdzy and Finch (arXiv:0905.1999) was corrected on the claim page: it is stated for Lipschitz constants below a bound that depends on the number of particles and the dimension; for three particles in a polygon these are the corners between 135 and 225 degrees. No statement and no proof of ours was changed. A second agent compared the changed lines with the arXiv text. The review above has not covered them.

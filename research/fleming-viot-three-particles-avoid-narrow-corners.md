@@ -10,7 +10,7 @@ distinct_from:
   fleming-viot-enough-particles-never-break-down: "that page is about large numbers of particles; this page is about three"
 ---
 
-**In plain words.** Three particles wander at random in a flat room with straight walls. When one touches the wall it dies, and at the same moment one of the other two, chosen at random, splits in two. If infinitely many deaths happened in a finite time, all three would have to run into one corner together. **They never do that at a corner that is narrow enough.** How narrow, the proof does not say. Corners that are wide enough were settled before, see `fleming-viot-particles-in-plane-lipschitz-domains`. For the corners in between, and so for the plane as a whole, the question stays open.
+**In plain words.** Three particles wander at random in a flat room with straight walls. When one touches the wall it dies, and at the same moment one of the other two, chosen at random, splits in two. If infinitely many deaths happened in a finite time, all three would have to run into one corner together. **They never do that at a corner that is narrow enough.** How narrow, the proof does not say. Corners between 135 and 225 degrees were settled before. What is known or stated about other corners is on the page `fleming-viot-particles-in-plane-lipschitz-domains`. For the plane as a whole the question stays open.
 
 ## The statement
 

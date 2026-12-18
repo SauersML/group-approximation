@@ -45,11 +45,11 @@ So this page excludes no corner by itself.
 
 **Which corners were settled for three particles.**
 
-* Wider than 135 degrees: Theorem 5.1 of [arXiv:0905.1999](https://arxiv.org/abs/0905.1999). That it says this in the plane is our calculation, see `fleming-viot-particles-in-plane-lipschitz-domains`.
+* Between 135 and 225 degrees: Theorem 5.1 of [arXiv:0905.1999](https://arxiv.org/abs/0905.1999). That it says this in the plane is our calculation, see `fleming-viot-particles-in-plane-lipschitz-domains`.
 * Between 90 and 270 degrees: this is what the theorems of I. Grigorescu and M. Kang, [Probability Theory and Related Fields 153 (2012), 333-361](https://link.springer.com/article/10.1007/s00440-011-0347-6), state for Lipschitz constants below 1. We do not use them.
 * Narrow enough, without a value for the angle: `fleming-viot-three-particles-avoid-narrow-corners`.
 
-For the openings between the narrow ones and 90 degrees we found no earlier answer. Only there could the theorem on this page settle new corners. We also found nothing on whether the chance to win is a concave function of the own starting place.
+For the openings between the narrow ones and 90 degrees we found no earlier answer. There the theorem on this page could settle new corners. Reflex corners of 225 degrees or more are not covered by the statement of Theorem 5.1. An argument for them is not written up here yet. We also found nothing on whether the chance to win is a concave function of the own starting place.
 
 ## What is not shown
 

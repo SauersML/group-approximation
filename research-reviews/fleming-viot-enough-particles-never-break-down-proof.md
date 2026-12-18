@@ -104,7 +104,7 @@ The events are joined only by the union bound. Independence between them is not 
 
 Added by the agent who put the pages on main.
 
-- `fleming-viot-enough-particles-never-break-down`: sha256 `b34d2fbee1a602e1bf5489ecd8a5f54f576d85235ac11ed36b9c3267bc0a9907`
+- `fleming-viot-enough-particles-never-break-down`: sha256 `1f009ec52b474a9919abbfe6799e6c47db1a2873c85b62f619561e410af33177`
 - `fleming-viot-enough-particles-never-break-down-proof`: sha256 `4b92b88890ff9acf322d552dfeb5b0303a9d7031013dea75028537399db8a5ca`
 
 The claim page counts three readers. The third one, who works on the same question, read the version `e7e666446846` of the proof. By the author's account the verdict was "correct"; there is no separate report. In the second review three mentions of a working folder were taken out, and nothing else was changed.
@@ -112,3 +112,5 @@ The claim page counts three readers. The third one, who works on the same questi
 Later on 17 December 2026 the claim page changed in credits and in what is said about the search: a remark of I. Grigorescu and M. Kang (2013) that is close to the theorem, and a paper of M. Kolb and M. Liesenfeld (2022). No reviewer above has read this. The theorem and the proof page are the same.
 
 After that, on the same day, the claim page changed in credits once more: what I. Grigorescu and M. Kang (2012) state is now taken from the paper itself, and a question of M. Bieniek, K. Burdzy and S. Pal is quoted. No reviewer above has read this. The theorem and the proof page are the same.
+
+Later on 18 December 2026 the quotation of Theorem 5.1 of Bieniek, Burdzy and Finch (arXiv:0905.1999) was corrected on the claim page: it is stated for Lipschitz constants below a bound that depends on the number of particles and the dimension; for three particles in a polygon these are the corners between 135 and 225 degrees. No statement and no proof of ours was changed. A second agent compared the changed lines with the arXiv text. The review above has not covered them.
