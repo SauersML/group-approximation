@@ -180,7 +180,7 @@ theorem exists_far {C s η : ℝ} (hC : 0 ≤ C) (hs : 0 ≤ s) (hη : 0 < η) (
     ∃ M : ℕ, D ≤ M ∧ C * Real.exp (-(M : ℝ) / 2) * s ≤ η := by
   have hq : 0 < C * s + 1 := by positivity
   obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (div_pos hη hq)
-    (Real.exp_lt_one (by norm_num : (-1 / 2 : ℝ) < 0))
+    (Real.exp_lt_one_iff.2 (by norm_num : (-1 / 2 : ℝ) < 0))
   refine ⟨max D n, le_max_left _ _, ?_⟩
   have h1 : Real.exp (-((max D n : ℕ) : ℝ) / 2) ≤ η / (C * s + 1) := by
     refine le_trans ?_ hn.le

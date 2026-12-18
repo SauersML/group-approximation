@@ -192,7 +192,10 @@ theorem ring_heights {N : ℕ} [NeZero N] (he : Even N) {φ : ℤ → ℝ} (h0 :
       · rw [card_height hv hM', if_pos hv, shapes_eq hM']
       · rw [card_odd hv _ fun _ e ↦ e, if_neg hv, Nat.cast_zero, zero_mul, mul_zero]
     have e : ∑ h ∈ fin.toFinset, (if h.1 0 = v then φ v else 0) = (#fin.toFinset : ℝ) * φ v := by
-      rw [sum_congr rfl fun h hh ↦ if_pos (fin.mem_toFinset.1 hh), sum_const, nsmul_eq_mul]
+      have e1 : ∀ h ∈ fin.toFinset, (if h.1 0 = v then φ v else 0) = φ v := fun h hh ↦ by
+        have h1 : h.1 0 = v := fin.mem_toFinset.1 hh
+        rw [if_pos h1]
+      rw [sum_congr rfl e1, sum_const, nsmul_eq_mul]
     have main : HasSum (fun h : RingHeight N ↦ if h.1 0 = v then φ v else 0)
         (shapes N * if Even v then φ v else 0) := by
       rw [← c, ← e]
@@ -217,7 +220,7 @@ theorem exists_high_sum : ∃ s : ℝ, 0 ≤ s ∧
     refine (Nat.cast_injective (R := ℤ)).summable_iff (fun v hv ↦ ?_) |>.1 ?_
     · have h2 : ¬ 0 < v := fun h3 ↦ hv ⟨v.toNat, Int.toNat_of_nonneg h3.le⟩
       rw [if_neg h2, ite_self]
-    · have hr : Real.exp (-1 / 2) < 1 := Real.exp_lt_one (by norm_num)
+    · have hr : Real.exp (-1 / 2) < 1 := Real.exp_lt_one_iff.2 (by norm_num)
       refine Summable.of_nonneg_of_le (fun n ↦ h0 (n : ℤ)) (fun n ↦ ?_)
         (summable_geometric_of_lt_one (Real.exp_pos (-1 / 2)).le hr)
       have h2 : Real.exp (-1 / 2) ^ n = Real.exp (-(((n : ℕ) : ℤ) : ℝ) / 2) := by

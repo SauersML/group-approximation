@@ -80,7 +80,7 @@ theorem exp_move_le (k : ℝ)
   rcases e with e | e
   · refine exp_neg_le ((abs_jumpPath_sub_le e.1 e.2.1 h 0).trans ?_)
     omega
-  · exact exp_neg_le (abs_move_window_sub_le _ e h 0)
+  · exact exp_neg_le (abs_move_window_sub_le (k • (meanMat m - 1)) e h 0)
 
 theorem tame_exp (k : ℝ) :
     (meanRings N m k).Tame fun h : RingHeight N ↦ Real.exp (-((h.1 0 : ℤ) : ℝ)) :=
@@ -114,10 +114,7 @@ theorem gen_exp_le {k : ℝ} (hk : 0 ≤ k) (h : RingHeight N) :
   have low : ∑ e : ZMod N × (Finsupp.single (1 : ℤ) (1 : ℝ)).support,
       Finsupp.single (1 : ℤ) (1 : ℝ) e.2.1 * (f (jumpPath e.1 e.2.1 h) - f h) ≤ 0 := by
     refine sum_nonpos fun e _ ↦ mul_nonpos_of_nonneg_of_nonpos (single_nonneg _) ?_
-    have hv : (e.2.1 : ℤ) = 1 := by
-      have h1 := e.2.2
-      rw [Finsupp.support_single _ one_ne_zero, mem_singleton] at h1
-      exact h1
+    have hv : (e.2.1 : ℤ) = 1 := mem_singleton.1 (Finsupp.support_single_subset e.2.2)
     rw [hv, hf, hf]
     have h2 : ((h.1 0 : ℤ) : ℝ) ≤ (((jumpPath e.1 1 h).1 0 : ℤ) : ℝ) :=
       Int.cast_le.2 (le_jumpPath_one e.1 h 0)
@@ -126,7 +123,7 @@ theorem gen_exp_le {k : ℝ} (hk : 0 ≤ k) (h : RingHeight N) :
       (f ((windowRings N (k • (meanMat m - 1))).move e h) - f h) ≤
         ((m + 1) * Fintype.card (Steps m × Steps m) : ℕ) *
           (k * (Real.exp ((2 * (m + 1) : ℤ) : ℝ) * f h)) := by
-    refine Rings.sum_le_of_card (fun e ↦ e.1 ∈ nearStarts N m)
+    refine sum_le_of_card (fun e ↦ e.1 ∈ nearStarts N m)
       (mul_nonneg hk (mul_nonneg (Real.exp_pos _).le (f0 h))) card_near_le (fun e _ ↦ ?_) fun e he ↦ ?_
     · have r0 : 0 ≤ (windowRings N (k • (meanMat m - 1))).rate e :=
         meanRings_nonneg (N := N) (m := m) hk (Sum.inr e)

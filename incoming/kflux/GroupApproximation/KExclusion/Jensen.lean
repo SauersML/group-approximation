@@ -154,8 +154,6 @@ theorem meanHeight_add_le {S T : ℝ} (hS : 0 ≤ S) (hT : 0 ≤ T) (z : ℤ) (h
     (g := fun l ↦ (box K s).run h l) (m := fun x ↦ meanHeight K s S x h)
     (fun x ↦ ((tame_height K s x).summable S h).hasSum) ?_
   refine h4.congr_fun fun l ↦ ?_
-  change (box K s).weight S l * after K (l'.map Subtype.val) ((box K s).run h l) z =
-    (box K s).weight S l * (box K s).run ((box K s).run h l) l' z
   rw [run_box K s l']
 
 end GroupApproximation.KExclusion

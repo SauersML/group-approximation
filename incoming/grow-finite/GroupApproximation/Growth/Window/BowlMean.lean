@@ -1,3 +1,4 @@
+import GroupApproximation.Growth.Exact.BoxOrder
 import GroupApproximation.Growth.Exact.Loss
 import GroupApproximation.Growth.Exact.OneHeight
 import GroupApproximation.Growth.Frame.Main
@@ -419,6 +420,8 @@ theorem exists_ramp_loss {c T : ℝ} (hc : 0 ≤ c) (hT : 0 ≤ T) (m : ℕ) (x 
   have h2 : Exact.loss (L + 1) m 0 0 c T (fun h ↦ f (h x)) (fun h ↦ g (h z)) =
       ∑ n ∈ range M, a n * (gapMean (L + 1) m c T x z (ψ n) - gapMean (L + 1) m 0 T x z (ψ n)) := by
     refine (tsum_congr fun h ↦ ?_).trans (h1.tsum_eq.trans (sum_congr rfl fun n _ ↦ by rw [hψ]))
+    change boxWeight (L + 1) 0 0 h *
+      (f (h x) * Exact.lead (L + 1) m 0 0 c T (fun h ↦ g (h z)) h) = _
     rw [split h, sum_mul, mul_sum]
     exact sum_congr rfl fun n _ ↦ by ring
   rw [h2]

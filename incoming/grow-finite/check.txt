@@ -1,4 +1,4 @@
-# grow-finite, 2026-12-18T06:10Z: Growth: correlations of exclusion on rings of closed paths converge when the ring grows
+# grow-finite, 2026-12-18T06:30Z: Growth: exclusion of finite range follows growth at late times, on rings
 GroupApproximation.Growth.Window.RingsConverge GroupApproximation.Growth.Window.ringsConverge_holds
 GroupApproximation.Growth.Window.LineTests GroupApproximation.Growth.Window.climbs_converge
 GroupApproximation.Growth.Window.Pairs GroupApproximation.Growth.Window.LosesLess.J_sub_le
@@ -11,8 +11,13 @@ GroupApproximation.Growth.Window.PairNear GroupApproximation.Growth.Window.exist
 GroupApproximation.Growth.Window.BowlMean GroupApproximation.Growth.Window.exists_ramp_loss
 GroupApproximation.Growth.Window.RingStatement GroupApproximation.Growth.Window.Statement.squeezed
 GroupApproximation.Growth.Window.RuleStatement GroupApproximation.Growth.Window.Statement.comparable
-GroupApproximation.Growth.Window.LineStatement GroupApproximation.Growth.Window.Statement.unroll_apply
+GroupApproximation.Growth.Window.LineStatement GroupApproximation.Growth.Window.unroll_apply
 GroupApproximation.Growth.Window.LineJump GroupApproximation.Growth.Window.sees_gen
 GroupApproximation.Growth.Window.Unroll GroupApproximation.Growth.Window.gen_pow_agree
 GroupApproximation.Growth.Window.ClosedPaths GroupApproximation.Growth.Window.tendsto_ratio
 GroupApproximation.Growth.Window.NearZero GroupApproximation.Growth.Window.near_mean
+GroupApproximation.Growth.Window.LateMoments GroupApproximation.Growth.Window.exists_late_moments
+GroupApproximation.Growth.Window.LateLoss GroupApproximation.Growth.Window.exists_ring_loss
+GroupApproximation.Growth.Window.LatePairs GroupApproximation.Growth.Window.exists_pairLoss
+GroupApproximation.Growth.Window.RingCount GroupApproximation.Growth.Window.site_sum_le
+GroupApproximation.Growth.Window.LateTests GroupApproximation.Growth.Window.late_tests

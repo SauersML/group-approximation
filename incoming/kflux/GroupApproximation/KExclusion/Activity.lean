@@ -110,7 +110,7 @@ theorem far_of_no_rise {g : ℤ → ℝ} (hd0 : 0 < d) (hd : d ≤ 1) (h1 : d �
     have h5 := le_abs_self (g b - g (-1) - u * N)
     linarith
 
-/-- **Somewhere in the window the heights keep rising.** -/
+/-- **At the time `t` the height rises at some place of the window.** -/
 theorem exists_meanRaise_ge {C t : ℝ} {s : Finset ℤ} (hN : 0 < N) (hd0 : 0 < d) (hd : d ≤ 1)
     (h1 : d ≤ u) (h2 : u ≤ K - d) (ht : 0 ≤ t) (hs : ∀ i : ℤ, 0 ≤ i → i < 2 * N → i ∈ s)
     (hm : ∀ z : ℤ, z = -1 ∨ z = N - 1 →
@@ -215,7 +215,8 @@ theorem exists_meanRaise_ge {C t : ℝ} {s : Finset ℤ} (hN : 0 < N) (hd0 : 0 <
   rw [h11] at h10
   linarith
 
-/-- **In every large box, at every time, a place of a fixed window keeps rising.** -/
+/-- **In every large box, at every time up to `T`, some place of a fixed window rises at a speed of
+at least `a`.**  The place may depend on the time and on the box. -/
 theorem exists_eventually_active (K : ℕ) {d : ℝ} (hd : 0 < d) : ∃ (N : ℕ) (a : ℝ), 0 < a ∧
     ∀ u, d ≤ u → u ≤ K - d → ∀ T : ℝ, ∀ᶠ n : ℕ in atTop, ∀ t ∈ Set.Icc 0 T,
       ∃ i : ℤ, |i| ≤ N ∧ a ≤ meanRaise K (wide n) t i (line u) := by

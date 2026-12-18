@@ -56,7 +56,7 @@ theorem heightOf_neg (η : ℤ → ℕ) (n : ℕ) :
   rfl
 
 theorem heightOf_zero (η : ℤ → ℕ) : heightOf η 0 = 0 :=
-  (heightOf_natCast η 0).trans Finset.sum_range_zero
+  (heightOf_natCast η 0).trans (Finset.sum_range_zero _)
 
 /-- Every whole number is `n` or `-n - 1`. -/
 theorem exists_nat_or_neg (x : ℤ) : ∃ n : ℕ, x = n ∨ x = -n - 1 := by

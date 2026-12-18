@@ -5,7 +5,7 @@ import GroupApproximation.KExclusion.Numbers.Moments
 # K-exclusion: how far the heights are from a straight line
 
 K-exclusion starts from the straight heights `line u`.  At a later time the difference of the
-heights at two places with the distance `k` is still `u * k`, up to an error of the size of `√k`.
+heights at two places with the distance `k` is still `u * k`, up to an error of at most about `√k`.
 
 * `Rough K s T Z u C`: in the box `s` this holds for the second and the fourth moment of the error,
   with the constant `C`, for all times up to `T`, all places up to `Z` and all distances up to `Z`.
@@ -25,8 +25,8 @@ namespace GroupApproximation.KExclusion
 open Growth Growth.Rings
 
 /-- In the box `s`, for all times up to `T` and all places and distances up to `Z`: the difference
-of two heights deviates from `u * k` by about the square root of the distance `k`, in the second and
-in the fourth moment. -/
+of two heights deviates from `u * k` by at most about the square root of the distance `k`, in the
+second and in the fourth moment. -/
 def Rough (K : ℝ) (s : Finset ℤ) (T : ℝ) (Z : ℕ) (u C : ℝ) : Prop :=
   ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ z : ℤ, |z| ≤ Z → ∀ k : ℕ, 1 ≤ k → k ≤ Z →
     (box K s).semi t (fun g ↦ |g (z + k) - g z - u * k| ^ 2) (line u) ≤ C * k ∧

@@ -124,6 +124,10 @@ theorem subadditive_lineMean (h0 : 0 ≤ u) (hu : u ≤ K) :
 
 theorem tendsto_lineMean_nat (h0 : 0 ≤ u) (hu : u ≤ K) :
     Tendsto (fun n : ℕ ↦ lineMean K n u / n) atTop (𝓝 (speed K u)) := by
+  have h1 : (subadditive_lineMean h0 hu).lim = speed K u := by
+    rw [Subadditive.lim]
+    rfl
+  rw [← h1]
   refine (subadditive_lineMean h0 hu).tendsto_lim ⟨0, ?_⟩
   rintro _ ⟨n, rfl⟩
   exact div_nonneg (lineMean_mem h0 hu (Nat.cast_nonneg n)).1 (Nat.cast_nonneg n)

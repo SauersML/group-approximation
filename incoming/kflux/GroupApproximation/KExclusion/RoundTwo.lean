@@ -16,7 +16,7 @@ is hardly bent, if one compares with slopes at the distance `lam = 1 / x ^ 4`
 (`exists_small_bend`).  There the characteristic line is determined up to about `x ^ 27`.  By the
 first round, used once more for fourth moments, only rings of about `x ^ 27` bonds matter at every
 time (`exists_strip`).  But the influences of all bonds together stay above a constant, because
-somewhere in a fixed window the heights keep rising (`exists_eventually_active`).  So at every time
+at the last time some place of a fixed window rises (`exists_eventually_active`).  So at every time
 few bonds have a large influence together, and this makes the variance at least of the order
 `x ^ 60 / x ^ 27` (`mul_sq_div_le_moment_two`).
 -/
@@ -358,8 +358,7 @@ theorem not_straight (K : ℕ) {d c L : ℝ} (hd : 0 < d) (hL : 0 < L) (hc : d �
       rw [sum_meanInfluence_sub] at h7
       exact ⟨B, hB, h6, by linarith⟩
   have h6 := h5.trans h4
-  have h7 : x ^ 60 * ((a / 2) ^ 2 / ((C₃ + 17) * x ^ 27)) =
-      x ^ 60 * a ^ 2 / (4 * ((C₃ + 17) * x ^ 27)) := by ring
+  have h7 : ∀ D : ℝ, x ^ 60 * ((a / 2) ^ 2 / D) = x ^ 60 * a ^ 2 / (4 * D) := fun D ↦ by ring
   rw [h7, div_le_iff₀ (by positivity)] at h6
   have h8 : C₂ * x ^ 32 * (4 * ((C₃ + 17) * x ^ 27)) = 4 * C₂ * (C₃ + 17) * x ^ 59 := by ring
   have h9 : x ^ 60 * a ^ 2 = x * a ^ 2 * x ^ 59 := by ring

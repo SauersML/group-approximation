@@ -115,16 +115,18 @@ theorem sum_sqrt_min_le {q : ℝ} {Z k : ℕ} {z : ℤ} (h0 : 0 ≤ u - e) (h1 :
   rcases le_or_gt ((k : ℝ) / 2) (y - (z + θ)) with h3 | h3
   · left
     have h4 : (k : ℝ) / 4 ≤ y - (z + θ) := by linarith
+    have h6 : (0 : ℝ) ≤ y - (z + θ) := by linarith
     have h5 := h2 z hz1 y hy _ h4 (Or.inl (by linarith))
     exact ⟨h4, (mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt (min_le_left _ _))
-      (pow_nonneg (by linarith) _)).trans h5⟩
+      (pow_nonneg h6 _)).trans h5⟩
   · right
     have h4 : (k : ℝ) / 4 ≤ z + k + θ - bend K u e T - y := by linarith
+    have h6 : (0 : ℝ) ≤ z + k + θ - bend K u e T - y := by linarith
     have h5 := h2 (z + k) hz2 y hy _ h4 (Or.inr (by
       push_cast
       linarith))
     exact ⟨h4, (mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt (min_le_right _ _))
-      (pow_nonneg (by linarith) _)).trans h5⟩
+      (pow_nonneg h6 _)).trans h5⟩
 
 /-- The two moments at the time `x ^ 60`, in one box. -/
 theorem moments_le_of_rough {x C A : ℝ} {Z k : ℕ} {z : ℤ} (h0 : 0 ≤ u - e) (h1 : u + e ≤ K)
