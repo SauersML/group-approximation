@@ -6,6 +6,7 @@ import GrowthGivenExclusion.Converge
 import GrowthGivenExclusion.Every
 import GrowthGivenExclusion.EveryStatement
 import GrowthGivenExclusion.FixedStart
+import GrowthGivenExclusion.Growing
 import GrowthGivenExclusion.Limit
 import GrowthGivenExclusion.MainLimit
 import GrowthGivenExclusion.OneParameter
@@ -27,6 +28,8 @@ files are not part of the library `GroupApproximation`, which they import.
   once and for random starts.
 * `OneParameter.lean`: the hypothesis for one single exclusion process is enough (`hasLimit_all`),
   for instance for the process in which minima rise and nothing falls.
+* `Growing.lean`: under the same hypothesis, the rate `c` may grow with the time `T`, more slowly
+  than `T ^ (1 / 3)` (`limit_growing`).
 
 What is proved without a hypothesis is in the library: `GroupApproximation.Growth.Frame.Main`,
 `MainUpper` and `MainLower`.

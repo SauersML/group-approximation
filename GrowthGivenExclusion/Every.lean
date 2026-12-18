@@ -17,7 +17,8 @@ and `Φ₀ V` the mean under this exclusion process.
 * So `Φ h - Φ₀ h` is at most a small number.  Corners below `h` give the bound from the other side.
 
 Continuity is used only for the exclusion process with the parameter `c₀`, where it follows from the
-convergence for all starts.  About `c` and `k` one needs the order of two starts only.
+convergence for all starts.  About `c` and `k` one needs the order of two starts only.  So they may
+change with the time (`startsAlong`), as long as the comparison of the weighted corners holds.
 -/
 
 set_option autoImplicit false
@@ -299,13 +300,15 @@ theorem WeightsNear.trans (hK : KeepsRising) (hT : TestRises) (hC : Converges) {
 
 /-- **Every start of linear growth, against one exclusion process.**  The only thing that is used
 about limits is that the exclusion process with the parameter `c₀` has one from every start of
-linear growth (`H`).  This is a theorem of the literature and is not proved here. -/
-theorem startsNear (hK : KeepsRising) (hT : TestRises) (hL : LineExists) (hB : BoxesFollow.{0})
-    {c k c₀ : ℝ} (hc : 0 ≤ c) (hk : 0 ≤ k) (hc₀ : 0 ≤ c₀) (hW : WeightsNear c k c₀)
+linear growth (`H`).  This is a theorem of the literature and is not proved here.  The parameters
+`c j` and `k j` may change with the time `T j`. -/
+theorem startsAlong (hK : KeepsRising) (hT : TestRises) (hL : LineExists) (hB : BoxesFollow.{0})
+    {T c k : ℕ → ℝ} {c₀ : ℝ} (hc : ∀ j, 0 ≤ c j) (hk : ∀ j, 0 ≤ k j) (hc₀ : 0 ≤ c₀)
+    (hW : WeightsAlong T c k c₀)
     {limit : C(ℝ, ℝ) → (n : ℕ) → (Fin n → ℝ × ℝ) → ProbabilityMeasure (Fin n → ℝ)}
-    (H : HasLimit 0 {(c₀, 0)} limit) : StartsNear c k c₀ := by
+    (H : HasLimit 0 {(c₀, 0)} limit) : StartsAlong T c k c₀ := by
   classical
-  intro m f T h hconv S _ _ y τ l Ψ hτ hl hΨ Ω Ω' _ _ P P' X X' hX hX'
+  intro m f h hconv S _ _ y τ l Ψ hτ hl hΨ Ω Ω' _ _ P P' X X' hX hX'
   have key : ∀ (s : Bool) (e : ℝ), 0 < e → ∀ᶠ j in atTop,
       sgn s * (pathMean (P j) (X j) y (scale (T j)) τ l Ψ -
         pathMean (P' j) (X' j) y (scale (T j)) τ l Ψ) ≤ 8 * e := by
@@ -326,22 +329,22 @@ theorem startsNear (hK : KeepsRising) (hT : TestRises) (hL : LineExists) (hB : B
       · rw [sgn_true]
         intro h1
         linarith
-    obtain ⟨ρ₀, hρ₀⟩ := hW m a b τ (Sum.elim y' y) g (more S' l)
+    have hw₀ := hW m a b τ (Sum.elim y' y) g (more S' l)
       (fun z ↦ Ψ fun x ↦ z (Sum.inr x)) hab hgL hgc hτ (tests_more hl) (isTest_more hΨ)
       (e * p) (mul_pos he hp)
     have hlim := tendsto_scale hconv.times
-    filter_upwards [hlim.eventually hfin, hlim.eventually_ge_atTop ρ₀, hlim.eventually_ge_atTop 1,
+    filter_upwards [hlim.eventually hfin, hw₀, hlim.eventually_ge_atTop 1,
       hlim.eventually_ge_atTop (4 * (|a| + |b|)), hnear δ hδ B', hcont] with j h1 h2 h3 h4 h5 h6
     obtain ⟨ρ, hρ⟩ : ∃ ρ : ℝ, ρ = scale (T j) := ⟨_, rfl⟩
     rw [← hρ] at h1 h2 h3 h4 h5 h6 ⊢
     have hρ0 : 0 < ρ := by linarith
     have hτρ : 0 ≤ τ * ρ ^ 3 := by positivity
-    obtain ⟨N₁, hN₁⟩ := hρ₀ ρ h2
+    obtain ⟨N₁, hN₁⟩ := h2
     obtain ⟨ha1, hb1, -⟩ := slopes h3 h4
     have hsites : ∀ᶠ N : ℕ in atTop, ∀ x, |place y ρ x| ≤ (N : ℤ) :=
       eventually_all.2 fun x ↦ (eventually_ge_atTop (|place y ρ x|).toNat).mono fun N hN ↦ by omega
     obtain ⟨N, n1, n2, n3, n4, n5, n6⟩ := (h1.and ((eventually_ge_atTop N₁).and
-      ((box_near hT hB m hc hk y hτ hl hΨ hρ0 he).and
+      ((box_near hT hB m (hc j) (hk j) y hτ hl hΨ hρ0 he).and
         ((box_near hT hB m hc₀ le_rfl y hτ hl hΨ hρ0 he).and
           (hsites.and (eventually_gt_atTop 0)))))).exists
     -- the two means as functions of the start
@@ -355,14 +358,15 @@ theorem startsNear (hK : KeepsRising) (hT : TestRises) (hL : LineExists) (hB : B
       obtain ⟨D, hD⟩ := rising_semi_chain (N := N) (m := m) hK ha1 hb1 hc hk hr' hr hτρ
       rw [hΦ]
       exact ⟨hD.nonneg V, hD.le_one V⟩
-    have hΦle : ∀ V V' : Front, (∀ x : ℤ, |x| ≤ N → V x ≤ V' x) → Φ c k V ≤ Φ c k V' := by
+    have hΦle : ∀ V V' : Front, (∀ x : ℤ, |x| ≤ N → V x ≤ V' x) →
+        Φ (c j) (k j) V ≤ Φ (c j) (k j) V' := by
       intro V V' hV
       rw [hΦ]
-      refine semi_chain_le hK n6 ha1 hb1 hc hk hr' hr (fun F hF h g e ↦ ?_) hτρ hV
+      refine semi_chain_le hK n6 ha1 hb1 (hc j) (hk j) hr' hr (fun F hF h g e ↦ ?_) hτρ hV
       refine reads_sites (place y ρ) ρ Ψ l τ F hF h g fun x ↦ ?_
       obtain ⟨h7, h8⟩ := abs_le.1 (n5 x)
       exact e _ h7 h8
-    have m1 : |Φ c k (h j) - pathMean (P j) (X j) y ρ τ l Ψ| ≤ e := by
+    have m1 : |Φ (c j) (k j) (h j) - pathMean (P j) (X j) y ρ τ l Ψ| ≤ e := by
       rw [hΦ]
       exact n3 _ _ (h j) (Ω j) _ (P j) (X j) (hX j)
     have m0 : |Φ c₀ 0 (h j) - pathMean (P' j) (X' j) y ρ τ l Ψ| ≤ e := by
@@ -370,9 +374,10 @@ theorem startsNear (hK : KeepsRising) (hT : TestRises) (hL : LineExists) (hB : B
       exact n4 _ _ (h j) (Ω' j) _ (P' j) (X' j) (hX' j)
     -- corners that stand for the start
     have hstand : ∀ V, StandsFor s N A' d B ρ (h j) V →
-        sgn s * (Φ c k (h j) - Φ c₀ 0 (h j)) - 3 * e ≤ sgn s * (Φ c k V - Φ c₀ 0 V) := by
+        sgn s * (Φ (c j) (k j) (h j) - Φ c₀ 0 (h j)) - 3 * e ≤
+          sgn s * (Φ (c j) (k j) V - Φ c₀ 0 V) := by
       intro V hV
-      have h7 : sgn s * Φ c k (h j) ≤ sgn s * Φ c k V := by
+      have h7 : sgn s * Φ (c j) (k j) (h j) ≤ sgn s * Φ (c j) (k j) V := by
         have h8 := hV.order
         cases s
         · rw [sgn_false, neg_one_mul, neg_one_mul, neg_le_neg_iff]
@@ -434,13 +439,12 @@ theorem startsNear (hK : KeepsRising) (hT : TestRises) (hL : LineExists) (hB : B
         · rw [if_neg hV, if_pos hV, mul_one, mul_one]
       rw [h8, hw]
       exact h7
-    have q4 : ∑' V, w V * (sgn s * (Φ c k V - Φ c₀ 0 V)) ≤ e * ∑' V, w V := by
+    have q4 : ∑' V, w V * (sgn s * (Φ (c j) (k j) V - Φ c₀ 0 V)) ≤ e * ∑' V, w V := by
       have h7 := hN₁ N n2
-      change |∑' h, _| ≤ _ at h7
       rw [onFronts_more y' y ρ l τ, atEnd_more y' y ρ Ψ l τ] at h7
-      have h8 : ∑' V, w V * (sgn s * (Φ c k V - Φ c₀ 0 V)) =
+      have h8 : ∑' V, w V * (sgn s * (Φ (c j) (k j) V - Φ c₀ 0 V)) =
           sgn s * ∑' V, boxWeight N (a / ρ) (b / ρ) V *
-            (onFront (place (Sum.elim y' y) ρ) ρ 0 g V * (Φ c k V - Φ c₀ 0 V)) := by
+            (onFront (place (Sum.elim y' y) ρ) ρ 0 g V * (Φ (c j) (k j) V - Φ c₀ 0 V)) := by
         rw [← tsum_mul_left]
         refine tsum_congr fun V ↦ ?_
         rw [hwV]
@@ -452,11 +456,12 @@ theorem startsNear (hK : KeepsRising) (hT : TestRises) (hL : LineExists) (hB : B
       rw [mul_assoc]
       exact mul_le_mul_of_nonneg_left q2 he.le
     have h7 := le_of_weight (bad := fun V ↦ ¬ StandsFor s N A' d B ρ (h j) V)
-      (u := fun V ↦ sgn s * (Φ c k V - Φ c₀ 0 V)) (u₀ := sgn s * (Φ c k (h j) - Φ c₀ 0 (h j)))
+      (u := fun V ↦ sgn s * (Φ (c j) (k j) V - Φ c₀ 0 V))
+      (u₀ := sgn s * (Φ (c j) (k j) (h j) - Φ c₀ 0 (h j)))
       (r := 3 * e) (e := e) (M := e) hw0 q1 (fun V ↦ ?_) ?_ (by linarith)
       (fun V hV ↦ hstand V (not_not.1 hV)) q3 q4 ((mul_pos hp hρ0).trans_le q2)
     · have h8 : |sgn s * ((pathMean (P j) (X j) y ρ τ l Ψ - pathMean (P' j) (X' j) y ρ τ l Ψ) -
-          (Φ c k (h j) - Φ c₀ 0 (h j)))| ≤ 2 * e := by
+          (Φ (c j) (k j) (h j) - Φ c₀ 0 (h j)))| ≤ 2 * e := by
         rw [abs_sgn_mul]
         have h9 := abs_le.1 m1
         have h10 := abs_le.1 m0
@@ -464,12 +469,12 @@ theorem startsNear (hK : KeepsRising) (hT : TestRises) (hL : LineExists) (hB : B
       have h9 := (abs_le.1 h8).2
       linarith
     · rw [abs_sgn_mul]
-      have h8 := hΦ01 c k hc hk V
+      have h8 := hΦ01 (c j) (k j) (hc j) (hk j) V
       have h9 := hΦ01 c₀ 0 hc₀ le_rfl V
       exact abs_le.2 ⟨by linarith [h8.1, h9.2], by linarith [h8.2, h9.1]⟩
     · refine (le_abs_self _).trans ?_
       rw [abs_sgn_mul]
-      have h8 := hΦ01 c k hc hk (h j)
+      have h8 := hΦ01 (c j) (k j) (hc j) (hk j) (h j)
       have h9 := hΦ01 c₀ 0 hc₀ le_rfl (h j)
       exact abs_le.2 ⟨by linarith [h8.1, h9.2], by linarith [h8.2, h9.1]⟩
   refine Metric.tendsto_nhds.2 fun ε hε ↦ ?_
@@ -479,6 +484,22 @@ theorem startsNear (hK : KeepsRising) (hT : TestRises) (hL : LineExists) (hB : B
   rw [sgn_false, neg_one_mul] at h2
   rw [Real.dist_eq, sub_zero]
   exact abs_lt.2 ⟨by linarith, by linarith⟩
+
+/-- At the scales of times that tend to infinity, fixed parameters are a special case. -/
+theorem weightsAlong_of_near {c k c₀ : ℝ} (hW : WeightsNear c k c₀) {T : ℕ → ℝ}
+    (hT : Tendsto T atTop atTop) : WeightsAlong T (fun _ ↦ c) (fun _ ↦ k) c₀ := by
+  intro m a b τ S _ _ y f l Ψ hab hL hf hτ hl hΨ ε hε
+  obtain ⟨ρ₀, h⟩ := hW m a b τ y f l Ψ hab hL hf hτ hl hΨ ε hε
+  exact ((tendsto_scale hT).eventually_ge_atTop ρ₀).mono fun j hj ↦ h (scale (T j)) hj
+
+/-- **Every start of linear growth, against one exclusion process**, for fixed parameters `c` and
+`k`: see `startsAlong`. -/
+theorem startsNear (hK : KeepsRising) (hT : TestRises) (hL : LineExists) (hB : BoxesFollow.{0})
+    {c k c₀ : ℝ} (hc : 0 ≤ c) (hk : 0 ≤ k) (hc₀ : 0 ≤ c₀) (hW : WeightsNear c k c₀)
+    {limit : C(ℝ, ℝ) → (n : ℕ) → (Fin n → ℝ × ℝ) → ProbabilityMeasure (Fin n → ℝ)}
+    (H : HasLimit 0 {(c₀, 0)} limit) : StartsNear c k c₀ := fun m f _ h hconv ↦
+  startsAlong hK hT hL hB (fun _ ↦ hc) (fun _ ↦ hk) hc₀ (weightsAlong_of_near hW hconv.times) H
+    m f h hconv
 
 /-- **Every start of linear growth, relative to `ExclusionLimit`**: window moves do not change the
 means. -/

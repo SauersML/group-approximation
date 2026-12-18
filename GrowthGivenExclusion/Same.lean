@@ -13,7 +13,8 @@ have the same limits of the means of products of increasing test functions, one 
 rescaled heights at finitely many places and times are a random point of `J × S → ℝ`, with `J` the
 set of the times and `S` the set of the places (`point`).  For the exclusion process its law
 converges (`exists_limit_law`).  Products of increasing test functions determine the limit of the
-law (`lawOfFixedStart`), so the law for `c` and `k` has the same limit (`hasLimit_of_near`).
+law (`lawOfFixedStart`), so the law for `c` and `k` has the same limit (`hasLimit_of_near`).  In
+this argument `c` and `k` may change with the time (`LimitAlong`, `limitAlong`).
 `hasLimit_of` is the case `c₀ = c` for all `c` at once, relative to `ExclusionLimit`. -/
 
 set_option autoImplicit false
@@ -242,16 +243,27 @@ open Same
 
 /-! ### The same limit for another rule -/
 
-/-- **Relative to the limit of one exclusion process**, with the parameter `c₀`.  If the rule with
-the parameters `c` and `k` has the same limits of the means of test functions, from every start of
-linear growth, then it has the same limit law. -/
-theorem hasLimit_of_near {c k c₀ : ℝ}
+/-- `limit` is the limit law along the times `T j` for the rules with the rates `1 + c j`, `c j` and
+`k j`, which may change with the time.  For fixed rates and all sequences of times this is
+`HasLimit`. -/
+def LimitAlong (m : ℕ) (T c k : ℕ → ℝ)
+    (limit : C(ℝ, ℝ) → (n : ℕ) → (Fin n → ℝ × ℝ) → ProbabilityMeasure (Fin n → ℝ)) : Prop :=
+  ∀ (f : C(ℝ, ℝ)) (h : ℕ → Front), StartsConverge T h f →
+    ∀ (n : ℕ) (pts : Fin n → ℝ × ℝ), (∀ i, 0 < (pts i).2) →
+      ∀ (Ω : ℕ → Type) (_ : ∀ j, MeasurableSpace (Ω j)) (P : ∀ j, Measure (Ω j))
+        (X : ∀ j, ℝ≥0 → Ω j → Front), (∀ j, GrowsFrom (P j) m (c j) (k j) (h j) (X j)) →
+        ∀ g : BoundedContinuousFunction (Fin n → ℝ) ℝ,
+          Tendsto (fun j ↦ ∫ ω, g (fun i ↦ rescaled (T j) (fun t ↦ X j t ω) (pts i)) ∂(P j)) atTop
+            (𝓝 (∫ z, g z ∂(limit f n pts : Measure (Fin n → ℝ))))
+
+/-- **Relative to the limit of one exclusion process**, with the parameter `c₀`.  If the rules with
+the parameters `c j` and `k j` have the same limits of the means of test functions, from every start
+of linear growth, then they have the same limit law. -/
+theorem limitAlong {T c k : ℕ → ℝ} {c₀ : ℝ}
     {limit : C(ℝ, ℝ) → (n : ℕ) → (Fin n → ℝ × ℝ) → ProbabilityMeasure (Fin n → ℝ)}
-    (H : HasLimit 0 {(c₀, 0)} limit) (hc₀ : 0 ≤ c₀) (hS : StartsNear c k c₀) (hE : LineExists)
-    (m : ℕ) : HasLimit m {(c, k)} limit := by
-  intro q hq f T h hconv n pts hpts Ω mΩ P X hX g
-  obtain rfl : q = (c, k) := hq
-  change ∀ j, GrowsFrom (P j) m c k (h j) (X j) at hX
+    (H : HasLimit 0 {(c₀, 0)} limit) (hc₀ : 0 ≤ c₀) (hS : StartsAlong T c k c₀) (hE : LineExists)
+    (m : ℕ) : LimitAlong m T c k limit := by
+  intro f h hconv n pts hpts Ω mΩ P X hX g
   haveI hP : ∀ j, IsProbabilityMeasure (P j) := fun j ↦ (hX j).prob
   rcases Nat.eq_zero_or_pos n with hn | hn
   · -- no place at all
@@ -298,7 +310,7 @@ theorem hasLimit_of_near {c k c₀ : ℝ}
     refine ⟨Eventually.of_forall fun j ↦
       ⟨integrable_product hF' (L j), integrable_product hF' (L' j)⟩, ?_⟩
     obtain ⟨l, Ψ, hl, hΨ, e⟩ := exists_list r t F ht hF'
-    refine (hS m f T h hconv y (t 0) l Ψ (ht0 0) hl hΨ Ω Ω' mΩ mΩ' P P' X X' hX
+    refine (hS m f h hconv y (t 0) l Ψ (ht0 0) hl hΨ Ω Ω' mΩ mΩ' P P' X X' hX
       hX').congr' ?_
     filter_upwards [hconv.times.eventually_gt_atTop 0] with j hj
     exact congrArg₂ (· - ·)
@@ -336,6 +348,18 @@ theorem hasLimit_of_near {c k c₀ : ℝ}
   have e3 := tendsto_nhds_unique (a2.congr e2) a3
   rw [← e3]
   exact a1.congr e1
+
+/-- **Relative to the limit of one exclusion process**, with the parameter `c₀`.  If the rule with
+the parameters `c` and `k` has the same limits of the means of test functions, from every start of
+linear growth, then it has the same limit law. -/
+theorem hasLimit_of_near {c k c₀ : ℝ}
+    {limit : C(ℝ, ℝ) → (n : ℕ) → (Fin n → ℝ × ℝ) → ProbabilityMeasure (Fin n → ℝ)}
+    (H : HasLimit 0 {(c₀, 0)} limit) (hc₀ : 0 ≤ c₀) (hS : StartsNear c k c₀) (hE : LineExists)
+    (m : ℕ) : HasLimit m {(c, k)} limit := by
+  intro q hq f T h hconv
+  obtain rfl : q = (c, k) := hq
+  exact limitAlong (T := T) (c := fun _ ↦ c) (k := fun _ ↦ k) H hc₀ (fun m f h ↦ hS m f T h) hE m
+    f h hconv
 
 /-- **Relative to `ExclusionLimit`.**  If window moves do not change the limits of the means of test
 functions, from every start of linear growth, then they do not change the limit law. -/
