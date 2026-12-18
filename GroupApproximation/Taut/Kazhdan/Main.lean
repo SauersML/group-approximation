@@ -16,6 +16,9 @@ Every torsion-free cocompact lattice in `Sp(n,1)`, `2 ≤ n`, has Kazhdan's prop
 inherit it by D. Kazhdan. Here the first part comes from an inequality for the second derivatives of
 one function (`IsGapData.gap`, `exists_fixed`), and the second part from the representation induced
 from the lattice (`hasKazhdanPropertyT_of_exists_fixed`).
+
+The method is known: N. Mok (1995) and P. Pansu (1998) deduced property (T) from identities of this
+kind. The references are in the file `Gap`.
 -/
 
 open MeasureTheory
@@ -28,7 +31,8 @@ universe w
 /-- **Property (T) of `Sp(n,1)`, `2 ≤ n`.** There are a compact set `K` and a constant `C` such that
 for every strongly continuous representation by isometries of a real Hilbert space, a vector that is
 moved by at most `s` by the elements of `K` has a fixed vector at distance at most `C s`.
-The property is due to D. Kazhdan, and that `Sp(n,1)` has it to B. Kostant. -/
+The property is due to D. Kazhdan, and that `Sp(n,1)` has it to B. Kostant. N. Mok and P. Pansu
+deduced it from identities of the kind used here. -/
 theorem kazhdan_Sp_n_1 {n : ℕ} (hn : 2 ≤ n) :
     ∃ (K : Set (hypGroup ℍ[ℝ] n)) (C : ℝ), IsCompact K ∧ 0 ≤ C ∧
       ∀ (H : Type w) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
