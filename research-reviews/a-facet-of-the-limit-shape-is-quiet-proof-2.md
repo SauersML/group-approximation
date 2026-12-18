@@ -78,5 +78,7 @@ Section 3, since most choices meet there. I found nothing wrong in it.
 
 ## Names and versions on main
 
-- `a-facet-of-the-limit-shape-is-quiet`: sha256 `1ea231e124f91f8b05921e17f11488a0891162f9c29adb7f91e0de435a847ef4`
+- `a-facet-of-the-limit-shape-is-quiet`: sha256 `0189a041dc604b1ebca8f3a783e42698b0d11637f6a369f5b6b4adb563ba4aaa`
 - `a-facet-of-the-limit-shape-is-quiet-proof`: sha256 `a14c01564f560ca12971d3d7e285270bd9233de8d7902b0dcd1be6da21398155`
+
+On 18 December 2026 the page `a-facet-of-the-limit-shape-is-quiet` got a paragraph on the nearest statement in the plane, under "What was known". The theorem and its proof were not changed. This reviewer has not read the paragraph.

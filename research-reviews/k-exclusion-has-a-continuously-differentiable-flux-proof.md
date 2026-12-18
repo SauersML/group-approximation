@@ -96,10 +96,12 @@ Not checked: the lemma numbers in Part V of Armstrong and Bou-Rabee, and what th
 ## Names and versions on main
 
 - `k-exclusion-has-a-continuously-differentiable-flux`: sha256 `bf8fe833a2b1fe37be49deb2296c1f56c6c71e0e5a1dcabcfb695d76cf7919c6`
-- `k-exclusion-has-a-continuously-differentiable-flux-proof`: sha256 `b80afc695aab52b0c48381b60c17413cd9ed2fdebfee88a76cd01d2bcd493bf4`
+- `k-exclusion-has-a-continuously-differentiable-flux-proof`: sha256 `c1d32b8eaf30b34f25613763d1a6a17bfb852014fc107dd1bb5d6340b38f55b1`
 
 After that one sentence on `k-exclusion-has-a-continuously-differentiable-flux` was changed: all four readers' reports are in this repository now.
 
 On 18 December 2026 pages named here got small changes: credits and exact places in the literature on the two pages about the flux of K-exclusion; wordings asked for by later readers on the page on roughness; five half sentences on the page on almost every density, one of which replaces a wrong reason in Section 4; one word on the page on the exponent; and, for the question about rings with one step out, a section on attempts. No theorem was changed. This reviewer has not read these lines, unless it says so above.
 
 On 18 December 2026 pages named here got small changes: credits on the pages about the flux and the exact order of K-exclusion; and a sentence saying that the short proof of strict concavity is now also proved in Lean. No theorem was changed. This reviewer has not read these lines, unless it says so above.
+
+On 18 December 2026 half-sentences were added to `k-exclusion-has-a-continuously-differentiable-flux-proof`, `k-exclusion-is-rough-at-every-density-proof` and `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`, as far as they are listed here: for which deviations a tail bound is used, how a count works if a way meets several squares on one level, what "tiny" means for short pieces, which page is quoted for the row in equilibrium, and in which order the constants are chosen. No theorem and no step was changed. This reviewer has not read these lines, unless it says so above.

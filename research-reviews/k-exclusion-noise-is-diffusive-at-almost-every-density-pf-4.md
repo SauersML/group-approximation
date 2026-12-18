@@ -78,5 +78,7 @@ It needs a density with `f'' ≠ 0`. **For `2 <= K` no such density is known.** 
 ## Names and versions on main
 
 - `k-exclusion-noise-is-diffusive-at-almost-every-density`: sha256 `586ed949c3df018d1734b73a636cdfa3afaf07b75b8a6611651581c77b755929`
-- `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: sha256 `255d720ebff2a165cbf7bea6690c611aaf2e84cac33a5cba66e805b860ef9ebb`
-- `k-exclusion-is-rough-at-every-density-proof`: sha256 `bd3014ab8f928907d4d2a9997820f93322e283010ea2e5fbfde5040a66494224`
+- `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: sha256 `7e8fc8f9cad7b22192dac9935480786fbcdd63299a8f5a00509ff2c6179f3520`
+- `k-exclusion-is-rough-at-every-density-proof`: sha256 `da91e6c92b9ca3c4f003c2a52f31e9cca1aceaac752b6486f1857d4bf3cf928e`
+
+On 18 December 2026 half-sentences were added to `k-exclusion-has-a-continuously-differentiable-flux-proof`, `k-exclusion-is-rough-at-every-density-proof` and `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`, as far as they are listed here: for which deviations a tail bound is used, how a count works if a way meets several squares on one level, what "tiny" means for short pieces, which page is quoted for the row in equilibrium, and in which order the constants are chosen. No theorem and no step was changed. This reviewer has not read these lines, unless it says so above.

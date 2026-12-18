@@ -71,10 +71,12 @@ Still not checked: Section 5, [F], [N], and [R] beyond what is used here.
 ## Names and versions on main
 
 - `k-exclusion-noise-is-diffusive-at-almost-every-density`: sha256 `586ed949c3df018d1734b73a636cdfa3afaf07b75b8a6611651581c77b755929`
-- `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: sha256 `255d720ebff2a165cbf7bea6690c611aaf2e84cac33a5cba66e805b860ef9ebb`
+- `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: sha256 `7e8fc8f9cad7b22192dac9935480786fbcdd63299a8f5a00509ff2c6179f3520`
 
 On 18 December 2026 two half sentences were added in Step 3 of `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: that prices of at most `Cr` may be assumed for all kinds of blocks, and that a place with more than `Cx^3 ℓ` rings in a time `Cx^3 ℓ` counts as a fault. Both were proposed at the end of `research-reviews/k-exclusion-noise-is-diffusive-at-almost-every-density-pf-2.md`. No number changes, and nothing else in the proof was touched.
 
 On 18 December 2026 pages named here got small changes: credits and exact places in the literature on the two pages about the flux of K-exclusion; wordings asked for by later readers on the page on roughness; five half sentences on the page on almost every density, one of which replaces a wrong reason in Section 4; one word on the page on the exponent; and, for the question about rings with one step out, a section on attempts. No theorem was changed. This reviewer has not read these lines, unless it says so above.
 
 On 18 December 2026 a gap was closed in Section 2 of `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: a comparison of slopes was claimed for all lengths, and for lengths near the time `T` its reason fails. Only bounded powers of `log T` are used now. The gap was on this page from 17 December, 23:40, on. In Section 0 (c) of the same page one bound serves for all lengths now, and in Step 4 of `k-exclusion-is-rough-at-every-density-proof` a sentence on slopes claims less, only up to a fixed share of `T`, which is all that is used there. No theorem was changed. This reviewer has not read these lines, unless it says so above.
+
+On 18 December 2026 half-sentences were added to `k-exclusion-has-a-continuously-differentiable-flux-proof`, `k-exclusion-is-rough-at-every-density-proof` and `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`, as far as they are listed here: for which deviations a tail bound is used, how a count works if a way meets several squares on one level, what "tiny" means for short pieces, which page is quoted for the row in equilibrium, and in which order the constants are chosen. No theorem and no step was changed. This reviewer has not read these lines, unless it says so above.
