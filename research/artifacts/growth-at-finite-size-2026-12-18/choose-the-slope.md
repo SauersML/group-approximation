@@ -4,7 +4,7 @@
 
 *"The plan" is `research/artifacts/one-constant-at-every-parting-plan-2026-12-17.md`; its form for general prices is not in this repository. In this copy a section with a plan is left out, and for the proof of Lemma 1 there is a pointer to the page of this repository where it stands.*
 
-**The question.** The plan in its first form assumes that the speed `v` has a second derivative at the slope `u` that is not 0. For the double move (`e > 0`) no such slope is known. Whether the bend is regular at *every* slope is open and not pursued here.
+**The question.** The plan in its first form assumes that the speed `v` has a second derivative at the slope `u` that is not 0. For the double move (`e > 0`) we know of no such slope. Whether the bend is regular at *every* slope is open and not pursued here.
 
 **The idea.** *One slope is enough, and we may choose it.* The bend is a measure on the slopes. Zoom into it, and each time go on with a piece that carries about its fair share of the bend and has bend on both sides. This is always possible. The only obstacle is a piece that carries almost everything on many scales, that is, nearly a corner; and corners are excluded by the noise.
 

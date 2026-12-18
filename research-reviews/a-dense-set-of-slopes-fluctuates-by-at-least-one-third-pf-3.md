@@ -26,5 +26,7 @@ For COR3LINE, if you like: "One of the two has read Corollary 3 and its proof as
 
 ## Names and versions on main
 
-- `a-dense-set-of-slopes-fluctuates-by-at-least-one-third`: sha256 `b3d296c8eb3af4be585f42438849b06e142ce0c2589732c500408e6c04afe31c`
+- `a-dense-set-of-slopes-fluctuates-by-at-least-one-third`: sha256 `1176ff46b7d96a2d9f093ca1533d6ebfcc975c11c7ba7dc7001effc459222cfd`
 - `a-dense-set-of-slopes-fluctuates-by-at-least-one-third-pf`: sha256 `708c07bcf38207ba53f04087a1d6a74ade06583b46c4e9ef21497a8d9259db80`
+
+Later on 18 December 2026 `order-preserving-growth-has-one-law` got one more paragraph in "Attempts", on rings with one step taken out, and one wording on `a-dense-set-of-slopes-fluctuates-by-at-least-one-third` was changed ("we know of no such slope"). No theorem was changed. This reviewer has not read these lines.
