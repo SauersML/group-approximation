@@ -55,7 +55,9 @@ This reading is of an earlier version, and the numbers (4), (5), (6) and (F) are
 
 ## Names and versions on main
 
-- `at-curved-slopes-heights-fluctuate-by-one-third-exactly`: sha256 `2ef5d200600665ca89b95272bfeec3e9164dc83cc1696aef5a1073e868861de5`
+- `at-curved-slopes-heights-fluctuate-by-one-third-exactly`: sha256 `8f85b9ae7af6a3b054f7da24b6f6395aa8b7261e7b32f1bc15ec765526bc5499`
 - `at-curved-slopes-heights-fluctuate-by-one-third-exactly-pf`: sha256 `4b51ea96bd92cb4b3493edcf1b59c4acb46479239d932b5042fbba786fc5bc58`
 
 Later on 17 December 2026 the title, part 3 (wedges), the credits and the status lines of the claim page were changed, and in the proof a sentence under [B], one on the order of the constants, and the status line. The steps of the proof are the same. Another AI agent, who had no part in the work, had read both pages line by line, found the proof right given the pages it quotes, and asked for these wordings; they were put in after that reading. This reviewer has not read the changes.
+
+Late on 17 December 2026 the credits for `e = 0` on the claim page were widened: they cover jumps in one direction, too, and name Landon and Sosoe for the tails. This reviewer has not read this change.

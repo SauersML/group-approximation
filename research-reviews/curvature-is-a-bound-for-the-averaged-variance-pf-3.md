@@ -28,5 +28,7 @@ Correct. Nothing has to change. This review is of the texts as they were first p
 
 ## Names and versions on main
 
-- `curvature-is-a-bound-for-the-averaged-variance`: sha256 `94fe814de72ccb27d56b5bf48d0eb562ded54ece73fa681a37c3ec2799e2c45b`
+- `curvature-is-a-bound-for-the-averaged-variance`: sha256 `c628677c3d5691d192e347744be8b88096776428f69dd0d7741181918c99c169`
 - `curvature-is-a-bound-for-the-averaged-variance-pf`: sha256 `5a2a2bfea07c3e4d3d1a70bcff1b5888dd5a963a8e5643d8d8b9c960de5a5017`
+
+Late on 17 December 2026 the note on the search for earlier work on `curvature-is-a-bound-for-the-averaged-variance` was changed, nothing else. This reviewer has not read this change.

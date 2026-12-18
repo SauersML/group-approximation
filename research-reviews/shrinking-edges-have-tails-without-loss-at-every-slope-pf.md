@@ -35,7 +35,9 @@ The line to repair and the smaller remarks are in the text on main. Since this r
 
 ## Names and versions on main
 
-- `shrinking-edges-have-tails-without-loss-at-every-slope`: sha256 `532f4d151d966c626e854ef85726461b005fca1b6cb8b101345c7e702e4b0ca3`
-- `shrinking-edges-have-tails-without-loss-at-every-slope-pf`: sha256 `1d0ce54a2f0e9b4a488266d6e1b69cedd35d1898189d51ca809f47f11df8e1c7`
+- `shrinking-edges-have-tails-without-loss-at-every-slope`: sha256 `3ab25015ce5dc798e9f1f57eac6f90bd6d19d47b38ea014aeb5a24762391c627`
+- `shrinking-edges-have-tails-without-loss-at-every-slope-pf`: sha256 `c930f7dd5eca9ff171903cc347ce1a7d4474b55067a916367b9a393c059dad9a`
 
 Later on 17 December 2026 the credits and the line on the search were changed on the claim page. The statement and the proof are the same. This reviewer has not read the changes.
+
+Late on 17 December 2026 the claim page got a first paragraph on what is claimed and what was known, and wider credits for `e = 0`; in the last step of the proof the tilt is named and half a sentence covers the case `S >= c_1T`. The statement is the same. This reviewer has not read these changes.
