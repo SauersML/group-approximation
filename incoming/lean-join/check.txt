@@ -1,7 +1,8 @@
-# lean-join, 2026-12-18T01:56Z: The orientals in the statement of the conjecture: they exist and are determined
+# lean-join, 2026-12-18T02:00Z: The orientals in the statement of the conjecture: they exist and are determined
 GroupApproximation.StrictCat.Poly.AtomsFree Simpson.DirCx.existsUnique_below
 GroupApproximation.StrictCat.Poly.PolyNerve Simpson.DirCx.isPolygraph_nu Simpson.Polygraph.nuMap_trans Simpson.Polygraph.nuMap_cofibration Simpson.Polygraph.orientals Simpson.Polygraph.toNerve_naturality
 GroupApproximation.StrictCat.Poly.OrientalsUnique GeneralSimpson.NUCat.IsPolygraph.hom_ext GeneralSimpson.IsOrientals.iso_table GeneralSimpson.IsOrientals.iso_unique
 GroupApproximation.StrictCat.Poly.OrientalsTable GeneralSimpson.isCell_iff_table GeneralSimpson.table_cut GeneralSimpson.table_comp GeneralSimpson.table_simplexAtom
 GroupApproximation.StrictCat.Poly.OrientalsExist GeneralSimpson.isOrientals GeneralSimpson.exists_isOrientals
 GroupApproximation.StrictCat.Poly.AnyOrientals GeneralSimpson.exists_isRightAdjoint_of_iso GeneralSimpson.conjecture641IsFalse_of
+GroupApproximation.StrictCat.Poly.PolyNerveOut Simpson.Polygraph.isIso_toNerve_out Simpson.Polygraph.nerveOfCat_hom
