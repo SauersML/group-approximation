@@ -383,7 +383,7 @@ theorem tendsto_of_curry {τ ν : Type*} {lT : Filter τ} {lN : Filter ν} [lN.N
 
 /-- **Limits of `J` give limits of correlations.**  For each `T` and `N` let `L T N` be a list of
 `n` entries `(H, H', t)`, and let `G T N`, `G' T N` be two last functions.  Suppose that for each
-choice `w` of one function from each entry `c T * J` is close to `j w`, or to `j' w` with `G'` in
+choice `w` of one function from each entry `c T N * J` is close to `j w`, or to `j' w` with `G'` in
 the place of `G`, for late `T` and then late `N`.  Then the correlation of the differences, if it
 has limits `Φ T` in `N`, converges in `T` to the sum of the numbers `j w - j' w` with signs. -/
 theorem tendsto_diff {τ ν : Type*} {lT : Filter τ} {lN : Filter ν} [lN.NeBot] {Ω I I' : ν → Type*}
@@ -396,21 +396,21 @@ theorem tendsto_diff {τ ν : Type*} {lT : Filter τ} {lN : Filter ν} [lN.NeBot
     {G G' : τ → ∀ N, Ω N → ℝ} (hG : ∀ T N, Bdd (G T N)) (hG' : ∀ T N, Bdd (G' T N))
     (hGa : ∀ T N, Summable fun x ↦ 1 * (G T N x - a N x))
     (hGa' : ∀ T N, Summable fun x ↦ 1 * (G' T N x - a N x))
-    {c Φ : τ → ℝ} {j j' : List Bool → ℝ}
-    (hφ : ∀ᶠ T in lT, Tendsto (fun N ↦ c T *
+    {c : τ → ν → ℝ} {Φ : τ → ℝ} {j j' : List Bool → ℝ}
+    (hφ : ∀ᶠ T in lT, Tendsto (fun N ↦ c T N *
       ∑' x, Sign.chain (R N).gen (diff (L T N)) (G T N - G' T N) x) lN (𝓝 (Φ T)))
-    (hj : ∀ w ∈ words n, Tendsto (fun p : τ × ν ↦ c p.1 *
+    (hj : ∀ w ∈ words n, Tendsto (fun p : τ × ν ↦ c p.1 p.2 *
       J (fun _ ↦ 1) (a p.2) (R p.2).gen (pick w (L p.1 p.2)) (G p.1 p.2)) (lT.curry lN) (𝓝 (j w)))
-    (hj' : ∀ w ∈ words n, Tendsto (fun p : τ × ν ↦ c p.1 *
+    (hj' : ∀ w ∈ words n, Tendsto (fun p : τ × ν ↦ c p.1 p.2 *
       J (fun _ ↦ 1) (a p.2) (R p.2).gen (pick w (L p.1 p.2)) (G' p.1 p.2)) (lT.curry lN)
         (𝓝 (j' w))) :
     Tendsto Φ lT (𝓝 ((words n).map fun w ↦ sign w * (j w - j' w)).sum) := by
   have h1 : Tendsto (fun p : τ × ν ↦ ((words n).map fun w ↦ sign w *
-      (c p.1 * J (fun _ ↦ 1) (a p.2) (R p.2).gen (pick w (L p.1 p.2)) (G p.1 p.2) -
-        c p.1 * J (fun _ ↦ 1) (a p.2) (R p.2).gen (pick w (L p.1 p.2)) (G' p.1 p.2))).sum)
+      (c p.1 p.2 * J (fun _ ↦ 1) (a p.2) (R p.2).gen (pick w (L p.1 p.2)) (G p.1 p.2) -
+        c p.1 p.2 * J (fun _ ↦ 1) (a p.2) (R p.2).gen (pick w (L p.1 p.2)) (G' p.1 p.2))).sum)
       (lT.curry lN) (𝓝 ((words n).map fun w ↦ sign w * (j w - j' w)).sum) :=
     tendsto_list_sum (words n) fun w hw ↦ ((hj w hw).sub (hj' w hw)).const_mul (sign w)
-  have h2 : Tendsto (fun p : τ × ν ↦ c p.1 *
+  have h2 : Tendsto (fun p : τ × ν ↦ c p.1 p.2 *
       ∑' x, Sign.chain (R p.2).gen (diff (L p.1 p.2)) (G p.1 p.2 - G' p.1 p.2) x)
       (lT.curry lN) (𝓝 ((words n).map fun w ↦ sign w * (j w - j' w)).sum) := by
     refine h1.congr fun p ↦ ?_
@@ -447,11 +447,11 @@ the differences `H - H'` and those in the list `L`, the last one is `G - G'`.
 * `hL`: all functions at the times are bounded, and equal to `1` where `a` is not `0`, up to
   something summable.
 * `hG`, `hG'`, `hGa`, `hGa'`: `G` and `G'` are bounded and equal to `a` up to something summable.
-* `hf`, `hg`, `hM`: the first and the last difference are square summable, and `|c T|` times the
+* `hf`, `hg`, `hM`: the first and the last difference are square summable, and `|c T N|` times the
   product of their norms is at most `M` for late `T` and then late `N`.
 * `hφ`: for each `k` in `[0, 1]` the correlation of the mixture has the limit `Φ T k` in `N`.
 * `hj`, `hj'`: for each `k` in some interval `[0, k₁]` and each choice `w` of the test functions,
-  `c T * J` is close to `j w`, or `j' w`, for late `T` and then late `N`.  This does not depend on
+  `c T N * J` is close to `j w`, or `j' w`, for late `T` and then late `N`.  This does not depend on
   `k`.
 
 Then `Φ T k` converges in `T` for all `k` in `[0, 1]`, to the same limit. -/
@@ -479,21 +479,21 @@ theorem tendsto_of_small_tests {τ ν : Type*} {lT : Filter τ} {lN : Filter ν}
       Factor (fun _ ↦ 1) (a N) p.1 ∧ Factor (fun _ ↦ 1) (a N) p.2.1)
     {G G' : τ → ∀ N, Ω N → ℝ} (hG : ∀ T N, Bdd (G T N)) (hG' : ∀ T N, Bdd (G' T N))
     (hGa : ∀ T N, Summable fun x ↦ 1 * (G T N x - a N x))
-    (hGa' : ∀ T N, Summable fun x ↦ 1 * (G' T N x - a N x)) {c : τ → ℝ}
+    (hGa' : ∀ T N, Summable fun x ↦ 1 * (G' T N x - a N x)) {c : τ → ν → ℝ}
     (hf : ∀ T N, Summable fun x ↦ (H T N - H' T N) x ^ 2)
     (hg : ∀ T N, Summable fun x ↦ (G T N - G' T N) x ^ 2)
-    (hM : ∀ᶠ T in lT, ∀ᶠ N in lN, |c T| *
+    (hM : ∀ᶠ T in lT, ∀ᶠ N in lN, |c T N| *
       (√(∑' x, (H T N - H' T N) x ^ 2) * √(∑' x, (G T N - G' T N) x ^ 2)) ≤ M)
     {Φ : τ → ℝ → ℝ}
-    (hφ : ∀ᶠ T in lT, ∀ k ∈ Set.Icc (0 : ℝ) 1, Tendsto (fun N ↦ c T *
+    (hφ : ∀ᶠ T in lT, ∀ k ∈ Set.Icc (0 : ℝ) 1, Tendsto (fun N ↦ c T N *
       ∑' x, Sign.chain ((A N).blend (B N) k).gen (diff ((H T N, H' T N, t T N) :: L T N))
         (G T N - G' T N) x) lN (𝓝 (Φ T k)))
     {j j' : List Bool → ℝ} (hk₁ : 0 < k₁)
-    (hj : ∀ k ∈ Set.Icc (0 : ℝ) k₁, ∀ w ∈ words (n + 1), Tendsto (fun p : τ × ν ↦ c p.1 *
+    (hj : ∀ k ∈ Set.Icc (0 : ℝ) k₁, ∀ w ∈ words (n + 1), Tendsto (fun p : τ × ν ↦ c p.1 p.2 *
       J (fun _ ↦ 1) (a p.2) ((A p.2).blend (B p.2) k).gen
         (pick w ((H p.1 p.2, H' p.1 p.2, t p.1 p.2) :: L p.1 p.2)) (G p.1 p.2))
         (lT.curry lN) (𝓝 (j w)))
-    (hj' : ∀ k ∈ Set.Icc (0 : ℝ) k₁, ∀ w ∈ words (n + 1), Tendsto (fun p : τ × ν ↦ c p.1 *
+    (hj' : ∀ k ∈ Set.Icc (0 : ℝ) k₁, ∀ w ∈ words (n + 1), Tendsto (fun p : τ × ν ↦ c p.1 p.2 *
       J (fun _ ↦ 1) (a p.2) ((A p.2).blend (B p.2) k).gen
         (pick w ((H p.1 p.2, H' p.1 p.2, t p.1 p.2) :: L p.1 p.2)) (G' p.1 p.2))
         (lT.curry lN) (𝓝 (j' w))) :
@@ -517,7 +517,7 @@ theorem tendsto_of_small_tests {τ ν : Type*} {lT : Filter τ} {lN : Filter ν}
     obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hq
     exact hL0 T N p hp
   · filter_upwards [hφ] with T h1 k hk
-    refine (h1 k hk).congr fun N ↦ congrArg (fun z ↦ c T * z) (tsum_congr fun x ↦ ?_)
+    refine (h1 k hk).congr fun N ↦ congrArg (fun z ↦ c T N * z) (tsum_congr fun x ↦ ?_)
     exact chain_eq_later (hT T N k) (diff (L T N)) (hb T N) (H T N - H' T N) (t T N) x
   · intro k hk
     have hk1 : k ∈ Set.Icc (0 : ℝ) 1 := ⟨hk.1, hk.2.trans (min_le_right _ _)⟩

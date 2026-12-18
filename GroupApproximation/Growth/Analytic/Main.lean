@@ -46,6 +46,6 @@ theorem chainComparison : ChainComparison.{u, w} := by
 /-- A limit for small `k` is the limit for all `k` in `[0, 1]`. -/
 theorem fromSmallToAll : FromSmallToAll.{u, v, w} := by
   intro τ ν lT lN _ _ H _ _ _ A B D ε C K k₁ c f g s φ a hε hC h hs hK hφ hk₁ ha
-  exact tendsto_of_energyBounds hε hC h hs hK hφ hk₁ ha
+  exact tendsto_of_energyBounds (c := fun T _ ↦ c T) hε hC h hs hK hφ hk₁ ha
 
 end GroupApproximation.Growth.Analytic

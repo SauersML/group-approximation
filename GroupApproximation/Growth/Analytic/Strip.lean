@@ -90,24 +90,24 @@ several times. -/
 theorem tendsto_of_energyBounds {τ ν : Type*} {lT : Filter τ} {lN : Filter ν} [lT.NeBot] [lN.NeBot]
     {H : ν → Type*} [∀ N, NormedAddCommGroup (H N)] [∀ N, InnerProductSpace ℂ (H N)]
     [∀ N, CompleteSpace (H N)] {A B : ∀ N, H N →L[ℂ] H N} {D : ∀ N, H N → ℝ} {ε C K k₁ : ℝ}
-    {c : τ → ℝ} {f g : τ → ∀ N, H N} {s : τ → ∀ N, List (ℝ × (H N →L[ℂ] H N))}
+    {c : τ → ν → ℝ} {f g : τ → ∀ N, H N} {s : τ → ∀ N, List (ℝ × (H N →L[ℂ] H N))}
     {φ : τ → ℝ → ℂ} {a : ℂ} (hε : 0 < ε) (hC : 0 < C)
     (h : ∀ N, EnergyBounds (A N) (B N) (D N) ε C) (hs : ∀ T N, ∀ p ∈ s T N, 0 ≤ p.1)
     (hK : ∀ᶠ T in lT, ∀ᶠ N in lN,
-      |c T| * (‖f T N‖ * (((s T N).map fun p ↦ ‖p.2‖).prod * ‖g T N‖)) ≤ K)
+      |c T N| * (‖f T N‖ * (((s T N).map fun p ↦ ‖p.2‖).prod * ‖g T N‖)) ≤ K)
     (hφ : ∀ᶠ T in lT, ∀ k ∈ Icc (0 : ℝ) 1,
-      Tendsto (fun N ↦ (c T : ℂ) * inner ℂ (f T N) (evolve (mix (A N) (B N) k) (s T N) (g T N)))
+      Tendsto (fun N ↦ (c T N : ℂ) * inner ℂ (f T N) (evolve (mix (A N) (B N) k) (s T N) (g T N)))
         lN (𝓝 (φ T k)))
     (hk₁ : 0 < k₁) (ha : ∀ k ∈ Icc (0 : ℝ) k₁, Tendsto (fun T ↦ φ T k) lT (𝓝 a)) :
     ∀ k ∈ Icc (0 : ℝ) 1, Tendsto (fun T ↦ φ T k) lT (𝓝 a) := by
   refine tendsto_of_small (isOpen_strip (ε / C)) (isPreconnected_strip (ε / C))
     (fun k hk ↦ ofReal_mem_strip (div_pos hε hC) hk)
-    (F := fun T N k ↦ (c T : ℂ) * inner ℂ (f T N) (evolve (mix (A N) (B N) k) (s T N) (g T N)))
+    (F := fun T N k ↦ (c T N : ℂ) * inner ℂ (f T N) (evolve (mix (A N) (B N) k) (s T N) (g T N)))
     (C := K) ?_ hφ hk₁ ha
   filter_upwards [hK] with T hT
   filter_upwards [hT] with N hN
-  have hd := differentiable_correlation (A N) (B N) (s T N) (c T : ℂ) (f T N) (g T N)
+  have hd := differentiable_correlation (A N) (B N) (s T N) (c T N : ℂ) (f T N) (g T N)
   exact ⟨hd.differentiableOn, fun z hz ↦
-    (norm_correlation_le hC (h N) (hs T N) (c T) (f T N) (g T N) hz).trans hN⟩
+    (norm_correlation_le hC (h N) (hs T N) (c T N) (f T N) (g T N) hz).trans hN⟩
 
 end GroupApproximation.Growth.Analytic

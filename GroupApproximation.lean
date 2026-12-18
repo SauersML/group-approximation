@@ -6263,6 +6263,7 @@ import GroupApproximation.Growth.Analytic.Chains
 import GroupApproximation.Growth.Analytic.Clocks
 import GroupApproximation.Growth.Analytic.Contraction
 import GroupApproximation.Growth.Analytic.Energy
+import GroupApproximation.Growth.Analytic.Follow
 import GroupApproximation.Growth.Analytic.Main
 import GroupApproximation.Growth.Analytic.Series
 import GroupApproximation.Growth.Analytic.Statement

@@ -117,7 +117,7 @@ quadratic form `D N`.
 
 * `hA`, `hB`: the energies of both are at least `ε * D N`.
 * `hAB`: the quadratic form of the difference of the generators is at most `C * D N`.
-* `hK`: the correlations are bounded: the constant `c T` times the norms of `f` and `g` in `ℓ²` is
+* `hK`: the correlations are bounded: the constant `c T N` times the norms of `f` and `g` in `ℓ²` is
   at most `K`, and the functions `F` at the times in between are at most `1`.
 * `hφ`: for each `T` and each `k` in `[0, 1]` the correlation of the blend has the limit `φ T k` in
   `N`.
@@ -138,13 +138,13 @@ theorem tendsto_of_small_blend {τ ν : Type*} {lT : Filter τ} {lN : Filter ν}
     (hAB : ∀ N (G : Ω N → ℂ), (Summable fun x ↦ ‖G x‖ ^ 2) →
       ‖∑' x, inner ℂ (G x) (∑ j, ((B N).rate j : ℂ) * (G ((B N).move j x) - G x) -
         ∑ i, ((A N).rate i : ℂ) * (G ((A N).move i x) - G x))‖ ≤ C * D N G)
-    {c : τ → ℝ} {f g : τ → ∀ N, Ω N → ℝ} {l : τ → ∀ N, List (ℝ × (Ω N → ℝ))}
+    {c : τ → ν → ℝ} {f g : τ → ∀ N, Ω N → ℝ} {l : τ → ∀ N, List (ℝ × (Ω N → ℝ))}
     (hl : ∀ T N, ∀ p ∈ l T N, 0 ≤ p.1 ∧ ∀ x, |p.2 x| ≤ 1)
     (hf : ∀ T N, Summable fun x ↦ f T N x ^ 2) (hg : ∀ T N, Summable fun x ↦ g T N x ^ 2)
-    (hK : ∀ᶠ T in lT, ∀ᶠ N in lN, |c T| * (√(∑' x, f T N x ^ 2) * √(∑' x, g T N x ^ 2)) ≤ K)
+    (hK : ∀ᶠ T in lT, ∀ᶠ N in lN, |c T N| * (√(∑' x, f T N x ^ 2) * √(∑' x, g T N x ^ 2)) ≤ K)
     {φ : τ → ℝ → ℝ}
     (hφ : ∀ᶠ T in lT, ∀ k ∈ Set.Icc (0 : ℝ) 1,
-      Tendsto (fun N ↦ c T * ∑' x, f T N x * ((A N).blend (B N) k).later (l T N) (g T N) x) lN
+      Tendsto (fun N ↦ c T N * ∑' x, f T N x * ((A N).blend (B N) k).later (l T N) (g T N) x) lN
         (𝓝 (φ T k)))
     {a : ℝ} (hk₁ : 0 < k₁) (ha : ∀ k ∈ Set.Icc (0 : ℝ) k₁, Tendsto (fun T ↦ φ T k) lT (𝓝 a)) :
     ∀ k ∈ Set.Icc (0 : ℝ) 1, Tendsto (fun T ↦ φ T k) lT (𝓝 a) := by
@@ -168,16 +168,16 @@ theorem tendsto_of_small_blend {τ ν : Type*} {lT : Filter τ} {lN : Filter ν}
       rw [hQ, hP]
   -- the correlations, written with the operators
   have hcorr : ∀ T N (k : ℝ),
-      (c T : ℂ) * inner ℂ (F T N) (evolve (mix (P N) (Q N) k) (s T N) (G T N)) =
-        ((c T * ∑' x, f T N x * ((A N).blend (B N) k).later (l T N) (g T N) x : ℝ) : ℂ) := by
+      (c T N : ℂ) * inner ℂ (F T N) (evolve (mix (P N) (Q N) k) (s T N) (G T N)) =
+        ((c T N * ∑' x, f T N x * ((A N).blend (B N) k).later (l T N) (g T N) x : ℝ) : ℂ) := by
     intro T N k
     rw [Complex.ofReal_mul, Complex.ofReal_tsum]
-    refine congrArg ((c T : ℂ) * ·) ((lp.inner_eq_tsum _ _).trans (tsum_congr fun x ↦ ?_))
+    refine congrArg ((c T N : ℂ) * ·) ((lp.inner_eq_tsum _ _).trans (tsum_congr fun x ↦ ?_))
     have h1 := hev T N ((A N).blend (B N) k) (mix (P N) (Q N) k) (mix_apply (hP N) (hQ N) k)
       (G T N) (g T N) (hG T N) x
     rw [h1, hF T N x, RCLike.inner_apply, Complex.conj_ofReal, ← Complex.ofReal_mul, mul_comm]
   have hK' : ∀ᶠ T in lT, ∀ᶠ N in lN,
-      |c T| * (‖F T N‖ * (((s T N).map fun p ↦ ‖p.2‖).prod * ‖G T N‖)) ≤ K := by
+      |c T N| * (‖F T N‖ * (((s T N).map fun p ↦ ‖p.2‖).prod * ‖G T N‖)) ≤ K := by
     filter_upwards [hK] with T hT
     filter_upwards [hT] with N hN
     refine le_trans (mul_le_mul_of_nonneg_left ?_ (abs_nonneg _)) hN
@@ -185,7 +185,7 @@ theorem tendsto_of_small_blend {τ ν : Type*} {lT : Filter τ} {lN : Filter ν}
     refine mul_le_mul_of_nonneg_left ?_ (Real.sqrt_nonneg _)
     exact mul_le_of_le_one_left (Real.sqrt_nonneg _) (hprod T N)
   have hφ' : ∀ᶠ T in lT, ∀ k ∈ Set.Icc (0 : ℝ) 1,
-      Tendsto (fun N ↦ (c T : ℂ) *
+      Tendsto (fun N ↦ (c T N : ℂ) *
         inner ℂ (F T N) (evolve (mix (P N) (Q N) k) (s T N) (G T N))) lN (𝓝 (φ T k : ℂ)) := by
     filter_upwards [hφ] with T hT k hk
     simp only [hcorr]
