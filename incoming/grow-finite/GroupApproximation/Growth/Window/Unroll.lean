@@ -179,6 +179,7 @@ theorem jump_unroll {r L K : ℕ} (hN : K + L + r + 1 < N) {i v x : ℤ} (hv : v
   · rw [if_neg e, jumpPath_neg fun a ↦ e (e1.2 a)]
     exact unroll_apply h x
 
+omit [NeZero N] in
 /-- A jump that starts far from `0` does not change the heights near `0`. -/
 theorem jumpPath_unseen {r L K : ℕ} (hK : L + r ≤ K) {j : ZMod N}
     (hj : ∀ i : ℤ, -(K : ℤ) ≤ i → i ≤ K → (i : ZMod N) ≠ j) {v x : ℤ} (hv : v.natAbs ≤ r)
@@ -222,7 +223,7 @@ theorem gen_agree (hr : ∀ v, q v ≠ 0 → v.natAbs ≤ r) {L K : ℕ} (hK : L
     have h3 := mem_Icc.1 e.1.2
     have h4 := mem_Icc.1 e'.1.2
     exact Prod.ext (Subtype.ext ((cast_inj_of_lt (abs_lt.2 ⟨by omega, by omega⟩)).1 h2))
-      (congrArg Prod.snd h1)
+      (Prod.mk.inj h1).2
   · intro e _ he
     have h1 : F ((onFronts (exclusionRings N q)).move e (unroll h)) = F (unroll h) := by
       rw [onFronts_move]
@@ -245,7 +246,7 @@ theorem gen_pow_agree (hr : ∀ v, q v ≠ 0 → v.natAbs ≤ r) {L K : ℕ} (hN
   induction n with
   | zero =>
     intro h
-    rw [pow_zero, pow_zero, Module.End.one_apply, Module.End.one_apply]
+    rw [pow_zero, pow_zero, Module.End.one_apply]
   | succ n ih =>
     intro h
     have h1 : (n + 1) * (2 * r + 2) = n * (2 * r + 2) + (2 * r + 2) := by ring

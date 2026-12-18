@@ -115,7 +115,8 @@ theorem lineRings_short {q : ℤ →₀ ℝ} (hq : ∀ v, 0 ≤ q v) {r : ℕ}
       refine card_le_card_of_injOn (fun e ↦ (e.1.1, e.2)) (fun e he ↦ ?_) ?_
       · exact mem_coe.2 (mem_product.2 ⟨mem_Icc.2 (mem_filter.1 (mem_coe.1 he)).2, mem_univ _⟩)
       · intro e _ e' _ h2
-        exact Prod.ext (Subtype.ext (congrArg Prod.fst h2)) (congrArg Prod.snd h2)
+        have h3 := Prod.mk.inj h2
+        exact Prod.ext (Subtype.ext h3.1) h3.2
     · intro e h x hx
       exact lineJump_unseen (natAbs_le_of_mem hr e.2)
         (fun h1 ↦ hx (mem_filter.2 ⟨mem_univ _, h1⟩)) h

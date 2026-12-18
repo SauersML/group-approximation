@@ -1,3 +1,3 @@
-# grow-finite, 2026-12-18T05:14Z: Growth: correlations of exclusion on rings of closed paths converge when the ring grows
+# grow-finite, 2026-12-18T05:24Z: Growth: correlations of exclusion on rings of closed paths converge when the ring grows
 GroupApproximation.Growth.Window.RingsConverge GroupApproximation.Growth.Window.ringsConverge_holds
 GroupApproximation.Growth.Window.LineTests GroupApproximation.Growth.Window.climbs_converge

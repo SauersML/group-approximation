@@ -31,6 +31,7 @@ noncomputable def mean (N : ℕ) [NeZero N] (q : ℤ →₀ ℝ) (F₀ : Front �
   (shapes N)⁻¹ * ∑' h : RingHeight N,
     F₀ (unroll h) * chain (onFronts (exclusionRings N q)) l G (unroll h)
 
+omit [NeZero N] in
 theorem onFronts_nonneg (hq : ∀ v, 0 ≤ q v) : (onFronts (exclusionRings N q)).Nonneg :=
   exclusionRings_nonneg hq
 
@@ -253,7 +254,7 @@ theorem cauchy (hq : ∀ v, 0 ≤ q v) {r : ℕ} (hr : ∀ v, q v ≠ 0 → v.na
       exact hN₁ j N N' (h4.trans ((le_max_right _ _).trans hN)) (h4.trans ((le_max_right _ _).trans hN'))
         he he' F₀ F G l' hl' hF' hD ht'
     have h2 := small u hderiv hbound hzero t htl.1 htl.2
-    rw [hu, pow_zero, pow_zero, Module.End.one_apply, Module.End.one_apply] at h2
+    rw [hu, pow_zero, pow_zero, Module.End.one_apply] at h2
     exact h2
 
 /-- **The exclusion process converges as the ring grows.** -/

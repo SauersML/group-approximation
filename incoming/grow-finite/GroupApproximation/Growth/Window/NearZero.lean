@@ -22,7 +22,7 @@ open Line (Sees)
 /-! ### What a front looks like near `0` -/
 
 /-- The steps up between the sites `-L` and `L`. -/
-def upsIn (L : ℕ) (f : Front) : Finset ℤ :=
+noncomputable def upsIn (L : ℕ) (f : Front) : Finset ℤ :=
   (Ico (-(L : ℤ)) L).filter fun x ↦ f (x + 1) = f x + 1
 
 /-- The height at `0` and the steps up near `0` determine the heights near `0`. -/
@@ -75,7 +75,7 @@ theorem eq_of_upsIn {L : ℕ} {f g : Front} (h0 : f 0 = g 0) (e : upsIn L f = up
   · exact down n (by omega)
 
 /-- The height at `0` and the steps up near `0`. -/
-def code (L : ℕ) (f : Front) : ℤ × Finset ℤ :=
+noncomputable def code (L : ℕ) (f : Front) : ℤ × Finset ℤ :=
   (f 0, upsIn L f)
 
 open Classical in
@@ -104,6 +104,7 @@ theorem abs_readOff_le {L : ℕ} {E : Front → ℝ} {B : ℝ} (h0 : 0 ≤ B) (h
 
 variable {N : ℕ} [NeZero N]
 
+omit [NeZero N] in
 theorem unroll_zero (h : RingHeight N) : unroll h 0 = h.1 0 := by
   rw [unroll_apply, Int.cast_zero]
 
@@ -176,6 +177,7 @@ theorem card_code {L M : ℕ} (hM : N = 2 * M) (hL : 2 * L ≤ M) {u : ℤ} (hu 
   rw [c1, c2] at h1
   rw [Nat.card_congr (Equiv.subtypeEquivRight (code_unroll_iff hL' hQ)), h1, ← hM]
 
+omit [NeZero N] in
 /-- There is no closed path with an odd height at `0`. -/
 theorem card_odd {u : ℤ} (hu : ¬ Even u) (p : RingHeight N → Prop) (hp : ∀ h, p h → h.1 0 = u) :
     Nat.card {h : RingHeight N // p h} = 0 :=

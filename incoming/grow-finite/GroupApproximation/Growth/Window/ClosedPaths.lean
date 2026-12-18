@@ -57,6 +57,7 @@ theorem sum_range_stepOf (A : Finset (ZMod N)) :
 def ofUps (A : Finset (ZMod N)) (j : ZMod N) : ℤ :=
   ∑ k ∈ range j.val, stepOf A (k : ZMod N)
 
+omit [NeZero N] in
 theorem ofUps_zero (A : Finset (ZMod N)) : ofUps A 0 = 0 := by
   unfold ofUps
   rw [ZMod.val_zero, range_zero, sum_empty]
