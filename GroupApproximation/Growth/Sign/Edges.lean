@@ -6,7 +6,8 @@ import GroupApproximation.Growth.Sign.Window
 * `hasSum_edge`: if `φ` exchanges the states in pairs and the flow in both directions is the same, then
   `∑ F * (G ∘ φ - G)` is minus half of the sum of the products of the differences of `F` and `G`.
 * `hasSum_flip`: this for a single flip of a front in a box.
-* `ends_nonpos`: for the two moves at an end of the box the sum is not positive on increasing functions.
+* `two_moves_nonpos`: for the two moves at an end of the box the sum is not positive on increasing
+  functions.
 -/
 
 set_option autoImplicit false

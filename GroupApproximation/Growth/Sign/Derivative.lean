@@ -9,7 +9,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Linear
 /-!
 # The derivative of the mean of a product at several times
 
-`Dual.add`, `Dual.smul`, `Dual.sum`: sums and multiples of operators with adjoints.
+`Dual.add`, `Dual.smul`, `Dual.sum'`: sums and multiples of operators with adjoints.
 `exists_chain`: the function `chain R l G`, for rules `R` that depend linearly on finitely many rates, is
 represented by a differentiable function of the rates with values in a Banach space, and the derivative
 is the one of Duhamel's formula.
