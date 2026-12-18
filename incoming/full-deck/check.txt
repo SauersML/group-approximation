@@ -1,4 +1,4 @@
-# full-deck, 2026-12-17T19:33Z: A full deck of cards on products of networks has cutoff at half the relaxation time times log N
+# full-deck, 2026-12-18T00:15Z: A full deck of cards on products of networks has cutoff at half the relaxation time times log N
 GroupApproximation.FullDeck.Statement
 GroupApproximation.FullDeck.Spectral GroupApproximation.FullDeck.sum_exp_neg_energy_le GroupApproximation.FullDeck.trace_exp_eq_sum
 GroupApproximation.FullDeck.GoldenThompson GroupApproximation.FullDeck.trace_exp_add_le

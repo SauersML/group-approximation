@@ -18,8 +18,9 @@ All this holds for every network.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
-open Matrix hiding swap
+open Matrix
 open Equiv (Perm swap)
 
 namespace GroupApproximation.FullDeck
@@ -68,14 +69,14 @@ lemma places_mul_eq_iff (π σ : Perm V) : places S (π * σ) = places S σ ↔ 
   constructor
   · intro h c hc
     have h1 : (π * σ)⁻¹ c = σ⁻¹ c := congrFun h ⟨c, hc⟩
-    rw [mul_inv_rev, Perm.mul_apply] at h1
+    rw [_root_.mul_inv_rev, Perm.mul_apply] at h1
     have h2 : π⁻¹ c = c := (σ⁻¹).injective h1
     rw [Perm.inv_eq_iff_eq] at h2
     exact h2.symm
   · intro h
     funext s
     change (π * σ)⁻¹ (s : V) = σ⁻¹ (s : V)
-    rw [mul_inv_rev, Perm.mul_apply]
+    rw [_root_.mul_inv_rev, Perm.mul_apply]
     congr 1
     rw [Perm.inv_eq_iff_eq]
     exact (h s s.2).symm
@@ -118,12 +119,12 @@ lemma update_places (σ : Perm V) (s : S) {d : V} (hd : d ∉ S.erase s) :
   rw [Function.update_eq_iff]
   constructor
   · change σ⁻¹ d = (swap (s : V) d * σ)⁻¹ (s : V)
-    rw [mul_inv_rev, Perm.mul_apply, Equiv.swap_inv, Equiv.swap_apply_left]
+    rw [_root_.mul_inv_rev, Perm.mul_apply, Equiv.swap_inv, Equiv.swap_apply_left]
   · intro c hc
     change σ⁻¹ (c : V) = (swap (s : V) d * σ)⁻¹ (c : V)
     have h1 : (c : V) ≠ s := fun h => hc (Subtype.ext h)
     have h2 : (c : V) ≠ d := fun h => hd (h ▸ Finset.mem_erase.2 ⟨h1, c.2⟩)
-    rw [mul_inv_rev, Perm.mul_apply, Equiv.swap_inv, Equiv.swap_apply_of_ne_of_ne h1 h2]
+    rw [_root_.mul_inv_rev, Perm.mul_apply, Equiv.swap_inv, Equiv.swap_apply_of_ne_of_ne h1 h2]
 
 lemma update_places_not_injective (σ : Perm V) (s : S) {d : V} (hd : d ∈ S.erase s) :
     ¬ Function.Injective (Function.update (places S σ) s (σ⁻¹ d)) := by
@@ -151,7 +152,7 @@ lemma deckLap_energy_cards (Q : V → V → ℝ) (f : Perm V → ℝ) :
         ∑ c, ∑ d, Q (σ⁻¹ c) (σ⁻¹ d) * (f σ - f (swap c d * σ)) := by
       refine Fintype.sum_equiv σ _ _ fun x => ?_
       refine Fintype.sum_equiv σ _ _ fun y => ?_
-      rw [Perm.inv_apply_self, Perm.inv_apply_self, Equiv.mul_swap_eq_swap_mul]
+      rw [perm_inv_apply, perm_inv_apply, Equiv.mul_swap_eq_swap_mul]
     rw [h2]
     simp only [Finset.mul_sum]
     exact Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun d _ => by ring
@@ -201,7 +202,7 @@ theorem independent_le (hQs : ∀ x y, Q x y = Q y x) (hQ0 : ∀ x y, 0 ≤ Q x 
       rw [← sum_mul_left (swap c d) fun σ : Perm V =>
         Q (σ⁻¹ c) (σ⁻¹ d) * (f σ * (f σ - f (swap c d * σ)))]
       refine Finset.sum_congr rfl fun σ _ => ?_
-      rw [Equiv.swap_mul_self_mul, mul_inv_rev, Perm.mul_apply, Perm.mul_apply, Equiv.swap_inv,
+      rw [Equiv.swap_mul_self_mul, _root_.mul_inv_rev, Perm.mul_apply, Perm.mul_apply, Equiv.swap_inv,
         Equiv.swap_apply_left, Equiv.swap_apply_right, hQs]
     have h2 : B c d + B c d = ∑ σ : Perm V,
         Q (σ⁻¹ c) (σ⁻¹ d) * (f σ - f (swap c d * σ)) ^ 2 := by
@@ -266,9 +267,7 @@ theorem independent_le (hQs : ∀ x y, Q x y = Q y x) (hQ0 : ∀ x y, 0 ≤ Q x 
     have h1 : ∑ s ∈ S, ∑ u ∈ Sᶜ, B s u = ∑ σ : Perm V, ∑ s ∈ S, ∑ u ∈ Sᶜ,
         Q (σ⁻¹ s) (σ⁻¹ u) * (f σ * (f σ - f (swap s u * σ))) := by
       simp only [hB]
-      rw [Finset.sum_comm' (t' := Finset.univ) (s' := fun _ => S) (by simp)]
-      refine Finset.sum_congr rfl fun s _ => ?_
-      rw [Finset.sum_comm]
+      exact sum_rotate _ _ _ _
     rw [sum_lift_mul, h1, ← Finset.sum_add_distrib, Finset.mul_sum]
     refine Finset.sum_congr rfl fun σ _ => ?_
     rw [hval σ, ← hr]
@@ -365,7 +364,7 @@ theorem trace_pure_le {w : V → V → ℝ} (hw : IsNetwork w) (hH : HeatCompari
           hπ c (Finset.mem_erase.2 ⟨fun h => hc (Subtype.ext h), c.2⟩)
         have h4 : places S (π * σ) c = places S σ c := by
           change (π * σ)⁻¹ (c : V) = σ⁻¹ (c : V)
-          rw [mul_inv_rev, Perm.mul_apply]
+          rw [_root_.mul_inv_rev, Perm.mul_apply]
           congr 1
           rw [Perm.inv_eq_iff_eq]
           exact h3.symm
@@ -543,14 +542,16 @@ theorem returnTrace_le_layers (w : V → V → ℝ) (T : ℝ) (K : ℕ) {b C : �
     · exact (hv i.1).eig i.2
     · exact hu.eig i
   have hβspan : ∀ f, f ∈ Submodule.span ℝ (Set.range β) := by
-    intro f
-    refine (sup_le (iSup_le fun S => ?_) ?_) (mem_iSup_pure_sup_highLayers K f)
-    · refine (hspan S).trans (Submodule.span_le.2 ?_)
-      rintro _ ⟨j, rfl⟩
-      exact Submodule.subset_span ⟨Sum.inl ⟨S, j⟩, rfl⟩
-    · refine huspan.trans (Submodule.span_le.2 ?_)
-      rintro _ ⟨j, rfl⟩
-      exact Submodule.subset_span ⟨Sum.inr j, rfl⟩
+    have hle : (⨆ T : {T : Finset V // T.card ≤ K}, pure (T : Finset V)) ⊔ highLayers V K ≤
+        Submodule.span ℝ (Set.range β) := by
+      refine sup_le (iSup_le fun S => ?_) ?_
+      · refine (hspan S).trans (Submodule.span_le.2 ?_)
+        rintro _ ⟨j, rfl⟩
+        exact Submodule.subset_span ⟨Sum.inl ⟨S, j⟩, rfl⟩
+      · refine huspan.trans (Submodule.span_le.2 ?_)
+        rintro _ ⟨j, rfl⟩
+        exact Submodule.subset_span ⟨Sum.inr j, rfl⟩
+    exact fun f => hle (mem_iSup_pure_sup_highLayers K f)
   have htrace : returnTrace w T = ∑ j, Real.exp (-(2 * T) * μ j) := by
     have h1 : IsEigenFamily (-(2 * T) • deckLap w) e fun j => -(2 * T) * μ j :=
       ⟨he.orth, fun j => by rw [Matrix.smul_mulVec, he.eig, smul_smul]⟩

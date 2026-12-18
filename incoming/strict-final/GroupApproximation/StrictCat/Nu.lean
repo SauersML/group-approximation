@@ -263,7 +263,9 @@ theorem nonUnital (hK : K.Good) : K.cat.NonUnital where
   tgt_dim _ _ _ h hn := hK.cut_dim h hn
   comp_dim _ _ _ _ _ h hx hy := comp_dim h hx hy
 
-/-- The category of a good complex. It has no identities. -/
+/-- The category of a good complex. It has no identities. Its arrows are all of Steiner's `νK`, none
+is taken out: in the definition with one sort an identity is the arrow itself, and only the way to
+read the set changes (S. Henry, arXiv:1711.00744, after A.5). -/
 def nu (K : DirCx) (hK : K.Good) : NUCat.{0} := ⟨K.Cell, K.cat, nonUnital hK⟩
 
 end DirCx

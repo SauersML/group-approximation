@@ -6,7 +6,8 @@ set_option autoImplicit false
 # The pieces between a strict cup product and the contradiction
 
 Definitions, and one theorem that puts the pieces together. The pieces themselves are statements
-(`Prop`) here and are proved elsewhere.
+(`Prop`) here. The first three are proved elsewhere; `CellCertificate` is not proved yet, see
+`OfCertificate`.
 
 * `HasNerveMap`: a diagram of shapes over `E` gives a semi-simplicial map from the nerve of the
   poset to the nerve of `E`, and strict cocycles are represented along it.

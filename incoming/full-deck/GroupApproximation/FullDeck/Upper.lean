@@ -16,7 +16,7 @@ The inequality `HeatComparison` is an argument here; it is proved in its own fil
 
 set_option autoImplicit false
 
-open Matrix hiding swap
+open Matrix
 open Equiv (Perm swap)
 
 namespace GroupApproximation.FullDeck
@@ -184,6 +184,43 @@ theorem returnTrace_le_four [Nonempty V] (hH : HeatComparison w) {t : ℝ} (ht :
           mul_le_mul_of_nonneg_right (card_family_le hv.orth) (by positivity)
       _ = 1 := mul_inv_cancel₀ (by positivity)
 
+/-- The high layers. Their eigenvalues are at least `κ N / (4 t)`, and between the times `T` and `(1 + δ) T` this beats the
+bound `e ^ M` for the whole return trace. -/
+lemma sum_exp_high_le [Nonempty V] (hH : HeatComparison w) {t : ℝ} (ht : 0 < t)
+    (hmix : ∀ x y, 1 / (2 * (Fintype.card V : ℝ)) ≤ cardHeat w t x y) {κ : ℝ} (hκ : κ ≤ 1 / 2) {K : ℕ}
+    (hK : κ * Fintype.card V ≤ (K : ℝ) + 1) {δ T M Y : ℝ} (hδ : 0 ≤ δ) (hT : 0 ≤ T)
+    (hlog : Real.log (returnTrace w T) ≤ M)
+    (hbig : M + Y ≤ 2 * δ * T * (κ * Fintype.card V / (4 * t))) {k : ℕ} {v : Fin k → Perm V → ℝ} {ν : Fin k → ℝ}
+    (hv : IsEigenFamily (deckLap w) v ν) (hvK : ∀ j, v j ∈ highLayers V K) :
+    ∑ j, Real.exp (-(2 * ((1 + δ) * T)) * ν j) ≤ Real.exp (-Y) := by
+  have hN : (0 : ℝ) < Fintype.card V := by exact_mod_cast Fintype.card_pos
+  have h1 : ∀ j, κ * Fintype.card V / (4 * t) ≤ ν j := by
+    intro j
+    refine le_trans ?_ (high_eigenvalue_ge hH ht hmix (hvK j) (by rw [hv.orth, if_pos rfl]) (hv.eig j))
+    refine div_le_div_of_nonneg_right (le_min hK ?_) (by positivity)
+    linarith only [mul_le_mul_of_nonneg_right hκ hN.le]
+  have h2 : ∀ j, Real.exp (-(2 * ((1 + δ) * T)) * ν j) ≤
+      Real.exp (-(2 * δ * T * (κ * Fintype.card V / (4 * t)))) * Real.exp (-(2 * T) * ν j) := by
+    intro j
+    rw [← Real.exp_add]
+    refine Real.exp_le_exp.2 ?_
+    have h3 := mul_le_mul_of_nonneg_left (h1 j) (by positivity : 0 ≤ 2 * δ * T)
+    linarith only [h3]
+  have h4 : ∑ j, Real.exp (-(2 * T) * ν j) ≤ Real.exp M := by
+    refine (sum_exp_le_returnTrace w T hv).trans ?_
+    have h5 : 0 < returnTrace w T := zero_lt_one.trans_le (one_le_returnTrace _ _)
+    rw [← Real.exp_log h5]
+    exact Real.exp_le_exp.2 hlog
+  calc ∑ j, Real.exp (-(2 * ((1 + δ) * T)) * ν j)
+      ≤ ∑ j, Real.exp (-(2 * δ * T * (κ * Fintype.card V / (4 * t)))) * Real.exp (-(2 * T) * ν j) :=
+        Finset.sum_le_sum fun j _ => h2 j
+    _ ≤ Real.exp (-(2 * δ * T * (κ * Fintype.card V / (4 * t)))) * Real.exp M := by
+        rw [← Finset.mul_sum]
+        exact mul_le_mul_of_nonneg_left h4 (Real.exp_pos _).le
+    _ ≤ Real.exp (-Y) := by
+        rw [← Real.exp_add]
+        exact Real.exp_le_exp.2 (by linarith only [hbig])
+
 end Mix
 
 /-! ### Numbers -/
@@ -203,6 +240,74 @@ lemma sub_sq_le_one_sub_exp_neg {x : ℝ} (hx : 0 ≤ x) : x - x ^ 2 / 2 ≤ 1 -
       _ = (1 - x + x ^ 2 / 2) * (Real.exp (-x) * Real.exp x) := by ring
       _ = _ := by rw [h5, mul_one]
   linarith
+
+/-- The numbers behind the high layers. -/
+lemma high_layers_number {N Λ δ κ L t g T m x : ℝ} (hN : 0 < N) (hg : 0 < g) (ht : 0 < t) (hL : 0 < L)
+    (htg : t * g = L) (hTg : T * (2 * g) = Λ) (hx : x ≤ N) (h : 4 * L * (4 * m + 1) ≤ δ * κ * Λ) :
+    4 * m * N + x ≤ 2 * δ * T * (κ * N / (4 * t)) := by
+  rw [← mul_div_assoc, le_div_iff₀ (by positivity)]
+  refine le_of_mul_le_mul_right ?_ hg
+  calc (4 * m * N + x) * (4 * t) * g = 4 * (t * g) * (4 * m * N + x) := by ring
+    _ = 4 * L * (4 * m * N + x) := by rw [htg]
+    _ ≤ 4 * L * ((4 * m + 1) * N) :=
+        mul_le_mul_of_nonneg_left (by linarith only [hx]) (by positivity)
+    _ = 4 * L * (4 * m + 1) * N := by ring
+    _ ≤ δ * κ * Λ * N := mul_le_mul_of_nonneg_right h hN.le
+    _ = 2 * δ * T * (κ * N) * g := by rw [← hTg]; ring
+
+/-- The numbers behind the low layers. Here `S` is the sum over one card, `e ^ Λ` the number of places, and `P` a power of
+the number of factors. -/
+lemma low_layers_number {Λ δ a S P : ℝ} (hΛ : 0 < Λ) (hδ0 : 0 < δ) (hδ1 : δ < 1) (ha : 0 ≤ a)
+    (haδ : a * (δ / 8) = (1 + δ) * Λ) (hP : 1 ≤ P) (hS : 0 ≤ S)
+    (h : S ≤ 2 * (P * Real.exp (-(a * (1 - Real.exp (-(δ / 8)))))) +
+      Real.exp Λ * Real.exp (-(a * (1 - Real.exp (-(4 * (δ / 8))))))) :
+    Real.exp Λ * (Real.exp (a * (δ ^ 2 / 128)) * S) ≤ 3 * P * Real.exp (-(3 * δ / 8) * Λ) := by
+  have hδδ : 0 < δ * (1 - δ) := mul_pos hδ0 (sub_pos.2 hδ1)
+  have hone : (1 + δ / 2) * Λ ≤ a * (1 - Real.exp (-(δ / 8))) := by
+    have h1 := mul_le_mul_of_nonneg_left (sub_sq_le_one_sub_exp_neg (by positivity : 0 ≤ δ / 8)) ha
+    have h3 : a * (δ / 8 - (δ / 8) ^ 2 / 2) = (1 + δ) * Λ * (1 - δ / 16) := by rw [← haδ]; ring
+    have h4 : 1 + δ / 2 ≤ (1 + δ) * (1 - δ / 16) := by linarith only [hδ0, hδδ]
+    have h5 := mul_le_mul_of_nonneg_right h4 hΛ.le
+    rw [h3] at h1
+    linarith only [h1, h5]
+  have hfour : 3 * Λ ≤ a * (1 - Real.exp (-(4 * (δ / 8)))) := by
+    have h1 := mul_le_mul_of_nonneg_left (sub_sq_le_one_sub_exp_neg (by positivity : 0 ≤ 4 * (δ / 8))) ha
+    have h3 : a * (4 * (δ / 8) - (4 * (δ / 8)) ^ 2 / 2) = (1 + δ) * Λ * (4 - δ) := by rw [← haδ]; ring
+    have h4 : 3 ≤ (1 + δ) * (4 - δ) := by linarith only [hδ0, hδδ]
+    have h5 := mul_le_mul_of_nonneg_right h4 hΛ.le
+    rw [h3] at h1
+    linarith only [h1, h5]
+  have haη : a * (δ ^ 2 / 128) ≤ δ / 8 * Λ := by
+    have h1 : a * (δ ^ 2 / 128) = (1 + δ) * Λ * (δ / 16) := by rw [← haδ]; ring
+    rw [h1]
+    linarith only [mul_pos hδδ hΛ]
+  have hS' : S ≤ 2 * (P * Real.exp (-((1 + δ / 2) * Λ))) + Real.exp Λ * Real.exp (-(3 * Λ)) := by
+    refine h.trans (add_le_add ?_ ?_)
+    · exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (neg_le_neg hone))
+        (zero_le_one.trans hP)) zero_le_two
+    · exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (neg_le_neg hfour)) (Real.exp_pos _).le
+  have hA : Real.exp Λ * (Real.exp (δ / 8 * Λ) * (2 * (P * Real.exp (-((1 + δ / 2) * Λ))))) =
+      2 * P * Real.exp (-(3 * δ / 8) * Λ) := by
+    have h3 : Real.exp (-(3 * δ / 8) * Λ) =
+        Real.exp Λ * (Real.exp (δ / 8 * Λ) * Real.exp (-((1 + δ / 2) * Λ))) := by
+      rw [← Real.exp_add, ← Real.exp_add]; congr 1; ring
+    rw [h3]; ring
+  have hB : Real.exp Λ * (Real.exp (δ / 8 * Λ) * (Real.exp Λ * Real.exp (-(3 * Λ)))) ≤
+      Real.exp (-(3 * δ / 8) * Λ) := by
+    rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_add]
+    refine Real.exp_le_exp.2 ?_
+    linarith only [mul_lt_mul_of_pos_right hδ1 hΛ, hΛ]
+  calc Real.exp Λ * (Real.exp (a * (δ ^ 2 / 128)) * S)
+      ≤ Real.exp Λ * (Real.exp (δ / 8 * Λ) * (2 * (P * Real.exp (-((1 + δ / 2) * Λ))) +
+          Real.exp Λ * Real.exp (-(3 * Λ)))) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul (Real.exp_le_exp.2 haη) hS' hS (Real.exp_pos _).le)
+          (Real.exp_pos _).le
+    _ = Real.exp Λ * (Real.exp (δ / 8 * Λ) * (2 * (P * Real.exp (-((1 + δ / 2) * Λ))))) +
+          Real.exp Λ * (Real.exp (δ / 8 * Λ) * (Real.exp Λ * Real.exp (-(3 * Λ)))) := by ring
+    _ ≤ 2 * P * Real.exp (-(3 * δ / 8) * Λ) + Real.exp (-(3 * δ / 8) * Λ) := by
+        rw [hA]; exact add_le_add le_rfl hB
+    _ ≤ 3 * P * Real.exp (-(3 * δ / 8) * Λ) := by
+        linarith only [mul_le_mul_of_nonneg_right hP (Real.exp_pos (-(3 * δ / 8) * Λ)).le]
 
 /-! ### Products -/
 
@@ -244,6 +349,61 @@ lemma trace_cardHeat_product_le (hw : ∀ i, IsNetwork (w i)) {g : ℝ} (hg : �
         Finset.prod_le_prod (fun i _ => h2 i) fun i _ => h3 i
     _ = _ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_nat_mul]
 
+/-- The product is cut into blocks of at most `m` factors. When every block is mixed, the logarithm of the return trace is at
+most `4 m` times the number of places. -/
+lemma log_returnTrace_le_of_blocks
+    (hHC : ∀ (V : Type u) [Fintype V] [DecidableEq V] (w : V → V → ℝ), (∀ x y, w x y = w y x) →
+      (∀ x y, 0 ≤ w x y) → HeatComparison w)
+    {ℓ : ℕ} (hn : 0 < n) {g : ℝ} (hw : ∀ i, IsFactor g ℓ (w i)) {m : ℕ} (hm : n ≤ m * m) (hmn : m ≤ n)
+    (hℓ : (1 : ℝ) ≤ ℓ) {t T : ℝ} (ht : 0 < t) (htg : (ℓ : ℝ) * Real.exp (-t * g) ≤ 1 / (2 * n))
+    (hT : 4 * t * (m * Real.log ℓ) ≤ T) :
+    Real.log (returnTrace (productRates w) T) ≤ 4 * m * Fintype.card (∀ i, W i) := by
+  refine log_returnTrace_blocks (g := g) (T := T) (ℓ := ℓ) (m := m) ?_ m (Fin n) W w hw
+    (by rw [Fintype.card_fin]; exact hm)
+  intro ι _ _ W' _ _ w' hw' hι
+  have hNe' : ∀ i, Nonempty (W' i) := fun i => (hw' i).net.connected.nonempty
+  refine returnTrace_le_four (t := t)
+    (hHC _ _ (productRates_symm fun i => (hw' i).net) (productRates_nonneg fun i => (hw' i).net)) ht
+    (cardHeat_product_ge (fun i => (hw' i).net) (fun i => (hw' i).gap) (hι.trans hmn) hn
+      (fun i => by exact_mod_cast (hw' i).card_le) ht.le htg) (le_trans ?_ hT)
+  have h3 : (Fintype.card (∀ i, W' i) : ℝ) ≤ (ℓ : ℝ) ^ m := by
+    rw [Fintype.card_pi, Nat.cast_prod]
+    calc ∏ i, (Fintype.card (W' i) : ℝ) ≤ ∏ _i : ι, (ℓ : ℝ) :=
+          Finset.prod_le_prod (fun _ _ => Nat.cast_nonneg _) fun i _ => by
+            exact_mod_cast (hw' i).card_le
+      _ = (ℓ : ℝ) ^ Fintype.card ι := by rw [Finset.prod_const, Finset.card_univ]
+      _ ≤ (ℓ : ℝ) ^ m := pow_le_pow_right₀ hℓ hι
+  have h4 := Real.log_le_log (by exact_mod_cast Fintype.card_pos) h3
+  rw [Real.log_pow] at h4
+  exact mul_le_mul_of_nonneg_left h4 (by positivity)
+
+/-- The sum over one card on a product. -/
+lemma cardSum_product_le [Nonempty (∀ i, W i)] (hnet : IsNetwork (productRates w)) {g ℓ : ℝ} (hg : 0 < g)
+    (hgap : GapAtLeast (productRates w) g) (hw : ∀ i, IsNetwork (w i)) (hwg : ∀ i, GapAtLeast (w i) g)
+    (hℓ : ∀ i, (Fintype.card (W i) : ℝ) ≤ ℓ) (hnℓ : 1 ≤ (n : ℝ) * ℓ) {u a : ℝ} (hu : 0 < u) (ha : 0 ≤ a)
+    {q : ℕ} {e : Fin q → (∀ i, W i) → ℝ} {μ : Fin q → ℝ} (he : IsEigenFamily (lapMatrix (productRates w)) e μ)
+    (hes : ∀ f, f ∈ Submodule.span ℝ (Set.range e)) :
+    cardSum μ (u / g) a ≤ 2 * (((n : ℝ) * ℓ) ^ 4 * Real.exp (-(a * (1 - Real.exp (-u))))) +
+      Fintype.card (∀ i, W i) * Real.exp (-(a * (1 - Real.exp (-(4 * u))))) := by
+  have hX : 0 < (n : ℝ) * ℓ := zero_lt_one.trans_le hnℓ
+  have hug : u / g * g = u := div_mul_cancel₀ u hg.ne'
+  obtain ⟨r, hr0, hru⟩ : ∃ r : ℝ, 0 ≤ r ∧ r * u = Real.log ((n : ℝ) * ℓ) :=
+    ⟨Real.log ((n : ℝ) * ℓ) / u, div_nonneg (Real.log_nonneg hnℓ) hu.le, div_mul_cancel₀ _ hu.ne'⟩
+  have hθ : trace (cardHeat (productRates w) (r * (u / g))) ≤ 1 + 2 := by
+    refine (trace_cardHeat_product_le hw hwg hℓ (mul_nonneg hr0 (div_pos hu hg).le)).trans ?_
+    have h1 : -(r * (u / g)) * g = -Real.log ((n : ℝ) * ℓ) := by
+      rw [neg_mul, mul_assoc, hug, hru]
+    have h3 : (n : ℝ) * (ℓ * Real.exp (-(r * (u / g)) * g)) = 1 := by
+      rw [h1, Real.exp_neg, Real.exp_log hX, ← mul_assoc, mul_inv_cancel₀ hX.ne']
+    rw [h3]
+    linarith only [Real.exp_one_lt_d9]
+  have h := cardSum_le hnet hgap he hes (div_pos hu hg) ha hr0 hθ
+  have h4 : Real.exp (4 * u * r) = ((n : ℝ) * ℓ) ^ 4 := by
+    have h1 : 4 * u * r = ((4 : ℕ) : ℝ) * Real.log ((n : ℝ) * ℓ) := by rw [← hru]; push_cast; ring
+    rw [h1, Real.exp_nat_mul, Real.exp_log hX]
+  rw [hug, h4] at h
+  exact h
+
 /-- **The upper bound with explicit numbers.** -/
 theorem returnTrace_product_le
     (hHC : ∀ (V : Type u) [Fintype V] [DecidableEq V] (w : V → V → ℝ), (∀ x y, w x y = w y x) →
@@ -259,232 +419,99 @@ theorem returnTrace_product_le
         ((1 + δ) * (Real.log (Fintype.card (∀ i, W i)) / (2 * g))) ≤
       Real.exp (3 * (n * ℓ : ℝ) ^ 4 * Real.exp (-(3 * δ / 8) * (n * Real.log 2))) +
         Real.exp (-(n : ℝ)) := by
-  classical
   have hNe : ∀ i, Nonempty (W i) := fun i => (hw i).net.connected.nonempty
-  set N : ℝ := (Fintype.card (∀ i, W i) : ℝ) with hN
-  set Λ : ℝ := Real.log N with hΛ
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
   have hℓ2 : (2 : ℝ) ≤ ℓ := by exact_mod_cast (h2 ⟨0, hn⟩).trans (hw ⟨0, hn⟩).card_le
-  have hlog2 : 0 < Real.log 2 := Real.log_pos one_lt_two
+  have hℓ1 : (1 : ℝ) ≤ ℓ := one_le_two.trans hℓ2
+  have hnℓ : (1 : ℝ) ≤ n * ℓ := one_le_mul_of_one_le_of_one_le hn1 hℓ1
   have hcardℓ : ∀ i, (Fintype.card (W i) : ℝ) ≤ ℓ := fun i => by exact_mod_cast (hw i).card_le
-  -- the number of places
-  have hN2 : (2 : ℝ) ^ n ≤ N := by
-    rw [hN, Fintype.card_pi, Nat.cast_prod]
+  -- the number of places is `e ^ Λ`
+  have hN0 : (0 : ℝ) < Fintype.card (∀ i, W i) := by exact_mod_cast Fintype.card_pos
+  have hN2 : (2 : ℝ) ^ n ≤ Fintype.card (∀ i, W i) := by
+    rw [Fintype.card_pi, Nat.cast_prod]
     calc (2 : ℝ) ^ n = ∏ _i : Fin n, (2 : ℝ) := by
           rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
       _ ≤ _ := Finset.prod_le_prod (fun _ _ => by norm_num) fun i _ => by exact_mod_cast h2 i
-  have hN0 : 0 < N := lt_of_lt_of_le (by positivity) hN2
-  have hΛn : n * Real.log 2 ≤ Λ := by
-    have h1 := Real.log_le_log (by positivity) hN2
-    rwa [Real.log_pow] at h1
-  have hΛ0 : 0 < Λ := lt_of_lt_of_le (by positivity) hΛn
-  have hNn : (n : ℝ) ≤ N := by
+  have hNn : (n : ℝ) ≤ Fintype.card (∀ i, W i) := by
     have h1 : (n : ℝ) ≤ (2 : ℝ) ^ n := by exact_mod_cast (Nat.lt_two_pow_self).le
     exact h1.trans hN2
-  have hexpΛ : Real.exp Λ = N := Real.exp_log hN0
+  obtain ⟨Λ, hΛ⟩ : ∃ Λ : ℝ, Λ = Real.log (Fintype.card (∀ i, W i)) := ⟨_, rfl⟩
+  have hexpΛ : (Fintype.card (∀ i, W i) : ℝ) = Real.exp Λ := by rw [hΛ, Real.exp_log hN0]
+  have hΛn : n * Real.log 2 ≤ Λ := by
+    have h1 := Real.log_le_log (by positivity) hN2
+    rwa [Real.log_pow, ← hΛ] at h1
+  have hΛ0 : 0 < Λ :=
+    lt_of_lt_of_le (mul_pos (zero_lt_one.trans_le hn1) (Real.log_pos one_lt_two)) hΛn
   -- the time after which one card is spread out everywhere
-  set lg : ℝ := Real.log (2 * n * ℓ) with hlg
-  have hlg0 : 0 < lg := Real.log_pos (by nlinarith)
-  set t : ℝ := lg / g with ht
-  have ht0 : 0 < t := by positivity
+  have hL0 : 0 < Real.log (2 * n * ℓ) := Real.log_pos (by linarith only [hnℓ])
+  obtain ⟨t, ht0, htL⟩ : ∃ t : ℝ, 0 < t ∧ t * g = Real.log (2 * n * ℓ) :=
+    ⟨Real.log (2 * n * ℓ) / g, div_pos hL0 hg0, div_mul_cancel₀ _ hg0.ne'⟩
   have htg : (ℓ : ℝ) * Real.exp (-t * g) ≤ 1 / (2 * n) := by
-    have h1 : -t * g = -lg := by rw [ht]; field_simp
-    rw [h1, Real.exp_neg, hlg, Real.exp_log (by positivity)]
+    rw [neg_mul, htL, Real.exp_neg, Real.exp_log (by linarith only [hnℓ])]
     refine le_of_eq ?_
     field_simp
-  set T0 : ℝ := Λ / (2 * g) with hT0
-  have hT00 : 0 < T0 := by positivity
-  -- blocks of at most `m` factors
-  have hblocks : Real.log (returnTrace (productRates w) T0) ≤ 4 * m * N := by
-    refine log_returnTrace_blocks (g := g) (T := T0) (ℓ := ℓ) (m := m) ?_ m (Fin n) W w hw
-      (by rw [Fintype.card_fin]; exact hm)
-    intro ι _ _ W' _ _ w' hw' hι
-    have hNe' : ∀ i, Nonempty (W' i) := fun i => (hw' i).net.connected.nonempty
-    refine returnTrace_le_four (t := t)
-      (hHC _ _ (productRates_symm fun i => (hw' i).net) (productRates_nonneg fun i => (hw' i).net)) ht0
-      (cardHeat_product_ge (fun i => (hw' i).net) (fun i => (hw' i).gap) (hι.trans hmn) hn
-        (fun i => by exact_mod_cast (hw' i).card_le) ht0.le htg) ?_
-    have h1 : Real.log (Fintype.card (∀ i, W' i)) ≤ m * Real.log ℓ := by
-      have h3 : (Fintype.card (∀ i, W' i) : ℝ) ≤ (ℓ : ℝ) ^ m := by
-        rw [Fintype.card_pi, Nat.cast_prod]
-        calc ∏ i, (Fintype.card (W' i) : ℝ) ≤ ∏ _i : ι, (ℓ : ℝ) :=
-              Finset.prod_le_prod (fun _ _ => Nat.cast_nonneg _) fun i _ => by
-                exact_mod_cast (hw' i).card_le
-          _ = (ℓ : ℝ) ^ Fintype.card ι := by rw [Finset.prod_const, Finset.card_univ]
-          _ ≤ (ℓ : ℝ) ^ m := pow_le_pow_right₀ (by linarith) hι
-      have h4 := Real.log_le_log (by exact_mod_cast Fintype.card_pos) h3
-      rwa [Real.log_pow] at h4
-    calc 4 * t * Real.log (Fintype.card (∀ i, W' i)) ≤ 4 * t * (m * Real.log ℓ) := by gcongr
-      _ = (8 * lg * (m * Real.log ℓ)) / (2 * g) := by rw [ht]; field_simp; ring
-      _ ≤ (n * Real.log 2) / (2 * g) := by gcongr
-      _ ≤ T0 := by rw [hT0]; gcongr
+  -- half of the time `log N / g`
+  obtain ⟨T, hT⟩ : ∃ T : ℝ, T = Λ / (2 * g) := ⟨_, rfl⟩
+  have hTg : T * (2 * g) = Λ := by rw [hT]; exact div_mul_cancel₀ _ (by positivity)
+  have hT0 : 0 < T := by rw [hT]; exact div_pos hΛ0 (by positivity)
+  have hblocks := log_returnTrace_le_of_blocks hHC hn hw hm hmn hℓ1 (T := T) ht0 htg (by
+    refine le_of_mul_le_mul_right ?_ (by positivity : 0 < 2 * g)
+    calc 4 * t * (m * Real.log ℓ) * (2 * g) = 8 * (t * g) * (m * Real.log ℓ) := by ring
+      _ ≤ n * Real.log 2 := by rw [htL]; exact hsmall
+      _ ≤ T * (2 * g) := by rw [hTg]; exact hΛn)
   have hmix := cardHeat_product_ge (fun i => (hw i).net) (fun i => (hw i).gap)
-    (by rw [Fintype.card_fin]) hn hcardℓ ht0.le htg
+    (Fintype.card_fin n).le hn hcardℓ ht0.le htg
   have hH := hHC _ (productRates w) hnet.symm hnet.nonneg
-  have : Nonempty (∀ i, W i) := inferInstance
-  -- constants
-  set u : ℝ := δ / 8 with hu
-  have hu0 : 0 < u := by positivity
-  set η : ℝ := δ ^ 2 / 128 with hη
-  have hη0 : 0 < η := by positivity
-  have hη1 : η ≤ 1 / 128 := by rw [hη]; nlinarith
-  set κ : ℝ := η ^ (4 * p) with hκ
-  have hκ0 : 0 < κ := by positivity
+  -- the border between the low and the high layers
+  obtain ⟨κ, hκ⟩ : ∃ κ : ℝ, κ = (δ ^ 2 / 128) ^ (4 * p) := ⟨_, rfl⟩
+  have hη0 : 0 < δ ^ 2 / 128 := by positivity
+  have hη1 : δ ^ 2 / 128 ≤ 1 / 128 := by
+    have h1 : δ ^ 2 ≤ 1 := pow_le_one₀ hδ0.le hδ1.le
+    linarith only [h1]
+  have hκ0 : 0 < κ := by rw [hκ]; exact pow_pos hη0 _
   have hκ1 : κ ≤ 1 / 2 := by
-    have h1 : κ ≤ η ^ 1 := pow_le_pow_of_le_one hη0.le (by linarith) (by omega)
-    rw [pow_one] at h1; linarith
-  set s : ℝ := u / g with hs
-  have hs0 : 0 < s := by positivity
-  have hsg : s * g = u := by rw [hs]; field_simp
-  set T : ℝ := (1 + δ) * T0 with hT
-  have hT0' : 0 ≤ T := by positivity
-  set a : ℝ := 2 * T / s with ha
-  have haval : a * u = (1 + δ) * Λ := by rw [ha, hT, hT0, hs]; field_simp
-  have ha0 : 0 ≤ a := by positivity
-  set K : ℕ := ⌊κ * N⌋₊ with hK
+    have h1 : (δ ^ 2 / 128) ^ (4 * p) ≤ (δ ^ 2 / 128) ^ 1 :=
+      pow_le_pow_of_le_one hη0.le (by linarith only [hη1]) (by omega)
+    rw [pow_one, ← hκ] at h1
+    linarith only [h1, hη1]
+  obtain ⟨K, hK1, hK2⟩ : ∃ K : ℕ, κ * Fintype.card (∀ i, W i) ≤ (K : ℝ) + 1 ∧
+      (K : ℝ) ≤ κ * Fintype.card (∀ i, W i) :=
+    ⟨⌊κ * Fintype.card (∀ i, W i)⌋₊, (Nat.lt_floor_add_one _).le, Nat.floor_le (mul_pos hκ0 hN0).le⟩
+  have hbig := high_layers_number (m := (m : ℝ)) (δ := δ) (κ := κ) hN0 hg0 ht0 hL0 htL hTg hNn (by
+    rw [hκ]
+    exact hlarge.trans (mul_le_mul_of_nonneg_left hΛn (mul_pos hδ0 (pow_pos hη0 _)).le))
+  -- the sum over one card
   obtain ⟨q, e, μ, he, hes⟩ := exists_eigenFamily_top (lapMatrix_isSymm hnet.symm)
-  set b : ℝ := Real.exp (a * η) * cardSum μ s a with hb
-  have hb0 : 0 ≤ b := mul_nonneg (Real.exp_pos _).le (cardSum_nonneg _ _ _)
-  -- high layers
-  have hhigh : ∀ (k : ℕ) (v : Fin k → Perm (∀ i, W i) → ℝ) (ν : Fin k → ℝ),
-      IsEigenFamily (deckLap (productRates w)) v ν → (∀ j, v j ∈ highLayers (∀ i, W i) K) →
-        ∑ j, Real.exp (-(2 * T) * ν j) ≤ Real.exp (-(n : ℝ)) := by
-    intro k v ν hv hvK
-    have h1 : ∀ j, κ * N / (4 * t) ≤ ν j := by
-      intro j
-      refine le_trans ?_ (high_eigenvalue_ge hH ht0 hmix (hvK j) (by rw [hv.orth, if_pos rfl]) (hv.eig j))
-      refine div_le_div_of_nonneg_right (le_min (Nat.lt_floor_add_one _).le ?_) (by positivity)
-      rw [← hN]
-      nlinarith
-    have h3 : ∀ j, Real.exp (-(2 * T) * ν j) ≤
-        Real.exp (-(2 * δ * T0) * (κ * N / (4 * t))) * Real.exp (-(2 * T0) * ν j) := by
-      intro j
-      rw [← Real.exp_add]
-      refine Real.exp_le_exp.2 ?_
-      have h4 := mul_le_mul_of_nonneg_left (h1 j) (by positivity : 0 ≤ 2 * δ * T0)
-      rw [hT]
-      linarith
-    have h4 : ∑ j, Real.exp (-(2 * T0) * ν j) ≤ Real.exp (4 * m * N) := by
-      refine (sum_exp_le_returnTrace (productRates w) T0 hv).trans ?_
-      have h5 : 0 < returnTrace (productRates w) T0 := zero_lt_one.trans_le (one_le_returnTrace _ _)
-      rw [← Real.exp_log h5]
-      exact Real.exp_le_exp.2 hblocks
-    calc ∑ j, Real.exp (-(2 * T) * ν j)
-        ≤ ∑ j, Real.exp (-(2 * δ * T0) * (κ * N / (4 * t))) * Real.exp (-(2 * T0) * ν j) :=
-          Finset.sum_le_sum fun j _ => h3 j
-      _ ≤ Real.exp (-(2 * δ * T0) * (κ * N / (4 * t))) * Real.exp (4 * m * N) := by
-          rw [← Finset.mul_sum]
-          exact mul_le_mul_of_nonneg_left h4 (Real.exp_pos _).le
-      _ ≤ Real.exp (-(n : ℝ)) := by
-          rw [← Real.exp_add]
-          refine Real.exp_le_exp.2 ?_
-          have h5 : 2 * δ * T0 * (κ * N / (4 * t)) = δ * κ * Λ / (4 * lg) * N := by
-            rw [hT0, ht]; field_simp; ring
-          have h6 : 4 * (m : ℝ) + 1 ≤ δ * κ * Λ / (4 * lg) := by
-            rw [le_div_iff₀ (by positivity)]
-            have h7 := mul_le_mul_of_nonneg_left hΛn (by positivity : 0 ≤ δ * κ)
-            linarith
-          have h7 := mul_le_mul_of_nonneg_right h6 hN0.le
-          rw [neg_mul, h5]
-          linarith
+  have hu0 : 0 < δ / 8 := by positivity
+  have hs0 : 0 < δ / 8 / g := div_pos hu0 hg0
+  have hT1 : 0 ≤ (1 + δ) * T := by positivity
+  obtain ⟨a, ha⟩ : ∃ a : ℝ, a = 2 * ((1 + δ) * T) / (δ / 8 / g) := ⟨_, rfl⟩
+  have ha0 : 0 ≤ a := by rw [ha]; positivity
+  have haδ : a * (δ / 8) = (1 + δ) * Λ := by
+    rw [ha, div_div_eq_mul_div, div_mul_cancel₀ _ hu0.ne', ← hTg]; ring
+  have hsum := cardSum_product_le hnet hg0 hgap (fun i => (hw i).net) (fun i => (hw i).gap) hcardℓ hnℓ hu0 ha0
+    he hes
   -- low layers
   have hlow : ∀ S : Finset (∀ i, W i), S.card ≤ K →
       ∀ (k : ℕ) (v : Fin k → Perm (∀ i, W i) → ℝ) (ν : Fin k → ℝ),
       IsEigenFamily (deckLap (productRates w)) v ν → (∀ j, v j ∈ pure S) →
-        ∑ j, Real.exp (-(2 * T) * ν j) ≤ b ^ S.card := by
+        ∑ j, Real.exp (-(2 * ((1 + δ) * T)) * ν j) ≤
+          (Real.exp (a * (δ ^ 2 / 128)) * cardSum μ (δ / 8 / g) a) ^ S.card := by
     intro S hS k v ν hv hvS
-    refine trace_pure_le hnet hH he hes hs0 hT0' (η := η) (fun B hB => ?_) hv hvS
-    refine small_sets (fun i => (hw i).net) hg0 (fun i => (hw i).gap) (by linarith) hcardℓ hu0 hp0 hp
-      hη0.le B ?_
-    have h1 : ((S.card : ℕ) : ℝ) ≤ κ * N :=
-      (Nat.cast_le.2 hS).trans (Nat.floor_le (by positivity))
-    rw [hB]
-    exact h1
-  -- the sum over one card
-  have hnℓ : (1 : ℝ) ≤ n * ℓ := by nlinarith
-  set r : ℝ := Real.log (n * ℓ) / u with hr
-  have hr0 : 0 ≤ r := div_nonneg (Real.log_nonneg hnℓ) hu0.le
-  have hθ : trace (cardHeat (productRates w) (r * s)) ≤ 1 + 2 := by
-    refine (trace_cardHeat_product_le (fun i => (hw i).net) (fun i => (hw i).gap) hcardℓ
-      (by positivity)).trans ?_
-    have h1 : -(r * s) * g = -Real.log (n * ℓ) := by
-      rw [neg_mul, mul_assoc, hsg, hr]; field_simp
-    have h3 : (n : ℝ) * (ℓ * Real.exp (-(r * s) * g)) = 1 := by
-      rw [h1, Real.exp_neg, Real.exp_log (by positivity)]
-      field_simp
-    rw [h3]
-    have h4 := Real.exp_one_lt_d9
-    linarith
-  have hcs := cardSum_le hnet hgap he hes hs0 ha0 hr0 hθ
-  rw [hsg, ← hN] at hcs
-  have hpow4 : Real.exp (4 * u * r) = (n * ℓ : ℝ) ^ 4 := by
-    have h1 : 4 * u * r = ((4 : ℕ) : ℝ) * Real.log (n * ℓ) := by rw [hr]; push_cast; field_simp
-    rw [h1, Real.exp_nat_mul, Real.exp_log (by positivity)]
-  have hone : (1 + δ / 2) * Λ ≤ a * (1 - Real.exp (-u)) := by
-    have h1 := mul_le_mul_of_nonneg_left (sub_sq_le_one_sub_exp_neg hu0.le) ha0
-    have h3 : a * (u - u ^ 2 / 2) = (1 + δ) * Λ * (1 - u / 2) := by
-      calc a * (u - u ^ 2 / 2) = a * u * (1 - u / 2) := by ring
-        _ = _ := by rw [haval]
-    have h4 : (1 + δ / 2) ≤ (1 + δ) * (1 - u / 2) := by rw [hu]; nlinarith
-    have h5 := mul_le_mul_of_nonneg_right h4 hΛ0.le
-    rw [h3] at h1
-    linarith
-  have hfour : 3 * Λ ≤ a * (1 - Real.exp (-(4 * u))) := by
-    have h1 := mul_le_mul_of_nonneg_left (sub_sq_le_one_sub_exp_neg (by positivity : 0 ≤ 4 * u)) ha0
-    have h3 : a * (4 * u - (4 * u) ^ 2 / 2) = (1 + δ) * Λ * (4 - 8 * u) := by
-      calc a * (4 * u - (4 * u) ^ 2 / 2) = a * u * (4 - 8 * u) := by ring
-        _ = _ := by rw [haval]
-    have h4 : 3 ≤ (1 + δ) * (4 - 8 * u) := by rw [hu]; nlinarith
-    have h5 := mul_le_mul_of_nonneg_right h4 hΛ0.le
-    rw [h3] at h1
-    linarith
-  have haη : a * η ≤ δ / 8 * Λ := by
-    have h1 : a * η = (1 + δ) * Λ * (δ / 16) := by
-      rw [← haval, hη, hu]; ring
-    rw [h1]
-    nlinarith [mul_pos hδ0 hΛ0]
-  -- together
-  have hNb : N * b ≤ 3 * (n * ℓ : ℝ) ^ 4 * Real.exp (-(3 * δ / 8) * (n * Real.log 2)) := by
-    have h1 : cardSum μ s a ≤ 2 * ((n * ℓ : ℝ) ^ 4 * Real.exp (-((1 + δ / 2) * Λ))) +
-        N * Real.exp (-(3 * Λ)) := by
-      refine hcs.trans ?_
-      rw [hpow4]
-      gcongr
-    have hA : N * (Real.exp (δ / 8 * Λ) * (2 * ((n * ℓ : ℝ) ^ 4 * Real.exp (-((1 + δ / 2) * Λ))))) =
-        2 * (n * ℓ : ℝ) ^ 4 * Real.exp (-(3 * δ / 8) * Λ) := by
-      have h3 : Real.exp (-(3 * δ / 8) * Λ) =
-          Real.exp Λ * (Real.exp (δ / 8 * Λ) * Real.exp (-((1 + δ / 2) * Λ))) := by
-        rw [← Real.exp_add, ← Real.exp_add]; congr 1; ring
-      rw [h3, hexpΛ]; ring
-    have hB : N * (Real.exp (δ / 8 * Λ) * (N * Real.exp (-(3 * Λ)))) ≤
-        Real.exp (-(3 * δ / 8) * Λ) := by
-      have h3 : N * (Real.exp (δ / 8 * Λ) * (N * Real.exp (-(3 * Λ)))) =
-          Real.exp ((δ / 8 - 1) * Λ) := by
-        rw [← hexpΛ, ← Real.exp_add, ← Real.exp_add, ← Real.exp_add]; congr 1; ring
-      rw [h3]
-      refine Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right ?_ hΛ0.le)
-      linarith
-    have hpos4 : (1 : ℝ) ≤ (n * ℓ : ℝ) ^ 4 := one_le_pow₀ hnℓ
-    calc N * b ≤ N * (Real.exp (δ / 8 * Λ) * (2 * ((n * ℓ : ℝ) ^ 4 * Real.exp (-((1 + δ / 2) * Λ))) +
-          N * Real.exp (-(3 * Λ)))) := by
-          rw [hb]
-          have h3 := Real.exp_le_exp.2 haη
-          have h4 := cardSum_nonneg μ s a
-          gcongr
-      _ = N * (Real.exp (δ / 8 * Λ) * (2 * ((n * ℓ : ℝ) ^ 4 * Real.exp (-((1 + δ / 2) * Λ))))) +
-          N * (Real.exp (δ / 8 * Λ) * (N * Real.exp (-(3 * Λ)))) := by ring
-      _ ≤ 2 * (n * ℓ : ℝ) ^ 4 * Real.exp (-(3 * δ / 8) * Λ) + Real.exp (-(3 * δ / 8) * Λ) := by
-          rw [hA]; linarith
-      _ ≤ 3 * (n * ℓ : ℝ) ^ 4 * Real.exp (-(3 * δ / 8) * Λ) := by
-          have h3 := mul_le_mul_of_nonneg_right hpos4 (Real.exp_pos (-(3 * δ / 8) * Λ)).le
-          linarith
-      _ ≤ 3 * (n * ℓ : ℝ) ^ 4 * Real.exp (-(3 * δ / 8) * (n * Real.log 2)) := by
-          refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (by positivity)
-          have h3 := mul_le_mul_of_nonneg_left hΛn (by positivity : 0 ≤ 3 * δ / 8)
-          linarith
-  refine (returnTrace_le_layers (productRates w) T K hb0 hlow hhigh).trans ?_
-  gcongr
-  exact hNb
+    have h := trace_pure_le hnet hH he hes hs0 hT1 (η := δ ^ 2 / 128) (S := S) (fun B hB => by
+      refine small_sets (fun i => (hw i).net) hg0 (fun i => (hw i).gap) hℓ1 hcardℓ hu0 hp0 hp hη0.le B ?_
+      rw [hB, ← hκ]
+      exact (Nat.cast_le.2 hS).trans hK2) hv hvS
+    rwa [← ha] at h
+  rw [← hΛ, ← hT]
+  refine (returnTrace_le_layers (productRates w) ((1 + δ) * T) K
+    (mul_nonneg (Real.exp_pos _).le (cardSum_nonneg _ _ _)) hlow fun k v ν hv hvK =>
+      sum_exp_high_le hH ht0 hmix hκ1 hK1 hδ0.le hT0.le hblocks hbig hv hvK).trans ?_
+  refine add_le_add (Real.exp_le_exp.2 ?_) le_rfl
+  rw [hexpΛ] at hsum ⊢
+  refine (low_layers_number hΛ0 hδ0 hδ1 ha0 haδ (one_le_pow₀ hnℓ) (cardSum_nonneg _ _ _) hsum).trans ?_
+  refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (by positivity)
+  linarith only [mul_le_mul_of_nonneg_left hΛn (by positivity : 0 ≤ 3 * δ / 8)]
 
 end Product
 

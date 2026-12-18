@@ -13,6 +13,7 @@ table that are shuffled independently.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open Matrix
 

@@ -243,7 +243,6 @@ def surface [NeZero N] (x : ZMod N) : Flips (Shape N) (ZMod N) where
   sgn_cases y s := s.2.1.bend_cases y
   flip_of_zero _ s := s.flip_of_flat
   lift_le y := by
-    change -2 ≤ (if y = x then (2 : ℤ) else 0) ∧ (if y = x then (2 : ℤ) else 0) ≤ 2
     split_ifs <;> omega
   coef_nonneg _ := zero_le_one
   balance s := by
@@ -518,7 +517,6 @@ theorem level_about [NeZero N] (m : ZMod N) (κ : ℤ) (c t : ℝ) (x : ZMod N) 
   have e : (fun h : ZMod N → ℤ ↦ ((about m κ h x : ℤ) : ℝ)) =
       fun h ↦ (h (m - x) : ℝ) + (κ : ℝ) := funext fun h ↦ Int.cast_add _ _
   refine (semi_about m κ c t (fun h ↦ (h x : ℝ)) h).trans ?_
-  change (ringRule N c).semi t (fun h ↦ ((about m κ h x : ℤ) : ℝ)) h = _
   rw [e, semi_add_fun (tame_loops c (m - x) mild_id) (tame_const _), semi_const]
   rfl
 

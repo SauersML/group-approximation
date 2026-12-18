@@ -10,7 +10,11 @@ import Mathlib.CategoryTheory.Yoneda
 # Semi-simplicial sets: boundaries, horns, Kan complexes, trivial fibrations
 
 Definitions only, and the few facts that show that they say what they should. The semi-simplex
-category, subfunctors and lifting properties are Mathlib's.
+category, subfunctors and lifting properties are Mathlib's. The notions are those of S. Henry,
+arXiv:1807.02650, 5.1.3, 5.2.1 and 5.5.
+
+Horns are taken in all dimensions `n ≥ 1`, with both horns of the edge. In dimension 0 there is
+none: it would ask for a map from the empty set to a point to be a horn inclusion.
 -/
 
 set_option autoImplicit false
@@ -93,11 +97,12 @@ def horn (n : ℕ) (k : Fin (n + 1)) : SSSet := (avoiding n {i | i ≠ k}).toFun
 /-- The inclusion of the horn. -/
 def hornι (n : ℕ) (k : Fin (n + 1)) : horn n k ⟶ simplex n := (avoiding n {i | i ≠ k}).ι
 
-/-- Kan complexes: every horn can be filled. -/
+/-- Kan complexes: every horn of dimension `n + 1 ≥ 1` can be filled. -/
 def Kan : ObjectProperty SSSet := fun X =>
   ∀ (n : ℕ) (k : Fin (n + 2)) (f : horn (n + 1) k ⟶ X), ∃ g, hornι (n + 1) k ≫ g = f
 
-/-- Trivial fibrations: the right lifting property against the inclusions of the boundaries. -/
+/-- Trivial fibrations: the right lifting property against the inclusions of the boundaries, in all
+dimensions. For `n = 0` this says that every vertex has a preimage. -/
 def TrivFib {X Y : SSSet} (p : X ⟶ Y) : Prop := ∀ n, HasLiftingProperty (boundaryι n) p
 
 /-- The trivial fibrations between Kan complexes. -/

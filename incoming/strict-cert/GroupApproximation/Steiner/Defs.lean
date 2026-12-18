@@ -8,10 +8,14 @@ import Mathlib.Logic.Function.Iterate
 /-!
 # Chain complexes with a basis, and the category of such a complex: the definitions
 
-`DirCx` is a finite augmented directed complex with
-a basis, `Cell` is an arrow of the category `νK`, both after R. Steiner, *Omega-categories and chain
-complexes*, arXiv:math/0403237, Definitions 2.8 and 3.1. `Good` says that the basis is unital and
-strongly loop-free (Definitions 3.4 and 3.6).
+`DirCx` is a finite augmented directed complex with a basis, `Cell` is an arrow of the category
+`νK`, both after R. Steiner, *Omega-categories and chain complexes*, arXiv:math/0403237, Definitions
+2.8 and 3.1. `Good` says that the basis is unital and strongly loop-free (Definitions 3.4 and 3.6).
+
+Two remarks on the comparison with the printed definitions. The augmentation is 1 on every basis
+element of dimension 0; for a unital basis this holds anyway. And the condition `pos` of `Good` is
+not in Steiner's text; it follows from `unital`, because an empty half of a boundary would make all
+halves below it empty.
 
 This file contains definitions only.
 -/

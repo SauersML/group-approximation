@@ -16,8 +16,9 @@ of every block is at most `4` (`log_returnTrace_blocks`).
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
-open Matrix hiding swap
+open Matrix
 open Equiv (Perm swap)
 
 namespace GroupApproximation.FullDeck
@@ -59,9 +60,9 @@ theorem exp_apply_of_comp {X Y : Type*} [Fintype X] [DecidableEq X] [Fintype Y] 
     rw [mulVec_smul, hB i]
     simp only [Pi.smul_apply, smul_eq_mul, Function.comp_apply]
   have h3 : (NormedSpace.exp A *ᵥ f) (j y) = NormedSpace.exp A (j y) (j y') := by
-    simp [hf, mulVec_single]
+    rw [hf, mulVec_single_one, Matrix.col_apply]
   have h4 : (NormedSpace.exp B *ᵥ (f ∘ j)) y = NormedSpace.exp B y y' := by
-    rw [hfj]; simp [mulVec_single]
+    rw [hfj, mulVec_single_one, Matrix.col_apply]
   rw [← h3, ← h4, h1, h2]
 
 /-- The exponential of a sum of operators in different coordinates. -/
@@ -175,7 +176,7 @@ lemma trace_mul_of_disjoint {M N : Matrix (Perm V) (Perm V) ℝ} {R C : Subgroup
     · intro τ _ hτ
       by_cases h2 : σ⁻¹ * τ ∈ R
       · by_cases h3 : τ⁻¹ * σ ∈ C
-        · have h4 : σ⁻¹ * τ ∈ C := by simpa [mul_inv_rev] using C.inv_mem h3
+        · have h4 : σ⁻¹ * τ ∈ C := by simpa [_root_.mul_inv_rev] using C.inv_mem h3
           have h5 := hRC _ h2 h4
           exact absurd (inv_mul_eq_one.1 h5).symm hτ
         · rw [mem_supportedOn.1 hN _ _ h3, mul_zero]
@@ -214,7 +215,7 @@ def rowGroup (A B : Type*) : Subgroup (Perm (A × B)) where
   inv_mem' := by
     intro π hπ x
     have h := hπ (π⁻¹ x)
-    rw [Perm.apply_inv_self] at h
+    rw [perm_apply_inv] at h
     exact h.symm
 
 /-- The permutations of the table that keep every card in its column. -/
@@ -227,7 +228,7 @@ def colGroup (A B : Type*) : Subgroup (Perm (A × B)) where
   inv_mem' := by
     intro π hπ x
     have h := hπ (π⁻¹ x)
-    rw [Perm.apply_inv_self] at h
+    rw [perm_apply_inv] at h
     exact h.symm
 
 lemma mem_rowGroup {π : Perm (A × B)} : π ∈ rowGroup A B ↔ ∀ x, (π x).2 = x.2 := Iff.rfl

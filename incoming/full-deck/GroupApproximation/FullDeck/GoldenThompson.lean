@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
@@ -18,6 +20,7 @@ to infinity in the Lie product formula.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open Filter Topology Matrix
 
@@ -73,7 +76,7 @@ theorem trace_word_bounds (r : ℕ) :
     constructor
     · intro M
       have h := trace_transpose_mul_sq_le Mᵀ M
-      rw [Matrix.transpose_transpose, trace_mul_comm M Mᵀ, ← sq] at h
+      rw [Matrix.transpose_transpose, trace_mul_comm M Mᵀ, ← sq (trace (Mᵀ * M))] at h
       simpa [sq] using abs_le_of_sq_le_sq h (trace_transpose_mul_self_nonneg M)
     · intro A B hA hB
       have h := trace_transpose_mul_sq_le A B
@@ -107,7 +110,7 @@ theorem trace_word_bounds (r : ℕ) :
         have e : (A * B)ᵀ * (A * B) = B * (A ^ 2 * B) := by
           rw [Matrix.transpose_mul, hA.eq, hB.eq, sq]
           simp only [Matrix.mul_assoc]
-        rw [e, trace_mul_pow_comm] at h
+        rw [e, trace_mul_pow_comm B (A ^ 2 * B)] at h
         simpa only [sq, Matrix.mul_assoc] using h
       have h2 := ihE (A ^ 2) (B ^ 2) (hA.pow 2) (hB.pow 2)
       rw [← pow_mul, ← pow_mul] at h2
@@ -129,7 +132,7 @@ theorem trace_mul_pow_le (r : ℕ) : ∀ {A B : Matrix X X ℝ}, A.IsSymm → B.
       have e : (A * B)ᵀ * (A * B) = B * (A ^ 2 * B) := by
         rw [Matrix.transpose_mul, hA.eq, hB.eq, sq]
         simp only [Matrix.mul_assoc]
-      rw [e, trace_mul_pow_comm] at h
+      rw [e, trace_mul_pow_comm B (A ^ 2 * B)] at h
       simpa only [sq, Matrix.mul_assoc] using h
     have h2 := ih (hA.pow 2) (hB.pow 2)
     rw [← pow_mul, ← pow_mul] at h2
@@ -203,31 +206,44 @@ lemma tendsto_smul_sub_one_of_hasDerivAt {f : ℝ → 𝔸} {a : 𝔸} (hf : Has
   have h := hf.tendsto_slope_zero_right.comp
     (tendsto_inv_atTop_nhdsGT_zero.comp (tendsto_natCast_atTop_atTop (R := ℝ)))
   refine h.congr fun n => ?_
-  simp [Function.comp_def, h0]
+  simp only [Function.comp_apply, zero_add, inv_inv, h0]
 
-end LieProduct
+omit [NormOneClass 𝔸] in
+/-- The derivative of `exp (u a)` at `u = 0`. -/
+lemma hasDerivAt_exp_smul_zero [CompleteSpace 𝔸] (a : 𝔸) :
+    HasDerivAt (fun u : ℝ => NormedSpace.exp (u • a)) a 0 := by
+  have h := hasDerivAt_exp_smul_const (𝕂 := ℝ) a 0
+  rwa [zero_smul, NormedSpace.exp_zero, one_mul] at h
 
-open scoped Matrix.Norms.Operator in
-/-- **The Lie product formula** for real matrices. -/
-theorem tendsto_exp_mul_exp_pow [Nonempty X] (A B : Matrix X X ℝ) :
-    Tendsto (fun n : ℕ => (NormedSpace.exp ((n : ℝ)⁻¹ • A) * NormedSpace.exp ((n : ℝ)⁻¹ • B)) ^ n)
-      atTop (𝓝 (NormedSpace.exp (A + B))) := by
-  have hexp : ∀ C : Matrix X X ℝ, HasDerivAt (fun u : ℝ => NormedSpace.exp (u • C)) C 0 := by
-    intro C
-    have h := hasDerivAt_exp_smul_const (𝕂 := ℝ) C 0
-    simpa using h
-  have hS := tendsto_smul_sub_one_of_hasDerivAt (hexp (A + B)) (by simp)
+/-- The Lie product formula in a Banach algebra. -/
+lemma tendsto_exp_mul_exp_pow_of_complete [CompleteSpace 𝔸] (a b : 𝔸) :
+    Tendsto (fun n : ℕ => (NormedSpace.exp ((n : ℝ)⁻¹ • a) * NormedSpace.exp ((n : ℝ)⁻¹ • b)) ^ n)
+      atTop (𝓝 (NormedSpace.exp (a + b))) := by
+  have hS := tendsto_smul_sub_one_of_hasDerivAt (hasDerivAt_exp_smul_zero (a + b)) (by simp)
   have hT := tendsto_smul_sub_one_of_hasDerivAt
-    (f := fun u : ℝ => NormedSpace.exp (u • A) * NormedSpace.exp (u • B)) (a := A + B)
-    (by simpa using (hexp A).mul (hexp B)) (by simp)
-  have h := (tendsto_pow_sub_pow hS hT).const_sub (NormedSpace.exp (A + B))
+    (f := fun u : ℝ => NormedSpace.exp (u • a) * NormedSpace.exp (u • b)) (a := a + b)
+    (((hasDerivAt_exp_smul_zero a).mul (hasDerivAt_exp_smul_zero b)).congr_deriv (by simp)) (by simp)
+  have h := (tendsto_pow_sub_pow hS hT).const_sub (NormedSpace.exp (a + b))
   rw [sub_zero] at h
   refine h.congr' ?_
   filter_upwards [eventually_gt_atTop 0] with n hn0
   have hn : (n : ℝ) ≠ 0 := by exact_mod_cast hn0.ne'
-  have e : NormedSpace.exp ((n : ℝ)⁻¹ • (A + B)) ^ n = NormedSpace.exp (A + B) := by
-    rw [← Matrix.exp_nsmul, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, mul_inv_cancel₀ hn, one_smul]
+  have e : NormedSpace.exp ((n : ℝ)⁻¹ • (a + b)) ^ n = NormedSpace.exp (a + b) := by
+    letI : NormedAlgebra ℚ 𝔸 := NormedAlgebra.restrictScalars ℚ ℝ 𝔸
+    rw [← NormedSpace.exp_nsmul, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, mul_inv_cancel₀ hn, one_smul]
+  change NormedSpace.exp (a + b) - (NormedSpace.exp ((n : ℝ)⁻¹ • (a + b)) ^ n -
+    (NormedSpace.exp ((n : ℝ)⁻¹ • a) * NormedSpace.exp ((n : ℝ)⁻¹ • b)) ^ n) = _
   rw [e, sub_sub_cancel]
+
+end LieProduct
+
+set_option backward.isDefEq.respectTransparency false in
+open scoped Matrix.Norms.Operator in
+/-- **The Lie product formula** for real matrices. -/
+theorem tendsto_exp_mul_exp_pow [Nonempty X] (A B : Matrix X X ℝ) :
+    Tendsto (fun n : ℕ => (NormedSpace.exp ((n : ℝ)⁻¹ • A) * NormedSpace.exp ((n : ℝ)⁻¹ • B)) ^ n)
+      atTop (𝓝 (NormedSpace.exp (A + B))) :=
+  tendsto_exp_mul_exp_pow_of_complete A B
 
 /-! ### Golden-Thompson -/
 

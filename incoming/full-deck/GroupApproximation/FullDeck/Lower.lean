@@ -11,8 +11,9 @@ the square root of the number of cards, `φ` tells the two apart.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
-open Matrix hiding swap
+open Matrix
 open Equiv (Perm swap)
 
 namespace GroupApproximation.FullDeck
@@ -222,7 +223,7 @@ lemma redPairs_eq (h : V → ℝ) (R : Finset V) (σ : Perm V) :
   ring
 
 lemma mul_swap_inv_apply (σ : Perm V) (x y c : V) : (σ * swap x y)⁻¹ c = swap x y (σ⁻¹ c) := by
-  rw [mul_inv_rev, Perm.mul_apply, Equiv.swap_inv]
+  rw [_root_.mul_inv_rev, Perm.mul_apply, Equiv.swap_inv]
 
 variable {h : V → ℝ} {g : ℝ}
 
@@ -231,14 +232,14 @@ lemma deckLap_redSum (hw : ∀ x y, w x y = w y x) (hh : lapMatrix w *ᵥ h = g 
   have hpt : ∀ a, ∑ y, w a y * (h a - h y) = g * h a := fun a => by
     rw [← lapMatrix_mulVec, hh]; rfl
   ext σ
-  rw [deckLap_mulVec, Pi.smul_apply, smul_eq_mul, redSum, Finset.mul_sum]
+  rw [deckLap_mulVec, Pi.smul_apply, smul_eq_mul, redSum]
   have h1 : ∀ x y, w x y * (∑ c ∈ R, h (σ⁻¹ c) - redSum h R (σ * swap x y)) =
       ∑ c ∈ R, w x y * (h (σ⁻¹ c) - h (swap x y (σ⁻¹ c))) := by
     intro x y
     rw [redSum, ← Finset.sum_sub_distrib, Finset.mul_sum]
     exact Finset.sum_congr rfl fun c _ => by rw [mul_swap_inv_apply]
   simp only [h1]
-  rw [Finset.sum_congr rfl fun x _ => Finset.sum_comm, Finset.sum_comm, Finset.mul_sum]
+  rw [sum_rotate, Finset.mul_sum, Finset.mul_sum]
   exact Finset.sum_congr rfl fun c _ => by rw [half_sum_swap_one hw h, hpt]
 
 lemma le_deckLap_redPairs (hw : ∀ x y, w x y = w y x) (hw0 : ∀ x y, 0 ≤ w x y)

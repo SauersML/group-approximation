@@ -12,6 +12,9 @@ the laws of a category this is not needed.
 Here `V` is the set of the 27 cells of the two bars. The diagram is drawn in the tables
 (`BarCell.drawn`), so by `Cells.Drawn.val_comp` the table of a composite is the composite of the
 tables (`Arr.tab_comp`), for all arrows of the diagram at once.
+
+The diagram of the two bars is in print: Zhenyu Sun, *Counterexamples to homotopical pasting for
+positive polygraphs*, Zenodo 25218849, 15 December 2026; see also Zenodo 25337574, 17 December 2026.
 -/
 
 set_option autoImplicit false
@@ -264,7 +267,8 @@ instance Col.decAll (p : Col → Prop) [DecidablePred p] : Decidable (∀ c, p c
       | .e i => h.1 i
       | .lo y => h.2.1 y
       | .hi y => h.2.2.1 y
-      | .both y z => h.2.2.2 y z, fun h => ⟨fun _ => h _, fun _ => h _, fun _ => h _, fun _ _ => h _⟩⟩
+      | .both y z => h.2.2.2 y z,
+     fun h => ⟨fun _ => h _, fun _ => h _, fun _ => h _, fun _ _ => h _⟩⟩
 
 instance BarCell.decAll (p : BarCell → Prop) [DecidablePred p] : Decidable (∀ c, p c) :=
   decidable_of_iff ((∀ i, p (.x i)) ∧ (∀ i, p (.f i)) ∧ (∀ i, p (.g i)) ∧ (∀ y, p (.l1 y)) ∧
@@ -391,7 +395,8 @@ def tab : Arr → Tab BarCell
   | .pt i => cells.x i
   | .L c => colTab cells.f cells.l1 cells.l2 c
   | .R d => colTab cells.g cells.r4 cells.r3 d
-  | .LR c d => Tab.comp dim 0 (colTab cells.f cells.l1 cells.l2 c) (colTab cells.g cells.r4 cells.r3 d)
+  | .LR c d =>
+      Tab.comp dim 0 (colTab cells.f cells.l1 cells.l2 c) (colTab cells.g cells.r4 cells.r3 d)
   | .A u v => tabA u v
   | .B u v => tabB u v
   | .AB => Tab.comp dim 2 (tabA (some .p) (some .p)) (tabB (some .p') (some .p'))

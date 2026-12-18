@@ -1,4 +1,5 @@
 import Mathlib.Analysis.InnerProductSpace.Spectrum
+import Mathlib.Analysis.Matrix.Hermitian
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
@@ -17,6 +18,7 @@ Everything is written for plain functions `X → ℝ` and the dot product.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open Matrix
 
@@ -62,7 +64,7 @@ lemma sum_sq_le_dotProduct_self (he : ∀ i j, e i ⬝ᵥ e j = if i = j then 1 
   have h2 : p ⬝ᵥ p = ∑ j, (e j ⬝ᵥ f) ^ 2 := by
     conv_lhs => rw [hp, sum_dotProduct]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [smul_dotProduct, hp, dotProduct_sum_smul he, smul_eq_mul, sq]
+    rw [smul_dotProduct, dotProduct_sum_smul he, smul_eq_mul, sq]
   have h3 : 0 ≤ (f - p) ⬝ᵥ (f - p) := by
     simpa [dotProduct] using Finset.sum_nonneg fun x (_ : x ∈ Finset.univ) =>
       mul_self_nonneg ((f - p) x)
@@ -234,12 +236,14 @@ theorem sum_le_sum_of_mem_span {A : Matrix X X ℝ} (hA : A.IsSymm) {e : J → X
     intro f t hf
     have h1 := eq_sum_of_mem_span hv.orth (hvs f)
     conv_rhs => rw [h1]
+    change (∑ k, if κ k = t then (v k ⬝ᵥ f) • v k else (0 : X → ℝ)) = _
     refine Finset.sum_congr rfl fun k _ => ?_
     by_cases hk : κ k = t
     · rw [if_pos hk]
     · rw [if_neg hk, hcoef hf k hk, zero_smul]
   have hPne : ∀ {f : X → ℝ} {s t : ℝ}, A *ᵥ f = s • f → s ≠ t → P t f = 0 := by
     intro f s t hf hst
+    change (∑ k, if κ k = t then (v k ⬝ᵥ f) • v k else (0 : X → ℝ)) = 0
     refine Finset.sum_eq_zero fun k _ => ?_
     by_cases hk : κ k = t
     · rw [if_pos hk, hcoef hf k (by rw [hk]; exact hst.symm), zero_smul]

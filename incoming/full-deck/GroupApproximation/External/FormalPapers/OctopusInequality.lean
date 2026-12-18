@@ -66,8 +66,8 @@ private lemma swap_braid {α : Type*} [DecidableEq α] {a b c : α}
 private lemma inner_rep_inv {V E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (ρ : Equiv.Perm V →* (E →ₗ[ℝ] E)) (hρ : ∀ σ x y, ⟪ρ σ x, ρ σ y⟫_ℝ = ⟪x, y⟫_ℝ)
     (σ : Equiv.Perm V) (x y : E) : ⟪ρ σ x, y⟫_ℝ = ⟪x, ρ σ⁻¹ y⟫_ℝ := by
-  rw [← hρ σ⁻¹ (ρ σ x) y, ← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one,
-    one_apply_eq_self]
+  rw [← hρ σ⁻¹ (ρ σ x) y, ← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one,
+    Module.End.one_apply]
 
 private lemma inner_rep_swap_symm {V E : Type*} [DecidableEq V] [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (ρ : Equiv.Perm V →* (E →ₗ[ℝ] E))
@@ -83,7 +83,7 @@ private lemma inner_one_sub_swap_eq_half_norm_sq {V E : Type*} [DecidableEq V]
     have h := hρ (Equiv.swap u v) x x
     rw [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at h
     nlinarith [norm_nonneg x, norm_nonneg (ρ (Equiv.swap u v) x)]
-  rw [norm_sub_sq_real, hnorm, LinearMap.sub_apply, one_apply_eq_self, inner_sub_right,
+  rw [norm_sub_sq_real, hnorm, LinearMap.sub_apply, Module.End.one_apply, inner_sub_right,
     real_inner_self_eq_norm_sq]; ring
 
 private lemma inner_one_sub_swap_nonneg {V E : Type*} [DecidableEq V] [NormedAddCommGroup E]
@@ -96,7 +96,7 @@ private lemma inner_one_sub_swap_symm {V E : Type*} [DecidableEq V] [NormedAddCo
     [InnerProductSpace ℝ E] (ρ : Equiv.Perm V →* (E →ₗ[ℝ] E))
     (hρ : ∀ σ x y, ⟪ρ σ x, ρ σ y⟫_ℝ = ⟪x, y⟫_ℝ) (u v : V) (x y : E) :
     ⟪(1 - ρ (Equiv.swap u v)) x, y⟫_ℝ = ⟪x, (1 - ρ (Equiv.swap u v)) y⟫_ℝ := by
-  simp only [LinearMap.sub_apply, one_apply_eq_self, inner_sub_left, inner_sub_right,
+  simp only [LinearMap.sub_apply, Module.End.one_apply, inner_sub_left, inner_sub_right,
     inner_rep_swap_symm ρ hρ u v]
 
 private lemma sum_fin_double_split {m : ℕ} {M : Type*} [AddCommMonoid M] (F : Fin m → Fin m → M) :
@@ -277,14 +277,14 @@ private lemma four_point_D_nonneg {E : Type*} [NormedAddCommGroup E] [InnerProdu
         = 24 by simpa using card_perm_fin4, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul]; norm_num
   have hqG_qH : qG * qH = qG := by
     ext x; refine ext_inner_right ℝ fun y ↦ ?_
-    rw [mul_apply_eq_comp, hqG_symm', hqH_symm', ← mul_apply_eq_comp, hqH_qG, ← hqG_symm']
+    rw [Module.End.mul_apply, hqG_symm', hqH_symm', ← Module.End.mul_apply, hqH_qG, ← hqG_symm']
   have hproj : (qH - qG) * (qH - qG) = qH - qG := by
     rw [mul_sub, sub_mul, sub_mul, hqH_sq, hqH_qG, hqG_qH, hqG_sq]; abel
   have hsymm : ∀ x y : E, ⟪(qH - qG) x, y⟫_ℝ = ⟪x, (qH - qG) y⟫_ℝ := fun x y ↦ by
     simp only [LinearMap.sub_apply, inner_sub_left, inner_sub_right, hqH_symm', hqG_symm']
   rw [hD_eq, LinearMap.smul_apply, inner_smul_right,
     show ⟪w, (qH - qG) w⟫_ℝ = ‖(qH - qG) w‖ ^ 2 by
-      rw [← real_inner_self_eq_norm_sq, hsymm, ← mul_apply_eq_comp, hproj]]
+      rw [← real_inner_self_eq_norm_sq, hsymm, ← Module.End.mul_apply, hproj]]
   positivity
 
 /-! #### Inductive-step algebraic helpers for the octopus inequality -/
@@ -298,13 +298,13 @@ private lemma proj_identities {E : Type*} [NormedAddCommGroup E] [InnerProductSp
       (∀ x y, ⟪pPos x, y⟫_ℝ = ⟪x, pPos y⟫_ℝ) ∧ (∀ x y, ⟪pNeg x, y⟫_ℝ = ⟪x, pNeg y⟫_ℝ) := by
   subst hpPos hpNeg
   have hTT : ∀ x : E, T (T x) = x := fun x ↦ by
-    simpa [mul_apply_eq_comp, one_apply_eq_self] using LinearMap.congr_fun hT_sq x
+    simpa [Module.End.mul_apply, Module.End.one_apply] using LinearMap.congr_fun hT_sq x
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun x y ↦ ?_, fun x y ↦ ?_⟩
   all_goals first
-    | (ext x; simp only [mul_apply_eq_comp, LinearMap.add_apply, LinearMap.sub_apply,
-        LinearMap.neg_apply, LinearMap.smul_apply, LinearMap.zero_apply, one_apply_eq_self,
+    | (ext x; simp only [Module.End.mul_apply, LinearMap.add_apply, LinearMap.sub_apply,
+        LinearMap.neg_apply, LinearMap.smul_apply, LinearMap.zero_apply, Module.End.one_apply,
         map_smul, map_add, map_sub, hTT]; module)
-    | simp only [LinearMap.smul_apply, LinearMap.add_apply, LinearMap.sub_apply, one_apply_eq_self,
+    | simp only [LinearMap.smul_apply, LinearMap.add_apply, LinearMap.sub_apply, Module.End.one_apply,
         inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
         inner_sub_right, conj_trivial, hT_symm]
 
@@ -327,14 +327,14 @@ private lemma octopus_stepA_quad {E : Type*} [NormedAddCommGroup E] [InnerProduc
     hpPos_symm, hpNeg_symm⟩ := proj_identities (pPos := pPos) (pNeg := pNeg) hT_sq hT_symm rfl rfl
   let vp : E := pPos v; let vm : E := pNeg v; let lam : ℝ := (C + cLast) / C'
   have hvp_add_vm : vp + vm = v := by
-    simpa only [LinearMap.add_apply, one_apply_eq_self] using LinearMap.congr_fun hpPos_add_pNeg v
+    simpa only [LinearMap.add_apply, Module.End.one_apply] using LinearMap.congr_fun hpPos_add_pNeg v
   have hT_vp : T vp = vp := by change (T * pPos) v = pPos v; rw [hT_pPos]
   have hT_vm : T vm = -vm := by change (T * pNeg) v = -(pNeg v); rw [hT_pNeg]; rfl
   have hpPos_w : pPos w = vp := by
-    simp only [w, map_add, map_smul, vp, ← mul_apply_eq_comp, hpPos_sq, hpPos_pNeg,
+    simp only [w, map_add, map_smul, vp, ← Module.End.mul_apply, hpPos_sq, hpPos_pNeg,
       LinearMap.zero_apply, smul_zero, add_zero]
   have hpNeg_w : pNeg w = lam • vm := by
-    simp only [w, map_add, map_smul, vm, lam, ← mul_apply_eq_comp, hpNeg_pPos, hpNeg_sq,
+    simp only [w, map_add, map_smul, vm, lam, ← Module.End.mul_apply, hpNeg_pPos, hpNeg_sq,
       LinearMap.zero_apply, zero_add]
   set α := ⟪vp, A vp⟫_ℝ; set β := ⟪vp, A vm⟫_ℝ; set γ := ⟪vm, A vm⟫_ℝ; set δ := ⟪vm, vm⟫_ℝ
   have hβ' : ⟪vm, A vp⟫_ℝ = β := by rw [← hA_symm, real_inner_comm]
@@ -350,10 +350,10 @@ private lemma octopus_stepA_quad {E : Type*} [NormedAddCommGroup E] [InnerProduc
   have hv1T : ⟪v, (1 - T) v⟫_ℝ = 2 * δ := by
     have h1Tv : (1 - T) v = (2 : ℝ) • vm := by
       conv_lhs => rw [← hvp_add_vm]
-      simp only [LinearMap.sub_apply, one_apply_eq_self, map_add, hT_vp, hT_vm]; module
+      simp only [LinearMap.sub_apply, Module.End.one_apply, map_add, hT_vp, hT_vm]; module
     have horth : ⟪vp, vm⟫_ℝ = 0 := by
       change ⟪pPos v, pNeg v⟫_ℝ = 0
-      rw [hpPos_symm, ← mul_apply_eq_comp, hpPos_pNeg, LinearMap.zero_apply, inner_zero_right]
+      rw [hpPos_symm, ← Module.End.mul_apply, hpPos_pNeg, LinearMap.zero_apply, inner_zero_right]
     rw [h1Tv, inner_smul_right, ← hvp_add_vm, inner_add_left, horth, zero_add]
   have hvO : ⟪v, O v⟫_ℝ = (α + 2 * β + γ) + cLast * (2 * δ) - (cLast / C) * (α - 2 * β + γ) := by
     rw [hO_id, LinearMap.sub_apply, LinearMap.add_apply, LinearMap.smul_apply,
@@ -373,7 +373,7 @@ private lemma octopus_stepA_quad {E : Type*} [NormedAddCommGroup E] [InnerProduc
       change ⟪w, pNeg (A (pPos w))⟫_ℝ = lam * β
       rw [← hpNeg_symm, hpNeg_w, hpPos_w, inner_smul_left, conj_trivial, hβ']
     have h4 : ⟪w, pNeg w⟫_ℝ = lam ^ 2 * δ := by
-      rw [← hpNeg_sq, mul_apply_eq_comp, ← hpNeg_symm, hpNeg_w, inner_smul_left,
+      rw [← hpNeg_sq, Module.End.mul_apply, ← hpNeg_symm, hpNeg_w, inner_smul_left,
         inner_smul_right, conj_trivial]; ring
     simp only [M, LinearMap.add_apply, LinearMap.smul_apply, inner_add_right,
       inner_smul_right, h1, h2, h3, h4]; ring
@@ -417,7 +417,7 @@ private lemma octopus_stepB_nonneg {m : ℕ} {E : Type*} [NormedAddCommGroup E]
     simp only [S', Ti, LinearMap.sum_apply, LinearMap.smul_apply, sum_inner, inner_sum,
       inner_smul_left, inner_smul_right, conj_trivial, inner_rep_swap_symm ρ hρ]
   have hB_adj : ∀ x y : E, ⟪Bs x, y⟫_ℝ = ⟪x, B y⟫_ℝ := fun x y ↦ by
-    simp only [Bs, B, LinearMap.sub_apply, LinearMap.smul_apply, mul_apply_eq_comp,
+    simp only [Bs, B, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.mul_apply,
       inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right, conj_trivial,
       hpNeg_symm, hpPos_symm, hS'_symm]
   have hpPos_A_pNeg : pPos * A * pNeg = -(pPos * S' * pNeg) := by
@@ -435,10 +435,10 @@ private lemma octopus_stepB_nonneg {m : ℕ} {E : Type*} [NormedAddCommGroup E]
       Finset.sum_const_zero, sub_zero, zero_sub]
   have hpNeg_A_pPos : pNeg * A * pPos = -(pNeg * S' * pPos) := by
     ext x; refine ext_inner_right ℝ fun y ↦ ?_
-    rw [LinearMap.neg_apply, inner_neg_left, mul_apply_eq_comp, mul_apply_eq_comp,
-      mul_apply_eq_comp, mul_apply_eq_comp, hpNeg_symm, hA_symm, hpPos_symm,
-      ← mul_apply_eq_comp, ← mul_apply_eq_comp, hpPos_A_pNeg, LinearMap.neg_apply,
-      inner_neg_right, mul_apply_eq_comp, mul_apply_eq_comp, ← hpPos_symm, ← hS'_symm, ← hpNeg_symm]
+    rw [LinearMap.neg_apply, inner_neg_left, Module.End.mul_apply, Module.End.mul_apply,
+      Module.End.mul_apply, Module.End.mul_apply, hpNeg_symm, hA_symm, hpPos_symm,
+      ← Module.End.mul_apply, ← Module.End.mul_apply, hpPos_A_pNeg, LinearMap.neg_apply,
+      inner_neg_right, Module.End.mul_apply, Module.End.mul_apply, ← hpPos_symm, ← hS'_symm, ← hpNeg_symm]
   have hM_sub_BsB : M - (2 / C' : ℝ) • (Bs * B) =
       pPos * A * pPos - (2 / C' : ℝ) • (pPos * S' * pNeg * S' * pPos) := by
     have hmul : Bs * B = ((C' / 2) ^ 2 : ℝ) • pNeg - (C' / 2 : ℝ) • (pNeg * S' * pPos) -
@@ -534,7 +534,7 @@ private lemma octopus_stepB_nonneg {m : ℕ} {E : Type*} [NormedAddCommGroup E]
         simp [τ4, viaEmbeddingHom_swap, ι4]] at h
     exact h
   have hBsB_nonneg : 0 ≤ ⟪w, (Bs * B) w⟫_ℝ := by
-    rw [mul_apply_eq_comp, real_inner_comm, hB_adj, real_inner_self_eq_norm_sq]; exact sq_nonneg _
+    rw [Module.End.mul_apply, real_inner_comm, hB_adj, real_inner_self_eq_norm_sq]; exact sq_nonneg _
   have hdiff_nonneg : 0 ≤ ⟪w, (M - (2 / C' : ℝ) • (Bs * B)) w⟫_ℝ := by
     have h1 : C' * ⟪w, (M - (2 / C' : ℝ) • (Bs * B)) w⟫_ℝ = ∑ i : Fin m,
         ∑ j ∈ Finset.univ.filter (fun j : Fin m ↦ i < j), c' i * c' j * ⟪w, Dij i j w⟫_ℝ := by

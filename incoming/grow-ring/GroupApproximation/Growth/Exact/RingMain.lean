@@ -177,14 +177,11 @@ theorem sum_resp (hσ : σ = 1 ∨ σ = -1) (c t : ℝ) (x : ZMod N) :
     intro y
     have k := sum_shapes y (W := fun h ↦ (bend y h : ℝ) ^ 2)
       (fun h hh k ↦ by
-        change (bend y (pose 1 k h) : ℝ) ^ 2 = (bend y h : ℝ) ^ 2
         rw [hh.bend_pose (Or.inl rfl), one_mul])
       (fun h _ e ↦ by
-        change (bend y h : ℝ) ^ 2 = 0
         rw [e, Int.cast_zero]
         ring)
       fun h hh ↦ by
-        change (bend y (reflect y h) : ℝ) ^ 2 = (bend y h : ℝ) ^ 2
         rw [hh.bend_reflect, Int.cast_neg, neg_sq]
     refine k.trans (congrArg _ ?_)
     rw [card_eq_sum_ones, Nat.cast_sum]
@@ -202,15 +199,10 @@ theorem sum_resp (hσ : σ = 1 ∨ σ = -1) (c t : ℝ) (x : ZMod N) :
     intro y
     have k := sum_shapes y (W := fun h ↦ (bend y h : ℝ) * jump σ c t x y h)
       (fun h hh k ↦ by
-        change (bend y (pose 1 k h) : ℝ) * jump σ c t x y (pose 1 k h) =
-          (bend y h : ℝ) * jump σ c t x y h
         rw [hh.bend_pose (Or.inl rfl), one_mul, jump_pose])
       (fun h hh e ↦ by
-        change (bend y h : ℝ) * jump σ c t x y h = 0
         rw [jump_of_flat hh e, mul_zero])
       fun h hh ↦ by
-        change (bend y (reflect y h) : ℝ) * jump σ c t x y (reflect y h) =
-          (bend y h : ℝ) * jump σ c t x y h
         rw [hh.bend_reflect, jump_reflect hh, Int.cast_neg, neg_mul_neg]
     refine Eq.trans (sum_congr rfl fun s _ ↦ ?_)
       (k.trans (congrArg _ (sum_congr rfl fun a ha ↦ ?_)))
@@ -298,13 +290,10 @@ theorem energy_eq (c r t : ℝ) (x : ZMod N) :
   refine sum_congr rfl fun y _ ↦ ?_
   have k := sum_shapes y (W := fun h ↦ jump (-1) c r 0 y h * jump 1 0 t x y h)
     (fun h _ k ↦ by
-      change jump (-1) c r 0 y (pose 1 k h) * jump 1 0 t x y (pose 1 k h) = _
       rw [jump_pose, jump_pose])
     (fun h hh e ↦ by
-      change jump (-1) c r 0 y h * jump 1 0 t x y h = 0
       rw [jump_of_flat hh e, zero_mul])
     fun h hh ↦ by
-      change jump (-1) c r 0 y (reflect y h) * jump 1 0 t x y (reflect y h) = _
       rw [jump_reflect hh, jump_reflect hh, neg_mul_neg]
   have p1 : c + (1 + c) = 1 + 2 * c := by ring
   have p2 : c - (1 + c) = ((-1 : ℤ) : ℝ) := by
@@ -373,11 +362,9 @@ theorem sum_energy_le (hN : 7 ≤ N) (hc : 0 ≤ c) {r : ℝ} (hr : 0 ≤ r) (ht
   have h4 : (2 : ℝ) * #(arcs (0 : ZMod N)) ≤ Fintype.card (Shape N) := by
     have k := sum_shapes (0 : ZMod N) (W := fun h ↦ if bend 0 h = 0 then (0 : ℝ) else 1)
       (fun h hh k ↦ by
-        change (if bend 0 (pose 1 k h) = 0 then (0 : ℝ) else 1) = if bend 0 h = 0 then 0 else 1
         rw [hh.bend_pose (Or.inl rfl), one_mul])
       (fun h _ e ↦ if_pos e)
       fun h hh ↦ by
-        change (if bend 0 (reflect 0 h) = 0 then (0 : ℝ) else 1) = if bend 0 h = 0 then 0 else 1
         rw [hh.bend_reflect]
         exact if_congr neg_eq_zero rfl rfl
     have k1 : ∑ a ∈ arcs (0 : ZMod N), (if bend 0 a = 0 then (0 : ℝ) else 1) =

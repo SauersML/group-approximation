@@ -5,14 +5,17 @@ import GroupApproximation.StrictCat.TwoBars
 
 `Arr` lists the arrows that can be built from the 27 cells of the diagram of the two bars, and
 `Cells.val` gives their values in a category in which the diagram is drawn. The main statement is
-`Cells.Drawn.val_comp`: composites go to composites. So the value of a composite depends only on the arrow,
-not on the way in which it is built.
+`Cells.Drawn.val_comp`: composites go to composites. So the value of a composite depends only on the
+arrow, not on the way in which it is built.
 
 The reason. Without the bars there are two columns side by side, each with two places on top of each
 other, and by interchange everything can be done place by place. A bar `A` fills one place in each
 column; the two places that are left are below it on the right and above it on the left, and what
 happens there slides past `A`. Only one arrow contains both bars, and for it the equations of
 `InfCat.loop` say that all ways to build it agree.
+
+The diagram of the two bars is in print: Zhenyu Sun, *Counterexamples to homotopical pasting for
+positive polygraphs*, Zenodo 25218849, 15 December 2026; see also Zenodo 25337574, 17 December 2026.
 -/
 
 set_option autoImplicit false
@@ -293,8 +296,8 @@ theorem ocomp_cases {u v : Option St} (h : u.map St.tgt = v.map St.src) :
 
 /-! ## A bar with something below and something above it -/
 
-/-- A bar `M` in the middle; `below`, `above` are what can stand below and above it (`none`: nothing),
-and `mid x` is what stands in the middle instead of `M`. -/
+/-- A bar `M` in the middle; `below`, `above` are what can stand below and above it (`none`:
+nothing), and `mid x` is what stands in the middle instead of `M`. -/
 structure Slab {X : Type u} (C : InfCat X) (q1 q2 : X) (qb qa : Option St → X)
     (below : Option St → X) (mid : St → X) (above : Option St → X) (M : X) : Prop where
   b0 : below none = q1
@@ -651,8 +654,8 @@ open InfCat
 
 variable {X : Type u}
 
-/-- The cells fit together as in the diagram. This says nothing about their dimensions (see `HasDims`;
-with them the conditions of rest follow, `drawn_of_dims`), and the cells may coincide. -/
+/-- The cells fit together as in the diagram. This says nothing about their dimensions (see
+`HasDims`; with them the conditions of rest follow, `drawn_of_dims`), and the cells may coincide. -/
 structure Drawn (D : Cells X) (C : InfCat X) : Prop where
   L : Column C (D.x 0) (D.x 1) D.f D.l1 D.l2
   R : Column C (D.x 1) (D.x 2) D.g D.r4 D.r3

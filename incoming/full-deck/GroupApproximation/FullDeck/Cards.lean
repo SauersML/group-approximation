@@ -16,8 +16,9 @@ below the first row. No representation theory is used.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
-open Matrix hiding swap
+open Matrix
 open Equiv (Perm swap)
 
 namespace GroupApproximation.FullDeck
@@ -38,8 +39,9 @@ lemma exists_orth_proj {X : Type*} [Fintype X] [DecidableEq X] (U : Submodule �
   refine ⟨∑ j, (e j ⬝ᵥ f) • e j, U.sum_mem fun j _ => U.smul_mem _ (heU j), fun g hg => ?_⟩
   rw [eq_sum_of_mem_span he.orth (hs hg), dotProduct_sum]
   refine Finset.sum_eq_zero fun j _ => ?_
-  rw [dotProduct_smul, dotProduct_comm, dotProduct_sub, dotProduct_sum_smul he.orth, sub_self,
-    smul_zero]
+  have h : (f - ∑ i, (e i ⬝ᵥ f) • e i) ⬝ᵥ e j = 0 := by
+    rw [dotProduct_comm, dotProduct_sub, dotProduct_sum_smul he.orth, sub_self]
+  rw [dotProduct_smul, h, smul_zero]
 
 /-! ### Functions of the places of some cards -/
 
@@ -119,8 +121,8 @@ lemma sum_swap_eq_zero {S : Finset V} {f : Perm V → ℝ} (hf : f ∈ pure S) {
       rw [Finset.mem_compl] at hu ⊢
       intro h
       have h1 := hπ _ h
-      rw [Perm.apply_inv_self] at h1
-      exact hu (h1 ▸ h)
+      rw [perm_apply_inv] at h1
+      exact hu (by rw [h1]; exact h)
     have hπ'' : ∀ u, u ∈ (S.erase s)ᶜ → π u ∈ (S.erase s)ᶜ := by
       intro u hu
       rw [Finset.mem_compl] at hu ⊢
@@ -139,7 +141,7 @@ lemma sum_swap_eq_zero {S : Finset V} {f : Perm V → ℝ} (hf : f ∈ pure S) {
     rcases eq_or_ne c s with rfl | hcs
     · simp [hu']
     · have hc' : c ∈ S.erase s := Finset.mem_erase.2 ⟨hcs, hc⟩
-      have h1 : c ≠ u' := fun h => (Finset.mem_compl.1 (hπ' u hu)) (h ▸ hc')
+      have h1 : c ≠ u' := fun h => (Finset.mem_compl.1 (hπ' u hu)) (show u' ∈ S.erase s from h ▸ hc')
       have h2 : c ≠ u := fun h => (Finset.mem_compl.1 hu) (h ▸ hc')
       rw [Perm.mul_apply, Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne hcs h1, hπ c hc',
         Equiv.swap_apply_of_ne_of_ne hcs h2]
@@ -276,7 +278,8 @@ lemma complete_energy_pure {S : Finset V} {f : Perm V → ℝ} (hf : f ∈ pure 
   set A : V → V → ℝ := fun c d => ∑ σ, f σ * (f σ - f (swap c d * σ)) with hA
   have hA0 : ∀ c d, 0 ≤ A c d := sum_mul_sub_swap_left_nonneg f
   have hAsymm : ∀ c d, A c d = A d c := fun c d => by simp only [hA, Equiv.swap_comm c d]
-  have hAdiag : ∀ c, A c c = 0 := fun c => by simp [hA]
+  have hAdiag : ∀ c, A c c = 0 := fun c => by
+    simp only [hA, swap_self_mul, sub_self, mul_zero, Finset.sum_const_zero]
   -- one card of `S`
   have hone : ∀ s ∈ S, ∑ u ∈ Sᶜ, A s u = (Fintype.card V - S.card + 1) * (f ⬝ᵥ f) := by
     intro s hs
@@ -355,7 +358,7 @@ def partAt (f : Perm V → ℝ) (c : V) (π : Perm {x // x ≠ v}) : ℝ := f (j
 lemma partAt_mem_highLayers {K : ℕ} {f : Perm V → ℝ} (hf : f ∈ highLayers V (K + 1)) (c : V) :
     partAt v f c ∈ highLayers {x // x ≠ v} K := by
   refine mem_highLayers.2 fun S hS g hg => ?_
-  set S' : Finset V := insert c (S.image fun x => swap c v (x : V)) with hS'
+  set S' : Finset V := insert c (S.image fun x : {x // x ≠ v} => swap c v (x : V)) with hS'
   have hcard : S'.card ≤ K + 1 :=
     (Finset.card_insert_le _ _).trans (Nat.succ_le_succ (Finset.card_image_le.trans hS))
   set G : Perm V → ℝ := fun σ => ∑ π, if σ = joinAt v c π then g π else 0 with hG
@@ -441,11 +444,13 @@ lemma sum_sum_partAt_energy (f : Perm V → ℝ) :
   rw [Finset.sum_comm, Finset.mul_sum]
   refine Finset.sum_congr rfl fun y _ => ?_
   rcases eq_or_ne x y with rfl | hxy
-  · simp
+  · have h0 : ∑ σ : Perm V, (f σ - f (σ * swap x x)) ^ 2 = 0 :=
+      Finset.sum_eq_zero fun σ _ => by rw [mul_swap_self, sub_self, sq, mul_zero]
+    simp only [h0, mul_zero, ite_self, Finset.sum_const_zero]
   · rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, one_mul]
     congr 1
     have h1 : (Finset.univ.filter fun v => x ≠ v ∧ y ≠ v) = ({x, y} : Finset V)ᶜ := by
-      ext v; simp [eq_comm, not_or]
+      ext v; simp [eq_comm]
     have h2 : 2 ≤ Fintype.card V := by
       rw [← Finset.card_pair hxy]; exact Finset.card_le_univ _
     rw [h1, Finset.card_compl, Finset.card_pair hxy, Nat.cast_sub h2]

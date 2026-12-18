@@ -6,9 +6,12 @@ import Mathlib.Data.Fintype.OfMap
 # The arrows of the two crossing bars as a table of arrows
 
 In every strict category without identities in which the diagram of the two bars is drawn, its 837
-arrows form an `ArrowTable`: the values are `Cells.val`, the marks are the tables of numbers `BarCell.tab`,
-and all composites of the diagram are in the list. That they hold in the category is
+arrows form an `ArrowTable`: the values are `Cells.val`, the marks are the tables of numbers
+`BarCell.tab`, and all composites of the diagram are in the list. That they hold in the category is
 `Cells.Drawn.val_comp`.
+
+The diagram of the two bars is in print: Zhenyu Sun, *Counterexamples to homotopical pasting for
+positive polygraphs*, Zenodo 25218849, 15 December 2026; see also Zenodo 25337574, 17 December 2026.
 -/
 
 set_option autoImplicit false
@@ -18,8 +21,8 @@ namespace Simpson
 /-- All 27 cells. -/
 def BarCell.all : List BarCell :=
   [.x 0, .x 1, .x 2, .f 0, .f 1, .f 2, .g 0, .g 1, .g 2, .l1 .p, .l1 .p', .l1 .a, .l1 .s,
-    .l2 .p, .l2 .p', .l2 .a, .l2 .s, .r4 .p, .r4 .p', .r4 .a, .r4 .s, .r3 .p, .r3 .p', .r3 .a, .r3 .s,
-    .A, .B]
+    .l2 .p, .l2 .p', .l2 .a, .l2 .s, .r4 .p, .r4 .p', .r4 .a, .r4 .s,
+    .r3 .p, .r3 .p', .r3 .a, .r3 .s, .A, .B]
 
 instance : Fintype BarCell := Fintype.ofList BarCell.all (by decide +kernel)
 

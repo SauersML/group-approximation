@@ -12,8 +12,9 @@ import Mathlib.Algebra.Order.Chebyshev
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
-open Matrix hiding swap
+open Matrix
 open Equiv (Perm swap)
 
 namespace GroupApproximation.FullDeck
@@ -21,6 +22,23 @@ namespace GroupApproximation.FullDeck
 noncomputable section
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-! ### Small facts about permutations and sums -/
+
+lemma perm_apply_inv {α : Type*} (π : Perm α) (a : α) : π (π⁻¹ a) = a := Equiv.apply_symm_apply π a
+
+lemma perm_inv_apply {α : Type*} (π : Perm α) (a : α) : π⁻¹ (π a) = a := Equiv.symm_apply_apply π a
+
+lemma mul_swap_self (σ : Perm V) (x : V) : σ * swap x x = σ := Equiv.ext fun a => by simp
+
+lemma swap_self_mul (σ : Perm V) (x : V) : swap x x * σ = σ := Equiv.ext fun a => by simp
+
+/-- The third sum of three goes to the front. -/
+lemma sum_rotate {A B C : Type*} (s : Finset A) (t : Finset B) (u : Finset C) (F : A → B → C → ℝ) :
+    ∑ a ∈ s, ∑ b ∈ t, ∑ c ∈ u, F a b c = ∑ c ∈ u, ∑ a ∈ s, ∑ b ∈ t, F a b c := by
+  calc ∑ a ∈ s, ∑ b ∈ t, ∑ c ∈ u, F a b c = ∑ a ∈ s, ∑ c ∈ u, ∑ b ∈ t, F a b c :=
+        Finset.sum_congr rfl fun a _ => Finset.sum_comm
+    _ = _ := Finset.sum_comm
 
 /-! ### The operator `L` and its energy -/
 
@@ -99,7 +117,9 @@ lemma deckLap_energy_mono {w w' : V → V → ℝ} (h : ∀ x y, x ≠ y → w x
   refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun y _ => ?_)
     (by norm_num)
   rcases eq_or_ne x y with rfl | hxy
-  · simp
+  · have h0 : ∑ σ : Perm V, (f σ - f (σ * swap x x)) ^ 2 = 0 :=
+      Finset.sum_eq_zero fun σ _ => by rw [mul_swap_self, sub_self, sq, mul_zero]
+    rw [h0, mul_zero, mul_zero]
   · exact mul_le_mul_of_nonneg_right (h x y hxy) (Finset.sum_nonneg fun σ _ => sq_nonneg _)
 
 lemma deckLap_smul (c : ℝ) (w : V → V → ℝ) : deckLap (fun x y => c * w x y) = c • deckLap w := by

@@ -10,6 +10,9 @@ the value `v + v` to one with the value `0`, and in dimension 4 this needs `v + 
 Only existence is claimed, so the cells need not be different: one point, one 1-cell `f` and one
 2-cell `P` do for all places. The value of every composite without a bar is the sum of the values of
 its cells (`Arr.value`).
+
+The diagram of the two bars is in print: Zhenyu Sun, *Counterexamples to homotopical pasting for
+positive polygraphs*, Zenodo 25218849, 15 December 2026; see also Zenodo 25337574, 17 December 2026.
 -/
 import GroupApproximation.StrictCat.BarArrows
 import GroupApproximation.StrictCat.EM

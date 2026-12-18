@@ -13,9 +13,10 @@ G. Kozma and J. Salez, which is in `HeatComparison`.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open Filter Topology
-open Matrix hiding swap
+open Matrix
 open Equiv (Perm)
 
 namespace GroupApproximation.FullDeck

@@ -237,12 +237,10 @@ theorem Shows.gen_site (h : Shows R v S c M e) (hx : -(M : ℤ) < x ∧ x < M) (
       ∑ k, (window M c).rate k * (F ((window M c).move k (v ω) x) - F (v ω x)) := by
     rw [gen_apply]
     refine (sum_clocks h.inj fun i hi ↦ ?_).trans (sum_congr rfl fun k _ ↦ ?_)
-    · change R.rate i * (F (v (R.move i ω) x) - F (v ω x)) = 0
-      rcases h.far i hi with h3 | h3
+    · rcases h.far i hi with h3 | h3
       · rw [h3, zero_mul]
       · rw [h3 ω x hx.1 hx.2, sub_self, mul_zero]
-    · change R.rate (e k) * (F (v (R.move (e k) ω) x) - F (v ω x)) = _
-      rw [h.rate, h1]
+    · rw [h.rate, h1]
   have h3 : ∀ j : Inner M, j ≠ X → x ≠ (j : ℤ) := fun _ hj h4 ↦
     hj (Subtype.ext (h4.symm.trans hX.symm))
   rw [h2, Fintype.sum_sum_type]

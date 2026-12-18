@@ -102,7 +102,7 @@ def SettlesGap (M : ℕ) (f : ℤ → ℝ) (c t : ℝ) (x z : ℤ) (ε : ℝ) : 
   (-(M : ℤ) ≤ x ∧ x ≤ M) ∧
     ∀ k : ℤ, |k| ≤ |x| → Settles M (fun u ↦ f (u - k)) c t z |(z : ℝ)| ε
 
-theorem exists_gap_window {f : ℤ → ℝ} (hf : Mild f) {t : ℝ} (hc : 0 ≤ c) (ht : 0 ≤ t) (x z : ℤ)
+theorem exists_gap_window {f : ℤ → ℝ} (hf : Mild f) {c t : ℝ} (hc : 0 ≤ c) (ht : 0 ≤ t) (x z : ℤ)
     {ε : ℝ} (hε : 0 < ε) : ∃ M : ℕ, SettlesGap M f c t x z ε := by
   obtain ⟨a, b, ha, hb, h1⟩ := exists_growth hf
   have ha' : 0 ≤ a * Real.exp (b * |(x : ℝ)|) := mul_nonneg ha (Real.exp_pos _).le
@@ -159,7 +159,7 @@ theorem coin_shift (a n : ℕ) (q : ℝ) : ∀ G : Finset ℕ → ℝ,
 /-- **Consecutive ones of independent steps are independent steps.** -/
 theorem coin_window {a n m : ℕ} (h : a + n ≤ m) (q : ℝ) (G : Finset ℕ → ℝ) :
     coin (fun _ ↦ q) m (fun A ↦ G {i ∈ range n | a + i ∈ A}) = coin (fun _ ↦ q) n G := by
-  refine (coin_of_left (M := a + n) (p' := fun _ ↦ q)
+  refine (coin_of_left (M := a + n) (p' := fun _ ↦ q) (f := fun A ↦ G {i ∈ range n | a + i ∈ A})
     (fun k hk A ↦ congrArg G (filter_congr fun i hi ↦ ?_)) (fun _ _ ↦ rfl) h).trans
       (coin_shift a n q G)
   have h1 := mem_range.1 hi

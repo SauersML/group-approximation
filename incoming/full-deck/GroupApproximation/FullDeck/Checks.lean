@@ -16,7 +16,7 @@ item, which the lower bound uses, nothing in the proof of the theorems uses them
 
 set_option autoImplicit false
 
-open Matrix hiding swap
+open Matrix
 open Equiv (Perm)
 
 namespace GroupApproximation.FullDeck

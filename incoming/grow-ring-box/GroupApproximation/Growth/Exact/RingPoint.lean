@@ -220,7 +220,8 @@ theorem sum_gap_le (x : ZMod N) (r : ℕ) (hr : r ≤ N) :
       unfold stepAt
       rw [Int.cast_sub, show x + ((n + 1 : ℕ) : ZMod N) = x + n + 1 by push_cast; ring]
     have k2 : gap x (x + r + 1) = gap x (x + r) +
-        2 * ∑ n ∈ range r, corr (x + (n : ZMod N)) (x + r) + corr (x + r) (x + r) := by
+        2 * ∑ n ∈ range r, corr (x + (n : ZMod N)) (x + (r : ZMod N)) +
+          corr (x + (r : ZMod N)) (x + (r : ZMod N)) := by
       unfold gap corr
       rw [sum_comm, mul_sum, ← sum_add_distrib, ← sum_add_distrib]
       refine sum_congr rfl fun s _ ↦ ?_

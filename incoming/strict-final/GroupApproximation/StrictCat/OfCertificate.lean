@@ -9,11 +9,16 @@ set_option autoImplicit false
 /-!
 # A certificate is enough
 
-`CellCertificate` (see `Pieces`) is a finite cycle of pastings over every strict cup product, on
-which the cup product of the two classes is 1. If there is one, then the cup product is not strict,
-and the Street nerve does not induce an equivalence between the localizations of the fibrant
-categories and of the Kan complexes at the trivial fibrations. The certificate itself is in
-`BarCertificate`.
+**What is proved here is an implication.** `CellCertificate` (see `Pieces`) says that over every
+strict cup product there is a finite cycle of pastings on which the cup product of the two classes
+is 1. If this holds, then there is no strict cup product, and the Street nerve does not induce an
+equivalence between the localizations of the fibrant categories and of the Kan complexes at the
+trivial fibrations.
+
+`CellCertificate` itself is not proved in this file. A certificate with 188 cells is known, and two
+programs outside of Lean confirm it; as long as Lean has not checked it, `NerveIsNotAnEquivalence`
+is not a theorem here. What it would mean for the general Simpson conjecture of S. Henry is said in
+`Statement`.
 -/
 
 open CategoryTheory

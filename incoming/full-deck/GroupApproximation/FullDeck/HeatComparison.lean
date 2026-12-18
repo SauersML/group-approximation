@@ -15,9 +15,10 @@ contributors, Apache 2.0), written for functions of the deck.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open Filter Topology
-open Matrix hiding swap
+open Matrix
 open Equiv (Perm swap)
 open scoped InnerProductSpace
 
@@ -35,7 +36,8 @@ variable {V : Type u} [Fintype V] [DecidableEq V]
 def pairEnergy (f : Perm V → ℝ) (x y : V) : ℝ := ∑ σ, f σ * (f σ - f (σ * swap x y))
 
 lemma pairEnergy_self (f : Perm V → ℝ) (x : V) : pairEnergy f x x = 0 := by
-  simp [pairEnergy]
+  rw [pairEnergy]
+  exact Finset.sum_eq_zero fun σ _ => by rw [mul_swap_self, sub_self, mul_zero]
 
 lemma pairEnergy_comm (f : Perm V → ℝ) (x y : V) : pairEnergy f x y = pairEnergy f y x := by
   simp only [pairEnergy, Equiv.swap_comm x y]
@@ -75,7 +77,7 @@ lemma inner_one_sub_moveCards (f : Perm V → ℝ) (x y : V) :
     ⟪(WithLp.toLp 2 f : EuclideanSpace ℝ (Perm V)), (1 - moveCards (swap x y)) (WithLp.toLp 2 f)⟫_ℝ =
       pairEnergy f x y := by
   rw [inner_eq_sum]
-  exact Finset.sum_congr rfl fun σ _ => by first | rfl | simp [moveCards_apply]
+  exact Finset.sum_congr rfl fun σ _ => rfl
 
 /-- The octopus inequality for a function of the deck. -/
 lemma octopus_pairEnergy (f : Perm V → ℝ) (k : V) {c : V → ℝ} (hc : ∀ x, x ≠ k → 0 ≤ c x) :
@@ -156,13 +158,12 @@ lemma sum_cardHeat_pairEnergy_le {w : V → V → ℝ} (hw : ∀ x y, w x y = w 
     rw [pow_succ']
     linarith
 
+set_option backward.isDefEq.respectTransparency false in
 open scoped Matrix.Norms.Operator in
 /-- The derivative of one entry of `exp (r A)` at `r = 0`. -/
 lemma hasDerivAt_exp_smul_entry (A : Matrix V V ℝ) (x y : V) :
     HasDerivAt (fun r : ℝ => NormedSpace.exp (r • A) x y) (A x y) 0 := by
-  have h1 : HasDerivAt (fun r : ℝ => NormedSpace.exp (r • A)) A 0 := by
-    have h := hasDerivAt_exp_smul_const (𝕂 := ℝ) A 0
-    simpa using h
+  have h1 : HasDerivAt (fun r : ℝ => NormedSpace.exp (r • A)) A 0 := hasDerivAt_exp_smul_zero A
   let L : Matrix V V ℝ →ₗ[ℝ] ℝ :=
     { toFun := fun M => M x y
       map_add' := fun _ _ => rfl

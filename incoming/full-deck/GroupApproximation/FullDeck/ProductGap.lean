@@ -9,8 +9,9 @@ import GroupApproximation.FullDeck.Lower
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
-open Matrix hiding swap
+open Matrix
 open Equiv (Perm)
 
 namespace GroupApproximation.FullDeck
@@ -239,8 +240,8 @@ theorem le_deckDistance_product (hw : ∀ i, IsNetwork (w i)) (h2 : 2 ≤ Fintyp
   refine le_trans (le_of_eq ?_) h3
   have h4 : Real.exp (-(δ * Λ)) * m ^ 2 = N / (4 * ℓ ^ 2) := by
     have h5 : Real.exp (-(δ * Λ)) * (Real.exp (-t * g) ^ 2 * Real.exp Λ) = 1 := by
-      rw [← Real.exp_nat_mul, htg, ← Real.exp_add, ← Real.exp_add, ← Real.exp_zero]
-      congr 1; push_cast; ring
+      rw [← Real.exp_nat_mul, htg, ← Real.exp_add, ← Real.exp_add, Real.exp_eq_one_iff]
+      push_cast; ring
     calc Real.exp (-(δ * Λ)) * m ^ 2
         = (Real.exp (-(δ * Λ)) * (Real.exp (-t * g) ^ 2 * N)) * (N / (4 * ℓ ^ 2)) := by
           rw [hm]; field_simp; ring

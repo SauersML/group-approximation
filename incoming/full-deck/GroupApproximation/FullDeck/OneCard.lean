@@ -13,8 +13,9 @@ import GroupApproximation.FullDeck.ProductBasis
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
-open Matrix hiding swap
+open Matrix
 
 namespace GroupApproximation.FullDeck
 
@@ -106,7 +107,7 @@ lemma eigenvalue_nonneg {w : V → V → ℝ} (hs : ∀ x y, w x y = w y x) (hn 
     obtain ⟨x, hx⟩ := Function.ne_iff.1 hf
     exact Finset.sum_pos' (fun y _ => mul_self_nonneg _) ⟨x, Finset.mem_univ x, by
       have : f x ≠ 0 := hx
-      positivity⟩
+      exact mul_self_pos.2 this⟩
   exact nonneg_of_mul_nonneg_left h1 h2
 
 lemma hasEigenvalue_iff (w : V → V → ℝ) (μ : ℝ) :
@@ -191,7 +192,7 @@ lemma exp_apply_eq_sum {A : Matrix V V ℝ} {J : Type*} [Fintype J] [DecidableEq
     {μ : J → ℝ} (h : IsEigenFamily A e μ) (hs : ∀ f, f ∈ Submodule.span ℝ (Set.range e)) (x y : V) :
     NormedSpace.exp A x y = ∑ j, Real.exp (μ j) * (e j x * e j y) := by
   have h1 : NormedSpace.exp A x y = (NormedSpace.exp A *ᵥ Pi.single y 1) x := by
-    simp [mulVec_single]
+    rw [mulVec_single_one, Matrix.col_apply]
   rw [h1, eq_sum_of_mem_span h.orth (hs (Pi.single y 1)), mulVec_sum, Finset.sum_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [mulVec_smul, exp_mulVec_of_eig (h.eig j)]
@@ -208,7 +209,9 @@ lemma exp_eq_smul_exp_add (A : Matrix V V ℝ) (c : ℝ) :
     have h3 : ((-c) • (1 : Matrix V V ℝ)) *ᵥ Pi.single b 1 = (-c) • Pi.single b (1 : ℝ) := by
       rw [Matrix.smul_mulVec, one_mulVec]
     have h4 := congrFun (exp_mulVec_of_eig h3) a
-    simpa [mulVec_single, Matrix.one_apply, Pi.single_apply] using h4
+    rw [mulVec_single_one, Matrix.col_apply] at h4
+    rw [h4]
+    simp [Matrix.one_apply, Pi.single_apply]
   conv_lhs => rw [h1]
   rw [Matrix.exp_add_of_commute _ _ ((Commute.one_right _).smul_right _), h2, mul_smul_comm,
     mul_one]
@@ -330,11 +333,11 @@ lemma cardHeat_sub_le {w : V → V → ℝ} (hw : IsNetwork w) {g : ℝ} (hg : G
   have hval : (cardHeat w t *ᵥ f) x = cardHeat w t x y - c := by
     rw [hf, mulVec_sub, Pi.sub_apply]
     congr 1
-    · simp [mulVec_single]
+    · rw [mulVec_single_one, Matrix.col_apply]
     · simp only [mulVec, dotProduct, ← Finset.sum_mul, sum_cardHeat, one_mul]
   rw [← hval]
   refine (heat_abs_le hw hg ht hf0 x).trans ?_
-  have h4 : √(f ⬝ᵥ f) ≤ 1 := by rw [Real.sqrt_le_one_iff]; exact hff
+  have h4 : √(f ⬝ᵥ f) ≤ 1 := by rw [Real.sqrt_le_one]; exact hff
   exact mul_le_of_le_one_right (Real.exp_pos _).le h4
 
 /-! ### Products -/

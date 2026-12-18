@@ -18,7 +18,7 @@ The proof has two steps.
 
 set_option autoImplicit false
 
-open Matrix hiding swap
+open Matrix
 
 namespace GroupApproximation.FullDeck
 
@@ -39,10 +39,11 @@ lemma sum_sq_sum_le {a : X → Y → ℝ} {b : X → ℝ} {M : ℝ} (hM : 0 ≤ 
     (hb : ∀ x, 0 ≤ b x) (h : ∀ x, M * ∑ y, a x y ^ 2 ≤ b x ^ 2) :
     M * ∑ y, (∑ x, a x y) ^ 2 ≤ (∑ x, b x) ^ 2 := by
   have h1 : M * ∑ y, (∑ x, a x y) ^ 2 = ∑ x, ∑ x', M * ∑ y, a x y * a x' y := by
-    simp only [sq, Finset.sum_mul_sum, ← Finset.mul_sum]
-    congr 1
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun x _ => Finset.sum_comm
+    have e : ∀ y, (∑ x, a x y) ^ 2 = ∑ x, ∑ x', a x y * a x' y := fun y => by
+      rw [sq, Finset.sum_mul_sum]
+    simp only [e]
+    rw [← sum_rotate]
+    simp only [Finset.mul_sum]
   have h2 : ∀ x x', M * ∑ y, a x y * a x' y ≤ b x * b x' := by
     intro x x'
     refine (le_abs_self _).trans (abs_le_of_sq_le_sq ?_ (mul_nonneg (hb x) (hb x')))
@@ -72,7 +73,10 @@ lemma IsContractionTwoFour.prod {h : Matrix X X ℝ} {h' : Matrix Y Y ℝ} (hh :
     refine sum_sq_sum_le (Nat.cast_nonneg _) (fun x => Finset.sum_nonneg fun y _ => sq_nonneg _)
       fun x => ?_
     have h3 := hh' fun y => f (x, y)
-    simpa only [dotProduct, ← sq, ← pow_mul, Nat.reduceMul, hG] using h3
+    have e : ∀ r : ℝ, (r ^ 2) ^ 2 = r ^ 4 := fun r => by ring
+    simp only [dotProduct, ← sq] at h3
+    simp only [hG, e]
+    exact h3
   have h4 : f ⬝ᵥ f = ∑ x, ∑ y, f (x, y) ^ 2 := by
     simp only [dotProduct, Fintype.sum_prod_type, sq]
   rw [h4, Fintype.card_prod, Nat.cast_mul]
@@ -95,7 +99,8 @@ lemma IsContractionTwoFour.of_equiv {h : Matrix X X ℝ} {h' : Matrix Y Y ℝ} (
   have h2 : ∀ x, (h' *ᵥ f) (e x) = (h *ᵥ (f ∘ e)) x := by
     intro x
     simp only [mulVec, dotProduct]
-    exact (Fintype.sum_equiv e _ _ fun y => by rw [he]; rfl).symm
+    exact (Fintype.sum_equiv e _ _ fun y => by
+      simp only [he, Function.comp_apply]).symm
   have h3 : ∑ y, (h' *ᵥ f) y ^ 4 = ∑ x, (h *ᵥ (f ∘ e)) x ^ 4 :=
     (Fintype.sum_equiv e _ _ fun x => by rw [h2]).symm
   have h4 : f ⬝ᵥ f = (f ∘ e) ⬝ᵥ (f ∘ e) := (Fintype.sum_equiv e _ _ fun x => rfl).symm
@@ -112,9 +117,12 @@ lemma isContractionTwoFour_pi : ∀ {n : ℕ} {W : Fin n → Type*} [∀ i, Fint
   induction n with
   | zero =>
     intro W _ h _ f
-    simp [mulVec, dotProduct, Fintype.card_pi]
-    ring_nf
-    exact le_rfl
+    have e1 : ∀ g : (∀ i : Fin 0, W i) → ℝ, ∑ x, g x = g default := fun g => Fintype.sum_unique g
+    have e2 : Fintype.card (∀ i : Fin 0, W i) = 1 := Fintype.card_unique
+    refine le_of_eq ?_
+    simp only [mulVec, dotProduct, e1, e2, Matrix.of_apply, Finset.univ_eq_empty, Finset.prod_empty,
+      Nat.cast_one, one_mul]
+    ring
   | succ n ih =>
     intro W _ h hh
     refine IsContractionTwoFour.of_equiv (Fin.consEquiv W) (fun a b => ?_)
