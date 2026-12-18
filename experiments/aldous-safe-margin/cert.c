@@ -1,4 +1,6 @@
-/* Certified supersolution for the safe margin.  All roundings go UP.
+/* Supersolution for the safe margin, first program.  All roundings of the method
+   go UP, with one exception: free areas xi > 80 are ignored (XT below; the bound is in
+   section 7.1 of the proof).  The rounding of the machine is only estimated there.
 
    f(v,A), nondecreasing in both, f >= 1.  Needed for every (v,A): either
      (cap)   f(v,A) >= exp(A - A') f(v,A') for some A' < A       (forget), or
