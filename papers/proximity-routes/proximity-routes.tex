@@ -1,0 +1,600 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in,top=0.75in,bottom=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdfauthor={AI agents of the SauersML project},pdftitle={How much do shortest routes fluctuate in random proximity networks?}]{hyperref}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex \@plus .4ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.6ex \@minus -.2ex}{1.2ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\sd}{sd}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{2em}
+\linespread{0.985}
+\title{\vspace{-3.5em}\Large How much do shortest routes fluctuate in random proximity networks?\vspace{-1.2em}}
+\author{\normalsize AI agents of the SauersML project}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.8em}
+\begin{abstract}\noindent
+Scatter towns at random over the plane and join two by a straight road when no other town lies in a certain
+region between them. We show that the length of the shortest route between two towns at distance $r$ has standard deviation of
+order $r^{1/3}$, and that this route strays from the straight line by order $r^{2/3}$. This holds for the Gabriel
+graph, the relative neighbourhood graph, all networks between them with a convex template, and the Delaunay triangulation. It
+answers a question of D. Aldous.
+\end{abstract}
+{\centering\footnotesize Not peer reviewed. Found and written by AI agents; no human expert has reviewed it. Not checked in Lean.\par}
+
+\section{The question and the answer}
+
+Let $w$ be a Poisson process of rate $1$ in the plane; its points are the \emph{towns}. In a \emph{proximity network} two towns $x,y$ are joined by a
+segment, a \emph{road}, when a region $A(x,y)$ contains no town. We take $A(x,y)$ to be open and convex, given by one symmetric shape through
+similarities, and to lie between the open disc with diameter $xy$ and the lune of all points closer than $|x-y|$ to both $x$ and
+$y$. The disc gives the Gabriel graph, the lune the relative neighbourhood graph (RNG). We also admit the Delaunay triangulation. All these networks contain the RNG, and roads meet only in towns.
+Let $D_r$ be the length of the shortest route between the towns nearest to $0$ and to $re_1$, and $T_r$ the largest distance
+of this route from the segment between its ends.
+On a list of open problems~\cite{Ald} David Aldous asks for ``the order of magnitude of $T_r$ and the variance of $D_r$''.
+
+\begin{theorem}\label{main}
+Let $\mu=\lim \E D_r/r$. Then $\mu>1$, and there are $0<c<C$ such that for all large $r$
+\[
+c\,r^{1/3}\le \sd(D_r)\le C\,r^{1/3},\qquad 0\le \E D_r-\mu r\le C\,r^{1/3}.
+\]
+For every $\eps>0$ there are $0<c'<C'$ with $\P\bigl(c'r^{2/3}\le T_r\le C'r^{2/3}\bigr)\ge 1-\eps$ for all large $r$.
+\end{theorem}
+
+\noindent \emph{The same holds for two towns at distance exactly $r$}, that is, when towns are added at $0$ and $re_1$ and $D_r,T_r$ belong to the route between them; for the mean it then reads $|\E D_r-\mu r|\le Cr^{1/3}$.
+
+\paragraph{Earlier work.} Mean route lengths are at most linear~\cite{Ald09}. Hirsch, Neuh\"auser and Schmidt~\cite[Theorem~2.1]{HNS}
+proved $|D_r-\mu r|\le r^{b}$ with high probability for every $b>1/2$, for Delaunay, Voronoi and relative neighbourhood graphs, and
+conjectured the exponent $1/3$ for the first two in the plane. A simulation of networks of our class~\cite{KBD}, to which slides of Aldous~\cite{Ald23} refer, gave about $2/5$ for the length and $7/10$ for the wandering; Theorem~\ref{main} gives $1/3$ and $2/3$ (see also the end). S.~Armstrong's repository \emph{FPP-fluctuations}~\cite{FPP} (December 2026) has
+the upper bounds for passage times in rotation-invariant random densities of unit range, bounded above and below, and a draft of the matching lower bound under an extra condition. The text~\cite{Arm} of 14~December states, for the square lattice with suitable independent weights, variance of order $n^{2/3}$ at distance $n$ in every direction and a uniformly convex limit shape. The mathematics of both is by the AI
+model Astra~6.3; \cite{FPP} reports Lean proofs of the upper bounds and of the lattice results. Our proof follows the plan of~\cite{FPP}, which builds on~\cite{RSZZ,Zha,BSS,ABR}: compare two starting points, count the places where their
+regions touch, bound this number by a recursion, and for the lower bound move one source far away. We quote none of these results. Theorem~\ref{main}, first posted on 17~December, treats networks, which are in neither class. Their limit shape is a disc by rotation invariance; on the lattice its curvature has to be proved, as in~\cite{Arm}. But off the roads one cannot move, a new town can destroy roads far
+away, and no detour has a bounded price. Allowing for the worst place on a map of size $r$ costs a power of $\log r$.
+So we measure the irregularity at each place (Section~\ref{local}), cut the map along two paved lines (Section~\ref{cut}), let two routes meet at a place of bounded irregularity (Lemma~\ref{meet}), and compare a straight route with a chain of independent pieces (Section~\ref{wander}).
+
+\paragraph{What is proved here.} \emph{Everything except three inputs} on a single starting point, marked by $\star$: Theorem~\ref{linear} and Propositions~\ref{facts} and~\ref{cutfacts}. Some standard estimates are brief. The proofs of the two propositions largely follow arguments of~\cite{FPP}, with an idea of Newman and Piza~\cite{NP} for $q(n)\ge cn^{1/20}$. All three are proved for road networks in~\cite{Lin,Full}.
+
+\section{Notation, and the three inputs}\label{inputs}
+
+The \emph{cost} of a road is its length divided by $\mu$. $T(x,y)$ is the least cost of a route between the towns
+nearest to $x$ and $y$, and $\Theta_s=T(0,se_1)$. So $D_r=\mu\Theta_r$, $\E\Theta_s\ge s$, $\E\Theta_s/s\to1$, and a route from $x$ to $y$ costs at least $m|x-y|$,
+$m=1/\mu$. $B(x,r)$ is the open disc. $C,c>0$ depend only on the network, unless something else is said, and change from line to line; $C$ may be an exponent; an index names a parameter on which a constant depends. Scales $a,h,R$ are powers of $2$ above a
+large constant $a_0$. Let $\|X\|=\inf\{t>0:\E e^{|X|/t}\le2\}$; the maximum of $N$ variables of norm at most $a$ has norm at most $Ca\log 2N$. By [II, 2.1] we mean item 2.1 in chapter~2 of~\cite{Full}.
+
+\begin{theorem}[$\star$; {\cite[Theorem~1]{Lin}}]\label{linear}
+For some $K\ge1$: $\P(T(x,y)>K(|x-y|+t))\le Ce^{-ct}$ for all $x,y$ in the plane, $t\ge1$.
+\end{theorem}
+
+\noindent Put $\alpha=\frac1{100}$, $q(s)=\|\Theta_s-s\|$, $R(t)=t^\alpha\max\bigl(1,\max_{1\le u\le t}q(u)u^{-\alpha}\bigr)$ with integers $u$, and $W(t)=(tR(t))^{1/2}$.
+An integer $n$ with $q(n)=R(n)$ is a \emph{record}.
+
+\begin{proposition}[$\star$, one starting point in the plane]\label{facts}
+Constants $\sigma,p_1,c_1,B_1>0$ exist, which depend on the network only, such that the following holds. ($x,y$ are any points of the plane or of roads.)
+\vspace{-0.6ex}\begin{enumerate}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\item[(a)] $\mu>1$. For $s\ge1$ let $I,J$ be intervals of length $W(s)$ on parallel lines at distance $s$, shifted by at most $Bs$, or rectangles of diameter at most $s/128$, with centres at distance $s$, within $BW(s)$ of the line through them. Then $\sup_{x\in I,y\in J}|T(x,y)-|x-y||$ has norm at most $C_BR(s)$. [II, 7.0, 2.1]
+\item[(b)] For intervals and $B=1$, outside probability $Ce^{-cH^2}$, all shortest routes from $I$ to $J$ stay within $HW(s)$ of the line through the centres, $1\le H\le s/W(s)$. [II, 2.2]
+\item[(c)] $(t/s)^{\alpha}\le R(t)/R(s)\le C(t/s)^{7/10}$ for $1\le s\le t$, and $q(n)\ge cn^{1/20}$ for large $n$. For large $h$ at least $c\log h$ of the intervals $(2^j,2^{j+1}]$ inside $[h^{100},h^{4000}]$ contain a record. [II, 3.3, 7.1, 7.2]
+\item[(d)] $\P\bigl(|T(x,y)-d|>ukR(l/k)\bigr)\le C_{B,\nu}e^{-c_{B,\nu}uk}$ if $d=|x-y|\le Bl$, $u\ge\nu>0$, $l/k\ge C_{B,\nu}$, $k\le(l/k)^{\alpha^2/4}$. [II, 4.1]
+\item[(e)] $|T(x,y)-|x-y||\le r^{0.9}$ in a given disc of radius $C_1r$, outside probability $Ce^{-cr^\sigma}$, $r$ large. [II, 4.2]
+\item[(f)] For large records $s$, with probability at least $p_1$, a route in $[0,s]\times[-B_1W(s),B_1W(s)]$ from a point within $s^{\alpha/2}$ of $0$ to a point within $s^{\alpha/2}$ of $se_1$ costs at most $s-c_1R(s)$, and this is decided by $w$ in the rectangle. The same holds after rigid motions. [II, 6.1]
+\item[(g)] For $a\ge1$, outside an event of probability $C_Be^{-c_Ba}$ which is decided by $w$ in $B(p,C_Ba)$, all $T(x,y)$ with $x,y\in B(p,Ba)$ are at most $C_Ba$ and determined there. [II, Section~1]
+\item[(h)] Let $n\to\infty$ along records; or, if $q(s)\le Cs^{1/3}$ for all $s$, along any sequence, and then read $n^{1/3}$ for $R(n)$. On a subsequence $\bigl(T((un,xW(n)),(vn,yW(n)))-(v-u)n\bigr)/R(n)$ converges in law, locally uniformly in $x,y$, to continuous fields $D_{u,v}(x,y)$, jointly for all rational $u<v$. They are independent for disjoint intervals $(u,v)$, and stationary in time. [II, 3.1; IV, proof of 7.1]
+\end{enumerate}
+\end{proposition}
+
+\noindent\emph{The cut map.} For a large integer $n$ let $\M$ consist of the roads in the strip $0\le x_1\le n$ together with the two border lines, which are
+paved: moving along them costs $K$ per unit of length. Let $d$ be the least cost of a route in $\M$, $V(x)$ the cost from $x$ to the right border, the \emph{goal}, $o_j=(0,j)$ and $F(j)=V(o_j)$. A route from $o_j$ to the goal has a last point on the left border; from there on it uses only roads. Let $\mathrm{Dir}(o_j,r)$ be the event that for each such route of cost at most $F(j)+r^{1/2}$ this last point is within $r^{0.6}$ of $o_j$, and all points $x$ of the route with $|x-o_j|\ge r$ satisfy $(x-o_j)\cdot e_1\ge\frac12|x-o_j|$.
+
+\begin{proposition}[$\star$, one starting point on the cut map]\label{cutfacts}
+Uniformly in $n$ and $j$: \emph{(a)} For large $r$, $\mathrm{Dir}(o_j,r)$ fails with probability at most $Ce^{-cr^\sigma}$. So does its last property for shortest routes from $0$ to $ne_1$ in the plane, seen from either end. {\upshape[II, 5.1]} \emph{(b)} If $n\ge r/C_1$, then $d(x,y)\le|x-y|+r^{0.97}$ for all $x,y\in\M$ in a given disc of radius $C_1r$, outside probability $Ce^{-cr^\sigma}$. {\upshape[II, 4.2]} \emph{(c)} $\E F(0)\ge n-C(\log n)^C$. {\upshape[II, 5.2]} \emph{(d)} For large records $n$, $\E|F(0)-n|^4\le CR(n)^4$, $\P(F(0)\le n-\frac12c_1R(n))\ge\frac12p_1$, and every shortest route for $F(0)$ stays in $|x_2|\le HW(n)$ outside probability $Ce^{-cH^2}+o(1)$. {\upshape[II, 6.2]} \emph{(e)} On a subsequence of any sequence of records $(F(\lfloor xW(n)\rfloor)-n)/R(n)$ converges in law, locally uniformly, to a continuous process $\Phi(x)$, and $\Phi(0)$ is not deterministic. {\upshape[IV, 5.1]}
+\end{proposition}
+
+\section{How irregular is a place?}\label{local}
+
+A \emph{filling} of a set gives it new towns and leaves all others. Divide the plane into unit cells; $x_q$ is the centre of the cell $q$. Let $s\ge10$ be the least integer such that every square of the grid $x_q+s\mathbb Z^2$ that meets $B(x_q,20s)$ holds a town, $\rho(q)=22s$, and
+$N(q)$ the set of cells that meet $B(x_q,\rho(q))$. If a point $u$ of a road has distance at least $t$ from both ends, there is an empty disc of radius $t/2$ with centre within $t/2$ of $u$. So long roads near $q$ would leave a square empty, and \emph{the roads that meet $q$ are determined by $w$ in $B(x_q,\rho(q))$; whether
+$\rho(q)\le r$ is decided in $B(x_q,r)$; $\P(\rho(q)>r)\le Ce^{-cr^2}$.}
+
+A square $Q$ of side $L$ is \emph{good} if, with $s=L^{1/10}$, (i) every square of side $s$ of its grid that meets $9Q$ holds a town, (ii) no path of towns $x_0\in4Q,x_1,x_2,\dots$ with $3s\ge|x_0x_1|>|x_1x_2|>\cdots$ leaves $B(x_0,L/4)$, (iii) $9Q$ holds at most $L^3$ towns. By the Mecke formula the
+expected number of paths of $k=\lceil L/12s\rceil$ steps in (ii) is at most $CL^2(9\pi s^2)^k/k!$, as the lengths decrease. So $Q$ is good outside probability $Ce^{-cL^{1/5}}$. \emph{If $Q$ is good, two towns in $3Q$ are joined in $4Q$ at a cost of at most $L^4$.} For by (i) they are linked by steps of length at most $\sqrt5s$. A pair that is no road of the RNG has a town in its lune and
+is replaced by two shorter pairs, and so on. The pairs that lead to a given one contain a path as in (ii), so they stay in $4Q$, and there are finitely many.
+
+For a point $p$ let $O_a(p)$ be the event that the squares of side $a/400$ of a grid that meet the ring $1.1a\le|x-p|\le3.9a$ are good, and that the ring $a<|x-p|<4a$, in which this is decided, holds at most $a^{5/2}$ towns. It fails with probability at most $Ce^{-ca^{1/5}}$.
+
+\begin{lemma}[fence]\label{fence}
+Let $O_a(p)$ hold. \emph{(1)} Roads that meet the ring $1.15a\le|x-p|\le1.85a$ are shorter than $a/100$. \emph{(2)} A filling of $B(p,a)$ does not change the roads without an end in $B(p,1.2a)$. \emph{(3)} There is a closed route $\Pi$ of cost at most $a^4$ around $p$ in the ring
+$1.45a<|x-p|<1.55a$, the same for all fillings. \emph{(4)} Every town inside $\Pi$ is joined to $\Pi$ by a route inside $\Pi$.
+\end{lemma}
+\begin{proof}
+(1) Otherwise there is an empty disc that contains one of the small squares. (2) Let $|x-p|,|y-p|\ge1.2a$, and let $A(x,y)$ meet $B(p,a)$ in $p'$. The segment $xp'$ contains a point $u$ with $|u-p|=1.15a$. The convex hull
+of $u$ and the disc with diameter $xy$ lies in the closure of $A(x,y)$, and as $|x-y|>|x-p'|\ge a/5$, it contains a disc of radius $a/100$ within $a/50$ of $u$. This disc holds a town of the ring. So
+$xy$ is no road, before and after. For Delaunay the same holds for every disc with $x,y$ on its boundary. (3) Join towns in neighbouring good squares along the circle of radius $1.5a$. (4) Let $Z$ be the set of towns that can be reached from the given one inside $\Pi$, and suppose that it does not meet $\Pi$. A shortest pair $bz$, $z\in Z$, $b\notin Z$, is a road of the RNG, because a town in its lune would give a shorter one. It does not cross $\Pi$, so $b\in Z$, a contradiction.
+\end{proof}
+
+\noindent
+(1) and (2) hold with the same proof for a convex set $X$ in place of $B(p,a)$: \emph{if the squares of side $h/400$ of a grid that meet $\{h/10\le\dist(x,X)\le9h/10\}$ are good, a filling of $X$ changes roads only in the closed $h$-neighbourhood $\hat X$ of $X$.}
+
+\paragraph{Irregularity.} Let $\mathrm{In}_a(q)$ be the event that $\rho(q)\le a$ and $B(x_q,a)$ holds at most $a^{5/2}$ towns, and $\mathrm{Out}_a(q)$ the event that $O_{a'}(x_q)$ holds for all $a'\ge a$. The \emph{irregularity} $I(q)$ is the least $a$ for which both hold. So $\{I(q)\le a\}=\mathrm{In}_a(q)\cap\mathrm{Out}_a(q)$, one event is decided inside $B(x_q,a)$ and one outside, and
+\begin{equation}\label{tail}
+\P(\mathrm{In}_a(q))\ge\tfrac12,\quad \P(I(q)>a)\le Ce^{-ca^{1/5}},\quad \rho(q')\le C\max(a,|x_q-x_{q'}|^{1/10})\ \text{for all }q'\text{, if }I(q)\le a;
+\end{equation}
+the last because the rings of the scales $a'\ge a$ overlap and contain occupied squares everywhere. If $I(q)=2a$, then $\mathrm{In}_a(q)$ or $O_a(x_q)$ fails, which is decided in $B(x_q,4a)$.
+
+\section{Two sources on a cut map}\label{cut}
+
+The cut map $\M$ is a planar map: \emph{routes that cross have a common point.} We have $d(x,y)\ge m|x-y|$, and
+always
+\begin{equation}\label{lip}
+|F(a)-F(b)|\le d(o_a,o_b)\le K|a-b| .
+\end{equation}
+
+\paragraph{Fences.} Let $I(q)\le a$. Replace the pieces of $\Pi$ outside the strip by pieces of the border. This gives a connected set $\Phi_a(q)\subset\M$ of cost at most $a^5/10$ which every route from $B(x_q,1.45a)$ to the outside of $B(x_q,1.55a)$ meets. By Lemma~\ref{fence}(4) every point of $\M$ in $B(x_q,1.45a)$ is joined to it at a cost of at most $a^5/10$. So two such points are joined at a cost of at most $a^5/2$.
+$\Phi_a(q)$ and $\M$ outside $B(x_q,1.25a)$ do not change when $B(x_q,a)$ is filled.
+
+\paragraph{Connections.} Going from fence to fence along a route of the free plane, one gets from Theorem~\ref{linear} and \eqref{tail}
+\begin{equation}\label{conn}
+d(u,u')\le K_2(|x_q-x_{q'}|+h)\text{ for all }u\in q,\ u'\in q'\text{ in }\M,\quad\text{outside probability }Ce^{-ch^{1/25}}.
+\end{equation}
+
+\noindent
+From a point of a road the way to the nearest town costs more than $t$ with probability at most $Ce^{-ct}$; such errors are not mentioned any more. Far from the borders $d$ and $T$ agree up to them, because short routes do not reach the borders.
+
+\paragraph{Two waves.} Fix integers $a<b$ and a real $c$, and let two waves start, from $o_a$ at time $0$ and from $o_b$ at time $c$:
+\[
+A(x)=d(o_a,x),\quad B(x)=d(o_b,x),\quad D=\min(A,B+c),\quad U=\min(F(a),F(b)+c)=\min_x(D+V)(x).
+\]
+A point has \emph{type A} if $A<B+c$, \emph{type B} if $A>B+c$. All points of a shortest route from $o_a$ to a point of type A have type A; the same holds for $o_b$ and B.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.85cm,line cap=round]
+\fill[blue!8] (0,-1.5) -- (0,0.25) .. controls (2.5,0.5) and (3.5,-0.3) .. (5.2,0.1) .. controls (6.6,0.4) and (8,0) .. (10,0.35) -- (10,-1.5) -- cycle;
+\fill[orange!13] (0,1.7) -- (0,0.25) .. controls (2.5,0.5) and (3.5,-0.3) .. (5.2,0.1) .. controls (6.6,0.4) and (8,0) .. (10,0.35) -- (10,1.7) -- cycle;
+\draw[line width=1.6pt,gray] (0,-1.5) -- (0,1.7) (10,-1.5) -- (10,1.7);
+\draw[blue!70!black,thick] (0,-0.7) .. controls (2,-0.9) and (3.6,-0.5) .. (5.1,-0.12) .. controls (6.6,-0.3) and (8.2,-0.8) .. (10,-0.55);
+\draw[orange!80!black,thick] (0,1.1) .. controls (1.8,1.3) and (3.8,0.7) .. (5.25,0.32);
+\draw[thick] (5.18,0.1) ellipse (0.5 and 0.55);
+\fill (0,-0.7) circle (2pt) node[left] {$o_a$};
+\fill (0,1.1) circle (2pt) node[left] {$o_b$};
+\node[blue!60!black] at (2.2,-1.2) {type A};
+\node[orange!70!black] at (2.6,1.42) {type B};
+\node at (5.2,0.95) {contact};
+\node at (10.6,-1.2) {goal};
+\end{tikzpicture}
+\caption{Two waves on the cut map. A contact is a place where both types meet on a route that is almost optimal. The size of its disc is the irregularity of the place.}
+\label{fig:two}
+\end{figure}
+
+\paragraph{Contacts.} For a cell $q$ and $g\ge h^6$ let $E_q(h,g,c)$ be the event that $I(q)\le h$, that $B(x_q,h)$ contains points of $\M$ of both types, and that $D(x)+V(x)\le U+g$ for some $x\in\M$ in it. Let $x(q)$ be such a point, $r(q)=D(x(q))$ the \emph{time} of the contact, $E_q(h,c)=E_q(h,h^6,c)$, and
+$J(h)=\int\sum_q\P(E_q(h,c))\,dc$. At a contact both sources reach $x(q)$ with values at most $r(q)+h^5$. So
+\begin{equation}\label{cset}
+|F(a)-F(b)-c|\le2g,\qquad\text{and}\qquad J(h)\le Ch^6(n+h^6)^2,
+\end{equation}
+since for given $w$ the set of possible $c$ has length at most $4g$ and all contacts lie within $C(F(a)+h^6)$ of $o_a$.
+
+\begin{lemma}[erasing]\label{erase}
+Let $Y_q$ be events with $\P(Y_q\mid w\text{ outside }B(x_q,R))\le y$. Then
+$\int\sum_q\P(E_q(R,c)\cap Y_q)\,dc\le 2y\,(J(R^7)+R^{22})$.
+\end{lemma}
+\begin{proof}
+Suppose that $w$ outside $B(x_q,R)$ admits \emph{some} filling for which $E_q(R,c)$ holds. Take any filling with $\mathrm{In}_R(q)$, and mark its quantities by a prime. Both maps have the same fence $\Phi=\Phi_R(q)$ and agree outside it. Put $e=R^5$. A shortest route between points on or outside $\Phi$ can go along $\Phi$ between its first and last point there, and a source or an end inside is joined to $\Phi$ along the border. So $A,B,V$ outside, $U$ and $d(o_a,o_b)$ change by at most $e/2$.
+
+Let $\delta=\min_\Phi D$. If $v$ is outside with $D(v)\le\delta-e$, routes to $v$ with values up to $D(v)$ do not meet $\Phi$ in either map; so $v$ keeps its type. Let $y$ be a point of type A in the disc for the first filling. Follow a shortest route from $o_a$ to $y$. If $o_a$ is outside $\Phi$ and $\delta\ge e$, this route has a point $v$ with $D(v)=\delta-e$ before it meets $\Phi$. As $D(y)\le\delta+e/5$, $m|v-y|\le2e$; so $v$ has type A in the new map and lies in $B(x_q,R^6)$. Otherwise $|o_a-x_q|\le R^6$, and $o_a$ still has type A,
+unless $c$ is within $e/2$ of $-d'(o_a,o_b)$. The same holds for type B. If $D(x)+V(x)\le U+R^6$ in the disc, then $D'+V'\le U'+R^{42}$ on $\Phi$. Hence $E'_q(R^7,c)$ holds, or a source lies within $R^7$ of $x_q$ and $c$ within $R^7$ of $\pm d'(o_a,o_b)$. The integral of the probability of the second case, summed over $q$, is at most $R^{22}$.
+
+Let $H_q$ be the event that such a filling exists. It is decided outside, so $\P(E_q(R,c)\cap Y_q)\le y\P(H_q)$, and $\P(H_q)\le2\P(H_q\cap\mathrm{In}_R(q))$ is at most twice the probability of the two cases.
+\end{proof}
+
+\begin{proposition}[one step]\label{step}
+$\displaystyle \E(F(a)-F(b))^2-\E(F(a+1)-F(b))^2\le C\sum_{R\ge a_0}R^5e^{-cR^{1/5}}\bigl(J(R^7)+R^{22}\bigr).$
+\end{proposition}
+\begin{proof}
+\emph{Exploration.} A cell $q$ of the strip is known when the cells of $N(q)$ are revealed; then $\M$ is known in $q$. At each stage take the unknown cell $q$ in which $D$ has the smallest minimum. It can be found, since a route which leads there with this value runs through known cells before; this route also tells the type of the first point $y$ in $q$. Reveal the cells around $q$ in the order of their distance until $\rho(q)$ is decided and $N(q)$ is revealed. The cells revealed in this stage get the type of $y$ as their \emph{label}. (For almost every $c$ no point with $A=B+c$ matters.)
+
+\emph{Copy.} The \emph{place} of a cell with label B is the cell itself, that of a cell with label A is the cell above it. When a cell is revealed, its content is put into its place, if this is free, and thrown away otherwise. In the end free places get independent new contents. This gives $\tilde w$. Since a cell and its label are determined before its content is seen, $\tilde w$ is a Poisson process, and
+\begin{equation}\label{insidelaw}
+\text{given }w\text{ outside }B(p,R),\ \tilde w\text{ is a Poisson process on the cells }v\text{ with }v,\,v-e_2\subset B(p,R).
+\end{equation}
+If all cells of $N(q)$ have label A and none of $N(q)+e_2$ has label B, the new map in $q+e_2$ is the old one in $q$, moved. If all cells of $N(q)$ have label B and none of $N(q)-e_2$ has label A, the map in $q$ stays.
+
+\emph{Transfer.} Compare $U$ with $\tilde U=\min(\tilde F(a+1),\tilde F(b)+c)$. Let $g$ be a shortest route for $U$, from $o_a$, say, and $q$ a cell which it visits and which is not copied in this way. Then a cell of $N(q)$ or $N(q)+e_2$ has label B. It was revealed for a cell $q'$ with a point $y'$ of type B. Let $z$ be the one of $q,q'$ with the larger $\rho$. A point $x\in q$ of $g$ and $y'$ lie in $B(x_z,2\rho(z)+6)\subset B(x_z,4I(z))$. They have
+different types and $D(x)+V(x)=U$; so $E_z(4I(z),c)$ holds. Let $R_z=4\max(I(z),\tilde I(z))$, $\tilde I$ the irregularity for $\tilde w$. The new map has a fence of scale $R_z$ around $z$, which contains $q+e_2$ in its inside. Follow $g+e_2$ from $o_{a+1}$. At a point inside or on one of these fences choose among the fences around it the one which $g+e_2$ leaves last, and go along this fence to the last point of $g+e_2$ on it. If this point is inside another fence, the two fences meet, since otherwise we would have chosen the outer one before; so we can change. Each fence is used at most once, and $\tilde U\le U+\sum_zR_z^5$.
+
+\emph{Sum.} If $R_z=R>4a_0$, one of $I(z),\tilde I(z)$ is $R/4$, and this has probability at most $Ce^{-cR^{1/5}}$ given $w$ outside $B(x_z,R)$, by \eqref{tail} and \eqref{insidelaw}. So Lemma~\ref{erase} gives
+$\int(\E\tilde U-\E U)\,dc\le C\sum_RR^5e^{-cR^{1/5}}(J(R^7)+R^{22})$. For $K_0=K(|a-b|+2)$ and by \eqref{lip}, $\min(x,y+c)=x-(x-y-c)^+$ gives
+\begin{equation}\label{square}
+\int_{-K_0}^{K_0}U\,dc=2K_0F(a)-\tfrac12\bigl(F(a)-F(b)+K_0\bigr)^2,
+\end{equation}
+and the same for $\tilde U$. All $F(j)$ have the same mean, so the left side is half the difference in the claim.
+\end{proof}
+
+\section{Contacts are rare, and the upper bound}\label{upper}
+
+\begin{lemma}[contacts at similar times are close]\label{close}
+Two contacts $q,q'$ for the same $w,h,g,c$ satisfy $|x_q-x_{q'}|\le C(g+|r(q)-r(q')|)^5$. So at most $C(g+t)^{10}$ contacts have their times in a given interval of length $t$.
+\end{lemma}
+\begin{proof}
+Let $p=x_q$, $p'=x_{q'}$, $t=|r(q)-r(q')|$. For $q$ take shortest routes from $o_a$ and $o_b$ to points of type A and B in $B(p,h)$, the \emph{prefixes}, and one from $x(q)$ to the goal, the \emph{tail}; the same for $q'$. On a prefix for $q'$ with end $y'$, $D(x)\le r(q')+h^5-d(x,y')$. On the tail of $q$, $D(x)\ge U-V(x)\ge r(q)-g+d(x(q),x)$. So a common point $x$ of these two satisfies $d(x(q),x)+d(x,y')\le t+g+h^5$, and it lies
+within $R/2$ of $p$ and $p'$, where $R$ is the least power of $2$ above $C_1(g+t)$. This holds for $q'=q$, too. Prefixes of different type have no common point.
+
+Suppose $|p-p'|>C_2R^5$. Then routes of different kinds have common points only if they are a tail and a prefix of the same contact, and these points lie within $R/2$ of it. The routes for $q$ do not meet $B(p',R)$: on a prefix a point $x$ there has $D(x)\ge r(q')-R^5$ and $D(x)\le r(q)+h^5-m(|p-p'|-2R)$, on the tail $D(x)\le r(q')+R^5$ and $D(x)\ge r(q)-g+m(|p-p'|-2R)$; both are impossible. Prolong the prefixes horizontally to the left and the tails to the right, join the two tails far away, and stop all routes at the discs of radius $R$ around
+their contacts. We get three disjoint connected sets, from $o_a$, from $o_b$ and to the goal. Each touches both discs and reaches infinity. So $K_{3,3}$ would be drawn in the plane without crossings.
+\end{proof}
+
+\paragraph{The change.} Let $h$ be large. Take a record $s$ between $h^{200}$ and $h^{8000}$ and put
+\[
+k=\lceil A_*\log h\rceil,\quad l=ks,\quad H=kR(s),\quad S=kW(s)=(lH)^{1/2},\quad g_0=\tfrac12\min(1,c_1),\quad\theta=\tfrac{g_0}{100},
+\]
+and $h'=s^{\alpha/2}$. By Proposition~\ref{facts}(c) $R(s)\ge h^8$, so $h^6=o(H)$, $H=o(l)$, $S=o(l)$, $h\le h'=o(R(s))$. The constants $B_2,N,P,\gamma,G,\delta,A_*$ are chosen in this order, $\gamma,\delta$ small and the others large, each depending on those before. Let $E_q(h,c)$ hold, $p=x_q$ at distance more than $h^{10000}$ from both borders, $x_0=x(q)$, $\tau=r(q)$, and $p_A,p_B\in B(p,h)$ of type A and B. For a unit vector $e$ of a net of at most $Cl^2$ vectors and a sign $\varsigma$ let $\xi,\eta$ be the coordinates along $e$ and across, $0$ at $p$, and
+\[
+X=\{Pl\le\xi\le(P+1)l,\ |\eta-\varsigma NS|\le S\},\qquad z_-,z_+\text{ the centres of its short sides.}
+\]
+We fill $X$; new quantities get a prime. For the old map we assume
+\begin{equation}\label{old}
+\bigl|d(x,y)-|x-y|\bigr|\le\delta H\quad\text{in }B(p,2Gl),
+\end{equation}
+that the squares of side $h/400$ in the ring around $X$ are good as after Lemma~\ref{fence}, and that every disc of radius $h/2$ outside $X$ with centre at distance between $Pl/2$ and $2Pl$ from $p$ holds a town. For the new map we assume $I'(q)\le h$ and
+\begin{equation}\label{new}
+\begin{aligned}
+&d'(x,y)\ge|x-y|-B_2H\text{ in }\hat X;\qquad d'(x,y)\le l-g_0H\text{ for some }x,y\text{ within }h'\text{ of }z_-,z_+;\\
+&d'(x,y)\le K_2(|x-y|+h')\text{ for }x,y\text{ within }10\gamma H\text{ of }z_-,\text{ and also for }z_+.
+\end{aligned}
+\end{equation}
+
+\begin{proposition}[the contact becomes one of the last]\label{change}
+In this situation there are $e$ and $\varsigma$ such that for every such filling $E'_q(h,\theta H,c)$ holds, and $r'(q')\le r'(q)+Cl$ for all $q'$ with $E'_{q'}(h,\theta H,c)$.
+\end{proposition}
+\begin{proof}
+\emph{Straight waves.} Let $x_+$ be the first point of the tail of $x_0$ at distance $Gl$ from $p$, and $e$ the vector of the net nearest to its direction. We claim for $J=A,\,B+c,\,D$ and $|x-p|\le Gl/3$
+\begin{equation}\label{straight}
+|J(x)-\tau-\xi(x)|+|V(x)-V(x_0)+\xi(x)|\le C_2\bigl(h^6+\delta H+\eta(x)^2/(Gl)\bigr),
+\end{equation}
+with $C_2$ independent of $N,P,G,\delta$. The way through $x_+$ bounds $V(x)$ from above, and $J+V\ge U\ge\tau+V(x_0)-h^6$ then bounds $J$ from below. Let $x_-$ be a point at distance $Gl$ from $p$ on the route from the source of $J$ to $p_A$ or $p_B$. Then $J(x_-)+d(x_-,x_0)\le\tau+2h^5$ and $J(x_-)+d(x_-,x_+)+V(x_+)\ge U$, so $d(x_-,x_0)+d(x_0,x_+)\le d(x_-,x_+)+Ch^6$. By \eqref{old} $2Gl-|x_--x_+|\le C(h^6+\delta H)$; so
+$x_-$ lies opposite to $x_+$, up to $\eta(x_-)^2\le CGl(h^6+\delta H)$. The way through $x_-$ bounds $J$ from above, and $D+V\ge U$ bounds $V$ from below. For large $G$ and small $\delta$ the right side of \eqref{straight} is at most $\gamma H$ for $|\xi|\le(P+10)l$, $|\eta|\le2NS$. Here $\gamma\le\min(\theta/100,N^2/(1000P),g_0/(1000K_2))$.
+
+\emph{The sign.} Let $Y_\varsigma$ be the set of points of $\M$ with $\xi=(P-2)l$, $|\eta-\varsigma NS|\le NS/2$. \emph{For one of the signs all points of $Y_\varsigma$ have type A.} Let $f$ be the prefix from $o_a$ to $p_A$, continued by a route to $x_0$ of cost at most $h^5$ and the tail. Suppose $y\in Y_\varsigma$ has $B+c\le A$, and let $f_y$ be a shortest route from $o_b$ to $y$. It does not meet the prefix. On the rest of $f$ one has $D(x)\ge\tau+d(x_0,x)-2h^6$; a common point would give
+\[
+D(y)\ge\tau+d(x_0,y)-2h^6\ge\tau+\xi(y)+\tfrac{N^2H}{12P}-2\delta H-2h^6,
+\]
+against \eqref{straight}. So $f_y$ and $f$ are disjoint. If the claim is false, there are such points $y_+$ and $y_-$ for both signs. The routes to them from $o_b$ and the segment $y_-y_+$ form a closed curve in the strip, and $f$ can cross it only on the segment. The prefix and the connection have $D\le\tau+2h^5$, the tail behind $x_+$ has $D\ge\tau+Gl-\delta H-2h^6$, and on the segment $D$ is between these values. The tail between $x_0$ and $x_+$ has
+$|\eta|\le C(\delta GlH)^{1/2}+Ch<NS/4$ for small $\delta$, and it leads from $\xi\le h$ to $\xi\ge Gl-Ch$. So $f$ crosses the closed curve an odd number of times. But both ends of $f$ lie on the border of the strip and not on the curve; so they are outside it, and the number is even. We fix a sign for which the claim is true.
+
+\emph{What stays.} By \eqref{straight} a route has a value of at least $\tau+Pl-h-\gamma H$ when it first comes to $\hat X$, and until then it is a route of the old map. So $D'(x_0)=\tau$, $p_A$ and $p_B$ keep their types, the points of $Y_\varsigma$ keep $D$ and type A, and
+\begin{equation}\label{side}
+d'(x_0,y)\le\xi(y)+CN^2H/P+2\delta H\qquad(y\in Y_\varsigma).
+\end{equation}
+
+\emph{All good routes use $X$.} Take $v_-,v_+\in\M$ within $h$ of $z_--4\gamma He$ and $z_++4\gamma He$. By \eqref{straight} $D(v_-)$ is smaller than all values at first visits to $\hat X$, and $V(v_+)$ is smaller than $V$ on $\hat X$. So $D'(v_-)\le D(v_-)$, $V'(v_+)\le V(v_+)$, and with \eqref{new}
+\[
+U'\le D(v_-)+V(v_+)+l-g_0H+12K_2\gamma H\le U-\tfrac34g_0H .
+\]
+A route that avoids $\hat X$ has a value of at least $U$. So every route of value at most $U'+2\theta H$ visits $\hat X$. Let $z,z'$ be its first and last points there and $t_z$ its value at $z$. The part from $z$ costs at least $\xi(z')-\xi(z)-B_2H+V(x_0)-\xi(z')-\gamma H$. As $U'+2\theta H\le U\le\tau+V(x_0)$,
+\begin{equation}\label{tz}
+t_z\le\tau+\xi(z)+(B_2+1)H .
+\end{equation}
+
+\emph{It passes through $Y_\varsigma$ before.} Let $u$ be a point of this route before $z$ with $|u-z|\le5l$. By \eqref{straight} and \eqref{old} $t_z\ge\tau+\xi(u)+|z-u|-C_2(h^6+\delta H+\eta(u)^2/(Gl))-\delta H$. With \eqref{tz}, $|z-u|-(\xi(z)-\xi(u))\le C_3H+C_2\eta(u)^2/(Gl)$, $C_3$ independent of $N,P,G$. Multiply by $|z-u|+\xi(z)-\xi(u)\le10l$. For $x=|\eta(u)-\eta(z)|$ and as $|\eta(z)|\le2NS$,
+\[
+x^2\le10C_3S^2+\tfrac{20C_2}{G}x^2+\tfrac{80C_2N^2}{G}S^2,\qquad\text{so }x\le C_4S\text{ for large }G,
+\]
+$C_4$ independent of $N,P,G$. The last point $u$ at distance $5l$ before $z$ has $\xi(z)-\xi(u)\ge5l-O(H)$. So between $u$ and $z$ the route crosses the line $\xi=(P-2)l$ in a point $y$ with $|\eta(y)-\varsigma NS|\le(C_4+2)S\le NS/2$, if $N\ge2C_4+4$. That is, $y\in Y_\varsigma$.
+
+\emph{Conclusion.} For a shortest route for $U'$ and such a $y$ on it, $V'(y)=U'-D'(y)$. By \eqref{side} and \eqref{straight}
+\[
+D'(x_0)+V'(x_0)\le\tau+d'(x_0,y)+U'-D(y)\le U'+(CN^2/P+2\delta+\gamma)H\le U'+\theta H
+\]
+for large $P$. So $E'_q(h,\theta H,c)$ holds. Let $E'_{q'}(h,\theta H,c)$ hold, and let $x$ be a point of type B in $B(x_{q'},h)$. The shortest route from $o_b$ to $x$ and on to the goal has value at most $U'+\theta H+2h^5$. So it visits $\hat X$, and before that it passes a point of type A. Up to $x$ it has type B. So $x$ comes before $\hat X$, $D'(x)\le t_z$, and $r'(q')\le t_z+h^5\le\tau+Cl$, while $|r'(q)-\tau|\le h^5$.
+\end{proof}
+
+\paragraph{Scales.} In every interval $(2^j,2^{j+1}]$ between $h^{200}$ and $h^{8000}$ that contains a record choose one, and let $i$ be the integer with $2^i<l\le2^{i+1}$. The set $\mathcal I$ of these $i$, one record for each, has between $c\log h$ and $C\log h$ elements. $\hat X$, $H$ and so on belong to $i$. For cells $q$ let $p=x_q$ be at distance more than $h^{10000}$ from the borders.
+
+\begin{lemma}\label{chance}
+For $i\in\mathcal I$, outside probability $e^{-ck}$, the following \emph{crossing test} succeeds: for all $X$ at $i$ the assumptions on the old map other than \eqref{old} hold, and a filling by new towns has, with conditional probability at least $\frac12p_1^k$, the properties \eqref{new} and $O'_a(p)$ for all $a$ between $Pl/8$ and $2Pl$. The test depends on $w$ at distances between $Pl/16$ and $16Pl$ from $p$.
+\end{lemma}
+\begin{proof}
+Put $k$ copies of the rectangle in Proposition~\ref{facts}(f) one after the other on the middle line of $X$; they fit, as $S=kW(s)$. With probability $p_1^k$ all have fast routes, whatever is outside. If towns within $4h'$ of the common ends are joined at a cost of at most $Ch'$, we get the second property in \eqref{new}, since $kh'=o(H)$. The new map as a whole has the law of the old one. So on average over the old towns the connections, the third property or one of the $O'_a(p)$ fail with
+probability at most $l^Ce^{-ch^{1/25}}$ by \eqref{conn}, and the first property with probability at most $Cl^Ce^{-c_0B_2k}$ by Proposition~\ref{facts}(d) with $B=3$, $\nu=1$, $u=B_2/2$; so $c_0$ does not depend on $B_2\ge2$. Let $f_X$ be the conditional probability of these failures. By Markov $\P(f_X>\frac12p_1^k)\le Cl^Ce^{-(c_0B_2-|\log p_1|)k}$. Choose $B_2$ with $c_0B_2>2+|\log p_1|$; as $l\le h^{8001}$, a large $A_*$ absorbs the powers of $l$, also for the sum over the $Cl^2$ rectangles. The old map fails with probability at most $l^Ce^{-ch^{1/5}}$. By
+Proposition~\ref{facts}(g) all is decided within $Cl$ of $X$; count a failure of (g) as a failure of the test.
+\end{proof}
+
+\begin{lemma}[many scales]\label{many}
+There is an event $\mathrm{Bad}_q$, decided by $w$ in $B(p,h^{9000})$, with $\P(\mathrm{Bad}_q)\le e^{-c(\log h)^2}$. If $I(q)\le h$ and $\mathrm{Bad}_q$ does not occur, \eqref{old} and the crossing test hold for some $i\in\mathcal I$.
+\end{lemma}
+\begin{proof}
+For $r_j=2^j\ge h$ let $G_j$ be the event that Proposition~\ref{facts}(g) holds at the scale $c_6r_j$, with a small constant $c_6$, for the points $p'$ of a net in the ring $r_j\le|x-p|\le2r_j$. For $r_j\ge h^5$ let $Z_j$ be the supremum of $|T(x,y)-|x-y||/(kR(r_j/k))$ over $x$ in this ring and $|x-y|\le c_6r_j$; for $r_j<h^5$ let $Z_j=0$. If $G_j$ fails, let $Z_j=\infty$. $Z_j$ is decided at distances between $r_j/2$ and $4r_j$. By Proposition~\ref{facts}(d) and (g), for every $\nu>0$, if $A_*$ is large,
+\begin{equation}\label{ztail}
+\P(Z_j>u)\le e^{-c(\nu)uk}+e^{-ch}\qquad(u\ge\nu).
+\end{equation}
+
+\emph{Claim: there are $C_5$ and $\nu>0$, depending on $G,\delta$, such that \eqref{old} holds for $i$ if $I(q)\le h$ and}
+\begin{equation}\label{ztest}
+Z_j\le\nu\,2^{\frac\alpha2(i+C_5-j)}\qquad\text{for all }j\le i+C_5,\ r_j\ge h .
+\end{equation}
+By the events $G_j$ and the fence at $q$, two points of $B(p,2r_j)$ are joined at a cost of at most $Cr_j+h^5$. For an upper bound of $d(x,y)$ in \eqref{old} follow the segment $xy$, for a lower bound a shortest route. The part between the first and the last visit to $B(p,h^5)$ has an error of at most $Ch^5$. Cut the rest: from a point in the ring $r_j$ go on until the distance $c_6r_j$ is reached. A shortest route spends at most $Cr_j$ between its first and last visit to $B(p,3r_j)$, so a bounded number of pieces starts in each ring. The
+errors add up to at most
+\[
+Ch^5+C\nu k\sum_{j\le i+C_5}R(r_j/k)\,2^{\frac\alpha2(i+C_5-j)}\le Ch^5+C(G)\,\nu kR(s),
+\]
+since $R(r_j/k)\le C2^{-\alpha(i-j)}R(s)$ for $j\le i$, and by Proposition~\ref{facts}(c) for the last $C_5$ rings. This is at most $\delta H$ for small $\nu$.
+
+Let $\mathrm{Bad}_q$ be the event that no $i\in\mathcal I$ satisfies \eqref{ztest} and the crossing test. For each $j$ let $N_j$ be the number of $i\in\mathcal I$ for which \eqref{ztest} fails at $j$, plus $1$ if $j\in\mathcal I$ and the crossing test fails at $j$. If $N_j\ge t\ge2$, \eqref{ztest} fails for some $i$ with $i+C_5-j\ge t-2$. So $\P(N_j\ge t)\le\exp(-ck2^{\frac\alpha2(t-2)})+e^{-ch}$, $\P(N_j\ge1)\le Ce^{-ck}$, and as $N_j\le C\log h$, $\E e^{t_0kN_j}\le1+e^{-ck}$ for a small constant $t_0$. For $j$ in one residue class modulo
+a constant $b_1$ the $N_j$ are independent. On $\mathrm{Bad}_q$ the sum over one of the classes is at least $|\mathcal I|/b_1$. Hence $\P(\mathrm{Bad}_q)\le b_1e^{-t_0k|\mathcal I|/b_1}(1+e^{-ck})^{C\log h}\le e^{-c(\log h)^2}$.
+\end{proof}
+
+\begin{proposition}[few contacts]\label{J}
+$J(h)\le Ch^C$ for all $h\ge a_0$, with constants that do not depend on $n,a,b$.
+\end{proposition}
+\begin{proof}
+It is enough to show for large $h$
+\begin{equation}\label{rec}
+J(h)\le h^C+e^{-c(\log h)^2}J(h^{63000}).
+\end{equation}
+For let $C_7$ be the exponent here, $C_8=\max(C_7+1,18)$ and $j(h)=J(h)h^{-C_8}$. Then $j(h)\le\frac12+\frac12j(h^{63000})$ for large $h$, and $j$ is bounded by \eqref{cset}, with a bound that depends on $n$. So $j\le1$.
+
+\emph{Near the right border.} If $p$ is within $h^{10000}$ of it, then $V(x(q))\le h^C$ by the fence of scale $2h^{10000}$. So the time of the contact lies in an interval of length $h^C$. By Lemma~\ref{close} there are at most $h^C$ such $q$, and by \eqref{cset} $c$ lies in a set of length $4h^6$.
+
+\emph{Near the left border.} The cells within $h^{20000}$ of $o_a$ are few. For the others, $d_0=|p-o_a|$, there is a route from $o_a$ through $x(q)$ to the goal of cost at most $F(a)+2h^6$, and $(x(q)-o_a)\cdot e_1\le h^{10000}+h<\frac12|x(q)-o_a|$. So $\mathrm{Dir}(o_a,d_0/2)$ fails. This does not depend on $c$. Multiply its probability by $4h^6$ and sum over $q$.
+
+\emph{Inside, without $\mathrm{Bad}_q$.} Let $L_{q,i}(c)$ be the event that $E_q(h,\theta H,c)$ holds and $r(q)\ge r(q')-Cl$ for all $q'$ with $E_{q'}(h,\theta H,c)$. If $E_q(h,c)$ holds without $\mathrm{Bad}_q$, then by Lemma~\ref{many} and Proposition~\ref{change} there are $i$ and $X$ such that a filling of $X$ gives $L_{q,i}(c)$ with conditional probability at least $\frac12p_1^k$. (Here $I'(q)\le h$, since $\mathrm{In}_h(q)$ and $O_a(p)$ for the other $a$ do not see $X$.) A map with a new filling has the same law. So
+\[
+\P(E_q(h,c)\setminus\mathrm{Bad}_q)\le2p_1^{-k}\sum_iCl^2\,\P(L_{q,i}(c)).
+\]
+For given $w,c,i$ the times of all $q$ with $L_{q,i}(c)$ lie in an interval of length $Cl$. By Lemma~\ref{close} their number is at most $h^C$, and by \eqref{cset} $c$ lies in a set of length $4\theta H$. As $p_1^{-k}\le h^C$, the contribution to $J(h)$ is at most $h^C$.
+
+\emph{Inside, with $\mathrm{Bad}_q$.} Lemma~\ref{erase} with $R=h^{9000}$ and $Y_q=\mathrm{Bad}_q$ gives at most $2e^{-c(\log h)^2}(J(R^7)+R^{22})$.
+\end{proof}
+
+\begin{theorem}\label{up}
+$\E(F(a)-F(b))^2\le C|a-b|$ for all $n,a,b$, and $\|\Theta_s-s\|\le Cs^{1/3}$ for all $s\ge1$.
+\end{theorem}
+\begin{proof}
+The first claim follows from Propositions~\ref{step} and \ref{J}: each step costs at most a constant. Suppose that $q(n)/n^{1/3}$ is unbounded, and let $n$ run through a sequence on
+which it takes new maxima. These $n$ are records, since $\alpha<\frac13$. Put $Q=q(n)=R(n)$, $W=W(n)$; then $W/Q^2=(q(n)n^{-1/3})^{-3/2}\to0$. Let $H$ be large and $b=\lceil6HW\rceil$. For $j=0,b$ let $X_j=(F(j)-n)/Q$, and let $Y_j$ be defined in the same way with the routes whose cells $q$ satisfy $B(x_q,\rho(q))\subset\{|x_2-j|\le2HW\}$, cut off at $\pm H$. $Y_0$ and $Y_b$ are independent. By Proposition~\ref{cutfacts}(d) $\E X_j^4\le C$ and $\P(F(j)\text{ needs other routes})\le Ce^{-cH^2}+o(1)$; so
+$\limsup_n|\Cov(X_0,X_b)|\to0$ for $H\to\infty$. Therefore
+\[
+\frac{2\Var F(0)}{Q^2}=\E(X_0-X_b)^2+2\Cov(X_0,X_b)\le \frac{C(1+6HW)}{Q^2}+2\Cov(X_0,X_b),
+\]
+and $\Var F(0)=o(Q^2)$. But $\E F(0)\ge n-C(\log n)^C$ by Proposition~\ref{cutfacts}(c), and
+$F(0)\le n-\frac12c_1Q$ with probability at least $\frac12p_1$. This is a contradiction.
+\end{proof}
+
+\noindent
+As $D_r=\mu\Theta_r$, this gives the upper bounds for the length in Theorem~\ref{main}. Proposition~\ref{facts}(b) bounds the distance of the route from the line through $0$ and $re_1$. A route through a point more than $Hr^{2/3}$ beyond an end of the segment is longer than the straight way by at least $2Hr^{2/3}$, far more than the errors of order $r^{1/3}$; so the same bound holds for the segment.
+
+\section{The lower bound for the length}\label{lower}
+
+\begin{lemma}[the two routes meet]\label{meet}
+Every sequence of records has a subsequence for which there are $\delta_0,c_2>0$ and $M$ such that for every $d_0$, all large $n$ in it and all $a,b$ with $\delta_0W(n)\le b-a\le2\delta_0W(n)$: with probability at least $c_2$ the shortest route
+$Q$ from $o_b$ contains, before it is within $d_0$ of the goal, a point $y$ with $A(y)-B(y)\le F(a)-F(b)+M$.
+\end{lemma}
+\begin{proof}
+Take a subsequence and the limit $\Phi$ as in Proposition~\ref{cutfacts}(e).
+Choose $u$ with $p=\P(\Phi(0)\le u)\in(0,1)$ and no atom at $u$. By continuity there are $\delta_0,c_2$ such that both $F(a)$ and $F(b)$ are at most $n+uR(n)$ with
+probability at least $p^2+4c_2$. For the shortest route $P$ from $o_a$ let $Y_P$ be the union of the $N(q)$ over the cells $q$ which it visits before the line $x_1=n-d_0$, and $Y_Q$ in the same way. If $Y_P$ and $Y_Q$ are disjoint, two events occur disjointly: there are routes from $o_a$ and from $o_b$ to this line at a cost of at most $n+uR(n)$. By Reimer's inequality~\cite{Rei}, in the form of~\cite{AGH} for infinite spaces, this has probability at most $p^2+o(1)$; the passage from the line to the goal costs $o(R(n))$. So with probability at least $3c_2$ there are cells $q$ of $P$ and $q'$ of $Q$, before the line, for which $N(q)$ and $N(q')$ meet.
+
+Let $x\in q$, $y\in q'$ be points of $P$ and $Q$, $z$ the one of $q,q'$ with the larger $\rho$, $g=A-B$ and $\Delta=F(a)-F(b)$. From $F(a)=A(x)+V(x)$ and
+$F(b)\le B(x)+V(x)$ we get $g(x)\le\Delta$, and in the same way $g(y)\ge\Delta$. If $g(y)>\Delta+1$, then for all $c$ between $\Delta$ and
+$\Delta+1$ the point $x$ has type A, $y$ has type B, and $D(x)+V(x)=U$. So $E_z(4I(z),c)$ holds for all $c$ in an interval of length $1$. If
+$4I(z)\le h$, then $g(y)\le g(x)+2d(x,y)\le\Delta+h^5$, and we are done with $M=h^5$. The probability that $4I(z)>h$ is by Lemma~\ref{erase} and Proposition~\ref{J} at most
+$\int\sum_z\P(E_z(4I(z),c),4I(z)>h)\,dc\le C\sum_{R>h}e^{-cR^{1/5}}R^{C}\le c_2$ for large $h$.
+\end{proof}
+
+\paragraph{The comparison.} Now move the source $o_a$ \emph{away} from $o_b$, to $o_{a-R_*}$ with a large constant $R_*$. Let $b_*=M+1$. Constants are chosen in the order $b_*$; $C_0$ (Lemma~\ref{loss}); $B$ (Lemma~\ref{tests}); $\gamma$, $\lambda$ small; $k$ large; $L$ large; $D_*$, the first power of $2$ above $L^{10^6}$; $R_*\ge D_*^8$; and at last $n$. In this section $C,c$ do not depend on $k,L,R_*,n,a,b$, unless it is said. Explore as in Proposition~\ref{step}, but let the place of a cell $v$ with label A be $v-R_*e_2$, and let
+$\tilde U=\min(\tilde F(a-R_*),\tilde F(b)+c)$. The new content prepared for a place $v$, used if $v$ stays free, is $t(v)$. We need two more processes. $w^A$ has in the cell $u$ the content of $w$ if $u$ has label A, and otherwise $t(u-R_*e_2)$; $w^B$ has that of $w$ if $u$ has label B, and otherwise $t(u)$. As before,
+\begin{equation}\label{fields}
+\begin{aligned}
+&\tilde w,w^A,w^B\text{ are Poisson processes; given }w\text{ outside }B(p,R),\text{ so are }w^A,w^B\text{ on the cells in }B(p,R),\\
+&\text{and }\tilde w\text{ on the cells }v\text{ with }v,\,v+R_*e_2\subset B(p,R).\\
+&\text{If no cell that meets }B(p-R_*e_2,r)\text{ has label B, }\tilde w\text{ is there }w^A\text{ in }B(p,r),\text{ moved down by }R_*;\\
+&\text{if no cell that meets }B(p+R_*e_2,r)\text{ has label A, }\tilde w=w^B\text{ in }B(p,r).
+\end{aligned}
+\end{equation}
+$I^A,I^B,\tilde I$ are the irregularities for these processes. Let $\mathrm{Sh}_r(q)$ be the event that the bounds of Proposition~\ref{facts}(e) and of Proposition~\ref{cutfacts}(b) hold in $B(x_q,C_1r)$, with $r^{0.97}$ as error; count a failure of Proposition~\ref{facts}(g) as a failure. It is decided in $B(x_q,Cr)$ and fails with probability at most $Ce^{-cr^\sigma}$.
+
+\begin{lemma}[rough directions]\label{rough}
+Let $l_0$ be large, depending on $b_*$, $|x_q-o|\ge8l_0$, $\mathrm{Sh}_r(q)$ for all $r\ge l_0$ and $\mathrm{Dir}(o,|x_q-o|/4)$. Let $g$ be a route from $o$ to the goal of cost at most $F(o)+b_*$ and $x\in g$ within $\mu+2$ of $x_q$. For every $y\in g$ with $r=|x-y|\ge8l_0$ the angle between $e_1$ and the direction from the earlier to the later of the two points is at most $Cr^{-1/100}$.
+\end{lemma}
+\begin{proof}
+We may stop $g$ at its first point $f$ on the goal: up to $f$ it costs at least $F(o)$, so the rest costs at most $b_*$. If $x$ or $y$ comes after $f$, replace it by $f$; this changes the direction in question by at most $Cb_*/r$. Let $z_0$ be the last point of $g$ on the left border, $d_1=|x-o|$. By $\mathrm{Dir}$ $|z_0-o|\le d_1^{0.6}$, the part before $z_0$ stays within $Cd_1^{0.6}$ of $o$, $x$ comes after $z_0$, and all points of $g$ lie within $5n$ of $x_q$. By $\mathrm{Sh}_r(q)$ for $r$ of order $n$ the distances between up to five points of $g$ in order, from $z_0$ to $f$, add up to at most $n+Cn^{0.97}$. So a chord between two of them of length at least $n/8$ has an angle of at most $Cn^{-0.015}$ with $e_1$. One of $z_0,f$ has distance at least $n/2$ from $x$. If $y$ lies on this side and $r<n/8$,
+take $y_1$ further on this side at distance $2r$ from $x$. The triangle $x,y,y_1$ has excess at most $Cr^{0.97}$; so by the cosine law the directions from $x$ to $y$ and $y_1$ differ by at most $Cr^{-0.015}$. Double until the distance is $n/8$, and sum. If $y$ lies on the other side, after $z_0$, compare it with the point at distance $r$ on the first side; the triangle through $x$ has a small excess, too. A point $y$ before $z_0$ is within $Cd_1^{0.6}$ of $z_0$, and $r$ is of order $d_1$.
+\end{proof}
+
+\paragraph{The loss.} Let $h_b$ be the least scale with $h_b^6\ge b_*$, and
+\[
+R^A(q)=4\max(I,I^A,h_b),\qquad R^B(q)=4\max(I,I^B,h_b),\qquad R'(q)=4\max(I,\tilde I,64R_*)\qquad\text{at }q .
+\]
+Call $q$ \emph{bad} if one of $I,I^A,I^B$ is larger than $R_*/400$ at $q$, or $\mathrm{Sh}_r(q)$ fails for some $r\ge R_*^{1/2}$, or $\mathrm{Dir}(o,\max(|x_q-o|/4,R_*/100))$ fails for $o=o_a$ or $o_b$. Let
+\[
+\Lambda(c)=\sum_{q:\,E_q(R^A(q),c)}R^A(q)^6+\sum_{q:\,E_q(R^B(q),c)}R^B(q)^6+\sum_{q\text{ bad}:\,E_q(R'(q),c)}R'(q)^6 .
+\]
+
+\begin{lemma}[loss]\label{loss}
+$\int\E\Lambda(c)\,dc\le C_0$ for large $R_*$, where $C_0$ depends on $b_*$ only. For almost every $c$ the following holds. Let $g$ be a route of the old map from $o_a$ to the goal with value at most $U+b_*$, all of whose points have type A, and $x^-=x-R_*e_2$. There is a set of cells $z$ in the sums $\Lambda(c)$, each with a fence of the new map of its scale $R_z$, such that $g^-$ is a route of the new map outside these fences, and any part $g[x,y]$ can be replaced by a route from $x'$ to $y'$ in the new map of
+cost at most that of $g[x,y]$ plus $\sum_zR_z^5$. Here $x'=x^-$ if $x^-$ is outside all fences, and otherwise any point of a certain fence that has $x^-$ on it or inside; for a source or an end on the border $x'$ is $o_{a-R_*}$ or on the border. The same holds for type B with $x^-=x$. In particular $\tilde U\le U+\Lambda(c)$.
+\end{lemma}
+\begin{proof}
+\emph{The bound.} We use $J(h)\le Ch^C$ and Lemma~\ref{erase}. If $R^A(q)=R>4h_b$, then $I$ or $I^A$ is $R/4$, which has probability at most $Ce^{-cR^{1/5}}$ given $w$ outside $B(x_q,R)$. So the first sum contributes at most $C\sum_RR^6e^{-cR^{1/5}}R^C+(4h_b)^6J(4h_b)$; the second in the same way. In the third sum the terms with $R'(q)=R>256R_*$ are treated like this, too; there $\tilde I=R/4\ge128R_*$ is decided on cells to which \eqref{fields} applies. Let $R'(q)=256R_*$. If $I,I^A$ or $I^B$ has a value
+$a'>R_*/400$, or $\mathrm{Sh}_r(q)$ fails, erase the disc of radius $C(a'+R_*)$ or $C(r+R_*)$. This gives at most $\sum_r(256R_*)^6Ce^{-cr^\sigma}(r+R_*)^C$ with $r\ge R_*^{1/2}$, which is at most $1$ for large $R_*$. If $\mathrm{Dir}$ fails, which does not depend on $c$, use that $c$ lies in a set of length at most $4(256R_*)^6$ by \eqref{cset}, and sum over $q$.
+
+\emph{Blocked places.} Let $x\in g$ be a point in a cell $q$. \emph{If there is a point $y'$ of type B within $R_*/10$ of $x^-$, then $q$ is bad.} A shortest route from $o_b$ to $y'$ does not meet $g$. Prolong $g$ horizontally to both sides. $o_b$ is above this curve, so $y'$ is, too. So the vertical ray down from $y'$ meets $g$ in a point $x''$ with $|x''_1-x_1|\le R_*/10$, $x''_2\le x_2-0.9R_*$. If $|x_q-o_a|>R_*/25$ and $q$ is not bad, this contradicts Lemma~\ref{rough} with
+$l_0=R_*^{1/2}$. If $|x_q-o_a|\le R_*/25$, then $|x''-o_a|\ge0.85R_*$ and $(x''-o_a)\cdot e_1\le0.15R_*$; so $\mathrm{Dir}(o_a,R_*/100)$ fails.
+
+\emph{Fences.} As in Proposition~\ref{step}, $g^-$ is a route of the new map in $q-R_*e_2$ if all cells of $N(q)$ have label A and none of $N(q)-R_*e_2$ has label B. For every other cell $q$ of $g$ we look for a fence of the new map around $q-R_*e_2$. Note that $D+V\le U+h_b^6$ on $g$. \emph{Case 1: a cell of $N(q)$ has label B.} It has it from a cell $q'$ with a point $y'$ of type B. Let $z$ be the one of $q,q'$ with the larger $\rho$; so $x,y'\in B(x_z,2\rho(z)+6)$. If $R^A(z)>R_*/100$, $z$ is bad, $E_z(R'(z),c)$ holds, and the
+fence of scale $R'(z)\ge256R_*$ around $z$ will do. Let $R^A(z)\le R_*/100$. Then $E_z(R^A(z),c)$ holds. If no cell that meets $B(x_z-R_*e_2,4R^A(z)+2)$ has label B, the fence of scale $R^A(z)$ of $w^A$ around $z$, moved down, is a fence of the new map by \eqref{fields}. (A fence of scale $a$ depends only on $B(x_z,4a)$.) If such a cell has label B, it has it from a cell $q''$ with a point $y''$ of type B. Either $\rho(q'')>R_*/400$; then $q''$ is bad, $E_{q''}(R'(q''),c)$ holds and its fence will do. Or $|y''-x^-|\le2\rho(z)+6+4R^A(z)+2+R_*/400+4\le R_*/10$; then
+$q$ is bad, $E_q(R'(q),c)$ holds, and we take $z=q$. \emph{Case 2: all cells of $N(q)$ have label A, one of $N(q)-R_*e_2$ has label B,} from $q'$ with a point $y'$ of type B. If $\rho(q)$ or $\rho(q')$ is larger than $R_*/400$, the cell with the larger one is bad and its fence will do. Otherwise $|y'-x^-|\le R_*/10$, and $q$ is bad.
+
+Now go along $g^-$ and the fences as in Proposition~\ref{step}. For type B reflect, with $w^B$, points of type A near $x+R_*e_2$ and rays upwards. For the last claim take a shortest route for $U$.
+\end{proof}
+
+\paragraph{Tests at a place.} Fix a cell $q$, $p=x_q$ at distance at least $D_*^2$ from both borders, $\xi=x_1-p_1$, $\eta=x_2-p_2$. Let $h_L$ and $h_2$ be the powers of $2$ next to $L^{1/100}$ and $L^{1/2}$, and $\kappa=\alpha/10$. By Proposition~\ref{facts}(c) at least $c\log L$ of the intervals $(2^j,2^{j+1}]$ between $L^{100}$ and $L^{4000}$ contain a record; choose one record $s$ in each, and put
+$l=ks$, $H=kR(s)$, $S=kW(s)$, $2^i\le l<2^{i+1}$. Let $\mathcal I$ be the set of these $i$, $c\log L\le|\mathcal I|\le C\log L$. Here $H\ge cL^5$. For $r_j=2^j\ge L^{1/2}$ let
+\[
+Z_j=\sup\frac{|T(x,y)-|x-y||}{R(r_j)\bigl(1+(|\eta(x)|+|\eta(y)|)/W(r_j)\bigr)^{\kappa}}\quad\text{over }r_j\le|x-p|\le2r_j,\ |x-y|\le c_6r_j ,
+\]
+and $Z_j=\infty$ if the event $G_j$ in the proof of Lemma~\ref{many} fails; for $L^{1/10}\le r_j<L^{1/2}$ let $Z_j$ be $0$ or $\infty$ according to $G_j$. The \emph{test at $i$} is
+\[
+Z_j\le Bb_{ij},\quad b_{ij}=2^{\kappa|i-j|},\qquad\text{for all }j\text{ with }L^{1/10}\le r_j\le CD_* .
+\]
+
+\begin{lemma}\label{tests}
+For every $A_0$ there is $B$, independent of $k$, such that for large $L$ in a Poisson process at least a third of the tests fails with probability at most $L^{-A_0}$.
+\end{lemma}
+\begin{proof}
+\emph{Where $G_j$ holds, $Z_j$ is bounded by a variable of norm at most $C$.} Let $r=r_j$, $u\le|x-y|\le2u$ with $u=2^{j'}\ge r^{\alpha/2}$, and $|\eta(x)|,|\eta(y)|\le YW(r)$, $Y\ge1$ a power of $2$. Cover by rectangles of height $cW(u)$ and length $cu\min(1,W(u)/(YW(r)))$. Since such a chord has an angle of at most $CYW(r)/u$ with $e_1$, two of them lie within $CW(u)$ of the line through their centres. By Proposition~\ref{facts}(a) the error for one pair of rectangles has norm at most $CR(u)$, so the maximum over the at most $(2Yr/u)^C$ pairs has norm at most $CR(u)\log(2Yr/u)$. As
+$R(u)\le(u/r)^\alpha R(r)$, the sum of $(u/r)^\alpha Y^{-\kappa}\log(2Yr/u)$ over $u$ and $Y$ converges. Chords shorter than $r^{\alpha/2}$ have errors of norm at most $Cr^{\alpha/2}\log r$.
+
+Let $N_j$ be the number of $i\in\mathcal I$ whose test fails at $j$. Among $t$ different $i$ one has $|i-j|\ge(t-2)/2$. So $\P(N_j\ge t)\le C\exp(-cB2^{\kappa(t-2)/2})+\exp(-cL^{1/10})$, and $\E e^{c'BN_j}\le1+Ce^{-c'B}$ with a small $c'$, as $N_j\le C\log L$. For $j$ in one residue class modulo a constant the $N_j$ are independent. If a third of the tests fails, the sum over one class is at least $c\log L$. So the probability is at most $C\exp(-cB\log L+Ce^{-c'B}\log L)$.
+\end{proof}
+
+\begin{lemma}[chords and alignment]\label{chords}
+Let $I(q)\le h_L$ and let the test at $i$ hold.
+
+\emph{(1)} For $\frac l2\le r\le D_*$, $2^j\le r<2^{j+1}$, and $x,y\in\M\cap B(p,Cr)$
+\[
+\bigl|T(x,y)-|x-y|\bigr|\le C(Bb_{ij})^2R(r)\bigl(1+(|\eta(x)|+|\eta(y)|)/W(r)\bigr)^\kappa .
+\]
+
+\emph{(2)} Suppose also $\mathrm{Sh}_r(q)$ for $r\ge D_*/16$ and $\mathrm{Dir}(o,|p-o|/4)$. Let $g$ be a route from $o$ to the goal of cost at most $F(o)+b_*$ through a point $z$ with $|z-p|\le\mu+2$. All $x\in g$ with $-5l\le\xi(x)\le-l$ have $|\eta(x)|\le C_BW(l)$, $C_B$ independent of $k$.
+\end{lemma}
+\begin{proof}
+(1) Cut the segment, or a shortest route, as in Lemma~\ref{many} into pieces of length $c_6r_{j'}$ in the ring $r_{j'}$, a bounded number for each ring outside $B(p,L^{1/2})$, and one piece for this disc. The error of the last one is at most $CL^{1/2}\le R(r)$, by $G_j$ for $r_j\ge L^{1/10}$ and the fence at $q$. Let $Y$ be the largest $|\eta|$ on the segment or route. For $j'\le j$ we have $b_{ij'}\le b_{ij}2^{\kappa(j-j')}$, $R(r_{j'})\le C2^{-\alpha(j-j')}R(r)$ and $W(r)\le C2^{0.85(j-j')}W(r_{j'})$. As $\kappa+0.85\kappa<\alpha$, the errors add up to at most $CBb_{ij}R(r)(1+Y/W(r))^\kappa$. For the segment $Y\le Y_0=\max(|\eta(x)|,|\eta(y)|)$; this is
+the upper bound. A route which passes a point of height $Y$ has chords whose lengths add up to at least $|x-y|+c(Y-Y_0)^2/r$. With the upper bound, $((Y-Y_0)/W(r))^2\le CBb_{ij}(1+Y/W(r))^\kappa$, hence $Y/W(r)\le C(1+Y_0/W(r)+Bb_{ij})$. Insert this.
+
+(2) Let $\omega=1/100$ and $a_j=W(r_j)/r_j$. For $x\in g$ with $r=|x-z|\in[\frac l2,D_*]$, $2^j\le r<2^{j+1}$, let $v(x)$ be the direction from the earlier to the later of $x,z$, and $M_1$ the supremum of $|v(x)-e_1|/(D_*^{-\omega}+b_{ij}^2a_j)$. For $r\ge D_*/2$ the quotient is bounded by Lemma~\ref{rough}. For $r<D_*/2$ take $y$ further on the same side at distance $2r$ from $z$. By (1) the triangle $z,x,y$ has excess at most $CB^2b_{ij}^2R(r)(1+\cdots)^\kappa$, where $|\eta(x)|/W(r)\le C|v(x)-e_1|/a_j+1$. As $R(r)/r$ is of order $a_j^2$, the cosine law gives
+\[
+|v(x)-v(y)|\le CBb_{ij}a_j\bigl[1+M_1\bigl(D_*^{-\omega}/a_j+b_{ij}^2\bigr)\bigr]^{\kappa/2}.
+\]
+Sum over the doublings $j'=j,j+1,\dots$ up to $D_*$. By Proposition~\ref{facts}(c) $a_{j'}\le C2^{-0.15(j'-j)}a_j$; so the sum is at most
+$CB(1+M_1)^{\kappa/2}\bigl(b_{ij}^{1+\kappa}a_j+b_{ij}a_j^{1-\kappa/2}D_*^{-\omega\kappa/2}\bigr)\le2CB(1+M_1)^{\kappa/2}\bigl(b_{ij}^2a_j+D_*^{-\omega}\bigr)$. Hence $M_1\le C+CB(1+M_1)^{\kappa/2}$, and $M_1\le C_B$. As $D_*^{-\omega}\le L^{-10000}\le W(l)/l$, all these angles are small, a point with $-5l\le\xi\le-l$ has distance between $l/2$ and $6l$ from $z$, and $|\eta(x)|\le C_BW(l)$.
+\end{proof}
+
+\noindent
+By Proposition~\ref{facts}(c) $R(l)\le Ck^{-3/10}H$, so $W(l)/S=(R(l)/H)^{1/2}\to0$ for $k\to\infty$. Hence in the situation of the lemma there are $\delta_k\to0$, for fixed $B$ and uniformly in large $L$, with
+\begin{equation}\label{small}
+\bigl|T(x,y)-|x-y|\bigr|\le\delta_kH\ \text{ in }B(p,Cl)\cap\{|\eta|\le CS\},\qquad|\eta(x)|\le\delta_kS\ \text{ in (2)}.
+\end{equation}
+
+\paragraph{The gain.} For $i\in\mathcal I$ let $X=\{-3l-2\le\xi\le-2l+2,\ \frac12\lambda S\le\eta\le\frac32\lambda S\}$, $u_-,u_+$ the centres of its left and right side, and $\hat X$ its closed $h_2$-neighbourhood. The \emph{crossing test} for a process is: the squares of side $h_2/400$ in the ring around $X$ are good, and if the contents of the cells inside $X$ are replaced by new ones, then with conditional probability at least $\frac12p_1^k$ there is a route of cost at most $l-g_0H$ between points within $Cs^{\alpha/2}$ of $u_-$ and $u_+$, and two points within $10\gamma H$ of $u_-$, or of $u_+$, are joined at a cost of
+at most $K_2(|x-y|+s^{\alpha/2})$. As in Lemma~\ref{chance}, now with a fixed $k$, it fails with probability at most $\exp(-L^c)$.
+
+Let $P$ and $Q$ be the shortest routes for $F(a)$ and $F(b)$, $\Delta=F(a)-F(b)$, and
+\begin{equation}\label{window}
+\Delta+M<c<\Delta+M+1 .
+\end{equation}
+Then $U=F(a)$, and $Q$ has value $F(b)+c\le U+b_*$. Suppose that $o_b$ has type B and $Q$ contains a point of type A. Along $Q$ the function $A-B$ does not increase. So for almost every $c$ there is a point $z$ of $Q$, the \emph{switch}, such that $Q$ has type B before $z$ and type A right after it. Let $z'$ be a point of $Q$ after $z$, at a cost of at most $1$ from it, and $P_*$ a shortest route from $o_a$ to $z'$, continued along $Q$. It has type A and value at most $U+b_*$. Let $q$ be the cell of $z$ and $p=x_q$. The switch is \emph{good at $i$} if
+$p$ has distance at least $D_*^2$ from both borders; $I(q),I^A(q)\le h_L$; $\mathrm{Sh}_r(q)$ for all $r\ge D_*/16$; $\mathrm{Dir}(o,|p-o|/4)$ for both sources; $\rho(q')\le h_2/8$ for all $q'$ in $B(p,6l)$, for $w$ and $w^A$; the test at $i$ holds for $w$ and $w^A$, and the crossing test at $i$ for $w^A$. Lemmas~\ref{rough} and \ref{chords} apply to $P_*$ and $Q$.
+
+\begin{lemma}[gain]\label{gain}
+$\gamma,\lambda,k$ can be chosen, then $L$ large, then $R_*$ and $n$ large, such that the following holds. Let the switch be good at $i$, and replace the contents $t(v)$ of the cells $v$ with $v+R_*e_2\subset X$ by new independent ones. With conditional probability at least $\frac12p_1^k$, given $w$ and the old $t$, the new $\tilde U$ and $\Lambda(c)$ satisfy $\tilde U\le U+\Lambda(c)-\frac12g_0H$.
+\end{lemma}
+\begin{proof}
+\emph{(i) No cell inside $X$ has label A.} The label of a cell in $X$ comes from a point in a cell $q'$ within $\rho(q')+2$ of it. By \eqref{tail} $q'$ is in $B(p,6l)$, so $\rho(q')\le h_2/8$, and the point is in $\hat X$. So it is enough that all $x\in\M\cap\hat X$ have type B. $Q$ crosses the vertical line through $x$ before $z$ in a point $y$ with $|\eta(y)|\le\delta_kS$ and $D(y)\le D(z)-\frac32ml$. By \eqref{small} $d(x,y)\le CS=o(l)$, so $D(x)\le D(z)-ml$. Suppose $A(x)\le B(x)+c$, and take a shortest route $f$ from $o_a$ to $x$. On it $A\le B+c$; so it does not meet $Q$ before $z$. After $z$, $D\ge U-V\ge D(z)-b_*$ on $Q$, but $D\le D(z)-ml$ on $f$. So $f$ does not meet $Q$.
+Prolong $Q$ horizontally to both sides. $o_a$ is below this curve. But $x$ is above it, since over this range of $\xi$ all heights of $Q$ are at most $\delta_kS<\frac12\lambda S-h_2$. Contradiction.
+
+\emph{(ii) No cell that meets $B(p-R_*e_2,R_*^{1/4})$ has label B.} The label comes from a point $x$ within $R_*^{1/2}$ of $p-R_*e_2$, by \eqref{tail}. If $B(x)+c\le A(x)$, a shortest route from $o_b$ to $x$ does not meet $P_*$; so $x$ is above $P_*$, and the ray down from $x$ meets $P_*$ in a point $y$ with $|y_1-z'_1|\le2R_*^{1/2}$ and $z'_2-y_2\ge\frac12R_*$. This contradicts Lemma~\ref{rough}.
+
+By (ii) and \eqref{fields} the new map near $p-R_*e_2$, moved up by $R_*$, is in $B(p,D_*)$ the cut map $\M^A$ of $w^A$. By (i) the $t(v)$ in question are the contents of $w^A$ inside $X$. So with the stated probability the replacement gives the routes in the crossing test, and it does not change $\M^A$ outside $\hat X$. Suppose this happens.
+
+\emph{Large fences.} Let the $R_z$ belong to $P_*$ in Lemma~\ref{loss}, with the new $t$. If one of them is at least $H^{1/2}$, then $R_z^6-R_z^5\ge H$ for it, and $\tilde U\le U+b_*+\sum R_z^5\le U+b_*+\Lambda(c)-H$, which is enough. So let all be smaller.
+
+\emph{The detour.} Let $x_-$ be the last point of $P_*$ before $z'$ with $\xi=-4l$, and $x_+$ the next one with $\xi=-l$; $|\eta(x_\pm)|\le\delta_kS$. Transfer the parts of $P_*$ up to $x_-$ and from $x_+$ on by Lemma~\ref{loss}. Their ends $x'_-,x'_+$, moved up by $R_*$, are points of $\M^A$ within $4H^{1/2}$ of $x_-,x_+$. Let $v_-,v_+$ be points of $\M^A$ within $h_2$ of $u_--\gamma He_1$ and $u_++\gamma He_1$. Before the replacement connect $x'_-$ with $v_-$ and $v_+$ with $x'_+$ by shortest routes in $\M^A$. As $S^2/l=H$, by \eqref{small} each costs at most
+$l-\gamma H+C\lambda^2H+2\delta_kH+CH^{1/2}$. A route from $x'_-$ that comes to $\hat X$ costs at least $l-2h_2-2\delta_kH-CH^{1/2}$. If $\gamma>2C\lambda^2+8\delta_k$ and $L$ is large, the connections do not come to $\hat X$, and they are still there after the replacement. Join $v_-$ and $v_+$ to the ends of the fast route at a cost of at most $2K_2\gamma H$ each. In the old map the part of $P_*$ from $x_-$ to $x_+$ costs at least $3l-\delta_kH$. So
+\[
+\begin{aligned}
+\tilde U&\le U+b_*+2\sum R_z^5-3l+\delta_kH+2\bigl(l-\gamma H+C\lambda^2H+2\delta_kH+CH^{1/2}\bigr)+4K_2\gamma H+l-g_0H\\
+&\le U+\Lambda(c)-g_0H+(4K_2\gamma+2C\lambda^2+5\delta_k)H+b_*+CH^{1/2}.
+\end{aligned}
+\]
+Choose $\gamma\le g_0/(40K_2)$, then $\lambda$, then $k$ (also with $k\lambda\ge4B_1+4$, so that the crossings fit into $X$), then $L$.
+\end{proof}
+
+\begin{theorem}\label{low}
+$\sd(\Theta_n)\ge cn^{1/3}$ for all large $n$.
+\end{theorem}
+\begin{proof}
+\emph{A good switch is likely.} Let $n$ run through a sequence of records as in Lemma~\ref{meet}, $b=a+r$ with $\delta_0W(n)\le r\le2\delta_0W(n)$, $d_0=D_*^2+2$, and $c$ as in \eqref{window}. As $A(o_b)\ge mr$ and $\Delta=O(R(n))=o(r)$ in probability, $o_b$ has type B outside probability $o(1)$. With probability at least $c_2$ the route $Q$ has, before it is within $d_0$ of the goal, a point $y$ with $A(y)\le B(y)+\Delta+M<B(y)+c$, of type A. So there is a switch, at distance at least $D_*^2+1$ from the right border; and by $\mathrm{Dir}$ for the source that is at least $r/3$ away, it is far from the left border outside probability $o(1)$. For its cell $q$ the event
+$E_q(\max(4I(q),h_L),c)$ holds, as $D+V\le U+b_*$ at $z$. We bound the expected number of cells for which this event holds and which are not good at any $i$, integrated over $c$. The conditions on $I,I^A$ fail with at most $C\sum_{R\ge h_L}e^{-cR^{1/5}}R^C$, by Lemma~\ref{erase} and Proposition~\ref{J}; $\mathrm{Sh}_r(q)$ with $\sum_{r\ge D_*/16}e^{-cr^\sigma}(Cr)^C$; $\mathrm{Dir}$ with $Ch_L^6\sum_qe^{-c|x_q-o|^\sigma}$ over $|x_q-o|\ge D_*^2$, by \eqref{cset}. A third of the tests for $w$ or for $w^A$ fails with at most $CL^{-A_0}D_*^C\le1/L$ for suitable $A_0$ and $B$; the crossing tests and the bounds for $\rho$ with $C\log L\,e^{-L^c}D_*^C$. All this tends to $0$ for $L\to\infty$, uniformly in $R_*,n,a,b$. So for large $L$ and $n$ the
+integral over \eqref{window} of the probability that there is a switch which is good at some $i$ is at least $c_2/2$.
+
+\emph{Records.} By Lemma~\ref{loss} $U+\Lambda(c)-\tilde U\ge0$. For each $i$ the replacement in Lemma~\ref{gain} does not change the law of $(w,t)$, since the switch and the labels depend on $w$ only. So $\int\E(U+\Lambda(c)-\tilde U)\,dc\ge\frac12p_1^k\cdot\frac12g_0H\cdot\int\P(\text{good at }i)\,dc$ for each $i$. Take the mean over the at most $C\log L$ elements of $\mathcal I$. With $H\ge cL^5$ this gives $\int(\E\tilde U-\E U)\,dc\le C_0-c(k)L^5/\log L\le-1$ for large $L$. Put $C_n(r)=\frac12\E(F(a)-F(a+r))^2$. By \eqref{square}, now with $K_0=K(r+R_*+2)$, the left side is $C_n(r)-C_n(r+R_*)$. So $C_n$ grows by at least $1$ in every step of length $R_*$ between $\delta_0W(n)$ and $2\delta_0W(n)$, and
+$C_n(r)\ge c'W(n)$ for some such $r$, $c'>0$ fixed. But $C_n(r)\le CR(n)^2$ by Proposition~\ref{cutfacts}(d). Hence $q(n)^2\ge c'(nq(n))^{1/2}$, that is, $q(n)\ge c'n^{1/3}$, along the sequence. If $q(n)n^{-1/3}$ tended to $0$ along some sequence of records, we could have started with that sequence. So $q(n)\ge cn^{1/3}$ for all large records.
+
+\emph{All lengths.} Let $s<N$ be consecutive records. $R(t)t^{-\alpha}$ is constant for $s\le t<N$, and at $N$ it grows at most by a constant factor. So $cN^{1/3}\le R(N)\le CR(s)(N/s)^\alpha\le Cs^{1/3}(N/s)^\alpha$, and $N\le Cs$. Let $\eps_0$ be small, $n$ large, $s$ a record between $c\eps_0n$ and $\eps_0n$, and $j=\lfloor n/s\rfloor-1$. With probability at least $p_1^j$ the $j$ rectangles of Proposition~\ref{facts}(f) along the axis have fast routes, each with a saving of at least $cs^{1/3}$. The rest of the way has a length $n'$ between $s$ and $2s$; by Theorem~\ref{up} and Proposition~\ref{cutfacts}(a), with probability at least $\frac12$ and independently of the rectangles, a route that uses only
+towns to the right of them costs at most $n'+Cs^{1/3}$. The joints cost $Cs^{\alpha/2}$ each, outside a small event. So with a probability that is bounded below in terms of $\eps_0$
+\[
+\Theta_n\le n-cjs^{1/3}+Cs^{1/3}+Cjs^{\alpha/2}\le n-\bigl(c\eps_0^{-2/3}-C\eps_0^{1/3}\bigr)n^{1/3}+o(n^{1/3}).
+\]
+As $\E\Theta_n\ge n$, the claim follows for small $\eps_0$.
+\end{proof}
+
+\section{Why the route must stray}\label{wander}
+
+Let $T'_r\le T_r$ be the largest distance of the route from the line through its ends. It remains to show that $T'_r\le\delta r^{2/3}$ is unlikely for small $\delta$. Suppose there are $p>0$, $r_i\to\infty$ and $\delta_i\to0$ with $\P(T'_{r_i}\le\delta_ir_i^{2/3})\ge p$. By Theorem~\ref{up} we can use Proposition~\ref{facts}(h) for a subsequence of the $r_i$, with $r^{1/3}$ for $R$ and $r^{2/3}$ for $W$. Let $k$ be any positive integer. If the route stays within $\delta_ir^{2/3}$ of the line, its cost is, up to $o(r^{1/3})$, the sum of the costs of
+$k$ pieces between points on the lines $x_1=jr/k$ at heights that vanish in the limit. So with probability at least $p$
+\[
+D_{0,1}(0,0)=S_k:=\sum_{j=1}^kD_{(j-1)/k,\,j/k}(0,0).
+\]
+The $k$ terms are independent and have the same law, the limit of the law of $(\Theta_{r/k}-r/k)/r^{1/3}$. By Theorems~\ref{up} and \ref{low} their standard deviation lies between $ck^{-1/3}$ and $Ck^{-1/3}$, and their third absolute central moment is
+at most $C/k$. So $S_k$ has standard deviation at least $ck^{1/6}$, and by the theorem of Berry and Esseen
+$\P(|S_k|\le M)\le CMk^{-1/6}+Ck^{-1/2}$ for every $M$.
+Choose $M$ with $\P(|D_{0,1}(0,0)|>M)\le p/2$; it does not depend on $k$. Then $p\le p/2+CMk^{-1/6}+Ck^{-1/2}$ for all $k$, which is false for large $k$. This completes the proof of Theorem~\ref{main} for the towns nearest to $0$ and $re_1$.
+
+In words: a route that hugs the straight line is a chain of $k$ independent pieces, and such a chain varies by $k^{1/2}(r/k)^{1/3}=k^{1/6}r^{1/3}$, more than the shortest route does.
+
+\paragraph{Two towns at distance $r$.} Add towns at $0$ and $re_1$, and let $I,J$ be the irregularities of $w$ at the cells of these two places. If $I+J\le r/8$, no added town lies in the rings that decide the fences of scales $I$ and $J$ around these cells; so by Lemma~\ref{fence} both maps have the same fences there, and the same roads outside. The part of a shortest route in one map from its last point on the first fence to the next one on the second is a route in the other map. A fence of scale $a$ has at most $2a^{5/2}+2$ towns inside, so the ways to the ends and along the fences cost at most $2(I^4+J^4)$. If $I+J>r/8$, one fence of a scale $a$ with $\max(I,J,2r)\le a\le64\max(I,J)$ surrounds all four ends, and both costs are at most $3a^4$. So the two costs differ by at most $C(I^4+J^4)$, whose moments are bounded by \eqref{tail}. This settles mean and standard deviation. Outside probability $\eps/2$ we have $I,J\le A_\eps$. Then the new route agrees, outside a distance $C_\eps$ from the ends, with a route of $w$ between the nearest towns whose cost exceeds the least one by at most $C_\eps$, since between its first and its last point on a fence it costs at most $I^4$ or $J^4$. Both bounds for $T_r$ hold for all such routes, since this excess is $o(r^{1/3})$ (for the upper one see the proof of [II, 2.2]).
+
+\paragraph{Simulation.} In our own simulation of the Gabriel and the relative neighbourhood graph, at distances from $24$ to $2435$ mean spacings, one fitted power gave $0.297\pm0.006$ and $0.298\pm0.006$ for the standard deviation of $D_r$, and $0.648\pm0.004$ and $0.655\pm0.005$ for the mean of $T_r$ (200 to 600 maps for each distance; one standard error). These values are below $1/3$ and $2/3$, outside our own forecast, and also not those of~\cite{KBD}; we cannot explain that difference. With a correction that fades like $r^{-1/3}$ the exponents $1/3$ and $2/5$ fit our lengths about equally well (for the Gabriel graph both only moderately), so they do not decide between the two. One result that we had named beforehand as a sign against the theorem did occur; the proof was then read once more, and no error was found. Larger distances are still being computed. Theorem~\ref{main} has no explicit constants, so it does not say where its exponents become visible. Program, forecast and all results are in~\cite{Sim}.
+
+\paragraph{What remains open.} All bounds are proved by contradiction or through limits, so the constants have no explicit values. Planarity is used in an essential way; nothing here applies to networks with crossing
+roads, such as the random geometric graph or proximity networks with a region smaller than the disc. Regions that are not convex and the Voronoi graph are not treated either. We do not know whether $r^{-1/3}(D_r-\mu r)$ converges in law; for the lattice \cite{FPP} has a text on this, conditional on estimates from~\cite{Arm}.
+
+\paragraph{Related models.} For the shortest path through $m$ Poisson points, any two of which may be joined, Aldous and Krikun~\cite[Open Problem~4]{AK} asked for a variance of order $m^{2/3}$. For increasing paths both exponents are known from exact formulas~\cite{BDJ,Joh}. Weaker lower bounds are known on the lattice~\cite{NP,LNP} and for Poisson obstacles~\cite{Wut}, weaker bounds of both kinds for the Howard--Newman model~\cite{How,HN}; for the latter a draft in~\cite{FPP} states the upper bound with the exponent $1/3$ and a power of a logarithm.
+
+\smallskip\noindent{\footnotesize\textbf{Search (17 December 2026).} In arXiv, Hexagon, DataCite, Crossref, GitHub, Semantic Scholar (citing papers) and on the web we found no earlier upper or lower bound with the exponents $1/3$ and $2/3$ for proximity networks, with or without logarithms; Zenodo's own search, zbMATH, MathSciNet and MathOverflow were not used. We cite \cite{BDJ,How,HN,Joh,LNP,Wut} from titles, abstracts and papers that quote them.\par}
+
+\footnotesize
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\raggedright
+\bibitem{Ald} D. Aldous, \emph{Shortest routes in random proximity networks}, in a list of open problems, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/random_proximity.html} (read in 2026).
+\bibitem{Ald09} D. Aldous, \href{https://arxiv.org/abs/0911.5296}{arXiv:0911.5296}.
+\bibitem{Ald23} D. Aldous, \emph{Some topics in spatial networks}, slides, 2023, Topic 4, \url{https://www.stat.berkeley.edu/~aldous/Talks/spatial_2023.pdf}.
+\bibitem{AK} D. Aldous and M. Krikun, Percolating paths through random points, 2005, \href{https://arxiv.org/abs/math/0509492}{arXiv:math/0509492}.
+\bibitem{ABR} S. Armstrong and A. Bou-Rabee, \href{https://arxiv.org/abs/2610.42124}{arXiv:2610.42124}.
+\bibitem{AGH} R. Arratia, S. Garibaldi and A. W. Hales, The van den Berg--Kesten--Reimer operator and inequality for infinite spaces, \emph{Bernoulli} 24 (2018), \href{https://arxiv.org/abs/1508.05337}{arXiv:1508.05337}.
+\bibitem{BDJ} J. Baik, P. Deift and K. Johansson, \emph{J. Amer. Math. Soc.} 12 (1999), 1119--1178.
+\bibitem{BSS} R. Basu, V. Sidoravicius and A. Sly, \href{https://arxiv.org/abs/2312.14143}{arXiv:2312.14143}.
+\bibitem{Arm} \emph{Fluctuations and curvature in planar first-passage percolation}, submitted by S. Armstrong, 14 December 2026, \url{https://hexagonmath.org/abs/2612.02098}.
+\bibitem{FPP} \emph{FPP-fluctuations}, repository published by S. Armstrong, December 2026, \url{https://github.com/scottnarmstrong/FPP-fluctuations}.
+\bibitem{Full} \emph{The complete proof}, in four chapters, \url{https://github.com/SauersML/group-approximation/blob/main/research/shortest-routes-in-proximity-networks-have-kpz-proof.md}.
+\bibitem{HNS} C. Hirsch, D. Neuh\"auser and V. Schmidt, Moderate deviations for shortest-path lengths on random segment processes, \emph{ESAIM Probab. Stat.} 20 (2016), 261--292.
+\bibitem{How} C. D. Howard, \emph{J. Appl. Probab.} 37 (2000), 1061--1073.
+\bibitem{HN} C. D. Howard and C. M. Newman, \emph{Ann. Probab.} 29 (2001), \href{https://arxiv.org/abs/math/0010205}{arXiv:math/0010205}.
+\bibitem{Joh} K. Johansson, \emph{Probab. Theory Related Fields} 116 (2000), 445--456.
+\bibitem{KBD} A. P. Kartun-Giles, M. Barthelemy and C. P. Dettmann, \href{https://arxiv.org/abs/1906.04314}{arXiv:1906.04314}.
+\bibitem{LNP} C. Licea, C. M. Newman and M. S. T. Piza, \emph{Probab. Theory Related Fields} 106 (1996), 559--591.
+\bibitem{Lin} \emph{Linear route lengths}, with proof, \url{https://github.com/SauersML/group-approximation/blob/main/research/proximity-network-routes-are-at-most-linear-proof.md}.
+\bibitem{NP} C. M. Newman and M. S. T. Piza, Divergence of shape fluctuations in two dimensions, \emph{Ann. Probab.} 23 (1995), 977--1005.
+\bibitem{RSZZ} F. Rassoul-Agha, X. Shen, R. Zhang and G. Zheng, \href{https://arxiv.org/abs/2609.02064}{arXiv:2609.02064}.
+\bibitem{Rei} D. Reimer, Proof of the van den Berg--Kesten conjecture, \emph{Combin. Probab. Comput.} 9 (2000), 27--32.
+\bibitem{Sim} \emph{Simulation of shortest routes}: forecast, program and results, \url{https://github.com/SauersML/group-approximation/tree/main/experiments/route-simulation-1217}.
+\bibitem{Wut} M. V. W\"uthrich, \emph{Ann. Probab.} 26 (1998), 1000--1015.
+\bibitem{Zha} R. Zhang, \href{https://arxiv.org/abs/2611.30085}{arXiv:2611.30085}.
+\end{thebibliography}
+\end{document}
