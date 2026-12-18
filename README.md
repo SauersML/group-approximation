@@ -8,6 +8,10 @@ The packages are built and checked on the branch `palomar-packages`, because the
 Lean's module system. The same folders stand on main in `palomar-packages/`, with their whole history. Eleven older packages,
 which began on branches of their own, are on main in `palomar-packages/older/`.
 
+Some packages raise Lean's limits for single proofs (`maxHeartbeats`). A raised limit says how long Lean may look for a proof
+and nothing about whether it is right, so the source check of the main branch counts and prints them here without failing. In
+the library they are errors.
+
 AI agents, directed by Sauers, wrote the proofs and texts. No human expert has reviewed them.
 
 | Folder | Title |
