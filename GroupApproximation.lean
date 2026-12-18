@@ -8048,6 +8048,7 @@ import GroupApproximation.Taut.Frame.Main
 import GroupApproximation.Taut.Frame.MainTwo
 import GroupApproximation.Taut.Frame.Mostow
 import GroupApproximation.Taut.Frame.PlaneAllGroups
+import GroupApproximation.Taut.Frame.PlaneFinal
 import GroupApproximation.Taut.Frame.PlaneICC
 import GroupApproximation.Taut.Frame.PlaneMain
 import GroupApproximation.Taut.Frame.PlaneOrientation
