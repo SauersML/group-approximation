@@ -70,9 +70,11 @@ Still not checked: Section 5, [F], [N], and [R] beyond what is used here.
 
 ## Names and versions on main
 
-- `k-exclusion-noise-is-diffusive-at-almost-every-density`: sha256 `10a1279cc7ffaa879f15b952567d7127d2fbf8028a985cc1403f2f730f92721c`
-- `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: sha256 `30fc2c9f382f73b82ab9b6efb7caa6230bea5fdd8569029ca8a2dcc1520cb389`
+- `k-exclusion-noise-is-diffusive-at-almost-every-density`: sha256 `586ed949c3df018d1734b73a636cdfa3afaf07b75b8a6611651581c77b755929`
+- `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: sha256 `255d720ebff2a165cbf7bea6690c611aaf2e84cac33a5cba66e805b860ef9ebb`
 
 On 18 December 2026 two half sentences were added in Step 3 of `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: that prices of at most `Cr` may be assumed for all kinds of blocks, and that a place with more than `Cx^3 ℓ` rings in a time `Cx^3 ℓ` counts as a fault. Both were proposed at the end of `research-reviews/k-exclusion-noise-is-diffusive-at-almost-every-density-pf-2.md`. No number changes, and nothing else in the proof was touched.
 
 On 18 December 2026 pages named here got small changes: credits and exact places in the literature on the two pages about the flux of K-exclusion; wordings asked for by later readers on the page on roughness; five half sentences on the page on almost every density, one of which replaces a wrong reason in Section 4; one word on the page on the exponent; and, for the question about rings with one step out, a section on attempts. No theorem was changed. This reviewer has not read these lines, unless it says so above.
+
+On 18 December 2026 a gap was closed in Section 2 of `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: a comparison of slopes was claimed for all lengths, and for lengths near the time `T` its reason fails. Only bounded powers of `log T` are used now. The gap was on this page from 17 December, 23:40, on. In Section 0 (c) of the same page one bound serves for all lengths now, and in Step 4 of `k-exclusion-is-rough-at-every-density-proof` a sentence on slopes claims less, only up to a fixed share of `T`, which is all that is used there. No theorem was changed. This reviewer has not read these lines, unless it says so above.
