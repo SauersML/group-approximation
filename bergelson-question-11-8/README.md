@@ -113,9 +113,9 @@ A topology on `G` would change nothing: the algebra, the translations and the me
   products over spheres converge for Markov groups, among them the free groups. It is not used here.
 
 Added here are, for groups that are not amenable and `k ≥ 2`, the convergence along random walks on countable groups and the uniqueness of
-the mean, for groups of any size. In our searches so far we found no earlier proof of these;
-MathOverflow, OpenAlex, MathSciNet and Google Scholar have not been searched. This is not a priority claim, and we claim no approval by anybody
-cited here.
+the mean, for groups of any size. In our searches so far we found no earlier proof of these.
+MathOverflow and Math StackExchange were searched on 17 December 2026. OpenAlex, MathSciNet and Google Scholar have not been searched.
+This is not a priority claim, and we claim no approval by anybody cited here.
 
 Not opened: V. Bergelson and B. Rothschild, *A selection of open problems* (Topology Appl. 156 (2009), 2674-2681), which may repeat the
 question; the papers of Godement and Ryll-Nardzewski; and K. Schmidt (Proc. London Math. Soc. (3) 48 (1984), 445-460), whom Bergelson

@@ -51,13 +51,17 @@ sources:
       for countable groups (commit 09fa517ed344) and on 2026-12-17 at 18:06 UTC for all groups (commit
       c095d0ea12c3), both in research/multiple-averages-converge-for-every-countable-group.md.
       We searched for an earlier answer on 16 and 17 December 2026: about sixty web searches in English,
-      French and Russian, arXiv, DataCite, zbMATH, GitHub, the titles of the papers that cite Austin,
+      French and Russian, arXiv, DataCite, zbMATH, GitHub, the titles of papers that cite Austin
+      (for the proof by couplings only some of them),
       Zorin-Kranich, Bergelson-McCutcheon and others, and the collections of OpenAI, Hexagon and Palomar. For groups that are not
       amenable and k >= 2 no answer to the question and no proof that the mean is unique was found. Not
       opened: V. Bergelson and B. Rothschild, A selection of open problems (Topology Appl. 156 (2009),
       2674-2681), which may repeat the question, and the papers of Godement, Ryll-Nardzewski and Schmidt.
-      MathOverflow, OpenAlex, MathSciNet and Google Scholar have not been searched. A search can miss work, and this is not a claim or certification of
-      priority.
+      MathOverflow and Math StackExchange were searched on 17 December 2026. The three nearest threads
+      (MathOverflow 232610, 375531 and 500019) were read: they are about weakly almost periodic functions
+      on one group or semigroup and about Schur multipliers, not about several commuting actions.
+      OpenAlex, MathSciNet and Google Scholar have not been searched. A search can miss work, and this is
+      not a claim or certification of priority.
 
   - title: Questions on amenability
     authors: [Vitaly Bergelson]
