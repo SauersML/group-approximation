@@ -7588,6 +7588,12 @@ import GroupApproximation.Taut.Det.Statement
 import GroupApproximation.Taut.Frame.Chart
 import GroupApproximation.Taut.Frame.Coupling
 import GroupApproximation.Taut.Frame.Defs
+import GroupApproximation.Taut.Frame.Statement
+import GroupApproximation.Taut.Frame.Two
+import GroupApproximation.Taut.Hyperbolic.Action
+import GroupApproximation.Taut.Hyperbolic.Main
+import GroupApproximation.Taut.Hyperbolic.Space
+import GroupApproximation.Taut.Lattice.Proper
 import GroupApproximation.Taut.Lattice.Statement
 import GroupApproximation.Taut.Minors.Statement
 import GroupApproximation.Taut.Model.Action
