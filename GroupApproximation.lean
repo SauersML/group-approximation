@@ -7867,6 +7867,16 @@ import GroupApproximation.Taut.Model.Scalar
 import GroupApproximation.Taut.Model.Space
 import GroupApproximation.Taut.Model.Visual
 import GroupApproximation.Taut.Model.Volume
+import GroupApproximation.Taut.Plane.Action
+import GroupApproximation.Taut.Plane.Algebra
+import GroupApproximation.Taut.Plane.Barycentre
+import GroupApproximation.Taut.Plane.Cayley
+import GroupApproximation.Taut.Plane.Frame
+import GroupApproximation.Taut.Plane.Isometry
+import GroupApproximation.Taut.Plane.Motion
+import GroupApproximation.Taut.Plane.Siegel
+import GroupApproximation.Taut.Plane.Space
+import GroupApproximation.Taut.Plane.Visual
 import GroupApproximation.Treeable.Alternating
 import GroupApproximation.Treeable.Amalgam
 import GroupApproximation.Treeable.Blocks
