@@ -1,8 +1,0 @@
-# grow-quiet-first, 2026-12-18T01:11Z: Random growth: long runs, marked words and small tails; the statement that compares two growth rules
-GroupApproximation.Growth.Quiet.Statement
-GroupApproximation.Growth.Quiet.Words GroupApproximation.Growth.Quiet.splitting
-GroupApproximation.Growth.Quiet.Marked GroupApproximation.Growth.Quiet.ringProb_all_le
-GroupApproximation.Growth.Quiet.Runs GroupApproximation.Growth.Quiet.longRuns
-GroupApproximation.Growth.Quiet.TailSum GroupApproximation.Growth.Quiet.tendsto_tailBound
-GroupApproximation.Growth.Quiet.SmallTail GroupApproximation.Growth.Quiet.smallTail_line
-GroupApproximation.Growth.Compare.Statement

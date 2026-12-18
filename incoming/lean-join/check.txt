@@ -1,0 +1,2 @@
+# lean-join, 2026-12-18T01:22Z: The category of a complex with a strongly loop-free basis is free on its atoms, one dimension at a time (Steiner, 5.6, 5.7, 6.1)
+GroupApproximation.StrictCat.Poly.AtomsFree Simpson.DirCx.existsUnique_below Simpson.DirCx.below_agree Simpson.DirCx.skelHom
