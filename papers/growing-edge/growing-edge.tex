@@ -121,7 +121,7 @@ to be small is only shown to be bounded. The authors write that the main results
 gap in the proof''. For all starts they leave the question open. By its abstract, the corrigendum \cite{QSc} keeps tightness, and the limit ``only for perturbations of
 TASEP vanishing in the limit''. (We have not seen its full text.) For such perturbations Dauvergne and Zhang state the limit for random starts, under conditions on their density and growth
 \cite[Theorem~7.6]{DZ}, crediting a modification of the proof by Quastel, and prove joint convergence to the directed landscape \cite[Theorem~7.7]{DZ}. In version~2 of their paper (Theorem~8.7) they had stated
-this for every fixed law of jumps of finite range, relying on the theorem that was withdrawn later. According to Lingfu Zhang's account in a public project history \cite{H} there are earlier texts that we could not find in public:
+this for every fixed law of jumps of finite range, relying on the theorem of Quastel and Sarkar, whose arXiv version was withdrawn in May 2025 because of a gap. According to Lingfu Zhang's account in a public project history \cite{H} there are earlier texts that we could not find in public:
 a draft by Zongrui Yang of 4~November 2026 that aimed to repair the comparison of \cite{QS}; a 61-page note of 16~November with an $L^2$ comparison in equilibrium
 with the totally asymmetric process of the same drift (Section~\ref{sec:corners} here compares in $L^2$, too); and a theorem for one time in equilibrium, which Zhang had formalized in Lean by
 13~December, assuming the convergence of the totally asymmetric process; as we read it, it contains our case $m=2$ in equilibrium at one time.
@@ -133,6 +133,13 @@ and did not check it. Here the energy is only bounded, too, but nothing asks it 
 For the totally asymmetric process in equilibrium such a sign, for the same reason, is in Sepp\"al\"ainen and Sethuraman
 \cite[proof of Lemma~4.3]{SS}. The exact growth of corners goes back to Rains \cite{R} and to Emrah, Janjigian and
 Sepp\"al\"ainen \cite{EJS}. The enclosure in Section~\ref{sec:enclose} uses (ACH) itself as a statement of continuity.
+
+\paragraph{What is checked in Lean.} For the rule on an interval that is long enough for the given time, and with nothing
+assumed: the sign \eqref{eq:signs}; that flips outweigh redrawings (Section~\ref{sec:local}); the comparison with two exclusion
+processes; and this comparison start by start, for most starts drawn from a corner, also at several times. Lean also has a consequence that is not
+proved in this text: in equilibrium at slope $0$ the mean of $|h_T(0)-T/2|$ lies, for all large $T$, between two multiples of
+$T^{1/3}$; the upper multiple depends on $m,k,c$, the lower one does not. One more statement in Lean has a hypothesis: \emph{suppose that one exclusion process, $k=0$ with one fixed $c_0\ge0$, has a limit from every start as in Theorem~\ref{thm:starts}, at finitely many places and times jointly. Then every rule of this text, with any $m\ge1$ and any fixed $k,c\ge0$, has the same limit in this sense.} For $c_0=0$ the hypothesis follows from Theorems~3.13 and~3.9 of Matetski, Quastel and Remenik \cite{MQR} by small steps that are not in Lean; for every $c_0$ it is contained in (ACH). That the limit is the KPZ fixed point is not part of the statement in Lean. The theorem (ACH) itself, convergence uniformly on compact
+sets and the directed landscape are not in Lean.
 
 \section{Order, and corners}\label{sec:rule}
 
