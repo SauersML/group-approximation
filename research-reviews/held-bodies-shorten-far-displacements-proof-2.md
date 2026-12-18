@@ -99,7 +99,9 @@ Not checked by me: what the works in the credits say, and the searches.
 
 - `held-bodies-shorten-far-displacements`: sha256 `31ce824c21832b8ba93f1173d87d79f55bf3233e895899d10e74cc359426caba`
 - `held-bodies-shorten-far-displacements-proof`: sha256 `71f032da5fab7336d812a51de316b27ab386a03d11f5936b65b4759bc245aa36`
-- `thin-held-sets-never-lengthen-displacements`: sha256 `476619dc7db095420e7b978039687b09e14bf8713d60b67f31875d2a284d5d62`
+- `thin-held-sets-never-lengthen-displacements`: sha256 `f00bf7cdea2f8a581f16eb918d54954eb333580d69750386d8b6e55b3e884d3e`
 - `thin-held-sets-never-lengthen-displacements-proof`: sha256 `4be0ab8059119612f6bb4be5b4e2b6e5e58dfd7e23f195627297dce947f10aab`
 
 Later on 18 December 2026 the claim pages `thin-held-sets-never-lengthen-displacements` and `what-can-decide-elastic-boundedness` got sentences that name a newer result: fields are bounded near held sets that lie in a plane or a smooth surface, `elastic-fields-stay-bounded-near-held-sets-in-surfaces`. No statement and no proof was changed there. This reviewer has not read these sentences.
+
+Later on 18 December 2026 credits were added on the claim pages: V. G. Maz'ya and B. A. Plamenevskii (1983) for domains with a piecewise smooth boundary, and on some of them M. Costabel, M. Dauge and R. Duduchava (2003) and J. M. Scott (2022); two pages say in more detail where earlier work was searched for. No statement and no proof was changed. This reviewer has not read the added credits.

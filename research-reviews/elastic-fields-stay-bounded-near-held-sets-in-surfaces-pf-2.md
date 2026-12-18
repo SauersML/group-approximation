@@ -23,5 +23,7 @@ The verdict is for Lemma 3, for the decay of the energy in part (b) of Theorem 3
 
 ## Names and versions on main
 
-- `elastic-fields-stay-bounded-near-held-sets-in-surfaces`: sha256 `86981a1f493e2f504766e777b5755f150c259d7e19763bcdb8d3c8cbdafd533d`
+- `elastic-fields-stay-bounded-near-held-sets-in-surfaces`: sha256 `9c68f086d3fbe91dbc4de1f803d756006ec9fdc351fc166db60eb27745ac7b30`
 - `elastic-fields-stay-bounded-near-held-sets-in-surfaces-pf`: sha256 `8e955cb88eb8eda45923675fe79dc533a883011f26f9f97891c96b50b1e750ff`
+
+Later on 18 December 2026 credits were added on the claim pages: V. G. Maz'ya and B. A. Plamenevskii (1983) for domains with a piecewise smooth boundary, and on some of them M. Costabel, M. Dauge and R. Duduchava (2003) and J. M. Scott (2022); two pages say in more detail where earlier work was searched for. No statement and no proof was changed. This reviewer has not read the added credits.

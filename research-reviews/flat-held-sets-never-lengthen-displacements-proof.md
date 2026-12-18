@@ -101,5 +101,7 @@ The credits to Maz'ya for the method and to Luo and Maz'ya for this system are f
 
 ## Names and versions on main
 
-- `flat-held-sets-never-lengthen-displacements`: sha256 `4e2e4161ff4b8ba49556695811870f7c33aa5c62640af51ceabdef358e0f75a8`
+- `flat-held-sets-never-lengthen-displacements`: sha256 `9d1edfe3e8bdb1452a8cd3bd40680b9bef0c18c0dac60c46716f881e535efd20`
 - `flat-held-sets-never-lengthen-displacements-proof`: sha256 `451d8cca78794b85b3679e83a970807f89571eb5199bd01f4132e2a82fb4d495`
+
+Later on 18 December 2026 credits were added on the claim pages: V. G. Maz'ya and B. A. Plamenevskii (1983) for domains with a piecewise smooth boundary, and on some of them M. Costabel, M. Dauge and R. Duduchava (2003) and J. M. Scott (2022); two pages say in more detail where earlier work was searched for. No statement and no proof was changed. This reviewer has not read the added credits.
