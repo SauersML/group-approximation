@@ -14,5 +14,7 @@ Correct: the claim follows from part 1 of `the-bend-of-the-speed-decides-the-exp
 
 ## Names and versions on main
 
-- `shrinking-edges-fluctuate-at-least-by-one-third`: sha256 `17fdcabd5b87b4cc5a05a46fbabd6f5c1d6c993890728736680925d65d072139`
+- `shrinking-edges-fluctuate-at-least-by-one-third`: sha256 `b46a451cfbab6be1dd1c1208981414769883d0162f680f978605ed744291e7a0`
 - `shrinking-edges-fluctuate-at-least-by-one-third-proof`: sha256 `eeba4d571acf763b1744127a28a3ebdd0e39ecbd760ad7f5c8d78df2dfb2d08a`
+
+Later on 17 December 2026 a sentence with a link to `wedges-fluctuate-in-almost-every-direction` was put into the claim page (into each of them, if several are listed here). It had been left out until that page was on main. This reviewer has not read that page for this review.

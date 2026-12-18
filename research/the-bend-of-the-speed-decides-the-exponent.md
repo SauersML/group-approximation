@@ -49,6 +49,7 @@ So if the bend is of order `h^α` only along a sequence of such windows of scale
 ## What it says and what it does not
 
 * Part 1 assumes something about the speed at `u` and nothing about the equilibrium.
+* *Without any condition on the bend* there is a lower bound for wedges in almost every direction: `wedges-fluctuate-in-almost-every-direction`.
 * It gives the size of the fluctuations, not their law.
 * For `α = 2` the two bounds follow already from parts 1 and 2 of the page on the upper bound. What this page adds is the lower half for `α < 2`.
 

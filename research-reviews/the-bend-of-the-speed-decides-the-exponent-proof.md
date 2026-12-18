@@ -78,5 +78,7 @@ The four repairs are made, and the lines on readers were changed. One line of th
 
 ## Names and versions on main
 
-- `the-bend-of-the-speed-decides-the-exponent`: sha256 `7e6b07898d2c46ae7070da421d97030a502c0bb6c106a1a3a6722c1eae947ddf`
+- `the-bend-of-the-speed-decides-the-exponent`: sha256 `7d863f00fe635218e88a80e2a49df11ba887086f93a5756871aae5645f5332cb`
 - `the-bend-of-the-speed-decides-the-exponent-proof`: sha256 `bcbacb8a1d8e24739c728c550b70a34bb989960c81214ac98a3d1d3faf218612`
+
+Later on 17 December 2026 a sentence with a link to `wedges-fluctuate-in-almost-every-direction` was put into the claim page (into each of them, if several are listed here). It had been left out until that page was on main. This reviewer has not read that page for this review.

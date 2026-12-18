@@ -48,3 +48,4 @@ The border is a single place at every moment, also when the edge shrinks: it is 
 ## What is still open
 
 1. **A slope at which the claim is not empty.** For `e > 0` no slope is known at which the speed has a second derivative that is not 0. *First step:* a bound from above for the bend, `v'(u-l) - v'(u+l) <= C l^(1-ε)` for all small `l`, at slopes that together take up a positive length of directions. *What would kill it:* a rule of this kind for which `v'` falls only on a set of slopes of length 0. Counting how often opposite differences meet does not give it: they attract each other already for simple exclusion.
+2. **Without the bend.** For wedges a lower bound of this size holds in almost every direction whatever the bend is, by the same comparison (`wedges-fluctuate-in-almost-every-direction`). *First step:* the same for one straight edge at one slope that serves for all times.

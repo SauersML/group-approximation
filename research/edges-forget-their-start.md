@@ -47,6 +47,7 @@ In words: as long as nothing cancels, `η + ξ = X + Y`, and both sides carry th
 
 * Parts 1 and 2 hold at every slope and assume nothing.
 * **For `e > 0` no slope is known at which (κ) holds.** The speed is strictly concave, by part 3 of `shrinking-edges-fluctuate-by-at-most-one-third`. But a strictly concave function can have the second derivative 0 at almost every point. For `e = 0` independent steps are the equilibrium and `κ = p - q`; but there much more is known.
+* Lower bounds that ask nothing of the bend, for a wedge in almost every direction: `wedges-fluctuate-in-almost-every-direction`.
 * It does not use that the edge can also shrink, nor that it can not.
 * The rate is not optimal without (κ). With (κ) the power `1/3` is the one that physicists found for two kinds of particles that drift together and annihilate each other (see below).
 * If jumps pass over neighbours, two opposite differences can change places, and the comparison fails. For particles that also jump back, `K >= 2`, the path formula is missing.
