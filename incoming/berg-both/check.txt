@@ -1,0 +1,2 @@
+# berg-both, 2026-12-18T00:03Z: Bergelson's Question 11.8: the algebra is closed under translations from both sides, with exactly one left and one right invariant mean, and they agree
+GroupApproximation.BergelsonMeans.BothSides GroupApproximation.BergelsonMeans.exists_invariant_mean_both_sides GroupApproximation.BergelsonMeans.CommutingActionsAE.twoSidedAlgebra_eq

@@ -1,4 +1,4 @@
-# grow-ring-box, 2026-12-17T22:40Z: Growth: long rings and large boxes have the same means, and the second moment at one site hardly depends on the asymmetry
+# grow-ring-box, 2026-12-18T00:03Z: Growth: long rings and large boxes have the same means, and the second moment at one site hardly depends on the asymmetry
 GroupApproximation.Growth.Exact.BoxWindow GroupApproximation.Growth.Exact.box_near
 GroupApproximation.Growth.Exact.RingBox GroupApproximation.Growth.Exact.ringBox GroupApproximation.Growth.Exact.lineLimit
 GroupApproximation.Growth.Exact.LinePoint GroupApproximation.Growth.Exact.linePoint

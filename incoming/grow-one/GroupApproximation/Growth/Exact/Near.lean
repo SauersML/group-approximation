@@ -729,10 +729,11 @@ theorem mild_of_growth {f : ℤ → ℝ} {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ 
   exact_mod_cast abs_le.2 ⟨h1, h2⟩
 
 /-- **All rules that show a large window have the same means**, up to `ε`.  One window serves for
-all functions that grow with the same constants, and it can be taken as large as one likes. -/
-theorem exists_window {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) {t : ℝ} (hc : 0 ≤ c) (ht : 0 ≤ t)
-    (x : ℤ) (A : ℝ) (m : ℕ) {ε : ℝ} (hε : 0 < ε) : ∃ M : ℕ, m ≤ M ∧
-      ∀ f : ℤ → ℝ, (∀ u : ℤ, |f u| ≤ a * Real.exp (b * |(u : ℝ)|)) → Settles M f c t x A ε := by
+all times up to `t` and for all functions that grow with the same constants, and it can be taken as
+large as one likes. -/
+theorem exists_window_upto {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (t : ℝ) (hc : 0 ≤ c)
+    (x : ℤ) (A : ℝ) (m : ℕ) {ε : ℝ} (hε : 0 < ε) : ∃ M : ℕ, m ≤ M ∧ ∀ s, 0 ≤ s → s ≤ t →
+      ∀ f : ℤ → ℝ, (∀ u : ℤ, |f u| ≤ a * Real.exp (b * |(u : ℝ)|)) → Settles M f c s x A ε := by
   obtain ⟨Q, hQ⟩ : ∃ Q, Q = Real.exp ((1 + 2 * c) * Real.exp (2 * (2 * b)) * t) *
       Real.exp (2 * b * A) := ⟨_, rfl⟩
   have hQ0 : 0 < Q := by
@@ -755,24 +756,38 @@ theorem exists_window {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) {t : ℝ} (hc : 
     have h3 := (lt_div_iff₀ (by positivity : 0 < 2 * (P + 1))).1 hn
     have h4 : (0 : ℝ) ≤ (1 / 2) ^ n := by positivity
     linarith
-  refine ⟨n + x.natAbs + 1 + m, by omega, fun f hf ↦ ⟨by omega, ?_⟩⟩
+  refine ⟨n + x.natAbs + 1 + m, by omega, fun s hs hst f hf ↦ ⟨by omega, ?_⟩⟩
   intro Ω I _ R v S e h ω g hω hg hωg hA
-  refine (h.close hc (by omega) (mild_of_growth ha hb hf) ha hb hf ht hδ0 hω hg hωg).trans ?_
-  have h3 : Real.exp ((1 + 2 * c) * Real.exp (2 * (2 * b)) * t) *
+  refine (h.close hc (by omega) (mild_of_growth ha hb hf) ha hb hf hs hδ0 hω hg hωg).trans ?_
+  have h3 : Real.exp ((1 + 2 * c) * Real.exp (2 * (2 * b)) * s) *
       Real.exp (2 * b * |(v ω x : ℝ)|) ≤ Q := by
     rw [hQ]
-    refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (Real.exp_pos _).le
-    exact mul_le_mul_of_nonneg_left hA (by linarith)
+    have k1 : 0 ≤ (1 + 2 * c) * Real.exp (2 * (2 * b)) :=
+      mul_nonneg (by linarith) (Real.exp_pos _).le
+    exact mul_le_mul (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hst k1))
+      (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hA (by linarith))) (Real.exp_pos _).le
+      (Real.exp_pos _).le
   have h4 : ((1 : ℝ) / 2) ^ (n + x.natAbs + 1 + m - x.natAbs) ≤ (1 / 2) ^ n :=
     pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
   have h5 := mul_le_mul_of_nonneg_left h3 (by linarith : 0 ≤ δ * 2)
   have h6 := mul_le_mul_of_nonneg_left h4 hP0
-  have h7 : 2 * a ^ 2 / δ * (Real.exp (4 * (1 + 2 * c) * t) *
-      (2 * (1 / 2) ^ (n + x.natAbs + 1 + m - x.natAbs))) =
+  have h7 : 2 * a ^ 2 / δ * (Real.exp (4 * (1 + 2 * c) * s) *
+      (2 * (1 / 2) ^ (n + x.natAbs + 1 + m - x.natAbs))) ≤
         P * (1 / 2) ^ (n + x.natAbs + 1 + m - x.natAbs) := by
+    have k1 : Real.exp (4 * (1 + 2 * c) * s) ≤ Real.exp (4 * (1 + 2 * c) * t) :=
+      Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hst (by linarith))
+    have k2 : 0 ≤ 2 * a ^ 2 / δ * (2 * (1 / 2) ^ (n + x.natAbs + 1 + m - x.natAbs)) := by
+      positivity
+    have k3 := mul_le_mul_of_nonneg_left k1 k2
     rw [hP]
-    ring
-  rw [h7]
+    linarith
   linarith
+
+/-- The same for one time. -/
+theorem exists_window {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) {t : ℝ} (hc : 0 ≤ c) (ht : 0 ≤ t)
+    (x : ℤ) (A : ℝ) (m : ℕ) {ε : ℝ} (hε : 0 < ε) : ∃ M : ℕ, m ≤ M ∧
+      ∀ f : ℤ → ℝ, (∀ u : ℤ, |f u| ≤ a * Real.exp (b * |(u : ℝ)|)) → Settles M f c t x A ε := by
+  obtain ⟨M, h1, h2⟩ := exists_window_upto ha hb t hc x A m hε
+  exact ⟨M, h1, h2 t ht le_rfl⟩
 
 end GroupApproximation.Growth.Exact

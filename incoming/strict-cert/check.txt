@@ -1,4 +1,2 @@
-# strict-cert, 2026-12-17T23:34Z: A cycle of 188 pastings around two crossing bars on which the cup product is 1
+# strict-cert, 2026-12-18T00:03Z: A cycle of 188 pastings around two crossing bars on which the cup product is 1
 GroupApproximation.StrictCat.Fresh Simpson.Glob.acyclic Simpson.Glob.acyclic_of_fresh
-GroupApproximation.StrictCat.BarCells Simpson.CertCell.reach Simpson.CertCell.dl_eq Simpson.CertCell.wl_bd
-GroupApproximation.StrictCat.BarCertificate Simpson.cellCertificate
