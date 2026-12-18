@@ -120,5 +120,7 @@ The papers under "Related" were not looked up. That an older program agrees with
 
 ## Names and versions on main
 
-- `rate-one-percolates-if-neighbours-rarely-touch`: sha256 `099dc1292d553a18054b5f70efe67ccb2d98fe4a59a6d1c9b243bbfc6e355015`
+- `rate-one-percolates-if-neighbours-rarely-touch`: sha256 `11bcb54f01eb80d3188d04efed612d727d039a36de8c41c67ac8c05491398283`
 - `rate-one-percolates-if-neighbours-rarely-touch-proof`: sha256 `1209f4cbf31dd5d1609a3cc40ea5d7d42af8f971fa7fa56a4434dd8067ac1cd5`
+
+Late on 17 December 2026 the sentence on what was searched was changed on the claim pages of this group (MathOverflow has been searched briefly, nothing was found), and a few sentences on related work were added. Statements and proofs are unchanged. This reviewer has not read the new lines.

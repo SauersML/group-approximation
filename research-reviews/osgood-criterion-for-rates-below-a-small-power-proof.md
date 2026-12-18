@@ -165,7 +165,9 @@ After the first landing one phrase was corrected, in the Corollary and in part (
 
 ## Names and versions on main
 
-- `osgood-criterion-for-rates-below-a-small-power`: sha256 `d38bcafbc49f029ca2e40eb3d8af5993ac386e14a602b59d5dd738bb38792f21`
+- `osgood-criterion-for-rates-below-a-small-power`: sha256 `ad3c89a16b741639b59ca63c4b05e780db6451d3602b64e41b3b23a5e4c7e0e5`
 - `osgood-criterion-for-rates-below-a-small-power-proof`: sha256 `ae8935966f25a7a68ec0a220961466ea656c41b8bc32722938d74162de192150`
 
 Later on 17 December 2026: claim (c) on `osgood-criterion-for-rates-below-a-small-power` now says "the empire of 0 stays bounded in probability" instead of "all empires stay bounded"; this is what is proved. The new version was confirmed by ref-lamps and mix-diameter. the Corollary on `osgood-criterion-for-rates-below-a-small-power-proof` now says "the empire of 0 stays bounded in probability" instead of "all empires stay bounded"; this is what is proved. The new version was confirmed by ref-lamps and mix-diameter.
+
+Late on 17 December 2026 the sentence on what was searched was changed on the claim pages of this group (MathOverflow has been searched briefly, nothing was found), and a few sentences on related work were added. Statements and proofs are unchanged. This reviewer has not read the new lines.

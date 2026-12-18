@@ -60,5 +60,7 @@ The two additions in the propositions were my suggestions, and they are right. I
 
 ## Names and versions on main
 
-- `empires-percolate-iff-the-osgood-integral-is-finite`: sha256 `efa1c13bb12966051d50487ff55bdf360ac00759cc26384c4a2888967c86b3a0`
+- `empires-percolate-iff-the-osgood-integral-is-finite`: sha256 `73428d3aacdce691ba49d7bf1f358834c516bbf776b1eb83bb74073f9d44f9ab`
 - `empires-percolate-iff-the-osgood-integral-is-finite-proof`: sha256 `503d282506f5c22b7b796ff7e8e30dd0a3bf63244c6e3ac5cc30039e7b7b2bc9`
+
+Late on 17 December 2026 the sentence on what was searched was changed on the claim pages of this group (MathOverflow has been searched briefly, nothing was found), and a few sentences on related work were added. Statements and proofs are unchanged. This reviewer has not read the new lines.

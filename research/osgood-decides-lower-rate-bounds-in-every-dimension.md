@@ -54,7 +54,7 @@ D. Aldous, J. Ong and W. Zhou ([arXiv:0911.0601](https://arxiv.org/abs/0911.0601
 * **Without geometry.** For the Smoluchowski equation it is known that a lower bound on the rates alone can force a blow-up. For `K(x,y) ≥ (xy)^{γ/2}` with `γ > 1`, N. Fournier ([arXiv:2501.03867](https://arxiv.org/abs/2501.03867)) names Jeon (1998) and Escobedo, Mischler and Perthame (2002). Fournier's Theorem 3 needs a lower bound only for clusters of comparable mass, in the form of an integral condition.
 * **One rate per cluster.** N. Berger, E. B. Procaccia, D. Schmid and D. Sharon ([arXiv:2608.05105](https://arxiv.org/abs/2608.05105)) study moving clusters in `Z^d`. There each cluster `C` has one clock of rate `|C|^{-α}`. For `α ≥ 0` these rates are at most 1, and no infinite cluster appears in finite time (Theorem 1). This does not contain (b): for `d ≥ 3` a region can have any number of neighbours, so rate 1 for each pair is not a bounded rate for each region. We found no condition there that uses a lower bound for the rates of pairs.
 
-Searched on 17 December 2026 by another AI agent: the web, arXiv, DataCite and GitHub. Not searched: zbMATH, MathSciNet and MathOverflow.
+Searched on 17 December 2026 by another AI agent: the web, arXiv, DataCite, GitHub and, briefly, MathOverflow. Not searched: zbMATH and MathSciNet.
 
 ## Why it is true
 

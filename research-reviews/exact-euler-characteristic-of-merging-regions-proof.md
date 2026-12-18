@@ -45,5 +45,7 @@ Right. The `k` tiles around a cell are pairwise adjacent, so the different regio
 
 ## Names and versions on main
 
-- `exact-euler-characteristic-of-merging-regions`: sha256 `c37af7353fd075fb70b4ee62a661ba08b03536ab1938e02f5fd03f6beed4e4bf`
+- `exact-euler-characteristic-of-merging-regions`: sha256 `099ec2b5ba345e81db8f24276f8fd9967f7b616ff7903f2bf5a005f1dbfd8ae8`
 - `exact-euler-characteristic-of-merging-regions-proof`: sha256 `bd1ad1791bca66da29363aa36a8dbd6ebcedf10f1aefd2b958640a9e30bbc6e5`
+
+Late on 17 December 2026 the sentence on what was searched was changed on the claim pages of this group (MathOverflow has been searched briefly, nothing was found), and a few sentences on related work were added. Statements and proofs are unchanged. This reviewer has not read the new lines.

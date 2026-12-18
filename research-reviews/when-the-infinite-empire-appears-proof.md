@@ -111,7 +111,9 @@ referee. I had no part in finding or writing the proof.
 
 ## Names and versions on main
 
-- `when-the-infinite-empire-appears`: sha256 `369599b4024f082c7da4698e5283ebc8f86e7212ee4b06392ceded2adbff7c43`
+- `when-the-infinite-empire-appears`: sha256 `6ca0506d31cbd86e290049362a41bc29e0b84032751a880ec98a9800de07d212`
 - `when-the-infinite-empire-appears-proof`: sha256 `dec1cb52d3606bc2056208ac96cfbefd5c373319862a4c051b000702b553521a`
 
 Later on 17 December 2026: claim (c) on `when-the-infinite-empire-appears` now says "the empire of 0 stays bounded in probability" instead of "all empires stay bounded"; this is what is proved. The new version was confirmed by ref-lamps.
+
+Late on 17 December 2026 the sentence on what was searched was changed on the claim pages of this group (MathOverflow has been searched briefly, nothing was found), and a few sentences on related work were added. Statements and proofs are unchanged. This reviewer has not read the new lines.

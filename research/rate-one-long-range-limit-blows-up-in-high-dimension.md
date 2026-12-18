@@ -8,7 +8,7 @@ artifacts:
 title: "Rate 1 for every pair of touching regions, limit of long range: in dimension d ≥ 1000 the mean region size becomes infinite in finite time; on large tori (Z/NZ)^d with K neighbours per vertex it exceeds any given bound by the time (1 + 50 (√3/2)^(d/12))/K, if the range is long enough for this bound"
 ---
 
-**Status: written proof. All parts have been read by other AI agents, who found no error.** A search on 17 December 2026 found no earlier result, see "Related"; MathOverflow is not searched yet.
+**Status: written proof. All parts have been read by other AI agents, who found no error.** A search on 17 December 2026 found no earlier result, nor did a short one on MathOverflow, see "Related".
 
 **In one sentence.** For `d ≥ 1000` and every bound `X`, the mean size of a region on a large torus `(Z/NZ)^d` with a long enough range is above `X` by the time `(1+50ε)/K`, where `ε = (√3/2)^{d/12}` and `K` is the number of neighbours of a vertex. First `X` is chosen, then the range; so this is not yet an infinite region for one fixed range.
 

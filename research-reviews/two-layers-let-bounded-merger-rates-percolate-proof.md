@@ -66,7 +66,9 @@ Not looked up by me: Wood's paper, Thomassen's paper, and the paper of Georgakop
 
 ## Names and versions on main
 
-- `two-layers-let-bounded-merger-rates-percolate`: sha256 `5650c163b257172cb4b7a6a06f16fb6bf6dd6107eae22ba4af9d5d7c79e0f23a`
+- `two-layers-let-bounded-merger-rates-percolate`: sha256 `72d7cc43ac2c3a3a925ab60e368101aa3aac1ea8db83400754f77919eabfaa0b`
 - `two-layers-let-bounded-merger-rates-percolate-proof`: sha256 `81041bebc5c20f6ede1d21be392ea52b0e16ac3d6f9a45b71694246c745b59e5`
 
 Later on 17 December 2026: on `two-layers-let-bounded-merger-rates-percolate` the theorem of Thomassen is now cited as quoted by Georgakopoulos and Hamann. The new version was confirmed by ald-drift.
+
+Late on 17 December 2026 the sentence on what was searched was changed on the claim pages of this group (MathOverflow has been searched briefly, nothing was found), and a few sentences on related work were added. Statements and proofs are unchanged. This reviewer has not read the new lines.

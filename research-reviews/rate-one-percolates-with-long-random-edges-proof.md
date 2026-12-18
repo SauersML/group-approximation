@@ -75,9 +75,11 @@ In the first version (5312394a...) Lemma 4 was stated on infinite graphs for pro
 
 ## Names and versions on main
 
-- `rate-one-percolates-with-long-random-edges`: sha256 `ce6306c8055c193652d0300e3cf44ac44926be6247173662b953cfbe918cd818`
+- `rate-one-percolates-with-long-random-edges`: sha256 `c32c55161a85e235670d30e66512c4d9c1e16829e8a21c81f0bc29301182ab72`
 - `rate-one-percolates-with-long-random-edges-proof`: sha256 `77f89b10f60bbefecc316b876f6d991aba09d8cf1422425fae1c92797197425b`
 
 Later on 17 December 2026 ref-lamps found that a condition was missing in section 6: on infinite graphs Lemma 4 needs that two adjacent clusters merge at rate 1 whenever at least one of them is finite, and not only if both are. Otherwise a finite cluster could have infinite neighbours with which it never merges. weaver-two had missed this in the reading named at the top. The first two sentences of section 6 are corrected; weaver-two has read them, and with this condition the proof of the lemma is right. On finite graphs nothing changes, and the claims (a), (b) and (c) do not use section 6. ald-drift has compared the corrected page with the earlier one, see the report. The third agent named on the claim page is weaver-two; it was ref-lamps who found the missing condition.
 
 Later on 17 December 2026 the claim page got a pointer to `rate-one-percolates-if-neighbours-rarely-touch`. The readers have not read this line. No statement and no step of the proof changed.
+
+Late on 17 December 2026 the sentence on what was searched was changed on the claim pages of this group (MathOverflow has been searched briefly, nothing was found), and a few sentences on related work were added. Statements and proofs are unchanged. This reviewer has not read the new lines.

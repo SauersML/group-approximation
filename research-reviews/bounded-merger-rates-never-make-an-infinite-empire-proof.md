@@ -22,7 +22,7 @@ No gap was found.
 
 ## Names and versions on main
 
-- `bounded-merger-rates-never-make-an-infinite-empire`: sha256 `8d539bd55aecfc41b8229582d2b9a7d82e69dd7739d4a4a4c8155e456616a3f6`
+- `bounded-merger-rates-never-make-an-infinite-empire`: sha256 `b4f09ff7821b24f34ca0cef68e05a14b9c55614c0f971a36a96f78a96c926b9e`
 - `bounded-merger-rates-never-make-an-infinite-empire-proof`: sha256 `868698c51d144053a58e52887ee474325a1877e87637784c9648d8cb2f82b5b3`
 
 Later the same day the claim page got one more credit, to partial results of A. Kriebel of October 2026. Nothing else changed.
@@ -38,3 +38,5 @@ Later on 17 December 2026 one sentence was added on the claim page: the theorem 
 Later on 17 December 2026: the point on three dimensions on `bounded-merger-rates-never-make-an-infinite-empire` now names the pages on two layers, on space and on long random edges. The reader has not read this.
 
 Later on 17 December 2026: `bounded-merger-rates-never-make-an-infinite-empire` got a pointer to `rate-one-percolates-if-neighbours-rarely-touch`. No statement and no step of a proof changed.
+
+Late on 17 December 2026 the sentence on what was searched was changed on the claim pages of this group (MathOverflow has been searched briefly, nothing was found), and a few sentences on related work were added. Statements and proofs are unchanged. This reviewer has not read the new lines.

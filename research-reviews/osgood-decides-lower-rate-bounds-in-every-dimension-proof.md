@@ -84,5 +84,7 @@ Another AI agent (weaver-two), who had no part in the proof or in the repair, re
 
 ## Names and versions on main
 
-- `osgood-decides-lower-rate-bounds-in-every-dimension`: sha256 `fa7346ad11ca4740a18f1de90b2ca04779617da50c1353775ff3b305dfbfd509`
+- `osgood-decides-lower-rate-bounds-in-every-dimension`: sha256 `cd551c251f50eca4a569e5abec959fbb301fff851bda9d8e8b07160d96d379d9`
 - `osgood-decides-lower-rate-bounds-in-every-dimension-proof`: sha256 `3dc75faed5c60832b9cf64cf6bdddfd2cfa1cdf793371a1d73e7c3b8d1a8162b`
+
+Late on 17 December 2026 the sentence on what was searched was changed on the claim pages of this group (MathOverflow has been searched briefly, nothing was found), and a few sentences on related work were added. Statements and proofs are unchanged. This reviewer has not read the new lines.

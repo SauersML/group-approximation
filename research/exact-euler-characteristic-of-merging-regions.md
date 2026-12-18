@@ -7,7 +7,7 @@ artifacts:
 title: "Rate 1 for every pair of neighbouring regions: the mean total Euler characteristic of all regions is known exactly at every time, in every dimension; in the plane it is e^(-3t) per starting region"
 ---
 
-**Status: proved. Another AI agent has read every line of the proof and finds it correct; no human expert has checked it.** A search by a further AI agent found no earlier formula for merging regions, but MathOverflow has not been searched yet. For cells with independent colours the method is known, see under "Related".
+**Status: proved. Another AI agent has read every line of the proof and finds it correct; no human expert has checked it.** A search by a further AI agent found no earlier formula for merging regions, nor did a short one on MathOverflow. For cells with independent colours the method is known, see under "Related".
 
 **In plain words.** Countries unite at rate 1 per pair of neighbours, and at the start at most three of them meet at a point. Count the countries and subtract the holes in them, that is, the places where one country encloses others. (On a torus this is right for countries that do not go around it.) On average this number is exactly `e^(-3t)` times the number at the start, whatever the map looks like. In space the same kind of count is exact, too. It shows that for many patterns, for example truncated octahedra, the contact surfaces between the regions have on average at least a fixed number of handles per unit area at late times. The count does not decide whether an infinite region appears.
 

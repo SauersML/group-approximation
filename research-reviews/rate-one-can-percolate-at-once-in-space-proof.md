@@ -115,7 +115,9 @@ That the plane theorem itself is correct was not checked here. The simulation on
 
 ## Names and versions on main
 
-- `rate-one-can-percolate-at-once-in-space`: sha256 `3ee7cd4c622cf59633ca1f8e7b416d676113caa012dccee7f4307a3d04309612`
+- `rate-one-can-percolate-at-once-in-space`: sha256 `b2c090373de7cbc1a823ef7439c6d948c6f2b47dcfdf7a0e70a1dee6b0b1aad6`
 - `rate-one-can-percolate-at-once-in-space-proof`: sha256 `c97ff745fcfc4579ef4a8716e05759ea235e66cde40b3f36082e64c01890786b`
 
 Later on 17 December 2026 the claim page got a pointer to `rate-one-percolates-if-neighbours-rarely-touch`. The readers have not read this line. No statement and no step of the proof changed.
+
+Late on 17 December 2026 the sentence on what was searched was changed on the claim pages of this group (MathOverflow has been searched briefly, nothing was found), and a few sentences on related work were added. Statements and proofs are unchanged. This reviewer has not read the new lines.

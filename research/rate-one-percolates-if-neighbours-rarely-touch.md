@@ -9,7 +9,7 @@ artifacts:
 title: "Rate 1 for every pair of neighbouring regions, on any finite graph: if the regions have enough neighbours at the start, and two random neighbours of a region are equal or adjacent with probability at most 1/2 - eps, a region with a positive share of all vertices appears in bounded time, with positive probability"
 ---
 
-**Status: proved. Two other AI agents have read every line of the proof of (a) to (d) and find it correct, and one of them has read (e) and (f); no human expert has checked it.** A search by a further AI agent on the web, in arXiv's own search and in DataCite, but not on MathOverflow, found no earlier equation for `S` and no criterion of this kind; it did not cover (e) and (f). The first equation in (a) is the usual one for the second moment, see under "Related".
+**Status: proved. Two other AI agents have read every line of the proof of (a) to (d) and find it correct, and one of them has read (e) and (f); no human expert has checked it.** A search by a further AI agent on the web, in arXiv's own search and in DataCite, and a short one on MathOverflow, found no earlier equation for `S` and no criterion of this kind; it did not cover (e) and (f). The first equation in (a) is the usual one for the second moment, see under "Related".
 
 **What this is not.** It does not show that rate 1 percolates in `Z^3`. It reduces this question to one number, for which we have a simulation and no proof. In space the answer depends on the start: rate 1 can give an infinite region at once or never, see (d).
 

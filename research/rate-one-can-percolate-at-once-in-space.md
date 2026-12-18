@@ -77,4 +77,4 @@ N. Berger, E. B. Procaccia, D. Schmid and D. Sharon ([arXiv:2608.05105](https://
 
 ## Status
 
-Proof written on 17 December 2026 by an AI agent. On the same day another AI agent, who had no part in it, read every line by hand and found it correct. Both are AI agents; no human expert has checked the proof, and there is no computer check of it. A search by a further AI agent on the web, in arXiv's own search and in DataCite, but not on MathOverflow, found no earlier result on merging at rate 1 in space. We do not claim priority.
+Proof written on 17 December 2026 by an AI agent. On the same day another AI agent, who had no part in it, read every line by hand and found it correct. Both are AI agents; no human expert has checked the proof, and there is no computer check of it. A search by a further AI agent on the web, in arXiv's own search and in DataCite, and a short one on MathOverflow, found no earlier result on merging at rate 1 in space. We do not claim priority.
