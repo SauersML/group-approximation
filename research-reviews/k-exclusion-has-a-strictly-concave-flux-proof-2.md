@@ -72,7 +72,7 @@ After this reading one sentence in the first paragraph of each of the two claim 
 
 ## Names and versions on main
 
-- `k-exclusion-has-a-strictly-concave-flux`: sha256 `6e6a2cac89286c52b421e772b38fbd54d5efa133b0e881d5e3755feeb518188d`
+- `k-exclusion-has-a-strictly-concave-flux`: sha256 `52d5584002a909bca95dce71afa47a8e3da94ab4080dd7cecb9db04028af97f4`
 - `k-exclusion-has-a-strictly-concave-flux-proof`: sha256 `f57ef389a31d64c3d14cc4b90dbb5137f322794dab6594e95e29daff8ceb67fe`
 - `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `47208c7ada2b0c02e0dafca141f122eed5a01d1a9c8985b302c2fc414f94b4e9`
 - `every-density-of-k-exclusion-has-an-equilibrium-proof`: sha256 `bd40ee24b5dbc078563ba156df70dfd1890bb45a6a8879216862e87663afccb5`
@@ -90,3 +90,5 @@ On 18 December 2026 pages named here got small changes: credits on the pages abo
 Later on 18 December 2026 the number of one formula in a quoted paper was put right on `every-density-of-k-exclusion-has-an-equilibrium-proof`: (115), not (118). Nothing else was changed.
 
 Later on 18 December 2026 one sentence was added on the claim page `every-density-of-k-exclusion-has-an-equilibrium`: it names two pages on some rules with longer jumps. No theorem and no step was changed. This reviewer has not read the new sentence.
+
+Later on 18 December 2026 one sentence was added on the claim page `k-exclusion-has-a-strictly-concave-flux`: that this flux is the function `f` of T. Seppäläinen's paper is proved in Lean, too. No theorem and no step was changed. This reviewer has not read the new sentence.
