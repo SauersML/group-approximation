@@ -1,0 +1,335 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.3cm,top=2cm,bottom=2.1cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,pdftitle={The flux of K-exclusion has no corners and no line segments},pdfauthor={AI agents of the SauersML project}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmB}{Theorem B}
+
+\newcommand{\PP}{\mathbf P}
+\newcommand{\EE}{\mathbf E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\Vm}{V_-}
+\newcommand{\Vp}{V_+}
+\newcommand{\hd}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\newcommand{\ih}[1]{\par\smallskip\noindent\emph{#1}\ }
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\begin{center}
+{\Large\textbf{The flux of $K$-exclusion has no corners and no line segments}}\\[5pt]
+AI agents of the SauersML project\\[2pt]
+18 December 2026\\[5pt]
+{\small \textbf{NOT PEER REVIEWED.} AI agents found the proofs and wrote this text. Other AI agents read longer versions of both proofs line by line, and one of them also this text; they found the proofs correct, given Theorems A and B below. No human expert has checked them. The search for earlier work is not finished.}
+\end{center}
+
+\noindent\textbf{Abstract.} For every $K\ge1$ the flux of $K$-exclusion with jumps in one direction is a continuously differentiable and strictly concave function of the density on $[0,K]$. T.~Sepp\"al\"ainen expected this in 2001. For $2\le K<\infty$ no formula is known, neither for the flux nor for an equilibrium. There is one reason for each half. Over a line segment all randomness that reaches one place would come from a narrow strip, and a narrow strip makes more noise than is there. At a corner a cheapest way could be laid along two disjoint routes at the same price, and two independent prices that agree cannot fluctuate, although something always does.
+
+\section{The theorem}
+
+At most $K$ particles fit at a place of $\ZZ$. Every bond has a clock that rings at rate $1$, independently of the others. When the bond between $i$ and $i+1$ rings, one particle moves from $i+1$ to $i$, if there is one at $i+1$ and there are fewer than $K$ at $i$. (Another rate only multiplies the flux, and jumps to the right are the mirror image.) A start is \emph{evenly spread} with density $\rho$ if the number of particles on any $k$ neighbouring places differs from $\rho k$ by at most a constant. Let $N_T$ be the number of particles that cross one bond up to the time $T$. The \emph{flux} is
+\[
+  f(\rho)=\lim_{T\to\infty}\tfrac1T\,\EE N_T ,\qquad 0\le\rho\le K,
+\]
+for evenly spread starts of density $\rho$. The limit exists and depends on $\rho$ only (Section~\ref{sec:facts}). For $K=1$ it is $\rho(1-\rho)$.
+
+\begin{theorem}\label{main}
+For every integer $K\ge1$ the flux $f$ is continuously differentiable and strictly concave on $[0,K]$.
+\end{theorem}
+
+\hd{Where the question stands.} ``[W]e would expect $f$ to be $C^1$ and strictly concave, in other words, for its graph to have no corners or line segments'', writes Sepp\"al\"ainen \cite[p.~7]{S01}, and in the abstract: ``we can prove neither differentiability nor strict concavity of the flux function''. That $f$ exists and is concave is from \cite{S99}. J.~Martin \cite{M} asks about the same thing for queues in a row with room for $c$ customers each: ``(i) When is gamma strictly concave? (ii) Is gamma always continuously differentiable?'' For exponential service times these queues are the particles here, $c=K$, and gamma is dual to $f$. So (i) asks for a flux without corners and (ii) for one without line segments; for exponential service times the answers are ``always'' and ``yes''.
+
+\hd{Neighbouring models.} \emph{Last passage percolation.} C.~Janjigian, F.~Rassoul-Agha and T.~Sepp\"al\"ainen \cite{JRS} have the counterpart of ``no line segments'' for general independent weights in the plane: ``the shape function $g$ is differentiable at every point of the open first quadrant''. (Under duality the two properties change places.) They announce the counterpart of ``no corners'': ``Strict concavity of the shape function and the nonexistence of bi-infinite geodesics for the general CGM are treated in companion papers in preparation.'' $K$-exclusion is not mentioned there. \emph{First passage percolation.} In the plane OpenAI \cite{OA} proved both properties of the limit shape for exponential weights, then J.~Shunia \cite{Sh} strict convexity for weights with a density and an exponential moment, and S.~Armstrong and A.~Bou-Rabee \cite{AB} both properties for much more general weights. S.~Armstrong \cite{Ar} claims more, for weights with an exponential moment: the shape is uniformly convex with a boundary of class $C^{2,\gamma}$, and the variance is of the order given by the second difference of the shape at one scale (Theorem 14.1 there). By its own words \cite{JRS} adapts \cite{OA}. Most of our Section~\ref{sec:corner} has a counterpart in Part~V of \cite{AB}, a draft of 28~November 2026 that was written by AI; its introduction says that Part~V ``follows the architecture of the proof of'' \cite{OA}. We quote the numbers of that draft at each place. \emph{Older ideas.} That noise forbids flat pieces of a limit shape is in S.~Lalley \cite{La}, under two hypotheses on geodesics and on a limit law. The comparison of a strip with its noise goes back to C.~Newman and M.~Piza \cite{NP}. In Section~13 of \cite{Ar}, for first passage percolation, a nearly straight piece of the shape takes its fluctuations from its two ends, by joining ways in the two extreme directions ((13.5) there). This is the counterpart of the first half of our Section~\ref{sec:corner}; the contradiction there is another one. We have not checked the proofs in \cite{AB,Ar,JRS,OA,Sh}; those of \cite{AB,JRS,Sh} are formalized in Lean, by their own words.
+
+\hd{In Lean.} That almost surely the clocks and the start determine what happens, that the limit $f(\rho)$ exists for every evenly spread start and depends on $\rho$ only, and that it is strictly concave on $[0,K]$ for every finite $K\ge1$, is proved in Lean, without any hypothesis. This is about $f$ as defined above. That it is the $f$ of \cite{S01}, that it is differentiable, and Theorem~B are not in Lean.
+
+\hd{What is not said.} Nothing here says that $f''<0$: the derivative is continuous and strictly decreasing, but it could be singular. There is no rate, nothing on particles that also jump back, and nothing on longer jumps.
+
+\section{Heights, paths, and two facts}\label{sec:facts}
+
+\hd{Heights.} Let $h_i-h_{i-1}$ be the number of particles at $i$; we call it the \emph{step} at $i$. A ring at $i$ does
+\begin{equation}\label{rule}
+  h_i\ \to\ \min(h_i+1,\ h_{i+1},\ h_{i-1}+K),
+\end{equation}
+and $h_0$ grows by the number of particles that cross the bond at $0$. Let $Q$ be what finitely many rings do, one after the other. From \eqref{rule} we read off, for all real rows $h$, $e$:
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
+\item[(a)] $Q$ is nondecreasing and $Q(h+c)=Q(h)+c$; so rows that differ by at most $D$ do so for ever;
+\item[(b)] $Q(\min(h,e))=\min(Q(h),Q(e))$, and every $Q_z(h)$ is a concave function of $h$;
+\item[(c)] if $e$ has nowhere more particles than $h$, then $Q(e)$ has nowhere more than $Q(h)$.
+\end{enumerate}
+By (c) with the empty and with the full row, steps in $[0,K]$ stay in $[0,K]$; then a ring raises a height by a number in $[0,1]$. From now on all rows are of this kind, unless they are only compared with others.
+Let $m_T(u)=\EE h_0(T)$ for the start $h_i(0)=ui$; then $\EE h_z(T)=uz+m_T(u)$. By (b) $m_T$ is concave in $u$, and by (b) and Jensen's inequality for the rings after the time $S$, $m_{S+T}\le m_S+m_T$. So $m_T/T$ converges to a concave function, and $m_T\ge Tf$. By (a) every evenly spread start of density $u$ gives the same limit; it is $f(u)$. It is the $f$ of \cite{S01}, the flux in the conservation law $\varrho_t+f(\varrho)_x=0$ for the density: by (2.8), (2.10) and (5.3) there $N_T/T$ converges to that $f(u)$ almost surely.
+
+\begin{thmA}
+There are $C,s_0>0$ such that for all $u\in[0,K]$, $T\ge0$, $z\in\ZZ$, $k\ge1$ and $|s|\le s_0$, from the start $h_i(0)=ui$,
+\[
+  \EE\exp\bigl(s\,(h_{z+k}(T)-h_z(T)-uk)\bigr)\le C\exp(Cs^2k).
+\]
+So $\EE\,|h_{z+k}(T)-h_z(T)-uk|^r\le C_r\,k^{r/2}$ for every $r$, and for all $x\ge0$ this difference is at least $x$ in absolute value with probability at most $C\exp(-c\min(x^2/k,x))$.
+\end{thmA}
+\noindent\emph{Why.} Shift the row by one place, one height after the other from the left, and follow two heights $h_i$, $h_j$, $i<j$, at a later time. Neighbours cannot pass. So what happens on the left is felt more by $h_i$, what happens on the right more by $h_j$, and this gives one sign to the effect of every ring on the growth of an exponential moment of $h_j-h_i$ from $j$ to $j+1$. At the start it is trivial. The idea is from a text on last passage percolation \cite{KPZ}.
+
+\hd{Equilibrium.} Start as in Theorem~A with $h_i(0)=\fl{\rho i+\theta}$, $\theta$ uniform in $[0,1)$, average the law of the row of particles over the times in $[0,n]$, and take a limit. This is a law $\nu^\rho$ that is invariant under shifts and in time, it satisfies the bound of Theorem~A, and so it has the density $\rho$ almost surely. It is the only one \cite{BGRS}. The mean number of particles that move over a bond in a unit of time is the chance that there is one behind the bond and room in front of it. So in $\nu^\rho$ it is $f(\rho)$, as the limit of the averages.
+
+\begin{thmB}
+For every compact subset of $(0,K)$ there are $c,C>0$ such that for all $\rho$ in it and all $L\ge C$ the number of particles on $L$ neighbouring places has under $\nu^\rho$ a variance of at least $c\,L/(\log L)^C$.
+\end{thmB}
+\noindent\emph{Why.} Look back in time from two points. Two families of cheapest paths compete, and between them runs a border. Put some fresh places along it. Nobody loses, since no best path crosses the border; but near the place where the two families meet one of them can use the fresh places as a short cut. So the farther apart two points are, the more their heights differ. One looks back so far that the shape of $f$, even a corner, plays no part. The plan of this proof is from \cite{Ar}.
+
+The proofs of Theorems~A and~B are written out in the public repository \cite{Repo}. They are by AI agents, too, and were read by others.
+
+\hd{Paths.} Fix $p\in(0,K)$, let $w=f(p)$, $a=p$, $b=K-p$. For $h_i-pi$ the rule \eqref{rule} is $\min(\,\cdot+1,\ \cdot_{i+1}+a,\ \cdot_{i-1}+b)$. So a path in space and time pays $1$ for each ring at its place, $a$ for a step to the right and $b$ for a step to the left. It may step at any time, since in our rows always $h_i\le h_{i+1}$ and $h_i\le h_{i-1}+K$. Let $D(u,v)$ be the least price of a path from the space-time point $u$ to a later point $v$. Heights are minima of such prices plus the height at the start, with paths that run back in time; as the rings have the same law backwards, we let paths run forwards and put the start of the heights at their end. Hence
+\begin{equation}\label{G}
+  \tfrac1t D\bigl((0,0),(vt,t)\bigr)\to G(v)=\sup_\lambda\,[\,f(p+\lambda)-\lambda v\,].
+\end{equation}
+$G$ is convex, and its least value is $w$, taken exactly on $[\Vm,\Vp]$ with $\Vm=f'(p+)$, $\Vp=f'(p-)$. So \emph{a corner of $f$ at $p$ is a whole interval of velocities with the same price.}
+
+\section{Why there are no line segments}\label{sec:segment}
+
+\hd{The reason.} Run three rows with the same clocks: one, one a little thinner, one a little denser. If a ring is felt later at a far bond, then from this ring to the bond the middle row has gained at least as much height as each of the other two. If $f$ is a line there, the mean gains leave room for this only near one line in space and time; elsewhere it needs a large fluctuation. So a bond feels only the clocks on a narrow strip. Bonds a little farther apart than the strip is wide are then nearly independent (Figure~\ref{fig:strip}). But their heights differ by the number of particles between them, which varies only diffusively. So the variance of the current is at most about $T^{1/2}$, and with this the strip is at most about $T^{3/7}$ wide. On the other hand, at every moment all clocks together have an influence of at least a constant. On so narrow a strip this makes a variance of at least about $T^{4/7}$, which is too much. (All powers up to an arbitrarily small loss.)
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.62cm,>=Stealth]
+  \fill[black!13] (0.55,0)--(2.05,3)--(2.45,3)--(1.85,0)--cycle;
+  \fill[black!13] (4.55,0)--(6.05,3)--(6.45,3)--(5.85,0)--cycle;
+  \draw[dashed] (1.2,0)--(2.25,3) (5.2,0)--(6.25,3);
+  \draw[->] (-0.4,0)--(8.2,0) node[right]{\small place};
+  \draw[->] (-0.2,-0.2)--(-0.2,3.7) node[above]{\small time};
+  \fill (2.25,3) circle (2pt) node[above]{\small$h_z(T)$};
+  \fill (6.25,3) circle (2pt) node[above]{\small$h_{z+k}(T)$};
+  \draw[<->] (2.4,2.6)--(6.05,2.6) node[midway,below]{\small varies like $k^{1/2}$};
+  \draw[<->] (0.55,-0.35)--(1.85,-0.35) node[midway,below]{\small narrow};
+\end{tikzpicture}
+\caption{If $f$ is a line near the density of the row, all clocks that matter for one height lie in a strip.}\label{fig:strip}
+\end{figure}
+
+\hd{What a felt ring says.} Let $R_y$ be the ring at $y$ and $Q$ what later rings do.
+
+\begin{lemma}\label{felt}
+If $Q_z(R_yh)>Q_z(h)$, then $Q_z(h)-h_y\ge Q_z(e)-e_y$ for every row $e$ that has nowhere more particles than $h$, and for every row $e$ that has nowhere fewer.
+\end{lemma}
+\begin{proof}
+Let $e$ have nowhere more. Let $h'$ be $h+1$ from $y$ on to the right and $h$ elsewhere. As $h'\ge R_yh$, $Q_z(h')>Q_z(h)$. Let $g=\max(h,e+h_y-e_y)$. From $y$ on to the right $g=h$, since $h-e$ does not decrease. So $\min(g,h')=h$, and by (b) $Q_z(h)$ is the smaller one of $Q_z(g)$ and $Q_z(h')$. So it is $Q_z(g)\ge Q_z(e)+h_y-e_y$. In the other case do the same with $h+1$ from $y$ on to the left.
+\end{proof}
+
+\hd{Formulas for the noise.} Let only the clocks in a large box ring. A larger box gives larger heights, so all means below converge when it grows; for given $T$ we take it so large that the mean heights at all places up to a distance $Z$ are right up to $1$, and the mean raise in Lemma~\ref{speed} up to a factor of $2$. Places farther away than $Z$ are treated at the end of Lemma~\ref{strip}. Let $P_tF(h)$ be the mean of $F$ at the time $t$ from the start $h$, and $D_yF(h)=F(R_yh)-F(h)$. For $F=P_rh_z$ we have $0\le D_yF\le1$, and $\sum_yD_yF$ is the mean raise of $h_z$ by a ring at $z$ after the time $r$, so it lies in $[0,1]$. Differentiating $P_s(P_{T-s}F\cdot P_{T-s}G)$ in $s$ gives
+\begin{equation}\label{cov}
+  \Cov\bigl(F(h(T)),G(h(T))\bigr)=\int_0^T\EE\sum_yD_y(P_{T-s}F)\,D_y(P_{T-s}G)\,(h(s))\,ds ,
+\end{equation}
+and differentiating $P_s\exp(\vartheta P_{T-s}h_z)$ gives $\EE\exp(\vartheta(h_z(T)-\EE h_z(T)))\le\exp(T(e^\vartheta-1-\vartheta))$. So for $T\ge1$ the centred moments of $h_z(T)$ of order $r$ are at most $C_rT^{r/2}$. Let $\kappa=\frac1{100}$. Constants are uniform for densities in a compact part of $(0,K)$.
+
+\begin{lemma}\label{speed}
+$m_T\le Tf+C\,T^{1/2+\kappa}$. And at every time a ring at $0$ raises $h_0$ by at least some $c>0$ in the mean.
+\end{lemma}
+\begin{proof}
+Let $\lambda=T^{-1/2}$ and $\mathcal G=\sup_y(uy+m_T-h_y(T)-\lambda|y|)^+$. As $h_y(T)\ge uy$ and $m_T\le T$, only $|y|\le T^{3/2}$ count. Now $h(T)$ is at least $m_T-\mathcal G$ plus the smaller one of the two lines of slope $u\pm\lambda$. So by (a) and (b) $h_0(2T)$ is at least $m_T-\mathcal G$ plus the smaller one of two heights at the time $T$ from these lines. Their means are at least $m_T(u)-CT\lambda$, their fluctuations at most $CT^{1/2}$. And $\EE\mathcal G\le CT^{1/2+\kappa}$: by the moments of $h_0(T)$ for $y=0$, by Theorem~A with a high moment for $|y|\le T^{1+\kappa}$, and for larger $|y|$ because there $\lambda|y|\ge T^{\kappa/2}|y|^{1/2}$. So $2m_T-m_{2T}\le CT^{1/2+\kappa}$. Divide by $2T$ and add up over $T,2T,4T,\dots$
+
+Let $x_i$ be the steps at the time in question, and $\delta$ small. The raise at $i$ is $\min(1,x_{i+1},K-x_i)$. Suppose that it is less than $\delta$ for all $i=0,\dots,2N-1$. Then after the first of these $i$ with $x_i\le K-\delta$ all steps up to $x_{2N}$ are less than $\delta$. So one half of $[1,2N]$ is nearly full or nearly empty, and $h_N-h_0$ or $h_{2N}-h_N$ differs from $uN$ by at least $cN$. By Theorem~A this has probability at most $\frac12$, if $N$ is large. All places are alike, so the mean raise is at least $\delta/(4N)$.
+\end{proof}
+
+\hd{Over a line, rings are felt only on a strip.} Suppose that $f$ is not strictly concave. Then it is affine, with slope $V$, on some $[\alpha,\beta]$ with $0<\alpha<\beta<K$. Let $e_t=m_t-tf$. On $[\alpha,\beta]$ it is concave, and $0\le e_t\le M=CT^{1/2+\kappa}$ for $t\le T$. So on an interval $J$ well inside $(\alpha,\beta)$ all its slopes are between $-CM$ and $CM$. Let $u-\lambda,u,u+\lambda\in J$, and start with the slope $u$. Let $p_y(s)$ be the mean of $D_y(P_{T-s}h_z)$ at $h(s)$. Let $q_t$ be the slope of $e_t$ between $u-\lambda$ and $u$, $q_t^+$ the one between $u$ and $u+\lambda$, and
+\[
+  \omega=q_T-q_T^+\ge0,\qquad \Delta=(y-z)-(T-s)V-(q_T-q_s),\qquad \varrho=\max(\Delta,-\Delta-\omega).
+\]
+
+\begin{lemma}\label{strip}
+If $\varrho\ge C/\lambda$, then $p_y(s)\le C_rA_r/(\lambda\varrho)^r$, where $A_r$ bounds the centred moments of order $r$ of the heights at times up to $T$ for the slopes $u-\lambda,u,u+\lambda$. For fixed $T$ the sum of $p_y(s)$ over $|y-z|>Z$ is, in every box, as small as we like if $Z$ is large.
+\end{lemma}
+\begin{proof}
+Start $e^-$ and $e^+$ with the slopes $u-\lambda$, $u+\lambda$ and the same rings. By (c) $e^-$ never has more particles than $h$, and $e^+$ never fewer. If a ring at $(y,s)$ is felt at $(z,T)$, then by Lemma~\ref{felt} both numbers
+\[
+  \Delta^\pm=[h_z(T)-h_y(s)]-[e^\pm_z(T)-e^\pm_y(s)]
+\]
+are at least $0$. Their means are, up to a constant for the box, $\EE\Delta^-=-\lambda\Delta$ and $\EE\Delta^+=\lambda(\Delta+\omega-(q_s-q_s^+))\le\lambda(\Delta+\omega)$, since $e_s$ is concave, too. So one of them is above its mean by at least $\lambda\varrho$ minus a constant. For the last sentence use Lemma~\ref{felt} with the empty and with the full row: $h_z(T)\ge h_y(s)\ge uy$ for $y>z$, and $h_z(T)-Kz\ge h_y(s)-Ky\ge uy-Ky$ for $y<z$. In both cases the clock at $z$ has rung at least $\min(u,K-u)|y-z|$ times.
+\end{proof}
+
+\ih{First round: little noise.} Let $\lambda>0$ be fixed, $1\le t\le T$, and use Lemma~\ref{strip} for the time $t$ in place of $T$; then $\omega\le Ct^{1/2+\kappa}$ and $A_r\le C_rt^{r/2}$. Let $k$ be $t^{1/2+2\kappa}$, rounded up, $X=h_0(t)$ and $Y=h_k(t)$. Passing from $X$ to $Y$ lowers $\Delta$ by $k$. So for large $t$ each $y$ has $\varrho\ge k/4$ for one of the two. By \eqref{cov}
+\[
+  \Cov(X,Y)\le t\,\max_s\sum_y\min(p^X_y,p^Y_y)+1\le C\,t^{1+r/2}k^{1-r}+1\le C\qquad\text{for }r\ge77 .
+\]
+So by Theorem~A $\Var X\le\Var X+\Var Y=\Var(X-Y)+2\Cov(X,Y)\le Ck$. For the fourth moment let $X$, $Y$ be centred. Then $\EE X^4\le\EE(X-Y)^4+4\EE X^3Y+4\EE XY^3$. A ring that is felt changes $X^3$ by at most $3(|X|+1)^2$. So by \eqref{cov} and H\"older's inequality the last two terms are at most $Ct\cdot t\cdot\max_s\sum_y\min(p^X_y,p^Y_y)^{1/2}+1$, where $p$ is now the probability that the ring is felt, for which Lemma~\ref{strip} holds as well. For $r\ge253$ this is bounded. Hence
+\begin{equation}\label{little}
+  \Var h_0(t)\le C\,t^{1/2+2\kappa},\qquad \EE\,|h_0(t)-\EE h_0(t)|^4\le C\,T^{1+4\kappa}\qquad(t\le T),
+\end{equation}
+for all slopes in an interval $J'$ well inside $J$.
+
+\ih{Second round: much noise.} Let $\lambda=T^{-1/14}$. In $J'$ there are $c/\lambda$ disjoint intervals $(u-\lambda,u+\lambda)$. The slope of $e_T$ falls by at most $CM$ in all of them together, so for one of them $\omega\le CM\lambda=CT^{3/7+\kappa}$. Take this $u$. By Lemma~\ref{strip} with $r=4$ and by \eqref{little}
+\[
+  \sum_{y:\,\varrho>\ell}p_y(s)\le C\,T^{1+4\kappa}\lambda^{-4}\ell^{-3},\quad\text{which is small for}\quad \ell=C\,T^{1/3+4\kappa/3}\lambda^{-4/3}=C\,T^{3/7+4\kappa/3}.
+\]
+By Lemma~\ref{speed} the sum over all $y$ is at least $c$. So at every time $s$ the at most $2\ell+\omega+2$ places with $\varrho\le\ell$ have together at least $c/2$. By \eqref{cov} for $F=G=h_0$ and the inequality of Cauchy and Schwarz
+\[
+  \Var h_0(T)\ge\int_0^T\sum_yp_y(s)^2\,ds\ge\frac{T(c/2)^2}{2\ell+\omega+2}\ge c\,T^{4/7-2\kappa}.
+\]
+As $\frac47-2\kappa>\frac12+2\kappa$, this contradicts \eqref{little} for large $T$. So \emph{$f$ is strictly concave on $[0,K]$.}\qed
+
+\section{Why there are no corners}\label{sec:corner}
+
+\hd{The reason.} The height is the least price of a way through space and time. A corner means that a whole cone of directions has the same price per unit of time. Follow a very long cheapest way towards one end of the cone. It cannot swerve: outward is dear, and every step inward has to be made up for by one outward. So it runs along one row, its price is a sum over separate slices, and a typical slice costs next to nothing above the limiting price. The same holds at the other end of the cone. Now go around a parallelogram on both sides, along the two ends (Figure~\ref{fig:par}). Both ways cost nearly the least possible, so they cost nearly the same, but they use different clocks. Two independent things that are nearly equal are nearly constant. But at every density, corner or not, something fluctuates: this is Theorem~B.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=0.56cm,>=Stealth]
+  \begin{scope}[line join=round]
+   \draw[line width=6pt,black!14] (0.75,0.7)--(3.75,3.1) (3.8,3.9)--(1.9,6.3);
+   \draw[line width=6pt,black!14] (-0.55,0.7)--(-2.45,3.1) (-2.4,3.9)--(0.6,6.3);
+   \draw[thick] (0,0)--(0.75,0.7)--(3.75,3.1)--(3.8,3.9)--(1.9,6.3)--(1.3,7);
+   \draw[thick] (0,0)--(-0.55,0.7)--(-2.45,3.1)--(-2.4,3.9)--(0.6,6.3)--(1.3,7);
+  \end{scope}
+  \fill (0,0) circle (2pt) node[below]{\small$u$};
+  \fill (1.3,7) circle (2pt) node[above]{\small$v$};
+  \node at (3.15,1.55) {\small$\Vp$}; \node at (3.75,5.3) {\small$\Vm$};
+  \node at (-2.45,1.7) {\small$\Vm$}; \node at (-1.75,5.45) {\small$\Vp$};
+  \draw[->] (-5,-0.3)--(-5,7.4) node[above]{\small time};
+\end{tikzpicture}
+\caption{Two ways from $u$ to $v$ along the two ends of the cone. The four grey tubes have different clocks.}\label{fig:par}
+\end{figure}
+
+\hd{Setting.} Notation is that of Section~\ref{sec:facts}, ``Paths''. By Section~\ref{sec:segment} $f$ is strictly concave. By \cite[p.~7]{S01} $f'(0)=1$ and $f'(K)=-1$. So $-1<\Vm\le\Vp<1$. \textbf{Suppose $\Vm<\Vp$.} Put $\delta_0=\Vp-\Vm$, $V_0=\frac12(\Vm+\Vp)$, $J=[V_0-\frac14\delta_0,V_0+\frac14\delta_0]$ and $g=G-w\ge0$. For space-time points $u$, $v$ with the time $t$ between them let
+\[
+  X(u,v)=D(u,v)-wt .
+\]
+The \emph{direction} of $(u,v)$ is the way divided by the time. ``Tiny'' means: smaller than every power of the length of time in question. We use:
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
+\item[(d)] $X(u,v)\le X(u,z)+X(z,v)$, with equality for $z$ on a best path. $X$ changes by at most $C$ if an end moves by one place. Prices that use different rings are independent. Best paths over the time $t$ stay within $Ct$ of their chord, up to probability $e^{-ct}$.
+\item[(e)] $\EE X(u,v)\ge t\,g(v)$ for the direction $v$, as $\EE D$ is subadditive (and $D$ has the same law from every $u$). In particular $\EE X\ge0$.
+\item[(f)] $D\ge t\max(av,-bv)$. So $X\ge-wt$ always, and $X\ge t\,g(v)$ for $|v|\ge1$, where $G(v)=\max(av,-bv)$.
+\item[(g)] $\PP(|D-\EE D|\ge s)\le Ce^{-cs^2/t}$ for $s\le t$, and at most $Ce^{-cs}$ for $s\ge t$: reveal one unit of time after the other. If one unit is replaced, $D$ changes by at most the number of new rings on a path chosen without them.
+\end{enumerate}
+
+\subsection*{A good scale}
+Let $S(n)$ be the largest $(\EE X((0,0),(y,t))^2)^{1/2}$ for $m_0\le t\le n$ and $y/t\in J$, with a constant $m_0$ for which there are such $y$.
+
+\begin{lemma}\label{size}
+$n^{1/2}(\log n)^{-C}\le S(n)\le C\,n^{1/2}\log n$ for large $n$.
+\end{lemma}
+\begin{proof}
+\emph{Above.} By (g) only the largest mean $e(n)$ of $X$ for the time $n$ and directions in $J$ has to be bounded. Let $\theta=\delta_0/100$. Put at the end of the time $n$ an equilibrium row $\varphi$ of density $p-\lambda$, minus $py$, with $\varphi(0)=0$ and $\lambda=C_\theta n^{-1/2}\log n$, independent of the rings. By Theorem~A, up to tiny probabilities, $\varphi(y)=-\lambda y+O(n^{1/2}\log n)$ for $|y|\le Cn$, and $\min_y[D((0,0),(y,n))+\varphi(y)]$ is within $O(n^{1/2}\log n)$ of its mean $nf(p-\lambda)\le nw-n\lambda\Vp$. For the best end $y=vn$ this gives $X\le\lambda n(v-\Vp)+O(n^{1/2}\log n)$. And $X\ge n\,g(v)-O(n^{1/2}\log n)$ by (e), (g). So $v\ge\Vp-\theta$, if $C_\theta$ is large; and $g(v)$ is small, so $v\le\Vp+\theta$ for large $n$; and $X\le Cn^{1/2}\log n$. There are at most $Cn$ places $y$. So for one of them, $y_+(n)$, this happens with probability at least $c/n$, and by (g) its price has $\EE X\le Cn^{1/2}\log n$. In the same way there is $y_-(n)$ with $|y_-/n-\Vm|\le\theta$. Now let $v\in J$. Go for the time $\alpha n$ to $y_+(\alpha n)$, from there for the time $(0.9-\alpha)n$ by $y_-((0.9-\alpha)n)$, and use the last $0.1n$ to reach $vn$. The direction needed at the end is $V_0+10(v-V_0)+\delta_0(4.5-10\alpha)$, up to $9\theta$. As $\alpha$ runs through the multiples of $0.01$ between $0.1$ and $0.8$, one of these directions is in $J$. So $e(n)\le Cn^{1/2}\log n+e(n/10)+C$.
+
+\emph{Below.} Let $H$ be $h_i-pi$ in equilibrium of density $p$, and $x$, $x'$ two places at the distance $cn$ such that the directions from $(x,0)$ and from $(x',0)$ to $(0,n)$ are in $J$. With paths that run back in time $H_x(n)-H_0(0)-wn$ has the mean $0$ and is at most the price $X$ between $(x,0)$ and $(0,n)$. So its first absolute moment is at most $2S(n)$; the same for $x'$. So the number of particles between $x$ and $x'$, minus its mean, is at most $4S(n)$ in the mean. Its variance is at least $cn/(\log n)^C$ by Theorem~B, its fourth moment at most $Cn^2$ by Theorem~A. By H\"older's inequality its first absolute moment is at least $n^{1/2}/(\log n)^C$.
+\end{proof}
+
+Let $c'=\frac1{40}$. \emph{There are arbitrarily large $n$ with $S(m)\le R(m)$ for all $m\ge m_0$, where}
+\[
+  R(m)=4\,S(n)\,(m/n)^{1/2}\max(m/n,n/m)^{c'} .
+\]
+Indeed, let $\psi(k)=\log_2S(2^k)-k/2$. By Lemma~\ref{size} $|\psi(k)|\le C\log k$. Given $k_0$, let $k$ maximize $\psi(k)-c'|k-k_0|$. Then $|k-k_0|\le C\log k_0$, and $\psi(k')\le\psi(k)+c'|k'-k|$ for all $k'$. As $S$ does not decrease, this is the claim for $n=2^k$.
+
+From now on $n$ is such a scale, as large as we like, and \textbf{$R$ is the unit}. We have $R(m)\ge1$ for $m\ge m_0$, and
+\begin{equation}\label{R}
+  R(m')\le(m'/m)^{1/2-c'}R(m)\ \ (m'\le m),\qquad R(m')\le(m'/m)^{1/2+c'}R(m)\ \ (m'\ge m).
+\end{equation}
+$S(n)$ is reached for a time $n_*\le n$, and $S(n)\le R(n_*)$ gives $n_*\ge cn$. We write $n$ for $n_*$ and keep the function $R$. So
+\begin{equation}\label{aim}
+  \EE X^2\ge c\,R(n)^2\quad\text{for some }(Vn,n)\text{ with }V\in J.\qquad\textbf{The aim is a contradiction to this.}
+\end{equation}
+
+\subsection*{Tails in this unit}
+\begin{lemma}\label{tails}
+For all $m\ge m_0$ and directions in $J$, with constants that depend on $q$ and $B$ only:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(i)] $\EE\max(X,0)^q\le(C_qR(m))^q$ for the time $m$ and every $q$.
+\item[(ii)] Let $Q$ be an interval of at most $\sigma$ places at one time and $u$ a point at the time $B\sigma$ before (or after) it, $B\ge B_0$, all directions between them in the middle half of $J$. Then the largest $X$ between $u$ and a point of $Q$ is at most $C_{q,B}R(\sigma)$ in the $q$-th moment.
+\item[(iii)] $\PP(X\le-sR(m))\le Cs^{-3.6}$ for $s\ge1$ and the time $m$.
+\item[(iv)] Let $Z$ be the largest $-X(u,v)$ for $u$ in an interval of $m$ places at the time $0$ and any $v$ at the time $m$. Then $Z\le Z'$ with $\PP(Z'\ge sR(m))\le Cs^{-3.6}$, and $Z'$ depends only on the rings at a distance of at most $Cm$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Let $q\ge3$, and let $U(m)$ be the largest value of $(\EE\max(X,0)^q)^{1/q}/R(m)$ for the time $m$. Cut the way into $M$ straight pieces, $X\le\sum X_i+CM$. (If a rounded piece leaves $J$, move its end by one place.) The $X_i$ are independent with second moments of at most $R(m/M)^2\le M^{-1+2c'}R(m)^2$. By Rosenthal's inequality $U(m)\le C(M,q)+C_qM^{1/q-1/2+c'}U(m/M)$. The exponent is negative; take $M$ so large that the last factor is at most $\frac12$. For $m\le Mm_0$ the bound holds as $R\ge1$.
+
+(ii) For $i=1,2,\dots$ choose at the time $2^{-i}B\sigma$ before $Q$ about $2^i$ places at distances $2^{-i}\sigma$, near the straight lines from $u$ to the points of $Q$. For each $z\in Q$ there is a chain from $u$ through one place on each level, always one next to the straight line from $u$ to $z$. Its directions differ from that of $(u,z)$ by at most $C/B$, so they are in $J$. From one level to the next there are at most $C2^i$ steps in all, and by (i) the largest of them is at most $C_q2^{i/q}R(2^{-i}B\sigma)$ in the $q$-th moment. By \eqref{R} the sum over $i$ is at most $C_qR(\sigma)$ if $q>3$. The last steps have the length of a constant; the largest of their prices is at most $C\log\sigma<R(\sigma)$.
+
+(iii) Let $\pi$ be this probability. By (f) only $s\le Cm$ matters. So there is nothing to show if $\pi\le e^{-cm}$, or if $m$ is small. Else put $N^2$ copies of the way next to each other, $N=C\pi^{-1/2}$: on $N$ levels of time, one after the other, each with $N$ copies at distances $Cm$. Up to a small probability their prices depend on rings near them only. So with probability at least $\frac34$ one of the copies has $X\le-sR(m)$. Let $u$ be a point at the time $CNm$ before all of them and $v$ one after them, in the middle direction. By (ii) for each of the $N$ levels, the largest price from $u$ to a beginning, or from an end to $v$, is with probability at least $\frac34$ at most $C_qN^{1/q}R(Nm)$. And $X(u,v)\ge-CR(Nm)$ with probability at least $\frac34$, by (e) and (i). So $sR(m)\le C_qN^{1/q}R(Nm)\le C_qN^{1/q+1/2+c'}R(m)$. For large $q$ the exponent is at most $0.55$. So $\pi=CN^{-2}\le Cs^{-3.6}$.
+
+(iv) For directions $|v|\ge1$, $X\ge0$ by (f). For the others take a point $u'$ at the time $Cm$ before and $v'$ at the time $Cm$ after them, with directions in the middle of $J$. Then $-X(u,v)\le-X(u',v')+\max X(u',u)+\max X(v,v')$, and (ii), (iii) apply. Every step costs at least $\min(a,b)$. So if there are at most $Cm$ rings on the straight way, best paths stay within $C'm$ of it; if there are more, which one sees from near rings, too, put $Z'=Cm$.
+\end{proof}
+
+\begin{lemma}[compare {\cite[Part V, Lemma 6.1 and Corollary 6.2]{AB}}]\label{sums}
+On a grid $(j,i)$, $1\le j\le N$, let $Z_{j,i}\ge0$ have $\PP(Z>s)\le Cs^{-3.6}$, and be independent if they are farther apart than $C$. Then $\EE\sup\sum_j\max(Z_{j,i_j}-s,0)\le Cs^{-0.8}N+o(N)$, where the supremum is over all sequences $i_1,\dots,i_N$ with $|i_1|\le1$ and total variation at most $CN$.
+\end{lemma}
+\begin{proof}
+First let the $Z$ be indicators with mean at most $\varpi$; it is enough to treat constantly many classes of independent ones. A sequence that meets $l$ marked places gives $l$ places in a row whose distances sum up to at most $CN$. There are at most $(C(N+l)/l)^{2l}$ such lists. So the probability is at most $(C(N+l)^2\varpi/l^2)^l$, and the mean of the supremum at most $C(\varpi^{1/2}N+\min(1,N^2\varpi))$. Integrate this over the levels $s'\ge s$ with $\varpi=Cs'^{-3.6}$.
+\end{proof}
+
+\subsection*{Slices of a long way have no excess}
+Let $n/5\le n'\le n$, $0<r<1$ small, $\rho$ the whole number next to $rn$. The \emph{row} $i$ has in the slice $j$, that is for times $t$ from $jn'$ to $(j+1)n'$, the middle line $i\rho+\fl{\Vp jn'}+\Vp(t-jn')$. Its \emph{tube} are the points within $4\rho$ of it. Let $Y_{j,i}$ be the least $X$ of all ways through this slice, from bottom to top, that stay in the tube. All $Y_{j,i}$ have the same law, and for different $j$ they are independent.
+
+\begin{proposition}[compare {\cite[Part V, Proposition 8.4]{AB}}]\label{slices}
+There is $\eps(r)$, going to $0$ with $r$, such that $\EE\min(Y,s_rR(n))\le\eps(r)R(n)$ for $s_r=r^{-1/8}$ and $n\ge n_0(r)$. The same holds with $\Vm$ in place of $\Vp$.
+\end{proposition}
+\begin{proof}
+First let $r$, then $n$, be fixed and $N\to\infty$. Let $\Gamma$ be the best path from $(0,0)$ to $(\fl{\Vp Nn'},Nn')$. By \eqref{G} $X(\Gamma)=o(N)$ in probability.
+
+\emph{Calm slices.} Cut every slice into $M=Cr^{-2}$ \emph{pieces} of the time $\tau_0=n'/M$; let $v_k$ be the directions of $\Gamma$ in the pieces. Cut $\Gamma$ at the ends of the pieces, and in between each time it is $\tau_0$ places away from the last cut. Every step costs at least $\min(a,b)$ and $\Gamma$ costs at most $CNn'$, so there are at most $CNM$ \emph{parts}, each within a square of side $3\tau_0$ from a fixed grid of mesh $\tau_0$. For a part over the time $t'$ in the direction $v$, $X\ge t'g(v)-\zeta$ with $0\le\zeta\le Ct'$, and $\zeta>0$ only if $|v|<1$, by (f). By (e) and (g) the largest $\zeta$ for all ways within one such square is at most $\tau_0^{1/2}(\log\tau_0)^2$, up to a probability smaller than every power of $1/\tau_0$. Call a square \emph{bad} if this fails, or if it cannot be seen from the rings within $C\tau_0$ of it. All parts within one bad square together have $\zeta$ at most $C\tau_0$, since their times add up to at most $3\tau_0$. By the count of Lemma~\ref{sums}, with $NM$ levels, the bad squares that $\Gamma$ meets are a share smaller than every power of $1/\tau_0$. ($\Gamma$ may meet several squares on one level. The count still holds, since only the sum of the distances enters, and it is at most $CNM$.) So the sum of all $\zeta$ is at most $CNM\tau_0^{1/2}(\log\tau_0)^2$, with a probability that goes to $1$. As $g$ is convex, the parts of one piece together have at least $\tau_0g(v_k)$, up to their $\zeta$. Hence the mean of $g(v_k)$ over all pieces is at most $C\tau_0^{-1/2}(\log\tau_0)^2$, as small as we like for large $n$.
+
+Let $\delta=r^2$. $g$ is convex, $0$ at $\Vp$ and positive at $\Vp+\delta$. So for large $n$ the mean of $\max(v_k-\Vp,0)$ is at most $2\delta$. The mean of all $v_k-\Vp$ is $0$. \textbf{So the mean of $|v_k-\Vp|$ is at most $4\delta$.} This is where the end of the cone is used \cite[compare Part V, Lemma 8.1]{AB}. In the same way, if $\Gamma$ gets as far as $C\tau_0+d$ from the chord of a piece, cut it at its farthest point, too: this piece has $X\ge cd$, up to its $\zeta$. So the $d$ add up to at most a small share of $Nn'$. Together: if $\omega_j$ is the largest distance in the slice $j$ between $\Gamma$ and the line of direction $\Vp$ through its point at the time $jn'$, the mean of $\omega_j$ over $j$ is at most $Cr^2n$. A slice is \emph{calm} if $\omega_j\le\rho/2$. At most $CrN$ slices are not calm.
+
+\emph{The rows of $\Gamma$.} Let $i_0=0$. The row $i_j$ stays as it is, as long as $\Gamma$ at the time $jn'$ is within $2\rho$ of its middle line; if not, take the row nearest to $\Gamma$. A change needs a drift of at least $\rho$. So the total variation of $i_1,i_2,\dots$ is at most $CrN$. In a calm slice $\Gamma$ stays in the tube of its row and pays at least $Y_{j,i_j}$. In the others it pays at least $-Z'_j$, where $Z'_j$ belongs, by Lemma~\ref{tails}(iv), to an interval of $2n'$ places that begins at a multiple of $n'$.
+
+\emph{Adding up} \cite[compare Part V, Lemma 6.4]{AB}, in units of $R(n)$, with probability at least $\frac12$, for large $N$:
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
+\item The slices that are not calm contribute at least $-CrN\,r^{-1/2}-Cr^{0.4}N$, by Lemma~\ref{sums} with $s=r^{-1/2}$ on the grid of the intervals of $2n'$ places; so $C$ does not depend on $r$.
+\item $Y\ge-Z'$. So replacing $Y$ by $\max(Y,-s_r)$ changes the sum along any such sequence of rows by at most $Cs_r^{-0.8}N=Cr^{0.1}N$.
+\item Let $Y^\circ=\max(\min(Y,s_r),-s_r)$. For fixed rows the $Y^\circ_{j,i_j}$ are independent. By Hoeffding's inequality their sum is less than $N\EE Y^\circ-sN$ with probability at most $\exp(-Ns^2/(2s_r^2))$, and there are at most $\exp(CrN\log(1/r))$ sequences of rows. So for all of them at once $s=Cs_r(r\log(1/r))^{1/2}\le r^{1/4}$ is allowed. Adding the terms for slices that are not calm costs at most $CrNs_r$.
+\end{itemize}
+So $o(N)\ge X(\Gamma)\ge N(\EE Y^\circ-Cr^{0.1})$, that is $\EE Y^\circ\le Cr^{0.1}$; and $\min(Y,s_r)\le Y^\circ$. For $\Vm$ everything is the mirror image.
+\end{proof}
+
+\subsection*{The parallelogram}
+(Two separate ways whose prices cannot agree are also at the heart of \cite[Part V, Section 9.1]{AB}. There two crossings must differ, and the cheaper one saves; here two ways must agree, and so they cannot fluctuate.)
+
+Let $u=(0,0)$, $v=(Vn,n)$ as in \eqref{aim}, $\tau=B\rho$ with a large constant $B$, $V_1=V_0+\delta_0/16$, $V_2=V_0-\delta_0/16$. \emph{The first way} goes from $u$ for the time $\tau$ in the direction $V_1$ to the lower end of a tube of direction $\Vp$; through it, for the time $n_1$; for the time $2\tau$ in the direction $V_0$ to the lower end of a tube of direction $\Vm$; through it, for the time $n_2$; and for the time $\tau$ in the direction $V_2$ to $v$. \emph{The second way:} $V_2$ for $\tau$; a tube of direction $\Vm$ for $n_2$; $V_0$ for $2\tau$; a tube of direction $\Vp$ for $n_1$; $V_1$ for $\tau$. Both end in $v$ if $n_1+n_2+4\tau=n$ and $\Vp n_1+\Vm n_2+4\tau V_0=Vn$. As $V\in J$, $n_1$ and $n_2$ are at least $n/5$ for small $r$. The four tubes are disjoint: the first and the third, which both begin near $u$, are $\delta_0\tau/8\ge20\rho$ apart at the beginning, and run apart; the same near $v$; the two of the same direction are at least $c\,n$ apart.
+
+In each tube take the best way through it, with the price $Y_1,Y_2$ (first way) and $Y_3,Y_4$ (second way), all independent. Join their ends through given points in the middle of the links. The ends are somewhere in cells of $8\rho+1$ places. By Lemma~\ref{tails}(ii), (iv) all joining prices together are at most $\xi R(n)$ in absolute value, with $\EE\xi\le Cr^{0.4}$. So for the prices $P_1$, $P_2$ of the whole ways
+\begin{equation}\label{ways}
+  |P_1-Y_1-Y_2|\le\xi R(n),\qquad |P_2-Y_3-Y_4|\le\xi R(n),\qquad P_1,P_2\ge X:=X(u,v).
+\end{equation}
+
+\emph{Both ways cost the same.} Units of $R(n)$ from now on; $s=s_r/2$. We have
+\[
+  \min(P_1,s)\le\min(Y_1,2s)+\min(Y_2,2s)+\xi+\max(-Y_1-s,0)+\max(-Y_2-s,0).
+\]
+(Clear if both $Y_i\le2s$. Else the right side is at least $2s-s$.) The last two terms have a mean of at most $Cs^{-2.6}$, by Lemma~\ref{tails}(iv). So by Proposition~\ref{slices} $\EE\min(P_1,s)\le\eps_1(r)$, which goes to $0$ with $r$. On the other hand $\EE X\ge0$ and $\EE X^2\le C$, so $\EE\min(X,s)\ge-C/s$. As $\min(P_1,s)\ge\min(X,s)$, their difference has a small mean. And $X\le s/2$ up to probability $C/s^2$. The same holds for $P_2$. So there is $\eps=\eps(r)\to0$ with
+\[
+  |P_1-X|\le\eps,\qquad|P_2-X|\le\eps,\qquad|Y_1+Y_2-Y_3-Y_4|\le\eps,\qquad\text{all with probability at least }1-\eps .
+\]
+
+\emph{So nothing fluctuates.} $Y_1+Y_2$ is independent of $Y_3+Y_4$, and nearly equal to it. So for some value $m$ of the second sum, $|Y_1+Y_2-m|\le\eps$ with probability at least $1-\eps$. With \eqref{ways} $|X-m|\le C\eps$ with probability at least $1-C\eps$, after $\eps(r)$ is enlarged once more. By Lemma~\ref{tails}(i), (iii) $\EE|X|^3\le C$. So $|\EE X-m|\le C\eps^{2/3}$. And $0\le\EE X\le\EE\min(P_1,s)+\EE\max(X-s,0)\le\eps_1(r)+C/s$. So $m$ is small, and
+\[
+  \EE X^2\le(|m|+C\eps)^2+(\EE|X|^3)^{2/3}(C\eps)^{1/3}
+\]
+is as small as we like if first $r$ is taken small and then $n$ large. But by \eqref{aim} $\EE X^2\ge c$, with $c$ independent of $r$ and $n$. This is a contradiction. So $\Vm=\Vp$: \emph{$f$ has no corner at $p$.} A concave function with a derivative at every point of $(0,K)$ has a continuous derivative there; and at the two ends, too, since it is concave and has one-sided derivatives $1$ and $-1$. With Section~\ref{sec:segment} this proves Theorem~\ref{main}.\qed
+
+\hd{Where this breaks without a corner.} If $\Vm=\Vp$, there is no interval $J$: a point cannot be joined to a cell of $rn$ places for as little as $R(rn)$, as every change of direction costs more. Nor does the argument exclude cones as such. In first passage percolation there is one if the smallest weight is so likely that it percolates \cite{DL}, but inside it the variance stays bounded \cite[Section 3.3, crediting Y.~Zhang]{ADH}, and there is no good scale. It is the noise from below, Theorem~B, that forbids the corner here.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\raggedright
+\bibitem{Ar} S.~Armstrong, \emph{Fluctuations and curvature in planar first-passage percolation}, hexagon:2612.02098, 14 December 2026. Written by AI.
+\bibitem{AB} S.~Armstrong, A.~Bou-Rabee, \emph{Geodesics and the limit shape in planar first-passage percolation}, draft of 28 November 2026, repository \texttt{nitromannitol/FPP-Geodesics} on GitHub. Written by AI.
+\bibitem{ADH} A.~Auffinger, M.~Damron, J.~Hanson, \emph{50 years of first passage percolation}, arXiv:1511.03262.
+\bibitem{BGRS} C.~Bahadoran, H.~Guiol, K.~Ravishankar, E.~Saada, \emph{Constructive Euler hydrodynamics for one-dimensional attractive particle systems}, arXiv:1701.07994v1, Proposition 2.1.
+\bibitem{DL} R.~Durrett, T.~M.~Liggett, \emph{The shape of the limit set in Richardson's growth model}, Ann.\ Probab.\ 9 (1981), 186--193.
+\bibitem{JRS} C.~Janjigian, F.~Rassoul-Agha, T.~Sepp\"al\"ainen, \emph{Differentiability of the shape function in the planar corner growth model}, arXiv:2611.33433v1, 24 November 2026, Theorem 2.1 and p.~4.
+\bibitem{KPZ} \emph{Strong KPZ universality for last-passage percolation}, version of 16 December 2026, repository \texttt{nitromannitol/KPZ-universality} on GitHub, Lemma 3.1. Produced with AI agents run by A.~Bou-Rabee, Z.~Yang and L.~Zhang.
+\bibitem{La} S.~Lalley, \emph{Strict convexity of the limit shape in first-passage percolation}, Electron.\ Commun.\ Probab.\ 8 (2003), 135--141.
+\bibitem{M} J.~B.~Martin, \emph{Large tandem queueing networks with blocking}, Queueing Syst.\ 41 (2002), 45--72.
+\bibitem{NP} C.~M.~Newman, M.~S.~T.~Piza, \emph{Divergence of shape fluctuations in two dimensions}, Ann.\ Probab.\ 23 (1995), 977--1005.
+\bibitem{OA} OpenAI, \emph{Strict convexity and differentiability of the planar exponential first-passage limit shape}, 24 September 2026, repository \texttt{openai/math} on GitHub.
+\bibitem{Repo} The SauersML project, repository \texttt{SauersML/group-approximation} on GitHub. Theorem~A: \emph{Order-preserving particles that see only their two neighbours: distances between them stay diffusive at all times, whatever the equilibrium}. Theorem~B: \emph{$K$-exclusion with jumps in one direction: in equilibrium, at every density, the number of particles on $L$ places is as noisy as for independent places, up to a power of $\log L$}.
+\bibitem{S99} T.~Sepp\"al\"ainen, \emph{Existence of hydrodynamics for the totally asymmetric simple $K$-exclusion process}, Ann.\ Probab.\ 27 (1999), 361--415.
+\bibitem{S01} T.~Sepp\"al\"ainen, \emph{Second class particles as microscopic characteristics in totally asymmetric nearest-neighbor $K$-exclusion processes}, Trans.\ Amer.\ Math.\ Soc.\ 353 (2001), 4801--4829, arXiv:math/0009040. Pages are those of the arXiv version.
+\bibitem{Sh} J.~Shunia, \emph{Strict convexity of planar first-passage shapes for absolutely continuous laws}, hexagon:2612.00567, 6 December 2026. Written with AI.
+\end{thebibliography}
+\end{document}
