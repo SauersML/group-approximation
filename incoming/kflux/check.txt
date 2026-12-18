@@ -1,4 +1,0 @@
-# kflux, 2026-12-18T03:12Z: K-exclusion: the flux, the rule for heights, and what it says that a ring is felt
-GroupApproximation.KExclusion.StatementTests GroupApproximation.KExclusion.evenly_evenStart GroupApproximation.KExclusion.evenStart_le GroupApproximation.KExclusion.load_moved
-GroupApproximation.KExclusion.Rule GroupApproximation.KExclusion.after_min GroupApproximation.KExclusion.after_sub_mono GroupApproximation.KExclusion.concaveOn_after GroupApproximation.KExclusion.Admissible.after GroupApproximation.KExclusion.Admissible.after_le_after
-GroupApproximation.KExclusion.Felt GroupApproximation.KExclusion.felt_of_fewer GroupApproximation.KExclusion.felt_of_more
