@@ -5584,6 +5584,8 @@ import GroupApproximation.BieriCentre.Thompson
 import GroupApproximation.BieriCentre.ThompsonMarks
 import GroupApproximation.BieriCentre.ThompsonNice
 import GroupApproximation.BieriCentre.TriFP
+import GroupApproximation.BooneHigman.Metabelian.PureCharPrimeEHighArtinHasseAlg
+import GroupApproximation.BooneHigman.Metabelian.SuslinR2IndDilate
 import GroupApproximation.BooneHigmanLinear.CharZero.K2Found.Relative
 import GroupApproximation.BrinKazhdan.Bessel
 import GroupApproximation.BrinKazhdan.Brick

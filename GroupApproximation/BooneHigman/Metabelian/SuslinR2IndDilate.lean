@@ -57,32 +57,45 @@ theorem suslinR2Ind_comp_dilate {b c : S} (hbc : b * c = 1) (p : S[X]) :
 
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Absorption.suslinR2Ind_comp_dilate
 
+/-- If `ψ ∘ φ = id`, then `φ` and after it `ψ`, applied to all entries, change no matrix. -/
+theorem suslinR2Ind_map_leftInverse {ι R : Type*} [Fintype ι] [DecidableEq ι] [Ring R]
+    (φ ψ : R →+* R) (hψφ : ∀ a, ψ (φ a) = a) (σ : (Matrix ι ι R)ˣ) :
+    elementaryMatrixUnitMap ψ (elementaryMatrixUnitMap φ σ) = σ := by
+  apply Units.ext
+  refine Matrix.ext fun i j ↦ ?_
+  change ψ (φ ((σ : Matrix ι ι R) i j)) = (σ : Matrix ι ι R) i j
+  exact hψφ _
+
+#audit_axioms GroupApproximation.BooneHigman.Metabelian.Absorption.suslinR2Ind_map_leftInverse
+
 /-- **Undoing a ring map with a left inverse.**  If `ψ ∘ φ = id` and `φ(σ)` is elementary,
 then so is `σ`. -/
 theorem suslinR2Ind_mem_of_leftInverse {ι R : Type*} [Fintype ι] [DecidableEq ι] [Ring R]
     (φ ψ : R →+* R) (hψφ : ∀ a, ψ (φ a) = a) (σ : (Matrix ι ι R)ˣ)
     (h : elementaryMatrixUnitMap φ σ ∈ elementaryGroup ι R) : σ ∈ elementaryGroup ι R := by
-  have he : elementaryMatrixUnitMap ψ (elementaryMatrixUnitMap φ σ) = σ := by
-    apply Units.ext
-    refine Matrix.ext fun i j ↦ ?_
-    change ψ (φ ((σ : Matrix ι ι R) i j)) = (σ : Matrix ι ι R) i j
-    exact hψφ _
-  rw [← he]
-  exact elementaryGroup_map_le ψ (Subgroup.mem_map_of_mem _ h)
+  have h1 : elementaryMatrixUnitMap ψ (elementaryMatrixUnitMap φ σ) ∈ elementaryGroup ι R :=
+    elementaryGroup_map_le ψ (Subgroup.mem_map_of_mem (elementaryMatrixUnitMap ψ) h)
+  rwa [suslinR2Ind_map_leftInverse φ ψ hψφ σ] at h1
 
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Absorption.suslinR2Ind_mem_of_leftInverse
 
-set_option maxHeartbeats 1000000 in
+/-- The dilations by `b` and by `c`, with `b c = 1`, as ring maps: one undoes the other. -/
+theorem suslinR2Ind_compRingHom_leftInverse {b c : S} (hbc : b * c = 1) (p : S[X]) :
+    compRingHom (C c * X) (compRingHom (C b * X) p) = p := by
+  rw [coe_compRingHom_apply, coe_compRingHom_apply]
+  exact suslinR2Ind_comp_dilate hbc p
+
+#audit_axioms GroupApproximation.BooneHigman.Metabelian.Absorption.suslinR2Ind_compRingHom_leftInverse
+
 /-- **Undoing a dilation.**  If `b c = 1` and the dilate `σ(b X)` is elementary, then so is
 `σ`. -/
 theorem suslinR2Ind_mem_of_dilate {ι : Type*} [Fintype ι] [DecidableEq ι] {b c : S}
     (hbc : b * c = 1) (σ : (Matrix ι ι S[X])ˣ)
     (h : elementaryMatrixUnitMap (compRingHom (C b * X)) σ ∈ elementaryGroup ι S[X]) :
-    σ ∈ elementaryGroup ι S[X] :=
-  suslinR2Ind_mem_of_leftInverse (compRingHom (C b * X)) (compRingHom (C c * X))
-    (fun p => by
-      rw [coe_compRingHom_apply, coe_compRingHom_apply]
-      exact suslinR2Ind_comp_dilate hbc p) σ h
+    σ ∈ elementaryGroup ι S[X] := by
+  have key := suslinR2Ind_mem_of_leftInverse (ι := ι) (R := S[X]) _ _
+    (suslinR2Ind_compRingHom_leftInverse hbc)
+  exact key σ h
 
 #audit_axioms GroupApproximation.BooneHigman.Metabelian.Absorption.suslinR2Ind_mem_of_dilate
 

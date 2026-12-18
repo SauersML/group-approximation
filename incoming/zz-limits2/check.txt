@@ -1,3 +1,0 @@
-# zz-limits2, 2026-12-18T02:10Z: Finite commutative algebras from function spaces, and undoing a dilation: the proofs without raised limits
-GroupApproximation.BooneHigman.Metabelian.PureCharPrimeEHighArtinHasseAlg GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_conjB GroupApproximation.BooneHigman.Metabelian.Coprimary.eHighArtinHasse_exists_units_of_polyFun
-GroupApproximation.BooneHigman.Metabelian.SuslinR2IndDilate GroupApproximation.BooneHigman.Metabelian.Absorption.suslinR2Ind_mem_of_dilate
