@@ -8259,6 +8259,15 @@ import GroupApproximation.KExclusion.Apart.TypicalPlace
 import GroupApproximation.KExclusion.Apart.Untypical
 import GroupApproximation.KExclusion.Apart.Visits
 import GroupApproximation.KExclusion.Bend
+import GroupApproximation.KExclusion.Both.Down
+import GroupApproximation.KExclusion.Both.Leap
+import GroupApproximation.KExclusion.Both.Loops
+import GroupApproximation.KExclusion.Both.Main
+import GroupApproximation.KExclusion.Both.Moments
+import GroupApproximation.KExclusion.Both.Rows
+import GroupApproximation.KExclusion.Both.Start
+import GroupApproximation.KExclusion.Both.Statement
+import GroupApproximation.KExclusion.Both.Time
 import GroupApproximation.KExclusion.Boxes
 import GroupApproximation.KExclusion.Choice
 import GroupApproximation.KExclusion.Concave
