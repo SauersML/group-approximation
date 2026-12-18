@@ -1,2 +1,0 @@
-# strict-cover, 2026-12-18T01:21Z: A strict cup product can be recognized on a cover of the nerve
-GroupApproximation.StrictCat.Poly.StrictCupOfCover Simpson.SSSet.TrivFib.exists_eq_δ_of_cover Simpson.strictCup_of_cohomologous Simpson.strictCup_of_cover

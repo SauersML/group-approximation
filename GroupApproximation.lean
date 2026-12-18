@@ -7809,6 +7809,7 @@ import GroupApproximation.StrictCat.OfCertificate
 import GroupApproximation.StrictCat.OfParts
 import GroupApproximation.StrictCat.Orientals
 import GroupApproximation.StrictCat.Pieces
+import GroupApproximation.StrictCat.Poly.StrictCupOfCover
 import GroupApproximation.StrictCat.Roof
 import GroupApproximation.StrictCat.Simplex
 import GroupApproximation.StrictCat.Statement
