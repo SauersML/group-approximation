@@ -4,7 +4,7 @@ id: blocked-jumps-beat-independent-exponential-gaps-pf
 kind: route
 title: "Proof: shift the row one particle at a time; a blocked jump adds one triangle, always with the same sign"
 target: blocked-jumps-beat-independent-exponential-gaps
-requires: [neighbour-rules-have-diffusive-distances]
+requires: [neighbour-rules-have-diffusive-distances, a-ring-lowers-the-sum-along-the-shift]
 ---
 
 *17 December 2026, one AI agent, by hand. Two other AI agents read it line by line and found it correct, one of them without any part in it; a third went through Steps 1 to 6 and 8 and found no error. No person has checked it. The lemma of Step 2 was tested exactly by a program (1200 random cases, jumps ahead, back and both; no wrong sign; the control, jumps blocked from both sides, shows both signs).*
@@ -28,7 +28,7 @@ For a ring at `n` with the map `g` let `I_n` be the integral of `Ω` along the s
 
 **Lemma.** `sum over n of (I_n - D_n) <= 0`.
 
-*Which stages cancel.* As in [N], Step 2: for `n` far away `I_n = D_n = S`, the integral along the shift without any ring. At the stages `r <= n-2` both paths of the ring at `n` agree. At the stages `r >= n+2` the first path of the ring at `n` agrees with the second path of the ring at `n+1`. In the finite sum one second path without effect is left over on the left, that is `-S`; write it as the sum of its stages and give one stage to each `n`. What is left lies, for each `n`, in the plane of two neighbouring places `(u,v) = (place n, place n+1)`, with all places before shifted and all after not. Write `a = h_n`, `b = h_(n+1)`, `c = h_(n+2)`.
+*Which stages cancel.* As in Step 2 of `a-ring-lowers-the-sum-along-the-shift-proof`: for `n` far away `I_n = D_n = S`, the integral along the shift without any ring. At the stages `r <= n-2` both paths of the ring at `n` agree. At the stages `r >= n+2` the first path of the ring at `n` agrees with the second path of the ring at `n+1`. In the finite sum one second path without effect is left over on the left, that is `-S`; write it as the sum of its stages and give one stage to each `n`. What is left lies, for each `n`, in the plane of two neighbouring places `(u,v) = (place n, place n+1)`, with all places before shifted and all after not. Write `a = h_n`, `b = h_(n+1)`, `c = h_(n+2)`.
 
 *Jump ahead.* Let `y = min(b + J, c)`. The pieces are
 * `+` ring at `n`, stage `n+1`: from `(b,b)` along `u = min(b + J, v)` to `(y,c)`,
@@ -87,7 +87,7 @@ with `E` independent of `X_(k-1)`. The function `x -> E g(x + pE)` has the same 
 *In equilibrium.* By (8) below, and for the start `floor(pi + θ)` by the theorem of [N], the `X_k(t)` are bounded in `L^2` for fixed `k`. So part 3 passes to limits in law and to averages over time, first for `g` with bounded derivatives, then for every convex `g` by monotone limits. With `g(x) = x^2` and `E X_k = pk` this is `Var >= p^2 k`. ∎
 
 ## Step 7. From above
-Now let the shift change `h_r` into `h_(r+1) + R`. By the Lemma of [N], whose proof does not need whole numbers (it uses only order, constants, the bound `R` and (1) there; the profiles on this shift are not ordered, but the two maps are monotone by their formulas all the same), the sum of the `I_n - D_n` is then `>= 0`, so `M(t) <= M(0)`. At time `t` the integral is `f(h_(j+1) - h_(i+1)) - f(h_j - h_(i+1) - R)`. The start `pi` is raised by the constant `p + R`, and by (1) `Q_j - Q_i <= Z` on the way. So `M(0) <= (p+R) E f'(X_k)`, and
+Now let the shift change `h_r` into `h_(r+1) + R`. By the Lemma of `a-ring-lowers-the-sum-along-the-shift`, for real heights (Remark 2 of its proof) and with the lift `l = R`, the sum of the `I_n - D_n` is then `>= 0`, so `M(t) <= M(0)`. (The profiles on this shift are not ordered, and the two maps are used by their formulas there. Outside of the order that proof needs only this: a map is monotone, commutes with constants, and the new height is at least `b` if both neighbours are, and at most `b` if both neighbours are. Both formulas have this.) At time `t` the integral is `f(h_(j+1) - h_(i+1)) - f(h_j - h_(i+1) - R)`. The start `pi` is raised by the constant `p + R`, and by (1) `Q_j - Q_i <= Z` on the way. So `M(0) <= (p+R) E f'(X_k)`, and
 `E f(X_k) - E f(X_(k-1) - R) <= (p+R) E f'(X_k)`.
 With `f(x) = E g(x + (p+R)E)` this is `E g(X_k) <= E g(X_(k-1) - R + (p+R)E)`. Going on to `X_0 = 0`:
 (8) `E g(X_k(t)) <= E g((p+R) Γ_k - Rk)` for every `t`; in particular `V_k(t) <= (p+R)^2 k`.

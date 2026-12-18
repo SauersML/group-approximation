@@ -37,4 +37,6 @@ The example with `P(J >= m) = a^m` was checked by hand for this review. The rate
 ## Names and versions on main
 
 - `blocked-jumps-beat-independent-exponential-gaps`: sha256 `a542bb751246a999f376032ed7831e05f5d102c82417627396c7292031e84c5a`
-- `blocked-jumps-beat-independent-exponential-gaps-pf`: sha256 `d08c5a732aa77236ad3a8c82aef3e5d9fec0d623296b07fe6c55dabe4ec47f35`
+- `blocked-jumps-beat-independent-exponential-gaps-pf`: sha256 `6de46642a92550d03626ddca6ceca7b7fed8e6d9c39444f69332655c691ee9f0`
+
+On 18 December 2026 the Lemma in Step 2 of `neighbour-rules-have-diffusive-distances-proof` got a page of its own, `a-ring-lowers-the-sum-along-the-shift`, with a shorter proof, and Step 2 now quotes it; `blocked-jumps-beat-independent-exponential-gaps-pf` quotes it, too, for real heights. The statements of the theorems were not changed. This reviewer read these pages, as far as they are listed here, with the first proof of the Lemma, and has not read the changed lines or the new proof, unless it says so above.

@@ -114,7 +114,9 @@ The checksums at the top are those of the version that was read. Proposals 1 to 
 
 ## Names and versions on main
 
-- `neighbour-rules-have-diffusive-distances-proof`: sha256 `0b0594c2871c5204e5f54038c4f2c57c46362977e1afd51062fd4ea532143029`
-- `neighbour-rules-have-diffusive-distances`: sha256 `0b38200b2f21630552ff9b141f9026fdd92ebb6879e28d531c838d4e6d4777f5`
+- `neighbour-rules-have-diffusive-distances-proof`: sha256 `7f4d3890b7ea1e9f386593ab932f42171787b813cabc41f2e1a35f4e0f3b7479`
+- `neighbour-rules-have-diffusive-distances`: sha256 `e7d9e46a1345857471d13e0e50e026815a599f14a3e941556214bc3c6d1ed3c2`
 
 Later on 17 December 2026 one more credit was added to the section "What was known" of the claim page, which this reviewer has not read.
+
+On 18 December 2026 the Lemma in Step 2 of `neighbour-rules-have-diffusive-distances-proof` got a page of its own, `a-ring-lowers-the-sum-along-the-shift`, with a shorter proof, and Step 2 now quotes it; `blocked-jumps-beat-independent-exponential-gaps-pf` quotes it, too, for real heights. The statements of the theorems were not changed. This reviewer read these pages, as far as they are listed here, with the first proof of the Lemma, and has not read the changed lines or the new proof, unless it says so above.

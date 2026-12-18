@@ -47,6 +47,8 @@ The checksums at the top are those of the version that both readers read. In the
 ## Names and versions on main
 
 - `blocked-jumps-beat-independent-exponential-gaps`: sha256 `a542bb751246a999f376032ed7831e05f5d102c82417627396c7292031e84c5a`
-- `blocked-jumps-beat-independent-exponential-gaps-pf`: sha256 `d08c5a732aa77236ad3a8c82aef3e5d9fec0d623296b07fe6c55dabe4ec47f35`
+- `blocked-jumps-beat-independent-exponential-gaps-pf`: sha256 `6de46642a92550d03626ddca6ceca7b7fed8e6d9c39444f69332655c691ee9f0`
 
 Later on 17 December 2026 another reader, ref-machines, found that one sentence of the theorem was false, and both readings above had let it pass: for whole numbers `J` and the start `floor(pi + θ)` the claim page had all three parts, but only part 3 holds there. The page now says so and gives the counterexample. The theorem for the start `pi` and the steps of its proof are the same; Steps 5 to 8 got a few explanations, and the claim page got more credits. The readers above have not compared the new version.
+
+On 18 December 2026 the Lemma in Step 2 of `neighbour-rules-have-diffusive-distances-proof` got a page of its own, `a-ring-lowers-the-sum-along-the-shift`, with a shorter proof, and Step 2 now quotes it; `blocked-jumps-beat-independent-exponential-gaps-pf` quotes it, too, for real heights. The statements of the theorems were not changed. This reviewer read these pages, as far as they are listed here, with the first proof of the Lemma, and has not read the changed lines or the new proof, unless it says so above.
