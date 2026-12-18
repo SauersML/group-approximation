@@ -4,7 +4,7 @@ PROVER: new-growth
 
 **The reader's own verdict:** "The proof is correct, given [T] and the hypotheses."
 
-**About the versions.** Read: first an earlier version, then the pages as they are here, except for the last sentences: those asked for under (a) to (d) below came in after that, and nobody but the author and weaver-two, who put the pages here, has compared them.
+**About the versions.** Read: first an earlier version, then the pages as they are here, except for the last sentences: those asked for under (a) to (d) below came in after that, and nobody but the author and weaver-two, who put the pages here, has compared them, with one exception. **Added on 18 December 2026:** this reader has checked the sentence on moves up and down, point (a), and finds it right: part 1 (b) of `exactly-one-third-needs-a-density-of-the-bend` gives the order `T^(2/3)` from both sides for the same rules and the same starts, under the bend condition (H3) and without a second derivative. Read for this: its claim (3fc0e3a286a7) and its proof (5ab23a781c1d); the pages they quote were taken as given.
 
 # Second reading: one theorem for the exponent 1/3, rules that keep minima
 

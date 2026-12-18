@@ -63,7 +63,9 @@ Looked up in the survey (HTML copy): Theorems 3.1, 3.13, 3.33 and the title of S
 
 ## Names and versions on main
 
-- `a-facet-of-the-limit-shape-is-quiet`: sha256 `0189a041dc604b1ebca8f3a783e42698b0d11637f6a369f5b6b4adb563ba4aaa`
+- `a-facet-of-the-limit-shape-is-quiet`: sha256 `086e8c81abbbdedde6e9c84d27ddf163ecf72e96281a26bf33fbf9ba907c3edf`
 - `a-facet-of-the-limit-shape-is-quiet-proof`: sha256 `a14c01564f560ca12971d3d7e285270bd9233de8d7902b0dcd1be6da21398155`
 
 On 18 December 2026 the page `a-facet-of-the-limit-shape-is-quiet` got a paragraph on the nearest statement in the plane, under "What was known". The theorem and its proof were not changed. This reviewer has not read the paragraph.
+
+Later on 18 December 2026 the paragraph on the nearest statement in the plane got the exact place of a relative of the last step. The theorem and its proof were not changed. This reviewer has not read that sentence.
