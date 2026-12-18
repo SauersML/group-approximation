@@ -1,0 +1,354 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    The cold Ising model on the torus: polynomial time from a random ground state
+  description: >-
+    R. Gheissari and A. Sinclair (arXiv:2106.11296, 2021) study the Glauber
+    dynamics of the Ising model on the torus, started from all plus or all minus
+    with probability 1/2 each. At every temperature below the critical one they
+    bound the mixing time from this start by a quasi-polynomial in dimension three
+    and higher, and they name as an open problem (section 1.4) to improve this to
+    a polynomial. T. Helmuth, W. Perkins and G. Regts (arXiv:1806.11548, 2018,
+    section 7.3 of version 4) pose a wider problem about the same start, for the
+    Potts model and the hard-core model.
+
+    Compared theorem one gives a polynomial bound at low temperature, in every
+    dimension d at least 2: on the torus (Z/n)^d the law is within eps of the
+    equilibrium at all times from (n/eps)^c on, for all large n and all eps
+    between exp(-a n) and 1. The exponent c depends on d alone, and a > 0 may
+    depend on the temperature. Compared theorem two is about the box of side L
+    with plus outside, started from all plus: the law is within L^(-K) of the
+    equilibrium at all times from L^(33 d + 12 K + 14) on, if b is at least
+    2 log(128 d^2).
+    Compared theorem three is about a flat interface in dimension three, the box
+    with minus outside below the height 0 and plus outside from the height 0 on:
+    a weak Poincare inequality with the factor L^(c b) and the error L^(-60). It
+    is not the answer to a printed question.
+
+    The dynamics from all plus lies above the equilibrium, and below a process
+    that starts with all spins frozen at plus and frees them one at a time. Each
+    equilibrium on the way is a warm start for the next one, and each has a weak
+    Poincare inequality, which comes from removing contours one at a time. On the
+    torus the equilibrium conditioned on its plus phase takes the place of the
+    equilibrium as the bound from below, and the box with plus outside gives the
+    bound from above.
+
+    The theorems need low temperature. They do not reach the critical temperature,
+    give no bound N^(1+o(1)) for N sites, and say nothing about other starts. In
+    dimension two more is known. Other algorithms sample this model in polynomial
+    time; the theorems here are about the dynamics that updates one spin at a
+    time.
+
+    The proofs use only the axioms propext, Classical.choice and Quot.sound. AI
+    agents, directed by Sauers, found the argument and wrote the Lean proof and
+    this text. No human expert has reviewed it.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.PR, math-ph, cs.DS]
+  msc2020: [60K35, 82C20, 60J27, 68W20]
+
+# This list is for a question answered here for the first time: one entry with
+# `type: original-proof` and `relationship: other`, every other entry
+# `background` or `other`. If the result was published before, delete the
+# original-proof entry and give the source `formalizes`, `adapts` or
+# `independently-proves` instead. The two forms cannot be mixed.
+sources:
+  - title: "Polynomial bounds for the Glauber dynamics of the cold Ising model from a random ground state"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof and wrote the prose, under the
+          author's direction
+    note: >-
+      The Lean proofs for Lean 4.32.0 are in the public repository SauersML/group-approximation since 17 December 2026:
+      the theorem on the box since 20:39 UTC (commit 8d06dd2f4), the one on the flat interface since 21:05 UTC
+      (commit 60c03b558) and the one on the torus since 21:49 UTC (commit 74fc304dc08).
+      Two searches by different AI agents on 17 December 2026. Places: arXiv,
+      the web, DataCite with Zenodo, GitHub, Semantic Scholar and OpenCitations, and the papers citing
+      arXiv:2106.11296, arXiv:2507.10976 and arXiv:2611.31180. Topics: Ising dynamics from all plus,
+      from a ground state and from warm starts, contours and polymers, weak
+      Poincare inequalities, plus boundary. No earlier proof of a polynomial bound
+      in dimension three or higher was found for this dynamics, on the torus or in the box. The first version
+      of arXiv:2106.11296 stated stronger bounds: Theorem 1.1 for the torus, which version 2 replaced, and Theorem 1.5 for
+      the box with plus outside, which is not in the later versions. Not searched: MathSciNet and Google Scholar. MathOverflow,
+      zbMATH and a word search at OpenAlex are still to be done.
+
+  - title: "Low-temperature Ising dynamics with random initializations"
+    authors: ["Reza Gheissari", "Alistair Sinclair"]
+    year: "2021"
+    type: paper
+    id: "https://arxiv.org/abs/2106.11296"
+    location: "version 4, section 1.4, first open problem; section 1.1; Theorems 1.1 and 3.1; Remark 3.6; version 1, Theorems 1.1 and 1.5"
+    relationship: background
+    note: >-
+      The question, in print since version 2 (13 September 2021): "The most immediate such extension is of course improving the
+      quasi-polynomial bounds of Theorem 1.1 in d≥3 to polynomial, or even
+      N^{1+o(1)} bounds." The plan of the proof for the torus is due to this paper (section 1.1): a phase that is hard to
+      leave, weak spatial mixing within the phase, comparison with a small box with plus outside, and the equilibrium as
+      almost the mean of the two phases. For the box its Theorem 3.1 needs only a bound from all plus.
+      At low temperature its Remark 3.6 has the bound
+      exp(C (log N)^(d-2) log log N). Version 1 (June 2021) stated order N log N for the torus from this
+      start (Theorem 1.1) and for the box with plus outside from all plus (Theorem 1.5, for d at least 3
+      at low temperature); the first was replaced in version 2, and the second is not in the later versions.
+
+  - title: "Algorithmic Pirogov-Sinai theory"
+    authors: ["Tyler Helmuth", "Will Perkins", "Guus Regts"]
+    year: "2018"
+    type: paper
+    id: "https://arxiv.org/abs/1806.11548"
+    location: "version 4 (2023), section 7.3; Theorems 1.2 and 1.3"
+    relationship: background
+    note: >-
+      The wider problem: "Open Problem. Prove that the above algorithm is an
+      efficient sampling algorithm for the Potts model below the critical
+      temperature or the hard-core model at sufficiently high fugacity." The
+      algorithm picks a ground state at random and runs the Glauber dynamics from
+      it. The paper also has other algorithms that sample these models in
+      polynomial time at low temperature.
+
+  - title: "Algorithms for #BIS-hard problems on expander graphs"
+    authors: ["Matthew Jenssen", "Peter Keevash", "Will Perkins"]
+    year: "2018"
+    type: paper
+    id: "https://arxiv.org/abs/1807.04804"
+    location: "page 32"
+    relationship: background
+    note: "Leaves the start from a ground state as an open problem for the hard-core model on bipartite expander graphs."
+
+  - title: "Fast algorithms at low temperatures via Markov chains"
+    authors: ["Zongchen Chen", "Andreas Galanis", "Leslie Ann Goldberg", "Will Perkins", "James Stewart", "Eric Vigoda"]
+    year: "2019"
+    type: paper
+    id: "https://arxiv.org/abs/1901.06653"
+    location: "pages 7 and 8; sections 5.1 to 5.3"
+    relationship: background
+    note: >-
+      Names the start from a ground state as future work. Its comparison of a chain on polymers with single updates,
+      for expander graphs, is a model for the step from contours back to single spins.
+
+  - title: "Randomised algorithms for low temperature spin systems"
+    authors: ["James Stewart"]
+    year: "2022"
+    type: other
+    location: "thesis, Oxford, Theorem 7.2.4 and section 8.3"
+    relationship: background
+    note: >-
+      A Markov chain for Z^d with one colour outside that samples in polynomial time at low temperature. It adds and
+      removes whole contours, so it is another chain. Section 8.3 has the open problem again. Read in part.
+
+  - title: "Rapid mixing beyond worst-case initialisation"
+    authors: ["P. Smolarova"]
+    year: "2026"
+    type: other
+    id: "https://doi.org/10.5287/ora-6r9mxqbob"
+    location: "thesis, Oxford, Theorem 1.5 and Section 3.1.3"
+    relationship: background
+    note: >-
+      Turns the method of Gheissari and Sinclair into a general criterion for monotone models: a phase that is hard to
+      leave, fast mixing in small regions and weak spatial mixing within the phase. The proof for the torus has this
+      form. The thesis applies the criterion to random graphs.
+
+  - title: "Rapid mixing for Gibbs states within a logical sector: a dynamical view of self-correcting quantum memories"
+    authors: ["Thiago Bergamaschi", "Reza Gheissari", "Yunchao Liu"]
+    year: "2025"
+    type: preprint
+    id: "https://arxiv.org/abs/2507.10976"
+    location: "Theorems 1.7 and 7.8"
+    relationship: background
+    note: "From a ground state, a dynamics that updates blocks of polylogarithmic size mixes in polylogarithmic time."
+
+  - title: "Loss network representation of Peierls contours"
+    authors: ["Roberto Fernández", "Pablo A. Ferrari", "Nancy L. Garcia"]
+    year: "2001"
+    type: paper
+    id: "https://arxiv.org/abs/math/9806131"
+    location: "Ann. Probab. 29 (2001), 902-937"
+    relationship: background
+    note: "A process in which contours appear and vanish, with exponential convergence to its equilibrium."
+
+  - title: "On the mixing time of the 2D stochastic Ising model with \"plus\" boundary conditions at low temperature"
+    authors: ["Fabio Martinelli", "Fabio Lucio Toninelli"]
+    year: "2010"
+    type: paper
+    id: "https://arxiv.org/abs/0905.3040"
+    location: "arXiv version 2, Corollary 1.9; printed in Comm. Math. Phys. 297 (2010), 175-213"
+    relationship: background
+    note: >-
+      Dimension two, low temperature, the box with plus outside, started from all plus: convergence after the time
+      exp(c (log L)^epsilon), for every epsilon > 0. In dimension two the box theorem here adds only the explicit range
+      of b and the rate L^(-K).
+
+  - title: "Polynomial mixing for 2D Ising with plus boundary conditions"
+    authors: ["Shirshendu Ganguly", "Reza Gheissari"]
+    year: "2026"
+    type: paper
+    id: "https://arxiv.org/abs/2611.31180"
+    location: "Theorem 1.1, Lemmas 3.2 and 3.9"
+    relationship: background
+    note: >-
+      Dimension two, at every temperature below the critical one. The plan of the
+      proof for the box is that of Lemma 3.9: the sites are added one by one, and
+      each step uses a weak Poincare inequality.
+
+  - title: "A lower bound on the spectral gap of the 3-dimensional stochastic Ising models"
+    authors: ["Nobuaki Sugimine"]
+    year: "2002"
+    type: paper
+    location: "J. Math. Kyoto Univ. 42 (2002), 751-788, Theorem 1.1"
+    relationship: background
+    note: >-
+      The best bound found for the worst start with plus outside: the spectral gap is at
+      least exp(-C L^(d-2) (log L)^2) up to a constant factor, at low temperature. Read in part.
+
+  - title: "Dynamics of (2+1)-dimensional SOS surfaces above a wall: Slow mixing induced by entropic repulsion"
+    authors: ["Pietro Caputo", "Eyal Lubetzky", "Fabio Martinelli", "Allan Sly", "Fabio Lucio Toninelli"]
+    year: "2014"
+    type: paper
+    id: "https://arxiv.org/abs/1205.6884"
+    location: "Theorem 3; printed in Ann. Probab. 42 (2014), 1516-1589"
+    relationship: background
+    note: >-
+      For the SOS surface, a simpler model of an interface in dimension three: without a floor and at low temperature the
+      mixing time from the worst start is at most exp(L^(1/2+o(1))), and a polynomial is expected. The theorem on the flat
+      interface is about the Ising model and has an error term, so it does not answer that.
+
+  - title: "Gibbs state describing coexistence of phases for a three-dimensional Ising model"
+    authors: ["Roland L. Dobrushin"]
+    year: "1972"
+    type: paper
+    location: "Theory of Probability and its Applications 17, 582-600"
+    relationship: background
+    note: >-
+      Walls, their groups, and the proof that the interface is flat at low temperature in dimension three. The theorem on
+      the flat interface describes the interface in this way. Not opened for this text.
+
+  - title: "Cluster expansion for abstract polymer models"
+    authors: ["Roman Kotecký", "David Preiss"]
+    year: "1986"
+    type: paper
+    location: "Communications in Mathematical Physics 103, 491-498"
+    relationship: background
+    note: "The condition for the cluster expansion used for the interface has this form. Not opened for this text."
+
+  - title: "Geometric bounds for eigenvalues of Markov chains"
+    authors: ["Persi Diaconis", "Daniel Stroock"]
+    year: "1991"
+    type: paper
+    location: "Annals of Applied Probability 1, 36-61"
+    relationship: background
+    note: "Comparison along paths, used for the interface. Not opened for this text."
+
+  - title: "On Ising's model of ferromagnetism"
+    authors: ["Rudolf Peierls"]
+    year: "1936"
+    type: paper
+    location: "Proceedings of the Cambridge Philosophical Society 32"
+    relationship: background
+    note: "Contours and the bound for long ones. Not opened for this text."
+
+  - title: "Weak Poincaré inequalities and L2-convergence rates of Markov semigroups"
+    authors: ["Michael Röckner", "Feng-Yu Wang"]
+    year: "2001"
+    type: paper
+    location: "Journal of Functional Analysis 185"
+    relationship: background
+    note: "Weak Poincaré inequalities. Not opened for this text."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The Challenge states the bound for the torus, started from all plus or all
+    minus with probability 1/2 each, the bound for the box with plus outside,
+    started from all plus, and a weak Poincaré inequality for a flat interface in
+    dimension three. Compiled with Lean and Mathlib 4.37.0 on 18 December 2026 (01:00 UTC); the comparison of Challenge and
+    Solution, the axioms and all proofs in Lean's kernel were checked in the same run. All three are proved in full, with no assumption beyond
+    those in the statements. The Challenge lists what the theorems do not say:
+    they need low temperature, the first two are about these starts only, the
+    third has an error term and gives no spectral gap, and time is continuous.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ColdIsingPlusStart.torus_random_start
+      file: ColdIsingPlusStart/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-cold-ising-plus-start.json
+    - declaration: ColdIsingPlusStart.plus_start
+      file: ColdIsingPlusStart/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-cold-ising-plus-start.json
+    - declaration: ColdIsingPlusStart.flat_interface
+      file: ColdIsingPlusStart/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-cold-ising-plus-start.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument and wrote the Lean proof and the text. Sauers
+    directed the work. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    Gheissari and Sinclair ask for a polynomial bound in dimension three and
+    higher at every temperature below the critical one; the theorem has it at low
+    temperature. They also ask for N^(1+o(1)), which is not proved here. Time is
+    continuous, with one update per site and unit of time on average; their
+    Theorem 1.1 counts single updates, which gives a further factor of about the
+    number of sites. Of the problem of Helmuth, Perkins and Regts the theorem
+    covers the Potts model with two spins, on the torus, at low temperature, for
+    errors not below exp(-a n).
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    An AI agent that had no part in the proof compared the Lean statements with
+    the printed questions. The finished package has not been reviewed yet. No human
+    expert has reviewed this work.
+
+alignment:
+  namespace: ColdIsingPlusStart
+  statements:
+    - source: "arXiv:2106.11296v4, section 1.4, first open problem; arXiv:1806.11548v4, section 7.3"
+      lean: ColdIsingPlusStart.torus_random_start
+      module: ColdIsingPlusStart.Challenge
+      status: "proved"
+      note: "The answer polynomial at low temperature, for errors not below exp(-a n)."
+    - source: "The box with plus outside, started from all plus; for dimension two see arXiv:0905.3040, Corollary 1.9, and arXiv:2611.31180, Lemma 3.9"
+      lean: ColdIsingPlusStart.plus_start
+      module: ColdIsingPlusStart.Challenge
+      status: "proved"
+      note: "In every dimension at least 2, at low temperature. The exponent does not depend on the temperature. A stronger bound was stated in version 1 of arXiv:2106.11296 (Theorem 1.5) and is not in the later versions."
+    - source: "A flat interface in dimension three; not a printed question"
+      lean: ColdIsingPlusStart.flat_interface
+      module: ColdIsingPlusStart.Challenge
+      status: "proved"
+      note: "A weak Poincaré inequality with one fixed error."
+
+acknowledgements: >-
+  The questions are due to R. Gheissari and A. Sinclair and to T. Helmuth,
+  W. Perkins and G. Regts; M. Jenssen, P. Keevash and W. Perkins, and Z. Chen, A. Galanis, L. A. Goldberg, W. Perkins,
+  J. Stewart and E. Vigoda, ask about the same start for other models. R. Fernández, P. A. Ferrari and N. L. Garcia studied
+  contours that appear and vanish, and Chen and others the comparison with single updates. The plan of the proof for the torus is due to
+  Gheissari and Sinclair, and the plan of adding the sites one by one with a weak
+  Poincaré inequality to S. Ganguly and R. Gheissari. Contours go back to
+  R. Peierls, and walls and their groups to R. L. Dobrushin. The proof uses the contraction method of M.-F. Chen, the path
+  coupling of R. Bubley and M. Dyer, the weak Poincaré inequalities of M. Röckner
+  and F.-Y. Wang, the condition of R. Kotecký and D. Preiss for the cluster expansion, the comparison along paths
+  of M. Jerrum and A. Sinclair and of P. Diaconis and D. Stroock, and the inequalities of C. Fortuin, P. Kasteleyn and
+  J. Ginibre and of R. Holley. Built on Lean 4 and Mathlib, with the work of
+  all their contributors. We claim no approval by anybody cited here.
