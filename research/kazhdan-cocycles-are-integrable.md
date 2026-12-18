@@ -9,7 +9,7 @@ distinct_from:
   random-bending-leaves-no-rate: "That is the opposite behaviour, for groups that split over an amenable subgroup with infinite centre, with a vertex group that is not amenable, such as surface groups."
 ---
 
-**Status, 2026-12-16.** AI proof, AI review: a second AI agent, started by the author for this purpose and asked to look for an error, has read the proof line by line and found it correct; its additions are worked in. Two more AI readers have since read it from the beginning and found it correct. No human expert has read it, and nothing is formalized.
+**Status, 2026-12-17.** AI proof, AI review: a second AI agent, started by the author for this purpose and asked to look for an error, has read the proof line by line and found it correct; its additions are worked in. Two more AI readers have since read it from the beginning and found it correct. No human expert has read it. In Lean, with no `sorry` and only the three standard axioms, are the theorem with an exponent `p > 1` that depends only on `G`, but without the common bound `C` and without the range `p < p_G/2` (`integrabilityStatement` in `GroupApproximation/Taut/Integrable/Final.lean`), and the corollary with `L^1` in place of `L^p` (`kazhdanStatement` there).
 
 **In plain words.** Many theorems about groups that share their orbits need an extra assumption: on average, points must not be moved too far. For a group with Kazhdan's property (T) and a hyperbolic target a weak form of this assumption, `L^p` for some `p > 1`, holds automatically. If the moves look longer, they were only described in bad coordinates.
 
