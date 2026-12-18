@@ -23,9 +23,10 @@ is needed, and that the rate is convex and homogeneous becomes two short stateme
 * `rate_mul`: the rate is homogeneous.
 * `rate_eq_zero`: prices above the typical one are not rare.
 
-The rate is the function `I` of the page `k-exclusion-is-rough-at-every-density-proof` of this
-repository, Section 3.  The limits are those of Fekete's lemma.
--/
+In other coordinates the rate is the function `I` of Section 3 of the page
+`k-exclusion-is-rough-at-every-density-proof` of this repository: if `G v` is the typical price for
+a unit of time in the direction `v`, then `rate a b n y s = n * I (y / n, G (y / n) - s / n)`.  The
+limits are those of Fekete's lemma.-/
 
 set_option autoImplicit false
 
@@ -168,7 +169,9 @@ theorem lowProb_pos (ha : 0 ≤ a) (hb : 0 ≤ b) (n : ℕ) (hs : toll a b 0 y <
 /-! ### The rarity -/
 
 /-- Minus the logarithm of the probability that the price from `0` to `y` in the time `n` is below
-`s`. -/
+`s`.  If `s` is at most the price of the steps, `toll a b 0 y`, this probability is `0`, and by the
+convention `log 0 = 0` the rarity and the rate are `0`, too.  So the theorems ask for
+`toll a b 0 y < s`. -/
 noncomputable def rarity (a b : ℝ) (n : ℕ) (y : ℤ) (s : ℝ) : ℝ :=
   -Real.log (lowProb a b n y s)
 

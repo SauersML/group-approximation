@@ -71,7 +71,9 @@ theorem measurableSet_crosses (K p : ℝ) (l : ℤ) (k m r : ℕ) (h : ℝ) (β 
   have h2 := (measurableSet_isBorder K p l k β).inter h1
   convert h2 using 1
   ext q
-  exact ⟨fun h3 ↦ ⟨h3.1, Set.mem_iUnion.2 h3.2⟩, fun h3 ↦ ⟨h3.1, Set.mem_iUnion.1 h3.2⟩⟩
+  refine ⟨fun h3 ↦ ⟨h3.1, Set.mem_iUnion.2 h3.2⟩, fun h3 ↦ ?_⟩
+  obtain ⟨w, hw⟩ := Set.mem_iUnion.1 h3.2
+  exact ⟨h3.1, w, hw⟩
 
 theorem measurableSet_contactAt (K p : ℝ) (l : ℤ) (c : ℝ) (N : ℕ) (h : ℝ) (k : ℕ) (β : ℤ) :
     MeasurableSet {ω : Blocks | ContactAt K p ω l c N h k β} := by

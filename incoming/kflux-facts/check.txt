@@ -1,5 +1,8 @@
-# kflux-facts, 2026-12-18T08:55Z: K-exclusion: a best way that turns at a good place waits before the turn; so fresh silent places near the first meeting of two families make rows rougher
+# kflux-facts, 2026-12-18T09:10Z: K-exclusion: a best way that turns at a good place waits before the turn; so fresh silent places near the first meeting of two families make rows rougher
 GroupApproximation.KExclusion.Price.Turning GroupApproximation.KExclusion.Price.Shape.turn GroupApproximation.KExclusion.Price.exists_turning GroupApproximation.KExclusion.Price.exists_slow
+GroupApproximation.KExclusion.Price.Large GroupApproximation.KExclusion.Price.eventually_meetsWell GroupApproximation.KExclusion.Price.tendsto_integral_min GroupApproximation.KExclusion.Price.tendsto_meetsWell
 GroupApproximation.KExclusion.Noisy.Segments GroupApproximation.KExclusion.Noisy.segmented_listed GroupApproximation.KExclusion.Noisy.quiet_listed
+GroupApproximation.KExclusion.Price.Silence GroupApproximation.KExclusion.Price.le_blockLaw_silent GroupApproximation.KExclusion.Price.mul_le_union_inter
 GroupApproximation.KExclusion.Noisy.Handicaps GroupApproximation.KExclusion.Noisy.integral_sq_add_le
+GroupApproximation.KExclusion.Noisy.Renewed GroupApproximation.KExclusion.Noisy.integral_lowest_new
 GroupApproximation.KExclusion.Noisy.Pathwise GroupApproximation.KExclusion.Noisy.exists_gain

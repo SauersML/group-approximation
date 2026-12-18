@@ -144,10 +144,10 @@ theorem Way.exists_spots (w : Way) (u : ℕ) {l : List Spot}
 
 variable {a b : ℝ}
 
-theorem exists_mem_univ (k : ℕ) : ∃ i : ℤ, (i, k) ∈ (univ : Set (ℤ × ℕ)) :=
+theorem exists_time_univ (k : ℕ) : ∃ i : ℤ, (i, k) ∈ (univ : Set (ℤ × ℕ)) :=
   ⟨0, mem_univ _⟩
 
-theorem price_zero (ha : 0 ≤ a) (hb : 0 ≤ b) (ω : Blocks) (u : ℕ) (x y : ℤ) :
+theorem price_univ_zero (ha : 0 ≤ a) (hb : 0 ≤ b) (ω : Blocks) (u : ℕ) (x y : ℤ) :
     price a b univ ω u 0 x y = toll a b x y := by
   unfold price
   rw [cost_zero, ENNReal.toReal_ofReal (toll_nonneg ha hb x y)]
@@ -235,6 +235,24 @@ theorem Route.spots_eq (ρ : Route) : ρ.spots = runSpots ρ.m (List.ofFn ρ.w) 
       exact congrArg (Way.spots (w 0) m ++ ·) (ih (m + 1) fun k ↦ w k.succ)
   exact key ρ.n ρ.m ρ.w
 
+/-- The spots of a row of units lie in these units. -/
+theorem mem_runSpots {s : Spot} (W : List Way) :
+    ∀ u : ℕ, s ∈ runSpots u W → u ≤ s.unit ∧ s.unit < u + W.length := by
+  induction W with
+  | nil =>
+    intro u h
+    simp [runSpots] at h
+  | cons w W ih =>
+    intro u h
+    rw [runSpots_cons] at h
+    rw [List.length_cons]
+    rcases List.mem_append.1 h with h1 | h1
+    · obtain ⟨j, hj⟩ := Way.mem_spots h1
+      have h2 : s.unit = u := congrArg Spot.unit hj
+      omega
+    · have h2 := ih (u + 1) h1
+      omega
+
 /-- **A row of units is cut at a spot.** The spot lies in one of the units. -/
 theorem exists_unit {s : Spot} {l₃ : List Spot} (W : List Way) : ∀ (u : ℕ) (l₁ : List Spot),
     runSpots u W = l₁ ++ s :: l₃ → ∃ (W₁ : List Way) (w : Way) (W₂ : List Way) (m₁ m₃ : List Spot),
@@ -279,10 +297,10 @@ theorem price_le_runSpots (ha : 0 ≤ a) (hb : 0 ≤ b) (ω : Blocks) (y : ℤ) 
     ∀ (u : ℕ) (x : ℤ),
       price a b univ ω u W.length x y ≤ pathPrice a b ω x (runSpots u W) y := by
   induction W with
-  | nil => exact fun u x ↦ (price_zero ha hb ω u x y).le
+  | nil => exact fun u x ↦ (price_univ_zero ha hb ω u x y).le
   | cons w W ih =>
     intro u x
-    have h1 := price_add_le ha hb exists_mem_univ ω u 1 W.length x
+    have h1 := price_add_le ha hb exists_time_univ ω u 1 W.length x
       (lastPlace x (Way.spots w u)) y
     have h2 := price_one_le ha hb ω u x (lastPlace x (Way.spots w u)) w
     have h3 := ih (u + 1) (lastPlace x (Way.spots w u))
@@ -301,8 +319,8 @@ theorem price_le_pathPrice (ha : 0 ≤ a) (hb : 0 ≤ b) (ω : Blocks) (W : List
   have h1 := toll_le_pathPrice a b ω v l x
   have h2 := price_le_runSpots ha hb ω z W u v
   have h3 := toll_le_pathPrice a b ω y l' z
-  have h4 := price_le_toll_add ha hb exists_mem_univ ω u W.length x v y
-  have h5 := price_le_add_toll ha hb exists_mem_univ ω u W.length v z y
+  have h4 := price_le_toll_add ha hb exists_time_univ ω u W.length x v y
+  have h5 := price_le_add_toll ha hb exists_time_univ ω u W.length v z y
   linarith
 
 /-! ### Upper bounds for the best way -/
@@ -318,8 +336,8 @@ theorem price_le_of_near (ha : 0 ≤ a) (hb : 0 ≤ b) (ω : Blocks) {m : ℕ} {
   have e : (W₁ ++ w :: W₂).length = W₁.length + (1 + W₂.length) := by
     rw [List.length_append, List.length_cons, Nat.add_comm 1]
   rw [e, pathPrice_append, ← hv, pathPrice_append, ← hv']
-  have h1 := price_add_le ha hb exists_mem_univ ω m W₁.length (1 + W₂.length) x v y
-  have h2 := price_add_le ha hb exists_mem_univ ω (m + W₁.length) 1 W₂.length v v' y
+  have h1 := price_add_le ha hb exists_time_univ ω m W₁.length (1 + W₂.length) x v y
+  have h2 := price_add_le ha hb exists_time_univ ω (m + W₁.length) 1 W₂.length v v' y
   have h3 := price_le_runSpots ha hb ω v W₁ m x
   have h4 := price_one_le_wait ha hb ω h v v' u z
   have h5 := price_le_runSpots ha hb ω y W₂ (m + W₁.length + 1) v'
@@ -340,13 +358,13 @@ theorem price_le_of_far (ha : 0 ≤ a) (hb : 0 ≤ b) (ω : Blocks) {m k : ℕ} 
     rw [List.length_append, List.length_cons, List.length_append, List.length_cons]
     omega
   rw [e, pathPrice_append, ← hv, pathPrice_append, ← hv']
-  have h1 := price_add_le ha hb exists_mem_univ ω m W₁.length
+  have h1 := price_add_le ha hb exists_time_univ ω m W₁.length
     (1 + (W₂.length + (1 + W₃.length))) x v y
-  have h2 := price_add_le ha hb exists_mem_univ ω (m + W₁.length) 1
+  have h2 := price_add_le ha hb exists_time_univ ω (m + W₁.length) 1
     (W₂.length + (1 + W₃.length)) v u y
-  have h3 := price_add_le ha hb exists_mem_univ ω (m + W₁.length + 1) W₂.length (1 + W₃.length)
+  have h3 := price_add_le ha hb exists_time_univ ω (m + W₁.length + 1) W₂.length (1 + W₃.length)
     u z y
-  have h4 := price_add_le ha hb exists_mem_univ ω (m + W₁.length + 1 + W₂.length) 1 W₃.length
+  have h4 := price_add_le ha hb exists_time_univ ω (m + W₁.length + 1 + W₂.length) 1 W₃.length
     z v' y
   have h5 := price_le_runSpots ha hb ω v W₁ m x
   have g6 : Way.spots w (m + W₁.length) = l₁ ++ l₂ ++ [] := by rw [h, List.append_nil]
@@ -364,7 +382,7 @@ theorem price_le_of_far (ha : 0 ≤ a) (hb : 0 ≤ b) (ω : Blocks) {m k : ℕ} 
 and it pays at least the price of the whole units of time between. -/
 def Piece.Spans (q : Piece) (H : Set (ℤ × ℕ)) (k₁ k₂ : ℕ) : Prop :=
   (q.x, k₁) ∈ H ∧ (q.y, k₂) ∈ H ∧ k₁ ≤ k₂ ∧ ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → ∀ ω : Blocks,
-    price a b univ ω (k₁ + 1) (k₂ - (k₁ + 1)) q.x q.y ≤ q.price a b ω
+    Price.price a b univ ω (k₁ + 1) (k₂ - (k₁ + 1)) q.x q.y ≤ q.price a b ω
 
 /-- The three parts of a route that visits the region `H`: before the first visit, from the first to
 the last visit, and after the last visit. -/
@@ -397,10 +415,12 @@ structure Route.Visit (ρ : Route) (H : Set (ℤ × ℕ)) where
     pathPrice a b ω q.y after ρ.y ≤ ρ.price a b ω
   /-- The best way pays at most the outer parts, the whole units of time between the two visits, and
   the rings at the first and at the last visit. -/
-  price_le : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → ∀ ω : Blocks, price a b univ ω ρ.m ρ.n ρ.x ρ.y ≤
+  price_le : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → ∀ ω : Blocks, Price.price a b univ ω ρ.m ρ.n ρ.x ρ.y ≤
     pathPrice a b ω ρ.x before q.x + ((ω (q.x, k₁)).1 : ℕ) +
-      price a b univ ω (k₁ + 1) (k₂ - (k₁ + 1)) q.x q.y + ((ω (q.y, k₂)).1 : ℕ) +
+      Price.price a b univ ω (k₁ + 1) (k₂ - (k₁ + 1)) q.x q.y + ((ω (q.y, k₂)).1 : ℕ) +
         pathPrice a b ω q.y after ρ.y
+  /-- The part in the middle stays in the units of time from the first to the last visit. -/
+  unit_mem : ∀ s ∈ q.spots, k₁ ≤ s.unit ∧ s.unit ≤ k₂
 
 /-- **Every route that visits a region is cut at its first and at its last visit,** and the part
 between them is compared with whole units of time. -/
@@ -429,18 +449,27 @@ theorem Route.nonempty_visit (ρ : Route) (H : Set (ℤ × ℕ))
     intro c m g1 g2 g3 g4
     have hk : ρ.m + W₁.length - (ρ.m + W₁.length + 1) = 0 := by omega
     refine ⟨⟨l₁, l₃, q, ρ.m + W₁.length, ρ.m + W₁.length, e, h1, h3, Nat.le_add_right _ _, by omega,
-      ⟨hblock ▸ hsH, ?_, le_rfl, fun a b ha hb ω ↦ ?_⟩, hp, fun a b ha hb ω ↦ ?_⟩⟩
+      ⟨hblock ▸ hsH, ?_, le_rfl, fun a b ha hb ω ↦ ?_⟩, hp, fun a b ha hb ω ↦ ?_, fun r hr ↦ ?_⟩⟩
     · have h4 : s'.block = (q.y, ρ.m + W₁.length) := Prod.ext hs' g4
       exact h4 ▸ hsH'
-    · rw [hk, price_zero ha hb, hq]
+    · rw [hk, price_univ_zero ha hb, hq]
       exact toll_le_pathPrice a b ω q.y q.spots q.x
     · have g5 : Way.spots w (ρ.m + W₁.length) = m₁ ++ s :: c ++ m := by
         rw [f3, g1, List.append_assoc, List.cons_append]
       have h4 := price_le_of_near ha hb ω (W₂ := W₂) g5 ρ.x ρ.y q.x q.y
       have h5 : (0 : ℝ) ≤ ((ω (q.y, ρ.m + W₁.length)).1 : ℕ) := Nat.cast_nonneg _
       rw [← f2, ← g3, ← hn] at h4
-      rw [hk, price_zero ha hb]
+      rw [hk, price_univ_zero ha hb]
       linarith
+    · have g5 : Way.spots w (ρ.m + W₁.length) = m₁ ++ s :: c ++ m := by
+        rw [f3, g1, List.append_assoc, List.cons_append]
+      have h4 : r ∈ Way.spots w (ρ.m + W₁.length) := by
+        rw [g2] at hr
+        rw [g5]
+        exact List.mem_append_left _ (List.mem_append_right _ hr)
+      obtain ⟨j, hj⟩ := Way.mem_spots h4
+      have h5 : r.unit = ρ.m + W₁.length := congrArg Spot.unit hj
+      exact ⟨h5.ge, h5.le⟩
   -- the last visit is in a later unit
   have far : ∀ c : List Spot, q.spots = s :: (m₃ ++ c) ++ [s'] →
       runSpots (ρ.m + W₁.length + 1) W₂ = c ++ s' :: l₃ → Nonempty (ρ.Visit H) := by
@@ -452,7 +481,7 @@ theorem Route.nonempty_visit (ρ : Route) (H : Set (ℤ × ℕ))
     have hW : W₂.length = W₃.length + (W₄.length + 1) := by
       rw [j1, List.length_append, List.length_cons]
     refine ⟨⟨l₁, l₃, q, ρ.m + W₁.length, k, e, h1, h3, Nat.le_add_right _ _, by omega,
-      ⟨hblock ▸ hsH, ?_, by omega, fun a b ha hb ω ↦ ?_⟩, hp, fun a b ha hb ω ↦ ?_⟩⟩
+      ⟨hblock ▸ hsH, ?_, by omega, fun a b ha hb ω ↦ ?_⟩, hp, fun a b ha hb ω ↦ ?_, fun r hr ↦ ?_⟩⟩
     · have h4 : s' ∈ Way.spots w' k := by
         rw [j3]
         exact List.mem_append_right _ List.mem_cons_self
@@ -470,6 +499,28 @@ theorem Route.nonempty_visit (ρ : Route) (H : Set (ℤ × ℕ))
       rw [← j1, ← f2, ← j4, ← hn] at h4
       rw [hkk]
       exact h4
+    · have g3 : q.spots = (s :: m₃) ++ (runSpots (ρ.m + W₁.length + 1) W₃ ++ (m₅ ++ [s'])) := by
+        rw [g1, j2]
+        simp only [List.cons_append, List.append_assoc]
+      rw [g3] at hr
+      rcases List.mem_append.1 hr with i1 | i1
+      · have h4 : r ∈ Way.spots w (ρ.m + W₁.length) := by
+          rw [f3]
+          exact List.mem_append_right _ i1
+        obtain ⟨j, hj⟩ := Way.mem_spots h4
+        have h5 : r.unit = ρ.m + W₁.length := congrArg Spot.unit hj
+        omega
+      · rcases List.mem_append.1 i1 with i2 | i2
+        · have h4 := mem_runSpots W₃ _ i2
+          omega
+        · have h4 : r ∈ Way.spots w' k := by
+            have g4 : Way.spots w' k = (m₅ ++ [s']) ++ m₆ := by
+              rw [j3, List.append_assoc, List.singleton_append]
+            rw [g4]
+            exact List.mem_append_left _ i2
+          obtain ⟨j, hj⟩ := Way.mem_spots h4
+          have h5 : r.unit = k := congrArg Spot.unit hj
+          omega
   cases l' with
   | nil =>
     have g1 : s :: l = [s'] := es.symm.trans es'
@@ -507,7 +558,7 @@ theorem Route.nonempty_visit (ρ : Route) (H : Set (ℤ × ℕ))
 the best way with the new clocks costs at most as much as the route with the old ones. -/
 theorem Route.price_le_of_notMem (ha : 0 ≤ a) (hb : 0 ≤ b) (ρ : Route) {H : Set (ℤ × ℕ)}
     (h : ∀ s ∈ ρ.toPiece.spots, s.block ∉ H) {ω ω' : Blocks} (hω : ∀ e ∉ H, ω e = ω' e) :
-    price a b univ ω' ρ.m ρ.n ρ.x ρ.y ≤ ρ.price a b ω := by
+    Price.price a b univ ω' ρ.m ρ.n ρ.x ρ.y ≤ ρ.price a b ω := by
   have h1 := price_le_runSpots ha hb ω' ρ.y (List.ofFn ρ.w) ρ.m ρ.x
   have h2 : pathPrice a b ω ρ.x ρ.toPiece.spots ρ.y = pathPrice a b ω' ρ.x ρ.toPiece.spots ρ.y :=
     pathPrice_congr a b ω ρ.y _ (fun s hs ↦ hω _ (h s hs)) ρ.x

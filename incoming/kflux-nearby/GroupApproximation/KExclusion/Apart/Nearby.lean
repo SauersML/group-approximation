@@ -148,7 +148,7 @@ theorem exists_heard_tail : ∃ g : ℝ, 0 ≤ g ∧ ∀ (z : ℤ) (m n : ℕ) (
 
 variable {K p : ℝ}
 
-theorem toll_le_mul_abs (hp : 0 ≤ p) (hpK : p ≤ K) (x y : ℤ) :
+theorem toll_le_sum_mul_abs (hp : 0 ≤ p) (hpK : p ≤ K) (x y : ℤ) :
     toll (K - p) p x y ≤ K * |(y : ℝ) - x| := by
   have hK : 0 ≤ K := hp.trans hpK
   unfold toll
@@ -165,7 +165,7 @@ theorem toll_le_mul_abs (hp : 0 ≤ p) (hpK : p ≤ K) (x y : ℤ) :
 
 /-- The typical price of a way of `n` units of time to the distance `y` is not negative and at most
 `K * (n + |y|)`. -/
-theorem typical_le {f : ℝ → ℝ} (hf : Shape f K) (hp : p ∈ Set.Icc 0 K) {n : ℕ} (hn : 1 ≤ n)
+theorem speed_add_gap_le {f : ℝ → ℝ} (hf : Shape f K) (hp : p ∈ Set.Icc 0 K) {n : ℕ} (hn : 1 ≤ n)
     (y : ℝ) : 0 ≤ n * (f p + gap f K p (y / n)) ∧
       n * (f p + gap f K p (y / n)) ≤ K * (n + |y|) := by
   have hn0 : (0 : ℝ) < n := Nat.cast_pos.2 hn
@@ -235,10 +235,10 @@ theorem TypicalPrices.dev_zero_le (H : TypicalPrices K p) (hf : Shape (speed K) 
     · have g1 : δ * Q < |price (K - p) p Set.univ ω 0 n 0 y -
           n * (speed K p + gap (speed K) K p (y / n))| := hω
       have g2 := price_nonneg (K - p) p Set.univ ω 0 n 0 y
-      have g3 := typical_le hf hp hn (y : ℝ)
+      have g3 := speed_add_gap_le hf hp hn (y : ℝ)
       have g4 := price_le_stay (z := 0) (m := 0) (n := n) (sub_nonneg.2 hp.2) hp.1
         (fun _ _ ↦ Set.mem_univ _ : ∀ k < n, ((0 : ℤ), 0 + k) ∈ (Set.univ : Set (ℤ × ℕ))) ω 0 y
-      have g5 := toll_le_mul_abs hp.1 hp.2 0 y
+      have g5 := toll_le_sum_mul_abs hp.1 hp.2 0 y
       rw [toll_self, zero_add] at g4
       rw [Int.cast_zero, sub_zero] at g5
       have g6 : |price (K - p) p Set.univ ω 0 n 0 y -

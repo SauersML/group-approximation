@@ -17,8 +17,8 @@ than `ε * k` away from its chord in this block, or makes more than `ε * k` ste
 of time (`Stray`).
 
 `exists_thin_scales`: there are numbers `s` and `J`, depending on `C`, `ε` and `ζ` only, such that
-for every path with at most `C * n` steps in the time `n` the share of stray blocks, in the mean
-over the lengths `k₀ * s, k₀ * s ^ 2, ..., k₀ * s ^ J`, is at most `ζ`.
+for every path with at most `C * n` steps in the time `n`, a multiple of `k₀ * s ^ J`, the share of
+stray blocks, in the mean over the lengths `k₀ * s, k₀ * s ^ 2, ..., k₀ * s ^ J`, is at most `ζ`.
 
 *Proof.*  Let `hub A k d` be `d ^ 2 / k` if `|d| ≤ A * k`, and continue this function of `d` along
 its tangents.  Add this up over the blocks of length `k`, with the way `d` made in the block.  If

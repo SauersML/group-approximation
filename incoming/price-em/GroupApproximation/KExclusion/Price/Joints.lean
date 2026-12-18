@@ -143,14 +143,14 @@ theorem hasMoments_joints (ha : 0 ≤ a) (hb : 0 ≤ b) (w : ℝ) (P τ n₁ ν 
     (c c₁ z z' c' c₁' y : ℤ) :
     HasMoments (joints a b w P τ n₁ ν n₂ c c₁ z z' c' c₁' y) :=
   ((((hasMoments_cellMax (X := fun u ω ↦ excess a b w ω 0 τ 0 u)
-    (fun u ↦ hasMoments_excess ha hb w _ _ _ _) c P).add
+    (fun _ ↦ hasMoments_excess ha hb w _ _ _ _) c P).add
       (hasMoments_cellMax (X := fun u ω ↦ excess a b w ω (τ + n₁) τ u z)
-        (fun u ↦ hasMoments_excess ha hb w _ _ _ _) c₁ P)).add
+        (fun _ ↦ hasMoments_excess ha hb w _ _ _ _) c₁ P)).add
       (hasMoments_excess ha hb w (τ + n₁ + τ) ν z z').max_zero).add
       (hasMoments_cellMax (X := fun u ω ↦ excess a b w ω (τ + n₁ + τ + ν) τ z' u)
-        (fun u ↦ hasMoments_excess ha hb w _ _ _ _) c' P)).add
+        (fun _ ↦ hasMoments_excess ha hb w _ _ _ _) c' P)).add
       (hasMoments_cellMax (X := fun u ω ↦ excess a b w ω (τ + n₁ + τ + ν + τ + n₂) τ u y)
-        (fun u ↦ hasMoments_excess ha hb w _ _ _ _) c₁' P)
+        (fun _ ↦ hasMoments_excess ha hb w _ _ _ _) c₁' P)
 
 /-- **The short pieces cost little,** if the moments of order `k + 1` for the short times are small.
 Here `p` and `p'` are the numbers of steps before the first tube and after the second one, and `o`
@@ -169,15 +169,15 @@ theorem integral_joints_le (ha : 0 ≤ a) (hb : 0 ≤ b) {v D I l : ℝ} {P τ n
     ∫ ω, joints a b w P τ n₁ ν n₂ p (p + F) (p + F + o) (y - p' - F' - o) (y - p' - F')
       (y - p' - F' + F') y ω ∂blockLaw ≤ 5 * (l + I / l ^ k) := by
   have m₁ := hasMoments_cellMax (X := fun u ω ↦ excess a b w ω 0 τ 0 u)
-    (fun u ↦ hasMoments_excess ha hb w _ _ _ _) p P
+    (fun _ ↦ hasMoments_excess ha hb w _ _ _ _) p P
   have m₂ := hasMoments_cellMax (X := fun u ω ↦ excess a b w ω (τ + n₁) τ u (p + F + o))
-    (fun u ↦ hasMoments_excess ha hb w _ _ _ _) (p + F) P
+    (fun _ ↦ hasMoments_excess ha hb w _ _ _ _) (p + F) P
   have m₃ := (hasMoments_excess ha hb w (τ + n₁ + τ) ν (p + F + o) (y - p' - F' - o)).max_zero
   have m₄ := hasMoments_cellMax
     (X := fun u ω ↦ excess a b w ω (τ + n₁ + τ + ν) τ (y - p' - F' - o) u)
-    (fun u ↦ hasMoments_excess ha hb w _ _ _ _) (y - p' - F') P
+    (fun _ ↦ hasMoments_excess ha hb w _ _ _ _) (y - p' - F') P
   have m₅ := hasMoments_cellMax (X := fun u ω ↦ excess a b w ω (τ + n₁ + τ + ν + τ + n₂) τ u y)
-    (fun u ↦ hasMoments_excess ha hb w _ _ _ _) (y - p' - F' + F') P
+    (fun _ ↦ hasMoments_excess ha hb w _ _ _ _) (y - p' - F' + F') P
   have b₁ := integral_le_of_pow m₁ (fun ω ↦ cellMax_nonneg _ _ _) hl (h₁ 0 0 p (by
     rwa [Int.cast_zero, sub_zero]))
   have b₂ := integral_le_of_pow m₂ (fun ω ↦ cellMax_nonneg _ _ _) hl

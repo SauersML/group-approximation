@@ -292,21 +292,25 @@ theorem sub_flat_mem {K : ℕ} {p : ℝ} (hp : 0 < p) (hpK : p < K) {η : Blocks
 /-- **The gain, for each choice of the rings.**  Two families of ways meet well, and they meet first
 in the unit of time number `k`.  If the fresh clocks are silent in the units from `k - Q` to `k`,
 then a flat end becomes cheaper by one in the new picture, for all handicaps of the second family in
-one of two intervals of length one. -/
+one of two intervals of length one.  They lie between `-(p * l)` and `(K - p) * l`, and their ends
+are whole numbers above `-(p * l)`. -/
 theorem exists_gain (K : ℕ) {p : ℝ} (hp : 0 < p) (hpK : p < K) {m : ℕ} (hm : 1 ≤ m)
     (hm₁ : 1 ≤ ((K : ℝ) - p) * m - 3 * K) (hm₂ : 1 ≤ p * m - 3 * K) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ Q₀ : ℕ, ∀ Q : ℕ, Q₀ ≤ Q → ∀ (lo hi l : ℤ) (N t k : ℕ) (η : Blocks)
       (W : ℕ → List (↥(Icc lo hi) ⊕ Fin m)), Segmented (K - p) p η N W → lo ≤ 0 → 0 < l → l ≤ hi →
       t + Q ≤ N → k < t → MeetsWell K p δ η l N t Q → (∀ j ≤ k, ¬ MeetsAt K p η l N j) →
       MeetsAt K p η l N (k + 1) → Quiet W (k - Q) (k + 1) →
-        (∀ c, flat K p η 0 N 0 - flat K p η 0 N l - 1 < c →
+        (∃ q : ℤ, flat K p η 0 N 0 - flat K p η 0 N l = -(p * (l : ℝ)) + (q : ℝ)) ∧
+        -(p * (l : ℝ)) + 1 ≤ flat K p η 0 N 0 - flat K p η 0 N l ∧
+        flat K p η 0 N 0 - flat K p η 0 N l + 1 ≤ (K - p) * (l : ℝ) ∧
+        ((∀ c, flat K p η 0 N 0 - flat K p η 0 N l - 1 < c →
           c < flat K p η 0 N 0 - flat K p η 0 N l →
             ∃ y, ((fresh (K - p) p lo hi m).run (start (K - p) p l c m) (W N)).new y ≤
               flat K p η 0 N l + c - 1) ∨
         ∀ c, flat K p η 0 N 0 - flat K p η 0 N l < c →
           c < flat K p η 0 N 0 - flat K p η 0 N l + 1 →
             ∃ y, ((fresh (K - p) p lo hi m).run (start (K - p) p l c m) (W N)).new y ≤
-              flat K p η 0 N 0 - 1 := by
+              flat K p η 0 N 0 - 1) := by
   obtain ⟨δ, hδ, h0⟩ := exists_slow K hp hpK
   obtain ⟨Q₀, hslow⟩ := h0 ((K : ℝ) * m + 1)
   refine ⟨δ, hδ, Q₀, fun Q hQ lo hi l N t k η W hW hlo hl hhi htN hkt hwell hno hmeet hquiet ↦ ?_⟩
@@ -390,9 +394,7 @@ theorem exists_gain (K : ℕ) {p : ℝ} (hp : 0 < p) (hpK : p < K) {m : ℕ} (hm
     rw [← hl']
     simp only [List.append_assoc]
   -- the bounds for the handicap
-  have hD : -(p * (l : ℝ)) + 1 ≤ flat K p η 0 N 0 - flat K p η 0 N l ∧
-      flat K p η 0 N 0 - flat K p η 0 N l + 1 ≤ (K - p) * (l : ℝ) := by
-    refine sub_flat_mem hp hpK hl (hno 0 (Nat.zero_le k)) ?_
+  have hwhole : ∃ q : ℤ, flat K p η 0 N 0 - flat K p η 0 N l = -(p * (l : ℝ)) + (q : ℝ) := by
     obtain ⟨n, hn⟩ := hF.sub_whole (W N) ([] : List (↥(Icc lo hi) ⊕ Fin m)) y 0
     refine ⟨n, ?_⟩
     have n0 : oldRun ((K : ℝ) - p) p ([] : List (↥(Icc lo hi) ⊕ Fin m))
@@ -402,6 +404,8 @@ theorem exists_gain (K : ℕ) {p : ℝ} (hp : 0 < p) (hpK : p < K) {m : ℕ} (hm
       (startAt_left hab hl.le 0).trans (by rw [Int.cast_zero]; ring)
     rw [b₁.2, b₂.2, n0, n1] at hn
     linarith
+  have hD := sub_flat_mem hp hpK hl (hno 0 (Nat.zero_le k)) hwhole
+  refine ⟨hwhole, hD.1, hD.2, ?_⟩
   rcases le_total w' z with hw | hw
   · refine Or.inl fun c hc hc' ↦ ⟨y + m, ?_⟩
     have h1 := hz.gain_second (c := c) (G := 1) (x := start ((K : ℝ) - p) p l c m) hF

@@ -1,3 +1,3 @@
-# kflux-nearby, 2026-12-18T08:50Z: Prices near a place
+# kflux-nearby, 2026-12-18T09:14Z: Prices near a place
 GroupApproximation.KExclusion.Apart.Nearby GroupApproximation.KExclusion.Price.price_congr_near GroupApproximation.KExclusion.Price.exists_heard_tail GroupApproximation.KExclusion.Price.typical_le GroupApproximation.KExclusion.Price.TypicalPrices.dev_le
 GroupApproximation.KExclusion.Apart.Untypical GroupApproximation.KExclusion.Price.TypicalPrices.typicalNear_compl_le GroupApproximation.KExclusion.Price.typicalNear_hush_iff GroupApproximation.KExclusion.Price.untypical_congr GroupApproximation.KExclusion.Price.measurableSet_untypical

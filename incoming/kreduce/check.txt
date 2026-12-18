@@ -1,0 +1,5 @@
+# kreduce, 2026-12-18T09:13Z: K-exclusion: the whole statement from rough rows and no cone
+GroupApproximation.KExclusion.Price.SizeDown GroupApproximation.KExclusion.Price.semi_abs_diff_le GroupApproximation.KExclusion.Price.exists_late GroupApproximation.KExclusion.Price.HeightsArePrices.rough_le GroupApproximation.KExclusion.Price.HeightsArePrices.exists_size_ge
+GroupApproximation.KExclusion.Price.Corner GroupApproximation.KExclusion.Price.HeightsArePrices.cone_of_corner GroupApproximation.KExclusion.Price.HeightsArePrices.differentiableAt_speed
+GroupApproximation.KExclusion.Smooth GroupApproximation.KExclusion.contDiffOn_of_concaveOn
+GroupApproximation.KExclusion.Reduce GroupApproximation.KExclusion.contDiffOn_speed GroupApproximation.KExclusion.statement_of

@@ -288,7 +288,7 @@ theorem typicalNear_hush_iff (hp : 0 < p) (hpK : p < K) (ht : C₀ * Q ≤ t)
     · have g1 : heard ω u m n ≤ heard ω u k (2 * t + 1) := heard_mono ω u h7 (by omega)
       have g2 : heard ω u k (2 * t + 1) ≤ M :=
         hM (u, k) (mem_around (by linarith) le_rfl (by omega))
-      have g3 := toll_le_mul_abs hp.le hpK.le u v
+      have g3 := toll_le_sum_mul_abs hp.le hpK.le u v
       have g4 : |(v : ℝ) - u| ≤ 2 * t := by
         have e1 := abs_sub_le (v : ℝ) z u
         rw [abs_sub_comm (z : ℝ) u] at e1

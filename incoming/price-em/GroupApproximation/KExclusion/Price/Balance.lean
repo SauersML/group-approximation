@@ -232,6 +232,7 @@ theorem integral_abs_sub_integral_le {U V : Blocks → ℝ} (hU : HasMoments U) 
   have mul : ∀ f : Blocks → ℝ, HasMoments f → Integrable (fun ω ↦ σ (U ω) * f ω) blockLaw := by
     intro f hf
     refine (hf.mono (m₁.mul hf.1) fun ω ↦ ?_).integrable
+    change |σ (U ω) * f ω| ≤ |f ω|
     rw [abs_mul]
     exact mul_le_of_le_one_left (abs_nonneg _) (σ₂ _)
   have h₁ : ∫ ω, σ (U ω) * V ω ∂blockLaw = (∫ ω, σ (U ω) ∂blockLaw) * c := by
@@ -271,7 +272,7 @@ theorem neg_max_le_clip {s : ℝ} (hs : 0 ≤ s) (v : ℝ) : -max (-v) 0 ≤ cli
 
 theorem hasMoments_clip {f : Blocks → ℝ} (hf : Measurable f) {s : ℝ} (hs : 0 ≤ s) :
     HasMoments fun ω ↦ clip s (f ω) :=
-  (HasMoments.const s).mono ((measurable_clip s).comp hf) fun ω ↦
+  (HasMoments.const s).mono ((measurable_clip s).comp hf) fun _ ↦
     (abs_clip_le hs _).trans (le_abs_self s)
 
 /-- The smaller of `x` and `s / 2`, against two summands that are cut off. -/

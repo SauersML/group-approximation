@@ -14,9 +14,12 @@ set_option linter.unusedSectionVars false
 Let `Γ` be a torsion-free cocompact lattice in `Sp(n,1)`, `2 ≤ n`, that preserves a measure on
 a space `X` without an invariant set of finite positive measure. Let `Γ` act by affine isometries on
 `L ^ r` of `X` with values in a Hilbert space, such that the linear part moves the norms of the
-values by the action on `X`. If `2 < r` and `(r - 2) ^ 2 (n + 2) < 8 (n - 1) (r - 1)`, there is
-a fixed point (`exists_fixed_point`). For `n = 2` this is `r < 3 + √3`, and for `n = 3` it is
-`r < 6`.
+values by the action on `X`. If `2 < r` and
+
+  `((n + 2) (r - 2))² < 4 (n + 1) ((4 n - 1) (r - 2) + 4 n)`,
+
+there is a fixed point (`exists_fixed_point`). For `n = 2` this is `r < (37 + 5 √33) / 8`, about
+`8.2`, for `n = 3` it is `r < 10`, and for large `n` the bound tends to `10 + 4 √5`, about `18.9`.
 
 For `r = 2` this follows from property (T). The proof uses property (T) of the lattice once, to find
 an equivariant function `u` on the group that is equal to its average over a function of the
@@ -198,7 +201,8 @@ theorem setIntegral_flux (hs : 0 ≤ s) (hπ : ∀ γ f, ∀ᵐ x ∂m, ‖π γ
       ((hR g).trans (le_max_left _ _)) ((hR' g).trans (le_max_right _ _))
 
 /-- **A harmonic equivariant function has no derivatives.** -/
-theorem first_eq_zero (hn : 2 ≤ n) (hs0 : 0 < s) (hs : s ^ 2 * (n + 2) < 8 * (n - 1) * (1 + s))
+theorem first_eq_zero (hn : 2 ≤ n) (hs0 : 0 < s)
+    (hs : ((n + 2) * s) ^ 2 < 4 * (n + 1) * ((4 * n - 1) * s + 4 * n))
     (hπ : ∀ γ f, ∀ᵐ x ∂m, ‖π γ f x‖ = ‖f (γ⁻¹ • x)‖)
     (hS : ∀ g, jet μ hu g (lap op (base hb)) = 0) (g : hypGroup ℍ[ℝ] n) (k : Fin n × Fin 4) :
     first hb (jet μ hu g) k = 0 := by
@@ -224,7 +228,7 @@ theorem first_eq_zero (hn : 2 ≤ n) (hs0 : 0 < s) (hs : s ^ 2 * (n + 2) < 8 * (
   have hc : Continuous fun g => first hb (jet μ hu g) k := continuous_jet hu _
   have h3 := setIntegral_mono_on ((integrableOn_domain D hD
     (hc.norm.rpow_const fun _ => Or.inr h0.le)).const_mul _) i1 D.measurableSet
-    fun g _ => hκ (jet μ hu g) (hJ g) k
+    fun g _ => hκ (jet μ hu g) (hS g) (hJ g) k
   rw [i2, integral_const_mul] at h3
   have h4 : (0 : ℝ) < 4 * n + 8 := by positivity
   have h5 : ∫ g in D.carrier, ‖first hb (jet μ hu g) k‖ ^ (s + 2) ∂μ ≤ 0 := by
@@ -244,13 +248,14 @@ end Equivariant
 lattice in `Sp(n,1)`, `2 ≤ n`, that preserves a measure `m` on `X`, and suppose that no invariant
 set has finite positive measure. Let `π` be a linear action of `Γ` by isometries of `L ^ r` of `X`
 with values in a Hilbert space, with `‖π γ f x‖ = ‖f (γ⁻¹ x)‖` for almost every `x`. If `2 < r`
-and `(r - 2) ^ 2 (n + 2) < 8 (n - 1) (r - 1)`, every affine action `f ↦ π γ f + a γ` has a fixed
-point. -/
+and `((n + 2) (r - 2))² < 4 (n + 1) ((4 n - 1) (r - 2) + 4 n)`, every affine action
+`f ↦ π γ f + a γ` has a fixed point. -/
 theorem exists_fixed_point {n : ℕ} (hn : 2 ≤ n) {Γ : Subgroup (hypGroup ℍ[ℝ] n)}
     (hΓ : IsUniformLattice Γ) {X : Type} [MeasurableSpace X] {m : Measure X} [MulAction Γ X]
     [MeasurableConstSMul Γ X] [SMulInvariantMeasure Γ X m] (hX : NoFinitePart Γ m) {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] {r : ℝ} (hr : 2 < r)
-    (hrn : (r - 2) ^ 2 * (n + 2) < 8 * (n - 1) * (r - 1)) [Fact (1 ≤ ENNReal.ofReal r)]
+    (hrn : ((n + 2) * (r - 2)) ^ 2 < 4 * (n + 1) * ((4 * n - 1) * (r - 2) + 4 * n))
+    [Fact (1 ≤ ENNReal.ofReal r)]
     (π : Γ →* (Lp H (ENNReal.ofReal r) m ≃ₗᵢ[ℝ] Lp H (ENNReal.ofReal r) m))
     (hπ : ∀ γ f, ∀ᵐ x ∂m, ‖π γ f x‖ = ‖f (γ⁻¹ • x)‖) (a : Γ → Lp H (ENNReal.ofReal r) m)
     (ha : ∀ γ δ, a (γ * δ) = π γ (a δ) + a γ) :
@@ -306,12 +311,9 @@ theorem exists_fixed_point {n : ℕ} (hn : 2 ≤ n) {Γ : Subgroup (hypGroup ℍ
     linarith
   -- it is constant
   have hs0 : 0 < s := by linarith
-  have hs : s ^ 2 * (n + 2) < 8 * (n - 1) * (1 + s) := by
-    have e1 : s + 2 - 2 = s := by ring
-    have e2 : s + 2 - 1 = 1 + s := by ring
-    rwa [e1, e2] at hrn
+  rw [add_sub_cancel_right] at hrn
   have hconst := eq_of_jet_eq_zero hb (one_le_two.trans hn) hu hP fun g j r =>
-    first_eq_zero hb hu hi D hD hn hs0 hs hπ hS g (j, r)
+    first_eq_zero hb hu hi D hD hn hs0 hrn hπ hS g (j, r)
   refine ⟨u 1, fun γ => ?_⟩
   rw [← hi γ 1]
   exact hconst _

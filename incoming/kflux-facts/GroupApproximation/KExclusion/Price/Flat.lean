@@ -181,6 +181,25 @@ end Flat
 
 /-! ### Far places -/
 
+theorem summable_shifted_sq (x : ℤ) : Summable fun y : ℤ ↦ 1 / ((y - x : ℤ) : ℝ) ^ 2 := by
+  have h := (Equiv.subRight x).summable_iff (f := fun j : ℤ ↦ 1 / (j : ℝ) ^ 2)
+  exact h.2 (Real.summable_one_div_int_pow.2 one_lt_two)
+
+theorem tsum_shifted_sq (x : ℤ) :
+    ∑' y : ℤ, 1 / ((y - x : ℤ) : ℝ) ^ 2 = ∑' j : ℤ, 1 / (j : ℝ) ^ 2 :=
+  (Equiv.subRight x).tsum_eq fun j : ℤ ↦ 1 / (j : ℝ) ^ 2
+
+theorem div_pow_add_two_le {D r t : ℝ} (hD : 0 ≤ D) (hr : 0 < r) (hrt : r ≤ t) (A : ℕ) :
+    D / t ^ (A + 2) ≤ D / r ^ A * (1 / t ^ 2) := by
+  have ht : 0 < t := hr.trans_le hrt
+  have h1 : r ^ A * t ^ 2 ≤ t ^ (A + 2) := by
+    rw [pow_add t A 2]
+    exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hr.le hrt A) (pow_pos ht 2).le
+  have h2 : D / r ^ A * (1 / t ^ 2) = D / (r ^ A * t ^ 2) := by
+    rw [div_mul_div_comm, mul_one]
+  rw [h2]
+  exact div_le_div_of_nonneg_left hD (mul_pos (pow_pos hr A) (pow_pos ht 2)) h1
+
 /-- Probabilities that fall like a power of the distance add up to a power of the least distance. -/
 theorem measure_iUnion_far_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {F : ℤ → Set Ω}
     {x : ℤ} {D r : ℝ} {A : ℕ} (hD : 0 ≤ D) (hr : 0 < r) (h : ∀ y, ∀ ω ∈ F y, r ≤ |(y : ℝ) - x|)
@@ -188,29 +207,33 @@ theorem measure_iUnion_far_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω
       μ (F y) ≤ ENNReal.ofReal (D / |(y : ℝ) - x| ^ (A + 2))) :
     μ (⋃ y, F y) ≤ ENNReal.ofReal (D * (∑' j : ℤ, 1 / (j : ℝ) ^ 2) / r ^ A) := by
   have hrA : 0 ≤ D / r ^ A := div_nonneg hD (pow_nonneg hr.le A)
-  have h1 : ∀ y : ℤ, μ (F y) ≤
-      ENNReal.ofReal (D / r ^ A * (1 / ((y - x : ℤ) : ℝ) ^ 2)) := by
+  obtain ⟨g, hg⟩ : ∃ g : ℤ → ℝ, ∀ y, g y = 1 / ((y - x : ℤ) : ℝ) ^ 2 := ⟨_, fun _ ↦ rfl⟩
+  have e : g = fun y : ℤ ↦ 1 / ((y - x : ℤ) : ℝ) ^ 2 := funext hg
+  have g0 : ∀ y, 0 ≤ g y := fun y ↦ by
+    rw [hg]
+    exact one_div_nonneg.2 (sq_nonneg _)
+  have hs : Summable g := by
+    rw [e]
+    exact summable_shifted_sq x
+  have ht : ∑' y, g y = ∑' j : ℤ, 1 / (j : ℝ) ^ 2 := by
+    rw [e]
+    exact tsum_shifted_sq x
+  have h1 : ∀ y : ℤ, μ (F y) ≤ ENNReal.ofReal (D / r ^ A * g y) := by
     intro y
     by_cases hy : r ≤ |(y : ℝ) - x|
     · refine (h' y hy).trans (ENNReal.ofReal_le_ofReal ?_)
-      have h2 : 0 < |(y : ℝ) - x| := hr.trans_le hy
-      rw [Int.cast_sub, ← sq_abs ((y : ℝ) - x), pow_add, div_mul_div_comm, mul_one]
-      exact div_le_div_of_nonneg_left hD (mul_pos (pow_pos hr A) (pow_pos h2 2))
-        (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hr.le hy A) (pow_pos h2 2).le)
+      have h2 : g y = 1 / |(y : ℝ) - x| ^ 2 := by rw [hg, Int.cast_sub, sq_abs]
+      rw [h2]
+      exact div_pow_add_two_le hD hr hy A
     · have h2 : F y = ∅ := Set.eq_empty_of_forall_notMem fun ω hω ↦ hy (h y ω hω)
       rw [h2, measure_empty]
-      exact zero_le
-  have h2 : Summable fun j : ℤ ↦ 1 / (j : ℝ) ^ 2 := Real.summable_one_div_int_pow.2 one_lt_two
-  have h3 : Summable fun y : ℤ ↦ 1 / ((y - x : ℤ) : ℝ) ^ 2 := (Equiv.subRight x).summable_iff.2 h2
-  have h4 : ∑' y : ℤ, 1 / ((y - x : ℤ) : ℝ) ^ 2 = ∑' j : ℤ, 1 / (j : ℝ) ^ 2 :=
-    (Equiv.subRight x).tsum_eq fun j : ℤ ↦ 1 / (j : ℝ) ^ 2
-  have h5 : D * (∑' j : ℤ, 1 / (j : ℝ) ^ 2) / r ^ A =
-      ∑' y : ℤ, D / r ^ A * (1 / ((y - x : ℤ) : ℝ) ^ 2) := by
-    rw [tsum_mul_left, h4]
+      exact bot_le
+  obtain ⟨S, hS⟩ : ∃ S, S = ∑' j : ℤ, 1 / (j : ℝ) ^ 2 := ⟨_, rfl⟩
+  rw [← hS] at ht ⊢
+  have h5 : D * S / r ^ A = ∑' y : ℤ, D / r ^ A * g y := by
+    rw [tsum_mul_left, ht]
     ring
-  have h6 : ∀ y : ℤ, 0 ≤ D / r ^ A * (1 / ((y - x : ℤ) : ℝ) ^ 2) := fun y ↦
-    mul_nonneg hrA (one_div_nonneg.2 (sq_nonneg _))
-  rw [h5, ENNReal.ofReal_tsum_of_nonneg h6 (h3.mul_left _)]
+  rw [h5, ENNReal.ofReal_tsum_of_nonneg (fun y ↦ mul_nonneg hrA (g0 y)) (hs.mul_left _)]
   exact (measure_iUnion_le F).trans (ENNReal.tsum_le_tsum h1)
 
 /-- Markov's bound for a power. -/
@@ -287,7 +310,9 @@ theorem HeightsArePrices.wait_le (H : HeightsArePrices K p) (hp : 0 < p) (hpK : 
   rw [toll_self, zero_add] at h2
   refine (measureReal_mono (fun ω hω ↦ ?_) (measure_ne_top _ _)).trans (h1.trans ?_)
   · have h3 : 2 * (R : ℝ) ≤ price (K - p) p Set.univ ω 0 R x x := hω
-    exact le_trans (by linarith) (le_abs_self _)
+    have h4 : (R : ℝ) ≤ price (K - p) p Set.univ ω 0 R x x -
+        ∫ ω', price (K - p) p Set.univ ω' 0 R x x ∂blockLaw := by linarith
+    exact h4.trans (le_abs_self _)
   · have h3 : -(1 / 4 * (R : ℝ) ^ 2 / R) = -((R : ℝ) / 4) := by
       rw [sq, ← mul_assoc, mul_div_assoc, div_self hR0.ne']
       ring

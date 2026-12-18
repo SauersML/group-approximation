@@ -1,4 +1,4 @@
-# kmonge, 2026-12-18T08:20Z: K-exclusion: crossing ways can be exchanged
+# kmonge, 2026-12-18T09:15Z: K-exclusion: crossing ways can be exchanged
 GroupApproximation.KExclusion.Price.Defs GroupApproximation.KExclusion.Price.map_shift
 GroupApproximation.KExclusion.Price.Regions GroupApproximation.KExclusion.Price.iIndepFun_of_disjoint
 GroupApproximation.KExclusion.Price.Moments GroupApproximation.KExclusion.Price.integrable_exp_price

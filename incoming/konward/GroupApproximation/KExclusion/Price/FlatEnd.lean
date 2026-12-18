@@ -29,7 +29,7 @@ variable {K p : ℝ}
 
 /-! ### A difference of prices is bounded -/
 
-theorem flat_le_toll_add (hp : 0 ≤ p) (hpK : p ≤ K) (ω : Blocks) (m n : ℕ) (x y : ℤ) :
+theorem flat_le_toll_add_of_le (hp : 0 ≤ p) (hpK : p ≤ K) (ω : Blocks) (m n : ℕ) (x y : ℤ) :
     flat K p ω m n x ≤ toll (K - p) p x y + flat K p ω m n y := by
   have h : flat K p ω m n x - toll (K - p) p x y ≤ flat K p ω m n y := by
     refine le_ciInf fun z ↦ ?_
@@ -48,8 +48,8 @@ theorem integrable_abs_flat_sub_pow (hp : 0 ≤ p) (hpK : p ≤ K) (m n : ℕ) (
     ((toll (K - p) p x y + toll (K - p) p y x) ^ q) (ae_of_all _ fun ω ↦ ?_)
   rw [Real.norm_eq_abs, abs_of_nonneg (pow_nonneg (abs_nonneg _) q)]
   refine pow_le_pow_left₀ (abs_nonneg _) (abs_le.2 ⟨?_, ?_⟩) q
-  · linarith [flat_le_toll_add hp hpK ω m n y x, toll_nonneg (sub_nonneg.2 hpK) hp x y]
-  · linarith [flat_le_toll_add hp hpK ω m n x y, toll_nonneg (sub_nonneg.2 hpK) hp y x]
+  · linarith [flat_le_toll_add_of_le hp hpK ω m n y x, toll_nonneg (sub_nonneg.2 hpK) hp x y]
+  · linarith [flat_le_toll_add_of_le hp hpK ω m n x y, toll_nonneg (sub_nonneg.2 hpK) hp y x]
 
 /-- The law of the least prices to a flat end doesn't depend on the time of the start. -/
 theorem lintegral_flat_shift (F : ℝ → ℝ → ℝ≥0∞) (hF : Measurable fun r : ℝ × ℝ ↦ F r.1 r.2)

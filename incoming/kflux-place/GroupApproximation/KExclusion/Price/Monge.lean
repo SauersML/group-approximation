@@ -165,6 +165,7 @@ theorem ae_four (ha : 0 < a) (hb : 0 < b) (x x' y y' : ℤ) {B : Set ((ℝ × �
       ((hm.comp (measurable_hush (columns (wide R)))) hB)).2 ?_
     filter_upwards [ae_exists_run ha.le hb.le (wide R) n] with ω hω
     obtain ⟨l, hl⟩ := hω
+    change four a b (hush (columns (wide R)) (blocks ω)) 0 n x x' y y' ∈ B
     unfold four
     rw [hl, hl, hl, hl]
     exact h (wide R) l

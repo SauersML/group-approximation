@@ -1,0 +1,20 @@
+# kfew, 2026-12-18T09:12Z: K-exclusion: at a corner of the flux a contact is nearly a last contact
+GroupApproximation.KExclusion.Price.Strand GroupApproximation.KExclusion.Price.exists_strand
+GroupApproximation.KExclusion.Price.Cross GroupApproximation.KExclusion.Price.exists_apart_routes
+GroupApproximation.KExclusion.Apart.Visits GroupApproximation.KExclusion.Price.Route.nonempty_visit
+GroupApproximation.KExclusion.Price.Flat GroupApproximation.KExclusion.Price.exists_best
+GroupApproximation.KExclusion.Price.Later GroupApproximation.KExclusion.Price.exists_two_saves GroupApproximation.KExclusion.Price.Contact.mem_Icc
+GroupApproximation.KExclusion.Price.SizeDown GroupApproximation.KExclusion.Price.HeightsArePrices.exists_size_ge
+GroupApproximation.KExclusion.Price.Corner GroupApproximation.KExclusion.Price.HeightsArePrices.cone_of_corner
+GroupApproximation.KExclusion.Price.Mean GroupApproximation.KExclusion.Price.HeightsArePrices.typicalPrices
+GroupApproximation.KExclusion.Price.Rate GroupApproximation.KExclusion.Price.tendsto_typical
+GroupApproximation.KExclusion.Price.Typical GroupApproximation.KExclusion.Price.HeightsArePrices.typical_eq
+GroupApproximation.KExclusion.Price.Slab GroupApproximation.KExclusion.Price.GoodSlab.congr GroupApproximation.KExclusion.Price.GoodSlab.exists_last_contact
+GroupApproximation.KExclusion.Price.Rare GroupApproximation.KExclusion.Price.HeightsArePrices.exists_bad_slab_le
+GroupApproximation.KExclusion.Price.Detour GroupApproximation.KExclusion.Price.exists_detour
+GroupApproximation.KExclusion.Price.Chain GroupApproximation.KExclusion.Price.blockLaw_chain_le
+GroupApproximation.KExclusion.Price.Place GroupApproximation.KExclusion.Price.blockLaw_no_good_step_le
+GroupApproximation.KExclusion.Price.Found GroupApproximation.KExclusion.Price.HeightsArePrices.exists_good_slab_le
+GroupApproximation.KExclusion.Price.Monge GroupApproximation.KExclusion.Price.ae_exchange GroupApproximation.KExclusion.Price.IsBorder.unique
+GroupApproximation.KExclusion.Price.Cut GroupApproximation.KExclusion.Price.NearlyLast
+GroupApproximation.KExclusion.Price.Last GroupApproximation.KExclusion.Price.blockLaw_contact_le_last GroupApproximation.KExclusion.Price.HeightsArePrices.nearlyLast

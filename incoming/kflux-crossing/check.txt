@@ -1,3 +1,3 @@
-# kflux-crossing, 2026-12-18T08:40Z: A meeting makes a contact, also with other clocks near it
+# kflux-crossing, 2026-12-18T09:15Z: A meeting makes a contact, also with other clocks near it
 GroupApproximation.KExclusion.Apart.Crossing GroupApproximation.KExclusion.Price.price_le_price_add GroupApproximation.KExclusion.Price.flat_le_flat_add GroupApproximation.KExclusion.Price.Crosses.contactAt GroupApproximation.KExclusion.Price.exists_crosses GroupApproximation.KExclusion.Price.exists_crosses_of_ways
 GroupApproximation.KExclusion.Apart.Recount GroupApproximation.KExclusion.Price.blockLaw_inter_crosses_le GroupApproximation.KExclusion.Price.tsum_contactAt_le GroupApproximation.KExclusion.Price.blockLaw_exists_crosses_le

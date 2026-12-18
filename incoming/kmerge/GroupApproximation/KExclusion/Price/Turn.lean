@@ -229,8 +229,7 @@ theorem map_order (n : ℕ) :
   have h : Function.Injective fun e : ℤ × ℕ ↦ (e.1, back n e.2) := by
     intro e e' he
     have h0 : (e.1, back n e.2) = (e'.1, back n e'.2) := he
-    have h1 : e.1 = e'.1 := congrArg Prod.fst h0
-    have h2 : back n e.2 = back n e'.2 := congrArg Prod.snd h0
+    obtain ⟨h1, h2⟩ := Prod.mk.inj h0
     have h3 := congrArg (back n) h2
     rw [back_back, back_back] at h3
     exact Prod.ext h1 h3

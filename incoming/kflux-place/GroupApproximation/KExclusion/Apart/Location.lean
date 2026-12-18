@@ -201,7 +201,7 @@ theorem NearlyShortWays.stays_le (H : NearlyShortWays K p) (hp : 0 < p) (hpK : p
     have a4 := price_le_stay (z := q) (m := k) (n := R) ha hp.le
       (fun _ _ ↦ Set.mem_univ _ : ∀ j < R, (q, k + j) ∈ (Set.univ : Set (ℤ × ℕ))) ω q w
     rw [toll_self, zero_add] at a4
-    have a5 := toll_le_mul_abs hp.le hpK.le q w
+    have a5 := toll_le_sum_mul_abs hp.le hpK.le q w
     have a6 := (min_mul_le_toll (K - p) p q z).trans (toll_le_price ha hp.le mem_all ω k t q z)
     rw [← hd] at a6
     have a7 := price_nonneg (K - p) p Set.univ ω (k + t) (R - t) z w

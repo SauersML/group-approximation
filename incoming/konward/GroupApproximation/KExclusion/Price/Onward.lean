@@ -1,5 +1,6 @@
 import GroupApproximation.KExclusion.Price.Contact
 import GroupApproximation.KExclusion.Price.Excess
+import GroupApproximation.KExclusion.Price.Flat
 import GroupApproximation.KExclusion.Price.Nearly
 import Mathlib.Analysis.PSeries
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
@@ -36,30 +37,6 @@ variable {K p : ℝ}
 
 /-! ### The least price to a flat end -/
 
-theorem flat_le_price (ω : Blocks) (m n : ℕ) (x y : ℤ) :
-    flat K p ω m n x ≤ price (K - p) p Set.univ ω m n x y := by
-  refine ciInf_le ⟨0, ?_⟩ y
-  rintro _ ⟨z, rfl⟩
-  exact price_nonneg _ _ _ _ _ _ _ _
-
-/-- Go to the place `y` first, and from there to the end in the best way. -/
-theorem flat_le_add (hp : 0 ≤ p) (hpK : p ≤ K) (ω : Blocks) (m R n : ℕ) (x y : ℤ) :
-    flat K p ω m (R + n) x ≤
-      price (K - p) p Set.univ ω m R x y + flat K p ω (m + R) n y := by
-  have h : flat K p ω m (R + n) x - price (K - p) p Set.univ ω m R x y ≤
-      flat K p ω (m + R) n y := by
-    refine le_ciInf fun z ↦ ?_
-    have h1 := flat_le_price (K := K) (p := p) ω m (R + n) x z
-    have h2 := price_add_le (sub_nonneg.2 hpK) hp (A := Set.univ)
-      (fun _ ↦ ⟨0, Set.mem_univ _⟩) ω m R n x y z
-    linarith
-  linarith
-
-theorem measurable_flat (K p : ℝ) (m n : ℕ) (x : ℤ) :
-    Measurable fun ω : Blocks ↦ flat K p ω m n x := by
-  unfold flat
-  exact Measurable.iInf fun y ↦ measurable_price (K - p) p Set.univ m n x y
-
 /-- `flat` depends only on the clocks in the units of time from `m` to `m + n`. -/
 theorem flat_congr_time {ω ω' : Blocks} {m n : ℕ}
     (h : ∀ (i : ℤ) (k : ℕ), m ≤ k → k < m + n → ω (i, k) = ω' (i, k)) (x : ℤ) :
@@ -68,13 +45,6 @@ theorem flat_congr_time {ω ω' : Blocks} {m n : ℕ}
   exact iInf_congr fun y ↦ price_congr_time (fun i k _ h1 h2 ↦ h i k h1 h2) x y
 
 /-! ### The statements -/
-
-/-- **Moments of a flat end.**  The least prices from two places at the distance `r` to a flat end
-differ by about `√r` at most, in every moment, wherever the end is. -/
-def FlatMoments (K p : ℝ) : Prop :=
-  ∀ q : ℕ, ∃ C : ℝ, ∀ (m n : ℕ) (x y : ℤ),
-    ∫⁻ ω, ENNReal.ofReal (|flat K p ω m n x - flat K p ω m n y| ^ q) ∂blockLaw ≤
-      ENNReal.ofReal (C * √|(x : ℝ) - y| ^ q)
 
 /-- **Cheap starts.**  A way from a fixed place that costs at most `e * R` more than the best one
 pays at most `(speed K p + 2 * e) * R` in its first `R` units of time, up to a probability smaller
@@ -171,20 +141,6 @@ theorem HeightsArePrices.price_tail_shift (H : HeightsArePrices K p) (hp : 0 ≤
 
 /-! ### Large differences of a flat end are rare -/
 
-/-- Markov's inequality for a power. -/
-theorem measure_abs_ge_le {f : Blocks → ℝ} (hf : Measurable f) {q : ℕ} {M t : ℝ} (ht : 0 < t)
-    (h : ∫⁻ ω, ENNReal.ofReal (|f ω| ^ q) ∂blockLaw ≤ ENNReal.ofReal M) :
-    blockLaw {ω | t ≤ |f ω|} ≤ ENNReal.ofReal (M / t ^ q) := by
-  have ht' : 0 < t ^ q := pow_pos ht q
-  have h1 : Measurable fun ω ↦ ENNReal.ofReal (|f ω| ^ q) :=
-    ENNReal.measurable_ofReal.comp ((continuous_abs.measurable.comp hf).pow_const q)
-  have h2 := meas_ge_le_lintegral_div (μ := blockLaw) h1.aemeasurable
-    (ENNReal.ofReal_pos.2 ht').ne' ENNReal.ofReal_ne_top
-  have h3 : {ω | t ≤ |f ω|} ⊆ {ω | ENNReal.ofReal (t ^ q) ≤ ENNReal.ofReal (|f ω| ^ q)} :=
-    fun _ hω ↦ ENNReal.ofReal_le_ofReal (pow_le_pow_left₀ ht.le hω q)
-  rw [ENNReal.ofReal_div_of_pos ht']
-  exact (measure_mono h3).trans (h2.trans (ENNReal.div_le_div_right h _))
-
 theorem summable_inv_sq : Summable fun j : ℤ ↦ 1 / (1 + |(j : ℝ)|) ^ 2 := by
   have h1 := (Real.summable_one_div_int_add_rpow (1 / 2) 2).2 one_lt_two
   have h2 : ∀ j : ℤ, (j : ℝ) + 1 / 2 ≠ 0 := fun j h ↦ by
@@ -246,7 +202,7 @@ theorem FlatMoments.exists_union_le (hF : FlatMoments K p) {c : ℝ} (hc : 0 < c
     have h5 : C₀ * r ^ (A + 2) ≤ C * (R + r) ^ (A + 2) :=
       (mul_le_mul_of_nonneg_right hC1 (pow_nonneg hr0 _)).trans
         (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr0 (by linarith) _) hC0)
-    have h6 := measure_abs_ge_le (t := c * (R + r))
+    have h6 := measure_abs_ge_le (s := c * (R + r))
       ((measurable_flat K p m n y).sub (measurable_flat K p m n (y + j))) (mul_pos hc hRr)
       (h2.trans (ENNReal.ofReal_le_ofReal h5))
     rw [← hr]
@@ -393,7 +349,7 @@ theorem cheapStarts (H : HeightsArePrices K p) (hF : FlatMoments K p) (hp : 0 < 
     refine Or.inr ⟨z - (x + y), ?_⟩
     have h10 := (abs_lt.1 h9).2
     have h11 := mul_le_mul_of_nonneg_right ht1 hR0.le
-    have h12 := flat_le_add hp.le hpK.le ω m R n x (x + y)
+    have h12 := flat_le_add hp hpK ω m R n x (x + y)
     have h13 := (min_mul_le_toll (K - p) p x z).trans
       (toll_le_price (sub_nonneg.2 hpK.le) hp.le (A := Set.univ)
         (fun _ ↦ ⟨0, Set.mem_univ _⟩) ω m R x z)

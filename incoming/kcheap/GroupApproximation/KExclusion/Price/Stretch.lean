@@ -1,6 +1,7 @@
 import GroupApproximation.KExclusion.Apart.Clocks
 import GroupApproximation.KExclusion.Price.Strand
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.Tactic.FieldSimp
 
 /-!
@@ -64,7 +65,7 @@ theorem colour_eq_iff {n m j : ℕ} (hnm : n ≤ m) (hj : j < n) (t : ℝ) :
       if_pos ht
     have h2 : 0 < ⌈t * n⌉₊ := Nat.ceil_pos.2 (mul_pos ht.1 hn)
     have h3 : min (⌈t * n⌉₊ - 1) m = j ↔ ⌈t * n⌉₊ = j + 1 := by omega
-    rw [h1, Fin.mk.injEq, h3, Nat.ceil_eq_iff (Nat.succ_ne_zero j), Nat.add_sub_cancel,
+    rw [h1, Fin.mk.injEq, h3, Nat.ceil_eq_iff (Nat.add_one_ne_zero j), Nat.add_sub_cancel,
       Nat.cast_add_one, Set.mem_Ioc, div_lt_iff₀ hn, le_div_iff₀ hn]
   · have h1 : colour n m t = Fin.last m := if_neg ht
     rw [h1]
@@ -115,7 +116,7 @@ theorem gear_const {D : ℕ} (hD : 0 < D) :
   rw [div_self (Nat.cast_ne_zero.2 hD.ne'), one_smul]
 
 /-- The mean number of rings in a cell. -/
-theorem gear_colour {g : ℕ → ℕ} {D R m : ℕ} (hR : 0 < R) (e : ℤ × ℕ)
+theorem gear_colour {g : ℕ → ℕ} {D R m : ℕ} (e : ℤ × ℕ)
     (hm : g e.2 * R ≤ m) {j : ℕ} (hj : j < g e.2 * R) :
     (gear g D e (colour (g e.2 * R) m ⁻¹' {⟨j, Nat.lt_succ_of_lt (hj.trans_le hm)⟩})).toNNReal =
       1 / (D * R) := by
@@ -133,10 +134,8 @@ theorem gear_colour {g : ℕ → ℕ} {D R m : ℕ} (hR : 0 < R) (e : ℤ × ℕ
     Set.inter_eq_left.2 (cell_subset hj), Real.volume_Ioc, h2, ENNReal.ofReal_coe_nnreal,
     ENNReal.smul_def, smul_eq_mul, ← ENNReal.coe_mul, ENNReal.toNNReal_coe, Nat.cast_mul]
   have hg' : (g e.2 : ℝ≥0) ≠ 0 := Nat.cast_ne_zero.2 hg
-  have hR' : (R : ℝ≥0) ≠ 0 := Nat.cast_ne_zero.2 hR.ne'
-  rw [div_mul_div_comm, mul_one, mul_left_comm, ← div_div_eq_mul_div, ← mul_div_mul_left 1 _ hg',
+  rw [div_mul_div_comm, mul_one, mul_left_comm, ← mul_div_mul_left 1 ((D : ℝ≥0) * R) hg',
     mul_one]
-  exact div_div_eq_mul_div _ _ _
 
 /-- **The numbers of rings in the cells are independent, with the same Poisson law.** -/
 theorem map_cells {g : ℕ → ℕ} {D R G : ℕ} (hg : ∀ u, 0 < g u) (hG : ∀ u, g u ≤ G) (hR : 0 < R) :
@@ -195,7 +194,7 @@ theorem map_cells {g : ℕ → ℕ} {D R G : ℕ} (hg : ∀ u, 0 < g u) (hG : �
   obtain ⟨u, j, hj, rfl⟩ := exists_eq_start_add hN0 c
   rw [hι1 i u j hj]
   subst hN
-  exact congrArg ProbabilityTheory.poissonMeasure (gear_colour hR (i, u) (hm u) hj)
+  exact congrArg ProbabilityTheory.poissonMeasure (gear_colour (i, u) (hm u) hj)
 
 /-! ### Cheap strands -/
 

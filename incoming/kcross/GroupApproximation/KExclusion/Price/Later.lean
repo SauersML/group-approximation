@@ -31,7 +31,7 @@ open MeasureTheory
 
 namespace GroupApproximation.KExclusion.Price
 
-variable {a b : ℝ} {τ : ℕ → ℤ → ℝ} {H : Set (ℤ × ℕ)} {g r : ℝ} {ω ω' : Blocks}
+variable {a b : ℝ} {τ : ℕ → ℤ → ℝ} {H : Set (ℤ × ℕ)} {g r : ℝ} {ω ω' : Blocks} {t L : ℕ}
 
 /-- Between any two points of `H` a way costs at most `g` more than the typical price `τ` of the
 whole units of time between them, with all rings in the two units at its ends. -/
@@ -40,17 +40,23 @@ def Calm (a b : ℝ) (τ : ℕ → ℤ → ℝ) (H : Set (ℤ × ℕ)) (g : ℝ)
     ((ω (u, k₁)).1 : ℝ) + price a b Set.univ ω (k₁ + 1) (k₂ - (k₁ + 1)) u z +
       ((ω (z, k₂)).1 : ℝ) ≤ τ (k₂ - (k₁ + 1)) (z - u) + g
 
+/-- All spots of the piece lie in the time from `t` to `t + L`. -/
+def Piece.Within (q : Piece) (t L : ℕ) : Prop :=
+  ∀ s ∈ q.spots, t ≤ s.unit ∧ s.unit < t + L
+
 /-- **A route that has become much cheaper has a cheap piece in the region.** -/
 theorem Route.exists_saves (ha : 0 ≤ a) (hb : 0 ≤ b) (ρ : Route) (hω : ∀ e ∉ H, ω e = ω' e)
-    (hc : Calm a b τ H g ω) (hgr : 0 ≤ g + r)
-    (h : ρ.price a b ω' + (g + r) < price a b Set.univ ω ρ.m ρ.n ρ.x ρ.y) :
-    ∃ q : Piece, q.spots ⊆ ρ.toPiece.spots ∧ q.Saves a b τ H r ω' := by
+    (hH : ∀ e ∈ H, t ≤ e.2 ∧ e.2 < t + L) (hc : Calm a b τ H g ω) (hgr : 0 ≤ g + r)
+    (h : ρ.price a b ω' + (g + r) < Price.price a b Set.univ ω ρ.m ρ.n ρ.x ρ.y) :
+    ∃ q : Piece, q.spots ⊆ ρ.toPiece.spots ∧ q.Within t L ∧ q.Saves a b τ H r ω' := by
   by_cases hv : ∃ s ∈ ρ.toPiece.spots, s.block ∈ H
   · obtain ⟨v⟩ := ρ.nonempty_visit H hv
     obtain ⟨i1, i2, i3, i4⟩ := v.spans
-    refine ⟨v.q, fun s hs ↦ ?_, v.k₁, v.k₂, ⟨i1, i2, i3, i4⟩, ?_⟩
+    refine ⟨v.q, fun s hs ↦ ?_, fun s hs ↦ ?_, v.k₁, v.k₂, ⟨i1, i2, i3, i4⟩, ?_⟩
     · rw [v.spots_eq]
       exact List.mem_append_left _ (List.mem_append_right _ hs)
+    · obtain ⟨j1, j2⟩ := v.unit_mem s hs
+      exact ⟨(hH _ i1).1.trans j1, j2.trans_lt (hH _ i2).2⟩
     · have h1 := v.price_le a b ha hb ω
       have h2 := v.add_le a b ω'
       have h3 := hc v.q.x v.q.y v.k₁ v.k₂ i1 i2 i3
@@ -68,15 +74,16 @@ variable {K p : ℝ}
 
 /-- **If the best way to the flat end has become much cheaper, then there is a cheap piece.** -/
 theorem exists_saves_of_flat_lt (hp : 0 < p) (hpK : p < K) (hω : ∀ e ∉ H, ω e = ω' e)
-    (hc : Calm (K - p) p τ H g ω) (hgr : 0 ≤ g + r) {N : ℕ} {x : ℤ}
+    (hH : ∀ e ∈ H, t ≤ e.2 ∧ e.2 < t + L) (hc : Calm (K - p) p τ H g ω) (hgr : 0 ≤ g + r)
+    {N : ℕ} {x : ℤ}
     (h : flat K p ω' 0 N x + (g + r) < flat K p ω 0 N x) :
-    ∃ q : Piece, q.Saves (K - p) p τ H r ω' := by
+    ∃ q : Piece, q.Within t L ∧ q.Saves (K - p) p τ H r ω' := by
   have ha : 0 ≤ K - p := (sub_pos.2 hpK).le
   obtain ⟨y, hy⟩ := exists_flat hp hpK ω' 0 N x
   have h1 := flat_le_price (K := K) (p := p) ω 0 N x y
   obtain ⟨z, w, -, h2⟩ := (Route.price_lt_iff ha hp.le mem_all ω' 0 N x y
     (price (K - p) p Set.univ ω 0 N x y - (g + r))).1 (by linarith)
-  obtain ⟨q, -, h3⟩ := Route.exists_saves ha hp.le ⟨0, N, x, y, z, w⟩ hω hc hgr (by
+  obtain ⟨q, -, h3⟩ := Route.exists_saves ha hp.le ⟨0, N, x, y, z, w⟩ hω hH hc hgr (by
     change Route.price (K - p) p ω' ⟨0, N, x, y, z, w⟩ + (g + r) <
       price (K - p) p Set.univ ω 0 N x y
     linarith)
@@ -84,16 +91,18 @@ theorem exists_saves_of_flat_lt (hp : 0 < p) (hpK : p < K) (hω : ∀ e ∉ H, �
 
 /-- **A later contact needs two cheap pieces that don't meet.** -/
 theorem exists_two_saves (hp : 0 < p) (hpK : p < K) (hω : ∀ e ∉ H, ω e = ω' e)
-    (hc : Calm (K - p) p τ H g ω) (hgr : 0 ≤ g + r) {l : ℤ} {c j : ℝ} {N k : ℕ} (hkN : k ≤ N)
-    (hH : ∀ e ∈ H, e.2 < k) (hk : Contact K p ω' l c N j k)
+    (hH : ∀ e ∈ H, t ≤ e.2 ∧ e.2 < t + L) (hc : Calm (K - p) p τ H g ω) (hgr : 0 ≤ g + r)
+    {l : ℤ} {c j : ℝ} {N k : ℕ} (hkN : k ≤ N) (htk : t + L ≤ k) (hk : Contact K p ω' l c N j k)
     (h : min (flat K p ω' 0 N 0) (flat K p ω' 0 N l + c) + (j + K + (g + r)) <
       min (flat K p ω 0 N 0) (flat K p ω 0 N l + c)) :
-    ∃ q q' : Piece, q.Apart q' ∧ q.Saves (K - p) p τ H r ω' ∧ q'.Saves (K - p) p τ H r ω' := by
+    ∃ q q' : Piece, q.Within t L ∧ q'.Within t L ∧ q.Apart q' ∧ q.Saves (K - p) p τ H r ω' ∧
+      q'.Saves (K - p) p τ H r ω' := by
   have ha : 0 ≤ K - p := (sub_pos.2 hpK).le
   obtain ⟨z, ⟨b1, b2⟩, hz⟩ := hk
   -- after the region nothing has changed
   have hF : ∀ y, flat K p ω' k (N - k) y = flat K p ω k (N - k) y := fun y ↦
-    flat_congr K p (N - k) y fun e he ↦ (hω e fun h1 ↦ absurd (hH e h1) (not_lt.2 he)).symm
+    flat_congr K p (N - k) y fun e he ↦
+      (hω e fun h1 ↦ absurd (hH e h1).2 (not_lt.2 (htk.trans he))).symm
   -- the ways over the border cost at least as much as the best ways
   have h1 : ∀ x y : ℤ, flat K p ω 0 N x ≤
       price (K - p) p Set.univ ω 0 k x y + flat K p ω k (N - k) y := by
@@ -124,13 +133,13 @@ theorem exists_two_saves (hp : 0 < p) (hpK : p < K) (hω : ∀ e ∉ H, ω e = �
       (s := price (K - p) p Set.univ ω 0 k 0 z - (g + r))
       (s' := price (K - p) p Set.univ ω 0 k l (z + 1) - (g + r)) (by linarith) (by linarith)
       (by linarith)
-  obtain ⟨q, hq, hs⟩ := ρ.exists_saves ha hp.le hω hc hgr (by
+  obtain ⟨q, hq, hw, hs⟩ := ρ.exists_saves ha hp.le hω hH hc hgr (by
     rw [e1, e2, e3, e4]
     linarith)
-  obtain ⟨q', hq', hs'⟩ := ρ'.exists_saves ha hp.le hω hc hgr (by
+  obtain ⟨q', hq', hw', hs'⟩ := ρ'.exists_saves ha hp.le hω hH hc hgr (by
     rw [e1', e2', e3', e4']
     linarith)
-  exact ⟨q, q', hρ.toPiece.of_subset hq hq', hs, hs'⟩
+  exact ⟨q, q', hw, hw', hρ.toPiece.of_subset hq hq', hs, hs'⟩
 
 /-! ### Which handicaps have a contact -/
 

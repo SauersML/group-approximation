@@ -1,4 +1,4 @@
-# kflat, 2026-12-18T08:25Z: K-exclusion: ways to a flat end, and best ways are short
+# kflat, 2026-12-18T09:15Z: K-exclusion: ways to a flat end, and best ways are short
 GroupApproximation.KExclusion.Price.Defs GroupApproximation.KExclusion.Price.map_shift
 GroupApproximation.KExclusion.Price.Regions GroupApproximation.KExclusion.Price.iIndepFun_of_disjoint
 GroupApproximation.KExclusion.Price.Moments GroupApproximation.KExclusion.Price.integrable_exp_price

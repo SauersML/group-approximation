@@ -10,7 +10,8 @@ Let `B`, `h` and `t` be the values at one point of the first, second and third d
 harmonic function on quaternionic hyperbolic space. The derivatives of the functions
 `‖B‖ ^ s ⟪h_q (a, ·), B⟫` in the directions `a`, with fixed coefficients, have a sum that is at
 least `(4 n + 8) ‖B‖ ^ (s + 2)` (`exists_rate_le`). Here `q` is one of `1, i, j, k`, and
-`h_q (a, b) = h (a q, b q)`. The integral of such a sum over a compact quotient is 0, so `B = 0`.
+`h_q (a, b) = h (a q, b q)`. It is used that `h` is symmetric with trace 0. The integral of such
+a sum over a compact quotient is 0, so `B = 0`.
 -/
 
 open scoped Quaternion RealInnerProductSpace
@@ -89,9 +90,9 @@ theorem sum_rate (s : ℝ) (q : ℍ[ℝ]) (t : Fin n → Fin 4 → Vec n H) {c :
 
 /-- **The first derivatives are bounded by a combination of derivatives, at one point.** -/
 theorem exists_rate_le (hn : 2 ≤ n) {s : ℝ} (hs0 : 0 < s)
-    (hs : s ^ 2 * (n + 2) < 8 * (n - 1) * (1 + s)) :
+    (hs : ((n + 2) * s) ^ 2 < 4 * (n + 1) * ((4 * n - 1) * s + 4 * n)) :
     ∃ κ : ℝ, ∀ (h : Fin n → Fin n → ℍ[ℝ] →ₗ[ℝ] ℍ[ℝ] →ₗ[ℝ] H) (B : Fin n → ℍ[ℝ] →ₗ[ℝ] H)
-      (t : ℍ[ℝ] → Fin n → Fin 4 → Vec n H),
+      (t : ℍ[ℝ] → Fin n → Fin 4 → Vec n H), swap h = h → trace h = 0 →
       ∑ i, ∑ p, t 1 i p = (-(4 * n + 8) : ℝ) • gradVec B →
       (∀ q, IsImUnit q → ∑ i, ∑ p, t q i p = (4 * n : ℝ) • gradVec B) →
       (4 * n + 8) * ‖gradVec B‖ ^ (s + 2) ≤
@@ -99,10 +100,10 @@ theorem exists_rate_le (hn : 2 ≤ n) {s : ℝ} (hs0 : 0 < s)
           (n + 2) * (∑ i, ∑ p, rate h B s qi (t qi i p) i p +
             ∑ i, ∑ p, rate h B s qj (t qj i p) i p + ∑ i, ∑ p, rate h B s qk (t qk i p) i p)) -
           ∑ i, ∑ p, rate h B s 1 (t 1 i p) i p := by
-  obtain ⟨δ, hδ, hw⟩ := exists_weighted_le (F := H) hn hs
-  refine ⟨(1 + s) / δ, fun h B t h1 hq => ?_⟩
-  have w := hw h B
-  have hS := sum_slope_sq_le h B
+  obtain ⟨δ, hδ, hw⟩ := exists_weighted_le (F := H) hn hs0.le hs
+  refine ⟨(1 + s) / δ, fun h B t hsw htr h1 hq => ?_⟩
+  have w := hw h B hsw htr
+  have hS := sum_slope_sq_le B h
   rw [sum_rate h B s 1 (t 1) h1, sum_rate h B s qi (t qi) (hq qi (Or.inl rfl)),
     sum_rate h B s qj (t qj) (hq qj (Or.inr (Or.inl rfl))),
     sum_rate h B s qk (t qk) (hq qk (Or.inr (Or.inr rfl)))]

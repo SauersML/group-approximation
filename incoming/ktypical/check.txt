@@ -1,4 +1,4 @@
-# ktypical, 2026-12-18T08:50Z: K-exclusion: the typical price in terms of the flux, and how rare others are
+# ktypical, 2026-12-18T09:14Z: K-exclusion: the typical price in terms of the flux, and how rare others are
 GroupApproximation.KExclusion.Price.SizeDown GroupApproximation.KExclusion.Price.HeightsArePrices.exists_size_ge
 GroupApproximation.KExclusion.Price.Corner GroupApproximation.KExclusion.Price.HeightsArePrices.cone_of_corner
 GroupApproximation.KExclusion.Price.Mean GroupApproximation.KExclusion.Price.HeightsArePrices.typicalPrices

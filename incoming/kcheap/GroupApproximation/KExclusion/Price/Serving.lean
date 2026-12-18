@@ -14,8 +14,8 @@ such that `Serves` is true for all directions near `Y / N`.  So for a chord of a
 `M * h / x`
 
 * a way in a thin tube around it saves `M * h` with probability at least `exp (-1.05 * β * h)`;
-* a way between two given points of the tube saves `(M - 4) * h` with probability at most
-  `exp (-0.9 * β * h)`, and `2.2 * M * h` with probability at most `exp (-1.9 * β * h)`.
+* a way between two given points of the tube of double width saves `(M - 4) * h` with probability
+  at most `exp (-0.9 * β * h)`, and `2.2 * M * h` with probability at most `exp (-1.9 * β * h)`.
 
 `exists_serves_of_corner` says the same for some direction inside the cone.
 
@@ -195,17 +195,17 @@ theorem rate_ge_of_fill (ha : 0 ≤ a) (hb : 0 ≤ b) (hw : Level a b w lo hi) (
 /-- **A way between two points of a tube that saves `g` is rare.** -/
 theorem Level.low_le (ha : 0 ≤ a) (hb : 0 ≤ b) (hw : Level a b w lo hi) (hN : 1 ≤ N)
     {κ θ x g u G : ℝ} (hlo : lo + κ ≤ Y / N) (hhi : Y / N + κ ≤ hi) (hθ : 0 < θ)
-    (hθκ : 3000 * θ ≤ κ) (hθx : 3000 * ((a + b) * θ) ≤ x) {L : ℕ} {Y' : ℤ} (hL : 0 < L)
+    (hθκ : 5000 * θ ≤ κ) (hθx : 5000 * ((a + b) * θ) ≤ x) {L : ℕ} {Y' : ℤ} (hL : 0 < L)
     (hdir : |(Y' : ℝ) / L - Y / N| ≤ θ) (hu0 : 0 ≤ u) (hu : toll a b 0 Y < (w - u) * N)
     (hg : (1001 / 1000 * L + N) * u + 1 / 1000 * (x * L) < g) {z : ℤ} {m : ℕ} {e e' : ℤ × ℕ}
-    (he : e ∈ chordTube z m L Y' (θ * L)) (he' : e' ∈ chordTube z m L Y' (θ * L))
+    (he : e ∈ chordTube z m L Y' (2 * θ * L)) (he' : e' ∈ chordTube z m L Y' (2 * θ * L))
     (hee : e.2 ≤ e'.2) (hG : G ≤ L / N * rate a b N Y ((w - u) * N)) :
     blockLaw.real {ω | price a b Set.univ ω e.2 (e'.2 - e.2) e.1 e'.1 <
       typical a b (e'.2 - e.2) (e'.1 - e.1) - g} ≤ Real.exp (-G) := by
   have hN0 : (0 : ℝ) < N := Nat.cast_pos.2 hN
   have hL0 : (0 : ℝ) < L := Nat.cast_pos.2 hL
-  obtain ⟨he1, he2, he3⟩ := he
-  obtain ⟨he1', he2', he3'⟩ := he'
+  obtain ⟨he1, -, he3⟩ := he
+  obtain ⟨-, he2', he3'⟩ := he'
   obtain ⟨v', hv'⟩ : ∃ v' : ℝ, v' = Y' / L := ⟨_, rfl⟩
   obtain ⟨v, hv⟩ : ∃ v : ℝ, v = Y / N := ⟨_, rfl⟩
   rw [← hv'] at he3 he3' hdir
@@ -236,7 +236,7 @@ theorem Level.low_le (ha : 0 ≤ a) (hb : 0 ≤ b) (hw : Level a b w lo hi) (hN 
         linarith
       · exact h
     have hTN : ((T * N : ℕ) : ℝ) = T * N := Nat.cast_mul T N
-    have h1 : |(y : ℝ) - Y / N * t| ≤ 3 * θ * L := by
+    have h1 : |(y : ℝ) - Y / N * t| ≤ 5 * θ * L := by
       have h2 : |(v' - v) * t| ≤ θ * L := by
         rw [abs_mul, abs_of_nonneg ht0]
         exact mul_le_mul hdir htL' ht0 hθ.le
@@ -251,13 +251,13 @@ theorem Level.low_le (ha : 0 ≤ a) (hb : 0 ≤ b) (hw : Level a b w lo hi) (hN 
         rw [hTN]
         linarith
       exact Nat.cast_lt.1 h3
-    have h3 : 3 * θ * L ≤ κ * (((T * N : ℕ) : ℝ) - t) := by
+    have h3 : 5 * θ * L ≤ κ * (((T * N : ℕ) : ℝ) - t) := by
       have h4 : 1 / 1000 * (L : ℝ) ≤ ((T * N : ℕ) : ℝ) - t := by
         rw [hTN]
         linarith
       have h5 := mul_le_mul hθκ h4 (by positivity) (by linarith)
       linarith
-    have h4 : ((T * N : ℕ) : ℝ) * u < g - (a + b) * (3 * θ * L) := by
+    have h4 : ((T * N : ℕ) : ℝ) * u < g - (a + b) * (5 * θ * L) := by
       have h5 := mul_le_mul_of_nonneg_right hT2 hu0
       have h6 := mul_le_mul_of_nonneg_right hθx hL0.le
       rw [hTN]
@@ -398,12 +398,12 @@ theorem Level.exists_one (ha : 0 < a) (hb : 0 < b) (hw : Level a b w lo hi) (hN 
   obtain ⟨R, hR⟩ : ∃ R : ℕ, k * s ≤ min a b * R := by
     obtain ⟨R, hR⟩ := exists_nat_ge (k * s / min a b)
     refine ⟨R, ?_⟩
-    rw [mul_comm]
+    rw [mul_comm (min a b)]
     exact (div_le_iff₀ hmin).1 hR
   obtain ⟨R', hR'⟩ : ∃ R' : ℕ, 1 ≤ min a b * R' := by
     obtain ⟨R', hR'⟩ := exists_nat_ge (1 / min a b)
     refine ⟨R', ?_⟩
-    rw [mul_comm]
+    rw [mul_comm (min a b)]
     exact (div_le_iff₀ hmin).1 hR'
   -- the constants
   obtain ⟨κ, hκ⟩ : ∃ κ, κ = min (v - lo) (hi - v) := ⟨_, rfl⟩
@@ -442,7 +442,7 @@ theorem Level.exists_one (ha : 0 < a) (hb : 0 < b) (hw : Level a b w lo hi) (hN 
     (le_add_of_nonneg_right (by positivity)).trans hh
   have hh2 : 60 * C ≤ β * h := by
     have h2 : 60 * C / β ≤ h := (le_add_of_nonneg_left (by positivity)).trans hh
-    rw [mul_comm]
+    rw [mul_comm β]
     exact (div_le_iff₀ hβ0).1 h2
   have hh0 : 0 < h := (by positivity : 0 < x / M * (V * (2 / θ) + U * (800 / x))).trans_le hh1
   -- the length
@@ -577,7 +577,9 @@ theorem Level.exists_one (ha : 0 < a) (hb : 0 < b) (hw : Level a b w lo hi) (hN 
     have h5 : β * h + f / N = f / N * (M * h / x + 1) := by
       rw [hβ]
       field_simp
-    rw [h4, h5, ← mul_assoc]
+    have h6 : 103 / 100 * (f / N * (M * h / x + 1)) = 103 / 100 * (f / N) * (M * h / x + 1) := by
+      ring
+    rw [h4, h5, h6]
     exact mul_le_mul_of_nonneg_left (hq'.trans hL2) (by positivity)
   have h4 := neg_abs_le (Real.log c)
   have h5 : 0 < f / N := div_pos hf hN0
@@ -607,12 +609,12 @@ theorem Level.exists_serves (ha : 0 < a) (hb : 0 < b) (hw : Level a b w lo hi) (
     exact lt_min (sub_pos.2 hlo) (sub_pos.2 hhi)
   have hκ1 : lo + κ ≤ Y / N := by linarith [hκ.le.trans (min_le_left _ _)]
   have hκ2 : Y / N + κ ≤ hi := by linarith [hκ.le.trans (min_le_right _ _)]
-  obtain ⟨θ, hθ⟩ : ∃ θ, θ = min (κ / 3000) (x / (3000 * (a + b))) := ⟨_, rfl⟩
+  obtain ⟨θ, hθ⟩ : ∃ θ, θ = min (κ / 5000) (x / (5000 * (a + b))) := ⟨_, rfl⟩
   have hθ0 : 0 < θ := by
     rw [hθ]
     exact lt_min (by positivity) (by positivity)
-  have hθ1 : 3000 * θ ≤ κ := by linarith [hθ.le.trans (min_le_left _ _)]
-  have hθ2 : 3000 * ((a + b) * θ) ≤ x := by
+  have hθ1 : 5000 * θ ≤ κ := by linarith [hθ.le.trans (min_le_left _ _)]
+  have hθ2 : 5000 * ((a + b) * θ) ≤ x := by
     have h1 := (le_div_iff₀ (by positivity)).1 (hθ.le.trans (min_le_right _ _))
     linarith
   obtain ⟨ρ₀, h₀, hρ₀, hh₀, hone⟩ :=
@@ -638,12 +640,13 @@ theorem Level.exists_serves (ha : 0 < a) (hb : 0 < b) (hw : Level a b w lo hi) (
     rw [hf1, rate_eq_zero ha.le hb.le N h2] at h1
     push_cast at h1
     linarith
-  refine ⟨min ρ₀ θ, θ, h₀ + 3000 * (N + 1) * x, lt_min hρ₀ hθ0, hθ0, by positivity, ?_⟩
+  refine ⟨min ρ₀ θ, θ, h₀ + (3000 * (N + 1) * x + x / θ), lt_min hρ₀ hθ0, hθ0, by positivity, ?_⟩
   -- the length
-  have hlen : ∀ h, h₀ + 3000 * (N + 1) * x ≤ h → ∀ L : ℕ, L = ⌈M * h / x⌉₊ →
-      0 < h ∧ M * h ≤ x * L ∧ x * L ≤ M * h + x ∧ 3000 * ((N : ℝ) + 1) ≤ L := by
+  have hlen : ∀ h, h₀ + (3000 * (N + 1) * x + x / θ) ≤ h → ∀ L : ℕ, L = ⌈M * h / x⌉₊ →
+      0 < h ∧ M * h ≤ x * L ∧ x * L ≤ M * h + x ∧ 3000 * ((N : ℝ) + 1) ≤ L ∧ 1 ≤ θ * L := by
     intro h hh L hL
     have hq : 0 < 3000 * ((N : ℝ) + 1) * x := by positivity
+    have hq' : 0 < x / θ := div_pos hx hθ0
     have hh0 : 0 < h := by linarith
     have h1 : M * h / x ≤ L := by
       rw [hL]
@@ -657,10 +660,11 @@ theorem Level.exists_serves (ha : 0 < a) (hb : 0 < b) (hw : Level a b w lo hi) (
     have h4 : x * L ≤ M * h + x := by
       have h5 := mul_le_mul_of_nonneg_left h2 hx.le
       rwa [mul_add, mul_div_cancel₀ _ hx.ne', mul_one] at h5
-    refine ⟨hh0, h3, h4, ?_⟩
     have h5 : h ≤ M * h := le_mul_of_one_le_left hh0.le (by linarith)
-    refine le_of_mul_le_mul_left ?_ hx
-    linarith
+    refine ⟨hh0, h3, h4, le_of_mul_le_mul_left (by linarith) hx, ?_⟩
+    have h6 : x / θ ≤ x * L := by linarith
+    have h7 := (div_le_iff₀ hθ0).1 h6
+    exact le_of_mul_le_mul_left (by linarith : x * 1 ≤ x * (θ * L)) hx
   have hrate : ∀ h (L : ℕ), M * h ≤ x * L → β * h ≤ L / N * f := by
     intro h L h1
     have h2 : β * h = M * h / x * (f / N) := by
@@ -670,13 +674,14 @@ theorem Level.exists_serves (ha : 0 < a) (hb : 0 < b) (hw : Level a b w lo hi) (
     rw [h2, h3]
     refine mul_le_mul_of_nonneg_right ((div_le_iff₀ hx).2 ?_) (by positivity)
     linarith
-  refine ⟨fun h hh L Y' hL hdir z m ↦ ?_, fun h hh L Y' hL hdir z m e he e' he' hee ↦ ?_,
+  refine ⟨fun h hh L hL ↦ (hlen h hh L hL).2.2.2.2, fun h hh L Y' hL hdir z m ↦ ?_,
+    fun h hh L Y' hL hdir z m e he e' he' hee ↦ ?_,
     fun h hh L Y' hL hdir z m e he e' he' hee ↦ ?_⟩
   · have h1 : |(Y' : ℝ) / L - Y / N| ≤ min ρ₀ θ := hdir
     exact hone h ((le_add_of_nonneg_right (by positivity)).trans hh) L Y' hL
       (h1.trans (min_le_left _ _)) z m
   · have h1 : |(Y' : ℝ) / L - Y / N| ≤ min ρ₀ θ := hdir
-    obtain ⟨hh0, h2, h3, h4⟩ := hlen h hh L hL
+    obtain ⟨hh0, h2, h3, h4, -⟩ := hlen h hh L hL
     have hL0 : (0 : ℝ) < L := lt_of_lt_of_le (by positivity) h4
     have h5 := mul_le_mul_of_nonneg_left h4 hx.le
     have h6 := mul_le_mul_of_nonneg_right hM hh0.le
@@ -688,7 +693,7 @@ theorem Level.exists_serves (ha : 0 < a) (hb : 0 < b) (hw : Level a b w lo hi) (
       have h9 : 0 ≤ (L : ℝ) / N * f := by positivity
       linarith
   · have h1 : |(Y' : ℝ) / L - Y / N| ≤ min ρ₀ θ := hdir
-    obtain ⟨hh0, h2, h3, h4⟩ := hlen h hh L hL
+    obtain ⟨hh0, h2, h3, h4, -⟩ := hlen h hh L hL
     have hL0 : (0 : ℝ) < L := lt_of_lt_of_le (by positivity) h4
     have h5 := mul_le_mul_of_nonneg_left h4 hx.le
     refine hw.low_le (u := 21 / 10 * x) ha.le hb.le hN hκ1 hκ2 hθ0 hθ1 hθ2 (Nat.cast_pos.1 hL0)
@@ -804,6 +809,6 @@ theorem HeightsArePrices.exists_serves_of_corner (H : HeightsArePrices K p)
   have hq : ((q.num : ℤ) : ℝ) / (q.den : ℕ) = q := (Rat.cast_def q).symm
   refine ⟨q, ⟨hq1, hq2⟩, fun M b₀ hM hb₀ ↦ ?_⟩
   rw [← hq] at hq1 hq2 ⊢
-  exact H.exists_serves hp q.pos hq1 hq2 hM hb₀
+  exact H.exists_serves hp (Nat.pos_of_ne_zero q.den_nz) hq1 hq2 hM hb₀
 
 end GroupApproximation.KExclusion.Price

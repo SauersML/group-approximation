@@ -89,7 +89,7 @@ theorem tendsto_semi_flat_sub (hp : 0 ≤ p) (hpK : p ≤ K) (n : ℕ) (x y : �
   have h1 := tendsto_semi_flat hp hpK n ![x, y] (G := fun r ↦ G (r 0 - r 1))
     (hGm.comp ((measurable_pi_apply 0).sub (measurable_pi_apply 1))) hc h0
   refine h1.congr fun m ↦ ?_
-  refine congrArg (fun φ : (ℤ → ℝ) → ℝ ↦ (box K (wide m)).semi n φ (line (K - p)))
+  refine congrArg (fun F : (ℤ → ℝ) → ℝ ↦ (box K (wide m)).semi n F (line (K - p)))
     (funext fun h ↦ congrArg G ?_)
   change h x - (K - p) * (x : ℝ) - (h y - (K - p) * (y : ℝ)) =
     h x - h y - (K - p) * ((x : ℝ) - y)

@@ -62,8 +62,7 @@ theorem field_congr {E : Type*} {ν ν' : E → Measure ℝ} [∀ e, IsFiniteMea
       exact Measure.map_infinitePi_infinitePi_of_inj Subtype.val_injective
     rw [← h2, Measure.map_apply hr (hGm hX)]
     refine congrArg (field ρ) (Set.ext fun ω ↦ h ω (G fun e ↦ ω e) fun e he ↦ ?_)
-    rw [hG]
-    exact (dif_pos he).symm
+    simp only [hG, dif_pos he]
   have h3 : (fun e : Q ↦ poissonClock (ν e)) = fun e : Q ↦ poissonClock (ν' e) :=
     funext fun e ↦ by rw [hν e e.2]
   rw [h1 ν inferInstance, h1 ν' inferInstance, h3]
