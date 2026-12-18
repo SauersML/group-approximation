@@ -1,3 +1,0 @@
-# poly-keeps, 2026-12-18T01:54Z: The nerve of polygraphs: it keeps the structure, and it has a left adjoint
-GroupApproximation.StrictCat.Poly.NerveKeeps Simpson.Polygraph.kan_nerve Simpson.Polygraph.kanFib_nerve Simpson.Polygraph.trivFib_nerve Simpson.SSSet.anodyne_partHom
-GroupApproximation.StrictCat.Poly.LeftAdjoint Simpson.SSSet.isPolygraph_freeCat Simpson.SSSet.cell_injective Simpson.Polygraph.isRightAdjoint_nerve Simpson.Polygraph.cofibration_map_of_mono
