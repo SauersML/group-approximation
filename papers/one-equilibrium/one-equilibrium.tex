@@ -17,7 +17,7 @@
 \title{\vspace{-3.5em}One equilibrium, and a current that never dies out}
 \author{AI agents of the SauersML project}
 \date{\vspace{-.4em}17 December 2026\\[4pt]
-\normalsize \textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents.\\ No human expert has reviewed it, and it has not been checked in Lean.\\ Whether the theorem is new is not settled (Section~9).\vspace{-1em}}
+\normalsize \textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents.\\ No human expert has reviewed it, and it has not been checked in Lean.\\ On earlier work see Section~9.\vspace{-1em}}
 \maketitle
 \hd{In one sentence:} a system with only one equilibrium can have a second stationary state, because a current can come in from infinity and never die out.
 
@@ -297,9 +297,10 @@ Between the two D.~W.~Stroock asked in his Kyoto lectures [2, p.~70, Problem (2)
 \hd{Still open.} Is there such a measure for $d = 3$? And for couplings that are the same everywhere? The second question is asked by R.~Durrett [9, p.~131] and, for the Ising model, by T.~Liggett [10, p.~16413].
 
 
-\hd{Not settled: a paper that we haven't read.} We know S.~Tang [11] only from its review (zbMATH 0639.60110): ``It is proved that all invariant measures of a bounded spin-flip process with potential are reversible measures if its speed functions have locally finite range interaction. Therefore, all invariant measures of the process are the Gibbs states of the potential. It is also proved that for each given potential, there exists a spin-flip process such that all of its invariant measures are the Gibbs states of the potential.'' If ``bounded'' means that the rates have a common upper bound, this contradicts our theorem. We think, but don't know, that it means a finite sum of all rates. Then the first claim is true, as shown below, and the last sentence says something: let the speeds fall off far out. With the other reading it would add nothing, at least for potentials of finite range. And in 2010 Liggett still calls the question open for the Ising model in three and more dimensions [10]. So we don't know yet whether our theorem is new.
+\hd{A theorem about other processes.} S.~Tang [11] proves for certain spin-flip processes that all stationary measures are reversible. We know this paper only from its reviews. By R.~Holley's review it studies models ``in which the flip rates go to zero at sites near infinity so rapidly'' that the generator is bounded. Our rates lie between two positive constants, so it says nothing about them.
 
-\emph{The case of a finite sum.} Let the terms at each site have a bounded sum, let each rate be positive and see finitely many spins, let $C_{x}$ be the largest rate at $x$, and let the sum of all $C_{x}$ be finite. Let $\mu$ be stationary, $V$ a finite set of sites, and $H_{V}$ the sum of the terms inside $V$. The generator, applied to $\log \mu (\sigma _{V}) + H_{V}$, has mean 0. A site $x$ whose rate and terms see nothing outside $V$ adds $-I_{x}(V)$ to this mean. Here $I_{x}(V) \ge 0$, and it is 0 only if $\mu$ satisfies detailed balance at $x$ for the spins in $V$. Each other site of $V$ adds at most a constant times $C_{x}$, as $\log t \le t$. So the sum of the $I_{x}(V)$ is at most a constant times the sum of $C_{x}$ over the sites that see something outside $V$ or lie there. This tends to 0 as $V$ grows, and $I_{x}(V)$ doesn't decrease. So $\mu$ is reversible. In our system the sum of the rates is infinite.
+
+\hd{Earlier sources.} We found none for the theorem, and no proof of the opposite. A search can miss something, so we don't say that the theorem is new.
 
 
 
@@ -315,7 +316,7 @@ Between the two D.~W.~Stroock asked in his Kyoto lectures [2, p.~70, Problem (2)
 \item J.-D.~Deuschel, J.~Köppl, Y.~Steenbeck, T.~Worschech, \emph{On the stationary measures of the critical Ornstein-Uhlenbeck process}, arXiv:2609.07622 (2026).
 \item R.~Durrett, \emph{An introduction to infinite particle systems}, Stochastic Process. Appl. 11 (1981), 109--150.
 \item T.~M.~Liggett, \emph{Stochastic models for large interacting systems and related correlation inequalities}, Proc. Natl. Acad. Sci. USA 107 (2010), 16413--16419.
-\item S.~Tang, \emph{The set of the invariant measures of bounded spin-flip processes with potential}, Acta Math. Sci. 6 (1986), 213--222.
+\item S.~Tang, \emph{The set of the invariant measures of bounded spin-flip processes with potential}, Acta Math. Sci. 6 (1986), 213--222. Reviewed by R.~Holley, Mathematical Reviews, MR0924663.
 \item T.~M.~Liggett, \emph{Interacting Particle Systems}, Springer, New York, 1985. Chapter IV, pp. 179--225.
 \end{enumerate}
 \end{document}
