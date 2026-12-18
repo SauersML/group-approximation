@@ -1,2 +1,0 @@
-# kflux-meeting, 2026-12-18T08:30Z: The place where two families meet is typical, statement
-GroupApproximation.KExclusion.Apart.Meeting GroupApproximation.KExclusion.Price.PassesBy GroupApproximation.KExclusion.Price.TypicalMeeting
