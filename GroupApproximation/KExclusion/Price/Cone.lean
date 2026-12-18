@@ -23,9 +23,9 @@ The *excess* of a way is its price minus `w` times its time.
   (`size_le`), and it is at least the time to every power below one, for some time that is not
   larger (`size_ge`).  So the excess is about the square root of the time.
 
-The aim is to show that this is impossible.  For K-exclusion it follows that the flux has no corner:
-at a corner of the flux there is such a cone, with `a = K - p` and `b = p` for the density `p`, and
-`w` is the flux at `p`.
+This is impossible (`NoCone`, proved in `Price/Around` as `noCone`).  For K-exclusion it follows
+that the flux has no corner: at a corner of the flux there is such a cone, with `a = K - p` and
+`b = p` for the density `p`, and `w` is the flux at `p`.
 
 The idea, a long way along an end of the cone that has to keep to its row, is due to OpenAI
 (24 September 2026) and to S. Armstrong and A. Bou-Rabee (28 November 2026), for first passage
@@ -83,7 +83,7 @@ structure Cone (a b w lo hi : ℝ) (g : ℝ → ℝ) : Prop where
   size_ge : ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∃ (m : ℕ) (y : ℤ), 1 ≤ m ∧ m ≤ n ∧
     Inner lo hi (y / m) ∧ (n : ℝ) ^ (1 - ε) ≤ ∫ ω, excess a b w ω 0 m 0 y ^ 2 ∂blockLaw
 
-/-- **There is no such cone.** -/
+/-- **There is no such cone.**  This is proved in `Price/Around` (`noCone`). -/
 def NoCone : Prop :=
   ∀ (a b w lo hi : ℝ) (g : ℝ → ℝ), ¬ Cone a b w lo hi g
 

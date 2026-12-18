@@ -11,9 +11,9 @@ let
 
 `gap f K p v = sup over u in [0, K] of f u - f p + (u - p) * v`.
 
-This is a convex function of `v` that is never negative (`convexOn_gap`, `gap_nonneg`).  It vanishes
-exactly on a closed interval inside `(-1, 1)`, and if `f` has no derivative at `p`, this interval is
-not a single point (`exists_cone_of_corner`).
+This is a convex function of `v` that is never negative (`convexOn_gap`, `gap_nonneg`).  Let
+`0 < p < K`.  Then it vanishes exactly on a closed interval inside `(-1, 1)`, and if `f` has no
+derivative at `p`, this interval is not a single point (`exists_cone_of_corner`).
 
 If `f` is the flux and `p` the density, then `f p + gap f K p v` is the price for each unit of time
 of long ways in the direction `v`.  So at a corner of the flux there is a whole cone of directions

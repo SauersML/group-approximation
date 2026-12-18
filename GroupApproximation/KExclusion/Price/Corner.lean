@@ -6,11 +6,15 @@ import GroupApproximation.KExclusion.Price.SizeUp
 
 Suppose that the flux `speed K` of K-exclusion has no derivative at a density `p` strictly between
 `0` and `K`.  Then the prices for this density have everything that `Cone` asks for
-(`HeightsArePrices.cone_of_corner`).  Two facts about the process are hypotheses here: that the
-heights are least prices (`HeightsArePrices K p`), and that the rows are rough (`RoughRows K p`).
-The second one is only needed where the flux has no derivative.
+(`HeightsArePrices.cone_of_corner`).  Two facts about the process are hypotheses here:
 
-So if there is no cone (`NoCone`), then the flux has a derivative at `p`
+* the heights are least prices (`HeightsArePrices K p`); this is the theorem `heightsArePrices` in
+  `Price/Starts`;
+* the rows are rough (`RoughRows K p`): the height difference over the distance `l`, minus `p * l`,
+  has a mean square of at least `l ^ (1 - ε)`, for every large `l`.  This is only needed where the
+  flux has no derivative.
+
+So if there is no cone (`NoCone`, proved in `Price/Around`), then the flux has a derivative at `p`
 (`HeightsArePrices.differentiableAt_speed`).
 -/
 

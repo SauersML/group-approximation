@@ -11,10 +11,14 @@ import GroupApproximation.KExclusion.Whole.Bridge
 continuous derivative on `[0, K]`, the ends included.  This file proves it from two statements that
 are hypotheses here (`statement_of`):
 
-* `RoughRows K p`: at late times the height difference over the distance `l` has a mean square of at
-  least `l ^ (1 - ε)`, for every density `p` between `0` and `K` at which the flux has no
-  derivative;
+* `RoughRows K p`, for every density `p` between `0` and `K` at which the flux has no derivative: at
+  late times the height difference over the distance `l`, minus `p * l`, has a mean square of at
+  least `l ^ (1 - ε)`, for every `ε > 0` and every large `l`;
 * `NoCone`: prices of ways don't have a cone of directions with one price.
+
+The second one is the theorem `noCone` in `Price/Around`.  That heights are least prices of ways is
+not a hypothesis: it is the theorem `heightsArePrices` in `Price/Starts`.  All parts come together
+in `KExclusion/Whole/NoCorners`.
 -/
 
 set_option autoImplicit false

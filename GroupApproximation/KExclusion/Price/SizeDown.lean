@@ -9,9 +9,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 # If the rows are rough, the excess is hardly smaller than the square root of the time
 
 Let the rows of K-exclusion be rough (`RoughRows K p`), and let `lo < hi` be any two numbers.  Then
-for every `ε > 0` and every large `n` there is a direction in the middle half of `[lo, hi]` for
-which the mean square of the excess is at least `n ^ (1 - ε)`
-(`HeightsArePrices.exists_size_ge`).
+for every `ε` with `0 < ε ≤ 1` and every large `n` there is a direction in the middle half of
+`[lo, hi]` for which the mean square of the excess after the time `n` is at least `n ^ (1 - ε)`
+(`HeightsArePrices.exists_size_ge_of_le_one`).  `HeightsArePrices.exists_size_ge` is the form that
+`Cone` asks for.
 
 *Proof.*  Start with the straight heights of the slope `p` and wait for a time `T`.  Take the row at
 this time as a new start and wait for another time `n`.  Let `z` be a place.  The height at `x` is
