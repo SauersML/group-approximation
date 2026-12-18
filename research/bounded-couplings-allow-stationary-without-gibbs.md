@@ -127,6 +127,7 @@ So for `w = r^(-α)`, `ℓ = r` and fixed `p_0` a hole is held for about `r^(-1-
 
 **Where the question is printed.**
 
+- R. A. Holley and D. W. Stroock, *In one and two dimensions, every stationary measure for a stochastic Ising model is a Gibbs state*, Comm. Math. Phys. 55 (1977), 37-45. Theorem 1.7, for `d = 1, 2`: with a potential of finite range the stationary measures are exactly the Gibbs measures; "we have not insisted that {J_F} be translation invariant" (p. 38). Remark 1.25, p. 44: "What one really wants is to know whether Theorem 1.7 holds when d >= 3." As printed, that is for potentials that may depend on the place, and by `finite-range-allows-stationary-without-gibbs` it does not hold for `d >= 4`. For `d = 3`, and for potentials that are the same everywhere, it is open.
 - D. W. Stroock, *Lectures on infinite interacting systems*, Kyoto Lectures in Mathematics 11 (lectures of 1977), https://repository.kulib.kyoto-u.ac.jp/dspace/handle/2433/84916. The spins are ±1. The potential is bounded uniformly in space
   (p. 2) and the rates lie between two positive constants (p. 54); translation invariance is not assumed. Open Problem (2)(ii), p. 70, asks for the case of one Gibbs measure: "If G(J) has exactly one element, is {T_t, t > 0} ergodic?", and whether "the restriction on dimension" to 1 and 2 is necessary.
 - T. Liggett, *Interacting Particle Systems* (1985), Chapter IV, p. 224, Problem 1: "Is the conclusion of Theorem 5.14 true in dimensions greater than two?" The potential there may depend on the place: Theorem 5.14 (p. 221) takes a supremum over x and assumes nothing about translations. So for `d >= 4` the problem as printed has the answer no, by `finite-range-allows-stationary-without-gibbs`, where his assumptions are gone through one by one. For `d = 3`, and for potentials that are the same everywhere, it is open.
@@ -135,7 +136,7 @@ So for `w = r^(-α)`, `ℓ = r` and fixed `p_0` a hole is held for about `r^(-1-
 
 So experts expect the answer "yes", and the title of this page goes against that expectation.
 
-*Not read:* the paper of 1977, and of Liggett's book everything but Chapter IV. The other sources were read by AI agents, some of them only in part.
+*Not read:* of Liggett's book everything but Chapter IV. The other sources were read by AI agents, some of them only in part.
 
 **Why the bounds matter.** If couplings may grow without limit, a conserved quantity can be protected better and better far away. With uniform bounds every quantity that
 is carried by a bounded number of spins leaks at a fixed rate at every place.
