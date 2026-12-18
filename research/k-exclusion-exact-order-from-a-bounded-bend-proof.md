@@ -40,7 +40,7 @@ And `6R/b = 18(κℓ)^(1/2) θ^(-1) C_0^(-1/2) T^(2/3)`. For large `C_0` and sma
 
 Let `g` be evenly spread with density `ρ` and a random phase. Let `h <= h_+`, step by step, be equilibria of densities `ρ` and `ρ+D`, independent of the rings and of the phase of `g`; with the same rings they stay in this order, and their joint law stays the same. `Δ` is the increment over `[z,z+L]` at the time `T`.
 
-By Step 1 and (O), likely `Δg <= Δh_+`. Let `Y = Δh_+ - Δg`. Its mean is exactly `DL`, since with a random phase all places are alike for `g`, too; and `E Y^2 <= CL`, since all increments have variances of at most `CL` and `DL <= L^(1/2)` for small `η`. As `Y < 0` only with probability `Cε`,
+By Step 1 and (O), likely `Δg <= Δh_+`. Let `Y = Δh_+ - Δg`. Its mean is exactly `DL`, since with a random phase all places are alike for `g`, too; and `E Y^2 <= CL`, since all increments have variances of at most `CL` (for equilibria and for evenly spread starts at every time) and `DL <= L^(1/2)` for small `η`. As `Y < 0` only with probability `Cε`,
 `E|Y| = E Y + 2E max(-Y,0) <= DL + Cε^(1/2) L^(1/2)`.
 Always `Δh <= Δh_+`, and the mean of the difference is `DL`. As `DL = C_0 η^(1/2) L^(1/2)`,
 `E|Δg - Δh| <= C( C_0 η^(1/2) + ε^(1/2) + L^(-1/2) ) L^(1/2)`.

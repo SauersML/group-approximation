@@ -29,7 +29,7 @@ title: "K-exclusion with jumps in one direction: wherever the slope of the flux 
 
 *If not, there are `c > 0` and times `T_n -> ∞` with* `Var h_0(T_n) >= c T_n^(2/3)`. (Along these times only; nothing is said for all large `T`.)
 
-Here `f''(ρ) = 0` means that `f'` has a derivative at `ρ` and it is 0. If `f'` has no derivative at `ρ`, the second statement holds.
+Here `f''(ρ) = 0` means that `f'` has a derivative at `ρ` and it is 0. If `f'` has no derivative at `ρ`, the second statement holds. *That `f''(ρ) = 0` makes the quotient go to 0 needs no assumption:* then the right half of (B) is true.
 
 ## What it gives
 

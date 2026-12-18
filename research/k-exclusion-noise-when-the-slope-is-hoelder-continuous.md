@@ -21,8 +21,7 @@ title: "K-exclusion with jumps in one direction: wherever the slope of the flux 
 
 * If (Q_β) holds for `a <= t_1` only, it holds for all `a`, with a `C_1` that depends on `t_1`: `f'` lies between -1 and 1.
 * `β = 1` is the older theorem; the proof here rests on the older one.
-* **What is still open:** densities at which `f'` is continuous, as it is everywhere, but changes faster than every power of `a`, like `1/log(1/a)`. There the lower bound is known up to a power of `log L` only.
-* We don't know whether `f'` is Hölder continuous at every density.
+* **(Q_β) holds at every density,** with one `β` and one `C_1` on each compact set: `k-exclusion-flux-has-a-hoelder-continuous-slope`. That page needs the bound for the noise on the way, so it proves it again, from less than (Q_β).
 * *What it is good for:* `k-exclusion-exact-order-or-no-order-at-all`, where the densities are chosen by the bend, so that "almost every density" doesn't help. There an exponent near 1 is enough.
 
 ## Credit

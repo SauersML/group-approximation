@@ -28,7 +28,7 @@ The upper bound is `neighbour-rules-have-diffusive-distances`.
 
 * **Every density.** Nothing is assumed about the flux. It may have a corner at `ρ`, or no curvature in the sense of `f'' = 0`.
 * The step from here to the exponent `1/3` is a comparison of densities: `k-exclusion-fluctuates-with-exponent-one-third`.
-* The power of `log L` is an artefact of the count in Step 4. That the variance divided by `L` converges is not shown, nor that the noise is Gaussian.
+* The power of `log L` is an artefact of the count in Step 4. It can be removed at every density: `k-exclusion-flux-has-a-hoelder-continuous-slope`, a later page that builds on this one. That the variance divided by `L` converges is not shown, nor that the noise is Gaussian.
 * Not for particles that also jump back. There heights are minima over paths only up to an error that is larger than the gain.
 
 ## What was known

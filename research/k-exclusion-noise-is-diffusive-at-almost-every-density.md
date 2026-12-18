@@ -27,7 +27,7 @@ As in `k-exclusion-is-rough-at-every-density`: at most `K >= 1` particles at a p
 
 * **Nothing is assumed about the flux** at almost every density, not even that it is curved: `f'' = 0` is allowed.
 * The upper bound holds at every density and is `neighbour-rules-have-diffusive-distances`.
-* At a corner of `f`, and wherever `f'` falls too fast, (Q) fails. There the lower bound is known up to a power of `log L` only.
+* Where `f'` falls too fast, (Q) fails, and the proof here says nothing. **The bound holds there, too,** at every density, with common constants on compact sets: `k-exclusion-flux-has-a-hoelder-continuous-slope`, a later page that builds on this one.
 * It does not say that the variance divided by `L` converges, and no central limit theorem.
 * **`c` depends on the density, through `C_Q`.** So the bound may not be used at a density that moves with `L`, unless `C_Q` stays the same.
 * *Where equilibrium is used:* in the last line of the bound from below (it has the same law at the time 0 and at the time `L^60`, and as a start it is independent of the rings), for small `L`, and for the bound from above. The count of contacts speaks of straight starts and rings only. So the same bounds hold for the row that started evenly spread, at every time `>= L^60`.
