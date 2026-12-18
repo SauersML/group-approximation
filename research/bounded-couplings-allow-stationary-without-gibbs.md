@@ -27,7 +27,7 @@ In plain words: nothing drives the material, and every spin feels only its neigh
 steady current, fed from infinitely far away, keep it out of equilibrium for ever?
 
 **Two versions.** The question has a stronger form, in which the system looks the same everywhere: energy and rates are translation invariant, and only the measure need not be. J. Köppl's list states this form most precisely. A counterexample whose couplings depend on the place would answer the version above, which is the one in
-Stroock's lectures, but not the homogeneous one. **The homogeneous version is the real target.**
+Stroock's lectures and in Liggett's Problem 1, but not the homogeneous one. **The homogeneous version is the real target.**
 
 **What is open now.**
 - *Homogeneous systems:* every `d >= 3`. The next section lists, link by link, what a proof in high dimension would need and what is missing.
@@ -129,12 +129,13 @@ So for `w = r^(-α)`, `ℓ = r` and fixed `p_0` a hole is held for about `r^(-1-
 
 - D. W. Stroock, *Lectures on infinite interacting systems*, Kyoto Lectures in Mathematics 11 (lectures of 1977), https://repository.kulib.kyoto-u.ac.jp/dspace/handle/2433/84916. The spins are ±1. The potential is bounded uniformly in space
   (p. 2) and the rates lie between two positive constants (p. 54); translation invariance is not assumed. Open Problem (2)(ii), p. 70, asks for the case of one Gibbs measure: "If G(J) has exactly one element, is {T_t, t > 0} ergodic?", and whether "the restriction on dimension" to 1 and 2 is necessary.
-- T. Liggett, *Interacting Particle Systems* (1985), Problem IV.7.1, according to van Enter, Fernández and Sokal, hep-lat/9210032, p. 149. They say that the answer "yes" is expected, and that it is not proved even for the nearest-neighbour Ising model in `d >= 3`.
+- T. Liggett, *Interacting Particle Systems* (1985), Chapter IV, p. 224, Problem 1: "Is the conclusion of Theorem 5.14 true in dimensions greater than two?" The potential there may depend on the place: Theorem 5.14 (p. 221) takes a supremum over x and assumes nothing about translations. So for `d >= 4` the problem as printed has the answer no, by `finite-range-allows-stationary-without-gibbs`, where his assumptions are gone through one by one. For `d = 3`, and for potentials that are the same everywhere, it is open.
+- A. van Enter, R. Fernández and A. Sokal, hep-lat/9210032, p. 149, on the same problem: they say that the answer "yes" is expected, and that it is not proved even for the nearest-neighbour Ising model in `d >= 3`.
 - T. Liggett, PNAS 107 (2010), 16413, on the nearest-neighbour model: "This remains an open problem in higher dimensions."
 
 So experts expect the answer "yes", and the title of this page goes against that expectation.
 
-*Not read:* the paper of 1977 and Liggett's book. The other sources were read by AI agents, some of them only in part.
+*Not read:* the paper of 1977, and of Liggett's book everything but Chapter IV. The other sources were read by AI agents, some of them only in part.
 
 **Why the bounds matter.** If couplings may grow without limit, a conserved quantity can be protected better and better far away. With uniform bounds every quantity that
 is carried by a bounded number of spins leaks at a fixed rate at every place.
