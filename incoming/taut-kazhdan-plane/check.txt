@@ -1,0 +1,3 @@
+# taut-kazhdan-plane, 2026-12-18T06:10Z: Rigidity: the gap 96 of the Cayley hyperbolic plane, as an identity
+GroupApproximation.Taut.Kazhdan.PlaneNine GroupApproximation.Taut.Kazhdan.isNine_gen GroupApproximation.Taut.Kazhdan.IsNine.fierz₃ GroupApproximation.Taut.Kazhdan.IsNine.sum_curv_turned
+GroupApproximation.Taut.Kazhdan.PlaneGap GroupApproximation.Taut.Kazhdan.IsPlaneGapData.gap_eq GroupApproximation.Taut.Kazhdan.IsPlaneGapData.gap

@@ -102,12 +102,9 @@ theorem exists_insert {y : ℤ} {s : Steps m} {f : Front} (e : SameEnds (stepsOf
       by_cases hz : y ≤ 0 ∧ 0 ≤ y + m
       · obtain ⟨r, hr⟩ : ∃ r : ℕ, (0 : ℤ) = y + (r : ℤ) := ⟨(-y).toNat, by omega⟩
         have hr' : r ≤ m + 1 := by omega
-        have h2 : v 0 = f y + height s r := by
-          rw [hr]
-          exact inside r hr'
-        have h3 : f 0 = f y + height (stepsOf m y f) r := by
-          rw [hr]
-          exact eq_add_height y f r hr'
+        have h2 : v 0 = f y + height s r := (congrArg v hr).trans (inside r hr')
+        have h3 : f 0 = f y + height (stepsOf m y f) r :=
+          (congrArg (fun z : ℤ ↦ f z) hr).trans (eq_add_height y f r hr')
         rw [h2, h3, add_sub_add_left_eq_sub]
         exact even_height_sub _ _ _
       · rw [outside 0 hz, sub_self]
@@ -200,24 +197,24 @@ theorem act_mean_unroll {L K : ℕ} (hN : K + L + m + 1 < N) {F : Front → ℝ}
     (hF : Sees (Icc (-(L : ℤ)) L) F) {y : ℤ} (hy : -(K : ℤ) ≤ y ∧ y ≤ K) (h : RingHeight N) :
     act (meanMat m) (y : ZMod N) (fun h ↦ F (unroll h)) h = windowMean m y F (unroll h) := by
   have o : stepsAt m (y : ZMod N) h = stepsOf m y (unroll h) := stepsAt_cast y h
-  have same : ∀ g ∈ Front.windowClass m y (unroll h),
+  have same : ∀ g ∈ Sign.Front.windowClass m y (unroll h),
       SameEnds (stepsAt m (y : ZMod N) h) (stepsOf m y g) := by
     intro g hg
-    have h1 := Front.mem_windowClass.1 hg
+    have h1 := Sign.Front.mem_windowClass.1 hg
     have a1 := eq_add_height (m := m) y (unroll h) (m + 1) le_rfl
     have a2 := eq_add_height (m := m) y g (m + 1) le_rfl
     rw [h1 y (by omega), h1 (y + ((m + 1 : ℕ) : ℤ)) (by omega)] at a2
     rw [o]
     change height (stepsOf m y (unroll h)) (m + 1) = height (stepsOf m y g) (m + 1)
     omega
-  have key : ∀ Φ : Steps m → ℝ, ∑ g ∈ Front.windowClass m y (unroll h), Φ (stepsOf m y g) =
+  have key : ∀ Φ : Steps m → ℝ, ∑ g ∈ Sign.Front.windowClass m y (unroll h), Φ (stepsOf m y g) =
       ∑ s with SameEnds (stepsAt m (y : ZMod N) h) s, Φ s := by
     intro Φ
     refine sum_bij (fun g _ ↦ stepsOf m y g) (fun g hg ↦ mem_filter.2 ⟨mem_univ _, same g hg⟩)
       (fun g hg g' hg' e ↦ ?_) (fun s hs ↦ ?_) fun _ _ ↦ rfl
     · have e' : stepsOf m y g = stepsOf m y g' := e
-      have h1 := Front.mem_windowClass.1 hg
-      have h2 := Front.mem_windowClass.1 hg'
+      have h1 := Sign.Front.mem_windowClass.1 hg
+      have h2 := Sign.Front.mem_windowClass.1 hg'
       refine Front.ext_iff'.2 fun z ↦ ?_
       by_cases hz : y < z ∧ z ≤ y + m
       · obtain ⟨r, rfl⟩ : ∃ r : ℕ, z = y + (r : ℤ) := ⟨(z - y).toNat, by omega⟩
@@ -229,23 +226,23 @@ theorem act_mean_unroll {L K : ℕ} (hN : K + L + m + 1 < N) {F : Front → ℝ}
         rw [← o]
         exact (mem_filter.1 hs).2
       obtain ⟨g, g1, g2⟩ := exists_insert h1
-      exact ⟨g, Front.mem_windowClass.2 g1, stepsOf_eq _ g2⟩
-  have num : ∑ g ∈ Front.windowClass m y (unroll h), F g =
+      exact ⟨g, Sign.Front.mem_windowClass.2 g1, stepsOf_eq _ g2⟩
+  have num : ∑ g ∈ Sign.Front.windowClass m y (unroll h), F g =
       ∑ s with SameEnds (stepsAt m (y : ZMod N) h) s, F (unroll (insertPath (y : ZMod N) s h)) := by
     refine Eq.trans (sum_congr rfl fun g hg ↦ ?_)
       (key fun s ↦ F (unroll (insertPath (y : ZMod N) s h)))
-    have h1 := Front.mem_windowClass.1 hg
+    have h1 := Sign.Front.mem_windowClass.1 hg
     refine hF _ _ fun z hz ↦ (insertPath_near hN hy (mem_Icc.1 hz) (same g hg) h1 fun r hr ↦ ?_).symm
     rw [eq_add_height (m := m) y g r hr, h1 y (by omega)]
-  have den : ((Front.windowClass m y (unroll h)).card : ℝ) =
+  have den : ((Sign.Front.windowClass m y (unroll h)).card : ℝ) =
       (#{s : Steps m | SameEnds (stepsAt m (y : ZMod N) h) s} : ℝ) := by
     have h1 := key fun _ ↦ 1
     rw [sum_const, sum_const, nsmul_eq_mul, nsmul_eq_mul, mul_one, mul_one] at h1
     exact h1
-  have avg : (Front.windowClasses m y).avg F (unroll h) =
-      (∑ g ∈ Front.windowClass m y (unroll h), F g) /
-        ((Front.windowClass m y (unroll h)).card : ℝ) := rfl
-  rw [act_mean_eq, Front.windowMean_eq_avg, avg, classMean, num, den]
+  have avg : (Sign.Front.windowClasses m y).avg F (unroll h) =
+      (∑ g ∈ Sign.Front.windowClass m y (unroll h), F g) /
+        ((Sign.Front.windowClass m y (unroll h)).card : ℝ) := rfl
+  rw [act_mean_eq, Sign.Front.windowMean_eq_avg, avg, classMean, num, den]
 
 /-! ### All windows and all sites -/
 
@@ -319,7 +316,7 @@ theorem hasSum_up {L K : ℕ} (hK : L + 1 ≤ K) (hN : 2 * K + 1 + 1 < N) {F : F
     intro i
     rw [sum_coe_sort (Finsupp.single (1 : ℤ) (1 : ℝ)).support fun v ↦
       Finsupp.single (1 : ℤ) (1 : ℝ) v * (F (lineJump i v (unroll h)) - F (unroll h)),
-      Finsupp.support_single_ne_zero _ one_ne_zero, sum_singleton, Finsupp.single_eq_same, one_mul,
+      Finsupp.support_single _ one_ne_zero, sum_singleton, Finsupp.single_eq_same, one_mul,
       lineJump_one]
   have e1 : (lineRings (Finsupp.single 1 1) K).gen F (unroll h) =
       ∑ i ∈ Icc (-(K : ℤ)) K, (F ((unroll h).up (i + 1)) - F (unroll h)) :=

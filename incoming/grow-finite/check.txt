@@ -1,6 +1,18 @@
-# grow-finite, 2026-12-18T05:54Z: Growth: correlations of exclusion on rings of closed paths converge when the ring grows
+# grow-finite, 2026-12-18T06:10Z: Growth: correlations of exclusion on rings of closed paths converge when the ring grows
 GroupApproximation.Growth.Window.RingsConverge GroupApproximation.Growth.Window.ringsConverge_holds
 GroupApproximation.Growth.Window.LineTests GroupApproximation.Growth.Window.climbs_converge
 GroupApproximation.Growth.Window.Pairs GroupApproximation.Growth.Window.LosesLess.J_sub_le
 GroupApproximation.Growth.Window.MovesLose GroupApproximation.Growth.Window.J_sub_mean_le
 GroupApproximation.Growth.Window.WindowNear GroupApproximation.Growth.Window.exists_pow_unroll
+GroupApproximation.Growth.Window.FlowNear GroupApproximation.Growth.Window.exists_ring_box_close
+GroupApproximation.Growth.Window.BoxStart GroupApproximation.Growth.Window.box_start
+GroupApproximation.Growth.Window.RingTail GroupApproximation.Growth.Window.exists_ring_tail
+GroupApproximation.Growth.Window.PairNear GroupApproximation.Growth.Window.exists_pair_near
+GroupApproximation.Growth.Window.BowlMean GroupApproximation.Growth.Window.exists_ramp_loss
+GroupApproximation.Growth.Window.RingStatement GroupApproximation.Growth.Window.Statement.squeezed
+GroupApproximation.Growth.Window.RuleStatement GroupApproximation.Growth.Window.Statement.comparable
+GroupApproximation.Growth.Window.LineStatement GroupApproximation.Growth.Window.Statement.unroll_apply
+GroupApproximation.Growth.Window.LineJump GroupApproximation.Growth.Window.sees_gen
+GroupApproximation.Growth.Window.Unroll GroupApproximation.Growth.Window.gen_pow_agree
+GroupApproximation.Growth.Window.ClosedPaths GroupApproximation.Growth.Window.tendsto_ratio
+GroupApproximation.Growth.Window.NearZero GroupApproximation.Growth.Window.near_mean

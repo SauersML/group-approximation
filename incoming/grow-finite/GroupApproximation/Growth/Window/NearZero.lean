@@ -259,19 +259,22 @@ theorem tsum_eq_codes {L D : ℕ} {E : Front → ℝ} (hE : Sees (Icc (-(L : ℤ
     exact mem_heights.2 (abs_le.2 h3)
   rw [sum_const, nsmul_eq_mul, h1]
 
+/-- The sum of `E` over all even heights at `0`, for independent fair steps near `0`.  Here `E` depends on the
+heights in `[-L, L]` and vanishes if the height at `0` is larger than `D`, up or down. -/
+noncomputable def limitMean (L D : ℕ) (E : Front → ℝ) : ℝ :=
+  ∑ c ∈ Icc (-(D : ℤ)) D ×ˢ (Ico (-(L : ℤ)) L).powerset,
+    (if Even c.1 then (1 / 2) ^ (2 * L) else 0) * readOff L E c
+
 /-- **A uniform closed path near `0` converges as the ring grows**, uniformly in the function `E`. -/
-theorem exists_mean (L D : ℕ) {B ε : ℝ} (hB : 0 ≤ B) (hε : 0 < ε) :
-    ∃ (Λ : (Front → ℝ) → ℝ) (N₀ : ℕ), ∀ (N : ℕ) [NeZero N], N₀ ≤ N → Even N → ∀ E : Front → ℝ,
+theorem near_mean (L D : ℕ) {B ε : ℝ} (hB : 0 ≤ B) (hε : 0 < ε) :
+    ∃ N₀ : ℕ, ∀ (N : ℕ) [NeZero N], N₀ ≤ N → Even N → ∀ E : Front → ℝ,
       Sees (Icc (-(L : ℤ)) L) E → (∀ f, |E f| ≤ B) → (∀ f : Front, (D : ℤ) < |f 0| → E f = 0) →
-        |(shapes N)⁻¹ * ∑' h : RingHeight N, E (unroll h) - Λ E| ≤ ε := by
+        |(shapes N)⁻¹ * ∑' h : RingHeight N, E (unroll h) - limitMean L D E| ≤ ε := by
   obtain ⟨T, hT⟩ : ∃ T, T = Icc (-(D : ℤ)) D ×ˢ (Ico (-(L : ℤ)) L).powerset := ⟨_, rfl⟩
   have h0 : 0 < (#T : ℝ) * B + 1 := by positivity
   obtain ⟨N₀, h1⟩ := exists_share L (div_pos hε h0)
-  refine ⟨fun E ↦ ∑ c ∈ T, (if Even c.1 then (1 / 2) ^ (2 * L) else 0) * readOff L E c, N₀,
-    fun N _ hN he E hE hb hD ↦ ?_⟩
-  change |(shapes N)⁻¹ * ∑' h : RingHeight N, E (unroll h) -
-    ∑ c ∈ T, (if Even c.1 then (1 / 2) ^ (2 * L) else 0) * readOff L E c| ≤ ε
-  rw [tsum_eq_codes hE hD, ← hT, mul_sum, ← sum_sub_distrib]
+  refine ⟨N₀, fun N _ hN he E hE hb hD ↦ ?_⟩
+  rw [limitMean, tsum_eq_codes hE hD, ← hT, mul_sum, ← sum_sub_distrib]
   have h2 : ∀ c ∈ T, |(shapes N)⁻¹ *
       ((Nat.card {h : RingHeight N // code L (unroll h) = c} : ℝ) * readOff L E c) -
         (if Even c.1 then (1 / 2) ^ (2 * L) else 0) * readOff L E c| ≤
@@ -287,6 +290,14 @@ theorem exists_mean (L D : ℕ) {B ε : ℝ} (hB : 0 ≤ B) (hε : 0 < ε) :
     ring
   rw [h4, div_le_iff₀ h0]
   exact mul_le_mul_of_nonneg_left (by linarith) hε.le
+
+/-- The same without a name for the limit. -/
+theorem exists_mean (L D : ℕ) {B ε : ℝ} (hB : 0 ≤ B) (hε : 0 < ε) :
+    ∃ (Λ : (Front → ℝ) → ℝ) (N₀ : ℕ), ∀ (N : ℕ) [NeZero N], N₀ ≤ N → Even N → ∀ E : Front → ℝ,
+      Sees (Icc (-(L : ℤ)) L) E → (∀ f, |E f| ≤ B) → (∀ f : Front, (D : ℤ) < |f 0| → E f = 0) →
+        |(shapes N)⁻¹ * ∑' h : RingHeight N, E (unroll h) - Λ E| ≤ ε := by
+  obtain ⟨N₀, h⟩ := near_mean L D hB hε
+  exact ⟨limitMean L D, N₀, h⟩
 
 /-- **The number of closed paths of bounded height at `0`.** -/
 theorem card_heights_le (he : Even N) (D : ℕ) :
