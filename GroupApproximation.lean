@@ -8276,6 +8276,7 @@ import GroupApproximation.KExclusion.Price.Cells
 import GroupApproximation.KExclusion.Price.Close
 import GroupApproximation.KExclusion.Price.Cone
 import GroupApproximation.KExclusion.Price.Contact
+import GroupApproximation.KExclusion.Price.Corner
 import GroupApproximation.KExclusion.Price.Defs
 import GroupApproximation.KExclusion.Price.Dip
 import GroupApproximation.KExclusion.Price.Ends
@@ -8289,6 +8290,7 @@ import GroupApproximation.KExclusion.Price.Joints
 import GroupApproximation.KExclusion.Price.Least
 import GroupApproximation.KExclusion.Price.Link
 import GroupApproximation.KExclusion.Price.Lower
+import GroupApproximation.KExclusion.Price.Mean
 import GroupApproximation.KExclusion.Price.Meet
 import GroupApproximation.KExclusion.Price.Merge
 import GroupApproximation.KExclusion.Price.Moments
@@ -8304,6 +8306,7 @@ import GroupApproximation.KExclusion.Price.Rows
 import GroupApproximation.KExclusion.Price.Rule
 import GroupApproximation.KExclusion.Price.Scale
 import GroupApproximation.KExclusion.Price.Several
+import GroupApproximation.KExclusion.Price.SizeDown
 import GroupApproximation.KExclusion.Price.SizeUp
 import GroupApproximation.KExclusion.Price.Slices
 import GroupApproximation.KExclusion.Price.Starts
