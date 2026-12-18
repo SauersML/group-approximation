@@ -439,9 +439,16 @@ theorem forall_delay {X : Type*} {t : ℝ} (ht : 0 ≤ t) {l : List ((X → ℝ)
     · exact ih hq.1 (fun q' hq' ↦ h q' (List.mem_cons_of_mem _ hq')) p hp'
 
 /-- **From tests for small `k` to correlations for all `k`.**  `A N` and `B N` are rules with the
-hypotheses of `tendsto_of_small_blend`.  The test functions at the times are the differences `H -
-H'` and those in the list `L`, the last one is `G - G'`.
+hypotheses of `tendsto_of_small_blend` and nonnegative rates.  The test functions at the times are
+the differences `H - H'` and those in the list `L`, the last one is `G - G'`.
 
+* `ha`: the generator of each mixture sends the reference function `a` to a summable function.
+* `ht`, `hL0`: the times are at least `0`, and the differences in the list `L` are at most `1`.
+* `hL`: all functions at the times are bounded, and equal to `1` where `a` is not `0`, up to
+  something summable.
+* `hG`, `hG'`, `hGa`, `hGa'`: `G` and `G'` are bounded and equal to `a` up to something summable.
+* `hf`, `hg`, `hM`: the first and the last difference are square summable, and `|c T|` times the
+  product of their norms is at most `M` for late `T` and then late `N`.
 * `hφ`: for each `k` in `[0, 1]` the correlation of the mixture has the limit `Φ T k` in `N`.
 * `hj`, `hj'`: for each `k` in some interval `[0, k₁]` and each choice `w` of the test functions,
   `c T * J` is close to `j w`, or `j' w`, for late `T` and then late `N`.  This does not depend on

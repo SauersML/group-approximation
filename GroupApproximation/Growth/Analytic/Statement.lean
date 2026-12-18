@@ -6,12 +6,12 @@ import Mathlib.Analysis.Normed.Algebra.Exponential
 # From small perturbations to all perturbations: statements
 
 A Markov generator `R₀` is moved along the straight path `(1 - k) R₀ + k R₁` to a generator `R₁`.
-Both leave the counting measure on the states invariant, and both have an energy that is comparable
-with one and the same quadratic form `D`.  Then the evolution is a contraction of `ℓ²`, not only for
-real `k` in `[0, 1]` but in a complex neighbourhood of this interval that depends only on the
-constants of the comparison.  So correlations are bounded analytic functions of `k`, uniformly in
-the size of the system and in time, and a limit that is known for small `k` is the limit for all `k`
-in `[0, 1]`.
+Both leave the counting measure on the states invariant.  Both have an energy of at least a constant
+times one and the same quadratic form `D`, and the form of their difference is at most a constant
+times `D`.  Then the evolution is a contraction of `ℓ²`, not only for real `k` in `[0, 1]` but in a
+complex neighbourhood of this interval that depends only on these constants.  So correlations are
+bounded analytic functions of `k`, uniformly in the size of the system and in time, and a limit that
+is known for small `k` is the limit for all `k` in `[0, 1]`.
 
 * `Vitali`: bounded analytic functions that converge near one point converge everywhere.
 * `Contracts`: an operator with nonpositive real part generates contractions.
@@ -20,9 +20,13 @@ in `[0, 1]`.
   generators of jump processes.
 * `FromSmallToAll`: the conclusion, for one time and for several times.
 
-Nothing from the literature is assumed.  Vitali's theorem is classical (G. Vitali 1903, M. B. Porter
-1904).  The comparison of energies along chains is that of P. Diaconis and L. Saloff-Coste.  The use
-of a complex neighbourhood of a segment of generators is that of analytic perturbation theory.
+Nothing from the literature is assumed.  The limit for small `k` is a hypothesis of
+`FromSmallToAll`, and so is the limit in `N` for each `k` in `[0, 1]`; no limit theorem for a growth
+rule is proved here.
+
+Vitali's theorem is classical (G. Vitali 1903, M. B. Porter 1904).  The comparison of
+energies along chains is that of P. Diaconis and L. Saloff-Coste.  The use of a complex
+neighbourhood of a segment of generators is that of analytic perturbation theory.
 
 They are proved in the other files of this folder.
 -/
@@ -153,7 +157,8 @@ def ChainComparison : Prop :=
 and `T` the time.  For each `N` the generators `A N` and `B N` satisfy `EnergyBounds` with constants
 that do not depend on `N`.  The correlation at `(T, N, k)` is
 `c T * ⟨f, exp (t₁ R) M₁ ⋯ exp (tₙ R) Mₙ g⟩` with `R = (1 - k) A + k B`, where `f`, `g`, the times
-and the operators `M` may depend on `T` and `N`, and the product of all norms is bounded.  Suppose
+and the operators `M` may depend on `T` and `N`.  The times are at least `0`, and `|c T|` times the
+product of all norms is bounded for late `T` and then late `N`.  Suppose
 that for each `T` and each `k` in `[0, 1]` the correlation has a limit `φ T k` as `N → ∞`.  If then
 `φ T k` tends to `a` as `T → ∞` for all `k` in some interval `[0, k₁]`, `k₁ > 0`, with the same `a`,
 it does so for all `k` in `[0, 1]`.
