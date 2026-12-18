@@ -13,8 +13,9 @@ import GroupApproximation.Taut.Plane.Action
 
 `cayleyPlane` is the Cayley hyperbolic plane in one chart, all of the Euclidean space `Tangent` of
 dimension 16. `IsPlaneLattice Γ` says that the group `Γ` acts on it by isometries that preserve the
-orientation, freely, properly and with compact quotient. The isometry group `F₄(-20)` of the plane is
-not built; `Γ` is any group with such an action.
+orientation, freely, properly and with compact quotient; `Γ` is any group with such an action. The
+isometry group of the plane is not built in this file; it is `CayleyIsom` in `PlaneAllGroups`. That it
+is `F₄(-20)` is not in Lean.
 
 * `PlaneTheoremOne`: every integrable ergodic coupling of `Γ` with itself is given by isometries.
 * `PlaneTheoremTwo`: the same without integrability, if `Γ` has Kazhdan's property (T). Every such `Γ`

@@ -9,13 +9,13 @@ import GroupApproximation.Taut.Simplex.Plane
 
 Two premises of theorems in this file are not proved here:
 
-* `HasKazhdanPropertyT Γ`: the lattice `Γ` has property (T). Every theorem on couplings or groups below
-  has this premise, except `planeTheoremOne`.
+* `HasKazhdanPropertyT Γ`: the lattice `Γ` has property (T). `planeTheoremTwo`, `planeAllGroups`,
+  `planeAllGroups_self` and `planeIsTaut` have this premise.
 * `IsPlaneLattice Γ` for some `Γ`: the plane has a torsion-free cocompact lattice `Γ` that preserves the
   orientation. `planeAllGroups` and `planeIsTaut` have the premise that there is such a `Γ`, and that it
   has property (T).
 
-`planeTheoremOne`, on integrable couplings, holds for every such `Γ` without a further premise.
+`planeTheoremOne`, on integrable ergodic couplings, holds for every such `Γ` without a further premise.
 
 Let `Γ` be a torsion-free cocompact lattice of the Cayley hyperbolic plane that preserves the
 orientation.
