@@ -27,6 +27,8 @@ Main results:
 
 namespace GroupApproximation.ClassTransposition.Presentation
 
+namespace Swaps
+
 open GroupApproximation.Kourovka1759 Equiv Box
 
 /-- `B` is admissible for `P`: its modulus has no prime factor outside `P ∪ {2}`. -/
@@ -178,5 +180,7 @@ theorem kourovka1761Statement_of
   intro P hP hodd
   obtain ⟨hinj, hfp⟩ := h P hP hodd
   exact Group.IsFinitelyPresented.equiv (ctEquiv P hinj)
+
+end Swaps
 
 end GroupApproximation.ClassTransposition.Presentation

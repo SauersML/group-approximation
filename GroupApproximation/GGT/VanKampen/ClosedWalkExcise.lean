@@ -12,7 +12,7 @@ a position of the walk, then `walk.take i ++ walk.drop j` is a closed dart walk.
 The proof rotates the walk to `C ++ A ++ B`, splits it at the two darts starting at the pinch vertex
 (`ClosedWalkFaceColouring.closedChain_split`), and rotates the lobe `C ++ A` back.
 
-* `IsClosedDartWalk.excise`: list form.
+* `IsClosedDartWalk.excise_middle`: list form.
 * `IsClosedDartWalk.excise_take_drop`: index form.
 
 This is sub-step 3 of the quadrant move (`GreendlingerLeaf.P10FilterMoveExists`,
@@ -36,7 +36,7 @@ variable {M : CombMap.{v}}
 /-- **Excising a pinched stretch, list form.**  If `A ++ B ++ C` is a closed dart walk, `B` and `C`
 are nonempty, and the first darts of `B` and `C` start at the same vertex, then `A ++ C` is a closed
 dart walk. -/
-theorem excise {A B C : List M.Dart} (hw : IsClosedDartWalk M (A ++ B ++ C)) (hB : B ≠ [])
+theorem excise_middle {A B C : List M.Dart} (hw : IsClosedDartWalk M (A ++ B ++ C)) (hB : B ≠ [])
     (hC : C ≠ []) (hpinch : M.vertexOf (B.head hB) = M.vertexOf (C.head hC)) :
     IsClosedDartWalk M (A ++ C) := by
   obtain ⟨b, B', rfl⟩ := List.exists_cons_of_ne_nil hB
@@ -90,11 +90,11 @@ theorem excise_take_drop {walk : List M.Dart} (hw : IsClosedDartWalk M walk) {i 
   have hw' : IsClosedDartWalk M (walk.take i ++ (walk.drop i).take (j - i) ++ walk.drop j) := by
     rw [hsplit]
     exact hw
-  exact excise hw' hBne hCne (by rw [hBhead, hChead]; exact hpinch)
+  exact excise_middle hw' hBne hCne (by rw [hBhead, hChead]; exact hpinch)
 
 end IsClosedDartWalk
 
 end GroupApproximation.GGT.VanKampen
 
-#audit_axioms GroupApproximation.GGT.VanKampen.IsClosedDartWalk.excise
+#audit_axioms GroupApproximation.GGT.VanKampen.IsClosedDartWalk.excise_middle
 #audit_axioms GroupApproximation.GGT.VanKampen.IsClosedDartWalk.excise_take_drop

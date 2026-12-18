@@ -63,6 +63,8 @@ explanation for the four rounds.
 
 namespace GroupApproximation.CharClass
 
+namespace TupleBd
+
 open CategoryTheory
 open GroupApproximation.ThirdParty.HamSandwich.SphereOddDegree
 open GroupApproximation.ThirdParty.HamSandwich.SphereOddDegree.AlexanderWhitney
@@ -168,5 +170,7 @@ theorem tagBdL_tagBdL (τ : TagSimp X) :
       rw [hdd, map_zero]
 
 end
+
+end TupleBd
 
 end GroupApproximation.CharClass

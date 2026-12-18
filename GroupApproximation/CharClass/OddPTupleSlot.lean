@@ -47,6 +47,8 @@ vendored layer, and both alternatives are strictly larger than what is left here
 
 namespace GroupApproximation.CharClass
 
+namespace TupleSlot
+
 open CategoryTheory
 open GroupApproximation.ThirdParty.HamSandwich.SphereOddDegree
 open GroupApproximation.ThirdParty.HamSandwich.SphereOddDegree.AlexanderWhitney
@@ -124,5 +126,7 @@ theorem tagBdL_tagBdL (τ : TagSimp X) :
       rw [hdd, map_zero]
 
 end
+
+end TupleSlot
 
 end GroupApproximation.CharClass

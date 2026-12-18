@@ -32,6 +32,8 @@ Evaluated against `u ⊗ v ⊗ u ⊗ v ⊗ ⋯`, the first composite is the diag
 
 namespace GroupApproximation.CharClass
 
+namespace CompA
+
 open CategoryTheory
 open GroupApproximation.ThirdParty.HamSandwich.SphereOddDegree
 open GroupApproximation.ThirdParty.HamSandwich.SphereOddDegree.AlexanderWhitney
@@ -161,9 +163,11 @@ theorem tupEval_compA_oddD [Fact p.Prime] (X : TopCat.{0}) (q q' i : ℕ)
 
 end
 
+end CompA
+
 end GroupApproximation.CharClass
 
-open GroupApproximation.CharClass
+open GroupApproximation.CharClass.CompA
 
 #audit_axioms compA
 #audit_axioms compA_zero
