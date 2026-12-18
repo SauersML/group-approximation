@@ -1,2 +1,0 @@
-# kwhole, 2026-12-18T07:40Z: K-exclusion: statement of both halves, with Mathlib only
-GroupApproximation.KExclusion.Whole.Statement GroupApproximation.KExclusion.Whole.Statement
