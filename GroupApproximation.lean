@@ -7853,6 +7853,8 @@ import GroupApproximation.Taut.Frame.Chart
 import GroupApproximation.Taut.Frame.Coupling
 import GroupApproximation.Taut.Frame.Defs
 import GroupApproximation.Taut.Frame.Interface
+import GroupApproximation.Taut.Frame.IsomGroup
+import GroupApproximation.Taut.Frame.IsomHaar
 import GroupApproximation.Taut.Frame.Sides
 import GroupApproximation.Taut.Frame.Statement
 import GroupApproximation.Taut.Frame.Two
