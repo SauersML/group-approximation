@@ -129,6 +129,8 @@ If this holds, then by Fact 4 both inequalities of Fact 3 are equalities up to `
 
 ## Attempts
 
+- 17 December 2026: **rules that grow and also shrink, with an equilibrium that nobody knows.** The height fluctuates by at most about `T^(1/3)` at almost every slope: `shrinking-edges-fluctuate-by-at-most-one-third`. The bound from below is open, and the page says nothing about the limit law.
+
 - 17 December 2026: **a plan with its open rows,** `research/artifacts/one-law-for-growth-plan-2026-12-17.md`. For three rules whose equilibrium nobody knows, a table says what is written, what has been read, and what is missing. Missing for all three: that the increments of the equilibrium are Brownian in the limit, and that the heights are tight at exactly one scale. For the first, given the second, a public AI-written draft on last passage percolation has a road; it is not checked by us and not carried over to these rules. The plan is not a proof.
 
 - 16 December 2026: the literature check, the three facts and the example. The defect conjecture was proved for the exclusion process, for arbitrary orders of updates, and near these rules. It is open for single jumps with rates `p(a,b)`, `q(a,b)` that depend on the neighbouring steps: there wrong exchanges of two discrepancies are forced, and the correcting move may come too late. The exact place is described on the proof page of `any-update-order-obeys-the-path-formula-up-to-logs`.
