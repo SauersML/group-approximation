@@ -1,2 +1,3 @@
-# grow-analytic-mean, 2026-12-18T04:59Z: Growth: the strong move lies between no move and the uniform mean over a class of paths
+# grow-analytic-mean, 2026-12-18T06:00Z: Growth: the strong move lies between no move and the uniform mean over a class of paths
 GroupApproximation.Growth.Analytic.Mean GroupApproximation.Growth.Window.tendsto_strongIter GroupApproximation.Growth.Window.keepsOrder_meanMat GroupApproximation.Growth.Window.cov_class_nonneg GroupApproximation.Growth.Window.strong_between
+GroupApproximation.Growth.Analytic.Blend GroupApproximation.Growth.Rings.tendsto_of_small_blend

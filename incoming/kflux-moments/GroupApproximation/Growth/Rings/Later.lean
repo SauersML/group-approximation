@@ -119,11 +119,15 @@ theorem exists_abs_listMean_le (R : Rings Ω I) {T : ℝ} (hT : 0 ≤ T) :
       Real.exp (T * |R.total|) * (T ^ l.length / (l.length.factorial : ℝ)) *
         (l.map fun i ↦ |R.rate i|).prod := fun u hu l ↦
     (abs_nonneg _).trans (R.abs_weight_le hu l)
-  refine ⟨_, tsum_nonneg (h2 0 (by rwa [abs_zero])), fun u hu Φ M hΦ ↦ ?_⟩
-  have h3 := tsum_of_norm_bounded (f := fun l ↦ R.weight u l * Φ l) (h1.hasSum.mul_right M)
-    fun l ↦ by
-      rw [Real.norm_eq_abs, abs_mul]
-      exact mul_le_mul (R.abs_weight_le hu l) (hΦ l) (abs_nonneg _) (h2 u hu l)
+  refine ⟨∑' l : List I, Real.exp (T * |R.total|) * (T ^ l.length / (l.length.factorial : ℝ)) *
+    (l.map fun i ↦ |R.rate i|).prod, tsum_nonneg (h2 0 (by rwa [abs_zero])),
+      fun u hu Φ M hΦ ↦ ?_⟩
+  have h4 : ∀ l : List I, ‖R.weight u l * Φ l‖ ≤
+      Real.exp (T * |R.total|) * (T ^ l.length / (l.length.factorial : ℝ)) *
+        (l.map fun i ↦ |R.rate i|).prod * M := fun l ↦ by
+    rw [Real.norm_eq_abs, abs_mul]
+    exact mul_le_mul (R.abs_weight_le hu l) (hΦ l) (abs_nonneg _) (h2 u hu l)
+  have h3 := tsum_of_norm_bounded (h1.hasSum.mul_right M) h4
   rw [Real.norm_eq_abs] at h3
   exact h3
 

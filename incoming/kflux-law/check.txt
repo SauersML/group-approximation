@@ -1,4 +1,4 @@
-# kflux-law, 2026-12-18T05:34Z: K-exclusion: the means over the clocks of a box are mean heights; from boxes to the line, all places alike
+# kflux-law, 2026-12-18T06:00Z: K-exclusion: the means over the clocks of a box are mean heights; from boxes to the line, all places alike
 GroupApproximation.Growth.Rings.Same GroupApproximation.Growth.Rings.semi_of_gen
 GroupApproximation.KExclusion.Boxes GroupApproximation.KExclusion.meanHeight_box_mono GroupApproximation.KExclusion.lineHeight_shift GroupApproximation.KExclusion.lineHeight_concave GroupApproximation.KExclusion.tendsto_line GroupApproximation.KExclusion.eventually_good
 GroupApproximation.KExclusion.Line.Law GroupApproximation.KExclusion.integral_crossings GroupApproximation.KExclusion.tendsto_meanHeight

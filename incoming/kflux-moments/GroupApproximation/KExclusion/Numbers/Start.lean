@@ -187,7 +187,7 @@ theorem sum_along_start_le (G : Rule) (L : List ℤ) {c N : ℕ} (hN : 0 < N) {�
     have b : ∀ r x, start c N l r ≤ x → x ≤ start c N l (r + 1) →
         ψ (G.rings L (shift (start c N l) r x) j - G.rings L (shift (start c N l) r x) i) ≤ P := by
       intro r x hx hx'
-      have b₁ := rings_shift_sub_le G L d₀ (fun q ↦ (start_step (c := c) hN l q).1)
+      have b₁ := rings_shift_sub_le G L (fun q ↦ (start_step (c := c) hN l q).1)
         (fun q ↦ (start_step (c := c) hN l q).2) hx hx' hij
       have b₂ := (x₁ l hl).1
       rw [q₀] at b₁

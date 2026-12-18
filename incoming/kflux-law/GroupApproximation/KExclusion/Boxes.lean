@@ -35,7 +35,7 @@ variable {K t u : ℝ} {s s' : Finset ℤ} {h g : ℤ → ℝ}
 def line (u : ℝ) : ℤ → ℝ := fun x ↦ u * (x : ℝ)
 
 /-- The box from `-n` to `n`. -/
-def wide (n : ℕ) : Finset ℤ :=
+noncomputable def wide (n : ℕ) : Finset ℤ :=
   Finset.Icc (-(n : ℤ)) n
 
 theorem mem_wide {n : ℕ} {i : ℤ} : i ∈ wide n ↔ -(n : ℤ) ≤ i ∧ i ≤ n :=
@@ -272,6 +272,7 @@ theorem ringAt_shift (K : ℝ) (i a : ℤ) (h : ℤ → ℝ) :
     have h1 : x + 1 + a = x + a + 1 := by omega
     have h2 : x - 1 + a = x + a - 1 := by omega
     unfold raised
+    change min (h (x + a) + 1) (min (h (x + 1 + a)) (h (x - 1 + a) + K)) = _
     rw [h1, h2]
   · rw [ringAt_of_ne K hx, ringAt_of_ne K (by omega : x + a ≠ i + a)]
 

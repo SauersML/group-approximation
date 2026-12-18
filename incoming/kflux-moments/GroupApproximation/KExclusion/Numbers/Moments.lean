@@ -136,7 +136,7 @@ theorem pow_le_exp {s : ℝ} (hs : 0 < s) (x : ℝ) (n : ℕ) :
     (|x| + 5) ^ n ≤
       n ! / s ^ n * Real.exp (5 * s) * (Real.exp (s * x) + Real.exp (-(s * x))) := by
   have h₁ : 0 ≤ s * (|x| + 5) := mul_nonneg hs.le (add_nonneg (abs_nonneg x) (by norm_num))
-  have h₂ := Real.pow_div_factorial_le_exp h₁ n
+  have h₂ := Real.pow_div_factorial_le_exp _ h₁ n
   have h₃ : Real.exp (s * (|x| + 5)) = Real.exp (5 * s) * Real.exp |s * x| := by
     rw [← Real.exp_add, abs_mul, abs_of_pos hs]
     exact congrArg Real.exp (by ring)

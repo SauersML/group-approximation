@@ -1,4 +1,6 @@
 import GroupApproximation.KExclusion.Numbers.Fronts
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # The integral along the shift of a row
@@ -175,7 +177,7 @@ theorem shift_le (hh : Monotone h) {r x : ℤ} (hx : x ≤ h (r + 1) + 1) (q : �
 
 /-- **Distances on the shift.**  Let all steps of `h` be `d` or `d + 1`.  Then, after any rings, the
 distance between two places on the shift of `h` is at most one more than for `h`. -/
-theorem rings_shift_sub_le (G : Rule) (L : List ℤ) {d : ℤ} (hd : 0 ≤ d)
+theorem rings_shift_sub_le (G : Rule) (L : List ℤ) {d : ℤ}
     (h₁ : ∀ q, h q + d ≤ h (q + 1)) (h₂ : ∀ q, h (q + 1) ≤ h q + d + 1) {r x : ℤ} (hx : h r ≤ x)
     (hx' : x ≤ h (r + 1)) {i j : ℤ} (hij : i ≤ j) :
     G.rings L (shift h r x) j - G.rings L (shift h r x) i ≤

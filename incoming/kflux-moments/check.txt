@@ -1,4 +1,4 @@
-# kflux-moments, 2026-12-18T05:44Z: K-exclusion: moments of the distances from the even start, uniformly in the time
+# kflux-moments, 2026-12-18T06:00Z: K-exclusion: moments of the distances from the even start, uniformly in the time
 GroupApproximation.Growth.Rings.Later GroupApproximation.Growth.Rings.semi_le_listMean GroupApproximation.Growth.Rings.semi_le_of_drift
 GroupApproximation.KExclusion.Numbers.Rows GroupApproximation.KExclusion.Numbers.sum_along_sub_le GroupApproximation.KExclusion.Numbers.rings_shift_sub_le GroupApproximation.KExclusion.Numbers.along_le_translate
 GroupApproximation.KExclusion.Numbers.Time GroupApproximation.KExclusion.Numbers.semi_along_le GroupApproximation.KExclusion.Numbers.listMean_fronts_le

@@ -1,4 +1,4 @@
-# taut-boundary-plane, 2026-12-18T05:39Z: Boundary maps of a coupling of a cocompact lattice of the Cayley hyperbolic plane
+# taut-boundary-plane, 2026-12-18T06:00Z: Boundary maps of a coupling of a cocompact lattice of the Cayley hyperbolic plane
 GroupApproximation.Taut.Boundary.PlaneMetric GroupApproximation.Taut.Plane.Model.isOpen_iff_dst
 GroupApproximation.Taut.Boundary.PlaneIsom GroupApproximation.Taut.Plane.Model.busemann_smul GroupApproximation.Taut.Plane.Model.exists_linear_of_fix
 GroupApproximation.Taut.Boundary.PlaneAxis GroupApproximation.Taut.Plane.Model.northSouth GroupApproximation.Taut.Plane.Model.isPretransitive_boundary GroupApproximation.Taut.Plane.Model.hasGauge_boundary

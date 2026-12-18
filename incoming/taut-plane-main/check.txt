@@ -1,2 +1,2 @@
-# taut-plane-main, 2026-12-18T05:44Z: Lattices of the Cayley hyperbolic plane: all couplings and all measure equivalent groups, the pieces put together
+# taut-plane-main, 2026-12-18T06:00Z: Lattices of the Cayley hyperbolic plane: all couplings and all measure equivalent groups, the pieces put together
 GroupApproximation.Taut.Frame.PlaneMain GroupApproximation.Taut.Plane.planeTheoremOne GroupApproximation.Taut.Plane.planeTheoremTwo GroupApproximation.Taut.Plane.planeAllGroups GroupApproximation.Taut.Plane.planeAllGroups_self GroupApproximation.Taut.Plane.planeIsTaut

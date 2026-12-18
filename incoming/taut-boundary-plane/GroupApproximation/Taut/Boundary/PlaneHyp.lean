@@ -70,7 +70,9 @@ theorem exists_visualKernel (hN : 3 ≤ Module.finrank ℝ E) (h : ℝ) :
   have hd : Measurable (Function.uncurry fun (y : M.Point) (ξ : Bary.Boundary E) =>
       ENNReal.ofReal (Real.exp (-h * M.lines.busemann ξ (pt (M.chart y))))) := by
     rw [Function.uncurry_def]
-    exact M.lines.measurable_visualDensity h measurable_snd hb
+    have h1 := M.lines.measurable_visualDensity h
+      (measurable_snd : Measurable (Prod.snd : M.Point × Bary.Boundary E → Bary.Boundary E)) hb
+    exact h1
   refine ⟨(Kernel.const M.Point (vis0 E)).withDensity fun y ξ =>
     ENNReal.ofReal (Real.exp (-h * M.lines.busemann ξ (pt (M.chart y)))), fun y => ?_⟩
   rw [Kernel.withDensity_apply _ hd, Kernel.const_apply, Bary.Lines.visual]
@@ -87,7 +89,7 @@ theorem measurable_centre : Measurable M.centre :=
 /-- The isometries carry barycentres to barycentres. -/
 theorem centre_map (g : M.Isom) {μ : Measure (Bary.Boundary E)} [IsProbabilityMeasure μ]
     (hμ : ∀ ξ, μ {ξ} < 2⁻¹) : M.centre (μ.map fun ξ => g • ξ) = act g (M.centre μ) := by
-  have hs : Bary.Lines.SmallAtoms (μ.map (MeasurableEquiv.refl (Bary.Boundary E))) := by
+  have hs : Bary.SmallAtoms (μ.map (MeasurableEquiv.refl (Bary.Boundary E))) := by
     have h : μ.map (MeasurableEquiv.refl (Bary.Boundary E)) = μ := Measure.map_id
     rw [h]
     refine ⟨IsProbabilityMeasure.ne_zero μ, fun ξ => ?_⟩
@@ -113,7 +115,7 @@ theorem hasCentre_boundary (hN : 3 ≤ Module.finrank ℝ E) (hδ : ∀ ξ : Bar
   · rw [hκ]
     exact isProbabilityMeasure_visual (by omega) hδ rfl (norm_pt_lt _)
   · haveI := hμ.1
-    rw [smul_chart_symm, centre_map g hμ.2]
+    exact (congrArg M.chart.symm (centre_map g hμ.2)).trans (smul_chart_symm g _).symm
   · rw [hκ, hκ, chart_smul, map_smul_visual hN hδ]
 
 theorem quasiMeasurePreserving_visual (hN : 3 ≤ Module.finrank ℝ E)
