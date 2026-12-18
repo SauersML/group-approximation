@@ -13,8 +13,9 @@ orthonormal frames, is this isometry (`norm_frameDeriv`), and the map keeps the 
 preserves the orientation, its Jacobian is 1. The measures on the boundary and the barycentres are
 carried along because the map is a motion. `isometricAction` collects this, and
 `cayley_isometricAction` is the case of the Cayley hyperbolic plane. The group is any group with
-such an action; the isometry group `F₄(-20)` of this plane is not built. That group is connected, so
-in fact every isometry of the Cayley plane preserves the orientation. This is proved in
+such an action; the isometry group of this plane is not built in this file, but in
+`Frame/PlaneAllGroups`. It is the connected group `F₄(-20)` (this is not proved in Lean), so every
+isometry of the Cayley plane preserves the orientation. The latter is proved directly in
 `Frame/PlaneOrientation`, which imports this file; here the orientation is a hypothesis.
 -/
 

@@ -20,7 +20,8 @@ torsion-free cocompact lattice with itself is given by isometries
 and a countable group that is measure equivalent to a lattice in the isometry group is itself a
 lattice there, up to a finite kernel (`planeAllGroups_of_isPlaneLattice`). The last two take one
 torsion-free cocompact lattice of the plane as a premise. That there is such a lattice is a theorem
-of A. Borel (1963), which is not proved here.
+of A. Borel (1963). It is proved in `Plane/Lattice`, and `Frame/PlaneFinal` has the last two
+theorems without this premise.
 
 Property (T) of this group is due to B. Kostant, and that lattices inherit it to D. Kazhdan. The
 proof by a formula for second derivatives follows N. Mok (1995) and P. Pansu (1998); the formula for
