@@ -292,6 +292,7 @@ theorem Cone.exists_gauged (h : Cone a b w lo hi g) : ∃ β ε : ℝ, 0 ≤ ε 
       exact absurd (hS₁ q.1 q.1 q.2 h₂.1 le_rfl h₂.2) (not_le.2 h₇)
     rw [h₄] at h₂ h₃
     refine ⟨q.2, h₂.2, ?_⟩
+    change ∫ ω, excess a b w ω 0 n 0 q.2 ^ 2 ∂blockLaw = (S n * gauge β ε n n) ^ 2
     rw [gauge_self hn₀, mul_one, h₁, h₃, Real.sq_sqrt (hV₀ n q.2), hV]
 
 end GroupApproximation.KExclusion.Price

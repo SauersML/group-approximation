@@ -1116,7 +1116,6 @@ theorem exists_norm_le [FiniteDimensional ℝ W] [FiniteDimensional ℝ V] [Nont
   obtain ⟨C, hC⟩ := exists_norm_le_of_sq (σ := fun p Z => size A (lift A p) Z) hc
     (fun p _ hZ => size_pos A p hZ) (fun p c Z => size_smul A c (lift A p) Z) hK hL Y
   refine ⟨C, fun h hh p hp r hr hpr => hC p hp r hr (h Y) ?_⟩
-  change size A (lift A r) (h Y) = size A (lift A p) Y
   rw [← hpr, size_map hh]
 
 end Bounded

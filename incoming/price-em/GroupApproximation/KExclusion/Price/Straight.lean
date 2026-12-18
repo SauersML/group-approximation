@@ -102,7 +102,6 @@ theorem Cone.edge_lo (h : Cone a b w lo hi g) : Edge a b w g lo where
         rwa [h₃] at h₂)
       (fun v ↦ h.nonneg (-v))
       (by
-        change g (- -lo) = 0
         rw [neg_neg]
         exact (h.eq_zero_iff lo).2 ⟨le_rfl, h.lo_lt_hi.le⟩)
       (fun v hv ↦ h.pos_of_notMem fun h₂ ↦ absurd h₂.1 (not_le.2 (by linarith))) hδ
@@ -270,8 +269,8 @@ theorem Cone.real_lack_le (h : Cone a b w lo hi g) {c C : ℝ}
       exact h₄.trans (mul_le_mul_of_nonneg_right ((le_abs_self C).trans
         (le_add_of_nonneg_right zero_le_one)) (Real.exp_pos _).le)
     have h₄ : blockLaw.real {ω | u < lack a b w g m f y ω / f} ≤ T := by
-      refine (measureReal_mono h₂).trans ((measureReal_biUnion_finset_le _ _).trans
-        ((Finset.sum_le_sum fun y' _ ↦ h₃ y').trans ?_))
+      refine (measureReal_mono h₂ (measure_ne_top _ _)).trans
+        ((measureReal_biUnion_finset_le _ _).trans ((Finset.sum_le_sum fun y' _ ↦ h₃ y').trans ?_))
       have h₅ : (y + f + 1 - (y - f)).toNat = 2 * f + 1 := by omega
       rw [Finset.sum_const, Int.card_Icc, h₅, nsmul_eq_mul, hT, mul_assoc (3 * (f : ℝ))]
       refine mul_le_mul_of_nonneg_right ?_ (mul_nonneg hC.le (Real.exp_pos _).le)
@@ -476,7 +475,8 @@ theorem Cone.exists_straight (h : Cone a b w lo hi g) (he : Edge a b w g e) {δ 
     have h₂ := ht (N * f) Y (δ / 3 * N) hNf (by positivity) h₁
     rw [← hm, ← hE₁] at h₂
     have h₃ : c * (δ / 3 * N) ^ 2 / (N * f : ℕ) = κ * N := by
-      rw [hκ, Nat.cast_mul, div_mul_eq_mul_div, div_eq_div_iff hNF.ne' hF.ne']
+      rw [hκ, Nat.cast_mul, div_mul_eq_mul_div (c * (δ / 3) ^ 2),
+        div_eq_div_iff hNF.ne' hF.ne']
       ring
     rw [h₃] at h₂
     have h₄ : 0 < κ * N := mul_pos hκ₀ n₀

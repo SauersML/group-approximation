@@ -135,9 +135,13 @@ theorem Cone.upper_step (h : Cone a b w lo hi g) (hβ : 0 < β - ε) {r M m₀ :
       (by exact_mod_cast k₁.trans (htb i).1) hd.le))
   choose d hd₁ hd₂ using h₁
   obtain ⟨z, hz⟩ : ∃ z : ℕ → ℤ, z = fun j ↦ ∑ l ∈ range j, d l := ⟨_, rfl⟩
-  have hz₀ : z 0 = 0 := by rw [hz, Finset.sum_range_zero]
+  have hz₀ : z 0 = 0 := by
+    rw [hz]
+    exact Finset.sum_range_zero _
   have hz₁ : ∀ i, z (i + 1) - z i = d i := fun i ↦ by
-    rw [hz, Finset.sum_range_succ, add_sub_cancel_left]
+    rw [hz]
+    change ∑ l ∈ range (i + 1), d l - ∑ l ∈ range i, d l = d i
+    rw [Finset.sum_range_succ, add_sub_cancel_left]
   have hz₂ : |(y : ℝ) - z M| ≤ M := by
     have e₁ : (y : ℝ) = ∑ i ∈ range M, (y : ℝ) / m * t i := by
       rw [← Finset.mul_sum, ← Nat.cast_sum, ht, div_mul_cancel₀ _ hm₂.ne']

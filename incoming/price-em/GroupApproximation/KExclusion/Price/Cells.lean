@@ -240,8 +240,8 @@ theorem Fan.cell (hF : Fan X μ D q C R) {L B : ℕ} (hL : 4 ≤ L) (hD : 0 < D)
     have e₃ : L ^ (k + 1) = L * P := by
       rw [hP, pow_succ, Nat.mul_comm]
     have hLT : 1 ≤ L * T := Nat.mul_pos (by omega) hT₁
-    rw [← hP] at h₁ h₂ ih
     rw [← hT'] at h₂ ih
+    rw [← hP] at h₁ h₂ ih
     rw [e₁] at hc ⊢
     rw [e₃]
     -- real versions

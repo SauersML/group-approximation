@@ -46,7 +46,7 @@ theorem row_step (p : ℕ → ℝ) (j : ℕ) :
   · have e : row p (j + 1) = round (p (j + 1)) := if_neg h
     have h₂ := abs_sub_round (p (j + 1))
     have h₃ := abs_sub_le ((round (p (j + 1)) : ℤ) : ℝ) (p (j + 1)) (row p j)
-    rw [abs_sub_comm ((round (p (j + 1)) : ℤ) : ℝ)] at h₃
+    rw [abs_sub_comm _ (p (j + 1))] at h₃
     rw [e, Int.cast_sub]
     linarith [not_le.1 h]
 
@@ -101,7 +101,7 @@ theorem real_sum_le_le [IsProbabilityMeasure μ] {Y : ℕ → Ω → ℝ} (hY : 
       (ae_of_all _ fun ω ↦ by
         have h₃ := abs_le.1 (hb j ω)
         exact Set.mem_Icc.2 ⟨by linarith [h₃.2], by linarith [h₃.1]⟩)
-  have h₃ := measure_sum_range_ge_le_of_iIndepFun h₁ h₂
+  have h₃ := HasSubgaussianMGF.measure_sum_range_ge_le_of_iIndepFun h₁ h₂
     (mul_nonneg hδ (Nat.cast_nonneg (α := ℝ) N))
   have hc : (((‖s - -s‖₊ / 2) ^ 2 : ℝ≥0) : ℝ) = s ^ 2 := by
     rw [NNReal.coe_pow, NNReal.coe_div, coe_nnnorm, Real.norm_of_nonneg (by linarith),
@@ -142,7 +142,7 @@ theorem walk_steps {N : ℕ} (i : ℕ → ℤ) (h₀ : i 0 = 0) {j : ℕ} (hj : 
   rw [h₁, Finset.sum_range_sub, h₀, sub_zero]
 
 /-- The lists of `N` steps that add up to at most `D`. -/
-def stepLists (D N : ℕ) : Finset (Fin N → ℤ) :=
+noncomputable def stepLists (D N : ℕ) : Finset (Fin N → ℤ) :=
   (Fintype.piFinset fun _ : Fin N ↦ Finset.Icc (-(D : ℤ)) D).filter
     fun d ↦ ∑ l, (d l).natAbs ≤ D
 
@@ -212,7 +212,8 @@ theorem real_exists_way_le [IsProbabilityMeasure μ] {Y : ℕ → ℤ → Ω →
           ∑ j ∈ range N, Y j (i j) ω := Finset.sum_congr rfl fun j hj ↦ by
         rw [walk_steps i h₀ (Finset.mem_range.1 hj).le]
       exact h₅.le.trans h₄
-  have h₃ := (measureReal_mono h₂).trans ((measureReal_biUnion_finset_le (stepLists D N) E).trans
+  have h₃ := (measureReal_mono h₂ (measure_ne_top _ _)).trans
+    ((measureReal_biUnion_finset_le (stepLists D N) E).trans
     (Finset.sum_le_sum fun d _ ↦ h₁ d))
   rw [Finset.sum_const, nsmul_eq_mul] at h₃
   have h₄ := mul_le_mul_of_nonneg_right h₃ (pow_pos hx D).le

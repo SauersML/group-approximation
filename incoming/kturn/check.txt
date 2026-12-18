@@ -1,0 +1,2 @@
+# kturn, 2026-12-18T08:15Z: K-exclusion: prices with the time turned around, and several heights at once
+GroupApproximation.KExclusion.Price.Turn GroupApproximation.KExclusion.Price.map_turn GroupApproximation.KExclusion.Price.ae_between GroupApproximation.KExclusion.Price.price_turn GroupApproximation.KExclusion.Price.price_turn_univ GroupApproximation.KExclusion.Price.hush_turn

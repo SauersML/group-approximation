@@ -50,7 +50,7 @@ theorem real_forall_lt_le {ι : Type*} {f : ι → Blocks → ℝ} (hf : iIndepF
     intro i
     have h₄ : f i ⁻¹' Set.Iio t = {ω | t ≤ f i ω}ᶜ := by
       ext ω
-      exact not_le.symm
+      exact (not_le (a := t) (b := f i ω)).symm
     have h₅ : blockLaw.real {ω | t ≤ f i ω}ᶜ = 1 - blockLaw.real {ω | t ≤ f i ω} :=
       probReal_compl_eq_one_sub (measurableSet_le measurable_const (hm i))
     rw [hπ i] at h₅
