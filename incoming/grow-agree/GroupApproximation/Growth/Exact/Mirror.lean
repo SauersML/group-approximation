@@ -121,7 +121,7 @@ theorem sum_turned (f : Front → ℝ) : ∑' h, boxWeight N a b h * f h =
 theorem summable_turned {f : Front → ℝ}
     (hf : Summable fun h ↦ boxWeight N (-a) (-b) h * f (turned N h)) :
     Summable fun h ↦ boxWeight N a b h * f h :=
-  (flipPerm N).summable_iff.1 (hf.congr fun h ↦ weight_flipPerm f h)
+  (flipPerm N).summable_iff.1 (hf.congr fun h ↦ (weight_flipPerm f h).symm)
 
 /-! ### Both processes through one map -/
 
