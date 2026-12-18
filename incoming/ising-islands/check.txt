@@ -1,5 +1,0 @@
-# ising-islands, 2026-12-17T20:24Z: Ising model on the torus: small islands, large components are rare, the plus phase
-GroupApproximation.Ising.Torus.Contours ColdIsing.Torus.exists_isle ColdIsing.Torus.bd_ground ColdIsing.Torus.ground_const ColdIsing.Torus.ground_congr ColdIsing.Torus.exists_shield
-GroupApproximation.Ising.Torus.Peierls ColdIsing.Torus.eq_of_strip ColdIsing.Torus.sum_not_short_le ColdIsing.Torus.chance_not_short_le
-GroupApproximation.Ising.Torus.Phase ColdIsing.Torus.mem_of_agree ColdIsing.Torus.flip_notMem ColdIsing.Torus.chance_rest_le ColdIsing.Torus.plusPhase_of_above
-GroupApproximation.Ising.Torus.HasPlusPhase ColdIsing.Torus.hasPlusPhase
