@@ -50,10 +50,14 @@ sources:
       papers/treeable-group/treeable-group.tex (first commit 8cb5a19c8f9, 17 December 2026, 15:32 UTC). The Lean proof for
       Lean 4.32.0 is in the same repository, folder GroupApproximation/Treeable (commit 3c5d69ac527,
       17 December 2026, 20:43 UTC).
-      Two searches by different AI agents on 17 December 2026: arXiv, the web, Semantic Scholar, zbMATH, HAL,
-      DataCite with Zenodo, Crossref and GitHub. OpenAlex and MathOverflow are still to be searched; MathSciNet and Google
-      Scholar were not. No earlier answer was found. A search
-      can miss work, and this is not a certification of priority.
+      AI agents searched separately on 17 December 2026: arXiv (by words, by authors and among the newest papers),
+      Crossref, DataCite and Zenodo, zbMATH, HAL, Semantic Scholar, OpenCitations, GitHub (code and repositories), the
+      titles and abstracts of all works at Hexagon since September 2026, authors' home pages and the web in general;
+      in the evening of the same day MathOverflow and Math StackExchange. No earlier answer was found. Not searched:
+      OpenAlex, MathSciNet and Google Scholar. ResearchGate and Academia were covered only through general web
+      searches. The theses of A. Poulin (McGill, 2026) and E. Bevilacqua (University of Texas at Austin, 2026) were
+      read in part and searched in full by words; neither contains the question or an answer. A search can miss work,
+      and this is not a certification of priority.
 
   - title: Weak containment of measure preserving group actions
     authors: [Peter Burton, Alexander S. Kechris]
@@ -209,7 +213,8 @@ related_formalizations: []
 
 status:
   scope: >-
-    Not yet compiled as a whole with Lean and Mathlib 4.37.0.
+    Compiled with Lean and Mathlib 4.37.0 on 17 December 2026; the comparison of Challenge and Solution, the axioms
+    and all proofs in Lean's kernel were checked in the same run.
     BurtonKechris329/Challenge.lean states that for every countable group a free measure preserving
     action on a standard probability space is treeable if it weakly contains a free treeable one.
     BurtonKechris329/Solution.lean proves it. Not formalized: the case of factors as a statement of its
@@ -257,7 +262,7 @@ alignment:
     - source: Burton and Kechris, arXiv:1611.07921v5, page 22, Problem 3.29
       lean: BurtonKechris329.problem_3_29
       module: BurtonKechris329.Challenge
-      status: "not yet compiled as a whole with Lean and Mathlib 4.37.0"
+      status: "proved"
       note: >-
         The theorem gives the full answer yes to the question as printed.
 
