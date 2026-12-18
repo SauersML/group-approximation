@@ -14,7 +14,7 @@ artifacts: []
 
 `e·C_S(α)e = min ∫ |∇w|^2 + α(div w)^2 dx` over fields `w` with `w = e` on `S` and `w -> 0` at infinity.    (1)
 
-`e` is a unit vector, `∂_e` the derivative along it. From (1), `C_S` grows with `α >= 0` and with `S`, and `C_S(α) >= cap S` for `α >= 0`. A field with `div w = 0` gives an upper bound that is good for all `α` at once.
+Here "`w = e` on `S`" is meant up to a set of capacity zero. `e` is a unit vector, `∂_e` the derivative along it. From (1), `C_S` grows with `α >= 0` and with `S`, and `C_S(α) >= cap S` for `α >= 0`. A field with `div w = 0` gives an upper bound that is good for all `α` at once.
 
 ## 1. The force on any held set is at most four times its capacity
 
@@ -49,6 +49,8 @@ does not fall when `r` grows. Near `z` the function `V` is linear up to second o
 *End.* In closed rooms `∇h = 0`, so they add nothing to (2). By (2) and (3) `e·C_Se <= 4∫|∇h|^2|b|^2 dx <= 4 cap S`. For the mean let `Be` be the vector `b` that belongs to `e`. It is linear in `e`, so by (3) the matrix `B` has norm at most 1. With the projection `P` onto the plane across `∇h`, `Σ_i |∇h×Be_i|^2 = |∇h|^2 |PB|^2 <= 2|∇h|^2`, so `tr C_S <= 8 cap S`. ∎
 
 *Remark.* `u = ηb`, so (3) also says `|u(x)| <= 1 - h(x)` at every point: this field is nowhere longer than `e`. It is a trial field and not the elastic field.
+
+*Other `α`, and which constants are sharp.* For `-1 < α <= 0` the Lemma on the page `what-can-decide-elastic-boundedness-proof` gives `(2(1+α)/(2+α)) cap S <= e·C_Se <= cap S`. For `α >= 0` one also has `e·C_Se <= (1+α) cap S`, because `∫(div w)^2 <= ∫|∇w|^2`; for `α < 3` this is better than 4. Now let `S` be a needle with half length 1 and radius `ε`. Lemma 2 of `unbounded-elastic-fields-for-alpha-near-minus-one-proof`, whose proof holds for every `α > -1` as it stands, says that `|log ε|C_S/(8π(α+1))` tends to a matrix with the eigenvalues `1/(2α+2)` along the needle and `1/(α+2)` across it. For `α = 0` this is `|log ε| cap S -> 4π`. So `e·C_Se/cap S` tends to 1 along the needle and to `(2α+2)/(α+2)` across it. Hence both bounds for `α <= 0` are sharp, and so is the lower bound for `α >= 0`. The upper constant for `α >= 0` can't be less than `(2α+2)/(α+2)`, which tends to 2 for `α -> ∞`.
 
 *Numbers.* For the unit ball (2) is `12/7 cap S`; the true value for `α -> ∞` is `3/2 cap S`. For a flat set and `e` normal to it `v = e·x`, and (2) is `2 cap S`, the true value. For ten clusters of 2 to 25 balls the right side of (2), calculated with an error of about 1 %, was between `1.49` and `1.86 cap S`, and `|b|` stayed below 1.
 
