@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# A ring lowers the integral along the shift
+# Rings lower the integral along the shift, up to a term at the left end
 
 The *shift* of a profile `h` is a path of profiles: place after place from the left, the height at
 the place `r` goes up from `h r` to `h (r + 1) + 1` in unit steps (`shift`, `stage`).  Along this
@@ -14,7 +14,8 @@ path the weights of the steps are added.
 Compare, for a ring at `k`, two such sums: the ring is applied to every profile on the path of `h`,
 or the path is that of the profile after the ring.  The difference at the stage `r` is `gain k r`.
 For one `k` it can have either sign.  The sum over all `k` between `m` and `n` is at least a term at
-the left end, which tells how a ring at `m` would be felt (`loops`).
+the left end, which tells how a ring at `m` would be felt (`loops`). This term can have either sign,
+too; it is zero if a ring at `m` is not felt along the path.
 
 *Proof.*  Most stages cancel, some for one `k`, the others between `k` and `k + 1`.  What is left
 over sorts into planes: in the plane `r` only the heights at `r` and `r + 1` move.  There the ring
@@ -23,9 +24,9 @@ or column of unit squares; the sign of a unit square decides (`Plane.le`).
 
 *Credit.* To move a profile to its translate one place after the other and to read off a sign in a
 plane is the proof of Lemma 3.1 in *Strong KPZ universality for last-passage percolation*, version
-of 16 December 2026, repository `nitromannitol/KPZ-universality`: by its own words an unverified
-text, produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang. There a whole row is
-updated at once. The form for one particle at a time, for real heights and general rules, is
+of 16 December 2026, repository `nitromannitol/KPZ-universality`: an AI-generated text, unverified
+by its own words, produced with agents run by A. Bou-Rabee, Z. Yang and L. Zhang. There a whole row
+is updated at once. The form for one particle at a time, for real heights and general rules, is
 written out in `research/neighbour-rules-have-diffusive-distances-proof.md` of this repository.
 For whole heights and raises by 0 or 1 no area and no smoothing is needed.
 -/
@@ -502,9 +503,10 @@ theorem loops_succ (hF : Flow F) (hh : Monotone h) {m t : ℤ} (hmt : m ≤ t) :
       e₁, e₃, e₅, e₆]
     linarith
 
-/-- **Rings lower the integral along the shift.** Clocks at the places `m < k < n`, the shift over
-the places `m ≤ r < n`. The sum over all rings of what each of them gains is at least the term on
-the left, which is zero if a ring at `m` is not felt along the path. -/
+/-- **Rings lower the integral along the shift, up to a term at the left end.** One ring at each
+place `k` with `m < k < n`, the stages `m ≤ r < n`. The sum of all gains is at least the sum over
+`m < r < n` of the stage `r` without a ring minus the stage `r` with a ring at `m` applied to every
+profile. This sum can have either sign; it is zero if a ring at `m` is not felt along the path. -/
 theorem loops (hF : Flow F) (hh : Monotone h) {m n : ℤ} (hmn : m < n) :
     ∑ r ∈ Ico (m + 1) n, (stage F h r - stage (rung G m F) h r) ≤
       ∑ k ∈ Ico (m + 1) n, ∑ r ∈ Ico m n, gain G F h k r := by

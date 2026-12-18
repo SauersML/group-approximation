@@ -10,8 +10,8 @@ which is `f + 1` if `k = f + 1`, and `f` otherwise. After the rings of a list th
 
 This says when the term at the left end in `loops` is zero: if the front that starts at `m` has not
 come to `i` (`stage_rung_eq`). Then the rings between `m` and `n` together lower the integral along
-the shift (`sum_gain_nonneg`). Nothing is used about the order of the profiles, and on the way of
-the shift they are not always ordered.
+the shift (`sum_gain_nonneg`), for a profile `h` that is nondecreasing. The statements on fronts use
+nothing about the order of the profiles, and on the way of the shift they are not always ordered.
 
 The same holds to the left (`Rule.rings_congr_left`). That is what is needed at the right end, where
 the shift stops before the place `n`.

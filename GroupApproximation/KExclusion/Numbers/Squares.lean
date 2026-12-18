@@ -6,7 +6,8 @@ import Mathlib.Order.Monotone.Basic
 
 Heights are whole numbers, one for each place of `ℤ`.  A *rule* tells how high a place is after a
 ring there; it looks at the place and its two neighbours, is nondecreasing, commutes with constants,
-and raises the height by 0 or 1 (`Rule`).  K-exclusion is an example (`Rule.exclusion`).
+raises the height by 0 or 1, and doesn't move a place whose right neighbour is not higher (`Rule`).
+K-exclusion is an example (`Rule.exclusion`).
 
 *Unit squares.*  Take a profile and two neighbouring places, and raise none, the left one, the right
 one, or both.  These four profiles are the corners of a unit square.  After any rings the four
@@ -16,8 +17,7 @@ right, and the other way round.  This is `Square`, and a ring keeps it (`Square.
 
 *The sign.*  For places `i < j` and a nondecreasing `ψ` the weight of a step from `p` to `p'` is
 `(p' j - p j) * ψ (p j - p i)`. The way around a square by the left step first has at most the
-weight of the other way (`Square.curl`), and both have at most the weight of the step across
-(`Square.diag`).
+weight of the other way (`Square.curl`), and at most the weight of the step across (`Square.diag`).
 
 That influences of neighbours do not cross is the total positivity of products of matrices with
 entries next to the diagonal only; here it is said and proved for whole numbers.
@@ -41,8 +41,11 @@ structure Rule where
   stop : ∀ {a b c : ℤ}, c ≤ b → g a b c = b
 
 /-- The rule of K-exclusion for the heights: a place goes up by 1 if it stays at most as high as its
-right neighbour and at most `K` higher than its left one.  Outside the ordered profiles `a` and `c`
-are replaced by `min a b` and `max b c`. -/
+right neighbour and at most `K` higher than its left one.  There are two conventions for profiles
+that are not admissible.  Outside the ordered profiles `a` and `c` are replaced by `min a b` and
+`max b c`.  And a place that is more than `K` higher than its left neighbour stays, by the outer
+maximum, while the rule for real heights would lower it.  On the shift of an admissible profile no
+place is more than `K` higher than its left neighbour. -/
 def exclusionStep (K : ℕ) (a b c : ℤ) : ℤ :=
   max b (min (b + 1) (min (max b c) (min a b + K)))
 
