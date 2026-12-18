@@ -7,7 +7,7 @@ target: k-exclusion-has-a-strictly-concave-flux
 requires: [neighbour-rules-have-diffusive-distances]
 ---
 
-*17 December 2026, one AI agent, by hand. Read by another one, every step worked out again: correct. Six wordings were made more precise after that. No person has checked it.*
+*17 December 2026, one AI agent, by hand. Read by two others, every step worked out again: correct. A few wordings were made more precise after that. No person has checked it.*
 
 **What I am least sure of.** Step 2, the four cases in which a ring moves an extra particle. Then, in Step 4, that the extra particles in the second half can be put in one after the other.
 
@@ -74,7 +74,7 @@ for large `T`, a contradiction.
 
 *One ring.* A ring at `(i,s)` that does something moves one particle from `i+1` to `i`. Let `g` be the profile without this particle. Before and after the ring we have `g` with one more particle at `i+1` or at `i`. With heights equal far to the left, `h_z(T)` is `g_z(T)`, plus 1 if the extra particle ends at or left of `z`. So the ring has no effect on `h_z(T)` if both extra particles end on the same side of `z`. By (A) and (B) with `u_0 = u` this is so up to a tiny probability, if `i` is farther than `ℓ` from `z + V(T-s)`.
 
-*Far heights are independent.* Exchange all rings farther than `ℓ` from the line `z + V(T-s)` for fresh ones, each at its own random moment `θ` in `[0,1]`. At every `θ` the rings are a Poisson process with the right law. By Mecke's formula the mean number of exchanges that change `h_z(T)` is at most `C T^2` times a tiny number. So up to a tiny probability `h_z(T)` depends only on the rings within `ℓ` of its line and on fresh ones. Do the same for the place `z + k`, `k = 3ℓ` rounded up, with a second set of fresh rings. The two strips are disjoint. So up to a tiny probability the two heights are equal to independent variables. For independent `X, Y` one has `E|X - EX|^r <= E|X - Y - E(X-Y)|^r`, `r >= 1`. So by (1)
+*Far heights are independent.* Exchange all rings farther than `ℓ` from the line `z + V(T-s)` for fresh ones, each at its own random moment `θ` in `[0,1]`. At every `θ` the rings are a Poisson process with the right law. By Mecke's formula the mean number of exchanges that change `h_z(T)` is at most `C T^2` times a tiny number. So up to a tiny probability `h_z(T)` depends only on the rings within `ℓ` of its line and on fresh ones. Do the same for the place `z + k`, `k = 3ℓ` rounded up, with a second set of fresh rings. (`k <= T^2`, so (1) may be used for it.) The two strips are disjoint. So up to a tiny probability the two heights are equal to independent variables. For independent `X, Y` one has `E|X - EX|^r <= E|X - Y - E(X-Y)|^r`, `r >= 1`. So by (1)
 (2) `E|h_0(T) - m_T(u)|^r <= C T^ε ℓ^(r/2)`.
 
 *The mean:* `|m_(2T)(u) - 2 m_T(u)| <= C T^ε ℓ^(1/2)`. Let `z'` be the integer next to `VT`, and `M` an integer next to `C T^ε ℓ^(1/2)`. At the time `T` take fresh evenly spread starts `e^- <= g <= e^+`, ordered in steps, of densities `u - λ/4`, `u`, `u + λ/4`. Let `k` have the height `h_(z')(T) + M` at `z'`, the steps of `g` within `ℓ` of `z'`, those of `e^+` farther right and those of `e^-` farther left.
@@ -101,4 +101,4 @@ So `Var h_i(T) >= cT/ℓ`. By (1) for bounded distances `Var h_0(T) >= c T^(1-ε
 
 By parts 2 and 3, `c T^(1-ε) λ^2 <= C T^ε λ^(-2)` (the constant is covered, as `λ` is bounded). So
 (3) `λ_T(u) <= C T^(-1/4+ε)`, uniformly on compact sets.
-Let `λ > 0` be small. If `μ(u,λ) > 0`, let `T = 1/(λ^2 μ(u,λ))`; it is at least 1. Then `λ <= λ_T(u) <= C T^(-1/4+ε)`, so `T <= C λ^(-4-ε)`, and `μ(u,λ) = 1/(Tλ^2) >= c λ^(2+ε)`. If `μ(u,λ) = 0`, then `λ <= λ_T(u)` for every `T`, against (3). This is part 1 on compact sets. So `f` has no straight piece in `(0,K)`. This was shown for every density, not only for almost every one: (3) is uniform on compact sets. And `f` is continuous at 0 and `K`, as `0 <= f(ρ) <= min(ρ, K-ρ)`. A continuous concave function on `[0,K]` without a straight piece is strictly concave. ∎
+Let `λ > 0` be small, at most `min(u, K-u)/2`, so that it is allowed in the definition of `λ_T(u)`. If `μ(u,λ) > 0`, let `T = 1/(λ^2 μ(u,λ))`; it is at least 1. Then `λ <= λ_T(u) <= C T^(-1/4+ε)`, so `T <= C λ^(-4-ε)`, and `μ(u,λ) = 1/(Tλ^2) >= c λ^(2+ε)`. If `μ(u,λ) = 0`, then `λ <= λ_T(u)` for every `T`, against (3). This is part 1 on compact sets. So `f` has no straight piece in `(0,K)`. This was shown for every density, not only for almost every one: (3) is uniform on compact sets. And `f` is continuous at 0 and `K`, as `0 <= f(ρ) <= min(ρ, K-ρ)`. A continuous concave function on `[0,K]` without a straight piece is strictly concave. ∎

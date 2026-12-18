@@ -72,7 +72,9 @@ After this reading one sentence in the first paragraph of each of the two claim 
 
 ## Names and versions on main
 
-- `k-exclusion-has-a-strictly-concave-flux`: sha256 `ba3c29f31c46d2f5f7190e92402434a59c1b5799a30f25bb703508982428ab0b`
-- `k-exclusion-has-a-strictly-concave-flux-proof`: sha256 `1f77827963b59743b08443c1c0a98483bb4ca9fe9921bb493252740e57f83505`
-- `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `bee567836627c3d4436773bcaa89567bc8be31acfb98f397702e8443646643df`
+- `k-exclusion-has-a-strictly-concave-flux`: sha256 `483987b8924c9979124849b7d3ae57c421dbac2b61fb72a304977a185dd63022`
+- `k-exclusion-has-a-strictly-concave-flux-proof`: sha256 `becfb0dad586c05fd7e019151c2506f002c8129c3d7e1ac899bb21e33dfd5e99`
+- `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `c34494955e200395c0fe178a56a2fdf124d0278f5b9211f3db35e5dd7eb2b7c0`
 - `every-density-of-k-exclusion-has-an-equilibrium-proof`: sha256 `83bad38bb1d955135a1f189d3d830a1fc424858818bddfbc32116c2df44f244c`
+
+Later on 17 December 2026 the sentences on readers at the top of the two claim pages and of the proof page `k-exclusion-has-a-strictly-concave-flux-proof` were changed, and that proof got two wordings that the review `k-exclusion-has-a-strictly-concave-flux-proof-2` had proposed: `k <= T^2` in Step 4, and the range of `λ` in Step 6. The reviewers have not compared the new versions.

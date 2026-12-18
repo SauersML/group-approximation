@@ -55,5 +55,7 @@ This reviewer read the claim page in the version `9eb6fbe2961b53d45290a04ccce5fd
 
 ## Names and versions on main
 
-- `k-exclusion-has-a-strictly-concave-flux`: sha256 `ba3c29f31c46d2f5f7190e92402434a59c1b5799a30f25bb703508982428ab0b`
-- `k-exclusion-has-a-strictly-concave-flux-proof`: sha256 `1f77827963b59743b08443c1c0a98483bb4ca9fe9921bb493252740e57f83505`
+- `k-exclusion-has-a-strictly-concave-flux`: sha256 `483987b8924c9979124849b7d3ae57c421dbac2b61fb72a304977a185dd63022`
+- `k-exclusion-has-a-strictly-concave-flux-proof`: sha256 `becfb0dad586c05fd7e019151c2506f002c8129c3d7e1ac899bb21e33dfd5e99`
+
+Later on 17 December 2026 the sentences on readers at the top of the two claim pages and of the proof page `k-exclusion-has-a-strictly-concave-flux-proof` were changed, and that proof got two wordings that the review `k-exclusion-has-a-strictly-concave-flux-proof-2` had proposed: `k <= T^2` in Step 4, and the range of `λ` in Step 6. The reviewers have not compared the new versions.
