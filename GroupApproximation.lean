@@ -8286,7 +8286,10 @@ import GroupApproximation.KExclusion.Price.Close
 import GroupApproximation.KExclusion.Price.Cone
 import GroupApproximation.KExclusion.Price.Contact
 import GroupApproximation.KExclusion.Price.Corner
+import GroupApproximation.KExclusion.Price.Cross
+import GroupApproximation.KExclusion.Price.Cut
 import GroupApproximation.KExclusion.Price.Defs
+import GroupApproximation.KExclusion.Price.Detour
 import GroupApproximation.KExclusion.Price.Dip
 import GroupApproximation.KExclusion.Price.Ends
 import GroupApproximation.KExclusion.Price.Excess
