@@ -8264,6 +8264,7 @@ import GroupApproximation.KExclusion.Numbers.Time
 import GroupApproximation.KExclusion.Numbers.Whole
 import GroupApproximation.KExclusion.Price.Boxes
 import GroupApproximation.KExclusion.Price.Cone
+import GroupApproximation.KExclusion.Price.Contact
 import GroupApproximation.KExclusion.Price.Defs
 import GroupApproximation.KExclusion.Price.Ends
 import GroupApproximation.KExclusion.Price.Gap
