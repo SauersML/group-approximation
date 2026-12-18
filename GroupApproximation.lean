@@ -7818,11 +7818,15 @@ import GroupApproximation.Taut.Boundary.Main
 import GroupApproximation.Taut.Boundary.OneGroup
 import GroupApproximation.Taut.Boundary.Pairs
 import GroupApproximation.Taut.Boundary.Statement
+import GroupApproximation.Taut.Cayley.Average
 import GroupApproximation.Taut.Cayley.Exist
 import GroupApproximation.Taut.Cayley.Main
 import GroupApproximation.Taut.Cayley.Map
 import GroupApproximation.Taut.Cayley.Mean
 import GroupApproximation.Taut.Cayley.Nine
+import GroupApproximation.Taut.Cayley.OctoLine
+import GroupApproximation.Taut.Cayley.OctoStatement
+import GroupApproximation.Taut.Cayley.Octonion
 import GroupApproximation.Taut.Cayley.Skew
 import GroupApproximation.Taut.Cayley.Statement
 import GroupApproximation.Taut.Deform.Statement
