@@ -1,0 +1,299 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    The inclusion of semi-simplicial sets into positive polygraphs is not a Quillen equivalence
+    (S. Henry, the general Simpson conjecture for infinity-groupoids, Conjecture 6.4.1)
+  description: >-
+    In 2018 S. Henry (Regular polygraphs and the Simpson conjecture, arXiv:1807.02627, Conjecture
+    6.4.1) stated the general Simpson conjecture for infinity-groupoids in a precise form: the
+    inclusion of semi-simplicial sets into positive polygraphs that is induced by Street's orientals
+    is a left Quillen equivalence, or equivalently, the inclusion of regular polygraphs into
+    positive polygraphs is one. A positive polygraph is a strict infinity-category that is built
+    freely from generators whose sources and targets are never identities. The theorem: the
+    inclusion of semi-simplicial sets exists and is the left adjoint in a Quillen pair, but it is
+    not a left Quillen equivalence, which is what the conjecture asks for. The compared theorem
+    states this for every functor given by R. Steiner's explicit description of the orientals, and
+    it states that such a functor exists. Idea of the proof: if the inclusion were a Quillen
+    equivalence, the cup product of two classes of degree 3 modulo 2 would be represented by a
+    strict functor, up to a coboundary. Around a diagram of two crossing bars, strict interchange
+    makes the two orders of the bars equal in two ways, by four equations that form a closed loop.
+    By these equations 188 pasting diagrams, which form a partially ordered set, fit together in the
+    strict category. The nerve of the ordered set has a cycle of dimension 6. The strict functor has
+    the value 0 on it, because each diagram has the homology of a point and none has a cell of
+    dimension 6. The cup product has the value 1 on it. The diagram of the crossing bars and its
+    loop of interchange laws are in print (Z. Sun, Counterexamples to homotopical pasting for
+    positive polygraphs, 15 December 2026, Zenodo 25218849), where they answer another question. At
+    three places the statement uses a description that is equivalent to Henry's words by printed
+    results, which are cited and not proved: condition (ii) for a Quillen equivalence, the maps that
+    define fibrations of polygraphs, and Steiner's form of the orientals. That the polygraphs of the
+    statement are Henry's positive polygraphs is proved. The second form of the conjecture, with
+    regular polygraphs, is not treated, and nothing is said about other functors or other forms of
+    the conjecture. The formal proof uses Mathlib and Lean's three standard axioms only. AI agents,
+    directed by Sauers, found the argument and wrote the Lean proof and all text, this abstract
+    included. No human expert has reviewed it.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.AT, math.CT]
+  msc2020: ["18N30", "18N40", "55P15", "55U35", "68V20"]
+
+sources:
+  - title: The inclusion of semi-simplicial sets into positive polygraphs is not a left Quillen equivalence
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument and wrote the Lean proof, the metadata and all text, directed by Sauers
+    note: >-
+      The Lean proof for Lean 4.32.0 is in the public repository SauersML/group-approximation,
+      folders GroupApproximation/StrictCat, GroupApproximation/Steiner and
+      GroupApproximation/SemiSimplicial. First version of the theorem for categories without
+      identities: commit 2db3333fce, 18 December 2026, 01:11 UTC. The definitions of the statement:
+      commit 28e0c1e1db, 18 December 2026, 01:58 UTC. The full theorem: commit d8d35823a5, 18
+      December 2026, 02:39 UTC; there the cofibrations of polygraphs are the maps that are injective
+      on generators. The version with monomorphisms, as in print: commit e0c3184674, 18 December
+      2026, 02:57 UTC. The last literature search is not finished; this note
+      will say what was searched and what was not.
+
+  - title: Regular polygraphs and the Simpson conjecture
+    authors: [Simon Henry]
+    year: 2018
+    type: paper
+    id: https://arxiv.org/abs/1807.02627
+    location: "arXiv version 1 (7 July 2018), Conjecture 6.4.1; also 1.0.1, 2.2.1, 2.2.4, 5.4.10, 6.1.1 to 6.1.6, 6.2, 6.3.4, 6.3.5"
+    relationship: background
+    contributors:
+      - name: Simon Henry
+        role: problem-proposer
+    note: >-
+      "(The General Simpson conjecture for ∞-groupoid) The inclusion of Δ̂ into ℙ⁺ induced by Street's
+      orientals is a left Quillen equivalence, or equivalently, the inclusion of ℙ^reg → ℙ⁺ is a left
+      Quillen equivalence." The introduction says that this form is still open. The sentence before it
+      calls it "a more precise form of the general version of C.Simpson's conjecture". The paper proves
+      the regular form. The definitions of positive polygraphs, of their maps, cofibrations and
+      fibrations, and the polygraph N(C) of a category C are taken from it. That positive polygraphs
+      form a weak model category (6.1.6) and that the fibrations can be defined by the maps in Lemma
+      6.1.3 is cited and not proved.
+
+  - title: Weak model categories in classical and constructive mathematics
+    authors: [Simon Henry]
+    year: 2018
+    type: paper
+    id: https://arxiv.org/abs/1807.02650
+    location: "arXiv version 3, Definitions 2.1.7 and 2.4.1, Theorem 2.2.6, Proposition 2.4.5, 5.2.1, Theorem 5.5.6"
+    relationship: background
+    note: >-
+      Source of the notions of acyclic fibration, Quillen pair and Quillen equivalence, and of the
+      structure on semi-simplicial sets. The statement uses condition (ii) of Proposition 2.4.5 as the
+      definition of a Quillen equivalence, and Theorem 2.2.6 for the homotopy category. Both are cited
+      and not proved.
+
+  - title: Non-unital polygraphs form a presheaf category
+    authors: [Simon Henry]
+    year: 2017
+    type: paper
+    id: https://arxiv.org/abs/1711.00744
+    location: "arXiv version 2 (26 September 2018), Definition 1.1.1, 1.2.1, 1.2.5, 2.5.3, A.5, A.9; printed in Higher Structures 3(1) (2019), 248-291"
+    relationship: background
+    note: >-
+      Source of the definition of infinity-categories without identities. A.5 says that positive
+      polygraphs can be built inside them; the package proves this. A.9 has an earlier form of the
+      conjecture, with a geometric realization functor, which Henry later calls "essentially
+      equivalent"; it is not treated here. 2.5.3 prints the crossing of two bars one dimension lower,
+      with credit to S. Forest.
+
+  - title: Counterexamples to homotopical pasting for positive polygraphs
+    authors: [Zhenyu Sun]
+    year: 2026
+    type: paper
+    id: https://doi.org/10.5281/zenodo.25218849
+    location: "15 December 2026, Theorem 1.2 and Section 4.4; also Hexagon 2612.02211"
+    relationship: background
+    note: >-
+      Has the diagram of two crossing bars and its loop of interchange laws, which steps 3 and 4 of
+      the proof use. It answers another question of Henry with them: free strict categories without
+      units need not be free as weak ones. Conjecture 6.4.1 is not treated there. The introduction,
+      Section 6 and the statements were read. Sun's later text, Failure of homotopical pasting for
+      regular 4-polygraphs (17 December 2026, https://doi.org/10.5281/zenodo.25337574), shows that
+      pasting can fail for regular polygraphs too. The composite in question does not have spherical
+      boundary (Proposition 3.3 there). Our conclusion from this: Henry's regular categories compose
+      only diagrams with spherical boundary, so they do not compose this one, and Henry's theorem on
+      the regular form is not touched. The introduction, the statements and the proof of Proposition
+      3.3 were read, the other proofs were not. The text does not mention Conjecture 6.4.1 and is
+      not used here.
+
+  - title: Omega-categories and chain complexes
+    authors: [Richard Steiner]
+    year: 2004
+    type: paper
+    id: https://arxiv.org/abs/math/0403237
+    location: "Definitions 2.6, 2.8, 3.1 to 3.6, Example 3.8, Theorems 5.6, 5.7 and 6.1"
+    relationship: background
+    note: >-
+      Source of the formulas for the orientals and of the theorem that the category of a chain complex
+      with a unital, strongly loop-free basis is free on the atoms. The package proves what it needs of
+      this. That the formulas give Street's orientals (Example 3.8) is cited and not proved.
+
+  - title: The algebra of oriented simplexes
+    authors: [Ross Street]
+    year: 1987
+    type: paper
+    id: https://doi.org/10.1016/0022-4049(87)90137-X
+    location: "J. Pure Appl. Algebra 49 (1987), 283-335"
+    relationship: background
+    note: >-
+      The orientals and the nerve were introduced here. Not opened.
+
+  - title: Unifying notions of pasting diagrams
+    authors: [Simon Forest]
+    year: 2019
+    type: paper
+    id: https://arxiv.org/abs/1903.00282
+    location: "introduction; also S. Forest and S. Mimram, Describing free omega-categories, LICS 2019, Section III"
+    relationship: background
+    note: >-
+      The crossing of two bars one dimension lower, where the two orders are different and no
+      interchange law joins them.
+
+  - title: Note on commutativity in double semigroups and two-fold monoidal categories
+    authors: [Joachim Kock]
+    year: 2006
+    type: paper
+    id: https://arxiv.org/abs/math/0608452
+    location: "Corollary 3.4"
+    relationship: background
+    note: >-
+      Strict interchange kills the product of pi_2 with itself in pi_3 for categories with one object
+      and one arrow, even if the units are weak: a result of the same kind, one dimension lower. Not
+      used in the proof.
+
+  - title: Strict n-categories and augmented directed complexes model homotopy types
+    authors: [Andrea Gagna]
+    year: 2018
+    type: paper
+    id: https://arxiv.org/abs/1612.04450
+    location: "arXiv version 2, Theorem 5.6"
+    relationship: background
+    note: >-
+      Strict infinity-categories with identities give all homotopy types through the nerve, if one
+      inverts all functors whose nerve is a weak equivalence. The theorem of this package is about
+      polygraphs without identities and about Henry's weak equivalences, so there is no contradiction.
+      The statements were read, the proofs were not checked. Not used in the proof.
+
+  - title: The word problem for computads
+    authors: [Michael Makkai]
+    year: 2005
+    type: preprint
+    id: https://www.math.mcgill.ca/makkai/WordProblem/WordProblemCombined.pdf
+    location: "version revised on 16 May 2005, Section 5, (9)(ii), page 46; proof on pages 128-129"
+    relationship: background
+    note: >-
+      The monomorphisms of polygraphs with identities are the maps that are injective on generators.
+      Henry quotes it in arXiv:1711.00744v2, 1.2.5. The package proves this for polygraphs without
+      identities, by another argument. Only this statement and its proof were read, not the whole text.
+
+  - title: "Delta-sets I: homotopy theory"
+    authors: [Colin P. Rourke, Brian J. Sanderson]
+    year: 1971
+    type: paper
+    location: "Quart. J. Math. Oxford 22 (1971), 321-338"
+    relationship: background
+    note: >-
+      Semi-simplicial sets as models of spaces. The proof uses, and the package proves, that cohomology
+      takes trivial fibrations between Kan semi-simplicial sets to isomorphisms. Not opened.
+
+related_formalizations:
+  - id: https://github.com/Cosmos-1989/weak-units-lean
+    title: weak-units-lean
+    relationship: other
+    note: >-
+      A Lean project of Zhenyu Sun on strict composition and weak units in dimension four. Not used
+      here. It will be looked at again before a submission. On 17
+      December 2026, 19:31, its README and the names of its files had nothing on Conjecture 6.4.1; its
+      Lean statements were not read.
+
+status:
+  scope: >-
+    The package is not finished. The proof was compiled with Lean and Mathlib 4.32.0; with 4.37.0, 84
+    of its files compiled on 18 December 2026 (UTC), and this is the first build of the whole package.
+    HenryConjecture641/Challenge.lean states that Steiner's orientals exist as a functor to positive
+    polygraphs, and that for every functor with this description the inclusion of semi-simplicial sets
+    exists, is the left adjoint in a Quillen pair and is not a Quillen equivalence.
+    HenryConjecture641/Solution.lean proves it from the other modules of the package. Proved as well,
+    but not part of the compared theorem: the polygraphs of the statement are the positive polygraphs
+    of Henry, 2.2.4 (HenryConjecture641.positivePolygraphsAgree). Not formalized: the cited theorems
+    named under fidelity, and the second form of the conjecture, with regular polygraphs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: HenryConjecture641.inclusion_not_quillenEquivalence
+      file: HenryConjecture641/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-henry-conjecture-6-4-1.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by Sauers; Lean compiled on GitHub Actions
+  notes: >-
+    Sauers directed the work. AI agents found the argument and wrote the Lean proof, the metadata and
+    all text. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    Three differences rest on printed results that are cited and not proved. (1) A Quillen equivalence
+    is defined by condition (ii) of arXiv:1807.02650, Proposition 2.4.5: the right adjoint induces an
+    equivalence between the localizations of the fibrant objects at the acyclic fibrations. By Theorem
+    2.2.6 there these localizations are the homotopy categories. The statement defines the classes of
+    maps and does not mention the axioms of a weak model category, which hold by arXiv:1807.02627,
+    Theorem 6.1.6, and arXiv:1807.02650, Theorem 5.5.6. (2) The fibrations of positive polygraphs are
+    defined by the maps of arXiv:1807.02627, Lemma 6.1.3, and not by plexes; by Lemmas 6.1.2 and 6.1.3
+    both give the same. (3) The orientals are Steiner's; that they are Street's is Example 3.8 of
+    arXiv:math/0403237 and the remark in arXiv:1807.02627, 5.4.10. A fourth difference is proved to be
+    none: positive polygraphs are defined inside the infinity-categories without identities, and
+    HenryConjecture641.positivePolygraphsAgree shows that this gives the same objects and the same maps
+    as arXiv:1807.02627, 2.2.4 and 2.2.1. The inclusion is given as the left adjoint of
+    X -> Hom(O_n, X), because it commutes with colimits and takes the n-simplex to O_n (5.4.10 and
+    6.3.4). Both functors of the Quillen pair are defined on all objects; Definition 2.4.1 asks for
+    less. All sets are in Lean's universe Type. Only the first form of the printed sentence is stated;
+    that the form with regular polygraphs is equivalent to it is Henry's assertion and is not used.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    An AI agent that did not write the statement compared every definition with the printed papers and
+    found that they agree, with the differences listed above; it has also read the last version, in
+    which the cofibrations of polygraphs are the monomorphisms, as in print. The file
+    Challenge.lean itself has not been read by such an agent yet. AI agents also read the written argument step by step before
+    it was formalized. No human expert has reviewed this work.
+
+alignment:
+  namespace: HenryConjecture641
+  statements:
+    - source: "S. Henry, arXiv:1807.02627v1, Conjecture 6.4.1, first form"
+      lean: HenryConjecture641.inclusion_not_quillenEquivalence
+      module: HenryConjecture641.Challenge
+      status: "proved with Lean 4.32.0, being moved to 4.37.0"
+      note: >-
+        The theorem says that the inclusion is not a left Quillen equivalence, for the orientals in
+        Steiner's description. It also says that the orientals and the inclusion exist and that the two
+        functors are a Quillen pair, so the reason is not a trivial one.
+
+acknowledgements: >-
+  The question, the homotopy theory of positive polygraphs and most definitions are Simon Henry's; the
+  conjecture is named after Carlos Simpson. The orientals are Ross Street's, and the formulas for them
+  and the theorem on free categories are Richard Steiner's. The diagram of two crossing bars and its
+  loop of interchange laws are in print in a paper of Zhenyu Sun; the crossing one dimension lower is
+  due to Simon Forest and Samuel Mimram. Joachim Kock proved a result of the same kind for categories
+  with one object and one arrow. The description of the monomorphisms of polygraphs is due to Michael
+  Makkai. The cup product is computed by the formula of J. W. Alexander and H. Whitney, and
+  semi-simplicial sets are used as in the work of C. P. Rourke and B. J. Sanderson. Built on Lean 4 and
+  Mathlib, with the work of all their contributors. We claim no approval by anybody cited here.

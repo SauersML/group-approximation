@@ -1,0 +1,6 @@
+{
+  "challenge_module": "HenryConjecture641.Challenge",
+  "solution_module": "HenryConjecture641.Solution",
+  "theorem_names": ["HenryConjecture641.inclusion_not_quillenEquivalence"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
