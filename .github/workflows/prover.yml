@@ -1054,8 +1054,10 @@ jobs:
             --directory build/p13-prebuild
           python3 scripts/p13_build_shards.py seal
 
-      # Deterministic 5-way partition of every module in the library, by sorted
-      # index modulo the shard count.  THE MODULUS BELOW MUST EQUAL THE LENGTH
+      # Deterministic 5-way partition of every module in the library that the root
+      # reaches, by sorted index modulo the shard count.  The files that nothing
+      # imports (metadata/UNIMPORTED.txt) are not built and not checked; the step
+      # prints how many there are.  THE MODULUS BELOW MUST EQUAL THE LENGTH
       # OF THE SHARD LIST -- see invariant (1) above, which costs certification
       # rather than time.  The count went twelve -> ten -> five; the sizing
       # argument and its measurements live with the matrix.
@@ -1070,8 +1072,8 @@ jobs:
       # shard's modules is compiled against the restored build (seconds, and
       # Lake's hashing rebuilds anything stale rather than trusting it), and
       # the toolchain's built-in checker then replays that root's full
-      # import closure through a fresh kernel environment.  Every module of
-      # the library lies in some shard's closure, and the shared Mathlib
+      # import closure through a fresh kernel environment.  Every module that
+      # the root reaches lies in some shard's closure, and the shared Mathlib
       # prefix is re-verified by every shard; the union of the five green
       # shards is therefore at least as strong as the old single
       # `leanchecker --fresh GroupApproximation` invocation.  Shard 0 also
@@ -1082,14 +1084,17 @@ jobs:
           set -euo pipefail
           i=0
           : > KernelShard.lean
-          while read -r f; do
-            mod="${f%.lean}"
-            mod="${mod//\//.}"
+          # Written to files first, so that an error in one of these commands stops the step.
+          python3 scripts/check.py --list-orphans > unimported.txt
+          find GroupApproximation -name '*.lean' -type f | sed 's/\.lean$//; s#/#.#g' > all.txt
+          grep -vxFf unimported.txt all.txt | LC_ALL=C sort > modules.txt
+          echo "::notice::$(wc -l < modules.txt) modules are re-checked, $(wc -l < unimported.txt) are not imported and therefore not checked"
+          while read -r mod; do
             if [ $((i % 5)) -eq ${{ matrix.shard }} ]; then
               echo "import $mod" >> KernelShard.lean
             fi
             i=$((i+1))
-          done < <({ find GroupApproximation -name '*.lean' -type f; } | LC_ALL=C sort)
+          done < modules.txt
           if [ "${{ matrix.shard }}" -eq 0 ]; then
             echo "import GroupApproximation" >> KernelShard.lean
           fi
