@@ -76,7 +76,9 @@ The proof of [N] (only its statement); the second half of the proof of strict co
 
 ## Names and versions on main
 
-- `k-exclusion-noise-when-the-slope-is-hoelder-continuous`: sha256 `df6f727482f5782e05799b3507f45089bc48652f03d4eba937d8aac9051412c9`
+- `k-exclusion-noise-when-the-slope-is-hoelder-continuous`: sha256 `2bfdf168481ccc353e0cd88c3d5684921cf83597bd8a125e4d39e230947fc31a`
 - `k-exclusion-noise-when-the-slope-is-hoelder-continuous-pf`: sha256 `586f20d0688ac1bcaa443c4695a4332e4ab9d9fd8097ed70d3879084e9d44e40`
 - `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: sha256 `7e8fc8f9cad7b22192dac9935480786fbcdd63299a8f5a00509ff2c6179f3520`
 - `k-exclusion-is-rough-at-every-density-proof`: sha256 `da91e6c92b9ca3c4f003c2a52f31e9cca1aceaac752b6486f1857d4bf3cf928e`
+
+Later on 18 December 2026 the claim page got its link to `k-exclusion-exact-order-or-no-order-at-all` back. Nothing else was changed.

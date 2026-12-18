@@ -23,7 +23,7 @@ title: "K-exclusion with jumps in one direction: wherever the slope of the flux 
 * `β = 1` is the older theorem; the proof here rests on the older one.
 * **What is still open:** densities at which `f'` is continuous, as it is everywhere, but changes faster than every power of `a`, like `1/log(1/a)`. There the lower bound is known up to a power of `log L` only.
 * We don't know whether `f'` is Hölder continuous at every density.
-* *What it is good for:* densities that are chosen by the bend of the flux, so that "almost every density" doesn't help. There an exponent near 1 is enough.
+* *What it is good for:* `k-exclusion-exact-order-or-no-order-at-all`, where the densities are chosen by the bend, so that "almost every density" doesn't help. There an exponent near 1 is enough.
 
 ## Credit
 
