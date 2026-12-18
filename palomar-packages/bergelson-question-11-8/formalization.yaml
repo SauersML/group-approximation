@@ -51,7 +51,8 @@ sources:
       for countable groups (commit 09fa517ed344) and on 2026-12-17 at 18:06 UTC for all groups (commit
       c095d0ea12c3), both in research/multiple-averages-converge-for-every-countable-group.md.
       We searched for an earlier answer on 16 and 17 December 2026: about sixty web searches in English,
-      French and Russian, arXiv, DataCite, zbMATH, GitHub, the titles of the papers that cite Austin,
+      French and Russian, arXiv, DataCite, zbMATH, GitHub, the titles of papers that cite Austin
+      (for the proof by couplings only some of them),
       Zorin-Kranich, Bergelson-McCutcheon and others, and the collections of OpenAI, Hexagon and Palomar. For groups that are not
       amenable and k >= 2 no answer to the question and no proof that the mean is unique was found. Not
       opened: V. Bergelson and B. Rothschild, A selection of open problems (Topology Appl. 156 (2009),
