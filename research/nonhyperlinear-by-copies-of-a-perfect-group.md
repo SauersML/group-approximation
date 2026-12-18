@@ -3,9 +3,9 @@ rg: 2
 id: nonhyperlinear-by-copies-of-a-perfect-group
 kind: claim
 artifacts: [research/artifacts/gem-copies/all-rooms-or-one-room.svg]
-title: "A group in which a finitely generated perfect group contains commuting copies of itself, with a swap and a hidden switch, is not hyperlinear; instead of perfect, it is enough to lie in the commutator subgroup of a larger group that is copied"
+title: "A group in which a finitely generated perfect group contains commuting copies of itself, with a swap and a hidden switch, is not hyperlinear; instead of perfect, it is enough to lie in the commutator subgroup of a larger group that is mapped into the rooms"
 distinct_from:
-  kazhdan-compression-pairs-normalize-all-tracial-models: "That needs property (T); here no Kazhdan group occurs, and the hypothesis is that a finitely generated group lies in the commutator subgroup of the group that is copied."
+  kazhdan-compression-pairs-normalize-all-tracial-models: "That needs property (T); here no Kazhdan group occurs, and the hypothesis is that a finitely generated group lies in the commutator subgroup of the group that is mapped into the rooms."
   branching-kazhdan-pairs-have-equal-commutants: "That compares the commutants of two Kazhdan groups that branch into each other; this needs infinitely many commuting copies and no property (T)."
 ---
 
@@ -16,7 +16,7 @@ distinct_from:
 
 - (H0) `A <= [P,P]`,
 
-and for each `k in N` let `b -> b_k`, and also `b -> b_oo`, be homomorphisms `P -> A`. Suppose that
+and for each `k in N` let `b -> b_k`, and also `b -> b_oo`, be homomorphisms `P -> A`. They need not be one-to-one. Suppose that
 
 - (H1) `c` is central in `G`, and `sigma^2` commutes with `A`.
 

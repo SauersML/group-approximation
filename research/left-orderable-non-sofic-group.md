@@ -45,7 +45,7 @@ obstacles named below, torsion and property (T), are both avoided.
   Bass-Serre tree.
 - *What it does not reach.*  A finitely generated perfect group is not locally indicable,
   so with a perfect group `A` the method gives no locally indicable group.  It is enough,
-  though, that `A` lies in the commutator subgroup of a larger group that is copied; in this
+  though, that `A` lies in the commutator subgroup of a larger group that maps into the rooms; in this
   form it settles the locally indicable cell (`locally-indicable-group-that-is-not-hyperlinear`).
   It cannot give a bi-orderable group: there `sigma^2` commuting with `A` forces `sigma` to
   commute with `A`, and then `c = 1`.
