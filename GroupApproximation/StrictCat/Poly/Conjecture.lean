@@ -166,6 +166,7 @@ def HomBelow.Fits {C D : NUCat.{u}} {n : ℕ} (F : HomBelow C D n) (x : C.carrie
 arrows of dimension at most `n` arise from those of dimension less than `n` by freely adding the
 `n`-dimensional generators. So a functor `F` on the arrows below `n`, together with fitting values
 `v` for the generators of dimension `n`, extends to exactly one functor on the arrows below `n + 1`.
+This universal property is printed in [P], 1.2.1.
 
 [H], 2.2.4, adds the generators to categories with identities and asks that their ends have the full
 dimension ("positive"). Here this is done inside the categories without identities, where the ends

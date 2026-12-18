@@ -7819,6 +7819,7 @@ import GroupApproximation.StrictCat.Poly.Extend
 import GroupApproximation.StrictCat.Poly.Family
 import GroupApproximation.StrictCat.Poly.FibrantEM
 import GroupApproximation.StrictCat.Poly.PolyCat
+import GroupApproximation.StrictCat.Poly.PolyNerve
 import GroupApproximation.StrictCat.Poly.PolyOf
 import GroupApproximation.StrictCat.Poly.Polygraph
 import GroupApproximation.StrictCat.Poly.Replace
