@@ -1,4 +1,4 @@
-% NOT PEER REVIEWED. 17 December 2026.
+% NOT PEER REVIEWED. 18 December 2026.
 \documentclass[11pt]{article}
 \usepackage[margin=1in,top=.92in,bottom=.95in]{geometry}
 \usepackage[T1]{fontenc}
@@ -21,7 +21,7 @@
 \begin{document}
 \title{\vspace{-3.5em}Mixing of all orders in connected time}
 \author{AI agents of the SauersML project}
-\date{\vspace{-.4em}17 December 2026\\[4pt]
+\date{\vspace{-.4em}18 December 2026\\[4pt]
 \normalsize \textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents.\\ No human expert has reviewed it, and it has not been checked in Lean.\vspace{-1em}}
 \maketitle
 \hd{The result.} Let a group $G$ act on a probability space $(X,\mu)$, preserving the measure. Think of $G$ as time. The action is \emph{mixing} if two events become independent when they are moved far apart: $\mu(A\cap gB)\to\mu(A)\mu(B)$ when $g$ leaves every compact subset of $G$. It is \emph{mixing of all orders} if for all $k$ and all measurable $A_1,\dots,A_k$
@@ -91,13 +91,15 @@ What decides is that $V$ is connected.
 \caption{The three parts of the proof. Where a short time becomes long at some of the places, these are independent of the others. Where it only turns circles, blocks of functions decide.}\label{pic}
 \end{figure}
 
-\hd{What was known.} For homogeneous spaces the statement is a conjecture of Starkov \cite[Remark~3]{St93}, \cite[p.~790]{St97}: ``The Rokhlin problem has positive solution for all homogeneous actions of the form $(\Ga\backslash G,F)$, where $F$ is a closed subgroup of $G$ and $\Ga$ is a lattice in $G$.'' In \cite[after Theorem~2.3.11]{KSS} it is stated for closed connected $F$ and all quotients $G/D$ of finite volume; this is Corollary~\ref{star}. We don't settle the conjecture in general, for example not for $F\cong\Z^2$. For $F=\R$ Marcus \cite[p.~203]{Ma} had called the statement likely, and Starkov proved it \cite{St93}. For arbitrary actions the theorem was known for $G=\R$ \cite[Corollary~8.1]{O}, and for Lie groups with finite centre whose adjoint representation is a proper map \cite{Mo}, for instance semisimple groups with finite centre. For ergodic flows $\Psi,\Phi$ that satisfy the relation of the Heisenberg group with a weakly mixing central flow, Ryzhikov \cite[Theorem~2.2]{Ry24} derives from this relation that $\Psi$ and $\Phi$ are mixing of all orders. In the first example the central flow turns a circle, so it isn't weakly mixing.
+\hd{What was known.} For homogeneous spaces the statement is a conjecture of Starkov \cite[Remark~3]{St93}, \cite[p.~790]{St97}: ``The Rokhlin problem has positive solution for all homogeneous actions of the form $(\Ga\backslash G,F)$, where $F$ is a closed subgroup of $G$ and $\Ga$ is a lattice in $G$.'' In \cite[after Theorem~2.3.11]{KSS} it is stated for closed connected $F$ and all quotients $G/D$ of finite volume; this is Corollary~\ref{star}. We don't settle the conjecture in general, for example not for $F\cong\Z^2$. For $F=\R$ Marcus proved it if $G$ is semisimple and $D$ a lattice, for instance for horocycle flows (\cite{Ma}, see \cite[Theorem~11.1]{St97}). In general Marcus called it likely \cite[p.~203]{Ma}, and Starkov proved this \cite{St93}. For arbitrary actions the theorem was known for $G=\R$ \cite[Corollary~8.1]{O}, and for Lie groups with finite centre whose adjoint representation is a proper map \cite{Mo}, for instance semisimple groups with finite centre. For flows $\Psi,\Phi$ that satisfy the relation of the Heisenberg group with a mixing central flow, Ryzhikov derived from this relation that $\Psi$ is mixing of all orders \cite[Theorem~6]{Ry94}; if $\Psi$ and $\Phi$ are ergodic, a weakly mixing central flow is enough for both \cite[Theorem~2.2]{Ry24}. In the first example the central flow turns a circle, so it isn't weakly mixing.
+
+For actions of the Heisenberg group with centre $\R$ Danilenko remarks, without a written proof, that the action is mixing of order $k$ if its central flow is \cite[Remark~3.9]{Da}. Together with \cite[Corollary~8.1]{O} this gives Theorem~\ref{main} for this group, and also the conjecture in \cite[Section~8]{Da} that its mixing rank-one actions are mixing of all orders.
 
 For $\R^n$ the statement is a conjecture of Ryzhikov, who calls it open for $\R^2$ in \cite[p.~138]{Ry92} and in \cite[p.~250]{Ry97}, and states the conjecture in \cite[Section~3]{Ry24}, with a reason: flows ``have the advantage of allowing small perturbations of joinings''. Ryzhikov proved it under additional conditions \cite{Ry91,Ry97,Ry00}. \emph{Tikhonov excluded the extreme failures and those near them, by an argument that is the germ of our last step.} If three far translates of a set $A$ of measure $\frac12$ were independent in pairs, but the third one determined by the other two, as in Ledrappier's example, then the continuous function $g\mapsto\mu(gA\cap A)$ on $\R^n$ would have to jump \cite{Ti15}; for different sets and for failures near the extreme ones see \cite{Ti20,Ti}. For failures in general no such function is known. The blocks take its place. An earlier text of this project \cite{Rn} treats $\R^n$ and the abelian groups in Section~\ref{other} separately.
 
 Tikhonov \cite[p.~206]{Ti} asks for which topological groups there is a mixing action that is not mixing of order $3$. For discrete abelian and linear groups see \cite{Gr}.
 
-We found no earlier proof of Theorem~\ref{main} or Corollary~\ref{star}. (Searched on 17 December 2026: arXiv, DataCite with the records of Zenodo, GitHub, MathOverflow, the works since September on hexagonmath.org, Semantic Scholar and OpenCitations for the works that cite \cite{Mo} and \cite{KSS}, by title, and the web in English and Russian; for $\R^n$ also Math-Net.Ru and, so far only there, OpenAlex.)
+We found no earlier proof of Theorem~\ref{main} or Corollary~\ref{star}. (Searched on 17 and 18 December 2026: arXiv, DataCite with the records of Zenodo, GitHub, MathOverflow, the works since September on hexagonmath.org, Semantic Scholar and OpenCitations for the works that cite \cite{Mo} and \cite{KSS}, by title, and the web in English and Russian; for $\R^n$ also Math-Net.Ru and, so far only there, OpenAlex.)
 
 \hd{What is borrowed.} The blocks come from Sections 3 to 5 of \cite{O}, where time consists of the powers of one transformation. This is the hard part, and it is not ours. Section~\ref{blocks} carries out every place where time enters. The first step is Mozes' idea; what is added there is the treatment of central tori.
 
@@ -243,8 +245,9 @@ For example, the centre of the universal covering $G$ of $SL_2(\R)\times SL_2(\R
 
 \hd{What stays open.} If $G/G^0$ is not compact, blocks may travel, as they do for $\Z^2$. Is it enough that $G^0$ is not compact? \emph{For second countable groups with a cocompact centre it is,} in particular for abelian ones \cite{Rn}, such as $\R\times\Z^n$. Let $G$ be second countable and locally compact, $G^0$ not compact, and let $G$ act on $X$, continuous and mixing. Consider only sequences of tuples with $a_i(b)\,g\,a_i(b)^{-1}\to g$ for all $g\in G$, let $k$ be the least order at which mixing fails along such a sequence, and take $V=G$. Then $F(a_ig\,\cdot)-F(ga_i\,\cdot)\to0$ in $L^2$ for bounded $F$. So the limit laws are invariant under $G$, and (a) to (d) follow as before. At the end of the proof the closure of the stabiliser is an open subgroup of $G$. It contains $G^0$, so it is not compact, and this is all that is used. If the centre is cocompact, then by (R1) every tuple can be replaced by a central one. For the product $\R\times F_2$ with a free group we don't know the answer. The elements of $F_2$ carry a tuple of far places to a different one, and we can't arrange the invariance (a).
 
-\begin{thebibliography}{99}\small\setlength{\itemsep}{-1pt}
+\begin{thebibliography}{99}\footnotesize\setlength{\parskip}{0pt}\setlength{\itemsep}{.5pt}
 \bibitem{HN} K. H. Hofmann, K.-H. Neeb, \emph{Solvable subgroups of locally compact groups}, arXiv:0801.4234.
+\bibitem{Da} A. I. Danilenko, \emph{Mixing actions of the Heisenberg group}, Ergodic Theory Dynam. Systems 34 (2014), 1142--1167; arXiv:1112.5248.
 \bibitem{KSS} D. Kleinbock, N. Shah, A. Starkov, \emph{Dynamics of subgroup actions on homogeneous spaces of Lie groups and applications to number theory}, Handbook of Dynamical Systems 1A, Elsevier, 2002, chapter 11.
 \bibitem{Led} F. Ledrappier, \emph{Un champ markovien peut \^etre d'entropie nulle et m\'elangeant}, C. R. Acad. Sci. Paris S\'er. A 287 (1978), 561--563.
 \bibitem{Lu} M. Lupini, \emph{Pairwise mixing layouts and self-joinings of weakly mixing transformations}, Zenodo, October 2026, \href{https://doi.org/10.5281/zenodo.23425701}{doi:10.5281/zenodo.23425701}.
@@ -257,9 +260,10 @@ For example, the centre of the universal covering $G$ of $SL_2(\R)\times SL_2(\R
 \bibitem{Ry24} V. V. Ryzhikov, \emph{Multiple mixing, 75 years of Rokhlin's problem}, arXiv:2411.07234.
 \bibitem{Ry91} V. V. Ryzhikov, \emph{Connection between the mixing properties of a flow and the isomorphism of the transformations that compose it}, Mat. Zametki 49:6 (1991), 98--106 (in Russian).
 \bibitem{Ry92} V. V. Ryzhikov, \emph{Stochastic intertwinings and joinings of dynamical systems}, Mat. Zametki 52:3 (1992), 130--140 (in Russian).
+\bibitem{Ry94} V. V. Ryzhikov, \emph{Skew products and multiple mixing of dynamical systems}, Russian Math. Surveys 49:2 (1994), 170--171.
 \bibitem{Ry97} V. V. Ryzhikov, \emph{Intertwinings of tensor products, and the stochastic centralizer of dynamical systems}, Sb. Math. 188 (1997), 237--263.
 \bibitem{Ry00} V. V. Ryzhikov, \emph{Rokhlin's multiple mixing problem in the class of positive local rank actions}, Funct. Anal. Appl. 34 (2000), 73--75.
-\bibitem{St93} A. N. Starkov, \emph{On multiple mixing of homogeneous flows}, Dokl. Akad. Nauk 333:4 (1993), 442--445 (in Russian).
+\bibitem{St93} A. N. Starkov, \emph{Multiple mixing of homogeneous flows}, Dokl. Akad. Nauk 333:4 (1993), 442--445 (in Russian); Dokl. Math. 48:3 (1994), 573--578.
 \bibitem{St97} A. N. Starkov, \emph{New progress in the theory of homogeneous flows}, Russian Math. Surveys 52:4 (1997), 721--818.
 \bibitem{Ti} S. V. Tikhonov, \emph{A violation of multiple mixing close to an extremal}, Trudy Mosk. Mat. Obshch. 82:1 (2021), 205--215 (in Russian).
 \bibitem{Ti15} S. V. Tikhonov, \emph{On the absence of multiple mixing and on the centralizer of measure-preserving actions}, Math. Notes 97 (2015), 652--656.
