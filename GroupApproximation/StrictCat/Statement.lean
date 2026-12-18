@@ -29,6 +29,16 @@ category of non-unital infinity-categories is Quillen equivalent to that of spac
 printed there, among them Theorem 6.2.5, Conjecture 6.4.1 would make the functor above an
 equivalence. Those theorems are not proved here. That the localization of the fibrant objects at the
 trivial fibrations is the homotopy category is Henry's description after 6.1.8.
+
+The proof uses a diagram of two crossing bars and its loop of interchange laws. Both are in print:
+Zhenyu Sun, *Counterexamples to homotopical pasting for positive polygraphs*, 15 December 2026,
+Zenodo 25218849, Theorem 1.2 and section 4.4, where they answer another question.
+
+Strict infinity-categories with identities give all homotopy types through the Street nerve, if one
+inverts all functors whose nerve is a weak equivalence (A. Gagna, arXiv:1612.04450v2, Theorem 5.6;
+an equivalence of homotopy categories). The statement here is about categories without given
+identities and about other weak equivalences, those of Henry's weak model structure. Its fibrant
+objects have units and inverses weakly inside the category.
 -/
 
 open CategoryTheory Opposite

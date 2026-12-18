@@ -15,7 +15,9 @@ nerve of `E` represents the cup product of the two classes of degree 3 (`strictC
 The cup product of the two classes is a cocycle on the nerve of `EM (ℤ/2 × ℤ/2) 3`, so it is a map
 of Kan complexes to the nerve of `EM (ℤ/2) 6`. An equivalence is full, and every morphism in the
 localization of the fibrant categories is a roof `p⁻¹ q`. Two maps of Kan complexes that agree in
-the localization pull a cocycle back to cohomologous cocycles.
+the localization pull a cocycle back to cohomologous cocycles. So the class of `q` and the cup
+product are cohomologous, and that is what a strict cup product asks for
+(`strictCup_of_cohomologous`).
 -/
 
 set_option autoImplicit false
@@ -63,6 +65,46 @@ end SSSet
 def fibrantEM (A : Type) [AddCommGroup A] (n : ℕ) : NUCat.fibrant.{0}.FullSubcategory :=
   ⟨EM A n, EM_fibrant A n⟩
 
+/-- If the class of degree 6 of `q` and the cup product of the two classes of degree 3 of `p` are
+cohomologous on the nerve of `E`, then `p` and `q` form a strict cup product. -/
+theorem strictCup_of_cohomologous {E : NUCat.{0}} {p : E ⟶ EM (ZMod 2 × ZMod 2) 3}
+    {q : E ⟶ EM (ZMod 2) 6} (hp : NUCat.TrivFib p)
+    {w : (streetNerve.obj E).obj (op ⟨5⟩) → ZMod 2}
+    (hw : ∀ s : (streetNerve.obj E).obj (op ⟨6⟩),
+      SSSet.fundamental (ZMod 2) 6 ((streetNerve.map q).app (op ⟨6⟩) s) +
+        SSSet.cupClass ((streetNerve.map p).app (op ⟨6⟩) s) =
+          SSSet.δ (X := streetNerve.obj E) 5 w s) : Nonempty StrictCup := by
+  -- the faces, written with order embeddings
+  have h36 : 3 ≤ 6 := by omega
+  have f₁ : SemiSimplexCategory.homEquiv (SSSet.front h36) =
+      (Fin.castLEOrderEmb (by omega) : Fin 4 ↪o Fin 7) :=
+    SemiSimplexCategory.homEquiv.apply_symm_apply _
+  have f₂ : SemiSimplexCategory.homEquiv (SSSet.back h36) =
+      (Fin.natAddOrderEmb 3 : Fin 4 ↪o Fin 7) :=
+    (SemiSimplexCategory.homEquiv.apply_symm_apply _).trans
+      (RelEmbedding.ext fun x => Fin.ext (Nat.add_comm x.val 3))
+  have f₃ : ∀ i : Fin 7, SemiSimplexCategory.homEquiv (SSSet.coface (n := 5) i) =
+      (Fin.succAboveOrderEmb i : Fin 6 ↪o Fin 7) :=
+    fun i => SemiSimplexCategory.homEquiv.apply_symm_apply _
+  have swap : ∀ a b d : ZMod 2, a + b = d → a = b + d := by decide
+  refine ⟨⟨E, p, hp, q, w, fun s => ?_⟩⟩
+  have h₁ : EM.val (q.toFun (s.toFun (top 6))) + SSSet.cupClass (s ≫ p) =
+      ∑ i : Fin 7, w (SSSet.face (streetNerve.obj E) i s) :=
+    (hw s).trans (SSSet.δ_zmod_two 5 w s)
+  have h₂ : SSSet.cupClass (s ≫ p) =
+      (EM.val (p.toFun ((front s).toFun (top 3)))).1 *
+        (EM.val (p.toFun ((back s).toFun (top 3)))).2 :=
+    congrArg₂ (· * ·)
+      (congrArg (fun f : Fin 4 ↪o Fin 7 =>
+        (EM.val (p.toFun ((orientalMap f ≫ s).toFun (top 3)))).1) f₁)
+      (congrArg (fun f : Fin 4 ↪o Fin 7 =>
+        (EM.val (p.toFun ((orientalMap f ≫ s).toFun (top 3)))).2) f₂)
+  have h₃ : ∑ i : Fin 7, w (SSSet.face (streetNerve.obj E) i s) =
+      ∑ i : Fin 7, w (faceAt i s) :=
+    Finset.sum_congr rfl fun i _ => congrArg w
+      (congrArg (fun f : Fin 6 ↪o Fin 7 => orientalMap f ≫ s) (f₃ i))
+  exact (swap _ _ _ h₁).trans (congrArg₂ (· + ·) h₂ h₃)
+
 /-- **If the nerve is an equivalence, the cup product of the two classes of degree 3 is strict**,
 up to a trivial fibration. -/
 theorem strictCup_of_equivalence
@@ -81,36 +123,8 @@ theorem strictCup_of_equivalence
   -- so the two cocycles on the nerve of `E` are cohomologous
   obtain ⟨w, hw⟩ := SSSet.cohomologous_of_Q_map_eq _ _ e 5
     (SSSet.fundamental (ZMod 2) 6) (SSSet.δ_fundamental (ZMod 2) 6)
-  -- the faces, written with order embeddings
-  have h36 : 3 ≤ 6 := by omega
-  have f₁ : SemiSimplexCategory.homEquiv (SSSet.front h36) =
-      (Fin.castLEOrderEmb (by omega) : Fin 4 ↪o Fin 7) :=
-    SemiSimplexCategory.homEquiv.apply_symm_apply _
-  have f₂ : SemiSimplexCategory.homEquiv (SSSet.back h36) =
-      (Fin.natAddOrderEmb 3 : Fin 4 ↪o Fin 7) :=
-    (SemiSimplexCategory.homEquiv.apply_symm_apply _).trans
-      (RelEmbedding.ext fun x => Fin.ext (Nat.add_comm x.val 3))
-  have f₃ : ∀ i : Fin 7, SemiSimplexCategory.homEquiv (SSSet.coface (n := 5) i) =
-      (Fin.succAboveOrderEmb i : Fin 6 ↪o Fin 7) :=
-    fun i => SemiSimplexCategory.homEquiv.apply_symm_apply _
-  have swap : ∀ a b d : ZMod 2, a + b = d → a = b + d := by decide
-  refine ⟨⟨E.obj, p.hom, hp, q.hom, w, fun s => ?_⟩⟩
-  have h₁ : EM.val (q.hom.toFun (s.toFun (top 6))) + SSSet.cupClass (s ≫ p.hom) =
-      ∑ i : Fin 7, w (SSSet.face (streetNerve.obj E.obj) i s) :=
-    (congrArg (EM.val (q.hom.toFun (s.toFun (top 6))) + ·) (hg (s ≫ p.hom)).symm).trans
-      ((hw s).trans (SSSet.δ_zmod_two 5 w s))
-  have h₂ : SSSet.cupClass (s ≫ p.hom) =
-      (EM.val (p.hom.toFun ((front s).toFun (top 3)))).1 *
-        (EM.val (p.hom.toFun ((back s).toFun (top 3)))).2 :=
-    congrArg₂ (· * ·)
-      (congrArg (fun f : Fin 4 ↪o Fin 7 =>
-        (EM.val (p.hom.toFun ((orientalMap f ≫ s).toFun (top 3)))).1) f₁)
-      (congrArg (fun f : Fin 4 ↪o Fin 7 =>
-        (EM.val (p.hom.toFun ((orientalMap f ≫ s).toFun (top 3)))).2) f₂)
-  have h₃ : ∑ i : Fin 7, w (SSSet.face (streetNerve.obj E.obj) i s) =
-      ∑ i : Fin 7, w (faceAt i s) :=
-    Finset.sum_congr rfl fun i _ => congrArg w
-      (congrArg (fun f : Fin 6 ↪o Fin 7 => orientalMap f ≫ s) (f₃ i))
-  exact (swap _ _ _ h₁).trans (congrArg₂ (· + ·) h₂ h₃)
+  exact strictCup_of_cohomologous (p := p.hom) (q := q.hom) hp (w := w) fun s =>
+    (congrArg (SSSet.fundamental (ZMod 2) 6 ((streetNerve.map q.hom).app (op ⟨6⟩) s) + ·)
+      (hg ((streetNerve.map p.hom).app (op ⟨6⟩) s)).symm).trans (hw s)
 
 end Simpson

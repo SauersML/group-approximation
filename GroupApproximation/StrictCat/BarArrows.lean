@@ -518,8 +518,6 @@ end Arr
 
 section Value
 
-universe v
-
 variable {A : Type u} [Add A] [Zero A]
 
 /-- The value of what stands at a place whose unstarred 3-cell has the value `r`. -/
@@ -541,24 +539,6 @@ def Arr.value (v w : A) : Arr → A
   | .R d => d.value w v
   | .LR c d => c.value v w + d.value w v
   | _ => 0
-
-/-- Maps that keep sums and zero carry values to values. -/
-theorem Arr.map_value {B : Type v} [Add B] [Zero B] {φ : A → B} (h₀ : φ 0 = 0)
-    (h : ∀ x y, φ (x + y) = φ x + φ y) (v w : A) (t : Arr) :
-    φ (t.value v w) = t.value (φ v) (φ w) := by
-  have st (r : A) (y : St) : φ (y.value r) = y.value (φ r) := by
-    cases y <;> first | rfl | exact h₀
-  have col (r s : A) (c : Col) : φ (c.value r s) = c.value (φ r) (φ s) := by
-    cases c with
-    | e i => exact h₀
-    | lo x => exact st r x
-    | hi y => exact st s y
-    | both x y => exact (h _ _).trans (congr (congrArg HAdd.hAdd (st r x)) (st s y))
-  cases t with
-  | L c => exact col v w c
-  | R d => exact col w v d
-  | LR c d => exact (h _ _).trans (congr (congrArg HAdd.hAdd (col v w c)) (col w v d))
-  | _ => exact h₀
 
 end Value
 

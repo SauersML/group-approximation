@@ -7,10 +7,10 @@ set_option autoImplicit false
 /-!
 # Pastings of globes without holes
 
-Let `G` be a finite globular set with a ranking. Call an element *fresh* if it has positive
-dimension and is not the target of another element. If at most one element of dimension 0 is not a
-target, and different fresh elements have different targets, then `G` has zero reduced homology
-modulo 2 (`Glob.acyclic`).
+Let `G` be a finite non-empty globular set with a ranking. Call an element *fresh* if it has
+positive dimension and is not the target of another element. If at most one element of dimension 0
+is not a target, and different fresh elements have different targets, then `G` has zero reduced
+homology modulo 2 (`Glob.acyclic`).
 
 The reason. Let `c` be a cocycle. On the target of a fresh `b` put the value `c b` plus the value on
 the source of `b`, and zero on all elements that are not the target of a fresh one. The coboundary
