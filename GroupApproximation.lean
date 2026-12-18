@@ -6228,6 +6228,7 @@ import GroupApproximation.Growth.Rings.Adjoint
 import GroupApproximation.Growth.Rings.BoxAdjoint
 import GroupApproximation.Growth.Rings.Defs
 import GroupApproximation.Growth.Rings.Lists
+import GroupApproximation.Growth.Rings.Main
 import GroupApproximation.Growth.Rings.Moves
 import GroupApproximation.Growth.Rings.Order
 import GroupApproximation.Growth.Rings.Rising
