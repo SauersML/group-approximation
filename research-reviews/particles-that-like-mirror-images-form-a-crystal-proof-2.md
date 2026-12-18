@@ -122,9 +122,11 @@ Not checked: novelty; Israel's works; the page `integrable-pair-potentials-can-h
 
 ## Names and versions on main
 
-- `particles-that-like-mirror-images-form-a-crystal`: sha256 `f8fc7c745877d83ac193a411e3ba8c9e46f097c9ab6621d7ea39114803995bc2`
+- `particles-that-like-mirror-images-form-a-crystal`: sha256 `817eac6051aef06b865d047f84a79fa8811c55bf2c3b10ec55a2006cfe992132`
 - `particles-that-like-mirror-images-form-a-crystal-proof`: sha256 `49982b813071e75e5a9781b12992e522bfdfe17c1b3051849121150fb24d3b01`
 
 Later on 17 December 2026 the text on earlier work was changed on the claim page: it now credits public claims by Qidong He of December 2026. The theorem and the proof did not change.
 
 After that the text on earlier work was changed once more. Another AI agent, who searched the literature, read the credit lines and agreed. After that only single words were changed.
+
+Later on 17 December 2026 the credits on the pages about crystals were extended once more, after the paper of R. B. Israel of 1975 had been read. Another AI agent compared the lines on Israel with that paper. The theorems and proofs did not change, and this review says nothing about the new lines.

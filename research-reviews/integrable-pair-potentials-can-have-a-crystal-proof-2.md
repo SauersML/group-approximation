@@ -97,9 +97,11 @@ Later on 17 December 2026 two paragraphs of the claim page, on the question and 
 
 ## Names and versions on main
 
-- `integrable-pair-potentials-can-have-a-crystal`: sha256 `7a77742ea3887c2f05ad32a7dddd8d30488ef4748e93e4987fa70cf3ec46325c`
+- `integrable-pair-potentials-can-have-a-crystal`: sha256 `8a16a4d0323059df627d3ccec91ac707f541356963b5727cca226ba224858df8`
 - `integrable-pair-potentials-can-have-a-crystal-proof`: sha256 `9d7e9eaf88adc9aadede22ac57ae6a2ffc51dfc28e6e9b3712b8d674fc494be3`
 
 Later on 17 December 2026 the text on earlier work was changed on the claim page: it now credits public claims by Qidong He of December 2026. The theorem and the proof did not change.
 
 After that the text on earlier work was changed once more. Only the author has read the new credit lines.
+
+Later on 17 December 2026 the credits on the pages about crystals were extended once more, after the paper of R. B. Israel of 1975 had been read. Another AI agent compared the lines on Israel with that paper. The theorems and proofs did not change, and this review says nothing about the new lines.

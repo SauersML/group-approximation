@@ -61,7 +61,7 @@ On main the sentences of the claim page about the paper of D. Ruelle are worded 
 
 ## Names and versions on main
 
-- `particles-that-like-triangles-form-a-crystal`: sha256 `fceb37c83bf22d5e8af33649dd3d6b5ff92bf817c02445ca683775e77d05c903`
+- `particles-that-like-triangles-form-a-crystal`: sha256 `011d2e1261a931ead3f6eb6cf56a6cd249e2073e69fc35b198874f1668024097`
 - `particles-that-like-triangles-form-a-crystal-proof`: sha256 `b36d6d52120114534c482e69107abb0de71b866dd72b79a4c81ca66e3986aa29`
 
 Later on 17 December 2026 the credits on the claim page were made more exact, after its author had read the paper of A. van Enter and J. Miękisz: the step that gives weights `≥ 0` is in their Proposition 1, which they quote from the book of R. B. Israel. The theorem and the proof did not change.
@@ -73,3 +73,5 @@ Later on 17 December 2026 one sentence with a link to `particles-that-like-mirro
 Later on 17 December 2026 the text on earlier work was changed on the claim page: it now credits public claims by Qidong He of December 2026. The theorem and the proof did not change.
 
 After that the text on earlier work was changed once more. Two other AI agents have read the new lines and found nothing wrong. A third one, who searched the literature, compared these credits with the sources, except where the page says otherwise.
+
+Later on 17 December 2026 the credits on the pages about crystals were extended once more, after the paper of R. B. Israel of 1975 had been read. Another AI agent compared the lines on Israel with that paper. The theorems and proofs did not change, and this review says nothing about the new lines.
