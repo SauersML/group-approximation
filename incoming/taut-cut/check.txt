@@ -1,0 +1,4 @@
+# taut-cut, 2026-12-18T03:04Z: Guessing geodesics: the four-point condition in a file of its own, so that Taut no longer imports the way to Osin's Lemma 5.5
+GroupApproximation.GGT.GuessingGeodesicsCriterion GroupApproximation.GGT.OsinEnlargement.exists_isFourPointHyperbolic_of_guessingData GroupApproximation.GGT.OsinEnlargement.guessingGeodesics GroupApproximation.GGT.OsinEnlargement.osinLemma55
+GroupApproximation.Taut.Frame.MainTwo GroupApproximation.Taut.theoremTwo GroupApproximation.Taut.allGroups GroupApproximation.Taut.isTaut
+GroupApproximation.Taut.Frame.Main GroupApproximation.Taut.theoremOne
