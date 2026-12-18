@@ -7,7 +7,8 @@ import GroupApproximation.KExclusion.Means
 For an admissible start more clocks give larger heights (`meanHeight_box_mono`), and in the time `t`
 no mean height grows by more than `t`.  So the mean heights in the boxes `wide n`, from `-n` to `n`,
 converge to their supremum `lineHeight K t z h` (`tendsto_lineHeight`), which is also the supremum
-over all finite sets of clocks (`meanHeight_le_lineHeight`).
+over all finite sets of clocks (`meanHeight_le_lineHeight`).  The process on the whole line is not
+built here; `lineHeight` is defined as this supremum.
 
 The supremum does not see where the boxes lie, so all places of the line are alike
 (`lineHeight_shift`).  For the start `line u`, which is `u * x` at `x`, the rise of the mean height
@@ -353,8 +354,8 @@ theorem tendsto_line (hu : 0 ≤ u) (huK : u ≤ K) (ht : 0 ≤ t) (z : ℤ) :
   rw [← lineHeight_line hu huK ht z]
   exact tendsto_lineHeight (admissible_line hu huK) (hu.trans huK) ht z
 
-/-- In the box `s` the mean heights are right up to one, for all times up to `T` and all places up
-to `Z`. -/
+/-- In the box `s` the mean heights are at most one too low, for all times up to `T` and all places
+up to `Z`.  They are never too high (`meanHeight_line_le`). -/
 def Good (K : ℝ) (s : Finset ℤ) (T : ℝ) (Z : ℕ) (u : ℝ) : Prop :=
   ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ z : ℤ, |z| ≤ Z →
     u * (z : ℝ) + lineMean K t u - 1 ≤ meanHeight K s t z (line u)
