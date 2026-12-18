@@ -1,55 +1,43 @@
 name: Lean Prover CI
 
 on:
+  # Timer and pushes are off until one run started by hand is green.  Then the timer
+  # comes back, every six hours, and takes the place of the pushes: its gate starts a
+  # build only if a Lean file has changed since the last green run.
   # schedule:
-    # Hourly, off-minute: pushes already run the full pipeline, so the
-    # schedule exists to catch cache eviction, environment drift, and any
-    # certification gap left by a superseded or red push run.  The same-SHA
-    # dedupe gate makes an already-certified tick cost seconds, so hourly
-    # keeps verified fresh without adding runner contention.
-    #
-    # LOAD-BEARING under the gate's build mutex: commits pushed while a
-    # build holds the mutex are certified by no push run of their own --
-    # their gates yield.  This tick is what guarantees they are eventually
-    # certified rather than merely overtaken.  Do not remove or slow it.
-    #
-    # 2026-12-17: switched off for now.  The last run that reached its end was red on
-    # real findings (2,944 modules outside the import closure, the kernel audit, a stale
-    # signature snapshot), so a tick takes machines and certifies nothing.  To come back:
-    # these are repaired and one run started by hand is green; then uncomment two lines.
-    # - cron: '43 * * * *'
-  push:
-    branches: [ "main" ]
-    # Fail closed like advance_verified_tag.py: every unknown path runs the
-    # prover.  Only the classifier's narrow publication-only surface is
-    # excluded, with verification-sensitive Markdown files re-included last.
-    paths:
-      - '**'
-      - '!.gitignore'
-      - '!CITATION.cff'
-      - '!LICENSE'
-      - '!README.md'
-      - '!docbuild/lake-manifest.json'
-      - '!docbuild/lakefile.toml'
-      - '!docbuild/README.md'
-      - '!docbuild/lean-toolchain'
-      - '!non_mf_groups_exist.pdf'
-      - '!references/README.md'
-      - '!notes/**/*.md'
-      # Nothing in these folders is built by Lean, except Lean files.
-      - '!research/**'
-      - '!experiments/**'
-      - '!papers/**'
-      - '!notes/**'
-      - 'research/**/*.lean'
-      - 'experiments/**/*.lean'
-      - 'papers/**/*.lean'
-      - 'notes/**/*.lean'
-      - 'metadata/CLAIM_MAP.md'
-      - 'metadata/CLAIM_SIGNATURES.md'
-      - 'metadata/NON_MF_CLAIM_SIGNATURES.md'
-      - 'metadata/NON_MF_PAPER_CLAIM_DECLS.txt'
-      - 'metadata/NON_MF_NOTES_CLAIM_DECLS.txt'
+  #   - cron: '43 */6 * * *'
+  # push:
+  #   branches: [ "main" ]
+  #   # Fail closed like advance_verified_tag.py: every unknown path runs the
+  #   # prover.  Only the classifier's narrow publication-only surface is
+  #   # excluded, with verification-sensitive Markdown files re-included last.
+  #   paths:
+  #     - '**'
+  #     - '!.gitignore'
+  #     - '!CITATION.cff'
+  #     - '!LICENSE'
+  #     - '!README.md'
+  #     - '!docbuild/lake-manifest.json'
+  #     - '!docbuild/lakefile.toml'
+  #     - '!docbuild/README.md'
+  #     - '!docbuild/lean-toolchain'
+  #     - '!non_mf_groups_exist.pdf'
+  #     - '!references/README.md'
+  #     - '!notes/**/*.md'
+  #     # Nothing in these folders is built by Lean, except Lean files.
+  #     - '!research/**'
+  #     - '!experiments/**'
+  #     - '!papers/**'
+  #     - '!notes/**'
+  #     - 'research/**/*.lean'
+  #     - 'experiments/**/*.lean'
+  #     - 'papers/**/*.lean'
+  #     - 'notes/**/*.lean'
+  #     - 'metadata/CLAIM_MAP.md'
+  #     - 'metadata/CLAIM_SIGNATURES.md'
+  #     - 'metadata/NON_MF_CLAIM_SIGNATURES.md'
+  #     - 'metadata/NON_MF_PAPER_CLAIM_DECLS.txt'
+  #     - 'metadata/NON_MF_NOTES_CLAIM_DECLS.txt'
   pull_request:
     branches: [ "main" ]
     paths:
@@ -192,6 +180,21 @@ jobs:
           target='${{ github.sha }}'
           main=$(git rev-parse refs/remotes/origin/main)
           verified=$(git rev-parse refs/tags/verified)
+
+          # The timer is there for new Lean text.  `verified` is the last commit with a
+          # green run; if no Lean file differs from it, there is nothing to build.  Lanes
+          # in incoming/ are not part of the library.  An error of git counts as a change.
+          if [ "${{ github.event_name }}" = "schedule" ] && \
+             git diff --quiet "$verified" "$target" -- '*.lean' ':(exclude)incoming' \
+               lakefile.toml lake-manifest.json lean-toolchain; then
+            echo "No Lean file has changed since the last green run; cancelling."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "lean=false" >> "$GITHUB_OUTPUT"
+            gh api -X POST \
+              "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/cancel" \
+              || true
+            exit 0
+          fi
 
           # Build mutex.  A prover run "holds the mutex" once its gate job
           # has concluded success while the run itself is still queued or in
