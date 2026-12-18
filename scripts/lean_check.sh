@@ -116,7 +116,7 @@ messages() {
 }
 
 build() { # LANE TREE SECONDS
-  local lane=$1 tree=$2 limit=$3 start log code bad='' mods mod f
+  local lane=$1 tree=$2 limit=$3 start log code bad='' mods mod f libs
   list=incoming/$lane/check.txt; start=$(clock); log=$OUT/$lane.${tree:0:9}.txt
   mapfile -t mods < <(tr -d '\r' < "$list" | awk '!/^#/ && NF {print $1}' | sort -u)
   mapfile -t files < <(cd "incoming/$lane" && find GroupApproximation -name '*.lean' | sort)
@@ -124,8 +124,10 @@ build() { # LANE TREE SECONDS
     [[ $f =~ ^GroupApproximation(/[A-Za-z0-9_]+)+\.lean$ ]] || bad+=" $f"
     mkdir -p "$(dirname "$f")"; cp "incoming/$lane/$f" "$f"
   done
+  # Also a module of another library of the lakefile that is on main already, such as GrowthGivenExclusion.
+  libs=$(sed -nE 's/^name = "([A-Za-z0-9]+)"$/\1/p' lakefile.toml | paste -sd'|' -)
   for mod in "${mods[@]}"; do
-    [[ $mod =~ ^GroupApproximation(\.[A-Za-z0-9_]+)*$ && -f ${mod//.//}.lean ]] || bad+=" $mod"
+    [[ $mod =~ ^($libs)(\.[A-Za-z0-9_]+)*$ && -f ${mod//.//}.lean ]] || bad+=" $mod"
   done
   if [[ -n $bad || ${#mods[@]} == 0 ]]; then echo "error: not a module or a file of this lane:$bad" > "$tmp/full.log"; code=1
   else timeout -k 30 "$limit" lake build "${mods[@]}" > "$tmp/full.log" 2>&1 < /dev/null; code=$?; fi

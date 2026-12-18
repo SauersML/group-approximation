@@ -12,6 +12,14 @@ def git(*x, inp=None, ok=False, cwd=G, env=None):
     p = subprocess.run(["git", *x], cwd=cwd, capture_output=True, input=inp, env={**os.environ, **(env or {})})
     if p.returncode and not ok: sys.exit(f"git {x[0]} failed: {p.stderr.decode()[-1200:]}")
     return p if ok else p.stdout.decode("utf-8", "replace").strip()
+def fresh():
+    """HEAD and the index of the clone to commit from become the newest main that was fetched. Its files are marked as not checked out: otherwise git looks up
+    each of them again at every commit (2.5 seconds instead of 0.4, and minutes when the clone has thousands of packs and the disk is busy)."""
+    p = os.path.join(R, git("rev-parse", "--git-path", "info/sparse-checkout", cwd=R)); none = "/.none\n"
+    if not os.path.exists(p) or open(p).read() != none:
+        os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w").write(none)
+        for k, v in (("core.sparseCheckout", "true"), ("core.sparseCheckoutCone", "false")): git("config", "--worktree", k, v, cwd=R)
+    git("update-ref", "--no-deref", "HEAD", M, cwd=R); git("read-tree", "--reset", "-u", M, cwd=R)
 def registry():
     """Branches of package runs for the registry that wait for a machine: they go first. A run between two of its jobs waits too, although GitHub calls it in_progress. None: GitHub did not answer."""
     def gh(*a):

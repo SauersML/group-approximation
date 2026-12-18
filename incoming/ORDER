@@ -1,11 +1,11 @@
 # Which lanes are built first. All names and patterns in one line count the same; the lane that waits longest goes first
 # there (see SINCE). Whatever fits no line comes after them. Read again for every build.
 # One lane after the other: these close a proof, or one log of them shows the errors of many others with the same files.
-strict-whole
-strict-cert
+lean-poly
+strict-* simp-* lean-extend
+grow-exact-all
 taut-main taut-maintwo
-grow-main
 # Everything else, except the lanes whose files lie almost completely in the big ones; those come after them,
 # and last of all the lanes that only change import lines or are on main already.
-[!gtsi]* i[!s]* ising-[!t]* ising-te* s[!i]* tr* taut-[!dm]* taut-deform grow-analytic grow-finite grow-law* grow-line grow-loops grow-starts grow-steps grow-valley
+[!gtsi]* i[!s]* ising-[!t]* ising-te* s[!i]* si[!n]* tr* taut-[!dm]* taut-deform grow-analytic grow-finite grow-law* grow-line grow-loops grow-starts grow-steps grow-valley
 grow-* taut-*

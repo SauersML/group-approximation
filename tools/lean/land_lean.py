@@ -1,13 +1,13 @@
 """Move Lean files from incoming/LANE/ to their places on main after a green check (plain git, hooks on).
-  land_lean.py LANE -m MSG --read-by NAME [--as NAME] [--commit SHA] [--only FILE,FILE] [--lines-read] [--changes-read] [--comments-behind]    DRY=1 in front checks everything and lands nothing
---read-by: who, other than the author, has read the statements. --commit: an earlier green build instead of the newest. --only: some of its files.
+  land_lean.py LANE -m MSG --read-by NAME [--as NAME] [--commit SHA] [--only FILE,FILE] [--lines-read] [--changes-read] [--comments-behind] [--new]    DRY=1 in front checks everything and lands nothing
+--read-by: who, other than the author, has read the statements; nobody: the commit says that they are not read yet. --commit: an earlier green build instead of the newest. --only: some of its files. --new: only those that the library does not have.
 --lines-read: the log lists lines that main's source check looks at, and you have read them.
 --changes-read: the landing changes files that main already has, and you have read the difference.
 --comments-behind: files behind the landed ones may differ from the build in comments only; compared here, and printed. A later build confirms it.
 Rule: every project file behind the landed ones is either landed too or the same on main as in the build, and no landed name is declared elsewhere in the library (names.py)."""
-import fcntl, os, re, subprocess, sys, time
-import codediff, incoming, names
-from work import CHECKS, G, LOCK, M, R, TRAILER
+import fcntl, os, re, subprocess, sys, time, tomllib
+import codediff, incoming, names, private
+from work import CHECKS, G, LOCK, M, R, TRAILER, fresh
 TOOL = {".github/workflows/lean-next.yml", "scripts/lean_lane.txt", "scripts/two_tapes_ci.sh"}
 def git(*x, inp=None, ok=False, cwd=R, raw=False):
     p = subprocess.run(["git", *x], cwd=cwd, capture_output=True, input=inp)
@@ -17,7 +17,7 @@ a = sys.argv[1:]
 def opt(n):
     if n not in a: return None
     i = a.index(n); v = a[i + 1]; del a[i:i + 2]; return v
-msg, reader, who, C, only = opt("-m"), opt("--read-by"), opt("--as") or "tt-group", opt("--commit"), opt("--only"); lines_read, changes_read, comments_behind = "--lines-read" in a, "--changes-read" in a, "--comments-behind" in a; a = [x for x in a if x not in ("--lines-read", "--changes-read", "--comments-behind")]
+msg, reader, who, C, only = opt("-m"), opt("--read-by"), opt("--as") or "tt-group", opt("--commit"), opt("--only"); lines_read, changes_read, comments_behind, new_only = "--lines-read" in a, "--changes-read" in a, "--comments-behind" in a, "--new" in a; a = [x for x in a if x not in ("--lines-read", "--changes-read", "--comments-behind", "--new")]
 if len(a) != 1 or not msg or not reader: sys.exit(__doc__)
 lane = a[0]; T, L = f"refs/remotes/origin/lean-next/{lane}", f"refs/remotes/origin/lean-next-log/{lane}"
 def stop(*x): sys.exit("not landed: " + " ".join(map(str, x)))
@@ -45,6 +45,9 @@ if "--- lines that the source check" in log and not lines_read: stop("read these
 B = re.search(r"^parent (\w+)", git("cat-file", "commit", C, cwd=G), re.M)[1]
 built = [f for f in git("diff", "--name-only", "--no-renames", B, C, cwd=G).split("\n") if f and f not in TOOL and not f.endswith(".md")]
 files = sorted(only.split(",")) if only else sorted(built)
+if new_only:   # what the library has already stays as it is there; the check of what lies behind the rest still sees every difference in code
+    fetch(G); have = set(git("ls-tree", "-r", "--name-only", M, "--", "GroupApproximation", cwd=G).split("\n")); files = [f for f in files if f not in have]
+    if not files: stop("the library has all of these files")
 if not files or [f for f in files if f not in built or not re.fullmatch(r"GroupApproximation(/[A-Za-z0-9_]+)+\.lean", f)]: stop("not files of this build:", files, "it has", built)
 mod = lambda f: f[:-5].replace("/", "."); named = {l.split()[0] for l in git("show", f"{C}:scripts/lean_lane.txt", cwd=G).split("\n") if l.strip() and not l.startswith("#")}
 SETUP = ["lakefile.toml", "lake-manifest.json", "lean-toolchain"]
@@ -54,6 +57,9 @@ if [f for f in files if f not in mine]: stop("the build takes files away")
 cat = subprocess.Popen(["git", "cat-file", "--batch"], cwd=G, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 def content(h):
     cat.stdin.write((h + "\n").encode()); cat.stdin.flush(); n = int(cat.stdout.readline().split()[2]); return cat.stdout.read(n + 1)[:-1]
+def lake(h):
+    """The lakefile without the other libraries in it: one more of them changes nothing for these files."""
+    d = tomllib.loads(content(h).decode()); d["lean_lib"] = [x for x in d.get("lean_lib", []) if x["name"] == "GroupApproximation"]; return d
 def behind(fs):
     s, todo = set(), list(fs)
     while todo:
@@ -63,7 +69,7 @@ def behind(fs):
 rest = [f for f in files if mod(f) not in named]   # built only because a named module imports them, so the log has no source lines for them
 if rest:
     lost = sorted(set(rest) - behind(n.replace(".", "/") + ".lean" for n in named))
-    if lost: stop("neither named in the lane's list nor imported by a named module:", lost)
+    if lost: print("not compiled, since neither named in the lane's list nor imported by a named module, so they stay behind:", *lost); files = [f for f in files if f not in lost]; rest = [f for f in rest if f not in lost]
     WORDS = rb"\b(sorry|admit|native_decide|unsafe|axiom|implemented_by|warningAsError|maxHeartbeats|maxRecDepth)\b"
     lines = [f"{f}: {l.decode()[:150]}" for f in rest for l in content(mine[f]).split(b"\n") if re.search(WORDS, l)]
     print("built through imports, not named:", len(rest), "files"); print("\n".join(lines) or "  no line in them that main's source check looks at")
@@ -77,7 +83,7 @@ DRY = bool(os.environ.get("DRY")); lock = open(LOCK, "w"); fcntl.flock(lock, fcn
 for i in range(6):
     fetch(G); fetch(None)
     main = tree(M)
-    differ = sorted(f for f in [*seen, *SETUP] if f not in files and main.get(f) != mine.get(f))
+    differ = sorted(f for f in [*seen, *SETUP] if f not in files and main.get(f) != mine.get(f) and not (f == "lakefile.toml" and lake(main[f]) == lake(mine[f])))
     if differ and comments_behind:
         text = lambda h: content(h).decode()
         same = [f for f in differ if f in main and f in mine and f not in SETUP and codediff.differs(text(main[f]), text(mine[f])) is None]
@@ -94,6 +100,8 @@ for i in range(6):
     two = names.clashes({f: content(mine[f]).decode("utf-8", "replace") for f in files})
     if two: stop("these names are declared in another file of the library too, so GroupApproximation.lean could not import both; rename them and build again:\n" + "\n".join(f"  {n}: {f} and {g}" for n, f, g in two))
     change = [f for f in over if main[f] != mine[f]]
+    bad = [f"{f}:{n}: {t}" for f, b in [*((f, content(mine[f])) for f in files if main.get(f) != mine[f]), ("the message", msg.encode())] for n, t in private.found(b, f)]
+    if bad: stop("these strings belong to one computer or person and not into a public repository; write /MAC/home, /MAC/tmp, /CLUSTER/scratch, USER, NODE ... instead:\n  " + "\n  ".join(bad[:40]))
     if change and not changes_read:
         d = git("diff", "--no-color", "--no-ext-diff", M, C, "--", *change, cwd=G)
         stop("main has these files already, and this landing changes them:", change, "\nRead the difference first, above all the lines that go away: if the lane only has an older copy, take the file out with `drop` and build again. Then use --changes-read.\n" + d[:20000] + ("\n[cut]" if len(d) > 20000 else ""))
@@ -108,7 +116,7 @@ for i in range(6):
         at = max((j + 1 for j in near if lines[j] < l), default=near[0]); lines.insert(at, l); new.append(l)
     print(f"build {C[:9]} on main {B[:9]}; {len(files)} of its {len(built)} files, {len(seen)} project modules in all; replaced: {over or 'none'}"); print("\n".join("  " + f for f in files)); print("\n".join(f"  GroupApproximation.lean:{lines.index(l) + 1}: {l}" for l in new))
     if DRY: print("dry run, nothing landed"); sys.exit()
-    git("update-ref", "--no-deref", "HEAD", M); git("read-tree", M)
+    fresh()
     put = {f: git("hash-object", "-w", "--stdin", inp=content(mine[f])).strip() for f in files}
     if any(put[f] != mine[f] for f in files): stop("a file came out different")
     put["GroupApproximation.lean"] = git("hash-object", "-w", "--stdin", inp="\n".join(lines).encode()).strip()
@@ -121,7 +129,7 @@ for i in range(6):
     git("update-index", "--index-info", inp=("".join(f"0 {'0' * 40}\t{p}\n" for p in away) + "".join(f"100644 {h}\t{d}\n" for d, h in put.items())).encode())
     r = re.search(r"^checked on main (\w+), run (\w+)$", log, re.M)   # a lane can have logs of both builders
     how = f"incoming/{lane} laid over main {r[1]}, run {r[2]} on GitHub" if r else f"commit {C} on lean-next/{lane}"
-    text = f"{msg} [skip ci]\n\nStrict build of these files, warnings as errors: {how}, exit 0; {'only the axioms propext, Classical.choice, Quot.sound' if listed else 'only imports and comments differ from the library'}.\nStatements read by {reader}.\n\nAgent: {who}\n{TRAILER}"
+    text = f"{msg} [skip ci]\n\nStrict build of these files, warnings as errors: {how}, exit 0; {'only the axioms propext, Classical.choice, Quot.sound' if listed else 'only imports and comments differ from the library'}.\n{f'Statements read by {reader}.' if reader != 'nobody' else 'Compiled; the statements have not been read yet.'}\n\nAgent: {who}\n{TRAILER}"
     p = git("-c", "rerere.enabled=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "-m", text, ok=True)
     if p.returncode: stop("commit refused:\n" + (p.stdout + p.stderr).decode())
     p = git("push", "-q", "origin", "HEAD:refs/heads/main", ok=True)

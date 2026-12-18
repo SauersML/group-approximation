@@ -10,7 +10,8 @@ A push never takes a file away unless the job names it with `drop`. A newer push
 and the lane keeps the time of its first push without an answer (incoming/SINCE): repairing early costs no lane its place."""
 import calendar, fcntl, fnmatch, importlib.util, io, json, os, re, shlex, subprocess, sys, tempfile, time, zipfile
 from pathlib import Path
-from work import CHECKS as D, G, HERE, JOBS, LOCK, M, R, REPO, SET, TRAILER, git
+import private
+from work import CHECKS as D, G, HERE, JOBS, LOCK, M, R, REPO, SET, TRAILER, fresh, git
 MOST = 12   # machines at once; all repositories of the account share twenty
 class No(Exception): """A lane that cannot go to main, with the reason."""
 class Same(No): """Nothing in the lane has changed: its log is there or will come."""
@@ -81,7 +82,7 @@ def job(lane):
                 b = open(x[0], "rb").read()
                 if files.get(x[1], b) != b: raise No(f"{x[1]} is given twice, with different texts ({p}:{n})")
                 files[x[1]] = b
-            elif k == "check" and x and re.fullmatch(r"GroupApproximation(\.[A-Za-z0-9_]+)*", x[0]): mods.setdefault(x[0], []); mods[x[0]] += [t for t in x[1:] if t not in mods[x[0]]]
+            elif k == "check" and x and re.fullmatch(r"[A-Z][A-Za-z0-9]*(\.[A-Za-z0-9_]+)*", x[0]): mods.setdefault(x[0], []); mods[x[0]] += [t for t in x[1:] if t not in mods[x[0]]]
             elif k == "drop" and len(x) == 1 and re.fullmatch(PLACE, x[0]): drop.append(x[0])
             else: raise No(f"wrong line, or no such local file, in {p}:{n}\n{l}")
     if not mods and (files or not drop): raise No("the job names no module to build (check ...)")
@@ -123,7 +124,9 @@ class Main:
         there = lambda f: f in files or f in self.names.library() or own + f in self.have and own + f not in gone if f.startswith("GroupApproximation/") else self.mathlib is None or not f.startswith("Mathlib/") or f in self.mathlib
         lost = [f"{k}: {m}" for k, v in files.items() for m in re.findall(r"^(?:public )?(?:meta )?import +([\w.]+)", v.decode("utf-8", "replace"), re.M) if not there(m.replace(".", "/") + ".lean")]
         if lost: raise No("these imports exist neither in our Mathlib (the version in lean-toolchain and lake-manifest.json) nor in the library nor in the lane:\n  " + "\n  ".join(lost))
-        put = {own + k: v for k, v in files.items()}
+        put = {own + k: v for k, v in files.items()}; h = blobs(put, G)
+        bad = [f"{k}:{n}: {t}" for k, v in [*((k, v) for k, v in put.items() if self.have.get(k) != h[k]), ("the message", msg.encode())] for n, t in private.found(v, k)]
+        if bad: raise No("these strings belong to one computer or person and not into a public repository; write /MAC/home, /MAC/tmp, /CLUSTER/scratch, USER, NODE ... instead:\n  " + "\n  ".join(bad[:40]))
         if not again and not gone and own + "check.txt" in self.have and texts([own + "check.txt"])[0].decode().partition("\n")[2] == listing and all(self.have.get(k) == h for k, h in blobs(put, G).items()):
             raise Same("nothing has changed since the last push of this lane. If it has to be built again, because the library has changed under it: REPLACE=1.")
         if not again and built(lane, tree(lane)) and all(self.have.get(k) == h for k, h in blobs(put, G).items()) and set(listing.split("\n")) <= set(texts([own + "check.txt"])[0].decode().split("\n")):
@@ -148,7 +151,7 @@ def commit(lanes):
     with open(LOCK, "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         for i in range(6):
-            fetch(R); git("update-ref", "--no-deref", "HEAD", M, cwd=R); git("read-tree", M, cwd=R)
+            fetch(R); fresh()
             have = set(git("ls-tree", "-r", "--name-only", M, "--", "incoming/", cwd=R).split("\n"))
             git("update-index", "--index-info", cwd=R, inp=("".join(f"0 {'0' * 40}\t{f}\n" for x in lanes.values() for f in x[1] if f in have) + "".join(f"100644 {h}\t{k}\n" for k, h in ids.items())).encode())
             p = git("-c", "rerere.enabled=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "-m", text, ok=True, cwd=R)

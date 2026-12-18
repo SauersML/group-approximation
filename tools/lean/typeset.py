@@ -8,7 +8,8 @@
   typeset.py land LABEL/NAME DEST.tex [LOCAL.tex] [LOCAL=DEST...]   puts the PDF on main beside DEST.tex, with LOCAL.tex and other files; only if that is the text that was typeset
 This repository is public: whoever is signed in to GitHub can fetch sources and results of a run for one day, drafts too."""
 import base64, fcntl, hashlib, io, json, os, re, shlex, shutil, subprocess, sys, tarfile, tempfile, time
-from work import G, LOCK, M, R, REPO, SET, TRAILER, git, registry
+import private
+from work import G, LOCK, M, R, REPO, SET, TRAILER, fresh, git, registry
 OPEN, WAIT = SET + "/open.json", SET + "/wait.json"
 def gh(*a):
     r = subprocess.run(["gh", *a], cwd=G, capture_output=True, text=True)
@@ -94,10 +95,12 @@ else:
     if local and not os.environ.get("OVER"):   # somebody may have changed the text on main in the meantime
         old = main(tex, ok=True)
         if old is not None and old != text: sys.exit(f"{tex} on main is another text; last commit: {git('log', '-1', '--format=%h %cI %s', M, '--', tex)}\nLook at it, then OVER=1 replaces it.")
+    bad = [f"{l}:{n}: {t}" for d, l in put.items() if not d.endswith(".pdf") for n, t in private.found(open(l, "rb").read(), d)]
+    if bad: sys.exit("these strings belong to one computer or person and not into a public repository; write /MAC/home, /MAC/tmp, /CLUSTER/scratch, USER, NODE ... instead:\n  " + "\n  ".join(bad[:40]))
     ids = {d: git("hash-object", "-w", "--stdin", inp=open(l, "rb").read(), cwd=R) for d, l in put.items()}
     lock = open(LOCK, "w"); fcntl.flock(lock, fcntl.LOCK_EX)
     for i in range(6):
-        git("fetch", "-q", "origin", f"+refs/heads/main:{M}", cwd=R); git("update-ref", "--no-deref", "HEAD", M, cwd=R); git("read-tree", M, cwd=R)
+        git("fetch", "-q", "origin", f"+refs/heads/main:{M}", cwd=R); fresh()
         git("update-index", "--index-info", cwd=R, inp="".join(f"100644 {h}\t{d}\n" for d, h in ids.items()).encode())
         git("commit", "-q", "-m", f"PDF of {tex[:-4]}{', typeset with pdfLaTeX on GitHub' if log.startswith('commit ') else ''} [skip ci]\n\n{TRAILER}", cwd=R); p = git("push", "-q", "origin", "HEAD:refs/heads/main", ok=True, cwd=R)
         if p.returncode == 0: print("landed", git("rev-parse", "HEAD", cwd=R), *put); sys.exit()
