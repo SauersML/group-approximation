@@ -75,7 +75,7 @@ After this reading one sentence in the first paragraph of each of the two claim 
 - `k-exclusion-has-a-strictly-concave-flux`: sha256 `52d5584002a909bca95dce71afa47a8e3da94ab4080dd7cecb9db04028af97f4`
 - `k-exclusion-has-a-strictly-concave-flux-proof`: sha256 `f57ef389a31d64c3d14cc4b90dbb5137f322794dab6594e95e29daff8ceb67fe`
 - `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `47208c7ada2b0c02e0dafca141f122eed5a01d1a9c8985b302c2fc414f94b4e9`
-- `every-density-of-k-exclusion-has-an-equilibrium-proof`: sha256 `bd40ee24b5dbc078563ba156df70dfd1890bb45a6a8879216862e87663afccb5`
+- `every-density-of-k-exclusion-has-an-equilibrium-proof`: sha256 `a666e1fe0156783988131d6aa586ca8f4f744d6c2855cf5ec9952c3867e10b01`
 
 Later on 17 December 2026 the sentences on readers at the top of the two claim pages and of the proof page `k-exclusion-has-a-strictly-concave-flux-proof` were changed, and that proof got two wordings that the review `k-exclusion-has-a-strictly-concave-flux-proof-2` had proposed: `k <= T^2` in Step 4, and the range of `λ` in Step 6. The reviewers have not compared the new versions.
 
@@ -92,3 +92,5 @@ Later on 18 December 2026 the number of one formula in a quoted paper was put ri
 Later on 18 December 2026 one sentence was added on the claim page `every-density-of-k-exclusion-has-an-equilibrium`: it names two pages on some rules with longer jumps. No theorem and no step was changed. This reviewer has not read the new sentence.
 
 Later on 18 December 2026 one sentence was added on the claim page `k-exclusion-has-a-strictly-concave-flux`: that this flux is the function `f` of T. Seppäläinen's paper is proved in Lean, too. No theorem and no step was changed. This reviewer has not read the new sentence.
+
+Later on 18 December 2026 a section was added on the page `every-density-of-k-exclusion-has-an-equilibrium-proof`, "A second way through Steps 3 and 4, with nothing quoted but [N]", with a line at Step 3 that points to it and half a sentence in the last remark. The steps read here were not changed. This reviewer has not read the new section as it stands on main; another review of this page is about it.
