@@ -1,2 +1,2 @@
-# grow-trim, 2026-12-18T00:53Z: Growth: test functions of several heights that depend only on a bounded part of the heights
+# grow-trim, 2026-12-18T00:55Z: Growth: test functions of several heights that depend only on a bounded part of the heights
 GroupApproximation.Growth.Exact.Trim GroupApproximation.Growth.Exact.cover_trim GroupApproximation.Growth.Exact.mass_far GroupApproximation.Growth.Exact.trim_mass_le GroupApproximation.Growth.Exact.boxJ_trim_le

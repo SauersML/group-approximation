@@ -30,6 +30,11 @@ variable {N m : ℕ} {a b c p q l r t : ℝ} {τ : Front → ℤ → ℤ} {u : (
 
 /-! ### Fronts upside down -/
 
+theorem hasSum_of_eq {ι : Type*} {f g : ι → ℝ} {s : ℝ} (h : ∀ x, f x = g x) (hg : HasSum g s) :
+    HasSum f s := by
+  rw [funext h]
+  exact hg
+
 /-- The front upside down in the box, and alternating outside. -/
 def turned (N : ℕ) (h : Front) : Front :=
   ⟨fun x ↦ if x < -(N : ℤ) then -h (-N) + (Front.zigzag x - Front.zigzag (-N))
@@ -181,7 +186,7 @@ theorem semi_turned (hN : 1 ≤ N) (hI : Inside N u)
     rwa [neg_neg] at v
   have e1 : (boxRule N m a b (1 + c) c 0).total = (boxRule N m (-a) (-b) c (1 + c) 0).total :=
     (total_view v1 (turned N h)).trans ((oneRing_one N c _ _ _ _).trans (total_view v2 h).symm)
-  refine (Rings.hasSum_semi_once t1 t (turned N h)).unique ((hasSum_congr fun n ↦ ?_).2
+  refine (Rings.hasSum_semi_once t1 t (turned N h)).unique (hasSum_of_eq (fun n ↦ ?_)
     (Rings.hasSum_semi_once t2 t h))
   obtain ⟨i1, p1⟩ := pow_view (m := m) hN v1 hI n
   have p2 := (pow_view (m := m) hN v2 hI n).2
@@ -251,8 +256,8 @@ theorem loss_turned {κ C C' T : ℝ} {x z : ℤ} (hr : InRange N a b c) (hab : 
       (grow N m a b q 0).semi T (tierAt κ C' z) (turned N h) =
         1 + -1 * (growBack N m (-a) (-b) q 0).semi T R₂ h := by
     intro q _ h
-    have hI : Inside N fun g : ℤ → ℤ ↦ tier κ C' (g z) := fun g g' hg ↦ by
-      rw [hg z zI.1 zI.2]
+    have hI : Inside N fun g : ℤ → ℤ ↦ tier κ C' (g z) := fun g g' hg ↦
+      congrArg (fun v : ℤ ↦ tier κ C' v) (hg z zI.1 zI.2)
     have e : (fun g : Front ↦ tier κ C' ((-g z : ℤ) : ℝ)) = fun g ↦ 1 + -1 * R₂ g :=
       funext fun g ↦ by
         rw [turnTier, h₂]
@@ -297,7 +302,7 @@ theorem loss_turned {κ C C' T : ℝ} {x z : ℤ} (hr : InRange N a b c) (hab : 
       exact s1.hasSum
     · rw [← a1.2]
       exact (summable_mul g₁.abs_le a1.1).hasSum
-    · refine (hasSum_congr fun h ↦ ?_).2 s3.hasSum
+    · refine hasSum_of_eq (fun h ↦ ?_) s3.hasSum
       rw [mul_comm (R₂ h)]
   obtain ⟨P₀, a₀, b₀, c₀⟩ := row 0 le_rfl
   obtain ⟨P, a₁, b₁, c₁⟩ := row c hr.rate
