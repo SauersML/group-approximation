@@ -254,7 +254,8 @@ theorem cellCertificate : CellCertificate := by
     refine Finset.sum_congr rfl fun e _ => congrArg (ind CertCell.tops e * ·) ?_
     refine Eq.trans ?_ (sum_ind (CertCell.wl_nodup e) Arr.z₂)
     exact Finset.sum_congr rfl fun a _ => congrArg (ind e.wl a * ·) (h₂ a)
-  exact ⟨H.table hD, inferInstanceAs (Fintype Arr), certTable H hD,
+  letI fin : Fintype (H.table hD).A := inferInstanceAs (Fintype Arr)
+  exact ⟨H.table hD, fin, certTable H hD,
     fun e => (ind (CertCell.ml e) : Arr → ZMod 2),
     fun e => (ind (CertCell.wl e) : Arr → ZMod 2),
     { m_mem := fun (e : CertCell) (a : Arr) h =>
