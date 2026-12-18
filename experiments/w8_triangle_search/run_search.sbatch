@@ -4,7 +4,7 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=96G
 #SBATCH --time=02:00:00
-#SBATCH --output=/projects/standard/hsiehph/sauer354/nm/khsearch/job-%j.out
+#SBATCH --output=/CLUSTER/group/nm/khsearch/job-%j.out
 #
 # One bounded search job (lane kh-hyperbolic, lead-approved 2026-09-11):
 # a sigma-invariant W(8) triangle table, sigma a free element of order ORDER
@@ -18,8 +18,8 @@
 # Submit as:  sbatch --export=ALL,ORDER=13 run_search.sbatch
 set -u
 ORDER=${ORDER:-65}
-K=/projects/standard/hsiehph/sauer354/nm/khsearch
-PY=/projects/standard/hsiehph/sauer354/params-venv/bin/python3
+K=/CLUSTER/group/nm/khsearch
+PY=/CLUSTER/group/params-venv/bin/python3
 W=$K/o$ORDER
 mkdir -p "$W"
 cp "$K"/src/w8model.py "$K"/src/w8encode.py "$K"/src/w8decode.py "$W"/ || exit 2

@@ -11,7 +11,7 @@ DONE
 === moment2 4 2 1
 N=16 q=4 |Q|=4080 cosets=3060 build 0.0s
 Traceback (most recent call last):
-  File "/scratch.global/sauer354/ex/ex2-triangle-persistence/moment2.py", line 78, in <module>
+  File "/CLUSTER/scratch/ex/ex2-triangle-persistence/moment2.py", line 78, in <module>
     Mx.set_unsafe(i, j, 1)
     ^^^^^^^^^^^^^
   File "sage/structure/element.pyx", line 495, in sage.structure.element.Element.__getattr__
@@ -21,7 +21,7 @@ AttributeError: 'sage.matrix.matrix_mod2_dense.Matrix_mod2_dense' object has no 
 === moment2 6 3 1
 N=64 q=8 |Q|=262080 cosets=98280 build 1.6s
 Traceback (most recent call last):
-  File "/scratch.global/sauer354/ex/ex2-triangle-persistence/moment2.py", line 78, in <module>
+  File "/CLUSTER/scratch/ex/ex2-triangle-persistence/moment2.py", line 78, in <module>
     Mx.set_unsafe(i, j, 1)
     ^^^^^^^^^^^^^
   File "sage/structure/element.pyx", line 495, in sage.structure.element.Element.__getattr__

@@ -1,7 +1,7 @@
-[job] 17:53:10 acn72 waiting for clone lock
+[job] 17:53:10 NODE waiting for clone lock
 [job] delta sync 816697e81..4e7838112: 10 files changed
 ===== SUMMARY
-host acn72 cores slurm base 4e7838112 log /projects/standard/hsiehph/sauer354/cc_clones/lix-e/.nm/build-0913-175244-47380.log
+host NODE cores slurm base 4e7838112 log /CLUSTER/group/cc_clones/lix-e/.nm/build-0913-175244-47380.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4221 oleans
 --- errors (first 80 lines)
 3:✖ [1795/1796] Building GroupApproximation.Algebra.FinitaryGeneralLinear (31s)

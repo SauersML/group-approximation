@@ -8,7 +8,7 @@ requires: []
 ---
 
 L. Bowen, *Finitary random interlacements and the Gaboriau–Lyons problem*, arXiv:1707.09573v4 (5 Mar 2019). Read on
-2026-09-13 from the PDF text extracted on MSI (`/scratch.global/sauer354/ex/ex-bernoulli-rokhlin-complete/1707.09573.txt`),
+2026-09-13 from the PDF text extracted on MSI (`/CLUSTER/scratch/ex/ex-bernoulli-rokhlin-complete/1707.09573.txt`),
 Section 1, lines 62–100 of that file. Verbatim:
 
 - "Question 1 (Gaboriau-Lyons [GL09]). Suppose Γ is a countable group, (X,B,µ) a standard probability space and

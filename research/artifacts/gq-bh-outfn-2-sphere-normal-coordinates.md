@@ -1,7 +1,7 @@
 # Hatcher normal coordinates of spheres in M_2 and M_3: computation record (bh-outfn-2, 2026-09-18)
 
 This is the data for `out-free-sphere-lamination-coordinates-give-a-pip-action`, from one Slurm job (1328498;
-ag2tb/msismall, 2 cores, 8 GB, 4.3 min). Output: `/projects/standard/hsiehph/ACCOUNT/bh-outfn-2/rank{2,3}.json`.
+ag2tb/msismall, 2 cores, 8 GB, 4.3 min). Output: `/CLUSTER/group/bh-outfn-2/rank{2,3}.json`.
 
 ## Model
 

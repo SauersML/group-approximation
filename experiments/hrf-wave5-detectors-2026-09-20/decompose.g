@@ -2,7 +2,7 @@ perms := [[61, 160, 152, 156, 60, 87, 166, 117, 148, 116, 8, 37, 27, 11, 133, 13
 gens := List(perms, p->PermutationMat(PermList(p),171,GF(3)));;
 modu := GModuleByMats(gens,GF(3));; decomp := MTX.Indecomposition(modu);;
 Print("DIMENSIONS ",List(decomp,d->MTX.Dimension(d[2])),"\n");
-out := OutputTextFile("/Users/user/nonsofic_existence/experiments/hrf-wave5-detectors-2026-09-20/projective_summands.json",false);; PrintTo(out,"[\n");;
+out := OutputTextFile("/MAC/home/nonsofic_existence/experiments/hrf-wave5-detectors-2026-09-20/projective_summands.json",false);; PrintTo(out,"[\n");;
 for n in [1..Length(decomp)] do d := decomp[n];
 PrintTo(out,"{\"basis\":",List(d[1],r->List(r,IntFFE)),",\"generators\":",List(MTX.Generators(d[2]),m->List(m,r->List(r,IntFFE))),"}");
 if n<Length(decomp) then PrintTo(out,",\n"); fi; od;

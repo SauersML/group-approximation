@@ -6,12 +6,12 @@ This is the one shared Leavitt tool for every lane: Kaplansky direct finiteness,
 surjunctivity, Kervaire--Laudenbach, and anything else needing Leavitt normal forms. Call it;
 don't copy it. Pure Python 3.8, stdlib only. Nothing runs locally.
 
-**Shared copy on MSI:** `/projects/standard/hsiehph/sauer354/nonsofic-certificates/current/experiments/nonsofic-certificates/`
+**Shared copy on MSI:** `/CLUSTER/group/nonsofic-certificates/current/experiments/nonsofic-certificates/`
 (an archive of `origin/main`; its `VERSION` file names the commit).
 
 ```bash
 msi login "srun -p msismall -t 00:10:00 -c 1 --mem=2G bash -lc 'module load python3; \
-  cd /projects/standard/hsiehph/sauer354/nonsofic-certificates/current/experiments/nonsofic-certificates && \
+  cd /CLUSTER/group/nonsofic-certificates/current/experiments/nonsofic-certificates && \
   python3 certcheck.py /path/to/cert.json'"
 ```
 

@@ -1,7 +1,7 @@
-[job] 08:47:39 acn112 waiting for clone lock
+[job] 08:47:39 NODE waiting for clone lock
 [job] delta sync 0e845fdda..2d7e894f5: 2 files changed
 ===== SUMMARY
-host acn112 cores 88-95 base 2d7e894f5 log /projects/standard/hsiehph/sauer354/cc_clones/lix-i/.nm/build-0914-084735-77735.log
+host NODE cores 88-95 base 2d7e894f5 log /CLUSTER/group/cc_clones/lix-i/.nm/build-0914-084735-77735.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4558 oleans
 --- errors (first 80 lines)
 8:✖ [4624/4624] Building GroupApproximation.Manuscript.NinetyNineProblems.KirchbergTheorem (374s)

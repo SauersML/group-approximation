@@ -1,4 +1,4 @@
-# run on MSI login node, /scratch.global/sauer354/ideas-kaplansky-atiyah-2, 2026-09-14 ~08:57, python3
+# run on MSI login node, /CLUSTER/scratch/ideas-kaplansky-atiyah-2, 2026-09-14 ~08:57, python3
 $ wc -l twisted_integral_unit_check.py && python3 twisted_integral_unit_check.py
 124 twisted_integral_unit_check.py
 |supp alpha| = 21  |supp beta| = 21

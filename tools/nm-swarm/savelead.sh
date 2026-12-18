@@ -3,8 +3,8 @@
 # copy the lead's swarm infra + census rows + lane reports into the repo (MSI identifiers scrubbed, since the
 # pre-commit policy bans the login host/user) and land them on origin/main through nmland.sh (clobber-guarded).
 set -uo pipefail
-NM=/private/tmp/claude-501/-Users-user-nonsofic-existence/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm
-REPO=/Users/user/nonsofic_existence
+NM=/MAC/tmp/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm
+REPO=/MAC/home/nonsofic_existence
 MSG=${1:-"Save the non-MF swarm infrastructure, census rows and lane reports"}
 scrub() { sed -e 's/__MSI_USER__/__MSI_USER__/g' -e 's/__MSI_GROUP__/__MSI_GROUP__/g' -e 's/login\.msi\.umn\.edu/__MSI_LOGIN__/g' -e 's/[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}/__IP__/g' "$1"; }
 PATHS=()

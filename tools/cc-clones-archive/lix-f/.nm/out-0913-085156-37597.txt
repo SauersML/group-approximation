@@ -1,7 +1,7 @@
-[job] 08:52:03 acn112 waiting for clone lock
+[job] 08:52:03 NODE waiting for clone lock
 [job] delta sync bb5b595bb..14724173b: 77 files changed
 ===== SUMMARY
-host acn112 cores 64-71 base 14724173b log /projects/standard/hsiehph/sauer354/cc_clones/lix-f/.nm/build-0913-085156-37597.log
+host NODE cores 64-71 base 14724173b log /CLUSTER/group/cc_clones/lix-f/.nm/build-0913-085156-37597.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 2562 oleans
 --- errors (first 80 lines)
 6:✖ [4581/4581] Building GroupApproximation.GGT.VanKampen.Estimating.OsinPocketPinchedTwoGonModel (12s)

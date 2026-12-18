@@ -94,25 +94,25 @@
   },
   "source_archives": [
     {
-      "path": "/projects/standard/hsiehph/sauer354/cairn-nonmf-direct-20260908/nonmf-column-source.tar",
+      "path": "/CLUSTER/group/cairn-nonmf-direct-20260908/nonmf-column-source.tar",
       "sha256": "17eee7875e2f36581a2bf290888aff7d704838721b3dfedf8966ac6317eeedbd"
     },
     {
-      "path": "/projects/standard/hsiehph/sauer354/cairn-nonmf-direct-20260908/nonmf-column-relator-overlay.tar",
+      "path": "/CLUSTER/group/cairn-nonmf-direct-20260908/nonmf-column-relator-overlay.tar",
       "sha256": "d690058177c5db2727c9e69ad3c7c90ecf13b6a27d7285876f4ab1ba3d518375"
     },
     {
-      "path": "/projects/standard/hsiehph/sauer354/cairn-nonmf-direct-20260908/nonmf-literal-column-overlay.tar",
+      "path": "/CLUSTER/group/cairn-nonmf-direct-20260908/nonmf-literal-column-overlay.tar",
       "sha256": "205e771893df6173b489751b526d7df21f7437edb3bcb900d210dfd7e5529b7d"
     }
   ],
-  "validator_remote_path": "/projects/standard/hsiehph/sauer354/cairn-nonmf-direct-20260908/tools/validate_nonmf_literal_column_20260908.py",
+  "validator_remote_path": "/CLUSTER/group/cairn-nonmf-direct-20260908/tools/validate_nonmf_literal_column_20260908.py",
   "validator_sha256": "155ff98676364344d9045e674cef9503f8f9671fea28839066178bdcf7ef2b79",
   "broader_findings_count": 1635,
   "broader_findings_by_kind": {
     "artifact": 1635
   },
-  "broader_findings_remote_path": "/projects/standard/hsiehph/sauer354/cairn-nonmf-direct-20260908/nonmf-literal-column-broader-findings-2026-09-08.json",
+  "broader_findings_remote_path": "/CLUSTER/group/cairn-nonmf-direct-20260908/nonmf-literal-column-broader-findings-2026-09-08.json",
   "broader_findings_sha256": "9eae69a24c3fe0bbc21f6268dc94670a2c378fc600da03cfdda780557456b6f4",
   "elapsed_seconds": 4.293
 }

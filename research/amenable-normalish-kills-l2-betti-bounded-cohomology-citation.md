@@ -11,7 +11,7 @@ artifacts:
 
 Citation import. The statements were read on 2026-09-13 from the arXiv e-print TeX source of Breuillard–Kalantar–Kennedy–Ozawa,
 *C*-simplicity and the unique trace property for discrete groups*, arXiv:1410.2518
-(`/scratch.global/sauer354/sk/sk-cstar-simple-2/1410_2518/main.tex`, Subsection `sec:cohomology`). Verbatim up to macros:
+(`/CLUSTER/scratch/sk/sk-cstar-simple-2/1410_2518/main.tex`, Subsection `sec:cohomology`). Verbatim up to macros:
 
 Proposition `betti` (l.626–628), introduced as "the following special case of \cite{BFS2013}*{Theorem 1.3}":
 > Let $G$ be a discrete group. If $G$ contains an amenable normalish subgroup, then $\beta_n^{(2)} = 0$ for every $n \geq 0$.

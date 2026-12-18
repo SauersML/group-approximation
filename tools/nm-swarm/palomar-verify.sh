@@ -3,9 +3,9 @@
 # Overlay = local lakefile.toml, Palomar/LIXStrongChallenge.lean, scripts/check_palomar_statement_match.sh,
 # scripts/check_palomar_submission.py over origin/main (current).  SLURM 16 cpus via dispatch.sh.
 set -uo pipefail
-NM=/private/tmp/claude-501/-Users-user-nonsofic-existence/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm
-REPO=/Users/user/nonsofic_existence
-MSI=/Users/user/msi-node/msi; SOCK=/tmp/msi-login.sock; ALIAS=__MSI_LOGIN__
+NM=/MAC/tmp/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm
+REPO=/MAC/home/nonsofic_existence
+MSI=/MAC/home/msi-node/msi; SOCK=/tmp/msi-login.sock; ALIAS=__MSI_LOGIN__
 P=/projects/standard/__MSI_GROUP__/__MSI_USER__; CLONE=$P/cc_clones/cs-endpoint
 TAG=$(date +%m%d-%H%M%S)-$$
 cd "$REPO" || exit 2

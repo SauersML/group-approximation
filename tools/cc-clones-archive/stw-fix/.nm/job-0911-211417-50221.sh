@@ -5,9 +5,9 @@
 # apply the overlay, run the transitive stale purge, build the named modules.
 # So a GREEN certifies exactly  origin/main@SHA + the overlay bytes.
 set -u
-P=/projects/standard/hsiehph/sauer354
+P=/CLUSTER/group
 export HOME=$P ELAN_HOME=$P/.elan XDG_CACHE_HOME=$P/.cache PATH=$P/.elan/bin:$PATH
-CLONE=/projects/standard/hsiehph/sauer354/cc_clones/stw-fix; TAG=0911-211417-50221; SHA=9b3ca22cb7081d4ef56e0d6603d47b3f647c634e; MODS="GroupApproximation.GGT.HullSCUnconeThin GroupApproximation.GGT.HullSCLemma44BoundedJointRespellingHullRelator GroupApproximation.GGT.HullSCBoundedImageEmbedding GroupApproximation.GGT.HullSCBoundedImageEmbeddingLeastArea GroupApproximation.GGT.RelHypOsin24PublishedHullStep GroupApproximation.GGT.RelHypProp23FromHullStep GroupApproximation.GGT.RelHypProp23FromLeastAreaLeaves"
+CLONE=/CLUSTER/group/cc_clones/stw-fix; TAG=0911-211417-50221; SHA=9b3ca22cb7081d4ef56e0d6603d47b3f647c634e; MODS="GroupApproximation.GGT.HullSCUnconeThin GroupApproximation.GGT.HullSCLemma44BoundedJointRespellingHullRelator GroupApproximation.GGT.HullSCBoundedImageEmbedding GroupApproximation.GGT.HullSCBoundedImageEmbeddingLeastArea GroupApproximation.GGT.RelHypOsin24PublishedHullStep GroupApproximation.GGT.RelHypProp23FromHullStep GroupApproximation.GGT.RelHypProp23FromLeastAreaLeaves"
 NMR=$P/nm
 LOG=$CLONE/.nm/build-$TAG.log
 export LEAN_NUM_THREADS=${NT:-8}

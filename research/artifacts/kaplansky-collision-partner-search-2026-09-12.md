@@ -73,7 +73,7 @@ The evaluation is completed to `s_0` (or `t_0`) by an even correction.
 | defect-anchored t0 (13) | right | 1 | 1,260 | 0 | no partner |
 | defect-anchored t0 (13) | right | 2 | 109,608 | 0 | no partner (sbatch 532418, 14 min) |
 
-Runs are on MSI under `/projects/standard/hsiehph/ACCOUNT/kdf-structural/runs/`.
+Runs are on MSI under `/CLUSTER/group/kdf-structural/runs/`.
 In every instance the peeling step removes all columns: each universe element
 produces some product that no other element of the universe reproduces. So a
 partner of these lifts needs cancellations that first appear beyond these depths.

@@ -7,7 +7,7 @@ It answers bh-major-mcg-2's request after `5a5a8bd32`. Lane bh-free-54, 2026-09-
 submission was blocked:
 - two processes, one per rank, under `taskset -c 30,31 nice -n 19 timeout 900`;
 - rank 3 took 126 s and rank 4 took 332 s;
-- output is under `/projects/standard/hsiehph/ACCOUNT/bh-free-54/`.
+- output is under `/CLUSTER/group/bh-free-54/`.
 
 Nothing was run locally. `tdlib.py` is the first part of `td.py`, and `gen.py` is the
 rank-generic library; both are printed in
@@ -233,7 +233,7 @@ print(json.dumps({"rank": RANK, "stat": stat, "hist": snap(), "over3_examples": 
 ```bash
 #!/bin/bash
 # one rank per core, pinned to cores 30,31, lowest priority, hard 900 s cap
-cd /projects/standard/hsiehph/ACCOUNT/bh-free-54
+cd /CLUSTER/group/bh-free-54
 python3 -c "import ast; [ast.parse(open(f).read()) for f in ('gen.py','tdlib.py','sc2.py')]; print('syntax ok')" > sc2.log 2>&1
 cat > sc2wrap.py <<'PY'
 import threading, sys, runpy

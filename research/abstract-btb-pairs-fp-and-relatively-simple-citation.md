@@ -9,7 +9,7 @@ requires: []
 
 This imports three results of Fournier-Facio--Wu--Zaremsky, *Abstract twisted
 Brin--Thompson groups*, arXiv:2603.24687v2. They were read on 2026-09-12 from the
-PDF text extracted on MSI, `/scratch.global/sauer354/bh-reviewer/2603.24687.txt`.
+PDF text extracted on MSI, `/CLUSTER/scratch/bh-reviewer/2603.24687.txt`.
 - **Theorem 3.6 (Theorem A), lines 667–670:** "Let G be a group acting on a
   non-empty set S. The abstract twisted Brin–Thompson group SV_G is relatively
   simple, with largest normal subgroup the canonical kernel SK_G."

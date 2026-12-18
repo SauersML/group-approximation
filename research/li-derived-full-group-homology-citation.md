@@ -15,7 +15,7 @@ infinite loop spaces*, arXiv:2209.08087.
   ex-verify2-groups from the PDF (`research/artifacts/ex-review2-groups-2026-09-13-part4.md`,
   §1). This lane checked them independently against the TeX e-print `Homology_TFG.tex`
   (modified 2024-11-25), read on MSI at
-  `/scratch.global/sauer354/ex/ex-fp-simple-full-group-obstruct/src/2209.08087/main.tex`.
+  `/CLUSTER/scratch/ex/ex-fp-simple-full-group-obstruct/src/2209.08087/main.tex`.
   - The check counted the shared `[section]` theorem counter, which covers theorems, lemmas,
     corollaries, propositions, remarks, definitions and examples.
   - Sections are §1 Introduction through §6 Applications.

@@ -1,7 +1,7 @@
 [job] 18:15:23 n14 waiting for clone lock
 [job] delta sync 201edadee..4310df056: 9 files changed
 ===== SUMMARY
-host n14 cores slurm base 4310df056 log /projects/standard/hsiehph/sauer354/cc_clones/lix-b/.nm/build-0913-181302-25404.log
+host n14 cores slurm base 4310df056 log /CLUSTER/group/cc_clones/lix-b/.nm/build-0913-181302-25404.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3479 oleans
 --- errors (first 80 lines)
 --- per-module

@@ -13,7 +13,7 @@ finding a head-adjacent `φ` with `φU^2 = Uφ` would then give `BS(1,2) <= nV`,
 - Two diagnostics count against a clean 2-adic hierarchy for the lead: its cyclic-tape periods, and the
   way its local-type counts drift.
 - Nothing here is established except the computations themselves. All runs were on MSI, single core,
-  at most 10 minutes each, in `/projects/standard/hsiehph/ACCOUNT/gqsrc/gq-nv-obstruct/`. Nothing was
+  at most 10 minutes each, in `/CLUSTER/group/gqsrc/gq-nv-obstruct/`. Nothing was
   run locally.
 
 ## 1. Why SMART is ternary, and what binary would need
@@ -1361,7 +1361,7 @@ int main(int argc, char **argv) {
 # rank by per-type overhead growth (single scanned start), and run the return-time test on the bounded ones.
 # Lane gq-nv-obstruct, 2026-09-18. MSI only; single core; stage argument selects one step (each <= 10 min).
 set -u
-cd /projects/standard/hsiehph/ACCOUNT/gqsrc/gq-nv-obstruct
+cd /CLUSTER/group/gqsrc/gq-nv-obstruct
 case "$1" in
   dedupe)
     cat s63/*.out | grep '^PASS' | awk '{ sig=$0; sub(/.*t:/, "", sig); if (!(sig in seen)) { seen[sig]=1; print } }' > s63_uniq.txt
@@ -1400,7 +1400,7 @@ echo ANALYZE63_DONE
 # Usage: bash rank_all.sh CHUNK        (CHUNK = 0, 1, ...; prints NOCHUNK past the end)
 #        bash rank_all.sh summary      (growth histogram over all ranked chunks; writes s63_bounded_all.txt)
 set -u
-cd /projects/standard/hsiehph/ACCOUNT/gqsrc/gq-nv-obstruct
+cd /CLUSTER/group/gqsrc/gq-nv-obstruct
 [ -s s63_all.txt ] || cat s63/*.out | grep '^PASS' > s63_all.txt
 N=$(wc -l < s63_all.txt); mkdir -p s63_rk
 if [ "$1" = summary ]; then
@@ -1427,7 +1427,7 @@ fi
 # Lane gq-nv-obstruct, 2026-09-18. MSI only; single core; each call <= 10 min.
 # Usage: bash recur_all.sh FROM        (1-based line of s63_bounded_all.txt)
 set -u
-cd /projects/standard/hsiehph/ACCOUNT/gqsrc/gq-nv-obstruct
+cd /CLUSTER/group/gqsrc/gq-nv-obstruct
 FROM=$1; i=0; S=$(date +%s); mkdir -p s63_ra
 while read -r line; do
   i=$((i + 1)); [ $i -lt $FROM ] && continue
@@ -1457,7 +1457,7 @@ echo "next=END"
 # filter: it also counts non-Y types. Lane gq-nv-obstruct, 2026-09-18. MSI only; single core; each call <= 10 min.
 # Usage: bash ygap_all.sh CHUNK | summary
 set -u
-cd /projects/standard/hsiehph/ACCOUNT/gqsrc/gq-nv-obstruct
+cd /CLUSTER/group/gqsrc/gq-nv-obstruct
 N=$(wc -l < s63_all.txt); mkdir -p s63_yg
 if [ "$1" = summary ]; then
   echo "candidates: $N  chunks done: $(grep -l YGAP_DONE s63_yg/*.out | wc -l)"
@@ -1482,7 +1482,7 @@ fi
 # Lane gq-nv-obstruct, 2026-09-18. MSI only; single core; each call <= 10 min.
 # Usage: bash recur_flat.sh FROM        (1-based line of s63_flat32m.txt; output appended to s63_recur_flat.out)
 set -u
-cd /projects/standard/hsiehph/ACCOUNT/gqsrc/gq-nv-obstruct
+cd /CLUSTER/group/gqsrc/gq-nv-obstruct
 FROM=$1; i=0; S=$(date +%s); mkdir -p s63_rf
 while read -r line; do
   i=$((i + 1)); [ $i -lt $FROM ] && continue
@@ -1512,7 +1512,7 @@ echo "next=END"
 # Lane gq-nv-obstruct, 2026-09-18. MSI only; single core; each call <= 10 min.
 # Usage: bash cert_flat.sh FROM        (1-based line of s63_undecided.txt; output appended to s63_cert_flat.out)
 set -u
-cd /projects/standard/hsiehph/ACCOUNT/gqsrc/gq-nv-obstruct
+cd /CLUSTER/group/gqsrc/gq-nv-obstruct
 [ -s s63_undecided.txt ] || grep -E 'n_mod8=\{0,\}|returns_n=\[\]' s63_recur_flat.out > s63_undecided.txt
 FROM=$1; i=0; S=$(date +%s); mkdir -p s63_cf
 while read -r line; do

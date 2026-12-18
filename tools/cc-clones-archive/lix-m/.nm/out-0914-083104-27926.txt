@@ -1,7 +1,7 @@
-[job] 08:31:20 cn1046 waiting for clone lock
+[job] 08:31:20 NODE waiting for clone lock
 [job] delta sync b1872954c..d5d1b9db7: 135 files changed
 ===== SUMMARY
-host cn1046 cores slurm base d5d1b9db7 log /projects/standard/hsiehph/sauer354/cc_clones/lix-m/.nm/build-0914-083104-27926.log
+host NODE cores slurm base d5d1b9db7 log /CLUSTER/group/cc_clones/lix-m/.nm/build-0914-083104-27926.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3526 oleans
 --- errors (first 80 lines)
 6:✖ [4672/5042] Running GroupApproximation.GGT.VanKampen.Estimating.OsinLemma94BadJunctionExclusion

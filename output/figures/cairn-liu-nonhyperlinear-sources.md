@@ -12,6 +12,6 @@ This is a focused explanatory figure, not a raw export of the entire Cairn graph
 
 The Leavitt conclusion is a proposed downstream application, not a theorem asserted by this figure. The broad conjecture on all near-idempotent bistochastic channels is deliberately omitted: Liu's claimed Kazhdan-commutant theorem does not by itself assert that broader conjecture.
 
-The installed `tools/cairn.py` provides a static-site generator, textual dependency trees, and a `preview` command for working-tree research-state differences. No diagram-export command was found in that installed version or the local `/Users/user/Cairn` checkout.
+The installed `tools/cairn.py` provides a static-site generator, textual dependency trees, and a `preview` command for working-tree research-state differences. No diagram-export command was found in that installed version or the local `/MAC/home/Cairn` checkout.
 
 The editable diagram source is `cairn-liu-nonhyperlinear.dot`. Graphviz renders the SVG and PNG versions.

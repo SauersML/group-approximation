@@ -3,7 +3,7 @@ from pathlib import Path
 import itertools, json, sys, time
 
 started=time.monotonic()
-path=Path(sys.argv[1] if len(sys.argv)>1 else '/projects/standard/hsiehph/sauer354/hrf-amplified-2026-09-20/certificates.json')
+path=Path(sys.argv[1] if len(sys.argv)>1 else '/CLUSTER/group/hrf-amplified-2026-09-20/certificates.json')
 bundle=json.loads(path.read_text())
 # Encode a+b*z as a+19*b, with z^2=4*z-1. Tables only accelerate exact arithmetic.
 ADD=[[((x%19+y%19)%19)+19*((x//19+y//19)%19) for y in range(361)] for x in range(361)]

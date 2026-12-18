@@ -5,13 +5,13 @@
 #SBATCH --mem=1G
 #SBATCH -c 1
 #SBATCH --array=0-511%16
-#SBATCH -o /scratch.global/sauer354/zds/search/n22/n22.%A_%a.log
+#SBATCH -o /CLUSTER/scratch/zds/search/n22/n22.%A_%a.log
 #SBATCH --dependency=afterany:603674
 # zds on the connected triangle-free cubic graphs with 22 vertices: shard i of 512 by geng res/mod.
 # zds22 and zds22.c are copies of zds20 and zds20.c from n20/; every shard prints their md5.
 SIF=/common/software/install/bundle/images/REGISTRY_HOST/shpc_module_library/sagemath/10.7/REGISTRY_HOST-shpc_module_library-sagemath-10.7-sha256:ea6b3bd2762c322e36841aaffe64ecad83d8969a2576d2b5165f79af3bbcdd17.sif
 module load singularity 2>/dev/null
-cd /scratch.global/sauer354/zds/search/n22 || exit 1
+cd /CLUSTER/scratch/zds/search/n22 || exit 1
 OPTS="-c 1000 -cl 64000 -pw 4 8"
 i=$SLURM_ARRAY_TASK_ID
 md5sum zds22 zds22.c "$0"

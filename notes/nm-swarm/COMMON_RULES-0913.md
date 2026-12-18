@@ -1,7 +1,7 @@
 # COMMON RULES — non-MF every-line unconditional swarm (third campaign; lead = the coordinator session, 2026-09-13)
 
-NM = /private/tmp/claude-501/-Users-user-nonsofic-existence/0a930a1d-0cf3-4aa0-b91a-b8bfce7d68c7/scratchpad/nm
-Repo = /Users/user/nonsofic_existence (SHARED working tree; other lanes and sessions edit it concurrently)
+NM = /MAC/tmp/0a930a1d-0cf3-4aa0-b91a-b8bfce7d68c7/scratchpad/nm
+Repo = /MAC/home/nonsofic_existence (SHARED working tree; other lanes and sessions edit it concurrently)
 Manuscript = `non_mf_groups_exist.tex` at origin/main (2022 lines). ONLY this paper.
 Roster and per-lane targets: `$NM/ROSTER.md` (read your own `## <lane>` section and the whole "Walls" table).
 
@@ -84,12 +84,12 @@ Roster and per-lane targets: `$NM/ROSTER.md` (read your own `## <lane>` section 
 11. No `sorry`, `axiom`, `native_decide`, `opaque` for math, `unsafe`, `implemented_by`.  Put
     `#audit_closed_axioms <decl>` (from `GroupApproximation.Meta.AxiomGuard`) after each endpoint and
     every `manuscriptSentence_*` theorem; the module's closing audit block must list every endpoint.
-12. Read `/Users/user/.claude/projects/-Users-user-nonsofic-existence/memory/MEMORY.md` ("Lean gotchas")
+12. Read `/MAC/home/.claude/projects/MAC-PROJECT/memory/MEMORY.md` ("Lean gotchas")
     and open the linked file for any trap you hit.  Mathlib is PINNED at 81a5d257 (lake-manifest,
-    tag v4.32.0).  The local repo `/Users/user/mathlib4` is checked out at a DIFFERENT commit (8eb5ccdf):
+    tag v4.32.0).  The local repo `/MAC/home/mathlib4` is checked out at a DIFFERENT commit (8eb5ccdf):
     never trust `rg` over its working tree.  Check names AT THE PIN:
-    `git -C /Users/user/mathlib4 grep -n '<pat>' 81a5d257 -- Mathlib` and
-    `git -C /Users/user/mathlib4 show 81a5d257:Mathlib/<path>`; never checkout/fetch there.
+    `git -C /MAC/home/mathlib4 grep -n '<pat>' 81a5d257 -- Mathlib` and
+    `git -C /MAC/home/mathlib4 show 81a5d257:Mathlib/<path>`; never checkout/fetch there.
     At the pin `ContinuousLinearMap.{mul,smul,sum,one,zero,sub}_apply` are deprecated aliases (errors
     under warningAsError): use `mul_apply_eq_comp`, `smul_apply`, `sum_apply`, `one_apply_eq_self`, ...
 13. Big developments: many small modules (≤ ~600 lines), each probed and landed as soon as green.
@@ -151,7 +151,7 @@ Roster and per-lane targets: `$NM/ROSTER.md` (read your own `## <lane>` section 
   `notes/lix-stronger-lane-reports/<lane>.md`) after every edit. Never put MSI user/host/group paths in landed files.
 - NO CLOBBERING (nmland enforces): a path whose origin version was changed by anyone but you after your copy was
   made is REFUSED. Then `git show origin/main:<path>`, merge their change into your copy, and re-land with
-  `NM_BASE=$(git -C /Users/user/nonsofic_existence rev-parse origin/main)`. Never force, never overwrite peer work,
+  `NM_BASE=$(git -C /MAC/home/nonsofic_existence rev-parse origin/main)`. Never force, never overwrite peer work,
   never land a file you do not own (ask the lead).
 
 ## 20. USER ORDER 21:45: "agents dont need their unique compute ... we dont need to compile same code a billion
@@ -163,7 +163,7 @@ Roster and per-lane targets: `$NM/ROSTER.md` (read your own `## <lane>` section 
 - Probe ONLY the modules you changed since your last green, batched into one probe. Never re-probe unchanged
   files; never add peers' already-compiled modules to your overlay "for evidence"; no speculative or duplicate
   probes; no waiter loops that resubmit jobs; kill your own stale waiters/jobs. `NM_CPUS` stays 8.
-- Model tests: seconds, on acn112, never a SLURM job unless the lead approves.
+- Model tests: seconds, on NODE, never a SLURM job unless the lead approves.
 
 ## 19. Fleet traps collected 09-11 evening
 - `map_sub`/`map_mul` on a `→+*` into a heavy corona type can time out in AddMonoidHomClass search even with

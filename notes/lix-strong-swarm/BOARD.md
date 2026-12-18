@@ -15,7 +15,7 @@ States:
 
 | probe | base | modules | result |
 |---|---|---|---|
-| lx-integrator 0912-100606-67380 (cs-endpoint, acn112 cores 64-71) | `4c343e664` | `ProblemLIXStrongAssemblyHalves`, `LIXLemmaTwoGenTwo`, `LIXStepDGenReal`, `LIXKGenOfStepC` | PROBE GREEN, 9456 jobs; purge 0; no module rebuilt, all four restored from the trace or cache with the same input hash, so the consumer tops are consistent at that base |
+| lx-integrator 0912-100606-67380 (cs-endpoint, NODE cores 64-71) | `4c343e664` | `ProblemLIXStrongAssemblyHalves`, `LIXLemmaTwoGenTwo`, `LIXStepDGenReal`, `LIXKGenOfStepC` | PROBE GREEN, 9456 jobs; purge 0; no module rebuilt, all four restored from the trace or cache with the same input hash, so the consumer tops are consistent at that base |
 
 ## D1: `NinetyNineProblems.lemmaTwoHoldsAtPowers (n) (hn : 2 ≤ n) : LemmaTwoHoldsAtPowers n`
 
@@ -120,7 +120,7 @@ The same-fact pairs among them:
 | `topChernClass_ne_zero_odd_iso` / `topChernClass_ne_zero_odd_local_of_iso` | `ThomStepCOddIso`, `ThomStepCOddLocal` | lx-stepcK-agree |
 | `LIX.Gen.matEval_fromBlocks`, `reindex_conjTranspose`, `reindex_mul` / the rank-two `LIX.*` | `LIXCor4PowersStage`, `LIXLemmaSixCor4` | lx-endpoint |
 
-The scanner is `lixs/remote/lix_dupscan.py` in session 39213f46's scratchpad; its MSI copy is `/projects/standard/hsiehph/ACCOUNT/lixs/`.
+The scanner is `lixs/remote/lix_dupscan.py` in session 39213f46's scratchpad; its MSI copy is `/CLUSTER/group/lixs/`.
 
 ## Root wiring
 

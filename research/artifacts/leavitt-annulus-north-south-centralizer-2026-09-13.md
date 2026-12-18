@@ -139,7 +139,7 @@ near the second attractor.
   has no analogue.
 - No argument covering these units is known.
 
-## 7. Exact check (MSI, `annulus_test.py` in `/projects/standard/hsiehph/ACCOUNT/ex/ex2-q34-commuting-units/`)
+## 7. Exact check (MSI, `annulus_test.py` in `/CLUSTER/group/ex/ex2-q34-commuting-units/`)
 
 For `u = c`, `c (1 + S[100]T[101])` and `c (1 + S[100]T[1011])`, the script verifies the four identities
 `u s_0 = S[00]`, `T[00] u = t_0`, `u^(-1) s_1 = S[11]` and `T[11] u^(-1) = t_1`. So N1 and N2 hold with

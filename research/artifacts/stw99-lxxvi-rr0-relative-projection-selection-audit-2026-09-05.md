@@ -336,4 +336,4 @@ route and the updated LXI documentation: 22 claims and 21 routes.
 The compact-left claim derives `ESTABLISHED`; the LXXVI and LXI roots
 remain open. These checks validate graph structure, not mathematics.
 Logs are `relative-check.log` and `relative-preview.log` in
-`/projects/standard/hsiehph/ACCOUNT/stw79-cairn-check-20260904/cu-all-base-scope-20260905`.
+`/CLUSTER/group/stw79-cairn-check-20260904/cu-all-base-scope-20260905`.

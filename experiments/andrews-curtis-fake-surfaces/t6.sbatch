@@ -1,15 +1,15 @@
 #!/bin/bash
 #SBATCH --job-name=ac-fs-t6
 #SBATCH --partition=agsmall
-#SBATCH --account=hsiehph
+#SBATCH --account=GROUP
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=48
 #SBATCH --mem=24G
 #SBATCH --time=10:00:00
-#SBATCH --output=/scratch.global/sauer354/hl-andrews-curtis/fs/t6-%j.log
+#SBATCH --output=/CLUSTER/scratch/hl-andrews-curtis/fs/t6-%j.log
 set -euo pipefail
-D=/scratch.global/sauer354/hl-andrews-curtis/fs
+D=/CLUSTER/scratch/hl-andrews-curtis/fs
 cd $D
 g++ -O3 -march=native -std=c++17 -fopenmp -o fsenum6 fsenum.cpp
 export OMP_NUM_THREADS=48

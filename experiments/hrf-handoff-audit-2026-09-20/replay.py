@@ -21,7 +21,7 @@ def main():
     parser.add_argument('--revision', required=True)
     args = parser.parse_args()
     root = args.root.resolve(strict=True)
-    if not str(root).startswith('/projects/standard/hsiehph/sauer354/'):
+    if not str(root).startswith('/CLUSTER/group/'):
         parser.error('replay root must be the task-owned MSI shared-storage export')
     checks = [
         ('hrf-wave4-four-generator-2026-09-20', 'verify_finite_witness.py',

@@ -1,5 +1,5 @@
 purged 3 stale artifact sets (source-newer=2, import-newer=1) of 2485 oleans
-[palomar] acn91 threads=16 base=63eeb5e54fa6c0d5ca2ec8d4c4361e29eba20f1d
+[palomar] NODE threads=16 base=63eeb5e54fa6c0d5ca2ec8d4c4361e29eba20f1d
 === STEP build: lake build PalomarLIXChallenge PalomarLIXSolution PalomarLIXStrongChallenge PalomarLIXStrongSolution
 ⚠ [3209/3393] Replayed Palomar.LIXChallenge
 warning: Palomar/LIXChallenge.lean:94:8: declaration uses `sorry`
@@ -31045,7 +31045,7 @@ type:
                         ⋯ ⋯ ⋯ →
                       @Dvd.dvd.{0} Nat Nat.instDvd N k)))))
 === STEP stmt-strong-solution rc=0
-=== STEP submission-selftest: /projects/standard/hsiehph/sauer354/params-venv/bin/python3 scripts/check_palomar_submission.py --self-test
+=== STEP submission-selftest: /CLUSTER/group/params-venv/bin/python3 scripts/check_palomar_submission.py --self-test
 palomar: NOTE -- Palomar/comparator-lix-strong.json is pending, so its theorems are deliberately absent from status.main_results
 self-test: clean copy has no findings (NOTE lines are advisory)
 ::error::[palomar] Palomar/comparator-lix.json: Palomar/LIXChallenge.lean is 1323 lines; the hard cap is 1000
@@ -31105,7 +31105,7 @@ palomar: NOTE -- Palomar/comparator-lix-strong.json is pending, so its theorems 
 self-test: LIX result dropped from the metadata -> reported
 palomar self-test: clean tree has no findings, 18 planted defects each reported, 0 YAML-dependent calibration(s) skipped
 === STEP submission-selftest rc=0
-=== STEP submission: /projects/standard/hsiehph/sauer354/params-venv/bin/python3 scripts/check_palomar_submission.py
+=== STEP submission: /CLUSTER/group/params-venv/bin/python3 scripts/check_palomar_submission.py
 ::error::[palomar] could not read the git index, so submodules could not be checked; that is the same as their being there
 palomar: NOTE -- Palomar/comparator-lix-strong.json is pending, so its theorems are deliberately absent from status.main_results
 palomar: 1 finding(s)

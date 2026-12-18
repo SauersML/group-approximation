@@ -1,7 +1,7 @@
 Traceback (most recent call last):
-  File "/projects/standard/hsiehph/sauer354/nonsofic_existence/experiments/sl3_projective_cellular_saturated_reduce.py", line 194, in <module>
+  File "/CLUSTER/group/nonsofic_existence/experiments/sl3_projective_cellular_saturated_reduce.py", line 194, in <module>
     main()
-  File "/projects/standard/hsiehph/sauer354/nonsofic_existence/experiments/sl3_projective_cellular_saturated_reduce.py", line 128, in main
+  File "/CLUSTER/group/nonsofic_existence/experiments/sl3_projective_cellular_saturated_reduce.py", line 128, in main
     reduced_basis = saturated_basis.LLL(delta=0.99)
                     ^^^^^^^^^^^^^^^^^^^
   File "sage/structure/element.pyx", line 495, in sage.structure.element.Element.__getattr__

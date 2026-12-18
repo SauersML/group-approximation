@@ -109,4 +109,4 @@ Papers searched by keyword, with the relevant passages read (none in full): arXi
 - The books of Brown and Ozawa and of Halmos were not opened. See above for how the first was checked; Halmos' theorem I used as I know it.
 - Lemmas (FI), (LS), (S2) behind the Goursat reduction.
 - OpenAlex counts ten papers citing arXiv:2401.04945 but listed nine; I do not know the tenth.
-- The scripts `check1.py`, `check2.py` and `conv.py` in `/private/tmp/claude-501/s/344828036201/scratchpad/work/ref2-dl/` are sanity checks, not proofs.
+- The scripts `check1.py`, `check2.py` and `conv.py` in `/MAC/tmp/s/344828036201/scratchpad/work/ref2-dl/` are sanity checks, not proofs.

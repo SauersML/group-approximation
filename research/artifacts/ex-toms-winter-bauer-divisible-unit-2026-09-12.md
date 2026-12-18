@@ -30,7 +30,7 @@ support-gap and W*-bundle nodes landed earlier on 2026-09-12.
 ## Sources and what was read
 
 - **Ozawa.** N. Ozawa, *Dixmier approximation and symmetric amenability for C*-algebras*,
-  arXiv:1304.3523. MSI copy `/projects/standard/hsiehph/ACCOUNT/lit/tw-bundle-hunter/1304.3523.txt`.
+  arXiv:1304.3523. MSI copy `/CLUSTER/group/lit/tw-bundle-hunter/1304.3523.txt`.
   - Lines 100–182. The uniform 2-norm `‖a‖_{2,S} = sup_{τ∈S} τ(a*a)^{1/2}`. The completion
     `A^u`, "the C*-algebra of the norm-bounded uniform 2-norm Cauchy sequences, modulo the
     ideal of the uniform 2-norm null sequences". `N = (⊕_{τ∈S} π_τ)(A)''`, the center-valued

@@ -11,7 +11,7 @@ Citation import, not a reproof.
 
 P.-E. Caprace, M. Conder, M. Kaluba, S. Witzel, *Hyperbolic generalized triangle groups, property (T)
 and finite simple quotients*, arXiv:2011.09276. Read on 2026-09-13 (lane ex2-triangle-persistence) from
-the ghostscript extraction on MSI, `/scratch.global/sauer354/hs-cand/cckw2.txt`, lines 772–820.
+the ghostscript extraction on MSI, `/CLUSTER/scratch/hs-cand/cckw2.txt`, lines 772–820.
 
 Verbatim, with subscripts flattened by the extraction:
 - "Theorem 3.1. Let G(T) = (X_i, A_i; ϕ_{i;i±1}) be a triangle of groups with trivial face group and let

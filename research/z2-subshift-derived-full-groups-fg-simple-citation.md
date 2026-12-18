@@ -9,7 +9,7 @@ artifacts:
   - research/artifacts/fp-simple-amenable-z2-sft-2026-09-12.md
 ---
 
-**Citation import.** Read on 2026-09-12 from arXiv TeX sources on MSI (`/scratch.global/sauer354/fpsz2/src/`).
+**Citation import.** Read on 2026-09-12 from arXiv TeX sources on MSI (`/CLUSTER/scratch/fpsz2/src/`).
 
 - **M. Chornyi, K. Juschenko, V. Nekrashevych, *On topological full groups of `Z^d`-actions*, arXiv:1602.04255.**
   - Theorem `main` (lines 81–84): "Consider a minimal faithful action of `Z^d` on a Cantor set conjugate to the action on a closed `Z^d`-invariant subset of `A^{Z^d}` for some finite alphabet `A`. Then the commutator subgroup of the topological full group `[[Z^d]]` is finitely generated."

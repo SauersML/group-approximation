@@ -1,7 +1,7 @@
 {
   "date": "2026-09-08",
   "scope": "Four manually audited proof families and their frontier integration. Cairn validates graph structure and dependency closure; this is not Lean verification or a proof of a non-hyperlinear or nonsurjunctive group.",
-  "execution": "MSI acn112, existing isolated source cache under /projects/standard/hsiehph/sauer354/cairn-goal-20260908/full. One process at a time; check and preview each have a 45-second timeout. No local program execution or builds.",
+  "execution": "MSI NODE, existing isolated source cache under /CLUSTER/group/cairn-goal-20260908/full. One process at a time; check and preview each have a 45-second timeout. No local program execution or builds.",
   "comparison_baseline": "312939c7ad115a6b5b3dbacfda597f354d742e42",
   "committed_source_overlay": "e4737459423fe4fb7c3cb97b35f953bc17d7d307",
   "check": {

@@ -4,8 +4,8 @@
 #SBATCH -t 01:30:00
 #SBATCH --mem=8G
 #SBATCH -c 1
-#SBATCH -o /scratch.global/sauer354/hl-kl-counterexample/pilot.%j.log
-cd /scratch.global/sauer354/hl-kl-counterexample || exit 1
+#SBATCH -o /CLUSTER/scratch/hl-kl-counterexample/pilot.%j.log
+cd /CLUSTER/scratch/hl-kl-counterexample || exit 1
 md5sum certify.py vgroup.py
 awk 'NR%283==1' survivors67.txt > pilot_in.txt
 wc -l pilot_in.txt

@@ -1,7 +1,7 @@
-[job] 19:18:14 acn112 waiting for clone lock
+[job] 19:18:14 NODE waiting for clone lock
 [job] delta sync 217332545..d7c85d207: 1 files changed
 ===== SUMMARY
-host acn112 cores 72-79 base d7c85d207 log /projects/standard/hsiehph/sauer354/cc_clones/lix-l/.nm/build-0913-191806-68334.log
+host NODE cores 72-79 base d7c85d207 log /CLUSTER/group/cc_clones/lix-l/.nm/build-0913-191806-68334.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3731 oleans
 --- errors (first 80 lines)
 3:✖ [1035/1087] Running Mathlib.Data.Real.Irrational

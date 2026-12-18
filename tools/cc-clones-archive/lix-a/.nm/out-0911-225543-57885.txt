@@ -1,7 +1,7 @@
-[job] 22:59:48 acn34 waiting for clone lock
+[job] 22:59:48 NODE waiting for clone lock
 [job] delta sync a04e741f2..b6d871308: 0 files changed
 ===== SUMMARY
-host acn34 cores slurm base b6d871308 log /projects/standard/hsiehph/sauer354/cc_clones/lix-a/.nm/build-0911-225543-57885.log
+host NODE cores slurm base b6d871308 log /CLUSTER/group/cc_clones/lix-a/.nm/build-0911-225543-57885.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 2130 oleans
 --- errors (first 80 lines)
 --- per-module

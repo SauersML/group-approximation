@@ -1,7 +1,7 @@
-[job] 17:17:24 acn112 waiting for clone lock
+[job] 17:17:24 NODE waiting for clone lock
 [job] delta sync cb5b195c8..09259036f: 15 files changed
 ===== SUMMARY
-host acn112 cores 64-71 base 09259036f log /projects/standard/hsiehph/sauer354/cc_clones/stw-fix/.nm/build-0913-171715-24952.log
+host NODE cores 64-71 base 09259036f log /CLUSTER/group/cc_clones/stw-fix/.nm/build-0913-171715-24952.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4595 oleans
 --- errors (first 80 lines)
 --- per-module

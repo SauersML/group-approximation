@@ -12,7 +12,7 @@ artifacts:
 Source: H. Matui, *Topological full groups of one-sided shifts of finite type*,
 arXiv:1210.5800 (J. reine angew. Math. 705 (2015)). The TeX e-print
 `tfgossftarXiv.tex` was fetched on MSI into
-`/scratch.global/sauer354/hl-bh-groupoid-embedding/src/matui/` on 2026-09-13.
+`/CLUSTER/scratch/hl-bh-groupoid-embedding/src/matui/` on 2026-09-13.
 Quotes are verbatim; line numbers refer to that file.
 
 - **Setting** (Subsection "The Haagerup property", l.2054–2058): "As in Section

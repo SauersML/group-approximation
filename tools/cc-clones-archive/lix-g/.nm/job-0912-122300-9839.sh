@@ -5,9 +5,9 @@
 # apply the overlay, run the transitive stale purge, build the named modules.
 # So a GREEN certifies exactly  origin/main@SHA + the overlay bytes.
 set -u
-P=/projects/standard/hsiehph/sauer354
+P=/CLUSTER/group
 export HOME=$P ELAN_HOME=$P/.elan XDG_CACHE_HOME=$P/.cache PATH=$P/.elan/bin:$PATH
-CLONE=/projects/standard/hsiehph/sauer354/cc_clones/lix-g; TAG=0912-122300-9839; SHA=4119ef053776411a558bdf8e86a639c5a7e066cf; MODS="GroupApproximation.CharClass.OddPTotalGrading GroupApproximation.CharClass.OddPTotalPackagingDefs GroupApproximation.CharClass.OddPTotalPackagingGood GroupApproximation.CharClass.OddPTotalPackagingExpand GroupApproximation.CharClass.OddPTotalPackagingCartan GroupApproximation.CharClass.OddPTotalPackagingMulSingle GroupApproximation.CharClass.OddPTotalPackaging GroupApproximation.CharClass.OddPTotalProducer GroupApproximation.CharClass.OddPTotalBadTwo"
+CLONE=/CLUSTER/group/cc_clones/lix-g; TAG=0912-122300-9839; SHA=4119ef053776411a558bdf8e86a639c5a7e066cf; MODS="GroupApproximation.CharClass.OddPTotalGrading GroupApproximation.CharClass.OddPTotalPackagingDefs GroupApproximation.CharClass.OddPTotalPackagingGood GroupApproximation.CharClass.OddPTotalPackagingExpand GroupApproximation.CharClass.OddPTotalPackagingCartan GroupApproximation.CharClass.OddPTotalPackagingMulSingle GroupApproximation.CharClass.OddPTotalPackaging GroupApproximation.CharClass.OddPTotalProducer GroupApproximation.CharClass.OddPTotalBadTwo"
 NMR=$P/nm
 LOG=$CLONE/.nm/build-$TAG.log
 export LEAN_NUM_THREADS=${NT:-8}

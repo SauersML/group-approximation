@@ -13,7 +13,7 @@ Literature import.
 - **Source.** M. Ershov, *Golod–Shafarevich groups: a survey*, arXiv:1206.0490 (Internat. J.
   Algebra Comput. 22 (2012)).
 - **Copy read.** TeX source `main.tex`, fetched on MSI on 2026-09-14 under
-  `/scratch.global/sauer354/hl-fp-intermediate-growth/src/1206.0490/`.
+  `/CLUSTER/scratch/hl-fp-intermediate-growth/src/1206.0490/`.
 - **Pins.** Verbatim pins are in `research/artifacts/hl-fp-intermediate-growth-2026-09-14.md`.
 
 **Item 1** is Theorem `GS_strong`(b) (l.1078–1081): "Let $\Gamma=\la X|R \ra $ be a finitely

@@ -9,7 +9,7 @@ distinct_from:
 ---
 
 **ESTABLISHED (referee bh-ref-d, 2026-09-19).** No priority claimed. Sources were read as arXiv LaTeX
-e-prints on MSI (`/projects/standard/hsiehph/ACCOUNT/refs/`):
+e-prints on MSI (`/CLUSTER/group/refs/`):
 - Exel–Pardo, arXiv:1409.1107, section "The Hausdorff property", Def. `EssFree`;
 - Li, arXiv:2110.04505v2, l.1454 (F), l.2332 (Inv), l.2372 (`ex:ZS`);
 - Matui, arXiv:1210.5800v3, the subsection "Purely infinite groupoids" and Thm `simple2`.

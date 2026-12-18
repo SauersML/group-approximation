@@ -10,7 +10,7 @@ requires: []
 **Source read 2026-09-13.**  J. Gabe and G. Szabó, *The dynamical
 Kirchberg–Phillips theorem*, arXiv:2205.04933v3 (16 Aug 2023), Acta Math. 232.
 Read from the ghostscript text extraction on MSI
-(`/scratch.global/sauer354/ex/ex-uct-detection-phantom/2205.04933.sq3`,
+(`/CLUSTER/scratch/ex/ex-uct-detection-phantom/2205.04933.sq3`,
 lines 3012–3087 and 3230–3242).  Subscripts were flattened by the
 extraction and are restored below.
 

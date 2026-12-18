@@ -11,7 +11,7 @@ artifacts:
 
 Literature import. R. Preusser, "On general linear groups over exchange rings", arXiv:1912.11386v1 (23 Dec 2019).
 
-The PDF was fetched with curl on MSI (`/scratch.global/sauer354/sk/sk-stable-rank-a/a1912.11386.pdf`, 138001 bytes)
+The PDF was fetched with curl on MSI (`/CLUSTER/scratch/sk/sk-stable-rank-a/a1912.11386.pdf`, 138001 bytes)
 and its text extracted with ghostscript `txtwrite`. The following are quoted from the extraction:
 - the statements of Theorems 1, 2 and 3 (p. 1-2, extraction lines 40-52);
 - the definition of `C_n(R,I)` (§3, extraction lines 136-138).

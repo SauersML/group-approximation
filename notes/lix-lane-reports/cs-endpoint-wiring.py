@@ -9,7 +9,7 @@ topologically ordered list of the modules the root does not yet import.
 import os, re, sys
 from collections import defaultdict
 
-ROOT = "/Users/user/nonsofic_existence"
+ROOT = "/MAC/home/nonsofic_existence"
 PKG = "GroupApproximation"
 IMP = re.compile(r"^\s*import\s+([A-Za-z0-9_.]+)")
 

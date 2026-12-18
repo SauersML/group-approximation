@@ -5,7 +5,7 @@ for commit 5a2a793cd and the artifact
 `research/artifacts/rokhlin-entropy-self-copy-dichotomy-2026-09-12.md`.
 Every statement imported from Seward II was compared with the PDF text
 (arXiv:1501.03367v4, ghostscript extraction, MSI
-`/projects/standard/hsiehph/ACCOUNT/scratch-gpos/k2.txt`). This includes
+`/CLUSTER/group/scratch-gpos/k2.txt`). This includes
 the full proof of Theorem 6.7 (text lines 1558-1665). Nothing here is
 Lean-verified.
 

@@ -51,7 +51,7 @@ of i-cells, and K̃ the universal cover with its free cocompact G-action.
 
 **Sources.** W. Lück, *L²-Invariants from the Algebraic Point of View*, arXiv:math/0310489.
 The e-print TeX `ltwoalg.tex` was read on MSI on 2026-09-14
-(`/scratch.global/sauer354/ideas-topology/src/luck/`). Statements are verbatim up to macros.
+(`/CLUSTER/scratch/ideas-topology/src/luck/`). Statements are verbatim up to macros.
 
 - **Groups** (Definition "L²-Betti numbers of groups", l.1176–1182):
   b_p^(2)(G) := b_p^(2)(EG, N(G)).

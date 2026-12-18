@@ -89,7 +89,7 @@ above. No such obstruction is proved.
 4. *Controls.* `u = 1` gives the center `F_2`. The flip `u = s_00 t_00 + s_10 t_01 + s_01 t_10 + s_11 t_11`
    gives `rho_u = phi`. Under `R ≅ M_2(R)`, `phi(R)` is the diagonal, so `C_u = M_2(F_2) = span{ s_i t_j }`.
 
-**Exact screen (MSI, `relcomm.py` in `/projects/standard/hsiehph/ACCOUNT/ex/ex2-q34-commuting-units/`).**
+**Exact screen (MSI, `relcomm.py` in `/CLUSTER/group/ex/ex2-q34-commuting-units/`).**
 `dim(C_u ∩ R_N)` was computed by linear algebra for `N = 1, 2, 3`.
 - Controls: `1`, the Thompson units `A` (north--south) and `C`, and the transvection words `X`, `Z`, `XY`,
   `ZR` give `1` at every `N <= 4`, and the flip gives `4`.

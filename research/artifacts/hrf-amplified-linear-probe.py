@@ -4,8 +4,8 @@ from pathlib import Path
 import json, itertools, time
 
 started=time.monotonic()
-out=Path('/projects/standard/hsiehph/sauer354/hrf-amplified-2026-09-20')
-data=json.loads(Path('/projects/standard/hsiehph/sauer354/hrf-breakthrough-2026-09-20-sym4/input.json').read_text())
+out=Path('/CLUSTER/group/hrf-amplified-2026-09-20')
+data=json.loads(Path('/CLUSTER/group/hrf-breakthrough-2026-09-20-sym4/input.json').read_text())
 F=GF(19); P=PolynomialRing(F,'t'); t=P.gen()
 k=GF(361,name='z',modulus=t*t-4*t+1); z=k.gen()
 def decode(X):

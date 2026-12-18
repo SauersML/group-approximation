@@ -8,7 +8,7 @@ requires: []
 ---
 
 Sources, fetched as arXiv TeX on MSI under
-`/scratch.global/sauer354/hl-nh-local-colimit/src/`:
+`/CLUSTER/scratch/hl-nh-local-colimit/src/`:
 
 1. N. Petrosyan and T. Prytula, *Bestvina complex for group actions with a
    strict fundamental domain*, arXiv:1712.07606. Definitions, source line 307:

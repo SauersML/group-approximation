@@ -5,10 +5,10 @@
 #SBATCH --time=02:00:00
 #SBATCH --mem=16G
 #SBATCH --cpus-per-task=1
-#SBATCH --output=/projects/standard/hsiehph/sauer354/nonsofic_existence/msi-d4-three-oom%a-%A.out
+#SBATCH --output=/CLUSTER/group/nonsofic_existence/msi-d4-three-oom%a-%A.out
 
 set -euo pipefail
-cd /projects/standard/hsiehph/sauer354/nonsofic_existence
+cd /CLUSTER/group/nonsofic_existence
 
 if (( SLURM_ARRAY_TASK_ID == 0 )); then
   carrier=293

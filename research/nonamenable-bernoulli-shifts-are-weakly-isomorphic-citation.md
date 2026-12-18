@@ -9,7 +9,7 @@ requires: []
 
 L. Bowen, *Finitary random interlacements and the Gaboriau–Lyons problem*, arXiv:1707.09573v4 (5 Mar 2019).
 Read on 2026-09-13 from the PDF text extracted with ghostscript on MSI
-(`/scratch.global/sauer354/ex/ex-bernoulli-rokhlin-complete/1707.09573.txt`), Section 1.1.2. Verbatim:
+(`/CLUSTER/scratch/ex/ex-bernoulli-rokhlin-complete/1707.09573.txt`), Section 1.1.2. Verbatim:
 
 - "An action Γ↷(X,µ) factors onto another action Γ↷(Y,ν) if there is a Γ-equivariant measurable map
   Φ : X → Y with ν = µ∘Φ^−1. Two actions are weakly isomorphic if they factor onto each other."

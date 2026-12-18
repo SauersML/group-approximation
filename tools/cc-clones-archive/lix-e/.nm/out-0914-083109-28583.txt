@@ -1,7 +1,7 @@
-[job] 08:31:20 cn1046 waiting for clone lock
+[job] 08:31:20 NODE waiting for clone lock
 [job] delta sync 1fccc02b3..d5d1b9db7: 9 files changed
 ===== SUMMARY
-host cn1046 cores slurm base d5d1b9db7 log /projects/standard/hsiehph/sauer354/cc_clones/lix-e/.nm/build-0914-083109-28583.log
+host NODE cores slurm base d5d1b9db7 log /CLUSTER/group/cc_clones/lix-e/.nm/build-0914-083109-28583.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4357 oleans
 --- errors (first 80 lines)
 15:✖ [3057/3058] Building GroupApproximation.Analysis.OperatorSystemChoiFunctional (12s)

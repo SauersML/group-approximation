@@ -13,7 +13,7 @@ noncommutative universal lattices*, arXiv:0809.4095v2 (21 Dec 2009), and Invent.
 were checked through Crossref on 2026-09-13.
 
 Read from the arXiv e-print TeX source `EL_n0909.tex` on MSI
-(`/scratch.global/sauer354/fcah/src/EL_n0909.tex`, the file used by
+(`/CLUSTER/scratch/fcah/src/EL_n0909.tex`, the file used by
 `elementary-groups-over-fg-rings-property-t-citation`). The passages are in the section
 "Property $(T)$ for $EL_n(R)$", subsection "Proof of Theorem~\ref{thm:main}".
 

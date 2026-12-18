@@ -2,9 +2,9 @@
 
 ## The run
 
-- One approved direct run on acn112 through the msi wrapper, as `taskset -c 30,31 nice -n 19 timeout 900`.
+- One approved direct run on NODE through the msi wrapper, as `taskset -c 30,31 nice -n 19 timeout 900`.
   It took 65 s, with `rc=0`.
-- Output is in `/projects/standard/hsiehph/ACCOUNT/bh-finf-hyp/defectclass.{out,json}`.
+- Output is in `/CLUSTER/group/bh-finf-hyp/defectclass.{out,json}`.
 - The script `defectclass.py` is below. Nothing ran locally.
 
 ## Result

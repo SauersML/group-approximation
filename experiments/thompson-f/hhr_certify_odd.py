@@ -1,8 +1,8 @@
 import json, math, sys
-sys.path.insert(0, "/scratch.global/sauer354/thompson-f-cogrowth")
+sys.path.insert(0, "/CLUSTER/scratch/thompson-f-cogrowth")
 from fractions import Fraction
 import cogrowth_exact as ce
-d = json.load(open("/scratch.global/sauer354/thompson-f-cogrowth/hhr_certify.json"))
+d = json.load(open("/CLUSTER/scratch/thompson-f-cogrowth/hhr_certify.json"))
 ours = [1, 4, 28, 232, 2092, 19884, 196096, 1988452, 20612364, 217561120, 2331456068,
         25311956784, 277937245744, 3082543843552, 34493827011868, 389093033592912]
 c2 = ours + d["hhr_c2_16_to_24"]

@@ -33,7 +33,7 @@ Let `A = G'` and `Q = G/A`.
 **(b) Linearity (citation).** B. A. F. Wehrfritz, *Faithful representations of
 finitely generated metabelian groups*, Canad. J. Math. 27 (6) (1975), 1355--1360,
 doi:10.4153/CJM-1975-138-0. On 2026-09-12 the PDF was downloaded from Cambridge
-Core on MSI (`/scratch.global/sauer354/bhmeta/wehrfritz1975.pdf`) and read page by
+Core on MSI (`/CLUSTER/scratch/bhmeta/wehrfritz1975.pdf`) and read page by
 page. Verbatim:
 
 - **§1, opening sentence:** "In [3] Remeslennikov proves that a finitely generated

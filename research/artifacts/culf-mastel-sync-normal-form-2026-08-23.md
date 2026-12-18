@@ -3,7 +3,7 @@
 Source: Culf--Mastel, *RE-completeness of entangled constraint satisfaction
 problems*, arXiv:2410.21223v2, especially Definition 3.3, Theorem 7.31,
 Proposition 8.9, Theorem 8.10, and Corollary 4.18.  The supplied source PDF
-`/Users/user/Downloads/2410.21223v2.pdf` was checked directly and has SHA-256
+`/MAC/home/Downloads/2410.21223v2.pdf` was checked directly and has SHA-256
 `a7e05579303893acb2b4d84e0c8020cb1e9d2fbe43bdc56d9e3af3447378ab98`.
 The supplied integration archive has SHA-256
 `4d43cbdb0ac679896497d423fc0ccabf73d2f632614445c33e8eddd162daeb67`.

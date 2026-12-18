@@ -12,7 +12,7 @@ artifacts:
 Citation import. J. Belk, F. Fournier-Facio, J. Hyde, M. C. B. Zaremsky,
 *Boone--Higman embeddings of Aut(F_n) and mapping class groups of punctured
 surfaces*, arXiv:2503.21882v2. Read from the PDF text extracted on MSI
-(`/scratch.global/sauer354/bh-reviewer/2503.21882.txt`) on 2026-09-12.
+(`/CLUSTER/scratch/bh-reviewer/2503.21882.txt`) on 2026-09-12.
 
 **The proof's chain, verbatim or close paraphrase:**
 - **(i) ⟹ (ii):** "by [Zarb, Theorem A]".

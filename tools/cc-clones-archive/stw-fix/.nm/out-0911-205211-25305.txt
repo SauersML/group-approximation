@@ -1,7 +1,7 @@
-[job] 20:52:24 acn112 waiting for clone lock
+[job] 20:52:24 NODE waiting for clone lock
 [job] delta sync d69606505..3a912e98f: 72 files changed
 ===== SUMMARY
-host acn112 cores 80-87 base 3a912e98f log /projects/standard/hsiehph/sauer354/cc_clones/stw-fix/.nm/build-0911-205211-25305.log
+host NODE cores 80-87 base 3a912e98f log /CLUSTER/group/cc_clones/stw-fix/.nm/build-0911-205211-25305.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4747 oleans
 --- errors (first 80 lines)
 150:✖ [9949/9959] Building GroupApproximation.GGT.HullSCUnconeLemmaA (32s)

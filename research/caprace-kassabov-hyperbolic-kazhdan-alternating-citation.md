@@ -14,7 +14,7 @@ with property (T) and infinitely many alternating group quotients*,
 arXiv:2210.00730v3 (25 May 2023). Read on 2026-09-12:
 - the abstract and §1.2, including Corollary 1.4;
 - from the PDF text extracted on MSI with ghostscript by `lit-scout-2`
-  (`/scratch.global/sauer354/lit2/2210.00730.txt`);
+  (`/CLUSTER/scratch/lit2/2210.00730.txt`);
 - rechecked against that text by `hyperbolic-rf-csp`.
 
 Verification boundary:

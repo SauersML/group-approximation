@@ -1,7 +1,7 @@
-[job] 08:48:25 acn205 waiting for clone lock
+[job] 08:48:25 NODE waiting for clone lock
 [job] delta sync bbf96c2b5..5e0eefb0c: 42 files changed
 ===== SUMMARY
-host acn205 cores slurm base 5e0eefb0c log /projects/standard/hsiehph/sauer354/cc_clones/lix-h/.nm/build-0914-084638-32593.log
+host NODE cores slurm base 5e0eefb0c log /CLUSTER/group/cc_clones/lix-h/.nm/build-0914-084638-32593.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3716 oleans
 --- errors (first 80 lines)
 6:✖ [10196/10196] Building GroupApproximation.GGT.VanKampen.Estimating.OsinPocketWholeSectionWrapModel (86s)

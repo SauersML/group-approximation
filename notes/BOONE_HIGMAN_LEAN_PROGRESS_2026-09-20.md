@@ -53,9 +53,9 @@ submission theorems.
 
 ## Verification and development speed
 
-All Lean execution in this work used MSI `acn112`, the existing project/Mathlib
+All Lean execution in this work used MSI `NODE`, the existing project/Mathlib
 cache and isolated output directories under
-`/projects/standard/hsiehph/ACCOUNT/bh-finalize-20260920/`. Probes used two Lean
+`/CLUSTER/group/bh-finalize-20260920/`. Probes used two Lean
 threads, bounded heap limits and short per-file timeouts. No local builds,
 tmpfs build storage, broad cache replacement, or unrelated job termination was
 used.

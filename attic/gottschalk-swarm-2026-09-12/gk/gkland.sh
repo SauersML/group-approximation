@@ -25,8 +25,8 @@
 # 2026-09-12 fixes: the auth check matched commit SHAs containing "403" (reported by
 # gk-rokhlin) and now matches only genuine auth messages; @DELETE specs added.
 set -u
-SP=/private/tmp/claude-501/-Users-user-nonsofic-existence/0a930a1d-0cf3-4aa0-b91a-b8bfce7d68c7/scratchpad/gk
-R=/Users/user/nonsofic_existence
+SP=/MAC/tmp/0a930a1d-0cf3-4aa0-b91a-b8bfce7d68c7/scratchpad/gk
+R=/MAC/home/nonsofic_existence
 LANE="${1:-}"; MSG="${2:-}"
 [ -n "$LANE" ] && [ -n "$MSG" ] || { echo "usage: gkland.sh <lane> <msgfile> <spec>..."; exit 64; }
 shift 2

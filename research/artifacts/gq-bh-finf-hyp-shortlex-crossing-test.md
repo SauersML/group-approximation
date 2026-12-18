@@ -2,9 +2,9 @@
 
 ## The run
 
-- One direct run on acn112 through the msi wrapper, as the coordinator approved: `taskset -c 30,31 nice -n 19 timeout 900`.
+- One direct run on NODE through the msi wrapper, as the coordinator approved: `taskset -c 30,31 nice -n 19 timeout 900`.
   It took 13 s, with `rc=0`.
-- Output is in `/projects/standard/hsiehph/ACCOUNT/bh-finf-hyp/` (`xrun.out`, `xresults.jsonl`).
+- Output is in `/CLUSTER/group/bh-finf-hyp/` (`xrun.out`, `xresults.jsonl`).
 - The code is the three files below. Nothing ran locally.
 
 ## What it measures
@@ -88,7 +88,7 @@ Every tile was matched. The full histograms are in the log below.
 ## Raw log
 
 ```
-host acn112 /usr/bin/python3.11
+host NODE /usr/bin/python3.11
 rc=0
     2.6s [free2] R=10 ball=354293 shell=78732 t=2.6s
     3.0s [free2] base s=0: k=1 tiles=4 excess={0: 1, 1: 3} unmatched=0; k=2 tiles=12 excess={-1: 3, 1: 9} unmatched=0; k=3 tiles=36 excess={-1: 9, 1: 27} unmatched=0; k=4 tiles=108 excess={-1: 27, 1: 81} unmatched=0; k=5 tiles=324 excess={-1: 81, 1: 243} unmatched=0

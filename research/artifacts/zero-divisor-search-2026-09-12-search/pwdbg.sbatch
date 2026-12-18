@@ -4,12 +4,12 @@
 #SBATCH -t 01:00:00
 #SBATCH --mem=8G
 #SBATCH -c 1
-#SBATCH -o /scratch.global/sauer354/zds/search/surv22/pwdbg.%j.log
+#SBATCH -o /CLUSTER/scratch/zds/search/surv22/pwdbg.%j.log
 # n = 22 survivors: print-only debug variant of zds3.c (MAXC 2^22, prints each leaf excluded by the power
 # sieve with its power roots and edge products), then GAP recomputes each quotient independently.
 SIF=/common/software/install/bundle/images/REGISTRY_HOST/shpc_module_library/sagemath/10.7/REGISTRY_HOST-shpc_module_library-sagemath-10.7-sha256:ea6b3bd2762c322e36841aaffe64ecad83d8969a2576d2b5165f79af3bbcdd17.sif
 module load singularity 2>/dev/null
-cd /scratch.global/sauer354/zds/search/surv22 || exit 1
+cd /CLUSTER/scratch/zds/search/surv22 || exit 1
 md5sum zdsdbg.c pwcheck.g g22surv.g6 "$0"
 gcc -O2 -std=gnu99 -Wall -o zdsdbg zdsdbg.c || { echo "compile failed"; exit 1; }
 t0=$(date +%s)

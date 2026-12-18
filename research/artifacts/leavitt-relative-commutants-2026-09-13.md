@@ -114,7 +114,7 @@ re-read here. The algebraic support and Schmidt-rank argument above uses no trac
 characteristic two. The triangular extension (Theorem 2) was not found in the two sources read this session
 (Ara--Cortiñas arXiv:1108.0352v3; Bilich--Hazrat--Nam arXiv:2512.09241v2). The check is bounded.
 
-## 4. Exact screens (MSI, `/projects/standard/hsiehph/ACCOUNT/ex/ex2-q34-commuting-units/`)
+## 4. Exact screens (MSI, `/CLUSTER/group/ex/ex2-q34-commuting-units/`)
 
 - `relcomm.py`: `dim(C_u ∩ R_N)` by linear algebra over `F_2`.
   - `1` gives `1`; the flip `s_00 t_00 + s_10 t_01 + s_01 t_10 + s_11 t_11` gives `4`, which is `M_2(F_2)`.

@@ -147,9 +147,9 @@ branches between the four two-bit label atoms, then every three-role stack.
 It checks `(LPA3)--(LPA7)` combinatorially.
 
 Remote directory:
-`/projects/standard/hsiehph/ACCOUNT/cairn-s3-packed-root-20260823`
+`/CLUSTER/group/cairn-s3-packed-root-20260823`
 
-Environment: `acn112`, Python `3.11.13`.  Canonical JSON SHA-256:
+Environment: `NODE`, Python `3.11.13`.  Canonical JSON SHA-256:
 
 ```text
 3a7f77468c14ccc4ca4fca047a2b5058e9a039f7e7d30024fbc01dc57dd53a4f

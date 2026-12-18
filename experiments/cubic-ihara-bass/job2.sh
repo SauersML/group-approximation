@@ -1,7 +1,7 @@
 #!/bin/bash
 # job2.sh -- every degenerate principal series at once: l^2_0(F_p^3 minus 0), N = p^3 - 1,
 # elements 0, 1, 2 (exact regular norms), arithmetic m = 19, random SL_3(F_p), random permutations.
-D=/projects/standard/hsiehph/sauer354/ex/ex2-cubic-ihara-bass
+D=/CLUSTER/group/ex/ex2-cubic-ihara-bass
 cd "$D" || exit 1
 U="0 1 -1 0 -1 -1 -1 -1 -1"
 : > cmds2.txt

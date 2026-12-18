@@ -1,7 +1,7 @@
 #!/bin/bash
 # job4.sh -- characteristic-polynomial coincidences among cyclically reduced words, n = 2..12:
 # arithmetic pair m = 1 and m = 19 (integer f_w via two primes) against a Haar-random SL_3(F_P) pair.
-D=/projects/standard/hsiehph/sauer354/ex/ex2-cubic-ihara-bass
+D=/CLUSTER/group/ex/ex2-cubic-ihara-bass
 cd "$D" || exit 1
 U="0 1 -1 0 -1 -1 -1 -1 -1"
 : > res4.txt

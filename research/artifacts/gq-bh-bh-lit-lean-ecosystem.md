@@ -1,7 +1,7 @@
 # Lean and Mathlib ecosystem for a Boone–Higman formalization (for bh-palomar-plan)
 
 Lane `bh-lit`, 2026-09-18. Read-only survey: the repo's pinned Mathlib (rev `81a5d257`, toolchain v4.32.0,
-read with `git -C /Users/user/mathlib4 show/grep 81a5d257`), the newer local Mathlib checkout
+read with `git -C /MAC/home/mathlib4 show/grep 81a5d257`), the newer local Mathlib checkout
 (v4.33.0-rc2, grep only), the repo's Lean on `origin/main`, and a web search. Nothing was built; every
 "proved" below is what the source text says, not a fresh build or axiom audit.
 

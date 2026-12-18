@@ -4,7 +4,7 @@
 C*-tensor norms*, arXiv:2509.15086v1 (18 September 2025), especially
 Theorem 3.13, Corollary 3.15, Theorem 3.23, Theorem 5.4, and Corollaries
 5.5, 5.7, and 5.8.  The supplied PDF
-`/Users/user/Downloads/2509.15086v1.pdf` was checked against the official
+`/MAC/home/Downloads/2509.15086v1.pdf` was checked against the official
 arXiv record.
 
 ## What is genuinely new for Cairn

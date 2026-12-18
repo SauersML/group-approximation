@@ -5,8 +5,8 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=4G
 #SBATCH --time=01:30:00
-#SBATCH --output=/projects/standard/hsiehph/sauer354/tfsofic/anneal.%j.log
-cd /projects/standard/hsiehph/sauer354/tfsofic || exit 1
+#SBATCH --output=/CLUSTER/group/tfsofic/anneal.%j.log
+cd /CLUSTER/group/tfsofic || exit 1
 python3 -c 'import numpy' 2>/dev/null || module load python3 2>/dev/null || module load python 2>/dev/null
 python3 --version
 python3 -c 'import numpy; print("numpy", numpy.__version__)' || { echo "NO_NUMPY"; exit 2; }

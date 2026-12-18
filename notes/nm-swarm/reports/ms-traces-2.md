@@ -199,7 +199,7 @@ State at 23:2x:
   - `DoublingOutput` / `doublingOutput`, strong induction on `bridgeCount` over Step's two thickenings with
     `OEquivalentDiscDiagram.trans`.
   - `enclosedBridgeDoublingSucc`, and closed `enclosedLeastAreaFilterSucc` (via `enclosedLeastAreaFilterSucc_of_doubling`).
-- ~08:5x INFRA READY at `$NM=/private/tmp/claude-501/-Users-user-nonsofic-existence/f907d0cb-17e5-443b-a723-7114e9553db6/scratchpad/nm`;
+- ~08:5x INFRA READY at `$NM=/MAC/tmp/f907d0cb-17e5-443b-a723-7114e9553db6/scratchpad/nm`;
   all green records were lost. `.files` is re-registered with the unlanded modules; co-probe 15 (the out-of-order model,
   the pocket region, Run, Step) is running.
 - main returned `EnclosedBridgeDoublingSuccStatement` to ms-compress-2 (resumed). It overwrote the Proof draft with its

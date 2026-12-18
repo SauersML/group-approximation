@@ -10,7 +10,7 @@ requires: []
 Citation import. J. Belk, F. Fournier-Facio, J. Hyde, M. C. B. Zaremsky,
 *Boone--Higman embeddings of Aut(F_n) and mapping class groups of punctured
 surfaces*, arXiv:2503.21882v2, Remark 3.5. Read from the extracted PDF text on
-MSI (`/scratch.global/sauer354/bh-reviewer/2503.21882.txt`, l.745--760) on
+MSI (`/CLUSTER/scratch/bh-reviewer/2503.21882.txt`, l.745--760) on
 2026-09-13; the verbatim passage is in the target.
 
 **The argument's chain, as BFFHZ give it:**

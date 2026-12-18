@@ -1,7 +1,7 @@
-[job] 19:42:31 cn1009 waiting for clone lock
+[job] 19:42:31 NODE waiting for clone lock
 [job] delta sync 39404b295..b993a87d8: 1 files changed
 ===== SUMMARY
-host cn1009 cores slurm base b993a87d8 log /projects/standard/hsiehph/sauer354/cc_clones/lix-k/.nm/build-0913-194213-23906.log
+host NODE cores slurm base b993a87d8 log /CLUSTER/group/cc_clones/lix-k/.nm/build-0913-194213-23906.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3380 oleans
 --- errors (first 80 lines)
 15:✖ [2607/2608] Building GroupApproximation.Manuscript.SimpleKazhdanSofic.TowerCopy (9.9s)

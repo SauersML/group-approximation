@@ -2,9 +2,9 @@
 
 ## The run
 
-- One approved direct run on acn112, through the msi wrapper, as `taskset -c 30,31 nice -n 19 timeout 900`.
+- One approved direct run on NODE, through the msi wrapper, as `taskset -c 30,31 nice -n 19 timeout 900`.
   It took 78 s, with `rc=0`.
-- Output is in `/projects/standard/hsiehph/ACCOUNT/bh-finf-hyp/` (`atomtypes.out`, `atomtypes.json`).
+- Output is in `/CLUSTER/group/bh-finf-hyp/` (`atomtypes.out`, `atomtypes.json`).
 - The script is `atomtypes.py`, below. It imports the exact atom machinery of `cmp_test.py` (in
   `gq-bh-finf-hyp-cone-matching-test.md`).
 - Nothing ran locally.
@@ -58,7 +58,7 @@ question is whether singular germs that swap across a wall carry infinite-order 
 ## Raw output
 
 ```
-host acn112
+host NODE
 rc=0
     4.5s spheres [1, 5, 15, 40, 105, 275, 720, 1885, 4935, 12920, 33825, 88555] |B_N|=3046 ball=143281
    76.1s fullkeys for 142120 points

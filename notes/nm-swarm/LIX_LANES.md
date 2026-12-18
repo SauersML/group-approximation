@@ -42,7 +42,7 @@ mod-2 cup-1 layer), odd-primary `Steenrod*` otherwise lix-steenrod's.
 
 ## Protocol (additions to COMMON_RULES)
 - STEP 0: read your predecessor report IN FULL, and `$NM/reports/rescue-lix.md` (where the 09-10 in-flight work went: commits, states, repairs, traps); then find unlanded predecessor work in the SHARED tree:
-  `git -C /Users/user/nonsofic_existence diff --stat origin/main -- <your prefixes>` and untracked files
+  `git -C /MAC/home/nonsofic_existence diff --stat origin/main -- <your prefixes>` and untracked files
   (`git status --porcelain -- <prefixes>`), plus `attic/inflight/rescue-lix/` on origin.  Copy anything
   worth keeping into your overlay list, land it at once per rule 18 (NM_UNVERIFIED / NM_ATTIC), then probe.
 - FAMILY RULING (21:35): exponent k ↔ the degree-k section `KGen.bVecK n (k − 1)`; lix-tower proves

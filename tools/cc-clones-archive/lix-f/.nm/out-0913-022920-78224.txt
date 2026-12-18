@@ -1,7 +1,7 @@
-[job] 02:31:25 acn26 waiting for clone lock
+[job] 02:31:25 NODE waiting for clone lock
 [job] delta sync b9399390e..80deb9a34: 310 files changed
 ===== SUMMARY
-host acn26 cores slurm base 80deb9a34 log /projects/standard/hsiehph/sauer354/cc_clones/lix-f/.nm/build-0913-022920-78224.log
+host NODE cores slurm base 80deb9a34 log /CLUSTER/group/cc_clones/lix-f/.nm/build-0913-022920-78224.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 2333 oleans
 --- errors (first 80 lines)
 3:✖ [2906/2906] Building GroupApproximation.Algebra.IntegerPolynomialUnisolvence (90s)

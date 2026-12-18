@@ -66,7 +66,7 @@ as established; LIX remained refuted and LVIII, LXI, LXXVI remained open.
 
 The checked batch was committed and pushed as `47e34ed2f`.
 Logs are on shared storage under
-`/projects/standard/hsiehph/ACCOUNT/stw79-cairn-check-20260904/cu-all-base-scope-20260905/`:
+`/CLUSTER/group/stw79-cairn-check-20260904/cu-all-base-scope-20260905/`:
 `proof-batch-check.log` and `proof-batch-preview.log`.
 Later integrations rerun these commands and replace those log files;
 their final counts are recorded below when complete.

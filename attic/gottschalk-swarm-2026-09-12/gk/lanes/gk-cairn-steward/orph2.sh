@@ -1,6 +1,6 @@
 set -u
-RD=/projects/standard/hsiehph/sauer354/gk-steward
-W=/projects/standard/hsiehph/sauer354/cc-gk-steward; cd "$W" || exit 1; PY=/usr/bin/python3.11
+RD=/CLUSTER/group/gk-steward
+W=/CLUSTER/group/cc-gk-steward; cd "$W" || exit 1; PY=/usr/bin/python3.11
 BASE=${1:-44fec21fb7dd7bd540c81959454070c9db22c1b3}
 echo "clone HEAD=$(git rev-parse --short HEAD) base=${BASE:0:10} graph mtime=$(date -r .cairn/cache/graph.json +%H:%M)"
 git diff --name-only --diff-filter=A "$BASE" HEAD -- research | grep -E '^research/[^/]+\.md$' | grep -v FRONTIER.md | sed 's#^research/##; s#\.md$##' > "$RD/out/added.txt"

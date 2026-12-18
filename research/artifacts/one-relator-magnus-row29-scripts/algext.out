@@ -1,4 +1,4 @@
-## MSI run, 2026-09-13, /scratch.global/sauer354/orm-row29, algext.py md5 631e9448df56cc436342282c0c430891
+## MSI run, 2026-09-13, /CLUSTER/scratch/orm-row29, algext.py md5 631e9448df56cc436342282c0c430891
 ## sanity <x^2,y^2>
 H = <xx, yy>: vertices=3 edges=4 rank=2
 proper folded quotients by rank: {2: 3, 3: 1}

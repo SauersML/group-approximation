@@ -3101,6 +3101,6 @@
       "tangent_gradient_frobenius": 0.08490635938672389
     }
   ],
-  "checkpoint": "/projects/standard/hsiehph/sauer354/cairn-goal-20260908/leavitt-packet-pilot.pt",
+  "checkpoint": "/CLUSTER/group/cairn-goal-20260908/leavitt-packet-pilot.pt",
   "checkpoint_sha256": "5441299c1bc5aaed211b610eac79207a9d64bb97bb80685b13b3877ea1b9b7b0"
 }

@@ -11,7 +11,7 @@ artifacts:
 
 Source: S. Labbé, *Markov partitions for toral Z^2-rotations featuring Jeandel-Rao Wang shift and model
 sets*, arXiv:1903.06137. The TeX source was read on MSI at
-`/scratch.global/sauer354/ex/ex2-labbe-quantum-rigidity/src/1903.06137.d/common-content.tex`. Items are
+`/CLUSTER/scratch/ex/ex2-labbe-quantum-rigidity/src/1903.06137.d/common-content.tex`. Items are
 cited by LaTeX label and source line; the printed theorem numbers were not checked.
 
 - **Items 1–4.** Theorem `thm:OmegaU-partition` (lines 539–559): "The Wang shift `Ω_U` has the following

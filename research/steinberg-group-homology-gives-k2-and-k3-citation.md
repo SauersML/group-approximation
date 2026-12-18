@@ -9,7 +9,7 @@ requires: []
 
 Citation import. C. Weibel, *The K-book* (Grad. Stud. Math. 145, AMS, 2013). Read 2026-09-13 from the author's chapter
 PDFs `https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.III.pdf` and `Kbook.IV.pdf`. The text was extracted on MSI with
-ghostscript (`/scratch.global/sauer354/sk/sk-open-4/KIII.txt` l.1892–1901 and `KIV.txt` l.312–319). Sub- and superscripts
+ghostscript (`/CLUSTER/scratch/sk/sk-open-4/KIII.txt` l.1892–1901 and `KIV.txt` l.312–319). Sub- and superscripts
 that the extraction split off are restored and marked [·]. Every word is verbatim.
 
 - **III, Theorem 5.5 (Kervaire, Steinberg), p. 38.** "The Steinberg group St(R) is the universal central extension of

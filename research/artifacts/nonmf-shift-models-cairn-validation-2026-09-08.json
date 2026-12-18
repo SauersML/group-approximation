@@ -60,7 +60,7 @@
     "artifact": 1361,
     "cycle": 1
   },
-  "broader_findings_remote_path": "/projects/standard/hsiehph/sauer354/cairn-nonmf-direct-20260908/nonmf-shift-models-broader-findings-2026-09-08.json",
+  "broader_findings_remote_path": "/CLUSTER/group/cairn-nonmf-direct-20260908/nonmf-shift-models-broader-findings-2026-09-08.json",
   "broader_findings_sha256": "4e7746af85394ba1651c34fa5553f78e08e7b37052865f17fe904fd591d7f33e",
   "source_sha256": {
     "notes/PROPERTY_T_FREE_CONTEXT_ENERGY_2026-09-07.md": "ce348d8a52fdf1a68d47312d6291f74d0bc273e45e3a24824de9f0f78b9970ed",

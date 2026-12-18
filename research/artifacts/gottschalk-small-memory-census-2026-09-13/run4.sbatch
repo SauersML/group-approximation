@@ -2,8 +2,8 @@
 #SBATCH --job-name=gk-census4
 #SBATCH --partition=msismall
 #SBATCH --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=32G --time=4:00:00
-#SBATCH --output=/scratch.global/sauer354/hl-gottschalk-dynamics/run4.%j.log
-cd /scratch.global/sauer354/hl-gottschalk-dynamics || exit 9
+#SBATCH --output=/CLUSTER/scratch/hl-gottschalk-dynamics/run4.%j.log
+cd /CLUSTER/scratch/hl-gottschalk-dynamics || exit 9
 echo "start=$(date -Is) host=$(hostname)"
 md5sum oracle.py certify.py tietze.py tietze2.py census.py census2.py enum_tables.py
 PY=/usr/bin/python3.12

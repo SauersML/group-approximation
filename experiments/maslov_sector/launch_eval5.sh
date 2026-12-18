@@ -1,5 +1,5 @@
 module load python3
-cd /projects/standard/hsiehph/sauer354/maslov_experiment
+cd /CLUSTER/group/maslov_experiment
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 mkdir -p v5eval
 for f in best5_*.npy; do

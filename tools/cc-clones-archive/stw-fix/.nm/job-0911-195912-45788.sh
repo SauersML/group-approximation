@@ -5,9 +5,9 @@
 # apply the overlay, run the transitive stale purge, build the named modules.
 # So a GREEN certifies exactly  origin/main@SHA + the overlay bytes.
 set -u
-P=/projects/standard/hsiehph/sauer354
+P=/CLUSTER/group
 export HOME=$P ELAN_HOME=$P/.elan XDG_CACHE_HOME=$P/.cache PATH=$P/.elan/bin:$PATH
-CLONE=/projects/standard/hsiehph/sauer354/cc_clones/stw-fix; TAG=0911-195912-45788; SHA=23f99b77fd6423c80bbb6c0063edff31d0cc6bec; MODS="GroupApproximation.GGT.HullSCCyclicPeripheralRemoval GroupApproximation.GGT.HullSCOneStepQuasiGeodesicLeaves GroupApproximation.GGT.HullSCLemma44BoundedJointRespellingHullRelator GroupApproximation.GGT.HullSCUnconeExpansion GroupApproximation.GGT.HullSCUnconeClosingJump GroupApproximation.GGT.HullSCUnconeCosetAvoidance GroupApproximation.GGT.HullSCUnconeTriangleConnectors GroupApproximation.GGT.HullSCUnconePathPoints GroupApproximation.GGT.HullSCUnconeCosetCoordinates GroupApproximation.GGT.HullSCUnconeLemmaA GroupApproximation.GGT.HullSCUnconeWalk GroupApproximation.GGT.HullSCUnconeLemmaB GroupApproximation.GGT.HullSCUnconeSides GroupApproximation.GGT.HullSCUnconeThin"
+CLONE=/CLUSTER/group/cc_clones/stw-fix; TAG=0911-195912-45788; SHA=23f99b77fd6423c80bbb6c0063edff31d0cc6bec; MODS="GroupApproximation.GGT.HullSCCyclicPeripheralRemoval GroupApproximation.GGT.HullSCOneStepQuasiGeodesicLeaves GroupApproximation.GGT.HullSCLemma44BoundedJointRespellingHullRelator GroupApproximation.GGT.HullSCUnconeExpansion GroupApproximation.GGT.HullSCUnconeClosingJump GroupApproximation.GGT.HullSCUnconeCosetAvoidance GroupApproximation.GGT.HullSCUnconeTriangleConnectors GroupApproximation.GGT.HullSCUnconePathPoints GroupApproximation.GGT.HullSCUnconeCosetCoordinates GroupApproximation.GGT.HullSCUnconeLemmaA GroupApproximation.GGT.HullSCUnconeWalk GroupApproximation.GGT.HullSCUnconeLemmaB GroupApproximation.GGT.HullSCUnconeSides GroupApproximation.GGT.HullSCUnconeThin"
 NMR=$P/nm
 LOG=$CLONE/.nm/build-$TAG.log
 export LEAN_NUM_THREADS=${NT:-8}

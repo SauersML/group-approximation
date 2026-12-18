@@ -1,7 +1,7 @@
-[job] 19:45:18 acn131 waiting for clone lock
+[job] 19:45:18 NODE waiting for clone lock
 [job] delta sync fef444368..55d5916c7: 6 files changed
 ===== SUMMARY
-host acn131 cores slurm base 55d5916c7 log /projects/standard/hsiehph/sauer354/cc_clones/lix-a/.nm/build-0913-194257-28192.log
+host NODE cores slurm base 55d5916c7 log /CLUSTER/group/cc_clones/lix-a/.nm/build-0913-194257-28192.log
 purged 1 stale artifact sets (source-newer=1, import-newer=0) of 4019 oleans
 --- errors (first 80 lines)
 16:✖ [10160/10160] Building GroupApproximation.GGT.VanKampen.Estimating.OsinLemma94ClassPairTransfer (227s)

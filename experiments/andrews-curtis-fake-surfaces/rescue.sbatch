@@ -1,15 +1,15 @@
 #!/bin/bash
 #SBATCH --job-name=ac-fs-rescue
 #SBATCH --partition=agsmall
-#SBATCH --account=hsiehph
+#SBATCH --account=GROUP
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=17
 #SBATCH --mem=16G
 #SBATCH --time=04:00:00
-#SBATCH --output=/scratch.global/sauer354/hl-andrews-curtis/fs/rescue-%j.log
+#SBATCH --output=/CLUSTER/scratch/hl-andrews-curtis/fs/rescue-%j.log
 set -uo pipefail
-D=/scratch.global/sauer354/hl-andrews-curtis/fs
+D=/CLUSTER/scratch/hl-andrews-curtis/fs
 cd $D
 PY=/usr/bin/python3.12
 $PY fsac.py rescue "certs-t4.jsonl" rescue-t4.jsonl > rstats-t4.json &

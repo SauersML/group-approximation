@@ -10,7 +10,7 @@ artifacts:
 ---
 
 This is a literature import, not a reproof. Source: the TeX of arXiv:1210.5800, fetched with curl on MSI to
-`/scratch.global/sauer354/ex/un-full-groups-bridge/matui/main.tex` on 2026-09-13. The quoted statements are at:
+`/CLUSTER/scratch/ex/un-full-groups-bridge/matui/main.tex` on 2026-09-13. The quoted statements are at:
 - l.1930 (Higman–Thompson abelianization, citing Brown);
 - l.1945–1947 (Remark `HigThomp`, identification with `[[G]]`);
 - l.2269–2276 (definition of transposition);

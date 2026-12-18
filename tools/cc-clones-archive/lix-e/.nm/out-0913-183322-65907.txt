@@ -1,7 +1,7 @@
 [job] 18:35:58 n62 waiting for clone lock
 [job] delta sync b92757ddc..c60bf78a2: 8 files changed
 ===== SUMMARY
-host n62 cores slurm base c60bf78a2 log /projects/standard/hsiehph/sauer354/cc_clones/lix-e/.nm/build-0913-183322-65907.log
+host n62 cores slurm base c60bf78a2 log /CLUSTER/group/cc_clones/lix-e/.nm/build-0913-183322-65907.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4234 oleans
 --- errors (first 80 lines)
 21:✖ [4112/4115] Building GroupApproximation.Dynamics.TwoEndedTailSymbols (69s)

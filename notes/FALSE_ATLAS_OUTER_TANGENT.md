@@ -160,7 +160,7 @@ For exact characteristic-zero ranks, emit and run the GAP calculation:
 PYTHONPATH=experiments \
 python3 experiments/atlas_certified_outer_tangent.py --gap \
   > /tmp/atlas_outer_tangent_rank.g
-/Users/user/.pixi/bin/gap -q /tmp/atlas_outer_tangent_rank.g
+/MAC/home/.pixi/bin/gap -q /tmp/atlas_outer_tangent_rank.g
 ```
 
 The output is

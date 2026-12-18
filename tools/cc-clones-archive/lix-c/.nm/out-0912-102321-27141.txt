@@ -1,7 +1,7 @@
-[job] 10:26:48 acn67 waiting for clone lock
+[job] 10:26:48 NODE waiting for clone lock
 [job] delta sync a85f75a9c..f29a035ec: 10 files changed
 ===== SUMMARY
-host acn67 cores slurm base f29a035ec log /projects/standard/hsiehph/sauer354/cc_clones/lix-c/.nm/build-0912-102321-27141.log
+host NODE cores slurm base f29a035ec log /CLUSTER/group/cc_clones/lix-c/.nm/build-0912-102321-27141.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 2331 oleans
 --- errors (first 80 lines)
 --- per-module

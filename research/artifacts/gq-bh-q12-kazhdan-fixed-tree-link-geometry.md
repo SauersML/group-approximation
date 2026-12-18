@@ -1,8 +1,8 @@
 # Link geometry along the fixed tree of a generator of 𝓗_31 (bh-q12-kazhdan, 2026-09-19)
 
 **What was run.**
-- `linkgeo.py` (below), on acn112 as `taskset -c 30,31 nice -n 19 timeout 900 python3 linkgeo.py`.
-- It took 6 s, RC 0. Output: `/projects/standard/hsiehph/ACCOUNT/bh-q12-kazhdan/runs/linkgeo.out`, reproduced below.
+- `linkgeo.py` (below), on NODE as `taskset -c 30,31 nice -n 19 timeout 900 python3 linkgeo.py`.
+- It took 6 s, RC 0. Output: `/CLUSTER/group/bh-q12-kazhdan/runs/linkgeo.out`, reproduced below.
 - Script md5 `7a46e948ce0bffb47a067593489cf205`, verified on both sides.
 - It is an exact enumeration of two finite coset graphs, with no heuristics:
   - `PSL_2(31)`, with `a, b` the matrices of CCKW (arXiv:2011.09276, Proposition "PSL2(p)", `p = 31`);
@@ -47,7 +47,7 @@ edges at each, as a 5-cycle, since no link edge is fixed. `M` is equivariant for
 vertices) and girth 8 for the `U_4(5)` coset graph (250 vertices).
 - This settles the discrepancy in CCKW, where p. 37 says 14 for `p = 31` and Proposition 2.16 and p. 3 say 10. The
   value is 10; 14 is the `p = 109` value.
-- The run was on acn112 under the same envelope, RC 0; the output is in `runs/girth.out`.
+- The run was on NODE under the same envelope, RC 0; the output is in `runs/girth.out`.
 
 - **At every flat passage (angle `π`), and at the slightly bent passages `D = 6, 7` at `A`, the five sectors
   propagate bijectively.** The ray then looks locally like a 5-sided wall.

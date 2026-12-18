@@ -89,7 +89,7 @@ not open, so I read the result as quoted in arXiv:1309.0271. Elek--Szabó and Ci
 The weakest point is even `n`: everything there hangs on maps from `Hig_(n/2)` to the edge groups, and whether Higman's groups have nontrivial amenable quotients is not known. The text says so openly; the first title did not, the new one no longer needs it.
 Not checked: the literature statement in S40, and what `distinct_from` says about `higman-sterile-class-is-extension-and-ultraproduct-closed`. The computations are finite tests; the verdict rests on the reading of the proof.
 
-Script: `/private/tmp/claude-501/s/344828036201/scratchpad/work/ga-higman/gn/ref-gn/check.py`. It ran through `quick.py` and reports 0.2 s of CPU time.
+Script: `/MAC/tmp/s/344828036201/scratchpad/work/ga-higman/gn/ref-gn/check.py`. It ran through `quick.py` and reports 0.2 s of CPU time.
 
 ## Searches, 2026-12-15
 

@@ -4,12 +4,12 @@
 #SBATCH --mem=24G
 #SBATCH --cpus-per-task=1
 #SBATCH --array=0-18%8
-#SBATCH --output=/scratch.global/sauer354/gk3-ternary-bilinear/runs/mul-%A_%a.log
+#SBATCH --output=/CLUSTER/scratch/gk3-ternary-bilinear/runs/mul-%A_%a.log
 # beta support multiplied by a finite subgroup K (absorbs units of eps_- F_3[K] over 1).
 # tasks 0-15: exhaust, mult klein, C = mix2 ball radius 3, 16 shards of F_3^9.
 # tasks 16-18: relaxations (klein r4, e2 r4, gl2 r3).
 set -euo pipefail
-D=/scratch.global/sauer354/gk3-ternary-bilinear
+D=/CLUSTER/scratch/gk3-ternary-bilinear
 cd $D/code2
 T=$SLURM_ARRAY_TASK_ID
 if [ "$T" -lt 16 ]; then

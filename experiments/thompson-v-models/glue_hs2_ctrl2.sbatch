@@ -5,11 +5,11 @@
 #SBATCH --mem=3G
 #SBATCH -c 1
 #SBATCH --array=0-17%12
-#SBATCH -o /scratch.global/sauer354/hl-v-approximation/r3/vhs3.%A_%a.log
+#SBATCH -o /CLUSTER/scratch/hl-v-approximation/r3/vhs3.%A_%a.log
 # Calibrated unitary gluing runs against the PSL(2,17) control, which has no 24-point components.
 # Tasks 0-11: CTRL2, N in {144, 288} x method in {descent, restart, anneal} x seed in {1, 2}.
 # Tasks 12-17: V at N = 144, method in {descent, restart, anneal} x seed in {1, 2}.
-cd /scratch.global/sauer354/hl-v-approximation/r3 || exit 1
+cd /CLUSTER/scratch/hl-v-approximation/r3 || exit 1
 module load python/3.10.10-gcc-8.2.0-sanagub
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 md5sum glue_hs2.py glue_hs.py texwords.py rel_V.txt rel_CTRL2.txt gen_ctrl2.log "$0"

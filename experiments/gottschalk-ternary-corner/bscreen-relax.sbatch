@@ -4,10 +4,10 @@
 #SBATCH --mem=24G
 #SBATCH --cpus-per-task=1
 #SBATCH --array=0-2
-#SBATCH --output=/scratch.global/sauer354/gk3-ternary-bilinear/runs/rel-%A_%a.log
+#SBATCH --output=/CLUSTER/scratch/gk3-ternary-bilinear/runs/rel-%A_%a.log
 # Linearized bilinear relaxations. UNSAT excludes every lambda of the affine lift space at once.
 set -euo pipefail
-D=/scratch.global/sauer354/gk3-ternary-bilinear
+D=/CLUSTER/scratch/gk3-ternary-bilinear
 cd $D/code
 case $SLURM_ARRAY_TASK_ID in
   0) ARGS="--family mix2 --lift-radius 2 --radius 4" ;;

@@ -13,7 +13,7 @@ artifacts:
 properties of topological full groups*, Groups Geom. Dyn. (EMS Press), arXiv:2110.04505.
 
 **How it was read.** The arXiv e-print TeX was fetched on MSI on 2026-09-14 into
-`/scratch.global/sauer354/hl-bh-a2-boundary-hosts/src/2110.04505/main.tex`. The quotes
+`/CLUSTER/scratch/hl-bh-a2-boundary-hosts/src/2110.04505/main.tex`. The quotes
 below come from that file (line numbers are TeX lines). The journal version was not
 compared.
 

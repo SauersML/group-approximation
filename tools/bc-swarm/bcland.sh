@@ -26,7 +26,7 @@
 #  - the push names refs/heads/main; afterwards the pushed commit must be an ancestor of the remote tip.
 # BC_DRYRUN=1 runs every guard and prints the candidate commit, but does not push.
 set -uo pipefail
-REPO=/Users/user/nonsofic_existence
+REPO=/MAC/home/nonsofic_existence
 BC=__SCRATCHPAD__/bc
 GUARD=$BC/bcimportguard.sh
 STATE=$BC/state; mkdir -p "$STATE"

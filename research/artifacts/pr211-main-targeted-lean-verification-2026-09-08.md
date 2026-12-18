@@ -10,10 +10,10 @@ was performed for this verification.
 
 ## Fresh MSI check
 
-The check ran on MSI `acn112`, with Lean 4.32.0, one CPU, sequential compiler
+The check ran on MSI `NODE`, with Lean 4.32.0, one CPU, sequential compiler
 invocations, a 45-second limit per file and a 240-second limit for the run.
 Sources and fresh outputs were placed in the independent directory
-`/projects/standard/hsiehph/ACCOUNT/pr211-main-26f3d2cbf`. Existing compiled
+`/CLUSTER/group/pr211-main-26f3d2cbf`. Existing compiled
 dependencies from the warm `nonsofic_existence` tree were linked into this
 directory; those cached artifacts were not modified. The ordinary fleet
 build lock was held during the compile run. Nothing was compiled locally.

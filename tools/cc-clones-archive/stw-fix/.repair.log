@@ -1,5 +1,5 @@
-+ cp -a /projects/standard/hsiehph/sauer354/cc_clones/_base/lakefile.toml /projects/standard/hsiehph/sauer354/cc_clones/_base/lean-toolchain /projects/standard/hsiehph/sauer354/cc_clones/_base/lake-manifest.json /projects/standard/hsiehph/sauer354/cc_clones/stw-fix/
-+ rsync -a /projects/standard/hsiehph/sauer354/cc_clones/_base/.lake/packages/ /projects/standard/hsiehph/sauer354/cc_clones/stw-fix/.lake/packages/
-+ rsync -a /projects/standard/hsiehph/sauer354/cc_clones/_base/.lake/build/ /projects/standard/hsiehph/sauer354/cc_clones/stw-fix/.lake/build/
++ cp -a /CLUSTER/group/cc_clones/_base/lakefile.toml /CLUSTER/group/cc_clones/_base/lean-toolchain /CLUSTER/group/cc_clones/_base/lake-manifest.json /CLUSTER/group/cc_clones/stw-fix/
++ rsync -a /CLUSTER/group/cc_clones/_base/.lake/packages/ /CLUSTER/group/cc_clones/stw-fix/.lake/packages/
++ rsync -a /CLUSTER/group/cc_clones/_base/.lake/build/ /CLUSTER/group/cc_clones/stw-fix/.lake/build/
 + echo REPAIR_DONE
 REPAIR_DONE

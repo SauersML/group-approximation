@@ -36,7 +36,7 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.environ.get(
     "LEAVITT_LIB",
-    "/projects/standard/hsiehph/sauer354/nonsofic-certificates/current/experiments/nonsofic-certificates"))
+    "/CLUSTER/group/nonsofic-certificates/current/experiments/nonsofic-certificates"))
 sys.path.insert(0, os.path.join(HERE, "..", "sat"))
 import leavitt as L  # noqa: E402
 import dfsat  # noqa: E402

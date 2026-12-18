@@ -14,7 +14,7 @@ Adv. Math. 303 (2016), arXiv:1512.01724; H. Matui, *Topological full groups of o
 shifts of finite type*, J. reine angew. Math. 705 (2015), arXiv:1210.5800.
 
 **How they were read.** Both arXiv e-print TeX sources were fetched on MSI on 2026-09-14
-into `/scratch.global/sauer354/hl-bh-a2-boundary-hosts/src/`. Quotes are from those files.
+into `/CLUSTER/scratch/hl-bh-a2-boundary-hosts/src/`. Quotes are from those files.
 
 **Verbatim.**
 - arXiv:1512.01724, Theorem `Kunneth` (TeX l.451–459): "Let $\G$ and $\H$ be \'etale

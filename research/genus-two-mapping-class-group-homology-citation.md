@@ -7,7 +7,7 @@ target: genus-two-mapping-class-group-homology-and-symplectic-quotient
 requires: []
 ---
 
-Sources were fetched on MSI into `/scratch.global/sauer354/hl-nh-deligne-torus/src/` on 2026-09-13.
+Sources were fetched on MSI into `/CLUSTER/scratch/hl-nh-deligne-torus/src/` on 2026-09-13.
 
 ## Korkmaz, "Low-dimensional homology groups of mapping class groups: a survey", arXiv:math/0307111
 

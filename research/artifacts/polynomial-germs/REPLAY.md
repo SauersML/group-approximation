@@ -7,11 +7,11 @@ of the supplied output. The two JSON files are byte-for-byte identical.
 
 Fresh replay:
 
-- Host: MSI `acn112`.
+- Host: MSI `NODE`.
 - Start: `2026-09-20T17:24:15Z` (UTC).
 - Interpreter: `/usr/bin/python3.12`, Python `3.12.13`, standard library only.
 - Working directory:
-  `/projects/standard/hsiehph/ACCOUNT/bh-finalize-20260920/polynomial-germs`.
+  `/CLUSTER/group/bh-finalize-20260920/polynomial-germs`.
 - Source SHA-256:
   `d87751d0b557d2c8513c504f74a64e002f043759b8dad56d400fdf06515946ab`.
 - Limits: 60-second wall timeout, one CPU (affinity 63), nice level 10,
@@ -19,10 +19,10 @@ Fresh replay:
 - Result: exit 0, `PASS`, 26,296 checks, seed `20260920`.
 - Measured runtime: 1.94 seconds; maximum RSS: 16,036 KiB; stderr empty.
 
-Command, executed remotely through `/Users/user/msi-node/msi -n acn112`:
+Command, executed remotely through `/MAC/home/msi-node/msi -n NODE`:
 
 ```sh
-cd /projects/standard/hsiehph/ACCOUNT/bh-finalize-20260920/polynomial-germs
+cd /CLUSTER/group/bh-finalize-20260920/polynomial-germs
 ulimit -v 1048576
 /usr/bin/time -f 'elapsed_seconds=%e max_rss_kib=%M exit_status=%x' \
   -o timing.txt timeout 60s nice -n 10 taskset -c 63 \

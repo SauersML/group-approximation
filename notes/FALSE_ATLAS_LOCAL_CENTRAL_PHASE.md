@@ -151,5 +151,5 @@ representation.
 
     python3 experiments/atlas_stubborn_s4_certificate.py
 
-    /Users/user/.pixi/bin/gap -q \
+    /MAC/home/.pixi/bin/gap -q \
       experiments/atlas_stubborn_s4_quotient.g

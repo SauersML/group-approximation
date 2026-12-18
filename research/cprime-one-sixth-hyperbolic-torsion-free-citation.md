@@ -8,7 +8,7 @@ requires: []
 ---
 
 Quoted verbatim from arXiv:1210.0178 (fetched on MSI into
-`/scratch.global/sauer354/hl-zd-amplification/src/1210.0178/`).
+`/CLUSTER/scratch/hl-zd-amplification/src/1210.0178/`).
 
 (1) **Classical as graphical, `1introduction2.tex` l.71.** "For any classical $C(n)$ or
 $C'(\lambda)$ presentation $\langle S|R\rangle$, we can construct a graph as the disjoint

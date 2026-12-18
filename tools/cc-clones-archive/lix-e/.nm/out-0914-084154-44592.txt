@@ -1,7 +1,7 @@
-[job] 08:42:46 acn68 waiting for clone lock
+[job] 08:42:46 NODE waiting for clone lock
 [job] delta sync 9890ca815..e5a839117: 7 files changed
 ===== SUMMARY
-host acn68 cores slurm base e5a839117 log /projects/standard/hsiehph/sauer354/cc_clones/lix-e/.nm/build-0914-084154-44592.log
+host NODE cores slurm base e5a839117 log /CLUSTER/group/cc_clones/lix-e/.nm/build-0914-084154-44592.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4376 oleans
 --- errors (first 80 lines)
 25:✖ [4617/4619] Building GroupApproximation.Manuscript.SimpleKazhdanSofic.LamplighterAction (36s)

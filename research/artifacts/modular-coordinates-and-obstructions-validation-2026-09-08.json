@@ -1,7 +1,7 @@
 {
   "date": "2026-09-08",
   "scope": "Five handwritten proof families and their integration into the Iwahori and cellular-automaton routes. The Cairn check verifies graph structure and dependency closure, not Lean kernel correctness or discovery of a non-hyperlinear group.",
-  "execution": "MSI acn112, existing source cache under /projects/standard/hsiehph/sauer354/cairn-goal-20260908/full. Single-process graph check followed by preview, each bounded by a 45-second timeout. Repeated once after integrating five newly committed source files. No local program execution or builds.",
+  "execution": "MSI NODE, existing source cache under /CLUSTER/group/cairn-goal-20260908/full. Single-process graph check followed by preview, each bounded by a 45-second timeout. Repeated once after integrating five newly committed source files. No local program execution or builds.",
   "comparison_baseline": "312939c7ad115a6b5b3dbacfda597f354d742e42",
   "committed_source_overlay": "5ba20cc934b4cdcf4acf5bfc6ae172111b0dd8e1",
   "initial_committed_source_overlay": "e100cbcfa2c53c6a8692450e5c003a6fa233b028",

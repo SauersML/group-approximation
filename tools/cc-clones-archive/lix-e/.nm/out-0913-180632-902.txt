@@ -1,7 +1,7 @@
-[job] 18:08:40 acn50 waiting for clone lock
+[job] 18:08:40 NODE waiting for clone lock
 [job] delta sync 541bd14be..fc6687b3b: 5 files changed
 ===== SUMMARY
-host acn50 cores slurm base fc6687b3b log /projects/standard/hsiehph/sauer354/cc_clones/lix-e/.nm/build-0913-180632-902.log
+host NODE cores slurm base fc6687b3b log /CLUSTER/group/cc_clones/lix-e/.nm/build-0913-180632-902.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4224 oleans
 --- errors (first 80 lines)
 95:✖ [5000/5000] Building GroupApproximation.GGT.VanKampen.SurgeryOuterSideThickening (138s)

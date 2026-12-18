@@ -5,10 +5,10 @@
 #SBATCH --mem=12G
 #SBATCH --cpus-per-task=1
 #SBATCH --array=0-267
-#SBATCH --output=/projects/standard/hsiehph/sauer354/nonsofic_existence/msi-l14-profile27-n0131L-%A_%a.out
+#SBATCH --output=/CLUSTER/group/nonsofic_existence/msi-l14-profile27-n0131L-%A_%a.out
 
 set -euo pipefail
-cd /projects/standard/hsiehph/sauer354/nonsofic_existence
+cd /CLUSTER/group/nonsofic_existence
 rotation=$((SLURM_ARRAY_TASK_ID / 4))
 target=$((SLURM_ARRAY_TASK_ID % 4))
 python3 msi-stage/solve-l14-profile27-n0131-boundary.py \

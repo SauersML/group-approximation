@@ -11,7 +11,7 @@ artifacts:
 
 **ESTABLISHED by citation** (`abc-twisted-laurent-k-theory-fibration-citation`). P. Ara, M. Brustenga, G. Cortiñas,
 *K-theory of Leavitt path algebras*, Münster J. Math. 2 (2009), arXiv:0903.0056v2. Read on 2026-09-13 from the
-extracted text on MSI (`/projects/standard/hsiehph/ACCOUNT/lit-groups/abc-clean.txt`, lines 389–398, 399–401,
+extracted text on MSI (`/CLUSTER/group/lit-groups/abc-clean.txt`, lines 389–398, 399–401,
 941–957, 1017–1026). The extraction drops Greek letters, ⊗, ± and arrows. Below, those glyphs are restored from
 context and marked [·]; every word is verbatim.
 

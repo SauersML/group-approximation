@@ -1,5 +1,5 @@
 import os, subprocess, tempfile
-REPO = '/Users/user/nonsofic_existence'
+REPO = '/MAC/home/nonsofic_existence'
 S = os.path.dirname(os.path.abspath(__file__))
 os.chdir(REPO)
 MD = os.path.join(S, 'merged')

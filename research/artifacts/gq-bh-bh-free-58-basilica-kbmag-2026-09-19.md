@@ -9,10 +9,10 @@ Lane bh-free-58. This is the rewriting route to `basilica-hnn-extension-is-fp-in
 - **Relation to earlier work.** This repeats and extends the custom-completer search
   `experiments/hnn-rewriting-2026-09-17` (sw-093) with an established tool, KBMAG.
 
-## Setup (MSI acn112, standing small-compute envelope)
+## Setup (MSI NODE, standing small-compute envelope)
 
 - **Placement.** Every run was `taskset -c 30,31 nice -n 19 timeout <≤900>`, one at a time, with
-  output under `/projects/standard/hsiehph/ACCOUNT/bh-free-58/kb/`. Nothing ran locally. Total
+  output under `/CLUSTER/group/bh-free-58/kb/`. Nothing ran locally. Total
   kbprog time was about 13 minutes.
 - **The tool.** KBMAG (D. Holt; GAP package source `github.com/gap-packages/kbmag`). There is no GAP
   on MSI, so `kbprog` was compiled directly:

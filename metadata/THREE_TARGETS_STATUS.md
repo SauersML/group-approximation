@@ -696,7 +696,7 @@ tool call failed with `ENOSPC` mid-sweep.  A full disk is the purest
 false-green generator there is: writes fail, logs truncate, and a step that
 never ran can look like a step that passed.  Any build, audit run or gate
 result produced around this timestamp should be re-run rather than trusted.
-Largest consumers at the time: `/private/tmp/claude-501` at 2.1 GiB, of which
+Largest consumers at the time: `/MAC/tmp` at 2.1 GiB, of which
 1.7 GiB is this session's shared scratchpad — a 227 MiB `flt` git pack and a
 92 MiB `mathlib_all.txt` belonging to other lanes, which this lane did not
 touch.
@@ -1584,7 +1584,7 @@ read with that applied.
 
 ### Target 1 is now a machine result
 
-`brown-x1-verify` ran `scripts/ProblemXVerify.lean` on acn112.  At
+`brown-x1-verify` ran `scripts/ProblemXVerify.lean` on NODE.  At
 `not_problemX1Statement`: leading binder **false**, axioms
 `[propext, Classical.choice, Quot.sound]`, statement closure **27974**
 constants of which **21** are in `GroupApproximation` — `FiniteModel` and its

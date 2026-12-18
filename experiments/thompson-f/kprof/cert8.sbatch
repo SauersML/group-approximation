@@ -4,12 +4,12 @@
 #SBATCH --mem=24G
 #SBATCH --cpus-per-task=1
 #SBATCH --array=0-3
-#SBATCH --output=/scratch.global/sauer354/hl-f-kernel-profiles/logs/cert8_%A_%a.log
+#SBATCH --output=/CLUSTER/scratch/hl-f-kernel-profiles/logs/cert8_%A_%a.log
 # Explicit degree-8 common multiples a u = b v over F_2 for four sampled P_(2,2) pairs that kprof reports
 # settled at degree 8 (unsettled after degree 7 in the landed census), rechecked by composing PL maps
 # with ore_verify.py cert (no normal forms). Uses the landed ore_certify.py / ore_verify.py unchanged.
 set -u
-cd /scratch.global/sauer354/hl-f-kernel-profiles
+cd /CLUSTER/scratch/hl-f-kernel-profiles
 md5sum ore_linalg.py ore_certify.py ore_verify.py cert8_pairs.json
 i=$SLURM_ARRAY_TASK_ID
 /usr/bin/python3.12 -c "

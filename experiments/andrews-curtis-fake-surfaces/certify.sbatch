@@ -1,15 +1,15 @@
 #!/bin/bash
 #SBATCH --job-name=ac-fs-cert15
 #SBATCH --partition=agsmall
-#SBATCH --account=hsiehph
+#SBATCH --account=GROUP
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=16G
 #SBATCH --time=02:00:00
-#SBATCH --output=/scratch.global/sauer354/hl-andrews-curtis/fs/cert15-%j.log
+#SBATCH --output=/CLUSTER/scratch/hl-andrews-curtis/fs/cert15-%j.log
 set -uo pipefail
-D=/scratch.global/sauer354/hl-andrews-curtis/fs
+D=/CLUSTER/scratch/hl-andrews-curtis/fs
 cd $D
 PY=/usr/bin/python3.12
 for t in 1 2 3 4 5; do $PY fsac.py graphs $t > graphs-t$t.txt; $PY -c "import fsac; fsac.load_graphs($t)"; done

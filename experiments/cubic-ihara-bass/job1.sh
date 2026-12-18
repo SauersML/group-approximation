@@ -1,7 +1,7 @@
 #!/bin/bash
 # job1.sh -- nonlinear elements (elem 1-4) on P^2(F_p), split primes 300 < p < 1000:
 # arithmetic m = 19 and m = 1, Haar-random SL_3(F_p) pair, uniformly random permutations.
-D=/projects/standard/hsiehph/sauer354/ex/ex2-cubic-ihara-bass
+D=/CLUSTER/group/ex/ex2-cubic-ihara-bass
 cd "$D" || exit 1
 U="0 1 -1 0 -1 -1 -1 -1 -1"
 : > cmds1.txt

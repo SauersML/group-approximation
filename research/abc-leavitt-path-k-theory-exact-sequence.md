@@ -11,7 +11,7 @@ artifacts:
 
 **Established by citation.** Ara--Brustenga--Cortiñas, *K-theory of Leavitt
 path algebras*, Münster J. Math. 2 (2009), arXiv:0903.0056v2. Read 2026-09-12
-from the text on MSI (`/projects/standard/hsiehph/ACCOUNT/lit-groups/abc-clean.txt`).
+from the text on MSI (`/CLUSTER/group/lit-groups/abc-clean.txt`).
 
 > Theorem 7.6. Let k be a regular supercoherent ring and let E be a row-finite
 > quiver. Then K(L_k(E)) = hocofiber(K(k)^(E^0 \ Sink(E)) --(1 - N_E^t)-->

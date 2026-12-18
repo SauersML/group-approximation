@@ -1,7 +1,7 @@
-[job] 23:53:39 acn112 waiting for clone lock
+[job] 23:53:39 NODE waiting for clone lock
 [job] delta sync 9c0a4f8ce..aff623aaf: 14 files changed
 ===== SUMMARY
-host acn112 cores 88-95 base aff623aaf log /projects/standard/hsiehph/sauer354/cc_clones/lix-b/.nm/build-0911-235328-19689.log
+host NODE cores 88-95 base aff623aaf log /CLUSTER/group/cc_clones/lix-b/.nm/build-0911-235328-19689.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 2298 oleans
 --- errors (first 80 lines)
 48:✖ [8827/8827] Building GroupApproximation.CharClass.CohomologyKunnethTorusOf (25s)

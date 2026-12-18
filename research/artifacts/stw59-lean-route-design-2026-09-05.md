@@ -4,7 +4,7 @@ Architect's design for formalizing
 `research/artifacts/stw59-simple-ah-k1-counterexample-manuscript-2026-09-05.md`
 **fully unconditionally, with no residue**. Mathlib pin `81a5d257` (toolchain
 v4.32.0); every Mathlib name below was checked at that revision with
-`git -C /Users/user/mathlib4 grep -n <pat> 81a5d257 -- Mathlib`.
+`git -C /MAC/home/mathlib4 grep -n <pat> 81a5d257 -- Mathlib`.
 
 **Revision 3** (2026-09-05, latest) is the current route: §B.9. Revision 2 is
 superseded on the mathematics — it concluded that the integral Chern-character

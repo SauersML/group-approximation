@@ -1,7 +1,7 @@
-[job] 10:56:16 acn112 waiting for clone lock
+[job] 10:56:16 NODE waiting for clone lock
 [job] delta sync 191fc813d..eb314a807: 81 files changed
 ===== SUMMARY
-host acn112 cores 64-71 base eb314a807 log /projects/standard/hsiehph/sauer354/cc_clones/lix-a/.nm/build-0913-105612-95343.log
+host NODE cores 64-71 base eb314a807 log /CLUSTER/group/cc_clones/lix-a/.nm/build-0913-105612-95343.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3613 oleans
 --- errors (first 80 lines)
 6:✖ [10094/10094] Building GroupApproximation.GGT.VanKampen.Estimating.OsinLemma94BoundaryArcs (20s)

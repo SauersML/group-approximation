@@ -8,7 +8,7 @@ requires: []
 ---
 
 Read on 2026-09-12 from PDFs fetched on MSI and converted with ghostscript `txtwrite`
-(lane ex-weak-soficity, `/scratch.global/sauer354/ex/ex-weak-soficity/`). The primary
+(lane ex-weak-soficity, `/CLUSTER/scratch/ex/ex-weak-soficity/`). The primary
 papers (Annals 2001, Comm. Algebra 2002) were **not** re-read: the Annals landing page
 returned HTML, not the PDF. Both statements below are quoted by named experts in the area,
 and one of them is a coauthor of the primary.

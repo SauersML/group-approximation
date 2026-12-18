@@ -13,7 +13,7 @@ artifacts:
 J. reine angew. Math. 705 (2015), arXiv:1210.5800.
 
 **How it was read.** The arXiv e-print TeX was fetched on MSI on 2026-09-14 into
-`/scratch.global/sauer354/hl-bh-a2-boundary-hosts/src/1210.5800/main.tex`. Quotes are from
+`/CLUSTER/scratch/hl-bh-a2-boundary-hosts/src/1210.5800/main.tex`. Quotes are from
 that file.
 
 **Verbatim.**

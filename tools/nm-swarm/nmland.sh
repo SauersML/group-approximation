@@ -21,8 +21,8 @@
 #   NM_ATTIC=1       preserve any files (typically red edits to existing modules) on main as text
 #                    copies under attic/inflight/<lane>/<path>.txt; the real module is unchanged.
 set -uo pipefail
-NM=/private/tmp/claude-501/-Users-user-nonsofic-existence/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm
-REPO=/Users/user/nonsofic_existence
+NM=/MAC/tmp/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm
+REPO=/MAC/home/nonsofic_existence
 LANE=${1:?usage: nmland.sh <lane> <msgfile> <path...>}; MSG=${2:?msgfile}; shift 2
 [ $# -ge 1 ] || { echo "usage: nmland.sh <lane> <msgfile> <path...>"; exit 2; }
 [ -s "$MSG" ] || { echo "REFUSED: empty message file $MSG"; exit 2; }

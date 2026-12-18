@@ -4,7 +4,7 @@ Date: 2026-08-21
 
 ## Source inspected
 
-The supplied archive `/Users/user/Downloads/arXiv-1510.04085v2.gz` is the TeX
+The supplied archive `/MAC/home/Downloads/arXiv-1510.04085v2.gz` is the TeX
 source of W. T. Gowers and O. Hatami, *Inverse and stability theorems for
 approximate representations of finite groups*, arXiv:1510.04085v2.
 

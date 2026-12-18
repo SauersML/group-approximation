@@ -4,8 +4,8 @@
 # and prints the module names that are neither imported by origin/main's root nor imported by
 # another listed module (so wiring the printed names reaches every landed module).
 set -uo pipefail
-NM=/private/tmp/claude-501/-Users-user-nonsofic-existence/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm
-cd /Users/user/nonsofic_existence || exit 2
+NM=/MAC/tmp/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm
+cd /MAC/home/nonsofic_existence || exit 2
 git fetch -q origin main
 [ -s "$NM/landed.log" ] || { echo "(no landings)"; exit 0; }
 ROOT=$(git show origin/main:GroupApproximation.lean | grep '^import GroupApproximation' | awk '{print $2}' | sort -u)

@@ -70,6 +70,6 @@ Direct proof (2026-09-13, lane `bh-metabelian`). Write `G = R^n x| Γ`,
 **5. Conclusion.** `G <= Aut(T_d)` with `d = p^(n+k-1)`, and every level-1 state of
 every element lies in `G`. This is Zaremsky's definition, read from the extracted
 text of arXiv:2405.09722 on MSI
-(`/scratch.global/sauer354/bh-reviewer/2405.09722.txt`, l.109--110):
+(`/CLUSTER/scratch/bh-reviewer/2405.09722.txt`, l.109--110):
 "Definition 2.1 (Self-similar). A subgroup G ≤ Aut(T_d) is self-similar if its
 image in S_d ≀_d Aut(T_d) under the above isomorphism is contained in S_d ≀_d G." ∎

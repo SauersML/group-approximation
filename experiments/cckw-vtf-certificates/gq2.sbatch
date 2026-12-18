@@ -4,12 +4,12 @@
 #SBATCH -t 12:00:00
 #SBATCH --mem=16G
 #SBATCH -c 1
-#SBATCH -o /scratch.global/sauer354/hl-hyperbolic-rf-2/logs/gq2.%A_%a.log
+#SBATCH -o /CLUSTER/scratch/hl-hyperbolic-rf-2/logs/gq2.%A_%a.log
 # Lane hl-hyperbolic-rf-2: gq_vtf.g on the VTF-"?" CCKW groups of another half-girth table.
 # Submit with: sbatch --array=1-16%3 --export=ALL,TAG=344 gq2.sbatch   (TAG in 344, 444)
-cd /scratch.global/sauer354/hl-hyperbolic-rf-2 || exit 1
+cd /CLUSTER/scratch/hl-hyperbolic-rf-2 || exit 1
 module load sagemath/10.7
-export DOT_SAGE=/scratch.global/sauer354/hl-hyperbolic-rf-2/dotsage
+export DOT_SAGE=/CLUSTER/scratch/hl-hyperbolic-rf-2/dotsage
 i=$SLURM_ARRAY_TASK_ID
 T=${TAG:?TAG unset}
 mkdir -p out

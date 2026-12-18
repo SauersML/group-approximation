@@ -1,7 +1,7 @@
-[job] 18:09:25 acn112 waiting for clone lock
+[job] 18:09:25 NODE waiting for clone lock
 [job] delta sync b122008b7..7ad403c52: 19 files changed
 ===== SUMMARY
-host acn112 cores 88-95 base 7ad403c52 log /projects/standard/hsiehph/sauer354/cc_clones/lix-i/.nm/build-0913-180914-12240.log
+host NODE cores 88-95 base 7ad403c52 log /CLUSTER/group/cc_clones/lix-i/.nm/build-0913-180914-12240.log
 purged 1 stale artifact sets (source-newer=1, import-newer=0) of 3663 oleans
 --- errors (first 80 lines)
 51:✖ [5022/5022] Building GroupApproximation.GGT.VanKampen.SurgeryCellSideThickening (13s)

@@ -5,9 +5,9 @@
 #SBATCH --mem=512M
 #SBATCH -c 1
 #SBATCH --array=0-35%8
-#SBATCH -o /scratch.global/sauer354/vcollapse/va.%A_%a.log
+#SBATCH -o /CLUSTER/scratch/vcollapse/va.%A_%a.log
 # Annealing search for fixed-point-free almost-homomorphisms V -> Sym(k) (Bleak-Quick (2.4)).
-cd /scratch.global/sauer354/vcollapse || exit 1
+cd /CLUSTER/scratch/vcollapse || exit 1
 [ -x vanneal ] || gcc -O2 -o vanneal vanneal.c -lm
 md5sum vanneal.c "$0"
 KS=(12 24 48 96 192 384); i=$SLURM_ARRAY_TASK_ID

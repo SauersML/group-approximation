@@ -2,9 +2,9 @@
 
 ## The runs
 
-- Four short runs of `checks.py` on acn112, through the msi wrapper, as
+- Four short runs of `checks.py` on NODE, through the msi wrapper, as
   `taskset -c 30,31 nice -n 19 timeout 900`. Each took about 32 s, with `rc=0`.
-- The final version is below, and its output is `checks4.out` in `/projects/standard/hsiehph/ACCOUNT/bh-finf-hyp/`.
+- The final version is below, and its output is `checks4.out` in `/CLUSTER/group/bh-finf-hyp/`.
 - Nothing ran locally.
 - **Atoms.** Exact atoms of `B_n`, `n ≤ 6`, read on the sphere of radius 8.
 - **True types.** BBMZ morphism types. They are found by testing every candidate `g = y x_0^{-1}` against

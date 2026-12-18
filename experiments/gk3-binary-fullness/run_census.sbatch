@@ -4,10 +4,10 @@
 #SBATCH -c 6
 #SBATCH --mem=24G
 #SBATCH -J gk3-cover
-#SBATCH -o /scratch.global/sauer354/gk3-binary-fullness/logs/%x-%j.log
+#SBATCH -o /CLUSTER/scratch/gk3-binary-fullness/logs/%x-%j.log
 # Linear census of rank-deficient tower coverings over V. Outputs only under the lane scratch dir.
 set -euo pipefail
-W=/scratch.global/sauer354/gk3-binary-fullness
+W=/CLUSTER/scratch/gk3-binary-fullness
 cd "$W"
 PY=/usr/bin/python3.11
 $PY tower_cover_census.py --mode controls --budget 3000 --samples 8 --seed 11 --dense 6000 --out out/controls.jsonl &

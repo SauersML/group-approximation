@@ -5,9 +5,9 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=3G
 #SBATCH --time=01:00:00
-#SBATCH --output=/projects/standard/hsiehph/sauer354/nonsofic_existence/research/artifacts/affine-omega-pic-%A-%a.out
+#SBATCH --output=/CLUSTER/group/nonsofic_existence/research/artifacts/affine-omega-pic-%A-%a.out
 
-cd /projects/standard/hsiehph/sauer354/nonsofic_existence || exit 1
+cd /CLUSTER/group/nonsofic_existence || exit 1
 python3 research/artifacts/search-leavitt-affine-omega-relative-pictures.py \
   --min-area 6 --max-area 6 --stop-on-hit \
   --shard "$SLURM_ARRAY_TASK_ID" --shards 8

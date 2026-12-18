@@ -4,8 +4,8 @@
 #SBATCH -t 03:00:00
 #SBATCH --mem=32G
 #SBATCH -c 1
-#SBATCH -o /scratch.global/sauer354/hl-balanced-census-16/logs/census17.%j.log
-cd /scratch.global/sauer354/hl-balanced-census-16 || exit 1
+#SBATCH -o /CLUSTER/scratch/hl-balanced-census-16/logs/census17.%j.log
+cd /CLUSTER/scratch/hl-balanced-census-16 || exit 1
 md5sum census_balanced.py census15.txt
 /usr/bin/python3.12 census_balanced.py 17 census17.txt 2> census17.stats
 cat census17.stats

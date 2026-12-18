@@ -6,7 +6,7 @@ local build was run.
 Command:
 
 ```text
-/Users/user/msi-node/msi 'module load python3/3.12.4_anaconda2024.06-1_libmamba && PYTHONPATH=. python3 experiments/odd_native_s_factor_return_diamond_gl7_audit.py'
+/MAC/home/msi-node/msi 'module load python3/3.12.4_anaconda2024.06-1_libmamba && PYTHONPATH=. python3 experiments/odd_native_s_factor_return_diamond_gl7_audit.py'
 ```
 
 Output:

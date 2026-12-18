@@ -14,7 +14,7 @@ import os
 import re
 import sys
 
-sys.path.insert(0, "/projects/standard/hsiehph/sauer354/kdf-screen/screen")
+sys.path.insert(0, "/CLUSTER/group/kdf-screen/screen")
 import df_table_screen as T  # noqa: E402
 
 NPTS = 63

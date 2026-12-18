@@ -2,8 +2,8 @@
 # Extra invariants of the n = 20 run: every input graph has exactly one GRAPH line, every GRAPH line
 # has surv 0, every TOTAL line has fails 0 and budget 0 with the same options, and stderr is empty.
 set -u
-cd /scratch.global/sauer354/zds/search/n20 || { echo NO_DIR; echo DONE; exit 1; }
-T=$(mktemp -d /scratch.global/sauer354/zds/search/check20.XXXX)
+cd /CLUSTER/scratch/zds/search/n20 || { echo NO_DIR; echo DONE; exit 1; }
+T=$(mktemp -d /CLUSTER/scratch/zds/search/check20.XXXX)
 cat g20.*.g6 | sort > "$T/in"
 grep -h '^GRAPH' r20.*.out | awk '{ print $3 }' | sort > "$T/out"
 echo "input $(wc -l < "$T/in") graphed $(wc -l < "$T/out") distinct $(uniq "$T/out" | wc -l)"

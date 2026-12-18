@@ -4,8 +4,8 @@
 #SBATCH -t 01:00:00
 #SBATCH --mem=8G
 #SBATCH -c 1
-#SBATCH -o /scratch.global/sauer354/hl-kl-counterexample/census2.%j.log
-cd /scratch.global/sauer354/hl-kl-counterexample || exit 1
+#SBATCH -o /CLUSTER/scratch/hl-kl-counterexample/census2.%j.log
+cd /CLUSTER/scratch/hl-kl-counterexample || exit 1
 md5sum census2.py
 /usr/bin/python3.12 census2.py 6,7 survivors67.txt
 wc -l survivors67.txt

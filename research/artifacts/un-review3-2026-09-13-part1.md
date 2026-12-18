@@ -23,7 +23,7 @@ of the formulas displayed in the node.
 | 11 | `crossed-products-are-transformation-steinberg-algebras` | PASS (PRIOR: Beuter–Gonçalves; citation route added) |
 | 12 | root `kazhdan-elementary-approximation-type-mirrors-ring-type`, flagship | wiring PASS |
 
-## Quote checks (arXiv TeX sources fetched on MSI, `/projects/standard/hsiehph/ACCOUNT/ex/un-verify-3/`)
+## Quote checks (arXiv TeX sources fetched on MSI, `/CLUSTER/group/ex/un-verify-3/`)
 
 - **Rainone–Sims arXiv:1707.04516v2**, `\begin{theorem}\label{Tarski}` (TeX l.1103–1110). The statement matches
   `rainone-sims-tarski-alternative-for-monoids-citation` verbatim.

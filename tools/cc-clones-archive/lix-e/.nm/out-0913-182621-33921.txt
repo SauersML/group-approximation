@@ -1,7 +1,7 @@
-[job] 18:26:54 acn112 waiting for clone lock
+[job] 18:26:54 NODE waiting for clone lock
 [job] delta sync cde3aabeb..b92757ddc: 20 files changed
 ===== SUMMARY
-host acn112 cores 80-87 base b92757ddc log /projects/standard/hsiehph/sauer354/cc_clones/lix-e/.nm/build-0913-182621-33921.log
+host NODE cores 80-87 base b92757ddc log /CLUSTER/group/cc_clones/lix-e/.nm/build-0913-182621-33921.log
 purged 1 stale artifact sets (source-newer=1, import-newer=0) of 4235 oleans
 --- errors (first 80 lines)
 21:✖ [4112/4115] Building GroupApproximation.Dynamics.TwoEndedTailSymbols (86s)

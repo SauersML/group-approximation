@@ -1,7 +1,7 @@
-[job] 02:53:44 acn32 waiting for clone lock
+[job] 02:53:44 NODE waiting for clone lock
 [job] delta sync 924105b04..9dda53a05: 279 files changed
 ===== SUMMARY
-host acn32 cores slurm base 9dda53a05 log /projects/standard/hsiehph/sauer354/cc_clones/lix-m/.nm/build-0913-025304-66495.log
+host NODE cores slurm base 9dda53a05 log /CLUSTER/group/cc_clones/lix-m/.nm/build-0913-025304-66495.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 2334 oleans
 --- errors (first 80 lines)
 6:✖ [4943/4945] Building GroupApproximation.Manuscript.NonMF.AffineDoublingLiteralModel (13s)

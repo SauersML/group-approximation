@@ -1,7 +1,7 @@
-[job] 02:25:09 acn143 waiting for clone lock
+[job] 02:25:09 NODE waiting for clone lock
 [job] delta sync 38107691a..d2cf04137: 60 files changed
 ===== SUMMARY
-host acn143 cores slurm base d2cf04137 log /projects/standard/hsiehph/sauer354/cc_clones/lix-e/.nm/build-0913-022359-56894.log
+host NODE cores slurm base d2cf04137 log /CLUSTER/group/cc_clones/lix-e/.nm/build-0913-022359-56894.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 2446 oleans
 --- errors (first 80 lines)
 3:✖ [2671/2672] Building GroupApproximation.Algebra.IntegerGaussValuations (12s)

@@ -8,7 +8,7 @@ requires: []
 ---
 
 Citation import. Read on MSI on 2026-09-12 from the PDFs, converted with
-ghostscript `txtwrite` in `/scratch.global/sauer354/bh-rn/`.
+ghostscript `txtwrite` in `/CLUSTER/scratch/bh-rn/`.
 
 * **Items 1-3.** B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*,
   New Mathematical Monographs 11, Cambridge University Press 2008, read from

@@ -39,13 +39,13 @@ SENTINEL_ATLAS_BAT1_DONE
 Audit and retrieval commands:
 
 ```text
-/Users/user/msi-node/msi \
+/MAC/home/msi-node/msi \
   "sacct -j 17081018 --format=JobID,State,Elapsed,MaxRSS,ExitCode"
-/Users/user/msi-node/msi get \
-  /projects/standard/hsiehph/ACCOUNT/nonsofic_existence/experiments/atlas-rank5-balanced-area-17081018.log \
+/MAC/home/msi-node/msi get \
+  /CLUSTER/group/nonsofic_existence/experiments/atlas-rank5-balanced-area-17081018.log \
   experiments/atlas-rank5-balanced-area-17081018.log
-/Users/user/msi-node/msi get \
-  /projects/standard/hsiehph/ACCOUNT/nonsofic_existence/experiments/atlas-rank5-balanced-area.json \
+/MAC/home/msi-node/msi get \
+  /CLUSTER/group/nonsofic_existence/experiments/atlas-rank5-balanced-area.json \
   experiments/atlas-rank5-balanced-area.json
 ```
 

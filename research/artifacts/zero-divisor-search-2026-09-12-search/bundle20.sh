@@ -3,11 +3,11 @@
 # Copies the bundle to /projects so it survives scratch purges.
 set -u
 J=595808
-D=/scratch.global/sauer354/zds/search/n20
-P=/projects/standard/hsiehph/sauer354/zds-search/n20
+D=/CLUSTER/scratch/zds/search/n20
+P=/CLUSTER/group/zds-search/n20
 cd "$D" || { echo NO_DIR; echo DONE; exit 1; }
 for i in $(seq 0 127); do cat "n20.${J}_$i.log"; done > n20.$J.logs.txt
-bash /projects/standard/hsiehph/sauer354/zds-search/agg.sh 20 $J > n20.$J.agg.txt 2>&1
+bash /CLUSTER/group/zds-search/agg.sh 20 $J > n20.$J.agg.txt 2>&1
 for i in $(seq 0 127); do grep -E '^(GRAPH|TOTAL)' "r20.$i.out"; done | gzip -9n > r20.lines.txt.gz
 mkdir -p "$P"
 cp n20.$J.logs.txt n20.$J.agg.txt r20.lines.txt.gz zds20.c "$P"/

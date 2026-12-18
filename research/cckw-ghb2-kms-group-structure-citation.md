@@ -12,7 +12,7 @@ Citation import, not a reproof.
 P.-E. Caprace, M. Conder, M. Kaluba, S. Witzel, *Hyperbolic generalized triangle groups,
 property (T) and finite simple quotients*, arXiv:2011.09276. Downloaded from arXiv on
 2026-09-12 and read from ghostscript text extraction on MSI
-(`/scratch.global/sauer354/hs-cand/cckw2.txt`):
+(`/CLUSTER/scratch/hs-cand/cckw2.txt`):
 - Theorem 1.3 and its display of `G_{HB_2}(p)`;
 - Theorem 3.1 (i)–(v) with its proof sketch;
 - the half-girth type `(3,4,4)` of `G_{HB_2}(p)`;

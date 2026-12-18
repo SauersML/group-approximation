@@ -1,7 +1,7 @@
-[job] 04:23:22 acn112 waiting for clone lock
+[job] 04:23:22 NODE waiting for clone lock
 [job] delta sync 72599dad7..37252fbab: 68 files changed
 ===== SUMMARY
-host acn112 cores 80-87 base 37252fbab log /projects/standard/hsiehph/sauer354/cc_clones/lix-j/.nm/build-0913-042317-94264.log
+host NODE cores 80-87 base 37252fbab log /CLUSTER/group/cc_clones/lix-j/.nm/build-0913-042317-94264.log
 purged 1 stale artifact sets (source-newer=1, import-newer=0) of 2492 oleans
 --- errors (first 80 lines)
 6:✖ [4587/4587] Building GroupApproximation.Manuscript.OneSidedMFRadical.JacobsonPresentedSentences (16s)

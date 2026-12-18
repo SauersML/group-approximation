@@ -8,7 +8,7 @@ requires: []
 ---
 
 This imports two results. Both PDFs were fetched on MSI on 2026-09-12 into
-`/projects/standard/hsiehph/sauer354/jnt/` (`thom-v1.pdf`, `jn-v3.pdf`) and read
+`/CLUSTER/group/jnt/` (`thom-v1.pdf`, `jn-v3.pdf`) and read
 page by page.
 - **Thom, *A remark about the spectral radius*, arXiv:1306.1767v1, Theorem 1
   (p.2):** "Let Γ be a finitely generated non-amenable group and Σ be a finite

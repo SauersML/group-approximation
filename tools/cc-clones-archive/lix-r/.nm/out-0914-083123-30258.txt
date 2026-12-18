@@ -1,7 +1,7 @@
-[job] 08:31:32 acn222 waiting for clone lock
+[job] 08:31:32 NODE waiting for clone lock
 [job] delta sync 22f1b26f1..169cd95cb: 10 files changed
 ===== SUMMARY
-host acn222 cores slurm base 169cd95cb log /projects/standard/hsiehph/sauer354/cc_clones/lix-r/.nm/build-0914-083123-30258.log
+host NODE cores slurm base 169cd95cb log /CLUSTER/group/cc_clones/lix-r/.nm/build-0914-083123-30258.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3499 oleans
 --- errors (first 80 lines)
 3:✖ [2414/2416] Building GroupApproximation.Analysis.TwistedGroupVonNeumannFactor (52s)

@@ -1,7 +1,7 @@
 [job] 18:33:16 n17 waiting for clone lock
 [job] delta sync 1ffeb09b3..30b67c864: 1 files changed
 ===== SUMMARY
-host n17 cores slurm base 30b67c864 log /projects/standard/hsiehph/sauer354/cc_clones/lix-f/.nm/build-0913-183017-52812.log
+host n17 cores slurm base 30b67c864 log /CLUSTER/group/cc_clones/lix-f/.nm/build-0913-183017-52812.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3359 oleans
 --- errors (first 80 lines)
 --- per-module

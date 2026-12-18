@@ -9,7 +9,7 @@ artifacts:
   - research/artifacts/fp-simple-amenable-z2-sft-2026-09-12.md
 ---
 
-**Citation import.** Read on 2026-09-12 from the arXiv TeX source on MSI (`/scratch.global/sauer354/fpsz2/src/1802.03265.d/article1.tex`).
+**Citation import.** Read on 2026-09-12 from the arXiv TeX source on MSI (`/CLUSTER/scratch/fpsz2/src/1802.03265.d/article1.tex`).
 
 J. Labbé, *A self-similar aperiodic set of 19 Wang tiles*, arXiv:1802.03265:
 - **Definitions** (lines 225–240): tiles sit on integer lattice points without rotation. A tiling is valid if every pair of contiguous edges has the same colour. `Omega_T` is the set of all valid tilings `Z^2 -> T`, and a nonempty Wang shift is aperiodic if none of its tilings has a nontrivial period.

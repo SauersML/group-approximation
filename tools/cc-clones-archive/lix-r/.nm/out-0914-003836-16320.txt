@@ -1,7 +1,7 @@
-[job] 00:39:12 acn157 waiting for clone lock
+[job] 00:39:12 NODE waiting for clone lock
 [job] delta sync e0d824adc..bb887b17d: 8 files changed
 ===== SUMMARY
-host acn157 cores slurm base bb887b17d log /projects/standard/hsiehph/sauer354/cc_clones/lix-r/.nm/build-0914-003836-16320.log
+host NODE cores slurm base bb887b17d log /CLUSTER/group/cc_clones/lix-r/.nm/build-0914-003836-16320.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3482 oleans
 --- errors (first 80 lines)
 --- per-module

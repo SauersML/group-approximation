@@ -1,7 +1,7 @@
 [job] 23:31:44 n7 waiting for clone lock
 [job] delta sync b4a7f3b70..5801a5272: 49 files changed
 ===== SUMMARY
-host n7 cores slurm base 5801a5272 log /projects/standard/hsiehph/sauer354/cc_clones/lix-e/.nm/build-0913-232908-40574.log
+host n7 cores slurm base 5801a5272 log /CLUSTER/group/cc_clones/lix-e/.nm/build-0913-232908-40574.log
 purged 2 stale artifact sets (source-newer=2, import-newer=0) of 4339 oleans
 --- errors (first 80 lines)
 133:✖ [10192/10192] Building GroupApproximation.GGT.VanKampen.Estimating.OsinPocketFullArcLakeModel (29s)

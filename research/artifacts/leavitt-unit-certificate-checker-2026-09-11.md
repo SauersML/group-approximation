@@ -1,7 +1,7 @@
 # Exact certificate checker over R^x = L_(F_2)(1,2)^x (2026-09-11)
 
 Code: `experiments/nonsofic-certificates/`. Claim: `leavitt-unit-certificate-predicates-are-decidable`.
-Shared MSI copy: `/projects/standard/hsiehph/ACCOUNT/nonsofic-certificates/current/`.
+Shared MSI copy: `/CLUSTER/group/nonsofic-certificates/current/`.
 Lanes call it; they do not copy it.
 
 ## What PASS means

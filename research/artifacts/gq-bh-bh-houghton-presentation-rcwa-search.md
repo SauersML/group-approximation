@@ -1,7 +1,7 @@
 # Bounded GAP/RCWA search for a finitely generated non-strongly shift-similar group (2026-09-18)
 
 Lane bh-houghton-presentation, approved by the coordinator: 3 runs, single core, ≤ 10 min each, output on
-`/projects/standard/hsiehph/ACCOUNT/gqsrc/bh-houghton-presentation/`, and nothing left running. The software is
+`/CLUSTER/group/gqsrc/bh-houghton-presentation/`, and nothing left running. The software is
 GAP 4.13.1 from the release tarball, built in user space there, with the bundled RCWA and ResClasses packages
 (the IO package was compiled for the FR dependency).
 

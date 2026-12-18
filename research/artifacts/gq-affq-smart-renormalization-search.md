@@ -19,7 +19,7 @@ validated on full finite tapes with whole-array comparison:
 
 ## What remains valid from the first search
 
-Compute on MSI only (`/projects/standard/hsiehph/ACCOUNT/gqsrc/gq-affq/`), single core,
+Compute on MSI only (`/CLUSTER/group/gqsrc/gq-affq/`), single core,
 python3, fixed seeds. SMART table from Callard–Salo arXiv:2208.00685v3 `distortion-1-smart.tex`.
 
 | run | window radius `r` | `R_EQ` | result | status |

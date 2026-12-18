@@ -8,7 +8,7 @@ requires: []
 ---
 
 Citation import. On 2026-09-13 the PDF of arXiv:2303.08943v2 (30 Aug 2023) was
-fetched on MSI into `/scratch.global/sauer354/ex/ex-nh-deligne-hs/blsw.pdf` and
+fetched on MSI into `/CLUSTER/scratch/ex/ex-nh-deligne-hs/blsw.pdf` and
 pages 1--16 were read. U. Bader, A. Lubotzky, R. Sauer, S. Weinberger,
 *Stability and instability of lattices in semisimple groups*, J. Anal. Math.
 151 (2023), no. 1, 1--23; the journal data is from reference [3] of

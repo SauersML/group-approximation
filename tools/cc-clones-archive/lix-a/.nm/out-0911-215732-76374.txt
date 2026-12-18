@@ -1,7 +1,7 @@
-[job] 21:58:24 cn1079 waiting for clone lock
+[job] 21:58:24 NODE waiting for clone lock
 [job] delta sync 9d5cf111f..a0ff25d62: 172 files changed
 ===== SUMMARY
-host cn1079 cores slurm base a0ff25d62 log /projects/standard/hsiehph/sauer354/cc_clones/lix-a/.nm/build-0911-215732-76374.log
+host NODE cores slurm base a0ff25d62 log /CLUSTER/group/cc_clones/lix-a/.nm/build-0911-215732-76374.log
 purged 474 stale artifact sets (source-newer=0, import-newer=474) of 2527 oleans
 --- errors (first 80 lines)
 22:✖ [8805/8811] Building GroupApproximation.CharClass.LIXKGenSect (34s)

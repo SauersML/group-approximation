@@ -13,7 +13,7 @@ artifacts:
 Cuntz–Krieger algebras*, J. reine angew. Math. 513 (1999), 115–144, arXiv:1302.5593.
 
 **How it was read.** The arXiv e-print TeX was fetched on MSI on 2026-09-14 into
-`/scratch.global/sauer354/hl-bh-a2-boundary-hosts/src/1302.5593/main.tex`. Quotes are from
+`/CLUSTER/scratch/hl-bh-a2-boundary-hosts/src/1302.5593/main.tex`. Quotes are from
 that file.
 
 **Verbatim.**

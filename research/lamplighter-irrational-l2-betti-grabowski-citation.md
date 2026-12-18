@@ -8,7 +8,7 @@ requires: []
 ---
 
 Both read from PDF text extracted on MSI on 2026-09-12
-(`/scratch.global/sauer354/ex/ex-lueck-approximation/lit/`).
+(`/CLUSTER/scratch/ex/ex-lueck-approximation/lit/`).
 - Ł. Grabowski, *Irrational l2-invariants arising from the lamplighter group*,
   arXiv:1009.0229v4. Abstract: "Finally we show that the l2-Betti number of a matrix over the
   integral group ring of the group Z_p ≀ Z, where p is a natural number greater than 1, can be

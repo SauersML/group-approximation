@@ -6,7 +6,7 @@ import runpy
 import time
 
 started = time.monotonic()
-out = Path('/projects/standard/hsiehph/sauer354/hrf-breakthrough-2026-09-20-sym4')
+out = Path('/CLUSTER/group/hrf-breakthrough-2026-09-20-sym4')
 data = runpy.run_path(str(out/'probe.py'))
 from sage.all import matrix, diagonal_matrix, prod
 R, A, B, C, PB, PC, z = [data[s] for s in ('R','A','B','C','PB','PC','z')]

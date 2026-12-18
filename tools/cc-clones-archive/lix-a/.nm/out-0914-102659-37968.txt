@@ -1,7 +1,7 @@
-[job] 10:30:29 cn1032 waiting for clone lock
+[job] 10:30:29 NODE waiting for clone lock
 [job] delta sync 4c9455581..e39a422ba: 15 files changed
 ===== SUMMARY
-host cn1032 cores slurm base e39a422ba log /projects/standard/hsiehph/sauer354/cc_clones/lix-a/.nm/build-0914-102659-37968.log
+host NODE cores slurm base e39a422ba log /CLUSTER/group/cc_clones/lix-a/.nm/build-0914-102659-37968.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4115 oleans
 --- errors (first 80 lines)
 28:✖ [2422/2423] Building GroupApproximation.Analysis.VonNeumannSpatialIsomorphism (25s)

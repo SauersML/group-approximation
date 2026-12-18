@@ -9,7 +9,7 @@ requires: []
 
 Citation import. C. Weibel, *The K-book: an introduction to algebraic K-theory* (Grad. Stud. Math. 145, AMS, 2013). Read
 2026-09-13 from the author's chapter PDFs `https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.IV.pdf` and `Kbook.III.pdf`.
-The text was extracted on MSI with ghostscript (`/scratch.global/sauer354/sk/sk-open-4/KIV.txt`, lines 543–549;
+The text was extracted on MSI with ghostscript (`/CLUSTER/scratch/sk/sk-open-4/KIV.txt`, lines 543–549;
 `KIII.txt`, line 2396). The extraction splits sub- and superscripts onto separate lines; they are restored below and
 marked [·]. Every word is verbatim.
 

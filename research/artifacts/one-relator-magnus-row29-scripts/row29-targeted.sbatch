@@ -4,12 +4,12 @@
 #SBATCH -t 06:00:00
 #SBATCH --mem=2G
 #SBATCH -c 1
-#SBATCH -o /scratch.global/sauer354/orm-row29/row29-targeted.%j.log
+#SBATCH -o /CLUSTER/scratch/orm-row29/row29-targeted.%j.log
 # Lane solve-one-relator-magnus: theory-guided virtual fibring search for row 29,
 # G = <a,t | AAttATaTAttaaTT>, over metabelian covers from Delta(s) = -3 + s + s^2.
 # Calibration first on row 23 (AAttAATTAtAtaTT, certified at index 3 by the census),
 # then row 29, then the independent verifier over both outputs.
-cd /scratch.global/sauer354/orm-row29 || exit 1
+cd /CLUSTER/scratch/orm-row29 || exit 1
 module load python/3.11 2>/dev/null || true
 PY=$(command -v python3.11 || command -v python3)
 md5sum vfib.py verify.py vfib_targeted.py "$0"

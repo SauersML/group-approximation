@@ -1,7 +1,7 @@
-[job] 10:10:11 acn99 waiting for clone lock
+[job] 10:10:11 NODE waiting for clone lock
 [job] delta sync a9ef79561..9afdc9615: 25 files changed
 ===== SUMMARY
-host acn99 cores slurm base 9afdc9615 log /projects/standard/hsiehph/sauer354/cc_clones/lix-r/.nm/build-0914-100702-37379.log
+host NODE cores slurm base 9afdc9615 log /CLUSTER/group/cc_clones/lix-r/.nm/build-0914-100702-37379.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3510 oleans
 --- errors (first 80 lines)
 60:✖ [3051/3052] Building GroupApproximation.Analysis.PauliHyperfiniteDensity (23s)

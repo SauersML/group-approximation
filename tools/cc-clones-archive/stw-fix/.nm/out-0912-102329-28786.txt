@@ -1,7 +1,7 @@
-[job] 10:26:48 acn77 waiting for clone lock
+[job] 10:26:48 NODE waiting for clone lock
 [job] delta sync 864fdf3d2..304cd87a3: 34 files changed
 ===== SUMMARY
-host acn77 cores slurm base 304cd87a3 log /projects/standard/hsiehph/sauer354/cc_clones/stw-fix/.nm/build-0912-102329-28786.log
+host NODE cores slurm base 304cd87a3 log /CLUSTER/group/cc_clones/stw-fix/.nm/build-0912-102329-28786.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4770 oleans
 --- errors (first 80 lines)
 670:✖ [4970/4970] Building GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerHereditary (18s)

@@ -5,12 +5,12 @@
 #SBATCH --mem=2G
 #SBATCH -c 1
 #SBATCH --array=0-31%8
-#SBATCH -o /scratch.global/sauer354/zds/search/n18/n18.%A_%a.log
+#SBATCH -o /CLUSTER/scratch/zds/search/n18/n18.%A_%a.log
 # zds on the connected triangle-free cubic graphs with 18 vertices: shard i of 32 by geng res/mod.
 # The binary zds18 is compiled once before submission; its md5 is printed by every shard.
 SIF=/common/software/install/bundle/images/REGISTRY_HOST/shpc_module_library/sagemath/10.7/REGISTRY_HOST-shpc_module_library-sagemath-10.7-sha256:ea6b3bd2762c322e36841aaffe64ecad83d8969a2576d2b5165f79af3bbcdd17.sif
 module load singularity 2>/dev/null
-cd /scratch.global/sauer354/zds/search/n18 || exit 1
+cd /CLUSTER/scratch/zds/search/n18 || exit 1
 OPTS="-c 1000 -cl 64000 -pw 4 8"
 i=$SLURM_ARRAY_TASK_ID
 md5sum zds18 zds18.c "$0"

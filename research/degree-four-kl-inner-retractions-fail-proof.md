@@ -40,11 +40,11 @@ case.
 The run was performed remotely through the permitted MSI wrapper:
 
 ```text
-/Users/user/msi-node/msi put \
+/MAC/home/msi-node/msi put \
   research/artifacts/screen-degree4-full-copy-inner.py \
-  /projects/standard/hsiehph/ACCOUNT/screen-degree4-full-copy-inner.py
-/Users/user/msi-node/msi \
-  'python3 /projects/standard/hsiehph/ACCOUNT/screen-degree4-full-copy-inner.py'
+  /CLUSTER/group/screen-degree4-full-copy-inner.py
+/MAC/home/msi-node/msi \
+  'python3 /CLUSTER/group/screen-degree4-full-copy-inner.py'
 ```
 
 The exact output was

@@ -24,20 +24,20 @@ proof artifacts or certify their content.
 
 ## Environment and command
 
-- Host: MSI `acn112`.
+- Host: MSI `NODE`.
 - Start: `2026-09-20T18:17:51Z` (UTC).
 - Interpreter: `/usr/bin/python3.12`, Python `3.12.13`; standard library only.
 - Working directory:
-  `/projects/standard/hsiehph/ACCOUNT/bh-finalize-20260920/beyond-polynomial-germs`.
+  `/CLUSTER/group/bh-finalize-20260920/beyond-polynomial-germs`.
 - Limits: one CPU (affinity 63), nice level 10, 60-second wall timeout,
   1 GiB virtual-memory cap.
 - Result: exit 0; status `passed`; 0.87 seconds elapsed;
   maximum RSS 17,180 KiB; empty stderr.
 
-Executed remotely through `/Users/user/msi-node/msi -n acn112`:
+Executed remotely through `/MAC/home/msi-node/msi -n NODE`:
 
 ```sh
-cd /projects/standard/hsiehph/ACCOUNT/bh-finalize-20260920/beyond-polynomial-germs
+cd /CLUSTER/group/bh-finalize-20260920/beyond-polynomial-germs
 ulimit -v 1048576
 /usr/bin/time -f 'elapsed_seconds=%e max_rss_kib=%M exit_status=%x' \
   -o timing.txt timeout 60s nice -n 10 taskset -c 63 \

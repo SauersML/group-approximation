@@ -99,8 +99,8 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=4G
 #SBATCH --time=02:00:00
-#SBATCH --output=/scratch.global/sauer354/hl-f-skew-product-rate/skew.%j.log
-cd /scratch.global/sauer354/hl-f-skew-product-rate || exit 1
+#SBATCH --output=/CLUSTER/scratch/hl-f-skew-product-rate/skew.%j.log
+cd /CLUSTER/scratch/hl-f-skew-product-rate || exit 1
 mkdir -p out; i=0
 while read -r line; do i=$((i+1)); echo "$line > out/run$i.txt"; done < skew.jobs > skew.cmds
 xargs -P 16 -I{} sh -c "{}" < skew.cmds

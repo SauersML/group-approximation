@@ -1,7 +1,7 @@
-[job] 09:39:12 acn112 waiting for clone lock
+[job] 09:39:12 NODE waiting for clone lock
 [job] delta sync e4cb2d641..864fdf3d2: 11 files changed
 ===== SUMMARY
-host acn112 cores 88-95 base 864fdf3d2 log /projects/standard/hsiehph/sauer354/cc_clones/stw-fix/.nm/build-0912-093908-24152.log
+host NODE cores 88-95 base 864fdf3d2 log /CLUSTER/group/cc_clones/stw-fix/.nm/build-0912-093908-24152.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4769 oleans
 --- errors (first 80 lines)
 625:✖ [4967/4970] Building GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerPhi (11s)

@@ -9,7 +9,7 @@ requires: []
 
 Source: K.-U. Bux, C. Llosa Isenrich, X. Wu, *On the Boone--Higman Conjecture
 for groups acting on locally finite trees*, arXiv:2408.05673v2, extracted text on
-MSI (`/scratch.global/sauer354/orbh-lit/2408.05673.txt`), read 2026-09-13.
+MSI (`/CLUSTER/scratch/orbh-lit/2408.05673.txt`), read 2026-09-13.
 Hats are transliterated: `Ĝ` for the augmented graph of groups and `T̂` for its
 Bass--Serre tree. The calligraphic gate system is written `𝒢`.
 

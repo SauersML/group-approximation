@@ -14,7 +14,7 @@ artifacts:
   - PDF from https://dmtcs.episciences.org/3918/pdf (DMTCS 19:3, 2017, #4, the arXiv:1507.02472v5 version), text extracted with `pdftotext -layout`;
   - read: the abstract, Definition 1, Proposition 5, Theorem 1 with the first line of its proof, Corollary 2, Example 3, and Theorem 2 with the sentence after it.
 - **Doucha–Gismatullin:**
-  - TeX e-print of arXiv:2008.10565, fetched to /scratch.global/sauer354/gk3-dual-surjunctivity/src/;
+  - TeX e-print of arXiv:2008.10565, fetched to /CLUSTER/scratch/gk3-dual-surjunctivity/src/;
   - read: the post-surjectivity definitions and Observation, Theorem isom and its Corollary, the Section 3 closure results, and Theorem kap with its Claim and proof.
 - **Bartholdi (with an appendix by Kielak):**
   - TeX e-print of arXiv:1605.09133;

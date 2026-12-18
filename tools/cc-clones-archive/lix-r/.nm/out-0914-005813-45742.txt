@@ -1,7 +1,7 @@
-[job] 00:58:17 acn112 waiting for clone lock
+[job] 00:58:17 NODE waiting for clone lock
 [job] delta sync bb887b17d..ad284eb8c: 4 files changed
 ===== SUMMARY
-host acn112 cores 80-87 base ad284eb8c log /projects/standard/hsiehph/sauer354/cc_clones/lix-r/.nm/build-0914-005813-45742.log
+host NODE cores 80-87 base ad284eb8c log /CLUSTER/group/cc_clones/lix-r/.nm/build-0914-005813-45742.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3482 oleans
 --- errors (first 80 lines)
 127:✖ [10210/10210] Building GroupApproximation.GGT.VanKampen.Estimating.OsinPocketCellWalkNoninterleavingJoints (22s)

@@ -1,7 +1,7 @@
-[job] 12:23:05 acn112 waiting for clone lock
+[job] 12:23:05 NODE waiting for clone lock
 [job] delta sync e6d20ddb4..4119ef053: 31 files changed
 ===== SUMMARY
-host acn112 cores 72-79 base 4119ef053 log /projects/standard/hsiehph/sauer354/cc_clones/lix-g/.nm/build-0912-122300-9839.log
+host NODE cores 72-79 base 4119ef053 log /CLUSTER/group/cc_clones/lix-g/.nm/build-0912-122300-9839.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 2430 oleans
 --- errors (first 80 lines)
 26:✖ [8827/8841] Building GroupApproximation.CharClass.OddPDiagonal (31s)

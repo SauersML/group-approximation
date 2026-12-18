@@ -1,7 +1,7 @@
-[job] 19:00:31 acn112 waiting for clone lock
+[job] 19:00:31 NODE waiting for clone lock
 [job] delta sync 245cb6dcc..20f65e6be: 11 files changed
 ===== SUMMARY
-host acn112 cores 72-79 base 20f65e6be log /projects/standard/hsiehph/sauer354/cc_clones/lix-f/.nm/build-0913-190003-80821.log
+host NODE cores 72-79 base 20f65e6be log /CLUSTER/group/cc_clones/lix-f/.nm/build-0913-190003-80821.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3370 oleans
 --- errors (first 80 lines)
 --- per-module

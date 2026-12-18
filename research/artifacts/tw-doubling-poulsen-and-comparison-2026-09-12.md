@@ -138,7 +138,7 @@ finite-dimensional simplex with dense extreme points is a single point. ∎
 ## 5. Toms's algebras
 
 Source: arXiv:2606.12188v2. The text on MSI at
-`/projects/standard/hsiehph/ACCOUNT/lit/toms-winter/2606.12188.txt` was read at
+`/CLUSTER/group/lit/toms-winter/2606.12188.txt` was read at
 lines 331–441, 1001–1050 and 1171–1300.
 
 **5.1 The non-simple limit (Section 4).**

@@ -1,7 +1,7 @@
-[job] 08:42:46 acn87 waiting for clone lock
+[job] 08:42:46 NODE waiting for clone lock
 [job] delta sync fc88159fc..0fd4b8615: 138 files changed
 ===== SUMMARY
-host acn87 cores slurm base 0fd4b8615 log /projects/standard/hsiehph/sauer354/cc_clones/lix-b/.nm/build-0914-084206-68298.log
+host NODE cores slurm base 0fd4b8615 log /CLUSTER/group/cc_clones/lix-b/.nm/build-0914-084206-68298.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3513 oleans
 --- errors (first 80 lines)
 6:✖ [4953/4953] Building GroupApproximation.GGT.VanKampen.CombMapNeighbourFacesNoninterleaving (121s)

@@ -4,9 +4,9 @@
 #SBATCH --time=02:00:00
 #SBATCH --mem=4G
 #SBATCH --cpus-per-task=1
-#SBATCH --output=/projects/standard/hsiehph/sauer354/d4l12b-%A-%a.out
+#SBATCH --output=/CLUSTER/group/d4l12b-%A-%a.out
 
 set -euo pipefail
-cd /projects/standard/hsiehph/sauer354
+cd /CLUSTER/group
 python3 search-degree4-length12-branch-b.py --shard "$SLURM_ARRAY_TASK_ID"
 

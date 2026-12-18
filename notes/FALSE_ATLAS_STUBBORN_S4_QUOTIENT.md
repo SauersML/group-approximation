@@ -119,7 +119,7 @@ and enumerates the order-168 image.  The independent discovery calculation
 is
 
 ```text
-/Users/user/.pixi/bin/gap -q \
+/MAC/home/.pixi/bin/gap -q \
   experiments/atlas_stubborn_s4_quotient.g
 ```
 

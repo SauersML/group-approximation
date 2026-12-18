@@ -4,12 +4,12 @@
 #SBATCH -t 12:00:00
 #SBATCH --mem=48G
 #SBATCH -c 1
-#SBATCH -o /scratch.global/sauer354/hl-hyperbolic-rf-2/logs/gqbig.%j.log
+#SBATCH -o /CLUSTER/scratch/hl-hyperbolic-rf-2/logs/gqbig.%j.log
 # Lane hl-hyperbolic-rf-2: rerun of one gq_vtf.g task that hit GAP's 12g workspace limit, with 44g.
 # Submit with: TAG=334 IDX=26 sbatch --export=ALL gq_big.sbatch   (TAG in 334, 344, 444)
-cd /scratch.global/sauer354/hl-hyperbolic-rf-2 || exit 1
+cd /CLUSTER/scratch/hl-hyperbolic-rf-2 || exit 1
 module load sagemath/10.7
-export DOT_SAGE=/scratch.global/sauer354/hl-hyperbolic-rf-2/dotsage
+export DOT_SAGE=/CLUSTER/scratch/hl-hyperbolic-rf-2/dotsage
 T=${TAG:?TAG unset}; i=${IDX:?IDX unset}
 mkdir -p out
 P=out/gq_big_${T}_$i.prelude.g

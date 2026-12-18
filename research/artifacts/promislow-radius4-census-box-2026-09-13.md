@@ -310,7 +310,7 @@ pending. `sbox2_2_hard.out`, `sbox2_3_hard.out`, `sbox2_4_hard.out`,
 ### Cancellation (2026-09-13 17:44:22)
 
 Every remaining task was cancelled in the same second by uid 81060, which is
-`sauer354`, the account the jobs run under. Nothing in the job directory
+`USER`, the account the jobs run under. Nothing in the job directory
 gives a reason. `sacct -j 689435,689436 -X -o JobID,State,Elapsed,End -P`,
 verbatim:
 

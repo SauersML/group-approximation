@@ -10,7 +10,7 @@ import time
 
 started = time.monotonic()
 path = Path(sys.argv[1] if len(sys.argv)>1 else
-            '/projects/standard/hsiehph/sauer354/hrf-breakthrough-2026-09-20-sym4/all-certificates.json')
+            '/CLUSTER/group/hrf-breakthrough-2026-09-20-sym4/all-certificates.json')
 bundle = json.loads(path.read_text())
 ZERO, ONE, Z = (0, 0), (1, 0), (0, 1)
 ZERO_EXPONENT = (0,)*9

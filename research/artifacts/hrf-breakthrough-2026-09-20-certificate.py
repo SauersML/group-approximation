@@ -5,7 +5,7 @@ import runpy
 import time
 
 started = time.monotonic()
-out = Path('/projects/standard/hsiehph/sauer354/hrf-breakthrough-2026-09-20-sym4')
+out = Path('/CLUSTER/group/hrf-breakthrough-2026-09-20-sym4')
 data = runpy.run_path(str(out/'probe.py'))
 R, I = data['R'], data['I']
 coefficients = R.one().lift(I)

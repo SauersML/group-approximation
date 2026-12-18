@@ -1,7 +1,7 @@
 """Plan the coordinator sweep: live path, rescue path (attic), skip, or defer, per classified path.
 Writes stage/<repo path> copies, specs.txt (gkland specs), acks.txt (GK_ACK), plan.tsv."""
 import os, subprocess, shutil, re, sys
-REPO = '/Users/user/nonsofic_existence'
+REPO = '/MAC/home/nonsofic_existence'
 S = os.path.dirname(os.path.abspath(__file__))
 STG = os.path.join(S, 'stage')
 ATTIC = 'attic/sweep-2026-09-12/'

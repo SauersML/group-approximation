@@ -1,5 +1,5 @@
 import os, sys, subprocess, collections, time
-REPO = '/Users/user/nonsofic_existence'
+REPO = '/MAC/home/nonsofic_existence'
 S = os.path.dirname(os.path.abspath(__file__))
 os.chdir(REPO)
 TIP = subprocess.check_output(['git', 'rev-parse', 'origin/main'], text=True).strip()

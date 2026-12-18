@@ -10,7 +10,7 @@ artifacts:
 ---
 
 Citation import. The statements were read on 2026-09-13 from the arXiv e-print TeX source, fetched and extracted on MSI
-(`/scratch.global/sauer354/sk/sk-cstar-simple-2/1410_2518/main.tex`).
+(`/CLUSTER/scratch/sk/sk-cstar-simple-2/1410_2518/main.tex`).
 
 **E. Breuillard, M. Kalantar, M. Kennedy, N. Ozawa, *C*-simplicity and the unique trace property for discrete groups*,
 arXiv:1410.2518**, Section `sec:examples`. Verbatim up to macros:

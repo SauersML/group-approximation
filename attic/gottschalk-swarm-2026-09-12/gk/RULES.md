@@ -315,9 +315,9 @@ This supersedes every older roster below. You are ONE lane. You are NOT the coor
 
 * On this Mac only: git, grep, reading and editing files, and the two gk scripts. No Python,
   Lean, TeX, SAT, or scripts of your own. Do not Read multi-page PDFs locally.
-* On MSI (wrapper `/Users/user/msi-node/msi`), only a tiny exact check of a finished
+* On MSI (wrapper `/MAC/home/msi-node/msi`), only a tiny exact check of a finished
   certificate: one core, at most 10 minutes, at most 2G, via the shared checker in
-  `/projects/standard/hsiehph/sauer354/nonsofic-certificates/current/experiments/nonsofic-certificates/`
+  `/CLUSTER/group/nonsofic-certificates/current/experiments/nonsofic-certificates/`
   (README in `experiments/nonsofic-certificates/README.md`). No searches, sweeps, enumerations,
   or Lean builds anywhere. At most one MSI job per lane at a time, never left running.
 * `cairn check` runs only in `gk-cairn-steward`, on MSI.
@@ -331,7 +331,7 @@ An edit that is not on main is unsaved. Each coherent edit (a node, an artifact,
 lands immediately with
 
 ```bash
-GK=/private/tmp/claude-501/-Users-user-nonsofic-existence/0a930a1d-0cf3-4aa0-b91a-b8bfce7d68c7/scratchpad/gk
+GK=/MAC/tmp/0a930a1d-0cf3-4aa0-b91a-b8bfce7d68c7/scratchpad/gk
 bash $GK/gkland.sh <your-lane> <msgfile> <path> [<path>...]
 ```
 
@@ -349,7 +349,7 @@ bash $GK/gkland.sh <your-lane> <msgfile> <path> [<path>...]
   merge your change into it, and rerun with `GK_ACK="<path>=<blob printed by gkshow>"`.
   `LINT FAILED` (exit 3) means a node would redden the graph; fix it. `GAVE UP` means rerun.
 * New files: write them at their final path in the shared checkout
-  `/Users/user/nonsofic_existence/`, then land at once. Keep a backup copy in
+  `/MAC/home/nonsofic_existence/`, then land at once. Keep a backup copy in
   `$GK/lanes/<lane>/` until landed.
 * Edits to existing files (including your own after a peer touched them): fetch main's copy
   with gkshow, edit that copy in `$GK/lanes/<lane>/`, land with `path@/abs/copy` plus `GK_ACK`.

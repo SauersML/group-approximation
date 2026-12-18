@@ -11,7 +11,7 @@ artifacts:
 
 **Source.** A. A. Klyachko, *A funny property of sphere and equations over
 groups*, Comm. Algebra 21(7) (1993), 2555--2575. Publisher PDF, MSI copy
-`/scratch.global/sauer354/hl-kl-torsion/src/k93/k93.pdf`
+`/CLUSTER/scratch/hl-kl-torsion/src/k93/k93.pdf`
 (md5 `f312bfcc4bed22ff5dfb23f82181f2ab`); pages 2568--2575 read as rendered
 page images on 2026-09-14. The pins are in section 1 of the artifact.
 

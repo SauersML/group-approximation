@@ -89,7 +89,7 @@ of Section 3.
 * **The nesting survivors fall into five domain codes:**
   `0 10 110 111` (12 range permutations), `0 100 101 11` (12), `00 01 10 11` (24),
   `00 010 011 1` (36) and `000 001 01 1` (36). The full list is in the run output
-  `/projects/standard/hsiehph/ACCOUNT/kdf-leavitt/runs/rescreen_w3_d2.json`.
+  `/CLUSTER/group/kdf-leavitt/runs/rescreen_w3_d2.json`.
 * **Structural filter.** By `sofic-support-cannot-install-half-corner-comparison`,
   a survivor can install the comparison only if `<K, h>` is nonsofic. Any
   survivor with `<K, h>` finite, amenable or residually finite is dead, whatever
@@ -98,7 +98,7 @@ of Section 3.
 * **Window `m = 4`, degree 2** (job 507650, 297 s). The `f_0`-sector has rank 512.
   None of the 120 has a kernel, so all 120 survive again.
 * **Group-order test** (job 507132, 173 s; script
-  `/projects/standard/hsiehph/ACCOUNT/kdf-leavitt/runs/kdf_order.py`). For each
+  `/CLUSTER/group/kdf-leavitt/runs/kdf_order.py`). For each
   survivor, balls of `<K, h>` were grown on the generators `g^(+-1)`,
   `(u g u^-1)^(+-1)`, `h^(+-1)` up to 4000 elements. None closes: every `<K, h>` is
   infinite, and the last sphere ratio is at least 3.0. The order of `h` is at

@@ -1,7 +1,7 @@
-[job] 15:43:07 acn112 waiting for clone lock
+[job] 15:43:07 NODE waiting for clone lock
 [job] delta sync dc864839f..bea690544: 6 files changed
 ===== SUMMARY
-host acn112 cores 64-71 base bea690544 log /projects/standard/hsiehph/sauer354/cc_clones/lix-b/.nm/build-0913-154223-29890.log
+host NODE cores 64-71 base bea690544 log /CLUSTER/group/cc_clones/lix-b/.nm/build-0913-154223-29890.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3379 oleans
 --- errors (first 80 lines)
 3:✖ [1042/1042] Building GroupApproximation.Dynamics.SubshiftLanguageStabilization (5.3s)

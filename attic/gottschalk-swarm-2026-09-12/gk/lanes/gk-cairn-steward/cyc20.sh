@@ -1,5 +1,5 @@
-RD=/projects/standard/hsiehph/sauer354/gk-steward
-W=/projects/standard/hsiehph/sauer354/cc-gk-steward; cd "$W" || exit 1; PY=/usr/bin/python3.11
+RD=/CLUSTER/group/gk-steward
+W=/CLUSTER/group/cc-gk-steward; cd "$W" || exit 1; PY=/usr/bin/python3.11
 grep 'dependency cycle' "$RD/out/check.out" | grep -E 'ternary-anti-central-unit-class-is-nonpositive|products-with-a-sofic-factor-are-surjunctive' > "$RD/out/cyc20.txt"
 cat "$RD/out/cyc20.txt"
 echo "--- statuses:"

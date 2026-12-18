@@ -10,7 +10,7 @@ artifacts:
 ---
 
 W. Lück, *L²-Invariants from the Algebraic Point of View*, arXiv:math/0310489. Read from the TeX
-source `ltwoalg.tex`, fetched on MSI on 2026-09-14 into `/scratch.global/sauer354/hl-one-cell-l2/`.
+source `ltwoalg.tex`, fetched on MSI on 2026-09-14 into `/CLUSTER/scratch/hl-one-cell-l2/`.
 Quotes are verbatim TeX.
 
 - **Definitions, l.1127–1178.**

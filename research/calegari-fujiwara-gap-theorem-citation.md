@@ -8,7 +8,7 @@ requires: []
 ---
 
 Quoted verbatim from arXiv:math/0611889 (`wordstable0.28.tex`, fetched on MSI into
-`/scratch.global/sauer354/hl-zd-amplification/src/math_0611889/`).
+`/CLUSTER/scratch/hl-zd-amplification/src/math_0611889/`).
 
 (1) **Theorem A′, l.256–280.** "\begin{improved_gap_thm}[Gap Theorem, strong version]
 Let $G$ be a word-hyperbolic group that is $\delta$-hyperbolic with respect to a

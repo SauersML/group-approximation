@@ -10,7 +10,7 @@ artifacts:
 ---
 
 Source: A. A. Klyachko, arXiv:math/0406382v4, `main.tex`, fetched on MSI into
-`/scratch.global/sauer354/hl-kl-torsion/src/0406382/`.
+`/CLUSTER/scratch/hl-kl-torsion/src/0406382/`.
 
 - l.252--254: "Theorem 1'. Any unimodular generalized equation over a
   torsion-free group is solvable over it."

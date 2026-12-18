@@ -1,6 +1,6 @@
 [job] 20:27:43 n23 waiting for clone lock
 ===== SUMMARY
-host n23 cores slurm base d69606505 log /projects/standard/hsiehph/sauer354/cc_clones/stw-fix/.nm/build-0911-202558-95608.log
+host n23 cores slurm base d69606505 log /CLUSTER/group/cc_clones/stw-fix/.nm/build-0911-202558-95608.log
 purged 4 stale artifact sets (source-newer=2, import-newer=2) of 4746 oleans
 --- errors (first 80 lines)
 631:✖ [10133/10148] Building GroupApproximation.GGT.HullSCUnconePathPoints (13s)

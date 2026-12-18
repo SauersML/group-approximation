@@ -1,7 +1,7 @@
 [job] 13:34:04 n47 waiting for clone lock
 [job] delta sync 7a3f05eb6..224d5a765: 1 files changed
 ===== SUMMARY
-host n47 cores slurm base 224d5a765 log /projects/standard/hsiehph/sauer354/cc_clones/lix-a/.nm/build-0914-113555-81760.log
+host n47 cores slurm base 224d5a765 log /CLUSTER/group/cc_clones/lix-a/.nm/build-0914-113555-81760.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4138 oleans
 --- errors (first 80 lines)
 --- per-module

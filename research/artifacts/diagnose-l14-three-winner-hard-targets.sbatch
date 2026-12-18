@@ -5,10 +5,10 @@
 #SBATCH --time=02:00:00
 #SBATCH --mem=4G
 #SBATCH --cpus-per-task=1
-#SBATCH --output=/projects/standard/hsiehph/sauer354/nonsofic_existence/msi-d4-three-hard%a-%A.out
+#SBATCH --output=/CLUSTER/group/nonsofic_existence/msi-d4-three-hard%a-%A.out
 
 set -euo pipefail
-cd /projects/standard/hsiehph/sauer354/nonsofic_existence
+cd /CLUSTER/group/nonsofic_existence
 
 carriers=(293 309 313)
 carrier=${carriers[$((SLURM_ARRAY_TASK_ID / 4))]}

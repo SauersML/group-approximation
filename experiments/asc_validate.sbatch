@@ -5,11 +5,11 @@
 #SBATCH --time=00:40:00
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64g
-#SBATCH --output=/projects/standard/hsiehph/sauer354/nonsofic_existence/experiments/asc-validate.out
+#SBATCH --output=/CLUSTER/group/nonsofic_existence/experiments/asc-validate.out
 set -euo pipefail
-cd /projects/standard/hsiehph/sauer354/nonsofic_existence
+cd /CLUSTER/group/nonsofic_existence
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-PY=/projects/standard/hsiehph/sauer354/atlas-torch-gpu-venv/bin/python3
+PY=/CLUSTER/group/atlas-torch-gpu-venv/bin/python3
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 
 echo "== gate: U = I baseline (boundary must vanish, interior must not) =="

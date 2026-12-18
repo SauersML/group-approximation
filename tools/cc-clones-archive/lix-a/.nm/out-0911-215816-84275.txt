@@ -1,7 +1,7 @@
-[job] 22:00:50 acn78 waiting for clone lock
+[job] 22:00:50 NODE waiting for clone lock
 [job] delta sync a0ff25d62..19c641d25: 2 files changed
 ===== SUMMARY
-host acn78 cores slurm base 19c641d25 log /projects/standard/hsiehph/sauer354/cc_clones/lix-a/.nm/build-0911-215816-84275.log
+host NODE cores slurm base 19c641d25 log /CLUSTER/group/cc_clones/lix-a/.nm/build-0911-215816-84275.log
 purged 7 stale artifact sets (source-newer=0, import-newer=7) of 2065 oleans
 --- errors (first 80 lines)
 39:✖ [8710/8710] Building GroupApproximation.Analysis.LIXCor4PowersStage (23s)

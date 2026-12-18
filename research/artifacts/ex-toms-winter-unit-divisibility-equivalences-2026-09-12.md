@@ -13,7 +13,7 @@ Lane `ex-toms-winter`. Companion to `research/artifacts/ex-toms-winter-bauer-div
 ## Source read
 
 M. Rørdam, W. Winter, *The Jiang–Su algebra revisited*, arXiv:0801.2259, MSI copy
-`/projects/standard/hsiehph/ACCOUNT/lit/ex-toms-winter/0801.2259.txt`, lines 455–545 and 800–860.
+`/CLUSTER/group/lit/ex-toms-winter/0801.2259.txt`, lines 455–545 and 800–860.
 - **Proposition 5.1**, verbatim: "Let A be a unital C∗-algebra of stable rank one, and let n be a
   natural number. The following four conditions are equivalent:
   - (i) There exists x ∈ W(A) such that nx ≤ ⟨1_A⟩ ≤ (n+1)x.

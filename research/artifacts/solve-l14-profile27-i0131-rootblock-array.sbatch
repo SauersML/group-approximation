@@ -5,10 +5,10 @@
 #SBATCH --mem=12G
 #SBATCH --cpus-per-task=1
 #SBATCH --array=0-8575%199
-#SBATCH --output=/projects/standard/hsiehph/sauer354/nonsofic_existence/msi-l14-profile27-i0131r-%A_%a.out
+#SBATCH --output=/CLUSTER/group/nonsofic_existence/msi-l14-profile27-i0131r-%A_%a.out
 
 set -euo pipefail
-cd /projects/standard/hsiehph/sauer354/nonsofic_existence
+cd /CLUSTER/group/nonsofic_existence
 prefixes=32
 per_rotation=$((4 * prefixes))
 rotation=$((SLURM_ARRAY_TASK_ID / per_rotation))

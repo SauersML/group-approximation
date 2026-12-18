@@ -4,9 +4,9 @@
 # overlay map by <local map tsv>, run the census passes, copy cc-out/ back to
 # $NM/census/out-<tag>/.  Prints the tag and the pass exit codes.
 set -uo pipefail
-NM=/private/tmp/claude-501/-Users-user-nonsofic-existence/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm
-REPO=/Users/user/nonsofic_existence
-MSI=/Users/user/msi-node/msi; SOCK=/tmp/msi-login.sock; ALIAS=__MSI_LOGIN__
+NM=/MAC/tmp/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm
+REPO=/MAC/home/nonsofic_existence
+MSI=/MAC/home/msi-node/msi; SOCK=/tmp/msi-login.sock; ALIAS=__MSI_LOGIN__
 RSH="ssh -S $SOCK -o HostKeyAlias=$ALIAS -o LogLevel=ERROR"
 MAPF=${1:-}
 cd "$REPO" || exit 2

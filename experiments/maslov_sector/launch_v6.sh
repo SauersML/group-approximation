@@ -1,5 +1,5 @@
 module load python3
-cd /projects/standard/hsiehph/sauer354/maslov_experiment
+cd /CLUSTER/group/maslov_experiment
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 mkdir -p v6
 # phase A (no dependency on the d=4 seed): d=10 and d=20 pinned p=4 runs, plus an unpinned control

@@ -16,9 +16,9 @@
 # Run it with Bash run_in_background: true (builds can take many minutes).  One probe
 # per lane at a time; never kill a running probe (the remote build keeps the lock).
 set -uo pipefail
-NM=/private/tmp/claude-501/-Users-user-nonsofic-existence/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm
-REPO=/Users/user/nonsofic_existence
-MSI=/Users/user/msi-node/msi; SOCK=/tmp/msi-login.sock; ALIAS=__MSI_LOGIN__
+NM=/MAC/tmp/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm
+REPO=/MAC/home/nonsofic_existence
+MSI=/MAC/home/msi-node/msi; SOCK=/tmp/msi-login.sock; ALIAS=__MSI_LOGIN__
 P=/projects/standard/__MSI_GROUP__/__MSI_USER__
 LANE=${1:?usage: nmprobe.sh <lane> <Module...>}; shift
 [ $# -ge 1 ] || { echo "usage: nmprobe.sh <lane> <Module...>"; exit 2; }

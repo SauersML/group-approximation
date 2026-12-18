@@ -1,7 +1,7 @@
-[job] 00:04:23 acn35 waiting for clone lock
+[job] 00:04:23 NODE waiting for clone lock
 [job] delta sync 9d422f49d..1f3ee6058: 8 files changed
 ===== SUMMARY
-host acn35 cores slurm base 1f3ee6058 log /projects/standard/hsiehph/sauer354/cc_clones/lix-c/.nm/build-0912-000107-87088.log
+host NODE cores slurm base 1f3ee6058 log /CLUSTER/group/cc_clones/lix-c/.nm/build-0912-000107-87088.log
 purged 1 stale artifact sets (source-newer=1, import-newer=0) of 2094 oleans
 --- errors (first 80 lines)
 3:✖ [2248/2248] Building GroupApproximation.CharClass.OddPDiagonalAug (97s)

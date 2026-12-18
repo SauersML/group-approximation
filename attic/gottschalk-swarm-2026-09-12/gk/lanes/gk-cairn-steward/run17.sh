@@ -1,9 +1,9 @@
 set -u
-RD=/projects/standard/hsiehph/sauer354/gk-steward
+RD=/CLUSTER/group/gk-steward
 LOCK=$RD/check.lock
 if [ -d "$LOCK" ] && [ -n "$(find "$LOCK" -maxdepth 0 -mmin +8)" ]; then rmdir "$LOCK" && echo "removed stale lock"; fi
 bash $RD/gkcheck.sh
-W=/projects/standard/hsiehph/sauer354/cc-gk-steward; cd "$W" || exit 1; PY=/usr/bin/python3.11
+W=/CLUSTER/group/cc-gk-steward; cd "$W" || exit 1; PY=/usr/bin/python3.11
 echo "--- requested statuses:"
 for id in ternary-anti-central-summand-has-no-weakly-finite-image; do
   if [ ! -f "research/$id.md" ]; then echo "$id [NOT-IN-TREE]"; continue; fi

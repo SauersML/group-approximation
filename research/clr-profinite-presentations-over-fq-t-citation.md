@@ -9,7 +9,7 @@ requires: []
 
 Citation import, not a reproof. The statements (C1)--(C3) of the claim were
 read from the arXiv e-print of arXiv:1508.00526 (`ProfinitePresentations_August28.tex`),
-fetched into `/scratch.global/sauer354/hl-hyperlinear-vs-sofic/papers/clr1508/`
+fetched into `/CLUSTER/scratch/hl-hyperlinear-vs-sofic/papers/clr1508/`
 on MSI on 2026-09-13, at the TeX line numbers recorded in the claim. The
 verbatim transcriptions are repeated in
 `research/artifacts/hl-hyperlinear-vs-sofic-2026-09-13.md`.

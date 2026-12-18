@@ -5,9 +5,9 @@
 #SBATCH --mem=4G
 #SBATCH -c 1
 #SBATCH --array=0-31%16
-#SBATCH -o /scratch.global/sauer354/solve-bh-2v/search/bs12f2.%A_%a.log
+#SBATCH -o /CLUSTER/scratch/solve-bh-2v/search/bs12f2.%A_%a.log
 # Rerun of 705555 with the order test after the conjugation test. f <=3 bricks, g <=4 bricks, sides <=3. Shard i of 32.
-cd /scratch.global/sauer354/solve-bh-2v/search || exit 1
+cd /CLUSTER/scratch/solve-bh-2v/search || exit 1
 md5sum bs12search.py bs12searchf.py
 /usr/bin/python3.12 bs12searchf.py 3 3 4 3 $SLURM_ARRAY_TASK_ID 32
 echo ALLDONE

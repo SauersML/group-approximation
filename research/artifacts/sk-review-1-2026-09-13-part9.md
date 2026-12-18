@@ -61,7 +61,7 @@
 **Status of the claim.** For R_X both ring hypotheses (exchange, sr ≤ 2) are open, as the node says. So this claim does not by itself prove the note's theorem ✓.
 
 **Bounded parts.**
-- Stepanov's Theorem 4.4 and the meaning of "standard" were not re-read. The import quotes the page images; the PDF is on MSI at /projects/standard/hsiehph/ACCOUNT/un-stepanov/stepanov.pdf.
+- Stepanov's Theorem 4.4 and the meaning of "standard" were not re-read. The import quotes the page images; the PDF is on MSI at /CLUSTER/group/un-stepanov/stepanov.pdf.
 - Vaserstein's statement (2) and Theorem 4 were not re-read either; that PDF is on MSI too.
 - Before the note cites Stepanov for simplicity, sk-citations should re-read p. 2152.
 

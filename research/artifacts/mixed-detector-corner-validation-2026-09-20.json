@@ -36,16 +36,16 @@
   "schema_hygiene_status_changes": {},
   "kernel_version": "2.13.2",
   "execution": {
-    "host": "acn112",
+    "host": "NODE",
     "cpu_affinity": [
       127
     ],
     "nice": 19,
     "timeout_seconds": 60,
-    "storage": "/projects/standard/hsiehph/sauer354/cairn-safety-20260920.NUBe2X"
+    "storage": "/CLUSTER/group/cairn-safety-20260920.NUBe2X"
   },
   "cli_deviation": "No full check/preview CLI or app build: standard source parser, lint_nodes, Graph, and duplicate_findings ran directly on pinned blobs; artifact path existence used the exact Git tree, revision pins used git cat-file.",
-  "frontier_output": "/projects/standard/hsiehph/sauer354/cairn-safety-20260920.NUBe2X/mixed-corner-FRONTIER.md",
+  "frontier_output": "/CLUSTER/group/cairn-safety-20260920.NUBe2X/mixed-corner-FRONTIER.md",
   "frontier_lock_policy": "empty snapshot lock map; actual pinned Git history, no fabricated baseline",
   "node_count": 34289,
   "baseline_revision": "b7fd1c7284f9839d55e1a92ea31f029bedb349f8",

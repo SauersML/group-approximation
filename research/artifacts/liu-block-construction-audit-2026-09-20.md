@@ -22,7 +22,7 @@ Rechecking, restating, and encoding these arguments in Cairn does not
 constitute a new discovery of those results or their proof mechanisms.
 
 Local source examined:
-`/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq/lit/liu-nonhyperlinear-2026-09-20.pdf`.
+`/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq/lit/liu-nonhyperlinear-2026-09-20.pdf`.
 The PDF metadata records creation on September 20, 2026. Equations were
 read from the PDF text; pages 18 and 23 were also rendered and inspected
 to disambiguate the block Cholesky formulas and parameter square roots.

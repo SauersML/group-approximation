@@ -5208,10 +5208,10 @@ index 15c22a40f..444fa61c5 100644
 -* No `sorry`, no new axioms, no literature-transcription premises.  The only
 -  property `(T)` input is the in-repo theorem
 -  `ExplicitNonMFBase.base_hasKazhdanPropertyT`.
--* All builds on MSI (sioux, warm cache); nothing heavy locally.
+-* All builds on MSI (PARTITION, warm cache); nothing heavy locally.
 -* Agents do NOT run `git add/commit/push`; the coordinator commits.
 -* Remote build lock (shared working dir!): before `scripts/msi-build.sh`,
--  acquire `msi 'mkdir /projects/standard/hsiehph/sauer354/nonsofic_existence/.agentlock'`
+-  acquire `msi 'mkdir /CLUSTER/group/nonsofic_existence/.agentlock'`
 -  (success = you own it); release with `rmdir` immediately after the build
 -  command returns.  If busy, work on proofs locally and retry later; steal
 -  only if the lock dir is older than 25 minutes (`find ... -mmin +25`).

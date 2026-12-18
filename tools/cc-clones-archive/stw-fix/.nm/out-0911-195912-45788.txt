@@ -1,6 +1,6 @@
-[job] 19:59:20 acn112 waiting for clone lock
+[job] 19:59:20 NODE waiting for clone lock
 ===== SUMMARY
-host acn112 cores 80-87 base 23f99b77f log /projects/standard/hsiehph/sauer354/cc_clones/stw-fix/.nm/build-0911-195912-45788.log
+host NODE cores 80-87 base 23f99b77f log /CLUSTER/group/cc_clones/stw-fix/.nm/build-0911-195912-45788.log
 purged 137 stale artifact sets (source-newer=23, import-newer=114) of 4877 oleans
 --- errors (first 80 lines)
 542:✖ [10074/10093] Building GroupApproximation.GGT.HullSCCyclicPeripheralRemoval (211s)

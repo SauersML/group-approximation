@@ -1,7 +1,7 @@
-[job] 19:42:31 cn1019 waiting for clone lock
+[job] 19:42:31 NODE waiting for clone lock
 [job] delta sync 79f422ef2..21cdcf15b: 4 files changed
 ===== SUMMARY
-host cn1019 cores slurm base 21cdcf15b log /projects/standard/hsiehph/sauer354/cc_clones/lix-l/.nm/build-0913-194215-24219.log
+host NODE cores slurm base 21cdcf15b log /CLUSTER/group/cc_clones/lix-l/.nm/build-0913-194215-24219.log
 purged 1 stale artifact sets (source-newer=1, import-newer=0) of 3789 oleans
 --- errors (first 80 lines)
 3:✖ [2177/2177] Building GroupApproximation.Manuscript.SimpleKazhdanSofic.ContinuumManyDegrees (81s)

@@ -1,7 +1,7 @@
-[job] 03:00:06 acn186 waiting for clone lock
+[job] 03:00:06 NODE waiting for clone lock
 [job] delta sync cf3dcb3fe..c4006e216: 68 files changed
 ===== SUMMARY
-host acn186 cores slurm base c4006e216 log /projects/standard/hsiehph/sauer354/cc_clones/lix-g/.nm/build-0913-025915-88905.log
+host NODE cores slurm base c4006e216 log /CLUSTER/group/cc_clones/lix-g/.nm/build-0913-025915-88905.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 2605 oleans
 --- errors (first 80 lines)
 --- per-module

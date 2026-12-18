@@ -1,6 +1,6 @@
 # ROSTER — non-MF every-line unconditional swarm (launched 2026-09-13 ~01:10)
 
-NM = /private/tmp/claude-501/-Users-user-nonsofic-existence/0a930a1d-0cf3-4aa0-b91a-b8bfce7d68c7/scratchpad/nm
+NM = /MAC/tmp/0a930a1d-0cf3-4aa0-b91a-b8bfce7d68c7/scratchpad/nm
 Paths below are relative to `GroupApproximation/` unless they start with `metadata/`, `notes/` or `scripts/`.
 Line numbers are from origin/main 31625a5f8; they drift, so grep the name.
 

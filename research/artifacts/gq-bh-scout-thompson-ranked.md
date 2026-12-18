@@ -3,7 +3,7 @@
 Lane `bh-scout-thompson`, 2026-09-19.
 
 **Source.** Kourovka Notebook, 21st issue (arXiv:1401.0300v46). The TeX is
-`/projects/standard/hsiehph/ACCOUNT/openq-lists/ksrc/21tkt.tex` on MSI. Only the unsolved part,
+`/CLUSTER/group/openq-lists/ksrc/21tkt.tex` on MSI. Only the unsolved part,
 before `\label{archiv}` (line 14592), was scanned. The scan picked out entries whose text or proposer
 mentions Thompson, Belk, Brin, Zaremsky, Kohl, Grigorchuk, Bartholdi, Sidki, Lodha, Nekrashevych,
 Witzel, branch, self-similar or automaton.

@@ -8,7 +8,7 @@ requires: []
 ---
 
 Citation import. On 2026-09-13 the PDF of arXiv:2407.07680v2 (24 Jan 2025) was
-fetched on MSI into `/scratch.global/sauer354/ex/ex-nh-deligne-hs/stover.pdf` and
+fetched on MSI into `/CLUSTER/scratch/ex/ex-nh-deligne-hs/stover.pdf` and
 pages 1--4 were read. M. Stover, *Residual finiteness and discrete subgroups of
 Lie groups*.
 

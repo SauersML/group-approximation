@@ -4,12 +4,12 @@
 #SBATCH -t 05:00:00
 #SBATCH --mem=16G
 #SBATCH -c 4
-#SBATCH -o /projects/standard/hsiehph/sauer354/nhnum/descent2.%j.log
+#SBATCH -o /CLUSTER/group/nhnum/descent2.%j.log
 # Larger-d smoothed-maximum descents (optimize7.py from main, unchanged) in the mod-3 sector from stacked metaplectic
 # seeds at the coboundary optimum; working-set size and iterations scaled down with d so one restart fits its timeout.
 # NUMERICS: upper bounds over a working set; blind by design to countermodels with unbounded irreducible blocks
 # (maslov-bounded-block-sector-gap); never evidence of a floor.
-cd /projects/standard/hsiehph/sauer354/nhnum || exit 1
+cd /CLUSTER/group/nhnum || exit 1
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 md5sum optimize7.py make_seeds_nh.py seed_theta_d10.json pres6.json
 [ -s seed_theta_x4_d40_abmin.json ] || python3 make_seeds_nh.py 2 3 4

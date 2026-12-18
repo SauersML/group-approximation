@@ -44,7 +44,7 @@ The archive SHA-256 is
 `77da435183ca62694f9f3f47c5f4a4e7721900fa99698f86dfe76497e4b8a9da`.
 The detailed remote record is
 `stw79-cairn-check-20260904/cu-full-source-audit-20260905.json` under
-`/projects/standard/hsiehph/ACCOUNT`; it includes per-source hashes.
+`/CLUSTER/group`; it includes per-source hashes.
 This clean snapshot supersedes the earlier 37-error snapshot report.
 
 The original dependency closure also passed the actual CLI commands

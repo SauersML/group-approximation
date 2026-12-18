@@ -24,7 +24,7 @@ consequences. Internal derivation, unreviewed.
 
 - A. S. Toms, *Schubert calculus and uniform property Γ*, arXiv:2606.12188v2
   (26 Jul 2026). MSI text copy
-  `/projects/standard/hsiehph/ACCOUNT/lit/toms-winter/2606.12188.txt`, lines
+  `/CLUSTER/group/lit/toms-winter/2606.12188.txt`, lines
   40–460 and 905–1510 read in this lane. Used:
   - Section 4: `X_{i+1} = X_i × X_i × CP^{j_i}`, `j_i = 2d_i²`,
     `p_{i+1} = (π_1*p_i ⊗ γ_{i,1}) ⊕ (π_2*p_i ⊗ γ_{i,2})`, same for `q`;

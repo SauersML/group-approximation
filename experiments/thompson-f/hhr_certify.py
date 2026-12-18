@@ -1,7 +1,7 @@
 import json, re, sys
-sys.path.insert(0, "/scratch.global/sauer354/thompson-f-cogrowth")
+sys.path.insert(0, "/CLUSTER/scratch/thompson-f-cogrowth")
 import cogrowth_exact as ce
-tex = open("/scratch.global/sauer354/thompson-f-lit/xhhr/ThompsonF.tex").read()
+tex = open("/CLUSTER/scratch/thompson-f-lit/xhhr/ThompsonF.tex").read()
 blk = tex.split("(Case 2).")[1].split("\\end{tabular}")[0]
 rows = []
 for line in blk.splitlines():

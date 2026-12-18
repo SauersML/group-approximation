@@ -1,7 +1,7 @@
-[job] 17:19:16 acn40 waiting for clone lock
+[job] 17:19:16 NODE waiting for clone lock
 [job] delta sync 539145471..50b95d51d: 1 files changed
 ===== SUMMARY
-host acn40 cores slurm base 50b95d51d log /projects/standard/hsiehph/sauer354/cc_clones/lix-a/.nm/build-0913-171657-23469.log
+host NODE cores slurm base 50b95d51d log /CLUSTER/group/cc_clones/lix-a/.nm/build-0913-171657-23469.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3779 oleans
 --- errors (first 80 lines)
 21:✖ [4432/4514] Building GroupApproximation.Algebra.BilateralThreeCellCorner (11s)

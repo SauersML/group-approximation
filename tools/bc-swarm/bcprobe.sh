@@ -30,8 +30,8 @@
 # Output ends with PROBE GREEN / PROBE FAILED / PROBE DEFERRED (exit 5: clone preparation in progress) and REAL_EXIT=<rc>.
 set -uo pipefail
 BC=__SCRATCHPAD__/bc
-REPO=/Users/user/nonsofic_existence
-MSI=${BC_MSI:-/Users/user/msi-node/msi}   # BC_MSI exists for infra calibration only
+REPO=/MAC/home/nonsofic_existence
+MSI=${BC_MSI:-/MAC/home/msi-node/msi}   # BC_MSI exists for infra calibration only
 P=/projects/standard/__MSI_GROUP__/__MSI_USER__; BCR=$P/bc; CLONE=$P/bc_clones/bc
 ROSTER=" bc-pair bc-kazhdan bc-rf kt-norm-paper kt-norm-repo kt-norm-fixedpoint kt-norm-counting bc-dynamics bc-dynamics-upper bc-double-surj bc-wreath bc-assembly bc-palomar bc-review bc-infra kt41-g1-build kt41-g1-uniform kt41-g1-alt kt41-scale kt41-seq-decomp kt41-matching kt41-bisection-rep kt41-bisection-rep-b kt41-functor kt41-functor-estimate kt41-median-vertex kt41-counting-endgame kt41-hamming kt41-assembly kt41-seq-wrapper kt41-review kt41-alt-route kt41-cluster-scale kt41-block-near "
 SYNC_PATHS="GroupApproximation GroupApproximation.lean Palomar lakefile.toml lake-manifest.json lean-toolchain"

@@ -1,12 +1,12 @@
 c5b8cc3eaa3a5924c9236a6d5912d261  eval_descent_all.py
 3b6b79835437ee157005e7fa65cd3671  pres6.json
 da7d9eb2d9ada1eefad991df4ab90e30  seed_theta_d10.json
--rw-r--r--. 1 sauer354 hsiehph  51328 Sep 13 17:14 best7_m3_seed_seed_theta_x2_d20_abmin.json_d20_p30.0_pin0_eps0.1_seed62.npy
--rw-r--r--. 1 sauer354 hsiehph 115328 Sep 13 17:52 best7_m3_seed_seed_theta_x3_d30_abmin.json_d30_p30.0_pin0_eps0.1_seed63.npy
--rw-r--r--. 1 sauer354 hsiehph 204928 Sep 13 18:29 best7_m3_seed_seed_theta_x4_d40_abmin.json_d40_p30.0_pin0_eps0.1_seed64.npy
--rw-r--r--. 1 sauer354 hsiehph  43517 Sep 13 16:28 seed_theta_x2_d20_abmin.json
--rw-r--r--. 1 sauer354 hsiehph  94069 Sep 13 16:28 seed_theta_x3_d30_abmin.json
--rw-r--r--. 1 sauer354 hsiehph 163823 Sep 13 16:28 seed_theta_x4_d40_abmin.json
+-rw-r--r--. 1 USER GROUP  51328 Sep 13 17:14 best7_m3_seed_seed_theta_x2_d20_abmin.json_d20_p30.0_pin0_eps0.1_seed62.npy
+-rw-r--r--. 1 USER GROUP 115328 Sep 13 17:52 best7_m3_seed_seed_theta_x3_d30_abmin.json_d30_p30.0_pin0_eps0.1_seed63.npy
+-rw-r--r--. 1 USER GROUP 204928 Sep 13 18:29 best7_m3_seed_seed_theta_x4_d40_abmin.json_d40_p30.0_pin0_eps0.1_seed64.npy
+-rw-r--r--. 1 USER GROUP  43517 Sep 13 16:28 seed_theta_x2_d20_abmin.json
+-rw-r--r--. 1 USER GROUP  94069 Sep 13 16:28 seed_theta_x3_d30_abmin.json
+-rw-r--r--. 1 USER GROUP 163823 Sep 13 16:28 seed_theta_x4_d40_abmin.json
 convention check on seed_theta_d10.json: order left: max ||rho(r) - (-1)^k I||_2,d = 0.000e+00 (3s)
 convention check on seed_theta_d10.json: order right: max ||rho(r) - (-1)^k I||_2,d = 1.549e+00 (3s)
 using order left

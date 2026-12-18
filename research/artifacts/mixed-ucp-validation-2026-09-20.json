@@ -31,13 +31,13 @@
   "schema_hygiene_status_changes": {},
   "kernel_version": "2.13.2",
   "execution": {
-    "host": "acn112",
+    "host": "NODE",
     "cpu_affinity": [
       127
     ],
     "nice": 19,
     "timeout_seconds": 60,
-    "storage": "/projects/standard/hsiehph/sauer354/cairn-safety-20260920.NUBe2X"
+    "storage": "/CLUSTER/group/cairn-safety-20260920.NUBe2X"
   },
   "cli_deviation": "No full check/preview CLI or app build: standard source parser, lint_nodes, Graph, and duplicate_findings ran directly on pinned blobs; artifact path existence used the exact Git tree, revision pins used git cat-file.",
   "node_count": 34310,

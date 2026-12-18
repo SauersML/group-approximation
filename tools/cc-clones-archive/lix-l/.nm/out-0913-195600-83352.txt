@@ -1,7 +1,7 @@
-[job] 19:59:16 acn131 waiting for clone lock
+[job] 19:59:16 NODE waiting for clone lock
 [job] delta sync ae3d768ec..e0e749787: 3 files changed
 ===== SUMMARY
-host acn131 cores slurm base e0e749787 log /projects/standard/hsiehph/sauer354/cc_clones/lix-l/.nm/build-0913-195600-83352.log
+host NODE cores slurm base e0e749787 log /CLUSTER/group/cc_clones/lix-l/.nm/build-0913-195600-83352.log
 purged 1 stale artifact sets (source-newer=1, import-newer=0) of 3792 oleans
 --- errors (first 80 lines)
 4:✖ [1985/1985] Building GroupApproximation.Manuscript.SimpleKazhdanSofic.ContinuumManyDegrees (8.6s)

@@ -1,7 +1,7 @@
-[job] 11:02:26 acn112 waiting for clone lock
+[job] 11:02:26 NODE waiting for clone lock
 [job] delta sync efd80066b..63eeb5e54: 38 files changed
 ===== SUMMARY
-host acn112 cores 72-79 base 63eeb5e54 log /projects/standard/hsiehph/sauer354/cc_clones/stw-fix/.nm/build-0912-105801-21712.log
+host NODE cores 72-79 base 63eeb5e54 log /CLUSTER/group/cc_clones/stw-fix/.nm/build-0912-105801-21712.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4791 oleans
 --- errors (first 80 lines)
 859:✖ [4995/4996] Building GroupApproximation.GGT.VanKampen.FaceSetBoundaryGlue (11s)

@@ -10,7 +10,7 @@ requires: []
 Literature import. Read on MSI on 2026-09-13 from the author PDF of B. Bekka,
 P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, New Mathematical Monographs 11,
 Cambridge University Press 2008. The text extraction is
-`/scratch.global/sauer354/bh-rn/bdlhv.txt`, Chapter 1, book page 72.
+`/CLUSTER/scratch/bh-rn/bdlhv.txt`, Chapter 1, book page 72.
 
 > Theorem 1.7.11 Let G be a locally compact group and C a closed subgroup contained in
 > the centre of G. Assume that G/C has Property (T) and that G/[G,G] is compact. Then G

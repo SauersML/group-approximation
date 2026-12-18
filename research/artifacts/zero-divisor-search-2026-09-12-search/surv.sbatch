@@ -4,12 +4,12 @@
 #SBATCH -t 04:00:00
 #SBATCH --mem=8G
 #SBATCH -c 1
-#SBATCH -o /scratch.global/sauer354/zds/search/surv.%j.log
+#SBATCH -o /CLUSTER/scratch/zds/search/surv.%j.log
 # GAP analysis of the n = 14 survivors, then the revised zds: soundness, DFS control, n = 14 again.
 SIF=/common/software/install/bundle/images/REGISTRY_HOST/shpc_module_library/sagemath/10.7/REGISTRY_HOST-shpc_module_library-sagemath-10.7-sha256:ea6b3bd2762c322e36841aaffe64ecad83d8969a2576d2b5165f79af3bbcdd17.sif
 module load singularity 2>/dev/null
-cd /scratch.global/sauer354/zds/search || exit 1
-cp /projects/standard/hsiehph/sauer354/zds-search/zds.c /projects/standard/hsiehph/sauer354/zds-search/surv.g . || exit 1
+cd /CLUSTER/scratch/zds/search || exit 1
+cp /CLUSTER/group/zds-search/zds.c /CLUSTER/group/zds-search/surv.g . || exit 1
 md5sum zds.c surv.g surv14.txt testdata.txt g14.g6
 awk 'BEGIN { print "ZdsSurv := [" }
   { r = 0; s = ""

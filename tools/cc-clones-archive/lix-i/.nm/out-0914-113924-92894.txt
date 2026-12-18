@@ -1,7 +1,7 @@
-[job] 13:43:09 acn102 waiting for clone lock
+[job] 13:43:09 NODE waiting for clone lock
 [job] delta sync 7fb29069a..fc03ebcdb: 7 files changed
 ===== SUMMARY
-host acn102 cores slurm base fc03ebcdb log /projects/standard/hsiehph/sauer354/cc_clones/lix-i/.nm/build-0914-113924-92894.log
+host NODE cores slurm base fc03ebcdb log /CLUSTER/group/cc_clones/lix-i/.nm/build-0914-113924-92894.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4704 oleans
 --- errors (first 80 lines)
 6:✖ [4632/4632] Building GroupApproximation.GGT.VanKampen.PermNonCrossingCount (330s)

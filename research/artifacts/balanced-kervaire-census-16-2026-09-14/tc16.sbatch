@@ -5,9 +5,9 @@
 #SBATCH --mem=8G
 #SBATCH -c 1
 #SBATCH --array=0-39%8
-#SBATCH -o /scratch.global/sauer354/hl-balanced-census-16/logs/tc16.%A_%a.log
+#SBATCH -o /CLUSTER/scratch/hl-balanced-census-16/logs/tc16.%A_%a.log
 # Second, independent coset enumerator tc_verify.py (unchanged) on the L = 16, 17 classes.
-cd /scratch.global/sauer354/hl-balanced-census-16 || exit 1
+cd /CLUSTER/scratch/hl-balanced-census-16 || exit 1
 mkdir -p tc16
 P=$(printf "part_%02d" "$SLURM_ARRAY_TASK_ID")
 md5sum tc_verify.py chunks16/$P

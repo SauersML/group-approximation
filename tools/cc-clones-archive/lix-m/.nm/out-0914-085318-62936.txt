@@ -1,7 +1,7 @@
-[job] 08:54:36 cn1013 waiting for clone lock
+[job] 08:54:36 NODE waiting for clone lock
 [job] delta sync d1608fe00..b8c585b7a: 26 files changed
 ===== SUMMARY
-host cn1013 cores slurm base b8c585b7a log /projects/standard/hsiehph/sauer354/cc_clones/lix-m/.nm/build-0914-085318-62936.log
+host NODE cores slurm base b8c585b7a log /CLUSTER/group/cc_clones/lix-m/.nm/build-0914-085318-62936.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3618 oleans
 --- errors (first 80 lines)
 28:✖ [5078/5078] Building GroupApproximation.GGT.VanKampen.Estimating.OsinLemma94CuttingTransitionsInput (16s)

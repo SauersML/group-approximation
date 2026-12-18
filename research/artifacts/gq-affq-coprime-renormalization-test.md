@@ -76,7 +76,7 @@ renormalizations of multiplicatively independent heights**. The `Aff(Q)` route t
 would then need a different mechanism for the dilations: the conjugators for different primes
 cannot all come from renormalizing one base element `s = T × id`.
 
-## 5. Script (`smart_speedup.py`, MSI `/projects/standard/hsiehph/ACCOUNT/gqsrc/gq-affq/`)
+## 5. Script (`smart_speedup.py`, MSI `/CLUSTER/group/gqsrc/gq-affq/`)
 
 ```python
 #!/usr/bin/env python3

@@ -5,9 +5,9 @@
 # run the strengthened axioms driver, the statement-match script and the submission self-test.
 # The clone's lakefile is restored to origin's at the end.
 set -u
-P=/projects/standard/hsiehph/sauer354
+P=/CLUSTER/group
 export HOME=$P ELAN_HOME=$P/.elan XDG_CACHE_HOME=$P/.cache PATH=$P/.elan/bin:$PATH
-CLONE=/projects/standard/hsiehph/sauer354/cc_clones/lix-a; TAG=0912-105804-22079; SHA=63eeb5e54fa6c0d5ca2ec8d4c4361e29eba20f1d
+CLONE=/CLUSTER/group/cc_clones/lix-a; TAG=0912-105804-22079; SHA=63eeb5e54fa6c0d5ca2ec8d4c4361e29eba20f1d
 NMR=$P/nm; PY=$P/params-venv/bin/python3
 LOG=$CLONE/.nm/palomar-$TAG.log
 export LEAN_NUM_THREADS=${NT:-16}

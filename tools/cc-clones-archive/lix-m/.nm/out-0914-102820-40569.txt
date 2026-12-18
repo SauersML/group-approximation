@@ -1,7 +1,7 @@
-[job] 10:30:25 acn112 waiting for clone lock
+[job] 10:30:25 NODE waiting for clone lock
 [job] delta sync 2a3175811..73a457ec7: 18 files changed
 ===== SUMMARY
-host acn112 cores 72-79 base 73a457ec7 log /projects/standard/hsiehph/sauer354/cc_clones/lix-m/.nm/build-0914-102820-40569.log
+host NODE cores 72-79 base 73a457ec7 log /CLUSTER/group/cc_clones/lix-m/.nm/build-0914-102820-40569.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3630 oleans
 --- errors (first 80 lines)
 6:✖ [4647/4647] Building GroupApproximation.GGT.VanKampen.CombMapRestrictionComponentFaceClasses (11s)

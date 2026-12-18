@@ -153,7 +153,7 @@ GroupApproximation.GGT.RelHypProp23FromHullStep
 GroupApproximation.GGT.RelHypProp23FromLeastAreaLeaves
 GroupApproximation.GGT.HullSCUnconeThin
 GroupApproximation.GGT.VanKampen.FaceCycle
-# wave 2 launched 21:57:      149 evidence-checked modules (/private/tmp/claude-501/-Users-user-nonsofic-existence/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm/wave2.mods)
+# wave 2 launched 21:57:      149 evidence-checked modules (/MAC/tmp/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm/wave2.mods)
 # 22:00 post-wave-2 queue: lix-cupone 19c641d25, leavitt-k1 chain, go-sr1 Lemma48/Prop36, sec5 0939b7d4f, dgo-geometric cebe6f695
 GroupApproximation.CharClass.KroneckerSphere
 GroupApproximation.KOne.LeavittKOneScalarKernel
@@ -235,7 +235,7 @@ GroupApproximation.CharClass.ProjectiveSpaceGenHyp
 GroupApproximation.CharClass.ChernTotalRingOf
 GroupApproximation.CharClass.MayerVietorisSequenceOf
 GroupApproximation.CharClass.MayerVietorisZeroOf
-# wave 3 launched 23:05:      116 evidence-checked modules (/private/tmp/claude-501/-Users-user-nonsofic-existence/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm/wave3.mods)
+# wave 3 launched 23:05:      116 evidence-checked modules (/MAC/tmp/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm/wave3.mods)
 # 23:05 post-wave-3
 GroupApproximation.Analysis.LIXPowersEquator
 GroupApproximation.GroupTheory.HydeLodha.QTwoStatement

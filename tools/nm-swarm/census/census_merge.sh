@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# census_merge.sh [--no-land]     (census merge; runs every pass ON MSI acn112 via the msi wrapper, never SLURM)
+# census_merge.sh [--no-land]     (census merge; runs every pass ON MSI NODE via the msi wrapper, never SLURM)
 #
 # One step of the census merge, landed (COMMON_RULES rule 21: land at every merge step):
 #  1. export origin/main into ONE live census work dir on MSI (git delta for GroupApproximation);
@@ -14,9 +14,9 @@
 #     origin at the export sha, so no peer's unlanded edit is overwritten).
 # Outputs: $NM/census/merge-<tag>/; worklist also at $NM/WORKLIST.md.
 set -uo pipefail
-NM=/private/tmp/claude-501/-Users-user-nonsofic-existence/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm
-REPO=/Users/user/nonsofic_existence
-MSI=/Users/user/msi-node/msi; SOCK=/tmp/msi-login.sock; ALIAS=__MSI_LOGIN__
+NM=/MAC/tmp/77122910-de5a-4e59-a488-7cea550292c5/scratchpad/nm
+REPO=/MAC/home/nonsofic_existence
+MSI=/MAC/home/msi-node/msi; SOCK=/tmp/msi-login.sock; ALIAS=__MSI_LOGIN__
 RSH="ssh -S $SOCK -o HostKeyAlias=$ALIAS -o LogLevel=ERROR"
 P=/projects/standard/__MSI_GROUP__/__MSI_USER__
 FILES="metadata/NON_MF_SENTENCE_MAP.tsv metadata/NON_MF_CENSUS_CONDITIONAL_BASELINE.txt metadata/NON_MF_SENTENCE_CENSUS.tsv metadata/NON_MF_SENTENCE_CENSUS.md"

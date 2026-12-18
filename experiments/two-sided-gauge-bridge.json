@@ -1,12 +1,12 @@
 {
   "all_checks_pass": true,
   "remote": {
-    "node": "acn116",
-    "partition": "sioux",
+    "node": "NODE",
+    "partition": "PARTITION",
     "python_module": "python3/3.12.4_anaconda2024.06-1_libmamba",
     "elapsed_seconds": 0.37,
     "peak_rss_kb": 11520,
-    "shared_output": "/projects/standard/hsiehph/sauer354/cairn-signal/two-sided-gauge-bridge.json"
+    "shared_output": "/CLUSTER/group/cairn-signal/two-sided-gauge-bridge.json"
   },
   "records": [
     {

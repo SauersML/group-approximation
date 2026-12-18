@@ -268,10 +268,10 @@ GAP vertex image orders: [ 72, 81, 81 ] abstract vertex orders: [ 72, 81, 81 ]
 CERT_WRITTEN certs/g8_48_54_54.cert
 == verify_ctl_g0_14_24_40.out
 Traceback (most recent call last):
-  File "/scratch.global/sauer354/hl-hyperbolic-rf-2/verify_vtf_cert.py", line 102, in <module>
+  File "/CLUSTER/scratch/hl-hyperbolic-rf-2/verify_vtf_cert.py", line 102, in <module>
     f, rels = load(sys.argv[1])
               ^^^^^^^^^^^^^^^^^
-  File "/scratch.global/sauer354/hl-hyperbolic-rf-2/verify_vtf_cert.py", line 16, in load
+  File "/CLUSTER/scratch/hl-hyperbolic-rf-2/verify_vtf_cert.py", line 16, in load
     for line in open(path):
                 ^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: 'certs/ctl_g0_14_24_40.cert'

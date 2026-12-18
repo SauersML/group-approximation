@@ -47,7 +47,7 @@ m1,m2,mc,A,B=bestsum
 print('Z2wrZ5 exhaustive: min sum-ratio', f'{m1+m2}/{mc}', 'm1,m2,mc=',m1,m2,mc,'tight:',mc==2*m1+m2)
 print('A=' + ','.join(map(str,A))); print('B=' + ','.join(map(str,B)))
 out.append(('Z2wrZ5',m1,m2,mc,A,B))
-with open('/private/tmp/claude-501/-Users-user-nonsofic-existence/829306b2-1fe5-42c3-a312-35bcc8c1425f/scratchpad/skewrate/metab_certs.txt','w') as f:
+with open('/MAC/tmp/829306b2-1fe5-42c3-a312-35bcc8c1425f/scratchpad/skewrate/metab_certs.txt','w') as f:
     for tag,m1,m2,mc,A,B in out:
         f.write(f'{tag} m1={m1} m2={m2} mc={mc}\nA=' + ','.join(map(str,A)) + '\nB=' + ','.join(map(str,B)) + '\n')
 # u2 = C * (a^2 R2 a^-2) (a R1^-1 a^-1) (a^2 R1^-1 a^-2), freely reduced

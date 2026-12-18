@@ -4,8 +4,8 @@
 #SBATCH -t 03:00:00
 #SBATCH --mem=24G
 #SBATCH -c 1
-#SBATCH -o /projects/standard/hsiehph/sauer354/nhnum/thetabar.%j.log
-cd /projects/standard/hsiehph/sauer354/nhnum || exit 1
+#SBATCH -o /CLUSTER/group/nhnum/thetabar.%j.log
+cd /CLUSTER/group/nhnum || exit 1
 python3 -V; python3 -c "import numpy; print('numpy', numpy.__version__)"
 md5sum presentation.py theta_bar_profile.py
 t0=$(date +%s)

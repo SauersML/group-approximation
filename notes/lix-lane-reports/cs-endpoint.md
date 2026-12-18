@@ -663,7 +663,7 @@ plus two `#audit_closed_axioms` lines.
      cloned in 746s
   ==> changed since last sync:   (1300 files)
   ==> lake build …
-  ccprobe.sh: line 40: /Users/user/msi-node/msi: Argument list too long
+  ccprobe.sh: line 40: /MAC/home/msi-node/msi: Argument list too long
   [exited with code 0]
   ```
 
@@ -747,7 +747,7 @@ plus two `#audit_closed_axioms` lines.
 ## 5. 2026-09-07: lane `lix-wire`, three-lane strike on Step C's odd side
 
 Distinct from the `cs-endpoint` clone/node named in the probe table above; this
-lane builds on `cs-stages` (acn112).  Task assignment: collapse
+lane builds on `cs-stages` (NODE).  Task assignment: collapse
 `LIXStepCOddThom.lean`'s `lix_topClass_ne_zero_of_thom` (eleven binders) to
 three, using `LIXStepCOddRelative.lean`'s eight relative-cohomology terms;
 then reduce `LIX.LemmaTwoHolds` to that raw nonvanishing directly, bypassing
@@ -761,7 +761,7 @@ lixJE, lixSAbs, lixPiStar, lixHnat, lixHsection}` into
 `lix_topClass_ne_zero_of_thom`'s matching eleven slots, leaving exactly three
 open: `hsq`, `hres`, `hclass` (types in the module docstring and in the
 `lix-hsq`/`lix-hres`/`lix-hclass` handoff message).  Probe: `Build completed
-successfully (9211 jobs)`, `PROBE GREEN`, on `cs-stages`/acn112.
+successfully (9211 jobs)`, `PROBE GREEN`, on `cs-stages`/NODE.
 
 **Trap hit and worked around**: the first probe on this clone failed with
 zero genuine Lean errors and ~20 `failed to open file '....olean': No such
@@ -797,7 +797,7 @@ route through, since `stepC_of_thomChainThom` is provably just
 `lix_topClass_ne_zero_of_thom`-based route is a *different* proof of the same
 odd-side nonvanishing that never builds a `ThomChainThom` value.  Probe:
 `Build completed successfully (9214 jobs)`, `PROBE GREEN`, on
-`cs-stages`/acn112.
+`cs-stages`/NODE.
 
 **Trap hit**: the hypothesis `h`'s type first named its `Continuous G` and
 `IsCornerUnitary` binders `hGc`/`hGu`.  Inside a bare Pi-type telescope

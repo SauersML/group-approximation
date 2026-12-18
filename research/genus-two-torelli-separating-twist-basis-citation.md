@@ -9,7 +9,7 @@ requires: []
 
 Citation import, not a reproof. Source: M. Bestvina, K.-U. Bux, D. Margalit, *The dimension of the Torelli
 group*, arXiv:0709.0287v1. The PDF was fetched on MSI on 2026-09-13 and extracted with ghostscript
-`txtwrite`, into `/scratch.global/sauer354/hl-nh-quantum-reps/src/bbm0709.txt`.
+`txtwrite`, into `/CLUSTER/scratch/hl-nh-quantum-reps/src/bbm0709.txt`.
 
 Verbatim, extracted text lines 110–121 (Section 1, paragraph "Genus 2"):
 

@@ -13,5 +13,5 @@ Literature import. A. V. Stepanov, "On the normal structure of the general linea
 POMI 236 (1997) 166–182; J. Math. Sci. 95 (1999) 2146–2155, doi 10.1007/BF02169976.
 
 Lemma 4.1, Lemma 4.3 (with §4.2 notation) and Theorem 4.4 are quoted from the page images, pp. 2151–2152, of the
-Springer PDF. The PDF was fetched with curl on MSI (`/projects/standard/hsiehph/sauer354/un-stepanov/stepanov.pdf`,
+Springer PDF. The PDF was fetched with curl on MSI (`/CLUSTER/group/un-stepanov/stepanov.pdf`,
 744600 bytes) and read locally. The specialization to simple rings is elementary and recorded in the artifact §1.

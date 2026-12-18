@@ -4,8 +4,8 @@
 #SBATCH --time=00:30:00
 #SBATCH --mem=4G
 #SBATCH --cpus-per-task=1
-#SBATCH --output=/projects/standard/hsiehph/sauer354/nonsofic_existence/msi-l14-profile18-i-max-%j.out
+#SBATCH --output=/CLUSTER/group/nonsofic_existence/msi-l14-profile18-i-max-%j.out
 
 set -euo pipefail
-cd /projects/standard/hsiehph/sauer354/nonsofic_existence
+cd /CLUSTER/group/nonsofic_existence
 python3 msi-stage/solve-l14-profile18-i0131-maximal.py both

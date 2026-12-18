@@ -215,12 +215,12 @@ forms, independently of the original Sage binomial implementation.
 
 The full certificate generation completed in **9.3046 seconds** and
 the independent verifier returned **PASS in 1.2731 seconds**. Both
-ran on MSI `acn112`, CPU affinity 0, nice level 19, with a 30-second
+ran on MSI `NODE`, CPU affinity 0, nice level 19, with a 30-second
 outer wall cap and 28-second CPU cap. All input, output, temporary
 and Sage-cache storage was under
 
 ```
-/projects/standard/hsiehph/ACCOUNT/hrf-amplified-2026-09-20
+/CLUSTER/group/hrf-amplified-2026-09-20
 ```
 
 The bounded five-case preliminary probe first found the five-dimensional

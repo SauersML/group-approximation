@@ -1,7 +1,7 @@
 # Cone-matching test on right-angled Coxeter groups (bh-finf-hyp, 2026-09-18)
 
-- **The run.** One Slurm job, 1328148 (partition msismall, node acl43, 4 cores, 19 s wall,
-  367 MB). Output is in `/projects/standard/hsiehph/ACCOUNT/bh-finf-hyp/` (`cmp-1328148.out`,
+- **The run.** One Slurm job, 1328148 (partition msismall, node NODE, 4 cores, 19 s wall,
+  367 MB). Output is in `/CLUSTER/group/bh-finf-hyp/` (`cmp-1328148.out`,
   `cmp_results.jsonl`).
 - **What it tests.**
   - Horofunction atoms of `B_n` are classes of `x` under `d_x|_{B_n}` modulo constants. Word
@@ -327,10 +327,10 @@ if __name__ == '__main__':
 #SBATCH -c 4
 #SBATCH --mem=12G
 #SBATCH --time=00:30:00
-#SBATCH -o /projects/standard/hsiehph/ACCOUNT/bh-finf-hyp/cmp-%j.out
-#SBATCH -e /projects/standard/hsiehph/ACCOUNT/bh-finf-hyp/cmp-%j.err
+#SBATCH -o /CLUSTER/group/bh-finf-hyp/cmp-%j.out
+#SBATCH -e /CLUSTER/group/bh-finf-hyp/cmp-%j.err
 set -u
-cd /projects/standard/hsiehph/ACCOUNT/bh-finf-hyp || exit 1
+cd /CLUSTER/group/bh-finf-hyp || exit 1
 PY=/usr/bin/python3.11
 [ -x "$PY" ] || PY=$(command -v python3)
 echo "host $(hostname) python $PY start $(date)"

@@ -1,7 +1,7 @@
-[job] 02:55:52 acn105 waiting for clone lock
+[job] 02:55:52 NODE waiting for clone lock
 [job] delta sync c52176461..c3cfee844: 52 files changed
 ===== SUMMARY
-host acn105 cores slurm base c3cfee844 log /projects/standard/hsiehph/sauer354/cc_clones/lix-a/.nm/build-0913-025407-70919.log
+host NODE cores slurm base c3cfee844 log /CLUSTER/group/cc_clones/lix-a/.nm/build-0913-025407-70919.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3040 oleans
 --- errors (first 80 lines)
 6:✖ [4505/4505] Building GroupApproximation.Manuscript.NonMF.HullFiniteRadical (126s)

@@ -1,7 +1,7 @@
-[job] 15:51:18 acn112 waiting for clone lock
+[job] 15:51:18 NODE waiting for clone lock
 [job] delta sync 3e9636d74..185078b2b: 397 files changed
 ===== SUMMARY
-host acn112 cores 72-79 base 185078b2b log /projects/standard/hsiehph/sauer354/cc_clones/stw-fix/.nm/build-0913-155051-83464.log
+host NODE cores 72-79 base 185078b2b log /CLUSTER/group/cc_clones/stw-fix/.nm/build-0913-155051-83464.log
 purged 226 stale artifact sets (source-newer=15, import-newer=211) of 4810 oleans
 --- errors (first 80 lines)
 --- per-module

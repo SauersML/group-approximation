@@ -5,12 +5,12 @@
 #SBATCH --mem=16G
 #SBATCH -c 1
 #SBATCH --array=1-53%6
-#SBATCH -o /scratch.global/sauer354/hl-hyperbolic-rf-2/logs/gq.%A_%a.log
+#SBATCH -o /CLUSTER/scratch/hl-hyperbolic-rf-2/logs/gq.%A_%a.log
 # Lane hl-hyperbolic-rf-2: epimorphisms of the 53 VTF-"?" CCKW (3,3,4) groups onto their listed simple
 # quotients, with single and product vertex-injectivity (gq_vtf.g). One array task per group.
-cd /scratch.global/sauer354/hl-hyperbolic-rf-2 || exit 1
+cd /CLUSTER/scratch/hl-hyperbolic-rf-2 || exit 1
 module load sagemath/10.7
-export DOT_SAGE=/scratch.global/sauer354/hl-hyperbolic-rf-2/dotsage
+export DOT_SAGE=/CLUSTER/scratch/hl-hyperbolic-rf-2/dotsage
 i=$SLURM_ARRAY_TASK_ID
 mkdir -p out
 P=out/gq_q_$i.prelude.g

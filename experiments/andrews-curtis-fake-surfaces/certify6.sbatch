@@ -1,15 +1,15 @@
 #!/bin/bash
 #SBATCH --job-name=ac-fs-cert6
 #SBATCH --partition=agsmall
-#SBATCH --account=hsiehph
+#SBATCH --account=GROUP
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=64
 #SBATCH --mem=48G
 #SBATCH --time=08:00:00
-#SBATCH --output=/scratch.global/sauer354/hl-andrews-curtis/fs/cert6-%j.log
+#SBATCH --output=/CLUSTER/scratch/hl-andrews-curtis/fs/cert6-%j.log
 set -uo pipefail
-D=/scratch.global/sauer354/hl-andrews-curtis/fs
+D=/CLUSTER/scratch/hl-andrews-curtis/fs
 cd $D
 PY=/usr/bin/python3.12
 $PY -c "import fsac; print(len(fsac.load_graphs(6)))"

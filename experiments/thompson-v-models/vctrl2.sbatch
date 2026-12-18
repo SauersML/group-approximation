@@ -5,11 +5,11 @@
 #SBATCH --mem=512M
 #SBATCH -c 1
 #SBATCH --array=0-25%10
-#SBATCH -o /scratch.global/sauer354/vplanted/vc2.%A_%a.log
+#SBATCH -o /CLUSTER/scratch/vplanted/vc2.%A_%a.log
 # PSL(2,17) control (rel_CTRL2.txt), whose exact gluings through G have components of size 144 or 2448.
 # Tasks 0-23: vrepair, mode CTRL2 or V, k in {144,288}, schedule P1 or P2, seeds 1-3, 6e7 iterations.
 # Tasks 24-25: vtc exact transitive search on CTRL2 at k=144, heur 0, seeds 1-2, 4 x 2e7 nodes.
-cd /scratch.global/sauer354/vplanted || exit 1
+cd /CLUSTER/scratch/vplanted || exit 1
 md5sum vrepair.c vrepair vtc.c vtc rel_V.txt rel_CTRL2.txt "$0"
 i=$SLURM_ARRAY_TASK_ID
 t0=$(date +%s)

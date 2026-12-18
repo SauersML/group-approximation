@@ -5,9 +5,9 @@
 #SBATCH --mem=1G
 #SBATCH -c 1
 #SBATCH --array=0-31%16
-#SBATCH -o /scratch.global/sauer354/solve-bh-2v/search/bs12.%A_%a.log
+#SBATCH -o /CLUSTER/scratch/solve-bh-2v/search/bs12.%A_%a.log
 # Search 2V elements g with <=5 bricks (sides <=3) for f g f^-1 = g^2, f a baker map. Shard i of 32.
-cd /scratch.global/sauer354/solve-bh-2v/search || exit 1
+cd /CLUSTER/scratch/solve-bh-2v/search || exit 1
 md5sum bs12search.py
 /usr/bin/python3.12 bs12search.py search 5 $SLURM_ARRAY_TASK_ID 32 3
 echo ALLDONE

@@ -1,15 +1,15 @@
 #!/bin/bash
 #SBATCH --job-name=ac-fs-calib
 #SBATCH --partition=agsmall
-#SBATCH --account=hsiehph
+#SBATCH --account=GROUP
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=8G
 #SBATCH --time=01:00:00
-#SBATCH --output=/scratch.global/sauer354/hl-andrews-curtis/fs/calib-%j.log
+#SBATCH --output=/CLUSTER/scratch/hl-andrews-curtis/fs/calib-%j.log
 set -euo pipefail
-D=/scratch.global/sauer354/hl-andrews-curtis/fs
+D=/CLUSTER/scratch/hl-andrews-curtis/fs
 cd $D
 g++ -O3 -march=native -std=c++17 -fopenmp -o fsenum fsenum.cpp
 export OMP_NUM_THREADS=16

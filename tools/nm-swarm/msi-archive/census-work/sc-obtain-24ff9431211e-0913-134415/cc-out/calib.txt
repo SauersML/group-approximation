@@ -30,13 +30,13 @@ SIZES old-D=2476 new-D=2478
 GAINED GFaceMerge
 GAINED SpikeDeletion
 Traceback (most recent call last):
-  File "/projects/standard/hsiehph/sauer354/nm/census-work/sc-obtain-24ff9431211e-0913-134415/cc-out/sc_obtain_calib.py", line 83, in <module>
+  File "/CLUSTER/group/nm/census-work/sc-obtain-24ff9431211e-0913-134415/cc-out/sc_obtain_calib.py", line 83, in <module>
     raise SystemExit(main())
                      ^^^^^^
-  File "/projects/standard/hsiehph/sauer354/nm/census-work/sc-obtain-24ff9431211e-0913-134415/cc-out/sc_obtain_calib.py", line 74, in main
+  File "/CLUSTER/group/nm/census-work/sc-obtain-24ff9431211e-0913-134415/cc-out/sc_obtain_calib.py", line 74, in main
     extra = new.in_place_heads(declaration) - old.in_place_heads(declaration)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/projects/standard/hsiehph/sauer354/nm/census-work/sc-obtain-24ff9431211e-0913-134415/scripts/cnmu_candidate.py", line 572, in in_place_heads
+  File "/CLUSTER/group/nm/census-work/sc-obtain-24ff9431211e-0913-134415/scripts/cnmu_candidate.py", line 572, in in_place_heads
     conclusion = _strip_premises(declaration.statement)
                                  ^^^^^^^^^^^^^^^^^^^^^
 AttributeError: 'dict' object has no attribute 'statement'

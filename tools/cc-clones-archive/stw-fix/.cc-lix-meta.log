@@ -18,7 +18,7 @@ info: Cli: cloning https://github.com/leanprover/lean4-cli
 info: Cli: checking out revision '88679d088c9720c27ebdf2ba4dafe17341747f94'
 ✖ [2/2] Running GroupApproximation.STW.Actual.Flow
 error: no such file or directory (error code: 4294967294)
-  file: /projects/standard/hsiehph/sauer354/cc_clones/stw-fix/GroupApproximation/STW/Actual/Flow.lean
+  file: /CLUSTER/group/cc_clones/stw-fix/GroupApproximation/STW/Actual/Flow.lean
 Some required targets logged failures:
 - GroupApproximation.STW.Actual.Flow
 error: build failed

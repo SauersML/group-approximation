@@ -3,7 +3,7 @@
 # Print main's live tip and the path's blob there; copy main's content to <outfile> if given.
 # Use the printed blob in GK_ACK="<repo-path>=<blob>" after merging your edit into that copy.
 set -u
-R=/Users/user/nonsofic_existence
+R=/MAC/home/nonsofic_existence
 cd "$R" || exit 1
 P="${1:?repo path}"
 T=$(git ls-remote origin refs/heads/main | cut -f1)

@@ -4,8 +4,8 @@
 #SBATCH --time=08:00:00
 #SBATCH --mem=32G
 #SBATCH --cpus-per-task=1
-#SBATCH --output=/projects/standard/hsiehph/sauer354/nonsofic_existence/msi-d4-three-boundary-%j.out
+#SBATCH --output=/CLUSTER/group/nonsofic_existence/msi-d4-three-boundary-%j.out
 
 set -euo pipefail
-cd /projects/standard/hsiehph/sauer354/nonsofic_existence
+cd /CLUSTER/group/nonsofic_existence
 python3 msi-stage/solve-l14-three-winner-boundary.py

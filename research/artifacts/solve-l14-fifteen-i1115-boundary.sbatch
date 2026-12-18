@@ -5,9 +5,9 @@
 #SBATCH --mem=32G
 #SBATCH --cpus-per-task=1
 #SBATCH --array=0-1
-#SBATCH --output=/projects/standard/hsiehph/sauer354/nonsofic_existence/msi-d4-fifteen-i1115-%A_%a.out
+#SBATCH --output=/CLUSTER/group/nonsofic_existence/msi-d4-fifteen-i1115-%A_%a.out
 
 set -euo pipefail
-cd /projects/standard/hsiehph/sauer354/nonsofic_existence
+cd /CLUSTER/group/nonsofic_existence
 branches=(I II)
 python3 msi-stage/solve-l14-fifteen-i1115-boundary.py "${branches[$SLURM_ARRAY_TASK_ID]}" --trace

@@ -1,4 +1,4 @@
-W=/projects/standard/hsiehph/sauer354/cc-gk-steward; cd "$W" || exit 1
+W=/CLUSTER/group/cc-gk-steward; cd "$W" || exit 1
 echo "clone HEAD=$(git rev-parse --short HEAD)"
 nice -n 10 /usr/bin/python3.11 - <<'PY'
 import json

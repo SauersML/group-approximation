@@ -12,7 +12,7 @@
 # input (a guard that cannot read must fail, not pass).
 # BC_REPO overrides the repository (default: the shared checkout).
 set -uo pipefail
-REPO=${BC_REPO:-/Users/user/nonsofic_existence}
+REPO=${BC_REPO:-/MAC/home/nonsofic_existence}
 unreadable() { echo "IMPORT GUARD FAILED: $1"; exit 2; }
 BASE=${1:-}; NEW=${2:-}
 { [ -n "$BASE" ] && [ -n "$NEW" ]; } || unreadable "usage: bcimportguard.sh <base-commit> <new-commit-or-tree>"

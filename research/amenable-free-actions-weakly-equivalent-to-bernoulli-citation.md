@@ -8,7 +8,7 @@ requires: []
 ---
 
 Citation import. Read on MSI on 2026-09-13 from the arXiv PDF, converted with ghostscript `txtwrite` in
-`/scratch.global/sauer354/ex/ex2-rokhlin-liftable-positive/bk1611.txt`.
+`/CLUSTER/scratch/ex/ex2-rokhlin-liftable-positive/bk1611.txt`.
 
 P. J. Burton and A. S. Kechris, *Weak containment of measure preserving group actions*, arXiv:1611.07921
 (version dated April 17, 2019), Section 3, the paragraph immediately after Theorem 3.6 ([T-D1, Corollary 1.6]):

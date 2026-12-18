@@ -1,5 +1,5 @@
 ===== SUMMARY
-host acn91 base 63eeb5e54 log /projects/standard/hsiehph/sauer354/cc_clones/lix-a/.nm/palomar-0912-105804-22079.log
+host NODE base 63eeb5e54 log /CLUSTER/group/cc_clones/lix-a/.nm/palomar-0912-105804-22079.log
 build rc=0
 axioms rc=0
 stmt-strong-challenge rc=0

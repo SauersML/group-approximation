@@ -5,9 +5,9 @@
 # apply the overlay, run the transitive stale purge, build the named modules.
 # So a GREEN certifies exactly  origin/main@SHA + the overlay bytes.
 set -u
-P=/projects/standard/hsiehph/sauer354
+P=/CLUSTER/group
 export HOME=$P ELAN_HOME=$P/.elan XDG_CACHE_HOME=$P/.cache PATH=$P/.elan/bin:$PATH
-CLONE=/projects/standard/hsiehph/sauer354/cc_clones/stw-fix; TAG=0912-093908-24152; SHA=864fdf3d2de0db4549f7fd26cb808e48e60c5068; MODS="GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerSubdivided GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerRegionFaces GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerPhi GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerPhiCount GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerPhiBound GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerHereditary"
+CLONE=/CLUSTER/group/cc_clones/stw-fix; TAG=0912-093908-24152; SHA=864fdf3d2de0db4549f7fd26cb808e48e60c5068; MODS="GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerSubdivided GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerRegionFaces GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerPhi GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerPhiCount GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerPhiBound GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerHereditary"
 NMR=$P/nm
 LOG=$CLONE/.nm/build-$TAG.log
 export LEAN_NUM_THREADS=${NT:-8}

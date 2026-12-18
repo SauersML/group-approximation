@@ -1,7 +1,7 @@
-[job] 11:04:49 acn112 waiting for clone lock
+[job] 11:04:49 NODE waiting for clone lock
 [job] delta sync a6622e53c..d73168597: 47 files changed
 ===== SUMMARY
-host acn112 cores 80-87 base d73168597 log /projects/standard/hsiehph/sauer354/cc_clones/lix-k/.nm/build-0912-110434-51619.log
+host NODE cores 80-87 base d73168597 log /CLUSTER/group/cc_clones/lix-k/.nm/build-0912-110434-51619.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 2327 oleans
 --- errors (first 80 lines)
 100:✖ [8986/8987] Building GroupApproximation.CharClass.LIXKGenAgree (22s)

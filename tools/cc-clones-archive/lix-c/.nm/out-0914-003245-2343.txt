@@ -1,7 +1,7 @@
-[job] 00:33:12 acn112 waiting for clone lock
+[job] 00:33:12 NODE waiting for clone lock
 [job] delta sync 1507cedb4..031245e7d: 2 files changed
 ===== SUMMARY
-host acn112 cores 64-71 base 031245e7d log /projects/standard/hsiehph/sauer354/cc_clones/lix-c/.nm/build-0914-003245-2343.log
+host NODE cores 64-71 base 031245e7d log /CLUSTER/group/cc_clones/lix-c/.nm/build-0914-003245-2343.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3556 oleans
 --- errors (first 80 lines)
 6:✖ [4958/4958] Building GroupApproximation.GGT.VanKampen.BridgeComponentValue (12s)

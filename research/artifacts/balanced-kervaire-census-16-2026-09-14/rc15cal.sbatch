@@ -4,9 +4,9 @@
 #SBATCH -t 01:00:00
 #SBATCH --mem=8G
 #SBATCH -c 1
-#SBATCH -o /scratch.global/sauer354/hl-balanced-census-16/logs/rc15cal.%j.log
+#SBATCH -o /CLUSTER/scratch/hl-balanced-census-16/logs/rc15cal.%j.log
 # Calibrate the orbit-counting recount on the certified L <= 15 census, with three negative controls.
-cd /scratch.global/sauer354/hl-balanced-census-16 || exit 1
+cd /CLUSTER/scratch/hl-balanced-census-16 || exit 1
 md5sum rc_orbit.py census15.txt
 echo "=== census15 (expect MATCH)"
 /usr/bin/python3.12 rc_orbit.py census15.txt 2 15

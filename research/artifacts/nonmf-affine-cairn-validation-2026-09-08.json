@@ -4,7 +4,7 @@
   "algebra_replay": {
     "ok": true,
     "scope": "Exact Lambda quotients; no original head mark is retained.",
-    "working_directory": "/projects/standard/hsiehph/sauer354/nonsofic_existence",
+    "working_directory": "/CLUSTER/group/nonsofic_existence",
     "cpu_limit_seconds": 20,
     "finite": {
       "factor_orders": [
@@ -79,7 +79,7 @@
   "broader_findings_by_kind": {
     "artifact": 1499
   },
-  "broader_findings_remote_path": "/projects/standard/hsiehph/sauer354/cairn-nonmf-direct-20260908/nonmf-affine-broader-findings-2026-09-08.json",
+  "broader_findings_remote_path": "/CLUSTER/group/cairn-nonmf-direct-20260908/nonmf-affine-broader-findings-2026-09-08.json",
   "broader_findings_sha256": "2a103e3d423c6c5047a2db34a5a8dc07b822afe1a3dcfcad55d8204f37dd2709",
   "source_sha256": {
     "notes/PROPERTY_T_FREE_CONTEXT_ENERGY_2026-09-07.md": "ce348d8a52fdf1a68d47312d6291f74d0bc273e45e3a24824de9f0f78b9970ed",
@@ -110,9 +110,9 @@
     "tools/cairn.py": "930d827b5db677c5988277245fb90c6d0359d6a235119e709a941691ba7ce9f7"
   },
   "archive_sha256": "cbfb85686f88976122998cf58c74ec8d0c38240d8d3dfffae4aa10b9100eb01b",
-  "validator_remote_path": "/projects/standard/hsiehph/sauer354/cairn-nonmf-direct-20260908/tools/validate_nonmf_affine_20260908.py",
+  "validator_remote_path": "/CLUSTER/group/cairn-nonmf-direct-20260908/tools/validate_nonmf_affine_20260908.py",
   "validator_sha256": "5d888c74284aa1158e24986237be468aba4e268b11d34859e7bc1672882034f3",
-  "replay_remote_path": "/projects/standard/hsiehph/sauer354/cairn-nonmf-direct-20260908/tools/nonmf_affine_replay_snapshot.py",
+  "replay_remote_path": "/CLUSTER/group/cairn-nonmf-direct-20260908/tools/nonmf_affine_replay_snapshot.py",
   "replay_sha256": "c5e843a5e1580ac58846ca1e6c770794a6dbd560d374f5c608acf61e8d9a500e",
   "claims": 7449,
   "routes": 7612,

@@ -6,21 +6,27 @@
 #
 #   spec = repo/relative/path              lands the shared checkout's disk copy of that path
 #        | repo/relative/path@/abs/file    lands the content of /abs/file at that repo path
+#        | repo/relative/path@DELETE       removes that path from main
 #
 # Guards, per path, against the tip at push time:
 #   NEW        path absent on main
 #   SAME       main already holds this content
 #   OVERWRITE  main's blob is the one this lane last pushed
-#   MERGED     GK_ACK="path=<origin blob> ..." says you merged onto that exact blob
+#   MERGED     GK_ACK="path=<origin blob> ..." says you merged onto (or retire) that exact blob
+#   DELETE     removal of a blob this lane last pushed, or of an acked blob
 #   REFUSE     anything else: someone else changed it; re-read, merge, set GK_ACK, rerun
 # Lint on research/*.md nodes: id == filename, id <= 64 chars, kind claim|route,
-# requires/target/distinct_from/refuted_by name existing claims, invalidates names routes.
+# requires/target/distinct_from/refuted_by name existing claims, invalidates names routes;
+# a deleted node's id must not be named by any remaining node.
 # GK_DRYRUN=1 builds and lints the commit but does not push. GK_NOLINT=1 skips the lint
 # (say why in the commit message).
 # Exit: 0 landed or nothing to land, 1 error or gave up, 2 refused, 3 lint failed, 64 usage.
+#
+# 2026-09-12 fixes: the auth check matched commit SHAs containing "403" (reported by
+# gk-rokhlin) and now matches only genuine auth messages; @DELETE specs added.
 set -u
-SP=/private/tmp/claude-501/-Users-user-nonsofic-existence/0a930a1d-0cf3-4aa0-b91a-b8bfce7d68c7/scratchpad/gk
-R=/Users/user/nonsofic_existence
+SP=/MAC/tmp/0a930a1d-0cf3-4aa0-b91a-b8bfce7d68c7/scratchpad/gk
+R=/MAC/home/nonsofic_existence
 LANE="${1:-}"; MSG="${2:-}"
 [ -n "$LANE" ] && [ -n "$MSG" ] || { echo "usage: gkland.sh <lane> <msgfile> <spec>..."; exit 64; }
 shift 2
@@ -34,34 +40,48 @@ cd "$R" || exit 1
 
 for s in "$@"; do
   case "$s" in
-    *@/*) p="${s%%@/*}"; src="/${s#*@/}" ;;
-    *)    p="$s"; src="$R/$s" ;;
+    *@DELETE) p="${s%@DELETE}"; src=DELETE ;;
+    *@/*)     p="${s%%@/*}"; src="/${s#*@/}" ;;
+    *)        p="$s"; src="$R/$s" ;;
   esac
   case "$p" in /*|../*|*/../*|"") echo "BAD REPO PATH: '$p'"; exit 64 ;; esac
-  [ -f "$src" ] || { echo "MISSING SOURCE: $src"; exit 64; }
-  b=$(git hash-object -w -- "$src") || { echo "HASH FAIL $src"; exit 1; }
-  [ -n "$b" ] || { echo "EMPTY HASH $src"; exit 1; }
+  if [ "$src" = DELETE ]; then
+    b=DELETE
+  else
+    [ -f "$src" ] || { echo "MISSING SOURCE: $src"; exit 64; }
+    b=$(git hash-object -w -- "$src") || { echo "HASH FAIL $src"; exit 1; }
+    [ -n "$b" ] || { echo "EMPTY HASH $src"; exit 1; }
+  fi
   printf '%s\t%s\t%s\n' "$p" "$b" "$src" >> "$SPECS"
 done
 cut -f1 "$SPECS" | sort -u > "$WORK/paths.txt"
 [ "$(wc -l < "$WORK/paths.txt")" -eq "$(wc -l < "$SPECS")" ] || { echo "DUPLICATE PATH IN SPECS"; exit 64; }
 
 guard() {
-  local T="$1" bad=0 p b src ob last
+  local T="$1" bad=0 p b src ob last acked
   while IFS=$'\t' read -r p b src; do
     if git cat-file -e "${T}:${p}" 2>/dev/null; then
       ob=$(git rev-parse "${T}:${p}")
       last=$(awk -F'\t' -v p="$p" '$1==p{x=$2} END{print x}' "$REC")
-      if [ "$ob" = "$b" ]; then echo "  SAME      $p"
+      acked=0; printf ' %s ' "${GK_ACK:-}" | grep -qF " ${p}=${ob} " && acked=1
+      if [ "$b" = DELETE ]; then
+        if [ -n "$last" ] && [ "$ob" = "$last" ]; then echo "  DELETE    $p (own last push)"
+        elif [ "$acked" = 1 ]; then echo "  DELETE    $p (acked origin blob ${ob:0:10})"
+        else
+          echo "  REFUSE    $p: deleting main's blob ${ob:0:10}, which is not your last push."
+          echo "            Read it (gkshow.sh), then rerun with GK_ACK=\"${p}=${ob}\""
+          bad=1
+        fi
+      elif [ "$ob" = "$b" ]; then echo "  SAME      $p"
       elif [ -n "$last" ] && [ "$ob" = "$last" ]; then echo "  OVERWRITE $p (own last push)"
-      elif printf ' %s ' "${GK_ACK:-}" | grep -qF " ${p}=${ob} "; then echo "  MERGED    $p (onto origin blob ${ob:0:10})"
+      elif [ "$acked" = 1 ]; then echo "  MERGED    $p (onto origin blob ${ob:0:10})"
       else
         echo "  REFUSE    $p: main's blob ${ob:0:10} is not your last push."
         echo "            Fetch it (gkshow.sh), merge your change into it, then rerun with GK_ACK=\"${p}=${ob}\""
         bad=1
       fi
     else
-      echo "  NEW       $p"
+      if [ "$b" = DELETE ]; then echo "  ABSENT    $p (already not on main)"; else echo "  NEW       $p"; fi
     fi
   done < "$SPECS"
   return $bad
@@ -88,10 +108,15 @@ refs() {  # frontmatter on stdin; print the ids under key $1
   '
 }
 lint() {
-  local N="$1" bad=0 p b src base F id kd key want r rk
+  local N="$1" bad=0 p b src base F id kd key want r rk hits
   while IFS=$'\t' read -r p b src; do
     case "$p" in research/artifacts/*|research/FRONTIER.md) continue ;; research/*.md) ;; *) continue ;; esac
     base=$(basename "$p" .md)
+    if [ "$b" = DELETE ]; then
+      hits=$(git grep -l -E "(^|[^a-z0-9-])${base}([^a-z0-9-]|\$)" "$N" -- 'research/*.md' 2>/dev/null | sed "s/^${N}://" | grep -v '^research/artifacts/' | grep -v '^research/FRONTIER.md$')
+      if [ -n "$hits" ]; then echo "  LINT $p: deleted id '$base' is still named by: $(echo $hits)"; bad=1; fi
+      continue
+    fi
     F=$(fm "${N}:${p}")
     id=$(printf '%s\n' "$F" | awk '/^id:/ {sub(/^id:[ ]*/, ""); sub(/[ ]+$/, ""); print; exit}')
     kd=$(printf '%s\n' "$F" | awk '/^kind:/ {sub(/^kind:[ ]*/, ""); sub(/[ ]+$/, ""); print; exit}')
@@ -137,7 +162,11 @@ for attempt in $(seq 1 40); do
   export GIT_INDEX_FILE="$WORK/index"; rm -f "$GIT_INDEX_FILE"
   if ! git read-tree "$T"; then unset GIT_INDEX_FILE; echo "read-tree failed"; exit 1; fi
   while IFS=$'\t' read -r p b src; do
-    git update-index --add --cacheinfo "100644,${b},${p}" || { unset GIT_INDEX_FILE; echo "update-index failed for $p"; exit 1; }
+    if [ "$b" = DELETE ]; then
+      git update-index --force-remove -- "$p" || { unset GIT_INDEX_FILE; echo "remove failed for $p"; exit 1; }
+    else
+      git update-index --add --cacheinfo "100644,${b},${p}" || { unset GIT_INDEX_FILE; echo "update-index failed for $p"; exit 1; }
+    fi
   done < "$SPECS"
   TREE=$(git write-tree); unset GIT_INDEX_FILE
   [ -n "$TREE" ] || { echo "write-tree failed"; exit 1; }
@@ -159,14 +188,14 @@ for attempt in $(seq 1 40); do
   if push_new "$NEW" > "$WORK/push.log" 2>&1; then
     while IFS=$'\t' read -r p b src; do
       printf '%s\t%s\n' "$p" "$b" >> "$REC"
-      if [ "$src" = "$R/$p" ] && [ "$(git hash-object -- "$p" 2>/dev/null)" = "$b" ]; then
+      if [ "$b" != DELETE ] && [ "$src" = "$R/$p" ] && [ "$(git hash-object -- "$p" 2>/dev/null)" = "$b" ]; then
         git update-index --add -- "$p" 2>/dev/null
       fi
     done < "$SPECS"
     echo "LANDED ${NEW:0:10} on main (attempt $attempt): $(tr '\n' ' ' < "$WORK/changed.txt")"
     rm -rf "$WORK"; exit 0
   fi
-  if grep -qiE "denied|403|authentication failed|could not read Username" "$WORK/push.log"; then
+  if grep -qE "Permission to [^ ]+ denied|denied to [A-Za-z0-9_-]+|The requested URL returned error: 403|HTTP 403|could not read Username|Authentication failed|Invalid username or password" "$WORK/push.log"; then
     echo "AUTH FAILURE:"; cat "$WORK/push.log"; exit 1
   fi
   sleep "0.$((RANDOM % 9 + 1))"

@@ -14,7 +14,7 @@ groups into finitely presented simple groups*, arXiv:2405.09722, Bull. London
 Math. Soc. 2025.
 
 Read from the PDF text extracted on MSI
-(`/scratch.global/sauer354/bh-reviewer/2405.09722.txt`) on 2026-09-12:
+(`/CLUSTER/scratch/bh-reviewer/2405.09722.txt`) on 2026-09-12:
 
 - **Definition 4.2**, verbatim: "Let A be a group and Γ ≤ Aut(A). Let φ be a
   virtual endomorphism of A. We say that φ is Γ-stable if γ(φ^−n(A)) = φ^−n(A)

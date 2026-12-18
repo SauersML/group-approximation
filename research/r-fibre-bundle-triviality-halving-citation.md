@@ -12,7 +12,7 @@ artifacts:
 **Established by citation.**  N. Ozawa, *Dixmier approximation and symmetric
 amenability for C*-algebras*, arXiv:1304.3523 (J. Math. Sci. Univ. Tokyo 20
 (2013) 349–374).  The text was read on MSI from
-`/projects/standard/hsiehph/sauer354/lit/tw-bundle-hunter/1304.3523.txt`,
+`/CLUSTER/group/lit/tw-bundle-hunter/1304.3523.txt`,
 lines 1053–1060.
 
 Theorem 15, verbatim: "Let M be a strictly separable continuous W*-bundle over

@@ -1,7 +1,7 @@
-[job] 00:31:31 acn213 waiting for clone lock
+[job] 00:31:31 NODE waiting for clone lock
 [job] delta sync ffe2fd3d4..dd1a723d4: 0 files changed
 ===== SUMMARY
-host acn213 cores slurm base dd1a723d4 log /projects/standard/hsiehph/sauer354/cc_clones/lix-c/.nm/build-0912-003035-40843.log
+host NODE cores slurm base dd1a723d4 log /CLUSTER/group/cc_clones/lix-c/.nm/build-0912-003035-40843.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 2305 oleans
 --- errors (first 80 lines)
 4:✖ [2249/2250] Building GroupApproximation.CharClass.OddPDiagonalAug (78s)

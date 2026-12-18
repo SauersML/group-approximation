@@ -162,14 +162,14 @@ Evaluating (3) at a common zero over any extension field would give
 over every finite field of characteristic 19. It is a full exhaustion
 of this conjugate-`Sym^4` family, not a finite-field sampling assertion.
 
-All computation ran on MSI `acn112`, nice level 19, CPU affinity to
+All computation ran on MSI `NODE`, nice level 19, CPU affinity to
 one core. The complete 124-case pass finished in 11.60 seconds under
 a 55-second outer wall cap and 52-second CPU cap. The original identity
 verifier finished under a 15-second cap; its hardened replacement,
 which also reconstructs and binds every input, finished in 3.11 seconds
 under a 30-second wall cap and 28-second CPU cap. All storage and temporary
 directories were under
-`/projects/standard/hsiehph/ACCOUNT/hrf-breakthrough-2026-09-20-sym4`.
+`/CLUSTER/group/hrf-breakthrough-2026-09-20-sym4`.
 No local computation ran, no packages were installed, and all processes
 finished normally. An earlier all-case setup run exited before testing
 any case because constant matrices were inverted after polynomial-ring

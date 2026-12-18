@@ -1,7 +1,7 @@
-[job] 19:34:23 acn229 waiting for clone lock
+[job] 19:34:23 NODE waiting for clone lock
 [job] delta sync 30ab64d73..c7217781c: 8 files changed
 ===== SUMMARY
-host acn229 cores slurm base c7217781c log /projects/standard/hsiehph/sauer354/cc_clones/lix-k/.nm/build-0913-193243-72990.log
+host NODE cores slurm base c7217781c log /CLUSTER/group/cc_clones/lix-k/.nm/build-0913-193243-72990.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3378 oleans
 --- errors (first 80 lines)
 4:✖ [1748/1748] Building GroupApproximation.Manuscript.SimpleKazhdanSofic.TowerMatrixUnits (7.0s)

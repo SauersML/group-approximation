@@ -1,7 +1,7 @@
-[job] 10:34:54 acn112 waiting for clone lock
+[job] 10:34:54 NODE waiting for clone lock
 [job] delta sync b26aefc3d..8a66f8c8f: 6 files changed
 ===== SUMMARY
-host acn112 cores 72-79 base 8a66f8c8f log /projects/standard/hsiehph/sauer354/cc_clones/lix-b/.nm/build-0914-103411-72627.log
+host NODE cores 72-79 base 8a66f8c8f log /CLUSTER/group/cc_clones/lix-b/.nm/build-0914-103411-72627.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3533 oleans
 --- errors (first 80 lines)
 62:✖ [5056/5057] Building GroupApproximation.GGT.VanKampen.Estimating.OsinLemma94ContactMapCounts (10s)

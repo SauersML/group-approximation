@@ -1,7 +1,7 @@
 [job] 08:52:31 n44 waiting for clone lock
 [job] delta sync ba5a8f520..cfec3401a: 54 files changed
 ===== SUMMARY
-host n44 cores slurm base cfec3401a log /projects/standard/hsiehph/sauer354/cc_clones/lix-g/.nm/build-0914-085027-63014.log
+host n44 cores slurm base cfec3401a log /CLUSTER/group/cc_clones/lix-g/.nm/build-0914-085027-63014.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3718 oleans
 --- errors (first 80 lines)
 --- per-module

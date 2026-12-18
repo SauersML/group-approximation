@@ -5,11 +5,11 @@
 #SBATCH --time=00:35:00
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64g
-#SBATCH --output=/projects/standard/hsiehph/sauer354/nonsofic_existence/experiments/asc-probe.out
+#SBATCH --output=/CLUSTER/group/nonsofic_existence/experiments/asc-probe.out
 set -uo pipefail
-cd /projects/standard/hsiehph/sauer354/nonsofic_existence
+cd /CLUSTER/group/nonsofic_existence
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-PY=/projects/standard/hsiehph/sauer354/atlas-torch-gpu-venv/bin/python3
+PY=/CLUSTER/group/atlas-torch-gpu-venv/bin/python3
 RUN="$PY experiments/atlas_asc_covariance_gpu.py --iterations 400 \
      --report-every 100 --eval-every 100 --time-limit 420"
 nvidia-smi --query-gpu=name --format=csv,noheader

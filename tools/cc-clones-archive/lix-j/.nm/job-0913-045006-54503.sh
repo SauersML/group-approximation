@@ -5,9 +5,9 @@
 # apply the overlay, run the transitive stale purge, build the named modules.
 # So a GREEN certifies exactly  origin/main@SHA + the overlay bytes.
 set -u
-P=/projects/standard/hsiehph/sauer354
+P=/CLUSTER/group
 export HOME=$P ELAN_HOME=$P/.elan XDG_CACHE_HOME=$P/.cache PATH=$P/.elan/bin:$PATH
-CLONE=/projects/standard/hsiehph/sauer354/cc_clones/lix-j; TAG=0913-045006-54503; SHA=e6dc0d444ab78d423da021ad6daad0346fe854a4; MODS="GroupApproximation.Manuscript.OneSidedMFRadical.JacobsonComplementaryPresented"
+CLONE=/CLUSTER/group/cc_clones/lix-j; TAG=0913-045006-54503; SHA=e6dc0d444ab78d423da021ad6daad0346fe854a4; MODS="GroupApproximation.Manuscript.OneSidedMFRadical.JacobsonComplementaryPresented"
 NMR=$P/nm
 LOG=$CLONE/.nm/build-$TAG.log
 export LEAN_NUM_THREADS=${NT:-8}

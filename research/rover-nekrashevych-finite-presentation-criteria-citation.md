@@ -7,7 +7,7 @@ target: rover-nekrashevych-finite-presentation-criteria
 requires: []
 ---
 
-Citation import. Read on MSI on 2026-09-12 from the arXiv PDFs, converted with ghostscript `txtwrite` in `/scratch.global/sauer354/bh-rn/`.
+Citation import. Read on MSI on 2026-09-12 from the arXiv PDFs, converted with ghostscript `txtwrite` in `/CLUSTER/scratch/bh-rn/`.
 
 ## Zaremsky
 

@@ -10,7 +10,7 @@ requires: []
 Citation import, not a reproof.
 
 Source: arXiv:2011.09276, read from the ghostscript text extraction on MSI
-(`/scratch.global/sauer354/hs-cand/cckw2.txt`, the extraction already used by
+(`/CLUSTER/scratch/hs-cand/cckw2.txt`, the extraction already used by
 `cckw-ghb2-kms-group-structure-citation`), 2026-09-14:
 - Theorem 3.1 (i)–(v) with its proof sketch: extraction lines 772–820;
 - the definition of half girth type and generalized triangle groups: lines 821–833;

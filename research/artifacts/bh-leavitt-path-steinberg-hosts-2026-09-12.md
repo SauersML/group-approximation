@@ -32,7 +32,7 @@ belong to `bh-twisted-brin-thompson`.
 
 Quoted in the reviewed artifact `boone-higman-leavitt-tensor-hosts-2026-09-12.md`
 from the PDF of arXiv:2609.08428v1 (text on MSI,
-`/projects/standard/hsiehph/ACCOUNT/lit-groups/khanh-clean.txt`):
+`/CLUSTER/group/lit-groups/khanh-clean.txt`):
 
 - **Theorem 2.2** (acyclicity criterion), for nonzero unital `F_2`-algebras `A`
   with `A^2 ≅ A` as right modules: if (1) standard inclusions kill `H_n` and

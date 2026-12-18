@@ -31,7 +31,7 @@ foundational proofs of GL = EL, simplicity, or the imported property-(T)
 and SOS theorems.
 
 The checked source is the saved PDF
-`/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq/lit/liu-nonhyperlinear-2026-09-20.pdf`.
+`/MAC/tmp/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq/lit/liu-nonhyperlinear-2026-09-20.pdf`.
 Theorem 6.7 and its continuation were also inspected visually on PDF pages
 37-38. Source URL:
 [Liu's PDF](https://jihaoliu.org/ai-results/nonhyperlinear-groups-exist-2026-09-20.pdf).

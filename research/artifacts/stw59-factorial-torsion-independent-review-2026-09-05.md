@@ -112,6 +112,6 @@ existing artifact repaired the environment, and both checks then passed.
 No proof or prerequisite was removed to obtain the clean result.
 
 Logs are `factorial-check.log` and `factorial-preview.log` in
-`/projects/standard/hsiehph/ACCOUNT/stw79-cairn-check-20260904/cu-all-base-scope-20260905`.
+`/CLUSTER/group/stw79-cairn-check-20260904/cu-all-base-scope-20260905`.
 These checks validate the source graph and its declared derivations;
 the mathematical review above is separate.

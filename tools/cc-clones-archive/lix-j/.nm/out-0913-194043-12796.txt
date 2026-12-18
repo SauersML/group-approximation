@@ -1,7 +1,7 @@
-[job] 19:42:31 cn1132 waiting for clone lock
+[job] 19:42:31 NODE waiting for clone lock
 [job] delta sync 00e7c08fd..79f422ef2: 6 files changed
 ===== SUMMARY
-host cn1132 cores slurm base 79f422ef2 log /projects/standard/hsiehph/sauer354/cc_clones/lix-j/.nm/build-0913-194043-12796.log
+host NODE cores slurm base 79f422ef2 log /CLUSTER/group/cc_clones/lix-j/.nm/build-0913-194043-12796.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 3472 oleans
 --- errors (first 80 lines)
 41:✖ [1854/1854] Building GroupApproximation.Manuscript.SimpleKazhdanSofic.SturmianSubshiftMinimal (51s)

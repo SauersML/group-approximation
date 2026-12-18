@@ -149,7 +149,7 @@ preserves norms, `E`, and `‖·‖_{2,u}`, and hence the number `δ(P,Q)`. In
 
 ## 3. Toms's mechanism and the Bauer requirement (analysis)
 
-Source read on MSI: `/projects/standard/hsiehph/ACCOUNT/lit/toms-winter/2606.12188.txt`,
+Source read on MSI: `/CLUSTER/group/lit/toms-winter/2606.12188.txt`,
 Sections 1–5.
 
 - **Toms's non-simple system (Section 4).**

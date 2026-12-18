@@ -11,7 +11,7 @@ artifacts:
 
 **Source.** L. O. Clark and A. Sims, *Equivalent groupoids have Morita equivalent Steinberg algebras*,
 arXiv:1311.3701. Read from the arXiv TeX source on MSI, 2026-09-13
-(`/scratch.global/sauer354/un/un-architect/1311.3701/main.tex`, lines 285–332).
+(`/CLUSTER/scratch/un/un-architect/1311.3701/main.tex`, lines 285–332).
 
 **Verbatim (Example 3.2):** "Every Leavitt path algebra is a Steinberg algebra. To see this, let $E$ be an
 arbitrary directed graph, $G_E$ the groupoid of Example~\ref{ex:graphgroupoid} and $R$ a commutative unital

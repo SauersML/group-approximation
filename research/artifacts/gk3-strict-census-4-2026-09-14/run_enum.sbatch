@@ -2,9 +2,9 @@
 #SBATCH --job-name=gk3-enum4
 #SBATCH --partition=msismall
 #SBATCH --nodes=1 --ntasks=1 --cpus-per-task=4 --mem=16G --time=6:00:00
-#SBATCH --output=/scratch.global/sauer354/gk3-strict-census-4/run_enum.%j.log
+#SBATCH --output=/CLUSTER/scratch/gk3-strict-census-4/run_enum.%j.log
 # Forward tables of shapes 3x4, 4x3 (survivors of the rule-independent filters) and a count of 4x4.
-cd /scratch.global/sauer354/gk3-strict-census-4 || exit 9
+cd /CLUSTER/scratch/gk3-strict-census-4 || exit 9
 echo "start=$(date -Is) host=$(hostname)"
 md5sum enum4.py
 P=/usr/bin/python3.12

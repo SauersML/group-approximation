@@ -1,5 +1,5 @@
 module load python3
-cd /projects/standard/hsiehph/sauer354/maslov_experiment
+cd /CLUSTER/group/maslov_experiment
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 python3 make_sum_seeds.py
 mkdir -p v5

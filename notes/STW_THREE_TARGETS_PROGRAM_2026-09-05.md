@@ -13,12 +13,12 @@ inputs**.
 
 1. **Never run Lean locally.** The only build is
    `scripts/remote-build.sh <Lean.Module.Name>` (syncs the shared tree, holds
-   the fleet mutex, builds on acn112 against the 24 GB warm `.lake`). Batch
+   the fleet mutex, builds on NODE against the 24 GB warm `.lake`). Batch
    your probes; author a lot between them. Never `lake` on this Mac.
 2. **Mathlib names are checkable.** Pinned rev `81a5d257`
    (toolchain v4.32.0). Exact:
-   `git -C /Users/user/mathlib4 show 81a5d257:Mathlib/<path>`;
-   search at the pin: `git -C /Users/user/mathlib4 grep -n <pat> 81a5d257 -- Mathlib`.
+   `git -C /MAC/home/mathlib4 show 81a5d257:Mathlib/<path>`;
+   search at the pin: `git -C /MAC/home/mathlib4 grep -n <pat> 81a5d257 -- Mathlib`.
    `rg` reads the NEWER checkout — wrong revision. `to_additive` names and
    structure fields have no `theorem` line. Deprecated aliases are build
    ERRORS here (`-DwarningAsError=true`).
@@ -33,7 +33,7 @@ inputs**.
 6. Force-probe after landing: a stale remote olean can replay and report a
    false green. If the job count does not move on a real change, the probe
    did NOT rebuild.
-7. Do not oversubscribe acn112/acn116; never write build output to `/tmp`
+7. Do not oversubscribe NODE/NODE; never write build output to `/tmp`
    (RAM-backed tmpfs shared with other users).
 
 ## Target 2 critical path (XXII)

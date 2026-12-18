@@ -42,7 +42,7 @@ Uppercase letters are the units and lowercase letters their inverses. Words of
 length 2 to 8 were drawn uniformly, with seeds `1,2,3` and 250 draws each; repeated
 units were skipped. Powers were computed exactly in normal form, with dual-path
 checking off. A run stopped when a power exceeded `1500` monomials. Script:
-`/projects/standard/hsiehph/ACCOUNT/ex/ex-q34-leavitt-hs/depth_growth.py` on MSI.
+`/CLUSTER/group/ex/ex-q34-leavitt-hs/depth_growth.py` on MSI.
 Its full text is reproduced in Section 4. All three runs finished in about 2 seconds.
 
 ## 3. Results
@@ -103,7 +103,7 @@ both screens to most long linear units.
 
 ```python
 import random, sys, time
-sys.path.insert(0, "/projects/standard/hsiehph/ACCOUNT/nonsofic-certificates/current/"
+sys.path.insert(0, "/CLUSTER/group/nonsofic-certificates/current/"
                    "experiments/nonsofic-certificates")
 import leavitt as L
 L.set_dual(False)

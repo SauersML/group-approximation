@@ -1,7 +1,7 @@
-[job] 19:05:18 acn112 waiting for clone lock
+[job] 19:05:18 NODE waiting for clone lock
 [job] delta sync 536d14301..6220bb856: 19 files changed
 ===== SUMMARY
-host acn112 cores 64-71 base 6220bb856 log /projects/standard/hsiehph/sauer354/cc_clones/lix-e/.nm/build-0913-190506-12546.log
+host NODE cores 64-71 base 6220bb856 log /CLUSTER/group/cc_clones/lix-e/.nm/build-0913-190506-12546.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4302 oleans
 --- errors (first 80 lines)
 41:✖ [4114/4115] Building GroupApproximation.Dynamics.TwoEndedUnitGroup (17s)

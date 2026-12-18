@@ -1,7 +1,7 @@
-[job] 18:35:58 cn1139 waiting for clone lock
+[job] 18:35:58 NODE waiting for clone lock
 [job] delta sync 6ef3e9bd9..def464f1b: 35 files changed
 ===== SUMMARY
-host cn1139 cores slurm base def464f1b log /projects/standard/hsiehph/sauer354/cc_clones/lix-a/.nm/build-0913-183403-69192.log
+host NODE cores slurm base def464f1b log /CLUSTER/group/cc_clones/lix-a/.nm/build-0913-183403-69192.log
 purged 2 stale artifact sets (source-newer=1, import-newer=1) of 3976 oleans
 --- errors (first 80 lines)
 93:✖ [10574/10575] Building GroupApproximation.GGT.VanKampen.Estimating.OsinLemma94ClassSection (161s)

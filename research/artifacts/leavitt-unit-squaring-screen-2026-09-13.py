@@ -9,7 +9,7 @@ occurs is a candidate for lambda(u) = 0 (sublinear depth growth).
 Usage: python3.11 sq_screen.py SEED DRAWS MINLEN MAXLEN K CAP
 """
 import random, sys, time
-sys.path.insert(0, "/projects/standard/hsiehph/sauer354/nonsofic-certificates/current/"
+sys.path.insert(0, "/CLUSTER/group/nonsofic-certificates/current/"
                    "experiments/nonsofic-certificates")
 import leavitt as L
 L.set_dual(False)

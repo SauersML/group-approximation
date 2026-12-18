@@ -1,7 +1,7 @@
 [job] 03:59:38 n43 waiting for clone lock
 [job] delta sync c4006e216..2e93f09d1: 57 files changed
 ===== SUMMARY
-host n43 cores slurm base 2e93f09d1 log /projects/standard/hsiehph/sauer354/cc_clones/lix-g/.nm/build-0913-035649-36569.log
+host n43 cores slurm base 2e93f09d1 log /CLUSTER/group/cc_clones/lix-g/.nm/build-0913-035649-36569.log
 purged 2 stale artifact sets (source-newer=1, import-newer=1) of 3264 oleans
 --- errors (first 80 lines)
 --- per-module

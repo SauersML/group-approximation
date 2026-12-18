@@ -1,7 +1,7 @@
 # Lane `sp-thom` — the coefficient parameter `K` in the Thom / Gysin / Bundle / Slice layers
 
 Program note: `notes/LIX_STRONGER_PROGRAM_2026-09-10.md` §1.5.  Clone: `ring-b-alg` (cores 12–17,
-node `acn112`).  Owns `GroupApproximation/CharClass/{Thom,Gysin,Bundle,Slice}*` and the
+node `NODE`).  Owns `GroupApproximation/CharClass/{Thom,Gysin,Bundle,Slice}*` and the
 `RelativeSupport` namespace where it is not inside a `LIX*` file.  Reads `sp-coeff.md` as binding
 for the naming convention (§0c there) and for the base layer.
 
@@ -225,7 +225,7 @@ Batch C is mathematics; it is substitution waiting on names that do not exist ye
   **Two hours later I revisited that and tried to kill it, and both the attempt and the premise
   were wrong.**  The premise: by then peers had landed enough that much of what the baseline was
   rebuilding from a 14:29 source had changed under it, so its warming value looked eroded.  The
-  attempt: `pkill -u sauer354 -f 'cc_clones/ring-b-alg.*bin/lean'` matched nothing, because the
+  attempt: `pkill -u USER -f 'cc_clones/ring-b-alg.*bin/lean'` matched nothing, because the
   real command line puts `bin/lean` *before* the clone path — and `pkill` says nothing when it
   matches nothing, so it looks exactly like success.  `ps` afterwards showed the workers alive and
   new ones spawning.  Checking again then showed the premise had also gone stale: the jobs then in

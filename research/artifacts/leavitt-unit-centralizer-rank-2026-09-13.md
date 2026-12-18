@@ -68,7 +68,7 @@ contains `H_3(Z)` iff `F_2[H_3(Z)]` embeds in `R`.
   (`leavitt-north-south-thompson-unit-has-cyclic-centralizer`), so `rho(c) = 1`.
 - **Diagonal copies.** `phi(x) = s_0 x t_0 + s_1 x t_1` identifies with `diag(x,x)` under `R ≅ M_2(R)`, so
   `C_R(phi(c)) = M_2(F_2[c^(+-1)])` and `rho(phi(c)) = 4`. Likewise `rho(phi^j(c)) = 4^j`.
-- **Exact computation (MSI, `centralizer_dim.py` in `/projects/standard/hsiehph/ACCOUNT/ex/ex-q34-unit-depth/`).** For several infinite-order units
+- **Exact computation (MSI, `centralizer_dim.py` in `/CLUSTER/group/ex/ex-q34-unit-depth/`).** For several infinite-order units
   `u`, `dim(C_R(u) ∩ R_N)` was computed by exact linear algebra for `N = 1..4` (basis sizes 8, 40, 176, 736).
 
 | unit | depth | `N = 4`: `dim C ∩ R_4` | powers of `u` in `R_4`, span |

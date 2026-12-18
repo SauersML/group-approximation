@@ -1,7 +1,7 @@
-[job] 10:44:16 acn197 waiting for clone lock
+[job] 10:44:16 NODE waiting for clone lock
 [job] delta sync fb1085202..7e8a94ac9: 19 files changed
 ===== SUMMARY
-host acn197 cores slurm base 7e8a94ac9 log /projects/standard/hsiehph/sauer354/cc_clones/lix-b/.nm/build-0912-103648-14016.log
+host NODE cores slurm base 7e8a94ac9 log /CLUSTER/group/cc_clones/lix-b/.nm/build-0912-103648-14016.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 2329 oleans
 --- errors (first 80 lines)
 105:✖ [9308/9309] Building GroupApproximation.CharClass.LIXKGenLocalSquare (190s)

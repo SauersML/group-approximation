@@ -5,8 +5,8 @@
 #SBATCH --mem=4G
 #SBATCH -c 1
 #SBATCH --array=0-31
-#SBATCH -o /scratch.global/sauer354/bs12nv/logs/surv3.%A_%a.log
-cd /scratch.global/sauer354/bs12nv
+#SBATCH -o /CLUSTER/scratch/bs12nv/logs/surv3.%A_%a.log
+cd /CLUSTER/scratch/bs12nv
 /usr/bin/python3.12 bs12survive.py run 5 $SLURM_ARRAY_TASK_ID 32 3
 echo ALLDONE
 == logs/surv3.713316_0.log

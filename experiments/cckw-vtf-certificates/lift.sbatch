@@ -5,12 +5,12 @@
 #SBATCH --mem=24G
 #SBATCH -c 1
 #SBATCH --array=1-13%6
-#SBATCH -o /scratch.global/sauer354/hl-hyperbolic-rf-2/logs/lift.%A_%a.log
+#SBATCH -o /CLUSTER/scratch/hl-hyperbolic-rf-2/logs/lift.%A_%a.log
 # Lane hl-hyperbolic-rf-2: lift epimorphisms onto listed simple quotients to quasisimple covers
 # (lift_vtf.g, specs in lift_specs.g); vertex-injective lifts are exported and checked with verify_vtf_cert.py.
-cd /scratch.global/sauer354/hl-hyperbolic-rf-2 || exit 1
+cd /CLUSTER/scratch/hl-hyperbolic-rf-2 || exit 1
 module load sagemath/10.7
-export DOT_SAGE=/scratch.global/sauer354/hl-hyperbolic-rf-2/dotsage
+export DOT_SAGE=/CLUSTER/scratch/hl-hyperbolic-rf-2/dotsage
 i=$SLURM_ARRAY_TASK_ID
 mkdir -p out certs
 P=out/lift_$i.prelude.g

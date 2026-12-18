@@ -52,7 +52,7 @@ The path normal form makes this nearly mechanical.
 ## 4. Source reads for the finite-residual node (2026-09-18)
 
 Both PDFs were downloaded on MSI through institutional access and read page by page. Local copies are in the
-session scratchpad `gq/src/k2/`, and MSI copies are in `/projects/standard/hsiehph/ACCOUNT/gq-k2/`.
+session scratchpad `gq/src/k2/`, and MSI copies are in `/CLUSTER/group/gq-k2/`.
 
 - **Dennis–Stein, *The functor K_2: a survey of computations and problems*.** LNM 342 (1973), pp. 243–303 (the downloaded chapter, 63 pages, includes the part-title page 241),
   doi:10.1007/BFb0073728.

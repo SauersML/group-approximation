@@ -7,7 +7,7 @@ Nothing here proves or refutes the Toms--Winter conjecture.
 ## Sources and what was read
 
 All PDFs were fetched and converted to text on MSI
-(`/projects/standard/hsiehph/ACCOUNT/lit/toms-winter/`, ghostscript `txtwrite`).
+(`/CLUSTER/group/lit/toms-winter/`, ghostscript `txtwrite`).
 
 - J. Castillejos, S. Evington, A. Tikuisis, S. White, *Uniform property Gamma*,
   arXiv:1912.04207 (IMRN 2022).  **Read: introduction, pages 3--4, and Section 6

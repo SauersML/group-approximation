@@ -9,7 +9,7 @@ requires: []
 
 **Source.** B. Seward, *Krieger's finite generator theorem for actions of countable
 groups II*, arXiv:1501.03367v4 (7 Apr 2019). Read on 2026-09-12 from the PDF text
-extracted on MSI (`/projects/standard/hsiehph/sauer354/review-lit/entropy/1501.03367.txt`,
+extracted on MSI (`/CLUSTER/group/review-lit/entropy/1501.03367.txt`,
 lines 319, 1288–1294 and 1358–1363). Spacing lost in extraction is restored, the
 action symbol `↷` is restored from the extracted `y`, and `𝓛`, `𝓚` denote the
 calligraphic partitions of the original.

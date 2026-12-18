@@ -2,7 +2,7 @@
   "date": "2026-09-08",
   "scope": "Manual reconciliation of local and published main, followed by source-level proof audits and bounded MSI validation. No branches, local program execution, builds, forced pushes, or source restoration through Git were used in this audit. Graph establishment records dependency closure, not Lean kernel certification.",
   "comparison_baseline": "312939c7ad115a6b5b3dbacfda597f354d742e42",
-  "execution": "MSI acn112, existing environment and source cache under /projects/standard/hsiehph/sauer354/cairn-goal-20260908; short single-process commands.",
+  "execution": "MSI NODE, existing environment and source cache under /CLUSTER/group/cairn-goal-20260908; short single-process commands.",
   "check": {
     "status": "ok",
     "claims": 7251,
@@ -42,7 +42,7 @@
   },
   "manifest_iteration": "The unrestricted declaration scan reached a 20-second timeout and stopped. The successful bounded check parsed all 22 modules named by the manifest in 0.105 seconds; it did not scan unrelated declaration modules.",
   "seed_replays": {
-    "interpreter": "/projects/standard/hsiehph/sauer354/params-venv/bin/python",
+    "interpreter": "/CLUSTER/group/params-venv/bin/python",
     "script": "experiments/gottschalk_atlas_first_seed.py",
     "external_timeout_seconds_each": 15,
     "first_elapsed_seconds": 0.24,

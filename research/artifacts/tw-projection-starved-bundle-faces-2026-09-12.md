@@ -26,7 +26,7 @@ testing Toms- and Villadsen-type towers.
    tracially `N`-divisible, for every `N`, relative to every closed set of extreme traces. Compact
    invariants (coordinate Euler, DHTW's unit rigidity) do not survive into face bundles.
 
-## Sources read (MSI text copies under `/projects/standard/hsiehph/ACCOUNT/lit/`)
+## Sources read (MSI text copies under `/CLUSTER/group/lit/`)
 
 - **Ozawa, arXiv:1304.3523** (`tw-bundle-hunter/1304.3523.txt`).
   - Line 114: `S ⊂ T(A)` is "a non-empty metrizable closed face".

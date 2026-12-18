@@ -1,7 +1,7 @@
-[job] 08:39:09 cn1016 waiting for clone lock
+[job] 08:39:09 NODE waiting for clone lock
 [job] delta sync d5d1b9db7..512115a38: 25 files changed
 ===== SUMMARY
-host cn1016 cores slurm base 512115a38 log /projects/standard/hsiehph/sauer354/cc_clones/lix-a/.nm/build-0914-083703-54750.log
+host NODE cores slurm base 512115a38 log /CLUSTER/group/cc_clones/lix-a/.nm/build-0914-083703-54750.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4103 oleans
 --- errors (first 80 lines)
 --- per-module

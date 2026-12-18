@@ -1,7 +1,7 @@
-[job] 18:08:51 acn112 waiting for clone lock
+[job] 18:08:51 NODE waiting for clone lock
 [job] delta sync a97619bce..ec784032c: 5 files changed
 ===== SUMMARY
-host acn112 cores 72-79 base ec784032c log /projects/standard/hsiehph/sauer354/cc_clones/lix-k/.nm/build-0913-180841-10480.log
+host NODE cores 72-79 base ec784032c log /CLUSTER/group/cc_clones/lix-k/.nm/build-0913-180841-10480.log
 purged 1 stale artifact sets (source-newer=1, import-newer=0) of 3370 oleans
 --- errors (first 80 lines)
 6:✖ [4648/4648] Building GroupApproximation.GGT.VanKampen.CombMapSameFaceForest (22s)

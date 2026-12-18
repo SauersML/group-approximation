@@ -16,7 +16,7 @@ group where x and y are involutions, so words trivial in U are skipped.
 import sys
 import time
 
-CERT = '/projects/standard/hsiehph/sauer354/nonsofic-certificates/current/experiments/nonsofic-certificates'
+CERT = '/CLUSTER/group/nonsofic-certificates/current/experiments/nonsofic-certificates'
 sys.path.insert(0, CERT)
 import leavitt as L  # noqa: E402
 from census import SHAPES, NAMES, corner_labels, label, load_faces, reduce_word  # noqa: E402

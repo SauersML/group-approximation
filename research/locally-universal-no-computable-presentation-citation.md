@@ -8,7 +8,7 @@ requires: []
 ---
 
 Arulseelan--Manzoor, arXiv:2508.21709, source fetched on MSI
-(`/scratch.global/sauer354/nh-lu/x2508.21709`).  Theorem `SNoCompPres`
+(`/CLUSTER/scratch/nh-lu/x2508.21709`).  Theorem `SNoCompPres`
 (`applications.tex` l.47--53) proves that no locally universal tracial von
 Neumann algebra has a computable presentation: a locally universal algebra has
 a weakly effectively enumerable universal theory, a computable presentation

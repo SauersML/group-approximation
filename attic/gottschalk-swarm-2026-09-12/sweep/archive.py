@@ -1,7 +1,7 @@
 """Plan the end-of-swarm archive: every scratchpad file whose content is not already on main
 goes under attic/gottschalk-swarm-2026-09-12/. Writes stage-archive/, specs-archive.txt, archive-plan.tsv."""
 import os, re, shutil, subprocess, sys
-REPO = '/Users/user/nonsofic_existence'
+REPO = '/MAC/home/nonsofic_existence'
 SP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = os.path.join(SP, 'sweep')
 STG = os.path.join(S, 'stage-archive')

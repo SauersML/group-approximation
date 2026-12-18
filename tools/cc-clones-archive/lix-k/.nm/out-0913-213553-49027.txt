@@ -1,7 +1,7 @@
-[job] 21:38:06 acn45 waiting for clone lock
+[job] 21:38:06 NODE waiting for clone lock
 [job] delta sync 094e0827c..6d5464e9c: 3 files changed
 ===== SUMMARY
-host acn45 cores slurm base 6d5464e9c log /projects/standard/hsiehph/sauer354/cc_clones/lix-k/.nm/build-0913-213553-49027.log
+host NODE cores slurm base 6d5464e9c log /CLUSTER/group/cc_clones/lix-k/.nm/build-0913-213553-49027.log
 purged 2 stale artifact sets (source-newer=2, import-newer=0) of 3457 oleans
 --- errors (first 80 lines)
 21:✖ [2612/2612] Building GroupApproximation.Manuscript.SimpleKazhdanSofic.SimplicityNormalSubgroup (19s)

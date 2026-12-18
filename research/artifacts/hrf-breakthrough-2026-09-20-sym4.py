@@ -12,7 +12,7 @@ import time
 
 started = time.monotonic()
 os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
-out = Path('/projects/standard/hsiehph/sauer354/hrf-breakthrough-2026-09-20-sym4')
+out = Path('/CLUSTER/group/hrf-breakthrough-2026-09-20-sym4')
 base = GF(19)
 base_poly = PolynomialRing(base, 't')
 t = base_poly.gen()

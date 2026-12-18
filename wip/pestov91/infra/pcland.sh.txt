@@ -39,7 +39,7 @@
 # PC_DRYRUN=1 runs every guard and prints the candidate commit, but does not push.
 # Exit: 0 landed, nothing to land, or dry run passed; 1 refused or gave up; 4 halted by the coordinator.
 set -uo pipefail
-REPO=/Users/user/nonsofic_existence
+REPO=/MAC/home/nonsofic_existence
 PC=__SCRATCHPAD__/pc
 EX=__SCRATCHPAD__/ex
 GUARD=$PC/pcimportguard.sh

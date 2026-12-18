@@ -2,7 +2,7 @@
  "job": 731687,
  "script": "glue_hs2.py",
  "sbatch": "glue_hs2.sbatch",
- "note": "Harvested 2026-09-13 21:2x CDT from /scratch.global/sauer354/hl-v-approximation; only tasks whose JSON existed at harvest time. history_tail = last five (iteration, loss[, best]) records.",
+ "note": "Harvested 2026-09-13 21:2x CDT from /CLUSTER/scratch/hl-v-approximation; only tasks whose JSON existed at harvest time. history_tail = last five (iteration, loss[, best]) records.",
  "tasks": [
   {
    "mode": "CTRL",

@@ -8,7 +8,7 @@ requires: []
 ---
 
 Citation import. Both statements were read on 2026-09-13 from the arXiv e-print TeX sources, fetched and extracted on
-MSI (`/scratch.global/sauer354/sk/sk-cstar-simple/`).
+MSI (`/CLUSTER/scratch/sk/sk-cstar-simple/`).
 
 **M. Kennedy, *An intrinsic characterization of C*-simplicity*, arXiv:1509.01870v5** (`main.tex`), theorem label
 `thm:c-star-simple-iff-no-amenable-urs`, verbatim up to macros:

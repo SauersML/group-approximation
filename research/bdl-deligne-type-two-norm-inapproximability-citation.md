@@ -8,7 +8,7 @@ requires: []
 ---
 
 Citation import. On 2026-09-13 the PDF of arXiv:2508.17392v3 (dated 29 Apr 2026)
-was fetched on MSI into `/scratch.global/sauer354/ex/ex-nh-deligne-hs/bdl.pdf`
+was fetched on MSI into `/CLUSTER/scratch/ex/ex-nh-deligne-hs/bdl.pdf`
 and pages 1--7 were read. B. Bachner, A. Dogon, A. Lubotzky, *On
 L^1-approximation of groups*.
 

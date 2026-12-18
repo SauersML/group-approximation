@@ -1,7 +1,7 @@
-[job] 22:10:11 acn52 waiting for clone lock
+[job] 22:10:11 NODE waiting for clone lock
 [job] delta sync 477ebb4a1..24c49c5ce: 11 files changed
 ===== SUMMARY
-host acn52 cores slurm base 24c49c5ce log /projects/standard/hsiehph/sauer354/cc_clones/lix-a/.nm/build-0911-220933-61809.log
+host NODE cores slurm base 24c49c5ce log /CLUSTER/group/cc_clones/lix-a/.nm/build-0911-220933-61809.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 2081 oleans
 --- errors (first 80 lines)
 66:✖ [8894/8901] Building GroupApproximation.CharClass.LIXKGenSectInverse (38s)

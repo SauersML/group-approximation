@@ -1,7 +1,7 @@
-[job] 08:50:34 acn72 waiting for clone lock
+[job] 08:50:34 NODE waiting for clone lock
 [job] delta sync 99d005f8e..524da3a8f: 42 files changed
 ===== SUMMARY
-host acn72 cores slurm base 524da3a8f log /projects/standard/hsiehph/sauer354/cc_clones/lix-r/.nm/build-0914-084844-80248.log
+host NODE cores slurm base 524da3a8f log /CLUSTER/group/cc_clones/lix-r/.nm/build-0914-084844-80248.log
 purged 4 stale artifact sets (source-newer=4, import-newer=0) of 3507 oleans
 --- errors (first 80 lines)
 19:✖ [2416/2419] Building GroupApproximation.Analysis.MatrixUnitHom (7.2s)

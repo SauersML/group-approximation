@@ -13,7 +13,7 @@ artifacts:
 and infinite loop spaces*, Forum Math. Pi, arXiv:2209.08087.
 
 **How it was read.** The arXiv e-print TeX was fetched on MSI on 2026-09-14 into
-`/scratch.global/sauer354/hl-bh-a2-boundary-hosts/src/2209.08087/main.tex`. Quotes are
+`/CLUSTER/scratch/hl-bh-a2-boundary-hosts/src/2209.08087/main.tex`. Quotes are
 from that file. Theorem numbers are given by TeX label only.
 
 **Verbatim.**

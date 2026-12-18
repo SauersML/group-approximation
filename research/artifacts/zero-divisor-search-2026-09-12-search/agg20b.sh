@@ -3,8 +3,8 @@
 # Same checks as agg.sh, over n20b.<job>_<i>.log and r20b.<i>.out, with the shard files of ../n20.
 set -u
 J=$1
-D=/scratch.global/sauer354/zds/search/n20b
-P=/projects/standard/hsiehph/sauer354/zds-search/n20b
+D=/CLUSTER/scratch/zds/search/n20b
+P=/CLUSTER/group/zds-search/n20b
 cd "$D" || { echo NO_DIR; echo AGGDONE; exit 1; }
 {
 echo "logs $(ls n20b.${J}_*.log | wc -l) without ALLDONE $(grep -L ALLDONE n20b.${J}_*.log | wc -l)"

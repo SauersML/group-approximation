@@ -5,8 +5,8 @@
 #SBATCH --mem=12G
 #SBATCH -c 1
 #SBATCH --array=0-39%20
-#SBATCH -o /scratch.global/sauer354/hl-kl-counterexample/logs/collapse.%A_%a.log
-cd /scratch.global/sauer354/hl-kl-counterexample || exit 1
+#SBATCH -o /CLUSTER/scratch/hl-kl-counterexample/logs/collapse.%A_%a.log
+cd /CLUSTER/scratch/hl-kl-counterexample || exit 1
 P=$(printf "part_%03d" "$SLURM_ARRAY_TASK_ID")
 MAXC=${MAXC:-200000}
 md5sum klcx.g chunks/$P

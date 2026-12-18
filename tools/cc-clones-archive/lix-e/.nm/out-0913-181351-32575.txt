@@ -1,7 +1,7 @@
 [job] 18:15:23 n56 waiting for clone lock
 [job] delta sync fdf7b4f3a..fdf7b4f3a: 5 files changed
 ===== SUMMARY
-host n56 cores slurm base fdf7b4f3a log /projects/standard/hsiehph/sauer354/cc_clones/lix-e/.nm/build-0913-181351-32575.log
+host n56 cores slurm base fdf7b4f3a log /CLUSTER/group/cc_clones/lix-e/.nm/build-0913-181351-32575.log
 purged 0 stale artifact sets (source-newer=0, import-newer=0) of 4230 oleans
 --- errors (first 80 lines)
 --- per-module

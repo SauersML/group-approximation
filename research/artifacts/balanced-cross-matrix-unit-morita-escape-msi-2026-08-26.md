@@ -7,7 +7,7 @@ Execution policy: MSI wrapper only; no local Python or Lean execution.
 The audit was run through
 
 ```text
-/Users/user/msi-node/msi
+/MAC/home/msi-node/msi
 ```
 
 after loading the shared Python module.  It checked, over `F_2`:

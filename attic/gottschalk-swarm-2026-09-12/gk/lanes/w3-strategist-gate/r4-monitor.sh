@@ -1,6 +1,6 @@
 #!/bin/bash
-S=/private/tmp/claude-501/-Users-user-nonsofic-existence/0a930a1d-0cf3-4aa0-b91a-b8bfce7d68c7/scratchpad/gk/state
-L=/private/tmp/claude-501/-Users-user-nonsofic-existence/0a930a1d-0cf3-4aa0-b91a-b8bfce7d68c7/scratchpad/gk/lanes/w3-strategist-gate
+S=/MAC/tmp/0a930a1d-0cf3-4aa0-b91a-b8bfce7d68c7/scratchpad/gk/state
+L=/MAC/tmp/0a930a1d-0cf3-4aa0-b91a-b8bfce7d68c7/scratchpad/gk/lanes/w3-strategist-gate
 SEEN="$L/monitor-seen.txt"; touch "$SEEN"; shopt -s nullglob
 until [ -f "$L/STOP" ]; do
   for f in "$S"/pushed-w4-r4-*.tsv "$S"/pushed-w4-heisenberg.tsv "$S"/pushed-w4-gate-descent.tsv "$S"/pushed-w4-vf-gate.tsv \

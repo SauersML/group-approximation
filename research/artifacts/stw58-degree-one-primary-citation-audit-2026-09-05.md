@@ -163,11 +163,11 @@ Web screenshots of the scanned original were unusable in the
 present tool wrappers. The root rendered pages through MSI,
 and both agents visually inspected:
 
-- [Printed page 243](/Users/user/stw-rieffel-page-7.png):
+- [Printed page 243](/MAC/home/stw-rieffel-page-7.png):
   (2), (3), and the start of Section 3.
-- [Printed page 244](/Users/user/stw-rieffel-page-8.png):
+- [Printed page 244](/MAC/home/stw-rieffel-page-8.png):
   Propositions 3.1–3.2 and Theorem 3.3 with its proof.
-- [Printed page 245](/Users/user/stw-rieffel-page-9.png):
+- [Printed page 245](/MAC/home/stw-rieffel-page-9.png):
   the torus specialization and separate divisibility hypotheses.
 
 The original source URL and printed page numbers are the

@@ -78,7 +78,7 @@ turning decision.
 would need an invariant that turns "level-dependent control" into a contradiction with
 brick-locality. None is offered here.
 
-## 5. Scripts (MSI `/projects/standard/hsiehph/ACCOUNT/gqsrc/gq-affq/`)
+## 5. Scripts (MSI `/CLUSTER/group/gqsrc/gq-affq/`)
 
 `hanoi_local.py`: bounded-feature decidability of the Hanoi even move (parity, `n mod 2`, mark,
 depth-2).

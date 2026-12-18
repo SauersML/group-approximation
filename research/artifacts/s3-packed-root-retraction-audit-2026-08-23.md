@@ -93,7 +93,7 @@ Script:
 `experiments/s3_packed_root_retraction_audit.py`
 
 Remote directory:
-`/projects/standard/hsiehph/ACCOUNT/cairn-s3-packed-root-20260823`
+`/CLUSTER/group/cairn-s3-packed-root-20260823`
 
 Command:
 
@@ -101,7 +101,7 @@ Command:
 /usr/bin/python3.11 s3_packed_root_retraction_audit.py
 ```
 
-Environment: `acn112`, Python `3.11.13`.  The canonical JSON output has
+Environment: `NODE`, Python `3.11.13`.  The canonical JSON output has
 SHA-256
 
 ```text

@@ -3,7 +3,7 @@
 Clone: `cs-simplicity` (cores 80–87).  Owns: `GroupApproximation/Analysis/LIXPowers*.lean`
 only; edits no existing file.  Model tests: this session's scratchpad
 `sp/powers_modeltest.py`, mirrored on MSI at
-`/projects/standard/hsiehph/ACCOUNT/nonsofic_existence/scratch/sp-powers/`.
+`/CLUSTER/group/nonsofic_existence/scratch/sp-powers/`.
 
 ---
 

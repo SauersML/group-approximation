@@ -1,5 +1,5 @@
 import os, sys
-R = '/Users/user/nonsofic_existence/experiments'
+R = '/MAC/home/nonsofic_existence/experiments'
 os.environ['LEAVITT_LIB'] = R + '/nonsofic-certificates'
 for p in ('/nonsofic-certificates', '/gottschalk-small-presentations', '/gk3-leavitt-nonlinear'):
     sys.path.insert(0, R + p)

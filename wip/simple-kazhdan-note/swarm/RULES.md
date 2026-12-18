@@ -1,8 +1,8 @@
 # SK swarm: make the simple Kazhdan sofic group note the best it can be (read fully before acting)
 
-SK=/private/tmp/claude-501/-Users-user-nonsofic-existence/7e7d7684-87e3-4b43-9529-39ed1e30b9fa/scratchpad/sk
-EX=/private/tmp/claude-501/-Users-user-nonsofic-existence/e26eab2c-93fc-4c6a-ac1b-80ccd048c731/scratchpad/ex  (older swarm, read-only reference)
-Repo: /Users/user/nonsofic_existence = github SauersML/group-approximation. It is a shared checkout with many live sessions.
+SK=/MAC/tmp/7e7d7684-87e3-4b43-9529-39ed1e30b9fa/scratchpad/sk
+EX=/MAC/tmp/e26eab2c-93fc-4c6a-ac1b-80ccd048c731/scratchpad/ex  (older swarm, read-only reference)
+Repo: /MAC/home/nonsofic_existence = github SauersML/group-approximation. It is a shared checkout with many live sessions.
 The local HEAD is a stale divergent line. Read main ONLY with `T=$($SK/sktip.sh)` + `git show "${T}:<path>"` / `git grep ... "$T"`. The Bash tool runs zsh, so ALWAYS brace the variable: `$T:s…` and `$T:r…` are history modifiers and silently print a commit instead of the file.
 Coordinator = the main conversation, addressed as "main". You are ONE LANE, not the coordinator.
 
@@ -83,7 +83,7 @@ You OWN your problem.
 ## 4. Compute
 - Locally, only reading, git show/grep, small edits, and skland/skshow/sktip. Nothing heavy: no Python sweeps, builds, SAT, or long loops.
 - Anything heavier goes to MSI:
-  - `/Users/user/msi-node/msi '<cmd>' < /dev/null`, at most 8 cores per job, storage in `/scratch.global/ACCOUNT/sk/<lane>/`, Python via `/usr/bin/python3.11`.
+  - `/MAC/home/msi-node/msi '<cmd>' < /dev/null`, at most 8 cores per job, storage in `/scratch.global/ACCOUNT/sk/<lane>/`, Python via `/usr/bin/python3.11`.
   - Jobs should take seconds to minutes. End each remote command with `echo SENTINEL=$?`.
   - Check the master with `ssh -O check -o ControlPath=/tmp/msi-login.sock x`. Never loop msi calls, and never remove `/tmp/msi_breaker`.
 - Literature:

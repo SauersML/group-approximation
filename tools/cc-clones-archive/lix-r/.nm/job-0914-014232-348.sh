@@ -5,9 +5,9 @@
 # apply the overlay, run the transitive stale purge, build the named modules.
 # So a GREEN certifies exactly  origin/main@SHA + the overlay bytes.
 set -u
-P=/projects/standard/hsiehph/sauer354
+P=/CLUSTER/group
 export HOME=$P ELAN_HOME=$P/.elan XDG_CACHE_HOME=$P/.cache PATH=$P/.elan/bin:$PATH
-CLONE=/projects/standard/hsiehph/sauer354/cc_clones/lix-r; TAG=0914-014232-348; SHA=17413083365aec0308689dce4c829234420d8a24; MODS="GroupApproximation.Kazhdan.KazhdanNearInvariantVector GroupApproximation.Analysis.KirchbergCompactExtraction GroupApproximation.Algebra.OrthogonalRepresentationResiduallyFinite GroupApproximation.Analysis.KirchbergCompletionRepresentation GroupApproximation.Analysis.KirchbergRealForms GroupApproximation.Analysis.KirchbergTraceModels GroupApproximation.Analysis.KirchbergRealDilation GroupApproximation.Analysis.KirchbergTensorSquare"
+CLONE=/CLUSTER/group/cc_clones/lix-r; TAG=0914-014232-348; SHA=17413083365aec0308689dce4c829234420d8a24; MODS="GroupApproximation.Kazhdan.KazhdanNearInvariantVector GroupApproximation.Analysis.KirchbergCompactExtraction GroupApproximation.Algebra.OrthogonalRepresentationResiduallyFinite GroupApproximation.Analysis.KirchbergCompletionRepresentation GroupApproximation.Analysis.KirchbergRealForms GroupApproximation.Analysis.KirchbergTraceModels GroupApproximation.Analysis.KirchbergRealDilation GroupApproximation.Analysis.KirchbergTensorSquare"
 NMR=$P/nm
 LOG=$CLONE/.nm/build-$TAG.log
 export LEAN_NUM_THREADS=${NT:-8}
