@@ -7,15 +7,17 @@ import GroupApproximation.Taut.Simplex.Plane
 /-!
 # Lattices of the Cayley hyperbolic plane: all couplings and all measure equivalent groups
 
-Two premises of theorems in this file are not proved in it:
+Two premises of theorems in this file are proved in later files, which import this one.
+`Frame/PlaneFinal` has `planeAllGroups` and `planeIsTaut` without any premise, as
+`cayleyIsom_allGroups` and `cayleyIsom_isTaut`. The two premises are:
 
 * `HasKazhdanPropertyT Γ`: the lattice `Γ` has property (T). `planeTheoremTwo`, `planeAllGroups`,
   `planeAllGroups_self` and `planeIsTaut` have this premise. It holds for every such `Γ`. This is
-  `hasKazhdanPropertyT_of_isPlaneLattice` in `Taut/Kazhdan/PlaneMain`, which imports this file and
-  states `planeTheoremTwo`, `planeAllGroups` and `planeIsTaut` without this premise.
+  `hasKazhdanPropertyT_of_isPlaneLattice` in `Taut/Kazhdan/PlaneMain`, which also states
+  `planeTheoremTwo`, `planeAllGroups` and `planeIsTaut` without this premise.
 * `IsPlaneLattice Γ` for some `Γ`: the plane has a torsion-free cocompact lattice `Γ`.
   `planeAllGroups` and `planeIsTaut` have the premise that there is such a `Γ`, and that it has
-  property (T).
+  property (T). There is one: this is `exists_planeLattice` in `Frame/PlaneFinal`.
 
 `planeTheoremOne`, on integrable ergodic couplings, holds for every such `Γ` without a further premise.
 

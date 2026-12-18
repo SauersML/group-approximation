@@ -17,7 +17,8 @@ the quaternions; its real dimension is `N = n * finrank ℝ K`. `hypGroup K n` i
   isometries of the hyperbolic space. No theorem of the literature is a hypothesis.
 * `TheoremTwo`: for the quaternions and `n ≥ 2` the coupling still has to be ergodic, but it need not
   be integrable, if `Γ` has Kazhdan's property (T). Every lattice in `Sp(n,1)`, `n ≥ 2`, has this
-  property by a theorem of B. Kostant. It is a hypothesis here and is not proved.
+  property by a theorem of B. Kostant. Here it is a hypothesis; it is proved in `Taut/Kazhdan/Main`,
+  and `Frame/Quaternionic` has the theorem without it.
 
 For real hyperbolic spaces `TheoremOne` is due to U. Bader, A. Furman and R. Sauer
 (arXiv:1006.5193, Theorem B), who also have `N = 3`.
