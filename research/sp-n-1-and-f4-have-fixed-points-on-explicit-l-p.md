@@ -15,6 +15,8 @@ Let r*(n) = 2 + 2 [ (4n-1)(n+1) + (2n+1) sqrt((n+1)(5n+1)) ] / (n+2)^2 for n >= 
 L^p(Z,m) has a fixed point. The same holds for every lattice in G. [(Z,m) is a standard measure space, and the linear part is complex linear. Real L^p spaces are included, by complexification.]
 In the notation of Marrakchi and de la Salle: p_G >= r* and p_Gamma >= r*. (">=", not ">": nothing is said about p = r*.)
 
+**In Lean.** A part of this is proved in Lean. Let Γ be a discrete subgroup with compact quotient of Sp(n,1), n >= 2, torsion allowed. Every affine isometric action of Γ on L^r whose linear part moves the norms by a measure-preserving action has a fixed point for 2 < r < r*(n). The same holds in the isometry group of the Cayley hyperbolic plane for 2 < r < (26 + 4 sqrt 33)/3. The functions may take values in a Hilbert space. The theorems are `exists_fixed_point_of_cocompact` in `GroupApproximation/Taut/Lr/Full.lean` and `exists_fixed_point_cayley` in `GroupApproximation/Taut/Lr/PlaneFull.lean`. Proved by hand only, on this page: actions by arbitrary isometries, lattices without compact quotient, the groups G themselves, and p <= 2.
+
 | G | r* | known upper bound (Pansu) |
 |---|---|---|
 | Sp(2,1) | (37 + 5 sqrt 33)/8 = 8.215... | 10 |
