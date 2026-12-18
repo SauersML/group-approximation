@@ -35,5 +35,7 @@ The line to repair and the smaller remarks are in the text on main. Since this r
 
 ## Names and versions on main
 
-- `shrinking-edges-have-tails-without-loss-at-every-slope`: sha256 `6981fb7284b53c9ac2d00ee6c916516e43c5b3f38c3f17928459bf2012680788`
+- `shrinking-edges-have-tails-without-loss-at-every-slope`: sha256 `532f4d151d966c626e854ef85726461b005fca1b6cb8b101345c7e702e4b0ca3`
 - `shrinking-edges-have-tails-without-loss-at-every-slope-pf`: sha256 `1d0ce54a2f0e9b4a488266d6e1b69cedd35d1898189d51ca809f47f11df8e1c7`
+
+Later on 17 December 2026 the credits and the line on the search were changed on the claim page. The statement and the proof are the same. This reviewer has not read the changes.

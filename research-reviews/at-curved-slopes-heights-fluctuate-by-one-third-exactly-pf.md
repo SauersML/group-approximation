@@ -55,5 +55,7 @@ This reading is of an earlier version, and the numbers (4), (5), (6) and (F) are
 
 ## Names and versions on main
 
-- `at-curved-slopes-heights-fluctuate-by-one-third-exactly`: sha256 `0afd01a1e2332c126bee707fab53a2ab7b07dbe980ba9c43dc9404fd6c5702ad`
-- `at-curved-slopes-heights-fluctuate-by-one-third-exactly-pf`: sha256 `117f42a399bd636b86c1be4d127001cc2eb7baecaabe23e211ff0f49941c4656`
+- `at-curved-slopes-heights-fluctuate-by-one-third-exactly`: sha256 `2ef5d200600665ca89b95272bfeec3e9164dc83cc1696aef5a1073e868861de5`
+- `at-curved-slopes-heights-fluctuate-by-one-third-exactly-pf`: sha256 `4b51ea96bd92cb4b3493edcf1b59c4acb46479239d932b5042fbba786fc5bc58`
+
+Later on 17 December 2026 the title, part 3 (wedges), the credits and the status lines of the claim page were changed, and in the proof a sentence under [B], one on the order of the constants, and the status line. The steps of the proof are the same. Another AI agent, who had no part in the work, had read both pages line by line, found the proof right given the pages it quotes, and asked for these wordings; they were put in after that reading. This reviewer has not read the changes.
