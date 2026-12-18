@@ -48,9 +48,9 @@ Quillen pair is a Quillen equivalence if and only if its right adjoint induces a
 these localizations ([W], Proposition 2.4.5, (ii)). The maps that define fibrations in P+ below give
 the same fibrations as Henry's ([H], Lemmas 6.1.2 and 6.1.3). The orientals are Steiner's; that they
 are Street's is the remark in [H], 5.4.10. The inclusion is the functor that commutes with colimits
-and takes the `n`-simplex to the `n`-th oriental ([H], 6.3.4), so it is the left adjoint of the
-functor `R` below. With these cited results, `Conjecture641IsFalse` says that the inclusion of
-semi-simplicial sets into P+ is not a left Quillen equivalence.
+and takes the `n`-simplex to the `n`-th oriental ([H], 5.4.10 and 6.3.4), so it is the left adjoint
+of the functor `R` below. With these cited results, `Conjecture641IsFalse` says that the inclusion of
+semi-simplicial sets into P+ belongs to a Quillen pair, but is not a left Quillen equivalence.
 
 ## Related work
 
@@ -60,9 +60,9 @@ Zenodo 25218849, Theorem 1.2 and section 4.4, where they answer another question
 
 Strict infinity-categories with identities give all homotopy types through the Street nerve, if one
 inverts all functors whose nerve is a weak equivalence (A. Gagna, arXiv:1612.04450v2, Theorem 5.6;
-an equivalence of homotopy categories). The statement here is about categories without given
-identities and about other weak equivalences, those of Henry's weak model structure. Its fibrant
-objects have units and inverses weakly inside the category.
+an equivalence of homotopy categories). The statement here is about polygraphs, whose free
+categories are taken without identities, and about other weak equivalences, those of Henry's weak
+model structure.
 -/
 
 set_option autoImplicit false
@@ -169,7 +169,8 @@ arrows of dimension at most `n` arise from those of dimension less than `n` by f
 
 [H], 2.2.4, adds the generators to categories with identities and asks that their ends have the full
 dimension ("positive"). Here this is done inside the categories without identities, where the ends
-always have the full dimension; [P], A.5, says that this is the same. Not proved here. -/
+always have the full dimension; [P], A.5, claims without proof that this is the same. Not proved
+here. -/
 def IsPolygraph (X : NUCat.{u}) (gen : X.carrier → Prop) : Prop :=
   ∀ (n : ℕ) (E : NUCat.{u}) (F : HomBelow X E n)
     (v : ∀ x, gen x → X.str.HasDim n x → E.carrier), (∀ x hx hd, F.Fits x (v x hx hd)) →
@@ -267,7 +268,9 @@ def acyclicFib : MorphismProperty M.Fibrant.FullSubcategory := fun _ _ p =>
   M.Fibration p.hom ∧ M.cof.rlp p.hom
 
 /-- An adjunction `F ⊣ G` is a Quillen pair, [W], Definition 2.4.1: `F` keeps cofibrations, and `G`
-keeps fibrant objects and the fibrations between them. -/
+keeps fibrant objects and the fibrations between them. There `F` need only be defined on cofibrant
+objects and `G` on fibrant ones. Here both are defined everywhere, and this restricts to a pair in
+that sense. -/
 structure IsQuillenPair (F : C ⥤ D) (G : D ⥤ C) : Prop where
   cof : ∀ ⦃A B : C⦄ (i : A ⟶ B), M.cof i → N.cof (F.map i)
   fibrant : ∀ X : D, N.Fibrant X → M.Fibrant (G.obj X)
@@ -336,21 +339,21 @@ without its `i`-th vertex, counted from 0. -/
 def incidence {n : ℕ} (s a : Finset (Fin (n + 1))) : ℤ :=
   ∑ v ∈ s with s.erase v = a, (-1) ^ (s.filter (· < v)).card
 
-/-- The tables that are arrows, [S], Definition 2.8, for the chain complex of the `n`-simplex: in
-dimension 0 both halves have the sum 1, and the boundary of each half in dimension `d + 1` is the
+/-- The tables that are arrows, [S], Definitions 2.6 and 2.8, for the chain complex of the
+`n`-simplex: in dimension 0 both halves have the sum 1, and the boundary of each half in dimension `d + 1` is the
 target half minus the source half in dimension `d`. -/
 structure IsCell {n : ℕ} (x : Table n) : Prop where
   empty : ∀ e, x e ∅ = 0
   aug : ∀ e, ∑ v, x e {v} = 1
   boundary : ∀ e a, a.Nonempty → ∑ s, (x e s : ℤ) * incidence s a = x true a - x false a
 
-/-- The source (`e = false`) or the target (`e = true`) in dimension `k`, [S], Definition 2.8: `x`
+/-- The source (`e = false`) or the target (`e = true`) in dimension `k`, [S], Definition 2.6: `x`
 in the dimensions below `k`, the chosen half of `x` in dimension `k`, and nothing above. A face of
 dimension `k` has `k + 1` vertices. -/
 def cut {n : ℕ} (e : Bool) (k : ℕ) (x : Table n) : Table n := fun e' s =>
   if s.card ≤ k then x e' s else if s.card = k + 1 then x e s else 0
 
-/-- The atom of a face `s`, [S], Definition 3.1, computed for the simplex: a non-empty subset `a` of
+/-- The atom of a face `s`, [S], Definition 3.2, computed in Example 3.8: a non-empty subset `a` of
 `s` lies in the target half if each vertex of `s` outside `a` has an even number of vertices of `a`
 before it, and in the source half if each has an odd number. -/
 def atom {n : ℕ} (s : Finset (Fin (n + 1))) : Table n := fun e a =>
@@ -358,7 +361,7 @@ def atom {n : ℕ} (s : Finset (Fin (n + 1))) : Table n := fun e a =>
 
 /-- **`O` is the functor of the orientals**, `[n] ↦ O_n`, as a functor to P+. By `c`, the arrows of
 `O_n` are the tables that satisfy `IsCell`, and source, target and composite are given by Steiner's
-formulas; `comp` says `x #_k y = x + y - (target of x in dimension k)`. The generators are the atoms
+formulas, [S], Definition 2.6; `comp` says `x #_k y = x + y - (target of x in dimension k)`. The generators are the atoms
 of the non-empty faces, and a face map takes the atom of a face to the atom of its image.
 
 This determines `O` up to a unique isomorphism. That Steiner's orientals are Street's is the remark
@@ -378,22 +381,28 @@ structure IsOrientals (O : SemiSimplexCategory ⥤ Polygraph.{0})
 
 /-! ## 6. The conjecture -/
 
-/-- The functor `R` from P+ to semi-simplicial sets: `R(X)_n = Hom(O_n, X)`. -/
+/-- The functor `R` from P+ to semi-simplicial sets: `R(X)_n = Hom(O_n, X)`. In [H], 6.3.1, the
+letter R stands for another functor, the geometric realization. -/
 def R (O : SemiSimplexCategory ⥤ Polygraph.{0}) : Polygraph.{0} ⥤ SSSet :=
   yoneda ⋙ (Functor.whiskeringLeft _ _ _).obj O.op
 
 /-- **[H], Conjecture 6.4.1, first form**, for the functor `O` of the orientals: the inclusion of
 semi-simplicial sets into P+ is a left Quillen equivalence. The inclusion is the left adjoint of
-`R`, because it commutes with colimits and takes the `n`-simplex to `O_n` ([H], 6.3.4). -/
+`R`, because it commutes with colimits and takes the `n`-simplex to `O_n` ([H], 5.4.10 and 6.3.4).
+All sets are in `Type`: those of a semi-simplicial set, those of a polygraph, and also those of the
+categories `E` in `IsPolygraph`. -/
 def Conjecture641 (O : SemiSimplexCategory ⥤ Polygraph.{0}) [(R O).IsRightAdjoint] : Prop :=
   ModelData.IsQuillenEquivalence SSSet.modelData Polygraph.modelData.{0}
     (Adjunction.ofIsRightAdjoint (R O))
 
 /-- **The general Simpson conjecture in the form of [H], Conjecture 6.4.1, is false.** The orientals
 exist in P+; and for the orientals, in whatever way they are given, the inclusion of semi-simplicial
-sets exists and is not a left Quillen equivalence. -/
+sets exists, it is the left adjoint in a Quillen pair, and it is not a left Quillen equivalence.
+Henry shows that the inclusion into the regular polygraphs is a left Quillen functor, [H], 6.3.5. -/
 def Conjecture641IsFalse : Prop :=
   (∃ O c, IsOrientals O c) ∧
-    ∀ O c, IsOrientals O c → ∃ _ : (R O).IsRightAdjoint, ¬ Conjecture641 O
+    ∀ O c, IsOrientals O c → ∃ _ : (R O).IsRightAdjoint,
+      ModelData.IsQuillenPair SSSet.modelData Polygraph.modelData (R O).leftAdjoint (R O) ∧
+        ¬ Conjecture641 O
 
 end GeneralSimpson

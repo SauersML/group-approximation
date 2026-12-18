@@ -1,0 +1,3 @@
+# grow-growing, 2026-12-18T01:52Z: Growth: exclusion processes agree on the large scale, also if the parameter grows with the scale
+GroupApproximation.Growth.Exact.Main GroupApproximation.Growth.growing_agree GroupApproximation.Growth.exclusions_agree GroupApproximation.Growth.weights_meet
+GroupApproximation.Growth.Exact.Mirror GroupApproximation.Growth.Exact.rampsSmall
