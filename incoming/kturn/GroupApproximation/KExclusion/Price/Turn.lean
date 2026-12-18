@@ -117,8 +117,8 @@ theorem wayPrice_back (a b : ℝ) {r : ℤ → Reading} (hr : ∀ i, OffBeat (r 
         (rings (r (p j.rev)) ((((j.rev : Fin (k + 1)) : ℕ) : ℝ) / ((k : ℝ) + 1))
           (((((j.rev : Fin (k + 1)) : ℕ) : ℝ) + 1) / ((k : ℝ) + 1)) : ℝ)
     have e1 : ((j.rev : Fin (k + 1)) : ℕ) + (j : ℕ) = k := by
-      have h2 := j.2
-      rw [Fin.val_rev]
+      have h2 : (j : ℕ) < k + 1 := j.2
+      have h3 : ((j.rev : Fin (k + 1)) : ℕ) = k + 1 - ((j : ℕ) + 1) := Fin.val_rev j
       omega
     have e2 : (((j.rev : Fin (k + 1)) : ℕ) : ℝ) + ((j : ℕ) : ℝ) = k := by
       rw [← Nat.cast_add, e1]
@@ -228,8 +228,9 @@ theorem map_order (n : ℕ) :
     blockLaw.map (fun (ω : Blocks) (e : ℤ × ℕ) ↦ ω (e.1, back n e.2)) = blockLaw := by
   have h : Function.Injective fun e : ℤ × ℕ ↦ (e.1, back n e.2) := by
     intro e e' he
-    have h1 : e.1 = e'.1 := congrArg Prod.fst he
-    have h2 : back n e.2 = back n e'.2 := congrArg Prod.snd he
+    have h0 : (e.1, back n e.2) = (e'.1, back n e'.2) := he
+    have h1 : e.1 = e'.1 := congrArg Prod.fst h0
+    have h2 : back n e.2 = back n e'.2 := congrArg Prod.snd h0
     have h3 := congrArg (back n) h2
     rw [back_back, back_back] at h3
     exact Prod.ext h1 h3

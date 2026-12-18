@@ -1,0 +1,3 @@
+# kchain, 2026-12-18T08:45Z: K-exclusion: chains of rare events, and short detours in a cheapest direction
+GroupApproximation.KExclusion.Price.Detour GroupApproximation.KExclusion.Price.exists_only_near GroupApproximation.KExclusion.Price.exists_near_cone GroupApproximation.KExclusion.Price.exists_gap_le GroupApproximation.KExclusion.Price.exists_detour
+GroupApproximation.KExclusion.Price.Chain GroupApproximation.KExclusion.Price.blockLaw_inter_le_mul GroupApproximation.KExclusion.Price.blockLaw_chain_le

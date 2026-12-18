@@ -123,6 +123,7 @@ theorem integrable_exp_stays (x : κ → ℤ) (n : ℕ) (d : κ → ℝ) (c : �
 
 /-! ### The heights in a box -/
 
+omit [Fintype κ] in
 /-- **The least prices at several places, with the clocks in `s`, have jointly the law of the prices
 that are changed ring by ring.** -/
 theorem integral_bests {A : ℤ → ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hA : Fair a b A)
@@ -323,6 +324,7 @@ theorem heightAt_turn (hg : Admissible K g) (hp : 0 ≤ p) (hpK : p ≤ K) {ω :
     exact sub_le_iff_le_add.2 h3
   exact (iInf_congr h1).trans ((iInf_add_right h2 (p * (x : ℝ))).trans (add_comm _ _))
 
+omit [Fintype κ] in
 /-- **The heights at several places have jointly the law of the least prices from these places into
 the past.** -/
 theorem integral_heights_eq_toEnds (hg : Admissible K g) (hp : 0 ≤ p) (hpK : p ≤ K) (n : ℕ)

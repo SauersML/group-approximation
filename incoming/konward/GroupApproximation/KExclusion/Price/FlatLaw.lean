@@ -32,6 +32,7 @@ section Several
 
 variable {κ : Type*} [Fintype κ] {G : (κ → ℝ) → ℝ} {C c : ℝ}
 
+omit [Fintype κ] in
 /-- **The heights over their straight start have jointly the law of the least prices to a flat
 end.** -/
 theorem integral_heights_eq_flat (hp : 0 ≤ p) (hpK : p ≤ K) (n : ℕ) (x : κ → ℤ)

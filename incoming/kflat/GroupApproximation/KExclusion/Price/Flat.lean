@@ -199,7 +199,7 @@ theorem measure_iUnion_far_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω
         (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hr.le hy A) (pow_pos h2 2).le)
     · have h2 : F y = ∅ := Set.eq_empty_of_forall_notMem fun ω hω ↦ hy (h y ω hω)
       rw [h2, measure_empty]
-      exact zero_le _
+      exact zero_le
   have h2 : Summable fun j : ℤ ↦ 1 / (j : ℝ) ^ 2 := Real.summable_one_div_int_pow.2 one_lt_two
   have h3 : Summable fun y : ℤ ↦ 1 / ((y - x : ℤ) : ℝ) ^ 2 := (Equiv.subRight x).summable_iff.2 h2
   have h4 : ∑' y : ℤ, 1 / ((y - x : ℤ) : ℝ) ^ 2 = ∑' j : ℤ, 1 / (j : ℝ) ^ 2 :=
