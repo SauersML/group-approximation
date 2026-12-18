@@ -1,6 +1,6 @@
+import GroupApproximation.Taut.Couplings.Statement
 import GroupApproximation.Taut.Ergodic.Translate
 import GroupApproximation.Taut.Lattice.Action
-import GroupApproximation.Taut.Lattice.Cutoff
 import GroupApproximation.Taut.Lattice.Orientation
 import GroupApproximation.Taut.Lattice.Proper
 
@@ -14,11 +14,10 @@ the real numbers, the complex numbers or the quaternions. `Γ` acts on `G` by mu
 the left. This action is free, properly discontinuous and cocompact, because the action of `G` on
 hyperbolic space is proper and `Γ` acts on that space in this way (`isUniformAction_group`).
 
-`exists_latticeData` collects what inducing a representation from `Γ` to `G` needs: Haar measure
-is invariant from the right, `Γ` is countable, only finitely many elements of `Γ` move one compact
-set of `G` into another, there is a Borel fundamental domain with compact closure, and there is a
-continuous function with compact support whose translates sum to 1. The function is the cut-off
-function on hyperbolic space, pulled back along `g ↦ g • 0`. All of this is standard.
+So Haar measure on `G` is invariant from the right (`isMulRightInvariant_of_isUniformLattice`).
+Torsion-free cocompact lattices are lattices in the sense of `Couplings.IsLattice`: they are
+discrete, and a set of finite measure meets every coset (`isLattice_of_isUniformLattice`). All of
+this is standard.
 -/
 
 open MeasureTheory Topology
@@ -51,44 +50,30 @@ theorem isUniformAction_group (hΓ : IsUniformLattice Γ) : IsUniformAction Γ (
     rw [← mul_smul] at h
     exact ⟨⟨γ, hγ⟩, hLg (γ * g) ⟨0, rfl, h⟩⟩
 
-/-- A continuous function on the group with compact support whose translates sum to 1. -/
-theorem exists_cutoff_group (hΓ : IsUniformLattice Γ) :
-    ∃ χ : hypGroup K n → ℝ, Continuous χ ∧ (∀ g, 0 ≤ χ g) ∧ HasCompactSupport χ ∧
-      ∀ g, ∑ᶠ γ : Γ, χ (γ • g) = 1 := by
-  obtain ⟨ψ, hψ, hψc, hψr, hψ0, -, hψ1⟩ := cutoffOfUniform Γ (Hyp K n) (V K n) Hyp.val
-    (uniformActionOfLattice K n Γ hΓ) Hyp.isOpenEmbedding_val
-    fun γ => smoothAction K n (γ : hypGroup K n)
-  have hB : IsCompact ((Hyp.val : Hyp K n → V K n) ⁻¹' tsupport ψ) :=
-    (Hyp.isOpenEmbedding_val.isInducing.isCompact_preimage_iff hψr).2 hψc
-  obtain ⟨L, hL, hLg⟩ := exists_isCompact_of_smul_mem (isCompact_singleton (x := (0 : Hyp K n))) hB
-  refine ⟨fun g => ψ (Hyp.val (g • (0 : Hyp K n))), ?_, fun g => hψ0 _, ?_, fun g => ?_⟩
-  · exact hψ.continuous.comp (Hyp.isOpenEmbedding_val.continuous.comp continuous_smul_zero)
-  · refine HasCompactSupport.intro hL fun g hg => ?_
-    by_contra hne
-    exact hg (hLg g ⟨0, rfl, subset_tsupport ψ hne⟩)
-  · refine Eq.trans (finsum_congr fun γ : Γ => ?_) (hψ1 (g • (0 : Hyp K n)))
-    exact congrArg (fun y : Hyp K n => ψ (Hyp.val y))
-      (mul_smul (γ : hypGroup K n) g (0 : Hyp K n))
+variable [MeasurableSpace (hypGroup K n)] [BorelSpace (hypGroup K n)] (μ : Measure (hypGroup K n))
+  [μ.IsHaarMeasure]
 
-/-- **What inducing a representation from a cocompact lattice needs.** -/
-theorem exists_latticeData (hΓ : IsUniformLattice Γ) [MeasurableSpace (hypGroup K n)]
-    [BorelSpace (hypGroup K n)] (μ : Measure (hypGroup K n)) [μ.IsHaarMeasure] :
-    μ.IsMulRightInvariant ∧ Countable Γ ∧
-    (∀ L L' : Set (hypGroup K n), IsCompact L → IsCompact L' →
-      {γ : Γ | ∃ g ∈ L, γ • g ∈ L'}.Finite) ∧
-    (∃ D : Set (hypGroup K n), MeasurableSet D ∧ IsCompact (closure D) ∧
-      ∀ g, ∃! γ : Γ, γ • g ∈ D) ∧
-    ∃ χ : hypGroup K n → ℝ, Continuous χ ∧ (∀ g, 0 ≤ χ g) ∧ HasCompactSupport χ ∧
-      ∀ g, ∑ᶠ γ : Γ, χ (γ • g) = 1 := by
-  have hu := isUniformAction_group hΓ
+/-- A group with a torsion-free cocompact lattice is unimodular. -/
+theorem isMulRightInvariant_of_isUniformLattice (hΓ : IsUniformLattice Γ) :
+    μ.IsMulRightInvariant := by
   haveI := hΓ.discrete
-  haveI hc : Countable Γ := TopologicalSpace.separableSpace_iff_countable.1 inferInstance
+  haveI : Countable Γ := TopologicalSpace.separableSpace_iff_countable.1 inferInstance
   haveI : IsScalarTower Γ (hypGroup K n) (hypGroup K n) :=
     ⟨fun γ g h => mul_assoc (γ : hypGroup K n) g h⟩
-  obtain ⟨D, hD, hDc, hDu⟩ := fundamentalDomainOfUniform Γ (hypGroup K n) hu
+  obtain ⟨D, hD, hDc, hDu⟩ :=
+    fundamentalDomainOfUniform Γ (hypGroup K n) (isUniformAction_group hΓ)
   have hF : IsFundamentalDomain Γ D μ := IsFundamentalDomain.mk' hD.nullMeasurableSet hDu
-  exact ⟨Ergodic.isMulRightInvariant_of_fundamentalDomain hF
-    ((measure_mono subset_closure).trans_lt hDc.measure_lt_top).ne, hc, hu.finite_inter,
-    ⟨D, hD, hDc, hDu⟩, exists_cutoff_group hΓ⟩
+  exact Ergodic.isMulRightInvariant_of_fundamentalDomain hF
+    ((measure_mono subset_closure).trans_lt hDc.measure_lt_top).ne
+
+/-- A torsion-free cocompact lattice is a lattice: it is discrete and has finite covolume. -/
+theorem isLattice_of_isUniformLattice (hΓ : IsUniformLattice Γ) : Couplings.IsLattice μ Γ := by
+  refine ⟨hΓ.discrete, ?_⟩
+  obtain ⟨L, hL, hcov⟩ := (isUniformAction_group hΓ).cocompact
+  refine ⟨L⁻¹, hL.inv.isClosed.measurableSet, hL.inv.measure_lt_top.ne, fun g => ?_⟩
+  obtain ⟨γ, hγ⟩ := hcov g⁻¹
+  refine ⟨(γ : hypGroup K n)⁻¹, Γ.inv_mem γ.2, ?_⟩
+  have h : (γ : hypGroup K n) * g⁻¹ ∈ L := hγ
+  rwa [Set.mem_inv, mul_inv_rev, inv_inv]
 
 end GroupApproximation.Taut.Kazhdan

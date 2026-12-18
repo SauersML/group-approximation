@@ -205,7 +205,7 @@ for every strongly continuous representation by isometries of a real Hilbert spa
 moved by at most `s` by the elements of `K` has a fixed vector at distance at most `C s`.
 
 This is for a Haar measure that is also right invariant. Every Haar measure on this group is, by
-`exists_latticeData`; the statement without a measure is `kazhdan_Sp_n_1`. -/
+`isMulRightInvariant_of_isUniformLattice`; the statement without a measure is `kazhdan_Sp_n_1`. -/
 theorem exists_fixed (hn : 2 ≤ n) [MeasurableSpace (hypGroup ℍ[ℝ] n)]
     [BorelSpace (hypGroup ℍ[ℝ] n)] (μ : Measure (hypGroup ℍ[ℝ] n)) [μ.IsHaarMeasure]
     [μ.IsMulRightInvariant] :

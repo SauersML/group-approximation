@@ -8087,7 +8087,6 @@ import GroupApproximation.Taut.Integrable.Start
 import GroupApproximation.Taut.Integrable.Statement
 import GroupApproximation.Taut.Integrable.Tail
 import GroupApproximation.Taut.Integrable.TreeKernel
-import GroupApproximation.Taut.Kazhdan.Cocompact
 import GroupApproximation.Taut.Kazhdan.Data
 import GroupApproximation.Taut.Kazhdan.Field
 import GroupApproximation.Taut.Kazhdan.Fixed

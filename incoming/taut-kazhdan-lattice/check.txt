@@ -1,7 +1,0 @@
-# taut-kazhdan-lattice, 2026-12-18T07:40Z: Rigidity: property (T) for all lattices in Sp(n,1) and in the isometry group of the Cayley hyperbolic plane, also with torsion and without compact quotient
-GroupApproximation.Taut.Kazhdan.InduceSpace GroupApproximation.Taut.Kazhdan.exists_core GroupApproximation.Taut.Kazhdan.Core.exists_tail GroupApproximation.Taut.Kazhdan.norm_mean_sub_sq_le
-GroupApproximation.Taut.Kazhdan.Induce GroupApproximation.Taut.Kazhdan.exists_cutoff GroupApproximation.Taut.Kazhdan.hasKazhdanPropertyT_of_isLattice
-GroupApproximation.Taut.Kazhdan.Data GroupApproximation.Taut.Kazhdan.isMulRightInvariant_of_isUniformLattice GroupApproximation.Taut.Kazhdan.isLattice_of_isUniformLattice
-GroupApproximation.Taut.Kazhdan.Main GroupApproximation.Taut.Kazhdan.kazhdan_Sp_n_1 GroupApproximation.Taut.Kazhdan.hasKazhdanPropertyT_lattice GroupApproximation.Taut.Kazhdan.hasKazhdanPropertyT_of_isUniformLattice
-GroupApproximation.Taut.Frame.Quaternionic GroupApproximation.Taut.Quaternionic.isTaut
-GroupApproximation.Taut.Kazhdan.PlaneMain GroupApproximation.Taut.Kazhdan.kazhdan_cayleyIsom GroupApproximation.Taut.Kazhdan.hasKazhdanPropertyT_of_isLattice_cayleyIsom GroupApproximation.Taut.Kazhdan.hasKazhdanPropertyT_of_isPlaneLattice GroupApproximation.Taut.Kazhdan.planeTheoremTwo_of_isPlaneLattice GroupApproximation.Taut.Kazhdan.planeIsTaut_of_isPlaneLattice GroupApproximation.Taut.Kazhdan.planeAllGroups_of_isPlaneLattice
