@@ -113,6 +113,10 @@ theorem isCocompactLattice_of_isUniformLattice {Γ : Subgroup (hypGroup K n)}
       (f := fun x : Hyp K n => ‖(x : V K n)‖) Hyp.continuous_val.norm.continuousOn
     refine ⟨‖(x₀ : V K n)‖, x₀.norm_lt, fun x hx => ?_⟩
     obtain ⟨γ, hγ⟩ := h (Hyp.mk x (mem_ball_zero_iff.1 hx))
-    exact ⟨γ, isMaxOn_iff.1 hmax _ hγ⟩
+    have h1 : ‖((γ • Hyp.mk x (mem_ball_zero_iff.1 hx) : Hyp K n) : V K n)‖ ≤ ‖(x₀ : V K n)‖ :=
+      isMaxOn_iff.1 hmax _ hγ
+    have h2 : (hypMotions K n).act (Γ.subtype γ) x =
+        ((γ • Hyp.mk x (mem_ball_zero_iff.1 hx) : Hyp K n) : V K n) := rfl
+    exact ⟨γ, (congrArg norm h2).le.trans h1⟩
 
 end GroupApproximation.Taut.Simplex

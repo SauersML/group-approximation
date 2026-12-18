@@ -50,6 +50,7 @@ variable (c : CentreMap (hypMotions K n) Γ.subtype N)
 theorem chart_chartS (ζ : Γ → Hyp K n) (y : V K n) : chart (chartS c ζ y) = hypS c ζ (chart y) :=
   chart.apply_symm_apply _
 
+omit [StarRing K] [IsHypScalar K] in
 /-- The inverse of the chart. -/
 theorem symm_chart_eq (x : Hyp K n) : chart.symm x = ch (x : V K n) • (x : V K n) := by
   obtain ⟨y, rfl⟩ := chart.surjective x
@@ -96,17 +97,33 @@ theorem chartS_smul (ζ : Γ → Hyp K n) (g h : Γ) (y : V K n) :
     chart_smul (h : hypGroup K n) _
   rw [h2, chart_chartS, chart_chartS, h1, hypS_smul]
 
+/-- A map that is continuous on a set, after a measurable map into this set. -/
+theorem measurable_comp_of_continuousOn {α β E : Type*} [MeasurableSpace α] [TopologicalSpace β]
+    [MeasurableSpace β] [OpensMeasurableSpace β] [TopologicalSpace E] [MeasurableSpace E]
+    [BorelSpace E] {f : β → E} {s : Set β} (hf : ContinuousOn f s) {u : α → β} (hu : Measurable u)
+    (hs : ∀ a, u a ∈ s) : Measurable fun a => f (u a) :=
+  (continuousOn_iff_continuous_restrict.1 hf).measurable.comp (hu.subtype_mk (h := hs))
+
+/-- The same for a map of countably many points of a ball and one more. -/
+theorem measurable_of_continuousOn_balls {ι α E : Type*} [Countable ι] [MeasurableSpace α]
+    [NormedAddCommGroup E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E]
+    {F : (ι → E) → E → E} (hF : ContinuousOn (fun q : (ι → E) × E => F q.1 q.2)
+      ({ζ | ∀ γ, ζ γ ∈ ball (0 : E) 1} ×ˢ ball 0 1))
+    {u : α → ι → E} {v : α → E} (hu : ∀ γ, Measurable fun a => u a γ) (hv : Measurable v)
+    (hub : ∀ a γ, u a γ ∈ ball (0 : E) 1) (hvb : ∀ a, v a ∈ ball (0 : E) 1) :
+    Measurable fun a => F (u a) (v a) := by
+  have h1 : Measurable fun a => ((u a, v a) : (ι → E) × E) := (measurable_pi_iff.2 hu).prodMk hv
+  exact measurable_comp_of_continuousOn hF h1 fun a => Set.mk_mem_prod (hub a) (hvb a)
+
 theorem measurable_chartS [MeasurableSpace K] [BorelSpace K] [Countable Γ] {Ω : Type*}
     [MeasurableSpace Ω] {ζ : Ω → Γ → Hyp K n} (hζ : ∀ γ, Measurable fun ω => ζ ω γ) :
     Measurable fun p : Ω × V K n => chartS c (ζ p.1) p.2 := by
-  have h1 : Measurable fun p : Ω × V K n =>
-      ((fun γ => (ζ p.1 γ : V K n), (chart p.2 : V K n)) : (Γ → V K n) × V K n) := by
-    refine Measurable.prodMk (measurable_pi_iff.2 fun γ => ?_) ?_
-    · exact Hyp.continuous_val.measurable.comp ((hζ γ).comp measurable_fst)
-    · exact (Hyp.continuous_val.comp chart.continuous).measurable.comp measurable_snd
-  have h2 := (continuousOn_iff_continuous_restrict.1 c.continuous).measurable
   have h3 : Measurable fun p : Ω × V K n => c.S (fun γ => ζ p.1 γ) (chart p.2 : V K n) :=
-    h2.comp (h1.subtype_mk (h := fun p => ⟨fun γ => val_mem_ball _, val_mem_ball _⟩))
+    measurable_of_continuousOn_balls (F := c.S) c.continuous
+      (u := fun (p : Ω × V K n) γ => (ζ p.1 γ : V K n)) (v := fun p : Ω × V K n => (chart p.2 : V K n))
+      (fun γ => Hyp.continuous_val.measurable.comp ((hζ γ).comp measurable_fst))
+      ((Hyp.continuous_val.comp chart.continuous).measurable.comp measurable_snd)
+      (fun p γ => val_mem_ball (ζ p.1 γ)) (fun p => val_mem_ball (chart p.2))
   have h4 : Measurable fun p : Ω × V K n => hypS c (ζ p.1) (chart p.2) :=
     Hyp.isOpenEmbedding_val.measurableEmbedding.measurable_comp_iff.1 h3
   exact chart.symm.continuous.measurable.comp h4
@@ -187,7 +204,7 @@ variable {Ω : Type*} [MulAction (Γ × Γ) Ω]
 
 /-- The points `b⁻¹ o`, where `b` takes `γ⁻¹ ω` back to `X`. -/
 noncomputable def family (i : Bool) (X : Set Ω) (ω : Ω) (γ : Γ) : Hyp K n :=
-  (ret i X (onSides i γ⁻¹ 1 • ω))⁻¹ • (0 : Hyp K n)
+  (ret (Γ := Γ) i X (onSides i γ⁻¹ 1 • ω))⁻¹ • (0 : Hyp K n)
 
 /-- The distances of the points are bounded by word lengths. -/
 theorem exists_logCosh_family_le {S : Finset Γ} (hS : IsSymmetricGeneratingSet (S : Set Γ)) :
@@ -198,11 +215,13 @@ theorem exists_logCosh_family_le {S : Finset Γ} (hS : IsSymmetricGeneratingSet 
   haveI : IsIsometricSMul Γ (Hyp K n) := ⟨fun g => isometry_smul (Hyp K n) (g : hypGroup K n)⟩
   obtain ⟨C, hC, h⟩ := exists_dist_smul_le hS (0 : Hyp K n)
   refine ⟨C, hC, fun i X ω γ γ' => (logCosh_le_dist _ _).trans ?_⟩
-  have h1 := h (ret i X (onSides i γ⁻¹ 1 • ω))⁻¹
-  have h2 := h (ret i X (onSides i γ'⁻¹ 1 • ω))⁻¹
-  rw [wordNorm_inv hS] at h1 h2
+  have h1 : ∀ δ : Γ, dist (family (K := K) i X ω δ) (0 : Hyp K n) ≤
+      C * wordNorm (S : Set Γ) (ret i X (onSides i δ⁻¹ 1 • ω)) := fun δ => by
+    have h2 := h (ret i X (onSides i δ⁻¹ 1 • ω))⁻¹
+    rw [wordNorm_inv hS] at h2
+    exact h2
   rw [mul_add]
-  exact (dist_triangle_right _ _ (0 : Hyp K n)).trans (add_le_add h1 h2)
+  exact (dist_triangle_right _ _ (0 : Hyp K n)).trans (add_le_add (h1 γ) (h1 γ'))
 
 variable [MeasurableSpace Ω] {m : Measure Ω} {i : Bool} {X : Set Ω}
 
@@ -210,7 +229,9 @@ theorem measurable_family [Countable Γ] (hc : IsCoupling Γ Γ m) (hX : Measura
     Measurable fun ω => family (K := K) i X ω γ := by
   letI : MeasurableSpace Γ := ⊤
   have h1 : Measurable fun b : Γ => b⁻¹ • (0 : Hyp K n) := measurable_from_top
-  exact h1.comp ((measurable_ret hc.measurable_smul hX).comp (hc.measurable_smul _))
+  have h2 : Measurable fun ω => ret (Γ := Γ) i X (onSides i γ⁻¹ 1 • ω) :=
+    (measurable_ret hc.measurable_smul hX).comp (hc.measurable_smul (onSides i γ⁻¹ 1))
+  exact h1.comp h2
 
 theorem ae_family_smul [Countable Γ] (hc : IsCoupling Γ Γ m) (hX : IsSideDomain (Γ := Γ) m i X)
     (γ : Γ × Γ) : ∀ᵐ ω ∂m, family (K := K) i X (γ • ω) =

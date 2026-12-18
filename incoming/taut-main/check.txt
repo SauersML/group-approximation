@@ -1,3 +1,3 @@
-# taut-main, 2026-12-17T22:08Z: Rigidity of couplings of cocompact lattices, the case of integrable couplings: the pieces put together
+# taut-main, 2026-12-18T02:27Z: Rigidity of couplings of cocompact lattices, the case of integrable couplings: the pieces put together
 GroupApproximation.Taut.Frame.Assembly GroupApproximation.Taut.exists_isChartDomain GroupApproximation.Taut.isGivenByIsometries_of_pieces GroupApproximation.Taut.degreeStatement
 GroupApproximation.Taut.Frame.Main GroupApproximation.Taut.integrableStatement GroupApproximation.Taut.theoremOne

@@ -1,0 +1,2 @@
+# taut-oriented, 2026-12-18T02:27Z: A torsion-free cocompact lattice contains one that preserves the orientation; an example in O(n,1)
+GroupApproximation.Taut.Lattice.Oriented GroupApproximation.Taut.IsUniformLattice.exists_oriented GroupApproximation.Taut.exists_orientedUniformLattice_real

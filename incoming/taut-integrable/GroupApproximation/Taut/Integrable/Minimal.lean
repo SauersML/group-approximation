@@ -180,6 +180,7 @@ theorem cost_ne_top_iff (hsys : IsSystem S T c) {z : X → H} (hz : HasLevels z)
   rw [cost, ← lt_top_iff_ne_top, ← hasFiniteIntegral_iff_ofReal h0]
   exact ⟨fun h => ⟨(measurable_disp_rpow hsys q hz).aestronglyMeasurable, h⟩, fun h => h.2⟩
 
+omit [IsProbabilityMeasure μ] in
 /-- **A section that cannot be improved much.** -/
 theorem exists_minimal_section (hsys : IsSystem S T c) (hq0 : 0 < q) (hq1 : q ≤ 1) (hδ : 0 < δ)
     {z₀ : X → H} (hz₀ : HasLevels z₀) (hint : Integrable (fun x => (disp S T c z₀ x : ℝ) ^ q) μ) :
