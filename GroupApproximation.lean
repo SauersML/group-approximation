@@ -6398,6 +6398,7 @@ import GroupApproximation.Growth.Sign.Duhamel
 import GroupApproximation.Growth.Sign.Edges
 import GroupApproximation.Growth.Sign.Forms
 import GroupApproximation.Growth.Sign.Interpolate
+import GroupApproximation.Growth.Sign.Main
 import GroupApproximation.Growth.Sign.Near
 import GroupApproximation.Growth.Sign.Rule
 import GroupApproximation.Growth.Sign.Space
