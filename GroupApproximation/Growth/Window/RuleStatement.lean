@@ -24,8 +24,10 @@ the following properties, with constants that do not depend on the size of the r
 * For small `k ≥ 0` the quantity `J` for the mixture `(1 - k) strongRule + k exclusionRings` lies between
   its values for growth with strong moves at the rates `1 - k ± C' k`.
 
-These are the hypotheses about the rules in `Rings.tendsto_of_small_blend`, which carries a limit from small
-`k` to `k = 1`, that is, to the exclusion process.
+The first two points are the hypotheses about the rules in `Rings.tendsto_of_small_blend`, which carries a
+limit from small `k` to `k = 1`, that is, to the exclusion process.  The third point is not one of them.  It
+serves to find the limit for small `k`, which that theorem asks for.  The lower rate `1 - k - C' k` is
+nonnegative only for `k ≤ 1 / (1 + C')`; whoever needs this has to take `k` so small.
 
 The Kardar-Parisi-Zhang limit for these processes was stated by J. Quastel and S. Sarkar, *Convergence of
 exclusion processes and the KPZ equation to the KPZ fixed point* (this part was withdrawn in May 2025).

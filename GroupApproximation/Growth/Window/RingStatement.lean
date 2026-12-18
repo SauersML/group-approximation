@@ -16,10 +16,10 @@ matrix with entries of any sign.  The statements:
 * `Statement.dominated`: for increasing functions `F`, `G` the form of `V` is at most a constant times
   that of `B`, `|∑ F * V G| ≤ C * (-∑ F * B G)`.
 * `Statement.ordered`: if `|k| ≤ k₀ M`, then `grow + M B + k V` and its adjoint keep order.
-* `Statement.squeezed`: so the quantity `J` for `grow + M B + k V` lies between its values for the two
-  rules `grow + (M ± C |k|) B`, which have no perturbation.
-* `Statement.changed`: for all complex `G` the form of `V` is at most a constant times the sum over all
-  flips of `|G (flip h) - G h| ^ 2`.
+* `Statement.squeezed`: so, if `|k| ≤ k₀ M` and `C |k| ≤ M`, the quantity `J` for `grow + M B + k V` lies
+  between its values for the two rules `grow + (M ± C |k|) B`, which have no perturbation.
+* `Statement.changed`: for all square summable complex functions `G` the form of `V` is at most a constant
+  times the sum over all flips of `|G (flip h) - G h| ^ 2`.
 
 The constants depend on `m` and `V` only, not on the size of the ring, the times or the test functions.
 
@@ -33,8 +33,12 @@ November that aimed to repair the comparison, a 61-page note is dated 16 Novembe
 fixed-time theorem formalized in Lean by 13 December, assuming the convergence of TASEP.  We found none
 of these texts in public, so we could not compare.  The theorem is neither stated nor proved here.
 
-For moves at one site, that order gives a reversible move a sign is in T. Seppäläinen and
-S. Sethuraman (2001), Lemma 4.3.
+That order gives a sign has a forerunner: T. Seppäläinen and S. Sethuraman, *Transience of second-class
+particles and diffusive bounds for additive functionals in one-dimensional asymmetric exclusion
+processes*, Ann. Probab. 31 (2003), 148-169, arXiv:math/0108171, second proof of Lemma 4.3.  They show
+that the current of the totally asymmetric exclusion process in equilibrium has negatively correlated
+increments: two expectations are monotone in opposite directions, and the inequality of Fortuin,
+Kasteleyn and Ginibre gives the sign.
 -/
 
 set_option autoImplicit false
@@ -102,8 +106,9 @@ noncomputable def sink (N : ℕ) [NeZero N] : Op (RingHeight N) :=
 noncomputable def front (h : RingHeight N) : ℝ :=
   if 0 ≤ h.1 0 then 1 else 0
 
-/-- The test functions for one or several times: bounded, increasing and nonnegative, and equal to the
-reference function up to something summable. -/
+/-- The test functions for one or several times: bounded, increasing and nonnegative.  The last one, `G`,
+is equal to the reference function up to something summable.  Those in `l` are equal to `1` where the
+reference function is `1`, up to something summable (`Factor`). -/
 structure Tests (l : List ((RingHeight N → ℝ) × ℝ)) (G : RingHeight N → ℝ) : Prop where
   factor : ∀ p ∈ l, Factor (fun _ ↦ 1) front p.1
   mono : ∀ p ∈ l, Monotone p.1
