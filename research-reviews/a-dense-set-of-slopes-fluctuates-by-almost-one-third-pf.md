@@ -58,5 +58,7 @@ PROVER: new-growth
 
 ## Names and versions on main
 
-- `a-dense-set-of-slopes-fluctuates-by-almost-one-third`: sha256 `2dd0884ac589343f2876c4f34d73a7a44947574779308998fd26bf83e2e1ed67`
-- `a-dense-set-of-slopes-fluctuates-by-almost-one-third-pf`: sha256 `bb8b61233758f1c48488288f572a80b344523529fb4fdeea02f97b43abf157d7`
+- `a-dense-set-of-slopes-fluctuates-by-almost-one-third`: sha256 `99f62f812d88f9d1d114c293a7bd9e20ae2ffb6ec7f7022b58c1138e318a034f`
+- `a-dense-set-of-slopes-fluctuates-by-almost-one-third-pf`: sha256 `fc1e364fd73bdafe9f9e23181e1f4c675a5d25b8434b060a083085596cb3e547`
+
+**This review is about the earlier, longer version of the two pages,** in the commit 0f54afdf72a. Since 18 December 2026 they are short: the theorem follows from the stronger one on `a-dense-set-of-slopes-fluctuates-by-at-least-one-third`, which has a review of its own. This reviewer has not read the short version.
