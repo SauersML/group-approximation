@@ -24,8 +24,9 @@ amenability, the existence of an invariant mean follows from a lemma of S. Farha
 one, for `k ≥ 2` on groups that are not amenable.
 
 This is close to what was known. The proof is an induction on `k`, by the known method named below. We also have a short proof, written
-for people: it needs no random walk and takes about three pages. The proof checked in Lean is an older and longer one. It
-gives more on countable groups: there the mean is the limit of averages along a random walk.
+for people, which takes about three pages and needs no random walk:
+[*Multiple correlations have exactly one invariant mean, on every group*](https://github.com/SauersML/group-approximation/blob/main/papers/one-mean/one-mean.pdf).
+The proof checked in Lean is an older and longer one, by averages along a random walk.
 
 **Why it is interesting.** Such products are what H. Furstenberg's proof of Szemerédi's theorem is about: they tell how often a set meets
 several of its translates at once. The usual tools average over the group and so need an amenable group. The theorem says that these
@@ -113,11 +114,12 @@ A topology on `G` would change nothing: the algebra, the translations and the me
 
 Added here are, for groups that are not amenable and `k ≥ 2`, the convergence along random walks on countable groups and the uniqueness of
 the mean, for groups of any size. In our searches so far we found no earlier proof of these;
-the search for the short proof has not ended. This is not a priority claim, and we claim no approval by anybody
+MathOverflow, OpenAlex, MathSciNet and Google Scholar have not been searched. This is not a priority claim, and we claim no approval by anybody
 cited here.
 
 Not opened: V. Bergelson and B. Rothschild, *A selection of open problems* (Topology Appl. 156 (2009), 2674-2681), which may repeat the
-question, and the papers of Godement, Ryll-Nardzewski and Schmidt.
+question; the papers of Godement and Ryll-Nardzewski; and K. Schmidt (Proc. London Math. Soc. (3) 48 (1984), 445-460), whom Bergelson
+cites for the step from unitary representations to actions.
 
 ## What others can use
 

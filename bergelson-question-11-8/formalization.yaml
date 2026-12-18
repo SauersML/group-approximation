@@ -53,11 +53,10 @@ sources:
       We searched for an earlier answer on 16 and 17 December 2026: about sixty web searches in English,
       French and Russian, arXiv, DataCite, zbMATH, GitHub, the titles of the papers that cite Austin,
       Zorin-Kranich, Bergelson-McCutcheon and others, and the collections of OpenAI, Hexagon and Palomar. For groups that are not
-      amenable and k >= 2 no answer to the question and no proof that the mean is unique was found (the search for the short proof has not ended). Not
+      amenable and k >= 2 no answer to the question and no proof that the mean is unique was found. Not
       opened: V. Bergelson and B. Rothschild, A selection of open problems (Topology Appl. 156 (2009),
       2674-2681), which may repeat the question, and the papers of Godement, Ryll-Nardzewski and Schmidt.
-      MathSciNet and Google Scholar were not searched. OpenAlex and
-      MathOverflow are still to be searched. A search can miss work, and this is not a claim or certification of
+      MathOverflow, OpenAlex, MathSciNet and Google Scholar have not been searched. A search can miss work, and this is not a claim or certification of
       priority.
 
   - title: Questions on amenability
@@ -251,7 +250,8 @@ related_formalizations: []
 
 status:
   scope: >-
-    This version is for Lean and Mathlib 4.37.0 and has not been compiled as a whole yet.
+    Compiled with Lean and Mathlib 4.37.0 on 18 December 2026 (00:29 UTC); the comparison of Challenge and Solution, the axioms
+    and all proofs in Lean's kernel were checked in the same run.
     BergelsonQuestion118/Challenge.lean states one theorem: for every group, every probability space and
     all commuting measure-preserving actions, with laws that need to hold only almost everywhere, the algebra generated
     by the multiple correlations has exactly one left invariant and exactly one right invariant mean, and they agree.
@@ -298,8 +298,8 @@ review:
     write the Lean statement compared it with the text of the question in the copy on the author's page
     and found that it matches. The step from countable groups to all groups was read by two AI agents that did not write it; one of them
     had proposed such a step for second countable groups. The final
-    Challenge.lean, with one theorem, was read by the same AI agent as before, which found that it is the printed
-    question for both sides. No human expert has
+    Challenge.lean, with one theorem, was read by the same AI agent as before, which found that it says what
+    the printed question asks, for both sides and with no topology on the group. No human expert has
     reviewed this work.
 
 alignment:
