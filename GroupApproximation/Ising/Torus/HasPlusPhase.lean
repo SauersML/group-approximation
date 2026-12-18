@@ -16,6 +16,10 @@ import GroupApproximation.Ising.Torus.Phase
 For the first point the spins in a cube around the site are changed.  This does not lead out of
 `plusPhase d n m`, as long as no large component appears, by `mem_of_agree`.  Configurations with a
 large component are rare, by `chance_not_short_le`.
+
+The property in the first point is a form of *weak spatial mixing within a phase*.  This notion is
+due to R. Gheissari and A. Sinclair, arXiv:2106.11296v4, who prove it at every temperature below the
+critical one (Theorem 1.4).  The proof here uses contours and needs a low temperature.
 -/
 
 set_option autoImplicit false
