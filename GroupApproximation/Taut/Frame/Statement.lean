@@ -10,8 +10,8 @@ import GroupApproximation.Taut.Model.Metric
 the quaternions; its real dimension is `N = n * finrank ℝ K`. `hypGroup K n` is the group `O(n,1)`,
 `U(n,1)` or `Sp(n,1)`, which acts on it. `Γ` is a torsion-free cocompact lattice in this group.
 
-`TheoremOne` and `TheoremTwo` are definitions of propositions, not theorems; neither is proved
-here yet.
+`TheoremOne` and `TheoremTwo` are definitions of propositions. They are proved in other files:
+`theoremOne` in `Frame/Main.lean` and `theoremTwo` in `Frame/MainTwo.lean`.
 
 * `TheoremOne`: let `N ≥ 4`. Every integrable ergodic coupling of `Γ` with itself is given by
   isometries of the hyperbolic space. No theorem of the literature is a hypothesis.

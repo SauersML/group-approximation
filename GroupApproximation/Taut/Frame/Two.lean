@@ -6,11 +6,12 @@ import Mathlib.Algebra.Quaternion
 /-!
 # From integrable couplings to all couplings of a lattice with property (T)
 
-Two statements that are to be proved elsewhere, and the way from Theorem 1 to Theorem 2 with them:
+Two statements, and the way from Theorem 1 to Theorem 2 with them:
 
-* `HyperbolicStatement`: a torsion-free cocompact lattice is a hyperbolic group;
+* `HyperbolicStatement`: a torsion-free cocompact lattice is a hyperbolic group. It is proved in
+  `Hyperbolic/Main.lean`.
 * `KazhdanStatement`: an ergodic coupling of a hyperbolic group that has property (T) with itself is
-  integrable.
+  integrable. It is proved in `Integrable/Final.lean`.
 -/
 
 set_option autoImplicit false

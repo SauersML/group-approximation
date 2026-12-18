@@ -10,11 +10,12 @@ import Mathlib.Topology.Algebra.Module.Determinant
 /-!
 # The deformation, and the end of the proof of Theorem 1: definitions and interface
 
-Hyperbolic space over `ℝ`, `ℂ` or the quaternions is read in one chart, all of a Euclidean space `E`. This file
-lists what the last part of the proof uses of the space and of the barycentre. Nothing here is
-assumed of the literature: every field is to be proved for the explicit model in another file. The
-mathematics of this part: the natural maps are due to G. Besson, G. Courtois and
-S. Gallot, their use for cocycles to A. Savini.
+Hyperbolic space over `ℝ`, `ℂ` or the quaternions is read in one chart, all of a Euclidean space
+`E`. This file lists what the last part of the proof uses of the space, of the barycentre and of the
+action of a lattice. Nothing here is assumed of the literature: every field is proved for the explicit
+model, those of `Space` in `Model/DeformSpace.lean`, those of `Barycentre` in `Bary/Hyp.lean`, and
+those of `IsometricAction` in `Lattice/Hyp.lean`. The mathematics of this part: the natural maps are
+due to G. Besson, G. Courtois and S. Gallot, their use for cocycles to A. Savini.
 
 The parameter of the deformation is an angle `s`, with `t = sin² s`. So the weights `cos² s` and
 `sin² s` are nonnegative for every real `s`, and there are no end points to treat separately.
