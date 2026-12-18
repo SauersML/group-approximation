@@ -25,7 +25,7 @@
 - **Which numbers are spectral radii of groups?** (Kassabov and Pak, 2024) [Every number with 0 < r ≤ 1](research/every-number-is-a-spectral-radius.md). [[Lean](palomar-packages/every-spectral-radius)]
 - **Do the odds of an aperiodic random walk on a group always settle?** (Dor-On, 2021) [No](research/strong-ratio-limit-property-can-fail.md). [[Lean](palomar-packages/ratio-limit)]
 - **Can 1/2 be an eigenvalue of a Cayley graph?** (Bordenave and Salez, 2016) [Yes](research/cayley-graphs-can-have-the-eigenvalue-one-half.md). [[Lean](palomar-packages/cayley-graph-eigenvalue-one-half)]
-- **How fast do random walks on triangulations and on evolutionary trees settle?** (Aldous, 2000) [Slower than the conjectured n^(3/2)](research/tree-walks-relax-slower-than-n-to-three-halves.md).
+- **How fast do random walks on triangulations and on evolutionary trees settle?** (Aldous, 2000) [Slower than the conjectured n^(3/2), by a power of n](research/tree-walks-relax-slower-than-n-to-three-halves.md). [[Lean](GroupApproximation/FlipWalk/PowerMain.lean)]
 - **Does a deck of cards on the hypercube mix abruptly?** (Lacoin and Salez, 2019) [Yes](research/a-full-deck-on-the-hypercube-mixes-abruptly.md). [[Lean](GroupApproximation/FullDeck/Main.lean)]
 - **Does an epidemic on a large network have a sharp threshold?** (Aldous, 2017) [Yes](research/networks-are-below-or-above-an-epidemic-threshold.md), under one condition on the recovery rates.
 - **How much road keeps every detour below a fraction ε?** (Aldous and Lando, 2015) [ε^(-3/4) per town](research/road-length-against-detour.md).
