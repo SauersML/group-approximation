@@ -32,6 +32,10 @@ Stroock's lectures and in Liggett's Problem 1, but not the homogeneous one. **Th
 **What is open now.**
 - *Homogeneous systems:* every `d >= 3`. The next section lists, link by link, what a proof in high dimension would need and what is missing.
 - *Couplings that depend on the place:* `d = 3`. For `d >= 4` the answer is no, by `finite-range-allows-stationary-without-gibbs`: a system with exactly one Gibbs measure and a second stationary measure.
+  *Where `d = 3` stands (18 December 2026, by an AI agent; a summary, nothing new).*
+  - *Done, for networks of labels only,* not for spins with bounded couplings. With walls of two signs no current arrives from far away, as long as walls aren't far more frequent near infinity than in equilibrium: `labels-two-signs-no-memory-of-infinity-dimension-three`. With a ring of at least 16 phases a current does arrive, with one constant for all sizes: `labels-ring-of-phases-carries-current-dimension-three`.
+  - *Open: tubes of real spins with bounded couplings.* There weights and speeds are known only up to factors `r^(±Cε)` at the distance `r`. Where many equal walls crowd together and turn into walls of the other sign, nothing is known that pays for such a factor. For walls that are alone there is a plan, but no proof. So for spins with `d = 3` there is neither a proof nor a counterexample here.
+  - None of this says anything about homogeneous systems.
 
 ## The chain for the homogeneous version, and what is missing
 
