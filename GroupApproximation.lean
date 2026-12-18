@@ -7816,7 +7816,9 @@ import GroupApproximation.Taut.Boundary.Coupling
 import GroupApproximation.Taut.Boundary.Domain
 import GroupApproximation.Taut.Boundary.Ergodic
 import GroupApproximation.Taut.Boundary.Gauge
+import GroupApproximation.Taut.Boundary.Hyp
 import GroupApproximation.Taut.Boundary.Main
+import GroupApproximation.Taut.Boundary.Maps
 import GroupApproximation.Taut.Boundary.OneGroup
 import GroupApproximation.Taut.Boundary.Pairs
 import GroupApproximation.Taut.Boundary.Statement
@@ -7857,6 +7859,7 @@ import GroupApproximation.Taut.Frame.Two
 import GroupApproximation.Taut.Hyperbolic.Action
 import GroupApproximation.Taut.Hyperbolic.Main
 import GroupApproximation.Taut.Hyperbolic.Space
+import GroupApproximation.Taut.Lattice.Action
 import GroupApproximation.Taut.Lattice.Proper
 import GroupApproximation.Taut.Lattice.Statement
 import GroupApproximation.Taut.Minors.Basic
