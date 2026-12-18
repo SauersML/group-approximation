@@ -47,7 +47,11 @@ that are connected and isomorphic to a closed subgroup of some `GL_n(ℝ)`.
   is yes, by OpenAI, *Rokhlin's multiple-mixing problem for one transformation* (23 September 2026),
   Theorem 1.1 and Corollary 8.1. The proof here builds on that paper and on its formal proof.
 * One real time on homogeneous spaces, the case `F = ℝ` of Starkov's conjecture: A. N. Starkov,
-  Dokl. Akad. Nauk 333 (1993); for the horocycle flow B. Marcus, Invent. Math. 46 (1978), 201-209.
+  Dokl. Akad. Nauk 333 (1993); for all semisimple groups `G`, and not only for the horocycle flow,
+  B. Marcus, Invent. Math. 46 (1978), 201-209.
+* The real Heisenberg group: A. I. Danilenko, arXiv:1112.5248 (2011), Remark 3.9, reduces it to its
+  centre, without a written proof. The centre is one real time, so the answer is yes by OpenAI's
+  Corollary 8.1.
 * `ℝⁿ` under additional conditions: V. V. Ryzhikov, for example Funct. Anal. Appl. 34:1 (2000),
   73-75. S. V. Tikhonov, Math. Notes 97 (2015), 652-656, excluded the extreme kinds of failure for
   `ℝⁿ`.
@@ -68,8 +72,9 @@ that are connected and isomorphic to a closed subgroup of some `GL_n(ℝ)`.
 * In a compact group no two times are far from each other. There the assumption of mixing is empty,
   and so is the conclusion for two or more events.
 * Noncommutative connected groups that are not isomorphic to a closed group of matrices are not
-  covered, for example the universal covering of `SL_2(ℝ)`. Groups with a compact open subgroup,
-  such as discrete groups, are not covered either.
+  covered, for example the universal covering of `SL_2(ℝ)`. Groups that are neither connected nor
+  commutative, such as `GL_n(ℝ)` for `n ≥ 2`, and groups with a compact open subgroup, such as
+  discrete groups, are not covered either.
 -/
 
 @[expose] public section
