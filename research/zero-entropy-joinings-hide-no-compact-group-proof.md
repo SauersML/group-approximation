@@ -53,37 +53,16 @@ All automorphisms of `Y_0` that preserve each `V_j` form a compact metrizable gr
 
 An ergodic action of a compact group is transitive, up to a null set. So `Y_0 = G/H` with the invariant measure. And `T` acts on `Y_0` with entropy zero, and it is weakly mixing. The following lemma says that `Y_0` is a point. This is a contradiction, and it proves the theorem.
 
-## Step 4. The lemma, for groups that are not semisimple
+## Step 4. The lemma
 
 **Lemma.** Let a compact metrizable group `G` act transitively on a probability space `Y_0`, preserving the measure, and let `T` be an automorphism of `Y_0` with `TGT^(-1) = G`. If `T` is weakly mixing and has entropy zero, then `Y_0` is a point.
 
-We may assume that `G` acts faithfully. For a closed normal subgroup `N` of `G` with `TNT^(-1) = N` the space of orbits `Y_0/N` is a factor of `T`, on which `G/N` acts transitively.
+Proof. Let `σ(g) = TgT^(-1)`. We may take `Y_0 = G/H` and `T` continuous, with `T(gy) = σ(g)T(y)` for all `g` and `y`. The closed subgroups of `G` that are transitive on `Y_0` and that `σ` maps onto themselves have a minimal element, since the intersection of a chain of them is again transitive, by compactness. We may assume that `G` itself is minimal.
 
-**(a) The identity component `G^0` is transitive.** Let `N` be an open normal subgroup, and `P` the finite partition of `Y_0` into orbits of `N`. Let `P_k` be the common refinement of `P, T^(-1)P, ..., T^(-k+1)P`, and `a_k` the number of its atoms that are not null sets. `T^(-i)P` is the partition into orbits of the normal subgroup `T^(-i)NT^i`. So `G` permutes the atoms of `P_k`, and transitively. Hence they all have the measure `1/a_k`, and `a_k` divides `a_(k+1)`. The numbers `log(a_(k+1)/a_k)` are the conditional entropies of `T^(-k)P` given `P_k`. They decrease to the entropy of `T` with respect to `P`, which is 0. So `a_(k+1) = a_k` for some `k`. Then `P_(k+1) = P_k`, so `T^(-1)P_k` is coarser than `P_k` and has as many atoms. So it is equal to `P_k`, and `T` permutes the atoms of a finite partition. As `T` is weakly mixing, there is only one atom, and `N` is transitive. This holds for all open normal `N`. So `NH = G` for all of them, the closed set `G^0H` is dense, and `G = G^0H`.
+- **`σ` is ergodic for the Haar measure of `G`.** Let `Π` be the set of the irreducible representations of `G`, up to equivalence, that have a finite orbit under `σ`, and `N` their common kernel. `N` is a closed normal subgroup with `σ(N) = N`. On `G/N` there is a metric that is invariant under translations from both sides and under `σ`: a sum of the distances `‖π(g) - π(g')‖` over `π ∈ Π` in the Hilbert-Schmidt norm, with positive weights that are constant on the orbits of `σ` and small enough. So `T` acts by an isometry on the space `N\Y_0`, a homogeneous space of `G/N`, with the quotient metric. The isometries of a compact metric space form a compact group. So the functions on this space are spanned by eigenfunctions of `T`. As `T` is weakly mixing, `N\Y_0` is a point, and `N` is transitive. As `G` is minimal, `N = G`. So only the trivial representation has a finite orbit under `σ`. By the theorem of Peter and Weyl this means that `σ` is ergodic.
+- **`Y_0` is a point.** An ergodic automorphism of a compact group has completely positive entropy (Rokhlin 1964 for abelian groups, S. A. Juzvinskii 1965 for all; D. Lind, Israel J. Math. 28 (1977), 205-248, shows that it is a Bernoulli shift). Consider `σ × T` on `G × Y_0` and the map `(g, y) ↦ gy`. It carries `σ × T` to `T`, which has entropy zero. So `gy` is measurable for the largest factor of `σ × T` with entropy zero. This is the factor `Y_0`, since `σ` has completely positive entropy. So `gy` is a function of `y` alone, almost everywhere. But for a given `y` the law of `gy` is the invariant measure on `Y_0`. So `Y_0` is a point. ∎
 
-Conjugation by `T` preserves `G^0`. So from now on `G` is connected.
-
-**(b) The commutator group `G'` is transitive.** `G'` is closed, since `G` is compact and connected. `A = Y_0/G'` is a homogeneous space of the abelian group `G/G'`, so it is itself a compact connected abelian group, and `T` acts on it by `s ↦ s_0 + α(s)` with an automorphism `α`. Let `χ` be a character of `A` with `χ∘α^p = χ` for some `p ≥ 1`. Then `χ∘T^p` is a multiple of `χ`. As `T^p` is weakly mixing, `χ = 1`. So `α` moves every other character through infinitely many. In particular `χ ↦ χ - χ∘α` is injective, hence `s ↦ s - α(s)` is surjective, and there is a `b` with `s_0 = b - α(b)`. So `T` on `A` is conjugate to `α` by the translation by `b`, and `α` is ergodic. By a theorem of V. A. Rokhlin (Izv. Akad. Nauk SSSR Ser. Mat. 28 (1964), 867-874) an ergodic automorphism of a compact abelian group that is not a point has positive entropy. So `A` is a point.
-
-## Step 5. The lemma, end
-
-Now `G = G'` is connected and equal to its commutator group. By the structure theorem for such groups (K. H. Hofmann and S. A. Morris, *The Structure of Compact Groups*, Chapter 9) `G = (∏_(i∈I) S_i)/C`, where the `S_i` are compact, connected, simply connected simple Lie groups, `I` is countable, and `C` is a closed central subgroup. For `A ⊂ I` let `S_A` be the image of `∏_(i∈A) S_i` in `G`. It is a closed normal subgroup. For disjoint `A, B` the groups `S_A` and `S_B` commute, and `S_AS_B = S_(A∪B)`. The images of the single `S_i` are the minimal ones among the closed connected normal subgroups `≠ 1`. So conjugation by `T` permutes them: `TS_iT^(-1) = S_(σ(i))` with a permutation `σ` of `I`.
-
-**Remark (R).** Let `A_1 ⊃ A_2 ⊃ ...` be subsets of `I` with empty intersection. Then the intersection of the groups `S_(A_j)` is trivial. For let `g` be the image of `ĝ`, and `ĝc_j ∈ ∏_(A_j) S_i` with `c_j ∈ C`. Along a subsequence `c_j → c ∈ C`, and `ĝc` is 1 in every coordinate. So the averages over `S_(A_j)` converge strongly to the identity, and the functions that are invariant under some `S_(A_j)` are dense in `L²`.
-
-For finite `B ⊂ I` let `𝒴_B` be the algebra of the bounded functions on `Y_0` that are invariant under `S_(I∖B)`. By the last remark on `T`, `𝒴_B∘T^n = 𝒴_(σ^(-n)(B))`.
-
-**(c) If `B_1, ..., B_n` are disjoint, the algebras `𝒴_(B_1), ..., 𝒴_(B_n)` are independent.** Let `f ∈ 𝒴_(B_1)`, and let `g` be a product of functions from the other ones. Then `g` is invariant under `S_(I∖B)` with `B = B_2 ∪ ... ∪ B_n`, and `f` is invariant under `S_B`. The average of `g` over `S_B` is invariant under `S_B` and `S_(I∖B)`, so under `G`, and it is the constant `∫g`. Hence `∫fg = ∫f · ∫g`. Now use induction.
-
-Let `I_f` be the set of the `i` with finite orbit under `σ`, and `I_∞` its complement.
-
-**(d) `𝒴_B` contains only constants for every finite `B ⊂ I_∞`.** There are only finitely many `m` for which `σ^m(B)` meets `B`. So there is an `n ≥ 1` for which all sets `σ^(jn)(B)`, `j ∈ Z`, are disjoint. If `𝒴_B` contained a function that isn't constant, there would be a partition `Q` into two sets that aren't null sets, both in `𝒴_B`. By (c) the partitions `T^(-jn)Q` would be independent, and `T^n` would have positive entropy.
-
-**(e) `S_(I_f)` is transitive.** `S_(I_∞)` acts transitively on `Y_0/S_(I_f)`. Apply (R) to `A_j = I_∞∖B_j` with finite `B_j` that exhaust `I_∞`. The functions on `Y_0/S_(I_f)` that are invariant under some `S_(A_j)` are dense, and they lie in `𝒴_(B_j)`. By (d) they are constant.
-
-**(f) `Y_0/S_(I_f∖J)` is a point for every finite `J ⊂ I_f` with `σ(J) = J`.** The Lie group `S_J` acts transitively on this space. Let `R` be the group of automorphisms of the space that it induces, a compact connected semisimple Lie group, or trivial. `T` normalizes `R`. As the group of outer automorphisms of `R` is finite, for some `p ≥ 1` conjugation by `T^p` is on `R` the conjugation by an `r ∈ R`. So `T^p = rc` with an automorphism `c` that commutes with `R`. The automorphisms that commute with a transitive group `R` on `R/H_1` form the group `N(H_1)/H_1`, which is compact. So `T^p` lies in a compact group of automorphisms, and `L²` is the closed span of its eigenfunctions. As `T^p` is weakly mixing, the space is a point.
-
-**(g) End.** Let `J_1 ⊂ J_2 ⊂ ...` be finite sets with `σ(J_j) = J_j` that exhaust `I_f`. By (R) the functions that are invariant under some `S_(I_f∖J_j)` are dense in `L²(Y_0)`. By (f) they are constant. So `Y_0` is a point. ∎
+The lemma is contained in a theorem of R. K. Thomas, *Metric properties of transformations of G-spaces*, Trans. Amer. Math. Soc. 160 (1971), 103-117: if a compact group `G` acts, `T` is weakly mixing with `Tg = σ(g)T`, and `T` has completely positive entropy on the space of the orbits of `G`, then `T` has completely positive entropy. Here there is only one orbit. Thomas also uses that a representation with a finite orbit under `σ` gives eigenfunctions of `T`. That the entropy comes from Juzvinskii's theorem is as in T. de la Rue's proof for compact abelian groups. The proof given here was found by the AI agent nov-1.
 
 ## The three examples and the statement on forgetting
 
@@ -92,7 +71,7 @@ Let `I_f` be the set of the `i` with finite orbit under `σ`, and `I_∞` its co
 - *Vectors.* Unitary matrices preserve the distance of vectors.
 - *Forgetting.* Let `C` be the average of `P_x ⊗ P̄_x` over `x`; it maps `L²(Z × Z)` to `L²(Y × Y)`, and `(Ck')(y,y') = E(k'(z,z') | y, y')`. So `CC^*` is self-adjoint, positive and a contraction. If `CC^*k = k`, then `C^*k` has the norm of `k`, so `k(y,y') = (C^*k)(z,z')`, and `k` is constant by the theorem. Hence `(CC^*)^n` converges strongly to the projection onto the constants. And `⟨(CC^*)^n(g ⊗ ḡ), h ⊗ h̄⟩` is the integral of `|⟨P_(x_1)P_(x_2)^* ... P_(x_(2n))^*g, h⟩|²` over independent `x_1, ..., x_(2n)`.
 
-## Step 6. The inequality on additive energy
+## Step 5. The inequality on additive energy
 
 Here entropy and weak mixing aren't used. *There are such `a, b`:* `λ` isn't the product measure, so `∫f(x)a(y)b(z)dλ ≠ ∫f∫a∫b` for some bounded real functions; subtract the integrals of `a` and `b`, which changes nothing since the coordinates are independent in pairs, and divide by a constant.
 
