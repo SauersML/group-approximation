@@ -24,5 +24,7 @@ The quoted facts themselves: Burke's theorem and the equilibrium with unequal ra
 
 ## Names and versions on main
 
-- `order-alone-keeps-neither-corners-nor-straight-pieces-out`: sha256 `43cf62762780d31d1a83b0bdda380e1bc237482c252a3470d5beaf9456eb6dce`
+- `order-alone-keeps-neither-corners-nor-straight-pieces-out`: sha256 `a0626155120cc21c732eb3e9bfaaee96fb17cce58364bfb1b045194fd55d3711`
 - `order-alone-keeps-neither-corners-nor-straight-pieces-pf`: sha256 `0319c708076ec19f655e24fb1c940d0dad1dd855234877bd36d7c69403e7137c`
+
+Later on 18 December 2026 this reviewer recomputed the flux of B on rings of 8 and of 11 places with a program of its own. The second differences are positive up to 2 of 8 and up to 3 of 11 particles and negative above, as the page says. The simulations of E have still not been repeated. Only the first paragraph of the claim page `order-alone-keeps-neither-corners-nor-straight-pieces-out` was changed, to say this; no statement and no proof was changed.

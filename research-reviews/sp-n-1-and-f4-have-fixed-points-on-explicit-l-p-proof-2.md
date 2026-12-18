@@ -64,7 +64,7 @@ Not checked: Steps 2 and 3, the older proof of Step 1, and the sources.
 
 ## Names and versions on main
 
-- `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p`: sha256 `39b99611ecb93974bf83c4eb17ff51db2d8d21af8cd6eb0716cf5b7d8b92f0bf`
+- `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p`: sha256 `cdf5390fbee771a14371ecc262b0f0dbe755ae2a2ee4853a275171c3d26144ed`
 - `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p-proof`: sha256 `e0d5d898f00e0eacd1b9b106f7d5dfc3fb7ebbe94c4adf3659a96c3f15566033`
 
 Later on 18 December 2026 credits were added on both pages (C. Druţu and P. Nowak; K. Boucher and G. Grützner; C. Blacker and S. Seto), and the claim page says that the search for earlier work is not finished. No statement and no step was changed. This reviewer has not read the new lines.
@@ -72,3 +72,5 @@ Later on 18 December 2026 credits were added on both pages (C. Druţu and P. Now
 Later on 18 December 2026 one paragraph was added on the claim page `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p`: it says which part is proved in Lean. No statement and no proof was changed. This reviewer has not read the new paragraph and has not seen the Lean files.
 
 The paragraph on Lean on the claim page `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p` was made more exact on the same day: it names a credit, what was built and what has not been checked yet. No statement and no proof was changed. This reviewer has not read it.
+
+Later on 18 December 2026 one wording in the paragraph on Lean on the claim page `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p` was corrected: the files were built outside GitHub. No statement and no proof was changed. This reviewer has not read the new wording.
