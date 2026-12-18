@@ -47,9 +47,9 @@ As in section 3 of the dislocation proof on main, called [D] here, with three ch
 **The heat kernel.** p_t(x,x) = that of c_0 D\*D with value 0 on D\*, t >= 1. By N1 (ii) it is <= C (t^(-3/2) + r^(-3)). It is also <= C t^(-1/2), on every pattern, since the pattern is connected and D\* isn't empty, so every set of free sites has at least one border bond. So
     p_t(x,x) <= C t^(-3/2) + C min( r^(-3), t^(-1/2) ),   and   E|v_x|^2 <= C rho  for every s <= 1.            (2)
 (In space the last term of p_t is absent.)
-**The second term, crystal.** |d/ds Var| <= 2 K^2(x,x) <= C s^(-1/2) for each site.
+**The second term, crystal.** |d/ds Var| <= 2 K^2(x,x) <= C s^(-1/2) for each site. (All sites are alike, so it is Var(|v|^2)/(2n), and Var(|v|^2) <= 4 tr K^2 as below.)
 **The second term, H.** Let F = sum Phi_i|v_i|^2, J = (1/2)|v|^2 + l_s'.v. Then sum Phi_i d/ds Var_s(v_i) = - Cov(F,J) and Cov(v,J) = 0. Divide J = J_n + J_f: J_n belongs to the sites with d_x <= 2 d_s, J_f to the others, each with its own linear part, so that Cov(v,J_n) = Cov(v,J_f) = 0.
-- *Near part.* Only Cov <= K is used:  |Cov(F,J_n)| <= C s sum over d_x <= 2 d_s of K^2(x,x),   K^2(x,x) = int_0^oo t e^(-st) p_t(x,x) dt.  The first term of (2) gives C s^(-1/2). Now d_x <= 2 d_s means rho >= rho_x := c d_x^(1-2tau'). So here a site costs at most
+- *Near part.* Only Cov <= K is used:  |Cov(F,J_n)| <= C s sum over d_x <= 2 d_s of K^2(x,x),   K^2(x,x) = int_0^oo t e^(-st) p_t(x,x) dt.  *Why:* taking the linear part off is a projection, so no variance grows. Let Phi be the diagonal matrix of the Phi_i. By Brascamp and Lieb Var F <= 4 E (Phi v).K(Phi v) = 4 tr(Phi K Phi Cov) <= 4 tr(Phi K Phi K) <= 4 sum Phi_i^2 K^2(i,i) <= C s^2 sum over d_x <= 2 d_s of K^2(x,x), whatever the signs of the Phi_i. In the same way Var J_n <= sum over d_x <= 2 d_s of K^2(x,x). Then Cauchy and Schwarz. The first term of (2) gives C s^(-1/2). Now d_x <= 2 d_s means rho >= rho_x := c d_x^(1-2tau'). So here a site costs at most
     int s . s^(-1/2) 1(rho >= rho_x) ds <= C rho_x^(-3) <= C d_x^(-3+tau).
   *The torus.* The last term of (2) adds, as int_0^1 s e^(-st) ds <= min(1, t^(-2)),
     C int_1^oo t^(-1) min( r^(-3), t^(-1/2) ) dt + C r^(-3) <= C r^(-3) log r.

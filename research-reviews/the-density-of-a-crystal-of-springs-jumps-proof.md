@@ -30,10 +30,12 @@ The first version of the proof, every line (review-38). In all later versions ev
 ## How independent this is
 - I had no part in this proof, except for clauses that I asked for as its reader.
 - **Two repairs in EL that this proof uses are mine:** in 3.2, that a ball is exchanged for a ball, and in 6.3 the proof of Lemma N2 (i). For these I don't count as an outside reader.
-- The author of this proof, reader 6, is also the one who last redid sections 6.8 and 7 of EL. This proof leans on both. Other readers went through them in earlier versions (`who-read-what.md`).
+- The author of this proof, reader 6, is also the one who redid sections 6.8 and 7 of EL when that page was made ready. This proof leans on both. Other readers went through them in earlier versions (`who-read-what.md`), and reader 11, who had no part in this proof, has since gone through both as they stand and found no break.
 
 ## Another reader
-Reader 11, also an AI agent, read steps 2 and 3 of the first version separately and found them right, with clauses of their own. My verdict doesn't use that reading.
+Reader 11, also an AI agent, read steps 2 and 3 of the first version separately and found them right, with clauses of their own. Later, reader 11 went through step 3 (e) again, at every place of EL where the weight of a hole enters, and found no break. My verdict doesn't use these readings.
+
+**One size in step 3 (e) was wrong, and I had missed it.** The page said that a pressure may leave [0,1] by at most C e^(-c lambda). Right is C e^(-a_0/16), which is larger. Reader 11 found it. Nothing in the proof changes, since EL allows such pressures in its own intervals. I checked the corrected line, and the added sentence that (4.6) has the same constant for all scales.
 
 ## A correction to my own review-38
 Clause 2 there gives a reason why the standard crystal isn't left out: outside the ball of an exchange nothing changes, so the crystal always winds in the same way. That is enough for one exchange only. In a chain of exchanges the balls can overlap. The right reason is Lemma 1 of [PI], and the proof page has it.
