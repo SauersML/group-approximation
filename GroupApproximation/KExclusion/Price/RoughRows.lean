@@ -8,7 +8,8 @@ This file contains one definition only.  Nothing is proved here.
 Start with the straight heights of the slope `p`, with `0 < p < K`, and wait for a long time.  Then
 look at two places at the distance `l`.  The difference of their heights has the mean `p * l`.
 `RoughRows K p` says: its variance is at least `l ^ (1 - ε)`, for every `ε > 0` and every large `l`,
-if the time is large enough, depending on `l`, and the box is large enough, depending on both.
+if the time is large enough, depending on `l`, and the box is large enough, depending on both.  Only
+whole numbers are asked for as times; that is enough where this statement is used.
 
 In terms of the particles: the number of particles on `l` neighbouring places fluctuates at least
 almost like the number of heads in `l` throws of a coin.  The proof is to use the noise that fresh
@@ -30,8 +31,8 @@ open Growth Growth.Rings
 /-- **The rows are rough:** after a long time the heights at two places at the distance `l` differ
 by `p * l` up to an error whose mean square is at least `l ^ (1 - ε)`. -/
 def RoughRows (K p : ℝ) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∀ᶠ l : ℕ in atTop, ∀ᶠ T : ℝ in atTop, ∀ᶠ n : ℕ in atTop,
+  ∀ ε : ℝ, 0 < ε → ∀ᶠ l : ℕ in atTop, ∀ᶠ N : ℕ in atTop, ∀ᶠ n : ℕ in atTop,
     (l : ℝ) ^ (1 - ε) ≤
-      (box K (wide n)).semi T (fun h ↦ (h l - h 0 - p * l) ^ 2) (line p)
+      (box K (wide n)).semi N (fun h ↦ (h l - h 0 - p * l) ^ 2) (line p)
 
 end GroupApproximation.KExclusion.Price
