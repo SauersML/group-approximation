@@ -7,7 +7,8 @@ import GroupApproximation.Growth.Rings.Defs
 Heights are arbitrary functions `h : V → ℤ` on the integers or on the integers modulo `N`.  A site
 `x` can move if its two neighbours have the same height; then it is set to this height plus one
 (`lift x`) at rate `1 + c`, and to this height minus one (`drop x`) at rate `c`.  For heights with
-steps `±1` this is the exclusion process with asymmetry `c`: minima rise, maxima fall.
+steps `±1` this is the exclusion process with the rates `1 + c` and `c`: minima rise, maxima
+fall.
 
 Let `u` be a function of the heights.  `Valley c u` consists of two families of inequalities.
 
@@ -42,7 +43,7 @@ one. -/
 def drop (x : V) (h : V → ℤ) : V → ℤ :=
   if h (x - 1) = h (x + 1) then update h x (h (x + 1) - 1) else h
 
-/-- The exclusion process with asymmetry `c`, with moves at the sites `site i`. -/
+/-- The exclusion process with the rates `1 + c` and `c`, with moves at the sites `site i`. -/
 def exclusionOn {J : Type*} (site : J → V) (c : ℝ) : Rings (V → ℤ) (J ⊕ J) where
   rate := Sum.elim (fun _ ↦ 1 + c) fun _ ↦ c
   move := Sum.elim (fun i ↦ lift (site i)) fun i ↦ drop (site i)

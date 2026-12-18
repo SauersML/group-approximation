@@ -210,7 +210,7 @@ theorem lineMean_bowl {c T : ℝ} {x z : ℤ} (hc : 0 ≤ c) (hT : 0 ≤ T) (hφ
   have m2 := mild_mul_left m1 (B / 4)
   have m3 := mild_mul_left mild_id (-(B / 2 * (Q : ℝ)))
   have m4 := mild_const (B / 4 * (Q : ℝ) ^ 2)
-  have e : bowl B Q φ = fun u ↦ B / 4 * flatten Q u +
+  have e : bowl B Q φ = fun u : ℤ ↦ B / 4 * flatten Q u +
       (φ u + (-(B / 2 * Q) * (u : ℝ) + B / 4 * (Q : ℝ) ^ 2)) := rfl
   rw [e, lineMean_add hc hT m2 (mild_add hφ (mild_add m3 m4)), lineMean_mul_left hc hT m1,
     lineMean_add hc hT hφ (mild_add m3 m4), lineMean_add hc hT m3 m4,

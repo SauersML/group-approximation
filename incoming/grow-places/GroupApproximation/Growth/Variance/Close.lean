@@ -231,17 +231,16 @@ noncomputable def far (M : ℕ) (h g : ℕ → ℤ) : ℝ :=
 
 theorem gap_nonneg (h g : ℕ → ℤ) (x : ℕ) : 0 ≤ gap h g x := by
   unfold gap
-  exact_mod_cast sq_nonneg _
+  exact_mod_cast sq_nonneg (h x - g x)
 
 theorem edge_nonneg (h g : ℕ → ℤ) (x : ℕ) : 0 ≤ edge h g x := by
   unfold edge
-  exact_mod_cast sq_nonneg _
+  exact_mod_cast sq_nonneg (|h x - g x| + 2)
 
 theorem far_self (M : ℕ) (h : ℕ → ℤ) : far M h h = 8 * (1 / 2) ^ M := by
   have h1 : ∀ x, gap h h x = 0 := fun x ↦ by simp [gap]
   have h2 : ∀ x, edge h h x = 4 := fun x ↦ by
     simp [edge]
-    norm_num
   rw [far, h2, h2, sum_eq_zero fun x _ ↦ by rw [h1, mul_zero]]
   ring
 
@@ -448,7 +447,7 @@ theorem tame_couple (hM : 0 < M) {f : (ℕ → ℤ) × (ℕ → ℤ) → ℝ} {a
       |f p| ≤ a * Real.exp (b * K)) :
     (couple (opened (2 * M) l r) (idle (2 * M))).Tame f := by
   refine tame_of_size (S := fun p K ↦ Size (2 * M) p.1 K ∧ Size (2 * M) p.2 K) (fun p ↦ ?_)
-    (fun i p K _ hp ↦ ⟨size_opened (by omega) i hp.1, size_idle i hp.2⟩) ha
+    (fun i p K _ hp ↦ ⟨size_opened (l := l) (r := r) (by omega) i hp.1, size_idle i hp.2⟩) ha
     fun p K hK hp ↦ hf p K hK hp.1 hp.2
   obtain ⟨K, hK, h1⟩ := exists_size (2 * M) p.1
   obtain ⟨L, hL, h2⟩ := exists_size (2 * M) p.2
@@ -521,7 +520,8 @@ theorem semi_far_le (hM : 0 < M) (hl : 0 ≤ l ∧ l ≤ 1) (hr : 0 ≤ r ∧ r 
     exact gen_far_le hM hl hr (slow_run (fun i h ↦ slow_opened hn i) k h hh).1 _
   have h1 : (couple (opened (2 * M) l r) (idle (2 * M))).semi t (fun p ↦ far M p.1 p.2) (h, h) ≤
       Real.exp (4 * t) * far M h h :=
-    semi_le_exp (fun i ↦ nonneg_opened hl.1 hr.1 i) (tame_far hM) h0 ht
+    semi_le_exp (R := couple (opened (2 * M) l r) (idle (2 * M)))
+      (fun i ↦ nonneg_opened hl.1 hr.1 i) (tame_far hM) h0 ht
   rwa [far_self] at h1
 
 theorem tame_couple_fst (hM : 0 < M) (hF : Mild F) :

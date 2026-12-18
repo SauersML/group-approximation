@@ -91,7 +91,7 @@ theorem exists_smooth (φ : ℝ →ᵇ ℝ) {η : ℝ} (hη : 0 < η) :
         exact pow_le_pow_left₀ (by linarith) (not_le.1 hy).le 2
       have h2 : |φ y - χ y * φ y| = (1 - χ y) * |φ y| := by
         rw [← abs_of_nonneg (sub_nonneg.2 (χm y).2), ← abs_mul]
-        exact congrArg abs (by rw [abs_of_nonneg (sub_nonneg.2 (χm y).2)]; ring)
+        exact congrArg abs (by ring)
       have h3 : |φ y| ≤ ‖φ‖ := φ.norm_coe_le_norm y
       have h4 := mul_le_mul_of_nonneg_left h1 hη.le
       have h5 := mul_nonneg (χm y).1 (abs_nonneg (φ y))

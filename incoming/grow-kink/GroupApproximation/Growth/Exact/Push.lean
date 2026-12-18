@@ -108,7 +108,7 @@ theorem pair_form {X : Type*} {ν : X → ℝ} {S S' : X → Prop} {u d : X → 
 /-! ### The moves at a site of the box -/
 
 /-- The sites of the box. -/
-def boxSites (N : ℕ) : Finset ℤ :=
+noncomputable def boxSites (N : ℕ) : Finset ℤ :=
   Icc (-(N : ℤ)) N
 
 /-- `y` is a site of the box, and its neighbours in the box are lower. -/
@@ -433,7 +433,6 @@ theorem summable_weight (hC : Converges) (hab : |a - b| ≤ 1 / 2) :
         rw [one_mul]
         exact min_le_right _ _
       high := fun h ↦ by
-        change 1 - min 1 (Real.exp (h 0)) ≤ 1 * Real.exp (-h 0)
         rw [one_mul]
         rcases le_total 0 (h 0 : ℝ) with h1 | h1
         · rw [min_eq_left (Real.one_le_exp h1), sub_self]
@@ -447,7 +446,6 @@ theorem summable_weight (hC : Converges) (hab : |a - b| ≤ 1 / 2) :
       nonneg := fun h ↦ sub_nonneg.2 (min_le_left _ _)
       le_one := fun h ↦ sub_le_self _ (le_min zero_le_one (Real.exp_pos _).le)
       low := fun h ↦ by
-        change 1 - min 1 (Real.exp (-h 0)) ≤ 1 * Real.exp (h 0)
         rw [one_mul]
         rcases le_total 0 (h 0 : ℝ) with h1 | h1
         · have h2 := Real.one_le_exp h1
@@ -456,7 +454,6 @@ theorem summable_weight (hC : Converges) (hab : |a - b| ≤ 1 / 2) :
         · rw [min_eq_left (Real.one_le_exp (neg_nonneg.2 h1)), sub_self]
           exact (Real.exp_pos _).le
       high := fun h ↦ by
-        change 1 - (1 - min 1 (Real.exp (-h 0))) ≤ 1 * Real.exp (-h 0)
         rw [one_mul, sub_sub_cancel]
         exact min_le_right _ _ }
   refine ((hC N a b 1 _ hab r1).add (hC N a b 1 _ hab r2)).congr fun h ↦ ?_
@@ -492,8 +489,8 @@ theorem summable_stir (hC : Converges) (hr : InRange N a b c) (hy : y ∈ boxSit
       congrArg (boxWeight N a b h * ·) (stir_inner hy a b V h).symm
 
 /-- **The loss, exactly.**  For a bounded function `F` and an increasing function `G`. -/
-theorem loss_eq_integral (hC : Converges) (hr : InRange N a b c) (ht : 0 ≤ t) {F G : Front → ℝ}
-    {M : ℝ} (hF : ∀ h, |F h| ≤ M) (hG : Goes G) :
+theorem loss_eq_integral (hC : Converges) (hr : InRange N a b c) {F G : Front → ℝ} {M : ℝ}
+    (hF : ∀ h, |F h| ≤ M) (hG : Goes G) :
     (Continuous fun s : ℝ ↦ ∑' h, boxWeight N a b h * (Real.exp (cornerRate a b * (t - s)) *
       (growBack N m a b c 0).semi (t - s) F h * ((grow N m a b 0 0).gen
         ((grow N m a b 0 0).semi s G) h - (grow N m a b c 0).gen
@@ -563,7 +560,7 @@ theorem loss_eq_push (hC : Converges) (hr : InRange N a b c) (ht : 0 ≤ t) {F G
     loss N m a b c t F G = ∫ s in (0 : ℝ)..t, c * Real.exp (cornerRate a b * (t - s)) *
       ∑ y ∈ boxSites N,
         push N a b y ((growBack N m a b c 0).semi (t - s) F) ((grow N m a b 0 0).semi s G) := by
-  obtain ⟨h1, h2⟩ := loss_eq_integral (m := m) hC hr ht hF hG
+  obtain ⟨h1, h2⟩ := loss_eq_integral (m := m) (t := t) hC hr hF hG
   have h3 : ∀ s ∈ Set.uIcc 0 t, ∑' h, boxWeight N a b h * (Real.exp (cornerRate a b * (t - s)) *
       (growBack N m a b c 0).semi (t - s) F h * ((grow N m a b 0 0).gen
         ((grow N m a b 0 0).semi s G) h - (grow N m a b c 0).gen

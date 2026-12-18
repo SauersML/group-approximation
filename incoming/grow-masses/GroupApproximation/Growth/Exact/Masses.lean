@@ -114,7 +114,7 @@ theorem coin_spread (ha : |a| ≤ s) (hb : |b| ≤ s) (hθ : 0 ≤ θ) (hk : k �
       have e : j - k + (k - j) = j - k := by omega
       rw [coin_exp_path h hj (fun x h3 _ ↦ split_right h3 _ _) η, stepUp_exp, e, Real.exp_nat_mul]
       exact pow_le_pow_left₀ h1 h2 _
-    · obtain ⟨h1, h2⟩ := step_moment ha (η := -η) (by rwa [abs_neg])
+    · obtain ⟨h1, h2⟩ := step_moment (θ := θ) ha (η := -η) (by rwa [abs_neg])
       have e : j - k + (k - j) = k - j := by omega
       have e1 : (fun A : Finset ℕ ↦ Real.exp (η * ((path A j : ℝ) - path A k))) =
           fun A ↦ Real.exp (-η * ((path A k : ℝ) - path A j)) := funext fun A ↦ by
@@ -212,7 +212,7 @@ theorem hasSum_exp_abs_add {d : ℝ} (h0 : 0 < d) (h1 : d ≤ 1) (w : ℝ) :
 
 /-! ### The weight of a height -/
 
-theorem pow_shift_le {A B e : ℝ} (hA : 0 < A) (hB : 0 < B) (he : 0 ≤ e) (h1 : A ≤ e * B)
+theorem pow_shift_le {A B e : ℝ} (hA : 0 < A) (hB : 0 < B) (h1 : A ≤ e * B)
     (h2 : B ≤ e * A) {N k : ℕ} (hk : k ≤ 2 * N) :
     A ^ k * B ^ (2 * N - k) ≤ e ^ (k - N + (N - k)) * (A ^ N * B ^ N) := by
   rcases le_total N k with h | h
@@ -237,8 +237,8 @@ theorem pow_shift_le {A B e : ℝ} (hA : 0 < A) (hB : 0 < B) (he : 0 ≤ e) (h1 
 theorem kinkWeight_le {L k : ℕ} {a b s : ℝ} (hk : k ≤ 2 * (L + 1)) (ha : |a| ≤ s) (hb : |b| ≤ s)
     (u : ℤ) : kinkWeight L k a b u ≤ Real.exp (-((a - b) * (base L k + 2 * u))) *
       Real.exp (((k - (L + 1) + (L + 1 - k) : ℕ) : ℝ) * (s ^ 2 / 2)) := by
-  have hA := two_cosh_pos a
-  have hB := two_cosh_pos b
+  have hA : 0 < 2 * Real.cosh a := mul_pos two_pos (Real.cosh_pos a)
+  have hB : 0 < 2 * Real.cosh b := mul_pos two_pos (Real.cosh_pos b)
   have key : ∀ x y : ℝ, |x| ≤ s →
       2 * Real.cosh x ≤ Real.exp (s ^ 2 / 2) * (2 * Real.cosh y) := fun x y hx ↦ by
     obtain ⟨h1, h1'⟩ := abs_le.1 hx
@@ -247,7 +247,7 @@ theorem kinkWeight_le {L k : ℕ} {a b s : ℝ} (hk : k ≤ 2 * (L + 1)) (ha : |
       (Real.exp_le_exp.2 (by linarith : x ^ 2 / 2 ≤ s ^ 2 / 2))
     have h4 := mul_le_mul_of_nonneg_left (Real.one_le_cosh y) (Real.exp_pos (s ^ 2 / 2)).le
     linarith
-  have h1 := pow_shift_le hA hB (Real.exp_pos (s ^ 2 / 2)).le (key a b ha) (key b a hb) hk
+  have h1 := pow_shift_le hA hB (key a b ha) (key b a hb) hk
   have e : (b - a) * (base L k + 2 * u) = -((a - b) * (base L k + 2 * u)) := by ring
   unfold kinkWeight
   rw [e, Real.exp_nat_mul]

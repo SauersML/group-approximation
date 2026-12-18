@@ -24,7 +24,7 @@ variable {N m : ℕ} {a b c p q σ l r : ℝ} {τ : Front → ℤ → ℤ} {u : 
 
 /-! ### One ring -/
 
-/-- Seen through `τ`, the rule with the rates `p` and `q` is the process with asymmetry `c`, and at
+/-- Seen through `τ`, the rule with the rates `p` and `q` is the process with parameter `c`, and at
 the left and the right end the step up has the probabilities `l` and `r`. -/
 structure View (N : ℕ) (a b c p q l r : ℝ) (τ : Front → ℤ → ℤ) : Prop where
   left_mem : 0 ≤ l ∧ l ≤ 1

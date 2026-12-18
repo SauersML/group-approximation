@@ -128,7 +128,7 @@ theorem mem_dip {A : Finset ℕ} {i : ℕ} :
     exact (and_iff_left h).symm
   · exact ⟨fun h1 ↦ absurd h1 (notMem_empty i), fun h1 ↦ absurd h1.2 h⟩
 
-theorem dips_dip (hkn : k ≤ n) (A : Finset ℕ) : Dips k n (dip k n A) := by
+theorem dips_dip (A : Finset ℕ) : Dips k n (dip k n A) := by
   refine ⟨fun h1 h2 ↦ ?_, fun h1 ↦ mem_dip.2 (Or.inr ⟨rfl, h1⟩)⟩
   rcases mem_dip.1 h2 with h3 | h3
   · exact h3.2.1 rfl
@@ -262,7 +262,7 @@ theorem rooted_apply {x : ℕ} (hx : x ≤ 2 * (L + 1)) (u : ℤ) (A : Finset �
 theorem rooted_site {s : ℤ} (h1 : -((L + 1 : ℕ) : ℤ) ≤ s) (h2 : s ≤ ((L + 1 : ℕ) : ℤ)) (u : ℤ)
     (A : Finset ℕ) : rooted L k u A s =
       base L k + 2 * u + (path A (s + ((L + 1 : ℕ) : ℤ)).toNat - path A k) := by
-  have h3 := rooted_apply (k := k) (x := (s + ((L + 1 : ℕ) : ℤ)).toNat) (by omega) u A
+  have h3 := rooted_apply (L := L) (k := k) (x := (s + ((L + 1 : ℕ) : ℤ)).toNat) (by omega) u A
   have h4 : (((s + ((L + 1 : ℕ) : ℤ)).toNat : ℕ) : ℤ) - ((L + 1 : ℕ) : ℤ) = s := by omega
   rwa [h4] at h3
 
@@ -385,11 +385,9 @@ theorem coin_eq_bool (p : ℕ → ℝ) (n : ℕ) (f : Finset ℕ → ℝ) :
     exact mem_univ _
   · intro σ _
     funext j
-    change decide ((j : ℕ) ∈ upSet σ) = σ j
     rw [Bool.eq_iff_iff, decide_eq_true_iff]
     exact mem_upSet σ j
   · intro A hA
-    change upSet (fun j : Fin n ↦ decide ((j : ℕ) ∈ A)) = A
     ext k
     constructor
     · intro hk
@@ -524,7 +522,7 @@ theorem low_rooted {j : ℕ} (hj : j ≤ 2 * (L + 1)) :
     have e : siteOf L j - 1 = ((j - 1 : ℕ) : ℤ) - ((L + 1 : ℕ) : ℤ) := by
       unfold siteOf
       omega
-    have h3 := rooted_apply (k := k) (x := j - 1) (by omega) u A
+    have h3 := rooted_apply (L := L) (k := k) (x := j - 1) (by omega) u A
     have h4 := path_pred h2 A
     rw [e, h3, siteOf, h0]
     by_cases h5 : j - 1 ∈ A
@@ -537,7 +535,7 @@ theorem low_rooted {j : ℕ} (hj : j ≤ 2 * (L + 1)) :
     have e : siteOf L j + 1 = ((j + 1 : ℕ) : ℤ) - ((L + 1 : ℕ) : ℤ) := by
       unfold siteOf
       omega
-    have h3 := rooted_apply (k := k) (x := j + 1) (by omega) u A
+    have h3 := rooted_apply (L := L) (k := k) (x := j + 1) (by omega) u A
     have h4 := path_succ A j
     rw [e, h3, siteOf, h0]
     by_cases h5 : j ∈ A
@@ -650,7 +648,7 @@ theorem Bowed.steps (hV : Bowed (L + 1) V) (hk : k ≤ 2 * (L + 1)) (u : ℤ) {j
   obtain ⟨Φ, hΦ⟩ : ∃ Φ : Finset ℕ → ℝ, ∀ A,
       Φ A = swing (L + 1) (siteOf L k) V (rooted L k u (dip k n A)) := ⟨_, fun _ ↦ rfl⟩
   have low : ∀ A, Low (L + 1) (rooted L k u (dip k n A)) (siteOf L k) := fun A ↦
-    (low_rooted (by omega)).2 (by rw [← hn]; exact dips_dip hk A)
+    (low_rooted (by omega)).2 (by rw [← hn]; exact dips_dip A)
   -- one site rises
   have one : ∀ (i : ℕ) (A B : Finset ℕ) (e : ℤ), k + 1 < i ∨ i + 1 < k → i ≤ n →
       Dips i n (dip k n A) →

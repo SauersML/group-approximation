@@ -6,7 +6,8 @@ import GroupApproximation.Growth.Rings.Rising
 
 `loss N m a b c t F G` is the sum over all fronts, with the weight of the box, of
 `F * (P₀ G - P G)`.  Here `P₀` and `P` are the means after the time `t` for the exclusion process
-with asymmetry `0` and for the one with asymmetry `c`.  For increasing `F` and `G` it is not
+with parameter `0` and for the one with parameter `c` (minima rise at rate `1 + c`, maxima fall at
+rate `c`).  For increasing `F` and `G` it is not
 negative (`loss_nonneg`, from `Falls`).
 
 So it grows with both functions, in the following sense.  A list of increasing functions `Covers`

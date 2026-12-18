@@ -142,7 +142,6 @@ theorem gen_view (hN : 0 < N) {g : (ℕ → ℤ) → ℝ} (hg : SeesUpTo (2 * N)
       change (((z + N - 1).toNat : ℕ) : ℤ) + 1 - N = z
       omega
     · intro j _
-      change ((j : ℤ) + 1 - N + N - 1).toNat = j
       omega
     · intro z hz
       have h2 := mem_Ioo.1 hz
@@ -387,11 +386,9 @@ theorem cornerMean_eq_coin (a b : ℝ) {f : Front → ℝ} {G : Finset ℕ → �
     exact mem_univ _
   · intro σ _
     funext j
-    change decide ((j : ℕ) ∈ upSet σ) = σ j
     rw [Bool.eq_iff_iff, decide_eq_true_iff]
     exact mem_upSet σ j
   · intro A hA
-    change upSet (fun j : Fin (2 * L + 1 + 1) ↦ decide ((j : ℕ) ∈ A)) = A
     ext k
     constructor
     · intro hk

@@ -128,14 +128,14 @@ def frontOf (L : ℕ) (A : Finset ℕ) : Front :=
 theorem cornerFront_eq (σ : Fin (2 * L + 1 + 1) → Bool) :
     cornerFront L σ = frontOf L (upSet σ) := by
   refine congrArg (cornerFront L) (funext fun j ↦ ?_)
-  change σ j = decide ((j : ℕ) ∈ upSet σ)
   rw [Bool.eq_iff_iff, decide_eq_true_iff]
   exact (mem_upSet σ j).symm
 
 theorem frontOf_step (A : Finset ℕ) {k : ℕ} (hk : k < 2 * (L + 1)) :
     frontOf L A ((k : ℤ) - ((L + 1 : ℕ) : ℤ) + 1) =
       frontOf L A ((k : ℤ) - ((L + 1 : ℕ) : ℤ)) + if k ∈ A then 1 else -1 := by
-  obtain ⟨σ, hσ⟩ : ∃ σ : Fin (2 * L + 1 + 1) → Bool, σ = fun j ↦ decide ((j : ℕ) ∈ A) := ⟨_, rfl⟩
+  obtain ⟨σ, hσ⟩ : ∃ σ : Fin (2 * L + 1 + 1) → Bool, σ =
+      fun j : Fin (2 * L + 1 + 1) ↦ decide ((j : ℕ) ∈ A) := ⟨_, rfl⟩
   have v0 : cornerFront L σ ((k : ℤ) - ((L + 1 : ℕ) : ℤ)) =
       path (upSet σ) k - path (upSet σ) (L + 1) := view_cornerFront σ hk.le
   have v1 : cornerFront L σ (((k + 1 : ℕ) : ℤ) - ((L + 1 : ℕ) : ℤ)) =

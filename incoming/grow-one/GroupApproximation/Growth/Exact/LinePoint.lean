@@ -141,7 +141,7 @@ theorem lineMean_sq_eq (hc : 0 ≤ c) (hT : 0 ≤ T) (x z : ℤ) (k : ℝ) :
       lineMean c T x z (fun u ↦ ((u : ℝ) - 0) ^ 2) +
         (-(2 * k) * lineMean c T x z (fun u ↦ (u : ℝ)) + k ^ 2) := by
   have e : (fun u : ℤ ↦ ((u : ℝ) - k) ^ 2) =
-      fun u ↦ ((u : ℝ) - 0) ^ 2 + (-(2 * k) * (u : ℝ) + k ^ 2) := funext fun u ↦ by ring
+      fun u : ℤ ↦ ((u : ℝ) - 0) ^ 2 + (-(2 * k) * (u : ℝ) + k ^ 2) := funext fun u ↦ by ring
   have h1 := mild_mul_left mild_id (-(2 * k))
   have h2 := mild_const (k ^ 2)
   rw [e, lineMean_add hc hT (mild_sq 0) (mild_add h1 h2), lineMean_add hc hT h1 h2,

@@ -152,7 +152,8 @@ theorem tendsto_gapMean (hf : Mild f) (hc : 0 ≤ c) (hT : 0 ≤ T) (m : ℕ) :
 
 theorem lineMean_add (hc : 0 ≤ c) (hT : 0 ≤ T) (hf : Mild f) (hg : Mild g) :
     lineMean c T x z (fun u ↦ f u + g u) = lineMean c T x z f + lineMean c T x z g := by
-  have h1 := (tendsto_gapMean (x := x) (z := z) hf hc hT 0).add (tendsto_gapMean hg hc hT 0)
+  have h1 := (tendsto_gapMean (x := x) (z := z) hf hc hT 0).add
+    (tendsto_gapMean (x := x) (z := z) hg hc hT 0)
   refine tendsto_nhds_unique (tendsto_gapMean (mild_add hf hg) hc hT 0) (h1.congr fun L ↦ ?_)
   exact (gapMean_add hf hg L 0).symm
 

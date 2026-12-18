@@ -74,13 +74,15 @@ theorem shows_box_at (hc : 0 ≤ c) (h1 : -(N : ℤ) ≤ z - M) (h2 : z + M ≤ 
       by_cases h : y = j
       · rw [h]
         exact lift_congr rfl (congrArg g.1 (e1 j)) (congrArg g.1 (e2 j))
-      · exact (lift_ne (fun h3 ↦ h (by omega)) g.1).trans (lift_ne h _).symm
+      · exact (lift_ne (fun h3 ↦ h (by omega)) g.1).trans
+          (lift_ne h fun y ↦ g.1 (z + y)).symm
     · change (g.down (z + (j : ℤ))).1 (z + y) = drop (j : ℤ) (fun y ↦ g.1 (z + y)) y
       rw [← drop_front g (z + (j : ℤ))]
       by_cases h : y = j
       · rw [h]
         exact drop_congr rfl (congrArg g.1 (e1 j)) (congrArg g.1 (e2 j))
-      · exact (drop_ne (fun h3 ↦ h (by omega)) g.1).trans (drop_ne h _).symm
+      · exact (drop_ne (fun h3 ↦ h (by omega)) g.1).trans
+          (drop_ne h fun y ↦ g.1 (z + y)).symm
   far := by
     rintro ((x | x) | (s | s) | w) hi
     · refine Or.inr fun g y h3 h4 ↦ ?_
@@ -259,7 +261,7 @@ theorem swing_far (hM : 0 < M) (hs : 0 ≤ s) (hS : Settles M (fun u ↦ (u : �
   obtain ⟨h, hh⟩ : ∃ h, h = rooted L k 0 (dip k (2 * (L + 1)) A) := ⟨_, rfl⟩
   have low : Low (L + 1) h (siteOf L k) := by
     rw [hh]
-    exact (low_rooted hk).2 (dips_dip hk A)
+    exact (low_rooted hk).2 (dips_dip A)
   have hg : Steps M fun y ↦ h (z + y) :=
     (shows_box_at (c := 0) le_rfl h1 h2 m a b).steps h trivial
   have k1 := heightMean_near (m := m) (a := a) (b := b) hM hs hS h1 h2 (h := h) hg
@@ -290,7 +292,7 @@ theorem swing_close (hM : 0 < M) (hs : 0 ≤ s) (hS : Settles M (fun u ↦ (u : 
   have hk' : k ≤ 2 * (L + 1) := by omega
   have dips : Dips k (2 * (L + 1)) A' := by
     rw [hA']
-    exact dips_dip hk' A
+    exact dips_dip A
   have low : Low (L + 1) h (siteOf L k) := by
     rw [hh]
     exact (low_rooted hk').2 dips

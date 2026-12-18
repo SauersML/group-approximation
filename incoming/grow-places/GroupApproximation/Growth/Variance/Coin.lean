@@ -254,14 +254,12 @@ theorem concaveOn_coin (hf : Bends M f) {r : ℝ} (hr : 0 ≤ r ∧ r ≤ 1) (n 
         rw [insert_comm n i]
         linarith
       refine h.congr fun q _ ↦ ?_
-      change _ = coin (split M q r) (n + 1) f
       rw [coin_succ, split_left hn]
     · have h1 : ConcaveOn ℝ (Set.Icc 0 1) fun q ↦
           (1 - r) • coin (split M q r) n f + r • coin (split M q r) n fun A ↦ f (insert n A) :=
         ((ih hf).smul (sub_nonneg.2 hr.2)).add
           ((ih (hf.comp_insert n)).smul hr.1)
       refine h1.congr fun q _ ↦ ?_
-      change _ = coin (split M q r) (n + 1) f
       rw [coin_succ, split_right hn]
       rfl
 

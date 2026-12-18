@@ -158,17 +158,14 @@ theorem isTest_first (x : ℤ) :
       · exact zero_le_one
       · exact le_rfl
   nonneg g := by
-    change 0 ≤ if x % 2 ≤ g x then (1 : ℝ) else 0
     split_ifs
     · exact zero_le_one
     · exact le_rfl
   le_one g := by
-    change (if x % 2 ≤ g x then (1 : ℝ) else 0) ≤ 1
     split_ifs
     · exact le_rfl
     · exact zero_le_one
   sites g g' hg := by
-    change (if x % 2 ≤ g x then (1 : ℝ) else 0) = if x % 2 ≤ g' x then 1 else 0
     rw [hg x (mem_singleton_self x)]
   one g hg := by
     have h1 := hg x (mem_singleton_self x)
@@ -203,8 +200,6 @@ theorem isTest_second {K : ℤ} {S : ℝ} {ψ : ℤ → ℝ} (hS : 0 < S) (h : B
     change 1 + -(1 / S) * (ψ (g z - x % 2) - ψ (g z - x % 2 + 2)) ≤ 1
     linarith
   sites g g' hg := by
-    change 1 + -(1 / S) * (ψ (g z - x % 2) - ψ (g z - x % 2 + 2)) =
-      1 + -(1 / S) * (ψ (g' z - x % 2) - ψ (g' z - x % 2 + 2))
     rw [hg z (mem_singleton_self z)]
   one g hg := by
     have h1 := hg z (mem_singleton_self z)
