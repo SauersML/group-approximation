@@ -44,6 +44,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`hotel-group-not-hyperlinear`](hotel-group-not-hyperlinear/README.md) | A finitely presented group that is not sofic, not hyperlinear and not MF (in work) |
 | [`hyperbolic-lattice-couplings`](hyperbolic-lattice-couplings/README.md) | Groups that are measure equivalent to a lattice in Sp(n,1) are such lattices, up to a finite kernel |
 | [`jewett-krieger-free-groups`](jewett-krieger-free-groups/README.md) | The Jewett-Krieger theorem fails for free groups |
+| [`k-exclusion-flux`](k-exclusion-flux/README.md) | The flux of K-exclusion with jumps in one direction (in work) |
 | [`k1-injectivity`](k1-injectivity/README.md) | A simple C*-algebra that is not K₁-injective |
 | [`kambites-question-5-4`](kambites-question-5-4/README.md) | Soficity of a monoid is not determined by the right action of its units |
 | [`kit-test`](kit-test/README.md) | Packaging test |
