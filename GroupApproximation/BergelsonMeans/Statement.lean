@@ -28,10 +28,13 @@ whose laws hold only almost everywhere is in `GroupApproximation.BergelsonMeans.
 * The actions are fixed, and the functions `f_i` vary, as in the question.
 * `𝕜` is `ℝ` or `ℂ`: the values of the `f_i`, of the functions on `G`, and of the means. The
   question does not say which of the two is meant.
-* The question does not say on which side the mean is invariant. The algebra is closed under the
-  translations `φ ↦ φ (a * ·)`: replace `f_j` by `f_j ∘ (T_a^(j) ⋯ T_a^(1))`. So an invariant mean
-  on it is a mean with `m (φ (a * ·)) = m φ` (`IsLeftInvariantMean`). For `k ≥ 2` a function
-  `φ (· * a)` is not of the form above. The larger `twoSidedAlgebra` is closed under both.
+* The question does not say on which side the mean is invariant, so both are defined:
+  `IsLeftInvariantMean` with `m (φ (a * ·)) = m φ`, and `IsRightInvariantMean` with
+  `m (φ (· * a)) = m φ`. The algebra is closed under both kinds of translations. For `φ (a * ·)`
+  replace `f_j` by `f_j ∘ (T_a^(j) ⋯ T_a^(1))`. For `φ (· * a)` replace `f₀` by
+  `f₀ ∘ (T_a^(k) ⋯ T_a^(1))⁻¹` and `f_j`, `j ≥ 1`, by `f_j ∘ (T_a^(k) ⋯ T_a^(j+1))⁻¹`. So
+  `twoSidedAlgebra` is the same algebra, written with all translates. That the two are equal is
+  proved in `GroupApproximation.BergelsonMeans.BothSides`.
 -/
 
 set_option autoImplicit false
