@@ -7820,6 +7820,7 @@ import GroupApproximation.StrictCat.Poly.Family
 import GroupApproximation.StrictCat.Poly.PolyCat
 import GroupApproximation.StrictCat.Poly.PolyOf
 import GroupApproximation.StrictCat.Poly.Polygraph
+import GroupApproximation.StrictCat.Poly.Replace
 import GroupApproximation.StrictCat.Poly.Squares
 import GroupApproximation.StrictCat.Poly.StrictCupOfCover
 import GroupApproximation.StrictCat.Roof
