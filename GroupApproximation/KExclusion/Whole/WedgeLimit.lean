@@ -6,7 +6,8 @@ import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 /-!
 # The limit that defines the function `g` in Seppäläinen's paper
 
-Suppose that prices are typical (`TypicalPrices` in `KExclusion/Price/Contact`).  Then almost surely
+Suppose that prices are typical at the density `K / 2` (`TypicalPrices` in
+`KExclusion/Price/Contact`).  Then almost surely
 
 `ξ^{[nr]}([nx], nt) / n` tends to `t * limitShape K (x / t)`,
 
@@ -22,7 +23,8 @@ limit is due to that paper.  Here the limit is given by a formula, the conjugate
   lemma of Borel and Cantelli almost surely all these processes `ξ^k` are close to the limit at the
   time `m` and the place `i`, for all large `m` (`ae_eventually_close`).
 * Such an estimate for whole times gives the limit along whole times (`tendsto_div_of_close`), and
-  heights never go down, so nothing happens between whole times.
+  heights never go down, so the values between two whole times are squeezed between those at
+  these times.
 * A limit determines the function: there is only one `g` with formula (5.2) (`IsShape.unique`).
 -/
 

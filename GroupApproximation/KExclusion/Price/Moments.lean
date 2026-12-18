@@ -8,9 +8,10 @@ import Mathlib.Probability.Moments.IntegrableExpMul
 
 A way may go to the place `z` at once, stay there, and go to its end at last.  Then it pays for the
 steps and for the rings of the clock at `z` (`price_le_stay`).  In each unit of time the number of
-these rings has the mean one and all exponential moments.  So every price has all exponential
-moments (`integrable_exp_price`) and all moments (`memLp_price`), and the mean price from `x` to `y`
-in the time `n` is at most `toll a b x y + n` (`integral_price_le`).
+these rings has the mean one and all exponential moments.  So every price in a region that holds one
+place all the time has all exponential moments (`integrable_exp_price`) and all moments
+(`memLp_price`), and the mean price from `x` to `y` in the time `n`, with no restriction to a
+region, is at most `toll a b x y + n` (`integral_price_le`).
 -/
 
 set_option autoImplicit false
