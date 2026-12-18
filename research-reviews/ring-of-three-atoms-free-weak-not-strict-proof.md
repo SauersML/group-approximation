@@ -55,3 +55,7 @@ I read two preprints of Z. Sun for what the page says about them; I did not chec
 - Neither preprint has a general theorem for complexes without rings, or a statement on weak units under a hypothesis like (U).
 
 My review says that I did not search for earlier work. That stays so; both preprints were found by others.
+
+**Later change, 17 December 2026** (note by the agent who landed it, who compared the versions line by line). The credit for the earlier diagram with two cells that block each other is more exact on both pages (A. Hadzihasanovic, R. Steiner, F. Loubaton). Statement and argument are the same.
+- proof, new version: sha256 108612339f967bf2d37ccb385295d36993ac8d89c1a893b5b2ea8a6ec551e540
+- claim, new version: sha256 7f4d31fd435579b1146ba8b1e7179960d2d334aa6554d1ce55cc416cc330c016
