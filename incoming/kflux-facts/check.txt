@@ -1,4 +1,5 @@
-# kflux-facts, 2026-12-18T07:25Z: K-exclusion: prices in separate regions are independent, only near rings matter for a low price, and prices have all moments
+# kflux-facts, 2026-12-18T07:30Z: K-exclusion: prices in separate regions are independent, only near rings matter for a low price, prices have all moments, and prices found ring by ring are least prices of ways
 GroupApproximation.KExclusion.Price.Regions GroupApproximation.KExclusion.Price.iIndepFun_of_disjoint GroupApproximation.KExclusion.Price.indepFun_of_disjoint GroupApproximation.KExclusion.Price.iIndepFun_price
 GroupApproximation.KExclusion.Price.Near GroupApproximation.KExclusion.Price.price_eq_of_lt GroupApproximation.KExclusion.Price.price_near_eq
 GroupApproximation.KExclusion.Price.Moments GroupApproximation.KExclusion.Price.price_le_stay GroupApproximation.KExclusion.Price.integrable_exp_price GroupApproximation.KExclusion.Price.memLp_price GroupApproximation.KExclusion.Price.integral_price_le
+GroupApproximation.KExclusion.Price.Units GroupApproximation.KExclusion.Price.state_le GroupApproximation.KExclusion.Price.exists_le_state GroupApproximation.KExclusion.Price.ofReal_state

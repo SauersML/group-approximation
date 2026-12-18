@@ -1,0 +1,2 @@
+# kflux-bridge, 2026-12-18T07:30Z: K-exclusion: the flux of the statement for particles that move to the right is the flux of the library
+GroupApproximation.KExclusion.Whole.Bridge GroupApproximation.KExclusion.Whole.pathsExist GroupApproximation.KExclusion.Whole.fluxIsLimit GroupApproximation.KExclusion.Whole.flux_eq GroupApproximation.KExclusion.Whole.strictConcaveOn_flux GroupApproximation.KExclusion.Whole.whole_iff

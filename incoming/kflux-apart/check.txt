@@ -1,0 +1,3 @@
+# kflux-apart, 2026-12-18T07:30Z: The inequality of van den Berg and Kesten for independent coordinates in a countable line
+GroupApproximation.KExclusion.Apart.Finite GroupApproximation.KExclusion.Forces.of_le GroupApproximation.KExclusion.measurePreserving_update GroupApproximation.KExclusion.measure_section_le GroupApproximation.KExclusion.measure_apart_le
+GroupApproximation.KExclusion.Apart.Infinite GroupApproximation.KExclusion.infinitePi_apart_le

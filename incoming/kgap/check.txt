@@ -1,4 +1,4 @@
-# kgap, 2026-12-18T07:20Z: K-exclusion: a corner of the flux gives a cone of directions
+# kgap, 2026-12-18T07:30Z: K-exclusion: a corner of the flux gives a cone of directions
 GroupApproximation.KExclusion.SpeedEnds GroupApproximation.KExclusion.speed_le GroupApproximation.KExclusion.speed_le_sub
 GroupApproximation.KExclusion.Price.Gap GroupApproximation.KExclusion.Price.shape_speed GroupApproximation.KExclusion.Price.convexOn_gap GroupApproximation.KExclusion.Price.add_gap_le GroupApproximation.KExclusion.Price.exists_cone_of_corner
 GroupApproximation.KExclusion.Price.Ends GroupApproximation.KExclusion.Price.MeanExcess.mul_gap_le GroupApproximation.KExclusion.Price.MeanExcess.tendsto_lo GroupApproximation.KExclusion.Price.MeanExcess.tendsto_hi

@@ -6,8 +6,8 @@ taut-area 2026-12-17T21:42Z
 taut-sharp 2026-12-17T21:48Z
 taut-kazhdan-identity 2026-12-18T03:31Z
 price-em 2026-12-18T07:15Z
-kgap 2026-12-18T07:15Z
 grow-imports 2026-12-18T07:20Z
+kgap 2026-12-18T07:20Z
 lean-join 2026-12-18T07:20Z
 grow-finite 2026-12-18T07:20Z
 kprice 2026-12-18T07:20Z
@@ -19,3 +19,5 @@ taut-kazhdan-lattice 2026-12-18T07:20Z
 kflux-facts 2026-12-18T07:25Z
 taut-plane 2026-12-18T07:25Z
 kwhole 2026-12-18T07:25Z
+kflux-apart 2026-12-18T07:30Z
+kflux-bridge 2026-12-18T07:30Z

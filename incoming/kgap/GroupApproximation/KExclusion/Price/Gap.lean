@@ -90,7 +90,7 @@ theorem convexOn_gap (hf : Shape f K) (hp : p ∈ Icc 0 K) : ConvexOn ℝ univ (
 
 theorem gap_eq_zero_iff (hf : Shape f K) (hp : p ∈ Icc 0 K) :
     gap f K p v = 0 ↔ ∀ u ∈ Icc 0 K, f u - f p + (u - p) * v ≤ 0 :=
-  ⟨fun h u hu ↦ (le_gap hf hu p v).trans h.le,
+  ⟨fun h _ hu ↦ (le_gap hf hu p v).trans h.le,
     fun h ↦ le_antisymm (gap_le hp h) (gap_nonneg hf hp v)⟩
 
 /-- In directions beyond `-1` and `1` the steps alone cost the whole price. -/
@@ -240,7 +240,8 @@ theorem hasDerivAt_of_eq (hf : Shape f K) (hp : p ∈ Ioo 0 K) (h : coneLo f p =
       rw [e]
       linarith [leftSlope_le_coneLo hf hp ⟨hu.1.le, hu.2⟩]
     · have h1 : -a < sSup (leftSlope f p '' Ico 0 p) := neg_lt.1 ha
-      obtain ⟨_, ⟨x, hx, rfl⟩, h2⟩ := exists_lt_of_lt_csSup ⟨_, 0, ⟨le_rfl, hp.1⟩, rfl⟩ h1
+      have hne : (leftSlope f p '' Ico 0 p).Nonempty := ⟨_, 0, ⟨le_rfl, hp.1⟩, rfl⟩
+      obtain ⟨_, ⟨x, hx, rfl⟩, h2⟩ := exists_lt_of_lt_csSup hne h1
       filter_upwards [Ioo_mem_nhdsLT hx.2] with u hu
       have h3 := three_points hc (x := x) (y := p) (p := u) ⟨hx.1, hx.2.le.trans hp.2.le⟩
         ⟨hp.1.le, hp.2.le⟩ hu.1.le hu.2.le
@@ -257,7 +258,8 @@ theorem hasDerivAt_of_eq (hf : Shape f K) (hp : p ∈ Ioo 0 K) (h : coneLo f p =
     rw [h]
     refine tendsto_order.2 ⟨fun a ha ↦ ?_, fun a ha ↦ ?_⟩
     · have h1 : sInf (rightSlope f p '' Ioc p K) < -a := lt_neg.1 ha
-      obtain ⟨_, ⟨x, hx, rfl⟩, h2⟩ := exists_lt_of_csInf_lt ⟨_, K, ⟨hp.2, le_rfl⟩, rfl⟩ h1
+      have hne : (rightSlope f p '' Ioc p K).Nonempty := ⟨_, K, ⟨hp.2, le_rfl⟩, rfl⟩
+      obtain ⟨_, ⟨x, hx, rfl⟩, h2⟩ := exists_lt_of_csInf_lt hne h1
       filter_upwards [Ioo_mem_nhdsGT hx.1] with u hu
       have h3 := three_points hc (x := p) (y := x) (p := u) ⟨hp.1.le, hp.2.le⟩
         ⟨hp.1.le.trans hx.1.le, hx.2⟩ hu.1.le hu.2.le
