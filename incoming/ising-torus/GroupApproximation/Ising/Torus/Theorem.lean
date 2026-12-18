@@ -18,6 +18,13 @@ initializations*, arXiv:2106.11296v4.  From this start they prove a quasi-polyno
 `N ^ (1 + o(1))`, with `N` sites, at every temperature below the critical one.  The parameter `b` is
 their `β`.
 
+The plan of the proof is theirs too (section 1.1): the dynamics stays in its phase for a long
+time, within the phase spins that are far away have little influence, and so the torus can be
+compared with a small box with plus outside.  For that box their Theorem 3.1 needs only a bound
+from the start from all plus, and they put in known bounds from the worst start.  Here a bound
+from all plus is proved (`PlusStart.tv_plus_start_le`).  It does not give the exponential rate at
+all times that their condition (3.1) asks for, but the proof needs it only at one time.
+
 The theorem is about this one random start and says nothing about other starts.  It needs a low
 temperature, `b ≥ b₁`, and does not reach the critical one.
 -/

@@ -451,35 +451,52 @@ theorem exists_rooted (L k : ℕ) {h : Front} (ht : Tidy (L + 1) h) :
   rw [Front.shift_apply, Front.shift_apply]
   ring
 
+/-- All other fronts have the weight zero. -/
+theorem weight_eq_zero (L k : ℕ) (a b : ℝ) (f : Front → ℝ) :
+    ∀ h ∉ Set.range fun q : ℤ × (Fin (2 * L + 1 + 1) → Bool) ↦ rooted L k q.1 (upSet q.2),
+      boxWeight (L + 1) a b h * f h = 0 := fun h hh ↦ by
+  have h1 : ¬ Tidy (L + 1) h := fun ht ↦ by
+    obtain ⟨u, σ, e⟩ := exists_rooted L k ht
+    exact hh ⟨(u, σ), e⟩
+  rw [Front.boxWeight_of_not_tidy h1, zero_mul]
+
+/-- The sum over all fronts with a given height at the site `k - (L + 1)`. -/
+theorem sum_rooted (hk : k ≤ 2 * (L + 1)) (a b : ℝ) (f : Front → ℝ) (u : ℤ) :
+    ∑ σ : Fin (2 * L + 1 + 1) → Bool, boxWeight (L + 1) a b (rooted L k u (upSet σ)) *
+      f (rooted L k u (upSet σ)) = kinkWeight L k a b u *
+        coin (split k (stepUp a) (stepUp b)) (2 * (L + 1)) fun A ↦ f (rooted L k u A) := by
+  have e1 : 2 * (L + 1) = 2 * L + 1 + 1 := by omega
+  rw [e1, ← coin_eq_bool, mul_sum]
+  refine sum_congr rfl fun σ _ ↦ ?_
+  rw [weight_rooted hk, e1]
+  ring
+
 /-- **The sum over all fronts, grouped by the height at the site `k - (L + 1)`.** -/
 theorem hasSum_kink (hk : k ≤ 2 * (L + 1)) {f : Front → ℝ}
     (hs : Summable fun h ↦ boxWeight (L + 1) a b h * f h) :
     HasSum (fun u : ℤ ↦ kinkWeight L k a b u *
       coin (split k (stepUp a) (stepUp b)) (2 * (L + 1)) fun A ↦ f (rooted L k u A))
       (∑' h, boxWeight (L + 1) a b h * f h) := by
-  have h0 : ∀ h ∉ Set.range fun q : ℤ × (Fin (2 * L + 1 + 1) → Bool) ↦
-      rooted L k q.1 (upSet q.2), boxWeight (L + 1) a b h * f h = 0 := fun h hh ↦ by
-    have h1 : ¬ Tidy (L + 1) h := fun ht ↦ by
-      obtain ⟨u, σ, e⟩ := exists_rooted L k ht
-      exact hh ⟨(u, σ), e⟩
-    rw [Front.boxWeight_of_not_tidy h1, zero_mul]
-  have h1 := ((rooted_injective hk).hasSum_iff h0).2 hs.hasSum
+  have h1 := ((rooted_injective hk).hasSum_iff (weight_eq_zero L k a b f)).2 hs.hasSum
   refine HasSum.prod_fiberwise h1 fun u ↦ ?_
-  have e : ∑ σ : Fin (2 * L + 1 + 1) → Bool, boxWeight (L + 1) a b (rooted L k u (upSet σ)) *
-      f (rooted L k u (upSet σ)) = kinkWeight L k a b u *
-        coin (split k (stepUp a) (stepUp b)) (2 * (L + 1)) fun A ↦ f (rooted L k u A) := by
-    have e1 : 2 * (L + 1) = 2 * L + 1 + 1 := by omega
-    rw [e1, ← coin_eq_bool, mul_sum]
-    refine sum_congr rfl fun σ _ ↦ ?_
-    rw [weight_rooted hk, e1]
-    ring
   have h2 : HasSum (fun σ : Fin (2 * L + 1 + 1) → Bool ↦
       boxWeight (L + 1) a b (rooted L k u (upSet σ)) * f (rooted L k u (upSet σ)))
       (kinkWeight L k a b u *
         coin (split k (stepUp a) (stepUp b)) (2 * (L + 1)) fun A ↦ f (rooted L k u A)) := by
-    rw [← e]
+    rw [← sum_rooted hk a b f u]
     exact hasSum_fintype _
   exact h2
+
+/-- It is enough that the sum over the heights converges. -/
+theorem summable_kink (hk : k ≤ 2 * (L + 1)) {f : Front → ℝ} (f0 : ∀ h, 0 ≤ f h)
+    (hs : Summable fun u : ℤ ↦ kinkWeight L k a b u *
+      coin (split k (stepUp a) (stepUp b)) (2 * (L + 1)) fun A ↦ f (rooted L k u A)) :
+    Summable fun h ↦ boxWeight (L + 1) a b h * f h := by
+  refine ((rooted_injective hk).summable_iff (weight_eq_zero L k a b f)).1 ?_
+  refine (summable_prod_of_nonneg fun q ↦ mul_nonneg (weight_nonneg (L + 1) a b _) (f0 _)).2
+    ⟨fun u ↦ (hasSum_fintype _).summable, hs.congr fun u ↦ ?_⟩
+  rw [tsum_fintype]
+  exact (sum_rooted hk a b f u).symm
 
 /-! ### Low sites and raised sites -/
 
