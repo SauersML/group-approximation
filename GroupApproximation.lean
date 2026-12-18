@@ -6439,9 +6439,11 @@ import GroupApproximation.Growth.Rings.Lists
 import GroupApproximation.Growth.Rings.Main
 import GroupApproximation.Growth.Rings.Moves
 import GroupApproximation.Growth.Rings.Moving
+import GroupApproximation.Growth.Rings.Noise
 import GroupApproximation.Growth.Rings.Order
 import GroupApproximation.Growth.Rings.Rising
 import GroupApproximation.Growth.Rings.Semigroup
+import GroupApproximation.Growth.Rings.Tails
 import GroupApproximation.Growth.Rings.Together
 import GroupApproximation.Growth.Rings.Window
 import GroupApproximation.Growth.Sign.Box
@@ -8174,6 +8176,7 @@ import GroupApproximation.KExclusion.Line.Boxes
 import GroupApproximation.KExclusion.Line.Exists
 import GroupApproximation.KExclusion.Line.Path
 import GroupApproximation.KExclusion.Means
+import GroupApproximation.KExclusion.Noise
 import GroupApproximation.KExclusion.Numbers.Fronts
 import GroupApproximation.KExclusion.Numbers.Loops
 import GroupApproximation.KExclusion.Numbers.Squares
@@ -8181,6 +8184,7 @@ import GroupApproximation.KExclusion.Numbers.Whole
 import GroupApproximation.KExclusion.Rule
 import GroupApproximation.KExclusion.Statement
 import GroupApproximation.KExclusion.StatementTests
+import GroupApproximation.KExclusion.Tails
 import GroupApproximation.KohlFactorization.Main
 import GroupApproximation.Kourovka1759.Main
 import GroupApproximation.Kourovka2175.Main
