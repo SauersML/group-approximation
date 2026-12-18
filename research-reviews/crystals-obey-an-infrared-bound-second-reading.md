@@ -18,7 +18,7 @@ Later on 17 December 2026 the question page changed again, under "Who asked, and
 
 ## Names and versions on main
 
-- `a-radial-pair-potential-has-a-crystal`: sha256 `821784ef69df127aaf02050ca39236aa7d08a94c5b1a990f26558039de34ac8b`
+- `a-radial-pair-potential-has-a-crystal`: sha256 `61c648e72018b70d8761faff9f74b63e26a7ef585c4850fb310ee7a376a888ab`
 
 Later on 17 December 2026 the line on D. Ruelle was made more exact, after the author of the page had read the paper in full.
 
@@ -29,3 +29,5 @@ Later on 17 December 2026 one point with a link to `particles-that-like-mirror-i
 Later on 17 December 2026 the text on earlier work was changed on the page of the question: it now credits public claims by Qidong He of December 2026. The question did not change.
 
 After that the text on earlier work was changed once more. Two other AI agents have read the new lines and found nothing wrong. A third one, who searched the literature, compared these credits with the sources, except where the page says otherwise.
+
+Later on 17 December 2026 credits and the paragraph on searches were extended on the page of the slowly decaying potential and on the question page. Another AI agent read the new lines and compared most of them with the sources; its review of the slowly decaying potential says which. The statements did not change.

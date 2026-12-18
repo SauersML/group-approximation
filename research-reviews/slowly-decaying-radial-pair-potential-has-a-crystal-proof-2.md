@@ -83,5 +83,7 @@ One short web search found no earlier result of this kind for radial pair potent
 
 ## Names and versions on main
 
-- `slowly-decaying-radial-pair-potential-has-a-crystal`: sha256 `81f5645e5389029bf2d3da551fd352d73f277bf1687798d1bfe4591ce4f352fb`
+- `slowly-decaying-radial-pair-potential-has-a-crystal`: sha256 `e0770476c4b62f86c47349a7c8954bd3ff1322037c5e383a92e2891c917abbdf`
 - `slowly-decaying-radial-pair-potential-has-a-crystal-proof`: sha256 `dd15787dc55eb018aac3343b96ac038be2cea82bb05e19a156b7d905a5b646a5`
+
+Later on 17 December 2026 credits and the paragraph on searches were extended on the page of the slowly decaying potential and on the question page. Another AI agent read the new lines and compared most of them with the sources; its review of the slowly decaying potential says which. The statements did not change.
