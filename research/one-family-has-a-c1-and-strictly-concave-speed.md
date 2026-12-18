@@ -32,11 +32,11 @@ In words of particles: take the minus steps as particles, with the density `ρ =
 | needed | the edge is not too rough | the edge is not too smooth |
 | how much | the bend over `[u-λ, u+λ]` is at least `c λ^(2+ε)` | the bend over `[u-λ, u+λ]` is at most `C λ^γ`, with a tiny `γ > 0`: `the-speed-has-a-hoelder-continuous-derivative` |
 
-## Only half of it for exclusion with up to `K` particles at a place
+## Exclusion with up to `K` particles at a place
 
 Particles that jump one way, at most `K` at a place, `2 <= K < ∞`:
 * **Strictly concave: yes,** at all densities, `k-exclusion-has-a-strictly-concave-flux`.
-* **`C^1`: open.** Known is that there is no corner between two sides on which the derivative is Hölder continuous, and what is missing for the rest: `k-exclusion-would-be-quiet-at-a-corner`.
+* **`C^1`: yes,** at all densities, `k-exclusion-has-a-continuously-differentiable-flux`, by another way than for the family above. Before that it was known that there is no corner between two sides on which the derivative is Hölder continuous: `k-exclusion-would-be-quiet-at-a-corner`.
 
 For this model the same author asked for both in arXiv:math/0009040 (2000): "we can prove neither differentiability nor strict concavity of the flux function". If the particles can also jump back, both are open here.
 

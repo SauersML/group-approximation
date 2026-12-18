@@ -35,5 +35,7 @@ None that touches the proof.
 
 ## Names and versions on main
 
-- `k-exclusion-fluctuates-with-exponent-one-third`: sha256 `52243953ca7c1f615f3ea8a20105b730f27f759a173cde5997edf45b7325f6a0`
+- `k-exclusion-fluctuates-with-exponent-one-third`: sha256 `b488ccfc8ec94ee63a43d90cfb6c306a9211787956bd5791c39f5489b8139c82`
 - `k-exclusion-fluctuates-with-exponent-one-third-proof`: sha256 `e8d349add826498b23113d05bd7ceda49bbc5af3d753c004114aa7c38ccddefb`
+
+On 18 December 2026 single lines were changed on pages about K-exclusion and growing edges, because `k-exclusion-has-a-continuously-differentiable-flux` shows that the flux of one-way K-exclusion has no corner. No theorem and no proof on these pages was changed; `k-exclusion-would-be-quiet-at-a-corner` got one more remark. This reviewer has not read these lines.

@@ -35,5 +35,7 @@ The quotations and page numbers of the literature, the search for earlier work, 
 
 ## Names and versions on main
 
-- `k-exclusion-would-be-quiet-at-a-corner`: sha256 `131043158868c95caf35ecd9b48a2a5e61683748170010905b01bff39bc3d946`
+- `k-exclusion-would-be-quiet-at-a-corner`: sha256 `b8720485a5a0636d29b57482572ac8e385f0c3df55b25b48d4eb303ad54923a0`
 - `k-exclusion-would-be-quiet-at-a-corner-pf`: sha256 `9dc437d92404b97b12a8770eb3253d0771217757a66cc1062db172ccc164cc4f`
+
+On 18 December 2026 single lines were changed on pages about K-exclusion and growing edges, because `k-exclusion-has-a-continuously-differentiable-flux` shows that the flux of one-way K-exclusion has no corner. No theorem and no proof on these pages was changed; `k-exclusion-would-be-quiet-at-a-corner` got one more remark. This reviewer has not read these lines.

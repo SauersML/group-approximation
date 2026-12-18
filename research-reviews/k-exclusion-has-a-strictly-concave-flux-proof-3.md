@@ -119,5 +119,7 @@ The sentence that Section 9 misses is in: Step A3 says why K-exclusion is a rule
 
 ## Names and versions on main
 
-- `k-exclusion-has-a-strictly-concave-flux`: sha256 `80896a98aa0f3775283803f0edfba7487e52063655cd0ddea9dc0a802c4dd28e`
+- `k-exclusion-has-a-strictly-concave-flux`: sha256 `2fda8c5a29326d292a55bf405468e8d3402e6b87cfe725646234bbc5c04787ed`
 - `k-exclusion-has-a-strictly-concave-flux-proof`: sha256 `599a74fad6577ad02171e13552ae84b5e98ac86715fd2da31921ccd97e3deb27`
+
+On 18 December 2026 single lines were changed on pages about K-exclusion and growing edges, because `k-exclusion-has-a-continuously-differentiable-flux` shows that the flux of one-way K-exclusion has no corner. No theorem and no proof on these pages was changed; `k-exclusion-would-be-quiet-at-a-corner` got one more remark. This reviewer has not read these lines.

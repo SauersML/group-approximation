@@ -34,7 +34,7 @@ As in `k-exclusion-is-rough-at-every-density`: at most `K >= 1` particles at a p
 * **The exponent `1/3` from both sides without a formula for the equilibrium and without a condition on the flux** (part 1). But the density may move with `T`.
 * For one fixed density and all large times part 3 needs that `f` is curved there. For `2 <= K < ∞` no density is known at which this holds. A strictly concave function can have `f'' = 0` almost everywhere.
 * Part 2 is a bound from below only. From above, a variance of at most `T^(2/3+ε)` is known in the directions that belong to densities with a finite bend. If `f'` were purely singular, these would be no directions at all, up to a set of length 0.
-* Corners of `f` are not excluded. At a corner the row is as rough as elsewhere.
+* Nothing here uses that `f` has no corners. This was shown later, on `k-exclusion-has-a-continuously-differentiable-flux`; the roughness at every density is what it rests on.
 * No limit law. `order-preserving-growth-has-one-law` stays open. What is missing for K-exclusion: that increments are Brownian in the limit, and bounds without the loss `T^ε`.
 * Nothing for particles that also jump back, if `K >= 2`.
 
