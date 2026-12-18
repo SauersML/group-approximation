@@ -58,7 +58,7 @@ The two pages below have the wider form now and landed together with this one. A
 
 ## Names and versions on main
 
-- `finite-range-exclusion-has-the-directed-landscape`: sha256 `8932ea532632983cfa04fca82f87a42e18c9198dfc106e3a2dcbc57e25cd5fcb`
+- `finite-range-exclusion-has-the-directed-landscape`: sha256 `0d79d44fd9be949d65dc2bc8872a2a86e169ea04357e1e77f0ac3e73903ed5a1`
 - `finite-range-exclusion-has-the-directed-landscape-proof`: sha256 `629b38b1c368c781575d4a433e9f56836771e65bf672df7a36928bcd265805ac`
 
 ## Later version, compared line by line (17 December, 14:58)
@@ -67,3 +67,5 @@ The two pages below have the wider form now and landed together with this one. A
 - *What the wider claim needs* is there now: the order lemma without (P) (proof a3dd8050) and the every-start theorem under the same condition (claim a0529b56, proof 74285674). I compared both.
 
 Later on 17 December 2026 four words were added on the claim page, in the description of Theorem 7.7 of arXiv:2412.13032v3: the starts there "grow at most linearly". ref-chains had named this condition in the review of this page. The theorem and the proof page are unchanged.
+
+Later on 17 December 2026 a credit was added to the claim pages: a text of 15 December 2026 by Xuyang Peng states the limit for exclusion of finite range. The theorems and proofs did not change, and this review says nothing about the new lines.

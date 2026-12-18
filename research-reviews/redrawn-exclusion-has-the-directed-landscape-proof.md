@@ -88,5 +88,7 @@ All changed lines are right. My six points are in.
 
 ## Names and versions on main
 
-- `redrawn-exclusion-has-the-directed-landscape`: sha256 `d638a73f320d9fcbf13f60a77b8e55af49d2758a732eafb6388e5950a39a8643`
+- `redrawn-exclusion-has-the-directed-landscape`: sha256 `2c2c115ded90061e4c4c38a59a7d98865f472a09513666efe9d41fe033582760`
 - `redrawn-exclusion-has-the-directed-landscape-proof`: sha256 `e882032a6a35380175c6fe745d2a4dddb95388e01dc9fcc95f9bb5f8d23dc479`
+
+Later on 17 December 2026 a credit was added to the claim pages: a text of 15 December 2026 by Xuyang Peng states the limit for exclusion of finite range. The theorems and proofs did not change, and this review says nothing about the new lines.

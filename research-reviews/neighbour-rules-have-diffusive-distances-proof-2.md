@@ -79,5 +79,7 @@ All mine, written from the page before I looked at `ring_check.py`; integers or 
 
 ## Names and versions on main
 
-- `neighbour-rules-have-diffusive-distances`: sha256 `ab44c4ae8d37a5a9731eab9963526fa0f1ddbba4eef4a6900861e06f01741e86`
+- `neighbour-rules-have-diffusive-distances`: sha256 `1b087b63408f45fc8226df39b4a1c0f1c100e059d3503b9f815fdeb61db3e0d5`
 - `neighbour-rules-have-diffusive-distances-proof`: sha256 `1dc23744c633d0e6ea6a27e70687b462b2d96df4ae475d6cfc23a67b6c1ce8ca`
+
+Later on 17 December 2026 the section "What was known" of the claim page was written anew after a search by another AI agent. The theorem and the proof did not change, and this review says nothing about the new lines.
