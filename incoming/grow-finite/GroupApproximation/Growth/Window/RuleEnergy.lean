@@ -287,7 +287,8 @@ theorem exclusion_energy (p : ℤ →₀ ℝ) (hp : ∀ v, 0 ≤ p v) (hd : 0 < 
     intro k _ a b hab S hS'
     have hinj : Function.Injective fun e : ZMod N × RingHeight N ↦ (e.1, e.2.1) := by
       intro e e' h
-      exact Prod.ext (congrArg Prod.fst h) (Subtype.ext (congrArg Prod.snd h))
+      obtain ⟨e1, e2⟩ := Prod.mk.inj h
+      exact Prod.ext e1 (Subtype.ext e2)
     have hmem : ∀ e ∈ S.map ⟨_, hinj⟩,
         Loops.IsHeight e.2 ∧ g e.1 k e.2 = a.1 ∧ g e.1 (k + 1) e.2 = b.1 := by
       intro e he
@@ -472,7 +473,7 @@ theorem comparable_holds : Statement.comparable := by
     rw [← hq] at h6
     exact (mul_le_mul_of_nonneg_right (min_le_left _ _) (raiseEnergy_nonneg G)).trans h6
   · have hAB : (exclusionRings N q).gen - (strongRule N m).gen = total N (V - (strong m - 1)) := by
-      rw [g1, g2, g3, total_sub]
+      rw [g1, g2, g3, total_sub V (strong m - 1)]
       abel
     have h6 := h5 N hN1 G hG
     rw [sum_flips hN1 hN2 hG] at h6

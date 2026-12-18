@@ -1,4 +1,4 @@
-# grow-finite, 2026-12-17T22:55Z: Growth: a small local perturbation of a strong reversible move keeps order, and the squeeze between two rules without it
+# grow-finite, 2026-12-18T01:26Z: Growth: a small local perturbation of a strong reversible move keeps order, and the squeeze between two rules without it
 GroupApproximation.Growth.Window.Small GroupApproximation.Growth.Window.keepsOrder_holds GroupApproximation.Growth.Window.strongMove_holds
 GroupApproximation.Growth.Window.Compared GroupApproximation.Growth.Window.lowerBound_holds GroupApproximation.Growth.Window.upperBound_holds GroupApproximation.Growth.Window.compared_holds
 GroupApproximation.Growth.Window.Squeeze GroupApproximation.Growth.Window.dominated_holds GroupApproximation.Growth.Window.ordered_holds GroupApproximation.Growth.Window.squeezed_holds

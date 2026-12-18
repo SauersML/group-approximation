@@ -89,7 +89,7 @@ theorem summable_blend_front (q : ℤ →₀ ℝ) (m : ℕ) (k : ℝ) :
   refine summable_gen_front _ (c := 2 * ((m : ℤ) + 1)) fun i h ↦ ?_
   rcases i with (i | i) | i
   · exact (abs_jumpPath_sub_le i.1 i.2.1 h 0).trans (by linarith)
-  · exact abs_move_window_sub_le _ i h 0
+  · exact abs_move_window_sub_le (strong m - 1) i h 0
   · exact (abs_jumpPath_sub_le i.1 i.2.1 h 0).trans (by linarith)
 
 end GroupApproximation.Growth.Window

@@ -207,8 +207,10 @@ theorem perturbed_keepsOrder {L : ℕ} (hL : WordBound m L) {V : Matrix (Steps m
       have h6 := hgap u h2
       rw [h3] at h6
       linarith
-    have h2 := abs_mulVec_le (s := s) hV fun u hu ↦ osc_le hL hδ hφ h1 (SameEnds.refl s) hu
-    have h2' := abs_mulVec_le (s := t) hV fun u hu ↦ osc_le hL hδ hψ h1' (SameEnds.refl t) hu
+    have h2 := abs_mulVec_le (φ := φ) (s := s) hV fun u hu ↦
+      osc_le hL hδ hφ h1 (SameEnds.refl s) hu
+    have h2' := abs_mulVec_le (φ := ψ) (s := t) hV fun u hu ↦
+      osc_le hL hδ hψ h1' (SameEnds.refl t) hu
     have h3 : |k * ((V *ᵥ ψ) t - (V *ᵥ φ) s)| ≤ g := by
       have h4 : |(V *ᵥ ψ) t - (V *ᵥ φ) s| ≤ 2 * (mass V * L) * (g / gapConst m L) := by
         have h5 := abs_le.1 h2

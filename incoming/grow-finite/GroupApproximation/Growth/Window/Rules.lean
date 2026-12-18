@@ -282,7 +282,6 @@ theorem leave_eq_sum {q : ℤ →₀ ℝ} (R : Rings (RingHeight N) (ZMod N × q
 theorem isAdjoint_exclusion (hr : r + 1 < N) {q : ℤ →₀ ℝ} (hq : ∀ v, q v ≠ 0 → v.natAbs ≤ r) :
     Rings.IsAdjoint (fun _ ↦ 1) (exclusionRings N q) (exclusionBack N q) 0 where
   jump_eq h g hne := by
-    change (1 : ℝ) * _ = 1 * _
     rw [one_mul, one_mul]
     refine Rings.jump_eq_of_equiv (Equiv.refl _) (fun e ↦ rfl) fun e _ ↦ ?_
     have hv := hq e.2.1 (Finsupp.mem_support_iff.1 e.2.2)
@@ -292,7 +291,6 @@ theorem isAdjoint_exclusion (hr : r + 1 < N) {q : ℤ →₀ ℝ} (hq : ∀ v, q
     rw [add_cast_neg, neg_neg] at h2
     exact h2
   leave_eq h := by
-    change (1 : ℝ) * _ = 1 * _
     rw [one_mul, one_mul, add_zero]
     have hv : ∀ v : q.support, v.1.natAbs ≤ r := fun v ↦
       hq v.1 (Finsupp.mem_support_iff.1 v.2)
@@ -361,7 +359,6 @@ theorem leave_window (hN : m + 1 < N) {K : Matrix (Steps m) (Steps m) ℝ} (hK :
 theorem isAdjoint_window (hN : m + 1 < N) {K : Matrix (Steps m) (Steps m) ℝ} (hK : Balanced K) :
     Rings.IsAdjoint (fun _ ↦ 1) (windowRings N K) (windowRings N Kᵀ) 0 where
   jump_eq h g hne := by
-    change (1 : ℝ) * _ = 1 * _
     rw [one_mul, one_mul]
     refine Rings.jump_eq_of_equiv (Equiv.prodCongr (Equiv.refl _) (Equiv.prodComm _ _)) ?_ ?_
     · rintro ⟨x, s, t⟩
@@ -377,7 +374,6 @@ theorem isAdjoint_window (hN : m + 1 < N) {K : Matrix (Steps m) (Steps m) ℝ} (
       exact ⟨fun h4 ↦ window_move_back hN e hne h4,
         fun h4 ↦ window_move_back hN e.symm hne.symm h4⟩
   leave_eq h := by
-    change (1 : ℝ) * _ = 1 * _
     rw [one_mul, one_mul, add_zero, leave_window hN hK, leave_window hN hK.transpose]
     rfl
 

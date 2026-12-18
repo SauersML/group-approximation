@@ -6,8 +6,10 @@ import GroupApproximation.StrictCat.Poly.Cells
 
 `NUCat.IsPolygraph X gen` says that the category `X` is free on the set `gen` of arrows, dimension
 by dimension: a functor on the arrows below `n` and fitting values for the generators of dimension
-`n` extend to exactly one functor on the arrows below `n + 1`. These are the positive polygraphs of
-S. Henry, arXiv:1807.02627, 2.2.4, in the form of 3.1.4 there (categories without identities).
+`n` extend to exactly one functor on the arrows below `n + 1`. They correspond to the
+positive polygraphs of S. Henry, arXiv:1807.02627, 2.2.4, which live in categories with identities;
+3.1.4 there says that categories without identities are the algebras for them. The comparison is not
+proved here.
 
 * `NUCat.Cells.isPolygraph`: if `U` is a polygraph, then so is `Cells.cat c G`, with the generators
   of `U` and the new cells as generators.
