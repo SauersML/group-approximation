@@ -1,0 +1,2 @@
+# flip-power-end, 2026-12-18T02:58Z: Aldous's walks on triangulations and cladograms: the relaxation time is at least of order n^(3/2 + eps)
+GroupApproximation.FlipWalk.PowerMain GroupApproximation.FlipWalk.aldousWalksSlowerByAPower GroupApproximation.FlipWalk.slowerByAPower GroupApproximation.FlipWalk.cutAndGlueSlowerByAPower GroupApproximation.FlipWalk.not_atMostThreeHalves GroupApproximation.FlipWalk.not_cutAndGlueAtMostThreeHalves

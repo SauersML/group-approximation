@@ -1,0 +1,2 @@
+# taut-explicit, 2026-12-18T02:58Z: The rigidity theorems for couplings of cocompact lattices, stated with explicit definitions only
+GroupApproximation.Taut.Frame.Explicit HyperbolicLatticeCouplings.complex_integrable HyperbolicLatticeCouplings.quaternionic_integrable HyperbolicLatticeCouplings.quaternionic_of_propertyT HyperbolicLatticeCouplings.real_integrable
