@@ -2,13 +2,13 @@
 rg: 2
 id: elastic-fields-are-bounded-in-arbitrary-domains
 kind: claim
-title: "Solutions of the Lamé system in an arbitrary open set of R^3, zero on the boundary, are bounded by a constant that doesn't depend on the set, for -0.859 < alpha < 27.633, that is for every Poisson ratio from -1 to 0.4819: for alpha >= 0, sup|u| <= (1/(2 pi)) sup_y int |Lu(x)|/|x-y| dx"
+title: "Solutions of the Lamé system in an arbitrary open set of R^3, zero on the boundary, are bounded by a constant that doesn't depend on the set, for -0.85899... < alpha < 27.63347..., that is for every Poisson ratio from -1 to 0.4819: for alpha >= 0, sup|u| <= (1/(2 pi)) sup_y int |Lu(x)|/|x-y| dx"
 artifacts: []
 ---
 
 **Status, 2026-12-17.** AI proof, AI review. One AI reader, started by the author and asked to look for an error, read the proof line by line through all its versions and finds it correct. A second AI reader calculated the quadratic form of Section 1 and the exact range of Section 2 independently, before looking at the text, and checked Section 4(f); of the rest that reader has seen an older version only, and found it correct. No human expert has read it, and nothing is formalized.
 
-**What is theirs and what is added.** The method is G. Luo and V. Maz'ya's: test the system with its fundamental matrix times the solution, and conclude from a positive integral that solutions are bounded in every bounded domain, with a constant that doesn't depend on it ([arXiv:0901.3186](https://arxiv.org/abs/0901.3186), [arXiv:1505.02339](https://arxiv.org/abs/1505.02339)). They do this for `-0.194 < α < 1.524`. Added here is one more integration by parts, after which the integral is a quadratic form in the gradient alone. This gives the exact range in which the inequality behind the method holds, `-0.859 <= α <= 27.633`. For cones, boundedness was known for every `ν <= 1/2` (M. Dindoš and V. Maz'ya, [arXiv:1007.5495](https://arxiv.org/abs/1007.5495); in dimension 3 V. Maz'ya and B. Plamenevskii), with a constant that depends on the cone.
+**What is theirs and what is added.** The method is G. Luo and V. Maz'ya's: test the system with its fundamental matrix times the solution, and conclude from a positive integral that solutions are bounded in every bounded domain, with a constant that doesn't depend on it ([arXiv:0901.3186](https://arxiv.org/abs/0901.3186), [arXiv:1505.02339](https://arxiv.org/abs/1505.02339)). They do this for `-0.194 < α < 1.524`. Added here is one more integration by parts, after which the integral is a quadratic form in the gradient alone. This gives the exact range in which the inequality behind the method holds, `-0.85899... <= α <= 27.63347...`. For cones, boundedness was known for every `ν <= 1/2` (M. Dindoš and V. Maz'ya, [arXiv:1007.5495](https://arxiv.org/abs/1007.5495); in dimension 3 V. Maz'ya and B. Plamenevskii), with a constant that depends on the cone.
 
 **In plain words.** Hold an elastic body fixed along its surface and push it inside. Is the displacement bounded by the force alone, however rough the surface is, with cusps, needles or fractal dust? For one scalar equation, as for an electric potential, the answer is yes by the maximum principle. Elasticity has three coupled components and no maximum principle. Here the answer is yes for every isotropic material that isn't nearly incompressible, and the constant doesn't depend on the shape.
 
@@ -43,7 +43,7 @@ V. Maz'ya, *Seventy Five (Thousand) Unsolved Problems in Analysis and Partial Di
 
 under the assumption `-0.194 < α < 1.524` (5.16), and continues: "Problem 42. Does (5.17) hold for an arbitrary domain Ω ⊂ R^3 without the assumption (5.16)?"
 
-Problem 42 asks whether (5.17) holds without (5.16). For `-0.859 < α < 27.633` it does, for `1 < q < 3` and every `u` in `W_0^{1,2}(Ω)` with `Lu` in `L^p` and `∇u` in `L^q`; `C` depends on `α` and `q`. For the other `α > -1` the question stays open.
+Problem 42 asks whether (5.17) holds without (5.16). For `α_* <= α <= α^*` it does (the end points by the last line of Section 4 of the proof), for `1 < q < 3` and every `u` in `W_0^{1,2}(Ω)` with `Lu` in `L^p` and `∇u` in `L^q`; `C` depends on `α` and `q`. For `-1 < α < -0.90616...` it doesn't, by `unbounded-elastic-fields-for-alpha-near-minus-one`. For the other `α` the question stays open.
 
 For bounded `Ω` and `2 <= q < 3` this is the whole class `W_0^{1,q}(Ω)`. For `q < 2` we assume `u` in `W_0^{1,2}(Ω)`, because for `u` that is only in `W_0^{1,q}(Ω)` the inequality fails even for the Laplacian; the proof page has an example.
 
@@ -54,8 +54,8 @@ Luo and Maz'ya (2015) call it an important open problem of linear elasticity whe
 - G. Luo and V. Maz'ya, *arXiv:0901.3186* (Potential Anal. 32 (2010)): the inequality with the weight `Φ` for `-0.194 < α < 1.524`; it fails for `α < -0.902` and for `α > 39.450`; and property 5 as a consequence of the inequality (their Theorem 1.5). In *arXiv:1505.02339* (J. Math. Sci. 210 (2015)) they derive property 2 for bounded domains from it, for `α >= 0` with the same constant.
 - Cones: M. Dindoš and V. Maz'ya, *arXiv:1007.5495* (J. Math. Sci. 170 (2010)), Theorem 2.1, for every cone and every `ν <= 1/2`. For dimension 3 they credit V. Maz'ya and B. Plamenevskii (1981/82) and the book of V. Kozlov, V. Maz'ya and J. Rossmann (2001). We have not seen these two.
 - K. Kang and S. Kim, [arXiv:1011.3874](https://arxiv.org/abs/1011.3874) (J. Differential Equations 251 (2011)): the bound `N/|x-y|` for Green's matrix in arbitrary domains for systems of this type, with `N` independent of the domain, for `|x-y|` smaller than the distances of `x` and `y` to the boundary.
-- *What we did not find:* a wider range than that of Luo and Maz'ya by any method, or an example of unbounded solutions. Searched on 17 December 2026: the web; OpenCitations for the papers that cite Maz'ya 2018, Luo and Maz'ya 2007, 2010 and 2015, and Kozlov, Maz'ya and Schwab 1992; DataCite; zbMATH; GitHub; MathOverflow. The search isn't finished: arXiv's own search, OpenAlex and Zenodo follow. Not searched: MathSciNet and Google Scholar.
+- *What we did not find:* a wider range than that of Luo and Maz'ya by any method, or an example of unbounded solutions in print. Searched on 17 December 2026: the web; OpenCitations for the papers that cite Maz'ya 2018, Luo and Maz'ya 2007, 2010 and 2015, and Kozlov, Maz'ya and Schwab 1992; DataCite; zbMATH; GitHub; MathOverflow. The search isn't finished: arXiv's own search, OpenAlex and Zenodo follow. Not searched: MathSciNet and Google Scholar.
 
 ## What stays open
 
-Nearly incompressible materials, `α > α^*`, that is `0.4819 < ν < 1/2`. The test field `Φ_y u` alone is not enough for them. Also `-1 < α < α_*`; the system is elliptic there, but `α < 1/3` belongs to no `ν` between -1 and 1/2.
+Nearly incompressible materials, `α > α^*`, that is `0.4819 < ν < 1/2`. The test field `Φ_y u` alone is not enough for them. Also `-0.90616... <= α < α_*`. For `-1 < α < -0.90616...` solutions can be unbounded: `unbounded-elastic-fields-for-alpha-near-minus-one`. The system is elliptic for all these `α`, but `α < 1/3` belongs to no `ν` between -1 and 1/2.
