@@ -5,14 +5,12 @@ strict-bars 2026-12-17T21:42Z
 taut-area 2026-12-17T21:42Z
 taut-sharp 2026-12-17T21:48Z
 grow-same 2026-12-18T01:24Z
-strict-round 2026-12-18T01:34Z
 lean-extend 2026-12-18T01:48Z
-simp-replace 2026-12-18T01:48Z
 grow-one-parameter 2026-12-18T01:48Z
 grow-exact-all 2026-12-18T01:48Z
-simp-fibrant 2026-12-18T01:48Z
-lean-poly 2026-12-18T01:52Z
 rests-on 2026-12-18T01:52Z
 grow-growing 2026-12-18T01:52Z
 poly-keeps 2026-12-18T01:54Z
+lean-poly 2026-12-18T01:56Z
 lean-join 2026-12-18T01:56Z
+simp-fibrant 2026-12-18T01:58Z

@@ -1,6 +1,5 @@
 import GroupApproximation.StrictCat.EMFibrant
-import GroupApproximation.StrictCat.Poly.Extend
-import GroupApproximation.StrictCat.Poly.PolyCat
+import GroupApproximation.StrictCat.Poly.HomOfCat
 
 /-!
 # The polygraph of the category `EM A n` is fibrant
@@ -322,12 +321,10 @@ namespace Polygraph
 theorem fibrant_ofCat_EM (A : Type u) [AddCommGroup A] (n : ℕ) : Fibrant (ofCat (EM A n)) := by
   intro L M i m x t h f
   obtain ⟨g, hg⟩ := EM.exists_extension h (f.functor ≫ out (EM A n))
-  obtain ⟨F, ⟨gens, hF⟩, -⟩ := M.isPoly.existsUnique_polyOf g
-  obtain ⟨G, -, uniq⟩ := L.isPoly.existsUnique_polyOf (f.functor ≫ out (EM A n))
-  refine ⟨({ functor := F, map_gen := gens } : Polygraph.Hom M (ofCat (EM A n))), hom_ext ?_⟩
-  refine (uniq (NUCat.Hom.comp i.functor F) ⟨fun y hy => gens _ (i.map_gen y hy), ?_⟩).trans
-    (uniq f.functor ⟨f.map_gen, rfl⟩).symm
-  exact NUCat.Hom.ext (funext fun b => (congrFun (congrArg NUCat.Hom.toFun hF) _).trans (hg b))
+  obtain ⟨k, hk, -⟩ := exists_hom_ofCat M g
+  have hk : k.functor ≫ out (EM A n) = g := hk
+  exact ⟨k, ofCat_hom_ext (NUCat.Hom.ext (funext fun b =>
+    (congrFun (congrArg NUCat.Hom.toFun hk) _).trans (hg b)))⟩
 
 end Polygraph
 
