@@ -319,4 +319,11 @@ theorem tanh_sub_le {a b : ℝ} (h : b ≤ a) : Real.tanh a - Real.tanh b ≤ a 
   rw [Real.tanh_eq_sinh_div_cosh, Real.tanh_eq_sinh_div_cosh]
   linarith
 
+theorem tanh_mono {a b : ℝ} (h : b ≤ a) : Real.tanh b ≤ Real.tanh a := by
+  have h1 : 0 ≤ Real.sinh (a - b) := Real.sinh_nonneg_iff.2 (sub_nonneg.2 h)
+  rw [Real.sinh_sub] at h1
+  rw [Real.tanh_eq_sinh_div_cosh, Real.tanh_eq_sinh_div_cosh,
+    div_le_div_iff₀ (Real.cosh_pos b) (Real.cosh_pos a)]
+  linarith
+
 end GroupApproximation.Growth.Exact
