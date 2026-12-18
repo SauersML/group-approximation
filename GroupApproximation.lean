@@ -6443,6 +6443,7 @@ import GroupApproximation.Growth.Rings.Moves
 import GroupApproximation.Growth.Rings.Moving
 import GroupApproximation.Growth.Rings.Noise
 import GroupApproximation.Growth.Rings.Order
+import GroupApproximation.Growth.Rings.Renumber
 import GroupApproximation.Growth.Rings.Rising
 import GroupApproximation.Growth.Rings.Same
 import GroupApproximation.Growth.Rings.Semigroup
@@ -8214,6 +8215,9 @@ import GroupApproximation.KExclusion.Line.Path
 import GroupApproximation.KExclusion.Main
 import GroupApproximation.KExclusion.Means
 import GroupApproximation.KExclusion.Noise
+import GroupApproximation.KExclusion.Noisy.Fresh
+import GroupApproximation.KExclusion.Noisy.Gain
+import GroupApproximation.KExclusion.Noisy.Strip
 import GroupApproximation.KExclusion.Numbers.Fronts
 import GroupApproximation.KExclusion.Numbers.Loops
 import GroupApproximation.KExclusion.Numbers.Moments
@@ -8222,6 +8226,7 @@ import GroupApproximation.KExclusion.Numbers.Squares
 import GroupApproximation.KExclusion.Numbers.Start
 import GroupApproximation.KExclusion.Numbers.Time
 import GroupApproximation.KExclusion.Numbers.Whole
+import GroupApproximation.KExclusion.Price.Rule
 import GroupApproximation.KExclusion.Rough
 import GroupApproximation.KExclusion.RoundOne
 import GroupApproximation.KExclusion.RoundTwo

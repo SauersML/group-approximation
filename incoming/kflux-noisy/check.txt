@@ -1,6 +1,0 @@
-# kflux-noisy, 2026-12-18T07:10Z: K-exclusion: prices of paths ring by ring; fresh places between two families of paths cost nobody anything, and where the border moves they save something
-GroupApproximation.Growth.Rings.Renumber GroupApproximation.Growth.Rings.semi_renumber GroupApproximation.Growth.Rings.semi_of_sum
-GroupApproximation.KExclusion.Price.Rule GroupApproximation.KExclusion.semi_prices_height GroupApproximation.KExclusion.pay_sub_mono
-GroupApproximation.KExclusion.Noisy.Strip GroupApproximation.KExclusion.Noisy.Strip.climb GroupApproximation.KExclusion.Noisy.Strip.drop GroupApproximation.KExclusion.Noisy.Strip.calm'
-GroupApproximation.KExclusion.Noisy.Fresh GroupApproximation.KExclusion.Noisy.semi_new GroupApproximation.KExclusion.Noisy.semi_old GroupApproximation.KExclusion.Noisy.Good.run_new_le GroupApproximation.KExclusion.Noisy.Silent.strip
-GroupApproximation.KExclusion.Noisy.Gain GroupApproximation.KExclusion.Noisy.good_start GroupApproximation.KExclusion.Noisy.noLoss_start GroupApproximation.KExclusion.Noisy.Silent.gain_first GroupApproximation.KExclusion.Noisy.Silent.gain_second GroupApproximation.KExclusion.Noisy.Silent.gain_first_of_calm GroupApproximation.KExclusion.Noisy.Silent.gain_second_of_calm
