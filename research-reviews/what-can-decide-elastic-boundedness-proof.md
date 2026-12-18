@@ -77,5 +77,7 @@ The bound for the angle between `e` and `Ae` is the known one for positive symme
 
 ## Names and versions on main
 
-- `what-can-decide-elastic-boundedness`: sha256 `bc4dbbc5dea1c683b1505dd62c44bec03b73e3bf7ae5b4b578c3d9b203093daf`
+- `what-can-decide-elastic-boundedness`: sha256 `0b39f72f669be0a276baf9671ed36d13c5d101970c0572866441be1d7428d77e`
 - `what-can-decide-elastic-boundedness-proof`: sha256 `4b6ea9e18dada49e3abfbcf8e09878438ef5cd11c12d0223c2e04ca0640dabe5`
+
+Later on 18 December 2026 the claim pages `thin-held-sets-never-lengthen-displacements` and `what-can-decide-elastic-boundedness` got sentences that name a newer result: fields are bounded near held sets that lie in a plane or a smooth surface, `elastic-fields-stay-bounded-near-held-sets-in-surfaces`. No statement and no proof was changed there. This reviewer has not read these sentences.

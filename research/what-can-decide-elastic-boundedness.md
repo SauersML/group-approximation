@@ -32,7 +32,7 @@ Proof: `what-can-decide-elastic-boundedness-proof`.
 | `-1 < α < -0.90616...` | no: `unbounded-elastic-fields-for-alpha-near-minus-one` |
 | `-0.90616... <= α < -0.85899...` | open |
 | `-0.85899... <= α <= 27.63347...` | yes: `elastic-fields-are-bounded-in-arbitrary-domains` |
-| `α > 27.63347...` | open |
+| `α > 27.63347...` | open for all domains; yes for a smooth domain without a compact subset of a smooth surface: `elastic-fields-stay-bounded-near-held-sets-in-surfaces` |
 
 By `unbounded-elastic-fields-for-alpha-near-minus-one`, Theorem 1 of its proof, boundedness for one `α` would imply `|u| <= |e|` for every held body at every point, and one body and one point with `|u| > |e|` would refute it.
 
@@ -61,7 +61,7 @@ Nos. 1, 2 and 4 have in common that they concern bodies that are small against t
 
 1. *A quantity that isn't local in `u`.* The force on the held set enters every energy identity; it has to drop out. `0 <= G_Ω <= Φ` as operators holds for every `α > -1` and bounds means over balls. Only the step from means to points near the boundary is missing.
 2. *Growth of the set.* Does `|U_S(p)e|` always fall when `S` grows? If `S` is empty at first and a small body is added, `held-bodies-shorten-far-displacements` says yes for `α >= -0.90616...`.
-3. *Large bodies by computer,* without an axis of symmetry through the point: tilted plates, half shells, two crossed plates, for `α` between -0.90616... and -0.85899... and for large `α`.
+3. *Large bodies by computer,* without an axis of symmetry through the point: two crossed plates, and dense sets of small pieces that don't lie in a surface, for large `α` and for `α` between -0.90616... and -0.85899...; in the second range also tilted plates and half shells. For `α >= -0.86` single plates and shells are settled: fields are bounded near every compact subset of a plane or a smooth surface, by the page `elastic-fields-stay-bounded-near-held-sets-in-surfaces`.
 4. *Compactness.* If the bound fails for some `α`, is there a limit set with a bounded field that doesn't decay from scale to scale? Excluding this would settle the range.
 5. *A weight that knows the domain, for held sets that are large in every scale.* If the held set takes up a fixed share, in capacity, of every ball round `p` from some size on, no. 6 above excludes nothing.
 6. *A field to compare with.* On the page `held-bodies-shorten-far-displacements` there is a field without divergence that is 0 on the held set, tends to `e` and is nowhere longer than `e`. Can the elastic field be compared with it at a given point? The formula of Alt, Caffarelli and Friedman, which gives its bound, has the weight `1/|x-z|` that an estimate at the point `z` needs.
