@@ -6224,6 +6224,7 @@ import GroupApproximation.Growth.Corner.Speed
 import GroupApproximation.Growth.Corner.Statement
 import GroupApproximation.Growth.Frame.Defs
 import GroupApproximation.Growth.Frame.Statement
+import GroupApproximation.Growth.Frame.Tidy
 import GroupApproximation.Growth.Rings.Adjoint
 import GroupApproximation.Growth.Rings.BoxAdjoint
 import GroupApproximation.Growth.Rings.Defs
