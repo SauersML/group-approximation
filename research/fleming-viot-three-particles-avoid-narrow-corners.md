@@ -10,7 +10,7 @@ distinct_from:
   fleming-viot-enough-particles-never-break-down: "that page is about large numbers of particles; this page is about three"
 ---
 
-**In plain words.** Three particles wander at random in a flat room with straight walls. When one touches the wall it dies, and at the same moment one of the other two, chosen at random, splits in two. If infinitely many deaths happened in a finite time, all three would have to run into one corner together. **They never do that at a corner that is narrow enough.** How narrow, the proof does not say. For wider corners, and so for the plane as a whole, the question stays open.
+**In plain words.** Three particles wander at random in a flat room with straight walls. When one touches the wall it dies, and at the same moment one of the other two, chosen at random, splits in two. If infinitely many deaths happened in a finite time, all three would have to run into one corner together. **They never do that at a corner that is narrow enough.** How narrow, the proof does not say. Corners that are wide enough were settled before, see `fleming-viot-particles-in-plane-lipschitz-domains`. For the corners in between, and so for the plane as a whole, the question stays open.
 
 ## The statement
 
@@ -28,7 +28,7 @@ The proof is the page `fleming-viot-three-particles-avoid-narrow-corners-proof`.
 
 ## What is not shown
 
-* Every polygon has corners that are not narrow. So this settles no polygon.
+* The theorem says nothing about corners of opening `α_0` or more. What was known before about wide corners is on the page `fleming-viot-particles-in-plane-lipschitz-domains`.
 * The proof gives no value for `α_0`.
 * For `N ≥ 4` we cannot prove that `S̄_N` is positive. With short chains in place of the Brownian motion, floating point gives a positive number for each of the ten values of `N` tried between 4 and 30 (`speed.log` in the folder named below). That is a test, not a proof.
 
