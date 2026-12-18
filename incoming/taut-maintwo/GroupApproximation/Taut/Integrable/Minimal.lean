@@ -88,6 +88,7 @@ end
 variable [Countable H] {μ : Measure X} [IsProbabilityMeasure μ] [SMulInvariantMeasure G X μ]
   {q δ : ℝ}
 
+omit [IsProbabilityMeasure μ] in
 /-- Along a sequence of sections that improve by at least the distance travelled there is a limit
 with the same property. -/
 theorem exists_limit_section (hsys : IsSystem S T c) (hq0 : 0 < q) (hq1 : q ≤ 1) (hδ : 0 < δ)

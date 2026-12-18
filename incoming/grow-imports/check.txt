@@ -1,0 +1,15 @@
+# grow-imports, 2026-12-18T02:14Z: Growth: single Mathlib imports, only import lines change
+GroupApproximation.Growth.Analytic.Main
+GroupApproximation.Growth.Exact.BoxOrder
+GroupApproximation.Growth.Exact.Joint
+GroupApproximation.Growth.Exact.SameLaw
+GroupApproximation.Growth.Exact.Steps
+GroupApproximation.Growth.Frame.MainLower
+GroupApproximation.Growth.Frame.MainUpper
+GroupApproximation.Growth.Law.Paths
+GroupApproximation.Growth.Variance.Main
+GroupApproximation.Growth.Window.RuleFront
+GroupApproximation.Growth.Words.Main
+GrowthGivenExclusion.AnyStartMain
+GrowthGivenExclusion.OneParameter
+GrowthGivenExclusion

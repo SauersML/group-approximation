@@ -181,7 +181,7 @@ theorem exists_better (hsys : IsSystem S T c) (hδ : IsFourPointHyperbolic T δ)
     (hqle : q ≤ 1) {z o : X → H} (hz : HasLevels z) (ho : HasLevels o)
     (hzi : Integrable (fun x => (disp S T c z x : ℝ) ^ q) μ) {l R : ℕ} (hl : 1 ≤ l) (hR : 1 ≤ R)
     {lam τ ε C₀ : ℝ} (hlam : lam = 8 * l) (hτ0 : 0 < τ) (hτ1 : τ ≤ 1 / 4) (hε : 0 < ε)
-    (hC₀ : 0 ≤ C₀) (hδτ : 4 * δ ≤ τ * lam) (hzε : μ.real {x | lam < disp S T c z x} = ε)
+    (hδτ : 4 * δ ≤ τ * lam) (hzε : μ.real {x | lam < disp S T c z x} = ε)
     (hoτ : μ.real {x | τ * lam < disp S T c o x} ≤ τ * ε)
     (hzo : μ.real {x | lam / 16 < wordDist T (o x) (z x)} ≤ C₀ * ε)
     (hfar : μ.real {x | R * lam < wordDist T (o x) (z x)} ≤ ε / (4 * (S.card + 1))) :
@@ -492,7 +492,7 @@ theorem exists_not_tame (hsys : IsSystem S T c) (hδ : IsFourPointHyperbolic T �
       exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right hττ₁ hlam0.le) hx)
     ho2'
   obtain ⟨w, hw, hwi, hdi, hcost, hgain⟩ := exists_better hsys hδ hq0 hqle hz ho hzi hl1 hR1 hlam
-    hτ0 hτ4 hε0 hC₀0 hk4 (by rw [hε]; rfl) ho1 ho2' hfar
+    hτ0 hτ4 hε0 hk4 (by rw [hε]; rfl) ho1 ho2' hfar
   have h4 := hmin w hw hwi hdi
   have hy : 0 < ((2 : ℝ) ^ k) ^ q * ε := by positivity
   have h5 : δ₀ * ∫ x, (wordDist T (z x) (w x) : ℝ) ^ q ∂μ ≤ ((2 : ℝ) ^ k) ^ q * ε * (g / 8) := by
