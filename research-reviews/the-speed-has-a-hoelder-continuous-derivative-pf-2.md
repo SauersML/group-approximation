@@ -21,9 +21,18 @@ Right at every slope and with one exponent, `γ = log(1+η)/log K`. One sentence
 
 ## Added when this review was put on main
 
-All of this is in the text on main. The text was put together anew after both readings. The versions on main are listed below; they are not the version that was read.
+All of this is in the text on main. The text was put together anew after both readings.
+
+## Second reading, of the final text of the proof (17 December 2026)
+
+**Correct, with one definition to change.** By the same reader, line by line, by hand, given the pages it quotes. *This one was not independent of the first review, which lay open.*
+* "Tiny" was said to mean below every power of `T`. The path formula, with a fixed `C` in `β`, gives only `T^(-10)`. That is enough, since a tiny probability only meets second moments of size at most `CT²`. *Changed.*
+* The choice of the worst scale, the tails on the left and the mean of what is lost there: correct.
+* Half sentences, on which nothing depends: `H` may be taken as an interval; `K^(3/2)` for `K` in one use of (2); the tilt `δ` for very large `z`; a slightly larger compact set in the corollary. *Added.*
+
+The versions on main are listed below. The second reading was of the final text before these last changes.
 
 ## Names and versions on main
 
-- `the-speed-has-a-hoelder-continuous-derivative`: sha256 `eb2d1dd305ffc0cad924faa5dd64073e900aff395b76faad485bc1851c7d2b09`
-- `the-speed-has-a-hoelder-continuous-derivative-pf`: sha256 `180d16760e99a8cc4512c9d3301f4c5c3f1ef6e7130ed08159e02ba46e50d963`
+- `the-speed-has-a-hoelder-continuous-derivative`: sha256 `3cb8b16b61401074e23fb00a111e891f3636e96dbfabdc52bc9f21b52b45d834`
+- `the-speed-has-a-hoelder-continuous-derivative-pf`: sha256 `2a30c47fffde09a624d3129e4f4cbab095a1fb8b69f52790dcb32e083cbdfe09`

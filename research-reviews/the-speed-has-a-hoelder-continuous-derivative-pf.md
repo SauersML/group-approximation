@@ -37,5 +37,7 @@ All four points are in the text on main. The text was put together anew after bo
 
 ## Names and versions on main
 
-- `the-speed-has-a-hoelder-continuous-derivative`: sha256 `eb2d1dd305ffc0cad924faa5dd64073e900aff395b76faad485bc1851c7d2b09`
-- `the-speed-has-a-hoelder-continuous-derivative-pf`: sha256 `180d16760e99a8cc4512c9d3301f4c5c3f1ef6e7130ed08159e02ba46e50d963`
+- `the-speed-has-a-hoelder-continuous-derivative`: sha256 `3cb8b16b61401074e23fb00a111e891f3636e96dbfabdc52bc9f21b52b45d834`
+- `the-speed-has-a-hoelder-continuous-derivative-pf`: sha256 `2a30c47fffde09a624d3129e4f4cbab095a1fb8b69f52790dcb32e083cbdfe09`
+
+Later on 17 December 2026 one definition in the proof was changed ("tiny" now means at most `C T^(-10)`), four half sentences were added, and the status lines of both pages were changed. This reviewer has not read these changes.
