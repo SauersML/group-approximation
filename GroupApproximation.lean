@@ -7811,9 +7811,11 @@ import GroupApproximation.Taut.Bary.Smooth
 import GroupApproximation.Taut.Bary.Statement
 import GroupApproximation.Taut.Bary.Unique
 import GroupApproximation.Taut.Boundary.Atoms
+import GroupApproximation.Taut.Boundary.Axis
 import GroupApproximation.Taut.Boundary.Coupling
 import GroupApproximation.Taut.Boundary.Domain
 import GroupApproximation.Taut.Boundary.Ergodic
+import GroupApproximation.Taut.Boundary.Gauge
 import GroupApproximation.Taut.Boundary.Main
 import GroupApproximation.Taut.Boundary.OneGroup
 import GroupApproximation.Taut.Boundary.Pairs
