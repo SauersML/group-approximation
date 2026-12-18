@@ -8305,6 +8305,7 @@ import GroupApproximation.KExclusion.Price.Lower
 import GroupApproximation.KExclusion.Price.Mean
 import GroupApproximation.KExclusion.Price.Meet
 import GroupApproximation.KExclusion.Price.Merge
+import GroupApproximation.KExclusion.Price.Mirror
 import GroupApproximation.KExclusion.Price.Moments
 import GroupApproximation.KExclusion.Price.Monge
 import GroupApproximation.KExclusion.Price.Near
@@ -8317,6 +8318,7 @@ import GroupApproximation.KExclusion.Price.Regions
 import GroupApproximation.KExclusion.Price.Resample
 import GroupApproximation.KExclusion.Price.RoughRows
 import GroupApproximation.KExclusion.Price.Rows
+import GroupApproximation.KExclusion.Price.RowsGrow
 import GroupApproximation.KExclusion.Price.Rule
 import GroupApproximation.KExclusion.Price.Scale
 import GroupApproximation.KExclusion.Price.Serving

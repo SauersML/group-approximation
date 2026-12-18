@@ -1,9 +1,0 @@
-# krows, 2026-12-18T11:03Z: K-exclusion: the flux in the mirror, and rough rows from a growing variance
-GroupApproximation.KExclusion.Price.Grows GroupApproximation.KExclusion.Price.VarianceGrows
-GroupApproximation.KExclusion.Price.RowsGrow GroupApproximation.KExclusion.Price.add_steps_le GroupApproximation.KExclusion.Price.VarianceGrows.roughRows
-GroupApproximation.KExclusion.Price.SizeDown GroupApproximation.KExclusion.Price.HeightsArePrices.exists_size_ge
-GroupApproximation.KExclusion.Price.Corner GroupApproximation.KExclusion.Price.HeightsArePrices.cone_of_corner
-GroupApproximation.KExclusion.Price.Mean GroupApproximation.KExclusion.Price.HeightsArePrices.typicalPrices
-GroupApproximation.KExclusion.Price.Rate GroupApproximation.KExclusion.Price.tendsto_typical
-GroupApproximation.KExclusion.Price.Typical GroupApproximation.KExclusion.Price.HeightsArePrices.typical_eq
-GroupApproximation.KExclusion.Price.Mirror GroupApproximation.KExclusion.Price.typical_mirror GroupApproximation.KExclusion.Price.speed_mirror GroupApproximation.KExclusion.Price.not_differentiableAt_mirror
