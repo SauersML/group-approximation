@@ -114,6 +114,10 @@ For narrow wedges. Three particles on an interval, with sites that get denser to
 
 Run: `python3 frozen.py` (needs numpy). Not run yet.
 
+## `remainder.c`
+
+How large the error term in attempt 15 on the plane page may be, in the limit of narrow wedges; floating point at single states, no proof; 4 seconds. Output: `remainder.log`.
+
 ## Other programs
 
 `lottery.py`, `positivity.py`, `relform.py` and `supersolution.py` have not been run yet. Their first lines say what they test. `positivity.py` needs sympy and `relform.py` needs mpmath.
