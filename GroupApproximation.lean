@@ -8018,6 +8018,7 @@ import GroupApproximation.Taut.Cusp.Cover
 import GroupApproximation.Taut.Cusp.Decay
 import GroupApproximation.Taut.Cusp.Deep
 import GroupApproximation.Taut.Cusp.Exit
+import GroupApproximation.Taut.Cusp.Fixed
 import GroupApproximation.Taut.Cusp.Frame
 import GroupApproximation.Taut.Cusp.Kernel
 import GroupApproximation.Taut.Cusp.Lattice
@@ -8031,9 +8032,11 @@ import GroupApproximation.Taut.Cusp.PlaneHoro
 import GroupApproximation.Taut.Cusp.PlaneNet
 import GroupApproximation.Taut.Cusp.PlaneRep
 import GroupApproximation.Taut.Cusp.PlaneShear
+import GroupApproximation.Taut.Cusp.Quaternionic
 import GroupApproximation.Taut.Cusp.RankOne
 import GroupApproximation.Taut.Cusp.Selberg
 import GroupApproximation.Taut.Cusp.Small
+import GroupApproximation.Taut.Cusp.Statement
 import GroupApproximation.Taut.Cusp.Thick
 import GroupApproximation.Taut.Cusp.Torsion
 import GroupApproximation.Taut.Deform.Bound
