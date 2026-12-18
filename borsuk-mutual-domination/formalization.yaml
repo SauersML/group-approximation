@@ -6,27 +6,41 @@ project:
     Two finite polyhedra that homotopy dominate each other and are not homotopy equivalent
     (Borsuk's question of 1967)
   description: >-
-    A space X homotopy dominates a space Y if there are maps Y -> X -> Y whose composite is homotopic to
-    the identity. K. Borsuk asked in 1967 (Theory of Retracts, Chapter IX, Problem (12.7), as quoted by D.
-    Kolodziejczyk in 2018): "Is it true that two ANR's homotopy dominating each other have the same
-    homotopy type?" The answer is no: there are two finite connected polyhedra of dimension two that
-    dominate each other and are not homotopy equivalent. In dimension one the answer is yes. M. Moron
-    asked for a polyhedron that dominates a sequence of polyhedra in which each one dominates the next one
-    and has another homotopy type (published by J. M. Sanjurjo in Open Problems in Topology II, 2007,
-    Problem 1436). The answer yes follows: two such polyhedra, taken in turn, are such a sequence. A third
-    result is a polyhedron of dimension two that dominates itself by a map that is not injective on the
-    fundamental group, and so is not a homotopy equivalence. Whether there is a self-domination that is
-    not a homotopy equivalence was asked by D. Kolodziejczyk and answered before us by A. Henriksson (26
-    November 2026), in dimension four and by a map that is an isomorphism on the fundamental group. The
-    proof starts from a finitely presented group G, not trivial, that is isomorphic to its own square, and
-    from the group U = (G * Z) x| G, where the second G acts on the first one by conjugation. U and U x G
-    are retracts of each other and not isomorphic. As the first two homology groups of G vanish, finite
-    complexes for the two groups dominate each other once spheres are added. The way through groups was
-    proposed by R. Komendarczyk, S. Kwasik and W. Rosicki in 2014. Pairs of finitely presented groups that
-    are retracts of each other and not isomorphic were known before, since 30 November 2026. No earlier
-    answer to Borsuk's question for polyhedra or compact ANRs was found. The formal proof uses Mathlib and
-    Lean's three standard axioms only. AI agents, directed by Sauers, found the argument and wrote the
-    Lean proof and all text, this abstract included. No human expert has reviewed this work.
+    A space X homotopy dominates a space Y if there are maps Y -> X -> Y whose
+    composite is homotopic to the identity. K. Borsuk asked in 1967 (Theory of
+    Retracts, Chapter IX, Problem (12.7), as quoted by D. Kolodziejczyk in
+    2018): "Is it true that two ANR's homotopy dominating each other have the
+    same homotopy type?" ANRs are absolute neighbourhood retracts. They are
+    compact in that paper and here, and finite polyhedra are among them. For
+    ANRs that are not compact T. E. Stewart gave the answer no in 1958. For
+    compact ones it is no, too: there are two finite connected polyhedra of dimension at
+    most two that dominate each other and are not homotopy equivalent. In
+    dimension one the answer is yes; this is quoted, not proved here. M. Moron
+    asked for a polyhedron that dominates a sequence of polyhedra in which
+    each one dominates the next one and has another homotopy type (published
+    by J. M. Sanjurjo in Open Problems in Topology II, 2007, Problem 1436).
+    The answer yes follows: two such polyhedra, taken in turn, are such a
+    sequence, with only two homotopy types in it. A third result is a
+    polyhedron of dimension at most two that dominates itself by a map that is
+    not injective on the fundamental group, and so is not a homotopy
+    equivalence. Whether there is a self-domination that is not a homotopy
+    equivalence was asked by D. Kolodziejczyk and answered before us by A.
+    Henriksson (26 November 2026), in dimension four and by a map that is an
+    isomorphism on the fundamental group. Four theorems are compared: the two
+    polyhedra, the answer no for compact ANRs, the self-domination, and the
+    sequence. The proof starts from a finitely presented group G, not trivial,
+    that is isomorphic to its own square, and from the group U = (G * Z) x| G,
+    where the second G acts on the first one by conjugation and fixes Z. U and
+    U x G are retracts of each other and not isomorphic. As the first two
+    homology groups of G vanish, finite complexes for the two groups dominate
+    each other once spheres are added. The way through groups was proposed by
+    R. Komendarczyk, S. Kwasik and W. Rosicki in 2014. Pairs of finitely
+    presented groups that are retracts of each other and not isomorphic were
+    known before, since 30 November 2026. No earlier answer to Borsuk's
+    question for polyhedra or compact ANRs was found. The formal proof uses
+    Mathlib and Lean's three standard axioms only. AI agents, directed by
+    Sauers, found the argument and wrote the Lean proof and all text, this
+    abstract included. No human expert has reviewed this work.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
