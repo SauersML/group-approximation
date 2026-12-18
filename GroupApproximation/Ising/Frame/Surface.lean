@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.GroupsOfWalls
 import GroupApproximation.Ising.Frame.Laws
 

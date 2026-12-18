@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Data.List.GetD
 import GroupApproximation.Ising.PathGlue
 import GroupApproximation.Ising.Pieces
 import GroupApproximation.Ising.Slide

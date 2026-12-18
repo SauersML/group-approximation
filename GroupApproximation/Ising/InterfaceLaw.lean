@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Field
 import GroupApproximation.Ising.Crossing
 
 /-!

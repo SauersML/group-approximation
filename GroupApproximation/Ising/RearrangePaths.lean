@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.CappedGroups
 import GroupApproximation.Ising.Frame.Paths
 import GroupApproximation.Ising.GroupsOfWalls

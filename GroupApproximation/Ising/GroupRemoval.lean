@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Gain
 import GroupApproximation.Ising.GroupCount
 import GroupApproximation.Ising.GroupFamilies

@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Matrix.Spectrum
 import GroupApproximation.MarkovChain.Semigroup
 
 /-!

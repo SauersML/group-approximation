@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Data.Pi.Interval
 import GroupApproximation.ClusterExpansion.LinkedSets
 
 /-!

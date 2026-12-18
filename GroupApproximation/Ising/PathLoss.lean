@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.GroupCount
 import GroupApproximation.Ising.PathMass
 import GroupApproximation.Ising.TypicalInterfaces

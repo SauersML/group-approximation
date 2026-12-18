@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Groups
 import GroupApproximation.MarkovChain.BirthDeath
 

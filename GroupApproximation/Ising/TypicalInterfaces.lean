@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.GroupFamilies
 import GroupApproximation.Ising.Typical
 import GroupApproximation.Ising.TypicalCells

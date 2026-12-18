@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.GroupHeights
 import GroupApproximation.Ising.HeightByGroups
 import GroupApproximation.Ising.InterfacesRelax

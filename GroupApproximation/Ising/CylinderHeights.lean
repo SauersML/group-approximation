@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Cylinder
 import GroupApproximation.Ising.GroupRemoval
 import GroupApproximation.Ising.MassForm

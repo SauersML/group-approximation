@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Grid
 import GroupApproximation.Ising.GroupsOfWalls
 

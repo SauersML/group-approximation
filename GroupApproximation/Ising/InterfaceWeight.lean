@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Bubbles
 import GroupApproximation.Ising.FarClusters
 

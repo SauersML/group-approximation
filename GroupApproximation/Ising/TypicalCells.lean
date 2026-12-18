@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Tactic.Positivity
 
 /-!
 # What is seen from a cell of `ℤ^k`

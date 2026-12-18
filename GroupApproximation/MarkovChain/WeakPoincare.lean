@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import GroupApproximation.MarkovChain.TotalVariation
 
 /-!

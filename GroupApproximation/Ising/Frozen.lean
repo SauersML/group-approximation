@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Combinatorics.SetFamily.FourFunctions
 import GroupApproximation.Ising.InterfaceLaw
 
 /-!

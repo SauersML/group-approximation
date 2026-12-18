@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Frame.Paths
 import GroupApproximation.Ising.GroupLoad
 import GroupApproximation.Ising.GroupRemoval

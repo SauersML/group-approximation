@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.ClusterExpansion.LinkedSets
 import GroupApproximation.Ising.Walls.Connected
 import GroupApproximation.Ising.Walls.Decompose

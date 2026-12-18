@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Frame.Surface
 import GroupApproximation.Ising.InterfaceWeight
 

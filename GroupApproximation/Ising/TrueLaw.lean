@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Frozen
 import GroupApproximation.Ising.FarClusters
 

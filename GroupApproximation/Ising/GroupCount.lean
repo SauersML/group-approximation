@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Columns
 import GroupApproximation.Ising.GroupGas
 import GroupApproximation.Ising.GroupsOfWalls

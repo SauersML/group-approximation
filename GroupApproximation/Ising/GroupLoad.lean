@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.GroupCount
 import GroupApproximation.Ising.GroupSetting
 import GroupApproximation.Ising.TypicalInterfaces

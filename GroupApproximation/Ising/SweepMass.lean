@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.PathMass
 import GroupApproximation.Ising.SweepPaths
 

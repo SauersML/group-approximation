@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Analysis.Complex.Exponential
 
 /-!
 # Families of parts that can be removed one at a time

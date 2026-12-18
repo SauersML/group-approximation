@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Contours
 import GroupApproximation.MarkovChain.Attractive
 import GroupApproximation.MarkovChain.WeakPoincare

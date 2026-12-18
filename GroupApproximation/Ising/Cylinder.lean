@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Frame.Region
 import GroupApproximation.Ising.Gain
 import GroupApproximation.Ising.Peel

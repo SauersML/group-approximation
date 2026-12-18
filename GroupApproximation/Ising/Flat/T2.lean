@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.CylinderHeights
 import GroupApproximation.Ising.Flat.FromPaths
 import GroupApproximation.Ising.Frame.Region

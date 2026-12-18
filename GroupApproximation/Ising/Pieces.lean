@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Contours
 import GroupApproximation.Ising.Stack
 

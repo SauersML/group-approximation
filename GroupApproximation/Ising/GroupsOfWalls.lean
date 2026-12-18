@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Groups
 import GroupApproximation.Ising.Walls.Compose
 import GroupApproximation.Ising.Walls.Count

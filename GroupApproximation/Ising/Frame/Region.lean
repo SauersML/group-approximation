@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.TrueLaw
 import GroupApproximation.Ising.Frame.Surface
 

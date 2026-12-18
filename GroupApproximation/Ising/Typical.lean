@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Analysis.Complex.Exponential
 
 /-!
 # Typical families of groups

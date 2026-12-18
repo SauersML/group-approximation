@@ -1,4 +1,3 @@
-import Mathlib
 import GroupApproximation.Ising.Compare
 import GroupApproximation.Ising.InterfaceWeight
 import GroupApproximation.Ising.TypicalCells

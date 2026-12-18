@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Chebyshev
 import GroupApproximation.MarkovChain.Moves
 
 /-!
@@ -5,10 +6,10 @@ import GroupApproximation.MarkovChain.Moves
 
 Let a chain be given by moves `T x u` with the rates `c x u`, and let `P` be a finite set of larger
 jumps.  Suppose that each jump `p` is composed of at most `k` moves, that its weight `m p` is at
-most `B` times the weight of each move on the way, and that no move is used more than `N` times in
-total.  Then the energy of the jumps is at most `k * B * N` times the energy of the chain
-(`sum_jumps_le`).  This is the method of canonical paths of M. Jerrum and A. Sinclair, in the form
-of P. Diaconis and L. Saloff-Coste.
+most `B` times the weight of each move on the way, and that no move from a given state is used more
+than `N` times in total.  Then the energy of the jumps is at most `k * B * N` times the energy of
+the chain (`sum_jumps_le`).  This is the method of canonical paths of M. Jerrum and A. Sinclair, in
+the form of P. Diaconis and L. Saloff-Coste.
 -/
 
 set_option autoImplicit false
