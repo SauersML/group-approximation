@@ -4,6 +4,8 @@ id: pbh-amalgams-over-centralizer-separated-edges
 kind: claim
 title: An amalgam or HNN extension lies in the permutational Boone--Higman class as soon as some B_A group contains its vertex groups with the edge cut out by a centralizer-realized subgroup; injectivity is free
 distinct_from:
+  pbh-closed-under-finite-edge-graphs-of-groups: that is the closure for finite edge groups, with no hypothesis on an overgroup; it is known through the Boone--Higman theorem, and this page is an elementary criterion.
+  pbh-class-closed-under-centralizer-amalgams: that is the case where the second factor is the centralizer times a new group, and it needs no overgroup as a hypothesis.
   pbh-class-closed-under-common-retract-amalgams: that needs the edge group to be a retract of both vertex groups; this needs no retraction on either side, only a common B_A overgroup and a separating subgroup that is a centralizer in some B_A overgroup.
   free-permutational-products-preserve-pbh: its Parts 4 and 5 are the case of a finite edge group, where the separating subgroup can be the edge group itself; this allows infinite edge groups and separating subgroups larger than the edge.
   pbh-coset-wreaths-iff-identity-edge-hnns: that is the equivalence of lamplighters, identity-edge HNN extensions and centralizer realization for one subgroup; this uses its (e) ⟹ (d) direction as an engine to embed arbitrary amalgams and HNN extensions.

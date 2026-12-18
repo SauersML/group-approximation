@@ -4,6 +4,8 @@ id: bs13-embeds-in-brin-thompson-3v
 kind: claim
 title: The Baumslag-Solitar group BS(1,3) embeds in the Brin-Thompson group 3V
 distinct_from:
+  bs1m-embeds-in-3v-for-every-odd-m: that has BS(1,m) for every odd m, by another machine for each m; this is m = 3.
+  bs-1-m-embeds-in-brin-thompson-3v-for-odd-m: that has BS(1,m) for every odd m, by another machine for each m; this is m = 3.
   bs12-embeds-in-brin-thompson-2v: that asks for BS(1,2) (an element conjugate to its square) in some nV; this is BS(1,3) in 3V.
   bs-1-n-does-not-embed-in-thompson-v: that excludes every BS(1,n), n >= 2, from V; this puts BS(1,3) in 3V.
   renormalizable-thompson-elements-give-baumslag-solitar: that is the general criterion; this is its first instance.

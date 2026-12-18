@@ -4,6 +4,7 @@ id: permutational-boone-higman-iff-full-cantor-hosts
 kind: claim
 title: Permutational Boone--Higman is equivalent to embedding every decidable group in a finitely presented full group of Cantor homeomorphisms with clopen-transitive local maps
 distinct_from:
+  permutational-boone-higman-iff-dense-cantor-actors: that drops fullness and asks for density and finitely generated clopen stabilizers instead. Both are equivalent to the permutational conjecture, so to each other.
   permutational-boone-higman-conjecture: that is the conjecture itself, stated for type (A) actions on abstract sets; this proves it equivalent to a statement about finitely presented full groups of Cantor homeomorphisms, with no set action and no pair-orbit condition in the hypothesis.
   permutational-boone-higman-iff-finitary-alternating-hosts: that is the finitary equivalence, with hosts containing the finitary alternating group of the set acted on; this is the Cantor equivalence, with full clopen-transitive hosts, and the two together show the three host classes coincide.
   fp-clopen-transitive-full-cantor-groups-have-type-a-actions: that is the one-group criterion, the backward direction here; this adds the converse, namely that the canonical permutational host is already full and clopen transitive, so the equivalence is exact.

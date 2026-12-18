@@ -4,6 +4,7 @@ id: pbh-closed-under-finite-edge-graphs-of-groups
 kind: claim
 title: The permutational Boone--Higman class is closed under fundamental groups of finite graphs of groups with finite edge groups
 distinct_from:
+  pbh-amalgams-over-centralizer-separated-edges: that is an elementary criterion for infinite edge groups as well, but it asks for a common overgroup in the class.
   pbh-finite-edge-closure-equivalences: that proves this closure is equivalent to four other forms (finite amalgams, finite HNN, conjugacy realization, the involutive swap of A x A); this is the closure itself.
   finite-edge-graphs-of-full-cantor-subgroups-lie-in-b-a: that is the case where the vertex groups sit in one full Cantor host with matching edge strata; this asks for all vertex groups in B_A.
   aut-free-groups-satisfy-permutational-boone-higman: that imports closure under free products (trivial edge groups); this asks for finite edge groups.

@@ -4,7 +4,7 @@ id: mixed-identities-encode-normal-closure-commutation
 kind: claim
 title: The mixed identity [x c x^-1, d] holds in G exactly when the normal closures of c and d commute, so a finitely presented group with solvable word problem and undecidable normal-closure commutation would answer MathOverflow 412219 negatively
 distinct_from:
-  e-of-finitely-presented-group-is-recursively-presented: that is the open MO 412219 question and its reformulation E(G) = (G*Z)/J_1(G); this identifies an explicit two-parameter family inside J_1(G) and reduces a negative answer to one decision problem.
+  e-of-finitely-presented-group-is-recursively-presented: that is the claim behind MO 412219, which has turned out to be false; this identifies an explicit two-parameter family inside J_1(G) and reduces a negative answer to one decision problem.
   bffhz-q33-is-normal-finite-generation-of-mixed-identities: that concerns finite normal generation of J_k(G); this concerns decidability of J_1(G).
 ---
 
@@ -18,8 +18,8 @@ For a group `G` and `c, d ∈ G`, write `N_c` and `N_d` for their normal closure
    - Conjugating by `b`, this gives `[b a c a^{-1} b^{-1}, b d b^{-1}] = 1` for all `a, b`. So every conjugate
      of `c` commutes with every conjugate of `d`, and hence `N_c` and `N_d` commute elementwise.
    - The converse is immediate. ∎
-2. **Reduction for MO 412219.** Let `G` be finitely presented with solvable word problem. By item 2 of
-   `e-of-finitely-presented-group-is-recursively-presented`, `E(G)` is recursively presented if and only if
+2. **Reduction for MO 412219.** Let `G` be finitely presented with solvable word problem. By item 3 of
+   `e-of-g-is-g-free-z-modulo-one-variable-identities`, `E(G)` is recursively presented if and only if
    `J_1(G)` is decidable. Item 1 is a computable many-one reduction from normal-closure commutation to `J_1(G)`.
    So if the problem "given words `c, d`, decide whether `[N_c, N_d] = 1`" is undecidable in `G`, then `E(G)` is
    not recursively presented. That would answer MO 412219 negatively.

@@ -4,6 +4,7 @@ id: amir-lazarovich-simple-lattices-have-torsion
 kind: claim
 title: The finitely presented simple lattices of Amir–Lazarovich in T_c × X_{O_d} are exactly the index-4 colour-preserving subgroups, so they contain involutions and have infinite cohomological dimension
 distinct_from:
+  amir-lazarovich-simple-lattice-has-torsion-iff-index-four: that reduces the question of torsion to the index of the simple lattice; this answers it.
   amir-lazarovich-lattice-torsion-is-square-diagonals: that reduces torsion-freeness of the simple lattice Λ to whether the square diagonals DD' survive in finite quotients of Λ'; this shows they never survive, so Λ = Λ'^+ and Λ has torsion.
   rsv-quaternionic-doubles-are-never-virtually-simple: that closes the Rungtanapirom–Stix–Vdovina route to Kourovka 21.46; this closes the Amir–Lazarovich route, for their explicit scaffolding.
 artifacts:

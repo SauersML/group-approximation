@@ -4,6 +4,7 @@ id: pbh-class-closed-under-centralizer-amalgams
 kind: claim
 title: The permutational Boone--Higman class is closed under amalgams M *_{C_M(F)} (C_M(F) x P) over centralizers of finite sets, in particular under extensions of centralizers
 distinct_from:
+  pbh-amalgams-over-centralizer-separated-edges: that allows any second factor inside a common overgroup in the class; here the second factor is C_M(F) x P, and no overgroup has to be given.
   pbh-class-closed-under-relative-holomorphs: that is closure under relative holomorphs and partial-conjugation mapping tori; this is closure under amalgams over centralizers, obtained as subgroups of relative holomorphs.
   aut-free-groups-satisfy-permutational-boone-higman: that imports closure under free products (BFFHZ Corollary F); this is closure under amalgamation along a centralizer, with the new factor commuting with that centralizer.
   bh-class-decidable-amalgams-from-free-products-and-hnn: that derives amalgam permanence of the full Boone--Higman class from two open premises; this is unconditional for the permutational class, for the special edge groups that are centralizers of finite sets.

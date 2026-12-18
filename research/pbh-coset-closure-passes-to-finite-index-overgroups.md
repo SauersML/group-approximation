@@ -4,6 +4,7 @@ id: pbh-coset-closure-passes-to-finite-index-overgroups
 kind: claim
 title: The coset conditions of the permutational class pass from a finite-index subgroup to the whole group, so every virtual retract gives coset lamplighters and identity-edge HNN extensions in B_A
 distinct_from:
+  pbh-coset-wreath-subgroups-closure-properties: part 2 there is the same statement, proved independently at about the same time; it also has finite-index overgroups of C inside G and preimages, and this page has more on virtual retracts.
   pbh-coset-wreaths-iff-identity-edge-hnns: that proves the equivalence of the coset conditions (a)-(e) for one pair (G, C); this shows the conditions for (G, C) follow from the conditions for (H, C) with H of finite index in G.
   free-group-coset-wreaths-satisfy-pbh: that proves the conditions from a normal finite-index N with N ∩ C a retract of N and notes that plain virtual retracts are not enough for its argument; this removes the normality requirement, so plain virtual retracts suffice.
   pbh-closed-under-decidable-permutational-wreaths: that is the open closure for all decidable stabilizers; this settles it for every stabilizer that is a virtual retract.

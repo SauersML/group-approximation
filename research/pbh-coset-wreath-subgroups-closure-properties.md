@@ -4,6 +4,8 @@ id: pbh-coset-wreath-subgroups-closure-properties
 kind: claim
 title: The subgroups satisfying the coset-wreath conditions (a)-(e) are closed under finite-index overgroups inside G, under passage from finite-index subgroups of G, and under preimages along homomorphisms to B_A groups
 distinct_from:
+  pbh-coset-condition-passes-to-finite-index-overgroups: that has part 1 of this page and the set-stabilizer of finitely many cosets.
+  pbh-coset-closure-passes-to-finite-index-overgroups: that is part 2 of this page, proved independently at about the same time, with more on virtual retracts.
   pbh-coset-wreaths-iff-identity-edge-hnns: that proves the equivalence of (a)-(e) and lists finite subgroups, centralizers, retracts, fixed subgroups and finite intersections as sufficient; this adds three closure operations on the class of such subgroups.
   free-group-coset-wreaths-satisfy-pbh: that needs a normal finite-index subgroup N with N ∩ C a retract of N; part 2 here removes the normality, so plain virtual retracts suffice.
 artifacts:

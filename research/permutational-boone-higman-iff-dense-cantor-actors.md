@@ -4,6 +4,7 @@ id: permutational-boone-higman-iff-dense-cantor-actors
 kind: claim
 title: Permutational Boone–Higman holds exactly when every decidable input lies in a finitely presented dense subgroup of Homeo(Cantor) with finitely generated clopen stabilizers
 distinct_from:
+  permutational-boone-higman-iff-full-cantor-hosts: that asks for a full group with clopen-transitive local maps, where finite generation of the clopen stabilizers comes for free; this drops fullness and keeps the stabilizer condition. Both are equivalent to the permutational conjecture, so to each other.
   permutational-boone-higman-conjecture: that is the conjecture itself (every decidable input embeds in some type (A) actor, on some set); this proves it is equivalent to the same statement with the actor forced to act on one fixed homogeneous structure, the countable atomless Boolean algebra, densely in its automorphism group.
   fp-full-binary-cantor-groups-have-type-a-actions: that shows one sufficient source of dense Cantor actors (finitely presented full groups containing standard V); this states the two-sided equivalence, with no fullness hypothesis.
   fp-simple-highly-transitive-groups-satisfy-pbh: that is BFFHZ Theorem C (high transitivity / MIF of a finitely presented simple overgroup); this is a different normal form, oligomorphic on clopens rather than highly transitive on points, and it keeps the stabilizer condition explicit.

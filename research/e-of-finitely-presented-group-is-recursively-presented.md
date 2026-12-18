@@ -24,7 +24,7 @@ for finitely presented G?", read through the StackExchange API on 2026-09-18.
 
 > If G is finitely presented, does this imply that E(G) is recursively presented?
 
-**Reformulation (lane proof, elementary, not reviewed).** Consider the homomorphism
+**Reformulation (elementary; now a page of its own with a review, `e-of-g-is-g-free-z-modulo-one-variable-identities`).** Consider the homomorphism
 `G * <x> -> G^G` that sends `g` to `c_g` and `x` to the identity map. Its image is `E(G)`.
 Its kernel is `J_1(G) = {w : w(a) = 1 for all a in G}`, the one-variable mixed identities
 of `G`. Hence

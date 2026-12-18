@@ -6,7 +6,7 @@ title: If some type [A_2] action G on S has a nonrecursive kernel, then the fini
 distinct_from:
   some-a2-action-has-a-nonrecursive-kernel: that is the open existence claim (FFWZ Question 5.9, first part, negative direction); this shows it implies a negative answer to MO 412219 in the finitely presented case.
   mixed-identities-encode-normal-closure-commutation: that is the general encoding of normal-closure commutation as one-variable mixed identities; this applies it to lamp elements of a permutational wreath product, where commutation becomes membership in an action kernel.
-  e-of-finitely-presented-group-is-recursively-presented: that is the open MO 412219 claim; this is a conditional refutation of it.
+  e-of-finitely-presented-group-is-recursively-presented: that is the claim behind MO 412219, which is false by another example; this is a conditional refutation of it.
 ---
 
 **ESTABLISHED as an implication** (lane proof, elementary; not reviewed; no priority claimed). One input is
@@ -36,8 +36,8 @@ generated point stabilizers, finitely many orbits on `S × S`), with kernel `K` 
    - So `[N_c, N_d] = 1` iff `g ∈ K_O`, since `K_O` is normal.
 4. **The reduction.** By `mixed-identities-encode-normal-closure-commutation`,
    `[x δ_{s_0} x^{-1}, g] ∈ J_1(W)` iff `g ∈ K_O`. This is a computable many-one reduction of `K_O` to
-   `J_1(W)`. If `J_1(W)` were r.e., `K_O` would be r.e., contradicting step 2. By item 1 of
-   `e-of-finitely-presented-group-is-recursively-presented`, `E(W)` is recursively presented iff `J_1(W)` is
+   `J_1(W)`. If `J_1(W)` were r.e., `K_O` would be r.e., contradicting step 2. By item 2 of
+   `e-of-g-is-g-free-z-modulo-one-variable-identities`, `E(W)` is recursively presented iff `J_1(W)` is
    r.e. ∎
 
 **Reading.**

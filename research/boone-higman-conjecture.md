@@ -12,6 +12,7 @@ distinct_from:
   literal-word-problem-solvable: that computes the word problem of one specific group E built in this repository; this quantifies over all finitely generated groups with solvable word problem and asserts an envelope exists for each.
   novikov-boone-fp-group-undecidable-word-problem: that exhibits a finitely presented group whose word problem is undecidable, which is the other side of the same dividing line; this is about the groups on the decidable side and where they can be embedded.
 artifacts:
+  - research/artifacts/boone-higman-lessons-2026-12-17.md
   - research/artifacts/boone-higman-cairn-integration-2026-09-20.md
   - research/artifacts/padded-abstract-rn-manuscript-integration-2026-09-20.md
   - research/artifacts/polynomial-germ-unitriangular-manuscript-2026-09-20.md
@@ -67,6 +68,7 @@ algebraic envelopes and the Boone–Higman conjecture* of 23 September 2026
 - **What the older sections are.** Everything below was written while the conjecture was open in this graph. The routes,
   obstructions and restricted theorems keep their own value: explicit hosts, smaller hosts, and limits on particular methods.
   Where a sentence below calls the conjecture itself or its universal hypothesis open, read it as of its date.
+- **Looking for an explicit host?** Read [what to check first, and small things that failed](artifacts/boone-higman-lessons-2026-12-17.md).
 
 Open from the 1970s until 2026.  Belk--Bleak--Matucci--Zaremsky, arXiv:2306.16356,
 state the two-directional form: "A conjecture of Boone and Higman from the

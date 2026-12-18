@@ -78,12 +78,25 @@ total on genuine inputs, and this lemma provides such a machine for every decida
 **Consequence for `aanderaa-cohen-tower-subgroups-are-decidable` (213e9e339).** For a mortal machine, the halting
 set over **all** configurations is decidable: run from `p`, which terminates, and read the end state. This supplies
 the open hypothesis "`H_0(M)` recursive over all configurations for a machine compiled from a decider". It needs
-one condition: the modular-machine compilation must preserve mortality (next paragraph).
+one condition: the modular-machine compilation must preserve mortality.
 
-**What must still be checked.** The Aanderaa–Cohen / Simpson simulation of a Turing machine by a modular machine must
-send mortal machines to mortal modular machines. That requires every modular configuration `(α, β)` to decode to a
-Turing configuration, and every modular step to be a bounded number of Turing steps. This is recorded as a check
-for the seed-tower team; see `board/seed-tower.md`.
+**This condition holds**, see the next section.
+
+## The step to modular machines keeps mortality
+
+*Added on 17 December 2026, worked out by hand by an AI agent; no second agent has read this section. The coding is the usual one of Aanderaa and Cohen.*
+
+**Modular machines.** Fix `m`. A quadruple `(a, b, c, R)` sends `(um+a, vm+b)` to `(um²+c, v)`, and `(a, b, c, L)` sends it to `(u, vm²+c)`; here `0 ≤ a, b < m` and `0 ≤ c < m²`. For each pair `(a, b)` there is at most one quadruple. A pair of numbers stops if there is none for its last digits in base `m`. `H_0(M)` is the set of pairs from which `(0, 0)` is reached.
+
+**The coding.** Let `D` be the machine above, changed so that it clears the tape between the end markers before it accepts, and then stops in a state `q_+`. That is one more bounded sweep, so `D` stays mortal and correct. Code letters and states by different numbers below `m`, the blank by 0. A configuration with state `q`, scanned letter `a`, left tape `u` and right tape `v` (digits in base `m`, the cell next to the head is the last digit) has the two codes `(um+a, vm+q)` and `(um+q, vm+a)`. An instruction "write `a'`, go to state `q'`, move right" becomes the quadruples `(a, q, a'm+q', R)` and `(q, a, a'm+q', R)`, and with `L` for a move to the left. The result is again a code of the new configuration. So one Turing step is one modular step. Add the two *last steps* `(0, q_+, 0, R)` and `(q_+, 0, 0, R)`. They lead from the empty tape in the state `q_+` to `(0, 0)`, which stops, since 0 isn't a state. So for a code of a start configuration on `w`, `(0, 0)` is reached iff `w ∈ S`.
+
+**Claim.** This modular machine `M` stops from every pair in `N²`. So `H_0(M)` is decidable.
+
+*Proof.* A pair whose last digits aren't one letter and one state stops at once.
+- *Last steps.* Count the digits that are states, in both numbers together. A Turing step keeps this count, and a last step lowers it by one. So in each run there are only finitely many last steps.
+- *Turing steps.* Suppose from some time on there are only Turing steps, and infinitely many. Call every digit *junk* that isn't a letter, except the state at the head. If a junk digit is ever scanned, the last digits are a state and a digit that isn't a letter, and `M` stops. So no junk digit is ever scanned. Replace them all by 0: the steps stay the same, and we have an infinite run of `D` from a configuration with finitely many non-blank cells. This contradicts mortality.
+
+To decide `H_0(M)`, run `M` until it stops, and look whether it stopped at `(0, 0)`. ∎ (In pairs of integers a negative entry stays negative, so such pairs never reach `(0, 0)`.)
 
 ## Scope correction (2026-09-18, after `modular-machine-mortality-at-infinity-is-uniform`, d03fdfb06)
 

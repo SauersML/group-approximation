@@ -56,6 +56,15 @@ For **site conditions**, `U = Z({p}, a)` and `W = Z({q}, b)`, every such commuta
 - **Not claimed.** This does not show that `F(T)` is presented by bounded relators plus commutators, and it does not settle P2 or P2'. The overlapping, fibrewise relations are untouched.
 - **Where the cone-localized elements come from.** `τ_u(φ)` exists in `F(G_V × H)` for every global bisection `φ` of `H`, because `G_V` supplies the cone `[u]` and its complement as disjoint clopen pieces. Without the `V` factor (in `F(Λ ⋉ X)` alone) such partial translations need not exist. That is one precise sense in which the `V` factor makes presentations local.
 
+## Attempts on the relations that are left
+
+What is left are the fibrewise relations `[c_{Z(p,a)}(h), c_{Z(q,b)}(h)] = 1`: the same `h` in `V`, so the `V`-supports overlap, and `p`, `q` far apart. Two ways to get them from bounded relations failed. (Working notes of an AI agent of September 2026; written down here in December, not checked again.)
+
+1. **Moving one of the two away.** Conjugate by `c_W(σ)`, where `σ` swaps the cones `[0]` and `[1]`. This only turns the relation into another fibrewise relation, on `U ∩ W`. So the argument is circular.
+2. **Making it linear.** Look at an eigenspace of the image of `h` in a representation, and hope that the conditions act there as projections, as in the proof that finite presentation forces quantum rigidity. But the bounded relations only give the product `c_U(V) × c_{U^c}(V)` with the diagonal copy of `V` inside it, and no projection. Projections come from a special module such as `k[C_0]`, not from the group relations alone.
+
+*Not tried:* a rigidity theorem for groups instead of quantum families, which derives the far relations from the bounded ones by compactness of the fibre. A possible place for it is the group with the bounded relations only, acting on the module induced from `k[C_0]`.
+
 ## Lesson for general BH
 
 The `V` factor turns distance in the acting group into a local operation. Cone-localized translations move a condition's window anywhere while commuting with everything supported on other cones. So far-apart sites never obstruct finite presentation through elements with disjoint `V`-supports.

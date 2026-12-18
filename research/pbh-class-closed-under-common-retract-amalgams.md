@@ -4,6 +4,7 @@ id: pbh-class-closed-under-common-retract-amalgams
 kind: claim
 title: The permutational Boone--Higman class is closed under amalgams X *_C Y over a common retract C, under trees of groups with retract edge groups, and under equivariant graph products
 distinct_from:
+  pbh-amalgams-over-centralizer-separated-edges: that needs no retraction, only a common overgroup in the class in which a realized centralizer cuts out the edge group; this has no such hypothesis but needs the edge group to be a retract on both sides.
   pbh-class-closed-under-graph-products: that proves X *_C (C x K), where the second factor centralizes C, and graph products with no twisting; this allows any second factor Y that retracts onto C, so C may act nontrivially on the kernel on both sides, and graph products extended by a common group of vertex-wise automorphisms. That node's Scope lists the twisted case as not covered.
   pbh-class-closed-under-relative-holomorphs: that is closure under relative holomorphs of M * F_m and partial-conjugation mapping tori, with a free factor F_m added; this is closure under amalgamated products over retracts, and adds no free factor.
   boone-higman-type-a-class-closed-under-finite-extensions: that is closure under subgroups, finite direct products and finite-index overgroups; this is closure under amalgamated products over common retracts and over trees of such amalgams, which are infinite extensions.

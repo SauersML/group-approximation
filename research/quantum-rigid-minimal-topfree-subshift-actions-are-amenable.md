@@ -13,8 +13,9 @@ distinct_from:
 
 Inputs this claim recorded under the older schema (not a proof; they do not establish it): `quantum-rigid-subshifts-cluster-the-modifications-of-each-point`, `decidable-residually-finite-non-exact-group-exists`.
 
-**OPEN.** Posed by lane bh-star-b, 2026-09-18, as the adversarial form of (★′). No claim is made
-either way; the evidence is below. Partial results are in the section "Progress" at the end.
+**REFUTED** by `rigid-minimal-topfree-sft-with-non-amenable-point-stabilizer` (18 September 2026; see "Attempts"). What is
+still open is the weaker form (RA′) there: does such an action force the acting group to be exact? The text below was
+written while the claim was open. It was posed on 18 September 2026 as the adversarial form of (★′). The evidence is below. Partial results are in the section "Progress" at the end.
 
 ## Statement
 
