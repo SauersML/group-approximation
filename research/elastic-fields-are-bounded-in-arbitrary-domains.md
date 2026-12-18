@@ -43,7 +43,7 @@ V. Maz'ya, *Seventy Five (Thousand) Unsolved Problems in Analysis and Partial Di
 
 under the assumption `-0.194 < α < 1.524` (5.16), and continues: "Problem 42. Does (5.17) hold for an arbitrary domain Ω ⊂ R^3 without the assumption (5.16)?"
 
-Problem 42 asks whether (5.17) holds without (5.16). For `α_* <= α <= α^*` it does (the end points by the last line of Section 4 of the proof), for `1 < q < 3` and every `u` in `W_0^{1,2}(Ω)` with `Lu` in `L^p` and `∇u` in `L^q`; `C` depends on `α` and `q`. For `-1 < α < -0.90616...` it doesn't, by `unbounded-elastic-fields-for-alpha-near-minus-one`. For the other `α` the question stays open.
+Problem 42 asks whether (5.17) holds without (5.16). For `α_* <= α <= α^*` it does (the end points by the last line of Section 4 of the proof), for `1 < q < 3` and every `u` in `W_0^{1,2}(Ω)` with `Lu` in `L^p` and `∇u` in `L^q`; `C` depends on `α` and `q`. The text before the problem calls `C` a constant that depends only on `α`. In that sense, with one constant for all `q < 3`, the inequality holds for no `α` at all: smoothed versions of `log(1 + log(1/|x|))e`, cut off near the unit sphere, have bounded norms on the right side for `q = 3`, `p = 3/2`, but aren't bounded together. So we read the question with a constant that may depend on `q` too, and in this sense the answer is yes here. For `-1 < α < -0.90616...` it doesn't hold, by `unbounded-elastic-fields-for-alpha-near-minus-one`. For the other `α` the question stays open.
 
 For bounded `Ω` and `2 <= q < 3` this is the whole class `W_0^{1,q}(Ω)`. For `q < 2` we assume `u` in `W_0^{1,2}(Ω)`, because for `u` that is only in `W_0^{1,q}(Ω)` the inequality fails even for the Laplacian; the proof page has an example.
 
