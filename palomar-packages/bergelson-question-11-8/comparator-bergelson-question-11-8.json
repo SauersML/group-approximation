@@ -2,8 +2,7 @@
   "challenge_module": "BergelsonQuestion118.Challenge",
   "solution_module": "BergelsonQuestion118.Solution",
   "theorem_names": [
-    "BergelsonQuestion118.existsUnique_invariant_mean_of_group_ae",
-    "BergelsonQuestion118.existsUnique_two_sided_invariant_mean_of_group_ae"
+    "BergelsonQuestion118.exists_invariant_mean_both_sides"
   ],
   "permitted_axioms": [
     "propext",

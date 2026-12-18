@@ -125,7 +125,7 @@ theorem sum_through_le (hd : 1 ≤ d) {β : ℝ} (hβ : coldFrom d ≤ β) {S : 
       linarith
     calc (1 + y) ^ (8 * d) ≤ Real.exp y ^ (8 * d) :=
           pow_le_pow_left₀ (by linarith) h₁ _
-      _ = Real.exp (((8 * d : ℕ) : ℝ) * y) := (Real.exp_natCast_mul y (8 * d)).symm
+      _ = Real.exp (((8 * d : ℕ) : ℝ) * y) := (Real.exp_natCast_mul (8 * d) y).symm
       _ ≤ Real.exp (Real.log 2) := Real.exp_le_exp.2 h₂
       _ = 2 := Real.exp_log two_pos
   have hsum := sum_linked_le (nb := near (d := d)) (Δ := 8 * d) hx0 hy0.le

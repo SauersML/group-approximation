@@ -15,8 +15,8 @@ import Mathlib.Tactic.NormNum
 # Tests of the definitions
 
 Each definition of the shared block is tried on objects where the answer is known. Actions and means
-are tested on a case where the definition holds and on one where it fails. Nothing here is part of
-the compared statements.
+are tested on a case where the definition holds and on one where it fails. The last section draws
+conclusions from the theorem. Nothing here is part of the compared statement.
 -/
 
 set_option autoImplicit false
@@ -64,12 +64,6 @@ example [MeasurableSpace (Equiv.Perm (Fin 3))] (μ : Measure (Equiv.Perm (Fin 3)
 example {G X : Type*} [Group G] [MeasurableSpace X] {μ : Measure X} {k : ℕ} {T : ℕ → G → X → X}
     (hT : CommutingActions μ k T) : CommutingActionsAE μ k T := hT.ae
 
-/-- So the first theorem holds for them too. -/
-example {𝕜 G X : Type*} [RCLike 𝕜] [Group G] [MeasurableSpace X] {μ : Measure X}
-    [IsProbabilityMeasure μ] {k : ℕ} {T : ℕ → G → X → X} (hT : CommutingActions μ k T) :
-    ∃! m : correlationAlgebra 𝕜 μ k T →ₗ[𝕜] 𝕜, IsLeftInvariantMean m :=
-  existsUnique_invariant_mean_of_group_ae hT.ae
-
 /-- The laws may fail on a null set. The measure here is concentrated at the point `true`, and all
 maps send `false` to `true`, so the map of `1` moves the point `false`. -/
 example {G : Type*} [Group G] :
@@ -111,11 +105,25 @@ example {G X : Type*} [Group G] [MeasurableSpace X] (μ : Measure X) (k : ℕ) {
   | add φ ψ _ _ h1 h2 => rw [Pi.add_apply, Pi.add_apply, h1, h2]
   | mul φ ψ _ _ h1 h2 => rw [Pi.mul_apply, Pi.mul_apply, h1, h2]
 
-/-- The two-sided algebra contains the translates of a correlation from both sides. -/
+/-- The two-sided algebra, which only the proof uses, contains the translates of a correlation from
+both sides. -/
 example {G X : Type*} [Group G] [MeasurableSpace X] (μ : Measure X) (k : ℕ) (T : ℕ → G → X → X)
     (f : ℕ → X → ℝ) (hf : ∀ j, MemLp (f j) ∞ μ) (a b : G) :
     (fun g => correlation μ k T f (a * g * b)) ∈ twoSidedAlgebra ℝ μ k T :=
   Algebra.subset_adjoin ⟨f, a, b, hf, rfl⟩
+
+/-- The condition "whenever both functions are in the algebra" in the definition of a left invariant
+mean leaves nothing out: the algebra of the question contains all translates of its functions. -/
+example {𝕜 G X : Type*} [RCLike 𝕜] [Group G] [MeasurableSpace X] {μ : Measure X} {k : ℕ}
+    {T : ℕ → G → X → X} (hT : CommutingActionsAE μ k T) (a : G) (φ : correlationAlgebra 𝕜 μ k T) :
+    ∃ ψ : correlationAlgebra 𝕜 μ k T, ∀ g, (ψ : G → 𝕜) g = (φ : G → 𝕜) (a * g) :=
+  ⟨⟨fun g => φ.1 (a * g), hT.translate_mem a φ.1 φ.2⟩, fun _ => rfl⟩
+
+/-- The same for right invariant means. -/
+example {𝕜 G X : Type*} [RCLike 𝕜] [Group G] [MeasurableSpace X] {μ : Measure X} {k : ℕ}
+    {T : ℕ → G → X → X} (hT : CommutingActionsAE μ k T) (a : G) (φ : correlationAlgebra 𝕜 μ k T) :
+    ∃ ψ : correlationAlgebra 𝕜 μ k T, ∀ g, (ψ : G → 𝕜) g = (φ : G → 𝕜) (g * a) :=
+  ⟨⟨fun g => φ.1 (g * a), hT.right_translate_mem a φ.1 φ.2⟩, fun _ => rfl⟩
 
 /-! ### Means -/
 
@@ -137,8 +145,8 @@ example {G : Type*} [Group G] {𝒜 : Subalgebra ℝ (G → ℝ)} : ¬ IsMean (0
   exact zero_ne_one h1
 
 /-- On a finite group the average of all values is a left invariant mean. -/
-example {G : Type*} [Group G] [Fintype G] {𝒜 : Subalgebra ℝ (G → ℝ)} (m : 𝒜 →ₗ[ℝ] ℝ)
-    (hm : ∀ φ : 𝒜, m φ = (Fintype.card G : ℝ)⁻¹ * ∑ g, (φ : G → ℝ) g) :
+theorem average_isLeftInvariantMean {G : Type*} [Group G] [Fintype G] {𝒜 : Subalgebra ℝ (G → ℝ)}
+    (m : 𝒜 →ₗ[ℝ] ℝ) (hm : ∀ φ : 𝒜, m φ = (Fintype.card G : ℝ)⁻¹ * ∑ g, (φ : G → ℝ) g) :
     IsLeftInvariantMean m where
   map_one := by
     rw [hm]
@@ -173,5 +181,38 @@ example {G : Type*} [Group G] [DecidableEq G] {a : G} (ha : a ≠ 1)
     ⟨fun g => if g * a = a then 1 else 0, Algebra.mem_top⟩ fun _ => rfl
   rw [hm, hm] at h1
   simp [ha.symm] at h1
+
+/-! ### The theorem -/
+
+/-- The theorem for actions whose laws hold at every point: exactly one mean is left invariant. -/
+example {𝕜 G X : Type*} [RCLike 𝕜] [Group G] [MeasurableSpace X] {μ : Measure X}
+    [IsProbabilityMeasure μ] {k : ℕ} {T : ℕ → G → X → X} (hT : CommutingActions μ k T) :
+    ∃! m : correlationAlgebra 𝕜 μ k T →ₗ[𝕜] 𝕜, IsLeftInvariantMean m := by
+  obtain ⟨m, hl, _⟩ := exists_invariant_mean_both_sides (𝕜 := 𝕜) hT.ae
+  exact ⟨m, (hl m).2 rfl, fun m' h => (hl m').1 h⟩
+
+/-- Exactly one mean is right invariant. -/
+example {𝕜 G X : Type*} [RCLike 𝕜] [Group G] [MeasurableSpace X] {μ : Measure X}
+    [IsProbabilityMeasure μ] {k : ℕ} {T : ℕ → G → X → X} (hT : CommutingActionsAE μ k T) :
+    ∃! m : correlationAlgebra 𝕜 μ k T →ₗ[𝕜] 𝕜, IsRightInvariantMean m := by
+  obtain ⟨m, _, hr⟩ := exists_invariant_mean_both_sides (𝕜 := 𝕜) hT
+  exact ⟨m, (hr m).2 rfl, fun m' h => (hr m').1 h⟩
+
+/-- A linear functional on the algebra is a left invariant mean exactly if it is a right invariant
+one. -/
+example {𝕜 G X : Type*} [RCLike 𝕜] [Group G] [MeasurableSpace X] {μ : Measure X}
+    [IsProbabilityMeasure μ] {k : ℕ} {T : ℕ → G → X → X} (hT : CommutingActionsAE μ k T)
+    (m : correlationAlgebra 𝕜 μ k T →ₗ[𝕜] 𝕜) :
+    IsLeftInvariantMean m ↔ IsRightInvariantMean m := by
+  obtain ⟨_, hl, hr⟩ := exists_invariant_mean_both_sides (𝕜 := 𝕜) hT
+  exact (hl m).trans (hr m).symm
+
+/-- On a finite group every right invariant mean on the algebra is the average of all values. -/
+example {G X : Type*} [Group G] [Fintype G] [MeasurableSpace X] {μ : Measure X}
+    [IsProbabilityMeasure μ] {k : ℕ} {T : ℕ → G → X → X} (hT : CommutingActionsAE μ k T)
+    (m m' : correlationAlgebra ℝ μ k T →ₗ[ℝ] ℝ) (hm : IsRightInvariantMean m)
+    (hm' : ∀ φ, m' φ = (Fintype.card G : ℝ)⁻¹ * ∑ g, (φ : G → ℝ) g) : m = m' := by
+  obtain ⟨_, hl, hr⟩ := exists_invariant_mean_both_sides (𝕜 := ℝ) hT
+  exact ((hr m).1 hm).trans ((hl m').1 (average_isLeftInvariantMean m' hm')).symm
 
 end BergelsonQuestion118

@@ -501,7 +501,7 @@ theorem numbers_le {k H r B N M p q : ℕ} {y c a e : ℝ} (hy : 1 ≤ y) (hB : 
     rw [h₇]
     calc (2 : ℝ) ^ (p * (q * N)) ≤ Real.exp 1 ^ (p * (q * N)) :=
           pow_le_pow_left₀ zero_le_two h₆ _
-      _ = Real.exp (((p * (q * N) : ℕ) : ℝ) * 1) := (Real.exp_natCast_mul 1 (p * (q * N))).symm
+      _ = Real.exp (((p * (q * N) : ℕ) : ℝ) * 1) := (Real.exp_natCast_mul (p * (q * N)) 1).symm
       _ ≤ Real.exp (p * q * a * y) := Real.exp_le_exp.2 h₈
 
 end Numbers
