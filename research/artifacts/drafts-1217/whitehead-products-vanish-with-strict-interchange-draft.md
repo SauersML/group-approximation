@@ -2,7 +2,7 @@
 
 *17 December 2026. It belongs to the open claim `whitehead-products-vanish-with-strict-interchange`.*
 
-AI proof. Two AI readers read an earlier version line by line, separately, and found it correct. Afterwards it was seen that one step in section 4 ("why constant") had no reason. The reason is now there, and three AI readers have checked it. No human expert has checked the proof, and it is not in Lean. (H) marks what is taken from S. Henry, *Regular polygraphs and the
+AI proof. Two AI readers read an earlier version line by line, separately, and found it correct. Afterwards it was seen that one step in section 4 ("why constant") had no reason. The reason is now there, and three AI readers have checked it. No human expert has checked the proof, and as a whole it is not in Lean. (H) marks what is taken from S. Henry, *Regular polygraphs and the
 Simpson conjecture*, arXiv:1807.02627; its theorems are used, not proved, here.
 
 **What is from whom.** The diagram `X` of section 2 and its loop are in print: Zhenyu Sun, *Counterexamples to homotopical pasting for positive polygraphs*, Zenodo 25218849, 15 December 2026, Theorem 1.2 and section 4.4 with Figure 1. We found them separately, on 17 December. The crossing itself, one dimension lower, is due to S. Forest and S. Mimram (*Describing free omega-categories*, LICS 2019) and
@@ -106,18 +106,18 @@ It needs no conjecture.
 chosen; as `i` is natural, they are the right composites in the space. Carry the value of `m` on the cell along the homotopy built so far. By (U) its class contains a strict arrow with these ends. This gives a strict functor `X' -> C`. The composite `W'(X) -> X' -> C -> Map(|-|, Z(C))` agrees with `m` on cells, so it is homotopic to `m`, since maps out of `W'(X)` are determined by the cells.
 The loop `L` exists in `W'(X)`, because each of its steps is an interchange law of one shape. Its ends stay fixed: they and all 3-arrows between them come from functors `D3 -> (D3 #1 D3) #0 (D3 #1 D3)`, and these form a set. In `X'` the loop `L` is constant, together with its ends. So `m(L)` is trivial, and by section 3 it is `+-[alpha, beta]`. QED
 
-**Corollary.** Henry's general Simpson conjecture for spaces (H, Conjecture 6.4.1) is false.
+**Corollary.** The inclusion of semi-simplicial sets into polygraphs without units is not a left Quillen equivalence. Henry's general Simpson conjecture for spaces (H, Conjecture 6.4.1) asks that it be one.
 
-*Proof.* It says that the inclusion of semi-simplicial sets into polygraphs without units is a left Quillen equivalence. Together with (H, 6.2.5) every space would then be equivalent to `Z(C)` for some fibrant `C` (Henry, *Weak model categories*, arXiv:1807.02650, 2.4.5 (iv) and 5.5.6), also `S^3 v S^3`. But there `[alpha, beta]` has infinite order (Hilton 1955). QED
+*Proof.* Suppose it is one. Together with (H, 6.2.5) every space would then be equivalent to `Z(C)` for some fibrant `C` (Henry, *Weak model categories*, arXiv:1807.02650, 2.4.5 (iv) and 5.5.6), also `S^3 v S^3`. But there `[alpha, beta]` has infinite order (Hilton 1955). QED
 
 ## 5. A second consequence
 
-**Corollary.** The first conjecture in S. Henry, *Non-unital polygraphs form a presheaf category*, arXiv:1711.00744, A.9, is false: there is no functor `|.|` from polygraphs without units to spaces that sends the point to a point, is a left adjoint, sends monomorphisms to cofibrations, and makes `|A| -> |P|` an equivalence when `A` is an n-plex `P` without its top cell and one (n-1)-cell.
+**Corollary.** There is no functor `|.|` from polygraphs without units to spaces that sends the point to a point, is a left adjoint, sends monomorphisms to cofibrations, and makes `|A| -> |P|` an equivalence when `A` is an n-plex `P` without its top cell and one (n-1)-cell. The first conjecture in S. Henry, *Non-unital polygraphs form a presheaf category*, arXiv:1711.00744, A.9, asks for one.
 
 *Proof.* Suppose `|.|` exists. Let `N` be its right adjoint and `S` a fibrant space. The generating anodyne maps go to acyclic cofibrations, so `N(S)` is a fibrant polygraph, and `C = N(S)*`, the free category on it, is fibrant (H, 6.2.3). `Z(C)` consists of all strict functors `O_n -> C`. The polygraph maps `O_n -> N(S)` give the same space, because `N(S)` goes to the nerve of `C` by an acyclic
 cofibration of fibrant polygraphs (H, 6.2.4), and `Hom(O_., -)` is right Quillen (H, 6.3.5; stated there for regular polygraphs, the proof works for all polygraphs without units). They are the maps `|O_n| -> S`. The `|O_n|` are contractible by the last condition, since `O_n` is made from a point by such steps, and `|bd O_n| -> |O_n|` is a cofibration, so these maps form the singular complex of `S`, up to equivalence. Hence `Z(C) = S` for every `S`, against the theorem. QED
 
-The second conjecture in A.9 speaks of all such functors. It becomes empty, not false. This consequence is no independent evidence for the theorem.
+The second conjecture in A.9 speaks of all such functors. It becomes empty. This consequence is no independent evidence for the theorem.
 
 ## 6. Why this does not prove too much
 

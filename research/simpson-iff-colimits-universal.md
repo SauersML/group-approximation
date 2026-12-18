@@ -6,7 +6,7 @@ title: "The general Simpson conjecture for spaces holds if and only if colimits 
 ---
 
 **Proved, granted the theorems of S. Henry that it quotes,** in `simpson-iff-colimits-universal-proof`. Written by an AI agent. A second and a
-third one read it. After it had landed, the second one found a wrong reason for a true sentence in fact (a); it is corrected. No human expert has checked it. A written proof of 17 December 2026 says that the conjecture is false (`whitehead-products-vanish-with-strict-interchange`: AI proof, AI readers, no human check); it still counts as open here until the search for earlier work is finished. If it is right, colimits in `M` are not universal.
+third one read it. After it had landed, the second one found a wrong reason for a true sentence in fact (a); it is corrected. No human expert has checked it. A written proof of 17 December 2026 says that `S^3 v S^3` has no model with strict compositions and weak units; the conjecture asks for one (`whitehead-products-vanish-with-strict-interchange`: AI proof, AI readers, no human check); it still counts as open here until the search for earlier work is finished. If it is right, colimits in `M` are not universal.
 Two web searches on 17 December 2026 found no source for this equivalence; that is not a full search, and we do not claim that it is new.
 
 **Statement.** Let `M` be the homotopy theory of polygraphs without units in S. Henry's weak model structure (arXiv:1807.02627). The general Simpson
