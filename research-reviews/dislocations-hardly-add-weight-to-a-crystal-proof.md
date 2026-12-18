@@ -51,4 +51,8 @@ It does not judge the proof of the four statements above. The classical theorems
 ## Names and versions on main
 
 - `dislocations-hardly-add-weight-to-a-crystal`: sha256 `c25d50713d4ff7851f246a17b9c9a9e47594e26478001d71a9eb13d185f992d7`
-- `dislocations-hardly-add-weight-to-a-crystal-proof`: sha256 `54365c4dc93cf1eb8a4d4c230f571b00194f196a627cfd582be7018d079bd243`
+- `dislocations-hardly-add-weight-to-a-crystal-proof`: sha256 `7dad79fe20eca5e8a1573a246bc91806df32406b661a61adb0dbe0031a7807d0`
+
+## Note by the author, 18 December 2026
+
+The proof page now says at its top what its author is least sure of: section 5, the linear parts of the springs. This stood in the author's working text and was left out when the page was written. The review above covers section 5 and finds it correct, but does not speak of this point by name. Nothing else on the page has changed; the version that was reviewed has the sha256 `54365c4dc93cf1eb8a4d4c230f571b00194f196a627cfd582be7018d079bd243`.

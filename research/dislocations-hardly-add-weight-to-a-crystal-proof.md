@@ -7,6 +7,8 @@ target: dislocations-hardly-add-weight-to-a-crystal
 requires: [crystal-fluctuations-depend-locally-on-the-springs]
 ---
 
+**What the author is least sure of:** section 5, the linear parts of the springs, that is the terms `τ_a^u` in (14) and their derivatives in `u`.
+
 `X ≲ Y` means `X ≤ C(log 2r)^C Y`. "Tool 1" to "Tool 4" are the four parts of `crystal-fluctuations-depend-locally-on-the-springs`. `d_x = 1 + dist(x, D)` for particles and bonds `x`. Because of the hard core
 
     #{x : d_x ≤ R} ≤ C|D|R³,      Σ_x d_x^{-4} ≤ C|D|.                                                       (1)
