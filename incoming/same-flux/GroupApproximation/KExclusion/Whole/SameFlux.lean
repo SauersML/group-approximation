@@ -20,13 +20,18 @@ are close to the conjugate of the speed (`isShape_limitShape`), since prices are
 that is the flux of the paper agrees with ours on `[0, K]` (`IsPaperFlux.eq_flux`), and ours is
 strictly concave there (`strictConcaveOn_flux`).
 
+`IsPaperFlux.tendsto_rateUpTo` says the same without the function `flux`: for every evenly spread
+start of the density `ρ`, the mean number of particles that cross a bond in a unit of time tends to
+`f ρ`, for the `f` of the paper.
+
 That the limits exist and that the flux and `g` are conjugate to each other is due to
 T. Seppäläinen.
 -/
 
 set_option autoImplicit false
 
-open Set
+open Filter Set
+open scoped Topology
 
 namespace GroupApproximation.KExclusion.Whole
 
@@ -61,6 +66,15 @@ theorem IsPaperFlux.eq_flux {K : ℕ} (hK : 1 ≤ K) {f : ℝ → ℝ} (hf : IsP
   have h3 := hgf ρ hρ
   rw [h1 g hg] at h3
   exact h3.unique (h2 ρ hρ)
+
+/-- **The flux of the paper is the mean number of particles that cross a bond in a unit of time,**
+in the limit of long times, for every evenly spread start. -/
+theorem IsPaperFlux.tendsto_rateUpTo {K : ℕ} (hK : 1 ≤ K) {f : ℝ → ℝ} (hf : IsPaperFlux K f)
+    {ρ : ℝ} {η : ℤ → ℕ} (hη : ∀ i, η i ≤ K) (he : Evenly ρ η) :
+    Tendsto (rateUpTo K η) atTop (𝓝 (f ρ)) := by
+  have h := KExclusion.Evenly.density_mem (K := K) (η := η) (ρ := ρ) he hη
+  rw [hf.eq_flux hK ⟨h.1, h.2⟩]
+  exact (fluxIsLimit K ρ η hη he).2
 
 /-- **The flux of the paper is strictly concave.** -/
 theorem paperFluxStrictlyConcave : PaperFluxStrictlyConcave := by
