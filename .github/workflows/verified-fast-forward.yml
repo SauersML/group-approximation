@@ -1,15 +1,10 @@
 name: Keep verified current across publication-only commits
 
-# Only by hand for now: until a full run of prover.yml is green, the step "Require
-# already-certified promotion code" below ends every run without moving the tag.
-# When the timer of prover.yml comes back, uncomment these lines.
+# Four times a day, between two ticks of prover.yml.  A run for every push would be far
+# too many, and nothing waits for the tag: the timer of prover.yml compares Lean files only.
 on:
-  # push:
-  #   branches: [main]
-  # schedule:
-  #   # Pushes are immediate.  The hourly pass catches a transient push failure
-  #   # or a branch-promotion race without waiting for the next repository edit.
-  #   - cron: '22 * * * *'
+  schedule:
+    - cron: '13 3-21/6 * * *'
   workflow_dispatch:
 
 # Collapse only redundant lightweight runs.  The full Prover promotion is not

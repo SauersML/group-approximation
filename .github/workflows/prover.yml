@@ -1,11 +1,10 @@
 name: Lean Prover CI
 
 on:
-  # Timer and pushes are off until one run started by hand is green.  Then the timer
-  # comes back, every six hours, and takes the place of the pushes: its gate starts a
-  # build only if a Lean file has changed since the last green run.
-  # schedule:
-  #   - cron: '43 */6 * * *'
+  # Every six hours; the gate starts a build only if a Lean file has changed since the
+  # last green run.  The timer takes the place of the pushes, which stay off.
+  schedule:
+    - cron: '43 */6 * * *'
   # push:
   #   branches: [ "main" ]
   #   # Fail closed like advance_verified_tag.py: every unknown path runs the
@@ -232,8 +231,12 @@ jobs:
           # SUCCESSFUL ancestry test disqualifies a builder.  A missing commit or
           # a git error leaves the run counted, which is the behaviour that has
           # always been safe here.
+          #
+          # A run started by hand always builds, so it counts from the moment it waits.
+          # The argument is what a question counts as that GitHub leaves unanswered:
+          # nothing for a push, a builder for the timer, whose next tick comes anyway.
           count_builders() {
-            local n=0 entry rid sha gate_ok
+            local n=0 unknown="${1:-0}" list entry rid sha event gate_ok
             # The window matters, and it used to be 50.  Run creation here can
             # exceed sixty an hour under a push burst, so a builder three hours
             # into its shards falls off the first page and stops counting --
@@ -243,30 +246,48 @@ jobs:
             # itself.  Widening the window is only safe together with the
             # ancestry test below, which is what keeps long-dead runs from
             # holding the mutex once they are visible again.
-            for entry in $(gh api \
+            if ! list=$(gh api \
               "repos/${{ github.repository }}/actions/workflows/prover.yml/runs?per_page=100" \
               --jq '.workflow_runs[]
                       | select(.id != ${{ github.run_id }})
                       | select(.event == "push" or .event == "schedule"
                                or .event == "workflow_dispatch")
                       | select(.status == "queued" or .status == "in_progress")
-                      | "\(.id):\(.head_sha)"' 2>/dev/null || true); do
-              rid="${entry%%:*}"
-              sha="${entry#*:}"
+                      | "\(.id):\(.head_sha):\(.event)"' 2>/dev/null); then
+              echo "$unknown"
+              return 0
+            fi
+            for entry in $list; do
+              IFS=: read -r rid sha event <<<"$entry"
               if git merge-base --is-ancestor "$sha" "$verified" 2>/dev/null; then
-                echo "Run $rid is certifying $sha, which verified already contains; it is not a builder."
+                echo "Run $rid is certifying $sha, which verified already contains; it is not a builder." >&2
                 continue
               fi
+              if [ "$event" = "workflow_dispatch" ]; then n=$((n+1)); continue; fi
               gate_ok=$(gh api \
                 "repos/${{ github.repository }}/actions/runs/${rid}/jobs?per_page=50" \
                 --jq '[.jobs[]
                         | select(.name | startswith("Decide whether"))
                         | select(.conclusion == "success")] | length' \
-                2>/dev/null || echo 0)
+                2>/dev/null) || gate_ok="$unknown"
               if [ "${gate_ok:-0}" -gt 0 ]; then n=$((n+1)); fi
             done
             echo "$n"
           }
+
+          # The timer never starts a second full build.  A build with its kernel re-check
+          # can take longer than the six hours between two ticks, so the timer yields to
+          # every run that computes, whatever its commit; a later tick builds what is new.
+          if [ "${{ github.event_name }}" = "schedule" ] && \
+             [ "$(count_builders 1)" -gt 0 ]; then
+            echo "Another full build is running, or GitHub does not say; cancelling."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "lean=false" >> "$GITHUB_OUTPUT"
+            gh api -X POST \
+              "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/cancel" \
+              || true
+            exit 0
+          fi
 
           # Superseded push.  A full certificate run costs a dozen
           # runner-hours, so a superseded push should not START one while a

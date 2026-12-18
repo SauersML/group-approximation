@@ -43,8 +43,8 @@ name: Reap superseded prover runs
 # `schedule` is the floor, so a quiet period still drains a backlog that the
 # last burst left behind, with no push to carry it.
 #
-# Only by hand for now: as long as prover.yml has no timer there is no backlog to
-# reap.  When its timer comes back, uncomment these lines.
+# Only by hand for now: it dismisses waiting runs that a push has started, and pushes
+# start no run of prover.yml.  If they do again, uncomment these lines.
 on:
   # push:
   #   branches: [main]
