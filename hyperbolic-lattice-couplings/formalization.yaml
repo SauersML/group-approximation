@@ -255,12 +255,42 @@ sources:
     note: >-
       The definition of property (T), the way from a group to its lattices, and the history of the proofs for Sp(n,1).
 
-related_formalizations: []
+  - title: "The Hadamard determinant inequality - extensions to operators on a Hilbert space"
+    authors: ["S. Nayak"]
+    year: "2018"
+    type: paper
+    id: "https://arxiv.org/abs/1704.05421"
+    location: "Corollary 4.16; J. Funct. Anal. 274 (2018), 2978-3002"
+    relationship: background
+    note: >-
+      A positive linear map that preserves the identity and the trace does not lower the determinant. The case of matrices is one step
+      in our proof of the determinant inequality of Besson, Courtois and Gallot; the package has a short proof of it by majorization.
+
+  - title: "The Cayley hyperbolic space and volume entropy rigidity"
+    authors: ["Y. Ruan"]
+    year: "2024"
+    type: paper
+    id: "https://arxiv.org/abs/2203.14418"
+    location: "Corollary 4.9; Math. Z. 306 (2024), Paper No. 4"
+    relationship: background
+    note: >-
+      The same determinant inequality for the Cayley plane. The library's file on determinants covers that case too, by another way;
+      the two theorems of the package do not need it.
+
+related_formalizations:
+  - id: https://github.com/TauCetiProject/TauCeti
+    title: Tau Ceti
+    authors: ["The Tau Ceti contributors"]
+    relationship: adapts
+    note: >-
+      One module, TauCeti.MeasureTheory.Function.Lp.CompMeasurePreservingEquiv, commit 2bd433b4598b84db4b8662305d2dd4927cf1c173
+      (25 August 2026), Apache License 2.0, on isometries between L^p spaces that come from a map which is invertible almost everywhere.
+      The file in the package, below HyperbolicLatticeCouplings/External/TauCeti, names the source and its licence at its head.
 
 status:
   scope: >-
-    Proved with Lean 4.32.0 and moved to 4.37.0. The library files compile with Lean and Mathlib 4.37.0 (18 December 2026, 06:43
-    UTC); this is the first build of the whole package. HyperbolicLatticeCouplings/Challenge.lean states the two
+    Proved with Lean 4.32.0 and moved to 4.37.0. The library files, the solution and the tests compile with Lean and
+    Mathlib 4.37.0 (18 December 2026); this is the second build of the whole package. HyperbolicLatticeCouplings/Challenge.lean states the two
     theorems and HyperbolicLatticeCouplings/Solution.lean proves them from the other modules of the package. Property (T) of the
     torsion-free cocompact lattices in Sp(n,1), n at least 2, is proved in the package and not assumed. Not treated in the package:
     the case of the Cayley plane, and the complex case for lattices that are not cocompact or have torsion.
@@ -325,5 +355,11 @@ acknowledgements: >-
   and complex hyperbolic spaces are listed by A. Navas (arXiv:math/0508640). The square integrable case is due to Fisher
   and T. Hitchman with Bader, Furman and Sauer. Property (T) of the groups and lattices is due to B. Kostant and D. Kazhdan. The kind of proof given here is not new: the identity is
   due to K. Corlette and to N. Mok, Y.-T. Siu and S.-K. Yeung, and Mok and P. Pansu deduced property (T) from it. The lattices are due to A. Borel,
-  Harish-Chandra, G. D. Mostow and T. Tamagawa. Built on Lean 4 and Mathlib, with the work of
+  Harish-Chandra, G. D. Mostow and T. Tamagawa. Tools: H. Furstenberg, G. A. Margulis, R. J. Zimmer, M. Burger, S. Mozes, N. Monod and
+  Y. Shalom (maps of the boundary); A. Douady and C. J. Earle, S. J. Patterson and D. Sullivan (barycentres and measures at infinity);
+  S. Nayak and Y. Ruan (determinants); F. Mautner, R. Howe and C. C. Moore (ergodicity); P. Delorme, A. Guichardet and I. J. Schoenberg
+  (fixed points); I. Ekeland (variational principle); V. A. Efremovich, A. S. Schwarz, J. Milnor, M. Gromov, B. H. Bowditch, F. Dahmani,
+  V. Guirardel and D. Osin (hyperbolic groups); R. Godement (compact quotients); M. Gaffney (integration); H. Federer, C. B. Morrey,
+  L. Schwartz, J. Milnor and C. A. Rogers (degrees); S. S. Chen and L. Greenberg, D. van Dantzig and B. L. van der Waerden (isometries).
+  One Lean file is adapted from Tau Ceti. Built on Lean 4 and Mathlib, with the work of
   all their contributors. We claim no approval by anybody cited here.

@@ -36,7 +36,7 @@ section Space
 abbrev Vec (K : Type*) [NormedDivisionRing K] (n : ℕ) : Type _ := EuclideanSpace K (Fin n)
 
 /-- Hyperbolic space of dimension `n` over `K`, as a set: the open unit ball. -/
-abbrev hypSpace (K : Type*) [NormedDivisionRing K] (n : ℕ) : Set (Vec K n) := Metric.ball 0 1
+noncomputable abbrev hypSpace (K : Type*) [NormedDivisionRing K] (n : ℕ) : Set (Vec K n) := Metric.ball 0 1
 
 variable {K : Type*} [NormedDivisionRing K] {n : ℕ}
 

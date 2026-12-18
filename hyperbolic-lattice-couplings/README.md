@@ -78,7 +78,8 @@ withdrawn paper is used; step 6 replaces the comparison with bounded cohomology.
 ([2023](https://arxiv.org/abs/1909.07712)).
 
 **Property (T) and cocycles.** S. Adams and R. Spatzier (1990) proved that cocycles of groups with property (T) into the isometries
-of a tree are trivial, up to stabilizers; the tree in step 2 is used in the same spirit. Results of this kind for the isometries of
+of a tree are trivial, up to stabilizers; the tree in step 2 is used in the same spirit. Ma and Messaci
+([2025](https://arxiv.org/abs/2506.19043), Theorem 7.1) give this in a general form, which covers real and complex hyperbolic spaces. Results of this kind for the isometries of
 real and complex hyperbolic spaces, also without integrability, are listed by A. Navas ([2005](https://arxiv.org/abs/math/0508640));
 they do not treat Sp(n,1). Fixed points in Lʳ for r slightly above 2 are
 due to Fisher and G. A. Margulis, and to Bader, Furman, T. Gelander and N. Monod
@@ -94,6 +95,22 @@ inequality also follows from Kostant's list of representations, as Corlette (199
 
 **The lattices.** Cocompact lattices from forms over a quadratic field are due to A. Borel and Harish-Chandra and to G. D. Mostow and
 T. Tamagawa (1962).
+
+**Tools.** Maps of the boundary for a cocycle: the method goes back to H. Furstenberg, Margulis and Zimmer. For couplings of real
+hyperbolic lattices the map of step 3 is in Bader, Furman and Sauer, who refer to M. Burger and S. Mozes (1996) and to Monod and
+Y. Shalom (2004). Barycentres of measures at infinity were used by A. Douady and C. J. Earle (1986); the measures are built as by
+S. J. Patterson and D. Sullivan. The determinant inequality behind step 4 is due to Besson, Courtois and Gallot. One step of our
+proof of it is the case of matrices of a theorem of S. Nayak ([2018](https://arxiv.org/abs/1704.05421)); for the Cayley plane the
+inequality is due to Y. Ruan ([2024](https://arxiv.org/abs/2203.14418)). Ergodicity is shown with an argument of F. Mautner (1957),
+later part of a theorem of R. Howe and C. C. Moore (1979). That affine actions of groups with property (T) have fixed points is due
+to P. Delorme, with I. J. Schoenberg's positive definite functions; A. Guichardet proved the converse. The best piece in step 2 is
+found with the variational principle of I. Ekeland (1974). The lattice is a hyperbolic group by V. A. Efremovich, A. S. Schwarz,
+J. Milnor and Gromov, here with a criterion of B. H. Bowditch; one lemma on thin polygons is from F. Dahmani, V. Guirardel and
+D. Osin. Compact quotients: the criterion of R. Godement. Integration over them: M. Gaffney (1954). Degrees: the area formula of
+H. Federer, facts from the books of C. B. Morrey and L. Schwartz, and the volume polynomials of Milnor (1978) and C. A. Rogers
+(1980). Isometries of hyperbolic spaces: S. S. Chen and L. Greenberg (1974); that their group is locally compact: D. van Dantzig and
+B. L. van der Waerden (1928). One file, on isometries between Lᵖ spaces, is adapted from the Lean library
+[Tau Ceti](https://github.com/TauCetiProject/TauCeti) (Apache License 2.0).
 
 **Added here:** step 2, integrability for all groups with property (T) and hyperbolic targets; step 6; and with them the two theorems.
 
