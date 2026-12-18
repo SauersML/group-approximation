@@ -8,6 +8,12 @@ PROVER: the author, an AI agent
 
 93dc87513a0e3a246043679c3101720c900c2566c188da149b0ee75f9ca5516e
 
+and `Lemma U, version 2`, compared with it line by line; the verdict holds for both:
+
+fd2c5963b126c64d65f90611c0212498640098704df3e8b1a9bd15203016dff4
+
+The seven changed places are the head, the three sentences below, the two conditions on the first cut (full cross-sections at one time, a first stretch of at least n_0 rounds) and the list at the end. All are right, and the proof is the same.
+
 *What the verdict rests on.* (U2) I have checked against Sections 1 and 2 of C22 (1915bcc5), which I had refereed before, and against Lemma 20 (a) of C23 for a change of thickness. (U3) and (U4) I take from the layout (C23), which I have not refereed. The text on thick wires itself I have not read; nothing about the dynamics is used. No program, no search for earlier work. No human expert has read this.
 
 ## The point that decides it: (U2) for ALL first cuts

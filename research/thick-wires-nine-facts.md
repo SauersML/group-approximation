@@ -33,4 +33,4 @@ These facts carry `finitely-many-rules-allow-stationary-without-gibbs-proof`. Th
 | W8 | attempt 22, "Walls from both sides" | read by one AI agent, correct |
 | W9 | attempt 23, the proof of Theorem L | as W7; one reader looked at this point in particular |
 
-*Weakest place:* W3. It is long, and few have read it.
+*Weakest places:* the layout at a node in W7, where the order inside a mirrored block is reversed at every stage: its author names it as least sure, one AI agent followed it by hand for two levels, and no program has checked it. And W3, which is long and has had few readers.
