@@ -52,6 +52,7 @@ theorem IsRoof.of_inv {X Y : C} (w : X ⟶ Y) (hw : W w) :
     IsRoof W (Localization.Construction.wIso w hw).inv :=
   ⟨X, w, 𝟙 X, hw, by
     have h := (Localization.Construction.wIso w hw).hom_inv_id
+    rw [Localization.Construction.wIso_hom] at h
     exact h.trans (W.Q.map_id X).symm⟩
 
 theorem IsRoof.comp [W.IsMultiplicative] (pull : HasPull W) {X Y Z : C}
@@ -78,12 +79,14 @@ theorem cast_self {D : Type u₂} [Category.{v₂} D] {A B : D} (hA : A = A) (hB
     (g : A ⟶ B) : eqToHom hA ≫ g ≫ eqToHom hB = g := by
   rw [eqToHom_refl, eqToHom_refl, Category.comp_id, Category.id_comp]
 
-theorem obj_inj {X Y : C} (h : W.Q.obj X = W.Q.obj Y) : X = Y := by
-  have h : Localization.Construction.objEquiv W X = Localization.Construction.objEquiv W Y := h
-  exact (Localization.Construction.objEquiv W).injective h
+theorem obj_inj {X Y : C} (h : W.Q.obj X = W.Q.obj Y) : X = Y :=
+  (Localization.Construction.objEquiv W).injective
+    ((Localization.Construction.objEquiv_apply W X).trans
+      (h.trans (Localization.Construction.objEquiv_apply W Y).symm))
 
 theorem obj_surj (A : W.Localization) : ∃ X : C, W.Q.obj X = A :=
-  (Localization.Construction.objEquiv W).surjective A
+  ⟨(Localization.Construction.objEquiv W).symm A,
+    Localization.Construction.objEquiv_apply_symm_apply W A⟩
 
 theorem roofs_iff {X Y : C} (g : W.Q.obj X ⟶ W.Q.obj Y) : roofs W g ↔ IsRoof W g := by
   constructor

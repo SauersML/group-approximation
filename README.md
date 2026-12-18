@@ -39,7 +39,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`first-order-radical-class`](first-order-radical-class/README.md) | A radical class of groups defined by one first-order sentence |
 | [`free-group-three-steps`](free-group-three-steps/README.md) | A free group is P P⁻¹ P for a proper finitely generated semigroup P |
 | [`haglund-cat0-group`](haglund-cat0-group/README.md) | A CAT(0) group that is not virtually the group of a nonpositively curved simple complex of finite groups |
-| [`henry-conjecture-6-4-1`](henry-conjecture-6-4-1/README.md) | Strict infinity-categories without identities: their nerve is not an equivalence (in work) |
+| [`henry-conjecture-6-4-1`](henry-conjecture-6-4-1/README.md) | Strict infinity-categories without identities and their nerve (in work) |
 | [`hopf-degree-one`](hopf-degree-one/README.md) | A self-map of degree one that is not injective on the fundamental group |
 | [`hotel-group-not-hyperlinear`](hotel-group-not-hyperlinear/README.md) | A finitely presented group that is not sofic, not hyperlinear and not MF (in work) |
 | [`hyperbolic-lattice-couplings`](hyperbolic-lattice-couplings/README.md) | Couplings of cocompact lattices in hyperbolic spaces (in work) |

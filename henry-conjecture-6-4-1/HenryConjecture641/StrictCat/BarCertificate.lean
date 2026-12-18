@@ -195,8 +195,7 @@ noncomputable def certTable : PartTable (H.table hD) where
     have h₁ := e.reach f (mem_of_ind h) a ((CertCell.mem_part H hD).1 ha)
     have h₂ := reach_of_reachC H hD (e.part H hD)
       (fun _ h' => (CertCell.mem_part H hD).2 (CertCell.mem_of_bits h')) 2 _ h₁
-    rw [Arr.dec_code] at h₂
-    exact h₂
+    exact (congrArg (e.part H hD).Reach (Arr.dec_code a)).mp h₂
 
 end Table
 

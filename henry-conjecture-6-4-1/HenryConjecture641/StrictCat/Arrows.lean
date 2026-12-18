@@ -450,7 +450,8 @@ theorem coef_comm (h : ∀ a ∈ S'.S, S.Reach a) (a : S'.glob.B) (b : S.glob.B)
       · have h₃ : S'.cx.d a e = 0 :=
           DirCx.d_eq_zero (show T.dim e.1 + 1 ≠ T.dim a.1 from fun h => ha (by omega))
         rw [h₃, zero_mul]
-      · rw [coef, ite_eq_right he, Nat.cast_zero, mul_zero]
+      · have h₃ : coef h e b = 0 := ite_eq_right he
+        rw [h₃, Nat.cast_zero, mul_zero]
     rw [h₁, h₂]
 
 /-- The chain map from `S'` to `S`. -/
@@ -462,14 +463,13 @@ noncomputable def chMap (h : ∀ a ∈ S'.S, S.Reach a) : DirCx.ChMap S'.cx S.cx
     have ha' : T.dim a.1 = 0 := ha
     rw [← (h a.1 a.2).cell.aug false, Finset.sum_filter]
     refine Finset.sum_congr rfl fun b _ => ?_
-    have h₁ : S.cx.dim b = T.dim b.1 := rfl
-    rw [coef, ha', h₁]
+    exact congrArg (fun k : ℕ => if T.dim b.1 = k then (h a.1 a.2).cell.x false b else 0) ha'
   pos a := by
     obtain ⟨b, hb, hx⟩ := (DirCx.hasDim_iff.1 (h a.1 a.2).hasDim).2
     refine ⟨b, ?_⟩
     have hb' : T.dim b.1 = T.dim a.1 := hb
-    rw [coef, ite_eq_left hb']
-    exact hx
+    have h₁ : coef h a b = (h a.1 a.2).cell.x false b := ite_eq_left hb'
+    exact fun h₂ => hx (h₁.symm.trans h₂)
 
 /-- The marks of an element, in its own dimension only. -/
 def mark (S : Part T) (b : S.glob.B) (v : T.V) : ℕ :=
@@ -530,7 +530,8 @@ theorem chMap_map (h : ∀ a ∈ S'.S, S.Reach a) :
     (chMap h).functor S'.good S.good ≫ S.map = S'.map := by
   refine DirCx.nu_hom_ext fun a => ?_
   change S.map.toFun ((chMap h).push (DirCx.atom S'.good a)) = _
-  rw [push_atom h a, (h a.1 a.2).map_cell, S'.map_atom]
+  exact (congrArg S.map.toFun (push_atom h a)).trans
+    ((h a.1 a.2).map_cell.trans (S'.map_atom a).symm)
 
 /-- **Main result.** -/
 theorem exists_chMap (h : ∀ a ∈ S'.S, S.Reach a) : ∃ c : DirCx.ChMap S'.cx S.cx,

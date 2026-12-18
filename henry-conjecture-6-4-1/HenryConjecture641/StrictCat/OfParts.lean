@@ -79,7 +79,11 @@ theorem push_mark (m : T.Chain) (e : T.Q) (v : T.V) :
     refine Finset.sum_congr rfl fun f _ => ?_
     rw [mul_assoc, Finset.sum_mul]
     exact congrArg (T.bd e f * ·) (Finset.sum_congr rfl fun b _ => mul_assoc _ _ _)
-  refine (Finset.sum_congr rfl fun a _ => h₁ a).trans ?_
+  have h₀ : ∑ a : (T.shape e).B, T.cycle.push m e a * (T.mark e a v : ZMod 2) =
+      ∑ a : (T.shape e).B, ∑ f, T.bd e f *
+        ∑ b, m f b * (T.coef e f b a * (T.mark e a v : ZMod 2)) :=
+    Finset.sum_congr rfl fun a _ => h₁ a
+  refine h₀.trans ?_
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun f _ => ?_
   rw [← Finset.mul_sum]
@@ -251,7 +255,10 @@ theorem bdry_eq_push (m : P.Q → T.A → ZMod 2) (hm : ∀ e a, m e a ≠ 0 →
           ∑ b : G.B, m e b.1 * ((G.cx.d b a : ZMod 2) * mu T a.1 v) := by
         rw [hb a, Finset.sum_mul]
         exact Finset.sum_congr rfl fun b _ => mul_assoc _ _ _
-      refine (Finset.sum_congr rfl fun a _ => h₂ a).trans ?_
+      have h₃ : ∑ a : G.B, P.toTable.cycle.bdry (P.res m) e a * (P.toTable.mark e a v : ZMod 2) =
+          ∑ a : G.B, ∑ b : G.B, m e b.1 * ((G.cx.d b a : ZMod 2) * mu T a.1 v) :=
+        Finset.sum_congr rfl fun a _ => h₂ a
+      refine h₃.trans ?_
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun b _ => ?_
       rw [← Finset.mul_sum]

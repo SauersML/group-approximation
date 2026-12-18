@@ -285,10 +285,10 @@ theorem map_coface_whole (i : Fin (n + 2)) :
     (DirCx.simplexIncl (SemiSimplexCategory.homEquiv (coface i))).toFun (DirCx.whole n) =
       DirCx.facetOf (DirCx.whole (n + 1)) (DirCx.card_whole (n + 1)) i := by
   refine Subtype.ext (Finset.ext fun x => ?_)
+  have h : (Finset.univ : Finset (Fin (n + 2))).card = n + 2 := DirCx.card_whole (n + 1)
   change x ∈ Finset.univ.map (SemiSimplexCategory.homEquiv (coface i)).toEmbedding ↔
-    x ∈ Finset.univ.erase ((Finset.univ : Finset (Fin (n + 2))).orderEmbOfFin
-      (DirCx.card_whole (n + 1)) i)
-  rw [orderEmb_univ]
+    x ∈ Finset.univ.erase ((Finset.univ : Finset (Fin (n + 2))).orderEmbOfFin h i)
+  rw [orderEmb_univ h i]
   constructor
   · intro hx
     obtain ⟨y, -, rfl⟩ := Finset.mem_map.1 hx

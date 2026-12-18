@@ -111,7 +111,9 @@ theorem Represents.exists_eq {m : ℕ} {z : ∀ p, (D.shape p).B → ZMod 2}
       ∑ i : Fin (k + 1),
         (u k (t ∘ i.succ.succAbove) (t 0) b + u' k (t ∘ i.succ.succAbove) (t 0) b) +
       ∑ a, D.mat (t 0) (t 1) b a * (u k (t ∘ Fin.succ) (t 1) a + u' k (t ∘ Fin.succ) (t 1) a)
-    simp only [D.mat_of_le (ht.monotone (Fin.zero_le 1)), mul_add, Finset.sum_add_distrib]
+    have hm (a : (D.shape (t 1)).B) : D.mat (t 0) (t 1) b a =
+        ((D.incl (ht.monotone (Fin.zero_le 1))).c b a : ZMod 2) := D.mat_of_le _ b a
+    simp only [hm, mul_add, Finset.sum_add_distrib]
     have s : (if (D.shape (t 0)).dim b = 0 then x (k + 1) t + x' (k + 1) t else 0) =
         (if (D.shape (t 0)).dim b = 0 then x (k + 1) t else 0) +
           if (D.shape (t 0)).dim b = 0 then x' (k + 1) t else 0 := by
