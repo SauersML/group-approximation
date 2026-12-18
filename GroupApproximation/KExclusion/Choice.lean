@@ -4,8 +4,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 # A place where a bounded function is hardly bent
 
 A function `E` with values between `0` and `M` on an interval of the length `2 * L` cannot be bent
-downwards everywhere by more than `8 * M / L ^ 2`.  For every small step `lam` there is a point `u`,
-not close to the ends of the interval, with
+downwards everywhere by more than `8 * M / L ^ 2`.  For every step `lam` with `0 < lam ≤ L / 8`
+there is a point `u`, at most `7 * L / 8` away from the middle of the interval, with
 `2 * E u - E (u - lam) - E (u + lam) ≤ 8 * M / L ^ 2 * lam ^ 2` (`exists_small_bend`).
 Nothing else is assumed about `E`, not even that it is continuous.
 

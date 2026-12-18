@@ -8,10 +8,10 @@ import Mathlib.Data.Set.Finite.Lattice
 
 Elementary bounds that are used for the sums over the bonds.
 
-* `sum_le_of_two_sides`: if `f y` is at most `G` divided by a power of the distance of `y` from a
-  point, and all these distances are at least `ℓ`, then the sum of `f` is at most `4 * G` divided by
-  the next lower power of `ℓ`.  The points for the numbers on the right and for those on the left
-  can be different.
+* `sum_le_of_two_sides`: if `f y` is at most `G` divided by the power `m + 2` of the distance of `y`
+  from a point, so at least by the square, and all these distances are at least `ℓ`, where `1 ≤ ℓ`,
+  then the sum of `f` is at most `4 * G / ℓ ^ (m + 1)`.  The points for the numbers on the right and
+  for those on the left can be different.
 * `card_le_of_between`: how many whole numbers lie between two real numbers.
 -/
 
