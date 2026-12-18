@@ -1,0 +1,8 @@
+# klink, 2026-12-18T07:35Z: K-exclusion: what the heights say about the prices
+GroupApproximation.KExclusion.Price.Defs GroupApproximation.KExclusion.Price.map_shift
+GroupApproximation.KExclusion.Price.Cone GroupApproximation.KExclusion.Price.NoCone
+GroupApproximation.KExclusion.Price.Regions GroupApproximation.KExclusion.Price.iIndepFun_of_disjoint
+GroupApproximation.KExclusion.Price.Moments GroupApproximation.KExclusion.Price.integrable_exp_price
+GroupApproximation.KExclusion.Price.Tail GroupApproximation.KExclusion.Price.integral_abs_sub_pow_le
+GroupApproximation.KExclusion.Price.Link GroupApproximation.KExclusion.Price.HeightsArePrices
+GroupApproximation.KExclusion.Price.Heights GroupApproximation.KExclusion.Price.heightAt_steep GroupApproximation.KExclusion.Price.HeightsArePrices.integral_heightAt_line GroupApproximation.KExclusion.Price.HeightsArePrices.price_tail GroupApproximation.KExclusion.Price.HeightsArePrices.integral_abs_price_sub_pow_le
