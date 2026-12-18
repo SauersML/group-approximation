@@ -84,11 +84,14 @@ theorem fibrant_iff_kan : modelData.Fibrant X ↔ Simpson.SSSet.Kan X := by
         (f := fun j : Σ n : ℕ, Fin (n + 2) => (horn j.1 j.2).ι) ⟨n, k⟩)
     rw [horn_eq] at h₁
     exact h₁
-  · rintro h A B i ⟨⟨n, k⟩⟩
-    have h₁ : ∀ f : (Simpson.SSSet.avoiding (n + 1) {i | i ≠ k}).toFunctor ⟶ X,
-        ∃ g, (Simpson.SSSet.avoiding (n + 1) {i | i ≠ k}).ι ≫ g = f := h n k
-    rw [← horn_eq] at h₁
-    exact h₁
+  · intro h
+    have h₁ : ∀ (n : ℕ) (k : Fin (n + 2)) (f : (horn n k).toFunctor ⟶ X),
+        ∃ g, (horn n k).ι ≫ g = f := by
+      intro n k
+      rw [horn_eq]
+      exact h n k
+    rintro A B i ⟨j⟩
+    exact h₁ j.1 j.2
 
 /-- A map with the right lifting property against the horns of the library is a fibration. -/
 theorem fibration_of_horns {p : X ⟶ Y}
