@@ -37,7 +37,9 @@ All four points are in the text on main. The text was put together anew after bo
 
 ## Names and versions on main
 
-- `the-speed-has-a-hoelder-continuous-derivative`: sha256 `3cb8b16b61401074e23fb00a111e891f3636e96dbfabdc52bc9f21b52b45d834`
+- `the-speed-has-a-hoelder-continuous-derivative`: sha256 `b714fe9500045725cf80d0728e7e4171275c0b824e73491cbab1b901f066ce72`
 - `the-speed-has-a-hoelder-continuous-derivative-pf`: sha256 `2a30c47fffde09a624d3129e4f4cbab095a1fb8b69f52790dcb32e083cbdfe09`
 
 Later on 17 December 2026 one definition in the proof was changed ("tiny" now means at most `C T^(-10)`), four half sentences were added, and the status lines of both pages were changed. This reviewer has not read these changes.
+
+On 18 December 2026 the claim page got one more credit under "What was known": S. Armstrong, hexagon:2612.02098, Theorem 13.1. The theorem and its proof were not changed. This reviewer has not read the new lines.

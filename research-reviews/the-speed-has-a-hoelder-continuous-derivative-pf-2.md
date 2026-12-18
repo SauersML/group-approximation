@@ -34,5 +34,7 @@ The versions on main are listed below. The second reading was of the final text 
 
 ## Names and versions on main
 
-- `the-speed-has-a-hoelder-continuous-derivative`: sha256 `3cb8b16b61401074e23fb00a111e891f3636e96dbfabdc52bc9f21b52b45d834`
+- `the-speed-has-a-hoelder-continuous-derivative`: sha256 `b714fe9500045725cf80d0728e7e4171275c0b824e73491cbab1b901f066ce72`
 - `the-speed-has-a-hoelder-continuous-derivative-pf`: sha256 `2a30c47fffde09a624d3129e4f4cbab095a1fb8b69f52790dcb32e083cbdfe09`
+
+On 18 December 2026 the claim page got one more credit under "What was known": S. Armstrong, hexagon:2612.02098, Theorem 13.1. The theorem and its proof were not changed. This reviewer has not read the new lines.
