@@ -238,8 +238,14 @@ def below (n : Nat) : NUCat.{u} where
 
 variable {n : Nat}
 
+variable {C} in
+theorem below_hasDim {m : Nat} {x : (C.below n).carrier} :
+    (C.below n).str.HasDim m x ↔ C.str.HasDim m x.1 :=
+  ⟨fun h => ⟨congrArg Subtype.val h.1, fun k hk e => h.2 k hk (Subtype.ext e)⟩,
+   fun h => ⟨Subtype.ext h.1, fun k hk e => h.2 k hk (congrArg Subtype.val e)⟩⟩
+
 theorem below_dim (x : (C.below n).carrier) : (C.below n).dim x = C.dim x.1 :=
-  dim_eq_iff.2 ((InfCat.restrict_hasDim _).2 (C.hasDim_dim x.1))
+  dim_eq_iff.2 (below_hasDim.2 (C.hasDim_dim x.1))
 
 theorem below_bd (e : Bool) (k : Nat) (x : (C.below n).carrier) :
     ((C.below n).str.bd e k x).1 = C.str.bd e k x.1 :=
@@ -253,7 +259,31 @@ def belowι (n : Nat) : Hom (C.below n) C where
   map_src _ _ := rfl
   map_tgt _ _ := rfl
   map_comp _ _ _ h := ⟨congrArg Subtype.val h, rfl⟩
-  map_dim _ _ h := (InfCat.restrict_hasDim _).1 h
+  map_dim _ _ h := below_hasDim.1 h
+
+/-- The arrows below `n` are among those below a larger number. -/
+def belowLE {n m : Nat} (h : n ≤ m) : Hom (C.below n) (C.below m) where
+  toFun x := ⟨x.1, Nat.lt_of_lt_of_le x.2 h⟩
+  map_src _ _ := rfl
+  map_tgt _ _ := rfl
+  map_comp _ _ _ h' := ⟨Subtype.ext (congrArg Subtype.val h'), rfl⟩
+  map_dim _ _ h' := below_hasDim.2 (below_hasDim.1 h')
+
+variable {C} in
+/-- A functor on the arrows below `n`. -/
+def Hom.below (f : Hom C D) (n : Nat) : Hom (C.below n) (D.below n) where
+  toFun x := ⟨f.toFun x.1, Nat.lt_of_le_of_lt (Nat.le_of_eq (f.dim_map x.1)) x.2⟩
+  map_src k x := Subtype.ext (f.map_src k x.1)
+  map_tgt k x := Subtype.ext (f.map_tgt k x.1)
+  map_comp k x y h := by
+    obtain ⟨a, e⟩ := f.map_comp k x.1 y.1 (congrArg Subtype.val h)
+    exact ⟨Subtype.ext a, Subtype.ext e⟩
+  map_dim m x h := below_hasDim.2 (f.map_dim m x.1 (below_hasDim.1 h))
+
+/-- An end in a dimension below `n`, as an arrow below `n`. -/
+def lowBd {j : Nat} (hj : j < n) (e : Bool) (x : C.carrier) : (C.below n).carrier :=
+  ⟨C.str.bd e j x, Nat.lt_of_le_of_lt
+    (Nat.le_trans (Nat.le_of_eq (C.dim_bd e j x)) (Nat.min_le_left _ _)) hj⟩
 
 /-- The end in dimension `n`, as an arrow below `n + 1`. -/
 def lowEnd (n : Nat) (e : Bool) (x : C.carrier) : (C.below (n + 1)).carrier :=

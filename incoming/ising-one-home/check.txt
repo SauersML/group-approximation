@@ -1,0 +1,4 @@
+# ising-one-home, 2026-12-18T01:24Z: Ising: one home for the lemmas about cylinders and for the cells near a group
+GroupApproximation.Ising.Frame.Surface ColdIsing.Frame.mem_cylinder ColdIsing.Frame.card_cylinder_le ColdIsing.Frame.escapes_cylinder
+GroupApproximation.Ising.RearrangePaths ColdIsing.RearrangePaths.site_mem_cylinder
+GroupApproximation.Ising.Flat.T2 ColdIsing.Flat.t2

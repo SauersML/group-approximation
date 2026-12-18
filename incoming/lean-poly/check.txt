@@ -1,3 +1,7 @@
-# lean-poly, 2026-12-18T01:07Z: Strict infinity-categories without identities: the category with every filler above a dimension
+# lean-poly, 2026-12-18T01:24Z: Polygraphs without identities: adding a cell over each arrow of a set, for all ends
 GroupApproximation.StrictCat.Poly.Dim Simpson.InfCat.IsDim.nonUnital Simpson.NUCat.below_dim
 GroupApproximation.StrictCat.Poly.Chaotic Simpson.NUCat.chaoticEquiv Simpson.NUCat.exists_fills_chaotic Simpson.NUCat.toChaotic_injective
+GroupApproximation.StrictCat.Poly.Family Simpson.NUCat.Family.fills_of
+GroupApproximation.StrictCat.Poly.Ch Simpson.NUCat.exists_fills_ch Simpson.NUCat.res_injective Simpson.NUCat.toCh_eq_res_iff
+GroupApproximation.StrictCat.Poly.Cells Simpson.NUCat.Cells.hom_ext Simpson.NUCat.Cells.cell_injective Simpson.NUCat.Cells.out_trivFib
+GroupApproximation.StrictCat.Poly.Polygraph Simpson.NUCat.Cells.isPolygraph Simpson.NUCat.Cells.inn_injective Simpson.NUCat.Cells.cell_ne_inn Simpson.NUCat.isPolygraph_of_empty
