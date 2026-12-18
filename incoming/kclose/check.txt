@@ -1,3 +1,3 @@
-# kclose, 2026-12-18T07:45Z: K-exclusion: the price of the best way through n units of time is close to its mean, with Gaussian tails up to n
+# kclose, 2026-12-18T08:10Z: K-exclusion: the price of the best way through n units of time is close to its mean, with Gaussian tails up to n
 GroupApproximation.KExclusion.Price.Resample GroupApproximation.KExclusion.Price.exp_moment_le GroupApproximation.KExclusion.Price.measureReal_abs_ge_le_of_eexp
 GroupApproximation.KExclusion.Price.Close GroupApproximation.KExclusion.Price.price_tail GroupApproximation.KExclusion.Price.excess_tail

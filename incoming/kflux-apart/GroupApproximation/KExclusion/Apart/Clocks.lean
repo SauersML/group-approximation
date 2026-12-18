@@ -9,9 +9,9 @@ set_option autoImplicit false
 
 For every `e` in a countable set there is a Poisson clock, and the clocks are independent. A
 *listener* `γ` hears finitely many clocks `N γ`, each of them at a set of moments `K γ e`, and is
-happy if the number of rings that it hears (`heard`) lies in a lower set `G γ` of numbers. Then the
-probability that two listeners who never hear the same clock at the same moment are happy is at most
-the product of the probabilities that there is a happy one (`field_apart_le`).
+happy if the number of rings that it hears (`heardBy`) lies in a lower set `G γ` of numbers. Then
+the probability that two listeners who never hear the same clock at the same moment are happy is at
+most the product of the probabilities that there is a happy one (`field_apart_le`).
 
 For finitely many listeners the moments of each clock fall into finitely many classes: two moments
 are in the same class if the same listeners hear the clock then. The numbers of rings in the classes
@@ -20,11 +20,12 @@ the inequality of van den Berg and Kesten applies (`infinitePi_apart_le`). For c
 listeners the event is an increasing union.
 
 Inequalities of this kind for Poisson processes are known: C. Bezuidenhout and G. Grimmett (1991),
-R. Roy and A. Sarkar (1992), and for all increasing events J. van den Berg, *A note on
-disjoint-occurrence inequalities for marked Poisson point processes*, J. Appl. Probab. 33 (1996),
-420-426. They cut the space into small cells and let the size of the cells tend to zero. Here the
-events are decreasing and of a special form, few rings in one of countably many given sets, and for
-them no limit of this kind is needed.
+R. Roy and A. Sarkar (1992, for certain connection events), and for all increasing events J. van den
+Berg, *A note on disjoint-occurrence inequalities for marked Poisson point processes*, J. Appl.
+Probab. 33 (1996), 420-426. They cut the space into small cells and let the size of the cells tend
+to zero. The theorem of the note is for increasing events, and it remarks that its proof does not
+carry over to decreasing ones. Here the events are decreasing and of a special form, few rings in
+one of countably many given sets, and for them no limit of this kind is needed.
 -/
 
 open MeasureTheory Set
@@ -44,7 +45,7 @@ noncomputable def ringsIn (r : Reading) (K : Set ℝ) : ℕ :=
   (Finset.univ.filter fun j : Fin r.1 ↦ r.2 j ∈ K).card
 
 /-- The number of rings of the clocks `N`, each at the moments `K e`. -/
-noncomputable def heard (K : E → Set ℝ) (N : Finset E) (ω : E → Reading) : ℕ :=
+noncomputable def heardBy (K : E → Set ℝ) (N : Finset E) (ω : E → Reading) : ℕ :=
   ∑ e ∈ N, ringsIn (ω e) (K e)
 
 /-- If the set of times consists of whole classes, the numbers of rings add up. -/
@@ -114,9 +115,9 @@ include hK hG hG'
 
 theorem field_apart_finset_le (F : Finset Γ) :
     field ν {ω | ∃ γ ∈ F, ∃ γ' ∈ F, (∀ e ∈ N γ, e ∈ N γ' → Disjoint (K γ e) (K γ' e)) ∧
-        heard (K γ) (N γ) ω ∈ G γ ∧ heard (K γ') (N γ') ω ∈ G' γ'} ≤
-      field ν {ω | ∃ γ, heard (K γ) (N γ) ω ∈ G γ} *
-        field ν {ω | ∃ γ, heard (K γ) (N γ) ω ∈ G' γ} := by
+        heardBy (K γ) (N γ) ω ∈ G γ ∧ heardBy (K γ') (N γ') ω ∈ G' γ'} ≤
+      field ν {ω | ∃ γ, heardBy (K γ) (N γ) ω ∈ G γ} *
+        field ν {ω | ∃ γ, heardBy (K γ) (N γ) ω ∈ G' γ} := by
   classical
   obtain ⟨c, hc⟩ : ∃ c : E → ℝ → F → Bool, ∀ e t γ, c e t γ = decide (t ∈ K γ e) :=
     ⟨fun e t γ ↦ decide (t ∈ K γ e), fun _ _ _ ↦ rfl⟩
@@ -144,7 +145,7 @@ theorem field_apart_finset_le (F : Finset Γ) :
     ⟨fun γ ↦ (N γ ×ˢ Finset.univ).filter fun p ↦ p.2 γ = true ∧ ∃ t, c p.1 t = p.2, fun γ p ↦ by
       rw [Finset.mem_filter, Finset.mem_filter, Finset.mem_product]
       exact ⟨fun h ↦ ⟨h.1.1, Finset.mem_univ _, h.2⟩, fun h ↦ ⟨⟨h.1, Finset.mem_univ _⟩, h.2.2⟩⟩⟩
-  have hheard : ∀ (γ : F) (ω : E → Reading), heard (K γ) (N γ) ω = ∑ p ∈ J γ, T ω p := by
+  have hheard : ∀ (γ : F) (ω : E → Reading), heardBy (K γ) (N γ) ω = ∑ p ∈ J γ, T ω p := by
     intro γ ω
     refine Eq.trans ?_ (Finset.sum_finset_product (J γ) (N γ)
       (fun e ↦ Finset.univ.filter fun s ↦ s γ = true ∧ ∃ t, c e t = s) (hJ γ)).symm
@@ -161,13 +162,13 @@ theorem field_apart_finset_le (F : Finset Γ) :
     obtain ⟨-, h3', -⟩ := Finset.mem_filter.1 h2'
     rw [← ht] at h3 h3'
     exact disjoint_left.1 (h p.1 h1 h1') ((hc' _ _ _).1 h3) ((hc' _ _ _).1 h3')
-  have hforce : ∀ (H : Γ → Set ℕ) (γ : F) (ω : E → Reading), heard (K γ) (N γ) ω ∈ H γ →
+  have hforce : ∀ (H : Γ → Set ℕ) (γ : F) (ω : E → Reading), heardBy (K γ) (N γ) ω ∈ H γ →
       Forces {n : E × (F → Bool) → ℕ | ∃ l : F, ∑ p ∈ J l, n p ∈ H l} (J γ) (T ω) :=
     fun _ γ ω h _ hn ↦
       ⟨γ, mem_of_eq_of_mem ((Finset.sum_congr rfl hn).trans (hheard γ ω).symm) h⟩
   have hback : ∀ H : Γ → Set ℕ,
       (field ν).map T {n : E × (F → Bool) → ℕ | ∃ l : F, ∑ p ∈ J l, n p ∈ H l} ≤
-        field ν {ω | ∃ γ, heard (K γ) (N γ) ω ∈ H γ} := fun H ↦ by
+        field ν {ω | ∃ γ, heardBy (K γ) (N γ) ω ∈ H γ} := fun H ↦ by
     rw [Measure.map_apply hTm (measurableSet_some (G := fun l : F ↦ H l) J)]
     refine measure_mono ?_
     rintro ω ⟨l, hl⟩
@@ -186,15 +187,15 @@ theorem field_apart_finset_le (F : Finset Γ) :
 the product of the probabilities that there is a happy one. -/
 theorem field_apart_le [Countable Γ] :
     field ν {ω | ∃ γ γ', (∀ e ∈ N γ, e ∈ N γ' → Disjoint (K γ e) (K γ' e)) ∧
-        heard (K γ) (N γ) ω ∈ G γ ∧ heard (K γ') (N γ') ω ∈ G' γ'} ≤
-      field ν {ω | ∃ γ, heard (K γ) (N γ) ω ∈ G γ} *
-        field ν {ω | ∃ γ, heard (K γ) (N γ) ω ∈ G' γ} := by
+        heardBy (K γ) (N γ) ω ∈ G γ ∧ heardBy (K γ') (N γ') ω ∈ G' γ'} ≤
+      field ν {ω | ∃ γ, heardBy (K γ) (N γ) ω ∈ G γ} *
+        field ν {ω | ∃ γ, heardBy (K γ) (N γ) ω ∈ G' γ} := by
   classical
   obtain ⟨U, hU⟩ : ∃ U : Finset Γ → Set (E → Reading), ∀ F ω, ω ∈ U F ↔ ∃ γ ∈ F, ∃ γ' ∈ F,
-      (∀ e ∈ N γ, e ∈ N γ' → Disjoint (K γ e) (K γ' e)) ∧ heard (K γ) (N γ) ω ∈ G γ ∧
-        heard (K γ') (N γ') ω ∈ G' γ' :=
+      (∀ e ∈ N γ, e ∈ N γ' → Disjoint (K γ e) (K γ' e)) ∧ heardBy (K γ) (N γ) ω ∈ G γ ∧
+        heardBy (K γ') (N γ') ω ∈ G' γ' :=
     ⟨fun F ↦ {ω | ∃ γ ∈ F, ∃ γ' ∈ F, (∀ e ∈ N γ, e ∈ N γ' → Disjoint (K γ e) (K γ' e)) ∧
-      heard (K γ) (N γ) ω ∈ G γ ∧ heard (K γ') (N γ') ω ∈ G' γ'}, fun _ _ ↦ Iff.rfl⟩
+      heardBy (K γ) (N γ) ω ∈ G γ ∧ heardBy (K γ') (N γ') ω ∈ G' γ'}, fun _ _ ↦ Iff.rfl⟩
   have hmono : Monotone U := fun F F' hF ω hω ↦ by
     obtain ⟨γ, hγ, γ', hγ', h⟩ := (hU _ _).1 hω
     exact (hU _ _).2 ⟨γ, hF hγ, γ', hF hγ', h⟩

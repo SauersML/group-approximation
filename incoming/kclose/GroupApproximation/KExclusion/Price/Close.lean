@@ -132,15 +132,15 @@ theorem lintegral_eexp_rings_le (k : ℕ) (U : Finset (Fin (k + 1))) :
       ∂clock ≤ eexp (∑ _j ∈ U, (Real.exp 1 - 1) / (k + 1)) := by
   have h0 : (0 : ℝ) < k + 1 := by positivity
   have he : 0 ≤ Real.exp 1 - 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
-  obtain ⟨φ, hφ⟩ : ∃ φ : ℝ → ℝ, φ = fun t ↦ ∑ j ∈ U, (part k j).indicator (fun _ ↦ 1) t :=
+  obtain ⟨u, hu⟩ : ∃ u : ℝ → ℝ, u = fun t ↦ ∑ j ∈ U, (part k j).indicator (fun _ ↦ 1) t :=
     ⟨_, rfl⟩
-  have hφm : Measurable φ := by
-    rw [hφ]
+  have hum : Measurable u := by
+    rw [hu]
     exact Finset.measurable_fun_sum _ fun j _ ↦ measurable_const.indicator (measurableSet_part k j)
   -- the sum over the rings
   have h1 : ∀ r : Reading, eexp (∑ j ∈ U,
       (rings r ((j : ℝ) / (k + 1)) (((j : ℝ) + 1) / (k + 1)) : ℝ)) =
-        ∏ l : Fin r.1, eexp (φ (r.2 l)) := by
+        ∏ l : Fin r.1, eexp (u (r.2 l)) := by
     intro r
     rw [← eexp_sum]
     refine congrArg eexp ?_
@@ -150,17 +150,17 @@ theorem lintegral_eexp_rings_le (k : ℕ) (U : Finset (Fin (k + 1))) :
       unfold rings
       exact (Finset.natCast_card_filter _ _).trans
         (Finset.sum_congr rfl fun l _ ↦ ite_part k j (r.2 l))
-    rw [Finset.sum_congr rfl h2, Finset.sum_comm, hφ]
+    rw [Finset.sum_congr rfl h2, Finset.sum_comm, hu]
   -- one ring
-  have h2 : ∀ t, eexp (φ t) ≤
+  have h2 : ∀ t, eexp (u t) ≤
       1 + ∑ j ∈ U, (part k j).indicator (fun _ ↦ ENNReal.ofReal (Real.exp 1 - 1)) t := by
     intro t
     by_cases h : ∃ j ∈ U, t ∈ part k j
     · obtain ⟨j, hj, ht⟩ := h
       have h6 : ∀ i ∈ U, i ≠ j → (part k i).indicator (fun _ ↦ (1 : ℝ)) t = 0 := fun i _ hij ↦
         Set.indicator_of_notMem (fun hi : t ∈ part k i ↦ hij (part_unique hi ht)) _
-      have h3 : φ t = 1 := by
-        rw [hφ]
+      have h3 : u t = 1 := by
+        rw [hu]
         exact (Finset.sum_eq_single_of_mem j hj h6).trans (Set.indicator_of_mem ht _)
       have h4 : eexp 1 = 1 + ENNReal.ofReal (Real.exp 1 - 1) := by
         rw [← ENNReal.ofReal_one, ← ENNReal.ofReal_add zero_le_one he, add_sub_cancel]
@@ -172,13 +172,13 @@ theorem lintegral_eexp_rings_le (k : ℕ) (U : Finset (Fin (k + 1))) :
       exact Finset.single_le_sum
         (f := fun i ↦ (part k i).indicator (fun _ ↦ ENNReal.ofReal (Real.exp 1 - 1)) t)
         (fun i _ ↦ zero_le) hj
-    · have h3 : φ t = 0 := by
-        rw [hφ]
+    · have h3 : u t = 0 := by
+        rw [hu]
         exact Finset.sum_eq_zero fun i hi ↦
           Set.indicator_of_notMem (fun ht : t ∈ part k i ↦ h ⟨i, hi, ht⟩) _
       rw [h3, eexp_zero]
       exact le_self_add
-  have h3 : ∫⁻ t, eexp (φ t) ∂unit ≤
+  have h3 : ∫⁻ t, eexp (u t) ∂unit ≤
       ENNReal.ofReal (1 + ∑ _j ∈ U, (Real.exp 1 - 1) / (k + 1)) := by
     have h4 : ∀ j ∈ U, 0 ≤ (Real.exp 1 - 1) / ((k : ℝ) + 1) := fun _ _ ↦ div_nonneg he h0.le
     have h6 : ∀ j ∈ U, Measurable
@@ -200,7 +200,7 @@ theorem lintegral_eexp_rings_le (k : ℕ) (U : Finset (Fin (k + 1))) :
     refine (mul_le_mul' le_rfl h5).trans (le_of_eq ?_)
     rw [← ENNReal.ofReal_mul he, mul_one_div]
   rw [lintegral_congr h1]
-  exact lintegral_prod_rings_le (ψ := fun t ↦ eexp (φ t)) (measurable_eexp.comp hφm)
+  exact lintegral_prod_rings_le (ψ := fun t ↦ eexp (u t)) (measurable_eexp.comp hum)
     (Finset.sum_nonneg fun _ _ ↦ div_nonneg he h0.le) h3
 
 /-! ### The clocks of one unit of time -/
@@ -470,7 +470,7 @@ def join (m n : ℕ) (v : Fin n → ℤ → Reading) : Blocks :=
 
 theorem join_apply {m n k : ℕ} (hk : k < n) (v : Fin n → ℤ → Reading) (i : ℤ) :
     join m n v (i, m + k) = v ⟨k, hk⟩ i := by
-  have h1 : m + k - m = k := Nat.add_sub_cancel_left
+  have h1 : m + k - m = k := Nat.add_sub_cancel_left m k
   have h2 : m + k - m < n := by rwa [h1]
   have h3 : (⟨m + k - m, h2⟩ : Fin n) = ⟨k, hk⟩ := Fin.ext h1
   have h4 : join m n v (i, m + k) = v ⟨m + k - m, h2⟩ i := dif_pos h2

@@ -253,7 +253,7 @@ def clocks (p : Piece) : Finset (ℤ × ℕ) :=
 
 /-- **A piece pays for its steps and for the rings that it hears.** -/
 theorem price_eq (a b : ℝ) (ω : Blocks) (p : Piece) :
-    p.price a b ω = pathSteps a b p.x p.spots p.y + heard p.times p.clocks ω := by
+    p.price a b ω = pathSteps a b p.x p.spots p.y + heardBy p.times p.clocks ω := by
   have hd : ∀ i i' : Fin p.spots.length, (p.spots[i.1]).block = (p.spots[i'.1]).block → i ≠ i' →
       Disjoint (p.spots[i.1]).span (p.spots[i'.1]).span := by
     intro i i' e hne
@@ -271,9 +271,9 @@ theorem price_eq (a b : ℝ) (ω : Blocks) (p : Piece) :
     · rintro ⟨s, hs, he, ht⟩
       obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.1 hs
       exact ⟨⟨i, hi⟩, he, ht⟩
-  have h2 : (p.spots.map fun s ↦ ringsIn (ω s.block) s.span).sum = heard p.times p.clocks ω := by
+  have h2 : (p.spots.map fun s ↦ ringsIn (ω s.block) s.span).sum = heardBy p.times p.clocks ω := by
     rw [← h1, ← Fin.sum_univ_fun_getElem]
-    exact sum_ringsIn_eq_heard (fun i : Fin p.spots.length ↦ (p.spots[i.1]).block)
+    exact sum_ringsIn_eq_heardBy (fun i : Fin p.spots.length ↦ (p.spots[i.1]).block)
       (fun i ↦ (p.spots[i.1]).span) hd ω
   rw [← h2]
   exact pathPrice_eq a b ω p.y p.spots p.x

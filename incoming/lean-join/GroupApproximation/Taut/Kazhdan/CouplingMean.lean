@@ -265,7 +265,8 @@ theorem exists_invariant_truncation [Countable L] (hm : ∀ g : L × Q, Measurab
       linarith [not_le.1 h2]
 
 /-- A vector of `L²(D, E)` that is fixed by `L` gives a bounded map on `Z` that is equivariant under
-`Q` and invariant under `L`. -/
+`Q` and invariant under `L`, and at almost every point of `D` it is not farther from `v` than `φ`
+is. -/
 theorem exists_invariant_map [Countable L] [Countable Q] (h : StrictCoupling L Q m Y D)
     (π : Q →* (E ≃ₗᵢ[ℝ] E)) {φ : Lp E 2 (onDom m D)} (hφ : ∀ l, lpRep h π l φ = φ) {v : E}
     (hv : ‖v‖ = 1) :

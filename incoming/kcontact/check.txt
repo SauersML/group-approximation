@@ -1,0 +1,5 @@
+# kcontact, 2026-12-18T08:10Z: K-exclusion: two families of ways, their border and contacts
+GroupApproximation.KExclusion.Price.Defs GroupApproximation.KExclusion.Price.map_shift
+GroupApproximation.KExclusion.SpeedEnds GroupApproximation.KExclusion.speed_le
+GroupApproximation.KExclusion.Price.Gap GroupApproximation.KExclusion.Price.exists_cone_of_corner
+GroupApproximation.KExclusion.Price.Contact GroupApproximation.KExclusion.Price.EarlyMeeting GroupApproximation.KExclusion.Price.FewContacts GroupApproximation.KExclusion.Price.TypicalPrices GroupApproximation.KExclusion.Price.ShortWays

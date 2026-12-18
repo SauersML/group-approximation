@@ -71,37 +71,29 @@ variable {K p : ℝ} {g : ℤ → ℝ} {s : Finset ℤ}
 
 /-- There are arbitrarily late times after which the mean height rises by nearly `n * speed K p` in
 the next `n` units of time. -/
-theorem exists_late (hp : 0 ≤ p) (hpK : p ≤ K) {n : ℕ} (hn : 1 ≤ n) (T₀ : ℝ) :
-    ∃ T : ℝ, 0 ≤ T ∧ T₀ ≤ T ∧ n * speed K p - 1 ≤ lineMean K (T + n) p - lineMean K T p := by
+theorem exists_late (hp : 0 ≤ p) (hpK : p ≤ K) (n T₀ : ℕ) : ∃ T : ℕ, T₀ ≤ T ∧
+    n * speed K p - 1 ≤ lineMean K ((T + n : ℕ) : ℝ) p - lineMean K (T : ℝ) p := by
   by_contra h
-  obtain ⟨T₁, hT₁⟩ : ∃ T₁, T₁ = max T₀ 0 := ⟨_, rfl⟩
-  have hT0 : 0 ≤ T₁ := by
-    rw [hT₁]
-    exact le_max_right _ _
-  have hT2 : T₀ ≤ T₁ := by
-    rw [hT₁]
-    exact le_max_left _ _
-  have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-  have h1 : ∀ T, T₁ ≤ T → lineMean K (T + n) p - lineMean K T p < n * speed K p - 1 := by
-    intro T hT
-    by_contra h2
-    exact h ⟨T, hT0.trans hT, hT2.trans hT, not_lt.1 h2⟩
-  have h2 : ∀ j : ℕ, lineMean K (T₁ + j * n) p ≤ lineMean K T₁ p + j * (n * speed K p - 1) := by
+  have h1 : ∀ T : ℕ, T₀ ≤ T →
+      lineMean K ((T + n : ℕ) : ℝ) p - lineMean K (T : ℝ) p < n * speed K p - 1 :=
+    fun T hT ↦ not_le.1 fun h2 ↦ h ⟨T, hT, h2⟩
+  have h2 : ∀ j : ℕ, lineMean K ((T₀ + j * n : ℕ) : ℝ) p ≤
+      lineMean K (T₀ : ℝ) p + j * (n * speed K p - 1) := by
     intro j
     induction j with
-    | zero => rw [Nat.cast_zero, zero_mul, zero_mul, add_zero, add_zero]
+    | zero => simp
     | succ j ih =>
-      have h3 := h1 (T₁ + j * n) (le_add_of_nonneg_right (mul_nonneg (Nat.cast_nonneg j) hn0))
-      have h4 : T₁ + ((j + 1 : ℕ) : ℝ) * n = T₁ + j * n + n := by
-        push_cast
-        ring
-      rw [h4]
-      push_cast
+      have h3 := h1 (T₀ + j * n) (Nat.le_add_right _ _)
+      have h4 : T₀ + (j + 1) * n = T₀ + j * n + n := by ring
+      have h5 : ((j + 1 : ℕ) : ℝ) = j + 1 := Nat.cast_succ j
+      rw [h4, h5]
       linarith
-  obtain ⟨j, hj⟩ := exists_nat_gt (lineMean K T₁ p)
-  have h3 := mul_speed_le hp hpK (add_nonneg hT0 (mul_nonneg (Nat.cast_nonneg j) hn0))
+  obtain ⟨j, hj⟩ := exists_nat_gt (lineMean K (T₀ : ℝ) p)
+  have h3 := mul_speed_le hp hpK (Nat.cast_nonneg (α := ℝ) (T₀ + j * n))
   have h4 := h2 j
-  have h5 := mul_nonneg hT0 (speed_nonneg hp hpK)
+  have h5 := mul_nonneg (Nat.cast_nonneg (α := ℝ) T₀) (speed_nonneg hp hpK)
+  have h6 : ((T₀ + j * n : ℕ) : ℝ) = T₀ + j * n := by rw [Nat.cast_add, Nat.cast_mul]
+  rw [h6] at h3 h4
   linarith
 
 /-! ### The row at a late time as a new start -/
@@ -215,7 +207,6 @@ theorem HeightsArePrices.tendsto_pos (H : HeightsArePrices K p) (hp : 0 ≤ p) (
   obtain ⟨c, hc⟩ : ∃ c, c = p * ((x : ℝ) - z) + w * n := ⟨_, rfl⟩
   have h1 := H (steep K z) (admissible_steep (hp.trans hpK) z) n x (fun r ↦ max (r - c) 0)
     ((continuous_id.sub continuous_const).max continuous_const) ⟨1, |c| + 1, fun r ↦ by
-      change |max (r - c) 0| ≤ (|c| + 1) * Real.exp (1 * |r|)
       have h2 : |max (r - c) 0| ≤ |r| + |c| := by
         rw [abs_of_nonneg (le_max_right _ _)]
         refine max_le ?_ (add_nonneg (abs_nonneg r) (abs_nonneg c))
@@ -241,15 +232,18 @@ theorem HeightsArePrices.tendsto_pos (H : HeightsArePrices K p) (hp : 0 ≤ p) (
 `a` times the means of the positive parts of two excesses, plus a term from the fourth moment. -/
 theorem HeightsArePrices.rough_le {K : ℕ} (H : HeightsArePrices K p) (hr : RoughRows K p)
     (hp : 0 ≤ p) (hpK : p ≤ K) {ε : ℝ} (hε : 0 < ε) : ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ l : ℕ in atTop,
-      ∀ (n : ℕ) (z : ℤ) (a : ℝ), 1 ≤ n → 0 < a → (l : ℝ) ^ (1 - ε) ≤
+      ∀ (n : ℕ) (z : ℤ) (a : ℝ), 0 < a → (l : ℝ) ^ (1 - ε) ≤
         a * (2 * ∫ ω, max (excess (K - p) p (speed K p) ω 0 n z 0) 0 ∂blockLaw +
           2 * ∫ ω, max (excess (K - p) p (speed K p) ω 0 n z l) 0 ∂blockLaw + 2) +
             C * (l : ℝ) ^ 2 / a ^ 2 := by
   obtain ⟨C, hC, h1⟩ := exists_eventually_rough K
   refine ⟨C, hC, ?_⟩
-  filter_upwards [hr ε hε, eventually_ge_atTop 1] with l hl hl1 n z a hn ha
+  filter_upwards [hr ε hε, eventually_ge_atTop 1] with l hl hl1 n z a ha
   obtain ⟨T₀, hT₀⟩ := eventually_atTop.1 hl
-  obtain ⟨T, hT, hTT, hT1⟩ := exists_late hp hpK hn T₀
+  obtain ⟨T, hTT, hT1⟩ := exists_late hp hpK n T₀
+  have hT : (0 : ℝ) ≤ T := Nat.cast_nonneg T
+  have hTN := hT₀ (T + n) (hTT.trans (Nat.le_add_right T n))
+  rw [Nat.cast_add] at hT1 hTN
   have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   have hTn : 0 ≤ T + n := add_nonneg hT hn0
   obtain ⟨Q₀, hQ₀⟩ : ∃ Q₀, Q₀ = ∫ ω, max (excess (K - p) p (speed K p) ω 0 n z 0) 0 ∂blockLaw :=
@@ -271,7 +265,7 @@ theorem HeightsArePrices.rough_le {K : ℕ} (H : HeightsArePrices K p) (hr : Rou
   · refine h2.trans (add_le_add_left (mul_le_mul_of_nonneg_left ?_ ha.le) _)
     rw [Int.cast_zero]
     linarith
-  · filter_upwards [hT₀ (T + n) (by linarith), h1 p hp hpK (T + n) l] with m hm hm'
+  · filter_upwards [hTN, h1 p hp hpK (T + n) l] with m hm hm'
     have h3 := semi_abs_diff_le (s := wide m) hp hpK hT hn0 z l (speed K p * n)
     have h4 := (hm' (T + n) ⟨hTn, le_rfl⟩ 0 (by rw [abs_zero]; exact Nat.cast_nonneg l) l hl1
       le_rfl).2
@@ -463,7 +457,7 @@ theorem HeightsArePrices.exists_size_ge_of_le_one {K : ℕ} (H : HeightsArePrice
     congr 1
     push_cast
     ring
-  have h4 := h2 n (-z) (A * t) hn (mul_pos hA0 ht0)
+  have h4 := h2 n (-z) (A * t) (mul_pos hA0 ht0)
   rw [e₁, e₂] at h4
   have h5 : C * (t * r * t ^ 2) / (A * t) ^ 2 ≤ t * r / 2 := by
     rw [div_le_iff₀ (pow_pos (mul_pos hA0 ht0) 2)]

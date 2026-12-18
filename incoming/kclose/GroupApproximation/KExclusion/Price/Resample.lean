@@ -222,6 +222,7 @@ theorem one_variable [IsProbabilityMeasure μ] {g : S → ℝ} (hg : Measurable 
       exact eexp_add_eexp_neg_le hθ (d p)
     have h6 : 0 ≤ A * θ ^ 2 := mul_nonneg hA (sq_nonneg θ)
     have h7 : 0 ≤ 1 + A * θ ^ 2 := by linarith
+    have h8 : Measurable fun p ↦ eexp (1 * d p) + eexp (-(1 * d p)) := (hem 1).add (hen 1)
     calc ∫⁻ p, eexp (θ * d p) ∂μ.prod μ + ∫⁻ p, eexp (-(θ * d p)) ∂μ.prod μ
         = ∫⁻ p, (eexp (θ * d p) + eexp (-(θ * d p))) ∂μ.prod μ :=
           (lintegral_add_left (hem θ) _).symm
@@ -230,7 +231,7 @@ theorem one_variable [IsProbabilityMeasure μ] {g : S → ℝ} (hg : Measurable 
       _ = ENNReal.ofReal 2 + ENNReal.ofReal (θ ^ 2) *
             (∫⁻ p, eexp (1 * d p) ∂μ.prod μ + ∫⁻ p, eexp (-(1 * d p)) ∂μ.prod μ) := by
           rw [lintegral_add_left measurable_const, lintegral_const, measure_univ, mul_one,
-            lintegral_const_mul _ ((hem 1).add (hen 1)), lintegral_add_left (hem 1)]
+            lintegral_const_mul _ h8, lintegral_add_left (hem 1)]
       _ ≤ ENNReal.ofReal 2 + ENNReal.ofReal (θ ^ 2) * (ENNReal.ofReal A + ENNReal.ofReal A) :=
           add_le_add le_rfl (mul_le_mul' le_rfl (add_le_add h1 h1'))
       _ = ENNReal.ofReal (1 + A * θ ^ 2) + ENNReal.ofReal (1 + A * θ ^ 2) := by
@@ -358,7 +359,9 @@ theorem exp_moment_le [IsProbabilityMeasure μ] {A : ℝ} (hA : 0 ≤ A) (n : �
     have h5 : ∀ θ : ℝ, |θ| ≤ 1 → ∫⁻ p, eexp (θ * (f (Fin.cons p.1 p.2) - h p.1))
         ∂μ.prod (copies μ n) ≤ eexp (n * (A * θ ^ 2)) := by
       intro θ hθ
-      rw [lintegral_prod _ (measurable_eexp.comp (hD.const_mul θ)).aemeasurable]
+      have h6 : Measurable fun p : S × (Fin n → S) ↦ eexp (θ * (f (Fin.cons p.1 p.2) - h p.1)) :=
+        measurable_eexp.comp (hD.const_mul θ)
+      rw [lintegral_prod _ h6.aemeasurable]
       refine (lintegral_mono fun x ↦ h1' x θ hθ).trans (le_of_eq ?_)
       rw [lintegral_const, measure_univ, mul_one]
     have h6 : Integrable (fun p : S × (Fin n → S) ↦ f (Fin.cons p.1 p.2))
@@ -398,11 +401,13 @@ theorem exp_moment_le [IsProbabilityMeasure μ] {A : ℝ} (hA : 0 ≤ A) (n : �
         rw [← eexp_add]
         congr 1
         ring
-      rw [lintegral_congr h13, lintegral_const_mul _
-        (measurable_eexp.comp (((hx x).sub_const (h x)).const_mul θ))]
+      have h14 : Measurable fun y : Fin n → S ↦ eexp (θ * (f (Fin.cons x y) - h x)) :=
+        measurable_eexp.comp (((hx x).sub_const (h x)).const_mul θ)
+      rw [lintegral_congr h13, lintegral_const_mul _ h14]
       exact mul_le_mul' le_rfl (h1' x θ hθ)
-    rw [h8, ← map_cons μ n, lintegral_map h10 hT,
-      lintegral_prod _ (h10.comp hT).aemeasurable]
+    have h15 : Measurable fun p : S × (Fin n → S) ↦ eexp (θ * (f (Fin.cons p.1 p.2) - m)) :=
+      h10.comp hT
+    rw [h8, ← map_cons μ n, lintegral_map h10 hT, lintegral_prod _ h15.aemeasurable]
     refine (lintegral_mono h12).trans ?_
     rw [lintegral_mul_const _ h11]
     refine (mul_le_mul' h9 le_rfl).trans (le_of_eq ?_)
@@ -439,7 +444,7 @@ theorem measureReal_abs_ge_le_of_eexp [IsProbabilityMeasure μ] {X : S → ℝ} 
   have h1 : ∀ η : ℝ, |η| = θ → Integrable (fun x ↦ Real.exp (η * X x)) μ ∧
       ∫ x, Real.exp (η * X x) ∂μ ≤ Real.exp (T * θ ^ 2) := by
     intro η hη
-    have h2 := h η (hη.trans_le hθ1)
+    have h2 := h η (hη.trans_le ((le_abs_self θ).trans hθ1))
     have h3 : η ^ 2 = θ ^ 2 := by rw [← sq_abs, hη]
     rw [h3] at h2
     exact ⟨integrable_exp_of_eexp (hX.const_mul η) (ne_top_of_le_ne_top (eexp_ne_top _) h2),

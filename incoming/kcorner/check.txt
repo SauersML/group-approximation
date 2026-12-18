@@ -1,4 +1,4 @@
-# kcorner, 2026-12-18T08:05Z: K-exclusion: a corner of the flux gives a cone, if heights are prices and rough
+# kcorner, 2026-12-18T08:10Z: K-exclusion: a corner of the flux gives a cone, if heights are prices and rough
 GroupApproximation.KExclusion.Price.Defs GroupApproximation.KExclusion.Price.map_shift
 GroupApproximation.KExclusion.Price.Cone GroupApproximation.KExclusion.Price.NoCone
 GroupApproximation.KExclusion.Price.RoughRows GroupApproximation.KExclusion.Price.RoughRows

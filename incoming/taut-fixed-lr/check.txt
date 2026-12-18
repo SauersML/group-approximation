@@ -1,2 +1,4 @@
-# taut-fixed-lr, 2026-12-18T08:00Z: Rigidity: fixed points on L^r beyond r = 4, the inequality at one point
+# taut-fixed-lr, 2026-12-18T08:10Z: Rigidity: fixed points on L^r beyond r = 4, the inequality at one point and the derivative of the weight
 GroupApproximation.Taut.Lr.Weighted GroupApproximation.Taut.Lr.exists_weighted_le
+GroupApproximation.Taut.Lr.Functional GroupApproximation.Taut.Lr.IsGrowth.hasDerivAt_integral
+GroupApproximation.Taut.Lr.Weight GroupApproximation.Taut.Lr.isGrowth_weight

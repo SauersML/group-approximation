@@ -25,14 +25,14 @@ namespace GroupApproximation.KExclusion
 open Growth.Line (Reading field)
 
 /-- Finitely many disjoint cells: the numbers of rings add up. -/
-theorem sum_ringsIn_eq_heard {E I : Type*} [DecidableEq E] [Fintype I] (φ : I → E) (C : I → Set ℝ)
+theorem sum_ringsIn_eq_heardBy {E I : Type*} [DecidableEq E] [Fintype I] (φ : I → E) (C : I → Set ℝ)
     (hd : ∀ i i', φ i = φ i' → i ≠ i' → Disjoint (C i) (C i')) (ω : E → Reading) :
     ∑ i, ringsIn (ω (φ i)) (C i) =
-      heard (fun e ↦ {t | ∃ i, φ i = e ∧ t ∈ C i}) (Finset.univ.image φ) ω := by
+      heardBy (fun e ↦ {t | ∃ i, φ i = e ∧ t ∈ C i}) (Finset.univ.image φ) ω := by
   classical
   have h1 : ∀ (r : Reading) (K : Set ℝ),
       ringsIn r K = ∑ j : Fin r.1, if r.2 j ∈ K then 1 else 0 := fun r K ↦ Finset.card_filter _ _
-  unfold heard
+  unfold heardBy
   rw [← Finset.sum_fiberwise_of_maps_to (s := Finset.univ) (t := Finset.univ.image φ) (g := φ)
     fun _ hi ↦ Finset.mem_image_of_mem φ hi]
   refine Finset.sum_congr rfl fun e _ ↦ ?_
@@ -164,7 +164,7 @@ theorem measurableSet_times (ρ : Route) (e : ℤ × ℕ) : MeasurableSet (ρ.ti
 
 /-- **A route pays for its steps and for the rings that it hears.** -/
 theorem price_eq (a b : ℝ) (ω : Blocks) (ρ : Route) :
-    ρ.price a b ω = ρ.steps a b + heard ρ.times (Finset.univ.image ρ.clock) ω := by
+    ρ.price a b ω = ρ.steps a b + heardBy ρ.times (Finset.univ.image ρ.clock) ω := by
   have hd : ∀ i i' : ρ.Part, ρ.clock i = ρ.clock i' → i ≠ i' →
       Disjoint (cell (ρ.w i.1).1 i.2) (cell (ρ.w i'.1).1 i'.2) := by
     rintro ⟨k, j⟩ ⟨k', j'⟩ h hne
@@ -178,13 +178,13 @@ theorem price_eq (a b : ℝ) (ω : Blocks) (ρ : Route) :
     refine Finset.sum_congr rfl fun k _ ↦ ?_
     unfold wayPrice waySteps
     ring
-  have h2 : heard ρ.times (Finset.univ.image ρ.clock) ω =
+  have h2 : heardBy ρ.times (Finset.univ.image ρ.clock) ω =
       ∑ k : Fin ρ.n, ∑ j : Fin ((ρ.w k).1 + 1), rings (ω ((ρ.w k).2 j, ρ.m + k))
         (j / ((ρ.w k).1 + 1)) ((j + 1) / ((ρ.w k).1 + 1)) := by
-    rw [times_eq, ← sum_ringsIn_eq_heard ρ.clock _ hd, Fintype.sum_sigma]
+    rw [times_eq, ← sum_ringsIn_eq_heardBy ρ.clock _ hd, Fintype.sum_sigma]
     exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦
       (rings_eq_ringsIn _ _ _).symm
-  have h3 : ((heard ρ.times (Finset.univ.image ρ.clock) ω : ℕ) : ℝ) =
+  have h3 : ((heardBy ρ.times (Finset.univ.image ρ.clock) ω : ℕ) : ℝ) =
       ∑ k : Fin ρ.n, ∑ j : Fin ((ρ.w k).1 + 1), (rings (ω ((ρ.w k).2 j, ρ.m + k))
         (j / ((ρ.w k).1 + 1)) ((j + 1) / ((ρ.w k).1 + 1)) : ℝ) := by
     rw [h2, Nat.cast_sum]

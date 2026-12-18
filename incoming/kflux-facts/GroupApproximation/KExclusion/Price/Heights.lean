@@ -94,7 +94,6 @@ theorem HeightsArePrices.tendsto_meanHeight (H : HeightsArePrices K p) (hg : Adm
     (n : ℕ) (x : ℤ) : Tendsto (fun m : ℕ ↦ meanHeight K (wide m) n x g) atTop
       (𝓝 (∫ ω, heightAt K p g ω n x ∂blockLaw)) := by
   refine H g hg n x (fun r ↦ r) continuous_id ⟨1, 1, fun r ↦ ?_⟩
-  change |r| ≤ 1 * Real.exp (1 * |r|)
   rw [one_mul, one_mul]
   have h1 := Real.add_one_le_exp |r|
   linarith
@@ -112,7 +111,6 @@ theorem HeightsArePrices.integral_exp_heightAt_le (H : HeightsArePrices K p)
       Real.exp (θ * ∫ ω, heightAt K p g ω n x ∂blockLaw + n * (Real.exp θ - 1 - θ)) := by
   have h1 := H g hg n x (fun r ↦ Real.exp (θ * r))
     (Real.continuous_exp.comp (continuous_const.mul continuous_id)) ⟨|θ|, 1, fun r ↦ by
-      change |Real.exp (θ * r)| ≤ 1 * Real.exp (|θ| * |r|)
       rw [Real.abs_exp, one_mul, ← abs_mul]
       exact Real.exp_le_exp.2 (le_abs_self _)⟩
   have h2 : Tendsto (fun m : ℕ ↦ Real.exp (θ * meanHeight K (wide m) n x g +
