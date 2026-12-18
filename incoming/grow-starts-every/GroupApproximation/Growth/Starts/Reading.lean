@@ -5,12 +5,13 @@ import GroupApproximation.Growth.Starts.Statement
 # What the limit of the exclusion process says about test functions
 
 A product of test functions along a process is one bounded continuous function of its rescaled
-heights at finitely many places and times (`exists_reading`).  So under `ExclusionLimit` its mean
+heights at finitely many places and times (`exists_reading`).  So if the exclusion process with one
+fixed parameter has a limit (`HasLimit` for this parameter), then its mean
 has a limit that depends on the limit of the starts only, neither on the asymmetry nor on the starts
 themselves (`exists_limit`).  Therefore the mean depends continuously on the start, uniformly in the
 scale (`near_starts`).
 
-Everything here is relative to `ExclusionLimit`, or it is about the units.
+Everything here is relative to that limit, or it is about the units.
 -/
 
 set_option autoImplicit false
@@ -197,17 +198,18 @@ theorem growsFrom_windows {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {m :
   exact h.martingale G hG s t hst l hl
 
 /-- **The means of test functions have a limit that depends on the limit of the starts only.** -/
-theorem exists_limit (H : ExclusionLimit) (y : S → ℝ) {Ψ : (S → ℝ) → ℝ} (hΨ : Law.IsTest Ψ)
+theorem exists_limit {limit : C(ℝ, ℝ) → (n : ℕ) → (Fin n → ℝ × ℝ) → ProbabilityMeasure (Fin n → ℝ)}
+    {c : ℝ} (H : HasLimit 0 {(c, 0)} limit) (y : S → ℝ) {Ψ : (S → ℝ) → ℝ} (hΨ : Law.IsTest Ψ)
     {l : List (((S → ℝ) → ℝ) × ℝ)} (hl : ∀ p ∈ l, Law.IsTest p.1 ∧ 0 < p.2) {s : ℝ}
-    (hs : 0 < s) : ∃ Λ : C(ℝ, ℝ) → ℝ, ∀ (m : ℕ) (c : ℝ), 0 ≤ c → ∀ (f : C(ℝ, ℝ)) (T : ℕ → ℝ)
+    (hs : 0 < s) : ∃ Λ : C(ℝ, ℝ) → ℝ, ∀ (m : ℕ) (f : C(ℝ, ℝ)) (T : ℕ → ℝ)
       (h : ℕ → Front), StartsConverge T h f → ∀ (Ω : ℕ → Type)
         (_ : ∀ j, MeasurableSpace (Ω j)) (P : ∀ j, Measure (Ω j))
         (X : ∀ j, ℝ≥0 → Ω j → Front), (∀ j, GrowsFrom (P j) m c 0 (h j) (X j)) →
         Tendsto (fun j ↦ pathMean (P j) (X j) y (scale (T j)) s l Ψ) atTop (𝓝 (Λ f)) := by
   obtain ⟨n, pts, g, hpts, hg⟩ := exists_reading y hΨ l hl s hs
-  refine ⟨fun f ↦ ∫ z, g z ∂(H.limit f n pts : Measure (Fin n → ℝ)),
-    fun m c hc f T h hconv Ω _ P X hX ↦ ?_⟩
-  refine (H.hasLimit (c, 0) ⟨hc, rfl⟩ f T h hconv n pts hpts Ω _ P X
+  refine ⟨fun f ↦ ∫ z, g z ∂(limit f n pts : Measure (Fin n → ℝ)),
+    fun m f T h hconv Ω _ P X hX ↦ ?_⟩
+  refine (H (c, 0) (Set.mem_singleton _) f T h hconv n pts hpts Ω _ P X
     (fun j ↦ growsFrom_windows (hX j) 0) g).congr' ?_
   filter_upwards [hconv.times.eventually_gt_atTop 0] with j hj
   exact integral_congr_ae (Eventually.of_forall fun ω ↦ (hg (T j) hj (Ω j) (X j) ω).symm)
@@ -357,9 +359,10 @@ theorem converge_of_near {T : ℕ → ℝ} {v : ℕ → Front} {f : C(ℝ, ℝ)}
 /-- **Continuity in the start**, uniformly in the scale.  Without window moves, a process from a
 front `V` that is close to the start `h j` on a long interval has nearly the same mean of test
 functions as one from `h j`.  The bound `A` for the growth of `V` is arbitrary. -/
-theorem near_starts (H : ExclusionLimit) {S : Type} [Fintype S] (y : S → ℝ) {Ψ : (S → ℝ) → ℝ}
+theorem near_starts {limit : C(ℝ, ℝ) → (n : ℕ) → (Fin n → ℝ × ℝ) → ProbabilityMeasure (Fin n → ℝ)}
+    {c : ℝ} (H : HasLimit 0 {(c, 0)} limit) {S : Type} [Fintype S] (y : S → ℝ) {Ψ : (S → ℝ) → ℝ}
     (hΨ : Law.IsTest Ψ) {l : List (((S → ℝ) → ℝ) × ℝ)} (hl : ∀ p ∈ l, Law.IsTest p.1 ∧ 0 < p.2)
-    {s : ℝ} (hs : 0 < s) (m : ℕ) {c : ℝ} (hc : 0 ≤ c) {f : C(ℝ, ℝ)} {T : ℕ → ℝ} {h : ℕ → Front}
+    {s : ℝ} (hs : 0 < s) (m : ℕ) {f : C(ℝ, ℝ)} {T : ℕ → ℝ} {h : ℕ → Front}
     (hconv : StartsConverge T h f) {A : ℝ} (hA : 0 ≤ A) {e : ℝ} (he : 0 < e) :
     ∃ d > 0, ∃ B : ℝ, ∀ᶠ j in atTop, ∀ V : Front,
       (∀ x : ℤ, |(x : ℝ)| ≤ B * scale (T j) ^ 2 → |(V x : ℝ) - h j x| ≤ d * scale (T j)) →
@@ -414,8 +417,8 @@ theorem near_starts (H : ExclusionLimit) {S : Type} [Fintype S] (y : S → ℝ) 
     have h10 := abs_le.1 h7
     have h11 := abs_le.1 h9
     exact abs_le.2 ⟨by linarith [h10.1, h11.1], by linarith [h10.2, h11.2]⟩
-  have l1 := hΛ m c hc f _ V c2 Ω i P X hX
-  have l2 := hΛ m c hc f _ _ c1 Ω' i' P' X' hX'
+  have l1 := hΛ m f _ V c2 Ω i P X hX
+  have l2 := hΛ m f _ _ c1 Ω' i' P' X' hX'
   have l3 := (l1.sub l2).abs
   rw [sub_self, abs_zero] at l3
   obtain ⟨n, hn⟩ := (l3.eventually_lt_const he).exists
