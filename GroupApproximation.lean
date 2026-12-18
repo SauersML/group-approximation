@@ -7871,6 +7871,8 @@ import GroupApproximation.Taut.Hyperbolic.Action
 import GroupApproximation.Taut.Hyperbolic.Main
 import GroupApproximation.Taut.Hyperbolic.Space
 import GroupApproximation.Taut.Lattice.Action
+import GroupApproximation.Taut.Lattice.Hyp
+import GroupApproximation.Taut.Lattice.Orientation
 import GroupApproximation.Taut.Lattice.Proper
 import GroupApproximation.Taut.Lattice.Statement
 import GroupApproximation.Taut.Minors.Basic
@@ -7901,6 +7903,10 @@ import GroupApproximation.Taut.Plane.Motion
 import GroupApproximation.Taut.Plane.Siegel
 import GroupApproximation.Taut.Plane.Space
 import GroupApproximation.Taut.Plane.Visual
+import GroupApproximation.Taut.Quotient.Frames
+import GroupApproximation.Taut.Quotient.Motion
+import GroupApproximation.Taut.Quotient.SingleMap
+import GroupApproximation.Taut.Quotient.Statement
 import GroupApproximation.Taut.Stokes.Algebra
 import GroupApproximation.Taut.Stokes.Constancy
 import GroupApproximation.Taut.Stokes.Jacobian
