@@ -34,6 +34,7 @@ variable {Ω I I' : Type*} [Fintype I] [Fintype I'] {R : Rings Ω I} {R' : Rings
 
 /-! ### The semigroup is linear -/
 
+omit [Fintype I] in
 theorem Tame.bdd_mul {H f : Ω → ℝ} (hH : Bdd H) (hf : R.Tame f) : R.Tame (H * f) := by
   intro x
   obtain ⟨M, hM⟩ := hH
@@ -43,6 +44,7 @@ theorem Tame.bdd_mul {H f : Ω → ℝ} (hH : Bdd H) (hf : R.Tame f) : R.Tame (H
   rw [Pi.mul_apply, abs_mul, mul_assoc]
   exact mul_le_mul (hM _) (h l) (abs_nonneg _) hM0
 
+omit [Fintype I] in
 theorem Tame.mul_add {f g : Ω → ℝ} (hf : R.Tame f) (hg : R.Tame g) (c : ℝ) :
     R.Tame fun y ↦ c * f y + g y := by
   intro x
@@ -371,8 +373,8 @@ end Mixture
 /-- A limit in two steps, first in `N` and then in `T`: if `F (T, N)` is close to `b` for late `T`
 and then late `N`, the limits in `N` converge to `b`. -/
 theorem tendsto_of_curry {τ ν : Type*} {lT : Filter τ} {lN : Filter ν} [lN.NeBot] {F : τ × ν → ℝ}
-    {φ : τ → ℝ} {b : ℝ} (hF : Tendsto F (lT.curry lN) (𝓝 b))
-    (hφ : ∀ᶠ T in lT, Tendsto (fun N ↦ F (T, N)) lN (𝓝 (φ T))) : Tendsto φ lT (𝓝 b) := by
+    {Φ : τ → ℝ} {b : ℝ} (hF : Tendsto F (lT.curry lN) (𝓝 b))
+    (hφ : ∀ᶠ T in lT, Tendsto (fun N ↦ F (T, N)) lN (𝓝 (Φ T))) : Tendsto Φ lT (𝓝 b) := by
   refine (closed_nhds_basis b).tendsto_right_iff.2 fun s hs ↦ ?_
   have h := eventually_curry_iff.1 (hF.eventually_mem hs.1)
   filter_upwards [h, hφ] with T h1 h2
@@ -382,7 +384,7 @@ theorem tendsto_of_curry {τ ν : Type*} {lT : Filter τ} {lN : Filter ν} [lN.N
 `n` entries `(H, H', t)`, and let `G T N`, `G' T N` be two last functions.  Suppose that for each
 choice `w` of one function from each entry `c T * J` is close to `j w`, or to `j' w` with `G'` in
 the place of `G`, for late `T` and then late `N`.  Then the correlation of the differences, if it
-has limits `φ T` in `N`, converges in `T` to the sum of the numbers `j w - j' w` with signs. -/
+has limits `Φ T` in `N`, converges in `T` to the sum of the numbers `j w - j' w` with signs. -/
 theorem tendsto_diff {τ ν : Type*} {lT : Filter τ} {lN : Filter ν} [lN.NeBot] {Ω I I' : ν → Type*}
     [∀ N, Fintype (I N)] [∀ N, Fintype (I' N)] {R : ∀ N, Rings (Ω N) (I N)}
     {R' : ∀ N, Rings (Ω N) (I' N)} (hadj : ∀ N, IsAdjoint (fun _ ↦ 1) (R N) (R' N) 0)
@@ -393,15 +395,15 @@ theorem tendsto_diff {τ ν : Type*} {lT : Filter τ} {lN : Filter ν} [lN.NeBot
     {G G' : τ → ∀ N, Ω N → ℝ} (hG : ∀ T N, Bdd (G T N)) (hG' : ∀ T N, Bdd (G' T N))
     (hGa : ∀ T N, Summable fun x ↦ 1 * (G T N x - a N x))
     (hGa' : ∀ T N, Summable fun x ↦ 1 * (G' T N x - a N x))
-    {c φ : τ → ℝ} {j j' : List Bool → ℝ}
+    {c Φ : τ → ℝ} {j j' : List Bool → ℝ}
     (hφ : ∀ᶠ T in lT, Tendsto (fun N ↦ c T *
-      ∑' x, Sign.chain (R N).gen (diff (L T N)) (G T N - G' T N) x) lN (𝓝 (φ T)))
+      ∑' x, Sign.chain (R N).gen (diff (L T N)) (G T N - G' T N) x) lN (𝓝 (Φ T)))
     (hj : ∀ w ∈ words n, Tendsto (fun p : τ × ν ↦ c p.1 *
       J (fun _ ↦ 1) (a p.2) (R p.2).gen (pick w (L p.1 p.2)) (G p.1 p.2)) (lT.curry lN) (𝓝 (j w)))
     (hj' : ∀ w ∈ words n, Tendsto (fun p : τ × ν ↦ c p.1 *
       J (fun _ ↦ 1) (a p.2) (R p.2).gen (pick w (L p.1 p.2)) (G' p.1 p.2)) (lT.curry lN)
         (𝓝 (j' w))) :
-    Tendsto φ lT (𝓝 ((words n).map fun w ↦ sign w * (j w - j' w)).sum) := by
+    Tendsto Φ lT (𝓝 ((words n).map fun w ↦ sign w * (j w - j' w)).sum) := by
   have h1 : Tendsto (fun p : τ × ν ↦ ((words n).map fun w ↦ sign w *
       (c p.1 * J (fun _ ↦ 1) (a p.2) (R p.2).gen (pick w (L p.1 p.2)) (G p.1 p.2) -
         c p.1 * J (fun _ ↦ 1) (a p.2) (R p.2).gen (pick w (L p.1 p.2)) (G' p.1 p.2))).sum)
@@ -439,12 +441,12 @@ theorem forall_delay {X : Type*} {t : ℝ} (ht : 0 ≤ t) {l : List ((X → ℝ)
 hypotheses of `tendsto_of_small_blend`.  The test functions at the times are the differences `H -
 H'` and those in the list `L`, the last one is `G - G'`.
 
-* `hφ`: for each `k` in `[0, 1]` the correlation of the mixture has the limit `φ T k` in `N`.
+* `hφ`: for each `k` in `[0, 1]` the correlation of the mixture has the limit `Φ T k` in `N`.
 * `hj`, `hj'`: for each `k` in some interval `[0, k₁]` and each choice `w` of the test functions,
   `c T * J` is close to `j w`, or `j' w`, for late `T` and then late `N`.  This does not depend on
   `k`.
 
-Then `φ T k` converges in `T` for all `k` in `[0, 1]`, to the same limit. -/
+Then `Φ T k` converges in `T` for all `k` in `[0, 1]`, to the same limit. -/
 theorem tendsto_of_small_tests {τ ν : Type*} {lT : Filter τ} {lN : Filter ν} [lT.NeBot] [lN.NeBot]
     {Ω I I' K K' : ν → Type*} [∀ N, Fintype (I N)] [∀ N, Fintype (I' N)] [∀ N, Fintype (K N)]
     [∀ N, Fintype (K' N)] {A : ∀ N, Rings (Ω N) (I N)} {A' : ∀ N, Rings (Ω N) (I' N)}
@@ -474,10 +476,10 @@ theorem tendsto_of_small_tests {τ ν : Type*} {lT : Filter τ} {lN : Filter ν}
     (hg : ∀ T N, Summable fun x ↦ (G T N - G' T N) x ^ 2)
     (hM : ∀ᶠ T in lT, ∀ᶠ N in lN, |c T| *
       (√(∑' x, (H T N - H' T N) x ^ 2) * √(∑' x, (G T N - G' T N) x ^ 2)) ≤ M)
-    {φ : τ → ℝ → ℝ}
+    {Φ : τ → ℝ → ℝ}
     (hφ : ∀ᶠ T in lT, ∀ k ∈ Set.Icc (0 : ℝ) 1, Tendsto (fun N ↦ c T *
       ∑' x, Sign.chain ((A N).blend (B N) k).gen (diff ((H T N, H' T N, t T N) :: L T N))
-        (G T N - G' T N) x) lN (𝓝 (φ T k)))
+        (G T N - G' T N) x) lN (𝓝 (Φ T k)))
     {j j' : List Bool → ℝ} (hk₁ : 0 < k₁)
     (hj : ∀ k ∈ Set.Icc (0 : ℝ) k₁, ∀ w ∈ words (n + 1), Tendsto (fun p : τ × ν ↦ c p.1 *
       J (fun _ ↦ 1) (a p.2) ((A p.2).blend (B p.2) k).gen
@@ -487,7 +489,7 @@ theorem tendsto_of_small_tests {τ ν : Type*} {lT : Filter τ} {lN : Filter ν}
       J (fun _ ↦ 1) (a p.2) ((A p.2).blend (B p.2) k).gen
         (pick w ((H p.1 p.2, H' p.1 p.2, t p.1 p.2) :: L p.1 p.2)) (G' p.1 p.2))
         (lT.curry lN) (𝓝 (j' w))) :
-    ∀ k ∈ Set.Icc (0 : ℝ) 1, Tendsto (fun T ↦ φ T k) lT
+    ∀ k ∈ Set.Icc (0 : ℝ) 1, Tendsto (fun T ↦ Φ T k) lT
       (𝓝 ((words (n + 1)).map fun w ↦ sign w * (j w - j' w)).sum) := by
   have hT : ∀ T N k, ((A N).blend (B N) k).Tame (G T N - G' T N) := fun T N k ↦ by
     obtain ⟨M', hM'⟩ := bdd_sub (hG T N) (hG' T N)
