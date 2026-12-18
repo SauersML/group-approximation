@@ -164,7 +164,8 @@ sources:
       The remark, without a written proof: an action of the real Heisenberg group is mixing of order k if its centre is. With
       Corollary 8.1 of OpenAI's paper this gives the first theorem for this group, and with it his conjecture that its mixing
       actions of rank one are mixing of all orders. By the same argument, simply connected nilpotent groups with a
-      one-dimensional centre need nothing beyond that corollary and the idea of Mozes.
+      one-dimensional centre need nothing beyond that corollary and the idea of Mozes; this remark is ours and not from a
+      printed source.
 
   - title: "Skew products and multiple mixing of dynamical systems"
     authors: ["V. V. Ryzhikov"]
