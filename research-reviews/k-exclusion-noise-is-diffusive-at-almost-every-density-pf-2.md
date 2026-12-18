@@ -71,6 +71,8 @@ Still not checked: Section 5, [F], [N], and [R] beyond what is used here.
 ## Names and versions on main
 
 - `k-exclusion-noise-is-diffusive-at-almost-every-density`: sha256 `10a1279cc7ffaa879f15b952567d7127d2fbf8028a985cc1403f2f730f92721c`
-- `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: sha256 `49330e4618d847bd504a6df6ceaa8253ae182c3baec746366e70724380caf381`
+- `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: sha256 `30fc2c9f382f73b82ab9b6efb7caa6230bea5fdd8569029ca8a2dcc1520cb389`
 
 On 18 December 2026 two half sentences were added in Step 3 of `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`: that prices of at most `Cr` may be assumed for all kinds of blocks, and that a place with more than `Cx^3 ℓ` rings in a time `Cx^3 ℓ` counts as a fault. Both were proposed at the end of `research-reviews/k-exclusion-noise-is-diffusive-at-almost-every-density-pf-2.md`. No number changes, and nothing else in the proof was touched.
+
+On 18 December 2026 pages named here got small changes: credits and exact places in the literature on the two pages about the flux of K-exclusion; wordings asked for by later readers on the page on roughness; five half sentences on the page on almost every density, one of which replaces a wrong reason in Section 4; one word on the page on the exponent; and, for the question about rings with one step out, a section on attempts. No theorem was changed. This reviewer has not read these lines, unless it says so above.

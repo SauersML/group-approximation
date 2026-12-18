@@ -60,5 +60,7 @@ For `K = 1`, `w = p(1-p)` has no corner. If one pretends that it has one, the fi
 
 ## Names and versions on main
 
-- `k-exclusion-has-a-continuously-differentiable-flux`: sha256 `2b5032da92018cee2d9eed7228c93397a6a39a93f4e126718d0428979d0670ad`
-- `k-exclusion-has-a-continuously-differentiable-flux-proof`: sha256 `639493c313636dfcdd76acd4a7ccb1f1dac3bd79aab323ac36702c2b4e8cf0cd`
+- `k-exclusion-has-a-continuously-differentiable-flux`: sha256 `85dbec370a8048cb1c479ce0b42f05562d286caa10884de8354c3060f85745a1`
+- `k-exclusion-has-a-continuously-differentiable-flux-proof`: sha256 `b80afc695aab52b0c48381b60c17413cd9ed2fdebfee88a76cd01d2bcd493bf4`
+
+On 18 December 2026 pages named here got small changes: credits and exact places in the literature on the two pages about the flux of K-exclusion; wordings asked for by later readers on the page on roughness; five half sentences on the page on almost every density, one of which replaces a wrong reason in Section 4; one word on the page on the exponent; and, for the question about rings with one step out, a section on attempts. No theorem was changed. This reviewer has not read these lines, unless it says so above.

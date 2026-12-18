@@ -37,3 +37,20 @@ By `rings-with-one-step-out-add-up-to-the-speed`, for `0 < ε < 1/2`: `Var H_T <
 
 ## Why it isn't easy
 By counting, `N²E_N` should go to half the second derivative of the speed in the density, times the variance of the row for each step minus the variance of independent steps. So `E_N` contains the bend of the speed itself, with a factor that doesn't get small. Whoever estimates `E_N` by the bend at the scale `N^(-1/2)` gets the bend back, up to a constant: a circle. One needs an estimate that doesn't use the bend, or a comparison in which this part cancels, as when a ring of `2N` is cut into two halves and the number in a half keeps its true law.
+
+## A second open point, for the halves
+Cut a ring of `2N` places into two halves. The number of plus steps in a half keeps its true law, and `D_N` is the speed of the ring minus the mean speed of a half. Then `|D_N| <= CN^(-1+ε)` would be enough, one power of `N` less than for one step. But one also needs:
+
+> **Does the law of this number keep its shape when the slope moves by its own width?** That is: for slopes that differ by at most `KN^(-1/2)`, is it the same smooth law up to a shift, with a relative error `θ_N -> 0`?
+
+A sketch, not a proof: with this and the bound for `D_N` the variance is at most `T^(2/3+ε)`. For `e = 0` the row is uniform and the answer is yes. For `e > 0` it isn't known. The order of the rows gives one derivative in the slope for free, and two are needed.
+
+## Attempts
+* **Estimate `E_N` by the bend of the speed.** A circle, see above.
+* **Order by order in `e`.** Order 1 is proved, with `1/N²`. By program up to order 12 and `N = 12`: `N²` times the order `j` doesn't grow with `N`, and it grows with `j` by a factor of about 3 to 6. *Where it breaks:* no bound from one order to the next is known that is uniform in `N`.
+* **Two halves instead of one step.** The part of the error that contains the bend cancels. *Where it breaks:* the law of the number in a half, the second open point.
+* **Put the ring and the ring with a step out side by side,** with common moves. Not tried.
+
+## Ways to go on
+1. **A bound for all orders.** *Show:* the part of `E_N` at `e^j` is at most `CK^j/N²`, for all `N`, `n`, `j`. Then for `e < 1/K` the variance is at most `C(T log T)^(2/3)` at every slope. *First step:* an upper bound for order 2, uniform in `N`. Sizes are enough. *What would kill it:* an order at which `N²` times its size grows with `N`.
+2. **The halves.** *First step:* the second open point to first order in `e`, where the weights are known. *What would kill it:* a law whose shape already depends on the slope at that order.

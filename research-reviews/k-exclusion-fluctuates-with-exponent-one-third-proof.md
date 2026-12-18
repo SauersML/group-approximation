@@ -75,6 +75,8 @@ This reader wrote one review for both pairs of pages; it is divided here, one ha
 ## Names and versions on main
 
 - `k-exclusion-fluctuates-with-exponent-one-third`: sha256 `b488ccfc8ec94ee63a43d90cfb6c306a9211787956bd5791c39f5489b8139c82`
-- `k-exclusion-fluctuates-with-exponent-one-third-proof`: sha256 `e8d349add826498b23113d05bd7ceda49bbc5af3d753c004114aa7c38ccddefb`
+- `k-exclusion-fluctuates-with-exponent-one-third-proof`: sha256 `a233abd59282783debb3e39f8dcc052b27dc77b082e6d327b6d48a7a27f85820`
 
 On 18 December 2026 single lines were changed on pages about K-exclusion and growing edges, because `k-exclusion-has-a-continuously-differentiable-flux` shows that the flux of one-way K-exclusion has no corner. No theorem and no proof on these pages was changed; `k-exclusion-would-be-quiet-at-a-corner` got one more remark. This reviewer has not read these lines.
+
+On 18 December 2026 pages named here got small changes: credits and exact places in the literature on the two pages about the flux of K-exclusion; wordings asked for by later readers on the page on roughness; five half sentences on the page on almost every density, one of which replaces a wrong reason in Section 4; one word on the page on the exponent; and, for the question about rings with one step out, a section on attempts. No theorem was changed. This reviewer has not read these lines, unless it says so above.

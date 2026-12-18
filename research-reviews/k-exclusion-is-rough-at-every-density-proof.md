@@ -93,4 +93,6 @@ This reader wrote one review for both pairs of pages; it is divided here, one ha
 ## Names and versions on main
 
 - `k-exclusion-is-rough-at-every-density`: sha256 `0d039789c981f61c79f47995e2098e075d8cd254ad62ed31769f87960d28e633`
-- `k-exclusion-is-rough-at-every-density-proof`: sha256 `0668649ff912de168c5313efbbe168230b2f29d929dfcf40b24e56da9018a123`
+- `k-exclusion-is-rough-at-every-density-proof`: sha256 `6df450f004880636bf2ae93002e8a020a94a0b20f4019b6f7f1f8580978a4e4f`
+
+On 18 December 2026 pages named here got small changes: credits and exact places in the literature on the two pages about the flux of K-exclusion; wordings asked for by later readers on the page on roughness; five half sentences on the page on almost every density, one of which replaces a wrong reason in Section 4; one word on the page on the exponent; and, for the question about rings with one step out, a section on attempts. No theorem was changed. This reviewer has not read these lines, unless it says so above.

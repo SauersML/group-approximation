@@ -77,7 +77,7 @@ Let `n/5 <= n' <= n`, `0 < r < 1` small, `ρ` the whole number next to `rn`. *Ro
 
 **Proposition.** *There is `ε(r)`, going to 0 with `r`, such that for `s_r = r^(-1/8)` and `n >= n_0(r)`:* `E min( Y, s_r R(n) ) <= ε(r) R(n)`. *The same holds with `V_-` in place of `V_+`.*
 
-(Its counterpart in Part V of Armstrong and Bou-Rabee is Proposition 8.4, with Lemma 8.1 for the extreme direction and Lemma 6.4 for rows that change slowly.)
+(Its counterpart in Part V of Armstrong and Bou-Rabee is Proposition 8.4, with Lemma 8.1 for steps that add up to an extreme direction and Lemma 6.4 for rows that change slowly; numbers of the draft of 28 November 2026.)
 
 *Proof.* First let `r`, then `n`, be fixed and `N -> ∞`. Let `Γ` be the best path from `(0,0)` to `([V_+ Nn'], Nn')`. As `D/t -> G`, `X(Γ) = o(N)` in probability.
 
