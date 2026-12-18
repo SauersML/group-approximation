@@ -1,0 +1,364 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    The flux of K-exclusion with jumps in one direction has no corners and no line segments
+  description: >-
+    In the totally asymmetric K-exclusion process particles sit at the places
+    of the line Z, at most K at a place. At rate one, independently for every
+    place i, a jump from i to i+1 is attempted; it happens if there is a
+    particle at i and there are fewer than K at i+1. The flux f(rho) is the
+    number of particles that cross a bond in a unit of time, in the long run,
+    at the density rho. New here, for 2 <= K < infinity: f is strictly concave
+    and has a continuous derivative, so its graph has no line segments and no
+    corners. Known before, and proved here again as part of the same theorem:
+    that the flux exists (T. Seppäläinen, Ann. Probab. 27 (1999), 361-415),
+    and the case K = 1, where f(rho) = rho(1 - rho) (H. Rost, Z. Wahrsch.
+    Verw. Gebiete 58 (1981), 41-53). The question is from a second paper of
+    Seppäläinen (Trans. Amer. Math. Soc. 353 (2001), 4801-4829,
+    arXiv:math/0009040): "we would expect f to be C^1 and strictly concave, in
+    other words, for its graph to have no corners or line segments", and "At
+    present we cannot ascertain strict concavity or differentiability of f for
+    2 <= K < infinity." The one compared theorem says, for every whole number
+    K >= 1 and for the function f as that paper defines it: f is strictly
+    concave on [0, K] and has a continuous derivative there, at the two ends
+    from one side. The definition is copied from the paper in three steps: the
+    processes xi^k driven by the attempts to jump, their almost sure limit g
+    on large scales, formula (5.2), and f as the conjugate of g, so that
+    f(rho) is the infimum of g(x) + x rho over all real x. That this f is the
+    mean number of crossings in a unit of time, for every evenly spread start,
+    is proved in the same library and is not part of the compared theorem. So
+    that the theorem speaks about something that exists, it also says that
+    almost surely the attempts determine all processes xi^k, and that there is
+    such a function f; both are Seppäläinen's. Limits of the statement: jumps
+    in both directions, jumps over more than one place, and K infinite are not
+    treated. Nothing is said about how strongly the flux bends or about a
+    second derivative. The equation that the density of the particles solves
+    on large scales is a theorem of Seppäläinen about the same f and is not
+    part of the statement. For 2 <= K < infinity we know of no formula for f.
+    The proof uses noise. Over a line segment all randomness that reaches a
+    place would come from a narrow strip, and a narrow strip makes more noise
+    than there is. At a corner two separate routes would both have nearly the
+    least price; two independent prices that nearly agree hardly fluctuate,
+    but at a corner prices would have to fluctuate nearly as much as a random
+    walk. That heights are least prices of routes, and that the flux is
+    concave, is due to Seppäläinen, too (1999). The limit shape of first
+    passage percolation is the counterpart of g, so there the two properties
+    change their names: strict convexity belongs to "no corners", and
+    differentiability to "no line segments". Both were proved before, by
+    OpenAI for exponential weights and by S. Armstrong and A. Bou-Rabee for
+    much more general ones, and strict convexity also by J. Shunia. For last
+    passage percolation differentiability is due to C. Janjigian, F.
+    Rassoul-Agha and T. Seppäläinen. The last part of the proof that there is
+    no corner follows the way of OpenAI and of Armstrong and Bou-Rabee. The
+    plan for the noise at a corner is that of S. Armstrong for first passage
+    percolation, who has the picture of the narrow strip there, too; H.-G.
+    Kwak and Y. Zong have a similar plan for directed paths. The formal proof
+    uses Mathlib and Lean's three standard axioms only, and assumes no result
+    from the literature. AI agents, directed by Sauers, found the argument and
+    wrote the Lean proof and all text, this abstract included. No human expert
+    has reviewed it.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.PR, math-ph]
+  msc2020: ["60K35", "82C22", "60K25"]
+
+sources:
+  - title: The flux of K-exclusion has no corners and no line segments
+    type: other
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument and wrote the Lean proof, the metadata and all text, directed by
+          Sauers
+    note: >-
+      The written proof of the part that is added here: for 2 <= K < infinity the flux is strictly
+      concave and has a continuous derivative. The rest of the compared theorem was known and is
+      proved again: that the attempts to jump determine the processes and that the flux exists
+      (Seppäläinen 1999 and 2001), and the case K = 1, where the flux is rho(1 - rho) (Rost 1981).
+      The written proofs were first committed to SauersML/group-approximation on 2026-12-18 at 02:27
+      UTC for strict concavity (commit 5fc1a3411d) and on 2026-12-18 at 06:53 UTC for the continuous
+      derivative (commit e9e814d89c). We searched for an earlier answer on 17 December 2026: the
+      web, word and author lists on arXiv, the titles of works that cite Seppäläinen's papers of
+      1999 and 2001, Martin's paper and others (OpenCitations), DataCite, GitHub, and the
+      collections of OpenAI, Hexagon and aiXiv; and on 18 December 2026 zbMATH Open and the entries
+      of the Palomar registry, by words. That first search was for strict concavity. Another AI
+      agent searched for both halves on 18 December 2026: the web, arXiv, DataCite, Zenodo,
+      Hexagon, GitHub, the titles of works that cite the papers of 1999 and 2001 and Martin's
+      (OpenCitations), zbMATH Open, and the registry; aiXiv's archive showed no papers on that
+      day. For 2 <= K < infinity neither search found an earlier proof of what it looked for. F.
+      Rassoul-Agha and T. Seppäläinen have announced a paper on strict concavity for the corner
+      growth model, another model; it was not out on that day. The nearest entries of the registry
+      are those of S. Armstrong and A. Bou-Rabee on first passage percolation, which are named
+      below. OpenAlex and MathOverflow have not been searched yet. Not opened: the unpublished
+      manuscript of M. Ekhaus and L. Gray (1994) on related processes, which others cite.
+      MathSciNet and Google Scholar have not been searched. A search can miss work, and this is
+      not a claim or certification of priority.
+
+  - title: "Second class particles as microscopic characteristics in totally asymmetric nearest-neighbor K-exclusion processes"
+    authors: ["Timo Seppäläinen"]
+    year: 2001
+    type: paper
+    id: https://arxiv.org/abs/math/0009040
+    location: "Trans. Amer. Math. Soc. 353 (2001), 4801-4829; after (2.6), Section 2.3.4, Section 4.1, and Section 5 with (5.2)"
+    relationship: background
+    contributors:
+      - name: Timo Seppäläinen
+        role: problem-proposer
+    note: >-
+      "Currently we have no information about the regularity of f for 1 < K < infinity. As suggested
+      by f_1 and f_infinity, we would expect f to be C^1 and strictly concave, in other words, for
+      its graph to have no corners or line segments." And: "At present we cannot ascertain strict
+      concavity or differentiability of f for 2 <= K < infinity." The definition of the flux in the
+      Lean statement is copied from Sections 4.1 and 5. The words are quoted from the arXiv version.
+
+  - title: "Existence of hydrodynamics for the totally asymmetric simple K-exclusion process"
+    authors: ["Timo Seppäläinen"]
+    year: 1999
+    type: paper
+    location: "Ann. Probab. 27 (1999), 361-415"
+    relationship: independently-proves
+    note: >-
+      That the flux exists and is concave, that heights are least prices of ways (the variational
+      coupling), and the equation for the density on large scales for 2 <= K < infinity. That the
+      flux exists is part of the compared theorem and is proved here again; that heights are least
+      prices is proved again in the library. The equation for the density is not formalized. Read
+      only in excerpts; cited after the paper of 2001.
+
+  - title: "Non-equilibrium behaviour of a many particle process: Density profile and local equilibrium"
+    authors: ["H. Rost"]
+    year: 1981
+    type: paper
+    location: "Z. Wahrsch. Verw. Gebiete 58 (1981), 41-53"
+    relationship: independently-proves
+    note: >-
+      The case K = 1. There the flux is rho(1 - rho), so both properties were known. The compared
+      theorem contains this case, and the proof here treats it like every other K, without the
+      formula. Not opened; cited after the paper of 2001, which gives the formula and names this
+      work as the beginning.
+
+  - title: "Large tandem queueing networks with blocking"
+    authors: ["James B. Martin"]
+    year: 2002
+    type: paper
+    location: "Queueing Syst. 41 (2002), 45-72"
+    relationship: background
+    note: >-
+      Asks for queues in a row with room for c customers: "(i) When is gamma strictly concave?" and
+      "(ii) Is gamma always continuously differentiable?" For exponential service times these queues
+      are the particles here with c = K, and gamma is dual to the flux. The theorem is not stated
+      for queues here. Read in the file on the author's page.
+
+  - title: "Strict convexity and differentiability of the planar exponential first-passage limit shape"
+    authors: ["OpenAI"]
+    year: 2026
+    type: other
+    location: "24 September 2026, repository openai/math on GitHub"
+    relationship: background
+    note: >-
+      Both properties of the limit shape of first passage percolation in the plane with exponential
+      weights. Two ideas of the proof that there is no corner come from there: a very long way along
+      an end of the cone that has to keep to its row, and the comparison of the prices of its pieces
+      with independent ones. The proof was not checked by us, and nothing from it is assumed.
+
+  - title: "Geodesics and the limit shape in planar first-passage percolation"
+    authors: ["S. Armstrong", "A. Bou-Rabee"]
+    year: 2026
+    type: other
+    location: "Draft of 28 November 2026, repository nitromannitol/FPP-Geodesics on GitHub, Part V"
+    relationship: background
+    note: >-
+      The same two properties for much more general weights. By its own words the text was written
+      by AI, and its Part V follows the architecture of the proof of OpenAI. Most of the last part
+      of the proof here that there is no corner has a counterpart in Part V, among them Lemmas 6.1,
+      6.4 and 8.1, Proposition 8.4 and Section 9.1. A Lean proof of both properties is registered at
+      Palomar (PALOMAR-2026-12-05-000015). Not checked by us; nothing from it is assumed.
+
+  - title: "Strict convexity of planar first-passage shapes for absolutely continuous laws"
+    authors: ["J. Shunia"]
+    year: 2026
+    type: other
+    id: https://hexagonmath.org/abs/2612.00567
+    location: "hexagon:2612.00567, 6 December 2026"
+    relationship: background
+    note: >-
+      Strict convexity of the limit shape of first passage percolation for weights with a density
+      and an exponential moment. Not checked by us.
+
+  - title: "Fluctuations and curvature in planar first-passage percolation"
+    authors: ["S. Armstrong"]
+    year: 2026
+    type: other
+    id: https://hexagonmath.org/abs/2612.02098
+    location: "hexagon:2612.02098, 14 December 2026"
+    relationship: background
+    note: >-
+      The plan for the noise: two families of ways with a handicap, and fresh randomness where they
+      meet, for first passage percolation. The section "The upper bound rules out corners" there has
+      the picture of a strip that is too narrow for the noise, as in the proof here that there is no
+      line segment. Section 13 there also has the counterpart of the step that a straight piece
+      takes its fluctuations from its two ends. Written by AI; not checked by us, and nothing from
+      it is assumed. A Lean proof of S. Armstrong for first passage percolation, with fluctuations
+      of order n^(1/3) and positive curvature of the limit shape for a large class of weights, is
+      registered at Palomar (PALOMAR-2026-12-18-000065).
+
+  - title: "Strong KPZ universality for directed polymers and last-passage percolation"
+    authors: ["H.-G. Kwak", "Y. Zong"]
+    year: 2026
+    type: other
+    location: "14 December 2026, public on GitHub; Proposition 8.3 and Corollary 12.2"
+    relationship: background
+    note: >-
+      Fresh randomness between two starting points makes the variance grow, for directed paths. Not
+      checked by us, and nothing from it is assumed.
+
+  - title: "Strong KPZ universality for last-passage percolation"
+    authors: ["A. Bou-Rabee", "Z. Yang", "L. Zhang"]
+    year: 2026
+    type: other
+    location: "Version of 16 December 2026, repository nitromannitol/KPZ-universality on GitHub, Lemma 3.1"
+    relationship: background
+    note: >-
+      Produced with AI agents run by the three people named. One sum over the rings of the clocks is
+      estimated here in the way of Lemma 3.1 there. Not checked by us, and nothing from it is
+      assumed.
+
+  - title: "Differentiability of the shape function in the planar corner growth model"
+    authors: ["Christopher Janjigian", "Firas Rassoul-Agha", "Timo Seppäläinen"]
+    year: 2026
+    type: preprint
+    id: https://arxiv.org/abs/2611.33433
+    location: "arXiv:2611.33433v1, 24 November 2026, Theorem 2.1 and page 4"
+    relationship: background
+    note: >-
+      The counterpart of "no line segments" for last passage percolation in the plane with general
+      independent weights; the counterpart of "no corners" is announced there. K-exclusion is not
+      mentioned. Not checked by us.
+
+  - title: "Strict convexity of the limit shape in first-passage percolation"
+    authors: ["Steven Lalley"]
+    year: 2003
+    type: paper
+    location: "Electron. Commun. Probab. 8 (2003), 135-141"
+    relationship: background
+    note: >-
+      That noise forbids flat pieces of a limit shape, under two hypotheses.
+
+  - title: "Divergence of shape fluctuations in two dimensions"
+    authors: ["Charles M. Newman", "Marcelo S. T. Piza"]
+    year: 1995
+    type: paper
+    location: "Ann. Probab. 23 (1995), 977-1005"
+    relationship: background
+    note: >-
+      The comparison of a strip with its noise goes back to this paper. Cited for the idea; not
+      used.
+
+  - title: "Inequalities with applications to percolation and reliability"
+    authors: ["J. van den Berg", "H. Kesten"]
+    year: 1985
+    type: paper
+    location: "J. Appl. Probab. 22 (1985), 556-569"
+    relationship: background
+    note: >-
+      The inequality for events that happen at disjoint places, and its proof by exchanging one
+      coordinate after the other. Proved here again in Lean, with a form for Poisson clocks; for
+      Poisson processes see also C. Bezuidenhout and G. Grimmett (1991), R. Roy and A. Sarkar (1992)
+      and J. van den Berg, J. Appl. Probab. 33 (1996), 420-426.
+
+related_formalizations:
+  - id: https://github.com/SauersML/group-approximation
+    title: Group approximation, the folders GroupApproximation/KExclusion and GroupApproximation/Growth
+    relationship: adapts
+    note: >-
+      The same proofs by the same AI agents in the library of this repository, for Lean 4.32.0, commit
+      84c1e314276b13586321b17a3edb4b167baba9c0. The files in KExclusionFlux/KExclusion and
+      KExclusionFlux/Growth were taken from there and moved to Lean 4.37.0. The statement file, the
+      comparison with it and the tests of the definitions were written for this package.
+  - id: https://github.com/nitromannitol/FPP-Geodesics
+    title: Geodesics and the limit shape in planar first-passage percolation
+    authors: ["Scott Armstrong", "Ahmed Bou-Rabee"]
+    relationship: independent
+    note: >-
+      PALOMAR-2026-12-05-000015, commit 796f93a52d38cbcef246be9a5d7f184f5e4290c2. The limit shape of first
+      passage percolation is differentiable and strictly convex, for large classes of weights. Another
+      model; no Lean code is taken from it. For the ideas see the source above.
+  - id: https://github.com/scottnarmstrong/FPP-fluctuations
+    title: Fluctuations of order n^(1/3) and curvature of the limit shape in planar first-passage percolation
+    authors: ["Scott Armstrong"]
+    relationship: independent
+    note: >-
+      PALOMAR-2026-12-18-000065, commit 95d17e42181c96080d40e7af3d47dc421a905eac. Another model; no Lean code
+      is taken from it.
+
+status:
+  scope: >-
+    KExclusionFlux/Challenge.lean states one theorem, for every whole number K >= 1: almost surely the attempts to
+    jump determine all processes xi^k; there is a function f that is the flux as T. Seppäläinen's paper of 2001
+    defines it; and every such f is strictly concave on [0, K] and has a continuous derivative there, at the ends from
+    one side. KExclusionFlux/Solution.lean proves it. That f is the mean number of particles that cross a bond in a
+    unit of time is proved in the library and not part of the compared theorem. Not formalized: the form for queues,
+    and the equation for the density on large scales.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: KExclusionFlux.flux_no_corners_no_segments
+      file: KExclusionFlux/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-k-exclusion-flux.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by Sauers; Lean compiled on GitHub Actions and on a separate Linux machine
+  notes: >-
+    Sauers directed the work. AI agents found the argument and wrote the Lean proof, the
+    metadata and all text. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The question is about 2 <= K < infinity; the theorem also contains K = 1, where both properties were known. In the
+    paper f and g are conjugate to each other: (2.8) gives g as the supremum of f(rho) - x rho over 0 <= rho <= K, and
+    Section 5 defines g by the limit (5.2) and then f as the conjugate of g. The Lean statement follows Section 5, so
+    f(rho) is the infimum of g(x) + x rho over all real x; the paper says "conjugate" and does not write this formula
+    out. Only the values of f on [0, K] matter, and strict concavity and the derivative are stated on [0, K], at the
+    ends from one side. The bracket [x] in (5.2) is read as the largest whole number that is at most x. Each Poisson
+    process on (0, infinity) is put together from independent ones on the stretches from n to n + 1. The value of a
+    process shortly before an epoch is expressed by all times shortly before it. The paper excludes a null set and
+    constructs the processes; the Lean statement says that almost surely there is exactly one process xi^k for every k.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    An AI agent compared the statement in Lean with the paper of 2001. No human expert has reviewed this work.
+
+alignment:
+  namespace: KExclusionFlux
+  statements:
+    - source: Seppäläinen, Trans. Amer. Math. Soc. 353 (2001), after (2.6) and Section 2.3.4
+      lean: KExclusionFlux.flux_no_corners_no_segments
+      module: KExclusionFlux.Challenge
+      status: "proved"
+      note: >-
+        Both halves of what the paper expects, for its own function f, for jumps in one direction and every whole number
+        K >= 1. For K = 1 both were known.
+
+acknowledgements: >-
+  The question, the definition of the flux, its existence and concavity and the description of heights by least prices
+  are due to Timo Seppäläinen. James B. Martin asked the same for queues with blocking. For first passage percolation
+  OpenAI and S. Armstrong and A. Bou-Rabee proved the counterparts of both halves before, and J. Shunia one of them; the
+  proof that there is no corner follows the way of OpenAI and of Armstrong and Bou-Rabee in its last part. The plan for
+  the noise is that of S. Armstrong; H.-G. Kwak and Y. Zong have a similar one for directed paths. One sum follows a
+  text by A. Bou-Rabee, Z. Yang and L. Zhang. Christopher Janjigian, Firas Rassoul-Agha and Timo Seppäläinen proved the
+  counterpart of one half for last passage percolation. Steven Lalley, Charles M. Newman and Marcelo S. T. Piza had the
+  older ideas on noise and shape. Tools are due to J. van den Berg and H. Kesten, J. Mecke, T. E. Harris, H. P.
+  Rosenthal, W. Hoeffding, S. Watanabe, G. Vitali, M. B. Porter, P. Diaconis and L. Saloff-Coste. Built on Lean 4 and
+  Mathlib, with the work of all their contributors. We claim no approval by anybody cited here.

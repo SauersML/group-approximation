@@ -1,0 +1,12 @@
+{
+  "challenge_module": "KExclusionFlux.Challenge",
+  "solution_module": "KExclusionFlux.Solution",
+  "theorem_names": [
+    "KExclusionFlux.flux_no_corners_no_segments"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
