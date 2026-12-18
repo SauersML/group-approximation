@@ -93,11 +93,22 @@ jobs:
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
+      # The registry wants the `module` header in every Lean file of a submitted commit. These two programs have none, so they
+      # are not in the tree. They are read from an earlier commit of this branch.
+      - name: Fetch the two Lean programs for library and kernel runs
+        if: ${{ needs.pick.outputs.mode == 'library' || needs.pick.outputs.mode == 'kernel' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 277e43c59b37d3be0165921a61bf2b34fc125730
+          path: .palomar-tools
+          sparse-checkout: .github/palomar
+          persist-credentials: false
+
       # A mistake in the tool shows here, before the build.
       - name: Test the tool for slow declarations
         if: ${{ needs.pick.outputs.mode == 'kernel' }}
         timeout-minutes: 10
-        run: lean -M 0 --run "$GITHUB_WORKSPACE/.github/palomar/Slow.lean" Init.Data.Nat.Basic Nat.add_comm
+        run: lean -M 0 --run "$GITHUB_WORKSPACE/.palomar-tools/.github/palomar/Slow.lean" Init.Data.Nat.Basic Nat.add_comm
 
       - name: Fetch the Mathlib files the package imports
         run: |
@@ -182,7 +193,7 @@ jobs:
               print("#print axioms " + n)
           PY
           lake env lean "$RUNNER_TEMP/Main.lean"
-          lake env lean -M 0 --run "$GITHUB_WORKSPACE/.github/palomar/LibraryAxioms.lean" "${modules[@]}"
+          lake env lean -M 0 --run "$GITHUB_WORKSPACE/.palomar-tools/.github/palomar/LibraryAxioms.lean" "${modules[@]}"
 
       # For a package whose comparison below does not come to an end: every declaration behind the compared theorems is
       # checked by itself, with a limit, starting from an empty environment as in the comparison. Slow ones are named.
@@ -194,7 +205,7 @@ jobs:
           watch=$!
           mapfile -t names < <(python3 -c 'import json,sys; c=json.load(open(sys.argv[1])); print("\n".join([c["solution_module"]] + c["theorem_names"]))' "$CONFIG")
           result=0
-          lake env lean -M 0 --run "$GITHUB_WORKSPACE/.github/palomar/Slow.lean" "${names[@]}" || result=$?
+          lake env lean -M 0 --run "$GITHUB_WORKSPACE/.palomar-tools/.github/palomar/Slow.lean" "${names[@]}" || result=$?
           kill "$watch"
           exit "$result"
 
