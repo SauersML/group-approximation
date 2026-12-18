@@ -8264,6 +8264,7 @@ import GroupApproximation.KExclusion.Concave
 import GroupApproximation.KExclusion.Felt
 import GroupApproximation.KExclusion.Influence
 import GroupApproximation.KExclusion.Jensen
+import GroupApproximation.KExclusion.Joined
 import GroupApproximation.KExclusion.Line.Boxes
 import GroupApproximation.KExclusion.Line.Exists
 import GroupApproximation.KExclusion.Line.Law
@@ -8389,6 +8390,7 @@ import GroupApproximation.KExclusion.Tails
 import GroupApproximation.KExclusion.Whole.Bridge
 import GroupApproximation.KExclusion.Whole.Conjugate
 import GroupApproximation.KExclusion.Whole.LimitShape
+import GroupApproximation.KExclusion.Whole.NoCorners
 import GroupApproximation.KExclusion.Whole.SameFlux
 import GroupApproximation.KExclusion.Whole.Statement
 import GroupApproximation.KExclusion.Whole.StatementTests
