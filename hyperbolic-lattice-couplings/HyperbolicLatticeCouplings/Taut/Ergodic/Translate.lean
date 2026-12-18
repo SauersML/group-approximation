@@ -70,7 +70,7 @@ theorem isMulRightInvariant_of_fundamentalDomain [LocallyCompactSpace G] [T2Spac
     have := measurableConstSMul_of_tower G Λ
     have hc := Measure.map_right_mul_eq_modularCharacterFun_smul μ h
     have hq : QuasiMeasurePreserving (fun x : G ↦ x * h) μ μ :=
-      ⟨measurable_id'.mul_const h, by
+      ⟨(measurable_id'.mul_const h).aemeasurable, by
         rw [hc]
         exact fun s hs ↦ by rw [Measure.smul_apply, hs, smul_zero]⟩
     have hD' : IsFundamentalDomain Λ ((fun x : G ↦ x * h) ⁻¹' D) μ :=

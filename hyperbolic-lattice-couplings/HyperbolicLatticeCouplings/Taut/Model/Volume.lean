@@ -155,7 +155,7 @@ theorem measurable_coneProj : Measurable (coneProj : K × V K n → V K n) := by
       (PiLp.continuous_apply 2 (fun _ : Fin n => K) i).measurable.comp measurable_snd
     have h2 : Measurable fun p : K × V K n => p.1⁻¹ := measurable_fst.inv
     exact h1.mul h2
-  exact (WithLp.measurable_toLp 2 (Fin n → K)).comp (Measurable.of_eval _ h)
+  exact (WithLp.measurable_toLp 2 (Fin n → K)).comp (Measurable.of_eval h)
 
 theorem measurableSet_coneRegion : MeasurableSet (coneRegion K n) := by
   have h : Continuous fun p : K × V K n => ‖p.1‖ ^ 2 - ‖p.2‖ ^ 2 := by fun_prop

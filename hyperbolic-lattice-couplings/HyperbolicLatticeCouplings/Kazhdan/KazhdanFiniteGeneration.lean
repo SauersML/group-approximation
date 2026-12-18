@@ -225,7 +225,7 @@ as Mathlib's `Group.FG` proposition. -/
 theorem fg_of_hasKazhdanPropertyT
     (hT : HasKazhdanPropertyT.{u, u} G) : Group.FG G := by
   obtain ⟨S, _, _, hS⟩ := exists_symmetric_generating_finset G hT
-  exact Group.fg_def.mpr ⟨S, hS⟩
+  exact Group.fg_iff.mpr ⟨S, hS, S.finite_toSet⟩
 
 end KazhdanFiniteGeneration
 

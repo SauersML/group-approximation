@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import HyperbolicLatticeCouplings.Taut.Deform.Bound
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 

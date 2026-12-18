@@ -6,6 +6,7 @@ module
 
 public import HyperbolicLatticeCouplings.Taut.Model.Scalar
 public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.Algebra.Group.Subgroup.Actions
 

@@ -23,9 +23,12 @@ the sum of `⟪h a b, h (a q) (b q)⟫` is found by moving one operator to the o
 `D = ∑ ‖X a β‖ ^ 2`. The sum of the four is a sum of squares, and by the inequality of Cauchy and
 Schwarz it is at least `‖Δ β‖ ^ 2 / n`.
 
-This is the gap that B. Kostant found for the unitary representations of `Sp(n,1)`. Identities of
-this kind, from a parallel tensor that is orthogonal to the curvature, are due to K. Corlette, to
-N. Mok, Y.-T. Siu and S.-K. Yeung, and to P. Pansu.
+The number `8 n` follows from B. Kostant's list of the spherical unitary representations of
+`Sp(n,1)` (see K. Corlette, Invent. Math. 102 (1990), p. 531). Identities of this kind, from a
+parallel tensor that is orthogonal to the curvature, are due to K. Corlette (Ann. of Math. 135
+(1992)) and, in general, to N. Mok, Y.-T. Siu and S.-K. Yeung (Invent. Math. 113 (1993), Theorem 3).
+N. Mok (Harmonic forms with values in locally constant Hilbert bundles, 1995) and P. Pansu (Bull.
+Soc. Math. France 126 (1998), Lemma 4 and Corollary 6) deduced property (T) from them.
 -/
 
 set_option autoImplicit false

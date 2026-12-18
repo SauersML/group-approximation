@@ -64,7 +64,7 @@ theorem exists_domain_of_model (hι : Function.Injective ι) (hΓ : IsLattice μ
     have h4 : (μ.prod ν).map (i' ∘ i) = (μ.prod ν).map id := Measure.map_congr h1
     have h5 : m.map i' = μ.prod ν := by
       rw [← hi.map_eq, Measure.map_map hi' hi.measurable, h4, Measure.map_id]
-    exact ⟨hi', Measure.absolutelyContinuous_of_eq h5⟩
+    exact ⟨hi'.aemeasurable, Measure.absolutelyContinuous_of_eq h5⟩
   have h5 : ∀ g : G, ∀ᵐ ω ∂m, i' (act g ω) = (g * (i' ω).1, (i' ω).2) := by
     intro g
     have h6 : ∀ᵐ p ∂μ.prod ν, i' (i (g * p.1, p.2)) = (g * p.1, p.2) :=
@@ -177,7 +177,7 @@ theorem ae_moved_eq (hICC : StronglyICC ι)
       (m.prod (μ.prod μ)) m := by
     have hsm' : Measurable fun p : Ω × (G × G) => p.2 • p.1 :=
       hsm.comp (measurable_snd.prodMk measurable_fst)
-    refine ⟨hsm', Measure.AbsolutelyContinuous.mk fun N hN h0 => ?_⟩
+    refine ⟨hsm'.aemeasurable, Measure.AbsolutelyContinuous.mk fun N hN h0 => ?_⟩
     rw [Measure.map_apply hsm' hN, Measure.prod_apply_symm (hsm' hN)]
     refine (lintegral_congr fun g => ?_).trans lintegral_zero
     exact ((hmp g).measure_preimage hN.nullMeasurableSet).trans h0

@@ -69,6 +69,7 @@ theorem map_smul_mem_lightAtoms_iff (l : Λ) {μ : Measure C} :
 end Singletons
 
 variable [Countable Λ] [MeasurableSpace Ω] [MeasurableSpace B] [MulAction Λ Ω] [MulAction Λ B]
+  [MeasurableConstSMul Λ Ω] [MeasurableConstSMul Λ B]
   {m : Measure Ω} [SFinite m] {ν : Measure B} [IsProbabilityMeasure ν]
   (hmq : ∀ l : Λ, QuasiMeasurePreserving (fun ω : Ω => l • ω) m m)
   (hνq : ∀ l : Λ, QuasiMeasurePreserving (fun b : B => l • b) ν ν)

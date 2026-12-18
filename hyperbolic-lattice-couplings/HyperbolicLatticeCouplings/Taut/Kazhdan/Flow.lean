@@ -144,7 +144,8 @@ theorem rot_mulVec {u : V ℍ[ℝ] n} (hu : ‖u‖ = 1) (t : ℝ) (c : Col n) :
     calc Real.tanh t * (Real.cosh t ^ 2 / (1 + Real.cosh t)) * Real.tanh t
         = Real.cosh t ^ 2 * Real.tanh t ^ 2 / (1 + Real.cosh t) := by ring
       _ = Real.cosh t - 1 := by rw [h2, mul_div_assoc, div_self h1, mul_one]
-  rw [rot, boost_mulVec]
+  refine (boost_mulVec
+    (⟨Real.tanh t • u, mem_ball_zero_iff.2 (norm_tanh_smul_lt hu t)⟩ : Hyp ℍ[ℝ] n) c).trans ?_
   change boostCol (Real.tanh t • u) c = _
   funext m
   refine Fin.cases ?_ (fun m => ?_) m
@@ -203,7 +204,8 @@ theorem exists_rot_mul (hn : 1 ≤ n) (g : hypGroup ℍ[ℝ] n) :
   refine ⟨u, hu, Real.artanh r, (rot u hu (Real.artanh r))⁻¹ * g, ?_,
     (mul_inv_cancel_left _ _).symm⟩
   have h2 : rot u hu (Real.artanh r) • (0 : Hyp ℍ[ℝ] n) = g • 0 := by
-    rw [rot, boost_smul_zero]
+    refine (boost_smul_zero (⟨Real.tanh (Real.artanh r) • u,
+      mem_ball_zero_iff.2 (norm_tanh_smul_lt hu (Real.artanh r))⟩ : Hyp ℍ[ℝ] n)).trans ?_
     apply Subtype.ext
     change Real.tanh (Real.artanh r) • u = _
     rw [ht]

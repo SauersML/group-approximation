@@ -39,7 +39,7 @@ theorem quasiMeasurePreserving_graph (hQ : Measurable (uncurry Q)) (hJ : Measura
       ((m.prod μ₁).withDensity fun x => ‖J x.1 x.2‖ₑ) (m.prod μ₂) := by
   have hR : Measurable fun x : Ω × H₁ => (x.1, Q x.1 x.2) := measurable_fst.prodMk hQ
   have hJe : Measurable fun x : Ω × H₁ => ‖J x.1 x.2‖ₑ := hJ.enorm
-  refine ⟨hR, Measure.AbsolutelyContinuous.mk fun S hS h0 => ?_⟩
+  refine ⟨hR.aemeasurable, Measure.AbsolutelyContinuous.mk fun S hS h0 => ?_⟩
   rw [Measure.map_apply hR hS, withDensity_apply _ (hR hS), ← lintegral_indicator (hR hS),
     lintegral_prod _ (hJe.indicator (hR hS)).aemeasurable]
   refine (lintegral_congr_ae ?_).trans lintegral_zero

@@ -44,7 +44,7 @@ theorem isGivenByIsometries (hn : 2 ≤ n) {Γ : Subgroup (hypGroup ℍ[ℝ] n)}
     IsGivenByIsometries Γ Γ (Hyp ℍ[ℝ] n) m :=
   theoremTwo n hn Γ hΓ (Kazhdan.hasKazhdanPropertyT_of_isUniformLattice hn hΓ) Ω m hm he
 
-/-- **All groups that are measure equivalent to a lattice** in the isometry group of the
+/-- **All countable groups that are measure equivalent to a lattice** in the isometry group of the
 quaternionic hyperbolic space of dimension `n`, `2 ≤ n`, are lattices in it, up to a finite
 kernel. -/
 theorem measureEquivalent_lattice (hn : 2 ≤ n) (μ : Measure (Hyp ℍ[ℝ] n ≃ᵢ Hyp ℍ[ℝ] n))

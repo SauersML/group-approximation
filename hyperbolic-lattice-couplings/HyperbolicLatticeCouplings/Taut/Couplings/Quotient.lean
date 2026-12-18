@@ -184,7 +184,7 @@ theorem quasiMeasurePreserving_rep (hM : ∀ g : L × Q, MeasurePreserving (fun 
     (hDm : MeasurableSet D) :
     QuasiMeasurePreserving (rep hD) M (M.comap ((↑) : D → Z)) := by
   have hm : ∀ g : L × Q, Measurable fun z : Z => g • z := fun g => (hM g).measurable
-  refine ⟨measurable_rep hD hm hDm, Measure.AbsolutelyContinuous.mk fun N hN h0 => ?_⟩
+  refine ⟨(measurable_rep hD hm hDm).aemeasurable, Measure.AbsolutelyContinuous.mk fun N hN h0 => ?_⟩
   rw [comap_subtypeVal_apply hDm] at h0
   rw [Measure.map_apply (measurable_rep hD hm hDm) hN]
   refine measure_mono_null (t := ⋃ q : Q, (fun z => ((1 : L), q) • z) ⁻¹' (((↑) : D → Z) '' N))

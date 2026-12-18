@@ -196,7 +196,10 @@ end Start
 
 /-! ### The theorem -/
 
-/-- **Property (T) goes down to a cocompact lattice.** -/
+/-- **Property (T) goes down to a cocompact lattice.** The following are premises: a Haar measure
+`μ` that is also invariant from the right, the finiteness `hfin`, the fundamental domain `D` and
+the cut-off function `χ`. For the torsion-free cocompact lattices in `Sp(n,1)` they are supplied by
+`exists_latticeData`. The premise `h` is property (T) of `G`, in the form of `exists_fixed`. -/
 theorem hasKazhdanPropertyT_of_exists_fixed
     {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
     [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]

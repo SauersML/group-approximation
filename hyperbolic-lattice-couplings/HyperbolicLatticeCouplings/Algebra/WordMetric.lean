@@ -129,6 +129,7 @@ structure IsSymmetricGeneratingSet (S : Set G) : Prop where
   /-- The alphabet generates the group. -/
   closure_eq : Subgroup.closure S = ⊤
 
+open scoped Pointwise in
 /-- Every element of a group with a symmetric generating set is the ordered
 product of a list of letters. -/
 theorem exists_isWord {S : Set G} (hS : IsSymmetricGeneratingSet S) (g : G) :

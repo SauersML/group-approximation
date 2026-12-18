@@ -210,7 +210,10 @@ end Rep
 
 /-- **Property (T) of `Sp(n,1)`, `2 ≤ n`.** There are a compact set `K` and a constant `C` such that
 for every strongly continuous representation by isometries of a real Hilbert space, a vector that is
-moved by at most `s` by the elements of `K` has a fixed vector at distance at most `C s`. -/
+moved by at most `s` by the elements of `K` has a fixed vector at distance at most `C s`.
+
+This is for a Haar measure that is also right invariant. Every Haar measure on this group is, by
+`exists_latticeData`; the statement without a measure is `kazhdan_Sp_n_1`. -/
 theorem exists_fixed (hn : 2 ≤ n) [MeasurableSpace (hypGroup ℍ[ℝ] n)]
     [BorelSpace (hypGroup ℍ[ℝ] n)] (μ : Measure (hypGroup ℍ[ℝ] n)) [μ.IsHaarMeasure]
     [μ.IsMulRightInvariant] :
@@ -232,8 +235,8 @@ theorem exists_fixed (hn : 2 ≤ n) [MeasurableSpace (hypGroup ℍ[ℝ] n)]
       have h' : ¬‖g.1.1 0 0‖ ≤ R := h
       exact hg (hφ _ (not_le.1 h')))
   have habs : ∫ g, |fn (base (n := n) hb) g| ∂μ = 1 := by
-    rw [← hbI]
-    exact integral_congr_ae (Filter.Eventually.of_forall fun g => abs_of_nonneg (hb0 _))
+    exact (integral_congr_ae
+      (Filter.Eventually.of_forall fun g => abs_of_nonneg (hb0 _))).trans hbI
   -- the average `B` over `β`
   let B : H →L[ℝ] H :=
     avgL μ ρ hρ (continuous_fn (base hb)) (hasCompactSupport_fn (base hb))

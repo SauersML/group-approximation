@@ -34,7 +34,8 @@ theorem null_or_null_compl {Z : Type*} [MeasurableSpace Z] {ρ : Measure Z} [SFi
   have h0 : ρ.prod ρ {z : Z × Z | ¬(z.1 ∈ S ↔ z.2 ∈ S)} = 0 :=
     (ae_iff (p := fun z : Z × Z ↦ (z.1 ∈ S ↔ z.2 ∈ S))).1 h
   have h1 : ρ.prod ρ (S ×ˢ Sᶜ) = 0 :=
-    measure_mono_null (fun z hz (hz' : z.1 ∈ S ↔ z.2 ∈ S) ↦ hz.2 (hz'.1 hz.1)) h0
+    measure_mono_null (t := {z : Z × Z | ¬(z.1 ∈ S ↔ z.2 ∈ S)})
+      (fun _ hz ↦ Set.mem_ofPred.2 fun hz' ↦ hz.2 (hz'.1 hz.1)) h0
   rw [Measure.prod_prod] at h1
   exact mul_eq_zero.1 h1
 
