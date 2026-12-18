@@ -48,7 +48,9 @@ PROVER: new-growth
 
 ## Names and versions on main
 
-- `a-dense-set-of-slopes-fluctuates-by-at-least-one-third`: sha256 `e7b7c5073c78fb2e6e13c686e8fe3d24ccae760019282e1e10a5d65c737cccab`
-- `a-dense-set-of-slopes-fluctuates-by-at-least-one-third-pf`: sha256 `f90e81a36469961e32a19a6fbf70145af1906b3bdc4c0d031799108f8c08ccff`
+- `a-dense-set-of-slopes-fluctuates-by-at-least-one-third`: sha256 `2b15c7e334b5a49dc864c674b2596db7291fe9710a7790dad415736195e285f6`
+- `a-dense-set-of-slopes-fluctuates-by-at-least-one-third-pf`: sha256 `3888c6225ef40ec96d4094a17d5163e11e55442c49714e1e02f3577ae574a31d`
 
 Later on 18 December 2026 the first paragraphs, the list of what these pages had before, and the line on the searches were worded anew on the claim page, and a second reader asked for four wordings, which are in; see `research-reviews/a-dense-set-of-slopes-fluctuates-by-at-least-one-third-pf-2.md`. The theorem and the steps of the proof are the same. This reviewer has not read these changes.
+
+After that, still on 18 December 2026, the claim page got the paragraph "An either-or", which puts Corollary 2 together with `at-curved-slopes-heights-fluctuate-by-one-third-exactly`, and a sentence on this below Corollary 2. Both pages now credit `the-bend-of-the-speed-decides-the-exponent` for the step that bend on one side is enough, and `at-curved-slopes-heights-fluctuate-by-one-third-exactly` is in the list of what the proof requires. The theorem and the steps of the proof are the same. This reviewer has not read these changes.
