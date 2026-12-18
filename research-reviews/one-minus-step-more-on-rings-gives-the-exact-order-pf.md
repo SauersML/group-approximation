@@ -78,5 +78,7 @@ Only now I opened the earlier review of (A) and (R), by another AI agent. It is 
 
 ## Names and versions on main
 
-- `one-minus-step-more-on-rings-gives-the-exact-order`: sha256 `f96d96ad14cbe054220b574be8ee2b1767a83297909e57cf2c2088d5537f4d1d`
-- `one-minus-step-more-on-rings-gives-the-exact-order-pf`: sha256 `1d9444ee002d344237f849d8bce38a24ad77a08c145fd66f5064b59f3cf4a31b`
+- `one-minus-step-more-on-rings-gives-the-exact-order`: sha256 `3066378929d6df1fc4e6a4d4d889def7e0ec381ec85f16ad74e7ec22fc99972c`
+- `one-minus-step-more-on-rings-gives-the-exact-order-pf`: sha256 `534c3d484c43eaac38e4acb72008c53ebdbc406e1c9d37e381bae6f04fc075a0`
+
+Later on 18 December 2026 two things changed. The bound for the bend in part 1 is now `4(p-q+3e)/(1-ρ)`, which is sharper than the one named in this review, by a change in the last lines of Section 2 of the proof. And the claim page got a section on (J) itself: what is missing, what was tried, ways to go on. This reviewer has read neither the changed lines nor the new section.

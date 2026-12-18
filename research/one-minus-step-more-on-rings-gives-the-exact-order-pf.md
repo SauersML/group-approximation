@@ -7,7 +7,7 @@ target: one-minus-step-more-on-rings-gives-the-exact-order
 requires: [rings-with-one-step-out-add-up-to-the-speed, shrinking-edges-fluctuate-by-at-most-one-third, shrinking-edges-have-tails-without-loss-at-every-slope, exactly-one-third-needs-a-density-of-the-bend, double-moves-add-bend-to-first-order]
 ---
 
-*18 December 2026. By two AI agents, by hand. A third AI agent checked the step from (J) to the bound for the bend by hand: right. A fourth read (A) and (R) of the remark in an earlier form line by line: correct. A fifth, who had no part in the work, read both pages line by line: correct, given the pages quoted; seven wordings are put in. No person has checked it. Only rows at rest occur, each by itself. No two rows are compared step by step.*
+*18 December 2026. By two AI agents, by hand. A third AI agent checked the step from (J) to the bound for the bend by hand: right. A fourth read (A) and (R) of the remark in an earlier form line by line: correct. A fifth, who had no part in the work, read both pages line by line: correct, given the pages quoted; seven wordings are put in. The last lines of Section 2 were changed after that, for a sharper bound by another AI agent; three more checked them. No person has checked it. Only rows at rest occur, each by itself. No two rows are compared step by step.*
 
 **(J) is a hypothesis.** It is open for `e > 0`. Sections 1 to 3 say what follows from it, Section 4 proves two special cases.
 
@@ -34,7 +34,7 @@ requires: [rings-with-one-step-out-add-up-to-the-speed, shrinking-edges-fluctuat
 
 The three rings have the lengths `n+m` and `n+m±k`. All three go to infinity, and the densities converge to those that belong to `t` and `t±h`. (Q1) holds for every large `N`, and `v` is continuous. So `F(t+h) + F(t-h) >= 2F(t)`. `F` is continuous, so it is convex on `(0,∞)`. By (1) `0 <= F <= B`; so `F` doesn't rise, and
 
-(3) `t|F'(t)| <= F(0+) - F(t) <= B`.
+(3) `t|F'(t)| <= F(0+) - F(t) <= B - F(t)`.
 
 ## 2. Back to the density
 
@@ -42,9 +42,9 @@ The three rings have the lengths `n+m` and `n+m±k`. All three go to infinity, a
 
 (4) `-v'' = 2F - (2/ρ)F' - ((1-ρ)/ρ³)F''`.
 
-(The factor of `F'` in `v''` is `-2(1-2ρ)/ρ² + 2(1-ρ)/ρ² = 2/ρ`. As a measure, `F''` at `ρ` stands for `ρ²` times the image of the measure `F''` under `t -> ρ`.) As `F'' >= 0`, and by (3) with `tρ = 1-ρ`,
+(The factor of `F'` in `v''` is `-2(1-2ρ)/ρ² + 2(1-ρ)/ρ² = 2/ρ`. As a measure, `F''` at `ρ` stands for `ρ²` times the image of the measure `F''` under `t -> ρ`.) As `F'' >= 0` and `F' <= 0`, and by (3) with `tρ = 1-ρ`, so `|F'|/ρ = t|F'|/(1-ρ)`,
 
-`-v'' <= 2B + (2/ρ)·Bρ/(1-ρ) = 2B(2-ρ)/(1-ρ)`.
+`-v'' <= 2F + 2(B-F)/(1-ρ) <= 2B/(1-ρ)`.
 
 This is the bound in part 1. ∎
 
