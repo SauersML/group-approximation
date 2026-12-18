@@ -1,0 +1,3 @@
+# kflux-line, 2026-12-18T03:12Z: K-exclusion: for almost all readings of the clocks there is exactly one course of events
+GroupApproximation.KExclusion.Line.Path GroupApproximation.KExclusion.existsUnique_runs
+GroupApproximation.KExclusion.Line.Exists GroupApproximation.KExclusion.pathsExist

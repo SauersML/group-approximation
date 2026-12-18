@@ -254,7 +254,7 @@ theorem ringAt_zero (hK : 0 ≤ K) (i : ℤ) : ringAt K i (fun _ ↦ 0) = fun _ 
   · rw [ringAt_of_ne K hx]
 
 theorem ringAt_full (hK : 0 ≤ K) (i : ℤ) :
-    ringAt K i (fun x ↦ K * (x : ℝ)) = fun x ↦ K * (x : ℝ) := by
+    ringAt K i (fun x : ℤ ↦ K * (x : ℝ)) = fun x : ℤ ↦ K * (x : ℝ) := by
   funext x
   rcases eq_or_ne x i with rfl | hx
   · rw [ringAt_same]
@@ -304,6 +304,6 @@ theorem Admissible.after_le_after (hK : 0 ≤ K) {l' l : List ℤ} (hl : l'.Subl
   induction hl with
   | slnil => exact fun hg _ ↦ hg
   | cons i _ ih => exact fun hg ha ↦ ih (hg.trans (ha.le_ringAt i)) (ha.ringAt hK i)
-  | cons₂ i _ ih => exact fun hg ha ↦ ih (ringAt_mono hg) (ha.ringAt hK i)
+  | cons_cons i _ ih => exact fun hg ha ↦ ih (ringAt_mono hg) (ha.ringAt hK i)
 
 end GroupApproximation.KExclusion

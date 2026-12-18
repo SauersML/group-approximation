@@ -77,7 +77,7 @@ theorem felt_of_ring {S : Set ℤ} (hy : y ∈ S) (hS : ∀ x ∈ S, e x - e y �
     hS (h' := ringAt K y h) (fun x _ ↦ ?_) (fun x hx ↦ ?_) hf
   · refine (ringAt_le K y h x).trans ?_
     split_ifs <;> linarith
-  · exact (ringAt_of_ne K (fun hxy ↦ hx (hxy ▸ hy)) h).le
+  · exact (ringAt_of_ne K (fun hxy : x = y ↦ hx (hxy ▸ hy)) h).le
 
 /-- **A felt ring, compared with fewer particles.** -/
 theorem felt_of_fewer (hd : Monotone fun x ↦ h x - e x)
