@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Int.ModEq
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
@@ -434,7 +435,7 @@ theorem InClass.far {R : ℕ} {c : ℕ × ℕ} {p q : ℕ × ℤ} (hp : InClass 
 
 section Marks
 
-variable {Ω : Type*} [MeasurableSpace Ω] {Z : ℕ → ℤ → Ω → ℝ}
+variable {Ω : Type*} {Z : ℕ → ℤ → Ω → ℝ}
 
 /-- The mark at a place where `Z` is above `u`. -/
 noncomputable def mark (Z : ℕ → ℤ → Ω → ℝ) (u : ℝ) (j : ℕ) (i : ℤ) (ω : Ω) : ℝ :=
@@ -487,8 +488,8 @@ theorem classMark_le_one (R : ℕ) (c : ℕ × ℕ) (u : ℝ) (j : ℕ) (i : ℤ
   rcases classMark_zero_or_one (Z := Z) R c u j i ω with h | h <;> rw [h]
   exact zero_le_one
 
-theorem measurable_classMark (hZ : ∀ j i, Measurable (Z j i)) (R : ℕ) (c : ℕ × ℕ) (u : ℝ) (j : ℕ)
-    (i : ℤ) : Measurable (classMark Z R c u j i) :=
+theorem measurable_classMark [MeasurableSpace Ω] (hZ : ∀ j i, Measurable (Z j i)) (R : ℕ)
+    (c : ℕ × ℕ) (u : ℝ) (j : ℕ) (i : ℤ) : Measurable (classMark Z R c u j i) :=
   measurable_const.indicator
     ((MeasurableSet.const (InClass R c j i)).inter (measurableSet_lt measurable_const (hZ j i)))
 
@@ -511,7 +512,7 @@ theorem mark_le_sum_classMark {R : ℕ} (hR : 1 ≤ R) (u : ℝ) (j : ℕ) (i : 
   · rw [mark_of_not h]
     exact Finset.sum_nonneg h₀
 
-variable {μ : Measure Ω} [IsProbabilityMeasure μ]
+variable [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
 /-- Places of one class carry marks together only as often as independent ones. -/
 theorem integral_prod_classMark_le (hZ : ∀ j i, Measurable (Z j i)) {R : ℕ}
@@ -682,7 +683,7 @@ theorem exists_bound_along_ways (hZ : ∀ j i, Measurable (Z j i)) {R : ℕ} (hR
     rw [hA]
     linear_combination (8 * (R : ℝ) ^ 2 * √C₀ * (N + D)) * h₁
   refine ⟨fun ω ↦ ∑' k, ENNReal.ofReal (s * 2 ^ k * M k ω),
-    AEMeasurable.ennreal_tsum fun k ↦ ((hM₁ k).const_mul _).aemeasurable.ennreal_ofReal,
+    AEMeasurable.tsum fun k ↦ ((hM₁ k).const_mul _).aemeasurable.ennreal_ofReal,
     fun ω i hi ↦ ?_, ?_⟩
   · -- a height above all `Z` on the way
     obtain ⟨K, hK⟩ := pow_unbounded_of_one_lt ((∑ j ∈ range N, |Z j (i j) ω|) / s) one_lt_two

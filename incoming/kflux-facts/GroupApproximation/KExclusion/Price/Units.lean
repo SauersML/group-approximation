@@ -166,9 +166,11 @@ open Classical in
 noncomputable def past (r : Reading) (t : ℝ) (c : ℝ × Bool) : ℕ :=
   (Finset.univ.filter fun j : Fin r.1 ↦ t < r.2 j ∧ Before c (r.2 j)).card
 
+open Classical in
 theorem past_true (r : Reading) (t t' : ℝ) : past r t (t', true) = rings r t t' :=
   congrArg Finset.card (Finset.filter_congr fun _ _ ↦ and_congr Iff.rfl before_true)
 
+open Classical in
 theorem past_le_past (r : Reading) (t : ℝ) {c c' : ℝ × Bool} (h : ∀ w, Before c w → Before c' w) :
     past r t c ≤ past r t c' := by
   unfold past
@@ -176,6 +178,7 @@ theorem past_le_past (r : Reading) (t : ℝ) {c c' : ℝ × Bool} (h : ∀ w, Be
   have h1 := Finset.mem_filter.1 hj
   exact Finset.mem_filter.2 ⟨h1.1, h1.2.1, h _ h1.2.2⟩
 
+open Classical in
 theorem past_succ_le (r : Reading) {t : ℝ} {c : ℝ × Bool} (j : Fin r.1) (ht : t < r.2 j)
     (hc : Before c (r.2 j)) : past r t (r.2 j, false) + 1 ≤ past r t c := by
   unfold past
@@ -196,7 +199,7 @@ theorem rings_blocks (ω : Clocks) (z : ℤ) (m : ℕ) (u v : ℝ) :
     and_congr lt_sub_iff_add_lt' sub_le_iff_le_add')
 
 /-- All clocks at the places in `s`. -/
-def over (s : Finset ℤ) : Set (ℤ × ℕ) :=
+def columns (s : Finset ℤ) : Set (ℤ × ℕ) :=
   {e | e.1 ∈ s}
 
 /-! ### The prices after some rings -/
@@ -267,7 +270,7 @@ theorem unit_eq {k m : ℕ} {w : ℝ} (h1 : (k : ℝ) < w) (h2 : w ≤ ((k + 1 :
 /-- **In a part of a unit of time a price grows at most by the number of rings.** -/
 theorem state_le (h : Recorded N L ω) {m : ℕ} {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v) (hv : v ≤ 1)
     (z : ℤ) : state a b A L ω ((m : ℝ) + v, true) z ≤ state a b A L ω ((m : ℝ) + u, true) z +
-      (rings (hush (over s) (blocks ω) (z, m)) u v : ℝ) := by
+      (rings (hush (columns s) (blocks ω) (z, m)) u v : ℝ) := by
   by_cases hz : z ∈ s
   swap
   · have h1 : state a b A L ω ((m : ℝ) + v, true) z = A z := run_of_notMem a b hz _ A
@@ -324,22 +327,22 @@ theorem state_le (h : Recorded N L ω) {m : ℕ} {u v : ℝ} (hu : 0 ≤ u) (huv
               (past (ω (z, m)) ((m : ℝ) + u) c : ℝ) := by exact_mod_cast h4
           linarith
   have h1 := key ((m : ℝ) + v, true) (fun w hw ↦ before_true.2 (by linarith)) le_rfl
-  have hz' : (z, m) ∈ over s := hz
+  have hz' : (z, m) ∈ columns s := hz
   rw [past_true, ← rings_blocks ω z m u v, ← hush_of_mem hz' (blocks ω)] at h1
   exact h1
 
 /-- A place without a ring pays nothing for rings. -/
 theorem rings_hush_eq_zero {p : ℤ} {m : ℕ} {u v : ℝ}
     (hp : p ∈ s → ∀ w, Rung ω (p, m) w → (m : ℝ) + u < w → ¬ w ≤ (m : ℝ) + v) :
-    (rings (hush (over s) (blocks ω) (p, m)) u v : ℝ) = 0 := by
-  have h1 : rings (hush (over s) (blocks ω) (p, m)) u v = 0 := by
+    (rings (hush (columns s) (blocks ω) (p, m)) u v : ℝ) = 0 := by
+  have h1 : rings (hush (columns s) (blocks ω) (p, m)) u v = 0 := by
     by_cases hs : p ∈ s
-    · have hs' : (p, m) ∈ over s := hs
+    · have hs' : (p, m) ∈ columns s := hs
       rw [hush_of_mem hs', rings_blocks]
       unfold rings
       exact Finset.card_eq_zero.2 (Finset.filter_eq_empty_iff.2 fun j _ hj ↦
         hp hs _ ⟨j, rfl⟩ hj.1 hj.2)
-    · have hs' : (p, m) ∉ over s := hs
+    · have hs' : (p, m) ∉ columns s := hs
       rw [hush_of_notMem hs']
       unfold rings
       exact Finset.card_eq_zero.2 (Finset.filter_eq_empty_iff.2 fun j _ _ ↦ Fin.elim0 j)
@@ -353,7 +356,7 @@ theorem exists_le_state (ha : 0 ≤ a) (hb : 0 ≤ b) (h : Recorded N L ω) {m :
       ∀ e' ∈ s ×ˢ Finset.range N, ∀ w', Rung ω e' w' → (m : ℝ) + u < w' → w' ≤ (m : ℝ) + v →
         w = w') (z : ℤ) :
     ∃ y, state a b A L ω ((m : ℝ) + u, true) y +
-      (rings (hush (over s) (blocks ω) (y, m)) u v : ℝ) + toll a b y z ≤
+      (rings (hush (columns s) (blocks ω) (y, m)) u v : ℝ) + toll a b y z ≤
         state a b A L ω ((m : ℝ) + v, true) z := by
   have hmem : ∀ p ∈ s, (p, m) ∈ s ×ˢ Finset.range N := fun p hp ↦
     Finset.mem_product.2 ⟨hp, Finset.mem_range.2 hm⟩
@@ -362,7 +365,7 @@ theorem exists_le_state (ha : 0 ≤ a) (hb : 0 ≤ b) (h : Recorded N L ω) {m :
   · have h2 : state a b A L ω ((m : ℝ) + v, true) = state a b A L ω ((m : ℝ) + u, true) :=
       state_congr h fun e he w hw ↦ ⟨fun hb' ↦ (h1 e he w hw hb').elim, fun hb' ↦
         before_true.2 (by linarith [before_true.1 hb'])⟩
-    have h3 : (rings (hush (over s) (blocks ω) (z, m)) u v : ℝ) = 0 :=
+    have h3 : (rings (hush (columns s) (blocks ω) (z, m)) u v : ℝ) = 0 :=
       rings_hush_eq_zero fun hz w hw _ hb' ↦ h1 (z, m) (hmem z hz) w hw (before_true.2 hb')
     exact ⟨z, by linarith [congrFun h2 z]⟩
   · rcases le_or_gt w ((m : ℝ) + u) with hw | hw
@@ -370,7 +373,7 @@ theorem exists_le_state (ha : 0 ≤ a) (hb : 0 ≤ b) (h : Recorded N L ω) {m :
         state_congr h fun e' he' w' hw' ↦
           ⟨fun hb' ↦ before_true.2 ((h1.le e' he' w' hw' hb').trans hw), fun hb' ↦
             before_true.2 (by linarith [before_true.1 hb'])⟩
-      have h3 : (rings (hush (over s) (blocks ω) (z, m)) u v : ℝ) = 0 :=
+      have h3 : (rings (hush (columns s) (blocks ω) (z, m)) u v : ℝ) = 0 :=
         rings_hush_eq_zero fun hz w' hw' h4 hb' ↦ absurd
           ((h1.le (z, m) (hmem z hz) w' hw' (before_true.2 hb')).trans hw) (not_le.2 h4)
       exact ⟨z, by linarith [congrFun h2 z]⟩
@@ -384,7 +387,7 @@ theorem exists_le_state (ha : 0 ≤ a) (hb : 0 ≤ b) (h : Recorded N L ω) {m :
       have h3 : state a b A L ω ((m : ℝ) + v, true) =
           pay a b e.1 (state a b A L ω ((m : ℝ) + u, true)) := by
         rw [state_last h h1, h2]
-      have h4 : ∀ p, p ≠ e.1 → (rings (hush (over s) (blocks ω) (p, m)) u v : ℝ) = 0 := by
+      have h4 : ∀ p, p ≠ e.1 → (rings (hush (columns s) (blocks ω) (p, m)) u v : ℝ) = 0 := by
         intro p hp
         refine rings_hush_eq_zero fun hs w' hw' h5 h6 ↦ hp ?_
         have h7 := hone (p, m) (hmem p hs) w' hw' h5 h6 e h1.mem w h1.rung hw hwv
@@ -395,15 +398,16 @@ theorem exists_le_state (ha : 0 ≤ a) (hb : 0 ≤ b) (h : Recorded N L ω) {m :
       · have hs : e.1 ∈ s := (Finset.mem_product.1 h1.mem).1
         rw [hz, pay_same]
         rcases paid_cases a b e.1 (state a b A L ω ((m : ℝ) + u, true)) with h5 | h5 | h5
-        · have hs' : (e.1, m) ∈ over s := hs
-          have h6 : rings (hush (over s) (blocks ω) (e.1, m)) u v ≤ 1 := by
+        · have hs' : (e.1, m) ∈ columns s := hs
+          have h6 : rings (hush (columns s) (blocks ω) (e.1, m)) u v ≤ 1 := by
             rw [hush_of_mem hs', rings_blocks]
             unfold rings
             refine Finset.card_le_one.2 fun i hi j hj ↦ h.simple.inj (e.1, m) ?_
             have hi' := (Finset.mem_filter.1 hi).2
             have hj' := (Finset.mem_filter.1 hj).2
             exact hone _ (hmem _ hs) _ ⟨i, rfl⟩ hi'.1 hi'.2 _ (hmem _ hs) _ ⟨j, rfl⟩ hj'.1 hj'.2
-          have h7 : (rings (hush (over s) (blocks ω) (e.1, m)) u v : ℝ) ≤ 1 := by exact_mod_cast h6
+          have h7 : (rings (hush (columns s) (blocks ω) (e.1, m)) u v : ℝ) ≤ 1 :=
+            Nat.cast_le_one.2 h6
           exact ⟨e.1, by linarith [toll_self a b e.1]⟩
         · exact ⟨e.1 - 1, by linarith [toll_right ha hb e.1, h4 (e.1 - 1) (by omega)]⟩
         · exact ⟨e.1 + 1, by linarith [toll_left ha hb e.1, h4 (e.1 + 1) (by omega)]⟩
@@ -453,10 +457,10 @@ theorem ofReal_state_succ (ha : 0 ≤ a) (hb : 0 ≤ b) (h : Recorded N L ω) (h
     (hA0 : ∀ z, 0 ≤ A z) {m : ℕ} (hm : m < N) (z : ℤ) :
     ENNReal.ofReal (state a b A L ω (((m + 1 : ℕ) : ℝ), true) z) =
       ⨅ x, ENNReal.ofReal (state a b A L ω ((m : ℝ), true) x) +
-        unitCost a b Set.univ (fun i ↦ hush (over s) (blocks ω) (i, m)) x z := by
-  obtain ⟨r, hr⟩ : ∃ r : ℤ → Reading, ∀ i, r i = hush (over s) (blocks ω) (i, m) :=
+        unitCost a b Set.univ (fun i ↦ hush (columns s) (blocks ω) (i, m)) x z := by
+  obtain ⟨r, hr⟩ : ∃ r : ℤ → Reading, ∀ i, r i = hush (columns s) (blocks ω) (i, m) :=
     ⟨_, fun _ ↦ rfl⟩
-  have hr' : (fun i ↦ hush (over s) (blocks ω) (i, m)) = r := funext fun i ↦ (hr i).symm
+  have hr' : (fun i ↦ hush (columns s) (blocks ω) (i, m)) = r := funext fun i ↦ (hr i).symm
   rw [hr']
   -- the prices after the first `j` of `k + 1` equal parts
   have parts : ∀ k : ℕ, ∃ S c : ℕ → ℤ → ℝ,
@@ -531,7 +535,7 @@ theorem ofReal_state_succ (ha : 0 ≤ a) (hb : 0 ≤ b) (h : Recorded N L ω) (h
 theorem ofReal_state (ha : 0 ≤ a) (hb : 0 ≤ b) (h : Recorded N L ω) (hA : Fair a b A)
     (hA0 : ∀ z, 0 ≤ A z) (n : ℕ) : n ≤ N → ∀ z,
       ENNReal.ofReal (state a b A L ω ((n : ℝ), true) z) =
-        ⨅ x, ENNReal.ofReal (A x) + cost a b Set.univ (hush (over s) (blocks ω)) 0 n x z := by
+        ⨅ x, ENNReal.ofReal (A x) + cost a b Set.univ (hush (columns s) (blocks ω)) 0 n x z := by
   induction n with
   | zero =>
     intro _ z
@@ -555,24 +559,24 @@ theorem ofReal_state (ha : 0 ≤ a) (hb : 0 ≤ b) (h : Recorded N L ω) (hA : F
   | succ n ih =>
     intro hn z
     obtain ⟨U, hU⟩ : ∃ U : ℤ → ℝ≥0∞, U = fun y ↦
-      unitCost a b Set.univ (fun i ↦ hush (over s) (blocks ω) (i, n)) y z := ⟨_, rfl⟩
+      unitCost a b Set.univ (fun i ↦ hush (columns s) (blocks ω) (i, n)) y z := ⟨_, rfl⟩
     have h1 := ofReal_state_succ ha hb h hA hA0 (Nat.lt_of_succ_le hn) z
-    have h2 : ∀ x, cost a b Set.univ (hush (over s) (blocks ω)) 0 (n + 1) x z =
-        ⨅ y, cost a b Set.univ (hush (over s) (blocks ω)) 0 n x y + U y := by
+    have h2 : ∀ x, cost a b Set.univ (hush (columns s) (blocks ω)) 0 (n + 1) x z =
+        ⨅ y, cost a b Set.univ (hush (columns s) (blocks ω)) 0 n x y + U y := by
       intro x
       rw [cost_succ, hU]
       refine iInf_congr fun y ↦ congrArg₂ (· + ·) rfl ?_
       exact congrArg (fun q : ℕ ↦ unitCost a b {i | (i, q) ∈ (Set.univ : Set (ℤ × ℕ))}
-        (fun i ↦ hush (over s) (blocks ω) (i, q)) y z) (Nat.zero_add n)
+        (fun i ↦ hush (columns s) (blocks ω) (i, q)) y z) (Nat.zero_add n)
     calc ENNReal.ofReal (state a b A L ω (((n + 1 : ℕ) : ℝ), true) z)
         = ⨅ y, ENNReal.ofReal (state a b A L ω ((n : ℝ), true) y) + U y := by rw [h1, hU]
       _ = ⨅ y, ⨅ x, ENNReal.ofReal (A x) +
-            cost a b Set.univ (hush (over s) (blocks ω)) 0 n x y + U y :=
+            cost a b Set.univ (hush (columns s) (blocks ω)) 0 n x y + U y :=
           iInf_congr fun y ↦ by rw [ih (Nat.le_of_succ_le hn) y, ENNReal.iInf_add]
       _ = ⨅ x, ⨅ y, ENNReal.ofReal (A x) +
-            cost a b Set.univ (hush (over s) (blocks ω)) 0 n x y + U y := iInf_comm
+            cost a b Set.univ (hush (columns s) (blocks ω)) 0 n x y + U y := iInf_comm
       _ = ⨅ x, ENNReal.ofReal (A x) +
-            cost a b Set.univ (hush (over s) (blocks ω)) 0 (n + 1) x z :=
+            cost a b Set.univ (hush (columns s) (blocks ω)) 0 (n + 1) x z :=
           iInf_congr fun x ↦ by
             rw [h2, ENNReal.add_iInf]
             exact iInf_congr fun y ↦ add_assoc _ _ _

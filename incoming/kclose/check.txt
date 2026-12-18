@@ -1,0 +1,2 @@
+# kclose, 2026-12-18T07:40Z: Functions of independent variables are close to their means, also if one variable can change them without bound
+GroupApproximation.KExclusion.Price.Resample GroupApproximation.KExclusion.Price.exp_moment_le GroupApproximation.KExclusion.Price.measureReal_abs_ge_le_of_eexp

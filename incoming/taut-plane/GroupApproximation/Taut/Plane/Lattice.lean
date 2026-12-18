@@ -21,14 +21,14 @@ scaled by `√2` or 1 and the other entries by `2 ^ (1/4)` or `√2`, the forms 
 
 * `-bil` is diagonal with the coefficients `-1, -2, -2`, eight times `2√2`, eight times `2√2` and
   eight times `-4`,
-* `tr x = x₀ - √2 (x₁ + x₂)`,
+* `tr` is `x₀ - √2 (s + t)`, where `x₀`, `s` and `t` are the three diagonal coordinates,
 * `cub` is twice the determinant of a Hermitian matrix over the octonions with integer coordinates.
 
 If `√2` is replaced by `-√2`, the first form becomes negative definite, and the cubic form does not
 change. So `Datum.lattice` applies: the lattice consists of the matrices over `ℤ[√2]` that keep the
 three forms and their conjugates and are congruent to 1 modulo 3.
 
-That such lattices exist in every connected semisimple Lie group is a theorem of A. Borel (Compact
+That every symmetric space of noncompact type has such a lattice is a theorem of A. Borel (Compact
 Clifford-Klein forms of symmetric spaces, Topology 2, 1963). It rests on the compactness criterion
 of A. Borel and Harish-Chandra (Ann. of Math. 75, 1962) and of G. D. Mostow and T. Tamagawa (Ann. of
 Math. 76, 1962). That the group of all these linear maps is the exceptional group `F₄(-20)` is not

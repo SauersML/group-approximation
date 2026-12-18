@@ -31,7 +31,7 @@ theorem toll_le_sum_at (ha : 0 ≤ a) (hb : 0 ≤ b) (k : ℕ) : ∀ (p : Fin (k
   induction k with
   | zero =>
     intro p j
-    have h1 : j = Fin.last 0 := Subsingleton.elim _ _
+    have h1 : j = Fin.last 0 := Fin.ext (Nat.lt_one_iff.1 j.2)
     rw [h1]
     exact toll_le_sum a b 0 p
   | succ k ih =>

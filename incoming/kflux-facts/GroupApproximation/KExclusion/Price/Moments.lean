@@ -1,5 +1,6 @@
 import GroupApproximation.KExclusion.Price.Regions
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Probability.Moments.Basic
 import Mathlib.Probability.Moments.IntegrableExpMul
 
 /-!
@@ -137,7 +138,7 @@ theorem integrable_number_at (e : ℤ × ℕ) :
   exact h1.comp_measurable (measurable_pi_apply e)
 
 theorem integrable_heard (z : ℤ) (m n : ℕ) : Integrable (fun ω ↦ heard ω z m n) blockLaw :=
-  integrable_finset_sum _ fun k _ ↦ integrable_number_at (z, m + k)
+  integrable_finsetSum _ fun k _ ↦ integrable_number_at (z, m + k)
 
 theorem integral_heard (z : ℤ) (m n : ℕ) : ∫ ω, heard ω z m n ∂blockLaw = n := by
   have h1 : ∀ e : ℤ × ℕ, ∫ ω, ((ω e).1 : ℝ) ∂blockLaw = 1 := by
@@ -149,7 +150,7 @@ theorem integral_heard (z : ℤ) (m n : ℕ) : ∫ ω, heard ω z m n ∂blockLa
   have h3 : ∑ k ∈ Finset.range n, ∫ ω, ((ω (z, m + k)).1 : ℝ) ∂blockLaw =
       ∑ _k ∈ Finset.range n, (1 : ℝ) := Finset.sum_congr rfl fun k _ ↦ h1 (z, m + k)
   unfold heard
-  rw [integral_finset_sum _ fun k _ ↦ integrable_number_at (z, m + k), h3, Finset.sum_const,
+  rw [integral_finsetSum _ fun k _ ↦ integrable_number_at (z, m + k), h3, Finset.sum_const,
     Finset.card_range, nsmul_one]
 
 /-! ### To stay at one place -/

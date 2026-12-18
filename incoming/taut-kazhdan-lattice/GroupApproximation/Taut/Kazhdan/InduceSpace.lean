@@ -579,7 +579,7 @@ theorem norm_mean_sub_sq_le [CompleteSpace E] [Countable Γ] [μ.IsMulRightInvar
     have hc : Continuous fun g => b - V • Φ.fn g := continuous_const.sub (hΦ.const_smul V)
     have h := norm_integral_sq_le (μ.restrict A.carrier) (A.integrable hc)
       (A.integrable (hc.norm.pow 2))
-    rw [integral_sub (integrable_const _) i2, integral_const, integral_smul, hVu, ← mean_apply Φ,
+    rw [integral_sub (integrable_const _) i2, integral_const, integral_smul, hVu, ← mean_apply A Φ,
       ← smul_sub] at h
     exact h.trans (mul_le_mul_of_nonneg_left s4 hV.le)
   rw [norm_smul, mul_pow, Real.norm_of_nonneg hV.le] at s5

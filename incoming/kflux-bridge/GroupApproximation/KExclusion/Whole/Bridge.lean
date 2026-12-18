@@ -15,7 +15,7 @@ their law does not change when the bonds are renamed (`measurePreserving_mirror`
 * `pathsExist` and `fluxIsLimit`: the first two parts of the statement.
 * `flux_eq`: on `[0, K]` the two fluxes are the same function.
 * `strictConcaveOn_flux`: so the flux of the statement is strictly concave.
-* `whole_iff`: what is left of the statement is that the flux of `KExclusion/Statement` has a
+* `statement_iff`: what is left of the statement is that the flux of `KExclusion/Statement` has a
   continuous derivative on `[0, K]`.
 -/
 
@@ -205,8 +205,8 @@ theorem contDiffOn_flux_iff :
 
 /-- **What is left of the statement** is the continuous derivative of the flux of
 `KExclusion/Statement`. -/
-theorem whole_iff :
-    Whole ↔ ∀ K : ℕ, 1 ≤ K → ContDiffOn ℝ 1 (KExclusion.flux K) (Icc (0 : ℝ) K) :=
+theorem statement_iff :
+    Statement ↔ ∀ K : ℕ, 1 ≤ K → ContDiffOn ℝ 1 (KExclusion.flux K) (Icc (0 : ℝ) K) :=
   ⟨fun h K hK ↦ contDiffOn_flux_iff.1 (h.2.2 K hK).2, fun h ↦
     ⟨pathsExist, fluxIsLimit, fun K hK ↦ ⟨strictConcaveOn_flux hK, contDiffOn_flux_iff.2 (h K hK)⟩⟩⟩
 

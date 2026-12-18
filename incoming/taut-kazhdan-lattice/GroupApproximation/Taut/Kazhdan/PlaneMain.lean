@@ -1,5 +1,5 @@
 import GroupApproximation.Taut.Frame.PlaneMain
-import GroupApproximation.Taut.Kazhdan.Cocompact
+import GroupApproximation.Taut.Kazhdan.Induce
 import GroupApproximation.Taut.Kazhdan.PlaneOrbit
 
 set_option autoImplicit false
@@ -10,16 +10,17 @@ set_option autoImplicit false
 The group of all isometries of the Cayley hyperbolic plane has Kazhdan's property (T), with a fixed
 vector close to every vector that a certain compact set moves little (`kazhdan_cayleyIsom`). This
 group is the exceptional group `F₄(-20)`; that fact is neither proved nor used here. So every
-torsion-free cocompact lattice of the plane has property (T)
-(`hasKazhdanPropertyT_of_isPlaneLattice`).
+lattice in it has property (T), also with torsion and without compact quotient
+(`hasKazhdanPropertyT_of_isLattice_cayleyIsom`), in particular every torsion-free cocompact lattice
+of the plane (`hasKazhdanPropertyT_of_isPlaneLattice`).
 
-With this the theorems on such lattices no longer assume property (T): every ergodic coupling of a
-lattice with itself is given by isometries (`planeTheoremTwo_of_isPlaneLattice`), the isometry group
-is taut (`planeIsTaut_of_isPlaneLattice`), and a countable group that is measure equivalent to a
-lattice in the isometry group is itself a lattice there, up to a finite kernel
-(`planeAllGroups_of_isPlaneLattice`). The last two take one torsion-free cocompact lattice of the
-plane as a premise. That there is such a lattice is a theorem of A. Borel (1963), which is not
-proved here.
+With this the theorems on couplings no longer assume property (T): every ergodic coupling of a
+torsion-free cocompact lattice with itself is given by isometries
+(`planeTheoremTwo_of_isPlaneLattice`), the isometry group is taut (`planeIsTaut_of_isPlaneLattice`),
+and a countable group that is measure equivalent to a lattice in the isometry group is itself a
+lattice there, up to a finite kernel (`planeAllGroups_of_isPlaneLattice`). The last two take one
+torsion-free cocompact lattice of the plane as a premise. That there is such a lattice is a theorem
+of A. Borel (1963), which is not proved here.
 
 Property (T) of this group is due to B. Kostant, and that lattices inherit it to D. Kazhdan. The
 proof by a formula for second derivatives follows N. Mok (1995) and P. Pansu (1998); the formula for
@@ -79,28 +80,13 @@ theorem kazhdan_cayleyIsom :
 
 /-! ### The lattices -/
 
-/-- A group of isometries that acts uniformly on the plane acts uniformly on the isometry group. -/
-theorem isUniformAction_isom {E W V : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [FiniteDimensional ℝ E] {M : Model E W V} {Γ : Type*} [Group Γ] (f : Γ →* M.Isom)
-    (h : letI := MulAction.compHom M.Point f; IsUniformAction Γ M.Point) :
-    IsUniformAction f.range M.Isom := by
-  letI := MulAction.compHom M.Point f
-  have hc : Continuous fun g : M.Isom => g (M.chart.symm 0) := IsomGroup.continuous_eval _
-  refine ⟨fun γ => ?_, fun γ g hg => ?_, fun L L' hL hL' => ?_, ?_⟩
-  · change Continuous fun g : M.Isom => (γ : M.Isom) * g
-    exact continuous_const.mul continuous_id
-  · have h1 : (γ : M.Isom) * g = g := hg
-    exact Subtype.ext (mul_eq_right.1 h1)
-  · refine ((h.finite_inter _ _ (hL.image hc) (hL'.image hc)).image f.rangeRestrict).subset ?_
-    rintro ⟨_, γ, rfl⟩ ⟨g, hg, hγ⟩
-    exact ⟨γ, ⟨g (M.chart.symm 0), ⟨g, hg, rfl⟩, f γ * g, hγ, rfl⟩, rfl⟩
-  · obtain ⟨K, hK, hcov⟩ := h.cocompact
-    obtain ⟨R, hR⟩ := hK.isBounded.subset_closedBall (M.chart.symm 0)
-    refine ⟨{g | dist (g (M.chart.symm 0)) (M.chart.symm 0) ≤ R},
-      IsomGroup.isCompact_setOf_dist_le _ R, fun g => ?_⟩
-    obtain ⟨γ, hγ⟩ := hcov (g (M.chart.symm 0))
-    exact ⟨⟨f γ, γ, rfl⟩, hR hγ⟩
+/-- **Every lattice in the isometry group of the Cayley hyperbolic plane has property (T).** The
+lattice may have torsion, and the quotient need not be compact. -/
+theorem hasKazhdanPropertyT_of_isLattice_cayleyIsom (μ : Measure CayleyIsom) [μ.IsHaarMeasure]
+    {Γ : Subgroup CayleyIsom} (hΓ : Couplings.IsLattice μ Γ) : HasKazhdanPropertyT.{0, 0} Γ := by
+  haveI := cayleyModel.isMulRightInvariant_isom μ
+  obtain ⟨K, C, hK, hC, h⟩ := kazhdan_cayleyIsom.{0}
+  exact hasKazhdanPropertyT_of_isLattice μ hΓ hK hC h
 
 variable [MeasurableSpace Tangent] [BorelSpace Tangent]
 
@@ -108,15 +94,8 @@ variable [MeasurableSpace Tangent] [BorelSpace Tangent]
 theorem hasKazhdanPropertyT_of_isPlaneLattice {Γ : Type v} [Group Γ] [MulAction Γ Tangent]
     (hΓ : IsPlaneLattice Γ) : HasKazhdanPropertyT.{v, 0} Γ := by
   obtain ⟨μ, hμ⟩ : ∃ μ : Measure CayleyIsom, μ.IsHaarMeasure := ⟨Measure.haar, inferInstance⟩
-  haveI := cayleyModel.isMulRightInvariant_isom μ
-  haveI : Countable Γ := hΓ.isLattice_and_stronglyICC.1
-  haveI : Countable hΓ.toIsom.range := hΓ.toIsom.rangeRestrict_surjective.countable
-  have h1 : IsUniformAction hΓ.toIsom.range CayleyIsom :=
-    isUniformAction_isom hΓ.toIsom
-      (Model.isUniformAction_point (M := cayleyModel) hΓ.dist_eq hΓ.uniform)
-  obtain ⟨K, C, hK, hC, h⟩ := kazhdan_cayleyIsom.{0}
   exact HasKazhdanPropertyT.of_mulEquiv (MonoidHom.ofInjective hΓ.toIsom_injective)
-    (hasKazhdanPropertyT_of_isUniformAction μ hΓ.toIsom.range h1 hK hC h)
+    (hasKazhdanPropertyT_of_isLattice_cayleyIsom μ (hΓ.isLattice_and_stronglyICC.2.1 μ))
 
 /-! ### The theorems on couplings, without property (T) as a premise -/
 

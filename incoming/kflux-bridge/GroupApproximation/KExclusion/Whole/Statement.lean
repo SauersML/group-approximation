@@ -6,7 +6,7 @@ import Mathlib.Probability.ProductMeasure
 /-!
 # The flux of K-exclusion has no corners and no line segments: statement
 
-This file contains definitions only, and it uses nothing but Mathlib.  `Whole` is the statement.
+This file contains definitions only, and it uses nothing but Mathlib.  `Statement` is the statement.
 Whether it is proved is not said here.
 
 *The process.*  At every place of `ℤ` there are at most `K` particles.  The bond `i` joins the
@@ -19,7 +19,7 @@ particles in `k` neighbouring places differs from `ρ * k` by at most a constant
 number of particles that have crossed the bond `0` up to the time `T`.  The flux at the density `ρ`
 is the limit of the mean of `N / T` as `T` goes to infinity.
 
-*The statement.*  `Whole` has three parts.  The first two make sure that `flux` is what it should
+*The statement.*  It has three parts.  The first two make sure that `flux` is what it should
 be.  For almost all readings of the clocks there is exactly one course of events.  The mean number
 of crossings is finite, its quotient by `T` converges for every evenly spread start, and the limit
 depends on the density only.  The third part: for every whole number `K ≥ 1` the flux is strictly
@@ -143,7 +143,7 @@ def NoSegmentsNoCorners : Prop :=
 
 /-- **The whole statement:** the process is determined by its clocks, the flux exists as a limit,
 and it has no line segments and no corners. -/
-def Whole : Prop :=
+def Statement : Prop :=
   PathsExist ∧ FluxIsLimit ∧ NoSegmentsNoCorners
 
 end GroupApproximation.KExclusion.Whole

@@ -42,6 +42,7 @@ theorem hush_of_notMem {e : ℤ × ℕ} (he : e ∉ A) (ω : Blocks) :
 /-! ### What the clocks in a region tell -/
 
 /-- What the clocks in the region `A` tell. -/
+@[reducible]
 def known (A : Set (ℤ × ℕ)) : MeasurableSpace Blocks :=
   ⨆ e ∈ A, MeasurableSpace.comap (fun ω : Blocks ↦ ω e) inferInstance
 
