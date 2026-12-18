@@ -1,6 +1,10 @@
 # Which lanes are built first. All names and patterns in one line count the same; the lane that waits longest goes first
 # there (see SINCE). Whatever fits no line comes after them. Read again for every build.
 # One lane after the other: these close a proof, or one log of them shows the errors of many others with the same files.
+# Property (T) and the Cayley plane, then the tests for a package and the repairs for the audit.
+taut-kazhdan*
+taut-plane* taut-boundary-plane
+taut-tests audit-repairs
 simp-whole
 strict-* simp-* lean-extend lean-poly
 growth-given

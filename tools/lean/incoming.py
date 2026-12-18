@@ -12,7 +12,7 @@ import calendar, fcntl, fnmatch, importlib.util, io, json, os, re, shlex, subpro
 from pathlib import Path
 import private
 from work import CHECKS as D, G, HERE, JOBS, LOCK, M, R, REPO, SET, TRAILER, fresh, git
-MOST = 12   # machines at once; all repositories of the account share twenty
+MOST = 4   # machines at once; all repositories of the account share twenty
 class No(Exception): """A lane that cannot go to main, with the reason."""
 class Same(No): """Nothing in the lane has changed: its log is there or will come."""
 
@@ -151,7 +151,7 @@ def commit(lanes):
     text = f"{head} [skip ci]\n\n" + ("" if len(what) == 1 else "\n".join(what) + "\n\n") + "".join(f"Agent: {l}\n" for l in lanes) + TRAILER
     with open(LOCK, "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        for i in range(6):
+        for i in range(2):   # one more try, no more
             fetch(R); fresh()
             have = set(git("ls-tree", "-r", "--name-only", M, "--", "incoming/", cwd=R).split("\n"))
             git("update-index", "--index-info", cwd=R, inp=("".join(f"0 {'0' * 40}\t{f}\n" for x in lanes.values() for f in x[1] if f in have) + "".join(f"100644 {h}\t{k}\n" for k, h in ids.items())).encode())
@@ -201,6 +201,7 @@ def flush():
 
 def serve_soon():
     """Start the background process if none runs."""
+    if os.path.exists(D + "/silent"): return   # nobody asks GitHub anything for now; what is noted stays noted
     open(D + "/want", "w").close(); l = open(D + "/lock", "w")
     try: fcntl.flock(l, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError: return
@@ -209,11 +210,11 @@ def serve_soon():
 
 QUIET = [0]
 def gh(*a):
-    """None if GitHub refused. When it says that too much was asked, nothing at all is asked for the next ten minutes."""
+    """None if GitHub refused. When too much was asked, or the login on this machine is gone, nothing at all is asked for the next ten minutes."""
     if time.time() < QUIET[0]: return None
     p = subprocess.run(["gh", *a], capture_output=True, text=True, cwd=G)
     if p.returncode: print(time.strftime("%T"), "gh failed:", p.stderr.strip()[:300], flush=True)
-    if p.returncode and "rate limit" in p.stderr: QUIET[0] = time.time() + 600; print(time.strftime("%T"), "no questions to GitHub for ten minutes", flush=True)
+    if p.returncode and re.search(r"rate limit|auth|token|key ?(ring|chain)|log ?in|credentials|HTTP 401", p.stderr, re.I): QUIET[0] = time.time() + 600; print(time.strftime("%T"), "no questions to GitHub for ten minutes", flush=True)
     return p.stdout if p.returncode == 0 else None
 
 def logs(seen, T):
@@ -286,7 +287,8 @@ def papers():
     def drop(k):   # read again: somebody may have added a paper since
         w = load(); w.pop(k, None); W.pop(k, None); json.dump(w, open(T + "/wait.new", "w")); os.replace(T + "/wait.new", T + "/wait.json")
     W = load()
-    for k in list(W):   # typeset.py refuses while a run for the registry waits or one of the same label is open; then the next round tries again
+    if time.time() < QUIET[0]: return bool(W)
+    for k in [] if os.path.exists(D + "/noround") else list(W):   # typeset.py refuses while a run for the registry waits or one of the same label is open; then the next round tries again
         p = subprocess.run([sys.executable, HERE + "/typeset.py", "start", "--github", k, *W[k]], capture_output=True, text=True); print(time.strftime("%T"), "typeset", k, (p.stdout + p.stderr).strip()[-160:], flush=True)
         if p.returncode == 0: drop(k)
         elif "nothing started" not in p.stderr: news(f"typeset {k} could not be started: " + p.stderr.strip()[-160:]); drop(k)
@@ -311,6 +313,7 @@ def whole(seen=[0]):
         print(time.strftime("%T"), "history of main was cut at", *[c[:9] for c in good], "- repaired", flush=True)
     seen[0] = os.stat(f).st_mtime_ns
 def serve():
+    if os.path.exists(D + "/silent"): return
     l = open(D + "/lock", "w")
     try: fcntl.flock(l, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError: return
@@ -335,7 +338,7 @@ def serve():
                 left[x] = 0 if x in T else left.get(x, 0) + 1   # rounds since the lane has left incoming/
                 if x not in noted and (x in no or x in T and built(x, T[x]) or 0 < left[x] < 4): wake(f"{D}/bells/{x}")
         except (SystemExit, Exception) as x: print(time.strftime("%T"), "round broken off:", type(x).__name__, x, flush=True)   # the next one tries again
-        ring(); time.sleep(max(10, 120 - (time.time() - begin)))
+        ring(); time.sleep(max(10, 300 - (time.time() - begin)))   # one look in five minutes for all lanes together
 
 def listen():
     """Sleep on the named pipe until something is unread."""

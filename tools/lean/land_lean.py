@@ -22,6 +22,8 @@ msg, reader, who, C, only = opt("-m"), opt("--read-by"), opt("--as") or "tt-grou
 if len(a) != 1 or not msg or not reader: sys.exit(__doc__)
 lane = a[0]; T, L = f"refs/remotes/origin/lean-next/{lane}", f"refs/remotes/origin/lean-next-log/{lane}"
 def stop(*x): sys.exit("not landed: " + " ".join(map(str, x)))
+p = os.environ["GA_WORK"] + "/tt/noland.txt"   # lines LANE|REASON: lanes that are only built
+if os.path.exists(p): [stop("build only,", r.strip()) for n, _, r in (x.partition("|") for x in open(p)) if n == lane]
 incoming.frame(lane)   # the newest log and its state, as local commits
 if git("rev-parse", "-q", "--verify", L, ok=True, cwd=G).returncode: stop("there is no log of", lane, "yet")   # incoming.py makes the commit and its log here
 def fetch(cwd):
@@ -81,7 +83,7 @@ while todo:
     if f in seen: continue
     seen.add(f); todo += [m.decode().replace(".", "/") + ".lean" for m in re.findall(rb"^(?:public )?import (GroupApproximation[\w.]*)", content(mine[f]), re.M)]
 DRY = bool(os.environ.get("DRY")); lock = open(LOCK, "w"); fcntl.flock(lock, fcntl.LOCK_EX)
-for i in range(6):
+for i in range(2):   # one more try, no more
     fetch(G); fetch(None)
     main = tree(M)
     differ = sorted(f for f in [*seen, *SETUP] if f not in files and main.get(f) != mine.get(f) and not (f == "lakefile.toml" and lake(main[f]) == lake(mine[f])))
