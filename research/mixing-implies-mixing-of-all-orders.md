@@ -23,7 +23,7 @@ places that do not lie along the powers of one element.
 
 *Subgroups.* If it is true for `G`, it is true for each infinite subgroup `L`. Let `L` act on `X`, mixing but not mixing of order `k`. The co-induced action of `G` on `X^{G/L}` is mixing: take products of finitely many functions of mean zero, each in one coordinate, over finite sets `E, E' ⊂ G/L`. The correlation of the two products under `g` is 0 unless `gE = E'`. For these `g` it is a product of correlations in `X` under elements of `L` that tend to infinity with `g`. The coordinate at the coset `L` is a factor map for `L`, so the co-induced action is not mixing of order `k`.
 
-*Continuous time (17 December 2026).* It is true for continuous actions of `R^n`, and of every second countable locally compact abelian group without compact open subgroups: `mixing-actions-of-rn-are-mixing-of-all-orders`.
+*Continuous time (17 December 2026).* It is true for continuous actions of every connected locally compact group: `continuous-mixing-actions-of-connected-lie-groups`. It is also true for those of every second countable locally compact abelian group without compact open subgroups, for example `R × Z^n`: `mixing-actions-of-rn-are-mixing-of-all-orders`.
 
 *Abelian groups (17 December 2026).* For these the answer is complete. For a countable infinite abelian group it is true exactly if the group contains none of `Z^2`, the square of a Prüfer group, and the infinite direct sums of nontrivial finite groups: `which-abelian-groups-have-mixing-of-all-orders`. So it is true for `Q`, for `Z[1/n]` and for each Prüfer group. For locally compact abelian groups and continuous actions see `locally-compact-abelian-groups-mixing-of-all-orders`.
 

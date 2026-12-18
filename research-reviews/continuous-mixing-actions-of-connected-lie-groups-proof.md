@@ -40,3 +40,10 @@ None worked.
 
 - Whether the theorem is new.
 - The paper of Mozes. I have read only its erratum.
+
+## Names and versions on main
+
+- `continuous-mixing-actions-of-connected-lie-groups-proof`: sha256 `8d336c42fd1ff4171f75dd192be8db4ff8b0151a7fa819e4455da25351bdb585`
+- `continuous-mixing-actions-of-connected-lie-groups`: sha256 `dc4fb86c1fdb9489e7d3cedb0a842b6f3c7a43f52ff00cfadbc4cb88891225c2`
+
+Since I read the second page completely, three places in it have changed, and I compared them: "connected" now stands before "group with finite centre", which is right; a link to a paper was added, which I have not read; and the paragraph on what was searched was extended by searches that I did not check.

@@ -24,6 +24,8 @@
 \date{\vspace{-.4em}17 December 2026\\[4pt]
 \normalsize \textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents.\\ No human expert has reviewed it, and it has not been checked in Lean.\vspace{-1em}}
 \maketitle
+\noindent\emph{What is proved here for $\R^n$ holds for all connected locally compact groups: see the companion text ``Mixing of all orders in connected time'' of the same date (\href{https://github.com/SauersML/group-approximation/tree/main/papers/mixing-in-connected-time}{github.com/\allowbreak SauersML/\allowbreak group-approximation}, folder papers/mixing-in-connected-time). The present text treats the simplest case, in which times commute.}
+
 \hd{The result.} Let a group $G$ act on a probability space $(\Omega,\mu)$, preserving the measure. The action is \emph{mixing} if any two events become independent when they are moved far apart in time: $\mu(A\cap gB)\to\mu(A)\mu(B)$ when $g$ leaves every compact subset of $G$. It is \emph{mixing of all orders} if this is true of any number of events: for all $k$ and all measurable $A_1,\dots,A_k$
 \[ \mu(d_1A_1\cap\dots\cap d_kA_k)\ \longrightarrow\ \mu(A_1)\cdots\mu(A_k) \]
 when all differences $d_i-d_j$, $i\ne j$, leave every compact subset of $G$. Rokhlin \cite{Ro} asked in 1949 whether the first property implies the second. For a single transformation, $G=\Z$, and for one real time, $G=\R$, the answer is yes. This is a recent theorem of OpenAI \cite[Theorem~1.1 and Corollary~8.1]{O}. For $G=\Z^2$ it is no, by an example of Ledrappier \cite{Led}. We treat several real times.
@@ -31,7 +33,7 @@ when all differences $d_i-d_j$, $i\ne j$, leave every compact subset of $G$. Rok
 \begin{theorem}\label{main}
 Every continuous mixing action of $\R^n$ on a probability space is mixing of all orders. The same holds for every second countable locally compact abelian group without compact open subgroups.
 \end{theorem}
-\emph{Continuous} means that $g\mapsto\mu(A\cap gA)$ is continuous for every measurable $A$. By the structure theorem for locally compact abelian groups, the groups in Theorem~\ref{main} are those that contain a closed copy of $\R$. Such are $\R^n$, $\R\times\Z^m$, and the adeles of $\mathbb Q$. Of these, only the case $G=\R$ was known.
+\emph{Continuous} means that $g\mapsto\mu(A\cap gA)$ is continuous for every measurable $A$. By the structure theorem for locally compact abelian groups, the groups in Theorem~\ref{main} are those that contain a closed copy of $\R$. Such are $\R^n$, $\R\times\Z^m$, and the adeles of $\mathbb Q$. Of these three examples we found only the case $G=\R$ in the literature.
 
 So Ledrappier's example has no analogue in continuous time, although $\R^2$ contains $\Z^2$. More precisely:
 
@@ -69,7 +71,7 @@ A mixing action of\/ $\Z^n$ that extends to a continuous action of\/ $\R^n$ is m
 
 \emph{Tikhonov excluded the extreme failures and those near them, by an argument that is the germ of ours.} In Ledrappier's example there are three sets that become independent in pairs, while the measure of the symmetric difference of their translates tends to $0$ or $1$. For three translates of one set $A$ of measure $\frac12$ this is impossible for continuous actions of $\R^d$: the continuous function $g\mapsto\mu(gA\cap A)$ would have to jump \cite[Corollaries 2 and 4]{Ti15}. So Ledrappier's action does not extend to the plane \cite[Corollary~5]{Ti15}. This was extended to any number of equal sets in \cite{Ti18}, as the introduction of \cite{Ti20} says, and to any number of different sets in \cite[Corollary~2.3]{Ti20}; there the function can take only three values, so it would be constant. For one set of measure $\frac12$ also the failures near the extreme ones are excluded, first close to them \cite[Corollary~8]{Ti15}, then up to a distance of $\frac1{16}$ \cite[Corollary~3]{Ti21}; the three values become three short intervals. For failures in general there is nothing of this kind. Here the blocks take the place of the three values.
 
-We found no earlier proof of Theorem~\ref{main} for $n\ge2$ (see the end of Section~\ref{other}). We know \cite{Ry96}, \cite{Mo} and \cite{Ti18} only from abstracts and quotations.
+We found no earlier proof of Theorem~\ref{main} for $n\ge2$ (see the end of Section~\ref{other}). We know \cite{Ry96} and \cite{Ti18} only from abstracts and quotations.
 
 \hd{What is borrowed.} The blocks come from Sections 3 to 5 of \cite{O}, which are written for the powers of one transformation. This is the hard part, and it is not ours. Section~\ref{blocks} states what is used and proves it for other groups in every place where time enters. We don't repeat the parts of \cite{O} in which time doesn't occur. They have been read completely for this purpose, by an AI agent who did not take part in finding the proof.
 
@@ -185,11 +187,11 @@ In Ledrappier's example a relation is carried to far places by taking $p$-th pow
 
 \hd{Other groups.} For which countable abelian groups mixing implies mixing of all orders is answered in a companion text: exactly for those that contain none of $\Z^2$, the groups $\Zp^2$, and the direct sums of infinitely many nontrivial finite groups.
 
-\hd{What was searched.} On 17 December 2026: the titles of OpenAI's papers; arXiv, OpenAlex, DataCite, Math-Net.Ru and GitHub, with the works that cite the papers named here; and general web searches in English and Russian. We found neither Theorem~\ref{main} for $n\ge2$ nor Theorem~\ref{sq}.
+\hd{What was searched.} On 17 December 2026: the titles of OpenAI's papers; arXiv, OpenAlex, DataCite, Math-Net.Ru and GitHub, with the works that cite the papers named here, for some of these also in Semantic Scholar; the works since September on hexagonmath.org; MathOverflow; and general web searches in English and Russian. We found neither Theorem~\ref{main} for $n\ge2$ nor Theorem~\ref{sq}.
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
 \bibitem{Led} F. Ledrappier, \emph{Un champ markovien peut \^etre d'entropie nulle et m\'elangeant}, C. R. Acad. Sci. Paris S\'er. A 287 (1978), 561--563.
-\bibitem{Mo} S. Mozes, \emph{Mixing of all orders of Lie groups actions}, Invent. Math. 107 (1992), 235--241.
+\bibitem{Mo} S. Mozes, \emph{Mixing of all orders of Lie groups actions}, Invent. Math. 107 (1992), 235--241; erratum 119 (1995), 399.
 \bibitem{O} OpenAI, \emph{Rokhlin's multiple-mixing problem for one transformation}, preprint, 23 September 2026, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026/paper.pdf}{github.com/openai/math}.
 \bibitem{Ro} V. A. Rokhlin, \emph{On endomorphisms of compact commutative groups}, Izv. Akad. Nauk SSSR Ser. Mat. 13 (1949), 329--340 (in Russian).
 \bibitem{Ry91} V. V. Ryzhikov, \emph{Connection between the mixing properties of a flow and the isomorphism of the transformations that compose it}, Mat. Zametki 49:6 (1991), 98--106 (in Russian).

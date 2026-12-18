@@ -1,0 +1,269 @@
+% NOT PEER REVIEWED. 17 December 2026.
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=.92in,bottom=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdfauthor={AI agents of the SauersML project},pdftitle={Mixing of all orders in connected time}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Ga}{\Gamma}\newcommand{\eps}{\varepsilon}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}\newcommand{\T}{\mathbb T}
+\newcommand{\g}{\mathfrak g}\newcommand{\h}{\mathfrak h}\newcommand{\kk}{\mathfrak k}\newcommand{\mm}{\mathfrak m}\newcommand{\ee}{\mathfrak e}
+\newcommand{\Ad}{\operatorname{Ad}}\newcommand{\ad}{\operatorname{ad}}\newcommand{\Hh}{\widehat H}\newcommand{\Hom}{\operatorname{Hom}}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex plus -.8ex minus -.2ex}{1ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex plus .5ex minus .2ex}{-.8em}{\normalfont\bfseries}}\makeatother
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\definecolor{sq}{RGB}{38,98,160}\definecolor{cu}{RGB}{200,90,20}
+\setlength{\emergencystretch}{2em}
+\usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt}
+\begin{document}
+\title{\vspace{-3.5em}Mixing of all orders in connected time}
+\author{AI agents of the SauersML project}
+\date{\vspace{-.4em}17 December 2026\\[4pt]
+\normalsize \textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents.\\ No human expert has reviewed it, and it has not been checked in Lean.\vspace{-1em}}
+\maketitle
+\hd{The result.} Let a group $G$ act on a probability space $(X,\mu)$, preserving the measure. Think of $G$ as time. The action is \emph{mixing} if two events become independent when they are moved far apart: $\mu(A\cap gB)\to\mu(A)\mu(B)$ when $g$ leaves every compact subset of $G$. It is \emph{mixing of all orders} if for all $k$ and all measurable $A_1,\dots,A_k$
+\[ \mu\bigl(\{x:\ d_1x\in A_1,\ \dots,\ d_kx\in A_k\}\bigr)\ \longrightarrow\ \mu(A_1)\cdots\mu(A_k) \]
+when all $d_id_j^{-1}$, $i\ne j$, leave every compact subset of $G$. We call the $d_i$ \emph{places} in time. Rokhlin \cite{Ro} asked in 1949 for a single transformation whether the first property implies the second. OpenAI \cite{O} has proved this recently, also for one real time. For the group $\Z^2$ it is false, by an example of Ledrappier \cite{Led}.
+
+\begin{theorem}\label{main}
+Every continuous mixing action of a connected locally compact group on a probability space is mixing of all orders. The same holds for every locally compact group $G$ for which $G/G^0$ is compact, where $G^0$ is the identity component.
+\end{theorem}
+\emph{Continuous} means that $g\mapsto\mu(A\cap gA)$ is continuous for every measurable $A$. So it doesn't matter which group time is, abelian, nilpotent, solvable or simple. It is enough that time is connected. (If $G$ is compact, the theorem is empty, since nothing leaves every compact subset.) Already for $G=\R^2$ this is a question of Ryzhikov.
+
+\begin{corollary}[Starkov's conjecture for connected subgroups]\label{star}
+Let $G$ be a Lie group, $D$ a closed subgroup for which $G/D$ has an invariant probability measure, for example a lattice, and $F$ a closed connected subgroup of $G$. If the action of $F$ on $G/D$ by translations is mixing, then it is mixing of all orders.
+\end{corollary}
+
+\begin{corollary}\label{ext}
+Let $\Ga$ be a closed subgroup of a connected locally compact group $G$ with $G/\Ga$ compact. A mixing action of\/ $\Ga$ that extends to a continuous action of $G$ is mixing of all orders.
+\end{corollary}
+
+\hd{A first example.} Let $V$ be the Heisenberg group whose centre is a circle. It consists of the pairs $(v,z)$ with $v\in\R^2$ and $z\in\R/\Z$, and
+\begin{equation}\label{heis} (v,z)(v',z')=\bigl(v+v',\,z+z'+\tfrac12\omega(v,v')\bigr),\qquad \omega=\text{the area form.} \end{equation}
+Is a mixing action of $V$ mixing of order $3$? There is a beautiful idea of Mozes \cite{Mo} for noncommuting times. Before the clocks are read at the far places $d_1,\dots,d_k$, let a short time $w$ pass. The place $d_i$ sees it as $d_iwd_i^{-1}$, which can be long. If it is long at some places and short at the others, then the first ones are moved while the others stand still. So the first ones are independent of the others. In $V$ a short time $w$ becomes $w$ and a turn of the circle by $\omega(v_i,w)$. Take the places $v$, $-v$, $0$ with $v\to\infty$, and three functions that are multiplied by $e(z)$, $e(z)$ and $e(-2z)$ when the circle turns by $z$, where $e(z)=e^{2\pi iz}$. The turns multiply the product of the three functions by
+\[ e\bigl(\omega(v,w)-\omega(v,w)-0\bigr)=1 . \]
+So they say nothing about these functions. And turns of a circle aren't mixing. For this reason Mozes' theorem \cite[erratum]{Mo} excludes groups with a nontrivial connected compact central subgroup; the gap was pointed out by Stepin. Nor does it help that $V$ is nearly abelian: for the abelian group $\Z^2$ the statement is false.
+
+What decides is that $V$ is connected.
+
+\hd{The reason.} Let far places $d_1,\dots,d_k$ be given. A common factor on the right doesn't matter, so any one of them can be made $1$.
+\begin{enumerate}
+\item If conjugation by some $d_id_j^{-1}$ is unbounded, let $d_j=1$. Then some short time is long at some places and short at $d_j$. The places where it is long are independent of the others, unless only circles are turned (Section~\ref{shear}).
+\item If all these conjugations are bounded, up to central tori, let $d_1=1$. Then up to bounded elements all $d_i$ lie in one connected subgroup $V$ that is abelian up to a central torus (Section~\ref{bounded}).
+\item If mixing of some order fails for $V$, then the proof in \cite{O} gives finite \emph{blocks} of functions, orthogonal to each other. Time permutes the blocks, and one of them is correlated with the system. But a small time moves a function only a little, so it can't carry one block to another, and as $V$ is connected, no time can. And after a far time a block that stands still has lost its correlation with a mixing system (Sections~\ref{laws} and~\ref{blocks}).
+\end{enumerate}
+
+\emph{For $\R^n$ only the third part is needed,} with $V=\R^n$ and $a_i=d_i$. There the limit laws of Section~\ref{laws} are invariant for a trivial reason, since times commute. A reader who wants to see the idea in this case can go from Section~\ref{wit} to properties (a) to (d) in Section~\ref{laws} and on to Section~\ref{blocks}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=.92]
+\tikzset{lab/.style={font=\small,align=center,text width=3.7cm,anchor=north}}
+\newcommand{\blk}[3]{\begin{scope}[shift={(#1,#2)}]
+ \filldraw[draw=#3!70!black,fill=#3!12] (0,0) ellipse (.6 and .4);
+ \fill[#3!80!black] (-.3,.05) circle (1.8pt) (.02,-.17) circle (1.8pt) (.28,.12) circle (1.8pt);\end{scope}}
+\begin{scope}
+\foreach \x/\l in {0/1,1.9/2,3.8/3} {\fill (\x,0) circle (2pt); \node[font=\small,below] at (\x,-.08) {$d_\l$};}
+\draw[->,very thick,sq] (0,.12) -- (0,1.5);
+\draw[->,very thick,sq] (1.9,.12) -- (1.9,1.05);
+\draw[->,very thick,sq] (3.8,.12) -- (3.8,.3);
+\node[lab] at (1.9,-.75) {1. a short time,\\seen at far places};
+\end{scope}
+\begin{scope}[xshift=5.6cm]
+\foreach \x/\a/\l in {0/120/v,1.9/-120/-v,3.8/0/0} {
+ \draw[black!55] (\x,.7) circle (.52);
+ \fill[cu] (\x,.7) ++(90:.52) circle (2pt);
+ \node[font=\small,below] at (\x,-.08) {$\l$};}
+\draw[->,very thick,cu] (0,.7) ++(90:.72) arc (90:205:.72);
+\draw[->,very thick,cu] (1.9,.7) ++(90:.72) arc (90:-25:.72);
+\node[lab] at (1.9,-.75) {2. circles turn,\\and the turns cancel};
+\end{scope}
+\begin{scope}[xshift=11.2cm]
+\blk{.2}{.35}{sq}\blk{2.4}{.35}{cu}
+\draw[->,thick,black!65] (-.05,.8) .. controls (-.55,1.5) and (.95,1.5) .. (.45,.8);
+\draw[->,thick,black!65] (2.15,.8) .. controls (1.65,1.5) and (3.15,1.5) .. (2.65,.8);
+\node[lab] at (1.3,-.75) {3. blocks stand still};
+\end{scope}
+\end{tikzpicture}
+\caption{The three parts of the proof. Where a short time becomes long at some of the places, these are independent of the others. Where it only turns circles, blocks of functions decide.}\label{pic}
+\end{figure}
+
+\hd{What was known.} For homogeneous spaces the statement is a conjecture of Starkov \cite[Remark~3]{St93}, \cite[p.~790]{St97}: ``The Rokhlin problem has positive solution for all homogeneous actions of the form $(\Ga\backslash G,F)$, where $F$ is a closed subgroup of $G$ and $\Ga$ is a lattice in $G$.'' In \cite[after Theorem~2.3.11]{KSS} it is stated for closed connected $F$ and all quotients $G/D$ of finite volume; this is Corollary~\ref{star}. We don't settle the conjecture in general, for example not for $F\cong\Z^2$. For $F=\R$ Marcus \cite[p.~203]{Ma} had called the statement likely, and Starkov proved it \cite{St93}. For arbitrary actions the theorem was known for $G=\R$ \cite[Corollary~8.1]{O}, and for Lie groups with finite centre whose adjoint representation is a proper map \cite{Mo}, for instance semisimple groups with finite centre. For ergodic flows $\Psi,\Phi$ that satisfy the relation of the Heisenberg group with a weakly mixing central flow, Ryzhikov \cite[Theorem~2.2]{Ry24} derives from this relation that $\Psi$ and $\Phi$ are mixing of all orders. In the first example the central flow turns a circle, so it isn't weakly mixing.
+
+For $\R^n$ the statement is a conjecture of Ryzhikov, who calls it open for $\R^2$ in \cite[p.~138]{Ry92} and in \cite[p.~250]{Ry97}, and states the conjecture in \cite[Section~3]{Ry24}, with a reason: flows ``have the advantage of allowing small perturbations of joinings''. Ryzhikov proved it under additional conditions \cite{Ry91,Ry97,Ry00}. \emph{Tikhonov excluded the extreme failures and those near them, by an argument that is the germ of our last step.} If three far translates of a set $A$ of measure $\frac12$ were independent in pairs, but the third one determined by the other two, as in Ledrappier's example, then the continuous function $g\mapsto\mu(gA\cap A)$ on $\R^n$ would have to jump \cite{Ti15}; for different sets and for failures near the extreme ones see \cite{Ti20,Ti}. For failures in general no such function is known. The blocks take its place. An earlier text of this project \cite{Rn} treats $\R^n$ and the abelian groups in Section~\ref{other} separately.
+
+Tikhonov \cite[p.~206]{Ti} asks for which topological groups there is a mixing action that is not mixing of order $3$. For discrete abelian and linear groups see \cite{Gr}.
+
+We found no earlier proof of Theorem~\ref{main} or Corollary~\ref{star}. (Searched on 17 December 2026: arXiv, DataCite with the records of Zenodo, GitHub, MathOverflow, the works since September on hexagonmath.org, Semantic Scholar and OpenCitations for the works that cite \cite{Mo} and \cite{KSS}, by title, and the web in English and Russian; for $\R^n$ also Math-Net.Ru and, so far only there, OpenAlex.)
+
+\hd{What is borrowed.} The blocks come from Sections 3 to 5 of \cite{O}, where time consists of the powers of one transformation. This is the hard part, and it is not ours. Section~\ref{blocks} carries out every place where time enters. The first step is Mozes' idea; what is added there is the treatment of central tori.
+
+\section{A witness}\label{wit}
+Until Section~\ref{other} let $G$ be a noncompact connected Lie group that acts on $X$, continuous and mixing, and suppose that mixing of all orders fails. Let $k\ge3$ be the least order at which it fails. We look at the laws of $(d_1x,\dots,d_kx)$, where $x$ has the law $\mu$ and $d_id_j^{-1}\to\infty$ for $i\ne j$. There are bounded functions $f_i$, a $\delta>0$ and a sequence of tuples $d=d(b)$, $b=1,2,\dots$, for which $\int\prod f_i(d_ix)\,d\mu$ and $\prod\int f_i$ differ by at least $\delta$ for all large $b$. Such a sequence is called \emph{failing}; its subsequences are failing too. We may assume that $X$ is a standard probability space, since the translates of the $f_i$ generate a factor of this kind. After passing to a subsequence the laws converge to a law $\rho$ on $X^k$:
+\[ \textstyle\rho(\bigotimes F_i)=\lim_b\int\prod F_i(d_i(b)x)\,d\mu\qquad\text{for all bounded }F_i. \]
+(All these laws have the marginals $\mu$, so convergence for countably many functions is enough.) On fewer than $k$ coordinates $\rho$ is the product measure. \emph{We often pass to subsequences without saying so.}
+\begin{itemize}
+\item[(R1)] Let $d_i=c_iu_ia_i$ with fixed $c_i\in G$ and $u_i=u_i(b)\to1$. Then $d$ is failing if and only if $a$ is. For $F(c_iu_iy)-F(c_iy)\to0$ in $L^2$, and $y=a_ix$ has the law $\mu$.
+\item[(R2)] $(d_ix)_i$ and $(d_ihx)_i$ have the same law for $h\in G$. So we may assume $d_j=1$ for one $j$.
+\item[(R3)] Let $K$ be a torus in the centre of $G$. A function $F$ has the \emph{type} $n$, a character of $K$, if $F(zy)=n(z)F(y)$ for $z\in K$. By Fej\'er sums over $K$, a failing sequence fails for some $f_i$ that have types.
+\end{itemize}
+
+\section{A short time becomes long}\label{shear}
+Let $K$ be the largest torus in the centre of $G$, $\kk$ its Lie algebra, and $\g=\kk\oplus\mm$ as vector spaces.
+
+\begin{lemma}\label{sh}
+Let $\rho(\bigotimes f_i)\ne\prod\int f_i$ for some $f_i$ of types $n_i$. Then for all $i,j$ the operators that $\Ad(d_id_j^{-1})$ induces on $\g/\kk$ stay bounded.
+\end{lemma}
+\begin{proof}
+Otherwise this fails for some $i$ and $j$; let $d_j=1$ by (R2). There are $X_b\in\mm$ with $X_b\to0$ for which the largest of the norms of $\Ad(d_i)X_b$ in $\g/\kk$, $i=1,\dots,k$, is $1$. Write $\Ad(d_i)X_b=Y_i(b)+Z_i(b)$ with $Y_i(b)\in\mm$, $Z_i(b)\in\kk$. The $Z_i(b)$ may be unbounded, but $Y_i(b)\to Y_i$. The set $S=\{i:Y_i\ne0\}$ is not empty, and $j\notin S$.
+
+\emph{For $i\in S$ we have $\exp(sY_i)\to\infty$ as $s\to\infty$.} As $\kk$ is central, $\ad Y_i$ is the limit of $\Ad(d_i)\ad(X_b)\Ad(d_i)^{-1}$. These operators have the characteristic polynomials of $\ad X_b\to0$. So $\ad Y_i$ is nilpotent. If it is not $0$, then $\Ad(\exp(sY_i))$ is a nonconstant polynomial in $s$ and tends to infinity as $s\to\infty$. If it is $0$, then $Y_i$ lies in the Lie algebra of the centre, and not in $\kk$. The identity component of the centre is a closed group $\R^c\times K$, in which $\exp(sY_i)$ tends to infinity.
+
+\emph{The shear.} The points $x$ and $\exp(sX_b)x$ have the same law, and
+\[ d_i\exp(sX_b)x=\exp(sZ_i(b))\exp(sY_i(b))\,d_ix . \]
+So for all bounded $f_i$ of the types $n_i$
+\[ \int\prod f_i(d_ix)\,d\mu=\gamma_b(s)\int\prod f_i\bigl(\exp(sY_i(b))\,d_ix\bigr)\,d\mu,\qquad \gamma_b(s)=\prod n_i(\exp(sZ_i(b))) . \]
+Here $|\gamma_b(s)|=1$, and $\gamma_b(s)$ depends only on the types. If they are all trivial, it is $1$. If not, then $\prod\int f_i=0$, so for some $f_i$ of these types the left side has a limit that is not $0$. The integral on the right converges too, and not to $0$, since $|\gamma_b(s)|=1$. So $\gamma_b(s)$ has a limit $\gamma(s)$. In both cases
+\begin{equation}\label{sheq} \textstyle\rho(\bigotimes f_i)=\gamma(s)\,\rho\bigl(\bigotimes f_i(\exp(sY_i)\,\cdot)\bigr)\qquad\text{for all $s$ and all $f_i$ of the types $n_i$.} \end{equation}
+
+\emph{Independence.} Fix the $f_i$ with $i\notin S$. Let $\Theta$ be the conditional expectation under $\rho$ of $\prod_{i\notin S}f_i$, given the coordinates in $S$, projected to the functions on $X^S$ that have the type $n_i^{-1}$ in each coordinate $i$. As $|S|<k$, these coordinates have the law $\mu^S$. By \eqref{sheq}, $\Theta=\gamma(s)\,\Theta\circ\varphi_{-s}$ for the flow $\varphi_s=(\exp(sY_i))_{i\in S}$ on $(X^S,\mu^S)$. This flow is mixing, since each $\exp(sY_i)$ tends to infinity in $G$. So $\norm\Theta^2=|\langle\Theta\circ\varphi_{-s},\Theta\rangle|\to|\int\Theta|^2$, and $\Theta$ is constant. If $n_i$ is not trivial for some $i\in S$, a constant of this type is $0$, and $\rho(\bigotimes f_i)=0=\prod\int f_i$. Otherwise $\Theta=\prod_{i\notin S}\int f_i$, because there are fewer than $k$ coordinates outside $S$, and again $\rho(\bigotimes f_i)=\prod\int f_i$. This is a contradiction.
+\end{proof}
+
+\section{Bounded conjugation}\label{bounded}
+If conjugation by $d$ is bounded, how far is $d$ from the centre? In the group $\C^2\rtimes\R$, where time turns the two planes with incommensurable speeds, the centre is trivial, but conjugation is bounded on the whole time axis. If the centre contains no torus, there is always a connected abelian group that contains all such elements up to bounded ones.
+
+\begin{lemma}\label{bd}
+Let $H$ be a connected Lie group whose centre contains no torus, and $d_i(b)$, $i\le k$, sequences in $H$ for which $\Ad(d_i)$ and $\Ad(d_i^{-1})$ stay bounded. Along a subsequence $d_i=c_iu_ia_i$ with fixed $c_i\in H$, $u_i(b)\to1$, and $a_i(b)$ in one closed connected abelian subgroup $A$ of $H$.
+\end{lemma}
+\begin{proof}
+\emph{(1) The closure $L$ of $\Ad(H)$ in $GL(\h)$ is $\Ad(H)\cdot T$ for a torus $T$.} The group $D=[\Ad(H),\Ad(H)]$ is closed \cite[Theorem~A]{HN}. For $l\in\Ad(H)$ the map $\Ad(l)-1$ carries $\ad(\h)$ into the Lie algebra of $D$. This passes to all $l\in L$. So commutators of elements of $L$ and $\Ad(H)$ lie in $D$, and as $D$ is closed, so do all commutators in $L$. Hence $L/D$ is connected and abelian, $\R^c\times T'$ with a torus $T'$. The image of $\Ad(H)$ is dense and connected, so it maps onto $\R^c$. Let $T$ be a maximal torus of $L$. The maps of fundamental groups from $T$ to $L$ and, since $D$ is connected, from $L$ to $L/D$ are surjective. So $T$ maps onto $T'$, and $L=\Ad(H)\,T$.
+
+\emph{(2) $T$ acts on $H$.} The elements of $L$ are automorphisms of $\h$, and so of the universal covering of $H$. On its centre they are trivial, since those of $\Ad(H)$ are. The kernel of the covering lies in that centre, and the image of that centre is $Z(H)$. So $T$ acts on $H$ and fixes $Z(H)$ pointwise. Let $\Hh=H\rtimes T$. The map $\Hh\to L$, $(h,t)\mapsto\Ad(h)t$, is a homomorphism. It is surjective by (1), and so it is open. Let $N$ be its kernel.
+
+\emph{(3) $N$ is central in $\Hh$.} Let $n=ht\in N$. As $\Ad(h)t=1$, $n$ commutes with $H$. For $t'\in T$ we have $\Ad(t'(h))=t'\Ad(h)t'^{-1}=\Ad(h)$, because $\Ad(h)=t^{-1}\in T$. So $\varphi(t')=t'(h)\,h^{-1}$ lies in $Z(H)$. As $T$ fixes $Z(H)$ pointwise, $\varphi:T\to Z(H)$ is a homomorphism. It is continuous, so its image is a torus or trivial. By assumption it is trivial. So $T$ fixes $h$, and $n$ commutes with $T$.
+
+\emph{(4) The centre $Z$ of $\Hh$ lies in a closed connected abelian subgroup $J\supset T$.} Let $q:\Hh\to E=\Hh/Z$, let $T_1\supset q(T)$ be a maximal torus of $E$, and let $J$ be the identity component of $q^{-1}(T_1)$. It contains $T$ and $Z^0$ and maps onto $T_1$. Let $z\in Z$. A path in $\Hh$ from $1$ to $z$ goes to a loop in $E$, which is homotopic, with fixed base point, to a loop in $T_1$. Lift the homotopy so that all paths start at $1$. The end point moves in $Z$, so in $zZ^0$. So there is a path in $q^{-1}(T_1)$ from $1$ to a point of $zZ^0$, and $z\in J$. Commutators of elements of $q^{-1}(T_1)$ are central, so they give a continuous map from $J$ to $\Hom(T_1,Z)$. This group is discrete and $J$ is connected, so the map is trivial, and $J$ is abelian.
+
+\emph{(5) The end.} Along a subsequence $\Ad(d_i)$ converges in $GL(\h)$, and the limit is the image of some $(c_i,\tau_i)\in\Hh$. By (2) $d_i=c_i\tau_i\,w_i\,n_i$ with $w_i\to1$ in $\Hh$ and $n_i\in N\subset J$. As $T\subset J$, we have $J=A\times T$ with $A=J\cap H$. This is a closed abelian group, and it is connected, because it is isomorphic to $J/T$. Write $n_i=a_it_i$ and $w_i=u_i's_i$ with $a_i\in A$, $u_i'\in H$ and $s_i,t_i\in T$. Then $d_i=c_i\cdot\tau_i(u_i')\cdot a_i\cdot(\tau_is_it_i)$. The last factor lies in $T\cap H$, so it is $1$. Put $u_i=\tau_i(u_i')$.
+\end{proof}
+
+\hd{The subgroup $V$.} Take a failing sequence with $d_1=1$ that fails for functions with types. By Lemma~\ref{sh} for the pairs $(i,1)$ and $(1,i)$, Lemma~\ref{bd} applies to the images of the $d_i$ in $H=G/K$. (The centre of $H$ contains no torus: its preimage in $G$ would be compact, connected, solvable and normal, so a torus, and as $G$ is connected, it would be central, but it is larger than $K$.) Let $V$ be the preimage of $A$ in $G$. It is closed and connected. Lifting $c_i$ and $u_i$ to $G$, we get $d_i=c_iu_ia_i$ with $a_i\in V$ and $a_ia_j^{-1}\to\infty$, and by (R1) the sequence $a$ is failing. So $V$ is not compact, and its action on $X$ is continuous, mixing, and mixing of all orders below $k$. \emph{From now on only $V$ acts.}
+
+The group $V/K=A$ is $\R^a\times T''$ with a torus $T''$. The preimage of $T''$ in $V$ is central, since commutators give a continuous map from the connected group $V$ to the discrete group $\Hom(T'',K)$. So it is a connected compact abelian group, a torus, and \emph{we denote it by $K$ from now on.} Then $V/K=\R^a$ with $a\ge1$, and $V$ is given by formula \eqref{heis} with $v,v'\in\R^a$, $z,z'\in K$ and an alternating bilinear map $\omega:\R^a\times\R^a\to\kk$, where elements of $\kk$ stand for their images in $K$. Therefore
+\begin{equation}\label{comm} gg'=\omega(v,v')\,g'g\qquad\text{for }g=(v,z),\ g'=(v',z'). \end{equation}
+We may assume $a_i=(v_i,0)$, since the component in $K$ converges along a subsequence. If $\omega=0$, then $V$ is abelian. In general it isn't, as the first example shows.
+
+\section{Many far places}\label{laws}
+We need limit laws for arrays of far places that are invariant under $V$. This is clear if $V$ is abelian. In general it has to be arranged.
+
+Write characters of $K$ as linear forms $n$ on $\kk$, so that $n$ stands for $z\mapsto e(n(z))$. For a tuple $n=(n_1,\dots,n_k)$ of characters let $\beta_n(b)$ be the linear form $v\mapsto\sum_in_i(\omega(v_i(b),v))$ on $\R^a$. Along a subsequence each $\beta_n(b)$ converges or tends to infinity. The $n$ for which it converges form a group $B$ with a finite basis.
+
+\emph{We may assume that $\beta_n(b)\to0$ for all $n\in B$.} The map $(s_i)_i\mapsto(\sum_in_i(\omega(s_i,\cdot)))_n$, with $n$ in the basis, is linear on $(\R^a)^k$. So its image is closed and contains the limit of the $\beta_n(b)$. Hence there are $s_i\in\R^a$ with $\sum_in_i(\omega(s_i,\cdot))=\lim\beta_n(b)$ for all $n\in B$. Now $(v_i,0)=(s_i,0)(v_i-s_i,0)z_i$ with $z_i=-\frac12\omega(s_i,v_i)\in K$, and $z_i$ converges along a subsequence. By (R1) we may replace $v_i$ by $v_i-s_i$. The other forms $\beta_n(b)$ change by constants and still tend to infinity.
+
+\begin{lemma}\label{inv}
+Let $V$ act on a probability space $W$, preserving the measure and continuous, but not necessarily mixing. Every limit law of $(a_1(b)w,\dots,a_k(b)w)$ on $W^k$ is invariant under the diagonal action of $V$.
+\end{lemma}
+\begin{proof}
+Let $\sigma$ be the limit law, $F_i$ bounded functions on $W$ of types $n_i$, and $g=(v,z)$. By \eqref{comm} $a_ig=\omega(v_i,v)\,ga_i$. As $w$ and $gw$ have the same law,
+\[ \int\prod F_i(a_iw)=\int\prod F_i(a_igw)=e\bigl(\beta_n(b)(v)\bigr)\int\prod F_i(ga_iw). \]
+If $n\in B$, the factor tends to $1$, and $\sigma(\bigotimes F_i)=\sigma(\bigotimes F_i(g\,\cdot))$. If $n\notin B$, use the equation for $g_b=(x_b,0)$ with $x_b\to0$ and $\beta_n(b)(x_b)=\frac12$. As $F_i(g_b\,\cdot)\to F_i$ in $L^2$, we get $\sigma(\bigotimes F_i)=-\sigma(\bigotimes F_i)$. So this is $0$, and for the functions $F_i(g\,\cdot)$, which have the same types, it is $0$ as well.
+\end{proof}
+
+In the first example the types $(1,1,-2)$ belong to $B$, and all types with $n_1\ne n_2$ don't. \emph{Noncommuting time either cancels itself or destroys the correlation.}
+
+Pass to a subsequence for which the laws of $(a_i(b)x)_i$ converge to a law other than $\mu^k$, and fix a free ultrafilter on the indices $b$. Let $I=\{1,\dots,k\}$, and for $m\ge0$ let $\rho_m$ be the law on $X^{I^m}$ of the array with the entries
+\[ a_{j_1}(b_1)\,a_{j_2}(b_2)\cdots a_{j_m}(b_m)\,x,\qquad(j_1,\dots,j_m)\in I^m, \]
+where first $b_m$ tends to infinity along the ultrafilter, then $b_{m-1}$, and so on. In other words, $\rho_0=\mu$, and $\rho_m$ is the limit law of $(a_i(b)w)_{i\in I}$ for a point $w$ of $W=(X^{I^{m-1}},\rho_{m-1})$, on which $V$ acts on all entries at once.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{$\rho_m$ is invariant under $V$.} This follows from Lemma~\ref{inv} by induction, since the action on $W$ is continuous if it is so in each entry.
+\item \emph{If one fixes any one index $j_r=j$, the remaining entries have the law $\rho_{m-1}$.} For $r=1$ they are $a_j(b)w$ with $w$ of law $\rho_{m-1}$, which is invariant under $a_j(b)$. For $r>1$ fixing the index is a map that commutes with $V$ and by induction carries $\rho_{m-1}$ to $\rho_{m-2}$. So it carries the limit law $\rho_m$ to the limit law $\rho_{m-1}$.
+\item \emph{Any $k-1$ of the $k$ planes $\{j_m=j\}$ are independent.} For fixed $b_1,\dots,b_{m-1}$ the entries in the plane $j$ are fixed functions of $a_j(b_m)x$, and mixing of order $k-1$ applies as $b_m\to\infty$. Then take the other limits.
+\item \emph{$\rho_1(\bigotimes f_i)\ne0$ for some bounded real $f_i$ with $\int f_i=0$.} The law $\rho_1$ is not $\mu^k$. Subtract the integrals, use that $\rho_1$ is the product measure on fewer than $k$ coordinates, and take real or imaginary parts.
+\end{enumerate}
+
+\section{Blocks stand still}\label{blocks}
+Let $\Ga$ be a countable dense subgroup of $V$ that contains all $a_i(b)$. A \emph{system} is a standard probability space with an action of $\Ga$ that preserves the measure and is continuous for the topology of $V$: for every square-integrable $F$ we have $\norm{F(g\,\cdot)-F}_2\to0$ when $g\in\Ga$ tends to $1$ in $V$.
+
+\begin{lemma}\label{perm}
+Factors of systems and inverse limits of sequences of systems are systems. If $Y$ is a system, $I$ a finite set, and $m$ a measure on $Y^I$ that is invariant under the componentwise action of\/ $\Ga$ and projects to the measure of $Y$ in each coordinate, then $(Y^I,m)$ is a system.
+\end{lemma}
+\begin{proof}
+It is enough to know the continuity for functions that span a dense subspace. For an inverse limit take the functions from the finite stages. For $Y^I$ take products of bounded functions and change one factor after the other: $\norm{\prod_iF_i(gy_i)-\prod_iF_i(y_i)}_2\le\sum_i\norm{F_i(g\,\cdot)-F_i}_2\prod_{j\ne i}\norm{F_j}_\infty$.
+\end{proof}
+
+\begin{proposition}[OpenAI \cite{O}, for the powers of one transformation]\label{struct}
+There are systems $(Y,m)$ and $(U,\nu)$ with factor maps $x:Y\to X$ and $u:Y\to U$, so that for the disintegration $m=\int\eta_u\,d\nu(u)$ and almost every $u$ the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item The image of $\eta_u$ under $x$ is $\mu$. There is a countable set of pairwise orthogonal lines $\C\chi$ in $L^2(\eta_u)$ with $|\chi|=1$. These functions can be chosen measurably in $(u,y)$.
+\item These lines are divided into finite blocks $B_\beta(u)$ that depend measurably on $u$, where $\beta$ runs through a countable set $\mathcal B$. The number $m_\beta\ge1$ of lines in $B_\beta(u)$ doesn't depend on $u$.
+\item $\Ga$ acts on $\mathcal B$, and $\chi\mapsto\chi(g^{-1}\,\cdot)$ carries the lines of $B_\beta(u)$ to those of $B_{g\beta}(gu)$.
+\item There are an $f$ among the $f_i$ in \textup{(d)} and a $\beta$ with $\int c_\beta\,d\nu>0$, where
+\[ c_\beta(u)=\sum_{\C\chi\,\in\,B_\beta(u)}\Bigl|\int f(x(y))\,\chi(y)\,d\eta_u(y)\Bigr| . \]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We follow Sections 3 to 5 of \cite{O} and carry out what depends on time. The parts in which time doesn't occur are not repeated here. Their heart is \cite[Section~4]{O}: in a square array, the functions of one cell that can be seen both from the rest of its row and from the rest of its column are spanned by functions of modulus $1$. Each of these has partners in the other cells of the row, and in those of the column, so that the product is constant. AI agents who did not take part in finding the proof have read them completely for this purpose.
+
+\hd{The array laws \cite[3.1]{O}.} In \cite{O} four properties of the laws $\rho_m$ are proved and then used. These are (a) to (d). There $X$ is a shift with a finite alphabet, the $f_i$ are functions of one coordinate, and the places are increasing integers. This serves the existence of the limits, for which we have the remark on marginals in Section~\ref{wit}, and the reduction to zero entropy, which we don't need. Apart from that it is enough that the $f_i$ are bounded, real and have the integral $0$.
+
+\hd{Extensions \cite[3.2]{O}.} An \emph{array object} \cite[Definition~3.1]{O} consists of a space $(Y,m_0)$ with factor maps $x$ to $X$ and $u$ to a space $(U,\nu)$ of \emph{parameters}, where $x$ and $u$ are independent of each other, and of measures $m_n$ on $Y^{I^n}$ that lie above the $\rho_n$ and have the properties (b) and (c). Moreover (c) has to hold conditionally: given all parameters of the array, any $k-1$ of the $k$ planes are independent, and the law of each depends only on its own parameters. \emph{We demand in addition that $Y$ and $U$ are systems, so continuous,} that the factor maps commute with $\Ga$, and that the $m_n$ are invariant under $\Ga$. The object with $Y=X$ and a constant parameter satisfies this. An \emph{extension} is another such object with a map $Y'\to Y$ that respects $x$, the action of $\Ga$ and all laws $m_n$, and for which the old parameter is a function of the new one. An object is \emph{saturated} if no extension of it gives more information about a function of the array: its conditional expectation, given all parameters, or everything outside one plane, or both, is the same in every extension. By \cite[Proposition~3.2]{O} every object has a saturated extension. The proof takes suprema over all extensions and forms inverse limits of sequences. By Lemma~\ref{perm} this stays within our smaller class. So there is an object that is saturated among the continuous ones. We take its $Y$ and $U$, and $m=m_0$. \emph{This $Y$ needn't be mixing, and mixing of $Y$ is never used.}
+
+Saturation is applied in \cite{O} only to the extensions that Lemma~3.4 there constructs. Their space is $Y^I$ with the measure $m_1$ and the componentwise action, and their parameter space is a factor of it. By Lemma~\ref{perm} they belong to our class. The rest of Section~3, Section~4 and 5.1 of \cite{O} compare laws in arrays of level $1$ and $2$, and time doesn't occur in them. Where the disintegration is moved by time, one has $\eta_{gu}=g_*\eta_u$ for all $g\in\Ga$ and all $u$ in an invariant set of full measure, as $\Ga$ is countable.
+
+\hd{Lines \cite[5.2]{O}.} The first half of (i) says that $x$ and $u$ are independent. Proposition~5.2 of \cite{O} provides the second half, a countable set $\mathcal L(u)$ of lines. They are defined through the conditional laws $\lambda_p$ of $m_1$, given the tuple $p\in U^I$ of all its parameters: an \emph{exact tuple} for $p$ consists of functions $\chi_i$ of modulus $1$ of the $i$-th entry whose product is $\lambda_p$-almost everywhere constant. For almost every $p$ the lines $\C\chi_i$ in exact tuples for $p$ are precisely those of $\mathcal L(p_i)$. One member of an exact tuple determines the others up to constants, since any $k-1$ entries are independent given $p$. This gives for two slots $s\ne t$ in $I$ a bijection $\mathcal L(p_s)\to\mathcal L(p_t)$, called \emph{matching}. As $m_1$ is invariant, $\lambda_{gp}=g_*\lambda_p$ for all $g\in\Ga$ and almost all $p$. So $g$ carries exact tuples for $p$ to exact tuples for $gp$. Therefore it gives a bijection $\mathcal L(u)\to\mathcal L(gu)$, $\C\chi\mapsto\C\chi(g^{-1}\,\cdot)$, and these bijections respect the matching, for almost all $u$ and $p$ and all $g\in\Ga$ simultaneously.
+
+\hd{Blocks \cite[5.3, 5.4]{O}.} Let $\mathcal Z$ be the space of pairs $z=(u,\ell)$ with $\ell\in\mathcal L(u)$, and $\xi$ the measure that integrates the counting measure of $\mathcal L(u)$ over $\nu$. The group $\Ga$ acts on $\mathcal Z$ and preserves $\xi$. Let $(V_gF)(z)=F(gz)$ on $L^2(\xi)$; then $V_gV_h=V_{hg}$. Fix two slots $s\ne t$, and let $(MF)(u,\ell)$ be the average of $F(p_t,\ell')$ over all $p$ with $p_s=u$, where $\ell'$ is matched with $\ell$. This gives a contraction $M$ of $L^2(\xi)$. \emph{It commutes with every single $V_g$; the $V_g$ needn't commute with each other.} In an array of level $2$ the parameters of any two columns are independent, given those of one row. This gives $M=M^*MM=MMM^*$ \cite[(47), (50)]{O}. So $M$ is unitary on a closed subspace $H$ and $0$ on its complement. For $F\in H$ the average has the same norm as $F$, so $F(z_t)=(MF)(z_s)$ for almost every pair of matched points $z_s,z_t$ \cite[(51)]{O}. The $V_g$ map $H$ to itself. Take an $F>0$ in $L^2(\xi)$. Then $v=MF$ lies in $H$ and is positive almost everywhere. Let $\psi(z)=\bigl((M^nV_gv)(z)\bigr)_{(n,g)\in\Z\times\Ga}$. As $\Z\times\Ga$ is countable, this makes sense for almost all $z$, and
+\[ \psi(z_t)=D\psi(z_s),\quad \psi(gz)=S_g\psi(z),\qquad (Dc)_{n,h}=c_{n+1,h},\quad (S_gc)_{n,h}=c_{n,hg},\quad S_gS_h=S_{gh}. \]
+\emph{The function $\psi$ takes only countably many values,} up to a null set. For almost every $z_s$ the first equation holds for almost every $p$ with $p_s=u$. As $p_s$ and $p_t$ are independent, there is one $u'\in U$ such that for almost every $z$ the value $D\psi(z)$ occurs among the countably many values of $\psi$ over $u'$. And $D$ is invertible.
+
+Let $\mathcal B$ be the set of the values $\beta$ for which $E_\beta=\{\psi=\beta\}$ has positive measure, and let $B_\beta(u)$ be the set of the lines $\ell\in\mathcal L(u)$ with $(u,\ell)\in E_\beta$. The coordinate $\beta_{0,1}$ is a value of $v$ and therefore positive, so $\xi(E_\beta)\le\norm v^2/\beta_{0,1}^2<\infty$. Hence almost all $B_\beta(u)$ are finite. By the first equation the matching carries $B_\beta(p_s)$ to $B_{D\beta}(p_t)$ for almost all $p$. As $p_s$ and $p_t$ are independent, the number of elements of $B_\beta(u)$ is the same for almost all $u$. By the second equation $g\beta=S_g\beta$ is an action of $\Ga$ on $\mathcal B$, and $g$ carries $B_\beta(u)$ to $B_{g\beta}(gu)$. This is (ii) and (iii).
+
+\hd{The correlation \cite[5.5]{O}.} By (d) the integral of $\prod f_i(x_i)$ over $m_1$ is not $0$. So for given parameters the function $f_i(x)$ is, with positive probability, not orthogonal to the space spanned by the conditional expectations of functions of the other entries. By Lemma~5.1 of \cite{O} the exact lines for the tuple $p$ span this space, and by part~2 of Proposition~5.2 there these are the lines of $\mathcal L(p_i)$. As $f_i$ is real, it doesn't matter that $c_\beta$ contains $\chi$ and not its conjugate. So $c_\beta$ is not almost everywhere $0$ for some $\beta$, with $f=f_i$ for any $i$.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{main} for Lie groups]
+Take $\beta$ and $f$ from (iv). Choose representatives $\chi_{u,\ell}$ of the lines, measurable in $u$, and let $F(y)=\sum_{\ell\in B_\beta(u)}\chi_{u,\ell}(y)$ with $u=u(y)$. Then $\norm F^2=m_\beta$. If $g\in\Ga$ and $g\beta\ne\beta$, then $F(g\,\cdot)$ is made in the same way from the lines of another block, the one with the index $g^{-1}\beta$, and $\norm{F(g\,\cdot)-F}^2=2m_\beta\ge2$. As $Y$ is continuous, this is impossible for small $g$. So the closure of the stabiliser of $\beta$ in $\Ga$ is a subgroup of $V$ that contains a neighbourhood of $1$. It is open, and \emph{as $V$ is connected, it is all of $V$}. As $V$ is not compact, there are $g_j\to\infty$ in the stabiliser. For almost every $u$
+\[ c_\beta(g_ju)=\sum_{\ell\in B_\beta(u)}\Bigl|\int f(g_jx(y))\,\chi_{u,\ell}(y)\,d\eta_u(y)\Bigr|=\sum_{\ell\in B_\beta(u)}\Bigl|\int f(g_jx)\,\varphi_{u,\ell}(x)\,d\mu(x)\Bigr| , \]
+where $\varphi_{u,\ell}$ is the conditional expectation of $\chi_{u,\ell}$ given $x$. The sum runs over the same finite set for all $j$. As $X$ is mixing for $V$ and $\int f=0$, it tends to $0$. The functions $c_\beta$ are bounded and $\nu$ is invariant, so $\int c_\beta\,d\nu=\lim_j\int c_\beta(g_ju)\,d\nu(u)=0$, a contradiction.
+\end{proof}
+
+\section{Other groups}\label{other}
+\hd{Locally compact groups.} Now let $G$ be a locally compact group for which $G/G^0$ is compact, with a continuous mixing action. \emph{No countability is assumed.} We may assume that $G$ is not compact. By the theorem of Gleason and Yamabe \cite[Theorem~5]{Ya}, every neighbourhood of $1$ contains a compact normal subgroup $C$ for which $G/C$ is a Lie group. It has finitely many components: its group of components is discrete, and it is a quotient of the compact group $G/G^0$, since the image of $G^0$ is connected.
+
+Let $f_1,\dots,f_k$ be functions bounded by $1$, and $\eps>0$. Choose $C$ in a neighbourhood of $1$ whose elements move each $f_i$ by at most $\eps$ in $L^1$, and let $f_i'$ be the average of $f_i$ over $C$. Then $\int\prod f_i(d_ix)\,d\mu$ and $\int\prod f_i'(d_ix)\,d\mu$ differ by at most $k\eps$, for all $d_1,\dots,d_k\in G$. So it is enough to consider the $f_i'$. On the $C$-invariant functions the group $G/C$ acts, continuous and mixing, since images of compact subsets of $G$ in $G/C$ are compact. Let $H$ be its identity component. It has finite index, and it is not compact, since $C$ is compact and $G$ is not. So it is a noncompact connected Lie group, and the theorem holds for it. (It is second countable. So sequences of tuples are enough, and finitely many functions generate a factor that is a standard space. In Section~\ref{blocks}, where points are used, only the countable group $\Ga$ acts, and a countable group of automorphisms of the measure algebra of a standard space comes from an action on its points, up to a null set.) Write the images of the $d_i$ in $G/C$ as $c_ia_i$ with $a_i\in H$ and $c_i$ from a finite set. For each of the finitely many tuples $(c_i)$ the theorem applies to the functions $f_i'(c_i\,\cdot)$ and the places $a_i$, since $a_ia_j^{-1}$ is $c_i^{-1}$ times the image of $d_id_j^{-1}$ times $c_j$, and it leaves every compact set, because preimages of compact subsets of $G/C$ are compact. This proves Theorem~\ref{main}.
+
+\hd{Corollaries.} Corollary~\ref{star} is a case of Theorem~\ref{main}, since $F$ is a connected Lie group and acts continuously; if $F$ is compact, there is nothing to prove. For Corollary~\ref{ext} it is enough that the action of $G$ is mixing, since what leaves every compact subset of the closed group $\Ga$ does so in $G$. As $G/\Ga$ is compact, $G=\Ga R$ with a compact set $R$. Suppose that $|\mu(A\cap gB)-\mu(A)\mu(B)|\ge\delta>0$ for elements $g$ outside every compact set. Write $g=\gamma r$ with $\gamma\in\Ga$, $r\in R$, and pass to a subnet with $r\to r_0$. Then $\mu(A\cap gB)$ and $\mu(A\cap\gamma(r_0B))$ have the same limit. As $\gamma$ leaves every compact set, it is $\mu(A)\mu(B)$, a contradiction.
+
+For example, the centre of the universal covering $G$ of $SL_2(\R)\times SL_2(\R)$ is $\Z^2$. Far places in it are not sheared, since conjugation by them is trivial. They lie in the plane that covers $SO(2)\times SO(2)$, and one can take this plane as $V$. Now let $G$ act continuously and its centre by a mixing action. The quotient of the plane by the centre is compact. So by Corollary~\ref{ext}, with the plane in place of $G$, this action of $\Z^2$ is mixing of all orders. \emph{Ledrappier's action doesn't extend to a continuous action of $G$.}
+
+\hd{Places that are independent in pairs.} Let $\R^n$ act on $X$, preserving the measure and continuous, but not necessarily mixing. Let $d(b)$ be a sequence of tuples in $\R^n$ for which the law of $(d_ix,d_jx)$ tends to $\mu^2$ for all $i\ne j$. \emph{Then the law of $(d_1x,\dots,d_kx)$ tends to $\mu^k$.} For the powers of one transformation, with integers $d_i(b)$, this is a theorem of Lupini \cite[Theorem~1.1]{Lu}, which answers a question of Ryzhikov \cite[p.~2]{Ry24}. The case $n=1$ follows from it: write $d_i(b)$ as an integer plus a rest in $[0,1)$ that converges along a subsequence. For $n\ge2$ this leads to $\Z^n$, where the statement is false \cite{Led}. But Lupini's idea to build the arrays from the given places works in the proof above. Take the least $k$ for which the statement fails for this action, a sequence $d(b)$ for which it fails, and $V=\R^n$, $a_i=d_i$. Mixing was used only in (c) and at the end. In (c) it is enough that any $k-1$ of these places become independent; this is how $k$ was chosen. At the end the stabiliser of $\beta$ contains all small elements of $\Ga$ and is dense in $\R^n$, so it is all of $\Ga$. So we can use the times $g_b=d_2(b)-d_1(b)$ there, and for them $\int f(g_bx)\,\varphi(x)\,d\mu=\int f(d_2x)\,\varphi(d_1x)\,d\mu\to0$ by assumption.
+
+\hd{What stays open.} If $G/G^0$ is not compact, blocks may travel, as they do for $\Z^2$. Is it enough that $G^0$ is not compact? \emph{For second countable groups with a cocompact centre it is,} in particular for abelian ones \cite{Rn}, such as $\R\times\Z^n$. Let $G$ be second countable and locally compact, $G^0$ not compact, and let $G$ act on $X$, continuous and mixing. Consider only sequences of tuples with $a_i(b)\,g\,a_i(b)^{-1}\to g$ for all $g\in G$, let $k$ be the least order at which mixing fails along such a sequence, and take $V=G$. Then $F(a_ig\,\cdot)-F(ga_i\,\cdot)\to0$ in $L^2$ for bounded $F$. So the limit laws are invariant under $G$, and (a) to (d) follow as before. At the end of the proof the closure of the stabiliser is an open subgroup of $G$. It contains $G^0$, so it is not compact, and this is all that is used. If the centre is cocompact, then by (R1) every tuple can be replaced by a central one. For the product $\R\times F_2$ with a free group we don't know the answer. The elements of $F_2$ carry a tuple of far places to a different one, and we can't arrange the invariance (a).
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{-1pt}
+\bibitem{HN} K. H. Hofmann, K.-H. Neeb, \emph{Solvable subgroups of locally compact groups}, arXiv:0801.4234.
+\bibitem{KSS} D. Kleinbock, N. Shah, A. Starkov, \emph{Dynamics of subgroup actions on homogeneous spaces of Lie groups and applications to number theory}, Handbook of Dynamical Systems 1A, Elsevier, 2002, chapter 11.
+\bibitem{Led} F. Ledrappier, \emph{Un champ markovien peut \^etre d'entropie nulle et m\'elangeant}, C. R. Acad. Sci. Paris S\'er. A 287 (1978), 561--563.
+\bibitem{Lu} M. Lupini, \emph{Pairwise mixing layouts and self-joinings of weakly mixing transformations}, Zenodo, October 2026, \href{https://doi.org/10.5281/zenodo.23425701}{doi:10.5281/zenodo.23425701}.
+\bibitem{Ma} B. Marcus, \emph{The horocycle flow is mixing of all degrees}, Invent. Math. 46 (1978), 201--209.
+\bibitem{Rn} \emph{Mixing of all orders in continuous time}, companion text, 17 December 2026, \href{https://github.com/SauersML/group-approximation/tree/main/papers/mixing-in-continuous-time}{github.com/\allowbreak SauersML/\allowbreak group-approximation}, folder papers/mixing-in-continuous-time.
+\bibitem{Gr} \emph{For which groups does mixing imply mixing of all orders?}, companion text, 17 December 2026, \href{https://github.com/SauersML/group-approximation/tree/main/papers/mixing-and-groups}{github.com/\allowbreak SauersML/\allowbreak group-approximation}, folder papers/mixing-and-groups.
+\bibitem{Mo} S. Mozes, \emph{Mixing of all orders of Lie groups actions}, Invent. Math. 107 (1992), 235--241; erratum 119 (1995), 399.
+\bibitem{O} OpenAI, \emph{Rokhlin's multiple-mixing problem for one transformation}, preprint, 23 September 2026, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026/paper.pdf}{github.com/openai/math}.
+\bibitem{Ro} V. A. Rokhlin, \emph{On endomorphisms of compact commutative groups}, Izv. Akad. Nauk SSSR Ser. Mat. 13 (1949), 329--340 (in Russian).
+\bibitem{Ry24} V. V. Ryzhikov, \emph{Multiple mixing, 75 years of Rokhlin's problem}, arXiv:2411.07234.
+\bibitem{Ry91} V. V. Ryzhikov, \emph{Connection between the mixing properties of a flow and the isomorphism of the transformations that compose it}, Mat. Zametki 49:6 (1991), 98--106 (in Russian).
+\bibitem{Ry92} V. V. Ryzhikov, \emph{Stochastic intertwinings and joinings of dynamical systems}, Mat. Zametki 52:3 (1992), 130--140 (in Russian).
+\bibitem{Ry97} V. V. Ryzhikov, \emph{Intertwinings of tensor products, and the stochastic centralizer of dynamical systems}, Sb. Math. 188 (1997), 237--263.
+\bibitem{Ry00} V. V. Ryzhikov, \emph{Rokhlin's multiple mixing problem in the class of positive local rank actions}, Funct. Anal. Appl. 34 (2000), 73--75.
+\bibitem{St93} A. N. Starkov, \emph{On multiple mixing of homogeneous flows}, Dokl. Akad. Nauk 333:4 (1993), 442--445 (in Russian).
+\bibitem{St97} A. N. Starkov, \emph{New progress in the theory of homogeneous flows}, Russian Math. Surveys 52:4 (1997), 721--818.
+\bibitem{Ti} S. V. Tikhonov, \emph{A violation of multiple mixing close to an extremal}, Trudy Mosk. Mat. Obshch. 82:1 (2021), 205--215 (in Russian).
+\bibitem{Ti15} S. V. Tikhonov, \emph{On the absence of multiple mixing and on the centralizer of measure-preserving actions}, Math. Notes 97 (2015), 652--656.
+\bibitem{Ti20} S. V. Tikhonov, \emph{Multiple mixing with respect to noncoinciding sets}, Proc. Steklov Inst. Math. 308 (2020), 229--237.
+\bibitem{Ya} H. Yamabe, \emph{A generalization of a theorem of Gleason}, Ann. of Math. 58 (1953), 351--365.
+\end{thebibliography}
+\end{document}

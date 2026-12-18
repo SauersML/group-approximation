@@ -18,7 +18,7 @@ when all differences `d_i - d_j`, `i ≠ j`, leave every compact subset of `G`.
 
 By the structure theorem for locally compact abelian groups the condition on `G` means that `G` contains a closed subgroup isomorphic to `R`. For groups with a compact open subgroup the answer depends on the group: `locally-compact-abelian-groups-mixing-of-all-orders`, and for discrete groups `which-abelian-groups-have-mixing-of-all-orders`.
 
-**A paper.** [Mixing of all orders in continuous time](../papers/mixing-in-continuous-time/mixing-in-continuous-time.pdf), with the proof told once from beginning to end.
+**A paper.** [Mixing of all orders in continuous time](../papers/mixing-in-continuous-time/mixing-in-continuous-time.pdf), with the proof told once from beginning to end. The theorem for all connected groups has its own page, `continuous-mixing-actions-of-connected-lie-groups`, and its own paper: [Mixing of all orders in connected time](../papers/mixing-in-connected-time/mixing-in-connected-time.pdf).
 
 **The question it answers.** Rokhlin asked in 1949 whether mixing implies mixing of all orders. For actions of `Z²` the answer is no (F. Ledrappier 1978). For several real times the question is V. Ryzhikov's:
 - *Stochastic intertwinings and joinings of dynamical systems*, Mat. Zametki 52:3 (1992), 130-140 (in Russian). Page 138 says that Ledrappier settled the matter for `Z²`, and that "for actions of `R²` the question is open". Page 139 conjectures that mixing flows are mixing of all orders.
@@ -38,7 +38,7 @@ The theorem above excludes every failure of mixing of any order. For a failure i
 
 *V. Ryzhikov proved the theorem under additional conditions:* when the transformations of the action are isomorphic to each other in a prescribed way (Mat. Zametki 49:6 (1991), 98-106); when the stochastic centralizer is simple (J. Dyn. Control Syst. 2 (1996), 1-19; known to us from its abstract); for "ω-simple" actions of `R^n` (in the paper of 1997 named above, Section 5); and for actions of `R^n` of positive local rank (*Rokhlin's multiple mixing problem in the class of positive local rank actions*, Funct. Anal. Appl. 34:1 (2000), 73-75, Theorem 1). That small times allow small perturbations of a joining, and that this should separate continuous time from discrete time, is an idea of these papers and of the survey.
 
-*For other connected groups:* S. Mozes, Invent. Math. 107 (1992), 235-241, proved that every mixing action is mixing of all orders for a class of Lie groups that contains the semisimple ones with finite centre. `R^n` isn't in this class. (We know this from excerpts.)
+*For other connected groups:* S. Mozes, Invent. Math. 107 (1992), 235-241, with an erratum in 119 (1995), 399, proved that every mixing action is mixing of all orders for the Lie groups with finite centre whose adjoint representation is a proper map. Among them are the connected semisimple groups with finite centre. `R^n` isn't in this class.
 
 **Continuity is needed.** If one lets `R²` act on the product of copies of Ledrappier's system over `R²/Z²` by co-induction, the action is mixing and not mixing of order 3. But `g ↦ μ(A ∩ gA)` is not continuous for it.
 
@@ -46,6 +46,6 @@ The theorem above excludes every failure of mixing of any order. For a failure i
 
 **What it uses.** OpenAI, [*Rokhlin's multiple-mixing problem for one transformation*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026/paper.pdf), 23 September 2026. *Not only the theorem but the proofs in Sections 3 to 5 are used.* The proof page lists every place where time occurs there.
 
-**What was searched.** On 17 December 2026: this graph; the titles of OpenAI's papers; arXiv, DataCite, OpenAlex, Math-Net.Ru and GitHub, with the works that cite the papers named here; and general web searches in English and Russian. The papers named here were opened at the places about `R^n`, except where it says otherwise. MathOverflow and Semantic Scholar could not be searched yet.
+**What was searched.** On 17 December 2026: this graph; the titles of OpenAI's papers; arXiv, DataCite, OpenAlex, Math-Net.Ru and GitHub, with the works that cite the papers named here; and general web searches in English and Russian. The papers named here were opened at the places about `R^n`, except where it says otherwise. Later on the same day: Semantic Scholar for works that cite papers named here, the works since September on hexagonmath.org, and MathOverflow. We found no answer for `n ≥ 2`.
 
 **Status.** Proved by hand by an AI agent. Two other agents have read the proof, tried to break it and found it correct. The first took what OpenAI's Sections 3 to 5 prove for one transformation as true and checked that it carries over; the second also read these sections completely, for the group `Γ` of the proof. No human expert has read it, and it is not formalized.
