@@ -258,10 +258,10 @@ end Family
 
 open scoped ChartAction in
 /-- **Lemma 5.** For each side `i` of an integrable coupling of a torsion-free cocompact lattice
-with itself there are a fundamental domain `X` in `Ω` and a measurable family of smooth maps `S ω`
-of hyperbolic space, equivariant from side `i` to the other side, whose minors of every order are
-integrable over `X × D`, for every measurable `D` with compact closure. Here the space is read in
-the chart, with any `Space` whose frame is `frame`. -/
+with itself, and each measurable `D` with compact closure, there are a fundamental domain `X` in `Ω`
+and a measurable family of continuously differentiable maps `S ω` of hyperbolic space, equivariant
+from side `i` to the other side, whose minors of every order are integrable over `X × D`. Here the
+space is read in the chart, with any `Space` whose frame is `frame`. -/
 theorem exists_integrable_family [MeasurableSpace K] [BorelSpace K]
     (𝓗 : Space (V K n) (Bdry K n)) (hL : ∀ y, (𝓗.L y : V K n →L[ℝ] V K n) = frame y)
     (hΓ : IsUniformLattice Γ) {Ω : Type*} [MeasurableSpace Ω] [MulAction (Γ × Γ) Ω]

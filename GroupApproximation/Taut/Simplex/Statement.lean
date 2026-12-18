@@ -10,8 +10,10 @@ set_option autoImplicit false
 
 Let `Γ` be a discrete cocompact group of motions of a hyperbolic space `H` over the real numbers,
 the complex numbers or the quaternions. From a family of points `ζ γ` of `H`, `γ ∈ Γ`, one gets a
-smooth map `S ζ : H → H` that depends equivariantly on the family and whose minors of all orders are
-bounded by a constant times the distances of finitely many of the points (`CentreMap`).
+smooth map `S ζ : H → H` that depends equivariantly on the family and whose minors of order at most
+`N` are bounded, for `y` in a smaller ball `‖y‖ ≤ r`, by a constant times 1 plus the sum of the
+distances of finitely many of the points (`CentreMap`). The constant and the finite set depend on
+`r`.
 
 `S ζ y` is a centre of mass of the points `ζ γ`: the point `x` where
 

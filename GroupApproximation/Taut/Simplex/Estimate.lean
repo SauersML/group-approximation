@@ -11,7 +11,9 @@ After two motions that take `y` and the centre `S ζ y` to 0, the equation for t
 differentiated at 0. This gives the linear equation of `minorNorm_le_of_weights` for the derivative,
 with `a γ = 1 + 2 log cosh d(S ζ y, ζ γ)`. Since the centre is the point where the sum is smallest,
 these numbers are bounded by the distances of the points `ζ γ` from each other. The result is
-`centreMap`: the centre of mass has all the properties listed in `CentreMap`.
+`nonempty_centreMap`: the centre of mass has all the properties listed in `CentreMap`. It takes
+Lemma 2 for the derivatives, `LemmaTwoForDerivatives`, as a hypothesis, which is proved in
+`Minors.LemmaTwo`.
 -/
 
 open Metric Set Filter Topology
