@@ -1,0 +1,5 @@
+# grow-growing-starts, 2026-12-18T02:37Z: Growth: symmetric jumps whose rate grows with the time, from every start, relative to the limit of one exclusion process
+GroupApproximation.Growth.Exact.Growing GroupApproximation.Growth.limit_growing
+GroupApproximation.Growth.Exact.Main GroupApproximation.Growth.growing_agree GroupApproximation.Growth.weights_grow GroupApproximation.Growth.weights_meet GroupApproximation.Growth.exclusions_agree
+GroupApproximation.Growth.Frame.Same GroupApproximation.Growth.limitAlong GroupApproximation.Growth.hasLimit_of_near GroupApproximation.Growth.hasLimit_of
+GroupApproximation.Growth.Starts.Every GroupApproximation.Growth.Starts.startsAlong GroupApproximation.Growth.Starts.startsNear GroupApproximation.Growth.Starts.startsAgree
