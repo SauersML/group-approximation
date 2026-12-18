@@ -1,5 +1,0 @@
-# audit-repairs, 2026-12-18T04:59Z: Assumptions as ordinary arguments in five helper lemmas; for main, together with what the full build finds
-GroupApproximation.Aspherical.LargeAnswer GroupApproximation.Aspherical.ontoAnswerIn_of_row GroupApproximation.Aspherical.ontoAnswerIn_of_le GroupApproximation.Aspherical.not_asphericalHopfQuestion
-GroupApproximation.NearGrowth.Choices NearGrowth.exists_isGrowthFunction NearGrowth.isGrowthFunction_wordBall
-GroupApproximation.TuckerDrob.Main GroupApproximation.TuckerDrob.exists_label_of_sets GroupApproximation.TuckerDrob.exists_label GroupApproximation.TuckerDrob.not_specialQuestion
-GroupApproximation.BooneHigman.Join.HigmanVCalibration GroupApproximation.BooneHigman.Join.qLetter_calibration
