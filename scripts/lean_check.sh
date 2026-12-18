@@ -125,6 +125,10 @@ build() { # LANE TREE SECONDS
     mkdir -p "$(dirname "$f")"; cp "incoming/$lane/$f" "$f"
   done
   # Also a module of another library of the lakefile that is on main already, such as GrowthGivenExclusion.
+  # The workflow checks out only GroupApproximation, so the files of the other library are fetched here.
+  for mod in $(printf '%s\n' "${mods[@]%%.*}" | sort -u); do
+    if [[ $mod =~ ^[A-Za-z0-9]+$ && ! -e $mod.lean ]]; then git sparse-checkout add "/$mod/" "/$mod.lean"; fi
+  done
   libs=$(sed -nE 's/^name = "([A-Za-z0-9]+)"$/\1/p' lakefile.toml | paste -sd'|' -)
   for mod in "${mods[@]}"; do
     [[ $mod =~ ^($libs)(\.[A-Za-z0-9_]+)*$ && -f ${mod//.//}.lean ]] || bad+=" $mod"
