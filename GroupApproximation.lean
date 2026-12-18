@@ -8017,6 +8017,9 @@ import GroupApproximation.Taut.Frame.IsomICC
 import GroupApproximation.Taut.Frame.IsomLattice
 import GroupApproximation.Taut.Frame.Main
 import GroupApproximation.Taut.Frame.MainTwo
+import GroupApproximation.Taut.Frame.PlaneAllGroups
+import GroupApproximation.Taut.Frame.PlaneICC
+import GroupApproximation.Taut.Frame.PlaneMain
 import GroupApproximation.Taut.Frame.PlaneStatement
 import GroupApproximation.Taut.Frame.Quaternionic
 import GroupApproximation.Taut.Frame.Sides
@@ -8115,6 +8118,8 @@ import GroupApproximation.Taut.Quotient.Frames
 import GroupApproximation.Taut.Quotient.Gaffney
 import GroupApproximation.Taut.Quotient.Hyp
 import GroupApproximation.Taut.Quotient.Motion
+import GroupApproximation.Taut.Quotient.Plane
+import GroupApproximation.Taut.Quotient.PlanePotential
 import GroupApproximation.Taut.Quotient.SingleMap
 import GroupApproximation.Taut.Quotient.Statement
 import GroupApproximation.Taut.Quotient.Unfold
