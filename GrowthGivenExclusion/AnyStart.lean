@@ -1,5 +1,5 @@
-import GroupApproximation.Growth.Law.AnyStartStatement
-import GroupApproximation.Growth.Law.Converge
+import GrowthGivenExclusion.AnyStartStatement
+import GrowthGivenExclusion.Converge
 import GroupApproximation.Growth.Law.WalkStart
 
 /-!

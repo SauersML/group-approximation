@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import Mathlib.Topology.UniformSpace.UniformConvergence
 import GroupApproximation.Growth.Frame.Statement
 
 /-!
@@ -55,7 +59,8 @@ def HasLimit (m : ℕ) (S : Set (ℝ × ℝ))
 all fixed `c ≥ 0`, have a common limit from every start of linear growth.  This is A. Aggarwal, I.
 Corwin, M. Hegde, arXiv:2412.18117, Theorem 2.10, for the velocity `0`; there the limit is
 identified: it is the KPZ fixed point started from `f`.  Here only its existence and its
-independence of `c` are used. Nothing in this package or in the library proves it.
+independence of `c` are used.  Nothing in this package or in the library proves it.  It follows from
+its case of a single `c`, for instance `c = 0` (`exclusionLimit_of_one` in `OneParameter.lean`).
 
 The scaling is that of their theorem at density `1/2`: their step is `0` or `-1`, a particle is a
 step down here, their asymmetry is `q = c / (1 + c)`, their time is `1 + c` times ours, and their

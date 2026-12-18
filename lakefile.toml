@@ -296,3 +296,11 @@ roots = ["Palomar.BooneHigmanSolution"]
 [[lean_lib]]
 name = "PalomarBooneHigmanModelTests"
 roots = ["Palomar.BooneHigmanModelTests"]
+
+# Random growth, theorem B: the limit for rules with reversible window moves, from every start of
+# linear growth, GIVEN the convergence of the exclusion process (arXiv:2412.18117, Theorem 2.10).
+# That theorem is a hypothesis of the theorems here and is not proved, so these files are no part of
+# the library `GroupApproximation`, which they import.  Not in `defaultTargets`.
+[[lean_lib]]
+name = "GrowthGivenExclusion"
+moreLeanArgs = ["-DwarningAsError=true"]

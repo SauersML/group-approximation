@@ -1,4 +1,4 @@
-import GroupApproximation.Growth.Frame.Relative
+import GrowthGivenExclusion.Relative
 import GroupApproximation.Growth.Law.StartCurve
 
 /-!

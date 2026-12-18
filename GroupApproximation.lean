@@ -6314,7 +6314,6 @@ import GroupApproximation.Growth.Frame.Least
 import GroupApproximation.Growth.Frame.Main
 import GroupApproximation.Growth.Frame.MainLower
 import GroupApproximation.Growth.Frame.MainUpper
-import GroupApproximation.Growth.Frame.Relative
 import GroupApproximation.Growth.Frame.Several
 import GroupApproximation.Growth.Frame.Size
 import GroupApproximation.Growth.Frame.Statement
@@ -6327,17 +6326,12 @@ import GroupApproximation.Growth.GrowthBound.Main
 import GroupApproximation.Growth.GrowthBound.Mean
 import GroupApproximation.Growth.GrowthBound.Moments
 import GroupApproximation.Growth.GrowthBound.Second
-import GroupApproximation.Growth.Law.AnyStart
-import GroupApproximation.Growth.Law.AnyStartStatement
-import GroupApproximation.Growth.Law.Apart
 import GroupApproximation.Growth.Law.ApartStatement
 import GroupApproximation.Growth.Law.Calm
-import GroupApproximation.Growth.Law.Converge
 import GroupApproximation.Growth.Law.CornerStatement
 import GroupApproximation.Growth.Law.CornerTight
 import GroupApproximation.Growth.Law.CornerWeights
 import GroupApproximation.Growth.Law.Expand
-import GroupApproximation.Growth.Law.FixedStart
 import GroupApproximation.Growth.Law.Fronts
 import GroupApproximation.Growth.Law.Lattice
 import GroupApproximation.Growth.Law.Main

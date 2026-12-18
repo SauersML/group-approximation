@@ -1,6 +1,6 @@
 import GroupApproximation.Growth.Law.ApartStatement
 import GroupApproximation.Growth.Law.CornerTight
-import GroupApproximation.Growth.Law.FixedStart
+import GrowthGivenExclusion.FixedStart
 import GroupApproximation.Growth.Law.RandomStart
 
 /-!

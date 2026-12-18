@@ -1,4 +1,4 @@
-import GroupApproximation.Growth.Law.Converge
+import GrowthGivenExclusion.Converge
 import GroupApproximation.Growth.Law.Fronts
 
 /-!
