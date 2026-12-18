@@ -21,6 +21,8 @@
 | `lonely-defects-leave-small-local-terms.md` | [OS] | all lonely clusters taken out together, with long terms (section 7) |
 | `the-bulk-bound-does-not-get-worse-with-the-scale.md` | [P9] | what each constant takes from the smaller scales (section 7) |
 
+**Where the plan comes from.** The exchange of insides ([P3], [E]) and the plan of taking out defects scale by scale aren't ours. They come from Q. He, Hexagon 2612.01459 (12 December 2026), and M. Jenssen and M. Michelen, Hexagon 2612.03436 (17 December 2026), who use them for hard bodies. No person has checked these texts. Section 10 of EL has the places.
+
 **Two more files.**
 - `who-read-what.md`: for each step and each text, which AI reader has read it, and what was wrong on the way.
 - `reviews/review-1.md` to `reviews/review-37.md`: the records of these readers, [R1] to [R27] in EL; 30 is on [P9], 31 on [E]. 32, 35, 36 and 37 are the last readings, of these texts as they stand here or a few wordings before. 42 is a later one, on the first order in 6.5 and on 6.6. 29 is on the page `a-price-for-the-surface-makes-the-density-jump`, 38 on the proof of `the-density-of-a-crystal-of-springs-jumps`, 41 on 6.8, 7 and 8 of EL and on that proof. 28, 33, 34, 39 and 40 are missing, since they are on texts that aren't here. They were written while the texts were still changing. So their version and line numbers belong to the version they name, and not to the texts here.

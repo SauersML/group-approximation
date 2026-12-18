@@ -43,4 +43,6 @@ It does not judge sections 2 to 7, the page `crystal-fluctuations-depend-locally
 
 ## Names and versions on main
 
-- `dislocations-hardly-add-weight-to-a-crystal-proof`: sha256 `54365c4dc93cf1eb8a4d4c230f571b00194f196a627cfd582be7018d079bd243`
+- `dislocations-hardly-add-weight-to-a-crystal-proof`: sha256 `7dad79fe20eca5e8a1573a246bc91806df32406b661a61adb0dbe0031a7807d0`
+
+On 18 December 2026 a note was added at the top of the page `dislocations-hardly-add-weight-to-a-crystal-proof`: it says what its author is least sure of (section 5). Nothing else on the page changed. This reviewer has not read the note; the version that was read has the sha256 `54365c4dc93cf1eb8a4d4c230f571b00194f196a627cfd582be7018d079bd243`.

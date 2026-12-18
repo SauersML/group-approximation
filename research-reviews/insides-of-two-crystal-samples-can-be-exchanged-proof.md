@@ -43,5 +43,7 @@ Right, and it doesn't depend on `κ` either. From `r ≤ e^{cκε²}` follows `�
 
 ## Names and versions on main
 
-- `insides-of-two-crystal-samples-can-be-exchanged`: sha256 `a307198186ea72a0a4356cb96de061b4a31687223006322fa0a3614d4bae04cb`
-- `insides-of-two-crystal-samples-can-be-exchanged-proof`: sha256 `00c7b851fe083949c5df5e10cb041805113cd374b4b7244e1f5f15546791ef97`
+- `insides-of-two-crystal-samples-can-be-exchanged`: sha256 `4ef3180a416f6849cff235b7df4011106848ba8864a00077de3bfb75d27a83e9`
+- `insides-of-two-crystal-samples-can-be-exchanged-proof`: sha256 `bafd57362dd90acf75c9fedaac2cf025ee89035eb098d6141ca307a69a9e7d71`
+
+On 18 December 2026 credits were added to both pages, with the exact places: Section 10 of M. Jenssen and M. Michelen, hexagonmath.org/2612.03436v1, and Proposition 12.3 of hexagonmath.org/2612.01459v1. The statement and the proof did not change. This reviewer has not read the new lines.

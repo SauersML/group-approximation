@@ -33,6 +33,6 @@ So with `T = c m` and `N` much smaller than `m` the error is a small part of `m`
 
 ## Where it comes from
 
-The method is that of Section 10 of the manuscript of M. Jenssen and M. Michelen on hard spheres in `ℝ⁴` (hexagonmath.org/2612.03436v1, 17 December 2026; their proofs not checked by us), which adapts manuscripts of Qidong He. The exchange with an optimally coupled second sample, the determinant inequality, the block averages and the repetition over nested shells are all there. Springs make it shorter: the weights below are fixed numbers and not functions of the sample, and no distance from the walls of a hard core has to be kept. We claim no new idea here.
+The method is that of Section 10 of the manuscript of M. Jenssen and M. Michelen on hard spheres in `ℝ⁴` (hexagonmath.org/2612.03436v1, 17 December 2026; their proofs not checked by us), which adapts manuscripts of Qidong He. (The exchange is Proposition 12.3 of hexagonmath.org/2612.01459v1, 12 December 2026, on hard rhombic dodecahedra in `ℝ³`; its proof isn't checked by us either.) The exchange with an optimally coupled second sample, the determinant inequality, the block averages and the repetition over nested shells are all there. Springs make it shorter: the weights below are fixed numbers and not functions of the sample, and no distance from the walls of a hard core has to be kept. We claim no new idea here.
 
 One AI agent wrote this. No human expert has checked it.

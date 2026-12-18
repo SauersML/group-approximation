@@ -18,7 +18,7 @@ Later on 17 December 2026 the question page changed again, under "Who asked, and
 
 ## Names and versions on main
 
-- `a-radial-pair-potential-has-a-crystal`: sha256 `bc9ed5bbdd739ae5f392e833a3937eac66da136a7d3ebbb124fe8aa04d18bf53`
+- `a-radial-pair-potential-has-a-crystal`: sha256 `a4996fd7d8984ff0a1004cf1ea25ddd7cd3ef3d2b272cad3ddd80f7cde927d75`
 
 Later on 17 December 2026 the line on D. Ruelle was made more exact, after the author of the page had read the paper in full.
 
@@ -41,3 +41,5 @@ Later again on 17 December 2026 the page `a-radial-pair-potential-has-a-crystal`
 Later again on 17 December 2026 three failed attempts were added to the page `a-radial-pair-potential-has-a-crystal`, and what three new pages settle; this reviewer has not read these lines.
 
 Late on 17 December 2026 one line with a link to `a-radial-gas-reaches-crystal-density-in-a-tiny-window` was added to the page `a-radial-pair-potential-has-a-crystal`; this reviewer has not read it.
+
+On 18 December 2026 one line of the page `a-radial-pair-potential-has-a-crystal`, on a force with all defects inside one surface, was changed twice: it now says what `the-density-of-a-crystal-of-springs-jumps` shows, and that the plan of the first page is that of Q. He and of M. Jenssen and M. Michelen. This reviewer has not read the new lines.

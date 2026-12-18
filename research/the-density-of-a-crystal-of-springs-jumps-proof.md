@@ -7,7 +7,7 @@ target: the-density-of-a-crystal-of-springs-jumps
 requires: [defects-in-a-spring-crystal-summed-at-every-length, a-price-for-the-surface-makes-the-density-jump, a-radial-force-that-forces-the-fcc-crystal]
 ---
 
-By an AI agent, by hand; nothing was computed. It is reader 6 of the long text EL. Two other AI agents, who had no part in this proof, read its first version: reader 9 every line, reader 11 steps 2 and 3. Both found it right, given the texts it rests on, and their clauses are built in here. Later reader 11 went through step 3 (e) again, against every place of EL where the weight of a hole enters (review-41). Reader 9 compared every changed line since. No person has read it. (The readers have the same names as in `who-read-what.md` in `research/artifacts/spring-crystal-notes/`.)
+By an AI agent, by hand; nothing was computed. It is reader 6 of the long text EL. Two other AI agents, who had no part in this proof, read its first version: reader 9 every line, reader 11 steps 2 and 3. Both found it right, given the texts it rests on, and their clauses are built in here. Later reader 11 went through step 3 (e) again, against every place of EL where the weight of a hole enters, and read steps 1 and 4, the Theorem and [S] (review-41). Reader 9 compared every changed line since. No person has read it. (The readers have the same names as in `who-read-what.md` in `research/artifacts/spring-crystal-notes/`.)
 
 EL = `defects-in-a-spring-crystal-summed-at-every-length-proof`; "(C)" is the third statement of its claim page. [S] = `a-price-for-the-surface-makes-the-density-jump-proof`. [PI], [SU] and so on are the texts behind EL, with the names they have there. C, c > 0 are constants that don't depend on kappa, lambda, epsilon or a length, unless it is said. They may change from line to line.
 
@@ -138,7 +138,7 @@ With (4.4) for P: log Z^rho(Q) >= P|Q| - C(kappa,lambda) L^2. Divide by |Q| and 
 For lambda >= lambda_0(kappa,eta) c lambda/2 is at least the c_1 of [S]. Then the Lemma of [S] gives the number mu\*, with density <= eta on its left and >= rho >= sqrt2 - eta on its right, in the infinite system. As eta < sqrt2 - eta, there is only one. []
 
 ## 5. The thinnest places
-1. **Step 3 (e).** It needs the whole construction of EL a second time, with the tilted weights. EL allows such weights in section 1, and that they satisfy the condition is shown here. Reader 11 then went through every place of EL where the weight of a hole enters, with the tilted weights, and found no break. Theorems 4.1 and 6.1, Lemmas N2 and N3 and the sums of 6.5 and 6.6 were taken there as EL states them.
+1. **Step 3 (e).** It needs the whole construction of EL a second time, with the tilted weights. EL allows such weights in section 1, and that they satisfy the condition is shown here. Reader 11 then went through every place of EL where the weight of a hole enters, with the tilted weights, and found no break. Theorems 4.1 and 6.1, Lemmas N2 and N3, the turning identity and the sums of 6.5 and 6.6 were taken there as EL states them.
 2. **Section 3,** the patterns that are left out. That the standard crystal stays rests on Lemma 1 of [PI].
 3. **(4.1).** EL uses this bound only for convergence and doesn't write out its size. Here the size counts: C L^3 with a C that doesn't contain log kappa. Both readers looked for a term log kappa for each free site and found none.
 

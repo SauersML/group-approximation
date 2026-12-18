@@ -37,5 +37,7 @@ The author's names for the two pages, `a-radial-gas-reaches-crystal-density-with
 
 ## Names and versions on main
 
-- `a-radial-gas-reaches-crystal-density-in-a-tiny-window`: sha256 `207c30c46471509e8741a833a3682972c44af25996ca95ac6dc7902ebac3998d`
+- `a-radial-gas-reaches-crystal-density-in-a-tiny-window`: sha256 `3d6d4d3c08365407065d935b52abfc0ef3ac440bf5885d5ac58edd0ca211f7c9`
 - `a-radial-gas-reaches-crystal-density-in-a-tiny-window-pf`: sha256 `69878b768f67caa7576682699be6be02034438d2ce3bb51d0ebcec9663a9302e`
+
+On 18 December 2026 the paragraph "This is not a phase transition" of the page `a-radial-gas-reaches-crystal-density-in-a-tiny-window` was changed: it now says for which force the jump of the density is open, and links to `the-density-of-a-crystal-of-springs-jumps`. The theorem did not change. This reviewer has not read the new lines.

@@ -7,6 +7,8 @@ target: insides-of-two-crystal-samples-can-be-exchanged
 requires: []
 ---
 
+**The method isn't ours.** It follows Section 10, with Proposition 10.3, of M. Jenssen and M. Michelen, hexagonmath.org/2612.03436v1 (17 December 2026), which adapts manuscripts of Q. He; the exchange is Proposition 12.3 of hexagonmath.org/2612.01459v1 (12 December 2026). No person has checked these texts.
+
 `C, c` are positive constants that do not depend on `r, κ, ε, T`; `b = 1/100` and `p = 40` are fixed. `|e|=1`. Sums over `e` run over bonds.
 
 ## 1. Springs
