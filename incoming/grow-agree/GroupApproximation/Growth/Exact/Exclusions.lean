@@ -1,5 +1,5 @@
 import GroupApproximation.Growth.Exact.Trim
-import GroupApproximation.Growth.Law.Weights
+import GroupApproximation.Growth.Law.Fronts
 
 /-!
 # Exclusion processes with different parameters agree on the large scale
@@ -247,11 +247,15 @@ theorem good_stages [Nonempty S] (hT : TestRises) (hρ : 0 < ρ) (hk : 0 < k) {L
 omit [Fintype S] in
 theorem atEnd_trim (site : S → ℤ) (ρ k : ℝ) (l : List (((S → ℝ) → ℝ) × ℝ)) (Ψ : (S → ℝ) → ℝ)
     (s : ℝ) : atEnd site ρ s (trimList k l) Ψ = onFront site ρ (s + (l.map Prod.snd).sum) Ψ := by
-  have e : (trimList k l).map Prod.snd = l.map Prod.snd := by
-    unfold trimList
-    rw [List.map_map]
-    rfl
-  rw [Law.atEnd_eq, e]
+  induction l generalizing s with
+  | nil =>
+    change onFront site ρ s Ψ = onFront site ρ (s + 0) Ψ
+    rw [add_zero]
+  | cons p l ih =>
+    have h1 := ih (s + p.2)
+    change atEnd site ρ (s + p.2) (trimList k l) Ψ =
+      onFront site ρ (s + (p.2 + (l.map Prod.snd).sum)) Ψ
+    rw [h1, add_assoc]
 
 /-- **If all pairs of ramps have a small loss, `J` hardly depends on the parameter.** -/
 theorem boxJ_trim_sub_le [Nonempty S] (hO : Falls) (hT : TestRises) (hC : Converges)

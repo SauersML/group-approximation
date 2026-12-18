@@ -63,7 +63,7 @@ theorem walks_controlled (a b : ℝ) {ε : ℝ} (hε : 0 < ε) : ∃ (A : ℝ) (
   have F0 : ∀ h, |F h| = F h := fun h ↦ by
     rw [hF]
     exact abs_of_nonneg (astray_nonneg A δ ρ h)
-  obtain ⟨m, hm⟩ : ∃ m : ℤ → ℝ, m = fun u ↦ Real.exp (-(2 * (a / ρ - b / ρ) * u)) *
+  obtain ⟨m, hm⟩ : ∃ m : ℤ → ℝ, m = fun u : ℤ ↦ Real.exp (-(2 * (a / ρ - b / ρ) * u)) *
       mean (-(a / ρ)) N fun l ↦ mean (b / ρ) N fun r ↦ F (corner u l r) := ⟨_, rfl⟩
   have off : ∀ u : ℤ, u ≠ 0 → m u = 0 := by
     intro u hu

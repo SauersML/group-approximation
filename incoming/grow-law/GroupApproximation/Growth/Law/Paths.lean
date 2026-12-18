@@ -39,7 +39,7 @@ lemma exists_compact_of_tendsto {X : Type} [UniformSpace X] [IsCountablyGenerate
 /-- Two bounded functions that are close on a large set have nearly the same mean. -/
 lemma abs_integral_sub_le_of_near {X : Type} [TopologicalSpace X] [MeasurableSpace X]
     [OpensMeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (φ ψ : X →ᵇ ℝ) {K : Set X}
-    (hK : MeasurableSet K) {η M : ℝ} (hη : 0 ≤ η) (hM : 0 ≤ M) (h : ∀ x ∈ K, |φ x - ψ x| ≤ η)
+    (hK : MeasurableSet K) {η M : ℝ} (hη : 0 ≤ η) (h : ∀ x ∈ K, |φ x - ψ x| ≤ η)
     (hφ : ∀ x, |φ x| ≤ M) (hψ : ∀ x, |ψ x| ≤ M) :
     |∫ x, φ x ∂μ - ∫ x, ψ x ∂μ| ≤ η + 2 * M * μ.real Kᶜ := by
   have I : Integrable (fun x ↦ 2 * M * Kᶜ.indicator (1 : X → ℝ) x) μ :=
@@ -257,7 +257,7 @@ lemma tendsto_paths {P P' : ℕ → ProbabilityMeasure (J → C(ℝ, ℝ))}
       rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_add (Nat.cast_nonneg _) zero_le_one,
         ENNReal.ofReal_natCast, ENNReal.ofReal_one]
     have h2 := abs_integral_sub_le_of_near (μ : Measure (J → C(ℝ, ℝ))) φ Ψ' hK.measurableSet
-      (show (0 : ℝ) ≤ ε / 8 by positivity) hM hψK hφ fun h ↦ abs_clip_le hM _
+      (show (0 : ℝ) ≤ ε / 8 by positivity) hψK hφ fun h ↦ abs_clip_le hM _
     have h3 : 2 * ‖φ‖ * (μ : Measure (J → C(ℝ, ℝ))).real Kᶜ ≤
         2 * ‖φ‖ * ((Fintype.card J + 1) * d) := mul_le_mul_of_nonneg_left h1 (by positivity)
     change |∫ h, φ h ∂(μ : Measure (J → C(ℝ, ℝ))) - ∫ h, Ψ' h ∂(μ : Measure (J → C(ℝ, ℝ)))| ≤ ε / 4

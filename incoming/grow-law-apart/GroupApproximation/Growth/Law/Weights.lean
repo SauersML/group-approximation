@@ -336,8 +336,12 @@ lemma cut_tiny (hS : SeveralTimes) (hT : TestRises) (hA : ApartVanishes) {m : �
   have mass : ∑' h, ENNReal.ofReal (boxWeight N (a / ρ) (b / ρ) h *
       atEnd (place y ρ) ρ 0 (cutList a b ((χ, τ) :: l)) (cutAt a b Ψ) h) ≤
         ENNReal.ofReal (Real.exp (-(r * (σ * ρ ^ 3))) * (C₂ * ρ)) := by
-    rw [eG, ← ENNReal.ofReal_tsum_of_nonneg
-      (fun h ↦ mul_nonneg (hw h) ((isSoft_cutAt a b hΨ).nonneg _)) s2]
+    have i0 : ∑' h, ENNReal.ofReal (boxWeight N (a / ρ) (b / ρ) h *
+        onFront (place y ρ) ρ σ (cutAt a b Ψ) h) = ENNReal.ofReal (∑' h,
+          boxWeight N (a / ρ) (b / ρ) h * onFront (place y ρ) ρ σ (cutAt a b Ψ) h) :=
+      (ENNReal.ofReal_tsum_of_nonneg
+        (fun h ↦ mul_nonneg (hw h) ((isSoft_cutAt a b hΨ).nonneg _)) s2).symm
+    rw [eG, i0]
     refine ENNReal.ofReal_le_ofReal ?_
     have i1 := mul_le_mul_of_nonneg_left b2 (Real.exp_pos (-(r * (σ * ρ ^ 3)))).le
     rwa [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul] at i1

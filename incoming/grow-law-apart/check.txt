@@ -1,4 +1,4 @@
-# grow-law-apart, 2026-12-17T21:42Z: Growth: tight corner starts, and two exclusion processes from most of them
+# grow-law-apart, 2026-12-18T01:07Z: Growth: tight corner starts, and two exclusion processes from most of them
 GroupApproximation.Growth.Law.ApartStatement
 GroupApproximation.Growth.Law.Calm GroupApproximation.Growth.Walk.exists_calm
 GroupApproximation.Growth.Law.CornerTight GroupApproximation.Growth.Law.startsControlled

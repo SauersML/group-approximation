@@ -62,9 +62,11 @@ step down here, their asymmetry is `q = c / (1 + c)`, their time is `1 + c` time
 parameter is `2 / T`.  Three small steps lie between the two texts.
 * Their parameter goes to `0` through all values, here through a sequence.
 * They speak of the process that is built from Poisson clocks, here of every process that solves the
-  martingale problem `GrowsFrom`; the two have the same law (`BoxesFollow` with `k = 0`).
-* They let the processes start at any time, and they interpolate between the sites in another way,
-  which changes the rescaled heights by at most `(T / 2) ^ (-1 / 3)`. -/
+  martingale problem `GrowsFrom`.  All of these have the same law (`BoxesFollow` with `k = 0`),
+  and the process built from the clocks is one of them (`LineExists` builds it).
+* They start at times `s > 0`; the clocks are homogeneous in time, so this is the same as a start
+  at `0`.  They interpolate between the sites in another way, which changes the rescaled heights by
+  at most `(T / 2) ^ (-1 / 3)`. -/
 structure ExclusionLimit where
   /-- the limit law, for a start and for finitely many places and times -/
   limit : C(ℝ, ℝ) → (n : ℕ) → (Fin n → ℝ × ℝ) → ProbabilityMeasure (Fin n → ℝ)

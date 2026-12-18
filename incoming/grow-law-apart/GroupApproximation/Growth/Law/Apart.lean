@@ -31,7 +31,7 @@ namespace GroupApproximation.Growth.Law
 /-- It is enough to look at sequences of scales and boxes, where the boxes may be as large as one
 likes. -/
 lemma small_of_sequences {d : ℝ → ℕ → ℝ} (N₀ : ℝ → ℕ → ℕ)
-    (h : ∀ (ρ : ℕ → ℝ) (N : ℕ → ℕ), (∀ n, (n : ℝ) + 1 ≤ ρ n) → (∀ n, N₀ (ρ n) n ≤ N n) →
+    (h : ∀ (ρ : ℕ → ℝ) (N : ℕ → ℕ), (∀ n : ℕ, (n : ℝ) + 1 ≤ ρ n) → (∀ n, N₀ (ρ n) n ≤ N n) →
       Tendsto (fun n ↦ d (ρ n) (N n) / ρ n) atTop (𝓝 0)) : Small d := by
   intro ε hε
   by_contra hcon

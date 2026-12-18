@@ -1,0 +1,3 @@
+# lean-poly, 2026-12-18T01:07Z: Strict infinity-categories without identities: the category with every filler above a dimension
+GroupApproximation.StrictCat.Poly.Dim Simpson.InfCat.IsDim.nonUnital Simpson.NUCat.below_dim
+GroupApproximation.StrictCat.Poly.Chaotic Simpson.NUCat.chaoticEquiv Simpson.NUCat.exists_fills_chaotic Simpson.NUCat.toChaotic_injective
