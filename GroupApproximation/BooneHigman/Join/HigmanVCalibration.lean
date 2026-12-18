@@ -48,7 +48,7 @@ theorem qLetter_split {x y : List (Fin 2)} (h1 : ¬ x <+: y) (h2 : ¬ y <+: x) :
     qLetter x y = qLetter (x ++ [0]) (y ++ [0]) * qLetter (x ++ [1]) (y ++ [1]) := by
   unfold qLetter
   rw [higmanVCCommon_mk_split h1 h2, higmanVC_splitAll]
-  have hr : List.finRange 2 = [0, 1] := by first | decide | rfl | simp [List.finRange]
+  have hr : List.finRange 2 = [0, 1] := by decide
   rw [hr]
   simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one, map_mul]
 
