@@ -1,7 +1,0 @@
-# full-deck, 2026-12-18T01:22Z: The deck of cards as a Markov chain on a finite set: general bounds for the total variation distance, shorter lower bound
-GroupApproximation.MarkovChain.TotalVariationBounds FiniteMarkov.tv_le_one FiniteMarkov.sum_sub_sum_le_tv
-GroupApproximation.FullDeck.DeckLaw GroupApproximation.FullDeck.isGenerator_deckGenerator GroupApproximation.FullDeck.deckLaw_eq_semigroup GroupApproximation.FullDeck.deckDistance_eq_tv GroupApproximation.FullDeck.le_deckDistance
-GroupApproximation.FullDeck.Lower GroupApproximation.FullDeck.le_deckDistance_of_eigenfunction
-GroupApproximation.FullDeck.ProductGap GroupApproximation.FullDeck.le_deckDistance_product
-GroupApproximation.FullDeck.Main GroupApproximation.FullDeck.cutoff_products GroupApproximation.FullDeck.cutoff_hamming GroupApproximation.FullDeck.cutoff_hypercube
-GroupApproximation.FullDeck.Checks GroupApproximation.FullDeck.deckDistance_zero GroupApproximation.FullDeck.deckDistance_start GroupApproximation.FullDeck.spectralGap_productRates GroupApproximation.FullDeck.spectralGap_cube

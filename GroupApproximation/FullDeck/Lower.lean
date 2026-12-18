@@ -1,3 +1,4 @@
+import GroupApproximation.FullDeck.DeckLaw
 import GroupApproximation.FullDeck.OneCard
 
 /-!
@@ -77,58 +78,6 @@ lemma exp_mulVec_le {X : Type*} [Fintype X] [DecidableEq X] {A : Matrix X X ℝ}
     _ = D x := by rw [← mul_assoc, ← Real.exp_add]; simp
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {w : V → V → ℝ}
-
-/-! ### The law of the deck -/
-
-lemma deckLap_offDiag (hw : ∀ x y, 0 ≤ w x y) {σ τ : Perm V} (h : σ ≠ τ) : deckLap w σ τ ≤ 0 := by
-  simp only [deckLap, deckGenerator, Matrix.neg_apply, Matrix.of_apply, if_neg h.symm, sub_zero]
-  refine neg_nonpos.2 (mul_nonneg (by norm_num) (Finset.sum_nonneg fun x _ =>
-    Finset.sum_nonneg fun y _ => mul_nonneg (hw x y) ?_))
-  split_ifs <;> norm_num
-
-lemma deckLaw_nonneg (hw : ∀ x y, 0 ≤ w x y) {t : ℝ} (ht : 0 ≤ t) (σ τ : Perm V) :
-    0 ≤ deckLaw w t σ τ := by
-  rw [deckLaw_eq]
-  refine exp_nonneg_of_offDiag (fun σ τ h => ?_) σ τ
-  rw [Matrix.smul_apply, smul_eq_mul]
-  exact mul_nonneg_of_nonpos_of_nonpos (neg_nonpos.2 ht) (deckLap_offDiag hw h)
-
-lemma sum_deckLaw (w : V → V → ℝ) (t : ℝ) (σ : Perm V) : ∑ τ, deckLaw w t σ τ = 1 := by
-  simp only [deckLaw_eq]; exact sum_deckHeat w _ σ
-
-lemma sum_uniform : ∑ _τ : Perm V, (1 : ℝ) / (Fintype.card V).factorial = 1 := by
-  have h : ((Fintype.card V).factorial : ℝ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos _).ne'
-  rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, nsmul_eq_mul, mul_one_div_cancel h]
-
-lemma deckDistance_le_one (hw : ∀ x y, 0 ≤ w x y) {t : ℝ} (ht : 0 ≤ t) (σ : Perm V) :
-    deckDistance w t σ ≤ 1 := by
-  have h1 : ∑ τ, |deckLaw w t σ τ - 1 / (Fintype.card V).factorial| ≤
-      ∑ τ, (deckLaw w t σ τ + 1 / (Fintype.card V).factorial) := by
-    refine Finset.sum_le_sum fun τ _ => ?_
-    have h2 := deckLaw_nonneg hw ht σ τ
-    have h3 : (0 : ℝ) ≤ 1 / (Fintype.card V).factorial := by positivity
-    rw [abs_le]; constructor <;> linarith
-  rw [Finset.sum_add_distrib, sum_deckLaw, sum_uniform] at h1
-  rw [deckDistance]
-  linarith
-
-/-- Every event gives a lower bound for the total variation distance. -/
-lemma le_deckDistance (w : V → V → ℝ) (t : ℝ) (σ : Perm V) (E : Finset (Perm V)) :
-    ∑ τ ∈ E, deckLaw w t σ τ - ∑ _τ ∈ E, (1 : ℝ) / (Fintype.card V).factorial ≤
-      deckDistance w t σ := by
-  set q : Perm V → ℝ := fun τ => deckLaw w t σ τ - 1 / (Fintype.card V).factorial with hq
-  have h0 : ∑ τ ∈ E, q τ + ∑ τ ∈ Eᶜ, q τ = 0 := by
-    rw [Finset.sum_add_sum_compl]
-    simp only [hq]
-    rw [Finset.sum_sub_distrib, sum_deckLaw, sum_uniform, sub_self]
-  have h1 : ∑ τ ∈ E, q τ ≤ ∑ τ ∈ E, |q τ| := Finset.sum_le_sum fun τ _ => le_abs_self _
-  have h2 : -∑ τ ∈ Eᶜ, q τ ≤ ∑ τ ∈ Eᶜ, |q τ| := by
-    rw [← Finset.sum_neg_distrib]
-    exact Finset.sum_le_sum fun τ _ => neg_le_abs _
-  have h3 : ∑ τ ∈ E, |q τ| + ∑ τ ∈ Eᶜ, |q τ| = ∑ τ, |q τ| := Finset.sum_add_sum_compl _ _
-  rw [← Finset.sum_sub_distrib, deckDistance]
-  change ∑ τ ∈ E, q τ ≤ (1 / 2) * ∑ τ, |q τ|
-  linarith
 
 /-! ### One and two cards -/
 

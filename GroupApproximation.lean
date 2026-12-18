@@ -5777,6 +5777,7 @@ import GroupApproximation.FreeExtension.ShiftGroup
 import GroupApproximation.FullDeck.Cards
 import GroupApproximation.FullDeck.Checks
 import GroupApproximation.FullDeck.Core
+import GroupApproximation.FullDeck.DeckLaw
 import GroupApproximation.FullDeck.GoldenThompson
 import GroupApproximation.FullDeck.HeatComparison
 import GroupApproximation.FullDeck.LowLayers
@@ -7747,6 +7748,7 @@ import GroupApproximation.MarkovChain.Paths
 import GroupApproximation.MarkovChain.Semigroup
 import GroupApproximation.MarkovChain.Shielded
 import GroupApproximation.MarkovChain.TotalVariation
+import GroupApproximation.MarkovChain.TotalVariationBounds
 import GroupApproximation.MarkovChain.WeakPoincare
 import GroupApproximation.Meta.AxiomGuard
 import GroupApproximation.Percolation.JumpInequality

@@ -6,7 +6,7 @@ import GroupApproximation.FullDeck.Main
 Facts that would fail if one of the definitions of `Statement` said something else than intended. Except for the first
 item, which the lower bound uses, nothing in the proof of the theorems uses them.
 
-* `deckLaw_nonneg`, `sum_deckLaw` (in `Lower`): the rows of `deckLaw` are probabilities.
+* `deckLaw_nonneg`, `sum_deckLaw` (in `DeckLaw`): the rows of `deckLaw` are probabilities.
 * `deckLaw_zero`, `deckDistance_zero`: at time `0` the deck is in its first order, at distance `1 - 1 / N!`.
 * `deckDistance_start`: the distance from uniform is the same from every start.
 * `spectralGap_productRates`: the gap of a product is the smallest gap of its factors, so its relaxation time is the
