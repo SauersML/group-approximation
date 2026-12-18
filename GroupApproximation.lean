@@ -7859,6 +7859,7 @@ import GroupApproximation.StrictCat.Poly.OrientalsUnique
 import GroupApproximation.StrictCat.Poly.PolyCat
 import GroupApproximation.StrictCat.Poly.PolyNerve
 import GroupApproximation.StrictCat.Poly.PolyNerveOut
+import GroupApproximation.StrictCat.Poly.PolyNotAnEquivalence
 import GroupApproximation.StrictCat.Poly.PolyOf
 import GroupApproximation.StrictCat.Poly.Polygraph
 import GroupApproximation.StrictCat.Poly.Replace
