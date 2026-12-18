@@ -1,8 +1,9 @@
 """Move Lean files from incoming/LANE/ to their places on main after a green check (plain git, hooks on).
-  land_lean.py LANE -m MSG --read-by NAME [--as NAME] [--commit SHA] [--only FILE,FILE] [--lines-read] [--changes-read] [--comments-behind] [--new]    DRY=1 in front checks everything and lands nothing
+  land_lean.py LANE -m MSG --read-by NAME [--as NAME] [--commit SHA] [--only FILE,FILE] [--lines-read] [--changes-read] [--comments-behind] [--new] [--moved-read]    DRY=1 in front checks everything and lands nothing
 --read-by: who, other than the author, has read the statements; nobody: the commit says that they are not read yet. --commit: an earlier green build instead of the newest. --only: some of its files. --new: only those that the library does not have.
 --lines-read: the log lists lines that main's source check looks at, and you have read them.
 --changes-read: the landing changes files that main already has, and you have read the difference.
+--moved-read: main has a newer text of some of them than the build started from, you have read both, and this one is to replace it.
 --comments-behind: files behind the landed ones may differ from the build in comments only; compared here, and printed. A later build confirms it.
 Rule: every project file behind the landed ones is either landed too or the same on main as in the build, and no landed name is declared elsewhere in the library (names.py)."""
 import fcntl, os, re, subprocess, sys, time, tomllib
@@ -17,7 +18,7 @@ a = sys.argv[1:]
 def opt(n):
     if n not in a: return None
     i = a.index(n); v = a[i + 1]; del a[i:i + 2]; return v
-msg, reader, who, C, only = opt("-m"), opt("--read-by"), opt("--as") or "tt-group", opt("--commit"), opt("--only"); lines_read, changes_read, comments_behind, new_only = "--lines-read" in a, "--changes-read" in a, "--comments-behind" in a, "--new" in a; a = [x for x in a if x not in ("--lines-read", "--changes-read", "--comments-behind", "--new")]
+msg, reader, who, C, only = opt("-m"), opt("--read-by"), opt("--as") or "tt-group", opt("--commit"), opt("--only"); lines_read, changes_read, comments_behind, new_only, moved_read = "--lines-read" in a, "--changes-read" in a, "--comments-behind" in a, "--new" in a, "--moved-read" in a; a = [x for x in a if x not in ("--lines-read", "--changes-read", "--comments-behind", "--new", "--moved-read")]
 if len(a) != 1 or not msg or not reader: sys.exit(__doc__)
 lane = a[0]; T, L = f"refs/remotes/origin/lean-next/{lane}", f"refs/remotes/origin/lean-next-log/{lane}"
 def stop(*x): sys.exit("not landed: " + " ".join(map(str, x)))
@@ -96,7 +97,7 @@ for i in range(6):
         if other: stop("the log has no list of axioms, and here more than imports and comments is new:", other)
     bare = lambda h: re.sub(rb"(?m)^(?:public )?import .*\n", b"", content(h))   # main's newer text is in the build, only the import lines differ: nothing gets lost
     moved = [f for f in over if main[f] not in (base.get(f), mine[f]) and bare(main[f]) != bare(mine[f])]
-    if moved: stop("changed on main since that build:", moved)
+    if moved and not moved_read: stop("changed on main since that build:", moved)
     two = names.clashes({f: content(mine[f]).decode("utf-8", "replace") for f in files})
     if two: stop("these names are declared in another file of the library too, so GroupApproximation.lean could not import both; rename them and build again:\n" + "\n".join(f"  {n}: {f} and {g}" for n, f, g in two))
     change = [f for f in over if main[f] != mine[f]]
