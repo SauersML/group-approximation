@@ -7,10 +7,9 @@ import GroupApproximation.Taut.Frame.PlaneStatement
 /-!
 # From the couplings of one lattice to the isometry group of the Cayley hyperbolic plane
 
-Let `Γ` be a torsion-free cocompact lattice of the Cayley hyperbolic plane that preserves the
-orientation and has Kazhdan's property (T), and let `CayleyIsom` be the isometry group of the plane.
-`IsPlaneLattice.toIsom` is the embedding of `Γ` in this group. Its image is a lattice, and the isometry
-group is strongly ICC relative to it.
+Let `Γ` be a torsion-free cocompact lattice of the Cayley hyperbolic plane with Kazhdan's property
+(T), and let `CayleyIsom` be the isometry group of the plane. `IsPlaneLattice.toIsom` is the embedding
+of `Γ` in this group. Its image is a lattice, and the isometry group is strongly ICC relative to it.
 
 `PlaneTheoremTwo`, the theorem on the ergodic couplings of `Γ` with itself, is a hypothesis in this
 file. What follows from it:
@@ -94,7 +93,7 @@ section Lattice
 variable [MeasurableSpace Tangent] [BorelSpace Tangent] {Γ : Type} [Group Γ] [MulAction Γ Tangent]
 
 /-- **The isometry group of the Cayley hyperbolic plane is taut**, if it has a torsion-free cocompact
-lattice that preserves the orientation and has property (T). -/
+lattice with property (T). -/
 theorem planeIsTaut_of_theoremTwo (h2 : PlaneTheoremTwo.{0, 0}) (hΓ : IsPlaneLattice Γ)
     (hT : HasKazhdanPropertyT.{0, 0} Γ) (μ : Measure CayleyIsom) [μ.IsHaarMeasure] :
     Couplings.IsTaut μ := by
@@ -105,8 +104,7 @@ theorem planeIsTaut_of_theoremTwo (h2 : PlaneTheoremTwo.{0, 0}) (hΓ : IsPlaneLa
 
 /-- **All groups that are measure equivalent to a lattice.** Every countable group that is measure
 equivalent to a lattice in the isometry group has a homomorphism to it with finite kernel whose image
-is a lattice, if the plane has a torsion-free cocompact lattice `Γ` that preserves the orientation and
-has property (T). -/
+is a lattice, if the plane has a torsion-free cocompact lattice `Γ` with property (T). -/
 theorem planeAllGroups_of_theoremTwo (h2 : PlaneTheoremTwo.{0, 0}) (hΓ : IsPlaneLattice Γ)
     (hT : HasKazhdanPropertyT.{0, 0} Γ) (μ : Measure CayleyIsom) [μ.IsHaarMeasure]
     (Λ : Type) [Group Λ] [Countable Λ] (Γ' : Subgroup CayleyIsom) (hΓ' : Couplings.IsLattice μ Γ')
