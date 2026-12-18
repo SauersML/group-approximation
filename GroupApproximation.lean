@@ -6252,12 +6252,15 @@ import GroupApproximation.Growth.Energy.Several
 import GroupApproximation.Growth.Energy.Statement
 import GroupApproximation.Growth.Energy.Weights
 import GroupApproximation.Growth.Exact.Arcs
+import GroupApproximation.Growth.Exact.BoxOrder
 import GroupApproximation.Growth.Exact.BoxWindow
 import GroupApproximation.Growth.Exact.FrontLift
 import GroupApproximation.Growth.Exact.Joint
 import GroupApproximation.Growth.Exact.JointStatement
 import GroupApproximation.Growth.Exact.LinePoint
 import GroupApproximation.Growth.Exact.Near
+import GroupApproximation.Growth.Exact.OneHeight
+import GroupApproximation.Growth.Exact.OneHeightStatement
 import GroupApproximation.Growth.Exact.OnePoint
 import GroupApproximation.Growth.Exact.Ring
 import GroupApproximation.Growth.Exact.RingBox
@@ -6269,6 +6272,9 @@ import GroupApproximation.Growth.Exact.RingStart
 import GroupApproximation.Growth.Exact.RingStatement
 import GroupApproximation.Growth.Exact.RingWindow
 import GroupApproximation.Growth.Exact.Rises
+import GroupApproximation.Growth.Exact.SameLaw
+import GroupApproximation.Growth.Exact.SameLawStatement
+import GroupApproximation.Growth.Exact.Smooth
 import GroupApproximation.Growth.Exact.Statement
 import GroupApproximation.Growth.Exact.Steps
 import GroupApproximation.Growth.Exact.StepsStatement
