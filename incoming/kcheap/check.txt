@@ -1,4 +1,4 @@
-# kcheap, 2026-12-18T08:40Z: K-exclusion: a small saving is cheap: thin scales, and how rare a low price is
+# kcheap, 2026-12-18T08:56Z: K-exclusion: a small saving is cheap: thin scales, and one cheap way against two
 GroupApproximation.KExclusion.Price.Thin GroupApproximation.KExclusion.Price.sum_bent_le GroupApproximation.KExclusion.Price.exists_thin_scales
 GroupApproximation.KExclusion.Price.Rate GroupApproximation.KExclusion.Price.blockLaw_price_lt_le GroupApproximation.KExclusion.Price.rate_add_le GroupApproximation.KExclusion.Price.rate_mul GroupApproximation.KExclusion.Price.rate_eq_zero
 GroupApproximation.KExclusion.Price.Tube GroupApproximation.KExclusion.Price.Serves GroupApproximation.KExclusion.Price.PairsExist
@@ -8,3 +8,6 @@ GroupApproximation.KExclusion.Price.Stretch GroupApproximation.KExclusion.Price.
 GroupApproximation.KExclusion.Price.Channels GroupApproximation.KExclusion.Price.exists_track GroupApproximation.KExclusion.Price.exists_channel GroupApproximation.KExclusion.Price.exists_good_channel
 GroupApproximation.KExclusion.Price.SlowChannel GroupApproximation.KExclusion.Price.blockLaw_channel_sq_le
 GroupApproximation.KExclusion.Price.Cheap GroupApproximation.KExclusion.Price.exists_cheap_longer GroupApproximation.KExclusion.Price.exists_mix GroupApproximation.KExclusion.Price.rate_saving_le
+GroupApproximation.KExclusion.Price.Inside GroupApproximation.KExclusion.Price.HeightsArePrices.level GroupApproximation.KExclusion.Price.HeightsArePrices.roomy GroupApproximation.KExclusion.Price.HeightsArePrices.sq_le_rate
+GroupApproximation.KExclusion.Price.Along GroupApproximation.KExclusion.Price.le_chain_rest
+GroupApproximation.KExclusion.Price.Serving GroupApproximation.KExclusion.Price.HeightsArePrices.exists_serves GroupApproximation.KExclusion.Price.HeightsArePrices.exists_serves_of_corner

@@ -1,0 +1,2 @@
+# kflux-place, 2026-12-18T08:55Z: When the place where two families meet is typical
+GroupApproximation.KExclusion.Apart.Place GroupApproximation.KExclusion.Price.exists_typical_meeting

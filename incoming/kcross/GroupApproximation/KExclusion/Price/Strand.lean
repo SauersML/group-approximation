@@ -177,7 +177,6 @@ theorem strandPrice_add (a b : ℝ) (X : ℤ × ℕ → ℕ) (x : ℤ) (P : ℕ 
       ∑ j ∈ range T', ((X (P (T + j), T + j) : ℝ) + toll a b (P (T + j)) (P (T + j + 1))) := by
   unfold strandPrice
   rw [Finset.sum_range_add, add_assoc]
-  rfl
 
 theorem strandPrice_nonneg (ha : 0 ≤ a) (hb : 0 ≤ b) (X : ℤ × ℕ → ℕ) (x : ℤ) (P : ℕ → ℤ) (T : ℕ) :
     0 ≤ strandPrice a b X x P T :=
@@ -219,8 +218,8 @@ theorem strandPrice_stay (a b : ℝ) (X : ℤ × ℕ → ℕ) (x v : ℤ) {P : �
     | zero =>
       intro h
       have h1 : P T = v := h 0 le_rfl
-      rw [Nat.zero_add, Finset.sum_range_one, strandPrice_succ, h1, Nat.add_zero]
-      ring
+      rw [Nat.zero_add, Finset.sum_range_one, strandPrice_succ, h1]
+      exact (add_assoc _ _ _).symm
     | succ g ih =>
       intro h
       have h1 := ih fun l hl ↦ h l (Nat.le_succ_of_le hl)
@@ -464,7 +463,7 @@ theorem exists_strand (ha : 0 ≤ a) (hb : 0 ≤ b) (A : Set (ℤ × ℕ)) (ω :
     obtain ⟨⟨⟨k, f⟩, hw⟩, hw1⟩ := iInf_lt_iff.1 hq2
     obtain ⟨W, hW⟩ : ∃ W : ℕ → ℤ, ∀ i : Fin (k + 1), W i = f i :=
       ⟨fun i ↦ if hi : i < k + 1 then f ⟨i, hi⟩ else 0, fun i ↦ dif_pos i.2⟩
-    have hf : f = fun j ↦ W j := funext fun j ↦ (hW j).symm
+    have hf : f = fun j : Fin (k + 1) ↦ W j := funext fun j ↦ (hW j).symm
     have hw2 : wayPrice a b (fun i ↦ ω (i, n)) z y ⟨k, fun j ↦ W j⟩ < q.toReal + ε := by
       rw [← hf]
       exact (ENNReal.ofReal_lt_ofReal_iff'.1 hw1).1

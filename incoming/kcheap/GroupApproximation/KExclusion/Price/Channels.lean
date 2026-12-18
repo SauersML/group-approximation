@@ -43,7 +43,7 @@ variable {a b c : ℝ}
 
 /-! ### Where a cheap way is -/
 
-theorem mul_abs_le_toll (hc : 0 ≤ c) (hca : c ≤ a) (hcb : c ≤ b) (x y : ℤ) :
+theorem mul_abs_le_toll (hca : c ≤ a) (hcb : c ≤ b) (x y : ℤ) :
     c * |(y : ℝ) - x| ≤ toll a b x y := by
   rcases le_total (x : ℝ) y with h | h
   · rw [abs_of_nonneg (sub_nonneg.2 h)]
@@ -128,9 +128,9 @@ theorem exists_track (hc : 0 < c) (hca : c ≤ a) (hcb : c ≤ b) (A : Set (ℤ 
     intro r x y w s h
     refine ⟨?_, fun j ↦ ?_⟩
     · rw [le_div_iff₀ hc, mul_comm]
-      exact (mul_abs_le_toll hc.le hca hcb x y).trans ((toll_le_wayPrice a b r x y w).trans h.le)
+      exact (mul_abs_le_toll hca hcb x y).trans ((toll_le_wayPrice a b r x y w).trans h.le)
     · rw [le_div_iff₀ hc, mul_comm]
-      exact (mul_abs_le_toll hc.le hca hcb x (w.2 j)).trans
+      exact (mul_abs_le_toll hca hcb x (w.2 j)).trans
         ((toll_place_le_wayPrice ha hb r x y w j).trans h.le)
   induction n with
   | zero =>
@@ -342,7 +342,7 @@ theorem sum_ratio_pow_le (M D : ℕ) :
         exact mul_le_of_le_one_left hM.le (sub_le_self _ (pow_nonneg hq0 _))
 
 /-- The increments of the lines of a channel with `m` blocks. -/
-def codesOf (m B : ℕ) : Finset (Fin m → ℤ) :=
+noncomputable def codesOf (m B : ℕ) : Finset (Fin m → ℤ) :=
   (Fintype.piFinset fun _ : Fin m ↦ Finset.Icc (-(B : ℤ)) B).filter fun d ↦
     ∑ j, (d j).natAbs ≤ B
 
@@ -432,7 +432,7 @@ theorem exists_channel {C M e k m l : ℕ} (hM : 0 < M) (he : 0 < e) (hk : k = M
     obtain ⟨L, hL1, hL2, hL3⟩ := Finset.exists_subsuperset_card_eq
       (Finset.filter_subset (fun j ↦ Stray (fun t ↦ (f t : ℝ)) τ (1 / M) k j) (range m)) hst
       (by rwa [Finset.card_range])
-    obtain ⟨d, hd⟩ : ∃ d : Fin m → ℤ, d = fun i ↦ h (i + 1) - h i := ⟨_, rfl⟩
+    obtain ⟨d, hd⟩ : ∃ d : Fin m → ℤ, d = fun i : Fin m ↦ h ((i : ℕ) + 1) - h i := ⟨_, rfl⟩
     -- the lines of the channel don't climb much
     have hsum : ∑ j, (d j).natAbs ≤ B := by
       have h1 : ∀ j : ℕ, |((h (j + 1) - h j : ℤ) : ℝ)| ≤
@@ -507,7 +507,8 @@ theorem exists_channel {C M e k m l : ℕ} (hM : 0 < M) (he : 0 < e) (hk : k = M
   obtain ⟨h2, h3⟩ := Finset.mem_powersetCard.1 h1
   refine ⟨p.1, h2, h3, climb p.2, ?_⟩
   have h4 : blockLaw.real E ≤ I.card * blockLaw.real (F p) := by
-    refine (measureReal_mono hcov).trans ((measureReal_biUnion_finset_le I F).trans ?_)
+    refine (measureReal_mono hcov (measure_ne_top _ _)).trans
+      ((measureReal_biUnion_finset_le I F).trans ?_)
     refine (Finset.sum_le_card_nsmul I _ _ hmax).trans (le_of_eq ?_)
     rw [nsmul_eq_mul]
   have h5 : (I.card : ℝ) ≤ 2 ^ m * ((2 * (M + 1)) ^ m * (1 + 1 / M) ^ B) := by
@@ -619,7 +620,8 @@ theorem exists_good_channel (hc : 0 < c) (hca : c ≤ a) (hcb : c ≤ b) {C M : 
     ⟨0, Finset.mem_range.2 hJ⟩
   have h1 : blockLaw.real {ω | cost a b Set.univ ω 0 n 0 y < ENNReal.ofReal S} ≤
       J * blockLaw.real (E i) := by
-    refine (measureReal_mono hcov).trans ((measureReal_biUnion_finset_le _ E).trans ?_)
+    refine (measureReal_mono hcov (measure_ne_top _ _)).trans
+      ((measureReal_biUnion_finset_le _ E).trans ?_)
     refine (Finset.sum_le_card_nsmul _ _ _ hmax).trans (le_of_eq ?_)
     rw [Finset.card_range, nsmul_eq_mul]
   have hi' := Finset.mem_range.1 hi
