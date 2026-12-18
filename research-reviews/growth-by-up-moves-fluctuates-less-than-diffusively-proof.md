@@ -69,6 +69,8 @@ Second version of the claim page, for the record: `236df8da53002b20a429f5a11700b
 
 First version, for the record: claim `388eb6f70921209d1653b5b1da71684fd02cad5b0dee2264b668225aa044dbb8`, proof `7e2d442432105f26d4147ca4e617a27bdec324cba3bd4616f3e34212ef57f9b1`
 
+**Later the same day:** the number is corrected to arXiv:1301.7040. This is the only change. Current version of the claim page: sha256 `a3f82b6a407b2e56cac66066eeaf106c2db977f324671220f7c0fb48857e262f`. Nothing is left open from this review.
+
 ## Added when this review was put on main
 
 The wrong number named under "Third version" is put right: the claim page has arXiv:1301.7040 now. This is the only difference from the third version.
