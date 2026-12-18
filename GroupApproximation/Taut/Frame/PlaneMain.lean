@@ -7,6 +7,16 @@ import GroupApproximation.Taut.Simplex.Plane
 /-!
 # Lattices of the Cayley hyperbolic plane: all couplings and all measure equivalent groups
 
+Two premises of theorems in this file are not proved here:
+
+* `HasKazhdanPropertyT Γ`: the lattice `Γ` has property (T). Every theorem on couplings or groups below
+  has this premise, except `planeTheoremOne`.
+* `IsPlaneLattice Γ` for some `Γ`: the plane has a torsion-free cocompact lattice `Γ` that preserves the
+  orientation. `planeAllGroups` and `planeIsTaut` have the premise that there is such a `Γ`, and that it
+  has property (T).
+
+`planeTheoremOne`, on integrable couplings, holds for every such `Γ` without a further premise.
+
 Let `Γ` be a torsion-free cocompact lattice of the Cayley hyperbolic plane that preserves the
 orientation.
 
@@ -21,11 +31,10 @@ orientation.
 * `planeIsTaut`: if there is such a `Γ` with property (T), the isometry group of the plane is taut, that
   is, each of its couplings with itself has exactly one equivariant map to it, up to null sets.
 
-Property (T) of `Γ` is a hypothesis. It always holds, because the group `F₄(-20)` has it (B. Kostant)
-and lattices inherit it (D. Kazhdan); this is not proved here. That `Γ` preserves the orientation is a
-condition too, though every isometry of the plane does, since the isometry group is connected. The last
-three statements need that such a `Γ` exists, which is a theorem of A. Borel (1963) and is not proved
-here either. No other theorem of the literature is a hypothesis.
+Property (T) of `Γ` always holds, because the group `F₄(-20)` has it (B. Kostant) and lattices inherit
+it (D. Kazhdan). That there is such a `Γ` is a theorem of A. Borel (1963). That `Γ` preserves the
+orientation is a condition too, though every isometry of the plane does, since the isometry group is
+connected. No other theorem of the literature is a hypothesis.
 
 The way from `planeTheoremTwo` to `planeAllGroups` is Theorem 2.1 of U. Bader, A. Furman and
 R. Sauer (arXiv:1006.5193).
