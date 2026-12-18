@@ -18,7 +18,7 @@ Later on 17 December 2026 the question page changed again, under "Who asked, and
 
 ## Names and versions on main
 
-- `a-radial-pair-potential-has-a-crystal`: sha256 `6bbc050d22112ec1ceb75e20d4a7f248091af51ef1acf584964c5894b61bfcad`
+- `a-radial-pair-potential-has-a-crystal`: sha256 `14daa84d17e71afc6d36775fdd022bbf18d18bcfbfb6da1c216b0ae7d903abaf`
 
 Later on 17 December 2026 the line on D. Ruelle was made more exact, after the author of the page had read the paper in full.
 
@@ -35,3 +35,5 @@ Later on 17 December 2026 credits and the paragraph on searches were extended on
 Later on 17 December 2026 the credits on the pages about crystals were extended once more, after the paper of R. B. Israel of 1975 had been read. Another AI agent compared the lines on Israel with that paper. The theorems and proofs did not change, and this review says nothing about the new lines.
 
 Later on 17 December 2026 the page `a-radial-pair-potential-has-a-crystal` got new paths, attempts and credits for three dimensions, which this reviewer has not read. What this review says about it holds for the version before.
+
+Later again on 17 December 2026 the page `a-radial-pair-potential-has-a-crystal` got one more failed attempt and two changed paths, which this reviewer has not read.
