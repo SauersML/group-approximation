@@ -6,7 +6,7 @@ This is a review by an AI. No human has checked it, or the text it is about.
 
 Proof read: `held-route-6.md`, SHA-256 `71f032da5fab7336d812a51de316b27ab386a03d11f5936b65b4759bc245aa36`.
 
-Claim page read: `held-claim-8.md`, SHA-256 `583c5031f651ed5a3cd7947ae96c404b01b59c3cc81d35d0485789eb19a3b22e`.
+Claim page read: `held-claim-10.md`, SHA-256 `31ce824c21832b8ba93f1173d87d79f55bf3233e895899d10e74cc359426caba`.
 
 **Independence.** The author asked me for this review and to look for an error, and named the places where one would most likely sit. I read Sections 1 and 2 line by line in the first version of these pages, and Sections 3 to 5 line by line in an earlier text on convex bodies. Then I compared each later version with the one before, up to these. Since version 4 three things are new in the proof: "`w = e` on `S`" is meant up to capacity zero, the paragraph "Other `α`, and which constants are sharp", and Section 6. I read that paragraph as new mathematics; see Section 1. It comes from the third reader named in the status line. Before I was done with it, a search had shown me two lines of that reader's review, among them the bounds for `-1 < α <= 0` with the word "sharp". The checks in Section 1 are my own. I opened that review in full only afterwards, for the status line. On the claim page I read every changed line.
 
@@ -102,7 +102,8 @@ Read with the reservation above: the mixture is mine.
 - *Title, statements 1 and 3.* They say what the proof gives.
 - *Poisson's ratio.* `α = 1, 2, 5/2` give `10/7`, `7/4` and `32/17`.
 - *Weinberger's theorems as quoted* agree with the exact values for ellipsoids: for `α -> ∞`, `tr C_S^{-1} = (3+1)/(2 cap S)`. The page quotes Theorem 7 for connected bodies. The bound, and with it `R >= C`, holds for every compact `S` of positive capacity: with the force `μe/cap S` one gets `e·C_S^{-1}e <= <μe,Kμe>/(cap S)^2`, and `tr K(x) = 2/(4π|x|)`, so the sum over three directions is `2/cap S`.
-- *The factors 9/16 and 3/4.* `(1/3) tr C_S^{-1}` is at least the inverse of the mean of `e·C_Se`, so at least `3/(8 cap S)`, and `1/(2 cap S)` for convex `S`. Divided by `2/(3 cap S)` this is `9/16` and `3/4`.
+- *The factors 9/16 and 3/4.* `(1/3) tr C_S^{-1}` is at least the inverse of the mean of `e·C_Se`, so at least `3/(8 cap S)`, and `1/(2 cap S)` for convex `S`. Divided by `2/(3 cap S)` this is `9/16` and `3/4`. Both come from the bounds for the mean, 8/3 and 2 in the limit, and the first lines of the page now say so.
+- *The common formula at the end of "Why it is true".* The smallest value of `1 + (K-1)t^2 + αd(1-t)^2` is `1 + (K-1)αd/(K-1+αd)`. `d = 1/2` and `d = 1/3` give the two formulas of Lemma 2, so the 2 and the 3 are right. For the mean, `K` stands for the mean of the three energies. This too rests on my mixture.
 - *Points near a thin body.* The sentence says what the page on thin sets states. I haven't read the proof of that page.
 - *Which constants are sharp.* The page now names the two lower bounds and the upper bound for `α < 0`. This is what the needles give. Version 5 said it of "the other bounds in statement 1", so also of the `8/3` for the mean, which nobody has shown. I had missed that; another reader found it. That the upper bounds for `α > 0` are perhaps not the best ones is right as a statement about what is known.
 - *Which materials.* `α = 1/(1-2ν)`, and positive energy means `ν > -1`, so `α > 1/3`.
@@ -116,9 +117,9 @@ Read with the reservation above: the mixture is mine.
 - The author's searches with 8 and 16 balls and with rings of 24 balls, the numbers for ten clusters of balls, and the other reader's seven arrangements of balls.
 - Whether any of this is known, and the credits. I made no search and opened none of the papers named under "What was known". The page says itself that its search isn't finished and that earlier work may exist.
 - Whether the papers of Weinberger, Shapiro, Bresch and Gonzalez say what the page quotes, with the words and page numbers given for Weinberger.
-- What the status line says about the second reader, and who checked the bounds for each single `α`. For the third reader I looked into that reader's review: it finds no error, takes the quoted theorems as given, has calculations of its own, and contains the bounds and the word "sharp" as in the paragraph on sharp constants.
+- What the status line says about the second reader, and what it says about the third reader and the fourth agent on the bounds for each single `α`. I looked into the third reader's review of the earlier version: it finds no error, takes the quoted theorems as given, has calculations of its own, and contains the bounds and the word "sharp" as in the paragraph on sharp constants.
 
 ## Names and versions on main
 
-- `held-bodies-shorten-far-displacements`: sha256 `583c5031f651ed5a3cd7947ae96c404b01b59c3cc81d35d0485789eb19a3b22e`
+- `held-bodies-shorten-far-displacements`: sha256 `31ce824c21832b8ba93f1173d87d79f55bf3233e895899d10e74cc359426caba`
 - `held-bodies-shorten-far-displacements-proof`: sha256 `71f032da5fab7336d812a51de316b27ab386a03d11f5936b65b4759bc245aa36`

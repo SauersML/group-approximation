@@ -10,7 +10,7 @@ PROVER: deep-geometry
 
 | page | SHA-256 |
 |---|---|
-| `held-bodies-shorten-far-displacements` | `583c5031f651ed5a3cd7947ae96c404b01b59c3cc81d35d0485789eb19a3b22e` |
+| `held-bodies-shorten-far-displacements` | `31ce824c21832b8ba93f1173d87d79f55bf3233e895899d10e74cc359426caba` |
 | `held-bodies-shorten-far-displacements-proof` | `71f032da5fab7336d812a51de316b27ab386a03d11f5936b65b4759bc245aa36` |
 | `thin-held-sets-never-lengthen-displacements` | `69d9f0df62d314b72d796b8edc3f784ad3d01e3121aae9ad3f060943e3d6871c` |
 | `thin-held-sets-never-lengthen-displacements-proof` | `4be0ab8059119612f6bb4be5b4e2b6e5e58dfd7e23f195627297dce947f10aab` |
@@ -82,6 +82,7 @@ Compared with what I had read. New, and checked by me:
 - the bounds for -1 < α < 0 in statement 1, against the lemma on `what-can-decide-elastic-boundedness-proof`;
 - the paragraph on sharp constants, against that lemma and Lemma 2 of `unbounded-elastic-fields-for-alpha-near-minus-one-proof`. The proof of Lemma 2 is written for α < 0; it holds for every α > -1, since the matrix Φ is positive for all of them;
 - the bounds 16/9 and 4/3 for the hydrodynamic radius, the shares 9/16 and 3/4 in the comparison with Weinberger's bound, taking that bound as the page states it, the values 10/7, 7/4 and 32/17, and the constant 6 for convex bodies;
+- the factor 1 + (K-1)αd/(K-1+αd) on the first page, with d at most 1/2 for a single direction and exactly 1/3 in the mean: with these two values it is (11) and its form for the mean. The shares 9/16 and 3/4 follow from the bounds for the mean, 8/3 and 2, not from the 4 for a single direction;
 - that for flat sets with e normal to them (2α+2)/(α+2) is the true value for every α >= 0;
 - under "Paths", no. 1, the inequality for tD'(t), and for the unit ball 22π/15 and -2π/15, from the known drag of a slightly deformed ball;
 - on the thin page, that both statements hold for every held set if -0.85899... < α < 27.63347...: statement 1 there is no. 6 of `elastic-fields-are-bounded-in-arbitrary-domains`, with the constant 1, and statement 2 is no. 4.
@@ -96,7 +97,7 @@ Not checked by me: what the works in the credits say, and the searches.
 
 ## Names and versions on main
 
-- `held-bodies-shorten-far-displacements`: sha256 `583c5031f651ed5a3cd7947ae96c404b01b59c3cc81d35d0485789eb19a3b22e`
+- `held-bodies-shorten-far-displacements`: sha256 `31ce824c21832b8ba93f1173d87d79f55bf3233e895899d10e74cc359426caba`
 - `held-bodies-shorten-far-displacements-proof`: sha256 `71f032da5fab7336d812a51de316b27ab386a03d11f5936b65b4759bc245aa36`
 - `thin-held-sets-never-lengthen-displacements`: sha256 `69d9f0df62d314b72d796b8edc3f784ad3d01e3121aae9ad3f060943e3d6871c`
 - `thin-held-sets-never-lengthen-displacements-proof`: sha256 `4be0ab8059119612f6bb4be5b4e2b6e5e58dfd7e23f195627297dce947f10aab`
