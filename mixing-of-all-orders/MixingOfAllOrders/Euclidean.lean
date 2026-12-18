@@ -8,6 +8,12 @@ public import MixingOfAllOrders.General
 In a commutative group every tuple of times is central, so `tendsto_of_central` applies to all of
 them. An open subgroup of `ℝⁿ` is everything, so it isn't compact for `n ≥ 1`. For `n = 0` the group
 is compact, and no two times are far apart.
+
+For `n = 1` the result is known: OpenAI, *Rokhlin's multiple-mixing problem for one transformation*,
+23 September 2026, Corollary 8.1, part 2. There a mixing flow `S` of measure preserving maps, on any
+probability space, is mixing of all orders if `1_A ∘ S_s` tends to `1_A` in `L¹` as `s → 0`, for
+every measurable `A`. That is the continuity assumed here, since the distance in `L¹` is
+`2 (μ A - μ (A ∩ S_s⁻¹ A))`.
 -/
 
 @[expose] public section
@@ -36,8 +42,13 @@ lemma isCountablyGenerated_farApart (G : Type*) [Group G] [TopologicalSpace G]
   unfold farApart
   infer_instance
 
-/-- 7.1 In a commutative group every tuple is central. Sequences are enough, since `farApart` is
-countably generated. -/
+/-- 7.1 A continuous mixing action, by measure preserving maps, of a commutative, locally compact,
+second countable Hausdorff group without a compact open subgroup is mixing of all orders: for `k`
+times that are far apart, the measure of the intersection tends to the product of the measures. Such
+tuples exist for every `k`, since `G` itself isn't compact.
+
+Proof: in a commutative group every tuple is central, so `tendsto_of_central` applies. Sequences are
+enough, since `farApart` is countably generated. -/
 theorem mixing_of_all_orders_of_commGroup {G : Type*} [CommGroup G] [TopologicalSpace G]
     [IsTopologicalGroup G] [LocallyCompactSpace G] [SecondCountableTopology G] [T2Space G]
     [MulAction G Ω]
@@ -143,7 +154,8 @@ theorem mixing_of_all_orders_euclidean (n : ℕ) [AddAction (EuclideanSpace ℝ 
   rw [Real.dist_eq] at hlt
   exact absurd hlt (not_lt.2 (hv' m))
 
-/-- 7.3 A mixing action of any group, restricted to a closed subgroup isomorphic to `ℝⁿ`. -/
+/-- 7.3 A continuous mixing action of any topological group, by measure preserving maps, restricted
+to a closed subgroup isomorphic to `ℝⁿ`, is mixing of all orders. -/
 theorem mixing_of_all_orders_of_closedEmbedding (n : ℕ) {G : Type*} [Group G]
     [TopologicalSpace G] [MulAction G Ω]
     (φ : Multiplicative (EuclideanSpace ℝ (Fin n)) →* G) (hφ : Topology.IsClosedEmbedding φ)

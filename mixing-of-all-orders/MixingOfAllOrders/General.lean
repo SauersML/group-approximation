@@ -339,8 +339,14 @@ lemma tendsto_of_three_le_card [TopologicalSpace Γ] [IsTopologicalGroup Γ] [Co
             intro j hj
             rw [hJ] at hj
             rw [hf1 j (Finset.ne_of_mem_erase hj), hφS]
-          rw [Finset.prod_congr rfl h3, Finset.prod_ite_zero, Finset.prod_const_one]
-          exact if_congr Iff.rfl rfl rfl
+          rw [Finset.prod_congr rfl h3]
+          by_cases h : ∀ j ∈ J, y ∈ S b j
+          · rw [if_pos h]
+            exact Finset.prod_eq_one fun j hj => if_pos (h j hj)
+          · rw [if_neg h]
+            obtain ⟨j, hj⟩ := not_forall.1 h
+            obtain ⟨hj, hn⟩ := Classical.not_imp.1 hj
+            exact Finset.prod_eq_zero hj (if_neg hn)
         have m1 : (⋂ j, S b j).indicator (fun _ => (1 : ℝ)) y =
             if y ∈ S b i₀ ∧ ∀ j ∈ J, y ∈ S b j then (1 : ℝ) else 0 := by
           rw [Set.indicator_apply]
@@ -589,8 +595,13 @@ theorem openSubgroupsReach_comap
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ] [MulAction G Ω]
 
-/-- 6.3 **Theorem A.** `Γ` is a countable dense subgroup with the topology of `G`; the tuples are
-moved into `Γ` by factors on the left that tend to 1. -/
+/-- 6.3 **Theorem A.** A continuous mixing action, by measure preserving maps, of a locally compact,
+second countable Hausdorff group without a compact open subgroup is mixing of all orders along every
+sequence of tuples that are asymptotically central and far apart. For `k ≥ 2` this says something
+only where such tuples exist.
+
+Proof: let `Γ` be a countable dense subgroup with the topology of `G`. The tuples are moved into `Γ`
+by factors on the left that tend to 1, and there `tendsto_of_central_countable` applies. -/
 theorem tendsto_of_central
     (hopen : ∀ H : Subgroup G, IsOpen (H : Set G) → ¬ IsCompact (H : Set G))
     (hmp : ∀ g : G, MeasurePreserving (fun x : Ω => g • x) μ μ)
