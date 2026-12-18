@@ -1,4 +1,4 @@
-# kmean, 2026-12-18T08:25Z: K-exclusion: prices are typical in every direction
+# kmean, 2026-12-18T08:30Z: K-exclusion: prices are typical in every direction
 GroupApproximation.KExclusion.Price.Defs GroupApproximation.KExclusion.Price.map_shift
 GroupApproximation.KExclusion.Price.Cone GroupApproximation.KExclusion.Price.NoCone
 GroupApproximation.KExclusion.Price.RoughRows GroupApproximation.KExclusion.Price.RoughRows

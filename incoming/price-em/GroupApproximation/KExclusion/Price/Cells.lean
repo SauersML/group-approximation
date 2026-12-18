@@ -142,8 +142,8 @@ theorem exists_index {d : ℤ} {L P : ℕ} (hP : 0 < P) (h : |d| ≤ (L * P : �
 variable {X : Blocks → ℕ → ℕ → ℤ → ℤ → ℝ} {μ D C : ℝ} {q : ℕ} {R : ℕ → ℝ}
 
 /-- **From a point to a cell.** -/
-theorem Fan.cell (hF : Fan X μ D q C R) {L B : ℕ} (hL : 4 ≤ L) (hD : 0 < D) (hB : 32 ≤ D * B)
-    (hR₀ : ∀ n, 1 ≤ n → 0 < R n) (hR : ∀ n n', 1 ≤ n → n ≤ n' → R n ≤ R n') {θ : ℝ} (hθ₀ : 0 ≤ θ)
+theorem Fan.cell (hF : Fan X μ D q C R) {L B : ℕ} (hL : 4 ≤ L) (hB : 32 ≤ D * B)
+    (hR₀ : ∀ n, 1 ≤ n → 0 < R n) (hR : ∀ n n', 1 ≤ n → n ≤ n' → R n ≤ R n') {θ : ℝ}
     (hRL : ∀ n, 1 ≤ n → R n ≤ θ * R (L * n))
     (hθ : ((2 * L + 1 : ℕ) : ℝ) * 2 ^ (q - 1) * θ ^ q ≤ 1 / 2) (hC : 0 ≤ C) (k : ℕ) :
     ∀ (s : ℕ) (x c : ℤ), |(c : ℝ) - x - μ * (B * L ^ k : ℕ)| ≤ D / 8 * (B * L ^ k : ℕ) →
@@ -457,11 +457,11 @@ theorem Cone.exists_cell (h : Cone a b w lo hi g) (hβ : 0 < β - ε) {r : ℕ}
     refine hR.le_mul_rpow hβ.le hn (Nat.le_mul_of_pos_left n (by omega)) (le_of_eq ?_)
     rw [Nat.cast_mul, ← mul_assoc, one_div_mul_cancel (by linarith : (L : ℝ) ≠ 0), one_mul]
   constructor
-  · exact (h.fan_to (hup R hR)).cell hL₂ hd hB₁ (fun n hn ↦ hR.pos hn)
-      (fun n n' hn hn' ↦ hR.mono hβ.le hn hn') hθ₀ hR₁ hθ₁ hC k s x c
+  · exact (h.fan_to (hup R hR)).cell hL₂ hB₁ (fun n hn ↦ hR.pos hn)
+      (fun n n' hn hn' ↦ hR.mono hβ.le hn hn') hR₁ hθ₁ hC k s x c
   · intro hc
-    refine (h.fan_from (hup R hR)).cell hL₂ hd hB₁ (fun n hn ↦ hR.pos hn)
-      (fun n n' hn hn' ↦ hR.mono hβ.le hn hn') hθ₀ hR₁ hθ₁ hC k s x c ?_
+    refine (h.fan_from (hup R hR)).cell hL₂ hB₁ (fun n hn ↦ hR.pos hn)
+      (fun n n' hn hn' ↦ hR.mono hβ.le hn hn') hR₁ hθ₁ hC k s x c ?_
     have h₁ : (c : ℝ) - x - -((lo + hi) / 2) * (B * L ^ k : ℕ) =
         -((x : ℝ) - c - (lo + hi) / 2 * (B * L ^ k : ℕ)) := by ring
     rwa [h₁, abs_neg]

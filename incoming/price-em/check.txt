@@ -1,4 +1,4 @@
-# price-em, 2026-12-18T08:15Z: Price of a way: large values along slow ways, sums, a good scale, moments of excesses
+# price-em, 2026-12-18T08:30Z: Price of a way: large values along slow ways, sums, a good scale, moments of excesses
 GroupApproximation.KExclusion.Price.Ways GroupApproximation.KExclusion.Price.exists_level_bound GroupApproximation.KExclusion.Price.exists_bound_along_ways GroupApproximation.KExclusion.Price.measure_exists_way_le
 GroupApproximation.KExclusion.Price.Sums GroupApproximation.KExclusion.Price.integral_sum_pow_le GroupApproximation.KExclusion.Price.integral_sum_pow_le_of_nonneg
 GroupApproximation.KExclusion.Price.Scale GroupApproximation.KExclusion.Price.gauge_le_mul GroupApproximation.KExclusion.Price.exists_good_scale GroupApproximation.KExclusion.Price.lt_of_good_scale GroupApproximation.KExclusion.Price.rpow_le_mul_gauge
@@ -12,3 +12,6 @@ GroupApproximation.KExclusion.Price.Rows GroupApproximation.KExclusion.Price.exi
 GroupApproximation.KExclusion.Price.Straight GroupApproximation.KExclusion.Price.Cone.exists_straight GroupApproximation.KExclusion.Price.Cone.edge_lo GroupApproximation.KExclusion.Price.Cone.edge_hi
 GroupApproximation.KExclusion.Price.Tubes GroupApproximation.KExclusion.Price.neg_depth_le_sum GroupApproximation.KExclusion.Price.identDistrib_depth GroupApproximation.KExclusion.Price.depth_congr
 GroupApproximation.KExclusion.Price.Slices GroupApproximation.KExclusion.Price.Cone.exists_slices
+GroupApproximation.KExclusion.Price.Balance GroupApproximation.KExclusion.Price.integral_large_le GroupApproximation.KExclusion.Price.integral_abs_le_of_two_ways GroupApproximation.KExclusion.Price.exists_le_integral_abs
+GroupApproximation.KExclusion.Price.Joints GroupApproximation.KExclusion.Price.disjoint_ways GroupApproximation.KExclusion.Price.excess_le_joints GroupApproximation.KExclusion.Price.Cone.tube_facts
+GroupApproximation.KExclusion.Price.Around GroupApproximation.KExclusion.Price.noCone

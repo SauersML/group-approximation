@@ -548,7 +548,8 @@ theorem HeightsArePrices.price_far_le {K : ℝ} (H : HeightsArePrices K p) (hp :
     · exact Or.inl (by change m + s ≤ X ω; linarith)
     · exact Or.inr (by change X ω ≤ m - s; linarith)
   rw [← hm]
-  have h4 := (measureReal_mono h3 (measure_ne_top _ _)).trans (measureReal_union_le _ _)
+  have h4 := (measureReal_mono (μ := blockLaw) h3 (measure_ne_top _ _)).trans
+    (measureReal_union_le _ _)
   linarith
 
 /-- **Prices are typical in every direction.** -/
