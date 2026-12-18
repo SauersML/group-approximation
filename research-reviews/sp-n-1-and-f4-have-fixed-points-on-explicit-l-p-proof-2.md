@@ -64,5 +64,7 @@ Not checked: Steps 2 and 3, the older proof of Step 1, and the sources.
 
 ## Names and versions on main
 
-- `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p`: sha256 `c3e9d0f09316f366139e8a6044eb4dc47370db9395adf4d015f6040ec4def783`
-- `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p-proof`: sha256 `5ce0accd1adfcae41d4170c54533d0d1c17eeedcf6f50a999ab63b71e672ea67`
+- `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p`: sha256 `31530b29364789a885989e46c836faef92699e37a487e78f61f2aba840b1d697`
+- `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p-proof`: sha256 `e0d5d898f00e0eacd1b9b106f7d5dfc3fb7ebbe94c4adf3659a96c3f15566033`
+
+Later on 18 December 2026 credits were added on both pages (C. Druţu and P. Nowak; K. Boucher and G. Grützner; C. Blacker and S. Seto), and the claim page says that the search for earlier work is not finished. No statement and no step was changed. This reviewer has not read the new lines.

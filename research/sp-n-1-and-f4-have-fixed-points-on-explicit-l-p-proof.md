@@ -182,7 +182,9 @@ so |b(g)|_q <= 2|v|_q. Contradiction. For any lattice Gamma in G: p_Gamma = p_G 
 
 - The combination A for s = 0: K. Corlette (1992), N. Mok, Y.-T. Siu and S.-K. Yeung (1993), N. Mok (1995), P. Pansu (1998).
 - Property (T) for L^p and the use of Mazur's maps in 1.1: U. Bader, A. Furman, T. Gelander, N. Monod (2007).
-- Weights |du|^s in such formulas: K. Uhlenbeck (1977).
+- The contraction in 1.2: C. Druţu and P. Nowak, J. reine angew. Math. 754 (2019), 49-86, Theorems 1.1 and 3.4. A spectral gap on a uniformly convex family of representations gives a Markov operator of norm < 1 on the part without invariant vectors.
+- The harmonic function in 1.2: K. Boucher and G. Grützner, arXiv:2601.06322, Propositions 3.6 and 3.8. For a semisimple group and an isometric representation with a spectral gap on a uniformly convex space they take a density that is invariant under K from both sides, and get a harmonic equivariant function on G/K from its fixed point. 1.2 does this for a cocompact lattice, written out with Clarkson's inequality.
+- Weights |du|^s in such formulas: K. Uhlenbeck (1977). A parallel tensor together with such a weight: C. Blacker and S. Seto, Proc. Amer. Math. Soc. 147 (2019), 2197-2206, arXiv:1804.10876, section 3, for functions on Kaehler manifolds, with the complex structure as the tensor and with the Ricci term.
 - Step 2: A. Marrakchi and M. de la Salle.
 
 ## The older proof of Step 1

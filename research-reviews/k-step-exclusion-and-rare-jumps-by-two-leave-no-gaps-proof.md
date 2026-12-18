@@ -74,5 +74,7 @@ The wording in the next version repairs all three.
 
 ## Names and versions on main
 
-- `k-step-exclusion-and-rare-jumps-by-two-leave-no-gaps`: sha256 `cfc258e0a1373869118dc8533bfa03ff208723621aa4456741e911826e65c4dc`
+- `k-step-exclusion-and-rare-jumps-by-two-leave-no-gaps`: sha256 `e0e2c60821c5511e5364ebfa1ad106e4903a8cfb62a842ed864996337d7478c3`
 - `k-step-exclusion-and-rare-jumps-by-two-leave-no-gaps-proof`: sha256 `6e5f014f0ab86b3652d5b405403262a567f91b3c4b417165846dad263cf25337`
+
+Later on 18 December 2026 the claim page was changed again: a paragraph after Rule 1 says that paths which turn back are covered, too, if each step goes to a neighbour and the path ends when it comes back to its start; it is more exact on who asked what in 2006 and in 2017; and it says how far the search for earlier work has come. The proof page was not changed. This reviewer has not read the new lines; the paragraph on paths was checked by the author only.
