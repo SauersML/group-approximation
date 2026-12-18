@@ -8,8 +8,8 @@ import GroupApproximation.KExclusion.Means
 For finitely many bonds with clocks and an admissible start, the height at a place at the time `T`
 deviates from its mean at most like a Poisson variable with the mean `T` (`semi_exp_height_le`).
 Up to any time `S ≥ 1`, the mean of the `n`-th power of the deviation is at most `C n * √S ^ n`,
-with `C n = 2 * e * n !` (`semi_abs_height_pow_le`).  The bounds don't depend on `K`, on the number of
-clocks, or on the start.
+with `C n = 2 * e * n !` (`semi_abs_height_pow_le`).  The bounds don't depend on `K`, on the number
+of clocks, or on the start.
 -/
 
 set_option autoImplicit false
@@ -71,8 +71,8 @@ theorem semi_exp_height_le (hh : Admissible K h) (hK : 0 ≤ K) (s : Finset ℤ)
   rw [semi_admissibleBox hK s T (fun g ↦ g z) ⟨h, hh⟩] at h1
   exact (semi_admissibleBox hK s T (fun g ↦ Real.exp (θ * g z)) ⟨h, hh⟩).symm.trans_le h1
 
-/-- **Moments of a height.**  Up to any time `S ≥ 1`, the deviation from the mean has at most the size
-of the square root of `S`. -/
+/-- **Moments of a height.**  Up to any time `S ≥ 1`, the deviation from the mean has at most the
+size of the square root of `S`. -/
 theorem semi_abs_height_pow_le (hh : Admissible K h) (hK : 0 ≤ K) (s : Finset ℤ) (z : ℤ)
     {t S : ℝ} (ht : 0 ≤ t) (htS : t ≤ S) (hS : 1 ≤ S) (n : ℕ) :
     (box K s).semi t (fun g ↦ |g z - meanHeight K s t z h| ^ n) h ≤

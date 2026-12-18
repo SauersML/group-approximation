@@ -1,0 +1,2 @@
+# taut-plane-isom, 2026-12-18T03:25Z: The isometry group of the Cayley hyperbolic plane: transitive on the boundary, two-point homogeneous, unimodular
+GroupApproximation.Taut.Frame.PlaneIsom GroupApproximation.Taut.Plane.Model.exists_fix_smul GroupApproximation.Taut.Plane.Model.twoPointHomogeneous_points GroupApproximation.Taut.Plane.Model.isMulRightInvariant_points
