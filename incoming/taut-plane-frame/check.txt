@@ -1,2 +1,0 @@
-# taut-plane-frame, 2026-12-18T03:10Z: Couplings of cocompact lattices of the Cayley hyperbolic plane: the statements between the pieces, and how they give rigidity
-GroupApproximation.Taut.Frame.PlaneStatement GroupApproximation.Taut.Plane.planeTheoremOne_of_pieces GroupApproximation.Taut.Plane.planeTheoremTwo_of_pieces

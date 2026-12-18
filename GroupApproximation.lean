@@ -7996,6 +7996,7 @@ import GroupApproximation.Taut.Frame.IsomICC
 import GroupApproximation.Taut.Frame.IsomLattice
 import GroupApproximation.Taut.Frame.Main
 import GroupApproximation.Taut.Frame.MainTwo
+import GroupApproximation.Taut.Frame.PlaneStatement
 import GroupApproximation.Taut.Frame.Sides
 import GroupApproximation.Taut.Frame.Statement
 import GroupApproximation.Taut.Frame.Two
