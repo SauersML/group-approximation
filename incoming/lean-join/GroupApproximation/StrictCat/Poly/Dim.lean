@@ -266,8 +266,12 @@ def belowLE {n m : Nat} (h : n ≤ m) : Hom (C.below n) (C.below m) where
   toFun x := ⟨x.1, Nat.lt_of_lt_of_le x.2 h⟩
   map_src _ _ := rfl
   map_tgt _ _ := rfl
-  map_comp _ _ _ h' := ⟨Subtype.ext (congrArg Subtype.val h'), rfl⟩
-  map_dim _ _ h' := below_hasDim.2 (below_hasDim.1 h')
+  map_comp _ _ _ h' := by
+    have e := congrArg Subtype.val h'
+    exact ⟨Subtype.ext e, rfl⟩
+  map_dim _ _ h' := by
+    have e := below_hasDim.1 h'
+    exact below_hasDim.2 e
 
 variable {C} in
 /-- A functor on the arrows below `n`. -/
