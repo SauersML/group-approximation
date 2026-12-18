@@ -48,17 +48,17 @@ sources:
     note: >-
       The Lean proof was first committed to the public repository SauersML/group-approximation on
       17 December 2026: at 11:32 UTC for a map that is not injective, in every sufficiently large dimension, and
-      at 11:44 UTC for every dimension from 630 on, with a map that is also onto. On the same day
-      two AI agents that had no part in the proof searched for an earlier answer and for earlier work on
-      the steps: arXiv, zbMATH, Crossref, the DataCite register, HAL, GitHub, public lists of results found
-      with AI, the papers that cite the ones below, and about fifty web searches. No earlier answer was
-      found; the two newest papers on the question, of 11 November and 8 December 2026, treat it as open. A
-      newer paper on aspherical spaces was also opened: L. Bartholdi, V. Ionin, A. Kuzminskiy and R. Mikhailov, On
-      the Whitehead asphericity conjecture (arXiv:2612.22493, version 1, 14 December 2026), which has a Lean
-      proof of its main theorem. It is about subcomplexes of aspherical two-dimensional complexes and says
-      nothing about manifolds, maps of degree one or Hopfian groups.
-      Not seen: MathSciNet, Google Scholar, Zenodo's own search, the text of Hausmann's paper of 1987, and
-      MathOverflow, which could not be opened. A search can miss work, and this is not a certification of
+      at 11:44 UTC for every dimension from 630 on, with a map that is also onto. On the same day AI agents that
+      had no part in the proof searched separately for an earlier answer and for earlier work on the steps:
+      arXiv, zbMATH, Crossref, the DataCite register, HAL, GitHub, the titles and abstracts of all works at
+      Hexagon since September 2026, MathOverflow, public lists of results found with AI, the papers that cite
+      the ones below, and about fifty web searches. No earlier answer was found; the two newest papers on the
+      question, of 11 November and 8 December 2026, treat it as open. A newer paper on aspherical spaces was
+      also opened: L. Bartholdi, V. Ionin, A. Kuzminskiy and R. Mikhailov, On the Whitehead asphericity
+      conjecture (arXiv:2612.22493, version 1, 14 December 2026), which has a Lean proof of its main theorem. It
+      is about subcomplexes of aspherical two-dimensional complexes and says nothing about manifolds, maps of
+      degree one or Hopfian groups. Not searched: OpenAlex, MathSciNet, Google Scholar and Zenodo's own search.
+      Not seen: the text of Hausmann's paper of 1987. A search can miss work, and this is not a certification of
       priority. The same repository has a written proof, not formalized, for smooth manifolds in every
       dimension from 4 on (first committed on 16 December 2026, 21:24 UTC). Another theorem
       there, also in Lean, has closed smooth manifolds, not aspherical, in every dimension from 10 on, with a
@@ -115,10 +115,11 @@ sources:
     location: "MathOverflow, question 20827, April 2010"
     relationship: background
     note: >-
-      The question for the group, for smooth manifolds. It is not answered here, because the manifolds of
-      this package are topological. I. Agol, answering it on 20 May 2010, proposed a reflection trick of
-      Davis for a map of degree greater than 1. The page could not be opened; both are known to us
-      second-hand.
+      The question for the group, for smooth manifolds, asked on 9 April 2010. It is not answered here,
+      because the manifolds of this package are topological. I. Belegradek wrote below it on the same day
+      that the question "do closed aspherical manifolds have Hopfian fundamental group?" is "a well-known
+      open problem". I. Agol, answering it on 20 May 2010, proposed "a reflection trick of Davis" for a map
+      of degree greater than 1. The page was read on 17 December 2026; it has no answer to the question.
 
   - title: Problems in low-dimensional topology
     authors: [Robion Kirby]
@@ -332,8 +333,9 @@ status:
   scope: >-
     AsphericalHopfQuestion/Challenge.lean states five theorems, and AsphericalHopfQuestion/Solution.lean
     proves them from the other modules of the package. Not formalized: anything about smooth manifolds, and
-    anything about dimensions below 630. One inner lemma was rewritten
-    after the last build, and the comparison in Lean's kernel has not come to an end yet.
+    anything about dimensions below 630. Compiled with Lean and Mathlib 4.37.0 on 18 December 2026 (00:39 UTC);
+    the comparison of Challenge and Solution, the axioms and all proofs in Lean's kernel were checked in the
+    same run.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]

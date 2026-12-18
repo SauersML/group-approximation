@@ -96,7 +96,7 @@ sets. M. Davis, G. Le and K. Schreve (2019) put aspherical manifolds together fr
 are adapted, with changes, from [HamSandwich](https://github.com/akopjan/HamSandwich), a Lean development by akopjan.
 
 **Added here:** the row, the homeomorphism of `W` that shifts it and keeps every face, and the exchange. Some sources we know only
-through later texts, among them the papers of Baumslag, Davis (1983) and Mess and the page of Ivanov and Agol.
+through later texts, among them the papers of Baumslag, Davis (1983) and Mess.
 
 ## Scope
 
