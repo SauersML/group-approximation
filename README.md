@@ -339,7 +339,7 @@
 | Folder | What is in it |
 | --- | --- |
 | [`GroupApproximation/`](GroupApproximation) | The library: about 12,000 files, Lean 4.32.0 with Mathlib, no `sorry`, only Lean's three standard axioms |
-| [`GrowthGivenExclusion/`](GrowthGivenExclusion) | Random growth: a whole family of rules has the limit of one exclusion process. The limit of that one process (Matetski, Quastel and Remenik) is the only hypothesis |
+| [`GrowthGivenExclusion/`](GrowthGivenExclusion) | Random growth: a whole family of rules has the limit of one exclusion process, [also when up- and down-moves get faster with the time T](GrowthGivenExclusion/Growing.lean), more slowly than T^(1/3). The limit of that one process (Matetski, Quastel and Remenik) is the only hypothesis |
 | [`Palomar/`](Palomar) | Main theorems in two files each: `*Challenge.lean` is the statement in plain Mathlib, `*Solution.lean` the proof from the library |
 | [`palomar-packages/`](palomar-packages) | One small project per solved problem, Lean 4.37.0, builds by itself, for the [Palomar registry](https://palomar-registry.org) |
 | [`incoming/`](incoming) | New proofs that are being built; they move into the library when they are green |
