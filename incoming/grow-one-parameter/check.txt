@@ -1,2 +1,0 @@
-# grow-one-parameter, 2026-12-18T01:48Z: Growth: one exclusion process decides the limit of all rules of the family, relative to its own limit
-GroupApproximation.Growth.Exact.OneParameter GroupApproximation.Growth.hasLimit_exclusions GroupApproximation.Growth.exclusionLimit_of_one GroupApproximation.Growth.hasLimit_all
