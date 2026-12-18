@@ -7578,6 +7578,7 @@ import GroupApproximation.Taut.Cayley.Mean
 import GroupApproximation.Taut.Cayley.Nine
 import GroupApproximation.Taut.Cayley.Skew
 import GroupApproximation.Taut.Cayley.Statement
+import GroupApproximation.Taut.Deform.Statement
 import GroupApproximation.Taut.Det.Eigen
 import GroupApproximation.Taut.Det.Image
 import GroupApproximation.Taut.Det.Instances
@@ -7588,6 +7589,7 @@ import GroupApproximation.Taut.Det.Statement
 import GroupApproximation.Taut.Frame.Chart
 import GroupApproximation.Taut.Frame.Coupling
 import GroupApproximation.Taut.Frame.Defs
+import GroupApproximation.Taut.Frame.Sides
 import GroupApproximation.Taut.Frame.Statement
 import GroupApproximation.Taut.Frame.Two
 import GroupApproximation.Taut.Hyperbolic.Action
