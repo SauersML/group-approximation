@@ -1,0 +1,11 @@
+# simp-mono, 2026-12-18T02:43Z: Positive polygraphs: the cofibrations in the statement are the monomorphisms, as in print
+GroupApproximation.StrictCat.Poly.ConjectureFails GeneralSimpson.conjecture641IsFalse
+GroupApproximation.StrictCat.Poly.OrientalsQuillen GeneralSimpson.quillenPair_and_not_conjecture641
+GroupApproximation.StrictCat.Poly.OrientalsExist GeneralSimpson.isOrientals
+GroupApproximation.StrictCat.Poly.AnyOrientals GeneralSimpson.conjecture641IsFalse_of
+GroupApproximation.StrictCat.Poly.BridgePoly GeneralSimpson.Polygraph.mono_iff_cofibration GeneralSimpson.Polygraph.fibrant_toLib_iff
+GroupApproximation.StrictCat.Poly.BridgeSSet GeneralSimpson.SSSet.fibrant_iff_kan
+GroupApproximation.StrictCat.Poly.Mono Simpson.Polygraph.mono_iff
+GroupApproximation.StrictCat.Poly.Junk Simpson.NUCat.exists_junk
+GroupApproximation.StrictCat.Poly.Agree GeneralSimpson.positivePolygraphsAgree
+GroupApproximation.StrictCat.Poly.ConjectureTests GeneralSimpson.isQuillenEquivalence_id
