@@ -12,6 +12,8 @@ Particles on a line, at most `K` at a place, jump to other places. For `K = 1` i
 
 **Answer, for jumps to neighbouring places and without disorder.** *`R = [0,K]`: there are no gaps.* This holds for every finite `K`, for every drift, and for all rates of the kind below, not only for K-exclusion.
 
+**In Lean.** One case is proved in Lean, without any hypothesis: totally asymmetric K-exclusion, where every particle jumps one place to the right at rate one. `statement` in `GroupApproximation/KExclusion/Equilibrium/Main.lean` says, for every whole number `K >= 1`: each density in `[0, K]` has exactly one spatially ergodic equilibrium, and these are exactly the extremal elements of the set of all equilibria that the shift keeps. The other rules on this page, with jumps in both directions or with other rates, are proved by hand only.
+
 **Only a part is answered.** Both questions are for longer jumps, too, and the second one also for rows with disorder. Neither is covered here. For some rules with longer jumps, without disorder, the answer is on two other pages: `jumps-over-a-place-keep-numbers-diffusive` and `k-step-exclusion-and-rare-jumps-by-two-leave-no-gaps`.
 
 **Known cases.** `K = 1`: product laws. K-exclusion without drift, `p = q`: independent places with weights proportional to `z^n`, `n <= K`, are reversible, so every density has an equilibrium. Special rates `b` with product laws (C. Cocozza-Thivent 1985), and a K-exclusion with special rates that is solved exactly (A. Ayyer, S. Misra, arXiv:2310.03343; we saw the abstract only).
