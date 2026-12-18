@@ -44,8 +44,8 @@ def HomBelow.Fits {C : InfCat X} {D : InfCat Y} {n : ℕ} (F : HomBelow C D n) (
     (z.1 = C.src k x → D.src k y = F.toFun z) ∧ (z.1 = C.tgt k x → D.tgt k y = F.toFun z)
 
 /-- `C` is the free category with identities on a polygraph with the set `gen` of generators,
-arXiv:1807.02627, 2.2.1. The same words as in `NUCat.IsPolygraph`, for all categories `E` and all
-functors. -/
+arXiv:1807.02627, 2.2.1; the universal property is printed in arXiv:1711.00744, 1.2.1. The same
+words as in `NUCat.IsPolygraph`, for all categories `E` and all functors. -/
 def IsPolygraph (C : InfCat X) (gen : X → Prop) : Prop :=
   ∀ (n : ℕ) (Y : Type u) (E : InfCat Y) (F : HomBelow C E n)
     (v : ∀ x, gen x → C.HasDim n x → Y), (∀ x hx hd, F.Fits x (v x hx hd)) →

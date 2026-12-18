@@ -40,8 +40,8 @@ theorem isPolygraph_nu (hK : K.Good) : NUCat.IsPolygraph (K.nu hK) (IsGen hK) :=
   intro n E F φ
   obtain ⟨G, ⟨h₁, h₂⟩, hu⟩ := existsUnique_below hK n F
     (fun b h => φ.val (atom hK b) ⟨b, rfl⟩ ((dim_atom hK b).trans h))
-    (fun b h => NUCat.dim_eq_iff.1 (φ.dim_val _ _ _))
-    fun b h e m y hm hy =>
+    (fun _ _ => NUCat.dim_eq_iff.1 (φ.dim_val _ _ _))
+    fun b h e m _ hm hy =>
       (φ.bd_val (atom hK b) ⟨b, rfl⟩ ((dim_atom hK b).trans h) e m (by omega)).trans
         (congrArg F.toFun (Subtype.ext hy.symm))
   refine ⟨G, ⟨fun x hx => h₁ x (Nat.lt_succ_of_lt hx) hx, ?_⟩, fun G' hG' => hu G' ⟨?_, ?_⟩⟩
