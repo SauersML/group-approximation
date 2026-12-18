@@ -9,7 +9,7 @@ every dimension and with the heights as whole numbers.  Here `C` is the long cyl
 `ℤ^k`, the ground state is flat, and `D` is a region in the sense of the frame.
 
 * `massOf_eq_law`: the law of the frame is the law of `Ising/InterfaceLaw`.
-* `escapes_cylinder`, `layer_card_le`: the long cylinder has the properties that are needed.
+* `layer_card_le`: a layer of the long cylinder has few plaquettes.
 * `trueLaw`, `b7`: the statements `Frame.TrueLaw` and `Frame.B7`.
 -/
 
@@ -139,58 +139,6 @@ theorem chance_eq (hd : 2 ≤ k + 1) (hΛ : Escapes (Frame.ground k) Λ) (hΛC :
   · rw [if_pos h, if_pos h, mul_one]
   · rw [if_neg h, if_neg h, mul_zero]
 
-theorem mem_cylinder {Q : Finset (Site k)} {p q : ℕ} {x : Site (k + 1)} :
-    x ∈ Frame.cylinder Q p q ↔ -(p : ℤ) ≤ x 0 ∧ x 0 < q ∧ Fin.tail x ∈ Q := by
-  unfold Frame.cylinder
-  rw [Finset.mem_image]
-  constructor
-  · rintro ⟨y, hy, e⟩
-    have h := Finset.mem_product.1 hy
-    have h₁ := Finset.mem_Ico.1 h.1
-    have e₁ : x 0 = y.1 := by
-      subst e
-      exact Fin.cons_zero (α := fun _ ↦ ℤ) y.1 y.2
-    have e₂ : Fin.tail x = y.2 := by
-      subst e
-      exact Fin.tail_cons (α := fun _ ↦ ℤ) y.1 y.2
-    rw [e₁, e₂]
-    exact ⟨h₁.1, h₁.2, h.2⟩
-  · intro h
-    exact ⟨(x 0, Fin.tail x), Finset.mem_product.2 ⟨Finset.mem_Ico.2 ⟨h.1, h.2.1⟩, h.2.2⟩,
-      Fin.cons_self_tail x⟩
-
-/-- From each site outside the long cylinder a vertical line leads to infinity, upwards from the
-heights `0, 1, …` and downwards from the others. -/
-theorem escapes_cylinder (Q : Finset (Site k)) (H : ℕ) :
-    Escapes (Frame.ground k) (Frame.cylinder Q H H) := by
-  intro x hx
-  have htail : ∀ a : ℤ, Fin.tail (x + (Pi.single 0 a : Site (k + 1))) = Fin.tail x :=
-    fun a ↦ funext fun j ↦ add_single_ne x (Fin.succ_ne_zero j) a
-  refine ⟨0, ?_⟩
-  by_cases h : x 0 < 0
-  · refine Or.inr fun n ↦ ?_
-    have h₁ := add_single_same x 0 (-(n : ℤ))
-    have h₂ : (x + (Pi.single 0 (-(n : ℤ)) : Site (k + 1))) 0 < 0 := by
-      rw [h₁]
-      omega
-    refine ⟨fun hmem ↦ hx ?_, ?_⟩
-    · obtain ⟨h₃, _, h₅⟩ := mem_cylinder.1 hmem
-      rw [h₁] at h₃
-      rw [htail] at h₅
-      exact mem_cylinder.2 ⟨by omega, by omega, h₅⟩
-    · rw [ground_of_neg h₂, ground_of_neg h]
-  · refine Or.inl fun n ↦ ?_
-    have h₁ := add_single_same x 0 (n : ℤ)
-    have h₂ : ¬ (x + (Pi.single 0 (n : ℤ) : Site (k + 1))) 0 < 0 := by
-      rw [h₁]
-      omega
-    refine ⟨fun hmem ↦ hx ?_, ?_⟩
-    · obtain ⟨_, h₄, h₅⟩ := mem_cylinder.1 hmem
-      rw [h₁] at h₄
-      rw [htail] at h₅
-      exact mem_cylinder.2 ⟨by omega, by omega, h₅⟩
-    · rw [ground_of_nonneg h₂, ground_of_nonneg h]
-
 /-- A layer of the cylinder has at most `2 * (k + 1)` plaquettes for each cell of the base. -/
 theorem layer_card_le (Q : Finset (Site k)) (H : ℕ) (s : ℤ) :
     ((layer 0 (Frame.cylinder Q H H) s).card : ℝ) ≤ 2 * (((k + 1 : ℕ) : ℝ) * Q.card) := by
@@ -207,14 +155,14 @@ theorem layer_card_le (Q : Finset (Site k)) (H : ℕ) (s : ℤ) :
     rcases mem_touching.1 h₁ with h | h
     · refine Finset.mem_union_left _ (Finset.mem_image.2 ⟨(Fin.tail b.1, b.2), ?_, ?_⟩)
       · rw [hT]
-        exact Finset.mem_product.2 ⟨(mem_cylinder.1 h).2.2, Finset.mem_univ _⟩
+        exact Finset.mem_product.2 ⟨(Frame.mem_cylinder.1 h).2, Finset.mem_univ _⟩
       · refine Prod.ext ?_ rfl
         rw [← h₂]
         exact Fin.cons_self_tail b.1
     · refine Finset.mem_union_right _ (Finset.mem_image.2
         ⟨(Fin.tail (b.1 + (Pi.single b.2 1 : Site (k + 1))), b.2), ?_, ?_⟩)
       · rw [hT]
-        exact Finset.mem_product.2 ⟨(mem_cylinder.1 h).2.2, Finset.mem_univ _⟩
+        exact Finset.mem_product.2 ⟨(Frame.mem_cylinder.1 h).2, Finset.mem_univ _⟩
       · refine Prod.ext ?_ rfl
         rw [← h₂]
         exact sub_eq_of_eq_add (Fin.cons_self_tail (b.1 + (Pi.single b.2 1 : Site (k + 1))))
@@ -268,7 +216,7 @@ theorem trueLaw {k : ℕ} (hk : 1 ≤ k) : Frame.TrueLaw k := by
   obtain ⟨C, hCdef⟩ : ∃ C, C = Frame.cylinder Q H H := ⟨_, rfl⟩
   have hC : Escapes (Frame.ground k) C := by
     rw [hCdef]
-    exact escapes_cylinder Q H
+    exact Frame.escapes_cylinder Q H H
   have hDC : D ⊆ C := by
     rw [hCdef]
     exact hD.inside

@@ -11,8 +11,6 @@ the clusters of contours with more than `H / 4` plaquettes.  All these clusters 
 weight of at most a constant times `H ^ 2 * exp (-(β - 24 * (k + 1)) * H / 4)`, since the cylinder
 has at most `2 * H ^ 2` sites.
 
-* `mem_cylinder`, `escapes_cylinder`, `card_cylinder_le`: the sites of a cylinder; from each site
-  outside a vertical line leads to infinity outside; the number of sites.
 * `massForm`: the statement, for every base of dimension `k ≥ 1`.
 -/
 
@@ -24,62 +22,7 @@ open Contours Bubbles InterfaceWeight
 
 variable {k : ℕ}
 
-/-! ## 1. Cylinders -/
-
-private theorem mem_cylinder {Q : Finset (Site k)} {p q : ℕ} {x : Site (k + 1)} :
-    x ∈ cylinder Q p q ↔ (-(p : ℤ) ≤ x 0 ∧ x 0 < q) ∧ Fin.tail x ∈ Q := by
-  unfold cylinder
-  rw [Finset.mem_image]
-  constructor
-  · rintro ⟨⟨z, u⟩, hy, e⟩
-    have h := Finset.mem_product.1 hy
-    have h₀ : x 0 = z := by
-      rw [← e]
-      exact Fin.cons_zero (α := fun _ ↦ ℤ) z u
-    have h₁ : Fin.tail x = u := by
-      rw [← e]
-      exact Fin.tail_cons (α := fun _ ↦ ℤ) z u
-    rw [h₀, h₁]
-    exact ⟨Finset.mem_Ico.1 h.1, h.2⟩
-  · intro h
-    exact ⟨(x 0, Fin.tail x), Finset.mem_product.2 ⟨Finset.mem_Ico.2 h.1, h.2⟩,
-      Fin.cons_self_tail x⟩
-
-/-- A vertical shift does not change the place in the base. -/
-private theorem tail_add_single (x : Site (k + 1)) (m : ℤ) :
-    (Fin.tail (x + (Pi.single 0 m : Site (k + 1))) : Site k) = Fin.tail x :=
-  funext fun i ↦ add_single_ne x (Fin.succ_ne_zero i) m
-
-/-- **From each site outside a cylinder a vertical line leads to infinity outside**, and the flat
-ground state does not change on it. -/
-private theorem escapes_cylinder (Q : Finset (Site k)) (p q : ℕ) :
-    Escapes (ground k) (cylinder Q p q) := by
-  intro x hx
-  refine ⟨0, ?_⟩
-  rcases le_or_gt 0 (x 0) with h₀ | h₀
-  · refine Or.inl fun n ↦ ⟨fun hmem ↦ hx ?_, ?_⟩
-    · have h := mem_cylinder.1 hmem
-      rw [add_single_same, tail_add_single] at h
-      have h₁ := h.1.2
-      exact mem_cylinder.2 ⟨⟨by omega, by omega⟩, h.2⟩
-    · have h₁ : ¬ x 0 + (n : ℤ) < 0 := by omega
-      unfold ground
-      rw [add_single_same, if_neg h₁, if_neg (not_lt.2 h₀)]
-  · refine Or.inr fun n ↦ ⟨fun hmem ↦ hx ?_, ?_⟩
-    · have h := mem_cylinder.1 hmem
-      rw [add_single_same, tail_add_single] at h
-      have h₁ := h.1.1
-      exact mem_cylinder.2 ⟨⟨by omega, by omega⟩, h.2⟩
-    · have h₁ : x 0 + -(n : ℤ) < 0 := by omega
-      unfold ground
-      rw [add_single_same, if_pos h₁, if_pos h₀]
-
-private theorem card_cylinder_le (Q : Finset (Site k)) (p q : ℕ) :
-    (cylinder Q p q).card ≤ (p + q) * Q.card := by
-  unfold cylinder
-  refine Finset.card_image_le.trans (le_of_eq ?_)
-  have h : ((q : ℤ) - -(p : ℤ)).toNat = p + q := by omega
-  rw [Finset.card_product, Int.card_Ico, h]
+/-! ## 1. The base -/
 
 private theorem card_base_le {L H M : ℕ} {Q : Finset (Site k)} (h : Sizes k L H M Q) :
     Q.card ≤ H := by

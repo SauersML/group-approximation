@@ -420,22 +420,9 @@ theorem exists_mem_of_mem_flips (hk : 2 ≤ k) (hU : U ∈ flatInterfaces Λ) (h
   rw [h₁, height_flat] at h₂
   exact h₂ rfl
 
-theorem mem_cylinder {Q : Finset (Site k)} {H : ℕ} {x : Cell k} {z : ℤ} :
-    site x z ∈ cylinder Q H H ↔ (-(H : ℤ) ≤ z ∧ z < (H : ℤ)) ∧ x ∈ Q := by
-  unfold cylinder
-  constructor
-  · intro h
-    obtain ⟨⟨z', x'⟩, h₁, e⟩ := Finset.mem_image.1 h
-    have h₂ := Finset.mem_product.1 h₁
-    have h₃ : -(H : ℤ) ≤ z' ∧ z' < (H : ℤ) := Finset.mem_Ico.1 h₂.1
-    have h₄ : x' ∈ Q := h₂.2
-    have e₁ : z' = z := congrArg (fun y : Site (k + 1) ↦ y 0) e
-    have e₂ : x' = x := congrArg (fun y : Site (k + 1) ↦ (Fin.tail y : Cell k)) e
-    rw [e₁] at h₃
-    rw [e₂] at h₄
-    exact ⟨h₃, h₄⟩
-  · rintro ⟨h₁, h₂⟩
-    exact Finset.mem_image.2 ⟨(z, x), Finset.mem_product.2 ⟨Finset.mem_Ico.2 h₁, h₂⟩, rfl⟩
+theorem site_mem_cylinder {Q : Finset (Site k)} {H : ℕ} {x : Cell k} {z : ℤ} :
+    site x z ∈ cylinder Q H H ↔ (-(H : ℤ) ≤ z ∧ z < (H : ℤ)) ∧ x ∈ Q :=
+  Frame.mem_cylinder
 
 variable {Q : Finset (Site k)} {H : ℕ} {r R : ℝ} {D : Finset (Site (k + 1))}
 
@@ -453,7 +440,7 @@ theorem flips_subset (hk : 2 ≤ k) (hU : U ∈ flatInterfaces (cylinder Q H H))
     intro y hy
     obtain ⟨x, z, e⟩ := exists_site y
     rw [e] at hy ⊢
-    have h := (mem_cylinder.1 (hUQ hy)).1
+    have h := (site_mem_cylinder.1 (hUQ hy)).1
     have h₁ : z + 1 ≤ (H : ℤ) := by omega
     have h₂ : -(H : ℝ) ≤ (z : ℝ) := by exact_mod_cast h.1
     have h₃ : (z : ℝ) + 1 ≤ (H : ℝ) := by exact_mod_cast h₁
@@ -469,7 +456,7 @@ theorem flips_subset (hk : 2 ≤ k) (hU : U ∈ flatInterfaces (cylinder Q H H))
   have h₅ : -R ≤ (z : ℝ) := by linarith [h₂.1]
   have h₆ : (z : ℝ) + 1 ≤ R := by linarith [h₂.2]
   exact hD.free (site x z)
-    (mem_cylinder.2 ⟨⟨h₃, by omega⟩, (mem_cylinder.1 (hUQ hy')).2⟩) h₅ h₆
+    (site_mem_cylinder.2 ⟨⟨h₃, by omega⟩, (site_mem_cylinder.1 (hUQ hy')).2⟩) h₅ h₆
 
 end Inside
 

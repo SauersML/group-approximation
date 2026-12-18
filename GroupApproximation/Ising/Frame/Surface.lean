@@ -13,6 +13,8 @@ the ground state.
 
 * `cylinder Q p q`: the sites over the base `Q` at the heights from `-p` to `q - 1`.  The *long*
   cylinder is `cylinder Q H H`, with `H` at least a fixed multiple of `L ^ k`.
+* `mem_cylinder`, `card_cylinder_le`, `escapes_cylinder`: the sites of a cylinder, their number, and
+  that from each site outside a vertical line leads away from the level and stays outside.
 * In the long cylinder and in a smaller region `D` the interface has the law `massOf β (ground k)`.
 * `surfaceWeight`: nearly the same law in the long cylinder, written with the clusters of contours
   that touch the interface.  Clusters with more than `H / 4` plaquettes are left out.  So the weight
@@ -47,6 +49,63 @@ def ground (k : ℕ) (x : Site (k + 1)) : ZMod 2 :=
 /-- The sites over `Q` at the heights `-p, …, q - 1`. -/
 noncomputable def cylinder (Q : Finset (Site k)) (p q : ℕ) : Finset (Site (k + 1)) :=
   (Finset.Ico (-(p : ℤ)) (q : ℤ) ×ˢ Q).image fun y ↦ (Fin.cons y.1 y.2 : Site (k + 1))
+
+theorem mem_cylinder {Q : Finset (Site k)} {p q : ℕ} {x : Site (k + 1)} :
+    x ∈ cylinder Q p q ↔ (-(p : ℤ) ≤ x 0 ∧ x 0 < q) ∧ (Fin.tail x : Site k) ∈ Q := by
+  unfold cylinder
+  rw [Finset.mem_image]
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    have h := Finset.mem_product.1 hy
+    exact ⟨Finset.mem_Ico.1 h.1, h.2⟩
+  · rintro ⟨h, h'⟩
+    exact ⟨(x 0, Fin.tail x), Finset.mem_product.2 ⟨Finset.mem_Ico.2 h, h'⟩,
+      Fin.cons_self_tail x⟩
+
+theorem card_cylinder_le (Q : Finset (Site k)) (p q : ℕ) :
+    (cylinder Q p q).card ≤ (p + q) * Q.card := by
+  unfold cylinder
+  refine Finset.card_image_le.trans ?_
+  rw [Finset.card_product, Int.card_Ico]
+  refine Nat.mul_le_mul_right _ ?_
+  omega
+
+/-- From each site outside a cylinder the vertical line that leads away from the level stays outside
+the cylinder, and the ground state does not change on it. -/
+theorem escapes_cylinder (Q : Finset (Site k)) (p q : ℕ) :
+    Escapes (ground k) (cylinder Q p q) := by
+  intro x hx
+  refine ⟨0, ?_⟩
+  have ht : ∀ n : ℤ, (Fin.tail (x + (Pi.single 0 n : Site (k + 1))) : Site k) = Fin.tail x := by
+    intro n
+    funext i
+    exact add_single_ne x (Fin.succ_ne_zero i) n
+  rcases lt_or_ge (x 0) 0 with h | h
+  · right
+    intro n
+    have e := add_single_same x 0 (-(n : ℤ))
+    constructor
+    · intro hy
+      have h' := mem_cylinder.1 hy
+      rw [e, ht] at h'
+      obtain ⟨⟨h₁, h₂⟩, h₃⟩ := h'
+      exact hx (mem_cylinder.2 ⟨⟨by omega, by omega⟩, h₃⟩)
+    · have h₁ : x 0 + -(n : ℤ) < 0 := by omega
+      unfold ground
+      rw [e, if_pos h₁, if_pos h]
+  · left
+    intro n
+    have e := add_single_same x 0 (n : ℤ)
+    constructor
+    · intro hy
+      have h' := mem_cylinder.1 hy
+      rw [e, ht] at h'
+      obtain ⟨⟨h₁, h₂⟩, h₃⟩ := h'
+      exact hx (mem_cylinder.2 ⟨⟨by omega, by omega⟩, h₃⟩)
+    · have h₁ : ¬ x 0 + (n : ℤ) < 0 := by omega
+      have h₂ : ¬ x 0 < 0 := by omega
+      unfold ground
+      rw [e, if_neg h₁, if_neg h₂]
 
 open scoped Classical in
 /-- The interfaces in `Λ`: the configurations without bubbles. -/

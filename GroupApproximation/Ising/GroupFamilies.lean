@@ -42,19 +42,6 @@ structure IsAllowed (Q : Finset (Site k)) (M : ℕ) (G : Finset (Walls.Cell k �
 
 /-! ## 1. The groups of an interface are allowed -/
 
-theorem mem_cylinder {p q : ℕ} {y : Site (k + 1)} :
-    y ∈ cylinder Q p q ↔ (-(p : ℤ) ≤ y 0 ∧ y 0 < q) ∧ (Fin.tail y : Site k) ∈ Q := by
-  unfold cylinder
-  rw [Finset.mem_image]
-  constructor
-  · rintro ⟨⟨z, x⟩, h, e⟩
-    obtain ⟨h₁, h₂⟩ := Finset.mem_product.1 h
-    rw [← e]
-    exact ⟨Finset.mem_Ico.1 h₁, h₂⟩
-  · rintro ⟨h₁, h₂⟩
-    exact ⟨(y 0, Fin.tail y), Finset.mem_product.2 ⟨Finset.mem_Ico.2 h₁, h₂⟩,
-      Fin.cons_self_tail y⟩
-
 theorem flat_of_mem_capped (hU : U ∈ capped M (cylinder Q H H)) :
     U ∈ flatInterfaces (cylinder Q H H) :=
   (Finset.mem_filter.1 hU).1

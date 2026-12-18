@@ -10,8 +10,8 @@ consists of `G` alone, except over the irregular cells of `G`.  Here it is shown
 situation described by `SweepPaths.Setting`.
 
 * `signs`: the columns of `Ising/Walls/Defs`, with values in `ZMod 2`.
-* `rise G`, `covered G`, `nearCells G`, `irregular G`: the height of the group over each cell, the
-  cells over which it changes the ground state, the cells near its walls, its irregular cells.
+* `rise G`, `covered G`, `irregular G`: the height of the group over each cell, the cells over which
+  it changes the ground state, its irregular cells.
 * `around_group`: **around each vertex either all cells are near the group, or all of them are
   regular and the height of the group is constant.**
 * `floorOf`: the height of the floor on which the group stands.
@@ -25,7 +25,7 @@ namespace ColdIsing.GroupSetting
 
 open Walls (Cell Col Piece Facts Regular bad near vset dir height shift facts_of_two_le)
 open Walls.Compose (height_flat isConfig_compose compose_congr)
-open Groups (Separate IsGroup plaqs root mem_support)
+open Groups (Separate IsGroup plaqs root mem_support nearCells)
 open Contours (Site spins bd ind NoBubble)
 open Frame (ground columns wallsOf groupsOf remove flatInterfaces columns_remove eq_of_remove_eq
   mem_groupsOf walls_of_interface)
@@ -77,11 +77,6 @@ variable {k : ℕ} {F G : Finset (Cell k → Col)}
 /-- The height of the group over each cell. -/
 noncomputable def rise (G : Finset (Cell k → Col)) (x : Site k) : ℤ :=
   height (Groups.conf G x)
-
-open scoped Classical in
-/-- The cells near the walls of the group. -/
-noncomputable def nearCells (G : Finset (Cell k → Col)) : Finset (Site k) :=
-  G.biUnion Groups.support
 
 theorem mem_nearCells (hG : Separate G) {x : Site k} :
     x ∈ nearCells G ↔ ∃ b ∈ G, x ∈ near (bad b) := by

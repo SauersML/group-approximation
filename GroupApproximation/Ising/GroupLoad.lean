@@ -28,9 +28,10 @@ open Walls.Compose (platesOver flatCount jumps over_cell over_face over_compose 
   finite_jumps bad_const notMem_base isConfig_compose)
 open Contours (Site)
 open Frame (wallsOf groupsOf)
-open GroupSetting (signs rise nearCells)
+open Groups (nearCells)
+open GroupSetting (signs rise)
 open GroupGas (pieces sum_flatCount sum_over_le)
-open TypicalInterfaces (IsTypical seen seenBound cellsNear)
+open TypicalInterfaces (IsTypical seen seenBound)
 
 /-! ## 1. The area and the plaquettes over the pieces -/
 
@@ -302,9 +303,6 @@ section Bound
 
 variable {k : ℕ} {U : Finset (Site (k + 1))} {G : Finset (Cell k → Col)}
 
-theorem nearCells_eq (G : Finset (Cell k → Col)) : nearCells G = cellsNear G :=
-  rfl
-
 theorem seenBound_nonneg (k : ℕ) : 0 ≤ seenBound k := by
   have h := (TypicalInterfaces.nearBound_spec k).1
   unfold seenBound
@@ -317,8 +315,7 @@ theorem seen_near_le (hG : G ∈ groupsOf U) {m r s : ℝ} {𝒥 : Finset (Finse
     (W : Finset (Cell k)) : seen U (nearCells G ∪ J) W ≤
       seenBound k * ((nearCells G).card + s) + seenBound k * (I.card + s) := by
   refine (seen_union_le _ _ _).trans (add_le_add ?_ ?_)
-  · rw [nearCells_eq]
-    exact hT.seen_near_le G hG W
+  · exact hT.seen_near_le G hG W
   · exact (seen_subset hJI W).trans (hT.seen_le I hI W)
 
 open scoped Classical in

@@ -33,6 +33,7 @@ namespace ColdIsing.TypicalInterfaces
 
 open Frame
 open Contours (Site)
+open Groups (nearCells)
 
 variable {k L H M : ℕ} {Q : Finset (Site k)} {U V : Finset (Site (k + 1))}
   {G : Finset (Walls.Cell k → Walls.Col)}
@@ -44,10 +45,6 @@ For the cell `u`, a cell `v` counts with the weight `exp (-dist u v)`, multiplie
 number of plaquettes of walls over `v` or next to it. -/
 noncomputable def seen (U : Finset (Site (k + 1))) (J W : Finset (Walls.Cell k)) : ℝ :=
   ∑ u ∈ J, ∑ v ∈ W, (1 + (Groups.load Groups.plaqs (wallsOf U) v : ℝ)) * Real.exp (-dist u v)
-
-/-- The cells near the walls of a group. -/
-noncomputable def cellsNear (G : Finset (Walls.Cell k → Walls.Col)) : Finset (Walls.Cell k) :=
-  G.biUnion Groups.support
 
 /-- A bound for the sum of `exp (-dist u v)` over the cells `v`. -/
 noncomputable def nearBound (k : ℕ) : ℝ :=
@@ -68,7 +65,7 @@ structure IsTypical (m r s : ℝ) (𝒥 : Finset (Finset (Walls.Cell k)))
     ∑ G ∈ (groupsOf U).filter (fun G ↦ Groups.GroupAround G u), (groupExcess G : ℝ) ≤ r
   seen_le : ∀ J ∈ 𝒥, ∀ W, seen U J W ≤ seenBound k * (J.card + s)
   seen_near_le : ∀ G ∈ groupsOf U, ∀ W,
-    seen U (cellsNear G) W ≤ seenBound k * ((cellsNear G).card + s)
+    seen U (nearCells G) W ≤ seenBound k * ((nearCells G).card + s)
 
 open scoped Classical in
 /-- The typical interfaces in `Λ`, with the sizes that are used for a base in a box of side `L`. -/
@@ -515,11 +512,11 @@ theorem seen_le_load (hk : 2 ≤ k) (hS : Sizes k L H M Q) (hU : U ∈ capped M 
   exact h₁
 
 theorem support_eq (hk : 2 ≤ k) (hS : Sizes k L H M Q) (hG : IsAllowed Q M G) :
-    (cappedSetting hk hS).support G = cellsNear G := by
+    (cappedSetting hk hS).support G = nearCells G := by
   ext v
   have h₁ : v ∈ (cappedSetting hk hS).support G ↔
       v ∈ wideBox k L ∧ Groups.load Groups.plaqs G v ≠ 0 := Finset.mem_filter
-  have h₂ : v ∈ cellsNear G ↔ ∃ b ∈ G, v ∈ Groups.support b := Finset.mem_biUnion
+  have h₂ : v ∈ nearCells G ↔ ∃ b ∈ G, v ∈ Groups.support b := Finset.mem_biUnion
   rw [h₁, h₂]
   constructor
   · rintro ⟨-, h⟩

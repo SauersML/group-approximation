@@ -21,6 +21,7 @@ bad pieces that have a common vertex with the cell `u`.  Two walls are close if 
 * `exists_card_groups_le`, `exists_sum_groups_le`: the number and the total weight of the groups
   near a given cell.
 * `groupsIn`, `GroupAround`: the groups of a finite set of walls, and those around a given cell.
+* `nearCells`: the cells near the walls of a group.
 
 Walls and their groups go back to R. Dobrushin (1972).
 -/
@@ -151,6 +152,10 @@ noncomputable def support (b : Cell k → Col) : Finset (Cell k) :=
 theorem mem_support {b : Cell k → Col} (hb : IsConfig 0 b) {u : Cell k} :
     u ∈ support b ↔ u ∈ near (bad b) := by
   rw [support, dif_pos (ncard_near_le (finite_bad hb)).1, Set.Finite.mem_toFinset]
+
+/-- The cells near the walls of a group. -/
+noncomputable def nearCells (G : Finset (Cell k → Col)) : Finset (Cell k) :=
+  G.biUnion support
 
 theorem chain_plaqs (P : Facts k) {b : Cell k → Col} (hb : IsStandard b) (u v : Cell k)
     (hu : plaqs b u ≠ 0) (hv : plaqs b v ≠ 0) :

@@ -345,18 +345,6 @@ section Flat
 
 variable {k : ℕ}
 
-theorem mem_cylinder {B : Finset (Site k)} {p q : ℕ} {x : Site (k + 1)} :
-    x ∈ Frame.cylinder B p q ↔ (-(p : ℤ) ≤ x 0 ∧ x 0 < q) ∧ (Fin.tail x : Site k) ∈ B := by
-  unfold Frame.cylinder
-  rw [Finset.mem_image]
-  constructor
-  · rintro ⟨y, hy, rfl⟩
-    have h := Finset.mem_product.1 hy
-    exact ⟨Finset.mem_Ico.1 h.1, h.2⟩
-  · rintro ⟨h, h'⟩
-    exact ⟨(x 0, Fin.tail x), Finset.mem_product.2 ⟨Finset.mem_Ico.2 h, h'⟩,
-      Fin.cons_self_tail x⟩
-
 /-- If the sites of `U` are within `s` of the level, the plaquettes are within `s + 1` of it. -/
 theorem height_visible {s : ℕ} {Λ U : Finset (Site (k + 1))} (hs : ∀ x ∈ U, |x 0| ≤ (s : ℤ))
     {p : Bond (k + 1)} (hp : p ∈ visible Λ (spins (Frame.ground k) U)) :
@@ -422,7 +410,7 @@ theorem exists_massOf_and_loss_le (hk : 1 ≤ k) : ∃ c : ℝ, 0 < c ∧
     have h₃ : (r : ℝ) + 1 ≤ (H : ℝ) := h₁.trans hRH
     exact_mod_cast h₃
   refine h (B := (↑B : Set (Site k))) (ℓ := 0) (r := r) (s := (s : ℤ) + 1) (T := (T : ℤ)) hβ
-    hD.escapes hU hW hsh (fun x hx ↦ Finset.mem_coe.2 (mem_cylinder.1 (hD.inside hx)).2) ?_ hg
+    hD.escapes hU hW hsh (fun x hx ↦ Finset.mem_coe.2 (Frame.mem_cylinder.1 (hD.inside hx)).2) ?_ hg
     (fun p hp ↦ height_visible hs₀ hp) (fun p hp ↦ height_visible hs hp) (by omega) (by omega)
     hcost
   intro x hx hxr
@@ -430,7 +418,7 @@ theorem exists_massOf_and_loss_le (hk : 1 ≤ k) : ∃ c : ℝ, 0 < c ∧
   have h₃ := abs_le.1 hxr
   have h₄ : -(r : ℝ) ≤ ((x 0 : ℤ) : ℝ) := by exact_mod_cast h₃.1
   have h₅ : ((x 0 : ℤ) : ℝ) ≤ (r : ℝ) := by exact_mod_cast h₃.2
-  exact hD.free x (mem_cylinder.2 ⟨⟨by omega, by omega⟩, Finset.mem_coe.1 hx⟩) (by linarith)
+  exact hD.free x (Frame.mem_cylinder.2 ⟨⟨by omega, by omega⟩, Finset.mem_coe.1 hx⟩) (by linarith)
     (by linarith)
 
 end Flat

@@ -35,12 +35,12 @@ open Walls (Cell Col Piece IsColumn IsConfig IsInterface IsStandard Regular bad 
   facts_of_two_le)
 open Walls.Compose (platesOver height_flat isColumn_flat compose_eq_ground isConfig_compose
   near_of_irregular exists_near)
-open Groups (Separate GroupAround IsStd plaqs root)
+open Groups (Separate GroupAround IsStd plaqs root nearCells)
 open Contours (Site spins bd ind cost)
 open Frame (ground columns wallsOf groupsOf groupExcess remove flatInterfaces capped cylinder InSlab
   Sizes IsRegion IsAllowed Pairs LabelledPaths TypicalPaths AtScales RareGroups columns_remove
   mem_groupsOf walls_of_interface flat_of_mem_capped isAllowed_of_mem)
-open GroupSetting (signs rise nearCells covered irregular key)
+open GroupSetting (signs rise covered irregular key)
 open Stack (stack)
 open Slide (raised)
 open TypicalInterfaces (IsTypical typicalInterfaces seenBound mem_typicalInterfaces)

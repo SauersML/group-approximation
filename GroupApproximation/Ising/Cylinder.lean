@@ -51,7 +51,7 @@ theorem mem_low : U ∈ low Q H ↔ U ∈ flatInterfaces (cylinder Q H H) ∧
 theorem over_base (hU : U ∈ flatInterfaces (cylinder Q H H)) :
     ∀ x ∈ U, (Fin.tail x : Site k) ∈ Q := by
   rw [TrueLaw.flatInterfaces_eq] at hU
-  exact fun x hx ↦ (TrueLaw.mem_cylinder.1 ((TrueLaw.mem_interfaces.1 hU).1 hx)).2.2
+  exact fun x hx ↦ (mem_cylinder.1 ((TrueLaw.mem_interfaces.1 hU).1 hx)).2
 
 theorem inSlab_low (hk : 2 ≤ k) (hU : U ∈ low Q H) : InSlab ((H : ℝ) / 2 + 1) U := by
   obtain ⟨h₁, h₂⟩ := mem_low.1 hU
@@ -83,7 +83,7 @@ theorem remove_low (hk : 2 ≤ k) (hS : Sizes k L H M Q) (hU : U ∈ low Q H) (h
   refine mem_low.2 ⟨(mem_flatInterfaces hk).2 ⟨fun y hy ↦ ?_, hint⟩, by linarith⟩
   obtain ⟨h₁, h₂⟩ := heights_around hk hVV hy
   have h₃ := excessAround_le hk hVV (Fin.tail y)
-  exact TrueLaw.mem_cylinder.2 ⟨by omega, by omega, tail_mem hk hwalls hy⟩
+  exact mem_cylinder.2 ⟨⟨by omega, by omega⟩, tail_mem hk hwalls hy⟩
 
 open scoped Classical in
 /-- So the results of `Ising/Peel` apply. -/
@@ -128,7 +128,7 @@ theorem lawOf_high (hk : 2 ≤ k) (hS : Sizes k L H M Q) {β : ℝ}
   rw [← hd] at hβ
   have hβ' : 8 * d ≤ β := by linarith
   have h₁ := TrueLaw.lawOf_high_le (β := β) (show 2 ≤ k + 1 by omega)
-    (TrueLaw.escapes_cylinder Q H) (noBubble_ground hk) (by rw [← hd]; exact hβ') (H / 2 + 1)
+    (escapes_cylinder Q H H) (noBubble_ground hk) (by rw [← hd]; exact hβ') (H / 2 + 1)
   refine h₁.trans (Real.exp_le_exp.2 ?_)
   rw [← hd]
   -- the rim is small, since the base is not larger than the height
@@ -137,7 +137,7 @@ theorem lawOf_high (hk : 2 ≤ k) (hS : Sizes k L H M Q) {β : ℝ}
     have h₂ : R ≤ 8 * (k + 1) * Q.card := by
       rw [hR, ground_eq]
       refine TrueLaw.card_rim_le fun x z hx ↦ ?_
-      have h₃ := (TrueLaw.mem_cylinder.1 hx).2.2
+      have h₃ := (mem_cylinder.1 hx).2
       have e : (Fin.tail (Columns.site x z) : Site k) = x := Fin.tail_cons (α := fun _ ↦ ℤ) z x
       rw [e] at h₃
       exact h₃
@@ -174,7 +174,7 @@ theorem chance_le (hk : 2 ≤ k) (hS : Sizes k L H M Q) {β : ℝ}
         Real.exp (-(β * H / 8)) := by
   obtain ⟨C, hC⟩ : ∃ C, C = cylinder Q H H := ⟨_, rfl⟩
   have hhigh := lawOf_high hk hS hβ
-  have hesc := TrueLaw.escapes_cylinder Q H
+  have hesc := escapes_cylinder Q H H
   rw [← hC] at hhigh hesc ⊢
   have hlow : ∀ U, U ∈ low Q H ↔ U ∈ TrueLaw.interfaces (ground k) C ∧
       2 * ∑ G ∈ groupsOf U, groupExcess G ≤ (H : ℤ) := fun U ↦ by
@@ -206,7 +206,7 @@ theorem chance_le (hk : 2 ≤ k) (hS : Sizes k L H M Q) {β : ℝ}
 /-- The probabilities of these interfaces have a sum of at most one. -/
 theorem sum_low_le_one (hk : 2 ≤ k) (Q : Finset (Site k)) (H : ℕ) (β : ℝ) :
     ∑ U ∈ low Q H, Bubbles.massOf β (ground k) (cylinder Q H H) U ≤ 1 := by
-  rw [← TrueLaw.sum_law (show 2 ≤ k + 1 by omega) (TrueLaw.escapes_cylinder Q H)
+  rw [← TrueLaw.sum_law (show 2 ≤ k + 1 by omega) (escapes_cylinder Q H H)
     (cylinder Q H H) β, ← TrueLaw.flatInterfaces_eq]
   have hsub : low Q H ⊆ flatInterfaces (cylinder Q H H) := fun U hU ↦ (mem_low.1 hU).1
   have e : ∀ U ∈ low Q H, Bubbles.massOf β (ground k) (cylinder Q H H) U =

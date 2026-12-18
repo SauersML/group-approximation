@@ -41,14 +41,6 @@ theorem card_cube (k L : ℕ) : (cube k L).card = L ^ k := by
   rw [Fintype.card_piFinset, Finset.prod_const, Finset.card_univ, Fintype.card_fin, Int.card_Icc,
     add_sub_cancel_right, Int.toNat_natCast]
 
-theorem card_cylinder_le (Q : Finset (Site k)) (p q : ℕ) :
-    (cylinder Q p q).card ≤ (p + q) * Q.card := by
-  unfold cylinder
-  refine Finset.card_image_le.trans ?_
-  rw [Finset.card_product, Int.card_Ico]
-  refine Nat.mul_le_mul_right _ ?_
-  omega
-
 theorem isRegion_cylinder {R : ℝ} (hp : p ≤ H) (hq : q ≤ H) (hRp : R ≤ p) (hRq : R ≤ q) :
     IsRegion (cube k L) H R (cylinder (cube k L) p q) where
   inside := by

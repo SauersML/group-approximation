@@ -12,7 +12,6 @@ groups of walls can be removed one at a time.
 * `vari_le_of_close`: if two laws agree up to a factor on a set of large probability, then a
   variance under one of them is bounded by a variance under the other.
 * `vari_le_cut`: a function may be changed on a set of small probability.
-* `escapes_cylinder`: outside a cylinder a vertical line leads away from the level.
 * `vari_le_interfaces`: the variance is split as above.
 * `LawsAgree`: what is known about the laws of the interface.
 * `vari_le_of_pieces`: the variance of `f`, if the conditional mean relaxes.
@@ -174,55 +173,6 @@ end Laws
 section Interface
 
 variable {k : ℕ} {β : ℝ} {D : Finset (Site (k + 1))} {a b : ℝ}
-
-theorem mem_cylinder {Q : Finset (Site k)} {p q : ℕ} {x : Site (k + 1)} :
-    x ∈ cylinder Q p q ↔ (-(p : ℤ) ≤ x 0 ∧ x 0 < q) ∧ (Fin.tail x : Site k) ∈ Q := by
-  unfold cylinder
-  rw [Finset.mem_image]
-  constructor
-  · rintro ⟨y, hy, rfl⟩
-    have h := Finset.mem_product.1 hy
-    exact ⟨Finset.mem_Ico.1 h.1, h.2⟩
-  · rintro ⟨h, h'⟩
-    exact ⟨(x 0, Fin.tail x), Finset.mem_product.2 ⟨Finset.mem_Ico.2 h, h'⟩,
-      Fin.cons_self_tail x⟩
-
-/-- From each site outside a cylinder the vertical line that leads away from the level stays outside
-the cylinder, and the ground state does not change on it. -/
-theorem escapes_cylinder (Q : Finset (Site k)) (p q : ℕ) :
-    Escapes (ground k) (cylinder Q p q) := by
-  intro x hx
-  refine ⟨0, ?_⟩
-  have ht : ∀ n : ℤ, (Fin.tail (x + (Pi.single 0 n : Site (k + 1))) : Site k) = Fin.tail x := by
-    intro n
-    funext i
-    exact add_single_ne x (Fin.succ_ne_zero i) n
-  rcases lt_or_ge (x 0) 0 with h | h
-  · right
-    intro n
-    have e := add_single_same x 0 (-(n : ℤ))
-    constructor
-    · intro hy
-      have h' := mem_cylinder.1 hy
-      rw [e, ht] at h'
-      obtain ⟨⟨h₁, h₂⟩, h₃⟩ := h'
-      exact hx (mem_cylinder.2 ⟨⟨by omega, by omega⟩, h₃⟩)
-    · have h₁ : x 0 + -(n : ℤ) < 0 := by omega
-      unfold ground
-      rw [e, if_pos h₁, if_pos h]
-  · left
-    intro n
-    have e := add_single_same x 0 (n : ℤ)
-    constructor
-    · intro hy
-      have h' := mem_cylinder.1 hy
-      rw [e, ht] at h'
-      obtain ⟨⟨h₁, h₂⟩, h₃⟩ := h'
-      exact hx (mem_cylinder.2 ⟨⟨by omega, by omega⟩, h₃⟩)
-    · have h₁ : ¬ x 0 + (n : ℤ) < 0 := by omega
-      have h₂ : ¬ x 0 < 0 := by omega
-      unfold ground
-      rw [e, if_neg h₁, if_neg h₂]
 
 open scoped Classical in
 theorem mem_flatInterfaces {U : Finset (Site (k + 1))} :
