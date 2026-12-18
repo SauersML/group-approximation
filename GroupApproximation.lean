@@ -7933,7 +7933,15 @@ import GroupApproximation.Taut.Couplings.Statement
 import GroupApproximation.Taut.Couplings.Strict
 import GroupApproximation.Taut.Couplings.Suspend
 import GroupApproximation.Taut.Couplings.Unique
+import GroupApproximation.Taut.Deform.Bound
+import GroupApproximation.Taut.Deform.Degree
+import GroupApproximation.Taut.Deform.Equivariance
+import GroupApproximation.Taut.Deform.Isometry
+import GroupApproximation.Taut.Deform.Measurable
+import GroupApproximation.Taut.Deform.Natural
+import GroupApproximation.Taut.Deform.RoundTrip
 import GroupApproximation.Taut.Deform.Statement
+import GroupApproximation.Taut.Deform.Theorem
 import GroupApproximation.Taut.Det.Eigen
 import GroupApproximation.Taut.Det.Image
 import GroupApproximation.Taut.Det.Instances
