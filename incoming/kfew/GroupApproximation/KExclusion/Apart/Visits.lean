@@ -561,7 +561,7 @@ theorem Route.price_le_of_notMem (ha : 0 ≤ a) (hb : 0 ≤ b) (ρ : Route) {H :
     Price.price a b univ ω' ρ.m ρ.n ρ.x ρ.y ≤ ρ.price a b ω := by
   have h1 := price_le_runSpots ha hb ω' ρ.y (List.ofFn ρ.w) ρ.m ρ.x
   have h2 : pathPrice a b ω ρ.x ρ.toPiece.spots ρ.y = pathPrice a b ω' ρ.x ρ.toPiece.spots ρ.y :=
-    pathPrice_congr a b ω ρ.y _ (fun s hs ↦ hω _ (h s hs)) ρ.x
+    pathPrice_congr a b ρ.y _ (fun s hs ↦ hω _ (h s hs)) ρ.x
   have h3 : ρ.toPiece.spots = runSpots ρ.m (List.ofFn ρ.w) := ρ.spots_eq
   rw [List.length_ofFn, ← h3, ← h2] at h1
   exact h1.trans (ρ.price_toPiece_le a b ω)

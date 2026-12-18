@@ -135,7 +135,8 @@ theorem TypicalPrices.typicalNear_compl_le (H : TypicalPrices K p) (hf : Shape (
         linarith
       have g10 : (m, n, u, v) ∈ T ×ˢ Finset.range (2 * t + 1) ×ˢ U ×ˢ U :=
         Finset.mem_product.2 ⟨hTm m g1 (by linarith), Finset.mem_product.2
-          ⟨Finset.mem_range.2 (by omega), Finset.mem_product.2 ⟨hUm u g3, hUm v g4⟩⟩⟩
+          ⟨Finset.mem_range.2 (show n < 2 * t + 1 by omega),
+            Finset.mem_product.2 ⟨hUm u g3, hUm v g4⟩⟩⟩
       exact hno (Or.inl (Set.mem_iUnion₂.2
         ⟨(m, n, u, v), g10, (hF (m, n, u, v) ω).2 ⟨⟨hn, g6, g9⟩, not_le.1 g5⟩⟩))
     · by_contra g5

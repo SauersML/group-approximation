@@ -94,7 +94,6 @@ theorem blockLaw_not_typical_meeting_le (hp : 0 < p) (hpK : p < K) {l N T t w R 
     (ht1 : 1 ≤ t) (htR : t ≤ R) (hRN : T + R ≤ N) (htN : T + (2 * t + 1) ≤ N)
     (hQt : C₀ * Q ≤ t) (hw : M + 2 * K * t + 1 ≤ min (K - p) p * (w - t))
     (hY'X : Y' + l ≤ X) (hXX' : X + Y + w ≤ X') (hYS : Y ≤ S) (hYl : 2 * Y < l)
-    (he₂ : 0 ≤ e₂) (he₃ : 0 ≤ e₃)
     (h1 : blockLaw.real {ω | ¬ MeetsAt K p ω l N T} ≤ e₁)
     (h2 : ∀ (k : ℕ) (q : ℤ), blockLaw.real {ω | ¬ Stays K p ω k R (N - k - R) Y q} ≤ e₂)
     (h3 : ∀ (k : ℕ) (u : ℤ), blockLaw.real {ω | M ≤ heard ω u k (2 * t + 1)} ≤ e₃)
