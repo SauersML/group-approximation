@@ -12,12 +12,14 @@ if the time is large enough, depending on `l`, and the box is large enough, depe
 whole numbers are asked for as times; that is enough where this statement is used.
 
 In terms of the particles: the number of particles on `l` neighbouring places fluctuates at least
-almost like the number of heads in `l` throws of a coin.  The proof is to use the noise that fresh
-places bring in where two families of best ways meet.  It has to work for every density, also for
-one at which the flux might have a corner.
+almost like the number of heads in `l` throws of a coin.  The proof uses the noise that fresh places
+bring in where two families of best ways meet.  It is needed only for a density at which the flux
+has no derivative (`KExclusion/Reduce`).  All parts come together in `KExclusion/Whole/NoCorners`.
 
-The idea of the proof is close to S. Armstrong, hexagon:2612.02098 (14 December 2026), and to H.-G.
-Kwak and Y. Zong, for first passage percolation.
+*Credits.*  The plan, two families with a handicap and fresh randomness between them, is
+S. Armstrong's (hexagon:2612.02098, 14 December 2026), for first passage percolation.  Fresh
+randomness along the border between two pasts, with a handicap, is also in a text by H.-G. Kwak and
+Y. Zong (2026), for directed paths.
 -/
 
 set_option autoImplicit false
