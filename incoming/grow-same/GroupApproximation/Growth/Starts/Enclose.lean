@@ -200,7 +200,6 @@ theorem side_of (hfA : ∀ x, |f x| ≤ A * (1 + |x|)) (hφM : ∀ x y, |φ x - 
     Side A M D H ρ b K (fun t ↦ sgn s * f (sgn p * t)) (fun t ↦ φ (sgn p * t))
       (fun x ↦ sgn s * h (out p x)) (mark p K ρ) where
   F_le t ht := by
-    change |sgn s * f (sgn p * t)| ≤ A * (1 + t)
     have h1 := hfA (sgn p * t)
     rw [abs_sgn_mul, abs_of_nonneg ht] at h1
     rw [abs_sgn_mul]
@@ -215,13 +214,11 @@ theorem side_of (hfA : ∀ x, |f x| ≤ A * (1 + |x|)) (hφM : ∀ x y, |φ x - 
     rw [abs_sgn_mul, abs_of_nonneg ht] at h1
     exact h1
   k_near x hx := by
-    change |sgn s * (h (out p x) : ℝ) / ρ - sgn s * f (sgn p * (x / ρ ^ 2))| ≤ D
     have h1 := hh.near (out p x) (by rwa [abs_cast_out])
     rw [cast_out, mul_div_assoc] at h1
     rw [mul_div_assoc, ← mul_sub, abs_sgn_mul]
     exact h1
   k_le x := by
-    change |sgn s * (h (out p x) : ℝ)| ≤ A * ρ * (1 + x / ρ ^ 2)
     have h1 := hh.growth (out p x)
     rw [abs_cast_out] at h1
     rw [abs_sgn_mul]

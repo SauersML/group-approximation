@@ -1,4 +1,0 @@
-# single-imports, 2026-12-17T22:38Z: Trial of single Mathlib imports, lane single-imports
-GroupApproximation.Ising.PlusStartPower
-GroupApproximation.MarkovChain.Paths
-GroupApproximation.MarkovChain.Compare

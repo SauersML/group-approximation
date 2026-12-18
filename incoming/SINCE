@@ -4,9 +4,9 @@ taut-frame 2026-12-17T20:45Z
 strict-bars 2026-12-17T21:42Z
 taut-area 2026-12-17T21:42Z
 taut-sharp 2026-12-17T21:48Z
-grow-quiet-first 2026-12-18T01:11Z
-grow-starts-every 2026-12-18T01:11Z
 grow-same 2026-12-18T01:13Z
 grow-one-parameter 2026-12-18T01:17Z
-grow-law-apart 2026-12-18T01:17Z
 grow-line 2026-12-18T01:19Z
+strict-cover 2026-12-18T01:21Z
+grow-starts 2026-12-18T01:21Z
+grow-starts-every 2026-12-18T01:21Z
