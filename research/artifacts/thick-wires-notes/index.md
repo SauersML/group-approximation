@@ -31,7 +31,7 @@ The question page `bounded-couplings-allow-stationary-without-gibbs` gives most 
 
 **Three things to know.**
 - *Two counts.* The author counted the attempts in another way than the question page does. A number after "attempt" in these texts is mostly the author's own; the third column translates it. Where a text says "on the question page", the number is the one of the page. The records of the readers of the one-sheet page, and its status notes, say "28" for the blocks: that is C30, so attempt 22.
-- *Status.* Remarks like "read by nobody else" are from the time of writing. The question page says who has read what by now. What a program has measured about the middle half stands in attempt 23. That is newer than C23 and C44, which say that nodes of level 3 haven't been measured.
+- *Status.* Remarks like "read by nobody else" are from the time of writing. The question page says who has read what by now. What a program has measured about the middle half stands in attempt 23, and in C23 and C44.
 - *Programs.* The programs that the texts name aren't here. Those in Section 5 of C23 ran before the middle half was added.
 
 Three texts are quoted and not copied: C25 (walls are slow; the proof doesn't use it), C38 (attempt 33; what the proof uses of it is proved as Fact 1 on the facts page) and C41 (attempt 36; only C52 uses it).
