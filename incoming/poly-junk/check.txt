@@ -1,2 +1,0 @@
-# poly-junk, 2026-12-18T02:27Z: Every category without identities lies in one where all spheres can be filled
-GroupApproximation.StrictCat.Poly.Junk Simpson.NUCat.exists_junk

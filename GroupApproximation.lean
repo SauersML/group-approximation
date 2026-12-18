@@ -7858,6 +7858,7 @@ import GroupApproximation.StrictCat.Poly.Family
 import GroupApproximation.StrictCat.Poly.FibrantEM
 import GroupApproximation.StrictCat.Poly.Generated
 import GroupApproximation.StrictCat.Poly.HomOfCat
+import GroupApproximation.StrictCat.Poly.Junk
 import GroupApproximation.StrictCat.Poly.LeftAdjoint
 import GroupApproximation.StrictCat.Poly.NerveKeeps
 import GroupApproximation.StrictCat.Poly.OrientalsExist
