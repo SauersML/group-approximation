@@ -40,5 +40,7 @@ The second pair in the folder (exactly `T^(1/3)`), the pages quoted, and whether
 
 ## Names and versions on main
 
-- `k-exclusion-fluctuates-by-at-most-t-to-one-third`: sha256 `91b141c0ed880a57b89f86ccb4e03c48bf345e27be39a2b87747f4c4dc47355f`
+- `k-exclusion-fluctuates-by-at-most-t-to-one-third`: sha256 `47bb21348d5fb94d3326aece76623054374c5b8a09b3740d9030255d7d0efe0b`
 - `k-exclusion-fluctuates-by-at-most-t-to-one-third-proof`: sha256 `8c643fbc5cc5b6255d2b6904f132c9498f97268a792ad5327278b335d1a3b69a`
+
+On 18 December 2026 the claim page got sentences on simple exclusion, `K = 1`: part 1 in equilibrium, with common constants, is a theorem of Landon and Sosoe, for the rates `L > R >= 0`, so for jumps in one direction, too. These sentences were worded by this reviewer, who has read the statements of Theorems 2.3 to 2.5 of Landon and Sosoe, not the proofs. The question left open above under "Credit" is settled by this.
