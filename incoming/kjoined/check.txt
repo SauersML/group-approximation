@@ -1,0 +1,3 @@
+# kjoined, 2026-12-18T11:03Z: K-exclusion: the flux has no corners and no line segments
+GroupApproximation.KExclusion.Joined GroupApproximation.KExclusion.Price.fewContacts_of_corner GroupApproximation.KExclusion.Price.typicalMeeting_of_corner GroupApproximation.KExclusion.statement_of_gain
+GroupApproximation.KExclusion.Whole.NoCorners GroupApproximation.KExclusion.Whole.statement GroupApproximation.KExclusion.contDiffOn_flux

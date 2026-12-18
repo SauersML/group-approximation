@@ -11,7 +11,7 @@ mean square of the difference of their prices grows by at least `L ^ (-e)`.  Thi
 distances `l` between `L ^ e` and `L`, for each `e > 0` and each large `L`, and at all late times.
 
 It is what the noise from `m` fresh places gives where two families of best ways meet.
-`KExclusion/Price/Rows` derives from it that the rows are rough.
+`KExclusion/Price/RowsGrow` derives from it that the rows are rough.
 -/
 
 set_option autoImplicit false
