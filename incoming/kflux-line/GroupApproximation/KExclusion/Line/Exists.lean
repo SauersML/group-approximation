@@ -22,6 +22,7 @@ open scoped ENNReal NNReal
 namespace GroupApproximation.KExclusion
 
 open Growth.Line (Reading field poissonClock)
+open Growth.Neighbours (Sparse)
 
 /-! ### One clock -/
 
@@ -121,14 +122,29 @@ theorem ae_exists_silent (N : ℕ) {g : ℕ → ℤ} (hg : Function.Injective g)
 /-! ### Almost all readings -/
 
 /-- The rings in the list `(i, n)` lie between `n` and `n + 1`. -/
-theorem ae_ring_mem : ∀ᵐ ω ∂law, ∀ (e : ℤ × ℕ) (k : Fin (ω e).1),
-    (ω e).2 k ∈ Ioc (e.2 : ℝ) (e.2 + 1) := by
-  unfold law
+def Proper (ω : Clocks) : Prop :=
+  ∀ (e : ℤ × ℕ) (k : Fin (ω e).1), (ω e).2 k ∈ Ioc (e.2 : ℝ) (e.2 + 1)
+
+theorem ae_proper : ∀ᵐ ω ∂law, Proper ω := by
+  unfold law Proper
   rw [ae_all_iff]
   intro e
   exact Growth.Line.ae_forall_ring _ e (Q := fun t _ ↦ t ∈ Ioc (e.2 : ℝ) (e.2 + 1))
     (measurable_fst measurableSet_Ioc)
     ((ae_restrict_mem measurableSet_Ioc).mono fun _ ht ↦ ae_of_all _ fun _ ↦ ht)
+
+theorem Proper.lt {ω : Clocks} (hω : Proper ω) {i : ℤ} {n : ℕ} {k : Fin (ω (i, n)).1} {r : ℝ≥0}
+    (hk : (ω (i, n)).2 k = r) : (n : ℝ) < r := by
+  have h : (n : ℝ) < (ω (i, n)).2 k := (hω (i, n) k).1
+  rwa [hk] at h
+
+/-- A ring up to the time `N` is in one of the first `N` lists. -/
+theorem Proper.exists_lt {ω : Clocks} (hω : Proper ω) {i : ℤ} {r : ℝ≥0} (hr : RingsAt ω i r) {N : ℕ}
+    (hN : r ≤ N) : ∃ n, n < N ∧ ∃ k : Fin (ω (i, n)).1, (ω (i, n)).2 k = r := by
+  obtain ⟨n, k, hk⟩ := hr
+  have hN' : (r : ℝ) ≤ N := by exact_mod_cast hN
+  have h : (n : ℝ) < N := (hω.lt hk).trans_le hN'
+  exact ⟨n, by exact_mod_cast h, k, hk⟩
 
 /-- Almost all readings have the properties that are needed for exactly one course of events. -/
 theorem ae_sparse : ∀ᵐ ω ∂law, Sparse (RingsAt ω) := by
@@ -142,34 +158,22 @@ theorem ae_sparse : ∀ᵐ ω ∂law, Sparse (RingsAt ω) := by
     refine ae_exists_silent N (g := fun k : ℕ ↦ m + k) fun a b h ↦ ?_
     have h' : m + (a : ℤ) = m + (b : ℤ) := h
     omega
-  filter_upwards [ae_ring_mem, hl, hr] with ω h₁ h₂ h₃
-  have low : ∀ (i : ℤ) (n : ℕ) (k : Fin (ω (i, n)).1) (r : ℝ≥0), (ω (i, n)).2 k = r →
-      (n : ℝ) < r := by
-    intro i n k r hk
-    have h : (n : ℝ) < (ω (i, n)).2 k := (h₁ (i, n) k).1
-    rwa [hk] at h
-  -- a ring up to the time `N` is in one of the first `N` lists
-  have key : ∀ (i : ℤ) (r : ℝ≥0), RingsAt ω i r → ∀ N : ℕ, r ≤ N →
-      ∃ n, n < N ∧ ∃ k : Fin (ω (i, n)).1, (ω (i, n)).2 k = r := by
-    rintro i r ⟨n, k, hk⟩ N hN
-    have hN' : (r : ℝ) ≤ N := by exact_mod_cast hN
-    have h : (n : ℝ) < N := (low i n k r hk).trans_le hN'
-    exact ⟨n, by exact_mod_cast h, k, hk⟩
+  filter_upwards [ae_proper, hl, hr] with ω h₁ h₂ h₃
   have silent : ∀ (i : ℤ) (N : ℕ), Silent ω N i → ∀ r : ℝ≥0, r ≤ N → ¬ RingsAt ω i r := by
     intro i N hi r hr hr'
-    obtain ⟨n, hn, k, -⟩ := key i r hr' N hr
+    obtain ⟨n, hn, k, -⟩ := h₁.exists_lt hr' hr
     have h : (ω (i, n)).1 = 0 := hi n hn
     exact (Fin.cast h k).elim0
   refine ⟨?_, ?_, ?_, ?_⟩
   · rintro i r ⟨n, k, hk⟩
-    have h : (0 : ℝ) < r := lt_of_le_of_lt (Nat.cast_nonneg n) (low i n k r hk)
+    have h : (0 : ℝ) < r := lt_of_le_of_lt (Nat.cast_nonneg n) (h₁.lt hk)
     exact_mod_cast h
   · intro i t
     obtain ⟨N, hN⟩ := exists_nat_ge t
     refine ((Finset.range N).finite_toSet.biUnion fun n _ ↦
       finite_range fun k ↦ Real.toNNReal ((ω (i, n)).2 k)).subset ?_
     rintro r ⟨hr, hr'⟩
-    obtain ⟨n, hn, k, hk⟩ := key i r hr' N (hr.trans hN)
+    obtain ⟨n, hn, k, hk⟩ := h₁.exists_lt hr' (hr.trans hN)
     exact mem_biUnion (Finset.mem_coe.2 (Finset.mem_range.2 hn))
       ⟨k, (congrArg Real.toNNReal hk).trans Real.toNNReal_coe⟩
   · intro i t
