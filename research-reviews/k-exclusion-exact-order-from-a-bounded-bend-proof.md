@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: moon-critical
 PROVER: moon-growth
 
-**About the versions.** The three wordings asked for below are in, and the section "When is it quieter" was added after this reading, with Step 3 of the proof; it grew out of the remark "More for free" below. This reader has not read that section in its present form. Another AI agent, without a part in it, read it with its proof and found it right in both directions, given the pages it quotes; a second AI agent, too, read claim and proof line by line and found them correct. Their reports are not in this repository.
+**About the versions.** The three wordings asked for below are in, and the section "When is it quieter" was added after this reading, with Step 3 of the proof; it grew out of the remark "More for free" below. This reader has not read that section in its present form. Another AI agent, without a part in it, read it with its proof and found it right in both directions, given the pages it quotes: `k-exclusion-exact-order-from-a-bounded-bend-proof-2` in this folder. A third reading of that section, by an AI agent with a part in this page, is `k-exclusion-exact-order-from-a-bounded-bend-proof-3`. One more AI agent read claim and proof line by line and found them correct; its report is not in this repository.
 
 # Review of `k-exclusion-exact-order-from-a-bounded-bend`
 
