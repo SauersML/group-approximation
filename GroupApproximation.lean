@@ -8253,13 +8253,18 @@ import GroupApproximation.KExclusion.Numbers.Whole
 import GroupApproximation.KExclusion.Price.Boxes
 import GroupApproximation.KExclusion.Price.Cone
 import GroupApproximation.KExclusion.Price.Defs
+import GroupApproximation.KExclusion.Price.Ends
+import GroupApproximation.KExclusion.Price.Gap
+import GroupApproximation.KExclusion.Price.Least
 import GroupApproximation.KExclusion.Price.Moments
 import GroupApproximation.KExclusion.Price.Near
 import GroupApproximation.KExclusion.Price.Regions
 import GroupApproximation.KExclusion.Price.RoughRows
 import GroupApproximation.KExclusion.Price.Rule
 import GroupApproximation.KExclusion.Price.Scale
+import GroupApproximation.KExclusion.Price.SizeUp
 import GroupApproximation.KExclusion.Price.Sums
+import GroupApproximation.KExclusion.Price.Tail
 import GroupApproximation.KExclusion.Price.Units
 import GroupApproximation.KExclusion.Price.Ways
 import GroupApproximation.KExclusion.Rough
@@ -8267,6 +8272,7 @@ import GroupApproximation.KExclusion.RoundOne
 import GroupApproximation.KExclusion.RoundTwo
 import GroupApproximation.KExclusion.Rule
 import GroupApproximation.KExclusion.Speed
+import GroupApproximation.KExclusion.SpeedEnds
 import GroupApproximation.KExclusion.SpeedUpper
 import GroupApproximation.KExclusion.Statement
 import GroupApproximation.KExclusion.StatementTests
