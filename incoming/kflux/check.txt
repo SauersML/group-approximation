@@ -1,0 +1,2 @@
+# kflux, 2026-12-18T02:56Z: K-exclusion: definition of the flux, and the statement that it is strictly concave
+GroupApproximation.KExclusion.StatementTests GroupApproximation.KExclusion.evenly_evenStart GroupApproximation.KExclusion.evenStart_le GroupApproximation.KExclusion.load_moved
