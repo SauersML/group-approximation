@@ -1,4 +1,4 @@
-# taut-simplex-plane, 2026-12-18T03:15Z: Rigidity: an equivariant map with integrable minors for every space with motions, with the Cayley hyperbolic plane
+# taut-simplex-plane, 2026-12-18T03:23Z: Rigidity: an equivariant map with integrable minors for every space with motions, with the Cayley hyperbolic plane
 GroupApproximation.Taut.Simplex.Profile GroupApproximation.Taut.Simplex.Pairing.le_second_profile
 GroupApproximation.Taut.Simplex.Energy GroupApproximation.Taut.Simplex.exists_local_solution
 GroupApproximation.Taut.Simplex.Estimate GroupApproximation.Taut.Simplex.nonempty_centreMap

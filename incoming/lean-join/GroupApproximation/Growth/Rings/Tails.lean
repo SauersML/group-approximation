@@ -13,7 +13,8 @@ the mean `T`, or smaller ones:
 
 * `semi_exp_le`: the mean of `exp (θ * f)` is at most `exp (θ * m + T * (exp θ - 1 - θ))`, for every
   real number `θ`.
-* `semi_abs_pow_le`: for `T ≥ 1` the mean of `|f - m| ^ n` is at most `2 * e * n ! * √T ^ n`.
+* `semi_abs_pow_le`: if `T ≤ S` and `S ≥ 1`, then the mean of `|f - m| ^ n` is at most
+  `2 * e * n ! * √S ^ n`.
 
 The proof differentiates the mean at the time `s` of `exp (θ * semi (T - s) f)`.
 -/
@@ -220,32 +221,31 @@ theorem tame_of_abs_le (hg : R.Tame g) (h : ∀ y, |f y| ≤ g y) : R.Tame f := 
   obtain ⟨C, B, hC, hB, h1⟩ := hg x
   exact ⟨C, B, hC, hB, fun l ↦ (h _).trans ((le_abs_self _).trans (h1 l))⟩
 
-/-- **Moments under small influences.**  From the time one on, the deviation from the mean has at
-most the size of the square root of the time. -/
-theorem semi_abs_pow_le (hR : R.Nonneg) {T : ℝ} (hT : 1 ≤ T) (hf : R.Tame f)
-    (h : ∀ r, 0 ≤ r → r ≤ T → R.SmallRaise (R.semi r f)) (n : ℕ) (x : Ω) :
-    R.semi T (fun y ↦ |f y - R.semi T f x| ^ n) x ≤
-      2 * Real.exp 1 * (n ! : ℝ) * Real.sqrt T ^ n := by
-  have hT0 : 0 ≤ T := zero_le_one.trans hT
-  obtain ⟨m, hm⟩ : ∃ m, m = R.semi T f x := ⟨_, rfl⟩
-  obtain ⟨b, hb⟩ : ∃ b, b = Real.sqrt T := ⟨_, rfl⟩
+/-- **Moments under small influences.**  Up to any time `S ≥ 1`, the deviation from the mean has at
+most the size of the square root of `S`. -/
+theorem semi_abs_pow_le (hR : R.Nonneg) {t S : ℝ} (ht : 0 ≤ t) (htS : t ≤ S) (hS : 1 ≤ S)
+    (hf : R.Tame f) (h : ∀ r, 0 ≤ r → r ≤ t → R.SmallRaise (R.semi r f)) (n : ℕ) (x : Ω) :
+    R.semi t (fun y ↦ |f y - R.semi t f x| ^ n) x ≤
+      2 * Real.exp 1 * (n ! : ℝ) * Real.sqrt S ^ n := by
+  obtain ⟨m, hm⟩ : ∃ m, m = R.semi t f x := ⟨_, rfl⟩
+  obtain ⟨b, hb⟩ : ∃ b, b = Real.sqrt S := ⟨_, rfl⟩
   have hb1 : 1 ≤ b := by
     rw [hb]
-    exact Real.one_le_sqrt.2 hT
+    exact Real.one_le_sqrt.2 hS
   have hb0 : 0 < b := zero_lt_one.trans_le hb1
-  have hbT : b ^ 2 = T := by
+  have hbS : b ^ 2 = S := by
     rw [hb]
-    exact Real.sq_sqrt hT0
+    exact Real.sq_sqrt (ht.trans htS)
   rw [← hm, ← hb]
-  -- both exponential moments with the exponent `1 / √T`
+  -- both exponential moments with the exponent `1 / √S`
   have hE : ∀ θ : ℝ, |θ| = b⁻¹ → R.Tame (fun y ↦ Real.exp (θ * f y)) ∧
-      Real.exp (-(θ * m)) * R.semi T (fun y ↦ Real.exp (θ * f y)) x ≤ Real.exp 1 := by
+      Real.exp (-(θ * m)) * R.semi t (fun y ↦ Real.exp (θ * f y)) x ≤ Real.exp 1 := by
     intro θ hθ
     constructor
-    · have h1 := EvenlyTame.tame (evenlyTame_exp hf h θ T)
-        (pure_le_nhdsWithin (right_mem_Icc.2 hT0))
+    · have h1 := EvenlyTame.tame (evenlyTame_exp hf h θ t)
+        (pure_le_nhdsWithin (right_mem_Icc.2 ht))
       simpa only [sub_self, semi_zero hf] using h1
-    · have h1 := mul_le_mul_of_nonneg_left (semi_exp_le hR hT0 hf h θ x)
+    · have h1 := mul_le_mul_of_nonneg_left (semi_exp_le hR ht hf h θ x)
         (Real.exp_pos (-(θ * m))).le
       refine h1.trans ?_
       rw [← Real.exp_add, ← hm]
@@ -254,9 +254,10 @@ theorem semi_abs_pow_le (hR : R.Nonneg) {T : ℝ} (hT : 1 ≤ T) (hf : R.Tame f)
         rw [hθ]
         exact inv_le_one_of_one_le₀ hb1
       have h3 := (abs_le.1 (Real.abs_exp_sub_one_sub_id_le h2)).2
-      have h4 : T * θ ^ 2 = 1 := by
-        rw [← sq_abs, hθ, ← hbT, ← mul_pow, mul_inv_cancel₀ hb0.ne', one_pow]
-      have h5 := mul_le_mul_of_nonneg_left h3 hT0
+      have h4 : S * θ ^ 2 = 1 := by
+        rw [← sq_abs, hθ, ← hbS, ← mul_pow, mul_inv_cancel₀ hb0.ne', one_pow]
+      have h5 := (mul_le_mul_of_nonneg_left h3 ht).trans
+        (mul_le_mul_of_nonneg_right htS (sq_nonneg θ))
       rw [h4] at h5
       linarith
   obtain ⟨t1, e1⟩ := hE b⁻¹ (abs_of_pos (inv_pos.2 hb0))
@@ -289,15 +290,15 @@ theorem semi_abs_pow_le (hR : R.Nonneg) {T : ℝ} (hT : 1 ≤ T) (hf : R.Tame f)
       field_simp
     rw [h7]
     exact mul_le_mul_of_nonneg_left (h2.trans h3) (by positivity)
-  have h2 := semi_le_semi hR hT0 (tame_of_abs_le t3 fun y ↦ by
+  have h2 := semi_le_semi hR ht (tame_of_abs_le t3 fun y ↦ by
     rw [abs_of_nonneg (pow_nonneg (abs_nonneg _) n)]
     exact h1 y) t3 h1 x
   rw [Variance.semi_mul_left, Variance.semi_add_fun
     (Variance.tame_mul_left t1 _) (Variance.tame_mul_left t2 _), Variance.semi_mul_left,
     Variance.semi_mul_left] at h2
   refine h2.trans ?_
-  calc (n ! : ℝ) * b ^ n * (Real.exp (-(b⁻¹ * m)) * R.semi T (fun y ↦ Real.exp (b⁻¹ * f y)) x +
-        Real.exp (-(-b⁻¹ * m)) * R.semi T (fun y ↦ Real.exp (-b⁻¹ * f y)) x)
+  calc (n ! : ℝ) * b ^ n * (Real.exp (-(b⁻¹ * m)) * R.semi t (fun y ↦ Real.exp (b⁻¹ * f y)) x +
+        Real.exp (-(-b⁻¹ * m)) * R.semi t (fun y ↦ Real.exp (-b⁻¹ * f y)) x)
       ≤ (n ! : ℝ) * b ^ n * (Real.exp 1 + Real.exp 1) :=
         mul_le_mul_of_nonneg_left (add_le_add e1 e2) (by positivity)
     _ = 2 * Real.exp 1 * (n ! : ℝ) * b ^ n := by ring

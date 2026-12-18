@@ -15,7 +15,7 @@ particular for the Cayley hyperbolic plane (`exists_integrable_family_cayley`).
 set_option autoImplicit false
 
 open MeasureTheory Metric Set
-open scoped RealInnerProductSpace ContDiff
+open scoped RealInnerProductSpace
 
 namespace GroupApproximation.Taut.Simplex
 
@@ -40,6 +40,7 @@ theorem form_le (x z : E) : M.form (M.φ x) (M.φ z) ≤ ‖x‖ ^ 2 * ‖z‖ ^
   rw [h2, M.norm_sq_eq x, M.norm_sq_eq z]
   nlinarith [sq_nonneg (‖(M.φ x).1‖ * ‖(M.φ z).2‖ - ‖(M.φ x).2‖ * ‖(M.φ z).1‖)]
 
+open scoped ContDiff in
 theorem contDiff_form : ContDiff ℝ ∞ fun q : E × E => M.form (M.φ q.1) (M.φ q.2) := by
   refine contDiff_iff_contDiffAt.2 fun q => ?_
   have h1 : ContDiffAt ℝ ∞ (fun q : E × E => M.φ q.1) q :=
@@ -56,7 +57,6 @@ noncomputable def planePairing : Pairing E where
   absSq x z := M.form (M.φ x) (M.φ z)
   contDiff_absSq := contDiff_form M
   absSq_smul t x z := by
-    change M.form (M.φ (t • x)) (M.φ z) = t ^ 2 * M.form (M.φ x) (M.φ z)
     rw [map_smul, M.form_smul_left]
   inner_sq_le := M.inner_sq_le_form
   absSq_le := form_le M
@@ -91,8 +91,10 @@ noncomputable def toCentre (y : E) : isometries M where
     { toFun := fun z => ofPt (M.mot (pt y) (pt z))
       invFun := fun z => ofPt (M.mot (M.mot (pt y) 0) (pt z))
       left_inv := fun z => by
+        change ofPt (M.mot (M.mot (pt y) 0) (pt (ofPt (M.mot (pt y) (pt z))))) = z
         rw [pt_ofPt (norm_mot_pt_lt y z), mot_inv_mot (norm_pt_lt y) (norm_pt_lt z).le, ofPt_pt]
       right_inv := fun z => by
+        change ofPt (M.mot (pt y) (pt (ofPt (M.mot (M.mot (pt y) 0) (pt z))))) = z
         rw [pt_ofPt (norm_mot_lt (norm_mot_zero (norm_pt_lt y)) (norm_pt_lt z)),
           mot_mot_inv (norm_pt_lt y) (norm_pt_lt z).le, ofPt_pt] }
   property a b := by
@@ -116,6 +118,7 @@ theorem exists_pt_eq_mot [FiniteDimensional ℝ E] {f : E → E}
   rw [← h1, mot_inv_mot (norm_pt_lt (f 0)) (norm_pt_lt (f z)).le]
 
 variable (M) in
+open scoped ContDiff in
 /-- The isometries of the plane are `Motions` of the ball. -/
 noncomputable def planeMotions [FiniteDimensional ℝ E] :
     Motions (planePairing M) (isometries M) where
@@ -140,7 +143,6 @@ noncomputable def planeMotions [FiniteDimensional ℝ E] :
       exact (ContDiffAt.comp (g := M.mot (M.mot (pt ((g : Equiv.Perm E) 0)) 0)) (f := B) x
         (contDiffAt_mot_right h0 h2) B.contDiff.contDiffAt).contDiffWithinAt
     refine h1.congr fun x hx => ?_
-    change pt ((g : Equiv.Perm E) (ofPt x)) = _
     rw [hB, pt_ofPt (mem_ball_zero_iff.1 hx)]
   coshSq_act g x hx z hz := by
     have h1 : (planePairing M).coshSq x z = Real.cosh (M.dst (ofPt x) (ofPt z)) ^ 2 := by
@@ -152,7 +154,6 @@ noncomputable def planeMotions [FiniteDimensional ℝ E] :
     rw [h1, coshSq_plane, h2]
   transitive x hx := by
     refine ⟨toCentre (ofPt x), ?_⟩
-    change pt ((toCentre (M := M) (ofPt x) : Equiv.Perm E) (ofPt x)) = 0
     rw [pt_toCentre, pt_ofPt (mem_ball_zero_iff.1 hx), mot_self (mem_ball_zero_iff.1 hx)]
 
 /-! ### The theorem -/
@@ -209,7 +210,7 @@ theorem exists_integrable_family_cayley [MeasurableSpace Tangent] [BorelSpace Ta
       ∀ k ≤ Module.finrank ℝ Tangent,
         Integrable (fun p : Ω × Tangent => minorNorm k (frameDeriv cayleyPlane.L (S p.1) p.2))
           ((m.prod cayleyPlane.vol).restrict (X ×ˢ D)) :=
-  exists_integrable_family_plane (M := cayleyModel) cayleyPlane (fun y => coe_frEquiv y) hd hΓ hc
-    hint i hDm hDc
+  exists_integrable_family_plane (M := cayleyModel) cayleyPlane
+    (fun y => coe_frEquiv (M := cayleyModel) y) hd hΓ hc hint i hDm hDc
 
 end GroupApproximation.Taut.Simplex

@@ -92,7 +92,6 @@ open scoped ContDiff in
 /-- In the chart the derivative in the frames is the derivative after two motions. -/
 theorem frameDeriv_chartS {L : V → V ≃L[ℝ] V} {y : V} {g k : G} (hg : A.act g (pt y) = 0)
     (hLg : (L y : V →L[ℝ] V) = fderiv ℝ (fun z => A.act g (pt z)) y)
-    (hk : A.act k (c.S ζ (pt y)) = 0)
     (hLk : (L (chartS c ζ y) : V →L[ℝ] V) =
       fderiv ℝ (fun z => A.act k (pt z)) (chartS c ζ y)) :
     frameDeriv L (chartS c ζ) y = centredDeriv A (c.S ζ) g k := by
@@ -349,7 +348,7 @@ theorem exists_integrable_family_of_motions [FiniteDimensional ℝ V] [Measurabl
     · obtain ⟨g, hg, hLg⟩ := hL p.2
       obtain ⟨g', hg', hLg'⟩ := hL (chartS c (family A j i X p.1) p.2)
       rw [pt_chartS c (hζ p.1)] at hg'
-      rw [frameDeriv_chartS c (hζ p.1) hg hLg hg' hLg']
+      rw [frameDeriv_chartS c (hζ p.1) hg hLg hLg']
       have h1 := hE (family A j i X p.1) (hζ p.1) (pt p.2) (hDr _ hp.2) g g' hg hg' k hk0 hk
       refine h1.trans ?_
       have h2 : ∑ γ ∈ E, ∑ γ' ∈ E,

@@ -1,0 +1,3 @@
+# line-neighbours, 2026-12-18T03:23Z: Rules with neighbours on the line: sparse rings determine the path, and it is measurable
+GroupApproximation.Growth.Neighbours.Path GroupApproximation.Growth.Neighbours.existsUnique_follows GroupApproximation.Growth.Neighbours.eventually_course_only GroupApproximation.Growth.Neighbours.Follows.le_ncard
+GroupApproximation.Growth.Neighbours.Measurable GroupApproximation.Growth.Neighbours.aemeasurable_course
