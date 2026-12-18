@@ -1,2 +1,4 @@
-# kflux-facts, 2026-12-18T08:35Z: K-exclusion: a best way that turns at a good place waits before the turn; so fresh silent places near the first meeting of two families make rows rougher
-GroupApproximation.KExclusion.Price.Detour GroupApproximation.KExclusion.Price.Shape.turn GroupApproximation.KExclusion.Price.exists_detour GroupApproximation.KExclusion.Price.exists_slow
+# kflux-facts, 2026-12-18T08:50Z: K-exclusion: a best way that turns at a good place waits before the turn; so fresh silent places near the first meeting of two families make rows rougher
+GroupApproximation.KExclusion.Price.Turning GroupApproximation.KExclusion.Price.Shape.turn GroupApproximation.KExclusion.Price.exists_turning GroupApproximation.KExclusion.Price.exists_slow
+GroupApproximation.KExclusion.Noisy.Segments GroupApproximation.KExclusion.Noisy.segmented_listed GroupApproximation.KExclusion.Noisy.quiet_listed
+GroupApproximation.KExclusion.Noisy.Pathwise GroupApproximation.KExclusion.Noisy.exists_gain

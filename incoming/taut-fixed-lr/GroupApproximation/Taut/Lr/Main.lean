@@ -127,7 +127,7 @@ theorem hasDerivAt_integral_weight (hs : 0 ≤ s) (hu : Continuous u) {v : V ℍ
     rw [mul_one, mul_one]
     exact h3
   have h3 := (pack m (ENNReal.ofReal (s + 2))).hasFDerivAt.comp_hasDerivAt (0 : ℝ) h2
-  have h4 := (isGrowth_weight hs).hasDerivAt_integral (by linarith)
+  have h4 := (isGrowth_weight (F := Vec n H) hs).hasDerivAt_integral (by linarith)
     (β := fun t => pack m _ (first hb (jet μ hu (g * rot v hv t)),
       second hb (jet μ hu (g * rot v hv t)) q i p)) h3
   have h5 : g * rot v hv 0 = g := by rw [rot_zero, mul_one]
@@ -137,7 +137,7 @@ theorem hasDerivAt_integral_weight (hs : 0 ≤ s) (hu : Continuous u) {v : V ℍ
 theorem continuous_integral_weight (hs : 0 ≤ s) (hu : Continuous u) (q : ℍ[ℝ]) (i : Fin n)
     (p : Fin 4) : Continuous fun g => ∫ x, weight s (pack m _ (first hb (jet μ hu g),
       second hb (jet μ hu g) q i p) x) ∂m :=
-  ((isGrowth_weight hs).continuous_integral (by linarith)).comp
+  ((isGrowth_weight (F := Vec n H) hs).continuous_integral (by linarith)).comp
     ((pack m (ENNReal.ofReal (s + 2))).continuous.comp (Continuous.prodMk
       (continuous_pi fun _ => continuous_jet hu _) (continuous_pi fun _ => continuous_jet hu _)))
 
@@ -194,7 +194,7 @@ theorem setIntegral_flux (hs : 0 ≤ s) (hπ : ∀ γ f, ∀ᵐ x ∂m, ‖π γ
   · exact integral_weight_smul s (L := (π γ).toLinearEquiv.toLinearMap) (hπ γ)
       (fun k => jet_smul hu hi (integral_fn_op μ _ _ _) γ g)
       fun k => jet_smul hu hi (integral_fn_op μ _ _ _) γ g
-  · exact (isGrowth_weight hs).norm_integral_deriv_le (by linarith)
+  · exact (isGrowth_weight (F := Vec n H) hs).norm_integral_deriv_le (by linarith)
       ((hR g).trans (le_max_left _ _)) ((hR' g).trans (le_max_right _ _))
 
 /-- **A harmonic equivariant function has no derivatives.** -/
@@ -219,6 +219,7 @@ theorem first_eq_zero (hn : 2 ≤ n) (hs0 : 0 < s) (hs : s ^ 2 * (n + 2) < 8 * (
     exact Finset.sum_eq_zero fun p _ => (hf q i p).2
   obtain ⟨i1, i2⟩ := integral_combination (h1 1) (h1 qi) (h1 qj) (h1 qk) κ (3 * n) (n + 2)
   rw [h2, h2, h2, h2] at i2
+  simp only [mul_zero, add_zero, sub_zero] at i2
   have h0 : 0 < s + 2 := by linarith
   have hc : Continuous fun g => first hb (jet μ hu g) k := continuous_jet hu _
   have h3 := setIntegral_mono_on ((integrableOn_domain D hD
@@ -254,6 +255,7 @@ theorem exists_fixed_point {n : ℕ} (hn : 2 ≤ n) {Γ : Subgroup (hypGroup ℍ
     (hπ : ∀ γ f, ∀ᵐ x ∂m, ‖π γ f x‖ = ‖f (γ⁻¹ • x)‖) (a : Γ → Lp H (ENNReal.ofReal r) m)
     (ha : ∀ γ δ, a (γ * δ) = π γ (a δ) + a γ) :
     ∃ f : Lp H (ENNReal.ofReal r) m, ∀ γ, π γ f + a γ = f := by
+  obtain ⟨s, rfl⟩ : ∃ s, r = s + 2 := ⟨r - 2, (sub_add_cancel r 2).symm⟩
   letI : MeasurableSpace (hypGroup ℍ[ℝ] n) := borel _
   haveI : BorelSpace (hypGroup ℍ[ℝ] n) := ⟨rfl⟩
   obtain ⟨μ, hμ⟩ : ∃ μ : Measure (hypGroup ℍ[ℝ] n), μ.IsHaarMeasure := ⟨Measure.haar, inferInstance⟩
@@ -271,12 +273,12 @@ theorem exists_fixed_point {n : ℕ} (hn : 2 ≤ n) {Γ : Subgroup (hypGroup ℍ
   have hp := continuous_fn (base (n := n) hb)
   have hpc := hasCompactSupport_fn (base (n := n) hb)
   obtain ⟨c, -, hc1, hc⟩ := hcon _ hp hpc h0 h1 hpos
-  have hr0 : 0 < r := two_pos.trans hr
-  have hr1 : 1 ≤ r := one_le_two.trans hr.le
-  have hcr : ∀ u : hypGroup ℍ[ℝ] n → Lp H (ENNReal.ofReal r) m, Continuous u →
+  have hr0 : 0 < s + 2 := two_pos.trans hr
+  have hr1 : 1 ≤ s + 2 := one_le_two.trans hr.le
+  have hcr : ∀ u : hypGroup ℍ[ℝ] n → Lp H (ENNReal.ofReal (s + 2)) m, Continuous u →
       (∀ (γ : Γ) (g : hypGroup ℍ[ℝ] n), u (γ • g) = π γ (u g)) →
-        ∫ g in D.carrier, ‖conv μ (fn (base hb)) u g‖ ^ r ∂μ ≤
-          c * ∫ g in D.carrier, ‖u g‖ ^ r ∂μ := fun u hu hi =>
+        ∫ g in D.carrier, ‖conv μ (fn (base hb)) u g‖ ^ (s + 2) ∂μ ≤
+          c * ∫ g in D.carrier, ‖u g‖ ^ (s + 2) ∂μ := fun u hu hi =>
     setIntegral_rpow_conv_le D hD hr0 hr.le hp hpc h0 h1 (π := fun γ F => koopman Γ m γ F)
       (fun Φ hΦ hΦi => hc (Lp ℝ 2 m) (koopman Γ m) (fun F hF => koopman_eq_zero hX hF) Φ hΦ hΦi)
       hu fun γ g => power_eq_koopman hr0 γ (by
@@ -303,7 +305,6 @@ theorem exists_fixed_point {n : ℕ} (hn : 2 ≤ n) {Γ : Subgroup (hypGroup ℍ
     have h4 := mul_pos (sub_pos.2 hc1) (not_le.1 h3)
     linarith
   -- it is constant
-  obtain ⟨s, rfl⟩ : ∃ s, r = s + 2 := ⟨r - 2, (sub_add_cancel r 2).symm⟩
   have hs0 : 0 < s := by linarith
   have hs : s ^ 2 * (n + 2) < 8 * (n - 1) * (1 + s) := by
     have e1 : s + 2 - 2 = s := by ring

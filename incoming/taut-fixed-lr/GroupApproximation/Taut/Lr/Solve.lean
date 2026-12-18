@@ -207,12 +207,14 @@ theorem exists_start (hd : DiscreteTopology Γ) (D : Domain μ Γ) (hD : IsCompa
       fun γ => by rw [hb, smul_add, map_smul]
     have h4 : (Function.support fun γ : Γ => π δ (χ (γ • g) • b γ⁻¹)).Finite :=
       (hs g).subset fun γ hγ h => hγ (by
+        have h' : χ (γ • g) = 0 := h
         change π δ (χ (γ • g) • b γ⁻¹) = 0
-        rw [h, zero_smul, map_zero])
+        rw [h', zero_smul, map_zero])
     have h5 : (Function.support fun γ : Γ => χ (γ • g) • b δ).Finite :=
       (hs g).subset fun γ hγ h => hγ (by
+        have h' : χ (γ • g) = 0 := h
         change χ (γ • g) • b δ = 0
-        rw [h, zero_smul])
+        rw [h', zero_smul])
     have h6 : π δ (∑ᶠ γ : Γ, χ (γ • g) • b γ⁻¹) = ∑ᶠ γ : Γ, π δ (χ (γ • g) • b γ⁻¹) :=
       (π δ).toLinearEquiv.toAddEquiv.map_finsum _
     change ∑ᶠ γ : Γ, χ (γ • δ • g) • b γ⁻¹ = π δ (∑ᶠ γ : Γ, χ (γ • g) • b γ⁻¹) + b δ
@@ -329,7 +331,7 @@ theorem exists_conv_eq [Countable Γ] (hd : DiscreteTopology Γ) (D : Domain μ 
   have hbd : ∀ j g, ‖e j g‖ ≤ K * s ^ j := fun j g => by
     rcases j with _ | j
     · rw [pow_zero, mul_one, hK]
-      exact (hC₀ g).trans (le_add_of_nonneg_right (by positivity))
+      exact (hC₀ g).trans (le_add_of_nonneg_right (div_nonneg (mul_nonneg hC0 hVA) hs0.le))
     · rw [hes]
       calc ‖conv μ p (e j) g‖ ≤ conv μ p (fun x => ‖e j x‖) g :=
             norm_conv_le_conv hp hc h0 (hec j) g
@@ -337,8 +339,8 @@ theorem exists_conv_eq [Countable Γ] (hd : DiscreteTopology Γ) (D : Domain μ 
             hC _ (hec j).norm (fun _ => norm_nonneg _) (hen j) g
         _ ≤ C * ((V + A) * s ^ j) := mul_le_mul_of_nonneg_left (hint j) hC0
         _ = C * (V + A) / s * s ^ (j + 1) := by
-            rw [pow_succ]
-            field_simp
+            rw [pow_succ', div_mul_eq_mul_div, eq_div_iff hs0.ne']
+            ring
         _ ≤ K * s ^ (j + 1) := by
             rw [hK]
             exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hC₀') (pow_pos hs0 _).le
@@ -361,6 +363,7 @@ theorem exists_conv_eq [Countable Γ] (hd : DiscreteTopology Γ) (D : Domain μ 
       rw [conv_tsum hp hc hec hsum hbd]
       simp only [hes]
     have h3 := (hsg g).tsum_eq_zero_add
+    change conv μ p (fun x => u₀ x + ∑' j, e j x) g = u₀ g + ∑' j, e j g
     rw [h1, h2, h3, he0]
     abel
 

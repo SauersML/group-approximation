@@ -112,7 +112,7 @@ def flux (q : ℍ[ℝ]) (i : Fin n) (p : Fin 4) : ℝ := ∫ x, fluxAt hb J q i 
 
 theorem integrable_fluxAt (hs0 : 0 ≤ s) (q : ℍ[ℝ]) (i : Fin n) (p : Fin 4) :
     Integrable (fluxAt hb J q i p) m :=
-  (isGrowth_weight hs0).integrable_deriv (by linarith) _ _
+  (isGrowth_weight (F := Vec n H) hs0).integrable_deriv (by linarith) _ _
 
 theorem integrable_sum_fluxAt (hs0 : 0 ≤ s) (q : ℍ[ℝ]) :
     Integrable (fun x => ∑ i, ∑ p, fluxAt hb J q i p x) m :=
@@ -137,10 +137,10 @@ theorem exists_ae_rate :
   have hh : ∀ i j, ∃ h : X → ℍ[ℝ] →ₗ[ℝ] ℍ[ℝ] →ₗ[ℝ] H, ∀ y z, ∀ᵐ x ∂m,
       J (op i y (op j z (base hb))) x = h x y z := fun i j =>
     exists_ae_bilinear (LinearMap.mk₂ ℝ (fun y z => J (op i y (op j z (base hb))))
-      (fun y y' z => by rw [map_add, LinearMap.add_apply, map_add])
-      (fun c y z => by rw [map_smul, LinearMap.smul_apply, map_smul])
-      (fun y z z' => by rw [map_add, LinearMap.add_apply, map_add, map_add])
-      (fun c y z => by rw [map_smul, LinearMap.smul_apply, map_smul, map_smul]))
+      (fun y y' z => by simp only [map_add, LinearMap.add_apply])
+      (fun c y z => by simp only [map_smul, LinearMap.smul_apply])
+      (fun y z z' => by simp only [map_add, LinearMap.add_apply])
+      (fun c y z => by simp only [map_smul, LinearMap.smul_apply]))
   choose B hB using hB
   choose h hh using hh
   have e1 : ∀ᵐ x ∂m, ∀ k : Fin n × Fin 4, first hb J k x = B k.1 x (qu k.2) :=
@@ -202,11 +202,13 @@ theorem exists_flux_le (hn : 2 ≤ n) (hs0 : 0 < s)
       with x a0 a1 a2 a3 a4 c1 c2 c3 c4
     have hg : (WithLp.toLp 2 fun k => first hb J k x : Vec n H) = gradVec (B x) :=
       congrArg (WithLp.toLp 2) (funext a0)
+    have hg' : ∀ c : ℝ, c • (WithLp.toLp 2 fun k => first hb J k x : Vec n H) =
+        c • gradVec (B x) := fun c => by rw [hg]
     have h1 := hκ (h x) (B x) (fun q i p => WithLp.toLp 2 fun k => third hb J q i p k x)
-      ((sum_sum_toLp c1).trans (congrArg _ hg)) fun q hq => by
+      ((sum_sum_toLp c1).trans (hg' _)) fun q hq => by
         rcases hq with rfl | rfl | rfl
-        exacts [(sum_sum_toLp c2).trans (congrArg _ hg), (sum_sum_toLp c3).trans (congrArg _ hg),
-          (sum_sum_toLp c4).trans (congrArg _ hg)]
+        exacts [(sum_sum_toLp c2).trans (hg' _), (sum_sum_toLp c3).trans (hg' _),
+          (sum_sum_toLp c4).trans (hg' _)]
     simp only [a1, a2, a3, a4]
     refine (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (norm_nonneg _) ?_ h0.le)
       (by positivity)).trans h1
