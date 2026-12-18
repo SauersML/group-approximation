@@ -133,7 +133,7 @@ Three wordings are better changed, and none touches the mathematics: "its formul
 
 ## Names and versions on main
 
-- `blocked-jumps-have-exponent-one-third`: sha256 `05a65b8a9293a562a1290d9390a4c0d5cc54b5f85deb25d6a964de3baac8b1af`
+- `blocked-jumps-have-exponent-one-third`: sha256 `3a286e20affc2f42b844495db95cce02a717a5737567076c32a87ad86bb38609`
 - `blocked-jumps-have-exponent-one-third-proof`: sha256 `60bffaa0e7823decdf6869c8a30809284f7e1c51f5d297d71ccda982519e7bc9`
 
 The version before the last credits: 9b74ce3ef66eaf779da8587d7ab6b47436ad7f572d2c8df20b2b36955b318430
@@ -158,3 +158,5 @@ First version:
 * `blocked-jumps-have-exponent-one-third-proof`: c596c514100f31c310fab4ad207dc3d789fbc092933761b169e7a07c3add7748
 
 Read along: `blocked-jumps-fluctuate-by-at-most-one-third` 9ace651fe90d7ebca494f7447be9f95ea435628ad8ee327646ecf2af7c620f1a, its proof 57cefb4f3d06c76a745b3ab4e89be8a70d50b8ef643159612a0b66251b07494d
+
+Later on 17 December 2026 three wordings on the claim page `blocked-jumps-have-exponent-one-third` were changed (the origin of the rule and of its formula, and that no exact formula with jumps back is known to the author). The statement and the proof are the same.
