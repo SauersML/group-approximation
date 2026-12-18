@@ -271,10 +271,8 @@ theorem not_straight (K : ℕ) {d c L : ℝ} (hd : 0 < d) (hL : 0 < L) (hc : d �
       have h8 : (C₁ + 1) * x ^ 31 = C₁ * x ^ 31 + x ^ 31 := by ring
       have h9 : 0 ≤ x ^ 31 := by positivity
       constructor
-      · change 0 ≤ lineMean K (x ^ 60) v - x ^ 60 * speed K v
-        linarith
-      · change lineMean K (x ^ 60) v - x ^ 60 * speed K v ≤ _
-        rw [h8]
+      · linarith
+      · rw [h8]
         linarith) hl (by linarith)
   have hu3 : ∀ v, v = u ∨ v = u - lam ∨ v = u + lam → |v - c| ≤ L - L / 16 := by
     intro v hv

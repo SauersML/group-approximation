@@ -80,8 +80,6 @@ theorem det_twist_ne_zero {v₀ v : V} (h0 : v₀ ≠ 0) (hv : v ≠ 0) : (A.twi
   rw [A.star_injective h0 h1, norm_zero] at h2
   exact (mul_ne_zero (norm_ne_zero_iff.2 hk0) (norm_ne_zero_iff.2 hv)) h2.symm
 
-variable [FiniteDimensional ℝ W]
-
 theorem det_twist_pos (hV : 1 < finrank ℝ V) {v₀ v : V} (h0 : ‖v₀‖ = 1) (hv : v ≠ 0) :
     0 < (A.twist v₀ v).det := by
   have h0' : v₀ ≠ 0 := norm_ne_zero_iff.1 (by rw [h0]; exact one_ne_zero)
@@ -129,7 +127,7 @@ theorem det_mul_det_pos (hV : 1 < finrank ℝ V) {f : W →ₗ[ℝ] W} {g : V �
     rw [← h3]
     ring
   rw [h6]
-  exact mul_pos h5 (pow_pos_of_ne_zero hf)
+  exact mul_pos h5 (sq_pos_of_ne_zero hf)
 
 end Comp
 

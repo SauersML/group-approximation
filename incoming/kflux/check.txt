@@ -1,4 +1,4 @@
-# kflux, 2026-12-18T06:30Z: K-exclusion: the whole argument for the strictly concave flux, after the first log
+# kflux, 2026-12-18T06:45Z: K-exclusion: the flux exists as a limit and is strictly concave (whole argument, strict build)
 GroupApproximation.KExclusion.Sums GroupApproximation.KExclusion.sum_le_of_two_sides GroupApproximation.KExclusion.card_le_of_between
 GroupApproximation.KExclusion.Choice GroupApproximation.KExclusion.exists_small_bend
 GroupApproximation.KExclusion.Jensen GroupApproximation.KExclusion.meanHeight_add_le
