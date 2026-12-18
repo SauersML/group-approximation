@@ -1,4 +1,4 @@
-# lean-poly, 2026-12-18T01:52Z: Polygraphs without identities: adding a cell over each arrow of a set, for all ends
+# lean-poly, 2026-12-18T01:54Z: Polygraphs without identities: adding a cell over each arrow of a set, for all ends
 GroupApproximation.StrictCat.Poly.Dim Simpson.InfCat.IsDim.nonUnital Simpson.NUCat.below_dim
 GroupApproximation.StrictCat.Poly.Chaotic Simpson.NUCat.chaoticEquiv Simpson.NUCat.exists_fills_chaotic Simpson.NUCat.toChaotic_injective
 GroupApproximation.StrictCat.Poly.Family Simpson.NUCat.Family.fills_of
@@ -8,9 +8,8 @@ GroupApproximation.StrictCat.Poly.Polygraph Simpson.NUCat.Cells.isPolygraph Simp
 GroupApproximation.StrictCat.Poly.PolyOf Simpson.NUCat.polyOf_isPolygraph Simpson.NUCat.polyTo_trivFib Simpson.NUCat.exists_polyGen
 GroupApproximation.StrictCat.Poly.Conjecture GeneralSimpson.Conjecture641IsFalse
 GroupApproximation.StrictCat.Poly.ConjectureTests GeneralSimpson.atom_triangle_tgt GeneralSimpson.isCell_atom_triangle GeneralSimpson.not_isPolygraph_of_two GeneralSimpson.isQuillenEquivalence_id
-GroupApproximation.StrictCat.Poly.Span Simpson.NUCat.Leaves.hom_ext Simpson.NUCat.Leaves.ev_cell
 GroupApproximation.StrictCat.Poly.Comparison GeneralSimpson.PositivePolygraphsAgree
 GroupApproximation.StrictCat.Poly.Bridge GeneralSimpson.NUCat.isPolygraph_toLib_iff
 GroupApproximation.StrictCat.Poly.Agree GeneralSimpson.positivePolygraphsAgree
-GroupApproximation.StrictCat.Poly.Realize Simpson.SSSet.realUnit_desc Simpson.SSSet.real_hom_ext Simpson.SSSet.toReal_atom
-GroupApproximation.StrictCat.Poly.RealizePoly Simpson.SSSet.isPolygraph_real Simpson.Polygraph.nerve_isRightAdjoint
+GroupApproximation.StrictCat.Poly.AtomsFree Simpson.DirCx.existsUnique_below
+GroupApproximation.StrictCat.Poly.PolyCat Simpson.Polygraph.AcyclicFib.fibrant Simpson.Polygraph.out_trivFib

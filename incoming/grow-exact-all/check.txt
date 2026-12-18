@@ -1,4 +1,4 @@
-# grow-exact-all, 2026-12-18T01:48Z: Growth: exclusion processes with different fixed parameters agree on the large scale
+# grow-exact-all, 2026-12-18T01:54Z: Growth: exclusion processes with different fixed parameters agree on the large scale
 GroupApproximation.Growth.Exact.BoxOrder GroupApproximation.Growth.Exact.boxOrder_of
 GroupApproximation.Growth.Exact.Main GroupApproximation.Growth.exclusions_agree GroupApproximation.Growth.weights_meet
 GroupApproximation.Growth.Exact.OnePoint GroupApproximation.Growth.Exact.onePointBound GroupApproximation.Growth.Exact.onePointDecides GroupApproximation.Growth.Exact.largeRateDecides

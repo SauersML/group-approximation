@@ -29,7 +29,7 @@ treated. `Conjecture641IsFalse` at the end says that it is false.
 
 ## Where this file differs from the print on purpose
 
-None of the comparisons in this list is proved here.
+The comparison in point 5 is proved, in the file `Agree.lean`. The others are not proved here.
 
 1. *Quillen equivalence* is condition (ii) of [W], Proposition 2.4.5, one of five that are proved
    equivalent there. The two classes of maps are defined, and the axioms of a weak model category
@@ -49,8 +49,8 @@ these localizations ([W], Proposition 2.4.5, (ii)). The maps that define fibrati
 the same fibrations as Henry's ([H], Lemmas 6.1.2 and 6.1.3). The orientals are Steiner's; that they
 are Street's is the remark in [H], 5.4.10. The inclusion is the functor that commutes with colimits
 and takes the `n`-simplex to the `n`-th oriental ([H], 5.4.10 and 6.3.4), so it is the left adjoint
-of the functor `R` below. With these cited results, `Conjecture641IsFalse` says that the inclusion of
-semi-simplicial sets into P+ belongs to a Quillen pair, but is not a left Quillen equivalence.
+of the functor `R` below. With these cited results, `Conjecture641IsFalse` says that the inclusion
+of semi-simplicial sets into P+ belongs to a Quillen pair, but is not a left Quillen equivalence.
 
 ## Related work
 
@@ -169,8 +169,8 @@ arrows of dimension at most `n` arise from those of dimension less than `n` by f
 
 [H], 2.2.4, adds the generators to categories with identities and asks that their ends have the full
 dimension ("positive"). Here this is done inside the categories without identities, where the ends
-always have the full dimension; [P], A.5, claims without proof that this is the same. Not proved
-here. -/
+always have the full dimension. [P], A.5, claims without proof that this is the same; `Agree.lean`
+proves it, for the definition with identities in `Comparison.lean`. -/
 def IsPolygraph (X : NUCat.{u}) (gen : X.carrier → Prop) : Prop :=
   ∀ (n : ℕ) (E : NUCat.{u}) (F : HomBelow X E n)
     (v : ∀ x, gen x → X.str.HasDim n x → E.carrier), (∀ x hx hd, F.Fits x (v x hx hd)) →
@@ -340,8 +340,8 @@ def incidence {n : ℕ} (s a : Finset (Fin (n + 1))) : ℤ :=
   ∑ v ∈ s with s.erase v = a, (-1) ^ (s.filter (· < v)).card
 
 /-- The tables that are arrows, [S], Definitions 2.6 and 2.8, for the chain complex of the
-`n`-simplex: in dimension 0 both halves have the sum 1, and the boundary of each half in dimension `d + 1` is the
-target half minus the source half in dimension `d`. -/
+`n`-simplex: in dimension 0 both halves have the sum 1, and the boundary of each half in dimension
+`d + 1` is the target half minus the source half in dimension `d`. -/
 structure IsCell {n : ℕ} (x : Table n) : Prop where
   empty : ∀ e, x e ∅ = 0
   aug : ∀ e, ∑ v, x e {v} = 1
@@ -361,8 +361,9 @@ def atom {n : ℕ} (s : Finset (Fin (n + 1))) : Table n := fun e a =>
 
 /-- **`O` is the functor of the orientals**, `[n] ↦ O_n`, as a functor to P+. By `c`, the arrows of
 `O_n` are the tables that satisfy `IsCell`, and source, target and composite are given by Steiner's
-formulas, [S], Definition 2.6; `comp` says `x #_k y = x + y - (target of x in dimension k)`. The generators are the atoms
-of the non-empty faces, and a face map takes the atom of a face to the atom of its image.
+formulas, [S], Definition 2.6; `comp` says `x #_k y = x + y - (target of x in dimension k)`. The
+generators are the atoms of the non-empty faces, and a face map takes the atom of a face to the atom
+of its image.
 
 This determines `O` up to a unique isomorphism. That Steiner's orientals are Street's is the remark
 in [H], 5.4.10, and [S], Example 3.8. Not proved here. -/
