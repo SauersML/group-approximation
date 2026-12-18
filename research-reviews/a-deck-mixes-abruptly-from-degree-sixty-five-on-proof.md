@@ -44,7 +44,9 @@ This reviewer had asked for a proof that covers every single degree up to 499, h
 
 ## Names and versions on main
 
-- `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`: sha256 `89d76ab8c2b3ff1c925e7ed4d14c3d0afae26bad890b9415509301e41e8702e4`
+- `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`: sha256 `58cec8ad562a5f99d7684c8a80b858d049ed355a0423ef2a60cec528d7253640`
 - `a-deck-mixes-abruptly-from-degree-sixty-five-on-proof`: sha256 `df634fbad17731d709e19c3df7ed42b58f13ea30eafc70594a1bcb414fdfd6a4`
 
 On 17 December 2026 the sentences on the claim page about the fixed degrees from 5 to 64 were changed, because they are settled on `a-full-deck-mixes-abruptly-on-ramanujan-graphs`. The hash above was renewed. No statement and no proof changed, and the readers did not read the new sentences.
+
+Late on 17 December 2026 only the sentence about the searches on the claim page `a-full-deck-mixes-abruptly-from-degree-sixty-five-on` was changed. Statement and proof are unchanged. This reviewer has not read the new sentence.

@@ -45,7 +45,7 @@ In [D] some repairs were proposed by this reviewer, and on both pages some wordi
 
 ## Names and versions on main
 
-- `a-full-deck-on-cubic-graphs-mixes-abruptly`: sha256 `239b9e91b6c863b4938541eb5dabfe484f75848917a8f38525248d2c6807e282`
+- `a-full-deck-on-cubic-graphs-mixes-abruptly`: sha256 `fd783e3062bb16c22cad6864df373567b89118806e4be5bd6b4299c48ac5f06b`
 - `a-full-deck-on-cubic-graphs-mixes-abruptly-proof`: sha256 `f214dbab69f53ffe243bcad748f20821dff3a8cb7f957877e7b57eb853fe6a7c`
 
 Later on 17 December 2026 `a-full-deck-on-cubic-graphs-mixes-abruptly` got a pointer to `a-full-deck-mixes-abruptly-from-degree-sixty-five-on`, where the full deck is settled in total variation from degree 65 on, and now says that the degrees from 4 to 64 are open. The reader has not read these lines. No statement and no step of a proof changed.
@@ -53,3 +53,5 @@ Later on 17 December 2026 `a-full-deck-on-cubic-graphs-mixes-abruptly` got a poi
 Then, also on 17 December 2026, `a-full-deck-on-cubic-graphs-mixes-abruptly` got a pointer to `a-full-deck-on-4-regular-graphs-mixes-abruptly`, where the full deck is settled in total variation for degree 4, and now says that the degrees from 5 to 64 are open. The reader has not read these lines. No statement and no step of a proof changed.
 
 On 17 December 2026 the sentences on the claim page about the fixed degrees from 5 to 64 were changed, because they are settled on `a-full-deck-mixes-abruptly-on-ramanujan-graphs`. The hash above was renewed. No statement and no proof changed, and the readers did not read the new sentences.
+
+Late on 17 December 2026 only the sentence about the searches on the claim page `a-full-deck-on-cubic-graphs-mixes-abruptly` was changed. Statement and proof are unchanged. This reviewer has not read the new sentence.

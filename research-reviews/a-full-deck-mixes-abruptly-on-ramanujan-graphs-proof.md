@@ -65,5 +65,7 @@ This reviewer proposed the wording of two sentences (what is used of [F], sectio
 
 ## Names and versions on main
 
-- `a-full-deck-mixes-abruptly-on-ramanujan-graphs`: sha256 `ba883995bbf7570b8fd53472b6a704e526fd8e0c410bd57e1f25320a87cc7958`
+- `a-full-deck-mixes-abruptly-on-ramanujan-graphs`: sha256 `3c2a80a9ed3b1a4023ae37f01a8b1e799aa6da20455297723b75941d6d470630`
 - `a-full-deck-mixes-abruptly-on-ramanujan-graphs-proof`: sha256 `fea70dad234d9f6335cd8040be2524eb3034d07d80c30a2f91d8c3b5d088b022`
+
+Late on 17 December 2026 only the sentence about the searches on the claim page `a-full-deck-mixes-abruptly-on-ramanujan-graphs` was changed. Statement and proof are unchanged. This reviewer has not read the new sentence.
