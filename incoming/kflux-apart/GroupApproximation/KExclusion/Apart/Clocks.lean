@@ -18,6 +18,13 @@ are in the same class if the same listeners hear the clock then. The numbers of 
 are independent (`map_counts_field`), listeners who are never together use different classes, and so
 the inequality of van den Berg and Kesten applies (`infinitePi_apart_le`). For countably many
 listeners the event is an increasing union.
+
+Inequalities of this kind for Poisson processes are known: C. Bezuidenhout and G. Grimmett (1991),
+R. Roy and A. Sarkar (1992), and for all increasing events J. van den Berg, *A note on
+disjoint-occurrence inequalities for marked Poisson point processes*, J. Appl. Probab. 33 (1996),
+420-426. They cut the space into small cells and let the size of the cells tend to zero. Here the
+events are decreasing and of a special form, few rings in one of countably many given sets, and for
+them no limit of this kind is needed.
 -/
 
 open MeasureTheory Set

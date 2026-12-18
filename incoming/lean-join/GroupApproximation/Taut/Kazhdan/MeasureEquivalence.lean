@@ -12,9 +12,10 @@ set_option autoImplicit false
 If two countable groups have a coupling and one of them has Kazhdan's property (T), then so has the
 other one (`hasKazhdanPropertyT_of_isCoupling`, `MeasureEquivalent.hasKazhdanPropertyT`). This is a
 theorem of A. Furman, *Gromov's measure equivalence and rigidity of higher rank lattices*, Ann. of
-Math. 150 (1999). Nothing is assumed about the coupling, in particular not that it is ergodic.
-Since two lattices in the same unimodular group have a coupling, one of them has property (T) if and
-only if the other one has (`hasKazhdanPropertyT_iff_of_isLattice`).
+Math. 150 (1999), Corollary 1.4. Nothing is assumed about the coupling, in particular not that it is
+ergodic. Two lattices in the same unimodular group, locally compact and with a countable base, have
+a coupling. So one of them has property (T) if and only if the other one has
+(`hasKazhdanPropertyT_iff_of_isLattice`).
 
 ## The proof
 
@@ -24,6 +25,10 @@ constant function `v` little. By property (T) there is a vector close to it that
 map `g` on the coupling that is equivariant under `Q`, invariant under `L` and close to `v` on `D`,
 and so also on the domain `Y` of `L`. The integral of `g` over `Y` is fixed by `Q`, and it is not
 zero.
+
+This is not Furman's proof. Furman takes an ergodic coupling and a weakly mixing representation,
+which exists by a theorem of B. Bekka and A. Valette, and mentions a similar earlier statement of
+R. Zimmer.
 -/
 
 open MeasureTheory Set

@@ -4,8 +4,8 @@ import GroupApproximation.NeighbourRules.Plane
 # The lemma on loops: rings lower the integral along the shift
 
 Heights `h : ℤ → ℤ` are nondecreasing.  A ring at `k` replaces `h k` by
-`g (h (k - 1)) (h k) (h (k + 1))`, where the rule `g` keeps the order, commutes with constants, moves
-a place by at most `l`, and moves no place beyond its neighbours (`Rule`, `Rule.Within`).
+`g (h (k - 1)) (h k) (h (k + 1))`, where the rule `g` keeps the order, commutes with constants,
+moves a place by at most `R`, and moves no place beyond its neighbours (`Rule`, `Rule.Within`).
 
 The *shift* by `l` is a path of profiles: place after place from the left, the height at the place
 `r` goes from `h r` to `h (r + 1) + l` in unit steps (`shift`, `stage`).  Let `L` be the list of all
@@ -13,16 +13,18 @@ later rings, each with its own rule, and `Q` the profile that they make.  For pl
 nondecreasing `ψ` a step from `p` to `p'` on this path has the weight
 `(Q p' j - Q p j) * ψ (Q p j - Q p i)`, and `along` is the sum of the weights along the path.
 
-**The lemma** (`sum_along_ringAt_le`).  Sum over all places `k` the integral along the shift of the
-profile after a ring at `k`.  This is at most the sum over `k` of the integrals along the shift of
-`h`, if the ring at `k` is applied to every profile on the path.  For a single `k` this can fail.
+**The lemma** (`sum_along_ringAt_le`).  Let `R ≤ l + 1`.  Sum over all places `k` the integral along
+the shift of the profile after a ring at `k`.  This is at most the sum over `k` of the integrals
+along the shift of `h`, if the ring at `k` is applied to every profile on the path.
 
 *The sums are finite.*  `m` and `n` are places such that `Q p i` and `Q p j` depend only on the
 heights between them (`Sees`).  Such places exist for every list (`sees_of_length`).  Then all rings
 at `k ≤ m` and `n < k`, and all stages `r < m` and `n < r`, contribute the same on both sides.
 
-*The condition.*  `Rule.Within l` says that a ring moves a place by at most the constant `l` of the
-shift.  Nothing else is asked of `l`.
+*The condition.*  `R ≤ l + 1` is needed: for every `l ≥ 0` the lemma fails for a rule that moves a
+place by up to `l + 2` (file `Sharp`).  For real heights and integrals the condition would be
+`R ≤ l`; one unit is gained because the heights are whole and every step is weighed at its start.
+For `l < 0` the condition leaves only the ring that changes nothing.
 
 *Proof.*  Behind the ring, the ring at `k` on the path does what the ring at `k + 1` does before it
 (`stage_rung_of_gt`), so most stages cancel.  What is left sorts into planes, in which only the
@@ -225,13 +227,13 @@ theorem sum_gain {m t r : ℤ} (hmt : m ≤ t) :
 variable {F l}
 
 /-- **The plane `r`.** -/
-theorem stage_le (hF : Flow F) (hG : G.Within l) {r : ℤ} (h₁ : h r ≤ h (r + 1))
-    (h₂ : h (r + 1) ≤ h (r + 1 + 1)) :
+theorem stage_le (hF : Flow F) {R : ℤ} (hG : G.Within R) (hl : 0 ≤ l) (hR : R ≤ l + 1) {r : ℤ}
+    (h₁ : h r ≤ h (r + 1)) (h₂ : h (r + 1) ≤ h (r + 1 + 1)) :
     stage l F (G.ringAt (r + 1) h) r + stage l F (G.ringAt (r + 1) h) (r + 1) +
         stage l F h (r + 1) + edge G l F h r ≤
       stage l (rung G (r + 1) F) h r + stage l (rung G (r + 1) F) h (r + 1) +
         stage l (rung G r F) h (r + 1) + edge G l F h (r + 1) := by
-  have key := (hF.plane (shift l h r 0) r).one_loop hG h₁ h₂
+  have key := (hF.plane (shift l h r 0) r).one_loop hG hl hR h₁ h₂
   have e₁ : stage l F (G.ringAt (r + 1) h) r =
       ∑ x ∈ Ico (h r) (G.g (h r) (h (r + 1)) (h (r + 1 + 1)) + l),
         F (two (shift l h r 0) r x (G.g (h r) (h (r + 1)) (h (r + 1 + 1))))
@@ -293,7 +295,8 @@ variable {h}
 /-- **The lemma on loops with both ends.**  One ring at each place `k` with `m < k ≤ t`, and the
 stages `m ≤ r ≤ t`.  The first sum is what a ring at `m` would change; the two edges are what is
 open at the left and at the right end. -/
-theorem loops_ends (hF : Flow F) (hG : G.Within l) (hh : Monotone h) {m t : ℤ} (hmt : m ≤ t) :
+theorem loops_ends (hF : Flow F) {R : ℤ} (hG : G.Within R) (hl : 0 ≤ l) (hR : R ≤ l + 1)
+    (hh : Monotone h) {m t : ℤ} (hmt : m ≤ t) :
     ∑ r ∈ Ico (m + 1) (t + 1), (stage l F h r - stage l (rung G m F) h r) + edge G l F h m ≤
       ∑ k ∈ Ico (m + 1) (t + 1), ∑ r ∈ Ico m (t + 1), gain G l F h k r + edge G l F h t := by
   induction t, hmt using Int.leInduction with
@@ -311,7 +314,7 @@ theorem loops_ends (hF : Flow F) (hG : G.Within l) (hh : Monotone h) {m t : ℤ}
     have e₃ : ∑ r ∈ Ico m (t + 1 + 1), gain G l F h (t + 1) r =
         gain G l F h (t + 1) t + gain G l F h (t + 1) (t + 1) := by
       rw [sum_Ico_succ _ (show m ≤ t + 1 by omega), sum_Ico_succ _ ht, e₂, zero_add]
-    have e₄ := stage_le G h hF hG (hh (show t ≤ t + 1 by omega))
+    have e₄ := stage_le G h hF hG hl hR (hh (show t ≤ t + 1 by omega))
       (hh (show t + 1 ≤ t + 1 + 1 by omega))
     have e₅ : gain G l F h (t + 1) t =
       stage l (rung G (t + 1) F) h t - stage l F (G.ringAt (t + 1) h) t := rfl
@@ -354,13 +357,30 @@ theorem sees_of_length {L : List (Rule × ℤ)} {m n i : ℤ} (hm : m + L.length
 /-- **The lemma on loops.**  One ring lowers the integral along the shift, on the sum over all
 places where it can happen.  On the left the ring at `k` comes before the shift, on the right it
 comes after it, as the first one of the later rings. -/
-theorem sum_along_ringAt_le {G : Rule} {l : ℤ} (hG : G.Within l) (L : List (Rule × ℤ))
-    {ψ : ℤ → ℝ} (hψ : Monotone ψ) {i j : ℤ} (hij : i < j) {h : ℤ → ℤ} (hh : Monotone h) {m n : ℤ}
-    (hi : Sees L m n i) (hj : Sees L m n j) :
+theorem sum_along_ringAt_le {G : Rule} {R l : ℤ} (hG : G.Within R) (hR : R ≤ l + 1)
+    (L : List (Rule × ℤ)) {ψ : ℤ → ℝ} (hψ : Monotone ψ) {i j : ℤ} (hij : i < j) {h : ℤ → ℤ}
+    (hh : Monotone h) {m n : ℤ} (hi : Sees L m n i) (hj : Sees L m n j) :
     ∑ k ∈ Ioc m n, along l L ψ i j m n (G.ringAt k h) ≤
       ∑ k ∈ Ioc m n, along l ((G, k) :: L) ψ i j m n h := by
   rcases le_or_gt n m with hnm | hmn
   · rw [Finset.Ioc_eq_empty (not_lt.2 hnm), Finset.sum_empty, Finset.sum_empty]
+  rcases lt_or_ge l 0 with hl | hl
+  · -- then `R ≤ 0`, and the ring changes nothing
+    have g : ∀ a b c, G.g a b c = b := fun a b c ↦ by
+      have h₁ := hG.le_add a b c
+      have h₂ := hG.sub_le a b c
+      omega
+    have e : ∀ (k : ℤ) (p : ℤ → ℤ), G.ringAt k p = p := fun k p ↦ funext fun q ↦ by
+      by_cases hq : q = k
+      · rw [hq, G.ring_self, g]
+      · exact G.ring_ne hq p
+    have e' : ∀ k : ℤ, weightAfter ((G, k) :: L) ψ i j = weightAfter L ψ i j := fun k ↦ by
+      funext p p'
+      change weight ψ i j (rings L (G.ringAt k p)) (rings L (G.ringAt k p')) =
+        weight ψ i j (rings L p) (rings L p')
+      rw [e, e]
+    refine le_of_eq (Finset.sum_congr rfl fun k _ ↦ ?_)
+    rw [e, along, along, e']
   -- a step at a place that is not seen has no weight
   have zero : ∀ p p' : ℤ → ℤ, (∀ q, m < q → q < n → p q = p' q) → weightAfter L ψ i j p p' = 0 :=
     fun p p' hp ↦ weight_of_eq (hj p p' hp).symm
@@ -379,7 +399,7 @@ theorem sum_along_ringAt_le {G : Rule} {l : ℤ} (hG : G.Within l) (L : List (Ru
         hj _ _ (ring_m p')]
     refine Finset.sum_eq_zero fun r _ ↦ ?_
     rw [e, sub_self]
-  have key := loops_ends G (flow_weightAfter L hψ hij) hG hh hmn.le
+  have key := loops_ends G (flow_weightAfter L hψ hij) hG hl hR hh hmn.le
   have i₁ : Ico (m + 1) (n + 1) = Ioc m n := by
     ext x
     rw [Finset.mem_Ico, Finset.mem_Ioc]
@@ -395,11 +415,12 @@ theorem sum_along_ringAt_le {G : Rule} {l : ℤ} (hG : G.Within l) (L : List (Ru
   rfl
 
 /-- The same with explicit ends, for every list of later rings. -/
-theorem sum_along_ringAt_le_of_length {G : Rule} {l : ℤ} (hG : G.Within l) (L : List (Rule × ℤ))
-    {ψ : ℤ → ℝ} (hψ : Monotone ψ) {i j : ℤ} (hij : i < j) {h : ℤ → ℤ} (hh : Monotone h) {m n : ℤ}
-    (hm : m + L.length < i) (hn : j + L.length < n) :
+theorem sum_along_ringAt_le_of_length {G : Rule} {R l : ℤ} (hG : G.Within R)
+    (hR : R ≤ l + 1) (L : List (Rule × ℤ)) {ψ : ℤ → ℝ} (hψ : Monotone ψ) {i j : ℤ} (hij : i < j)
+    {h : ℤ → ℤ} (hh : Monotone h) {m n : ℤ} (hm : m + L.length < i) (hn : j + L.length < n) :
     ∑ k ∈ Ioc m n, along l L ψ i j m n (G.ringAt k h) ≤
       ∑ k ∈ Ioc m n, along l ((G, k) :: L) ψ i j m n h :=
-  sum_along_ringAt_le hG L hψ hij hh (sees_of_length hm (by omega)) (sees_of_length (by omega) hn)
+  sum_along_ringAt_le hG hR L hψ hij hh (sees_of_length hm (by omega))
+    (sees_of_length (by omega) hn)
 
 end GroupApproximation.NeighbourRules

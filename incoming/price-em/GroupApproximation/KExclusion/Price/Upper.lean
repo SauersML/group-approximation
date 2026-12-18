@@ -296,15 +296,16 @@ theorem Cone.upper_step (h : Cone a b w lo hi g) (hβ : 0 < β - ε) {r M m₀ :
   ring
 
 /-- For `q * γ > 1` enough pieces make the factor of the induction small. -/
-theorem exists_pieces (c : ℝ) {γ : ℝ} {q : ℕ} (h : 1 < q * γ) :
-    ∃ M : ℕ, 2 ≤ M ∧ c * (M * ((2 / M : ℝ) ^ γ) ^ q) ≤ 1 / 2 := by
+theorem exists_pieces (c : ℝ) {γ : ℝ} {q : ℕ} (h : 1 < q * γ) (M₀ : ℕ) :
+    ∃ M : ℕ, 2 ≤ M ∧ M₀ ≤ M ∧ c * (M * ((2 / M : ℝ) ^ γ) ^ q) ≤ 1 / 2 := by
   have t₁ : Tendsto (fun x : ℝ ↦ x ^ (-(q * γ - 1))) atTop (𝓝 0) :=
     tendsto_rpow_neg_atTop (by linarith)
   have t₂ := ((t₁.comp tendsto_natCast_atTop_atTop).const_mul (c * 2 ^ (γ * q)))
   rw [mul_zero] at t₂
   obtain ⟨M, h₁, h₂⟩ := ((t₂.eventually_lt_const (by norm_num : (0 : ℝ) < 1 / 2)).and
-    (eventually_ge_atTop 2)).exists
-  refine ⟨M, h₂, le_trans (le_of_eq ?_) h₁.le⟩
+    (eventually_ge_atTop (max 2 M₀))).exists
+  have h₃ : 2 ≤ M := (le_max_left _ _).trans h₂
+  refine ⟨M, h₃, (le_max_right _ _).trans h₂, le_trans (le_of_eq ?_) h₁.le⟩
   have hM : (0 : ℝ) < M := by exact_mod_cast (by omega : 0 < M)
   have e₁ : ((2 / M : ℝ) ^ γ) ^ q = 2 ^ (γ * q) * ((M : ℝ) ^ (γ * q))⁻¹ := by
     rw [← Real.rpow_mul_natCast (div_nonneg zero_le_two hM.le), Real.div_rpow zero_le_two hM.le,
@@ -324,7 +325,7 @@ theorem Cone.exists_upper (h : Cone a b w lo hi g) (hβ : 0 < β - ε) {r : ℕ}
   have hK₀ : 0 ≤ K := by
     rw [hK]
     exact mul_nonneg (pow_nonneg zero_le_two _) (by linarith [sumConst_nonneg r])
-  obtain ⟨M, hM, hM₁⟩ := exists_pieces (2 ^ (2 * r + 1) * K) hr
+  obtain ⟨M, hM, -, hM₁⟩ := exists_pieces (2 ^ (2 * r + 1) * K) hr 0
   have hd : 0 < hi - lo := sub_pos.2 h.lo_lt_hi
   obtain ⟨m₀, hm₀⟩ := exists_nat_ge (4 / (hi - lo) + 2)
   have hm₁ : 4 ≤ (hi - lo) * m₀ := by

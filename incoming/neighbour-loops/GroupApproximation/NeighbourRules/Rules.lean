@@ -9,7 +9,7 @@ Heights are whole numbers, one for each place of `ℤ`.  A *rule* tells how high
 ring there.  It looks at the place and at its two neighbours, keeps the order of profiles and
 commutes with constants (`Rule`).  A place may go up or down, by any amount.
 
-`Rule.Within l` is what is needed of a ring in the lemma on loops: a place moves by at most `l`, it
+`Rule.Within R` is what is needed of a ring in the lemma on loops: a place moves by at most `R`, it
 does not fall if its left neighbour is not lower, and it does not rise if its right neighbour is not
 higher.  A rule that is given for ordered heights `a ≤ b ≤ c` only and keeps them ordered can be
 continued to such a rule (`Rule.ofOrdered`).
@@ -22,7 +22,8 @@ right, and the other way round.  This is `Square`, and a ring keeps it (`Square.
 
 *The sign.*  For places `i < j` and a nondecreasing `ψ` the weight of a step from `p` to `p'` is
 `(p' j - p j) * ψ (p j - p i)`.  The way around a square by the left step first has at most the
-weight of the other way (`Square.curl`), and at most the weight of the step across (`Square.diag`).
+weight of the other way (`Square.curl`), and that way has at most the weight of the step across
+(`Square.diag`).
 
 That influences of neighbours do not cross is the total positivity of products of matrices with
 entries next to the diagonal only; here it is said and proved for whole numbers.
@@ -45,10 +46,10 @@ structure Rule where
 
 namespace Rule
 
-/-- A ring moves a place by at most `l`.  It does not lower a place whose left neighbour is not
+/-- A ring moves a place by at most `R`.  It does not lower a place whose left neighbour is not
 lower, and it does not raise a place whose right neighbour is not higher. -/
-structure Within (G : Rule) (l : ℤ) : Prop where
-  near : ∀ a b c : ℤ, |G.g a b c - b| ≤ l
+structure Within (G : Rule) (R : ℤ) : Prop where
+  near : ∀ a b c : ℤ, |G.g a b c - b| ≤ R
   up : ∀ {a b : ℤ} (c : ℤ), b ≤ a → b ≤ G.g a b c
   down : ∀ (a : ℤ) {b c : ℤ}, c ≤ b → G.g a b c ≤ b
 
@@ -62,16 +63,16 @@ def ofOrdered (g : ℤ → ℤ → ℤ → ℤ)
     (min_le_min ha hb) hb (max_le_max hb hc)
   add a b c t := by rw [min_add_add_right, max_add_add_right, add]
 
-/-- If the rule keeps ordered heights ordered and moves them by at most `l`, then its continuation
+/-- If the rule keeps ordered heights ordered and moves them by at most `R`, then its continuation
 has the properties that the lemma on loops needs. -/
 theorem within_ofOrdered {g : ℤ → ℤ → ℤ → ℤ}
     {mono : ∀ {a a' b b' c c' : ℤ}, a ≤ b → b ≤ c → a' ≤ b' → b' ≤ c' → a ≤ a' → b ≤ b' → c ≤ c' →
       g a b c ≤ g a' b' c'}
-    {add : ∀ a b c t : ℤ, g (a + t) (b + t) (c + t) = g a b c + t} {l : ℤ}
+    {add : ∀ a b c t : ℤ, g (a + t) (b + t) (c + t) = g a b c + t} {R : ℤ}
     (left : ∀ {a b c : ℤ}, a ≤ b → b ≤ c → a ≤ g a b c)
     (right : ∀ {a b c : ℤ}, a ≤ b → b ≤ c → g a b c ≤ c)
-    (near : ∀ {a b c : ℤ}, a ≤ b → b ≤ c → |g a b c - b| ≤ l) :
-    (ofOrdered g mono add).Within l where
+    (near : ∀ {a b c : ℤ}, a ≤ b → b ≤ c → |g a b c - b| ≤ R) :
+    (ofOrdered g mono add).Within R where
   near _ _ _ := near (min_le_right _ _) (le_max_left _ _)
   up {a b} c h := by
     have h₁ := left (min_le_right a b) (le_max_left b c)
@@ -82,16 +83,22 @@ theorem within_ofOrdered {g : ℤ → ℤ → ℤ → ℤ}
     change g (min a b) b (max b c) ≤ b
     rwa [max_eq_left h] at h₁ ⊢
 
-theorem Within.le_add {G : Rule} {l : ℤ} (hG : G.Within l) (a b c : ℤ) : G.g a b c ≤ b + l := by
+theorem Within.le_add {G : Rule} {R : ℤ} (hG : G.Within R) (a b c : ℤ) : G.g a b c ≤ b + R := by
   have h := (abs_le.1 (hG.near a b c)).2
   omega
 
-theorem Within.sub_le {G : Rule} {l : ℤ} (hG : G.Within l) (a b c : ℤ) : b ≤ G.g a b c + l := by
+theorem Within.sub_le {G : Rule} {R : ℤ} (hG : G.Within R) (a b c : ℤ) : b ≤ G.g a b c + R := by
   have h := (abs_le.1 (hG.near a b c)).1
   omega
 
-theorem Within.nonneg {G : Rule} {l : ℤ} (hG : G.Within l) : 0 ≤ l :=
-  (abs_nonneg _).trans (hG.near 0 0 0)
+/-- On ordered heights the place stays between its neighbours. -/
+theorem Within.left_le {G : Rule} {R : ℤ} (hG : G.Within R) {a b : ℤ} (c : ℤ) (h : a ≤ b) :
+    a ≤ G.g a b c :=
+  (hG.up c le_rfl).trans (G.mono le_rfl h le_rfl)
+
+theorem Within.le_right {G : Rule} {R : ℤ} (hG : G.Within R) (a : ℤ) {b c : ℤ} (h : b ≤ c) :
+    G.g a b c ≤ c :=
+  (G.mono le_rfl h le_rfl).trans (hG.down a le_rfl)
 
 variable (G : Rule)
 
@@ -354,20 +361,20 @@ theorem curl (S : Square p₀ p₁ p₂ p₃) (hψ : Monotone ψ) (hij : i < j) 
     · rw [weight_of_succ h₁, weight_of_succ h₂, weight_of_eq (show p₃ j = p₁ j by omega),
         weight_of_eq (show p₃ j = p₂ j by omega)]
 
-/-- The step across has at least the weight of the two steps one after the other. -/
+/-- The step across has at least the weight of the right step followed by the left one. -/
 theorem diag (S : Square p₀ p₁ p₂ p₃) (hψ : Monotone ψ) :
-    weight ψ i j p₀ p₁ + weight ψ i j p₁ p₃ ≤ weight ψ i j p₀ p₃ := by
-  have a₁ := S.le₁ j
-  have a₃ := S.le₁₃ j
+    weight ψ i j p₀ p₂ + weight ψ i j p₂ p₃ ≤ weight ψ i j p₀ p₃ := by
+  have a₂ := S.le₂ j
+  have a₄ := S.le₂₃ j
   have a₅ := S.top j
-  have b₁ := S.le₁ i
-  rcases (show p₁ j = p₀ j ∨ p₁ j = p₀ j + 1 by omega) with h₁ | h₁
+  have b₂ := S.le₂ i
+  rcases (show p₂ j = p₀ j ∨ p₂ j = p₀ j + 1 by omega) with h₂ | h₂
   · rcases (show p₃ j = p₀ j ∨ p₃ j = p₀ j + 1 by omega) with h₃ | h₃
-    · rw [weight_of_eq h₁, weight_of_eq h₃, weight_of_eq (show p₃ j = p₁ j by omega), add_zero]
-    · rw [weight_of_eq h₁, weight_of_succ h₃, weight_of_succ (show p₃ j = p₁ j + 1 by omega),
+    · rw [weight_of_eq h₂, weight_of_eq h₃, weight_of_eq (show p₃ j = p₂ j by omega), add_zero]
+    · rw [weight_of_eq h₂, weight_of_succ h₃, weight_of_succ (show p₃ j = p₂ j + 1 by omega),
         zero_add]
       exact hψ (by omega)
-  · rw [weight_of_succ h₁, weight_of_eq (show p₃ j = p₁ j by omega),
+  · rw [weight_of_succ h₂, weight_of_eq (show p₃ j = p₂ j by omega),
       weight_of_succ (show p₃ j = p₀ j + 1 by omega), add_zero]
 
 end Square

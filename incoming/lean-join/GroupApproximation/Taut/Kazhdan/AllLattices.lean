@@ -8,9 +8,10 @@ set_option autoImplicit false
 /-!
 # Property (T) for all lattices of quaternionic hyperbolic space
 
-Let `H` be the quaternionic hyperbolic space of dimension `n`, `2 ≤ n`. Property (T) of torsion-free
-cocompact lattices is proved in `Kazhdan.Main` from the geometry of the quotient. Since one such
-lattice exists, and property (T) is invariant under measure equivalence, it follows for
+Let `H` be the quaternionic hyperbolic space of dimension `n`, `2 ≤ n`. In `Kazhdan.Main` property
+(T) is proved for the lattices in the matrix group `Sp(n,1)`. Here the group is the isometry group
+of `H`. One torsion-free cocompact lattice of `Sp(n,1)` exists, it acts faithfully on `H`, and
+property (T) is invariant under measure equivalence. So property (T) follows for
 
 * every lattice in the isometry group of `H`, with torsion or with a quotient that is not compact
   (`hasKazhdanPropertyT_of_isLattice`), and

@@ -15,17 +15,20 @@ to the left of a step down in the same row outweighs it.
 So a path that goes up and to the right can be compared with any path to the right of it
 (`Plane.le_path`).  `Plane.one_loop` applies this to what is left over in one plane in the lemma on
 loops.  For the heights `a ≤ b ≤ c` of three neighbouring places, a rule `g` that moves a place by
-at most `l`, and `y = g a b c`, this is one closed loop: from `(a, y)` along `v = g u b c` to
+at most `l + 1`, and `y = g a b c`, this is one closed loop: from `(a, y)` along `v = g u b c` to
 `u = b + l`, down to `v = b`, left to the curve `u = g (a + l) (b + l) v`, along it up to
 `(y + l, c + l)`, down to `v = y` and back.  In each row its steps up can be paired with steps down
 to their right:
 
 * above `b` and `y` those of the first curve with the line `u = b + l`, those of the second one with
   the line `u = y + l`;
-* between `y` and `b` those of the first curve with the line `u = y + l`, since `g u b c ≥ b` for
-  `u ≥ b`, and `b ≤ y + l`;
-* between `b` and `y` those of the second curve with the line `u = b + l`, since
-  `g (a + l) (b + l) v ≤ b + l` for `v ≤ b + l`, and `y ≤ b + l`.
+* between `y` and `b` those of the first curve with the line `u = y + l`: `g u b c < b` only for
+  `u < b`, and `b ≤ y + l + 1`;
+* between `b` and `y` those of the second curve with the line `u = b + l`:
+  `g (a + l) (b + l) v ≤ b + l` for `v ≤ b + l`, and `y ≤ b + l + 1`.
+
+That `l + 1` is allowed here, and not only `l`, comes from the whole numbers: a step across counts
+as a step up at its left end (`Plane.diag`).
 
 That there is only one loop, and that it can be cut row by row, was found by an AI agent who
 reviewed the proof with two loops in
@@ -64,7 +67,7 @@ structure Plane (f : ℤ → ℤ → ℤ → ℤ → ℝ) : Prop where
   same : ∀ u v, f u v u v = 0
   curl : ∀ u v, f u v (u + 1) v + f (u + 1) v (u + 1) (v + 1) ≤
     f u v u (v + 1) + f u (v + 1) (u + 1) (v + 1)
-  diag : ∀ u v, f u v (u + 1) v + f (u + 1) v (u + 1) (v + 1) ≤ f u v (u + 1) (v + 1)
+  diag : ∀ u v, f u v u (v + 1) + f u (v + 1) (u + 1) (v + 1) ≤ f u v (u + 1) (v + 1)
 
 namespace Plane
 
@@ -116,12 +119,12 @@ theorem sum_up (f : ℤ → ℤ → ℤ → ℤ → ℝ) (o u : ℤ) {v v' : ℤ
     ring
 
 /-- **A path up and to the right, compared with a path to the right of it.**  The path is
-`x ↦ (α x, β x)`; both coordinates grow by 0 or 1.  It passes the row `v` at the latest at
-`u = κ v`. -/
+`x ↦ (α x, β x)`; both coordinates grow by 0 or 1.  When it passes the row `v`, it starts at the
+latest at `u = κ v`. -/
 theorem le_path (P : Plane f) {α β κ : ℤ → ℤ} (hα : ∀ x, α x ≤ α (x + 1))
     (hα' : ∀ x, α (x + 1) ≤ α x + 1) (hβ : ∀ x, β x ≤ β (x + 1))
     (hβ' : ∀ x, β (x + 1) ≤ β x + 1) {s e : ℤ} (ho : ∀ x, s ≤ x → o ≤ α x)
-    (hκ : ∀ x, s ≤ x → x < e → β x < β (x + 1) → α (x + 1) ≤ κ (β x)) (h : s ≤ e) :
+    (hκ : ∀ x, s ≤ x → x < e → β x < β (x + 1) → α x ≤ κ (β x)) (h : s ≤ e) :
     pot f o (α e) (β e) - pot f o (α s) (β s) + ∑ v ∈ Ico (β s) (β e), up f o (κ v) v ≤
       ∑ x ∈ Ico s e, f (α x) (β x) (α (x + 1)) (β (x + 1)) := by
   suffices key : ∀ m, s ≤ m → m ≤ e → β s ≤ β m ∧
@@ -146,16 +149,15 @@ theorem le_path (P : Plane f) {α β κ : ℤ → ℤ} (hα : ∀ x, α x ≤ α
         linarith
       · rw [hu, hv, pot_succ o₁]
         linarith
-    · have k₁ := P.up_anti (ho (m + 1) (by omega)) (hκ m hm (by omega) (by omega)) (β m)
+    · have k₁ := P.up_anti o₁ (hκ m hm (by omega) (by omega)) (β m)
+      have d₁ := eq_up f o (α m) (β m)
       rw [hv, sum_Ico_succ _ i₁]
       rcases (show α (m + 1) = α m ∨ α (m + 1) = α m + 1 by omega) with hu | hu
-      · rw [hu] at k₁ ⊢
-        rw [eq_up f o (α m) (β m)]
+      · rw [hu]
         linarith
-      · rw [hu] at k₁ ⊢
-        have d₁ := P.diag (α m) (β m)
-        have d₂ := eq_up f o (α m + 1) (β m)
-        have d₃ := pot_succ (f := f) o₁ (β m)
+      · have d₂ := P.diag (α m) (β m)
+        have d₃ := pot_succ (f := f) o₁ (β m + 1)
+        rw [hu]
         linarith
 
 /-! ### The loop -/
@@ -165,8 +167,8 @@ at the second one applied to every profile, and the stage of the second place wi
 first one.  On the left are the same two stages of the profile after a ring at the second place, and
 the stage of the second place without a ring.  The last sum on each side closes the loop; it is also
 what connects this plane with the plane before and with the plane after it. -/
-theorem one_loop (P : Plane f) {G : Rule} {l : ℤ} (hG : G.Within l) {a b c : ℤ} (hab : a ≤ b)
-    (hbc : b ≤ c) :
+theorem one_loop (P : Plane f) {G : Rule} {R l : ℤ} (hG : G.Within R) (hl : 0 ≤ l)
+    (hR : R ≤ l + 1) {a b c : ℤ} (hab : a ≤ b) (hbc : b ≤ c) :
     ∑ x ∈ Ico a (G.g a b c + l), f x (G.g a b c) (x + 1) (G.g a b c) +
           ∑ x ∈ Ico (G.g a b c) (c + l), f (G.g a b c + l) x (G.g a b c + l) (x + 1) +
           ∑ x ∈ Ico b (c + l), f (b + l) x (b + l) (x + 1) +
@@ -176,15 +178,16 @@ theorem one_loop (P : Plane f) {G : Rule} {l : ℤ} (hG : G.Within l) {a b c : �
           ∑ x ∈ Ico b (c + l),
             f (G.g (a + l) (b + l) x) x (G.g (a + l) (b + l) (x + 1)) (x + 1) +
         ∑ x ∈ Ico (G.g (b + l) (c + l) c) (c + l), f (b + l) x (b + l) (x + 1) := by
-  have l₀ := hG.nonneg
   have y₀ := hG.sub_le a b c
   have y₁ := hG.le_add a b c
+  have y₂ := hG.left_le c hab
+  have y₃ := hG.le_right a hbc
   have t₀ : b ≤ G.g (b + l) b c := hG.up c (by omega)
   have t₁ : G.g a b c ≤ G.g (b + l) b c := G.mono (by omega) le_rfl le_rfl
   have t₂ : G.g (b + l) b c ≤ G.g (b + l) (c + l) c := G.mono le_rfl (by omega) le_rfl
   have t₃ : G.g (b + l) (c + l) c ≤ c + l := hG.down _ (by omega)
-  have g₀ : ∀ x, b ≤ G.g (a + l) (b + l) x := fun x ↦ by
-    have := hG.sub_le (a + l) (b + l) x
+  have g₀ : ∀ x, a ≤ G.g (a + l) (b + l) x := fun x ↦ by
+    have := hG.left_le x (show a + l ≤ b + l by omega)
     omega
   have g₁ : G.g (a + l) (b + l) b ≤ b + l := hG.down _ (by omega)
   have g₂ : G.g (a + l) (b + l) (c + l) = G.g a b c + l := G.add a b c l
@@ -201,7 +204,7 @@ theorem one_loop (P : Plane f) {G : Rule} {l : ℤ} (hG : G.Within l) {a b c : �
     · change G.g (x + 1) b c ≤ G.g x b c + 1
       rw [← G.add]
       exact G.mono le_rfl (by omega) (by omega)
-    · change x + 1 ≤ if G.g x b c < b then G.g a b c + l else b + l
+    · change x ≤ if G.g x b c < b then G.g a b c + l else b + l
       split_ifs with hv
       · have : ¬ b ≤ x := fun hb ↦ absurd (hG.up c hb) (not_le.2 hv)
         omega
@@ -225,11 +228,11 @@ theorem one_loop (P : Plane f) {G : Rule} {l : ℤ} (hG : G.Within l) {a b c : �
     refine P.le_path (α := fun x ↦ G.g (a + l) (b + l) x) (β := fun x ↦ x)
       (κ := fun v ↦ if v < G.g a b c then b + l else G.g a b c + l)
       (fun x ↦ G.mono le_rfl le_rfl (by omega)) (fun x ↦ ?_) (fun x ↦ show x ≤ x + 1 by omega)
-      (fun x ↦ le_rfl) (fun x _ ↦ hab.trans (g₀ x)) (fun x hx hx' _ ↦ ?_) (by omega)
+      (fun x ↦ le_rfl) (fun x _ ↦ g₀ x) (fun x hx hx' _ ↦ ?_) (by omega)
     · change G.g (a + l) (b + l) (x + 1) ≤ G.g (a + l) (b + l) x + 1
       rw [← G.add]
       exact G.mono (by omega) (by omega) le_rfl
-    · change G.g (a + l) (b + l) (x + 1) ≤ if x < G.g a b c then b + l else G.g a b c + l
+    · change G.g (a + l) (b + l) x ≤ if x < G.g a b c then b + l else G.g a b c + l
       split_ifs with hv
       · exact hG.down _ (by omega)
       · rw [← g₂]
@@ -258,7 +261,7 @@ theorem one_loop (P : Plane f) {G : Rule} {l : ℤ} (hG : G.Within l) {a b c : �
   have e₁ := sum_right (f := f) (le_refl a) (show a ≤ G.g a b c + l by omega) (G.g a b c)
   have e₂ := sum_up f a (G.g a b c + l) (show G.g a b c ≤ c + l by omega)
   have e₃ := sum_up f a (b + l) (show b ≤ c + l by omega)
-  have e₄ := sum_right (f := f) (hab.trans (g₀ b)) g₁ b
+  have e₄ := sum_right (f := f) (g₀ b) g₁ b
   have e₅ := sum_up f a (b + l) t₃
   have e₆ := sum_Ico_add (fun v ↦ up f a (b + l) v) t₀ (t₂.trans t₃)
   have e₇ := sum_Ico_add (fun v ↦ up f a (b + l) v) t₂ t₃

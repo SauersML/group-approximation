@@ -4,11 +4,11 @@ import GroupApproximation.KExclusion.Price.Defs
 set_option autoImplicit false
 
 /-!
-# Two ways that are never at the same place at the same moment
+# Two routes that never spend time at the same place at the same moment
 
 A `Route` runs through finitely many units of time, and through each unit on a `Way`. It hears the
 clock of the place where it is, so its price is the price of its steps and the number of rings that
-it hears (`Route.price_eq`). Two routes that are never at the same place at the same moment
+it hears (`Route.price_eq`). Two routes that never spend time at the same place at the same moment
 (`Route.Apart`) hear different rings. Hence the probability that there are two such routes, each
 cheaper than its bound, is at most the product of the probabilities that there is a cheap one
 (`blockLaw_apart_lt`, `blockLaw_apart_le`). The routes may be taken from any two sets, and the bound
@@ -89,7 +89,7 @@ def waySteps (a b : ℝ) (x y : ℤ) (w : Way) : ℝ :=
 
 /-! ### Routes -/
 
-/-- A route from the place `x` at the time `m` to the place `y` at the time `m + n`. It is at the
+/-- A route from the place `x` at the time `m` to the place `y` at the time `m + n`. It passes the
 place `z k` at the time `m + k`, and it runs through the following unit of time on the way `w k`. -/
 structure Route where
   /-- the first unit of time -/
@@ -124,11 +124,13 @@ def steps (a b : ℝ) (ρ : Route) : ℝ :=
   toll a b ρ.x (ρ.z 0) + ∑ k : Fin ρ.n, waySteps a b (ρ.z k.castSucc) (ρ.z k.succ) (ρ.w k) +
     toll a b (ρ.z (Fin.last ρ.n)) ρ.y
 
-/-- The moments of the unit of time number `e.2` at which the route is at the place `e.1`. -/
+/-- The moments of the unit of time number `e.2` that the route spends at the place `e.1`. -/
 def times (ρ : Route) (e : ℤ × ℕ) : Set ℝ :=
   {t | ∃ k : Fin ρ.n, ρ.m + k = e.2 ∧ t ∈ Way.times (ρ.w k) e.1}
 
-/-- The routes are never at the same place at the same moment. -/
+/-- The routes never spend time at the same place at the same moment. Places that a route only
+passes (its ends, the places `z k`, places jumped over) do not count, so two routes may start at one
+place or cross. -/
 def Apart (ρ ρ' : Route) : Prop :=
   ∀ e, Disjoint (ρ.times e) (ρ'.times e)
 
@@ -211,7 +213,7 @@ theorem blockLaw_apart (a b : ℝ) {H H' : Route → Set ℝ} (hH : ∀ ρ, IsLo
   rintro ω ⟨ρ, ρ', h1, h2⟩
   exact ⟨ρ, ρ', fun e _ _ ↦ h1 e, h2⟩
 
-/-- **Two routes that are never at the same place at the same moment**, each cheaper than its
+/-- **Two routes that never spend time at the same place at the same moment**, each cheaper than its
 bound: the probability is at most the product. -/
 theorem blockLaw_apart_lt (a b : ℝ) (R R' : Set Route) (s s' : Route → ℝ) :
     blockLaw {ω | ∃ ρ ∈ R, ∃ ρ' ∈ R', ρ.Apart ρ' ∧ ρ.price a b ω < s ρ ∧

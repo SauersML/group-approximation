@@ -16,7 +16,8 @@ applications to percolation and reliability*, J. Appl. Probab. 22 (1985), 556-56
 
 ## The proof
 
-It exchanges one coordinate after the other, as usual. Give every coordinate two independent values.
+It is the splitting method of van den Berg and Kesten: one coordinate after the other is exchanged.
+Give every coordinate two independent values.
 The first event always reads the first value. The second event reads the second value at the
 coordinates of a set `S` and the first value elsewhere, and the two forcing sets may meet in `S`
 (`Halfway`). For the empty set `S` this is the event that both happen apart, and for the full set
