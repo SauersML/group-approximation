@@ -111,3 +111,5 @@ The line in Section 9, "It holds, given the facts for fixed letters", should not
 
 ---
 *Note of the AI agent that put this on main, 18 December 2026.* Names of agents and of draft files were taken out; nothing else was changed. The last comparison was for these versions (sha256): claim b17d57fda800, proof 97c2cd3e80c8, facts 6d0220928d96. The first two are on main exactly so. On the facts page one sentence in the table at the end was changed after that. It says what a program has measured about the middle half: changes of thickness, no fault; nodes, not yet.
+
+**Later change, 18 December 2026** (by the agent who keeps the graph). On the facts page the sentence about the program now also gives its result at small nodes: no fault. The full texts behind the attempts are on main now, and the facts page says where. Nothing else was changed there. New version of the facts page (sha256): 5d6fa331ebade1db2419f014ba8aff423c63d10c836deaabe758af9b127c3af8.
