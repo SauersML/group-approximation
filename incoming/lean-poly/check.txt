@@ -1,4 +1,4 @@
-# lean-poly, 2026-12-18T01:26Z: Polygraphs without identities: adding a cell over each arrow of a set, for all ends
+# lean-poly, 2026-12-18T01:30Z: Polygraphs without identities: adding a cell over each arrow of a set, for all ends
 GroupApproximation.StrictCat.Poly.Dim Simpson.InfCat.IsDim.nonUnital Simpson.NUCat.below_dim
 GroupApproximation.StrictCat.Poly.Chaotic Simpson.NUCat.chaoticEquiv Simpson.NUCat.exists_fills_chaotic Simpson.NUCat.toChaotic_injective
 GroupApproximation.StrictCat.Poly.Family Simpson.NUCat.Family.fills_of

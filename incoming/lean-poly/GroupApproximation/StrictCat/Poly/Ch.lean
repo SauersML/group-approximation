@@ -271,9 +271,11 @@ theorem res_injective {x y : (Ch E (n + 1)).carrier} (hx : (Ch E (n + 1)).dim x 
     (hy : (Ch E (n + 1)).dim y < n) (h : (res E n).toFun x = (res E n).toFun y) : x = y := by
   obtain ⟨a, rfl⟩ := exists_intoCh (Nat.lt_succ_of_lt hx)
   obtain ⟨b, rfl⟩ := exists_intoCh (Nat.lt_succ_of_lt hy)
-  have ha := (intoCh E (n + 1)).dim_map a
-  have hb := (intoCh E (n + 1)).dim_map b
-  exact congrArg (intoCh E (n + 1)).toFun (intoCh_injective (n := n) (by omega) (by omega)
+  have ha : E.dim a < n :=
+    Nat.lt_of_le_of_lt (Nat.le_of_eq ((intoCh E (n + 1)).dim_map a).symm) hx
+  have hb : E.dim b < n :=
+    Nat.lt_of_le_of_lt (Nat.le_of_eq ((intoCh E (n + 1)).dim_map b).symm) hy
+  exact congrArg (intoCh E (n + 1)).toFun (intoCh_injective (n := n) ha hb
     ((res_intoCh a).symm.trans (h.trans (res_intoCh b))))
 
 /-! ### Arrows with the same image in `Ch E n` -/

@@ -181,7 +181,7 @@ def genBd (e : Bool) (k : Nat) (x : Generated c G) : Generated c G :=
 
 /-- The composite of generated families. -/
 def genComp (k : Nat) (x y : Generated c G)
-    (h : ∀ i, i.D.str.tgt k (x.1 i) = i.D.str.src k (y.1 i)) : Generated c G :=
+    (h : ∀ i : Test c G, i.D.str.tgt k (x.1 i) = i.D.str.src k (y.1 i)) : Generated c G :=
   ⟨fun i => i.D.str.comp k (x.1 i) (y.1 i) (h i), x.2.elim fun r hr => y.2.elim fun r' hr' =>
     ⟨.comp k r r', .comp k r r' x.1 y.1 h hr hr'⟩⟩
 

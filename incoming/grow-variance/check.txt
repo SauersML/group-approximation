@@ -1,13 +1,2 @@
-# grow-variance, 2026-12-18T00:27Z: Growth: the flat start, the mean height, the box as a window, and the lower tail
-GroupApproximation.Growth.Variance.Statement GroupApproximation.Growth.Variance.varianceBound_of
-GroupApproximation.Growth.Variance.Mix GroupApproximation.Growth.Variance.semi_comp GroupApproximation.Growth.Variance.sum_semi GroupApproximation.Growth.Variance.semi_le_exp
-GroupApproximation.Growth.Variance.Steps GroupApproximation.Growth.steps_spread GroupApproximation.Growth.flat_step_sq
-GroupApproximation.Growth.Variance.Exchange GroupApproximation.Growth.hasSum_fronts GroupApproximation.Growth.hasSum_semi_index
-GroupApproximation.Growth.Variance.MeanHeight GroupApproximation.Growth.flat_semi GroupApproximation.Growth.flat_mean_height
-GroupApproximation.Growth.Variance.Size GroupApproximation.Growth.size_from_j
-GroupApproximation.Growth.Variance.Window GroupApproximation.Growth.Variance.MinPlus.four GroupApproximation.Growth.Variance.raise_path
-GroupApproximation.Growth.Variance.Coin GroupApproximation.Growth.Variance.concaveOn_coin GroupApproximation.Growth.Variance.coin_eq_sum
-GroupApproximation.Growth.Variance.Exact GroupApproximation.Growth.Variance.whole_gen_opened
-GroupApproximation.Growth.Variance.Close GroupApproximation.Growth.Variance.opened_le_frozen GroupApproximation.Growth.Variance.frozen_le_opened
-GroupApproximation.Growth.Variance.Box GroupApproximation.Growth.Variance.box_mean
-GroupApproximation.Growth.Variance.Tail GroupApproximation.Growth.Variance.lower_tail
+# grow-variance, 2026-12-18T01:30Z: Growth: the variance of the height of the exclusion process in equilibrium, as one theorem
+GroupApproximation.Growth.Variance.Main GroupApproximation.Growth.Variance.variance_bound GroupApproximation.Growth.Variance.size_bound

@@ -235,7 +235,7 @@ variable (H : Hom U (Ch E (n + 1))) (hH : (inn c G).comp F.toCh = H.comp (res E 
 /-- The first member of the pair that belongs to `v` is `v`. -/
 theorem ev_comp_fst : (ev (pairTest φ H hH)).comp (pbFst F.toCh (res E n)) = Hom.id (cat c G) :=
   hom_ext (fun a => congrArg (pbFst F.toCh (res E n)).toFun (ev_inn (pairTest φ H hH) a))
-    fun m σ g hg h hσ => by
+    fun _ σ _ hg h hσ => by
       have h₁ := congrArg (pbFst F.toCh (res E n)).toFun (ev_cell (pairTest φ H hH) σ hg h)
       have h₂ : (σ.map (ev (pairTest φ H hH))).map (pbFst F.toCh (res E n)) = σ :=
         (Sphere.map_comp _ _ σ).symm.trans (hσ.trans (Sphere.map_id σ))
