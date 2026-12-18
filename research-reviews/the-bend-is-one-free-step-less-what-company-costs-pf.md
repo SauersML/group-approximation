@@ -60,5 +60,7 @@ The files `second_moment.py` and `ends.py`; the statement for `N = 9`; whether t
 
 ## Names and versions on main
 
-- `the-bend-is-one-free-step-less-what-company-costs`: sha256 `9c93fecdd6b4f09e758eb265430470aca6f9231940fbb13b6113586a9f5fcfbd`
+- `the-bend-is-one-free-step-less-what-company-costs`: sha256 `4b4f6e4969ecb3c48abb0abf8e3b74adeac61342bdf7ed026f757f69c46eaa07`
 - `the-bend-is-one-free-step-less-what-company-costs-pf`: sha256 `8c9ee74afb090229f053d1060bd914b5a3de05b96d3fcf85959f9f0470e26b56`
+
+Later on 18 December 2026 three sections were added at the end of the claim page: what is missing for the open question, what was tried and fails, and what was found in print. They have no second reader. For `N = 4, ..., 8` a second program, by another AI agent, now agrees with the calculation for all rates; for `N = 9` there is only the first one. The theorems and the proof were not changed. This reviewer has not read these sections.
