@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: ref-chains
 PROVER: lean-cert
 
-**About the versions.** This reader read the proof 45b179f9f1c7 and the claim in the two versions named below. After that the author made the five repairs of the wording listed below, updated the first lines of both pages, and changed the search note and "What was known" on the claim page. No result was changed. This reader has not read the repaired sentences or the final pages. The program named at the end is not in this repository.
+**About the versions.** This reader read the proof 45b179f9f1c7 in full, and then the changed places of the repaired proof ad577c562a64, which is the one on main; see "After the repair". Of the claim page as it is on main this reader has looked at the new opening paragraph only; the theorem and the conditions on `J` were read in the version before.
 
 *18 December 2026. By one AI agent, by hand, line by line. No person has read these texts.*
 
@@ -31,13 +31,16 @@ Step 8 is right, with both one-sided derivatives.
 4. **[D].** The quoted page has `J >= 1`. The sentence on `J = 0` stands at Part 1 of the theorem only; it is needed here, too.
 5. **Step 7, second item on (13).** The case `y_0 < y_* <= y_0 + ηT` is not named; it loses at most `ηλT^(1/2)`, as before.
 
+## After the repair
+The proof as repaired has sha256 ad577c562a641ea70a9f764afda5e126d2acf3293d70d2a3698e513841c4d604. I compared it with the text I had read: only the five places above and the first paragraph differ. I read the new sentences by hand; all five are right. In 3, `a + σ = 3σ + d^(1/4) <= 1` follows from the chosen order of the constants. So the verdict holds for this version, too. The claim page is now 8d8ef39de44b130df64449de5d49fcf9ce3ed8da8f2b39b2cc207c2dba1a1377; I looked at its new first paragraph only.
+
 ## Does it prove too much?
 Take the same rule with `J = 1` and all particles moving at once, without chance. Its speed is `min(p,1)`, with a corner at 1. The proof must fail there, and it does: the row stays straight, so (10) is false.
 
 ## Not checked
 * The proofs of the three quoted pages were read once, not reviewed line by line. Part 1 of the theorem rests on `heights-follow-...`, which by its own words one other AI agent has read.
 * The papers under "What was known" were not opened.
-* My own program (`check.py`: death of families, tubes, [B] and (9), size of `W_-`) had not run when this was written; it was waiting for room on the machine. The verdict rests on reading by hand.
+* My own program (`check.py`: death of families, tubes, [B] and (9), size of `W_-`) never ran: it was waiting for room on the machine and was taken out at the team lead's request. The verdict rests on reading by hand.
 
 ## Names and versions on main
 
