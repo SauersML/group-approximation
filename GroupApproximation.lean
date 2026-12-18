@@ -7544,6 +7544,10 @@ import GroupApproximation.StrictCat.Acyclic
 import GroupApproximation.StrictCat.Arrows
 import GroupApproximation.StrictCat.BarArrowTable
 import GroupApproximation.StrictCat.BarArrows
+import GroupApproximation.StrictCat.BarCells
+import GroupApproximation.StrictCat.BarCertificate
+import GroupApproximation.StrictCat.BarChecks
+import GroupApproximation.StrictCat.BarNumbers
 import GroupApproximation.StrictCat.BarTable
 import GroupApproximation.StrictCat.BarsOver
 import GroupApproximation.StrictCat.Cat
@@ -7567,6 +7571,7 @@ import GroupApproximation.StrictCat.JoinMap
 import GroupApproximation.StrictCat.Maps
 import GroupApproximation.StrictCat.Nerve
 import GroupApproximation.StrictCat.NerveMap
+import GroupApproximation.StrictCat.NotAnEquivalence
 import GroupApproximation.StrictCat.Nu
 import GroupApproximation.StrictCat.OfCells
 import GroupApproximation.StrictCat.OfCertificate

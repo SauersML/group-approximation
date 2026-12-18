@@ -20,10 +20,9 @@ theorem below, and if there is no strict cup product, it holds vacuously. So it 
 statement by itself. What reduces it to a finite check is `cellCertificate_of_parts` together with
 `exists_bars`.
 
-`CellCertificate` itself is not proved in this file. A certificate with 188 cells is known, and two
-programs outside of Lean confirm it; as long as Lean has not checked it, `NerveIsNotAnEquivalence`
-is not a theorem here. What it would mean for the general Simpson conjecture of S. Henry is said in
-`Statement`.
+`CellCertificate` itself is not proved in this file but in `BarCertificate`, with a cycle of 188
+pastings. The theorem without a hypothesis is `nerveIsNotAnEquivalence` in `NotAnEquivalence`. What
+it means for the general Simpson conjecture of S. Henry is said in `Statement`.
 -/
 
 open CategoryTheory

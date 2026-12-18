@@ -115,14 +115,6 @@ theorem acyclic (v : G.B) (h₀ : ∀ b, G.dim b = 0 → ¬ G.IsTgt b → b = v)
     have h₂ := G.sum_d_zero (G.prim c) hd
     exact h.trans ((zero_add _).symm.trans (congrArg (· + c v) h₂.symm))
 
-/-- The same with all that is true of the pairs of fresh elements and targets. -/
-theorem acyclic_of_fresh (G : Glob) {v : G.B} (_hv : G.dim v = 0) (_hv' : ¬ G.IsTgt v)
-    (h₀ : ∀ b, G.dim b = 0 → ¬ G.IsTgt b → b = v)
-    (_h₁ : ∀ t, G.IsTgt t → ∃ b, 0 < G.dim b ∧ ¬ G.IsTgt b ∧ G.f true b = t)
-    (h₂ : ∀ b c, 0 < G.dim b → 0 < G.dim c → ¬ G.IsTgt b → ¬ G.IsTgt c →
-      G.f true b = G.f true c → b = c) : G.cx.Acyclic :=
-  acyclic v h₀ fun b c hb hc => h₂ b c hb.1 hc.1 hb.2 hc.2
-
 end Glob
 
 end Simpson

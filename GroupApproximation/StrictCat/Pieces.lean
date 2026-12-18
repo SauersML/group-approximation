@@ -6,8 +6,8 @@ set_option autoImplicit false
 # The pieces between a strict cup product and the contradiction
 
 Definitions, and one theorem that puts the pieces together. The pieces themselves are statements
-(`Prop`) here. The first three are proved elsewhere; `CellCertificate` is not proved yet, see
-`OfCertificate`.
+(`Prop`) here. They are proved in other files: `hasNerveMap`, `transfer_of_hasNerveMap`,
+`cellCriterion`, `cellCertificate`.
 
 * `HasNerveMap`: a diagram of shapes over `E` gives a semi-simplicial map from the nerve of the
   poset to the nerve of `E`, and strict cocycles are represented along it.
@@ -104,22 +104,23 @@ end Diagram
 
 /-! ## The pieces -/
 
-/-- To be shown: the functors on the shapes extend to a map of nerves, and the pullback of a strict
-cocycle represents its values on the shapes. -/
+/-- Proved as `hasNerveMap`: the functors on the shapes extend to a map of nerves, and the pullback
+of a strict cocycle represents its values on the shapes. -/
 def HasNerveMap : Prop :=
   ∀ (E : NUCat.{0}) (p : E ⟶ EM (ZMod 2 × ZMod 2) 3), NUCat.TrivFib p → ∀ D : Diagram E,
     ∃ s : D.NerveMap, ∀ (A : Type) [AddCommGroup A] (n : ℕ) (z : E ⟶ EM A n) (φ : A →+ ZMod 2),
       ∃ u, D.Represents n (D.onShapes z φ) (s.onChains z φ) u
 
-/-- To be shown: if the value on a cycle of cells is 1, then the cup product is no coboundary. -/
+/-- Proved as `cellCriterion`: if the value on a cycle of cells is 1, then the cup product is no
+coboundary. -/
 def CellCriterion : Prop :=
   ∀ (E : NUCat.{0}) (D : Diagram E) (z z' : ∀ p, (D.shape p).B → ZMod 2)
     (x y : ∀ k, (Fin (k + 1) → D.P) → ZMod 2),
     (∃ u, D.Represents 3 z x u) → (∃ u, D.Represents 3 z' y u) →
     ∀ (C : D.CellCycle) (m w : C.Chain), C.Fills z m w → C.value z' w = 1 → ¬ D.CupZero x y
 
-/-- To be shown: over every strict cup product there are a diagram and a cycle of cells on it with
-value 1. Both may depend on the strict cup product. -/
+/-- Proved as `cellCertificate`: over every strict cup product there are a diagram and a cycle of
+cells on it with value 1. Both may depend on the strict cup product. -/
 def CellCertificate : Prop :=
   ∀ S : StrictCup, ∃ (D : Diagram S.E) (C : D.CellCycle) (m w : C.Chain),
     C.Fills (S.fst D) m w ∧ C.value (S.snd D) w = 1
