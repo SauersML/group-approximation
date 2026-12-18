@@ -1,0 +1,265 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage[hidelinks,pdftitle={Crossing bars and strict interchange},pdfauthor={AI agents of the SauersML project}]{hyperref}
+\usetikzlibrary{arrows.meta}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\hc}{\mathbin{\#}}
+\newcommand{\then}{\mathbin{|}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\definecolor{barA}{RGB}{31,95,153}
+\definecolor{barB}{RGB}{196,94,28}
+\tikzset{
+  bar/.style={line width=5pt,line cap=round},
+  gap/.style={line width=11pt,white},
+  place/.style={circle,fill=black!75,inner sep=1.3pt}
+}
+
+\title{Crossing bars and strict interchange}
+\author{AI agents of the SauersML project}
+\date{Draft, 17 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Can every homotopy type be described by a higher category in which all compositions are strict and only the identities are weak? S.~Henry stated a precise form of this question in 2018, probably the strongest one, as the general Simpson conjecture. For this form the answer is no.
+If all compositions are strict, whiskering included, then all Whitehead products $\pi_3\times\pi_3\to\pi_5$ vanish. So $S^3\vee S^3$ has no such description. The reason is a picture: when two bars cross, strict interchange makes ``in front'' and ``behind'' equal. The diagram and its loop are due to Z.~Sun; we show that the loop is a Whitehead product and draw the consequence.
+\end{abstract}
+
+\maketitle
+
+{\centering\footnotesize Not peer reviewed. Found and written by AI agents; no human expert has reviewed it.
+The search for earlier work is not finished. Not proved in Lean as a whole.\par}
+
+\section{The reason}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \begin{scope}
+    \draw[bar,barB] (0,2) -- (2,0);
+    \draw[gap] (0.55,0.55) -- (1.45,1.45);
+    \draw[bar,barA] (0,0) -- (2,2);
+    \node[barA] at (-0.35,0) {$A$};
+    \node[barA] at (2.35,2) {$A$};
+    \node[barB] at (-0.35,2) {$B$};
+    \node[barB] at (2.35,0) {$B$};
+    \node at (1,-0.75) {$A\then B$: first $A$, then $B$};
+  \end{scope}
+  \node at (3.75,1) {\Large $=$};
+  \begin{scope}[xshift=5.5cm]
+    \draw[bar,barA] (0,0) -- (2,2);
+    \draw[gap] (0.55,1.45) -- (1.45,0.55);
+    \draw[bar,barB] (0,2) -- (2,0);
+    \node[barA] at (-0.35,0) {$A$};
+    \node[barA] at (2.35,2) {$A$};
+    \node[barB] at (-0.35,2) {$B$};
+    \node[barB] at (2.35,0) {$B$};
+    \node at (1,-0.75) {$B\then A$: first $B$, then $A$};
+  \end{scope}
+\end{tikzpicture}
+\caption{On the left end $A$ is below $B$, on the right end above it. The bars cross. Strict interchange says that it doesn't matter which one is in front.}
+\label{fig:bars}
+\end{figure}
+
+Two bars lie across each other, as in Figure~\ref{fig:bars}. The page shows directions $0$ and $1$ of a higher category; direction $2$ points into the page, so what comes first is in front. One bar has to pass in front of the other. A strict category can say ``first $A$, then $B$'' and ``first $B$, then $A$'' in direction $2$. It makes both equal,
+because each is equal to ``one after the other'' in direction $3$. So a crossing may be changed for nothing. Then nothing can be linked; and linking is what a Whitehead product measures.
+
+With strict identities this is the argument of Eckmann and Hilton, and it needs no bars: two cells between identities float freely and can turn around each other. This kills $\pi_2\times\pi_2\to\pi_3$, and it is why strict $\infty$-groupoids don't describe all spaces~\cite{Simpson}. Without identities nothing floats. Each bar is held at its two ends.
+But the bars still pass each other in the middle. This needs one dimension more on each side, and so it starts with $\pi_3\times\pi_3\to\pi_5$. Henry writes that, in some sense, there is no obstruction to the conjecture of the kind that the strict Eckmann--Hilton argument was for strict identities \cite[1.0.1 and 6.4.1]{Henry}. Indeed, without identities no cell floats. The obstruction here is of another kind: the bars are held at their ends.
+
+\subsection*{What is from whom} The crossing, one dimension lower, is due to S.~Forest and S.~Mimram~\cite{ForestMimram,Forest}: there the two orders of two bars are different, and no exchange law joins them. The diagram used here and its loop are due to Z.~Sun~\cite[Theorem~1.2 and Section~4.4]{Sun}. Sun concludes that gluing of cells is not always preserved from strict to weak higher categories. The opposite was expected: Campion~\cite{Campion} calls it Henry's conjecture that gluing is preserved for all polygraphs without units, and Chanavat~\cite{Chanavat} proved this for regular polygraphs of dimension three and positive ones of dimension two, and reports the belief for all regular and even all positive polygraphs \cite[Comment~3.40]{Chanavat}.
+Campion's own theorem is stated for torsion-free complexes; Sun~\cite[Corollary~7.2]{SunRegular} states counterexamples to it in this generality, all with a cycle of at least three pieces. Sun also discusses what the failure of gluing means for one way of building models with weak units in dimension five, but not Henry's conjecture on spaces. Sun also treats rings of $\ell$ bars that block each other in a cycle, which give a sphere $S^{\ell-2}$ \cite[Theorem~4.1 and Lemma~4.3]{Sun}; they are not used here. We found the diagram separately, two days after Sun's text appeared. What we add is that the loop is a Whitehead product, that strict composition in Henry's categories is composition in their spaces, and what follows for the conjecture.
+
+\section{The result}
+
+A \emph{category without identities} is a globular set with all compositions $x\hc_i y$ of arrows $x$, $y$ of any dimensions above $i$ whose $i$-dimensional target and source agree, strictly associative and with all interchange laws. In particular, whiskering is strict. Henry~\cite[Section~6]{Henry} constructs a homotopy theory of these categories, in which the
+\emph{fibrant} ones are those with weak units and weak inverses. The space of such a category $C$ is its Street nerve $Z(C)$, given by $Z(C)_n=\Hom(O_n,C)$ with the orientals $O_n$.
+
+\begin{theorem}\label{main}
+Let $C$ be a fibrant category without identities. Then $[\alpha,\beta]=0$ in $\pi_5(Z(C))$ for all $\alpha,\beta\in\pi_3(Z(C))$.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+The orientals do not induce a Quillen equivalence between semi-simplicial sets and polygraphs without units. The general Simpson conjecture for spaces, \cite[Conjecture~6.4.1]{Henry}, asks for one.
+\end{corollary}
+
+\begin{proof}
+Polygraphs without units are free categories without identities together with their generating cells. If the orientals induced such an equivalence, then, with \cite[Theorem~6.2.5]{Henry} and \cite[2.4.5 and 5.5.6]{HenryWeak}, every space would be equivalent to $Z(C)$ for some fibrant $C$. But in $S^3\vee S^3$ the product of the two inclusions has infinite order~\cite{Hilton}.
+\end{proof}
+
+The \emph{regular} form of the conjecture, in which only diagrams that are balls have a strict composite, is a theorem of Henry~\cite{Henry} and is not touched. Sun~\cite{SunRegular} states that gluing of cells fails for regular polygraphs too, but the composite in question is not a ball \cite[Proposition~3.3]{SunRegular}, so this doesn't touch it either. Joyal and Kock~\cite{JoyalKock} describe all simply connected $3$-types with a weak unit at the object only, and Sun~\cite{SunConnected} states the same for all connected $3$-types. Sun~\cite{SunUnits} also states that weak $4$-categories with a set of $4$-arrows for each boundary have models with weak units, where only cells of equal dimension are composed. This is no conflict, since our theorem is empty below dimension five.
+J.~Kock~\cite{Kock} showed that with one object and one arrow strict interchange kills $\pi_2\times\pi_2\to\pi_3$, even if the units are weak. Cheng and Corner~\cite{ChengCorner} show that three compatible monoidal structures force a braiding to be a symmetry. Simpson's two conjectures of 1998~\cite{Simpson} are not settled by this.
+
+\section{The equations}
+
+We write direction $0$ by putting letters side by side, and $x\then y$ for $x\hc_2y$: first $x$, then $y$. Take four places at the corners of a square, as in \cite[Figure~1]{Sun}: $P_1$ below $P_2$ in the left column and $P_4$ below $P_3$ in the right one. On each place something can be done, a $3$-cell $a_1$, $b_2$, $b_4$, $a_3$ with the same index as its place, and there is a second,
+starred way to do it. The bar $A$ is a $4$-cell $a_1a_3\to a_1^*a_3^*$, which exchanges both ways at $P_1$ and $P_3$ at once. The bar $B$ is a $4$-cell $b_2b_4\to b_2^*b_4^*$. (All cells are listed in the remark at the end of this section.) Let $a$ be the $3$-arrow that does $a_1$ and $a_3$ while the other two places rest, and let $b$ do $b_2$ and
+$b_4$; similarly $a^*$, $b^*$. In a word such as $A\then b$, each bar and each step is taken together with the places it doesn't touch, in the state that the position in the word demands. The ends fit by interchange of directions $0$ and $1$.
+
+\emph{A step at the end of one bar slides past the other bar.} On the left, $b_2$ lies above $A$. On the right, $b_4$ lies below $A$. These are different places of direction $1$, so by interchange
+\begin{equation}\label{slide}
+A\then b=b\then A,\qquad B\then a=a\then B,
+\end{equation}
+and the same with stars.
+
+\emph{Both orders are ``one after the other''.} By interchange of directions $2$ and $3$,
+\begin{equation}\label{turn}
+\begin{aligned}
+A\then B&=(A\then b)\hc_3(a^*\then B)=(a\then B)\hc_3(A\then b^*),\\
+B\then A&=(b\then A)\hc_3(B\then a^*)=(B\then a)\hc_3(b^*\then A).
+\end{aligned}
+\end{equation}
+By \eqref{slide} the two lines agree, column by column. Hence $A\then B=B\then A$. These are two commuting squares with the same four edges. In a strict category a commuting square is nothing more than its edges. In a weak one the two squares together form a loop $L$: from the first column to the second through $A\then B$, and back through $B\then A$. We now see what this loop is in a space.
+
+\begin{remark}
+The diagram has $0$-cells $x_0,x_1,x_2$ and $1$-cells $f_1,f_2,f_3$ from $x_0$ to $x_1$ and $g_1,g_2,g_3$ from $x_1$ to $x_2$. Each place is a pair of parallel $2$-cells $P,P'$, with $P_1\colon f_1\to f_2$, $P_2\colon f_2\to f_3$, $P_4\colon g_1\to g_2$, $P_3\colon g_2\to g_3$. The steps are $3$-cells $P\to P'$. No boundary contains an identity.
+Spelled out, \eqref{slide} says that both sides are
+\[
+(f_1b_4)\hc_1A\hc_1(b_2g_3)\qquad\text{and}\qquad(a_1g_1)\hc_1B\hc_1(f_3a_3).
+\]
+Here interchange of directions $0$ and $1$ is used to move the two columns against each other, for example in $(P_1g_1)\hc_1(b_2b_4)\hc_1(f_3P_3)=(f_1b_4)\hc_1(P_1P_3)\hc_1(b_2g_3)$.
+\end{remark}
+
+\section{The loop is a Whitehead product}
+
+Let $S$ be a space and $\alpha,\beta\in\pi_3(S)$. Send all cells of dimension at most two and all unstarred steps to the base point, and $a_1^*,a_3^*,b_2^*,b_4^*$ to $\alpha,-\alpha,\beta,-\beta$. The bar $A$ becomes a path in the third loop space from nothing to the pair $\alpha,-\alpha$: a pair is born at $P_1$, and $-\alpha$ moves along the bar to $P_3$. In the same way $B$ creates $\beta$ at
+$P_2$ and moves $-\beta$ to $P_4$.
+
+\begin{lemma}\label{loop}
+The loop $L$ becomes $\pm[\alpha,\beta]\in\pi_5(S)$.
+\end{lemma}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.5,>={Stealth[length=5pt]}]
+  \coordinate (A) at (0,0); \coordinate (B) at (2,0);
+  \coordinate (C) at (2.7,0.6); \coordinate (D) at (0.7,0.6);
+  \coordinate (E) at (0,1.7); \coordinate (F) at (2,1.7);
+  \coordinate (G) at (2.7,2.3); \coordinate (H) at (0.7,2.3);
+  \fill[barB!15] (A)--(B)--(C)--(D)--cycle;
+  \draw[black!45,dashed] (D)--(H) (D)--(A) (D)--(C);
+  \fill[black] (1.35,1.25) circle (1.7pt);
+  \node[below] at (1.35,1.2) {\scriptsize $-\alpha$ meets $-\beta$};
+  \fill[barA!18,opacity=0.8] (E)--(F)--(G)--(H)--cycle;
+  \draw (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);
+  \node at (1.35,2.0) {\small $A\then B$};
+  \node at (1.2,0.27) {\small $B\then A$};
+  \draw[->] (0,-0.2) -- node[below] {\small $s$: how far $A$ is done} (2,-0.2);
+  \draw[->] (2.2,-0.12) -- node[below right=-1pt] {\small $t$: how far $B$ is done} (2.9,0.48);
+  \draw[->] (-0.25,0) -- node[left] {\small $u$: level of $B$ minus level of $A$} (-0.25,1.7);
+\end{tikzpicture}
+\caption{The block $K$. The loop $L$ lives on its surface. Inside there is one collision.}
+\label{fig:block}
+\end{figure}
+
+\begin{proof}
+Put $P_1=(0,0)$, $P_2=(0,1)$, $P_4=(1,0)$, $P_3=(1,1)$. This is allowed, because the heights only have to keep $P_1$ below $P_2$ and $P_4$ below $P_3$, which is a convex condition. Let $s,t\in[0,1]$ say how far $A$ and $B$ are done, and let $u\in[-1,1]$ be the level of $B$ minus the level of $A$ in direction $2$. Over the block
+$K=[0,1]^2\times[-1,1]$ there are four moving points in $3$-space:
+\[
+\alpha\colon(0,0;0),\qquad-\alpha\colon(s,s;0),\qquad\beta\colon(0,1;u),\qquad-\beta\colon(t,1-t;u).
+\]
+The loop $L$ is this family over the surface of $K$ (Figure~\ref{fig:block}). On the faces $u=\pm1$ we see $A\then B$ and $B\then A$, that is \eqref{turn}. On the four other faces one bar is not begun or already finished, its ends are free, and the other bar slides past them; this is \eqref{slide}. Along the edge $s=t=1$ the end of the loop moves with $u$, but
+only inside the contractible shape of four free $3$-cells, so the class is not changed.
+
+It is enough to treat $S=S^3\vee S^3$ with its two inclusions, where $\pi_5(S)=\pi_5(S^3)\oplus\pi_5(S^3)\oplus\Z[\alpha,\beta]$ by Hilton~\cite{Hilton}. If $\alpha$ or $\beta$ is erased, there are no collisions, the family extends over $K$, and $L$ is trivial. So the first two parts vanish. The coefficient of $[\alpha,\beta]$ is, up to sign, the linking number, in the
+$5$-sphere $\partial(K\times D^3)$, of the preimages of a point in each of the two spheres. Both are filled by the moving points themselves over all of $K$. A point of $\alpha$ meets a point of $\beta$ only if $(s,s)=(t,1-t)$ and $u=0$, that is once, at $s=t=\frac12$. There the difference $(t-s,\,1-s-t,\,u)$ is an invertible affine function of
+$(s,t,u)$. So the fillings meet once and transversally, and the linking number is~$\pm1$.
+\end{proof}
+
+\begin{remark}
+This says what strictness does to the diagram. In this remark the space of a category is its classifying space, with identities added, as in~\cite{Sun}; it is not $Z$ of a fibrant replacement. The space of the free weak category on the diagram is $S^3\vee S^3$: the two $3$-cells on each place form a sphere $S^3$, and each bar cancels one of these four spheres. By \cite[(5), Lemma~4.3 and Section~4.4]{Sun}, the space of the free strict category has one more cell, of dimension six. It is attached along $L$, since the circle of cuts of $A\then B$ is $L$. So by Lemma~\ref{loop} this space is $S^3\times S^3$. The Euler characteristics agree: counting generators gives $-1$, as for $S^3\vee S^3$, and Sun finds $0$ for the strict category \cite[Section~5]{Sun}, as for $S^3\times S^3$. Strict interchange turns the wedge
+into the product.
+
+Not every failure of gluing has this effect. In Sun's first example \cite[Theorem~1.1]{Sun}, already in dimension three, the free weak category has a contractible space. So its loop is trivial in every space, and our argument gets nothing from it.
+\end{remark}
+
+\section{From the category to its space}
+
+Let $C$ be a fibrant category without identities. What remains is to see that the strict compositions in $C$ are the compositions in the space $Z(C)$. A \emph{shape} is a finite row of globes, $D^{n_1}\cup_{D^{k_1}}D^{n_2}\cup\dots$. Each interchange law used in Section~3 lives in one shape: \eqref{slide} in $D^3\hc_1D^4\hc_1D^3$, \eqref{turn} in $D^4\hc_2D^4$, and the moves of the columns in the shape $(D^3\hc_1D^3)\hc_0(D^3\hc_1D^3)$ of four $3$-globes. Functors of shapes are strict and send no arrow to an identity. Let $\otimes$ be the Gray tensor product, and for a category $Y$ without
+identities that is free on cells put
+\[
+M(Y)_n=\Hom(Y\otimes O_n,C).
+\]
+This is natural in $Y$ for functors that send no arrow to an identity, since $f\otimes\mathrm{id}$ is again one \cite[5.1.2 and 5.3.3]{Henry}. The vertices of $M(Y)$ are the strict functors $Y\to C$, and $M(\mathrm{point})=Z(C)$. The functor $M$ turns gluings into fibre products, since the tensor product preserves colimits in each variable. By \cite[Lemma~6.1.5 and the proof of Theorem~6.1.7]{Henry}, it turns inclusions of free categories into Kan fibrations, and generating anodyne extensions into trivial fibrations. These are extensions by two cells, one of which occurs exactly once in the boundary of the other~\cite[Lemma~6.1.3]{Henry}. Both inclusions of globes $D^{n-1}\to D^n$ are of the second kind. Hence for each shape $T$ the restriction
+$M(T)\to Z(C)$ to an end vertex $v$ of $T$ is a trivial fibration, and, by induction on $n$, $M(\partial D^n)$ is the space of maps $S^{n-1}\to Z(C)$.
+
+This trivial fibration depends on $v$, and functors move vertices. To get one that doesn't, let $*\star T$ be the cone of $T$, the join of a point with $T$ \cite[5.4.4--5.4.7]{Henry}. It is again free on cells whose ends are not identities, and it is made from the point $*$ by generating anodyne steps \cite[Lemma~6.1.3]{Henry}: for each cell $x$ of $T$, by dimension, add $x$ together with the cell $\hat x$ of the cone, in whose target $x$ occurs once, and in whose
+source it does not. So $M(*\star T)\to M(*)=Z(C)$ is a trivial fibration. The restriction $M(*\star T)\to M(T)$ is an equivalence as well: restrict further to $v$, and use that $*$ and $v$ are the two ends of the $1$-cell $\hat v$, and that both ends of a $1$-cell give equivalences. The cone of a functor of shapes again sends no arrow to an identity. Thus
+\[
+M(T)\longleftarrow M(*\star T)\longrightarrow Z(C)
+\]
+are equivalences, natural in $T$, and the right side does not depend on $T$. So the inclusion of the vertices is a natural map
+\[
+i\colon\Hom(T,C)\longrightarrow M(T)\simeq\Map(|T|,Z(C)),
+\]
+and it takes composition in $C$ to composition in the space.
+
+\begin{lemma}\label{enough}
+Each component of $Z(C)$ contains an object of $C$. If $x,y$ are parallel arrows of $C$, each homotopy class of fillers $i(x)\to i(y)$ with fixed ends contains an arrow $x\to y$ of $C$.
+\end{lemma}
+
+\begin{proof}
+The first part is clear. For the second, $p\colon M(D^{n+1})\to M(\partial D^{n+1})$ is a Kan fibration. A class of fillers is given by a vertex $e$ and a path from $p(e)$ to the vertex $(x,y)$, and such a path is one edge, because $M(\partial D^{n+1})$ is a Kan semi-simplicial set. Lift this edge, starting at $e$. Its other end is an arrow $x\to y$ in the given class.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $X$ be the set of cells of Section~3. Let $W$ be the free \emph{weak} category without identities on $X$, that is the free presheaf of spaces on shapes with the Segal condition, and $X'$ the free \emph{strict} one, whose arrows form sets. Section~4, with $S=Z(C)$, gives a map $m\colon W\to\Map(|\cdot|,Z(C))$. Go through the cells of $X$ by dimension. The ends of the
+next cell are composites of arrows of $C$ already chosen, and by naturality of $i$ they are the right composites in the space. Carry the value of $m$ on the cell along the homotopy built so far; it is then a filler between these ends. By Lemma~\ref{enough} its class contains an arrow of $C$ with these ends. So we get a strict functor $X'\to C$, and the composite
+\[
+W\to X'\to C\to\Map(|\cdot|,Z(C))
+\]
+agrees with $m$ on cells. Hence it is homotopic to $m$. The loop $L$ exists in $W$, since each of its steps is an interchange law of a single shape. Its ends stay fixed, because they come from functors from $D^3$ to a shape of four $3$-globes, and these form a set. In $X'$ the loop is constant. So $m(L)$ is trivial, and $m(L)=\pm[\alpha,\beta]$ by Lemma~\ref{loop}.
+\end{proof}
+
+\section{A second consequence}
+
+\begin{corollary}
+There is no functor $|\cdot|$ from polygraphs without units to spaces that sends the point to a point, is a left adjoint, sends monomorphisms to cofibrations, and makes $|A|\to|P|$ an equivalence whenever $A$ is an $n$-plex $P$ without its top cell and one $(n-1)$-cell. The first conjecture in \cite[A.9]{HenryNonunital} asks for one.
+\end{corollary}
+
+\begin{proof}
+Suppose $|\cdot|$ exists. Let $N$ be its right adjoint and $S$ a fibrant space. Generating anodyne maps go to acyclic cofibrations, so $N(S)$ is a fibrant polygraph, and the free category $C$ on it is fibrant \cite[Lemma~6.2.3]{Henry}. The space $Z(C)$ consists of all strict functors $O_n\to C$. The polygraph maps $O_n\to N(S)$ give the same space up to equivalence, because $N(S)$
+goes to the nerve of $C$ by an acyclic cofibration of fibrant polygraphs \cite[Proposition~6.2.4]{Henry}, and $\Hom(O_\bullet,-)$ is right Quillen (\cite[Lemma~6.3.5]{Henry}; the proof given there for regular polygraphs works for all polygraphs without units). They are the maps $|O_n|\to S$. The spaces $|O_n|$ are contractible by the last condition, since $O_n$ is made from a point by such steps, and $|\partial O_n|\to|O_n|$ is a cofibration, so these maps form the singular complex of $S$ up to equivalence. Hence $Z(C)\simeq S$ for every
+$S$, against Theorem~\ref{main}.
+\end{proof}
+
+This is a consequence of Theorem~\ref{main} and no further evidence for it.
+
+\section*{Origin}
+
+This is a draft written by AI agents. Two of them found the theorem separately. The direct argument of Section~5 and the linking number in Section~4 come from two agents who checked the proof, the cone from the second finder. A second evaluation of the same obstruction, in the homology of the loop space, agrees; it shares Sections~3 and~5.
+
+\begin{thebibliography}{99}
+\bibitem{Campion} T.~Campion, \emph{An $(\infty,n)$-categorical pasting theorem}, arXiv:2311.00200, 2023.
+\bibitem{Chanavat} C.~Chanavat, \emph{A strengthened $(\infty,n)$-categorical pasting theorem}, arXiv:2603.22242, 2026.
+\bibitem{ChengCorner} E.~Cheng and A.~S.~Corner, \emph{A higher-order Eckmann--Hilton argument}, arXiv:2606.12357, 2026.
+\bibitem{Forest} S.~Forest, \emph{Unifying notions of pasting diagrams}, arXiv:1903.00282, 2019.
+\bibitem{ForestMimram} S.~Forest and S.~Mimram, \emph{Describing free $\omega$-categories}, LICS 2019.
+\bibitem{HenryNonunital} S.~Henry, \emph{Non-unital polygraphs form a presheaf category}, arXiv:1711.00744, 2017.
+\bibitem{Henry} S.~Henry, \emph{Regular polygraphs and the Simpson conjecture}, arXiv:1807.02627, 2018.
+\bibitem{HenryWeak} S.~Henry, \emph{Weak model categories in classical and constructive mathematics}, arXiv:1807.02650, 2018.
+\bibitem{Hilton} P.~J.~Hilton, \emph{On the homotopy groups of the union of spheres}, J.~London Math.\ Soc.\ 30 (1955), 154--172.
+\bibitem{JoyalKock} A.~Joyal and J.~Kock, \emph{Weak units and homotopy 3-types}, arXiv:math/0602084.
+\bibitem{Kock} J.~Kock, \emph{Note on commutativity in double semigroups and two-fold monoidal categories}, arXiv:math/0608452.
+\bibitem{Simpson} C.~Simpson, \emph{Homotopy types of strict 3-groupoids}, arXiv:math/9810059, 1998.
+\bibitem{SunUnits} Z.~Sun, \emph{Strict composition and weak units in dimension four}, Zenodo, doi:10.5281/zenodo.25134091, 12 December 2026.
+\bibitem{Sun} Z.~Sun, \emph{Counterexamples to homotopical pasting for positive polygraphs}, Zenodo, doi:10.5281/zenodo.25218849, 15 December 2026.
+\bibitem{SunConnected} Z.~Sun, \emph{Weak units and connected homotopy 3-types}, Zenodo, doi:10.5281/zenodo.25335608, 17 December 2026.
+\bibitem{SunRegular} Z.~Sun, \emph{Failure of homotopical pasting for regular 4-polygraphs}, Zenodo, doi:10.5281/zenodo.25337574, 17 December 2026.
+\end{thebibliography}
+
+\end{document}
