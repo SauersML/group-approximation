@@ -27,8 +27,9 @@ factor and its displacement under the first factor is integrable, then `S ω y` 
 `ζ γ = z (γ⁻¹ ω)` is a map with `S ((g, h) ω) (g y) = h (S ω y)` whose minors are integrable.
 
 `H` is the unit ball of a real inner product space `V`. What is used of the scalars is a `Pairing`:
-the function `|⟨x, z⟩|²` of two vectors, which is quadratic in `x`. Over the octonions no bilinear
-product is written down for it, and none is needed. `Motions` is what is used of the group.
+the function `|⟨x, z⟩|²` of two vectors, which is homogeneous of degree two in `x`. Over the
+octonions no bilinear product is written down for it, and none is needed. `Motions` is what is used
+of the group.
 -/
 
 open Metric Set
@@ -40,9 +41,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 variable (V) in
 /-- The square of the absolute value of the product of two vectors, for a hyperbolic space over the
-real numbers, the complex numbers, the quaternions or the octonions. The lower bound says that the
-inner product of `V` is the real part of the product, the upper bound is the inequality of Cauchy
-and Schwarz. -/
+real numbers, the complex numbers, the quaternions or the octonions. The lower bound holds because
+the inner product of `V` is the real part of the product, the upper bound is the inequality of
+Cauchy and Schwarz. -/
 structure Pairing where
   /-- the function `|⟨x, z⟩|²` -/
   absSq : V → V → ℝ

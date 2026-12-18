@@ -193,7 +193,8 @@ theorem countable_of_generating {S : Finset Γ} (hS : IsSymmetricGeneratingSet (
   obtain ⟨l', hl'⟩ := h1 l hl.letters
   exact ⟨l', hl'.trans hl.prod_eq⟩
 
-/-- A function on the group with `f (g h) ≤ f g + f h + c` grows at most like the word length. -/
+/-- A function on the group with `f 1 ≤ 0` and `f (g h) ≤ f g + f h + c` grows at most like the word
+length. -/
 theorem exists_le_wordNorm {S : Finset Γ} (hS : IsSymmetricGeneratingSet (S : Set Γ)) {f : Γ → ℝ}
     {c : ℝ} (h1 : f 1 ≤ 0) (hf : ∀ g h, f (g * h) ≤ f g + f h + c) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ g : Γ, f g ≤ C * wordNorm (S : Set Γ) g := by
