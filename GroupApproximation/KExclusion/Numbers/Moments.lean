@@ -555,9 +555,9 @@ theorem box_le_row {K : ℕ} {u t s : ℝ} (ht : 0 ≤ t) (hs : 0 < s) {c N l : 
   exact hasSum_le s₂ s₃.hasSum s₁
 
 /-- **Moments of distances, uniformly in the time.**  From the heights `u * i` the mean of the
-`n`-th power of the distance less its expected value is at most `C * √k ^ n`, up to an error that
-gets small in large boxes, for all times up to `T` at once.  The constant `C` depends only on `K`
-and `n`. -/
+`n`-th power of the distance less its value at the start, `u * k`, is at most `C * √k ^ n`, up to
+an error that gets small in large boxes, for all times up to `T` at once.  The constant `C`
+depends only on `K` and `n`. -/
 theorem distance_moments (K n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : ℝ}, 0 ≤ u → u ≤ K →
     ∀ (T : ℝ) (z : ℤ) {k : ℕ}, 1 ≤ k → ∀ {ε : ℝ}, 0 < ε → ∃ m₀ : ℤ, ∀ m, m₀ ≤ m →
       ∀ t ∈ Set.Icc (0 : ℝ) T, (box (K : ℝ) (Icc (-m) m)).semi t
