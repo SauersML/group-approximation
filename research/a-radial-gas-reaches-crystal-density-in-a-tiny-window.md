@@ -5,7 +5,7 @@ kind: claim
 title: "A gas in infinite space with a radial pair force made for the fcc crystal goes from almost empty to at least nearly the crystal's density within a very small window of the activity (this is not a phase transition)"
 ---
 
-**This is not a phase transition.** A smooth pressure is compatible with everything said here. The window is very small, but it is a window. Whether the density jumps is open, see `a-radial-pair-potential-has-a-crystal`.
+**This is not a phase transition.** A smooth pressure is compatible with everything said here. The window is very small, but it is a window. For the force of this page it is open whether the density jumps. For a force of the same kind, with a well much narrower than its other windows, a jump is shown in `the-density-of-a-crystal-of-springs-jumps` (proof by AI agents, read by AI agents only).
 
 **In plain words.** A piece of crystal pays for its surface. For pieces up to a certain length this is known from `a-radial-force-freezes-at-one-length-scale`. A larger piece can be cut into cubes of that length, and the cuts cost little per particle. So just below the crystal's own activity there are hardly any pieces at all, and just above it the crystal is the better choice. The statement is about infinite space, but it uses only what is known at one length.
 

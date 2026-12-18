@@ -55,4 +55,4 @@ is at most `exp(-cλm/2)`. So once the volume is paid for by the pressure, every
 
 The exact definitions of cost, quiet layer and cluster are in sections 3 to 5 of the proof page. It also has the bound for single patterns on a torus (Theorem 6.1, Corollary 6.2) and the torus without defects (6.8).
 
-**Not claimed.** Whether the density jumps, and whether there is long-range order, isn't shown here. Nor is it shown that `κ` or `λ` of ordinary size are enough, and nothing is said about a force without forbidden distances.
+**Not claimed.** Whether the density jumps, and whether there is long-range order, isn't shown here. (The jump has a page of its own, `the-density-of-a-crystal-of-springs-jumps`, which rests on (C).) Nor is it shown that `κ` or `λ` of ordinary size are enough, and nothing is said about a force without forbidden distances.
