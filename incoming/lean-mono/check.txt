@@ -1,0 +1,3 @@
+# lean-mono, 2026-12-18T02:33Z: Monomorphisms of polygraphs are the maps that are injective on generators
+GroupApproximation.StrictCat.Poly.Mono Simpson.NUCat.IsPolygraph.injective Simpson.Polygraph.cofibration_of_mono Simpson.Polygraph.mono_iff
+GroupApproximation.StrictCat.Poly.BridgeMono GeneralSimpson.Polygraph.cof_eq_monomorphisms
