@@ -37,6 +37,7 @@ noncomputable def pole : Bary.Boundary E :=
 
 theorem φ_pole : M.φ (M.pole : E) = (M.one, 0) := M.φ.apply_symm_apply _
 
+include M in
 theorem nontrivial : Nontrivial E :=
   ⟨⟨M.φ.symm (M.one, 0), 0, fun h => by
     have h1 := M.norm_pole

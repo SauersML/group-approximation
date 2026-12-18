@@ -1,6 +1,7 @@
 import GroupApproximation.Taut.Boundary.PlaneIsom
 import GroupApproximation.Taut.Boundary.Statement
 import GroupApproximation.Taut.Ergodic.Statement
+import Mathlib.GroupTheory.GroupAction.Transitive
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 
 /-!
@@ -537,8 +538,9 @@ theorem q_boundary_eq_zero (b c : Bary.Boundary E) : M.q b c = 0 ↔ b = c := by
     rw [M.q_eq] at h
     have h2 : (1 - ⟪(b : E), c⟫) ^ 2 = 0 := le_antisymm (by linarith) (sq_nonneg _)
     have h3 := (pow_eq_zero_iff two_ne_zero).1 h2
-    exact Subtype.ext ((inner_eq_one_iff_of_norm_eq_one (norm_eq_of_mem_sphere b)
-      (norm_eq_of_mem_sphere c)).1 (by linarith))
+    have h4 : ⟪(b : E), c⟫ = 1 := by linarith
+    exact Subtype.ext ((inner_eq_one_iff_of_norm_eq_one (𝕜 := ℝ) (norm_eq_of_mem_sphere b)
+      (norm_eq_of_mem_sphere c)).1 h4)
   · rintro rfl
     rw [M.q_self, norm_eq_of_mem_sphere b]
     norm_num

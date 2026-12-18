@@ -57,47 +57,64 @@ theorem map_smul_visual (hN : 3 ≤ Module.finrank ℝ E) (hδ : ∀ ξ : Bary.B
     (motion (M := M) hy).symm.bd.measurable, e1] at e2
   exact e2
 
+variable (M) in
+/-- The visual measures of the points, as a kernel. -/
+theorem exists_visualKernel (hN : 3 ≤ Module.finrank ℝ E) (h : ℝ) :
+    ∃ κ : Kernel M.Point (Bary.Boundary E), ∀ y : M.Point,
+      κ y = M.lines.visual (vis0 E) h (pt (M.chart y)) := by
+  haveI := isProbabilityMeasure_vis0 (E := E) (by omega)
+  have hb : Measurable fun q : M.Point × Bary.Boundary E =>
+      (⟨pt (M.chart q.1), mem_ball_zero_iff.2 (norm_pt_lt _)⟩ : ball (0 : E) 1) :=
+    ((contDiff_pt (n := 0)).continuous.measurable.comp
+      (M.chart.continuous.measurable.comp measurable_fst)).subtype_mk
+  have hd : Measurable (Function.uncurry fun (y : M.Point) (ξ : Bary.Boundary E) =>
+      ENNReal.ofReal (Real.exp (-h * M.lines.busemann ξ (pt (M.chart y))))) := by
+    rw [Function.uncurry_def]
+    exact M.lines.measurable_visualDensity h measurable_snd hb
+  refine ⟨(Kernel.const M.Point (vis0 E)).withDensity fun y ξ =>
+    ENNReal.ofReal (Real.exp (-h * M.lines.busemann ξ (pt (M.chart y)))), fun y => ?_⟩
+  rw [Kernel.withDensity_apply _ hd, Kernel.const_apply, Bary.Lines.visual]
+
+variable (M) in
+/-- The barycentre of a measure on the sphere, in the chart. -/
+noncomputable def centre (μ : Measure (Bary.Boundary E)) : E :=
+  Bary.IsModel.cbar M.lines (MeasurableEquiv.refl _) μ
+
+variable (M) in
+theorem measurable_centre : Measurable M.centre :=
+  Bary.IsModel.measurable_cbar (homogeneous M) (MeasurableEquiv.refl _)
+
+/-- The isometries carry barycentres to barycentres. -/
+theorem centre_map (g : M.Isom) {μ : Measure (Bary.Boundary E)} [IsProbabilityMeasure μ]
+    (hμ : ∀ ξ, μ {ξ} < 2⁻¹) : M.centre (μ.map fun ξ => g • ξ) = act g (M.centre μ) := by
+  have hs : Bary.Lines.SmallAtoms (μ.map (MeasurableEquiv.refl (Bary.Boundary E))) := by
+    have h : μ.map (MeasurableEquiv.refl (Bary.Boundary E)) = μ := Measure.map_id
+    rw [h]
+    refine ⟨IsProbabilityMeasure.ne_zero μ, fun ξ => ?_⟩
+    rw [measure_univ, one_div]
+    exact hμ ξ
+  have h1 := Bary.IsModel.cbar_map (homogeneous M) (MeasurableEquiv.refl _)
+    (isoMotion g).bd.measurable (isoMotion g) (fun _ => rfl) hs
+  have h2 : (fun ξ : Bary.Boundary E => g • ξ) = (isoMotion g).bd := rfl
+  have h3 : ∀ y : E, Bary.ofBall y = ofPt y := fun _ => rfl
+  have h4 : ∀ y : E, Bary.toBall y = pt y := fun _ => rfl
+  rw [h3, h4, isoMotion_pt, ofPt_pt, ← h2] at h1
+  exact h1
+
 /-- The barycentre and the visual measures. -/
 theorem hasCentre_boundary (hN : 3 ≤ Module.finrank ℝ E) (hδ : ∀ ξ : Bary.Boundary E,
     LinearMap.trace ℝ E (M.lines.proj ξ : E →ₗ[ℝ] E) = δ) :
     Boundary.HasCentre M.Isom (Bary.Boundary E) M.Point := by
-  haveI := isProbabilityMeasure_vis0 (E := E) (by omega)
-  have hb : Measurable fun q : M.Point × Bary.Boundary E =>
-      (⟨pt (M.chart q.1), mem_ball_zero_iff.2 (norm_pt_lt _)⟩ : ball (0 : E) 1) :=
-    (((contDiff_pt (n := 0)).continuous.comp (M.chart.continuous.comp continuous_fst)).subtype_mk
-      fun q => mem_ball_zero_iff.2 (norm_pt_lt (M.chart q.1))).measurable
-  have hd : Measurable (Function.uncurry fun (y : M.Point) (ξ : Bary.Boundary E) =>
-      ENNReal.ofReal (Real.exp (-((Module.finrank ℝ E : ℝ) + δ - 2) *
-        M.lines.busemann ξ (pt (M.chart y))))) :=
-    M.lines.measurable_visualDensity ((Module.finrank ℝ E : ℝ) + δ - 2) measurable_snd hb
-  obtain ⟨κ, hκ⟩ : ∃ κ : Kernel M.Point (Bary.Boundary E), ∀ y, κ y =
-      M.lines.visual (vis0 E) (Module.finrank ℝ E + δ - 2) (pt (M.chart y)) :=
-    ⟨(Kernel.const M.Point (vis0 E)).withDensity fun y ξ =>
-      ENNReal.ofReal (Real.exp (-((Module.finrank ℝ E : ℝ) + δ - 2) *
-        M.lines.busemann ξ (pt (M.chart y)))), fun y => by
-      rw [Kernel.withDensity_apply _ hd, Kernel.const_apply]
-      rfl⟩
-  refine ⟨fun μ => M.chart.symm (Bary.IsModel.cbar M.lines (MeasurableEquiv.refl _) μ), κ,
-    ⟨fun y => ?_⟩, ?_, fun g μ hμ => ?_, fun g y => ?_⟩
+  obtain ⟨κ, hκ⟩ := exists_visualKernel M hN (Module.finrank ℝ E + δ - 2)
+  have hm : Measurable fun μ : Measure (Bary.Boundary E) => M.chart.symm (M.centre μ) :=
+    M.chart.symm.continuous.measurable.comp (measurable_centre M)
+  refine ⟨fun μ => M.chart.symm (M.centre μ), κ, ⟨fun y => ?_⟩, hm.comp measurable_subtype_coe,
+    fun g μ hμ => ?_, fun g y => ?_⟩
   · rw [hκ]
     exact isProbabilityMeasure_visual (by omega) hδ rfl (norm_pt_lt _)
-  · exact M.chart.symm.continuous.measurable.comp
-      ((Bary.IsModel.measurable_cbar (homogeneous M) (MeasurableEquiv.refl _)).comp
-        measurable_subtype_coe)
   · haveI := hμ.1
-    have hs : Bary.Lines.SmallAtoms (μ.map (MeasurableEquiv.refl (Bary.Boundary E))) := by
-      have h : μ.map (MeasurableEquiv.refl (Bary.Boundary E)) = μ := Measure.map_id
-      rw [h]
-      refine ⟨IsProbabilityMeasure.ne_zero μ, fun ξ => ?_⟩
-      rw [measure_univ, one_div]
-      exact hμ.2 ξ
-    have h := (Bary.IsModel.cbar_map (homogeneous M) (MeasurableEquiv.refl _)
-      (isoMotion g).bd.measurable (isoMotion g) (fun _ => rfl) hs).trans
-        ((congrArg ofPt (isoMotion_pt g
-          (Bary.IsModel.cbar M.lines (MeasurableEquiv.refl _) μ))).trans (ofPt_pt _))
-    exact congrArg M.chart.symm h
-  · rw [hκ, hκ]
-    exact (map_smul_visual hN hδ g (M.chart y)).symm
+    rw [smul_chart_symm, centre_map g hμ.2]
+  · rw [hκ, hκ, chart_smul, map_smul_visual hN hδ]
 
 theorem quasiMeasurePreserving_visual (hN : 3 ≤ Module.finrank ℝ E)
     (hδ : ∀ ξ : Bary.Boundary E, LinearMap.trace ℝ E (M.lines.proj ξ : E →ₗ[ℝ] E) = δ)
@@ -118,10 +135,11 @@ variable {Γ : Type*} [Group Γ] [MulAction Γ E]
   (hΓ : ∀ (g : Γ) (y z : E), M.dst (g • y) (g • z) = M.dst y z)
 
 /-- A group that keeps the distances maps to the group of isometries. -/
-def isomHom : Γ →* M.Isom where
+noncomputable def isomHom : Γ →* M.Isom where
   toFun g := mkIsom (fun y => g • y) (fun y => g⁻¹ • y) (inv_smul_smul g) (smul_inv_smul g) (hΓ g)
-  map_one' := IsometryEquiv.ext fun y => one_smul Γ (y : E)
-  map_mul' g h := IsometryEquiv.ext fun y => mul_smul g h (y : E)
+  map_one' := IsometryEquiv.ext fun y => (one_smul Γ : ∀ z : E, (1 : Γ) • z = z) y
+  map_mul' g h := IsometryEquiv.ext fun y =>
+    (mul_smul g h : ∀ z : E, (g * h) • z = g • h • z) y
 
 theorem isomHom_smul (g : Γ) (ξ : Bary.Boundary E) :
     isomHom hΓ g • ξ = (grpMotion hΓ g).bd ξ :=
@@ -152,7 +170,7 @@ theorem exists_boundaryMap_model (hN : 3 ≤ Module.finrank ℝ E) (hδ : ∀ ξ
     letI := boundaryAction hΓ
     ∃ Φ : Ω × Bary.Boundary E → Bary.Boundary E, Measurable Φ ∧
       (∀ γ : Γ × Γ, ∀ᵐ ω ∂m, ∀ᵐ b ∂(M.space hN hδ).ν 0,
-        Φ (γ • ω, side i γ • b) = side (!i) γ • Φ (ω, b)) ∧
+        Φ (γ • ω, Deform.side i γ • b) = Deform.side (!i) γ • Φ (ω, b)) ∧
       ∀ᵐ ω ∂m, ∀ c, (M.space hN hδ).ν 0 {b | Φ (ω, b) = c} = 0 := by
   haveI : ProperSpace E := FiniteDimensional.proper ℝ E
   letI : MulAction Γ M.Isom := MulAction.compHom M.Isom (isomHom hΓ)

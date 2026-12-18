@@ -47,7 +47,7 @@ variable (M) in
 /-- The group of all isometries of the plane. -/
 abbrev Isom : Type _ := M.Point ≃ᵢ M.Point
 
-instance : MulAction M.Isom M.Point where
+noncomputable instance : MulAction M.Isom M.Point where
   smul g y := g y
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
@@ -59,9 +59,13 @@ instance : IsIsometricSMul M.Isom M.Point := ⟨fun g => g.isometry⟩
 /-! ### Isometries as maps of the chart -/
 
 /-- An isometry as a map of the chart. -/
-def act (g : M.Isom) (y : E) : E := g y
+noncomputable def act (g : M.Isom) (y : E) : E := g y
 
 theorem dst_act (g : M.Isom) (y z : E) : M.dst (act g y) (act g z) = M.dst y z := g.dist_eq y z
+
+theorem smul_chart_symm (g : M.Isom) (y : E) : g • M.chart.symm y = M.chart.symm (act g y) := rfl
+
+theorem chart_smul (g : M.Isom) (y : M.Point) : M.chart (g • y) = act g (M.chart y) := rfl
 
 theorem act_mul (g h : M.Isom) (y : E) : act (g * h) y = act g (act h y) := rfl
 
@@ -239,10 +243,8 @@ theorem q_neg_neg (p r : E) : M.q (-p) (-r) = M.q p r := by
 
 theorem isIso_neg : M.IsIso fun p => -p := by
   refine ⟨fun p hp => ?_, fun p r _ _ => ?_⟩
-  · change ‖-p‖ < 1
-    rwa [norm_neg]
-  · change M.q (-p) (-r) * _ = _ * ((1 - ‖-p‖ ^ 2) * (1 - ‖-r‖ ^ 2))
-    rw [norm_neg, norm_neg, q_neg_neg]
+  · rwa [norm_neg]
+  · rw [norm_neg, norm_neg, q_neg_neg]
 
 variable (M) in
 /-- The reflection in the centre. -/
@@ -253,7 +255,8 @@ noncomputable def sym : M.Isom :=
 
 theorem act_sym (y : E) : act M.sym y = -y := rfl
 
-theorem sym_mul_sym : M.sym * M.sym = 1 := IsometryEquiv.ext fun y => neg_neg (y : E)
+theorem sym_mul_sym : M.sym * M.sym = 1 :=
+  IsometryEquiv.ext fun y => (neg_neg : ∀ z : E, - -z = z) y
 
 theorem coe_sym_smul [FiniteDimensional ℝ E] (ξ : Bary.Boundary E) :
     ((M.sym • ξ : Bary.Boundary E) : E) = -(ξ : E) := by
