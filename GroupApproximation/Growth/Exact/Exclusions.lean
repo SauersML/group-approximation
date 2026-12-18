@@ -497,29 +497,29 @@ theorem growingAgree (hO : Falls) (hT : TestRises) (hC : Converges) (hA : Adjoin
   rw [abs_le] at g1 g2 g4 ⊢
   exact ⟨by linarith [g1.1, g2.2, g4.1], by linarith [g1.2, g2.1, g4.2]⟩
 
-/-- The parameter `c` against the parameter `0`, for fixed `c`. -/
-theorem agree_zero [Nonempty S] (hG : GrowingAgree) (m : ℕ) (hab : a ≠ b) (hc : 0 ≤ c) (y : S → ℝ)
-    (hl : ∀ p ∈ l, Law.IsTest p.1 ∧ 0 < p.2) (hΨ : Law.IsTest Ψ) : Small fun ρ N ↦
-      boxJ N (a / ρ) (b / ρ) (grow N m (a / ρ) (b / ρ) 0 0) (onFronts (place y ρ) ρ 0 l)
-          (atEnd (place y ρ) ρ 0 l Ψ) -
-        boxJ N (a / ρ) (b / ρ) (grow N m (a / ρ) (b / ρ) c 0) (onFronts (place y ρ) ρ 0 l)
-          (atEnd (place y ρ) ρ 0 l Ψ) := by
-  intro ε hε
-  obtain ⟨ρ₀, -, h⟩ := hG m a b y l Ψ hab hl hΨ ε hε
-  exact ⟨ρ₀ * (1 + c), fun ρ hρ ↦ h c hc ρ hρ⟩
+/-- **Two exclusion processes whose parameters may both grow** with `ρ`, more slowly than `ρ`. -/
+theorem growing_two [Nonempty S] (hG : GrowingAgree) (m : ℕ) (hab : a ≠ b) (y : S → ℝ)
+    (hl : ∀ p ∈ l, Law.IsTest p.1 ∧ 0 < p.2) (hΨ : Law.IsTest Ψ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ ρ₀ : ℝ, 0 < ρ₀ ∧ ∀ c c' : ℝ, 0 ≤ c → 0 ≤ c' → ∀ ρ : ℝ, ρ₀ * (1 + c) ≤ ρ →
+      ρ₀ * (1 + c') ≤ ρ → ∃ N₀ : ℕ, ∀ N ≥ N₀,
+        |boxJ N (a / ρ) (b / ρ) (grow N m (a / ρ) (b / ρ) c 0) (onFronts (place y ρ) ρ 0 l)
+            (atEnd (place y ρ) ρ 0 l Ψ) -
+          boxJ N (a / ρ) (b / ρ) (grow N m (a / ρ) (b / ρ) c' 0) (onFronts (place y ρ) ρ 0 l)
+            (atEnd (place y ρ) ρ 0 l Ψ)| ≤ ε * ρ := by
+  obtain ⟨ρ₀, hρ₀, h⟩ := hG m a b y l Ψ hab hl hΨ (ε / 2) (half_pos hε)
+  refine ⟨ρ₀, hρ₀, fun c c' hc hc' ρ hρ hρ' ↦ ?_⟩
+  obtain ⟨N₁, h1⟩ := h c hc ρ hρ
+  obtain ⟨N₂, h2⟩ := h c' hc' ρ hρ'
+  refine ⟨max N₁ N₂, fun N hN ↦ ?_⟩
+  have h3 := abs_le.1 (h1 N ((le_max_left _ _).trans hN))
+  have h4 := abs_le.1 (h2 N ((le_max_right _ _).trans hN))
+  exact abs_le.2 ⟨by linarith [h3.2, h4.1], by linarith [h3.1, h4.2]⟩
 
 /-- **Exclusion processes with different parameters agree on the large scale.** -/
 theorem exclusionsAgree (hG : GrowingAgree) : Law.ExclusionsAgree := by
   intro m a b c c' S _ _ y l Ψ hab hc hc' hl hΨ ε hε
-  have ε2 : 0 < ε / 2 := by linarith
-  obtain ⟨ρ₁, h1⟩ := agree_zero hG m hab hc y hl hΨ (ε / 2) ε2
-  obtain ⟨ρ₂, h2⟩ := agree_zero hG m hab hc' y hl hΨ (ε / 2) ε2
-  refine ⟨max ρ₁ ρ₂, fun ρ hρ ↦ ?_⟩
-  obtain ⟨N₁, h3⟩ := h1 ρ ((le_max_left _ _).trans hρ)
-  obtain ⟨N₂, h4⟩ := h2 ρ ((le_max_right _ _).trans hρ)
-  refine ⟨max N₁ N₂, fun N hN ↦ ?_⟩
-  have h5 := abs_le.1 (h3 N ((le_max_left _ _).trans hN))
-  have h6 := abs_le.1 (h4 N ((le_max_right _ _).trans hN))
-  exact abs_le.2 ⟨by linarith [h5.2, h6.1], by linarith [h5.1, h6.2]⟩
+  obtain ⟨ρ₀, -, h⟩ := growing_two hG m hab y hl hΨ hε
+  exact ⟨max (ρ₀ * (1 + c)) (ρ₀ * (1 + c')), fun ρ hρ ↦
+    h c c' hc hc' ρ ((le_max_left _ _).trans hρ) ((le_max_right _ _).trans hρ)⟩
 
 end GroupApproximation.Growth.Exact
