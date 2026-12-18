@@ -6415,6 +6415,8 @@ import GroupApproximation.Growth.Words.Chains
 import GroupApproximation.Growth.Words.Connection
 import GroupApproximation.Growth.Words.Count
 import GroupApproximation.Growth.Words.Front
+import GroupApproximation.Growth.Words.Main
+import GroupApproximation.Growth.Words.Separation
 import GroupApproximation.Growth.Words.Sites
 import GroupApproximation.Growth.Words.Sort
 import GroupApproximation.Growth.Words.Statement
