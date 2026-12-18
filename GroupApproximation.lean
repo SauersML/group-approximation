@@ -7843,6 +7843,7 @@ import GroupApproximation.StrictCat.Poly.Agree
 import GroupApproximation.StrictCat.Poly.AnyOrientals
 import GroupApproximation.StrictCat.Poly.AtomsFree
 import GroupApproximation.StrictCat.Poly.Bridge
+import GroupApproximation.StrictCat.Poly.BridgeMono
 import GroupApproximation.StrictCat.Poly.BridgePoly
 import GroupApproximation.StrictCat.Poly.BridgeSSet
 import GroupApproximation.StrictCat.Poly.Cells
@@ -7860,6 +7861,7 @@ import GroupApproximation.StrictCat.Poly.Generated
 import GroupApproximation.StrictCat.Poly.HomOfCat
 import GroupApproximation.StrictCat.Poly.Junk
 import GroupApproximation.StrictCat.Poly.LeftAdjoint
+import GroupApproximation.StrictCat.Poly.Mono
 import GroupApproximation.StrictCat.Poly.NerveKeeps
 import GroupApproximation.StrictCat.Poly.OrientalsExist
 import GroupApproximation.StrictCat.Poly.OrientalsQuillen
