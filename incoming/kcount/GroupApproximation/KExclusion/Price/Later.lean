@@ -61,9 +61,9 @@ theorem Route.exists_saves (ha : 0 ≤ a) (hb : 0 ≤ b) (ρ : Route) (hω : ∀
       have h2 := v.add_le a b ω'
       have h3 := hc v.q.x v.q.y v.k₁ v.k₂ i1 i2 i3
       have h4 : pathPrice a b ω ρ.x v.before v.q.x = pathPrice a b ω' ρ.x v.before v.q.x :=
-        pathPrice_congr a b ω v.q.x _ (fun s hs ↦ hω _ (v.before_notMem s hs)) ρ.x
+        pathPrice_congr a b v.q.x _ (fun s hs ↦ hω _ (v.before_notMem s hs)) ρ.x
       have h5 : pathPrice a b ω v.q.y v.after ρ.y = pathPrice a b ω' v.q.y v.after ρ.y :=
-        pathPrice_congr a b ω ρ.y _ (fun s hs ↦ hω _ (v.after_notMem s hs)) v.q.y
+        pathPrice_congr a b ρ.y _ (fun s hs ↦ hω _ (v.after_notMem s hs)) v.q.y
       rw [h4, h5] at h1
       linarith
   · have h1 := ρ.price_le_of_notMem ha hb (fun s hs hsH ↦ hv ⟨s, hs, hsH⟩)

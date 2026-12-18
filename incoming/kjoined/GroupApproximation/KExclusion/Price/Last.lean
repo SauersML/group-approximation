@@ -201,10 +201,17 @@ theorem blockLaw_contact_le_last (hp : p ∈ Ioo 0 (K : ℝ)) {M x β θ h₀ h 
   have hbad : blockLaw ({ω | IsBorder K p ω l c k z} ∩
       {ω | ¬ HasGoodSlab K p M θ h P L T Y o R₀ S k I N z ω}) ≤
         η * blockLaw {ω | IsBorder K p ω l c k z} := by
-    refine (blockLaw_inter_le_mul {e : ℤ × ℕ | e.2 < k} (fun ω ω' g1 g2 ↦ IsBorder.congr g1 g2)
-      fun ω ω' g1 g2 g3 ↦ g2 (HasGoodSlab.congr hLT
-        (fun e he ↦ (g1 e (not_lt.2 he)).symm) g3)).trans ?_
-    exact (mul_le_mul_right hη _).trans_eq (mul_comm _ _)
+    have g0 : blockLaw ({ω | IsBorder K p ω l c k z} ∩
+        {ω | ¬ HasGoodSlab K p M θ h P L T Y o R₀ S k I N z ω}) ≤
+          blockLaw {ω | IsBorder K p ω l c k z} *
+            blockLaw {ω | ¬ HasGoodSlab K p M θ h P L T Y o R₀ S k I N z ω} := by
+      refine blockLaw_inter_le_mul {e : ℤ × ℕ | e.2 < k} (fun ω ω' g1 g2 ↦ IsBorder.congr g1 g2)
+        fun ω ω' g1 g2 ↦ ?_
+      have g3 : ¬ HasGoodSlab K p M θ h P L T Y o R₀ S k I N z ω := g2
+      change ¬ HasGoodSlab K p M θ h P L T Y o R₀ S k I N z ω'
+      exact fun g4 ↦ g3 (HasGoodSlab.congr hLT (fun e he ↦ (g1 e (not_lt.2 he)).symm) g4)
+    rw [mul_comm η]
+    exact g0.trans (mul_le_mul' le_rfl hη)
   -- new clocks in the tube of the slab
   have hnew : ∀ i u d, blockLaw (E i u d) ≤ ENNReal.ofReal g⁻¹ * blockLaw F' := by
     intro i u d
@@ -219,7 +226,7 @@ theorem blockLaw_contact_le_last (hp : p ∈ Ioo 0 (K : ℝ)) {M x β θ h₀ h 
       refine g2.trans (measure_mono fun ω' hω' ↦ ?_)
       have g3 : (i + 1) * T ≤ I * T := Nat.mul_le_mul_right T hi
       rw [Nat.succ_mul] at g3
-      have g4 : k + i * T - k = i * T := Nat.add_sub_cancel_left
+      have g4 : k + i * T - k = i * T := Nat.add_sub_cancel_left _ _
       obtain ⟨j, hj, hj1, hj2⟩ := hgood.exists_last_contact (l := l) (z := z) (c := c) (N := N)
         (k := k) hp.1 hp.2 hM hKh hLT (Nat.le_add_right _ _)
         (by omega) mem_tubeClocks_time
@@ -254,6 +261,123 @@ theorem blockLaw_contact_le_last (hp : p ∈ Ioo 0 (K : ℝ)) {M x β θ h₀ h 
           η * blockLaw {ω | IsBorder K p ω l c k z} := by
         rw [hginv]
         ring
+
+/-! ### Numbers -/
+
+/-- The length of the tube, and the place where it ends. -/
+theorem tube_sizes {M h x θ r v : ℝ} (hM : 0 < M) (hx : 0 < x) (hh : 1 ≤ h) (hθ : 0 < θ)
+    (hr : 0 < r) (h1 : 1 / θ * x / M ≤ h) (h2 : x / (M * r) ≤ h) {Λ : ℕ} (hΛ : Λ = ⌈M * h / x⌉₊)
+    {Y : ℤ} (hY : Y = ⌊v * Λ⌋) :
+    (Λ : ℝ) ≤ (M / x + 1) * h ∧ (0 : ℝ) < Λ ∧ 1 ≤ θ * Λ ∧ |(Y : ℝ) / Λ - v| ≤ r := by
+  have h0 : 0 < M * h / x := div_pos (mul_pos hM (one_pos.trans_le hh)) hx
+  have h3 : M * h / x ≤ Λ := by
+    rw [hΛ]
+    exact Nat.le_ceil _
+  have h4 : (Λ : ℝ) < M * h / x + 1 := by
+    rw [hΛ]
+    exact Nat.ceil_lt_add_one h0.le
+  have h5 : (0 : ℝ) < Λ := h0.trans_le h3
+  refine ⟨?_, h5, ?_, ?_⟩
+  · have g1 : (M / x + 1) * h = M * h / x + h := by ring
+    linarith
+  · have g1 := (div_le_iff₀ hM).1 h1
+    have g2 : 1 / θ * x ≤ M * h := by linarith
+    have g3 := (le_div_iff₀ hx).2 g2
+    have g4 := (div_le_iff₀ hθ).1 (g3.trans h3)
+    linarith
+  · have g1 : (Y : ℝ) ≤ v * Λ := by
+      rw [hY]
+      exact Int.floor_le _
+    have g2 : v * Λ < Y + 1 := by
+      rw [hY]
+      exact Int.lt_floor_add_one _
+    have g3 : 1 ≤ r * Λ := by
+      have g4 := (div_le_iff₀ (mul_pos hM hr)).1 h2
+      have g5 : x ≤ r * (M * h) := by linarith
+      have g6 := (one_le_div hx).2 g5
+      have g7 : r * (M * h) / x = r * (M * h / x) := by ring
+      rw [g7] at g6
+      exact g6.trans (mul_le_mul_of_nonneg_left h3 hr.le)
+    have g4 : (Y : ℝ) / Λ - v = (Y - v * Λ) / Λ := by
+      rw [sub_div, mul_div_assoc, div_self h5.ne', mul_one]
+    rw [g4, abs_div, abs_of_pos h5, div_le_iff₀ h5]
+    exact abs_le.2 ⟨by linarith, by linarith⟩
+
+/-- How long a slab has to be. -/
+theorem exists_slab_size (D : ℝ) {q o : ℝ} (hq : 0 ≤ q) (ho : 0 < o) :
+    ∃ A₀ : ℝ, D * q ≤ A₀ ∧ 1 ≤ A₀ * o ∧ q ≤ A₀ := by
+  refine ⟨max (D * q) (1 / o) + q, (le_max_left _ _).trans (le_add_of_nonneg_right hq), ?_,
+    le_add_of_nonneg_left ((one_div_pos.2 ho).le.trans (le_max_right _ _))⟩
+  rw [← div_le_iff₀ ho]
+  exact (le_max_right _ _).trans (le_add_of_nonneg_right hq)
+
+theorem quarter_le {q s h : ℝ} (hq : 0 < q) (h1 : s ≤ q * h) : 1 / (4 * q) * s ≤ h / 4 := by
+  have h2 : 0 < 4 * q := by linarith
+  rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ h2]
+  linarith
+
+/-- The probability that a best way misses all good slabs is small. -/
+theorem miss_error_le {A m : ℕ} {C c h X L q i : ℝ} (hL : 1 ≤ L) (hX : 0 < X) (hh : 1 ≤ h)
+    (hc : 0 < c) (hLC : 2 * |C| ≤ L) (hXm : L ^ (A + 2) ≤ X ^ m) (hq : X ≤ q) (hi : X ≤ i)
+    (hexp : 2 * X ^ m ≤ Real.exp (c * X)) :
+    ENNReal.ofReal (C / q ^ m) + ENNReal.ofReal (Real.exp (-(c * h * i))) ≤
+      ENNReal.ofReal (1 / L ^ (A + 1)) := by
+  have hL0 : 0 < L := one_pos.trans_le hL
+  have hLA : 0 < L ^ (A + 1) := pow_pos hL0 _
+  have g1 : C / q ^ m ≤ 1 / L ^ (A + 1) / 2 := by
+    have g2 : L ^ (A + 2) ≤ q ^ m := hXm.trans (pow_le_pow_left₀ hX.le hq m)
+    have g3 : 0 < L ^ (A + 2) := pow_pos hL0 _
+    have g4 : C / q ^ m ≤ |C| / L ^ (A + 2) :=
+      (div_le_div_of_nonneg_right (le_abs_self C) (g3.le.trans g2)).trans
+        (div_le_div_of_nonneg_left (abs_nonneg C) g3 g2)
+    refine g4.trans ?_
+    rw [div_le_iff₀ g3, pow_succ L (A + 1)]
+    have g5 : 1 / L ^ (A + 1) * L ^ (A + 1) = 1 := div_mul_cancel₀ 1 hLA.ne'
+    have g6 : 1 / L ^ (A + 1) / 2 * (L ^ (A + 1) * L) =
+        1 / L ^ (A + 1) * L ^ (A + 1) * L / 2 := by ring
+    rw [g6, g5]
+    linarith
+  have g2 : Real.exp (-(c * h * i)) ≤ 1 / L ^ (A + 1) / 2 := by
+    have g4 : L ^ (A + 1) ≤ X ^ m := (pow_le_pow_right₀ hL (Nat.le_succ (A + 1))).trans hXm
+    have g5 : c * X ≤ c * h * i := by
+      have g6 : 1 * X ≤ h * i := mul_le_mul hh hi hX.le (zero_le_one.trans hh)
+      have g7 := mul_le_mul_of_nonneg_left g6 hc.le
+      linarith
+    have g6 : 2 * L ^ (A + 1) ≤ Real.exp (c * h * i) := by
+      have g7 := Real.exp_le_exp.2 g5
+      linarith
+    rw [Real.exp_neg, div_div, one_div, mul_comm (L ^ (A + 1)) 2]
+    exact inv_anti₀ (mul_pos two_pos hLA) g6
+  have g3 : 0 ≤ 1 / L ^ (A + 1) / 2 := (half_pos (one_div_pos.2 hLA)).le
+  refine (add_le_add (ENNReal.ofReal_le_ofReal g1) (ENNReal.ofReal_le_ofReal g2)).trans_eq ?_
+  rw [← ENNReal.ofReal_add g3 g3, add_halves]
+
+/-- The number of slabs that are possible. -/
+theorem count_le {A₀ A' B' h X i q : ℝ} (hX : 1 ≤ X) (hh : 0 ≤ h) (hhX : h ≤ X) (hA₀ : 0 ≤ A₀)
+    (hA' : 0 ≤ A') (hB' : 0 ≤ B') (hi : i ≤ 2 * X) (hq0 : 0 ≤ q)
+    (hq : q ≤ 2 * (A₀ + 1) * X ^ 2)
+    (hC : 2 * (2 * (2 * B' * (2 * (A₀ + 1)) + 1) * (2 * A' + 1)) ≤ X) :
+    i * ((2 * (B' * q) + 1) * (2 * (A' * h) + 1)) * 2 ≤ X ^ 5 := by
+  have hX0 : 0 ≤ X := zero_le_one.trans hX
+  have h2 : 1 ≤ X ^ 2 := one_le_pow₀ hX
+  have g1 : 2 * (B' * q) + 1 ≤ (2 * B' * (2 * (A₀ + 1)) + 1) * X ^ 2 := by
+    have g2 := mul_le_mul_of_nonneg_left hq (mul_nonneg zero_le_two hB')
+    linarith
+  have g2 : 2 * (A' * h) + 1 ≤ (2 * A' + 1) * X := by
+    have g3 := mul_le_mul_of_nonneg_left hhX (mul_nonneg zero_le_two hA')
+    linarith
+  have e1 : 0 ≤ 2 * (B' * q) + 1 := by positivity
+  have e2 : 0 ≤ 2 * (A' * h) + 1 := by positivity
+  have e3 : 0 ≤ (2 * B' * (2 * (A₀ + 1)) + 1) * X ^ 2 := by positivity
+  have g3 := mul_le_mul g1 g2 e2 e3
+  have g4 := mul_le_mul hi g3 (mul_nonneg e1 e2) (mul_nonneg zero_le_two hX0)
+  have g5 := mul_le_mul_of_nonneg_right hC (pow_nonneg hX0 4)
+  calc i * ((2 * (B' * q) + 1) * (2 * (A' * h) + 1)) * 2 ≤
+        2 * X * ((2 * B' * (2 * (A₀ + 1)) + 1) * X ^ 2 * ((2 * A' + 1) * X)) * 2 :=
+        mul_le_mul_of_nonneg_right g4 zero_le_two
+    _ = 2 * (2 * (2 * B' * (2 * (A₀ + 1)) + 1) * (2 * A' + 1)) * X ^ 4 := by ring
+    _ ≤ X * X ^ 4 := g5
+    _ = X ^ 5 := by ring
 
 /-! ### The sizes -/
 
@@ -300,16 +424,9 @@ theorem HeightsArePrices.nearlyLast (H : HeightsArePrices K p) (hp : p ∈ Ioo 0
   have ho2 : o ≤ o₁ := by
     rw [ho]
     exact min_le_left _ _
-  obtain ⟨A₀, hA₀⟩ : ∃ A₀, A₀ = max (D * (M / x + 1)) (1 / o) + (M / x + 1) := ⟨_, rfl⟩
-  have hA₀1 : D * (M / x + 1) ≤ A₀ := by
-    rw [hA₀]
-    exact (le_max_left _ _).trans (le_add_of_nonneg_right (by positivity))
-  have hA₀2 : 1 ≤ A₀ * o := by
-    rw [← div_le_iff₀ ho0, hA₀]
-    exact (le_max_right _ _).trans (le_add_of_nonneg_right (by positivity))
-  have hA₀3 : M / x + 1 ≤ A₀ := by
-    rw [hA₀]
-    exact le_add_of_nonneg_left ((one_div_pos.2 ho0).le.trans (le_max_right _ _))
+  have hMx1 : 0 < M / x + 1 := by linarith
+  obtain ⟨A₀, hA₀1, hA₀2, hA₀3⟩ := exists_slab_size D hMx1.le ho0
+  have hA₀0 : 0 < A₀ := hMx1.trans_le hA₀3
   obtain ⟨A', B', c, h₁, hA', hB', hc, hh₁, hgood⟩ := H.exists_good_slab_le hp hcheap hS hM0 hx hβ
     hθ (v₀ := |v| + ρ) (o := o) (A₀ := A₀) (fun v' hv' ↦ by
       have g1 := abs_sub_abs_le_abs_sub v' v
@@ -332,8 +449,12 @@ theorem HeightsArePrices.nearlyLast (H : HeightsArePrices K p) (hp : p ∈ Ioo 0
     linarith
   obtain ⟨C, hC⟩ := hgood m
   obtain ⟨X₁, -, hX₁⟩ := exists_mul_pow_le_exp 2 hc m
-  obtain ⟨C', hC'⟩ : ∃ C' : ℝ, C' = 2 * (2 * (2 * B' * (2 * (A₀ + 1)) + 1) * (2 * A' + 1)) +
-    2 * (A₀ + 1) + 2 * M + 1 := ⟨_, rfl⟩
+  have hA'0 : 0 ≤ A' := zero_le_one.trans hA'
+  obtain ⟨G, hG⟩ : ∃ G : ℝ, G = 2 * (2 * (2 * B' * (2 * (A₀ + 1)) + 1) * (2 * A' + 1)) := ⟨_, rfl⟩
+  have hG0 : 0 ≤ G := by
+    rw [hG]
+    positivity
+  obtain ⟨C', hC'⟩ : ∃ C' : ℝ, C' = G + 2 * (A₀ + 1) + 2 * M + 1 := ⟨_, rfl⟩
   refine ⟨max h₁ (max h₀ (max (20 / 9 / β) (max ((K : ℝ) + 2) (max (1 / θ * x / M)
     (x / (M * ρ')))))), ?_⟩
   -- how large `L` has to be
@@ -386,49 +507,15 @@ theorem HeightsArePrices.nearlyLast (H : HeightsArePrices K p) (hp : p ∈ Ioo 0
     exact hm1
   -- the tube
   obtain ⟨Λ, hΛ⟩ : ∃ Λ, Λ = ⌈M * h / x⌉₊ := ⟨_, rfl⟩
-  have hΛ1 : M * h / x ≤ Λ := by
-    rw [hΛ]
-    exact Nat.le_ceil _
-  have hΛ2 : (Λ : ℝ) ≤ (M / x + 1) * h := by
-    have g1 : (Λ : ℝ) < M * h / x + 1 := by
-      rw [hΛ]
-      exact Nat.ceil_lt_add_one (by positivity)
-    have g2 : (M / x + 1) * h = M * h / x + h := by ring
-    linarith
-  have hΛ0 : (0 : ℝ) < Λ := (by positivity : (0 : ℝ) < M * h / x).trans_le hΛ1
-  have hΛn : 1 ≤ Λ := Nat.cast_pos.1 hΛ0
-  have hθΛ : 1 ≤ θ * Λ := by
-    have g1 := (div_le_iff₀ hM0).1 hh5
-    have g2 : 1 / θ * x ≤ M * h := by linarith
-    have g3 := (le_div_iff₀ hx).2 g2
-    have g4 := (div_le_iff₀ hθ).1 (g3.trans hΛ1)
-    linarith
   obtain ⟨Y, hY⟩ : ∃ Y : ℤ, Y = ⌊v * Λ⌋ := ⟨_, rfl⟩
-  have hYv : |(Y : ℝ) / Λ - v| ≤ ρ' := by
-    have g1 : (Y : ℝ) ≤ v * Λ := by
-      rw [hY]
-      exact Int.floor_le _
-    have g2 : v * Λ < Y + 1 := by
-      rw [hY]
-      exact Int.lt_floor_add_one _
-    have g3 : 1 ≤ ρ' * Λ := by
-      have g4 := (div_le_iff₀ (mul_pos hM0 hρ'0)).1 hh6
-      have g5 : x ≤ ρ' * (M * h) := by linarith
-      have g6 := (one_le_div hx).2 g5
-      have g7 : ρ' * (M * h) / x = ρ' * (M * h / x) := by ring
-      rw [g7] at g6
-      exact g6.trans (mul_le_mul_of_nonneg_left hΛ1 hρ'0.le)
-    have g4 : (Y : ℝ) / Λ - v = (Y - v * Λ) / Λ := by
-      rw [sub_div, mul_div_assoc, div_self hΛ0.ne', mul_one]
-    rw [g4, abs_div, abs_of_pos hΛ0, div_le_iff₀ hΛ0]
-    exact abs_le.2 ⟨by linarith, by linarith⟩
+  obtain ⟨hΛ2, hΛ0, hθΛ, hYv⟩ := tube_sizes hM0 hx hh1' hθ hρ'0 hh5 hh6 hΛ hY
+  have hΛn : 1 ≤ Λ := Nat.cast_pos.1 hΛ0
   have hYV : (Y : ℝ) / Λ ∈ {v' | |v' - v| ≤ ρ} := hYv.trans hρ'1
   have hYc : (Y : ℝ) / Λ ∈ Icc (coneLo (speed K) p) (coneHi (speed K) K p) := by
     obtain ⟨g1, g2⟩ := abs_le.1 hYv
     exact ⟨by linarith, by linarith⟩
   -- the slabs
   obtain ⟨T, hT⟩ : ∃ T, T = ⌈A₀ * h⌉₊ := ⟨_, rfl⟩
-  have hA₀0 : 0 < A₀ := by linarith
   have hT1 : A₀ * h ≤ T := by
     rw [hT]
     exact Nat.le_ceil _
@@ -454,14 +541,7 @@ theorem HeightsArePrices.nearlyLast (H : HeightsArePrices K p) (hp : p ∈ Ioo 0
     have g2 := (gap_eq_zero_iff_mem hf hp).2 hYc
     rw [H.typical_eq hp hΛn, H.typical_eq hp hTn, H.typical_eq hp (show 1 ≤ T - Λ by omega), g2,
       Nat.cast_sub hΛT.le, Int.cast_sub]
-    have g3 : 1 / (4 * (M / x + 1)) * Λ ≤ h / 4 := by
-      have g4 : 1 / (4 * (M / x + 1)) * Λ ≤ 1 / (4 * (M / x + 1)) * ((M / x + 1) * h) :=
-        mul_le_mul_of_nonneg_left hΛ2 (by positivity)
-      have g5 : 1 / (4 * (M / x + 1)) * ((M / x + 1) * h) = h / 4 := by
-        have g6 : 1 / (4 * (M / x + 1)) * (4 * (M / x + 1)) = 1 :=
-          div_mul_cancel₀ 1 (by positivity)
-        linear_combination h / 4 * g6
-      linarith
+    have g3 : 1 / (4 * (M / x + 1)) * Λ ≤ h / 4 := quarter_le hMx1 hΛ2
     linarith
   obtain ⟨I, hI⟩ : ∃ I, I = ⌈X⌉₊ := ⟨_, rfl⟩
   have hI1 : X ≤ I := by
@@ -479,17 +559,9 @@ theorem HeightsArePrices.nearlyLast (H : HeightsArePrices K p) (hp : p ∈ Ioo 0
     calc (I : ℝ) * T ≤ 2 * X * ((A₀ + 1) * X) :=
           mul_le_mul hI2 g1 (Nat.cast_nonneg T) (by linarith)
       _ = 2 * (A₀ + 1) * X ^ 2 := by ring
-  have hC'1 : 2 * (A₀ + 1) ≤ C' := by
-    rw [hC']
-    have g1 : 0 ≤ 2 * (2 * (2 * B' * (2 * (A₀ + 1)) + 1) * (2 * A' + 1)) := by positivity
-    linarith
-  have hC'2 : 2 * M ≤ C' := by
-    rw [hC']
-    have g1 : 0 ≤ 2 * (2 * (2 * B' * (2 * (A₀ + 1)) + 1) * (2 * A' + 1)) := by positivity
-    linarith
-  have hC'3 : 2 * (2 * (2 * B' * (2 * (A₀ + 1)) + 1) * (2 * A' + 1)) ≤ C' := by
-    rw [hC']
-    linarith
+  have hC'1 : 2 * (A₀ + 1) ≤ C' := by linarith
+  have hC'2 : 2 * M + 1 ≤ C' := by linarith
+  have hC'3 : G ≤ C' := by linarith
   have hIT3 : ((I * T : ℕ) : ℝ) ≤ X ^ 3 := by
     have g1 : 2 * (A₀ + 1) * X ^ 2 ≤ X * X ^ 2 :=
       mul_le_mul_of_nonneg_right (hC'1.trans hX3) (by positivity)
@@ -504,11 +576,7 @@ theorem HeightsArePrices.nearlyLast (H : HeightsArePrices K p) (hp : p ∈ Ioo 0
       rw [hJ]
       exact Nat.ceil_lt_add_one (by positivity)
     have g2 : 2 * M * h ≤ 2 * M * X := mul_le_mul_of_nonneg_left hhX (by linarith)
-    have g3 : (2 * M + 1) * X ≤ X * X := by
-      refine mul_le_mul_of_nonneg_right (le_trans ?_ hX3) hX0.le
-      rw [hC']
-      have g4 : 0 ≤ 2 * (2 * (2 * B' * (2 * (A₀ + 1)) + 1) * (2 * A' + 1)) := by positivity
-      linarith
+    have g3 : (2 * M + 1) * X ≤ X * X := mul_le_mul_of_nonneg_right (hC'2.trans hX3) hX0.le
     have g4 : X * X = X ^ 2 := by ring
     linarith
   refine ⟨J, I * T, hJ2, by linarith, fun c' k z hk ↦ ?_⟩
@@ -520,74 +588,32 @@ theorem HeightsArePrices.nearlyLast (H : HeightsArePrices K p) (hp : p ∈ Ioo 0
     have g2 := Nat.cast_le.1 g1
     omega
   have hη := hC h hh1 Λ T Y hΛ hYV hT k I N z hIn hNL
-  have hηL : ENNReal.ofReal (C / ((I * T : ℕ) : ℝ) ^ m) + ENNReal.ofReal (Real.exp (-(c * h * I))) ≤
-      ENNReal.ofReal (1 / (L : ℝ) ^ (A + 1)) := by
-    have hLA : (0 : ℝ) < (L : ℝ) ^ (A + 1) := by positivity
-    have hR : X ≤ ((I * T : ℕ) : ℝ) := by
-      rw [Nat.cast_mul]
-      exact hI1.trans (le_mul_of_one_le_right (Nat.cast_nonneg I) (Nat.one_le_cast.2 hTn))
-    have g1 : C / ((I * T : ℕ) : ℝ) ^ m ≤ 1 / (L : ℝ) ^ (A + 1) / 2 := by
-      have g2 : (L : ℝ) ^ (A + 2) ≤ ((I * T : ℕ) : ℝ) ^ m :=
-        hXm.trans (pow_le_pow_left₀ hX0.le hR m)
-      have g3 : (0 : ℝ) < (L : ℝ) ^ (A + 2) := by positivity
-      have g4 : C / ((I * T : ℕ) : ℝ) ^ m ≤ |C| / (L : ℝ) ^ (A + 2) :=
-        (div_le_div_of_nonneg_right (le_abs_self C) (g3.le.trans g2)).trans
-          (div_le_div_of_nonneg_left (abs_nonneg C) g3 g2)
-      refine g4.trans ?_
-      rw [div_le_iff₀ g3, pow_succ (L : ℝ) (A + 1)]
-      have g5 : 1 / (L : ℝ) ^ (A + 1) * (L : ℝ) ^ (A + 1) = 1 := div_mul_cancel₀ 1 hLA.ne'
-      have g6 : 1 / (L : ℝ) ^ (A + 1) / 2 * ((L : ℝ) ^ (A + 1) * L) =
-          1 / (L : ℝ) ^ (A + 1) * (L : ℝ) ^ (A + 1) * L / 2 := by ring
-      rw [g6, g5]
-      linarith
-    have g2 : Real.exp (-(c * h * I)) ≤ 1 / (L : ℝ) ^ (A + 1) / 2 := by
-      have g3 := hX₁ X hX2
-      have g4 : (L : ℝ) ^ (A + 1) ≤ X ^ m :=
-        (pow_le_pow_right₀ hLR (Nat.le_succ (A + 1))).trans hXm
-      have g5 : c * X ≤ c * h * I := by
-        have g6 : 1 * X ≤ h * I := mul_le_mul hh1' hI1 hX0.le hh0.le
-        have g7 := mul_le_mul_of_nonneg_left g6 hc.le
-        linarith
-      have g6 : 2 * (L : ℝ) ^ (A + 1) ≤ Real.exp (c * h * I) := by
-        have g7 := Real.exp_le_exp.2 g5
-        linarith
-      rw [Real.exp_neg, div_div, one_div, mul_comm ((L : ℝ) ^ (A + 1)) 2]
-      exact inv_anti₀ (by positivity) g6
-    have g3 : 0 ≤ 1 / (L : ℝ) ^ (A + 1) / 2 := by positivity
-    refine (add_le_add (ENNReal.ofReal_le_ofReal g1) (ENNReal.ofReal_le_ofReal g2)).trans_eq ?_
-    rw [← ENNReal.ofReal_add g3 g3, add_halves]
+  have hR : X ≤ ((I * T : ℕ) : ℝ) := by
+    rw [Nat.cast_mul]
+    exact hI1.trans (le_mul_of_one_le_right (Nat.cast_nonneg I) (Nat.one_le_cast.2 hTn))
+  have hηL := miss_error_le (A := A) hLR hX0 hh1' hc hLC hXm hR hI1 (hX₁ X hX2)
+  have hIT0 : (0 : ℝ) ≤ ((I * T : ℕ) : ℝ) := Nat.cast_nonneg _
+  have hS0 : 0 ≤ B' * ((I * T : ℕ) : ℝ) := mul_nonneg hB'.le hIT0
+  have hR0 : 0 ≤ A' * h := mul_nonneg hA'0 hh0.le
+  have hβh : 20 / 9 ≤ β * h := by
+    have g1 := (div_le_iff₀ hβ).1 hh3
+    linarith
+  have hM4 : 4 ≤ M := by linarith
+  have hKh : (K : ℝ) + 2 ≤ 2 * h := by linarith
   have key := blockLaw_contact_le_last (K := K) (p := p) (T₀ := L ^ A) (J := J) (l := (l : ℤ))
     (c := c') (z := z) (S := B' * (I * T : ℕ)) (R₀ := A' * h)
     (n := ENNReal.ofReal (I * ((2 * (B' * (I * T : ℕ)) + 1) * (2 * (A' * h) + 1)))) hp hS hh2
-    (by
-      have g1 := (div_le_iff₀ hβ).1 hh3
-      linarith) (by linarith) (by linarith) hΛ hYV hΛT.le hθΛ (Int.natCast_nonneg l) hline hJ1 hNL
-    (by omega) (by positivity) (by positivity) (hη.trans hηL) le_rfl
+    hβh hM4 hKh hΛ hYV hΛT.le hθΛ (Int.natCast_nonneg l) hline hJ1 hNL (by omega) hS0 hR0
+    (hη.trans hηL) le_rfl
   refine key.trans (add_le_add (mul_le_mul_left ?_ _) le_rfl)
-  have hn0 : 0 ≤ (I : ℝ) * ((2 * (B' * (I * T : ℕ)) + 1) * (2 * (A' * h) + 1)) := by positivity
+  have hn0 : 0 ≤ (I : ℝ) * ((2 * (B' * (I * T : ℕ)) + 1) * (2 * (A' * h) + 1)) :=
+    mul_nonneg (Nat.cast_nonneg I) (mul_nonneg (by linarith) (by linarith))
   rw [← ENNReal.ofReal_mul hn0]
   refine ENNReal.ofReal_le_ofReal ?_
   -- the number of slabs
-  have hnum : (I : ℝ) * ((2 * (B' * (I * T : ℕ)) + 1) * (2 * (A' * h) + 1)) * 2 ≤ (L : ℝ) ^ ε := by
-    have hX2' : 1 ≤ X ^ 2 := one_le_pow₀ hX1
-    have g1 : 2 * (B' * ((I * T : ℕ) : ℝ)) + 1 ≤ (2 * B' * (2 * (A₀ + 1)) + 1) * X ^ 2 := by
-      have g2 := mul_le_mul_of_nonneg_left hIT (by positivity : 0 ≤ 2 * B')
-      linarith
-    have g2 : 2 * (A' * h) + 1 ≤ (2 * A' + 1) * X := by
-      have g3 := mul_le_mul_of_nonneg_left hhX (by linarith : (0 : ℝ) ≤ 2 * A')
-      linarith
-    have g3 : (2 * (B' * ((I * T : ℕ) : ℝ)) + 1) * (2 * (A' * h) + 1) ≤
-        (2 * B' * (2 * (A₀ + 1)) + 1) * X ^ 2 * ((2 * A' + 1) * X) :=
-      mul_le_mul g1 g2 (by positivity) (by positivity)
-    have g4 := mul_le_mul hI2 g3 (by positivity) (by linarith : (0 : ℝ) ≤ 2 * X)
-    have g5 : 2 * (2 * (2 * B' * (2 * (A₀ + 1)) + 1) * (2 * A' + 1)) * X ^ 4 ≤ X * X ^ 4 :=
-      mul_le_mul_of_nonneg_right (hC'3.trans hX3) (by positivity)
-    calc (I : ℝ) * ((2 * (B' * (I * T : ℕ)) + 1) * (2 * (A' * h) + 1)) * 2 ≤
-          2 * X * ((2 * B' * (2 * (A₀ + 1)) + 1) * X ^ 2 * ((2 * A' + 1) * X)) * 2 := by linarith
-      _ = 2 * (2 * (2 * B' * (2 * (A₀ + 1)) + 1) * (2 * A' + 1)) * X ^ 4 := by ring
-      _ ≤ X * X ^ 4 := g5
-      _ = X ^ 5 := by ring
-      _ ≤ (L : ℝ) ^ ε := hX8
+  have hnum : (I : ℝ) * ((2 * (B' * (I * T : ℕ)) + 1) * (2 * (A' * h) + 1)) * 2 ≤ (L : ℝ) ^ ε :=
+    (count_le hX1 hh0.le hhX hA₀0.le hA'0 hB'.le hI2 hIT0 hIT
+      ((hG.symm.le.trans hC'3).trans hX3)).trans hX8
   have hexp : Real.exp (21 / 20 * (β * h)) ≤ Real.exp (b * h) := by
     refine Real.exp_le_exp.2 ?_
     have g1 := mul_le_mul_of_nonneg_right hβb hh0.le

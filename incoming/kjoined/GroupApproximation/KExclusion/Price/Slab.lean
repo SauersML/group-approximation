@@ -47,7 +47,7 @@ theorem Piece.Saves.congr {q : Piece} (hq : q.Within t L)
   obtain ⟨k₁, k₂, h1, h2⟩ := hs
   refine ⟨k₁, k₂, h1, ?_⟩
   have h3 : q.price a b ω = q.price a b ω' :=
-    pathPrice_congr a b ω q.y _ (fun s hs ↦ h _ (hq s hs).1 (hq s hs).2) q.x
+    pathPrice_congr a b q.y _ (fun s hs ↦ h s.block (hq s hs).1 (hq s hs).2) q.x
   rwa [← h3]
 
 theorem TwoSavings.congr (h : ∀ e : ℤ × ℕ, t ≤ e.2 → e.2 < t + L → ω e = ω' e)

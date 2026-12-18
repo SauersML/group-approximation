@@ -1,4 +1,4 @@
-# kfew, 2026-12-18T12:54Z: K-exclusion: at a corner of the flux a contact is nearly a last contact
+# kfew, 2026-12-18T13:59Z: K-exclusion: at a corner of the flux a contact is nearly a last contact
 GroupApproximation.KExclusion.Price.Strand GroupApproximation.KExclusion.Price.exists_strand
 GroupApproximation.KExclusion.Price.Cross GroupApproximation.KExclusion.Price.exists_apart_routes
 GroupApproximation.KExclusion.Apart.Visits GroupApproximation.KExclusion.Price.Route.nonempty_visit
