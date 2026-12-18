@@ -1,3 +1,3 @@
-# grow-exact-order, 2026-12-18T08:15Z: Growth: the order between two rules at several times, for any two rates, for increasing and for decreasing functions
+# grow-exact-order, 2026-12-18T08:20Z: Growth: the order between two rules at several times, for any two rates, for increasing and for decreasing functions
 GroupApproximation.Growth.Exact.Order GroupApproximation.Growth.Exact.falls_times
 GroupApproximation.Growth.Exact.OrderDown GroupApproximation.Growth.Exact.falls_times_down GroupApproximation.Growth.Exact.sum_rule

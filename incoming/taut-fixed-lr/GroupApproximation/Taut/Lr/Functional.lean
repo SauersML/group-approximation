@@ -103,6 +103,57 @@ theorem integrable_add_rpow (hr : 0 < r) (u v : Lp E (ENNReal.ofReal r) μ) :
   change ‖‖u y‖ + ‖v y‖‖ ^ r = (‖u y‖ + ‖v y‖) ^ r
   rw [Real.norm_of_nonneg (add_nonneg (norm_nonneg _) (norm_nonneg _))]
 
+/-- An integral of a function that is bounded by the difference of two elements of `L ^ r` and a
+power of their norms. -/
+theorem abs_integral_le_of_growth [Fact (1 ≤ ENNReal.ofReal r)] (hr : 1 ≤ r) {R C : ℝ} (hC : 0 ≤ C)
+    (u v : Lp E (ENNReal.ofReal r) μ) (hu : ‖u‖ ≤ R) (hv : ‖v‖ ≤ R) {g : Y → ℝ}
+    (hg : ∀ᵐ y ∂μ, |g y| ≤ C * ((‖u y‖ + ‖v y‖) ^ (r - 1) * ‖u y - v y‖)) :
+    |∫ y, g y ∂μ| ≤ C * (2 ^ r * (R ^ r + R ^ r) + 1) * ‖u - v‖ := by
+  rcases eq_or_ne u v with rfl | h
+  · have h1 : g =ᵐ[μ] 0 := by
+      filter_upwards [hg] with y hy
+      rw [sub_self, norm_zero, mul_zero, mul_zero] at hy
+      exact abs_eq_zero.1 (le_antisymm hy (abs_nonneg _))
+    rw [integral_eq_zero_of_ae h1, sub_self, abs_zero, norm_zero, mul_zero]
+  have hl : 0 < ‖u - v‖ := norm_pos_iff.2 (sub_ne_zero.2 h)
+  have h0 : 0 < r := one_pos.trans_le hr
+  have h1 : ∀ᵐ y ∂μ, ‖g y‖ ≤
+      C * (‖u - v‖ * ((‖u y‖ + ‖v y‖) ^ r + (‖(u - v) y‖ / ‖u - v‖) ^ r)) := by
+    filter_upwards [Lp.coeFn_sub u v, hg] with y hy hy'
+    rw [hy]
+    exact hy'.trans (mul_le_mul_of_nonneg_left
+      (rpow_mul_le (add_nonneg (norm_nonneg _) (norm_nonneg _)) (norm_nonneg _) hl hr) hC)
+  have h2 : Integrable (fun y => (‖(u - v) y‖ / ‖u - v‖) ^ r) μ :=
+    ((integrable_norm_rpow h0 (u - v)).div_const (‖u - v‖ ^ r)).congr (ae_of_all μ fun y =>
+      (Real.div_rpow (norm_nonneg _) (norm_nonneg _) r).symm)
+  have h3 : ∫ y, (‖(u - v) y‖ / ‖u - v‖) ^ r ∂μ = 1 := by
+    have h4 : ∀ y, (‖(u - v) y‖ / ‖u - v‖) ^ r = ‖(u - v) y‖ ^ r / ‖u - v‖ ^ r := fun y =>
+      Real.div_rpow (norm_nonneg _) (norm_nonneg _) r
+    simp only [h4]
+    rw [integral_div, ← norm_rpow_eq h0, div_self (Real.rpow_pos_of_pos hl r).ne']
+  have h4 := integrable_add_rpow h0 u v
+  have h5 : ∫ y, (‖u y‖ + ‖v y‖) ^ r ∂μ ≤ 2 ^ r * (R ^ r + R ^ r) := by
+    have iu := integrable_norm_rpow h0 u
+    have iv := integrable_norm_rpow h0 v
+    calc ∫ y, (‖u y‖ + ‖v y‖) ^ r ∂μ ≤ ∫ y, 2 ^ r * (‖u y‖ ^ r + ‖v y‖ ^ r) ∂μ :=
+          integral_mono h4 ((iu.add iv).const_mul _) fun y =>
+            add_rpow_le_two_mul (norm_nonneg _) (norm_nonneg _) h0.le
+      _ = 2 ^ r * (‖u‖ ^ r + ‖v‖ ^ r) := by
+          rw [integral_const_mul, integral_add iu iv, norm_rpow_eq h0 u, norm_rpow_eq h0 v]
+      _ ≤ 2 ^ r * (R ^ r + R ^ r) :=
+          mul_le_mul_of_nonneg_left (add_le_add (Real.rpow_le_rpow (norm_nonneg _) hu h0.le)
+            (Real.rpow_le_rpow (norm_nonneg _) hv h0.le)) (Real.rpow_nonneg two_pos.le r)
+  have h6 : Integrable (fun y =>
+      C * (‖u - v‖ * ((‖u y‖ + ‖v y‖) ^ r + (‖(u - v) y‖ / ‖u - v‖) ^ r))) μ :=
+    ((h4.add h2).const_mul _).const_mul C
+  rw [← Real.norm_eq_abs]
+  refine (norm_integral_le_of_norm_le h6 h1).trans ?_
+  rw [integral_const_mul, integral_const_mul, integral_add h4 h2, h3]
+  calc C * (‖u - v‖ * (∫ y, (‖u y‖ + ‖v y‖) ^ r ∂μ + 1))
+      ≤ C * (‖u - v‖ * (2 ^ r * (R ^ r + R ^ r) + 1)) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (add_le_add h5 le_rfl) hl.le) hC
+    _ = C * (2 ^ r * (R ^ r + R ^ r) + 1) * ‖u - v‖ := by ring
+
 /-! ### Functions with a derivative of order `r - 1` -/
 
 variable [NormedSpace ℝ E] {f : E → ℝ} {f' : E → E →L[ℝ] ℝ} {C : ℝ}
@@ -149,46 +200,9 @@ theorem abs_integral_sub_le [Fact (1 ≤ ENNReal.ofReal r)] (hr : 1 ≤ r) {R : 
     (u v : Lp E (ENNReal.ofReal r) μ) (hu : ‖u‖ ≤ R) (hv : ‖v‖ ≤ R) :
     |∫ y, f (u y) ∂μ - ∫ y, f (v y) ∂μ| ≤
       C * (2 ^ r * (R ^ r + R ^ r) + 1) * ‖u - v‖ := by
-  rcases eq_or_ne u v with rfl | h
-  · rw [sub_self, sub_self, abs_zero, norm_zero, mul_zero]
-  have hl : 0 < ‖u - v‖ := norm_pos_iff.2 (sub_ne_zero.2 h)
-  have h0 : 0 < r := one_pos.trans_le hr
-  have h1 : ∀ᵐ y ∂μ, ‖f (u y) - f (v y)‖ ≤
-      C * (‖u - v‖ * ((‖u y‖ + ‖v y‖) ^ r + (‖(u - v) y‖ / ‖u - v‖) ^ r)) := by
-    filter_upwards [Lp.coeFn_sub u v] with y hy
-    rw [hy]
-    exact (hf.abs_sub_le hr (u y) (v y)).trans (mul_le_mul_of_nonneg_left
-      (rpow_mul_le (add_nonneg (norm_nonneg _) (norm_nonneg _)) (norm_nonneg _) hl hr) hf.nonneg)
-  have h2 : Integrable (fun y => (‖(u - v) y‖ / ‖u - v‖) ^ r) μ :=
-    ((integrable_norm_rpow h0 (u - v)).div_const (‖u - v‖ ^ r)).congr (ae_of_all μ fun y =>
-      (Real.div_rpow (norm_nonneg _) (norm_nonneg _) r).symm)
-  have h3 : ∫ y, (‖(u - v) y‖ / ‖u - v‖) ^ r ∂μ = 1 := by
-    have h4 : ∀ y, (‖(u - v) y‖ / ‖u - v‖) ^ r = ‖(u - v) y‖ ^ r / ‖u - v‖ ^ r := fun y =>
-      Real.div_rpow (norm_nonneg _) (norm_nonneg _) r
-    simp only [h4]
-    rw [integral_div, ← norm_rpow_eq h0, div_self (Real.rpow_pos_of_pos hl r).ne']
-  have h4 := integrable_add_rpow h0 u v
-  have h5 : ∫ y, (‖u y‖ + ‖v y‖) ^ r ∂μ ≤ 2 ^ r * (R ^ r + R ^ r) := by
-    have iu := integrable_norm_rpow h0 u
-    have iv := integrable_norm_rpow h0 v
-    calc ∫ y, (‖u y‖ + ‖v y‖) ^ r ∂μ ≤ ∫ y, 2 ^ r * (‖u y‖ ^ r + ‖v y‖ ^ r) ∂μ :=
-          integral_mono h4 ((iu.add iv).const_mul _) fun y =>
-            add_rpow_le_two_mul (norm_nonneg _) (norm_nonneg _) h0.le
-      _ = 2 ^ r * (‖u‖ ^ r + ‖v‖ ^ r) := by
-          rw [integral_const_mul, integral_add iu iv, norm_rpow_eq h0 u, norm_rpow_eq h0 v]
-      _ ≤ 2 ^ r * (R ^ r + R ^ r) :=
-          mul_le_mul_of_nonneg_left (add_le_add (Real.rpow_le_rpow (norm_nonneg _) hu h0.le)
-            (Real.rpow_le_rpow (norm_nonneg _) hv h0.le)) (Real.rpow_nonneg two_pos.le r)
-  have h6 : Integrable (fun y =>
-      C * (‖u - v‖ * ((‖u y‖ + ‖v y‖) ^ r + (‖(u - v) y‖ / ‖u - v‖) ^ r))) μ :=
-    ((h4.add h2).const_mul _).const_mul C
-  rw [← integral_sub (hf.integrable_comp hr u) (hf.integrable_comp hr v), ← Real.norm_eq_abs]
-  refine (norm_integral_le_of_norm_le h6 h1).trans ?_
-  rw [integral_const_mul, integral_const_mul, integral_add h4 h2, h3]
-  calc C * (‖u - v‖ * (∫ y, (‖u y‖ + ‖v y‖) ^ r ∂μ + 1))
-      ≤ C * (‖u - v‖ * (2 ^ r * (R ^ r + R ^ r) + 1)) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (add_le_add h5 le_rfl) hl.le) hf.nonneg
-    _ = C * (2 ^ r * (R ^ r + R ^ r) + 1) * ‖u - v‖ := by ring
+  rw [← integral_sub (hf.integrable_comp hr u) (hf.integrable_comp hr v)]
+  exact abs_integral_le_of_growth hr hf.nonneg u v hu hv
+    (ae_of_all μ fun y => hf.abs_sub_le hr (u y) (v y))
 
 /-- The derivative along a line. -/
 theorem hasDerivAt_line (hr : 1 ≤ r) (u k : Lp E (ENNReal.ofReal r) μ) :

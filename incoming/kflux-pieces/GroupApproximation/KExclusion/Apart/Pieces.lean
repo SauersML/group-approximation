@@ -229,7 +229,8 @@ theorem apart_iff {p p' : Piece} : p.Apart p' ↔
     ∀ s ∈ p.spots, ∀ s' ∈ p'.spots, s.block = s'.block → Disjoint s.span s'.span := by
   constructor
   · intro h s hs s' hs' e
-    exact (h s'.block).mono (fun t ht ↦ ⟨s, hs, e, ht⟩) fun t ht ↦ ⟨s', hs', rfl, ht⟩
+    exact disjoint_left.2 fun t ht ht' ↦
+      disjoint_left.1 (h s'.block) ⟨s, hs, e, ht⟩ ⟨s', hs', rfl, ht'⟩
   · intro h e
     refine disjoint_left.2 ?_
     rintro t ⟨s, hs, he, ht⟩ ⟨s', hs', he', ht'⟩

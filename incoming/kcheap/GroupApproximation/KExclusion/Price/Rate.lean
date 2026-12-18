@@ -126,7 +126,7 @@ theorem blockLaw_price_lt (a b : ℝ) (m n : ℕ) (x y : ℤ) (s : ℝ) :
 theorem lowProb_mul_le (ha : 0 ≤ a) (hb : 0 ≤ b) :
     lowProb a b n y s * lowProb a b n' y' s' ≤ lowProb a b (n + n') (y + y') (s + s') := by
   have hA : Disjoint {e : ℤ × ℕ | e.2 < n} {e : ℤ × ℕ | n ≤ e.2} :=
-    Set.disjoint_left.2 fun e h1 h2 ↦ absurd (h2 : n ≤ e.2) (not_le.2 h1)
+    Set.disjoint_left.2 fun e (h1 : e.2 < n) (h2 : n ≤ e.2) ↦ absurd h1 (not_lt.2 h2)
   have h1 := blockLaw_inter hA
     (B := {ω | price a b Set.univ ω 0 n 0 y < s})
     (B' := {ω | price a b Set.univ ω n n' y (y + y') < s'})
@@ -269,8 +269,6 @@ theorem rate_add_le (ha : 0 ≤ a) (hb : 0 ≤ b) (n n' : ℕ) (hs : toll a b 0 
   refine limitRatio_add_le (subadditive_rarity ha hb n hs) (fun _ ↦ rarity_nonneg _ _ _ _ _)
     (subadditive_rarity ha hb n' hs') (fun _ ↦ rarity_nonneg _ _ _ _ _)
       (subadditive_rarity ha hb (n + n') h1) (fun _ ↦ rarity_nonneg _ _ _ _ _) fun k hk ↦ ?_
-  change rarity a b (k * (n + n')) (k * (y + y')) (k * (s + s')) ≤
-    rarity a b (k * n) (k * y) (k * s) + rarity a b (k * n') (k * y') (k * s')
   rw [Nat.mul_add, mul_add, mul_add]
   exact rarity_add_le ha hb (k * n) (k * n') (toll_mul_lt hk hs) (toll_mul_lt hk hs')
 
@@ -346,8 +344,6 @@ theorem typical_add_le (ha : 0 ≤ a) (hb : 0 ≤ b) (n n' : ℕ) (y y' : ℤ) :
     (subadditive_meanPrice ha hb n' y') (fun _ ↦ meanPrice_nonneg _ _ _ _)
       (subadditive_meanPrice ha hb (n + n') (y + y')) (fun _ ↦ meanPrice_nonneg _ _ _ _)
         fun k _ ↦ ?_
-  change meanPrice a b (k * (n + n')) (k * (y + y')) ≤
-    meanPrice a b (k * n) (k * y) + meanPrice a b (k * n') (k * y')
   rw [Nat.mul_add, mul_add]
   exact meanPrice_add_le ha hb _ _ _ _
 
@@ -414,7 +410,7 @@ theorem rate_eq_zero (ha : 0 ≤ a) (hb : 0 ≤ b) (n : ℕ) (h : typical a b n 
   have h6 : {ω | price a b Set.univ ω 0 (k * n) 0 (k * y) < k * s} =
       {ω | k * s ≤ price a b Set.univ ω 0 (k * n) 0 (k * y)}ᶜ := by
     ext ω
-    exact not_le.symm
+    rw [Set.mem_compl_iff, Set.mem_setOf_eq, Set.mem_setOf_eq, not_le]
   have h7 : MeasurableSet {ω | k * s ≤ price a b Set.univ ω 0 (k * n) 0 (k * y)} :=
     measurableSet_le measurable_const (measurable_price a b Set.univ 0 (k * n) 0 (k * y))
   unfold lowProb

@@ -224,7 +224,7 @@ theorem FirstMeeting.first' (h : FirstMeeting a b A B (p ++ r) k l₂ z y) (q : 
 theorem FirstMeeting.sub_eq (h : FirstMeeting a b A B (p ++ r) k l₂ z y) :
     oldRun a b (p ++ r ++ [k]) A z - oldRun a b (p ++ r ++ [k]) B z =
       oldRun a b (p ++ r ++ k :: l₂) A y - oldRun a b (p ++ r ++ k :: l₂) B y := by
-  rw [oldRun_middle, oldRun_middle]
+  rw [oldRun_middle a b (p ++ r) k l₂ A, oldRun_middle a b (p ++ r) k l₂ B]
   exact h.meets.sub_eq
 
 /-- **Before the meeting the second family is at places where the difference is larger.** -/
@@ -399,7 +399,7 @@ theorem FirstMeeting.gain_first (h : FirstMeeting a b A B (p ++ r) k l₂ z y)
       (fresh a b lo hi m).run ((fresh a b lo hi m).run x (p ++ r ++ [k])) l₂ := by
     rw [append_ring (p ++ r) k l₂]
     exact run_append_fresh _ _ _
-  have ht := hx.handicap_type hA hB
+  have ht := hx.handicap_type (m := m) hA hB
   -- the border is at `z` at the end
   have hβ : ((fresh a b lo hi m).run x (p ++ r ++ [k])).border lo hi = z := by
     have h1 := (ht (p ++ r ++ [k]) z).1 hc
@@ -434,7 +434,7 @@ theorem FirstMeeting.gain_first (h : FirstMeeting a b A B (p ++ r) k l₂ z y)
     rw [second_run_handicap hB, first_run, hA]
     linarith) (by
     have h2 := h.meets.1
-    rw [first_run, hA, oldRun_startAt, oldRun_middle]
+    rw [first_run, hA, oldRun_startAt, oldRun_middle a b (p ++ r) k l₂]
     linarith)
   rwa [first_run, hA] at h1
 
@@ -465,7 +465,7 @@ theorem FirstMeeting.gain_second (h : FirstMeeting a b A B (p ++ r) k l₂ z y)
       (fresh a b lo hi m).run ((fresh a b lo hi m).run x (p ++ r ++ [k])) l₂ := by
     rw [append_ring (p ++ r) k l₂]
     exact run_append_fresh _ _ _
-  have ht := hx.handicap_type hA hB
+  have ht := hx.handicap_type (m := m) hA hB
   -- the first place of the second type is `z` at the end
   have hβ : ((fresh a b lo hi m).run x (p ++ r ++ [k])).border lo hi + 1 = z := by
     have h1 := (ht (p ++ r ++ [k]) (z - 1)).1 (by linarith [h.left hF hab])
@@ -501,7 +501,7 @@ theorem FirstMeeting.gain_second (h : FirstMeeting a b A B (p ++ r) k l₂ z y)
     rw [second_run_handicap hB, first_run, hA]
     linarith) (by
     have h2 := h.meets.2
-    rw [second_run_handicap hB, oldRun_startAt, oldRun_middle]
+    rw [second_run_handicap hB, oldRun_startAt, oldRun_middle a b (p ++ r) k l₂]
     linarith)
   rwa [second_run_handicap hB] at h1
 

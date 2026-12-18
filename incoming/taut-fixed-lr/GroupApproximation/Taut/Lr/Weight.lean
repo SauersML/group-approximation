@@ -86,7 +86,9 @@ theorem hasFDerivAt_weight (hs : 0 ≤ s) (p : F × F) :
       have h5 : ‖q.1‖ ≤ ‖q - p‖ := by
         have h := norm_fst_le (q - p)
         rwa [Prod.fst_sub, h0, sub_zero] at h
-      rw [h4, sub_zero, ContinuousLinearMap.zero_apply, sub_zero]
+      rw [h4, sub_zero]
+      change ‖weight s q - 0‖ ≤ c * ‖q - p‖
+      rw [sub_zero]
       calc ‖weight s q‖ = ‖q.1‖ ^ s * |⟪q.2, q.1⟫| := by
             rw [weight, norm_mul, Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) s),
               Real.norm_eq_abs]
@@ -115,7 +117,7 @@ theorem hasFDerivAt_weight (hs : 0 ≤ s) (p : F × F) :
       rw [e, e']
       ring
 
-theorem rpow_sub_two_mul_le (hs : 0 ≤ s) {a : ℝ} (ha : 0 ≤ a) : a ^ (s - 2) * (a * a) ≤ a ^ s := by
+theorem rpow_sub_two_mul_le {a : ℝ} (ha : 0 ≤ a) : a ^ (s - 2) * (a * a) ≤ a ^ s := by
   rcases ha.eq_or_lt with h | h
   · rw [← h, mul_zero, mul_zero]
     exact Real.rpow_nonneg le_rfl s
@@ -156,7 +158,7 @@ theorem norm_weightDeriv_le (hs : 0 ≤ s) (p : F × F) :
             (abs_real_inner_le_norm _ _) (abs_nonneg _) (by positivity)
       _ = s * (‖p.1‖ ^ (s - 2) * (‖p.1‖ * ‖p.1‖) * (‖p.2‖ * ‖k.1‖)) := by ring
       _ ≤ s * (‖p‖ ^ s * (‖p‖ * ‖k‖)) :=
-          mul_le_mul_of_nonneg_left (mul_le_mul ((rpow_sub_two_mul_le hs (norm_nonneg _)).trans h2)
+          mul_le_mul_of_nonneg_left (mul_le_mul ((rpow_sub_two_mul_le (norm_nonneg _)).trans h2)
             (mul_le_mul hh k1 (norm_nonneg _) hN) (by positivity) h5) hs
   rw [weightDeriv_apply, Real.norm_eq_abs, h1]
   refine (abs_add_le _ _).trans ((add_le_add a3 a4).trans (le_of_eq ?_))

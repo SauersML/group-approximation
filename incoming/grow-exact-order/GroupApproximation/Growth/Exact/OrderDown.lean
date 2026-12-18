@@ -37,11 +37,11 @@ def FallsTimesDown : Prop :=
 /-! ### The class of decreasing functions -/
 
 theorem Sinks.nonneg (hF : Sinks F) (h : Front) : 0 ≤ F h := by
-  have h1 : 1 - F h ≤ 1 := hF.le_one h
+  have h1 : 1 - F h ≤ 1 := Goes.le_one hF h
   linarith
 
 theorem Sinks.le_one (hF : Sinks F) (h : Front) : F h ≤ 1 := by
-  have h1 : 0 ≤ 1 - F h := hF.nonneg h
+  have h1 : 0 ≤ 1 - F h := Goes.nonneg hF h
   linarith
 
 theorem Sinks.abs_le (hF : Sinks F) (h : Front) : |F h| ≤ 1 := by
@@ -49,7 +49,7 @@ theorem Sinks.abs_le (hF : Sinks F) (h : Front) : |F h| ≤ 1 := by
   exact hF.le_one h
 
 theorem Sinks.anti (hF : Sinks F) {g h : Front} (hgh : g ≤ h) : F h ≤ F g := by
-  have h1 : 1 - F g ≤ 1 - F h := hF.mono hgh
+  have h1 : 1 - F g ≤ 1 - F h := Goes.mono hF hgh
   linarith
 
 theorem Sinks.mul (hF : Sinks F) (hG : Sinks G) : Sinks fun h ↦ F h * G h := by

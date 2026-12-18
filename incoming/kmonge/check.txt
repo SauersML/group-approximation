@@ -1,0 +1,11 @@
+# kmonge, 2026-12-18T08:20Z: K-exclusion: crossing ways can be exchanged
+GroupApproximation.KExclusion.Price.Defs GroupApproximation.KExclusion.Price.map_shift
+GroupApproximation.KExclusion.Price.Regions GroupApproximation.KExclusion.Price.iIndepFun_of_disjoint
+GroupApproximation.KExclusion.Price.Moments GroupApproximation.KExclusion.Price.integrable_exp_price
+GroupApproximation.KExclusion.Price.Near GroupApproximation.KExclusion.Price.price_near_eq
+GroupApproximation.KExclusion.Price.Units GroupApproximation.KExclusion.Price.ofReal_state
+GroupApproximation.KExclusion.Price.Boxes GroupApproximation.KExclusion.Price.tendsto_semi_price
+GroupApproximation.KExclusion.SpeedEnds GroupApproximation.KExclusion.speed_le
+GroupApproximation.KExclusion.Price.Gap GroupApproximation.KExclusion.Price.exists_cone_of_corner
+GroupApproximation.KExclusion.Price.Contact GroupApproximation.KExclusion.Price.TypicalPrices
+GroupApproximation.KExclusion.Price.Monge GroupApproximation.KExclusion.Price.ae_exchange GroupApproximation.KExclusion.Price.ae_whole GroupApproximation.KExclusion.Price.IsBorder.unique GroupApproximation.KExclusion.Price.IsBorder.mem_Ioc

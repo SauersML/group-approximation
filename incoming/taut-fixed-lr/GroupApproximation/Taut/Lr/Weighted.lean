@@ -94,19 +94,32 @@ theorem sum_inner_sq_le_mul (u v : Fin n → Fin 4 → F) :
   rw [← sum_inner_self u, ← sum_inner_self v, sq]
   exact h
 
+theorem sum_family_sq_le (c : Fin n → Fin 4 → F) (b : Fin 4 → Fin n → Fin 4 → F) {β : ℝ}
+    (hb : ∀ p, ∑ j, ∑ m, ⟪b p j m, b p j m⟫ = β)
+    (ho : ∀ p p', p ≠ p' → ∑ j, ∑ m, ⟪b p j m, b p' j m⟫ = 0) :
+    ∑ p, (∑ j, ∑ m, ⟪c j m, b p j m⟫) ^ 2 ≤ (∑ j, ∑ m, ‖c j m‖ ^ 2) * β := by
+  obtain ⟨v, hv⟩ : ∃ v : (Fin n → Fin 4 → F) → PiLp 2 fun _ : Fin n × Fin 4 => F,
+      ∀ x y, ⟪v x, v y⟫ = ∑ j, ∑ m, ⟪x j m, y j m⟫ :=
+    ⟨fun x => WithLp.toLp 2 fun k => x k.1 k.2, fun x y => inner_toLp _ _⟩
+  have h := sum_inner_sq_le (v c) (fun p => v (b p)) (fun p => (hv _ _).trans (hb p))
+    fun p p' hp => (hv _ _).trans (ho p p' hp)
+  simp only [hv] at h
+  rw [← real_inner_self_eq_norm_sq, hv, sum_inner_self c] at h
+  exact h
+
 /-! ### The rotated copies of a linear map of one quaternion -/
 
 theorem fin_four : ∀ p : Fin 4, p = 0 ∨ p = 1 ∨ p = 2 ∨ p = 3 := by decide
 
 /-- The values of `B` on the units, rotated in four ways. -/
 def turned (B : ℍ[ℝ] →ₗ[ℝ] F) : Fin 4 → Fin 4 → F :=
-  ![![B 1, B qi, B qj, B qk], ![B qi, -B 1, B qk, -B qj], ![B qj, -B qk, -B 1, B qi],
-    ![B qk, B qj, -B qi, -B 1]]
+  ![![B 1, B qi, B qj, B qk], ![B qi, -B 1, -B qk, B qj], ![B qj, B qk, -B 1, -B qi],
+    ![B qk, -B qj, B qi, -B 1]]
 
 theorem turned_zero (B : ℍ[ℝ] →ₗ[ℝ] F) : turned B 0 = ![B 1, B qi, B qj, B qk] := rfl
-theorem turned_one (B : ℍ[ℝ] →ₗ[ℝ] F) : turned B 1 = ![B qi, -B 1, B qk, -B qj] := rfl
-theorem turned_two (B : ℍ[ℝ] →ₗ[ℝ] F) : turned B 2 = ![B qj, -B qk, -B 1, B qi] := rfl
-theorem turned_three (B : ℍ[ℝ] →ₗ[ℝ] F) : turned B 3 = ![B qk, B qj, -B qi, -B 1] := rfl
+theorem turned_one (B : ℍ[ℝ] →ₗ[ℝ] F) : turned B 1 = ![B qi, -B 1, -B qk, B qj] := rfl
+theorem turned_two (B : ℍ[ℝ] →ₗ[ℝ] F) : turned B 2 = ![B qj, B qk, -B 1, -B qi] := rfl
+theorem turned_three (B : ℍ[ℝ] →ₗ[ℝ] F) : turned B 3 = ![B qk, -B qj, B qi, -B 1] := rfl
 
 theorem sum_inner_vec (c : Fin 4 → F) (x y z w : F) :
     ∑ m, ⟪c m, ![x, y, z, w] m⟫ = ⟪c 0, x⟫ + ⟪c 1, y⟫ + ⟪c 2, z⟫ + ⟪c 3, w⟫ :=
@@ -121,7 +134,8 @@ theorem inner_turned_self (B : ℍ[ℝ] →ₗ[ℝ] F) (p : Fin 4) :
   rw [Fin.sum_univ_four fun r => ‖B (qu r)‖ ^ 2]
   rcases fin_four p with rfl | rfl | rfl | rfl <;>
   simp only [turned_zero, turned_one, turned_two, turned_three, sum_inner_vec_vec, inner_neg_left,
-    inner_neg_right, neg_neg, real_inner_self_eq_norm_sq, qu_zero, qu_one, qu_two, qu_three] <;>
+    inner_neg_right, neg_neg, qu_zero, qu_one, qu_two, qu_three] <;>
+  simp only [real_inner_self_eq_norm_sq] <;>
   ring
 
 theorem inner_turned (B : ℍ[ℝ] →ₗ[ℝ] F) {p p' : Fin 4} (hp : p ≠ p') :
@@ -224,31 +238,28 @@ theorem sum_slope_sq_le (h : Fin n → Fin n → ℍ[ℝ] →ₗ[ℝ] ℍ[ℝ] �
   rw [h2]
   exact h1
 
+theorem sum_hessProd (h : Fin n → Fin n → ℍ[ℝ] →ₗ[ℝ] ℍ[ℝ] →ₗ[ℝ] F) :
+    hessProd 1 h + hessProd qi h + hessProd qj h + hessProd qk h =
+      ∑ i, ∑ j, ∑ m, ‖comb (h i j) m‖ ^ 2 := by
+  simp only [hessProd, ← Finset.sum_add_distrib, sum_rotSelf]
+
+theorem sum_slope (h : Fin n → Fin n → ℍ[ℝ] →ₗ[ℝ] ℍ[ℝ] →ₗ[ℝ] F) (B : Fin n → ℍ[ℝ] →ₗ[ℝ] F)
+    (i : Fin n) (p : Fin 4) :
+    slope 1 h B i p + slope qi h B i p + slope qj h B i p + slope qk h B i p =
+      ∑ j, ∑ m, ⟪comb (h i j) m, turned (B j) p m⟫ := by
+  simp only [slope, ← Finset.sum_add_distrib, sum_rotPair]
+
 /-- The sum over the four rotations, at one place. -/
 theorem sum_rotations_sq_le (h : Fin n → Fin n → ℍ[ℝ] →ₗ[ℝ] ℍ[ℝ] →ₗ[ℝ] F)
     (B : Fin n → ℍ[ℝ] →ₗ[ℝ] F) :
     ∑ i, ∑ p, (slope 1 h B i p + slope qi h B i p + slope qj h B i p + slope qk h B i p) ^ 2 ≤
       (hessProd 1 h + hessProd qi h + hessProd qj h + hessProd qk h) * gradSq B := by
-  have h1 : hessProd 1 h + hessProd qi h + hessProd qj h + hessProd qk h =
-      ∑ i, ∑ j, ∑ m, ‖comb (h i j) m‖ ^ 2 := by
-    simp only [hessProd, ← Finset.sum_add_distrib, sum_rotSelf]
-  rw [h1, Finset.sum_mul]
+  rw [sum_hessProd, Finset.sum_mul]
   refine Finset.sum_le_sum fun i _ => ?_
-  have h2 : ∀ p, slope 1 h B i p + slope qi h B i p + slope qj h B i p + slope qk h B i p =
-      ∑ j, ∑ m, ⟪comb (h i j) m, turned (B j) p m⟫ := fun p => by
-    simp only [slope, ← Finset.sum_add_distrib, sum_rotPair]
-  simp only [h2]
-  have h3 := sum_inner_sq_le
-    (WithLp.toLp 2 (fun k => comb (h i k.1) k.2) : PiLp 2 fun _ : Fin n × Fin 4 => F)
-    (fun p => WithLp.toLp 2 fun k => turned (B k.1) p k.2) (β := gradSq B)
-    (fun p => (inner_toLp _ _).trans
-      (Finset.sum_congr rfl fun j _ => inner_turned_self (B j) p))
-    (fun p p' hp => (inner_toLp _ _).trans
-      (Finset.sum_eq_zero fun j _ => inner_turned (B j) hp))
-  rw [← real_inner_self_eq_norm_sq, inner_toLp] at h3
-  rw [← sum_inner_self fun j => comb (h i j)]
-  refine le_trans (le_of_eq (Finset.sum_congr rfl fun p _ => ?_)) h3
-  exact congrArg (· ^ 2) (inner_toLp _ _).symm
+  simp only [sum_slope]
+  exact sum_family_sq_le (fun j m => comb (h i j) m) (fun p j m => turned (B j) p m)
+    (fun p => Finset.sum_congr rfl fun j _ => inner_turned_self (B j) p)
+    fun p p' hp => Finset.sum_eq_zero fun j _ => inner_turned (B j) hp
 
 /-- **The inequality with the weight, at one point.** -/
 theorem exists_weighted_le (hn : 2 ≤ n) {s : ℝ}
@@ -269,7 +280,7 @@ theorem exists_weighted_le (hn : 2 ≤ n) {s : ℝ}
         ≤ 8 * (n - 1) * ((8 * (n - 1) * (1 + s) - s ^ 2 * (n + 2)) / (8 * (n - 1))) :=
           mul_le_mul_of_nonneg_left (min_le_right _ _) hn1.le
       _ = 8 * (n - 1) * (1 + s) - s ^ 2 * (n + 2) := by
-        field_simp
+        rw [← mul_div_assoc, mul_div_cancel_left₀ _ hn1.ne']
   refine ⟨2 * (n - 1) * ε, mul_pos (by linarith) hε0, fun h B => ?_⟩
   have h1 := sum_slope_sq_le h B
   have h2 := sum_rotations_sq_le h B
