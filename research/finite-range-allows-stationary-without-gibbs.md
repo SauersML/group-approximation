@@ -36,6 +36,7 @@ title: "In every dimension d >= 4 there is a reversible spin system with finite 
 **Nearest results.**
 - `slowly-growing-range-allows-stationary-without-gibbs`: bounded couplings, but a range that grows slowly, d >= 29.
 - `log-couplings-allow-stationary-without-gibbs`: finite range, but couplings that grow like the logarithm of the distance, d >= 4.
+- `finitely-many-rules-allow-stationary-without-gibbs`: the same conclusion with only finitely many different local rules, a >= 4.
 - P. Lammers and F. Toninelli, arXiv:2211.01033: the first stationary measure of this kind, on a regular tree, with couplings that grow without bound. For the Ising model on Z^d, d >= 3, they call the question open and expect no difference to d = 1, 2 (Section 1.2). This is no contradiction: here the couplings depend on the place, and three spins interact at the junctions.
 - J.-D. Deuschel, J. Köppl, Y. Steenbeck, T. Worschech, arXiv:2609.07622: real-valued spins with a linear dynamics, on configurations of at most polynomial growth. If the conductances grow less than quadratically, for example if they lie between two positive constants in d >= 3, all stationary measures are Gibbs measures (Theorem 2.7); with conductances that grow quadratically, on Z, there are others (Theorem 2.9). This is no contradiction: the walls used here are born and annihilate, and that is not linear.
 
