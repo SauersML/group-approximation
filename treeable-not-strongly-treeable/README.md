@@ -38,7 +38,8 @@ is its action on [0,1]^Γ.
 
 1. Γ has a free action on a standard probability space that preserves the measure, is treeable and has cost less than 3.
 2. The Bernoulli shift of Γ is free, has cost at least 3 and is not treeable.
-3. The first action maps onto the Bernoulli shift, with the measure and with the action of Γ.
+3. There is a measure preserving map from the space of the first action to [0,1]^Γ that commutes with the two actions of Γ. So the first
+   action maps onto the Bernoulli shift, up to a null set.
 
 No result from the literature is assumed: the theorems of others that the proof uses are proved in Lean as well.
 

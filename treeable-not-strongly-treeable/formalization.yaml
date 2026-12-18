@@ -5,21 +5,25 @@ project:
   name: >-
     A treeable group that is not strongly treeable (Gaboriau, Question VI.2, 2000)
   description: >-
-    D. Gaboriau asked in 2000 (Invent. Math. 139, Question VI.2) whether there are groups some of
-    whose free probability measure preserving actions are treeable while others are not. An action is treeable
-    if there is a measurable graph on the space whose components are trees and are the orbits, up to a null
-    set. The answer is yes. The compared theorem says: there is a finitely presented group G with a free
-    treeable action of cost less than 3, while its Bernoulli shift, the action on [0,1]^G, is free, has cost at
-    least 3 and is not treeable. So a treeable group need not be strongly treeable. G is an amalgam of a free
-    group A with J x Z/M over a subgroup J of A. In one action, chosen by hand, J is a free factor of A up to
-    orbits, and this gives a treeing of cost less than 3. The action maps onto the Bernoulli shift. A treeing
-    of the shift could be pulled back with the same cost, and a treeing always has the least cost (Gaboriau).
-    But every graph that connects the orbits of the shift costs at least 3. The method of this lower bound is
-    that of the preprint A group without fixed price (OpenAI, 5 October 2026): a transfer from graphs on a
-    Bernoulli shift to the ranks of finitely presented groups, a bound for these ranks from expansion, and a
-    bound for the cost of amalgams. These results are proved again in the package, so nothing is assumed from the
-    literature. The formal proof uses Mathlib and Lean's three standard axioms only. AI agents, directed by Sauers, found
-    the argument and wrote the Lean proof and all text, this abstract included; the method of the lower bound is that of OpenAI's preprint. No human expert has reviewed it.
+    D. Gaboriau asked in 2000 (Invent. Math. 139, Question VI.2) whether there are groups some of whose free
+    probability measure preserving actions are treeable while others are not. An action is treeable if there
+    is a measurable graph on the space whose components are trees and are the orbits, up to a null set. The
+    cost of an action is the infimum of half the mean number of neighbours, over all measurable graphs whose
+    components are the orbits up to a null set. The answer is yes. The compared theorem says: there is a
+    finitely presented group G with a free, measure preserving, treeable action on a standard probability
+    space, of cost less than 3, while its Bernoulli shift, the action on [0,1]^G, is free, has cost at least 3
+    and is not treeable. There is a measure preserving map from the space of the first action to [0,1]^G that
+    commutes with the two actions of G. So a treeable group need not be strongly treeable. G is an amalgam of
+    a free group A with J x Z/M over a subgroup J of A. In one action, chosen by hand, J is a free factor of A
+    up to orbits, and this gives a treeing of cost less than 3. A treeing of the shift could be pulled back
+    along the map to [0,1]^G with the same cost, and a treeing always has the least cost (Gaboriau). But every
+    graph that connects the orbits of the shift costs at least 3. The method of this lower bound is that of
+    the preprint A group without fixed price (OpenAI, 5 October 2026): a transfer from graphs on a Bernoulli
+    shift to the ranks of finitely presented groups, a bound for these ranks from expansion, and a bound for
+    the cost of amalgams. These results are proved again in the package, so nothing is assumed from the
+    literature. The formal proof uses Mathlib and Lean's three standard axioms only. AI agents, directed by
+    Sauers, found the argument and wrote the Lean proof and all text, this abstract included; the method of
+    the lower bound is that of OpenAI's preprint. No human expert has reviewed it.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -75,7 +79,7 @@ sources:
   - title: A group without fixed price
     authors: [OpenAI]
     year: 2026
-    type: preprint
+    type: paper
     id: https://github.com/openai/math
     location: "preprint of 5 October 2026, Propositions 2.4, 4.1, 5.1 and 5.2, Theorem 7.1"
     relationship: background
@@ -98,7 +102,7 @@ sources:
   - title: Cost of one-relator groups
     authors: [Antoine Poulin, Konrad Wróbel]
     year: 2026
-    type: preprint
+    type: paper
     id: https://arxiv.org/abs/2606.23506
     location: "Theorem 3.4 and Remark 3.6 (in version 1 of 22 June 2026 too)"
     relationship: background
@@ -111,7 +115,7 @@ sources:
   - title: Hyperbolic groups break Abért-Nikolov's (2012) cost multiplicativity at every index
     authors: [D. Goel]
     year: 2026
-    type: preprint
+    type: paper
     id: https://doi.org/10.5281/zenodo.25185506
     location: "preprint of 13 December 2026"
     relationship: background
@@ -244,7 +248,8 @@ status:
     Compiled with Lean and Mathlib 4.37.0 on 17 December 2026; the comparison of Challenge and Solution, the axioms
     and all proofs in Lean's kernel were checked in the same run.
     TreeableNotStronglyTreeable/Challenge.lean states that there is a finitely presented group with a free treeable action
-    of cost less than 3 whose Bernoulli shift is free, has cost at least 3 and is not treeable, and that the first action maps onto the Bernoulli shift.
+    of cost less than 3 whose Bernoulli shift is free, has cost at least 3 and is not treeable, and that a measure
+    preserving map from the space of the first action to [0,1]^G commutes with the two actions of G.
     TreeableNotStronglyTreeable/Solution.lean proves it.
   sorry_count: 0
   sorry_in_definitions: 0
