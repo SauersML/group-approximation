@@ -1,0 +1,3 @@
+# taut-plane-degree, 2026-12-18T03:06Z: Couplings of lattices of the Cayley hyperbolic plane: an equivariant family of maps has a degree
+GroupApproximation.Taut.Quotient.PlanePotential GroupApproximation.Taut.Plane.Model.exists_potential
+GroupApproximation.Taut.Quotient.Plane GroupApproximation.Taut.Plane.frameAction_of_isPlaneLattice GroupApproximation.Taut.Plane.planeDegreeStatement
