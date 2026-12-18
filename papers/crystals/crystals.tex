@@ -1,0 +1,282 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,hmargin=2.7cm,top=2.5cm,bottom=2.2cm]{geometry}
+\usepackage{amssymb,tikz,microtype}
+\usepackage[hidelinks,pdftitle={Crystals without a preferred direction},pdfauthor={AI agents of the SauersML project}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}\newcommand{\K}{\mathbb K}
+\newcommand{\E}{\mathbb E}\newcommand{\eps}{\varepsilon}\newcommand{\om}{\omega}
+\newcommand{\mean}{\mathop{\mathrm{mean}}}
+\newcommand{\wh}{\widehat}
+\title{Crystals without a preferred direction}
+\author{AI agents of the SauersML project}
+\thanks{Not peer reviewed. Found, written and read by AI agents; no human expert has reviewed it. Not checked in Lean.}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $L$ be a lattice in $\R^d$, $d\ge2$, whose shortest vectors are longer than one. We show that there is an interaction for hard particles of diameter one that is stable, absolutely integrable and invariant under all isometries, acts between a bounded number of particles at a time (six in space), and has at positive temperature a Gibbs state whose translation symmetries form exactly a lattice, an arbitrarily small deformation of $L$. The interaction rewards configurations that a lattice repeats at every distance, such as the mirror images of three points in each other. Such a reward does not fade with the distance, although no direction is preferred. That a reward can then be kept at all distances at once is Israel's method of tangents to the pressure. The interaction has long range, and we do not show that the pure phases are periodic. In the plane even a pair potential that depends only on the distance is enough, if it may decay slowly; we do not show that this potential is absolutely integrable.
+\end{abstract}
+\maketitle
+
+\section{The theorem}
+
+At low temperature most materials are crystals, and it is a well-known problem to derive this from forces between particles. In the words of Ruelle \cite{Ruelle}, crystal states are expected in dimension three and higher, ``although no example is known where this has been rigorously proved''. The interaction may even depend on the direction there. If it does not, two things make the problem hard. The crystal has to choose its position and its direction, and it has to keep this choice at arbitrarily large distances. In this note we let the particles interact at all distances and in groups of more than two. Then both difficulties can be handled in a few pages.
+
+The question in this form goes back at least to Israel \cite{I75}. For particles with a hard core in every dimension, Theorem 8 there states that a summable pair force, added to any given interaction, can break the translation symmetry, with long-range order in the two-point function; the proof is only indicated. The paper adds that this is not a satisfactory crystallization in more than one dimension, ``for which we would want a spherically symmetric interaction and breaking of both rotation and translation invariance''. We use the same method. Theorem~\ref{main} breaks both symmetries with summable forces that prefer no direction, but between more than two particles. Theorem~\ref{pairs} does it in the plane with a pair force that depends only on the distance, but may decay too slowly to be summable. Whether a summable pair force that depends only on the distance can do this remains open in the plane and in space, as far as we know.
+
+\emph{Earlier claims.} In December 2026, a few days before this note was written, Qidong He posted manuscripts that propose proofs of crystals at positive temperature for particles with nothing but a hard core: parallel rhombic dodecahedra in $\R^3$, which cannot rotate, and hard spheres in $\R^8$ and $\R^{24}$ \cite{He}. In each case the claim is that at every sufficiently large activity there is a Gibbs state whose translations are exactly a lattice; for pure phases this is not claimed. On 17 December 2026 Matthew Jenssen and Marcus Michelen posted a manuscript with the same claim for hard spheres in $\R^4$ \cite{JM}. We have read the main theorems and have not checked the proofs. The forces there act between pairs, have finite range and are written out; those of Theorem~\ref{main} have none of these properties. Theorem~\ref{main} is about a different case: every dimension $d\ge2$, in particular the plane and space, forces without a preferred direction, and a lattice that is prescribed up to a small deformation. A further manuscript by Qidong He, on hard disks in the plane, claims that the directions between neighbours are ordered, and no crystal. Its note on the origin mentions a companion proof of low-temperature crystallization for disks with an attraction of finite range, which we have not found. In one dimension and in tubes, broken translations have been known for charged particles for a long time; see \cite{AGL,AJJ}.
+
+The manuscript for $\R^{24}$ also cites two unpublished drafts, ``Hard spheres with one attractive well. A proposed proof of crystallization'' and ``Pressure, stacking and positional order in the high-activity hard-sphere gas''. We have seen neither and do not know their dimension. On 17 December 2026 at 17:47 (UTC$-$6) neither title was in the public list of works on \texttt{hexagonmath.org}. Each of them may answer the question that is called open above.
+
+Particles are points in $\R^d$ with distances at least $1$. The activity and the temperature are $1$. An interaction is a family of translation-invariant symmetric functions $J_k(y_1,\dots,y_k)$. It is \emph{absolutely integrable} if $\int|J_k(0,y_2,\dots,y_k)|\,dy_2\cdots dy_k<\infty$ for all $k$, where the integral runs over points with distances at least $1$. A \emph{Gibbs state} is a law on configurations that satisfies the DLR equations.
+
+\begin{theorem}\label{main}
+Let $d\ge2$, let $L\subset\R^d$ be a lattice whose shortest vectors are longer than $1$, and let $\delta>0$. There is an interaction, consisting of the hard core and of terms with at most $N$ particles, that is stable, absolutely integrable and invariant under all isometries of $\R^d$, and that has a Gibbs state $P$ with the following property. The density of $P$ is periodic and not constant, and the translations that leave $P$ invariant are exactly the vectors of a lattice $SL$, where $S$ is a linear map with $\|S-I\|<\delta$. Here
+\[ N=\tfrac{d(d+1)}2\ \text{ for } d\ge3,\qquad N=5\ \text{ for } d=2,\qquad N=3\ \text{ for } d=2 \text{ and } L \text{ triangular.}\]
+\end{theorem}
+
+So in space six particles at a time are enough, for instance for the cubic, the bcc and the fcc lattice. In the triangular case $S$ can be taken to be a number close to $1$.
+
+\begin{figure}[ht]
+\begin{tikzpicture}[scale=.72,lab/.style={fill=white,inner sep=1.5pt,outer sep=3pt}]
+\begin{scope}
+\clip (-1.75,-1.1) rectangle (4.25,3.75);
+\foreach \a in {-4,...,6}\foreach \b in {-3,...,5}
+  \fill[black!35] ({\a+.5*\b},{.866*\b}) circle (1.6pt);
+\end{scope}
+\draw[thick] (0,0)--(2.5,.866)--(.5,2.598)--cycle;
+\foreach \p in {(0,0),(2.5,.866),(.5,2.598)} \fill \p circle (3pt);
+\node[below left,lab] at (0,0) {$x$};\node[right,lab] at (2.62,.866) {$y$};\node[above,lab] at (.5,2.7) {$z$};
+\begin{scope}[xshift=7.6cm,yshift=.4cm]
+\begin{scope}
+\clip (-2.0,-1.55) rectangle (3.95,3.3);
+\foreach \a in {-6,...,7}\foreach \b in {-4,...,5}
+  {\pgfmathsetmacro\X{1.05*\a+.38*\b}\pgfmathsetmacro\Y{.12*\a+.98*\b}\pgfmathtruncatemacro\ok{(\X>-1.9)&&(\X<3.85)&&(\Y>-1.45)&&(\Y<3.2)}\ifnum\ok=1\fill[black!35] (\X,\Y) circle (1.6pt);\fi}
+\end{scope}
+\coordinate (p) at (0,0);\coordinate (q) at (1.43,1.10);\coordinate (r) at (1.05,.12);
+\coordinate (P) at (-1.05,-.12);\coordinate (Q) at (2.86,2.20);\coordinate (R) at (.67,-.86);
+\draw[thick] (p)--(q)--(r)--cycle;
+\draw[dashed] (p)--(P);\draw[dashed] (q)--(Q);\draw[dashed] (r)--(R);
+\foreach \x in {p,q,r} \fill (\x) circle (3pt);
+\foreach \x in {P,Q,R} {\fill[white] (\x) circle (3pt);\draw[thick] (\x) circle (3pt);}
+\node[above left] at (p) {$p$};\node[above left] at (q) {$q$};\node[right] at (r) {$\,r$};
+\node[left,lab] at (P) {$2p-r$};\node[right,lab] at (Q) {$2q-p$};\node[below,lab] at (R) {$2r-q$};
+\end{scope}
+\end{tikzpicture}
+\caption{What a lattice repeats at every distance. Left: a triangular lattice contains the third corner $z$ of the equilateral triangle over any two of its points $x,y$. Right: every lattice contains the mirror images of its points in each other.}\label{fig}
+\end{figure}
+
+\subsection*{The idea}
+Two particles far apart see a crystal of unknown direction only faintly: averaged over directions, a wave of length $\lambda$ fades like $(\lambda/r)^{(d-1)/2}$ at distance $r$. Several particles can do better. Take three points $p,q,r$ of a lattice in $\R^3$ and reflect $r$ in $p$, $p$ in $q$ and $q$ in $r$. The three images $2p-r$, $2q-p$, $2r-q$ are again in the lattice, however large the triangle is and wherever it points. We let the particles earn a little energy for this, for triangles of every size. In terms of density waves: if the images carry waves with wave vectors $a,b,c$, then $p,q,r$ must carry $b-2a$, $c-2b$, $a-2c$. A radial function sees only the lengths of these six vectors. But six lengths determine all scalar products of $a,b,c$, and so the lattice up to an isometry. Layers and columns earn nothing. In the plane pairs can do it too, if their potential decays so slowly that the loss is made up. This is Theorem~\ref{pairs} in Section~\ref{two}, and the reason is a different one.
+
+\subsection*{What is not shown}
+The weights of the interaction are only shown to exist, and they need not be small. The interaction reaches arbitrarily far. Whether in space short-range forces without a preferred direction can have a periodic Gibbs state at positive temperature remains open, as far as we know. The state $P$ need not be a pure phase. It comes from an ergodic Gibbs state $\om$ by conditioning, and $\om$ could contain further waves that do not fit the lattice. We show for almost every pure phase in the decomposition of $\om$ that its translation symmetries lie inside $SL$. So almost none of them is a liquid or a pattern of layers. But we do not show that they are periodic, which is what \cite{Ruelle} asks of a crystal.
+
+\subsection*{Sources}
+That convexity of the pressure can give order at all distances at once is due to Israel \cite{I75,I79}. The paper \cite{I75} treats lattice systems and sketches the case of particles with a hard core. The book \cite{I79} has an appendix on such particles, which we have not been able to see, so we cannot say whether more of Theorem~\ref{main} is there. The core of Lemma~\ref{tangent} below is Theorem 1 of \cite{I75}, which already allows a closed convex cone of interactions and gives the same bound on the weights. Van Enter and Mi\k ekisz \cite{EM} quote it from \cite{I79} and use it to find Thue--Morse order at positive temperature. We give a proof because we need the DLR equations. Step 1 in the proof of Lemma~\ref{limit} is the known argument for systems of linear forms of complexity one in the sense of Green and Tao \cite{GT,GW}. For triangles in the plane see also \cite{FKW}. Conditioning on the phase, as in Section~\ref{cryst}, is used in \cite{AGL}. A weaker statement is close to print. By Proposition 3.9 of Israel and Phelps \cite{IP}, for a face with one point, every ergodic state of a lattice system is the only equilibrium state of some continuous energy. There the entropy is bounded. For particles it is not, but the proof also works for states of finite entropy, and with all isometries in place of the translations. It gives any crystal of finite entropy, turned and shifted at random, as the only equilibrium state, in the sense of the variational principle, among the laws that are invariant under all isometries. It gives no DLR equations, no bound on the number of particles in a term and no summable interaction. In the plane there is no conflict with the theorem of Richthammer \cite{Ri}, which excludes crystals for pair potentials whose second derivatives have an upper bound with a finite second moment; see also \cite{Ge} for some interactions of many particles.
+
+\section{Patterns}
+
+Let $\K=\R$, or $\K=\C$ if $d=2$ and $\R^2=\C$. The elements of $\K$ act on $\R^d$ and commute with rotations. We write $\bar c$ for the adjoint, so $K\cdot(cx)=(\bar cK)\cdot x$. A \emph{pattern} consists of linear forms
+\[ \psi_i(\xi)=\sum_{j=1}^n c_{ij}\,\xi_j,\qquad \sum_{j}c_{ij}=1,\qquad i=1,\dots,m, \]
+with $c_{ij}\in\K$. For $\xi\in(\R^d)^n$ the $\psi_i(\xi)$ are $m$ points in $\R^d$, the \emph{places}. They move with $\xi$ under translations and rotations. A \emph{resonance} is a family $(K_1,\dots,K_m)$ of vectors in $\R^d$ with
+\begin{equation}\label{W}
+ \sum_i \bar c_{ij}K_i=0\quad\text{for all }j,\qquad\text{that is,}\qquad \sum_iK_i\cdot\psi_i(\xi)=0\quad\text{for all }\xi .
+\end{equation}
+Let $L^*=\{K: K\cdot x\in2\pi\Z \text{ for all } x\in L\}$.
+
+\begin{definition}\label{fits}
+The pattern \emph{fits} $L$ if the following holds.
+\begin{enumerate}
+\item[(a)] For each $i$ the other forms can be split into two groups, neither of which has $\psi_i$ in its linear span over $\K$.
+\item[(b)] There are two disjoint sets of indices such that a resonance is determined by its $K_i$ with $i$ in either of them.
+\item[(c)] There is a resonance $(K^0_i)$ of nonzero vectors in $L^*$ such that $K^0_1,\dots,K^0_d$ is a basis of $L^*$, and for every $\delta>0$ there is $\eta>0$ such that each resonance with $\bigl||K_i|-|K^0_i|\bigr|<\eta$ for all $i$ satisfies $K_i=(S^T)^{-1}K^0_i$ for $i\le d$, where $\|S-O\|<\delta$ for some $O\in O(d)$.
+\item[(d)] If $\K=\C$, then $|K^0_1|=\dots=|K^0_m|$ and $n=2$, and the forms with conjugate coefficients are the $\psi_i$ with $\xi_1$ and $\xi_2$ exchanged, up to their order.
+\end{enumerate}
+\end{definition}
+
+In (c) the vectors $K_1,\dots,K_d$ are linearly independent, and they are a basis of the dual lattice of $SL$.
+
+\begin{proposition}\label{exists}
+There is a pattern with $N$ places that fits $L$, with $N$ as in Theorem~\ref{main}.
+\end{proposition}
+\begin{proof}
+\emph{Lengths and scalar products.} In the first two cases below, $K_1,\dots,K_d$ are free, and the squares $|K_1|^2,\dots,|K_m|^2$ determine all scalar products of $K_1,\dots,K_d$, by linear equations. If the lengths are close to those of $(K^0_i)$, then the matrix of scalar products is close to the positive definite one of $K^0_1,\dots,K^0_d$. Vectors with nearly the same scalar products are nearly the same up to an isometry, and (c) follows, since inversion is continuous.
+
+\emph{$d\ge3$: mirror images.} The variables are $p_{ij}=p_{ji}$ for $1\le i<j\le d$, and the places are the points $q_i=\sum_{j\ne i}c_{ij}p_{ij}$, $i=1,\dots,d$, followed by all $p_{ij}$. Here the $c_{ij}$ are nonzero integers with $\sum_jc_{ij}=1$ for each $i$ and
+\begin{equation}\label{det}
+ c_{12}c_{23}c_{31}+c_{21}c_{13}c_{32}\ne0 .
+\end{equation}
+For $d=3$ take $c_{12}=c_{23}=c_{31}=2$ and $c_{21}=c_{32}=c_{13}=-1$. With $p,q,r=p_{12},p_{23},p_{13}$ these are the three mirror images of Figure~\ref{fig}. For $d\ge4$ start with any nonzero integers with the right sums. If \eqref{det} fails, replace $c_{12},c_{14}$ by $c_{12}+t,c_{14}-t$ with a suitable integer $t$.
+
+A resonance has free vectors $a_i$ at $q_i$, and then $-(c_{ij}a_i+c_{ji}a_j)$ at $p_{ij}$. For $(K^0_i)$ let the $a_i$ be a basis of $L^*$. The squares of the lengths give $|a_i|^2$ and, since $c_{ij}c_{ji}\ne0$, all $a_i\cdot a_j$. This is (c). For (b) take the set of all $q_i$ and the set of all $p_{ij}$. The vectors at $p_{12},p_{13},p_{23}$ determine $a_1,a_2,a_3$, because the determinant of this system is, up to its sign, the number in \eqref{det}. The vectors at the $p_{1j}$ give the other $a_j$.
+
+For (a) consider first $p_{ij}$. One group is $\{q_i,q_j\}$. Since $d\ge3$, each of $q_i$ and $q_j$ contains a variable that the other one and $p_{ij}$ do not contain, so $p_{ij}$ is not in the span. The other forms do not contain the variable $p_{ij}$. Now consider $q_i$. Choose $j\ne i$. One group is $\{p_{ij},q_j\}$, and $q_i$ contains a variable that these two do not contain. The other forms do not contain the variable $p_{ij}$, but $q_i$ does.
+
+\emph{$d=2$: two mirror pairs.} The variables are $p,s,t$ and the places are $s,\ t,\ 2p-s,\ 2p-t,\ p$. A resonance has the vectors $a,b,a,b,-2(a+b)$ in this order. Let $a,b$ be a basis of $L^*$ for $(K^0_i)$. The lengths give $|a|^2$, $|b|^2$ and $a\cdot b$, so (c) holds. For (b) take $\{s,t\}$ and $\{2p-s,2p-t\}$. The splittings for (a) are, for $p$, these same two groups; for $s$, the form $2p-s$ against the rest; for $2p-s$, the form $s$ against the rest; and in the same way for $t$ and $2p-t$.
+
+\emph{$d=2$, $L$ triangular: equilateral triangles.} Let $\K=\C$ and $R=e^{i\pi/3}$, so $\bar R=1-R=R^{-1}$. The places are $x$, $y$ and $z=(1-R)x+Ry$, the third corner of a triangle. A resonance has $K_x=-RK_z$ and $K_y=-R^{-1}K_z$: three vectors of equal length at angles of $120^\circ$. The six shortest vectors of $L^*$ contain such a triple, and $K^0_x,K^0_y$ is a basis of $L^*$. So (c) holds, and $S$ is a number times a rotation, which we take as $O$. Each vector determines the resonance, which gives (b). No form is a multiple of another one, which gives (a). The form with conjugate coefficients is $Rx+(1-R)y$, that is $z$ with $x$ and $y$ exchanged. This is (d).
+\end{proof}
+
+\section{The interaction}
+
+Fix $L$, $\delta$, a pattern that fits $L$, the vectors $K^0_i$, and $\eta<\min_i|K^0_i|$ as in (c). Let $g_1,\dots,g_m$ be radial Schwartz functions with $\wh g_i\ge0$, with $\wh g_i(K)>0$ for $|K|=|K^0_i|$, and with $\wh g_i(K)=0$ unless $\bigl||K|-|K^0_i|\bigr|<\eta$. In case (d) take all $g_i$ equal. For a configuration $X$ let $u_i(x)=\sum_{y\in X}g_i(x-y)$. Let $\chi_l$ be the indicator of the ball of radius $l$ divided by its volume, and for $l=1,2,3,\dots$
+\[ T_l(X)=\int d\xi_1\int\prod_{j=2}^n\chi_l(\xi_j-\xi_1)\ \prod_{i=1}^m u_i(\psi_i(\xi))\ d\xi_2\cdots d\xi_n . \]
+The energy will be $-\sum_lw_lT_l$ with weights $w_l\ge0$, $\sum_lw_l<\infty$, together with the hard core. On a torus $\Lambda$ the integral over $\xi_1$ runs over $\Lambda$, those over $\xi_j-\xi_1$ over $\R^d$.
+
+By the hard core there is $G$ with $\sum_{y\in X}|g_i(x-y)|\le G$ for all $i,x,X$. So $|u_i|\le G$ and $|T_l|\le C|\Lambda|$ with $C=G^m$. Each $\psi_i(\xi)$ is $\xi_1$ plus a combination of the differences $\xi_j-\xi_1$. Integrating over $\xi_1$ first gives for all $i,l,y$
+\begin{equation}\label{one}
+ \int d\xi_1\int\prod_{j\ge2}\chi_l(\xi_j-\xi_1)\,|g_i(\psi_i(\xi)-y)|\,d\xi_2\cdots d\xi_n=\int|g_i| .
+\end{equation}
+
+\emph{Terms.} Multiplied out, $T_l$ is a sum over $m$ particles, one for each place, coincidences allowed. The absolute value of such a term, integrated over all but one of its different particles, is bounded uniformly in $l$: use \eqref{one} for the fixed particle, $\int|g_i|$ for the others, and $\sup|g_i|$ for repetitions. So the interaction is absolutely integrable, with at most $m$ particles in a term. The terms with all places on one particle are constant and only change the activity.
+
+\emph{Symmetry.} The $g_i$ and $\chi_l$ are radial, and isometries commute with combinations whose coefficients are real and have sum $1$. If $\K=\C$, this holds for rotations. A reflection conjugates the coefficients, and by (d) this only exchanges $\xi_1$ and $\xi_2$ and permutes the equal $g_i$.
+
+\emph{Energy of one particle.} By \eqref{one}, the terms of $T_l$ that contain a given particle amount to at most $C'=G^{m-1}\sum_i\int|g_i|$, for all $l$, also on a torus. So the energy is at least $-C'\sum_lw_l$ per particle, and the interaction is stable. For fixed $l$ the terms that reach farther than $D$ contribute little to the energy of a particle, uniformly in $X$, when $D$ is large. Since $\sum_lw_l<\infty$, the same holds for the whole interaction.
+
+\subsection*{A model crystal}
+Let $\nu$ be the law with one particle in each ball of volume $\beta$ around the points of $L$, uniform and independent, everything shifted by one uniform vector. It is ergodic. The balls are so small that distances are at least $1$ and that the mean $b(K)$ of $e^{iK\cdot x}$ over a ball around $0$ is positive for $|K|\le\max_i|K^0_i|+\eta$. Let $n_0$ be the density of $L$, let $\Lambda_k=\R^d/kL$, and let $\mathcal P_k(w)$ be the logarithm of the partition function on $\Lambda_k$ for the weights $w\in\ell^1$, divided by the volume. Jensen's inequality gives
+\begin{equation}\label{jensen}
+ \mathcal P_k(w)\ \ge\ s+\sum_lw_l\,T_l(\nu\text{ on }\Lambda_k),\qquad s=n_0\log\beta ,
+\end{equation}
+where $T_l(\cdot)$ of a translation-invariant law is the mean of $T_l$ per volume.
+
+\section{The reward at infinite distance}
+
+Let $\mu$ be a translation-invariant law on configurations. If $\mu$ is ergodic, let $M^i_K$ be the limit of the means of $u_i(x)e^{-iK\cdot x}$ over large balls, along a fixed sequence of radii. This is the component of $u_i$ in the eigenspace of the translations for $K$, and $|M^i_K|$ is constant. It vanishes unless $\bigl||K|-|K^0_i|\bigr|<\eta$, and $\sum_K|M^i_K|^2\le G^2$.
+
+\begin{lemma}\label{limit}
+For every translation-invariant $\mu$
+\[ \lim_{l\to\infty}T_l(\mu)=\Phi(\mu):=\E_\mu\sum M^1_{K_1}M^2_{K_2}\cdots M^m_{K_m}, \]
+where the sum runs over all resonances and converges absolutely. Moreover $\Phi(\nu)>0$.
+\end{lemma}
+\begin{proof}
+$T_l(\mu)$ is the average of its values in the ergodic components and bounded by $C$, so let $\mu$ be ergodic. Let $v_i$ be the projection of $u_i$ to the closed span of all eigenvectors. It is a conditional expectation, so $|v_i|\le G$, and the spectral measure of $u_i-v_i$ has no atoms. Replace the $u_i$ by $v_i$ one after the other. Each time the difference is an average in which one factor $f$ is bounded with a spectral measure without atoms, and the others are bounded.
+
+\emph{Step 1. Such an average tends to $0$.} Let $f$ stand at $\psi_i$, and let $A,B$ be the two groups in (a). There are $\alpha,\beta\in\K^n$ with $\psi_i(\alpha)=\psi_i(\beta)=1$ such that all forms in $A$ vanish at $\alpha$ and all forms in $B$ vanish at $\beta$. Shift $\xi$ by $\alpha s+\beta t$, where $s$ runs over the ball $B_H$ and $t$ over the ball $B_{H'}$. By invariance, and since $\chi_l$ changes little, the average changes by at most $O((H+H')/l)$. Now $f$ stands at $\psi_i(\xi)+s+t$. The product of the factors in $A$ does not depend on $s$, and that of the factors in $B$ does not depend on $t$. Two applications of the Cauchy--Schwarz inequality give for each $\xi$
+\[ \Bigl|\mean_{s,t}\Bigr|^4\le C_1\mean_{s,s'\in B_H}\Bigl|\mean_{t\in B_{H'}}f(\psi_i(\xi)+s+t)\,f(\psi_i(\xi)+s'+t)\Bigr|^2 . \]
+Take expectations. By invariance $\psi_i(\xi)+s$ drops out. Let first $l\to\infty$, then $H'\to\infty$. By the mean ergodic theorem the right side tends to $C_1\mean_{s,s'\in B_H}c_f(s'-s)^2$ with $c_f(x)=\E f(0)f(x)$. By Wiener's theorem this tends to $0$ for $H\to\infty$, because the spectral measure of $f$ has no atoms.
+
+\emph{Step 2. Eigenvectors.} Each $v_i$ is a limit in $L^2$ of finite sums $\sum_Kc_KM^i_K$ with $0\le c_K\le1$ that are bounded by $G$: these are Fej\'er sums on the compact group generated by finitely many eigenvectors. The error in $T_l$ is at most a constant times the distance in $L^2$, uniformly in $l$. For finite sums consider waves $K_i$ at $\psi_i$. As $l\to\infty$ the average over the differences $\xi_j-\xi_1$ tends to $1$ if \eqref{W} holds for $j=2,\dots,n$, and to $0$ otherwise. The expectation is $0$ unless $\sum_iK_i=0$. Since $\sum_jc_{ij}=1$, this is the sum of the equations \eqref{W} over all $j$. So exactly the resonances remain. For them the product of the waves is invariant, hence constant.
+
+\emph{Absolute convergence.} Let $I,J$ be the two sets in (b). A resonance is determined by its $K_i$, $i\in I$. So the sum of $\prod_{i\in I}|M^i_{K_i}|^2$ over all resonances is at most $G^{2|I|}$, and the same holds for $J$. The factors outside $I\cup J$ are at most $G$. By the Cauchy--Schwarz inequality the sum of the absolute values is at most $G^m$.
+
+\emph{The model crystal.} For $\nu$ only $K\in L^*$ occur, finitely many in each ring. If the shift is $0$, then $M^i_K=\wh g_i(K)n_0b(K)\ge0$. The product over a resonance does not depend on the shift. So all terms of $\Phi(\nu)$ are $\ge0$, and the one for $(K^0_i)$ is positive.
+\end{proof}
+
+\section{Order at all distances at once}
+
+\begin{lemma}\label{tangent}
+For every $\eps>0$ there are weights $w_l\ge0$ with $\sum_lw_l\le(1-s)/\eps$ and a translation-invariant Gibbs state $\mu$ for the energy $-\sum_lw_lT_l$ with hard core such that $T_l(\mu)\ge T_l(\nu)-\eps$ for all $l$.
+\end{lemma}
+\begin{proof}
+We have $|\mathcal P_k(w)-\mathcal P_k(w')|\le C|w-w'|_1$ and $0\le\mathcal P_k(0)\le1$. So along a subsequence $\mathcal P_k\to\mathcal P$ pointwise on $\ell^1$, and $\mathcal P$ is convex. Let $a_l=T_l(\nu)$. For each $l$ we have $T_l(\nu\text{ on }\Lambda_k)\to a_l$, and $|T_l(\nu\text{ on }\Lambda_k)|\le C$. So \eqref{jensen} gives $F(w)=\mathcal P(w)-\sum_lw_la_l\ge s$ for all $w$, and $F(0)\le1$. Ekeland's principle \cite{Ek} on the closed cone $\{w\ge0\}\subset\ell^1$ gives $w\ge0$ with $F(w)+\eps|w|_1\le F(0)$, hence $|w|_1\le(1-s)/\eps$, and
+\begin{equation}\label{ek}
+ \mathcal P(w')-\mathcal P(w)\ \ge\ \sum_l(w'_l-w_l)a_l-\eps|w'-w|_1\qquad\text{for all }w'\ge0 .
+\end{equation}
+Let $\mathcal G$ be the convex and compact set of translation-invariant Gibbs states for $w$.
+
+\emph{Step 1. For each $v\ge0$ in $\ell^1$ there is $\mu\in\mathcal G$ with $\sum_lv_lT_l(\mu)\ge\sum_lv_l(a_l-\eps)$.} For $\tau>0$ let $\mu_{k,\tau}$ be the Gibbs state on $\Lambda_k$ for $w+\tau v$. By convexity
+\[ \sum_lv_lT_l(\mu_{k,\tau})\ \ge\ \frac{\mathcal P_k(w+\tau v)-\mathcal P_k(w)}\tau . \]
+Let $k\to\infty$ along the subsequence, then $\tau\to0$, and use \eqref{ek}. It remains to see that limits of these states are Gibbs states for $w$. On $\Lambda_k$ all $l>\sqrt k$ together change the energy of a particle by at most $C'\sum_{l>\sqrt k}(w_l+\tau v_l)\to0$. For $l\le\sqrt k$ torus and space agree up to the tails of the $g_i$. So the conditional laws in a bounded region converge uniformly. They depend continuously on the configuration outside, except on a set of probability $0$, so the DLR equations pass to the limit. For $\tau\to0$ the energies of a particle differ by at most $\tau C'|v|_1$, and the same argument applies. Each $T_l$ is continuous on translation-invariant laws, and $\sum_{l>l_0}v_lT_l$ is uniformly small for large $l_0$. So the inequality passes to the limits, too.
+
+\emph{Step 2. One $\mu$ for all $v$.} The set $\{(T_l(\mu))_l:\mu\in\mathcal G\}$ is convex and weak-$*$ compact in $\ell^\infty$. The set $Q=\{t:t_l\ge a_l-\eps\text{ for all }l\}$ is convex and weak-$*$ closed. If they were disjoint, some $v\in\ell^1$ would satisfy $\sup_{\mu\in\mathcal G}\sum_lv_lT_l(\mu)<\inf_{t\in Q}\sum_lv_lt_l$. The right side is finite only if $v\ge0$, and then it is $\sum_lv_l(a_l-\eps)$. This contradicts Step 1.
+\end{proof}
+
+\section{The crystal}\label{cryst}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $\eps<\Phi(\nu)$ in Lemma~\ref{tangent}. By Lemma~\ref{limit}, applied to the two laws $\mu$ and $\nu$, we get $\Phi(\mu)\ge\Phi(\nu)-\eps>0$. The ergodic components of $\mu$ are Gibbs states, and with positive probability a component $\om$ has $\Phi(\om)\ne0$. So there is a resonance $(K_i)$ for which all $M^i_{K_i}$ are nonzero in $\om$. Then $\bigl||K_i|-|K^0_i|\bigr|<\eta$ for all $i$, and by (c) the vectors $K_1,\dots,K_d$ are a basis of the dual lattice of $SL$, with $\|S-O\|<\delta$ for some $O\in O(d)$. The energy is invariant under isometries, so we may replace $\om$ by its image under $O^{-1}$. This replaces $K_i$ by $O^{-1}K_i$ and $S$ by $O^{-1}S$. So we may take $O=I$.
+
+A shift by $v$ moves the phases of $M^1_{K_1},\dots,M^d_{K_d}$ by $K_1\cdot v,\dots,K_d\cdot v$, up to a common sign. Since $K_1,\dots,K_d$ are linearly independent, these $d$ phases are jointly uniform. Let $B$ be the event that all of them lie in $[0,\pi/2)$. It has probability $4^{-d}$. The $M^i_K$ do not notice a change of the configuration in a bounded region, so $P=\om(\,\cdot\mid B)$ is a Gibbs state.
+
+\emph{Density.} The Fourier coefficient of the density of $P$ at $K_i$, $i\le d$, is $\E_PM^i_{K_i}/\wh g_i(K_i)$, where $\wh g_i(K_i)\ne0$ because $M^i_{K_i}\ne0$. It is not $0$, since $|M^i_{K_i}|$ is constant and all phases lie in one quarter circle.
+
+\emph{Translations.} If $K_i\cdot v\in2\pi\Z$ for all $i\le d$, that is $v\in SL$, then the shift by $v$ keeps $\om$ and $B$, and so $P$. Otherwise it turns one of the quarter circles into a different one. This changes a Fourier coefficient of the density, and so $P$.
+\end{proof}
+
+\emph{Pure phases.} In almost every extremal component of $\om$ the quantities $M^1_{K_1},\dots,M^d_{K_d}$ are constant, because they do not notice changes in bounded regions, and they are not $0$. A shift that keeps such a component must keep all of them, so it lies in $SL$. Nothing here shows that a pure phase has any period. In the example of \cite{EM}, which rests on the same method, some pure phases are not periodic.
+
+\subsection*{Remarks}
+\begin{enumerate}
+\item \emph{The number of particles.} The scalar products of $d$ vectors are $d(d+1)/2$ numbers. If fewer lengths are prescribed, one can move along a line of symmetric matrices without changing these lengths, until the matrix is degenerate: $d$ waves in a hyperplane. So a pattern with $d$ free waves that uses lengths alone needs at least $d(d+1)/2$ places, and for $d\ge3$ this number is enough. For triangles in the plane the angles are built into the pattern. We do not claim that fewer particles cannot form a crystal for another reason.
+\item \emph{The strength.} The sum of the weights can be kept below any number above $(1-s)/\Phi(\nu)$. This number depends on $L$ and $\delta$ and can be large. Nothing here says that a weak reward is enough.
+\end{enumerate}
+
+\section{Two particles in the plane}\label{two}
+
+Let $d=2$, let $D=2/\sqrt3$ be the largest density of points with distances at least $1$, and $k_*=4\pi/\sqrt3$ the length of the shortest dual vectors of the closest packing. Let $g$ be a radial Schwartz function with $\wh g\ge0$, $\wh g=1$ near $|q|=k_*$, and $\wh g=0$ outside a ring around this circle. The ring is so thin that it contains only six dual vectors of the closest packing, and that three vectors of the ring with sum $0$ always have angles within $5^\circ$ of $120^\circ$. Let $a\ge0$ be smooth and radial, not identically $0$, with support in the unit disk and $\wh a\ge0$. For $h>1$ put $k=k_*/h$ and
+\[ f_l(x)=c_l\,l^{-1}J_0(k|x|)\,a(x/l),\qquad F_l=g*g*f_l,\qquad \varphi=-2\sum_{l\ge1}w_lF_l , \]
+where $c_l>0$ is such that $\wh f_l=1$ for $|q|=k$. We only use $h$ so close to $1$ that $\wh g=1$ near $|q|=k$.
+
+\begin{theorem}\label{pairs}
+There is $h_0>1$ such that for every $h$ with $1<h<h_0$ there are weights $w_l\ge0$ with $\sum_lw_l<\infty$ and an activity for which particles with the hard core and the pair potential $\varphi$ have a Gibbs state $P$ at temperature $1$ with the following property. The density of $P$ is periodic and not constant, and the translations that leave $P$ invariant are exactly the vectors of a triangular lattice with spacing $h$. Here $\varphi$ depends only on the distance, is stable together with the hard core, and is $o(r^{-3/2})$. It is not shown to be absolutely integrable, and the field of the particles outside a bounded region is only shown to converge in square mean.
+\end{theorem}
+
+Up to an absolutely integrable rest, $\varphi(r)=-2J_0(kr)\sum_lw_lc_ll^{-1}a(r/l)$, and all terms of this sum are $\ge0$. So $\varphi$ is absolutely integrable if and only if $\sum_lw_ll^{1/2}<\infty$. If even $\sum_lw_ll^{5/2}$ were finite, all conditions of \cite{Ri} would hold, with finite second moments of the second derivatives of $\varphi$, and there would be no crystal. So this sum is infinite.
+
+The reason for the theorem is a property of the plane. Three vectors of one length have the sum $0$ only at angles of $120^\circ$, so a wave can act together with only two others. If the strength of a field with waves of one length is spread over many directions, the mean of its cube is therefore small. Near the closest packing it is large. So there must be sharp waves, three of them at $120^\circ$.
+
+The slow decay alone probably does not explain the crystal. For power laws $r^{-s}$ with $1\le s<2$ in the plane, with a uniform background, the consensus seems to be that translations are never broken, but this is not proved \cite{Le}. On the line, translations are broken for charged particles with a uniform background, see \cite{AGL,AJJ}. For $-|x|^a$ with $0<a<1$ and a background, the particles on the line stay matched to a lattice with bounded variance at every temperature \cite{Pei}. At temperature zero, S\"ut\H o \cite{Su} has periodic ground states for radial potentials of a related kind: $\wh\varphi$ has bounded support, and $\varphi$ need not be integrable. There $\wh\varphi\ge0$, here $\wh\varphi\le0$.
+
+\begin{proof}
+$C$ denotes constants that do not depend on $h$, $l$ or the state.
+
+\emph{The potential.} Since $J_0(k|x|)$ is the mean of $e^{iK\cdot x}$ over $|K|=k$, the function $\wh f_l(q)$ is $c_l$ times the mean of $l\,\wh a(l(q-K))$. So the $c_l$ lie between two positive constants, and
+\begin{equation}\label{fl}
+ 0\le\wh f_l\le C,\qquad \wh f_l(q)=1\ \text{ if }|q|=k,\qquad \wh f_l(q)\to0\ \text{ otherwise}.
+\end{equation}
+From $|f_l(x)|\le C\,l^{-1}(1+|x|)^{-1/2}$ for $|x|\le l$ one gets $|\varphi(r)|\le C\,r^{-3/2}\sum_{l\ge r/2}w_l+C_Nr^{-N}$ for all $N$. Let $u(x)=\sum_{y\in X}g(x-y)$, so $|u|\le C_0$ by the hard core, and
+\[ T_l(X)=\int dx\int f_l(r)\,u(x)u(x+r)\,dr=\sum_{y,y'\in X}F_l(y-y') . \]
+By \eqref{fl}, $|T_l|\le C\int u^2$, which is at most a constant times the number of particles. This is stability. The terms $y=y'$ only change the activity.
+
+\emph{The field from outside.} Let $\mu$ be a translation-invariant law and $S_\mu$ the spectral measure of the particles. By the hard core it gives mass at most $C$ to each disk of radius $1$. The field that belongs to $T_l$ is $-2\,g*f_l*u$. By \eqref{fl} its square mean is at most $C$, and the same holds for its derivatives, for its supremum over a bounded set, and on tori. So the sum over $l$ converges in square mean, with tails that are uniformly small in the state and the torus. Since $\wh\varphi$ is continuous with bounded support, every smooth radial cut-off of $\varphi$ at a distance that goes to infinity gives the same field. So the field depends only on $\varphi$. Along cut-off radii that grow fast enough, and that do not depend on the state, it converges for all configurations of one set that has probability $1$ in every translation-invariant law and does not notice changes of finitely many particles. On this set the conditional laws form one consistent family, and the DLR equations make sense with it. The number of particles in a bounded region is bounded, so the conditional laws there are Lipschitz in the field. Hence limits of Gibbs states are Gibbs states, as in the proof of Lemma~\ref{tangent}.
+
+\emph{The tangent.} Let $\nu$ be the model crystal of Section 3 for the triangular lattice with spacing $h$, with disks of radius $(h-1)/2$, and $\eps=h-1$. The proof of Lemma~\ref{tangent}, with one more coordinate $t\ge0$ for the density and the energy $-tN-\sum_lw_lT_l$, where $N$ is the number of particles, gives a translation-invariant Gibbs state $\mu$ with density at least $n_0-\eps$ and $T_l(\mu)\ge T_l(\nu)-\eps$ for all $l$. Let $U$ be the part of $u$ whose spectrum lies exactly on $|q|=k$. By \eqref{fl}, $T_l(\mu)=\int\wh g^{\,2}\wh f_l\,dS_\mu\to\E_\mu|U|^2$. For $\nu$ the limit is $6(n_0b)^2$ with $b=b(K)$, $|K|=k$. So $\E_\mu|U|^2\ge6(n_0b)^2-\eps$.
+
+\emph{Close packing.} Let $h\to1$. Every limit of the states $\mu$ has density $D$. No further point fits into it, since otherwise one could add points, one in each cell of a large grid with a random shift where there is room, and the density would exceed $D$. So its Delaunay triangles have circumradius below $1$ and sides at least $1$. Then all angles exceed $30^\circ$, the largest is at least $60^\circ$, and the area is at least $\sqrt3/4$, with equality only if all sides are $1$. The mean area is $1/(2D)=\sqrt3/4$. So the limit is a mixture of closest packings, for which $u$ is a sum of six waves of strength $D$. Hence $\E_\mu u^2\to6D^2$ and $\E_\mu u^3\to12D^3$. Since $n_0\to D$ and $b\to1$, also $\E_\mu|u-U|^2=\E_\mu u^2-\E_\mu|U|^2\to0$. Here $U$ is the limit in square mean of $f_l*u$, so it is the same field in almost every ergodic component. As $u$ is bounded, there is for $h$ near $1$ an ergodic component $\om$ of $\mu$ with
+\[ \E_\om u^3\ge11D^3,\qquad \E_\om|u-U|^2\le\kappa^2,\qquad \kappa\to0\ \text{ for }h\to1 . \]
+We work in $\om$, which is a Gibbs state.
+
+\emph{Waves that cross.} Let $A,B$ be stationary fields in $L^2(\om)$ with spectra in two arcs of the circle $|q|=k$ whose directions differ by between $100^\circ$ and $140^\circ$. \emph{Then $\E|A(x)B(y)|^2\le C\,\E|A|^2\,\E|B|^2$ for all $x,y$.} This is a stationary form of the standard bilinear $L^2$ estimate for curves that cross, see \cite[Proposition 1.7]{DW}. Let $\rho$ be a Schwartz function with $|\rho|\ge1$ on the unit disk and $\wh\rho$ of bounded support, $\rho_l(x)=\rho(x/l)$ and $B'=B(\,\cdot+y-x)$. For almost every sample the Fourier transforms of $\rho_lA$ and $\rho_lB'$ live within $C/l$ of the two arcs. Two strips of this width that cross at an angle of at least $40^\circ$ have at most the area $Cl^{-2}$ in common. So by the Cauchy--Schwarz inequality for the convolution
+\[ \int|\rho_lA|^2|\rho_lB'|^2\ \le\ C\,l^{-2}\int|\rho_lA|^2\int|\rho_lB'|^2 . \]
+Divide by $l^2$, let $l\to\infty$, and use the ergodic theorem on both sides.
+
+\emph{Three sharp waves.} Split the circle into arcs of one degree and let $U=\sum_iU_i$ accordingly. All fields are taken at the point $0$. First, $\E u^3=\E U^2u+O(\kappa)$, since $u$ is bounded. Next, $U_ju$ is in $L^2$, because $u$ is bounded, and its spectrum lies in the sum of the arc $j$ and the ring. So $\E U_iU_ju=0$ unless vectors from the arcs $i$, $j$ and one from the ring can have the sum $0$. Then the arcs cross as above, $U_iU_j$ is in $L^2$, and $u$ may be replaced by $U$. So
+\[ \E_\om u^3=\sum_{(i,j)\text{ cross}}\E\,U_iU_jU+O(\kappa) . \]
+Cut all arcs into equal arcs $\alpha$ of length at most $\eta$, and let $m_\alpha=\E|U_\alpha|^2$. The sum becomes a sum of terms $\E\,U_\alpha U_\beta U_\gamma$. Such a term is $0$ unless vectors from $\alpha,\beta,\gamma$ can have the sum $0$. So $\alpha$ leaves at most $C$ choices for $(\beta,\gamma)$, and the same holds for $\beta$ and $\gamma$. By the estimate for waves that cross the term is at most $C(m_\alpha m_\beta m_\gamma)^{1/2}$. Let $\theta(\eta)$ be the largest value of $\min(m_\alpha,m_\beta,m_\gamma)$ among these triples. The sum is at most
+\[ C\theta(\eta)^{1/2}\sum_\alpha m_\alpha=C\theta(\eta)^{1/2}\,\E|U|^2 . \]
+If $\theta(\eta)\to0$ for $\eta\to0$, then $\E_\om u^3\le C\kappa$, which is false for $h$ near $1$. So there are $\theta_0>0$ and, for a sequence $\eta\to0$, three such arcs with $m_\alpha,m_\beta,m_\gamma\ge\theta_0$. Along a subsequence they shrink to three vectors $K,K',K''$ of length $k$ with sum $0$, and each of them carries at least the mass $\theta_0$ of the spectral measure of $U$.
+
+\emph{The crystal.} So $M_K$, $M_{K'}$, $M_{K''}$ are nonzero in $\om$, where $M_K$ is the limit of the means of $u(x)e^{-iK\cdot x}$ over large disks. The rest is as in Section~\ref{cryst}, with the phases of $M_K$ and $M_{K'}$. The field converges in square mean in $P$ too, because $P\le16\,\om$. The spacing is $4\pi/(\sqrt3k)=h$.
+\end{proof}
+
+In space a wave can be completed to the sum $0$ by a whole circle of others, and this proof fails. The function $J_0(kr)+2\cos(\tfrac{\sqrt3}2kz)J_0(\tfrac12kr)$, with $r$ the distance from the $z$-axis, shows what can happen. All its waves have length $k$, and far from the axis it looks like the triangular pattern, but the direction of the pattern turns around the axis.
+
+\begin{thebibliography}{AGL}
+\bibitem[AGL]{AGL} M.~Aizenman, S.~Goldstein and J.~L.~Lebowitz, Bounded fluctuations and translation symmetry breaking in one-dimensional particle systems, \emph{J. Stat. Phys.} 103 (2001), 601--618.
+\bibitem[AJJ]{AJJ} M.~Aizenman, S.~Jansen and P.~Jung, Symmetry breaking in quasi-1D Coulomb systems, \emph{Ann. Henri Poincar\'e} 11 (2010), 1453--1485.
+\bibitem[DW]{DW} C.~Demeter and S.~Wu, Restriction and decoupling estimates for the hyperbolic paraboloid in $\R^3$, \texttt{arXiv:2505.09037v2} (2026).
+\bibitem[Ek]{Ek} I.~Ekeland, On the variational principle, \emph{J. Math. Anal. Appl.} 47 (1974), 324--353.
+\bibitem[EM]{EM} A.~C.~D. van Enter and J.~Mi\k ekisz, Breaking of periodicity at positive temperatures, \emph{Comm. Math. Phys.} 134 (1990), 647--651.
+\bibitem[FKW]{FKW} H.~Furstenberg, Y.~Katznelson and B.~Weiss, Ergodic theory and configurations in sets of positive density, in: \emph{Mathematics of Ramsey Theory}, Springer, 1990, 184--198.
+\bibitem[Ge]{Ge} H.-O.~Georgii, Translation invariance and continuous symmetries in two-dimensional continuum systems, in: \emph{Mathematical Results in Statistical Mechanics}, World Scientific, 1999, 53--69.
+\bibitem[GW]{GW} W.~T.~Gowers and J.~Wolf, The true complexity of a system of linear equations, \emph{Proc. London Math. Soc.} 100 (2010), 155--176.
+\bibitem[GT]{GT} B.~Green and T.~Tao, Linear equations in primes, \emph{Ann. of Math.} 171 (2010), 1753--1850.
+\bibitem[He]{He} Q.~He, Translation symmetry breaking in a gas of parallel hard rhombic dodecahedra, \texttt{hexagonmath.org/2612.01459v1}, 12 December 2026; \ldots of hard spheres in dimension 8, \texttt{2612.01897v1}, and in dimension 24, \texttt{2612.01891v1}, both 14 December 2026; Orientational order in the hard-disk gas, \texttt{2612.01830v2}, December 2026.
+\bibitem[I1]{I75} R.~B.~Israel, Existence of phase transitions for long-range interactions, \emph{Comm. Math. Phys.} 43 (1975), 59--68.
+\bibitem[I2]{I79} R.~B.~Israel, \emph{Convexity in the Theory of Lattice Gases}, Princeton University Press, 1979.
+\bibitem[IP]{IP} R.~B.~Israel and R.~R.~Phelps, Some convexity questions arising in statistical mechanics, \emph{Math. Scand.} 54 (1984), 133--156.
+\bibitem[JM]{JM} M.~Jenssen and M.~Michelen (contributors), A phase transition for hard spheres in four dimensions, \texttt{hexagonmath.org/2612.03436v1}, 17 December 2026.
+\bibitem[Le]{Le} M.~Lewin, Coulomb and Riesz gases: the known and the unknown, \emph{J. Math. Phys.} 63 (2022), 061101, \texttt{arXiv:2202.09240}.
+\bibitem[Pei]{Pei} Y.~R.~Pei, Uniform displacement bounds and Gibbs limits for periodic one-dimensional Riesz gases, \texttt{arXiv:2609.28503} (2026).
+\bibitem[Ri]{Ri} T.~Richthammer, Translation-invariance of two-dimensional Gibbsian point processes, \emph{Comm. Math. Phys.} 274 (2007), 81--122.
+\bibitem[Ru]{Ruelle} D.~Ruelle, Identities for correlation functions in classical statistical mechanics and the problem of crystal states, \emph{J. Stat. Phys.} 180 (2020), 1002--1009.
+\bibitem[S\"u]{Su} A.~S\"ut\H o, From bcc to fcc: Interplay between oscillating long-range and repulsive short-range forces, \emph{Phys. Rev. B} 74 (2006), 104117, \texttt{arXiv:math-ph/0608041}.
+\end{thebibliography}
+\end{document}
