@@ -114,7 +114,7 @@ theorem setIntegral_mul_right [Countable Γ] [μ.IsMulRightInvariant] {f : G →
     (hf : ∀ (γ : Γ) (g : G), f (γ • g) = f g) (k : G) :
     ∫ g in D.carrier, f (g * k) ∂μ = ∫ g in D.carrier, f g ∂μ := by
   let S : Set G := {x | x * k⁻¹ ∈ D.carrier}
-  have hS : MeasurableSet S := (continuous_mul_right k⁻¹).measurable D.measurableSet
+  have hS : MeasurableSet S := (continuous_mul_const k⁻¹).measurable D.measurableSet
   have hS' : IsFundamentalDomain Γ S μ := by
     refine IsFundamentalDomain.mk' hS.nullMeasurableSet fun x => ?_
     have e : ∀ γ : Γ, (γ • x) * k⁻¹ = γ • (x * k⁻¹) := fun γ => mul_assoc (γ : G) x k⁻¹
@@ -140,14 +140,14 @@ theorem setIntegral_mul_right [Countable Γ] [μ.IsMulRightInvariant] {f : G →
         change ¬ x * k * k⁻¹ ∈ D.carrier
         rwa [mul_inv_cancel_right]
       rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem hx']
-  haveI : MeasurableConstSMul Γ G := ⟨fun γ => (continuous_mul_left (γ : G)).measurable⟩
+  haveI : MeasurableConstSMul Γ G := ⟨fun γ => (continuous_const_mul (γ : G)).measurable⟩
   rw [h1]
   exact hS'.setIntegral_eq (D.isFundamentalDomain μ) hf
 
 theorem measureReal_pos [Countable Γ] : 0 < μ.real D.carrier := by
   have h0 : μ ≠ 0 :=
     Measure.measure_univ_ne_zero.1 (isOpen_univ.measure_ne_zero μ Set.univ_nonempty)
-  haveI : MeasurableConstSMul Γ G := ⟨fun γ => (continuous_mul_left (γ : G)).measurable⟩
+  haveI : MeasurableConstSMul Γ G := ⟨fun γ => (continuous_const_mul (γ : G)).measurable⟩
   exact ENNReal.toReal_pos ((D.isFundamentalDomain μ).measure_ne_zero h0)
     ((measure_mono subset_closure).trans_lt D.isCompact_closure.measure_lt_top).ne
 
@@ -202,7 +202,6 @@ noncomputable abbrev indCore : PreInnerProductSpace.Core ℝ (Ind μ D π) where
     rw [RCLike.conj_to_real]
     exact integral_congr_ae (ae_of_all _ fun g => real_inner_comm _ _)
   re_inner_nonneg Φ := by
-    change 0 ≤ RCLike.re (∫ g in D.carrier, ⟪Φ.fn g, Φ.fn g⟫ ∂μ)
     rw [RCLike.re_to_real]
     exact integral_nonneg fun g => real_inner_self_nonneg
   add_left Φ Ψ Θ := by
@@ -240,7 +239,7 @@ variable (μ D π)
 
 /-- The translate `g ↦ Φ (g k)`. -/
 def shift (k : G) (Φ : Ind μ D π) : Ind μ D π :=
-  ⟨fun g => Φ.fn (g * k), mem_equivariant.2 ⟨Φ.continuous.comp (continuous_mul_right k),
+  ⟨fun g => Φ.fn (g * k), mem_equivariant.2 ⟨Φ.continuous.comp (continuous_mul_const k),
     fun γ g => (congrArg Φ.fn (mul_assoc (γ : G) g k)).trans (Φ.map_smul γ (g * k))⟩⟩
 
 variable {μ D π}
@@ -302,7 +301,7 @@ theorem continuous_shiftRep (Φ : Ind μ D π) : Continuous fun k => shiftRep μ
     refine Real.le_sqrt_of_sq_le ?_
     rw [norm_shiftRep_sub_sq]
     have h : Continuous fun g => ‖Φ.fn (g * k) - Φ.fn (g * l)‖ ^ 2 :=
-      ((hΦ.comp (continuous_mul_right k)).sub (hΦ.comp (continuous_mul_right l))).norm.pow 2
+      ((hΦ.comp (continuous_mul_const k)).sub (hΦ.comp (continuous_mul_const l))).norm.pow 2
     exact setIntegral_mono_set (h.continuousOn.integrableOn_compact D.isCompact_closure)
       (ae_of_all _ fun g => sq_nonneg _)
       (ae_of_all _ fun x => (fun hx => subset_closure hx : x ∈ D.carrier → x ∈ closure D.carrier))
@@ -358,7 +357,7 @@ theorem norm_mean_sub_sq_le [CompleteSpace E] [Countable Γ] [μ.IsMulRightInvar
   rw [← hVe] at hV
   have hΦ := Φ.continuous
   have i1 : Integrable (fun g => Φ.fn (γ • g)) (μ.restrict D.carrier) :=
-    D.integrable μ (hΦ.comp (continuous_mul_left (γ : G)))
+    D.integrable μ (hΦ.comp (continuous_const_mul (γ : G)))
   obtain ⟨b, hb⟩ : ∃ b, b = π γ (mean μ D π Φ) := ⟨_, rfl⟩
   have hb' : ∫ g in D.carrier, Φ.fn (γ • g) ∂μ = b := by
     have h := ((π γ).toContinuousLinearEquiv : E →L[ℝ] E).integral_comp_comm (D.integrable μ hΦ)
@@ -369,7 +368,7 @@ theorem norm_mean_sub_sq_le [CompleteSpace E] [Countable Γ] [μ.IsMulRightInvar
       V * ∫ g' in D.carrier, ‖Φ.fn (γ • g') - Φ.fn g‖ ^ 2 ∂μ := by
     intro g
     have hc : Continuous fun g' => Φ.fn (γ • g') - Φ.fn g :=
-      (hΦ.comp (continuous_mul_left (γ : G))).sub continuous_const
+      (hΦ.comp (continuous_const_mul (γ : G))).sub continuous_const
     have h := norm_integral_sq_le (μ.restrict D.carrier) (D.integrable μ hc)
       (D.integrable μ (hc.norm.pow 2))
     rw [integral_sub i1 (integrable_const _), integral_const, hVu, hb'] at h
@@ -380,7 +379,7 @@ theorem norm_mean_sub_sq_le [CompleteSpace E] [Countable Γ] [μ.IsMulRightInvar
     intro g hg
     let S : Set G := {k | (γ : G)⁻¹ * g * k ∈ D.carrier}
     have hS : MeasurableSet S :=
-      (continuous_mul_left ((γ : G)⁻¹ * g)).measurable D.measurableSet
+      (continuous_const_mul ((γ : G)⁻¹ * g)).measurable D.measurableSet
     have hSQ : S ⊆ Q := by
       intro k hk
       have e : g⁻¹ * ((γ : G) * ((γ : G)⁻¹ * g * k)) = k := by group
@@ -402,7 +401,7 @@ theorem norm_mean_sub_sq_le [CompleteSpace E] [Countable Γ] [μ.IsMulRightInvar
       · rw [Set.indicator_of_mem hk, Set.indicator_of_mem (show k ∈ S from hk), e]
       · rw [Set.indicator_of_notMem hk, Set.indicator_of_notMem (show k ∉ S from hk)]
     have hc : Continuous fun k => ‖Φ.fn (g * k) - Φ.fn g‖ ^ 2 :=
-      ((hΦ.comp (continuous_mul_left g)).sub continuous_const).norm.pow 2
+      ((hΦ.comp (continuous_const_mul g)).sub continuous_const).norm.pow 2
     rw [h1]
     exact setIntegral_mono_set (hc.continuousOn.integrableOn_compact hQc)
       (ae_of_all _ fun k => sq_nonneg _) (ae_of_all _ fun x => (fun hx => hSQ hx : x ∈ S → x ∈ Q))

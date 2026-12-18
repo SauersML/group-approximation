@@ -156,7 +156,7 @@ theorem continuous_start (hχ : Continuous χ) (hχc : HasCompactSupport χ)
     (hfin : ∀ L L' : Set G, IsCompact L → IsCompact L' → {γ : Γ | ∃ g ∈ L, γ • g ∈ L'}.Finite)
     (π : Γ →* (E ≃ₗᵢ[ℝ] E)) (v : E) : Continuous fun g => ∑ᶠ γ : Γ, χ (γ • g) • π γ⁻¹ v := by
   refine continuous_finsum
-    (fun γ => (hχ.comp (continuous_mul_left (γ : G))).smul continuous_const) fun g => ?_
+    (fun γ => (hχ.comp (continuous_const_mul (γ : G))).smul continuous_const) fun g => ?_
   obtain ⟨L, hL, hLg⟩ := exists_compact_mem_nhds g
   refine ⟨L, hLg, (hfin L (tsupport χ) hL hχc).subset ?_⟩
   rintro γ ⟨x, hx, hxL⟩

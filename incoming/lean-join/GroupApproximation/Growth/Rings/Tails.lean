@@ -114,17 +114,17 @@ theorem semi_exp_le (hR : R.Nonneg) (hT : 0 ≤ T) (hf : R.Tame f)
     (h : ∀ r, 0 ≤ r → r ≤ T → R.SmallRaise (R.semi r f)) (θ : ℝ) (x : Ω) :
     R.semi T (fun y ↦ Real.exp (θ * f y)) x ≤
       Real.exp (θ * R.semi T f x + T * (Real.exp θ - 1 - θ)) := by
-  obtain ⟨φ, hφ⟩ : ∃ φ, φ = Real.exp θ - 1 - θ := ⟨_, rfl⟩
-  have hφ0 : 0 ≤ φ := by
-    rw [hφ]
+  obtain ⟨ρ, hρ⟩ : ∃ ρ, ρ = Real.exp θ - 1 - θ := ⟨_, rfl⟩
+  have hρ0 : 0 ≤ ρ := by
+    rw [hρ]
     linarith [Real.add_one_le_exp θ]
   have hev := evenlyTame_exp hf h θ
   have tE : ∀ s ∈ Icc 0 T, R.Tame fun y ↦ Real.exp (θ * R.semi (T - s) f y) := fun s hs ↦
     EvenlyTame.tame (hev s) (pure_le_nhdsWithin hs)
-  obtain ⟨ψ, hψ⟩ : ∃ ψ : ℝ → ℝ,
-    ψ = fun s ↦ R.semi s (fun y ↦ Real.exp (θ * R.semi (T - s) f y)) x := ⟨_, rfl⟩
+  obtain ⟨mexp, hmexp⟩ : ∃ mexp : ℝ → ℝ,
+    mexp = fun s ↦ R.semi s (fun y ↦ Real.exp (θ * R.semi (T - s) f y)) x := ⟨_, rfl⟩
   -- the derivative inside the interval
-  have hd : ∀ s ∈ Ioo 0 T, ∃ d, HasDerivAt ψ d s ∧ d ≤ φ * ψ s := by
+  have hd : ∀ s ∈ Ioo 0 T, ∃ d, HasDerivAt mexp d s ∧ d ≤ ρ * mexp s := by
     intro s hs
     have hI : 𝓝[Icc 0 T] s = 𝓝 s := nhdsWithin_eq_nhds.2 (Icc_mem_nhds hs.1 hs.2)
     have hs' : s ∈ Icc 0 T := ⟨hs.1.le, hs.2.le⟩
@@ -140,46 +140,46 @@ theorem semi_exp_le (hR : R.Nonneg) (hT : 0 ≤ T) (hf : R.Tame f)
     have h4 : ∀ r y, HasDerivAt (fun r ↦ Real.exp (θ * R.semi (T - r) f y))
         (-θ * (Real.exp (θ * R.semi (T - r) f y) * R.gen (R.semi (T - r) f) y)) r := fun r y ↦
       ((hasDerivAt_semi_sub hf T r y).const_mul θ).exp.congr_deriv (by ring)
-    have h5 : HasDerivAt ψ (R.semi s (R.gen fun y ↦ Real.exp (θ * R.semi (T - s) f y)) x +
+    have h5 : HasDerivAt mexp (R.semi s (R.gen fun y ↦ Real.exp (θ * R.semi (T - s) f y)) x +
         R.semi s (fun y ↦ -θ * (Real.exp (θ * R.semi (T - s) f y) *
           R.gen (R.semi (T - s) f) y)) x) s := by
-      rw [hψ]
+      rw [hmexp]
       exact hasDerivAt_semi_moving (v := fun r y ↦ Real.exp (θ * R.semi (T - r) f y))
         (tE s hs') (h3 x) (Eventually.of_forall h4)
     refine ⟨_, h5, ?_⟩
     have h6 : ∀ y, R.gen (fun z ↦ Real.exp (θ * R.semi (T - s) f z)) y +
         -θ * (Real.exp (θ * R.semi (T - s) f y) * R.gen (R.semi (T - s) f) y) ≤
-          φ * Real.exp (θ * R.semi (T - s) f y) := by
+          ρ * Real.exp (θ * R.semi (T - s) f y) := by
       intro y
       have hS := h (T - s) (by linarith [hs.2]) (by linarith [hs.1])
       have h7 := hS.gen_exp_le hR θ y
       have h8 := mul_le_mul_of_nonneg_left (hS.gen_le y)
-        (mul_nonneg hφ0 (Real.exp_pos (θ * R.semi (T - s) f y)).le)
+        (mul_nonneg hρ0 (Real.exp_pos (θ * R.semi (T - s) f y)).le)
       rw [mul_one] at h8
       have h10 : Real.exp (θ * R.semi (T - s) f y) *
           ((Real.exp θ - 1) * R.gen (R.semi (T - s) f) y) +
           -θ * (Real.exp (θ * R.semi (T - s) f y) * R.gen (R.semi (T - s) f) y) =
-          φ * Real.exp (θ * R.semi (T - s) f y) * R.gen (R.semi (T - s) f) y := by
-        rw [hφ]
+          ρ * Real.exp (θ * R.semi (T - s) f y) * R.gen (R.semi (T - s) f) y := by
+        rw [hρ]
         ring
       linarith
     have h9 := semi_le_semi hR hs.1.le (Variance.tame_add (tE s hs').gen t3)
-      (Variance.tame_mul_left (tE s hs') φ) h6 x
+      (Variance.tame_mul_left (tE s hs') ρ) h6 x
     rw [Variance.semi_add_fun (tE s hs').gen t3, Variance.semi_mul_left] at h9
-    rw [hψ]
+    rw [hmexp]
     exact h9
-  have hc : ContinuousOn ψ (Icc 0 T) := by
+  have hc : ContinuousOn mexp (Icc 0 T) := by
     intro s _
-    rw [hψ]
+    rw [hmexp]
     refine tendsto_semi (tendsto_id.mono_left nhdsWithin_le_nhds) (hev s x) fun y ↦ ?_
     have h1 : Continuous fun r ↦ Real.exp (θ * R.semi (T - r) f y) :=
       Real.continuous_exp.comp (continuous_const.mul (continuous_semi_sub hf T y))
     exact (h1.tendsto s).mono_left nhdsWithin_le_nhds
-  -- so `exp (-φ s) * ψ s` does not increase
-  have ha : AntitoneOn (fun s ↦ Real.exp (-φ * s) * ψ s) (Icc 0 T) := by
-    have h1 : ∀ s, HasDerivAt (fun r ↦ Real.exp (-φ * r)) (Real.exp (-φ * s) * -φ) s := fun s ↦
-      ((hasDerivAt_id' s).const_mul (-φ)).exp.congr_deriv (by ring)
-    have h2 : Continuous fun r ↦ Real.exp (-φ * r) := by fun_prop
+  -- so `exp (-ρ s) * mexp s` does not increase
+  have ha : AntitoneOn (fun s ↦ Real.exp (-ρ * s) * mexp s) (Icc 0 T) := by
+    have h1 : ∀ s, HasDerivAt (fun r ↦ Real.exp (-ρ * r)) (Real.exp (-ρ * s) * -ρ) s := fun s ↦
+      ((hasDerivAt_id' s).const_mul (-ρ)).exp.congr_deriv (by ring)
+    have h2 : Continuous fun r ↦ Real.exp (-ρ * r) := by fun_prop
     refine antitoneOn_of_deriv_nonpos (convex_Icc 0 T) (h2.continuousOn.mul hc) ?_ ?_
     · intro s hs
       rw [interior_Icc] at hs
@@ -188,28 +188,28 @@ theorem semi_exp_le (hR : R.Nonneg) (hT : 0 ≤ T) (hf : R.Tame f)
     · intro s hs
       rw [interior_Icc] at hs
       obtain ⟨d, h2, h3⟩ := hd s hs
-      have h4 : HasDerivAt (fun s ↦ Real.exp (-φ * s) * ψ s)
-          (Real.exp (-φ * s) * (d - φ * ψ s)) s := ((h1 s).mul h2).congr_deriv (by ring)
+      have h4 : HasDerivAt (fun s ↦ Real.exp (-ρ * s) * mexp s)
+          (Real.exp (-ρ * s) * (d - ρ * mexp s)) s := ((h1 s).mul h2).congr_deriv (by ring)
       rw [h4.deriv]
-      have h5 := mul_nonneg (Real.exp_pos (-φ * s)).le (sub_nonneg.2 h3)
+      have h5 := mul_nonneg (Real.exp_pos (-ρ * s)).le (sub_nonneg.2 h3)
       linarith
-  have h1 : Real.exp (-φ * T) * ψ T ≤ Real.exp (-φ * 0) * ψ 0 :=
+  have h1 : Real.exp (-ρ * T) * mexp T ≤ Real.exp (-ρ * 0) * mexp 0 :=
     ha (left_mem_Icc.2 hT) (right_mem_Icc.2 hT) hT
-  have h2 : ψ 0 = Real.exp (θ * R.semi T f x) := by
+  have h2 : mexp 0 = Real.exp (θ * R.semi T f x) := by
     have t0 := tE 0 (left_mem_Icc.2 hT)
     rw [sub_zero] at t0
-    rw [hψ]
+    rw [hmexp]
     simp only [sub_zero]
     rw [semi_zero t0]
-  have h3 : ψ T = R.semi T (fun y ↦ Real.exp (θ * f y)) x := by
-    rw [hψ]
+  have h3 : mexp T = R.semi T (fun y ↦ Real.exp (θ * f y)) x := by
+    rw [hmexp]
     simp only [sub_self, semi_zero hf]
   rw [h2, h3, mul_zero, Real.exp_zero, one_mul] at h1
-  have h4 := mul_le_mul_of_nonneg_left h1 (Real.exp_pos (T * φ)).le
+  have h4 := mul_le_mul_of_nonneg_left h1 (Real.exp_pos (T * ρ)).le
   rw [← mul_assoc, ← Real.exp_add, ← Real.exp_add] at h4
-  have e1 : T * φ + -φ * T = 0 := by ring
-  rw [e1, Real.exp_zero, one_mul, add_comm (T * φ)] at h4
-  rw [← hφ]
+  have e1 : T * ρ + -ρ * T = 0 := by ring
+  rw [e1, Real.exp_zero, one_mul, add_comm (T * ρ)] at h4
+  rw [← hρ]
   exact h4
 
 end Exponential
