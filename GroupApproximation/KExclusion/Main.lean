@@ -123,7 +123,7 @@ theorem abs_heightOf_sub_le
 
 /-! ### The flux is the speed -/
 
-/-- The mean number of crossings is the mean raise from the straight line, up to a constant. -/
+/-- The mean number of crossings is the mean rise from the straight line, up to a constant. -/
 theorem abs_integral_crossed_sub_le (h0 : 0 ≤ ρ) (hρ : ρ ≤ K) (hη : ∀ i, η i ≤ K)
     (hD : ∀ (i : ℤ) (k : ℕ), |∑ j ∈ Finset.range k, (η (i + j) : ℝ) - ρ * k| ≤ D) (T : ℝ≥0) :
     |∫ ω, (crossed K η T ω : ℝ) ∂law - lineMean K T ρ| ≤ D := by

@@ -9,13 +9,13 @@ observed.  An additional ring of the bond `y` at the time `q` is hardly ever fel
 lies near a certain place, which moves with `q`.  This place is found by comparing with straight
 starts of slopes `u - lam` and `u + lam`, which have everywhere fewer or everywhere more particles.
 
-* `lag K u lam t` is the difference quotient of the mean raise at the time `t` to the left of `u`:
+* `lag K u lam t` is the difference quotient of the mean rise at the time `t` to the left of `u`:
   how far the characteristic line runs up to the time `t`.
 * `bend K u lam t` is the difference of the quotients to the left and to the right of `u`.  It is
   not negative and says how badly the characteristic line is determined.
-* `meanInfluence_line_mul_pow_le`: let `D = y - z - (lag T - lag q)`.  If `D` or `- D - bend T` is
-  at least `ρ`, then the mean influence is at most
-  `(16 / (lam * ρ)) ^ n` times the sum of the `n`-th moments of the four heights that are compared.
+* `meanInfluence_line_mul_pow_le`: let `D = y - z - (lag T - lag q)` and `8 ≤ lam * ρ`.  If `D` or
+  `- D - bend T` is at least `ρ`, then the mean influence is at most `(16 / (lam * ρ)) ^ n` times
+  four times a common bound of the `n`-th moments of the heights that are compared.
 
 This holds for all bonds `y` of a large box, also for those near its ends: there the bounds
 `u * y ≤ mean height ≤ u * y + q` are enough.
@@ -29,11 +29,11 @@ open Growth Growth.Rings
 
 variable {K u lam T : ℝ} {s : Finset ℤ}
 
-/-- The difference quotient of the mean raise to the left of `u`. -/
+/-- The difference quotient of the mean rise to the left of `u`. -/
 noncomputable def lag (K u lam t : ℝ) : ℝ :=
   (lineMean K t u - lineMean K t (u - lam)) / lam
 
-/-- The difference of the two difference quotients of the mean raise at `u`. -/
+/-- The difference of the two difference quotients of the mean rise at `u`. -/
 noncomputable def bend (K u lam t : ℝ) : ℝ :=
   (2 * lineMean K t u - lineMean K t (u - lam) - lineMean K t (u + lam)) / lam
 
@@ -45,7 +45,7 @@ theorem mul_bend (hl : 0 < lam) (t : ℝ) :
     lam * bend K u lam t = 2 * lineMean K t u - lineMean K t (u - lam) - lineMean K t (u + lam) :=
   mul_div_cancel₀ _ hl.ne'
 
-/-- The mean raise is concave in the slope, so the bend is not negative. -/
+/-- The mean rise is concave in the slope, so the bend is not negative. -/
 theorem bend_nonneg (h0 : 0 ≤ u - lam) (h1 : u + lam ≤ K) (hl : 0 < lam) {t : ℝ} (ht : 0 ≤ t) :
     0 ≤ bend K u lam t := by
   have h2 := (concaveOn_lineMean (K := K) ht).2

@@ -5,15 +5,16 @@ import GroupApproximation.KExclusion.Strip
 import GroupApproximation.KExclusion.Sums
 
 /-!
-# First round: if the speed is not bent, the heights fluctuate less
+# First round: if the speed is hardly bent, the heights fluctuate less
 
-Let the speed not be strictly concave at `u`: its value at `u` is at most the mean of the values at
-`u - e` and `u + e`.  Then the height at the time `x ^ 60` deviates from its mean by about `x ^ 16`
-only, instead of `x ^ 30`: the second moment is at most `C * x ^ 32` and the fourth one at most
-`C * x ^ 64` (`exists_moments_le`).
+Let the speed be hardly bent at `u`: twice its value at `u` is at most the sum of the values at
+`u - e` and `u + e`, plus `1 / x ^ 60`.  Then the height at the time `x ^ 60` deviates from its mean
+by about `x ^ 16` only, instead of `x ^ 30`: the second moment is at most `C / e ^ 76 * x ^ 32` and
+the fourth one at most `C / e ^ 76 * x ^ 64`, where `C` does not depend on `e`
+(`exists_moments_le`).
 
 *Proof.*  Observe two places `z` and `z + k`, where `k` is a large multiple of `x ^ 32`.  The mean
-raise is close to the speed times the time (`exists_lineMean_le`), so the characteristic lines are
+rise is close to the speed times the time (`exists_lineMean_le`), so the characteristic lines are
 determined up to about `x ^ 31` (`bend`), which is less than `k`.  So a ring that matters for the
 height at one of the two places hardly ever matters for the other one, and the sum over the bonds of
 the square root of the smaller mean influence is tiny (`sum_sqrt_min_le`).  So the two heights are
@@ -222,20 +223,67 @@ theorem exists_root {t : ℝ} (ht : 1 ≤ t) : ∃ x : ℝ, 1 ≤ x ∧ x ^ 60 =
   refine ⟨_, ?_, h1⟩
   exact Real.one_le_rpow ht (by positivity)
 
-/-- **First round.**  If the speed is not bent at `u`, then up to the time `x ^ 60` the second
-moments of the heights are at most `C * x ^ 32`, and the fourth ones at most `C * x ^ 64`. -/
-theorem exists_moments_le (K : ℕ) {d e : ℝ} (hd : 0 < d) (he : 0 < e) : ∃ C : ℝ, 0 ≤ C ∧
-    ∀ u, d ≤ u - e → u + e ≤ K - d →
-      2 * speed K u ≤ speed K (u - e) + speed K (u + e) → ∀ x : ℝ, 1 ≤ x → ∀ Y : ℕ,
+/-- All constants of the first round together are at most a constant times `q ^ 76`, `q = 1 / e`. -/
+theorem constant_le {C₁ C₂ b q : ℝ} (h1 : 0 ≤ C₁) (h2 : 0 ≤ C₂) (hq : 1 ≤ q) :
+    C₂ * (2 * (4 + 8 * C₁ * q + 32 * q)) + 8 * (b * q ^ 76) +
+        (16 * (C₂ * (2 * (4 + 8 * C₁ * q + 32 * q)) ^ 2) + 1680 * (b * q ^ 76)) + 144 ≤
+      (C₂ * (2 * (36 + 8 * C₁)) + 16 * (C₂ * (2 * (36 + 8 * C₁)) ^ 2) + 1688 * b + 144) *
+        q ^ 76 := by
+  have hq0 : 0 ≤ q := zero_le_one.trans hq
+  have e1 : 1 ≤ q ^ 76 := one_le_pow₀ hq
+  have e2 : q ≤ q ^ 76 := le_self_pow₀ hq (by norm_num)
+  have e3 : q ^ 2 ≤ q ^ 76 := pow_le_pow_right₀ hq (by norm_num)
+  obtain ⟨M, hM⟩ : ∃ M, M = 2 * (4 + 8 * C₁ * q + 32 * q) := ⟨_, rfl⟩
+  obtain ⟨A, hA⟩ : ∃ A, A = 2 * (36 + 8 * C₁) := ⟨_, rfl⟩
+  obtain ⟨Q, hQ⟩ : ∃ Q, Q = q ^ 76 := ⟨_, rfl⟩
+  have hM0 : 0 ≤ M := by
+    rw [hM]
+    positivity
+  have hA0 : 0 ≤ A := by
+    rw [hA]
+    positivity
+  have h3 : M ≤ A * q := by
+    rw [hM, hA]
+    linarith
+  have h4 : M ^ 2 ≤ A ^ 2 * q ^ 2 := by
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ hM0 h3 2
+  rw [← hM, ← hA, ← hQ]
+  rw [← hQ] at e1 e2 e3
+  have h5 := mul_le_mul_of_nonneg_left h3 h2
+  have h6 := mul_le_mul_of_nonneg_left h4 h2
+  have h7 := mul_le_mul_of_nonneg_left e2 (mul_nonneg h2 hA0)
+  have h8 := mul_le_mul_of_nonneg_left e3 (mul_nonneg h2 (sq_nonneg A))
+  linarith
+
+/-- **First round.**  If the speed is hardly bent at `u`, then in every large box and up to the time
+`x ^ 60` the second moments of the heights are at most `C / e ^ 76 * x ^ 32`, and the fourth ones at
+most `C / e ^ 76 * x ^ 64`. -/
+theorem exists_moments_le (K : ℕ) {d : ℝ} (hd : 0 < d) : ∃ C : ℝ, 0 ≤ C ∧
+    ∀ e, 0 < e → e ≤ 1 → ∀ u, d ≤ u - e → u + e ≤ K - d → ∀ x : ℝ, 1 ≤ x →
+      x ^ 60 * (2 * speed K u - speed K (u - e) - speed K (u + e)) ≤ 1 → ∀ Y : ℕ,
         ∀ᶠ n : ℕ in atTop, ∀ t ∈ Set.Icc 0 (x ^ 60), ∀ z : ℤ, |z| ≤ Y →
-          moment K (wide n) 2 t z (line u) ≤ C * x ^ 32 ∧
-            moment K (wide n) 4 t z (line u) ≤ C * x ^ 64 := by
-  obtain ⟨C₁, hC₁, hs⟩ := exists_lineMean_le (K := (K : ℝ)) hd
+          moment K (wide n) 2 t z (line u) ≤ C / e ^ 76 * x ^ 32 ∧
+            moment K (wide n) 4 t z (line u) ≤ C / e ^ 76 * x ^ 64 := by
+  obtain ⟨C₀, hC₀, hs⟩ := exists_lineMean_le (K := (K : ℝ)) hd
   obtain ⟨C₂, hC₂, hr⟩ := exists_eventually_rough K
+  obtain ⟨C₁, hC₁e⟩ : ∃ C₁, C₁ = C₀ + 1 := ⟨_, rfl⟩
+  have hC₁ : 0 ≤ C₁ := by
+    rw [hC₁e]
+    linarith
+  obtain ⟨b, hbe⟩ : ∃ b, b = bigFactor * 4 ^ 76 := ⟨_, rfl⟩
+  have hb0 : 0 ≤ b := by
+    rw [hbe]
+    exact mul_nonneg bigFactor_nonneg (by positivity)
+  obtain ⟨C, hC⟩ : ∃ C, C = C₂ * (2 * (36 + 8 * C₁)) + 16 * (C₂ * (2 * (36 + 8 * C₁)) ^ 2) +
+      1688 * b + 144 := ⟨_, rfl⟩
+  have hC0 : 0 ≤ C := by
+    rw [hC]
+    positivity
+  refine ⟨C, hC0, fun e he he1 u h1 h2 x hx hu Y ↦ ?_⟩
   obtain ⟨A, hA⟩ : ∃ A, A = 4 + 8 * C₁ / e + 32 / e := ⟨_, rfl⟩
   have hA1 : 0 ≤ 8 * C₁ / e := by positivity
   have hA2 : 0 ≤ 32 / e := by positivity
-  have hA4 : 4 ≤ A := by linarith
   have hA0 : 0 ≤ A := by linarith
   obtain ⟨B, hB⟩ : ∃ B, B = bigFactor * (4 / e) ^ 76 := ⟨_, rfl⟩
   have hB0 : 0 ≤ B := by
@@ -249,7 +297,22 @@ theorem exists_moments_le (K : ℕ) {d e : ℝ} (hd : 0 < d) (he : 0 < e) : ∃ 
   have hM₂0 : 0 ≤ M₂ := by
     rw [hM₂]
     positivity
-  refine ⟨M₁ + M₂ + 144, by positivity, fun u h1 h2 hu x hx Y ↦ ?_⟩
+  -- the constant, as a power of `1 / e`
+  have hconst : M₁ + M₂ + 144 ≤ C / e ^ 76 := by
+    have h3 := constant_le (b := b) hC₁ hC₂ ((one_le_inv₀ he).2 he1)
+    have h4 : A = 4 + 8 * C₁ * e⁻¹ + 32 * e⁻¹ := by rw [hA, div_eq_mul_inv, div_eq_mul_inv]
+    have h5 : B = b * e⁻¹ ^ 76 := by rw [hB, hbe, div_eq_mul_inv, mul_pow, mul_assoc]
+    rw [← h4, ← h5, ← hC] at h3
+    rw [hM₁, hM₂, div_eq_mul_inv, ← inv_pow]
+    exact h3
+  suffices key : ∀ᶠ n : ℕ in atTop, ∀ t ∈ Set.Icc 0 (x ^ 60), ∀ z : ℤ, |z| ≤ Y →
+      moment K (wide n) 2 t z (line u) ≤ (M₁ + M₂ + 144) * x ^ 32 ∧
+        moment K (wide n) 4 t z (line u) ≤ (M₁ + M₂ + 144) * x ^ 64 by
+    have hx0 : 0 ≤ x := zero_le_one.trans hx
+    filter_upwards [key] with n hn t ht z hz
+    obtain ⟨h3, h4⟩ := hn t ht z hz
+    exact ⟨h3.trans (mul_le_mul_of_nonneg_right hconst (pow_nonneg hx0 32)),
+      h4.trans (mul_le_mul_of_nonneg_right hconst (pow_nonneg hx0 64))⟩
   have hx0 : 0 < x := zero_lt_one.trans_le hx
   have hu1 : 0 ≤ u - e := hd.le.trans h1
   have hu2 : u + e ≤ K := by linarith
@@ -323,13 +386,19 @@ theorem exists_moments_le (K : ℕ) {d e : ℝ} (hd : 0 < d) (he : 0 < e) : ∃ 
       have h3 := hs u (by linarith) (by linarith) w hw
       have h4 := mul_speed_le hu1 (by linarith : u - e ≤ K) hwT
       have h5 := mul_speed_le (by linarith : 0 ≤ u + e) hu2 hwT
-      have h6 := mul_le_mul_of_nonneg_left hu hwT
+      have h6 : w ^ 60 * (2 * speed K u - speed K (u - e) - speed K (u + e)) ≤ 1 := by
+        rcases le_total 0 (2 * speed K u - speed K (u - e) - speed K (u + e)) with h | h
+        · exact (mul_le_mul_of_nonneg_right ht.2 h).trans hu
+        · have h7 := mul_nonneg hwT (neg_nonneg.2 h)
+          rw [mul_neg] at h7
+          linarith
       have h7 : 2 * lineMean K (w ^ 60) u - lineMean K (w ^ 60) (u - e) -
           lineMean K (w ^ 60) (u + e) ≤ 2 * C₁ * w ^ 32 := by
-        have h8 := mul_le_mul_of_nonneg_left hw31 hC₁
-        have h9 : w ^ 60 * (speed K (u - e) + speed K (u + e)) =
-          w ^ 60 * speed K (u - e) + w ^ 60 * speed K (u + e) := by ring
-        have h10 : w ^ 60 * (2 * speed K u) = 2 * (w ^ 60 * speed K u) := by ring
+        have h8 := mul_le_mul_of_nonneg_left hw31 hC₀
+        have h9 : w ^ 60 * (2 * speed K u - speed K (u - e) - speed K (u + e)) =
+          2 * (w ^ 60 * speed K u) - w ^ 60 * speed K (u - e) - w ^ 60 * speed K (u + e) := by ring
+        rw [h9] at h6
+        rw [hC₁e]
         linarith
       have h8 := div_le_div_of_nonneg_right h7 he.le
       have h9 : 2 * C₁ * w ^ 32 / e = 8 * C₁ / e * w ^ 32 / 4 := by ring

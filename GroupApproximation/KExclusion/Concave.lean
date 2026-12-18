@@ -3,7 +3,7 @@ import GroupApproximation.KExclusion.RoundTwo
 /-!
 # The speed is strictly concave
 
-`speed K u` is the mean raise of the height in a unit of time in the long run, for the straight
+`speed K u` is the mean rise of the height in a unit of time in the long run, for the straight
 start of the slope `u`.  It is concave on `[0, K]` (`concaveOn_speed`).  A concave function that is
 not strictly concave is straight on some interval (`le_chord`).  The middle half of this
 interval keeps away from `0` and `K`, and there the two rounds lead to a contradiction

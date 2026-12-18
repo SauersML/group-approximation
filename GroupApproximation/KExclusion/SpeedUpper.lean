@@ -3,9 +3,9 @@ import GroupApproximation.KExclusion.Influence
 import GroupApproximation.KExclusion.Tails
 
 /-!
-# How far the mean raise can lie above the speed
+# How far the mean rise can lie above the speed
 
-At the time `T = x ^ 60` the mean raise from a straight start is at most
+At the time `T = x ^ 60` the mean rise from a straight start is at most
 `T * speed K u + C * x ^ 31` (`exists_lineMean_le`), so the difference is hardly larger than the
 square root of `T`.  The constant is uniform for slopes that are at least `d` away from `0` and `K`.
 
@@ -190,7 +190,7 @@ theorem sqrt_pow_sixty {x : ℝ} (hx : 0 ≤ x) : √(x ^ 60) = x ^ 30 := by
 theorem mem_wide_iff_abs {n : ℕ} {y : ℤ} : y ∈ wide n ↔ |y| ≤ n :=
   mem_wide.trans abs_le.symm
 
-/-- **Twice the time.**  For slopes away from `0` and `K` the mean raise up to the time `2 * x ^ 60`
+/-- **Twice the time.**  For slopes away from `0` and `K` the mean rise up to the time `2 * x ^ 60`
 is at least twice the one up to the time `x ^ 60`, up to `C * x ^ 31`. -/
 theorem exists_double {d : ℝ} (hd : 0 < d) : ∃ C : ℝ, 0 ≤ C ∧ ∀ u, d ≤ u → u ≤ K - d →
     ∀ x : ℝ, 1 ≤ x → 2 * lineMean K (x ^ 60) u ≤ lineMean K (2 * x ^ 60) u + C * x ^ 31 := by
@@ -307,7 +307,7 @@ theorem exists_root_two : ∃ β : ℝ, 1 ≤ β ∧ β ^ 60 = 2 ∧ β ^ 31 < 2
   rw [← h1]
   exact pow_lt_pow_right₀ h3 (by norm_num)
 
-/-- **The mean raise is hardly larger than the one of the constant speed.** -/
+/-- **The mean rise is hardly larger than the one of the constant speed.** -/
 theorem exists_lineMean_le {d : ℝ} (hd : 0 < d) : ∃ C : ℝ, 0 ≤ C ∧ ∀ u, d ≤ u → u ≤ K - d →
     ∀ x : ℝ, 1 ≤ x → lineMean K (x ^ 60) u ≤ x ^ 60 * speed K u + C * x ^ 31 := by
   obtain ⟨C₀, hC₀, h1⟩ := exists_double (K := K) hd

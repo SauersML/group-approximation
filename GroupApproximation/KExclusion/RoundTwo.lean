@@ -3,14 +3,15 @@ import GroupApproximation.KExclusion.Choice
 import GroupApproximation.KExclusion.RoundOne
 
 /-!
-# Second round: a speed with a straight piece is impossible
+# Second round: the speed is bent on every interval
 
-Suppose that the speed is not strictly concave anywhere on an interval inside `[0, K]`.  By the
-first round the heights at the time `x ^ 60` have a variance of at most `C * x ^ 32`.  Here it is
-shown that for one slope and one place the variance is at least `c * x ^ 33`.  For large `x` this is
-a contradiction (`not_straight`).
+Suppose that the speed is hardly bent anywhere on an interval inside `[0, K]`, up to `1 / x ^ 60`.
+By the first round the heights at the time `x ^ 60` have a variance of at most `C * x ^ 32`.  Here
+it is shown that for one slope and one place the variance is at least `c * x ^ 33`.  This is a
+contradiction, as soon as `x` is larger than a constant divided by the power 78 of the length of the
+interval (`exists_curved`).  So the speed is not straight on any interval (`not_straight`).
 
-*Proof.*  The mean raise minus the speed times the time lies between `0` and `C * x ^ 31`
+*Proof.*  The mean rise minus the speed times the time lies between `0` and `C * x ^ 31`
 (`mul_speed_le`, `exists_lineMean_le`).  So there is a slope in the interval where this difference
 is hardly bent, if one compares with slopes at the distance `lam = 1 / x ^ 4`
 (`exists_small_bend`).  There the characteristic line is determined up to about `x ^ 27`.  By the
@@ -216,26 +217,92 @@ theorem exists_strip {C₂ C₃ q : ℝ} {Z Y : ℕ} {z : ℤ} (h0 : 0 ≤ u - l
     refine (add_le_add h3 h4).trans (le_of_eq ?_)
     ring
 
-/-- If the speed is straight on an interval inside `[0, K]`, the variance is too small. -/
-theorem not_straight (K : ℕ) {d c L : ℝ} (hd : 0 < d) (hL : 0 < L) (hc : d ≤ c - L)
-    (hc' : c + L ≤ K - d) (hs : ∀ u e : ℝ, 0 ≤ e → |u - c| + e ≤ L →
-      2 * speed K u ≤ speed K (u - e) + speed K (u + e)) : False := by
+/-- **The speed is bent on every interval inside `(0, K)`**, by at least a power of its length. -/
+theorem exists_curved (K : ℕ) {d : ℝ} (hd : 0 < d) : ∃ C : ℝ, 1 ≤ C ∧ ∀ c L : ℝ, 0 < L → L ≤ 1 →
+    d ≤ c - L → c + L ≤ K - d → ∃ u e : ℝ, 0 ≤ e ∧ |u - c| + e ≤ L ∧
+      1 < (C / L ^ 78) ^ 60 * (2 * speed K u - speed K (u - e) - speed K (u + e)) := by
   obtain ⟨C₁, hC₁, h1⟩ := exists_lineMean_le (K := (K : ℝ)) hd
-  obtain ⟨C₂, hC₂, h2⟩ := exists_moments_le K hd (by positivity : 0 < L / 16)
+  obtain ⟨D, hD, h2⟩ := exists_moments_le K hd
   obtain ⟨N, a, ha, h3⟩ := exists_eventually_active K hd
-  obtain ⟨C₃, hC₃⟩ : ∃ C₃, C₃ = 8 * (C₁ + 1) / L ^ 2 := ⟨_, rfl⟩
+  -- the constants
+  obtain ⟨P, hP⟩ : ∃ P, P = D * 16 ^ 76 := ⟨_, rfl⟩
+  have hP0 : 0 ≤ P := by
+    rw [hP]
+    positivity
+  obtain ⟨R₁, hR₁⟩ : ∃ R, R = 2 * (4 ^ 10 * (P + 144)) / a := ⟨_, rfl⟩
+  obtain ⟨R₂, hR₂⟩ : ∃ R, R = 4 * P * (8 * (C₁ + 2) + 17) / a ^ 2 := ⟨_, rfl⟩
+  have hR₁0 : 0 ≤ R₁ := by
+    rw [hR₁]
+    positivity
+  have hR₂0 : 0 ≤ R₂ := by
+    rw [hR₂]
+    positivity
+  refine ⟨17 + R₁ + R₂, by linarith, fun c L hL hL1 hc hc' ↦ ?_⟩
+  by_contra hcon
+  obtain ⟨x, hx⟩ : ∃ x, x = (17 + R₁ + R₂) / L ^ 78 := ⟨_, rfl⟩
+  have hs : ∀ u e : ℝ, 0 ≤ e → |u - c| + e ≤ L →
+      x ^ 60 * (2 * speed K u - speed K (u - e) - speed K (u + e)) ≤ 1 := by
+    intro u e he hue
+    by_contra h
+    rw [hx] at h
+    exact hcon ⟨u, e, he, hue, not_le.1 h⟩
+  obtain ⟨C₂, hC₂e⟩ : ∃ C₂, C₂ = D / (L / 16) ^ 76 := ⟨_, rfl⟩
+  obtain ⟨C₃, hC₃⟩ : ∃ C₃, C₃ = 8 * (C₁ + 2) / L ^ 2 := ⟨_, rfl⟩
+  have hC₂ : 0 ≤ C₂ := by
+    rw [hC₂e]
+    positivity
   have hC₃0 : 0 ≤ C₃ := by
     rw [hC₃]
     positivity
-  -- a large time
-  obtain ⟨x, hx1, hx2, hx3, hx4⟩ : ∃ x : ℝ, 1 ≤ x ∧ 16 / L ≤ x ∧
-      2 * (4 ^ 10 * (C₂ + 144)) / a ≤ x ∧ 4 * C₂ * (C₃ + 17) / a ^ 2 < x := by
-    refine ⟨max (max 1 (16 / L)) (max (2 * (4 ^ 10 * (C₂ + 144)) / a)
-      (4 * C₂ * (C₃ + 17) / a ^ 2 + 1)), ?_, ?_, ?_, ?_⟩
-    · exact (le_max_left _ _).trans (le_max_left _ _)
-    · exact (le_max_right _ _).trans (le_max_left _ _)
-    · exact (le_max_left _ _).trans (le_max_right _ _)
-    · exact (lt_add_one _).trans_le ((le_max_right _ _).trans (le_max_right _ _))
+  -- the time is large enough
+  obtain ⟨hx1, hx2, hx3, hx4⟩ : 1 ≤ x ∧ 16 / L ≤ x ∧ 2 * (4 ^ 10 * (C₂ + 144)) / a ≤ x ∧
+      4 * C₂ * (C₃ + 17) / a ^ 2 < x := by
+    obtain ⟨q, hq⟩ : ∃ q, q = L⁻¹ := ⟨_, rfl⟩
+    have hq1 : 1 ≤ q := by
+      rw [hq]
+      exact (one_le_inv₀ hL).2 hL1
+    obtain ⟨Q, hQ⟩ : ∃ Q, Q = q ^ 78 := ⟨_, rfl⟩
+    have p1 : 1 ≤ Q := by
+      rw [hQ]
+      exact one_le_pow₀ hq1
+    have p2 : q ≤ Q := by
+      rw [hQ]
+      exact le_self_pow₀ hq1 (by norm_num)
+    have p3 : q ^ 76 ≤ Q := by
+      rw [hQ]
+      exact pow_le_pow_right₀ hq1 (by norm_num)
+    have p4 : q ^ 76 * q ^ 2 = Q := by
+      rw [hQ]
+      ring
+    have e1 : x = 17 * Q + R₁ * Q + R₂ * Q := by
+      rw [hx, div_eq_mul_inv, ← inv_pow, ← hq, ← hQ]
+      ring
+    have e2 : C₂ = P * q ^ 76 := by
+      rw [hC₂e, hP, hq, div_pow, div_div_eq_mul_div, div_eq_mul_inv, inv_pow]
+    have e3 : C₃ = 8 * (C₁ + 2) * q ^ 2 := by
+      rw [hC₃, hq, div_eq_mul_inv, inv_pow]
+    have m1 : 0 ≤ R₁ * Q := mul_nonneg hR₁0 (zero_le_one.trans p1)
+    have m2 : 0 ≤ R₂ * Q := mul_nonneg hR₂0 (zero_le_one.trans p1)
+    have m3 := mul_le_mul_of_nonneg_left p3 hP0
+    refine ⟨by linarith, ?_, ?_, ?_⟩
+    · rw [div_eq_mul_inv, ← hq]
+      linarith
+    · have h4 : 2 * (4 ^ 10 * (C₂ + 144)) / a ≤ R₁ * Q := by
+        rw [hR₁, div_mul_eq_mul_div]
+        refine div_le_div_of_nonneg_right ?_ ha.le
+        rw [e2]
+        linarith
+      linarith
+    · have h4 : 4 * C₂ * (C₃ + 17) / a ^ 2 ≤ R₂ * Q := by
+        rw [hR₂, div_mul_eq_mul_div]
+        refine div_le_div_of_nonneg_right ?_ (sq_nonneg a)
+        have h5 : 4 * C₂ * (C₃ + 17) =
+            4 * P * (8 * (C₁ + 2)) * (q ^ 76 * q ^ 2) + 68 * (P * q ^ 76) := by
+          rw [e2, e3]
+          ring
+        rw [h5, p4]
+        linarith
+      linarith
   have hx0 : 0 < x := zero_lt_one.trans_le hx1
   have hT0 : 0 ≤ x ^ 60 := by positivity
   have hTT : x ^ 60 ∈ Set.Icc 0 (x ^ 60) := ⟨hT0, le_rfl⟩
@@ -289,23 +356,29 @@ theorem not_straight (K : ℕ) {d c L : ℝ} (hd : 0 < d) (hL : 0 < L) (hc : d �
   -- the characteristic line is determined up to about `x ^ 27`
   have hb : bend K u lam (x ^ 60) ≤ C₃ * x ^ 27 := by
     have h4 := hs u lam hl.le (by linarith)
-    have h5 := mul_le_mul_of_nonneg_left h4 hT0
-    have h6 : x ^ 60 * (2 * speed K u) = 2 * (x ^ 60 * speed K u) := by ring
-    have h7 : x ^ 60 * (speed K (u - lam) + speed K (u + lam)) =
-      x ^ 60 * speed K (u - lam) + x ^ 60 * speed K (u + lam) := by ring
-    rw [h6, h7] at h5
+    have h5 : x ^ 60 * (2 * speed K u - speed K (u - lam) - speed K (u + lam)) =
+      2 * (x ^ 60 * speed K u) - x ^ 60 * speed K (u - lam) - x ^ 60 * speed K (u + lam) := by ring
+    rw [h5] at h4
+    have h6 : 1 ≤ 8 * x ^ 31 / L ^ 2 * lam ^ 2 := by
+      have h7 : 8 * x ^ 31 / L ^ 2 * lam ^ 2 = 8 * x ^ 23 / L ^ 2 * (lam * x ^ 4) ^ 2 := by ring
+      have h8 : L ^ 2 ≤ 1 := pow_le_one₀ hL.le hL1
+      have h9 : 1 ≤ x ^ 23 := one_le_pow₀ hx1
+      rw [h7, hlx, one_pow, mul_one, le_div_iff₀ (pow_pos hL 2), one_mul]
+      linarith
     have h8 : 2 * lineMean K (x ^ 60) u - lineMean K (x ^ 60) (u - lam) -
-        lineMean K (x ^ 60) (u + lam) ≤ 8 * ((C₁ + 1) * x ^ 31) / L ^ 2 * lam ^ 2 := by
+        lineMean K (x ^ 60) (u + lam) ≤ 8 * ((C₁ + 2) * x ^ 31) / L ^ 2 * lam ^ 2 := by
       have h9 : 2 * (lineMean K (x ^ 60) u - x ^ 60 * speed K u) -
           (lineMean K (x ^ 60) (u - lam) - x ^ 60 * speed K (u - lam)) -
           (lineMean K (x ^ 60) (u + lam) - x ^ 60 * speed K (u + lam)) ≤
             8 * ((C₁ + 1) * x ^ 31) / L ^ 2 * lam ^ 2 := hub
+      have h10 : 8 * ((C₁ + 2) * x ^ 31) / L ^ 2 * lam ^ 2 =
+        8 * ((C₁ + 1) * x ^ 31) / L ^ 2 * lam ^ 2 + 8 * x ^ 31 / L ^ 2 * lam ^ 2 := by ring
       linarith
     unfold bend
     rw [div_le_iff₀ hl]
     refine h8.trans (le_of_eq ?_)
-    have h9 : 8 * ((C₁ + 1) * x ^ 31) / L ^ 2 * lam ^ 2 =
-        8 * (C₁ + 1) / L ^ 2 * x ^ 27 * lam * (lam * x ^ 4) := by ring
+    have h9 : 8 * ((C₁ + 2) * x ^ 31) / L ^ 2 * lam ^ 2 =
+        8 * (C₁ + 2) / L ^ 2 * x ^ 27 * lam * (lam * x ^ 4) := by ring
     rw [h9, hlx, mul_one, hC₃]
   -- a large box
   obtain ⟨Y, hY⟩ := exists_nat_ge (N + x ^ 60 / lam + C₃ * x ^ 27 + x ^ 46)
@@ -317,8 +390,9 @@ theorem not_straight (K : ℕ) {d c L : ℝ} (hd : 0 < d) (hL : 0 < L) (hc : d �
     intro v hv
     have h4 := hu3 v hv
     have h5 := abs_le.1 h4
-    exact h2 v (by linarith [h5.1]) (by linarith [h5.2])
-      (hs v (L / 16) (by positivity) (by linarith)) x hx1 Y
+    rw [hC₂e]
+    exact h2 (L / 16) (by positivity) (by linarith) v (by linarith [h5.1]) (by linarith [h5.2])
+      x hx1 (hs v (L / 16) (by positivity) (by linarith)) Y
   obtain ⟨n, ⟨⟨g, g₁, g₂⟩, hact⟩, r, r₁, r₂⟩ :=
     ((((eventually_good (by linarith : 0 ≤ u) (by linarith : u ≤ K) (x ^ 60) Z).and
       ((eventually_good h0 (by linarith : u - lam ≤ K) (x ^ 60) Z).and
@@ -363,6 +437,26 @@ theorem not_straight (K : ℕ) {d c L : ℝ} (hd : 0 < d) (hL : 0 < L) (hc : d �
   rw [h8, h9] at h6
   have h10 := le_of_mul_le_mul_right h6 (pow_pos hx0 59)
   rw [div_lt_iff₀ (pow_pos ha 2)] at hx4
+  linarith
+
+/-- **The speed is not straight on any interval inside `(0, K)`**: the variance would be too
+small. -/
+theorem not_straight (K : ℕ) {d c L : ℝ} (hd : 0 < d) (hL : 0 < L) (hc : d ≤ c - L)
+    (hc' : c + L ≤ K - d) (hs : ∀ u e : ℝ, 0 ≤ e → |u - c| + e ≤ L →
+      2 * speed K u ≤ speed K (u - e) + speed K (u + e)) : False := by
+  obtain ⟨C, -, h1⟩ := exists_curved K hd
+  have h2 := min_le_left L 1
+  obtain ⟨u, e, he, hue, h3⟩ := h1 c (min L 1) (lt_min hL one_pos) (min_le_right L 1) (by linarith)
+    (by linarith)
+  have h4 := hs u e he (hue.trans h2)
+  obtain ⟨Q, hQ⟩ : ∃ Q, Q = (C / min L 1 ^ 78) ^ 60 := ⟨_, rfl⟩
+  have h5 : 0 ≤ Q := by
+    rw [hQ]
+    exact Even.pow_nonneg (by decide) _
+  rw [← hQ] at h3
+  have h6 := mul_nonneg h5 (by linarith :
+    0 ≤ -(2 * speed K u - speed K (u - e) - speed K (u + e)))
+  rw [mul_neg] at h6
   linarith
 
 end GroupApproximation.KExclusion

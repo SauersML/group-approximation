@@ -8206,6 +8206,7 @@ import GroupApproximation.BooneHigman.Statement.API
 import GroupApproximation.BooneHigman.Statement.ModelTests
 import GroupApproximation.BooneHigmanLinear.CharZero.ElementaryFactor
 import GroupApproximation.KExclusion.Activity
+import GroupApproximation.KExclusion.Bend
 import GroupApproximation.KExclusion.Boxes
 import GroupApproximation.KExclusion.Choice
 import GroupApproximation.KExclusion.Concave

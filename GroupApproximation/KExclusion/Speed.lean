@@ -5,7 +5,7 @@ import Mathlib.Analysis.Subadditive
 /-!
 # The speed of a straight start
 
-`lineMean K t u` is the mean raise of the height up to the time `t`, for the straight start of the
+`lineMean K t u` is the rise of the mean height up to the time `t`, for the straight start of the
 slope `u` on the whole line.
 
 * It is subadditive in the time (`lineMean_add_le`), and it is a concave function of the slope
@@ -29,14 +29,14 @@ open Growth Growth.Rings
 
 variable {K u : ℝ}
 
-/-! ### The mean raise -/
+/-! ### The mean rise -/
 
 theorem tendsto_line_zero (h0 : 0 ≤ u) (hu : u ≤ K) {t : ℝ} (ht : 0 ≤ t) :
     Tendsto (fun n : ℕ ↦ meanHeight K (wide n) t 0 (line u)) atTop (𝓝 (lineMean K t u)) := by
   have h1 := tendsto_line h0 hu ht 0
   rwa [Int.cast_zero, mul_zero, zero_add] at h1
 
-/-- **The mean raise is subadditive in the time.** -/
+/-- **The mean rise is subadditive in the time.** -/
 theorem lineMean_add_le (h0 : 0 ≤ u) (hu : u ≤ K) {S T : ℝ} (hS : 0 ≤ S) (hT : 0 ≤ T) :
     lineMean K (S + T) u ≤ lineMean K S u + lineMean K T u := by
   refine le_of_tendsto' (tendsto_line_zero h0 hu (add_nonneg hS hT)) fun n ↦ ?_
@@ -49,7 +49,7 @@ theorem lineMean_add_le (h0 : 0 ≤ u) (hu : u ≤ K) {S T : ℝ} (hS : 0 ≤ S)
   rw [Int.cast_zero, mul_zero, zero_add] at h4
   linarith
 
-/-- **The mean raise is a concave function of the slope.** -/
+/-- **The mean rise is a concave function of the slope.** -/
 theorem concaveOn_lineMean {t : ℝ} (ht : 0 ≤ t) :
     ConcaveOn ℝ (Set.Icc 0 K) (lineMean K t) := by
   refine ⟨convex_Icc 0 K, fun u hu v hv a b ha hb hab ↦ ?_⟩
@@ -69,7 +69,7 @@ theorem concaveOn_lineMean {t : ℝ} (ht : 0 ≤ t) :
     ring
   rwa [h3] at h2
 
-/-- A change of the slope by `lam` lowers the mean raise by at most `lam * T / d`, if the slope is
+/-- A change of the slope by `lam` lowers the mean rise by at most `lam * T / d`, if the slope is
 at least `d` away from `0` and `K`. -/
 theorem lineMean_sub_le {d : ℝ} (hd : 0 < d) (h1 : d ≤ u) (h2 : u ≤ K - d) {lam T : ℝ}
     (hl : 0 ≤ lam) (hld : lam ≤ d) (hT : 0 ≤ T) :
@@ -78,7 +78,7 @@ theorem lineMean_sub_le {d : ℝ} (hd : 0 < d) (h1 : d ≤ u) (h2 : u ≤ K - d)
   have hu0 : 0 < u := hd.trans_le h1
   have hu1 : 0 < K - u := by linarith
   have hm := lineMean_mem hu0.le (by linarith : u ≤ K) hT
-  -- between the slope `u` and an end `v`, where the mean raise is not negative
+  -- between the slope `u` and an end `v`, where the mean rise is not negative
   have h3 : ∀ v ∈ Set.Icc 0 K, ∀ q, d ≤ q → lineMean K T u - lam * T / d ≤
       lineMean K T (lam / q * v + (1 - lam / q) * u) := by
     intro v hv q hq
@@ -111,7 +111,9 @@ theorem lineMean_sub_le {d : ℝ} (hd : 0 < d) (h1 : d ≤ u) (h2 : u ≤ K - d)
 
 /-! ### The speed -/
 
-/-- The mean raise in a unit of time, in the long run, for the straight start of the slope `u`. -/
+/-- The mean rise in a unit of time, in the long run, for the straight start of the slope `u`.
+It is defined as an infimum over whole times; for `0 ≤ u ≤ K` it is the limit
+(`tendsto_lineMean_div`). -/
 noncomputable def speed (K u : ℝ) : ℝ :=
   sInf ((fun n : ℕ ↦ lineMean K n u / n) '' Set.Ici 1)
 
@@ -132,7 +134,7 @@ theorem tendsto_lineMean_nat (h0 : 0 ≤ u) (hu : u ≤ K) :
   rintro _ ⟨n, rfl⟩
   exact div_nonneg (lineMean_mem h0 hu (Nat.cast_nonneg n)).1 (Nat.cast_nonneg n)
 
-/-- **The mean raise divided by the time converges to the speed.** -/
+/-- **The mean rise divided by the time converges to the speed.** -/
 theorem tendsto_lineMean_div (h0 : 0 ≤ u) (hu : u ≤ K) :
     Tendsto (fun t : ℝ ↦ lineMean K t u / t) atTop (𝓝 (speed K u)) := by
   have h1 : Tendsto (fun t : ℝ ↦ lineMean K (⌊t⌋₊ : ℝ) u / t) atTop (𝓝 (speed K u)) := by
@@ -177,7 +179,7 @@ theorem lineMean_nat_mul_le (h0 : 0 ≤ u) (hu : u ≤ K) {T : ℝ} (hT : 0 ≤ 
     rw [h1, h2]
     exact (lineMean_add_le h0 hu (mul_nonneg (Nat.cast_nonneg n) hT) hT).trans (by linarith)
 
-/-- **At every time the mean raise is at least the one of the constant speed.** -/
+/-- **At every time the mean rise is at least the one of the constant speed.** -/
 theorem mul_speed_le (h0 : 0 ≤ u) (hu : u ≤ K) {T : ℝ} (hT : 0 ≤ T) :
     T * speed K u ≤ lineMean K T u := by
   rcases hT.eq_or_lt with rfl | hT0
