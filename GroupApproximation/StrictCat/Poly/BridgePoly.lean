@@ -1,5 +1,7 @@
+import GroupApproximation.StrictCat.Poly.Mono
 import GroupApproximation.StrictCat.Poly.OrientalsExist
 import GroupApproximation.StrictCat.Poly.PolyCat
+import Mathlib.CategoryTheory.Functor.EpiMono
 import Mathlib.CategoryTheory.LiftingProperties.Adjunction
 
 /-!
@@ -7,6 +9,9 @@ import Mathlib.CategoryTheory.LiftingProperties.Adjunction
 
 * `Polygraph.libEquiv`: the category of polygraphs in `Conjecture.lean` and the one of the library
   are equivalent. The functors in both directions are the identity on arrows and generators.
+* `Polygraph.mono_iff_cofibration`: the monomorphisms in the statement are the cofibrations of the
+  library, that is, the maps that are injective on generators. This is `Simpson.Polygraph.mono_iff`,
+  carried over by the equivalence.
 * `Polygraph.anodyne_toLib_iff`: the anodyne maps are the same.
 * `Polygraph.fibrant_toLib_iff`: so are the fibrant polygraphs.
 * `Polygraph.fibration_toLib`, `Polygraph.acyclicFib_toLib`, `Polygraph.acyclicFib_ofLib`:
@@ -64,6 +69,15 @@ theorem hasLiftingProperty_ofLib_iff {L M : Polygraph.{u}} (i : L ⟶ M)
     HasLiftingProperty (toLib.map i) p ↔ HasLiftingProperty i (ofLib.map p) :=
   libEquiv.symm.toAdjunction.hasLiftingProperty_iff i p
 
+/-! ## Cofibrations -/
+
+/-- **The monomorphisms are the cofibrations of the library**, the maps that are injective on
+generators. -/
+theorem mono_iff_cofibration {L M : Polygraph.{u}} (i : L ⟶ M) :
+    Mono i ↔ Simpson.Polygraph.Cofibration (toLib.map i) := by
+  have h : toLib.{u}.IsEquivalence := libEquiv.{u}.isEquivalence_inverse
+  exact (toLib.mono_map_iff_mono i).symm.trans Simpson.Polygraph.mono_iff
+
 /-! ## Anodyne maps -/
 
 section Anodyne
@@ -89,7 +103,7 @@ variable (i) in
 theorem anodyne_toLib_iff (n : ℕ) (x t : M.cat.carrier) :
     Simpson.Polygraph.Anodyne (toLib.map i) n x t ↔ Anodyne i n x t where
   mp h :=
-    { cofibration := h.cof
+    { mono := (mono_iff_cofibration i).2 h.cof
       gen_x := h.gen_x
       gen_t := h.gen_t
       dim_x := (NUCat.dim_toLib_eq_iff (C := M.cat)).1 h.dim_x
@@ -99,7 +113,7 @@ theorem anodyne_toLib_iff (n : ℕ) (x t : M.cat.carrier) :
       all_gen := h.gens
       once := h.once.imp (fun h => ⟨once_of_lib h.1, h.2⟩) fun h => ⟨once_of_lib h.1, h.2⟩ }
   mpr h :=
-    { cof := h.cofibration
+    { cof := (mono_iff_cofibration i).1 h.mono
       gen_x := h.gen_x
       gen_t := h.gen_t
       dim_x := (NUCat.dim_toLib_eq_iff (C := M.cat)).2 h.dim_x
@@ -138,23 +152,25 @@ theorem fibration_toLib {X Y : Polygraph.{u}} {p : X ⟶ Y} (hp : modelData.Fibr
   (hasLiftingProperty_toLib_iff i p).1
     (hp (ofLib.map i) ⟨n, x, t, (anodyne_toLib_iff (ofLib.map i) n x t).1 hi⟩)
 
-/-- Maps with the right lifting property against the cofibrations are acyclic fibrations in the
+/-- Maps with the right lifting property against the monomorphisms are acyclic fibrations in the
 library. -/
 theorem acyclicFib_toLib {X Y : Polygraph.{u}} {p : X ⟶ Y} (hp : modelData.cof.rlp p) :
     Simpson.Polygraph.AcyclicFib (toLib.map p) :=
   Simpson.Polygraph.acyclicFib_iff.2 fun _ _ i hi =>
-    (hasLiftingProperty_toLib_iff i p).1 (hp (ofLib.map i) hi)
+    (hasLiftingProperty_toLib_iff i p).1
+      (hp (ofLib.map i) ((mono_iff_cofibration (ofLib.map i)).2 hi))
 
 /-- Acyclic fibrations of the library are acyclic fibrations in the sense of the statement. -/
 theorem acyclicFib_ofLib {X Y : Simpson.Polygraph.{u}} {p : X ⟶ Y}
     (hp : Simpson.Polygraph.AcyclicFib p) :
     modelData.Fibration (ofLib.map p) ∧ modelData.cof.rlp (ofLib.map p) := by
-  have h : ∀ ⦃L M : Polygraph.{u}⦄ (i : L ⟶ M), Cofibration i →
+  have h : ∀ ⦃L M : Polygraph.{u}⦄ (i : L ⟶ M), Mono i →
       HasLiftingProperty i (ofLib.map p) := fun L M i hi =>
-    (hasLiftingProperty_ofLib_iff i p).1 (hp.2 (toLib.obj L) (toLib.obj M) (toLib.map i) hi)
+    (hasLiftingProperty_ofLib_iff i p).1
+      (hp.2 (toLib.obj L) (toLib.obj M) (toLib.map i) ((mono_iff_cofibration i).1 hi))
   refine ⟨?_, fun _ _ i hi => h i hi⟩
   rintro L M i ⟨n, x, t, hi⟩
-  exact h i hi.cofibration
+  exact h i hi.mono
 
 end Polygraph
 

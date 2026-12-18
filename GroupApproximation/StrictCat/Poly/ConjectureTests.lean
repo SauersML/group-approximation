@@ -11,8 +11,8 @@ Each test would fail for a wrong definition.
   atoms of dimension at most 3 satisfy `IsCell`; the table with the two halves exchanged doesn't.
 * *Polygraphs.* The empty category is a polygraph without generators. A category that has an arrow,
   but no generators, is not a polygraph.
-* *Maps.* Identities are cofibrations and acyclic fibrations, and the identity functor is a Quillen
-  equivalence.
+* *Maps.* Identities of fibrant objects are acyclic fibrations, and the identity functor is a
+  Quillen equivalence.
 -/
 
 set_option autoImplicit false
@@ -136,9 +136,6 @@ theorem not_isPolygraph_of_two {X : NUCat.{0}} {a b : X.carrier} (ha : X.str.Has
   exact hab ((ga _).symm.trans (e.trans (gb _)))
 
 /-! ## Maps -/
-
-/-- Identities are cofibrations. -/
-theorem cofibration_id (X : Polygraph.{0}) : Polygraph.Cofibration (𝟙 X) := fun _ _ _ _ h => h
 
 /-- Identities of fibrant objects are acyclic fibrations. -/
 theorem acyclicFib_id {C : Type*} [Category* C] (M : ModelData C)

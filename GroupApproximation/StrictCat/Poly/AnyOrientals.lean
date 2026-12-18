@@ -78,31 +78,9 @@ end ModelData
 
 /-! ## Cofibrations of polygraphs -/
 
-namespace Polygraph
-
-variable {X Y Z : Polygraph.{u}}
-
-/-- An isomorphism of polygraphs is injective on all arrows. -/
-theorem iso_injective (e : X ≅ Y) {x y : X.cat.carrier}
-    (h : e.hom.functor.toFun x = e.hom.functor.toFun y) : x = y := by
-  have k (z : X.cat.carrier) : e.inv.functor.toFun (e.hom.functor.toFun z) = z :=
-    congrFun (congrArg (fun f : X ⟶ X => f.functor.toFun) e.hom_inv_id) z
-  exact (k x).symm.trans ((congrArg e.inv.functor.toFun h).trans (k y))
-
-theorem cofibration_precomp (e : X ≅ Y) (f : Y ⟶ Z) (hf : Cofibration f) :
-    Cofibration (e.hom ≫ f) := fun x y hx hy h =>
-  iso_injective e (hf (e.hom.functor.toFun x) (e.hom.functor.toFun y) (e.hom.map_gen x hx)
-    (e.hom.map_gen y hy) h)
-
-theorem cofibration_postcomp (e : Y ≅ Z) (f : X ⟶ Y) (hf : Cofibration f) :
-    Cofibration (f ≫ e.hom) := fun x y hx hy h => hf x y hx hy (iso_injective e h)
-
-/-- The cofibrations don't change under isomorphisms of maps. -/
-instance respectsIso_cof : (Polygraph.modelData.{u}).cof.RespectsIso :=
-  MorphismProperty.RespectsIso.mk _ (fun e f hf => cofibration_precomp e f hf)
-    fun e f hf => cofibration_postcomp e f hf
-
-end Polygraph
+/-- The cofibrations of polygraphs, the monomorphisms, don't change under isomorphisms of maps. -/
+instance Polygraph.respectsIso_cof : (Polygraph.modelData.{u}).cof.RespectsIso :=
+  inferInstanceAs (MorphismProperty.monomorphisms Polygraph.{u}).RespectsIso
 
 /-! ## The functors of the orientals -/
 

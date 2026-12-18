@@ -25,20 +25,20 @@ This file has definitions only, and it uses nothing but Mathlib. The sources are
 [H], Conjecture 6.4.1: "The inclusion of [semi-simplicial sets] into P+ induced by Street's
 orientals is a left Quillen equivalence, or equivalently, the inclusion of Preg → P+ is a left
 Quillen equivalence." Here P+ is the category of positive polygraphs. Only the first form is
-treated. `Conjecture641IsFalse` at the end says that it is false.
+treated. `Conjecture641IsFalse` at the end says that this inclusion is not a left Quillen
+equivalence.
 
 ## Where this file differs from the print on purpose
 
-The comparison in point 5 is proved, in the file `Agree.lean`. The others are not proved here.
+Points 1 to 3 rest on results that are cited below and not proved here. The comparison in point 4 is
+proved, in the file `Agree.lean`.
 
 1. *Quillen equivalence* is condition (ii) of [W], Proposition 2.4.5, one of five that are proved
    equivalent there. The two classes of maps are defined, and the axioms of a weak model category
    are not mentioned.
 2. *Fibrations of polygraphs* are defined by the maps in [H], Lemma 6.1.3, and not by plexes.
 3. *The orientals* are Steiner's.
-4. *Cofibrations of polygraphs* are the maps that are injective on generators. [H], 6.1.1, has the
-   monomorphisms.
-5. *Positive polygraphs* are defined inside the categories without identities. [H], 2.2.4, has
+4. *Positive polygraphs* are defined inside the categories without identities. [H], 2.2.4, has
    polygraphs in categories with identities whose generators have ends of full dimension.
 
 Henry proves that both sides are weak model categories ([H], Theorem 6.1.6; [W], Theorem 5.5.6, for
@@ -216,19 +216,12 @@ inductive Once (i : L ⟶ M) (x : M.cat.carrier) : M.cat.carrier → Prop
       (h : M.cat.str.tgt k (i.functor.toFun a) = M.cat.str.src k w) :
       Once i x w → Once i x (M.cat.str.comp k (i.functor.toFun a) w h)
 
-/-- The cofibrations. [H], 6.1.1 and 6.1.6, has the monomorphisms; here they are the maps that are
-injective on generators. These are the same maps: [P], 1.2.5, proved by M. Makkai, *The word
-problem for computads*, section 5, (9)(ii), for polygraphs in categories with identities. Not proved
-here. -/
-def Cofibration (i : L ⟶ M) : Prop :=
-  ∀ x y, L.gen x → L.gen y → i.functor.toFun x = i.functor.toFun y → x = y
-
 /-- `M` arises from `L` by adding two generators, `x` of dimension `n` and `t` of dimension `n + 1`,
 such that `x` occurs once in one end of `t` and not in the other. These are the maps of [H], Lemma
 6.1.3, which says that they are pushouts of the generating anodyne maps of [H], 6.1.1; by Lemma
 6.1.2 the generating ones are among them. So both define the same fibrations. Not proved here. -/
 structure Anodyne (i : L ⟶ M) (n : ℕ) (x t : M.cat.carrier) : Prop where
-  cofibration : Cofibration i
+  mono : Mono i
   gen_x : M.gen x
   gen_t : M.gen t
   dim_x : M.cat.str.HasDim n x
@@ -299,9 +292,10 @@ def IsQuillenEquivalence {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) : Prop :=
 
 end ModelData
 
-/-- The classes of maps in P+, [H], 6.1.1. -/
+/-- The classes of maps in P+: the cofibrations are the monomorphisms, as in [H], 6.1.1 and 6.1.6,
+and the generating anodyne maps are those of `Polygraph.Anodyne`. -/
 def Polygraph.modelData : ModelData Polygraph.{u} where
-  cof _ _ i := Cofibration i
+  cof := MorphismProperty.monomorphisms Polygraph.{u}
   anodyne _ _ i := ∃ n x t, Anodyne i n x t
 
 /-! ## 4. Semi-simplicial sets -/
@@ -397,9 +391,10 @@ def Conjecture641 (O : SemiSimplexCategory ⥤ Polygraph.{0}) [(R O).IsRightAdjo
   ModelData.IsQuillenEquivalence SSSet.modelData Polygraph.modelData.{0}
     (Adjunction.ofIsRightAdjoint (R O))
 
-/-- **The general Simpson conjecture in the form of [H], Conjecture 6.4.1, is false.** The orientals
-exist in P+; and for the orientals, in whatever way they are given, the inclusion of semi-simplicial
-sets exists, it is the left adjoint in a Quillen pair, and it is not a left Quillen equivalence.
+/-- **The inclusion of semi-simplicial sets into P+ is not a left Quillen equivalence.** [H],
+Conjecture 6.4.1, first form, asks for one. In full: the orientals exist in P+; and for the
+orientals, in whatever way they are given, the inclusion of semi-simplicial sets exists, it is the
+left adjoint in a Quillen pair, and it is not a left Quillen equivalence.
 Henry shows that the inclusion into the regular polygraphs is a left Quillen functor, [H], 6.3.5. -/
 def Conjecture641IsFalse : Prop :=
   (∃ O c, IsOrientals O c) ∧

@@ -6,14 +6,14 @@ import GroupApproximation.StrictCat.Poly.PolyNotAnEquivalence
 import Mathlib.CategoryTheory.ObjectProperty.Equivalence
 
 /-!
-# The conjecture fails for the orientals of the library
+# A Quillen pair and no Quillen equivalence, for the orientals of the library
 
 For the functor `orientals` of the orientals, as polygraphs in the sense of `Conjecture.lean`:
 
 * `isRightAdjoint_R`: the functor `R orientals`, `X ↦ Hom(O_n, X)`, is a right adjoint;
 * `isQuillenPair_R`: it and its left adjoint are a Quillen pair;
-* `not_conjecture641`: they are not a Quillen equivalence. So the general Simpson conjecture in the
-  form of S. Henry, arXiv:1807.02627, Conjecture 6.4.1, does not hold for these orientals.
+* `not_conjecture641`: they are not a Quillen equivalence. S. Henry, arXiv:1807.02627, Conjecture
+  6.4.1, first form, asks for one.
 
 All three are proved in the library for its own definitions (`LeftAdjoint.lean`, `NerveKeeps.lean`,
 `PolyNotAnEquivalence.lean`), and are carried over here. `R orientals` is the nerve of the library
@@ -66,7 +66,8 @@ theorem isQuillenPair_R [(R orientals).IsRightAdjoint] :
     let adj₂ : (R orientals).leftAdjoint ⋙ Polygraph.toLib.{0} ⊣
         Polygraph.ofLib.{0} ⋙ R orientals :=
       (Adjunction.ofIsRightAdjoint (R orientals)).comp adj₁
-    exact Simpson.Polygraph.cofibration_map_of_mono (adj₂.ofNatIsoRight nerveIso) i
+    exact (Polygraph.mono_iff_cofibration ((R orientals).leftAdjoint.map i)).2
+      (Simpson.Polygraph.cofibration_map_of_mono (adj₂.ofNatIsoRight nerveIso) i)
   fibrant X hX := by
     have h₁ : Simpson.SSSet.Kan (Simpson.Polygraph.nerve.obj (Polygraph.toLib.obj X)) :=
       Simpson.Polygraph.kan_nerve ((Polygraph.fibrant_toLib_iff X).2 hX)
