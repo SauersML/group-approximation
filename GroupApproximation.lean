@@ -8090,7 +8090,16 @@ import GroupApproximation.Taut.Integrable.Start
 import GroupApproximation.Taut.Integrable.Statement
 import GroupApproximation.Taut.Integrable.Tail
 import GroupApproximation.Taut.Integrable.TreeKernel
+import GroupApproximation.Taut.Isometries.Apart
 import GroupApproximation.Taut.Isometries.Centre
+import GroupApproximation.Taut.Isometries.Circle
+import GroupApproximation.Taut.Isometries.Homogeneous
+import GroupApproximation.Taut.Isometries.Lattices
+import GroupApproximation.Taut.Isometries.Local
+import GroupApproximation.Taut.Isometries.Paths
+import GroupApproximation.Taut.Isometries.Preserve
+import GroupApproximation.Taut.Isometries.Tent
+import GroupApproximation.Taut.Isometries.Transfer
 import GroupApproximation.Taut.Kazhdan.AllLattices
 import GroupApproximation.Taut.Kazhdan.CouplingMean
 import GroupApproximation.Taut.Kazhdan.CouplingRep
