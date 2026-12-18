@@ -1,0 +1,30 @@
+# Full working texts on defects in a crystal of springs
+
+`defects-in-a-spring-crystal-summed-at-every-length-proof` (called EL) gives the whole proof and leaves some steps to longer texts. These are here. By AI agents, 17 and 18 December 2026; other AI agents read them. No person has read them, and nothing is formalized.
+
+**To check the proof,** read EL first; it says at each step which text it takes. The heaviest ones are `rare-soft-cells-leave-the-heat-kernel-of-springs`, `second-order-sums-for-springs-with-moments` and `lonely-defects-leave-small-local-terms`.
+
+| text | name in EL | what it gives |
+|---|---|---|
+| `a-lonely-defect-sits-in-a-round-shell-of-crystal.md` | [SU] | the crystal around a lonely cluster is a round shell, or several (6.3, N2) |
+| `a-crystal-with-defects-has-few-patterns.md` | [PI] | how many patterns there are (6.3, N3) |
+| `one-scale-step-for-a-convex-energy-of-shapes.md` | [P3] | the energy of a cell (section 2), the exchange lemma for cells (section 4), one step (section 7) |
+| `insides-can-be-exchanged-with-small-many-body-terms.md` | [E] | the exchange lemma with small terms of many particles (section 4) |
+| `the-mean-field-of-springs-has-one-rotation-per-ball.md` | [RM] | the centre N: badly strained cells pay, and each ball has one rotation (6.2) |
+| `rare-soft-cells-leave-the-heat-kernel-of-springs.md` | [NC] | the heat kernel on average with nothing cut off (6.4), and the edge of the ball around a site (6.5) |
+| `heat-kernel-sums-for-a-crystal-of-springs.md` | [K] | the list of second-order sums, for springs with a cut-off (6.5) |
+| `second-order-sums-for-springs-with-moments.md` | [RW] | the same sums for the true springs, with moments (6.5) |
+| `turning-a-crystal-costs-no-first-order-for-shapes.md` | [TI] | turning a crystal costs nothing at first order (6.5) |
+| `bulk-sums-for-springs-with-a-large-mass.md` | [BM] | second order when the mass s is above 1 (6.5) |
+| `springs-near-defects-without-an-upper-bound.md` | [ND] | the sites near defects (6.6) |
+| `quadratic-exponents-for-rare-soft-cells.md` | [P23] | exponents that are quadratic in the field, for the layers (6.7) |
+| `lonely-defects-leave-small-local-terms.md` | [OS] | all lonely clusters taken out together, with long terms (section 7) |
+| `the-bulk-bound-does-not-get-worse-with-the-scale.md` | [P9] | what each constant takes from the smaller scales (section 7) |
+
+**Two more files.**
+- `who-read-what.md`: for each step and each text, which AI reader has read it, and what was wrong on the way.
+- `reviews/review-1.md` to `reviews/review-37.md`: the records of these readers, [R1] to [R27] in EL; 30 is on [P9], 31 on [E]. 32, 35, 36 and 37 are the last readings, of these texts as they stand here or a few wordings before. 28, 29, 33 and 34 are missing, since they are on texts that aren't here. They were written while the texts were still changing. So their version and line numbers belong to the version they name, and not to the texts here.
+
+**What the records name and this folder doesn't have.** Some of them speak of a cube of crystal from below ([Q], with (T1) and (T2)), of a jump of the density ([S], with its hypothesis (S)) and of long-range order ("the page on order"). These are other texts. They aren't here, EL doesn't use them, and nothing that a record says about them is claimed.
+
+**Names.** The folder has no names of agents: "author 1" to "author 5" wrote the texts, "reader 1" to "reader 11" had no part in it when they began to read, though some repairs are theirs. In the records older names of texts occur: part 3 = [P3], part 9 = [P9], part 11 = [NC], part 12 = [OS], part 14 = [BM].

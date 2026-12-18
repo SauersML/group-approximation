@@ -1,0 +1,43 @@
+# Around a lonely cluster the crystal is a round shell, or several
+
+*One of the texts behind `defects-in-a-spring-crystal-summed-at-every-length-proof`, called EL or "the one text" here. In EL its name is [SU], and the other short names in square brackets are explained there. By an AI agent, by hand. `who-read-what.md` says which AI reader has read it. No person has.*
+
+**Why it is so.** X is small in the pattern, so a field of low energy sends it into a small ball of space. Away from this ball the field is nearly a motion near every point. So the pattern covers a round shell of space, and *a round shell in three dimensions is simply connected:* every component of the pattern over it is one copy of it. Nothing has to be followed around X, and no errors pile up.
+**Least sure of:** step 3, that no site far from X lies over the small ball.
+
+## Statement
+rho = rho_j. X lonely: diam X <= rho, all other defects at distance >= M rho. d(x) = distance from x to X in the pattern. On a torus of side r: M rho <= c r.
+**Lemma.** There are C_1 < C_2 < C_3, depending on w1 only, such that for M >= M_0 the following holds. Let y be a field with  sum G_c(y) <= kappa rho  over all bulk cells within M rho/2 of X. Then the sites with C_3 rho <= d(x) <= M rho/4 lie in m >= 0 disjoint pieces of the pattern. Each is a lattice annulus with radii at most 1.01 C_2 rho and at least M rho/4. The field maps all of them, up to a small error, onto the same shell around one point o of space.
+
+(The same proof gives 0.3 M rho in place of M rho/4: in (2) one gets 0.43 M rho.)
+By (G4) the condition gives  E := sum dist_c^2 <= C rho.  C depends on w1 only.
+
+## Step 1. Balls don't close up
+Let d(x) >= C_1 rho, t = d(x)/8. All stars within d(x) - 2 of x are fcc, so there is a map phi from the lattice ball of radius 4t to the pattern, a lattice isomorphism on every star. *Claim: phi is one-to-one on the ball of radius c t.*
+If not, phi(g a) = phi(a) for a motion g of the lattice, near a and then wherever both sides are defined. g maps no cell that it meets to itself, since a cell of the pattern has different corners. So g has no fixed point in the ball of radius t (a fixed point lies in a cell). As g moves a by at most 2ct and its rotation part has order at most 6, g isn't a rotation, reflection or inversion with a far away fixed set. So some power of g, of order at most 6, is a translation by p, 0 < |p| <= 12 c t, and some power of that moves every point by about t/8.
+The field u = y o phi is unchanged by it. (*On a torus* take the lift of u to space. It can change by a vector of the torus only if the image of the closed line from a to g a winds around. Then its at most C t bonds are stretched by at least r - C t >= t together, and by Cauchy and Schwarz that alone costs E >= c t >= c C_1 rho: impossible for large C_1. So the lift is unchanged, as in space.) Rigidity on the lattice ball of radius t/2 gives a motion A with mean |u - A|^2 <= C E'/t, E' = the sum of dist^2 for u there. So t^2 <= C E'/t:  **E' >= c t^3.**
+*Back to the pattern.* Let mu be the largest number of times that a site is hit from the ball of radius t/2, and I = the image of this ball. Paths can be lifted from each of the mu places. So every site of I is hit at least mu times from the ball of radius 3t/2, and mu |I| <= C t^3. Hence E >= E'/mu >= c |I|. And I contains the first t/2 steps of a shortest path from x to X. So E >= c t >= c C_1 rho: impossible for large C_1. []
+
+## Step 2. The field, smoothed, is nearly a motion near every point
+For d(x) >= C_1 rho let Y(x) = mean of y over the ball of radius c d(x)/2 around x, with weights that fall smoothly to 0 at its edge. It is a lattice ball by step 1. There y = A_x + v with a motion A_x and mean |v|^2 <= C E/d <= C rho/d. The mean of A_x is its value at x, by symmetry. So near x
+  **|DY - R_x| <= C (rho/d)^(1/2)/d,**
+the change of the radius with x included. For d >= C_1 rho this is as small as we like. So Y, continued into the cells, is one-to-one on the ball of radius c d(x)/4, stretches no length by more than a factor 1 + eta, and covers the ball of radius c d(x)/8 around Y(x).
+**X is a point.** Let o = y(x_0), x_0 a site of X. A path of length s >= rho from X has bonds of D_1, not longer than 1 + w, and edges of bulk cells, whose lengths differ from 1 by at most C dist_c. By Cauchy and Schwarz its image has length at most (1+w)s + C (s E)^(1/2) <= (1+w)s + C (s rho)^(1/2). So
+  **|y(x) - o| <= (1+w) d(x) + C (rho d(x))^(1/2) + C rho,**  and, if step 2 is added up along a shortest path from x to a site with d = C_1 rho,  **|Y(x) - o| <= (1+eta) d(x) + C rho.**                    (1)
+In particular |Y(x) - o| >= C_2 rho implies d(x) >= 2 C_1 rho, for C_2 large. **So over the outside of the ball K = B(o, C_2 rho) step 2 can always be used.**
+
+## Step 3. Lifting
+Let T be the shell C_2 rho < |z - o| < 1.01 M rho/4. A path in T that starts at Y(x) can be lifted to the pattern, starting at x, as long as d stays below M rho/2, since each lifted point has a ball of size c d around it on which Y is one-to-one, and d >= C_1 rho by (1). A lifted path of length s ends at distance <= sqrt2 (1+eta) s + 2 in the pattern (on the fcc lattice a bond path is at most sqrt2 times as long as the straight line).
+**No site with C_3 rho <= d(x) <= M rho/12 has Y(x) in K,** nor within 2 of K, if c C_3 is large against C_2. Suppose x is one, s = d(x). The ball around x on which Y is one-to-one covers K. From Y(x) lift all straight segments to points of the ball |z - o| < 1.2 s. Each leaves K at most once; inside K the lift is in the ball around x, outside K (1) allows it, and d stays below s + sqrt2 (1+eta)(1.3 s) + 2 < 3s <= M rho/4. This gives a copy of the ball in the pattern in which every site over the outside of K has d >= 2 C_1 rho, and those over K are in the ball around x. It is complete: a neighbour of one of its sites, away from the edge, is in it. The shortest path from x to X has length s. Its image under Y has length at most (1+eta) s, so it stays in this copy. But on its way to X it comes to a site with C_1 rho <= d < 2 C_1 rho, where Y is still defined: impossible. []
+
+## Step 4. The sheets
+Let x_1 be a site with d(x_1) = C_3 rho, 1 more or less. By step 3 and (1) Y(x_1) is in T, near its inner edge. Let V be the component of {z in the pattern: Y(z) in T, d(z) < M rho/2} that contains x_1. For every end z of a lift from x_1 along an arc of a great circle and then a radial segment
+  d(z) <= sqrt2 (1+eta) |Y(z) - o| + C rho <= 0.37 M rho < M rho/2.                    (2)
+So these lifts never reach the outer limit. They give a point sigma(z) for every z in T. This is well defined and continuous: only the antipode has several arcs, and they can be turned into each other through such arcs, **which is where the shell being simply connected enters.** Y o sigma = 1, and the image of sigma is open and closed in V. So Y is a homeomorphism from V to T.
+*V is a lattice annulus.* It is simply connected and all its stars are fcc. So there is one map psi from V to the lattice, an isomorphism on every star, and DY = R_x Dpsi up to the error in step 2. Seen in T, the shell of radius d is covered by C balls of size c d. So R_x changes by at most C (rho/d)^(1/2)/d on this shell, and in sum over the dyadic d >= C_1 rho by at most C/(C_1 rho). So all R_x are within eta of one R. Two points p, q of T are joined in T by a path of length <= (pi/2)|p - q|. Along it |psi Y^(-1)(p) - psi Y^(-1)(q) - R^(-1)(p - q)| <= C eta |p - q|. Hence psi is one-to-one, and its image contains the lattice annulus with radii 1.01 C_2 rho and M rho/4.
+*Every site is in one of them.* Let C_3 rho <= d(x) <= M rho/4. Go along a shortest path from X to x, from the point x_1 with d = C_3 rho on. By (1) Y stays below the outer edge of T. If the path leaves V, it does so into K. The last site before that has d <= C rho by (2), so the next one has C_3 rho <= d <= M rho/12 and lies over K or within 2 of it: excluded by step 3. So x is in V. Two different V are disjoint, as components. []
+**m = 0** means: no site has d = C_3 rho.
+
+## What becomes simpler in N2 (ii)
+All sheets lie over the same shell around the same point o. So the balls B(X,1), ..., B(X,m) are the same ball up to C_2 rho, and the case of two centres far apart doesn't occur. If m >= 2, the ball of radius M rho/5 around o is covered at least m times by the insides, counted as there. The energy that is asked for is that of all bulk cells within M rho/2 of X, and these sets are disjoint for different X.
+In section 5 the surroundings have to end at M rho_j/4 and not at M rho_j/2. The layers end at M rho_j/8, and U_X in section 7 at M rho_j/4, so nothing else changes.
