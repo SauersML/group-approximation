@@ -1,0 +1,2 @@
+# simp-end, 2026-12-18T02:02Z: The nerve of polygraphs without identities is not an equivalence
+GroupApproximation.StrictCat.Poly.PolyNotAnEquivalence Simpson.Polygraph.not_isLocalizedEquivalence

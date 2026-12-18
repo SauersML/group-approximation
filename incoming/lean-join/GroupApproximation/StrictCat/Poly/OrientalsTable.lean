@@ -221,10 +221,13 @@ theorem table_simplexAtom (s : Finset (Fin (n + 1))) (hs : s.Nonempty) :
   · rw [table_empty]
     exact (if_neg fun h => Finset.not_nonempty_empty h.1).symm
   · rw [table_of_nonempty _ e ha]
-    have h₁ : af e s a = atom s e a := by
-      refine if_congr ⟨fun h => ⟨ha, h.1, fun v hv => ?_⟩, fun h => ⟨h.2.1, fun v hv => ?_⟩⟩ rfl rfl
-      · exact par_eq_iff.1 (h.2 v hv)
-      · exact par_eq_iff.2 (h.2.2 v hv)
-    exact h₁
+    by_cases h : a ⊆ s ∧ ∀ v ∈ s \ a, par a v = e
+    · have h₁ : af e s a = 1 := if_pos h
+      have h₂ : atom s e a = 1 := if_pos ⟨ha, h.1, fun v hv => par_eq_iff.1 (h.2 v hv)⟩
+      exact h₁.trans h₂.symm
+    · have h₁ : af e s a = 0 := if_neg h
+      have h₂ : atom s e a = 0 :=
+        if_neg fun h' => h ⟨h'.2.1, fun v hv => par_eq_iff.2 (h'.2.2 v hv)⟩
+      exact h₁.trans h₂.symm
 
 end GeneralSimpson
