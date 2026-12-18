@@ -32,8 +32,10 @@ ONE THING IN YOUR NUMBERS. For q = 0 the table is nearly linear in e up to e = 2
 
 ## Names and versions on main
 
-- `one-step-out-of-a-ring-hardly-changes-its-speed`: sha256 `13c05413e4a3f7f5206222ae26f09004a0d4069683589e4dd0ad1b7a7e1f4c29`
+- `one-step-out-of-a-ring-hardly-changes-its-speed`: sha256 `2cc72b55ac8d85223111020c6f79d7631ec995b59ccb58ce0dac4a21e9dbe9ea`
 - `rings-with-one-step-out-add-up-to-the-speed`: sha256 `ad904e6861eac1c522ba1c977a93bfca20b167cb5269f008a233810ecf091a3f`
 - `rings-with-one-step-out-add-up-to-the-speed-pf`: sha256 `87f2f36aafb3ea23275821d71a953859fc12f6a2a61532f8f04b9c45aea59637`
 
 On 18 December 2026 pages named here got small changes: credits and exact places in the literature on the two pages about the flux of K-exclusion; wordings asked for by later readers on the page on roughness; five half sentences on the page on almost every density, one of which replaces a wrong reason in Section 4; one word on the page on the exponent; and, for the question about rings with one step out, a section on attempts. No theorem was changed. This reviewer has not read these lines, unless it says so above.
+
+On 18 December 2026 the page `one-step-out-of-a-ring-hardly-changes-its-speed` got links to a theorem at the orders 1 and 2 and to a lemma on simple exclusion. It stays an open question. This reviewer has not read these lines.
