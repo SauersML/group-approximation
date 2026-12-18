@@ -1,24 +1,23 @@
-import GroupApproximation.Kazhdan.KazhdanComplex
-import GroupApproximation.Taut.Frame.MainTwo
+import GroupApproximation.Taut.Frame.Quaternionic
 import GroupApproximation.Taut.Lattice.Orientation
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # The rigidity theorems, stated with explicit definitions only
 
-The two theorems at the end follow from `Taut.allGroups` and `Taut.theoremOne`. All that their
-statements use, besides Mathlib, is defined in the first part of this file: the hyperbolic distance
-is a formula on the unit ball, an isometry is a map of the ball, the integrability of a coupling is
-stated with a cocycle, and property (T) with unitary representations on complex Hilbert spaces.
+The two theorems at the end follow from `Taut.Quaternionic.measureEquivalent_lattice` and
+`Taut.theoremOne`. All that their statements use, besides Mathlib, is defined in the first part of
+this file: the hyperbolic distance is a formula on the unit ball, an isometry is a map of the ball,
+and the integrability of a coupling is stated with a cocycle.
 
 The second part goes from these definitions to those of the library. The equation for the family of
 isometries has the two groups in the other order there, so the family is replaced by its inverse;
 `measurable_symm_apply` shows that this is measurable too. `isomEquiv` is the isomorphism of the two
 isometry groups. It is a homeomorphism, so it carries Haar measures and lattices along.
 
-In `measureEquivalent_quaternionic_lattice` it is a hypothesis that some torsion-free cocompact lattice
-in `Sp(n,1)` has Kazhdan's property (T). All of them have it (B. Kostant, D. Kazhdan), which is not
-proved here.
+The proof of `measureEquivalent_quaternionic_lattice` uses Kazhdan's property (T) of a torsion-free
+cocompact lattice in `Sp(n,1)` (B. Kostant, D. Kazhdan). It is proved in `Taut/Kazhdan/Main.lean`, so
+it is not a hypothesis.
 -/
 
 
@@ -218,20 +217,6 @@ def IsGivenByIsometries {K : Type*} [NormedDivisionRing K] [StarRing K] {n : ℕ
     (∀ y ∈ hypSpace K n, ∀ U : Set (Vec K n), IsOpen U → MeasurableSet {ω | Φ ω y ∈ U}) ∧
     ∀ g h : Γ, ∀ᵐ ω ∂m, ∀ y ∈ hypSpace K n, Φ ((g, h) • ω) (act h.1 y) = act g.1 (Φ ω y)
 
-/-! ### Property (T) -/
-
-/-- A Kazhdan pair `(Q, ε)` for a discrete group `G`: `ε > 0`, and every unitary representation of `G`
-on a complex Hilbert space that has a unit vector moved by less than `ε` by each element of the finite
-set `Q` has a nonzero invariant vector. -/
-def IsKazhdanPair (G : Type) [Group G] (Q : Finset G) (ε : ℝ) : Prop :=
-  0 < ε ∧
-    ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E],
-      ∀ ρ : G →* (E ≃ₗᵢ[ℂ] E), ∀ x : E, ‖x‖ = 1 → (∀ q ∈ Q, ‖ρ q x - x‖ < ε) →
-        ∃ y : E, y ≠ 0 ∧ ∀ g : G, ρ g y = y
-
-/-- Kazhdan's property (T) for a discrete group: there is a Kazhdan pair. -/
-def HasPropertyT (G : Type) [Group G] : Prop := ∃ (Q : Finset G) (ε : ℝ), IsKazhdanPair G Q ε
-
 
 /-! ### From these definitions to those of the library -/
 
@@ -285,10 +270,6 @@ theorem IsIntegrable.toTaut (h : IsIntegrable A B m) : Taut.IsIntegrable A B m :
   ⟨h.1.toTaut, h.2.toTaut⟩
 
 end Couplings
-
-theorem HasPropertyT.toTaut {G : Type} [Group G] (h : HasPropertyT G) :
-    HasKazhdanPropertyT.{0, 0} G :=
-  hasKazhdanPropertyT_iff_complex.2 h
 
 /-- If all functions `ω ↦ Θ ω y` are measurable, for a family of isometries `Θ ω`, then so are those
 of the inverse maps. -/
@@ -494,8 +475,7 @@ instance : IsTopologicalGroup (isomGroup K n) :=
 end Isometries
 
 /-- The statement on all groups, from the one of the library. -/
-theorem measureEquivalent_of_taut {n : ℕ} (hn : 2 ≤ n) {Δ : Subgroup (Taut.hypGroup ℍ n)}
-    (hΔ : IsUniformLattice (K := ℍ) (n := n) Δ) (hT : HasPropertyT Δ)
+theorem measureEquivalent_of_taut {n : ℕ} (hn : 2 ≤ n)
     (μ : Measure (isomGroup ℍ n)) [μ.IsHaarMeasure] {Γ : Subgroup (isomGroup ℍ n)}
     (hΓ : IsLattice μ Γ) (Λ : Type) [Group Λ] [Countable Λ] (h : MeasureEquivalent Λ Γ) :
     ∃ ρ : Λ →* isomGroup ℍ n, Finite ρ.ker ∧ IsLattice μ ρ.range := by
@@ -503,7 +483,7 @@ theorem measureEquivalent_of_taut {n : ℕ} (hn : 2 ≤ n) {Δ : Subgroup (Taut.
   have he' := continuous_isomEquiv_symm (K := ℍ) (n := n)
   haveI : (μ.map (isomEquiv ℍ n)).IsHaarMeasure := (isomEquiv ℍ n).isHaarMeasure_map μ he he'
   have h1 := hΓ.map (isomEquiv ℍ n) he he'
-  obtain ⟨ρ, hρ, hρL⟩ := Taut.allGroups hn hΔ.toTaut hT.toTaut (μ.map (isomEquiv ℍ n)) Λ _
+  obtain ⟨ρ, hρ, hρL⟩ := Taut.Quaternionic.measureEquivalent_lattice hn (μ.map (isomEquiv ℍ n)) Λ _
     ⟨h1.discrete, h1.covolume⟩ (h.toTaut.congr_right ((isomEquiv ℍ n).subgroupMap Γ))
   refine ⟨((isomEquiv ℍ n).symm : _ →* isomGroup ℍ n).comp ρ, ?_, ?_⟩
   · have h2 : (((isomEquiv ℍ n).symm : _ →* isomGroup ℍ n).comp ρ).ker = ρ.ker := by
@@ -521,17 +501,15 @@ theorem measureEquivalent_of_taut {n : ℕ} (hn : 2 ≤ n) {Δ : Subgroup (Taut.
 
 /-! ### The theorems -/
 
-/-- **All groups that are measure equivalent to a lattice.** Let `n ≥ 2`, and let some torsion-free
-cocompact lattice in `Sp(n,1)` have Kazhdan's property (T). Let `Γ` be any lattice in the isometry group
-of the quaternionic hyperbolic space of dimension `n`, and let `Λ` be a countable group that is measure
-equivalent to `Γ`. Then `Λ` has a homomorphism to the isometry group with finite kernel whose image is a
-lattice. -/
+/-- **All groups that are measure equivalent to a lattice.** Let `n ≥ 2`, let `Γ` be any lattice in the
+isometry group of the quaternionic hyperbolic space of dimension `n`, and let `Λ` be a countable group
+that is measure equivalent to `Γ`. Then `Λ` has a homomorphism to the isometry group with finite kernel
+whose image is a lattice. -/
 theorem measureEquivalent_quaternionic_lattice {n : ℕ} (hn : 2 ≤ n)
-    (hT : ∃ Δ : Subgroup (hypGroup ℍ n), IsUniformLattice Δ ∧ HasPropertyT Δ)
     (μ : Measure (isomGroup ℍ n)) [μ.IsHaarMeasure] (Γ : Subgroup (isomGroup ℍ n))
     (hΓ : IsLattice μ Γ) (Λ : Type) [Group Λ] [Countable Λ] (h : MeasureEquivalent Λ Γ) :
     ∃ ρ : Λ →* isomGroup ℍ n, Finite ρ.ker ∧ IsLattice μ ρ.range :=
-  hT.elim fun _ hΔ => measureEquivalent_of_taut hn hΔ.1 hΔ.2 μ hΓ Λ h
+  measureEquivalent_of_taut hn μ hΓ Λ h
 
 /-- **Complex hyperbolic spaces.** Let `n ≥ 2` and let `Γ` be a torsion-free cocompact lattice in
 `U(n,1)`. Every integrable ergodic coupling of `Γ` with itself is given by isometries. -/
