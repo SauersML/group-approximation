@@ -8295,6 +8295,7 @@ import GroupApproximation.KExclusion.Price.Around
 import GroupApproximation.KExclusion.Price.Balance
 import GroupApproximation.KExclusion.Price.Boxes
 import GroupApproximation.KExclusion.Price.Cells
+import GroupApproximation.KExclusion.Price.Chain
 import GroupApproximation.KExclusion.Price.Channels
 import GroupApproximation.KExclusion.Price.Cheap
 import GroupApproximation.KExclusion.Price.Close
@@ -8312,12 +8313,14 @@ import GroupApproximation.KExclusion.Price.Excess
 import GroupApproximation.KExclusion.Price.Flat
 import GroupApproximation.KExclusion.Price.FlatEnd
 import GroupApproximation.KExclusion.Price.FlatLaw
+import GroupApproximation.KExclusion.Price.Found
 import GroupApproximation.KExclusion.Price.Gap
 import GroupApproximation.KExclusion.Price.Grows
 import GroupApproximation.KExclusion.Price.Heights
 import GroupApproximation.KExclusion.Price.Inside
 import GroupApproximation.KExclusion.Price.Joints
 import GroupApproximation.KExclusion.Price.Large
+import GroupApproximation.KExclusion.Price.Last
 import GroupApproximation.KExclusion.Price.Later
 import GroupApproximation.KExclusion.Price.Least
 import GroupApproximation.KExclusion.Price.Link
@@ -8331,7 +8334,9 @@ import GroupApproximation.KExclusion.Price.Monge
 import GroupApproximation.KExclusion.Price.Near
 import GroupApproximation.KExclusion.Price.Nearly
 import GroupApproximation.KExclusion.Price.Onward
+import GroupApproximation.KExclusion.Price.Place
 import GroupApproximation.KExclusion.Price.Places
+import GroupApproximation.KExclusion.Price.Rare
 import GroupApproximation.KExclusion.Price.Rate
 import GroupApproximation.KExclusion.Price.Rates
 import GroupApproximation.KExclusion.Price.Regions
@@ -8346,6 +8351,7 @@ import GroupApproximation.KExclusion.Price.Several
 import GroupApproximation.KExclusion.Price.Silence
 import GroupApproximation.KExclusion.Price.SizeDown
 import GroupApproximation.KExclusion.Price.SizeUp
+import GroupApproximation.KExclusion.Price.Slab
 import GroupApproximation.KExclusion.Price.Slices
 import GroupApproximation.KExclusion.Price.Slow
 import GroupApproximation.KExclusion.Price.SlowChannel
