@@ -1,0 +1,5 @@
+# taut-kazhdan-main, 2026-12-18T05:34Z: Rigidity: property (T) of the cocompact lattices in Sp(n,1) is proved, and three theorems no longer assume it
+GroupApproximation.Taut.Kazhdan.Fixed GroupApproximation.Taut.Kazhdan.exists_fixed
+GroupApproximation.Taut.Kazhdan.Induce GroupApproximation.Taut.Kazhdan.hasKazhdanPropertyT_of_exists_fixed
+GroupApproximation.Taut.Kazhdan.Main GroupApproximation.Taut.Kazhdan.hasKazhdanPropertyT_of_isUniformLattice
+GroupApproximation.Taut.Frame.Quaternionic GroupApproximation.Taut.Quaternionic.isGivenByIsometries GroupApproximation.Taut.Quaternionic.measureEquivalent_lattice GroupApproximation.Taut.Quaternionic.isTaut
