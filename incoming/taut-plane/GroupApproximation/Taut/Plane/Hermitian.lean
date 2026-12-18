@@ -1,6 +1,7 @@
 import GroupApproximation.Taut.Plane.Algebra
-import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Continuous
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Tactic.FieldSimp
@@ -123,6 +124,41 @@ theorem exists_norm_one (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [
   obtain ⟨x, hx⟩ := exists_ne (0 : E)
   exact ⟨‖x‖⁻¹ • x, norm_inv_smul_self hx⟩
 
+/-- Let `σ p` be a function on a finite-dimensional space for every `p`, homogeneous of degree 2,
+positive away from 0 and continuous in both variables. If `σ r Z = σ p Y` and `p`, `r` stay in
+compact sets, then `Z` is bounded. -/
+theorem exists_norm_le_of_sq {P F : Type*} [TopologicalSpace P] [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [FiniteDimensional ℝ F] {σ : P → F → ℝ}
+    (hc : Continuous fun q : P × F => σ q.1 q.2) (hpos : ∀ p Y, Y ≠ 0 → 0 < σ p Y)
+    (hsq : ∀ p (c : ℝ) Y, σ p (c • Y) = c ^ 2 * σ p Y) {K L : Set P} (hK : IsCompact K)
+    (hL : IsCompact L) (Y : F) :
+    ∃ C : ℝ, ∀ p ∈ K, ∀ r ∈ L, ∀ Z, σ r Z = σ p Y → ‖Z‖ ≤ C := by
+  haveI : ProperSpace F := FiniteDimensional.proper ℝ F
+  have hS : IsCompact (Metric.sphere (0 : F) 1) := isCompact_sphere 0 1
+  obtain ⟨ε, hε, h1⟩ : ∃ ε : ℝ, 0 < ε ∧ ∀ q ∈ L ×ˢ Metric.sphere (0 : F) 1, ε ≤ σ q.1 q.2 :=
+    (hL.prod hS).exists_forall_le' hc.continuousOn fun q hq =>
+      hpos q.1 q.2 (ne_of_mem_sphere hq.2 one_ne_zero)
+  have hc' : Continuous fun p => σ p Y := hc.comp (continuous_id.prodMk continuous_const)
+  obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn hc'.continuousOn
+  refine ⟨√(B / ε), fun p hp r hr Z hZ => ?_⟩
+  have h2 : σ r Z ≤ B := by
+    rw [hZ]
+    exact (Real.le_norm_self _).trans (hB p hp)
+  rcases eq_or_ne Z 0 with h0 | h0
+  · rw [h0, norm_zero]
+    exact Real.sqrt_nonneg _
+  · have h3 : 0 < ‖Z‖ := norm_pos_iff.2 h0
+    have h4 : ε ≤ σ r (‖Z‖⁻¹ • Z) :=
+      h1 (r, ‖Z‖⁻¹ • Z) ⟨hr, mem_sphere_zero_iff_norm.2 (norm_inv_smul_self h0)⟩
+    rw [hsq] at h4
+    have h5 : ‖Z‖ ^ 2 ≤ B / ε := by
+      rw [le_div_iff₀ hε]
+      calc ‖Z‖ ^ 2 * ε ≤ ‖Z‖ ^ 2 * (‖Z‖⁻¹ ^ 2 * σ r Z) :=
+            mul_le_mul_of_nonneg_left h4 (sq_nonneg _)
+        _ = σ r Z := by rw [← mul_assoc, ← mul_pow, mul_inv_cancel₀ h3.ne', one_pow, one_mul]
+        _ ≤ B := h2
+    exact (le_abs_self _).trans (Real.abs_le_sqrt h5)
+
 /-! ### The space and its forms -/
 
 /-- The Hermitian matrices, `(x₀, s, t, x₁, x₂, z)`. -/
@@ -151,6 +187,8 @@ section Forms
 
 variable (A : Comp W V)
 
+omit [NormedAddCommGroup W] [InnerProductSpace ℝ W] [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] in
 theorem tr_mk (x₀ s t : ℝ) (x₁ : W) (x₂ z : V) : tr (x₀, s, t, x₁, x₂, z) = x₀ - s - t := rfl
 
 theorem bil_mk (x₀ s t y₀ s' t' : ℝ) (x₁ y₁ : W) (x₂ z y₂ z' : V) :
@@ -515,6 +553,7 @@ variable (A : Comp W V)
 noncomputable def turnKey (c : ℝ) (w : V) (X : Herm W V) : ℝ :=
   c * (X.2.2.1 - X.2.1) - 2 * ⟪w, X.2.2.2.2.2⟫
 
+omit [InnerProductSpace ℝ W] in
 theorem turnKey_add (c : ℝ) (w : V) (X Y : Herm W V) :
     turnKey c w (X + Y) = turnKey c w X + turnKey c w Y := by
   change c * (X.2.2.1 + Y.2.2.1 - (X.2.1 + Y.2.1)) - 2 * ⟪w, X.2.2.2.2.2 + Y.2.2.2.2.2⟫ =
@@ -646,6 +685,7 @@ variable (A : Comp W V)
 noncomputable def boostKey (m : ℝ) (k : W) (X : Herm W V) : ℝ :=
   m * (X.1 + X.2.1) - 2 * ⟪k, X.2.2.2.1⟫
 
+omit [InnerProductSpace ℝ V] in
 theorem boostKey_add (m : ℝ) (k : W) (X Y : Herm W V) :
     boostKey m k (X + Y) = boostKey m k X + boostKey m k Y := by
   change m * (X.1 + Y.1 + (X.2.1 + Y.2.1)) - 2 * ⟪k, X.2.2.2.1 + Y.2.2.2.1⟫ =
@@ -768,15 +808,16 @@ theorem bil_boost (hk : ‖k‖ ^ 2 = m ^ 2 - 1) (X : Herm W V) :
     bil (boost A m k X) (boost A m k X) = bil X X := by
   obtain ⟨x₀, s, t, x₁, x₂, z⟩ := X
   obtain ⟨l, hl⟩ : ∃ l, l = m * (x₀ + s) - 2 * ⟪k, x₁⟫ := ⟨_, rfl⟩
-  rw [boost_mk A hl, bil_self, bil_self, norm_boost_fst, norm_boost_snd, norm_boost_thd, hk, hl]
+  rw [boost_mk A hl, bil_self, bil_self, norm_boost_fst (k := k) (x₁ := x₁),
+    norm_boost_snd, norm_boost_thd, hk, hl]
   ring
 
 theorem cub_boost (hk : ‖k‖ ^ 2 = m ^ 2 - 1) (X : Herm W V) :
     cub A (boost A m k X) = cub A X := by
   obtain ⟨x₀, s, t, x₁, x₂, z⟩ := X
   obtain ⟨l, hl⟩ : ∃ l, l = m * (x₀ + s) - 2 * ⟪k, x₁⟫ := ⟨_, rfl⟩
-  rw [boost_mk A hl, cub_mk, cub_mk, norm_boost_fst, norm_boost_snd, norm_boost_thd,
-    inner_mul_boost, hk, hl]
+  rw [boost_mk A hl, cub_mk, cub_mk, norm_boost_fst (k := k) (x₁ := x₁),
+    norm_boost_snd, norm_boost_thd, inner_mul_boost, hk, hl]
   ring
 
 end Boost
@@ -1033,6 +1074,7 @@ theorem continuous_bil : Continuous fun q : Herm W V × Herm W V => bil q.1 q.2 
     ((h2.comp continuous_fst).inner (𝕜 := ℝ) (h2.comp continuous_snd)))).add (continuous_const.mul
     ((h3.comp continuous_fst).inner (𝕜 := ℝ) (h3.comp continuous_snd)))
 
+omit [InnerProductSpace ℝ W] [InnerProductSpace ℝ V] in
 theorem continuous_tr : Continuous (tr : Herm W V → ℝ) := by
   unfold tr
   fun_prop
@@ -1067,39 +1109,13 @@ theorem exists_norm_le [FiniteDimensional ℝ W] [FiniteDimensional ℝ V] [Nont
     {K L : Set (W × V)} (hK : IsCompact K) (hL : IsCompact L) (Y : Herm W V) :
     ∃ C : ℝ, ∀ h : Herm W V ≃ₗ[ℝ] Herm W V, IsAut A h → ∀ p ∈ K, ∀ r ∈ L,
       h (lift A p) = lift A r → ‖h Y‖ ≤ C := by
-  haveI : ProperSpace (Herm W V) := FiniteDimensional.proper ℝ (Herm W V)
-  have hS : IsCompact (Metric.sphere (0 : Herm W V) 1) := isCompact_sphere 0 1
   have hc : Continuous fun q : (W × V) × Herm W V => size A (lift A q.1) q.2 :=
     (continuous_size A).comp (((continuous_lift A).comp continuous_fst).prodMk continuous_snd)
-  obtain ⟨ε, hε, h1⟩ : ∃ ε : ℝ, 0 < ε ∧ ∀ q ∈ L ×ˢ Metric.sphere (0 : Herm W V) 1,
-      ε ≤ size A (lift A q.1) q.2 :=
-    (hL.prod hS).exists_forall_le' hc.continuousOn fun q hq => size_pos A q.1 fun h0 => by
-      have h1 : ‖q.2‖ = 1 := mem_sphere_zero_iff_norm.1 hq.2
-      rw [h0, norm_zero] at h1
-      exact zero_ne_one h1
-  have hc' : Continuous fun p : W × V => size A (lift A p) Y :=
-    hc.comp (continuous_id.prodMk continuous_const)
-  obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn hc'.continuousOn
-  refine ⟨√(B / ε), fun h hh p hp r hr hpr => ?_⟩
-  have h2 : size A (lift A r) (h Y) ≤ B := by
-    rw [← hpr, size_map hh]
-    exact (le_abs_self _).trans (hB p hp)
-  rcases eq_or_ne (h Y) 0 with h0 | h0
-  · rw [h0, norm_zero]
-    exact Real.sqrt_nonneg _
-  · have h3 : 0 < ‖h Y‖ := norm_pos_iff.2 h0
-    have h4 := h1 (r, ‖h Y‖⁻¹ • h Y) ⟨hr, mem_sphere_zero_iff_norm.2 (norm_inv_smul_self h0)⟩
-    have h5 : ε ≤ ‖h Y‖⁻¹ ^ 2 * size A (lift A r) (h Y) := by
-      rw [← size_smul]
-      exact h4
-    have h6 : ‖h Y‖ ^ 2 ≤ B / ε := by
-      rw [le_div_iff₀ hε]
-      calc ‖h Y‖ ^ 2 * ε ≤ ‖h Y‖ ^ 2 * (‖h Y‖⁻¹ ^ 2 * size A (lift A r) (h Y)) :=
-            mul_le_mul_of_nonneg_left h5 (sq_nonneg _)
-        _ = size A (lift A r) (h Y) := by
-            rw [← mul_assoc, ← mul_pow, mul_inv_cancel₀ h3.ne', one_pow, one_mul]
-        _ ≤ B := h2
-    exact (le_abs_self _).trans (Real.abs_le_sqrt h6)
+  obtain ⟨C, hC⟩ := exists_norm_le_of_sq (σ := fun p Z => size A (lift A p) Z) hc
+    (fun p _ hZ => size_pos A p hZ) (fun p c Z => size_smul A c (lift A p) Z) hK hL Y
+  refine ⟨C, fun h hh p hp r hr hpr => hC p hp r hr (h Y) ?_⟩
+  change size A (lift A r) (h Y) = size A (lift A p) Y
+  rw [← hpr, size_map hh]
 
 end Bounded
 

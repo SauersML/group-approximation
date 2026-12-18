@@ -45,7 +45,7 @@ theorem ringsIn_eq_sum {S : Type*} [DecidableEq S] (c : ℝ → S) {K : Set ℝ}
     (h : ∀ t, t ∈ K ↔ c t ∈ J) (r : Reading) : ringsIn r K = ∑ s ∈ J, counts c r s := by
   classical
   unfold ringsIn
-  refine (Finset.card_eq_sum_card_fiberwise (f := fun j ↦ c (r.2 j)) (t := J) fun j hj ↦
+  refine (Finset.card_eq_sum_card_fiberwise (f := fun j ↦ c (r.2 j)) (t := J) fun _ hj ↦
     (h _).1 (Finset.mem_filter.1 (Finset.mem_coe.1 hj)).2).trans
       (Finset.sum_congr rfl fun s hs ↦ ?_)
   unfold counts
@@ -92,7 +92,7 @@ theorem measurableSet_some [Countable Λ] :
     ext n
     exact mem_iUnion.symm
   rw [h1]
-  exact MeasurableSet.iUnion fun l ↦
+  exact MeasurableSet.iUnion fun _ ↦
     (Finset.measurable_fun_sum _ fun p _ ↦ measurable_pi_apply p) (Set.to_countable _).measurableSet
 
 end Some
@@ -130,7 +130,7 @@ theorem field_apart_finset_le (F : Finset Γ) :
   obtain ⟨Q, hQ, hmap⟩ : ∃ Q : E × (F → Bool) → Measure ℕ, (∀ p, IsProbabilityMeasure (Q p)) ∧
       (field ν).map T = Measure.infinitePi Q :=
     ⟨fun p ↦ ProbabilityTheory.poissonMeasure (ν p.1 (c p.1 ⁻¹' {p.2})).toNNReal,
-      fun p ↦ inferInstance, by rw [hT']; exact map_counts_field ν hcm⟩
+      fun _ ↦ inferInstance, by rw [hT']; exact map_counts_field ν hcm⟩
   -- the classes that a listener hears
   obtain ⟨J, hJ⟩ : ∃ J : F → Finset (E × (F → Bool)), ∀ γ p, p ∈ J γ ↔
       p.1 ∈ N γ ∧ p.2 ∈ Finset.univ.filter fun s ↦ s γ = true ∧ ∃ t, c p.1 t = s :=
@@ -156,7 +156,7 @@ theorem field_apart_finset_le (F : Finset Γ) :
     exact disjoint_left.1 (h p.1 h1 h1') ((hc' _ _ _).1 h3) ((hc' _ _ _).1 h3')
   have hforce : ∀ (H : Γ → Set ℕ) (γ : F) (ω : E → Reading), heard (K γ) (N γ) ω ∈ H γ →
       Forces {n : E × (F → Bool) → ℕ | ∃ l : F, ∑ p ∈ J l, n p ∈ H l} (J γ) (T ω) :=
-    fun H γ ω h n hn ↦
+    fun _ γ ω h _ hn ↦
       ⟨γ, mem_of_eq_of_mem ((Finset.sum_congr rfl hn).trans (hheard γ ω).symm) h⟩
   have hback : ∀ H : Γ → Set ℕ,
       (field ν).map T {n : E × (F → Bool) → ℕ | ∃ l : F, ∑ p ∈ J l, n p ∈ H l} ≤
@@ -197,7 +197,7 @@ theorem field_apart_le [Countable Γ] :
         exact mem_iUnion.2 ⟨{γ, γ'}, (hU _ _).2 ⟨γ, Finset.mem_insert_self _ _, γ',
           Finset.mem_insert_of_mem (Finset.mem_singleton_self _), h⟩⟩
     _ = ⨆ F, field ν (U F) := hmono.measure_iUnion
-    _ ≤ _ := iSup_le fun F ↦ (measure_mono fun ω hω ↦ (hU _ _).1 hω).trans
+    _ ≤ _ := iSup_le fun F ↦ (measure_mono fun _ hω ↦ (hU _ _).1 hω).trans
         (field_apart_finset_le ν hK N hG hG' F)
 
 end GroupApproximation.KExclusion

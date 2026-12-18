@@ -101,7 +101,8 @@ theorem MeanExcess.near_lo (he : MeanExcess f K p D e) (hf : Shape f K) (hp : p 
     (hδ : 0 < δ) : ∀ᶠ n : ℕ in atTop, ∃ y : ℤ, |(y : ℝ) - coneLo f p * n| ≤ 3 * δ * n ∧
       e n y ≤ 4 * δ * K * n := by
   have h1 : coneLo f p - δ < sSup (leftSlope f p '' Ico 0 p) := sub_lt_self _ hδ
-  obtain ⟨_, ⟨u₀, hu₀, rfl⟩, h2⟩ := exists_lt_of_lt_csSup ⟨_, 0, ⟨le_rfl, hp.1⟩, rfl⟩ h1
+  have hne : (leftSlope f p '' Ico 0 p).Nonempty := ⟨_, 0, ⟨le_rfl, hp.1⟩, rfl⟩
+  obtain ⟨_, ⟨u₀, hu₀, rfl⟩, h2⟩ := exists_lt_of_lt_csSup hne h1
   obtain ⟨r, hr⟩ : ∃ r, r = (p - u₀) / 2 := ⟨_, rfl⟩
   have hr0 : 0 < r := by linarith [hu₀.2]
   have hrK : r ≤ K := by linarith [hu₀.1, hp.2, hp.1]
@@ -142,7 +143,8 @@ theorem MeanExcess.near_hi (he : MeanExcess f K p D e) (hf : Shape f K) (hp : p 
     (hδ : 0 < δ) : ∀ᶠ n : ℕ in atTop, ∃ y : ℤ, |(y : ℝ) - coneHi f K p * n| ≤ 3 * δ * n ∧
       e n y ≤ 4 * δ * K * n := by
   have h1 : sInf (rightSlope f p '' Ioc p K) < coneHi f K p + δ := lt_add_of_pos_right _ hδ
-  obtain ⟨_, ⟨u₀, hu₀, rfl⟩, h2⟩ := exists_lt_of_csInf_lt ⟨_, K, ⟨hp.2, le_rfl⟩, rfl⟩ h1
+  have hne : (rightSlope f p '' Ioc p K).Nonempty := ⟨_, K, ⟨hp.2, le_rfl⟩, rfl⟩
+  obtain ⟨_, ⟨u₀, hu₀, rfl⟩, h2⟩ := exists_lt_of_csInf_lt hne h1
   obtain ⟨r, hr⟩ : ∃ r, r = (u₀ - p) / 2 := ⟨_, rfl⟩
   have hr0 : 0 < r := by linarith [hu₀.1]
   have hrK : r ≤ K := by linarith [hu₀.2, hp.1, hp.2]

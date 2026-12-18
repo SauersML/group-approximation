@@ -21,18 +21,22 @@ scaled by `√2` or 1 and the other entries by `2 ^ (1/4)` or `√2`, the forms 
 
 * `-bil` is diagonal with the coefficients `-1, -2, -2`, eight times `2√2`, eight times `2√2` and
   eight times `-4`,
-* `tr x = x₀ - √2 (x₁ + x₂)`,
+* `tr` is `x₀ - √2 (s + t)`, where `x₀`, `s` and `t` are the three diagonal coordinates,
 * `cub` is twice the determinant of a Hermitian matrix over the octonions with integer coordinates.
 
 If `√2` is replaced by `-√2`, the first form becomes negative definite, and the cubic form does not
 change. So `Datum.lattice` applies: the lattice consists of the matrices over `ℤ[√2]` that keep the
 three forms and their conjugates and are congruent to 1 modulo 3.
 
-That such lattices exist in every connected semisimple Lie group is a theorem of A. Borel (Compact
+That every symmetric space of noncompact type has such a lattice is a theorem of A. Borel (Compact
 Clifford-Klein forms of symmetric spaces, Topology 2, 1963). It rests on the compactness criterion
 of A. Borel and Harish-Chandra (Ann. of Math. 75, 1962) and of G. D. Mostow and T. Tamagawa (Ann. of
 Math. 76, 1962). That the group of all these linear maps is the exceptional group `F₄(-20)` is not
 used and not proved.
+
+Related work in Lean, not used here: the compactness of arithmetic quotients of anisotropic groups
+(`standard_arithmetic_compact_of_anisotropic`, repository openai/math), arithmetic lattices
+(google-deepmind/formal-papers) and Selberg's lemma (facebookresearch/atlas-lean).
 -/
 
 open Topology Set
@@ -268,8 +272,16 @@ noncomputable def sig (a : ℝ) : Idx → ℝ :=
     (Sum.elim (fun _ => 2 * a) fun _ => -4)))
 
 /-- The linear form in coordinates. -/
-noncomputable def lin (a : ℝ) : (Idx → ℝ) →ₗ[ℝ] ℝ :=
-  LinearMap.proj Idx.o - a • (LinearMap.proj (Idx.d 0) + LinearMap.proj (Idx.d 1))
+noncomputable def lin (a : ℝ) : (Idx → ℝ) →ₗ[ℝ] ℝ where
+  toFun x := x Idx.o - a * (x (Idx.d 0) + x (Idx.d 1))
+  map_add' x y := by
+    change x Idx.o + y Idx.o - a * (x (Idx.d 0) + y (Idx.d 0) + (x (Idx.d 1) + y (Idx.d 1))) =
+      x Idx.o - a * (x (Idx.d 0) + x (Idx.d 1)) + (y Idx.o - a * (y (Idx.d 0) + y (Idx.d 1)))
+    ring
+  map_smul' c x := by
+    change c * x Idx.o - a * (c * x (Idx.d 0) + c * x (Idx.d 1)) =
+      c * (x Idx.o - a * (x (Idx.d 0) + x (Idx.d 1)))
+    ring
 
 theorem lin_apply (a : ℝ) (x : Idx → ℝ) : lin a x = x Idx.o - a * (x (Idx.d 0) + x (Idx.d 1)) := rfl
 
@@ -363,7 +375,7 @@ theorem HermInt.add {X Y : Herm Octonion Octonion} (hX : HermInt X) (hY : HermIn
 
 theorem HermInt.cub_mem {X : Herm Octonion Octonion} (hX : HermInt X) : cub octComp X ∈ intSub := by
   have h2 : (2 : ℝ) ∈ intSub := by
-    have h := intCast_mem 2
+    have h := Tensor.intCast_mem 2
     rwa [Int.cast_ofNat] at h
   have h3 : OctInt (octComp.mul X.2.2.2.1 X.2.2.2.2.1) := hX.h₁.conj.mul hX.h₂
   rw [cub, ← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq,
@@ -610,7 +622,8 @@ theorem finite_setOf_smul_mem {K L : Set Tangent} (hK : IsCompact K) (hL : IsCom
   choose c hc using fun j : Idx => exists_norm_le octComp (hK.image cayleyModel.φ.continuous)
     (hL.image cayleyModel.φ.continuous) (coord (Pi.single j 1))
   obtain ⟨f, hf⟩ : ∃ f : Idx → Herm Octonion Octonion →L[ℝ] ℝ, ∀ i X, f i X = coord.symm X i :=
-    ⟨fun i => LinearMap.toContinuousLinearMap (LinearMap.proj i ∘ₗ coord.symm.toLinearMap),
+    ⟨fun i => LinearMap.toContinuousLinearMap
+      (LinearMap.proj (R := ℝ) (φ := fun _ : Idx => ℝ) i ∘ₗ coord.symm.toLinearMap),
       fun _ _ => rfl⟩
   obtain ⟨ρ, hρ⟩ := (Set.finite_range fun p : Idx × Idx => ‖f p.1‖ * c p.2).bddAbove
   refine (planeDatum.finite_setOf_norm_le ρ).subset fun u hu => ?_
@@ -636,7 +649,7 @@ theorem coord_single : coord (Pi.single Idx.o 1) = lift octComp 0 := by
     rw [h2, map_zero]
   rw [lift_zero]
   refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))))
-  · exact Pi.single_eq_same Idx.o (1 : ℝ)
+  · exact Pi.single_eq_same (M := fun _ : Idx => ℝ) Idx.o 1
   · exact (congrArg (√2 * ·) (h0 (Sum.inl 0))).trans (mul_zero _)
   · exact (congrArg (√2 * ·) (h0 (Sum.inl 1))).trans (mul_zero _)
   · exact (congrArg (√(√2) • ·) (h1 fun i => Sum.inr (Sum.inl i))).trans (smul_zero _)

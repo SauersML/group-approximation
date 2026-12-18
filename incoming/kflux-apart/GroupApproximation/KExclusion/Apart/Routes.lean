@@ -34,7 +34,7 @@ theorem sum_ringsIn_eq_heard {E I : Type*} [DecidableEq E] [Fintype I] (φ : I �
       ringsIn r K = ∑ j : Fin r.1, if r.2 j ∈ K then 1 else 0 := fun r K ↦ Finset.card_filter _ _
   unfold heard
   rw [← Finset.sum_fiberwise_of_maps_to (s := Finset.univ) (t := Finset.univ.image φ) (g := φ)
-    fun i hi ↦ Finset.mem_image_of_mem φ hi]
+    fun _ hi ↦ Finset.mem_image_of_mem φ hi]
   refine Finset.sum_congr rfl fun e _ ↦ ?_
   have h2 : ∑ i ∈ Finset.univ.filter (fun i ↦ φ i = e), ringsIn (ω (φ i)) (C i) =
       ∑ i ∈ Finset.univ.filter (fun i ↦ φ i = e), ∑ j : Fin (ω e).1,
@@ -76,7 +76,7 @@ theorem disjoint_cell {k : ℕ} {j j' : Fin (k + 1)} (h : j ≠ j') :
 theorem rings_eq_ringsIn (r : Reading) (s t : ℝ) : rings r s t = ringsIn r (Ioc s t) := by
   classical
   unfold rings ringsIn
-  exact congrArg Finset.card (Finset.filter_congr fun j _ ↦ Iff.rfl)
+  exact congrArg Finset.card (Finset.filter_congr fun _ _ ↦ Iff.rfl)
 
 /-- The moments of a unit of time at which a way is at the place `i`. -/
 def Way.times (w : Way) (i : ℤ) : Set ℝ :=
@@ -156,7 +156,7 @@ theorem measurableSet_times (ρ : Route) (e : ℤ × ℕ) : MeasurableSet (ρ.ti
     ext t
     simp only [mem_setOf_eq, mem_iUnion, exists_prop]
   rw [h1]
-  exact MeasurableSet.iUnion fun i ↦ MeasurableSet.iUnion fun _ ↦ measurableSet_Ioc
+  exact MeasurableSet.iUnion fun _ ↦ MeasurableSet.iUnion fun _ ↦ measurableSet_Ioc
 
 /-- **A route pays for its steps and for the rings that it hears.** -/
 theorem price_eq (a b : ℝ) (ω : Blocks) (ρ : Route) :
@@ -178,13 +178,13 @@ theorem price_eq (a b : ℝ) (ω : Blocks) (ρ : Route) :
       ∑ k : Fin ρ.n, ∑ j : Fin ((ρ.w k).1 + 1), rings (ω ((ρ.w k).2 j, ρ.m + k))
         (j / ((ρ.w k).1 + 1)) ((j + 1) / ((ρ.w k).1 + 1)) := by
     rw [times_eq, ← sum_ringsIn_eq_heard ρ.clock _ hd, Fintype.sum_sigma]
-    exact Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun j _ ↦
+    exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦
       (rings_eq_ringsIn _ _ _).symm
   have h3 : ((heard ρ.times (Finset.univ.image ρ.clock) ω : ℕ) : ℝ) =
       ∑ k : Fin ρ.n, ∑ j : Fin ((ρ.w k).1 + 1), (rings (ω ((ρ.w k).2 j, ρ.m + k))
         (j / ((ρ.w k).1 + 1)) ((j + 1) / ((ρ.w k).1 + 1)) : ℝ) := by
     rw [h2, Nat.cast_sum]
-    exact Finset.sum_congr rfl fun k _ ↦ Nat.cast_sum _ _
+    exact Finset.sum_congr rfl fun _ _ ↦ Nat.cast_sum _ _
   rw [h3]
   unfold price steps
   rw [h1]
@@ -201,7 +201,7 @@ theorem blockLaw_apart (a b : ℝ) {H H' : Route → Set ℝ} (hH : ∀ ρ, IsLo
       blockLaw {ω | ∃ ρ : Route, ρ.price a b ω ∈ H ρ} *
         blockLaw {ω | ∃ ρ : Route, ρ.price a b ω ∈ H' ρ} := by
   have hlow : ∀ {L : Route → Set ℝ}, (∀ ρ, IsLowerSet (L ρ)) →
-      ∀ ρ, IsLowerSet {n : ℕ | ρ.steps a b + n ∈ L ρ} := fun hL ρ n n' hle hn ↦
+      ∀ ρ, IsLowerSet {n : ℕ | ρ.steps a b + n ∈ L ρ} := fun hL ρ _ _ hle hn ↦
     hL ρ (add_le_add le_rfl (Nat.cast_le.2 hle)) hn
   have h := field_apart_le (fun _ : ℤ × ℕ ↦ volume.restrict (Ioc (0 : ℝ) 1))
     (K := fun ρ : Route ↦ ρ.times) (fun ρ e ↦ ρ.measurableSet_times e)
@@ -219,8 +219,8 @@ theorem blockLaw_apart_lt (a b : ℝ) (R R' : Set Route) (s s' : Route → ℝ) 
       blockLaw {ω | ∃ ρ ∈ R, ρ.price a b ω < s ρ} *
         blockLaw {ω | ∃ ρ ∈ R', ρ.price a b ω < s' ρ} := by
   refine le_trans (measure_mono ?_) (blockLaw_apart a b (H := fun ρ ↦ {p | ρ ∈ R ∧ p < s ρ})
-    (H' := fun ρ ↦ {p | ρ ∈ R' ∧ p < s' ρ}) (fun ρ p p' hle hp ↦ ⟨hp.1, hle.trans_lt hp.2⟩)
-    fun ρ p p' hle hp ↦ ⟨hp.1, hle.trans_lt hp.2⟩)
+    (H' := fun ρ ↦ {p | ρ ∈ R' ∧ p < s' ρ}) (fun _ _ _ hle hp ↦ ⟨hp.1, hle.trans_lt hp.2⟩)
+    fun _ _ _ hle hp ↦ ⟨hp.1, hle.trans_lt hp.2⟩)
   rintro ω ⟨ρ, hρ, ρ', hρ', h, h1, h2⟩
   exact ⟨ρ, ρ', h, ⟨hρ, h1⟩, hρ', h2⟩
 
@@ -231,8 +231,8 @@ theorem blockLaw_apart_le (a b : ℝ) (R R' : Set Route) (s s' : Route → ℝ) 
       blockLaw {ω | ∃ ρ ∈ R, ρ.price a b ω ≤ s ρ} *
         blockLaw {ω | ∃ ρ ∈ R', ρ.price a b ω ≤ s' ρ} := by
   refine le_trans (measure_mono ?_) (blockLaw_apart a b (H := fun ρ ↦ {p | ρ ∈ R ∧ p ≤ s ρ})
-    (H' := fun ρ ↦ {p | ρ ∈ R' ∧ p ≤ s' ρ}) (fun ρ p p' hle hp ↦ ⟨hp.1, hle.trans hp.2⟩)
-    fun ρ p p' hle hp ↦ ⟨hp.1, hle.trans hp.2⟩)
+    (H' := fun ρ ↦ {p | ρ ∈ R' ∧ p ≤ s' ρ}) (fun _ _ _ hle hp ↦ ⟨hp.1, hle.trans hp.2⟩)
+    fun _ _ _ hle hp ↦ ⟨hp.1, hle.trans hp.2⟩)
   rintro ω ⟨ρ, hρ, ρ', hρ', h, h1, h2⟩
   exact ⟨ρ, ρ', h, ⟨hρ, h1⟩, hρ', h2⟩
 

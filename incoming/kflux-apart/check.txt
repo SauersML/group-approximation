@@ -1,4 +1,4 @@
-# kflux-apart, 2026-12-18T07:45Z: The inequality of van den Berg and Kesten, and independent counts of a Poisson clock
+# kflux-apart, 2026-12-18T07:50Z: The inequality of van den Berg and Kesten, and independent counts of a Poisson clock
 GroupApproximation.KExclusion.Apart.Finite GroupApproximation.KExclusion.Forces.of_le GroupApproximation.KExclusion.measurePreserving_update GroupApproximation.KExclusion.measure_section_le GroupApproximation.KExclusion.measure_apart_le
 GroupApproximation.KExclusion.Apart.Infinite GroupApproximation.KExclusion.infinitePi_apart_le
 GroupApproximation.KExclusion.Apart.Counts GroupApproximation.KExclusion.more_induction GroupApproximation.KExclusion.eq_of_succ_mul GroupApproximation.KExclusion.succ_mul_measure_counts GroupApproximation.KExclusion.map_counts

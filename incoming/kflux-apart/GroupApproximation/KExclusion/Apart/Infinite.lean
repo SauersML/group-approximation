@@ -40,7 +40,7 @@ theorem isLowerSet_core [Preorder X] {A : Set (I → X)} (hA : IsLowerSet A) (F 
 
 theorem Forces.restrict {A : Set (I → X)} {F J : Finset I} [DecidableEq I] (hJ : J ⊆ F) {ω : I → X}
     (h : Forces A J ω) : Forces (core A F) (J.subtype (· ∈ F)) (F.restrict ω) :=
-  fun η hη ω' hω' => h ω' fun i hi =>
+  fun _ hη ω' hω' => h ω' fun i hi =>
     (hω' ⟨i, hJ hi⟩).trans (hη ⟨i, hJ hi⟩ (Finset.mem_subtype.2 hi))
 
 /-- **The inequality of van den Berg and Kesten for countably many independent coordinates.** -/

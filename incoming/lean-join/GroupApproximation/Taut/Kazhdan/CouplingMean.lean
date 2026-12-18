@@ -145,6 +145,7 @@ section Const
 
 variable (h : StrictCoupling L Q m Y D)
 
+omit [InnerProductSpace ℝ E] in
 include h in
 theorem memLp_const_onDom (v : E) : MemLp (fun _ : D => v) 2 (onDom m D) :=
   haveI := isFiniteMeasure_onDom h

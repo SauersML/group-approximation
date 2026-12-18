@@ -1,0 +1,2 @@
+# kcheap, 2026-12-18T07:50Z: K-exclusion: at most scales a path is thin
+GroupApproximation.KExclusion.Price.Thin GroupApproximation.KExclusion.Price.sum_bent_le GroupApproximation.KExclusion.Price.exists_thin_scales

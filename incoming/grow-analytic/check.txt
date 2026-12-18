@@ -1,0 +1,2 @@
+# grow-analytic, 2026-12-18T07:50Z: Growth, the analytic part: comments of Follow name the scale; only comments change
+GroupApproximation.Growth.Analytic.Follow GroupApproximation.Growth.Analytic.tendsto_of_small_along GroupApproximation.Growth.Rings.tendsto_sub_of_small_blend GroupApproximation.Growth.Rings.tendsto_sub_of_small_tests

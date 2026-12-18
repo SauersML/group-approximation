@@ -81,7 +81,7 @@ theorem ringsAt_once {i : ℤ} {t : ℝ≥0} : RingsAt (once A τ) i t ↔ A i �
     by_cases h1 : A i ∧ n = 0
     · have h2 : once A τ (i, n) = ⟨1, fun _ ↦ τ i⟩ := if_pos h1
       rw [h2] at h
-      obtain ⟨-, h3⟩ := h
+      obtain ⟨_, h3⟩ := h
       exact ⟨h1.1, (NNReal.coe_injective h3).symm⟩
     · have h2 : once A τ (i, n) = ⟨0, fun k ↦ k.elim0⟩ := if_neg h1
       rw [h2] at h
@@ -182,7 +182,7 @@ theorem runs_iff_once {c : ℝ≥0 → ℤ → ℕ} :
   constructor
   · intro h
     have before : ∀ s < 1 / 2, c s = fun _ ↦ 0 := fun s hs ↦ funext fun i ↦
-      (h.still i 0 s (zero_le _) fun r _ h1 h2 ↦
+      (h.still i 0 s zero_le fun r _ h1 h2 ↦
         (h1.trans_lt hs).ne (ringsAt_once.1 h2).2).trans (h.start i)
     have at_half : c (1 / 2) 0 = 1 := by
       have h1 := h.ring 0 (1 / 2) (ringsAt_once.2 ⟨rfl, rfl⟩)
@@ -199,7 +199,7 @@ theorem runs_iff_once {c : ℝ≥0 → ℤ → ℕ} :
         exact Eq.symm (moved_after rfl ht)
       · rw [before t (not_le.1 ht)]
         exact Eq.symm (moved_before (not_le.1 ht))
-    · have h1 := h.still i 0 t (zero_le _) fun r _ _ h2 ↦ hi (ringsAt_once.1 h2).1
+    · have h1 := h.still i 0 t zero_le fun r _ _ h2 ↦ hi (ringsAt_once.1 h2).1
       rw [h1, h.start i]
       exact (if_neg fun h2 ↦ hi h2.1).symm
   · rintro rfl
