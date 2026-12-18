@@ -385,6 +385,7 @@ noncomputable def realForm (S : Matrix ι ι R) (τ : R →ₗ[ℝ] ℝ) : Linea
       rw [hform, Matrix.mulVec_smul, dotProduct_smul, map_smul]
       rfl)
 
+omit [FiniteDimensional ℝ R] in
 theorem realForm_apply (S : Matrix ι ι R) (τ : R →ₗ[ℝ] ℝ) (x y : ι → R) :
     realForm S τ x y = τ (hform S x y) := rfl
 

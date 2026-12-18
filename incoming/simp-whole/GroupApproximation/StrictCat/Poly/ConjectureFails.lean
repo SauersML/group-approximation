@@ -1,0 +1,29 @@
+import GroupApproximation.StrictCat.Poly.AnyOrientals
+import GroupApproximation.StrictCat.Poly.OrientalsQuillen
+
+/-!
+# The general Simpson conjecture, as stated by S. Henry, is false
+
+`conjecture641IsFalse` proves `Conjecture641IsFalse`, the last definition in `Conjecture.lean`: for
+the orientals, in whatever way they are given, the inclusion of semi-simplicial sets into positive
+polygraphs is the left adjoint in a Quillen pair, but it is not a left Quillen equivalence.
+This is about S. Henry, *Regular polygraphs and the Simpson conjecture*, arXiv:1807.02627v1,
+Conjecture 6.4.1, first form. `Conjecture.lean` lists where the definitions differ from the print
+and what is cited.
+
+*Where the parts are.* `OrientalsExist.lean`: the orientals of the library satisfy the description
+in the statement. `OrientalsQuillen.lean`: for them the pair is a Quillen pair and no Quillen
+equivalence. `AnyOrientals.lean`: so it is for all functors that satisfy the description. The reason
+is in `PolyNotAnEquivalence.lean`: a Quillen equivalence would give a cup product of two classes of
+degree 3 that is strict, and there is none.
+-/
+
+set_option autoImplicit false
+
+namespace GeneralSimpson
+
+/-- **The general Simpson conjecture in the form of [H], Conjecture 6.4.1, is false.** -/
+theorem conjecture641IsFalse : Conjecture641IsFalse :=
+  conjecture641IsFalse_of isOrientals quillenPair_and_not_conjecture641
+
+end GeneralSimpson

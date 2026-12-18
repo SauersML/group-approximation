@@ -46,6 +46,7 @@ variable {μ : Measure X} [IsFiniteMeasure μ] {p : X → B} {κ : Kernel B X} [
 
 include h hp
 
+omit [IsFiniteMeasure μ] [IsMarkovKernel κ] in
 theorem measurePreserving_snd : MeasurePreserving Prod.snd (μ.map p ⊗ₘ κ) μ :=
   ⟨measurable_snd, by
     have hg : Measurable fun x : X => (p x, x) := hp.prodMk measurable_id

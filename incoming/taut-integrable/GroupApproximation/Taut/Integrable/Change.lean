@@ -68,6 +68,7 @@ theorem measurableSet_spread (S : Finset G) {A : Set X} (hA : MeasurableSet A) :
     MeasurableSet (spread S A) :=
   hA.union (MeasurableSet.biUnion S.countable_toSet fun s _ => measurable_const_smul s hA)
 
+omit [MeasurableConstSMul G X] in
 theorem measureReal_spread_le (S : Finset G) (μ : Measure X) [IsProbabilityMeasure μ]
     [SMulInvariantMeasure G X μ] {A : Set X} (hA : MeasurableSet A) :
     μ.real (spread S A) ≤ (S.card + 1) * μ.real A := by

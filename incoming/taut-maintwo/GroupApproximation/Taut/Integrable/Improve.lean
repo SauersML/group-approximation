@@ -95,7 +95,9 @@ omit [MeasurableConstSMul G X] [Countable H] in
 theorem scale_antitone (z : X → H) {j k : ℕ} (h : j ≤ k) :
     scale μ S T c z k ≤ scale μ S T c z j := by
   refine measureReal_mono fun x hx => ?_
-  exact lt_of_le_of_lt (pow_le_pow_right₀ one_le_two h) hx
+  have h1 : (2 : ℝ) ^ k < disp S T c z x := hx
+  have h2 : (2 : ℝ) ^ j ≤ 2 ^ k := pow_le_pow_right₀ one_le_two h
+  exact h2.trans_lt h1
 
 /-- At a tame scale the hypotheses of `IsNearlyFixed` hold. -/
 theorem integral_le_of_tame (hsys : IsSystem S T c) (hr : 0 ≤ r) {a κ : ℝ} (ha : 1 ≤ a)

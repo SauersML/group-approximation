@@ -212,7 +212,6 @@ theorem natural_degree_ne_zero (hN : 4 ≤ Module.finrank ℝ E) (hΓ : Isometri
         (integrable_minorBound (k := k) fun j hj => hSi j (by omega))
         fun p => minorNorm_roundTrip_le 𝓑 ha hSc s (by omega) p
     · refine ae_of_all _ fun p => ?_
-      change (frameDeriv 𝓗.L (roundTrip 𝓑 Φ S 0 p.1) p.2).det = 1
       rw [roundTrip_zero, frameDeriv_id, det_id]
     · exact ContinuousLinearMap.continuous_det.measurable.comp (measurable_frameDeriv
         (Q := fun ω => natural 𝓑 fun b => Φ (ω, b)) 𝓗.L_cont hFm fun ω =>

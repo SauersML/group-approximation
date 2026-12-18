@@ -25,6 +25,7 @@ variable {G Ω H₁ H₂ : Type*} [Group G] [Countable G]
   {m : Measure Ω} {μ₁ : Measure H₁} {μ₂ : Measure H₂} [SFinite m] [SFinite μ₁] [SFinite μ₂]
   [ErgodicSMul G Ω m] [SMulInvariantMeasure G H₁ μ₁] [SMulInvariantMeasure G H₂ μ₂]
 
+omit [Countable G] [SFinite m] [SFinite μ₂] in
 /-- One set of positive finite measure gives the value of the constant: if the signed number of
 preimages is almost everywhere equal to a constant depending on `ω`, then this constant does not
 depend on `ω`. -/
