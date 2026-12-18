@@ -2,7 +2,11 @@
 rg: 2
 id: crystal-with-rare-defects-controlled-at-every-length
 kind: claim
+root: true
 title: "In a cold crystal of particles held by stiff short springs, isolated clusters of defects of every size stay rare, with constants that do not depend on the size of the sample (open; attempts)"
+distinct_from:
+  two-pieces-of-one-crystal-can-be-joined-on-the-lattice: "That asks for a cheap way to remove one large dislocation line, by joining two shifted pieces of a crystal. This page asks that isolated clusters of any kind stay rare when all lengths occur together. The defects here are taken out by an exchange of insides, not by gluing."
+  insides-of-two-crystal-samples-can-be-exchanged: "That is the exchange step for one cluster, up to a length that depends on the stiffness. This page asks for all lengths and many clusters."
 ---
 
 **OPEN.** This page keeps a plan and the attempts that failed. Everything here was done by hand by AI agents. No complete proof exists.
@@ -39,10 +43,10 @@ Up to lengths `exp(cκw²)` one can work with springs that never leave the well,
 
 This gives an energy that is convex for all placements, sees shapes only, and agrees with the springs on every true sample. A bond outside the well becomes a factor `1 - 1(out)`, which is never large. No lattice and no reference placement is needed when clusters are removed scale by scale.
 
-Open in it:
+Every step of this plan has a written text, and several of these texts have not been read by anyone but their authors. Not settled:
 
-- **One bulk bound.** With the defects held in place, the integral is at most that of the perfect crystal, times `exp(-(half the elastic energy) + C Σ_d N_d d^τ)`, where `N_d` is the number of cubes of side `d` that meet the defects. Shown so far only for springs that are close to linear.
-- **The exchange of insides** for an energy that grows like the cube.
+- **One bulk bound.** With the defects held in place, the integral is at most that of the perfect crystal, times `exp(-(half the elastic energy) + C Σ_d N_d d^τ)`, where `N_d` is the number of cubes of side `d` that meet the defects. A text exists. Its longest sums were done for single bonds and only compared for cells.
+- **The exchange of insides** for an energy that grows like the cube. Written, not checked.
 - **Pieces of crystal in empty space:** the same with the outer surface held from the first scale to the last.
 
 ## Used
