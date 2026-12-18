@@ -93,18 +93,30 @@ theorem flipped_flipped (N : ℕ) (h : Front) : flipped N (flipped N h) = h := b
   · rw [flipped_tidy ht, flipped_tidy (tidy_turned N h), turned_turned ht]
   · rw [flipped_not ht, flipped_not ht]
 
-/-- **The sum over all fronts, upside down.** -/
-theorem sum_turned (f : Front → ℝ) : ∑' h, boxWeight N a b h * f h =
-    ∑' h, boxWeight N (-a) (-b) h * f (turned N h) := by
-  have h1 := (Function.Involutive.toPerm (flipped N) (flipped_flipped N)).tsum_eq
-    fun h ↦ boxWeight N a b h * f h
-  refine h1.symm.trans (tsum_congr fun h ↦ ?_)
-  have e : Function.Involutive.toPerm (flipped N) (flipped_flipped N) h = flipped N h := rfl
+/-- `flipped` as a permutation of the fronts. -/
+noncomputable def flipPerm (N : ℕ) : Equiv.Perm Front :=
+  Function.Involutive.toPerm (flipped N) (flipped_flipped N)
+
+theorem weight_flipPerm (f : Front → ℝ) (h : Front) :
+    boxWeight N a b (flipPerm N h) * f (flipPerm N h) =
+      boxWeight N (-a) (-b) h * f (turned N h) := by
+  have e : flipPerm N h = flipped N h := rfl
   rw [e]
   by_cases ht : Tidy N h
   · rw [flipped_tidy ht, boxWeight_turned a b ht]
   · rw [flipped_not ht, Front.boxWeight_of_not_tidy ht, Front.boxWeight_of_not_tidy ht, zero_mul,
       zero_mul]
+
+/-- **The sum over all fronts, upside down.** -/
+theorem sum_turned (f : Front → ℝ) : ∑' h, boxWeight N a b h * f h =
+    ∑' h, boxWeight N (-a) (-b) h * f (turned N h) :=
+  ((flipPerm N).tsum_eq fun h ↦ boxWeight N a b h * f h).symm.trans
+    (tsum_congr fun h ↦ weight_flipPerm f h)
+
+theorem summable_turned {f : Front → ℝ}
+    (hf : Summable fun h ↦ boxWeight N (-a) (-b) h * f (turned N h)) :
+    Summable fun h ↦ boxWeight N a b h * f h :=
+  (flipPerm N).summable_iff.1 (hf.congr fun h ↦ weight_flipPerm f h)
 
 /-! ### Both processes through one map -/
 

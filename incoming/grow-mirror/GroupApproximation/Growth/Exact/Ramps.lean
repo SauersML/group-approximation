@@ -255,47 +255,52 @@ theorem sum_loss_le {T₀ : ℝ} (hC : Converges) (hab : b ≤ a) (n : ℕ) :
 
 /-! ### Two places -/
 
+/-- **The means of two functions after a time.**  They differ by at most the mean of the distance,
+and the sum of that grows at the rate of the corner. -/
+theorem semi_diff {G' : Front → ℝ} (hC : Converges) (hr : InRange N a b c) (ht : 0 ≤ t)
+    (hG : Goes G) (hG' : Goes G') :
+    (∀ h, |(grow N m a b c 0).semi t G h - (grow N m a b c 0).semi t G' h| ≤
+      (grow N m a b c 0).semi t (fun h ↦ |G h - G' h|) h) ∧
+    HasSum (fun h ↦ boxWeight N a b h * (grow N m a b c 0).semi t (fun h ↦ |G h - G' h|) h)
+      (Real.exp (cornerRate a b * t) * ∑' h, boxWeight N a b h * |G h - G' h|) := by
+  have hc := hr.rate
+  have hc' : 0 ≤ 1 + c := by linarith
+  have bD : ∀ h, |G h - G' h| ≤ 1 := fun h ↦ abs_le.2
+    ⟨by linarith [hG.nonneg h, hG'.le_one h], by linarith [hG.le_one h, hG'.nonneg h]⟩
+  have sD : Summable fun h ↦ boxWeight N a b h * |(|G h - G' h|)| := by
+    refine (hG.diff (N := N) hG' hC hr.close).congr fun h ↦ ?_
+    rw [abs_abs]
+  have h1 : ∀ h, |(grow N m a b c 0).semi t G h - (grow N m a b c 0).semi t G' h| ≤
+      (grow N m a b c 0).semi t (fun h ↦ |G h - G' h|) h := fun h ↦ by
+    rw [← semi_sub hG.tame hG'.tame]
+    exact abs_semi_le_semi_abs (boxRule_nonneg hc' hc le_rfl) ht bD h
+  refine ⟨h1, ?_⟩
+  have h2 := (adjointRule N m a b (1 + c) c 0 t 0 (fun _ ↦ 0) (fun h ↦ |G h - G' h|) hr.size hc' hc
+    le_rfl ht (fun _ ↦ abs_zero.le) sD).1
+  have h3 : Summable fun h ↦
+      boxWeight N a b h * (grow N m a b c 0).semi t (fun h ↦ |G h - G' h|) h :=
+    h2.congr fun h ↦ by rw [abs_of_nonneg ((abs_nonneg _).trans (h1 h))]
+  have h4 := sum_boxWeight_semi (N := N) (m := m) (a := a) (b := b) (p := 1 + c) (q := c)
+    (k := 0) hr.size hc' hc le_rfl ht sD
+  have e : (1 + c - c) * cornerRate a b * t = cornerRate a b * t := by ring
+  rw [e] at h4
+  rw [← h4]
+  exact h3.hasSum
+
 /-- **For two functions at the end the losses differ by at most their mean distance.** -/
 theorem loss_sub_le {G' : Front → ℝ} (hC : Converges) (hr : InRange N a b c) (ht : 0 ≤ t)
     (hΦ : ∀ h, |Φ h| ≤ 1) (hG : Goes G) (hG' : Goes G') :
     loss N m a b c t Φ G - loss N m a b c t Φ G' ≤ 2 * (Real.exp (cornerRate a b * t) *
       ∑' h, boxWeight N a b h * |G h - G' h|) := by
+  obtain ⟨r1, r2⟩ := semi_diff (m := m) hC hr.zero ht hG hG'
+  obtain ⟨r3, r4⟩ := semi_diff (m := m) hC hr ht hG hG'
   obtain ⟨D, hD⟩ : ∃ D : Front → ℝ, D = fun h ↦ |G h - G' h| := ⟨_, rfl⟩
-  have bD : ∀ h, |G h - G' h| ≤ 1 := fun h ↦ abs_le.2
-    ⟨by linarith [hG.nonneg h, hG'.le_one h], by linarith [hG.le_one h, hG'.nonneg h]⟩
-  have sD : Summable fun h ↦ boxWeight N a b h * |D h| := by
-    refine (hG.diff (N := N) hG' hC hr.close).congr fun h ↦ ?_
-    rw [hD, abs_abs]
-  have row : ∀ q : ℝ, 0 ≤ q →
-      (∀ h, |(grow N m a b q 0).semi t G h - (grow N m a b q 0).semi t G' h| ≤
-        (grow N m a b q 0).semi t D h) ∧
-      HasSum (fun h ↦ boxWeight N a b h * (grow N m a b q 0).semi t D h)
-        (Real.exp (cornerRate a b * t) * ∑' h, boxWeight N a b h * D h) := by
-    intro q hq
-    have hq' : 0 ≤ 1 + q := by linarith
-    have h1 : ∀ h, |(grow N m a b q 0).semi t G h - (grow N m a b q 0).semi t G' h| ≤
-        (grow N m a b q 0).semi t D h := fun h ↦ by
-      rw [← semi_sub hG.tame hG'.tame, hD]
-      exact abs_semi_le_semi_abs (boxRule_nonneg hq' hq le_rfl) ht bD h
-    refine ⟨h1, ?_⟩
-    have h2 := (adjointRule N m a b (1 + q) q 0 t 0 (fun _ ↦ 0) D hr.size hq' hq le_rfl ht
-      (fun _ ↦ abs_zero.le) sD).1
-    have h3 : Summable fun h ↦ boxWeight N a b h * (grow N m a b q 0).semi t D h :=
-      h2.congr fun h ↦ by rw [abs_of_nonneg ((abs_nonneg _).trans (h1 h))]
-    have h4 := sum_boxWeight_semi (N := N) (m := m) (a := a) (b := b) (p := 1 + q) (q := q)
-      (k := 0) hr.size hq' hq le_rfl ht sD
-    have e : (1 + q - q) * cornerRate a b * t = cornerRate a b * t := by ring
-    rw [e] at h4
-    rw [← h4]
-    exact h3.hasSum
-  obtain ⟨r1, r2⟩ := row 0 le_rfl
-  obtain ⟨r3, r4⟩ := row c hr.rate
+  rw [← hD] at r1 r2 r3 r4
   have s1 := (summable_loss (m := m) hC hr ht hG hΦ).hasSum
   have s2 := (summable_loss (m := m) hC hr ht hG' hΦ).hasSum
   have h5 := hasSum_le (fun h ↦ ?_) (s1.sub s2) (r2.add r4)
   · unfold loss
     refine h5.trans (le_of_eq ?_)
-    rw [hD]
     ring
   · have w0 := weight_nonneg N a b h
     have h6 : Φ h * (lead N m a b c t G h - lead N m a b c t G' h) ≤
