@@ -8122,6 +8122,7 @@ import GroupApproximation.Taut.Lattice.Oriented
 import GroupApproximation.Taut.Lattice.Proper
 import GroupApproximation.Taut.Lattice.ShortVectors
 import GroupApproximation.Taut.Lattice.Statement
+import GroupApproximation.Taut.Lattice.Tensor
 import GroupApproximation.Taut.Lattice.Torsion
 import GroupApproximation.Taut.Lattice.Twist
 import GroupApproximation.Taut.Minors.Basic
@@ -8148,7 +8149,9 @@ import GroupApproximation.Taut.Plane.Algebra
 import GroupApproximation.Taut.Plane.Barycentre
 import GroupApproximation.Taut.Plane.Cayley
 import GroupApproximation.Taut.Plane.Frame
+import GroupApproximation.Taut.Plane.Hermitian
 import GroupApproximation.Taut.Plane.Isometry
+import GroupApproximation.Taut.Plane.Lattice
 import GroupApproximation.Taut.Plane.Motion
 import GroupApproximation.Taut.Plane.Siegel
 import GroupApproximation.Taut.Plane.Space
