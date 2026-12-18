@@ -38,6 +38,15 @@ Outside `[α_*, α^*]` there is a `w` for which the integral is negative. So `(�
 
 *Proof.* Let `p = 0`. Near 0 we have `P = Φ + Q` with `LQ = 0`, so `Q` is smooth there. Take `w` in `C_c^∞(R^3\{0})` with `∫Lw·Φw = -c < 0`, and `u_e` in `C_c^∞(Ω)` with `u_e = e` in a ball round 0. Add `n` copies `w(x/λ_i)` with disjoint supports in this ball, away from 0. The terms of first order in `w` are `∫w(x/λ_i)·LPe = 0`. Those of second order are `-c + λ_i∫Lw(y)·Q(λ_i y)w(y)dy = -c + O(λ_i)`. With `λ_i -> 0` the sum tends to `-∞` with `n`. ∎
 
+**A weight with a pole that is spread out.** *Let `α` be outside `[α_*, α^*]`. Let the compact set `S` lie in a closed ball `B` with centre `q` and radius `b`, let `ρ >= 0` be smooth with integral 1 and compact support outside `B`, and let `P(x)` be a matrix with `LP = ρ1` in `R^3\S` and `P -> 0` at infinity. Then `∫ Lu·Pu dx < 0` for some `u` in `C_c^∞(R^3\S)`.*
+
+*Proof.* Suppose the integral is never negative.
+
+1. Take `u = φ(x) cos(k·x) e` with `k ⊥ e` and `|k| -> ∞`. The leading term is `(|k|^2/2) ∫ φ^2 e·Pe`. So `e·P(x)e >= 0` for all `x` outside `S` and all `e`, and `tr P >= 0`.
+2. Let `P̄` be the mean of `R^{-1}P(q+Ry)R` over all rotations and reflections `R`, for `|y| > b`. The integral with `P̄` is not negative either, for `u` with support in `|y| > b`. `Φ*ρ - P` solves `LV = 0` outside `S` and tends to 0, so its mean is `fΦ(y) + gD^2(1/|y|)` with numbers `f`, `g`.
+3. `tr D^2(1/|y|) = 0`, and `tr Φ` is a constant times `1/|y|`. So for `|y| = s`, `s` slightly larger than `b`, `tr P̄` is this constant times `∫ρ(x)/|x-q| dx - f/s`. By 1 it is not negative. For `s -> b` this gives `f <= b∫ρ(x)/|x-q| dx < 1`.
+4. Outside a ball that contains the support of `ρ` we have `P̄ = (1-f)Φ + g'D^2(1/|y|)`. Take `w` in `C_c^∞(R^3\{0})` with `∫Lw·Φw < 0` and `u(y) = w(y/λ)`. The integral is `(1-f)∫Lw·Φw + O(λ^{-2})`, so it is negative for large `λ`. ∎
+
 ## 2. No held body turns the force more than a needle
 
 `cap S = min ∫|Dh|^2` over `h` with `h = 1` on `S` is the harmonic capacity (`4π` for the unit ball).
