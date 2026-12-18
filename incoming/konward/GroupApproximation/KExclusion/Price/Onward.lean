@@ -283,7 +283,7 @@ theorem FlatMoments.exists_union_le (hF : FlatMoments K p) {c : ℝ} (hc : 0 < c
 /-- An exponentially small number is smaller than every power. -/
 theorem exp_neg_le_div_pow {c x : ℝ} (hc : 0 < c) (hx : 0 < x) (A : ℕ) :
     Real.exp (-(c * x)) ≤ A.factorial / c ^ A / x ^ A := by
-  have h1 := Real.pow_div_factorial_le_exp (mul_pos hc hx).le A
+  have h1 := Real.pow_div_factorial_le_exp _ (mul_pos hc hx).le A
   have h2 : 0 < (A.factorial : ℝ) := Nat.cast_pos.2 A.factorial_pos
   have h3 : 0 < (c * x) ^ A := pow_pos (mul_pos hc hx) A
   rw [Real.exp_neg, div_div, ← mul_pow, ← inv_div]

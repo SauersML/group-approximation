@@ -130,14 +130,14 @@ theorem Way.exists_spots (w : Way) (u : ℕ) {l : List Spot}
     ∃ w' : Way, Way.spots w' u = l := by
   have hl : (Way.spots w u).length = w.1 + 1 := List.length_ofFn
   have hl' : l.length = w.1 + 1 := h.length_eq.symm.trans hl
-  refine ⟨⟨w.1, fun j ↦ (l.get ⟨j.1, hl'.symm ▸ j.2⟩).place⟩, ?_⟩
+  refine ⟨⟨w.1, fun j ↦ (l.get ⟨j.1, j.2.trans_eq hl'.symm⟩).place⟩, ?_⟩
   refine List.ext_getElem (List.length_ofFn.trans hl'.symm) fun i h1 h2 ↦ ?_
-  have hi : i < w.1 + 1 := hl' ▸ h2
-  have h3 : l.get ⟨i, h2⟩ =
-      Spot.put (l.get ⟨i, h2⟩).place ((Way.spots w u).get ⟨i, hl.symm ▸ hi⟩) := h.get _ h2
-  have h4 : (Way.spots w u).get ⟨i, hl.symm ▸ hi⟩ = ⟨w.2 ⟨i, hi⟩, u, w.1, ⟨i, hi⟩⟩ :=
-    List.get_ofFn _ _
-  have h5 : (Way.spots ⟨w.1, fun j ↦ (l.get ⟨j.1, hl'.symm ▸ j.2⟩).place⟩ u).get ⟨i, h1⟩ =
+  have hi : i < w.1 + 1 := h2.trans_eq hl'
+  have hi' : i < (Way.spots w u).length := hi.trans_eq hl.symm
+  have h3 : l.get ⟨i, h2⟩ = Spot.put (l.get ⟨i, h2⟩).place ((Way.spots w u).get ⟨i, hi'⟩) :=
+    h.get hi' h2
+  have h4 : (Way.spots w u).get ⟨i, hi'⟩ = ⟨w.2 ⟨i, hi⟩, u, w.1, ⟨i, hi⟩⟩ := List.get_ofFn _ _
+  have h5 : (Way.spots ⟨w.1, fun j ↦ (l.get ⟨j.1, j.2.trans_eq hl'.symm⟩).place⟩ u).get ⟨i, h1⟩ =
       ⟨(l.get ⟨i, h2⟩).place, u, w.1, ⟨i, hi⟩⟩ := List.get_ofFn _ _
   rw [h4] at h3
   exact h5.trans h3.symm
@@ -163,7 +163,7 @@ theorem price_one_le (ha : 0 ≤ a) (hb : 0 ≤ b) (ω : Blocks) (u : ℕ) (x y 
   rw [h]
   refine iInf_le_of_le x ?_
   rw [cost_zero, toll_self, ENNReal.ofReal_zero, zero_add]
-  exact iInf_le_of_le ⟨w, fun _ ↦ mem_univ _⟩ le_rfl
+  exact iInf_le_of_le ⟨w, fun _ ↦ trivial⟩ le_rfl
 
 /-- **Waiting instead of a part of the way.** In one unit of time, take a way over the spots `l₁`,
 `l₂`, `l₃`. Instead of the middle part one may wait at any place `v` and then go to any place `z`.
@@ -229,7 +229,7 @@ theorem Route.spots_eq (ρ : Route) : ρ.spots = runSpots ρ.m (List.ofFn ρ.w) 
       have h1 : (fun k : Fin n ↦ Way.spots (w k.succ) (m + (k.succ : ℕ))) =
           fun k : Fin n ↦ Way.spots (w k.succ) (m + 1 + k) := funext fun k ↦
         congrArg (Way.spots (w k.succ)) (show m + ((k.succ : Fin (n + 1)) : ℕ) = m + 1 + (k : ℕ) by
-          rw [Fin.val_succ]
+          have h2 := Fin.val_succ k
           omega)
       rw [List.ofFn_succ, List.ofFn_succ, List.flatten_cons, h1]
       exact congrArg (Way.spots (w 0) m ++ ·) (ih (m + 1) fun k ↦ w k.succ)
@@ -349,8 +349,10 @@ theorem price_le_of_far (ha : 0 ≤ a) (hb : 0 ≤ b) (ω : Blocks) {m k : ℕ} 
   have h4 := price_add_le ha hb exists_mem_univ ω (m + W₁.length + 1 + W₂.length) 1 W₃.length
     z v' y
   have h5 := price_le_runSpots ha hb ω v W₁ m x
-  have h6 := price_one_le_wait ha hb ω (l₃ := []) (by rw [h, List.append_nil]) v u u u
-  have h7 := price_one_le_wait ha hb ω (l₁ := []) (by rw [h', List.nil_append]) z v' z z
+  have g6 : Way.spots w (m + W₁.length) = l₁ ++ l₂ ++ [] := by rw [h, List.append_nil]
+  have g7 : Way.spots w' k = [] ++ l₂' ++ l₃ := by rw [h', List.nil_append]
+  have h6 := price_one_le_wait ha hb ω g6 v u u u
+  have h7 := price_one_le_wait ha hb ω g7 z v' z z
   have h8 := price_le_runSpots ha hb ω y W₃ (k + 1) v'
   rw [pathPrice_nil, toll_self] at h6 h7
   rw [← hk] at h3 h4

@@ -1,0 +1,12 @@
+# kflat, 2026-12-18T08:25Z: K-exclusion: ways to a flat end, and best ways are short
+GroupApproximation.KExclusion.Price.Defs GroupApproximation.KExclusion.Price.map_shift
+GroupApproximation.KExclusion.Price.Regions GroupApproximation.KExclusion.Price.iIndepFun_of_disjoint
+GroupApproximation.KExclusion.Price.Moments GroupApproximation.KExclusion.Price.integrable_exp_price
+GroupApproximation.KExclusion.Price.Near GroupApproximation.KExclusion.Price.price_near_eq
+GroupApproximation.KExclusion.Price.Tail GroupApproximation.KExclusion.Price.integral_abs_sub_pow_le
+GroupApproximation.KExclusion.Price.Link GroupApproximation.KExclusion.Price.HeightsArePrices
+GroupApproximation.KExclusion.Price.Heights GroupApproximation.KExclusion.Price.HeightsArePrices.price_tail
+GroupApproximation.KExclusion.SpeedEnds GroupApproximation.KExclusion.speed_le
+GroupApproximation.KExclusion.Price.Gap GroupApproximation.KExclusion.Price.exists_cone_of_corner
+GroupApproximation.KExclusion.Price.Contact GroupApproximation.KExclusion.Price.TypicalPrices
+GroupApproximation.KExclusion.Price.Flat GroupApproximation.KExclusion.Price.exists_best GroupApproximation.KExclusion.Price.best_of_exchange GroupApproximation.KExclusion.Price.FlatMoments.far_le GroupApproximation.KExclusion.Price.HeightsArePrices.shortWays

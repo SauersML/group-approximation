@@ -171,7 +171,6 @@ theorem one_variable [IsProbabilityMeasure μ] {g : S → ℝ} (hg : Measurable 
     intro c
     have h0 := lintegral_prod_swap (μ := μ) (ν := μ) fun p : S × S ↦ eexp (c * d p)
     refine Eq.trans (lintegral_congr fun p ↦ ?_) h0
-    change eexp (-(c * d p)) = eexp (c * d p.swap)
     refine congrArg eexp ?_
     rw [hd]
     change -(c * (g p.2 - g p.1)) = c * (g p.1 - g p.2)

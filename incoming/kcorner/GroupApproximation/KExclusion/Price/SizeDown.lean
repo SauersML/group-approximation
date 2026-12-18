@@ -245,7 +245,7 @@ theorem HeightsArePrices.rough_le {K : ℕ} (H : HeightsArePrices K p) (hr : Rou
   have hTN := hT₀ (T + n) (hTT.trans (Nat.le_add_right T n))
   rw [Nat.cast_add] at hT1 hTN
   have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-  have hTn : 0 ≤ T + n := add_nonneg hT hn0
+  have hTn : (0 : ℝ) ≤ T + n := add_nonneg hT hn0
   obtain ⟨Q₀, hQ₀⟩ : ∃ Q₀, Q₀ = ∫ ω, max (excess (K - p) p (speed K p) ω 0 n z 0) 0 ∂blockLaw :=
     ⟨_, rfl⟩
   obtain ⟨Q₁, hQ₁⟩ : ∃ Q₁, Q₁ = ∫ ω, max (excess (K - p) p (speed K p) ω 0 n z l) 0 ∂blockLaw :=

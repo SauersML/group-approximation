@@ -11,7 +11,9 @@ import Mathlib.Probability.Independence.Integration
 The price of the best way through `n` units of time differs from its mean by at least `s` with a
 probability of at most `C * exp (-(c * s ^ 2 / n))`, for `0 ≤ s ≤ n` (`price_tail`).  The constants
 `c > 0` and `C` depend neither on the prices `a`, `b` of the steps nor on the region in which the
-way may listen, nor on the two ends.
+way may listen, nor on the two ends.  The numbers `a` and `b` may have any sign.  If a step has a
+negative price, though, `price` is not the least price of a way any more, since costs below zero
+count as zero in each unit of time.
 
 *Proof.*  The clocks of one unit of time together are one variable, and the `n` units are
 independent.  Give one unit new clocks.  A nearly best way for the old clocks is a way for the new

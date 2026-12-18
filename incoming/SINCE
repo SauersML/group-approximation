@@ -7,16 +7,9 @@ taut-sharp 2026-12-17T21:48Z
 taut-kazhdan-identity 2026-12-18T03:31Z
 grow-imports 2026-12-18T07:20Z
 taut-mostow 2026-12-18T07:20Z
-neighbour-loops 2026-12-18T08:05Z
-klink 2026-12-18T08:05Z
-lean-join 2026-12-18T08:05Z
-kcorner 2026-12-18T08:10Z
-kclose 2026-12-18T08:10Z
-kcontact 2026-12-18T08:10Z
 price-em 2026-12-18T08:15Z
 kturn 2026-12-18T08:15Z
 grow-exact-order 2026-12-18T08:15Z
-taut-plane-lattice 2026-12-18T08:15Z
 kmean 2026-12-18T08:15Z
 kflux-pieces 2026-12-18T08:20Z
 kcheap 2026-12-18T08:20Z
@@ -24,3 +17,6 @@ kmonge 2026-12-18T08:20Z
 konward 2026-12-18T08:20Z
 kflux-facts 2026-12-18T08:20Z
 taut-fixed-lr 2026-12-18T08:20Z
+kflat 2026-12-18T08:25Z
+kcorner 2026-12-18T08:25Z
+kclose 2026-12-18T08:25Z
