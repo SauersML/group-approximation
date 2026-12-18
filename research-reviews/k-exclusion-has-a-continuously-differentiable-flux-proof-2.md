@@ -49,7 +49,7 @@ The quoted pages in this reading; the quotations from the literature that the se
 
 ## Names and versions on main
 
-- `k-exclusion-has-a-continuously-differentiable-flux`: sha256 `85dbec370a8048cb1c479ce0b42f05562d286caa10884de8354c3060f85745a1`
+- `k-exclusion-has-a-continuously-differentiable-flux`: sha256 `bf8fe833a2b1fe37be49deb2296c1f56c6c71e0e5a1dcabcfb695d76cf7919c6`
 - `k-exclusion-has-a-continuously-differentiable-flux-proof`: sha256 `b80afc695aab52b0c48381b60c17413cd9ed2fdebfee88a76cd01d2bcd493bf4`
 
 Later on 18 December 2026 two sentences about the proof were corrected on these pages, after another reader: the test with a made-up corner at `K = 1`, and where a percolation cone escapes. The squares in Section 4 have the side `3f` now. No step of the proof was changed. This reviewer has not read these lines.
@@ -57,3 +57,5 @@ Later on 18 December 2026 two sentences about the proof were corrected on these 
 After that one sentence on `k-exclusion-has-a-continuously-differentiable-flux` was changed: all four readers' reports are in this repository now.
 
 On 18 December 2026 pages named here got small changes: credits and exact places in the literature on the two pages about the flux of K-exclusion; wordings asked for by later readers on the page on roughness; five half sentences on the page on almost every density, one of which replaces a wrong reason in Section 4; one word on the page on the exponent; and, for the question about rings with one step out, a section on attempts. No theorem was changed. This reviewer has not read these lines, unless it says so above.
+
+On 18 December 2026 pages named here got small changes: credits on the pages about the flux and the exact order of K-exclusion; and a sentence saying that the short proof of strict concavity is now also proved in Lean. No theorem was changed. This reviewer has not read these lines, unless it says so above.

@@ -64,9 +64,11 @@ The checksums above are those of the versions that were read. The versions on ma
 
 ## Names and versions on main
 
-- `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `7686868147f07072e3ee442fd40fdc4865bd5b2e8f37f3830cc649a5cb57a35b`
+- `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `b762a4ace4bf6c10db8a9f95f6ad823fcad3c946d9e2d78919771f4066ad9184`
 - `every-density-of-k-exclusion-has-an-equilibrium-proof`: sha256 `a254be6a1ec5c08b0ffbe12a2e0379a174a5bec2d4724be8d589fe3811c8383c`
 
 Later on 17 December 2026 the sentences on readers at the top of the two claim pages and of the proof page `k-exclusion-has-a-strictly-concave-flux-proof` were changed, and that proof got two wordings that the review `k-exclusion-has-a-strictly-concave-flux-proof-2` had proposed: `k <= T^2` in Step 4, and the range of `λ` in Step 6. The reviewers have not compared the new versions.
 
 Late on 17 December 2026 the pages were changed again. `k-exclusion-has-a-strictly-concave-flux-proof` got a second, short proof of strict concavity as Part A; the proof that this review is about is Part B and is the same. In `every-density-of-k-exclusion-has-an-equilibrium-proof` Step 4 was replaced and Step 5 is new. The reviewers of the earlier versions have not compared these versions, unless a later review here says so.
+
+On 18 December 2026 pages named here got small changes: credits on the pages about the flux and the exact order of K-exclusion; and a sentence saying that the short proof of strict concavity is now also proved in Lean. No theorem was changed. This reviewer has not read these lines, unless it says so above.

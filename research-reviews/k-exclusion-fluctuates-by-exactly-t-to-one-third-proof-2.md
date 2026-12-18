@@ -18,5 +18,7 @@ PROVER: moon-growth
 
 ## Names and versions on main
 
-- `k-exclusion-fluctuates-by-exactly-t-to-one-third`: sha256 `3c72293be3f0e2f4546cf5aea2a83b503bd7d27ee6984d18e7d29be0a1eaa959`
+- `k-exclusion-fluctuates-by-exactly-t-to-one-third`: sha256 `45ced982abf493a22aba126b2797d720881b86463cb6d75fc86350a9a017b7a3`
 - `k-exclusion-fluctuates-by-exactly-t-to-one-third-proof`: sha256 `2c4aae9bfe74e7df4aba4b449c21c93d3827b0104bbd6afb2f61f913198e1a51`
+
+On 18 December 2026 pages named here got small changes: credits on the pages about the flux and the exact order of K-exclusion; and a sentence saying that the short proof of strict concavity is now also proved in Lean. No theorem was changed. This reviewer has not read these lines, unless it says so above.

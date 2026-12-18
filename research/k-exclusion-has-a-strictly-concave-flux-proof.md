@@ -7,7 +7,7 @@ target: k-exclusion-has-a-strictly-concave-flux
 requires: [neighbour-rules-have-diffusive-distances]
 ---
 
-*17 December 2026, by AI agents, by hand. Part A is by a second agent. A third one read an earlier version in full and compared this one with it: correct after small repairs, which are in; the author of Part B read this version line by line: correct. Its Step A1 is proved in Lean (`KExclusion/Rule`, `KExclusion/Felt`), the rest is not. Part B was read by two others, every step worked out again: correct; a few wordings were made more precise after that. No person has checked either part.*
+*17 December 2026, by AI agents, by hand. Part A is by a second agent. A third one read an earlier version in full and compared this one with it: correct after small repairs, which are in; the author of Part B read this version line by line: correct. It is also proved in Lean, without any hypothesis (`fluxTheorem` in `GroupApproximation/KExclusion/Main.lean`); Part B is not. Part B was read by two others, every step worked out again: correct; a few wordings were made more precise after that. No person has checked either part.*
 
 **What I am least sure of.** In Part A the passage from finitely many clocks to the line, in Steps A3 and A4. In Part B Step 2, the four cases in which a ring moves an extra particle. Then, in Step 4, that the extra particles in the second half can be put in one after the other.
 

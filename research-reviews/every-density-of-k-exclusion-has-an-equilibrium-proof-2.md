@@ -49,5 +49,7 @@ The sentences f and g, the shorter way h and the credit i are now in the text. T
 
 ## Names and versions on main
 
-- `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `7686868147f07072e3ee442fd40fdc4865bd5b2e8f37f3830cc649a5cb57a35b`
+- `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `b762a4ace4bf6c10db8a9f95f6ad823fcad3c946d9e2d78919771f4066ad9184`
 - `every-density-of-k-exclusion-has-an-equilibrium-proof`: sha256 `a254be6a1ec5c08b0ffbe12a2e0379a174a5bec2d4724be8d589fe3811c8383c`
+
+On 18 December 2026 pages named here got small changes: credits on the pages about the flux and the exact order of K-exclusion; and a sentence saying that the short proof of strict concavity is now also proved in Lean. No theorem was changed. This reviewer has not read these lines, unless it says so above.

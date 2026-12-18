@@ -72,9 +72,9 @@ After this reading one sentence in the first paragraph of each of the two claim 
 
 ## Names and versions on main
 
-- `k-exclusion-has-a-strictly-concave-flux`: sha256 `6e35b413bd63c9ef4f4d27bb656a80d0867e375fe069d9bb1eee768174ab8bdc`
-- `k-exclusion-has-a-strictly-concave-flux-proof`: sha256 `599a74fad6577ad02171e13552ae84b5e98ac86715fd2da31921ccd97e3deb27`
-- `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `7686868147f07072e3ee442fd40fdc4865bd5b2e8f37f3830cc649a5cb57a35b`
+- `k-exclusion-has-a-strictly-concave-flux`: sha256 `6e6a2cac89286c52b421e772b38fbd54d5efa133b0e881d5e3755feeb518188d`
+- `k-exclusion-has-a-strictly-concave-flux-proof`: sha256 `f57ef389a31d64c3d14cc4b90dbb5137f322794dab6594e95e29daff8ceb67fe`
+- `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `b762a4ace4bf6c10db8a9f95f6ad823fcad3c946d9e2d78919771f4066ad9184`
 - `every-density-of-k-exclusion-has-an-equilibrium-proof`: sha256 `a254be6a1ec5c08b0ffbe12a2e0379a174a5bec2d4724be8d589fe3811c8383c`
 
 Later on 17 December 2026 the sentences on readers at the top of the two claim pages and of the proof page `k-exclusion-has-a-strictly-concave-flux-proof` were changed, and that proof got two wordings that the review `k-exclusion-has-a-strictly-concave-flux-proof-2` had proposed: `k <= T^2` in Step 4, and the range of `λ` in Step 6. The reviewers have not compared the new versions.
@@ -84,3 +84,5 @@ Late on 17 December 2026 the pages were changed again. `k-exclusion-has-a-strict
 On 18 December 2026 single lines were changed on pages about K-exclusion and growing edges, because `k-exclusion-has-a-continuously-differentiable-flux` shows that the flux of one-way K-exclusion has no corner. No theorem and no proof on these pages was changed; `k-exclusion-would-be-quiet-at-a-corner` got one more remark. This reviewer has not read these lines.
 
 On 18 December 2026 pages named here got small changes: credits and exact places in the literature on the two pages about the flux of K-exclusion; wordings asked for by later readers on the page on roughness; five half sentences on the page on almost every density, one of which replaces a wrong reason in Section 4; one word on the page on the exponent; and, for the question about rings with one step out, a section on attempts. No theorem was changed. This reviewer has not read these lines, unless it says so above.
+
+On 18 December 2026 pages named here got small changes: credits on the pages about the flux and the exact order of K-exclusion; and a sentence saying that the short proof of strict concavity is now also proved in Lean. No theorem was changed. This reviewer has not read these lines, unless it says so above.
