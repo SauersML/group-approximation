@@ -178,8 +178,7 @@ theorem ring_heights {N : ℕ} [NeZero N] (he : Even N) {φ : ℤ → ℝ} (h0 :
   have hM' : N = 2 * M := by omega
   refine hasSum_swap (f := fun (v : ℤ) (h : RingHeight N) ↦ if h.1 0 = v then φ v else 0)
     (fun v h ↦ ?_) (fun v ↦ ?_) (hs.mul_left (shapes N)) fun h ↦ ?_
-  · change 0 ≤ if h.1 0 = v then φ v else 0
-    split_ifs
+  · split_ifs
     · exact h0 v
     · exact le_rfl
   · have fin : {h : RingHeight N | h.1 0 = v}.Finite :=

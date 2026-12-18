@@ -191,7 +191,8 @@ theorem exists_graph_coupling (hι : Function.Injective ι) (hκ : Function.Inje
     intro F hF h
     haveI := hfin F hF h
     exact (MeasurePreserving.id μ).prod (measurePreserving_subtype_coe hF)
-  refine ⟨((univ : Set G) ×ˢ F₂ : Set (G × G)), inferInstance, hDm.standardBorel, quotAct hD,
+  letI qact : MulAction (G × G) ((univ : Set G) ×ˢ F₂ : Set (G × G)) := quotAct hD
+  refine ⟨((univ : Set G) ×ˢ F₂ : Set (G × G)), inferInstance, hDm.standardBorel, qact,
     (μ.prod μ).comap (↑), rep hD, ⟨?_, fun g => map_quotAct hD hM hDm g, ?_, ?_, ?_⟩, hrq,
     fun g z => ?_, fun c z => ?_, fun d => ⟨d, rep_coe hD d⟩, fun F hF hFc => ?_⟩
   · -- the action is measurable
