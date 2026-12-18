@@ -165,8 +165,8 @@ theorem mem_later (h0 : ∀ p ∈ l, 0 ≤ p.2) : ∀ s, ∀ q ∈ later
     · obtain ⟨A, hA, rfl⟩ := List.mem_map.1 h3
       obtain ⟨x, rfl⟩ := mem_steps hA
       exact ⟨x, 0, le_rfl, by linarith, by rw [zero_mul, add_zero]⟩
-    · obtain ⟨q', hq', rfl⟩ := List.mem_map.1 h3
-      obtain ⟨x, v, v0, v1, rfl⟩ := ih h2 (s + p.2) q' hq'
+    · obtain ⟨r, hr, rfl⟩ := List.mem_map.1 h3
+      obtain ⟨x, v, v0, v1, rfl⟩ := ih h2 (s + p.2) r hr
       refine ⟨x, p.2 + v, by linarith, by linarith, ?_⟩
       rw [add_mul p.2 v, ← add_assoc s]
 
@@ -474,6 +474,7 @@ theorem agree_zero [Nonempty S] (hO : Falls) (hT : TestRises) (hC : Converges) (
     linarith
   rw [e1] at g1 g2
   have g4 := g3.trans e2
+  dsimp only
   rw [← hsite]
   rw [abs_le] at g1 g2 g4 ⊢
   exact ⟨by linarith [g1.1, g2.2, g4.1], by linarith [g1.2, g2.1, g4.2]⟩

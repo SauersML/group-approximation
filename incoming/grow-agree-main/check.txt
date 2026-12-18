@@ -1,0 +1,2 @@
+# grow-agree-main, 2026-12-18T01:03Z: Growth: exclusion processes with different parameters agree on the large scale, without a hypothesis
+GroupApproximation.Growth.Exact.Main GroupApproximation.Growth.exclusions_agree
