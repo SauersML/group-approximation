@@ -1,7 +1,0 @@
-# grow-quiet, 2026-12-17T21:42Z: Random growth: independence of the rings, long runs of touched sites, tails of the block
-GroupApproximation.Growth.Quiet.Words GroupApproximation.Growth.Quiet.splitting
-GroupApproximation.Growth.Quiet.Marked GroupApproximation.Growth.Quiet.ringProb_all_le
-GroupApproximation.Growth.Quiet.Runs GroupApproximation.Growth.Quiet.longRuns
-GroupApproximation.Growth.Quiet.TailSum GroupApproximation.Growth.Quiet.tendsto_tailBound
-GroupApproximation.Growth.Quiet.SmallTail GroupApproximation.Growth.Quiet.smallTail_line
-GroupApproximation.Growth.Quiet.Box GroupApproximation.Growth.Quiet.exists_shortTime GroupApproximation.Growth.Quiet.smallTail_box GroupApproximation.Growth.Quiet.ringProb_end_le

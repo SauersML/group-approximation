@@ -1,2 +1,0 @@
-# grow-law-corner, 2026-12-17T20:14Z: Growth: weights in the start of a corner
-GroupApproximation.Growth.Law.CornerWeights GroupApproximation.Growth.Law.weightsAgree

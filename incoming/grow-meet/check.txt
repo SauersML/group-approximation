@@ -1,2 +1,0 @@
-# grow-meet, 2026-12-18T01:07Z: Growth: exclusion processes with different parameters agree, with a weight in the start
-GroupApproximation.Growth.Exact.Weights GroupApproximation.Growth.Exact.hasSum_meet GroupApproximation.Growth.Exact.weightsMeet_of

@@ -1,5 +1,0 @@
-# grow-valley, 2026-12-18T00:27Z: Growth: the mean height of an exclusion process is supermodular in the heights of the start
-GroupApproximation.Growth.Exact.Valley GroupApproximation.Growth.Exact.staysValley GroupApproximation.Growth.Exact.meanHeightValley
-GroupApproximation.Growth.Exact.ValleyEnds GroupApproximation.Growth.Exact.Valley.edge
-GroupApproximation.Growth.Exact.Arcs GroupApproximation.Growth.Exact.harris GroupApproximation.Growth.Exact.sum_resp_mul_le
-GroupApproximation.Growth.Exact.Rises GroupApproximation.Growth.Exact.meanHeight_rises

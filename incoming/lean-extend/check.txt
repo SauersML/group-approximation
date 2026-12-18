@@ -1,3 +1,0 @@
-# lean-extend, 2026-12-18T01:48Z: Functors out of a polygraph, and completing squares of polygraphs
-GroupApproximation.StrictCat.Poly.Extend Simpson.NUCat.IsPolygraph.hom_ext Simpson.NUCat.IsPolygraph.exists_hom Simpson.NUCat.IsPolygraph.exists_lift Simpson.NUCat.IsPolygraph.lift_unique Simpson.NUCat.IsPolygraph.existsUnique_polyOf Simpson.NUCat.polyMap_comp_polyTo
-GroupApproximation.StrictCat.Poly.Squares Simpson.Polygraph.AcyclicFib.exists_square Simpson.Polygraph.acyclicFib_pull
