@@ -52,5 +52,7 @@ One wish, for the next change of the proof page: `every-density-of-k-exclusion-h
 
 ## Names and versions on main
 
-- `k-exclusion-exact-order-or-no-order-at-all`: sha256 `ef7c59880251bd117e7dc955979fe6aa07e1cdf3382507a168395ec2bcfbc628`
+- `k-exclusion-exact-order-or-no-order-at-all`: sha256 `aa6b77bb477eb39a914e75f74d387215a78e5da2bd1ed3961811ee9094abce9f`
 - `k-exclusion-exact-order-or-no-order-at-all-proof`: sha256 `d780bfe7c471247b5476373ebdce802d7cbb002af4d6031f98f6abc41c61a9c3`
+
+Later on 18 December 2026 one sentence was added on the claim page: a pointer to `k-exclusion-is-loud-at-all-times-at-a-dense-set`, on fixed densities at all large times. No theorem and no step was changed. This reviewer has not read the new sentence.

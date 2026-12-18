@@ -28,7 +28,7 @@ title: "K-exclusion with jumps in one direction: either the current has a varian
 ## What it says, and what it does not
 
 * The second case would be strange, but it isn't excluded. For `2 <= K < ∞` no density with `f'' != 0` is known.
-* In the second case even the exponent would be open at a fixed density. At almost every density the variance is of smaller order than `T^(2/3)`; how much smaller isn't known. For the typical densities in the sense of Baire nothing is said about the exponent either. What remains is part 1 of `k-exclusion-fluctuates-with-exponent-one-third`, where the density may move with `T`.
+* In the second case even the exponent would be open at a fixed density. At almost every density the variance is of smaller order than `T^(2/3)`; how much smaller isn't known. For the typical densities in the sense of Baire nothing is said about the exponent either. What remains is part 1 of `k-exclusion-fluctuates-with-exponent-one-third`, where the density may move with `T`. Later (18 December 2026), at fixed densities: at a dense set of them the variance is of at least the order `T^(2/3)` at all large times, `k-exclusion-is-loud-at-all-times-at-a-dense-set`.
 * No limit law.
 
 ## Credit
