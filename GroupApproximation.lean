@@ -8251,8 +8251,10 @@ import GroupApproximation.KExclusion.Line.Path
 import GroupApproximation.KExclusion.Main
 import GroupApproximation.KExclusion.Means
 import GroupApproximation.KExclusion.Noise
+import GroupApproximation.KExclusion.Noisy.Fare
 import GroupApproximation.KExclusion.Noisy.Fresh
 import GroupApproximation.KExclusion.Noisy.Gain
+import GroupApproximation.KExclusion.Noisy.Meet
 import GroupApproximation.KExclusion.Noisy.Strip
 import GroupApproximation.KExclusion.Numbers.Fronts
 import GroupApproximation.KExclusion.Numbers.Loops
@@ -8274,11 +8276,13 @@ import GroupApproximation.KExclusion.Price.Link
 import GroupApproximation.KExclusion.Price.Moments
 import GroupApproximation.KExclusion.Price.Near
 import GroupApproximation.KExclusion.Price.Nearly
+import GroupApproximation.KExclusion.Price.Rates
 import GroupApproximation.KExclusion.Price.Regions
 import GroupApproximation.KExclusion.Price.RoughRows
 import GroupApproximation.KExclusion.Price.Rule
 import GroupApproximation.KExclusion.Price.Scale
 import GroupApproximation.KExclusion.Price.SizeUp
+import GroupApproximation.KExclusion.Price.Starts
 import GroupApproximation.KExclusion.Price.Sums
 import GroupApproximation.KExclusion.Price.Tail
 import GroupApproximation.KExclusion.Price.Units
