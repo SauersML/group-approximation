@@ -111,7 +111,7 @@ example {G X : Type*} [Group G] [MeasurableSpace X] (μ : Measure X) (k : ℕ) {
   | add φ ψ _ _ h1 h2 => rw [Pi.add_apply, Pi.add_apply, h1, h2]
   | mul φ ψ _ _ h1 h2 => rw [Pi.mul_apply, Pi.mul_apply, h1, h2]
 
-/-- The larger algebra contains the translates of a correlation from both sides. -/
+/-- The two-sided algebra contains the translates of a correlation from both sides. -/
 example {G X : Type*} [Group G] [MeasurableSpace X] (μ : Measure X) (k : ℕ) (T : ℕ → G → X → X)
     (f : ℕ → X → ℝ) (hf : ∀ j, MemLp (f j) ∞ μ) (a b : G) :
     (fun g => correlation μ k T f (a * g * b)) ∈ twoSidedAlgebra ℝ μ k T :=

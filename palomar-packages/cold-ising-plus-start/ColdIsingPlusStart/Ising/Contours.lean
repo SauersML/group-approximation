@@ -452,7 +452,8 @@ theorem sum_far (hd : 2 ≤ d) {η : Site d → ZMod 2} {Λ : Finset (Site d)} (
   · have hcard : (bdry V).card = ∑ A ∈ parts near (bdry V), A.card := by
       have h₁ : ((parts near (bdry V)).biUnion id).card = ∑ A ∈ parts near (bdry V), A.card := by
         refine Finset.card_biUnion fun A hA B hB hne ↦ Finset.disjoint_left.2 fun b hb hb' ↦ ?_
-        exact parts_apart near_symm hA hB hne b hb b hb' (hr b)
+        exact parts_apart near_symm (Finset.mem_coe.1 hA) (Finset.mem_coe.1 hB) hne b hb b
+          hb' (hr b)
       rwa [biUnion_parts near_symm] at h₁
     change Real.exp (-β * (bdry V).card) =
       ∏ Γ ∈ parts near (bdry V), Real.exp (-β * (Γ.card : ℝ))

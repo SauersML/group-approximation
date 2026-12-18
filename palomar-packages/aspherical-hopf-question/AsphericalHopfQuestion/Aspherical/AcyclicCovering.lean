@@ -582,6 +582,108 @@ theorem exists_cone_motion {K : Set (Circle × Metric.sphere (0 : V) 1)} [Compac
     · exact (if_pos hu).trans (high₀ (k, (u, 1)) (edgeStretch_top u))
     · exact (if_neg hu).trans (high₁ (k, (u, 1)) (edgeStretch_top u))
 
+/-! ## 6. The paths over the circle and their motion
+
+The two families are definitions of their own, and `proj` and `run` are computed for each of them.
+So two members are compared by their points and paths, one after the other.  Comparing them as a
+whole by `rfl` would unfold the exponential function. -/
+
+/-- The point over the circle that belongs to a point `z` and to `(δ, p)`: it is
+`(z · exp (i δ), p)`. -/
+def pointAt (z : Circle) (q : ℝ × (V × ℝ)) : Circle × (V × ℝ) := (z * Circle.exp q.1, q.2)
+
+theorem pointAt_zero (z : Circle) (p : V × ℝ) : pointAt z (0, p) = (z, p) := by
+  show (z * Circle.exp 0, p) = (z, p)
+  rw [Circle.exp_zero, mul_one]
+
+theorem continuous_pointAt {X : Type} [TopologicalSpace X] {β : X → Circle}
+    {q : X → ℝ × (V × ℝ)} (hβ : Continuous β) (hq : Continuous q) :
+    Continuous fun x => pointAt (β x) (q x) := by
+  have c : Continuous fun x => β x * Circle.exp (q x).1 :=
+    hβ.mul (Circle.exp.continuous.comp (continuous_fst.comp hq))
+  exact c.prodMk (continuous_snd.comp hq)
+
+theorem pointAt_congr {K : Set (Circle × Metric.sphere (0 : V) 1)} (z : Circle)
+    {q q' : ℝ × (V × ℝ)} (e : q = q') (h : pointAt z q ∈ suspension K)
+    (h' : pointAt z q' ∈ suspension K) :
+    (⟨pointAt z q, h⟩ : suspension K) = ⟨pointAt z q', h'⟩ :=
+  Subtype.ext (congrArg (pointAt z) e)
+
+/-- A continuous family of paths from the lower to the upper apexes.  The path of `x` lies over the
+points `β x · exp (i δ)`, where `δ` is the first coordinate of `q (x, s)`. -/
+def pointPaths {K : Set (Circle × Metric.sphere (0 : V) 1)} {X : Type} [TopologicalSpace X]
+    (β : C(X, Circle)) (q : X × I → ℝ × (V × ℝ)) (hq : Continuous q)
+    (h : ∀ x : X × I, pointAt (β x.1) (q x) ∈ suspension K)
+    (h₀ : ∀ x, q (x, 0) = (0, (0, -1))) (h₁ : ∀ x, q (x, 1) = (0, (0, 1))) :
+    C(X, PathsOver (lowerApex K) (upperApex K)) :=
+  family (a := lowerApex K) (b := upperApex K) β (fun x => ⟨pointAt (β x.1) (q x), h x⟩)
+    ((continuous_pointAt (β := fun x : X × I => β x.1) (β.continuous.comp continuous_fst)
+      hq).subtype_mk h)
+    (fun x => Subtype.ext ((congrArg (pointAt (β x)) (h₀ x)).trans (pointAt_zero (β x) (0, -1))))
+    fun x => Subtype.ext ((congrArg (pointAt (β x)) (h₁ x)).trans (pointAt_zero (β x) (0, 1)))
+
+section Motion
+
+variable {K : Set (Circle × Metric.sphere (0 : V) 1)}
+  (g₁ : C(Circle × I, ℝ × (V × ℝ))) (h₁ : ∀ x : Circle × I, pointAt x.1 (g₁ x) ∈ suspension K)
+  (h₁₀ : ∀ z, g₁ (z, 0) = (0, (0, -1))) (h₁₁ : ∀ z, g₁ (z, 1) = (0, (0, 1)))
+  (g : C(K × (I × I), ℝ × (V × ℝ)))
+  (hg : ∀ x : K × (I × I), pointAt (toCircle K x.1) (g x) ∈ suspension K)
+  (hg₂ : ∀ k u, g (k, (u, 0)) = (0, (0, -1))) (hg₃ : ∀ k u, g (k, (u, 1)) = (0, (0, 1)))
+
+/-- The paths of the points of the circle. -/
+def circlePaths : C(Circle, PathsOver (lowerApex K) (upperApex K)) :=
+  pointPaths (ContinuousMap.id Circle) (fun x => g₁ x) g₁.continuous h₁ h₁₀ h₁₁
+
+theorem proj_circlePaths (z : Circle) :
+    proj (lowerApex K) (upperApex K) (circlePaths g₁ h₁ h₁₀ h₁₁ z) = z := rfl
+
+theorem run_circlePaths (z : Circle) (s : I) :
+    run (circlePaths g₁ h₁ h₁₀ h₁₁ z) s =
+      (⟨pointAt z (g₁ (z, s)), h₁ (z, s)⟩ : suspension K) := rfl
+
+/-- The paths of the points of `K`, at the time `u` of the motion. -/
+def conePaths : C(I × K, PathsOver (lowerApex K) (upperApex K)) :=
+  pointPaths ((toCircle K).comp ⟨Prod.snd, continuous_snd⟩)
+    (fun x : (I × K) × I => g (x.1.2, (x.1.1, x.2)))
+    (g.continuous.comp ((continuous_snd.comp continuous_fst).prodMk
+      ((continuous_fst.comp continuous_fst).prodMk continuous_snd)))
+    (fun x => hg (x.1.2, (x.1.1, x.2))) (fun x => hg₂ x.2 x.1) fun x => hg₃ x.2 x.1
+
+theorem proj_conePaths (u : I) (k : K) :
+    proj (lowerApex K) (upperApex K) (conePaths g hg hg₂ hg₃ (u, k)) = toCircle K k := rfl
+
+theorem run_conePaths (u : I) (k : K) (s : I) :
+    run (conePaths g hg hg₂ hg₃ (u, k)) s =
+      (⟨pointAt (toCircle K k) (g (k, (u, s))), hg (k, (u, s))⟩ : suspension K) := rfl
+
+theorem coneCylinder_fst (k : K) (s : I) :
+    (coneCylinder K (k, s) : Circle × (V × ℝ)).1 = toCircle K k := rfl
+
+theorem mk_snd_eq {A B : Type} {a : A} {p : A × B} (h : p.1 = a) : (a, p.2) = p :=
+  Prod.ext h.symm rfl
+
+/-- At the time `0` the paths over `K` are the vertical ones. -/
+theorem run_conePaths_zero
+    (hg₀ : ∀ k s, g (k, (0, s)) = (0, (coneCylinder K (k, s) : Circle × (V × ℝ)).2))
+    (k : K) (s : I) : run (conePaths g hg hg₂ hg₃ (0, k)) s = coneCylinder K (k, s) := by
+  refine (run_conePaths g hg hg₂ hg₃ 0 k s).trans (Subtype.ext ?_)
+  exact ((congrArg (pointAt (toCircle K k)) (hg₀ k s)).trans
+    (pointAt_zero (toCircle K k) (coneCylinder K (k, s) : Circle × (V × ℝ)).2)).trans
+      (mk_snd_eq (coneCylinder_fst k s))
+
+/-- At the time `1` the path of a point of `K` depends on its point of the circle only. -/
+theorem conePaths_one (hg₁ : ∀ k s, g (k, (1, s)) = g₁ (toCircle K k, s)) (k : K) :
+    conePaths g hg hg₂ hg₃ (1, k) = circlePaths g₁ h₁ h₁₀ h₁₁ (toCircle K k) := by
+  refine PathsOver.ext ?_ fun s => ?_
+  · exact (proj_conePaths g hg hg₂ hg₃ 1 k).trans
+      (proj_circlePaths g₁ h₁ h₁₀ h₁₁ (toCircle K k)).symm
+  · exact ((run_conePaths g hg hg₂ hg₃ 1 k s).trans
+      (pointAt_congr (toCircle K k) (hg₁ k s) (hg (k, (1, s))) (h₁ (toCircle K k, s)))).trans
+        (run_circlePaths g₁ h₁ h₁₀ h₁₁ (toCircle K k) s).symm
+
+end Motion
+
 /-- The paths from the lower to the upper apexes, and the motion of the vertical paths over `K` to
 these paths. -/
 theorem exists_motion {K : Set (Circle × Metric.sphere (0 : V) 1)} [CompactSpace K]
@@ -594,55 +696,13 @@ theorem exists_motion {K : Set (Circle × Metric.sphere (0 : V) 1)} [CompactSpac
           ∀ u k, proj (lowerApex K) (upperApex K) (Ψ (u, k)) = toCircle K k := by
   obtain ⟨g₁, h₁, h₁₀, h₁₁⟩ := exists_apex_paths hT
   obtain ⟨g, hg, hg₀, hg₁, hg₂, hg₃⟩ := exists_cone_motion hR hT g₁ h₁ h₁₀ h₁₁
-  have low : ∀ z : Circle, (z * Circle.exp 0, ((0 : V), (-1 : ℝ))) = (z, ((0 : V), (-1 : ℝ))) :=
-    fun z => by rw [Circle.exp_zero, mul_one]
-  have high : ∀ z : Circle, (z * Circle.exp 0, ((0 : V), (1 : ℝ))) = (z, ((0 : V), (1 : ℝ))) :=
-    fun z => by rw [Circle.exp_zero, mul_one]
-  -- the paths over the circle
-  let P₁ : Circle × I → suspension K := fun x => ⟨(x.1 * Circle.exp (g₁ x).1, (g₁ x).2), h₁ x⟩
-  have cP₁ : Continuous P₁ := by
-    have c₁ : Continuous fun x : Circle × I => x.1 * Circle.exp (g₁ x).1 :=
-      continuous_fst.mul (Circle.exp.continuous.comp (continuous_fst.comp g₁.continuous))
-    exact (c₁.prodMk (continuous_snd.comp g₁.continuous)).subtype_mk h₁
-  let G : C(Circle, PathsOver (lowerApex K) (upperApex K)) :=
-    family (a := lowerApex K) (b := upperApex K) (ContinuousMap.id Circle) P₁ cP₁
-      (fun z => Subtype.ext ((congrArg (fun q : ℝ × (V × ℝ) => (z * Circle.exp q.1, q.2))
-        (h₁₀ z)).trans (low z)))
-      fun z => Subtype.ext ((congrArg (fun q : ℝ × (V × ℝ) => (z * Circle.exp q.1, q.2))
-        (h₁₁ z)).trans (high z))
-  -- the paths over `K`
-  let P₂ : (I × K) × I → suspension K := fun x =>
-    ⟨(toCircle K x.1.2 * Circle.exp (g (x.1.2, (x.1.1, x.2))).1, (g (x.1.2, (x.1.1, x.2))).2),
-      hg (x.1.2, (x.1.1, x.2))⟩
-  have cP₂ : Continuous P₂ := by
-    have c₀ : Continuous fun x : (I × K) × I => g (x.1.2, (x.1.1, x.2)) :=
-      g.continuous.comp ((continuous_snd.comp continuous_fst).prodMk
-        ((continuous_fst.comp continuous_fst).prodMk continuous_snd))
-    have c₁ : Continuous fun x : (I × K) × I =>
-        toCircle K x.1.2 * Circle.exp (g (x.1.2, (x.1.1, x.2))).1 :=
-      ((toCircle K).continuous.comp (continuous_snd.comp continuous_fst)).mul
-        (Circle.exp.continuous.comp (continuous_fst.comp c₀))
-    exact (c₁.prodMk (continuous_snd.comp c₀)).subtype_mk _
-  let Ψ : C(I × K, PathsOver (lowerApex K) (upperApex K)) :=
-    family (a := lowerApex K) (b := upperApex K) ((toCircle K).comp ⟨Prod.snd, continuous_snd⟩)
-      P₂ cP₂
-      (fun x => Subtype.ext ((congrArg
-        (fun q : ℝ × (V × ℝ) => (toCircle K x.2 * Circle.exp q.1, q.2)) (hg₂ x.2 x.1)).trans
-          (low (toCircle K x.2))))
-      fun x => Subtype.ext ((congrArg
-        (fun q : ℝ × (V × ℝ) => (toCircle K x.2 * Circle.exp q.1, q.2)) (hg₃ x.2 x.1)).trans
-          (high (toCircle K x.2)))
-  refine ⟨G, Ψ, fun _ => rfl, fun k s => ?_, fun k => ?_, fun _ _ => rfl⟩
-  · refine Subtype.ext ((congrArg
-      (fun q : ℝ × (V × ℝ) => (toCircle K k * Circle.exp q.1, q.2)) (hg₀ k s)).trans ?_)
-    show (toCircle K k * Circle.exp 0, (coneCylinder K (k, s) : Circle × (V × ℝ)).2) =
-      (coneCylinder K (k, s) : Circle × (V × ℝ))
-    rw [Circle.exp_zero, mul_one]
-    exact Prod.ext rfl rfl
-  · exact PathsOver.ext rfl fun s => Subtype.ext (congrArg
-      (fun q : ℝ × (V × ℝ) => (toCircle K k * Circle.exp q.1, q.2)) (hg₁ k s))
+  have h₁' : ∀ x : Circle × I, pointAt x.1 (g₁ x) ∈ suspension K := h₁
+  have hg' : ∀ x : K × (I × I), pointAt (toCircle K x.1) (g x) ∈ suspension K := hg
+  exact ⟨circlePaths g₁ h₁' h₁₀ h₁₁, conePaths g hg' hg₂ hg₃,
+    proj_circlePaths g₁ h₁' h₁₀ h₁₁, run_conePaths_zero g hg' hg₂ hg₃ hg₀,
+    conePaths_one g₁ h₁' h₁₀ h₁₁ g hg' hg₂ hg₃ hg₁, proj_conePaths g hg' hg₂ hg₃⟩
 
-/-! ## 6. The theorems -/
+/-! ## 7. The theorems -/
 
 /-- If the infinite cyclic covering of `K` is path connected and has no homology in positive
 degrees, then the covering of the double mapping cylinder of `K → Circle` is weakly contractible. -/
