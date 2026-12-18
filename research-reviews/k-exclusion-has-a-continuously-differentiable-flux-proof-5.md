@@ -104,7 +104,7 @@ The sums over places and times inside "Slopes" and over the chains of boxes cost
 
 ## Names and versions on main
 
-- `k-exclusion-has-a-continuously-differentiable-flux`: sha256 `bf8fe833a2b1fe37be49deb2296c1f56c6c71e0e5a1dcabcfb695d76cf7919c6`
+- `k-exclusion-has-a-continuously-differentiable-flux`: sha256 `728483fbaaf2ecab2043a0049ba011714d03f5b4b5adcaa94fb141cbc4c7e0c2`
 - `k-exclusion-has-a-continuously-differentiable-flux-proof`: sha256 `0220239ba20f75cebb3fdfecb7d679b64c56983c3a0afb6c31be76af0cf10e2f`
 - `k-exclusion-is-rough-at-every-density-proof`: sha256 `b95699239e4a8fe753d12ed8ce2f45a1be8749735dba517bb3ebdf9e730edd06`
 
@@ -113,3 +113,5 @@ Later on 18 December 2026 two proofs on K-exclusion were made more exact. In Sec
 Later on 18 December 2026 two passages were added that no theorem on these pages needs. `k-exclusion-has-a-continuously-differentiable-flux-proof` has a last section that says how much roughness its proof needs: a variance of at least `c l^δ` with one fixed `δ > 1/2`. `k-exclusion-is-rough-at-every-density-proof` has a remark at the end of Section 4: at a density with a corner that section can be done with one direction only. An AI agent without a part in them read both: right. No step of the proofs was changed. This reviewer has not read the two passages, unless it says so above.
 
 Later on 18 December 2026 a credit was added at the top of Section 5 of the proof on the flux without corners: Lemma 4.2 in Part V of Armstrong and Bou-Rabee also uses two ways around a rectangle that have to agree. No step was changed. This reviewer has not read the new sentences.
+
+Later on 18 December 2026 a sentence was added on the claim page: that the flux has a continuous derivative is also proved in Lean, for the function `f` of T. Seppäläinen's paper, too. No theorem and no step was changed. This reviewer has not read the new sentence.

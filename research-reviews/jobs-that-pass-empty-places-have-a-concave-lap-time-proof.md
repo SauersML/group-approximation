@@ -47,7 +47,9 @@ The proofs on the quoted pages, among them the cases `m = 2`, `m = 3` and large 
 
 ## Names and versions on main
 
-- `jobs-that-pass-empty-places-have-a-concave-lap-time`: sha256 `d5a5b1eeddbac9a5644bc65c685add6f9e983f8fe97bcf98fba07337282ce3be`
+- `jobs-that-pass-empty-places-have-a-concave-lap-time`: sha256 `561c20a0b662b95ee90e32e2736482be578ef6e07128caa38337374923b390c8`
 - `jobs-that-pass-empty-places-have-a-concave-lap-time-proof`: sha256 `9d96ebab85a2890f6a755ea4e69147339af8c79741ce2255cd8b5004ce770572`
 
 Later on 18 December 2026 four lines of the claim page were changed: what is said about this reading, two sources for the arrival theorem and a corrigendum, and what J. G. Shanthikumar and D. D. Yao prove. No statement and no number was changed. This reviewer read the version ed527451c3ec named above and has not read the new lines.
+
+After that one more line of the claim page was changed on 18 December 2026: where earlier work was searched for, that what is in print is about the throughput, and an example in which the lap time is convex. No statement and no number was changed. This reviewer has not read the new line.
