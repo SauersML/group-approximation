@@ -154,8 +154,8 @@ def snd (p : D.P) (b : (D.shape p).B) : ZMod 2 :=
 
 end StrictCup
 
-/-- Proved as `transfer_of_hasNerveMap`: on every finite diagram the cup product of the two classes
-vanishes, because of the strict cocycle `q`. -/
+/-- Proved as `transfer_of_hasNerveMap`, from `hasNerveMap`: on every finite diagram the cup product
+of the two classes vanishes, because of the strict cocycle `q`. -/
 def Transfer : Prop :=
   ∀ (S : StrictCup) (D : Diagram S.E) (x y : ∀ k, (Fin (k + 1) → D.P) → ZMod 2),
     (∃ u, D.Represents 3 (S.fst D) x u) → (∃ u, D.Represents 3 (S.snd D) y u) → D.CupZero x y

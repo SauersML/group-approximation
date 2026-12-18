@@ -22,9 +22,10 @@ always share one state, and so do the places of `b2`, `b4`. A state is at rest (
 * two lists `ml`, `wl` with at most one arrow, the chains `m` and `w` of the cup product.
 
 The flag `b` exchanges the two bars, and with them the two columns: `b = false` belongs to `A`,
-`b = true` to `B`. The only place where strictness enters is `gens` of `rr false` and `rr true`:
-they are two ways to paste the same arrow `AB`. All statements about the cells are finite checks;
-they are made in `BarChecks`.
+`b = true` to `B`. The cells `rr false` and `rr true` are two ways to paste the same arrow `AB`;
+that they agree is where strictness is used. All statements about the cells are finite checks: those
+on the boundary are made in `BarNumbers`, those on the pastings in `BarChecks`, and the value of the
+cup product in `BarCertificate`.
 -/
 
 namespace Simpson

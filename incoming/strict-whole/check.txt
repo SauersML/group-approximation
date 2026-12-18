@@ -1,4 +1,4 @@
-# strict-whole, 2026-12-18T00:43Z: The nerve of strict infinity-categories without identities is not an equivalence
+# strict-whole, 2026-12-18T00:49Z: The nerve of strict infinity-categories without identities is not an equivalence
 GroupApproximation.StrictCat.EM Simpson.EM Simpson.EM.value_glue
 GroupApproximation.StrictCat.EMPath Simpson.EMPath.exists_fills Simpson.EM.diag
 GroupApproximation.StrictCat.EMFibrant Simpson.EM_fibrant
@@ -29,7 +29,7 @@ GroupApproximation.SemiSimplicial.Columns Simpson.Columns.exists_eq_sum Simpson.
 GroupApproximation.SemiSimplicial.ChainCup Simpson.Chains.exists_cup_eq
 GroupApproximation.StrictCat.DiagramColumns Simpson.Diagram.Represents.exists_eq Simpson.Diagram.Represents.exists_eq_of_zero
 GroupApproximation.StrictCat.Transfer Simpson.transfer_of_hasNerveMap
-GroupApproximation.StrictCat.Fresh Simpson.Glob.acyclic Simpson.Glob.acyclic_of_fresh
+GroupApproximation.StrictCat.Fresh Simpson.Glob.acyclic
 GroupApproximation.StrictCat.OfCells Simpson.CellTable.push_eq Simpson.CellTable.cellCertificate_of_table
 GroupApproximation.StrictCat.Glob Simpson.Glob.good Simpson.Glob.exists_map
 GroupApproximation.StrictCat.Arrows Simpson.Part.exists_chMap
