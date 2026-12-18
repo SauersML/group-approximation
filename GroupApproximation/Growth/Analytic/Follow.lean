@@ -11,12 +11,13 @@ and one filter.  No limit has to exist, only differences go to zero.
 * `Analytic.tendsto_of_small_along`: functions of `k` that are analytic and bounded near `[0, 1]`
   and converge to `a` for small `k` converge to `a` for all `k` in `[0, 1]`.  This is Vitali's
   theorem and the identity theorem.
-* `Rings.tendsto_sub_of_small_blend`: if the correlation of the mixture `(1 - k) A + k B` differs
-  from some numbers `b i` by something that goes to zero for small `k`, then it does so for `k = 1`.
+* `Rings.tendsto_sub_of_small_blend`: if `c i` times the correlation of the mixture
+  `(1 - k) A + k B` differs from some numbers `b i` by something that goes to zero for small `k`,
+  then it does so for `k = 1`.
 * `Rings.tendsto_sub_of_small_tests`: let `R` be a third rule.  If for small `k` the values of `J`
-  for the mixture and for `R` differ by something that goes to zero, for all choices of the
-  increasing test functions, then the correlations of `B` and of `R` differ by something that goes
-  to zero.
+  for the mixture and for `R`, times `c i`, differ by something that goes to zero, for all choices
+  of the test functions, then the correlations of `B` and of `R`, times `c i`, differ by something
+  that goes to zero.  In the use the test functions are increasing.
 -/
 
 set_option autoImplicit false
@@ -60,8 +61,8 @@ open Sign (Bdd Factor J)
 /-- **From a small part of a rule to the whole rule**, along any filter.  For each `i` there are two
 rules `A i` and `B i` on the states `Ω i` with the energy bounds of `tendsto_of_small_blend`, where
 the constants do not depend on `i`.  For late `i` the correlations are bounded.  If for all `k` in
-some interval `[0, k₁]` the correlation of the mixture minus `b i` goes to zero, then it does so for
-all `k` in `[0, 1]`.  For `k = 1` the mixture is the rule `B i`. -/
+some interval `[0, k₁]` the number `c i` times the correlation of the mixture, minus `b i`, goes to
+zero, then it does so for all `k` in `[0, 1]`.  For `k = 1` the mixture is the rule `B i`. -/
 theorem tendsto_sub_of_small_blend {ι : Type*} {l : Filter ι} [l.NeBot] {Ω E E' K K' : ι → Type*}
     [∀ i, Fintype (E i)] [∀ i, Fintype (E' i)] [∀ i, Fintype (K i)] [∀ i, Fintype (K' i)]
     {A : ∀ i, Rings (Ω i) (E i)} {A' : ∀ i, Rings (Ω i) (E' i)} {B : ∀ i, Rings (Ω i) (K i)}
@@ -161,10 +162,11 @@ theorem mul_list_sum_sub {κ : Type*} (c : ℝ) (u v : κ → ℝ) (s : List κ)
     rw [← ih]
     ring
 
-/-- **If the comparison of increasing test functions closes for small `k`, the two rules have the
-same correlations in the limit.**  `A i`, `B i` and `R i` are rules with nonnegative rates; `A i`
-and `B i` have the energy bounds of `tendsto_of_small_blend`.  The test functions at the times are
-the differences `H - H'` and those in the list `L`, the last one is `G - G'`.
+/-- **If the comparison closes for small `k` and all choices of the test functions, the two rules
+have the same correlations in the limit.**  `A i`, `B i` and `R i` are rules with nonnegative
+rates; `A i` and `B i` have the energy bounds of `tendsto_of_small_blend`.  The test functions at
+the times are the differences `H - H'` and those in the list `L`, the last one is `G - G'`.  In the
+use all of them are differences of increasing functions.
 
 * `ha`, `haR`: the generators send the reference function `a` to a summable function.
 * `ht`, `hL0`: the times are at least `0`, and the differences in the list `L` are at most `1`.

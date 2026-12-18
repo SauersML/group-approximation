@@ -17,11 +17,11 @@ rate compares with the saving.
 
 `rate a b n y (typical a b n y - x * n) ≤ β * (x * n)`.
 
-So a small saving is much cheaper than one would think: a tilt of the clocks by a small amount
-everywhere would only give a rate of the order of the saving itself.  Two properties of `typical`
+So the rate of a small saving is small compared with the saving itself.  Two properties of `typical`
 are used, `Roomy` and `Smooth`.  The first one says that rings matter, and the second one that the
 typical price for each unit of time is a differentiable function of the direction, uniformly.  Both
-are true for directions in the cone at a corner of the flux, as the typical price is linear there.
+are true for directions in the cone at a corner of the flux (`HeightsArePrices.roomy` and
+`Level.smooth` in `KExclusion/Price/Inside`), as the typical price is linear there.
 
 *Proof.*
 * Take a nearly best way at the time `n`.  By `exists_good_channel` it can be assumed to stay in a
