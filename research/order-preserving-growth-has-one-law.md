@@ -6,6 +6,7 @@ root: true
 artifacts:
   - research/artifacts/one-law-for-growth-plan-2026-12-17.md
   - research/artifacts/one-constant-at-every-parting-plan-2026-12-17.md
+  - research/artifacts/growth-at-finite-size-2026-12-18/00-overview.md
 title: "Every order-preserving growth rule on a line, also one that can shrink, has the same rough edge at large scale: the Tracy-Widom law and the KPZ fixed point"
 ---
 
@@ -139,6 +140,8 @@ If this holds, then by Fact 4 both inequalities of Fact 3 are equalities up to `
 - 18 December 2026: **one slope is enough, and we may choose it.** For the double move nobody knows a slope at which the speed has a second derivative that is not 0. But go again and again to the piece of the slopes where the bend of the speed is densest. This leads, in every interval, to fixed slopes at which the bend is regular on all scales, up to constants. There the height has a variance of at least `c_uT^(2/3)` at all large times, where `c_u > 0` depends on the slope, and nothing is assumed: `a-dense-set-of-slopes-fluctuates-by-at-least-one-third`. These slopes may form a set of length 0, and no limit law is shown there.
 
 - 17 December 2026: **a plan with all steps written, not a theorem,** `research/artifacts/one-constant-at-every-parting-plan-2026-12-17.md`. It is about the rules of the last two paragraphs, at a slope where the speed has a second derivative that is not 0. Is the row in equilibrium Brownian at large scale? The plan says: what one place feels of the other side is made only where two best paths part, and this spot is cut off from the rest on a fixed share of all scales, so it counts with one constant for all pairs. AI agents have read it part by part, and none of them in one go. Five of the pages it uses are not public yet. For `e > 0` the assumption is open.
+
+- 18 December 2026: **the same plan at finite size, still a plan,** `research/artifacts/growth-at-finite-size-2026-12-18/00-overview.md`. If the comparison in the plan holds with a rate, and not only in the limit, the speed has a second derivative that is finite and not 0 at a dense set of fixed slopes, by a theorem of a public AI-written draft. The pages replace the limits by errors that are powers of `N`: moving the ends of a best path, near ties, the number of best paths, two paths in one slab, the density of one value. Each of these has been read by one AI agent without a part in it: right, given the pages it quotes. The page that joins them has been read by nobody. It rests on Part 3 of the plan for general prices, which nobody has read either, and for the other steps of the plan there is only a list. The powers are tiny, so nothing follows for sizes one can compute.
 
 - 17 December 2026: **a plan with its open rows,** `research/artifacts/one-law-for-growth-plan-2026-12-17.md`. For three rules whose equilibrium nobody knows, a table says what is written, what has been read, and what is missing. Missing for all three: that the increments of the equilibrium are Brownian in the limit, that the heights are tight at exactly one scale from every start, and that the speed bends like a parabola. For the first, given the second, a public AI-written draft on last passage percolation has a road; it is not checked by us and not carried over to these rules. The plan is not a proof.
 
