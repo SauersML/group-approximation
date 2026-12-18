@@ -6433,13 +6433,16 @@ import GroupApproximation.Growth.Quiet.TailSum
 import GroupApproximation.Growth.Quiet.Words
 import GroupApproximation.Growth.Rings.Adjoint
 import GroupApproximation.Growth.Rings.BoxAdjoint
+import GroupApproximation.Growth.Rings.Covariance
 import GroupApproximation.Growth.Rings.Defs
 import GroupApproximation.Growth.Rings.Lists
 import GroupApproximation.Growth.Rings.Main
 import GroupApproximation.Growth.Rings.Moves
+import GroupApproximation.Growth.Rings.Moving
 import GroupApproximation.Growth.Rings.Order
 import GroupApproximation.Growth.Rings.Rising
 import GroupApproximation.Growth.Rings.Semigroup
+import GroupApproximation.Growth.Rings.Together
 import GroupApproximation.Growth.Rings.Window
 import GroupApproximation.Growth.Sign.Box
 import GroupApproximation.Growth.Sign.Classes
@@ -8155,6 +8158,7 @@ import GroupApproximation.BooneHigman.Statement.API
 import GroupApproximation.BooneHigman.Statement.ModelTests
 import GroupApproximation.BooneHigmanLinear.CharZero.ElementaryFactor
 import GroupApproximation.KExclusion.Felt
+import GroupApproximation.KExclusion.Influence
 import GroupApproximation.KExclusion.Line.Boxes
 import GroupApproximation.KExclusion.Line.Exists
 import GroupApproximation.KExclusion.Line.Path
