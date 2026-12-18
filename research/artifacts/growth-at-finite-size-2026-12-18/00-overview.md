@@ -63,7 +63,7 @@ In the plan most limits only give a constant, and that costs nothing. At six pla
 | [D] | `one-value-has-a-bounded-density-chosen-slope` | one agent: right |
 | [M] | `the-start-is-forgotten-chosen-slope` | agent 1: right |
 | [G] | Part 3 of the plan for general prices | **nobody** |
-| for p1 to p3 only | `separation-and-ties-parabola` ([S]), `values-from-a-point-parabola`, `one-value-has-a-bounded-density-parabola`, `three-uniform-steps` | each by at least one agent: right |
+| for p1 to p3; [S] also for 03 | `separation-and-ties-parabola` ([S]), `values-from-a-point-parabola`, `one-value-has-a-bounded-density-parabola`, `three-uniform-steps` | each by at least one agent: right |
 
 ## How small the powers are
 The powers of `N` are tiny. For `m = γ = 1` the last error on page 05 is `h^(-C)N^(-x)` with `x` about `10^(-10)`; for `m = 5/4`, `γ = 1/10` it is about `10^(-14)`. Such a power beats `h^(-C) = exp(C(log N)^(1/2))` only when `log N` is above about `10^19` or `10^27`. **So nothing follows for sizes that one can compute.** For a statement about `N -> ∞` this does no harm. And `γ` is only known to be positive, so for `e > 0` the powers can't be given as numbers at all.
