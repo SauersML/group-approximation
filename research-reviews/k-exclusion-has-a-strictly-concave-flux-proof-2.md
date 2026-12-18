@@ -72,9 +72,11 @@ After this reading one sentence in the first paragraph of each of the two claim 
 
 ## Names and versions on main
 
-- `k-exclusion-has-a-strictly-concave-flux`: sha256 `483987b8924c9979124849b7d3ae57c421dbac2b61fb72a304977a185dd63022`
-- `k-exclusion-has-a-strictly-concave-flux-proof`: sha256 `becfb0dad586c05fd7e019151c2506f002c8129c3d7e1ac899bb21e33dfd5e99`
-- `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `c34494955e200395c0fe178a56a2fdf124d0278f5b9211f3db35e5dd7eb2b7c0`
-- `every-density-of-k-exclusion-has-an-equilibrium-proof`: sha256 `83bad38bb1d955135a1f189d3d830a1fc424858818bddfbc32116c2df44f244c`
+- `k-exclusion-has-a-strictly-concave-flux`: sha256 `80896a98aa0f3775283803f0edfba7487e52063655cd0ddea9dc0a802c4dd28e`
+- `k-exclusion-has-a-strictly-concave-flux-proof`: sha256 `599a74fad6577ad02171e13552ae84b5e98ac86715fd2da31921ccd97e3deb27`
+- `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `7686868147f07072e3ee442fd40fdc4865bd5b2e8f37f3830cc649a5cb57a35b`
+- `every-density-of-k-exclusion-has-an-equilibrium-proof`: sha256 `a254be6a1ec5c08b0ffbe12a2e0379a174a5bec2d4724be8d589fe3811c8383c`
 
 Later on 17 December 2026 the sentences on readers at the top of the two claim pages and of the proof page `k-exclusion-has-a-strictly-concave-flux-proof` were changed, and that proof got two wordings that the review `k-exclusion-has-a-strictly-concave-flux-proof-2` had proposed: `k <= T^2` in Step 4, and the range of `λ` in Step 6. The reviewers have not compared the new versions.
+
+Late on 17 December 2026 the pages were changed again. `k-exclusion-has-a-strictly-concave-flux-proof` got a second, short proof of strict concavity as Part A; the proof that this review is about is Part B and is the same. In `every-density-of-k-exclusion-has-an-equilibrium-proof` Step 4 was replaced and Step 5 is new. The reviewers of the earlier versions have not compared these versions, unless a later review here says so.

@@ -26,13 +26,15 @@ An *equilibrium* is a law on `{0,...,K}^Z` that is invariant under the dynamics 
 
 ## Theorem
 
-*For every `ρ` in `[0,K]` there is exactly one equilibrium `ν^ρ` with density `ρ` in almost every realization. It is ergodic under shifts. With `C = 4(ρ+1)^2 + 8(ρ+1)`, for all `k >= 1` and `|s| <= 1/(6(ρ+1))`,*
+*For every `ρ` in `[0,K]` there is exactly one equilibrium `ν^ρ` with density `ρ` in almost every realization. With `C = 4(ρ+1)^2 + 8(ρ+1)`, for all `k >= 1` and `|s| <= 1/(6(ρ+1))`,*
 
 `E exp( s (η(1) + ... + η(k) - ρk) ) <= exp( C s^2 k )` *under* `ν^ρ`.
 
-*It is the limit of the time averages of the law of the process that starts from evenly spread particles,* `η(i) = floor(ρi + θ) - floor(ρ(i-1) + θ)`, `θ` *uniform in* `[0,1)`.
+*It is a function of the clocks of the past: if the process runs in equilibrium since time `-∞`, the clocks before time 0 determine the row at time 0. So `ν^ρ` is ergodic and mixing of every order under shifts.*
 
-*That there is at most one is known* (Bahadoran, Guiol, Ravishankar, Saada). *What is added is that there is one, for rates without a product law, the bound, and the ergodicity. For existence alone their structure theorem is not needed: the lemma on numbers and compactness are enough.*
+*For `0 < ρ < K`, from every start that is ergodic under shifts and has the density `ρ`, the law of the row converges to `ν^ρ`.*
+
+*That there is at most one is known* (Bahadoran, Guiol, Ravishankar, Saada). *The convergence is known for K-exclusion, also with jumps of bounded length, at every density that has an equilibrium: T. Seppäläinen, book draft of 2008, Theorem 7.1, after ideas of M. Ekhaus and L. Gray; there, too, that `ν^ρ` is ergodic. What is added is that there is one, for rates without a product law, the bound, that it is a function of the past, and the convergence for the other rates. (For the last two we made two short web searches only, which found no earlier statement.) For existence alone their structure theorem is not needed: the lemma on numbers and compactness are enough.*
 
 ## What follows
 
@@ -43,7 +45,7 @@ An *equilibrium* is a law on `{0,...,K}^Z` that is invariant under the dynamics 
 ## What it does not say
 
 * Nothing about jumps to places farther away, or about rates that depend on the place. The lemma on distances needs neighbours and a homogeneous row.
-* No formula for `ν^ρ`, and no lower bound for the particle numbers.
+* No formula for `ν^ρ`, and no lower bound for the particle numbers. For K-exclusion with jumps in one direction there is one on `k-exclusion-is-rough-at-every-density`.
 * Nothing about laws that are invariant under the dynamics but not under shifts, such as blocking measures.
 
 ## Where the question stands in print
@@ -54,9 +56,9 @@ An *equilibrium* is a law on `{0,...,K}^Z` that is invariant under the dynamics 
 * The same paper, page 24, on asymmetric K-exclusion: it "does not have explicit invariant measures".
 * T. Seppäläinen, *Second class particles as microscopic characteristics in totally asymmetric nearest-neighbor K-exclusion processes*, arXiv:math/0009040, Section 2.1, pages 5 and 6, for `2 <= K < ∞` and jumps in one direction: "the existence of spatially ergodic invariant measures for all densities has not been proved".
 * M. Balázs, R. Bowen, *Product blocking measures and a particle system proof of the Jacobi triple product*, arXiv:1606.00639, Section 4.2, say the same for asymmetric K-exclusion.
-* H. Ekhaus and L. Gray, *Convergence to equilibrium and a strong law for the motion of restricted interfaces* (1994), was never published. We have not seen it. Later authors credit ideas to it; by its title it is close to this page.
+* M. Ekhaus and L. Gray, *Convergence to equilibrium and a strong law for the motion of restricted interfaces* (1994), was never published. We have not seen it. Later authors credit ideas to it; by its title it is close to this page.
 * With random rates at the places the answer is the opposite: there the flux can have a flat piece around `K/2`, for every finite `K` (Y. Shmalo, *A flux plateau for site-disordered finite-capacity exclusion*, Zenodo 24199732, 2026; for `K = 1` C. Bahadoran and T. Bodineau, arXiv:1602.06718; proofs not checked by us).
 
 *Searched so far* (17 December 2026, two separate searches): arXiv lists by word and author, DataCite, Semantic Scholar, Crossref, OpenCitations, the titles on hexagonmath.org, GitHub, and the web. Citing works were judged by their titles. **We found no earlier proof.** MathOverflow and OpenAlex are still to come; if something turns up there, this page is changed.
 
-**Credit.** The lemma is `neighbour-rules-have-diffusive-distances`. Its idea, to move a profile into its translate and to read off a sign, comes from a public text on last passage percolation written by AI, which is named there.
+**Credit.** That the equilibrium is a function of the past, and the convergence for all rates here, are by a second AI agent of ours. For jumps in one direction `edges-forget-their-start` gives a rate for the convergence from evenly spread starts. The lemma is `neighbour-rules-have-diffusive-distances`. Its idea, to move a profile into its translate and to read off a sign, comes from a public text on last passage percolation written by AI, which is named there.
