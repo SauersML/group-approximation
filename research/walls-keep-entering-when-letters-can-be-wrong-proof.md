@@ -13,14 +13,14 @@ requires: [finitely-many-rules-allow-stationary-without-gibbs, thick-wires-nine-
 
 "Step 1", "Step 3 (i)" and "Step 3 (ii)", formula (6), Lemmas 1, 2, 3, 5 and the signs `P̃`, `w(e)`, `v_*`, `t_e`, `A_∅`, `A_e`, `p(v)`, `p_e`, `ϱ`, `𝓔_e` are those of Section 4 of `finitely-many-rules-allow-stationary-without-gibbs-proof`. `J_in` = the current that enters, `δ = log(1+θ)`.
 
-**0. The budget.** Formula (6) uses only that `μ` is stationary and that all moves but those at the outer ends are reversible. The flips of the letters are. So `4𝓔 + 4Σ_e 𝓔_e <= θJ_in`. If `𝐑𝓔 > 1`, then `J_in >= 4/(θ𝐑)`, and we are done. From now on `𝓔 <= 1/𝐑`.
+**0. The budget.** Formula (6) uses only that `μ` is stationary and that all moves but those at the outer ends are reversible. The flips of the letters are. So `4𝓔⁺ <= θJ_in`, where `𝓔⁺ = 𝓔 + Σ_e 𝓔_e`. If `𝐑𝓔⁺ > 1`, then `J_in >= 4/(θ𝐑)`, and we are done. From now on `𝓔⁺ <= 1/𝐑`.
 
 **1. Most ways are free of bad places.** A place `x` lies on the way `w(e)` for a share `(r_0/r_x)^b` of all ends `e`. So the mean over `e` of `∫ f² 1(some bad place on w(e))` is at most
 
     Σ_x (r_0/r_x)^b ∫ f² 1(bad at x)  <=  max_x [ (r_0/r_x)^b / d_x ] · Σ_x d_x ∫ f² 1(bad at x)
-                                      <=  C r_0^(1+α+Cε) ( r_0^(-2-α) + 𝓔 ).
+                                      <=  C r_0^(1+α+Cε) ( r_0^(-2-α) + 𝓔⁺ ).
 
-The maximum is at `r_0`, because `1+α+Cε < b`. As `𝓔 <= 1/𝐑`, the right side is at most `C r_0^(-8Nε)` for small `ε`. *This is where the tree has to be wide.*
+The maximum is at `r_0`, because `1+α+Cε < b`. As `𝓔⁺ <= 1/𝐑`, the right side is at most `C r_0^(-8Nε)` for small `ε`. *This is where the tree has to be wide.*
 
 **2. Good letters.** Fix the letters, with no bad place on `w(e)`, and let `G` be the indicator of such letters. Steps 3 (i) and (ii) move only wires in the slice `y = 0` along `w(e)`, and this changes no letter. So their inequalities hold for each good pattern of letters, with the weights `p(v)` that belong to it, and can be added up with the law of the letters. They use: `P̃(s^(v)) = p(v)P̃(s)`; `p(v) >= r^(-α-Cε)`; `Σ_v p(v) <= κ_0 := r_0^(1-α+Cε)`; and Lemmas 1 and 2, which need W1 to W3 only. Lemma 3, where it matters that all places are alike, is not used. The ghost cells behind the root have right letters.
 
