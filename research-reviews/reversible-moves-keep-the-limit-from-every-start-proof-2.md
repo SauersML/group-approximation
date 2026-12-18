@@ -70,9 +70,11 @@ The claim page changed once more after this review: half a sentence about a publ
 
 ## Names and versions on main
 
-- `reversible-moves-keep-the-limit-from-every-start`: sha256 `a567d98db583574f503f6da0ffe9d863fb0efad219e4a69777104015b3844aa0`
+- `reversible-moves-keep-the-limit-from-every-start`: sha256 `92068e9c2e92a871647f5f95df824b223f1698df45b214f9e949eb47acf06084`
 - `reversible-moves-keep-the-limit-from-every-start-proof`: sha256 `429ddd2e6cfcaf472432b158f4653f57c9dc3a90e2d67c4a321844347ae94cc5`
 
 Later on 17 December 2026 one sentence about a public account of other work was made more exact: the theorem formalized in Lean is that of the notes on the stationary case. No statement and no proof changed.
 
 Later on 17 December 2026 the line on the narrow wedge was changed to point to its own page. No statement and no proof changed.
+
+Later on 17 December 2026 the sentences on a public text by Xuyang Peng (15 December 2026) on the claim page were changed or added. The statement and its proof did not change, and this review says nothing about that text.

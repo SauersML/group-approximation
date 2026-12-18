@@ -118,16 +118,17 @@ Quastel and Sarkar \cite{QS} had the idea to compare a rule with a solved one th
 They stated the limit for exclusion with jumps of finite range, and for added reversible moves of the kind used here, for
 one time and starts with a density against equilibrium. The paper was withdrawn from the arXiv in May 2025: a term that had
 to be small is only shown to be bounded. The authors write that the main results ``should be true, but presently there is a
-gap in the proof''. For all starts they leave the question open. By its abstract, the corrigendum \cite{QSc} keeps the limit ``only for perturbations of
-TASEP vanishing in the limit''. (We have not seen its full text.) For such perturbations Dauvergne and Zhang state the limit from one start
+gap in the proof''. For all starts they leave the question open. By its abstract, the corrigendum \cite{QSc} keeps tightness, and the limit ``only for perturbations of
+TASEP vanishing in the limit''. (We have not seen its full text.) For such perturbations Dauvergne and Zhang state the limit for random starts, under conditions on their density and growth
 \cite[Theorem~7.6]{DZ}, crediting a modification of the proof by Quastel, and prove joint convergence to the directed landscape \cite[Theorem~7.7]{DZ}. In version~2 of their paper (Theorem~8.7) they had stated
-this for every fixed law of jumps of finite range, relying on the theorem that was withdrawn later. According to Lingfu Zhang's account in a public project history \cite{H}, Zongrui Yang sent a draft on
-4~November 2026 that aimed to repair the comparison of \cite{QS}; a 61-page note, dated 16~November, has an $L^2$ comparison in equilibrium
-between exclusion with jumps of finite range and the totally asymmetric process with the same drift (Section~\ref{sec:corners} here compares in $L^2$, too);
-and Zhang had the fixed-time theorem of the notes on the stationary case formalized in Lean by 13~December, assuming the convergence of the totally asymmetric process.
-As we read the account, this theorem contains our case $m=2$ in equilibrium at one time. We found
-none of these texts in public, so we could not compare. Here, too, the energy is only
-bounded; but nothing asks it to be small. What replaces the missing step is the sign.
+this for every fixed law of jumps of finite range, relying on the theorem that was withdrawn later. According to Lingfu Zhang's account in a public project history \cite{H} there are earlier texts that we could not find in public:
+a draft by Zongrui Yang of 4~November 2026 that aimed to repair the comparison of \cite{QS}; a 61-page note of 16~November with an $L^2$ comparison in equilibrium
+with the totally asymmetric process of the same drift (Section~\ref{sec:corners} here compares in $L^2$, too); and a theorem for one time in equilibrium, which Zhang had formalized in Lean by
+13~December, assuming the convergence of the totally asymmetric process; as we read it, it contains our case $m=2$ in equilibrium at one time.
+
+A public text by Peng \cite{P}, two days older than ours, has the limit for every exclusion process with drift whose jumps have finite range and generate $\ZZ$, at every density, from equilibrium and from
+starts with uniformly integrable densities against it. So it contains our cases $m\le2$ for these starts. By its own page it is primarily AI-generated and not checked and understood by any human; we learned of it after our text was public,
+and did not check it. Here the energy is only bounded, too, but nothing asks it to be small. What replaces the missing step is the sign.
 
 For the totally asymmetric process in equilibrium such a sign, for the same reason, is in Sepp\"al\"ainen and Sethuraman
 \cite[proof of Lemma~4.3]{SS}. The exact growth of corners goes back to Rains \cite{R} and to Emrah, Janjigian and
@@ -199,28 +200,25 @@ At the start $\EE_{a|b}\,e^{\theta h_0(y)}=(\cosh a/\cosh b)^y$. So Lemma~\ref{l
 
 \section{Every change of the rule has a sign}\label{sec:sign}
 
-Fix $\theta\ne0$. Let $\one_z$ be the indicator of $h(0)\ge z$ if $\theta>0$, and of $h(0)\le z$ if $\theta<0$. Then $\int\one_z\,d\nu\le CT^{1/3}e^{-\theta z}$; here and below
-$|z|\le CT$ and all times are at most $CT$. All functions $F,G$ of the edge have values in $[0,1]$, and they are increasing if $\theta>0$, decreasing if $\theta<0$. Call such a function
-\emph{centred at $z$} if
+Fix $\theta\ne0$. All functions $F,G$ of the edge have values in $[0,1]$, and they are increasing if $\theta>0$, decreasing if $\theta<0$. Here and below $|z|\le CT$, and all times are at most $CT$. Call a
+function $G$ \emph{centred at $z$} if
 \begin{equation}\label{eq:centred}
-  \int|G-\one_z|\,d\nu\ \le\ C\,T^{1/3}e^{-\theta z}.
+  \int G\,d\nu\ \le\ C\,T^{1/3}e^{-\theta z}.
 \end{equation}
 The main example is a \emph{test function at $z$}: it depends on the heights at finitely many places $y_i$, $|y_i|\le CT^{2/3}$, it is $1$ if all $h(y_i)-z$ are at least $CT^{1/3}$, and $0$ if
 all are at most $-CT^{1/3}$; for $\theta<0$ exchange $0$ and $1$.
 
 \begin{lemma}\label{lem:centred}
-Test functions at $z$ are centred at $z$. Products of functions centred at $z$ are centred at $z$. If $G$ is centred at $z$, then $P_tG$ is centred at $z-t/2$ and $P^*_tG$ at $z+t/2$, with
-constants that are the same for all rules.
+Every function that is at most a test function at $z$ is centred at $z$. If $G$ is centred at $z$, then $P_tG$ is centred at $z-t/2$ and $P^*_tG$ at $z+t/2$, with constants that are the same for
+all rules.
 \end{lemma}
 \begin{proof}
-For real $Y$
-\begin{equation}\label{eq:between}
-  \text{the sum of $e^{-\theta u}$ over the even $u$ between $z$ and $z-Y$ is at most }\ CT^{1/3}e^{-\theta z}(1+e^{\theta Y}).
+Let $\theta>0$; the other case is its mirror image. The sum of $e^{-\theta u}$ over the even $u\ge v$ is at most $CT^{1/3}e^{-\theta v}$. So by \eqref{eq:moment} for $t=0$
+\begin{equation}\label{eq:mass}
+  \nu\bigl(h(y)\ge v\bigr)\ \le\ CT^{1/3}\,\EE_{a|b}\,e^{-\theta(v-h(y))}\ \le\ C\,T^{1/3}e^{-\theta v},\qquad|y|\le CT^{2/3},
 \end{equation}
-Raise the corner by $u$. If a test function differs from $\one_z$, then $u$ lies between $z$ and $z-Y$ for some $Y=h(y_i)\pm CT^{1/3}$; use \eqref{eq:between} and \eqref{eq:moment} for
-$t=0$. For products use $|GG'-\one_z|\le|G-\one_z|+|G'-\one_z|$. Next, $\int|P_tG-P_t\one_z|\,d\nu\le\int P_t|G-\one_z|\,d\nu=e^{\lambda t}\int|G-\one_z|\,d\nu$, and by \eqref{eq:speed}
-$e^{\lambda t-\theta z}\le Ce^{-\theta(z-t/2)}$. Finally $\one_z$, looked at after time $t$, differs from $\one_{z-t/2}$ only if $u$ lies between $z-t/2$ and $z-t/2-Y$, $Y=h_t(0)-t/2$; use
-\eqref{eq:between} and \eqref{eq:moment}. For $P^*_t$ the same, as $\nu P^*_t=e^{-\lambda t}\nu$.
+and a test function at $z$ is at most the sum of the indicators of $h(y_i)\ge z-CT^{1/3}$. Next, $\int P_tG\,d\nu=e^{\lambda t}\int G\,d\nu$, and $e^{\lambda t-\theta z}\le Ce^{-\theta(z-t/2)}$ by
+\eqref{eq:speed}. For $P^*_t$ the same, as $\nu P^*_t=e^{-\lambda t}\nu$.
 \end{proof}
 
 For an inner site $y$ let $D_yG(h)=G(h\text{ with }y\text{ up})-G(h\text{ with }y\text{ down})$ if $y$ is a local extremum of $h$, and $0$ otherwise. Let $\Cov_x$ be the covariance under the
@@ -258,7 +256,7 @@ Let $\Gamma(G)=R(G^2)-2G\,RG$. As $\int Rf\,d\nu=\lambda\int f\,d\nu$,
   \frac{d}{ds}\Bigl[e^{\lambda(t-s)}\int(G_s-G_s^2)\,d\nu\Bigr]=e^{\lambda(t-s)}\int\Gamma(G_s)\,d\nu\ \ge\
   \tfrac12e^{\lambda(t-s)}\sum_y\int(D_yG_s)^2\,d\nu,
 \]
-because minima rise at rate at least $1$ and carry half of the last sum. So the left side of the lemma is at most $2\int(G_t-G_t^2)\,d\nu\le2\int|G_t-\one_w|\,d\nu$, and $G_t$ is centred at $w$. For
+because minima rise at rate at least $1$ and carry half of the last sum. So the left side of the lemma is at most $2\int G_t\,d\nu$, and $G_t$ is centred at $w$. For
 $F$ use $e^{\lambda u}\int(F_u-F_u^2)\,d\nu$ in the same way: $F_t$ is centred at $w+t/2$, and $e^{\lambda t-\theta(w+t/2)}\le Ce^{-\theta w}$.
 \end{proof}
 
@@ -282,7 +280,7 @@ paths by one ring. So bring the pair to the right end, sort the common steps, an
 \end{proof}
 
 \begin{lemma}[Local comparison]\label{lem:local}
-Fix $k_1$ and $c_0>0$. There is $\delta_0=\delta_0(m)>0$ such that for $k\le k_1$, $c\ge c_0$, $\delta=\delta_0/(1+2c+k_1)$, every $K$, all
+Let $G$ be at most a test function, and $G_s=P_sG$ for the rule $R(k,c)$. Fix $k_1$ and $c_0>0$. There is $\delta_0=\delta_0(m)>0$ such that for $k\le k_1$, $c\ge c_0$, $\delta=\delta_0/(1+2c+k_1)$, every $K$, all
 $s\ge\delta$, every window $W_x$ and all $e,e'\in E(o_x)$
 \[
   |D_{e'}G_s|\le C_K\,|D_eG_s|+r_{e'}(o_x),\qquad
@@ -309,7 +307,7 @@ the insertion of $j\le n_1$ rings has weight at least $(c\delta/2)^j/j!$. As $X_
 $\EE X_e\ge C_K^{-1}\EE[X_{e'}\one(\text{good})]$. So the first claim holds with $r_{e'}=\EE[X_{e'}\one(\text{not good})]$.
 
 \emph{The rest.} The further term is the part of $r$ in which $b_-$ or $b_+$ does not exist. Windows lie in $[-N/2,N/2]$, so this has a probability of at most $Ce^{-N/C}$, and it is small by Cauchy--Schwarz
-and the exponential moments of the heights, if $G$ is at most a test function. Otherwise let $g^\pm=\Theta h'^\pm$. Then $g^-\le g^+\le g^-+2$, with equality of $g^\pm$ outside $B$. Among the sites where
+and the exponential moments of the heights, since $G$ is at most a test function. Otherwise let $g^\pm=\Theta h'^\pm$. Then $g^-\le g^+\le g^-+2$, with equality of $g^\pm$ outside $B$. Among the sites where
 they differ take one, $z$, with $g^-(z)$ smallest. It is a local minimum of $g^-$. Raise it, and go on: so $g^-$ becomes $g^+$ by flips at
 different sites of $B$, and by Cauchy--Schwarz
 \[
@@ -329,7 +327,7 @@ size is a Poisson variable of bounded mean. For $R^*$ rises and falls are exchan
 \end{proof}
 
 \begin{proposition}\label{prop:squeeze}
-Let $k,c\ge0$. For every $K$ there is $c'$ such that for all $1\le t\le CT$, all $F$ centred at $w$ and all $G$ centred at $w+t/2$, each of them at most a test function at the same height,
+Let $k,c\ge0$. For every $K$ there is $c'$ such that for all $1\le t\le CT$, all $F$ that are at most a test function at $w$ and all $G$ that are at most one at $w+t/2$,
 \[
   \int F\,(P^{0,c}_t-P^{k,c}_t)G\,d\nu\ \le\ \int F\,(P^{0,c}_t-P^{0,c'}_t)G\,d\nu+\eta'_K\,T^{1/3}e^{-\theta w}+\eps_N .
 \]
@@ -357,7 +355,7 @@ Let $g$ be a bounded function of the rescaled heights at the times $t_1<\dots<t_
 the rules $R(k,c)$ and $R(0,c)$. Then $\EE|\Phi_T(V_T)-\Psi_T(V_T)|\to0$ for every raised corner $V_T$.
 \end{proposition}
 
-So the two rules have the same limit not only on average over the corner, but from all but a small share of its realisations. The reason is short. Let $t\ge1$, let $G$ be centred at $w+t/2$ and at most a test function there, let $\rho$ be a test function at $w$,
+So the two rules have the same limit not only on average over the corner, but from all but a small share of its realisations. The reason is short. Let $t\ge1$, let $G$ be at most a test function at $w+t/2$, let $\rho$ be a test function at $w$,
 and write $\Phi=P^{k,c}_tG$, $\Psi=P^{0,c}_tG$. By \eqref{eq:signs} for $F=\rho\Phi$ we have $\int\rho\Phi(\Psi-\Phi)\,d\nu\ge0$. Hence $\int\rho(\Psi-\Phi)^2d\nu\le\int\rho\Psi(\Psi-\Phi)\,d\nu$, and
 Proposition~\ref{prop:squeeze} for $F=\rho\Psi$ gives
 \begin{equation}\label{eq:startwise}
@@ -385,7 +383,7 @@ have the same limit.
   \Phi_T-\Psi_T=P^{k,c}_s\bigl(g_1(\Phi'-\Psi')\bigr)+\bigl(P^{k,c}_s-P^{0,c}_s\bigr)(g_1\Psi').
 \]
 The square of the first term has an integral of at most $e^{\lambda s}\int g_1(\Phi'-\Psi')^2d\nu$. By induction, with all heights raised by $s/2$, rounded to an even number, this is $e^{\lambda s-\theta s/2}\,o(T^{1/3})$, so
-$o(T^{1/3})$ by \eqref{eq:speed}. For the second term use \eqref{eq:startwise} with $G=g_1\Psi'$, which is centred at $s/2$ by Lemma~\ref{lem:centred}. If $\Psi''$ is made like $\Psi'$ with $c'$ for $c$, then
+$o(T^{1/3})$ by \eqref{eq:speed}. For the second term use \eqref{eq:startwise} with $G=g_1\Psi'$, which is at most $g_1$; on $I$ let $\Psi'$ belong to the rule on $I$. If $\Psi''$ is made like $\Psi'$ with $c'$ for $c$, then
 \[
   P^{0,c}_s(g_1\Psi')-P^{0,c'}_s(g_1\Psi')=\bigl(\Psi_T-\Psi_T^{c'}\bigr)+P^{0,c'}_s\bigl(g_1(\Psi''-\Psi')\bigr),
 \]
@@ -449,23 +447,26 @@ continuous. So it is small, and this is tightness for uniform convergence.
 \section{Equilibrium, and what comes next}\label{sec:further}
 
 \begin{corollary}\label{cor:random}
-Theorem~\ref{thm:starts} holds for random starts that are independent of the rings and converge in law in the norm $\sup|f(X)|/(1+|X|)$, to a limit on the functions for which
-$f(X)/(1+|X|)$ has limits at both ends, jointly with the start. In particular it holds in equilibrium, that is, for independent fair steps, and for starts whose density against equilibrium is
+Theorem~\ref{thm:starts} holds for random starts that are independent of the rings, if the rescaled starts converge in law, uniformly on compact sets, to a continuous limit $\ff$,
+and if $\sup_X|\fh_T(X,0)|/(1+|X|)$ is tight. Let $Z_T$ be further variables with values in a complete separable metric space, such that the start and $Z_T$ together are independent of the rings
+and converge jointly in law. Then $-\fh_T$ converges jointly with them, and given their limits, its limit has the law in the theorem for $\ff$. In particular all this holds in equilibrium, that is, for independent fair steps, and for starts whose density against equilibrium is
 $\rho(\fh_T(\cdot,0))$ divided by its mean, where $\rho\ge0$ is bounded, continuous for uniform convergence on compact sets, and not almost surely $0$ in the limit.
 \end{corollary}
 \begin{proof}
-Such functions form a separable space. By Skorokhod's theorem let the starts converge almost surely along any sequence, and apply Theorem~\ref{thm:starts} to almost every
-sequence. A density can be put into the mean.
+Every sequence of $T$ has a subsequence along which the start, the supremum and $Z_T$ converge jointly. By Skorokhod's theorem let them converge almost surely, and take the rings independent of them. Then
+almost every realisation of the starts satisfies the hypotheses of Theorem~\ref{thm:starts}, with a constant $A$ of its own. Apply the theorem to it, and take the mean. A density can be put into the mean.
 \end{proof}
 
 For starts with a density and one time this is part of what Quastel and Sarkar stated \cite[Theorem~2.2(1), Example~4.3]{QS}; they allow more general densities.
+The proof of Corollary~\ref{cor:random} also gives Theorem~\ref{thm:landscape} for random starts that together are independent of all rings and converge jointly, with the same condition on the suprema;
+the landscape is then independent of the starts. A single start at a time $sT$ only has to be independent of the later rings; what has happened before can be part of $Z_T$.
 
 \begin{corollary}\label{cor:convex}
 Let $\Delta=h_T(y)-h_0(0)$ in equilibrium. For every $T$, $y$ and every convex $\phi$ the mean of $\phi(\Delta)$ is nondecreasing in $k$ and in $c$. In particular, of all these rules the totally asymmetric process fluctuates least.
 \end{corollary}
 \begin{proof}
-For $a=b=0$ the measure $\nu$ gives all edges the same weight, $\lambda=0$, and \eqref{eq:forms} and \eqref{eq:duhamel} hold for increasing $F,G$, if the difference $(P_t-P^\circ_t)G$ is integrable. Take $F=\one(h(0)\ge0)$ and
-$G=\one(h(y)\ge z)$, $z-y$ even. Summing over the height $u$ at $0$, we see that $\int F(P_T-P^\circ_T)G\,d\nu$ is minus the difference of the means of $\#\{u\in2\ZZ:0\le u<z-\Delta\}=\frac12(z-\Delta)^+$. So the mean of
+For $a=b=0$ the measure $\nu$ gives all edges on $I$ the same weight, and $\lambda=0$. Take $F=\one(h(0)\ge0)$ and
+$G=\one(h(y)\ge z)$, $z-y$ even. Up to even shifts there are only finitely many edges on $I$, and if one of them is raised or lowered, $P_tG$ and $P^\circ_tG$ both tend to $1$ or both to $0$, exponentially fast. So $(P_t-P^\circ_t)G$ and $(R-R^\circ)G_s$ are integrable, and \eqref{eq:forms}, \eqref{eq:duhamel} and, for the differences, \eqref{eq:signs} hold for these increasing $F,G$. Summing over the height $u$ at $0$ and letting $N\to\infty$, we see that $\int F(P_T-P^\circ_T)G\,d\nu$ is minus the difference of the means of $\#\{u\in2\ZZ:0\le u<z-\Delta\}=\frac12(z-\Delta)^+$. So the mean of
 $(z-\Delta)^+$ is nondecreasing in $k$ and $c$. The mean of $\Delta$ is $T/2$ for all rules, and on the values of $\Delta$ every convex function is a limit of sums of affine functions and positive multiples of such $(z-\Delta)^+$.
 \end{proof}
 
@@ -478,7 +479,7 @@ energy makes the evolution a contraction, up to a known factor, also for slightl
 altogether: long jumps lose at most a logarithm of it. If jumps by $1$ are allowed, this is in essence a lemma of Dauvergne and Zhang \cite[Lemma~7.9]{DZ}, stated for $p(1)>\frac12$; it is true whenever the jumps generate $\ZZ$. A logarithm cannot be seen on the scale
 $T^{1/3}$. So for all these jump laws the limit holds from every start of linear growth, and for all starts together. The proofs are in a separate text.
 
-\paragraph{What is not covered.} Steep starts, such as the narrow wedge $|x|$: there one side is easy, and an upper bound of the right order for the height at $0$ is missing. Densities other than $\frac12$, for which we expect no new difficulty. And, above all, rules whose equilibrium
+\paragraph{What is not covered.} Steep starts, such as the narrow wedge $|x|$, are treated in a separate text. Not treated are densities other than $\frac12$, for which we expect no new difficulty. And, above all, rules whose equilibrium
 is not known. For these the question of the introduction stays open.
 
 \begin{thebibliography}{99}\small\raggedright
@@ -489,6 +490,7 @@ is not known. For these the question of the introduction stays open.
 \bibitem{EJS} E.~Emrah, C.~Janjigian, T.~Sepp\"al\"ainen, \emph{Right-tail moderate deviations in the exponential last-passage percolation}, arXiv:2004.04285.
 \bibitem{H} \emph{History of the project}, file \texttt{HISTORY.md} in the repository \texttt{nitromannitol/KPZ-universality-history} on GitHub, section ``Lingfu Zhang's account'', added on 15~December 2026, read on 17~December 2026.
 \bibitem{MQR} K.~Matetski, J.~Quastel, D.~Remenik, \emph{The KPZ fixed point}, Acta Math.\ 227 (2021), 115--203.
+\bibitem{P} X.~Peng, \emph{The KPZ fixed point for finite-range asymmetric exclusion}, hexagon:2612.02452v1, 15~December 2026.
 \bibitem{Q} J.~Quastel, \emph{Integrable PDEs for random growth}, in: 9th European Congress of Mathematics, EMS Press, 2026, 1039--1062, doi:10.4171/9ECM/43.
 \bibitem{QS} J.~Quastel, S.~Sarkar, \emph{Convergence of exclusion processes and the KPZ equation to the KPZ fixed point}, J.\ Amer.\ Math.\ Soc.\ 36 (2023), 251--289; arXiv:2008.06584v6, withdrawn in version~7.
 \bibitem{QSc} J.~Quastel, S.~Sarkar, corrigendum to \cite{QS}, J.\ Amer.\ Math.\ Soc.\ 39 (2026), 1213--1216.

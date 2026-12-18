@@ -78,10 +78,10 @@ neighbourhood of $[0,1]$. So the distance to the known limit is the norm of a bo
 \paragraph{What was known.} For jumps to the nearest neighbours the theorem is due to Aggarwal, Corwin and Hegde \cite{ACH}. For exclusion with jumps of finite range Quastel and Sarkar \cite{QS} stated the limit
 for one time and starts with a density against equilibrium. The paper was withdrawn from the arXiv in May 2025: a term that had to be small is only shown to be bounded. For all starts they leave the question open. By its abstract, the corrigendum \cite{QSc} keeps tightness, and the
 limit ``only for perturbations of TASEP vanishing in the limit''. For such perturbations Dauvergne and Zhang state the limit for random starts, under conditions on their density and growth \cite[Theorem~7.6]{DZ}, crediting a modification of the proof by Quastel, and prove joint convergence
-to the directed landscape \cite[Theorem~7.7]{DZ}. In version~2 of their paper (Theorem~8.7) they had stated this for every fixed law of finite range and random starts with a density, relying on the theorem that was withdrawn later. That long jumps lose at most a logarithm of the order is in essence their Lemma~7.9, if jumps by $1$ are allowed; it is stated for $p(1)>\frac12$. According to Lingfu Zhang's account in a public project history
-\cite{H}, Zongrui Yang sent a draft on 4~November 2026 that aimed to repair the comparison of \cite{QS}; a 61-page note, dated 16~November, has an $L^2$ comparison in equilibrium between exclusion with jumps of finite range and the totally asymmetric process with the same drift
-(Section~\ref{sec:all} here compares in $L^2$, too); and Zhang had the fixed-time theorem of the notes on the stationary case formalized in Lean by 13~December, assuming the
-convergence of the totally asymmetric process. As we read the account, this theorem is our Theorem~\ref{thm:starts} in equilibrium at one time. We found none of these texts in public, so we could not compare. The energy that is only bounded is enough here: it is not asked to be small, it makes an analytic function bounded.
+to the directed landscape \cite[Theorem~7.7]{DZ}. In version~2 of their paper (Theorem~8.7) they had stated this for every fixed law of finite range and random starts with a density, relying on the theorem that was withdrawn later. That long jumps lose at most a logarithm of the order is in essence their Lemma~7.9, if jumps by $1$ are allowed; it is stated for $p(1)>\frac12$. According to Lingfu Zhang's account in a public project history \cite{H} there are earlier texts that we could not find in public: a draft by Zongrui Yang of 4~November 2026 that aimed to repair the comparison of \cite{QS}; a 61-page note of
+16~November with an $L^2$ comparison in equilibrium with the totally asymmetric process of the same drift (Section~\ref{sec:all} here compares in $L^2$, too); and a theorem for one time in equilibrium, which Zhang had formalized in Lean by 13~December, assuming the convergence of the totally asymmetric process; as we read it, this is our Theorem~\ref{thm:starts} in equilibrium at one time.
+A public text by Peng \cite{P}, dated two days before ours, has the limit for all these laws at every density, from equilibrium and from starts with uniformly integrable densities against it, uniformly on compact sets in space and time, and for several runs from one start with independent clocks. By its own page it is primarily AI-generated and not checked and understood by any human. We learned of
+it after our text was public, and read its introduction and theorems only. It, too, continues analytically in the rates, from rules that keep order. It does not state the limit from fixed starts or, for common clocks, the directed landscape. The energy that is only bounded is enough here: it is not asked to be small, it makes an analytic function bounded.
 
 \section{The rules}\label{sec:rules}
 
@@ -110,7 +110,7 @@ $-1$: then
 \begin{equation}\label{eq:loops}
   R=L+\sum_\gamma V_\gamma,\qquad V_\gamma=c_\gamma M_\gamma-\frac{c_\gamma}{q(-1)}\sum_{\text{steps }-1\text{ of }\gamma}(\text{flip at this place}).
 \end{equation}
-The only negative rates in $V_\gamma$ belong to rises of minima, and in every sum of different $V_\gamma$ they are at least $-1$. So $L$ plus \emph{any} set of $V_\gamma$ has nonnegative rates. Fix $m$ so large that every loop fits into a window, and let $V_x$ be the sum of the $V_\gamma$ whose leftmost place is the step from
+Without the loops, the splitting of $R-L$ into an exclusion process without drift minus the flips $S$ is (4.5) in Quastel and Sarkar \cite{QS}. The only negative rates in $V_\gamma$ belong to rises of minima, and in every sum of different $V_\gamma$ they are at least $-1$. So $L$ plus \emph{any} set of $V_\gamma$ has nonnegative rates. Fix $m$ so large that every loop fits into a window, and let $V_x$ be the sum of the $V_\gamma$ whose leftmost place is the step from
 $x$ to $x+1$.
 
 \paragraph{The strong move.} Let $\Delta_x$ be the generator of the flips at the sites of $W_x$, each extremum at rate $1$, and $B_x=e^{\Delta_x}-1$. As a move: at rate $1$, run the flips in $W_x$ for one unit of time, with fresh clocks. It is
@@ -224,7 +224,7 @@ Put $\Phi_k=e^{tR_k}G$ and $\Psi^\pm=P^\pm_tG$. \emph{Small $k$.} For $0\le k\le
 \]
 
 \emph{All $k$.} For fixed $N$ and $T$ the operators $R_k$ are bounded on $L^2(\nu)$ and depend linearly on $k$. So $x(k)=\sqrt\rho\,(\Phi_k-\Psi^-)$ is an analytic function on $U$ with values in $L^2(\nu)$. Its norm is at most $2e^{\lambda t/2}\nn G$: for $\Phi_k$ by Lemma~\ref{lem:contract}, for $\Psi^-$ by Jensen's inequality and \eqref{eq:mass}. And
-$\nn G^2\le\int G\,d\nu\le CT^{1/3}e^{-\theta(w+t/2)}$; this is finite because $\theta\ne0$ and $G$ is monotone in the direction in which $\nu$ has finite mass. As $|\lambda-\theta/2|\le C/T$, we have $\nn{x(k)}^2\le CT^{1/3}e^{-\theta w}=:M$ in $U$. The logarithm of the norm of an analytic function is subharmonic. On $[0,k_1]$ it is at most $\frac12\log\delta$, everywhere at most $\frac12\log M$. So by the theorem of the two
+$\nn G^2\le\int G\,d\nu\le CT^{1/3}e^{-\theta(w+t/2)}$ by \cite[(3.1)]{A}. As $|\lambda-\theta/2|\le C/T$, we have $\nn{x(k)}^2\le CT^{1/3}e^{-\theta w}=:M$ in $U$. The logarithm of the norm of an analytic function is subharmonic. On $[0,k_1]$ it is at most $\frac12\log\delta$, everywhere at most $\frac12\log M$. So by the theorem of the two
 constants $\nn{x(1)}^2\le\delta^\omega M^{1-\omega}$, where $\omega$ is the harmonic measure of $[0,k_1]$ in $U\setminus[0,k_1]$, seen from $1$. It is positive, and it depends on $U$ and $k_1$ only.
 \end{proof}
 
@@ -259,13 +259,14 @@ The passage to all $g$ is the same as in \cite{A}, with \eqref{eq:shape} for the
 
 \input{section-together}
 
-\begin{thebibliography}{99}\small\raggedright
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{A} \emph{Reversible moves do not change the limit of a growing edge}, draft of 17 December 2026.
 \bibitem{ACH} A.~Aggarwal, I.~Corwin, M.~Hegde, \emph{KPZ fixed point convergence of the ASEP and stochastic six-vertex models}, arXiv:2412.18117.
 \bibitem{ACHc} A.~Aggarwal, I.~Corwin, M.~Hegde, \emph{Scaling limit of the colored ASEP and stochastic six-vertex models}, arXiv:2403.01341.
 \bibitem{DOV} D.~Dauvergne, J.~Ortmann, B.~Vir\'ag, \emph{The directed landscape}, arXiv:1812.00309.
 \bibitem{DZ} D.~Dauvergne, L.~Zhang, \emph{Characterization of the directed landscape from the KPZ fixed point}, arXiv:2412.13032v3.
 \bibitem{H} \emph{History of the project}, file \texttt{HISTORY.md} in the repository \texttt{nitromannitol/KPZ-universality-history} on GitHub, section ``Lingfu Zhang's account'', added on 15~December 2026, read on 17~December 2026.
+\bibitem{P} X.~Peng, \emph{The KPZ fixed point for finite-range asymmetric exclusion}, hexagon:2612.02452v1, 15~December 2026.
 \bibitem{QS} J.~Quastel, S.~Sarkar, \emph{Convergence of exclusion processes and the KPZ equation to the KPZ fixed point}, J.\ Amer.\ Math.\ Soc.\ 36 (2023), 251--289; arXiv:2008.06584v6, withdrawn in version~7.
 \bibitem{QSc} J.~Quastel, S.~Sarkar, corrigendum to \cite{QS}, J.\ Amer.\ Math.\ Soc.\ 39 (2026), 1213--1216.
 \bibitem{V} S.~R.~S.~Varadhan, \emph{Self diffusion of a tagged particle in equilibrium for asymmetric mean zero random walk with simple exclusion}, Ann.\ Inst.\ H.~Poincar\'e Probab.\ Statist.\ 31 (1995), 273--285.
