@@ -19,10 +19,11 @@ A point `y` of the plane, in its chart, has the coordinates
   `pos S y = (1 + ‖y‖², √(1 + ‖y‖²) y, ‖y‖², (⟪S i y, y⟫)_i)`,
 
 and these are exactly the points of `Cone` that satisfy `OnCone`. The flow of the linear vector
-field `field S u` keeps this set (`onCone_flow`): the equations, together with two that follow from
-them, change along the flow by a linear equation (`hasDerivAt_rel`), so they stay 0. The flow also
-keeps the bilinear form `pair` (`pair_flow`), which on two points of the plane is `cosh²` of the
-distance. For a unit vector `u` it moves the centre along `t ↦ sinh t • u` (`flow_pos_zero`).
+field `field S u` keeps this set (`onCone_planeFlow`): the equations, together with two that follow
+from them, change along the flow by a linear equation (`hasDerivAt_rel`), so they stay 0. The flow
+also keeps the bilinear form `pair` (`pair_planeFlow`), which on two points of the plane is `cosh²`
+of the distance. For a unit vector `u` it moves the centre along `t ↦ sinh t • u`
+(`planeFlow_pos_zero`).
 -/
 
 open scoped RealInnerProductSpace
@@ -41,33 +42,52 @@ theorem eq_of_linear_ode {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] 
     (fun _ => L.lipschitz.lipschitzOnWith) (fun t => ⟨hf t, Set.mem_univ _⟩)
     (fun t => ⟨hg t, Set.mem_univ _⟩) h0
 
+section LinearFlow
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (L : F →L[ℝ] F)
+
+/-- The flow of a linear vector field. -/
+def linFlow (t : ℝ) : F →L[ℝ] F := NormedSpace.exp (t • L)
+
+theorem linFlow_zero (x : F) : linFlow L 0 x = x := by
+  rw [linFlow, zero_smul, NormedSpace.exp_zero]
+  rfl
+
+variable [CompleteSpace F]
+
+theorem hasDerivAt_linFlow (x : F) (t : ℝ) :
+    HasDerivAt (fun s => linFlow L s x) (L (linFlow L t x)) t := by
+  have h := (hasDerivAt_exp_smul_const' (𝕂 := ℝ) L t).clm_apply (hasDerivAt_const t x)
+  rw [map_zero, add_zero] at h
+  exact h
+
+theorem linFlow_add (s t : ℝ) (x : F) : linFlow L (s + t) x = linFlow L s (linFlow L t x) := by
+  have h1 : (fun r => linFlow L (r + t) x) = fun r => linFlow L r (linFlow L t x) :=
+    eq_of_linear_ode L (fun r => (hasDerivAt_linFlow L x (r + t)).comp_add_const r t)
+      (fun r => hasDerivAt_linFlow L (linFlow L t x) r) (by
+        change linFlow L (0 + t) x = linFlow L 0 (linFlow L t x)
+        rw [zero_add, linFlow_zero])
+  exact congrFun h1 s
+
+end LinearFlow
+
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] (S : ι → E →ₗ[ℝ] E)
 
 /-- The flow of the linear vector field of `u`. -/
-def flow (u : E) (t : ℝ) : Cone ι E →L[ℝ] Cone ι E := NormedSpace.exp (t • field S u)
+def planeFlow (u : E) (t : ℝ) : Cone ι E →L[ℝ] Cone ι E := linFlow (field S u) t
 
-theorem flow_zero (u : E) (c : Cone ι E) : flow S u 0 c = c := by
-  rw [flow, zero_smul, NormedSpace.exp_zero]
-  rfl
+theorem planeFlow_zero (u : E) (c : Cone ι E) : planeFlow S u 0 c = c := linFlow_zero _ c
 
-theorem hasDerivAt_flow (u : E) (c : Cone ι E) (t : ℝ) :
-    HasDerivAt (fun s => flow S u s c) (field S u (flow S u t c)) t := by
+theorem hasDerivAt_planeFlow (u : E) (c : Cone ι E) (t : ℝ) :
+    HasDerivAt (fun s => planeFlow S u s c) (field S u (planeFlow S u t c)) t := by
   haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have h1 : HasDerivAt (fun s : ℝ => NormedSpace.exp (s • field S u))
-      (field S u * NormedSpace.exp (t • field S u)) t := hasDerivAt_exp_smul_const' (field S u) t
-  have h2 := h1.clm_apply (hasDerivAt_const t c)
-  rw [map_zero, add_zero] at h2
-  exact h2
+  exact hasDerivAt_linFlow (field S u) c t
 
-theorem flow_add (u : E) (s t : ℝ) (c : Cone ι E) :
-    flow S u (s + t) c = flow S u s (flow S u t c) := by
-  have h1 : (fun r => flow S u (r + t) c) = fun r => flow S u r (flow S u t c) :=
-    eq_of_linear_ode (field S u) (fun r => (hasDerivAt_flow S u c (r + t)).comp_add_const r t)
-      (fun r => hasDerivAt_flow S u (flow S u t c) r) (by
-        change flow S u (0 + t) c = flow S u 0 (flow S u t c)
-        rw [zero_add, flow_zero])
-  exact congrFun h1 s
+theorem planeFlow_add (u : E) (s t : ℝ) (c : Cone ι E) :
+    planeFlow S u (s + t) c = planeFlow S u s (planeFlow S u t c) := by
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+  exact linFlow_add (field S u) s t c
 
 /-! ### Derivatives of the coordinates -/
 
@@ -264,41 +284,44 @@ theorem OnCone.rel_eq_zero {c : Cone ι E} (hc : OnCone S c) : rel S c = 0 := by
   exact (mul_eq_zero.1 h7).resolve_left (mul_ne_zero hs hs)
 
 /-- The flows keep the plane. -/
-theorem onCone_flow {c : Cone ι E} (hc : OnCone S c) (u : E) (t : ℝ) :
-    OnCone S (flow S u t c) := by
-  have hd := hasDerivAt_flow S u c
-  have h1 : (fun s => rel S (flow S u s c)) = fun _ => (0 : Cone ι E) :=
+theorem onCone_planeFlow {c : Cone ι E} (hc : OnCone S c) (u : E) (t : ℝ) :
+    OnCone S (planeFlow S u t c) := by
+  have hd := hasDerivAt_planeFlow S u c
+  have h1 : (fun s => rel S (planeFlow S u s c)) = fun _ => (0 : Cone ι E) :=
     eq_of_linear_ode (relField S u) (fun s => hasDerivAt_rel hS u (hd s))
       (fun s => (hasDerivAt_const s (0 : Cone ι E)).congr_deriv (map_zero (relField S u)).symm) (by
-        change rel S (flow S u 0 c) = 0
-        rw [flow_zero, hc.rel_eq_zero hS])
-  have h2 : ∀ s, ‖(flow S u s c).2.1‖ ^ 2 = (flow S u s c).1 * (flow S u s c).2.2.1 := fun s =>
+        change rel S (planeFlow S u 0 c) = 0
+        rw [planeFlow_zero, hc.rel_eq_zero hS])
+  have h2 : ∀ s, ‖(planeFlow S u s c).2.1‖ ^ 2 =
+      (planeFlow S u s c).1 * (planeFlow S u s c).2.2.1 := fun s =>
     sub_eq_zero.1 (congrArg (fun q : Cone ι E => q.1) (congrFun h1 s))
-  have h3 : ∀ s, (flow S u s c).1 - (flow S u s c).2.2.1 = 1 := fun s => by
-    have h4 : ∀ r, HasDerivAt (fun r => (flow S u r c).1 - (flow S u r c).2.2.1) 0 r := fun r =>
+  have h3 : ∀ s, (planeFlow S u s c).1 - (planeFlow S u s c).2.2.1 = 1 := fun s => by
+    have h4 : ∀ r, HasDerivAt
+        (fun r => (planeFlow S u r c).1 - (planeFlow S u r c).2.2.1) 0 r := fun r =>
       ((hasDerivAt_fst (hd r)).sub (hasDerivAt_third (hd r))).congr_deriv
-        (show 2 * ⟪u, (flow S u r c).2.1⟫ - 2 * ⟪u, (flow S u r c).2.1⟫ = 0 from sub_self _)
+        (show 2 * ⟪u, (planeFlow S u r c).2.1⟫ - 2 * ⟪u, (planeFlow S u r c).2.1⟫ = 0 from
+          sub_self _)
     have h5 := is_const_of_deriv_eq_zero (fun r => (h4 r).differentiableAt)
       (fun r => (h4 r).deriv) s 0
     refine h5.trans ?_
-    change (flow S u 0 c).1 - (flow S u 0 c).2.2.1 = 1
-    rw [flow_zero, hc.sub_eq]
-  have h6 : ∀ s, 0 ≤ (flow S u s c).1 * ((flow S u s c).1 - 1) := fun s => by
-    have h7 : (flow S u s c).2.2.1 = (flow S u s c).1 - 1 := by linarith [h3 s]
+    change (planeFlow S u 0 c).1 - (planeFlow S u 0 c).2.2.1 = 1
+    rw [planeFlow_zero, hc.sub_eq]
+  have h6 : ∀ s, 0 ≤ (planeFlow S u s c).1 * ((planeFlow S u s c).1 - 1) := fun s => by
+    have h7 : (planeFlow S u s c).2.2.1 = (planeFlow S u s c).1 - 1 := by linarith [h3 s]
     rw [← h7, ← h2 s]
     exact sq_nonneg _
   refine ⟨?_, h3 t, h2 t, sub_eq_zero.1 (congrArg (fun q : Cone ι E => q.2.2.2) (congrFun h1 t))⟩
   by_contra h
-  have h8 : (flow S u t c).1 ≤ 1 / 2 := by
+  have h8 : (planeFlow S u t c).1 ≤ 1 / 2 := by
     by_contra h9
     nlinarith [h6 t, not_le.1 h, not_le.1 h9]
-  have hcont : Continuous fun s => (flow S u s c).1 :=
+  have hcont : Continuous fun s => (planeFlow S u s c).1 :=
     continuous_iff_continuousAt.2 fun s => (hasDerivAt_fst (hd s)).continuousAt
-  have h0 : (1 / 2 : ℝ) ≤ (flow S u 0 c).1 := by
-    rw [flow_zero]
+  have h0 : (1 / 2 : ℝ) ≤ (planeFlow S u 0 c).1 := by
+    rw [planeFlow_zero]
     linarith [hc.one_le]
   obtain ⟨s, hs⟩ := mem_range_of_exists_le_of_exists_ge hcont ⟨t, h8⟩ ⟨0, h0⟩
-  have hs' : (flow S u s c).1 = 1 / 2 := hs
+  have hs' : (planeFlow S u s c).1 = 1 / 2 := hs
   have h9 := h6 s
   rw [hs'] at h9
   norm_num at h9
@@ -313,17 +336,18 @@ def pair (c c' : Cone ι E) : ℝ :=
 
 omit hS in
 /-- The flows keep the form. -/
-theorem pair_flow (u : E) (t : ℝ) (c c' : Cone ι E) :
-    pair (flow S u t c) (flow S u t c') = pair c c' := by
-  have h1 : ∀ s, HasDerivAt (fun s => pair (flow S u s c) (flow S u s c')) 0 s := fun s => by
-    have hd := hasDerivAt_flow S u c s
-    have hd' := hasDerivAt_flow S u c' s
+theorem pair_planeFlow (u : E) (t : ℝ) (c c' : Cone ι E) :
+    pair (planeFlow S u t c) (planeFlow S u t c') = pair c c' := by
+  have h1 : ∀ s, HasDerivAt
+      (fun s => pair (planeFlow S u s c) (planeFlow S u s c')) 0 s := fun s => by
+    have hd := hasDerivAt_planeFlow S u c s
+    have hd' := hasDerivAt_planeFlow S u c' s
     refine HasDerivAt.congr_deriv ((((hasDerivAt_fst hd).mul (hasDerivAt_fst hd')).sub
       (((hasDerivAt_snd hd).inner ℝ (hasDerivAt_snd hd')).const_mul 2)).add
         ((((hasDerivAt_third hd).mul (hasDerivAt_third hd')).add
           (hasDerivAt_dot (hasDerivAt_fourth hd) (hasDerivAt_fourth hd'))).const_mul (1 / 2))) ?_
-    generalize flow S u s c = a
-    generalize flow S u s c' = a'
+    generalize planeFlow S u s c = a
+    generalize planeFlow S u s c' = a'
     obtain ⟨s₁, v, r, w⟩ := a
     obtain ⟨s₂, v', r', w'⟩ := a'
     rw [field_apply, field_apply]
@@ -345,8 +369,8 @@ theorem pair_flow (u : E) (t : ℝ) (c c' : Cone ι E) :
   have h2 := is_const_of_deriv_eq_zero (fun s => (h1 s).differentiableAt)
     (fun s => (h1 s).deriv) t 0
   refine h2.trans ?_
-  change pair (flow S u 0 c) (flow S u 0 c') = _
-  rw [flow_zero, flow_zero]
+  change pair (planeFlow S u 0 c) (planeFlow S u 0 c') = _
+  rw [planeFlow_zero, planeFlow_zero]
 
 /-! ### The chart -/
 
@@ -410,8 +434,8 @@ theorem continuous_pos : Continuous (pos S) := by
 include hS
 
 /-- The flow of a unit vector moves the centre along a geodesic. -/
-theorem flow_pos_zero {u : E} (hu : ‖u‖ = 1) (t : ℝ) :
-    flow S u t (pos S 0) = pos S (Real.sinh t • u) := by
+theorem planeFlow_pos_zero {u : E} (hu : ‖u‖ = 1) (t : ℝ) :
+    planeFlow S u t (pos S 0) = pos S (Real.sinh t • u) := by
   have h1 : ∀ s : ℝ, pos S (Real.sinh s • u) = ((Real.cosh s * Real.cosh s,
       (Real.cosh s * Real.sinh s) • u, Real.sinh s * Real.sinh s,
       (Real.sinh s * Real.sinh s) • mom S u u) : Cone ι E) := fun s => by
@@ -457,14 +481,14 @@ theorem flow_pos_zero {u : E} (hu : ‖u‖ = 1) (t : ℝ) :
           (2 : ℝ) • mom S u ((Real.cosh s * Real.sinh s) • u)
         rw [mom_smul_right]
         module
-  have h6 : (fun s => flow S u s (pos S 0)) = fun s => pos S (Real.sinh s • u) :=
-    eq_of_linear_ode (field S u) (hasDerivAt_flow S u (pos S 0))
+  have h6 : (fun s => planeFlow S u s (pos S 0)) = fun s => pos S (Real.sinh s • u) :=
+    eq_of_linear_ode (field S u) (hasDerivAt_planeFlow S u (pos S 0))
       (fun s => by
         simp only [h1]
         exact h4 s)
       (by
-        change flow S u 0 (pos S 0) = pos S (Real.sinh 0 • u)
-        rw [flow_zero, Real.sinh_zero, zero_smul])
+        change planeFlow S u 0 (pos S 0) = pos S (Real.sinh 0 • u)
+        rw [planeFlow_zero, Real.sinh_zero, zero_smul])
   exact congrFun h6 t
 
 end GroupApproximation.Taut.Kazhdan

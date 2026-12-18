@@ -11,9 +11,10 @@ set_option linter.unusedSectionVars false
 
 Let `M` be a hyperbolic plane over a product, whose kernel is written with nine operators
 (`Fits M S`). Then `cosh²` of the distance is the form `pair` of the coordinates (`cosh_sq_dst_eq`).
-So the flows of the linear vector fields give isometries `rot u t` of the plane, and together with
-the coordinates of the orbit of the centre they satisfy the conditions of the file `Orbit`
-(`isOrbit`). In particular every isometry is some `rot u t` times an isometry that fixes the centre.
+So the flows of the linear vector fields give isometries `planeRot u t` of the plane, and together
+with the coordinates of the orbit of the centre they satisfy the conditions of the file `Orbit`
+(`isOrbit`). In particular every isometry is some `planeRot u t` times an isometry that fixes the
+centre.
 
 With the gap this gives property (T) of the group of all isometries, in the form of a fixed vector
 near an almost fixed one (`exists_fixed_plane`).
@@ -64,7 +65,7 @@ theorem cosh_sq_dst_eq (hM : Fits M S) (y z : E) :
     rw [Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
     ring
   rw [e2, e3, e4, e4, e5, real_inner_smul_left, real_inner_smul_right] at h1
-  rw [e1, real_inner_smul_left, real_inner_smul_right, ← hp2, ← hq2]
+  rw [e1, real_inner_smul_left, real_inner_smul_right]
   generalize ∑ i, mom S y y i * mom S z z i = m at h1 ⊢
   generalize √(1 + ‖y‖ ^ 2) = p at hp hp2 h1 ⊢
   generalize √(1 + ‖z‖ ^ 2) = q at hq hq2 h1 ⊢
@@ -85,32 +86,32 @@ theorem cosh_sq_dst_eq (hM : Fits M S) (y z : E) :
         1 / 2 * ((a ^ 2 * p ^ 2) * (b ^ 2 * q ^ 2) * (Y * Z + m)) := by
       rw [h1]
       ring
-    _ = p ^ 2 * q ^ 2 - 2 * (p * (q * t)) + 1 / 2 * (Y * Z + m) := by
-      rw [hp, hq, ha, hb]
+    _ = (1 + Y) * (1 + Z) - 2 * (p * (q * t)) + 1 / 2 * (Y * Z + m) := by
+      rw [hp, hq, ha, hb, hp2, hq2]
       ring
 
 /-! ### The isometries -/
 
 variable (S) in
 /-- The flow of the vector field of `u`, in the chart. -/
-def move (u : E) (t : ℝ) (y : E) : E := ofCone (flow S u t (pos S y))
+def move (u : E) (t : ℝ) (y : E) : E := ofCone (planeFlow S u t (pos S y))
 
 theorem move_zero (u y : E) : move S u 0 y = y := by
-  rw [move, flow_zero, ofCone_pos]
+  rw [move, planeFlow_zero, ofCone_pos]
 
 theorem pos_move (hS : IsNine S) (u : E) (t : ℝ) (y : E) :
-    pos S (move S u t y) = flow S u t (pos S y) :=
-  pos_ofCone (onCone_flow hS (onCone_pos y) u t)
+    pos S (move S u t y) = planeFlow S u t (pos S y) :=
+  pos_ofCone (onCone_planeFlow hS (onCone_pos y) u t)
 
 theorem move_move (hS : IsNine S) (u : E) (s t : ℝ) (y : E) :
     move S u s (move S u t y) = move S u (s + t) y := by
-  rw [move, pos_move hS, ← flow_add]
+  rw [move, pos_move hS, ← planeFlow_add]
   rfl
 
 theorem dst_move (hS : IsNine S) (hM : Fits M S) (u : E) (t : ℝ) (y z : E) :
     M.dst (move S u t y) (move S u t z) = M.dst y z := by
   have h1 : Real.cosh (M.dst (move S u t y) (move S u t z)) ^ 2 = Real.cosh (M.dst y z) ^ 2 := by
-    rw [cosh_sq_dst_eq hM, cosh_sq_dst_eq hM, pos_move hS, pos_move hS, pair_flow]
+    rw [cosh_sq_dst_eq hM, cosh_sq_dst_eq hM, pos_move hS, pos_move hS, pair_planeFlow]
   have h2 := (pow_left_inj₀ (Real.cosh_pos _).le (Real.cosh_pos _).le two_ne_zero).1 h1
   have h3 := Real.cosh_le_cosh.1 h2.le
   have h4 := Real.cosh_le_cosh.1 h2.ge
@@ -118,19 +119,19 @@ theorem dst_move (hS : IsNine S) (hM : Fits M S) (u : E) (t : ℝ) (y z : E) :
   exact le_antisymm h3 h4
 
 /-- The one-parameter group of isometries that belongs to `u`. -/
-def rot (hS : IsNine S) (hM : Fits M S) (u : E) (t : ℝ) : M.Isom :=
+def planeRot (hS : IsNine S) (hM : Fits M S) (u : E) (t : ℝ) : M.Isom :=
   mkIsom (move S u t) (move S u (-t))
     (fun y => by rw [move_move hS, neg_add_cancel, move_zero])
     (fun y => by rw [move_move hS, add_neg_cancel, move_zero]) (dst_move hS hM u t)
 
-theorem act_rot (hS : IsNine S) (hM : Fits M S) (u : E) (t : ℝ) (y : E) :
-    act (rot hS hM u t) y = move S u t y := rfl
+theorem act_planeRot (hS : IsNine S) (hM : Fits M S) (u : E) (t : ℝ) (y : E) :
+    act (planeRot hS hM u t) y = move S u t y := rfl
 
 theorem continuous_move (hS : IsNine S) (u y : E) : Continuous fun t => move S u t y := by
-  have h1 : Continuous fun t => flow S u t (pos S y) :=
-    continuous_iff_continuousAt.2 fun t => (hasDerivAt_flow S u (pos S y) t).continuousAt
-  have h2 : ∀ t, √(flow S u t (pos S y)).1 ≠ 0 := fun t =>
-    (Real.sqrt_pos.2 (one_pos.trans_le (onCone_flow hS (onCone_pos y) u t).one_le)).ne'
+  have h1 : Continuous fun t => planeFlow S u t (pos S y) :=
+    continuous_iff_continuousAt.2 fun t => (hasDerivAt_planeFlow S u (pos S y) t).continuousAt
+  have h2 : ∀ t, √(planeFlow S u t (pos S y)).1 ≠ 0 := fun t =>
+    (Real.sqrt_pos.2 (one_pos.trans_le (onCone_planeFlow hS (onCone_pos y) u t).one_le)).ne'
   exact ((h1.fst.sqrt).inv₀ h2).smul h1.snd.fst
 
 /-- The first coordinate is `cosh²` of the distance from the centre. -/
@@ -149,7 +150,7 @@ theorem exists_move_zero (hS : IsNine S) (y : E) : ∃ u t, move S u t 0 = y := 
   · have h0 := norm_ne_zero_iff.2 h
     have hu : ‖‖y‖⁻¹ • y‖ = 1 := by rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ h0]
     refine ⟨‖y‖⁻¹ • y, Real.arsinh ‖y‖, ?_⟩
-    rw [move, flow_pos_zero hS hu, ofCone_pos, Real.sinh_arsinh, smul_smul, mul_inv_cancel₀ h0,
+    rw [move, planeFlow_pos_zero hS hu, ofCone_pos, Real.sinh_arsinh, smul_smul, mul_inv_cancel₀ h0,
       one_smul]
 
 theorem size_act_of_fix (hM : Fits M S) {k : M.Isom} (hk : act k 0 = 0) (y : E) :
@@ -165,7 +166,7 @@ theorem le_cosh_sq {x : ℝ} (hx : 0 ≤ x) : x ≤ Real.cosh x ^ 2 := by
 
 /-- The orbit of the centre under the group of all isometries. -/
 theorem isOrbit (hS : IsNine S) (hM : Fits M S) :
-    Orbit.IsOrbit (size ι E) (field S) (fun g : M.Isom => pos S (act g 0)) (rot hS hM) where
+    Orbit.IsOrbit (size ι E) (field S) (fun g : M.Isom => pos S (act g 0)) (planeRot hS hM) where
   continuous_orbit := continuous_pos.comp
     (continuous_act.comp (continuous_id.prodMk continuous_const))
   isCompact_le R := by
@@ -186,17 +187,18 @@ theorem isOrbit (hS : IsNine S) (hM : Fits M S) :
     M.chart.symm.continuous.comp (continuous_move hS u (M.chart x))
   rot_add u s t := IsometryEquiv.ext fun y => (move_move hS u s t y).symm
   hasDerivAt_rot u t g := by
-    have h : ∀ s, pos S (act (rot hS hM u s * g) 0) = flow S u s (pos S (act g 0)) := fun s =>
+    have h : ∀ s, pos S (act (planeRot hS hM u s * g) 0) =
+        planeFlow S u s (pos S (act g 0)) := fun s =>
       pos_move hS u s (act g 0)
-    change HasDerivAt (fun s => pos S (act (rot hS hM u s * g) 0))
-      (field S u (pos S (act (rot hS hM u t * g) 0))) t
+    change HasDerivAt (fun s => pos S (act (planeRot hS hM u s * g) 0))
+      (field S u (pos S (act (planeRot hS hM u t * g) 0))) t
     simp only [h]
-    exact hasDerivAt_flow S u (pos S (act g 0)) t
+    exact hasDerivAt_planeFlow S u (pos S (act g 0)) t
   polar g := by
     obtain ⟨u, t, h1⟩ := exists_move_zero hS (act g 0)
-    refine ⟨u, t, (rot hS hM u t)⁻¹ * g, (mul_inv_cancel_left _ _).symm, fun h => ?_⟩
-    have h2 : act ((rot hS hM u t)⁻¹ * g) 0 = 0 := by
-      rw [act_mul, ← h1, ← act_rot hS hM, act_inv_act]
+    refine ⟨u, t, (planeRot hS hM u t)⁻¹ * g, (mul_inv_cancel_left _ _).symm, fun h => ?_⟩
+    have h2 : act ((planeRot hS hM u t)⁻¹ * g) 0 = 0 := by
+      rw [act_mul, ← h1, ← act_planeRot hS hM, act_inv_act]
     exact size_act_of_fix hM h2 (act h 0)
 
 /-! ### The fixed vector -/

@@ -1,10 +1,6 @@
-# taut-kazhdan-plane, 2026-12-18T06:30Z: Rigidity: property (T) of the isometry group of the Cayley hyperbolic plane and of its torsion-free cocompact lattices
-GroupApproximation.Taut.Kazhdan.PlaneNine GroupApproximation.Taut.Kazhdan.isNine_gen GroupApproximation.Taut.Kazhdan.IsNine.fierz₃ GroupApproximation.Taut.Kazhdan.IsNine.sum_curv_turned
-GroupApproximation.Taut.Kazhdan.PlaneGap GroupApproximation.Taut.Kazhdan.IsPlaneGapData.gap_eq GroupApproximation.Taut.Kazhdan.IsPlaneGapData.gap
-GroupApproximation.Taut.Kazhdan.OrbitField GroupApproximation.Taut.Kazhdan.Orbit.der_comm GroupApproximation.Taut.Kazhdan.Orbit.der_der_base_apply
-GroupApproximation.Taut.Kazhdan.Orbit GroupApproximation.Taut.Kazhdan.Orbit.exists_fixed
-GroupApproximation.Taut.Kazhdan.PlaneField GroupApproximation.Taut.Kazhdan.br_br_field GroupApproximation.Taut.Kazhdan.sum_der_le GroupApproximation.Taut.Kazhdan.lap_field
-GroupApproximation.Taut.Kazhdan.PlaneFlow GroupApproximation.Taut.Kazhdan.onCone_flow GroupApproximation.Taut.Kazhdan.pair_flow GroupApproximation.Taut.Kazhdan.flow_pos_zero
+# taut-kazhdan-plane, 2026-12-18T07:00Z: Rigidity: property (T) of the isometry group of the Cayley hyperbolic plane and of its torsion-free cocompact lattices
+GroupApproximation.Taut.Kazhdan.PlaneGap GroupApproximation.Taut.Kazhdan.IsPlaneGapData.gap_eq_dim GroupApproximation.Taut.Kazhdan.IsPlaneGapData.gap_eq GroupApproximation.Taut.Kazhdan.IsPlaneGapData.gap
+GroupApproximation.Taut.Kazhdan.PlaneFlow GroupApproximation.Taut.Kazhdan.onCone_planeFlow GroupApproximation.Taut.Kazhdan.pair_planeFlow GroupApproximation.Taut.Kazhdan.planeFlow_pos_zero
 GroupApproximation.Taut.Kazhdan.PlaneOrbit GroupApproximation.Taut.Kazhdan.isOrbit GroupApproximation.Taut.Kazhdan.exists_fixed_plane
 GroupApproximation.Taut.Kazhdan.Cocompact GroupApproximation.Taut.Kazhdan.exists_cutoff GroupApproximation.Taut.Kazhdan.hasKazhdanPropertyT_of_isUniformAction
 GroupApproximation.Taut.Kazhdan.PlaneMain GroupApproximation.Taut.Kazhdan.kazhdan_cayleyIsom GroupApproximation.Taut.Kazhdan.hasKazhdanPropertyT_of_isPlaneLattice GroupApproximation.Taut.Kazhdan.planeTheoremTwo_of_isPlaneLattice GroupApproximation.Taut.Kazhdan.planeIsTaut_of_isPlaneLattice GroupApproximation.Taut.Kazhdan.planeAllGroups_of_isPlaneLattice
