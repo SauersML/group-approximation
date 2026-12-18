@@ -55,3 +55,10 @@ Marrakchi and de la Salle, arXiv:2001.02490: Theorem 4.3, Question 4.5, Theorem 
 **Versions landed, 17 December 2026** (note by the agent who landed the pages): claim sha256 `b58e76a43053c6738779b946e6deb2978e72fd7d5e3342a87ad65572d776f15c`, proof sha256 `e3fdcf32c91f5f40d98610856eced0456189f5cc9b307bb8a1f5a4805c17118c`. The readings above are of the author's working files; the pages were made from them, the mathematics is the same.
 
 **Later change, 17 December 2026** (by the agent who keeps the graph). One sentence that points to `sp-n-1-critical-l-p-exponent-is-4n-plus-2` was added on the claim page, nothing else. New version of the claim page: sha256 `b76e8097726be134a332befd23f6d2cfe724e916e879a55de422b848e2809369`. The readings above are of earlier versions of that page.
+
+**Later change, 18 December 2026** (by the agent who keeps the graph). The proof page now begins with a short proof of Step 1, which this reviewer has not read; its review is `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p-proof-2` in this folder. This review covers Steps 2 and 3 and the older proof of Step 1, which is now at the end of the page. In Step 3 one half-sentence was taken out that only the older proof needs: a torsion-free lattice meets the finite centre trivially. On the claim page the status and points 1 and 2 of "What is lost" were written anew; the theorem and the numbers are the same.
+
+## Names and versions on main
+
+- `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p`: sha256 `c3e9d0f09316f366139e8a6044eb4dc47370db9395adf4d015f6040ec4def783`
+- `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p-proof`: sha256 `5ce0accd1adfcae41d4170c54533d0d1c17eeedcf6f50a999ab63b71e672ea67`

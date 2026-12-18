@@ -7,7 +7,7 @@ distinct_from:
   quaternionic-lattices-have-fixed-points-on-l-r-beyond-four: "That is about measure preserving actions, with values in Hilbert fields, for r up to 4.4. This is about all isometric actions on L^p, with the full range of the same method, and includes F_4(-20)."
 ---
 
-**Status, 2026-12-17. PROVED (AI proof, no human has read it),** given the quoted theorems of Marrakchi and de la Salle. Proof: `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p-proof`; it builds on Part B, the proof of `quaternionic-lattices-have-fixed-points-on-l-r-beyond-four`. One AI agent read it in full and found it correct; the Bochner formula it rests on was read in full by two. We found no explicit bound above 2 in print. Searched on 17 December 2026: web, arXiv, DataCite with Zenodo, GitHub, Semantic Scholar (papers citing the main sources), HAL, Crossref, Numdam. Not searched: OpenAlex, MathOverflow, MathSciNet, zbMATH, Google Scholar.
+**Status, 2026-12-18. PROVED (AI proof, no human has read it),** given the quoted theorems of Marrakchi and de la Salle. Proof: `sp-n-1-and-f4-have-fixed-points-on-explicit-l-p-proof`. Its main part is short and stands by itself. An older proof of that part is behind it; it builds on Part B, the proof of `quaternionic-lattices-have-fixed-points-on-l-r-beyond-four`. Each of the two proofs was read in full by one AI agent and found correct. The Bochner formula of the older one was read in full by two. We found no explicit bound above 2 in print. Searched on 17 December 2026: web, arXiv, DataCite with Zenodo, GitHub, Semantic Scholar (papers citing the main sources), HAL, Crossref, Numdam. Not searched: OpenAlex, MathOverflow, MathSciNet, zbMATH, Google Scholar.
 
 ## Statement
 Let r*(n) = 2 + 2 [ (4n-1)(n+1) + (2n+1) sqrt((n+1)(5n+1)) ] / (n+2)^2 for n >= 2, and r*(F) = (26 + 4 sqrt 33)/3.
@@ -35,9 +35,9 @@ with Q has no bad term. It is so strongly positive that it survives the weight |
 unbounded action on L^p can be turned into an unbounded one of this kind on L^q for every q > p (Marrakchi-de la Salle).
 
 ## What is lost between r* and 4n+2 (or 22)
-1. *The primitive.* Part B uses the harmonic primitive. For r > 2 the one that minimises the L^r norm of its derivative is better. Not worked out here.
-2. *The estimate (B1).* It keeps only the part of nabla B that determines the gradient of |B|, and treats its two components as independent. The test function attains (B1) in both components, but not the worst
-   ratio between them.
+1. *The primitive.* The proof uses the harmonic primitive. For r > 2 the one that minimises the L^r norm of its derivative is better. Not worked out here.
+2. *The estimate at one point.* The proof uses the second derivatives of the harmonic primitive at one point, and only that they are symmetric with trace 0. As a statement about one point the estimate is sharp:
+   for every r > r* there are first and second derivatives for which it fails (1.6 of the proof). So this estimate ends at r*. Another weight, another equation or an argument that is not pointwise is not ruled out.
 3. *The spectral gap.* Q was chosen to see no curvature. A tensor that sees a little of it, paid for by the spectral gap of L^2(Y), is better only if that gap is large. For general Y it is limited by the complementary series.
 
 ## Credit and nearest results
