@@ -459,7 +459,7 @@ theorem toEquiv_mem (S : Taut.Hyp K n ≃ᵢ Taut.Hyp K n) :
   exact h
 
 theorem isometry_of_mem {T : Equiv.Perm (hypSpace K n)} (hT : T ∈ isomGroup K n) :
-    Isometry (fun x : Taut.Hyp K n => (T x : Taut.Hyp K n)) := by
+    Isometry (α := Taut.Hyp K n) (β := Taut.Hyp K n) T := by
   have h : ∀ x y : hypSpace K n, hypDist (T x).1 (T y).1 = hypDist x.1 y.1 := hT
   exact isometry_iff_dist_eq.2 fun x y =>
     (hypDist_val (T x) (T y)).symm.trans ((h x y).trans (hypDist_val x y))
