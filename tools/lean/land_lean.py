@@ -107,7 +107,9 @@ for i in range(6):
     if any(put[f] != mine[f] for f in files): stop("a file came out different")
     put["GroupApproximation.lean"] = git("hash-object", "-w", "--stdin", inp="\n".join(lines).encode()).strip()
     lie = {l.split("\t")[1]: l.split()[2] for l in git("ls-tree", "-r", M, "--", f"incoming/{lane}/").split("\n") if l}; own = f"incoming/{lane}/"
-    away = [p for p, h in lie.items() if put.get(p[len(own):]) == h]   # what lands leaves incoming/, and the list with the last file
+    away = [p for p, h in lie.items() if (put.get(p[len(own):]) or main.get(p[len(own):])) == h]   # what is in the library now leaves incoming/, and the list with the last file
+    state = re.search(rf"^folder incoming/{lane}, state (\w+)$", log, re.M)
+    if any(p.endswith(".lean") for p in lie if p not in away) and state and state[1] == git("rev-parse", f"{M}:incoming/{lane}").strip(): away = []   # but a folder that is built stays whole while others of its files wait: a smaller one would be built again for nothing
     c = own + "check.txt"   # notes may stay, but a list without Lean files would be built again with every change of a note
     if c in lie and not any(p.endswith(".lean") for p in lie if p not in away): away.append(c)
     git("update-index", "--index-info", inp=("".join(f"0 {'0' * 40}\t{p}\n" for p in away) + "".join(f"100644 {h}\t{d}\n" for d, h in put.items())).encode())

@@ -126,6 +126,9 @@ class Main:
         put = {own + k: v for k, v in files.items()}
         if not again and not gone and own + "check.txt" in self.have and texts([own + "check.txt"])[0].decode().partition("\n")[2] == listing and all(self.have.get(k) == h for k, h in blobs(put, G).items()):
             raise Same("nothing has changed since the last push of this lane. If it has to be built again, because the library has changed under it: REPLACE=1.")
+        if not again and built(lane, tree(lane)) and all(self.have.get(k) == h for k, h in blobs(put, G).items()) and set(listing.split("\n")) <= set(texts([own + "check.txt"])[0].decode().split("\n")):
+            there = {l.split("\t")[1]: l.split()[2] for l in git("ls-tree", "-r", M, "--", *(f[len(own):] for f in gone)).split("\n") if l}
+            if all(there.get(f[len(own):]) == self.have[f] for f in gone): raise Same("the job only takes out files that are in the library by now, and the rest is built. They go out with your next change, so that nothing is built twice.")
         put[own + "check.txt"] = f"# {lane}, {time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())}: {msg}\n{listing}".encode()   # the machines read this time
         return put, gone, msg, True, say
 
