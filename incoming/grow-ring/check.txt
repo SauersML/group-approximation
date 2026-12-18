@@ -1,5 +1,0 @@
-# grow-ring, 2026-12-18T00:23Z: Growth: the fluctuations of exclusion processes on a ring, all asymmetries against zero
-GroupApproximation.Growth.Exact.TwoSites GroupApproximation.Growth.Exact.hasDerivAt_cross
-GroupApproximation.Growth.Exact.RingMain GroupApproximation.Growth.Exact.ringSpread
-GroupApproximation.Growth.Exact.RingPoint GroupApproximation.Growth.Exact.ringPoint
-GroupApproximation.Growth.Exact.RingStart GroupApproximation.Growth.Exact.sum_ups_close GroupApproximation.Growth.Exact.nonempty_shape
