@@ -627,29 +627,33 @@ jobs:
         id: source-scan
         continue-on-error: true
         run: |
-          python3 scripts/check.py
+          # Every check runs, whatever the one before it said: a red scan names all
+          # findings, and the step is red if one of them is.
+          failed=0
+          python3 scripts/check.py || failed=1
           # The Palomar submission surface: the challenge/solution shared
           # block, the challenge's Mathlib-only imports, and the comparator
           # configuration.  All three are invisible in a green build and each
           # of them breaks the registry submission after the commit is public.
-          python3 scripts/check_palomar_submission.py
+          python3 scripts/check_palomar_submission.py || failed=1
           # cairn check validates the research graph; the regenerated
           # FRONTIER.md is not diffed because it embeds lock countdowns
           # and mtime-derived sections that are time-dependent by design.
-          bin/cairn check
+          bin/cairn check || failed=1
           # The MF-radical paper package: every ledger row must name a real
           # declaration that the paper audit prints, and every closed endpoint
           # the audit prints must appear in the ledger.  Both directions
           # matter -- a row for a renamed theorem and an advertised endpoint
           # the ledger omits are equally invisible in a green build.
-          python3 scripts/check_mf_radical_ledger.py
+          python3 scripts/check_mf_radical_ledger.py || failed=1
           # The one-sided-transport paper package: the same two directions
           # as the ledger above, plus the one this manuscript needs because it
           # is still being edited -- every `\label` the paper prints must have
           # a ledger row, so a new numbered statement cannot ship without a
           # declaration behind it.  This gate had never run in CI, and it was
           # failing on main when it was first run locally.
-          python3 scripts/check_onesided_transport_ledger.py
+          python3 scripts/check_onesided_transport_ledger.py || failed=1
+          exit "$failed"
 
       # The non-MF paper has its own generated roster and numbered-claim
       # manifest.  Every visible badge is exact, and the two load-bearing

@@ -1,6 +1,9 @@
 import GroupApproximation.Sofic.HyperlinearUltraproduct
 import GroupApproximation.Sofic.HyperlinearAmplification
 import GroupApproximation.Meta.AxiomGuard
+import GroupApproximation.Analysis.HyperlinearTraceVanishingModels
+import GroupApproximation.Analysis.HyperlinearOneSumModels
+import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
 # Trace-preserving unitary matrix models of hyperlinear groups
@@ -47,10 +50,6 @@ def HyperlinearTracePreservingModelStatement : Prop :=
   ∀ (G : Type u) [Group G] [Countable G], IsHyperlinear G → HasTracePreservingMatrixModel G
 
 end GroupApproximation
-import GroupApproximation.Analysis.HyperlinearTraceVanishingModels
-import GroupApproximation.Analysis.HyperlinearOneSumModels
-import Mathlib.Analysis.SpecificLimits.Basic
-import GroupApproximation.Meta.AxiomGuard
 
 /-!
 # Countable hyperlinear groups have trace-preserving unitary matrix models
