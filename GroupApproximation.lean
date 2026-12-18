@@ -8152,6 +8152,9 @@ import GroupApproximation.BooneHigman.Statement.API
 import GroupApproximation.BooneHigman.Statement.ModelTests
 import GroupApproximation.BooneHigmanLinear.CharZero.ElementaryFactor
 import GroupApproximation.KExclusion.Felt
+import GroupApproximation.KExclusion.Line.Boxes
+import GroupApproximation.KExclusion.Line.Exists
+import GroupApproximation.KExclusion.Line.Path
 import GroupApproximation.KExclusion.Numbers.Fronts
 import GroupApproximation.KExclusion.Numbers.Loops
 import GroupApproximation.KExclusion.Numbers.Squares

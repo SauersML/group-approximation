@@ -1,4 +1,0 @@
-# kflux-line, 2026-12-18T05:04Z: K-exclusion: almost surely there is exactly one course of events, and its means are the limits of those in boxes
-GroupApproximation.KExclusion.Line.Path GroupApproximation.KExclusion.existsUnique_runs
-GroupApproximation.KExclusion.Line.Exists GroupApproximation.KExclusion.pathsExist
-GroupApproximation.KExclusion.Line.Boxes GroupApproximation.KExclusion.ae_eventually_crossings GroupApproximation.KExclusion.tendsto_integral_crossed GroupApproximation.KExclusion.integrable_crossed GroupApproximation.KExclusion.ae_exists_block GroupApproximation.KExclusion.crossed_hear
