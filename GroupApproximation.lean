@@ -6266,6 +6266,7 @@ import GroupApproximation.Growth.Analytic.Main
 import GroupApproximation.Growth.Analytic.Series
 import GroupApproximation.Growth.Analytic.Statement
 import GroupApproximation.Growth.Analytic.Strip
+import GroupApproximation.Growth.Analytic.Tests
 import GroupApproximation.Growth.Analytic.Vitali
 import GroupApproximation.Growth.Compare.Blocks
 import GroupApproximation.Growth.Compare.Box
