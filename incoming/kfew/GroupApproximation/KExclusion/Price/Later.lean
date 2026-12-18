@@ -81,7 +81,7 @@ theorem exists_saves_of_flat_lt (hp : 0 < p) (hpK : p < K) (hω : ∀ e ∉ H, �
   have ha : 0 ≤ K - p := (sub_pos.2 hpK).le
   obtain ⟨y, hy⟩ := exists_flat hp hpK ω' 0 N x
   have h1 := flat_le_price (K := K) (p := p) ω 0 N x y
-  obtain ⟨z, w, -, h2⟩ := (Route.price_lt_iff ha hp.le mem_all ω' 0 N x y
+  obtain ⟨z, w, -, h2⟩ := (price_lt_iff ha hp.le mem_all ω' 0 N x y
     (price (K - p) p Set.univ ω 0 N x y - (g + r))).1 (by linarith)
   obtain ⟨q, -, h3⟩ := Route.exists_saves ha hp.le ⟨0, N, x, y, z, w⟩ hω hH hc hgr (by
     change Route.price (K - p) p ω' ⟨0, N, x, y, z, w⟩ + (g + r) <

@@ -147,7 +147,7 @@ theorem exists_apart_routes (ha : 0 ≤ a) (hb : 0 ≤ b) (ω : Blocks) {n : ℕ
     intro u v r hr
     have h1 : price a b Set.univ ω 0 n u v < min r (price a b Set.univ ω 0 n u v + δ) :=
       lt_min hr (by linarith)
-    obtain ⟨D, hD, h2⟩ := exists_strand ha hb Set.univ ω u n v _
+    obtain ⟨D, hD, h2⟩ := exists_strand Set.univ ω u n v _
       ((ENNReal.lt_ofReal_iff_toReal_lt (cost_ne_top hA ω 0 n u v)).2 h1)
     refine ⟨D, hD, fun L hL hDL ↦ ?_⟩
     obtain ⟨P, -, h3, h4⟩ := h2 L hL hDL
