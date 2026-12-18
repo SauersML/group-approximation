@@ -46,7 +46,7 @@ the marks `X`. -/
 structure Side (A M D H ρ : ℝ) (b K : ℕ) (F φ : ℝ → ℝ) (k : ℕ → ℝ) (X : ℕ → ℕ) : Prop where
   F_le : ∀ t, 0 ≤ t → |F t| ≤ A * (1 + t)
   φ_lip : ∀ x y, |φ x - φ y| ≤ M * |x - y|
-  φ_near : ∀ t, 0 ≤ t → t ≤ b + 2 → |φ t - lifted D H b F t| ≤ D
+  φ_near : ∀ t : ℝ, 0 ≤ t → t ≤ b + 2 → |φ t - lifted D H b F t| ≤ D
   k_near : ∀ x : ℕ, (x : ℝ) ≤ (b + 2) * ρ ^ 2 → |k x / ρ - F (x / ρ ^ 2)| ≤ D
   k_le : ∀ x : ℕ, |k x| ≤ A * ρ * (1 + x / ρ ^ 2)
   mono : Monotone X

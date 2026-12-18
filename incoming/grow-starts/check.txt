@@ -1,4 +1,4 @@
-# grow-starts, 2026-12-17T21:25Z: Growth: a given start is enclosed by corners; walks with a small drift; only the start in the box counts
+# grow-starts, 2026-12-18T01:11Z: Growth: a given start is enclosed by corners; walks with a small drift; only the start in the box counts
 GroupApproximation.Growth.Starts.Walk GroupApproximation.Growth.Walk.staysAbove GroupApproximation.Growth.Walk.staysBelow GroupApproximation.Growth.Walk.movesLittle
 GroupApproximation.Growth.Starts.Hit GroupApproximation.Growth.Walk.hits
 GroupApproximation.Growth.Starts.Local GroupApproximation.Growth.chain_sameIn

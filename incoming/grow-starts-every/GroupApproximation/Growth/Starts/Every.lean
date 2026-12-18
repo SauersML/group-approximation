@@ -363,8 +363,7 @@ theorem startsAgree (hK : KeepsRising) (hT : TestRises) (hL : LineExists)
         exact abs_le.2 ⟨by linarith [h9.2, h10.1], by linarith [h9.1, h10.2]⟩
       have h9 := (abs_le.1 h8).2
       linarith
-    · change |sgn s * (Φ k V - Φ 0 V)| ≤ 1
-      rw [abs_sgn_mul]
+    · rw [abs_sgn_mul]
       have h8 := hΦ01 k hk V
       have h9 := hΦ01 0 le_rfl V
       exact abs_le.2 ⟨by linarith [h8.1, h9.2], by linarith [h8.2, h9.1]⟩
