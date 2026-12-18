@@ -81,5 +81,7 @@ At a corner a detour towards the other line costs nothing, and this is where a s
 
 ## Names and versions on main
 
-- `the-speed-has-no-corner-at-any-rate`: sha256 `ee68c440bd9a49948ca066d4c8353f7a2009598ff9c2ad5aaea8c9192b84ef68`
+- `the-speed-has-no-corner-at-any-rate`: sha256 `51f7cf9b176aaaed3a6ce099c998dda78716b3f652a5765780c68f0d3ddf7867`
 - `the-speed-has-no-corner-at-any-rate-pf`: sha256 `18fa3306d54843f650b2e2eddafa0f7b1ba89a3eed14986ee996d967c8ded573`
+
+Late on 17 December 2026 the credit lines on the claim page `the-speed-has-no-corner-at-any-rate` were changed after the reading; this reviewer has not seen the new ones. Statement and proof are unchanged.

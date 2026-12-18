@@ -29,5 +29,7 @@ Read completely: the claim page and the proof page. After that the credits on bo
 
 ## Names and versions on main
 
-- `a-crystal-of-springs-with-walls-keeps-its-places`: sha256 `b171742a609dd4979ec220d947ef74418c9879e03e2d723ffe77a11245d660ad`
+- `a-crystal-of-springs-with-walls-keeps-its-places`: sha256 `bdc9723a42485cbe49cde4ad1f8ae8a26805e546d420e53e318893730f0e88a7`
 - `a-crystal-of-springs-with-walls-keeps-its-places-proof`: sha256 `a02069ff0fe63d1d77474c403e33516b7ee96fdc915697bb9dd4369398da319f`
+
+Late on 17 December 2026 the credits on the claim page were changed once more: one sentence in the first paragraph and the two lines on Heydenreich, Merkl and Rolles and on Aumann. I have read these lines, but not opened the two papers. Claim, setting and proof are unchanged.

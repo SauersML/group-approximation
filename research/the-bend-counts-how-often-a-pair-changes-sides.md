@@ -59,4 +59,6 @@ In the last two rows it stays above `2(p+q)`, that is 3 and 3.8, by the theorem.
 
 * For `e = 0` the speed is explicit, and all of this is elementary.
 * Pairs of second class particles, the steps by which two edges differ, are a much used tool for exclusion.
-* **Nobody has searched yet** whether the count, or the equality with a diffusivity, is known. So it is not called new.
+* **To take the pair without names is in print:** M. Balázs and T. Seppäläinen, *Fluctuation bounds for the asymmetric simple exclusion process*, arXiv:0806.0829, Section 5 (excerpts only); M. Balázs, J. Komjáthy, T. Seppäläinen, *Microscopic concavity and fluctuation bounds in a class of deposition processes*, Ann. Inst. H. Poincaré Probab. Statist. 48 (2012), 151-187, Sections 2.6 and 2.8.1 (read). The second class particles are kept in order, and the name of the marked one walks between them; it can change only while two of them are neighbours. There this shows how two marked particles stay in order. It is not used for a count.
+* Near: P. A. Ferrari, P. Gonçalves, J. B. Martin, Ann. Inst. H. Poincaré Probab. Statist. 45 (2009), 1048-1064, on the probability that two second class particles meet in a fan (abstract only).
+* *Searches* (17 December 2026): the web, Crossref, DataCite, and MathOverflow (by titles). They did not show the bend of the current as a number of overtakes or as a relative diffusivity, nor a lower bound for the bend where the equilibrium is not known. OpenAlex and the arXiv's own search are still missing. So it is not called new.

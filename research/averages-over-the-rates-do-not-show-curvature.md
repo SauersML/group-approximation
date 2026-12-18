@@ -30,7 +30,7 @@ Steps `±1`; up at rate `p`, down at rate `q`, `0 <= q < p`; double up-moves at 
 
 *And yet for every `e > 0` the second derivative `w''` is 0 at almost every slope.*
 
-**Compared with the speed `v`.** Known for `v`: 1 and 2; the order in 3, where the last part says that a double ring does at least what a single one does; 4 and 5, shown below; that it is concave; 7 with `λ^(2+δ)` in place of `λ^(1+δ)`; and the derivative in 6 for almost every `q`. Where `w` has more, for instance the bounds in 3, the example only gets stronger. So all of this together, for all rates at once, doesn't give one slope with `v'' < 0`.
+**Compared with the speed `v`.** Known for `v`: 1 and 2; the order in 3, where the last part says that a double ring does at least what a single one does; 4 and 5, shown below; that it is concave; 7 with `λ^(2+δ)` in place of `λ^(1+δ)`; and the derivative in 6, by `the-speed-has-no-corner-at-any-rate`. Where `w` has more, for instance the bounds in 3, the example only gets stronger. So all of this together, for all rates at once, doesn't give one slope with `v'' < 0`.
 
 *4 and 5 for `v`.* Take the equilibrium of slope `u` that is a limit of averages over time from the straight edge with a random phase. It is invariant under shifts. As `(-,+)` and `(+,-)` are equally frequent,
 `v = 2(p-q+2e) P(-,+) + 2e P(-,+,+)`.

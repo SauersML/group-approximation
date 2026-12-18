@@ -57,5 +57,7 @@ The page `averages-over-the-rates-do-not-show-curvature-pf` only says where the 
 
 ## Names and versions on main
 
-- `averages-over-the-rates-do-not-show-curvature`: sha256 `39efbbd396e825dc5d0cd46e64155a6dfe32ee6a06637cb36c88e6333ca42332`
+- `averages-over-the-rates-do-not-show-curvature`: sha256 `668772d45a8098d5dda19c84aa82216b5f25ab46e02c6e8fb19f8305f9a19638`
 - `averages-over-the-rates-do-not-show-curvature-pf`: sha256 `80d20a2193fe18fd48dede73b92280dcb740ca15d455250201c733531a6e0cd5`
+
+Late on 17 December 2026 one phrase on the claim page `averages-over-the-rates-do-not-show-curvature` was changed after the reading: the derivative in 6 is now known at every rate and not only at almost every one. This reviewer has not seen the new phrase.
