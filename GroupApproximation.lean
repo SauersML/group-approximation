@@ -7836,6 +7836,7 @@ import GroupApproximation.StrictCat.OfParts
 import GroupApproximation.StrictCat.Orientals
 import GroupApproximation.StrictCat.Pieces
 import GroupApproximation.StrictCat.Poly.Agree
+import GroupApproximation.StrictCat.Poly.AnyOrientals
 import GroupApproximation.StrictCat.Poly.AtomsFree
 import GroupApproximation.StrictCat.Poly.Bridge
 import GroupApproximation.StrictCat.Poly.Cells
@@ -7849,10 +7850,15 @@ import GroupApproximation.StrictCat.Poly.Extend
 import GroupApproximation.StrictCat.Poly.Family
 import GroupApproximation.StrictCat.Poly.FibrantEM
 import GroupApproximation.StrictCat.Poly.Generated
+import GroupApproximation.StrictCat.Poly.HomOfCat
 import GroupApproximation.StrictCat.Poly.LeftAdjoint
 import GroupApproximation.StrictCat.Poly.NerveKeeps
+import GroupApproximation.StrictCat.Poly.OrientalsExist
+import GroupApproximation.StrictCat.Poly.OrientalsTable
+import GroupApproximation.StrictCat.Poly.OrientalsUnique
 import GroupApproximation.StrictCat.Poly.PolyCat
 import GroupApproximation.StrictCat.Poly.PolyNerve
+import GroupApproximation.StrictCat.Poly.PolyNerveOut
 import GroupApproximation.StrictCat.Poly.PolyOf
 import GroupApproximation.StrictCat.Poly.Polygraph
 import GroupApproximation.StrictCat.Poly.Replace
