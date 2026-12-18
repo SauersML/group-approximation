@@ -81,6 +81,7 @@ theorem semi_mul_add {f g : Ω → ℝ} (hf : R.Tame f) (hg : R.Tame g) (c t : �
   rw [e2] at h2
   exact h2.unique h1
 
+omit [Fintype I] in
 theorem tame_list_sum {κ : Type*} (c : κ → ℝ) (f : κ → Ω → ℝ) (hf : ∀ i, R.Tame (f i))
     (s : List κ) : R.Tame fun y ↦ (s.map fun i ↦ c i * f i y).sum := by
   induction s with

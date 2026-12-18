@@ -4,6 +4,7 @@ import GroupApproximation.Taut.Deform.Theorem
 import GroupApproximation.Taut.Frame.AllGroups
 import GroupApproximation.Taut.Frame.Coupling
 import GroupApproximation.Taut.Frame.Sides
+import GroupApproximation.Taut.Frame.Two
 import GroupApproximation.Taut.Lattice.Action
 import GroupApproximation.Taut.Plane.Action
 
