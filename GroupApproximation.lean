@@ -7968,6 +7968,7 @@ import GroupApproximation.Taut.Ergodic.Statement
 import GroupApproximation.Taut.Ergodic.Translate
 import GroupApproximation.Taut.Ergodic.Weights
 import GroupApproximation.Taut.Frame.AllGroups
+import GroupApproximation.Taut.Frame.Assembly
 import GroupApproximation.Taut.Frame.Chart
 import GroupApproximation.Taut.Frame.Coupling
 import GroupApproximation.Taut.Frame.Defs
@@ -7978,6 +7979,8 @@ import GroupApproximation.Taut.Frame.IsomHaar
 import GroupApproximation.Taut.Frame.IsomHyp
 import GroupApproximation.Taut.Frame.IsomICC
 import GroupApproximation.Taut.Frame.IsomLattice
+import GroupApproximation.Taut.Frame.Main
+import GroupApproximation.Taut.Frame.MainTwo
 import GroupApproximation.Taut.Frame.Sides
 import GroupApproximation.Taut.Frame.Statement
 import GroupApproximation.Taut.Frame.Two
