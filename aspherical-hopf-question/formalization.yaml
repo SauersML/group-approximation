@@ -50,14 +50,14 @@ sources:
       17 December 2026: at 11:32 UTC for a map that is not injective, in every sufficiently large dimension, and
       at 11:44 UTC for every dimension from 630 on, with a map that is also onto. On the same day AI agents that
       had no part in the proof searched separately for an earlier answer and for earlier work on the steps:
-      arXiv, zbMATH, Crossref, the DataCite register, HAL, GitHub, the titles and abstracts of all works at
-      Hexagon since September 2026, MathOverflow, public lists of results found with AI, the papers that cite
+      arXiv, zbMATH, Crossref, OpenAlex, the DataCite register, HAL, GitHub, the titles and abstracts of all
+      works at Hexagon since September 2026, MathOverflow, public lists of results found with AI, the papers that cite
       the ones below, and about fifty web searches. No earlier answer was found; the two newest papers on the
       question, of 11 November and 8 December 2026, treat it as open. A newer paper on aspherical spaces was
       also opened: L. Bartholdi, V. Ionin, A. Kuzminskiy and R. Mikhailov, On the Whitehead asphericity
       conjecture (arXiv:2612.22493, version 1, 14 December 2026), which has a Lean proof of its main theorem. It
       is about subcomplexes of aspherical two-dimensional complexes and says nothing about manifolds, maps of
-      degree one or Hopfian groups. Not searched: OpenAlex, MathSciNet, Google Scholar and Zenodo's own search.
+      degree one or Hopfian groups. Not searched: MathSciNet, Google Scholar, aiXiv and Zenodo's own search.
       Not seen: the text of Hausmann's paper of 1987. A search can miss work, and this is not a certification of
       priority. The same repository has a written proof, not formalized, for smooth manifolds in every
       dimension from 4 on (first committed on 16 December 2026, 21:24 UTC). Another theorem
