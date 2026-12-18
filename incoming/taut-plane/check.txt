@@ -1,2 +1,2 @@
-# taut-plane, 2026-12-18T07:40Z: Rigidity: the isometry group of the Cayley hyperbolic plane is taut, with nothing assumed
-GroupApproximation.Taut.Frame.PlaneFinal GroupApproximation.Taut.Plane.exists_planeLattice GroupApproximation.Taut.Plane.exists_planeLattice_kazhdan GroupApproximation.Taut.Plane.cayleyIsom_couplings GroupApproximation.Taut.Plane.cayleyIsom_isTaut GroupApproximation.Taut.Plane.cayleyIsom_allGroups GroupApproximation.Taut.Plane.cayleyIsom_allGroups_self
+# taut-plane, 2026-12-18T07:45Z: Rigidity: the isometry group of the Cayley hyperbolic plane is taut, with nothing assumed
+GroupApproximation.Taut.Frame.PlaneFinal GroupApproximation.Taut.Plane.exists_planeLattice GroupApproximation.Taut.Plane.exists_planeLattice_kazhdan GroupApproximation.Taut.Plane.cayleyIsom_isTaut GroupApproximation.Taut.Plane.cayleyIsom_allGroups GroupApproximation.Taut.Plane.cayleyIsom_allGroups_self

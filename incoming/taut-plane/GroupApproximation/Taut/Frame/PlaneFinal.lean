@@ -11,8 +11,6 @@ premise. `Plane.Lattice` constructs one. So nothing is left to assume.
 
 * `exists_planeLattice`: the Cayley hyperbolic plane has a torsion-free cocompact lattice.
 * `exists_planeLattice_kazhdan`: it has one with Kazhdan's property (T).
-* `cayleyIsom_couplings`: every ergodic coupling with itself of a torsion-free cocompact lattice of
-  the plane is given by isometries.
 * `cayleyIsom_isTaut`: the isometry group of the plane is taut, that is, each of its couplings with
   itself has exactly one equivariant map to it, up to null sets.
 * `cayleyIsom_allGroups`: every countable group that is measure equivalent to a lattice in the
@@ -34,8 +32,6 @@ namespace GroupApproximation.Taut.Plane
 
 open Cayley.Octo
 
-universe v
-
 /-- **The Cayley hyperbolic plane has a torsion-free cocompact lattice.** -/
 theorem exists_planeLattice [MeasurableSpace Tangent] [BorelSpace Tangent] :
     ∃ (Γ : Type) (_ : Group Γ) (_ : MulAction Γ Tangent), IsPlaneLattice Γ := by
@@ -48,14 +44,6 @@ theorem exists_planeLattice_kazhdan [MeasurableSpace Tangent] [BorelSpace Tangen
       IsPlaneLattice Γ ∧ HasKazhdanPropertyT.{0, 0} Γ := by
   obtain ⟨Γ, _, _, hΓ⟩ := exists_planeLattice
   exact ⟨Γ, inferInstance, inferInstance, hΓ, Kazhdan.hasKazhdanPropertyT_of_isPlaneLattice hΓ⟩
-
-/-- **Every ergodic coupling with itself** of a torsion-free cocompact lattice of the Cayley
-hyperbolic plane is given by isometries of the plane. -/
-theorem cayleyIsom_couplings [MeasurableSpace Tangent] [BorelSpace Tangent] {Γ : Type} [Group Γ]
-    [MulAction Γ Tangent] (hΓ : IsPlaneLattice Γ) {Ω : Type v} [MeasurableSpace Ω]
-    [StandardBorelSpace Ω] [MulAction (Γ × Γ) Ω] (m : Measure Ω) (hm : IsCoupling Γ Γ m)
-    (he : IsErgodic Γ Γ m) : IsGivenByPlaneIsometries Γ m :=
-  Kazhdan.planeTheoremTwo_of_isPlaneLattice hΓ Ω m hm he
 
 /-- **The isometry group of the Cayley hyperbolic plane is taut.** -/
 theorem cayleyIsom_isTaut (μ : Measure CayleyIsom) [μ.IsHaarMeasure] : Couplings.IsTaut μ := by

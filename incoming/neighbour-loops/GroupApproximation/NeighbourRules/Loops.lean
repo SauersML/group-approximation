@@ -4,8 +4,8 @@ import GroupApproximation.NeighbourRules.Plane
 # The lemma on loops: rings lower the integral along the shift
 
 Heights `h : ℤ → ℤ` are nondecreasing.  A ring at `k` replaces `h k` by
-`g (h (k - 1)) (h k) (h (k + 1))`, where the rule `g` keeps the order, commutes with constants, moves a place by at most `l`, and moves
-no place beyond its neighbours (`Rule`, `Rule.Within`).
+`g (h (k - 1)) (h k) (h (k + 1))`, where the rule `g` keeps the order, commutes with constants, moves
+a place by at most `l`, and moves no place beyond its neighbours (`Rule`, `Rule.Within`).
 
 The *shift* by `l` is a path of profiles: place after place from the left, the height at the place
 `r` goes from `h r` to `h (r + 1) + l` in unit steps (`shift`, `stage`).  Let `L` be the list of all

@@ -371,7 +371,7 @@ theorem tendsto_meanHeight_price (ha : 0 < a) (hb : 0 < b) (n : ℕ) (x y : ℤ)
     linarith [Real.add_one_le_exp (|v|)]
   have h2 := (tendsto_semi_price ha hb n x y (G := fun v ↦ v) measurable_id zero_le_one
     h1).add_const (b * (y : ℝ))
-  have h3 : tilt b (toll a b x) = fun z ↦ (a + b) * max ((z : ℝ) - x) 0 + b * (x : ℝ) :=
+  have h3 : tilt b (toll a b x) = fun z : ℤ ↦ (a + b) * max ((z : ℝ) - x) 0 + b * (x : ℝ) :=
     funext (tilt_toll ha.le hb.le x)
   refine h2.congr fun R ↦ ?_
   rw [← h3]
@@ -394,7 +394,7 @@ theorem integral_price_eq (ha : 0 < a) (hb : 0 < b) (n : ℕ) (x y : ℤ) :
   have h1 := tendsto_meanHeight_price ha hb n x y
   have h2 := tendsto_lineHeight (admissible_tilt (fair_toll ha.le hb.le x)) (add_pos ha hb).le
     (Nat.cast_nonneg n) y
-  have h3 : tilt b (toll a b x) = fun z ↦ (a + b) * max ((z : ℝ) - x) 0 + b * (x : ℝ) :=
+  have h3 : tilt b (toll a b x) = fun z : ℤ ↦ (a + b) * max ((z : ℝ) - x) 0 + b * (x : ℝ) :=
     funext (tilt_toll ha.le hb.le x)
   rw [← h3] at h1
   linarith [tendsto_nhds_unique h1 h2]
