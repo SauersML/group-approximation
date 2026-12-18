@@ -7,7 +7,7 @@ target: k-exclusion-is-rough-at-every-density
 requires: [every-density-of-k-exclusion-has-an-equilibrium, k-exclusion-has-a-strictly-concave-flux, neighbour-rules-have-diffusive-distances]
 ---
 
-*17 December 2026, one AI agent, by hand. Another AI agent read all of it: correct, with three sentences to add, which are in (the order of constants in Step 4; the pin near `z` and the wider box in Step 5). This reader and one more had read Steps 2 to 6 in an earlier form; their repairs are in, too. Later another AI agent, without a part in it, tried to break it and found no gap; its wordings are in, and it ran its own test of the insertion (62979 random cases, no loss). Only the statements marked "tested" were tried by a program.*
+*17 December 2026, one AI agent, by hand. Another AI agent read all of it: correct, with three sentences to add, which are in (the order of constants in Step 4; the pin near `z` and the wider box in Step 5). This reader and one more had read Steps 2 to 6 in an earlier form; their repairs are in, too. Later another AI agent, without a part in it, tried to break it and found no gap; its wordings are in, and it ran its own test of the insertion (62979 random cases, no loss). The remark at the end of Section 4 was added later, by other AI agents; one AI agent without a part in it read it: right, with one sentence to add, which is in. Only the statements marked "tested" were tried by a program.*
 
 **What I am least sure of.** In Step 4, "which direction at which length"; it is needed only if the flux has a corner at the density. Then the counting in Step 4.
 
@@ -106,6 +106,18 @@ So in the new picture `k` is one of the `2R+1` integers before the last contact 
 Ends: contacts with `k > T-4R` contribute at most `4R(2h+2K)`. A tiny event contributes at most `T(2h+2K)` times its probability. ∎
 
 *(As a power of `log T` may be lost, no recursion over scales is needed.)*
+
+*Remark: for a density with a corner it is shorter.* Let `V_- < V_+`. Then "Which direction at which length" is not needed, and Section 3 is needed for one direction only. This is enough for the proof that the flux has no corners.
+
+Fix one direction `V` with `V_- < V < V_+`, and for it `x`, `b <= b_0` as in "One cheap path against two"; no cover of the directions, no continuity of `I(·,x)`. Put `ℓ = Mh/x` and `W = Aℓ`, with a constant `A >= 2`, so that `W-ℓ >= W/2`. Look at the pieces of the tail of the length `W`. A piece goes from `z_1` to `z_2` in a direction `v`. Let `H` be the tube of the length `ℓ` and the direction `V` that begins at `z_1`; it need not contain the tail. The piece is *good* if `|D(u,z) - μ(z-u)| <= h/8` for all `u, z` within `C_0 W` of it, if, given the rings outside `H`, (two) has probability at most `e^(-1.5bh)`, and if `G(v) <= w(p) + ω`. As before, a fixed piece fails one of the first two with probability at most `e^(-ch)`, where `c` may depend on `A`, and most of the others have `G(v) <= w(p) + ω`. So there is a good piece, without a further argument.
+
+*The way along `V` first.* If `ω` is small, `v` lies within `o` of `[V_-,V_+]`. Go from `z_1` in the direction `V` for the time `ℓ`, and then straight to `z_2`, that is, in the direction `v' = v + (v-V)ℓ/(W-ℓ)`. As `G(V) = w(p) <= G(v)`, this costs, for the function `μ`, more than the straight way by at most
+`(W-ℓ)( G(v') - G(v) ) <= |v-V| ℓ sup|G'|`,
+where the supremum is over the directions within `o + 4/A` of `[V_-,V_+]`. `G'` is continuous, and it is 0 on `[V_-,V_+]`. So for large `A` and small `o`, both chosen after `x`, this is at most `h/8`. (`A` must also be large against `x/(Mω)`: the first test allows an error of `h/8 = xW/(8AM)` for each piece, and this has to be small against `ωW`.) With the tests the route over `β(k)`, along the piece's new way, costs at most `U + 2h`; and at most `U + 2h - Mh` after the redrawing, if (one) happens. This is the first point under "Redraw the tube". The other points there and the count don't use that `H` lies on the tail.
+
+*Order of constants:* `M`, `b_0`, `x`; then the width `θ`, `o`, `ω`, `A`; then `h_1`, `e'`, `C_L`.
+
+*(The idea to go along a direction of the cone first is that of the AI agent who planned the Lean proof, with the two directions `V_-` and `V_+`. That one direction inside is enough was found by two others, separately.)*
 
 ## 5. The place where the families meet is typical
 

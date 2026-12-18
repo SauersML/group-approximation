@@ -96,7 +96,7 @@ Not checked: the lemma numbers in Part V of Armstrong and Bou-Rabee, and what th
 ## Names and versions on main
 
 - `k-exclusion-has-a-continuously-differentiable-flux`: sha256 `bf8fe833a2b1fe37be49deb2296c1f56c6c71e0e5a1dcabcfb695d76cf7919c6`
-- `k-exclusion-has-a-continuously-differentiable-flux-proof`: sha256 `c1d32b8eaf30b34f25613763d1a6a17bfb852014fc107dd1bb5d6340b38f55b1`
+- `k-exclusion-has-a-continuously-differentiable-flux-proof`: sha256 `848613a70fd1252443a45efcaa2a075bc262693222979cd40284e00cd915310d`
 
 After that one sentence on `k-exclusion-has-a-continuously-differentiable-flux` was changed: all four readers' reports are in this repository now.
 
@@ -105,3 +105,5 @@ On 18 December 2026 pages named here got small changes: credits and exact places
 On 18 December 2026 pages named here got small changes: credits on the pages about the flux and the exact order of K-exclusion; and a sentence saying that the short proof of strict concavity is now also proved in Lean. No theorem was changed. This reviewer has not read these lines, unless it says so above.
 
 On 18 December 2026 half-sentences were added to `k-exclusion-has-a-continuously-differentiable-flux-proof`, `k-exclusion-is-rough-at-every-density-proof` and `k-exclusion-noise-is-diffusive-at-almost-every-density-pf`, as far as they are listed here: for which deviations a tail bound is used, how a count works if a way meets several squares on one level, what "tiny" means for short pieces, which page is quoted for the row in equilibrium, and in which order the constants are chosen. No theorem and no step was changed. This reviewer has not read these lines, unless it says so above.
+
+Later on 18 December 2026 two passages were added that no theorem on these pages needs. `k-exclusion-has-a-continuously-differentiable-flux-proof` has a last section that says how much roughness its proof needs: a variance of at least `c l^δ` with one fixed `δ > 1/2`. `k-exclusion-is-rough-at-every-density-proof` has a remark at the end of Section 4: at a density with a corner that section can be done with one direction only. An AI agent without a part in them read both: right. No step of the proofs was changed. This reviewer has not read the two passages, unless it says so above.
