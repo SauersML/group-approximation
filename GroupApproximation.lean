@@ -8270,6 +8270,9 @@ import GroupApproximation.KExclusion.StatementTests
 import GroupApproximation.KExclusion.Strip
 import GroupApproximation.KExclusion.Sums
 import GroupApproximation.KExclusion.Tails
+import GroupApproximation.KExclusion.Whole.Bridge
+import GroupApproximation.KExclusion.Whole.Statement
+import GroupApproximation.KExclusion.Whole.StatementTests
 import GroupApproximation.KohlFactorization.Main
 import GroupApproximation.Kourovka1759.Main
 import GroupApproximation.Kourovka2175.Main
