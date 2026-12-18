@@ -37,8 +37,9 @@ namespace GroupApproximation.Taut
 
 universe u v
 
-/-- **Theorem 1.** Every integrable ergodic coupling of a torsion-free cocompact lattice with itself is
-given by isometries of the hyperbolic space, if the real dimension is at least 4. -/
+/-- **Theorem 1.** Let `n ≥ 2` and let the real dimension be at least 4. Every integrable ergodic coupling
+with itself of a torsion-free cocompact lattice that preserves the orientation is given by isometries of
+the hyperbolic space. -/
 def TheoremOne : Prop :=
   ∀ (K : Type u) [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K] [IsHypScalar K]
     (n : ℕ), 2 ≤ n → 4 ≤ n * Module.finrank ℝ K →

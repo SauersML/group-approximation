@@ -15,7 +15,7 @@ lattice in the group of the hyperbolic form that preserves the orientation. Then
 ergodic coupling of `Γ` with itself is given by isometries of `H`. No theorem of the literature is a
 hypothesis.
 
-For the real numbers this is contained in Theorem B of U. Bader, A. Furman and R. Sauer
+For the real numbers this follows from Theorem B of U. Bader, A. Furman and R. Sauer
 (arXiv:1006.5193). The proof here is the same for all three kinds of scalars. It uses the barycentre
 method of G. Besson, G. Courtois and S. Gallot. The plan, natural maps for couplings with bounded
 minors of order one less than the dimension, is from A. Savini (arXiv:2003.05237, withdrawn by the
@@ -38,8 +38,9 @@ theorem integrableStatement (K : Type u) [NormedDivisionRing K] [StarRing K]
     Simplex.exists_integrable_family 𝓗 h𝓗.frame_eq hΓ hc hi i hD.measurableSet
       hD.isCompact_closure
 
-/-- **Theorem 1.** Every integrable ergodic coupling of a torsion-free cocompact lattice with itself
-is given by isometries of the hyperbolic space, if the real dimension is at least 4. -/
+/-- **Theorem 1.** Let `n ≥ 2` and let the real dimension be at least 4. Every integrable ergodic coupling
+with itself of a torsion-free cocompact lattice that preserves the orientation is given by isometries of
+the hyperbolic space. -/
 theorem theoremOne : TheoremOne.{u, v} := by
   intro K _ _ _ _ n hn hN Γ hΓ hO Ω _ _ _ m hc he hi
   letI : MeasurableSpace K := borel K

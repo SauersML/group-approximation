@@ -41,7 +41,8 @@ theorem theoremTwo : TheoremTwo.{v} :=
 variable {n : ℕ} {Γ : Subgroup (hypGroup ℍ[ℝ] n)}
 
 /-- **All groups that are measure equivalent to a lattice** in the isometry group of the quaternionic
-hyperbolic space are lattices in it, up to a finite kernel. -/
+hyperbolic space are lattices in it, up to a finite kernel, if `Sp(n,1)` has a torsion-free cocompact
+lattice `Γ` with property (T). The lattice `Γ` occurs only in the hypotheses. -/
 theorem allGroups (hn : 2 ≤ n) (hΓ : IsUniformLattice Γ) (hT : HasKazhdanPropertyT.{0, 0} Γ)
     (μ : Measure (Hyp ℍ[ℝ] n ≃ᵢ Hyp ℍ[ℝ] n)) [μ.IsHaarMeasure]
     (Λ : Type) [Group Λ] [Countable Λ] (Γ' : Subgroup (Hyp ℍ[ℝ] n ≃ᵢ Hyp ℍ[ℝ] n))
