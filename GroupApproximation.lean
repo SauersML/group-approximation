@@ -8066,6 +8066,11 @@ import GroupApproximation.Taut.Kazhdan.Induce
 import GroupApproximation.Taut.Kazhdan.InduceSpace
 import GroupApproximation.Taut.Kazhdan.Laplace
 import GroupApproximation.Taut.Kazhdan.Main
+import GroupApproximation.Taut.Kazhdan.Orbit
+import GroupApproximation.Taut.Kazhdan.OrbitField
+import GroupApproximation.Taut.Kazhdan.PlaneField
+import GroupApproximation.Taut.Kazhdan.PlaneGap
+import GroupApproximation.Taut.Kazhdan.PlaneNine
 import GroupApproximation.Taut.Kazhdan.Smear
 import GroupApproximation.Taut.Kazhdan.Unitary
 import GroupApproximation.Taut.Lattice.Action
