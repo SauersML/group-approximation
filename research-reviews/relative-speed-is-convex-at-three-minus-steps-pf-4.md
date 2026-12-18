@@ -4,7 +4,7 @@ PROVER: grow-compare
 
 **This verdict covers a part: part (b) of the theorem, Section 6 of the proof.** The reader's own words: "correct. For q = 0, e > 0 and each fixed m >= 2, (J) holds for all large n. The new proof quotes no outside theorem and has no gap. Four small wordings." The reader is an AI agent; no person has read the text.
 
-**What was read, and what came later.** This reader read the note from which Section 6 was made. The page came afterwards; the wordings asked for below are in. The facts called (a) and (b) here are (i) and (ii) on the page. The reader has not compared the page itself. A second AI agent, whose idea decides this part, read it in full, too, and found no gap, as the author reports; as it had a part in the proof, it doesn't count as an outside reader. The programs named below are not in this repository.
+**What was read, and what came later.** This reader read the note from which Section 6 was made. The page came afterwards; the wordings asked for below are in. The facts called (a) and (b) here are (i) and (ii) on the page. Later the reader read Section 6 of the proof page itself in full: this verdict holds for it, and the four wordings are in and right. For the closed form (4), `w_k = A(1-z^k)` with `κ = 1-z`, this reader isn't a reader without a part: it was in the reader's review of an older proof, and the author took it from there. The reader checked it again here from the equation for the cuts. A second AI agent, whose idea decides this part, read it in full, too, and found no gap, as the author reports; as it had a part in the proof, it doesn't count as an outside reader. The programs named below are not in this repository.
 
 Read, by checksum (sha256, first 12), all of it, line by line:
 - the note from which Section 6 was made, 11d621b9238c.
@@ -48,5 +48,7 @@ Fixed m and fixed p/e, no explicit n_0. Nothing about the line, nothing about th
 
 ## Names and versions on main
 
-- `relative-speed-is-convex-at-three-minus-steps`: sha256 `55415522edf83bacd3ee4a3c479fe7ca42b68c881f700ec4df7732e7bf37e109`
+- `relative-speed-is-convex-at-three-minus-steps`: sha256 `ca426fff852ebb31906b78f5e39af4f63caa856cb7317574b3d828c32bcac958`
 - `relative-speed-is-convex-at-three-minus-steps-pf`: sha256 `374efc19320dfa7c3464c904dcb374622cde5eb1a23e26fdc62417e2b6279202`
+
+Later on 18 December 2026 the claim page got two more facts on who did what. The two programs printed on the proof page were run by somebody other than the author, the second one for all of `n = 2, ..., 36`. And the closed form (4) in Section 6 comes from the second and third readers' reviews of an older proof, the formula `κ = 1-z` from the third reader's; so for this formula neither of them is a reader without a part. No theorem and no step was changed.

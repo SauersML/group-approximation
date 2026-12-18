@@ -15,7 +15,7 @@ title: "For piles of boxes in a corner whose towers have length at most A, the p
 
 **Theorem.** For every A >= 1: if all piles with g not 0 have only towers of length at most A in all three directions, then D(g) >= (1/35) (A+1)^(-5) Sum g^2.
 
-**The reason.** With the right weights, growth beats shrinking in every pile: the weighted number of ways to add a box is larger than that of ways to remove one, by at least three times the cube root of the size. (A step from the height `v` to `v+1` in a tower has the weight `(v+1-lo)(hi-v)`; `w` is the sum over the three directions.) If the towers are short, the weights are bounded, and what one gains and what one pays are the same power of the size. The proof is on `corner-price-is-constant-for-piles-with-short-towers-proof`.
+**The reason.** Each layer of a pile is a Young diagram, and that always has one more place to add than cells that can go. This is well known. The weights only add it up over the layers: a column of height v is a place to add in the layers from v to hi - 1, and a cell that can go in the layers from lo to v - 1. So growth beats shrinking in every pile: the weighted number of ways to add a box is larger than that of ways to remove one, by at least three times the cube root of the size. (A step from the height `v` to `v+1` in a tower has the weight `(v+1-lo)(hi-v)`; `w` is the sum over the three directions.) If the towers are short, the weights are bounded, and what one gains and what one pays are the same power of the size. The proof is on `corner-price-is-constant-for-piles-with-short-towers-proof`.
 
 **Where it belongs.** These piles are the shapes of one corner of a droplet at temperature zero. For all piles in a box of side `R` the price is at least a power of `1/log R`: this is a remark, "One corner alone", on the proof page of `cold-ising-gap-in-dimension-3-is-at-least-a-power-of-log`. Whether it stays above a constant for all piles we do not know.
 
@@ -29,6 +29,6 @@ In random piles of weight q^n the squares of the weights are too large, and only
 | 6.7 | 9.5 | 29.6 | 93.1 | 268 |
 | 12.5 | 10.3 | 32.5 | 110 | 1171 |
 
-Short towers cost a constant, as wanted. In these random piles the long ones stand near the column over the corner, where the surface is steep in both directions. The worst single piles up to size 15 have long straight edges. **Missing:** a way to deal with long towers in every pile. *The table is a measurement and was not checked by the second reader.*
+Short towers cost a constant, as wanted. In these random piles the long ones stand near the column over the corner, where the surface is steep in both directions. The worst single piles up to size 15 have long straight edges. **Missing:** a way to deal with long towers in every pile. Two steps towards it, for the account of single piles, not for the price: `growing-shares-keep-growth-ahead-in-every-pile` and `every-layer-keeps-growth-ahead-within-its-own-size`. *The table is a measurement and was not checked by the second reader.*
 
 **Checked by program:** Lemma 1 and Lemma 2 of the proof page and that the weights sit exactly on the possible flips, for all 16993 piles up to size 15. The weights are modelled on the tower moves of M. Luby, D. Randall and A. Sinclair, for which D. Wilson used a linear drift. This is quoted from memory. Here they serve single flips.

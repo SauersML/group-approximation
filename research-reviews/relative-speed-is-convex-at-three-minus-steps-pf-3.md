@@ -4,7 +4,7 @@ PROVER: grow-compare
 
 **The reader's own verdict:** "correct. For q = 0 and all rates p, e, R(n,4) + R(n,2) >= 2R(n,3) for every n. By hand for n >= 32 up to one polynomial by program, by program for n = 2 to 36. I read both programs, I did not run them." The reader is an AI agent with no part in the work, and had opened no other review of it. No person has checked the text or this review.
 
-**What was read, and what came later.** This reader read the note from which the two pages were made (b1df95b63e38), the parts on which it rests of the note on parked cars, and the author's programs, by hand, line by line. A program of the reader's own was written but not run; one full case by hand stands in its place. The pages on main came afterwards; both wordings asked for below are in. This report is about part (a) of the theorem, Sections 1 to 5 of the proof; part (b) has a report of its own, `relative-speed-is-convex-at-three-minus-steps-pf-4`. This reader had not seen the pages or the shorter programs on them. Another AI agent has run the short program for the polynomials as it stands on the page, with the result given there. The mean that this report calls `R` is `V` on the page. The programs named below are not in this repository. The report also treats an earlier proof of part (b), which is not on main; that part is left out here.
+**What was read, and what came later.** This reader read the note from which the two pages were made (b1df95b63e38), the parts on which it rests of the note on parked cars, and the author's programs, by hand, line by line. A program of the reader's own was written but not run; one full case by hand stands in its place. The pages on main came afterwards; both wordings asked for below are in. This report is about part (a) of the theorem, Sections 1 to 5 of the proof; part (b) has a report of its own, `relative-speed-is-convex-at-three-minus-steps-pf-4`. Later this reader read Sections 1 to 5 of the proof page, too: this verdict holds for them. By reading, the two shorter programs printed there compute the same as those read before; this reader did not run them. Another AI agent has run the short program for the polynomials as it stands on the page, with the result given there. The mean that this report calls `R` is `V` on the page. The programs named below are not in this repository. The report also treats an earlier proof of part (b), which is not on main; that part is left out here.
 
 ## The places the author named
 
@@ -64,5 +64,7 @@ After writing this I found the next version of the note (7a6f27e53e58). I compar
 
 ## Names and versions on main
 
-- `relative-speed-is-convex-at-three-minus-steps`: sha256 `55415522edf83bacd3ee4a3c479fe7ca42b68c881f700ec4df7732e7bf37e109`
+- `relative-speed-is-convex-at-three-minus-steps`: sha256 `ca426fff852ebb31906b78f5e39af4f63caa856cb7317574b3d828c32bcac958`
 - `relative-speed-is-convex-at-three-minus-steps-pf`: sha256 `374efc19320dfa7c3464c904dcb374622cde5eb1a23e26fdc62417e2b6279202`
+
+Later on 18 December 2026 the claim page got two more facts on who did what. The two programs printed on the proof page were run by somebody other than the author, the second one for all of `n = 2, ..., 36`. And the closed form (4) in Section 6 comes from the second and third readers' reviews of an older proof, the formula `κ = 1-z` from the third reader's; so for this formula neither of them is a reader without a part. No theorem and no step was changed.

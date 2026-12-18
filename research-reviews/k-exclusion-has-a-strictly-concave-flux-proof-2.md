@@ -75,7 +75,7 @@ After this reading one sentence in the first paragraph of each of the two claim 
 - `k-exclusion-has-a-strictly-concave-flux`: sha256 `6e6a2cac89286c52b421e772b38fbd54d5efa133b0e881d5e3755feeb518188d`
 - `k-exclusion-has-a-strictly-concave-flux-proof`: sha256 `f57ef389a31d64c3d14cc4b90dbb5137f322794dab6594e95e29daff8ceb67fe`
 - `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `b762a4ace4bf6c10db8a9f95f6ad823fcad3c946d9e2d78919771f4066ad9184`
-- `every-density-of-k-exclusion-has-an-equilibrium-proof`: sha256 `a254be6a1ec5c08b0ffbe12a2e0379a174a5bec2d4724be8d589fe3811c8383c`
+- `every-density-of-k-exclusion-has-an-equilibrium-proof`: sha256 `bd40ee24b5dbc078563ba156df70dfd1890bb45a6a8879216862e87663afccb5`
 
 Later on 17 December 2026 the sentences on readers at the top of the two claim pages and of the proof page `k-exclusion-has-a-strictly-concave-flux-proof` were changed, and that proof got two wordings that the review `k-exclusion-has-a-strictly-concave-flux-proof-2` had proposed: `k <= T^2` in Step 4, and the range of `λ` in Step 6. The reviewers have not compared the new versions.
 
@@ -86,3 +86,5 @@ On 18 December 2026 single lines were changed on pages about K-exclusion and gro
 On 18 December 2026 pages named here got small changes: credits and exact places in the literature on the two pages about the flux of K-exclusion; wordings asked for by later readers on the page on roughness; five half sentences on the page on almost every density, one of which replaces a wrong reason in Section 4; one word on the page on the exponent; and, for the question about rings with one step out, a section on attempts. No theorem was changed. This reviewer has not read these lines, unless it says so above.
 
 On 18 December 2026 pages named here got small changes: credits on the pages about the flux and the exact order of K-exclusion; and a sentence saying that the short proof of strict concavity is now also proved in Lean. No theorem was changed. This reviewer has not read these lines, unless it says so above.
+
+Later on 18 December 2026 the number of one formula in a quoted paper was put right on `every-density-of-k-exclusion-has-an-equilibrium-proof`: (115), not (118). Nothing else was changed.

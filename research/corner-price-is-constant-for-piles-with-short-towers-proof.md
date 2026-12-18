@@ -17,7 +17,7 @@ Take a column other than the one over the corner, with lo and hi as on the claim
 
 *Without weights this fails:* the pile with the heights 2 2 / 2 1 has 4 places to add and only 3 to remove, and 3 · 1 is less than 3 · 8^(1/3). *The length hi - lo as weight fails too,* first at 12 boxes: 5 1 / 5 / 1.
 
-**Lemma 2.** *At most C (n+1)^(2/3) boxes can be added or removed.* *Proof.* Let K be the smallest integer with K^3 >= n. A layer with m boxes is a Young diagram and has at most (2m)^(1/2) corners, so K layers have at most (2Kn)^(1/2). Do this for the first K layers in all three directions. A box outside all of them has more than n boxes below it. Places to add are at most one more per layer. For n = 0 the count is 1. ∎
+**Lemma 2.** *At most C (n+1)^(2/3) boxes can be added or removed.* *Proof.* Let K be the smallest integer with K^3 >= n. A layer with m boxes is a Young diagram and has at most (2m)^(1/2) corners, so K layers have at most (2Kn)^(1/2). Do this for the first K layers in all three directions. A box outside all of them has more than n boxes below it. Places to add are at most one more per layer. In numbers: for n >= 1 we have K <= 2n^(1/3), so at most 6n^(2/3) boxes can be removed, and at most 12n^(2/3) + 6n^(1/3) <= 15(n+1)^(2/3) can be added or removed in all. For n = 0 the count is 1. ∎
 
 **Lemma 3.** *(g-g')^2 >= θ(g^2-g'^2) - θ^2(g^2+g'^2)/2 for every θ.* *Proof.* With u = g-g', v = g+g' the difference of the two sides is u^2 - θuv + θ^2(u^2+v^2)/4 >= (u - θv/2)^2. ∎ *θ may be chosen freely for each pair; it needn't come from a function.*
 

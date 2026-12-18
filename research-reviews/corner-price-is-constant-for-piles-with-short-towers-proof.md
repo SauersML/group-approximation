@@ -38,5 +38,7 @@ more.py, example.py: the shares and the examples.
 
 ## Names and versions on main
 
-- `corner-price-is-constant-for-piles-with-short-towers`: sha256 `cfe241a4d215150e5761713d09ebc54367078576c7de2e4d81ad18f13d47de5f`
-- `corner-price-is-constant-for-piles-with-short-towers-proof`: sha256 `df9cc651496e045bc29e6a664460c8d7474ea7f589ba1c0d1cd53eb24f5244bd`
+- `corner-price-is-constant-for-piles-with-short-towers`: sha256 `44249bbea29cb64a8e153c446fe2bdf65b258fd1d8e5d9908e8eefaa2dddc527`
+- `corner-price-is-constant-for-piles-with-short-towers-proof`: sha256 `c7e504bc3434c4736e65aa2f0bb786402d24f69bbddced61f57bde24f07934ac`
+
+Later on 18 December 2026 three things were added: on the claim page why the weights work, layer by layer, and a pointer to two further pages, and in Lemma 2 of the proof the numbers behind the constant 1/35. The sentence with the numbers comes from this reader, as the author reports. No theorem and no step was changed.
