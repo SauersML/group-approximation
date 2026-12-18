@@ -49,7 +49,7 @@ The sentences f and g, the shorter way h and the credit i are now in the text. T
 
 ## Names and versions on main
 
-- `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `47208c7ada2b0c02e0dafca141f122eed5a01d1a9c8985b302c2fc414f94b4e9`
+- `every-density-of-k-exclusion-has-an-equilibrium`: sha256 `98a3068fa494a2ecb5ba75107998ec079d0dbd36b3cb196fdeb0467f3ac9be98`
 - `every-density-of-k-exclusion-has-an-equilibrium-proof`: sha256 `a666e1fe0156783988131d6aa586ca8f4f744d6c2855cf5ec9952c3867e10b01`
 
 On 18 December 2026 pages named here got small changes: credits on the pages about the flux and the exact order of K-exclusion; and a sentence saying that the short proof of strict concavity is now also proved in Lean. No theorem was changed. This reviewer has not read these lines, unless it says so above.
@@ -59,3 +59,5 @@ Later on 18 December 2026 the number of one formula in a quoted paper was put ri
 Later on 18 December 2026 one sentence was added on the claim page `every-density-of-k-exclusion-has-an-equilibrium`: it names two pages on some rules with longer jumps. No theorem and no step was changed. This reviewer has not read the new sentence.
 
 Later on 18 December 2026 a section was added on the page `every-density-of-k-exclusion-has-an-equilibrium-proof`, "A second way through Steps 3 and 4, with nothing quoted but [N]", with a line at Step 3 that points to it and half a sentence in the last remark. The steps read here were not changed. This reviewer has not read the new section as it stands on main; another review of this page is about it.
+
+Later on 18 December 2026 one paragraph was added on the claim page `every-density-of-k-exclusion-has-an-equilibrium`: it says which case is proved in Lean. No statement and no proof was changed. This reviewer has not read the new paragraph and has not seen the Lean files.
