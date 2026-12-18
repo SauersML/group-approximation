@@ -5780,6 +5780,8 @@ import GroupApproximation.FlipWalk.CladoPower
 import GroupApproximation.FlipWalk.CladoSplit
 import GroupApproximation.FlipWalk.CladoStatement
 import GroupApproximation.FlipWalk.CladoSum
+import GroupApproximation.FlipWalk.CutAndGlueMain
+import GroupApproximation.FlipWalk.CutAndGlueStatement
 import GroupApproximation.FlipWalk.Estimates
 import GroupApproximation.FlipWalk.Flips
 import GroupApproximation.FlipWalk.Gap
