@@ -1,4 +1,4 @@
-# kflux-place, 2026-12-18T12:54Z: When the place where two families meet is typical
+# kflux-place, 2026-12-18T14:16Z: When the place where two families meet is typical
 GroupApproximation.KExclusion.Apart.Place GroupApproximation.KExclusion.Price.exists_typical_meeting
 GroupApproximation.KExclusion.Apart.PlaceBound GroupApproximation.KExclusion.Price.blockLaw_cross_untypical_le GroupApproximation.KExclusion.Price.blockLaw_not_typical_meeting_le
 GroupApproximation.KExclusion.Apart.NearlyShort GroupApproximation.KExclusion.Price.HeightsArePrices.nearlyShortWays GroupApproximation.KExclusion.Price.HeightsArePrices.typicalMeeting

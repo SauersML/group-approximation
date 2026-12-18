@@ -131,8 +131,11 @@ theorem exists_heard_tail : ∃ g : ℝ, 0 ≤ g ∧ ∀ (z : ℤ) (m n : ℕ) (
     have g1 : AEStronglyMeasurable (fun r : Reading ↦ Real.exp (1 * (r.1 : ℝ)))
         (blockLaw.map fun ω : Blocks ↦ ω (z, m + k)) :=
       (Real.measurable_exp.comp (measurable_number.const_mul 1)).aestronglyMeasurable
-    rw [hG, ← map_clock (z, m + k)]
-    exact (integral_map (measurable_pi_apply (z, m + k)).aemeasurable g1).symm
+    have g2 : ∫ r, Real.exp (1 * (r.1 : ℝ)) ∂(blockLaw.map fun ω : Blocks ↦ ω (z, m + k)) =
+        ∫ ω, Real.exp (1 * ((ω (z, m + k)).1 : ℝ)) ∂blockLaw :=
+      integral_map (measurable_pi_apply (z, m + k)).aemeasurable g1
+    rw [map_clock (z, m + k), ← hG] at g2
+    exact g2.symm
   have h3 : (∑ k ∈ Finset.range n, fun ω : Blocks ↦ ((ω (z, m + k)).1 : ℝ)) =
       fun ω ↦ heard ω z m n := funext fun ω ↦ Finset.sum_apply ω _ _
   have h4 : mgf (fun ω ↦ heard ω z m n) blockLaw 1 = G ^ n := by
