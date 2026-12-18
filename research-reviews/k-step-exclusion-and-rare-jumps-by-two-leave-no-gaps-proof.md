@@ -74,7 +74,9 @@ The wording in the next version repairs all three.
 
 ## Names and versions on main
 
-- `k-step-exclusion-and-rare-jumps-by-two-leave-no-gaps`: sha256 `e0e2c60821c5511e5364ebfa1ad106e4903a8cfb62a842ed864996337d7478c3`
+- `k-step-exclusion-and-rare-jumps-by-two-leave-no-gaps`: sha256 `657c6ede652aa42e7f85fc706b3dc61c20c4aabf80abde500e2cc7ab0f69dd82`
 - `k-step-exclusion-and-rare-jumps-by-two-leave-no-gaps-proof`: sha256 `6e5f014f0ab86b3652d5b405403262a567f91b3c4b417165846dad263cf25337`
 
 Later on 18 December 2026 the claim page was changed again: a paragraph after Rule 1 says that paths which turn back are covered, too, if each step goes to a neighbour and the path ends when it comes back to its start; it is more exact on who asked what in 2006 and in 2017; and it says how far the search for earlier work has come. The proof page was not changed. This reviewer has not read the new lines; the paragraph on paths was checked by the author only.
+
+After that a sentence with a pointer to `no-local-order-is-kept-when-particles-jump-by-two` was added on the claim page, on 18 December 2026. No statement and no step was changed. This reviewer has not read the new sentence.
