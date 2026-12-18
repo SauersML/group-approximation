@@ -1,3 +1,0 @@
-# clado-power, 2026-12-18T02:04Z: Cladograms: profiles give a relaxation time of order n^(3/2 + eps); the gap as a best constant
-GroupApproximation.FlipWalk.Variational GroupApproximation.FlipWalk.isGreatest_gap GroupApproximation.FlipWalk.slowerThanThreeHalves_of_power GroupApproximation.FlipWalk.rotationSlowerThanThreeHalves_of_power
-GroupApproximation.FlipWalk.CladoPower GroupApproximation.FlipWalk.sum_tilt GroupApproximation.FlipWalk.sum_lenOf GroupApproximation.FlipWalk.rotationSlowerByAPower_of_profiles
