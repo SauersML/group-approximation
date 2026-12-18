@@ -76,7 +76,10 @@ theorem once_of_lib (h : Simpson.NUCat.Once (toLib.map i).functor x w) : Once i 
 
 theorem once_toLib (h : Once i x w) : Simpson.NUCat.Once (toLib.map i).functor x w :=
   Once.rec (motive := fun w _ => Simpson.NUCat.Once (toLib.map i).functor x w)
-    Simpson.NUCat.Once.self (fun k w a h _ ih => Simpson.NUCat.Once.left k w a h ih)
+    Simpson.NUCat.Once.self
+    (fun k w a h _ ih => by
+      have e := Simpson.NUCat.Once.left (i := (toLib.map i).functor) (x := x) k w a h ih
+      exact e)
     (fun k w a h _ ih => by
       have e := Simpson.NUCat.Once.right (i := (toLib.map i).functor) (x := x) k w a h ih
       exact e) h

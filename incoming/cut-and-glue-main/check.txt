@@ -1,0 +1,3 @@
+# cut-and-glue-main, 2026-12-18T02:16Z: Cladograms: Aldous's cut-and-glue chain has a relaxation time of at least order n^(3/2) log n
+GroupApproximation.FlipWalk.CutAndGlueStatement GroupApproximation.FlipWalk.CutAndGlueSlowerThanThreeHalves
+GroupApproximation.FlipWalk.CutAndGlueMain GroupApproximation.FlipWalk.cutAndGlueSlowerThanThreeHalves GroupApproximation.FlipWalk.not_cutAndGlueAtMostThreeHalves GroupApproximation.FlipWalk.cutAndGlueSlowerByAPower_of_profiles GroupApproximation.FlipWalk.isWalk_cutAndGlue
