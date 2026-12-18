@@ -16,6 +16,9 @@ done)
 waits() { # LANE; are there files that nobody has built or taken in their present state?
   [[ $1 =~ ^[a-z0-9-]+$ && -f incoming/$1/check.txt ]] || return 1
   if grep -qxF "$1" incoming/PAUSED; then return 1; fi
+  # A lane with a limit of its own (a line `# limit SECONDS` in check.txt) needs a machine with enough time left.
+  local limit; limit=$(sed -nE 's/^# limit ([0-9]{2,5})$/\1/p' "incoming/$1/check.txt" | head -n 1)
+  if [[ -n $limit ]] && ((now - BORN + limit + 5400 > 20700)); then return 1; fi
   state=$(git rev-parse "HEAD:incoming/$1") || return 1
   state=$1-${state:0:12}
   ! grep -qxE "(lane|claim)-$state" <<< "$names"

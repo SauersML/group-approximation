@@ -72,7 +72,7 @@ def job(lane):
     """(files, list of the modules to build, message, files to take out) from the job of the lane; only local files are read."""
     ps = sorted(str(p) for p in Path(f"{JOBS}/{lane}").glob("*.txt")) or [p for p in [f"{JOBS}/{lane}.txt"] if os.path.exists(p)]
     if not ps: raise No(f"there is no job {JOBS}/{lane}.txt and none in {JOBS}/{lane}/")
-    files, mods, msgs, drop = {}, {}, [], []; PLACE = r"GroupApproximation(/[A-Za-z0-9_]+)+\.lean"
+    files, mods, msgs, drop, limit = {}, {}, [], [], ""; PLACE = r"GroupApproximation(/[A-Za-z0-9_]+)+\.lean"
     for p in ps:
         for n, l in enumerate(open(p), 1):
             k, _, v = l.strip().partition(" "); v = v.strip(); x = v.replace(",", " ").split()
@@ -83,11 +83,12 @@ def job(lane):
                 if files.get(x[1], b) != b: raise No(f"{x[1]} is given twice, with different texts ({p}:{n})")
                 files[x[1]] = b
             elif k == "check" and x and re.fullmatch(r"[A-Z][A-Za-z0-9]*(\.[A-Za-z0-9_]+)*", x[0]): mods.setdefault(x[0], []); mods[x[0]] += [t for t in x[1:] if t not in mods[x[0]]]
+            elif k == "limit" and re.fullmatch(r"[0-9]{2,5}", v): limit = f"# limit {v}\n"   # seconds, for a large lane
             elif k == "drop" and len(x) == 1 and re.fullmatch(PLACE, x[0]): drop.append(x[0])
             else: raise No(f"wrong line, or no such local file, in {p}:{n}\n{l}")
     if not mods and (files or not drop): raise No("the job names no module to build (check ...)")
     if set(drop) & set(files): raise No(f"both file and drop: {sorted(set(drop) & set(files))}")
-    return files, "".join(" ".join([m, *t]) + "\n" for m, t in mods.items()), "; ".join(msgs) or lane, drop
+    return files, limit * bool(mods) + "".join(" ".join([m, *t]) + "\n" for m, t in mods.items()), "; ".join(msgs) or lane, drop
 
 class Main:
     """What the checks need of main, read once for all lanes of a push."""
@@ -156,7 +157,7 @@ def commit(lanes):
             git("update-index", "--index-info", cwd=R, inp=("".join(f"0 {'0' * 40}\t{f}\n" for x in lanes.values() for f in x[1] if f in have) + "".join(f"100644 {h}\t{k}\n" for k, h in ids.items())).encode())
             p = git("-c", "rerere.enabled=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "-m", text, ok=True, cwd=R)
             if p.returncode: return None, (p.stdout + p.stderr).decode()[-800:]
-            p = git("push", "-q", "origin", "HEAD:refs/heads/main", ok=True, cwd=R)
+            p = git("push", "-q", "--no-thin", "origin", "HEAD:refs/heads/main", ok=True, cwd=R)
             if p.returncode == 0: return git("rev-parse", "HEAD", cwd=R), ""
             if b"BLOCKED" in p.stderr: break
             time.sleep(2 + i)

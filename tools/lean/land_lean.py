@@ -133,7 +133,7 @@ for i in range(6):
     text = f"{msg} [skip ci]\n\nStrict build of these files, warnings as errors: {how}, exit 0; {'only the axioms propext, Classical.choice, Quot.sound' if listed else 'only imports and comments differ from the library'}.\n{f'Statements read by {reader}.' if reader != 'nobody' else 'Compiled; the statements have not been read yet.'}\n\nAgent: {who}\n{TRAILER}"
     p = git("-c", "rerere.enabled=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "-m", text, ok=True)
     if p.returncode: stop("commit refused:\n" + (p.stdout + p.stderr).decode())
-    p = git("push", "-q", "origin", "HEAD:refs/heads/main", ok=True)
+    p = git("push", "-q", "--no-thin", "origin", "HEAD:refs/heads/main", ok=True)
     if p.returncode == 0: h = git("rev-parse", "HEAD").strip(); print("landed", h); os.environ.get("TEMPO") and subprocess.run([sys.executable, "-S", os.environ["TEMPO"], "lane", lane, h]); sys.exit()
     if b"BLOCKED" in p.stderr: break
     time.sleep(2 + i)

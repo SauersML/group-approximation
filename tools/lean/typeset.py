@@ -102,7 +102,7 @@ else:
     for i in range(6):
         git("fetch", "-q", "origin", f"+refs/heads/main:{M}", cwd=R); fresh()
         git("update-index", "--index-info", cwd=R, inp="".join(f"100644 {h}\t{d}\n" for d, h in ids.items()).encode())
-        git("commit", "-q", "-m", f"PDF of {tex[:-4]}{', typeset with pdfLaTeX on GitHub' if log.startswith('commit ') else ''} [skip ci]\n\n{TRAILER}", cwd=R); p = git("push", "-q", "origin", "HEAD:refs/heads/main", ok=True, cwd=R)
+        git("commit", "-q", "-m", f"PDF of {tex[:-4]}{', typeset with pdfLaTeX on GitHub' if log.startswith('commit ') else ''} [skip ci]\n\n{TRAILER}", cwd=R); p = git("push", "-q", "--no-thin", "origin", "HEAD:refs/heads/main", ok=True, cwd=R)
         if p.returncode == 0: print("landed", git("rev-parse", "HEAD", cwd=R), *put); sys.exit()
         if b"BLOCKED" in p.stderr: break
         time.sleep(2 + i)

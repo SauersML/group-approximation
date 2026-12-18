@@ -155,4 +155,5 @@ build() { # LANE TREE SECONDS
   done
 }
 
-build "$1" "$(git rev-parse "HEAD:incoming/$1")" "$LIMIT"
+own=$(sed -nE 's/^# limit ([0-9]{2,5})$/\1/p' "incoming/$1/check.txt" | head -n 1)   # a large lane may name its own limit
+build "$1" "$(git rev-parse "HEAD:incoming/$1")" "${own:-$LIMIT}"
