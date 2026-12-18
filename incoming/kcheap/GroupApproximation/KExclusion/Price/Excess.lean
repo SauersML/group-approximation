@@ -140,16 +140,16 @@ theorem excess_shift (a b w : ℝ) (ω : Blocks) (u : ℤ) (k m n : ℕ) (x y : 
   unfold excess
   rw [h]
 
-theorem measurable_shift (u : ℤ) (k : ℕ) : Measurable (shift u k) :=
+theorem measurable_shift_blocks (u : ℤ) (k : ℕ) : Measurable (shift u k) :=
   measurable_pi_iff.2 fun e ↦ measurable_pi_apply (e.1 + u, e.2 + k)
 
 /-- **All places and all units of time are alike.** -/
 theorem identDistrib_shift {β : Type*} [MeasurableSpace β] {f : Blocks → β} (hf : Measurable f)
     (u : ℤ) (k : ℕ) : IdentDistrib (fun ω ↦ f (shift u k ω)) f blockLaw blockLaw where
-  aemeasurable_fst := (hf.comp (measurable_shift u k)).aemeasurable
+  aemeasurable_fst := (hf.comp (measurable_shift_blocks u k)).aemeasurable
   aemeasurable_snd := hf.aemeasurable
   map_eq := by
-    have h := Measure.map_map (μ := blockLaw) hf (measurable_shift u k)
+    have h := Measure.map_map (μ := blockLaw) hf (measurable_shift_blocks u k)
     rw [map_shift] at h
     exact h.symm
 

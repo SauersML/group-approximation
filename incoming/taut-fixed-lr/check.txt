@@ -1,7 +1,11 @@
-# taut-fixed-lr, 2026-12-18T08:25Z: Rigidity: fixed points on L^r beyond r = 4, the inequality at one point, the weight and the contraction of averages
+# taut-fixed-lr, 2026-12-18T08:35Z: Rigidity: fixed points on L^r beyond r = 4, the inequality at one point, the weight, and functions equal to their averages
 GroupApproximation.Taut.Lr.Weighted GroupApproximation.Taut.Lr.exists_weighted_le
 GroupApproximation.Taut.Lr.Functional GroupApproximation.Taut.Lr.IsGrowth.hasDerivAt_integral
 GroupApproximation.Taut.Lr.Weight GroupApproximation.Taut.Lr.isGrowth_weight
 GroupApproximation.Taut.Lr.Contract GroupApproximation.Taut.Lr.exists_contraction
 GroupApproximation.Taut.Lr.Power GroupApproximation.Taut.Lr.setIntegral_rpow_conv_le
 GroupApproximation.Taut.Lr.Koopman GroupApproximation.Taut.Lr.koopman_eq_zero
+GroupApproximation.Taut.Lr.Point GroupApproximation.Taut.Lr.exists_rate_le
+GroupApproximation.Taut.Lr.Smooth GroupApproximation.Taut.Lr.eq_of_jet_eq_zero
+GroupApproximation.Taut.Lr.Commute GroupApproximation.Taut.Lr.conv_comm
+GroupApproximation.Taut.Lr.Solve GroupApproximation.Taut.Lr.exists_conv_eq

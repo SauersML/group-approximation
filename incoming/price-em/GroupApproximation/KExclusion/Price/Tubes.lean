@@ -14,6 +14,11 @@ zero; it may be negative (`depth`).
 * `neg_depth_le_sum`: a way of many short pieces that stays near the line, and none of whose pieces
   is expensive, has an excess of at least minus the depth.  A piece that leaves the tube in between
   would be expensive.
+
+A long way that has to keep to its row is an idea from the work on first passage percolation:
+OpenAI, *Strict convexity and differentiability of the planar exponential first-passage limit shape*
+(24 September 2026), and S. Armstrong and A. Bou-Rabee, *Geodesics and the limit shape in planar
+first-passage percolation* (28 November 2026), Part V.
 -/
 
 set_option autoImplicit false

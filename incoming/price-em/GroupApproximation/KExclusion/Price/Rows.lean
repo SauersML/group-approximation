@@ -15,6 +15,12 @@ import Mathlib.Probability.Moments.SubGaussian
   places `i 0 = 0, i 1, …` whose steps add up to at most `D` the sum over `N` levels is below
   `N * (m - δ)`.  For one sequence this is Hoeffding's inequality; and there are not many sequences,
   since `D` is small compared with `N`.
+
+That the prices of the pieces of a long way can be compared with independent ones, because rows that
+change slowly are few, is an idea from the work on first passage percolation:
+OpenAI, *Strict convexity and differentiability of the planar exponential first-passage limit shape*
+(24 September 2026), and S. Armstrong and A. Bou-Rabee, *Geodesics and the limit shape in planar
+first-passage percolation* (28 November 2026), Part V.
 -/
 
 set_option autoImplicit false

@@ -22,11 +22,15 @@ order, both in thin tubes that do not meet.
 
 This contradicts the choice of `n` and `y`, because large values of the excess are rare.
 
-The two ideas, a long way that has to pay for many copies of a tube, and going around in two ways
-that do not meet, are due to OpenAI, "Strict convexity and differentiability of the planar
-exponential first-passage limit shape" (24 September 2026), and to S. Armstrong and A. Bou-Rabee,
-"Geodesics and the limit shape in planar first-passage percolation" (28 November 2026), Part V, both
-for first passage percolation in the plane.
+The same property of first passage percolation came first, in the two works named below; their
+proofs were not checked here.  Two ideas are taken from there: a very long best way along an end of
+the cone, which has to keep to its row, and the comparison of the prices of its pieces with
+independent ones, because rows that change slowly are few.
+OpenAI, *Strict convexity and differentiability of the planar exponential first-passage limit shape*
+(24 September 2026), and S. Armstrong and A. Bou-Rabee, *Geodesics and the limit shape in planar
+first-passage percolation* (28 November 2026), Part V.
+What is different here: the excess grows like about the square root of the time, so there is one
+scale at which everything can be measured in one unit, and going around once in two ways is enough.
 -/
 
 set_option autoImplicit false
@@ -242,11 +246,12 @@ theorem Cone.integral_abs_le (h : Cone a b w lo hi g) {κ C S s η I l R₁ R₂
       (fun ω ↦ clip s (-depth a b w lo ρ p' τ n₂ ω / S) +
         clip s (-depth a b w hi ρ (y - p - ⌊hi * n₁⌋) (τ + n₂ + τ + ν + τ) n₁ ω / S))
       blockLaw := by
-    refine indepFun_of_disjoint (disjoint_ways (ν := ν) h.lo_lt_hi hD₂ hρ (by linarith)
-      (hP.trans hPτ) hp hp' ?_ ?_)
+    refine indepFun_of_disjoint (disjoint_ways (n₁ := n₁) (n₂ := n₂) (ν := ν) (y := y)
+      h.lo_lt_hi hD₂ hρ (by linarith) (hP.trans hPτ) hp hp' ?_ ?_)
       ((hasMoments_clip T₁.1 hs.le).add (hasMoments_clip T₂.1 hs.le)).1
+      (fun ω ω' hω ↦ clip_depth_congr ω ω' hω)
       ((hasMoments_clip T₃.1 hs.le).add (hasMoments_clip T₄.1 hs.le)).1
-      (fun ω ω' hω ↦ clip_depth_congr ω ω' hω) (fun ω ω' hω ↦ clip_depth_congr ω ω' hω)
+      (fun ω ω' hω ↦ clip_depth_congr ω ω' hω)
     · rw [← hn]
       exact hy
     · rw [← hn]
@@ -512,7 +517,8 @@ theorem noCone : NoCone := by
     (fun t z z' hz ↦ ((h.fan_to (hup R hR)).le t ν z z' (by omega) hz).trans
       (power ν (by omega) ν₂ C₂ hC₂ (by linarith))) hX
   -- but the excess is not that small
-  have large := hbig (fun ω ↦ excess a b w ω 0 n 0 y / R n)
+  have large : ζ ≤ ∫ ω, |excess a b w ω 0 n 0 y / R n| ∂blockLaw := hbig
+    (fun ω ↦ excess a b w ω 0 n 0 y / R n)
     ((hasMoments_excess ha hb w 0 n 0 y).div_const _)
     (fun u hu ↦ by
       refine (measureReal_mono fun ω hω ↦ ?_).trans (((hlow R hR).1 n y hn₁ hy u hu).trans

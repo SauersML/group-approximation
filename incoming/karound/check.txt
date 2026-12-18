@@ -1,2 +1,0 @@
-# karound, 2026-12-18T07:55Z: Two independent variables that nearly agree are nearly constant
-GroupApproximation.KExclusion.Price.Agree GroupApproximation.KExclusion.Price.integral_abs_sub_mean_le GroupApproximation.KExclusion.Price.integral_abs_sub_le GroupApproximation.KExclusion.Price.integral_abs_le_of_agree GroupApproximation.KExclusion.Price.integral_sq_le_of_moment GroupApproximation.KExclusion.Price.exists_sq_le_of_agree

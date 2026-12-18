@@ -13,11 +13,7 @@ of them is nearly equal to a constant, and this constant is nearly zero.  So `|x
 If the second moment of `x` is one and large values of `x` are rare enough, the mean of `|x|` is not
 small (`exists_le_integral_abs`).
 
-This is the last step of a proof that prices have no cone of directions.  Going around in two ways
-that do not meet is an idea of OpenAI, "Strict convexity and differentiability of the planar
-exponential first-passage limit shape" (24 September 2026), and of S. Armstrong and A. Bou-Rabee,
-"Geodesics and the limit shape in planar first-passage percolation" (28 November 2026), Part V, for
-first passage percolation.
+This is the last step of the proof that prices have no cone of directions (`noCone`).
 -/
 
 set_option autoImplicit false

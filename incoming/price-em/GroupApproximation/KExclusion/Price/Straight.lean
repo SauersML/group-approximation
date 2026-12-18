@@ -14,6 +14,12 @@ excess (`Cone.exists_straight`).
 * So the mean of `g` over the directions of the pieces is small.  The mean of these directions is
   `e`.  As `g` is convex and vanishes only on the cone, and `e` is an end of the cone, nearly all of
   them are near `e` (`Edge.near`).
+
+A very long best way along an end of the cone, which has to keep to its row, is an idea from the
+work on first passage percolation:
+OpenAI, *Strict convexity and differentiability of the planar exponential first-passage limit shape*
+(24 September 2026), and S. Armstrong and A. Bou-Rabee, *Geodesics and the limit shape in planar
+first-passage percolation* (28 November 2026), Part V.
 -/
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ structure Edge (a b w : ℝ) (g : ℝ → ℝ) (e : ℝ) : Prop where
     ∀ v, |v - e| ≤ σ * (e - v) + δ + K * g v
   tendsto : Tendsto (fun n : ℕ ↦ (∫ ω, excess a b w ω 0 n 0 ⌊e * n⌋ ∂blockLaw) / n) atTop (𝓝 0)
 
-theorem exists_near {g : ℝ → ℝ} (hc : ∀ x y s t : ℝ, 0 ≤ s → 0 ≤ t → s + t = 1 →
+theorem exists_near_end {g : ℝ → ℝ} (hc : ∀ x y s t : ℝ, 0 ≤ s → 0 ≤ t → s + t = 1 →
       g (s * x + t * y) ≤ s * g x + t * g y) (h₀ : ∀ v, 0 ≤ g v) {e : ℝ} (he : g e = 0)
     (hpos : ∀ v, e < v → 0 < g v) {δ : ℝ} (hδ : 0 < δ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ v, |v - e| ≤ (e - v) + δ + K * g v := by
@@ -87,7 +93,7 @@ theorem Cone.edge_hi (h : Cone a b w lo hi g) : Edge a b w g hi where
   near := by
     refine ⟨1, abs_one.le, fun δ hδ ↦ ?_⟩
     simp only [one_mul]
-    exact exists_near h.convex_le h.nonneg ((h.eq_zero_iff hi).2 ⟨h.lo_lt_hi.le, le_rfl⟩)
+    exact exists_near_end h.convex_le h.nonneg ((h.eq_zero_iff hi).2 ⟨h.lo_lt_hi.le, le_rfl⟩)
       (fun v hv ↦ h.pos_of_notMem fun h₁ ↦ absurd h₁.2 (not_le.2 hv)) hδ
   tendsto := h.tendsto_hi
 
@@ -95,7 +101,7 @@ theorem Cone.edge_lo (h : Cone a b w lo hi g) : Edge a b w g lo where
   abs_lt_one := abs_lt.2 ⟨h.neg_one_lt, by linarith [h.lt_one, h.lo_lt_hi]⟩
   near := by
     refine ⟨-1, by rw [abs_neg, abs_one], fun δ hδ ↦ ?_⟩
-    obtain ⟨K, hK, h₁⟩ := exists_near (g := fun v ↦ g (-v)) (e := -lo)
+    obtain ⟨K, hK, h₁⟩ := exists_near_end (g := fun v ↦ g (-v)) (e := -lo)
       (fun x y s t hs ht hst ↦ by
         have h₂ := h.convex_le (-x) (-y) s t hs ht hst
         have h₃ : s * -x + t * -y = -(s * x + t * y) := by ring

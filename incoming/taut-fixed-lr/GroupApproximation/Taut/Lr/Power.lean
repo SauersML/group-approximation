@@ -14,9 +14,9 @@ set_option linter.unusedSectionVars false
 # From `L ^ 2` to `L ^ r`
 
 For `r ≥ 2` the map `power`, `u ↦ ‖u‖ ^ (r / 2)`, from `L ^ r` with values in a Banach space to
-the real `L ^ 2` is continuous (`continuous_power`), and it is convex for the order of `L ^ 2`. So
-the power of an average is at most the average of the powers (`power_conv_le`). A contraction of averages
-in `L ^ 2` therefore gives one in `L ^ r` (`setIntegral_rpow_conv_le`).
+the real `L ^ 2` is continuous (`continuous_power`), and it is convex for the order of `L ^ 2`.
+So the power of an average is at most the average of the powers (`power_conv_le`). A contraction of
+averages in `L ^ 2` therefore gives one in `L ^ r` (`setIntegral_rpow_conv_le`).
 -/
 
 open Filter MeasureTheory Topology

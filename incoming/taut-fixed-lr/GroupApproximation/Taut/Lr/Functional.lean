@@ -6,6 +6,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 
 set_option autoImplicit false
 
@@ -103,6 +104,20 @@ theorem integrable_add_rpow (hr : 0 < r) (u v : Lp E (ENNReal.ofReal r) μ) :
   change ‖‖u y‖ + ‖v y‖‖ ^ r = (‖u y‖ + ‖v y‖) ^ r
   rw [Real.norm_of_nonneg (add_nonneg (norm_nonneg _) (norm_nonneg _))]
 
+theorem integral_add_rpow_le [Fact (1 ≤ ENNReal.ofReal r)] (hr : 0 < r) {R : ℝ}
+    {u v : Lp E (ENNReal.ofReal r) μ} (hu : ‖u‖ ≤ R) (hv : ‖v‖ ≤ R) :
+    ∫ y, (‖u y‖ + ‖v y‖) ^ r ∂μ ≤ 2 ^ r * (R ^ r + R ^ r) := by
+  have iu := integrable_norm_rpow hr u
+  have iv := integrable_norm_rpow hr v
+  calc ∫ y, (‖u y‖ + ‖v y‖) ^ r ∂μ ≤ ∫ y, 2 ^ r * (‖u y‖ ^ r + ‖v y‖ ^ r) ∂μ :=
+        integral_mono (integrable_add_rpow hr u v) ((iu.add iv).const_mul _) fun y =>
+          add_rpow_le_two_mul (norm_nonneg _) (norm_nonneg _) hr.le
+    _ = 2 ^ r * (‖u‖ ^ r + ‖v‖ ^ r) := by
+        rw [integral_const_mul, integral_add iu iv, norm_rpow_eq hr u, norm_rpow_eq hr v]
+    _ ≤ 2 ^ r * (R ^ r + R ^ r) :=
+        mul_le_mul_of_nonneg_left (add_le_add (Real.rpow_le_rpow (norm_nonneg _) hu hr.le)
+          (Real.rpow_le_rpow (norm_nonneg _) hv hr.le)) (Real.rpow_nonneg two_pos.le r)
+
 /-- An integral of a function that is bounded by the difference of two elements of `L ^ r` and a
 power of their norms. -/
 theorem abs_integral_le_of_growth [Fact (1 ≤ ENNReal.ofReal r)] (hr : 1 ≤ r) {R C : ℝ} (hC : 0 ≤ C)
@@ -132,17 +147,7 @@ theorem abs_integral_le_of_growth [Fact (1 ≤ ENNReal.ofReal r)] (hr : 1 ≤ r)
     simp only [h4]
     rw [integral_div, ← norm_rpow_eq h0, div_self (Real.rpow_pos_of_pos hl r).ne']
   have h4 := integrable_add_rpow h0 u v
-  have h5 : ∫ y, (‖u y‖ + ‖v y‖) ^ r ∂μ ≤ 2 ^ r * (R ^ r + R ^ r) := by
-    have iu := integrable_norm_rpow h0 u
-    have iv := integrable_norm_rpow h0 v
-    calc ∫ y, (‖u y‖ + ‖v y‖) ^ r ∂μ ≤ ∫ y, 2 ^ r * (‖u y‖ ^ r + ‖v y‖ ^ r) ∂μ :=
-          integral_mono h4 ((iu.add iv).const_mul _) fun y =>
-            add_rpow_le_two_mul (norm_nonneg _) (norm_nonneg _) h0.le
-      _ = 2 ^ r * (‖u‖ ^ r + ‖v‖ ^ r) := by
-          rw [integral_const_mul, integral_add iu iv, norm_rpow_eq h0 u, norm_rpow_eq h0 v]
-      _ ≤ 2 ^ r * (R ^ r + R ^ r) :=
-          mul_le_mul_of_nonneg_left (add_le_add (Real.rpow_le_rpow (norm_nonneg _) hu h0.le)
-            (Real.rpow_le_rpow (norm_nonneg _) hv h0.le)) (Real.rpow_nonneg two_pos.le r)
+  have h5 := integral_add_rpow_le h0 hu hv
   have h6 : Integrable (fun y =>
       C * (‖u - v‖ * ((‖u y‖ + ‖v y‖) ^ r + (‖(u - v) y‖ / ‖u - v‖) ^ r))) μ :=
     ((h4.add h2).const_mul _).const_mul C
@@ -204,47 +209,87 @@ theorem abs_integral_sub_le [Fact (1 ≤ ENNReal.ofReal r)] (hr : 1 ≤ r) {R : 
   exact abs_integral_le_of_growth hr hf.nonneg u v hu hv
     (ae_of_all μ fun y => hf.abs_sub_le hr (u y) (v y))
 
+theorem continuous_integral [Fact (1 ≤ ENNReal.ofReal r)] (hr : 1 ≤ r) :
+    Continuous fun u : Lp E (ENNReal.ofReal r) μ => ∫ y, f (u y) ∂μ := by
+  refine continuous_iff_continuousAt.2 fun u => continuousAt_of_locally_lipschitz one_pos
+    (C * (2 ^ r * ((‖u‖ + 1) ^ r + (‖u‖ + 1) ^ r) + 1)) fun v hv => ?_
+  rw [dist_eq_norm] at hv ⊢
+  have h : ‖v‖ ≤ ‖u‖ + 1 := by
+    have h1 := norm_add_le (v - u) u
+    rw [sub_add_cancel] at h1
+    linarith
+  exact hf.abs_integral_sub_le hr v u h (le_add_of_nonneg_right zero_le_one)
+
+theorem hasDerivAt_add_smul (p k : E) (τ : ℝ) :
+    HasDerivAt (fun τ : ℝ => f (p + τ • k)) (f' (p + τ • k) k) τ := by
+  have h1 : HasDerivAt (fun τ : ℝ => p + τ • k) k τ := by
+    have h2 := ((hasDerivAt_id' τ).smul_const k).const_add p
+    rwa [one_smul] at h2
+  exact (hf.hasFDerivAt _).comp_hasDerivAt τ h1
+
+theorem norm_deriv_le (hr : 1 ≤ r) {p q k : E} (h : ‖q‖ ≤ ‖p‖ + ‖k‖) :
+    ‖f' q k‖ ≤ C * (‖p‖ + ‖k‖) ^ r := by
+  have h2 : 0 ≤ ‖p‖ + ‖k‖ := add_nonneg (norm_nonneg _) (norm_nonneg _)
+  calc ‖f' q k‖ ≤ ‖f' q‖ * ‖k‖ := ContinuousLinearMap.le_opNorm _ _
+    _ ≤ C * (‖p‖ + ‖k‖) ^ (r - 1) * (‖p‖ + ‖k‖) :=
+        mul_le_mul ((hf.norm_le _).trans (mul_le_mul_of_nonneg_left
+          (Real.rpow_le_rpow (norm_nonneg _) h (sub_nonneg.2 hr)) hf.nonneg))
+          (le_add_of_nonneg_left (norm_nonneg _)) (norm_nonneg _)
+          (mul_nonneg hf.nonneg (Real.rpow_nonneg h2 _))
+    _ = C * (‖p‖ + ‖k‖) ^ r := by rw [mul_assoc, rpow_sub_one_mul_self h2 (one_pos.trans_le hr)]
+
+theorem aestronglyMeasurable_deriv {u k : Y → E} (hu : AEStronglyMeasurable u μ)
+    (hk : AEStronglyMeasurable k μ) : AEStronglyMeasurable (fun y => f' (u y) (k y)) μ := by
+  have hm : ∀ τ : ℝ, AEStronglyMeasurable (fun y => f (u y + τ • k y)) μ := fun τ =>
+    hf.continuous.comp_aestronglyMeasurable (hu.add (hk.const_smul τ))
+  have h : AEStronglyMeasurable (fun y => f' (u y + (0 : ℝ) • k y) (k y)) μ :=
+    aestronglyMeasurable_of_tendsto_ae (𝓝[≠] (0 : ℝ))
+      (f := fun (τ : ℝ) y => τ⁻¹ • (f (u y + (0 + τ) • k y) - f (u y + (0 : ℝ) • k y)))
+      (fun τ => ((hm (0 + τ)).sub (hm 0)).const_smul τ⁻¹)
+      (ae_of_all μ fun y => hasDerivAt_iff_tendsto_slope_zero.1
+        (hf.hasDerivAt_add_smul (u y) (k y) 0))
+  simp only [zero_smul, add_zero] at h
+  exact h
+
+theorem integrable_deriv (hr : 1 ≤ r) (u k : Lp E (ENNReal.ofReal r) μ) :
+    Integrable (fun y => f' (u y) (k y)) μ :=
+  ((integrable_add_rpow (one_pos.trans_le hr) u k).const_mul C).mono'
+    (hf.aestronglyMeasurable_deriv (Lp.aestronglyMeasurable u) (Lp.aestronglyMeasurable k))
+    (ae_of_all μ fun _ => hf.norm_deriv_le hr (le_add_of_nonneg_right (norm_nonneg _)))
+
+theorem norm_integral_deriv_le [Fact (1 ≤ ENNReal.ofReal r)] (hr : 1 ≤ r) {R : ℝ}
+    {u k : Lp E (ENNReal.ofReal r) μ} (hu : ‖u‖ ≤ R) (hk : ‖k‖ ≤ R) :
+    ‖∫ y, f' (u y) (k y) ∂μ‖ ≤ C * (2 ^ r * (R ^ r + R ^ r)) := by
+  have h0 : 0 < r := one_pos.trans_le hr
+  refine (norm_integral_le_of_norm_le ((integrable_add_rpow h0 u k).const_mul C)
+    (ae_of_all μ fun _ => hf.norm_deriv_le hr (le_add_of_nonneg_right (norm_nonneg _)))).trans ?_
+  rw [integral_const_mul]
+  exact mul_le_mul_of_nonneg_left (integral_add_rpow_le h0 hu hk) hf.nonneg
+
 /-- The derivative along a line. -/
 theorem hasDerivAt_line (hr : 1 ≤ r) (u k : Lp E (ENNReal.ofReal r) μ) :
     HasDerivAt (fun τ : ℝ => ∫ y, f (u y + τ • k y) ∂μ) (∫ y, f' (u y) (k y) ∂μ) 0 := by
   have h0 : 0 < r := one_pos.trans_le hr
-  have hd : ∀ y (τ : ℝ), HasDerivAt (fun τ : ℝ => f (u y + τ • k y)) (f' (u y + τ • k y) (k y)) τ :=
-    fun y τ => by
-      have h1 : HasDerivAt (fun τ : ℝ => u y + τ • k y) (k y) τ := by
-        have h2 := ((hasDerivAt_id' τ).smul_const (k y)).const_add (u y)
-        rwa [one_smul] at h2
-      exact (hf.hasFDerivAt _).comp_hasDerivAt τ h1
   have hm : ∀ τ : ℝ, AEStronglyMeasurable (fun y => f (u y + τ • k y)) μ := fun τ =>
     hf.continuous.comp_aestronglyMeasurable
       ((Lp.aestronglyMeasurable u).add ((Lp.aestronglyMeasurable k).const_smul τ))
   have hm' : AEStronglyMeasurable (fun y => f' (u y + (0 : ℝ) • k y) (k y)) μ :=
-    aestronglyMeasurable_of_tendsto_ae (𝓝[≠] (0 : ℝ))
-      (f := fun (τ : ℝ) y => τ⁻¹ • (f (u y + (0 + τ) • k y) - f (u y + (0 : ℝ) • k y)))
-      (fun τ => ((hm (0 + τ)).sub (hm 0)).const_smul τ⁻¹)
-      (ae_of_all μ fun y => hasDerivAt_iff_tendsto_slope_zero.1 (hd y 0))
+    hf.aestronglyMeasurable_deriv ((Lp.aestronglyMeasurable u).add
+      ((Lp.aestronglyMeasurable k).const_smul (0 : ℝ))) (Lp.aestronglyMeasurable k)
   have hi : Integrable (fun y => f (u y + (0 : ℝ) • k y)) μ := by
     refine (hf.integrable_comp hr u).congr (ae_of_all μ fun y => ?_)
     change f (u y) = f (u y + (0 : ℝ) • k y)
     rw [zero_smul, add_zero]
   have hb : ∀ᵐ y ∂μ, ∀ τ ∈ Metric.ball (0 : ℝ) 1,
       ‖f' (u y + τ • k y) (k y)‖ ≤ C * (‖u y‖ + ‖k y‖) ^ r := ae_of_all μ fun y τ hτ => by
-    have h1 : ‖u y + τ • k y‖ ≤ ‖u y‖ + ‖k y‖ := by
-      refine (norm_add_le _ _).trans (add_le_add le_rfl ?_)
-      rw [norm_smul]
-      exact mul_le_of_le_one_left (norm_nonneg _) (mem_ball_zero_iff.1 hτ).le
-    have h2 : 0 ≤ ‖u y‖ + ‖k y‖ := add_nonneg (norm_nonneg _) (norm_nonneg _)
-    calc ‖f' (u y + τ • k y) (k y)‖ ≤ ‖f' (u y + τ • k y)‖ * ‖k y‖ :=
-          ContinuousLinearMap.le_opNorm _ _
-      _ ≤ C * (‖u y‖ + ‖k y‖) ^ (r - 1) * (‖u y‖ + ‖k y‖) :=
-          mul_le_mul ((hf.norm_le _).trans (mul_le_mul_of_nonneg_left
-            (Real.rpow_le_rpow (norm_nonneg _) h1 (sub_nonneg.2 hr)) hf.nonneg))
-            (le_add_of_nonneg_left (norm_nonneg _)) (norm_nonneg _)
-            (mul_nonneg hf.nonneg (Real.rpow_nonneg h2 _))
-      _ = C * (‖u y‖ + ‖k y‖) ^ r := by rw [mul_assoc, rpow_sub_one_mul_self h2 h0]
+    refine hf.norm_deriv_le hr ((norm_add_le _ _).trans (add_le_add le_rfl ?_))
+    rw [norm_smul]
+    exact mul_le_of_le_one_left (norm_nonneg _) (mem_ball_zero_iff.1 hτ).le
   have h := (hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := μ) (x₀ := (0 : ℝ))
     (F := fun τ y => f (u y + τ • k y)) (F' := fun τ y => f' (u y + τ • k y) (k y))
     (Metric.ball_mem_nhds 0 one_pos) (Eventually.of_forall hm) hi hm' hb
-    ((integrable_add_rpow h0 u k).const_mul C) (ae_of_all μ fun y τ _ => hd y τ)).2
+    ((integrable_add_rpow h0 u k).const_mul C)
+    (ae_of_all μ fun y τ _ => hf.hasDerivAt_add_smul (u y) (k y) τ)).2
   simp only [zero_smul, add_zero] at h
   exact h
 

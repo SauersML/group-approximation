@@ -1,3 +1,3 @@
-# konward, 2026-12-18T08:25Z: K-exclusion: a best way to a flat end is cheap from the start and doesn't go far
+# konward, 2026-12-18T08:35Z: K-exclusion: a best way to a flat end is cheap from the start and doesn't go far
 GroupApproximation.KExclusion.Price.Onward GroupApproximation.KExclusion.Price.cheapStarts GroupApproximation.KExclusion.Price.CheapStarts.shortWays GroupApproximation.KExclusion.Price.flat_congr_time
 GroupApproximation.KExclusion.Price.FlatEnd GroupApproximation.KExclusion.Price.flatMoments

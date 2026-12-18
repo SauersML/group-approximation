@@ -18,10 +18,12 @@ what the tube costs.  In the others, and for very low tubes, it pays at least mi
 slab, and slow ways do not meet many large dips.  The way changes its tube so rarely that the sum of
 the prices of its tubes is about its mean (`real_exists_way_le`).  So this mean is small.
 
-Many copies of a tube one after the other, which one way has to pay for: this is the idea of OpenAI,
-"Strict convexity and differentiability of the planar exponential first-passage limit shape"
-(24 September 2026), and of S. Armstrong and A. Bou-Rabee, "Geodesics and the limit shape in planar
-first-passage percolation" (28 November 2026), Part V, for first passage percolation.
+Two ideas are taken from the work on first passage percolation: a very long best way along an end of
+the cone, which has to keep to its row, and the comparison of the prices of its pieces with
+independent ones, because rows that change slowly are few.  See
+OpenAI, *Strict convexity and differentiability of the planar exponential first-passage limit shape*
+(24 September 2026), and S. Armstrong and A. Bou-Rabee, *Geodesics and the limit shape in planar
+first-passage percolation* (28 November 2026), Part V.
 -/
 
 set_option autoImplicit false

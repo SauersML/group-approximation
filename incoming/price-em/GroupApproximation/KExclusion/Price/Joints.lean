@@ -14,11 +14,6 @@ then along `hi`.  Both ways consist of two long tubes and of five short pieces t
 * `disjoint_ways`: the two tubes of the first way are disjoint from the two tubes of the second.
 * `integral_joints_le`: the short pieces cost little.
 * `Cone.tube_facts`: what is known about the least excess of a tube, in the unit of the whole way.
-
-Going around in two ways that do not meet is an idea of OpenAI, "Strict convexity and
-differentiability of the planar exponential first-passage limit shape" (24 September 2026), and of
-S. Armstrong and A. Bou-Rabee, "Geodesics and the limit shape in planar first-passage percolation"
-(28 November 2026), Part V, for first passage percolation.
 -/
 
 set_option autoImplicit false
@@ -35,29 +30,7 @@ theorem HasMoments.div_const {f : Blocks → ℝ} (hf : HasMoments f) (c : ℝ) 
     have h := (hf.2 q).div_const (|c| ^ q)
     simpa only [abs_div, div_pow] using h⟩
 
-/-! ### Functions of disjoint sets of clocks -/
-
-theorem indepFun_of_disjoint {A B : Set (ℤ × ℕ)} (hAB : Disjoint A B) {U V : Blocks → ℝ}
-    (hU : Measurable U) (hV : Measurable V)
-    (cU : ∀ ω ω' : Blocks, (∀ p ∈ A, ω p = ω' p) → U ω = U ω')
-    (cV : ∀ ω ω' : Blocks, (∀ p ∈ B, ω p = ω' p) → V ω = V ω') : IndepFun U V blockLaw := by
-  have h : iIndepFun (fun i : Bool ↦ cond i U V) blockLaw := by
-    refine iIndepFun_of_disjoint (A := fun i : Bool ↦ cond i A B) ?_ ?_ ?_
-    · intro i j hij
-      cases i <;> cases j
-      · exact absurd rfl hij
-      · exact hAB.symm
-      · exact hAB
-      · exact absurd rfl hij
-    · intro i
-      cases i
-      · exact hV
-      · exact hU
-    · intro i
-      cases i
-      · exact cV
-      · exact cU
-  exact h.indepFun (i := true) (j := false) (by decide)
+/-! ### Disjoint tubes -/
 
 /-- The clocks of a tube between the times `m` and `m + n`. -/
 def tubeBlock (e : ℝ) (ρ : ℕ) (x₀ : ℤ) (m n : ℕ) : Set (ℤ × ℕ) :=

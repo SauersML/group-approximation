@@ -57,7 +57,7 @@ theorem conv_equiv (f : G → ℝ) {L : E ≃ₗᵢ[ℝ] E} {g g' : G}
   change f k • u (g' * k) = L (f k • u (g * k))
   rw [h, map_smul]
 
-theorem conv_affine [CompleteSpace E] (hf : Continuous f) (hc : HasCompactSupport f) 
+theorem conv_affine [CompleteSpace E] (hf : Continuous f) (hc : HasCompactSupport f)
     (hu : Continuous u) {L : E ≃ₗᵢ[ℝ] E} {b : E} {g g' : G}
     (h : ∀ k, u (g' * k) = L (u (g * k)) + b) :
     conv μ f u g' = L (conv μ f u g) + (∫ k, f k ∂μ) • b := by
