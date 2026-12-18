@@ -1,0 +1,10 @@
+bounds_ball.py, sha256 ce35e8d17eefe93fee8419d94ff93882ffc450551628c01ee8d4503b048a844d
+run on 2026-12-17 on a cluster node with the arguments .01 .01 64 (and a number of processes, which does not change the result)
+
+python-flint 0.9.0 numpy 2.5.5
+b = 1.125, s0 = 0.03125, delta = 0.01, h = 0.01
+(3) 245252 boxes, 1542 time cells: not proved 0; smallest bound / int a f f about 0.02305 at y in [0.4950,0.5000], z in [0.4950,0.5000]
+(3) corner: 301 boxes, tau up to 1262, eps < 8.8e-06: proved True; smallest bound / int a f f 0.05743
+(INT) 64 cells per direction, 1424 time cells: 8 int phi >= 1.14308, wanted > 1.088868: proved True
+BOTH INEQUALITIES PROVED: Sbar_3 > 0 (51 s)
+exit 0 after 79 s

@@ -5,8 +5,30 @@ Programs that belong to attempt 14 on the page `fleming-viot-particles-in-plane-
 Three particles move between two walls. When one hits a wall it is reborn at the place of one of the other two. Is the chance that all particles in the end descend from particle 1 a concave function of the starting point of particle 1?
 If so, three particles move away from the tip of a wedge whose opening is small enough (to first order in the opening). It would say nothing about wider wedges. `wedge2d.py` and `outward.py` are about wedges of a fixed opening, up to 360 degrees.
 
-All programs solve exact linear equations for chains with few sites, in floating point unless it says otherwise; `bounds.py` also evaluates integrals on a grid. They are tests, not proofs.
+`bounds_ball.py` is part of a proof, and `bounds.c` is a second check of the same step; both are described first.
+All other programs solve exact linear equations for chains with few sites, in floating point unless it says otherwise; `bounds.py` also evaluates integrals on a grid. These others are tests, not proofs.
 Coarse chains are misleading here: a related sign looked right up to 12 sites and was wrong from 14 on.
+
+## `bounds_ball.py`
+
+Proves the two inequalities in section 7 of `fleming-viot-three-particles-avoid-narrow-corners-proof`, about the lifetime of one Brownian motion in an interval. With them the number `S̄_3` on that page is positive, and three particles never all run into a corner that is narrow enough.
+It bounds the integrals on boxes and time cells, not at points. All functions are computed in ball arithmetic (Arb), the long sums in double arithmetic with a proved bound for their rounding.
+
+Run: `python3 bounds_ball.py .01 .01 64` (needs python-flint and numpy; a fourth number sets the number of processes). It ends with `BOTH INEQUALITIES PROVED` or with `NOT PROVED with these parameters`.
+
+Result (17 December 2026, 79 seconds on a cluster node, `bounds_ball.log`): both inequalities proved.
+
+* Inequality (3): the left side is at least `0.02305 ∫ a f_y f_z ds` on all 245,252 boxes and at least `0.05743 ∫ a f_y f_z ds` at the corner.
+* The integral: at least `1.14308`; more than `1.088868` is needed.
+* Control runs with `S0 = 2.0`, and with `B = 1.375`, must end with `NOT PROVED`. They have not come back yet (18 December 2026).
+
+## `bounds.c`
+
+The same two inequalities by another author, with slightly different numbers in the function `a`, in floating point with safety margins. So it is a check and not a proof.
+
+Run: `cc -O3 -o bounds bounds.c -lm`, then `./bounds prove 1.1 0.025`.
+
+Result (17 December 2026): `0.02899`, `0.08323` and `1.18627`, so both inequalities hold with room to spare. With `./bounds prove 1.4 0.025 .01 .01 48` it finds no proof, as it must: at two equal places close to a wall nothing above `4/3` is possible.
 
 ## `concavity.py`
 
