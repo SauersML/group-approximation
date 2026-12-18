@@ -7,7 +7,7 @@ order. No library is used.
 
 The diagram and its loop of interchange laws are in print: Zhenyu Sun, *Counterexamples to
 homotopical pasting for positive polygraphs*, Zenodo 25218849, 15 December 2026, Theorem 1.2 and
-section 4.4; we found them separately two days later. The crossing itself, one dimension lower, is
+section 4.4. The crossing itself, one dimension lower, is
 due to S. Forest and S. Mimram (LICS 2019; Forest, arXiv:1903.00282, section 1.4).
 
 What this file does NOT show: that the loop is a Whitehead product in a space, or anything about

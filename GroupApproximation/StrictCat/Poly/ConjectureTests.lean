@@ -1,18 +1,26 @@
-import GroupApproximation.StrictCat.Poly.Conjecture
+import GroupApproximation.StrictCat.Poly.BridgePoly
+import GroupApproximation.StrictCat.Poly.BridgeSSet
+import GroupApproximation.StrictCat.Poly.FibrantEM
+import GroupApproximation.StrictCat.Poly.NerveKeeps
 import Mathlib.Data.Fin.VecNotation
 
 /-!
 # Tests for the definitions in the statement of Henry's Conjecture 6.4.1
 
-Each test would fail for a wrong definition.
+Each test excludes some wrong definitions.
 
 * *Orientals.* The atom of the edge `01` goes from the vertex `0` to the vertex `1`. The atom of the
   triangle goes from the edge `02` to the edges `01` and `12`, which is R. Street's direction. The
-  atoms of dimension at most 3 satisfy `IsCell`; the table with the two halves exchanged doesn't.
-* *Polygraphs.* The empty category is a polygraph without generators. A category that has an arrow,
-  but no generators, is not a polygraph.
+  atoms of all faces satisfy `IsCell`, in every dimension; the table of the edge with its two halves
+  exchanged doesn't.
+* *Polygraphs.* The empty category is a polygraph without generators. A category that has two
+  arrows of dimension 0, but no generators, is not a polygraph.
 * *Maps.* Identities of fibrant objects are acyclic fibrations, and the identity functor is a
   Quillen equivalence.
+* *Anodyne maps and fibrant objects.* The horns of the orientals are included by anodyne maps. For
+  an abelian group `A` the polygraph of the following category is fibrant: one arrow in each
+  dimension below `n`, and one for each element of `A` in each dimension from `n` on. The fibrant
+  semi-simplicial sets are the Kan complexes. These three are theorems of the library.
 -/
 
 set_option autoImplicit false
@@ -21,7 +29,7 @@ open CategoryTheory
 
 namespace GeneralSimpson
 
-/-! ## The orientals of dimension 1, 2 and 3 -/
+/-! ## The orientals -/
 
 /-- The arrow `01` starts at `0` and ends at `1`. -/
 theorem atom_edge :
@@ -41,11 +49,17 @@ theorem atom_triangle_tgt :
     atom (n := 2) {0, 1, 2} true {1, 2} = 1 := by
   decide
 
-/-- The atoms of the edge, the triangle and the tetrahedron are arrows. -/
+/-- The atom of the edge is an arrow. -/
 theorem isCell_atom_edge : IsCell (atom (n := 1) {0, 1}) := ⟨by decide, by decide, by decide⟩
 
+/-- So is the atom of the triangle. -/
 theorem isCell_atom_triangle : IsCell (atom (n := 2) {0, 1, 2}) :=
   ⟨by decide, by decide, by decide⟩
+
+/-- **The atom of every face is an arrow**, in every dimension. -/
+theorem isCell_atom {n : ℕ} (s : Finset (Fin (n + 1))) (hs : s.Nonempty) : IsCell (atom s) := by
+  rw [← table_simplexAtom s hs]
+  exact isCell_table _
 
 /-- The edge with its two ends exchanged is no arrow: the direction matters. -/
 theorem not_isCell_reversed : ¬ IsCell (n := 1) fun e a => atom {0, 1} (!e) a := fun h => by
@@ -94,7 +108,7 @@ theorem emptyCat_isPolygraph : emptyCat.IsPolygraph fun _ => False := fun _ _ _ 
     fun _ x => x.1.elim⟩, ⟨fun x => x.1.elim, fun x => x.1.elim⟩,
     fun _ _ => NUCat.HomBelow.ext (funext fun x => x.1.elim)⟩
 
-/-- **A category with an arrow of dimension 0 is no polygraph without generators**: there would be
+/-- **A category with two arrows of dimension 0 is no polygraph without generators**: there would be
 only one functor on its arrows of dimension 0, but there is one for each arrow of dimension 0 of the
 target. Here the target is the category itself, and it has two such arrows. -/
 theorem not_isPolygraph_of_two {X : NUCat.{0}} {a b : X.carrier} (ha : X.str.HasDim 0 a)
@@ -148,5 +162,36 @@ theorem isQuillenEquivalence_id {C : Type*} [Category* C] (M : ModelData C) :
     ModelData.IsQuillenEquivalence M M (Adjunction.id (C := C)) := by
   refine ⟨⟨fun _ _ _ h => h, fun _ h => h, fun _ _ _ _ _ h => h⟩, ?_⟩
   exact inferInstanceAs (LocalizerMorphism.id M.acyclicFib).IsLocalizedEquivalence
+
+/-! ## Anodyne maps and fibrant objects -/
+
+/-- An anodyne map of the library is a generating anodyne map in the statement. -/
+theorem anodyne_ofLib {L M : Simpson.Polygraph.{0}} (i : L ⟶ M) {n : ℕ} {x t : M.cat.carrier}
+    (hi : Simpson.Polygraph.Anodyne i n x t) :
+    Polygraph.modelData.anodyne (Polygraph.ofLib.map i) :=
+  ⟨n, x, t, (Polygraph.anodyne_toLib_iff (Polygraph.ofLib.map i) n x t).1 hi⟩
+
+/-- **The horns are anodyne.** The part of the oriental of dimension `n + 1` that belongs to the
+horn of the vertex `k` is included by a generating anodyne map. By `Simpson.SSSet.anodyne_partHom`
+the two generators that are added are the facet opposite to `k` and the top cell, and this facet
+occurs once in one end of the top cell. -/
+theorem anodyne_horn {n : ℕ} (k : Fin (n + 2)) :
+    Polygraph.modelData.anodyne (Polygraph.ofLib.map
+      (Simpson.SSSet.partHom (Simpson.SSSet.avoiding (n + 1) {i | i ≠ k}))) :=
+  anodyne_ofLib _ (Simpson.SSSet.anodyne_partHom k)
+
+/-- **A fibrant polygraph**: the polygraph `ofCat` of the category that has one arrow in each
+dimension below `n` and one arrow for each element of `A` in each dimension from `n` on. This
+polygraph has one generator for each pair of ends and each arrow of the category between their
+images. -/
+theorem fibrant_EM (A : Type) [AddCommGroup A] (n : ℕ) :
+    Polygraph.modelData.Fibrant
+      (Polygraph.ofLib.obj (Simpson.Polygraph.ofCat (Simpson.EM A n))) :=
+  Polygraph.fibrant_ofLib (Simpson.Polygraph.fibrant_ofCat_EM A n)
+
+/-- **The fibrant semi-simplicial sets are the Kan complexes.** The library defines them with its
+own horns; both definitions of a horn agree by `SSSet.horn_eq`. -/
+theorem fibrant_iff_kan (X : SSSet) : SSSet.modelData.Fibrant X ↔ Simpson.SSSet.Kan X :=
+  SSSet.fibrant_iff_kan
 
 end GeneralSimpson
