@@ -7,7 +7,7 @@ target: dislocations-hardly-add-weight-to-a-crystal
 requires: [crystal-fluctuations-depend-locally-on-the-springs]
 ---
 
-**What the author is least sure of:** section 5, the linear parts of the springs, that is the terms `τ_a^u` in (14) and their derivatives in `u`.
+**What the author is least sure of:** section 5, the linear parts of the springs, that is the terms `τ_a^u` in (14) and their derivatives in `u`. (An AI reader who had no part in this page has since read section 5 with this doubt in mind and found it right; see the record.)
 
 `X ≲ Y` means `X ≤ C(log 2r)^C Y`. "Tool 1" to "Tool 4" are the four parts of `crystal-fluctuations-depend-locally-on-the-springs`. `d_x = 1 + dist(x, D)` for particles and bonds `x`. Because of the hard core
 
@@ -123,7 +123,7 @@ For `0 ≤ u ≤ 1` let `Λ_i^u` have the bond vectors `R(i)e^{uχ_aW̄_a}[(1+σ
 
     U_a^u(z) - (U_a^u)'(0)·z - τ_a^u·z,                                                                       (14)
 
-without any further linear term. We apply the tools to these. By (3), and with `β_a` as in (6), set to 0 for `|a-i| > R_s/2`, their first derivative in `u` has the bounds `β_a, νβ_a, ν²β_a` for the derivatives in `z` of order 2 to 4 (up to a constant in `β`), their second one has `α_a = Cβ_a²`. What is left are `∂_uτ` and `∂_u²τ`. Let `γ = kβ`. By Tool 4 for `N_a^u`,
+without any further linear term. We apply the tools to these. By (3), and with `β_a` as in (6), set to 0 for `|a-i| > R_s/2`, their first derivative in `u` has the bounds `β_a, νβ_a, ν²β_a` for the derivatives in `z` of order 2 to 4 (up to a constant in `β`), their second one has `α_a = Cβ_a²`. What is left are `∂_uτ` and `∂_u²τ`. Both are finite: the torus of labels is finite, and the linear term is a smooth function of `u`, since `Cov(v)` is invertible. So the two inequalities below may be solved for them, first the one for `∂_uτ`, then the other. Let `γ = kβ`. By Tool 4 for `N_a^u`,
 
     |∂_uτ| ≲ ν( β + k(β + |∂_uτ|) ),      |∂_u²τ| ≲ ν( k(β²+γ²) + k(β²+|∂_u²τ|) ).
 
