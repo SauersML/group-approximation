@@ -71,7 +71,9 @@ The second proof of the theorem, by determinants, which Section 6 mentions: I ha
 
 ## Names and versions on main
 
-- `close-pairs-on-a-ring-are-counted-by-parked-cars`: sha256 `e075456314381dd53dee1afa7bb1b8379cb53b6aa0d3f01f9abc12924d2d3f36`
+- `close-pairs-on-a-ring-are-counted-by-parked-cars`: sha256 `80d634346ef9f95430c04413274a61b9510fae56beac6a8b23a894f26da7e7e3`
 - `close-pairs-on-a-ring-are-counted-by-parked-cars-pf`: sha256 `d5dfa8d0ebd6397ea35e21ad458002f020048e2b376671f63c8b7c8fae22a200`
 
 Later on 18 December 2026 the line on who found and read what was made shorter on the claim page, and a link to `relative-speed-is-convex-at-three-minus-steps` was added. No theorem and no step was changed. This reviewer has not read the new sentences.
+
+Later on 18 December 2026 a section on two papers in print was added to the claim page, and the words on what is known about the mean were made more exact. No theorem and no step was changed. This reviewer has not read the new sentences.

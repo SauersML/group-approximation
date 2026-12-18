@@ -32,5 +32,7 @@ PROVER: grow-compare
 
 ## Names and versions on main
 
-- `relative-speed-is-convex-at-three-minus-steps`: sha256 `f0cad370bebf6f21f10f9f0bbad2660e860aee0d6ba50eba5cedbfb1e7f10817`
-- `relative-speed-is-convex-at-three-minus-steps-pf`: sha256 `814f5c42f9caf293eff8852e1838d3c0b06b76bf82707693e56fcbbc4e440798`
+- `relative-speed-is-convex-at-three-minus-steps`: sha256 `55415522edf83bacd3ee4a3c479fe7ca42b68c881f700ec4df7732e7bf37e109`
+- `relative-speed-is-convex-at-three-minus-steps-pf`: sha256 `374efc19320dfa7c3464c904dcb374622cde5eb1a23e26fdc62417e2b6279202`
+
+Later on 18 December 2026 the pages got a second part. This review is about part (a) only, `m = 3`, Sections 1 to 5 of the proof. Part (b), every fixed `m` for all large `n`, is Section 6; its report is `relative-speed-is-convex-at-three-minus-steps-pf-4` in this folder. In Sections 1 to 5 one clause (for each `k = 1, ..., m-2`) and one remark (Section 4 is needed from `n = 37` on only) were added; no step and no program was changed. A third report on part (a) is `relative-speed-is-convex-at-three-minus-steps-pf-3`.
