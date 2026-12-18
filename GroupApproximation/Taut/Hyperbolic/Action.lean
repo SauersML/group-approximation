@@ -1,4 +1,4 @@
-import GroupApproximation.GGT.GuessingGeodesicsCriterion
+import GroupApproximation.GGT.GuessingGeodesicsFourPoint
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 set_option autoImplicit false
@@ -222,8 +222,8 @@ theorem isHyperbolicGroup_of_action (hiso : ∀ (g : Γ) (x y : X), dist (g • 
     rw [Set.mem_setOf_eq, hd]
     exact h
   obtain ⟨K, hK⟩ := hbound (4 * R + 4 * δ + 1)
-  refine ⟨S, hsymm, GGT.OsinEnlargement.guessingGeodesics Γ (S : Set Γ) hsymm K (steps o) p hp0 hpL
-    (fun x y i hi => wordNorm_le_one_of_mem (hstep x y i hi)) ?_ ?_⟩
+  refine ⟨S, hsymm, GGT.OsinEnlargement.exists_isFourPointHyperbolic_of_guessingData (K := K) hsymm
+    ⟨steps o, p, hp0, hpL, fun x y i hi => wordNorm_le_one_of_mem (hstep x y i hi), ?_, ?_⟩⟩
   · intro x y hxy i hi j hj
     have hL' : (0 : ℝ) < steps o x y := Nat.cast_pos.2 (steps_pos o x y)
     have h1 : dist (x • o) (y • o) ≤ 2 * R + 1 := by

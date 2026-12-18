@@ -5158,6 +5158,7 @@ import GroupApproximation.GGT.VanKampen.Estimating.OsinPocketCellWalk
 import GroupApproximation.GGT.VanKampen.Estimating.OsinLemma94CaseTwo
 import GroupApproximation.GGT.VanKampen.SurgeryMonogonDoublingStrip
 import GroupApproximation.GGT.DGOProposition435PrintedCounterexample
+import GroupApproximation.GGT.GuessingGeodesicsFourPoint
 import GroupApproximation.GGT.VanKampen.SurgeryGeodesicCollarJoin
 import GroupApproximation.GGT.VanKampen.Estimating.OsinLemma94SectionResiduals
 import GroupApproximation.GGT.VanKampen.Estimating.OsinAppendixEulerTwoGonFaceClass
