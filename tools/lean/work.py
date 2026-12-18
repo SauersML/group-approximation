@@ -1,7 +1,8 @@
-"""Where the tools of this folder work. Nothing about a machine is written here; two variables say it:
+"""Where the tools of this folder work. Nothing about a machine is written here; three variables say it:
   GA_WORK      a folder with  tt/ga  and  land/ga  (two clones of this repository without a checkout: one to read, one to commit from),
                tt/jobs  (one job file for each lane)  and  tt/checks, tt/typeset  (logs, PDFs; made by the tools)
-  GA_TRAILER   lines that end every commit message (may be empty)"""
+  GA_TRAILER   lines that end every commit message (may be empty)
+  GA_TEX       the command that typesets one .tex file here, for example "tectonic --only-cached", with whatever has to stand before it (only typeset.py start)"""
 import json, os, subprocess, sys
 W = os.environ.get("GA_WORK") or sys.exit(__doc__); TRAILER = os.environ.get("GA_TRAILER", "").replace("\\n", "\n")
 G, R, LOCK, JOBS, CHECKS, SET = W + "/tt/ga", W + "/land/ga", W + "/land/ga.lock", W + "/tt/jobs", W + "/tt/checks", W + "/tt/typeset"

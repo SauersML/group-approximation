@@ -279,10 +279,10 @@ def papers():
     def drop(k):   # read again: somebody may have added a paper since
         w = load(); w.pop(k, None); W.pop(k, None); json.dump(w, open(T + "/wait.new", "w")); os.replace(T + "/wait.new", T + "/wait.json")
     W = load()
-    for k in list(W):   # typeset.py refuses while a run for the registry waits; then the next round tries again
-        p = subprocess.run([sys.executable, HERE + "/typeset.py", "start", k, *W[k]], capture_output=True, text=True); print(time.strftime("%T"), "typeset", k, (p.stdout + p.stderr).strip()[-160:], flush=True)
+    for k in list(W):   # typeset.py refuses while a run for the registry waits or one of the same label is open; then the next round tries again
+        p = subprocess.run([sys.executable, HERE + "/typeset.py", "start", "--github", k, *W[k]], capture_output=True, text=True); print(time.strftime("%T"), "typeset", k, (p.stdout + p.stderr).strip()[-160:], flush=True)
         if p.returncode == 0: drop(k)
-        elif "these go first" not in p.stderr: news(f"typeset {k} could not be started: " + p.stderr.strip()[-160:]); drop(k)
+        elif "nothing started" not in p.stderr: news(f"typeset {k} could not be started: " + p.stderr.strip()[-160:]); drop(k)
     if not os.path.exists(T + "/open.json") or not json.load(open(T + "/open.json")): return bool(W)
     p = subprocess.run([sys.executable, HERE + "/typeset.py", "get"], capture_output=True, text=True)
     for l in p.stdout.split("\n"):
