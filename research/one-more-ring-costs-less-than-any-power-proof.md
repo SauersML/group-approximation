@@ -46,6 +46,6 @@ From `k = n` downwards. For `k+m <= n` use the claim, for `k+m > n` use `a_(k+m)
 
 ## Step 5. The choice
 
-`k = 1`, `θ = ½ e^(-ℓ/n)`. The second term is `(2θ)^n = p`. The first is at most `p exp( 2n log n + Cn + ℓ/n + C )`. Let `n` be the least whole number above `(ℓ / log(2+ℓ))^(1/2)`. Then the exponent is at most `C (ℓ log(2+ℓ))^(1/2) + C`. For fixed `k > 1` both terms get at most the further factor `C_k e^(kℓ/n)`, which is of the same form. If `p = 0`, let `θ` go to 0 with `n = k`. ∎
+`k = 1`, `θ = ½ e^(-ℓ/n)`. The second term is `(2θ)^n = p`. The first is at most `p exp( 2n log n + Cn + ℓ/n + C )`. Let `n` be the least whole number above `(ℓ / log(2+ℓ))^(1/2)`. Then the exponent is at most `C (ℓ log(2+ℓ))^(1/2) + C`. For fixed `k > 1` let `k <= n`; otherwise `ℓ` is bounded by a number that depends on `k`, and the bound is trivial. Then both terms get at most the further factor `C_k e^(kℓ/n)`, which is of the same form. If `p = 0`, let `θ` go to 0 with `n = k`. ∎
 
 *Remark.* Steps 2 and 3 with `m` not looked at give `P(Φh_s in A) <= Cp/η + Cη`, so about `p^(1/2)`. All the rest is there to bring the power from 1/2 to nearly 1.

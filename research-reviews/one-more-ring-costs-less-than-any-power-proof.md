@@ -27,4 +27,6 @@ Whether the lemma is in print. The page says that only two quick web searches we
 ## Names and versions on main
 
 - `one-more-ring-costs-less-than-any-power`: sha256 `53246669b91738340f24e583f5021e00f3ad2075eee9d2350f53e3331f13a448`
-- `one-more-ring-costs-less-than-any-power-proof`: sha256 `43d82c402f22d65eabf68bc1e0365e0509c1106fc4d84f785f1e0a1d7b825f02`
+- `one-more-ring-costs-less-than-any-power-proof`: sha256 `dcb068480540a7ebc1ba98b118aa3e88e30e3a3def9dcab871d65f32a62ee8c0`
+
+Later on 18 December 2026 one clause was added at the end of Step 5 of the proof, as this reviewer had proposed: for fixed `k` let `k <= n`, otherwise the bound is trivial. Nothing else was changed.

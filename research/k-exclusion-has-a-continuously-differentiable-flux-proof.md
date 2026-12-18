@@ -97,7 +97,7 @@ So `o(N) >= X(Γ) >= N ( E Y° - C r^(0.1) )`, that is `E Y° <= C r^(0.1)`; and
 
 ## 5. The parallelogram
 
-(Two separate ways whose prices can't agree are also at the heart of Section 9.1 in Part V of Armstrong and Bou-Rabee: there two crossings must differ, and the cheaper one saves. Here two ways must agree, and so they can't fluctuate.)
+(Two separate ways whose prices can't agree are also at the heart of Section 9.1 in Part V of Armstrong and Bou-Rabee: there two crossings must differ, and the cheaper one saves. Here two ways must agree, and so they can't fluctuate. Closer to this section is Lemma 4.2 of the same part, "Prices at neighboring cuts": two ways around a rectangle have to agree there, too, up to an error of the size of the unit. It serves to build the local gauges of Section 10 of OpenAI's paper on exponential weights.)
 
 Let `u = (0,0)`, `v = (Vn,n)` with `V` in `J`, as at the end of Section 1. Let `τ = Bρ`, `B` a large constant, `V_1 = V_0 + δ_0/16`, `V_2 = V_0 - δ_0/16`.
 

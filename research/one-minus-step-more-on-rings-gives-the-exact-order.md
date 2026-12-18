@@ -55,7 +55,7 @@ This is the relative speed of the plus and the minus steps, times `2(N-1)/N`. Fo
 
 `R(n,m) = (2(N-1)/m) · ( (p-q+2e)(1-E) + eD )`.
 
-(J) is a sign for the second difference of this in `m`. For it one needs to know how `E` and `D` change if there is one job more. *No formula for this change is known that uses one row at rest only.* With the usual quadratic function the balance equation of one row doesn't close: a double move brings in longer patterns. For `q = 0` and three jobs a cubic function closes it, and this gives the case `m = 2` above. But there the rows with one and with two jobs are explicit, so only one mean is unknown.
+(J) is a sign for the second difference of this in `m`. For it one needs to know how `E` and `D` change if there is one job more. *No formula for this change is known that uses one row at rest only.* With the usual quadratic function the balance equation of one row doesn't close: a double move brings in longer patterns. For `q = 0` and three jobs a cubic function closes it, and this gives the case `m = 2` above. But there the rows with one and with two jobs are explicit, so only one mean is unknown. For `q = 0` and any number of jobs one unknown mean for each `m` is enough; see the list below.
 
 **What was tried, and where it broke.**
 
@@ -64,6 +64,7 @@ This is the relative speed of the plus and the minus steps, times `2(N-1)/N`. Fo
 * **The other direction: `m` fixed, `n` grows.** No fixed sign. To first order in `e`, formally on long rings, the second difference changes its sign at `1-ρ = (1+s)/(3s)` if `s = (p-q)/(p+q) > 1/2`.
 * **The mixed difference,** in `n` and in `m`. Both signs, in exact tests for `N <= 8`. This is why the inequality (R) of the remark below, which contains all three differences, is harder.
 * **An explicit weight.** Give a row the weight `κ^(number of empty places)`, `κ = (p+q+2e)/(p+q+e)`. For `n = 2` this is the row at rest. For `n >= 3` the balance fails only where an empty place is next to an empty one or to one with exactly one job, and all these errors have a factor `e²`. Let `R_κ` be `R` for this weight. It is convex in `m` for `n = 2, ..., 20`, all `m >= 2` and all rates (one program, by polynomials whose coefficients have one sign; a second program found no exception in 1500 random cases up to `n = 40`). *Where it breaks:* the rest `R - R_κ`. In the tests its second difference took back up to 73 % of that of `R_κ`; the most for `m = 2` and many places. There is no bound for it.
+* **One balance equation for any number of jobs,** without down-moves: `close-pairs-on-a-ring-are-counted-by-parked-cars`. For `q = 0` `R(n,m) = 2(p+3e) - (2e/n)(m-1)E_m[T]`, with a mean `E_m[T]` in the row at rest that is not known. This isn't a formula for the speed on the line, and nothing follows about the bend from below. *Where it breaks:* (J) then says that `(m-1)E_m[T]` is concave in `m`, and for this one again needs how a mean at rest changes with one job more.
 * **A closed form for `n = 3`.** None seen, not even for `p = q = 0`.
 * **Rows with `m` and with `m+1` jobs side by side,** with common moves. Needs a pairing, not pursued.
 

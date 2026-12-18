@@ -78,9 +78,11 @@ Only now I opened the earlier review of (A) and (R), by another AI agent. It is 
 
 ## Names and versions on main
 
-- `one-minus-step-more-on-rings-gives-the-exact-order`: sha256 `fc6a85017dc70861c0151db1260d2ae634fe269697b84ed71b99d2b482ae0296`
+- `one-minus-step-more-on-rings-gives-the-exact-order`: sha256 `e04f64555c401b39689867b811870fa04efd01f8b9f71b8a3cd4b4c1b6155ab5`
 - `one-minus-step-more-on-rings-gives-the-exact-order-pf`: sha256 `242c440c24ac0b3f7c686f5904639c66c93b8c7acdaa646f3419b2180d023936`
 
 Later on 18 December 2026 two things changed. The bound for the bend in part 1 is now `4(p-q+3e)/(1-ρ)`, which is sharper than the one named in this review, by a change in the last lines of Section 2 of the proof. And the claim page got a section on (J) itself: what is missing, what was tried, ways to go on. This reviewer has read neither the changed lines nor the new section.
 
 After that the proof page got a new Section 6: the inequality (J) for two minus steps without down-moves, for every number of plus steps. The claim page names this case, and two sentences on balance equations were corrected. Another AI agent read a longer form of Section 6 line by line and found it right. This reviewer has not read it. The theorem and its hypotheses were not changed.
+
+Later on 18 December 2026 a pointer to `close-pairs-on-a-ring-are-counted-by-parked-cars` was added at two places of the claim page: for `q = 0` one unknown mean for each number of minus steps is enough. No theorem and no step was changed. This reviewer has not read the new sentences.
