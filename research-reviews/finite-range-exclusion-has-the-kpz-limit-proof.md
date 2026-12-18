@@ -128,7 +128,7 @@ Later on 17 December 2026 the claim page got one more sentence under "What it do
 
 ## Names and versions on main
 
-- `finite-range-exclusion-has-the-kpz-limit`: sha256 `2e02247742048c15720de56c45f5bd9c12d35f2dd3fae3f98ec2f6351abcee20`
+- `finite-range-exclusion-has-the-kpz-limit`: sha256 `f202b3ff59704db8e41bb168b18206bd4188fabbd2e8c9e3b19ac9651fd849ca`
 - `finite-range-exclusion-has-the-kpz-limit-proof`: sha256 `89166c5ce5d8db817e34073fb9ade0745b1e1f2335544996353a8bb365ad4111`
 
 Later on 17 December 2026 a credit on the claim page was corrected: D. Dauvergne and L. Zhang stated the limit for several times jointly, for every fixed jump law of finite range, in version 2 of arXiv:2412.13032 (January 2025, Theorem 8.7), relying on the theorem of Quastel and Sarkar that was withdrawn later. The page had said that there was no such statement. The author read it at the source; this reader has compared the new lines since, see the end. No statement and no proof changed.
@@ -146,3 +146,5 @@ Later on 17 December 2026 one sentence of credit was added after the review, in 
 Later on 17 December 2026 a credit was added to the claim pages: a text of 15 December 2026 by Xuyang Peng states the limit for exclusion of finite range. The theorems and proofs did not change, and this review says nothing about the new lines.
 
 Later on 17 December 2026 the sentences on a public text by Xuyang Peng (15 December 2026) on the claim page were changed or added. The statement and its proof did not change, and this review says nothing about that text.
+
+Late on 17 December 2026 the words on one source were made more exact on the claim page: what was withdrawn in May 2025 is the arXiv version of the paper by Quastel and Sarkar, because of a gap. The statement is unchanged. This reviewer has not read the new words.

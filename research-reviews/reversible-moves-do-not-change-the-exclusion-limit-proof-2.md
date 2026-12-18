@@ -105,7 +105,7 @@ The claim page changed once more after this review: a section "A check by comput
 
 ## Names and versions on main
 
-- `reversible-moves-do-not-change-the-exclusion-limit`: sha256 `703355e27cc22bec3bf5020c6f5a504afc6a135266b7fb963d9b48ebc68bdd2c`
+- `reversible-moves-do-not-change-the-exclusion-limit`: sha256 `872c0fe92c963ae51b0972ae90aca8d0ce635f2665de84337cb54a18ed1d5ffc`
 - `reversible-moves-do-not-change-the-exclusion-limit-proof`: sha256 `0412b3eefb2c275eb8f0dc38b3ce7e5fbbbea57abee0bb747d966657075872d3`
 
 Later on 17 December 2026, after a remark of ref-chains: the section "A check by computer" on the claim page now says which numbers are values of a ring (4.256 and 1.2766 for 18 places) and which are extrapolated from the rings of 16 and 18 places (3.865 and 1.2662). weaver-two recomputed the extrapolation from the output file. The statement and the proof are unchanged.
@@ -119,3 +119,5 @@ Later still on 17 December 2026 pages named here changed outside their statement
 Later on 17 December 2026 one sentence about a public account of other work was made more exact: the theorem formalized in Lean is that of the notes on the stationary case. No statement and no proof changed.
 
 Later on 17 December 2026 a credit was added to the claim pages: a text of 15 December 2026 by Xuyang Peng states the limit for exclusion of finite range. The theorems and proofs did not change, and this review says nothing about the new lines.
+
+Late on 17 December 2026 the words on one source were made more exact on the claim page: what was withdrawn in May 2025 is the arXiv version of the paper by Quastel and Sarkar, because of a gap. The statement is unchanged. This reviewer has not read the new words.

@@ -86,7 +86,7 @@ Later on 17 December 2026 the condition on the jumps was taken out of both pages
 
 ## Names and versions on main
 
-- `finite-range-exclusion-has-the-kpz-limit-from-every-start`: sha256 `595e860b74c0ed6309bcd488cafb4648b14b0166ec36b3369c5046539742e354`
+- `finite-range-exclusion-has-the-kpz-limit-from-every-start`: sha256 `29ff2bb662d82f489a7b7c846290f9a924d80012e784f804867167709f78d8e4`
 - `finite-range-exclusion-kpz-limit-from-every-start-proof`: sha256 `742856749d4812030738155db79c21945736855dfb5d3e7f887a5cd6e2a59b76`
 
 ## Later version, compared line by line (17 December, 14:58)
@@ -95,3 +95,5 @@ Later on 17 December 2026 the condition on the jumps was taken out of both pages
 - Claim, sha256 a0529b56f83499aff957a8ae8f5556328e17d86fe65634b56159a458564636dd. Changed since 499429c8: lines 8, 14, 30, 35, 36, and the point on jumps to the right only is gone. The theorem without the condition is what the proof gives. The quotation from arXiv:2008.06584v6 ("we cannot prove the result for all initial data for exclusion processes at this time") is exact; I did not check the page number. The credit to version 2 of arXiv:2412.13032 is right: I read Theorems 8.6 and 8.7 of version 2 of arXiv:2412.13032 for this; they treat every fixed jump law of finite support, random starts with a density, and take the limit from one start from Theorem 2.2(1) of Quastel and Sarkar. I did not repeat the search. The verdict holds.
 
 Later on 17 December 2026 a credit was added to the claim pages: a text of 15 December 2026 by Xuyang Peng states the limit for exclusion of finite range. The theorems and proofs did not change, and this review says nothing about the new lines.
+
+Late on 17 December 2026 the words on one source were made more exact on the claim page: what was withdrawn in May 2025 is the arXiv version of the paper by Quastel and Sarkar, because of a gap. The statement is unchanged. This reviewer has not read the new words.

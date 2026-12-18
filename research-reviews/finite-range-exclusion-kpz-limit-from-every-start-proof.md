@@ -86,7 +86,9 @@ The new sentence on version 2 of arXiv:2412.13032 is right. Version 2 of arXiv:2
 
 ## Names and versions on main
 
-- `finite-range-exclusion-has-the-kpz-limit-from-every-start`: sha256 `595e860b74c0ed6309bcd488cafb4648b14b0166ec36b3369c5046539742e354`
+- `finite-range-exclusion-has-the-kpz-limit-from-every-start`: sha256 `29ff2bb662d82f489a7b7c846290f9a924d80012e784f804867167709f78d8e4`
 - `finite-range-exclusion-kpz-limit-from-every-start-proof`: sha256 `742856749d4812030738155db79c21945736855dfb5d3e7f887a5cd6e2a59b76`
 
 Later on 17 December 2026 a credit was added to the claim pages: a text of 15 December 2026 by Xuyang Peng states the limit for exclusion of finite range. The theorems and proofs did not change, and this review says nothing about the new lines.
+
+Late on 17 December 2026 the words on one source were made more exact on the claim page: what was withdrawn in May 2025 is the arXiv version of the paper by Quastel and Sarkar, because of a gap. The statement is unchanged. This reviewer has not read the new words.

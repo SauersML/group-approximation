@@ -77,7 +77,7 @@ On main one phrase of the claim page differs from the last version named here: o
 
 ## Names and versions on main
 
-- `finite-range-exclusion-has-the-directed-landscape`: sha256 `0d79d44fd9be949d65dc2bc8872a2a86e169ea04357e1e77f0ac3e73903ed5a1`
+- `finite-range-exclusion-has-the-directed-landscape`: sha256 `bfa90fe9d42cf421d55411931c557b30b11bc5c67308f6009583c8d46f1445d6`
 - `finite-range-exclusion-has-the-directed-landscape-proof`: sha256 `629b38b1c368c781575d4a433e9f56836771e65bf672df7a36928bcd265805ac`
 
 **Claim page as it is on main.** sha256 `8795b6621a8dcbefa8cc6c3fb27661c7d816b20e53606b3c4ca10714eee11e7c`. Against 6719698a… one phrase changed: "which was withdrawn later" instead of "and fell with it". It is right, and the verdict covers this version.
@@ -85,3 +85,5 @@ On main one phrase of the claim page differs from the last version named here: o
 Later on 17 December 2026 four words were added on the claim page, in the description of Theorem 7.7 of arXiv:2412.13032v3: the starts there "grow at most linearly". ref-chains had named this condition in the review of this page. The theorem and the proof page are unchanged.
 
 Later on 17 December 2026 a credit was added to the claim pages: a text of 15 December 2026 by Xuyang Peng states the limit for exclusion of finite range. The theorems and proofs did not change, and this review says nothing about the new lines.
+
+Late on 17 December 2026 the words on one source were made more exact on the claim page: what was withdrawn in May 2025 is the arXiv version of the paper by Quastel and Sarkar, because of a gap. The statement is unchanged. This reviewer has not read the new words.
