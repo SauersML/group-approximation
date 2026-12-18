@@ -7,6 +7,8 @@ import Mathlib.Algebra.Group.Subgroup.Lattice
 * `exclusion_single_one`: the exclusion process with jumps by one to the right at rate one is the
   process of heights in which every local minimum rises by two at rate one.
 * `exclusion_single_neg_one`: with jumps to the left, every local maximum falls by two at rate one.
+* `exclusion_indicator`: `rate` is the rate of `exclusion`, seen on the indicator of one height function.
+* `rate_nonneg`: the exclusion process with law `p`, run at drift one, has nonnegative rates.
 * `symmIrreducible_iff`: the symmetrised law of `p` is irreducible exactly if the numbers `v` with
   `p v ≠ 0` generate the group of the integers.
 -/
@@ -102,6 +104,34 @@ theorem exclusion_single_neg_one (F : (ZMod N → ℤ) → E) (h : ZMod N → �
     refine ⟨b, ?_⟩
     change h (i - 1 + 1) = h (i - 1) + 1
     omega
+
+theorem exclusion_indicator (q : ℤ →₀ ℝ) {h h' : ZMod N → ℤ} (hne : h ≠ h') :
+    exclusion q (fun k ↦ if k = h' then (1 : ℝ) else 0) h = rate q h h' := by
+  have h0 : ∀ (i : ZMod N) (v : ℤ),
+      q v • jump i v (fun k ↦ if k = h' then (1 : ℝ) else 0) h =
+        if Down h i ∧ Up h (i + (v : ZMod N)) ∧ hop i v h = h' then q v else 0 := by
+    intro i v
+    change q v • (if Down h i ∧ Up h (i + (v : ZMod N)) then
+      (if hop i v h = h' then (1 : ℝ) else 0) - (if h = h' then (1 : ℝ) else 0) else 0) = _
+    rw [if_neg hne, sub_zero, smul_eq_mul]
+    by_cases a : Down h i ∧ Up h (i + (v : ZMod N))
+    · rw [if_pos a]
+      by_cases b : hop i v h = h'
+      · rw [if_pos b, if_pos ⟨a.1, a.2, b⟩, mul_one]
+      · rw [if_neg b, if_neg fun c ↦ b c.2.2, mul_zero]
+    · rw [if_neg a, if_neg fun c ↦ a ⟨c.1, c.2.1⟩, mul_zero]
+  exact sum_congr rfl fun i _ ↦ sum_congr rfl fun v _ ↦ h0 i v
+
+theorem rate_nonneg {p : ℤ →₀ ℝ} (hp : ∀ v, 0 ≤ p v) (hd : 0 < drift p) (h h' : ZMod N → ℤ) :
+    0 ≤ rate ((drift p)⁻¹ • p) h h' := by
+  have h0 : ∀ (i : ZMod N) (v : ℤ),
+      0 ≤ if Down h i ∧ Up h (i + (v : ZMod N)) ∧ hop i v h = h' then ((drift p)⁻¹ • p) v else 0 := by
+    intro i v
+    split_ifs
+    · rw [Finsupp.smul_apply, smul_eq_mul]
+      exact mul_nonneg (inv_nonneg.2 hd.le) (hp v)
+    · exact le_rfl
+  exact sum_nonneg fun i _ ↦ sum_nonneg fun v _ ↦ h0 i v
 
 end Heights
 
