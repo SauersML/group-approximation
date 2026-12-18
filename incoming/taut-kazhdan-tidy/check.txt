@@ -1,3 +1,0 @@
-# taut-kazhdan-tidy, 2026-12-18T05:54Z: Rigidity: property (T) of Sp(n,1), n at least 2, as one theorem without a premise on the measure
-GroupApproximation.Taut.Kazhdan.Main GroupApproximation.Taut.Kazhdan.kazhdan_Sp_n_1 GroupApproximation.Taut.Kazhdan.hasKazhdanPropertyT_of_isUniformLattice
-GroupApproximation.Taut.Frame.Quaternionic GroupApproximation.Taut.Quaternionic.isGivenByIsometries GroupApproximation.Taut.Quaternionic.measureEquivalent_lattice GroupApproximation.Taut.Quaternionic.isTaut

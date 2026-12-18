@@ -1,11 +1,15 @@
 import GroupApproximation.Taut.Kazhdan.Data
 import GroupApproximation.Taut.Kazhdan.Fixed
 import GroupApproximation.Taut.Kazhdan.Induce
+import GroupApproximation.Taut.Lattice.Example
 
 set_option autoImplicit false
 
 /-!
-# Property (T) of the cocompact lattices in `Sp(n,1)`
+# Property (T) of `Sp(n,1)` and of its cocompact lattices
+
+The group `Sp(n,1)`, `2 ≤ n`, has Kazhdan's property (T), with a fixed vector close to every vector
+that a certain compact set moves little (`kazhdan_Sp_n_1`).
 
 Every torsion-free cocompact lattice in `Sp(n,1)`, `2 ≤ n`, has Kazhdan's property (T)
 (`hasKazhdanPropertyT_of_isUniformLattice`). The group `Sp(n,1)` has it by B. Kostant, and lattices
@@ -18,6 +22,24 @@ open MeasureTheory
 open scoped Quaternion
 
 namespace GroupApproximation.Taut.Kazhdan
+
+universe w
+
+/-- **Property (T) of `Sp(n,1)`, `2 ≤ n`.** There are a compact set `K` and a constant `C` such that
+for every strongly continuous representation by isometries of a real Hilbert space, a vector that is
+moved by at most `s` by the elements of `K` has a fixed vector at distance at most `C s`.
+The property is due to D. Kazhdan, and that `Sp(n,1)` has it to B. Kostant. -/
+theorem kazhdan_Sp_n_1 {n : ℕ} (hn : 2 ≤ n) :
+    ∃ (K : Set (hypGroup ℍ[ℝ] n)) (C : ℝ), IsCompact K ∧ 0 ≤ C ∧
+      ∀ (H : Type w) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+        (ρ : hypGroup ℍ[ℝ] n →* (H ≃ₗᵢ[ℝ] H)) (_ : ∀ v, Continuous fun g => ρ g v) (v : H) (s : ℝ),
+        0 ≤ s → (∀ g ∈ K, ‖ρ g v - v‖ ≤ s) → ∃ u : H, ‖u - v‖ ≤ C * s ∧ ∀ g, ρ g u = u := by
+  letI : MeasurableSpace (hypGroup ℍ[ℝ] n) := borel _
+  haveI : BorelSpace (hypGroup ℍ[ℝ] n) := ⟨rfl⟩
+  obtain ⟨μ, hμ⟩ : ∃ μ : Measure (hypGroup ℍ[ℝ] n), μ.IsHaarMeasure := ⟨Measure.haar, inferInstance⟩
+  obtain ⟨Γ, hΓ⟩ := existsUniformLattice_quaternion n
+  haveI := (exists_latticeData hΓ μ).1
+  exact exists_fixed hn μ
 
 /-- **A torsion-free cocompact lattice in `Sp(n,1)`, `2 ≤ n`, has property (T).** -/
 theorem hasKazhdanPropertyT_of_isUniformLattice {n : ℕ} (hn : 2 ≤ n)
