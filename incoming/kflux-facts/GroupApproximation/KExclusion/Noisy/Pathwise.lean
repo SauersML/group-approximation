@@ -5,9 +5,9 @@ import GroupApproximation.KExclusion.Price.Turning
 # If two families of ways meet well, `m` fresh places make a flat end cheaper
 
 Two families of ways start at the places `0` and `l`, and go to a flat end at the time `N`.  Their
-best ways meet in the unit of time number `k`, at a good place.  Suppose that the `m` fresh clocks
-are silent in this unit and in the `Q` units before it.  Let the second family have the handicap
-`c`, and let `D` be the difference of the prices of the two families.
+best ways meet first in the unit of time number `k`, at a good place.  Suppose that the `m` fresh
+clocks are silent in this unit and in the `Q` units before it.  Let the second family have the
+handicap `c`, and let `D` be the difference of the prices of the two families.
 
 `exists_gain`: in the new picture, where the second family starts at `l + m`, some end is cheaper
 by one than the cheapest end in the old picture.  This is so for all handicaps `c` between `D - 1`
@@ -184,6 +184,78 @@ theorem Segmented.passes_half (hW : Segmented (K - p) p η N W) (hp : 0 < p) (hp
   rw [← e] at hm
   linarith
 
+/-- A best way that is at `z` after the rings `l₁`, which end in the unit `k`, passes by `z` at the
+end of this unit.  It may wait there. -/
+theorem Segmented.passesBy (hW : Segmented (K - p) p η N W) (hp : 0 < p) (hpK : p < K)
+    (hk : k + 1 ≤ N) (e : W N = l₁ ++ l₂) (h1 : (W k).length ≤ l₁.length)
+    (h2 : l₁.length ≤ (W (k + 1)).length)
+    (hm : oldRun (K - p) p l₁ (startAt (K - p) p x 0) z + fare (K - p) p l₂ z y =
+      oldRun (K - p) p (l₁ ++ l₂) (startAt (K - p) p x 0) y)
+    (hy : oldRun (K - p) p (W N) (startAt (K - p) p x 0) y = flat K p η 0 N x) :
+    PassesBy K p η x N (k + 1) z := by
+  have hab : 0 ≤ K - p + p := by linarith
+  have ha : 0 ≤ K - p := (sub_pos.2 hpK).le
+  have hk' : k ≤ N := (Nat.le_succ k).trans hk
+  intro j hj
+  have hjk : j ≤ k := Nat.lt_succ_iff.1 hj
+  have hjN : j ≤ N := hjk.trans hk'
+  obtain ⟨w, e₁, f₁⟩ := hW.split (k + 1) N hk le_rfl
+  obtain ⟨v, e₂, f₂⟩ := hW.split j (k + 1) hj.le hk
+  obtain ⟨v', e₃, f₃⟩ := hW.split k (k + 1) (Nat.le_succ k) hk
+  obtain ⟨u, e₄, f₄⟩ := hW.split j N hjN le_rfl
+  obtain ⟨u', e₅, _⟩ := hW.split j k hjk hk'
+  obtain ⟨r, hr⟩ : W k <+: l₁ :=
+    List.prefix_of_prefix_length_le (hW.prefix hk') ⟨l₂, e.symm⟩ h1
+  obtain ⟨l', hl'⟩ : l₁ <+: W (k + 1) :=
+    List.prefix_of_prefix_length_le ⟨l₂, e.symm⟩ (hW.prefix hk) h2
+  have g₀ : W j ++ (u' ++ r) = l₁ := by
+    rw [← List.append_assoc, ← e₅, hr]
+  have g₁ : v = u' ++ r ++ l' := by
+    refine List.append_cancel_left (as := W j) ?_
+    rw [← e₂, ← hl', ← List.append_assoc, g₀]
+  have g₂ : v' = r ++ l' := by
+    refine List.append_cancel_left (as := W k) ?_
+    rw [← e₃, ← hl', ← hr, List.append_assoc]
+  have g₃ : l₂ = l' ++ w := by
+    refine List.append_cancel_left (as := l₁) ?_
+    rw [← e, e₁, ← hl', List.append_assoc]
+  have g₄ : u = u' ++ r ++ l₂ := by
+    refine List.append_cancel_left (as := W j) ?_
+    rw [← e₄, e, ← List.append_assoc, g₀]
+  -- the best way is at `q` at the time `j`
+  obtain ⟨q, hq⟩ := exists_fare hab (u' ++ r) z (Fair.oldRun (fair_startAt hab x 0) (W j))
+  rw [← oldRun_append, g₀] at hq
+  have a1 : oldRun (K - p) p (W j) (startAt (K - p) p x 0) q =
+      price (K - p) p Set.univ η 0 j x q := hW.whole hjN x q
+  have a2 : flat K p η j (N - j) q ≤ fare (K - p) p (u' ++ r) q z + fare (K - p) p l₂ z y := by
+    have b1 := fare_append_le hab (u' ++ r) l₂ q z y
+    rw [← g₄, f₄] at b1
+    exact (flat_le_price K p η j (N - j) q y).trans b1
+  have a3 := flat_le_add hp hpK η 0 j (N - j) x q
+  rw [Nat.zero_add, Nat.add_sub_cancel' hjN] at a3
+  -- waiting at `z` until the time `k + 1`
+  have a4 : fare (K - p) p l' z z ≤ ((η (z, k)).1 : ℝ) := by
+    have b1 := fare_le_append_left hab r l' z z
+    rw [← g₂, f₃, Nat.add_sub_cancel_left] at b1
+    have b2 := price_le_stay (A := Set.univ) (m := k) (n := 1) (z := z) ha hp.le
+      (fun _ _ ↦ Set.mem_univ _) η z z
+    rw [toll_self, zero_add, add_zero] at b2
+    have b3 : heard η z k 1 = ((η (z, k)).1 : ℝ) := by
+      unfold heard
+      rw [Finset.sum_range_one, Nat.add_zero]
+    exact b1.trans (b2.trans b3.le)
+  have a5 : price (K - p) p Set.univ η j (k + 1 - j) q z ≤
+      fare (K - p) p (u' ++ r) q z + fare (K - p) p l' z z := by
+    have b1 := fare_append_le hab (u' ++ r) l' q z z
+    rwa [← g₁, f₂] at b1
+  have a6 : flat K p η (k + 1) (N - (k + 1)) z ≤ fare (K - p) p l₂ z y := by
+    have b1 := fare_le_append_left hab l' w z y
+    rw [← g₃, f₁] at b1
+    exact (flat_le_price K p η (k + 1) (N - (k + 1)) z y).trans b1
+  rw [← e, hy] at hm
+  rw [Nat.add_sub_cancel]
+  exact ⟨q, by linarith, by linarith⟩
+
 /-- **The prices around the meeting place.**  Some best way is at `z` after the rings `r`, which
 begin at the time `k - Q` and end in the unit `k`. -/
 theorem Segmented.short (hW : Segmented (K - p) p η N W) (hp : 0 < p) (hpK : p < K)
@@ -296,10 +368,9 @@ one of two intervals of length one.  They lie between `-(p * l)` and `(K - p) * 
 are whole numbers above `-(p * l)`. -/
 theorem exists_gain (K : ℕ) {p : ℝ} (hp : 0 < p) (hpK : p < K) {m : ℕ} (hm : 1 ≤ m)
     (hm₁ : 1 ≤ ((K : ℝ) - p) * m - 3 * K) (hm₂ : 1 ≤ p * m - 3 * K) :
-    ∃ δ : ℝ, 0 < δ ∧ ∃ Q₀ : ℕ, ∀ Q : ℕ, Q₀ ≤ Q → ∀ (lo hi l : ℤ) (N t k : ℕ) (η : Blocks)
+    ∃ δ : ℝ, 0 < δ ∧ ∃ Q₀ : ℕ, ∀ Q : ℕ, Q₀ ≤ Q → ∀ (lo hi l : ℤ) (N k : ℕ) (η : Blocks)
       (W : ℕ → List (↥(Icc lo hi) ⊕ Fin m)), Segmented (K - p) p η N W → lo ≤ 0 → 0 < l → l ≤ hi →
-      t + Q ≤ N → k < t → MeetsWell K p δ η l N t Q → (∀ j ≤ k, ¬ MeetsAt K p η l N j) →
-      MeetsAt K p η l N (k + 1) → Quiet W (k - Q) (k + 1) →
+      k + 1 + Q ≤ N → MeetsWellIn K p δ η l N Q k → Quiet W (k - Q) (k + 1) →
         (∃ q : ℤ, flat K p η 0 N 0 - flat K p η 0 N l = -(p * (l : ℝ)) + (q : ℝ)) ∧
         -(p * (l : ℝ)) + 1 ≤ flat K p η 0 N 0 - flat K p η 0 N l ∧
         flat K p η 0 N 0 - flat K p η 0 N l + 1 ≤ (K - p) * (l : ℝ) ∧
@@ -313,7 +384,9 @@ theorem exists_gain (K : ℕ) {p : ℝ} (hp : 0 < p) (hpK : p < K) {m : ℕ} (hm
               flat K p η 0 N 0 - 1) := by
   obtain ⟨δ, hδ, h0⟩ := exists_slow K hp hpK
   obtain ⟨Q₀, hslow⟩ := h0 ((K : ℝ) * m + 1)
-  refine ⟨δ, hδ, Q₀, fun Q hQ lo hi l N t k η W hW hlo hl hhi htN hkt hwell hno hmeet hquiet ↦ ?_⟩
+  refine ⟨δ, hδ, Q₀, fun Q hQ lo hi l N k η W hW hlo hl hhi hkN hwell hquiet ↦ ?_⟩
+  obtain ⟨⟨hmeet, hno'⟩, hQk, hwell⟩ := hwell
+  have hno : ∀ j ≤ k, ¬ MeetsAt K p η l N j := fun j hj ↦ hno' j (Nat.lt_succ_of_le hj)
   have hab : 0 ≤ (K : ℝ) - p + p := by linarith
   have hK : (0 : ℝ) < K := hp.trans hpK
   have hl' : (0 : ℝ) < l := Int.cast_pos.2 hl
@@ -365,8 +438,9 @@ theorem exists_gain (K : ℕ) {p : ℝ} (hp : 0 < p) (hpK : p < K) {m : ℕ} (hm
   rw [hkk] at a1 a2
   have a3 : (W k).length ≤ (l₁ ++ [k₀]).length := by omega
   have a4 : (l₁ ++ [k₀]).length ≤ (W (k + 1)).length := hlen.le.trans a2
-  obtain ⟨hQk, hgood⟩ := hwell.2 k hkt z ⟨hW.passes_half hp hpK hk1 e' a3 a4 m₁ b₁.2,
-    hW.passes_half hp hpK hk1 e' a3 a4 m₂ b₂.2⟩
+  have hgood := hwell z ⟨hW.passes_half hp hpK hk1 e' a3 a4 m₁ b₁.2,
+    hW.passes_half hp hpK hk1 e' a3 a4 m₂ b₂.2⟩ (hW.passesBy hp hpK hk1 e' a3 a4 m₁ b₁.2)
+      (hW.passesBy hp hpK hk1 e' a3 a4 m₂ b₂.2)
   -- the rings from the time `k - Q` until the meeting
   obtain ⟨r, hr⟩ : W (k - Q) <+: l₁ := by
     obtain ⟨w', ew', _⟩ := hW.split (k - Q) k (Nat.sub_le k Q) (by omega)

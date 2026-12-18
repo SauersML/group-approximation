@@ -293,7 +293,7 @@ theorem measure_cost_lt_le (ha : 0 ≤ a) (hb : 0 ≤ b) {g : ℕ → ℕ} {D G 
     exact fun K'' h' ↦ hω K'' (h.trans h')
   have h2 : {ω | cost a b A ω 0 n x y < ENNReal.ofReal s} ⊆ ⋃ K, F K := by
     intro ω hω
-    obtain ⟨D₀, hD₀, h3⟩ := exists_strand ha hb A ω x n y s hω
+    obtain ⟨D₀, hD₀, h3⟩ := exists_strand A ω x n y s hω
     refine Set.mem_iUnion.2 ⟨D₀, ?_⟩
     rw [hF]
     intro K' hK'

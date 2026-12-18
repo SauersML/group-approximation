@@ -8,16 +8,18 @@ import GroupApproximation.KExclusion.Price.Turn
 price, `heightAt`.  Here the same is said of the heights at finitely many places together.
 
 * `integral_heights_hush`: with the clocks of a box the heights at the places `x i` have jointly the
-  law of `heightAt` at these places.  This is an equation in every box, for all functions `G` of
-  the heights that grow at most exponentially.
+  law of `heightAt` at these places.  This is an equation in every box, for places in the box and
+  all measurable functions `G` of the heights that grow at most exponentially.
 * `tendsto_semi_heights`: in the limit of large boxes the same holds with all clocks.
 
 In `heightAt` the ways run from the start of the heights to the place `x`.  With the time turned
 around (`KExclusion/Price/Turn`) they run from `x` to an end `y`, where the price `φ y` is paid.
 The least price is then `toEnds a b φ ω n x`, and `a` is the price of a step to the right.
 
-* `heightAt_turn`: for the start `g` and the slope `p` the height at `x` is `p * x` plus the least
-  price from `x`, with the prices `g y - p * y` of the ends and the clocks heard backwards.
+* `heightAt_turn`: for every admissible start `g` and every `p` from `0` to `K` the height at `x`
+  is `p * x` plus the least price from `x`, with the prices `g y - p * y` of the ends and the clocks
+  heard backwards.  Here a step to the right costs `p` and a step to the left `K - p`, the
+  other way round than in `heightAt`.
 * `integral_heights_eq_toEnds`, `semi_eq_toEnds`: so the heights at the places `x i` have jointly
   the law of these least prices, with all clocks and with those of a box.
 
@@ -296,7 +298,9 @@ end Several
 
 /-! ### Ways into the past -/
 
-/-- The least price from the place `x` through `n` units of time, if an end at `y` costs `φ y`. -/
+/-- The least price from the place `x` through `n` units of time, if an end at `y` costs `φ y`.
+This is meant for `φ` that keep these prices bounded below; for others the infimum is `0` in
+Lean. -/
 noncomputable def toEnds (a b : ℝ) (φ : ℤ → ℝ) (ω : Blocks) (n : ℕ) (x : ℤ) : ℝ :=
   ⨅ y : ℤ, price a b Set.univ ω 0 n x y + φ y
 
@@ -326,7 +330,9 @@ theorem heightAt_turn (hg : Admissible K g) (hp : 0 ≤ p) (hpK : p ≤ K) {ω :
 
 omit [Fintype κ] in
 /-- **The heights at several places have jointly the law of the least prices from these places into
-the past.** -/
+the past.**  This is an equation of means for every measurable `G`.  For the indicator function of a
+measurable set it says that both laws give this set the same probability.  If `G` is not integrable,
+both sides are `0` in Lean, and the equation says nothing. -/
 theorem integral_heights_eq_toEnds (hg : Admissible K g) (hp : 0 ≤ p) (hpK : p ≤ K) (n : ℕ)
     (x : κ → ℤ) {G : (κ → ℝ) → ℝ} (hGm : Measurable G) :
     ∫ ω, G (fun i ↦ heightAt K p g ω n (x i)) ∂blockLaw =

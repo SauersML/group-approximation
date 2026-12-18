@@ -1,4 +1,4 @@
-# kcheap, 2026-12-18T09:11Z: K-exclusion: a small saving is cheap: thin scales, and one cheap way against two
+# kcheap, 2026-12-18T09:24Z: K-exclusion: a small saving is cheap: thin scales, and one cheap way against two
 GroupApproximation.KExclusion.Price.Thin GroupApproximation.KExclusion.Price.sum_bent_le GroupApproximation.KExclusion.Price.exists_thin_scales
 GroupApproximation.KExclusion.Price.Rate GroupApproximation.KExclusion.Price.blockLaw_price_lt_le GroupApproximation.KExclusion.Price.rate_add_le GroupApproximation.KExclusion.Price.rate_mul GroupApproximation.KExclusion.Price.rate_eq_zero
 GroupApproximation.KExclusion.Price.Tube GroupApproximation.KExclusion.Price.Serves

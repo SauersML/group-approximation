@@ -82,12 +82,13 @@ theorem flat_hush_eq (hp : 0 < p) (hpK : p < K) {R : ℕ} (hB : near R ⊆ B) {�
 
 /-! ### All prices in a window -/
 
-/-- The prices between the places from `-X` to `X`, and those from there to a flat end, are the same
-for `ω` and `ω'`, until the time `T`. -/
+/-- The clocks of the places from `-X` to `X` are the same for `ω` and `ω'`, and so are the prices
+between these places, and those from there to a flat end, until the time `T`. -/
 structure Same (K p : ℝ) (ω ω' : Blocks) (T X : ℕ) : Prop where
   price_eq : ∀ m n, m ≤ T → n ≤ T → ∀ x y : ℤ, |x| ≤ X → |y| ≤ X →
     price (K - p) p Set.univ ω' m n x y = price (K - p) p Set.univ ω m n x y
   flat_eq : ∀ m n, m ≤ T → n ≤ T → ∀ x : ℤ, |x| ≤ X → flat K p ω' m n x = flat K p ω m n x
+  clock_eq : ∀ (x : ℤ) (k : ℕ), |x| ≤ X → ω' (x, k) = ω (x, k)
 
 theorem eventually_lt_mul {d : ℝ} (hd : 0 < d) (c x : ℝ) :
     ∀ᶠ R : ℕ in atTop, c < d * ((R : ℝ) - x) := by
@@ -108,7 +109,7 @@ theorem eventually_same (hp : 0 < p) (hpK : p < K) (ω : Blocks) (T X : ℕ) :
       2 * heard ω i.2.1 i.1.1 i.1.2 + toll (K - p) p i.2.1 i.2.2 <
         min (K - p) p * ((R : ℝ) - |(i.2.1 : ℝ)|) := fun i _ ↦
     eventually_lt_mul (lt_min ha hp) _ _
-  filter_upwards [(eventually_all_finset F).2 h1] with R hR B hB
+  filter_upwards [(eventually_all_finset F).2 h1, eventually_ge_atTop X] with R hR hXR B hB
   have h2 : ∀ m n, m ≤ T → n ≤ T → ∀ x y : ℤ, |x| ≤ X → |y| ≤ X →
       2 * heard ω x m n + toll (K - p) p x y < min (K - p) p * ((R : ℝ) - |(x : ℝ)|) := by
     intro m n hm hn x y hx hy
@@ -118,70 +119,120 @@ theorem eventually_same (hp : 0 < p) (hpK : p < K) (ω : Blocks) (T X : ℕ) :
         (Finset.mk_mem_product (Finset.mem_range.2 (by omega)) (Finset.mem_range.2 (by omega)))
         (Finset.mk_mem_product (Finset.mem_Icc.2 (abs_le.1 hx)) (Finset.mem_Icc.2 (abs_le.1 hy)))
     exact hR _ h3
-  refine ⟨fun m n hm hn x y hx hy ↦ ?_, fun m n hm hn x hx ↦ ?_⟩
+  refine ⟨fun m n hm hn x y hx hy ↦ ?_, fun m n hm hn x hx ↦ ?_, fun x k hx ↦ ?_⟩
   · have h3 := h2 m n hm hn x y hx hy
     exact price_hush_eq ha hp hB (by linarith [heard_nonneg ω x m n])
   · have h3 := h2 m n hm hn x x hx hx
     rw [toll_self, add_zero] at h3
     exact flat_hush_eq hp hpK hB h3
+  · have h3 : (x, k) ∈ near R := hx.trans (Nat.cast_le.2 hXR)
+    exact hush_of_mem (hB h3) ω
 
 /-! ### Two families that meet well -/
+
+/-- With fewer clocks, too, best ways stay near their start. -/
+theorem abs_le_of_price_le (hp : 0 < p) (hpK : p < K) {ω : Blocks} {N t X₀ : ℕ} {x y : ℤ}
+    (hX : heard ω x 0 N < X₀ * min (K - p) p)
+    (h : price (K - p) p Set.univ (hush B ω) 0 t x y ≤ flat K p (hush B ω) 0 N x) :
+    |y| ≤ |x| + X₀ := by
+  have hd : 0 < min (K - p) p := lt_min (sub_pos.2 hpK) hp
+  have h1 := toll_le_price (sub_pos.2 hpK).le hp.le mem_all (hush B ω) 0 t x y
+  have h2 := (flat_le_heard hp hpK (hush B ω) 0 N x).trans (heard_hush_le B ω x 0 N)
+  have h3 := min_mul_le_toll (K - p) p x y
+  have h4 : |(y : ℝ) - x| < X₀ := by
+    have h5 : min (K - p) p * |(y : ℝ) - x| < min (K - p) p * X₀ := by linarith
+    exact lt_of_mul_lt_mul_left h5 hd.le
+  have h5 : |y - x| < (X₀ : ℤ) := by
+    have h6 : ((|y - x| : ℤ) : ℝ) < ((X₀ : ℤ) : ℝ) := by
+      rw [Int.cast_abs, Int.cast_sub, Int.cast_natCast]
+      exact h4
+    exact Int.cast_lt.1 h6
+  have h6 := abs_add_le (y - x) x
+  rw [sub_add_cancel] at h6
+  omega
 
 /-- **If two families meet well, they do so with the clocks of a large box as well.** -/
 theorem eventually_meetsWell (hp : 0 < p) (hpK : p < K) {δ : ℝ} {ω : Blocks} {l : ℤ} {N t Q : ℕ}
     (h : MeetsWell K p δ ω l N t Q) :
     ∀ᶠ R : ℕ in atTop, ∀ B, near R ⊆ B → MeetsWell K p δ (hush B ω) l N t Q := by
-  obtain ⟨⟨y₀, h1, h2⟩, h3⟩ := h
+  obtain ⟨k, hkt, ⟨⟨y₀, h1, h2⟩, hno⟩, hQ, h3⟩ := h
   have hd : 0 < min (K - p) p := lt_min (sub_pos.2 hpK) hp
-  obtain ⟨X₀, hX₀⟩ := exists_nat_gt (heard ω 0 0 N / min (K - p) p)
+  obtain ⟨X₀, hX₀⟩ := exists_nat_gt ((heard ω 0 0 N + heard ω l 0 N) / min (K - p) p)
   rw [div_lt_iff₀ hd] at hX₀
+  have w0 : heard ω 0 0 N < X₀ * min (K - p) p := by linarith [heard_nonneg ω l 0 N]
+  have wl : heard ω l 0 N < X₀ * min (K - p) p := by linarith [heard_nonneg ω 0 0 N]
   obtain ⟨X, hX⟩ : ∃ X, X = X₀ + Q + y₀.natAbs + l.natAbs := ⟨_, rfl⟩
   obtain ⟨T, hT⟩ : ∃ T, T = 2 * N + 2 * t + 2 * Q + 2 := ⟨_, rfl⟩
+  have al : |l| = (l.natAbs : ℤ) := Int.abs_eq_natAbs l
   have x0 : |(0 : ℤ)| ≤ (X : ℤ) := by
     rw [abs_zero]
     omega
   have xy : |y₀| ≤ (X : ℤ) := by
     rw [Int.abs_eq_natAbs]
     omega
-  have xl : |l| ≤ (X : ℤ) := by
-    rw [Int.abs_eq_natAbs]
-    omega
+  have xl : |l| ≤ (X : ℤ) := by omega
   filter_upwards [eventually_same hp hpK ω T X] with R hR B hB
   have hS := hR B hB
-  refine ⟨⟨y₀, ?_, ?_⟩, fun k hk z hz ↦ ?_⟩
-  · rw [hS.price_eq 0 t (by omega) (by omega) 0 y₀ x0 xy,
-      hS.flat_eq t (N - t) (by omega) (by omega) y₀ xy, hS.flat_eq 0 N (by omega) (by omega) 0 x0]
+  -- places on best ways are in the window
+  have n0 : ∀ (j : ℕ) (y : ℤ) (r : ℝ), 0 ≤ r →
+      price (K - p) p Set.univ (hush B ω) 0 j 0 y + r ≤ flat K p (hush B ω) 0 N 0 →
+        |y| ≤ (X : ℤ) ∧ |y| ≤ (X₀ : ℤ) + |l| := by
+    intro j y r hr hy
+    have c1 := abs_le_of_price_le (y := y) hp hpK w0 (by linarith)
+    rw [abs_zero, zero_add] at c1
+    exact ⟨by omega, by omega⟩
+  have nl : ∀ (j : ℕ) (y : ℤ) (r : ℝ), 0 ≤ r →
+      price (K - p) p Set.univ (hush B ω) 0 j l y + r ≤ flat K p (hush B ω) 0 N l →
+        |y| ≤ (X : ℤ) := by
+    intro j y r hr hy
+    have c1 := abs_le_of_price_le (y := y) hp hpK wl (by linarith)
+    omega
+  -- a place that a best way passes by, with the clocks of the box and with all clocks
+  have pass : ∀ (x z : ℤ), |x| ≤ (X : ℤ) → |z| ≤ (X : ℤ) →
+      (∀ (j : ℕ) (y : ℤ) (r : ℝ), 0 ≤ r →
+        price (K - p) p Set.univ (hush B ω) 0 j x y + r ≤ flat K p (hush B ω) 0 N x →
+          |y| ≤ (X : ℤ)) →
+        PassesBy K p (hush B ω) x N (k + 1) z → PassesBy K p ω x N (k + 1) z := by
+    intro x z hx hz near hby j hj
+    obtain ⟨q, q1, q2⟩ := hby j hj
+    have hq := near j q _ (flat_nonneg K p (hush B ω) j (N - j) q) q1.le
+    rw [hS.price_eq 0 j (by omega) (by omega) x q hx hq,
+      hS.flat_eq j (N - j) (by omega) (by omega) q hq,
+      hS.flat_eq 0 N (by omega) (by omega) x hx] at q1
+    rw [hS.price_eq j (k + 1 - j) (by omega) (by omega) q z hq hz,
+      hS.flat_eq (k + 1) (N - (k + 1)) (by omega) (by omega) z hz,
+      hS.flat_eq j (N - j) (by omega) (by omega) q hq, hS.clock_eq z (k + 1 - 1) hz] at q2
+    exact ⟨q, q1, q2⟩
+  refine ⟨k, hkt, ⟨⟨y₀, ?_, ?_⟩, fun j hj hmeet ↦ hno j hj ?_⟩, hQ, fun z hz hz0 hzl ↦ ?_⟩
+  · rw [hS.price_eq 0 (k + 1) (by omega) (by omega) 0 y₀ x0 xy,
+      hS.flat_eq (k + 1) (N - (k + 1)) (by omega) (by omega) y₀ xy,
+      hS.flat_eq 0 N (by omega) (by omega) 0 x0]
     exact h1
-  · rw [hS.price_eq 0 t (by omega) (by omega) l y₀ xl xy,
-      hS.flat_eq t (N - t) (by omega) (by omega) y₀ xy, hS.flat_eq 0 N (by omega) (by omega) l xl]
+  · rw [hS.price_eq 0 (k + 1) (by omega) (by omega) l y₀ xl xy,
+      hS.flat_eq (k + 1) (N - (k + 1)) (by omega) (by omega) y₀ xy,
+      hS.flat_eq 0 N (by omega) (by omega) l xl]
     exact h2
+  · obtain ⟨y, y1, y2⟩ := hmeet
+    have hy := (n0 j y _ (flat_nonneg K p (hush B ω) j (N - j) y) y1.le).1
+    rw [hS.price_eq 0 j (by omega) (by omega) 0 y x0 hy,
+      hS.flat_eq j (N - j) (by omega) (by omega) y hy,
+      hS.flat_eq 0 N (by omega) (by omega) 0 x0] at y1
+    rw [hS.price_eq 0 j (by omega) (by omega) l y xl hy,
+      hS.flat_eq j (N - j) (by omega) (by omega) y hy,
+      hS.flat_eq 0 N (by omega) (by omega) l xl] at y2
+    exact ⟨y, y1, y2⟩
   · obtain ⟨p1, p2⟩ := hz
-    -- the place `z` is near
-    have b1 : toll (K - p) p 0 z ≤ heard ω 0 0 N := by
-      have c1 := toll_le_price (sub_pos.2 hpK).le hp.le mem_all (hush B ω) 0 k 0 z
-      have c2 := flat_nonneg K p (hush B ω) (k + 1) (N - (k + 1)) z
-      have c3 := (flat_le_heard hp hpK (hush B ω) 0 N 0).trans (heard_hush_le B ω 0 0 N)
-      linarith
-    have b2 := (min_mul_le_toll (K - p) p 0 z).trans b1
-    rw [Int.cast_zero, sub_zero] at b2
-    have b3 : |(z : ℝ)| < X₀ := by
-      have c1 : min (K - p) p * |(z : ℝ)| < min (K - p) p * X₀ := by linarith
-      exact lt_of_mul_lt_mul_left c1 hd.le
-    have b4 : |z| < (X₀ : ℤ) := by
-      have c1 : ((|z| : ℤ) : ℝ) < ((X₀ : ℤ) : ℝ) := by
-        rw [Int.cast_abs, Int.cast_natCast]
-        exact b3
-      exact Int.cast_lt.1 c1
-    have b5 := abs_lt.1 b4
-    have xz : |z| ≤ (X : ℤ) := abs_le.2 ⟨by omega, by omega⟩
+    obtain ⟨xz, xz'⟩ := n0 k z _ (flat_nonneg K p (hush B ω) (k + 1) (N - (k + 1)) z) p1
     rw [hS.price_eq 0 k (by omega) (by omega) 0 z x0 xz,
       hS.flat_eq (k + 1) (N - (k + 1)) (by omega) (by omega) z xz,
       hS.flat_eq 0 N (by omega) (by omega) 0 x0] at p1
     rw [hS.price_eq 0 k (by omega) (by omega) l z xl xz,
       hS.flat_eq (k + 1) (N - (k + 1)) (by omega) (by omega) z xz,
       hS.flat_eq 0 N (by omega) (by omega) l xl] at p2
-    obtain ⟨hQ, hg⟩ := h3 k hk z ⟨p1, p2⟩
-    refine ⟨hQ, fun x y hx hy ↦ ?_⟩
+    have hg := h3 z ⟨p1, p2⟩ (pass 0 z x0 xz (fun j y r hr hy ↦ (n0 j y r hr hy).1) hz0)
+      (pass l z xl xz nl hzl)
+    intro x y hx hy
+    have c0 := abs_le.1 xz'
     have c1 := abs_le.1 hx
     have c2 := abs_le.1 hy
     have ax : |x| ≤ (X : ℤ) := abs_le.2 ⟨by omega, by omega⟩
@@ -199,10 +250,24 @@ theorem measurable_meetsAt (K p : ℝ) (l : ℤ) (N t : ℕ) :
       (measurable_flat K p 0 N x)
   exact Measurable.exists fun y ↦ (h 0 y).and (h l y)
 
-theorem measurable_meetsWell (K p δ : ℝ) (l : ℤ) (N t Q : ℕ) :
-    Measurable fun ω ↦ MeetsWell K p δ ω l N t Q := by
-  have h1 : ∀ (k : ℕ) (x z : ℤ), Measurable fun ω ↦ price (K - p) p Set.univ ω 0 k x z +
-      flat K p ω (k + 1) (N - (k + 1)) z ≤ flat K p ω 0 N x := fun k x z ↦
+theorem measurable_passesBy (K p : ℝ) (x : ℤ) (N s : ℕ) (z : ℤ) :
+    Measurable fun ω ↦ PassesBy K p ω x N s z := by
+  have h1 : ∀ (t : ℕ) (q : ℤ), Measurable fun ω ↦ price (K - p) p Set.univ ω 0 t x q +
+      flat K p ω t (N - t) q = flat K p ω 0 N x := fun t q ↦
+    ((measurable_price (K - p) p Set.univ 0 t x q).add (measurable_flat K p t (N - t) q)).eq
+      (measurable_flat K p 0 N x)
+  have h2 : ∀ (t : ℕ) (q : ℤ), Measurable fun ω ↦ price (K - p) p Set.univ ω t (s - t) q z +
+      flat K p ω s (N - s) z ≤ flat K p ω t (N - t) q + ((ω (z, s - 1)).1 : ℝ) := fun t q ↦
+    measurableSet_setOf.1 (measurableSet_le
+      ((measurable_price (K - p) p Set.univ t (s - t) q z).add (measurable_flat K p s (N - s) z))
+      ((measurable_flat K p t (N - t) q).add (measurable_number_at (z, s - 1))))
+  exact Measurable.forall fun t ↦ measurable_const.imp
+    (Measurable.exists fun q ↦ (h1 t q).and (h2 t q))
+
+theorem measurable_meetsWellIn (K p δ : ℝ) (l : ℤ) (N Q k : ℕ) :
+    Measurable fun ω ↦ MeetsWellIn K p δ ω l N Q k := by
+  have h1 : ∀ x z : ℤ, Measurable fun ω ↦ price (K - p) p Set.univ ω 0 k x z +
+      flat K p ω (k + 1) (N - (k + 1)) z ≤ flat K p ω 0 N x := fun x z ↦
     measurableSet_setOf.1 (measurableSet_le
       ((measurable_price (K - p) p Set.univ 0 k x z).add (measurable_flat K p (k + 1) _ z))
       (measurable_flat K p 0 N x))
@@ -211,13 +276,20 @@ theorem measurable_meetsWell (K p δ : ℝ) (l : ℤ) (N t Q : ℕ) :
     measurableSet_setOf.1 (measurableSet_le
       (measurable_norm.comp ((measurable_price (K - p) p Set.univ m n x y).sub_const c))
       measurable_const)
-  have h3 : ∀ (k : ℕ) (z : ℤ), Measurable fun ω ↦ Passes K p ω l N k z := fun k z ↦
-    (h1 k 0 z).and (h1 k l z)
-  have h4 : ∀ (k : ℕ) (z : ℤ), Measurable fun ω ↦ GoodPlace K p δ ω Q k z := fun k z ↦
+  have h3 : ∀ z : ℤ, Measurable fun ω ↦ Passes K p ω l N k z := fun z ↦ (h1 0 z).and (h1 l z)
+  have h4 : ∀ z : ℤ, Measurable fun ω ↦ GoodPlace K p δ ω Q k z := fun z ↦
     Measurable.forall fun x ↦ Measurable.forall fun y ↦ measurable_const.imp
       (measurable_const.imp ((h2 _ _ x y _ _).and ((h2 _ _ x y _ _).and (h2 _ _ x y _ _))))
-  exact (measurable_meetsAt K p l N t).and (Measurable.forall fun k ↦ measurable_const.imp
-    (Measurable.forall fun z ↦ (h3 k z).imp (measurable_const.and (h4 k z))))
+  have h5 : Measurable fun ω ↦ FirstMeetsAt K p ω l N (k + 1) :=
+    (measurable_meetsAt K p l N (k + 1)).and (Measurable.forall fun j ↦
+      measurable_const.imp (measurable_meetsAt K p l N j).not)
+  exact h5.and (measurable_const.and (Measurable.forall fun z ↦ (h3 z).imp
+    ((measurable_passesBy K p 0 N (k + 1) z).imp
+      ((measurable_passesBy K p l N (k + 1) z).imp (h4 z)))))
+
+theorem measurable_meetsWell (K p δ : ℝ) (l : ℤ) (N t Q : ℕ) :
+    Measurable fun ω ↦ MeetsWell K p δ ω l N t Q :=
+  Measurable.exists fun k ↦ measurable_const.and (measurable_meetsWellIn K p δ l N Q k)
 
 /-! ### Limits -/
 

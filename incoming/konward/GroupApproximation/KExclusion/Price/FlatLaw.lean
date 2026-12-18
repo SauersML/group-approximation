@@ -9,8 +9,8 @@ units of time, to any place.  Together for finitely many places `x` these prices
 the heights of K-exclusion minus their straight start, for the slope `K - p`
 (`integral_heights_eq_flat`, `tendsto_semi_flat`).
 
-For two places this gives the law of the difference (`tendsto_semi_flat_sub`), with all its moments
-(`tendsto_semi_flat_pow`): they are limits of means in large boxes.
+For two places this gives the law of the difference (`tendsto_semi_flat_sub`), with all its
+absolute moments (`tendsto_semi_flat_pow`): they are limits of means in large boxes.
 -/
 
 set_option autoImplicit false
@@ -34,7 +34,7 @@ variable {κ : Type*} [Fintype κ] {G : (κ → ℝ) → ℝ} {C c : ℝ}
 
 omit [Fintype κ] in
 /-- **The heights over their straight start have jointly the law of the least prices to a flat
-end.** -/
+end.**  For what an equation of means says about the laws see `integral_heights_eq_toEnds`. -/
 theorem integral_heights_eq_flat (hp : 0 ≤ p) (hpK : p ≤ K) (n : ℕ) (x : κ → ℤ)
     (hGm : Measurable G) :
     ∫ ω, G (fun i ↦ heightAt K (K - p) (line (K - p)) ω n (x i) - (K - p) * (x i : ℝ))

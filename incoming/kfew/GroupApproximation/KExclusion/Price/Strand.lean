@@ -420,7 +420,7 @@ theorem strandPrice_way (ω : Blocks) (x y : ℤ) (n : ℕ) (W : ℕ → ℤ) {k
 
 /-- **A way that costs less than `s` can be replaced by a strand that costs less than `s`,** if the
 cells are small enough and fit. -/
-theorem exists_strand (ha : 0 ≤ a) (hb : 0 ≤ b) (A : Set (ℤ × ℕ)) (ω : Blocks) (x : ℤ) (n : ℕ) :
+theorem exists_strand (A : Set (ℤ × ℕ)) (ω : Blocks) (x : ℤ) (n : ℕ) :
     ∀ (y : ℤ) (s : ℝ), cost a b A ω 0 n x y < ENNReal.ofReal s → ∃ D : ℕ, 0 < D ∧
       ∀ L : ℕ, 0 < L → D ∣ L → ∃ P : ℕ → ℤ, (∀ c < n * L, (P c, c / L) ∈ A) ∧ P (n * L) = y ∧
         strandPrice a b (cells (fun _ ↦ L) ω) x P (n * L) < s := by

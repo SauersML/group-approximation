@@ -1,10 +1,10 @@
-import GroupApproximation.KExclusion.Price.Contact
+import GroupApproximation.KExclusion.Apart.Meeting
 
 /-!
 # Places where two families of ways meet: definitions
 
-This file contains definitions only.  Nothing is proved here.  `flat` and `MeetsAt` are defined in
-`KExclusion/Price/Contact`.
+This file contains definitions only.  Nothing is proved here.  `flat` is defined in
+`KExclusion/Price/Contact`, and `FirstMeetsAt` and `PassesBy` in `KExclusion/Apart/Meeting`.
 
 Two families of ways start at the time `0`, at the places `0` and `l`, and go to a flat end at the
 time `N`.  A step to the right costs `K - p`, a step to the left costs `p`.
@@ -17,9 +17,10 @@ time `N`.  A step to the right costs `K - p`, a step to the left costs `p`.
 * `Passes K p ω l N k z`: both families have a best way that is at `z` at some moment of the unit of
   time number `k`.  The definition compares prices at whole times only, and leaves out what is paid
   in this unit.  So it is a little weaker.
-* `MeetsWell K p δ ω l N t Q`: the best ways of the two families meet at the time `t` or earlier,
-  and wherever both of them pass together before this time, the place is good, and the time is not
-  among the first `Q` units.
+* `MeetsWellIn K p δ ω l N Q k`: the first whole time at which the two families meet is `k + 1`, the
+  unit number `k` is not among the first `Q` units, and every place where best ways of both families
+  pass at this time is good.
+* `MeetsWell K p δ ω l N t Q`: this is so for some `k < t`.
 -/
 
 set_option autoImplicit false
@@ -42,9 +43,14 @@ def Passes (K p : ℝ) (ω : Blocks) (l : ℤ) (N k : ℕ) (z : ℤ) : Prop :=
   price (K - p) p Set.univ ω 0 k 0 z + flat K p ω (k + 1) (N - (k + 1)) z ≤ flat K p ω 0 N 0 ∧
     price (K - p) p Set.univ ω 0 k l z + flat K p ω (k + 1) (N - (k + 1)) z ≤ flat K p ω 0 N l
 
-/-- The two families meet until the time `t`, and only at good places. -/
+/-- The two families meet first in the unit of time number `k`, and only at good places. -/
+def MeetsWellIn (K p δ : ℝ) (ω : Blocks) (l : ℤ) (N Q k : ℕ) : Prop :=
+  FirstMeetsAt K p ω l N (k + 1) ∧ Q ≤ k ∧
+    ∀ z : ℤ, Passes K p ω l N k z → PassesBy K p ω 0 N (k + 1) z → PassesBy K p ω l N (k + 1) z →
+      GoodPlace K p δ ω Q k z
+
+/-- The two families meet until the time `t`, and where they meet first, the place is good. -/
 def MeetsWell (K p δ : ℝ) (ω : Blocks) (l : ℤ) (N t Q : ℕ) : Prop :=
-  MeetsAt K p ω l N t ∧
-    ∀ k < t, ∀ z : ℤ, Passes K p ω l N k z → Q ≤ k ∧ GoodPlace K p δ ω Q k z
+  ∃ k < t, MeetsWellIn K p δ ω l N Q k
 
 end GroupApproximation.KExclusion.Price

@@ -17,7 +17,8 @@ since a ring at the end of a part of a unit counts for this part, and backwards 
 the next one.  With probability one there is no such ring (`ae_between`).
 
 `price_turn` is an equation for each such reading `ω`, for all places, times and regions at once.
-So the prices from many places to many places have the same joint law in both directions.
+So the prices from many places to many places have the same joint law in both directions, if the
+prices of the steps to the right and to the left are exchanged.
 
 In a height of K-exclusion ways run from the start of the heights to the place where one looks.
 With the time turned around they run from this place into the past.
@@ -204,7 +205,8 @@ theorem back_back (n k : ℕ) : back n (back n k) = k := by
   · have h1 : back n k = k := if_neg h
     rw [h1, h1]
 
-/-- The clocks heard backwards through the units of time from `0` to `n - 1`. -/
+/-- The units of time from `0` to `n - 1` in the opposite order, and every clock heard backwards.
+The units from `n` on keep their places; they play no role for ways through the first `n` units. -/
 def turn (n : ℕ) (ω : Blocks) : Blocks :=
   fun e ↦ backwards (ω (e.1, back n e.2))
 
@@ -229,8 +231,7 @@ theorem map_order (n : ℕ) :
   have h : Function.Injective fun e : ℤ × ℕ ↦ (e.1, back n e.2) := by
     intro e e' he
     have h0 : (e.1, back n e.2) = (e'.1, back n e'.2) := he
-    have h1 : e.1 = e'.1 := congrArg Prod.fst h0
-    have h2 : back n e.2 = back n e'.2 := congrArg Prod.snd h0
+    obtain ⟨h1, h2⟩ := Prod.mk.inj h0
     have h3 := congrArg (back n) h2
     rw [back_back, back_back] at h3
     exact Prod.ext h1 h3

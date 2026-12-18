@@ -57,7 +57,7 @@ theorem lowProb_le_region (ha : 0 ≤ a) (hb : 0 ≤ b) {m n R : ℕ} {x y : ℤ
     intro e he
     rw [hA'] at he
     have h2 : ¬ (m ≤ e.2 → e.2 < m + n → e ∈ A) := he
-    push_neg at h2
+    push Not at h2
     obtain ⟨h3, h4, h5⟩ := h2
     have h6 : (R : ℝ) < |(e.1 : ℝ) - x| := by
       by_contra h7

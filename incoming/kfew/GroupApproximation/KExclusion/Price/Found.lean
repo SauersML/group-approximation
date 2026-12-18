@@ -173,7 +173,7 @@ theorem HeightsArePrices.exists_good_slab_le (H : HeightsArePrices K p) (hp : p 
       exact g1)
     (fun i u d _ hd ω hω ↦ by
       rw [hG] at hω
-      have g1 := hω.lower
+      have g1 := GoodSlab.lower hω
       have g2 : o < gap (speed K) K p (d / T) := not_le.1 hd
       rw [H.typical_eq hp hTn d, ← hw] at g1
       have g3 : o * T ≤ gap (speed K) K p (d / T) * T := mul_le_mul_of_nonneg_right g2.le hT0.le
@@ -242,10 +242,12 @@ theorem HeightsArePrices.exists_good_slab_le (H : HeightsArePrices K p) (hp : p 
       · rw [g4]
         linarith
   refine (measure_mono hsub).trans ((measure_union_le _ _).trans (add_le_add ?_ (hstep.trans ?_)))
-  · rw [← ofReal_measureReal (measure_ne_top _ _)]
-    exact ENNReal.ofReal_le_ofReal (hC (I * T) (Nat.mul_pos hI hTn) k (N - (k + I * T)) z)
+  · refine (ofReal_measureReal (measure_ne_top _ _)).symm.le.trans (ENNReal.ofReal_le_ofReal ?_)
+    exact hC (I * T) (Nat.mul_pos hI hTn) k (N - (k + I * T)) z
   -- the bound for the ways without a good step
-  · rw [← ENNReal.ofReal_pow (by positivity), ← ENNReal.ofReal_mul (Real.exp_pos _).le]
+  · have hbase : 0 ≤ (2 * (A * h) + 1) * (Real.exp (-(s * ((w + o / 2) * T))) +
+        Real.exp (-(c₁ * h))) + C₂ * Real.exp (-(s * κ / 2 * (A * h))) := by positivity
+    rw [← ENNReal.ofReal_pow hbase, ← ENNReal.ofReal_mul (Real.exp_pos _).le]
     refine ENNReal.ofReal_le_ofReal ?_
     obtain ⟨E, hE⟩ : ∃ E, E = Real.exp (s * ((w + o / 4) * T)) := ⟨_, rfl⟩
     have hE0 : 0 < E := by

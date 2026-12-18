@@ -74,7 +74,7 @@ theorem exists_tsum_far_le {α : ℝ} (hα : 0 < α) : ∃ C : ℝ, 0 ≤ C ∧ 
       obtain ⟨x, hx⟩ : ∃ x, x = α / 2 * |(d : ℝ)| := ⟨_, rfl⟩
       have hx0 : 0 < x := by
         rw [hx]
-        positivity
+        exact mul_pos (half_pos hα) h3
       have h4 : x ^ 2 / 2 ≤ Real.exp x := by
         have h5 := Real.quadratic_le_exp_of_nonneg hx0.le
         linarith
@@ -88,7 +88,7 @@ theorem exists_tsum_far_le {α : ℝ} (hα : 0 < α) : ∃ C : ℝ, 0 ≤ C ∧ 
         rw [h7]
         have h8 : (d : ℝ) ^ 2 ≠ 0 := by
           rw [← sq_abs]
-          positivity
+          exact (pow_pos h3 2).ne'
         have h9 : α ^ 2 ≠ 0 := by positivity
         rw [div_eq_iff (mul_ne_zero (div_ne_zero h9 (by norm_num)) h8)]
         have h10 : 8 / α ^ 2 * α ^ 2 = 8 := div_mul_cancel₀ 8 h9
@@ -132,6 +132,29 @@ noncomputable def stepEvent (G : ℕ → ℤ → ℤ → Set Blocks) (R₀ : ℝ
     Set Blocks :=
   if |(σ.1 : ℝ)| ≤ R₀ then (if σ.2 then univ else (G i z σ.1)ᶜ) else (if σ.2 then ∅ else univ)
 
+section Steps
+
+variable {d z : ℤ} {i : ℕ}
+
+theorem stepCost_true : stepCost κ q (d, true) = q := by simp [stepCost]
+
+theorem stepCost_false : stepCost κ q (d, false) = κ * |(d : ℝ)| := by simp [stepCost]
+
+theorem stepEvent_near_true (h : |(d : ℝ)| ≤ R₀) : stepEvent G R₀ i z (d, true) = univ := by
+  simp [stepEvent, h]
+
+theorem stepEvent_near_false (h : |(d : ℝ)| ≤ R₀) :
+    stepEvent G R₀ i z (d, false) = (G i z d)ᶜ := by
+  simp [stepEvent, h]
+
+theorem stepEvent_far_true (h : ¬ |(d : ℝ)| ≤ R₀) : stepEvent G R₀ i z (d, true) = ∅ := by
+  simp [stepEvent, h]
+
+theorem stepEvent_far_false (h : ¬ |(d : ℝ)| ≤ R₀) : stepEvent G R₀ i z (d, false) = univ := by
+  simp [stepEvent, h]
+
+end Steps
+
 /-- The sum over all kinds of steps. -/
 theorem tsum_stepEvent_le (hR : 0 ≤ R₀) (hθ : 0 < θ) (hκ : 0 < κ) (hq₁ : 0 ≤ q₁) (hC0 : 0 ≤ C)
     (hG : ∀ i z (d : ℤ), |(d : ℝ)| ≤ R₀ → blockLaw (G i z d)ᶜ ≤ ENNReal.ofReal q₁)
@@ -147,16 +170,10 @@ theorem tsum_stepEvent_le (hR : 0 ≤ R₀) (hθ : 0 < θ) (hκ : 0 < κ) (hq₁
         (if |(d : ℝ)| ≤ R₀ then ENNReal.ofReal (Real.exp (-(θ * q)) + q₁) else 0) +
           (if |(d : ℝ)| ≤ R₀ then 0 else ENNReal.ofReal (Real.exp (-(θ * κ * |(d : ℝ)|)))) := by
     intro d
-    rw [tsum_fintype, Fintype.sum_bool]
-    have c1 : stepCost κ q (d, true) = q := if_pos rfl
-    have c2 : stepCost κ q (d, false) = κ * |(d : ℝ)| := if_neg Bool.false_ne_true
-    rw [c1, c2]
+    rw [tsum_fintype, Fintype.sum_bool, stepCost_true, stepCost_false]
     by_cases hd : |(d : ℝ)| ≤ R₀
-    · have e1 : stepEvent G R₀ i z (d, true) = univ := (if_pos hd).trans (if_pos rfl)
-      have e2 : stepEvent G R₀ i z (d, false) = (G i z d)ᶜ :=
-        (if_pos hd).trans (if_neg Bool.false_ne_true)
-      rw [e1, e2, measure_univ, mul_one, if_pos hd, if_pos hd, add_zero,
-        ENNReal.ofReal_add (Real.exp_pos _).le hq₁]
+    · rw [stepEvent_near_true hd, stepEvent_near_false hd, measure_univ, mul_one, if_pos hd,
+        if_pos hd, add_zero, ENNReal.ofReal_add (Real.exp_pos _).le hq₁]
       refine add_le_add le_rfl ?_
       have h2 : ENNReal.ofReal (Real.exp (-(θ * (κ * |(d : ℝ)|)))) ≤ 1 := by
         rw [← ENNReal.ofReal_one]
@@ -164,16 +181,15 @@ theorem tsum_stepEvent_le (hR : 0 ≤ R₀) (hθ : 0 < θ) (hκ : 0 < κ) (hq₁
         have h3 := mul_nonneg hθ.le (mul_nonneg hκ.le (abs_nonneg (d : ℝ)))
         linarith
       exact (mul_le_mul' h2 (hG i z d hd)).trans_eq (one_mul _)
-    · have e1 : stepEvent G R₀ i z (d, true) = ∅ := (if_neg hd).trans (if_pos rfl)
-      have e2 : stepEvent G R₀ i z (d, false) = univ :=
-        (if_neg hd).trans (if_neg Bool.false_ne_true)
-      rw [e1, e2, measure_empty, mul_zero, zero_add, measure_univ, mul_one, if_neg hd, if_neg hd,
-        zero_add, mul_assoc θ κ]
+    · refine le_of_eq ?_
+      rw [stepEvent_far_true hd, stepEvent_far_false hd, measure_empty, mul_zero, zero_add,
+        measure_univ, mul_one, if_neg hd, if_neg hd, zero_add, mul_assoc θ κ]
   have h2 : 0 ≤ Real.exp (-(θ * q)) + q₁ := add_nonneg (Real.exp_pos _).le hq₁
+  have h3 : 0 ≤ 2 * R₀ + 1 := by linarith
+  have h4 : 0 ≤ C * Real.exp (-(θ * κ / 2 * R₀)) := mul_nonneg hC0 (Real.exp_pos _).le
   rw [ENNReal.tsum_prod']
   refine (ENNReal.tsum_le_tsum h1).trans ?_
-  rw [ENNReal.tsum_add, ENNReal.ofReal_add (mul_nonneg (by linarith) h2)
-    (mul_nonneg hC0 (Real.exp_pos _).le), ENNReal.ofReal_mul (by linarith)]
+  rw [ENNReal.tsum_add, ENNReal.ofReal_add (mul_nonneg h3 h2) h4, ENNReal.ofReal_mul h3]
   exact add_le_add (tsum_near_le hR _) hC
 
 /-- **It is unlikely that a cheap way has no good step.** -/
@@ -202,6 +218,12 @@ theorem blockLaw_no_good_step_le (ha : 0 ≤ a) (hb : 0 ≤ b) (hκ : 0 < κ) (h
     obtain ⟨s, hs⟩ : ∃ s : ℕ → ℤ × Bool, ∀ i, s i = (y (i + 1) - y i,
         decide (|((y (i + 1) - y i : ℤ) : ℝ)| ≤ R₀ ∧ ω ∈ G i (y i) (y (i + 1) - y i))) :=
       ⟨_, fun _ ↦ rfl⟩
+    have hs1 : ∀ i, |((y (i + 1) - y i : ℤ) : ℝ)| ≤ R₀ ∧ ω ∈ G i (y i) (y (i + 1) - y i) →
+        s i = (y (i + 1) - y i, true) := fun i h ↦
+      (hs i).trans (congrArg (Prod.mk _) (decide_eq_true h))
+    have hs0 : ∀ i, ¬ (|((y (i + 1) - y i : ℤ) : ℝ)| ≤ R₀ ∧ ω ∈ G i (y i) (y (i + 1) - y i)) →
+        s i = (y (i + 1) - y i, false) := fun i h ↦
+      (hs i).trans (congrArg (Prod.mk _) (decide_eq_false h))
     have hplace : ∀ i, chainPlace (fun u (σ : ℤ × Bool) ↦ u + σ.1) z s i = y i := by
       intro i
       induction i with
@@ -212,61 +234,41 @@ theorem blockLaw_no_good_step_le (ha : 0 ≤ a) (hb : 0 ≤ b) (hκ : 0 < κ) (h
         rw [h1, ih, hs]
         exact add_sub_cancel (y i) (y (i + 1))
     refine ⟨s, fun i hi ↦ ?_, ?_⟩
-    · rw [hplace, Nat.zero_add, hs]
+    · rw [hplace, Nat.zero_add]
       by_cases h1 : |((y (i + 1) - y i : ℤ) : ℝ)| ≤ R₀
       · by_cases h2 : ω ∈ G i (y i) (y (i + 1) - y i)
-        · rw [decide_eq_true ⟨h1, h2⟩]
-          have e1 : stepEvent G R₀ i (y i) (y (i + 1) - y i, true) = univ :=
-            (if_pos h1).trans (if_pos rfl)
-          rw [e1]
-          exact mem_univ _
-        · rw [decide_eq_false fun h3 ↦ h2 h3.2]
-          have e1 : stepEvent G R₀ i (y i) (y (i + 1) - y i, false) =
-              (G i (y i) (y (i + 1) - y i))ᶜ := (if_pos h1).trans (if_neg Bool.false_ne_true)
-          rw [e1]
+        · rw [hs1 i ⟨h1, h2⟩, stepEvent_near_true h1]
+          exact mem_univ ω
+        · rw [hs0 i fun h3 ↦ h2 h3.2, stepEvent_near_false h1]
           exact h2
-      · rw [decide_eq_false fun h3 ↦ h1 h3.1]
-        have e1 : stepEvent G R₀ i (y i) (y (i + 1) - y i, false) = univ :=
-          (if_neg h1).trans (if_neg Bool.false_ne_true)
-        rw [e1]
-        exact mem_univ _
+      · rw [hs0 i fun h3 ↦ h1 h3.1, stepEvent_far_false h1]
+        exact mem_univ ω
     · refine (Finset.sum_le_sum fun i hi ↦ ?_).trans hyQ
       have hi' := Finset.mem_range.1 hi
-      rw [hs]
       by_cases h1 : |((y (i + 1) - y i : ℤ) : ℝ)| ≤ R₀ ∧ ω ∈ G i (y i) (y (i + 1) - y i)
-      · rw [decide_eq_true h1]
-        have e1 : stepCost κ q (y (i + 1) - y i, true) = q := if_pos rfl
-        have h2 := hdear i (y i) (y (i + 1) - y i) h1.1 (fun h3 ↦ hy i hi' ⟨h1.1, h3, h1.2⟩) ω h1.2
+      · have h2 := hdear i (y i) (y (i + 1) - y i) h1.1 (fun h3 ↦ hy i hi' ⟨h1.1, h3, h1.2⟩) ω h1.2
         rw [add_sub_cancel] at h2
-        rw [e1]
+        rw [hs1 i h1, stepCost_true]
         exact h2
-      · rw [decide_eq_false h1]
-        have e1 : stepCost κ q (y (i + 1) - y i, false) = κ * |((y (i + 1) - y i : ℤ) : ℝ)| :=
-          if_neg Bool.false_ne_true
-        rw [e1, Int.cast_sub]
-        have h2 := min_mul_le_toll a b (y i) (y (i + 1))
+      · have h2 := min_mul_le_toll a b (y i) (y (i + 1))
         have h3 := toll_le_price ha hb mem_all ω (t + i * T) T (y i) (y (i + 1))
+        rw [hs0 i h1, stepCost_false, Int.cast_sub]
         exact (mul_le_mul_of_nonneg_right (le_min hκa hκb) (abs_nonneg _)).trans (h2.trans h3)
   · rintro i u ⟨d, s⟩ ω ω' h hω
     by_cases h1 : |(d : ℝ)| ≤ R₀
     · cases s with
       | true =>
-        have e1 : stepEvent G R₀ i u (d, true) = univ := (if_pos h1).trans (if_pos rfl)
-        rw [e1]
-        exact mem_univ _
+        rw [stepEvent_near_true h1]
+        exact mem_univ ω'
       | false =>
-        have e1 : stepEvent G R₀ i u (d, false) = (G i u d)ᶜ :=
-          (if_pos h1).trans (if_neg Bool.false_ne_true)
-        rw [e1] at hω ⊢
+        rw [stepEvent_near_false h1] at hω ⊢
         exact fun h2 ↦ hω (hloc i u d ω' ω (fun e h3 h4 ↦ (h e h3 h4).symm) h2)
-    · have e1 : stepEvent G R₀ i u (d, s) = if s then ∅ else univ := if_neg h1
-      rw [e1] at hω ⊢
-      cases s with
+    · cases s with
       | true =>
-        rw [if_pos rfl] at hω
+        rw [stepEvent_far_true h1] at hω
         exact absurd hω (notMem_empty ω)
       | false =>
-        rw [if_neg Bool.false_ne_true]
+        rw [stepEvent_far_false h1]
         exact mem_univ ω'
 
 /-! ### The places of a best way -/
@@ -317,7 +319,8 @@ theorem price_le_sum_slabs (ha : 0 ≤ a) (hb : 0 ≤ b) (ω : Blocks) (k T : �
     have h1 : price a b univ ω k 0 (y 0) (y 0) = toll a b (y 0) (y 0) := by
       unfold price
       rw [cost_zero, ENNReal.toReal_ofReal (toll_nonneg ha hb _ _)]
-    rw [Finset.sum_range_zero, Nat.zero_mul, h1, toll_self]
+    rw [Finset.sum_range_zero, Nat.zero_mul]
+    exact (h1.trans (toll_self a b (y 0))).le
   | succ i ih =>
     have h1 := price_add_le ha hb mem_all ω k (i * T) T (y 0) (y i) (y (i + 1))
     rw [Finset.sum_range_succ, Nat.succ_mul]

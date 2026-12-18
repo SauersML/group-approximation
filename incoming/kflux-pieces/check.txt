@@ -1,5 +1,4 @@
-# kflux-pieces, 2026-12-18T08:25Z: Pieces of routes, cut at the first and the last visit to a region
-GroupApproximation.KExclusion.Apart.Pieces GroupApproximation.KExclusion.Price.pathPrice_congr GroupApproximation.KExclusion.Price.Piece.price_eq GroupApproximation.KExclusion.Price.blockLaw_piece_apart GroupApproximation.KExclusion.Price.blockLaw_piece_apart_le GroupApproximation.KExclusion.Price.Piece.exists_visit
-GroupApproximation.KExclusion.Apart.RoutePieces GroupApproximation.KExclusion.Price.Route.price_toPiece_le GroupApproximation.KExclusion.Price.Route.times_toPiece GroupApproximation.KExclusion.Price.Route.exists_visit
+# kflux-pieces, 2026-12-18T09:29Z: Pieces of routes, cut at the first and the last visit to a region
 GroupApproximation.KExclusion.Apart.Visits GroupApproximation.KExclusion.Price.sum_ringsIn_le GroupApproximation.KExclusion.Price.price_one_le_wait GroupApproximation.KExclusion.Price.exists_unit GroupApproximation.KExclusion.Price.price_le_pathPrice GroupApproximation.KExclusion.Price.Route.nonempty_visit GroupApproximation.KExclusion.Price.Route.price_le_of_notMem
 GroupApproximation.KExclusion.Apart.TwoWays GroupApproximation.KExclusion.Price.blockLaw_saves_le GroupApproximation.KExclusion.Price.blockLaw_two_saves_le GroupApproximation.KExclusion.Price.blockLaw_two_or_large_le GroupApproximation.KExclusion.Price.exists_two_exponents
+GroupApproximation.KExclusion.Apart.TwoInTube GroupApproximation.KExclusion.Price.Serves.exists_two_le

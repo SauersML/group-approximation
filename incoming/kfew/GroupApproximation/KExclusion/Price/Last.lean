@@ -2,6 +2,7 @@ import GroupApproximation.KExclusion.Price.Cut
 import GroupApproximation.KExclusion.Price.Detour
 import GroupApproximation.KExclusion.Price.Found
 import GroupApproximation.KExclusion.Price.Monge
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
 # A contact is nearly a last contact
@@ -143,16 +144,15 @@ theorem blockLaw_contact_le_last (hp : p ∈ Ioo 0 (K : ℝ)) {M x β θ h₀ h 
   have hginv : g⁻¹ = 2 * Real.exp (21 / 20 * (β * h)) := by
     rw [hg, Real.exp_neg, inv_div, div_inv_eq_mul]
   -- the contact and a good slab, in one of finitely many positions
-  obtain ⟨E, hE⟩ : ∃ E : ℕ × ℤ × ℤ → Set Blocks, ∀ r, E r = {ω | IsBorder K p ω l c k z ∧
+  obtain ⟨E, hE⟩ : ∃ E : ℕ → ℤ → ℤ → Set Blocks, ∀ i u d, E i u d = {ω | IsBorder K p ω l c k z ∧
       price (K - p) p univ ω 0 k 0 z + flat K p ω k (N - k) z ≤
-        min (flat K p ω 0 N 0) (flat K p ω 0 N l + c) + h ∧ r.1 < I ∧
-      gap (speed K) K p (r.2.2 / T) ≤ o ∧
-      GoodSlab (K - p) p (typical (K - p) p) (tubeClocks r.2.1 (k + r.1 * T) L Y (θ * L))
-        (k + r.1 * T) T L r.2.1 Y r.2.2 (h / 4) ((M - 4) * h) (11 / 5 * (M * h)) P ω ∧
-      price (K - p) p univ ω k (r.1 * T) z r.2.1 +
-        (price (K - p) p univ ω (k + r.1 * T) T r.2.1 (r.2.1 + r.2.2) +
-          flat K p ω (k + r.1 * T + T) (N - (k + r.1 * T + T)) (r.2.1 + r.2.2)) ≤
-            flat K p ω k (N - k) z} := ⟨_, fun _ ↦ rfl⟩
+        min (flat K p ω 0 N 0) (flat K p ω 0 N l + c) + h ∧ i < I ∧
+      gap (speed K) K p (d / T) ≤ o ∧
+      GoodSlab (K - p) p (typical (K - p) p) (tubeClocks u (k + i * T) L Y (θ * L))
+        (k + i * T) T L u Y d (h / 4) ((M - 4) * h) (11 / 5 * (M * h)) P ω ∧
+      price (K - p) p univ ω k (i * T) z u + (price (K - p) p univ ω (k + i * T) T u (u + d) +
+        flat K p ω (k + i * T + T) (N - (k + i * T + T)) (u + d)) ≤
+          flat K p ω k (N - k) z} := ⟨_, fun _ _ _ ↦ rfl⟩
   obtain ⟨A, hA⟩ : ∃ A : Finset (ℕ × ℤ × ℤ), A = Finset.range I ×ˢ
     (Finset.Icc (z - ⌊S⌋) (z + ⌊S⌋) ×ˢ Finset.Icc (-⌊R₀⌋) ⌊R₀⌋) := ⟨_, rfl⟩
   have hcard : (A.card : ℝ≥0∞) ≤ n := by
@@ -163,8 +163,10 @@ theorem blockLaw_contact_le_last (hp : p ∈ Ioo 0 (K : ℝ)) {M x β θ h₀ h 
       have g4 : ((q.toNat : ℤ) : ℝ) = (q : ℝ) :=
         congrArg (fun j : ℤ ↦ (j : ℝ)) (Int.toNat_of_nonneg hq)
       rwa [Int.cast_natCast] at g4
+    have j1 := g3 (z + ⌊S⌋ + 1 - (z - ⌊S⌋)) (by omega)
+    have j2 := g3 (⌊R₀⌋ + 1 - -⌊R₀⌋) (by omega)
     rw [← ENNReal.ofReal_natCast, hA, Finset.card_product, Finset.card_product, Finset.card_range,
-      Int.card_Icc, Int.card_Icc, Nat.cast_mul, Nat.cast_mul, g3 _ (by omega), g3 _ (by omega)]
+      Int.card_Icc, Int.card_Icc, Nat.cast_mul, Nat.cast_mul, j1, j2]
     refine ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg I))
     have g4 := Int.floor_le S
     have g5 := Int.floor_le R₀
@@ -174,7 +176,7 @@ theorem blockLaw_contact_le_last (hp : p ∈ Ioo 0 (K : ℝ)) {M x β θ h₀ h 
     exact mul_le_mul (by linarith) (by linarith) (by linarith) (by linarith)
   have hsub : ∀ᵐ ω ∂blockLaw, ω ∈ {ω | IsBorder K p ω l c k z ∧ Contact K p ω l c N h k} →
       ω ∈ ({ω | IsBorder K p ω l c k z} ∩
-        {ω | ¬ HasGoodSlab K p M θ h P L T Y o R₀ S k I N z ω}) ∪ ⋃ r ∈ A, E r := by
+        {ω | ¬ HasGoodSlab K p M θ h P L T Y o R₀ S k I N z ω}) ∪ ⋃ r ∈ A, E r.1 r.2.1 r.2.2 := by
     filter_upwards [ae_exchange (sub_pos.2 hp.2) hp.1] with ω hex hω
     obtain ⟨hz, z', hz', hc⟩ := hω
     obtain rfl := hz.unique hex hl hz'
@@ -188,9 +190,10 @@ theorem blockLaw_contact_le_last (hp : p ∈ Ioo 0 (K : ℝ)) {M x β θ h₀ h 
         have j6 : u - z ≤ ⌊S⌋ := Int.le_floor.2 (by rw [Int.cast_sub]; linarith)
         have j7 : -d ≤ ⌊R₀⌋ := Int.le_floor.2 (by rw [Int.cast_neg]; linarith)
         have j8 : d ≤ ⌊R₀⌋ := Int.le_floor.2 j4
+        have j9 : u ∈ Finset.Icc (z - ⌊S⌋) (z + ⌊S⌋) := Finset.mem_Icc.2 ⟨by omega, by omega⟩
+        have j10 : d ∈ Finset.Icc (-⌊R₀⌋) ⌊R₀⌋ := Finset.mem_Icc.2 ⟨by omega, j8⟩
         rw [hA]
-        exact Finset.mem_product.2 ⟨Finset.mem_range.2 hi, Finset.mem_product.2
-          ⟨Finset.mem_Icc.2 ⟨by omega, by omega⟩, Finset.mem_Icc.2 ⟨by omega, j8⟩⟩⟩
+        exact Finset.mem_product.2 ⟨Finset.mem_range.2 hi, Finset.mem_product.2 ⟨j9, j10⟩⟩
       · rw [hE]
         exact ⟨hz, hc, hi, g3, g4, g5⟩
     · exact Or.inl ⟨hz, hgood⟩
@@ -201,12 +204,11 @@ theorem blockLaw_contact_le_last (hp : p ∈ Ioo 0 (K : ℝ)) {M x β θ h₀ h 
     refine (blockLaw_inter_le_mul {e : ℤ × ℕ | e.2 < k} (fun ω ω' g1 g2 ↦ IsBorder.congr g1 g2)
       fun ω ω' g1 g2 g3 ↦ g2 (HasGoodSlab.congr hLT
         (fun e he ↦ (g1 e (not_lt.2 he)).symm) g3)).trans ?_
-    rw [mul_comm]
-    exact mul_le_mul_left hη _
+    exact (mul_le_mul_right hη _).trans_eq (mul_comm _ _)
   -- new clocks in the tube of the slab
-  have hnew : ∀ r, blockLaw (E r) ≤ ENNReal.ofReal g⁻¹ * blockLaw F' := by
-    rintro ⟨i, u, d⟩
-    have g0 : ENNReal.ofReal g * blockLaw (E (i, u, d)) ≤ blockLaw F' := by
+  have hnew : ∀ i u d, blockLaw (E i u d) ≤ ENNReal.ofReal g⁻¹ * blockLaw F' := by
+    intro i u d
+    have g0 : ENNReal.ofReal g * blockLaw (E i u d) ≤ blockLaw F' := by
       refine mul_blockLaw_le_of_renew (tubeClocks u (k + i * T) L Y (θ * L)) fun ω hω ↦ ?_
       rw [hE] at hω
       obtain ⟨hz, hc, hi, hd, hgood, hway⟩ := hω
@@ -237,19 +239,21 @@ theorem blockLaw_contact_le_last (hp : p ∈ Ioo 0 (K : ℝ)) {M x β θ h₀ h 
     exact g0
   calc blockLaw {ω | IsBorder K p ω l c k z ∧ Contact K p ω l c N h k} ≤
         blockLaw (({ω | IsBorder K p ω l c k z} ∩
-          {ω | ¬ HasGoodSlab K p M θ h P L T Y o R₀ S k I N z ω}) ∪ ⋃ r ∈ A, E r) :=
+          {ω | ¬ HasGoodSlab K p M θ h P L T Y o R₀ S k I N z ω}) ∪ ⋃ r ∈ A, E r.1 r.2.1 r.2.2) :=
         measure_mono_ae hsub
-    _ ≤ η * blockLaw {ω | IsBorder K p ω l c k z} + ∑ r ∈ A, blockLaw (E r) :=
-        (measure_union_le _ _).trans (add_le_add hbad (measure_biUnion_finset_le A E))
+    _ ≤ η * blockLaw {ω | IsBorder K p ω l c k z} + ∑ r ∈ A, blockLaw (E r.1 r.2.1 r.2.2) :=
+        (measure_union_le _ _).trans (add_le_add hbad
+          (measure_biUnion_finset_le A fun r ↦ E r.1 r.2.1 r.2.2))
     _ ≤ η * blockLaw {ω | IsBorder K p ω l c k z} +
           A.card • (ENNReal.ofReal g⁻¹ * blockLaw F') :=
-        add_le_add le_rfl (Finset.sum_le_card_nsmul _ _ _ fun r _ ↦ hnew r)
+        add_le_add le_rfl (Finset.sum_le_card_nsmul _ _ _ fun r _ ↦ hnew r.1 r.2.1 r.2.2)
     _ ≤ η * blockLaw {ω | IsBorder K p ω l c k z} + n * (ENNReal.ofReal g⁻¹ * blockLaw F') := by
         rw [nsmul_eq_mul]
         exact add_le_add le_rfl (mul_le_mul_left hcard _)
     _ = n * ENNReal.ofReal (2 * Real.exp (21 / 20 * (β * h))) * blockLaw F' +
           η * blockLaw {ω | IsBorder K p ω l c k z} := by
-        rw [hginv, add_comm, mul_assoc]
+        rw [hginv]
+        ring
 
 /-! ### The sizes -/
 
@@ -262,7 +266,6 @@ theorem HeightsArePrices.nearlyLast (H : HeightsArePrices K p) (hp : p ∈ Ioo 0
     (hserve : ServesInside K p) : NearlyLast K p := by
   intro A b ε B hA1 hb hε
   have hf := shape_speed K
-  have hpI : p ∈ Icc 0 (K : ℝ) := ⟨hp.1.le, hp.2.le⟩
   obtain ⟨M, hM⟩ : ∃ M : ℝ, M = 400 := ⟨_, rfl⟩
   have hM0 : 0 < M := by
     rw [hM]
@@ -561,7 +564,8 @@ theorem HeightsArePrices.nearlyLast (H : HeightsArePrices K p) (hp : p ∈ Ioo 0
       linarith) (by linarith) (by linarith) hΛ hYV hΛT.le hθΛ (Int.natCast_nonneg l) hline hJ1 hNL
     (by omega) (by positivity) (by positivity) (hη.trans hηL) le_rfl
   refine key.trans (add_le_add (mul_le_mul_left ?_ _) le_rfl)
-  rw [← ENNReal.ofReal_mul (by positivity)]
+  have hn0 : 0 ≤ (I : ℝ) * ((2 * (B' * (I * T : ℕ)) + 1) * (2 * (A' * h) + 1)) := by positivity
+  rw [← ENNReal.ofReal_mul hn0]
   refine ENNReal.ofReal_le_ofReal ?_
   -- the number of slabs
   have hnum : (I : ℝ) * ((2 * (B' * (I * T : ℕ)) + 1) * (2 * (A' * h) + 1)) * 2 ≤ (L : ℝ) ^ ε := by
