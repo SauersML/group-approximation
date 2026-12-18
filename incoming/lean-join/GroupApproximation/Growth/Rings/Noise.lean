@@ -148,8 +148,8 @@ theorem sq_sum_meanGain_le (hR : R.Nonneg) (hf : R.Tame f) {q : ℝ} (hq : 0 ≤
       ∑ i, R.rate i * R.semi q (fun y ↦ R.gain r f i y * R.gain r f i y) x := by
   have h1 : (∑ i ∈ B, R.rate i * R.meanGain q r f i x) ^ 2 ≤
       (∑ i ∈ B, R.rate i) * ∑ i ∈ B, R.rate i * R.meanGain q r f i x ^ 2 :=
-    sum_sq_le_sum_mul_sum_of_sq_eq_mul B (fun i _ ↦ hR i)
-      (fun i _ ↦ mul_nonneg (hR i) (sq_nonneg _)) fun i _ ↦ by ring
+    sum_sq_le_sum_mul_sum_of_sq_le_mul B (fun i _ ↦ hR i)
+      (fun i _ ↦ mul_nonneg (hR i) (sq_nonneg _)) fun i _ ↦ le_of_eq (by ring)
   have h2 : ∀ i, R.rate i * R.meanGain q r f i x ^ 2 ≤
       R.rate i * R.semi q (fun y ↦ R.gain r f i y * R.gain r f i y) x := fun i ↦
     mul_le_mul_of_nonneg_left (sq_semi_le_semi_mul_self hR hq (tame_gain hf r i) x) (hR i)
@@ -461,7 +461,10 @@ theorem semi_gain_cube_mul_gain_le (hR : R.Nonneg) (hf : R.Tame f) (hg : R.Tame 
       (e := fun l ↦ f (R.run (R.move i y) l) - f (R.run y l)) (fun l ↦ ?_) ?_
     · exact mul_le_of_le_one_left (sub_nonneg.2 (hf1.le_run i y l)) (hg1.gain_le_one hR hg hr i y)
     · have h2 := (hf.summable r (R.move i y)).hasSum.sub (hf.summable r y).hasSum
-      exact (hasSum_congr fun l ↦ mul_sub _ _ _).2 h2
+      have e : (fun l ↦ R.weight r l * (f (R.run (R.move i y) l) - f (R.run y l))) =
+          fun l ↦ R.weight r l * f (R.run (R.move i y) l) - R.weight r l * f (R.run y l) :=
+        funext fun l ↦ mul_sub _ _ _
+      exact (congrArg (fun F ↦ HasSum F (R.gain r f i y)) e).mpr h2
   · rw [h1]
     refine key g hg hg1 fun c y hc ↦ ?_
     refine mul_gain_cube_le hR hf hf1 a hr i y (hg1.gain_nonneg hR hg hr i y)

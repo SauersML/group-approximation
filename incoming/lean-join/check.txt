@@ -1,4 +1,4 @@
-# lean-join, 2026-12-18T05:14Z: Means of moving functions, covariances and exponential moments for Poisson clocks
+# lean-join, 2026-12-18T05:29Z: Means of moving functions, covariances and exponential moments for Poisson clocks
 GroupApproximation.Growth.Rings.Moving GroupApproximation.Growth.Rings.tendsto_semi GroupApproximation.Growth.Rings.hasDerivAt_semi_moving GroupApproximation.Growth.Rings.Tame.evenly_semi
 GroupApproximation.Growth.Rings.Together GroupApproximation.Growth.Rings.semi_together GroupApproximation.Growth.Rings.Tame.together
 GroupApproximation.Growth.Rings.Covariance GroupApproximation.Growth.Rings.integral_influence GroupApproximation.Growth.Rings.hasDerivAt_semi_product

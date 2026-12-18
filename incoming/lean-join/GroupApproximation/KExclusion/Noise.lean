@@ -76,9 +76,10 @@ theorem meanGain_admissibleBox (hK : 0 ≤ K) (s : Finset ℤ) (q r : ℝ) (z : 
   have e : ∀ g, (admissibleBox hK s).semi r (fun g ↦ (g : ℤ → ℝ) z) g = meanHeight K s r z g :=
     fun g ↦ semi_admissibleBox hK s r (fun g ↦ g z) g
   have h1 : (admissibleBox hK s).gain r (fun g ↦ (g : ℤ → ℝ) z) i =
-      fun g ↦ meanHeight K s r z (ringAt K i g) - meanHeight K s r z g := by
+      fun g : {h | Admissible K h} ↦
+        meanHeight K s r z (ringAt K i g) - meanHeight K s r z g := by
     funext g
-    exact congrArg₂ (· - ·) (e ((admissibleBox hK s).move i g)) (e g)
+    exact congrArg₂ (fun a b : ℝ ↦ a - b) (e ((admissibleBox hK s).move i g)) (e g)
   have h2 := semi_admissibleBox hK s q
     (fun g ↦ meanHeight K s r z (ringAt K i g) - meanHeight K s r z g) h
   exact (congrArg (fun F ↦ (admissibleBox hK s).semi q F h) h1).trans h2

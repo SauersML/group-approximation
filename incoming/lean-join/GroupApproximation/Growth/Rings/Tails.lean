@@ -165,9 +165,9 @@ theorem semi_exp_le (hR : R.Nonneg) (hT : 0 ≤ T) (hf : R.Tame f)
       linarith
     have h9 := semi_le_semi hR hs.1.le (Variance.tame_add (tE s hs').gen t3)
       (Variance.tame_mul_left (tE s hs') ρ) h6 x
-    rw [Variance.semi_add_fun (tE s hs').gen t3, Variance.semi_mul_left] at h9
+    rw [Variance.semi_add_fun (tE s hs').gen t3] at h9
     rw [hmexp]
-    exact h9
+    exact h9.trans_eq (Variance.semi_mul_left R s ρ _ x)
   have hc : ContinuousOn mexp (Icc 0 T) := by
     intro s _
     rw [hmexp]

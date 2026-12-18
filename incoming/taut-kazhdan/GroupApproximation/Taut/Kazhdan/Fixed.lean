@@ -51,7 +51,7 @@ theorem mv_eq_smul (i : Fin n) {y : ℍ[ℝ]} (hy : y ≠ 0) :
       rw [mvV, Finset.sum_eq_single i]
       · rw [PiLp.single_eq_same]
       · intro j _ hj
-        rw [PiLp.single_eq_of_ne hj, map_zero]
+        rw [PiLp.single_eq_of_ne _ hj, map_zero]
       · intro h
         exact absurd (Finset.mem_univ i) h
     rw [h1, map_smul, smul_smul, mul_inv_cancel₀ h0, one_smul]

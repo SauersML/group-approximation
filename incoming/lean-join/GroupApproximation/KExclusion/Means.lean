@@ -11,10 +11,11 @@ a tame function of the state (`tame_height`), so the equations of Kolmogorov in 
 for it.  `meanHeight K s t z h` is the mean of the height at `z` at the time `t` for the start `h`.
 
 * From all starts: it keeps the order, commutes with constants, and is concave (`meanHeight_mono`,
-  `meanHeight_add_const`, `meanHeight_concave`).
+  `meanHeight_add_const`, `meanHeight_concave`).  What a ring at the time zero adds to it, summed
+  over the bonds in `s`, is its speed `meanRaise K s t z h` (`sum_meanHeight_ringAt`).
 * From admissible starts: a ring of any bond at the time zero raises it by a number between zero and
-  one, and these numbers add up to the mean raise at the time `t`, which also lies between zero and
-  one (`meanHeight_ringAt`, `sum_meanHeight_ringAt`, `meanRaise_mem`).
+  one (`meanHeight_ringAt`).  Its speed lies between zero and one too (`meanRaise_mem`), so it grows
+  with the time, at most at speed one (`meanHeight_time`).
 -/
 
 set_option autoImplicit false
@@ -161,7 +162,8 @@ theorem meanHeight_concave {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + 
 
 /-! ### What one ring contributes -/
 
-/-- The mean of the raise at `z` in a unit of time, at the time `t`. -/
+/-- The mean speed at which the height at `z` rises at the time `t`: the mean of
+`raised K z g - g z` if `z` is in `s`, and zero otherwise (`gen_height`). -/
 noncomputable def meanRaise (K : ℝ) (s : Finset ℤ) (t : ℝ) (z : ℤ) (h : ℤ → ℝ) : ℝ :=
   (box K s).semi t ((box K s).gen fun g ↦ g z) h
 
