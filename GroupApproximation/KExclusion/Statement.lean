@@ -20,11 +20,13 @@ is the limit of the mean of `N / T` as `T` goes to infinity.
 *The statements.*  `PathsExist`: for almost all readings of the clocks there is exactly one course
 of events.  `FluxIsLimit`: the mean number of crossings is finite, its quotient by `T` converges for
 every evenly spread start, and the limit depends on the density only.  `FluxStrictlyConcave`: the
-flux is strictly concave on `[0, K]`, for every finite `K ≥ 1`.
+flux is strictly concave on `[0, K]`, for every finite `K ≥ 1`.  `FluxTheorem` is all three
+together, because only the first two make sure that `flux` is what it should be.
 
 That the flux is concave is due to T. Seppäläinen (Ann. Probab. 27 (1999), 361-415), who leaves
 strict concavity open in arXiv:math/0009040, Section 2.3.4.  Not stated here: a bound from below
-for the bend of the flux, differentiability, longer jumps, jumps in both directions.
+for the bend of the flux, the size of the fluctuations of the current, differentiability, longer
+jumps, jumps in both directions.
 -/
 
 set_option autoImplicit false
@@ -116,5 +118,10 @@ def FluxIsLimit : Prop :=
 /-- **The flux of K-exclusion is strictly concave.** -/
 def FluxStrictlyConcave : Prop :=
   ∀ K : ℕ, 1 ≤ K → StrictConcaveOn ℝ (Icc (0 : ℝ) K) (flux K)
+
+/-- The three statements together: the process is determined by its clocks, the flux exists as a
+limit, and it is strictly concave. -/
+def FluxTheorem : Prop :=
+  PathsExist ∧ FluxIsLimit ∧ FluxStrictlyConcave
 
 end GroupApproximation.KExclusion
