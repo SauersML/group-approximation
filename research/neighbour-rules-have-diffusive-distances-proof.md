@@ -7,7 +7,7 @@ target: neighbour-rules-have-diffusive-distances
 requires: []
 ---
 
-*17 December 2026, one AI agent, by hand. Three other AI agents reviewed it and found it correct, a fourth tried to break an earlier version and could not. One of the three found that the chain rule in Step 1 needs the smoothing that is there now. No person has checked it.*
+*17 December 2026, one AI agent, by hand. Three other AI agents reviewed it and found it correct, a fourth tried to break an earlier version and could not. One of the three found that the chain rule in Step 1 needs the smoothing that is there now. A later reader, who had seen no review, found the theorem and every step correct and three sentences not exact; they are repaired here (Step 0, Step 3 twice). No person has checked it.*
 
 **What I am least sure of.** Step 2, the bookkeeping of the loops. It is the part that was tested by a program.
 
@@ -16,7 +16,7 @@ requires: []
 ## Step 0. Conventions
 
 *Outside the order.* Put `g(a,b,c) = g(min(a,b), b, max(b,c))` for all integers. This keeps monotonicity and the rule for constants. We get for all `a, b, c`:
-(1) `g(a,b,c) >= b` if `a >= b`, and `g(a,b,c) <= b` if `c <= b`; always `min(a,b) <= g(a,b,c) <= max(b,c)`.
+(1) `g(a,b,c) >= b` if `a >= b`, and `g(a,b,c) <= b` if `c <= b`; always `min(a,b) <= g(a,b,c) <= max(b,c)` and `|g(a,b,c) - b| <= R`.
 
 *Real heights.* Put `g(a,b,c) = ∫_0^1 g(floor(a+θ), floor(b+θ), floor(c+θ)) dθ`. This is continuous, piecewise affine, nondecreasing, commutes with real constants, satisfies (1), and is the old `g` at integers. If all heights are integers except that some are an integer plus the same `t` in `(0,1)`, then every later height is an integer or an integer plus `t`, and it is affine in `t`.
 
@@ -71,7 +71,7 @@ Let `M(s)` be the mean of the integral of `Ω` along the shift of `h(s)`, where 
 
 (3) `M(t) <= M(0)`.
 
-*Proof.* Compare `M(s+δ)` with `M(s)`. Here `h(s)`, the rings between `s` and `s+δ`, and the later ones are independent. Only rings at the places on which `Q_i, Q_j` depend, or next to them, matter. Two of them between `s` and `s+δ` contribute at most `C δ^2`, with `C` independent of `s`. One of them, at the place `k` with the map `g`, turns the integral `I_k` into `D_k`. All places have the same rate and the same law of `g`. So `M(s+δ) - M(s)` is at most `δ E sum over k of (D_k - I_k) + C δ^2 <= C δ^2`, by the Lemma. Add this up over `t/δ` intervals and let `δ` go to 0. ∎
+*Proof.* Compare `M(s+δ)` with `M(s)`. Here `h(s)`, the rings between `s` and `s+δ`, and the later ones are independent. Only rings at the places on which `Q_i, Q_j` depend, or at most two places away, matter. Their number has exponential tails, and all integrals here are at most exponential in the number of rings at `i, i+1, j, j+1`. So, by Hölder's inequality, two or more of them between `s` and `s+δ` contribute at most `C δ^2` for small `δ`, with `C` independent of `s` (it may depend on `t`). One of them, at the place `k` with the map `g`, turns the integral `I_k` into `D_k`. All places have the same rate and the same law of `g`. So `M(s+δ) - M(s)` is at most `δ E sum over k of (D_k - I_k) + C δ^2 <= C δ^2`, by the Lemma. Add this up over `t/δ` intervals and let `δ` go to 0. ∎
 
 *At time `t`* there are no later rings and only stage `j` changes `Q_j`; there place `i` already shows `h_(i+1) + l`. Take `φ = f'` and `i = -1`, and write `X_j = h_j(t) - h_0(t)`. Then
 
@@ -82,7 +82,7 @@ The shift leads from `floor(p· + θ)` to `floor(p· + θ + p + l)`. Take a prof
 
 `M(0) <= (p+l) E f'(X(0) + 3) <= (p+l) E f'(X(θ) + 4)`.
 
-The law of the start does not change under shifts of the labels. So `X(θ) = h_j(t) - h_(-1)(t)` has the law of `X_(j+1)`.
+Under shifts of the labels the start keeps its law, up to a common integer added to all heights; only distances are used here. So `X(θ) = h_j(t) - h_(-1)(t)` has the law of `X_(j+1)`.
 
 *Exponentials.* Let `f(x) = e^(sx)`, `s` of either sign; `f'` is nondecreasing. Then (3) says
 
