@@ -11,13 +11,10 @@ group that is measure equivalent to a lattice in `G` has a homomorphism to `G` w
 image is a lattice (`allGroups_of_theoremTwo`), in particular every countable group that is measure
 equivalent to `Γ`.
 
-The group `G` itself is taut: each of its couplings with itself has exactly one equivariant map to `G`
-(`isTaut_of_theoremTwo`).
-
-Three statements are hypotheses here, because they are proved in other parts: Theorem 2 on the ergodic
-couplings of `Γ` with itself, and two theorems of U. Bader, A. Furman and R. Sauer (arXiv:1006.5193)
-that this is enough, `Couplings.RigidityStatement` (Theorem 2.1) and `Couplings.WholeGroupStatement`.
-`Couplings/Isom.lean` puts in the proofs of these two.
+Two statements are hypotheses here, because they are proved in other parts: Theorem 2 on the ergodic
+couplings of `Γ` with itself (`Frame/MainTwo.lean`), and a theorem of U. Bader, A. Furman and R. Sauer
+(arXiv:1006.5193, Theorem 2.1) that this is enough, `Couplings.RigidityStatement`. `Couplings/Isom.lean`
+puts in the proof of the second one, and shows that `G` itself is taut.
 -/
 
 set_option autoImplicit false
@@ -104,21 +101,6 @@ theorem allGroups_self_of_theoremTwo (h2 : TheoremTwo.{0}) (hR : Couplings.Rigid
   have ha : IsUniformAction Γ (Hyp ℍ[ℝ] n) := uniformActionOfLattice ℍ[ℝ] n Γ hΓ
   exact allGroups_of_theoremTwo h2 hR hn hΓ hT μ Λ _ (IsomGroup.isLattice_range ha μ)
     (h.congr_right (MonoidHom.ofInjective (IsomGroup.isomHom_injective ha)))
-
-/-- **The isometry group is taut**, if it has a torsion-free cocompact lattice `Γ` in `Sp(n,1)` with
-property (T): every coupling of it with itself has exactly one equivariant map to it, up to null
-sets. -/
-theorem isTaut_of_theoremTwo (h2 : TheoremTwo.{0}) (hW : Couplings.WholeGroupStatement.{0})
-    (hn : 2 ≤ n) (hΓ : IsUniformLattice Γ) (hT : HasKazhdanPropertyT.{0, 0} Γ)
-    (μ : Measure (Hyp ℍ[ℝ] n ≃ᵢ Hyp ℍ[ℝ] n)) [μ.IsHaarMeasure] : Couplings.IsTaut μ := by
-  haveI : IsIsometricSMul Γ (Hyp ℍ[ℝ] n) := isIsometricSMul_subgroup Γ
-  have ha : IsUniformAction Γ (Hyp ℍ[ℝ] n) := uniformActionOfLattice ℍ[ℝ] n Γ hΓ
-  haveI : Countable Γ := countable_of_isUniformAction ha
-  haveI : μ.IsMulRightInvariant := isMulRightInvariant_hyp ℍ[ℝ] n μ
-  refine hW Γ (Hyp ℍ[ℝ] n ≃ᵢ Hyp ℍ[ℝ] n) μ (IsomGroup.isomHom Γ (Hyp ℍ[ℝ] n))
-    (IsomGroup.isomHom_injective ha) (IsomGroup.isLattice_range ha μ) (stronglyICC_isomHom hn ha) ?_
-  intro Ω _ _ _ m hm he
-  exact IsomGroup.exists_isTautening (h2 n hn Γ hΓ hT Ω m hm he)
 
 end Quaternionic
 

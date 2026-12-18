@@ -61,6 +61,6 @@ theorem allGroups_self (hn : 2 ≤ n) (hΓ : IsUniformLattice Γ) (hT : HasKazhd
 torsion-free cocompact lattice `Γ` with property (T). -/
 theorem isTaut (hn : 2 ≤ n) (hΓ : IsUniformLattice Γ) (hT : HasKazhdanPropertyT.{0, 0} Γ)
     (μ : Measure (Hyp ℍ[ℝ] n ≃ᵢ Hyp ℍ[ℝ] n)) [μ.IsHaarMeasure] : Couplings.IsTaut μ :=
-  isTaut_of_theoremTwo theoremTwo Couplings.wholeGroupStatement hn hΓ hT μ
+  Couplings.isTaut_of_theoremTwo theoremTwo hn hΓ hT μ
 
 end GroupApproximation.Taut
