@@ -119,7 +119,6 @@ theorem tendsto_low (E r : ℝ) :
   have h2 := h1.const_mul (E * Real.exp r)
   rw [mul_zero] at h2
   refine h2.congr fun n ↦ ?_
-  change E * Real.exp r * Real.exp (-2) ^ n = _
   rw [Real.exp_add, Real.exp_nat_mul]
   ring
 

@@ -231,31 +231,43 @@ theorem cellCertificate : CellCertificate := by
         (e.bdl.map fun f => ((c f).map fun a => Arr.mu a v).sum).sum := by
     rw [← sum_ind e.bdl_nodup]
     exact Finset.sum_congr rfl fun f _ => congrArg (ind e.bdl f * ·) (sum_ind (hc f) _)
-  refine ⟨H.table hD, inferInstanceAs (Fintype Arr), certTable H hD,
-    fun e => (ind (CertCell.ml e) : Arr → ZMod 2),
-    fun e => (ind (CertCell.wl e) : Arr → ZMod 2), ?_⟩
-  constructor
-  · exact fun e a h => (CertCell.mem_part H hD).2 (CertCell.ml_mem e a (mem_of_ind h))
-  · exact fun e a h => (CertCell.mem_part H hD).2 (CertCell.wl_mem e a (mem_of_ind h))
-  · exact fun e a h h' => CertCell.ml_dim e h a (mem_of_ind h')
-  · exact fun e a h h' => CertCell.wl_dim e h a (mem_of_ind h')
-  · exact fun e h => (sum_ind_one (CertCell.ml_nodup e)).trans (CertCell.ml_zero e h)
-  · intro e h
+  have k₁ (e : CertCell) (h : e.deg = 3) :
+      ∑ a : Arr, ind e.wl a = ∑ a : Arr, ind e.ml a * S.fstVal (H.table hD) a := by
     refine (sum_ind_one (CertCell.wl_nodup e)).trans ((CertCell.wl_zero e h).trans ?_)
     refine (sum_ind (CertCell.ml_nodup e) Arr.z₁).symm.trans ?_
-    exact Finset.sum_congr rfl fun a _ => congrArg (ind (CertCell.ml e) a * ·) (h₁ a).symm
-  · intro e v h h'
+    exact Finset.sum_congr rfl fun a _ => congrArg (ind e.ml a * ·) (h₁ a).symm
+  have k₂ (e : CertCell) (v : BarCell) (h : 1 ≤ e.deg) (h' : e.deg ≤ 3) :
+      ∑ a : Arr, ind e.ml a * ((a.face true).mu v + (a.face false).mu v) =
+        ∑ f, ind e.bdl f * ∑ a : Arr, ind f.ml a * a.mu v := by
     refine (sum_ind (CertCell.ml_nodup e) fun a : Arr =>
       (a.face true).mu v + (a.face false).mu v).trans ?_
     exact (CertCell.ml_bd e h h' v).trans (sum_bd CertCell.ml CertCell.ml_nodup e v).symm
-  · intro e v h h'
+  have k₃ (e : CertCell) (v : BarCell) (h : 4 ≤ e.deg) (h' : e.deg ≤ 6) :
+      ∑ a : Arr, ind e.wl a * ((a.face true).mu v + (a.face false).mu v) =
+        ∑ f, ind e.bdl f * ∑ a : Arr, ind f.wl a * a.mu v := by
     refine (sum_ind (CertCell.wl_nodup e) fun a : Arr =>
       (a.face true).mu v + (a.face false).mu v).trans ?_
     exact (CertCell.wl_bd e h h' v).trans (sum_bd CertCell.wl CertCell.wl_nodup e v).symm
-  · refine Eq.trans ?_ CertCell.value_one
+  have k₄ : ∑ e, ind CertCell.tops e * ∑ a : Arr, ind e.wl a * S.sndVal (H.table hD) a = 1 := by
+    refine Eq.trans ?_ CertCell.value_one
     refine Eq.trans ?_ (sum_ind CertCell.tops_nodup _)
     refine Finset.sum_congr rfl fun e _ => congrArg (ind CertCell.tops e * ·) ?_
     refine Eq.trans ?_ (sum_ind (CertCell.wl_nodup e) Arr.z₂)
-    exact Finset.sum_congr rfl fun a _ => congrArg (ind (CertCell.wl e) a * ·) (h₂ a)
+    exact Finset.sum_congr rfl fun a _ => congrArg (ind e.wl a * ·) (h₂ a)
+  exact ⟨H.table hD, inferInstanceAs (Fintype Arr), certTable H hD,
+    fun e => (ind (CertCell.ml e) : Arr → ZMod 2),
+    fun e => (ind (CertCell.wl e) : Arr → ZMod 2),
+    { m_mem := fun (e : CertCell) (a : Arr) h =>
+        (CertCell.mem_part H hD).2 (CertCell.ml_mem e a (mem_of_ind h))
+      w_mem := fun (e : CertCell) (a : Arr) h =>
+        (CertCell.mem_part H hD).2 (CertCell.wl_mem e a (mem_of_ind h))
+      m_dim := fun (e : CertCell) (a : Arr) h h' => CertCell.ml_dim e h a (mem_of_ind h')
+      w_dim := fun (e : CertCell) (a : Arr) h h' => CertCell.wl_dim e h a (mem_of_ind h')
+      m_zero := fun (e : CertCell) h =>
+        (sum_ind_one (CertCell.ml_nodup e)).trans (CertCell.ml_zero e h)
+      w_zero := k₁
+      m_bd := k₂
+      w_bd := k₃
+      value := k₄ }⟩
 
 end Simpson

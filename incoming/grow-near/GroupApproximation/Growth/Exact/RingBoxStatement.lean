@@ -5,7 +5,8 @@ import GroupApproximation.Growth.Variance.Mix
 /-!
 # From long rings to large boxes and to the line: statements
 
-The exclusion process with asymmetry `c` starts in equilibrium at slope `0`, with the height `0` at
+The exclusion process with parameter `c` (minima rise at rate `1 + c`, maxima fall at rate `c`)
+starts in equilibrium at slope `0`, with the height `0` at
 the site `0`, and one looks at `h_T(z) - h_0(x)`, the height of the site `z` at the time `T` above
 the height of the site `x` at the start.
 
@@ -16,7 +17,7 @@ the height of the site `x` at the start.
   have the same limit.
 * `LinePoint`: what is known on rings about second moments (`RingSpread`, `RingPoint`) holds in the
   limit.  The mean of `h_T(z) - h_0(x)` is the same for all asymmetries.  The mean of
-  `(h_T(z) - h_0(x) - k) ^ 2` for the asymmetry `c` is at least that for the asymmetry `0`.  Its
+  `(h_T(z) - h_0(x) - k) ^ 2` for the parameter `c` is at least that for the parameter `0`.  Its
   square root is larger by at most `2 * √R + √(4 * c * T / R)`, for every whole number `R > 0`.
 
 With `R` close to `√(c * T)` the last bound is a constant times `(c * T) ^ (1 / 4)`, while the
