@@ -15,7 +15,7 @@ the second step because `S_(1/2)(t) = (4/π)(e^(-λt) - e^(-9λt)/3 + e^(-25λt)
 
 ## The idea
 
-Follow the slow particle that starts at `z`, the *original*, until it dies. While it is well inside, its copies live long on the time scale of the fast ones. So again and again there is a good chance that all others die and each of them is replaced by a copy of the original. The chance that a fast particle is still there falls exponentially, whatever has happened before.
+Follow the slow particle that starts at `z`, the *original*, until it dies. While it is well inside, its copies live long on the time scale of the fast ones. So again and again there is a good chance that all others die and each of them is replaced by a copy of the original. The chance that a fast particle is still there falls exponentially, whatever has happened before. Y. Lin and T. Lu use the same idea for the time until one family is left ([arXiv:2610.12589](https://arxiv.org/abs/2610.12589), 2026, Lemma 3.1 and (C.4)).
 
 **Why we stop near an end.** The original could also run along an end for a long time without touching it. Then each of its copies dies almost at once, and at each of these deaths a fast particle may be the one that splits. In this way the fast group is refilled again and again, and there is no fixed chance per unit of time any more. This is the only danger. So we follow the original only until it comes near an end for the first time. The price is a constant factor.
 
@@ -27,7 +27,7 @@ Before `θ` the original is alive. If at some time before `θ` no fast particle 
 
 `P(the fast group wins) ≤ P(at every time before θ there is a fast particle)`.   (2)
 
-**Deaths do not pile up before `θ`.** Suppose infinitely many deaths happened before `θ` in a finite time. At each death the original splits with probability `1/(N-1)`, so infinitely many copies of it would be born in the last unit of time before the deaths pile up. Each of them lives for at least one unit with probability at least 0.9, by point 3 below, independently of the others. So infinitely many would be alive together, but there are never more than `N` particles. So before `θ` there are only finitely many deaths in every bounded time, and the state at the beginning of each window below is well defined.
+**Deaths do not pile up before `θ`.** Suppose infinitely many deaths happened before `θ` in a finite time. At each death the original splits with probability `1/(N-1)`, so infinitely many copies of it would be born in the last unit of time before the deaths pile up. Each of them lives for at least one unit with probability at least 0.9, by point 3 below, independently of the others. (That is for `w = 2`. For `w = 1.05`, used for three particles, it is at least `1 - 2 erfc(1.05/√2) > 0.41`. Any positive number is enough here.) So infinitely many would be alive together, but there are never more than `N` particles. So before `θ` there are only finitely many deaths in every bounded time, and the state at the beginning of each window below is well defined.
 
 **One window.** Fix the path of the original, and take a window of length 1 that ends before `θ`. Let the other `N-1` particles be anywhere at its beginning. Consider three events.
 

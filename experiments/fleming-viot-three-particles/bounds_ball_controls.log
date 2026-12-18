@@ -1,0 +1,20 @@
+Two control runs of bounds_ball.py (sha256 ce35e8d17eefe93fee8419d94ff93882ffc450551628c01ee8d4503b048a844d), each with one changed line, on a cluster node, 18 December 2026.
+control1: B, S0 = 1.375, 0.03125      control2: B, S0 = 1.125, 2.0      arguments .01 .01 64
+With each of these numbers at least one of the two inequalities can't be proved. For 11/8, (3) is false at two equal places close to a wall, where at most 4/3 is possible.
+Both runs must end with NOT PROVED.
+
+python-flint 0.9.0 numpy 2.5.5
+== control1
+b = 1.375, s0 = 0.03125, delta = 0.01, h = 0.01
+(3) 245252 boxes, 1542 time cells: not proved 10781; smallest bound / int a f f about -0.04219 at y in [0.0050,0.0050], z in [0.0050,0.0050]
+(3) corner: 301 boxes, tau up to 1262, eps < 8.8e-06: proved False; smallest bound / int a f f -0.03901
+(INT) 64 cells per direction, 1424 time cells: 8 int phi >= 1.17280, wanted > 1.088868: proved True
+NOT PROVED with these parameters (52 s)
+exit 0 after 95 s
+== control2
+b = 1.125, s0 = 2.0, delta = 0.01, h = 0.01
+(3) 245252 boxes, 1542 time cells: not proved 0; smallest bound / int a f f about 0.05348 at y in [0.0050,0.0050], z in [0.0050,0.0050]
+(3) corner: 301 boxes, tau up to 80777, eps < 2.4e+00: proved False; smallest bound / int a f f 0.05811
+(INT) 64 cells per direction, 1424 time cells: 8 int phi >= 0.87104, wanted > 1.088868: proved False
+NOT PROVED with these parameters (43 s)
+exit 0 after 140 s

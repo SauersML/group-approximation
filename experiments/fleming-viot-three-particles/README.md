@@ -20,7 +20,7 @@ Result (17 December 2026, 79 seconds on a cluster node, `bounds_ball.log`): both
 
 * Inequality (3): the left side is at least `0.02305 ∫ a f_y f_z ds` on all 245,252 boxes and at least `0.05743 ∫ a f_y f_z ds` at the corner.
 * The integral: at least `1.14308`; more than `1.088868` is needed.
-* Control runs with `S0 = 2.0`, and with `B = 1.375`, must end with `NOT PROVED`. They have not come back yet (18 December 2026).
+* Control runs with `B = 1.375`, and with `S0 = 2.0`, must end with `NOT PROVED`, and they do (18 December 2026, `bounds_ball_controls.log`). With `B = 1.375` inequality (3) is not proved on 10,781 boxes and at the corner. With `S0 = 2.0` the integral only reaches `0.87104`; the corner is not proved either, because the error bound there becomes useless for such a large `S0`.
 
 ## `bounds.c`
 
@@ -123,6 +123,47 @@ For `β = 0.5` and `β = 1` the coarser grid shows no wrong sign at 30 and 45 de
 ## `lifetimes.py`
 
 Finer grids, up to 2,200 places, for the explicit weights only, and a linear program for the best mixture of five kinds of weights. Not run, and not needed any more: all five are wrong next to a wall, for the same reason.
+
+## `speed.py`
+
+The number `S̄_N` of the page `fleming-viot-three-particles-avoid-narrow-corners` for more particles, on chains, by two sparse linear systems. If `S̄_N > 0`, then `N` particles never all run into a corner that is narrow enough.
+
+Run: `python3 speed.py` (needs numpy and scipy; 37 seconds). Output: `speed.log`.
+
+Result (18 December 2026), each time for the longest chain tried:
+
+| `N` | sites across | `S̄_N` | smallest `S` over all states |
+| --- | --- | --- | --- |
+| 2 | 39 | 1.0000 | 0.133 |
+| 3 | 43 | 1.8671 | 0.423 |
+| 4 | 19 | 2.7710 | 1.344 |
+| 5 | 13 | 3.6959 | 2.222 |
+| 6 | 11 | 4.6266 | 3.122 |
+| 7 | 9 | 5.5710 | 4.166 |
+| 8 | 7 | 6.5396 | 5.364 |
+| 10 | 5 | 8.5095 | 7.692 |
+| 12 | 5 | 10.3990 | 9.556 |
+| 16 | 3 | 14.5841 | 14.301 |
+| 20 | 3 | 18.4663 | 18.178 |
+| 30 | 3 | 28.1718 | 27.877 |
+
+So `S` is positive in every state, not only on average, and no family gains by getting older in any state. The longer chains here are still short, and the warning about coarse chains at the top applies. A rough calculation for large `N` gives `S̄_N/N → 3π²/32 = 0.9253` for the Brownian motion and `0.9706` for three sites; the values for three sites agree with that.
+
+## `order.py`
+
+The same chains, written separately. It looks at single states: does a family win more often when a member moves inwards (`up`) or does not die (`dead`), do two members gain less together than one by one (`twin`, `cross`), and is the chance of a particle a positive definite kernel in two rivals (`eig`)?
+
+Run: `python3 order.py` (needs numpy and scipy; 17 seconds). Output: `order.log`.
+
+Result (18 December 2026): all five hold in every state, up to rounding, for `N = 3` to `8`, `10`, `14`, `20` and `30`. For `N = 2` only `up` and `dead` make sense, and they hold. `posdef.py` and `anychain.py` show that some of them fail on other chains, so a proof has to use the chain of the wedge.
+
+## `velocity.py`
+
+`N` particles in a wedge of any opening, as a random simulation on a grid in `log r` and the angle: how fast does the cloud move away from the tip, on average?
+
+Run: `python3 velocity.py` (needs numpy; 45 minutes on 8 processors). Output: `velocity.log`.
+
+Result (18 December 2026): outwards in every case, for `N = 2, 3, 4, 5, 6, 8, 12, 20` and openings of 10, 20, 45, 90, 135, 180, 270 and 360 degrees, on grids with 4 and 8 steps from the wall to the middle (16 for some). Every speed is at least 280 standard errors above 0. For equal clocks, where it must be 0, it is 0 within 1.3 standard errors. This is a simulation and proves nothing.
 
 ## `halfline.py`
 
