@@ -41,7 +41,9 @@ universe u v
 variable [MeasurableSpace Tangent] [BorelSpace Tangent]
 
 /-- `Γ` acts on the Cayley hyperbolic plane by isometries that preserve the orientation, freely,
-properly and with compact quotient. -/
+properly and with compact quotient; that is, `Γ` is a torsion-free cocompact lattice of the plane.
+Every isometry of the plane preserves the orientation, since the isometry group is connected; this is
+not proved here, so it is a condition. -/
 structure IsPlaneLattice (Γ : Type*) [Group Γ] [MulAction Γ Tangent] : Prop where
   dist_eq : ∀ (g : Γ) (y z : Tangent), cayleyPlane.dist (g • y) (g • z) = cayleyPlane.dist y z
   orientation : ∀ (g : Γ) (y : Tangent), 0 < (fderiv ℝ (fun y : Tangent => g • y) y).det
@@ -62,13 +64,16 @@ def IsGivenByPlaneIsometries (Γ : Type*) [Group Γ] [MulAction Γ Tangent] {Ω 
       ∀ y z, cayleyPlane.dist (Θ ω y) (Θ ω z) = cayleyPlane.dist y z) ∧
     ∀ g h : Γ, ∀ᵐ ω ∂m, ∀ y, Θ ((g, h) • ω) (g • y) = h • Θ ω y
 
-/-- **Theorem 1 for the Cayley hyperbolic plane.** -/
+/-- **Theorem 1 for the Cayley hyperbolic plane.** Every integrable ergodic coupling with itself of a
+torsion-free cocompact lattice that preserves the orientation is given by isometries of the plane. -/
 def PlaneTheoremOne : Prop :=
   ∀ (Γ : Type u) [Group Γ] [MulAction Γ Tangent], IsPlaneLattice Γ →
   ∀ (Ω : Type v) [MeasurableSpace Ω] [StandardBorelSpace Ω] [MulAction (Γ × Γ) Ω] (m : Measure Ω),
     IsCoupling Γ Γ m → IsErgodic Γ Γ m → IsIntegrable Γ Γ m → IsGivenByPlaneIsometries Γ m
 
-/-- **Theorem 2 for the Cayley hyperbolic plane, for ergodic couplings.** -/
+/-- **Theorem 2 for the Cayley hyperbolic plane.** Every ergodic coupling with itself of a torsion-free
+cocompact lattice that preserves the orientation and has property (T) is given by isometries of the
+plane. -/
 def PlaneTheoremTwo : Prop :=
   ∀ (Γ : Type u) [Group Γ] [MulAction Γ Tangent], IsPlaneLattice Γ → HasKazhdanPropertyT.{u, u} Γ →
   ∀ (Ω : Type v) [MeasurableSpace Ω] [StandardBorelSpace Ω] [MulAction (Γ × Γ) Ω] (m : Measure Ω),
@@ -119,13 +124,14 @@ def PlaneIntegrableStatement : Prop :=
         Integrable (fun p : Ω × Tangent => minorNorm j (frameDeriv cayleyPlane.L (S p.1) p.2))
           ((m.prod cayleyPlane.vol).restrict (X ×ˢ D))
 
-/-- A cocompact lattice of the plane is a hyperbolic group. -/
+/-- A torsion-free cocompact lattice of the plane that preserves the orientation is a hyperbolic
+group. -/
 def PlaneHyperbolicStatement : Prop :=
   ∀ (Γ : Type u) [Group Γ] [MulAction Γ Tangent], IsPlaneLattice Γ → Hyperbolic.IsHyperbolicGroup Γ
 
 /-! ### The assembly -/
 
-/-- A cocompact lattice has a fundamental domain inside a compact set. -/
+/-- A torsion-free cocompact lattice has a fundamental domain inside a compact set. -/
 theorem IsPlaneLattice.exists_isPlaneDomain {Γ : Type*} [Group Γ] [MulAction Γ Tangent]
     (hΓ : IsPlaneLattice Γ) : ∃ D : Set Tangent, IsPlaneDomain Γ D := by
   haveI : ProperSpace Tangent := FiniteDimensional.proper ℝ Tangent
