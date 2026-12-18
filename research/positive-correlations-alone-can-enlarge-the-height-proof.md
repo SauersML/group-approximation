@@ -15,6 +15,8 @@ requires: [diffusive-steps-give-the-exponent-one-third]
 
 ## Step 1. The formula
 
+*(This is the computation of Ferrari and Spohn, arXiv:1602.00486, Appendix B.1, with the correlations at the two times kept apart.)*
+
 Let `N = h_0(x) - h_0(0)`, `N_T = h_T(z+x) - h_T(z)`, `J_0 = h_T(z) - h_0(0)`, `J_x = h_T(z+x) - h_0(x)`. Then `N_T = N + J_x - J_0`, and `J_0`, `J_x` have the same variance.
 The sum of the steps is conserved. So `sum_m S(m) = D`, and also `sum_m C(m) = D`: over a long interval the variance of the sum of the steps changes only by what passes the two ends. As the mean step stays `u`, `C(0) = D`. Hence
 `Var N_T = sum_m (x-|m|)^+ C(m) = Dx - sum_m min(|m|,x) C(m)`,
