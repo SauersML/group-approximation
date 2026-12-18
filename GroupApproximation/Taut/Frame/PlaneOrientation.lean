@@ -8,7 +8,8 @@ import Mathlib.Analysis.Normed.Module.RCLike.Real
 
 `det_fderiv_pos`: the derivative of an isometry of the Cayley hyperbolic plane has a positive
 determinant at every point. This is known, because the isometry group is the connected group
-`F₄(-20)`. The proof here uses neither this group nor that it is connected.
+`F₄(-20)`. The proof here does not use this. What it uses of the isometries is that they are
+transitive on the sphere at infinity (`Model.exists_keeps_pole`).
 
 Seen from a point and its image, the derivative is a linear isometry `T` of `W × V` that keeps the
 form of the lines (`Model.keeps`). Such a `T` has a positive determinant (`Model.det_pos_of_keeps`):
