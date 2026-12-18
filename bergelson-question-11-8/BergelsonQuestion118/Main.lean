@@ -26,8 +26,8 @@ with `f_i ∈ L^∞(X, μ)`. The definitions are in `BergelsonQuestion118.Statem
   `g ↦ φ (a * g * b)` there is exactly one left invariant mean and exactly one right invariant mean,
   and they are the same.
 
-The two algebras are equal, see `BergelsonQuestion118.Statement`, so the second theorem is the
-answer for both sides. That they are equal is not proved in Lean here.
+The two algebras are equal, see `BergelsonQuestion118.BothSides`, so the second theorem
+is the answer for both sides.
 
 There is no other condition on `G`: it need not be amenable. Only countable groups are treated in
 this file. For all other groups see `BergelsonQuestion118.AllGroups`.
