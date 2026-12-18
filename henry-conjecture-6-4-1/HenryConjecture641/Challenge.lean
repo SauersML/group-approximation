@@ -65,9 +65,23 @@ this work.
 
 ## Related work
 
-The proof uses a diagram of two crossing bars and its loop of interchange laws. Both are in print:
-Zhenyu Sun, *Counterexamples to homotopical pasting for positive polygraphs*, 15 December 2026,
-Zenodo 25218849, Theorem 1.2 and section 4.4, where they answer another question.
+The diagram behind the proof is Zhenyu Sun's: two crossing bars and the loop of interchange laws
+around them. It is in *Counterexamples to homotopical pasting for positive polygraphs*, 15 December
+2026, Zenodo 25218849, Theorem 1.2 and Section 4.4. Sun also computes there what strict pasting does
+to the homotopy type of the diagram, after all arrows are inverted: the cofiber of the comparison
+with the homotopy pushout is the sphere of dimension 6 (Theorem 1.2), the strict category has sixth
+homology ℤ (Section 4.4), and its Euler characteristic is 0, where the homotopy pushout would have
+-1 (Section 5). Sun uses the diagram, next to two other families of examples (Theorems 1.1 and
+1.3), to answer another question: the strict category that is built freely on a positive polygraph
+need not be freely built as a weak one. T. Campion (arXiv:2311.00200, abstract) calls the opposite,
+for non-unital computads, Henry's conjecture.
+
+Added here is that, because of this diagram, the inclusion in Conjecture 6.4.1 is not a left Quillen
+equivalence, with a proof by a cup product.
+
+Sun has published other texts on neighbouring questions in the same days: weak units in dimension
+four (Zenodo 25134091), connected homotopy 3-types (Zenodo 25335608) and the failure of pasting for
+regular 4-polygraphs (Zenodo 25337574).
 
 Strict infinity-categories with identities give all homotopy types through the Street nerve, if one
 inverts all functors whose nerve is a weak equivalence (A. Gagna, arXiv:1612.04450v2, Theorem 5.6;

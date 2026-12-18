@@ -20,18 +20,21 @@ project:
     strict functor, up to a coboundary. Around a diagram of two crossing bars, strict interchange
     makes the two orders of the bars equal in two ways, by four equations that form a closed loop.
     By these equations 188 pasting diagrams, which form a partially ordered set, fit together in the
-    strict category. The nerve of the ordered set has a cycle of dimension 6. The strict functor has
-    the value 0 on it, because each diagram has the homology of a point and none has a cell of
+    strict category. The nerve of the ordered set has a cycle of dimension 6; that the
+    strict category on this diagram has a class of dimension 6 is already in Z. Sun's paper (Section
+    4.4, H_6 = Z). The strict functor has
+    the value 0 on our cycle, because each diagram has the homology of a point and none has a cell of
     dimension 6. The cup product has the value 1 on it. The diagram of the crossing bars and its
-    loop of interchange laws are in print (Z. Sun, Counterexamples to homotopical pasting for
-    positive polygraphs, 15 December 2026, Zenodo 25218849), where they answer another question. At
+    loop of interchange laws are Zhenyu Sun's (Counterexamples to homotopical pasting for positive
+    polygraphs, 15 December 2026, Zenodo 25218849); Sun uses them for another question. At
     three places the statement uses a description that is equivalent to Henry's words by printed
     results, which are cited and not proved: condition (ii) for a Quillen equivalence, the maps that
     define fibrations of polygraphs, and Steiner's form of the orientals. That the polygraphs of the
     statement are Henry's positive polygraphs is proved. The second form of the conjecture, with
     regular polygraphs, is not treated, and nothing is said about other functors or other forms of
     the conjecture. The formal proof uses Mathlib and Lean's three standard axioms only. AI agents,
-    directed by Sauers, found the argument and wrote the Lean proof and all text, this abstract
+    directed by Sauers, found the argument, which rests on Zhenyu Sun's diagram, and wrote the Lean
+    proof and all text, this abstract
     included. No human expert has reviewed it.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -48,17 +51,33 @@ sources:
     contributors:
       - name: AI agents
         role: >-
-          found the argument and wrote the Lean proof, the metadata and all text, directed by Sauers
+          found the argument, in which the diagram is Zhenyu Sun's, and wrote the Lean proof, the
+          metadata and all text, directed by Sauers
     note: >-
       The Lean proof for Lean 4.32.0 is in the public repository SauersML/group-approximation,
       folders GroupApproximation/StrictCat, GroupApproximation/Steiner and
-      GroupApproximation/SemiSimplicial. First version of the theorem for categories without
-      identities: commit 2db3333fce, 18 December 2026, 01:11 UTC. The definitions of the statement:
-      commit 28e0c1e1db, 18 December 2026, 01:58 UTC. The full theorem: commit d8d35823a5, 18
-      December 2026, 02:39 UTC; there the cofibrations of polygraphs are the maps that are injective
-      on generators. The version with monomorphisms, as in print: commit e0c3184674, 18 December
-      2026, 02:57 UTC. The last literature search is not finished; this note
-      will say what was searched and what was not.
+      GroupApproximation/SemiSimplicial, commit e0c3184674. Literature search, 17 December 2026, by
+      an AI agent that wrote no part of the statement or the proof but proposed some wordings of the
+      credit to Zhenyu Sun: no earlier answer to Conjecture 6.4.1 was found. Places: arXiv (17
+      lists), Hexagon (26 words in all titles, then the December list to its end), aiXiv, one more
+      public list of results by AI systems, DataCite with the records of Zenodo, Crossref,
+      OpenCitations, HAL, GitHub (repositories and code), and about 15 web searches. Search terms:
+      Simpson (conjecture), weak units, weak identities, weakly unital, non-unital, semistrict,
+      semi-strictification, strictification, strict interchange, strict composition, polygraphs,
+      computads, pasting diagrams, directed complexes, diagrammatic sets, homotopy hypothesis,
+      homotopy types with strict, Whitehead product, cup product with strict, Eilenberg-MacLane with
+      strict, augmented directed complexes, Eckmann-Hilton; the names Henry, Hadzihasanovic, Steiner
+      and Zhenyu Sun. Newest texts checked: arXiv 2612.29340 and Hexagon 2612.03770 (17 December),
+      Zenodo 25365852 (18 December, 02:39 UTC). Opened as full text and read in part: S. Henry,
+      arXiv:1807.02627v1, arXiv:1711.00744v1, v2 and the journal version, and slides of 2018; S.
+      Forest and S. Mimram 2019; S. Forest, arXiv:1903.00282v3; Hadzihasanovic, arXiv:2404.07273v2
+      (8.2.18 to 8.2.20); Cheng and Corner, arXiv:2606.12357; the texts of Zhenyu Sun named below.
+      Of Campion, arXiv:2311.00200, Chanavat, arXiv:2603.22242 and arXiv:2509.26563, and Chanavat
+      and Hadzihasanovic, arXiv:2507.00146, the introductions were read. Not searched: MathOverflow,
+      OpenAlex, MathSciNet, zbMATH, Google Scholar and Henry's present home page. Papers that cite
+      Henry's were therefore looked up only in OpenCitations, in Crossref and, by title and by
+      another agent, in a list of Semantic Scholar. The search did not check the proofs in the papers
+      named here.
 
   - title: Regular polygraphs and the Simpson conjecture
     authors: [Simon Henry]
@@ -107,18 +126,41 @@ sources:
       equivalent"; it is not treated here. 2.5.3 prints the crossing of two bars one dimension lower,
       with credit to S. Forest.
 
+  - title: Homotopy types of strict 3-groupoids
+    authors: [Carlos Simpson]
+    year: 1998
+    type: paper
+    id: https://arxiv.org/abs/math/9810059
+    relationship: background
+    note: >-
+      The question goes back to this paper. We know it from Henry's introduction and its abstract.
+
   - title: Counterexamples to homotopical pasting for positive polygraphs
     authors: [Zhenyu Sun]
     year: 2026
     type: paper
     id: https://doi.org/10.5281/zenodo.25218849
-    location: "15 December 2026, Theorem 1.2 and Section 4.4; also Hexagon 2612.02211"
+    location: "15 December 2026, Theorem 1.2, Sections 4.4 and 5; also Hexagon 2612.02211"
     relationship: background
     note: >-
-      Has the diagram of two crossing bars and its loop of interchange laws, which steps 3 and 4 of
-      the proof use. It answers another question of Henry with them: free strict categories without
-      units need not be free as weak ones. Conjecture 6.4.1 is not treated there. The introduction,
-      Section 6 and the statements were read. Sun's later text, Failure of homotopical pasting for
+      The diagram behind the proof is Zhenyu Sun's: two crossing bars and the loop of interchange laws
+      around them (Theorem 1.2 and Section 4.4). Sun also computes what strict pasting does to its
+      homotopy type, after all arrows are inverted: the cofiber of the comparison with the homotopy
+      pushout is the sphere of dimension 6 (Theorem 1.2), the strict category has sixth homology Z
+      (Section 4.4), and its Euler characteristic is 0, where the homotopy pushout would have -1
+      (Section 5). Sun uses the diagram, next to two other families of examples (Theorems 1.1 and
+      1.3), to answer another question: the strict category that is built freely on a positive
+      polygraph need not be freely built as a weak one. T. Campion (arXiv:2311.00200, abstract) calls
+      the opposite, for non-unital computads, Henry's conjecture. Added here is that, because of this
+      diagram, the inclusion in Conjecture 6.4.1 is not a left Quillen equivalence, with a proof by a
+      cup product. Conjecture 6.4.1 is not treated in Sun's text. The introduction, Sections 4.4, 5
+      and 6 and the statements were read. Sun has published other texts on neighbouring questions in the
+      same days. Strict composition and weak units in dimension four (version 1, 12 December 2026,
+      https://doi.org/10.5281/zenodo.25134091) also proposes a proof of a recursive form of Simpson's
+      conjecture in dimension four. That form is not Conjecture 6.4.1, and the theorem of this package
+      says nothing about it. Another one is on connected homotopy 3-types
+      (https://doi.org/10.5281/zenodo.25335608). Of these two texts only parts were read, not
+      the proofs; neither is used here. Sun's later text, Failure of homotopical pasting for
       regular 4-polygraphs (17 December 2026, https://doi.org/10.5281/zenodo.25337574), shows that
       pasting can fail for regular polygraphs too. The composite in question does not have spherical
       boundary (Proposition 3.3 there). Our conclusion from this: Henry's regular categories compose
@@ -219,8 +261,10 @@ related_formalizations:
 
 status:
   scope: >-
-    The package is not finished. The proof was compiled with Lean and Mathlib 4.32.0; with 4.37.0, 84
-    of its files compiled on 18 December 2026 (UTC), and this is the first build of the whole package.
+    Compiled with Lean and Mathlib 4.37.0 on 18 December 2026 (03:07 UTC). In the same run the
+    theorem in Solution.lean was compared with the statement in Challenge.lean, the axioms of the
+    compared theorem were checked, and Lean's kernel checked all proofs of the package again,
+    without those of Mathlib. Since then only comments and the file ModelTests.lean have changed.
     HenryConjecture641/Challenge.lean states that Steiner's orientals exist as a functor to positive
     polygraphs, and that for every functor with this description the inclusion of semi-simplicial sets
     exists, is the left adjoint in a Quillen pair and is not a Quillen equivalence.
@@ -244,7 +288,8 @@ automation:
       models: []
       tool_setup: AI agents, directed by Sauers; Lean compiled on GitHub Actions
   notes: >-
-    Sauers directed the work. AI agents found the argument and wrote the Lean proof, the metadata and
+    Sauers directed the work. AI agents found the argument, which rests on Zhenyu Sun's diagram, and
+    wrote the Lean proof, the metadata and
     all text. The AI systems used are not named here.
 
 fidelity:
@@ -269,11 +314,15 @@ fidelity:
 review:
   status: agent-reviewed
   notes: >-
-    An AI agent that did not write the statement compared every definition with the printed papers and
-    found that they agree, with the differences listed above; it has also read the last version, in
-    which the cofibrations of polygraphs are the monomorphisms, as in print. The file
-    Challenge.lean itself has not been read by such an agent yet. AI agents also read the written argument step by step before
-    it was formalized. No human expert has reviewed this work.
+    An AI agent that did not write the statement compared every definition with the printed papers
+    and found that they agree, with the differences listed above; it has also read the last version,
+    in which the cofibrations of polygraphs are the monomorphisms, as in print. An AI agent that did
+    not write the statement has also compared the file Challenge.lean itself: the theorem says the
+    same, and no definition differs. AI agents also read the written argument step by step before it
+    was formalized. An AI agent that wrote no part of the package read README, metadata,
+    Challenge.lean, Solution.lean and ModelTests.lean in full and compared the definitions with
+    S. Henry's three papers at the places cited. It did not open Steiner's paper, and it did not
+    check the proofs in the other files. No human expert has reviewed this work.
 
 alignment:
   namespace: HenryConjecture641
@@ -281,7 +330,7 @@ alignment:
     - source: "S. Henry, arXiv:1807.02627v1, Conjecture 6.4.1, first form"
       lean: HenryConjecture641.inclusion_not_quillenEquivalence
       module: HenryConjecture641.Challenge
-      status: "proved with Lean 4.32.0, being moved to 4.37.0"
+      status: "proved, compiled with Lean and Mathlib 4.37.0"
       note: >-
         The theorem says that the inclusion is not a left Quillen equivalence, for the orientals in
         Steiner's description. It also says that the orientals and the inclusion exist and that the two
@@ -291,8 +340,8 @@ acknowledgements: >-
   The question, the homotopy theory of positive polygraphs and most definitions are Simon Henry's; the
   conjecture is named after Carlos Simpson. The orientals are Ross Street's, and the formulas for them
   and the theorem on free categories are Richard Steiner's. The diagram of two crossing bars and its
-  loop of interchange laws are in print in a paper of Zhenyu Sun; the crossing one dimension lower is
-  due to Simon Forest and Samuel Mimram. Joachim Kock proved a result of the same kind for categories
+  loop of interchange laws, on which the proof rests, are Zhenyu Sun's; the crossing one dimension
+  lower is due to Simon Forest and Samuel Mimram. Joachim Kock proved a result of the same kind for categories
   with one object and one arrow. The description of the monomorphisms of polygraphs is due to Michael
   Makkai. The cup product is computed by the formula of J. W. Alexander and H. Whitney, and
   semi-simplicial sets are used as in the work of C. P. Rourke and B. J. Sanderson. Built on Lean 4 and
