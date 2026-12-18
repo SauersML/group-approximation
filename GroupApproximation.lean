@@ -7889,6 +7889,7 @@ import GroupApproximation.Taut.Model.DeformSpace
 import GroupApproximation.Taut.Model.Frame
 import GroupApproximation.Taut.Model.Geodesic
 import GroupApproximation.Taut.Model.Group
+import GroupApproximation.Taut.Model.Hyp
 import GroupApproximation.Taut.Model.Linear
 import GroupApproximation.Taut.Model.Metric
 import GroupApproximation.Taut.Model.Polar

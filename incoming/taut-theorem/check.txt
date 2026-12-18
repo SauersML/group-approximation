@@ -1,6 +1,0 @@
-# taut-theorem, 2026-12-17T22:00Z: Rigidity of couplings of cocompact lattices: statements of the two theorems, the chart, the two sides of a coupling
-GroupApproximation.Taut.Frame.Chart GroupApproximation.Taut.chart_smul GroupApproximation.Taut.contDiff_val_chart
-GroupApproximation.Taut.Frame.Sides GroupApproximation.Taut.IsCoupling.exists_isSideDomain
-GroupApproximation.Taut.Frame.Two GroupApproximation.Taut.theoremTwo_of_theoremOne
-GroupApproximation.Taut.Frame.Interface
-GroupApproximation.Taut.Model.Hyp GroupApproximation.Taut.hypSpaceExists
