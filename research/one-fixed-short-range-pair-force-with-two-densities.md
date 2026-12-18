@@ -80,7 +80,21 @@ So (G) cannot be asked for every pair of directions. But the force does not pref
 
 For the flat edge the best seams found cost 0.81, 0.88, 0.95, 1.02, 1.05, 1.10, 0.99 at 7.6, 9.0, 10.9, 13.9, 19.1, 23.4, 30 degrees. Below 7 degrees the calculation gave no usable value, because the thin crystals turned into line. With 0.81 for all smaller angles the average is 0.97, below 1.071. A better seam would only lower these numbers.
 
-This is a calculation and no proof. Not covered: ragged seams, curved surfaces, pieces `V` that contain seams themselves, `d = 3`. Missing for a proof: (G') for *all* pieces of low energy, and the induction over sizes with `1/β` as the small number.
+*Three dimensions.* Face-centred cubic Lennard-Jones crystals, cutoff 2.7, positions relaxed. The cheapest free surface among eleven faces is (111), with 2.331 per area. It was put on crystals cut along the faces below, 60 to 100 starts per seam. Both crystals were stretched by at most 1 percent to a common cell.
+
+| outer face | seam / free (111) surface |
+|---|---|
+| (111), turned by 13, 22, 28 degrees | 0.33 to 0.36 |
+| (100) | 0.44 to 0.49 |
+| (331) | 0.78 to 0.88 |
+| (110) | 0.80 to 0.83 |
+| (311), (211), (221) | 0.84 to 0.89 |
+| (310) | 0.89 |
+| (210), (320), (531) | 0.95 to 0.97 |
+
+Here (G) holds for all 29 seams tried, without averaging, but for the steepest faces only just. For (210) a longer cutoff of 3.2, thicker crystals and 300 starts gave 0.89 to 0.91.
+
+This is a calculation and no proof. Not covered: ragged seams, curved surfaces, pieces `V` that contain seams themselves, and in `d = 3` pieces `V` with other faces than (111). Missing for a proof: (G') for *all* pieces of low energy, and the induction over sizes with `1/β` as the small number.
 
 ## Attempts
 
