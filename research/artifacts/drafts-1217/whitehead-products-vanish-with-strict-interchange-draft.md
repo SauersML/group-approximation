@@ -6,7 +6,7 @@ AI proof. Two AI readers read an earlier version line by line, separately, and f
 Simpson conjecture*, arXiv:1807.02627; its theorems are used, not proved, here.
 
 **What is from whom.** The diagram `X` of section 2 and its loop are in print: Zhenyu Sun, *Counterexamples to homotopical pasting for positive polygraphs*, Zenodo 25218849, 15 December 2026, Theorem 1.2 and section 4.4 with Figure 1. We found them separately, on 17 December. The crossing itself, one dimension lower, is due to S. Forest and S. Mimram (*Describing free omega-categories*, LICS 2019) and
-S. Forest (arXiv:1903.00282, section 1.4). What this page adds is in sections 3 and 4: the loop is a Whitehead product, and strict composition in Henry's categories is composition in their spaces. Together this gives the consequence for Henry's Conjecture 6.4.1.
+S. Forest (arXiv:1903.00282, section 1.4); S. Henry printed it in 2018, with credit to Forest (arXiv:1711.00744v2, 2.5.3). What this page adds is in sections 3 and 4: the loop is a Whitehead product, and strict composition in Henry's categories is composition in their spaces. Together this gives the consequence for Henry's Conjecture 6.4.1.
 
 ## 1. The reason
 
@@ -132,7 +132,7 @@ The second conjecture in A.9 speaks of all such functors. It becomes empty. This
 ## 7. Sources and origin
 
 - *The conjecture:* C. Simpson 1998; the precise general form: S. Henry 2018.
-- *The crossing:* Forest and Mimram 2019, Forest 2019. Two 3-cells on the two diagonals can be composed in two orders, the results are different, and no exchange law joins them.
+- *The crossing:* Forest and Mimram 2019, Forest 2019; before that in Henry, arXiv:1711.00744v2 (2018), 2.5.3, with credit to Forest. Two 3-cells on the two diagonals can be composed in two orders, the results are different, and no exchange law joins them.
 - *The diagram one dimension higher, and its loop:* Sun 2026. A new direction joins the two orders in two ways, which gives a circle, and the strict category fills it. Sun concludes that gluing of cells is not preserved from strict to weak higher categories. T. Campion (arXiv:2311.00200, abstract) attributes the opposite expectation to Henry. So that answer is Sun's, not ours. In Sun's text we found
   no Whitehead product and no statement on Conjecture 6.4.1; weak units in dimension five are left open there.
 - *Earlier results of the same kind:* Eckmann and Hilton; J. Kock (section 6); E. Cheng and A. Corner, *A higher-order Eckmann-Hilton argument*, arXiv:2606.12357, where three compatible monoidal structures force a braiding to be a symmetry.

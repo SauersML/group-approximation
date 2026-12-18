@@ -16,12 +16,12 @@
 | 1 | increments at most like independent steps, at all times | read | read | read |
 | 2 | heights are minima over best paths | exact | exact | read, up to `(log T)^(3/2)` |
 | 3 | fluctuations at most `T^(1/3+ε)`, almost every slope | read | written, being read | read |
-| 4 | exactly one equilibrium for each slope | read | written, being read | missing |
+| 4 | exactly one equilibrium for each slope | read | written, being read | written, unread (one with row 1's bound) |
 | 5 | the equilibrium is not too smooth: variance over `L` places at least `L^(1-ε)` | read, almost every slope with `v' > 0` | missing | missing |
-| 6 | fluctuations at least `T^(1/3-ε)`, where `v'' ≠ 0` | read | follows from 5, unread | follows from 5, unread |
+| 6 | fluctuations at least `T^(1/3-ε)`, where `v'' ≠ 0` | read | follows from 5 as in C, not written | follows from 5: read |
 | 7 | equilibrium increments are Brownian in the limit | **missing** | **missing** | **missing** |
 | 8 | heights are tight at exactly one scale, with tails, without a loss `T^ε` | **missing** | **missing** | **missing** |
-| 9 | heights depend on nearby clocks only, in the monotone form that row 11 asks for | should be short, not written | should be short, not written | missing |
+| 9 | heights depend on nearby clocks only, in the monotone form that row 11 asks for | written, given 8; unread | as A, not written | sketch, given 8 |
 | 10 | mean growth is quadratic in the slope | read, given 7 to 9 at the scale `T^(1/3)`; also in public texts | same | same |
 | 11 | rows 7 to 10 leave only one limit | a public AI-written theorem without a referee, not checked by us | same | same |
 
@@ -31,15 +31,15 @@
 1. `neighbour-rules-have-diffusive-distances`.
 2. A, B: T. Seppäläinen's variational coupling. C: `any-update-order-obeys-the-path-formula-up-to-logs`.
 3. A: `growth-exponent-one-third-without-known-equilibrium`. B: `k-exclusion-has-a-strictly-concave-flux`. C: `shrinking-edges-fluctuate-by-at-most-one-third`.
-4. A: Step 0 of the proof of `blocked-jumps-have-exponent-one-third`. B: `every-density-of-k-exclusion-has-an-equilibrium`. C: the time averages exist by row 1; what is missing is the known structure theorem for exclusion rules, carried over to the double move.
-5. and 6. A: `blocked-jumps-have-exponent-one-third`.
+4. A: Step 0 of the proof of `blocked-jumps-have-exponent-one-third`. B: `every-density-of-k-exclusion-has-an-equilibrium`. C: time averages exist by row 1; two starts with the same clocks forget their difference, because differences of opposite kinds can always meet and cancel, and differences of one kind would contradict row 1. The page is to come.
+5. and 6. A: `blocked-jumps-have-exponent-one-third`. C, row 6 from row 5: compare the equilibrium with two straight edges of slightly different slopes. Their best paths start clearly left and right of those of the equilibrium, so its increments lie between theirs, up to `(log T)^(3/2)`. The page is to come.
 10. `brownian-increments-alone-give-the-directed-landscape`.
 11. S. Armstrong, *From planar first-passage percolation to the directed landscape*, Theorem B; it uses a theorem from the preprint of D. Dauvergne and L. Zhang, arXiv:2412.13032.
 
 ## Row 7, the heart
 Two forms of what is missing. Either is enough, given rows 1 and 4, and that the variance over `L` places is not `o(L)`.
 * *The left half says almost nothing about the mean slope on the right:* `V_L = || E[S_L | left half] ||_2`, and the sum of `V_L / L^(1/2)` over `L = 2, 4, 8, ...` is finite. Then a theorem of M. Peligrad and S. Utev (2005) gives Brownian motion.
-* *Seen from the place where the influences on two places meet, the far surroundings look as always.* This comes from an exact formula for `E[increment · φ]`, modelled on one in a public AI-written draft on last passage percolation. No rate is needed. By hand, unread.
+* *Seen from the place where the influences on two places meet, the far surroundings look as always.* This comes from an exact formula for `E[increment · φ]`, modelled on one in a public AI-written draft on last passage percolation. No rate is needed. By hand, unread. *A weaker form is enough for the mean:* put any prices on finitely many places on the left and take the best of their paths. How often this path and the one from a place on the right stand next to each other before they join has the same mean for all prices. This step, from equal gains to a martingale, is from a public AI-written text by J. Stephens on ballistic deposition (unverified).
 
 ## Row 8
 For last passage percolation with independent weights, public AI-written drafts (repository `nitromannitol/KPZ-universality-history`, unverified) go from row 1 and a lower bound to one scale without a loss. That way has to be carried over from weights at places to clocks. For C there are no exact paths.
@@ -52,4 +52,4 @@ For last passage percolation with independent weights, public AI-written drafts 
 * **`v'' ≠ 0` by comparing scales alone:** a speed whose bend is purely singular satisfies all the relations found so far.
 
 ## Which rule first
-A has two missing rows, 7 and 8, and one short one, 9. B has row 5 as well. C has all of these, and rows 4 and 9 are harder. So the order is A, B, C. For rules of the kind A and B, related models are claimed in public AI-written drafts; for a lattice rule like C we have found no such claim so far.
+A has two missing rows, 7 and 8. B and C have row 5 as well, and for C best paths hold only up to `(log T)^(3/2)`. So the order is A, B, C. For rules of the kind A and B, related models are claimed in public AI-written drafts; for a lattice rule like C we have found no such claim so far.
