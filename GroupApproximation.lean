@@ -7941,6 +7941,11 @@ import GroupApproximation.Taut.Boundary.Main
 import GroupApproximation.Taut.Boundary.Maps
 import GroupApproximation.Taut.Boundary.OneGroup
 import GroupApproximation.Taut.Boundary.Pairs
+import GroupApproximation.Taut.Boundary.PlaneAxis
+import GroupApproximation.Taut.Boundary.PlaneHyp
+import GroupApproximation.Taut.Boundary.PlaneIsom
+import GroupApproximation.Taut.Boundary.PlaneMetric
+import GroupApproximation.Taut.Boundary.PlaneRays
 import GroupApproximation.Taut.Boundary.Statement
 import GroupApproximation.Taut.Cayley.Average
 import GroupApproximation.Taut.Cayley.Exist
