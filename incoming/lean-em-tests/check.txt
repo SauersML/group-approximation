@@ -1,2 +1,2 @@
-# lean-em-tests, 2026-12-18T03:35Z: Tests for the definitions in the statement on S. Henry's conjecture: atoms, horns, fibrant objects
+# lean-em-tests, 2026-12-18T03:39Z: Tests for the definitions in the statement on S. Henry's conjecture: atoms, horns, fibrant objects
 GroupApproximation.StrictCat.Poly.ConjectureTests GeneralSimpson.isCell_atom GeneralSimpson.anodyne_horn GeneralSimpson.fibrant_EM GeneralSimpson.fibrant_iff_kan GeneralSimpson.isQuillenEquivalence_id

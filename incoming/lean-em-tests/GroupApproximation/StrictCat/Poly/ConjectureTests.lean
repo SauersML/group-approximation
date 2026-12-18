@@ -7,19 +7,20 @@ import Mathlib.Data.Fin.VecNotation
 /-!
 # Tests for the definitions in the statement of Henry's Conjecture 6.4.1
 
-Each test would fail for a wrong definition.
+Each test excludes some wrong definitions.
 
 * *Orientals.* The atom of the edge `01` goes from the vertex `0` to the vertex `1`. The atom of the
   triangle goes from the edge `02` to the edges `01` and `12`, which is R. Street's direction. The
   atoms of all faces satisfy `IsCell`, in every dimension; the table of the edge with its two halves
   exchanged doesn't.
-* *Polygraphs.* The empty category is a polygraph without generators. A category that has an arrow,
-  but no generators, is not a polygraph.
+* *Polygraphs.* The empty category is a polygraph without generators. A category that has two
+  arrows of dimension 0, but no generators, is not a polygraph.
 * *Maps.* Identities of fibrant objects are acyclic fibrations, and the identity functor is a
   Quillen equivalence.
-* *Anodyne maps and fibrant objects.* The horns of the orientals are included by anodyne maps. The
-  polygraph of the category with one arrow for each element of an abelian group is fibrant. The
-  fibrant semi-simplicial sets are the Kan complexes. These three are theorems of the library.
+* *Anodyne maps and fibrant objects.* The horns of the orientals are included by anodyne maps. For
+  an abelian group `A` the polygraph of the following category is fibrant: one arrow in each
+  dimension below `n`, and one for each element of `A` in each dimension from `n` on. The fibrant
+  semi-simplicial sets are the Kan complexes. These three are theorems of the library.
 -/
 
 set_option autoImplicit false
@@ -107,7 +108,7 @@ theorem emptyCat_isPolygraph : emptyCat.IsPolygraph fun _ => False := fun _ _ _ 
     fun _ x => x.1.elim⟩, ⟨fun x => x.1.elim, fun x => x.1.elim⟩,
     fun _ _ => NUCat.HomBelow.ext (funext fun x => x.1.elim)⟩
 
-/-- **A category with an arrow of dimension 0 is no polygraph without generators**: there would be
+/-- **A category with two arrows of dimension 0 is no polygraph without generators**: there would be
 only one functor on its arrows of dimension 0, but there is one for each arrow of dimension 0 of the
 target. Here the target is the category itself, and it has two such arrows. -/
 theorem not_isPolygraph_of_two {X : NUCat.{0}} {a b : X.carrier} (ha : X.str.HasDim 0 a)
@@ -171,23 +172,25 @@ theorem anodyne_ofLib {L M : Simpson.Polygraph.{0}} (i : L ⟶ M) {n : ℕ} {x t
   ⟨n, x, t, (Polygraph.anodyne_toLib_iff (Polygraph.ofLib.map i) n x t).1 hi⟩
 
 /-- **The horns are anodyne.** The part of the oriental of dimension `n + 1` that belongs to the
-horn of the vertex `k` is included by a generating anodyne map. The two generators that are added
-are the facet opposite to `k` and the top cell, and this facet occurs once in one end of the top
-cell. -/
+horn of the vertex `k` is included by a generating anodyne map. By `Simpson.SSSet.anodyne_partHom`
+the two generators that are added are the facet opposite to `k` and the top cell, and this facet
+occurs once in one end of the top cell. -/
 theorem anodyne_horn {n : ℕ} (k : Fin (n + 2)) :
     Polygraph.modelData.anodyne (Polygraph.ofLib.map
       (Simpson.SSSet.partHom (Simpson.SSSet.avoiding (n + 1) {i | i ≠ k}))) :=
   anodyne_ofLib _ (Simpson.SSSet.anodyne_partHom k)
 
-/-- **A fibrant polygraph**: the one of the category that has one arrow in each dimension below `n`
-and one arrow for each element of `A` in each dimension from `n` on. -/
+/-- **A fibrant polygraph**: the polygraph `ofCat` of the category that has one arrow in each
+dimension below `n` and one arrow for each element of `A` in each dimension from `n` on. This
+polygraph has one generator for each pair of ends and each arrow of the category between their
+images. -/
 theorem fibrant_EM (A : Type) [AddCommGroup A] (n : ℕ) :
     Polygraph.modelData.Fibrant
       (Polygraph.ofLib.obj (Simpson.Polygraph.ofCat (Simpson.EM A n))) :=
   Polygraph.fibrant_ofLib (Simpson.Polygraph.fibrant_ofCat_EM A n)
 
 /-- **The fibrant semi-simplicial sets are the Kan complexes.** The library defines them with its
-own horns. -/
+own horns; both definitions of a horn agree by `SSSet.horn_eq`. -/
 theorem fibrant_iff_kan (X : SSSet) : SSSet.modelData.Fibrant X ↔ Simpson.SSSet.Kan X :=
   SSSet.fibrant_iff_kan
 
