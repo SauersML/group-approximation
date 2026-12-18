@@ -16,10 +16,14 @@ second one has symmetric jumps in addition.
 * `LimitFromOneHeight`: the same for a family with a parameter `c ≥ 0`, in the form of the
   hypothesis `Squeeze.ExclusionLimit` for one time.
 
-Both are implications.  In the application to exclusion processes the two inputs are theorems of the
-literature that are not proved here: the limit of the totally asymmetric process, and the law of one
-height for the others.  For the latter see A. Aggarwal, *Current fluctuations of the stationary ASEP
-and six-vertex model*, Duke Math. J. 167 (2018), Theorem 1.4.
+Both are implications.  In the application to exclusion processes three of their hypotheses are
+theorems of the literature that are not proved here:
+
+* the limit of the totally asymmetric process;
+* the law of one height for the others: A. Aggarwal, *Current fluctuations of the stationary ASEP
+  and six-vertex model*, Duke Math. J. 167 (2018), Theorem 1.4;
+* bounded second moments: M. Balázs, T. Seppäläinen, *Order of current variance and diffusivity in
+  the asymmetric simple exclusion process*, Ann. of Math. 171 (2010), Corollary 2.3.
 -/
 
 set_option autoImplicit false
@@ -64,7 +68,8 @@ def JointFromOneHeight : Prop :=
 /-- **The same for a parameter `c ≥ 0`**, with heights on the scale `T ^ (1/3)`.  In the application
 `law c T` belongs to the exclusion process with rates `1 + c` and `c` in equilibrium.  If the joint
 law converges for `c = 0`, and the law of every single difference of heights has the same limit for
-all `c ≥ 0`, then the hypothesis `Squeeze.ExclusionLimit` holds for the start and one later time. -/
+all `c ≥ 0`, then the hypothesis `Squeeze.ExclusionLimit` holds for the start and one later time.
+The bound on the second moments, which is part of `ExclusionLimit`, is assumed here. -/
 def LimitFromOneHeight : Prop :=
   ∀ ⦃S : Type⦄ [Fintype S] ⦃law : ℝ → ℝ → ProbabilityMeasure (Heights S)⦄
     ⦃ν : ProbabilityMeasure (Heights S)⦄ ⦃s₀ : S⦄,

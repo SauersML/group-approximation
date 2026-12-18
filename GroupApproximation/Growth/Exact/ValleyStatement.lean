@@ -15,14 +15,17 @@ Let `u` be a function of the heights.  `Valley c u` consists of two families of 
 * `mixed_nonneg`: for two sites that are not neighbours and that can both move, the mixed second
   difference of `u` is nonnegative.  So the influence of a site on `u` grows if other heights grow,
   that is, if the surroundings look more like a valley.
-* `skew_nonneg`: the influence of a site between two high neighbours, times `1 + c`, is at least its
-  influence between two low neighbours, times `c`.
+* `skew_nonneg`: let the two sites at distance two from a site have the same height `b`.  The
+  influence of the site if both its neighbours have the height `b + 1`, times `1 + c`, is at least
+  its influence if both have the height `b - 1`, times `c`.
 
-`StaysValley`: the process keeps both families together, for every `c ≥ 0`.  Neither family would
+`StaysValley`: the process in which finitely many sites move keeps both families together, for every
+`c ≥ 0` and every function that does not grow too fast (`Tame`).  Neither family would
 stay by itself.  `MeanHeightValley`: so the mean height at a fixed site after a fixed time satisfies
 both, as a function of the start.
 
-For `c = 0` the first family says that a minimum is a supermodular function.
+For `c = 0` and steps `±1` the height after some time is a minimum of heights of the start plus
+constants, and the first family says that such a minimum is supermodular.
 -/
 
 set_option autoImplicit false
@@ -73,7 +76,8 @@ structure Valley (c : ℝ) (u : (V → ℤ) → ℝ) : Prop where
   skew_nonneg : ∀ ⦃h : V → ℤ⦄ ⦃w : V⦄ ⦃b : ℤ⦄, h (w - 1 - 1) = b → h (w + 1 + 1) = b →
     0 ≤ skew c h w 1 b u
 
-/-- There are at least seven sites, or infinitely many. -/
+/-- None of the numbers `1, ..., 6` is zero in `V`.  For the integers modulo `N` this says that
+there are at least seven sites, and for the integers it is true. -/
 def Long (V : Type*) [CommRing V] : Prop :=
   ∀ k : ℕ, 0 < k → k < 7 → (k : V) ≠ 0
 

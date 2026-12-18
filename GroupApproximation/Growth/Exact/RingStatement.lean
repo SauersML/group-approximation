@@ -12,8 +12,8 @@ starts in equilibrium: all closed paths with the height `0` at the site `0` are 
 
 `RingSpread`: this second moment is at least as large for the parameter `c` as for the parameter
 `0`, at every site, and the sum of the differences over **all** sites is at most `4 * c * T`, for
-every length `N` of the ring.  Both hold for every `k`, so the means of `h_T(x) - h_0(0)` are the
-same for all asymmetries.
+every length `N ≥ 7` of the ring.  Both hold for every `k`, so the means of `h_T(x) - h_0(0)` are
+the same for all asymmetries.
 -/
 
 set_option autoImplicit false

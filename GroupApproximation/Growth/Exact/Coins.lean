@@ -11,7 +11,7 @@ up with the probability `p k`, all steps independent.
   direction may depend on the step.
 * `coin_indep`: if every step is seen by at most one of the two functions, there is equality.
 * `sum_influence_le`: let `w` grow with every step up, by at most `2`, and let a second step up add
-  less than the first one.
+  at most as much as the first one.
   Look at the pair of the steps `j` and `j + 1`, with steps of probability `p` before it and of
   probability `q ≤ p` after it.  The mean difference between "up, down" and "down, up" at this pair,
   summed over all `j`, is at most `2`.  Here the law of the other steps depends on `j`.

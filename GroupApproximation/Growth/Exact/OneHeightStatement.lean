@@ -10,8 +10,9 @@ height of the site `z` at the time `T` above the height of the site `x` at the s
 
 * `BoxOrder`: if `ψ` is convex, then the mean of `ψ Y` is at least as large for the parameter `c` as
   for the parameter `0`.  This is said for functions that are zero far to the right and linear far
-  to the left (`Bowl`), in every box.  It is the order between the rules (`Falls`) for the two
-  indicators that the first height is at least `r` and the second one at least `t`.
+  to the left (`Bowl`, which asks a little less than convexity), in every box.  It is the order
+  between the rules (`Falls`) for the two indicators that the first height is at least `r` and the
+  second one at least `t`.
 * `OneHeight`: let `φ` be zero outside a bounded set, with second differences at most `B`.  Then the
   means of `φ Y` for the asymmetries `c` and `0` differ by at most `B / 4` times the difference of
   the second moments of `Y`.  Because `B / 4` times the square plus or minus `φ` is convex.

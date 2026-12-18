@@ -8,7 +8,7 @@ import GroupApproximation.Growth.Variance.Mix
 The *window* of size `M` is the exclusion process with moves at the sites `-M < y < M` only, all
 other heights stay.  A growth rule `R` *shows* this window through `v` (`Shows`) if some of its
 clocks do the same to the heights `v ω y`, `-M < y < M`, and all other clocks do not change them.
-Rings of any length, boxes with any ends and the whole line do so.
+Rings longer than twice the window and boxes larger than the window, with any ends, do so.
 
 `exists_window`: the mean of a function of the height at `x` after the time `t` is then the same as
 in the window, up to `ε`, if the window is large enough.  How large depends on the growth of the

@@ -7,8 +7,8 @@ The box has the sites `-N, ..., N`.  A function `u` of the heights is `Inside N`
 on the heights in the box.  The end `e` has one neighbour `e + d` in the box, `d = 1` or `d = -1`.
 It is set to the height of `e + d` plus one at the rate `(1 + c) * s`, and to this height minus one
 at the rate `c * (1 - s)`, with a number `s` between `0` and `1`.  For `s = 1 / 2` it moves like a
-site whose two neighbours are both `e + d`.  In equilibrium the step at the end is independent of
-the others, and `s` is the probability that it goes up.
+site whose two neighbours are both `e + d`, at half the rates.  In equilibrium the step at the end
+is independent of the others, and `s` is the probability that it goes up.
 
 `Valley.edge`: this move keeps both families of `Valley c`, for functions inside the box.  The
 heights beyond the end are free, so in the inequalities for the end itself they can be chosen as

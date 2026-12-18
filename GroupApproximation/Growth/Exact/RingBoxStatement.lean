@@ -12,9 +12,9 @@ the height of the site `x` at the start.
 
 * `RingBox`: the mean of a function `f` of this number is almost the same on every long ring of even
   length and in every large box.  The function may grow exponentially.
-* `LineLimit`: so in large boxes this mean has a limit, `lineMean c T x z f`.  It is the mean for
-  the process on the whole line.  It does not depend on the parameter `m` of the box, and long rings
-  have the same limit.
+* `LineLimit`: so in large boxes this mean has a limit, `lineMean c T x z f`.  It stands for the
+  process on the whole line, which is not constructed here.  It does not depend on the parameter `m`
+  of the box, and long rings have the same limit.
 * `LinePoint`: what is known on rings about second moments (`RingSpread`, `RingPoint`) holds in the
   limit.  The mean of `h_T(z) - h_0(x)` is the same for all asymmetries.  The mean of
   `(h_T(z) - h_0(x) - k) ^ 2` for the parameter `c` is at least that for the parameter `0`.  Its

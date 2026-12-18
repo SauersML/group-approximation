@@ -13,8 +13,9 @@ first by at most a constant times what one sees by looking at one height of the 
 height of the end at a time.
 
 * `OnePointBound`: this bound, for a fixed time, with an explicit constant.
-* `OnePointDecides`: if the one-point differences tend to zero, the joint laws become equal.
-* `LargeRateDecides`: a quantity that falls in the asymmetry parameter `c` and has the same limit
+* `OnePointDecides`: if the one-point differences for a number `K` tend to zero, then the means of
+  `f (start) * g (end)` become equal for all Lipschitz `f` and `g` that are zero outside `(-K, K)`.
+* `LargeRateDecides`: a quantity that falls in the parameter `c` and has the same limit
   for `c = 0` and along some `c T → ∞` has this limit for every fixed `c`.
 
 So for a start in equilibrium the limit of the exclusion process with any fixed asymmetry follows
@@ -84,7 +85,9 @@ def OnePointBound : Prop :=
       |∫ p, f p.1 * g p.2 ∂ρ₀ - ∫ p, f p.1 * g p.2 ∂ρ₁| ≤
         4 * K ^ 2 * L * M * onePoint K a ρ₀ ρ₁
 
-/-- **If the one-point functions agree in the limit, so do the joint laws.** -/
+/-- **If the one-point functions agree in the limit, so do the means of `f (start) * g (end)`**, for
+all Lipschitz `f` and `g` that are zero outside `(-K, K)`, with the number `K` of the one-point
+functions. -/
 def OnePointDecides : Prop :=
   ∀ ⦃α ι κ : Type⦄ [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ] ⦃l : Filter α⦄ ⦃K L M : ℝ⦄
     ⦃a : α → (ι → ℝ) × (κ → ℝ) → ℝ⦄ ⦃ρ₀ ρ₁ : α → Measure ((ι → ℝ) × (κ → ℝ))⦄
