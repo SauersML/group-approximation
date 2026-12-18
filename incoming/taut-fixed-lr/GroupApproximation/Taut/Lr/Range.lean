@@ -21,7 +21,8 @@ noncomputable section
 
 namespace GroupApproximation.Taut.Lr
 
-/-- The bound for the exponent `r` in the theorem on fixed points in `L ^ r`. -/
+/-- The bound for the exponent `r` in the theorem on fixed points in `L ^ r`. It is not claimed that
+this bound is the best one. -/
 def rStar (n : ℕ) : ℝ :=
   2 + 2 * ((4 * n - 1) * (n + 1) + (2 * n + 1) * √((n + 1) * (5 * n + 1))) / (n + 2) ^ 2
 

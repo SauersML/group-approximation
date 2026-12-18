@@ -213,7 +213,8 @@ theorem continuous_integral [Fact (1 ≤ ENNReal.ofReal r)] (hr : 1 ≤ r) :
     Continuous fun u : Lp E (ENNReal.ofReal r) μ => ∫ y, f (u y) ∂μ := by
   refine continuous_iff_continuousAt.2 fun u => continuousAt_of_locally_lipschitz one_pos
     (C * (2 ^ r * ((‖u‖ + 1) ^ r + (‖u‖ + 1) ^ r) + 1)) fun v hv => ?_
-  rw [dist_eq_norm] at hv ⊢
+  rw [dist_eq_norm] at hv
+  rw [dist_eq_norm, dist_eq_norm, Real.norm_eq_abs]
   have h : ‖v‖ ≤ ‖u‖ + 1 := by
     have h1 := norm_add_le (v - u) u
     rw [sub_add_cancel] at h1

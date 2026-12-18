@@ -1,6 +1,7 @@
-# taut-fixed-lr, 2026-12-18T09:26Z: Rigidity: fixed points on L^r beyond r = 4, with all steps
+# taut-fixed-lr, 2026-12-18T09:42Z: Rigidity: fixed points on L^r beyond r = 4, with all steps
 GroupApproximation.Taut.Lr.Range GroupApproximation.Taut.Lr.sq_lt_of_lt_rStar
 GroupApproximation.Taut.Lr.Weighted GroupApproximation.Taut.Lr.exists_weighted_le
+GroupApproximation.Taut.Lr.PlaneWeighted GroupApproximation.Taut.Lr.Nine.exists_weighted_le
 GroupApproximation.Taut.Lr.Functional GroupApproximation.Taut.Lr.IsGrowth.hasDerivAt_integral
 GroupApproximation.Taut.Lr.Weight GroupApproximation.Taut.Lr.isGrowth_weight
 GroupApproximation.Taut.Lr.Contract GroupApproximation.Taut.Lr.exists_contraction

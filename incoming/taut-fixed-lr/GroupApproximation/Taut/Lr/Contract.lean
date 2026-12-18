@@ -1,5 +1,6 @@
 import GroupApproximation.Kazhdan.Kazhdan
 import GroupApproximation.Taut.Lr.Average
+import Mathlib.MeasureTheory.Function.L2Space
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -85,7 +86,6 @@ theorem overlap_pos (hp : Continuous p) (hc : HasCompactSupport p) (h0 : ∀ g, 
     (h1 : 0 < p 1) {x : G} (hx : 0 < p x) : 0 < overlap μ p x := by
   refine (continuous_min hp x).integral_pos_of_hasCompactSupport_nonneg_nonzero
     (hasCompactSupport_min hc h0 x) (fun k => le_min (h0 _) (h0 _)) (x := x) ?_
-  change min (p x) (p (x⁻¹ * x)) ≠ 0
   rw [inv_mul_cancel]
   exact (lt_min hx h1).ne'
 
@@ -126,6 +126,8 @@ theorem variance_eq (hp : Continuous p) (hc : HasCompactSupport p) (hp1 : ∫ k,
     (integrable_conv hp hc hΦ g).const_inner a
   have i3 : Integrable (fun k => p k * ‖a‖ ^ 2) μ :=
     (hp.integrable_of_hasCompactSupport hc).mul_const _
+  have i4 : Integrable (fun k => p k * ‖Φ (g * k)‖ ^ 2 - 2 * ⟪a, p k • Φ (g * k)⟫) μ :=
+    i1.sub (i2.const_mul 2)
   have h1 : ∫ k, ⟪a, p k • Φ (g * k)⟫ ∂μ = ‖a‖ ^ 2 := by
     rw [integral_inner (integrable_conv hp hc hΦ g) a, ← real_inner_self_eq_norm_sq]
     exact congrArg (fun b : E => ⟪a, b⟫) ha.symm
@@ -136,7 +138,7 @@ theorem variance_eq (hp : Continuous p) (hc : HasCompactSupport p) (hp1 : ∫ k,
       p k * ‖Φ (g * k)‖ ^ 2 - 2 * ⟪a, p k • Φ (g * k)⟫ + p k * ‖a‖ ^ 2
     rw [← ha, norm_sub_sq_real, real_inner_smul_right, real_inner_comm a]
     ring
-  rw [h2, integral_add (i1.sub (i2.const_mul 2)) i3, integral_sub i1 (i2.const_mul 2),
+  rw [h2, integral_add i4 i3, integral_sub i1 (i2.const_mul 2),
     integral_const_mul, h1, integral_mul_const, hp1, ← ha]
   change ∫ k, p k * ‖Φ (g * k)‖ ^ 2 ∂μ - 2 * ‖a‖ ^ 2 + 1 * ‖a‖ ^ 2 =
     ∫ k, p k * ‖Φ (g * k)‖ ^ 2 ∂μ - ‖a‖ ^ 2

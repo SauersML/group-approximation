@@ -391,7 +391,7 @@ theorem tendsto_meetsWell (hp : 0 < p) (hpK : p < K) (δ : ℝ) (l : ℤ) (N t Q
         have h2 : ω ∉ {ω | MeetsWell K p δ ω l N t Q} := h
         have h3 : ω ∉ {ω | MeetsWell K p δ ω l N t Q ∧
             MeetsWell K p δ (hush (B R) ω) l N t Q} := fun h4 ↦ h h4.1
-        rw [Set.indicator_of_notMem h2, Set.indicator_of_notMem h3]
+        exact (Set.indicator_of_notMem h2 _).trans (Set.indicator_of_notMem h3 _).symm
   rw [integral_indicator_one m1] at h1
   simp only [integral_indicator_one (m2 _)] at h1
   exact h1

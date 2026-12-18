@@ -3,8 +3,8 @@ import GroupApproximation.KExclusion.Whole.Statement
 /-!
 # The flux in Seppäläinen's paper: definition, and the statement that it is our flux
 
-This file contains definitions only.  `SameFlux` is the statement.  Whether it is proved is not said
-here.
+This file contains definitions only.  `SameFlux` and `PaperFluxStrictlyConcave` are statements, for
+every whole number `K ≥ 1`.  Whether they are proved is not said here.
 
 `KExclusion/Whole/Statement` defines the flux by the crossings from evenly spread starts.  The paper
 with the question defines it in another way: T. Seppäläinen, "Second class particles as microscopic
@@ -21,6 +21,7 @@ Here `D_i` are independent Poisson processes with rate one; at each epoch of `D_
 place `i` to the place `i + 1` is attempted (Section 2.1).  So `D_i` is the clock of the bond `i`.
 
 *The function `g`* (Section 5, formula (5.2)).  "The following statements all hold almost surely:
+[...]
 
 `lim (1/n) ξ^{[nr]}([nx], nt) = t g(x/t)` for all `x, r ∈ ℝ` and `t > 0`",
 
@@ -35,7 +36,13 @@ the infimum of `g(x) + x ρ` over all real `x`.
 function `g` with (5.2); (2.8) holds with our flux in the place of `f`; and on `[0, K]` our flux is
 the conjugate of `g`.
 
-*What is not stated.*  By Theorem 1 of the paper the same `f` stands in the equation for the density
+`PaperFluxStrictlyConcave` speaks about the `f` of the paper alone (`IsPaperFlux`), without our
+flux: there is such a function, and every such function is strictly concave on `[0, K]`.  That there
+is only one such function on `[0, K]` follows from `SameFlux`.  For `2 ≤ K < ∞` the paper expects
+strict concavity (after (2.6)) and leaves it open (Section 2.3.4).
+
+*What is not stated.*  The case without a bound on the number of particles at a place, `K = ∞`, is
+not treated.  By Theorem 1 of the paper the same `f` stands in the equation for the density
 on large scales.  That is a theorem of the paper about its `f`, not its definition, and it is not
 part of this statement.
 -/
@@ -77,14 +84,23 @@ def IsShape (K : ℕ) (g : ℝ → ℝ) : Prop :=
 
 /-! ### The flux of the paper -/
 
-/-- The conjugate of `g`. -/
-noncomputable def conjugate (g : ℝ → ℝ) (ρ : ℝ) : ℝ :=
-  ⨅ x : ℝ, (g x + x * ρ)
+/-- `f` is the conjugate of `g` on `[0, K]`: `f ρ` is the infimum of `g x + x * ρ` over all
+real `x`. -/
+def IsConjugate (K : ℕ) (g f : ℝ → ℝ) : Prop :=
+  ∀ ρ ∈ Icc (0 : ℝ) K, IsGLB (range fun x : ℝ ↦ g x + x * ρ) (f ρ)
+
+/-- `f` is the flux of the paper, on `[0, K]`: the conjugate of a function `g` with (5.2). -/
+def IsPaperFlux (K : ℕ) (f : ℝ → ℝ) : Prop :=
+  ∃ g : ℝ → ℝ, IsShape K g ∧ IsConjugate K g f
 
 /-- **Our flux is the flux of the paper.** -/
 def SameFlux : Prop :=
   ∀ K : ℕ, 1 ≤ K → WedgesExist K ∧ ∃ g : ℝ → ℝ, IsShape K g ∧ (∀ g', IsShape K g' → g' = g) ∧
-    (∀ x, IsLUB ((fun ρ ↦ flux K ρ - x * ρ) '' Icc (0 : ℝ) K) (g x)) ∧
-      ∀ ρ ∈ Icc (0 : ℝ) K, flux K ρ = conjugate g ρ
+    (∀ x, IsLUB ((fun ρ ↦ flux K ρ - x * ρ) '' Icc (0 : ℝ) K) (g x)) ∧ IsConjugate K g (flux K)
+
+/-- **The flux of the paper is strictly concave.** -/
+def PaperFluxStrictlyConcave : Prop :=
+  ∀ K : ℕ, 1 ≤ K → (∃ f, IsPaperFlux K f) ∧
+    ∀ f, IsPaperFlux K f → StrictConcaveOn ℝ (Icc (0 : ℝ) K) f
 
 end GroupApproximation.KExclusion.Whole

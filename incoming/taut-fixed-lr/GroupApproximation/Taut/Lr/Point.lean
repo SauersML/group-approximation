@@ -24,9 +24,8 @@ open Kazhdan
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {n : ℕ}
 
-variable (n H) in
 /-- Families of vectors with one index for each real direction of `ℍ ^ n`. -/
-abbrev Vec : Type _ := PiLp 2 fun _ : Fin n × Fin 4 => H
+abbrev Vec (n : ℕ) (H : Type*) : Type _ := PiLp 2 fun _ : Fin n × Fin 4 => H
 
 /-- The first derivatives as one vector. -/
 def gradVec (B : Fin n → ℍ[ℝ] →ₗ[ℝ] H) : Vec n H := WithLp.toLp 2 fun k => B k.1 (qu k.2)

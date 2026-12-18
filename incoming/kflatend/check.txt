@@ -1,0 +1,4 @@
+# kflatend, 2026-12-18T09:42Z: K-exclusion: best ways to a flat end are cheap from the start, on top of Flat
+GroupApproximation.KExclusion.Price.Flat GroupApproximation.KExclusion.Price.exists_best
+GroupApproximation.KExclusion.Price.Onward GroupApproximation.KExclusion.Price.cheapStarts GroupApproximation.KExclusion.Price.CheapStarts.shortWays
+GroupApproximation.KExclusion.Price.FlatEnd GroupApproximation.KExclusion.Price.flatMoments GroupApproximation.KExclusion.Price.cheapStarts_nat

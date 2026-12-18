@@ -109,7 +109,7 @@ theorem pack_ae [Fact (1 ≤ p)] (e e' : K → Lp H p m) :
       ∀ k, b k = ((ContinuousLinearMap.inr ℝ _ _).comp (incl k)).compLpL p m (e' k) :=
     ⟨_, fun _ => rfl⟩
   have h0 : pack m p (e, e') = ∑ k, (a k + b k) := by
-    rw [pack, ContinuousLinearMap.sum_apply]
+    rw [pack, _root_.sum_apply]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [ha, hb]
     rfl

@@ -111,7 +111,7 @@ theorem meetsWellIn_unique {ω : Blocks} {j : ℕ} (h : MeetsWellIn K p δ ω l 
 /-! ### The fresh clocks are silent before the first meeting -/
 
 /-- The fresh clocks, from `Q` units of time before the unit number `k` until its end. -/
-def freshClocks (hi : ℤ) (m Q k : ℕ) : Finset (ℤ × ℕ) :=
+noncomputable def freshClocks (hi : ℤ) (m Q k : ℕ) : Finset (ℤ × ℕ) :=
   Finset.Ioc hi (hi + m) ×ˢ Finset.Ico (k - Q) (k + 1)
 
 theorem card_freshClocks_le (hi : ℤ) (m Q k : ℕ) :
@@ -308,6 +308,54 @@ theorem Gains.exists_lowest (hG : Gains K p δ m Q) (hp : 0 < p) (hJ : Handicapp
     rw [min_eq_left h5]
     exact lowest_add_one_le hy (by linarith)
 
+theorem integrable_min_blocks (hp : 0 < p) (hpK : p < K) (B : Set (ℤ × ℕ)) (N : ℕ) (l : ℤ)
+    (d : ℝ) : Integrable (fun ω ↦ min (flat K p (hush B (blocks ω)) 0 N 0)
+      (flat K p (hush B (blocks ω)) 0 N l + d)) law := by
+  have g1 := integrable_min_flat_hush hp hpK B N l d
+  rw [← map_blocks] at g1
+  exact g1.comp_measurable measurable_blocks
+
+theorem abs_le_abs_add {x v : ℝ} (h1 : x ≤ v) (h2 : -M ≤ x) (hM : 0 ≤ M) : |x| ≤ |v| + M :=
+  abs_le.2 ⟨by linarith [abs_nonneg v], by linarith [le_abs_self v]⟩
+
+/-- The lowest new price has a mean. -/
+theorem integrable_lowest_new (hp : 0 < p) (hpK : p < K) (h : lo ≤ hi + 1)
+    {L : ℝ × Bool → Clocks → List ↥(Icc lo (hi + m))} (hL : IsRecord (Icc lo (hi + m)) N L)
+    (hl : 0 ≤ l) (hlo : lo ≤ 0) (hhi : l ≤ hi) {d : ℝ} (hd : -(p * (l : ℝ)) < d)
+    (hd' : d ≤ (K - p) * (l : ℝ)) (hM : p * (l : ℝ) ≤ M) :
+    Integrable (fun ω ↦ lowest M ((fresh (K - p) p lo hi m).run (start (K - p) p l d m)
+      (listed L h ω N)).new) law := by
+  have g0 : 0 ≤ M := (mul_nonneg hp.le (Int.cast_nonneg hl)).trans hM
+  have g1 := integrable_min_blocks hp hpK (columns (Icc lo hi)) N l d
+  have g2 := measurable_lowest_listed M (K - p) p h hL (start (K - p) p l d m)
+  refine (g1.abs.add (integrable_const M)).mono' g2.aestronglyMeasurable ?_
+  filter_upwards [ae_recorded hL] with ω hω
+  have g3 := lowest_new_le hp hpK (segmented_listed (sub_pos.2 hpK).le hp.le h hω) hl hlo hhi hd
+    hd' hM
+  have g4 := abs_le_abs_add g3 (neg_le_lowest M _) g0
+  rw [Real.norm_eq_abs]
+  exact g4
+
+/-- While the fresh clocks are silent before the first meeting, the lowest price falls by one, for
+one of the handicaps. -/
+theorem Gains.exists_lowest_of_mem (hG : Gains K p δ m Q) (hp : 0 < p) (hpK : p < K)
+    (hJ : Handicapped K p l J c) (hl : 0 < l) (htN : t + Q ≤ N) (hlo : lo ≤ 0) (hhi : l ≤ hi)
+    (h : lo ≤ hi + 1) {L : ℝ × Bool → Clocks → List ↥(Icc lo (hi + m))} {ω : Clocks}
+    (hω : Recorded N L ω) (hM : p * (l : ℝ) + 1 ≤ M)
+    (hmem : blocks ω ∈ silentMeeting K p δ l N t Q lo hi m) :
+    ∃ j ∈ J, lowest M ((fresh (K - p) p lo hi m).run (start (K - p) p l (c j) m)
+      (listed L h ω N)).new + 1 ≤ min (flat K p (hush (columns (Icc lo hi)) (blocks ω)) 0 N 0)
+        (flat K p (hush (columns (Icc lo hi)) (blocks ω)) 0 N l + c j) := by
+  obtain ⟨k, hk, hf, hs⟩ := mem_silentMeeting.1 hmem
+  have hq : Quiet (listed L h ω) (k - Q) (k + 1) := by
+    refine quiet_listed h hω (by omega) fun i hi1 hi2 u hu1 hu2 ↦ ?_
+    have g1 : ((blocks ω (i, u)).1 : ℝ) = 0 := hs (i, u) (Finset.mk_mem_product
+      (Finset.mem_Ioc.2 ⟨hi1, hi2⟩) (Finset.mem_Ico.2 ⟨hu1, hu2⟩))
+    have g2 : (blocks ω (i, u)).1 = 0 := Nat.cast_eq_zero.1 g1
+    exact g2
+  exact hG.exists_lowest hp hJ (segmented_listed (sub_pos.2 hpK).le hp.le h hω) hlo hl hhi
+    (by omega) hf hq hM
+
 /-- **The savings with the clocks of a box.** -/
 theorem Gains.box_le (hG : Gains K p δ m Q) (hp : 0 < p) (hpK : p < K)
     (hJ : Handicapped K p l J c) (hl : 0 < l) (htN : t + Q ≤ N) (hlo : lo ≤ 0) (hhi : l ≤ hi) :
@@ -322,73 +370,45 @@ theorem Gains.box_le (hG : Gains K p δ m Q) (hp : 0 < p) (hpK : p < K)
   have hpl : 0 < p * (l : ℝ) := mul_pos hp (Int.cast_pos.2 hl)
   obtain ⟨M, hM⟩ : ∃ M : ℝ, M = p * (l : ℝ) + 1 := ⟨_, rfl⟩
   have hM0 : 0 ≤ M := by linarith
+  have hM1 : p * (l : ℝ) ≤ M := by linarith
   have hr : ∀ _ : ℤ, (0 : ℝ) ≤ 1 := fun _ ↦ zero_le_one
   obtain ⟨L, hL⟩ := Growth.Line.exists_record hr (Icc lo (hi + m)) N
   have hS := measurableSet_silentMeeting K p δ l N t Q lo hi m
-  -- the smaller one of the two old prices, and the lowest new price
-  obtain ⟨V, hV⟩ : ∃ V : ℕ → Clocks → ℝ, V = fun j ω ↦
-      min (flat K p (hush (columns (Icc lo hi)) (blocks ω)) 0 N 0)
-        (flat K p (hush (columns (Icc lo hi)) (blocks ω)) 0 N l + c j) := ⟨_, rfl⟩
-  obtain ⟨X, hX⟩ : ∃ X : ℕ → Clocks → ℝ, X = fun j ω ↦
-      lowest M ((fresh (K - p) p lo hi m).run (start (K - p) p l (c j) m)
-        (listed L h ω N)).new := ⟨_, rfl⟩
-  have i1 : ∀ j ∈ J, Integrable (V j) law := fun j _ ↦ by
-    have g1 := integrable_min_flat_hush hp hpK (columns (Icc lo hi)) N l (c j)
-    rw [← map_blocks] at g1
-    rw [hV]
-    exact g1.comp_measurable measurable_blocks
-  have h0 : ∀ᵐ ω ∂law, ∀ j ∈ J, X j ω ≤ V j ω := by
+  -- the means of the old price and of the new one
+  have v1 : ∀ j, ∫ ω, min (flat K p (hush (columns (Icc lo hi)) (blocks ω)) 0 N 0)
+      (flat K p (hush (columns (Icc lo hi)) (blocks ω)) 0 N l + c j) ∂law =
+        ∫ ω, min (flat K p (hush (columns (Icc lo hi)) ω) 0 N 0)
+          (flat K p (hush (columns (Icc lo hi)) ω) 0 N l + c j) ∂blockLaw := by
+    intro j
+    have g1 : Measurable fun ω ↦ min (flat K p (hush (columns (Icc lo hi)) ω) 0 N 0)
+        (flat K p (hush (columns (Icc lo hi)) ω) 0 N l + c j) :=
+      (measurable_min_flat K p N l (c j)).comp (measurable_hush (columns (Icc lo hi)))
+    exact integral_blocks g1
+  have v2 : ∀ j ∈ J, -M ≤ c j := fun j hj ↦ by linarith [hJ.lower j hj]
+  have h2 : ∀ᵐ ω ∂law, ∀ j ∈ J, lowest M ((fresh (K - p) p lo hi m).run
+      (start (K - p) p l (c j) m) (listed L h ω N)).new ≤
+        min (flat K p (hush (columns (Icc lo hi)) (blocks ω)) 0 N 0)
+          (flat K p (hush (columns (Icc lo hi)) (blocks ω)) 0 N l + c j) := by
     filter_upwards [ae_recorded hL] with ω hω j hj
-    rw [hX, hV]
     exact lowest_new_le hp hpK (segmented_listed ha hp.le h hω) hl.le hlo hhi (hJ.lower j hj)
-      (hJ.upper j hj) (by linarith)
-  have i2 : ∀ j ∈ J, Integrable (X j) law := fun j hj ↦ by
-    have g1 : Measurable fun ω : Clocks ↦ ((N : ℝ), ω) := measurable_const.prodMk measurable_id
-    have g2 : Measurable (X j) := by
-      rw [hX]
-      exact (hL.measurable_at fun v ↦ lowest M ((fresh (K - p) p lo hi m).run
-        (start (K - p) p l (c j) m) (v.map (toFresh m h))).new).comp g1
-    refine ((i1 j hj).abs.add (integrable_const M)).mono' g2.aestronglyMeasurable ?_
-    filter_upwards [h0] with ω g3
-    have g4 := g3 j hj
-    have g5 : -M ≤ X j ω := by
-      rw [hX]
-      exact neg_le_lowest M _
-    have g6 : |X j ω| ≤ |V j ω| + M :=
-      abs_le.2 ⟨by linarith [abs_nonneg (V j ω)], by linarith [le_abs_self (V j ω)]⟩
-    rw [Real.norm_eq_abs]
-    exact g6
-  have h1 : ∀ᵐ ω ∂law, ω ∈ blocks ⁻¹' silentMeeting K p δ l N t Q lo hi m →
-      ∃ j ∈ J, X j ω + 1 ≤ V j ω := by
+      (hJ.upper j hj) hM1
+  have h3 : ∀ᵐ ω ∂law, ω ∈ blocks ⁻¹' silentMeeting K p δ l N t Q lo hi m →
+      ∃ j ∈ J, lowest M ((fresh (K - p) p lo hi m).run (start (K - p) p l (c j) m)
+        (listed L h ω N)).new + 1 ≤ min (flat K p (hush (columns (Icc lo hi)) (blocks ω)) 0 N 0)
+          (flat K p (hush (columns (Icc lo hi)) (blocks ω)) 0 N l + c j) := by
     filter_upwards [ae_recorded hL] with ω hω hmem
-    have hmem' : blocks ω ∈ silentMeeting K p δ l N t Q lo hi m := hmem
-    obtain ⟨k, hk, hf, hs⟩ := mem_silentMeeting.1 hmem'
-    have hq : Quiet (listed L h ω) (k - Q) (k + 1) := by
-      refine quiet_listed h hω (by omega) fun i hi1 hi2 u hu1 hu2 ↦ ?_
-      have g1 : ((blocks ω (i, u)).1 : ℝ) = 0 := hs (i, u) (Finset.mk_mem_product
-        (Finset.mem_Ioc.2 ⟨hi1, hi2⟩) (Finset.mem_Ico.2 ⟨hu1, hu2⟩))
-      have g2 : (blocks ω (i, u)).1 = 0 := Nat.cast_eq_zero.1 g1
-      exact g2
-    rw [hX, hV]
-    exact hG.exists_lowest hp hJ (segmented_listed ha hp.le h hω) hlo hl hhi (by omega)
-      hf hq hM.ge
-  have e1 : blockLaw.real (silentMeeting K p δ l N t Q lo hi m) =
+    exact hG.exists_lowest_of_mem hp hpK hJ hl htN hlo hhi h hω hM.ge hmem
+  have h4 := measureReal_le_sum (measurable_blocks hS)
+    (fun j _ ↦ integrable_min_blocks hp hpK (columns (Icc lo hi)) N l (c j))
+    (fun j hj ↦ integrable_lowest_new hp hpK h hL hl.le hlo hhi (hJ.lower j hj) (hJ.upper j hj) hM1)
+    h2 h3
+  have h5 : blockLaw.real (silentMeeting K p δ l N t Q lo hi m) =
       law.real (blocks ⁻¹' silentMeeting K p δ l N t Q lo hi m) := by
     rw [← map_blocks]
     exact map_measureReal_apply measurable_blocks hS
-  refine (le_silentMeeting K p δ l N t Q lo hi m).trans (e1.le.trans
-    ((measureReal_le_sum (measurable_blocks hS) i1 i2 h0 h1).trans_eq ?_))
-  refine Finset.sum_congr rfl fun j hj ↦ congrArg₂ (· - ·) ?_ ?_
-  · have g1 : Measurable fun ω ↦ min (flat K p (hush (columns (Icc lo hi)) ω) 0 N 0)
-        (flat K p (hush (columns (Icc lo hi)) ω) 0 N l + c j) :=
-      (measurable_min_flat K p N l (c j)).comp (measurable_hush (columns (Icc lo hi)))
-    have g2 := integral_blocks g1
-    rw [hV]
-    exact g2
-  · have g1 : -M ≤ c j := by linarith [hJ.lower j hj]
-    have g2 := integral_lowest_new hp hpK h hM0 hL l g1
-    rw [hX]
-    exact g2
+  refine (le_silentMeeting K p δ l N t Q lo hi m).trans (h5.le.trans (h4.trans_eq ?_))
+  refine Finset.sum_congr rfl fun j hj ↦ ?_
+  rw [v1 j, integral_lowest_new hp hpK h hM0 hL l (v2 j hj)]
 
 /-! ### The savings with all clocks -/
 
@@ -527,7 +547,7 @@ theorem Gains.mul_le_sum_range (hG : Gains K p δ m Q) (hp : 0 < p) (hpK : p < K
           ∫ ω, min (flat K p ω 0 N 0) (flat K p ω 0 N (l + m) + (s + ((j : ℝ) - n)))
             ∂blockLaw) := by
   classical
-  obtain ⟨c, hc⟩ : ∃ c : ℕ → ℝ, c = fun j ↦ s + ((j : ℝ) - n) := ⟨_, rfl⟩
+  obtain ⟨c, hc⟩ : ∃ c : ℕ → ℝ, c = fun j : ℕ ↦ s + ((j : ℝ) - n) := ⟨_, rfl⟩
   have hc' : ∀ j, c j = s + ((j : ℝ) - n) := fun j ↦ by rw [hc]
   obtain ⟨J, hJ⟩ : ∃ J : Finset ℕ, J = (Finset.range (2 * n)).filter
       fun j ↦ -(p * (l : ℝ)) < c j ∧ c j ≤ (K - p) * (l : ℝ) := ⟨_, rfl⟩
@@ -605,7 +625,9 @@ theorem Gains.integral_sq_le (hG : Gains K p δ m Q) (hp : 0 < p) (hpK : p < K) 
     (Set.countable_range fun q : ℤ ↦ -(p * (l : ℝ)) + (q : ℝ))
     fun s hs hs' ↦ hG.mul_le_sum_range hp hpK hl htN b1 b2 hs hs'
 
-/-- **The mean square of the difference of two prices grows with the distance of the starts.** -/
+/-- **The mean square of the difference of two prices grows with the distance of the starts**, by
+at least `2 * exp (-m * (Q + 1))` times the probability that the two families meet well. The
+numbers `m`, `δ` and `Q₀` depend on `K` and `p` only. -/
 theorem exists_increase (K : ℕ) {p : ℝ} (hp : 0 < p) (hpK : p < K) :
     ∃ m : ℕ, 1 ≤ m ∧ ∃ δ : ℝ, 0 < δ ∧ ∃ Q₀ : ℕ, ∀ Q : ℕ, Q₀ ≤ Q → ∀ (l : ℤ) (N t : ℕ),
       0 < l → t + Q ≤ N →

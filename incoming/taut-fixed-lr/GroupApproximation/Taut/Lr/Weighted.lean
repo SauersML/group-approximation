@@ -92,13 +92,12 @@ theorem sum_sum_inner (u v : Fin n → Fin 4 → ℝ) (C D : Fin n → Fin 4 →
 
 /-! ### Families of bilinear maps as vectors -/
 
-variable (n F) in
 /-- Families of bilinear maps on `ℍ`, such as the second derivatives. -/
-abbrev Bil : Type _ := Fin n → Fin n → ℍ[ℝ] →ₗ[ℝ] ℍ[ℝ] →ₗ[ℝ] F
+abbrev Bil (n : ℕ) (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ F] : Type _ :=
+  Fin n → Fin n → ℍ[ℝ] →ₗ[ℝ] ℍ[ℝ] →ₗ[ℝ] F
 
-variable (n F) in
 /-- The space of the values of such a family on the units. -/
-abbrev Val : Type _ := PiLp 2 fun _ : (Fin n × Fin n) × Fin 4 × Fin 4 => F
+abbrev Val (n : ℕ) (F : Type*) : Type _ := PiLp 2 fun _ : (Fin n × Fin n) × Fin 4 × Fin 4 => F
 
 /-- The values on the units as one vector. -/
 def vec : Bil n F →ₗ[ℝ] Val n F where
@@ -525,7 +524,7 @@ theorem inner_tens_slopeMap (h : Bil n F) :
   rw [tens_apply, real_inner_smul_right, slopeMap_apply]
   ring
 
-theorem le_of_sq_le {c x y : ℝ} (hc : 0 ≤ c) (hx : 0 ≤ x) (hy : 0 ≤ y) (h : c * x ^ 2 ≤ y * x) :
+theorem le_of_sq_le {c x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (h : c * x ^ 2 ≤ y * x) :
     c * x ≤ y := by
   rcases hx.eq_or_lt with h0 | h0
   · rw [← h0, mul_zero]
@@ -544,7 +543,7 @@ theorem sum_slope_sq_le (h : Bil n F) :
   have h4 : 0 ≤ hessProd 1 h := by
     rw [h3]
     exact real_inner_self_nonneg
-  have h5 := le_of_sq_le zero_le_one (lengthSq_nonneg (slopeMap B h))
+  have h5 := le_of_sq_le (c := 1) (lengthSq_nonneg (slopeMap B h))
     (mul_nonneg h4 (gradSq_nonneg B)) (by linarith)
   rwa [one_mul, ← h1] at h5
 
@@ -565,7 +564,7 @@ theorem sum_slope_avg_sq_le (hn : 2 ≤ n) {h : Bil n F} (hs : swap h = h) (ht :
     have b2 := inner_avg_avg h h
     linarith
   rw [h2]
-  exact le_of_sq_le (by linarith) (lengthSq_nonneg _)
+  exact le_of_sq_le (lengthSq_nonneg _)
     (mul_nonneg (by linarith) (mul_nonneg h3 (gradSq_nonneg B))) (by linarith)
 
 theorem sum_slope_rest_sq_le (h : Bil n F) :
@@ -591,7 +590,7 @@ theorem sum_slope_rest_sq_le (h : Bil n F) :
     linarith
   rw [e, h2] at h1
   rw [h3, h4]
-  have h6 := le_of_sq_le zero_le_one (lengthSq_nonneg γ)
+  have h6 := le_of_sq_le (c := 1) (lengthSq_nonneg γ)
     (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3) (mul_nonneg h5 (gradSq_nonneg B))) (by linarith)
   rwa [one_mul] at h6
 

@@ -184,6 +184,18 @@ theorem integral_lowest (a b : ℝ) (h : lo ≤ hi + 1) (hM : 0 ≤ M)
   simp only [h4]
   exact h1.trans (h3.trans h2.symm)
 
+/-- The lowest new price depends measurably on the clocks. -/
+theorem measurable_lowest_listed (M a b : ℝ) (h : lo ≤ hi + 1)
+    {L : ℝ × Bool → Clocks → List ↥(Icc lo (hi + m))} (hL : IsRecord (Icc lo (hi + m)) N L)
+    (x : Picture) :
+    Measurable fun ω ↦ lowest M ((fresh a b lo hi m).run x (listed L h ω N)).new := by
+  obtain ⟨F, hF⟩ : ∃ F : List ↥(Icc lo (hi + m)) → ℝ, F = fun v ↦
+      lowest M ((fresh a b lo hi m).run x (v.map (toFresh m h))).new := ⟨_, rfl⟩
+  have g1 : Measurable fun ω : Clocks ↦ ((N : ℝ), ω) := measurable_const.prodMk measurable_id
+  have g2 : Measurable fun ω : Clocks ↦ F (L ((N : ℝ), true) ω) := (hL.measurable_at F).comp g1
+  rw [hF] at g2
+  exact g2
+
 /-! ### Almost all clocks -/
 
 theorem ae_recorded {L : ℝ × Bool → Clocks → List s} (hL : IsRecord s N L) :

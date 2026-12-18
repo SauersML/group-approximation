@@ -1,2 +1,5 @@
-# same-flux, 2026-12-18T09:29Z: K-exclusion: the definition of the flux in Seppalainen's paper (definitions only)
-GroupApproximation.KExclusion.Whole.Conjugate GroupApproximation.KExclusion.Whole.SameFlux
+# same-flux, 2026-12-18T09:42Z: K-exclusion: the processes of Seppalainen's paper are heights, and their limit
+GroupApproximation.KExclusion.Whole.Conjugate GroupApproximation.KExclusion.Whole.SameFlux GroupApproximation.KExclusion.Whole.PaperFluxStrictlyConcave
+GroupApproximation.KExclusion.Whole.LimitShape GroupApproximation.KExclusion.Whole.isLUB_limitShape GroupApproximation.KExclusion.Whole.isConjugate_limitShape
+GroupApproximation.KExclusion.Whole.Wedge GroupApproximation.KExclusion.Whole.wedgesExist GroupApproximation.KExclusion.Whole.integral_height GroupApproximation.KExclusion.Whole.height_mono
+GroupApproximation.KExclusion.Whole.WedgeLimit GroupApproximation.KExclusion.Whole.isShape_limitShape GroupApproximation.KExclusion.Whole.IsShape.unique

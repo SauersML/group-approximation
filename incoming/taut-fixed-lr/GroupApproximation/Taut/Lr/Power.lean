@@ -139,15 +139,15 @@ theorem continuous_power (h0 : 0 < r) (hr : 1 ≤ r) :
 
 variable [NormedSpace ℝ H]
 
-variable (H m) in
+variable (m H) in
 /-- The pairs `(u, F)` with `‖u‖ ^ (r / 2) ≤ F`. -/
 def epigraph (h0 : 0 < r) : Set (Lp H (ENNReal.ofReal r) m × Lp ℝ 2 m) :=
   {z | power h0 z.1 ≤ z.2}
 
-theorem isClosed_epigraph (h0 : 0 < r) (hr : 1 ≤ r) : IsClosed (epigraph H m h0) :=
+theorem isClosed_epigraph (h0 : 0 < r) (hr : 1 ≤ r) : IsClosed (epigraph m H h0) :=
   isClosed_le ((continuous_power h0 hr).comp continuous_fst) continuous_snd
 
-theorem convex_epigraph (h0 : 0 < r) (hr : 2 ≤ r) : Convex ℝ (epigraph H m h0) := by
+theorem convex_epigraph (h0 : 0 < r) (hr : 2 ≤ r) : Convex ℝ (epigraph m H h0) := by
   intro z hz w hw a b ha hb hab
   have hz' := (Lp.coeFn_le _ _).2 (show power h0 z.1 ≤ z.2 from hz)
   have hw' := (Lp.coeFn_le _ _).2 (show power h0 w.1 ≤ w.2 from hw)
@@ -168,7 +168,8 @@ theorem convex_epigraph (h0 : 0 < r) (hr : 2 ≤ r) : Convex ℝ (epigraph H m h
   calc ‖a • z.1 x + b • w.1 x‖ ^ (r / 2) ≤ (a * ‖z.1 x‖ + b * ‖w.1 x‖) ^ (r / 2) :=
         Real.rpow_le_rpow (norm_nonneg _) h12 (by linarith)
     _ ≤ a * ‖z.1 x‖ ^ (r / 2) + b * ‖w.1 x‖ ^ (r / 2) :=
-        (convexOn_rpow hq).2 (norm_nonneg (z.1 x)) (norm_nonneg (w.1 x)) ha hb hab
+        (convexOn_rpow hq).2 (Set.mem_Ici.2 (norm_nonneg (z.1 x)))
+          (Set.mem_Ici.2 (norm_nonneg (w.1 x))) ha hb hab
     _ ≤ a * z.2 x + b * w.2 x :=
         add_le_add (mul_le_mul_of_nonneg_left h1 ha) (mul_le_mul_of_nonneg_left h2 hb)
 

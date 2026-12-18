@@ -19,11 +19,18 @@ space, such that the linear part moves the norms of the values by the action on 
 For `n = 2` this number is `(37 + 5 √33) / 8`, about `8.2`, for `n = 3` it is `10`, and for large
 `n` it tends to `10 + 4 √5`, about `18.9`.
 
+This is not every action by isometries: those that also rescale the measure are not covered. So this
+file says nothing about the critical exponent for all isometric actions on `L ^ p`. The step from
+those to actions like these is a theorem of A. Marrakchi and M. de la Salle (arXiv:2001.02490) and
+is not in Lean.
+
 The theorem `exists_fixed_point` has the same conclusion if there is no invariant set of finite
 positive measure. In general there are invariant vectors in `L ^ r`. But the cocycle has its values
 in the closed subspace `moving` without invariant vectors, and there property (T) makes averages
 contract (`exists_contraction_rpow`). So there is an equivariant harmonic function with values in
-the subspace, and the rest of the proof does not change.
+the subspace, and the rest of the proof does not change. The use of the subspace is due to U. Bader,
+A. Furman, T. Gelander and N. Monod (2007). For the credit of the other steps, to N. Mok, P. Pansu
+and K. Uhlenbeck, see the file `Main`.
 -/
 
 open MeasureTheory Topology
@@ -80,7 +87,8 @@ theorem exists_harmonic {n : ℕ} [MeasurableSpace (hypGroup ℍ[ℝ] n)] [Borel
 /-- **Lattices in `Sp(n,1)` have fixed points on `L ^ r`.** Let `Γ` be a torsion-free cocompact
 lattice in `Sp(n,1)`, `2 ≤ n`, that preserves a measure `m` on `X`. Let `π` be a linear action of
 `Γ` by isometries of `L ^ r` of `X` with values in a Hilbert space, with `‖π γ f x‖ = ‖f (γ⁻¹ x)‖`
-for almost every `x`. If `2 < r < rStar n`, every affine action `f ↦ π γ f + a γ` has a fixed
+for almost every `x`. This is not every action by isometries: those that also rescale the measure
+are not covered. If `2 < r < rStar n`, every affine action `f ↦ π γ f + a γ` has a fixed
 point. The number `rStar n` is `(37 + 5 √33) / 8` for `n = 2` and `10` for `n = 3`. -/
 theorem exists_fixed_point_Lr {n : ℕ} (hn : 2 ≤ n) {Γ : Subgroup (hypGroup ℍ[ℝ] n)}
     (hΓ : IsUniformLattice Γ) {X : Type} [MeasurableSpace X] {m : Measure X} [MulAction Γ X]

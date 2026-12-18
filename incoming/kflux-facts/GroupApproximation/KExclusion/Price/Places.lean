@@ -43,7 +43,8 @@ def Passes (K p : ℝ) (ω : Blocks) (l : ℤ) (N k : ℕ) (z : ℤ) : Prop :=
   price (K - p) p Set.univ ω 0 k 0 z + flat K p ω (k + 1) (N - (k + 1)) z ≤ flat K p ω 0 N 0 ∧
     price (K - p) p Set.univ ω 0 k l z + flat K p ω (k + 1) (N - (k + 1)) z ≤ flat K p ω 0 N l
 
-/-- The two families meet first in the unit of time number `k`, and only at good places. -/
+/-- The two families meet first in the unit of time number `k`, and only at good places. If the
+families meet, there is at least one such place, so the condition is never empty. -/
 def MeetsWellIn (K p δ : ℝ) (ω : Blocks) (l : ℤ) (N Q k : ℕ) : Prop :=
   FirstMeetsAt K p ω l N (k + 1) ∧ Q ≤ k ∧
     ∀ z : ℤ, Passes K p ω l N k z → PassesBy K p ω 0 N (k + 1) z → PassesBy K p ω l N (k + 1) z →

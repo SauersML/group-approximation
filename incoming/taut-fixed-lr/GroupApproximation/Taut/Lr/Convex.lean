@@ -56,16 +56,17 @@ theorem isConvexNorm_inner {F : Type*} [NormedAddCommGroup F] [InnerProductSpace
         Real.add_rpow_le_rpow_add (sq_nonneg _) (sq_nonneg _) h1
     _ = (1 / 2 * (2 * ‖a‖) ^ 2 + 1 / 2 * (2 * ‖b‖) ^ 2) ^ (r / 2) := by rw [e]
     _ ≤ 1 / 2 * ((2 * ‖a‖) ^ 2) ^ (r / 2) + 1 / 2 * ((2 * ‖b‖) ^ 2) ^ (r / 2) :=
-        Real.rpow_arith_mean_le_arith_mean2_rpow _ _ _ _ (by norm_num) (by norm_num) (sq_nonneg _)
-          (sq_nonneg _) (by norm_num) h1
+        (convexOn_rpow h1).2 (Set.mem_Ici.2 (sq_nonneg (2 * ‖a‖)))
+          (Set.mem_Ici.2 (sq_nonneg (2 * ‖b‖))) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+          (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1)
     _ = 2 ^ (r - 1) * (‖a‖ ^ r + ‖b‖ ^ r) := by
         rw [sq_rpow_half ha, sq_rpow_half hb, Real.mul_rpow two_pos.le (norm_nonneg a),
           Real.mul_rpow two_pos.le (norm_nonneg b), Real.rpow_sub_one two_ne_zero]
         ring
 
 theorem isConvexNorm_Lp {X : Type*} [MeasurableSpace X] {m : Measure X} {H : Type*}
-    [NormedAddCommGroup H] [InnerProductSpace ℝ H] {r : ℝ} (hr : 2 ≤ r) :
-    IsConvexNorm (Lp H (ENNReal.ofReal r) m) r := fun u v => by
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] {r : ℝ} [Fact (1 ≤ ENNReal.ofReal r)]
+    (hr : 2 ≤ r) : IsConvexNorm (Lp H (ENNReal.ofReal r) m) r := fun u v => by
   have h0 : 0 < r := two_pos.trans_le hr
   have i1 := integrable_norm_rpow h0 (u + v)
   have i2 := integrable_norm_rpow h0 (u - v)

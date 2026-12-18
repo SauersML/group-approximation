@@ -220,7 +220,7 @@ theorem norm_toTwo_sq (hr : 0 < r) (u : Lp H (ENNReal.ofReal r) m) :
 
 theorem toTwo_zero (hr : 0 < r) : toTwo hr (0 : Lp H (ENNReal.ofReal r) m) = 0 := by
   have h := norm_toTwo_sq hr (0 : Lp H (ENNReal.ofReal r) m)
-  rw [norm_zero, Real.zero_rpow hr.ne'] at h
+  rw [Lp.norm_zero, Real.zero_rpow hr.ne'] at h
   exact norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 h)
 
 theorem ofTwo_zero (hr : 0 < r) : ofTwo hr (0 : Lp H 2 m) = 0 := by

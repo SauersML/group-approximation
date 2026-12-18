@@ -46,7 +46,7 @@ def third (q : ℍ[ℝ]) (i : Fin n) (p : Fin 4) (k : Fin n × Fin 4) : E :=
 
 theorem isGapData_zero : IsGapData op (0 : Test n →ₗ[ℝ] ℝ) (base hb) :=
   isGapData hb fun i y φ ψ => by
-    rw [LinearMap.zero_apply, LinearMap.zero_apply, LinearMap.zero_apply, inner_zero_left, neg_zero]
+    simp only [LinearMap.zero_apply, inner_zero_left, neg_zero]
 
 theorem sum_third_unit {q : ℍ[ℝ]} (hq : IsImUnit q) (k : Fin n × Fin 4) :
     ∑ i, ∑ p, third hb J q i p k = (4 * n : ℝ) • first hb J k := by
