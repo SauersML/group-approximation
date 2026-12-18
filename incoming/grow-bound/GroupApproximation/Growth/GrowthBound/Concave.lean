@@ -44,7 +44,7 @@ theorem rise_four {Φ : (ℕ → ℤ) → ℕ → ℤ} (hΦ : MinPlus Φ) {M i j
   have v2 : path (insert j A) M = path A M + 2 := by
     rw [path_insert hjA, if_pos hj]
   have v3 : path (insert i (insert j A)) M = path A M + 4 := by
-    rw [path_insert hi', path_insert hjA, if_pos (by omega), if_pos hj]
+    rw [path_insert hi', path_insert hjA, if_pos hj, if_pos (hij.trans hj)]
     ring
   have h := hΦ.four (path A) hij M
   have a1 := hΦ.add (fun x ↦ path A x - if x ≤ i then 2 else 0) 2 M

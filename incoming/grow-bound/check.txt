@@ -1,4 +1,4 @@
-# grow-bound, 2026-12-17T21:42Z: Random growth: the variance of the height at the origin when heights only rise
+# grow-bound, 2026-12-18T00:27Z: Random growth: the variance of the height at the origin when heights only rise
 GroupApproximation.Growth.GrowthBound.Elementary GroupApproximation.Growth.Variance.sub_cube_le_tanh
 GroupApproximation.Growth.GrowthBound.Mean GroupApproximation.Growth.Variance.riseMean_opened_le
 GroupApproximation.Growth.GrowthBound.Cut GroupApproximation.Growth.Variance.riseMean_cut

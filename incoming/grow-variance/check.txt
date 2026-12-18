@@ -1,4 +1,4 @@
-# grow-variance, 2026-12-17T21:42Z: Growth: the flat start, the mean height, the box as a window, and the lower tail
+# grow-variance, 2026-12-18T00:27Z: Growth: the flat start, the mean height, the box as a window, and the lower tail
 GroupApproximation.Growth.Variance.Statement GroupApproximation.Growth.Variance.varianceBound_of
 GroupApproximation.Growth.Variance.Mix GroupApproximation.Growth.Variance.semi_comp GroupApproximation.Growth.Variance.sum_semi GroupApproximation.Growth.Variance.semi_le_exp
 GroupApproximation.Growth.Variance.Steps GroupApproximation.Growth.steps_spread GroupApproximation.Growth.flat_step_sq

@@ -4,7 +4,7 @@ import GroupApproximation.Growth.Frame.Defs
 /-!
 # The mean height in a box is supermodular in the start: statements
 
-`boxRule N m a b (1 + c) c 0` is the exclusion process with asymmetry `c` in the box of size `N`:
+`boxRule N m a b (1 + c) c 0` is the exclusion process in the box of size `N` with these rates:
 minima rise by two at rate `1 + c`, maxima fall by two at rate `c`, and the ends move as if the
 front went on with the slope `tanh a` on the left and `tanh b` on the right.  With the rates
 exchanged it is the same process seen backwards in time.
@@ -60,7 +60,7 @@ def Swells (c : ℝ) (φ : ℤ → ℝ) : Prop :=
 def Sinks (c : ℝ) (φ : ℤ → ℝ) : Prop :=
   ∀ b, c * (φ (b + 2) - φ b) ≤ (1 + c) * (φ b - φ (b - 2))
 
-/-- **Forwards in time**, for every asymmetry, time and site, and for all slopes. -/
+/-- **Forwards in time**, for all rates `1 + c` and `c`, times, sites and slopes. -/
 def BoxValley : Prop :=
   ∀ ⦃N : ℕ⦄ (m : ℕ) (a b : ℝ) ⦃c t : ℝ⦄ ⦃x : ℤ⦄ ⦃φ : ℤ → ℝ⦄, 1 ≤ N → 0 ≤ c → 0 ≤ t →
     -(N : ℤ) ≤ x → x ≤ N → Gentle φ → Swells c φ →

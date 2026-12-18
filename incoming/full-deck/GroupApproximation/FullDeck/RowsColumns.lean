@@ -442,6 +442,62 @@ lemma twoRates_split (w : ∀ i, W i → W i → ℝ) (p : ι → Prop) [Decidab
 
 end Split
 
+lemma log_le_two_of_le_four {x : ℝ} (h0 : 0 < x) (h : x ≤ 4) : Real.log x ≤ 2 := by
+  have h1 := Real.log_le_log h0 h
+  have h2 : Real.log 4 = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num
+  have h3 := Real.log_two_lt_d9
+  linarith
+
+/-- The arithmetic of one step: a block of size `a` and a rest of size `b`. -/
+lemma block_step {a b L L₁ L₂ q : ℝ} (ha : 1 ≤ a) (hb : 0 ≤ b)
+    (h : L ≤ 2 * (a * b) + b * L₁ + a * L₂) (h1 : L₁ ≤ 2) (h2 : L₂ ≤ 4 * q * b) :
+    L ≤ 4 * (q + 1) * (a * b) := by
+  have h3 : b * L₁ ≤ b * 2 := mul_le_mul_of_nonneg_left h1 hb
+  have h4 : a * L₂ ≤ a * (4 * q * b) := mul_le_mul_of_nonneg_left h2 (zero_le_one.trans ha)
+  have h5 : b ≤ a * b := le_mul_of_one_le_left hb ha
+  calc L ≤ 2 * (a * b) + 2 * (a * b) + a * (4 * q * b) := by linarith
+    _ = 4 * (q + 1) * (a * b) := by ring
+
+/-- The factors can be cut into a block of at most `m` factors and a rest that has `m` factors less, or none. -/
+lemma exists_cut (ι : Type*) [Fintype ι] (m : ℕ) : ∃ (p : ι → Prop) (_ : DecidablePred p),
+    Fintype.card {i // p i} ≤ m ∧ Fintype.card {i // ¬ p i} ≤ Fintype.card ι - m := by
+  obtain ⟨I, -, hI⟩ := Finset.exists_subset_card_eq (s := (Finset.univ : Finset ι))
+    (n := min (Fintype.card ι) m) (by rw [Finset.card_univ]; exact min_le_left _ _)
+  obtain ⟨p, hd, hp⟩ : ∃ (p : ι → Prop) (_ : DecidablePred p), ∀ i, p i ↔ i ∈ I :=
+    ⟨fun i => i ∈ I, fun _ => Classical.propDecidable _, fun _ => Iff.rfl⟩
+  have h1 : Fintype.card {i // p i} = min (Fintype.card ι) m := by
+    rw [Fintype.card_subtype, ← hI]
+    congr 1
+    ext i
+    simp [hp]
+  have h2 : Fintype.card {i // ¬ p i} = Fintype.card ι - min (Fintype.card ι) m := by
+    rw [Fintype.card_subtype_compl, h1]
+  refine ⟨p, hd, ?_, ?_⟩
+  · rw [h1]
+    exact min_le_right _ _
+  · rw [h2]
+    omega
+
+/-- One step: a product of factors is cut into a block with return trace at most `4` and the rest. -/
+lemma log_returnTrace_split_le {ι : Type*} [Fintype ι] [DecidableEq ι] {W : ι → Type*}
+    [∀ i, Fintype (W i)] [∀ i, DecidableEq (W i)] [∀ i, Nonempty (W i)] (w : ∀ i, W i → W i → ℝ)
+    (p : ι → Prop) [DecidablePred p] {T : ℝ} {q : ℕ}
+    (h1 : returnTrace (productRates fun i : {i // p i} => w i) T ≤ 4)
+    (h2 : Real.log (returnTrace (productRates fun i : {i // ¬ p i} => w i) T) ≤
+      4 * q * Fintype.card (∀ i : {i // ¬ p i}, W i)) :
+    Real.log (returnTrace (productRates w) T) ≤ 4 * (q + 1 : ℕ) * Fintype.card (∀ i, W i) := by
+  have h3 := log_returnTrace_two_le (productRates fun i : {i // p i} => w i)
+    (productRates fun i : {i // ¬ p i} => w i) T
+  rw [← returnTrace_congr (Equiv.piEquivPiSubtypeProd p W) (twoRates_split w p) T]
+  have hN : ((Fintype.card (∀ i, W i) : ℕ) : ℝ) =
+      (Fintype.card (∀ i : {i // p i}, W i) : ℝ) * Fintype.card (∀ i : {i // ¬ p i}, W i) := by
+    rw [Fintype.card_congr (Equiv.piEquivPiSubtypeProd p W), Fintype.card_prod, Nat.cast_mul]
+  have ha : (1 : ℝ) ≤ Fintype.card (∀ i : {i // p i}, W i) := by exact_mod_cast Fintype.card_pos
+  have h4 := log_le_two_of_le_four (zero_lt_one.trans_le (one_le_returnTrace _ _)) h1
+  rw [hN, Nat.cast_add_one q]
+  exact block_step ha (Nat.cast_nonneg _) h3 h4 h2
+
 /-- If the return trace of every product of at most `m` factors is at most `4`, then the logarithm of the return trace
 of a product of at most `q m` factors is at most `4 q N`. -/
 theorem log_returnTrace_blocks {g T : ℝ} {ℓ m : ℕ}
@@ -461,43 +517,12 @@ theorem log_returnTrace_blocks {g T : ℝ} {ℓ m : ℕ}
   | succ q ih =>
     intro ι _ _ W _ _ w hw hι
     have hne : ∀ i, Nonempty (W i) := fun i => (hw i).net.connected.nonempty
-    obtain ⟨I, -, hI⟩ := Finset.exists_subset_card_eq (s := (Finset.univ : Finset ι))
-      (n := min (Fintype.card ι) m) (by rw [Finset.card_univ]; exact min_le_left _ _)
-    let p : ι → Prop := fun i => i ∈ I
-    have hc1 : Fintype.card {i // p i} = min (Fintype.card ι) m := by
-      rw [Fintype.card_subtype, ← hI]
-      congr 1
-      ext i; simp [p]
-    have hc2 : Fintype.card {i // ¬ p i} = Fintype.card ι - min (Fintype.card ι) m := by
-      rw [Fintype.card_subtype_compl, hc1]
+    obtain ⟨p, _, hc1, hc2⟩ := exists_cut ι m
     have hι' : Fintype.card ι ≤ q * m + m := by rw [← Nat.succ_mul]; exact hι
-    have h1 := hblock {i // p i} (fun i => W i) (fun i => w i) (fun i => hw i)
-      (by rw [hc1]; exact min_le_right _ _)
-    have h2 := ih {i // ¬ p i} (fun i => W i) (fun i => w i) (fun i => hw i) (by rw [hc2]; omega)
-    have h3 := log_returnTrace_two_le (productRates fun i : {i // p i} => w i)
-      (productRates fun i : {i // ¬ p i} => w i) T
-    rw [← returnTrace_congr (Equiv.piEquivPiSubtypeProd p W) (twoRates_split w p) T]
-    set a : ℝ := (Fintype.card (∀ i : {i // p i}, W i) : ℝ) with ha
-    set b : ℝ := (Fintype.card (∀ i : {i // ¬ p i}, W i) : ℝ) with hb
-    have hN : ((Fintype.card (∀ i, W i) : ℕ) : ℝ) = a * b := by
-      rw [Fintype.card_congr (Equiv.piEquivPiSubtypeProd p W), Fintype.card_prod, Nat.cast_mul]
-    have ha1 : 1 ≤ a := by rw [ha]; exact_mod_cast Fintype.card_pos
-    have hb0 : 0 ≤ b := Nat.cast_nonneg _
-    have hlog : Real.log (returnTrace (productRates fun i : {i // p i} => w i) T) ≤ 2 := by
-      have h4 := Real.log_le_log (zero_lt_one.trans_le (one_le_returnTrace _ _)) h1
-      have h5 : Real.log 4 = 2 * Real.log 2 := by
-        rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num
-      have h6 := Real.log_two_lt_d9
-      linarith
-    rw [hN]
-    have h7 : b * Real.log (returnTrace (productRates fun i : {i // p i} => w i) T) ≤ 2 * (a * b) := by
-      have h8 := mul_le_mul_of_nonneg_left hlog hb0
-      nlinarith
-    have h9 := mul_le_mul_of_nonneg_left h2 (zero_le_one.trans ha1)
-    push_cast
-    calc _ ≤ _ := h3
-      _ ≤ 2 * (a * b) + 2 * (a * b) + a * (4 * q * b) := by linarith
-      _ = 4 * ((q : ℝ) + 1) * (a * b) := by ring
+    have h1 := hblock {i // p i} (fun i => W i) (fun i => w i) (fun i => hw i) hc1
+    have h2 := ih {i // ¬ p i} (fun i => W i) (fun i => w i) (fun i => hw i)
+      (hc2.trans (Nat.sub_le_iff_le_add.2 hι'))
+    exact log_returnTrace_split_le w p h1 h2
 
 end
 

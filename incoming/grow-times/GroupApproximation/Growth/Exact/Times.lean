@@ -6,7 +6,7 @@ import GroupApproximation.Growth.Exact.Loss
 The quantity `J` for several times and test functions is compared for the exclusion processes with
 the asymmetries `0` and `c`.  The difference is a sum over the intervals of time.  The term of an
 interval is a `loss`: on the left stands everything before the interval, moved by the adjoint of the
-process with asymmetry `c`; on the right everything after it, moved by the process with asymmetry
+process with parameter `c`; on the right everything after it, moved by the process with parameter
 `0` (`lag_cons`).
 
 If every test function is covered by a list of simple functions, then what lies before the interval

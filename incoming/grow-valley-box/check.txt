@@ -1,2 +1,2 @@
-# grow-valley-box, 2026-12-18T00:05Z: Growth: the mean height of an exclusion process in a box is supermodular in the start
+# grow-valley-box, 2026-12-18T00:27Z: Growth: the mean height of an exclusion process in a box is supermodular in the start
 GroupApproximation.Growth.Exact.ValleyBox GroupApproximation.Growth.Exact.boxValley GroupApproximation.Growth.Exact.boxHill
