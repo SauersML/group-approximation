@@ -86,7 +86,9 @@ What is taken from [R]: noise from below at the density of the corner itself. In
 
 ## Names and versions on main
 
-- `k-exclusion-has-a-continuously-differentiable-flux`: sha256 `1e264cc0224f922b4a7e203d72c7b83bc4da35ce06da4b4a56def78ff23c44ee`
+- `k-exclusion-has-a-continuously-differentiable-flux`: sha256 `2b5032da92018cee2d9eed7228c93397a6a39a93f4e126718d0428979d0670ad`
 - `k-exclusion-has-a-continuously-differentiable-flux-proof`: sha256 `639493c313636dfcdd76acd4a7ccb1f1dac3bd79aab323ac36702c2b4e8cf0cd`
 
 Later on 18 December 2026 two sentences about the proof were corrected on these pages, after another reader: the test with a made-up corner at `K = 1`, and where a percolation cone escapes. The squares in Section 4 have the side `3f` now. No step of the proof was changed. This reviewer has not read these lines.
+
+After that one sentence on `k-exclusion-has-a-continuously-differentiable-flux` was changed: all four readers' reports are in this repository now.
