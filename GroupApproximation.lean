@@ -8060,6 +8060,16 @@ import GroupApproximation.Taut.Quotient.Motion
 import GroupApproximation.Taut.Quotient.SingleMap
 import GroupApproximation.Taut.Quotient.Statement
 import GroupApproximation.Taut.Quotient.Unfold
+import GroupApproximation.Taut.Simplex.Centre
+import GroupApproximation.Taut.Simplex.Energy
+import GroupApproximation.Taut.Simplex.Estimate
+import GroupApproximation.Taut.Simplex.Hyp
+import GroupApproximation.Taut.Simplex.MinorBound
+import GroupApproximation.Taut.Simplex.Model
+import GroupApproximation.Taut.Simplex.Motions
+import GroupApproximation.Taut.Simplex.Profile
+import GroupApproximation.Taut.Simplex.Return
+import GroupApproximation.Taut.Simplex.Statement
 import GroupApproximation.Taut.Stokes.Algebra
 import GroupApproximation.Taut.Stokes.Constancy
 import GroupApproximation.Taut.Stokes.Jacobian
