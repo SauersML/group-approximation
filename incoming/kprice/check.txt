@@ -1,4 +1,0 @@
-# kprice, 2026-12-18T07:25Z: K-exclusion: prices of ways through independent rings
-GroupApproximation.KExclusion.Price.Defs GroupApproximation.KExclusion.Price.cost_add GroupApproximation.KExclusion.Price.cost_congr GroupApproximation.KExclusion.Price.cost_shift GroupApproximation.KExclusion.Price.map_shift GroupApproximation.KExclusion.Price.measurable_price GroupApproximation.KExclusion.Price.price_add_le GroupApproximation.KExclusion.Price.exists_split GroupApproximation.KExclusion.Price.price_le_price GroupApproximation.KExclusion.Price.toll_le_price GroupApproximation.KExclusion.Price.price_shift
-GroupApproximation.KExclusion.Price.Cone GroupApproximation.KExclusion.Price.NoCone
-GroupApproximation.KExclusion.Price.RoughRows GroupApproximation.KExclusion.Price.RoughRows
