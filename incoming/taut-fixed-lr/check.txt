@@ -1,0 +1,2 @@
+# taut-fixed-lr, 2026-12-18T08:00Z: Rigidity: fixed points on L^r beyond r = 4, the inequality at one point
+GroupApproximation.Taut.Lr.Weighted GroupApproximation.Taut.Lr.exists_weighted_le

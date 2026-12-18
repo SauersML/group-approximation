@@ -1,2 +1,3 @@
-# kcheap, 2026-12-18T07:50Z: K-exclusion: at most scales a path is thin
+# kcheap, 2026-12-18T08:00Z: K-exclusion: a small saving is cheap: thin scales, and how rare a low price is
 GroupApproximation.KExclusion.Price.Thin GroupApproximation.KExclusion.Price.sum_bent_le GroupApproximation.KExclusion.Price.exists_thin_scales
+GroupApproximation.KExclusion.Price.Rate GroupApproximation.KExclusion.Price.blockLaw_price_lt_le GroupApproximation.KExclusion.Price.rate_add_le GroupApproximation.KExclusion.Price.rate_mul GroupApproximation.KExclusion.Price.rate_eq_zero
