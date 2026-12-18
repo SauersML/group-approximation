@@ -14,7 +14,9 @@ Let `resp y u a` be the change of `u` if `y` changes from a minimum to a maximum
 
 * `resp_mono`: if `u` satisfies `Valley c`, this grows with the arc.  It is enough to look at one
   raised site at a time (`mono_of_raise`).
-* `resp_opp_anti`: for the surface upside down it falls.
+* `resp_opp_anti`: for the surface upside down it falls.  Backwards in time, that is for the adjoint
+  process, minima rise at rate `c` and maxima fall at rate `1 + c`.  This is the process forwards in
+  time for the surface upside down, hence the title.
 * `sum_resp_mul_le`: so the mean of the product of the two is at most the product of the means.
 -/
 

@@ -1,0 +1,2 @@
+# simp-fibrant, 2026-12-18T01:48Z: The polygraph of the category with one abelian group in one dimension is fibrant
+GroupApproximation.StrictCat.Poly.FibrantEM Simpson.Polygraph.fibrant_ofCat_EM Simpson.EM.exists_extension

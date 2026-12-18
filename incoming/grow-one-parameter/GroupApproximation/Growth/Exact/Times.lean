@@ -13,7 +13,8 @@ If every test function is covered by a list of simple functions, then what lies 
 is covered by the simple functions of the earlier times, moved up to the interval, and likewise for
 what lies after it.  And a loss on a part of an interval is at most the loss on the whole interval
 (`loss_middle_le`).  So the difference is at most a constant times the largest loss of one simple
-function at one time and another one at a later time (`lag_le`).
+function at one time and another one at a later time, each loss multiplied by the growth of the
+weight up to the earlier time, `exp (cornerRate a b * s)` for the time `s` (`lag_le`).
 -/
 
 set_option autoImplicit false
@@ -215,9 +216,10 @@ def count (𝓖 : List (Front → ℝ)) : List Stage → ℕ
   | [] => 𝓖.length
   | (_, 𝓕, _) :: L => 𝓕.length + count 𝓖 L
 
-/-- All pairs of simple functions at different times have a loss of at most `δ`.  The list `𝓟`
-contains the earlier simple functions, each with the time that has passed since then; `s` is the
-present time, and `t` the time until the next stage. -/
+/-- For all pairs of simple functions at different times the loss, multiplied by the growth of the
+weight up to the earlier time, is at most `δ`.  The list `𝓟` contains the earlier simple functions,
+each with the time that has passed since then; `s` is the present time, and `t` the time until the
+next stage.  So the earlier time is `s - p.2`. -/
 def PairsLe (N m : ℕ) (a b c δ : ℝ) (𝓖 : List (Front → ℝ)) :
     ℝ → List ((Front → ℝ) × ℝ) → ℝ → List Stage → Prop
   | s, 𝓟, t, [] => ∀ p ∈ 𝓟, ∀ q ∈ later 𝓖 [],
@@ -404,8 +406,10 @@ theorem loss_pairs_le (hO : Falls) (hC : Converges) (hA : AdjointRule) (hr : InR
       (C + 1) ^ 2 * K ^ 2 * (Real.exp (l * s) * δ') := by ring
     _ = (C + 1) ^ 2 * K ^ 2 * δ := by rw [e]
 
-/-- **Several times.**  If every pair of simple functions at different times has a loss of at most
-`δ`, then `J` differs for the two processes by at most a constant times `δ`. -/
+/-- **Several times.**  If for every pair of simple functions at different times the loss, times the
+growth of the weight up to the earlier time, is at most `δ` (`PairsLe`), then `J`, with the
+growth of the weight up to the time `s` as a factor, differs for the two processes by at most a
+constant times `δ`. -/
 theorem lag_le (hO : Falls) (hC : Converges) (hA : AdjointRule) (hr : InRange N a b c) {C δ : ℝ}
     (hC0 : 0 < C) (hδ : 0 ≤ δ) {𝓖 : List (Front → ℝ)} (hG : Dressed C G 𝓖) {K : ℝ}
     {L : List Stage} : ∀ {B : Front → ℝ} {𝓟 : List ((Front → ℝ) × ℝ)} {s t : ℝ}, 0 ≤ t → Goes B →

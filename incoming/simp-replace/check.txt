@@ -1,0 +1,2 @@
+# simp-replace, 2026-12-18T01:48Z: An acyclic fibration over the polygraph of a category gives a trivial fibration
+GroupApproximation.StrictCat.Poly.Replace Simpson.Polygraph.AcyclicFib.trivFib Simpson.NUCat.IsPolygraph.below

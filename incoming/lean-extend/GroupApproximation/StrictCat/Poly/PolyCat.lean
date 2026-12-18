@@ -1,6 +1,7 @@
 import GroupApproximation.StrictCat.CatMathlib
 import GroupApproximation.StrictCat.Poly.PolyOf
 import Mathlib.CategoryTheory.LiftingProperties.Basic
+import Mathlib.CategoryTheory.MorphismProperty.Composition
 
 /-!
 # The category of polygraphs without identities, and its classes of maps

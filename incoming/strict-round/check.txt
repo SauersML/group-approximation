@@ -1,0 +1,5 @@
+# strict-round, 2026-12-18T01:48Z: A strict cup product can be recognized on a cover of the nerve; credits and references for the nerve theorem
+GroupApproximation.StrictCat.Poly.StrictCupOfCover Simpson.SSSet.TrivFib.exists_eq_δ_of_cover Simpson.strictCup_of_cover
+GroupApproximation.StrictCat.CupOfEquivalence Simpson.strictCup_of_cohomologous Simpson.strictCup_of_equivalence
+GroupApproximation.StrictCat.Fresh Simpson.Glob.acyclic
+GroupApproximation.StrictCat.NotAnEquivalence Simpson.no_strictCup Simpson.nerveIsNotAnEquivalence

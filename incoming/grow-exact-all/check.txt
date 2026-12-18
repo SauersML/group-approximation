@@ -1,0 +1,14 @@
+# grow-exact-all, 2026-12-18T01:48Z: Growth: exclusion processes with different fixed parameters agree on the large scale
+GroupApproximation.Growth.Exact.BoxOrder GroupApproximation.Growth.Exact.boxOrder_of
+GroupApproximation.Growth.Exact.Main GroupApproximation.Growth.exclusions_agree GroupApproximation.Growth.weights_meet
+GroupApproximation.Growth.Exact.OnePoint GroupApproximation.Growth.Exact.onePointBound GroupApproximation.Growth.Exact.onePointDecides GroupApproximation.Growth.Exact.largeRateDecides
+GroupApproximation.Growth.Exact.Joint GroupApproximation.Growth.Exact.jointFromOneHeight GroupApproximation.Growth.Exact.limitFromOneHeight
+GroupApproximation.Growth.Exact.Steps GroupApproximation.Growth.Exact.staysBent GroupApproximation.Growth.Exact.meanHeightBends GroupApproximation.Growth.Exact.fourCorners
+GroupApproximation.Growth.Exact.Rises GroupApproximation.Growth.Exact.meanHeight_rises
+GroupApproximation.Growth.Exact.ValleyBox GroupApproximation.Growth.Exact.boxValley GroupApproximation.Growth.Exact.boxHill
+GroupApproximation.Growth.Exact.RingMain GroupApproximation.Growth.Exact.ringSpread
+GroupApproximation.Growth.Exact.RingPoint GroupApproximation.Growth.Exact.ringPoint
+GroupApproximation.Growth.Exact.RingBox GroupApproximation.Growth.Exact.ringBox GroupApproximation.Growth.Exact.lineLimit
+GroupApproximation.Growth.Exact.LinePoint GroupApproximation.Growth.Exact.linePoint
+GroupApproximation.Growth.Exact.OneHeight GroupApproximation.Growth.Exact.oneHeight_of GroupApproximation.Growth.Exact.oneHeightBound_of
+GroupApproximation.Growth.Exact.SameLaw GroupApproximation.Growth.Exact.sameOneHeight_of

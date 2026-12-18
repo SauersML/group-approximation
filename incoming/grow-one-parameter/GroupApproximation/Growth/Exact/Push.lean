@@ -6,8 +6,9 @@ import GroupApproximation.Growth.Sign.Box
 # The loss of an exclusion process, site by site
 
 A site of the box that is lower than its neighbours in the box can rise by two (`raise`).
-`swing N y V h` is what this changes in `V`, and `push N a b y U V` is the sum over all fronts of
-the product of the changes of `U` and of `V` at the site `y`.
+`swing N y V h` is what this changes in `V`, and `push N a b y U V` is the sum over all fronts, with
+the weight of the box, of the product of the changes of `U` and of `V` at the site `y`, times the
+rate `raiseRate` of the rise, which is `1` except at the two ends.
 
 * `loss_eq_integral`: the loss (see `Loss.lean`) up to the time `t` is an integral over the time
   `s`.  The integrand is `c * exp (...)` times the sum over all sites `y`, with the two ends of the

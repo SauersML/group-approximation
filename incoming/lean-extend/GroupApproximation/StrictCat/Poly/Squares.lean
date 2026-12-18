@@ -5,14 +5,14 @@ import GroupApproximation.StrictCat.Roof
 /-!
 # Completing squares of polygraphs
 
-An acyclic fibration `s : X ⟶ Z` of polygraphs and a map `f : Y ⟶ Z` can be completed to a commutative
-square with an acyclic fibration on the opposite side (`Polygraph.AcyclicFib.exists_square`). For
-fibrant polygraphs this is `Polygraph.acyclicFib_pull`, the condition under which every morphism of
-the localization is a roof.
+An acyclic fibration `s : X ⟶ Z` of polygraphs and a map `f : Y ⟶ Z` can be completed to a
+commutative square with an acyclic fibration on the opposite side
+(`Polygraph.AcyclicFib.exists_square`). For fibrant polygraphs this is `Polygraph.acyclicFib_pull`,
+the condition under which every morphism of the localization is a roof.
 
 The new corner is not claimed to be the pullback of polygraphs. It is the following polygraph `W`.
-Take the pullback `P` of the free categories. Over each pair `(y, x)` of generators in `P`, and for all
-possible ends, `W` has one generator. A map from `L` to `W` and a map from `M` to `Y` that fit
+Take the pullback `P` of the free categories. Over each pair `(y, x)` of generators in `P`, and for
+all possible ends, `W` has one generator. A map from `L` to `W` and a map from `M` to `Y` that fit
 together give first a map from `M` to `X`, because `s` is an acyclic fibration, then a functor from
 `M` to `P`, and then a map from `M` to `W` by `NUCat.IsPolygraph.exists_lift`.
 -/

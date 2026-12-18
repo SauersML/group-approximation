@@ -10,7 +10,7 @@ import GroupApproximation.Growth.Exact.ValleyBox
 `s`, for the exclusion process with minima rising at rate one and no falls, and the start `h`.
 
 A rise at the site `y` of the start changes it by at most `2`.  Summed over all sites `z` the mean
-change is still at most `2`, up to `ε` for each site (`sum_meanSwing_le`), if `y` is low, the other
+change is still at most `2`, plus `ε` for each site (`sum_meanSwing_le`), if `y` is low, the other
 steps of the start are independent with the slope `tanh a` on the left of `y` and `tanh b ≤ tanh a`
 on the right, and the sites `z` are not too close to the ends of the box.  The reason: from far away
 the box is not seen, so the mean change depends on `z - y` only, and moving the kink instead of the
@@ -18,7 +18,9 @@ site gives a telescoping sum (`sum_influence_le`).
 
 With Harris' inequality at each site (`push_le`) this gives `sum_push_le`: for increasing and
 `Arched` functions `U`, the pushes of all sites on the heights at the sites in `Z`, taken together,
-are at most the jump of the slope times the mean of `U`, whatever the number of sites in `Z` is.
+are at most the jump of the slope times the sum of `U` over all fronts with the weight of the box,
+times `1 + #Z * ε / 2`.  The number `ε` can be as small as one likes if the sites are far enough
+from the ends.
 -/
 
 set_option autoImplicit false
@@ -496,7 +498,7 @@ end Change
 /-! ### All pushes -/
 
 /-- **The pushes on the heights at many sites**, taken together, are at most the jump of the slope
-times the mean of `U`, up to `ε` for each site. -/
+times the weighted sum of `U` over all fronts, up to the factor `1 + #Z * ε / 2`. -/
 theorem sum_push_le {a b ε : ℝ} (t : ℝ) (hab : b ≤ a) (hε : 0 < ε) :
     ∃ M : ℕ, ∀ s, 0 ≤ s → s ≤ t → ∀ (L m : ℕ) (Z : Finset ℤ) (U : Front → ℝ),
       (∀ z ∈ Z, -((L + 1 : ℕ) : ℤ) ≤ z - M ∧ z + M ≤ ((L + 1 : ℕ) : ℤ)) → Monotone U →

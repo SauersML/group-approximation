@@ -224,7 +224,7 @@ noncomputable def pairTest (H : Hom U (Ch E (n + 1)))
     ⟨(cell m (σ.map (pbFst _ _)) g hg (fills_fst σ h),
       (exists_snd φ σ (cell_fills _ hg (fills_fst σ h)) (gen_cell gen _ hg _)).choose),
       (exists_snd φ σ (cell_fills _ hg (fills_fst σ h)) (gen_cell gen _ hg _)).choose_spec.2.1⟩
-  fills m σ g hg h := pb_fills (cell_fills _ hg (fills_fst σ h))
+  fills _ σ _ hg h := pb_fills (cell_fills _ hg (fills_fst σ h))
     (exists_snd φ σ (cell_fills _ hg (fills_fst σ h)) (gen_cell gen _ hg _)).choose_spec.1
   out_fill _ σ _ hg h := out_cell _ hg (fills_fst σ h)
 
