@@ -1,0 +1,2 @@
+# taut-latticedata, 2026-12-18T03:35Z: A torsion-free cocompact lattice acting on its group: fundamental domain, cut-off function, unimodularity
+GroupApproximation.Taut.Kazhdan.Data GroupApproximation.Taut.Kazhdan.exists_latticeData GroupApproximation.Taut.Kazhdan.isUniformAction_group
