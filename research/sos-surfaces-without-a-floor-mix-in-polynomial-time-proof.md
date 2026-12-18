@@ -9,7 +9,7 @@ requires: []
 
 `c` is an absolute constant that may change from line to line. `ε` stands for numbers that depend on `β` only and tend to 0 as `β -> ∞`; they may change too. `β` is larger than an absolute constant and `L` is larger than a constant that depends on `β`. `Osc(f) = max f - min f`.
 
-Weak Poincaré inequalities with warm starts, and the idea of passing through a chain of equilibria that are warm starts for each other, are used in this way by Ganguly and Gheissari (https://arxiv.org/abs/2611.31180) for the Ising model in the plane, where the domain grows site by site. Here the boundary height sinks site by site.
+Weak Poincaré inequalities with warm starts, and the idea of passing through a chain of equilibria that are warm starts for each other, are used in this way by Ganguly and Gheissari (https://arxiv.org/abs/2611.31180) for the Ising model in the plane, where the domain grows site by site. Here the boundary height sinks site by site. Sweeping the square in diagonal strips from a corner, and the fact that in equilibrium the one open contour stays near the diagonal, are already in Caputo, Lubetzky, Martinelli, Sly and Toninelli, https://arxiv.org/abs/1205.6884, Section 8. There strips of width `L^(1/2+ε)` relax one after the other, which gives `exp(L^(1/2+o(1)))`. Here the boundary sinks one site at a time, and the open line itself is shown to relax in polynomial time. The expansion for the law of an open contour is in their Appendix A.3 as well.
 
 ## 0. Setting
 

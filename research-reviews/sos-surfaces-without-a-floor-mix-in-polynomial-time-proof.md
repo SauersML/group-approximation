@@ -38,6 +38,8 @@ Optional wording for a later version, no effect on the verdict: in 5(b), "the su
 ## Names and versions on main
 
 - `sos-surfaces-without-a-floor-mix-in-polynomial-time`: sha256 `0ecd58da0efac891dcd4e2e018cc135074d488b35669013ff5f1344550f39725`
-- `sos-surfaces-without-a-floor-mix-in-polynomial-time-proof`: sha256 `fde46341e0d8bb2e1195b4a661e276f85d2c092d9789788fe24572032ce951ec`
+- `sos-surfaces-without-a-floor-mix-in-polynomial-time-proof`: sha256 `85f746f4dfb6aa31f0767ab8d8d0621e900869dd2d31a909dc7a9de403a464d9`
 
 The hash of the claim page was renewed on 17 December 2026, after a change of the sentence on the search for earlier work. The reviewer has not seen this change.
+
+On 18 December 2026 a credit was added on the proof page, at the end of the paragraph on Ganguly and Gheissari: sweeping the square in diagonal strips, and the open contour that stays near the diagonal in equilibrium, are already in Caputo, Lubetzky, Martinelli, Sly and Toninelli (arXiv:1205.6884, Section 8). No statement and no step of the proof was changed. This reviewer has not read the added sentences. The sha256 of the proof page before this was `fde46341e0d8bb2e1195b4a661e276f85d2c092d9789788fe24572032ce951ec`.
