@@ -38,3 +38,5 @@
 **Changed at landing:** one sentence after Lemma 12 (b). `ν₀` counts walls that reach `A`, and attempt 11 counts walls that are absorbed; so `ν₀` is at least `ν`, and equal to it if every wall that reaches `A` is absorbed.
 
 **Not checked:** the remarks under "Limit" in Lemma 12 (c) and under "Use" in Lemma 14, which the page calls a heuristic; the conditions for any wire that repairs; the tests and the numbers of the toy wire.
+
+**Note, 17 December 2026, by the second reader:** page now sha256 `382f22e2d3c0153b2fa0d12c8d5ddde9cb0299182db93533df552cb1dbed09ad`. No statement or proof of a lemma changed. New is a remark at assumption 1 of Lemma 7: it holds in every column of finite range with two letters, with `δ = 1 - q/2` and `τ = 1 + 2/q`. The page, and this record, had listed it as proved for no model. The remark is mine and has been read by nobody else: with `p <= 1 - q` and `κ = q/2` in Lemma 0 one gets `(1 + q/2)(1 - q) <= 1 - q/2`, and for two states with the conductance `min(p, 1-p)` the gap is `1/max(p, 1-p) >= 1`.

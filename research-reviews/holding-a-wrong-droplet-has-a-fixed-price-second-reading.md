@@ -153,3 +153,13 @@ Same reader, by hand, in the text of the page. They are by another agent than th
 **Not checked:** attempts 13 and 16, what is said under "Breaks", the last sentence of attempt 15, the papers that are named.
 
 **Note, 17 December 2026:** page `holding-a-wrong-droplet-has-a-fixed-price` is now sha256 `8971d6161c394af4e43a9f39d4121f27a67d669690a9ab0e3389e3b31f730dfa`. Changed are only links to Lemmas 12 to 14, which stand on `price-against-damage-for-wrong-droplets`: the numbers "5 to 14", three entries in the short list, and the head of attempt 12. No statement or proof on this page changed.
+
+# Correction: the question was trivially true as phrased
+
+17 December 2026, by the second reader. Page now: sha256 `fcef92d06938e8e84b6c531aa33064d17555014120e34254fd9c9d71f8bae8f0`. The author of the section on the cold Ising model found that the question on this page, "Start here" and the inequality for the Ising model are true in every model as they were phrased. **I had read all three, had written "Start here" myself, and had not noticed it.** The verdicts on Lemmas 1 to 4, (HOLD) and Theorems 1 to 3 stand; none of these proofs uses the phrasing.
+
+- *Lemma 0: correct.* For a fixed outside, `‖m 1_A‖ = |m| √π(A) <= √p ‖f‖`, and the variance of `f` in `Q` is at most `𝓔_Q(f)/gap(Q)`. The mean of `𝓔_Q` over the outside is at most `𝓔(f)`. There are only finitely many outsides within the range and finitely many sets `Q ∩ V`, and `A` fails on "all right"; so `p < 1` and `gap(Q) > 0`.
+- *The new form.* For one `ρ` it follows from Lemma 0 with a box of radius `ρ`, but the constant gets worse with `ρ`. So "independent of `ρ`" is the content. The example for `B_ρ` allows `ρ/10` right sites, so no single place is forced.
+- *`ε > (1+m*)/2`:* the chance that 0 is minus is largest with minus outside, and for growing `Q` it falls to `(1+m*)/2`. Right.
+- *`b = 2`:* a block with mean spin at most `-3m*/4` has a share of at least `1/2 + 3m*/8` minus spins. The steps after that are right. **Not checked:** what is quoted from the paper of Bodineau and Martinelli.
+- *Theorem 1* gives every `ε > ε₀`: its proof assumes mass more than `ε` on "0 is minus" and only uses `ε > ε₀`. Right.
