@@ -69,8 +69,9 @@ example [Subsingleton Ω] : IsMixingOfAllOrders G μ := by
         have h3 : x ∈ A i := Set.mem_iInter.1 hx i
         rw [h1] at h3
         exact Set.notMem_empty x h3
+      have h3 : μ.real (A i) = 0 := by rw [h1, measureReal_empty]
       rw [h2, measureReal_empty]
-      exact (Finset.prod_eq_zero (Finset.mem_univ i) (by rw [h1, measureReal_empty])).symm
+      exact (Finset.prod_eq_zero (Finset.mem_univ i) h3).symm
   rw [h, sub_self, abs_zero]
   exact hε
 
@@ -92,28 +93,23 @@ lemma not_isMixingOfAllOrders [IsTopologicalGroup G] [NoncompactSpace G] {A : Se
     (hA : MeasurableSet A) (h : μ.real A = 1 / 2) : ¬ IsMixingOfAllOrders G μ := by
   intro hall
   obtain ⟨K, hK, hg⟩ := hall 2 (fun _ => A) (fun _ => hA) (1 / 4) (by norm_num)
-  have hK' : IsCompact (K ∪ (fun x : G => x⁻¹) ⁻¹' K) :=
-    hK.union ((Homeomorph.inv G).isCompact_preimage.2 hK)
+  have hK' : IsCompact (K ∪ (fun x : G => x⁻¹) '' K) := hK.union (hK.image continuous_inv)
   obtain ⟨g, hgK⟩ := (Set.ne_univ_iff_exists_notMem _).1 hK'.ne_univ
   have hfar : ∀ i j : Fin 2, i ≠ j →
       (![g, 1] : Fin 2 → G) i * ((![g, 1] : Fin 2 → G) j)⁻¹ ∉ K := by
-    intro i j hij hmem
-    match i, j with
-    | 0, 0 => exact hij rfl
-    | 0, 1 =>
-      have h1 : g * (1 : G)⁻¹ ∈ K := hmem
+    refine Fin.forall_fin_two.2 ⟨Fin.forall_fin_two.2 ⟨fun h => (h rfl).elim, fun _ hmem => ?_⟩,
+      Fin.forall_fin_two.2 ⟨fun _ hmem => ?_, fun h => (h rfl).elim⟩⟩
+    · have h1 : g * (1 : G)⁻¹ ∈ K := hmem
       rw [inv_one, mul_one] at h1
       exact hgK (Set.mem_union_left _ h1)
-    | 1, 0 =>
-      have h1 : 1 * g⁻¹ ∈ K := hmem
+    · have h1 : 1 * g⁻¹ ∈ K := hmem
       rw [one_mul] at h1
-      exact hgK (Set.mem_union_right _ h1)
-    | 1, 1 => exact hij rfl
+      exact hgK (Set.mem_union_right _ ⟨g⁻¹, h1, inv_inv g⟩)
   have h2 : |μ.real (⋂ i, (fun x : Ω => (![g, 1] : Fin 2 → G) i • x) ⁻¹' A) -
-      ∏ _i : Fin 2, μ.real A| < 1 / 4 := hg _ hfar
+      ∏ _i : Fin 2, μ.real A| < 1 / 4 := hg ![g, 1] hfar
   simp only [preimage_trivial, Set.iInter_const] at h2
   rw [Fin.prod_univ_two, h, show (1 / 2 : ℝ) - 1 / 2 * (1 / 2) = 1 / 4 by norm_num,
-    abs_of_pos (by norm_num)] at h2
+    abs_of_pos (by norm_num : (0 : ℝ) < 1 / 4)] at h2
   exact lt_irrefl _ h2
 
 /-- A fair coin. -/

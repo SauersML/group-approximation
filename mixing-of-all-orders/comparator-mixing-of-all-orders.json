@@ -1,0 +1,6 @@
+{
+  "challenge_module": "MixingOfAllOrders.Challenge",
+  "solution_module": "MixingOfAllOrders.Solution",
+  "theorem_names": ["MixingOfAllOrders.euclidean_space", "MixingOfAllOrders.commutative_group", "MixingOfAllOrders.matrix_group"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

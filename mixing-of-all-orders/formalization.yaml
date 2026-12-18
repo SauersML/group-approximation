@@ -1,0 +1,237 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Continuous mixing actions of R^n are mixing of all orders
+  description: >-
+    A measure preserving action of a group on a probability space is mixing if any two events become
+    independent when one of them is looked at a long time later, and mixing of all orders if this holds for any
+    number of events, looked at at times far from each other. V. A. Rokhlin asked in 1949, for one
+    transformation, whether the first implies the second. For actions of R^n this is a conjecture of
+    V. V. Ryzhikov, printed for all n in arXiv:2411.07234 (2024), section 3; in 1992 he called the case of R^2 open.
+    For two commuting transformations the answer is no, by an example of F. Ledrappier (1978).
+
+    Compared theorem one says yes for every continuous action of R^n and every n. The case n = 1 was
+    known: OpenAI, Rokhlin's multiple-mixing problem for one transformation (23 September 2026), Corollary 8.1.
+    Compared theorem two has the same for every commutative, locally compact, second countable Hausdorff group
+    without a compact open subgroup. Compared theorem three has it for every closed connected subgroup of GL_n(R).
+    It covers a part of a conjecture of A. N. Starkov (1997) on translations of homogeneous spaces of Lie groups.
+
+    If mixing of some order fails, the proof of OpenAI finds finite blocks of functions. Functions of different blocks
+    are orthogonal, time carries blocks to blocks, and one block stays correlated with the system. This is the
+    hard part, and it is theirs. A small time moves a function only a little, so it carries no block to another one. Hence some
+    block stands still at times arbitrarily far away, and by mixing it has no correlation left. For matrices the
+    times needn't commute. If conjugation by the far times is unbounded, a short time looks long from some of the
+    places, an idea of S. Mozes. If it is bounded, the times almost commute with small ones after
+    a correction in a larger group, and the action is extended to that group by coinduction.
+
+    Noncommutative connected groups that aren't isomorphic to a closed group of matrices are not covered, and
+    neither are groups with a compact open subgroup, such as discrete groups.
+
+    The proofs use only the axioms propext, Classical.choice and Quot.sound. AI agents, directed by Sauers, found
+    the argument, wrote the Lean proof on the basis of OpenAI's, and wrote this text. No human expert has reviewed it.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DS, math.PR]
+  msc2020: [37A25, 37A15, 28D15, 22D40]
+
+sources:
+  - title: "Mixing of all orders for continuous actions of R^n and of closed connected groups of matrices"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof on the basis of OpenAI's and wrote the prose, under the author's
+          direction
+    note: >-
+      The Lean files are in the public repository SauersML/group-approximation, branch palomar-packages, since
+      18 December 2026, 01:42 UTC (commit bc02e87db3e4); the files on which CompactForm.lean and Solution.lean rest compile
+      since 02:55 UTC (commit a733c959aad6).
+      The search for earlier answers is not finished.
+
+  - title: "Multiple mixing, 75 years of Rokhlin's problem"
+    authors: ["V. V. Ryzhikov"]
+    year: "2024"
+    type: paper
+    id: "https://arxiv.org/abs/2411.07234"
+    location: "version 2, section 3, page 8"
+    relationship: background
+    note: >-
+      The question: "One can safely conjecture (the author did this more than 30 years ago in one of his
+      publications) that for flows, the Rokhlin problem has positive solution even in the class of R^n-actions."
+
+  - title: "Rokhlin's multiple-mixing problem for one transformation"
+    authors: ["OpenAI"]
+    year: "2026"
+    type: paper
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026/paper.pdf"
+    location: "Theorem 1.1; Corollary 8.1, part 2; sections 3 to 5"
+    relationship: background
+    license: Apache-2.0
+    note: >-
+      The answer for one transformation and for one real time. Sections 3 to 5, which find the blocks, are the hard
+      part of the proof here. The last step of that paper is replaced by one about small times.
+
+  - title: "New progress in the theory of homogeneous flows"
+    authors: ["A. N. Starkov"]
+    year: "1997"
+    type: paper
+    id: "https://doi.org/10.1070/RM1997v052n04ABEH002060"
+    location: "Russian Math. Surveys 52:4, page 790"
+    relationship: background
+    note: >-
+      "Conjecture. The Rokhlin problem has positive solution for all homogeneous actions of the form (Γ \ G, F),
+      where F is a closed subgroup of G and Γ is a lattice in G." He proved the case F = R in Dokl. Akad. Nauk 333
+      (1993), a note known to us only from later papers. Compared theorem three covers connected F that are isomorphic to a closed
+      subgroup of some GL_n(R).
+
+  - title: "On endomorphisms of compact commutative groups"
+    authors: ["V. A. Rokhlin"]
+    year: "1949"
+    type: paper
+    location: "Izv. Akad. Nauk SSSR Ser. Mat. 13, 329-340 (in Russian)"
+    relationship: background
+    note: "The question for one transformation. Known to us from later papers."
+
+  - title: "Un champ markovien peut être d'entropie nulle et mélangeant"
+    authors: ["François Ledrappier"]
+    year: "1978"
+    type: paper
+    location: "C. R. Acad. Sci. Paris Sér. A 287, 561-563"
+    relationship: background
+    note: "The example for two commuting transformations. Known to us from later papers."
+
+  - title: "Mixing of all orders of Lie groups actions"
+    authors: ["Shahar Mozes"]
+    year: "1992"
+    type: paper
+    id: "https://doi.org/10.1007/BF01231889"
+    location: "Invent. Math. 107, 235-241; erratum 119 (1995), 399, https://doi.org/10.1007/BF01245188"
+    relationship: background
+    note: >-
+      Mixing of all orders for a class of Lie groups that contains the semisimple groups with finite centre. The idea that
+      conjugation by a far time makes a short time long is from there. Known to us from abstracts and quotations.
+
+  - title: "The horocycle flow is mixing of all degrees"
+    authors: ["Brian Marcus"]
+    year: "1978"
+    type: paper
+    id: "https://doi.org/10.1007/BF01390274"
+    location: "Invent. Math. 46, 201-209"
+    relationship: background
+    note: "Mixing of all orders for horocycle flows. Read only at page 203."
+
+  - title: "Papers of V. V. Ryzhikov on multiple mixing and joinings"
+    authors: ["V. V. Ryzhikov"]
+    year: "1991-2000"
+    type: paper
+    location: >-
+      Mat. Zametki 49:6 (1991), 98-106; Mat. Zametki 52:3 (1992), 130-140; J. Dynam. Control Systems 2 (1996), 1-19;
+      Sb. Math. 188 (1997), 237-263; Funct. Anal. Appl. 34 (2000), 73-75
+    relationship: background
+    note: >-
+      The statement for R^n under further conditions, on conjugacies within the action, on its joinings or on its local
+      rank. The papers of 1992 (page 138) and 1997 (page 250) call it open for R^2. The one of 1996 is known to us only from its
+      abstract and quotations.
+
+  - title: "Papers of S. V. Tikhonov on extreme failures of multiple mixing"
+    authors: ["S. V. Tikhonov"]
+    year: "2015-2021"
+    type: paper
+    location: >-
+      Math. Notes 97 (2015), 652-656; Math. Notes 103 (2018), 977-989; Proc. Steklov Inst. Math. 308 (2020), 229-237;
+      Trudy Mosk. Mat. Obshch. 82:1 (2021), 205-215
+    relationship: background
+    note: >-
+      Continuous actions of R^n can't fail in the way of Ledrappier's example, nor in a way close to it, since a continuous
+      function can't jump. The papers of 2015 and 2018 are known to us only from a review and quotations.
+
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/Dynamics/MultipleMixing"
+    relationship: adapts
+    note: >-
+      OpenAI's formal proof that a mixing transformation is mixing of all orders, for Lean and Mathlib 4.34.1, Apache License
+      2.0. The files in MixingOfAllOrders/MultipleMixing and parts of Defs, LimitLaws, Blocks and Core come from it. The head of
+      each of these files names the source and says what was changed; mainly, time is a group of maps and not one map.
+
+status:
+  scope: >-
+    MixingOfAllOrders/Challenge.lean states three theorems, for R^n, for commutative groups and for closed connected
+    groups of matrices, and MixingOfAllOrders/Solution.lean proves them, with no assumption beyond those in the statements.
+    Not covered: noncommutative connected groups that aren't isomorphic to a closed group of matrices.
+    Compiled with Lean and Mathlib 4.37.0 on 18 December 2026 (08:44 UTC); the axioms and all proofs in Lean's kernel were
+    checked in the same run.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: MixingOfAllOrders.euclidean_space
+      file: MixingOfAllOrders/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-mixing-of-all-orders.json
+    - declaration: MixingOfAllOrders.commutative_group
+      file: MixingOfAllOrders/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-mixing-of-all-orders.json
+    - declaration: MixingOfAllOrders.matrix_group
+      file: MixingOfAllOrders/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-mixing-of-all-orders.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument, wrote the Lean proof on the basis of OpenAI's and wrote the text. Sauers directed the
+    work. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    Ryzhikov's conjecture is about actions of R^n without naming a kind of continuity; here a small time changes a
+    measurable set only by a set of small measure. On a standard probability space every action that is measurable in both
+    variables is continuous in this sense. The probability space needn't be a standard one. Starkov's
+    conjecture is about all closed subgroups F of a Lie group; compared theorem three covers only those that are connected and
+    isomorphic to a closed subgroup of some GL_n(R).
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    An AI agent that had no part in the proof compared the definitions and the three statements in Challenge.lean with the
+    printed sentence of Ryzhikov and with Starkov's conjecture as quoted in this file, and by script with CompactForm.lean and
+    Solution.lean. It did not open Starkov's paper, and it did not read the proofs. No human expert has reviewed this work.
+
+alignment:
+  namespace: MixingOfAllOrders
+  statements:
+    - source: "arXiv:2411.07234v2, section 3, page 8"
+      lean: MixingOfAllOrders.euclidean_space
+      module: MixingOfAllOrders.Challenge
+      status: "proof written, not yet compiled"
+      note: "For every n. The case n = 1 is Corollary 8.1, part 2, of OpenAI's paper."
+    - source: "Not a printed question; it contains the first statement"
+      lean: MixingOfAllOrders.commutative_group
+      module: MixingOfAllOrders.Challenge
+      status: "proof written, not yet compiled"
+      note: "Commutative, locally compact, second countable Hausdorff groups without a compact open subgroup."
+    - source: "Russian Math. Surveys 52:4 (1997), page 790, for a part of the groups F"
+      lean: MixingOfAllOrders.matrix_group
+      module: MixingOfAllOrders.Challenge
+      status: "proof written, not yet compiled"
+      note: "All continuous actions of closed connected subgroups of GL_n(R), homogeneous or not."
+
+acknowledgements: >-
+  The questions are due to V. A. Rokhlin, V. V. Ryzhikov and A. N. Starkov. The hard part of the proof, the finite
+  blocks, and the Lean code for it are OpenAI's. The use of conjugation by far times is an idea of S. Mozes. S. V. Tikhonov
+  excluded the extreme failures for actions of R^n with the remark that a continuous function can't jump. That a closed connected group of
+  matrices is generated by its one-parameter groups goes back to J. von Neumann. Built on Lean 4 and Mathlib, with the work of
+  all their contributors. We claim no approval by anybody cited here.

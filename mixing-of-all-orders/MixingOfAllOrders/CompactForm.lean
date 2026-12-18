@@ -58,37 +58,29 @@ lemma exists_isCompact_of_farApart {G : Type*} [Group G] [TopologicalSpace G] {k
     ∃ K : Set G, IsCompact K ∧
       ∀ a : Fin k → G, (∀ i j, i ≠ j → a i * (a j)⁻¹ ∉ K) → p a := by
   let S : Set G → Set (Fin k → G) := fun K => {a | ∀ i j, i ≠ j → a i * (a j)⁻¹ ∉ K}
-  have hle : (⨅ K ∈ {K : Set G | IsCompact K}, 𝓟 (S K)) ≤ farApart G k := by
+  have hle : (⨅ K : {K : Set G // IsCompact K}, 𝓟 (S K.1)) ≤ farApart G k := by
     unfold farApart
     refine le_iInf fun i => le_iInf fun j => le_iInf fun hij => tendsto_iff_comap.1 ?_
     refine hasBasis_cocompact.tendsto_right_iff.2 fun C hC => ?_
-    have h1 : S C ∈ ⨅ K ∈ {K : Set G | IsCompact K}, 𝓟 (S K) :=
-      mem_iInf_of_mem C (mem_iInf_of_mem hC (mem_principal_self _))
+    have h1 : S C ∈ ⨅ K : {K : Set G // IsCompact K}, 𝓟 (S K.1) :=
+      mem_iInf_of_mem ⟨C, hC⟩ (mem_principal_self _)
     filter_upwards [h1] with a ha
     have ha' : ∀ i j, i ≠ j → a i * (a j)⁻¹ ∉ C := ha
     exact Set.mem_compl (ha' i j hij)
-  have hdir : DirectedOn ((fun K => 𝓟 (S K)) ⁻¹'o (· ≥ ·)) {K : Set G | IsCompact K} := by
-    intro K₁ h₁ K₂ h₂
-    have h₁' : IsCompact K₁ := h₁
-    have h₂' : IsCompact K₂ := h₂
-    refine ⟨K₁ ∪ K₂, ?_, ?_, ?_⟩
-    · exact h₁'.union h₂'
-    · change 𝓟 (S (K₁ ∪ K₂)) ≤ 𝓟 (S K₁)
-      refine principal_mono.2 fun a ha => ?_
-      have ha' : ∀ i j, i ≠ j → a i * (a j)⁻¹ ∉ K₁ ∪ K₂ := ha
-      have h3 : ∀ i j, i ≠ j → a i * (a j)⁻¹ ∉ K₁ := fun i j hij hK =>
-        ha' i j hij (Set.mem_union_left K₂ hK)
-      exact h3
-    · change 𝓟 (S (K₁ ∪ K₂)) ≤ 𝓟 (S K₂)
-      refine principal_mono.2 fun a ha => ?_
-      have ha' : ∀ i j, i ≠ j → a i * (a j)⁻¹ ∉ K₁ ∪ K₂ := ha
-      have h3 : ∀ i j, i ≠ j → a i * (a j)⁻¹ ∉ K₂ := fun i j hij hK =>
-        ha' i j hij (Set.mem_union_right K₁ hK)
-      exact h3
-  have hmem : {a | p a} ∈ ⨅ K ∈ {K : Set G | IsCompact K}, 𝓟 (S K) := hle h
-  obtain ⟨K, hK, hp⟩ := (mem_biInf_of_directed hdir ⟨∅, isCompact_empty⟩).1 hmem
-  refine ⟨K, hK, fun a ha => ?_⟩
-  have h4 : a ∈ S K := ha
+  have hmono : ∀ K₁ K₂ : Set G, K₁ ⊆ K₂ → S K₂ ⊆ S K₁ := by
+    intro K₁ K₂ h12 a ha
+    have ha' : ∀ i j, i ≠ j → a i * (a j)⁻¹ ∉ K₂ := ha
+    have h3 : ∀ i j, i ≠ j → a i * (a j)⁻¹ ∉ K₁ := fun i j hij hK => ha' i j hij (h12 hK)
+    exact h3
+  have hdir : Directed (· ≥ ·) fun K : {K : Set G // IsCompact K} => 𝓟 (S K.1) := fun K₁ K₂ =>
+    ⟨⟨K₁.1 ∪ K₂.1, K₁.2.union K₂.2⟩,
+      principal_mono.2 (hmono _ _ Set.subset_union_left),
+      principal_mono.2 (hmono _ _ Set.subset_union_right)⟩
+  have : Nonempty {K : Set G // IsCompact K} := ⟨⟨∅, isCompact_empty⟩⟩
+  have hmem : {a | p a} ∈ ⨅ K : {K : Set G // IsCompact K}, 𝓟 (S K.1) := hle h
+  obtain ⟨K, hp⟩ := (mem_iInf_of_directed hdir _).1 hmem
+  refine ⟨K.1, K.2, fun a ha => ?_⟩
+  have h4 : a ∈ S K.1 := ha
   exact mem_principal.1 hp h4
 
 /-- Mixing of all orders along the filter `farApart` is mixing of all orders. -/
@@ -102,8 +94,7 @@ lemma isMixingOfAllOrders_of_tendsto {G Ω : Type*} [Group G] [TopologicalSpace 
   have h1 := Metric.tendsto_nhds.1 (tendsto_prod_iff_real.1 (h k A hA)) ε hε
   obtain ⟨K, hK, h2⟩ := exists_isCompact_of_farApart h1
   refine ⟨K, hK, fun g hg => ?_⟩
-  have h3 := h2 g hg
-  rw [Real.dist_eq] at h3
-  exact h3
+  rw [← Real.dist_eq]
+  exact h2 g hg
 
 end MixingOfAllOrders
