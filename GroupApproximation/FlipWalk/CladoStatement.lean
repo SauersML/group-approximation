@@ -21,11 +21,10 @@ let `E ∪ s` be the new cluster. There are exactly three ways to do this: cut `
 cut `s` and glue it to `E`, or cut `F` and glue it to the edge above `D ∪ s`. So each exchange of one
 cluster has the probability `3 * (1 / (2 n - 2)) * (1 / 4) = 3 / (8 (n - 1))`.
 
-The count of the three ways is an explanation and is not proved in these files.
-
-This file has only the definitions and the statements, no proofs of them. The file `CladoMain` is
-about the statement with `log n`. For the one with `n ^ (3/2 + ε)` there is no Lean proof in these
-files.
+This file has only the definitions and the statements, no proofs of them. The statement with `log n`
+is proved in the file `CladoMain`, the one with `n ^ (3/2 + ε)` in `Power.Final`. The step "cut and
+glue" itself is defined in `LiteralStatement`; `Literal` proves that for `n ≥ 2` it has the matrix
+`rotation n`.
 -/
 
 set_option autoImplicit false

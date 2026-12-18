@@ -5807,6 +5807,7 @@ import GroupApproximation.FlipWalk.Power.Moves
 import GroupApproximation.FlipWalk.Power.Normal
 import GroupApproximation.FlipWalk.Power.Profiles
 import GroupApproximation.FlipWalk.Power.Scale
+import GroupApproximation.FlipWalk.PowerMain
 import GroupApproximation.FlipWalk.Profile
 import GroupApproximation.FlipWalk.Shape
 import GroupApproximation.FlipWalk.ShapeBasic

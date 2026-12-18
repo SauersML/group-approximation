@@ -20,9 +20,8 @@ There are two statements. `SlowerThanThreeHalves`: the relaxation time is at lea
 `n ^ (3/2) * log n`. `SlowerByAPower`: it is at least a constant times `n ^ (3/2 + ε)`, for some
 `ε > 0`; this is stronger. By each of them the upper bound asked for does not hold for this walk.
 
-This file has only the definitions and the statements, no proofs of them. The file `Main` is about
-the first statement. For the second one there is no complete Lean proof in these files: `Power`
-derives it from the statement `ProfilesExist`, which is not proved here.
+This file has only the definitions and the statements, no proofs of them. The first statement is
+proved in the file `Main`, the second one in `Power.Final`.
 -/
 
 set_option autoImplicit false
