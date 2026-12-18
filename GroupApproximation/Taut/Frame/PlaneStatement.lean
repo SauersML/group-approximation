@@ -20,7 +20,8 @@ proofs need that `Γ` preserves the orientation. Every isometry of the plane doe
 
 * `PlaneTheoremOne`: every integrable ergodic coupling of `Γ` with itself is given by isometries.
 * `PlaneTheoremTwo`: the same without integrability, if `Γ` has Kazhdan's property (T). Every such `Γ`
-  has it, by a theorem of B. Kostant; it is a hypothesis here and is not proved.
+  has it, by a theorem of B. Kostant. Here it is a hypothesis; it is proved in
+  `Taut/Kazhdan/PlaneMain`.
 
 Between the pieces there are four statements, each about the plane alone: `PlaneBoundaryStatement`,
 `PlaneDegreeStatement`, `PlaneIntegrableStatement` and `PlaneHyperbolicStatement`. The first three

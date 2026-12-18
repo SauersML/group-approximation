@@ -7,10 +7,12 @@ import GroupApproximation.Taut.Simplex.Plane
 /-!
 # Lattices of the Cayley hyperbolic plane: all couplings and all measure equivalent groups
 
-Two premises of theorems in this file are not proved here:
+Two premises of theorems in this file are not proved in it:
 
 * `HasKazhdanPropertyT Γ`: the lattice `Γ` has property (T). `planeTheoremTwo`, `planeAllGroups`,
-  `planeAllGroups_self` and `planeIsTaut` have this premise.
+  `planeAllGroups_self` and `planeIsTaut` have this premise. It holds for every such `Γ`. This is
+  `hasKazhdanPropertyT_of_isPlaneLattice` in `Taut/Kazhdan/PlaneMain`, which imports this file and
+  states `planeTheoremTwo`, `planeAllGroups` and `planeIsTaut` without this premise.
 * `IsPlaneLattice Γ` for some `Γ`: the plane has a torsion-free cocompact lattice `Γ`.
   `planeAllGroups` and `planeIsTaut` have the premise that there is such a `Γ`, and that it has
   property (T).
@@ -30,8 +32,8 @@ Let `Γ` be a torsion-free cocompact lattice of the Cayley hyperbolic plane.
 * `planeIsTaut`: if there is such a `Γ` with property (T), the isometry group of the plane is taut, that
   is, each of its couplings with itself has exactly one equivariant map to it, up to null sets.
 
-Property (T) of `Γ` always holds, because the group `F₄(-20)` has it (B. Kostant) and lattices inherit
-it (D. Kazhdan). That there is such a `Γ` is a theorem of A. Borel (1963). No other theorem of the
+That the group `F₄(-20)` has property (T) is due to B. Kostant, and that lattices inherit it to
+D. Kazhdan. That there is such a `Γ` is a theorem of A. Borel (1963). No other theorem of the
 literature is a hypothesis.
 
 The way from `planeTheoremTwo` to `planeAllGroups` is Theorem 2.1 of U. Bader, A. Furman and
