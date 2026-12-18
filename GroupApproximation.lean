@@ -8034,6 +8034,7 @@ import GroupApproximation.Taut.Integrable.Start
 import GroupApproximation.Taut.Integrable.Statement
 import GroupApproximation.Taut.Integrable.Tail
 import GroupApproximation.Taut.Integrable.TreeKernel
+import GroupApproximation.Taut.Kazhdan.Data
 import GroupApproximation.Taut.Lattice.Action
 import GroupApproximation.Taut.Lattice.Cutoff
 import GroupApproximation.Taut.Lattice.Example
