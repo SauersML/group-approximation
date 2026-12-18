@@ -62,7 +62,7 @@ Not checked by me: the papers of others, priority, and the sections "Questions" 
 
 ## Names and versions on main
 
-- `tree-walks-relax-slower-than-n-to-three-halves`: sha256 `5c9d89c8f02a25d3598a5a10ddff9c7869ccc71d791f6ea83066fb5dfa7b1f2a`
+- `tree-walks-relax-slower-than-n-to-three-halves`: sha256 `7ff4893b3d8ae628163aa4a639a0cd370cacd391b137a97bf7b121122f0ff15e`
 - `tree-walks-relax-slower-than-n-to-three-halves-proof`: sha256 `df7849cb730b240944d77ece6fb9fab40194635e9ab255bcb996d14b2d4726b3`
 
 Later on 17 December 2026 the claim page got three sentences on a search in arXiv and on one neighbouring chain, and its hash above was renewed. The reader has not read these sentences; the theorem and the proof page did not change.
@@ -70,3 +70,5 @@ Later on 17 December 2026 the claim page got three sentences on a search in arXi
 Once more on 17 December 2026 the claim page changed: credits to R. Gotlieb and J. Schweinsberg, a form of the conjecture from a thesis of E. Cohen with the remark that the theorem excludes it too, and what was read and searched. Its hash above was renewed. The reader has not read these changes; the theorem and the proof page are the same.
 
 Later on 17 December 2026 attempts were added to the claim page. The reader has not read them. No statement and no step of the proof changed.
+
+Later on 17 December 2026 the status line of the claim page was changed: the theorem on the relaxation times is now proved in Lean, too, by another proof. This reviewer has not read the new lines and has not looked at the Lean files.
