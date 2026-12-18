@@ -6251,6 +6251,10 @@ import GroupApproximation.Growth.Energy.Operator
 import GroupApproximation.Growth.Energy.Several
 import GroupApproximation.Growth.Energy.Statement
 import GroupApproximation.Growth.Energy.Weights
+import GroupApproximation.Growth.Exact.Joint
+import GroupApproximation.Growth.Exact.JointStatement
+import GroupApproximation.Growth.Exact.OnePoint
+import GroupApproximation.Growth.Exact.Statement
 import GroupApproximation.Growth.Exact.Steps
 import GroupApproximation.Growth.Exact.StepsStatement
 import GroupApproximation.Growth.Frame.ByStart
