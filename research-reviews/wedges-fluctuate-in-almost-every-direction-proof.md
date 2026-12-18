@@ -65,8 +65,10 @@ The version read was a single page with the claim and the proof; the letters and
 ## Names and versions on main
 
 - `wedges-fluctuate-in-almost-every-direction`: sha256 `08298af7abc34afa262ad300fc6196f4bce1a74b13816163aeea5411f53074d7`
-- `wedges-fluctuate-in-almost-every-direction-proof`: sha256 `2ffa49b1d939de14637f00d8bb1779e83e290ccdb1ec72033f9ca32cfec98947`
+- `wedges-fluctuate-in-almost-every-direction-proof`: sha256 `03e2f9eeef9edc3794f0fe6c29fa020bb501e14c715cc7f8f40590d05387bacf`
 
 Later on 17 December 2026 credits were added to the section "What was known" of the claim page: two texts that have been public since 14 December, and one sentence with a link to `at-every-large-time-some-slope-has-exponent-one-third`. The reviewer had asked for these credits.
 
 Later on 17 December 2026 this reader compared both pages, too: the claim page in the version `51637a261d8094d996da77264c474de5682d1723b3b57fe6993c5aad9badc95c` and the proof page as it is on main, and found them right. The claim page on main differs from that version in one place only: the page it links to has a shorter name here.
+
+Later on 17 December 2026 two sentences of the proof page outside the proof were changed: they now refer to `the-bend-of-the-speed-decides-the-exponent` for the argument with two stages. No step rests on that page. This reviewer read the version before.

@@ -37,7 +37,7 @@ where straight edges of slopes `a`, `a'` stay surely within `R >= β` of their l
 because `bℓ = T^(4σ_1)/b` and `T^(σ_1) ℓ^(1/2) = T^(3σ_1)/b`.
 * So somewhere right of `x` the step of `W^y` is smaller than that of `e_+`. By the lemma on signs it is not larger at `x`.
 
-[E] needs two stages, because its start is a straight edge, and so two pieces of slopes with enough bend one after the other. Here one piece is enough. So it does no harm if the bend sits in a corner.
+The proof of `the-bend-of-the-speed-decides-the-exponent`, Part 1, needs two stages, because its start is a straight edge, and so two pieces of slopes with enough bend one after the other. Here one piece is enough. So it does no harm if the bend sits in a corner.
 
 **The slopes `a`, `a'` exist.** Let `G(w) = r - v'_+(w)`. It does not decrease. By (N), `G(w) >= s := T^(-1/3-σ)` for `w > u + D/2`.
 * *A place where `G` does not double.* Let `w_j = u + D/2 + b + 4jb`, `0 <= j <= J = T^η/16`. `G(w_0) >= s` and `G(w_J) <= C`. If `G(w_(j+1)) > 2G(w_j)` for all `j < J`, then `C > 2^J s`, which is false for large `T`. So there is `j` with `G(w_(j+1)) <= 2G`, `G := G(w_j) >= s`. The bend `-dv'` between `w_j` and `w_(j+1)` is at most `G`.
@@ -48,4 +48,4 @@ because `bℓ = T^(4σ_1)/b` and `T^(σ_1) ℓ^(1/2) = T^(3σ_1)/b`.
 
 1. *Close to exclusion (small `e`, or many moves both ways).* `v` is then uniformly close to a parabola. But polygons are, too. Closeness of `v` says nothing about `v''` without a bound for the bend from above.
 2. *Speeds at finite time.* `E h_T(0)/T` is within about `T^(-2/3)` of `v`. Over slopes at distance `T^(-1/3)` this error has the size of the bend itself. So each scale can change the bend by a fixed factor, and nothing is gained by letting `T` grow.
-3. *Slopes that are typical for the measure `-dv'`, for straight edges.* There the bend over `l` is at least `l^(1+ε)` for all small `l`. But the proof in [E] needs two pieces of bend one after the other, and an isolated corner has only one. This led to the wedge.
+3. *Slopes that are typical for the measure `-dv'`, for straight edges.* There the bend over `l` is at least `l^(1+ε)` for all small `l`. But the proof just named, for a straight edge, needs two pieces of bend one after the other, and an isolated corner has only one. This led to the wedge.
