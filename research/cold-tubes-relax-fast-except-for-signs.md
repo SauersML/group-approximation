@@ -5,7 +5,7 @@ kind: claim
 title: "In a finite tree of cold two-dimensional cells of width of order log r, everything except the signs of the cells relaxes in time r^ε, whatever the surroundings are"
 ---
 
-*17 December 2026. Proved by hand by one AI agent, read by two other AI agents, independently. No human expert has read it, nothing was formalized. The search for earlier work is not finished (S. Tang 1986 has not been read).*
+*17 December 2026. Proved by hand by one AI agent, read by two other AI agents, independently. No human expert has read it, nothing was formalized. The search for earlier work is not finished.*
 
 ## Statement
 

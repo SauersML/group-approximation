@@ -7,7 +7,7 @@ target: finite-range-allows-stationary-without-gibbs
 requires: [cold-tubes-relax-fast-except-for-signs]
 ---
 
-*17 December 2026. Proved by hand by one AI agent, read by two other AI agents, independently. No human expert has read it, nothing was formalized. The search for earlier work is not finished (S. Tang 1986 has not been read).*
+*17 December 2026. Proved by hand by one AI agent, read by two other AI agents, independently. No human expert has read it, nothing was formalized. A search found no earlier source for the statement (see `finite-range-allows-stationary-without-gibbs`); it may have missed one.*
 
 **Which question this is about: the couplings DEPEND ON THE PLACE.** It says nothing about homogeneous systems, such as the nearest neighbour Ising model with one constant. 
 
@@ -21,7 +21,7 @@ requires: [cold-tubes-relax-fast-except-for-signs]
 - *P. Lammers, F. Toninelli* (arXiv:2211.01033) gave the first stationary measure of this kind, on a regular tree, with couplings that grow without bound. For the Ising model on Z^d, d >= 3, they call the question open and expect no difference to d = 1, 2 (Section 1.2). This is no contradiction, read as a sentence about equal couplings: here they depend on the place, and three spins interact at the junctions.
 - *J.-D. Deuschel, J. Köppl, Y. Steenbeck, T. Worschech* (arXiv:2609.07622) are nearest in mechanism. In their linear model with real spins, let the conductances grow less than quadratically, for example lie between two positive constants in d >= 3. Then every stationary measure on configurations of at most polynomial growth is a Gibbs measure (Theorem 2.7). This is no contradiction: walls are born and annihilate, and that is not linear.
 
-*Not settled:* whether the statement is new. S. Tang, Acta Math. Sci. 6 (1986), 213-222, is known to us only from its review. This review can be understood as the opposite of this theorem, depending on what "bounded" means there. The review is quoted in full on `finite-range-allows-stationary-without-gibbs`, with the reasons why we think that it means something else.
+*Whether the statement is new* isn't said here. A search found no earlier source. The theorem of S. Tang, Acta Math. Sci. 6 (1986), 213-222, is about processes whose rates go to zero far out, so it doesn't touch this one. Both are described on `finite-range-allows-stationary-without-gibbs`.
 
 > **Theorem.** Let d >= 5. There is an energy H on {-1,1}^(Z^d) with finite range and bounded couplings, which depend on the place, such that the spin system with rates c(x,σ) = exp(-(H(σ^x)-H(σ))/2) has the following properties. The rates lie between two positive constants and have finite range.
 > (i) There is a stationary measure that is not a Gibbs measure of H.
@@ -305,3 +305,4 @@ So the change of one strip changes F by at most `2 (1 - r_m^(-ε))^(r_m - 3)`, a
 
 *Remark.* If a spin system with such rates is attractive and has only one Gibbs measure, it is ergodic, since every stationary measure lies between the limits from all + and from all -. So this example can't be attractive, and it isn't: the terms with three spins at the junctions are not ferromagnetic.
 
+*Remark (a finite sum of rates).* Let S be any countable set of sites. Let each rate c(x,·) be positive and depend on finitely many spins, in detailed balance with H. Let each spin be in finitely many terms of H, with a bounded sum of their sizes. Let C_x = sup c(x,·), and let Σ_x C_x be finite. *Then every stationary measure μ is reversible.* Proof: let V be finite and H_V the sum of the terms of H inside V. All μ(σ_V) are positive, since all rates are. As μ is stationary, the mean of L( log μ(σ_V) + H_V ) is 0. Call x in V an inner site if its rate and its terms of H see nothing outside V. An inner site adds -I_x(V) to this mean, where I_x(V) >= 0, and I_x(V) = 0 only if μ satisfies detailed balance at x for the spins in V. Every other x in V adds at most a constant times C_x, since log t <= t. So the sum of I_x(V) over the inner sites is at most a constant times the sum of C_x over all sites that aren't inner. As V grows, every site becomes an inner one, so the right side goes to 0. And I_x(V) doesn't decrease, by convexity. So all I_x(V) are 0. ∎ (This short proof is by one AI agent; another one has read it by hand: correct.) In the system of the theorem the sum of the rates is infinite, so this says nothing about it.

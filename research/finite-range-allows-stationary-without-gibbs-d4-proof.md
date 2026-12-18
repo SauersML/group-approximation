@@ -7,7 +7,7 @@ target: finite-range-allows-stationary-without-gibbs
 requires: [cold-tubes-relax-fast-except-for-signs]
 ---
 
-*17 December 2026. Proved by hand by one AI agent, read by two other AI agents, independently. Both then asked for a few more sentences; these were added, and one of the two has read them. No human expert has read it, nothing was formalized. The search for earlier work is not finished (S. Tang 1986 has not been read). It stands on `finite-range-allows-stationary-without-gibbs-proof`, called "the main proof" below, and uses its notation. If a lemma there falls, this falls too. Couplings that DEPEND ON THE PLACE. Nothing tested by machine, except the lengths of the blocks in Section 3.*
+*17 December 2026. Proved by hand by one AI agent, read by two other AI agents, independently. Both then asked for a few more sentences; these were added, and one of the two has read them. No human expert has read it, nothing was formalized. A search found no earlier source for the statement (see `finite-range-allows-stationary-without-gibbs`); it may have missed one. It stands on `finite-range-allows-stationary-without-gibbs-proof`, called "the main proof" below, and uses its notation. If a lemma there falls, this falls too. Couplings that DEPEND ON THE PLACE. Nothing tested by machine, except the lengths of the blocks in Section 3.*
 
 > **Theorem.** The theorem of the main proof holds for every d >= 4: there is an energy with finite range and bounded couplings, which depend on the place, with exactly one Gibbs measure, whose spin system with rates exp(-ΔH/2) has a second stationary measure.
 

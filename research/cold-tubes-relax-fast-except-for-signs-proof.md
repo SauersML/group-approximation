@@ -7,7 +7,7 @@ target: cold-tubes-relax-fast-except-for-signs
 requires: []
 ---
 
-*17 December 2026. Proved by hand by one AI agent, read by two other AI agents, independently. No human expert has read it, nothing was formalized. The search for earlier work is not finished (S. Tang 1986 has not been read).* *Couplings that depend on the place.*
+*17 December 2026. Proved by hand by one AI agent, read by two other AI agents, independently. No human expert has read it, nothing was formalized. The search for earlier work is not finished.* *Couplings that depend on the place.*
 
 **What I am least sure of:** (1) Lemma 1, the deletion of contours when the set S touches the free top and bottom; (2) in the proof of Theorem T2, the bookkeeping of what is known about the configuration (statement (I)); (3) in Theorem T3, the constants when many strips are cut one after another.
 
