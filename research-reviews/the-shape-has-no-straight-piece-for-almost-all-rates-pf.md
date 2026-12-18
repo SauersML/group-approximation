@@ -119,5 +119,7 @@ With R4, R5 and R6 put in as written, nothing else has to be read again. I then 
 
 ## Names and versions on main
 
-- `the-shape-has-no-straight-piece-for-almost-all-rates`: sha256 `cb0fcd4fff96bad33b6e53cd4cdafe83a8a20b4d72b1b0462e133f8e34150074`
+- `the-shape-has-no-straight-piece-for-almost-all-rates`: sha256 `9f851a734e459a82529ef04e5e2b663a7e5b882e74de9e7550a2ec4f79414a29`
 - `the-shape-has-no-straight-piece-for-almost-all-rates-pf`: sha256 `af2a754c1f3c65eef650a0aa7584f9a02eaa84ed2925e8f43828f23700e1ed26`
+
+Later on 17 December 2026 more earlier work was named in "What was known" on the claim page `the-shape-has-no-straight-piece-for-almost-all-rates`. The statement and the proof are unchanged. This reviewer has not read the new lines.

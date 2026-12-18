@@ -94,9 +94,11 @@ The page `inserted-time-fails-for-edges-that-shrink`, about a failed attempt at 
 
 ## Names and versions on main
 
-- `shrinking-edges-fluctuate-by-at-most-one-third`: sha256 `94846a2e2cebd27cedfb5b57bdee9b19a9f4b2e6e553465e412961356e73c565`
+- `shrinking-edges-fluctuate-by-at-most-one-third`: sha256 `6a5f7a16645efcc2ffb4692545d1603c53cbe536c3e697c1789e3b7c0b856b67`
 - `shrinking-edges-fluctuate-by-at-most-one-third-proof`: sha256 `182f4120ae3ca271d6ef49d1d482d486412945dc6d29fb20b3c2ef72a062f7fd`
 
 Later on 17 December 2026 the page `shrinking-edges-fluctuate-by-at-most-one-third` got a new sentence about the bound from below, with a link to `shrinking-edges-fluctuate-at-least-by-one-third`, and `order-preserving-growth-has-one-law` a longer line in "Attempts". This reviewer has not read the changes.
 
 Later on 17 December 2026 the text about earlier work on the claim page `shrinking-edges-fluctuate-by-at-most-one-third` was corrected, and theorems by others were added there. The statement and the proof are unchanged. This reviewer has not read the new lines.
+
+Later on 17 December 2026 more earlier work was named in "What was known" on the claim page `shrinking-edges-fluctuate-by-at-most-one-third`. The statement and the proof are unchanged. This reviewer has not read the new lines.
