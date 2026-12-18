@@ -6,10 +6,10 @@ import GroupApproximation.Growth.Rings.Covariance
 # Exponential moments under small influences
 
 `SmallRaise f` says: a ring of any clock raises `f` by a number between zero and one, and the sum
-over the clocks of the rate times the raise is at most one.  Let all means `semi r f` with
-`0 ≤ r ≤ T` have this property, and let `m = semi T f x` be the mean of `f` at the time `T`.  Then
-the deviation `f - m` at the time `T` has the exponential moments of a centred Poisson variable with
-the mean `T`, or smaller ones:
+over the clocks of the rate times the raise is at most one.  Let the rates be nonnegative, let all
+means `semi r f` with `0 ≤ r ≤ T` have this property, and let `m = semi T f x` be the mean of `f` at
+the time `T`.  Then the deviation `f - m` at the time `T` has the exponential moments of a centred
+Poisson variable with the mean `T`, or smaller ones:
 
 * `semi_exp_le`: the mean of `exp (θ * f)` is at most `exp (θ * m + T * (exp θ - 1 - θ))`, for every
   real number `θ`.

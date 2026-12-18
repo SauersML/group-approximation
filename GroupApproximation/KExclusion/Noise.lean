@@ -175,7 +175,10 @@ theorem mul_le_moment_two (hh : Admissible K h) (hK : 0 ≤ K) {z : ℤ} {T c : 
   exact congrArg (fun r ↦ (admissibleBox hK s).rate i * r ^ 2)
     (meanGain_admissibleBox hK s q (T - q) z i ⟨h, hh⟩).symm
 
-/-- **The variance from below.**  The set `B q` of bonds can depend on the time `q` in any way. -/
+/-- **The variance from below.**  The set `B q` of bonds can depend on the time `q` in any way.  But
+if the integrand is not measurable for this choice, then the integral is zero by convention, and the
+bound says nothing.  `mul_sq_div_le_moment_two` asks for a bound at every time instead and does not
+have this problem. -/
 theorem integral_sq_sum_meanInfluence_le (hh : Admissible K h) (hK : 0 ≤ K) (z : ℤ) {T : ℝ}
     (hT : 0 ≤ T) {B : ℝ → Finset ℤ} (hB : ∀ q, B q ⊆ s) :
     ∫ q in (0 : ℝ)..T, (∑ y ∈ B q, meanInfluence K s q (T - q) y z h) ^ 2 / (B q).card ≤

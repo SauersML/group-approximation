@@ -15,7 +15,9 @@ the time `T` is
 (`integral_influence`).  Here `semi (T - s) f y` is the mean of `f` after the remaining time, so its
 change is the mean influence that a ring at the time `s` has on `f` at the time `T`.  The proof
 differentiates the mean at the time `s` of the product of `semi (T - s) f` and `semi (T - s) g`.
-The set of states is arbitrary, and `f` and `g` can be unbounded.
+The set of states is arbitrary, and `f` and `g` can be unbounded.  The rates can be any real
+numbers; if they are nonnegative, then the means are true means, and the right side of
+`integral_influence` is a covariance.
 -/
 
 set_option autoImplicit false

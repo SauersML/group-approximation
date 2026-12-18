@@ -19,7 +19,7 @@ covariance (`integral_influence`):
 * `covariance_le_integral`: if a ring of any clock raises `f` and `g` by numbers between zero and
   one, whatever rings later (`UnitRaise`), then the covariance of `f` and `g` lies between zero and
   the integral of the sum of `rate * min (meanGain of f) (meanGain of g)`.  So functions with
-  different sources of noise are nearly independent.
+  different sources of noise are nearly uncorrelated.
 * `semi_cube_mul_nonneg`, `semi_cube_mul_le_integral`: for the third power of the deviation of `f`
   and the deviation of `g` the same holds with the square root of the minimum, and the factor
   `3 * √(mean of (|deviation of f| + 1) ^ 4)`.
@@ -160,7 +160,9 @@ theorem sq_sum_meanGain_le (hR : R.Nonneg) (hf : R.Tame f) {q : ℝ} (hq : 0 ≤
   exact h1.trans (mul_le_mul_of_nonneg_left h3 (sum_nonneg fun i _ ↦ hR i))
 
 /-- **A lower bound for the variance.**  The set `B q` of clocks can depend on the time `q` in any
-way. -/
+way.  But if the integrand is not measurable for this choice, then the integral is zero by
+convention, and the bound says nothing.  `mul_sq_div_le_variance` asks for a bound at every time
+instead and does not have this problem. -/
 theorem integral_sq_sum_meanGain_le (hR : R.Nonneg) (hf : R.Tame f) {T : ℝ} (hT : 0 ≤ T)
     (B : ℝ → Finset I) (x : Ω) :
     ∫ q in (0 : ℝ)..T, (∑ i ∈ B q, R.rate i * R.meanGain q (T - q) f i x) ^ 2 /

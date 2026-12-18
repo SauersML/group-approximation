@@ -9,8 +9,9 @@ import GroupApproximation.Growth.Rings.Order
 `semi t f x` is the mean at the time `t` of a function `f` of the state.  Here the function depends
 on the time as well.
 
-* `EvenlyTame`: the functions of a family grow at most exponentially with the number of rings, with
-  the same constants for the whole family.  Sums, products and the generator keep this.
+* `EvenlyTame`: along the rings from one start the functions of a family grow at most exponentially
+  with the number of rings, with the same constants for all members that are far enough in the
+  filter.  Sums, products and the generator keep this.
 * `tendsto_semi`: for such families limits can be taken inside the mean.
 * `hasDerivAt_semi_moving`: the derivative of `semi t (v t) x` in `t` is the mean of
   `gen (v t) + v' t`, where `v'` is the derivative of `v`.
@@ -47,7 +48,8 @@ theorem EvenlyTame.mono (h : R.EvenlyTame 𝓕 w x) (hle : 𝓖 ≤ 𝓕) : R.Ev
   obtain ⟨C, B, hC, hB, h⟩ := h
   exact ⟨C, B, hC, hB, h.filter_mono hle⟩
 
-/-- Each function of the family is tame, if this holds from every start. -/
+/-- If this holds from every start, then each member `a` with `pure a ≤ 𝓕` is tame, for example the
+member at the point `t` if the filter is `𝓝 t`. -/
 theorem EvenlyTame.tame {a : ι} (h : ∀ x, R.EvenlyTame 𝓕 w x) (ha : pure a ≤ 𝓕) :
     R.Tame (w a) := by
   intro x
