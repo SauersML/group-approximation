@@ -48,8 +48,8 @@ How it was read: both pages in full, once, every step worked out again. The revi
 
 ## Versions read
 
-- `growth-exponent-one-third-without-known-equilibrium`: sha256 `069612926ca392384fb9da053d4bd70b23f858eb3519f15598a2b2369ca31dfb`
-- `growth-exponent-one-third-without-known-equilibrium-proof`: sha256 `f41e0ff4e8e6050ed3ed45fef0c2fc09633044494e518720b09bc2c964788f58`
+* `growth-exponent-one-third-without-known-equilibrium`, read in the version `069612926ca392384fb9da053d4bd70b23f858eb3519f15598a2b2369ca31dfb`
+* `growth-exponent-one-third-without-known-equilibrium-proof`, read in the version `f41e0ff4e8e6050ed3ed45fef0c2fc09633044494e518720b09bc2c964788f58`
 
 ## Names and versions on main
 
