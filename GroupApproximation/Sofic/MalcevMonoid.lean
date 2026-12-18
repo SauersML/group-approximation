@@ -91,7 +91,7 @@ theorem rel_au : gen .a * gen .u = gen .b * gen .v := by
 /-- The element that a word stands for. -/
 def ev (l : List Gen) : Malcev := (l.map gen).prod
 
-theorem ev_nil : ev [] = 1 := rfl
+@[simp] theorem ev_nil : ev [] = 1 := rfl
 
 theorem ev_cons (g : Gen) (l : List Gen) : ev (g :: l) = gen g * ev l := by
   simp [ev]
@@ -219,7 +219,7 @@ def rev : Malcev →* Malcevᵐᵒᵖ :=
     · exact congrArg MulOpposite.op rel_au
     · exact congrArg MulOpposite.op rel_cx)
 
-theorem rev_gen (g : Gen) : rev (gen g) = MulOpposite.op (gen (swap g)) := rfl
+@[simp] theorem rev_gen (g : Gen) : rev (gen g) = MulOpposite.op (gen (swap g)) := rfl
 
 theorem rev_rev (m : Malcev) : (rev (rev m).unop).unop = m := by
   obtain ⟨l, rfl⟩ := exists_ev m
@@ -489,7 +489,7 @@ theorem letterPerm_apply (n : ℕ) (t : Letter) (l : List Letter) (h : l.length 
 noncomputable def wordPerm (n : ℕ) (L : List Letter) : Equiv.Perm (Short n) :=
   (L.map (letterPerm n)).prod
 
-theorem wordPerm_nil (n : ℕ) : wordPerm n [] = 1 := rfl
+@[simp] theorem wordPerm_nil (n : ℕ) : wordPerm n [] = 1 := rfl
 
 theorem wordPerm_cons (n : ℕ) (t : Letter) (L : List Letter) :
     wordPerm n (t :: L) = letterPerm n t * wordPerm n L := by

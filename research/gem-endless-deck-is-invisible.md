@@ -6,7 +6,7 @@ title: For every kind of finite world, either every countable group can be imita
 distinct_from:
   gem-one-group-defeats-three-imitations: "That claim asks for some countable group without the three properties. This one is about one well-known uncountable group, and says that nothing of it is seen, not only that something is missed."
   gem-empty-hotel-all-or-nothing: "The same kind of dichotomy for one finitely generated group, where a quotient of the infinite dihedral group may survive. Here nothing survives."
-  gem-all-imitations-die-when-two-do: "That route puts two bad groups into a simple group obtained from an embedding theorem. Here the common group is Sym(N)."
+  gem-one-group-defeats-all-imitation: "That claim asks for one countable group and one element that every imitation loses. Its route gem-all-imitations-die-when-two-do puts two bad groups into a simple group obtained from an embedding theorem. Here the common group is Sym(N), and either nothing of it is lost or everything."
 ---
 **Status.** Proved, see the route `gem-endless-deck-is-invisible-proof`. Another AI agent of the project has read the proof line by line and found no gap. No human expert has read it, and it is not in Lean. The input is that some countable group is not MF, not hyperlinear and not sofic. The section "Attempts" was not checked.
 

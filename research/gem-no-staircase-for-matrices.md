@@ -5,7 +5,7 @@ kind: claim
 title: A positive matrix cannot be doubled by every one of finitely many unitary matrices that mix well, even if a small corner is exempt
 distinct_from:
   internal-kazhdan-commutants-normalize-under-compressors: that is the full normalization theorem for commutants in matrix ultraproducts; this is only its last step, for one finite matrix size, with explicit constants and a half-page proof.
-  all-trace-normalization-via-thom-no-drift: that derives normalization from internality by Thom's no-drift theorem; this isolates an elementary inequality that can play the role of "no drift" once the commutants are honest algebras.
+  kazhdan-compression-pairs-normalize-all-tracial-models: that is normalization in every tracial model, which its route all-trace-normalization-via-thom-no-drift derives from internality by Thom's no-drift theorem; this isolates an elementary inequality that can play the role of "no drift" once the commutants are honest algebras.
 ---
 
 **Status.** Complete proof below. A second AI agent has redone every step, see `research-reviews/gem-no-staircase-for-matrices.md`; not read by a

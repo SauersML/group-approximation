@@ -25,7 +25,7 @@ variable {d n : ℕ}
 def roll (v : Site d n) (x : Contours.Site d) : Site d n :=
   fun i ↦ v i + (x i : ZMod n)
 
-theorem roll_apply (v : Site d n) (x : Contours.Site d) (i : Fin d) :
+@[simp] theorem roll_apply (v : Site d n) (x : Contours.Site d) (i : Fin d) :
     roll v x i = v i + (x i : ZMod n) :=
   rfl
 

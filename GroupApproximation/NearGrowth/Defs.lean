@@ -99,7 +99,7 @@ theorem mem_comp_source {f g : CofiniteBijection X} {x : X} :
   rw [PartialEquiv.trans_source]
   exact Iff.rfl
 
-theorem comp_apply (f g : CofiniteBijection X) (x : X) : comp f g x = f (g x) := rfl
+@[simp] theorem comp_apply (f g : CofiniteBijection X) (x : X) : comp f g x = f (g x) := rfl
 
 theorem Near.comp {f f' g g' : CofiniteBijection X} (hf : Near f f') (hg : Near g g') :
     Near (CofiniteBijection.comp f g) (CofiniteBijection.comp f' g') := by
@@ -163,11 +163,11 @@ instance : Mul (NearPerm X) :=
 instance : Inv (NearPerm X) :=
   ⟨Quotient.map CofiniteBijection.symm fun _ _ h ↦ CofiniteBijection.Near.symm_symm h⟩
 
-theorem one_def : (1 : NearPerm X) = mk (.one X) := rfl
+@[simp] theorem mk_one : mk (.one X) = 1 := rfl
 
-theorem mk_mul (f g : CofiniteBijection X) : mk f * mk g = mk (f.comp g) := rfl
+@[simp] theorem mk_mul (f g : CofiniteBijection X) : mk f * mk g = mk (f.comp g) := rfl
 
-theorem mk_inv (f : CofiniteBijection X) : (mk f)⁻¹ = mk f.symm := rfl
+@[simp] theorem mk_inv (f : CofiniteBijection X) : (mk f)⁻¹ = mk f.symm := rfl
 
 /-- Near permutations form a group under composition. -/
 instance : Group (NearPerm X) := by
@@ -180,11 +180,11 @@ instance : Group (NearPerm X) := by
     exact CofiniteBijection.near_comp_assoc f g h
   · intro p
     obtain ⟨f, rfl⟩ := exists_mk p
-    rw [one_def, mk_mul, mk_eq_mk]
+    rw [← mk_one, mk_mul, mk_eq_mk]
     exact CofiniteBijection.near_one_comp f
   · intro p
     obtain ⟨f, rfl⟩ := exists_mk p
-    rw [one_def, mk_inv, mk_mul, mk_eq_mk]
+    rw [← mk_one, mk_inv, mk_mul, mk_eq_mk]
     exact CofiniteBijection.near_symm_comp f
 
 end NearPerm

@@ -27,7 +27,7 @@ namespace Letter
 
 /-! ## Words in the generators -/
 
-theorem perm_apply (s : Letter) (x : ℕ → Bool) : perm s x = act s x := rfl
+@[simp] theorem perm_apply (s : Letter) (x : ℕ → Bool) : perm s x = act s x := rfl
 
 theorem act_act_apply (s : Letter) (x : ℕ → Bool) : act s (act s x) = x := act_act s x
 
@@ -48,7 +48,7 @@ theorem act_products (n : ℕ) : ∀ x : ℕ → Bool, act b (act c x) n = act d
 /-- The permutation given by a word. The last letter acts first. -/
 def eval (w : List Letter) : Equiv.Perm (ℕ → Bool) := (w.map perm).prod
 
-theorem eval_nil : eval [] = 1 := rfl
+@[simp] theorem eval_nil : eval [] = 1 := rfl
 
 theorem eval_cons (s : Letter) (w : List Letter) : eval (s :: w) = perm s * eval w := by
   simp [eval]
@@ -74,7 +74,7 @@ def weight : Letter → ℕ
 /-- The weight of a word. -/
 def wt (w : List Letter) : ℕ := (w.map weight).sum
 
-theorem wt_nil : wt [] = 0 := rfl
+@[simp] theorem wt_nil : wt [] = 0 := rfl
 
 theorem wt_cons (s : Letter) (w : List Letter) : wt (s :: w) = weight s + wt w := by
   simp [wt]

@@ -5,7 +5,7 @@ kind: claim
 title: "Two cycles that meet, or finite quotients everywhere: the unit group of the Leavitt path algebra of a finite graph contains Thompson's group V if two different cycles share a vertex, and otherwise each of its nontrivial finitely generated subgroups has a nontrivial finite quotient"
 distinct_from:
   properly-infinite-rings-have-nonhyperlinear-units: "That excludes matrix models for the unit groups of rings with two orthogonal copies of the unit. Here all Leavitt path algebras of finite graphs are divided into two kinds; the first kind is covered by that page, and for the second kind we show that its method and ours cannot apply."
-  gem-same-key-from-the-leavitt-code: "That uses the Leavitt relations as a code. This is a statement on unit groups for all finite graphs."
+  gem-two-guests-get-the-same-key: "That asks for finitely many rules under which two equal keys force a word, and its route gem-same-key-from-the-leavitt-code uses the Leavitt relations as a code. This is a statement on unit groups for all finite graphs."
 ---
 **Status.** Proved: route `gem-units-of-leavitt-path-algebras-dichotomy-proof`. An AI agent of this project that had no part in the page checked the proof by hand and found it correct (`research-reviews/gem-units-of-leavitt-path-algebras-dichotomy.md`). No human expert has read it, and it is not in Lean.
 

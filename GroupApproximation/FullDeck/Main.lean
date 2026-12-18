@@ -225,6 +225,7 @@ variable {A : Type} [Fintype A] [DecidableEq A]
 /-- The complete graph on the alphabet. -/
 def letterRates (A : Type) [DecidableEq A] (a b : A) : ℝ := if a = b then 0 else 1
 
+omit [Fintype A] in
 lemma hammingRates_eq (n : ℕ) : hammingRates A n = productRates fun _ : Fin n => letterRates A := by
   funext x y
   rw [hammingRates, productRates]
@@ -251,7 +252,8 @@ lemma hammingRates_eq (n : ℕ) : hammingRates A n = productRates fun _ : Fin n 
       exact ⟨fun h3 => not_not.1 fun h4 => h3 (h1 j h4), fun h3 => by rw [h3]; exact h2⟩
     · rfl
 
-lemma letterRates_isNetwork [Nonempty A] : IsNetwork (letterRates A) where
+omit [Fintype A] in
+lemma letterRates_isNetwork (hA : Nonempty A) : IsNetwork (letterRates A) where
   symm := fun a b => by simp only [letterRates, eq_comm]
   nonneg := fun a b => by rw [letterRates]; split_ifs <;> norm_num
   connected := by
@@ -294,7 +296,7 @@ lemma letterRates_eigenvalue {f : A → ℝ} {μ : ℝ} (hf : f ≠ 0) (hμ : μ
 lemma spectralGap_hammingRates (hA : 2 ≤ Fintype.card A) {n : ℕ} (hn : 1 ≤ n) :
     spectralGap (hammingRates A n) = Fintype.card A := by
   have hNe : Nonempty A := Fintype.card_pos_iff.1 (by omega)
-  have hw : ∀ _i : Fin n, IsNetwork (letterRates A) := fun _ => letterRates_isNetwork
+  have hw : ∀ _i : Fin n, IsNetwork (letterRates A) := fun _ => letterRates_isNetwork hNe
   have hnet := productRates_isNetwork hw
   have hcard : 2 ≤ Fintype.card (Fin n → A) := by
     rw [Fintype.card_fun, Fintype.card_fin]
@@ -315,7 +317,7 @@ theorem cutoff_hamming
       (fun n => n * Real.log (Fintype.card A) / (2 * Fintype.card A)) := by
   have hNe : Nonempty A := Fintype.card_pos_iff.1 (by omega)
   have h1 := cutoff_products (Fintype.card A) (fun _ _ => A) (fun _ _ => letterRates A)
-    (fun _ _ => letterRates_isNetwork) (fun _ _ => hA) (fun _ _ => le_rfl) σ
+    (fun _ _ => letterRates_isNetwork hNe) (fun _ _ => hA) (fun _ _ => le_rfl) σ
   simp only [← hammingRates_eq] at h1
   refine h1.congr ?_
   filter_upwards [eventually_ge_atTop 1] with n hn

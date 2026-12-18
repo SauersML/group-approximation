@@ -126,7 +126,7 @@ noncomputable def torusMap (g : SL(2, ℤ)) : UnitAddTorus (Fin 2) →+ UnitAddT
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun j _ => smul_add _ _ _
 
-theorem torusMap_apply (g : SL(2, ℤ)) (x : UnitAddTorus (Fin 2)) (i : Fin 2) :
+@[simp] theorem torusMap_apply (g : SL(2, ℤ)) (x : UnitAddTorus (Fin 2)) (i : Fin 2) :
     torusMap g x i = ∑ j, g.1 i j • x j := rfl
 
 theorem torusMap_one (x : UnitAddTorus (Fin 2)) : torusMap 1 x = x := by

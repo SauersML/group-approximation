@@ -7,7 +7,7 @@ artifacts: [notes/short-proof/one-stroke/any-dust.tex, notes/short-proof/one-str
 distinct_from:
   hotel-with-eleven-moves-has-no-matrix-imitation: "That is one group and three rulers. This is a criterion for every countable group with moves that satisfy four rules, and it covers every ideal of negligible errors at once."
   gem-any-dust-gives-an-average-model: "That is the first half: from any ideal of negligible errors to small average errors with the central element equal to -1. This adds the second half, the contradiction."
-  gem-list-that-is-its-own-child: "The same fixed point. Here one switch stands between the two parents, so the child is symmetric without adding adjoints, and two lists take the place of four."
+  gem-one-group-defeats-three-imitations: "That claim asks for one group without the three properties. Its route gem-list-that-is-its-own-child uses the same fixed point. Here one switch stands between the two parents, so the child is symmetric without adding adjoints, and two lists take the place of four."
 ---
 **Status.** A complete written proof exists: `notes/short-proof/one-stroke/any-dust.tex` (9 pages when typeset). Two AI agents other than the writer have read it line by line by hand, one of them in this form and one in a form that differs in seven lines, which were compared afterwards. Both found no error. There is no review page for it yet, so there is no route yet. No human expert has read it, and there is no Lean proof.
 

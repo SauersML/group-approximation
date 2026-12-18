@@ -265,7 +265,7 @@ noncomputable def sigma (hν : ∀ j, 1 ≤ ν j) (s : Letter) : Equiv.Perm (Spa
   Function.Involutive.toPerm (fun p ↦ ⟨step ν s p.1, step_good hν s p.2⟩)
     fun p ↦ Subtype.ext (step_step hν s p.2)
 
-theorem sigma_apply (hν : ∀ j, 1 ≤ ν j) (s : Letter) (p : Space ν) :
+@[simp] theorem sigma_apply (hν : ∀ j, 1 ≤ ν j) (s : Letter) (p : Space ν) :
     (sigma hν s p).1 = step ν s p.1 := rfl
 
 theorem sigma_mul_self (hν : ∀ j, 1 ≤ ν j) (s : Letter) : sigma hν s * sigma hν s = 1 :=
@@ -274,7 +274,7 @@ theorem sigma_mul_self (hν : ∀ j, 1 ≤ ν j) (s : Letter) : sigma hν s * si
 /-- The action of a word. The last letter acts first. -/
 noncomputable def run (ν : ℕ → ℕ) (u : List Letter) (p : Pt) : Pt := u.foldr (step ν) p
 
-theorem run_cons (s : Letter) (u : List Letter) (p : Pt) :
+@[simp] theorem run_cons (s : Letter) (u : List Letter) (p : Pt) :
     run ν (s :: u) p = step ν s (run ν u p) := rfl
 
 theorem prod_sigma_apply (hν : ∀ j, 1 ≤ ν j) (u : List Letter) (p : Space ν) :

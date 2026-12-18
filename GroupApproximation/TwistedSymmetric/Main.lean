@@ -109,7 +109,7 @@ def actionHom : G →* Module.End ℂ (Fin m → ℂ) where
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => mul_assoc _ _ _
 
-lemma actionHom_apply (t : G) (h : Fin m → ℂ) (i : Fin m) :
+@[simp] lemma actionHom_apply (t : G) (h : Fin m → ℂ) (i : Fin m) :
     actionHom f t h i = ∑ j, entry f i j t * h j := rfl
 
 /-- A homomorphism from `A_s(m)` to the twist gives an action of the twisted group on `m`
@@ -233,7 +233,7 @@ variable {α : Type} [Fintype α] [DecidableEq α] {m : ℕ}
 def signElement (p : Fin 7 ↪ α) : KleinTwist (kleinPair p) :=
   (KleinTwist.val (kleinPair p)).symm fun t => ((Equiv.Perm.sign t : ℤ) : ℂ)
 
-lemma val_signElement (p : Fin 7 ↪ α) (t : Equiv.Perm α) :
+@[simp] lemma val_signElement (p : Fin 7 ↪ α) (t : Equiv.Perm α) :
     KleinTwist.val (kleinPair p) (signElement p) t = ((Equiv.Perm.sign t : ℤ) : ℂ) := rfl
 
 /-- The sign is group-like. -/

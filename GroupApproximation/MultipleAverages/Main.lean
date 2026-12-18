@@ -111,13 +111,13 @@ lemma BM.zero_le_norm (f : BM X) : 0 ≤ ‖f‖ := by
 lemma BM.ext {f g : BM X} (h : ∀ x, f.ev x = g.ev x) : f = g :=
   Subtype.ext (BoundedContinuousFunction.ext h)
 
-lemma BM.ev_mul (f g : BM X) (x : X) : (f * g).ev x = f.ev x * g.ev x := rfl
+@[simp] lemma BM.ev_mul (f g : BM X) (x : X) : (f * g).ev x = f.ev x * g.ev x := rfl
 
-lemma BM.ev_add (f g : BM X) (x : X) : (f + g).ev x = f.ev x + g.ev x := rfl
+@[simp] lemma BM.ev_add (f g : BM X) (x : X) : (f + g).ev x = f.ev x + g.ev x := rfl
 
-lemma BM.ev_smul (c : ℝ) (f : BM X) (x : X) : (c • f).ev x = c * f.ev x := rfl
+@[simp] lemma BM.ev_smul (c : ℝ) (f : BM X) (x : X) : (c • f).ev x = c * f.ev x := rfl
 
-lemma BM.ev_one (x : X) : (1 : BM X).ev x = 1 := rfl
+@[simp] lemma BM.ev_one (x : X) : (1 : BM X).ev x = 1 := rfl
 
 variable (μ : Measure X) [IsProbabilityMeasure μ]
 
@@ -148,7 +148,7 @@ noncomputable def intState : State (BM X) where
       exact pow_le_pow_left₀ (abs_nonneg _) (f.norm_ev_le x) 2
     nlinarith [mul_le_mul_of_nonneg_right h1 (mul_self_nonneg (g.ev x))]
 
-lemma intState_apply (f : BM X) : (intState μ).τ f = ∫ x, f.ev x ∂μ := rfl
+@[simp] lemma intState_apply (f : BM X) : (intState μ).τ f = ∫ x, f.ev x ∂μ := rfl
 
 /-- Bounded measurable functions as elements of `L²`. -/
 noncomputable def toL2 : BM X →ₗ[ℝ] Lp ℝ 2 μ where
@@ -262,7 +262,7 @@ noncomputable def actW (hT : CommutingActions μ T) (k : ℕ) :
     change f.ev (multi T k (x * y)⁻¹ p) = f.ev (multi T k y⁻¹ (multi T k x⁻¹ p))
     rw [mul_inv_rev, multi_mul hT]
 
-lemma actW_ev (hT : CommutingActions μ T) (k : ℕ) (x : ℕ → Γ) (f : BM X) (p : X) :
+@[simp] lemma actW_ev (hT : CommutingActions μ T) (k : ℕ) (x : ℕ → Γ) (f : BM X) (p : X) :
     (actW hT k x f).ev p = f.ev (multi T k x⁻¹ p) := rfl
 
 lemma actW_isAction [IsProbabilityMeasure μ] (hT : CommutingActions μ T) (k : ℕ) :
@@ -304,6 +304,7 @@ section Theorem
 variable {Γ : Type u} [Group Γ] [Countable Γ] [MeasurableSpace Γ] [MeasurableSingletonClass Γ]
 variable {X : Type u} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
 
+omit [Group Γ] in
 /-- The mean of a bounded family of functions, point by point, is its mean in `L²`. -/
 lemma integral_toL2 (m : Measure Γ) [IsProbabilityMeasure m] (w : Γ → BM X) {C : ℝ}
     (hC : ∀ g, ‖w g‖ ≤ C) :
@@ -334,6 +335,7 @@ lemma integral_toL2 (m : Measure Γ) [IsProbabilityMeasure m] (w : Γ → BM X) 
   filter_upwards [coeFn_toL2 μ V] with x hx
   rw [hx, hV]
 
+omit [IsProbabilityMeasure μ] in
 /-- The square of the distance in `L²` as an integral. -/
 lemma norm_sub_sq_L2 (v F : Lp ℝ 2 μ) {V : X → ℝ} (hV : (v : X → ℝ) =ᵐ[μ] V) :
     ‖v - F‖ ^ 2 = ∫ x, (V x - F x) ^ 2 ∂μ := by
