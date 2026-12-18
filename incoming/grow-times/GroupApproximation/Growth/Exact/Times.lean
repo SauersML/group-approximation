@@ -301,7 +301,7 @@ theorem covers_later (hG : Dressed C G 𝓖) (hL : ∀ q ∈ L, 0 ≤ q.2.2 ∧ 
   induction L with
   | nil =>
     have e := map_zero_moved (R := grow N m a b 0 0) hG.all
-    change Covers C ((𝓖.map fun A ↦ (A, (0 : ℝ))).map fun p ↦ (grow N m a b 0 0).semi p.2 p.1) G
+    simp only [later, plain, List.map_nil, chain]
     rw [e]
     exact hG.covers
   | cons q L ih =>

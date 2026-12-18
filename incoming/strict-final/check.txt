@@ -1,4 +1,4 @@
-# strict-final, 2026-12-18T00:15Z: The nerve of strict infinity-categories without identities is not an equivalence, if there is a certificate
+# strict-final, 2026-12-18T00:19Z: The nerve of strict infinity-categories without identities is not an equivalence, if there is a certificate
 GroupApproximation.StrictCat.EM Simpson.EM Simpson.EM.value_glue
 GroupApproximation.StrictCat.EMPath Simpson.EMPath.exists_fills Simpson.EM.diag
 GroupApproximation.StrictCat.EMFibrant Simpson.EM_fibrant

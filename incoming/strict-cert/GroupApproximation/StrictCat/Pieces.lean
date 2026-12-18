@@ -13,7 +13,8 @@ Definitions, and one theorem that puts the pieces together. The pieces themselve
   poset to the nerve of `E`, and strict cocycles are represented along it.
 * `Transfer` (in `Statement`): on such a diagram the cup product is a coboundary.
 * `CellCriterion`: a cycle that is given by few cells detects that the cup product is no coboundary.
-* `CellCertificate`: the finite table with value 1.
+* `CellCertificate`: over every strict cup product there are a diagram and a cycle of cells on it
+  with value 1.
 -/
 
 open CategoryTheory
@@ -117,7 +118,8 @@ def CellCriterion : Prop :=
     (∃ u, D.Represents 3 z x u) → (∃ u, D.Represents 3 z' y u) →
     ∀ (C : D.CellCycle) (m w : C.Chain), C.Fills z m w → C.value z' w = 1 → ¬ D.CupZero x y
 
-/-- To be shown: the finite table. -/
+/-- To be shown: over every strict cup product there are a diagram and a cycle of cells on it with
+value 1. Both may depend on the strict cup product. -/
 def CellCertificate : Prop :=
   ∀ S : StrictCup, ∃ (D : Diagram S.E) (C : D.CellCycle) (m w : C.Chain),
     C.Fills (S.fst D) m w ∧ C.value (S.snd D) w = 1

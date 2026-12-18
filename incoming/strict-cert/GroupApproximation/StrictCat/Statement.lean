@@ -75,7 +75,7 @@ def back (s : oriental 6 ⟶ E) : oriental 3 ⟶ E := faceOf (Fin.natAddOrderEmb
 
 end Faces
 
-/-- What the conjecture would give: a strict cocycle `q` which is, up to the coboundary of `w`, the
+/-- What an equivalence would give: a strict cocycle `q` which is, up to the coboundary of `w`, the
 cup product of the two classes of degree 3 in `p`. -/
 structure StrictCup where
   E : NUCat.{0}
@@ -92,7 +92,8 @@ structure StrictCup where
 
 /-- A finite poset of acyclic (in particular non-empty) pasting shapes of dimension at most 5, with
 functors to `E`. The functors between the shapes are given by chain maps; they need not be
-inclusions, but may take a cell to a composite. -/
+inclusions, but may take a cell to a composite. That the one for `p ≤ p` is the identity is not
+asked for; one may put the identity there, and all laws still hold. -/
 structure Diagram (E : NUCat.{0}) where
   P : Type
   [fin : Fintype P]
@@ -128,7 +129,8 @@ structure Represents (n : ℕ) (z : ∀ p, (D.shape p).B → ZMod 2)
       ∑ i : Fin (k + 1), u k (t ∘ i.succ.succAbove) (t 0) b +
       ∑ a, ((D.incl (ht.monotone (Fin.zero_le 1))).c b a : ZMod 2) * u k (t ∘ Fin.succ) (t 1) a
 
-/-- The cup product of `x` and `y` is a coboundary on the nerve of the poset. -/
+/-- The cup product of `x` and `y` in degree 3 is a coboundary on the nerve of the poset. Only `x 3`
+and `y 3` occur. -/
 def CupZero (x y : ∀ k, (Fin (k + 1) → D.P) → ZMod 2) : Prop :=
   ∃ w : (Fin 6 → D.P) → ZMod 2, ∀ t : Fin 7 → D.P, StrictMono t →
     x 3 (fun i => t (Fin.castLE (by omega) i)) * y 3 (fun i => t (Fin.natAdd 3 i)) =

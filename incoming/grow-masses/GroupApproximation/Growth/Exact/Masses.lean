@@ -87,8 +87,8 @@ theorem step_moment (hb : |b| ≤ s) {η : ℝ} (hη : |η| ≤ θ) :
   refine ⟨div_nonneg (Real.cosh_pos _).le (Real.cosh_pos _).le, ?_⟩
   refine (div_le_self (Real.cosh_pos _).le (Real.one_le_cosh b)).trans
     ((Real.cosh_le_exp_half_sq _).trans (Real.exp_le_exp.2 ?_))
-  have h1 := abs_le.1 hb
-  have h2 := abs_le.1 hη
+  obtain ⟨h1, h1'⟩ := abs_le.1 hb
+  obtain ⟨h2, h2'⟩ := abs_le.1 hη
   have h3 : (b + η) ^ 2 ≤ (s + θ) ^ 2 := sq_le_sq' (by linarith) (by linarith)
   linarith
 
@@ -196,7 +196,8 @@ theorem hasSum_exp_abs_add {d : ℝ} (h0 : 0 < d) (h1 : d ≤ 1) (w : ℝ) :
     have k1 := Int.floor_le w
     have k2 := Int.lt_floor_add_one w
     have k3 : |((u + ⌊w⌋ : ℤ) : ℝ)| ≤ |(u : ℝ) + w| + 1 := by
-      have k4 := abs_le.1 (le_refl |(u : ℝ) + w|)
+      have k4 := neg_abs_le ((u : ℝ) + w)
+      have k6 := le_abs_self ((u : ℝ) + w)
       push_cast
       exact abs_le.2 ⟨by linarith, by linarith⟩
     have k5 := mul_le_mul_of_nonneg_left k3 h0.le
@@ -240,7 +241,7 @@ theorem kinkWeight_le {L k : ℕ} {a b s : ℝ} (hk : k ≤ 2 * (L + 1)) (ha : |
   have hB := two_cosh_pos b
   have key : ∀ x y : ℝ, |x| ≤ s →
       2 * Real.cosh x ≤ Real.exp (s ^ 2 / 2) * (2 * Real.cosh y) := fun x y hx ↦ by
-    have h1 := abs_le.1 hx
+    obtain ⟨h1, h1'⟩ := abs_le.1 hx
     have h2 : x ^ 2 ≤ s ^ 2 := sq_le_sq' (by linarith) (by linarith)
     have h3 := (Real.cosh_le_exp_half_sq x).trans
       (Real.exp_le_exp.2 (by linarith : x ^ 2 / 2 ≤ s ^ 2 / 2))
@@ -376,8 +377,8 @@ theorem mass_number_le {L k j : ℕ} {a b s θ : ℝ} (hk : k ≤ 2 * (L + 1)) (
   rw [h5]
   ring
 
-/-- **The mass of the fronts that are not far below `C` at the site `x`**, with an exponential of the
-height difference to a second site `z`. -/
+/-- **The mass of the fronts that are not far below `C` at the site `x`**, with an exponential of
+the height difference to a second site `z`. -/
 theorem mass_le {N : ℕ} (hN : 0 < N) {a b s θ : ℝ} (ha : |a| ≤ s) (hb : |b| ≤ s) (hab : b < a)
     (h1 : a - b ≤ 1 / 2) (hθ : 0 ≤ θ) (C : ℝ) {x z : ℤ} (hx : x ∈ boxSites N)
     (hz : z ∈ boxSites N) : (Summable fun h ↦ boxWeight N a b h * spike (a - b) θ C x z h) ∧

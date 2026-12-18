@@ -114,7 +114,7 @@ theorem le_shift (h : Front) (n : ℕ) : h ≤ h.shift (n : ℤ) :=
 theorem tendsto_low (E r : ℝ) :
     Tendsto (fun n : ℕ ↦ E * Real.exp (r + n * (-2))) atTop (𝓝 0) := by
   have h1 : Tendsto (fun n : ℕ ↦ Real.exp (-2) ^ n) atTop (𝓝 0) :=
-    tendsto_pow_atTop_nhds_zero_of_lt_one (Real.exp_pos _).le (Real.exp_lt_one (by norm_num))
+    tendsto_pow_atTop_nhds_zero_of_lt_one (Real.exp_pos _).le (Real.exp_lt_one_iff.2 (by norm_num))
   have h2 := h1.const_mul (E * Real.exp r)
   rw [mul_zero] at h2
   refine h2.congr fun n ↦ ?_
@@ -483,7 +483,10 @@ theorem hasSum_loss_right (hC : Converges) (hr : InRange N a b c) (ht : 0 ≤ t)
   | cons A 𝓕 ih =>
     have h1 := (summable_loss (m := m) hC hr ht (h𝓕 A List.mem_cons_self) hF.abs_le).hasSum
     have h2 := ih fun A' hA ↦ h𝓕 A' (List.mem_cons_of_mem A hA)
-    rw [List.map_cons, List.sum_cons]
+    have e : ((A :: 𝓕).map fun A ↦ loss N m a b c t F A).sum =
+        loss N m a b c t F A + (𝓕.map fun A ↦ loss N m a b c t F A).sum := by
+      rw [List.map_cons, List.sum_cons]
+    rw [e]
     refine (h1.add h2).congr_fun fun h ↦ ?_
     change boxWeight N a b h * (F h * pile ((A :: 𝓕).map (lead N m a b c t)) h) =
       boxWeight N a b h * (F h * lead N m a b c t A h) +

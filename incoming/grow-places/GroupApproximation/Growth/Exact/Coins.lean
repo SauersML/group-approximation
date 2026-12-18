@@ -41,13 +41,9 @@ theorem coin_harris (hp : ∀ k < n, 0 ≤ p k ∧ p k ≤ 1)
     have h2 := ih (f := fun A ↦ f (insert n A)) (g := fun A ↦ g (insert n A)) hp' fun k hk ↦ by
       rcases h k (hk.trans (Nat.lt_succ_self n)) with h3 | h3
       · refine Or.inl fun A ↦ ?_
-        change f (insert n (insert k A)) ≤ f (insert n A) ∧
-          g (insert n A) ≤ g (insert n (insert k A))
         rw [insert_comm]
         exact h3 (insert n A)
       · refine Or.inr fun A ↦ ?_
-        change f (insert n A) ≤ f (insert n (insert k A)) ∧
-          g (insert n (insert k A)) ≤ g (insert n A)
         rw [insert_comm]
         exact h3 (insert n A)
     obtain ⟨p0, p1⟩ := hp n (Nat.lt_succ_self n)
@@ -87,11 +83,9 @@ theorem coin_indep (h : ∀ k < n, (∀ A, f (insert k A) = f A) ∨ ∀ A, g (i
     have h2 := ih (f := fun A ↦ f (insert n A)) (g := fun A ↦ g (insert n A)) fun k hk ↦ by
       rcases h k (hk.trans (Nat.lt_succ_self n)) with h3 | h3
       · refine Or.inl fun A ↦ ?_
-        change f (insert n (insert k A)) = f (insert n A)
         rw [insert_comm]
         exact h3 (insert n A)
       · refine Or.inr fun A ↦ ?_
-        change g (insert n (insert k A)) = g (insert n A)
         rw [insert_comm]
         exact h3 (insert n A)
     rw [coin_succ, coin_succ, coin_succ, h1, h2]
@@ -112,7 +106,6 @@ theorem coin_change (h : ∀ k < n, p k = p' k ∨ ∀ A, f (insert k A) = f A) 
     have h1 := ih (f := f) fun k hk ↦ h k (hk.trans (Nat.lt_succ_self n))
     have h2 := ih (f := fun A ↦ f (insert n A)) fun k hk ↦ by
       refine (h k (hk.trans (Nat.lt_succ_self n))).imp_right fun h3 A ↦ ?_
-      change f (insert n (insert k A)) = f (insert n A)
       rw [insert_comm]
       exact h3 (insert n A)
     rw [coin_succ, coin_succ, h1, h2]
@@ -182,7 +175,7 @@ theorem coin_shift' (a n : ℕ) (p : ℕ → ℝ) : ∀ G : Finset ℕ → ℝ,
 /-- Consecutive ones of independent steps are independent steps. -/
 theorem coin_window' {a n m : ℕ} (h : a + n ≤ m) (p : ℕ → ℝ) (G : Finset ℕ → ℝ) :
     coin p m (fun A ↦ G {i ∈ range n | a + i ∈ A}) = coin (fun i ↦ p (a + i)) n G := by
-  refine (coin_of_left (M := a + n) (p' := p)
+  refine (coin_of_left (M := a + n) (p' := p) (f := fun A ↦ G {i ∈ range n | a + i ∈ A})
     (fun k hk A ↦ congrArg G (filter_congr fun i hi ↦ ?_)) (fun _ _ ↦ rfl) h).trans
       (coin_shift' a n p G)
   have h1 := mem_range.1 hi
