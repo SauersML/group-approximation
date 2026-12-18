@@ -29,7 +29,7 @@ permissions:
 
 concurrency:
   group: typeset-${{ inputs.paper }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   TEXLIVE_IMAGE: ghcr.io/xu-cheng/texlive-alpine@sha256:556e2e2caa7d489ce155de0eb3f43e324e6502ed4e9871aa400662b156cf00ad

@@ -81,7 +81,7 @@ permissions:
 # the whole thing and gives no verdict, which is what happened on the first
 # real run.  Queue instead.
 concurrency:
-  group: palomar-comparator-${{ github.ref }}
+  group: palomar-comparator-${{ github.ref }}-${{ inputs.config }}
   cancel-in-progress: false
 
 jobs:

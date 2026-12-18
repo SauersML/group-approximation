@@ -1,8 +1,7 @@
 # Fast, ungated freshness path for the recognition-paper PDF, mirroring
 # draft-non-mf-pdf.yml: every tex push recompiles and commits the PDF as a
-# DRAFT, and an hourly catch-up rebuilds whenever the committed PDF
-# predates the tex.  The compile refuses undefined references, so a broken
-# tex never replaces a working PDF.
+# DRAFT.  After a push with [skip ci] it is started by hand.  The compile refuses
+# undefined references, so a broken tex never replaces a working PDF.
 #
 # This paper carries a TikZ figure under DocumentMetadata tagging; the
 # pinned image's lualatex is untested on that combination, while pdflatex
@@ -17,8 +16,6 @@ on:
       - 'mf_recognition_complexity.tex'
       - '.github/workflows/draft-recognition-pdf.yml'
       - 'scripts/publish_pdf_commit.py'
-  schedule:
-    - cron: '7 * * * *'
   workflow_dispatch:
 
 concurrency:

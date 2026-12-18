@@ -1,8 +1,8 @@
 # Fast, ungated freshness path for the simple Kazhdan groups paper, mirroring
 # draft-recognition-pdf.yml: every tex push recompiles and commits the PDF as
-# a DRAFT at the repository top level, and an hourly catch-up rebuilds
-# whenever the committed PDF predates the tex.  The compile refuses undefined
-# references, so a broken tex never replaces a working PDF.
+# a DRAFT at the repository top level.  After a push with [skip ci] it is started
+# by hand.  The compile refuses undefined references, so a broken tex never
+# replaces a working PDF.
 #
 # The paper is plain amsart without tagging, and its maintainers compile it
 # with pdflatex in TeX Live 2025, so this workflow does the same and lets qpdf
@@ -17,8 +17,6 @@ on:
       - 'coderepo.tex'
       - '.github/workflows/draft-simple-kazhdan-pdf.yml'
       - 'scripts/publish_pdf_commit.py'
-  schedule:
-    - cron: '12 * * * *'
   workflow_dispatch:
 
 concurrency:

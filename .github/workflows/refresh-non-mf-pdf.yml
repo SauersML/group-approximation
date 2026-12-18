@@ -27,11 +27,10 @@ on:
 permissions:
   contents: write
 
-# One refresh at a time, and the newest source wins: an in-flight build of a
-# superseded revision is worth nothing.
+# One refresh at a time. A running one finishes; of those that wait only the newest stays.
 concurrency:
   group: refresh-non-mf-pdf
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   TEX_FILE: non_mf_groups_exist.tex

@@ -51,6 +51,7 @@ name: Palomar check
 
 on:
   push:
+    branches: [main]
     paths:
       - 'Palomar/**'
       - 'scripts/check_palomar_submission.py'
@@ -100,7 +101,7 @@ permissions:
 
 concurrency:
   group: palomar-check-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   check:

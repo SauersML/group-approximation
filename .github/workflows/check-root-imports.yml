@@ -7,13 +7,28 @@
 # such imports landed on main today, each from a session that pushed the import
 # line before the module.  Each cost a seven-minute build to discover.
 #
-# This finds them in about ten seconds, on every push, and names the culprit.
+# This finds them in about ten seconds, on every push that touches a file it reads,
+# and names the culprit.
 name: Root imports resolve
 
 on:
   push:
     branches: [main]
+    paths:
+      - 'GroupApproximation.lean'
+      - 'GroupApproximation/**/*.lean'
+      - 'scripts/check_import_regression.py'
+      - '.github/workflows/check-root-imports.yml'
+      - '.github/workflows/refresh-non-mf-pdf.yml'
+      - '.github/workflows/draft-non-mf-pdf.yml'
   pull_request:
+    paths:
+      - 'GroupApproximation.lean'
+      - 'GroupApproximation/**/*.lean'
+      - 'scripts/check_import_regression.py'
+      - '.github/workflows/check-root-imports.yml'
+      - '.github/workflows/refresh-non-mf-pdf.yml'
+      - '.github/workflows/draft-non-mf-pdf.yml'
   workflow_dispatch:
 
 permissions:
@@ -22,8 +37,9 @@ permissions:
 # This check is a statement about the tip's TREE, not about a diff, so the
 # newest run's verdict subsumes every older one: a stale import that commit A
 # introduced still fails on commit B unless B fixed it.  The group therefore
-# holds one run per ref and GitHub cancels the superseded ones in its control
-# plane -- free, instant, and without occupying a runner.
+# holds one running and one waiting run per ref, and GitHub drops the waiting ones
+# that are superseded in its control plane -- free, instant, and without occupying
+# a runner.
 #
 # It used to key the group on `github.sha` as well, which made every group a
 # singleton, so nothing was ever superseded.  On 2026-08-17 that left 29 of
@@ -32,7 +48,7 @@ permissions:
 # ten-second check must never be what a certificate run is queued behind.
 concurrency:
   group: root-imports-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   imports:

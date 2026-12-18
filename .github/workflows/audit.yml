@@ -16,6 +16,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: audit-${{ inputs.scripts }}
+  cancel-in-progress: false
+
 jobs:
   audit:
     runs-on: ubuntu-latest

@@ -13,6 +13,10 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: nilradical-lean-check
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest

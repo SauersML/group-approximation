@@ -42,14 +42,17 @@ name: Reap superseded prover runs
 #
 # `schedule` is the floor, so a quiet period still drains a backlog that the
 # last burst left behind, with no push to carry it.
+#
+# Only by hand for now: as long as prover.yml has no timer there is no backlog to
+# reap.  When its timer comes back, uncomment these lines.
 on:
-  push:
-    branches: [main]
-  workflow_run:
-    workflows: ["Lean Prover CI"]
-    types: [completed]
-  schedule:
-    - cron: '37 * * * *'
+  # push:
+  #   branches: [main]
+  # workflow_run:
+  #   workflows: ["Lean Prover CI"]
+  #   types: [completed]
+  # schedule:
+  #   - cron: '37 * * * *'
   workflow_dispatch:
 
 # One reaper at a time, and it must be allowed to FINISH.

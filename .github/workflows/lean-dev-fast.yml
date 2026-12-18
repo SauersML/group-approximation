@@ -45,10 +45,10 @@ permissions:
   contents: read
   pull-requests: read
 
-# Only the newest development verdict for a ref matters.
+# A run that builds finishes; of those that wait for the same target only the newest stays.
 concurrency:
-  group: lean-dev-fast-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: lean-dev-fast-${{ github.event.pull_request.number || github.ref }}-${{ inputs.target }}
+  cancel-in-progress: false
 
 jobs:
   compile:

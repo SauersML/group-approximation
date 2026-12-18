@@ -26,6 +26,11 @@ on:
 permissions:
   contents: read
 
+# The same calculation runs once at a time; others do not wait for it.
+concurrency:
+  group: calculate-${{ inputs.program }}-${{ inputs.arguments }}
+  cancel-in-progress: false
+
 jobs:
   calculate:
     runs-on: ubuntu-latest

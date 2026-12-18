@@ -16,10 +16,8 @@
 #      in-flight build finishes, and publish_pdf_commit.py's unchanged-source
 #      guard refuses its publish only if the tex has already moved on, so a
 #      stale build can never overwrite a newer PDF.
-#   2. An hourly schedule rebuilds whenever the committed PDF's last
-#      update predates the tex's last change.  Any build lost to a race, a
-#      refused publish, or runner starvation is therefore healed within
-#      about fifteen minutes of runners becoming available.
+#   2. There is no hourly pass.  A build lost to a race, a refused publish or
+#      a push with [skip ci] is made good by starting this workflow by hand.
 name: Draft non-MF PDF
 
 on:
@@ -30,9 +28,6 @@ on:
       # A PDF landed by hand triggers a rebuild too.  The bot's own PDF
       # commits use GITHUB_TOKEN, and those never trigger workflows.
       - 'non_mf_groups_exist.pdf'
-  schedule:
-    # Catch-up pass: rebuild only if the PDF is older than the tex.
-    - cron: '3 * * * *'
   workflow_dispatch:
 
 concurrency:

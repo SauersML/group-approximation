@@ -24,8 +24,6 @@ on:
       - 'scripts/regenerate_non_mf_claim_manifest.py'
       - 'scripts/sentence_census.py'
       - 'scripts/publish_pdf_commit.py'
-  schedule:
-    - cron: '11 * * * *'
   workflow_dispatch:
 
 concurrency:
