@@ -163,3 +163,5 @@ Same reader, by hand, in the text of the page. They are by another agent than th
 - *`ε > (1+m*)/2`:* the chance that 0 is minus is largest with minus outside, and for growing `Q` it falls to `(1+m*)/2`. Right.
 - *`b = 2`:* a block with mean spin at most `-3m*/4` has a share of at least `1/2 + 3m*/8` minus spins. The steps after that are right. **Not checked:** what is quoted from the paper of Bodineau and Martinelli.
 - *Theorem 1* gives every `ε > ε₀`: its proof assumes mass more than `ε` on "0 is minus" and only uses `ε > ε₀`. Right.
+
+**Note, 17 December 2026:** page now sha256 `02c5b714a8f3e356e453d947a26b5f251104908f48263e608b80108d1b58adb3`. Changed are only an initial in a name (T. Bodineau) and links to two further readings.
