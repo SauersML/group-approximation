@@ -8,9 +8,9 @@ set_option autoImplicit false
 # The degree of an equivariant family of maps of the Cayley hyperbolic plane
 
 `planeDegreeStatement` is `PlaneDegreeStatement`: let `Γ` act on the Cayley hyperbolic plane by
-isometries that preserve the orientation, freely, properly and with compact quotient, and let
-`Q ω` be locally Lipschitz maps of the plane, equivariant for an ergodic coupling of `Γ` with
-itself, whose minors of order 15 and 16 are integrable. Then `Q` has a degree, one integer.
+isometries, freely, properly and with compact quotient, and let `Q ω` be locally Lipschitz maps of
+the plane, equivariant for an ergodic coupling of `Γ` with itself, whose minors of order 15 and 16
+are integrable. Then `Q` has a degree, one integer.
 
 The proof is `exists_hasDegree_of_action`, the theorem for a group that acts in a chart. It needs
 that the action keeps the metric, the orientation and the volume

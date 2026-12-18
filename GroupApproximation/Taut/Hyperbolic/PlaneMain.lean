@@ -6,9 +6,9 @@ set_option autoImplicit false
 /-!
 # Cocompact lattices of the Cayley hyperbolic plane are hyperbolic groups
 
-`IsPlaneLattice Γ` says that `Γ` acts on the Cayley hyperbolic plane by isometries that preserve the
-orientation, freely, properly and with compact quotient. Then `Γ` is a hyperbolic group. This is a
-case of a theorem of M. Gromov. The proof needs neither the orientation nor that the action is free.
+`IsPlaneLattice Γ` says that `Γ` acts on the Cayley hyperbolic plane by isometries, freely, properly
+and with compact quotient. Then `Γ` is a hyperbolic group. This is a case of a theorem of
+M. Gromov. The proof does not need that the action is free.
 -/
 
 namespace GroupApproximation.Taut.Plane
