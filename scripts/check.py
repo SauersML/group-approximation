@@ -351,8 +351,9 @@ FABRICATED = [
 ]
 
 
-# There are no budgets: any finding, under any tag, fails the run, with one exception:
-# raised limits in palomar-packages/ are counted and printed (see COUNTED_IN_PACKAGES).
+# There are no budgets: any finding, under any tag, fails the run, with two exceptions:
+# raised limits in palomar-packages/ are counted and printed (see COUNTED_IN_PACKAGES), and
+# so are the unimported modules on the list metadata/UNIMPORTED.txt (see UNIMPORTED).
 # Nothing else is report-only and nothing is a ratchet, so there is no number a reviewer can
 # raise instead of fixing the source, and a scan cannot be quietened by editing
 # this file.  The roster below is for reporting only -- a passing run prints a
@@ -361,6 +362,7 @@ FABRICATED = [
 # missing from it fails just the same.
 SCAN_TAGS: tuple[str, ...] = (
     "orphan module",
+    "unimported module that a page or package rests on",
     "import after a command",
     "sorry / sorryAx",
     "admit",
@@ -388,6 +390,9 @@ class Findings:
         self.skipped: dict[str, str] = {}
         # Found and printed, but no fault: see COUNTED_IN_PACKAGES.
         self.counted: list[tuple[str, str]] = []
+        # Listed modules that nothing imports, and lines of the list that are out of date.
+        self.unimported: list[str] = []
+        self.off_list: list[str] = []
 
     def add(self, tag: str, detail: str) -> None:
         self.rows.append((tag, detail))
@@ -498,6 +503,45 @@ def orphan_paths(root: Path) -> set[str]:
     return {"/".join(name.split(".")[1:]) for name in orphan_modules(root)}
 
 
+# Modules that nothing imports are not compiled, so no build and no audit says anything
+# about them.  Those that were in the library when this list was made stand in it, one file
+# to a line, and every run prints how many there are.  The list only gets shorter: whoever
+# needs one of them imports it and takes its line out.  A module that nothing imports and
+# that is not on the list is a finding.  So is one on the list as soon as the main README, a
+# claim or route page in research/, or a package rests on it.
+UNIMPORTED = "metadata/UNIMPORTED.txt"
+LIBRARY_PATH_RE = re.compile(rf"{LIB}(?:/[A-Za-z0-9_']+)+\.lean|{LIB}(?:\.[A-Za-z0-9_']+)+")
+
+
+def rests_on(root: Path) -> dict[str, list[str]]:
+    """Library modules by dotted name, each with the pages and packages that rest on it.
+
+    Pages are the main README and the claims and routes in research/, by the file or module
+    they name.  A page `fix-*` is about a module that has to be repaired and rests on nothing.
+    Packages are Palomar/ and palomar-packages/: what their Lean files import, and what the
+    README of a package names.
+    """
+    out: dict[str, list[str]] = {}
+
+    def add(names, where: Path) -> None:
+        for name in names:
+            name = name[:-len(".lean")].replace("/", ".") if name.endswith(".lean") else name
+            places = out.setdefault(name, [])
+            if str(where.relative_to(root)) not in places:
+                places.append(str(where.relative_to(root)))
+
+    pages = [root / "README.md", *sorted((root / "research").glob("*.md")),
+             *sorted((root / PACKAGES).rglob("README.md"))]
+    for page in pages:
+        if page.is_file() and not page.name.startswith("fix-"):
+            add(LIBRARY_PATH_RE.findall(page.read_text(encoding="utf-8", errors="replace")), page)
+    for folder in ("Palomar", PACKAGES):
+        for path in lean_source_files(root / folder):
+            text = path.read_text(encoding="utf-8", errors="replace")
+            add((m for m in IMPORT_RE.findall(text) if m.split(".")[0] in LIBS), path)
+    return out
+
+
 def check_import_closure(root: Path, f: Findings) -> None:
     """Every library module must be reachable from the root module.
 
@@ -507,7 +551,12 @@ def check_import_closure(root: Path, f: Findings) -> None:
     both a green build and the kernel audit will agree that everything is fine,
     because neither ever loaded it.  An orphan is therefore either a missing
     import or dead code to delete, and the repository cannot tell you which.
+    The ones on the list UNIMPORTED are counted instead, unless something rests on them.
     """
+    listed = root / UNIMPORTED
+    lines = listed.read_text(encoding="utf-8").splitlines() if listed.is_file() else []
+    known = {line.strip() for line in lines if line.strip() and not line.startswith("#")}
+    needed = rests_on(root) if known else {}
     for lib in LIBS:
         modules = module_files(root, lib)
         if not modules:
@@ -519,9 +568,17 @@ def check_import_closure(root: Path, f: Findings) -> None:
         for name in sorted(modules):
             if name not in reachable:
                 rel = modules[name].relative_to(root)
-                f.add("orphan module",
-                      f"{rel}: not in the import closure of {lib}.lean, so `lake build` "
-                      f"never compiles it and no audit ever sees it")
+                if str(rel) not in known:
+                    f.add("orphan module",
+                          f"{rel}: not in the import closure of {lib}.lean, so `lake build` "
+                          f"never compiles it and no audit ever sees it")
+                    continue
+                f.unimported.append(str(rel))
+                if name in needed:
+                    f.add("unimported module that a page or package rests on",
+                          f"{rel}: nothing imports it, so it is not checked, and it is named "
+                          f"in {', '.join(needed[name])}")
+    f.off_list = sorted(known - set(f.unimported))
 
 
 def _mask_lean_comments(text: str) -> str:
@@ -1030,7 +1087,33 @@ def self_test() -> int:
             if tag not in tags:
                 failures.append(f"plant {tag!r} was NOT reported (got {sorted(tags)})")
 
-    # The one exception: a raised limit in a package is counted there and nowhere else, and
+    # The first exception: a module on the list of unimported ones is counted, as long as
+    # nothing rests on it.  A page `fix-*` may name it.  One that is imported, or gone, is
+    # out of date on the list.
+    orphan = {f"{LIB}/Orphan.lean": "theorem orphan : True := trivial\n",
+              UNIMPORTED: f"# a comment\n{LIB}/Orphan.lean\n{LIB}/Alpha.lean\n",
+              "research/fix-orphan.md": f"The module `{LIB}/Orphan.lean` is red.\n"}
+    rests = "unimported module that a page or package rests on"
+    for what, extra, want in [
+            ("alone", {}, []),
+            ("beside a new one", {f"{LIB}/New.lean": "theorem new : True := trivial\n"},
+             ["orphan module"]),
+            ("in the README", {"README.md": f"- **A?** [[Lean]({LIB}/Orphan.lean)]\n"}, [rests]),
+            ("on a claim page", {"research/a.md": f"Lean: `{LIB}.Orphan`.\n"}, [rests]),
+            ("imported by a statement", {"Palomar/A.lean": f"import {LIB}.Orphan\n"}, [rests]),
+            ("imported by a package", {f"{PACKAGES}/a/A.lean": f"import {LIB}.Orphan\n"}, [rests]),
+            ("named by a package", {f"{PACKAGES}/a/README.md": f"see {LIB}/Orphan.lean\n"},
+             [rests])]:
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            _materialize(base, {**CLEAN_TREE, **orphan, **extra})
+            result = run(base)
+            if ([t for t, _ in result.rows] != want or result.unimported != [f"{LIB}/Orphan.lean"]
+                    or result.off_list != [f"{LIB}/Alpha.lean"]):
+                failures.append(f"a listed unimported module {what} gave {result.rows}, counted "
+                                f"{result.unimported}, out of date {result.off_list}")
+
+    # The second exception: a raised limit in a package is counted there and nowhere else, and
     # a `sorry` in a package is still a finding.
     with tempfile.TemporaryDirectory() as d:
         base = Path(d)
@@ -1113,6 +1196,11 @@ def main() -> int:
     for tag, detail in f.counted:
         print(f"counted: [{tag}] {detail}")
     print(counted_in_packages(f))
+    print(f"::notice::{len(f.unimported)} files aren't imported and therefore not checked "
+          f"(listed in {UNIMPORTED})")
+    if f.off_list:
+        print(f"{len(f.off_list)} lines of {UNIMPORTED} can go, because the file is imported "
+              f"or gone: {', '.join(f.off_list[:20])}")
     n = len(lean_source_files(REPO))
     verdict = "clean" if status == 0 else "FINDINGS"
     print(f"source scan: {n} Lean sources, {len(f.rows)} findings, {verdict}")
