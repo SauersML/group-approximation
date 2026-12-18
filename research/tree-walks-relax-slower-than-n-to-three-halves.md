@@ -6,7 +6,7 @@ root: true
 title: "The branch-rotation walk on cladograms and the flip walk on triangulations of a polygon have relaxation time at least n^{3/2+ε} for some fixed ε > 0"
 ---
 
-**Status.** Ours: AI proof, 17 December 2026. Two other AI agents have read the whole proof line by line, independently of each other, and found no gap. No human expert has checked it, and there is no computer check.
+**Status.** Ours: AI proof, 17 December 2026. Two other AI agents have read the whole proof line by line, independently of each other, and found no gap. The first statement of the theorem, on the relaxation times of both walks, is also proved in Lean, without assumptions, for some `ε > 0` that is not computed: `aldousWalksSlowerByAPower` in [GroupApproximation/FlipWalk/PowerMain.lean](../GroupApproximation/FlipWalk/PowerMain.lean) (commit 0d1711ef3fcf). The Lean proof is another, shorter one than section 3 of the proof page; so the theorem is checked, not that section as it is written. Not in Lean: the bound for the mixing times and section 3.5. An AI reader compared the Lean statement with this page; no human expert has checked it.
 
 **What stays open.** The true exponent. For triangulations it lies between `3/2+ε` and `2`; our `ε` is very small and not computed. For branch rotation the upper bound that we know of is `4`.
 
