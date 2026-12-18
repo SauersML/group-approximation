@@ -1,0 +1,3 @@
+# kflux-numbers, 2026-12-18T03:17Z: K-exclusion: every ring lowers the integral along the shift of a profile
+GroupApproximation.KExclusion.Numbers.Squares GroupApproximation.KExclusion.Numbers.Square.ringAt GroupApproximation.KExclusion.Numbers.Square.curl GroupApproximation.KExclusion.Numbers.Square.diag
+GroupApproximation.KExclusion.Numbers.Loops GroupApproximation.KExclusion.Numbers.Plane.le GroupApproximation.KExclusion.Numbers.loops GroupApproximation.KExclusion.Numbers.flow_weightAfter
