@@ -1,7 +1,0 @@
-# kflux-apart, 2026-12-18T08:10Z: The inequality of van den Berg and Kesten, and independent counts of a Poisson clock
-GroupApproximation.KExclusion.Apart.Finite GroupApproximation.KExclusion.Forces.of_le GroupApproximation.KExclusion.measurePreserving_update GroupApproximation.KExclusion.measure_section_le GroupApproximation.KExclusion.measure_apart_le
-GroupApproximation.KExclusion.Apart.Infinite GroupApproximation.KExclusion.infinitePi_apart_le
-GroupApproximation.KExclusion.Apart.Counts GroupApproximation.KExclusion.more_induction GroupApproximation.KExclusion.eq_of_succ_mul GroupApproximation.KExclusion.succ_mul_measure_counts GroupApproximation.KExclusion.map_counts
-GroupApproximation.KExclusion.Apart.Clocks GroupApproximation.KExclusion.map_counts_field GroupApproximation.KExclusion.field_apart_finset_le GroupApproximation.KExclusion.field_apart_le
-GroupApproximation.KExclusion.Apart.Routes GroupApproximation.KExclusion.sum_ringsIn_eq_heardBy GroupApproximation.KExclusion.Price.Route.price_eq GroupApproximation.KExclusion.Price.blockLaw_apart GroupApproximation.KExclusion.Price.blockLaw_apart_lt GroupApproximation.KExclusion.Price.blockLaw_apart_le
-GroupApproximation.KExclusion.Apart.RouteCost GroupApproximation.KExclusion.Price.cost_lt_iff GroupApproximation.KExclusion.Price.price_lt_iff

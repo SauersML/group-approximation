@@ -8222,9 +8222,12 @@ import GroupApproximation.BooneHigman.Statement.API
 import GroupApproximation.BooneHigman.Statement.ModelTests
 import GroupApproximation.BooneHigmanLinear.CharZero.ElementaryFactor
 import GroupApproximation.KExclusion.Activity
+import GroupApproximation.KExclusion.Apart.Clocks
 import GroupApproximation.KExclusion.Apart.Counts
 import GroupApproximation.KExclusion.Apart.Finite
 import GroupApproximation.KExclusion.Apart.Infinite
+import GroupApproximation.KExclusion.Apart.RouteCost
+import GroupApproximation.KExclusion.Apart.Routes
 import GroupApproximation.KExclusion.Bend
 import GroupApproximation.KExclusion.Boxes
 import GroupApproximation.KExclusion.Choice
