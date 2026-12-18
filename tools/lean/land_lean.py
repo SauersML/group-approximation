@@ -37,7 +37,8 @@ log = next((t for t in (git("show", f"{h}:log.txt", cwd=G) for h in dict.fromkey
 if log is None: stop("no log found for", C)
 if not log.startswith(f"sha {C}\nexit 0\n") or "\nerrors 0  sorries 0\n" not in log: stop("the log of", C[:9], "is not green")
 flat = re.sub(r"\s+", " ", log.split("--- axioms", 1)[1]) if "--- axioms" in log else ""
-if "not checked" in flat or "depend" not in flat: stop("the log has no list of axioms, or a gap in it")
+if "not checked" in flat: stop("the log has a gap in its list of axioms")
+listed = "depend" in flat   # without a list only files may land that the library has already and in which nothing but imports and comments changes; see below
 odd = {x.strip() for l in re.findall(r"depends on axioms: \[([^\]]*)\]", flat) for x in l.split(",")} - {"propext", "Classical.choice", "Quot.sound"}
 if odd: stop("other axioms:", odd)
 if "--- lines that the source check" in log and not lines_read: stop("read these lines first, then use --lines-read\n" + log.split("--- lines that the source check", 1)[1])
@@ -83,7 +84,12 @@ for i in range(6):
         print("behind them, only comments differ from the build:", *same); differ = [f for f in differ if f not in same]
     if differ: stop("these files behind them are not on main, or differ from the build; land them first or push the lane again:", differ)
     over = [f for f in files if f in main]; base = tree(B)
-    moved = [f for f in over if main[f] not in (base.get(f), mine[f])]
+    if not listed:
+        code = lambda h: re.sub(rb"(?m)^(?:public )?import .*\n", b"", content(h)).decode()
+        other = [f for f in files if f not in main or codediff.differs(code(main[f]), code(mine[f])) is not None]
+        if other: stop("the log has no list of axioms, and here more than imports and comments is new:", other)
+    bare = lambda h: re.sub(rb"(?m)^(?:public )?import .*\n", b"", content(h))   # main's newer text is in the build, only the import lines differ: nothing gets lost
+    moved = [f for f in over if main[f] not in (base.get(f), mine[f]) and bare(main[f]) != bare(mine[f])]
     if moved: stop("changed on main since that build:", moved)
     two = names.clashes({f: content(mine[f]).decode("utf-8", "replace") for f in files})
     if two: stop("these names are declared in another file of the library too, so GroupApproximation.lean could not import both; rename them and build again:\n" + "\n".join(f"  {n}: {f} and {g}" for n, f, g in two))
@@ -115,7 +121,7 @@ for i in range(6):
     git("update-index", "--index-info", inp=("".join(f"0 {'0' * 40}\t{p}\n" for p in away) + "".join(f"100644 {h}\t{d}\n" for d, h in put.items())).encode())
     r = re.search(r"^checked on main (\w+), run (\w+)$", log, re.M)   # a lane can have logs of both builders
     how = f"incoming/{lane} laid over main {r[1]}, run {r[2]} on GitHub" if r else f"commit {C} on lean-next/{lane}"
-    text = f"{msg} [skip ci]\n\nStrict build of these files, warnings as errors: {how}, exit 0; only the axioms propext, Classical.choice, Quot.sound.\nStatements read by {reader}.\n\nAgent: {who}\n{TRAILER}"
+    text = f"{msg} [skip ci]\n\nStrict build of these files, warnings as errors: {how}, exit 0; {'only the axioms propext, Classical.choice, Quot.sound' if listed else 'only imports and comments differ from the library'}.\nStatements read by {reader}.\n\nAgent: {who}\n{TRAILER}"
     p = git("-c", "rerere.enabled=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "-m", text, ok=True)
     if p.returncode: stop("commit refused:\n" + (p.stdout + p.stderr).decode())
     p = git("push", "-q", "origin", "HEAD:refs/heads/main", ok=True)
