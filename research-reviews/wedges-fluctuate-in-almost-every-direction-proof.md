@@ -64,5 +64,7 @@ The version read was a single page with the claim and the proof; the letters and
 
 ## Names and versions on main
 
-- `wedges-fluctuate-in-almost-every-direction`: sha256 `045edc6c403545e351cbe24a1cf8b157ec66b855344d53c8b27f2437522ca76c`
+- `wedges-fluctuate-in-almost-every-direction`: sha256 `08298af7abc34afa262ad300fc6196f4bce1a74b13816163aeea5411f53074d7`
 - `wedges-fluctuate-in-almost-every-direction-proof`: sha256 `2ffa49b1d939de14637f00d8bb1779e83e290ccdb1ec72033f9ca32cfec98947`
+
+Later on 17 December 2026 credits were added to the section "What was known" of the claim page: two texts that have been public since 14 December, and one sentence with a link to `at-every-large-time-some-slope-has-exponent-one-third`. The reviewer had asked for these credits.
