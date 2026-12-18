@@ -8140,6 +8140,8 @@ import GroupApproximation.BooneHigman.Join.HigmanVCalibCore
 import GroupApproximation.BooneHigman.Statement.API
 import GroupApproximation.BooneHigman.Statement.ModelTests
 import GroupApproximation.BooneHigmanLinear.CharZero.ElementaryFactor
+import GroupApproximation.KExclusion.Statement
+import GroupApproximation.KExclusion.StatementTests
 import GroupApproximation.KohlFactorization.Main
 import GroupApproximation.Kourovka1759.Main
 import GroupApproximation.Kourovka2175.Main
