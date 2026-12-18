@@ -7837,6 +7837,14 @@ import GroupApproximation.Taut.Det.Jacobian
 import GroupApproximation.Taut.Det.Lines
 import GroupApproximation.Taut.Det.Main
 import GroupApproximation.Taut.Det.Statement
+import GroupApproximation.Taut.Ergodic.Amenable
+import GroupApproximation.Taut.Ergodic.Average
+import GroupApproximation.Taut.Ergodic.Ergodic
+import GroupApproximation.Taut.Ergodic.Limit
+import GroupApproximation.Taut.Ergodic.NoInvariant
+import GroupApproximation.Taut.Ergodic.Statement
+import GroupApproximation.Taut.Ergodic.Translate
+import GroupApproximation.Taut.Ergodic.Weights
 import GroupApproximation.Taut.Frame.Chart
 import GroupApproximation.Taut.Frame.Coupling
 import GroupApproximation.Taut.Frame.Defs
