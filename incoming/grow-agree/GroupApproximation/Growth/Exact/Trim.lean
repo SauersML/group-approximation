@@ -140,9 +140,12 @@ theorem trim_far (hα : 0 ≤ α) (hK : K ≤ k) (hΦ : Law.IsTest Φ)
       (fun y _ ↦ pos x y) (mem_univ y)).trans (single_le_sum
         (f := fun x ↦ ∑ y, Real.exp (-(α * |z x|)) * Real.exp (2 * α * |z y - z x|))
         (fun x _ ↦ sum_nonneg fun y _ ↦ pos x y) (mem_univ x))
-  have h5 : |Φ z - Φ (trim k z)| ≤ 1 := abs_le.2
-    ⟨by linarith [hΦ.nonneg z, hΦ.le_one (trim k z)], by linarith [hΦ.le_one z,
-      hΦ.nonneg (trim k z)]⟩
+  have h5 : |Φ z - Φ (trim k z)| ≤ 1 := by
+    have g1 := hΦ.nonneg z
+    have g2 := hΦ.le_one z
+    have g3 := hΦ.nonneg (trim k z)
+    have g4 := hΦ.le_one (trim k z)
+    exact abs_le.2 ⟨by linarith, by linarith⟩
   refine h5.trans (le_trans ?_ (mul_le_mul_of_nonneg_left h4 (Real.exp_pos _).le))
   rw [← Real.exp_add, ← Real.exp_add]
   refine Real.one_le_exp ?_
@@ -476,7 +479,8 @@ theorem chain_trim_le [Nonempty S] (hT : TestRises) (hC : Converges) (hr : InRan
         rw [← Real.exp_add]
         congr 1
         ring
-      rw [mul_add, ← mul_assoc, e2] at le2
+      rw [mul_add, ← mul_assoc (Real.exp (cornerRate a b * (s * ρ ^ 3)))
+        (Real.exp (cornerRate a b * (τ * ρ ^ 3))), e2] at le2
       have e3 : (((Φ, τ) :: l).length + 1 : ℝ) * δ = δ + (l.length + 1) * δ := by
         rw [List.length_cons]
         push_cast
