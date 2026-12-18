@@ -6,3 +6,10 @@ ising-relax
 ising-compare
 # Written for another version of Lean or Mathlib:
 blt-8-6
+# For the moment not on GitHub's machines, they are built elsewhere (17 December 2026):
+grow-imports
+kflux-law
+kflux-moments
+lean-join
+taut-boundary-plane
+taut-plane-main
