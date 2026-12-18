@@ -30,7 +30,7 @@ In words of particles: take the minus steps as particles, with the density `ρ =
 | where | `shrinking-edges-fluctuate-by-at-most-one-third`, part 3 | `the-speed-has-no-corner-at-any-rate` |
 | why | all noise would come from a narrow strip, and a narrow strip of independent rings makes more noise than the edge can have | the height at one place would be fixed by two places far apart at time 0, but the equilibrium between them is as rough as a random walk |
 | needed | the edge is not too rough | the edge is not too smooth |
-| how much | the bend over `[u-λ, u+λ]` is at least `c λ^(2+ε)` | no rate: `v'` is continuous, not more |
+| how much | the bend over `[u-λ, u+λ]` is at least `c λ^(2+ε)` | the bend over `[u-λ, u+λ]` is at most `C λ^γ`, with a tiny `γ > 0`: `the-speed-has-a-hoelder-continuous-derivative` |
 
 ## Only half of it for exclusion with up to `K` particles at a place
 

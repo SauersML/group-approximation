@@ -18,7 +18,7 @@ PROVER: grow-frame
 
 ## Added when this review was put on main
 
-All of this is in the text on main. The reader has not compared the version with these changes.
+All of this is in the text on main. The reader has since read the changed version and found the changes in it.
 
 ## Names and versions on main
 

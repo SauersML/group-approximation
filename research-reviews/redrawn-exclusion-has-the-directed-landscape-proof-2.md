@@ -74,7 +74,9 @@ It rests on (E), which I read before, and on what (E) quotes. Of (DZ) I read the
 
 ## Names and versions on main
 
-- `redrawn-exclusion-has-the-directed-landscape`: sha256 `2c2c115ded90061e4c4c38a59a7d98865f472a09513666efe9d41fe033582760`
+- `redrawn-exclusion-has-the-directed-landscape`: sha256 `17c3a6f1e4747368569c25ad08c1e416d22c34f64aba9cbf4c7c33dd6a451476`
 - `redrawn-exclusion-has-the-directed-landscape-proof`: sha256 `e882032a6a35380175c6fe745d2a4dddb95388e01dc9fcc95f9bb5f8d23dc479`
 
 Later on 17 December 2026 a credit was added to the claim pages: a text of 15 December 2026 by Xuyang Peng states the limit for exclusion of finite range. The theorems and proofs did not change, and this review says nothing about the new lines.
+
+Late on 17 December 2026 the words on one source were made more exact on the claim page: what was withdrawn in May 2025 is the arXiv version of the paper by Quastel and Sarkar, because of a gap. The statement is unchanged. This reviewer has not read the new words.
