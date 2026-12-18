@@ -1,3 +1,0 @@
-# taut-plane-orient, 2026-12-18T06:45Z: Every isometry of the Cayley hyperbolic plane preserves the orientation, so this is no condition on its lattices
-GroupApproximation.Taut.Frame.PlaneOrientation GroupApproximation.Taut.Plane.det_fderiv_pos
-GroupApproximation.Taut.Frame.PlaneMain GroupApproximation.Taut.Plane.planeTheoremOne GroupApproximation.Taut.Plane.planeTheoremTwo GroupApproximation.Taut.Plane.planeAllGroups GroupApproximation.Taut.Plane.planeAllGroups_self GroupApproximation.Taut.Plane.planeIsTaut
