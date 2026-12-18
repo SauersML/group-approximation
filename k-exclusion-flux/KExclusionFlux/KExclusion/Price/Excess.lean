@@ -8,6 +8,7 @@ public import KExclusionFlux.KExclusion.Price.Cone
 public import KExclusionFlux.KExclusion.Price.Moments
 public import KExclusionFlux.KExclusion.Price.Near
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 public import Mathlib.Probability.IdentDistrib
 
 /-!

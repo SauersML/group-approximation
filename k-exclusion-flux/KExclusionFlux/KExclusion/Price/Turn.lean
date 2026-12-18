@@ -93,14 +93,26 @@ theorem OffBeat.backwards {r : Reading} (hr : OffBeat r) : OffBeat (backwards r)
 /-- A part of the unit of time has the same rings, if it is heard backwards. -/
 theorem rings_backwards {r : Reading} {s t : ℝ} (hs : ∀ j, r.2 j ≠ s) (ht : ∀ j, r.2 j ≠ t) :
     rings (backwards r) (1 - t) (1 - s) = rings r s t := by
-  refine congrArg Finset.card (Finset.filter_congr fun j _ ↦ ?_)
-  change (1 - t < 1 - r.2 j ∧ 1 - r.2 j ≤ 1 - s) ↔ (s < r.2 j ∧ r.2 j ≤ t)
-  constructor
-  · rintro ⟨h1, h2⟩
-    exact ⟨lt_of_le_of_ne (by linarith) (hs j).symm, by linarith⟩
-  · rintro ⟨h1, h2⟩
-    have h3 : r.2 j < t := lt_of_le_of_ne h2 (ht j)
-    exact ⟨by linarith, by linarith⟩
+  have each : ∀ j : Fin r.1,
+      (1 - t < 1 - r.2 j ∧ 1 - r.2 j ≤ 1 - s) ↔ (s < r.2 j ∧ r.2 j ≤ t) := by
+    intro j
+    constructor
+    · rintro ⟨h1, h2⟩
+      exact ⟨lt_of_le_of_ne (by linarith) (hs j).symm, by linarith⟩
+    · rintro ⟨h1, h2⟩
+      have h3 : r.2 j < t := lt_of_le_of_ne h2 (ht j)
+      exact ⟨by linarith, by linarith⟩
+  have key : (Finset.univ.filter fun j : Fin r.1 ↦ 1 - t < 1 - r.2 j ∧ 1 - r.2 j ≤ 1 - s) =
+      Finset.univ.filter fun j : Fin r.1 ↦ s < r.2 j ∧ r.2 j ≤ t :=
+    Finset.filter_congr fun j _ ↦ each j
+  have h := congrArg Finset.card key
+  first
+  | exact h
+  | trace "rings_backwards: second way"
+    unfold rings
+    refine Finset.card_bij (fun j _ ↦ j) (fun j hj ↦ ?_) (fun _ _ _ _ e ↦ e) fun j hj ↦ ⟨j, ?_, rfl⟩
+    · exact Finset.mem_filter.2 ⟨Finset.mem_univ _, (each j).1 (Finset.mem_filter.1 hj).2⟩
+    · exact Finset.mem_filter.2 ⟨Finset.mem_univ _, (each j).2 (Finset.mem_filter.1 hj).2⟩
 
 /-! ### Ways through one unit of time -/
 

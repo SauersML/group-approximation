@@ -277,7 +277,7 @@ theorem expo_le_rate (K k : ℕ) (T₀ : ℝ) {s : ℝ} (hs : 0 ≤ s)
     mul_nonneg (exp_sub_one_nonneg hs) (Real.exp_pos _).le
   have h₄ : ((c : ℝ) / N + 1) * ((Real.exp s - 1) * Real.exp (3 * s)) ≤ 1 / 4 :=
     (mul_le_mul_of_nonneg_right (by linarith) hκ).trans h₂
-  rw [Real.exp_nat_mul _ k]
+  rw [Real.exp_natCast_mul k]
   exact pow_le_pow_left₀ (div_nonneg (Real.exp_pos _).le (by linarith)) h₃ k
 
 /-- **Both signs.**  The mean of `exp (s * x) + exp (-(s * x))`, where `x` is the distance less its

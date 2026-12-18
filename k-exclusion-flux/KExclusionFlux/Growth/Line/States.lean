@@ -46,7 +46,7 @@ theorem measurable_of_sites {Z : Type*} [MeasurableSpace Z] [Nonempty Z] {S : Fi
   obtain ⟨e, he⟩ := (Function.factorsThrough_iff f).1 h1
   rw [he]
   exact (measurable_of_countable e).comp
-    (measurable_pi_lambda _ fun x ↦ measurable_site measurable_id x)
+    (Measurable.of_eval fun x ↦ measurable_site measurable_id x)
 
 /-- A sequence of measurable functions with values in the fronts has a measurable limit.  At each
 point where every height is constant from some index on, it is the limit site by site. -/

@@ -101,12 +101,14 @@ theorem price_inter_eq {m n n' : ℕ} {x y y' z : ℤ} {S S' : Set ℝ} (hS : Me
     (fun ω ω' h ↦ by
       have h2 := price_congr_time (a := a) (b := b) (A := A) (m := m) (n := n)
         (fun i k _ _ h3 ↦ h (i, k) h3) x y
-      rw [Set.mem_setOf_eq, Set.mem_setOf_eq, h2])
+      change price a b A ω m n x y ∈ S ↔ price a b A ω' m n x y ∈ S
+      rw [h2])
     (measurable_price a b A (m + n) n' y' z hS')
     (fun ω ω' h ↦ by
       have h2 := price_congr_time (a := a) (b := b) (A := A) (m := m + n) (n := n')
         (fun i k _ h3 _ ↦ h (i, k) h3) y' z
-      rw [Set.mem_setOf_eq, Set.mem_setOf_eq, h2])
+      change price a b A ω (m + n) n' y' z ∈ S' ↔ price a b A ω' (m + n) n' y' z ∈ S'
+      rw [h2])
   have h2 := congrArg ENNReal.toReal h1
   rw [ENNReal.toReal_mul] at h2
   exact h2

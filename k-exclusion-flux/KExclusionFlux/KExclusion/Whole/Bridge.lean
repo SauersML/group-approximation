@@ -129,7 +129,7 @@ theorem law_eq : law = KExclusion.law :=
   rfl
 
 theorem measurable_mirror : Measurable mirror :=
-  measurable_pi_lambda _ fun e ↦ measurable_pi_apply (-e.1, e.2)
+  Measurable.of_eval fun e ↦ measurable_pi_apply (-e.1, e.2)
 
 theorem mirror_mirror : Function.Involutive mirror := fun ω ↦ funext fun e ↦ by
   change ω (- -e.1, e.2) = ω e

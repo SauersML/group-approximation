@@ -369,7 +369,7 @@ theorem Cone.exists_upper (h : Cone a b w lo hi g) (hβ : 0 < β - ε) {r : ℕ}
   have hC₀ : 0 ≤ 2 * C₂ + C₃ := by linarith
   refine ⟨2 * C₂ + C₃, hC₀, fun R hR m ↦ ?_⟩
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | _ m ih =>
     intro y hm hy
     have hP₁ : 1 ≤ R m ^ (2 * r + 2) := one_le_pow₀ (hR.one_le m hm)
     rcases lt_or_ge m (M * m₀) with h₁ | h₁

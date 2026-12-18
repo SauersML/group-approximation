@@ -6,6 +6,7 @@ module
 
 public import KExclusionFlux.KExclusion.Price.Dip
 public import KExclusionFlux.KExclusion.Price.Ways
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 
 /-!
 # A nearly best way along an end of the cone is nearly straight

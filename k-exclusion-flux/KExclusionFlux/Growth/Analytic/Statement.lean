@@ -99,7 +99,7 @@ def Contracts : Prop :=
 /-! ### The neighbourhood of the interval -/
 
 /-- All complex numbers at distance less than `δ` from the interval `[0, 1]`. -/
-def strip (δ : ℝ) : Set ℂ :=
+noncomputable def strip (δ : ℝ) : Set ℂ :=
   Metric.thickening δ (Complex.ofReal '' Icc (0 : ℝ) 1)
 
 /-- The neighbourhood is open, connected, and contains the interval. -/

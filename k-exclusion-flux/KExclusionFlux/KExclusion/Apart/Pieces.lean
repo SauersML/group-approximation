@@ -57,7 +57,7 @@ def block (s : Spot) : ℤ × ℕ :=
   (s.place, s.unit)
 
 /-- The moments of a spot, counted from the beginning of its unit of time. -/
-def span (s : Spot) : Set ℝ :=
+noncomputable def span (s : Spot) : Set ℝ :=
   cell s.k s.j
 
 /-- The spot `s` is over when the spot `s'` begins. -/

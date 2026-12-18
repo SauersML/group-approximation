@@ -74,7 +74,7 @@ def turn (k : ℤ) (ω : Clocks) : Clocks :=
 
 /-- **The law of the clocks stays the same when the bonds are renamed.** -/
 theorem measurePreserving_turn (k : ℤ) : MeasurePreserving (turn k) law law := by
-  refine ⟨measurable_pi_lambda _ fun e ↦ measurable_pi_apply (-e.1 + k, e.2), ?_⟩
+  refine ⟨Measurable.of_eval fun e ↦ measurable_pi_apply (-e.1 + k, e.2), ?_⟩
   have inj : Function.Injective fun e : ℤ × ℕ ↦ (-e.1 + k, e.2) := fun e e' h ↦ by
     have h1 : -e.1 + k = -e'.1 + k := (Prod.mk.inj h).1
     have h2 : e.2 = e'.2 := (Prod.mk.inj h).2

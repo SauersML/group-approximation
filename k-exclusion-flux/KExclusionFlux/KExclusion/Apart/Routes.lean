@@ -66,7 +66,7 @@ namespace Price
 /-! ### Moments -/
 
 /-- The part number `j` of a unit of time that is cut into `k + 1` equal parts. -/
-def cell (k : ℕ) (j : Fin (k + 1)) : Set ℝ :=
+noncomputable def cell (k : ℕ) (j : Fin (k + 1)) : Set ℝ :=
   Ioc ((j : ℝ) / (k + 1)) ((j + 1) / (k + 1))
 
 theorem disjoint_cell {k : ℕ} {j j' : Fin (k + 1)} (h : j ≠ j') :

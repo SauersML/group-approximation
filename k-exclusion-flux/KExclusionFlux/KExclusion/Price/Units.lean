@@ -202,9 +202,24 @@ def blocks (ω : Clocks) : Blocks :=
   fun e ↦ ⟨(ω e).1, fun j ↦ (ω e).2 j - (e.2 : ℝ)⟩
 
 theorem rings_blocks (ω : Clocks) (z : ℤ) (m : ℕ) (u v : ℝ) :
-    rings (blocks ω (z, m)) u v = rings (ω (z, m)) (m + u) (m + v) :=
-  congrArg Finset.card (Finset.filter_congr fun _ _ ↦
-    and_congr lt_sub_iff_add_lt' sub_le_iff_le_add')
+    rings (blocks ω (z, m)) u v = rings (ω (z, m)) (m + u) (m + v) := by
+  have each : ∀ j : Fin (ω (z, m)).1,
+      (u < (ω (z, m)).2 j - (m : ℝ) ∧ (ω (z, m)).2 j - (m : ℝ) ≤ v) ↔
+        ((m : ℝ) + u < (ω (z, m)).2 j ∧ (ω (z, m)).2 j ≤ (m : ℝ) + v) :=
+    fun _ ↦ and_congr lt_sub_iff_add_lt' sub_le_iff_le_add'
+  have key : (Finset.univ.filter fun j : Fin (ω (z, m)).1 ↦
+        u < (ω (z, m)).2 j - (m : ℝ) ∧ (ω (z, m)).2 j - (m : ℝ) ≤ v) =
+      Finset.univ.filter fun j : Fin (ω (z, m)).1 ↦
+        (m : ℝ) + u < (ω (z, m)).2 j ∧ (ω (z, m)).2 j ≤ (m : ℝ) + v :=
+    Finset.filter_congr fun j _ ↦ each j
+  have h := congrArg Finset.card key
+  first
+  | exact h
+  | trace "rings_blocks: second way"
+    unfold rings
+    refine Finset.card_bij (fun j _ ↦ j) (fun j hj ↦ ?_) (fun _ _ _ _ e ↦ e) fun j hj ↦ ⟨j, ?_, rfl⟩
+    · exact Finset.mem_filter.2 ⟨Finset.mem_univ _, (each j).1 (Finset.mem_filter.1 hj).2⟩
+    · exact Finset.mem_filter.2 ⟨Finset.mem_univ _, (each j).2 (Finset.mem_filter.1 hj).2⟩
 
 /-- All clocks at the places in `s`. -/
 def columns (s : Finset ℤ) : Set (ℤ × ℕ) :=

@@ -300,7 +300,10 @@ theorem FlatMoments.far_le (hM : FlatMoments K p) {η : ℝ} (hη : 0 < η) (A :
     exact mul_le_mul_of_nonneg_right (le_abs_self C) (pow_pos ht _).le
   have h3 := measure_abs_ge_le ((measurable_flat K p m n x).sub (measurable_flat K p m n y))
     (mul_pos hη ht) h2
-  refine (measure_mono fun ω hω ↦ hω.2).trans (h3.trans (ENNReal.ofReal_le_ofReal (le_of_eq ?_)))
+  have h7 : {ω | r ≤ |(y : ℝ) - x| ∧
+      η * |(y : ℝ) - x| ≤ |flat K p ω m n x - flat K p ω m n y|} ⊆
+        {ω | η * |(y : ℝ) - x| ≤ |flat K p ω m n x - flat K p ω m n y|} := fun ω hω ↦ hω.2
+  refine (measure_mono h7).trans (h3.trans (ENNReal.ofReal_le_ofReal (le_of_eq ?_)))
   have h4 : |(y : ℝ) - x| ^ (A + 2) ≠ 0 := (pow_pos ht _).ne'
   have h5 : η ^ (2 * (A + 2)) ≠ 0 := (pow_pos hη _).ne'
   have h6 : (η * |(y : ℝ) - x|) ^ (2 * (A + 2)) =

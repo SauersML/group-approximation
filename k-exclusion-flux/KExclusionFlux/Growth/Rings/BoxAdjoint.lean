@@ -383,8 +383,27 @@ theorem sum_peak_sub_valley {N : ℕ} (hN : 0 < N) (h : Front) :
     have s1 := h.step y
     have s2 := h.step_left y
     rw [sub_add_cancel]
-    unfold Peak Valley
-    split_ifs <;> first | omega | norm_num
+    by_cases a : h (y + 1) = h y + 1
+    · have hp : ¬ h.Peak y := by
+        rintro ⟨k1, k2⟩
+        omega
+      by_cases b : h y = h (y - 1) + 1
+      · have hv : ¬ h.Valley y := by
+          rintro ⟨k1, k2⟩
+          omega
+        rw [if_neg hp, if_neg hv, if_pos b, if_pos a] <;> norm_num
+      · have hv : h.Valley y := And.intro a (by omega)
+        rw [if_neg hp, if_pos hv, if_neg b, if_pos a] <;> norm_num
+    · have hv : ¬ h.Valley y := by
+        rintro ⟨k1, k2⟩
+        omega
+      by_cases b : h y = h (y - 1) + 1
+      · have hp : h.Peak y := And.intro (by omega) (by omega)
+        rw [if_pos hp, if_neg hv, if_pos b, if_neg a] <;> norm_num
+      · have hp : ¬ h.Peak y := by
+          rintro ⟨k1, k2⟩
+          omega
+        rw [if_neg hp, if_neg hv, if_neg b, if_neg a] <;> norm_num
   rw [← sum_sub_distrib, sum_congr rfl fun (y : Inner N) _ ↦ h2 y]
   refine (sum_coe_sort (Ioo (-(N : ℤ)) N) fun y : ℤ ↦
     ((if h (y - 1 + 1) = h (y - 1) + 1 then (1 : ℝ) else 0) -
