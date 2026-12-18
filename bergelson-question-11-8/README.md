@@ -114,7 +114,7 @@ A topology on `G` would change nothing: the algebra, the translations and the me
 
 Added here are, for groups that are not amenable and `k ≥ 2`, the convergence along random walks on countable groups and the uniqueness of
 the mean, for groups of any size. In our searches so far we found no earlier proof of these.
-MathOverflow and Math StackExchange were searched on 17 December 2026. OpenAlex, MathSciNet and Google Scholar have not been searched.
+MathOverflow and Math StackExchange were searched on 17 December 2026. On OpenAlex the titles of the works that cite three of the sources were read on 17 December 2026. MathSciNet and Google Scholar have not been searched.
 This is not a priority claim, and we claim no approval by anybody cited here.
 
 Not opened: V. Bergelson and B. Rothschild, *A selection of open problems* (Topology Appl. 156 (2009), 2674-2681), which may repeat the
@@ -123,7 +123,7 @@ cites for the step from unitary representations to actions.
 
 ## What others can use
 
-* `multiple_averages_converge` (in `Averages/Main`): the convergence of step 1 for every countable group and real functions, uniformly
+* `multiple_averages_converge` (in `Averages/Main`): the convergence of step 1 for every countable group, for bounded measurable real functions and actions whose laws hold at every point, uniformly
   over translates.
 * `IsMean.eq_of_averages` (in `Means`): on an algebra closed under complex conjugation, if finite averages of functions with the same
   mean as `φ` come close to a constant, this constant is the mean of `φ`.
