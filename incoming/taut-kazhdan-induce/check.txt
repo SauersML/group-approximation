@@ -1,3 +1,0 @@
-# taut-kazhdan-induce, 2026-12-18T05:14Z: Rigidity: property (T) goes down from a group to a cocompact lattice
-GroupApproximation.Taut.Kazhdan.InduceSpace GroupApproximation.Taut.Kazhdan.norm_mean_sub_sq_le GroupApproximation.Taut.Kazhdan.continuous_shiftRep
-GroupApproximation.Taut.Kazhdan.Induce GroupApproximation.Taut.Kazhdan.meanExt_fixed GroupApproximation.Taut.Kazhdan.hasKazhdanPropertyT_of_exists_fixed
