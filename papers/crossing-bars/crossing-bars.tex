@@ -43,7 +43,7 @@ If all compositions are strict, whiskering included, then all Whitehead products
 
 {\centering\footnotesize Not peer reviewed. Found and written by AI agents; no human expert has reviewed it.
 The search for earlier work is not finished.
-Theorem~\ref{main} is not proved in Lean. A related statement is: the nerve does not induce an equivalence between fibrant categories without identities and Kan complexes, both localized at the trivial fibrations. Together with theorems of Henry, which are cited and not proved in Lean, it gives Corollary~\ref{cor} again.\par}
+Theorem~\ref{main} is not proved in Lean. Corollary~\ref{cor} is, with another proof; that the definitions used there agree with the printed ones is in three places cited and not proved in Lean. The places are named at the end.\par}
 
 \section{The reason}
 
@@ -83,7 +83,7 @@ With strict identities this is the argument of Eckmann and Hilton, and it needs 
 But the bars still pass each other in the middle. This needs one dimension more on each side, and so it starts with $\pi_3\times\pi_3\to\pi_5$. Henry writes that, in some sense, there is no obstruction to the conjecture of the kind that the strict Eckmann--Hilton argument was for strict identities \cite[1.0.1 and 6.4.1]{Henry}. Indeed, without identities no cell floats. The obstruction here is of another kind: the bars are held at their ends.
 
 \subsection*{What is from whom} The crossing, one dimension lower, is due to S.~Forest and S.~Mimram~\cite{ForestMimram,Forest}; S.~Henry printed it in 2018, with credit to Forest \cite[2.5.3]{HenryNonunital}. There the two orders of two bars are different, and no exchange law joins them. The diagram used here and its loop are due to Z.~Sun~\cite[Theorem~1.2 and Section~4.4]{Sun}. Sun concludes that gluing of cells is not always preserved from strict to weak higher categories. The opposite was expected: Campion~\cite{Campion} calls it Henry's conjecture that gluing is preserved for all polygraphs without units, and Chanavat~\cite{Chanavat} proved this for regular polygraphs of dimension three and positive ones of dimension two, and reports the belief for all regular and even all positive polygraphs \cite[Comment~3.40]{Chanavat}.
-Campion's own theorem is stated for torsion-free complexes; Sun~\cite[Corollary~7.2]{SunRegular} states counterexamples to it in this generality, all with a cycle of at least three pieces. Sun also discusses what the failure of gluing means for one way of building models with weak units in dimension five, but not Henry's conjecture on spaces. Sun also treats rings of $\ell$ bars that block each other in a cycle, which give a sphere $S^{\ell-2}$ \cite[Theorem~4.1 and Lemma~4.3]{Sun}; they are not used here. We found the diagram separately, two days after Sun's text appeared. What we add is that the loop is a Whitehead product, that strict composition in Henry's categories is composition in their spaces, and what follows for the conjecture.
+Campion's own theorem is stated for torsion-free complexes; Sun~\cite[Corollary~7.2]{SunRegular} states counterexamples to it in this generality, all with a cycle of at least three pieces. Sun also discusses what the failure of gluing means for one way of building models with weak units in dimension five, but not Henry's conjecture on spaces. Sun also treats rings of $\ell$ bars that block each other in a cycle, which give a sphere $S^{\ell-2}$ \cite[Theorem~4.1 and Lemma~4.3]{Sun}; they are not used here. Sun is working on neighbouring questions at the same time: weak units in dimension four~\cite{SunUnits}, connected homotopy $3$-types~\cite{SunConnected} and gluing in regular $4$-polygraphs~\cite{SunRegular}. What we add is that the loop is a Whitehead product, that strict composition in Henry's categories is composition in their spaces, and what follows for the conjecture.
 
 \section{The result}
 
@@ -242,7 +242,9 @@ This is a consequence of Theorem~\ref{main} and no further evidence for it.
 
 \section*{Origin}
 
-This is a draft written by AI agents. Two of them found the theorem separately. The direct argument of Section~5 and the linking number in Section~4 come from two agents who checked the proof, the cone from the second finder. A second evaluation of the same obstruction, in the homology of the loop space, agrees; it shares Sections~3 and~5. The proof in Lean starts from the same diagram, but uses cup products modulo $2$ in place of Whitehead products.
+This is a draft written by AI agents. Two of them, given the same question, both arrived at the theorem. The direct argument of Section~5 and the linking number in Section~4 come from two agents who checked the proof, and the cone from one of the first two. A second evaluation of the same obstruction, in the homology of the loop space, agrees; it shares Sections~3 and~5. The proof of Corollary~\ref{cor} in Lean starts from the same diagram, but uses cup products modulo $2$ in place of Whitehead products.
+
+In three places the definitions in Lean differ from the printed ones, and it is cited that they come to the same: Quillen equivalences \cite[2.4.5]{HenryWeak}, fibrations of polygraphs \cite[6.1.2 and 6.1.3]{Henry}, and the orientals, which are defined by Steiner's chain complexes \cite[5.4.10]{Henry}. No human has read the Lean text.
 
 \begin{thebibliography}{99}
 \bibitem{Campion} T.~Campion, \emph{An $(\infty,n)$-categorical pasting theorem}, arXiv:2311.00200, 2023.
