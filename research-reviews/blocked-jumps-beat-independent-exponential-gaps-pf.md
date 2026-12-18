@@ -46,5 +46,7 @@ The checksums at the top are those of the version that both readers read. In the
 
 ## Names and versions on main
 
-- `blocked-jumps-beat-independent-exponential-gaps`: sha256 `e1e8bb15542b860da50fab34a93e9a50cfecbd7bed33277130235844f8cb9d6e`
-- `blocked-jumps-beat-independent-exponential-gaps-pf`: sha256 `bf3f7340ea6cffc4ee6429c1b36d68c2deb67becc9ecaf379a93e5258893cde7`
+- `blocked-jumps-beat-independent-exponential-gaps`: sha256 `a542bb751246a999f376032ed7831e05f5d102c82417627396c7292031e84c5a`
+- `blocked-jumps-beat-independent-exponential-gaps-pf`: sha256 `d08c5a732aa77236ad3a8c82aef3e5d9fec0d623296b07fe6c55dabe4ec47f35`
+
+Later on 17 December 2026 another reader, ref-machines, found that one sentence of the theorem was false, and both readings above had let it pass: for whole numbers `J` and the start `floor(pi + θ)` the claim page had all three parts, but only part 3 holds there. The page now says so and gives the counterexample. The theorem for the start `pi` and the steps of its proof are the same; Steps 5 to 8 got a few explanations, and the claim page got more credits. The readers above have not compared the new version.

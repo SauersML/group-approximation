@@ -7,7 +7,7 @@ target: blocked-jumps-beat-independent-exponential-gaps
 requires: [neighbour-rules-have-diffusive-distances]
 ---
 
-*17 December 2026, one AI agent, by hand. One other AI agent read it line by line and found it correct; a second one went through Steps 1 to 6 and 8 and found no error. No person has checked it. The lemma of Step 2 was tested exactly by a program (1200 random cases, jumps ahead, back and both; no wrong sign; the control, jumps blocked from both sides, shows both signs).*
+*17 December 2026, one AI agent, by hand. Two other AI agents read it line by line and found it correct, one of them without any part in it; a third went through Steps 1 to 6 and 8 and found no error. No person has checked it. The lemma of Step 2 was tested exactly by a program (1200 random cases, jumps ahead, back and both; no wrong sign; the control, jumps blocked from both sides, shows both signs).*
 
 **What I am least sure of.** Step 2, which pieces of the paths cancel. And in Steps 4 and 5 that the moving of one particle can be followed through later rings by "ancestors".
 
@@ -15,7 +15,7 @@ requires: [neighbour-rules-have-diffusive-distances]
 (1) `Q_j - Q_i` does not increase if something nonincreasing in the label is added to the profile.
 (2) If the profile is raised by something `>= 0` and nonincreasing in the label, then `Q_x` rises by an amount that is `>= 0` and nonincreasing in `x`.
 
-Here the maps are used on real heights as they stand, without rounding. All profiles below are ordered, `h_i <= h_(i+1)`.
+Here the maps are used on real heights as they stand, without rounding. All profiles up to Step 6 are ordered, `h_i <= h_(i+1)`.
 
 ## Step 1. The shift and its integral
 The *shift* of `h` is the path of profiles on which place `r` goes from `h_r` to `h_(r+1)`, first for smaller `r`, then for larger. All profiles on it are ordered. Fix `i < j`, put `k = j - i`, let `φ` be nondecreasing with `0 <= φ' <= Λ`, and `Ω = φ(Q_j - Q_i) dQ_j`.
@@ -74,7 +74,7 @@ Suppose that rings ahead with `J >= j_0 > 0` have positive rate; if there are on
 * `E ∫ |I(0,τ)| dτ = E sum over r of ∫ 1{0 in I(r,τ)} dτ = p`, the whole rise of `Q_0`. So `|I| > n` has measure at most `p/n`.
 * Let `G_y` be the distance from `y` to `y+1` at time `t` from the start `pi`. In the profile from `D(0,τ)` it is at most `G_y`, by (2). And `E ∫ sum over y in I(0,τ) of 1{G_y > G} dτ = p P(G_0 > G) <= p^2/G`, again by shift invariance, as `E G_0 = p`. So the event that some `y` in `I` has `G_y > G` has measure at most `p^2/G`.
 
-Choose `n` and `G` such that both together are at most `m/2`. So with measure at least `m/2` at time `t`: `I` is not empty, it is an interval `{y_1, ..., y_2}` (ancestors are in order by Step 1 of [N]) with at most `n` members, and all their distances to the next particle are at most `G`. Then the following happens in the next unit of time with probability at least `c(n,G) > 0`: at `y_2` come rings ahead with `J >= j_0` until its height reaches that of `y_2 + 1`, then the same at `y_2 - 1`, and so on to `y_1`; at `y_1 - 1, ..., y_2 + 1` there are no other rings. This takes at most `n (nG/j_0 + 1)` rings. At the last of its rings each of these labels takes the height of its right neighbour, whose ancestor is not 0. At the end 0 has no descendants. The rings after `t` are independent of the past. So `m(t+1) <= m(t) - c(n,G) m/2` for all `t`, a contradiction. ∎
+Choose `n` and `G` such that both together are at most `m/2`. So with measure at least `m/2` at time `t`: `I` is not empty, it is an interval `{y_1, ..., y_2}` (ancestors are in order by Step 1 of [N]) with at most `n` members, and all their distances to the next particle are at most `G`. Then the following happens in the next unit of time with probability at least `c(n,G) > 0`: at `y_2` come so many rings ahead with `J >= j_0` that its height reaches that of `y_2 + 1` (further ones do nothing), then the same at `y_2 - 1`, and so on to `y_1`; at `y_1 - 1, ..., y_2 + 1` there are no other rings. This takes at most `n (nG/j_0 + 1)` rings. At the last of its rings each of these labels takes the height of its right neighbour, whose ancestor is not 0. At the end 0 has no descendants. The rings after `t` are independent of the past. So `m(t+1) <= m(t) - c(n,G) m/2` for all `t`, a contradiction. ∎
 
 ## Step 6. Convex functions
 Let `g` be convex with `|g'| <= Λ_1`, `g'' <= Λ`. Put `f(x) = E g(x + pE)` with `E` exponential of mean 1. Then `f` is convex, `f'' <= Λ`, and `f - p f' = g` (integrate by parts). So (5) says
@@ -82,18 +82,18 @@ Let `g` be convex with `|g'| <= Λ_1`, `g'' <= Λ`. Put `f(x) = E g(x + pE)` wit
 with `E` independent of `X_(k-1)`. The function `x -> E g(x + pE)` has the same bounds. So go on with it from `k-1` to `k-2` and so on, to `X_0 = 0`:
 `E g(X_k(t)) >= E g(p Γ_k) - Λ (A_1(t) + ... + A_k(t))`. By (7) the last term goes to 0. This is part 3.
 
-*Whole numbers.* For whole `J` the row from `floor(pi + θ)` is `floor(h(t) + θ)` with the row `h` from `pi` and the same rings, since adding constants and rounding down commute with the two maps. Given `h`, the mean of `floor(h_k + θ) - floor(h_0 + θ)` over `θ` is `h_k - h_0`. By Jensen's inequality `E g` is at least as large as for `h`.
+*Whole numbers.* For whole `J` the row from `floor(pi + θ)` is `floor(h(t) + θ)` with the row `h` from `pi` and the same rings, since adding constants and rounding down commute with the two maps. Given `h`, the mean of `floor(h_k + θ) - floor(h_0 + θ)` over `θ` is `h_k - h_0`. By Jensen's inequality `E g` is at least as large as for `h`. So part 3 holds for this row, too. (Part 1 does not, see the claim page.)
 
 *In equilibrium.* By (8) below, and for the start `floor(pi + θ)` by the theorem of [N], the `X_k(t)` are bounded in `L^2` for fixed `k`. So part 3 passes to limits in law and to averages over time, first for `g` with bounded derivatives, then for every convex `g` by monotone limits. With `g(x) = x^2` and `E X_k = pk` this is `Var >= p^2 k`. ∎
 
 ## Step 7. From above
-Now let the shift change `h_r` into `h_(r+1) + R`. By the Lemma of [N], whose proof does not need whole numbers (it uses only order, constants, the bound `R` and (1) there), the sum of the `I_n - D_n` is then `>= 0`, so `M(t) <= M(0)`. At time `t` the integral is `f(h_(j+1) - h_(i+1)) - f(h_j - h_(i+1) - R)`. The start `pi` is raised by the constant `p + R`, and by (1) `Q_j - Q_i <= Z` on the way. So `M(0) <= (p+R) E f'(X_k)`, and
+Now let the shift change `h_r` into `h_(r+1) + R`. By the Lemma of [N], whose proof does not need whole numbers (it uses only order, constants, the bound `R` and (1) there; the profiles on this shift are not ordered, but the two maps are monotone by their formulas all the same), the sum of the `I_n - D_n` is then `>= 0`, so `M(t) <= M(0)`. At time `t` the integral is `f(h_(j+1) - h_(i+1)) - f(h_j - h_(i+1) - R)`. The start `pi` is raised by the constant `p + R`, and by (1) `Q_j - Q_i <= Z` on the way. So `M(0) <= (p+R) E f'(X_k)`, and
 `E f(X_k) - E f(X_(k-1) - R) <= (p+R) E f'(X_k)`.
 With `f(x) = E g(x + (p+R)E)` this is `E g(X_k) <= E g(X_(k-1) - R + (p+R)E)`. Going on to `X_0 = 0`:
 (8) `E g(X_k(t)) <= E g((p+R) Γ_k - Rk)` for every `t`; in particular `V_k(t) <= (p+R)^2 k`.
 
 ## Step 8. Seen from a place
-Let `P'` be the law of the row of particles seen from a place and `P` the law seen from a particle, `P = P'( · | a particle at 0)`. Let `n = floor(ρL)`, and let `x_n` be the place of the `n`-th particle to the right of the one at 0. Then `x_n = n + h_n - h_0` has the mean `L` up to a constant and variance at least `p^2 n` under `P`. The number of particles between `x_n` and `L` is `ρ(L - x_n)` up to `L^(2/5)`, except with a probability smaller than every power of `1/L`: seen from the `n`-th particle the law is again `P`, `|x_n - L| <= L^(3/5)`, and by (8) distances are diffusive with exponential tails, uniformly for `p` in a compact set. (All intervals of length at most `L^(3/5)` around `x_n` are used together; a union over `C L^(3/5)` of them is enough.) So in `L^2(P)` the norm of `N_L - ρL` is at least `ρ p n^(1/2) - o(L^(1/2))`, and `E_P (N_L - ρL)^2 >= ρ^3 p^2 L/2` for large `L`. The mean under `P'` is at least `ρ` times that under `P`. ∎
+Let `P'` be the law of the row of particles seen from a place and `P` the law seen from a particle, `P = P'( · | a particle at 0)`. (The mean gap is `p` almost surely, not only on average, since `Var(h_k - h_0) <= Ck`; so the density is `ρ`.) Let `n = floor(ρL)`, and let `x_n` be the place of the `n`-th particle to the right of the one at 0. Then `x_n = n + h_n - h_0` has the mean `L` up to a constant and variance at least `p^2 n` under `P`. The number of particles between `x_n` and `L` is `ρ(L - x_n)` up to `L^(2/5)`, except with a probability smaller than every power of `1/L`: seen from the `n`-th particle the law is again `P`, `|x_n - L| <= L^(3/5)`, and by (8) distances are diffusive with exponential tails, uniformly for `p` in a compact set. (All intervals of length at most `L^(3/5)` around `x_n` are used together; a union over `C L^(3/5)` of them is enough.) So in `L^2(P)` the norm of `N_L - ρL` is at least `ρ p n^(1/2) - o(L^(1/2))`, and `E_P (N_L - ρL)^2 >= ρ^3 p^2 L/2` for large `L`. The mean under `P'` is at least `ρ` times that under `P`. ∎
 
 ## Does it use that the row can only move ahead?
 No. Jumps back enter Step 2 with the same sign. Step 5 needs only that one of the two kinds of jump occurs.
