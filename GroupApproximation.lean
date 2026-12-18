@@ -5277,6 +5277,7 @@ import GroupApproximation.KOne.LeavittKOnePowerColimit
 import GroupApproximation.KOne.LeavittKOneRankTwo
 import GroupApproximation.Manuscript.NonMFSentences.AmenableTraceAnswersProblemX
 import GroupApproximation.Kazhdan.GHWEntries
+import GroupApproximation.Kazhdan.KernelRange
 import GroupApproximation.Manuscript.NonMFSentences.NormalKazhdanPrintedHypothesis
 import GroupApproximation.Dynamics.StepSubshiftCoreCalibration
 import GroupApproximation.Manuscript.NonMFSentences.IntroCompressorCentralizerSentence
@@ -8087,6 +8088,9 @@ import GroupApproximation.Taut.Integrable.Start
 import GroupApproximation.Taut.Integrable.Statement
 import GroupApproximation.Taut.Integrable.Tail
 import GroupApproximation.Taut.Integrable.TreeKernel
+import GroupApproximation.Taut.Kazhdan.AllLattices
+import GroupApproximation.Taut.Kazhdan.CouplingMean
+import GroupApproximation.Taut.Kazhdan.CouplingRep
 import GroupApproximation.Taut.Kazhdan.Data
 import GroupApproximation.Taut.Kazhdan.Field
 import GroupApproximation.Taut.Kazhdan.Fixed
@@ -8096,8 +8100,10 @@ import GroupApproximation.Taut.Kazhdan.Induce
 import GroupApproximation.Taut.Kazhdan.InduceSpace
 import GroupApproximation.Taut.Kazhdan.Laplace
 import GroupApproximation.Taut.Kazhdan.Main
+import GroupApproximation.Taut.Kazhdan.MeasureEquivalence
 import GroupApproximation.Taut.Kazhdan.Orbit
 import GroupApproximation.Taut.Kazhdan.OrbitField
+import GroupApproximation.Taut.Kazhdan.PlaneEquivalence
 import GroupApproximation.Taut.Kazhdan.PlaneField
 import GroupApproximation.Taut.Kazhdan.PlaneFlow
 import GroupApproximation.Taut.Kazhdan.PlaneGap
