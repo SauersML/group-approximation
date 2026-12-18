@@ -9,11 +9,11 @@ set_option autoImplicit false
 # A map with small minors: the statement
 
 Let `Γ` be a discrete cocompact group of motions of a hyperbolic space `H` over the real numbers,
-the complex numbers or the quaternions. From a family of points `ζ γ` of `H`, `γ ∈ Γ`, one gets a
-smooth map `S ζ : H → H` that depends equivariantly on the family and whose minors of order at most
-`N` are bounded, for `y` in a smaller ball `‖y‖ ≤ r`, by a constant times 1 plus the sum of the
-distances of finitely many of the points (`CentreMap`). The constant and the finite set depend on
-`r`.
+the complex numbers, the quaternions or the octonions. From a family of points `ζ γ` of `H`,
+`γ ∈ Γ`, one gets a smooth map `S ζ : H → H` that depends equivariantly on the family and whose
+minors of order at most `N` are bounded, for `y` in a smaller ball `‖y‖ ≤ r`, by a constant times 1
+plus the sum of the distances of finitely many of the points (`CentreMap`). The constant and the
+finite set depend on `r`.
 
 `S ζ y` is a centre of mass of the points `ζ γ`: the point `x` where
 
@@ -27,7 +27,8 @@ factor and its displacement under the first factor is integrable, then `S ω y` 
 `ζ γ = z (γ⁻¹ ω)` is a map with `S ((g, h) ω) (g y) = h (S ω y)` whose minors are integrable.
 
 `H` is the unit ball of a real inner product space `V`. What is used of the scalars is a `Pairing`:
-the product of two vectors with values in the scalars `W`. `Motions` is what is used of the group.
+the function `|⟨x, z⟩|²` of two vectors, which is quadratic in `x`. Over the octonions no bilinear
+product is written down for it, and none is needed. `Motions` is what is used of the group.
 -/
 
 open Metric Set
@@ -35,36 +36,37 @@ open scoped RealInnerProductSpace ContDiff
 
 namespace GroupApproximation.Taut.Simplex
 
-variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-  [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-variable (V W) in
-/-- A product on `V` with values in `W`, the real numbers, the complex numbers or the quaternions.
-Its real part is the inner product of `V`, and it satisfies the inequality of Cauchy and Schwarz. -/
+variable (V) in
+/-- The square of the absolute value of the product of two vectors, for a hyperbolic space over the
+real numbers, the complex numbers, the quaternions or the octonions. The lower bound says that the
+inner product of `V` is the real part of the product, the upper bound is the inequality of Cauchy
+and Schwarz. -/
 structure Pairing where
-  /-- the product -/
-  form : V →L[ℝ] V →L[ℝ] W
-  /-- the number 1 -/
-  one : W
-  norm_one : ‖one‖ = 1
-  inner_one : ∀ x z, ⟪one, form x z⟫ = ⟪x, z⟫
-  norm_le : ∀ x z, ‖form x z‖ ≤ ‖x‖ * ‖z‖
+  /-- the function `|⟨x, z⟩|²` -/
+  absSq : V → V → ℝ
+  contDiff_absSq : ContDiff ℝ ∞ fun q : V × V => absSq q.1 q.2
+  absSq_smul : ∀ (t : ℝ) (x z : V), absSq (t • x) z = t ^ 2 * absSq x z
+  inner_sq_le : ∀ x z : V, ⟪x, z⟫ ^ 2 ≤ absSq x z
+  absSq_le : ∀ x z : V, absSq x z ≤ ‖x‖ ^ 2 * ‖z‖ ^ 2
 
 namespace Pairing
 
-/-- `cosh² d(x, z) = |1 - ⟨x, z⟩|² / ((1 - |x|²) (1 - |z|²))`. -/
-noncomputable def coshSq (P : Pairing V W) (x z : V) : ℝ :=
-  ‖P.one - P.form x z‖ ^ 2 / ((1 - ‖x‖ ^ 2) * (1 - ‖z‖ ^ 2))
+/-- `cosh² d(x, z) = |1 - ⟨x, z⟩|² / ((1 - |x|²) (1 - |z|²))`, where the numerator is
+`1 - 2 ⟪x, z⟫ + |⟨x, z⟩|²`. -/
+noncomputable def coshSq (P : Pairing V) (x z : V) : ℝ :=
+  (1 - 2 * ⟪x, z⟫ + P.absSq x z) / ((1 - ‖x‖ ^ 2) * (1 - ‖z‖ ^ 2))
 
 /-- `log cosh d(x, z)`. It differs from `d(x, z)` by at most `log 2`. -/
-noncomputable def logCosh (P : Pairing V W) (x z : V) : ℝ :=
+noncomputable def logCosh (P : Pairing V) (x z : V) : ℝ :=
   Real.log (P.coshSq x z) / 2
 
 end Pairing
 
 /-- A group `G` acting on the unit ball, transitively, by smooth maps that preserve the distance.
 Outside of the ball nothing is said about `act`. -/
-structure Motions (P : Pairing V W) (G : Type*) [Group G] where
+structure Motions (P : Pairing V) (G : Type*) [Group G] where
   /-- the action -/
   act : G → V → V
   mapsTo : ∀ g, MapsTo (act g) (ball 0 1) (ball 0 1)
@@ -75,7 +77,7 @@ structure Motions (P : Pairing V W) (G : Type*) [Group G] where
     P.coshSq (act g x) (act g z) = P.coshSq x z
   transitive : ∀ x ∈ ball (0 : V) 1, ∃ g, act g x = 0
 
-variable {P : Pairing V W} {G Γ : Type*} [Group G] [Group Γ]
+variable {P : Pairing V} {G Γ : Type*} [Group G] [Group Γ]
 
 /-- `Γ` acts on the ball properly and with compact quotient. -/
 structure IsCocompactLattice (A : Motions P G) (i : Γ →* G) : Prop where

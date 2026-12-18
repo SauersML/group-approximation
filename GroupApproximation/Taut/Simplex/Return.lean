@@ -1,7 +1,6 @@
 import GroupApproximation.Taut.Frame.Coupling
 import GroupApproximation.Taut.Frame.Sides
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.Topology.MetricSpace.IsometricSMul
 
 /-!
 # The element that takes a point of a coupling back to a fundamental domain
@@ -194,28 +193,30 @@ theorem countable_of_generating {S : Finset Γ} (hS : IsSymmetricGeneratingSet (
   obtain ⟨l', hl'⟩ := h1 l hl.letters
   exact ⟨l', hl'.trans hl.prod_eq⟩
 
-/-- An element of word length `k` moves a point by at most a constant times `k`. -/
-theorem exists_dist_smul_le {H : Type*} [PseudoMetricSpace H] [MulAction Γ H]
-    [IsIsometricSMul Γ H] {S : Finset Γ} (hS : IsSymmetricGeneratingSet (S : Set Γ)) (o : H) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ g : Γ, dist (g • o) o ≤ C * wordNorm (S : Set Γ) g := by
-  refine ⟨∑ s ∈ S, dist (s • o) o, Finset.sum_nonneg fun _ _ => dist_nonneg, fun g => ?_⟩
-  have h1 : ∀ l : List Γ, (∀ x ∈ l, x ∈ S) →
-      dist (l.prod • o) o ≤ (∑ s ∈ S, dist (s • o) o) * l.length := by
+/-- A function on the group with `f (g h) ≤ f g + f h + c` grows at most like the word length. -/
+theorem exists_le_wordNorm {S : Finset Γ} (hS : IsSymmetricGeneratingSet (S : Set Γ)) {f : Γ → ℝ}
+    {c : ℝ} (h1 : f 1 ≤ 0) (hf : ∀ g h, f (g * h) ≤ f g + f h + c) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ g : Γ, f g ≤ C * wordNorm (S : Set Γ) g := by
+  refine ⟨∑ s ∈ S, |f s + c|, Finset.sum_nonneg fun _ _ => abs_nonneg _, fun g => ?_⟩
+  have h2 : ∀ l : List Γ, (∀ x ∈ l, x ∈ S) → f l.prod ≤ (∑ s ∈ S, |f s + c|) * l.length := by
     intro l
     induction l with
-    | nil => intro _; simp
+    | nil =>
+      intro _
+      rw [List.prod_nil, List.length_nil, Nat.cast_zero, mul_zero]
+      exact h1
     | cons s l ih =>
       intro h
-      have h2 := ih fun x hx => h x (List.mem_cons_of_mem s hx)
-      have h3 : dist (s • o) o ≤ ∑ s ∈ S, dist (s • o) o :=
-        Finset.single_le_sum (f := fun s => dist (s • o) o) (fun _ _ => dist_nonneg)
+      have h3 := ih fun x hx => h x (List.mem_cons_of_mem s hx)
+      have h4 : |f s + c| ≤ ∑ s ∈ S, |f s + c| :=
+        Finset.single_le_sum (f := fun s => |f s + c|) (fun _ _ => abs_nonneg _)
           (h s List.mem_cons_self)
-      have h4 := dist_triangle (s • l.prod • o) (s • o) o
-      rw [dist_smul] at h4
-      rw [List.prod_cons, mul_smul, List.length_cons, Nat.cast_add_one, mul_add, mul_one]
+      have h5 := le_abs_self (f s + c)
+      have h6 := hf s l.prod
+      rw [List.prod_cons, List.length_cons, Nat.cast_add_one, mul_add, mul_one]
       linarith
   obtain ⟨l, hl, hlen⟩ := exists_isWord_length_eq hS g
   rw [← hlen, ← hl.prod_eq]
-  exact h1 l hl.letters
+  exact h2 l hl.letters
 
 end GroupApproximation.Taut.Simplex

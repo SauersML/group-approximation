@@ -111,8 +111,7 @@ theorem hasDerivAt_tanh (s : ℝ) : HasDerivAt Real.tanh (1 / Real.cosh s ^ 2) s
 
 /-! ### The distance -/
 
-variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-  [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 omit [InnerProductSpace ℝ V] in
 theorem zero_mem_ball' : (0 : V) ∈ ball (0 : V) 1 := mem_ball_self one_pos
@@ -125,26 +124,31 @@ theorem one_sub_sq_pos {x : V} (hx : x ∈ ball (0 : V) 1) : 0 < 1 - ‖x‖ ^ 2
 
 namespace Pairing
 
-variable (P : Pairing V W)
+variable (P : Pairing V)
 
 /-- `l ^ 2 + l` for `l = log cosh d(x, z)`. -/
 noncomputable def profile (x z : V) : ℝ := P.logCosh x z ^ 2 + P.logCosh x z
 
-theorem norm_one_sub_sq (x z : V) :
-    ‖P.one - P.form x z‖ ^ 2 = 1 - 2 * ⟪x, z⟫ + ‖P.form x z‖ ^ 2 := by
-  rw [norm_sub_sq_real, P.norm_one, P.inner_one, one_pow]
+theorem absSq_zero_left (z : V) : P.absSq 0 z = 0 :=
+  le_antisymm (by simpa using P.absSq_le 0 z) (by simpa using P.inner_sq_le 0 z)
 
-theorem inner_sq_le (x z : V) : ⟪x, z⟫ ^ 2 ≤ ‖P.form x z‖ ^ 2 := by
-  have h := abs_real_inner_le_norm P.one (P.form x z)
-  rw [P.inner_one, P.norm_one, one_mul] at h
-  exact sq_le_sq' (abs_le.1 h).1 (abs_le.1 h).2
+theorem absSq_zero_right (x : V) : P.absSq x 0 = 0 :=
+  le_antisymm (by simpa using P.absSq_le x 0) (by simpa using P.inner_sq_le x 0)
 
-theorem norm_form_lt_one {x z : V} (hx : ‖x‖ ≤ 1) (hz : z ∈ ball (0 : V) 1) :
-    ‖P.form x z‖ ^ 2 < 1 := by
+theorem absSq_lt_one {x z : V} (hx : ‖x‖ ≤ 1) (hz : z ∈ ball (0 : V) 1) : P.absSq x z < 1 := by
   rw [mem_ball_zero_iff] at hz
-  have h : ‖P.form x z‖ < 1 :=
-    ((P.norm_le x z).trans (mul_le_of_le_one_left (norm_nonneg z) hx)).trans_lt hz
-  exact pow_lt_one₀ (norm_nonneg _) h two_ne_zero
+  have h1 : ‖x‖ ^ 2 ≤ 1 := pow_le_one₀ (norm_nonneg x) hx
+  have h2 : ‖z‖ ^ 2 < 1 := pow_lt_one₀ (norm_nonneg z) hz two_ne_zero
+  exact (P.absSq_le x z).trans_lt ((mul_le_of_le_one_left (sq_nonneg _) h1).trans_lt h2)
+
+/-- `(1 - |x| |z|)² ≤ |1 - ⟨x, z⟩|²`. -/
+theorem one_sub_sq_le {x z : V} (h : ‖x‖ * ‖z‖ ≤ 1) :
+    (1 - ‖x‖ * ‖z‖) ^ 2 ≤ 1 - 2 * ⟪x, z⟫ + P.absSq x z := by
+  have h1 : 1 - ‖x‖ * ‖z‖ ≤ 1 - ⟪x, z⟫ := by linarith [real_inner_le_norm x z]
+  have h2 := pow_le_pow_left₀ (sub_nonneg.2 h) h1 2
+  have h3 : (1 - ⟪x, z⟫) ^ 2 = 1 - 2 * ⟪x, z⟫ + ⟪x, z⟫ ^ 2 := by ring
+  rw [h3] at h2
+  linarith [P.inner_sq_le x z]
 
 theorem one_le_coshSq {x z : V} (hx : x ∈ ball (0 : V) 1) (hz : z ∈ ball (0 : V) 1) :
     1 ≤ P.coshSq x z := by
@@ -152,13 +156,7 @@ theorem one_le_coshSq {x z : V} (hx : x ∈ ball (0 : V) 1) (hz : z ∈ ball (0 
   have hz1 := one_sub_sq_pos hz
   rw [coshSq, one_le_div₀ (mul_pos hx1 hz1)]
   rw [mem_ball_zero_iff] at hx hz
-  have h1 : 1 - ‖x‖ * ‖z‖ ≤ ‖P.one - P.form x z‖ := by
-    have h := norm_sub_norm_le P.one (P.form x z)
-    rw [P.norm_one] at h
-    linarith [P.norm_le x z]
-  have h2 : 0 ≤ 1 - ‖x‖ * ‖z‖ :=
-    sub_nonneg.2 (mul_le_one₀ hx.le (norm_nonneg z) hz.le)
-  have h3 := pow_le_pow_left₀ h2 h1 2
+  have h := P.one_sub_sq_le (mul_le_one₀ hx.le (norm_nonneg z) hz.le)
   nlinarith [sq_nonneg (‖x‖ - ‖z‖)]
 
 theorem coshSq_pos {x z : V} (hx : x ∈ ball (0 : V) 1) (hz : z ∈ ball (0 : V) 1) :
@@ -170,15 +168,15 @@ theorem logCosh_nonneg {x z : V} (hx : x ∈ ball (0 : V) 1) (hz : z ∈ ball (0
   div_nonneg (Real.log_nonneg (P.one_le_coshSq hx hz)) zero_le_two
 
 theorem coshSq_zero_left (z : V) : P.coshSq 0 z = (1 - ‖z‖ ^ 2)⁻¹ := by
-  simp [coshSq, P.norm_one]
+  simp [coshSq, P.absSq_zero_left]
 
 theorem coshSq_zero_right (x : V) : P.coshSq x 0 = (1 - ‖x‖ ^ 2)⁻¹ := by
-  simp [coshSq, P.norm_one]
+  simp [coshSq, P.absSq_zero_right]
 
 /-- `cosh² d` along a line through the centre. -/
 theorem coshSq_line {e z : V} (he : ‖e‖ = 1) (s : ℝ) :
     P.coshSq (Real.tanh s • e) z =
-      quad ⟪z, e⟫ (‖P.form e z‖ ^ 2) s * (1 - ‖z‖ ^ 2)⁻¹ := by
+      quad ⟪z, e⟫ (P.absSq e z) s * (1 - ‖z‖ ^ 2)⁻¹ := by
   have hc := (Real.cosh_pos s).ne'
   have ht : Real.tanh s * Real.cosh s = Real.sinh s := by
     rw [Real.tanh_eq_sinh_div_cosh, div_mul_cancel₀ _ hc]
@@ -188,24 +186,23 @@ theorem coshSq_line {e z : V} (he : ‖e‖ = 1) (s : ℝ) :
     have e1 : (1 - Real.tanh s ^ 2) * Real.cosh s ^ 2 =
         Real.cosh s ^ 2 - (Real.tanh s * Real.cosh s) ^ 2 := by ring
     rw [e1, ht, Real.cosh_sq s, add_sub_cancel_left]
-  have h2 : ‖P.one - P.form (Real.tanh s • e) z‖ ^ 2 =
-      1 - 2 * (Real.tanh s * ⟪z, e⟫) + Real.tanh s ^ 2 * ‖P.form e z‖ ^ 2 := by
-    rw [norm_one_sub_sq, real_inner_smul_left, real_inner_comm, map_smul, _root_.smul_apply,
-      norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+  have h2 : 1 - 2 * ⟪Real.tanh s • e, z⟫ + P.absSq (Real.tanh s • e) z =
+      1 - 2 * (Real.tanh s * ⟪z, e⟫) + Real.tanh s ^ 2 * P.absSq e z := by
+    rw [real_inner_smul_left, real_inner_comm, P.absSq_smul]
   rw [coshSq, h1, h2, quad, div_eq_mul_inv, mul_inv, inv_inv, ← mul_assoc, ← ht]
   ring
 
 /-- The derivative of `s ↦ profile (tanh s • e) z`. -/
 noncomputable def slope (e z : V) (s : ℝ) : ℝ :=
   (2 * P.logCosh (Real.tanh s • e) z + 1) *
-    (quad₁ ⟪z, e⟫ (‖P.form e z‖ ^ 2) s / (2 * quad ⟪z, e⟫ (‖P.form e z‖ ^ 2) s))
+    (quad₁ ⟪z, e⟫ (P.absSq e z) s / (2 * quad ⟪z, e⟫ (P.absSq e z) s))
 
 /-- The derivative of `slope`. -/
 noncomputable def slope₁ (e z : V) (s : ℝ) : ℝ :=
-  2 * (quad₁ ⟪z, e⟫ (‖P.form e z‖ ^ 2) s / (2 * quad ⟪z, e⟫ (‖P.form e z‖ ^ 2) s)) ^ 2 +
+  2 * (quad₁ ⟪z, e⟫ (P.absSq e z) s / (2 * quad ⟪z, e⟫ (P.absSq e z) s)) ^ 2 +
     (2 * P.logCosh (Real.tanh s • e) z + 1) *
-      ((quad₂ ⟪z, e⟫ (‖P.form e z‖ ^ 2) s * quad ⟪z, e⟫ (‖P.form e z‖ ^ 2) s -
-        quad₁ ⟪z, e⟫ (‖P.form e z‖ ^ 2) s ^ 2) / (2 * quad ⟪z, e⟫ (‖P.form e z‖ ^ 2) s ^ 2))
+      ((quad₂ ⟪z, e⟫ (P.absSq e z) s * quad ⟪z, e⟫ (P.absSq e z) s -
+        quad₁ ⟪z, e⟫ (P.absSq e z) s ^ 2) / (2 * quad ⟪z, e⟫ (P.absSq e z) s ^ 2))
 
 theorem tanh_smul_mem_ball {e : V} (he : ‖e‖ = 1) (s : ℝ) :
     Real.tanh s • e ∈ ball (0 : V) 1 := by
@@ -217,17 +214,17 @@ section Line
 variable {P} {e z : V}
 
 theorem quad_pos (he : ‖e‖ = 1) (hz : z ∈ ball (0 : V) 1) (s : ℝ) :
-    0 < quad ⟪z, e⟫ (‖P.form e z‖ ^ 2) s := by
+    0 < quad ⟪z, e⟫ (P.absSq e z) s := by
   have h := P.coshSq_pos (tanh_smul_mem_ball he s) hz
   rw [P.coshSq_line he] at h
   exact (pos_iff_pos_of_mul_pos h).2 (inv_pos.2 (one_sub_sq_pos hz))
 
 theorem hasDerivAt_logCosh_line (he : ‖e‖ = 1) (hz : z ∈ ball (0 : V) 1) (s : ℝ) :
     HasDerivAt (fun s => P.logCosh (Real.tanh s • e) z)
-      (quad₁ ⟪z, e⟫ (‖P.form e z‖ ^ 2) s / (2 * quad ⟪z, e⟫ (‖P.form e z‖ ^ 2) s)) s := by
+      (quad₁ ⟪z, e⟫ (P.absSq e z) s / (2 * quad ⟪z, e⟫ (P.absSq e z) s)) s := by
   have hq := quad_pos (P := P) he hz s
   have hz1 := inv_pos.2 (one_sub_sq_pos hz)
-  have h := (((hasDerivAt_quad ⟪z, e⟫ (‖P.form e z‖ ^ 2) s).mul_const (1 - ‖z‖ ^ 2)⁻¹).log
+  have h := (((hasDerivAt_quad ⟪z, e⟫ (P.absSq e z) s).mul_const (1 - ‖z‖ ^ 2)⁻¹).log
     (mul_pos hq hz1).ne').div_const 2
   refine (h.congr_deriv ?_).congr_of_eventuallyEq (Eventually.of_forall fun x => ?_)
   · have := hz1.ne'
@@ -248,15 +245,15 @@ theorem hasDerivAt_slope (he : ‖e‖ = 1) (hz : z ∈ ball (0 : V) 1) (s : ℝ
     HasDerivAt (P.slope e z) (P.slope₁ e z s) s := by
   have hq := quad_pos (P := P) he hz s
   have h := hasDerivAt_logCosh_line (P := P) he hz s
-  have h1 := (hasDerivAt_quad₁ ⟪z, e⟫ (‖P.form e z‖ ^ 2) s).div
-    ((hasDerivAt_quad ⟪z, e⟫ (‖P.form e z‖ ^ 2) s).const_mul 2) (mul_pos two_pos hq).ne'
+  have h1 := (hasDerivAt_quad₁ ⟪z, e⟫ (P.absSq e z) s).div
+    ((hasDerivAt_quad ⟪z, e⟫ (P.absSq e z) s).const_mul 2) (mul_pos two_pos hq).ne'
   refine ((((h.const_mul 2).add_const 1).mul h1).congr_deriv ?_).congr_of_eventuallyEq
     (Eventually.of_forall fun x => ?_)
-  · have e1 : (quad₂ ⟪z, e⟫ (‖P.form e z‖ ^ 2) s * (2 * quad ⟪z, e⟫ (‖P.form e z‖ ^ 2) s) -
-          quad₁ ⟪z, e⟫ (‖P.form e z‖ ^ 2) s * (2 * quad₁ ⟪z, e⟫ (‖P.form e z‖ ^ 2) s)) /
-          (2 * quad ⟪z, e⟫ (‖P.form e z‖ ^ 2) s) ^ 2 =
-        (quad₂ ⟪z, e⟫ (‖P.form e z‖ ^ 2) s * quad ⟪z, e⟫ (‖P.form e z‖ ^ 2) s -
-          quad₁ ⟪z, e⟫ (‖P.form e z‖ ^ 2) s ^ 2) / (2 * quad ⟪z, e⟫ (‖P.form e z‖ ^ 2) s ^ 2) := by
+  · have e1 : (quad₂ ⟪z, e⟫ (P.absSq e z) s * (2 * quad ⟪z, e⟫ (P.absSq e z) s) -
+          quad₁ ⟪z, e⟫ (P.absSq e z) s * (2 * quad₁ ⟪z, e⟫ (P.absSq e z) s)) /
+          (2 * quad ⟪z, e⟫ (P.absSq e z) s) ^ 2 =
+        (quad₂ ⟪z, e⟫ (P.absSq e z) s * quad ⟪z, e⟫ (P.absSq e z) s -
+          quad₁ ⟪z, e⟫ (P.absSq e z) s ^ 2) / (2 * quad ⟪z, e⟫ (P.absSq e z) s ^ 2) := by
       rw [div_eq_div_iff (pow_pos (mul_pos two_pos hq) 2).ne'
         (mul_pos two_pos (pow_pos hq 2)).ne']
       ring
@@ -268,10 +265,10 @@ theorem hasDerivAt_slope (he : ‖e‖ = 1) (hz : z ∈ ball (0 : V) 1) (s : ℝ
 theorem slope₁_pos (he : ‖e‖ = 1) (hz : z ∈ ball (0 : V) 1) (s : ℝ) : 0 < P.slope₁ e z s := by
   have hq := quad_pos (P := P) he hz s
   have hl := P.logCosh_nonneg (tanh_smul_mem_ball he s) hz
-  have hb : ⟪z, e⟫ ^ 2 ≤ ‖P.form e z‖ ^ 2 := by
+  have hb : ⟪z, e⟫ ^ 2 ≤ P.absSq e z := by
     rw [real_inner_comm]
     exact P.inner_sq_le e z
-  have hc := quad_convex hb (P.norm_form_lt_one he.le hz) s
+  have hc := quad_convex hb (P.absSq_lt_one he.le hz) s
   exact add_pos_of_nonneg_of_pos (mul_nonneg zero_le_two (sq_nonneg _))
     (mul_pos (by linarith) (div_pos hc (mul_pos two_pos (pow_pos hq 2))))
 
@@ -285,7 +282,7 @@ theorem slope_zero : P.slope e z 0 = -((1 + 2 * P.logCosh 0 z) * ⟪z, e⟫) := 
 
 theorem slope₁_zero : P.slope₁ e z 0 =
     2 * ⟪z, e⟫ ^ 2 +
-      (1 + 2 * P.logCosh 0 z) * (1 + ‖P.form e z‖ ^ 2 - 2 * ⟪z, e⟫ ^ 2) := by
+      (1 + 2 * P.logCosh 0 z) * (1 + P.absSq e z - 2 * ⟪z, e⟫ ^ 2) := by
   simp only [slope₁, quad₂, quad₁, quad, Real.tanh_zero, zero_smul, Real.sinh_zero,
     Real.cosh_zero]
   ring
@@ -296,10 +293,9 @@ end Line
 
 theorem contDiffAt_coshSq {x z : V} (hx : x ∈ ball (0 : V) 1) (hz : z ∈ ball (0 : V) 1) :
     ContDiffAt ℝ ∞ (fun q : V × V => P.coshSq q.1 q.2) (x, z) := by
-  have h1 : ContDiff ℝ ∞ fun q : V × V => P.form q.1 q.2 :=
-    P.form.isBoundedBilinearMap.contDiff
-  have h2 : ContDiff ℝ ∞ fun q : V × V => ‖P.one - P.form q.1 q.2‖ ^ 2 :=
-    (contDiff_const.sub h1).norm_sq ℝ
+  have h2 : ContDiff ℝ ∞ fun q : V × V => 1 - 2 * ⟪q.1, q.2⟫ + P.absSq q.1 q.2 :=
+    (contDiff_const.sub (contDiff_const.mul (contDiff_fst.inner ℝ contDiff_snd))).add
+      P.contDiff_absSq
   have h3 : ContDiff ℝ ∞ fun q : V × V => (1 - ‖q.1‖ ^ 2) * (1 - ‖q.2‖ ^ 2) :=
     (contDiff_const.sub (contDiff_fst.norm_sq ℝ)).mul (contDiff_const.sub (contDiff_snd.norm_sq ℝ))
   exact h2.contDiffAt.div h3.contDiffAt (mul_pos (one_sub_sq_pos hx) (one_sub_sq_pos hz)).ne'
@@ -423,11 +419,11 @@ theorem le_second_profile {z : V} (hz : z ∈ ball (0 : V) 1) (v : V) :
     have h2 : ⟪z, v⟫ = ‖v‖ * ⟪z, e⟫ := by
       conv_lhs => rw [hve]
       rw [inner_smul_right]
-    have h3 : ⟪z, e⟫ ^ 2 ≤ ‖P.form e z‖ ^ 2 := by
+    have h3 : ⟪z, e⟫ ^ 2 ≤ P.absSq e z := by
       rw [real_inner_comm]
       exact P.inner_sq_le e z
     rw [h1, h2, slope₁_zero]
-    have h4 : 0 ≤ ‖v‖ ^ 2 * ((1 + 2 * P.logCosh 0 z) * (‖P.form e z‖ ^ 2 - ⟪z, e⟫ ^ 2)) :=
+    have h4 : 0 ≤ ‖v‖ ^ 2 * ((1 + 2 * P.logCosh 0 z) * (P.absSq e z - ⟪z, e⟫ ^ 2)) :=
       mul_nonneg (sq_nonneg _) (mul_nonneg (by linarith) (sub_nonneg.2 h3))
     nlinarith [h4]
 
@@ -442,7 +438,7 @@ theorem fderiv_coshSq_zero {z : V} (hz : z ∈ ball (0 : V) 1) (v : V) :
       rw [hedef, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hn]
     have hve : v = ‖v‖ • e := by
       rw [hedef, smul_smul, mul_inv_cancel₀ hn, one_smul]
-    have h1 := (hasDerivAt_quad ⟪z, e⟫ (‖P.form e z‖ ^ 2) 0).mul_const (1 - ‖z‖ ^ 2)⁻¹
+    have h1 := (hasDerivAt_quad ⟪z, e⟫ (P.absSq e z) 0).mul_const (1 - ‖z‖ ^ 2)⁻¹
     have h2 : HasDerivAt (fun s => P.coshSq (Real.tanh s • e) z)
         (fderiv ℝ (fun x => P.coshSq x z) 0 e) 0 := by
       have hd : DifferentiableAt ℝ (fun x => P.coshSq x z) 0 :=

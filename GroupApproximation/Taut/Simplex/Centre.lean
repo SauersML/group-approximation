@@ -6,9 +6,9 @@ set_option autoImplicit false
 /-!
 # The centre of mass of a family of points
 
-`weight A i M γ y` is a smooth function `φ (γ⁻¹ y)` with compact support, and `centre A i M p ζ y` is
-the point `x` where `∑ γ, weight γ y ^ p * profile x (ζ γ)` is smallest. Near each `y` only finitely
-many `γ` count. The centre is the only critical point (`IsCentre`), it is equivariant
+`weight A i M γ y` is a smooth function `φ (γ⁻¹ y)` with compact support, and `centre A i M p ζ y`
+is the point `x` where `∑ γ, weight γ y ^ p * profile x (ζ γ)` is smallest. Near each `y` only
+finitely many `γ` count. The centre is the only critical point (`IsCentre`), it is equivariant
 (`isCentre_act`), and it is a smooth function of `y` and of finitely many of the points `ζ γ`
 (`exists_local_centre`).
 -/
@@ -18,12 +18,13 @@ open scoped RealInnerProductSpace ContDiff
 
 namespace GroupApproximation.Taut.Simplex
 
-variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-  [NormedAddCommGroup W] [InnerProductSpace ℝ W] {P : Pairing V W}
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {P : Pairing V}
   {G Γ : Type*} [Group G] [Group Γ]
 
-/-- A smooth function on the ball: 1 where `cosh² d(y, 0) ≤ M - 1`, and 0 where it is at least `M`. -/
-noncomputable def cutoff (P : Pairing V W) (M : ℝ) (y : V) : ℝ :=
+/-- A smooth function on the ball: 1 where `cosh² d(y, 0) ≤ M - 1`, and 0 where it is at least
+`M`. -/
+noncomputable def cutoff (P : Pairing V) (M : ℝ) (y : V) : ℝ :=
   Real.smoothTransition (M - P.coshSq y 0)
 
 /-- The translate of `cutoff` by `γ`. -/

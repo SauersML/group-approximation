@@ -20,12 +20,11 @@ open scoped RealInnerProductSpace ContDiff
 
 namespace GroupApproximation.Taut.Simplex
 
-variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-  [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 section Definitions
 
-variable (P : Pairing V W) {ι : Type*} (I : Finset ι) (w : ι → ℝ) (z : ι → V)
+variable (P : Pairing V) {ι : Type*} (I : Finset ι) (w : ι → ℝ) (z : ι → V)
 
 /-- The weighted sum of the functions `profile`. -/
 noncomputable def energy (x : V) : ℝ := ∑ i ∈ I, w i * P.profile x (z i)
@@ -39,7 +38,7 @@ noncomputable def stiffness : V →L[ℝ] V →L[ℝ] ℝ := ∑ i ∈ I, w i �
 
 end Definitions
 
-variable {P : Pairing V W} {ι : Type*} {I : Finset ι} {w : ι → ℝ} {z : ι → V}
+variable {P : Pairing V} {ι : Type*} {I : Finset ι} {w : ι → ℝ} {z : ι → V}
 
 theorem force_apply (x v : V) :
     force P I w z x v = ∑ i ∈ I, w i * fderiv ℝ (fun x => P.profile x (z i)) x v := by

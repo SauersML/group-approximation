@@ -21,8 +21,8 @@ open scoped RealInnerProductSpace ContDiff
 
 namespace GroupApproximation.Taut.Simplex
 
-variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-  [NormedAddCommGroup W] [InnerProductSpace ℝ W] {P : Pairing V W}
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {P : Pairing V}
   {G Γ : Type*} [Group G] [Group Γ] {A : Motions P G} {i : Γ →* G}
 
 /-! ### A bilinear form as an operator -/
@@ -64,7 +64,8 @@ theorem exists_bound_fderiv_cutoff (A : Motions P G) {M : ℝ} (hM : 0 ≤ M) :
     rw [cutoff, Function.comp_apply, h1, hq]
   set T := fderiv ℝ (fun y => P.coshSq y q) 0 with hT
   have hTd : HasFDerivAt (fun y => M - P.coshSq y q) (-T) 0 :=
-    (((P.contDiffAt_coshSq_left zero_mem_ball' hqb).differentiableAt (by simp)).hasFDerivAt).const_sub M
+    ((P.contDiffAt_coshSq_left zero_mem_ball' hqb).differentiableAt
+      (by simp)).hasFDerivAt.const_sub M
   have hder : HasFDerivAt (Real.smoothTransition ∘ fun y => M - P.coshSq y q)
       (deriv Real.smoothTransition (M - u₀) • -T) 0 :=
     HasDerivAt.comp_hasFDerivAt (h₂ := Real.smoothTransition) (f := fun y => M - P.coshSq y q) 0
