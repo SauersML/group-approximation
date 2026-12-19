@@ -81,9 +81,11 @@ At a corner a detour towards the other line costs nothing, and this is where a s
 
 ## Names and versions on main
 
-- `the-speed-has-no-corner-at-any-rate`: sha256 `c20a24f2300998fbb161d72d1c7c9d19e5320108d4607cda6ab44dfe334273cf`
+- `the-speed-has-no-corner-at-any-rate`: sha256 `8f4b49f5851d40829466a23fa32187487c0044cb09e8c6057ed907878cc32933`
 - `the-speed-has-no-corner-at-any-rate-pf`: sha256 `18fa3306d54843f650b2e2eddafa0f7b1ba89a3eed14986ee996d967c8ded573`
 
 Late on 17 December 2026 the credit lines on the claim page `the-speed-has-no-corner-at-any-rate` were changed after the reading; this reviewer has not seen the new ones. Statement and proof are unchanged.
 
 Late on 17 December 2026 the credits, a link and the line on searches of `the-speed-has-no-corner-at-any-rate` were changed, no mathematics. This reviewer has not read this change.
+
+Later on 18 December 2026 credits to other work were added and the search line was brought up to date on the claim pages `the-speed-has-no-corner-at-any-rate` and `the-bend-counts-how-often-a-pair-changes-sides`. No statement and no proof was changed. This reviewer has not read the added lines.

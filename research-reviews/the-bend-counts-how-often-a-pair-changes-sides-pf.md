@@ -45,9 +45,11 @@ Whether `J_e(n) >= c/N^2` holds for `e > 0`, and whether the guess with two side
 
 ## Names and versions on main
 
-- `the-bend-counts-how-often-a-pair-changes-sides`: sha256 `1d8f51d2178a90b78550fa14a6f87018a3f79654a0f6c42b61cedee019e4fbc6`
+- `the-bend-counts-how-often-a-pair-changes-sides`: sha256 `6c66e1011e04083c75da9383ed35a2c004fa507c5457507cd51ec18e47e21ed2`
 - `the-bend-counts-how-often-a-pair-changes-sides-pf`: sha256 `76b32731f45f587d4fa4ee8c948a0e208b1a833b2ac85d0b4c8b0063153885e5`
 
 Late on 17 December 2026 the credit lines on the claim page `the-bend-counts-how-often-a-pair-changes-sides` were changed after the reading; this reviewer has not seen the new ones. Statement and proof are unchanged.
 
 Late on 17 December 2026 the line on searches of `the-bend-counts-how-often-a-pair-changes-sides` was changed, nothing else. This reviewer has not read this change.
+
+Later on 18 December 2026 credits to other work were added and the search line was brought up to date on the claim pages `the-speed-has-no-corner-at-any-rate` and `the-bend-counts-how-often-a-pair-changes-sides`. No statement and no proof was changed. This reviewer has not read the added lines.
