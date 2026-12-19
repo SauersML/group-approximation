@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
+set_option autoImplicit false
+
 /-!
 # Counting solutions
 
@@ -20,8 +22,6 @@ public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 * The number with signs is the number of solutions with positive Jacobian minus the number of those
   with negative Jacobian.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -36,7 +36,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable (E) in
 /-- A countable family of small compact balls. -/
-noncomputable def smallBall (i : ℕ × ℕ) : Set E :=
+def smallBall (i : ℕ × ℕ) : Set E :=
   Metric.closedBall (TopologicalSpace.denseSeq E i.1) (1 / ((i.2 : ℝ) + 1))
 
 theorem isCompact_smallBall (i : ℕ × ℕ) : IsCompact (smallBall E i) :=
@@ -109,7 +109,7 @@ theorem measurableSet_image_compact {K : Set E} {Q : Ω → E → E} (hK : IsCom
   have h : {p : Ω × E | ∃ y ∈ K, Q p.1 y = p.2} =
       ⋂ n : ℕ, ⋃ y ∈ D, {p : Ω × E | dist (Q p.1 y) p.2 < 1 / ((n : ℝ) + 1)} := by
     ext ⟨ω, z⟩
-    simp only [mem_ofPred_eq, mem_iInter, mem_iUnion, exists_prop]
+    simp only [mem_setOf_eq, mem_iInter, mem_iUnion, exists_prop]
     constructor
     · rintro ⟨y, hy, rfl⟩ n
       obtain ⟨δ, hδ, h⟩ := Metric.continuousOn_iff.1 (hc ω) y hy _
@@ -138,7 +138,7 @@ theorem countMeasurable (Ω E : Type*) [MeasurableSpace Ω] [NormedAddCommGroup 
           ∀ k, smallBall E (I k) ⊆ U),
             ⋂ k, {p : Ω × E | ∃ y ∈ smallBall E (I k), Q p.1 y = p.2} := by
       ext p
-      simp only [mem_ofPred_eq, mem_iUnion, mem_iInter, exists_prop, le_count_iff hU]
+      simp only [mem_setOf_eq, mem_iUnion, mem_iInter, exists_prop, le_count_iff hU]
     rw [hset]
     exact .iUnion fun I => .iUnion fun hI => .iInter fun k =>
       measurableSet_image_compact (isCompact_smallBall _) (fun y hy => hm y (hI.2 k hy))
@@ -148,8 +148,8 @@ theorem countMeasurable (Ω E : Type*) [MeasurableSpace Ω] [NormedAddCommGroup 
       {p : Ω × E | (m : ℕ∞) ≤ count (Q p.1) U p.2} \
         {p : Ω × E | ((m + 1 : ℕ) : ℕ∞) ≤ count (Q p.1) U p.2} := by
     ext p
-    simp only [mem_preimage, mem_singleton_iff, mem_sdiff, mem_ofPred_eq, not_le, Nat.cast_add,
-      Nat.cast_one, ENat.lt_natCast_add_one_iff]
+    simp only [mem_preimage, mem_singleton_iff, mem_sdiff, mem_setOf_eq, not_le, Nat.cast_add,
+      Nat.cast_one, ENat.lt_coe_add_one_iff]
     exact ⟨fun h' => ⟨h'.ge, h'.le⟩, fun h' => le_antisymm h'.2 h'.1⟩
   rw [hset]
   exact (h m).diff (h (m + 1))
@@ -185,7 +185,7 @@ theorem encard_eq_tsum {X Y : Type*} {C : ℕ → Set X} {Q : X → Y} (hd : Pai
     _ = ∑' n, {n | z ∈ Q '' C n}.indicator (fun _ => (1 : ℝ≥0∞)) n :=
         tsum_subtype {n | z ∈ Q '' C n} fun _ => (1 : ℝ≥0∞)
     _ = ∑' n, (Q '' C n).indicator 1 z := tsum_congr fun n => by
-        simp only [indicator_apply, mem_ofPred_eq, Pi.one_apply]
+        simp only [indicator_apply, mem_setOf_eq, Pi.one_apply]
 
 section Signs
 
@@ -238,7 +238,7 @@ theorem signedCount_eq (Q : E → E) (U : Set E) (z : E) :
     have e₁ : count Q (positivePart Q U) z = hp.toFinset.card := hp.encard_eq_coe_toFinset_card
     have e₂ : count Q (negativePart Q U) z = hn.toFinset.card := hn.encard_eq_coe_toFinset_card
     rw [finsum_mem_eq_sum_of_inter_support_eq _ hs, Finset.sum_union hdisj, h₁, h₂, e₁, e₂,
-      ENat.toNat_natCast, ENat.toNat_natCast, sub_eq_add_neg]
+      ENat.toNat_coe, ENat.toNat_coe, sub_eq_add_neg]
   · refine finsum_mem_eq_zero_of_infinite fun hf =>
       h ⟨encard_lt_top_iff.2 (hf.subset ?_), encard_lt_top_iff.2 (hf.subset ?_)⟩
     · rintro y ⟨⟨hU, hy⟩, hz⟩

@@ -36,9 +36,9 @@ open Classical in
 /-- The indicator of `a < b`. -/
 noncomputable def above (a b : ℝ) : ℝ := if a < b then 1 else 0
 
-theorem above_of_lt {a b : ℝ} (h : a < b) : above a b = 1 := ite_eq_left h
+theorem above_of_lt {a b : ℝ} (h : a < b) : above a b = 1 := if_pos h
 
-theorem above_of_le {a b : ℝ} (h : b ≤ a) : above a b = 0 := ite_eq_right (not_lt.2 h)
+theorem above_of_le {a b : ℝ} (h : b ≤ a) : above a b = 0 := if_neg (not_lt.2 h)
 
 theorem above_nonneg (a b : ℝ) : 0 ≤ above a b := by
   unfold above

@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.Module
 
+set_option autoImplicit false
+
 /-!
 # An element congruent to 1 modulo 3 has no finite order
 
@@ -20,8 +22,6 @@ integers this goes back to H. Minkowski. Proof: it suffices to treat elements of
 `x = 3 ^ k a` with `k ≥ 1` and `(1 + x) ^ q = 1`, expand the power: `q x` is a multiple of `x ^ 2` if
 `q ≠ 3`, and `3 x + 3 x ^ 2 + x ^ 3 = 0` if `q = 3`. In both cases `a` is divisible by 3.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

@@ -7,6 +7,8 @@ module
 public import HyperbolicLatticeCouplings.Taut.Lr.Weight
 public import HyperbolicLatticeCouplings.Taut.Lr.Weighted
 
+set_option autoImplicit false
+
 /-!
 # The first derivatives are bounded by sums of derivatives, at one point
 
@@ -17,8 +19,6 @@ least `(4 n + 8) ‖B‖ ^ (s + 2)` (`exists_rate_le`). Here `q` is one of `1, i
 `h_q (a, b) = h (a q, b q)`. It is used that `h` is symmetric with trace 0. The integral of such
 a sum over a compact quotient is 0, so `B = 0`.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

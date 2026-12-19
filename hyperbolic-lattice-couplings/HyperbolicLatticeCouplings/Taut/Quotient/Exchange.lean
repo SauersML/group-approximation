@@ -35,11 +35,11 @@ variable {Ω H₁ H₂ : Type*} [MeasurableSpace Ω] [MeasurableSpace H₁] [Mea
 /-- With the density `|J|` on the source, `(ω, y) ↦ (ω, Q ω y)` pulls null sets back to null sets. -/
 theorem quasiMeasurePreserving_graph (hQ : Measurable (uncurry Q)) (hJ : Measurable (uncurry J))
     (area : ∀ᵐ ω ∂m, AreaFormula μ₁ μ₂ (Q ω) (J ω) (D ω)) :
-    QuasiMeasurePreserving (fun x : Ω × H₁ => (x.1, Q x.1 x.2))
+    Measure.QuasiMeasurePreserving (fun x : Ω × H₁ => (x.1, Q x.1 x.2))
       ((m.prod μ₁).withDensity fun x => ‖J x.1 x.2‖ₑ) (m.prod μ₂) := by
   have hR : Measurable fun x : Ω × H₁ => (x.1, Q x.1 x.2) := measurable_fst.prodMk hQ
   have hJe : Measurable fun x : Ω × H₁ => ‖J x.1 x.2‖ₑ := hJ.enorm
-  refine ⟨hR.aemeasurable, Measure.AbsolutelyContinuous.mk fun S hS h0 => ?_⟩
+  refine ⟨hR, Measure.AbsolutelyContinuous.mk fun S hS h0 => ?_⟩
   rw [Measure.map_apply hR hS, withDensity_apply _ (hR hS), ← lintegral_indicator (hR hS),
     lintegral_prod _ (hJe.indicator (hR hS)).aemeasurable]
   refine (lintegral_congr_ae ?_).trans lintegral_zero
@@ -134,12 +134,12 @@ theorem setIntegral_jac_mul (hF₁ : IsFundamentalDomain G F₁ (m.prod μ₁))
   have hf : ∀ x, (‖J x.1 x.2‖ₑ).toReal • f x = J x.1 x.2 * q (x.1, Q x.1 x.2) := by
     intro x
     change (‖J x.1 x.2‖ₑ).toReal * (‖J x.1 x.2‖⁻¹ * J x.1 x.2 * q (x.1, Q x.1 x.2)) = _
-    rw [toReal_eNorm]
+    rw [toReal_enorm]
     by_cases h0 : J x.1 x.2 = 0
     · rw [h0, mul_zero, zero_mul, mul_zero]
     · rw [← mul_assoc, ← mul_assoc, mul_inv_cancel₀ (norm_ne_zero_iff.2 h0), one_mul]
   have hlt : ∀ S : Set (Ω × H₁), ∀ᵐ x ∂(m.prod μ₁).restrict S, ‖J x.1 x.2‖ₑ < ∞ :=
-    fun S => ae_of_all _ fun x => eNorm_lt_top
+    fun S => ae_of_all _ fun x => enorm_lt_top
   have e1 : ∀ S : Set (Ω × H₁),
       ∫ x in S, f x ∂ν = ∫ x in S, J x.1 x.2 * q (x.1, Q x.1 x.2) ∂m.prod μ₁ := by
     intro S

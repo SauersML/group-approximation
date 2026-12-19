@@ -9,6 +9,8 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Positivity
 
+set_option autoImplicit false
+
 /-!
 # The bound for the exponent
 
@@ -20,8 +22,6 @@ where `s + 2` is the exponent. For `0 < s` this follows from `s + 2 < rStar n` w
 `rStar n` below (`sq_lt_of_lt_rStar`). For example `rStar 2 = (37 + 5 √33) / 8`, about `8.2`, and
 `rStar 3 = 10`.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

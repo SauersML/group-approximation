@@ -7,6 +7,9 @@ module
 public import HyperbolicLatticeCouplings.Taut.Kazhdan.Main
 public import HyperbolicLatticeCouplings.Taut.Lr.Average
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # Derivatives of averages on `Sp(n,1)`
 
@@ -20,9 +23,6 @@ The integral over a fundamental domain of such a derivative of an invariant func
 (`setIntegral_deriv`). If `u` is equal to its average over a function of the norm of the first
 entry, and all derivatives of the average vanish, then `u` is constant (`eq_of_jet_eq_zero`).
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 

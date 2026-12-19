@@ -53,7 +53,7 @@ theorem IsErgodic.ergodicSMul [Countable A] [Countable B] (he : IsErgodic A B m)
     MeasurableSet.iInter fun g => h.measurable_smul g hs
   have hEs : (⋂ g : A × B, (fun ω : Ω => g • ω) ⁻¹' s) =ᵐ[m] s := by
     have h1 : (⋂ g : A × B, (fun ω : Ω => g • ω) ⁻¹' s) =ᵐ[m] ⋂ _ : A × B, s :=
-      Filter.EventuallyEqSet.countable_iInter hinv
+      Filter.EventuallyEq.countable_iInter hinv
     rwa [iInter_const] at h1
   have hEi : ∀ k : A × B, (fun ω : Ω => k • ω) ⁻¹' (⋂ g : A × B, (fun ω : Ω => g • ω) ⁻¹' s) =
       ⋂ g : A × B, (fun ω : Ω => g • ω) ⁻¹' s := by
@@ -65,7 +65,7 @@ theorem IsErgodic.ergodicSMul [Countable A] [Countable B] (he : IsErgodic A B m)
       rwa [smul_smul, inv_mul_cancel_right] at h1
     · rw [smul_smul]
       exact hω (g * k)
-  rw [Filter.eventuallyEmptyOrUniv_iff]
+  rw [Filter.eventuallyConst_set]
   rcases he _ hE hEi with h0 | h0
   · refine Or.inr ?_
     have h1 : m s = 0 := by rw [← measure_congr hEs, h0]

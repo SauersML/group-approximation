@@ -108,7 +108,7 @@ def ErgodicityStatement : Prop :=
     (ν : Measure B) [SigmaFinite ν] [NullSingletonClass ν] (_ : NorthSouth G B),
     IsFundamentalDomain Γ₁ D μ → μ D ≠ ∞ →
     IsFundamentalDomain Γ₂ Y m → m Y ≠ ∞ →
-    (∀ g : G, QuasiMeasurePreserving (fun b : B ↦ g • b) ν ν) →
+    (∀ g : G, Measure.QuasiMeasurePreserving (fun b : B ↦ g • b) ν ν) →
     JointlyErgodic Γ₁ Γ₂ m → Boundary.ErgodicOnPairs Γ₁ Γ₂ m ν
 
 /-- **Amenability.**  `Γ₁` acts properly and cocompactly by isometries on a proper metric space `H`
@@ -131,7 +131,7 @@ def AmenabilityStatement : Prop :=
     [SMulInvariantMeasure Γ₂ Ω m] (Y : Set Ω) (ν : Measure B) [SigmaFinite ν] (_ : Rays Γ₁ H B),
     IsCompact K → (∀ y : H, ∃ g : Γ₁, g • y ∈ K) →
     IsFundamentalDomain Γ₂ Y m →
-    (∀ g : Γ₁, QuasiMeasurePreserving (fun b : B ↦ g • b) ν ν) →
+    (∀ g : Γ₁, Measure.QuasiMeasurePreserving (fun b : B ↦ g • b) ν ν) →
     Boundary.HasEquivariantFamily (C := Z) Γ₁ Γ₂ m ν
 
 /-- **No invariant probability measure.**  Let `G` be transitive on the infinite space `B`, with an

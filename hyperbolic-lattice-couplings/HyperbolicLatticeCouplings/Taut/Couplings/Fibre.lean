@@ -38,11 +38,11 @@ structure IsDisintegration (μ : Measure X) (p : X → B) (κ : Kernel B X) : Pr
   eq : μ.map p ⊗ₘ κ = μ.map fun x => (p x, x)
 
 theorem exists_disintegration [StandardBorelSpace X] [Nonempty X] (μ : Measure X)
-    [IsFiniteMeasure μ] {p : X → B} (hp : Measurable p) :
+    [IsFiniteMeasure μ] (p : X → B) :
     ∃ κ : Kernel B X, IsMarkovKernel κ ∧ IsDisintegration μ p κ := by
   let ρ : Measure (B × X) := μ.map fun x => (p x, x)
   haveI : IsFiniteMeasure ρ := inferInstanceAs (IsFiniteMeasure (μ.map fun x => (p x, x)))
-  have h1 : ρ.fst = μ.map p := Measure.fst_map_prodMk hp measurable_id
+  have h1 : ρ.fst = μ.map p := Measure.fst_map_prodMk measurable_id
   refine ⟨ρ.condKernel, inferInstance, ⟨?_⟩⟩
   rw [← h1]
   exact ρ.disintegrate ρ.condKernel
@@ -145,7 +145,7 @@ theorem exists_factor [Countable Γ] {V : Type*} [MeasurableSpace V] [Measurable
   have hS : MeasurableSet S := by
     have h1 : S = ⋂ γ : Γ, {x | w (γ • x) = w x} := by
       ext x
-      simp only [S, mem_ofPred_eq, mem_iInter]
+      simp only [S, mem_setOf_eq, mem_iInter]
     rw [h1]
     exact MeasurableSet.iInter fun γ => measurableSet_eq_fun (hw.comp (hm γ)) hw
   let w' : X → V := fun x => if x ∈ S then w x else v₀
@@ -168,14 +168,14 @@ theorem exists_factor [Countable Γ] {V : Type*} [MeasurableSpace V] [Measurable
     obtain ⟨γ, rfl⟩ : ∃ γ : Γ, γ • y = x := hxy
     change (if γ • y ∈ S then w (γ • y) else v₀) = if y ∈ S then w y else v₀
     by_cases hy : y ∈ S
-    · rw [ite_eq_left hy, ite_eq_left ((hSγ γ y).2 hy)]
+    · rw [if_pos hy, if_pos ((hSγ γ y).2 hy)]
       exact hy γ
-    · rw [ite_eq_right hy, ite_eq_right fun h => hy ((hSγ γ y).1 h)]
+    · rw [if_neg hy, if_neg fun h => hy ((hSγ γ y).1 h)]
   refine ⟨Quotient.lift w' hinv', measurable_from_quotient.2 hw', ?_⟩
   filter_upwards [ae_all_iff.2 hinv] with x hx
   have hxS : x ∈ S := hx
   change (if x ∈ S then w x else v₀) = w x
-  rw [ite_eq_left hxS]
+  rw [if_pos hxS]
 
 end Orbits
 

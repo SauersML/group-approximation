@@ -110,7 +110,7 @@ theorem integral_peak_frac (hN : 2 ≤ n * Module.finrank ℝ K) (g : hypGroup K
     have h1 : ch x = Real.exp (-(Real.log (1 - ‖x‖ ^ 2) / 2)) := by
       rw [Real.exp_neg, ← Real.log_sqrt (one_sub_norm_sq_pos hx).le,
         Real.exp_log (Real.sqrt_pos.2 (one_sub_norm_sq_pos hx)), ch]
-    rw [h1, ← Real.exp_natCast_mul]
+    rw [h1, ← Real.exp_nat_mul]
     congr 1
     ring
   have h := integral_ball_frac g fun x => F x * (2 * s * (1 - ‖x‖ ^ 2) ^ ((D : ℝ) / 2 + s - 1))
@@ -343,7 +343,7 @@ theorem isProbabilityMeasure_visual (hN : 2 ≤ n * Module.finrank ℝ K) (y : H
     IsProbabilityMeasure (visual y) := by
   haveI := isProbabilityMeasure_visual0 (K := K) hN
   rw [← boost_smul_zero y, ← map_smul_visual0 hN]
-  infer_instance
+  exact Measure.isProbabilityMeasure_map (continuous_const_smul (boost y)).measurable.aemeasurable
 
 theorem visual_absolutelyContinuous (y z : Hyp K n) : visual y ≪ visual z := by
   have hc : Continuous fun ξ : Bdry K n => Real.exp (-(entropy K n * buse ξ z)) :=

@@ -34,8 +34,7 @@ theorem null_or_null_compl {Z : Type*} [MeasurableSpace Z] {ρ : Measure Z} [SFi
   have h0 : ρ.prod ρ {z : Z × Z | ¬(z.1 ∈ S ↔ z.2 ∈ S)} = 0 :=
     (ae_iff (p := fun z : Z × Z ↦ (z.1 ∈ S ↔ z.2 ∈ S))).1 h
   have h1 : ρ.prod ρ (S ×ˢ Sᶜ) = 0 :=
-    measure_mono_null (t := {z : Z × Z | ¬(z.1 ∈ S ↔ z.2 ∈ S)})
-      (fun _ hz ↦ Set.mem_ofPred.2 fun hz' ↦ hz.2 (hz'.1 hz.1)) h0
+    measure_mono_null (fun z hz (hz' : z.1 ∈ S ↔ z.2 ∈ S) ↦ hz.2 (hz'.1 hz.1)) h0
   rw [Measure.prod_prod] at h1
   exact mul_eq_zero.1 h1
 
@@ -44,7 +43,7 @@ Then almost all points lie in `W`. -/
 theorem ae_mem_of_translate {G C Ω : Type*} [Group G] [MeasurableSpace G] [MeasurableSpace C]
     [MeasurableSpace Ω] [MulAction G C] {κ : Measure C} [SFinite κ]
     (hsm : Measurable fun x : G × C ↦ x.1 • x.2)
-    (hκ : ∀ g : G, QuasiMeasurePreserving (fun c : C ↦ g • c) κ κ)
+    (hκ : ∀ g : G, Measure.QuasiMeasurePreserving (fun c : C ↦ g • c) κ κ)
     {μ : Measure G} [SFinite μ] [(ae μ).NeBot] {m : Measure Ω} [SFinite m]
     {W : Set (Ω × C)} (hW : MeasurableSet W)
     (h : ∀ᵐ c ∂κ, ∀ᵐ x ∂μ.prod m, (x.2, x.1 • c) ∈ W) : ∀ᵐ y ∂m.prod κ, y ∈ W := by
@@ -103,26 +102,26 @@ theorem ae_mem_iff_of_invariant (N : NorthSouth G B) (hF : IsFundamentalDomain �
   have hA : MeasurableSet A := (measurable_snd.prodMk ((hsm N.p).prodMk (hsm N.q))) hE
   have hAinv : ∀ (l : Λ) (x : G × Ω), l • x ∈ A ↔ x ∈ A := fun l x ↦ by
     have h := hinv l x.2 (x.1 • N.p) (x.1 • N.q)
-    simpa only [A, mem_ofPred_eq, Prod.smul_fst, Prod.smul_snd, smul_assoc] using h
+    simpa only [A, mem_setOf_eq, Prod.smul_fst, Prod.smul_snd, smul_assoc] using h
   -- the second point can be changed while the first one is `p`
   have hP : ∀ b, b ≠ N.p → ∀ᵐ x ∂μ.prod m,
       (x.2, x.1 • N.p, x.1 • b) ∈ E ↔ (x.2, x.1 • N.p, x.1 • N.q) ∈ E := by
     intro b hb
     obtain ⟨u, hup, huq, hu⟩ := N.exists_fix_p b hb
     have h := ae_rtr_mem_iff hF hfin hA hAinv (c := fun n ↦ N.a ^ n) (fun n x ↦ by
-      simp only [A, rtr, mem_ofPred_eq, mul_smul, N.pow_smul_p, N.pow_smul_q]) hu
+      simp only [A, rtr, mem_setOf_eq, mul_smul, N.pow_smul_p, N.pow_smul_q]) hu
     filter_upwards [h] with x hx
-    simpa only [A, rtr, mem_ofPred_eq, mul_smul, hup, huq] using hx
+    simpa only [A, rtr, mem_setOf_eq, mul_smul, hup, huq] using hx
   -- the first point can be changed while the second one is `q`
   have hQ : ∀ b, b ≠ N.q → ∀ᵐ x ∂μ.prod m,
       (x.2, x.1 • b, x.1 • N.q) ∈ E ↔ (x.2, x.1 • N.p, x.1 • N.q) ∈ E := by
     intro b hb
     obtain ⟨u, huq, hup, hu⟩ := N.exists_fix_q b hb
     have h := ae_rtr_mem_iff hF hfin hA hAinv (c := fun n ↦ (N.a ^ n)⁻¹) (fun n x ↦ by
-      simp only [A, rtr, mem_ofPred_eq, mul_smul, N.inv_pow_smul_p, N.inv_pow_smul_q])
+      simp only [A, rtr, mem_setOf_eq, mul_smul, N.inv_pow_smul_p, N.inv_pow_smul_q])
       (u := u) (by simpa only [inv_inv] using hu)
     filter_upwards [h] with x hx
-    simpa only [A, rtr, mem_ofPred_eq, mul_smul, hup, huq] using hx
+    simpa only [A, rtr, mem_setOf_eq, mul_smul, hup, huq] using hx
   have hP' : ∀ c d d' : B, c ≠ d → c ≠ d' → ∀ᵐ x ∂μ.prod m,
       (x.2, x.1 • c, x.1 • d) ∈ E ↔ (x.2, x.1 • c, x.1 • d') ∈ E := by
     intro c d d' hd hd'
@@ -151,13 +150,13 @@ finite measure. -/
 theorem null_or_conull_of_invariant (N : NorthSouth G B)
     (hF : IsFundamentalDomain Λ F (μ.prod m)) (hfin : μ.prod m F ≠ ∞)
     {ν : Measure B} [SFinite ν] [NullSingletonClass ν]
-    (hν : ∀ g : G, QuasiMeasurePreserving (fun b : B ↦ g • b) ν ν)
+    (hν : ∀ g : G, Measure.QuasiMeasurePreserving (fun b : B ↦ g • b) ν ν)
     (herg : ∀ s : Set Ω, MeasurableSet s → (∀ (l : Λ) (ω : Ω), l • ω ∈ s ↔ ω ∈ s) →
       m s = 0 ∨ m sᶜ = 0)
     {E : Set (Ω × B × B)} (hE : MeasurableSet E)
     (hinv : ∀ (l : Λ) (ω : Ω) (b b' : B), (l • ω, l • b, l • b') ∈ E ↔ (ω, b, b') ∈ E) :
     m.prod (ν.prod ν) E = 0 ∨ m.prod (ν.prod ν) Eᶜ = 0 := by
-  have hν2 : ∀ g : G, QuasiMeasurePreserving (fun z : B × B ↦ g • z)
+  have hν2 : ∀ g : G, Measure.QuasiMeasurePreserving (fun z : B × B ↦ g • z)
       (ν.prod ν) (ν.prod ν) := fun g ↦ QuasiMeasurePreserving.prodMap (hν g) (hν g)
   -- almost all pairs of pairs are in general position
   have hd : ∀ᵐ z ∂ν.prod ν, z.1 ≠ z.2 :=
@@ -167,7 +166,7 @@ theorem null_or_conull_of_invariant (N : NorthSouth G B)
         filter_upwards [h] with b' hb' e using hb' e.symm)
   have hgen : ∀ᵐ y ∂(ν.prod ν).prod (ν.prod ν),
       y.1.1 ≠ y.1.2 ∧ y.1.1 ≠ y.2.2 ∧ y.2.1 ≠ y.2.2 := by
-    have h2 : QuasiMeasurePreserving (Prod.map Prod.fst Prod.snd)
+    have h2 : Measure.QuasiMeasurePreserving (Prod.map Prod.fst Prod.snd)
         ((ν.prod ν).prod (ν.prod ν)) (ν.prod ν) :=
       QuasiMeasurePreserving.prodMap Measure.quasiMeasurePreserving_fst
         Measure.quasiMeasurePreserving_snd
@@ -184,7 +183,7 @@ theorem null_or_conull_of_invariant (N : NorthSouth G B)
     have h3 : W = ({y : Ω × (B × B) × (B × B) | (y.1, y.2.1) ∈ E} ∆
         {y : Ω × (B × B) × (B × B) | (y.1, y.2.2) ∈ E})ᶜ := by
       ext y
-      simp only [W, mem_compl_iff, mem_symmDiff, mem_ofPred_eq]
+      simp only [W, mem_compl_iff, mem_symmDiff, mem_setOf_eq]
       tauto
     rw [h3]
     exact (h1.symmDiff h2).compl

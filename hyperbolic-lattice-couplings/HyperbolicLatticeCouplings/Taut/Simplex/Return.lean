@@ -71,7 +71,7 @@ variable {i : Bool} {X : Set Ω}
 
 theorem ret_eq {ω : Ω} {b : Γ} (h : ω ∈ returnSet i X b) : ret i X ω = b := by
   have h1 : ∃ b : Γ, ω ∈ returnSet i X b := ⟨b, h⟩
-  rw [ret, dite_eq_left h1]
+  rw [ret, dif_pos h1]
   exact h.2 _ h1.choose_spec.1
 
 theorem smul_mem_returnSet {ω : Ω} {b : Γ} (h : ω ∈ returnSet i X b) (c : Γ) :
@@ -90,7 +90,7 @@ theorem measurableSet_returnSet [Countable Γ]
   have h : returnSet i X b = (fun ω => onSides i 1 b • ω) ⁻¹' X ∩
       ⋂ b' : {b' : Γ // b' ≠ b}, ((fun ω => onSides i 1 (b' : Γ) • ω) ⁻¹' X)ᶜ := by
     ext ω
-    simp only [returnSet, mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_iInter, mem_compl_iff,
+    simp only [returnSet, mem_setOf_eq, mem_inter_iff, mem_preimage, mem_iInter, mem_compl_iff,
       Subtype.forall]
     exact and_congr_right fun _ => ⟨fun h b' hb hb' => hb (h b' hb'), fun h b' hb' =>
       by_contra fun hb => h b' hb hb'⟩
@@ -104,7 +104,7 @@ theorem measurable_ret [Countable Γ] (hm : ∀ g : Γ × Γ, Measurable fun ω 
   have h : ret i X ⁻¹' {b} = returnSet i X b ∪
       ({_ω | b = 1} ∩ (⋃ b' : Γ, returnSet i X b')ᶜ) := by
     ext ω
-    simp only [mem_preimage, mem_singleton_iff, mem_union, mem_inter_iff, mem_ofPred_eq,
+    simp only [mem_preimage, mem_singleton_iff, mem_union, mem_inter_iff, mem_setOf_eq,
       mem_compl_iff, mem_iUnion]
     constructor
     · intro hω
@@ -112,11 +112,11 @@ theorem measurable_ret [Countable Γ] (hm : ∀ g : Γ × Γ, Measurable fun ω 
       · obtain ⟨b', hb'⟩ := h1
         rw [ret_eq hb'] at hω
         exact Or.inl (hω ▸ hb')
-      · rw [ret, dite_eq_right h1] at hω
+      · rw [ret, dif_neg h1] at hω
         exact Or.inr ⟨hω.symm, h1⟩
     · rintro (hω | ⟨hb, h1⟩)
       · exact ret_eq hω
-      · rw [ret, dite_eq_right h1, hb]
+      · rw [ret, dif_neg h1, hb]
   rw [h]
   exact (measurableSet_returnSet hm hX b).union ((MeasurableSet.const _).inter
     (MeasurableSet.iUnion fun b' => measurableSet_returnSet hm hX b').compl)
@@ -167,7 +167,7 @@ theorem integrable_ret [Countable Γ] (hc : IsCoupling Γ Γ m) (hX : IsSideDoma
     have h1 : Measurable fun b : Γ => (wordNorm S b : ℝ) := measurable_from_top
     exact (h1.comp ((measurable_ret hc.measurable_smul hX.measurableSet).comp
       (hc.measurable_smul _))).aestronglyMeasurable
-  · rw [hasFiniteIntegral_iff_eNorm]
+  · rw [hasFiniteIntegral_iff_enorm]
     have h1 := (hc.measurePreserving (onSides i a 1)).quasiMeasurePreserving
     have h2 : ∀ᵐ ω ∂m, ‖(wordNorm S (ret i X (onSides i a 1 • ω)) : ℝ)‖ₑ =
         ⨅ (b : Γ) (_ : onSides i a b • ω ∈ X), (wordNorm S b : ℝ≥0∞) := by
@@ -175,7 +175,7 @@ theorem integrable_ret [Countable Γ] (hc : IsCoupling Γ Γ m) (hX : IsSideDoma
       obtain ⟨b, hb⟩ := hω
       have h3 : ∀ b' : Γ, onSides i 1 b' • onSides i a 1 • ω = onSides i a b' • ω := fun b' => by
         rw [onSides_smul_smul, one_mul, mul_one]
-      rw [Real.eNorm_natCast, ret_eq hb]
+      rw [Real.enorm_natCast, ret_eq hb]
       refine le_antisymm (le_iInf₂ fun b' hb' => ?_) (iInf₂_le b ?_)
       · rw [hb.2 b' (by rw [h3]; exact hb')]
       · rw [← h3]
@@ -202,28 +202,31 @@ theorem countable_of_generating {S : Finset Γ} (hS : IsSymmetricGeneratingSet (
   obtain ⟨l', hl'⟩ := h1 l hl.letters
   exact ⟨l', hl'.trans hl.prod_eq⟩
 
-/-- An element of word length `k` moves a point by at most a constant times `k`. -/
-theorem exists_dist_smul_le {H : Type*} [PseudoMetricSpace H] [MulAction Γ H]
-    [IsIsometricSMul Γ H] {S : Finset Γ} (hS : IsSymmetricGeneratingSet (S : Set Γ)) (o : H) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ g : Γ, dist (g • o) o ≤ C * wordNorm (S : Set Γ) g := by
-  refine ⟨∑ s ∈ S, dist (s • o) o, Finset.sum_nonneg fun _ _ => dist_nonneg, fun g => ?_⟩
-  have h1 : ∀ l : List Γ, (∀ x ∈ l, x ∈ S) →
-      dist (l.prod • o) o ≤ (∑ s ∈ S, dist (s • o) o) * l.length := by
+/-- A function on the group with `f 1 ≤ 0` and `f (g h) ≤ f g + f h + c` grows at most like the word
+length. -/
+theorem exists_le_wordNorm {S : Finset Γ} (hS : IsSymmetricGeneratingSet (S : Set Γ)) {f : Γ → ℝ}
+    {c : ℝ} (h1 : f 1 ≤ 0) (hf : ∀ g h, f (g * h) ≤ f g + f h + c) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ g : Γ, f g ≤ C * wordNorm (S : Set Γ) g := by
+  refine ⟨∑ s ∈ S, |f s + c|, Finset.sum_nonneg fun _ _ => abs_nonneg _, fun g => ?_⟩
+  have h2 : ∀ l : List Γ, (∀ x ∈ l, x ∈ S) → f l.prod ≤ (∑ s ∈ S, |f s + c|) * l.length := by
     intro l
     induction l with
-    | nil => intro _; simp
+    | nil =>
+      intro _
+      rw [List.prod_nil, List.length_nil, Nat.cast_zero, mul_zero]
+      exact h1
     | cons s l ih =>
       intro h
-      have h2 := ih fun x hx => h x (List.mem_cons_of_mem s hx)
-      have h3 : dist (s • o) o ≤ ∑ s ∈ S, dist (s • o) o :=
-        Finset.single_le_sum (f := fun s => dist (s • o) o) (fun _ _ => dist_nonneg)
+      have h3 := ih fun x hx => h x (List.mem_cons_of_mem s hx)
+      have h4 : |f s + c| ≤ ∑ s ∈ S, |f s + c| :=
+        Finset.single_le_sum (f := fun s => |f s + c|) (fun _ _ => abs_nonneg _)
           (h s List.mem_cons_self)
-      have h4 := dist_triangle (s • l.prod • o) (s • o) o
-      rw [dist_smul] at h4
-      rw [List.prod_cons, mul_smul, List.length_cons, Nat.cast_add_one, mul_add, mul_one]
+      have h5 := le_abs_self (f s + c)
+      have h6 := hf s l.prod
+      rw [List.prod_cons, List.length_cons, Nat.cast_add_one, mul_add, mul_one]
       linarith
   obtain ⟨l, hl, hlen⟩ := exists_isWord_length_eq hS g
   rw [← hlen, ← hl.prod_eq]
-  exact h1 l hl.letters
+  exact h2 l hl.letters
 
 end HyperbolicLatticeCouplings.Lib.Taut.Simplex

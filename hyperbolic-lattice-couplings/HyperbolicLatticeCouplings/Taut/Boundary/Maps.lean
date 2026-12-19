@@ -57,7 +57,7 @@ variable {A B G S H Ω : Type*} [Group A] [Group B] [Countable A] [Countable B]
 /-- **The boundary map from the first side to the second.** -/
 theorem exists_boundaryMap_left [ProperlyDiscontinuousSMul A H] (hc : IsCoupling A B m)
     (he : IsErgodic A B m)
-    (hν : ∀ g : G, QuasiMeasurePreserving (fun s : S => g • s) ν ν)
+    (hν : ∀ g : G, Measure.QuasiMeasurePreserving (fun s : S => g • s) ν ν)
     (N : Ergodic.NorthSouth G S) (R : Ergodic.Rays A H S) (o : H)
     (hproper : ∀ L : Set H, IsCompact L → ∃ C : Set G, IsCompact C ∧ ∀ g : G, g • o ∈ L → g ∈ C)
     (hA : HasCompactFundamentalDomain A H) (hB : HasCompactFundamentalDomain B H)
@@ -96,7 +96,7 @@ theorem exists_boundaryMap_left [ProperlyDiscontinuousSMul A H] (hc : IsCoupling
     have h1 : ν univ = 0 := (toFinite (univ : Set S)).measure_zero ν
     rw [measure_univ] at h1
     exact one_ne_zero h1
-  have hνA : ∀ a : A, QuasiMeasurePreserving (fun s : S => a • s) ν ν := fun a => by
+  have hνA : ∀ a : A, Measure.QuasiMeasurePreserving (fun s : S => a • s) ν ν := fun a => by
     have h1 : (fun s : S => a • s) = fun s => (a • (1 : G)) • s :=
       funext fun s => (smul_one_smul G a s).symm
     rw [h1]
@@ -137,7 +137,7 @@ theorem exists_boundaryMap_left [ProperlyDiscontinuousSMul A H] (hc : IsCoupling
 /-- **The boundary map from the second side to the first.** -/
 theorem exists_boundaryMap_right [ProperlyDiscontinuousSMul B H] (hc : IsCoupling A B m)
     (he : IsErgodic A B m)
-    (hν : ∀ g : G, QuasiMeasurePreserving (fun s : S => g • s) ν ν)
+    (hν : ∀ g : G, Measure.QuasiMeasurePreserving (fun s : S => g • s) ν ν)
     (N : Ergodic.NorthSouth G S) (R : Ergodic.Rays B H S) (o : H)
     (hproper : ∀ L : Set H, IsCompact L → ∃ C : Set G, IsCompact C ∧ ∀ g : G, g • o ∈ L → g ∈ C)
     (hA : HasCompactFundamentalDomain A H) (hB : HasCompactFundamentalDomain B H)

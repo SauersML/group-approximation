@@ -45,7 +45,7 @@ omit [MeasurableInv G] [MeasurableEq G] [MeasurableMul₂ G] in
 theorem measurable_shift (hm : ∀ g : Γ × Γ, Measurable fun ω : Ω => g • ω) (hDm : MeasurableSet D)
     (a : Γ) : Measurable fun x : D => (ι (toDom hD ((a, (1 : Γ)) • (x : Ω))))⁻¹ :=
   (measurable_comp_toDom hD hm hDm (F := fun q _ => (ι q)⁻¹) fun _ => measurable_const).comp
-    ((hm (a, 1)).comp measurable_subtypeVal)
+    ((hm (a, 1)).comp measurable_subtype_coe)
 
 omit [MeasurableInv G] in
 /-- For a measurable family of maps and measures the solutions form a measurable set. -/
@@ -89,13 +89,13 @@ theorem exists_isTwisted {Γ G Ω : Type u} [Group Γ] [Countable Γ] [Group G] 
   let μ : Measure X := m.comap ((↑) : X → Ω)
   haveI : IsFiniteMeasure μ := ⟨by
     change m.comap ((↑) : X → Ω) univ < ∞
-    rw [comap_subtypeVal_apply hDm, image_univ, Subtype.range_coe]
+    rw [comap_subtype_coe_apply hDm, image_univ, Subtype.range_coe]
     exact h.finX.lt_top⟩
   letI act : MulAction Γ X := quotAct hD
   have hμ : ∀ γ : Γ, MeasurePreserving (fun x : X => γ • x) μ μ := fun γ =>
     ⟨measurable_quotAct hD hm hDm γ, map_quotAct hD h.mp hDm γ⟩
+  obtain ⟨κ, _, hκ⟩ := exists_disintegration μ (orbitMap Γ : X → OrbitSpace Γ X)
   have hp : Measurable (orbitMap Γ : X → OrbitSpace Γ X) := measurable_orbitMap
-  obtain ⟨κ, _, hκ⟩ := exists_disintegration μ hp
   have hsc : suspend Γ Γ μ = m := suspend_comap hD hDm h.mp
   -- the good components
   have hfin : ∀ᵐ b ∂μ.map (orbitMap Γ), suspend Γ Γ (κ b) Y < ∞ := by
@@ -137,7 +137,7 @@ theorem exists_isTwisted {Γ G Ω : Type u} [Group Γ] [Countable Γ] [Group G] 
       obtain ⟨Φ, hΦ⟩ := hT Ω (suspend Γ Γ (κ (orbitMap Γ t))) (hcoup (orbitMap Γ t) ht)
         (isErgodic_suspend hD hm (hg (orbitMap Γ t) ht).2.1)
       have h1 := isTwisted_of_isTautening hD hm hΦ
-      exact ⟨fun x => Φ x, hΦ.measurable.comp measurable_subtypeVal, h1,
+      exact ⟨fun x => Φ x, hΦ.measurable.comp measurable_subtype_coe, h1,
         fun f' _ he => h1.congr hD hm hDm (hg (orbitMap Γ t) ht).1 he⟩)
   have hT₀ : ∀ᵐ x ∂μ, x ∈ T₀ := by
     have h1 : ∀ᵐ b ∂μ.map (orbitMap Γ), b ∉ N := by
@@ -187,10 +187,10 @@ theorem couplingsTaut_of_ergodic {Γ G : Type u} [Group Γ] [Countable Γ] [Grou
   obtain ⟨f, hf, hft⟩ := exists_isTwisted hICC hT h
   have h1 := isTautening_extend h.domX h.measurable_smul h.measX hf hft
   rw [suspend_comap h.domX h.measX h.mp] at h1
-  obtain ⟨Φ, hΦ, hΦe⟩ := (MeasurableEmbedding.subtypeVal hS).exists_measurable_extend
+  obtain ⟨Φ, hΦ, hΦe⟩ := (MeasurableEmbedding.subtype_coe hS).exists_measurable_extend
     h1.measurable fun _ => ⟨1⟩
   refine ⟨Φ, hΦ, fun g k => ?_⟩
-  have h2 := (comap_subtypeVal_apply hS m _).symm.trans (ae_iff.1 (h1.equivariant g k))
+  have h2 := (comap_subtype_coe_apply hS m _).symm.trans (ae_iff.1 (h1.equivariant g k))
   rw [ae_iff]
   refine measure_mono_null (fun ω hω => ?_) (measure_union_null h2 hSc)
   by_cases hωS : ω ∈ S

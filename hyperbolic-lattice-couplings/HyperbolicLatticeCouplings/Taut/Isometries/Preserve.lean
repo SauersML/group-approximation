@@ -105,7 +105,7 @@ theorem memLp_bump (hr : 0 < r) (hq : r < q) {a : Γ → Lp ℝ (ENNReal.ofReal 
   rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (ofReal_ne_zero' hq0) ENNReal.ofReal_ne_top,
     ENNReal.toReal_ofReal hq0.le, lintegral_bump hr hq0 h1]
   exact ENNReal.mul_lt_top (tentConst_ne_top hr hq).lt_top
-    (ENNReal.rpow_lt_top_of_nonneg hr.le eNorm_ne_top)
+    (ENNReal.rpow_lt_top_of_nonneg hr.le enorm_ne_top)
 
 theorem cocycle_one {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {π : Γ →* (E ≃ₗᵢ[ℝ] E)}
     {a : Γ → E} (ha : ∀ γ δ, a (γ * δ) = π γ (a δ) + a γ) : a 1 = 0 := by
@@ -141,7 +141,7 @@ theorem lintegral_bump_moved (hq : 0 < q) {ν : Measure (Path Γ)} (hS : Measura
   by_cases hF : F ∈ moved Γ
   · rw [Set.indicator_of_mem hF]
   · have h0 : bump g F = 0 := by_contra fun h => hF ⟨g, h⟩
-    rw [Set.indicator_of_notMem hF, h0, eNorm_zero, ENNReal.zero_rpow_of_pos hq]
+    rw [Set.indicator_of_notMem hF, h0, enorm_zero, ENNReal.zero_rpow_of_pos hq]
 
 variable [Countable Γ]
 
@@ -192,7 +192,7 @@ theorem sigmaFinite_restrict {ν : Measure (Path Γ)}
     (Set.eq_univ_of_forall fun F => ?_)
   by_cases hF : F ∈ moved Γ
   · obtain ⟨g, hg⟩ := hF
-    have h3 : ‖bump g F‖ₑ ^ q ≠ 0 := (ENNReal.rpow_pos (enorm_pos.2 hg) eNorm_ne_top).ne'
+    have h3 : ‖bump g F‖ₑ ^ q ≠ 0 := (ENNReal.rpow_pos (enorm_pos.2 hg) enorm_ne_top).ne'
     obtain ⟨n, hn⟩ := ENNReal.exists_inv_nat_lt h3
     refine ⟨T (g, n), Set.mem_insert_of_mem _ ⟨(g, n), rfl⟩, ?_⟩
     rw [hT]
@@ -217,7 +217,7 @@ theorem exists_cocycle_of_invariant (hr : 0 < r) (hq : r < q)
   have hI : ∀ g, ∫⁻ F, ‖bump g F‖ₑ ^ q ∂paths a ≠ ∞ := fun g => by
     rw [lintegral_bump hr hq0 h1]
     exact ENNReal.mul_ne_top (tentConst_ne_top hr hq)
-      (ENNReal.rpow_ne_top_of_nonneg hr.le eNorm_ne_top)
+      (ENNReal.rpow_ne_top_of_nonneg hr.le enorm_ne_top)
   have hσ := sigmaFinite_restrict hI
   have hinv := smulInvariantMeasure_restrict hP
   have hB : ∀ γ : Γ, MemLp (bump γ) (ENNReal.ofReal q) ((paths a).restrict (moved Γ)) :=

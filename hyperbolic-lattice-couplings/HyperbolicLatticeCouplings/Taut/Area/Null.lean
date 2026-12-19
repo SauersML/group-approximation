@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 
+set_option autoImplicit false
+
 /-!
 # Critical values of a locally Lipschitz map form a null set
 
@@ -18,8 +20,6 @@ by the theorem of Rademacher it is differentiable almost everywhere. So the poin
 not differentiable have an image of measure `0`. For the points with Jacobian `0` this is the
 lemma of Sard in equal dimensions, which is in Mathlib.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

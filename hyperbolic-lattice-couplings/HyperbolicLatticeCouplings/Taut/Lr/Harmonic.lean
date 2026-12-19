@@ -8,6 +8,9 @@ public import HyperbolicLatticeCouplings.Taut.Lr.Energy
 public import HyperbolicLatticeCouplings.Taut.Lr.Smooth
 public import HyperbolicLatticeCouplings.Taut.Lr.Solve
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # Equivariant harmonic functions on `Sp(n,1)` with values in `L ^ r` are constant
 
@@ -29,9 +32,6 @@ domain on its right side (`setIntegral_flux`). For the exponent 2 this is the me
 `p`-harmonic maps. C. Blacker and S. Seto (2019) use such a weight together with a parallel tensor,
 for functions on Kähler manifolds.
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 

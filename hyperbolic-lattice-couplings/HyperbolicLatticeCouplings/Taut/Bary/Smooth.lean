@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
+set_option autoImplicit false
+
 /-!
 # The barycentre depends smoothly on parameters
 
@@ -16,8 +18,6 @@ After a motion the barycentre at the parameter `p₀` is the centre. There the d
 gradient of the mean of the Busemann functions is `Lines.hess`, which is positive definite
 (`hess_pos`). So the implicit function theorem applies (`barSmooth`).
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

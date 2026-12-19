@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
+set_option autoImplicit false
+
 /-!
 # Motions that fix the centre
 
@@ -18,8 +20,6 @@ on the sphere that is invariant under linear isometries, and that is carried to 
 from `y` by one motion with `0 ↦ y`, has this property for all motions (`isVisual_of_isometry`).
 The surface measure of the sphere is invariant under linear isometries (`toSphere_map`).
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -127,8 +127,8 @@ theorem isVisual_of_isometry [IsProbabilityMeasure ν] (h0 : ∀ ξ, ν {ξ} = 0
         invFun := fun ξ => ⟨-(ξ : V), mem_sphere_zero_iff_norm.2 (by rw [norm_neg, norm_bd])⟩
         left_inv := fun ξ => Subtype.ext (neg_neg (ξ : V))
         right_inv := fun ξ => Subtype.ext (neg_neg (ξ : V))
-        continuous_toFun := (continuous_subtypeVal.neg).subtype_mk _
-        continuous_invFun := (continuous_subtypeVal.neg).subtype_mk _ }
+        continuous_toFun := (continuous_subtype_val.neg).subtype_mk _
+        continuous_invFun := (continuous_subtype_val.neg).subtype_mk _ }
     have h1 := hinv (LinearIsometryEquiv.neg ℝ) e fun ξ => rfl
     have h2 : ∫ ξ : Boundary V, ⟪(ξ : V), v⟫ ∂(ν.map e) = ∫ ξ : Boundary V, -⟪(ξ : V), v⟫ ∂ν := by
       refine (integral_map_equiv e.toMeasurableEquiv fun ξ : Boundary V => ⟪(ξ : V), v⟫).trans ?_

@@ -307,16 +307,16 @@ theorem nearPSD_exp {F : Finset G} {ρ : G → G → ℕ} {δ : ℕ} (hρ : IsFo
     if hg : g ∈ F then if hh : h ∈ F then K ⟨g, hg⟩ ⟨h, hh⟩ else 0 else 0
   have hK' : ∀ i j : F, K' i j = K i j := by
     intro i j
-    simp only [K', dite_eq_left i.2, dite_eq_left j.2]
+    simp only [K', dif_pos i.2, dif_pos j.2]
   refine ⟨K', fun g h => ?_, fun a ha => ?_, fun g hg h hh => ?_⟩
   · by_cases hg : g ∈ F
     · by_cases hh : h ∈ F
-      · simp only [K', dite_eq_left hg, dite_eq_left hh]
+      · simp only [K', dif_pos hg, dif_pos hh]
         exact hK _ _
-      · simp only [K', dite_eq_left hg, dite_eq_right hh]
+      · simp only [K', dif_pos hg, dif_neg hh]
     · by_cases hh : h ∈ F
-      · simp only [K', dite_eq_right hg, dite_eq_left hh]
-      · simp only [K', dite_eq_right hg, dite_eq_right hh]
+      · simp only [K', dif_neg hg, dif_pos hh]
+      · simp only [K', dif_neg hg, dif_neg hh]
   · rw [form_eq_sum K' ha ha, ← Finset.sum_coe_sort F]
     have h1 : ∀ i : F, ∑ h ∈ F, a i * a h * K' i h = ∑ j : F, a i * a j * K i j := by
       intro i

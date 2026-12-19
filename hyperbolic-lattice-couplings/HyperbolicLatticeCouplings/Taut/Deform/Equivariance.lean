@@ -119,9 +119,8 @@ theorem bar_mix_smul (hΓ : IsometricAction 𝓗 𝓑 Γ) {Ψ Ψ' : B → B} (h�
   haveI := mix_noAtoms 𝓗 hΨ.noAtoms (s, y, z)
   rw [← hΓ.bar_smul g (mix 𝓗 Ψ (s, y, z))]
   congr 1
-  rw [mix, mix, Measure.map_add _ _ (hΓ.measurable_boundary g),
-    Measure.map_smul _ (hΓ.measurable_boundary g).aemeasurable,
-    Measure.map_smul _ (hΓ.measurable_boundary g).aemeasurable]
+  rw [mix, mix, Measure.map_add _ _ (hΓ.measurable_boundary g), Measure.map_smul,
+    Measure.map_smul]
   change ENNReal.ofReal (Real.cos s ^ 2) • 𝓗.ν (g • y) +
       ENNReal.ofReal (Real.sin s ^ 2) • (𝓗.ν (h • z)).map Ψ' =
     ENNReal.ofReal (Real.cos s ^ 2) • (𝓗.ν y).map (fun b => g • b) +

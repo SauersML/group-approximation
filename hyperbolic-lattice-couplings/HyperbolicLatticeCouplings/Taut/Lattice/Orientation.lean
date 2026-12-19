@@ -11,6 +11,8 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.RingTheory.Complex
 public import Mathlib.RingTheory.Norm.Transitivity
 
+set_option autoImplicit false
+
 /-!
 # The group of the hyperbolic form acts by smooth maps that preserve the orientation
 
@@ -19,8 +21,6 @@ linear for the scalars on the right. Multiplication from the right by `q` commut
 on the left. If `K` contains an element with square `-1`, each of the two factors commutes with a
 complex structure, so its real determinant is a norm from the complex numbers, hence not negative.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

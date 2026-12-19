@@ -8,6 +8,9 @@ public import HyperbolicLatticeCouplings.Taut.Hyperbolic.Action
 public import HyperbolicLatticeCouplings.Taut.Lattice.Proper
 public import HyperbolicLatticeCouplings.Taut.Model.Geodesic
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # Torsion-free cocompact lattices are hyperbolic groups
 
@@ -19,9 +22,6 @@ With `isHyperbolicGroup_of_action` it follows that a torsion-free cocompact latt
 hyperbolic group (`isHyperbolicGroup_of_isUniformLattice`). That the lattice has no torsion is part
 of `IsUniformLattice`; the proof doesn't need it.
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 

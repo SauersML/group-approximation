@@ -8,6 +8,8 @@ public import HyperbolicLatticeCouplings.Taut.Lattice.Statement
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Separation.Basic
 
+set_option autoImplicit false
+
 /-!
 # Free, properly discontinuous and cocompact actions
 
@@ -18,8 +20,6 @@ For the fundamental domain a compact set that meets every orbit is covered by fi
 orbit does not meet `V j` for `j < i`. The generators are the elements that move some point of a
 compact set back into this set.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -77,7 +77,7 @@ theorem fundamentalDomainOfUniform (Γ H : Type*) [Group Γ] [TopologicalSpace H
   · have hF : {y | ∃ i, y ∈ V i ∧ ∀ j < i, ∀ g : Γ, g • y ∉ V j} =
         ⋃ i, (V i ∩ ⋂ j, ⋂ (_ : j < i), (⋃ g : Γ, (fun y : H => g • y) ⁻¹' V j)ᶜ) := by
       ext y
-      simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_iInter,
+      simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_iInter,
         Set.mem_compl_iff, Set.mem_preimage, not_exists]
     rw [hF]
     exact MeasurableSet.iUnion fun i => (hVo i).measurableSet.inter
@@ -124,7 +124,7 @@ theorem finitelyGeneratedOfUniform (Γ H : Type*) [Group Γ] [TopologicalSpace H
     intro s
     have hs : {y : H | ∃ g ∈ s, g • y ∈ W} = ⋃ g ∈ s, (fun y : H => g • y) ⁻¹' W := by
       ext y
-      simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_preimage, exists_prop]
+      simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_preimage, exists_prop]
     rw [hs]
     exact isOpen_biUnion fun g _ => hWo.preimage (h.continuous_smul g)
   have hdisj : Disjoint {y : H | ∃ g ∈ (D : Set Γ), g • y ∈ W}

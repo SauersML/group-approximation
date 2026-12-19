@@ -94,10 +94,10 @@ theorem Bdry.isClosedEmbedding_val : Topology.IsClosedEmbedding (Bdry.val : Bdry
   Metric.isClosed_sphere.isClosedEmbedding_subtypeVal
 
 @[fun_prop] theorem Hyp.continuous_val : Continuous (Hyp.val : Hyp K n → V K n) :=
-  continuous_subtypeVal
+  continuous_subtype_val
 
 @[fun_prop] theorem Bdry.continuous_val : Continuous (Bdry.val : Bdry K n → V K n) :=
-  continuous_subtypeVal
+  continuous_subtype_val
 
 instance : MeasurableSpace (Hyp K n) := borel _
 

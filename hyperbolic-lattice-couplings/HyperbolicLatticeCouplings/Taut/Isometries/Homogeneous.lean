@@ -113,7 +113,7 @@ theorem isPiSystem_planes : IsPiSystem (Set.range (plane 𝕜 (ι := ι))) := by
 theorem measurableSet_plane (J : Finset (ι × 𝕜 × 𝕜)) : MeasurableSet (plane 𝕜 J) := by
   have h : plane 𝕜 J = ⋂ j ∈ J, {v : ι → 𝕜 | ‖v j.1 - j.2.1‖ ≤ ‖v j.1 - j.2.2‖} := by
     ext v
-    simp only [plane, Set.mem_ofPred_eq, Set.mem_iInter]
+    simp only [plane, Set.mem_setOf_eq, Set.mem_iInter]
   rw [h]
   exact Finset.measurableSet_biInter J fun j _ =>
     measurableSet_le ((measurable_pi_apply j.1).sub measurable_const).norm
@@ -126,7 +126,7 @@ theorem pi_eq_generateFrom_planes : (MeasurableSpace.pi : MeasurableSpace (ι �
     refine @measurable_of_planes 𝕜 _ (ι → 𝕜) (MeasurableSpace.generateFrom _) _ fun c d => ?_
     refine MeasurableSpace.measurableSet_generateFrom ⟨{(i, c, d)}, ?_⟩
     ext v
-    simp only [plane, Set.mem_ofPred_eq, Finset.mem_singleton, forall_eq]
+    simp only [plane, Set.mem_setOf_eq, Finset.mem_singleton, forall_eq]
   · rintro _ ⟨J, rfl⟩
     exact measurableSet_plane 𝕜 ι J
 
@@ -144,18 +144,18 @@ noncomputable def twist (a b c : 𝕜) : 𝕜 := if b = RCLike.I * a then c else
 
 theorem twist_sub (a b c d : 𝕜) : twist a b (c - d) = twist a b c - twist a b d := by
   by_cases h : b = RCLike.I * a
-  · rw [twist, twist, twist, ite_eq_left h, ite_eq_left h, ite_eq_left h]
-  · rw [twist, twist, twist, ite_eq_right h, ite_eq_right h, ite_eq_right h, map_sub]
+  · rw [twist, twist, twist, if_pos h, if_pos h, if_pos h]
+  · rw [twist, twist, twist, if_neg h, if_neg h, if_neg h, map_sub]
 
 theorem twist_twist (a b c : 𝕜) : twist a b (twist a b c) = c := by
   by_cases h : b = RCLike.I * a
-  · rw [twist, twist, ite_eq_left h, ite_eq_left h]
-  · rw [twist, twist, ite_eq_right h, ite_eq_right h, starRingEnd_self_apply]
+  · rw [twist, twist, if_pos h, if_pos h]
+  · rw [twist, twist, if_neg h, if_neg h, starRingEnd_self_apply]
 
 theorem norm_twist (a b c : 𝕜) : ‖twist a b c‖ = ‖c‖ := by
   by_cases h : b = RCLike.I * a
-  · rw [twist, ite_eq_left h]
-  · rw [twist, ite_eq_right h, RCLike.norm_conj]
+  · rw [twist, if_pos h]
+  · rw [twist, if_neg h, RCLike.norm_conj]
 
 theorem norm_twist_sub (a b c d : 𝕜) : ‖twist a b c - d‖ = ‖c - twist a b d‖ := by
   rw [← norm_twist a b (c - twist a b d), twist_sub, twist_twist]
@@ -194,10 +194,10 @@ theorem eq_or_eq_of_norm {a b : 𝕜} (ha : a ≠ 0) (h1 : ‖b‖ = ‖a‖) (h
 theorem combine_eq_twist {a b : 𝕜} (c : 𝕜) (h : b = RCLike.I * a ∨ b = -(RCLike.I * a)) :
     (RCLike.re c : 𝕜) * a + (RCLike.im c : 𝕜) * b = twist a b c * a := by
   by_cases hb : b = RCLike.I * a
-  · rw [twist, ite_eq_left hb, hb, ← mul_assoc, ← add_mul, RCLike.re_add_im]
+  · rw [twist, if_pos hb, hb, ← mul_assoc, ← add_mul, RCLike.re_add_im]
   · have h1 := RCLike.re_add_im (conj c)
     rw [RCLike.conj_re, RCLike.conj_im, RCLike.ofReal_neg] at h1
-    rw [twist, ite_eq_right hb, h.resolve_left hb, ← h1]
+    rw [twist, if_neg hb, h.resolve_left hb, ← h1]
     ring
 
 theorem measurable_twist {α : Type*} [MeasurableSpace α] {a b c : α → 𝕜} (ha : Measurable a)
@@ -208,8 +208,8 @@ theorem measurable_twist {α : Type*} [MeasurableSpace α] {a b c : α → 𝕜}
       fun x => if b x = RCLike.I * a x then c x else conj (c x) := by
     funext x
     by_cases hx : b x = RCLike.I * a x
-    · simp only [twist, ite_eq_left hx]
-    · simp only [twist, ite_eq_right hx]
+    · simp only [twist, if_pos hx]
+    · simp only [twist, if_neg hx]
   rw [e]
   exact Measurable.ite h hc (RCLike.continuous_conj.measurable.comp hc)
 
@@ -249,7 +249,7 @@ theorem isFiniteMeasure_weigh (hr : 0 < r) (h : Lp 𝕜 (ENNReal.ofReal r) m) :
     IsFiniteMeasure (weigh m r h) :=
   ⟨by
     rw [weigh_univ hr]
-    exact ENNReal.rpow_lt_top_of_nonneg hr.le eNorm_ne_top⟩
+    exact ENNReal.rpow_lt_top_of_nonneg hr.le enorm_ne_top⟩
 
 /-- If the inequalities `|u j| ≤ |w j|` hold on `A`, and the inequalities `|π (u j)| ≤ |π (w j)|`
 hold on `S` only, then `S` is not smaller than `A`. -/
@@ -282,7 +282,7 @@ theorem weigh_le (hr : 0 < r) (h2 : r ≠ 2)
     filter_upwards [(Filter.eventually_all_finset J).2 hsub, h4] with x hx hS hxB
     exact hS fun j hj => hx j hj hxB
   calc weigh m r h A = ‖cut hA h‖ₑ ^ r := weigh_apply hr h hA
-    _ = ‖cut hB (π h)‖ₑ ^ r := by rw [hcut', π.eNorm_map]
+    _ = ‖cut hB (π h)‖ₑ ^ r := by rw [hcut', π.enorm_map]
     _ = weigh m r (π h) B := (weigh_apply hr (π h) hB).symm
     _ ≤ weigh m r (π h) S := measure_mono_ae ((withDensity_absolutelyContinuous m _).ae_le hsub')
 
@@ -431,7 +431,7 @@ theorem map_ratio (hr : 0 < r) (h2 : r ≠ 2)
         filter_upwards [(Filter.eventually_all_finset J).2 fun j _ => a1 j] with x hx hS j hj
         exact (hx j hj).2 (hS j hj)
   · rw [Measure.map_apply m1 MeasurableSet.univ, Measure.map_apply m2 MeasurableSet.univ,
-      Set.preimage_univ, Set.preimage_univ, weigh_univ hr, weigh_univ hr, π.eNorm_map]
+      Set.preimage_univ, Set.preimage_univ, weigh_univ hr, weigh_univ hr, π.enorm_map]
 
 /-! ### Homogeneous functions -/
 
@@ -481,9 +481,9 @@ theorem lintegral_homogeneous_map [SigmaFinite m] (hr : 0 < r) (h2 : r ≠ 2)
   obtain ⟨h, hh⟩ := exists_ae_ne_zero (𝕜 := 𝕜) (m := m) hr
   have h3 : ∀ (a b : 𝕜) (v : ι → 𝕜), Φ (fun i => twist a b (v i)) = Φ v := fun a b v => by
     by_cases hb : b = RCLike.I * a
-    · exact congrArg Φ (funext fun i => by rw [twist, ite_eq_left hb])
+    · exact congrArg Φ (funext fun i => by rw [twist, if_pos hb])
     · have e : (fun i => twist a b (v i)) = fun i => conj (v i) :=
-        funext fun i => by rw [twist, ite_eq_right hb]
+        funext fun i => by rw [twist, if_neg hb]
       rw [e]
       exact hconj v
   have e1 := lintegral_eq_lintegral_weigh hΦ h f (measurable_ratio f h)

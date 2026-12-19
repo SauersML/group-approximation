@@ -57,7 +57,7 @@ theorem ae_eq_one_of_conj {Γ G K Z : Type*} [Group Γ] [Group G] [MeasurableSpa
     intro γ
     have hc : Measurable fun x : G => ι γ * x * (ι γ)⁻¹ :=
       (measurable_const.mul measurable_id).mul measurable_const
-    rw [hνdef, Measure.map_smul _ hc.aemeasurable, Measure.map_map hc hE]
+    rw [hνdef, Measure.map_smul, Measure.map_map hc hE]
     congr 1
     refine Measure.ext fun S hS => ?_
     have hA : MeasurableSet (E ⁻¹' S) := hE hS
@@ -65,10 +65,10 @@ theorem ae_eq_one_of_conj {Γ G K Z : Type*} [Group Γ] [Group G] [MeasurableSpa
       Measure.restrict_apply (hc.comp hE hS), Measure.restrict_apply hA]
     have e : ((fun x => ι γ * x * (ι γ)⁻¹) ∘ E) ⁻¹' S =ᵐ[M] t γ ⁻¹' (E ⁻¹' S) := by
       filter_upwards [hEt γ] with z hz
-      change (ι γ * E z * (ι γ)⁻¹ ∈ S) ↔ (E (t γ z) ∈ S)
+      change (ι γ * E z * (ι γ)⁻¹ ∈ S) = (E (t γ z) ∈ S)
       rw [hz]
     calc M (((fun x => ι γ * x * (ι γ)⁻¹) ∘ E) ⁻¹' S ∩ W) = M (t γ ⁻¹' (E ⁻¹' S) ∩ W) :=
-          measure_congr (e.inter Filter.EventuallyEqSet.rfl)
+          measure_congr (e.inter Filter.EventuallyEq.rfl)
       _ = M (t γ ⁻¹' (E ⁻¹' S) ∩ t γ ⁻¹' W) := by
           refine measure_inter_domain_eq hK hW ((ht γ).measurable hW) hWd ?_
             ((ht γ).measurable hA) fun k => ?_

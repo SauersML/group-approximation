@@ -69,7 +69,7 @@ theorem point_inv (u : Turn) : point u⁻¹ = conj (point u) := Circle.coe_inv_e
 
 theorem norm_point (u : Turn) : ‖point u‖ = 1 := Circle.norm_coe u
 
-theorem continuous_point : Continuous point := continuous_subtypeVal
+theorem continuous_point : Continuous point := continuous_subtype_val
 
 /-- Every complex number is a point of the circle times its absolute value. -/
 theorem exists_turn (w : ℂ) : ∃ e : Turn, point e * (‖w‖ : ℂ) = w :=
@@ -93,7 +93,7 @@ noncomputable def turnConst (r : ℝ) : ℝ≥0∞ := ∫⁻ u, ‖(point u).re�
 theorem turnConst_ne_top {r : ℝ} (hr : 0 < r) : turnConst r ≠ ∞ := by
   have h1 : ∀ u : Turn, ‖(point u).re‖ₑ ^ r ≤ 1 := fun u => by
     have h2 : ‖(point u).re‖ₑ ≤ 1 := by
-      rw [Real.eNorm_eq_ofReal_abs]
+      rw [Real.enorm_eq_ofReal_abs]
       exact ENNReal.ofReal_le_one.2 ((Complex.abs_re_le_norm _).trans_eq (norm_point u))
     exact (ENNReal.rpow_le_rpow h2 hr.le).trans_eq (ENNReal.one_rpow r)
   have h3 : turnConst r ≤ ∫⁻ _, 1 ∂turn := lintegral_mono h1
@@ -116,9 +116,9 @@ theorem lintegral_re_mul {r : ℝ} (hr : 0 < r) (w : ℂ) :
     fun u => by
       have h2 := re_turn u e ‖w‖ 1
       rw [mul_one, mul_one, he] at h2
-      rw [h2, eNorm_mul, ENNReal.mul_rpow_of_nonneg _ _ hr.le, eNorm_norm]
+      rw [h2, enorm_mul, ENNReal.mul_rpow_of_nonneg _ _ hr.le, enorm_norm]
   refine (lintegral_congr h1).trans ?_
-  refine (lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg hr.le eNorm_ne_top)).trans ?_
+  refine (lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg hr.le enorm_ne_top)).trans ?_
   exact congrArg (fun c => ‖w‖ₑ ^ r * c)
     (lintegral_mul_left_eq_self (fun u : Turn => ‖(point u).re‖ₑ ^ r) e)
 
@@ -148,7 +148,7 @@ theorem memLp_spread (hr : 0 < r) (f : Lp ℂ (ENNReal.ofReal r) m) :
   rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (ofReal_ne_zero' hr) ENNReal.ofReal_ne_top,
     ENNReal.toReal_ofReal hr.le, lintegral_spread hr]
   exact ENNReal.mul_lt_top (turnConst_ne_top hr).lt_top
-    (ENNReal.rpow_lt_top_of_nonneg hr.le eNorm_ne_top)
+    (ENNReal.rpow_lt_top_of_nonneg hr.le enorm_ne_top)
 
 /-- The function `(x, u) ↦ Re (u f(x))` in the real space `L ^ r` of the product. -/
 noncomputable def lift (hr : 0 < r) (f : Lp ℂ (ENNReal.ofReal r) m) :
@@ -166,7 +166,7 @@ theorem enorm_lift (hr : 0 < r) (f : Lp ℂ (ENNReal.ofReal r) m) :
 
 theorem lift_zero (hr : 0 < r) : lift hr (0 : Lp ℂ (ENNReal.ofReal r) m) = 0 := by
   have h := enorm_lift hr (0 : Lp ℂ (ENNReal.ofReal r) m)
-  rw [eNorm_zero, ENNReal.zero_rpow_of_pos hr, mul_zero] at h
+  rw [enorm_zero, ENNReal.zero_rpow_of_pos hr, mul_zero] at h
   exact enorm_eq_zero.1 ((ENNReal.rpow_eq_zero_iff_of_pos hr).1 h)
 
 end Lift
@@ -195,13 +195,13 @@ theorem mean_mul {r : ℝ} (hr : 0 < r) {G : Path Γ → ℝ≥0∞} (hG : Measu
   obtain ⟨e, he⟩ := exists_turn s
   have h1 : ∀ u : Turn, theta r G (fun k => (point u * (s * v k)).re) =
       ‖s‖ₑ ^ r * theta r G (fun k => (point (e * u) * v k).re) := fun u => by
-    rw [← eNorm_norm s, ← theta_mul hr hG (norm_ne_zero_iff.2 hs)]
+    rw [← enorm_norm s, ← theta_mul hr hG (norm_ne_zero_iff.2 hs)]
     refine congrArg (theta r G) (funext fun k => ?_)
     have h2 := re_turn u e ‖s‖ (v k)
     rw [he] at h2
     exact h2
   refine (lintegral_congr h1).trans ?_
-  refine (lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg hr.le eNorm_ne_top)).trans ?_
+  refine (lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg hr.le enorm_ne_top)).trans ?_
   exact congrArg (fun c => ‖s‖ₑ ^ r * c)
     (lintegral_mul_left_eq_self (fun u : Turn => theta r G fun k => (point u * v k).re) e)
 

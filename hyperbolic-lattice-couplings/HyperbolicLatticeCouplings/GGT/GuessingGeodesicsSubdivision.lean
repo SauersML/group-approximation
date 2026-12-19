@@ -9,11 +9,12 @@ public import HyperbolicLatticeCouplings.GGT.GeodesicChainExists
 /-!
 # The subdivision half of Bowditch's criterion
 
-B. H. Bowditch's criterion for hyperbolicity: a family of paths, one for each pair
-of points, with two coarse conditions, forces the four-point condition.  This
-module begins its proof; `GGT/GuessingGeodesicsFourPoint.lean` ends it.
+`GGT/OsinLemma55GuessingGeodesics.lean` declares `GuessingGeodesics` --- a
+family of paths, one for each pair of points, with two coarse conditions, forces
+the four-point condition --- and derives Osin's Lemma 5.5 from it.  This module
+begins the proof of the criterion itself.
 
-`GuessingData` bundles the hypotheses, and
+`GuessingData` bundles the five clauses of that `Prop`, and
 `exists_chain_index_close` proves the first half of the argument: every vertex of
 the path joining two points of a geodesic chain is close to a vertex of the
 chain, at a constant growing with the *number of halvings* the interval allows.
@@ -22,9 +23,13 @@ chain, at a constant growing with the *number of halvings* the interval allows.
 
 The informal statement is "triangles are thin at scale `K log(perimeter)`", and
 the temptation is to write `Nat.log2` into it.  Nothing is gained: the induction
-consumes `b - a ≤ 2 ^ t` and produces `(t + 1) * K`, and a `t` for the
-perimeter is always at hand.  Carrying the exponent as a parameter keeps the
+consumes `b - a ≤ 2 ^ t` and produces `(t + 1) * K`, and every consumer knows a
+`t` for its own perimeter.  Carrying the exponent as a parameter keeps the
 statement free of a logarithm it would only have to rewrite away.
+
+The arithmetic gotcha is that `omega` does not know powers.  The halving step
+needs `2 ^ (t + 1) = 2 ^ t * 2` supplied first, after which `2 ^ t` is an atom
+and `omega` handles the midpoint bounds.
 
 ## Why the connectivity clause exists
 
@@ -63,7 +68,10 @@ variable {G : Type u} [Group G]
 
 A path for each ordered pair, from the first point to the second, with
 consecutive vertices one step apart, of bounded diameter when its endpoints are
-adjacent, and with the triangle condition. -/
+adjacent, and with the triangle condition.  These are the five clauses of
+`GuessingGeodesics` in `GGT/OsinLemma55GuessingGeodesics.lean`, in the same
+order; that `Prop` is not restated here, so that nothing downstream of it
+moves. -/
 structure GuessingData (S : Set G) (K : ℕ) where
   /-- The length of the path from `x` to `y`. -/
   len : G → G → ℕ

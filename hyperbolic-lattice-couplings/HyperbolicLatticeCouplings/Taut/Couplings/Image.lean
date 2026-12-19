@@ -125,7 +125,7 @@ theorem discrete_range (hfin : ∀ C : Set G, IsCompact C → {l : Λ | ρ l ∈
     rintro ⟨_, l, rfl⟩ hl
     exact ⟨l, hl, rfl⟩
   have h2 : {x : ρ.range | (x : G) ∈ C} ∈ 𝓝 (1 : ρ.range) :=
-    continuous_subtypeVal.continuousAt.preimage_mem_nhds hC1
+    continuous_subtype_val.continuousAt.preimage_mem_nhds hC1
   have h3 : ({x : ρ.range | (x : G) ∈ C} \ {1})ᶜ ∈ 𝓝 (1 : ρ.range) :=
     (h1.subset sdiff_subset).isClosed.isOpen_compl.mem_nhds fun h => h.2 rfl
   have h4 : ({1} : Set ρ.range) ∈ 𝓝 (1 : ρ.range) := by

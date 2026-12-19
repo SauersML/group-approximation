@@ -8,6 +8,8 @@ public import HyperbolicLatticeCouplings.Taut.Frame.MainTwo
 public import HyperbolicLatticeCouplings.Taut.Kazhdan.Main
 public import HyperbolicLatticeCouplings.Taut.Lattice.Example
 
+set_option autoImplicit false
+
 /-!
 # Lattices in `Sp(n,1)`, `2 ≤ n`: all couplings and all measure equivalent groups
 
@@ -22,8 +24,6 @@ nothing is left to assume. Let `H` be the quaternionic hyperbolic space of dimen
   lattice.
 * `isTaut`: the isometry group of `H` is taut.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

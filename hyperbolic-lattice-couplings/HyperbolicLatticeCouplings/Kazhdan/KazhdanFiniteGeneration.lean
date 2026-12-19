@@ -11,11 +11,14 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 /-!
 # Property `(T)` forces finite generation
 
-A Kazhdan pair `(Q, ε)` leaves no room for a proper subgroup of infinite index that contains `Q`:
-the point mass at the trivial coset in the real `ℓ²` space of the coset space is fixed by `Q`, so
-the pair produces a nonzero invariant vector, which is a nonzero constant on a transitive orbit and
-hence square-summable only over finitely many cosets. A finite transversal then completes `Q` to a
-finite generating set. The theorem is due to D. Kazhdan.
+A Kazhdan pair `(Q, ε)` leaves no room for a proper subgroup containing
+`Q` of infinite index: the point mass at the trivial coset in the real
+`ℓ²` space of the coset space is `Q`-fixed, so the pair produces a nonzero
+invariant vector, which is a nonzero constant on a transitive orbit and
+hence square-summable only over finitely many cosets.  A finite transversal
+then augments `Q` to a finite generating set.  This discharges the
+manuscript's repeated step “Kazhdan, hence finitely generated” without a
+separate hypothesis.
 -/
 
 @[expose] public section
@@ -225,7 +228,7 @@ as Mathlib's `Group.FG` proposition. -/
 theorem fg_of_hasKazhdanPropertyT
     (hT : HasKazhdanPropertyT.{u, u} G) : Group.FG G := by
   obtain ⟨S, _, _, hS⟩ := exists_symmetric_generating_finset G hT
-  exact Group.fg_iff.mpr ⟨S, hS, S.finite_toSet⟩
+  exact Group.fg_def.mpr ⟨S, hS⟩
 
 end KazhdanFiniteGeneration
 

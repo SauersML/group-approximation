@@ -6,14 +6,14 @@ module
 
 public import HyperbolicLatticeCouplings.Taut.Simplex.Profile
 
+set_option autoImplicit false
+
 /-!
 # Consequences of a transitive group of motions
 
 The function `cosh² d` is symmetric, `cosh d(x, z) ≤ 2 cosh d(x, y) cosh d(y, z)`, and it tends to
 infinity at the boundary of the ball. The derivatives of `profile` are carried along by the motions.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -22,8 +22,8 @@ open scoped RealInnerProductSpace ContDiff
 
 namespace HyperbolicLatticeCouplings.Lib.Taut.Simplex
 
-variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-  [NormedAddCommGroup W] [InnerProductSpace ℝ W] {P : Pairing V W}
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {P : Pairing V}
 
 namespace Pairing
 
@@ -33,16 +33,15 @@ theorem mul_inv_le_coshSq {x z : V} (hx : x ∈ ball (0 : V) 1) (hz : z ∈ ball
   have hx1 := one_sub_sq_pos hx
   have hz1 := one_sub_sq_pos hz
   rw [mem_ball_zero_iff] at hx hz
-  have h1 : 1 - ‖z‖ ≤ ‖P.one - P.form x z‖ := by
-    have h := norm_sub_norm_le P.one (P.form x z)
-    rw [P.norm_one] at h
-    have h2 : ‖x‖ * ‖z‖ ≤ ‖z‖ := mul_le_of_le_one_left (norm_nonneg z) hx.le
-    linarith [P.norm_le x z]
+  have h0 : ‖x‖ * ‖z‖ ≤ ‖z‖ := mul_le_of_le_one_left (norm_nonneg z) hx.le
+  have h1 : (1 - ‖z‖) ^ 2 ≤ 1 - 2 * ⟪x, z⟫ + P.absSq x z :=
+    (pow_le_pow_left₀ (sub_nonneg.2 hz.le) (by linarith) 2).trans
+      (P.one_sub_sq_le (h0.trans hz.le))
   have h2 : 1 ≤ (1 - ‖z‖ ^ 2)⁻¹ := by
     rw [one_le_inv₀ hz1]
     linarith [sq_nonneg ‖z‖]
   rw [coshSq, div_eq_mul_inv, mul_inv]
-  refine mul_le_mul (pow_le_pow_left₀ (by linarith) h1 2) ?_ (inv_nonneg.2 hx1.le) (sq_nonneg _)
+  refine mul_le_mul h1 ?_ (inv_nonneg.2 hx1.le) ((sq_nonneg _).trans h1)
   exact le_mul_of_one_le_right (inv_nonneg.2 hx1.le) h2
 
 theorem coshSq_le_four {x z : V} (hx : x ∈ ball (0 : V) 1) (hz : z ∈ ball (0 : V) 1) :
@@ -50,13 +49,13 @@ theorem coshSq_le_four {x z : V} (hx : x ∈ ball (0 : V) 1) (hz : z ∈ ball (0
   have hx1 := one_sub_sq_pos hx
   have hz1 := one_sub_sq_pos hz
   rw [mem_ball_zero_iff] at hx hz
-  have h1 : ‖P.one - P.form x z‖ ≤ 2 := by
-    have h := norm_sub_le P.one (P.form x z)
-    rw [P.norm_one] at h
-    have h2 : ‖x‖ * ‖z‖ ≤ 1 := mul_le_one₀ hx.le (norm_nonneg z) hz.le
-    linarith [P.norm_le x z]
-  have h3 : ‖P.one - P.form x z‖ ^ 2 ≤ 4 :=
-    (pow_le_pow_left₀ (norm_nonneg _) h1 2).trans (by norm_num)
+  have h3 : 1 - 2 * ⟪x, z⟫ + P.absSq x z ≤ 4 := by
+    have h := (abs_le.1 (abs_real_inner_le_norm x z)).1
+    have h1 : ‖x‖ * ‖z‖ ≤ 1 := mul_le_one₀ hx.le (norm_nonneg z) hz.le
+    have h2 : ‖x‖ ^ 2 * ‖z‖ ^ 2 ≤ 1 := by
+      rw [← mul_pow]
+      exact pow_le_one₀ (mul_nonneg (norm_nonneg x) (norm_nonneg z)) h1
+    linarith [P.absSq_le x z]
   rw [coshSq, div_eq_mul_inv, mul_inv, coshSq_zero_right, coshSq_zero_left]
   exact mul_le_mul_of_nonneg_right h3 (mul_nonneg (inv_nonneg.2 hx1.le) (inv_nonneg.2 hz1.le))
 

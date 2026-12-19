@@ -129,7 +129,7 @@ theorem mix_prob {Ψ : B → B} (hΨ : Measurable Ψ) (p : ℝ × E × E) :
   haveI := 𝓗.prob p.2.1
   haveI := 𝓗.prob p.2.2
   haveI : IsProbabilityMeasure ((𝓗.ν p.2.2).map Ψ) :=
-    inferInstance
+    Measure.isProbabilityMeasure_map hΨ.aemeasurable
   constructor
   rw [mix, Measure.add_apply, Measure.smul_apply, Measure.smul_apply, measure_univ, measure_univ,
     smul_eq_mul, smul_eq_mul, mul_one, mul_one, ← ENNReal.ofReal_add (sq_nonneg _) (sq_nonneg _),
@@ -154,7 +154,7 @@ theorem integral_mix {Ψ : B → B} (hΨ : Measurable Ψ) (p : ℝ × E × E) {f
   haveI := 𝓗.prob p.2.1
   haveI := 𝓗.prob p.2.2
   haveI : IsProbabilityMeasure ((𝓗.ν p.2.2).map Ψ) :=
-    inferInstance
+    Measure.isProbabilityMeasure_map hΨ.aemeasurable
   have h1 : Integrable f (𝓗.ν p.2.1) := integrable_of_bounded hf hC
   have h2 : Integrable f ((𝓗.ν p.2.2).map Ψ) := integrable_of_bounded hf hC
   rw [mix, integral_add_measure (h1.smul_measure ENNReal.ofReal_ne_top)

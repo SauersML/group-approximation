@@ -69,14 +69,14 @@ theorem exists_domain_of_discrete [SecondCountableTopology G] [Countable K] {j :
     intro g
     have h1 : IsOpen {x : G | x⁻¹ * g ∈ V} := hV.preimage (continuous_inv.mul continuous_const)
     have h2 : g ∈ {x : G | x⁻¹ * g ∈ V} := by
-      rw [mem_ofPred_eq, inv_mul_cancel]
+      rw [mem_setOf_eq, inv_mul_cancel]
       exact hV1
     exact (TopologicalSpace.denseRange_denseSeq G).exists_mem_open h1 ⟨g, h2⟩
   let D : Set G := ⋃ n : ℕ, {x | (s n)⁻¹ * x ∈ V} ∩
     ⋂ i : ℕ, ⋂ _ : i < n, ⋂ k : K, {x | (s i)⁻¹ * (x * j k) ∈ V}ᶜ
   have hD : ∀ x, x ∈ D ↔ ∃ n, (s n)⁻¹ * x ∈ V ∧ ∀ i < n, ∀ k : K, (s i)⁻¹ * (x * j k) ∉ V := by
     intro x
-    simp only [D, mem_iUnion, mem_inter_iff, mem_iInter, mem_ofPred_eq, mem_compl_iff]
+    simp only [D, mem_iUnion, mem_inter_iff, mem_iInter, mem_setOf_eq, mem_compl_iff]
   have hm1 : ∀ n, MeasurableSet {x : G | (s n)⁻¹ * x ∈ V} := fun n =>
     (hV.preimage (continuous_const.mul continuous_id)).measurableSet
   have hm2 : ∀ (n : ℕ) (k : K), MeasurableSet {x : G | (s n)⁻¹ * (x * j k) ∈ V} := fun n k =>

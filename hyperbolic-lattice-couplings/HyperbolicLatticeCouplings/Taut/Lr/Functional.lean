@@ -14,6 +14,8 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 
+set_option autoImplicit false
+
 /-!
 # The derivative of an integral along a curve in `L ^ r`
 
@@ -23,8 +25,6 @@ Let `f` be a differentiable function on a normed space with `f 0 = 0` and
 `∫ f' (β t y) (k y)` at `t` (`IsGrowth.hasDerivAt_integral`). Along a line this is dominated
 convergence, and the integral of `f` is a locally Lipschitz function on `L ^ r`.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

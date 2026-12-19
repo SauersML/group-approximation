@@ -50,20 +50,15 @@ theorem exists_boundaryMap {Γ₁ Γ₂ Ω B C H : Type*} [Group Γ₁] [Group �
   letI : MulAction (Γ₁ × Γ₂) B := MulAction.compHom B (MonoidHom.fst Γ₁ Γ₂)
   letI : MulAction (Γ₁ × Γ₂) C := MulAction.compHom C (MonoidHom.snd Γ₁ Γ₂)
   letI : MulAction (Γ₁ × Γ₂) H := MulAction.compHom H (MonoidHom.snd Γ₁ Γ₂)
-  haveI : MeasurableConstSMul (Γ₁ × Γ₂) Ω :=
-    ⟨fun l => (measurable_const_smul l.1 : Measurable fun ω : Ω => l.1 • ω).comp
-      (measurable_const_smul l.2 : Measurable fun ω : Ω => l.2 • ω)⟩
-  haveI : MeasurableConstSMul (Γ₁ × Γ₂) B :=
-    ⟨fun l => (measurable_const_smul l.1 : Measurable fun b : B => l.1 • b)⟩
   haveI : MeasurableConstSMul (Γ₁ × Γ₂) C :=
     ⟨fun l => (measurable_const_smul l.2 : Measurable fun c : C => l.2 • c)⟩
   haveI : IsIsometricSMul (Γ₁ × Γ₂) H :=
     ⟨fun l => (isometry_smul H l.2 : Isometry fun z : H => l.2 • z)⟩
-  have hmq : ∀ l : Γ₁ × Γ₂, QuasiMeasurePreserving (fun ω : Ω => l • ω) m m := fun l =>
+  have hmq : ∀ l : Γ₁ × Γ₂, Measure.QuasiMeasurePreserving (fun ω : Ω => l • ω) m m := fun l =>
     ((measurePreserving_smul l.1 m).comp
       (measurePreserving_smul l.2 m)).quasiMeasurePreserving
-  have hνq : ∀ l : Γ₁ × Γ₂, QuasiMeasurePreserving (fun b : B => l • b) ν ν := fun l =>
-    ⟨(measurable_const_smul l.1 : Measurable fun b : B => l.1 • b).aemeasurable, hν l.1⟩
+  have hνq : ∀ l : Γ₁ × Γ₂, Measure.QuasiMeasurePreserving (fun b : B => l • b) ν ν := fun l =>
+    ⟨(measurable_const_smul l.1 : Measurable fun b : B => l.1 • b), hν l.1⟩
   have herg' : PairErgodic (Γ₁ × Γ₂) m ν := fun s hs hsinv =>
     herg s hs fun g h ω b b' => hsinv (g, h) ω b b'
   have hno : NoFamily (Γ₁ × Γ₂) C m := by

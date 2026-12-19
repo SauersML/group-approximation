@@ -24,8 +24,10 @@ Let `Γ` be a torsion-free cocompact lattice in `Sp(n,1)`, `n ≥ 2`, that has K
   exactly one equivariant map to it, up to null sets.
 
 Property (T) of `Γ` is a hypothesis in this file. It always holds, because `Sp(n,1)` has it (B. Kostant)
-and lattices inherit it (D. Kazhdan); it is proved in `Taut/Kazhdan/Main.lean`, and the theorems without
-this hypothesis are in `Taut/Frame/Quaternionic.lean`.
+and lattices inherit it (D. Kazhdan). This is proved in `Taut/Kazhdan/Main`, and `Frame/Quaternionic`
+has `theoremTwo`, `allGroups` and `isTaut` with nothing assumed. There they are called
+`isGivenByIsometries`, `measureEquivalent_lattice` and `isTaut`. No other theorem of the literature is a
+hypothesis.
 The way from `theoremTwo` to `allGroups` is Theorem 2.1 of U. Bader, A. Furman and R. Sauer
 (arXiv:1006.5193).
 -/

@@ -304,8 +304,7 @@ theorem log_sub_le (y z : V K n) : Real.log (1 + ‖z‖ ^ 2) - Real.log (1 + �
     linarith
   have h5 : 1 + ‖z‖ ^ 2 ≤ (1 + ‖y‖ ^ 2) * Real.exp (2 * d) := by
     have h6 := pow_le_pow_left₀ (Real.sqrt_nonneg _) h1 2
-    rwa [mul_pow, Real.sq_sqrt hz.le, Real.sq_sqrt hy.le, ← Real.exp_natCast_mul,
-      Nat.cast_ofNat] at h6
+    rwa [mul_pow, Real.sq_sqrt hz.le, Real.sq_sqrt hy.le, ← Real.exp_nat_mul, Nat.cast_ofNat] at h6
   have h7 := Real.log_le_log hz h5
   rw [Real.log_mul hy.ne' (Real.exp_ne_zero _), Real.log_exp] at h7
   linarith

@@ -12,17 +12,21 @@ public import Mathlib.MeasureTheory.Function.L2Space
 /-!
 # Every isometric action of these lattices on `L ^ r` has a fixed point
 
-Let `Γ` be a discrete subgroup with compact quotient of `Sp(n,1)`, `2 ≤ n`. Let it act by
-isometries on the real or the complex space `L ^ r` of a sigma-finite measure space. Nothing else
-is asked of the action: it need not be linear, in the complex case its linear part need not be
-complex linear, and it may rescale the measure of the
-space. Then it has a fixed point for `2 ≤ r < rStar n` (`exists_fixed_point_quaternion`,
-`exists_fixed_point_quaternion_complex`), where
+Let `Γ` be a discrete subgroup with compact quotient of `Sp(n,1)`, `2 ≤ n`, or of the isometry group
+of the Cayley hyperbolic plane. Let it act by isometries on the real or the complex space `L ^ r` of
+a sigma-finite measure space. Nothing else is asked of the action: it need not be linear, in the
+complex case its linear part need not be complex linear, and it may rescale the measure of the
+space. Then it has a fixed point
+
+* for `2 ≤ r < rStar n` in the case of `Sp(n,1)` (`exists_fixed_point_quaternion`,
+  `exists_fixed_point_quaternion_complex`), where
   `rStar n = 2 + 2 ((4 n - 1) (n + 1) + (2 n + 1) √((n + 1) (5 n + 1))) / (n + 2)²`; this is
-  `(37 + 5 √33) / 8`, about `8.2`, for `n = 2`, and `10` for `n = 3`.
+  `(37 + 5 √33) / 8`, about `8.2`, for `n = 2`, and `10` for `n = 3`;
+* for `2 ≤ r < (26 + 4 √33) / 3`, about `16.3`, in the case of the Cayley hyperbolic plane
+  (`exists_fixed_point_cayley`, `exists_fixed_point_cayley_complex`).
 
 For `1 ≤ r < 2` the theorem here is that the orbit of `0` is bounded, and so is every other orbit
-(`exists_bound_quaternion`, `exists_bound_quaternion_complex`). That bounded
+(`exists_bound_quaternion`, `exists_bound_cayley`, and the same names with `_complex`). That bounded
 orbits give a fixed point is known for these `r` as well (U. Bader, A. Furman, T. Gelander and N.
 Monod 2007 for `1 < r`, U. Bader, T. Gelander and N. Monod 2012 for `r = 1`), but it is not in this
 file.
@@ -34,8 +38,8 @@ from all isometric actions to those. Their theorem is for complex `L ^ p` of a s
 space and complex linear parts. The proof here follows their idea and also covers real spaces, every
 sigma-finite space, and linear parts that are only real linear.
 
-*What is not stated.* Lattices without compact quotient, and the group `Sp(n,1)` itself. The
-exponent `r = rStar n` and larger ones.
+*What is not stated.* Lattices without compact quotient, and the groups `Sp(n,1)` and `CayleyIsom`
+themselves. The exponent `r = rStar n` (for the plane `r = (26 + 4 √33) / 3`) and larger ones.
 Closed subspaces of `L ^ r`.
 -/
 
@@ -225,5 +229,67 @@ theorem exists_bound_quaternion_complex (hn : 2 ≤ n) (hd : DiscreteTopology Γ
     (two_lt_rStar hn) hr h2 hrn ρ
 
 end Quaternion
+
+/-! ### The Cayley hyperbolic plane -/
+
+section Cayley
+
+variable {Γ : Subgroup Plane.CayleyIsom} {X : Type} [MeasurableSpace X] {m : Measure X}
+  [SigmaFinite m] {r : ℝ} [Fact (1 ≤ ENNReal.ofReal r)]
+
+/-- **Every isometric action of a cocompact lattice of the Cayley hyperbolic plane on the real space
+`L ^ r` of a sigma-finite measure space has a fixed point**, if `2 ≤ r < (26 + 4 √33) / 3`. -/
+theorem exists_fixed_point_cayley (hd : DiscreteTopology Γ)
+    (hco : ∃ K : Set Plane.CayleyIsom, IsCompact K ∧ ∀ g, ∃ γ ∈ Γ, γ * g ∈ K) (hr : 2 ≤ r)
+    (hrn : r < (26 + 4 * √33) / 3)
+    (ρ : Γ →* (Lp ℝ (ENNReal.ofReal r) m ≃ᵢ Lp ℝ (ENNReal.ofReal r) m)) :
+    ∃ f, ∀ γ, ρ γ f = f := by
+  obtain ⟨μ, hμ⟩ : ∃ μ : Measure Plane.CayleyIsom, μ.IsHaarMeasure :=
+    ⟨Measure.haar, inferInstance⟩
+  haveI := countable_of_discrete hd
+  exact exists_fixed_point_of_range (fun q _ h1 h2 => Lr.hasFixedLp_cayley hd hco ℝ h1 h2)
+    (Kazhdan.hasKazhdanPropertyT_of_isLattice_cayleyIsom μ (Lr.isLattice_of_cocompact μ hd hco))
+    hr hrn ρ
+
+/-- **Every isometric action of a cocompact lattice of the Cayley hyperbolic plane on the complex
+space `L ^ r` of a sigma-finite measure space has a fixed point**, if `2 ≤ r < (26 + 4 √33) / 3`. -/
+theorem exists_fixed_point_cayley_complex (hd : DiscreteTopology Γ)
+    (hco : ∃ K : Set Plane.CayleyIsom, IsCompact K ∧ ∀ g, ∃ γ ∈ Γ, γ * g ∈ K) (hr : 2 ≤ r)
+    (hrn : r < (26 + 4 * √33) / 3)
+    (ρ : Γ →* (Lp ℂ (ENNReal.ofReal r) m ≃ᵢ Lp ℂ (ENNReal.ofReal r) m)) :
+    ∃ f, ∀ γ, ρ γ f = f := by
+  obtain ⟨μ, hμ⟩ : ∃ μ : Measure Plane.CayleyIsom, μ.IsHaarMeasure :=
+    ⟨Measure.haar, inferInstance⟩
+  haveI := countable_of_discrete hd
+  exact exists_fixed_point_of_range_complex (fun q _ h1 h2 => Lr.hasFixedLp_cayley hd hco ℝ h1 h2)
+    (Kazhdan.hasKazhdanPropertyT_of_isLattice_cayleyIsom μ (Lr.isLattice_of_cocompact μ hd hco))
+    hr hrn ρ
+
+/-- **Every isometric action of a cocompact lattice of the Cayley hyperbolic plane on the real space
+`L ^ r` of a sigma-finite measure space has bounded orbits**, if `1 ≤ r < (26 + 4 √33) / 3` and
+`r ≠ 2`. The bound is for the orbit of `0`; an orbit of `f` stays within `‖f‖` of it. -/
+theorem exists_bound_cayley (hd : DiscreteTopology Γ)
+    (hco : ∃ K : Set Plane.CayleyIsom, IsCompact K ∧ ∀ g, ∃ γ ∈ Γ, γ * g ∈ K) (hr : 1 ≤ r)
+    (h2 : r ≠ 2) (hrn : r < (26 + 4 * √33) / 3)
+    (ρ : Γ →* (Lp ℝ (ENNReal.ofReal r) m ≃ᵢ Lp ℝ (ENNReal.ofReal r) m)) :
+    ∃ M : ℝ, ∀ γ, ‖ρ γ 0‖ ≤ M := by
+  haveI := countable_of_discrete hd
+  have hR : (2 : ℝ) < (26 + 4 * √33) / 3 := by linarith [Real.sqrt_nonneg (33 : ℝ)]
+  exact exists_bound_of_range (fun q _ h1 h2 => Lr.hasFixedLp_cayley hd hco ℝ h1 h2) hR hr h2 hrn ρ
+
+/-- **Every isometric action of a cocompact lattice of the Cayley hyperbolic plane on the complex
+space `L ^ r` of a sigma-finite measure space has bounded orbits**, if `1 ≤ r < (26 + 4 √33) / 3`
+and `r ≠ 2`. The bound is for the orbit of `0`; an orbit of `f` stays within `‖f‖` of it. -/
+theorem exists_bound_cayley_complex (hd : DiscreteTopology Γ)
+    (hco : ∃ K : Set Plane.CayleyIsom, IsCompact K ∧ ∀ g, ∃ γ ∈ Γ, γ * g ∈ K) (hr : 1 ≤ r)
+    (h2 : r ≠ 2) (hrn : r < (26 + 4 * √33) / 3)
+    (ρ : Γ →* (Lp ℂ (ENNReal.ofReal r) m ≃ᵢ Lp ℂ (ENNReal.ofReal r) m)) :
+    ∃ M : ℝ, ∀ γ, ‖ρ γ 0‖ ≤ M := by
+  haveI := countable_of_discrete hd
+  have hR : (2 : ℝ) < (26 + 4 * √33) / 3 := by linarith [Real.sqrt_nonneg (33 : ℝ)]
+  exact exists_bound_of_range_complex (fun q _ h1 h2 => Lr.hasFixedLp_cayley hd hco ℝ h1 h2) hR
+    hr h2 hrn ρ
+
+end Cayley
 
 end HyperbolicLatticeCouplings.Lib.Taut.Isometries

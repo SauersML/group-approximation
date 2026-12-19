@@ -7,6 +7,8 @@ module
 public import HyperbolicLatticeCouplings.Taut.Kazhdan.Induce
 public import HyperbolicLatticeCouplings.Taut.Lattice.Statement
 
+set_option autoImplicit false
+
 /-!
 # Discrete subgroups with compact quotient
 
@@ -15,8 +17,6 @@ multiplication from the left. This action is free, properly discontinuous and co
 (`isUniformAction_of_cocompact`), and `Γ` is a lattice (`isLattice_of_cocompact`). It is not assumed
 that `Γ` has no torsion. This is standard.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

@@ -6,6 +6,8 @@ module
 
 public import HyperbolicLatticeCouplings.Taut.Area.Family
 
+set_option autoImplicit false
+
 /-!
 # The area formula with multiplicity and with signs
 
@@ -14,8 +16,6 @@ parameter is changed on a null set of parameters, and one map is seen as a famil
 `CriticalValuesNull`, `CountMeasurable` and `SignedCountMeasurable` are proved in `Null.lean`,
 `Count.lean` and `Family.lean`.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -40,12 +40,12 @@ theorem exists_locallyLipschitzOn {P : Measure Ω} {U : Set E} {Q : Ω → E →
   refine ⟨fun ω y => if ω ∈ t then 0 else Q ω y, .ite (measurable_fst ht) measurable_const hm,
     fun ω => ?_, ?_⟩
   · by_cases hω : ω ∈ t
-    · simp only [ite_eq_left hω]
+    · simp only [if_pos hω]
       exact (LocallyLipschitz.const (0 : E)).locallyLipschitzOn
-    · simp only [ite_eq_right hω]
+    · simp only [if_neg hω]
       exact by_contra fun h => hω (hst h)
   · filter_upwards [compl_mem_ae_iff.2 ht0] with ω hω
-    exact funext fun y => ite_eq_right hω
+    exact funext fun y => if_neg hω
 
 variable [StandardBorelSpace Ω] [FiniteDimensional ℝ E] [BorelSpace E] (P : Measure Ω)
   (μ : Measure E)

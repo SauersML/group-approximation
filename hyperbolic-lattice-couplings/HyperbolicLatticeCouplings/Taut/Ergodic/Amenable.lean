@@ -48,7 +48,7 @@ theorem exists_equivariant_map {Γ Ω Z : Type*} [Group Γ] [Countable Γ] [MulA
   have hP : MeasurableSet P := by
     have h1 : P = ⋂ h : Γ, ⋂ h' : Γ, {ω | h • ω ∈ Y₀ → h' • ω ∈ Y₀ → h = h'} := by
       ext ω
-      simp only [P, mem_ofPred_eq, mem_iInter]
+      simp only [P, mem_setOf_eq, mem_iInter]
     rw [h1]
     refine MeasurableSet.iInter fun h ↦ MeasurableSet.iInter fun h' ↦ ?_
     by_cases e : h = h'
@@ -68,7 +68,7 @@ theorem exists_equivariant_map {Γ Ω Z : Type*} [Group Γ] [Countable Γ] [MulA
   refine ⟨ζ, hζ, ?_⟩
   have h1 : ∀ᵐ ω ∂m, ∀ h : Γ, h • ω ∈ Y₀ ↔ h • ω ∈ Y := ae_all_iff.2 fun h ↦
     (measurePreserving_smul h m).quasiMeasurePreserving.ae (p := fun ω ↦ (ω ∈ Y₀ ↔ ω ∈ Y))
-      (eventuallyEqSet_iff.1 hYY₀)
+      (eventuallyEq_set.1 hYY₀)
   have h2 : ∀ᵐ ω ∂m, ∀ h h' : Γ, h • ω ∈ Y → h' • ω ∈ Y → h = h' := by
     refine ae_all_iff.2 fun h ↦ ae_all_iff.2 fun h' ↦ ?_
     by_cases e : h = h'
@@ -102,8 +102,7 @@ theorem exists_kernel_map {X A Z : Type*} [MeasurableSpace X] [MeasurableSpace A
       funext fun x ↦ Measure.map_apply (h1 x) hs
     rw [h3]
     exact Kernel.measurable_kernel_prodMk_left (hf hs)
-  exact ⟨⟨_, h2⟩, ⟨fun x ↦
-    inferInstanceAs (IsProbabilityMeasure ((κ x).map fun a ↦ f (x, a)))⟩, fun _ ↦ rfl⟩
+  exact ⟨⟨_, h2⟩, ⟨fun x ↦ Measure.isProbabilityMeasure_map (h1 x).aemeasurable⟩, fun _ ↦ rfl⟩
 
 /-- The average of the weights along the ray to `b`, up to the time `n + 1`. -/
 theorem exists_average {Γ H B : Type*} [Group Γ] [Countable Γ] [MeasurableSpace Γ]
@@ -168,7 +167,7 @@ theorem amenabilityStatement : AmenabilityStatement := by
         ((measurable_const_smul h).comp measurable_fst)).prodMk ((hgB g).comp measurable_snd)
       measurable_invFun := ((measurable_const_smul h⁻¹).comp
         ((measurable_const_smul g⁻¹).comp measurable_fst)).prodMk ((hgB g⁻¹).comp measurable_snd) }
-  have hSq : QuasiMeasurePreserving S (m.prod ν) (m.prod ν) :=
+  have hSq : Measure.QuasiMeasurePreserving S (m.prod ν) (m.prod ν) :=
     QuasiMeasurePreserving.prodMap ((measurePreserving_smul g m).comp
       (measurePreserving_smul h m)).quasiMeasurePreserving (hν g)
   have hSac : Measure.map S η ≪ η := (hSq.mono (toFinite_absolutelyContinuous (m.prod ν))

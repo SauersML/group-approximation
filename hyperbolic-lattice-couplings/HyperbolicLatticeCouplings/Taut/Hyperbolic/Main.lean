@@ -7,11 +7,11 @@ module
 public import HyperbolicLatticeCouplings.Taut.Frame.Two
 public import HyperbolicLatticeCouplings.Taut.Hyperbolic.Space
 
+set_option autoImplicit false
+
 /-!
 # The statement on hyperbolic groups that is used for lattices with property (T)
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

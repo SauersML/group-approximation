@@ -132,7 +132,7 @@ theorem measurable_rep (hm : ∀ g : L × Q, Measurable fun z : Z => g • z)
 theorem measurable_quotAct (hm : ∀ g : L × Q, Measurable fun z : Z => g • z)
     (hDm : MeasurableSet D) (l : L) :
     Measurable fun d : D => rep hD ((l, (1 : Q)) • (d : Z)) :=
-  (measurable_rep hD hm hDm).comp ((hm _).comp measurable_subtypeVal)
+  (measurable_rep hD hm hDm).comp ((hm _).comp measurable_subtype_coe)
 
 /-! ### The measure on the quotient -/
 
@@ -145,8 +145,8 @@ theorem map_quotAct (hM : ∀ g : L × Q, MeasurePreserving (fun z : Z => g • 
       M.comap ((↑) : D → Z) := by
   have hm : ∀ g : L × Q, Measurable fun z : Z => g • z := fun g => (hM g).measurable
   refine Measure.ext fun E hE => ?_
-  rw [Measure.map_apply (measurable_quotAct hD hm hDm l) hE, comap_subtypeVal_apply hDm,
-    comap_subtypeVal_apply hDm]
+  rw [Measure.map_apply (measurable_quotAct hD hm hDm l) hE, comap_subtype_coe_apply hDm,
+    comap_subtype_coe_apply hDm]
   have hR : MeasurableSet (rep hD ⁻¹' E) := measurable_rep hD hm hDm hE
   have h1 : ((↑) : D → Z) '' ((fun d : D => rep hD ((l, (1 : Q)) • (d : Z))) ⁻¹' E) =
       (fun z => (l, (1 : Q)) • z) ⁻¹' (rep hD ⁻¹' E) ∩ D := by
@@ -182,10 +182,10 @@ theorem map_quotAct (hM : ∀ g : L × Q, MeasurePreserving (fun z : Z => g • 
 /-- A set of full measure in the quotient has a preimage of full measure. -/
 theorem quasiMeasurePreserving_rep (hM : ∀ g : L × Q, MeasurePreserving (fun z : Z => g • z) M M)
     (hDm : MeasurableSet D) :
-    QuasiMeasurePreserving (rep hD) M (M.comap ((↑) : D → Z)) := by
+    Measure.QuasiMeasurePreserving (rep hD) M (M.comap ((↑) : D → Z)) := by
   have hm : ∀ g : L × Q, Measurable fun z : Z => g • z := fun g => (hM g).measurable
-  refine ⟨(measurable_rep hD hm hDm).aemeasurable, Measure.AbsolutelyContinuous.mk fun N hN h0 => ?_⟩
-  rw [comap_subtypeVal_apply hDm] at h0
+  refine ⟨measurable_rep hD hm hDm, Measure.AbsolutelyContinuous.mk fun N hN h0 => ?_⟩
+  rw [comap_subtype_coe_apply hDm] at h0
   rw [Measure.map_apply (measurable_rep hD hm hDm) hN]
   refine measure_mono_null (t := ⋃ q : Q, (fun z => ((1 : L), q) • z) ⁻¹' (((↑) : D → Z) '' N))
     (fun z hz => mem_iUnion.2 ⟨toDom hD z, rep hD z, hz, rfl⟩) (measure_iUnion_null fun q => ?_)
@@ -216,14 +216,14 @@ theorem exists_domain_quot {A : Type*} [Group A] (i : A →* L)
   · have h : {d : D | ∃ q : Q, ((1 : L), q) • (d : Z) ∈ W} =
         ⋃ q : Q, (fun d : D => ((1 : L), q) • (d : Z)) ⁻¹' W := by
       ext d
-      simp only [mem_ofPred_eq, mem_iUnion, mem_preimage]
+      simp only [mem_setOf_eq, mem_iUnion, mem_preimage]
     rw [h]
-    exact MeasurableSet.iUnion fun q => (hm _).comp measurable_subtypeVal hW
+    exact MeasurableSet.iUnion fun q => (hm _).comp measurable_subtype_coe hW
   · letI : MulAction Q Z := MulAction.compHom Z (MonoidHom.inr L Q)
     have h2 := measure_eq_tsum_domain (K := Q) (fun q => hM (1, q)) hW hDm
       (Filter.Eventually.of_forall hD)
     refine ne_top_of_le_ne_top hWfin ?_
-    rw [comap_subtypeVal_apply hDm, h2]
+    rw [comap_subtype_coe_apply hDm, h2]
     refine le_trans (measure_mono ?_) (measure_iUnion_le _)
     rintro _ ⟨d, ⟨q, hq⟩, rfl⟩
     exact mem_iUnion.2 ⟨q, hq, d.2⟩

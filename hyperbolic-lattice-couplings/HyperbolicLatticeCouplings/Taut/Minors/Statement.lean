@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Topology.Algebra.Module.Alternating.Topology
 
+set_option autoImplicit false
+
 /-!
 # Norms of minors: the statements
 
@@ -28,8 +30,6 @@ for all minors in orthonormal frames.
 bound is due to G. Besson, G. Courtois and S. Gallot, *Lemme de Schwarz réel et applications
 géométriques*, Acta Math. 183 (1999), 145-169.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

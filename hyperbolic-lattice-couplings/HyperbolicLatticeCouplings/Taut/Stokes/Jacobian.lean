@@ -76,7 +76,7 @@ theorem exists_small (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [Fin
   have hopen : IsOpen {B : E →L[ℝ] E | 0 < B.det} :=
     isOpen_lt continuous_const ContinuousLinearMap.continuous_det
   have hid : ContinuousLinearMap.id ℝ E ∈ {B : E →L[ℝ] E | 0 < B.det} := by
-    rw [Set.mem_ofPred_eq, ContinuousLinearMap.det, ContinuousLinearMap.coe_id, LinearMap.det_id]
+    rw [Set.mem_setOf_eq, ContinuousLinearMap.det, ContinuousLinearMap.coe_id, LinearMap.det_id]
     exact one_pos
   obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.1 hopen _ hid
   have hC : (0 : ℝ) < C + 1 := by positivity
@@ -87,7 +87,7 @@ theorem exists_small (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [Fin
     linarith
   constructor
   · refine NNReal.coe_lt_coe.1 ?_
-    rw [NNReal.coe_mul, coe_nnNorm, Real.norm_of_nonneg ht0.le, NNReal.coe_one]
+    rw [NNReal.coe_mul, coe_nnnorm, Real.norm_of_nonneg ht0.le, NNReal.coe_one]
     exact htC.trans_le (min_le_left _ _)
   · intro A hA
     have hmem : ContinuousLinearMap.id ℝ E + t • A ∈

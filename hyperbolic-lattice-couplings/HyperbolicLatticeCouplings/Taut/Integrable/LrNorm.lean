@@ -162,7 +162,8 @@ theorem lrNorm_add_le [IsFiniteMeasure μ] (hr : 1 ≤ r) (hε : 0 < ε) (hf : I
   have hg' := (hg.memLp μ (ENNReal.ofReal r)).eLpNorm_lt_top.ne
   rw [← ENNReal.toReal_add hf' hg']
   refine ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨hf', hg'⟩) ?_
-  exact eLpNorm_add_le (ENNReal.one_le_ofReal.2 hr)
+  exact eLpNorm_add_le hf.measurable.aestronglyMeasurable hg.measurable.aestronglyMeasurable
+    (ENNReal.one_le_ofReal.2 hr)
 
 theorem lrNorm_sum_le [IsFiniteMeasure μ] (hr : 1 ≤ r) (hε : 0 < ε) {ι : Type*} (s : Finset ι)
     {f : ι → X → ℝ} (hf : ∀ i ∈ s, IsBdd (f i)) :

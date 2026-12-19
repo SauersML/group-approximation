@@ -10,6 +10,9 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Module
 public import Mathlib.Tactic.Positivity
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # The second derivatives with a weight: the inequality at one point
 
@@ -39,9 +42,6 @@ part of `T` can be made symmetric with trace 0, and then its square is at most
 The formulas for `s = 0` are due to K. Corlette, N. Mok, Y.-T. Siu, S.-K. Yeung and P. Pansu, see
 the file `Gap`.
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 
@@ -347,16 +347,16 @@ theorem inner_diag (v : Val n F) (m : F) :
   · refine Finset.sum_congr rfl fun p _ => ?_
     rw [Finset.sum_eq_single p]
     · change ⟪_, if i = i then (if p = p then m else 0) else 0⟫ = _
-      rw [ite_eq_left rfl, ite_eq_left rfl]
+      rw [if_pos rfl, if_pos rfl]
     · intro r _ hr
       change ⟪_, if i = i then (if p = r then m else 0) else 0⟫ = _
-      rw [ite_eq_left rfl, ite_eq_right (Ne.symm hr), inner_zero_right]
+      rw [if_pos rfl, if_neg (Ne.symm hr), inner_zero_right]
     · intro hp
       exact absurd (Finset.mem_univ p) hp
   · intro j _ hj
     refine Finset.sum_eq_zero fun p _ => Finset.sum_eq_zero fun r _ => ?_
     change ⟪_, if i = j then (if p = r then m else 0) else 0⟫ = _
-    rw [ite_eq_right (Ne.symm hj), inner_zero_right]
+    rw [if_neg (Ne.symm hj), inner_zero_right]
   · intro hi
     exact absurd (Finset.mem_univ i) hi
 
@@ -367,7 +367,7 @@ theorem inner_diag_diag (m : F) : ⟪diag n m, diag n m⟫ = 4 * n * ‖m‖ ^ 2
   have h1 : ∑ i : Fin n, ∑ p : Fin 4, diag n m ((i, i), (p, p)) = (4 * n : ℝ) • m := by
     have h2 : ∀ (i : Fin n) (p : Fin 4), diag n m ((i, i), (p, p)) = m := fun i p => by
       change (if i = i then (if p = p then m else 0) else 0) = m
-      rw [ite_eq_left rfl, ite_eq_left rfl]
+      rw [if_pos rfl, if_pos rfl]
     simp only [h2, Finset.sum_const, Finset.card_univ, Fintype.card_fin]
     rw [smul_smul, ← Nat.cast_smul_eq_nsmul ℝ]
     congr 1

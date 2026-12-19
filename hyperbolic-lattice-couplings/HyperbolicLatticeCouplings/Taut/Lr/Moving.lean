@@ -9,6 +9,9 @@ public import HyperbolicLatticeCouplings.Kazhdan.KazhdanNearInvariantVector
 public import HyperbolicLatticeCouplings.Taut.Lr.Mazur
 public import HyperbolicLatticeCouplings.Taut.Lr.Weight
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # The part of `L ^ r` without invariant vectors
 
@@ -27,9 +30,6 @@ an invariant vector near it, and carry this one back. So there is an invariant `
 `pair w f = 0` gives `‖w‖ ≤ ‖w - f‖`. This argument is due to U. Bader, A. Furman, T. Gelander and
 N. Monod (2007). For the second statement, `γ ↦ pair w (a γ)` is a homomorphism to `ℝ`.
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 

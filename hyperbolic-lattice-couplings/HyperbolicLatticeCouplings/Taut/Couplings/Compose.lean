@@ -34,7 +34,7 @@ theorem StrictCoupling.comp {A B C : Type*} [Group A] [Group B] [Group C] [Count
       (M : Measure S) (r : Ω₁ × Ω₂ → S), IsCoupling A C M ∧
         (∀ (a : A) (c : C) (b : B) (ω₁ : Ω₁) (ω₂ : Ω₂),
           r ((a, b) • ω₁, (c, b) • ω₂) = (a, c) • r (ω₁, ω₂)) ∧
-        QuasiMeasurePreserving r (m₁.prod m₂) M := by
+        Measure.QuasiMeasurePreserving r (m₁.prod m₂) M := by
   haveI := h₁.sigmaFinite
   haveI := h₂.sigmaFinite
   letI act : MulAction ((A × C) × B) (Ω₁ × Ω₂) :=

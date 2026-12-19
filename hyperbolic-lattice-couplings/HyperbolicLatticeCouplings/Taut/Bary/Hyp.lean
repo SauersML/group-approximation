@@ -7,14 +7,14 @@ module
 public import HyperbolicLatticeCouplings.Taut.Bary.Model
 public import HyperbolicLatticeCouplings.Taut.Frame.Interface
 
+set_option autoImplicit false
+
 /-!
 # The barycentre on hyperbolic space, for the proof of Theorem 1
 
 `hypBarycentreExists` is `exists_barycentre` in the words of `Frame/Interface.lean`. The mathematics
 is due to G. Besson, G. Courtois and S. Gallot; see `Bary/Statement.lean`.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

@@ -8,6 +8,8 @@ public import HyperbolicLatticeCouplings.Taut.Frame.Interface
 public import HyperbolicLatticeCouplings.Taut.Model.Visual
 public import HyperbolicLatticeCouplings.Taut.Quotient.Motion
 
+set_option autoImplicit false
+
 /-!
 # A lattice acts by isometries that preserve the orientation and the volume
 
@@ -16,8 +18,6 @@ space, read in the chart `V K n`: the maps are differentiable, have Jacobian 1 i
 frames, preserve the volume, and carry visual measures to visual measures. The facts about a single
 motion are in `Quotient.Motion` and `Model.Visual`.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

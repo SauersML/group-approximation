@@ -195,7 +195,7 @@ theorem nearlyFixed_of_fixed (hfixed : FixedStatement.{u}) : NearlyFixedStatemen
         ⋃ s ∈ S, {x | 4 * τ' < 1 - k n (s • x) (γ (s • x)) (s * γ x)} := by
       intro x hx
       by_contra hcon2
-      simp only [Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop, not_exists, not_and,
+      simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop, not_exists, not_and,
         not_lt] at hcon2
       have hx' : τ * lam n < disp S (T : Set H) c (fun x => moved c (z n) (γ x) x) x := hx
       have h2 : disp S (T : Set H) c (fun x => moved c (z n) (γ x) x) x ≤ ⌊τ * lam n⌋₊ := by

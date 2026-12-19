@@ -89,7 +89,7 @@ theorem abs_tent_sub_le_min (t z : ℝ) : |tent (z + t) - tent z| ≤ min 1 |t| 
     rwa [add_sub_cancel_left] at h
 
 theorem enorm_rpow {q : ℝ} (hq : 0 ≤ q) (s : ℝ) : ‖s‖ₑ ^ q = ENNReal.ofReal (|s| ^ q) := by
-  rw [Real.eNorm_eq_ofReal_abs, ENNReal.ofReal_rpow_of_nonneg (abs_nonneg s) hq]
+  rw [Real.enorm_eq_ofReal_abs, ENNReal.ofReal_rpow_of_nonneg (abs_nonneg s) hq]
 
 /-- The integral over all places `z`. -/
 noncomputable def hinge (q t : ℝ) : ℝ≥0∞ := ∫⁻ z, ‖tent (z + t) - tent z‖ₑ ^ q
@@ -111,7 +111,7 @@ theorem measurable_hinge (q : ℝ) : Measurable (hinge q) :=
 
 theorem hinge_zero {q : ℝ} (hq : 0 < q) : hinge q 0 = 0 := by
   rw [hinge]
-  simp only [add_zero, sub_self, eNorm_zero, ENNReal.zero_rpow_of_pos hq, lintegral_zero]
+  simp only [add_zero, sub_self, enorm_zero, ENNReal.zero_rpow_of_pos hq, lintegral_zero]
 
 theorem hinge_le {q : ℝ} (hq : 0 < q) (t : ℝ) :
     hinge q t ≤ (ENNReal.ofReal 2 + ENNReal.ofReal 2) * ENNReal.ofReal (min 1 |t| ^ q) := by
@@ -132,7 +132,7 @@ theorem hinge_le {q : ℝ} (hq : 0 < q) (t : ℝ) :
         by_contra h
         have h3 := abs_lt.1 (not_le.1 h)
         exact hz (Or.inr ⟨by linarith [h3.1], by linarith [h3.2]⟩))
-      rw [indicator_of_notMem hz, h2, h4, sub_self, eNorm_zero, ENNReal.zero_rpow_of_pos hq]
+      rw [indicator_of_notMem hz, h2, h4, sub_self, enorm_zero, ENNReal.zero_rpow_of_pos hq]
   have h5 : volume (Icc (-1 : ℝ) 1 ∪ Icc (-1 - t) (1 - t)) ≤
       ENNReal.ofReal 2 + ENNReal.ofReal 2 := by
     refine (measure_union_le _ _).trans (le_of_eq ?_)
@@ -206,15 +206,15 @@ noncomputable def tentConst (r q : ℝ) : ℝ≥0∞ := ∫⁻ t, hinge q t ∂s
 theorem lintegral_tent_mul {r q : ℝ} (hr : 0 < r) (hq : 0 < q) (s : ℝ) :
     ∫⁻ t, hinge q (t * s) ∂scale r = ‖s‖ₑ ^ r * tentConst r q := by
   by_cases hs : s = 0
-  · simp only [hs, mul_zero, hinge_zero hq, lintegral_zero, eNorm_zero,
+  · simp only [hs, mul_zero, hinge_zero hq, lintegral_zero, enorm_zero,
       ENNReal.zero_rpow_of_pos hr, zero_mul]
   · simp only [mul_comm _ s]
     exact lintegral_scale_mul hr hs (measurable_hinge q)
 
 theorem lintegral_ofReal_lt_top {f : ℝ → ℝ} {S : Set ℝ} (h : IntegrableOn f S) :
     ∫⁻ t in S, ENNReal.ofReal (f t) < ∞ := by
-  refine (lintegral_mono fun t => ?_).trans_lt (hasFiniteIntegral_iff_eNorm.1 h.2)
-  rw [Real.eNorm_eq_ofReal_abs]
+  refine (lintegral_mono fun t => ?_).trans_lt (hasFiniteIntegral_iff_enorm.1 h.2)
+  rw [Real.enorm_eq_ofReal_abs]
   exact ENNReal.ofReal_le_ofReal (le_abs_self _)
 
 /-- A bound for the integrand on the right half of the line. -/
@@ -304,7 +304,7 @@ theorem hinge_ne_zero (q : ℝ) {t : ℝ} (ht : 2 < t) : hinge q t ≠ 0 := by
   rw [hinge] at h
   obtain ⟨z, hz, h1⟩ := exists_mem_Ioo (ae_eq_zero_of_lintegral (measurable_tent_sub_left q t) h)
     (by norm_num : (0 : ℝ) < 1 / 2)
-  exact (ENNReal.rpow_pos (enorm_pos.2 (tent_sub_ne_zero ht hz)) eNorm_ne_top).ne' h1
+  exact (ENNReal.rpow_pos (enorm_pos.2 (tent_sub_ne_zero ht hz)) enorm_ne_top).ne' h1
 
 theorem tentConst_ne_zero (r q : ℝ) : tentConst r q ≠ 0 := by
   intro h

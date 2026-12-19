@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Topology.Separation.Regular
 
+set_option autoImplicit false
+
 /-!
 # A smooth cut-off function whose translates sum to 1
 
@@ -16,8 +18,6 @@ Take a smooth function `ψ ≥ 0` with compact support that is positive on a com
 every orbit, and divide it by the sum of its translates. The sum is locally finite, because the
 action is properly discontinuous.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

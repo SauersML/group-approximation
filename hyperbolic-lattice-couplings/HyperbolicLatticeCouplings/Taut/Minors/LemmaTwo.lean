@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.InnerProductSpace.Rayleigh
 public import Mathlib.Analysis.InnerProductSpace.Trace
 
+set_option autoImplicit false
+
 /-!
 # The minors of the derivative of a barycentre map
 
@@ -25,8 +27,6 @@ at most `1/2`, because the trace is at most 1. So `|B v| ≤ c κ ^ (1/2) |v|` o
 For `k ≥ 3` a bound of this kind is due to G. Besson, G. Courtois and S. Gallot, *Lemme de Schwarz
 réel et applications géométriques*, Acta Math. 183 (1999), 145-169.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

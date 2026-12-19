@@ -42,7 +42,7 @@ theorem exists_measurable_choice {ι X : Type*} [Countable ι] [MeasurableSpace 
   refine ⟨γ, fun i => ?_, hγ2⟩
   have h1 : {x | γ x = i} = A i ∩ ⋂ j : ι, ⋂ _ : f j < f i, (A j)ᶜ := by
     ext x
-    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_compl_iff]
+    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_compl_iff]
     constructor
     · intro hx
       refine ⟨hx ▸ hγ2 x, fun j hj hxj => ?_⟩
@@ -155,7 +155,7 @@ theorem exists_height_bound (S : Finset G) {K r C₁ τ : ℝ} (hK : 0 ≤ K) (h
         (c - Finsupp.single 1 1)|} ∪ {x | σ₁ ^ 2 < |e x|} := by
       intro x hx
       by_contra hcon
-      simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_lt] at hcon
+      simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_lt] at hcon
       have h2 := (hk.isClose x).one_sub_form_le_of_small (hn x) hc hF.support hF.one h1σ₁ h2σ₁
         hcon.1 (he0 x) ((le_abs_self _).trans hcon.2)
       have h3 : θ < 1 - form (k x) c c := hx
@@ -410,7 +410,7 @@ theorem exists_rounding [Countable G] (S : Finset G) {K r C₁ τ : ℝ} (hK : 0
           {x | s • x ∈ {x | 2 * τ < |Q x|}} := by
       intro x hx
       by_contra hcon
-      simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_lt] at hcon
+      simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_lt] at hcon
       obtain ⟨⟨h2, h3⟩, h4⟩ := hcon
       have h7 : form (k (s • x)) (translate s c) (translate s c) = form (k x) c c :=
         form_translate (hk.equivariant x s) c c
@@ -445,7 +445,7 @@ theorem exists_rounding [Countable G] (S : Finset G) {K r C₁ τ : ℝ} (hK : 0
         {x | τ < 1 - form (k x) c c} ∪ {x | 2 * t < |Q x|} := by
       intro x hx
       by_contra hcon
-      simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_lt] at hcon
+      simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_lt] at hcon
       have h2 := (hk.isClose x).one_sub_le_of_centre_one hc hcon.1 (hγ' x)
       have h3 : |form (k x) (c - Finsupp.single 1 1) (c - Finsupp.single 1 1)| ≤ 2 * t := hcon.2
       have hx' : 2 * τ + t < 1 - k x 1 (γ x) := hx

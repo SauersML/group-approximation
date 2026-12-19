@@ -28,6 +28,12 @@ seed itself needing `N² + 3N < 4 · 2 ^ N`.
 the scale is `m` rather than the exponent.  The passage between them is
 Mathlib's `Nat.log`: `Nat.pow_log_le_self` puts `2 ^ log₂ m` below `m`, and
 `Nat.le_log_of_pow_le` turns the radius `2 ^ U` into the hypothesis `U ≤ log₂ m`.
+
+**A logarithm appears here and in no statement of the build.**  The convention
+of `GGT/GuessingGeodesicsSubdivision.lean` --- carry the exponent, never
+`Nat.log2` --- is about what the subdivision bound says; inside a proof
+`Nat.log` is simply the cheapest way to name a near-minimal exponent, and the
+alternative, a `Nat.find` on minimality, costs more and reads worse.
 -/
 
 @[expose] public section

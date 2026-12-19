@@ -7,12 +7,15 @@ module
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Data.Set.Card
-public import Mathlib.Basic.Sign.Basic
+public import Mathlib.Data.Sign.Basic
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.Topology.Algebra.Module.Determinant
+public import Mathlib.Basic.Sign.Basic
+
+set_option autoImplicit false
 
 /-!
 # The area formula with multiplicity and with signs: definitions and statements
@@ -33,8 +36,6 @@ The space is any finite-dimensional real normed space `E` with a Haar measure `Î
 excluded. The area formula for one map, without signs, is due to H. Federer (*Geometric measure
 theory*, 3.2.3). The theorem of Rademacher and the formula for injective maps are in Mathlib.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

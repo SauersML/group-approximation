@@ -9,9 +9,9 @@ public import Mathlib.MeasureTheory.Integral.PeakFunction
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
-public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
 # The surface measure of the sphere as a limit of measures on the ball
@@ -170,7 +170,7 @@ theorem integral_ball_eq [Nontrivial E] {H : E → ℝ} (hH : IntegrableOn H (ba
       integral_subtype_comap measurableSet_Ioi fun a => Real.toNNReal (a ^ (dim E - 1)) • F a]
     · refine setIntegral_congr_fun measurableSet_Ioi fun r hr => ?_
       rw [NNReal.smul_def, Real.coe_toNNReal _ (pow_nonneg (le_of_lt hr) _), smul_eq_mul]
-    · exact (measurable_subtypeVal.pow_const _).real_toNNReal
+    · exact (measurable_subtype_coe.pow_const _).real_toNNReal
   rw [h2]
   refine (h3 fun r => ∫ ξ, H' (r • (ξ : E)) ∂sph E).trans ?_
   have h4 : ∀ r ∈ Ioo (0 : ℝ) 1, r ^ (dim E - 1) * ∫ ξ, H' (r • (ξ : E)) ∂sph E =
@@ -342,7 +342,7 @@ theorem integral_sph_inner_sq (hN : 2 ≤ dim E) (v : E) :
       simp only [h5, integral_const, smul_eq_mul, mul_one]
     · intro i _
       have h7 : Continuous fun ξ : sphere (0 : E) 1 => ⟪(ξ : E), b i⟫ ^ 2 :=
-        (hc (b i)).comp continuous_subtypeVal
+        (hc (b i)).comp continuous_subtype_val
       exact h7.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have h5 : ∑ _i : Fin (dim E), ∫ ξ, ⟪(ξ : E), v⟫ ^ 2 ∂sph E =
       ‖v‖ ^ 2 * (sph E).real univ := by

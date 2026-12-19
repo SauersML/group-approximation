@@ -10,6 +10,8 @@ public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 public import Mathlib.Topology.Instances.Matrix
 
+set_option autoImplicit false
+
 /-!
 # The group of the hyperbolic form acts properly, and what follows for lattices
 
@@ -18,8 +20,6 @@ cosine of the distance by which `g` moves the centre. So the elements that move 
 bounded distance form a compact set. A discrete subgroup contains only finitely many of them; if it
 has no torsion, the stabilizers, which are finite, are trivial.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -175,7 +175,7 @@ theorem isClosed_setOf_mem_hypGroup :
 
 omit [InnerProductSpace ℝ K] [IsHypScalar K] in
 theorem continuous_entry (i j : Fin (n + 1)) : Continuous fun g : hypGroup K n => g.1.1 i j :=
-  (Units.continuous_val.comp continuous_subtypeVal).matrix_elem i j
+  (Units.continuous_val.comp continuous_subtype_val).matrix_elem i j
 
 /-- The elements that move the centre by a bounded distance form a compact set. -/
 theorem isCompact_setOf_norm_entry_le (r : ℝ) :
@@ -230,7 +230,7 @@ theorem uniformActionOfLattice (K : Type*) [NormedDivisionRing K] [StarRing K]
       {g : Γ | ∃ y ∈ A, g • y ∈ B}.Finite := by
     intro A B hA hB
     obtain ⟨C, hC, hCg⟩ := exists_isCompact_of_smul_mem hA hB
-    have hcl : IsClosed (Γ : Set (hypGroup K n)) := Subgroup.isClosed_of_discreteTopology
+    have hcl : IsClosed (Γ : Set (hypGroup K n)) := Subgroup.isClosed_of_discrete
     have hfC := (hcl.isClosedEmbedding_subtypeVal.isCompact_preimage hC).finite_of_discrete
     exact hfC.subset fun g hg => hCg g.1 hg
   refine ⟨fun g => ?_, fun g y hgy => ?_, hfin, ?_⟩

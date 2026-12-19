@@ -8,11 +8,12 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Combinatorics.SimpleGraph.Paths
-public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Real.Basic
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # The exponential kernel of a hyperbolic metric is almost positive semidefinite
@@ -150,11 +151,11 @@ theorem sum_sum_mul_ite_eq_nonneg [Fintype ι] {κ : Type*} [DecidableEq κ] (f 
     intro i j
     rw [Finset.sum_eq_single (f i)]
     · by_cases h : f i = f j
-      · rw [ite_eq_left h, ite_eq_left rfl, ite_eq_left h.symm, mul_one]
+      · rw [if_pos h, if_pos rfl, if_pos h.symm, mul_one]
       · have h2 : ¬ f j = f i := fun h' => h h'.symm
-        rw [ite_eq_right h, ite_eq_right h2, mul_zero, mul_zero]
+        rw [if_neg h, if_neg h2, mul_zero, mul_zero]
     · intro k _ hk
-      rw [ite_eq_right (Ne.symm hk), zero_mul]
+      rw [if_neg (Ne.symm hk), zero_mul]
     · intro h
       exact absurd (Finset.mem_image_of_mem f (Finset.mem_univ i)) h
   have h2 : ∑ i, ∑ j, b i * b j * (if f i = f j then (1 : ℝ) else 0) =
@@ -194,8 +195,8 @@ theorem ballKernel_comm (o : ι) (m : ℕ) (i j : ι) :
     ballKernel ρ o m i j = ballKernel ρ o m j i := by
   unfold ballKernel
   by_cases h : SameBall ρ o m i j
-  · rw [ite_eq_left h, ite_eq_left (sameBall_symm h)]
-  · rw [ite_eq_right h, ite_eq_right fun h' => h (sameBall_symm h')]
+  · rw [if_pos h, if_pos (sameBall_symm h)]
+  · rw [if_neg h, if_neg fun h' => h (sameBall_symm h')]
 
 theorem sum_sum_ballKernel_nonneg (o : ι) (m : ℕ) (b : ι → ℝ) :
     0 ≤ ∑ i, ∑ j, b i * b j * ballKernel ρ o m i j := by
@@ -210,15 +211,14 @@ theorem sum_sum_ballKernel_nonneg (o : ι) (m : ℕ) (b : ι → ℝ) :
     · by_cases hj : m ≤ gromov ρ o j j
       · by_cases hr : (levelGraph ρ o m).Reachable i j
         · have h2 : SameBall ρ o m i j := ⟨⟨hi, hj⟩, hr⟩
-          simp only [ballKernel, b', ite_eq_left h2, ite_eq_left hi, ite_eq_left hj,
-            ite_eq_left (hf.2 hr)]
+          simp only [ballKernel, b', if_pos h2, if_pos hi, if_pos hj, if_pos (hf.2 hr)]
         · have h2 : ¬ SameBall ρ o m i j := fun h => hr h.2
           have h3 : ¬ f i = f j := fun h => hr (hf.1 h)
-          simp only [ballKernel, ite_eq_right h2, ite_eq_right h3, mul_zero]
+          simp only [ballKernel, if_neg h2, if_neg h3, mul_zero]
       · have h2 : ¬ SameBall ρ o m i j := fun h => hj h.1.2
-        simp only [ballKernel, b', ite_eq_right h2, ite_eq_right hj, mul_zero, zero_mul]
+        simp only [ballKernel, b', if_neg h2, if_neg hj, mul_zero, zero_mul]
     · have h2 : ¬ SameBall ρ o m i j := fun h => hi h.1.1
-      simp only [ballKernel, b', ite_eq_right h2, ite_eq_right hi, mul_zero, zero_mul]
+      simp only [ballKernel, b', if_neg h2, if_neg hi, mul_zero, zero_mul]
   simp only [h1]
   exact sum_sum_mul_ite_eq_nonneg f b'
 
@@ -245,7 +245,7 @@ theorem le_levelSum (h : IsFourPointMetric ρ δ) (o : ι) {q : ℝ} (hq : 1 ≤
         refine Finset.sum_congr rfl fun m hm => ?_
         have h2 : SameBall ρ o (m + 1) i j :=
           sameBall_of_le h (Nat.succ_le_of_lt (Finset.mem_range.1 hm))
-        simp only [ballKernel, ite_eq_left h2, mul_one]
+        simp only [ballKernel, if_pos h2, mul_one]
     _ ≤ _ := by
         refine Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hle) fun m _ _ => ?_
         exact mul_nonneg (pow_succ_sub_nonneg hq m) (ballKernel_nonneg _ _ _ _)
@@ -264,8 +264,8 @@ theorem levelSum_le (h : IsFourPointMetric ρ δ) (o : ι) {q : ℝ} (hq : 1 ≤
         by_cases h2 : SameBall ρ o (m + 1) i j
         · have h3 : m ∈ Finset.range A :=
             Finset.mem_range.2 (Nat.lt_of_succ_le (le_gromov_of_sameBall h h2))
-          simp only [ballKernel, ite_eq_left h2, ite_eq_left h3, mul_one, le_refl]
-        · simp only [ballKernel, ite_eq_right h2, mul_zero]
+          simp only [ballKernel, if_pos h2, if_pos h3, mul_one, le_refl]
+        · simp only [ballKernel, if_neg h2, mul_zero]
           split_ifs
           · exact h0
           · exact le_rfl

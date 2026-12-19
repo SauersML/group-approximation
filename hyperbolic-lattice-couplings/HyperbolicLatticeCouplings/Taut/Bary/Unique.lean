@@ -7,6 +7,8 @@ module
 public import HyperbolicLatticeCouplings.Taut.Bary.Energy
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 
+set_option autoImplicit false
+
 /-!
 # The barycentre: existence, uniqueness, equivariance, strict convexity
 
@@ -14,8 +16,6 @@ A motion carries the mean of the Busemann functions of a measure to the mean for
 measure, up to a constant (`Motion.energy_map`). So every question about a critical point is a
 question about the centre.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -179,7 +179,7 @@ theorem isBar_unique (hL : L.Homogeneous) {μ : Measure (Boundary V)} [IsFiniteM
 theorem isBar_bar (L : Lines V) {μ : Measure (Boundary V)} [hfin : IsFiniteMeasure μ]
     (hμ : SmallAtoms μ) : L.IsBar μ (L.bar μ) := by
   have h : IsFiniteMeasure μ ∧ SmallAtoms μ ∧ ∃ q, L.IsBar μ q := ⟨hfin, hμ, L.exists_isBar hμ⟩
-  rw [bar, dite_eq_left h]
+  rw [bar, dif_pos h]
   exact h.2.2.choose_spec
 
 theorem bar_mem (L : Lines V) {μ : Measure (Boundary V)} [IsFiniteMeasure μ]

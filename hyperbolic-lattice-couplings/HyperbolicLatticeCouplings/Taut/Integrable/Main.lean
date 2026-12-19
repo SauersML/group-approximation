@@ -80,7 +80,7 @@ theorem measurableSet_goodSet {c : G → X → H} (hc : IsCocycle μ c) :
   have h1 : goodSet c = ⋂ h : G, ⋂ g : G, ⋂ k : G, {x | c (g * k) (h • x) =
       c g (k • h • x) * c k (h • x)} := by
     ext x
-    simp only [goodSet, Set.mem_ofPred_eq, Set.mem_iInter]
+    simp only [goodSet, Set.mem_setOf_eq, Set.mem_iInter]
   rw [h1]
   refine MeasurableSet.iInter fun h => MeasurableSet.iInter fun g =>
     MeasurableSet.iInter fun k => ?_
@@ -103,14 +103,14 @@ theorem exists_strict {c : G → X → H} (hc : IsCocycle μ c) :
   · by_cases hx : x ∈ goodSet c
     · have h1 := hx 1 g k
       rw [one_smul] at h1
-      simp only [ite_eq_left hx, ite_eq_left (smul_mem_goodSet hx k)]
+      simp only [if_pos hx, if_pos (smul_mem_goodSet hx k)]
       exact h1
     · have h1 : k • x ∉ goodSet c := fun h => hx ((smul_mem_goodSet_iff k).1 h)
-      simp only [ite_eq_right hx, ite_eq_right h1, mul_one]
+      simp only [if_neg hx, if_neg h1, mul_one]
   · have h1 : HasLevels fun _ : X => (1 : H) := fun h => MeasurableSet.const _
     exact HasLevels.ite (hc.measurableSet_eq g) h1 (measurableSet_goodSet hc)
   · filter_upwards [ae_mem_goodSet hc] with x hx g
-    exact ite_eq_left hx
+    exact if_pos hx
 
 end Strict
 

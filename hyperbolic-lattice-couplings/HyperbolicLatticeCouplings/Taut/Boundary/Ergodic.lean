@@ -48,13 +48,13 @@ theorem ae_or_ae_not (hmeas : ∀ l : Λ, Measurable fun x : α => l • x)
   have hms : MeasurableSet {x : α | ∀ l : Λ, p (l • x)} := by
     have h : {x : α | ∀ l : Λ, p (l • x)} = ⋂ l : Λ, (fun x : α => l • x) ⁻¹' {x | p x} := by
       ext x
-      simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage]
+      simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage]
     rw [h]
     exact MeasurableSet.iInter fun l => hmeas l hp
   have hin : ∀ (l : Λ) (x : α),
       l • x ∈ {x : α | ∀ l : Λ, p (l • x)} ↔ x ∈ {x : α | ∀ l : Λ, p (l • x)} := by
     intro l x
-    simp only [Set.mem_ofPred_eq]
+    simp only [Set.mem_setOf_eq]
     constructor
     · intro h k
       have h1 := h (k * l⁻¹)
@@ -89,9 +89,9 @@ variable {m : Measure Ω} {ν : Measure B}
 
 section Pairs
 
-variable [Countable Λ] [MeasurableConstSMul Λ Ω] [MeasurableConstSMul Λ B]
-  (hmq : ∀ l : Λ, QuasiMeasurePreserving (fun ω : Ω => l • ω) m m)
-  (hνq : ∀ l : Λ, QuasiMeasurePreserving (fun b : B => l • b) ν ν)
+variable [Countable Λ]
+  (hmq : ∀ l : Λ, Measure.QuasiMeasurePreserving (fun ω : Ω => l • ω) m m)
+  (hνq : ∀ l : Λ, Measure.QuasiMeasurePreserving (fun b : B => l • b) ν ν)
   (herg : PairErgodic Λ m ν)
 
 include hmq hνq herg in
@@ -99,11 +99,9 @@ theorem ae_or_ae_not_pair {p : Ω × B × B → Prop} (hp : MeasurableSet {x | p
     (hinv : ∀ l : Λ, ∀ᵐ x ∂m.prod (ν.prod ν), (p (l • x.1, l • x.2.1, l • x.2.2) ↔ p x)) :
     (∀ᵐ x ∂m.prod (ν.prod ν), p x) ∨ ∀ᵐ x ∂m.prod (ν.prod ν), ¬ p x := by
   refine ae_or_ae_not (Λ := Λ) (fun l => ?_) (fun s hs hsinv => ?_) hp hinv
-  · have h1 : Measurable fun ω : Ω => l • ω := measurable_const_smul l
-    have h2 : Measurable fun b : B => l • b := measurable_const_smul l
-    exact (h1.comp measurable_fst).prodMk
-      ((h2.comp (measurable_fst.comp measurable_snd)).prodMk
-        (h2.comp (measurable_snd.comp measurable_snd)))
+  · exact ((hmq l).measurable.comp measurable_fst).prodMk
+      (((hνq l).measurable.comp (measurable_fst.comp measurable_snd)).prodMk
+        ((hνq l).measurable.comp (measurable_snd.comp measurable_snd)))
   · exact herg s hs fun l ω b b' => hsinv l (ω, b, b')
 
 include hmq hνq herg in
@@ -161,12 +159,12 @@ variable [SFinite m]
 
 theorem ae_left {q : Ω × B → Prop} (h : ∀ᵐ x ∂m.prod ν, q x) :
     ∀ᵐ x ∂m.prod (ν.prod ν), q (x.1, x.2.1) :=
-  (QuasiMeasurePreserving.prodMap (QuasiMeasurePreserving.id m)
+  (QuasiMeasurePreserving.prodMap (Measure.QuasiMeasurePreserving.id m)
     (Measure.quasiMeasurePreserving_fst (μ := ν) (ν := ν))).ae h
 
 theorem ae_right {q : Ω × B → Prop} (h : ∀ᵐ x ∂m.prod ν, q x) :
     ∀ᵐ x ∂m.prod (ν.prod ν), q (x.1, x.2.2) :=
-  (QuasiMeasurePreserving.prodMap (QuasiMeasurePreserving.id m)
+  (QuasiMeasurePreserving.prodMap (Measure.QuasiMeasurePreserving.id m)
     (Measure.quasiMeasurePreserving_snd (μ := ν) (ν := ν))).ae h
 
 theorem ae_of_ae_left {q : Ω × B → Prop} (hq : MeasurableSet {x | q x})
@@ -178,8 +176,8 @@ theorem ae_of_ae_left {q : Ω × B → Prop} (hq : MeasurableSet {x | q x})
   exact h
 
 variable
-  (hmq : ∀ l : Λ, QuasiMeasurePreserving (fun ω : Ω => l • ω) m m)
-  (hνq : ∀ l : Λ, QuasiMeasurePreserving (fun b : B => l • b) ν ν)
+  (hmq : ∀ l : Λ, Measure.QuasiMeasurePreserving (fun ω : Ω => l • ω) m m)
+  (hνq : ∀ l : Λ, Measure.QuasiMeasurePreserving (fun b : B => l • b) ν ν)
 
 include hmq hνq in
 /-- `Λ` preserves the null sets of `Ω × B`. -/
@@ -188,8 +186,7 @@ theorem ae_smul_single (l : Λ) {q : Ω × B → Prop} (h : ∀ᵐ x ∂m.prod �
   (QuasiMeasurePreserving.prodMap (hmq l) (hνq l)).ae h
 
 include hmq hνq in
-theorem ae_or_ae_not_single [Countable Λ] [MeasurableConstSMul Λ Ω]
-    [MeasurableConstSMul Λ B] (herg : PairErgodic Λ m ν)
+theorem ae_or_ae_not_single [Countable Λ] (herg : PairErgodic Λ m ν)
     {p : Ω × B → Prop} (hp : MeasurableSet {x | p x})
     (hinv : ∀ l : Λ, ∀ᵐ x ∂m.prod ν, (p (l • x.1, l • x.2) ↔ p x)) :
     (∀ᵐ x ∂m.prod ν, p x) ∨ ∀ᵐ x ∂m.prod ν, ¬ p x := by
@@ -239,8 +236,8 @@ def NoFamily (Λ C : Type*) [Group Λ] [MulAction Λ Ω] [MeasurableSpace C] [Mu
 
 /-- An equivariant family indexed by `Ω × B` depends on the point of `B`. -/
 theorem false_of_constant
-    (hmq : ∀ l : Λ, QuasiMeasurePreserving (fun ω : Ω => l • ω) m m)
-    (hνq : ∀ l : Λ, QuasiMeasurePreserving (fun b : B => l • b) ν ν)
+    (hmq : ∀ l : Λ, Measure.QuasiMeasurePreserving (fun ω : Ω => l • ω) m m)
+    (hνq : ∀ l : Λ, Measure.QuasiMeasurePreserving (fun b : B => l • b) ν ν)
     (hno : NoFamily Λ C m) (q : Kernel (Ω × B) C) [IsMarkovKernel q]
     (heq : ∀ l : Λ, ∀ᵐ x ∂m.prod ν, q (l • x.1, l • x.2) = (q x).map (l • ·))
     (hconst : ∀ᵐ x ∂m.prod (ν.prod ν), q (x.1, x.2.1) = q (x.1, x.2.2)) : False := by

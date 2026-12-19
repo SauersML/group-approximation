@@ -131,7 +131,7 @@ variable [Countable A] [Countable B]
 
 theorem measurableEmbedding_pt (hX : MeasurableSet X) :
     MeasurableEmbedding (pt : Dom A B X → Ω) :=
-  MeasurableEmbedding.subtypeVal (hX.inter (measurableSet_regularSet hX))
+  MeasurableEmbedding.subtype_coe (hX.inter (measurableSet_regularSet hX))
 
 theorem hasLevels_ret (hX : MeasurableSet X) (a : A) : HasLevels (ret a : Dom A B X → B) := by
   intro b
@@ -288,7 +288,7 @@ theorem ergodicSMul_dom (hX : MeasurableSet X) (he : IsErgodic A B m) :
     exact MeasurableSet.iInter fun a => measurable_const_smul a hs
   have hss : s₀ =ᵐ[domMeasure A B X m] s := by
     have h1 : (⋂ a : A, (fun x : Dom A B X => a • x) ⁻¹' s) =ᵐ[domMeasure A B X m] ⋂ _ : A, s :=
-      Filter.EventuallyEqSet.countable_iInter hinv
+      Filter.EventuallyEq.countable_iInter hinv
     rw [Set.iInter_const] at h1
     rw [hs₀]
     exact h1
@@ -320,7 +320,7 @@ theorem ergodicSMul_dom (hX : MeasurableSet X) (he : IsErgodic A B m) :
     have h1 := hEi g⁻¹ _ h
     rw [inv_smul_smul] at h1
     exact h1
-  rw [Filter.eventuallyEmptyOrUniv_iff]
+  rw [Filter.eventuallyConst_set]
   rcases he E hEm hEi' with h0 | h0
   · refine Or.inr ?_
     have h1 : domMeasure A B X m s = 0 := by
@@ -371,7 +371,7 @@ theorem domMeasure_univ_ne_zero (hX : IsRightDomain A B m X) (hm : m ≠ 0) :
     simp only [one_smul] at hb
     exact h4 (Set.mem_iUnion.2 ⟨b, hb, smul_mem_regularSet _ h5⟩)
   rw [ae_iff] at h3
-  simp only [not_false_eq_true, Set.ofPred_true] at h3
+  simp only [not_false_eq_true, Set.setOf_true] at h3
   exact hm (Measure.measure_univ_eq_zero.1 h3)
 
 end Measurable

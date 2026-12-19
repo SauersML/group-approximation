@@ -54,7 +54,7 @@ theorem scalarKernel_isHermitian {f : G → ℝ} (hf : IsPositiveDefinite f) :
 semidefinite in mathlib's operator-valued kernel sense. -/
 theorem scalarKernel_posSemidef {f : G → ℝ} (hf : IsPositiveDefinite f) :
     (scalarKernel f).PosSemidef := by
-  apply (RKHS.posSemidef_tfae.out 3 1).mp
+  apply (RKHS.posSemidef_tfae.out 2 0).mp
   refine ⟨scalarKernel_isHermitian hf, ?_⟩
   intro v
   have hquad := hf.2 v.support v

@@ -12,8 +12,11 @@ public import HyperbolicLatticeCouplings.GGT.DGOThinPolygonVertex
 
 `GGT/DGOThinPolygonVertex.lean` defines `IsGeodesicChain` --- a map `ℕ → G`
 whose vertices satisfy `d(c i, c j) = j - i` up to the length --- and proves that
-its vertices lie between its endpoints.  This module constructs one for every
-pair of points.  It is the list
+its vertices lie between its endpoints.  Nothing in the tree *constructs* one:
+the chains that occur there arrive as sides of polygons, already given.
+
+An argument that has to subdivide a pair of points, rather than read a chain off
+a polygon, needs the construction, so it gets its own module.  It is the list
 model of a geodesic, exactly as `WordMetricComparison.IsGeodesicWord` is: the
 chain is `i ↦ x · (prefix of length i)`, and the two bounds meet because
 `wordNorm_prod_take` says initial segments of a geodesic word march out at unit

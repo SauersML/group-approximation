@@ -17,6 +17,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 
+set_option autoImplicit false
+
 /-!
 # Barycentres of measures on the boundary, and natural maps: the statements
 
@@ -39,8 +41,6 @@ rigidités des espaces localement symétriques de courbure strictement négative
 (1995), 731-799. `JacobianBound` is their volume inequality; the inequality for
 determinants behind it is `Det.JacobianBound`.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

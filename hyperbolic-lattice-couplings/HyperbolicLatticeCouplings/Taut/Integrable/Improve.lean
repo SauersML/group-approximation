@@ -485,7 +485,7 @@ theorem exists_not_tame (hsys : IsSystem S T c) (hδ : IsFourPointHyperbolic T �
     have h5 : {x | (2 : ℝ) ^ k / 16 < wordDist T (o x) (z x)} =
         {x | (2 : ℝ) ^ k / 16 < wordDist T (z x) (o x)} := by
       ext x
-      rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, wordDist_comm hsys.gen']
+      rw [Set.mem_setOf_eq, Set.mem_setOf_eq, wordDist_comm hsys.gen']
     rw [h5]
     exact ho2.trans (mul_le_mul_of_nonneg_right hC₀le hε0.le)
   have hfar := hradius z o (2 ^ k) ε hz ho hlam0 hε0 (hεle.trans (min_le_right _ _))

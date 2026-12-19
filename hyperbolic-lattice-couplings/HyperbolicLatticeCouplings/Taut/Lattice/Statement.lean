@@ -12,6 +12,8 @@ public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.Topology.Instances.Matrix
 
+set_option autoImplicit false
+
 /-!
 # Torsion-free cocompact lattices: the statements
 
@@ -36,8 +38,6 @@ G. D. Mostow and T. Tamagawa; that the congruence subgroup has no torsion goes b
 H. Minkowski. `Godement` is the compactness statement in the generality in which it is to be proved
 for this example.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

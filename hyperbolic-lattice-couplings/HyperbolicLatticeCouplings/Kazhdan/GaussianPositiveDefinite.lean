@@ -14,7 +14,8 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 The Delorme direction of the Delorme–Guichardet theorem feeds the
 functions `g ↦ exp (-t * ‖b g‖ ^ 2)` — for `b` the orbit map of an
 affine isometric action — into the GNS construction.  This module proves
-they are positive-definite: all finite quadratic forms are nonnegative.  The route is through matrices: Gram matrices are positive
+they are positive-definite in the repository's finite-quadratic-form
+sense.  The route is through matrices: Gram matrices are positive
 semidefinite, entrywise powers stay positive semidefinite by the Schur
 product theorem (`Matrix.PosSemidef.hadamard`), entrywise exponentials
 follow by summing the exponential series, and the Gaussian kernel is an

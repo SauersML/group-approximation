@@ -45,7 +45,7 @@ theorem isFundamentalDomain_of_ae (hW : MeasurableSet W₂)
     change M (a • W₂ ∩ b • W₂) = 0
     refine measure_mono_null (t := {z | ¬ ∃! k : K, k • z ∈ W₂}) ?_ (ae_iff.1 h)
     rintro z ⟨ha, hb⟩
-    rw [mem_ofPred_eq]
+    rw [mem_setOf_eq]
     intro hz
     rw [mem_smul_set_iff_inv_smul_mem] at ha hb
     exact hab (inv_injective (hz.unique ha hb))

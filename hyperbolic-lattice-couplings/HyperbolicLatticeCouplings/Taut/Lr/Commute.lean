@@ -7,6 +7,9 @@ module
 public import HyperbolicLatticeCouplings.Taut.Kazhdan.Main
 public import HyperbolicLatticeCouplings.Taut.Lr.Average
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # Averages over functions of the norm of the first entry commute
 
@@ -15,9 +18,6 @@ on the distance from the centre to its image, then averages over `p` and over `q
 (`conv_comm`). This is the argument of I. Gelfand: for every point there is an element of the group
 that exchanges it with the centre (`exists_swap`).
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 

@@ -64,7 +64,7 @@ theorem isLattice_range [ProperSpace X] [Nonempty X] (h : IsUniformAction Γ X)
       setOf_dist_le_mem_nhds x₀
     rw [discreteTopology_iff_isOpen_singleton_one]
     refine isOpen_singleton_of_finite_mem_nhds (1 : (isomHom Γ X).range)
-      (continuous_subtypeVal.continuousAt.preimage_mem_nhds h1) ?_
+      (continuous_subtype_val.continuousAt.preimage_mem_nhds h1) ?_
     refine Set.Finite.of_finite_image ((hfin.image (isomHom Γ X)).subset ?_)
       Subtype.val_injective.injOn
     rintro _ ⟨⟨_, γ, rfl⟩, hγ, rfl⟩

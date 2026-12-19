@@ -8,6 +8,9 @@ public import HyperbolicLatticeCouplings.Taut.Kazhdan.Laplace
 public import HyperbolicLatticeCouplings.Taut.Lr.Pack
 public import HyperbolicLatticeCouplings.Taut.Lr.Point
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # The first derivatives are bounded by sums of derivatives, in `L ^ r`
 
@@ -18,9 +21,6 @@ function and on its derivatives, the inequality at one point of the file `Point`
 (`exists_flux_le`). It bounds the first derivatives in `L ^ r` by sums of numbers `flux`, which are
 derivatives of the integrals of `‖B‖ ^ s ⟪h, B⟫`.
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 

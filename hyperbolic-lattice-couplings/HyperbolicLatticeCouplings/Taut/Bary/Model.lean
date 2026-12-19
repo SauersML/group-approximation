@@ -11,6 +11,8 @@ public import HyperbolicLatticeCouplings.Taut.Det.Lines
 public import HyperbolicLatticeCouplings.Taut.Frame.Chart
 public import HyperbolicLatticeCouplings.Taut.Model.Visual
 
+set_option autoImplicit false
+
 /-!
 # Barycentres on hyperbolic space over the real numbers, the complex numbers or the quaternions
 
@@ -22,8 +24,6 @@ the measure seen from the centre is the surface measure of the sphere (`isVisual
   is measurable, and the group carries barycentres to barycentres (`hypBar_smul`).
 * `exists_barycentre` gives the barycentre in the chart, for the deformation.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -51,7 +51,7 @@ noncomputable def hypLines : Lines (V K n) where
       rw [lineProj_apply]
       rfl
     rw [h2]
-    exact h1.comp continuous_subtypeVal
+    exact h1.comp continuous_subtype_val
   symm ξ v w := by
     rw [inner_lineProj, real_inner_comm, ← inner_lineProj, real_inner_comm]
   idem ξ v := by
@@ -132,7 +132,7 @@ noncomputable def hypMeasure : Measure (Boundary (V K n)) := (visual0 K n).map (
 theorem hypMeasure_eq : hypMeasure K n =
     (sph (V K n) univ)⁻¹ • (sph (V K n) : Measure (Boundary (V K n))) := by
   have h1 : (bdEquiv K n : Bdry K n → Boundary (V K n)) ∘ Bdry.ofSphere = id := rfl
-  rw [hypMeasure, visual0, Measure.map_smul _ (bdEquiv K n).measurable.aemeasurable,
+  rw [hypMeasure, visual0, Measure.map_smul,
     Measure.map_map (bdEquiv K n).measurable Bdry.continuous_ofSphere.measurable, h1,
     Measure.map_id]
 
@@ -156,7 +156,7 @@ theorem isVisual_hypMeasure (hN : 4 ≤ n * Module.finrank ℝ K) :
   have hN2 : 2 ≤ n * Module.finrank ℝ K := by omega
   haveI := isProbabilityMeasure_visual0 (K := K) hN2
   haveI : IsProbabilityMeasure (hypMeasure K n) :=
-    inferInstanceAs (IsProbabilityMeasure ((visual0 K n).map (bdEquiv K n)))
+    Measure.isProbabilityMeasure_map (bdEquiv K n).measurable.aemeasurable
   refine Lines.isVisual_of_isometry (fun ξ => ?_) ?_ (fun A e he => ?_) (fun y hy => ?_)
     fun v => ?_
   · haveI := noAtoms_visual (K := K) hN2 (0 : Hyp K n)
@@ -166,7 +166,7 @@ theorem isVisual_hypMeasure (hN : 4 ≤ n * Module.finrank ℝ K) :
       rw [entropy]
       omega
     exact Nat.cast_pos.2 h1
-  · rw [hypMeasure_eq, Measure.map_smul _ e.measurable.aemeasurable]
+  · rw [hypMeasure_eq, Measure.map_smul]
     exact congrArg _ (toSphere_map A e he)
   · set y' : Hyp K n := Hyp.mk y (mem_ball_zero_iff.1 hy) with hy'
     refine ⟨hypMotion (boost y'), congrArg Hyp.val (boost_smul_zero y'), ?_⟩
@@ -199,6 +199,7 @@ theorem symm_chart (x : Hyp K n) : chart.symm x = ofBall (x : V K n) := by
 
 theorem smallAtoms_of_lt {μ : Measure (Bdry K n)} [IsProbabilityMeasure μ]
     (hμ : ∀ ξ, μ {ξ} < 2⁻¹) : SmallAtoms (μ.map (bdEquiv K n)) := by
+  haveI := Measure.isProbabilityMeasure_map (μ := μ) (bdEquiv K n).measurable.aemeasurable
   refine ⟨IsProbabilityMeasure.ne_zero _, fun ξ => ?_⟩
   rw [(bdEquiv K n).map_apply, IsModel.preimage_singleton, measure_univ, one_div]
   exact hμ _

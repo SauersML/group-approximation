@@ -58,7 +58,7 @@ variable [Countable B] {ν : Measure D}
 
 theorem ae_of_ae_suspend (hm : ∀ g : A × B, Measurable fun ω : Ω => g • ω) {P : Ω → Prop}
     (h : ∀ᵐ ω ∂suspend A B ν, P ω) : ∀ᵐ (x : D) ∂ν, P (x : Ω) := by
-  have h1 := ae_of_ae_map ((hm (1, 1)).comp measurable_subtypeVal).aemeasurable
+  have h1 := ae_of_ae_map ((hm (1, 1)).comp measurable_subtype_coe).aemeasurable
     (Measure.ae_sum_iff.1 h 1)
   filter_upwards [h1] with x hx
   have h2 : P (((1 : A), (1 : B)) • (x : Ω)) := hx
@@ -68,20 +68,19 @@ theorem ae_suspend (hm : ∀ g : A × B, Measurable fun ω : Ω => g • ω) {P 
     (hP : MeasurableSet {ω | P ω}) (h : ∀ᵐ (x : D) ∂ν, ∀ b : B, P (((1 : A), b) • (x : Ω))) :
     ∀ᵐ ω ∂suspend A B ν, P ω :=
   Measure.ae_sum_iff.2 fun b =>
-    (ae_map_iff ((hm (1,
-      b)).comp measurable_subtypeVal).aemeasurable hP).2 (h.mono fun _ hx => hx b)
+    (ae_map_iff ((hm (1, b)).comp measurable_subtype_coe).aemeasurable hP).2 (h.mono fun _ hx => hx b)
 
 theorem measurable_count (hm : ∀ g : A × B, Measurable fun ω : Ω => g • ω) {E : Set Ω}
     (hE : MeasurableSet E) : Measurable fun x : D =>
       ∑' b : B, E.indicator (1 : Ω → ℝ≥0∞) (((1 : A), b) • (x : Ω)) :=
   Measurable.tsum fun b =>
-    (measurable_one.indicator hE).comp ((hm (1, b)).comp measurable_subtypeVal)
+    (measurable_one.indicator hE).comp ((hm (1, b)).comp measurable_subtype_coe)
 
 theorem suspend_apply (hm : ∀ g : A × B, Measurable fun ω : Ω => g • ω) {E : Set Ω}
     (hE : MeasurableSet E) : suspend A B ν E =
       ∫⁻ x : D, ∑' b : B, E.indicator (1 : Ω → ℝ≥0∞) (((1 : A), b) • (x : Ω)) ∂ν := by
   have hmb : ∀ b : B, Measurable fun x : D => ((1 : A), b) • (x : Ω) := fun b =>
-    (hm (1, b)).comp measurable_subtypeVal
+    (hm (1, b)).comp measurable_subtype_coe
   have h1 : ∫⁻ x : D, ∑' b : B, E.indicator (1 : Ω → ℝ≥0∞) (((1 : A), b) • (x : Ω)) ∂ν =
       ∑' b : B, ∫⁻ x : D, E.indicator (1 : Ω → ℝ≥0∞) (((1 : A), b) • (x : Ω)) ∂ν :=
     lintegral_tsum fun b => ((measurable_one.indicator hE).comp (hmb b)).aemeasurable
@@ -162,7 +161,7 @@ theorem isErgodic_suspend (hD : ∀ ω : Ω, ∃! b : B, ((1 : A), b) • ω ∈
     ext x
     change ((rep hD ((a, (1 : B)) • (x : Ω)) : D) : Ω) ∈ E ↔ (x : Ω) ∈ E
     rw [coe_rep, hmem, hmem]
-  rcases hν _ (measurable_subtypeVal hE) hinv with h | h
+  rcases hν _ (measurable_subtype_coe hE) hinv with h | h
   · exact Or.inl (key E hE hmem h)
   · exact Or.inr (key Eᶜ hE.compl (fun g ω => not_congr (hmem g ω)) h)
 
@@ -176,8 +175,8 @@ theorem suspend_comap (hD : ∀ ω : Ω, ∃! b : B, ((1 : A), b) • ω ∈ D) 
     suspend, Measure.sum_apply _ hE]
   refine tsum_congr fun b => ?_
   have hmb : Measurable fun x : D => ((1 : A), b) • (x : Ω) :=
-    (hM (1, b)).measurable.comp measurable_subtypeVal
-  rw [Measure.map_apply hmb hE, comap_subtypeVal_apply hDm]
+    (hM (1, b)).measurable.comp measurable_subtype_coe
+  rw [Measure.map_apply hmb hE, comap_subtype_coe_apply hDm]
   congr 1
   ext ω
   constructor

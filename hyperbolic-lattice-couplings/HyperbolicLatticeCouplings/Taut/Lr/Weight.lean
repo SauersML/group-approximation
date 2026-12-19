@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
+set_option autoImplicit false
+
 /-!
 # The function `‖b‖ ^ s ⟪h, b⟫`
 
@@ -16,8 +18,6 @@ On pairs `(b, h)` of vectors of a Hilbert space the function `‖b‖ ^ s ⟪h, 
 every `s ≥ 0`, also at `b = 0`, and its derivative is at most `(2 + s) ‖(b, h)‖ ^ (s + 1)`
 (`isGrowth_weight`).
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

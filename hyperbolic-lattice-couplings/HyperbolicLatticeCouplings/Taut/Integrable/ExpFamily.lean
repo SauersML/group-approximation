@@ -37,7 +37,7 @@ theorem expBase_le_one {lam : ℝ} (hl : 0 < lam) : expBase lam ≤ 1 := by
   exact (inv_pos.2 hl).le
 
 theorem expBase_pow (lam : ℝ) (n : ℕ) : expBase lam ^ n = Real.exp (-(n / lam)) := by
-  rw [expBase, ← Real.exp_natCast_mul]
+  rw [expBase, ← Real.exp_nat_mul]
   congr 1
   ring
 
@@ -198,7 +198,7 @@ theorem exists_error (hc : IsStrict c) (hcm : ∀ g, HasLevels (c g))
   have ha0 : 0 ≤ a := sub_nonneg.2 (one_le_pow₀ ((one_le_inv₀ ht0).2 ht1))
   have haE : a ≤ E * lam⁻¹ := by
     have h1 : (expBase lam)⁻¹ ^ m = Real.exp (m * lam⁻¹) := by
-      rw [expBase, ← Real.exp_neg, neg_neg, ← Real.exp_natCast_mul]
+      rw [expBase, ← Real.exp_neg, neg_neg, ← Real.exp_nat_mul]
     have h2 := Real.one_sub_le_exp_neg (m * lam⁻¹)
     have h3 : Real.exp (m * lam⁻¹) ≤ Real.exp m := by
       refine Real.exp_le_exp.2 ?_

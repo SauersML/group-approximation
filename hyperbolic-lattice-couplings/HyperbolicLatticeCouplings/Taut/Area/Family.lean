@@ -9,6 +9,8 @@ public import HyperbolicLatticeCouplings.Taut.Area.Pieces
 public import HyperbolicLatticeCouplings.Taut.Area.Transfer
 public import Mathlib.MeasureTheory.Integral.Prod
 
+set_option autoImplicit false
+
 /-!
 # The area formula for a family of maps
 
@@ -18,8 +20,6 @@ countably many pieces. The points with derivative that is not invertible do not 
 integral over `U`. If the maps are locally Lipschitz, they do not contribute to the number of
 solutions either, for almost every value.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -146,7 +146,7 @@ theorem lintegral_regular (hU : IsOpen U) (hm : Measurable fun p : Ω × E => Q 
     have hset : {y | (ω, y) ∈ A} = ⋃ n, {y | (ω, y) ∈ C n} := by
       ext y
       rw [← hCA]
-      simp only [mem_ofPred_eq, mem_iUnion]
+      simp only [mem_setOf_eq, mem_iUnion]
     have hCA' : ∀ n, C n ⊆ A := fun n => hCA ▸ subset_iUnion C n
     have hpieces := lintegral_pieces μ (Q := Q ω) (C := fun n => {y | (ω, y) ∈ C n})
       (fun n => measurable_prodMk_left (hC n)) (fun n m hnm => (hd hnm).preimage (Prod.mk ω))
@@ -202,8 +202,8 @@ theorem integral_regular {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] 
       (measurable_count_regular hU hm hc hA (fun p hp => (hAr hp).1) fun p hp => (hAr hp).2)
   have hfin : ∫⁻ p in A, ENNReal.ofReal |(fderiv ℝ (Q p.1) p.2).det| *
       ‖f (p.1, Q p.1 p.2)‖ₑ ∂P.prod μ ≠ ∞ := by
-    have h := (hasFiniteIntegral_iff_eNorm.1 hint.2).ne
-    simpa only [eNorm_smul, Real.eNorm_eq_ofReal_abs] using h
+    have h := (hasFiniteIntegral_iff_enorm.1 hint.2).ne
+    simpa only [enorm_smul, Real.enorm_eq_ofReal_abs] using h
   have h := integral_transfer (T := fun p : Ω × E => (p.1, Q p.1 p.2))
     (measurable_fst.prodMk hm).aemeasurable
     (aemeasurable_abs_det P μ hU hm hc hA fun p hp => (hAr hp).1)
@@ -243,7 +243,7 @@ theorem signedArea_of_continuousOn {F : Type*} [NormedAddCommGroup F] [NormedSpa
     · simp only [h0, smul_zero, sub_zero]
     · have hA' : count (Q p.1) (positivePart (Q p.1) U) p.2 < ⊤ := hpA h0
       have hB' : count (Q p.1) (negativePart (Q p.1) U) p.2 < ⊤ := hpB h0
-      rw [signedCount_eq, ite_eq_left ⟨hA', hB'⟩, ← sub_smul, Int.cast_sub, Int.cast_natCast,
+      rw [signedCount_eq, if_pos ⟨hA', hB'⟩, ← sub_smul, Int.cast_sub, Int.cast_natCast,
         Int.cast_natCast]
       rfl
   refine ⟨(iA.sub iB).congr hcount, ?_⟩

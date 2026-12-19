@@ -73,7 +73,7 @@ theorem measurable_lowerMedian (κ : Kernel T ℝ) [IsMarkovKernel κ] :
   have h : lowerMedian κ ⁻¹' Set.Iio x =
       ⋃ (r : ℚ) (_ : (r : ℝ) < x), {t | 2⁻¹ ≤ κ t (Set.Iic (r : ℝ))} := by
     ext t
-    simp only [Set.mem_preimage, Set.mem_Iio, Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop]
+    simp only [Set.mem_preimage, Set.mem_Iio, Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
     rw [lowerMedian_lt_iff]
     constructor
     · rintro ⟨r, hr, hrx⟩

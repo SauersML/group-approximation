@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option autoImplicit false
+
 /-!
 # The weighted sum of the functions `profile`
 
@@ -19,8 +21,6 @@ critical point (`eq_of_force_eq_zero`), and there its second derivative is inver
 parameters in the weights (`exists_local_solution`).
 -/
 
-set_option autoImplicit false
-
 @[expose] public section
 
 open Metric Set Filter Topology
@@ -28,12 +28,11 @@ open scoped RealInnerProductSpace ContDiff
 
 namespace HyperbolicLatticeCouplings.Lib.Taut.Simplex
 
-variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-  [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 section Definitions
 
-variable (P : Pairing V W) {ι : Type*} (I : Finset ι) (w : ι → ℝ) (z : ι → V)
+variable (P : Pairing V) {ι : Type*} (I : Finset ι) (w : ι → ℝ) (z : ι → V)
 
 /-- The weighted sum of the functions `profile`. -/
 noncomputable def energy (x : V) : ℝ := ∑ i ∈ I, w i * P.profile x (z i)
@@ -47,7 +46,7 @@ noncomputable def stiffness : V →L[ℝ] V →L[ℝ] ℝ := ∑ i ∈ I, w i �
 
 end Definitions
 
-variable {P : Pairing V W} {ι : Type*} {I : Finset ι} {w : ι → ℝ} {z : ι → V}
+variable {P : Pairing V} {ι : Type*} {I : Finset ι} {w : ι → ℝ} {z : ι → V}
 
 theorem force_apply (x v : V) :
     force P I w z x v = ∑ i ∈ I, w i * fderiv ℝ (fun x => P.profile x (z i)) x v := by

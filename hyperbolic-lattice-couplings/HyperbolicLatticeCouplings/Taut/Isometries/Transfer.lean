@@ -87,7 +87,7 @@ theorem exists_bound_of_invariant (hr : 0 < r) (hq : r < q)
   have hKt : K ≠ ∞ := by
     rw [hK]
     exact ENNReal.rpow_ne_top_of_nonneg hq0.le
-      (ENNReal.add_ne_top.2 ⟨eNorm_ne_top, eNorm_ne_top⟩)
+      (ENNReal.add_ne_top.2 ⟨enorm_ne_top, enorm_ne_top⟩)
   obtain ⟨C, hC⟩ : ∃ C, C = tentConst r q * D := ⟨_, rfl⟩
   have hC0 : C ≠ 0 := by
     rw [hC]
@@ -100,7 +100,7 @@ theorem exists_bound_of_invariant (hr : 0 < r) (hq : r < q)
     have h5 : ‖b γ‖ₑ ≤ ‖f‖ₑ + ‖f‖ₑ := by
       rw [h4]
       refine enorm_sub_le.trans (le_of_eq ?_)
-      rw [(L γ).eNorm_map]
+      rw [(L γ).enorm_map]
     have h6 : C * ‖N γ‖ₑ ^ r ≤ K := by
       rw [hC, mul_assoc, ← hN, ← hn, hK]
       exact ENNReal.rpow_le_rpow h5 hq0.le
@@ -111,7 +111,7 @@ theorem exists_bound_of_invariant (hr : 0 < r) (hq : r < q)
     ENNReal.rpow_ne_top_of_nonneg (inv_nonneg.2 hr.le)
       (ENNReal.mul_ne_top (ENNReal.inv_ne_top.2 hC0) hKt)
   refine ⟨((C⁻¹ * K) ^ r⁻¹).toReal, fun γ => ?_⟩
-  rw [← toReal_eNorm]
+  rw [← toReal_enorm]
   exact ENNReal.toReal_mono h8 (h3 γ)
 
 variable [SigmaFinite m]

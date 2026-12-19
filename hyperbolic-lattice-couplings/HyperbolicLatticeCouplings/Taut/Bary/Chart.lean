@@ -10,6 +10,8 @@ public import HyperbolicLatticeCouplings.Taut.Deform.Statement
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 
+set_option autoImplicit false
+
 /-!
 # Barycentres in the chart of the whole Euclidean space
 
@@ -18,8 +20,6 @@ ball are carried to this chart and to orthonormal frames, in the form in which t
 uses them (`barycentre`, a term of `Deform.Barycentre`). The mathematics is in the files that are
 imported.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -159,7 +159,8 @@ noncomputable def push (e : B ≃ᵐ Boundary V) (k : V → L.Motion) (μ : Meas
 omit [FiniteDimensional ℝ V] in
 theorem isProbabilityMeasure_push (e : B ≃ᵐ Boundary V) (k : V → L.Motion) (μ : Measure B)
     [IsProbabilityMeasure μ] (q : V) : IsProbabilityMeasure (push e k μ q) := by
-  exact inferInstanceAs (IsProbabilityMeasure ((μ.map e).map (k q).bd))
+  haveI := Measure.isProbabilityMeasure_map (μ := μ) e.measurable.aemeasurable
+  exact Measure.isProbabilityMeasure_map (k q).bd.measurable.aemeasurable
 
 omit [FiniteDimensional ℝ V] in
 theorem integral_push (e : B ≃ᵐ Boundary V) (k : V → L.Motion) (μ : Measure B) (q : V)
@@ -181,6 +182,7 @@ theorem preimage_singleton (e : B ≃ᵐ Boundary V) (ξ : Boundary V) :
 omit [InnerProductSpace ℝ V] [BorelSpace V] [FiniteDimensional ℝ V] in
 theorem smallAtoms_map (e : B ≃ᵐ Boundary V) (μ : Measure B) [IsProbabilityMeasure μ]
     [NullSingletonClass μ] : SmallAtoms (μ.map e) := by
+  haveI := Measure.isProbabilityMeasure_map (μ := μ) e.measurable.aemeasurable
   refine SmallAtoms.of_noAtoms (IsProbabilityMeasure.ne_zero _) fun ξ => ?_
   rw [e.map_apply, preimage_singleton, measure_singleton]
 
@@ -237,7 +239,7 @@ theorem map_mix (M : IsModel L ν h e k 𝓗) {Ψ : B → B} (hΨ : Measurable �
       ENNReal.ofReal (Real.cos p.1 ^ 2) • L.visual ν h (toBall p.2.1) +
         ENNReal.ofReal (Real.sin p.1 ^ 2) • (L.visual ν h (toBall p.2.2)).map (conj e Ψ) := rfl
   rw [h1, ← M.map_ν hΨ, ← M.ν_eq, Deform.mix, Measure.map_add _ _ e.measurable,
-    Measure.map_smul _ e.measurable.aemeasurable, Measure.map_smul _ e.measurable.aemeasurable]
+    Measure.map_smul, Measure.map_smul]
 
 /-! ### The barycentre in the chart -/
 
@@ -250,6 +252,7 @@ theorem measurable_cbar (hL : L.Homogeneous) (e : B ≃ᵐ Boundary V) : Measura
 
 theorem toBall_cbar (e : B ≃ᵐ Boundary V) {μ : Measure B} [IsProbabilityMeasure μ]
     (hμ : SmallAtoms (μ.map e)) : toBall (cbar L e μ) = L.bar (μ.map e) := by
+  haveI := Measure.isProbabilityMeasure_map (μ := μ) e.measurable.aemeasurable
   exact toBall_ofBall (L.bar_mem hμ)
 
 theorem cbar_ν (hL : L.Homogeneous) (hν : L.IsVisual ν h) (M : IsModel L ν h e k 𝓗) (y : V) :
@@ -261,6 +264,7 @@ theorem cbar_map (hL : L.Homogeneous) (e : B ≃ᵐ Boundary V) {γ : B → B} (
     (g : L.Motion) (hγ' : ∀ b, e (γ b) = g.bd (e b)) {μ : Measure B} [IsProbabilityMeasure μ]
     (hμ : SmallAtoms (μ.map e)) :
     cbar L e (μ.map γ) = ofBall (g.toFun (toBall (cbar L e μ))) := by
+  haveI := Measure.isProbabilityMeasure_map (μ := μ) e.measurable.aemeasurable
   have h1 : e ∘ γ = g.bd ∘ e := funext hγ'
   rw [toBall_cbar e hμ, cbar, Measure.map_map e.measurable hγ, h1,
     ← Measure.map_map g.bd.measurable e.measurable,
@@ -450,7 +454,7 @@ noncomputable def barycentre (hdet : Det.JacobianBound.{0}) (hL : L.Homogeneous)
     (htr : ∀ ξ : Boundary V, LinearMap.trace ℝ V (L.proj ξ : V →ₗ[ℝ] V) = δ) :
     Deform.Barycentre 𝓗 where
   bar := cbar L e
-  measurable_bar := (measurable_cbar hL e).comp measurable_subtypeVal
+  measurable_bar := (measurable_cbar hL e).comp measurable_subtype_coe
   bar_ν := cbar_ν hL hν M
   H μ q := second (push e k μ q)
   K μ q := L.hess (push e k μ q)

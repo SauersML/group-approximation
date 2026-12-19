@@ -152,7 +152,7 @@ theorem norm_rpow_eq_integral (hr : 0 < r) (u : Lp 𝕜 (ENNReal.ofReal r) m) :
 
 theorem enorm_rpow_eq_lintegral (hr : 0 < r) (u : Lp 𝕜 (ENNReal.ofReal r) m) :
     ‖u‖ₑ ^ r = ∫⁻ x, ‖u x‖ₑ ^ r ∂m := by
-  rw [Lp.eNorm_def, eLpNorm_eq_lintegral_rpow_enorm_toReal (ofReal_ne_zero' hr)
+  rw [Lp.enorm_def, eLpNorm_eq_lintegral_rpow_enorm_toReal (ofReal_ne_zero' hr)
     ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hr.le, one_div, ENNReal.rpow_inv_rpow hr.ne']
 
 /-! ### Disjoint supports -/
@@ -200,7 +200,7 @@ theorem enorm_cut_rpow (hr : 0 < r) {A : Set X} (hA : MeasurableSet A)
   filter_upwards [ae_cut hA f] with x h
   by_cases hx : x ∈ A
   · rw [h.1 hx, Set.indicator_of_mem hx]
-  · rw [h.2 hx, Set.indicator_of_notMem hx, eNorm_zero, ENNReal.zero_rpow_of_pos hr]
+  · rw [h.2 hx, Set.indicator_of_notMem hx, enorm_zero, ENNReal.zero_rpow_of_pos hr]
 
 /-! ### Disjoint supports and norms -/
 

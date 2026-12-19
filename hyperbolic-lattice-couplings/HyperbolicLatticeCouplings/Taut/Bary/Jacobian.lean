@@ -9,6 +9,8 @@ public import Mathlib.Algebra.QuadraticDiscriminant
 public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.LinearAlgebra.Determinant
 
+set_option autoImplicit false
+
 /-!
 # The Jacobian of a natural map
 
@@ -17,8 +19,6 @@ Cauchy and Schwarz (`naturalDeriv_sq_le`). In an orthonormal basis this is the h
 `Det.JacobianBound`, and so `|det D| ≤ 1`, with an isometry in the case of equality
 (`jacobianBound`). The inequality is due to G. Besson, G. Courtois and S. Gallot.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -330,7 +330,7 @@ theorem jacobianBound (hdet : Det.JacobianBound.{0}) (hL : L.Homogeneous) {n : T
   haveI := hν.prob
   have hΨ := hΦ.conj hν g k
   haveI : IsProbabilityMeasure (ν.map (k.bd ∘ Φ ∘ g.bd.symm)) :=
-    inferInstance
+    Measure.isProbabilityMeasure_map hΨ.measurable.aemeasurable
   have hs : SmallAtoms (ν.map (k.bd ∘ Φ ∘ g.bd.symm)) :=
     SmallAtoms.of_noAtoms (IsProbabilityMeasure.ne_zero _)
       (hΨ.map_singleton Measure.AbsolutelyContinuous.rfl)

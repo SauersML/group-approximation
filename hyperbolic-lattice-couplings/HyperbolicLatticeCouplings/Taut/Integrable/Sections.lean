@@ -51,7 +51,7 @@ theorem HasLevels.preimage [Countable Y] {f : X → Y} (hf : HasLevels f) (U : S
     MeasurableSet {x | f x ∈ U} := by
   have h1 : {x | f x ∈ U} = ⋃ y ∈ U, {x | f x = y} := by
     ext x
-    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, exists_prop, exists_eq_right']
+    simp only [Set.mem_setOf_eq, Set.mem_iUnion, exists_prop, exists_eq_right']
   rw [h1]
   exact MeasurableSet.biUnion (Set.to_countable U) fun y _ => hf y
 
@@ -66,7 +66,7 @@ theorem HasLevels.prodMk {f : X → Y} {g : X → Z} (hf : HasLevels f) (hg : Ha
   rintro ⟨y, z⟩
   have h1 : {x | (f x, g x) = (y, z)} = {x | f x = y} ∩ {x | g x = z} := by
     ext x
-    simp only [Set.mem_ofPred_eq, Prod.mk.injEq, Set.mem_inter_iff]
+    simp only [Set.mem_setOf_eq, Prod.mk.injEq, Set.mem_inter_iff]
   rw [h1]
   exact (hf y).inter (hg z)
 
@@ -177,7 +177,7 @@ theorem hasLevels_move_choice [Countable G] (hc : ∀ g, HasLevels (c g)) (hz : 
   intro h
   have h1 : {x | moved c z (γ x) x = h} = ⋃ g : G, {x | γ x = g} ∩ {x | moved c z g x = h} := by
     ext x
-    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff, exists_eq_left']
+    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, exists_eq_left']
   rw [h1]
   exact MeasurableSet.iUnion fun g => (hγ g).inter (hasLevels_move hc hz g h)
 
@@ -237,7 +237,7 @@ theorem exists_measureReal_orbitDist_le (hc : IsStrict c) (hcm : ∀ g, HasLevel
     have hA : MeasurableSet {x | 1 ≤ orbitDist T c z x (s * g) (s * h)} :=
       (hasLevels_orbitDist T hcm hz _ _).preimage {n | 1 ≤ n}
     rw [← measureReal_smul_mem μ s hA]
-    simp only [Set.mem_ofPred_eq, orbitDist_smul hc]
+    simp only [Set.mem_setOf_eq, orbitDist_smul hc]
   have key : ∀ g : G, g ∈ Subgroup.closure (S : Set G) → ∃ C : ℝ, 0 ≤ C ∧ ∀ z : X → H,
       HasLevels z →
         μ.real {x | 1 ≤ orbitDist T c z x 1 g} ≤ C * μ.real {x | 1 ≤ disp S T c z x} := by
@@ -266,7 +266,7 @@ theorem exists_measureReal_orbitDist_le (hc : IsStrict c) (hcm : ∀ g, HasLevel
         have h2 : orbitDist T c z x 1 (g * h) ≤
             orbitDist T c z x 1 g + orbitDist T c z x g (g * h) := wordDist_triangle hT _ _ _
         have h3 : 1 ≤ orbitDist T c z x 1 (g * h) := hx
-        simp only [Set.mem_union, Set.mem_ofPred_eq, mul_one]
+        simp only [Set.mem_union, Set.mem_setOf_eq, mul_one]
         omega
       calc _ ≤ _ := measureReal_mono h1
         _ ≤ _ := measureReal_union_le _ _

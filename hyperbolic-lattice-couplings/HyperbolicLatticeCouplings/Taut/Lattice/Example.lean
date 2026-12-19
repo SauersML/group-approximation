@@ -8,6 +8,9 @@ public import HyperbolicLatticeCouplings.Taut.Lattice.Torsion
 public import HyperbolicLatticeCouplings.Taut.Lattice.Twist
 public import HyperbolicLatticeCouplings.Taut.Model.Boost
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # Torsion-free cocompact lattices in `O(n,1)`, `U(n,1)` and `Sp(n,1)`
 
@@ -28,9 +31,6 @@ Harish-Chandra (Arithmetic subgroups of algebraic groups, Ann. of Math. 75, 1962
 and T. Tamagawa (On the compactness of arithmetically defined homogeneous spaces, Ann. of Math. 76,
 1962).
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 
@@ -351,7 +351,7 @@ theorem discreteTopology_twistLattice (hA : IsScalarOrder A) :
   have hF : (Metric.closedBall (0 : K × K) 2 ∩ (twist A : Set (K × K))).Finite := by
     haveI : DiscreteTopology (twist A).toAddSubgroup := discreteTopology_twist hA
     exact Metric.finite_isBounded_inter_isClosed ⟨discreteTopology_twist hA⟩
-      Metric.isBounded_closedBall (AddSubgroup.isClosed_of_discreteTopology (U := (twist A).toAddSubgroup))
+      Metric.isBounded_closedBall (AddSubgroup.isClosed_of_discrete (H := (twist A).toAddSubgroup))
   have hF1 : {M : Fin (n + 1) → Fin (n + 1) → K × K | ∀ i, M i ∈ {f : Fin (n + 1) → K × K |
       ∀ j, f j ∈ Metric.closedBall (0 : K × K) 2 ∩ (twist A : Set (K × K))}}.Finite :=
     Set.Finite.pi' fun _ => Set.Finite.pi' fun _ => hF
@@ -362,7 +362,7 @@ theorem discreteTopology_twistLattice (hA : IsScalarOrder A) :
     unscale K n * g.1.1.1 * scale K n
   have hc : Continuous c :=
     (continuous_const.matrix_mul (Units.continuous_val.comp
-      (continuous_subtypeVal.comp continuous_subtypeVal))).matrix_mul continuous_const
+      (continuous_subtype_val.comp continuous_subtype_val))).matrix_mul continuous_const
   have hinj : Function.Injective c := by
     intro g h hgh
     have h1 : unscale K n * g.1.1.1 * scale K n = unscale K n * h.1.1.1 * scale K n := hgh

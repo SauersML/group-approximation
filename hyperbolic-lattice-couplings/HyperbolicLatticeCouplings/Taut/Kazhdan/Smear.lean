@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # Averages over test functions of the first column
 
@@ -18,9 +21,6 @@ the vector `v` over `φ`. Along the one-parameter group of a boost its derivativ
 `smear v (der X φ)` (`hasDerivAt_smear`). Since the representation is isometric, the operators
 `der X` are skew for the inner products of these vectors (`smear_skew_unit`).
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 

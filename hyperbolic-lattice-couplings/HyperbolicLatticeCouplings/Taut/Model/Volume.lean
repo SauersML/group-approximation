@@ -155,7 +155,7 @@ theorem measurable_coneProj : Measurable (coneProj : K × V K n → V K n) := by
       (PiLp.continuous_apply 2 (fun _ : Fin n => K) i).measurable.comp measurable_snd
     have h2 : Measurable fun p : K × V K n => p.1⁻¹ := measurable_fst.inv
     exact h1.mul h2
-  exact (WithLp.measurable_toLp 2 (Fin n → K)).comp (Measurable.of_eval h)
+  exact (WithLp.measurable_toLp 2 (Fin n → K)).comp (measurable_pi_lambda _ h)
 
 theorem measurableSet_coneRegion : MeasurableSet (coneRegion K n) := by
   have h : Continuous fun p : K × V K n => ‖p.1‖ ^ 2 - ‖p.2‖ ^ 2 := by fun_prop
@@ -190,7 +190,7 @@ theorem cone_formula {s : Set (V K n)} (hs : MeasurableSet s) (hs1 : s ⊆ Metri
     have h2 : Prod.mk a ⁻¹' (coneRegion K n ∩ coneProj ⁻¹' s) =
         (fun x : V K n => rmul x a⁻¹) ⁻¹' (s ∩ {x | ‖a‖ < ch x}) := by
       ext x
-      simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_ofPred_eq, coneRegion, coneProj]
+      simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_setOf_eq, coneRegion, coneProj]
       have hx : ‖x‖ = ‖a‖ * ‖rmul x a⁻¹‖ := by
         rw [norm_rmul, norm_inv]
         field_simp

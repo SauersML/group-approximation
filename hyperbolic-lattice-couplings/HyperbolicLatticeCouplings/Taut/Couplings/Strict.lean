@@ -96,7 +96,7 @@ theorem measurableSet_existsUnique {ι α : Type*} [Countable ι] [MeasurableSpa
   have h : {x | ∃! i, P i x} =
       ⋃ i, {x | P i x} ∩ ⋂ j, ({x | P j x}ᶜ ∪ {_x | j = i}) := by
     ext x
-    simp only [mem_ofPred_eq, mem_iUnion, mem_inter_iff, mem_iInter, mem_union, mem_compl_iff]
+    simp only [mem_setOf_eq, mem_iUnion, mem_inter_iff, mem_iInter, mem_union, mem_compl_iff]
     constructor
     · rintro ⟨i, hi, hu⟩
       refine ⟨i, hi, fun j => ?_⟩
@@ -149,12 +149,12 @@ theorem exists_strict [Countable A] [Countable B] (h : IsCoupling A B m) :
     have := (hmem ω).1 hω 1
     rwa [one_smul] at this
   have happ : ∀ E : Set S, m.comap ((↑) : S → Ω) E = m (((↑) : S → Ω) '' E) := fun E =>
-    comap_subtypeVal_apply hS m E
+    comap_subtype_coe_apply hS m E
   have hms : ∀ g : A × B, Measurable fun ω : S => g • ω := fun g =>
-    ((h.measurable_smul g).comp measurable_subtypeVal).subtype_mk
+    ((h.measurable_smul g).comp measurable_subtype_coe).subtype_mk
   refine ⟨S, hS, hSc, ((↑) : S → Ω) ⁻¹' Y, ((↑) : S → Ω) ⁻¹' X, ?_⟩
-  refine ⟨hms, fun g => ?_, fun h0 => h.ne_zero ?_, measurable_subtypeVal hY, ?_,
-    fun ω => (hone ω ω.2).1, measurable_subtypeVal hX, ?_, fun ω => (hone ω ω.2).2⟩
+  refine ⟨hms, fun g => ?_, fun h0 => h.ne_zero ?_, measurable_subtype_coe hY, ?_,
+    fun ω => (hone ω ω.2).1, measurable_subtype_coe hX, ?_, fun ω => (hone ω ω.2).2⟩
   · refine Measure.ext fun E hE => ?_
     have himg : ((↑) : S → Ω) '' ((fun ω : S => g • ω) ⁻¹' E) =
         (fun ω : Ω => g • ω) ⁻¹' (((↑) : S → Ω) '' E) := by

@@ -87,11 +87,11 @@ omit [MeasurableConstSMul G X] in
 theorem exists_ae_eq_const_of_invariant [ErgodicSMul G X μ] {f : X → ℝ} (hf : Measurable f)
     (hinv : ∀ g : G, (fun x => f (g • x)) =ᵐ[μ] f) : ∃ κ : ℝ, f =ᵐ[μ] Function.const X κ := by
   refine exists_eventuallyEq_const_of_forall_separating MeasurableSet fun U hU => ?_
-  have h1 : EventuallyEmptyOrUniv (f ⁻¹' U) (ae μ) := by
+  have h1 : EventuallyConst (f ⁻¹' U) (ae μ) := by
     refine aeconst_of_forall_preimage_smul_ae_eq G (hf hU).nullMeasurableSet fun g => ?_
-    refine eventuallyEqSet_iff.2 ((hinv g).mono fun x hx => ?_)
+    refine eventuallyEq_set.2 ((hinv g).mono fun x hx => ?_)
     simp only [Set.mem_preimage, hx]
-  exact eventuallyEmptyOrUniv_iff.1 h1
+  exact eventuallyConst_set.1 h1
 
 end Ergodic
 

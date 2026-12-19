@@ -8,6 +8,9 @@ public import HyperbolicLatticeCouplings.Taut.Lattice.Godement
 public import HyperbolicLatticeCouplings.Taut.Lattice.Proper
 public import Mathlib.NumberTheory.Real.Irrational
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # A diagonal form over an order in `K × K`
 
@@ -16,9 +19,6 @@ contains no real numbers except integers. The pairs `(a + √2 b, a - √2 b)` w
 order `twist A` in `K × K`. A real diagonal form with coefficients in it that is negative definite in
 the second factor has no zero over `twist A`, so `godement` applies to it (`godement_twist`).
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 

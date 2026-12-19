@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.FreeModule.Determinant
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 public import Mathlib.Topology.MetricSpace.Polish
 
+set_option autoImplicit false
+
 /-!
 # Cutting a family of maps into injective pieces
 
@@ -24,8 +26,6 @@ Let `Q ω` be a family of maps, measurable in `(ω, y)` and continuous in `y` on
   `|y' - y| ≤ k |Q ω y' - Q ω y|` for some `k`, at a scale `1 / k`, and by continuity it is enough
   to ask this for `y'` in a countable dense set.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -117,7 +117,7 @@ theorem measurableSet_expanding (hU : IsOpen U) (hm : Measurable fun p : Ω × E
       ⋂ x ∈ D, {p : Ω × E | dist x p.2 < 1 / ((k : ℝ) + 1) →
         dist x p.2 ≤ ((k : ℝ) + 1) * dist (Q p.1 x) (Q p.1 p.2)} := by
     ext ⟨ω, y⟩
-    simp only [mem_inter_iff, mem_iInter, mem_ofPred_eq, mem_preimage]
+    simp only [mem_inter_iff, mem_iInter, mem_setOf_eq, mem_preimage]
     refine and_congr_right fun _ => ⟨fun h x hx => h x (hDU hx), fun h => ?_⟩
     exact le_of_dense hDU hD (continuousOn_dist continuousOn_id continuousOn_const)
       (continuousOn_const.mul (continuousOn_dist (hc ω) continuousOn_const)) h
@@ -138,7 +138,7 @@ theorem measurableSet_hasFDerivAt (hU : IsOpen U) (hm : Measurable fun p : Ω ×
         {q : (Ω × E) × (E →L[ℝ] E) | dist x q.1.2 < 1 / ((m : ℝ) + 1) →
           ‖Q q.1.1 x - Q q.1.1 q.1.2 - q.2 (x - q.1.2)‖ ≤ 1 / ((n : ℝ) + 1) * ‖x - q.1.2‖} := by
     ext ⟨⟨ω, y⟩, L⟩
-    simp only [mem_inter_iff, mem_iInter, mem_iUnion, mem_ofPred_eq, mem_preimage]
+    simp only [mem_inter_iff, mem_iInter, mem_iUnion, mem_setOf_eq, mem_preimage]
     refine and_congr_right fun hy => ?_
     rw [hasFDerivAt_iff_isLittleO, Asymptotics.isLittleO_iff]
     constructor
@@ -253,7 +253,7 @@ theorem measurable_count_regular [StandardBorelSpace Ω] (hU : IsOpen U)
     have hset : {y | (ω, y) ∈ A} = ⋃ n, {y | (ω, y) ∈ C n} := by
       ext y
       rw [← hCA]
-      simp only [mem_ofPred_eq, mem_iUnion]
+      simp only [mem_setOf_eq, mem_iUnion]
     have hcount := encard_eq_tsum (Q := Q ω) (C := fun n => {y | (ω, y) ∈ C n})
       (fun n m hnm => (hd hnm).preimage (Prod.mk ω))
       (fun n y hy x hx hyx => (Prod.mk.inj (hinj n hy hx (Prod.ext rfl hyx))).2) z

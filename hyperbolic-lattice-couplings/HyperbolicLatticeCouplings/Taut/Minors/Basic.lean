@@ -8,6 +8,8 @@ public import HyperbolicLatticeCouplings.Taut.Minors.Statement
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Data.Nat.Choose.Sum
 
+set_option autoImplicit false
+
 /-!
 # Norms of minors: products and sums
 
@@ -16,8 +18,6 @@ products, sums with their mixed terms, powers of the operator norm, continuity i
 The bound for sums is proved by fixing some of the entries of an alternating form: what remains is
 an alternating form in the other entries.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -191,7 +191,7 @@ private noncomputable def fixOutside (ω : F [⋀^ι]→ₗ[ℝ] ℝ) (s : Finse
   map_eq_zero_of_eq' := by
     intro z i j h hij
     have e : ∀ l : {i // i ∈ s}, (if h : (l : ι) ∈ s then z ⟨l, h⟩ else v l) = z l :=
-      fun l => dite_eq_left l.2
+      fun l => dif_pos l.2
     change ω (fun l => if h : l ∈ s then z ⟨l, h⟩ else v l) = 0
     exact ω.map_eq_zero_of_eq _ ((e i).trans (h.trans (e j).symm)) fun h => hij (Subtype.ext h)
 
@@ -206,10 +206,10 @@ theorem abs_piecewise_le [Fintype ι] (ω : F [⋀^ι]→ₗ[ℝ] ℝ) (A : E �
     |ω (s.piecewise (fun i => A (x i)) v)| ≤ C * minorNorm s.card A * ∏ i ∈ s, ‖x i‖ := by
   have key : ∀ z : {i // i ∈ s} → F, |fixOutside ω s v z| ≤ C * ∏ i, ‖z i‖ := by
     intro z
-    have h := hω (fun l => if h : l ∈ s then z ⟨l, h⟩ else v l) fun i hi => dite_eq_right hi
+    have h := hω (fun l => if h : l ∈ s then z ⟨l, h⟩ else v l) fun i hi => dif_neg hi
     have e : ∏ i ∈ s, ‖(fun l => if h : l ∈ s then z ⟨l, h⟩ else v l) i‖ = ∏ i, ‖z i‖ := by
       rw [← Finset.prod_coe_sort s]
-      exact Finset.prod_congr rfl fun i _ => congrArg norm (dite_eq_left i.2)
+      exact Finset.prod_congr rfl fun i _ => congrArg norm (dif_pos i.2)
     rw [e] at h
     rwa [fixOutside_apply]
   have h := abs_pullback_le_of_card (Fintype.card_coe s) A (fixOutside ω s v) hC key fun i => x i

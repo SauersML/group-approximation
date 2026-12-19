@@ -9,18 +9,20 @@ public import HyperbolicLatticeCouplings.Algebra.HyperbolicSlimTriangles
 /-!
 # Slim triangles imply Gromov's four-point condition
 
-`SlimImpliesFourPoint` in `Algebra/HyperbolicSlimTriangles.lean` states the
-direction of the classical equivalence (Bridson and Haefliger, *Metric Spaces of
-Non-Positive Curvature*, III.H.1.17; Ghys and de la Harpe) that turns the
-slim-triangles picture into the inequality `Algebra/HyperbolicGroup.lean` takes as
-the definition of hyperbolicity.  This module proves it:
+`Algebra/HyperbolicSlimTriangles.lean` records `SlimImpliesFourPoint` as an open
+`Prop`-valued definition: the direction of the classical equivalence (Bridson
+and Haefliger, *Metric Spaces of Non-Positive Curvature*, III.H.1.17; Ghys and
+de la Harpe) that turns the slim-triangles picture into the inequality
+`Algebra/HyperbolicGroup.lean` takes as the definition of hyperbolicity.
+
+This module proves it, with no citation and no analytic input:
 
 * `exists_isBetween_twiceGromovProduct_le` --- the geometric half of the
   comparison between Gromov products and distances to sides;
 * `isFourPointHyperbolic_of_isSlimTriangles` --- `δ`-slim triangles give the
   four-point condition at `3δ + 1`;
-* `slimImpliesFourPoint` --- the statement itself;
-* `isHyperbolicGroup_of_isSlimTriangles` --- slim
+* `slimImpliesFourPoint` --- the recorded statement, discharged;
+* `isHyperbolicGroup_of_isSlimTriangles` --- the form a consumer wants: slim
   triangles over a *finite* symmetric alphabet make the group hyperbolic.
 
 ## The one lemma that carries the geometry
@@ -63,7 +65,7 @@ letter at a time.
 (the least good `i` beats `i - 1` by one), and the `3` is one `δ` for each of
 the three approximations: `pk` to `q₁`, `p` to its point of `[b,c]`, and the
 point of `[b,c]` to the side of the second triangle.  No attempt is made to
-sharpen it.
+sharpen it; every consumer quantifies the constant existentially.
 
 ## The converse, and the equivalence
 
@@ -76,7 +78,8 @@ case `d(x,p) > (y·z)_x` is the same argument run from `y`, since
 
 So `exists_isSlimTriangles_iff_exists_isFourPointHyperbolic`: over a fixed
 symmetric generating set the two conditions are equivalent, with constants
-`3δ + 1` and `4δ`.
+`3δ + 1` and `4δ`.  Both statements that
+`Algebra/HyperbolicSlimTriangles.lean` records as open are now theorems.
 -/
 
 set_option linter.unusedSectionVars false
@@ -221,7 +224,10 @@ theorem slimImpliesFourPoint : SlimImpliesFourPoint := by
   intro H inst S δ hS hslim
   exact ⟨3 * δ + 1, isFourPointHyperbolic_of_isSlimTriangles hS hslim⟩
 
-/-- **Slim triangles over a finite alphabet make the group hyperbolic.** -/
+/-- **Slim triangles over a finite alphabet make the group hyperbolic.**  This
+is the form a consumer wants: a combinatorial argument that produces slim
+triangles --- small cancellation, for instance --- now lands in
+`Hyperbolic.IsHyperbolicGroup` without any further geometry. -/
 theorem isHyperbolicGroup_of_isSlimTriangles {S : Finset G} {δ : ℕ}
     (hS : IsSymmetricGeneratingSet (S : Set G))
     (hslim : IsSlimTriangles (S : Set G) δ) : IsHyperbolicGroup G :=
@@ -305,7 +311,8 @@ theorem fourPointImpliesSlim : FourPointImpliesSlim := by
   intro H inst S δ hS hδ
   exact ⟨4 * δ, isSlimTriangles_of_isFourPointHyperbolic hS hδ⟩
 
-/-- **The two conditions are equivalent**: over a fixed symmetric generating set, having slim triangles at some
+/-- **The two conditions are equivalent**, in the repository's discrete
+setting: over a fixed symmetric generating set, having slim triangles at some
 constant and satisfying the four-point condition at some constant are the same
 statement.  Both directions are proved here, with the constants `3δ + 1` and
 `4δ`. -/

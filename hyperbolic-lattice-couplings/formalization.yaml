@@ -73,14 +73,14 @@ sources:
       those of Bader, Furman and Sauer, Furman, Savini, Fisher and Hitchman, Fisher and Margulis, Kim and Kim, and Ma and Messaci. The
       newest paper looked at is arXiv:2612.25591 (17 December 2026; abstract). Not searched: Google Scholar, and MathSciNet and zbMATH
       except for single reviews. Not opened: the papers marked so below, and arXiv:2607.22303, whose authors do not want it read by AI.
-      Talks are easy to miss. On 18 December 2026 the titles of the works that OpenAlex lists as citing eight of the sources were searched by words; some of these lists lack a few titles. No earlier proof of the first two theorems was found.
+      Talks are easy to miss. OpenAlex, 19 December: the 20 newest works citing Bader-Furman-Sauer (W2101769336) were read by title; none treats lattices in Sp(n,1) or the Cayley plane.
       For the third theorem, two AI agents searched, one on 17 and one on 18 December 2026, and found no explicit exponent above 2 in
       print for Sp(n,1) or its lattices; a weaker explicit range follows in a few lines from printed facts. Searched on 17 December:
       the web, arXiv's own search, the arXiv and Zenodo records at DataCite, public GitHub repositories, MathOverflow, and the works
       that cite Bader, Furman, Gelander and Monod, Chatterji, Druţu and Haglund, and Druţu and Mackay (Semantic Scholar). Searched on
       18 December: the web, arXiv's own search, zbMATH, the titles on hexagonmath.org, public GitHub repositories, the entries of
       Palomar, and the works that cite eight of the sources (OpenAlex; five of these lists lack a few titles). Not searched:
-      MathSciNet and Google Scholar. MathOverflow has not been searched yet in the second search.
+      MathSciNet and Google Scholar. MathOverflow searched 19 December (L^p fixed points for Sp(n,1) lattices; integrable couplings of quaternionic lattices): nothing found.
 
   - title: "Integrable measure equivalence and rigidity of hyperbolic lattices"
     authors: ["Uri Bader", "Alex Furman", "Roman Sauer"]
@@ -497,7 +497,7 @@ review:
   notes: >-
     Two AI agents that had no part in the proof read the statement files, the tests and the texts and compared every definition
     and the first two theorems with the source. They found that they agree, apart from the divergences named above. They did not
-    read the Lean proofs of the library. One of them also compared the third theorem and the present texts with the Lean statements. No human expert has reviewed this
+    read the Lean proofs of the library. The third theorem and its texts were compared by the lead on 18 December (statements read; cusp proofs checked by the Lean kernel only). No human expert has reviewed this
     work.
 
 alignment:

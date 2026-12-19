@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 public import Mathlib.MeasureTheory.Function.L2Space
 
+set_option autoImplicit false
+
 /-!
 # The mean of the Busemann functions: proper, convex, with one critical point
 
@@ -16,8 +18,6 @@ Everything about convexity comes from one inequality for a single Busemann funct
 (`Lines.busemann_line`): if the gradient of the mean at the centre is 0, then the mean is positive
 everywhere else (`energy_pos_of_meanGrad_eq_zero`).
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

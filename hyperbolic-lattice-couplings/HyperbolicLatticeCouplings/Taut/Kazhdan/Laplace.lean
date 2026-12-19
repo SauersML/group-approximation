@@ -7,6 +7,8 @@ module
 public import HyperbolicLatticeCouplings.Taut.Kazhdan.Field
 public import HyperbolicLatticeCouplings.Taut.Kazhdan.Gap
 
+set_option autoImplicit false
+
 /-!
 # The Laplacian of a function of the first entry
 
@@ -15,8 +17,6 @@ assumptions of the inequality with the gap (`isGapData`). The Laplacian of `β` 
 `lap_base`: on the first column of a matrix of `Sp(n,1)` it depends only on the norm of the first
 entry.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -62,7 +62,7 @@ theorem lap_base (hb : IsProfile b) (c : Col n) :
   have h1 : ∀ (i : Fin n) (p : Fin 4), (op i (qu p) (op i (qu p) (base hb))).1 c =
       4 * deriv (deriv b) (‖c 0‖ ^ 2) * inner ℝ (c 0) (star (qu p) * c i.succ) ^ 2 +
         2 * deriv b (‖c 0‖ ^ 2) * (‖c i.succ‖ ^ 2 + ‖c 0‖ ^ 2) := fun i p => by
-    rw [op_apply, op_apply, der_der_base_apply, mv_zero, mv_zero, mv_succ, ite_eq_left rfl,
+    rw [op_apply, op_apply, der_der_base_apply, mv_zero, mv_zero, mv_succ, if_pos rfl,
       ← mul_assoc (star (qu p)), star_qu_mul_qu, one_mul, norm_mul, norm_star, norm_qu, one_mul,
       real_inner_self_eq_norm_sq]
     ring

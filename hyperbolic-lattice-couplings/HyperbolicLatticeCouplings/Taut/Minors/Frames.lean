@@ -8,6 +8,8 @@ public import HyperbolicLatticeCouplings.Taut.Minors.Basic
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.InnerProductSpace.Orientation
 
+set_option autoImplicit false
+
 /-!
 # Norms of minors in orthonormal frames
 
@@ -19,8 +21,6 @@ each `k`-dimensional subspace. Three consequences:
 * if `|A x| ≤ a |x|` for all `x` and `|A x| ≤ b |x|` on a hyperplane, then
   `minorNorm (k + 1) A ≤ a * b ^ k`: only one direction is bad.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -146,7 +146,7 @@ theorem exists_minorForm {k : ℕ} {y : Fin k → E₂} (hy : Orthonormal ℝ y)
     rfl
   · rw [one_mul]
     refine (abs_det_le (EuclideanSpace.basisFun (Fin k) ℝ) fun i => coords y (v i)).trans ?_
-    refine Finset.prod_le_prod₀ (fun i _ => norm_nonneg _) fun i _ => ?_
+    refine Finset.prod_le_prod (fun i _ => norm_nonneg _) fun i _ => ?_
     exact norm_coords_le hy (v i)
 
 /-- A form on `k` vectors is bounded by their minor in some orthonormal frame. -/

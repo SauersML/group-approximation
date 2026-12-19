@@ -13,6 +13,8 @@ public import Mathlib.Analysis.SpecialFunctions.Artanh
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Tactic.Module
 
+set_option autoImplicit false
+
 /-!
 # Busemann functions of the ball: explicit formulas
 
@@ -20,8 +22,6 @@ The Busemann function along a line through the centre is half the logarithm of a
 exponential functions with coefficients that are not negative. So it lies above its tangents
 (`busemann_line`). The gradient and the second derivative are explicit (`grad`, `hessAt`).
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -211,10 +211,10 @@ theorem lineSum_eq (v : V) (s : ℝ) :
         Real.sinh s ^ 2 * ‖L.proj ξ v‖ ^ 2 := by
     field_simp
   have h2 : Real.exp (2 * s) = Real.exp s ^ 2 := by
-    rw [← Real.exp_natCast_mul]
+    rw [← Real.exp_nat_mul]
     norm_num
   have h3 : Real.exp (-2 * s) = Real.exp (-s) ^ 2 := by
-    rw [← Real.exp_natCast_mul]
+    rw [← Real.exp_nat_mul]
     congr 1
     push_cast
     ring
@@ -382,7 +382,7 @@ theorem hasFDerivAt_grad {y : V} (hy : y ∈ ball (0 : V) 1) :
 /-! ### Continuity in both variables -/
 
 theorem continuous_gap : Continuous fun p : Boundary V × V => L.gap p.1 p.2 :=
-  (continuous_subtypeVal.comp continuous_fst).sub
+  (continuous_subtype_val.comp continuous_fst).sub
     ((L.continuous_proj.comp continuous_fst).clm_apply continuous_snd)
 
 omit [InnerProductSpace ℝ V] in

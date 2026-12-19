@@ -112,7 +112,7 @@ theorem frameVol_ne_top_of_isCompact (hL : Continuous fun y => (L y : E →L[ℝ
   have h1 : IntegrableOn (fun _ : E => (1 : ℝ)) S (frameVol μ L) := by
     rw [integrableOn_frameVol_iff hL hp]
     exact ((continuous_det_frame hL).mul continuous_const).continuousOn.integrableOn_compact hS
-  have h2 := (integrableOn_const_iff (C := (1 : ℝ)) eNorm_ne_top).1 h1
+  have h2 := (integrableOn_const_iff (C := (1 : ℝ)) enorm_ne_top).1 h1
   exact (h2.resolve_left (by simp)).ne
 
 end Volume
@@ -162,7 +162,7 @@ theorem areaFormula_frames (hL : Continuous fun y => (L y : E →L[ℝ] E))
       ae_restrict_of_ae h7] with y hy h9
     rw [indicator_of_mem (show Q y ∈ S from hy), mul_one, ENNReal.ofReal_eq_zero] at h9
     have h8 : (fderiv ℝ Q y).det = 0 := abs_eq_zero.1 (le_antisymm h9 (abs_nonneg _))
-    rw [det_frameDeriv L, h8, mul_zero, zero_mul, eNorm_zero]
+    rw [det_frameDeriv L, h8, mul_zero, zero_mul, enorm_zero]
   signed := by
     intro g hg hint
     have h3 : ∀ y, (L y : E →L[ℝ] E).det * ((frameDeriv L Q y).det * g (Q y)) =

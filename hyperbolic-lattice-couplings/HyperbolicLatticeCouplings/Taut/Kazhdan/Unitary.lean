@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Group.Integral
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # Averages of a unitary representation over functions with compact support
 
@@ -20,9 +23,6 @@ unimodular group the average over a symmetric function is self-adjoint (`avg_adj
 If the inner products of a vector with the range of a self-adjoint operator are small, the vector is
 close to the kernel (`exists_near_ker`).
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 

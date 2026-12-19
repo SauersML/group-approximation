@@ -12,6 +12,9 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Measure.OpenPos
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # Equivariant functions that are equal to their averages
 
@@ -22,9 +25,6 @@ a continuous equivariant function for the affine action that is equal to its ave
 (`exists_conv_eq`). It is the sum of a series that converges uniformly, because an average is at
 each point at most a constant times the integral over the fundamental domain (`exists_conv_le`).
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 
@@ -172,7 +172,7 @@ theorem eq_zero_of_setIntegral_le [Countable Γ] (D : Domain μ Γ)
     exact hg1 ((Real.rpow_eq_zero (norm_nonneg _) hr.ne').1 h5)
   have h4 : ∀ γ : Γ, γ • t = t := fun γ => by
     ext x
-    rw [Set.mem_smul_set_iff_inv_smul_mem, ht, Set.mem_ofPred_eq, Set.mem_ofPred_eq, hi]
+    rw [Set.mem_smul_set_iff_inv_smul_mem, ht, Set.mem_setOf_eq, Set.mem_setOf_eq, hi]
   have h5 := (hto.measure_eq_zero_iff μ).1 (D.isFundamentalDomain.measure_zero_of_invariant t h4 h3)
   by_contra h6
   have h7 : g ∈ t := by

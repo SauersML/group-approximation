@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
+set_option autoImplicit false
+
 /-!
 # Minors of the derivative of a centre of mass
 
@@ -21,8 +23,6 @@ constant times `R` (`minorNorm_le_of_weights`). The weights need not add up to 1
 The proof applies the bound for barycentres (`LemmaTwoForDerivatives`) to `H = Q / (1 + t)` with
 `t = ∑ φ i ^ p * a i` and `Q = ∑ φ i ^ p * a i • z i ⊗ z i`.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

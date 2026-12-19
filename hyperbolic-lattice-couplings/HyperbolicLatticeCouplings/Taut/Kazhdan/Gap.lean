@@ -8,6 +8,8 @@ public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Analysis.Quaternion
 public import Mathlib.Tactic.Module
 
+set_option autoImplicit false
+
 /-!
 # The gap `8 n` of quaternionic hyperbolic space, as an identity
 
@@ -30,8 +32,6 @@ parallel tensor that is orthogonal to the curvature, are due to K. Corlette (Ann
 N. Mok (Harmonic forms with values in locally constant Hilbert bundles, 1995) and P. Pansu (Bull.
 Soc. Math. France 126 (1998), Lemma 4 and Corollary 6) deduced property (T) from them.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -200,7 +200,7 @@ theorem sum_unit (i j : Fin n) (r : ℍ[ℝ]) {q : ℍ[ℝ]} (hq : IsImUnit q) :
         (if i = j then X i (qu p * star (qu p * q) * (r * q)) β else 0) -
           (if i = j then X i (qu p * q * star (qu p) * (r * q)) β else 0) -
           X j (r * q * (star (qu p) * (qu p * q) - star (qu p * q) * qu p)) β := fun p => by
-      rw [hX.third, ite_eq_left (rfl : i = i)]
+      rw [hX.third, if_pos (rfl : i = i)]
     rw [Finset.sum_congr rfl fun p _ => h3 p, Finset.sum_sub_distrib, Finset.sum_sub_distrib,
       sum_apply_eq, sum_unit_sub hq, mul_assoc, hq.mul_self]
     have h4 : ∑ p, (if i = j then X i (qu p * star (qu p * q) * (r * q)) β else 0) = 0 := by
@@ -228,7 +228,7 @@ theorem sum_one (i j : Fin n) (r : ℍ[ℝ]) :
   have h1 : ∀ p, X i (qu p) (X i (qu p) (X j r β)) = X j r (X i (qu p) (X i (qu p) β)) +
       ((if j = i then X i (qu p * star r * qu p) β else 0) - X j (r * star (qu p) * qu p) β -
         (if i = j then X i (qu p * (star (qu p) * r - star r * qu p)) β else 0)) := fun p => by
-    rw [hX.symm i j (qu p) r, ← sub_eq_iff_eq_add', hX.third, ite_eq_left (rfl : i = i)]
+    rw [hX.symm i j (qu p) r, ← sub_eq_iff_eq_add', hX.third, if_pos (rfl : i = i)]
   rw [Finset.sum_congr rfl fun p _ => h1 p, Finset.sum_add_distrib, Finset.sum_sub_distrib,
     Finset.sum_sub_distrib, sum_apply_eq, sum_mul_star_mul, map_smul, LinearMap.smul_apply]
   by_cases hij : i = j
@@ -237,7 +237,7 @@ theorem sum_one (i j : Fin n) (r : ℍ[ℝ]) :
     rw [sum_apply_eq, sum_apply_eq, sum_mul_mul, sum_mul_sub, star_star, map_smul, map_smul,
       LinearMap.smul_apply, LinearMap.smul_apply]
     module
-  · simp only [ite_eq_right hij, ite_eq_right (Ne.symm hij), Finset.sum_const_zero]
+  · simp only [if_neg hij, if_neg (Ne.symm hij), Finset.sum_const_zero]
     module
 
 /-- The square of the first derivatives. -/
@@ -250,7 +250,7 @@ theorem sum_sum_one (j : Fin n) (r : ℍ[ℝ]) :
     ∑ i, ∑ p, X i (qu p) (X i (qu p) (X j r β)) =
       X j r (lap X β) - (4 * n + 8 : ℝ) • X j r β := by
   rw [Finset.sum_congr rfl fun i _ => hX.sum_one i j r, Finset.sum_sub_distrib,
-    Finset.sum_sub_distrib, Finset.sum_ite_eq' Finset.univ j, ite_eq_left (Finset.mem_univ j),
+    Finset.sum_sub_distrib, Finset.sum_ite_eq' Finset.univ j, if_pos (Finset.mem_univ j),
     Finset.sum_const, Finset.card_univ, Fintype.card_fin, ← Nat.cast_smul_eq_nsmul ℝ, lap, map_sum]
   simp only [map_sum]
   module
@@ -339,7 +339,7 @@ theorem sum_trace_le :
   have h1 : ∑ i, ‖T (∑ p, X i (qu p) (X i (qu p) β))‖ ^ 2 =
       ∑ j, ∑ i, if i = j then ‖T (∑ p, X i (qu p) (X i (qu p) β))‖ ^ 2 else 0 :=
     Finset.sum_congr rfl fun j _ => by
-      rw [Finset.sum_ite_eq' Finset.univ j, ite_eq_left (Finset.mem_univ j)]
+      rw [Finset.sum_ite_eq' Finset.univ j, if_pos (Finset.mem_univ j)]
   have h2 : ∀ q : ℍ[ℝ], ∑ j, ∑ i, ∑ r, ∑ p, inner ℝ (T (X i (qu p) (X j (qu r) β)))
       (T (X i (qu p * q) (X j (qu r * q) β))) =
       ∑ j, ∑ r, ∑ i, ∑ p, inner ℝ (T (X i (qu p) (X j (qu r) β)))

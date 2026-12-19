@@ -39,7 +39,7 @@ theorem continuous_lift : Continuous (lift : V K n → Fin (n + 1) → K) := by
 
 theorem continuous_mulVec_lift :
     Continuous fun p : hypGroup K n × V K n => p.1.1.1 *ᵥ lift p.2 :=
-  (Units.continuous_val.comp (continuous_subtypeVal.comp continuous_fst)).matrix_mulVec
+  (Units.continuous_val.comp (continuous_subtype_val.comp continuous_fst)).matrix_mulVec
     (continuous_lift.comp continuous_snd)
 
 theorem continuous_den_uncurry : Continuous fun p : hypGroup K n × V K n => den p.1 p.2 :=
@@ -81,7 +81,7 @@ theorem isClosed_hypGroup :
       ⋂ (X : Fin (n + 1) → K) (Y : Fin (n + 1) → K),
         {g | form (g.1 *ᵥ X) (g.1 *ᵥ Y) = form X Y} := by
     ext g
-    simp only [Set.mem_iInter, Set.mem_ofPred_eq]
+    simp only [Set.mem_iInter, Set.mem_setOf_eq]
     rfl
   rw [h]
   refine isClosed_iInter fun X => isClosed_iInter fun Y => isClosed_eq ?_ continuous_const

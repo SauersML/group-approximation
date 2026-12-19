@@ -8,6 +8,8 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Group.Action
 
+set_option autoImplicit false
+
 /-!
 # Fixed points for all actions that preserve a measure
 
@@ -16,8 +18,6 @@ measure, every affine action of `K` on `L ^ p` of `Y` with values in `H` has a f
 linear part moves the norms of the values by the action on `Y`. It is used to pass from one group to
 another.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 

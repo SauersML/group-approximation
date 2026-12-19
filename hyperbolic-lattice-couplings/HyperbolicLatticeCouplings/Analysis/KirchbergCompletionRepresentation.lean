@@ -13,6 +13,10 @@ public import Mathlib.Topology.Algebra.LinearMapCompletion
 A linear isometry equivalence of a real pre-inner-product space extends to one
 of its Hilbert completion, and a group homomorphism into the linear isometry
 equivalences extends to a homomorphism on the completion.
+
+Kirchberg's Theorem 1.1 uses this twice: for the dilation of a positive
+definite matrix function, and for the diagonal representation on the completed
+tensor square.
 -/
 
 @[expose] public section
@@ -60,7 +64,7 @@ theorem completionMap_apply_symm (e : E ≃ₗᵢ[ℝ] E) (x : Completion E) :
 
 /-- The extension of a linear isometry equivalence to the completion. -/
 noncomputable def completionEquiv (e : E ≃ₗᵢ[ℝ] E) : Completion E ≃ₗᵢ[ℝ] Completion E where
-  toLinearEquiv := LinearEquiv.ofLinearMap (completionMap e : Completion E →ₗ[ℝ] Completion E)
+  toLinearEquiv := LinearEquiv.ofLinear (completionMap e : Completion E →ₗ[ℝ] Completion E)
     (completionMap e.symm : Completion E →ₗ[ℝ] Completion E)
     (LinearMap.ext fun x ↦ completionMap_symm_apply e x)
     (LinearMap.ext fun x ↦ completionMap_apply_symm e x)

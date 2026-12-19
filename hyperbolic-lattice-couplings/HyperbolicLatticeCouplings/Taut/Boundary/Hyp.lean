@@ -63,7 +63,7 @@ theorem visualKernel_apply (y : Hyp K n) : visualKernel K n y = visual y := by
 theorem hasCentre_bdry (hN : 2 ≤ n * Module.finrank ℝ K) :
     HasCentre (hypGroup K n) (Bdry K n) (Hyp K n) := by
   refine ⟨Bary.hypBar, visualKernel K n, ⟨fun y => ?_⟩,
-    (Bary.measurable_hypBar K n).comp measurable_subtypeVal, fun g μ hμ => ?_, fun g y => ?_⟩
+    (Bary.measurable_hypBar K n).comp measurable_subtype_coe, fun g μ hμ => ?_, fun g y => ?_⟩
   · rw [visualKernel_apply]
     exact isProbabilityMeasure_visual hN y
   · haveI := hμ.1
@@ -72,8 +72,8 @@ theorem hasCentre_bdry (hN : 2 ≤ n * Module.finrank ℝ K) :
     exact (map_smul_visual hN g y).symm
 
 theorem quasiMeasurePreserving_visual0 (hN : 2 ≤ n * Module.finrank ℝ K) (g : hypGroup K n) :
-    QuasiMeasurePreserving (fun ξ : Bdry K n => g • ξ) (visual0 K n) (visual0 K n) := by
-  refine ⟨(continuous_const_smul g).measurable.aemeasurable, ?_⟩
+    Measure.QuasiMeasurePreserving (fun ξ : Bdry K n => g • ξ) (visual0 K n) (visual0 K n) := by
+  refine ⟨(continuous_const_smul g).measurable, ?_⟩
   have h := visual_absolutelyContinuous (g • (0 : Hyp K n)) 0
   rwa [← map_smul_visual0 hN, visual_zero] at h
 

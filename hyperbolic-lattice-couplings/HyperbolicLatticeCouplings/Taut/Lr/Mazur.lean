@@ -8,6 +8,9 @@ public import HyperbolicLatticeCouplings.Taut.Lr.Pack
 public import HyperbolicLatticeCouplings.Taut.Lr.Power
 public import Mathlib.Analysis.Normed.Affine.MazurUlam
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # The maps of S. Mazur between `L ^ r` and `L ^ 2`
 
@@ -21,9 +24,6 @@ the space that preserves the measure. Then the maps carry it to an action on `L 
 isometries (`onTwo`). This is the way of U. Bader, A. Furman, T. Gelander and N. Monod (2007) to use
 property (T) for actions on `L ^ r`.
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 

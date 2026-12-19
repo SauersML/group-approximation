@@ -71,14 +71,14 @@ theorem exists_admissible {Φ : Ω × B → B} (hΦ : Measurable Φ)
     Measurable.ite (measurable_fst hT) measurable_snd hΦ, fun ω => ?_, ?_⟩
   · by_cases hω : ω ∈ T
     · have h1 : (fun b => if (ω, b).1 ∈ T then (ω, b).2 else Φ (ω, b)) = fun b => b :=
-        funext fun b => ite_eq_left hω
+        funext fun b => if_pos hω
       change Admissible 𝓗 fun b => if (ω, b).1 ∈ T then (ω, b).2 else Φ (ω, b)
       rw [h1]
       refine ⟨measurable_id, fun y => ?_⟩
       rw [Measure.map_id']
       exact 𝓗.noAtoms y
     · have h1 : (fun b => if (ω, b).1 ∈ T then (ω, b).2 else Φ (ω, b)) = fun b => Φ (ω, b) :=
-        funext fun b => ite_eq_right hω
+        funext fun b => if_neg hω
       change Admissible 𝓗 fun b => if (ω, b).1 ∈ T then (ω, b).2 else Φ (ω, b)
       rw [h1]
       have h2 : Measurable fun b => Φ (ω, b) := hΦ.comp measurable_prodMk_left
@@ -89,7 +89,7 @@ theorem exists_admissible {Φ : Ω × B → B} (hΦ : Measurable Φ)
       rw [Measure.map_apply h2 (measurableSet_singleton c)]
       exact 𝓗.ac y 0 (h3 c)
   · filter_upwards [measure_eq_zero_iff_ae_notMem.1 hT0] with ω hω b
-    exact ite_eq_right hω
+    exact if_neg hω
 
 end Admissible
 
@@ -233,15 +233,15 @@ theorem exists_equivariant_isometries [MeasurableSingletonClass B] (𝓑 : Baryc
     rw [h1]
     exact Measurable.ite hT measurable_const ((hFm true).comp measurable_prodMk_right)
   · by_cases hω : ω ∈ T
-    · simp only [ite_eq_left hω]
+    · simp only [if_pos hω]
       exact ⟨Function.bijective_id, fun _ _ => rfl⟩
-    · simp only [ite_eq_right hω]
+    · simp only [if_neg hω]
       refine natural_isometry 𝓑 (ha true ω) ?_
       by_contra h
       exact hω (hTs h)
   · have h1 := measure_eq_zero_iff_ae_notMem.1 hT0
     filter_upwards [h1, (hinv γ).quasiMeasurePreserving.ae h1, hFe true γ] with ω h2 h3 h4 y
-    simp only [ite_eq_right h2, ite_eq_right h3]
+    simp only [if_neg h2, if_neg h3]
     exact h4 y
 
 end HyperbolicLatticeCouplings.Lib.Taut.Deform

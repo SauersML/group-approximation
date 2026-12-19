@@ -142,7 +142,7 @@ theorem linAct_mem (g : hypGroup K n) (p : K × V K n) :
     linAct g p ∈ coneRegion K n ↔ p ∈ coneRegion K n := by
   have h := reForm_linAct g p p
   simp only [reForm_apply, real_inner_self_eq_norm_sq] at h
-  simp only [coneRegion, Set.mem_ofPred_eq, h]
+  simp only [coneRegion, Set.mem_setOf_eq, h]
 
 theorem coneProj_linAct (g : hypGroup K n) {p : K × V K n} (hp : p ∈ coneRegion K n) :
     coneProj (linAct g p) = frac g (coneProj p) := by

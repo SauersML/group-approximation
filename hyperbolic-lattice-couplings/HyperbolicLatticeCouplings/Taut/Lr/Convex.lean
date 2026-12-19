@@ -9,6 +9,9 @@ public import HyperbolicLatticeCouplings.Taut.Lr.Power
 public import HyperbolicLatticeCouplings.Taut.Lr.Weight
 public import Mathlib.Analysis.MeanInequalitiesPow
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # Averages contract in a uniformly convex space
 
@@ -31,9 +34,6 @@ least `ε ‖Ψ g‖`.
 That such a gap makes averages contract on uniformly convex spaces is due to C. Druţu and P. Nowak
 (J. reine angew. Math. 754, 2019), for averages over the group that acts.
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 

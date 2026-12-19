@@ -19,9 +19,13 @@ so nothing is known about the letters around it.
 
 ## Why this is stated over `ℕ`, on `wordDist`
 
-A side of a polygon in `Γ(G, X ⊔ ℋ)` is a *word*, and its vertex set carries
-`wordDist`, which is not a geodesic metric: between two vertices at distance `n`
-there is no continuum of points.
+`Sofic/HullSuitabilityGeometry.lean` has thin triangles over `ℝ`, for sides
+given as `IsGeodesicSegment f 0 L` in a `PseudoMetricSpace`.  That form cannot
+be used here.  A side of a polygon in `Γ(G, X ⊔ ℋ)` is a *word*, and its vertex
+set carries `wordDist`, which is not a geodesic metric --- between two vertices
+at distance `n` there is no continuum of points, so no `IsGeodesicSegment` joins
+them.  (The realisation `CayleyGeodesicModel.Point` does have geodesics; the
+vertex model does not, and it is the vertex model the polygon lives in.)
 
 `Algebra/HyperbolicSlimTriangles.lean` is stated in exactly the right
 vocabulary: `IsBetween S b p c` is `d(b,p) + d(p,c) = d(b,c)`, which needs no
@@ -46,7 +50,15 @@ between the same endpoints at the same distance from one of them.
 ## Constants
 
 `4δ` from slimness, `2δ` from the half-step, so `6δ` for a triangle.  Nothing
-here is sharp.
+here is sharp and nothing downstream needs it to be: Lemma 4.16 only asks for
+*some* `θ` with quadrangle thinness, and its corner offset is `θ + 1`.
+
+At `μ = 1`, `b = 0` a quasi-geodesic side of `OsinComponents.IsQuasiGeodesicPolygon`
+is exactly an `IsGeodesicChain`, so this is the regime where Lemma 4.15 costs
+no stability theorem at all.  For `b > 0` a side is a quasi-geodesic chain and
+the constant is Morse's; `ElementaryMorseChord.exists_bound_chord_near_chain`
+proves that, but over `ℝ` and against an `IsGeodesicSegment` chord, so it is the
+realisation and not the vertex model that would have to carry it.
 -/
 
 @[expose] public section
@@ -129,7 +141,15 @@ theorem isAlmostBetween_of_isBetween {S : Set G} {x p z : G}
 This is the whole of the Morse lemma that this development needs, and it uses no
 hyperbolicity at all: the two upper bounds give
 `d(y 0, y i) + d(y i, y n) ≤ i + (n - i) = n`, and the lower bound at the
-endpoints gives `n ≤ d(y 0, y n) + b`. -/
+endpoints gives `n ≤ d(y 0, y n) + b`.
+
+`GGT/ElementaryMorseChord` proves the real Morse lemma, in both directions, but
+each half requires an `IsGeodesicSegment f : ℝ → X` joining the chain's
+endpoints, and no such thing exists here: the vertex model has natural-number
+distances, so a segment of length at least one would have to realise `1/2`
+(`Manuscript.NonMF.HullFillAxisDichotomy.not_isGeodesicSpace_cayley`), and the
+metric realisation's `IsGeodesicRealisation` is false for every group and
+alphabet.  At `μ = 1` none of that is needed. -/
 theorem IsQuasiGeodesicChain.isAlmostBetween {S : Set G} {b : ℕ} {y : ℕ → G}
     {n : ℕ} (hy : IsQuasiGeodesicChain S b y n) {i : ℕ} (hi : i ≤ n) :
     IsAlmostBetween S b (y 0) (y i) (y n) := by
@@ -218,7 +238,8 @@ theorem exists_index_wordDist_le_of_isBetween_quasi {S : Set G} {δ b : ℕ}
   omega
 
 /-- **A between-point is `2δ` from an indexed vertex of a geodesic chain.**  The
-`b = 0` case of `exists_index_wordDist_le_of_isBetween_quasi`. -/
+`b = 0` case of `exists_index_wordDist_le_of_isBetween_quasi`, which is how the
+landed consumers keep their constant. -/
 theorem exists_index_wordDist_le_of_isBetween {S : Set G} {δ : ℕ}
     (hS : IsSymmetricGeneratingSet S)
     (hδ : Hyperbolic.IsFourPointHyperbolic S δ)
@@ -314,7 +335,8 @@ theorem exists_isBetween_of_quadrangle {S : Set G} {δ : ℕ}
 `x₄ x₅ x₁`: the last alternative of the quadrangle is a point of the *diagonal*
 `[x₄, x₁]`, which in a pentagon is not a side, and cutting it once splits it into
 the two remaining sides.  The constant rises by `4δ`, and all four alternatives
-are stated at the worst of them, `12δ`. -/
+are stated at the worst of them, `12δ`, since a consumer that discards one
+alternative by a distance count wants one number. -/
 theorem exists_isBetween_of_pentagon {S : Set G} {δ : ℕ}
     (hS : IsSymmetricGeneratingSet S)
     (hδ : Hyperbolic.IsFourPointHyperbolic S δ) {x₁ x₂ x₃ x₄ x₅ p : G}

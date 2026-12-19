@@ -7,6 +7,8 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Measure.WithDensity
 
+set_option autoImplicit false
+
 /-!
 # From nonnegative functions to all integrable functions
 
@@ -15,8 +17,6 @@ If this is known through the integrals of nonnegative measurable functions, it a
 functions that are measurable almost everywhere, and for integrable functions with values in a
 normed space. The density `N` may be infinite where the function is `0`.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -70,11 +70,11 @@ theorem integral_transfer {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     filter_upwards [hlt] with y hy hne
     by_contra htop
     rw [not_lt, top_le_iff] at htop
-    rw [htop, ENNReal.top_mul (eNorm_ne_zero.2 hne)] at hy
+    rw [htop, ENNReal.top_mul (enorm_ne_zero.2 hne)] at hy
     exact lt_irrefl _ hy
   refine ⟨hae, ⟨hN.ennreal_toReal.aestronglyMeasurable.smul hf, ?_⟩, ?_⟩
-  · refine hasFiniteIntegral_iff_eNorm.2 (lt_of_le_of_lt (lintegral_mono fun y => ?_) hσ.lt_top)
-    rw [eNorm_smul, Real.eNorm_eq_ofReal ENNReal.toReal_nonneg]
+  · refine hasFiniteIntegral_iff_enorm.2 (lt_of_le_of_lt (lintegral_mono fun y => ?_) hσ.lt_top)
+    rw [enorm_smul, Real.enorm_eq_ofReal ENNReal.toReal_nonneg]
     exact mul_le_mul' ENNReal.ofReal_toReal_le le_rfl
   have hT' : AEMeasurable T (ρ.withDensity j) := hT.mono_ac (withDensity_absolutelyContinuous ρ j)
   have hmap := map_withDensity hT hj hN.aemeasurable h
@@ -98,7 +98,7 @@ theorem integral_transfer {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     _ = ∫ y, (N y).toReal • f y ∂σ :=
         setIntegral_eq_integral_of_forall_compl_eq_zero fun y hy => by
           have htop : N y = ∞ := by
-            rw [mem_ofPred_eq, not_lt, top_le_iff] at hy
+            rw [mem_setOf_eq, not_lt, top_le_iff] at hy
             exact hy
           rw [htop, ENNReal.toReal_top, zero_smul]
 

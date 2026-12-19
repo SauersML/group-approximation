@@ -111,9 +111,9 @@ theorem HasLevels.ite {z z' : X → H} (hz : HasLevels z) (hz' : HasLevels z') {
       (E ∩ {x | z x = h}) ∪ (Eᶜ ∩ {x | z' x = h}) := by
     ext x
     by_cases hx : x ∈ E
-    · simp only [Set.mem_ofPred_eq, ↓reduceIte, Set.mem_union, Set.mem_inter_iff, hx, true_and,
+    · simp only [Set.mem_setOf_eq, ↓reduceIte, Set.mem_union, Set.mem_inter_iff, hx, true_and,
         Set.mem_compl_iff, not_true_eq_false, false_and, or_false]
-    · simp only [Set.mem_ofPred_eq, ↓reduceIte, Set.mem_union, Set.mem_inter_iff, hx, false_and,
+    · simp only [Set.mem_setOf_eq, ↓reduceIte, Set.mem_union, Set.mem_inter_iff, hx, false_and,
         Set.mem_compl_iff, not_false_eq_true, true_and, false_or]
   rw [h1]
   exact (hE.inter (hz h)).union (hE.compl.inter (hz' h))

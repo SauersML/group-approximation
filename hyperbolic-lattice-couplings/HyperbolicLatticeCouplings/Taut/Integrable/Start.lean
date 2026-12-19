@@ -229,11 +229,11 @@ theorem exists_step (hsys : IsSystem S T c) (hr : 1 ≤ r) {C₀ κ A l M : ℝ}
     {n : ℕ | lam / 16 < n}
   let z' : X → H := fun x => if x ∈ E then o x else z x
   have hz' : HasLevels z' := ho.ite hz hE
-  have hz'z : ∀ {x}, x ∉ E → z' x = z x := fun hx => ite_eq_right hx
+  have hz'z : ∀ {x}, x ∉ E → z' x = z x := fun hx => if_neg hx
   have hclose : ∀ x, (wordDist T (o x) (z' x) : ℝ) ≤ lam / 16 := by
     intro x
     by_cases hx : x ∈ E
-    · have h1 : z' x = o x := ite_eq_left hx
+    · have h1 : z' x = o x := if_pos hx
       rw [h1, wordDist_self, Nat.cast_zero]
       positivity
     · rw [hz'z hx, wordDist_comm hsys.gen']

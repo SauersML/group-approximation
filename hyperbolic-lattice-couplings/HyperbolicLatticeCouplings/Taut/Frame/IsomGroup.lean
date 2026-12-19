@@ -110,7 +110,7 @@ theorem isClosedEmbedding_withInverse :
   refine ⟨⟨IsInducing.of_comp hc continuous_fst isInducing_coe, fun g h e => ?_⟩, ?_⟩
   · exact IsometryEquiv.ext fun x => congrFun (congrArg Prod.fst e) x
   · rw [range_withInverse]
-    simp only [ofPred_forall]
+    simp only [setOf_forall]
     exact isClosed_iInter fun x => isClosed_iInter fun y =>
       isClosed_eq (((continuous_apply x).comp continuous_fst).dist continuous_const)
         (continuous_const.dist ((continuous_apply y).comp continuous_snd))

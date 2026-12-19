@@ -63,16 +63,16 @@ and `A + s • 1` is regular except for finitely many `s`. -/
 theorem det_add_vecMulVec (A : Matrix n n ℝ) (u v : n → ℝ) :
     (A + Matrix.vecMulVec u v).det = A.det + v ⬝ᵥ (A.adjugate *ᵥ u) := by
   have hfin : {s : ℝ | (-A).charpoly.IsRoot s}.Finite :=
-    Polynomial.finite_setOfPred_isRoot (Matrix.charpoly_monic (-A)).ne_zero
+    Polynomial.finite_setOf_isRoot (Matrix.charpoly_monic (-A)).ne_zero
   have hdense : Dense {s : ℝ | (A + s • (1 : Matrix n n ℝ)).det ≠ 0} := by
     refine (hfin.countable.dense_compl ℝ).mono ?_
     intro s hs
-    rw [Set.mem_ofPred_eq]
+    rw [Set.mem_setOf_eq]
     intro h
     refine hs ?_
     have hscalar : Matrix.scalar n s - -A = A + s • (1 : Matrix n n ℝ) := by
       rw [sub_neg_eq_add, add_comm, Matrix.scalar_apply, Matrix.smul_one_eq_diagonal]
-    rw [Set.mem_ofPred_eq, Polynomial.IsRoot.def, Matrix.eval_charpoly, hscalar, h]
+    rw [Set.mem_setOf_eq, Polynomial.IsRoot.def, Matrix.eval_charpoly, hscalar, h]
   have hline : Continuous fun s : ℝ ↦ A + s • (1 : Matrix n n ℝ) :=
     continuous_const.add (continuous_id.smul continuous_const)
   have hf : Continuous fun s : ℝ ↦ (A + s • (1 : Matrix n n ℝ) + Matrix.vecMulVec u v).det :=

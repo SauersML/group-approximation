@@ -7,6 +7,8 @@ module
 public import HyperbolicLatticeCouplings.GGT.GuessingGeodesicsFourPoint
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
+set_option autoImplicit false
+
 /-!
 # Groups that act on a hyperbolic space
 
@@ -22,8 +24,6 @@ The proof goes through B. Bowditch's criterion: for two elements `x` and `y` of 
 elements whose orbit points are close to the geodesic from `x o` to `y o`. These paths form thin
 triangles, because the geodesics do.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -143,9 +143,9 @@ theorem exists_group_path {o : X} {R : ℝ} (hR : ∀ y : X, ∃ g : Γ, dist (g
   have hL : (steps o x y : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (steps_pos o x y).ne'
   choose q hq using fun i : ℕ => hR (c (dist (x • o) (y • o) * i / steps o x y))
   refine ⟨c, fun i => if i = 0 then x else if i = steps o x y then y else q i, hc, ?_, ?_, ?_⟩
-  · exact ite_eq_left rfl
+  · exact if_pos rfl
   · dsimp only
-    rw [ite_eq_right (steps_pos o x y).ne', ite_eq_left rfl]
+    rw [if_neg (steps_pos o x y).ne', if_pos rfl]
   · intro i _
     dsimp only
     split_ifs with h0 h1
@@ -227,7 +227,7 @@ theorem isHyperbolicGroup_of_action (hiso : ∀ (g : Γ) (x y : X), dist (g • 
     intro r
     obtain ⟨K, hK⟩ := ((hfin r).image (wordNorm (S : Set Γ))).bddAbove
     refine ⟨K, fun x y h => hK ⟨x⁻¹ * y, ?_, rfl⟩⟩
-    rw [Set.mem_ofPred_eq, hd]
+    rw [Set.mem_setOf_eq, hd]
     exact h
   obtain ⟨K, hK⟩ := hbound (4 * R + 4 * δ + 1)
   refine ⟨S, hsymm, GGT.OsinEnlargement.exists_isFourPointHyperbolic_of_guessingData (K := K) hsymm

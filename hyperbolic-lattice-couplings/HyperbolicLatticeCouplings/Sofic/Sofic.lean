@@ -6,24 +6,32 @@ module
 
 public import HyperbolicLatticeCouplings.Sofic.Asymptotics
 public import Mathlib.Algebra.Group.Equiv.Defs
-public import Mathlib.Basic.Countable.Basic
+public import Mathlib.Data.Countable.Basic
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
-public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Real.Basic
 public import Mathlib.GroupTheory.Perm.Basic
-public import Mathlib.GroupTheory.Perm.Support.Finset.Card
-public import Mathlib.GroupTheory.Perm.Support.Disjoint
+public import Mathlib.GroupTheory.Perm.Support
 public import Mathlib.Tactic.Group
 public import Mathlib.Tactic.Ring
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Basic.Countable.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.GroupTheory.Perm.Support.Finset.Card
+public import Mathlib.GroupTheory.Perm.Support.Disjoint
 
 /-!
 # Sofic groups and sequential approximations
 
-`IsSofic` is the standard local definition with finite permutations: every finite subset has an
-approximately multiplicative and separated model, as accurate as one likes. `SoficApproximation` is
-the sequential formulation. `isSofic_of_soficApproximation` proves that the sequential form gives
-the local one. The group need not be countable.
+`IsSofic` is the standard local finite-permutation definition: every finite
+subset has an arbitrarily accurate approximately multiplicative and separated
+model.  It has no countability premise.  `SoficApproximation` is the equivalent
+sequential formulation used by the analytic part of the development, and is the
+direct transcription of Definition `def:sofic` of the manuscript.
+
+`isSofic_of_soficApproximation` proves the sequential-to-local direction here,
+with no countability premise.  The converse needs countability and is proved in
+`TableCover`; the two are packaged as an iff in `Sofic.SoficSequential`.
 -/
 
 @[expose] public section
@@ -92,9 +100,9 @@ theorem hammingDistance_comm (Y : FiniteModel) (p q : Equiv.Perm Y) :
 
 theorem hammingDisagreement_eq_support {Y : Type*} [Fintype Y] [DecidableEq Y]
     (p q : Equiv.Perm Y) :
-    hammingDisagreement p q = (q⁻¹ * p).supportFinset := by
+    hammingDisagreement p q = (q⁻¹ * p).support := by
   ext y
-  simp only [mem_hammingDisagreement, Equiv.Perm.mem_supportFinset_iff, Equiv.Perm.mul_apply]
+  simp only [mem_hammingDisagreement, Equiv.Perm.mem_support, Equiv.Perm.mul_apply]
   constructor
   · intro hpq heq
     apply hpq
@@ -106,7 +114,7 @@ theorem hammingDisagreement_eq_support {Y : Type*} [Fintype Y] [DecidableEq Y]
     simp
 
 theorem hammingDistance_eq_support (Y : FiniteModel) (p q : Equiv.Perm Y) :
-    hammingDistance Y p q = ((q⁻¹ * p).supportFinset.card : ℝ) / Fintype.card Y := by
+    hammingDistance Y p q = ((q⁻¹ * p).support.card : ℝ) / Fintype.card Y := by
   rw [hammingDistance, hammingDisagreement_eq_support]
 
 theorem hammingDistance_nonnegative (Y : FiniteModel) (p q : Equiv.Perm Y) :
@@ -130,14 +138,13 @@ theorem hammingDistance_eq_zero_iff (Y : FiniteModel) (p q : Equiv.Perm Y) :
     · rintro rfl
       exact hammingDistance_self Y p
   · rw [hammingDistance_eq_support, div_eq_zero_iff]
+    simp [hcard]
     constructor
-    · rintro (h | h)
-      · have h1 := Equiv.Perm.card_supportFinset_eq_zero.1 (Nat.cast_eq_zero.1 h)
-        exact (inv_mul_eq_one.1 h1).symm
-      · exact absurd (Nat.cast_eq_zero.1 h) hcard
+    · intro h
+      have h' := congrArg (fun z : Equiv.Perm Y ↦ q * z) h
+      simpa [mul_assoc] using h'
     · rintro rfl
-      refine Or.inl ?_
-      rw [inv_mul_cancel, Equiv.Perm.supportFinset_one, Finset.card_empty, Nat.cast_zero]
+      simp
 
 theorem hammingDistance_left_invariant (Y : FiniteModel)
     (s p q : Equiv.Perm Y) :
@@ -152,26 +159,26 @@ theorem hammingDistance_right_invariant (Y : FiniteModel)
   rw [hammingDistance_eq_support, hammingDistance_eq_support]
   congr 2
   have hconj : (q * s)⁻¹ * (p * s) = s⁻¹ * (q⁻¹ * p) * (s⁻¹)⁻¹ := by group
-  rw [hconj, Equiv.Perm.card_supportFinset_conj]
+  rw [hconj, Equiv.Perm.card_support_conj]
 
 theorem hammingDistance_triangle (Y : FiniteModel) (p q r : Equiv.Perm Y) :
     hammingDistance Y p r ≤ hammingDistance Y p q + hammingDistance Y q r := by
   rw [hammingDistance_eq_support, hammingDistance_eq_support, hammingDistance_eq_support]
   have hfactor : r⁻¹ * p = (r⁻¹ * q) * (q⁻¹ * p) := by group
   rw [hfactor]
-  have hcard : (( ((r⁻¹ * q) * (q⁻¹ * p)).supportFinset.card : ℕ)) ≤
-      (r⁻¹ * q).supportFinset.card + (q⁻¹ * p).supportFinset.card := by
-    exact (Finset.card_le_card (Equiv.Perm.supportFinset_mul_subset _ _)).trans
+  have hcard : (( ((r⁻¹ * q) * (q⁻¹ * p)).support.card : ℕ)) ≤
+      (r⁻¹ * q).support.card + (q⁻¹ * p).support.card := by
+    exact (Finset.card_le_card (Equiv.Perm.support_mul_le _ _)).trans
       (Finset.card_union_le _ _)
-  have hcast : ((((r⁻¹ * q) * (q⁻¹ * p)).supportFinset.card : ℕ) : ℝ) ≤
-      ((r⁻¹ * q).supportFinset.card : ℝ) + ((q⁻¹ * p).supportFinset.card : ℝ) := by
+  have hcast : ((((r⁻¹ * q) * (q⁻¹ * p)).support.card : ℕ) : ℝ) ≤
+      ((r⁻¹ * q).support.card : ℝ) + ((q⁻¹ * p).support.card : ℝ) := by
     exact_mod_cast hcard
   calc
-    (((r⁻¹ * q) * (q⁻¹ * p)).supportFinset.card : ℝ) / Fintype.card Y ≤
-        (((r⁻¹ * q).supportFinset.card : ℝ) + ((q⁻¹ * p).supportFinset.card : ℝ)) /
+    (((r⁻¹ * q) * (q⁻¹ * p)).support.card : ℝ) / Fintype.card Y ≤
+        (((r⁻¹ * q).support.card : ℝ) + ((q⁻¹ * p).support.card : ℝ)) /
           Fintype.card Y := div_le_div_of_nonneg_right hcast (Nat.cast_nonneg _)
-    _ = ((q⁻¹ * p).supportFinset.card : ℝ) / Fintype.card Y +
-        ((r⁻¹ * q).supportFinset.card : ℝ) / Fintype.card Y := by ring
+    _ = ((q⁻¹ * p).support.card : ℝ) / Fintype.card Y +
+        ((r⁻¹ * q).support.card : ℝ) / Fintype.card Y := by ring
 
 /-- A finite permutation model on a prescribed finite subset.  The map is
 defined on the whole group, while its laws are required on the test set. -/
@@ -384,8 +391,10 @@ end SoficApproximation
 
 /-- A sequential sofic approximation yields the local finite-model property.
 
-The models of a sequential approximation are indexed by `ℕ`, and their errors only
-vanish in the limit.  Given a finite test set `F` and an accuracy
+This is the direction of the definitional correspondence that the manuscript
+uses implicitly: the models of Definition `def:sofic` are indexed by `ℕ` with
+errors that only vanish in the limit, while every endpoint statement consumes
+the local predicate `IsSofic`.  Given a finite test set `F` and an accuracy
 `ε > 0`, the finitely many eventual estimates attached to elements and pairs of
 `F` share a common threshold, and any single member of the sequence beyond that
 threshold is a model of `F` to accuracy `ε`.  No countability hypothesis is

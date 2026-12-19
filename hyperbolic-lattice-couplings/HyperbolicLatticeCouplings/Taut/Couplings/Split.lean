@@ -47,21 +47,17 @@ theorem cocycle_of_equivariant {Γ Λ G Ω : Type*} [Group Γ] [Countable Γ] [G
           change ((1 : Γ), k.2 * k'.2) • z.2.2 = ((1 : Γ), k.2) • ((1 : Γ), k'.2) • z.2.2
           rw [smul_smul, Prod.mk_mul_mk, one_mul])) }
   have hone : ∀ ω : Ω, ((1 : Γ), (1 : Λ)) • ω = ω := fun ω => one_smul (Γ × Λ) ω
-  have q₁ : QuasiMeasurePreserving (fun z : Ω × (Ω × Ω) => (z.2.1, z.1))
+  have q₁ : Measure.QuasiMeasurePreserving (fun z : Ω × (Ω × Ω) => (z.2.1, z.1))
       (m.prod (m.prod m)) (m.prod m) :=
     Measure.measurePreserving_swap.quasiMeasurePreserving.comp
-      (MeasureTheory.QuasiMeasurePreserving.prodMap (QuasiMeasurePreserving.id m)
+      (MeasureTheory.QuasiMeasurePreserving.prodMap (Measure.QuasiMeasurePreserving.id m)
         Measure.quasiMeasurePreserving_fst)
-  have q₂ : QuasiMeasurePreserving (fun z : Ω × (Ω × Ω) => (z.1, z.2.2))
+  have q₂ : Measure.QuasiMeasurePreserving (fun z : Ω × (Ω × Ω) => (z.1, z.2.2))
       (m.prod (m.prod m)) (m.prod m) :=
-    MeasureTheory.QuasiMeasurePreserving.prodMap (QuasiMeasurePreserving.id m)
+    MeasureTheory.QuasiMeasurePreserving.prodMap (Measure.QuasiMeasurePreserving.id m)
       Measure.quasiMeasurePreserving_snd
-  have q₃ : QuasiMeasurePreserving (fun z : Ω × (Ω × Ω) => z.2)
+  have q₃ : Measure.QuasiMeasurePreserving (fun z : Ω × (Ω × Ω) => z.2)
       (m.prod (m.prod m)) (m.prod m) := Measure.quasiMeasurePreserving_snd
-  have r₁ : Measurable fun z : Ω × (Ω × Ω) => (z.2.1, z.1) :=
-    (measurable_fst.comp measurable_snd).prodMk measurable_fst
-  have r₂ : Measurable fun z : Ω × (Ω × Ω) => (z.1, z.2.2) :=
-    measurable_fst.prodMk (measurable_snd.comp measurable_snd)
   have key : ∀ᵐ z ∂m.prod (m.prod m), (F z.2)⁻¹ * (F (z.2.1, z.1) * F (z.1, z.2.2)) = 1 := by
     refine ae_eq_one_of_conj hICC (K := (Γ × Γ) × Λ)
       (fun k => (h.mp (k.1.2, k.2)).prod ((h.mp (k.1.1, k.2)).prod (h.mp (1, k.2))))
@@ -70,7 +66,7 @@ theorem cocycle_of_equivariant {Γ Λ G Ω : Type*} [Group Γ] [Countable Γ] [G
       (t := fun c z => (z.1, (z.2.1, (c, (1 : Λ)) • z.2.2)))
       (fun c => (MeasurePreserving.id m).prod ((MeasurePreserving.id m).prod (h.mp (c, 1))))
       (fun c k z => ?_)
-      ((hF.comp measurable_snd).inv.mul ((hF.comp r₁).mul (hF.comp r₂)))
+      ((hF.comp q₃.measurable).inv.mul ((hF.comp q₁.measurable).mul (hF.comp q₂.measurable)))
       (fun k => ?_) fun c => ?_
     · rw [Measure.prod_prod, Measure.prod_prod]
       exact ENNReal.mul_ne_top h.finY (ENNReal.mul_ne_top h.finY h.finX)
@@ -143,15 +139,9 @@ theorem exists_hom {Γ G Ω : Type u} {Λ : Type*} [Group Γ] [Countable Γ] [Gr
   obtain ⟨Φ, hΦ⟩ := hT S M hMc
   obtain ⟨F, hF, hFe⟩ : ∃ F : Ω × Ω → G, Measurable F ∧ ∀ (a c : Γ) (l : Λ), ∀ᵐ p ∂m.prod m,
       F ((a, l) • p.1, (c, l) • p.2) = ι a * F p * (ι c)⁻¹ := by
-    -- `r` is only almost everywhere measurable, so take a measurable map that agrees with it
-    obtain ⟨r₀, hr₀, hrr⟩ : ∃ r₀ : Ω × Ω → S, Measurable r₀ ∧ ∀ᵐ p ∂m.prod m, r p = r₀ p :=
-      ⟨_, hrq.aemeasurable.measurable_mk, hrq.aemeasurable.ae_eq_mk.eventually⟩
-    refine ⟨fun p => Φ (r₀ p), hΦ.measurable.comp hr₀, fun a c l => ?_⟩
-    have hq := ((h.mp (a, l)).prod (h.mp (c, l))).quasiMeasurePreserving
-    filter_upwards [hrq.ae (hΦ.equivariant a c), hrr, hq.ae hrr] with p hp h1 h2
-    have h3 : r ((a, l) • p.1, (c, l) • p.2) = r₀ ((a, l) • p.1, (c, l) • p.2) := h2
-    change Φ (r₀ ((a, l) • p.1, (c, l) • p.2)) = ι a * Φ (r₀ p) * (ι c)⁻¹
-    rw [← h3, ← h1, hr]
+    refine ⟨fun p => Φ (r p), hΦ.measurable.comp hrq.measurable, fun a c l => ?_⟩
+    filter_upwards [hrq.ae (hΦ.equivariant a c)] with p hp
+    rw [hr]
     exact hp
   have hone : ∀ ω : Ω, ((1 : Γ), (1 : Λ)) • ω = ω := fun ω => one_smul (Γ × Λ) ω
   -- choose the point `w`

@@ -5,10 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
-public import Mathlib.MeasureTheory.Measure.Continuity
-public import Mathlib.MeasureTheory.Measure.Sum
+public import Mathlib.MeasureTheory.Measure.MeasureSpace
 public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.MeasureTheory.Measure.Sum
 
 /-!
 # Ekeland's variational principle, and limits of maps to a countable set
@@ -92,7 +93,7 @@ theorem exists_ae_eventually_eq {X H : Type*} [MeasurableSpace X] {μ : Measure 
     intro h
     have h1 : A h = ⋃ N : ℕ, ⋂ n : ℕ, ⋂ _ : N ≤ n, {x | z n x = h} := by
       ext x
-      simp only [A, mem_ofPred_eq, eventually_atTop, mem_iUnion, mem_iInter]
+      simp only [A, mem_setOf_eq, eventually_atTop, mem_iUnion, mem_iInter]
     rw [h1]
     exact MeasurableSet.iUnion fun N => MeasurableSet.iInter fun n =>
       MeasurableSet.iInter fun _ => hz n h
@@ -104,13 +105,13 @@ theorem exists_ae_eventually_eq {X H : Type*} [MeasurableSpace X] {μ : Measure 
   have hy : ∀ {x a}, x ∈ A a → y x = a := by
     intro x a hx
     have hex : ∃ a, x ∈ A a := ⟨a, hx⟩
-    have h1 : y x = hex.choose := dite_eq_left hex
+    have h1 : y x = hex.choose := dif_pos hex
     rw [h1]
     exact huniq hex.choose_spec hx
   refine ⟨y, fun h => ?_, ?_⟩
   · have h1 : {x | y x = h} = A h ∪ ({x | h₀ = h} ∩ (⋃ a, A a)ᶜ) := by
       ext x
-      simp only [mem_ofPred_eq, mem_union, mem_inter_iff, mem_compl_iff, mem_iUnion]
+      simp only [mem_setOf_eq, mem_union, mem_inter_iff, mem_compl_iff, mem_iUnion]
       constructor
       · intro hx
         by_cases hex : ∃ a, x ∈ A a
@@ -119,11 +120,11 @@ theorem exists_ae_eventually_eq {X H : Type*} [MeasurableSpace X] {μ : Measure 
           rw [← hx, hy ha]
           exact ha
         · right
-          have h2 : y x = h₀ := dite_eq_right hex
+          have h2 : y x = h₀ := dif_neg hex
           exact ⟨h2.symm.trans hx, hex⟩
       · rintro (hx | ⟨hx, hex⟩)
         · exact hy hx
-        · have h2 : y x = h₀ := dite_eq_right hex
+        · have h2 : y x = h₀ := dif_neg hex
           exact h2.trans hx
     rw [h1]
     exact (hA h).union ((MeasurableSet.const _).inter (MeasurableSet.iUnion hA).compl)

@@ -53,19 +53,16 @@ noncomputable def restrictToInvariantSubspace
         norm_map' := fun x ↦ (ρ g).norm_map x.1 }
       (by
         intro y
-        refine ⟨⟨ρ g⁻¹ y.1, hU g⁻¹ y.1 y.2⟩, Subtype.ext ?_⟩
-        change ρ g (ρ g⁻¹ y.1) = y.1
-        rw [map_inv]
-        exact (ρ g).apply_symm_apply y.1)
+        refine ⟨⟨ρ g⁻¹ y.1, hU g⁻¹ y.1 y.2⟩, ?_⟩
+        ext
+        simp)
   map_one' := by
     ext x
     simp
   map_mul' := by
     intro g h
-    refine LinearIsometryEquiv.ext fun x ↦ Subtype.ext ?_
-    change ρ (g * h) x.1 = ρ g (ρ h x.1)
-    rw [map_mul]
-    rfl
+    ext x
+    simp [map_mul]
 
 @[simp] theorem restrictToInvariantSubspace_apply
     (ρ : G →* (E ≃ₗᵢ[ℝ] E)) (U : Submodule ℝ E)

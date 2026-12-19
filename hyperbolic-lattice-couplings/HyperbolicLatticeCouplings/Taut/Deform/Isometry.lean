@@ -6,10 +6,10 @@ module
 
 public import HyperbolicLatticeCouplings.Taut.Deform.Natural
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
-public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Calculus.Deriv.Comp
 
 /-!
 # A natural map that preserves volume is an isometry
@@ -130,7 +130,7 @@ theorem isOpenMap_natural (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissi
       ContinuousLinearEquiv.symm_apply_apply]
   refine isOpenMap_of_hasStrictFDerivAt_equiv (f' := A) fun y => ?_
   rw [hA y]
-  exact (contDiff_natural 𝓑 hΨ).contDiffAt.hasStrictFDerivAt_fderiv one_ne_zero
+  exact (contDiff_natural 𝓑 hΨ).contDiffAt.hasStrictFDerivAt one_ne_zero
 
 theorem natural_surjective (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible 𝓗 Ψ)
     (hiso : ∀ y v, ‖frameDeriv 𝓗.L (natural 𝓑 Ψ) y v‖ = ‖v‖) : Function.Surjective (natural 𝓑 Ψ) := by

@@ -13,6 +13,9 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.LpOrder
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # Powers of numbers, and averages as integrals
 
@@ -20,9 +23,6 @@ Two facts on powers `a ^ r` of numbers `a ≥ 0`, and the measure with the densi
 `p` has the integral 1, this is a probability measure (`isProbabilityMeasure_density`), and an
 average with the weights `p` is an integral for it (`integral_density`).
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 

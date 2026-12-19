@@ -9,6 +9,9 @@ public import HyperbolicLatticeCouplings.Taut.Kazhdan.Smear
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.MeasureTheory.Measure.OpenPos
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # Property (T) of `Sp(n,1)`
 
@@ -22,9 +25,6 @@ the vector `B v` has a small inner product with the range of `S`, compared to th
 part in the closure of the range is small. The rest `f₂` is killed by `S`, and then all derivatives
 of `B f₂` are 0. So `B f₂` is fixed, and it is close to `v`.
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 
@@ -87,7 +87,7 @@ theorem exists_profile : ∃ (b : ℝ → ℝ) (hb : IsProfile b), (∀ s, 0 ≤
     rw [h2, norm_one]
     exact (Real.smoothTransition.pos_of_pos (by norm_num)).ne'
   have h3 : 0 < ∫ g, fn (base (n := n) hb₀) g ∂μ :=
-    (continuous_fn _).integral_pos_of_hasCompactSupport_nonneg_ne_zero (hasCompactSupport_fn _)
+    (continuous_fn _).integral_pos_of_hasCompactSupport_nonneg_nonzero (hasCompactSupport_fn _)
       h0 h1
   set I := ∫ g, fn (base (n := n) hb₀) g ∂μ with hI
   have hb : IsProfile fun s => I⁻¹ * b₀ s :=
@@ -213,7 +213,7 @@ for every strongly continuous representation by isometries of a real Hilbert spa
 moved by at most `s` by the elements of `K` has a fixed vector at distance at most `C s`.
 
 This is for a Haar measure that is also right invariant. Every Haar measure on this group is, by
-`exists_latticeData`; the statement without a measure is `kazhdan_Sp_n_1`. -/
+`isMulRightInvariant_of_isUniformLattice`; the statement without a measure is `kazhdan_Sp_n_1`. -/
 theorem exists_fixed (hn : 2 ≤ n) [MeasurableSpace (hypGroup ℍ[ℝ] n)]
     [BorelSpace (hypGroup ℍ[ℝ] n)] (μ : Measure (hypGroup ℍ[ℝ] n)) [μ.IsHaarMeasure]
     [μ.IsMulRightInvariant] :
@@ -235,8 +235,8 @@ theorem exists_fixed (hn : 2 ≤ n) [MeasurableSpace (hypGroup ℍ[ℝ] n)]
       have h' : ¬‖g.1.1 0 0‖ ≤ R := h
       exact hg (hφ _ (not_le.1 h')))
   have habs : ∫ g, |fn (base (n := n) hb) g| ∂μ = 1 := by
-    exact (integral_congr_ae
-      (Filter.Eventually.of_forall fun g => abs_of_nonneg (hb0 _))).trans hbI
+    rw [← hbI]
+    exact integral_congr_ae (Filter.Eventually.of_forall fun g => abs_of_nonneg (hb0 _))
   -- the average `B` over `β`
   let B : H →L[ℝ] H :=
     avgL μ ρ hρ (continuous_fn (base hb)) (hasCompactSupport_fn (base hb))

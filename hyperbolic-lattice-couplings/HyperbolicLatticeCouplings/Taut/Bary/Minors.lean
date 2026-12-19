@@ -7,6 +7,8 @@ module
 public import HyperbolicLatticeCouplings.Taut.Bary.Jacobian
 public import HyperbolicLatticeCouplings.Taut.Minors.LemmaTwo
 
+set_option autoImplicit false
+
 /-!
 # The minors of the derivative of a natural map
 
@@ -16,8 +18,6 @@ a natural map are bounded by a constant that does not depend on the map or the p
 (`minorBound`). Bounds of this kind are due to G. Besson, G. Courtois and S. Gallot, *Lemme de
 Schwarz réel et applications géométriques*, Acta Math. 183 (1999), 145-169.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -85,7 +85,7 @@ theorem minorBound (hL : L.Homogeneous) : L.MinorBound := by
   haveI := hν.prob
   have hΨ := hΦ.conj hν g k
   haveI : IsProbabilityMeasure (ν.map (k.bd ∘ Φ ∘ g.bd.symm)) :=
-    inferInstance
+    Measure.isProbabilityMeasure_map hΨ.measurable.aemeasurable
   have hs : SmallAtoms (ν.map (k.bd ∘ Φ ∘ g.bd.symm)) :=
     SmallAtoms.of_noAtoms (IsProbabilityMeasure.ne_zero _)
       (hΨ.map_singleton Measure.AbsolutelyContinuous.rfl)

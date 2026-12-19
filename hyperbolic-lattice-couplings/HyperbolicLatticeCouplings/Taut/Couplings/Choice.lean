@@ -47,7 +47,7 @@ theorem exists_dense_seq (X : Type*) [MeasurableSpace X] [MeasurableSpace.Counta
   have hgen : ‹MeasurableSpace X› = MeasurableSpace.generateFrom
       (generateSetAlgebra (MeasurableSpace.countableGeneratingSet X)) := by
     rw [generateFrom_generateSetAlgebra_eq, MeasurableSpace.generateFrom_countableGeneratingSet]
-  obtain ⟨A, hA⟩ := hc.exists_eq_range ⟨∅, isSetAlgebra_generateSetAlgebra.empty_mem⟩
+  obtain ⟨A, hA⟩ := hc.exists_eq_range ⟨∅, generateSetAlgebra.empty⟩
   have hd : ∀ (θ : Measure X) [IsFiniteMeasure θ],
       θ.MeasureDense (generateSetAlgebra (MeasurableSpace.countableGeneratingSet X)) := fun θ _ =>
     Measure.MeasureDense.of_generateFrom_isSetAlgebra_finite θ isSetAlgebra_generateSetAlgebra hgen
@@ -84,8 +84,8 @@ theorem IsCode.congr (h : f =ᵐ[θ] f') (hc : IsCode A δ θ f c) : IsCode A δ
     intro k i
     refine measure_congr ?_
     filter_upwards [h] with x hx
-    change (x ∈ digitSet f k ∆ A i) ↔ (x ∈ digitSet f' k ∆ A i)
-    simp only [mem_symmDiff, digitSet, mem_ofPred_eq, hx]
+    change (x ∈ digitSet f k ∆ A i) = (x ∈ digitSet f' k ∆ A i)
+    simp only [mem_symmDiff, digitSet, mem_setOf_eq, hx]
   intro k n
   rw [← e]
   refine ⟨(hc k n).1, fun i hi => ?_⟩
@@ -136,7 +136,7 @@ theorem measurableSet_limSet (hA : ∀ i, MeasurableSet (A i)) (k : ℕ) :
   have h : {p : Code × X | p.2 ∈ limSet A p.1 k} = ⋃ N : ℕ, ⋂ i : ℕ, ⋂ _ : N ≤ i, ⋃ m : ℕ,
       ({p : Code × X | p.1 (k, i) = m} ∩ {p : Code × X | p.2 ∈ A m}) := by
     ext p
-    simp only [limSet, mem_ofPred_eq, mem_iUnion, mem_iInter, mem_inter_iff, exists_eq_left']
+    simp only [limSet, mem_setOf_eq, mem_iUnion, mem_iInter, mem_inter_iff, exists_eq_left']
   rw [h]
   exact MeasurableSet.iUnion fun N => MeasurableSet.iInter fun i => MeasurableSet.iInter fun _ =>
     MeasurableSet.iUnion fun m =>
@@ -165,7 +165,7 @@ theorem measurableSet_isCode [MeasurableSpace T] (hA : ∀ i, MeasurableSet (A i
           ⋂ i : ℕ, ⋂ _ : i < m,
             {p : T × Code | κ p.1 (digitSet (fun x => L (p.2, x)) k ∆ A i) < δ n}ᶜ)) := by
     ext p
-    simp only [IsCode, mem_ofPred_eq, mem_iInter, mem_iUnion, mem_inter_iff, mem_compl_iff,
+    simp only [IsCode, mem_setOf_eq, mem_iInter, mem_iUnion, mem_inter_iff, mem_compl_iff,
       exists_eq_left']
   rw [h]
   exact MeasurableSet.iInter fun k => MeasurableSet.iInter fun n => MeasurableSet.iUnion fun m =>
@@ -190,7 +190,7 @@ theorem exists_decode [StandardBorelSpace G] [Nonempty G] {A : ℕ → Set X}
   · have h : (fun p : Code × X => decide (p.2 ∈ limSet A p.1 k)) ⁻¹' {true} =
         {p : Code × X | p.2 ∈ limSet A p.1 k} := by
       ext p
-      simp only [mem_preimage, mem_singleton_iff, decide_eq_true_eq, mem_ofPred_eq]
+      simp only [mem_preimage, mem_singleton_iff, decide_eq_true_eq, mem_setOf_eq]
     rw [h]
     exact measurableSet_limSet hA k
   · filter_upwards [hc.ae_mem_limSet hδ] with x hx
@@ -239,10 +239,10 @@ theorem exists_measurable_choice [MeasurableSpace T] [StandardBorelSpace T]
   let c : T → Code := fun t => if h : t ∈ T₀ then (hRe t h).choose else 0
   have hcR : ∀ t ∈ T₀, (t, c t) ∈ R := by
     intro t ht
-    have h1 : c t = (hRe t ht).choose := dite_eq_left ht
+    have h1 : c t = (hRe t ht).choose := dif_pos ht
     rw [h1]
     exact (hRe t ht).choose_spec
-  have hc0 : ∀ t ∉ T₀, c t = 0 := fun t ht => dite_eq_right ht
+  have hc0 : ∀ t ∉ T₀, c t = 0 := fun t ht => dif_neg ht
   refine ⟨L, c, hL, fun S hS => ?_, fun t ht => (hcR t ht).2.1, fun t ht t' ht' h1 h2 => ?_⟩
   · have h1 : c ⁻¹' S = Prod.fst '' (R ∩ Prod.snd ⁻¹' S) ∪ (T₀ᶜ ∩ {_t | (0 : Code) ∈ S}) := by
       ext t

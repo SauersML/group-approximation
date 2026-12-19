@@ -8,18 +8,24 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Algebra.Order.Field.Basic
-public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Real.Basic
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # Vanishing sequences and negligible densities
 
-`Vanishing a` says that `a n → 0`, in the explicit form with an epsilon and a threshold;
-`Negligible N e` says that the quotient `e n / N n` vanishes. `AsymptoticScale` bundles the
-divergence needed to read this quotient as a density.
+Every asymptotic statement in the manuscript has the shape `= o(|Y_n|)`.  This
+file provides the single bookkeeping API used for all of them, in the explicit
+epsilon--eventually form used throughout this development (no filters).
+
+`Vanishing a` is `a n → 0`; `Negligible N e` records that the normalized
+quantity `e n / N n` vanishes. `AsymptoticScale` bundles the divergence needed
+to interpret that quotient as a density and is used at the main certificate
+boundaries.
 -/
 
 @[expose] public section

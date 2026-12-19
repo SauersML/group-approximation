@@ -6,6 +6,9 @@ module
 
 public import HyperbolicLatticeCouplings.Taut.Kazhdan.InduceSpace
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # Averages over translates from the right
 
@@ -15,9 +18,6 @@ affine map that takes the values of `u` at `g k` to those at `g' k` takes the av
 average at `g'` (`conv_affine`). For a function that is invariant under a lattice, the integral over
 a fundamental domain is multiplied by the integral of `f` (`setIntegral_conv`).
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 

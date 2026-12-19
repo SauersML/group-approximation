@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Group.Action
 public import Mathlib.MeasureTheory.Group.Integral
 public import Mathlib.RingTheory.TensorProduct.Finite
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # Families of elements of `L ^ p` at one point
 
@@ -21,9 +24,6 @@ A linear map of `L ^ p` that moves the norms of the values by a map that preserv
 moves their inner products in this way (`ae_inner_smul`). So the integral of `‖b‖ ^ s ⟪h, b⟫` is
 invariant under such maps (`integral_weight_smul`).
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 

@@ -7,6 +7,8 @@ module
 public import HyperbolicLatticeCouplings.Taut.Bary.Unique
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 
+set_option autoImplicit false
+
 /-!
 # The barycentre depends measurably on the measure
 
@@ -14,8 +16,6 @@ The barycentre lies in a compact set `K` if and only if the values on `K` of the
 Busemann functions come as close as one likes to its values elsewhere. By continuity it is enough
 to look at countably many points.
 -/
-
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -35,7 +35,7 @@ theorem exists_seq {X : Type*} [TopologicalSpace X] [SecondCountableTopology X] 
   have h1 : (⟨x, hx⟩ : S) ∈ closure (range (TopologicalSpace.denseSeq S)) :=
     TopologicalSpace.denseRange_denseSeq S _
   obtain ⟨z, hz, ⟨i, rfl⟩⟩ := mem_closure_iff_nhds.1 h1 (Subtype.val ⁻¹' U)
-    (continuous_subtypeVal.continuousAt.preimage_mem_nhds hU)
+    (continuous_subtype_val.continuousAt.preimage_mem_nhds hU)
   exact ⟨i, hz⟩
 
 variable [MeasurableSpace V] [BorelSpace V]
@@ -53,7 +53,7 @@ theorem measurableSet_smallAtoms :
       ({μ | μ univ < ∞} ∩ {μ | μ univ ≠ 0}) ∩ ⋃ n : ℕ, ⋃ k : ℕ, ⋂ i : ℕ,
         {μ | μ (closedBall (d i) (1 / ((n : ℝ) + 1))) + (k : ℝ≥0∞)⁻¹ ≤ μ univ / 2} := by
     ext μ
-    simp only [mem_ofPred_eq, mem_inter_iff, mem_iUnion, mem_iInter]
+    simp only [mem_setOf_eq, mem_inter_iff, mem_iUnion, mem_iInter]
     constructor
     · rintro ⟨hfin, hμ⟩
       obtain ⟨δ, hδ, m, hm, hb⟩ := exists_small_balls hμ
@@ -145,7 +145,7 @@ theorem barMeasurable (hL : L.Homogeneous) : L.BarMeasurable := by
   have hGm : MeasurableSet G := measurableSet_smallAtoms
   have hjunk : ∀ μ ∉ G, L.bar μ = 0 := by
     intro μ hμ
-    rw [bar, dite_eq_right]
+    rw [bar, dif_neg]
     rintro ⟨h1, h2, -⟩
     exact hμ ⟨h1, h2⟩
   refine measurable_of_isClosed fun C hC => ?_
@@ -157,7 +157,7 @@ theorem barMeasurable (hL : L.Homogeneous) : L.BarMeasurable := by
   have hpre : L.bar ⁻¹' C =
       (⋃ n, G ∩ L.bar ⁻¹' K n) ∪ (Gᶜ ∩ {_μ : Measure (Boundary V) | (0 : V) ∈ C}) := by
     ext μ
-    simp only [mem_preimage, mem_union, mem_iUnion, mem_inter_iff, mem_compl_iff, mem_ofPred_eq]
+    simp only [mem_preimage, mem_union, mem_iUnion, mem_inter_iff, mem_compl_iff, mem_setOf_eq]
     by_cases hμ : μ ∈ G
     · constructor
       · intro h
@@ -186,7 +186,7 @@ theorem barMeasurable (hL : L.Homogeneous) : L.BarMeasurable := by
   have hset : G ∩ L.bar ⁻¹' K n = G ∩ ⋂ j : ℕ, ⋂ m : ℕ, ⋃ i : ℕ,
       {μ | e ⟨a i, hKb n (ha i)⟩ μ < e ⟨d j, hd j⟩ μ + 1 / ((m : ℝ) + 1)} := by
     ext μ
-    simp only [mem_inter_iff, mem_preimage, mem_iInter, mem_iUnion, mem_ofPred_eq]
+    simp only [mem_inter_iff, mem_preimage, mem_iInter, mem_iUnion, mem_setOf_eq]
     refine and_congr_right fun hμ => ?_
     have hμ' : IsFiniteMeasure μ ∧ SmallAtoms μ := hμ
     haveI := hμ'.1

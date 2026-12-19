@@ -7,6 +7,9 @@ module
 public import HyperbolicLatticeCouplings.Taut.Lr.Average
 public import Mathlib.MeasureTheory.Function.L2Space
 
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
 /-!
 # The common part of two translates of a density
 
@@ -14,9 +17,6 @@ For a continuous density `p ≥ 0` with compact support on a group, `overlap μ 
 `p` and its translate by `x` have in common. If `p` is positive at 1 and on a compact set `K`, this
 is at least a positive number for all `x` in `K` (`exists_overlap_le`).
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 @[expose] public section
 
