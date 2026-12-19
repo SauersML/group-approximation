@@ -6,6 +6,7 @@ module
 
 public import HyperbolicLatticeCouplings.Defs
 public import HyperbolicLatticeCouplings.Taut.Frame.Quaternionic
+public import HyperbolicLatticeCouplings.Taut.Isometries.Lattices
 public import HyperbolicLatticeCouplings.Taut.Lattice.Orientation
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
@@ -23,7 +24,7 @@ with. This file goes from the first to the second.
 * `isGivenByIsometries_of_taut`: the equation for the family of isometries has the two groups in
   the other order there, so the family is replaced by its inverse; `measurable_symm_apply` shows
   that this is measurable too.
-* `integrable_of_taut` and `measureEquivalent_of_taut` are the two theorems, obtained from
+* `integrable_of_taut` and `measureEquivalent_of_taut` are the first two theorems, obtained from
   `Lib.Taut.theoremOne` and `Lib.Taut.Quaternionic.measureEquivalent_lattice`.
 -/
 
@@ -314,5 +315,7 @@ theorem measureEquivalent_of_taut {n : ℕ} (hn : 2 ≤ n)
       funext (isomEquiv ℍ n).symm_apply_apply
     rw [Measure.map_map he'.measurable he.measurable, h4, Measure.map_id, MonoidHom.map_range] at h3
     exact h3
+
+theorem rStar_eq (n : ℕ) : rStar n = Lib.Taut.Lr.rStar n := rfl
 
 end HyperbolicLatticeCouplings

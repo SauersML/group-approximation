@@ -42,7 +42,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`henry-conjecture-6-4-1`](henry-conjecture-6-4-1/README.md) | The inclusion of semi-simplicial sets into positive polygraphs is not a Quillen equivalence |
 | [`hopf-degree-one`](hopf-degree-one/README.md) | A self-map of degree one that is not injective on the fundamental group |
 | [`hotel-group-not-hyperlinear`](hotel-group-not-hyperlinear/README.md) | A finitely presented group that is not sofic, not hyperlinear and not MF (in work) |
-| [`hyperbolic-lattice-couplings`](hyperbolic-lattice-couplings/README.md) | Groups that are measure equivalent to a lattice in Sp(n,1) are such lattices, up to a finite kernel |
+| [`hyperbolic-lattice-couplings`](hyperbolic-lattice-couplings/README.md) | Groups that are measure equivalent to a lattice in Sp(n,1), n ≥ 2, are such lattices, up to a finite kernel |
 | [`jewett-krieger-free-groups`](jewett-krieger-free-groups/README.md) | The Jewett-Krieger theorem fails for free groups |
 | [`k-exclusion-flux`](k-exclusion-flux/README.md) | The flux of K-exclusion with jumps in one direction has no corners and no line segments |
 | [`k1-injectivity`](k1-injectivity/README.md) | A simple C*-algebra that is not K₁-injective |

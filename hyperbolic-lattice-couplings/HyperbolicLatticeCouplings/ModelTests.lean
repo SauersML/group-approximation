@@ -21,6 +21,11 @@ equivalence one case with yes and one with no. None of this is used in the proof
   measure equivalent to an infinite group: a fundamental domain of the trivial group is the whole
   space, so the measure is finite, and infinitely many disjoint translates of a set of positive
   measure don't fit in.
+
+The last part shows that all hypotheses of the three theorems can be met, so none of them is empty.
+The isometry group of the quaternionic hyperbolic space has a Haar measure and contains a lattice,
+`U(n,1)` contains a torsion-free cocompact lattice that has an integrable ergodic coupling with
+itself, and `Sp(n,1)` contains a discrete subgroup with compact quotient, where `2 < rStar n`.
 -/
 
 set_option autoImplicit false
@@ -203,5 +208,92 @@ theorem not_measureEquivalent_unit (B : Type) [Group B] [Countable B] [Infinite 
     exact hY.measure_ne_top hsum.symm
   rw [hX0, tsum_zero] at hsum
   exact hm.ne_zero (Measure.measure_univ_eq_zero.1 hsum.symm)
+
+/-! ### The hypotheses of the three theorems can be met -/
+
+/-- Every finitely generated group has an integrable ergodic coupling with itself. -/
+theorem exists_isIntegrable (A : Type) [Group A] [Countable A] {S : Finset A}
+    (hS : IsSymmetricGenerating S) :
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (_ : StandardBorelSpace Ω) (_ : MulAction (A × A) Ω)
+      (m : Measure Ω), IsCoupling A A m ∧ IsErgodic A A m ∧ IsIntegrable A A m := by
+  let _ : MeasurableSpace A := ⊤
+  have : DiscreteMeasurableSpace A := ⟨fun _ => MeasurableSpace.measurableSet_top⟩
+  exact ⟨A, inferInstance, inferInstance, twoSided A, Measure.count, isCoupling_count,
+    isErgodic_count, isIntegrable_count hS⟩
+
+open Lib
+
+/-- The isometry group of the quaternionic hyperbolic space has a Haar measure. -/
+theorem exists_isHaarMeasure (n : ℕ) : ∃ μ : Measure (isomGroup ℍ n), μ.IsHaarMeasure := by
+  have : LocallyCompactSpace (isomGroup ℍ n) :=
+    (Homeomorph.mk (isomEquiv ℍ n).toEquiv continuous_isomEquiv
+      continuous_isomEquiv_symm).isClosedEmbedding.locallyCompactSpace
+  exact ⟨Measure.haar, inferInstance⟩
+
+/-- For every Haar measure `μ` the isometry group contains a lattice `Γ`. It is countable and
+measure equivalent to itself. So for every `n ≥ 2` the hypotheses of
+`measureEquivalent_quaternionic_lattice` hold for `μ`, `Γ` and `Λ = Γ`. -/
+theorem exists_isLattice (n : ℕ) (μ : Measure (isomGroup ℍ n)) [μ.IsHaarMeasure] :
+    ∃ Γ : Subgroup (isomGroup ℍ n), IsLattice μ Γ ∧ Countable Γ ∧ MeasureEquivalent Γ Γ := by
+  have he := continuous_isomEquiv (K := ℍ) (n := n)
+  have he' := continuous_isomEquiv_symm (K := ℍ) (n := n)
+  have : (μ.map (isomEquiv ℍ n)).IsHaarMeasure := (isomEquiv ℍ n).isHaarMeasure_map μ he he'
+  obtain ⟨Δ, hΔ⟩ := Taut.existsUniformLattice_quaternion n
+  have : IsIsometricSMul Δ (Taut.Hyp ℍ n) := Taut.isIsometricSMul_subgroup Δ
+  have ha := Taut.uniformActionOfLattice ℍ n Δ hΔ
+  have : Countable Δ := Taut.countable_of_isUniformAction ha
+  have h := Taut.IsomGroup.isLattice_range ha (μ.map (isomEquiv ℍ n))
+  obtain ⟨φ, hφ⟩ : ∃ φ : Δ →* isomGroup ℍ n, IsLattice μ φ.range := by
+    refine ⟨((isomEquiv ℍ n).symm : _ →* isomGroup ℍ n).comp
+      (Taut.IsomGroup.isomHom Δ (Taut.Hyp ℍ n)), ?_⟩
+    have h1 : IsLattice (μ.map (isomEquiv ℍ n))
+        (Taut.IsomGroup.isomHom Δ (Taut.Hyp ℍ n)).range := ⟨h.discrete, h.covolume⟩
+    have h2 := h1.map (isomEquiv ℍ n).symm he' he
+    have h3 : (isomEquiv ℍ n).symm ∘ (isomEquiv ℍ n) = id :=
+      funext (isomEquiv ℍ n).symm_apply_apply
+    rw [Measure.map_map he'.measurable he.measurable, h3, Measure.map_id, MonoidHom.map_range] at h2
+    exact h2
+  have : Countable φ.range := φ.rangeRestrict_surjective.countable
+  exact ⟨φ.range, hφ, inferInstance, measureEquivalent_self φ.range⟩
+
+/-- `U(n,1)` contains a torsion-free cocompact lattice `Γ`, and `Γ` has an integrable ergodic
+coupling with itself. So for every `n ≥ 2` the hypotheses of `complex_integrable` can be met. -/
+theorem exists_isUniformLattice (n : ℕ) : ∃ Γ : Subgroup (hypGroup ℂ n), IsUniformLattice Γ ∧
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (_ : StandardBorelSpace Ω) (_ : MulAction (Γ × Γ) Ω)
+      (m : Measure Ω), IsCoupling Γ Γ m ∧ IsErgodic Γ Γ m ∧ IsIntegrable Γ Γ m := by
+  obtain ⟨Γ, hΓ⟩ := Taut.existsUniformLattice_complex n
+  have ha := Taut.uniformActionOfLattice ℂ n Γ hΓ
+  have : Countable Γ := Taut.countable_of_isUniformAction ha
+  have : ConnectedSpace (Taut.Hyp ℂ n) := Subtype.connectedSpace
+    ((convex_ball (0 : Taut.V ℂ n) 1).isConnected ⟨0, Metric.mem_ball_self one_pos⟩)
+  obtain ⟨S, hS⟩ := Taut.Integrable.exists_generatingSet
+    (Taut.finitelyGeneratedOfUniform Γ (Taut.Hyp ℂ n) ha)
+  have h1 : IsUniformLattice (K := ℂ) (n := n) Γ := by
+    obtain ⟨C, hC, hcov⟩ := hΓ.cocompact
+    refine ⟨hΓ.discrete, hΓ.torsionFree, Taut.Hyp.val '' C, hC.image Taut.Hyp.continuous_val, ?_,
+      fun y hy => ?_⟩
+    · rintro _ ⟨z, -, rfl⟩
+      exact val_mem z
+    · obtain ⟨z, rfl⟩ := exists_val hy
+      obtain ⟨g, hg, hgz⟩ := hcov z
+      exact ⟨g, hg, g • z, hgz, rfl⟩
+  exact ⟨Γ, h1, exists_isIntegrable Γ
+    ⟨fun s hs => Finset.mem_coe.1 (hS.inv_mem s (Finset.mem_coe.2 hs)), hS.closure_eq⟩⟩
+
+/-- For every `n ≥ 2` the group `Sp(n,1)` contains a discrete subgroup with compact quotient, and
+`2 < rStar n`. So the hypotheses of `fixedPoint_quaternionic_lattice` can be met, also with
+exponents `r > 2`. -/
+theorem exists_discrete_cocompact {n : ℕ} (hn : 2 ≤ n) : ∃ Γ : Subgroup (hypGroup ℍ n),
+    DiscreteTopology Γ ∧ (∃ C : Set (hypGroup ℍ n), IsCompact C ∧ ∀ g, ∃ γ ∈ Γ, γ * g ∈ C) ∧
+      2 < rStar n := by
+  obtain ⟨Γ, hΓ⟩ := Taut.existsUniformLattice_quaternion n
+  have hco : ∃ C : Set (Taut.hypGroup ℍ n), IsCompact C ∧ ∀ g, ∃ γ ∈ Γ, γ * g ∈ C := by
+    obtain ⟨A, hA, hcov⟩ := hΓ.cocompact
+    obtain ⟨C, hC, h⟩ :=
+      Taut.exists_isCompact_of_smul_mem (isCompact_singleton (x := (0 : Taut.Hyp ℍ n))) hA
+    refine ⟨C, hC, fun g => ?_⟩
+    obtain ⟨γ, hγ, hy⟩ := hcov (g • (0 : Taut.Hyp ℍ n))
+    exact ⟨γ, hγ, h (γ * g) ⟨0, rfl, by rwa [mul_smul]⟩⟩
+  exact ⟨Γ, hΓ.discrete, hco, (Taut.Isometries.two_lt_rStar hn).trans_eq (rStar_eq n).symm⟩
 
 end HyperbolicLatticeCouplings

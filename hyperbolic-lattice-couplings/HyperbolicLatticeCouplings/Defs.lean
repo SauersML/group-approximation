@@ -213,6 +213,11 @@ def IsGivenByIsometries {K : Type*} [NormedDivisionRing K] [StarRing K] {n : ℕ
     (∀ y ∈ hypSpace K n, ∀ U : Set (Vec K n), IsOpen U → MeasurableSet {ω | Φ ω y ∈ U}) ∧
     ∀ g h : Γ, ∀ᵐ ω ∂m, ∀ y ∈ hypSpace K n, Φ ((g, h) • ω) (act h.1 y) = act g.1 (Φ ω y)
 
+/-- The bound for the exponent `r` in the theorem on fixed points in `L ^ r`. It is `(37 + 5 √33) / 8`,
+about `8.2`, for `n = 2`, and `10` for `n = 3`. It is not claimed that this bound is the best one. -/
+noncomputable def rStar (n : ℕ) : ℝ :=
+  2 + 2 * ((4 * n - 1) * (n + 1) + (2 * n + 1) * √((n + 1) * (5 * n + 1))) / (n + 2) ^ 2
+
 -- END SHARED BLOCK
 
 end HyperbolicLatticeCouplings

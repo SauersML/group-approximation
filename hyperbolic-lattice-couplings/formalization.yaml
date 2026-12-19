@@ -3,29 +3,44 @@ version: "v0.4"
 
 project:
   name: >-
-    Countable groups that are measure equivalent to a lattice in Sp(n,1) are such lattices, up to a finite kernel
+    Countable groups that are measure equivalent to a lattice in Sp(n,1), n at least 2, are such lattices, up to a finite kernel
   description: >-
-    Two countable groups are measure equivalent (M. Gromov) if they act on one measure space, commuting with each other, each with
-    a fundamental domain of finite measure; the space is called a coupling. U. Bader, A. Furman and R. Sauer (Integrable measure
-    equivalence and rigidity of hyperbolic lattices, arXiv:1006.5193, Invent. Math. 2013) proved that a group which is measure
-    equivalent to a lattice in Sp(n,1), n at least 2, by a square integrable coupling is itself such a lattice up to finite groups.
-    They wrote that "it is possible that this L^2-integrability assumption can be relaxed or removed altogether", and that the
-    question for the complex hyperbolic spaces, also with integrability, "remains open". The question of rigidity in rank one goes
-    back to R. J. Zimmer (1980).
-    First theorem: let G be the isometry group of the quaternionic hyperbolic space of dimension n, n at least 2. Every countable
-    group that is measure equivalent to a lattice in G has a homomorphism to G with finite kernel whose image is a lattice in G.
-    Nothing is assumed on the integrability of the coupling. The proof uses that lattices in Sp(n,1) have Kazhdan's property (T), a
-    theorem of B. Kostant and D. Kazhdan; the package proves it for the lattices that are needed.
-    Second theorem: every integrable ergodic coupling of a torsion-free cocompact lattice in U(n,1), n at least 2, with itself is given
-    by isometries of the complex hyperbolic space. This was announced by A. Savini in 2020, together with the integrable case for
-    the quaternionic spaces, in a paper that was withdrawn in 2022; the
-    plan of the proof, natural maps with bounded minors, is from there.
-    Idea of the proof: for a group with property (T) and a hyperbolic target, every coupling becomes integrable after a better choice
-    of the fundamental domains. A coupling gives maps of the boundary at infinity, and the barycentre method of G. Besson, G. Courtois
-    and S. Gallot fills them in by maps that do not increase volume. These maps have a degree, one integer for almost all points of the
-    coupling. A deformation of a round trip shows that it is not 0. So no volume is lost, and the maps are isometries.
-    The formal proof uses Mathlib and Lean's three standard axioms only. AI agents, directed by Sauers, found the argument and wrote
-    the Lean proof and all text, this abstract included. No human expert has reviewed it.
+    Two countable groups are measure equivalent (M. Gromov) if they act on one standard Borel space with a measure that is not
+    zero, preserving the measure and commuting with each other, each with a fundamental domain of finite measure; the space is
+    called a coupling. U. Bader, A. Furman and R. Sauer (Integrable measure equivalence and rigidity of hyperbolic lattices,
+    arXiv:1006.5193, Invent. Math. 2013) proved that a group which is measure equivalent to a lattice in Sp(n,1), n at least 2, by
+    a square integrable coupling is itself such a lattice up to finite groups. They wrote that "it is possible that this
+    L^2-integrability assumption can be relaxed or removed altogether", and that the question for the complex hyperbolic spaces,
+    also with integrability, "remains open". The question of rigidity in rank one goes back to R. J. Zimmer (1980). First theorem:
+    let G be the isometry group of the quaternionic hyperbolic space of dimension n, n at least 2. It is well known that G is
+    Sp(n,1)/{±1}; this is not proved in the package. Every countable group that is measure equivalent to a lattice in G has a
+    homomorphism to G with finite kernel whose image is a lattice in G. Nothing is assumed on the integrability of the coupling.
+    The proof uses that lattices in Sp(n,1) have Kazhdan's property (T), a theorem of B. Kostant and D. Kazhdan; the package
+    proves it for the lattices that are needed. Second theorem: every integrable ergodic coupling of a torsion-free cocompact
+    lattice in U(n,1), n at least 2, with itself is given by isometries of the complex hyperbolic space: there is a measurable
+    family of isometries Φ(ω) with Φ((g,h)ω) = g Φ(ω) h⁻¹ for all g, h in the lattice and almost all ω. A coupling is integrable
+    if, for suitable fundamental domains, the word lengths of its two cocycles are integrable functions for every group element.
+    This was announced by A. Savini in 2020, together with the integrable case for the quaternionic spaces, in a paper that was
+    withdrawn in 2022; the plan of the proof, natural maps with bounded minors, is from there.
+    Third theorem: let Γ be a discrete subgroup of Sp(n,1) with compact quotient, n at least 2, and let 2 ≤ r < r*(n), where
+    r*(n) = 2 + 2((4n-1)(n+1) + (2n+1)√((n+1)(5n+1)))/(n+2)²; this is about 8.2 for n = 2 and 10 for n = 3. Every action of
+    Γ by isometries on the real or complex space L^r of a sigma-finite measure space has a fixed point; the action need not
+    be linear. For r = 2 this is P. Delorme's theorem for groups with property (T). U. Bader, A. Furman, T. Gelander and N.
+    Monod (2007) asked what can be said about the exponents at which such fixed points fail, for closed subspaces of L^p; A.
+    Marrakchi and M. de la Salle (2023) asked for the exact critical exponent of Sp(n,1). The exact value is not determined
+    here, and the bound r*(n) is not claimed to be the best one. A smaller explicit range follows in a few lines from printed
+    facts. The step from actions that preserve the measure to all
+    isometric actions is a theorem of Marrakchi and de la Salle for complex L^p and complex linear parts; the proof here
+    follows theirs and also covers real spaces and linear parts that are only real linear.
+    Idea of the proof of the first two theorems: for a group with
+    property (T) and a hyperbolic target, every coupling becomes integrable after a better choice of the fundamental domains. A
+    coupling gives maps of the boundary at infinity, and the barycentre method of G. Besson, G. Courtois and S. Gallot fills them
+    in by maps that do not increase volume. These maps have a degree, one integer for almost all points of the coupling. A
+    deformation of a round trip shows that it is not 0. So no volume is lost, and the maps are isometries. The third theorem has
+    another proof: an equivariant harmonic function with values in L^r is constant, by an identity for second derivatives from a
+    parallel tensor that is orthogonal to the curvature. The formal proof uses
+    Mathlib and Lean's three standard axioms only. AI agents, directed by Sauers, found the argument and wrote the Lean proof and
+    all text, this abstract included. No human expert has reviewed it.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -49,7 +64,7 @@ sources:
       UTC. The library files of the package were taken from there at commits 0a45a7d7724d and 9ae225bf559d and moved to Lean 4.37.0.
       The written argument was first committed on 17 December 2026, 18:52 UTC (970cc263542).
       Two searches for earlier proofs were made by two different AI agents, on 17 December 2026 and in the night to 18 December (US
-      Central time). Neither found an earlier proof of one of the two theorems, or an announcement other than the withdrawn paper of
+      Central time). Neither found an earlier proof of one of the first two theorems, or an announcement other than the withdrawn paper of
       Savini, which claimed integrable cases only. Both looked for measure equivalence and orbit equivalence together with quaternionic
       hyperbolic, complex hyperbolic, rank one, taut, cocycle superrigidity, integrable, and property (T). Searched: arXiv's own search,
       the arXiv, thesis and Zenodo records at DataCite, the titles on hexagonmath.org, MathOverflow, public GitHub repositories, several
@@ -58,17 +73,31 @@ sources:
       those of Bader, Furman and Sauer, Furman, Savini, Fisher and Hitchman, Fisher and Margulis, Kim and Kim, and Ma and Messaci. The
       newest paper looked at is arXiv:2612.25591 (17 December 2026; abstract). Not searched: Google Scholar, and MathSciNet and zbMATH
       except for single reviews. Not opened: the papers marked so below, and arXiv:2607.22303, whose authors do not want it read by AI.
-      Talks are easy to miss. OpenAlex has not been searched yet.
+      Talks are easy to miss. On 18 December 2026 the titles of the works that OpenAlex lists as citing eight of the sources were searched by words; some of these lists lack a few titles. No earlier proof of the first two theorems was found.
+      For the third theorem, two AI agents searched, one on 17 and one on 18 December 2026, and found no explicit exponent above 2 in
+      print for Sp(n,1) or its lattices; a weaker explicit range follows in a few lines from printed facts. Searched on 17 December:
+      the web, arXiv's own search, the arXiv and Zenodo records at DataCite, public GitHub repositories, MathOverflow, and the works
+      that cite Bader, Furman, Gelander and Monod, Chatterji, Druţu and Haglund, and Druţu and Mackay (Semantic Scholar). Searched on
+      18 December: the web, arXiv's own search, zbMATH, the titles on hexagonmath.org, public GitHub repositories, the entries of
+      Palomar, and the works that cite eight of the sources (OpenAlex; five of these lists lack a few titles). Not searched:
+      MathSciNet and Google Scholar. MathOverflow has not been searched yet in the second search.
 
   - title: "Integrable measure equivalence and rigidity of hyperbolic lattices"
     authors: ["Uri Bader", "Alex Furman", "Roman Sauer"]
     year: "2013"
     type: paper
     id: "https://arxiv.org/abs/1006.5193"
-    location: "arXiv version 2, pages 2 and 10; Definitions 1.1, 1.6 and 1.10; Proposition 2.9; Theorems B and 2.1"
+    location: "arXiv version 2, pages 2 and 10; Definitions 1.1, 1.6 and 1.10; Proposition 2.9; Theorems B and 2.1; Theorem 1.12 and Corollary 1.13 (the square integrable case)"
     relationship: background
     note: >-
-      The two questions, the notion of a taut group, and the way from the couplings of one lattice with itself to all groups, which the package proves for countable groups (Theorem 2.1 and one half of Proposition 2.9). For SU(n,1), n at least 2, page 10 says that the question of rigidity, also with integrability, "remains open". Page 2 reports that R. J. Zimmer asked in 1980 whether rigidity for orbit equivalence extends to lattices in groups of rank one. Page 2 says that the L^2 condition for Sp(n,1) might be "relaxed or removed altogether".
+      The two questions, the notion of a taut group, and the way from the couplings of one lattice with itself to all groups,
+      which the package proves for countable groups (Theorem 2.1 and one half of Proposition 2.9). For SU(n,1), n at least 2, page
+      10 says that the question of rigidity, also with integrability, "remains open". Page 2 reports that R. J. Zimmer asked in
+      1980 whether rigidity for orbit equivalence extends to lattices in groups of rank one. Page 2 says that the L^2 condition
+      for Sp(n,1) might be "relaxed or removed altogether". Page 2 also names results of P. Pansu and R. J. Zimmer (1989) under a
+      geometric condition. Lattices in Sp(n,1) for different n were distinguished before by M. Cowling and R. J. Zimmer, Actions
+      of lattices in Sp(1,n), Ergodic Theory Dynam. Systems 9 (1989), 221-237, known to us from A. Furman (1999). The paper of
+      Cowling and Zimmer was not opened.
 
   - title: "Strong rigidity for ergodic actions of semisimple Lie groups"
     authors: ["Robert J. Zimmer"]
@@ -87,7 +116,9 @@ sources:
     location: "version 1, Corollary 4.1; version 2, Lemma 3.7 and Corollary 3.11"
     relationship: background
     note: >-
-      Announced integrable tautness for the real, complex and quaternionic hyperbolic spaces. Withdrawn in November 2022 because of an issue in the proof of Lemma 3.7. The plan, natural maps for couplings with bounded minors, is from there. The step that was left open is not used here.
+      Announced integrable tautness for the real, complex and quaternionic hyperbolic spaces. Withdrawn in November 2022 because
+      of an issue in the proof of Lemma 3.7. The plan, natural maps for couplings with bounded minors, is from there. The step
+      that was left open is not used here.
 
   - title: "Natural maps for measurable cocycles of compact hyperbolic manifolds"
     authors: ["Alessio Savini"]
@@ -116,7 +147,7 @@ sources:
     location: "Geometric and Functional Analysis 5; with Acta Mathematica 183 (1999) for the bound on minors"
     relationship: background
     note: >-
-      The barycentre method and the bound on minors of order at least 3. The paper of 1999 was not opened for this text.
+      The barycentre method and the bound on minors of order at least 3. Neither paper was opened for this text.
 
   - title: "Local rigidity for cocycles"
     authors: ["David Fisher", "G. A. Margulis"]
@@ -161,6 +192,45 @@ sources:
       theorem "requires boundness assumptions which preclude it from being used for ME-cocycles". The paper itself was not read; its
       hypotheses are quoted from the review MR1274120 by Christopher W. Stark and from Furman.
 
+  - title: "Rigidity of locally homogeneous metrics of negative curvature on the leaves of a foliation"
+    authors: ["Pierre Pansu", "Robert J. Zimmer"]
+    year: "1989"
+    type: paper
+    location: "Israel Journal of Mathematics 68, 56-62; Theorems 1 and 2"
+    relationship: background
+    note: >-
+      C^1-equivalent foliations of compact manifolds whose leaves are quaternionic hyperbolic or Cayley (Theorem 1), and real or complex
+      hyperbolic ones of dimension at least 3 if there is an invariant transverse measure (Theorem 2). There the distortion is bounded;
+      in the second theorem here it is only integrable. This is the nearest earlier result to it that we know.
+
+  - title: "Cocycle and Orbit Equivalence Superrigidity for Malleable Actions of w-Rigid Groups"
+    authors: ["Sorin Popa"]
+    year: "2007"
+    type: paper
+    id: "https://arxiv.org/abs/math/0512646"
+    location: "Inventiones Mathematicae 170, 243-295; abstract"
+    relationship: background
+    note: >-
+      For Bernoulli and similar actions the conclusion of the first theorem without integrability. Only the abstract was read.
+
+  - title: "Cocycle Superrigidity for Profinite Actions of Property (T) Groups"
+    authors: ["Adrian Ioana"]
+    year: "2008"
+    type: paper
+    id: "https://arxiv.org/abs/0805.2998"
+    relationship: background
+    note: >-
+      The same, up to finite index, for profinite actions of groups with property (T). The abstract was read and the text looked through.
+
+  - title: "On the structural theory of II_1 factors of negatively curved groups"
+    authors: ["Ionut Chifan", "Thomas Sinclair"]
+    year: "2011"
+    type: paper
+    id: "https://arxiv.org/abs/1103.4299"
+    relationship: background
+    note: >-
+      Among others, profinite actions of lattices in Sp(n,1), n at least 2, up to finite index. Only the abstract was read.
+
   - title: "Kazhdan groups, cocycles and trees"
     authors: ["Scot Adams", "Ralf Spatzier"]
     year: "1990"
@@ -178,8 +248,71 @@ sources:
     location: "Theorem 1.3 and Section 3"
     relationship: background
     note: >-
-      Fixed points of groups with property (T) on L^r for r slightly above 2, due to D. Fisher and G. A. Margulis; the package proves a
-      form of it.
+      Fixed points of groups with property (T) on L^r for r slightly above 2, due to D. Fisher and G. A. Margulis. The package
+      proves and uses a form of it for translation invariant seminorms on finitely supported functions that satisfy
+      Clarkson's inequality with an exponent slightly above 2; the third theorem gives an explicit range of exponents for cocompact
+      lattices in Sp(n,1). Question 3.2 asks what can be said about the exponents at which such fixed points fail, for
+      closed subspaces of L^p, and recalls that by a result of P. Pansu the exponent for Sp(n,1) is at most 4n+2.
+
+  - title: "Isometric actions on L_p-spaces: dependence on the value of p"
+    authors: ["Amine Marrakchi", "Mikael de la Salle"]
+    year: "2023"
+    type: paper
+    id: "https://arxiv.org/abs/2001.02490"
+    location: "Pages 3, 17 and 18; Compositio Math. 159 (2023)"
+    relationship: background
+    note: >-
+      They ask for the exact critical exponent of Sp(n,1) for fixed points of isometric actions on L_p, and record that it
+      is above 2 (by an argument of D. Fisher and G. Margulis) and at most 4n+2 (P. Pansu; Y. Cornulier, R. Tessera and A.
+      Valette). The third theorem gives a range of exponents with fixed points for cocompact lattices; it does not determine
+      the exact value. The step from actions that preserve the measure to all isometric actions is Theorem 4.3 of this
+      paper, for complex L_p and complex linear parts; the proof here follows theirs and also covers real spaces and linear
+      parts that are only real linear.
+
+  - title: "Un théorème de point fixe sur les espaces L^p"
+    authors: ["Marc Bourdon"]
+    year: "2012"
+    type: paper
+    id: "https://doi.org/10.5565/publmat_56212_05"
+    location: "Theorem 0.1; Publ. Mat. 56 (2012), 375-392"
+    relationship: background
+    note: >-
+      A criterion for fixed points of isometric actions on L^p for a given p, by the first eigenvalue of the p-Laplacian on
+      the links of a complex, proved with equivariant p-harmonic maps; the strategy is credited there to M. Gromov. Cocompact
+      lattices in Sp(n,1) are named without an exponent. Read only in part.
+
+  - title: "Banach space actions and L^2-spectral gap"
+    authors: ["Tim de Laat", "Mikael de la Salle"]
+    year: "2017"
+    type: paper
+    id: "https://arxiv.org/abs/1705.03296"
+    location: "Page 2"
+    relationship: background
+    note: >-
+      They record that explicit lower bounds for the range of exponents above 2 are known in several cases for groups with
+      property (T), and cite Bourdon, I. Oppenheim, and Druţu and Mackay. Read only in part.
+
+  - title: "Random groups, random graphs and eigenvalues of p-Laplacians"
+    authors: ["Cornelia Druţu", "John M. Mackay"]
+    year: "2019"
+    type: paper
+    id: "https://arxiv.org/abs/1607.04130"
+    location: "Question 1.4; Adv. Math. 341 (2019)"
+    relationship: background
+    note: >-
+      They ask whether the critical exponent of a hyperbolic group with property (T) is the conformal dimension of its
+      boundary, which is 4n+2 for cocompact lattices in Sp(n,1). The third theorem does not answer this.
+
+  - title: "Kazhdan and Haagerup properties from the median viewpoint"
+    authors: ["Indira Chatterji", "Cornelia Druţu", "Frédéric Haglund"]
+    year: "2010"
+    type: paper
+    id: "https://arxiv.org/abs/0704.3749"
+    location: "Page 6, Questions 1.8 and 1.9; Adv. Math. 225 (2010)"
+    relationship: background
+    note: >-
+      They point out that no uniform lower bound was known for how far above 2 the fixed points on L^p reach, and ask how
+      the fixed point property depends on p.
 
   - title: "Arithmetic subgroups of algebraic groups"
     authors: ["Armand Borel", "Harish-Chandra"]
@@ -198,7 +331,8 @@ sources:
     location: "Bulletin de la Société Mathématique de France 126, 107-139; Lemme 4, pages 115-116; Corollaire 6, page 117"
     relationship: background
     note: >-
-      Property (T) for the discrete cocompact groups of isometries of the irreducible symmetric spaces other than the real and complex hyperbolic
+      Property (T) for the discrete cocompact groups of isometries of the irreducible symmetric spaces other than the real and
+      complex hyperbolic
       ones, from an identity for second derivatives. Lemme 4 has the inequality used here, without the number 8n. The package does it in
       another order: first for the group, then for the lattice by the induced representation.
 
@@ -209,7 +343,8 @@ sources:
     location: "Journal of Fourier Analysis and Applications, special issue, 433-453"
     relationship: background
     note: >-
-      Property (T) from such an identity. Not opened; named for this by Pansu (1998, page 108) and by B. Bekka, P. de la Harpe and A. Valette.
+      Property (T) from such an identity. Not opened; named for this by Pansu (1998, page 108) and by B. Bekka, P. de la Harpe and
+      A. Valette.
 
   - title: "Geometric superrigidity"
     authors: ["N. Mok", "Y.-T. Siu", "S.-K. Yeung"]
@@ -285,9 +420,15 @@ sources:
     relationship: background
     note: >-
       The same determinant inequality for the Cayley plane. The library's file on determinants covers that case too, by another way;
-      the two theorems of the package do not need it.
+      the theorems of the package do not need it.
 
 related_formalizations:
+  - id: https://github.com/SauersML/group-approximation
+    title: Group approximation, the folder GroupApproximation/Taut
+    relationship: adapts
+    note: >-
+      The same proofs by the same AI agents in the library of this repository, for Lean 4.32.0, commit
+      9ae225bf559d87d7eff3fa3a54e83df739e2aad3. The library files of the package were taken from there and moved to Lean 4.37.0.
   - id: https://github.com/TauCetiProject/TauCeti
     title: Tau Ceti
     authors: ["The Tau Ceti contributors"]
@@ -299,11 +440,13 @@ related_formalizations:
 
 status:
   scope: >-
-    Compiled with Lean and Mathlib 4.37.0 on 18 December 2026 (08:45 UTC); the comparison of Challenge and Solution, the axioms and
-    all proofs in Lean's kernel were checked in the same run. HyperbolicLatticeCouplings/Challenge.lean states the two
-    theorems and HyperbolicLatticeCouplings/Solution.lean proves them from the other modules of the package. Property (T) of the
+    This version with all three theorems has not been compiled as a whole yet. HyperbolicLatticeCouplings/Challenge.lean states the three theorems and HyperbolicLatticeCouplings/Solution.lean proves them from the other modules of the package. HyperbolicLatticeCouplings/ModelTests.lean also
+    shows that the hypotheses of all three theorems can be met. Property (T) of the
     torsion-free cocompact lattices in Sp(n,1), n at least 2, is proved in the package and not assumed. Not treated in the package:
-    the case of the Cayley plane, and the complex case for lattices that are not cocompact or have torsion.
+    the case of the Cayley plane, which is proved in Lean in the repository (GroupApproximation/Taut/Frame/PlaneFinal.lean), and
+    the complex case for lattices that are not cocompact or have torsion.
+    Not treated for the third theorem: lattices without compact quotient, the group Sp(n,1) itself, closed subspaces of L^r,
+    and exponents r from r*(n) on.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -318,12 +461,17 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator-hyperbolic-lattice-couplings.json
+    - declaration: HyperbolicLatticeCouplings.fixedPoint_quaternionic_lattice
+      file: HyperbolicLatticeCouplings/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-hyperbolic-lattice-couplings.json
 
 automation:
   methods:
     - method: agent
       models: []
-      tool_setup: AI agents, directed by Sauers; Lean compiled on GitHub Actions
+      tool_setup: AI agents, directed by Sauers; Lean compiled on GitHub Actions and on a separate Linux machine
   notes: >-
     AI agents found the argument and wrote the Lean proof and the text. Sauers
     directed the work. The AI systems used are not named here.
@@ -331,15 +479,26 @@ automation:
 fidelity:
   divergences: >-
     The first theorem speaks of all lattices in the isometry group, as the source does; lattices are discrete subgroups for which a set
-    of finite Haar measure meets every coset. In the second theorem the lattice is torsion-free and cocompact and lies in the matrix group U(n,1), and the coupling
-    is ergodic; uniqueness of the family of isometries is not stated. The Cayley plane, which the source treats with Sp(n,1), is left
-    out. Hyperbolic space is the unit ball with its usual distance, and its isometry group has the topology of pointwise convergence.
+    of finite Haar measure meets every coset. In the second theorem the lattice is torsion-free and cocompact and lies in the
+    matrix group U(n,1), and the coupling
+    is ergodic; uniqueness of the family of isometries is not stated. The question on page 10 of the source is about all groups that are
+    measure equivalent to a lattice; the second theorem is only about couplings of the lattice with itself. The Cayley plane,
+    which the source treats with Sp(n,1), is left
+    out. The group in the first theorem is defined as the group of all
+    isometries of the quaternionic hyperbolic space; that it is Sp(n,1)/{1,-1} is well known, but it is not proved in the package.
+    Hyperbolic space is the unit ball with its usual distance, and its isometry group has the topology of pointwise convergence.
+    The third theorem answers neither printed question in full: it gives a range of exponents with fixed points, not the
+    exact critical exponent, and it is about lattices with compact quotient, while Marrakchi and de la Salle ask about the
+    group Sp(n,1). Compact quotient is stated as a compact set of the group that every coset of the lattice meets. An action
+    by isometries is a homomorphism to the group of all isometries of L^r onto itself.
 
 review:
   status: "agent-reviewed"
   notes: >-
-    An AI agent that had no part in the proof compared every definition and both theorems with the source and
-    found that they agree. No human expert has reviewed this work.
+    Two AI agents that had no part in the proof read the statement files, the tests and the texts and compared every definition
+    and the first two theorems with the source. They found that they agree, apart from the divergences named above. They did not
+    read the Lean proofs of the library. One of them also compared the third theorem and the present texts with the Lean statements. No human expert has reviewed this
+    work.
 
 alignment:
   namespace: HyperbolicLatticeCouplings
@@ -354,22 +513,32 @@ alignment:
       module: HyperbolicLatticeCouplings.Challenge
       status: "proved"
       note: "The integrable case, for torsion-free cocompact lattices in U(n,1) and their ergodic couplings with themselves."
+    - source: "arXiv:2001.02490v3, page 18, on the critical exponent of Sp(n,1) for fixed points in L_p"
+      lean: HyperbolicLatticeCouplings.fixedPoint_quaternionic_lattice
+      module: HyperbolicLatticeCouplings.Challenge
+      status: "proved"
+      note: "A range of exponents for lattices with compact quotient. The exact value, which the source asks for, is not determined."
 
 acknowledgements: >-
   The notions are M. Gromov's and those of U. Bader, A. Furman and R. Sauer, whose reduction from all groups to one lattice is used
   unchanged; the question goes back to R. J. Zimmer. The plan of the proof with natural maps for couplings is A. Savini's, after
   Sungwoon Kim and Inkang Kim; natural maps are due to G. Besson, G. Courtois and S. Gallot, in measured families to J. Boland,
   C. Connell and B. Farb. Fixed points in L^r for groups with property (T) are due to D. Fisher and G. A. Margulis and to Bader, Furman,
-  T. Gelander and N. Monod; cocycles into trees were treated by S. Adams and R. Spatzier, and into groups with
+  T. Gelander and N. Monod; the step from actions that preserve a measure to all isometric actions on L^r is due to A. Marrakchi and M. de la Salle, and the upper bound 4n+2 for the critical exponent of Sp(n,1) to P. Pansu and to Y. Cornulier, R. Tessera and A. Valette; cocycles into trees were treated by S. Adams and R. Spatzier, and into groups with
   Haagerup's property, such as the isometry groups of real and complex hyperbolic spaces, by P. Jolissaint (2000, as told in
   A. Navas, arXiv:math/0508640). The square integrable case is due to Fisher
   and T. Hitchman with Bader, Furman and Sauer. Property (T) of the groups and lattices is due to B. Kostant and D. Kazhdan. The kind of proof given here is not new: the identity is
-  due to K. Corlette and to N. Mok, Y.-T. Siu and S.-K. Yeung, and Mok and P. Pansu deduced property (T) from it. The lattices are due to A. Borel,
+  due to K. Corlette and to N. Mok, Y.-T. Siu and S.-K. Yeung, and Mok and P. Pansu deduced property (T) from it. The weight in
+  the identity for r > 2 is known from the work of K. Uhlenbeck on p-harmonic forms, and C. Blacker and S. Seto use such a
+  weight together with a parallel tensor, for functions on Kähler manifolds. A similar strategy is older: M. Bourdon obtains
+  fixed points in L^p from equivariant p-harmonic maps on complexes, and credits the strategy to M. Gromov.
+  The lattices are due to A. Borel,
   Harish-Chandra, G. D. Mostow and T. Tamagawa. Tools: H. Furstenberg, G. A. Margulis, R. J. Zimmer, M. Burger, S. Mozes, N. Monod and
   Y. Shalom (maps of the boundary); A. Douady and C. J. Earle, S. J. Patterson and D. Sullivan (barycentres and measures at infinity);
   S. Nayak and Y. Ruan (determinants); F. Mautner, R. Howe and C. C. Moore (ergodicity); P. Delorme, A. Guichardet and I. J. Schoenberg
   (fixed points); I. Ekeland (variational principle); V. A. Efremovich, A. S. Schwarz, J. Milnor, M. Gromov, B. H. Bowditch, F. Dahmani,
   V. Guirardel and D. Osin (hyperbolic groups); R. Godement (compact quotients); M. Gaffney (integration); H. Federer, C. B. Morrey,
   L. Schwartz, J. Milnor and C. A. Rogers (degrees); S. S. Chen and L. Greenberg, D. van Dantzig and B. L. van der Waerden (isometries).
+  Some averaging estimates for groups with property (T) in the library are those of G. Kun, from work on sofic approximations.
   One Lean file is adapted from Tau Ceti. Built on Lean 4 and Mathlib, with the work of
   all their contributors. We claim no approval by anybody cited here.

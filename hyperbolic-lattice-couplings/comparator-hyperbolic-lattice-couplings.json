@@ -3,7 +3,8 @@
   "solution_module": "HyperbolicLatticeCouplings.Solution",
   "theorem_names": [
     "HyperbolicLatticeCouplings.measureEquivalent_quaternionic_lattice",
-    "HyperbolicLatticeCouplings.complex_integrable"
+    "HyperbolicLatticeCouplings.complex_integrable",
+    "HyperbolicLatticeCouplings.fixedPoint_quaternionic_lattice"
   ],
   "permitted_axioms": [
     "propext",

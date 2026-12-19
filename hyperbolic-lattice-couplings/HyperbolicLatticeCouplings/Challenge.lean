@@ -25,7 +25,7 @@ family"), verbatim:
 They report that R. J. Zimmer (Ann. of Math. 112 (1980), Section 6) asked whether rigidity for orbit
 equivalence extends to lattices in groups of rank one other than `PSL₂(ℝ)`.
 
-The two theorems below:
+The three theorems below:
 
 * `measureEquivalent_quaternionic_lattice`: let `n ≥ 2`. Every countable group that is measure
   equivalent to a lattice in the isometry group of the quaternionic hyperbolic space of dimension `n`
@@ -36,6 +36,9 @@ The two theorems below:
   package, not assumed.
 * `complex_integrable`: let `n ≥ 2`. Every integrable ergodic coupling of a torsion-free cocompact
   lattice in `U(n,1)` with itself is given by isometries of the complex hyperbolic space.
+* `fixedPoint_quaternionic_lattice`: let `n ≥ 2` and `2 ≤ r < rStar n`. Every action by isometries
+  of a cocompact lattice in `Sp(n,1)` on the real or complex space `L ^ r` of a sigma-finite measure
+  space has a fixed point.
 
 In version 2 of arXiv:2003.05237 (2 August 2021), Corollary 3.11, A. Savini announced tautness for
 integrable couplings (`p = 1`) of `PO(n,1)`, `PU(n,1)` and `PSp(n,1)`, if `d (n - 1) ≥ 2`, where `d` is
@@ -69,6 +72,10 @@ Mathlib's.
   `U(n,1)`, and the coupling is ergodic. Which other groups have an integrable coupling with it is not
   stated, and nothing is said about couplings that are not integrable. The case `p = 1` is the weakest
   integrability, so it covers the couplings that are integrable with a larger exponent.
+* In `fixedPoint_quaternionic_lattice` the lattice is a cocompact subgroup of the matrix group
+  `Sp(n,1)`; it may have torsion. Lattices without compact quotient, the group `Sp(n,1)` itself,
+  exponents `r ≥ rStar n` and closed subspaces of `L ^ r` are not treated. For `r = 2` this is
+  P. Delorme's theorem for groups with property (T).
 * The group `F₄₍₋₂₀₎` of the Cayley plane is not treated.
 * The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * No human expert has reviewed this work; see `README.md` and `formalization.yaml` for how it was
@@ -275,6 +282,11 @@ def IsGivenByIsometries {K : Type*} [NormedDivisionRing K] [StarRing K] {n : ℕ
     (∀ y ∈ hypSpace K n, ∀ U : Set (Vec K n), IsOpen U → MeasurableSet {ω | Φ ω y ∈ U}) ∧
     ∀ g h : Γ, ∀ᵐ ω ∂m, ∀ y ∈ hypSpace K n, Φ ((g, h) • ω) (act h.1 y) = act g.1 (Φ ω y)
 
+/-- The bound for the exponent `r` in the theorem on fixed points in `L ^ r`. It is `(37 + 5 √33) / 8`,
+about `8.2`, for `n = 2`, and `10` for `n = 3`. It is not claimed that this bound is the best one. -/
+noncomputable def rStar (n : ℕ) : ℝ :=
+  2 + 2 * ((4 * n - 1) * (n + 1) + (2 * n + 1) * √((n + 1) * (5 * n + 1))) / (n + 2) ^ 2
+
 -- END SHARED BLOCK
 
 /-- **All groups that are measure equivalent to a lattice.** Let `n ≥ 2`, let `Γ` be any lattice in the
@@ -293,6 +305,19 @@ theorem complex_integrable {n : ℕ} (hn : 2 ≤ n) (Γ : Subgroup (hypGroup ℂ
     (hΓ : IsUniformLattice Γ) {Ω : Type u} [MeasurableSpace Ω] [StandardBorelSpace Ω]
     [MulAction (Γ × Γ) Ω] (m : Measure Ω) (hm : IsCoupling Γ Γ m) (he : IsErgodic Γ Γ m)
     (hi : IsIntegrable Γ Γ m) : IsGivenByIsometries Γ m := by
+  sorry
+
+/-- **Actions on `L ^ r`.** Let `n ≥ 2`, let `Γ` be a discrete subgroup of `Sp(n,1)` with compact
+quotient, and let `2 ≤ r < rStar n`. Then every action of `Γ` by isometries on the real or on the
+complex space `L ^ r` of a sigma-finite measure space has a fixed point. The action is any homomorphism
+into the group of all isometries of `L ^ r` onto itself; it need not be linear. -/
+theorem fixedPoint_quaternionic_lattice {n : ℕ} (hn : 2 ≤ n) (Γ : Subgroup (hypGroup ℍ n))
+    (hd : DiscreteTopology Γ)
+    (hco : ∃ C : Set (hypGroup ℍ n), IsCompact C ∧ ∀ g, ∃ γ ∈ Γ, γ * g ∈ C)
+    {X : Type} [MeasurableSpace X] (m : Measure X) [SigmaFinite m] {r : ℝ}
+    [Fact (1 ≤ ENNReal.ofReal r)] (hr : 2 ≤ r) (hrn : r < rStar n) :
+    (∀ ρ : Γ →* (Lp ℝ (ENNReal.ofReal r) m ≃ᵢ Lp ℝ (ENNReal.ofReal r) m), ∃ f, ∀ γ, ρ γ f = f) ∧
+      ∀ ρ : Γ →* (Lp ℂ (ENNReal.ofReal r) m ≃ᵢ Lp ℂ (ENNReal.ofReal r) m), ∃ f, ∀ γ, ρ γ f = f := by
   sorry
 
 end HyperbolicLatticeCouplings
