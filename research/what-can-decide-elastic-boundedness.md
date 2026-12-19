@@ -14,7 +14,7 @@ distinct_from:
 
 **What is theirs and what is added.** For weights `Ψ(x)u`, with `Ψ` smooth and homogeneous of degree `2-n` (here -1), statement 1 rests on a theorem of G. Luo and V. Maz'ya (2007), for all elliptic systems of second order, as they describe it in arXiv:0901.3186: `Ψ` has to be the fundamental matrix `Φ` times a constant positive semidefinite matrix. That `Φ(x)u` itself fails for `α < -0.902` and for `α > 39.450` was shown by them in 2010; the exact range is from `elastic-fields-are-bounded-in-arbitrary-domains`. Added in statement 1 are test fields that aren't linear in `u`, and weights made for one given domain, also with a pole that is spread out. For statement 2 we found nothing in print; one of the bounds it rests on is known in the incompressible limit, see the end of the page.
 
-**In plain words.** For which values of the parameter `α` do elastic fields stay bounded, whatever the shape of the surface along which the body is held? Two pages answer this for a part of the values. Two ranges are left: a short one, `-0.90616... <= α < -0.85899...`, which belongs to no real material, and `α > 27.63347...`, nearly incompressible materials. This page says which of the known ways can't settle them, and what was tried.
+**In plain words.** For which values of the parameter `α` do elastic fields stay bounded, whatever the shape of the surface along which the body is held? Two pages answer this for a part of the values. A third page shows that for all sufficiently large `α`, from some `α_1` on, they don't (`elastic-fields-are-unbounded-for-large-alpha`). Two ranges are left: a short one, `-0.90616... <= α < -0.85899...`, which belongs to no real material, and `27.63347... < α < α_1`. This page says which of the known ways can't settle them, and what was tried.
 
 ## Statement
 
@@ -32,11 +32,13 @@ Proof: `what-can-decide-elastic-boundedness-proof`.
 | `-1 < α < -0.90616...` | no: `unbounded-elastic-fields-for-alpha-near-minus-one` |
 | `-0.90616... <= α < -0.85899...` | open |
 | `-0.85899... <= α <= 27.63347...` | yes: `elastic-fields-are-bounded-in-arbitrary-domains` |
-| `α > 27.63347...` | open for all domains; yes if the boundary is piecewise smooth (V. G. Maz'ya and B. A. Plamenevskii, 1983), and for a smooth domain without a compact subset of a smooth surface: `elastic-fields-stay-bounded-near-held-sets-in-surfaces` |
+| `27.63347... < α < α_1` | open for all domains |
+| `α >= α_1` | no: `elastic-fields-are-unbounded-for-large-alpha` |
+| every `α > 27.63347...`, tame boundaries | yes if the boundary is piecewise smooth (V. G. Maz'ya and B. A. Plamenevskii, 1983), and for a smooth domain without a compact subset of a smooth surface: `elastic-fields-stay-bounded-near-held-sets-in-surfaces` |
 
 By `unbounded-elastic-fields-for-alpha-near-minus-one`, Theorem 1 of its proof, boundedness for one `α` would imply `|u| <= |e|` for every held body at every point, and one body and one point with `|u| > |e|` would refute it.
 
-Earlier versions of this page guessed that the answer is yes for every `α > -0.90616...`. That is no longer our view. The question is open for the values in the table.
+Earlier versions of this page guessed that the answer is yes for every `α > -0.90616...`. For large `α` that is wrong, by `elastic-fields-are-unbounded-for-large-alpha`.
 
 ## What was tried and didn't decide it
 
@@ -55,7 +57,7 @@ Calculated, not proved, unless it says otherwise.
    - *Correcting the harmonic potential.* `he` equals `e` on `S`, but its divergence isn't 0. It has to be corrected by a field that vanishes on `S`. The general bound for the equation `div v = g` has a constant that depends on the shape, and it is large if `S` encloses rooms with narrow openings. For the right side `g = -∂_e h` that is needed here a bound follows from `held-bodies-shorten-far-displacements`, but it comes from another field and not from a correction of `he`.
    As far as we see, all of them stop at the same place: near a set of arbitrary shape we can't control the pressure-like part `α div u` by the energy. The field that works has divergence 0 from the start.
 
-Nos. 1, 2 and 4 have in common that they concern bodies that are small against their distance from the point, or weak. For one such body statement 2 is the answer, for many weak ones there is only the calculation in no. 2. An example would probably need a body of about the size of its distance from the point.
+Nos. 1, 2 and 4 have in common that they concern bodies that are small against their distance from the point, or weak. For one such body statement 2 is the answer, for many weak ones there is only the calculation in no. 2. For large `α` there is an example, `elastic-fields-are-unbounded-for-large-alpha`: a large body with a net of channels, or the same body with the channels closed. None of the searches above could have seen it.
 
 ## Paths
 
@@ -74,4 +76,4 @@ The weights: V. Maz'ya for higher order equations, and G. Luo and V. Maz'ya, *Wi
 
 Force and capacity: J. Bławzdziewicz, E. Wajnryb, J. Given and J. Hubbard, *Sharp scalar and tensor bounds on the hydrodynamic friction and mobility of arbitrarily shaped bodies in Stokes flow*, Phys. Fluids 17 (2005), 033602, use the charge of a conductor as trial force, as the Lemma of the proof does. In our letters their bound is `C_S^{-1} <= 1/cap S` in the limit `α -> ∞`; we know it from their conference abstract. They also bound the trace. For every `α > -1` the same trial force gives `tr C_S^{-1} <= ((2α+3)/(α+1))/cap S`, with equality for a ball. For finite `α` we found neither these bounds nor the factor `κ`.
 
-Searched on 17 December 2026: the web, zbMATH, OpenCitations, DataCite and arXiv's own search. We found nothing on `|u| < |e|` far from a held body. The search isn't finished: OpenAlex and MathOverflow follow.
+Searched on 17 December 2026: the web, zbMATH, OpenCitations, DataCite and arXiv's own search. We found nothing on `|u| < |e|` far from a held body. On 18 December 2026 we also searched OpenAlex and MathOverflow and found nothing either.

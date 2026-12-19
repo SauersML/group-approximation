@@ -22,6 +22,7 @@ distinct_from:
 What is known already:
 - For `α <= 27.63347...`, that is `κ <= 0.932...`, the answer is yes for all held sets, by the method of V. Maz'ya and of G. Luo and V. Maz'ya (`elastic-fields-are-bounded-in-arbitrary-domains`). So only larger `α` is open.
 - If the boundary is piecewise smooth, the answer is yes for every `α >= 0`: V. G. Maz'ya and B. A. Plamenevskii, 1983. Open are the irregular subsets: any outline, any holes, any dust of pieces.
+- For all held sets together the answer is no for sufficiently large `α`: `elastic-fields-are-unbounded-for-large-alpha`. The sets there don't lie in finitely many planes.
 
 It would be enough that the weighted form is strictly positive, as it is for one plane. For a force `F` on `K` with the field `V = Φ*F` and a point `z_0` on the common line:
 

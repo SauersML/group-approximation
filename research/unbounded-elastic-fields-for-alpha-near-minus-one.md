@@ -40,7 +40,8 @@ So it asks for every domain, with a constant that doesn't depend on the domain, 
 | `-1 < α < -0.90616...` | no, already in one bounded domain, by this page |
 | `-0.90616... <= α < -0.85899...` | open |
 | `-0.85899... <= α <= 27.63347...` | yes, by `elastic-fields-are-bounded-in-arbitrary-domains` |
-| `α > 27.63347...`, nearly incompressible materials | open |
+| `27.63347... < α < α_1` | open |
+| `α >= α_1`, nearly incompressible materials, with some number `α_1` | no, already in one bounded domain, by `elastic-fields-are-unbounded-for-large-alpha` |
 
 ## Why it is true
 
@@ -61,4 +62,4 @@ So the boundary can't be Lipschitz. Here infinitely many needles, turned against
 - *The method for positive results:* G. Luo and V. Maz'ya, [arXiv:0901.3186](https://arxiv.org/abs/0901.3186), show that their weighted inequality fails for `α < -0.902`. This is a limit of the method and gives no unbounded solution.
 - *Integrability instead of boundedness:* A. Cialdea and V. Maz'ya, [arXiv:2108.06299](https://arxiv.org/abs/2108.06299), Theorem 8: in every bounded domain and for every `α > -1` the solution of `Lu = Div F` with zero boundary values lies in `L^{3p}` for some `p > 2`, namely if `(1-2/p)^2` is less than `1/(1+α)` for `α > 0`, or less than `1+α` for `α <= 0`, and `F` is in `L^{3p/(p+1)}`. So high integrability holds for all these `α`; this page shows that for `α < -0.90616...` boundedness doesn't. The two fit together: our solution is in `W^{1,q}` for every `q < 3`, so in `L^s` for every finite `s`.
 
-Searched on 17 December 2026: the web, and the titles of the works that cite the papers of 1982 and 1983 and a paper of Maz'ya and Rossmann of 1992 (OpenCitations); arXiv's own search; and Maz'ya's survey of 2015, whose Chapter 4 on this system has the range of Luo and Maz'ya and no unbounded solution. The search isn't finished: OpenAlex follows.
+Searched on 17 December 2026: the web, and the titles of the works that cite the papers of 1982 and 1983 and a paper of Maz'ya and Rossmann of 1992 (OpenCitations); arXiv's own search; and Maz'ya's survey of 2015, whose Chapter 4 on this system has the range of Luo and Maz'ya and no unbounded solution. OpenAlex and MathOverflow were searched on 18 December (Maz'ya's problem, the Lamé system, bounded and unbounded solutions, irregular boundaries) and found nothing earlier.
