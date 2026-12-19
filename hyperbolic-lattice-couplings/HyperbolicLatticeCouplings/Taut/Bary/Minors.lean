@@ -85,7 +85,7 @@ theorem minorBound (hL : L.Homogeneous) : L.MinorBound := by
   haveI := hν.prob
   have hΨ := hΦ.conj hν g k
   haveI : IsProbabilityMeasure (ν.map (k.bd ∘ Φ ∘ g.bd.symm)) :=
-    Measure.isProbabilityMeasure_map hΨ.measurable.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hΨ.measurable.aemeasurable).2 inferInstance
   have hs : SmallAtoms (ν.map (k.bd ∘ Φ ∘ g.bd.symm)) :=
     SmallAtoms.of_noAtoms (IsProbabilityMeasure.ne_zero _)
       (hΨ.map_singleton Measure.AbsolutelyContinuous.rfl)

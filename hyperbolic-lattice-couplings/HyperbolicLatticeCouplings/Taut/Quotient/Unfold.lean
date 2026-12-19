@@ -53,8 +53,8 @@ theorem exists_invariant_ae_eq {E : Type*} [Zero E] {ν : Measure X} (f : X → 
     ∃ f' : X → E, f' =ᵐ[ν] f ∧ ∀ (g : G) (x : X), f' (g • x) = f' x := by
   classical
   let F : X → E := fun x => if ∀ g : G, f (g • x) = f x then f x else 0
-  have hpos : ∀ x, (∀ g : G, f (g • x) = f x) → F x = f x := fun x hx => if_pos hx
-  have hneg : ∀ x, (¬ ∀ g : G, f (g • x) = f x) → F x = 0 := fun x hx => if_neg hx
+  have hpos : ∀ x, (∀ g : G, f (g • x) = f x) → F x = f x := fun x hx => ite_eq_left hx
+  have hneg : ∀ x, (¬ ∀ g : G, f (g • x) = f x) → F x = 0 := fun x hx => ite_eq_right hx
   refine ⟨F, ?_, fun g x => ?_⟩
   · filter_upwards [ae_all_iff.2 hf] with x hx
     exact hpos x hx
@@ -105,12 +105,12 @@ theorem ae_eq_const_of_ergodic (G : Type*) {Ω : Type*} [Group G] [MeasurableSpa
     (h : ∀ g : G, ∀ᵐ ω ∂m, f (g • ω) = f ω) : ∃ c : ℝ, ∀ᵐ ω ∂m, f ω = c := by
   have h1 : ∀ U : Set ℝ, MeasurableSet U → (∀ᵐ ω ∂m, f ω ∈ U) ∨ (∀ᵐ ω ∂m, f ω ∉ U) := by
     intro U hU
-    have h2 : Filter.EventuallyConst (f ⁻¹' U) (ae m) := by
+    have h2 : Filter.EventuallyEmptyOrUniv (f ⁻¹' U) (ae m) := by
       refine aeconst_of_forall_preimage_smul_ae_eq G (hf hU).nullMeasurableSet fun g => ?_
       filter_upwards [h g] with ω hω
-      change (f (g • ω) ∈ U) = (f ω ∈ U)
+      change (f (g • ω) ∈ U) ↔ (f ω ∈ U)
       rw [hω]
-    exact Filter.eventuallyConst_set.1 h2
+    exact Filter.eventuallyEmptyOrUniv_iff.1 h2
   obtain ⟨c, hc⟩ := Filter.exists_eventuallyEq_const_of_forall_separating MeasurableSet h1
   exact ⟨c, hc⟩
 
@@ -186,7 +186,7 @@ theorem ae_integrableOn_preimage (hF₁ : IsFundamentalDomain G F₁ (m.prod μ�
     have hQω : Measurable (Q ω) := hQ.of_uncurry_left
     have hWω : Measurable (W ω) := hW.of_uncurry_left
     refine ⟨hWω.aestronglyMeasurable, ?_⟩
-    rw [hasFiniteIntegral_iff_enorm, ← lintegral_indicator (hQω (hKm j))]
+    rw [hasFiniteIntegral_iff_eNorm, ← lintegral_indicator (hQω (hKm j))]
     refine lt_of_eq_of_lt (lintegral_congr fun y => ?_) hω
     by_cases hy : Q ω y ∈ K j
     · rw [indicator_of_mem (show y ∈ Q ω ⁻¹' K j from hy)]

@@ -52,7 +52,7 @@ theorem map_smul_singleton (l : Λ) (μ : Measure C) (c : C) :
 theorem map_smul_mem_lightAtoms (l : Λ) {μ : Measure C} (h : μ ∈ LightAtoms C) :
     μ.map (l • ·) ∈ LightAtoms C := by
   haveI := h.1
-  refine ⟨Measure.isProbabilityMeasure_map (measurable_const_smul l).aemeasurable, fun c => ?_⟩
+  refine ⟨inferInstance, fun c => ?_⟩
   rw [map_smul_singleton]
   exact h.2 _
 
@@ -69,9 +69,10 @@ theorem map_smul_mem_lightAtoms_iff (l : Λ) {μ : Measure C} :
 end Singletons
 
 variable [Countable Λ] [MeasurableSpace Ω] [MeasurableSpace B] [MulAction Λ Ω] [MulAction Λ B]
+  [MeasurableConstSMul Λ Ω] [MeasurableConstSMul Λ B]
   {m : Measure Ω} [SFinite m] {ν : Measure B} [IsProbabilityMeasure ν]
-  (hmq : ∀ l : Λ, Measure.QuasiMeasurePreserving (fun ω : Ω => l • ω) m m)
-  (hνq : ∀ l : Λ, Measure.QuasiMeasurePreserving (fun b : B => l • b) ν ν)
+  (hmq : ∀ l : Λ, QuasiMeasurePreserving (fun ω : Ω => l • ω) m m)
+  (hνq : ∀ l : Λ, QuasiMeasurePreserving (fun b : B => l • b) ν ν)
   (herg : PairErgodic Λ m ν) (hm : m ≠ 0) (hno : NoFamily Λ C m)
 
 include hmq hνq herg hm hno in
@@ -91,7 +92,7 @@ theorem false_of_metric {H : Type*} [MetricSpace H] [SecondCountableTopology H]
       (W := {z : H × H | dist z.1 z.2 < 1 / (n + 1 : ℝ)})
       (isOpen_lt (continuous_fst.dist continuous_snd) continuous_const)
       (ae_of_all _ fun x => ?_) fun l => ?_
-    · simpa only [Set.mem_setOf_eq, dist_self] using hn
+    · simpa only [Set.mem_ofPred_eq, dist_self] using hn
     · filter_upwards [ae_left (hfeq l), ae_right (hfeq l)] with x h1 h2
       simp only [h1, h2, dist_smul]
   refine false_of_constant hmq hνq hno (vis.comap f hf) (fun l => ?_) ?_
@@ -123,24 +124,24 @@ theorem false_of_light {H : Type*} [MetricSpace H] [SecondCountableTopology H]
     refine measurable_of_restrict_of_restrict_compl hmeas ?_ ?_
     · have h1 : Measurable fun x : {x | p x ∈ LightAtoms C} =>
           (⟨p x, x.2⟩ : LightAtoms C) :=
-        (p.measurable.comp measurable_subtype_coe).subtype_mk
-      have h2 : ({x | p x ∈ LightAtoms C}.restrict
+        (p.measurable.comp measurable_subtypeVal).subtype_mk
+      have h2 : ({x | p x ∈ LightAtoms C}.domRestrict
           fun x => if p x ∈ LightAtoms C then cen (p x) else z₀) =
           (fun μ : LightAtoms C => cen μ) ∘
             fun x : {x | p x ∈ LightAtoms C} => (⟨p x, x.2⟩ : LightAtoms C) := by
         funext x
-        exact if_pos x.2
+        exact ite_eq_left x.2
       rw [h2]
       exact hcm.comp h1
-    · have h2 : ({x | p x ∈ LightAtoms C}ᶜ.restrict
+    · have h2 : ({x | p x ∈ LightAtoms C}ᶜ.domRestrict
           fun x => if p x ∈ LightAtoms C then cen (p x) else z₀) = fun _ => z₀ := by
         funext x
-        exact if_neg x.2
+        exact ite_eq_right x.2
       rw [h2]
       exact measurable_const
   refine false_of_metric hmq hνq herg hm hno vis hvis hf fun l => ?_
   filter_upwards [hp l, hlight, ae_smul_single hmq hνq l hlight] with x h1 h2 h3
-  rw [if_pos h3, if_pos h2, h1]
+  rw [ite_eq_left h3, ite_eq_left h2, h1]
   exact hceq l _ h2
 
 variable [TopologicalSpace C] [PolishSpace C] [BorelSpace C] [MeasurableConstSMul Λ C]
@@ -222,10 +223,10 @@ theorem false_of_two (hκ : HasGauge Λ C) {w : Ω × B → C × C} (hw : Measur
     filter_upwards [hboth] with ω hω
     by_cases hc : ν (Prod.mk ω ⁻¹'
         {x : Ω × B | ¬ (u x.1 = (w x).1 ∨ u x.1 = (w x).2)}) = 0
-    · have h1 : z ω = u ω := if_pos hc
+    · have h1 : z ω = u ω := ite_eq_left hc
       rw [h1]
       exact ae_iff.2 hc
-    · have h1 : z ω = v ω := if_neg hc
+    · have h1 : z ω = v ω := ite_eq_right hc
       rw [h1]
       obtain ⟨c, hcw⟩ := exists_common_point (w := fun b => w (ω, b)) hω
       have h2 : 2⁻¹ ≤ fibreMean ν (pairKernel w hw) ω {c} := by
@@ -345,10 +346,10 @@ theorem exists_boundaryMap_oneGroup {H : Type*} [MetricSpace H] [SecondCountable
   have hΦa : ∀ᵐ x ∂m.prod ν, 2⁻¹ ≤ p x {Φ x} := by
     filter_upwards [hheavy] with x hx
     by_cases h : 2⁻¹ ≤ p x {u x}
-    · have h1 : Φ x = u x := if_pos h
+    · have h1 : Φ x = u x := ite_eq_left h
       rw [h1]
       exact h
-    · have h1 : Φ x = v x := if_neg h
+    · have h1 : Φ x = v x := ite_eq_right h
       rw [h1]
       exact hx.resolve_left h
   have hΦeq : ∀ l : Λ, ∀ᵐ x ∂m.prod ν, Φ (l • x.1, l • x.2) = l • Φ x := by

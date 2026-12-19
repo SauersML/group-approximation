@@ -121,6 +121,7 @@ theorem bar_mix_smul (hΓ : IsometricAction 𝓗 𝓑 Γ) {Ψ Ψ' : B → B} (h�
   congr 1
   rw [mix, mix, Measure.map_add _ _ (hΓ.measurable_boundary g), Measure.map_smul,
     Measure.map_smul]
+  all_goals try exact (hΓ.measurable_boundary g).aemeasurable
   change ENNReal.ofReal (Real.cos s ^ 2) • 𝓗.ν (g • y) +
       ENNReal.ofReal (Real.sin s ^ 2) • (𝓗.ν (h • z)).map Ψ' =
     ENNReal.ofReal (Real.cos s ^ 2) • (𝓗.ν y).map (fun b => g • b) +

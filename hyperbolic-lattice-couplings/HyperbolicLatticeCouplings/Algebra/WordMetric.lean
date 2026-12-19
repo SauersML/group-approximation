@@ -13,31 +13,13 @@ public import Mathlib.Tactic
 /-!
 # Word length and the word metric of a symmetric generating set
 
-Mathlib carries no word metric at this revision, so this module supplies
-one.  For an alphabet `S ⊆ G` the *word length* `|g|_S` is the least
-length of a list of letters of `S` whose ordered product is `g`, and the
-*word metric* is `d_S(x,y) = |x⁻¹y|_S`.
+For an alphabet `S ⊆ G` the *word length* `|g|_S` is the least length of a list of letters of `S`
+whose ordered product is `g`, and the *word metric* is `d_S(x,y) = |x⁻¹y|_S`.
 
-Both are defined for an arbitrary `S` as the infimum of a set of naturals
-— so the junk value is `0` when `g` is not a product of letters of `S` —
-and the calculus is then developed under `IsSymmetricGeneratingSet S`,
-which is exactly the hypothesis making every element representable and
-the infimum attained.
-
-This is the object written `|\gamma|_S` in Step 3 and Step 4 of the proof
-sketch of the involutive collapse theorem `\ref{thm:collapse}` that
-`non_mf_group_notes.tex` printed until commit `3a45fa60`, where the
-displacement
-bound `d_n(1,\gamma) \le |\gamma|_S\,k_n` and the mass estimate
-`\|b_n(\gamma)\|_{\mathrm F}^2 \le 4|\gamma|_S` were both stated against
-the *minimum* over representing words, not against the length of some
-chosen word.  The collapse-side consequences are in
-`HyperbolicLatticeCouplings.Lib/Sofic/CollapseWordMetric.lean`, whose header records that
-the sketch is no longer printed.  The word metric itself is a general-purpose
-object and stands independently of that.
-
-The development is deliberately general — `S` need not be finite and need
-not contain `1` — so that it is reusable elsewhere in the repository.
+Both are defined for an arbitrary `S` as the infimum of a set of natural numbers, so the value is
+`0` when `g` is not a product of letters of `S`. The calculus is then developed under
+`IsSymmetricGeneratingSet S`, which makes every element representable and the infimum attained. The
+set `S` need not be finite and need not contain `1`.
 -/
 
 @[expose] public section
@@ -147,6 +129,7 @@ structure IsSymmetricGeneratingSet (S : Set G) : Prop where
   /-- The alphabet generates the group. -/
   closure_eq : Subgroup.closure S = ⊤
 
+open scoped Pointwise in
 /-- Every element of a group with a symmetric generating set is the ordered
 product of a list of letters. -/
 theorem exists_isWord {S : Set G} (hS : IsSymmetricGeneratingSet S) (g : G) :

@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import HyperbolicLatticeCouplings.Taut.Deform.Bound
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.Analysis.Calculus.ContDiff.Comp
 
 /-!
 # The natural map, and what happens where it preserves volume
@@ -116,7 +116,7 @@ theorem transport_ae (𝓑 : Barycentre 𝓗) {Ψ : B → B} (hΨ : Admissible �
       ⟪𝓗.u b y, v⟫ := by
   haveI := 𝓗.prob y
   haveI : IsProbabilityMeasure ((𝓗.ν y).map Ψ) :=
-    Measure.isProbabilityMeasure_map hΨ.measurable.aemeasurable
+    inferInstance
   obtain ⟨q, hq⟩ : ∃ q, q = natural 𝓑 Ψ y := ⟨_, rfl⟩
   let D : E →ₗᵢ[ℝ] E := ⟨(frameDeriv 𝓗.L (natural 𝓑 Ψ) y).toLinearMap, hiso⟩
   let U : E ≃ₗᵢ[ℝ] E := D.toLinearIsometryEquiv rfl

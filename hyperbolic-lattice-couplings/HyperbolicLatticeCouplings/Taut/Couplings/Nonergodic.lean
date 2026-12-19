@@ -94,8 +94,8 @@ theorem exists_isTwisted {Γ G Ω : Type u} [Group Γ] [Countable Γ] [Group G] 
   letI act : MulAction Γ X := quotAct hD
   have hμ : ∀ γ : Γ, MeasurePreserving (fun x : X => γ • x) μ μ := fun γ =>
     ⟨measurable_quotAct hD hm hDm γ, map_quotAct hD h.mp hDm γ⟩
-  obtain ⟨κ, _, hκ⟩ := exists_disintegration μ (orbitMap Γ : X → OrbitSpace Γ X)
   have hp : Measurable (orbitMap Γ : X → OrbitSpace Γ X) := measurable_orbitMap
+  obtain ⟨κ, _, hκ⟩ := exists_disintegration μ hp
   have hsc : suspend Γ Γ μ = m := suspend_comap hD hDm h.mp
   -- the good components
   have hfin : ∀ᵐ b ∂μ.map (orbitMap Γ), suspend Γ Γ (κ b) Y < ∞ := by

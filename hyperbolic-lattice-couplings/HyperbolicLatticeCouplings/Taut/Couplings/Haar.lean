@@ -60,11 +60,11 @@ theorem exists_domain_of_model (hι : Function.Injective ι) (hΓ : IsLattice μ
     ∃ W : Set Ω, MeasurableSet W ∧ m W ≠ ∞ ∧ ∀ᵐ ω ∂m, ∃! k : Γ, act (ι k) ω ∈ W := by
   obtain ⟨D, hDm, hDfin, hD⟩ := exists_left_domain hι hΓ
   have hW : MeasurableSet {ω | (i' ω).1 ∈ D} := (measurable_fst.comp hi') hDm
-  have hi'q : Measure.QuasiMeasurePreserving i' m (μ.prod ν) := by
+  have hi'q : MeasureTheory.QuasiMeasurePreserving i' m (μ.prod ν) := by
     have h4 : (μ.prod ν).map (i' ∘ i) = (μ.prod ν).map id := Measure.map_congr h1
     have h5 : m.map i' = μ.prod ν := by
       rw [← hi.map_eq, Measure.map_map hi' hi.measurable, h4, Measure.map_id]
-    exact ⟨hi', Measure.absolutelyContinuous_of_eq h5⟩
+    exact ⟨hi'.aemeasurable, Measure.absolutelyContinuous_of_eq h5⟩
   have h5 : ∀ g : G, ∀ᵐ ω ∂m, i' (act g ω) = (g * (i' ω).1, (i' ω).2) := by
     intro g
     have h6 : ∀ᵐ p ∂μ.prod ν, i' (i (g * p.1, p.2)) = (g * p.1, p.2) :=
@@ -75,7 +75,7 @@ theorem exists_domain_of_model (hι : Function.Injective ι) (hΓ : IsLattice μ
   refine ⟨{ω | (i' ω).1 ∈ D}, hW, ?_, ?_⟩
   · have h6 : i ⁻¹' {ω | (i' ω).1 ∈ D} =ᵐ[μ.prod ν] D ×ˢ (univ : Set Y) := by
       filter_upwards [h1] with p hp
-      change ((i' (i p)).1 ∈ D) = (p.1 ∈ D ∧ p.2 ∈ univ)
+      change ((i' (i p)).1 ∈ D) ↔ (p.1 ∈ D ∧ p.2 ∈ univ)
       rw [hp]
       simp only [mem_univ, and_true]
     rw [← hi.measure_preimage hW.nullMeasurableSet, measure_congr h6, Measure.prod_prod]
@@ -173,11 +173,11 @@ theorem ae_moved_eq (hICC : StronglyICC ι)
   have hF₂ : Measurable fun z : Ω × ((G × G) × (G × G)) => moved Φ (z.1, z.2.2) :=
     hFm.comp (measurable_fst.prodMk (measurable_snd.comp measurable_snd))
   -- `F` changes by a factor from the left only
-  have hsq : Measure.QuasiMeasurePreserving (fun p : Ω × (G × G) => p.2 • p.1)
+  have hsq : MeasureTheory.QuasiMeasurePreserving (fun p : Ω × (G × G) => p.2 • p.1)
       (m.prod (μ.prod μ)) m := by
     have hsm' : Measurable fun p : Ω × (G × G) => p.2 • p.1 :=
       hsm.comp (measurable_snd.prodMk measurable_fst)
-    refine ⟨hsm', Measure.AbsolutelyContinuous.mk fun N hN h0 => ?_⟩
+    refine ⟨hsm'.aemeasurable, Measure.AbsolutelyContinuous.mk fun N hN h0 => ?_⟩
     rw [Measure.map_apply hsm' hN, Measure.prod_apply_symm (hsm' hN)]
     refine (lintegral_congr fun g => ?_).trans lintegral_zero
     exact ((hmp g).measure_preimage hN.nullMeasurableSet).trans h0
@@ -193,13 +193,13 @@ theorem ae_moved_eq (hICC : StronglyICC ι)
       ι c * (p.2.1⁻¹ * Φ (p.2 • p.1) * p.2.2)
     rw [mul_smul, hp]
     group
-  have q₁ : Measure.QuasiMeasurePreserving (fun z : Ω × ((G × G) × (G × G)) => (z.1, z.2.1))
+  have q₁ : MeasureTheory.QuasiMeasurePreserving (fun z : Ω × ((G × G) × (G × G)) => (z.1, z.2.1))
       (m.prod ((μ.prod μ).prod (μ.prod μ))) (m.prod (μ.prod μ)) :=
-    MeasureTheory.QuasiMeasurePreserving.prodMap (Measure.QuasiMeasurePreserving.id m)
+    MeasureTheory.QuasiMeasurePreserving.prodMap (MeasureTheory.QuasiMeasurePreserving.id m)
       Measure.quasiMeasurePreserving_fst
-  have q₂ : Measure.QuasiMeasurePreserving (fun z : Ω × ((G × G) × (G × G)) => (z.1, z.2.2))
+  have q₂ : MeasureTheory.QuasiMeasurePreserving (fun z : Ω × ((G × G) × (G × G)) => (z.1, z.2.2))
       (m.prod ((μ.prod μ).prod (μ.prod μ))) (m.prod (μ.prod μ)) :=
-    MeasureTheory.QuasiMeasurePreserving.prodMap (Measure.QuasiMeasurePreserving.id m)
+    MeasureTheory.QuasiMeasurePreserving.prodMap (MeasureTheory.QuasiMeasurePreserving.id m)
       Measure.quasiMeasurePreserving_snd
   have hlr : ∀ a c : Γ, MeasurePreserving (fun x : G => ι a * x * (ι c)⁻¹) μ μ := fun a c =>
     (measurePreserving_mul_right μ (ι c)⁻¹).comp (measurePreserving_mul_left μ (ι a))

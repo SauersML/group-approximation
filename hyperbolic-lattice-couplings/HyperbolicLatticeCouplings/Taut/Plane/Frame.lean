@@ -6,6 +6,8 @@ module
 
 public import HyperbolicLatticeCouplings.Taut.Plane.Motion
 public import Mathlib.Analysis.InnerProductSpace.NormDet
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.Trace

@@ -154,6 +154,7 @@ theorem enorm_rpow_eq_lintegral (hr : 0 < r) (u : Lp 𝕜 (ENNReal.ofReal r) m) 
     ‖u‖ₑ ^ r = ∫⁻ x, ‖u x‖ₑ ^ r ∂m := by
   rw [Lp.enorm_def, eLpNorm_eq_lintegral_rpow_enorm_toReal (ofReal_ne_zero' hr)
     ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hr.le, one_div, ENNReal.rpow_inv_rpow hr.ne']
+  exact (Lp.aestronglyMeasurable u)
 
 /-! ### Disjoint supports -/
 
@@ -167,7 +168,7 @@ theorem IsApart.symm {u v : X → 𝕜} (h : IsApart m u v) : IsApart m v u := h
 /-- The function `f` on `A`, and `0` outside of `A`. -/
 noncomputable def cut {A : Set X} (hA : MeasurableSet A) (f : Lp 𝕜 (ENNReal.ofReal r) m) :
     Lp 𝕜 (ENNReal.ofReal r) m :=
-  ((Lp.memLp f).indicator hA).toLp (A.indicator f)
+  ((Lp.memLp f).indicator hA.nullMeasurableSet).toLp (A.indicator f)
 
 theorem ae_cut {A : Set X} (hA : MeasurableSet A) (f : Lp 𝕜 (ENNReal.ofReal r) m) :
     ∀ᵐ x ∂m, (x ∈ A → cut hA f x = f x) ∧ (x ∉ A → cut hA f x = 0) := by

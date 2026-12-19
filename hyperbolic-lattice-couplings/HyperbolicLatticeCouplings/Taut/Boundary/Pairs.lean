@@ -242,6 +242,7 @@ theorem pairKernel_map {w : T → C × C} (hw : Measurable w) {t t' : T} {f : C 
     pairKernel w hw t' = (pairKernel w hw t).map f := by
   rw [pairKernel_apply, pairKernel_apply, Measure.map_add _ _ hf, Measure.map_smul,
     Measure.map_smul, Measure.map_dirac' hf, Measure.map_dirac' hf]
+  all_goals try exact hf.aemeasurable
   rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩
   · rw [h1, h2]
   · rw [h1, h2, add_comm]

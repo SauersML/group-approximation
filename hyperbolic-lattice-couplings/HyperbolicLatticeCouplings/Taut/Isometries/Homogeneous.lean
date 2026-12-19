@@ -8,6 +8,7 @@ public import HyperbolicLatticeCouplings.Taut.Isometries.Local
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.RCLike
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.Analysis.RCLike.Lemmas
 
 /-!
 # Isometries of `L ^ r` keep the integrals of homogeneous functions of several functions
@@ -463,9 +464,8 @@ theorem exists_ae_ne_zero [SigmaFinite m] (hr : 0 < r) :
       ENNReal.ofReal_rpow_of_nonneg h3 hr.le, Real.rpow_inv_rpow h0 hr.ne',
       ENNReal.ofReal_coe_nnreal]
   have h4 : MemLp (fun x => (((g x : ℝ) ^ r⁻¹ : ℝ) : 𝕜)) (ENNReal.ofReal r) m := by
-    refine ⟨h1.aestronglyMeasurable, ?_⟩
-    rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (ofReal_ne_zero' hr) ENNReal.ofReal_ne_top,
-      ENNReal.toReal_ofReal hr.le, lintegral_congr h2]
+    rw [memLp_iff_lintegral_rpow_eNorm_lt_top (ofReal_ne_zero' hr) ENNReal.ofReal_ne_top
+      h1.aestronglyMeasurable, ENNReal.toReal_ofReal hr.le, lintegral_congr h2]
     exact hgi.trans ENNReal.one_lt_top
   refine ⟨h4.toLp _, ?_⟩
   filter_upwards [h4.coeFn_toLp] with x hx

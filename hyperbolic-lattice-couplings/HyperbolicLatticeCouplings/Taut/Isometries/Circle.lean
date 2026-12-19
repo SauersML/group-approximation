@@ -144,8 +144,8 @@ theorem lintegral_spread (hr : 0 < r) (f : Lp ℂ (ENNReal.ofReal r) m) :
 
 theorem memLp_spread (hr : 0 < r) (f : Lp ℂ (ENNReal.ofReal r) m) :
     MemLp (spread f) (ENNReal.ofReal r) (m.prod turn) := by
-  refine ⟨(measurable_spread f).aestronglyMeasurable, ?_⟩
-  rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (ofReal_ne_zero' hr) ENNReal.ofReal_ne_top,
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (ofReal_ne_zero' hr) ENNReal.ofReal_ne_top
+    (measurable_spread f).aestronglyMeasurable,
     ENNReal.toReal_ofReal hr.le, lintegral_spread hr]
   exact ENNReal.mul_lt_top (turnConst_ne_top hr).lt_top
     (ENNReal.rpow_lt_top_of_nonneg hr.le enorm_ne_top)

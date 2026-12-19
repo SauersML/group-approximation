@@ -33,13 +33,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 theorem measurable_lin_of_apply {X : Type*} [MeasurableSpace X] {A : X → Lin E}
     (h : ∀ v, Measurable fun x => A x v) : Measurable A := by
   let e := stdOrthonormalBasis ℝ E
-  have h1 : A = fun x => ∑ i, ContinuousLinearMap.smulRightL ℝ E E (innerSL ℝ (e i)) (A x (e i)) := by
+  have h1 : A = fun x => ∑ i, ContinuousLinearMap.smulRightL ℝ ℝ ℝ E E (innerSL ℝ (e i)) (A x (e i)) := by
     funext x
     refine ContinuousLinearMap.ext fun v => ?_
-    have h2 : (∑ i, ContinuousLinearMap.smulRightL ℝ E E (innerSL ℝ (e i)) (A x (e i))) v =
+    have h2 : (∑ i, ContinuousLinearMap.smulRightL ℝ ℝ ℝ E E (innerSL ℝ (e i)) (A x (e i))) v =
         ∑ i, ⟪e i, v⟫ • A x (e i) :=
       map_sum (ContinuousLinearMap.apply ℝ E v)
-        (fun i => ContinuousLinearMap.smulRightL ℝ E E (innerSL ℝ (e i)) (A x (e i))) Finset.univ
+        (fun i => ContinuousLinearMap.smulRightL ℝ ℝ ℝ E E (innerSL ℝ (e i)) (A x (e i))) Finset.univ
     rw [h2]
     conv_lhs => rw [← e.sum_repr v]
     rw [map_sum]
@@ -47,7 +47,7 @@ theorem measurable_lin_of_apply {X : Type*} [MeasurableSpace X] {A : X → Lin E
     rw [map_smul, e.repr_apply_apply]
   rw [h1]
   exact Finset.measurable_fun_sum _ fun i _ =>
-    (ContinuousLinearMap.smulRightL ℝ E E (innerSL ℝ (e i))).continuous.measurable.comp (h (e i))
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ E E (innerSL ℝ (e i))).continuous.measurable.comp (h (e i))
 
 section Deriv
 

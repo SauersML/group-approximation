@@ -133,7 +133,7 @@ theorem memLp_deviation {A : Set X} (hA : MeasurableSet A) : MemLp (deviation κ
     refine MemLp.of_bound hφ.aestronglyMeasurable 1 (Filter.Eventually.of_forall fun x => ?_)
     rw [Real.norm_of_nonneg measureReal_nonneg]
     exact measureReal_le_one
-  exact (memLp_indicator_const 2 hA (1 : ℝ) (Or.inr (measure_ne_top μ A))).sub h1
+  exact (memLp_indicator_const 2 hA.nullMeasurableSet (1 : ℝ) (Or.inr (measure_ne_top μ A))).sub h1
 
 variable (μ κ) in
 omit [Countable Γ] in
@@ -214,11 +214,12 @@ theorem exists_approx (h : IsDisintegration μ (orbitMap Γ) κ)
         refine lintegral_congr_ae ?_
         filter_upwards [Lp.coeFn_sub a v] with x hx
         rw [hx, Pi.sub_apply]
-    _ = eLpNorm (a - v : Lp ℝ 2 μ) 1 μ := eLpNorm_one_eq_lintegral_enorm.symm
+    _ = eLpNorm (a - v : Lp ℝ 2 μ) 1 μ := 
+        (eLpNorm_one_eq_lintegral_eNorm (Lp.stronglyMeasurable _).aestronglyMeasurable).symm
     _ ≤ eLpNorm (a - v : Lp ℝ 2 μ) 2 μ * C := eLpNorm_le_eLpNorm_mul_rpow_measure_univ one_le_two
         (Lp.stronglyMeasurable _).aestronglyMeasurable
     _ ≤ r * C := by
-        rw [← Lp.enorm_def]
+        rw [← Lp.eNorm_def]
         gcongr
     _ ≤ (n : ℝ≥0∞)⁻¹ := hrC.le
 
@@ -265,7 +266,7 @@ theorem ae_independent [MeasurableSpace.CountablyGenerated X]
     have e9 : ∫ x in S, a x ∂κ b = ∫ x in S, (a x - v n x) ∂κ b := by
       rw [integral_sub e5.restrict (e2 n).1.restrict, (e2 n).2 S hS hSi, sub_zero]
     rw [e9]
-    exact (enorm_integral_le_lintegral_enorm _).trans (setLIntegral_le_lintegral _ _)
+    exact (eNorm_integral_le_lintegral_eNorm _).trans (setLIntegral_le_lintegral _ _)
   rw [e1] at e8
   have e9 : ∫ x in S, a x ∂κ b = 0 := enorm_eq_zero.1 (le_antisymm e8 zero_le)
   rw [e7] at e9

@@ -8,6 +8,7 @@ public import HyperbolicLatticeCouplings.Taut.Kazhdan.OrbitField
 public import HyperbolicLatticeCouplings.Taut.Kazhdan.Unitary
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.MeasureTheory.Measure.OpenPos
@@ -182,7 +183,7 @@ theorem hasDerivAt_smear (u : E) (v : H) (φ : Test σ) :
 theorem smear_skew (v w : H) (u : E) (φ ψ : Test σ) :
     inner ℝ (hO.smear μ hρ v (der σ (Y u) φ)) (hO.smear μ hρ w ψ) =
       -inner ℝ (hO.smear μ hρ v φ) (hO.smear μ hρ w (der σ (Y u) ψ)) := by
-  have h1 := (hO.hasDerivAt_smear μ hρ u v φ).inner ℝ (hO.hasDerivAt_smear μ hρ u w ψ)
+  have h1 := HasDerivAt.inner ℝ (hO.hasDerivAt_smear μ hρ u v φ) (hO.hasDerivAt_smear μ hρ u w ψ)
   simp only [LinearIsometryEquiv.inner_map_map, hO.rot_zero, map_one, LinearIsometryEquiv.coe_one,
     id_eq] at h1
   have h2 := h1.unique (hasDerivAt_const (0 : ℝ) _)

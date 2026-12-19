@@ -267,7 +267,7 @@ theorem ae_map_eq_of_limit {η : Measure Y} [IsProbabilityMeasure η] {κ : ℕ 
   -- then a dense sequence of functions
   filter_upwards [ae_all_iff.2 fun n ↦ hone (TopologicalSpace.denseSeq C(Z, ℝ) n)] with y hy
   have : IsProbabilityMeasure ((P y).map h) :=
-    Measure.isProbabilityMeasure_map hh.measurable.aemeasurable
+    inferInstance
   refine eq_of_integral_denseSeq fun n ↦ ?_
   rw [hy n, integral_map hh.measurable.aemeasurable
     (ContinuousMap.continuous _).aestronglyMeasurable]

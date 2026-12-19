@@ -40,7 +40,7 @@ theorem total_eq_sum {c : G →₀ ℝ} {F : Finset G} (hF : c.support ⊆ F) :
 
 theorem translated_apply [Group G] (s : G) (c : G →₀ ℝ) (g : G) :
     translate s c g = c (s⁻¹ * g) := by
-  have h1 := Finsupp.mapDomain_apply (mul_right_injective s) c (s⁻¹ * g)
+  have h1 := Finsupp.mapDomain_apply_of_injective (mul_right_injective s) c (s⁻¹ * g)
   rw [mul_inv_cancel_left] at h1
   rw [translate, Finsupp.lmapDomain_apply]
   exact h1

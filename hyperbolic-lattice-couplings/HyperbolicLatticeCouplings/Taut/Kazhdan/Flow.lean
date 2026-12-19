@@ -12,8 +12,6 @@ public import Mathlib.Analysis.SpecialFunctions.Artanh
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import Mathlib.Tactic.Module
 
-set_option autoImplicit false
-
 /-!
 # The one-parameter groups of boosts
 
@@ -22,6 +20,8 @@ On columns it is `c ↦ c + sinh t • X c + (cosh t - 1) • X (X c)`, where `X
 Lie algebra that belongs to `u`. Every element of the group is a boost of this kind times an element
 that fixes the centre.
 -/
+
+set_option autoImplicit false
 
 @[expose] public section
 
@@ -43,7 +43,7 @@ theorem mvV_zero (u : V ℍ[ℝ] n) (c : Col n) : mvV u c 0 = hdot u (tl c) := b
 theorem mvV_succ (u : V ℍ[ℝ] n) (c : Col n) (m : Fin n) : mvV u c m.succ = u m * c 0 := by
   rw [mvV, sum_apply, Finset.sum_apply]
   simp only [mv_succ]
-  rw [Finset.sum_ite_eq, if_pos (Finset.mem_univ m)]
+  rw [Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ m)]
 
 theorem tl_mvV (u : V ℍ[ℝ] n) (c : Col n) : tl (mvV u c) = rmul u (c 0) := by
   ext1 m
@@ -144,7 +144,8 @@ theorem rot_mulVec {u : V ℍ[ℝ] n} (hu : ‖u‖ = 1) (t : ℝ) (c : Col n) :
     calc Real.tanh t * (Real.cosh t ^ 2 / (1 + Real.cosh t)) * Real.tanh t
         = Real.cosh t ^ 2 * Real.tanh t ^ 2 / (1 + Real.cosh t) := by ring
       _ = Real.cosh t - 1 := by rw [h2, mul_div_assoc, div_self h1, mul_one]
-  rw [rot, boost_mulVec]
+  refine (boost_mulVec
+    (⟨Real.tanh t • u, mem_ball_zero_iff.2 (norm_tanh_smul_lt hu t)⟩ : Hyp ℍ[ℝ] n) c).trans ?_
   change boostCol (Real.tanh t • u) c = _
   funext m
   refine Fin.cases ?_ (fun m => ?_) m
@@ -203,7 +204,8 @@ theorem exists_rot_mul (hn : 1 ≤ n) (g : hypGroup ℍ[ℝ] n) :
   refine ⟨u, hu, Real.artanh r, (rot u hu (Real.artanh r))⁻¹ * g, ?_,
     (mul_inv_cancel_left _ _).symm⟩
   have h2 : rot u hu (Real.artanh r) • (0 : Hyp ℍ[ℝ] n) = g • 0 := by
-    rw [rot, boost_smul_zero]
+    refine (boost_smul_zero (⟨Real.tanh (Real.artanh r) • u,
+      mem_ball_zero_iff.2 (norm_tanh_smul_lt hu (Real.artanh r))⟩ : Hyp ℍ[ℝ] n)).trans ?_
     apply Subtype.ext
     change Real.tanh (Real.artanh r) • u = _
     rw [ht]

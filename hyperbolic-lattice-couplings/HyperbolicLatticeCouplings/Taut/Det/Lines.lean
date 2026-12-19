@@ -78,7 +78,7 @@ theorem transpose_mul_self_of_isometry (b : OrthonormalBasis ι ℝ E) (L : E �
       real_inner_comm (L.toLinearMap (b i)) (b k)]
   rw [Matrix.mul_apply, Finset.sum_congr rfl h, b.sum_inner_mul_inner]
   refine (L.inner_map_map (b i) (b j)).trans ?_
-  rw [b.inner_eq_ite, one_apply]
+  rw [b.inner_eq_ite, Matrix.one_apply]
 
 end Coordinates
 

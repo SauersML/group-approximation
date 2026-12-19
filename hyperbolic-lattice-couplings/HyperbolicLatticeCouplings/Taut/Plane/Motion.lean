@@ -599,7 +599,7 @@ theorem busemann_mot (hy : ‖y‖ < 1) (hp : ‖p‖ < 1) (ξ : Bary.Boundary E
 noncomputable def motion (hy : ‖y‖ < 1) : M.lines.Motion where
   toFun := M.mot y
   invFun := M.mot (M.mot y 0)
-  bd := bd hy
+  bd := bd (M := M) hy
   mapsTo _ hp := mem_ball_zero_iff.2 (norm_mot_lt hy (mem_ball_zero_iff.1 hp))
   mapsTo_inv _ hp := mem_ball_zero_iff.2
     (norm_mot_lt (norm_mot_zero hy) (mem_ball_zero_iff.1 hp))
@@ -609,13 +609,13 @@ noncomputable def motion (hy : ‖y‖ < 1) : M.lines.Motion where
   smooth_inv _ hp :=
     (contDiffAt_mot_right (norm_mot_zero hy) (mem_ball_zero_iff.1 hp)).contDiffWithinAt
   busemann_sub ξ x hx p hp := by
-    rw [busemann_mot hy (mem_ball_zero_iff.1 hx), busemann_mot hy (mem_ball_zero_iff.1 hp)]
+    rw [M.busemann_mot hy (mem_ball_zero_iff.1 hp) ξ, M.busemann_mot hy (mem_ball_zero_iff.1 hx) ξ]
     ring
 
 variable (M) in
 /-- Every point can be moved to the centre. -/
-theorem homogeneous : M.lines.Homogeneous := fun _ hy =>
-  ⟨motion (mem_ball_zero_iff.1 hy), mot_self (mem_ball_zero_iff.1 hy)⟩
+theorem homogeneous : M.lines.Homogeneous := fun y hy =>
+  ⟨M.motion (y := y) (mem_ball_zero_iff.1 hy), by exact M.mot_self (y := y) (mem_ball_zero_iff.1 hy)⟩
 
 end Model
 

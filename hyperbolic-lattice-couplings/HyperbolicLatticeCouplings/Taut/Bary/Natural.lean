@@ -9,8 +9,6 @@ public import HyperbolicLatticeCouplings.Taut.Bary.Smooth
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.MeasureTheory.Measure.Prod
 
-set_option autoImplicit false
-
 /-!
 # Natural maps
 
@@ -19,6 +17,8 @@ the measure seen from `y`. It is continuously differentiable, equivariant and me
 variables, and its derivative is given by a formula of G. Besson, G. Courtois and S. Gallot
 (`naturalDerivative`).
 -/
+
+set_option autoImplicit false
 
 @[expose] public section
 
@@ -81,7 +81,7 @@ theorem IsVisual.isProbabilityMeasure (hL : L.Homogeneous) (hν : L.IsVisual ν 
   obtain ⟨g, -, hg⟩ := hν.exists_motion hL hy
   haveI := hν.prob
   rw [hg]
-  exact Measure.isProbabilityMeasure_map g.bd.measurable.aemeasurable
+  infer_instance
 
 omit [FiniteDimensional ℝ V] in
 theorem IsVisual.map_visual (hL : L.Homogeneous) (hν : L.IsVisual ν h) (g : L.Motion) {y : V}
@@ -104,7 +104,6 @@ theorem IsVisual.smallAtoms (hL : L.Homogeneous) (hν : L.IsVisual ν h)
     {Φ : Boundary V → Boundary V} (hΦ : Admissible ν Φ) {y : V} (hy : y ∈ ball (0 : V) 1) :
     SmallAtoms ((L.visual ν h y).map Φ) := by
   haveI := hν.isProbabilityMeasure hL hy
-  haveI := Measure.isProbabilityMeasure_map (μ := L.visual ν h y) hΦ.measurable.aemeasurable
   exact SmallAtoms.of_noAtoms (IsProbabilityMeasure.ne_zero _)
     (hΦ.map_singleton (withDensity_absolutelyContinuous _ _))
 

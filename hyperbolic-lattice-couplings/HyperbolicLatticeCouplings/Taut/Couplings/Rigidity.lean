@@ -100,7 +100,7 @@ theorem rigidity_of_couplingsTaut {Γ G Λ : Type u} [Group Γ] [Countable Γ] [
   obtain ⟨Ω₂, _, _, _, m₂, hm₂⟩ := hME
   obtain ⟨S₂, hS₂, -, Y₂, X₂, h₂⟩ := exists_strict hm₂
   haveI : StandardBorelSpace S₂ := MeasurableSet.standardBorel hS₂
-  obtain ⟨Ω₃, _, _, _, m₃, _, hm₃, -, -⟩ := h₁.comp h₂
+  obtain ⟨Ω₃, _, _, _, m₃, _, hm₃, -, -, -⟩ := h₁.comp h₂
   obtain ⟨S₃, hS₃, -, Y₃, X₃, h₃⟩ := exists_strict hm₃
   haveI : StandardBorelSpace S₃ := MeasurableSet.standardBorel hS₃
   obtain ⟨ρ, Ψ, hΨ, he⟩ := exists_hom hICC hT h₃

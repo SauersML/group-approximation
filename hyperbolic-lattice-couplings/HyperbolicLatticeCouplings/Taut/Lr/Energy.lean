@@ -112,8 +112,8 @@ variable [Fact (1 ≤ ENNReal.ofReal (s + 2))] (J : Test n →ₗ[ℝ] Lp H (ENN
 /-- The derivative of `‖B‖ ^ s ⟪h, B⟫` at one point, for the first derivatives `B` and the second
 derivatives `h` rotated by `q`. -/
 def fluxAt (q : ℍ[ℝ]) (i : Fin n) (p : Fin 4) (x : X) : ℝ :=
-  weightDeriv s (pack m _ (first hb J, second hb J q i p) x)
-    (pack m _ (second hb J 1 i p, third hb J q i p) x)
+  weightDeriv s (pack (H := H) (K := Fin n × Fin 4) m (ENNReal.ofReal (s + 2)) (first hb J, second hb J q i p) x)
+    (pack (H := H) (K := Fin n × Fin 4) m (ENNReal.ofReal (s + 2)) (second hb J 1 i p, third hb J q i p) x)
 
 /-- The integral of `fluxAt`. -/
 def flux (q : ℍ[ℝ]) (i : Fin n) (p : Fin 4) : ℝ := ∫ x, fluxAt hb J q i p x ∂m
@@ -175,18 +175,18 @@ theorem exists_ae_rate :
     exact h4.trans (a1.symm.trans a3)
   refine ⟨fun x i j => h i j x, fun x j => B j x, e1, e5.mono fun x a => swap_eq a, e6,
     fun q => ?_⟩
-  have e3 : ∀ᵐ x ∂m, ∀ i p, pack m _ (first hb J, second hb J q i p) x =
+  have e3 : ∀ᵐ x ∂m, ∀ i p, pack (H := H) (K := Fin n × Fin 4) m (ENNReal.ofReal (s + 2)) (first hb J, second hb J q i p) x =
       (WithLp.toLp 2 fun k => first hb J k x, WithLp.toLp 2 fun k => second hb J q i p k x) :=
     ae_all_iff.2 fun i => ae_all_iff.2 fun p => pack_ae _ _
-  have e4 : ∀ᵐ x ∂m, ∀ i p, pack m _ (second hb J 1 i p, third hb J q i p) x =
+  have e4 : ∀ᵐ x ∂m, ∀ i p, pack (H := H) (K := Fin n × Fin 4) m (ENNReal.ofReal (s + 2)) (second hb J 1 i p, third hb J q i p) x =
       (WithLp.toLp 2 fun k => second hb J 1 i p k x, WithLp.toLp 2 fun k => third hb J q i p k x) :=
     ae_all_iff.2 fun i => ae_all_iff.2 fun p => pack_ae _ _
   filter_upwards [e1, e2 q, e2 1, e3, e4] with x a1 a2 a3 a4 a5 i p
-  have g1 : pack m _ (first hb J, second hb J q i p) x =
+  have g1 : pack (H := H) (K := Fin n × Fin 4) m (ENNReal.ofReal (s + 2)) (first hb J, second hb J q i p) x =
       (gradVec (fun j => B j x), hessVec q (fun i j => h i j x) i p) :=
     (a4 i p).trans (Prod.ext (congrArg (WithLp.toLp 2) (funext a1))
       (congrArg (WithLp.toLp 2) (funext fun k => a2 i p k)))
-  have g2 : pack m _ (second hb J 1 i p, third hb J q i p) x =
+  have g2 : pack (H := H) (K := Fin n × Fin 4) m (ENNReal.ofReal (s + 2)) (second hb J 1 i p, third hb J q i p) x =
       (hessVec 1 (fun i j => h i j x) i p, WithLp.toLp 2 fun k => third hb J q i p k x) :=
     (a5 i p).trans (Prod.ext (congrArg (WithLp.toLp 2) (funext fun k => a3 i p k)) rfl)
   rw [fluxAt, g1, g2]

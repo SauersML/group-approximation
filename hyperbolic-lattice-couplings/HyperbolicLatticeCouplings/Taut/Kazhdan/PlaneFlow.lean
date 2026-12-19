@@ -6,6 +6,7 @@ module
 
 public import HyperbolicLatticeCouplings.Taut.Kazhdan.PlaneField
 public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.ODE.ExistUnique

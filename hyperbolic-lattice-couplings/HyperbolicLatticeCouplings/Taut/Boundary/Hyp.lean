@@ -72,8 +72,8 @@ theorem hasCentre_bdry (hN : 2 ≤ n * Module.finrank ℝ K) :
     exact (map_smul_visual hN g y).symm
 
 theorem quasiMeasurePreserving_visual0 (hN : 2 ≤ n * Module.finrank ℝ K) (g : hypGroup K n) :
-    Measure.QuasiMeasurePreserving (fun ξ : Bdry K n => g • ξ) (visual0 K n) (visual0 K n) := by
-  refine ⟨(continuous_const_smul g).measurable, ?_⟩
+    MeasureTheory.QuasiMeasurePreserving (fun ξ : Bdry K n => g • ξ) (visual0 K n) (visual0 K n) := by
+  refine ⟨(continuous_const_smul g).measurable.aemeasurable, ?_⟩
   have h := visual_absolutelyContinuous (g • (0 : Hyp K n)) 0
   rwa [← map_smul_visual0 hN, visual_zero] at h
 

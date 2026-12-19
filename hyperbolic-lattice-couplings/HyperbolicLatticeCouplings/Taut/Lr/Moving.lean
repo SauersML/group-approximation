@@ -66,26 +66,26 @@ theorem weight_single (u v : H) :
 variable [Fact (1 ≤ ENNReal.ofReal (s + 2))]
 
 theorem weight_pack_ae (w f : Lp H (ENNReal.ofReal (s + 2)) m) :
-    ∀ᵐ x ∂m, weight s (pack m _ (fun _ : Unit => w, fun _ => f) x) = ‖w x‖ ^ s * ⟪f x, w x⟫ := by
+    ∀ᵐ x ∂m, weight s (pack (H := H) (K := Unit) m (ENNReal.ofReal (s + 2)) (fun _ : Unit => w, fun _ => f) x) = ‖w x‖ ^ s * ⟪f x, w x⟫ := by
   filter_upwards [pack_ae (K := Unit) (fun _ => w) fun _ => f] with x hx
   rw [hx]
   exact weight_single _ _
 
 theorem pair_eq (w f : Lp H (ENNReal.ofReal (s + 2)) m) :
-    pair w f = ∫ x, weight s (pack m _ (fun _ : Unit => w, fun _ => f) x) ∂m :=
+    pair w f = ∫ x, weight s (pack (H := H) (K := Unit) m (ENNReal.ofReal (s + 2)) (fun _ : Unit => w, fun _ => f) x) ∂m :=
   (integral_congr_ae (weight_pack_ae w f)).symm
 
 theorem integrable_pair (hs : 0 ≤ s) (w f : Lp H (ENNReal.ofReal (s + 2)) m) :
     Integrable (fun x => ‖w x‖ ^ s * ⟪f x, w x⟫) m :=
   ((isGrowth_weight (F := PiLp 2 fun _ : Unit => H) hs).integrable_comp (by linarith)
-    (pack m _ (fun _ : Unit => w, fun _ => f))).congr (weight_pack_ae w f)
+    (pack (H := H) (K := Unit) m (ENNReal.ofReal (s + 2)) (fun _ : Unit => w, fun _ => f))).congr (weight_pack_ae w f)
 
 theorem continuous_pair (hs : 0 ≤ s) (w : Lp H (ENNReal.ofReal (s + 2)) m) :
     Continuous (pair w) := by
   have h1 : Continuous fun f : Lp H (ENNReal.ofReal (s + 2)) m =>
-      ∫ x, weight s (pack m _ (fun _ : Unit => w, fun _ => f) x) ∂m :=
+      ∫ x, weight s (pack (H := H) (K := Unit) m (ENNReal.ofReal (s + 2)) (fun _ : Unit => w, fun _ => f) x) ∂m :=
     ((isGrowth_weight (F := PiLp 2 fun _ : Unit => H) hs).continuous_integral (by linarith)).comp
-      ((pack m (ENNReal.ofReal (s + 2))).continuous.comp
+      ((pack (H := H) (K := Unit) m (ENNReal.ofReal (s + 2))).continuous.comp
         (continuous_const.prodMk (continuous_pi fun _ => continuous_id)))
   exact h1.congr fun f => (pair_eq w f).symm
 

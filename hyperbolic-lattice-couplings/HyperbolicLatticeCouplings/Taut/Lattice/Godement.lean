@@ -11,8 +11,6 @@ public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 public import Mathlib.Topology.Instances.RealVectorSpace
 
-set_option autoImplicit false
-
 /-!
 # The unitary group of an anisotropic form over an order is cocompact
 
@@ -30,6 +28,8 @@ the vectors with entries in the order `O`, and let `g` preserve the form `h`.
   congruent to 1 modulo `N`. The vectors `g γ e⁰_p = g e_p` are bounded and the `e⁰_p` generate `L`,
   so `g γ` is bounded.
 -/
+
+set_option autoImplicit false
 
 @[expose] public section
 
@@ -484,7 +484,7 @@ theorem godement (R ι : Type*) [NormedRing R] [NormedAlgebra ℝ R] [FiniteDime
   have hQ : (Metric.closedBall (0 : R) C ∩ (O : Set R)).Finite := by
     haveI : DiscreteTopology O.toAddSubgroup := hO
     exact Metric.finite_isBounded_inter_isClosed ⟨hO⟩ Metric.isBounded_closedBall
-      (AddSubgroup.isClosed_of_discrete (H := O.toAddSubgroup))
+      (AddSubgroup.isClosed_of_discreteTopology (U := O.toAddSubgroup))
   have hT₁ : {m : t → t → R | ∀ p, m p ∈ {f : t → R |
       ∀ q, f q ∈ Metric.closedBall (0 : R) C ∩ (O : Set R)}}.Finite :=
     Set.Finite.pi' fun _ => Set.Finite.pi' fun _ => hQ
@@ -499,7 +499,7 @@ theorem godement (R ι : Type*) [NormedRing R] [NormedAlgebra ℝ R] [FiniteDime
     refine ⟨Metric.closedBall (0 : ι → R) (N * ρ₁) ∩ (vectorsOver ι O : Set (ι → R)),
       Metric.finite_isBounded_inter_isClosed ⟨inferInstanceAs (DiscreteTopology (vectorsOver ι O))⟩
         Metric.isBounded_closedBall
-        (AddSubgroup.isClosed_of_discrete (H := (vectorsOver ι O).toAddSubgroup)), fun x hx => ?_⟩
+        (AddSubgroup.isClosed_of_discreteTopology (U := (vectorsOver ι O).toAddSubgroup)), fun x hx => ?_⟩
     obtain ⟨a, ha, ha'⟩ := hcov (mulVecMap 1) (abs_det_mulVecMap hτ h1) (hshort 1 h1)
       ((N : ℝ)⁻¹ • x)
     rw [mulVecMap_apply, Matrix.one_mulVec] at ha'

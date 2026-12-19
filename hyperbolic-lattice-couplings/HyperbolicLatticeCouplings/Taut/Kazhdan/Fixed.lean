@@ -235,8 +235,7 @@ theorem exists_fixed (hn : 2 ≤ n) [MeasurableSpace (hypGroup ℍ[ℝ] n)]
       have h' : ¬‖g.1.1 0 0‖ ≤ R := h
       exact hg (hφ _ (not_le.1 h')))
   have habs : ∫ g, |fn (base (n := n) hb) g| ∂μ = 1 := by
-    rw [← hbI]
-    exact integral_congr_ae (Filter.Eventually.of_forall fun g => abs_of_nonneg (hb0 _))
+    exact (integral_congr_ae (Filter.Eventually.of_forall fun g => abs_of_nonneg (hb0 _))).trans hbI
   -- the average `B` over `β`
   let B : H →L[ℝ] H :=
     avgL μ ρ hρ (continuous_fn (base hb)) (hasCompactSupport_fn (base hb))

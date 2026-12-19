@@ -34,7 +34,7 @@ theorem StrictCoupling.comp {A B C : Type*} [Group A] [Group B] [Group C] [Count
       (M : Measure S) (r : Ω₁ × Ω₂ → S), IsCoupling A C M ∧
         (∀ (a : A) (c : C) (b : B) (ω₁ : Ω₁) (ω₂ : Ω₂),
           r ((a, b) • ω₁, (c, b) • ω₂) = (a, c) • r (ω₁, ω₂)) ∧
-        Measure.QuasiMeasurePreserving r (m₁.prod m₂) M := by
+        Measurable r ∧ MeasureTheory.QuasiMeasurePreserving r (m₁.prod m₂) M := by
   haveI := h₁.sigmaFinite
   haveI := h₂.sigmaFinite
   letI act : MulAction ((A × C) × B) (Ω₁ × Ω₂) :=
@@ -95,7 +95,8 @@ theorem StrictCoupling.comp {A B C : Type*} [Group A] [Group B] [Group C] [Count
         rw [hc', hb'])
   letI actD : MulAction (A × C) D := quotAct hD
   refine ⟨D, inferInstance, hDm.standardBorel, actD, (m₁.prod m₂).comap ((↑) : D → Ω₁ × Ω₂),
-    rep hD, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_, hq⟩
+    rep hD, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_,
+    measurable_rep hD (fun g => (hM g).measurable) hDm, hq⟩
   · exact fun g => measurable_quotAct hD (fun g => (hM g).measurable) hDm g
   · exact fun g => map_quotAct hD hM hDm g
   · intro h0

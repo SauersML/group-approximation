@@ -112,8 +112,8 @@ theorem integrable_span {E : Type*} [NormedAddCommGroup E] [InnerProductSpace �
     Integrable (fun θ => (Submodule.span ℝ {w θ}).starProjection) μ := by
   refine Integrable.of_bound ?_ 1 (Filter.Eventually.of_forall fun θ =>
     Submodule.starProjection_norm_le ..)
-  have hc : Continuous fun v : E => ContinuousLinearMap.smulRightL ℝ E E (innerSL ℝ v) v :=
-    ((ContinuousLinearMap.smulRightL ℝ E E).continuous.comp
+  have hc : Continuous fun v : E => ContinuousLinearMap.smulRightL ℝ ℝ ℝ E E (innerSL ℝ v) v :=
+    ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ E E).continuous.comp
       (innerSL (E := E) ℝ).continuous).clm_apply continuous_id
   refine (hc.comp_aestronglyMeasurable hw).congr ?_
   filter_upwards [h1] with θ hθ

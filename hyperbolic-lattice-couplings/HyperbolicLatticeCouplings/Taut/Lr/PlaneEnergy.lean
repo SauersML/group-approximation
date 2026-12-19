@@ -158,8 +158,8 @@ variable [DecidableEq α] [Fact (1 ≤ ENNReal.ofReal (s + 2))]
 
 /-- The derivative of `‖B‖ ^ s ⟪(κ A - H) (a, ·), B⟫` in the direction `a`, at one point. -/
 def fluxAt (a : α) (y : X) : ℝ :=
-  weightDeriv s (pack m _ (first e x β J, mid e S x β κ J a) y)
-    (pack m _ (second e x β J a, third e S x β κ J a) y)
+  weightDeriv s (pack (H := H) (K := α) m (ENNReal.ofReal (s + 2)) (first e x β J, mid e S x β κ J a) y)
+    (pack (H := H) (K := α) m (ENNReal.ofReal (s + 2)) (second e x β J a, third e S x β κ J a) y)
 
 /-- The integral of `fluxAt`. -/
 def flux (a : α) : ℝ := ∫ y, fluxAt e S x β κ J a y ∂m
@@ -222,18 +222,18 @@ theorem exists_ae_rate [FiniteDimensional ℝ E] (hsym : ∀ u v, x u (x v β) =
     have h4 : trip e LinearMap.id (TensorProduct.curry (M y)) = M y (∑ c, e c ⊗ₜ[ℝ] e c) :=
       (map_sum (M y) _ _).symm
     exact h4.trans (h2.symm.trans h3)
-  · have e5 : ∀ᵐ y ∂m, ∀ a, pack m _ (first e x β J, mid e S x β κ J a) y =
+  · have e5 : ∀ᵐ y ∂m, ∀ a, pack (H := H) (K := α) m (ENNReal.ofReal (s + 2)) (first e x β J, mid e S x β κ J a) y =
         (WithLp.toLp 2 fun k => first e x β J k y, WithLp.toLp 2 fun k => mid e S x β κ J a k y) :=
       ae_all_iff.2 fun a => pack_ae _ _
-    have e6 : ∀ᵐ y ∂m, ∀ a, pack m _ (second e x β J a, third e S x β κ J a) y =
+    have e6 : ∀ᵐ y ∂m, ∀ a, pack (H := H) (K := α) m (ENNReal.ofReal (s + 2)) (second e x β J a, third e S x β κ J a) y =
         (WithLp.toLp 2 fun k => second e x β J a k y,
           WithLp.toLp 2 fun k => third e S x β κ J a k y) := ae_all_iff.2 fun a => pack_ae _ _
     filter_upwards [e1, e2, e3, e5, e6] with y a1 a2 a3 a5 a6 a
-    have g1 : pack m _ (first e x β J, mid e S x β κ J a) y =
+    have g1 : pack (H := H) (K := α) m (ENNReal.ofReal (s + 2)) (first e x β J, mid e S x β κ J a) y =
         (gradVec e (B y), gradVec e (bent e S κ (TensorProduct.curry (M y)) (e a))) :=
       (a5 a).trans (Prod.ext (congrArg (WithLp.toLp 2) (funext a1))
         (congrArg (WithLp.toLp 2) (funext fun k => a3 a k)))
-    have g2 : pack m _ (second e x β J a, third e S x β κ J a) y =
+    have g2 : pack (H := H) (K := α) m (ENNReal.ofReal (s + 2)) (second e x β J a, third e S x β κ J a) y =
         (gradVec e (TensorProduct.curry (M y) (e a)),
           WithLp.toLp 2 fun k => third e S x β κ J a k y) :=
       (a6 a).trans (Prod.ext (congrArg (WithLp.toLp 2) (funext fun k => a2 a k)) rfl)

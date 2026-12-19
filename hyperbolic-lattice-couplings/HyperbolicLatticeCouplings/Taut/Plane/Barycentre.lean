@@ -48,7 +48,10 @@ theorem isVisual (hN : 3 ≤ Module.finrank ℝ E) (hδ : ∀ ξ : Bary.Boundary
   refine Bary.Lines.isVisual_of_isometry (vis0_singleton hN2) (M.space hN hδ).h_pos
     (fun A e he => ?_) (fun y hy => ?_) (integral_inner_sq_vis0 hN2)
   · rw [vis0, Measure.map_smul]
-    exact congrArg _ (Bary.toSphere_map A e he)
+    all_goals first
+      | exact congrArg _ (Bary.toSphere_map A e he)
+      | exact e.continuous.measurable.aemeasurable
+      | fun_prop
   · have hy' := mem_ball_zero_iff.1 hy
     refine ⟨(motion (M := M) hy').symm, mot_inv_zero hy', ?_⟩
     have h1 := map_bd_visual (M := M) hN2 hδ rfl hy'

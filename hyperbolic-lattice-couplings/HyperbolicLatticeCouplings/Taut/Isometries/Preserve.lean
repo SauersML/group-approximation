@@ -101,8 +101,8 @@ theorem lintegral_bump (hr : 0 < r) (hq : 0 < q) {a : Γ → Lp ℝ (ENNReal.ofR
 theorem memLp_bump (hr : 0 < r) (hq : r < q) {a : Γ → Lp ℝ (ENNReal.ofReal r) m} (h1 : a 1 = 0)
     (g : Γ) : MemLp (bump g) (ENNReal.ofReal q) (paths a) := by
   have hq0 : 0 < q := hr.trans hq
-  refine ⟨(measurable_bump g).aestronglyMeasurable, ?_⟩
-  rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (ofReal_ne_zero' hq0) ENNReal.ofReal_ne_top,
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (ofReal_ne_zero' hq0) ENNReal.ofReal_ne_top
+    (measurable_bump g).aestronglyMeasurable,
     ENNReal.toReal_ofReal hq0.le, lintegral_bump hr hq0 h1]
   exact ENNReal.mul_lt_top (tentConst_ne_top hr hq).lt_top
     (ENNReal.rpow_lt_top_of_nonneg hr.le enorm_ne_top)

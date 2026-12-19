@@ -47,16 +47,16 @@ theorem cocycle_of_equivariant {Γ Λ G Ω : Type*} [Group Γ] [Countable Γ] [G
           change ((1 : Γ), k.2 * k'.2) • z.2.2 = ((1 : Γ), k.2) • ((1 : Γ), k'.2) • z.2.2
           rw [smul_smul, Prod.mk_mul_mk, one_mul])) }
   have hone : ∀ ω : Ω, ((1 : Γ), (1 : Λ)) • ω = ω := fun ω => one_smul (Γ × Λ) ω
-  have q₁ : Measure.QuasiMeasurePreserving (fun z : Ω × (Ω × Ω) => (z.2.1, z.1))
+  have q₁ : MeasureTheory.QuasiMeasurePreserving (fun z : Ω × (Ω × Ω) => (z.2.1, z.1))
       (m.prod (m.prod m)) (m.prod m) :=
     Measure.measurePreserving_swap.quasiMeasurePreserving.comp
-      (MeasureTheory.QuasiMeasurePreserving.prodMap (Measure.QuasiMeasurePreserving.id m)
+      (MeasureTheory.QuasiMeasurePreserving.prodMap (MeasureTheory.QuasiMeasurePreserving.id m)
         Measure.quasiMeasurePreserving_fst)
-  have q₂ : Measure.QuasiMeasurePreserving (fun z : Ω × (Ω × Ω) => (z.1, z.2.2))
+  have q₂ : MeasureTheory.QuasiMeasurePreserving (fun z : Ω × (Ω × Ω) => (z.1, z.2.2))
       (m.prod (m.prod m)) (m.prod m) :=
-    MeasureTheory.QuasiMeasurePreserving.prodMap (Measure.QuasiMeasurePreserving.id m)
+    MeasureTheory.QuasiMeasurePreserving.prodMap (MeasureTheory.QuasiMeasurePreserving.id m)
       Measure.quasiMeasurePreserving_snd
-  have q₃ : Measure.QuasiMeasurePreserving (fun z : Ω × (Ω × Ω) => z.2)
+  have q₃ : MeasureTheory.QuasiMeasurePreserving (fun z : Ω × (Ω × Ω) => z.2)
       (m.prod (m.prod m)) (m.prod m) := Measure.quasiMeasurePreserving_snd
   have key : ∀ᵐ z ∂m.prod (m.prod m), (F z.2)⁻¹ * (F (z.2.1, z.1) * F (z.1, z.2.2)) = 1 := by
     refine ae_eq_one_of_conj hICC (K := (Γ × Γ) × Λ)
@@ -66,7 +66,8 @@ theorem cocycle_of_equivariant {Γ Λ G Ω : Type*} [Group Γ] [Countable Γ] [G
       (t := fun c z => (z.1, (z.2.1, (c, (1 : Λ)) • z.2.2)))
       (fun c => (MeasurePreserving.id m).prod ((MeasurePreserving.id m).prod (h.mp (c, 1))))
       (fun c k z => ?_)
-      ((hF.comp q₃.measurable).inv.mul ((hF.comp q₁.measurable).mul (hF.comp q₂.measurable)))
+      ((hF.comp measurable_snd).inv.mul ((hF.comp (measurable_snd.fst.prodMk measurable_fst)).mul
+        (hF.comp (measurable_fst.prodMk measurable_snd.snd))))
       (fun k => ?_) fun c => ?_
     · rw [Measure.prod_prod, Measure.prod_prod]
       exact ENNReal.mul_ne_top h.finY (ENNReal.mul_ne_top h.finY h.finX)
@@ -135,11 +136,11 @@ theorem exists_hom {Γ G Ω : Type u} {Λ : Type*} [Group Γ] [Countable Γ] [Gr
       ∀ (a : Γ) (l : Λ), ∀ᵐ ω ∂m, Ψ ((a, l) • ω) = ι a * Ψ ω * (ρ l)⁻¹ := by
   haveI := h.sigmaFinite
   haveI : (ae m).NeBot := ae_neBot.2 h.ne_zero
-  obtain ⟨S, _, _, _, M, r, hMc, hr, hrq⟩ := h.comp h
+  obtain ⟨S, _, _, _, M, r, hMc, hr, hrm, hrq⟩ := h.comp h
   obtain ⟨Φ, hΦ⟩ := hT S M hMc
   obtain ⟨F, hF, hFe⟩ : ∃ F : Ω × Ω → G, Measurable F ∧ ∀ (a c : Γ) (l : Λ), ∀ᵐ p ∂m.prod m,
       F ((a, l) • p.1, (c, l) • p.2) = ι a * F p * (ι c)⁻¹ := by
-    refine ⟨fun p => Φ (r p), hΦ.measurable.comp hrq.measurable, fun a c l => ?_⟩
+    refine ⟨fun p => Φ (r p), hΦ.measurable.comp hrm, fun a c l => ?_⟩
     filter_upwards [hrq.ae (hΦ.equivariant a c)] with p hp
     rw [hr]
     exact hp

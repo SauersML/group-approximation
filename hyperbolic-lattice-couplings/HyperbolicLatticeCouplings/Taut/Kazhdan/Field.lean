@@ -12,8 +12,6 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Quaternion
 public import Mathlib.Tactic.NoncommRing
 
-set_option autoImplicit false
-
 /-!
 # Differential operators on functions of one column
 
@@ -26,6 +24,8 @@ The function `β c = b (‖c 0‖ ^ 2)` is killed by the brackets `[X u, X v]` o
 their first entry is an imaginary quaternion. So `β` and these operators satisfy the assumptions of
 the file `Gap`, see `op_symm` and `op_third`.
 -/
+
+set_option autoImplicit false
 
 @[expose] public section
 
@@ -168,7 +168,7 @@ theorem br_mv_zero (i j : Fin n) (y z : ℍ[ℝ]) (c : Col n) :
   rw [br_apply, Pi.sub_apply, mv_zero, mv_zero, mv_succ, mv_succ]
   by_cases h : i = j
   · subst h
-    rw [if_pos rfl, if_pos rfl, if_pos rfl]
+    rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_left rfl]
     noncomm_ring
   · simp [h, Ne.symm h]
 
@@ -208,7 +208,7 @@ structure IsProfile (b : ℝ → ℝ) : Prop where
 
 theorem base_mem {b : ℝ → ℝ} (hb : IsProfile b) : (fun c : Col n => b (‖c 0‖ ^ 2)) ∈ Test n := by
   obtain ⟨R, hR⟩ := hb.bounded
-  refine mem_test.2 ⟨hb.smooth.comp ((contDiff_apply ℝ ℍ[ℝ] (0 : Fin (n + 1))).norm_sq ℝ),
+  refine mem_test.2 ⟨hb.smooth.comp ((contDiff_apply ℝ (fun _ : Fin (n + 1) => ℍ[ℝ]) 0).norm_sq ℝ),
     max 1 R, fun c hc => hR _ ?_⟩
   have h1 : 1 < ‖c 0‖ := (le_max_left 1 R).trans_lt hc
   have h2 : R < ‖c 0‖ := (le_max_right 1 R).trans_lt hc

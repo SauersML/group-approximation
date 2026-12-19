@@ -71,7 +71,9 @@ noncomputable def realifyHom {G : Type u} [Group G]
       simp [realifyEquiv, map_one]
     map_mul' := fun g h ↦ by
       ext x
-      simp [realifyEquiv, map_mul] }
+      change ρ (g * h) x = ρ g (ρ h x)
+      rw [map_mul]
+      rfl }
 
 end Realify
 

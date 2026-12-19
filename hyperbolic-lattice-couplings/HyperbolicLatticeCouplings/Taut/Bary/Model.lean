@@ -132,7 +132,7 @@ noncomputable def hypMeasure : Measure (Boundary (V K n)) := (visual0 K n).map (
 theorem hypMeasure_eq : hypMeasure K n =
     (sph (V K n) univ)⁻¹ • (sph (V K n) : Measure (Boundary (V K n))) := by
   have h1 : (bdEquiv K n : Bdry K n → Boundary (V K n)) ∘ Bdry.ofSphere = id := rfl
-  rw [hypMeasure, visual0, Measure.map_smul,
+  rw [hypMeasure, visual0, Measure.map_smul _ (bdEquiv K n).measurable.aemeasurable,
     Measure.map_map (bdEquiv K n).measurable Bdry.continuous_ofSphere.measurable, h1,
     Measure.map_id]
 
@@ -156,7 +156,7 @@ theorem isVisual_hypMeasure (hN : 4 ≤ n * Module.finrank ℝ K) :
   have hN2 : 2 ≤ n * Module.finrank ℝ K := by omega
   haveI := isProbabilityMeasure_visual0 (K := K) hN2
   haveI : IsProbabilityMeasure (hypMeasure K n) :=
-    Measure.isProbabilityMeasure_map (bdEquiv K n).measurable.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (bdEquiv K n).measurable.aemeasurable).2 inferInstance
   refine Lines.isVisual_of_isometry (fun ξ => ?_) ?_ (fun A e he => ?_) (fun y hy => ?_)
     fun v => ?_
   · haveI := noAtoms_visual (K := K) hN2 (0 : Hyp K n)
@@ -166,7 +166,7 @@ theorem isVisual_hypMeasure (hN : 4 ≤ n * Module.finrank ℝ K) :
       rw [entropy]
       omega
     exact Nat.cast_pos.2 h1
-  · rw [hypMeasure_eq, Measure.map_smul]
+  · rw [hypMeasure_eq, Measure.map_smul _ e.continuous.measurable.aemeasurable]
     exact congrArg _ (toSphere_map A e he)
   · set y' : Hyp K n := Hyp.mk y (mem_ball_zero_iff.1 hy) with hy'
     refine ⟨hypMotion (boost y'), congrArg Hyp.val (boost_smul_zero y'), ?_⟩
@@ -199,7 +199,7 @@ theorem symm_chart (x : Hyp K n) : chart.symm x = ofBall (x : V K n) := by
 
 theorem smallAtoms_of_lt {μ : Measure (Bdry K n)} [IsProbabilityMeasure μ]
     (hμ : ∀ ξ, μ {ξ} < 2⁻¹) : SmallAtoms (μ.map (bdEquiv K n)) := by
-  haveI := Measure.isProbabilityMeasure_map (μ := μ) (bdEquiv K n).measurable.aemeasurable
+  haveI := (Measure.isProbabilityMeasure_map_iff (μ := μ) (bdEquiv K n).measurable.aemeasurable).2 inferInstance
   refine ⟨IsProbabilityMeasure.ne_zero _, fun ξ => ?_⟩
   rw [(bdEquiv K n).map_apply, IsModel.preimage_singleton, measure_univ, one_div]
   exact hμ _

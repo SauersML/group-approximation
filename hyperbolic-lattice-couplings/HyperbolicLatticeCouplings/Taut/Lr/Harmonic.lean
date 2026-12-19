@@ -7,6 +7,7 @@ module
 public import HyperbolicLatticeCouplings.Taut.Lr.Energy
 public import HyperbolicLatticeCouplings.Taut.Lr.Smooth
 public import HyperbolicLatticeCouplings.Taut.Lr.Solve
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -121,7 +122,7 @@ variable {n : ℕ} [MeasurableSpace (hypGroup ℍ[ℝ] n)] [BorelSpace (hypGroup
 theorem hasDerivAt_integral_weight (hs : 0 ≤ s) (hu : Continuous u) {v : V ℍ[ℝ] n} (hv : ‖v‖ = 1)
     {i : Fin n} {p : Fin 4} (hvp : ∀ φ : Test n, op i (qu p) φ = der (mvV v) φ) (q : ℍ[ℝ])
     (g : hypGroup ℍ[ℝ] n) :
-    HasDerivAt (fun t => ∫ x, weight s (pack m _ (first hb (jet μ hu (g * rot v hv t)),
+    HasDerivAt (fun t => ∫ x, weight s (pack (H := H) (K := Fin n × Fin 4) m (ENNReal.ofReal (s + 2)) (first hb (jet μ hu (g * rot v hv t)),
       second hb (jet μ hu (g * rot v hv t)) q i p) x) ∂m) (flux hb (jet μ hu g) q i p) 0 := by
   have h1 : ∀ φ, HasDerivAt (fun t => jet μ hu (g * rot v hv t) φ)
       (jet μ hu g (op i (qu p) φ)) 0 := fun φ => by
@@ -135,19 +136,19 @@ theorem hasDerivAt_integral_weight (hs : 0 ≤ s) (hu : Continuous u) {v : V ℍ
     change HasDerivAt _ (jet μ hu g (op i (qu p * 1) (op k.1 (qu k.2 * 1) (base hb)))) 0
     rw [mul_one, mul_one]
     exact h3
-  have h3 := (pack m (ENNReal.ofReal (s + 2))).hasFDerivAt.comp_hasDerivAt (0 : ℝ) h2
+  have h3 := (pack (H := H) (K := Fin n × Fin 4) m (ENNReal.ofReal (s + 2))).hasFDerivAt.comp_hasDerivAt (0 : ℝ) h2
   have h4 := (isGrowth_weight (F := Vec n H) hs).hasDerivAt_integral (by linarith)
-    (β := fun t => pack m _ (first hb (jet μ hu (g * rot v hv t)),
+    (β := fun t => pack (H := H) (K := Fin n × Fin 4) m (ENNReal.ofReal (s + 2)) (first hb (jet μ hu (g * rot v hv t)),
       second hb (jet μ hu (g * rot v hv t)) q i p)) h3
   have h5 : g * rot v hv 0 = g := by rw [rot_zero, mul_one]
   simp only [h5] at h4
   exact h4
 
 theorem continuous_integral_weight (hs : 0 ≤ s) (hu : Continuous u) (q : ℍ[ℝ]) (i : Fin n)
-    (p : Fin 4) : Continuous fun g => ∫ x, weight s (pack m _ (first hb (jet μ hu g),
+    (p : Fin 4) : Continuous fun g => ∫ x, weight s (pack (H := H) (K := Fin n × Fin 4) m (ENNReal.ofReal (s + 2)) (first hb (jet μ hu g),
       second hb (jet μ hu g) q i p) x) ∂m :=
   ((isGrowth_weight (F := Vec n H) hs).continuous_integral (by linarith)).comp
-    ((pack m (ENNReal.ofReal (s + 2))).continuous.comp (Continuous.prodMk
+    ((pack (H := H) (K := Fin n × Fin 4) m (ENNReal.ofReal (s + 2))).continuous.comp (Continuous.prodMk
       (continuous_pi fun _ => continuous_jet hu _) (continuous_pi fun _ => continuous_jet hu _)))
 
 variable (hu : Continuous u)
@@ -165,7 +166,7 @@ include D hD
 /-- The families of averages are bounded on the group. -/
 theorem exists_pack_bound {φ ψ : Fin n × Fin 4 → Test n} (hφ : ∀ k, ∫ g, fn (φ k) g ∂μ = 0)
     (hψ : ∀ k, ∫ g, fn (ψ k) g ∂μ = 0) : ∃ R : ℝ, ∀ g,
-      ‖pack m (ENNReal.ofReal (s + 2)) (fun k => jet μ hu g (φ k), fun k => jet μ hu g (ψ k))‖ ≤
+      ‖pack (H := H) (K := Fin n × Fin 4) m (ENNReal.ofReal (s + 2)) (fun k => jet μ hu g (φ k), fun k => jet μ hu g (ψ k))‖ ≤
         R := by
   have h1 : ∀ φ : Fin n × Fin 4 → Test n, (∀ k, ∫ g, fn (φ k) g ∂μ = 0) →
       ∃ C : ℝ, ∀ g, ‖fun k => jet μ hu g (φ k)‖ ≤ C := fun φ hφ => by

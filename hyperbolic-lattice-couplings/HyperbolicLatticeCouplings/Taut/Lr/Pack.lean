@@ -108,7 +108,7 @@ def pack [Fact (1 ≤ p)] : (K → Lp H p m) × (K → Lp H p m) →L[ℝ]
       ((ContinuousLinearMap.proj k).comp (ContinuousLinearMap.snd ℝ _ _)))
 
 theorem pack_ae [Fact (1 ≤ p)] (e e' : K → Lp H p m) :
-    ∀ᵐ x ∂m, pack m p (e, e') x =
+    ∀ᵐ x ∂m, pack (H := H) (K := K) m p (e, e') x =
       (WithLp.toLp 2 fun k => e k x, WithLp.toLp 2 fun k => e' k x) := by
   obtain ⟨a, ha⟩ : ∃ a : K → Lp ((PiLp 2 fun _ : K => H) × PiLp 2 fun _ : K => H) p m,
       ∀ k, a k = ((ContinuousLinearMap.inl ℝ _ _).comp (incl k)).compLpL p m (e k) :=
@@ -116,7 +116,7 @@ theorem pack_ae [Fact (1 ≤ p)] (e e' : K → Lp H p m) :
   obtain ⟨b, hb⟩ : ∃ b : K → Lp ((PiLp 2 fun _ : K => H) × PiLp 2 fun _ : K => H) p m,
       ∀ k, b k = ((ContinuousLinearMap.inr ℝ _ _).comp (incl k)).compLpL p m (e' k) :=
     ⟨_, fun _ => rfl⟩
-  have h0 : pack m p (e, e') = ∑ k, (a k + b k) := by
+  have h0 : pack (H := H) (K := K) m p (e, e') = ∑ k, (a k + b k) := by
     rw [pack, _root_.sum_apply]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [ha, hb]
@@ -175,8 +175,8 @@ values. -/
 theorem integral_weight_smul [Fact (1 ≤ p)] {K : Type*} [Fintype K] [DecidableEq K] (s : ℝ) {γ : Γ}
     {L : Lp H p m →ₗ[ℝ] Lp H p m} (hL : ∀ f, ∀ᵐ x ∂m, ‖L f x‖ = ‖f (γ⁻¹ • x)‖)
     {e e' f f' : K → Lp H p m} (hf : ∀ k, f k = L (e k)) (hf' : ∀ k, f' k = L (e' k)) :
-    ∫ x, weight s (pack m p (f, f') x) ∂m = ∫ x, weight s (pack m p (e, e') x) ∂m := by
-  rw [← integral_smul_eq_self (μ := m) (fun x => weight s (pack m p (e, e') x)) (g := γ⁻¹)]
+    ∫ x, weight s (pack (H := H) (K := K) m p (f, f') x) ∂m = ∫ x, weight s (pack (H := H) (K := K) m p (e, e') x) ∂m := by
+  rw [← integral_smul_eq_self (μ := m) (fun x => weight s (pack (H := H) (K := K) m p (e, e') x)) (g := γ⁻¹)]
   have h1 := (measurePreserving_smul γ⁻¹ m).quasiMeasurePreserving.ae (pack_ae e e')
   have h2 : ∀ k, ∀ᵐ x ∂m, ⟪f k x, f k x⟫ = ⟪e k (γ⁻¹ • x), e k (γ⁻¹ • x)⟫ := fun k => by
     rw [hf]

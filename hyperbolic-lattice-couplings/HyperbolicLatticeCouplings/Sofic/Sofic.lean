@@ -100,7 +100,7 @@ theorem hammingDistance_comm (Y : FiniteModel) (p q : Equiv.Perm Y) :
 
 theorem hammingDisagreement_eq_support {Y : Type*} [Fintype Y] [DecidableEq Y]
     (p q : Equiv.Perm Y) :
-    hammingDisagreement p q = (q⁻¹ * p).support := by
+    hammingDisagreement p q = (q⁻¹ * p).supportFinset := by
   ext y
   simp only [mem_hammingDisagreement, Equiv.Perm.mem_support, Equiv.Perm.mul_apply]
   constructor
@@ -114,7 +114,7 @@ theorem hammingDisagreement_eq_support {Y : Type*} [Fintype Y] [DecidableEq Y]
     simp
 
 theorem hammingDistance_eq_support (Y : FiniteModel) (p q : Equiv.Perm Y) :
-    hammingDistance Y p q = ((q⁻¹ * p).support.card : ℝ) / Fintype.card Y := by
+    hammingDistance Y p q = ((q⁻¹ * p).supportFinset.card : ℝ) / Fintype.card Y := by
   rw [hammingDistance, hammingDisagreement_eq_support]
 
 theorem hammingDistance_nonnegative (Y : FiniteModel) (p q : Equiv.Perm Y) :
@@ -166,19 +166,19 @@ theorem hammingDistance_triangle (Y : FiniteModel) (p q r : Equiv.Perm Y) :
   rw [hammingDistance_eq_support, hammingDistance_eq_support, hammingDistance_eq_support]
   have hfactor : r⁻¹ * p = (r⁻¹ * q) * (q⁻¹ * p) := by group
   rw [hfactor]
-  have hcard : (( ((r⁻¹ * q) * (q⁻¹ * p)).support.card : ℕ)) ≤
-      (r⁻¹ * q).support.card + (q⁻¹ * p).support.card := by
+  have hcard : (( ((r⁻¹ * q) * (q⁻¹ * p)).supportFinset.card : ℕ)) ≤
+      (r⁻¹ * q).supportFinset.card + (q⁻¹ * p).supportFinset.card := by
     exact (Finset.card_le_card (Equiv.Perm.support_mul_le _ _)).trans
       (Finset.card_union_le _ _)
-  have hcast : ((((r⁻¹ * q) * (q⁻¹ * p)).support.card : ℕ) : ℝ) ≤
-      ((r⁻¹ * q).support.card : ℝ) + ((q⁻¹ * p).support.card : ℝ) := by
+  have hcast : ((((r⁻¹ * q) * (q⁻¹ * p)).supportFinset.card : ℕ) : ℝ) ≤
+      ((r⁻¹ * q).supportFinset.card : ℝ) + ((q⁻¹ * p).supportFinset.card : ℝ) := by
     exact_mod_cast hcard
   calc
-    (((r⁻¹ * q) * (q⁻¹ * p)).support.card : ℝ) / Fintype.card Y ≤
-        (((r⁻¹ * q).support.card : ℝ) + ((q⁻¹ * p).support.card : ℝ)) /
+    (((r⁻¹ * q) * (q⁻¹ * p)).supportFinset.card : ℝ) / Fintype.card Y ≤
+        (((r⁻¹ * q).supportFinset.card : ℝ) + ((q⁻¹ * p).supportFinset.card : ℝ)) /
           Fintype.card Y := div_le_div_of_nonneg_right hcast (Nat.cast_nonneg _)
-    _ = ((q⁻¹ * p).support.card : ℝ) / Fintype.card Y +
-        ((r⁻¹ * q).support.card : ℝ) / Fintype.card Y := by ring
+    _ = ((q⁻¹ * p).supportFinset.card : ℝ) / Fintype.card Y +
+        ((r⁻¹ * q).supportFinset.card : ℝ) / Fintype.card Y := by ring
 
 /-- A finite permutation model on a prescribed finite subset.  The map is
 defined on the whole group, while its laws are required on the test set. -/

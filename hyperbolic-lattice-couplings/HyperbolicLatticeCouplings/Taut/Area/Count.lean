@@ -36,7 +36,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable (E) in
 /-- A countable family of small compact balls. -/
-def smallBall (i : ℕ × ℕ) : Set E :=
+noncomputable def smallBall (i : ℕ × ℕ) : Set E :=
   Metric.closedBall (TopologicalSpace.denseSeq E i.1) (1 / ((i.2 : ℝ) + 1))
 
 theorem isCompact_smallBall (i : ℕ × ℕ) : IsCompact (smallBall E i) :=

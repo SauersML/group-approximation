@@ -160,6 +160,7 @@ theorem inner_lineOp_self {w : Tangent} (hw : ‖w‖ = 1) (v : Tangent) : ⟪li
   simp only [real_inner_self_eq_norm_sq] at h1 ⊢
   linear_combination (-(1 / 2 : ℝ) * (‖v.fst‖ ^ 2 + ‖v.snd‖ ^ 2)) * h1
 
+set_option maxHeartbeats 1000000 in
 /-- The unit ball of `𝕆²` as a model of the Cayley hyperbolic plane. -/
 noncomputable def cayleyModel : Model Tangent Octonion Octonion where
   toComp := octComp

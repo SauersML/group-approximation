@@ -29,7 +29,7 @@ this is standard.
 
 @[expose] public section
 
-open MeasureTheory Topology
+open MeasureTheory Topology Pointwise
 
 namespace HyperbolicLatticeCouplings.Lib.Taut.Kazhdan
 

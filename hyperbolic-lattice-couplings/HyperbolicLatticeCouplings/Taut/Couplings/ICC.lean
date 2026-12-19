@@ -100,7 +100,7 @@ theorem ae_smul_eq_or [IsProbabilityMeasure κ] {a : G} {p q : B} (hq : a • q 
     measure_iUnion_null fun n => key _ (by positivity)
   rw [ae_iff]
   refine measure_mono_null (fun x hx => ?_) h1
-  rw [mem_setOf_eq, not_or] at hx
+  rw [mem_ofPred_eq, not_or] at hx
   obtain ⟨n, hn⟩ := exists_nat_one_div_lt (dist_pos.2 hx.2)
   exact mem_iUnion.2 ⟨n, hx.1, hn.le⟩
 
@@ -216,7 +216,7 @@ theorem stronglyICC_of_isLattice {Γ G : Type*} [Group Γ] [Countable Γ] [Group
     intro h
     have hc : Measurable fun x : G => h * x * h⁻¹ :=
       (measurable_const.mul measurable_id).mul measurable_const
-    rw [hνdef, Measure.map_smul]
+    rw [hνdef, Measure.map_smul _ hc.aemeasurable]
     congr 1
     refine Measure.ext fun E hE => ?_
     rw [Measure.map_apply hc hE, hmap _ (hc hE), hmap _ hE]

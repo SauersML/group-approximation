@@ -9,9 +9,8 @@ public import HyperbolicLatticeCouplings.Taut.Integrable.Statement
 public import Mathlib.Analysis.InnerProductSpace.OfNorm
 public import Mathlib.Analysis.Normed.Group.SeparationQuotient
 public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Analysis.Seminorm
-public import Mathlib.Tactic.Module
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
+public import Mathlib.Tactic.Module
 
 /-!
 # Almost fixed convex combinations for quadratic seminorms
@@ -66,7 +65,7 @@ theorem total_translate (s : G) (a : G →₀ ℝ) : total (translate s a) = tot
   rw [← LinearMap.comp_apply, h]
 
 theorem translate_apply (s g : G) (a : G →₀ ℝ) : translate s a g = a (s⁻¹ * g) := by
-  have h := Finsupp.mapDomain_apply (mul_right_injective s) a (s⁻¹ * g)
+  have h := Finsupp.mapDomain_apply_of_injective (mul_right_injective s) a (s⁻¹ * g)
   rw [mul_inv_cancel_left] at h
   rw [translate, Finsupp.lmapDomain_apply]
   exact h

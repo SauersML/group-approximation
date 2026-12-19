@@ -69,8 +69,8 @@ theorem isMulRightInvariant_of_fundamentalDomain [LocallyCompactSpace G] [T2Spac
     have := smulInvariantMeasure_of_tower Λ μ
     have := measurableConstSMul_of_tower G Λ
     have hc := Measure.map_right_mul_eq_modularCharacterFun_smul μ h
-    have hq : Measure.QuasiMeasurePreserving (fun x : G ↦ x * h) μ μ :=
-      ⟨measurable_id'.mul_const h, by
+    have hq : QuasiMeasurePreserving (fun x : G ↦ x * h) μ μ :=
+      ⟨(measurable_id'.mul_const h).aemeasurable, by
         rw [hc]
         exact fun s hs ↦ by rw [Measure.smul_apply, hs, smul_zero]⟩
     have hD' : IsFundamentalDomain Λ ((fun x : G ↦ x * h) ⁻¹' D) μ :=
@@ -266,7 +266,7 @@ theorem ae_rtr_mem_iff (hF : IsFundamentalDomain Λ F (μ.prod m)) (hfin : μ.pr
     hF.measure_zero_of_invariant _ (fun l ↦ by
       ext x
       rw [mem_smul_set_iff_inv_smul_mem, hWinv]) hzero
-  exact eventuallyEq_set.1 (measure_symmDiff_eq_zero_iff.1 hnull)
+  exact eventuallyEqSet_iff.1 (measure_symmDiff_eq_zero_iff.1 hnull)
 
 end Product
 

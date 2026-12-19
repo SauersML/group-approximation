@@ -128,10 +128,10 @@ theorem hasCentre_boundary (hN : 3 ≤ Module.finrank ℝ E) (hδ : ∀ ξ : Bar
 
 theorem quasiMeasurePreserving_visual (hN : 3 ≤ Module.finrank ℝ E)
     (hδ : ∀ ξ : Bary.Boundary E, LinearMap.trace ℝ E (M.lines.proj ξ : E →ₗ[ℝ] E) = δ)
-    (g : M.Isom) (y : E) : Measure.QuasiMeasurePreserving (fun ξ : Bary.Boundary E => g • ξ)
+    (g : M.Isom) (y : E) : MeasureTheory.QuasiMeasurePreserving (fun ξ : Bary.Boundary E => g • ξ)
       (M.lines.visual (vis0 E) (Module.finrank ℝ E + δ - 2) (pt y))
       (M.lines.visual (vis0 E) (Module.finrank ℝ E + δ - 2) (pt y)) := by
-  refine ⟨(isoMotion g).bd.measurable, ?_⟩
+  refine ⟨(isoMotion g).bd.measurable.aemeasurable, ?_⟩
   rw [map_smul_visual hN hδ]
   exact visual_absolutelyContinuous _ _ (norm_pt_lt y)
 
@@ -209,7 +209,7 @@ theorem exists_boundaryMap_model (hN : 3 ≤ Module.finrank ℝ E) (hδ : ∀ ξ
       ∃ C : Set M.Isom, IsCompact C ∧ ∀ g : M.Isom, g • o ∈ L → g ∈ C := fun L hL => by
     obtain ⟨r, hr⟩ := hL.isBounded.subset_closedBall o
     exact ⟨_, IsomGroup.isCompact_setOf_dist_le o r, fun g hg => mem_closedBall.1 (hr hg)⟩
-  have hν : ∀ g : M.Isom, Measure.QuasiMeasurePreserving
+  have hν : ∀ g : M.Isom, MeasureTheory.QuasiMeasurePreserving
       (fun ξ : Bary.Boundary E => g • ξ) ((M.space hN hδ).ν 0) ((M.space hN hδ).ν 0) := fun g =>
     quasiMeasurePreserving_visual hN hδ g 0
   have R := rays M Γ (isomHom hΓ) (fun _ _ => rfl) hb

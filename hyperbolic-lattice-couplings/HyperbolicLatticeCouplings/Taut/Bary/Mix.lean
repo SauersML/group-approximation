@@ -7,8 +7,6 @@ module
 public import HyperbolicLatticeCouplings.Taut.Bary.Natural
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
-set_option autoImplicit false
-
 /-!
 # Barycentres of mixtures
 
@@ -17,6 +15,8 @@ and its derivative in `(y, z)` is the sum of two terms as in the formula of G. B
 and S. Gallot for one measure (`mixed_smooth`). The proof writes the mixture as the image of one
 smooth density on two copies of the boundary.
 -/
+
+set_option autoImplicit false
 
 @[expose] public section
 
@@ -197,7 +197,7 @@ theorem weighted_mixDensity (L : Lines V) (ν : Measure (Boundary V)) (h : ℝ)
   rw [mixDensity, weighted_sumElim ν hΨ (hf (Real.cos p.1 ^ 2) p.2.1 hp.2.1)
       (hf (Real.sin p.1 ^ 2) p.2.2 hp.2.2),
     withDensity_const_mul L ν h (sq_nonneg _), withDensity_const_mul L ν h (sq_nonneg _),
-    Measure.map_smul, mixed]
+    Measure.map_smul _ hΨ.aemeasurable, mixed]
 
 /-- The density of the mixture is a smooth family. -/
 theorem exists_mixDeriv (L : Lines V) (ν : Measure (Boundary V)) (h : ℝ) :
@@ -242,7 +242,6 @@ theorem IsVisual.isProbabilityMeasure_mixed (hL : L.Homogeneous) (hν : L.IsVisu
     IsProbabilityMeasure (L.mixed ν h Ψ p) := by
   haveI := hν.isProbabilityMeasure hL hp.2.1
   haveI := hν.isProbabilityMeasure hL hp.2.2
-  haveI := Measure.isProbabilityMeasure_map (μ := L.visual ν h p.2.2) hΨ.aemeasurable
   refine ⟨?_⟩
   rw [mixed, Measure.add_apply, Measure.smul_apply, Measure.smul_apply, measure_univ, measure_univ,
     smul_eq_mul, smul_eq_mul, mul_one, mul_one,

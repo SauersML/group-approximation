@@ -92,7 +92,7 @@ theorem smul_prod {w : E → Z → ℝ} {w' : E → Z → E →L[ℝ] ℝ} {O : 
         (fun z => w' p.1 z ∘L ContinuousLinearMap.fst ℝ E F) lam :=
       (continuous_id.clm_comp continuous_const).comp_aestronglyMeasurable
         (hw.measurable_deriv p.1 hp.1)
-    have h3 := (ContinuousLinearMap.smulRightL ℝ (E × F) W).continuous₂.comp_aestronglyMeasurable
+    have h3 := (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (E × F) W).continuous₂.comp_aestronglyMeasurable
       (h2.prodMk (hg.measurable p.2 hp.2))
     exact ((hw.measurable p.1 hp.1).smul h1).add h3
   hasFDerivAt p hp z := by
@@ -118,7 +118,7 @@ theorem smul_prod {w : E → Z → ℝ} {w' : E → Z → E →L[ℝ] ℝ} {O : 
         (U ×ˢ O) :=
       (continuous_id.clm_comp continuous_const).comp_continuousOn
         ((hw.continuousOn z).comp continuousOn_fst m1)
-    have h5 := (ContinuousLinearMap.smulRightL ℝ (E × F) W).continuous₂.comp_continuousOn
+    have h5 := (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (E × F) W).continuous₂.comp_continuousOn
       (h4.prodMk h2)
     exact (h1.smul h3).add h5
   bounded p hp := by

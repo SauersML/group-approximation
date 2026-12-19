@@ -320,7 +320,7 @@ theorem ergodicSMul_dom (hX : MeasurableSet X) (he : IsErgodic A B m) :
     have h1 := hEi g⁻¹ _ h
     rw [inv_smul_smul] at h1
     exact h1
-  rw [Filter.eventuallyConst_set]
+  rw [Filter.eventuallyEmptyOrUniv_iff]
   rcases he E hEm hEi' with h0 | h0
   · refine Or.inr ?_
     have h1 : domMeasure A B X m s = 0 := by

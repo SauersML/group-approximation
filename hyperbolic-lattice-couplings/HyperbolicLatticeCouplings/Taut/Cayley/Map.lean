@@ -38,6 +38,7 @@ theorem rank_eq_of_trace {P : Matrix n n ℝ} (hP : P * P = P) {d : ℕ} (h : tr
     rw [Module.End.mul_eq_comp, ← Matrix.toLin'_mul, hP]
   have h2 := ((LinearMap.isProj_range_iff_isIdempotentElem _).2 h1).trace
   rw [Matrix.trace_toLin'_eq, h, Matrix.toLin'_apply'] at h2
+  rw [← Matrix.finrank_range_mulVecLin]
   exact_mod_cast h2.symm
 
 omit [DecidableEq n] in
