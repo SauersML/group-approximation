@@ -12,7 +12,7 @@ Particles on a line, at most `K` at a place, jump to other places. For `K = 1` i
 
 **Answer, for jumps to neighbouring places and without disorder.** *`R = [0,K]`: there are no gaps.* This holds for every finite `K`, for every drift, and for all rates of the kind below, not only for K-exclusion.
 
-**In Lean.** One case is proved in Lean, without any hypothesis: totally asymmetric K-exclusion, where from every place that isn't empty one particle jumps to the next place on the right at rate one, if there is room for it. `statement` in `GroupApproximation/KExclusion/Equilibrium/Main.lean` says, for every whole number `K >= 1`: each density in `[0, K]` has exactly one spatially ergodic equilibrium, and these are exactly the extremal elements of the set of all equilibria that the shift keeps. The other rules on this page, with jumps in both directions or with other rates, are proved by hand only.
+**In Lean.** K-exclusion with constant rates is proved in Lean, without any hypothesis: over every bond one particle jumps to the right at rate `p` and one to the left at rate `q`, if there is a particle and if there is room for it, with `p, q >= 0`, not both 0. `statement` in `GroupApproximation/KExclusion/Equilibrium/TwoWay/Main.lean` says, for every whole number `K >= 1`: each density in `[0, K]` has exactly one spatially ergodic equilibrium, and these are exactly the extremal elements of the set of all equilibria that the shift keeps. The process on the line is meant there as the limit of the processes in which only finitely many bonds act; that this limit exists is part of the statement. For jumps in one direction at rate one there is also a self-contained proof of its own, `statement` in `GroupApproximation/KExclusion/Equilibrium/Main.lean`. That a density has at most one extremal equilibrium was known before: C. Bahadoran, H. Guiol, K. Ravishankar, E. Saada, Ann. Probab. 34 (2006), Lemma 3.1. Neither statement in Lean says anything about the convergence of time averages. The other rules on this page, with other rates, are proved by hand only.
 
 **Only a part is answered.** Both questions are for longer jumps, too, and the second one also for rows with disorder. Neither is covered here. For some rules with longer jumps, without disorder, the answer is on two other pages: `jumps-over-a-place-keep-numbers-diffusive` and `k-step-exclusion-and-rare-jumps-by-two-leave-no-gaps`.
 
@@ -36,13 +36,13 @@ An *equilibrium* is a law on `{0,...,K}^Z` that is invariant under the dynamics 
 
 *For `0 < ρ < K`, from every start that is ergodic under shifts and has the density `ρ`, the law of the row converges to `ν^ρ`.*
 
-*That there is at most one is known* (Bahadoran, Guiol, Ravishankar, Saada). *The convergence is known for K-exclusion, also with jumps of bounded length, at every density that has an equilibrium: T. Seppäläinen, book draft of 2008, Theorem 7.1, after ideas of M. Ekhaus and L. Gray; there, too, that `ν^ρ` is ergodic. What is added is that there is one, for rates without a product law, the bound, that it is a function of the past, and the convergence for the other rates. (For the last two we made two short web searches only, which found no earlier statement.) For existence alone their structure theorem is not needed: the lemma on numbers and compactness are enough.*
+*That there is at most one is known* (Bahadoran, Guiol, Ravishankar, Saada 2006, Lemma 3.1; that its rows have the density `ρ` almost surely is Proposition 3.1 (iii) there, which refers for the proof to F. Rezakhanlou, Ann. Probab. 29 (2001)). *The convergence is known for K-exclusion, also with jumps of bounded length, at every density that has an equilibrium: T. Seppäläinen, book draft of 2008, Theorem 7.1, after ideas of M. Ekhaus and L. Gray; there, too, that `ν^ρ` is ergodic. What is added is that there is one, for rates without a product law, the bound, that it is a function of the past, and the convergence for the other rates. (For the last two we made two short web searches only, which found no earlier statement.) For existence alone their structure theorem is not needed: the lemma on numbers and compactness are enough.*
 
 ## What follows
 
 * The flux `f(ρ)`, the mean number of particles that cross a bond in a unit of time, is the mean of `p b(η(0),η(1)) - q b(η(1),η(0))` under `ν^ρ` at every density. In the general theory it is defined by linear interpolation over gaps of `R`; there are none.
 * Particle numbers are at most diffusive in every such equilibrium. For product laws this is trivial; here no formula is needed.
-* For jumps in one direction the flux has no straight piece: `k-exclusion-has-a-strictly-concave-flux`. That page gives a second road to `R = [0,K]` for these jumps, since over a gap of `R` the flux would be straight. Both roads rest on the same lemma.
+* For jumps in one direction the flux has no straight piece: `k-exclusion-has-a-strictly-concave-flux`.
 
 ## What it does not say
 
