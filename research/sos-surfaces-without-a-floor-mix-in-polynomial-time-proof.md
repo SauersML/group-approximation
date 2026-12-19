@@ -80,7 +80,7 @@ This gives Proposition 3. Indeed `[-log L, 1+log L]` lies in `J`, and `π^(ξ,J)
 
 **Lemma 4.** `E Var(f | S) ≤ L^(cβ) E*(f) + L^(-β/3) Osc(f)^2`.
 
-*Proof.* Fix `S`. Let each contour of `Φ` vanish at rate 1, and let each compatible contour `C` appear at rate `w(C)`. This is reversible. Measure the distance of two families by the sum of `||C||` over their difference. If the families are `Φ` and `Φ + C`, the distance `||C||` disappears at rate 1, and by (3) new differences come at rate at most `||C||/2`. So the expected distance decreases at rate at least 1/2, and the spectral gap is at least 1/2. (The state space is infinite. Functions of finite support are bounded and Lipschitz, and the distance has a second moment; so the contraction gives the decay of their variance, and they are dense in `L^2`. The same remark applies in section 5.) Hence
+*Proof.* Fix `S`. Let each contour of `Φ` vanish at rate 1, and let each compatible contour `C` appear at rate `w(C)`. This is reversible. Measure the distance of two families by the sum of `||C||` over their difference. If the families are `Φ` and `Φ + C`, the distance `||C||` disappears at rate 1, and by (3) new differences come at rate at most `||C||/2`. So the expected distance decreases at rate at least 1/2, and the spectral gap is at least 1/2. (The state space is infinite. Functions of finite support are bounded and Lipschitz, and the distance has a second moment; so the contraction gives the decay of their variance, and they are dense in `L^2`. The same remark applies in section 5. This is Proposition 29 of Y. Ollivier, https://arxiv.org/abs/math/0701886 (version 4), for the process at a fixed time.) Hence
 
 `Var(f|S) ≤ 2 E[ Σ_(C in Φ) (f(Φ) - f(Φ - C))^2 | S ]`.
 
@@ -116,7 +116,7 @@ Multiply the weight of each letter by `e^(λ·duration)` with `λ` such that the
 
 By a reflection and `η -> 1-η` the mean of `s_a` is 0. The same bounds hold for the pieces before the first and after the last renewal.
 
-By the local limit theorem for the independent letters, the probability that some partial sum equals `(T',Y')` is at least `c_β (T')^(-1/2)` when `T'+Y'` is even and `|Y'| ≤ 1`. So conditioning on the end point costs at most a factor `L`, for `L` large.
+For independent letters, the probability that some partial sum equals `(T',Y')` is at least `c(T')^(-1/2)` when `T'+Y'` is even and `|Y'| ≤ 1`. *Proof.* The time `T'` is missed with probability at most `Σ_(m ≥ 1) P(t_x > m) = Σ_a p_a(t_a-1) ≤ ε`. At most `T'` letters begin before `T'`. So the defects among them have a total duration with mean at most `εT'`, and a total displacement with mean 0 and second moment at most `εT'`, by Wald's identities. Hence with probability at least 1/2 the time `T'` is hit, the defects before it last at most `T'/4` together, and they displace by at most `(T')^(1/2)`. Given the places and kinds of the defects, the other letters are `n ≥ 3T'/4` fair signs. They have to add up to a number of absolute value at most `(T')^(1/2)+1`, and it has the parity of `n`, because `t_a+s_a` is even for every defect (`t+s = 2x`). By Stirling's formula this has probability at least `c(T')^(-1/2)`. For small `T'` take the words without defects. QED So conditioning on the end point costs at most a factor `L`, for `L` large.
 
 **Constants.** `ℓ = log L`, `ℓ_1 = C_1 log L`, with absolute constants `1 << C_1 << C_3`, chosen in this order; after them `β_0`. Lemma 5 has a further parameter `A`; we shall take `A = C_1`.
 
@@ -196,10 +196,33 @@ For the last term we may assume `N_v ≤ (log L)/2` for all `v`, by (4), at the 
 
 So `Var(g) ≤ L^(cβ)E*(f) + L^(-35)Osc(f)^2`. With Lemma 4 this is (5). QED
 
+## 8. A corollary: coming down from height `L`
+
+**Corollary.** There are absolute constants `β_0`, `c` such that the following holds for `β ≥ β_0` and `L ≥ L_0(β)`. Take the solid-on-solid model on `{1..L}^2` with boundary height 0. The heights are the integers in an interval that contains 0 and `L`; it may or may not have a lowest and a highest element. In particular there may be a floor at 0. Each height is drawn anew at rate 1 from its conditional law, and all heights are `L` at time 0. Then at time `L^(cβ+4)`, with probability at least `1 - 2/L`, all heights are
+
+- below `L/2`, and even
+- at most `3 log L`.
+
+**Proof.** In this section `c` is the constant of Proposition 3, fixed. Let `X` be the dynamics of the corollary. Put `m = ceil(K log L)` with an absolute constant `K ≥ 1` chosen below, `h_0 = L + m`, `b = h_0 + m`, `J = [0,b]`, `h_1 = ceil(log L) + 1`.
+
+*A process above.* Let `Y` be the dynamics on `J^Λ` whose boundary height sinks from `h_0` to `h_1`, one boundary site at a time, through the functions `ξ_(h,i)` of section 1, for `h = h_0, ..., h_1 + 1`. It stays at each for the time `t_0 = L^(cβ) · 40 log L` and at the last one, `h_1`, for ever. `Y_0` has the law `π^(h_0,J)`. In all stages `h - 1 - 0 ≥ h_1 - 1 ≥ log L`, `b - h ≥ m ≥ log L` and `|J| ≤ 5L`. So Proposition 3 applies to every stage, with the floor 0. As in section 1, two consecutive equilibria have density at most `e^(2β)`, each stage adds at most `L^(-14)`, and there are at most `4L · h_0 ≤ 5L^2` stages. So from the time `t_1 = 5L^2 t_0 ≤ L^(cβ+3)` on, the law of `Y` at each time is within `L^(-11)` of `π^(h_1,J)`. By (4) and conditioning on `J`, all heights under `π^(h_1,J)` are at most `h_1 + log L ≤ 3 log L`, except with probability `4L^2 e^(-3β log L)`.
+
+*Comparison, if the heights of `X` do not exceed `b`.* The conditional law at a site increases with the heights of the neighbours and with both ends of the interval. The interval of `X` begins at 0 or lower and ends at `b` or lower. The boundary heights of `Y` are at least 0. `Y_0 ≥ L` everywhere, except with probability `4L^2 e^(-3β log L)`, by (4). So in the monotone coupling `X_t ≤ Y_t` for all `t`. This proves the corollary in this case.
+
+*Heights above `b` are allowed.* Let `X^b` be the dynamics with the same start in which only heights up to `b` are allowed. Use the same clocks, and give `X^b` the new height of `X` whenever this is at most `b`; otherwise `X^b` draws a height from its own conditional law, and from then on it goes its own way. Then `X` and `X^b` agree until `X` first exceeds `b`. To bound the probability of this, let `Z` have as heights those of `X` from 0 upwards, the boundary height `h_0`, and start from its equilibrium. By (4), `Z_0 ≥ L` everywhere except with probability `4L^2 e^(-3β log L)`; then `X_t ≤ Z_t` for all `t`. `Z` is stationary, also just after each ring of a clock, and up to time `t` the clocks ring `L^2 t` times on average. So by (4)
+
+`P(Z exceeds b before time t) ≤ (1 + L^2 t) · 4L^2 e^(-3βm)`.
+
+For `t = L^(cβ+4)` this is at most `L^(-1)/2`, if `K = c + 4` and `β ≥ 1`. Since `X^b ≤ Y`, the corollary follows. QED
+
+Who has read this section is said on the page of the theorem.
+
 ## Remarks
 
 **What is used about the model.** The energy is a sum over the level lines, shifting a region by one level keeps its inner contours, and there is no floor nearby. With a floor at the level of the boundary, (4) fails to protect the lowest levels: the surface is pushed up, and mixing takes a time exponential in `L` (Caputo, Lubetzky, Martinelli, Sly and Toninelli, Theorem 1).
 
 **The exponent.** The proof gives `t_mix ≤ L^(cβ)`. The factor `β` comes only from moving pieces of size `log L` site by site. The expected order is about `L^2`.
 
-**What we checked.** Written by an AI agent on 2026-12-17. A second AI agent, who had not written it, checked every step by hand and found it correct after small changes; the largest was the proof of fact 2 in section 2, where the first version gave a wrong reason. No human expert has read it. The convergence of the cluster expansion is used as a standard fact.
+**A shorter way for a flat boundary.** If the boundary height is constant, one can split the surface into *walls* instead of level lines: the connected sets of dual edges across which the height changes, each with its jumps. The energy is the sum of the energies of the walls, and two walls only have to avoid a common vertex, so the corner rule and fact 2 are not needed; this description is in Caputo, Lubetzky, Martinelli, Sly and Toninelli, https://arxiv.org/abs/1205.6884, Appendix A (there called *clusters*), who take it from R. Brandenberger and C. E. Wayne, *Decay of correlations in surface models*, J. Stat. Phys. 27 (1982), 425-440 (we have not opened the 1982 paper). We keep the level lines, because the case with a step uses them.
+
+**What we checked.** Written by an AI agent on 2026-12-17. A second AI agent, who had not written it, checked every step by hand and found it correct after small changes; the largest was the proof of fact 2 in section 2, where the first version gave a wrong reason. On 2026-12-18 another AI agent, who had not seen it before, read everything except section 8, checked also that the cluster expansion converges, and found no gap; a small program tested fact 2 of section 2 on small boxes. Who has read section 8 is said on the page of the theorem. No human expert has read it, and it is not checked in Lean.
