@@ -1,0 +1,20 @@
+# taut-cusp-general, 2026-12-19T01:03Z: Cusps of lattices in rank one groups: the general part, without the models
+GroupApproximation.Taut.Cusp.Thick GroupApproximation.Taut.Cusp.exists_compact_of_isThick
+GroupApproximation.Taut.Cusp.Small GroupApproximation.Taut.Cusp.exists_norm_commutator_le GroupApproximation.Taut.Cusp.IsSize.exists_shortest
+GroupApproximation.Taut.Cusp.Frame GroupApproximation.Taut.Cusp.Horo.gauge_pow_le
+GroupApproximation.Taut.Cusp.Axis GroupApproximation.Taut.Cusp.CuspFrame.not_wild_of_lev_pos GroupApproximation.Taut.Cusp.CuspFrame.exists_pow_mem
+GroupApproximation.Taut.Cusp.Exit GroupApproximation.Taut.Cusp.CuspFrame.exists_exit
+GroupApproximation.Taut.Cusp.Parabolic GroupApproximation.Taut.Cusp.CuspFrame.exists_size_conj_le GroupApproximation.Taut.Cusp.CuspFrame.exists_turn GroupApproximation.Taut.Cusp.CuspFrame.flat_of_flat GroupApproximation.Taut.Cusp.CuspFrame.exists_rotates
+GroupApproximation.Taut.Cusp.Level GroupApproximation.Taut.Cusp.CuspFrame.exists_lev_gate_le
+GroupApproximation.Taut.Cusp.Cover GroupApproximation.Taut.Cusp.CuspFrame.IsTight.exists_cover GroupApproximation.Taut.Cusp.CuspFrame.IsTight.exists_horosphere
+GroupApproximation.Taut.Cusp.Deep GroupApproximation.Taut.Cusp.CuspFrame.exists_deep GroupApproximation.Taut.Cusp.CuspFrame.exists_depth_le GroupApproximation.Taut.Cusp.CuspFrame.IsTight.mem_P_of_short
+GroupApproximation.Taut.Cusp.Length GroupApproximation.Taut.Cusp.CuspFrame.isCompact_layer GroupApproximation.Taut.Cusp.CuspFrame.IsTight.exists_length_le
+GroupApproximation.Taut.Cusp.Layers GroupApproximation.Taut.Cusp.memLp_of_layers
+GroupApproximation.Taut.Cusp.Decay GroupApproximation.Taut.Cusp.CuspFrame.exists_measure_deep_le
+GroupApproximation.Taut.Cusp.Map GroupApproximation.Taut.Cusp.CuspFrame.IsTight.exists_map
+GroupApproximation.Taut.Cusp.RankOne GroupApproximation.Taut.Cusp.RankOne.toCuspFrame
+GroupApproximation.Taut.Cusp.Chain GroupApproximation.Taut.Cusp.IsChain.path
+GroupApproximation.Taut.Cusp.Packing GroupApproximation.Taut.Cusp.CuspFrame.hasDecay_of_hasNet
+GroupApproximation.Taut.Cusp.Torsion GroupApproximation.Taut.Cusp.exists_torsionFree
+GroupApproximation.Taut.Cusp.Lattice GroupApproximation.Taut.Cusp.isTight_of_isLattice
+GroupApproximation.Taut.Cusp.Kernel GroupApproximation.Taut.Cusp.Kernel.exists_rep

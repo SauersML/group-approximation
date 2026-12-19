@@ -1,0 +1,3 @@
+# taut-cusp-quaternion, 2026-12-19T01:03Z: Fixed points on L^r for all lattices in Sp(n,1)
+GroupApproximation.Taut.Cusp.Fixed GroupApproximation.Taut.Cusp.fixedPointsLr_of_frame
+GroupApproximation.Taut.Cusp.Quaternionic GroupApproximation.Taut.Cusp.quaternionicStatement

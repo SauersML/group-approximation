@@ -9,13 +9,16 @@ set_option autoImplicit false
 # Rare pictures at a meeting are counted by contacts
 
 For every place `z` let `E z` be an event for the clocks in a region `V z` near `z`, between the
-times `k` and `k + m`, with a probability of at most `e`.  How likely is it that the two families
-cross near some `z` for which `E z` happens?  There may be very many places `z`, so the sum of the
-probabilities of all `E z` is of no use.
+times `k` and `k + m`, with a probability of at most `e`.  It has to contain that no place of the
+region rings more than `M` times.  How likely is it that the two families cross near some `z` for
+which `E z` happens?  There may be very many places `z`, so the sum of the probabilities of all
+`E z` is of no use.
 
 Give the region `V z` new clocks.  Then `E z` costs its small factor, and a contact at the time `k`
-remains (`Crosses.contactAt`).  For each handicap there is at most one border, so the sum over all
-places is the probability of a contact.
+remains (`Crosses.contactAt`) if the new clock of `z` rings at most `M'` times, which has at least
+the probability one half.  If the crossing has the allowance `h`, the contacts are counted with the
+allowance `h + M + M'`.  For each handicap there is at most one border, so the sum over all places
+is the probability of a contact.
 
 * `blockLaw_inter_crosses_le`: one place and one handicap.
 * `tsum_contactAt_le`: contacts at different borders exclude each other.
@@ -126,11 +129,11 @@ theorem blockLaw_inter_crosses_le (hp : 0 < p) (hpK : p < K) {M M' : ℝ} (hM : 
   have h1 := blockLaw_inter_mul_le V (E := E) (F := {ω | Crosses K p ω l c k m r h β z})
     (G := {ω | heard ω z k m ≤ M'})
     (F' := {ω | ContactAt K p ω l c (k + (m + r)) (h + M + M') k β}) hE fun ω hω ω' hω' ↦ by
-      have g1 : heard (renew V ω ω') z k m = heard ω' z k m :=
+      have g1 : heard (renewOn V ω ω') z k m = heard ω' z k m :=
         Finset.sum_congr rfl fun i hi ↦ by
-          rw [renew_of_mem (hz i (Finset.mem_range.1 hi))]
-      have g2 : heard (renew V ω ω') z k m ≤ M' := g1.trans_le hω'
-      exact Crosses.contactAt hp hpK hM (fun e he ↦ (renew_of_notMem he ω ω').symm) hV
+          rw [renewOn_of_mem (hz i (Finset.mem_range.1 hi))]
+      have g2 : heard (renewOn V ω ω') z k m ≤ M' := g1.trans_le hω'
+      exact Crosses.contactAt hp hpK hM (fun e he ↦ (renewOn_of_notMem he ω ω').symm) hV
         (hEM ω hω.1) g2 hω.2
   have h2 : ∀ x : ℝ≥0∞, x = 2 * (x * 2⁻¹) := fun x ↦ by
     rw [mul_comm x, ← mul_assoc, ENNReal.mul_inv_cancel two_ne_zero ENNReal.ofNat_ne_top, one_mul]

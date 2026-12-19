@@ -1,0 +1,2 @@
+# paper-words, 2026-12-19T01:03Z: K-exclusion: the two theorems on the flux, with all definitions in the words of the paper
+GroupApproximation.KExclusion.Whole.PaperWords KExclusionFlux.flux_no_corners_no_segments KExclusionFlux.flux_eq_mean_crossings

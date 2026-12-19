@@ -1,0 +1,6 @@
+# kflux-both, 2026-12-19T01:03Z: K-exclusion with jumps in both directions: particle numbers stay close to their mean, for every drift
+GroupApproximation.KExclusion.Both.Leap GroupApproximation.KExclusion.Both.tame_excess
+GroupApproximation.KExclusion.Both.Loops GroupApproximation.KExclusion.Both.loops_down
+GroupApproximation.KExclusion.Both.Time GroupApproximation.KExclusion.Both.semi_alongBy_le
+GroupApproximation.KExclusion.Both.Start GroupApproximation.KExclusion.Both.expoBoth_le
+GroupApproximation.KExclusion.Both.Main GroupApproximation.KExclusion.Both.numbersStayClose

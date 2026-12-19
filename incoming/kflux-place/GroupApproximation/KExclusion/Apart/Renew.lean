@@ -8,7 +8,7 @@ set_option autoImplicit false
 # New clocks in a region
 
 Take independent random coordinates `ω i`, an independent copy `ω'` of all of them, and a set `W` of
-indices. `renew W ω ω'` has the new values on `W` and the old ones elsewhere. It has the same law
+indices. `renewOn W ω ω'` has the new values on `W` and the old ones elsewhere. It has the same law
 as `ω`, and what `ω` had on `W` is independent of it: exchanging the values of the two copies on `W`
 preserves their joint law (`measurePreserving_exchange`).
 
@@ -32,51 +32,53 @@ variable {I : Type*} {X : I → Type*}
 
 open scoped Classical in
 /-- The values of `ω'` on `W`, and those of `ω` elsewhere. -/
-noncomputable def renew (W : Set I) (ω ω' : ∀ i, X i) : ∀ i, X i :=
+noncomputable def renewOn (W : Set I) (ω ω' : ∀ i, X i) : ∀ i, X i :=
   fun i ↦ if i ∈ W then ω' i else ω i
 
-theorem renew_of_mem {W : Set I} {i : I} (h : i ∈ W) (ω ω' : ∀ i, X i) : renew W ω ω' i = ω' i :=
+theorem renewOn_of_mem {W : Set I} {i : I} (h : i ∈ W) (ω ω' : ∀ i, X i) :
+    renewOn W ω ω' i = ω' i :=
   if_pos h
 
-theorem renew_of_notMem {W : Set I} {i : I} (h : i ∉ W) (ω ω' : ∀ i, X i) :
-    renew W ω ω' i = ω i :=
+theorem renewOn_of_notMem {W : Set I} {i : I} (h : i ∉ W) (ω ω' : ∀ i, X i) :
+    renewOn W ω ω' i = ω i :=
   if_neg h
 
-theorem renew_renew (W : Set I) (ω ω' : ∀ i, X i) : renew W (renew W ω ω') (renew W ω' ω) = ω := by
+theorem renewOn_renewOn (W : Set I) (ω ω' : ∀ i, X i) :
+    renewOn W (renewOn W ω ω') (renewOn W ω' ω) = ω := by
   funext i
   by_cases h : i ∈ W
-  · rw [renew_of_mem h, renew_of_mem h]
-  · rw [renew_of_notMem h, renew_of_notMem h]
+  · rw [renewOn_of_mem h, renewOn_of_mem h]
+  · rw [renewOn_of_notMem h, renewOn_of_notMem h]
 
 variable [∀ i, MeasurableSpace (X i)]
 
-theorem measurable_renew (W : Set I) :
-    Measurable fun p : (∀ i, X i) × ∀ i, X i ↦ renew W p.1 p.2 := by
+theorem measurable_renewOn (W : Set I) :
+    Measurable fun p : (∀ i, X i) × ∀ i, X i ↦ renewOn W p.1 p.2 := by
   refine measurable_pi_iff.2 fun i ↦ ?_
   by_cases h : i ∈ W
-  · have e : (fun p : (∀ i, X i) × ∀ i, X i ↦ renew W p.1 p.2 i) = fun p ↦ p.2 i :=
-      funext fun p ↦ renew_of_mem h p.1 p.2
+  · have e : (fun p : (∀ i, X i) × ∀ i, X i ↦ renewOn W p.1 p.2 i) = fun p ↦ p.2 i :=
+      funext fun p ↦ renewOn_of_mem h p.1 p.2
     rw [e]
     exact (measurable_pi_apply i).comp measurable_snd
-  · have e : (fun p : (∀ i, X i) × ∀ i, X i ↦ renew W p.1 p.2 i) = fun p ↦ p.1 i :=
-      funext fun p ↦ renew_of_notMem h p.1 p.2
+  · have e : (fun p : (∀ i, X i) × ∀ i, X i ↦ renewOn W p.1 p.2 i) = fun p ↦ p.1 i :=
+      funext fun p ↦ renewOn_of_notMem h p.1 p.2
     rw [e]
     exact (measurable_pi_apply i).comp measurable_fst
 
 /-- Two copies exchange their values on `W`. -/
 noncomputable def exchange (W : Set I) :
     ((∀ i, X i) × ∀ i, X i) ≃ᵐ (∀ i, X i) × ∀ i, X i where
-  toFun p := (renew W p.1 p.2, renew W p.2 p.1)
-  invFun p := (renew W p.1 p.2, renew W p.2 p.1)
-  left_inv p := Prod.ext (renew_renew W p.1 p.2) (renew_renew W p.2 p.1)
-  right_inv p := Prod.ext (renew_renew W p.1 p.2) (renew_renew W p.2 p.1)
+  toFun p := (renewOn W p.1 p.2, renewOn W p.2 p.1)
+  invFun p := (renewOn W p.1 p.2, renewOn W p.2 p.1)
+  left_inv p := Prod.ext (renewOn_renewOn W p.1 p.2) (renewOn_renewOn W p.2 p.1)
+  right_inv p := Prod.ext (renewOn_renewOn W p.1 p.2) (renewOn_renewOn W p.2 p.1)
   measurable_toFun :=
-    (measurable_renew W).prodMk ((measurable_renew W).comp measurable_swap)
+    (measurable_renewOn W).prodMk ((measurable_renewOn W).comp measurable_swap)
   measurable_invFun :=
-    (measurable_renew W).prodMk ((measurable_renew W).comp measurable_swap)
+    (measurable_renewOn W).prodMk ((measurable_renewOn W).comp measurable_swap)
 
 theorem exchange_apply (W : Set I) (p : (∀ i, X i) × ∀ i, X i) :
-    exchange W p = (renew W p.1 p.2, renew W p.2 p.1) :=
+    exchange W p = (renewOn W p.1 p.2, renewOn W p.2 p.1) :=
   rfl
 
 variable (P : ∀ i, Measure (X i)) [∀ i, IsProbabilityMeasure (P i)]
@@ -147,30 +149,30 @@ theorem measurePreserving_exchange (W : Set I) :
     · rintro ⟨h2, h3⟩
       refine ⟨⟨fun i hi ↦ ?_, fun i hi ↦ ?_⟩, fun i hi ↦ ?_, fun i hi ↦ ?_⟩
       · obtain ⟨h4, h5⟩ := Finset.mem_filter.1 hi
-        have h6 : renew W ω ω' i ∈ t i := h2 i h4
-        rwa [renew_of_notMem h5] at h6
+        have h6 : renewOn W ω ω' i ∈ t i := h2 i h4
+        rwa [renewOn_of_notMem h5] at h6
       · obtain ⟨h4, h5⟩ := Finset.mem_filter.1 hi
-        have h6 : renew W ω' ω i ∈ t' i := h3 i h4
-        rwa [renew_of_mem h5] at h6
+        have h6 : renewOn W ω' ω i ∈ t' i := h3 i h4
+        rwa [renewOn_of_mem h5] at h6
       · obtain ⟨h4, h5⟩ := Finset.mem_filter.1 hi
-        have h6 : renew W ω ω' i ∈ t i := h2 i h4
-        rwa [renew_of_mem h5] at h6
+        have h6 : renewOn W ω ω' i ∈ t i := h2 i h4
+        rwa [renewOn_of_mem h5] at h6
       · obtain ⟨h4, h5⟩ := Finset.mem_filter.1 hi
-        have h6 : renew W ω' ω i ∈ t' i := h3 i h4
-        rwa [renew_of_notMem h5] at h6
+        have h6 : renewOn W ω' ω i ∈ t' i := h3 i h4
+        rwa [renewOn_of_notMem h5] at h6
     · rintro ⟨⟨h2, h3⟩, h4, h5⟩
       refine ⟨fun i hi ↦ ?_, fun i hi ↦ ?_⟩
-      · change renew W ω ω' i ∈ t i
+      · change renewOn W ω ω' i ∈ t i
         by_cases h6 : i ∈ W
-        · rw [renew_of_mem h6]
+        · rw [renewOn_of_mem h6]
           exact h4 i (Finset.mem_filter.2 ⟨hi, h6⟩)
-        · rw [renew_of_notMem h6]
+        · rw [renewOn_of_notMem h6]
           exact h2 i (Finset.mem_filter.2 ⟨hi, h6⟩)
-      · change renew W ω' ω i ∈ t' i
+      · change renewOn W ω' ω i ∈ t' i
         by_cases h6 : i ∈ W
-        · rw [renew_of_mem h6]
+        · rw [renewOn_of_mem h6]
           exact h3 i (Finset.mem_filter.2 ⟨hi, h6⟩)
-        · rw [renew_of_notMem h6]
+        · rw [renewOn_of_notMem h6]
           exact h5 i (Finset.mem_filter.2 ⟨hi, h6⟩)
   have hd : ∀ u u' : Finset I, Disjoint (u.filter (· ∉ W)) (u'.filter (· ∈ W)) := fun u u' ↦
     Finset.disjoint_left.2 fun i h2 h3 ↦ (Finset.mem_filter.1 h2).2 (Finset.mem_filter.1 h3).2
@@ -186,12 +188,12 @@ theorem measurePreserving_exchange (W : Set I) :
 /-- **A rare event in a region, together with an event that survives new coordinates there.** -/
 theorem measure_inter_mul_le (W : Set I) {E F G F' : Set (∀ i, X i)}
     (hE : ∀ ω ω' : ∀ i, X i, (∀ i ∈ W, ω i = ω' i) → ω ∈ E → ω' ∈ E)
-    (h : ∀ ω ∈ E ∩ F, ∀ ω' ∈ G, renew W ω ω' ∈ F') :
+    (h : ∀ ω ∈ E ∩ F, ∀ ω' ∈ G, renewOn W ω ω' ∈ F') :
     Measure.infinitePi P (E ∩ F) * Measure.infinitePi P G ≤
       Measure.infinitePi P E * Measure.infinitePi P F' := by
   have h1 : (E ∩ F) ×ˢ G ⊆ exchange W ⁻¹' (F' ×ˢ E) := by
     rintro ⟨ω, ω'⟩ ⟨h2, h3⟩
-    exact ⟨h ω h2 ω' h3, hE ω (renew W ω' ω) (fun i hi ↦ (renew_of_mem hi ω' ω).symm) h2.1⟩
+    exact ⟨h ω h2 ω' h3, hE ω (renewOn W ω' ω) (fun i hi ↦ (renewOn_of_mem hi ω' ω).symm) h2.1⟩
   have h2 := measure_mono (μ := (Measure.infinitePi P).prod (Measure.infinitePi P)) h1
   rw [(measurePreserving_exchange P W).measure_preimage_equiv, Measure.prod_prod,
     Measure.prod_prod] at h2
@@ -199,7 +201,7 @@ theorem measure_inter_mul_le (W : Set I) {E F G F' : Set (∀ i, X i)}
 
 /-- **New coordinates lead from `F` to `F'` with probability at least `g`.** -/
 theorem mul_measure_le_of_renew (W : Set I) {F F' : Set (∀ i, X i)} {g : ℝ≥0∞}
-    (h : ∀ ω ∈ F, g ≤ Measure.infinitePi P {ω' | renew W ω ω' ∈ F'}) :
+    (h : ∀ ω ∈ F, g ≤ Measure.infinitePi P {ω' | renewOn W ω ω' ∈ F'}) :
     g * Measure.infinitePi P F ≤ Measure.infinitePi P F' := by
   obtain ⟨T, hT⟩ : ∃ T, T = toMeasurable (Measure.infinitePi P) F' := ⟨_, rfl⟩
   have hTm : MeasurableSet T := by
@@ -211,9 +213,9 @@ theorem mul_measure_le_of_renew (W : Set I) {F F' : Set (∀ i, X i)} {g : ℝ�
   have hTF : Measure.infinitePi P T = Measure.infinitePi P F' := by
     rw [hT]
     exact measure_toMeasurable F'
-  have hS : MeasurableSet {p : (∀ i, X i) × ∀ i, X i | renew W p.1 p.2 ∈ T} :=
-    measurable_renew W hTm
-  have h1 : exchange W ⁻¹' (T ×ˢ univ) = {p : (∀ i, X i) × ∀ i, X i | renew W p.1 p.2 ∈ T} := by
+  have hS : MeasurableSet {p : (∀ i, X i) × ∀ i, X i | renewOn W p.1 p.2 ∈ T} :=
+    measurable_renewOn W hTm
+  have h1 : exchange W ⁻¹' (T ×ˢ univ) = {p : (∀ i, X i) × ∀ i, X i | renewOn W p.1 p.2 ∈ T} := by
     ext p
     exact ⟨fun h2 ↦ h2.1, fun h2 ↦ ⟨h2, mem_univ _⟩⟩
   have h2 := (measurePreserving_exchange P W).measure_preimage_equiv (T ×ˢ univ)
@@ -228,14 +230,14 @@ namespace Price
 /-- A rare event for the clocks of a region, together with an event that survives new clocks. -/
 theorem blockLaw_inter_mul_le (W : Set (ℤ × ℕ)) {E F G F' : Set Blocks}
     (hE : ∀ ω ω' : Blocks, (∀ e ∈ W, ω e = ω' e) → ω ∈ E → ω' ∈ E)
-    (h : ∀ ω ∈ E ∩ F, ∀ ω' ∈ G, renew W ω ω' ∈ F') :
+    (h : ∀ ω ∈ E ∩ F, ∀ ω' ∈ G, renewOn W ω ω' ∈ F') :
     blockLaw (E ∩ F) * blockLaw G ≤ blockLaw E * blockLaw F' := by
   unfold blockLaw Growth.Line.field
   exact measure_inter_mul_le _ W hE h
 
 /-- New clocks in a region lead from `F` to `F'` with probability at least `g`. -/
 theorem mul_blockLaw_le_of_renew (W : Set (ℤ × ℕ)) {F F' : Set Blocks} {g : ℝ≥0∞}
-    (h : ∀ ω ∈ F, g ≤ blockLaw {ω' | renew W ω ω' ∈ F'}) : g * blockLaw F ≤ blockLaw F' := by
+    (h : ∀ ω ∈ F, g ≤ blockLaw {ω' | renewOn W ω ω' ∈ F'}) : g * blockLaw F ≤ blockLaw F' := by
   unfold blockLaw Growth.Line.field at h ⊢
   exact mul_measure_le_of_renew _ W h
 

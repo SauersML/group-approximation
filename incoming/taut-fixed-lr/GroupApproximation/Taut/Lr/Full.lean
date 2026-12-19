@@ -1,5 +1,7 @@
+import GroupApproximation.Taut.Lr.Cocompact
+import GroupApproximation.Taut.Lr.Commute
 import GroupApproximation.Taut.Lr.Convex
-import GroupApproximation.Taut.Lr.Main
+import GroupApproximation.Taut.Lr.Harmonic
 import GroupApproximation.Taut.Lr.Moving
 import GroupApproximation.Taut.Lr.Range
 
@@ -9,28 +11,30 @@ set_option linter.unusedSectionVars false
 /-!
 # Fixed points of lattices in `Sp(n,1)` on `L ^ r`, for all actions that preserve a measure
 
-Let `Γ` be a torsion-free cocompact lattice in `Sp(n,1)`, `2 ≤ n`, that acts on a space `X` and
-preserves a measure. Let `Γ` act by affine isometries on `L ^ r` of `X` with values in a Hilbert
-space, such that the linear part moves the norms of the values by the action on `X`. If
-`2 < r < rStar n`, there is a fixed point (`exists_fixed_point_Lr`). Here
+Let `Γ` be a discrete subgroup of `Sp(n,1)`, `2 ≤ n`, with compact quotient. Let it act on a space
+`X` and preserve a measure, and let it act by affine isometries on `L ^ r` of `X` with values in a
+Hilbert space, such that the linear part moves the norms of the values by the action on `X`. If
+`2 < r < rStar n`, there is a fixed point (`exists_fixed_point_of_cocompact`). The group `Γ` may
+have torsion. For torsion-free cocompact lattices this is `exists_fixed_point_Lr`. Here
 
   `rStar n = 2 + 2 ((4 n - 1) (n + 1) + (2 n + 1) √((n + 1) (5 n + 1))) / (n + 2)²`.
 
 For `n = 2` this number is `(37 + 5 √33) / 8`, about `8.2`, for `n = 3` it is `10`, and for large
 `n` it tends to `10 + 4 √5`, about `18.9`.
 
-This is not every action by isometries: those that also rescale the measure are not covered. So this
-file says nothing about the critical exponent for all isometric actions on `L ^ p`. The step from
-those to actions like these is a theorem of A. Marrakchi and M. de la Salle (arXiv:2001.02490) and
-is not in Lean.
+This is not every action by isometries: those that also rescale the measure are not covered here.
+The step from those to actions like these is a theorem of A. Marrakchi and M. de la Salle
+(arXiv:2001.02490). It is carried out in the folder `Taut/Isometries`, and the result for all
+isometric actions of these lattices is in `Taut/Isometries/Lattices.lean`.
 
-The theorem `exists_fixed_point` has the same conclusion if there is no invariant set of finite
-positive measure. In general there are invariant vectors in `L ^ r`. But the cocycle has its values
-in the closed subspace `moving` without invariant vectors, and there property (T) makes averages
-contract (`exists_contraction_rpow`). So there is an equivariant harmonic function with values in
-the subspace, and the rest of the proof does not change. The use of the subspace is due to U. Bader,
-A. Furman, T. Gelander and N. Monod (2007). For the credit of the other steps, to N. Mok, P. Pansu
-and K. Uhlenbeck, see the file `Main`.
+The cocycle has its values in the closed subspace `moving` of `L ^ r` without invariant vectors, and
+there property (T) makes averages contract (`exists_contraction_rpow`). So there is an equivariant
+function `u` on `Sp(n,1)` with values in the subspace that is equal to its averages over a function
+of the distance, and it is harmonic (`exists_harmonic`). By the file `Harmonic` it is constant, and
+its value is a fixed point. The use of the subspace is due to U. Bader, A. Furman, T. Gelander and
+N. Monod (2007). For semisimple groups the harmonic function was found in this way by K. Boucher and
+G. Grützner (arXiv:2601.06322). For the credit of the other steps, to N. Mok, P. Pansu and
+K. Uhlenbeck, see the file `Harmonic`.
 -/
 
 open MeasureTheory Topology
@@ -84,17 +88,19 @@ theorem exists_harmonic {n : ℕ} [MeasurableSpace (hypGroup ℍ[ℝ] n)] [Borel
   have h4 := mul_pos (sub_pos.2 hc1) (not_le.1 h3)
   linarith
 
-/-- **Lattices in `Sp(n,1)` have fixed points on `L ^ r`.** Let `Γ` be a torsion-free cocompact
-lattice in `Sp(n,1)`, `2 ≤ n`, that preserves a measure `m` on `X`. Let `π` be a linear action of
-`Γ` by isometries of `L ^ r` of `X` with values in a Hilbert space, with `‖π γ f x‖ = ‖f (γ⁻¹ x)‖`
-for almost every `x`. This is not every action by isometries: those that also rescale the measure
-are not covered. If `2 < r < rStar n`, every affine action `f ↦ π γ f + a γ` has a fixed
-point. The number `rStar n` is `(37 + 5 √33) / 8` for `n = 2` and `10` for `n = 3`. -/
-theorem exists_fixed_point_Lr {n : ℕ} (hn : 2 ≤ n) {Γ : Subgroup (hypGroup ℍ[ℝ] n)}
-    (hΓ : IsUniformLattice Γ) {X : Type} [MeasurableSpace X] {m : Measure X} [MulAction Γ X]
-    [MeasurableConstSMul Γ X] [SMulInvariantMeasure Γ X m] {H : Type}
-    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] {r : ℝ} (hr : 2 < r)
-    (hrn : r < rStar n) [Fact (1 ≤ ENNReal.ofReal r)]
+/-- **Cocompact lattices in `Sp(n,1)` have fixed points on `L ^ r`.** Let `Γ` be a discrete
+subgroup of `Sp(n,1)`, `2 ≤ n`, with compact quotient, that preserves a measure `m` on `X`. It may
+have torsion. Let `π` be a linear action of `Γ` by isometries of `L ^ r` of `X` with values in a
+Hilbert space, with `‖π γ f x‖ = ‖f (γ⁻¹ x)‖` for almost every `x`. This is not every action by
+isometries: those that also rescale the measure are not covered. If `2 < r < rStar n`, every affine
+action `f ↦ π γ f + a γ` has a fixed point. The number `rStar n` is `(37 + 5 √33) / 8` for `n = 2`
+and `10` for `n = 3`. -/
+theorem exists_fixed_point_of_cocompact {n : ℕ} (hn : 2 ≤ n) {Γ : Subgroup (hypGroup ℍ[ℝ] n)}
+    (hd : DiscreteTopology Γ)
+    (hco : ∃ K : Set (hypGroup ℍ[ℝ] n), IsCompact K ∧ ∀ g, ∃ γ ∈ Γ, γ * g ∈ K) {X : Type}
+    [MeasurableSpace X] {m : Measure X} [MulAction Γ X] [MeasurableConstSMul Γ X]
+    [SMulInvariantMeasure Γ X m] {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H] {r : ℝ} (hr : 2 < r) (hrn : r < rStar n) [Fact (1 ≤ ENNReal.ofReal r)]
     (π : Γ →* (Lp H (ENNReal.ofReal r) m ≃ₗᵢ[ℝ] Lp H (ENNReal.ofReal r) m))
     (hπ : ∀ γ f, ∀ᵐ x ∂m, ‖π γ f x‖ = ‖f (γ⁻¹ • x)‖) (a : Γ → Lp H (ENNReal.ofReal r) m)
     (ha : ∀ γ δ, a (γ * δ) = π γ (a δ) + a γ) :
@@ -106,15 +112,16 @@ theorem exists_fixed_point_Lr {n : ℕ} (hn : 2 ≤ n) {Γ : Subgroup (hypGroup 
   letI : MeasurableSpace (hypGroup ℍ[ℝ] n) := borel _
   haveI : BorelSpace (hypGroup ℍ[ℝ] n) := ⟨rfl⟩
   obtain ⟨μ, hμ⟩ : ∃ μ : Measure (hypGroup ℍ[ℝ] n), μ.IsHaarMeasure := ⟨Measure.haar, inferInstance⟩
-  haveI := isMulRightInvariant_of_isUniformLattice μ hΓ
-  haveI := hΓ.discrete
+  obtain ⟨Δ, hΔ⟩ := existsUniformLattice_quaternion n
+  haveI := isMulRightInvariant_of_isUniformLattice μ hΔ
+  haveI := hd
   haveI : Countable Γ := TopologicalSpace.separableSpace_iff_countable.1 inferInstance
   obtain ⟨D₀, hD₀, hD, hDu⟩ :=
-    fundamentalDomainOfUniform Γ (hypGroup ℍ[ℝ] n) (isUniformAction_group hΓ)
+    fundamentalDomainOfUniform Γ (hypGroup ℍ[ℝ] n) (isUniformAction_of_cocompact hd hco)
   obtain ⟨D, rfl⟩ : ∃ D : Domain μ Γ, D.carrier = D₀ :=
     ⟨⟨D₀, hD₀, ((measure_mono subset_closure).trans_lt hD.measure_lt_top).ne, hDu⟩, rfl⟩
   -- a density that contracts on the subspace
-  have hT := hasKazhdanPropertyT_of_isUniformLattice hn hΓ
+  have hT := hasKazhdanPropertyT_lattice hn μ (isLattice_of_cocompact μ hd hco)
   obtain ⟨Q, ε, hQ⟩ := hT
   obtain ⟨ε', hε', hmov⟩ := exists_moved_of_mem π hπ hs0.le hQ
   obtain ⟨K, hK, hcon⟩ := exists_contraction_rpow.{0, 0} (μ := μ) Q D hD
@@ -126,7 +133,7 @@ theorem exists_fixed_point_Lr {n : ℕ} (hn : 2 ≤ n) {Γ : Subgroup (hypGroup 
   have hM : IsConvexNorm (moving π hs0.le) (s + 2) := fun x y => isConvexNorm_Lp hr.le x.1 y.1
   have ham := cocycle_mem_moving ⟨Q, ε, hQ⟩ π hπ hs0.le ha
   -- the harmonic function
-  obtain ⟨v, hv, hvi, hvP, hvS⟩ := exists_harmonic (μ := μ) hΓ.discrete D hD
+  obtain ⟨v, hv, hvi, hvP, hvS⟩ := exists_harmonic (μ := μ) hd D hD
     (π := onMoving π hπ hs0.le) (a := fun γ => ⟨a γ, ham γ⟩) (fun γ δ => Subtype.ext (ha γ δ)) hb
     h0 h1 hr1 hc1 fun u hu hi => hc _ (onMoving π hπ hs0.le) hM hmov u hu hi
   obtain ⟨u, hu⟩ : ∃ u : hypGroup ℍ[ℝ] n → Lp H (ENNReal.ofReal (s + 2)) m, ∀ g, u g = v g :=
@@ -152,5 +159,25 @@ theorem exists_fixed_point_Lr {n : ℕ} (hn : 2 ≤ n) {Γ : Subgroup (hypGroup 
   refine ⟨u 1, fun γ => ?_⟩
   rw [← hui γ 1]
   exact hconst _
+
+/-- **Lattices in `Sp(n,1)` have fixed points on `L ^ r`.** Let `Γ` be a torsion-free cocompact
+lattice in `Sp(n,1)`, `2 ≤ n`, that preserves a measure `m` on `X`. Let `π` be a linear action of
+`Γ` by isometries of `L ^ r` of `X` with values in a Hilbert space, with `‖π γ f x‖ = ‖f (γ⁻¹ x)‖`
+for almost every `x`. This is not every action by isometries: those that also rescale the measure
+are not covered. If `2 < r < rStar n`, every affine action `f ↦ π γ f + a γ` has a fixed
+point. The number `rStar n` is `(37 + 5 √33) / 8` for `n = 2` and `10` for `n = 3`. -/
+theorem exists_fixed_point_Lr {n : ℕ} (hn : 2 ≤ n) {Γ : Subgroup (hypGroup ℍ[ℝ] n)}
+    (hΓ : IsUniformLattice Γ) {X : Type} [MeasurableSpace X] {m : Measure X} [MulAction Γ X]
+    [MeasurableConstSMul Γ X] [SMulInvariantMeasure Γ X m] {H : Type}
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] {r : ℝ} (hr : 2 < r)
+    (hrn : r < rStar n) [Fact (1 ≤ ENNReal.ofReal r)]
+    (π : Γ →* (Lp H (ENNReal.ofReal r) m ≃ₗᵢ[ℝ] Lp H (ENNReal.ofReal r) m))
+    (hπ : ∀ γ f, ∀ᵐ x ∂m, ‖π γ f x‖ = ‖f (γ⁻¹ • x)‖) (a : Γ → Lp H (ENNReal.ofReal r) m)
+    (ha : ∀ γ δ, a (γ * δ) = π γ (a δ) + a γ) :
+    ∃ f : Lp H (ENNReal.ofReal r) m, ∀ γ, π γ f + a γ = f := by
+  obtain ⟨K, hK, hcov⟩ := (isUniformAction_group hΓ).cocompact
+  exact exists_fixed_point_of_cocompact hn hΓ.discrete ⟨K, hK, fun g => by
+    obtain ⟨γ, h⟩ := hcov g
+    exact ⟨γ, γ.2, h⟩⟩ hr hrn π hπ a ha
 
 end GroupApproximation.Taut.Lr

@@ -1,0 +1,4 @@
+# taut-cusp-plane, 2026-12-19T01:03Z: Fixed points on L^r for all lattices of the Cayley hyperbolic plane
+GroupApproximation.Taut.Cusp.Fixed GroupApproximation.Taut.Cusp.fixedPointsLr_of_frame
+GroupApproximation.Taut.Cusp.Quaternionic GroupApproximation.Taut.Cusp.quaternionicStatement
+GroupApproximation.Taut.Cusp.CayleyPlane GroupApproximation.Taut.Cusp.planeStatement

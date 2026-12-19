@@ -1,4 +1,4 @@
-import GroupApproximation.Taut.Lr.Contract
+import GroupApproximation.Taut.Lr.Overlap
 import GroupApproximation.Taut.Lr.Power
 import GroupApproximation.Taut.Lr.Weight
 import Mathlib.Analysis.MeanInequalitiesPow
@@ -18,9 +18,15 @@ space (`isConvexNorm_Lp`). Suppose that some element of a fixed finite set moves
 by at least `ε ‖x‖`. Then the average over a density `p` of an equivariant function `Φ : G → E` is
 shorter than `Φ`, by a factor that depends only on `p`, `ε` and `r` (`exists_contraction_rpow`).
 
-The proof is the one of `exists_contraction`, with `∫ p k ‖Φ (g k) - Ψ g‖ ^ r` as the variance of
-the average `Ψ g`. The inequality above bounds it by a multiple of
-`∫ p k ‖Φ (g k)‖ ^ r - ‖Ψ g‖ ^ r`.
+The reason is as follows. Let `Ψ` be the average and `V g = ∫ p k ‖Φ (g k) - Ψ g‖ ^ r` (`spread`).
+The inequality above bounds `V g` by a multiple of `∫ p k ‖Φ (g k)‖ ^ r - ‖Ψ g‖ ^ r` (`spread_le`).
+The averages at `g` and at `γ g` use the same values of `Φ` with different weights, so their
+distance is at most a constant times the root of order `r` of `V g`, as long as the weights overlap.
+But `Ψ (γ g)` is the image of `Ψ g` under `γ`, and some `γ` of the finite set moves `Ψ g` by at
+least `ε ‖Ψ g‖`.
+
+That such a gap makes averages contract on uniformly convex spaces is due to C. Druţu and P. Nowak
+(J. reine angew. Math. 754, 2019), for averages over the group that acts.
 -/
 
 open MeasureTheory Topology
@@ -117,9 +123,6 @@ def spread (μ : Measure G) (r : ℝ) (p : G → ℝ) (Φ : G → E) (g : G) : �
 theorem continuous_dist_rpow (hr : 0 ≤ r) (hΦ : Continuous Φ) (g : G) (a : E) :
     Continuous fun k => ‖Φ (g * k) - a‖ ^ r :=
   ((hΦ.comp (continuous_const_mul g)).sub continuous_const).norm.rpow_const fun _ => Or.inr hr
-
-theorem spread_nonneg (h0 : ∀ g, 0 ≤ p g) (g : G) : 0 ≤ spread μ r p Φ g :=
-  integral_nonneg fun k => mul_nonneg (h0 k) (Real.rpow_nonneg (norm_nonneg _) _)
 
 theorem spread_le [CompleteSpace E] (hE : IsConvexNorm E r) (hp : Continuous p)
     (hc : HasCompactSupport p) (h0 : ∀ g, 0 ≤ p g) (hp1 : ∫ k, p k ∂μ = 1) (hr : 1 ≤ r)

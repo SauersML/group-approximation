@@ -464,8 +464,9 @@ theorem sum_inner_self (u : Fin n → Fin 4 → F) :
     ∑ j, ∑ m, ⟪u j m, u j m⟫ = ∑ j, ∑ m, ‖u j m‖ ^ 2 :=
   Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => real_inner_self_eq_norm_sq _
 
-theorem hessProd_eq (q : ℍ[ℝ]) (h : Bil n F) : hessProd q h = ⟪vec h, vec (turn q h)⟫ :=
-  (inner_vec _ _).symm
+theorem hessProd_eq (q : ℍ[ℝ]) (h : Bil n F) : hessProd q h = ⟪vec h, vec (turn q h)⟫ := by
+  rw [inner_vec]
+  simp only [hessProd, rotSelf, turn_apply]
 
 theorem turn_one (h : Bil n F) : turn 1 h = h :=
   bil_ext fun i j y z => by rw [turn_apply, mul_one, mul_one]

@@ -1,0 +1,2 @@
+# keq-far, 2026-12-19T01:03Z: K-exclusion with jumps in both directions: far places are nearly independent
+GroupApproximation.KExclusion.Equilibrium.TwoWay.Far GroupApproximation.KExclusion.Equilibrium.TwoWay.record_congr GroupApproximation.KExclusion.Equilibrium.TwoWay.rowAfter_congr GroupApproximation.KExclusion.Equilibrium.TwoWay.far

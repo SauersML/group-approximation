@@ -12,14 +12,16 @@ on for `n` units of time, to any place.
 * `flat_congr`, `price_congr_early`: the flat end depends only on the clocks after its start, prices
   only on the clocks before their end.  So the two are independent.
 * `flat_shift`: all places and all units of time are alike.
-* `best_of_exchange`: best ways from two starts keep their order.
-* `HeightsArePrices.shortWays`: if the increments of `flat` have the size of a random walk, in all
-  moments (`FlatMoments`), then a best way doesn't go farther than a constant times `R` in `R` units
-  of time, up to a probability smaller than every power of `R`.
+* `best_of_exchange`: best ways from two starts keep their order, if two ways that keep the order
+  never cost more than two that change it.  This holds for almost all clocks (`Price/Monge`).
+* `HeightsArePrices.shortWays`: if the increments of `flat` have at most the size of a random walk,
+  in all moments (`FlatMoments`, proved in `Price/FlatEnd`), then a best way doesn't go farther than
+  a constant times `R` in `R` units of time, up to a probability smaller than every power of `R`.
 
 *Proof of the last point.*  A way to the place `y` pays at least a constant times `|y - x|` for its
-steps.  To wait at `x` for `R` units of time costs hardly more than `R`.  So a far place `y` is good
-only if the flat end is much cheaper from `y` than from `x`, by a constant times `|y - x|`.
+steps.  To wait at `x` for `R` units of time costs less than `2 * R`, up to a small probability.  So
+a far place `y` is good only if the flat end is much cheaper from `y` than from `x`, by a constant
+times `|y - x|`.
 
 That heights of growth rules are least prices of ways is due to T. Seppäläinen (Ann. Probab. 27
 (1999), 361-415).
@@ -158,9 +160,9 @@ theorem flat_shift (K p : ℝ) (ω : Blocks) (u : ℤ) (k m n : ℕ) (x : ℤ) :
     flat K p (shift u k ω) m n x = flat K p ω (m + k) n (x + u) :=
   (Equiv.addRight u).iInf_congr fun y ↦ (price_shift_univ (K - p) p ω u k m n x y).symm
 
-/-- **Best ways keep their order.**  Let `x ≤ x'` and `y ≤ y'`.  If a best way from `x` is at `y'`
-and a best way from `x'` is at `y`, then a best way from `x` is at `y` and a best way from `x'` is
-at `y'`. -/
+/-- **Best ways keep their order,** if two ways that keep the order never cost more than two that
+change it (`h`).  Let `x ≤ x'` and `y ≤ y'`.  If a best way from `x` is at `y'` and a best way from
+`x'` is at `y`, then a best way from `x` is at `y` and a best way from `x'` is at `y'`. -/
 theorem best_of_exchange (hp : 0 < p) (hpK : p < K) (h : ∀ (m n : ℕ) (x x' y y' : ℤ),
       x ≤ x' → y ≤ y' → price (K - p) p Set.univ ω m n x y + price (K - p) p Set.univ ω m n x' y' ≤
         price (K - p) p Set.univ ω m n x y' + price (K - p) p Set.univ ω m n x' y)
@@ -251,8 +253,8 @@ theorem measure_abs_ge_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X
 
 /-! ### Short ways -/
 
-/-- **The increments of the flat end have the size of a random walk,** in all moments, uniformly in
-the time. -/
+/-- **The increments of the flat end have at most the size of a random walk,** in all moments,
+uniformly in the time. -/
 def FlatMoments (K p : ℝ) : Prop :=
   ∀ q : ℕ, ∃ C : ℝ, ∀ (m n : ℕ) (x y : ℤ),
     ∫⁻ ω, ENNReal.ofReal (|flat K p ω m n x - flat K p ω m n y| ^ q) ∂blockLaw ≤
@@ -299,7 +301,8 @@ theorem FlatMoments.far_le (hM : FlatMoments K p) {η : ℝ} (hη : 0 < η) (A :
   rw [hD, h6, div_div, ← mul_assoc]
   exact mul_div_mul_right _ _ h4
 
-/-- To wait for `R` units of time costs hardly more than `R`. -/
+/-- To wait for `R` units of time costs less than `2 * R`, up to a probability smaller than every
+power of `R`. -/
 theorem HeightsArePrices.wait_le (H : HeightsArePrices K p) (hp : 0 < p) (hpK : p < K) (A : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (R : ℕ) (x : ℤ), 1 ≤ R →
       blockLaw.real {ω | 2 * (R : ℝ) ≤ price (K - p) p Set.univ ω 0 R x x} ≤ C / (R : ℝ) ^ A := by
@@ -325,7 +328,8 @@ theorem HeightsArePrices.wait_le (H : HeightsArePrices K p) (hp : 0 < p) (hpK : 
     rw [div_pow, div_div, div_le_iff₀ (by positivity)] at h4
     linarith
 
-/-- **Best ways are short,** if the increments of the flat end have the size of a random walk. -/
+/-- **Best ways are short,** if the increments of the flat end have at most the size of a random
+walk. -/
 theorem HeightsArePrices.shortWays (H : HeightsArePrices K p) (hp : 0 < p) (hpK : p < K)
     (hM : FlatMoments K p) : ShortWays K p := by
   obtain ⟨d, hd⟩ : ∃ d, d = min (K - p) p := ⟨_, rfl⟩

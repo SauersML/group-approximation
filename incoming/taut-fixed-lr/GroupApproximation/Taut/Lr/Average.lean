@@ -75,21 +75,6 @@ theorem conv_affine [CompleteSpace E] (hf : Continuous f) (hc : HasCompactSuppor
       rw [h, smul_add])
   rw [h5, integral_add h2 h3, h4, integral_smul_const]
 
-theorem norm_conv_le (hf : Continuous f) (hc : HasCompactSupport f) {C : ℝ}
-    (hC : ∀ g, ‖u g‖ ≤ C) (g : G) : ‖conv μ f u g‖ ≤ (∫ k, |f k| ∂μ) * C := by
-  have h1 : Integrable (fun k => |f k| * C) μ :=
-    (hf.integrable_of_hasCompactSupport hc).abs.mul_const C
-  refine (norm_integral_le_of_norm_le h1 (ae_of_all _ fun k => ?_)).trans
-    (integral_mul_const C _).le
-  rw [norm_smul, Real.norm_eq_abs]
-  exact mul_le_mul_of_nonneg_left (hC _) (abs_nonneg _)
-
-theorem conv_sub (hf : Continuous f) (hc : HasCompactSupport f) {v : G → E} (hu : Continuous u)
-    (hv : Continuous v) (g : G) :
-    conv μ f (fun x => u x - v x) g = conv μ f u g - conv μ f v g := by
-  rw [conv, conv, conv, ← integral_sub (integrable_conv hf hc hu g) (integrable_conv hf hc hv g)]
-  exact integral_congr_ae (ae_of_all _ fun k => smul_sub _ _ _)
-
 /-! ### Functions that are invariant under a cocompact subgroup -/
 
 variable {Γ : Subgroup G} (D : Domain μ Γ)

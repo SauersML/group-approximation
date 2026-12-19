@@ -1,2 +1,2 @@
-# kcount, 2026-12-18T09:11Z: K-exclusion: last contacts are few
-GroupApproximation.KExclusion.Price.CountContacts
+# kcount, 2026-12-19T01:03Z: K-exclusion, a step towards a flux without corners: contacts are few, if a contact is nearly a last contact
+GroupApproximation.KExclusion.Price.CountContacts GroupApproximation.KExclusion.Price.card_lastWith_le GroupApproximation.KExclusion.Price.sum_lintegral_contact_le GroupApproximation.KExclusion.Price.NearlyLast.fewContacts

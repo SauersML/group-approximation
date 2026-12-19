@@ -1,0 +1,7 @@
+# keq-measure, 2026-12-19T01:03Z: Laws of random rows that a motion and the shift keep
+GroupApproximation.KExclusion.Equilibrium.Rows GroupApproximation.KExclusion.Equilibrium.real_prod_eq_integral GroupApproximation.KExclusion.Equilibrium.continuous_shift GroupApproximation.KExclusion.Equilibrium.measurable_shift
+GroupApproximation.KExclusion.Equilibrium.Motion GroupApproximation.KExclusion.Equilibrium.Motion.exists_still
+GroupApproximation.KExclusion.Equilibrium.Start GroupApproximation.KExclusion.Equilibrium.exists_even_start
+GroupApproximation.KExclusion.Equilibrium.Equal GroupApproximation.KExclusion.Equilibrium.ae_eq_of_ordered
+GroupApproximation.KExclusion.Equilibrium.Ergodic GroupApproximation.KExclusion.Equilibrium.ergodic_of_far_of_meet
+GroupApproximation.KExclusion.Equilibrium.Means GroupApproximation.KExclusion.Equilibrium.exists_forall_integral_abs_sum_sub_le

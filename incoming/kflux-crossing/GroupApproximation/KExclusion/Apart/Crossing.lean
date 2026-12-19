@@ -14,13 +14,15 @@ at the time `k`, and there is one also if the clocks in a region around `z` are 
 * `exists_crosses`: a best way from `0` is at `q₁` and a best way from `l` is at `q₂`, at the time
   `k`.  For all handicaps `c` in an interval of the length one there is a border `β` between `q₁`
   and `q₂`, and to go from there at once to `z` and on from `z` is nearly best (`Crosses`).
-* `Crosses.contactAt`: let the clocks change in a region between the times `k` and `k + m`.  If the
-  old clocks of the region ring at most `M` times and the new clock of `z` rings at most `M'` times,
-  then the way over the border costs, with the new clocks, at most `M + M'` more than that.
+* `Crosses.contactAt`: let the clocks change in a region between the times `k` and `k + m`.  If at
+  each place of the region the old clock rings at most `M` times, and at `z` the new clock rings at
+  most `M'` times, then the way over the border costs, with the new clocks, at most `M + M'` more
+  than that.
 
-*Why there is a border.*  The first family would be at `q₂` later than the second one, and the
-second one at `q₁` later than the first, since they have not met.  So the difference `D` of the two
-prices is below the difference `c'` of the two best prices at `q₁`, and above it at `q₂`.  It is
+*Why there is a border.*  Measure each family against its own best price.  At `q₂` the first family
+is dearer than the second one, and at `q₁` the second one is dearer than the first, since they have
+not met.  So the difference `D` of the two prices at the time `k` is below the difference `c'` of
+the two best prices at `q₁`, and above it at `q₂`.  It is
 monotone, and its values differ by whole numbers.  So the interval from `D q₁` to `D q₂` contains an
 interval of the length one with `c'` in it or at its end.
 

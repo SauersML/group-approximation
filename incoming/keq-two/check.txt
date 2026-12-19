@@ -1,0 +1,4 @@
+# keq-two, 2026-12-19T01:03Z: K-exclusion with jumps in both directions: the statement on equilibria, and two rows with the same rings
+GroupApproximation.KExclusion.Equilibrium.TwoWay.Statement GroupApproximation.KExclusion.Equilibrium.TwoWay.Statement
+GroupApproximation.KExclusion.Equilibrium.TwoWay.Rings GroupApproximation.KExclusion.Equilibrium.TwoWay.gap_hop_le GroupApproximation.KExclusion.Equilibrium.TwoWay.Calm.ordered
+GroupApproximation.KExclusion.Equilibrium.TwoWay.Order GroupApproximation.KExclusion.Equilibrium.TwoWay.integral_hops GroupApproximation.KExclusion.Equilibrium.TwoWay.ae_hopLoss GroupApproximation.KExclusion.Equilibrium.TwoWay.ae_ordered
