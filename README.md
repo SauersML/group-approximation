@@ -179,6 +179,7 @@
 - **Can two reflected Brownian motions in a bounded domain stay apart for ever, looking ahead?** (Bramson, Burdzy and Kendall, 2013) [Yes, if it is Lipschitz, d ≥ 2](research/every-lipschitz-domain-has-look-ahead-shy-couplings.md).
 - **In a scale-invariant road network, do merging infinite routes force one common exit?** (Aldous, 2012) [No](research/merging-routes-do-not-force-a-common-exit.md).
 - **Can two reflected Brownian motions stay apart forever in a disc with an off-centre hole?** (Benjamini, Burdzy and Chen, 2007) [No](research/convex-ring-has-a-shy-coupling-only-if-it-can-be-rotated.md).
+- **Can three Fleming–Viot particles die infinitely often in finite time in a plane polygon?** (Burdzy's list, Problem 6) [No, if every corner has at least 15°](research/fleming-viot-three-particles-corners-from-15-degrees.md).
 - **Does the longest route from a point in a scale-invariant road network have finite mean?** (Aldous, 2012) [Not always](research/six-answers-on-scale-invariant-road-networks.md).
 - **Is the scale-invariant road network on k random points of length about ℓk?** (Aldous, 2012) [Not always, up to k^(5/2−δ)](research/six-answers-on-scale-invariant-road-networks.md).
 - **If routes between small discs agree in the middle, do they share one gate?** (Aldous, 2012) [Not always](research/six-answers-on-scale-invariant-road-networks.md).
