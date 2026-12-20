@@ -22,7 +22,7 @@ distinct_from:
 
 **Theorem.** If (C) holds for `α`, then for every start the three particles almost surely do not all tend to the tip, neither at a finite time nor as time goes to infinity.
 
-**In a polygon** without slits, three particles almost surely do not break down if (C) holds for the opening of each corner. (By `fleming-viot-breakdown-only-at-one-corner` a breakdown would have to happen at one corner.)
+**In a polygon** that is a Lipschitz domain, so without slits and with a boundary that does not touch itself, three particles almost surely do not break down if (C) holds for the opening of each corner. (By `fleming-viot-breakdown-only-at-one-corner` a breakdown would have to happen at one corner.)
 
 The proof is the page `fleming-viot-three-particles-one-concave-function-proof`.
 
@@ -45,11 +45,11 @@ So this page excludes no corner by itself.
 
 **Which corners were settled for three particles.**
 
-* Between 135 and 225 degrees: Theorem 5.1 of [arXiv:0905.1999](https://arxiv.org/abs/0905.1999). That it says this in the plane is our calculation, see `fleming-viot-particles-in-plane-lipschitz-domains`.
+* All corners between 135 and 225 degrees: Theorem 5.1 of [arXiv:0905.1999](https://arxiv.org/abs/0905.1999). That it says this in the plane is our calculation, see `fleming-viot-particles-in-plane-lipschitz-domains`.
 * Between 90 and 270 degrees: this is what the theorems of I. Grigorescu and M. Kang, [Probability Theory and Related Fields 153 (2012), 333-361](https://link.springer.com/article/10.1007/s00440-011-0347-6), state for Lipschitz constants below 1. We do not use them.
 * Narrow enough, without a value for the angle: `fleming-viot-three-particles-avoid-narrow-corners`.
 
-For the openings between the narrow ones and 90 degrees we found no earlier answer. There the theorem on this page could settle new corners. Reflex corners of 225 degrees or more are not covered by the statement of Theorem 5.1. An argument for them is not written up here yet. We also found nothing on whether the chance to win is a concave function of the own starting place.
+For the openings between the narrow ones and 90 degrees we found no earlier answer. The openings from 15 to 135 degrees are settled in another way, with a computer: `fleming-viot-three-particles-corners-from-15-degrees`. So the theorem on this page could settle new corners only between the narrow ones and 15 degrees. Reflex corners of 225 degrees or more are not covered by the statement of Theorem 5.1. Its proof, applied to an infinite wedge, covers them too, see `fleming-viot-three-particles-corners-from-15-degrees-proof`. We also found nothing on whether the chance to win is a concave function of the own starting place.
 
 ## What is not shown
 

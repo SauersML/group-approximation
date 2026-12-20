@@ -1,0 +1,14 @@
+python-flint 0.9.0 numpy 2.5.5
+7445fefdabe73c0adbeb90eb45f7a1b51ca6ceb367c802ae9b594072e9a5596d  widec.c
+8920b33f9ea5c60d291bf9cf7ebb4631ec01f259f48ec16b33c9ccc2aa23360f  tables.py
+59e01b6c56d9ee9ccb66fc3f5d8c24c11531005054b4c524c9615d15187b1a27  run.py
+1 ranges to begin with
+table 84.875 ok, error < 3.11e-10, 37 s
+table 90.000 ok, error < 3.11e-10, 41 s
+PROVED  84.875 to 90.000, c a mu [0.0, 0.04658, 1.13167], 62 s: part W (both gaps <= 2.0e-04): 19 boxes, not proved 0, smallest accepted 9.39e-02; y far away: gain of F_T >= 0.2861 | part B: e 4.02e-04 m 3.57e-03; 1942 boxes, 1158 times F_T, not proved 0, smallest accepted 1.54e-04; 0.4 s | part A: l up to 35.24, 522128 boxes, 213852 times F_T, not proved 0, smallest accepted 1.03e-06; 60 s
+RANGES 84875-90000
+NOT PROVED []
+1 ranges, 140 s in all
+PROVED: the gain is positive in every state for all openings in [84.875, 90.000] degrees
+COMPLETE
+done

@@ -10,7 +10,7 @@ distinct_from:
   fleming-viot-enough-particles-never-break-down: "that page is about large numbers of particles; this page is about three"
 ---
 
-**In plain words.** Three particles wander at random in a flat room with straight walls. When one touches the wall it dies, and at the same moment one of the other two, chosen at random, splits in two. If infinitely many deaths happened in a finite time, all three would have to run into one corner together. **They never do that at a corner that is narrow enough.** How narrow, the proof does not say. Corners between 135 and 225 degrees were settled before. What is known or stated about other corners is on the page `fleming-viot-particles-in-plane-lipschitz-domains`. For the plane as a whole the question stays open.
+**In plain words.** Three particles wander at random in a flat room with straight walls. When one touches the wall it dies, and at the same moment one of the other two, chosen at random, splits in two. If infinitely many deaths happened in a finite time, all three would have to run into one corner together. **They never do that at a corner that is narrow enough.** How narrow, the proof does not say. Polygons whose corners all lie between 135 and 225 degrees were settled before. Corners of at least 15 degrees are excluded by `fleming-viot-three-particles-corners-from-15-degrees`. For the corners in between, and so for the plane as a whole, the question stays open; see `fleming-viot-particles-in-plane-lipschitz-domains`.
 
 ## The statement
 
@@ -18,7 +18,7 @@ distinct_from:
 
 **Theorem.** There is `α_0 > 0` such that for every `α < α_0` and every start of three particles, almost surely the three particles do not all tend to the tip, neither at a finite time nor as time goes to infinity.
 
-**In a polygon** without slits, three particles therefore almost surely do not break down at a corner of opening below `α_0`. (By `fleming-viot-breakdown-only-at-one-corner` a breakdown would have to happen at one corner.)
+**In a polygon** that is a Lipschitz domain, so without slits and with a boundary that does not touch itself, three particles therefore almost surely do not break down at a corner of opening below `α_0`. (By `fleming-viot-breakdown-only-at-one-corner` a breakdown would have to happen at one corner.)
 
 **For every number of particles** the proof reduces the question for narrow wedges to the sign of one number `S̄_N`, which belongs to `N` particles on an interval: if `S̄_N > 0`, the theorem holds for `N` particles, with an `α_0` that depends on `N`. For `N = 3` we show `S̄_3 > 0` with help of a computer, see below.
 
