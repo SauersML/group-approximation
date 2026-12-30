@@ -59,7 +59,7 @@
 - **Is there a quantitative Dye theorem?** (Delabie, Koivisto, Le Maître and Tessera, 2022) [No](research/no-quantitative-dye-theorem.md). [[Paper](papers/dye-rate/dye-rate.pdf)]
 - **Can conjugacy of measure-preserving actions of an infinite group be a Borel relation?** (Kechris, 2010) [Never](research/conjugacy-of-amenable-actions-is-not-borel.md).
 - **Does a co-induced action weakly contain the action it comes from?** (Kechris, 2012) [Not always](research/relative-rokhlin-lemma-fails-for-co-induced-actions.md). [[Lean](palomar-packages/burton-kechris-3-24)]
-- **Does positive naive entropy force finite stabilizers?** (Bowen, 2017) [Yes](research/positive-naive-entropy-forces-finite-stabilizers.md). [[Lean](palomar-packages/naive-entropy)]
+- **Does positive measure naive entropy force finite stabilizers?** (Bowen, 2017) [Yes; for topological naive entropy, no](research/positive-naive-entropy-forces-finite-stabilizers.md). [[Lean](palomar-packages/naive-entropy)]
 - **Is there one group that measurably contains all others?** (S. Thomas, 2026) [No](research/no-group-measurably-contains-every-fg-group.md).
 - **Does one integrability rate serve all pairs of free ergodic actions of an amenable group?** (Delabie, Koivisto, Le Maître and Tessera, 2020) [No, for every infinite finitely generated amenable group](research/no-quantitative-ornstein-weiss-theorem.md).
 - **Is a free action treeable if it weakly contains a free treeable action?** (Burton and Kechris, 2016) [Yes](research/treeability-goes-up-under-weak-containment.md). [[Lean](GroupApproximation/Treeable/GoesUp.lean)]
