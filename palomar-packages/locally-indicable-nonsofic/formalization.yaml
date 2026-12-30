@@ -14,11 +14,17 @@ project:
     nontrivial finitely generated subgroups has a homomorphism onto the integers. That groups can
     fail to be sofic at all was shown by OpenAI in August 2026; this work came after that
     breakthrough and builds on it, but the formal proof does not use OpenAI's group or theorem. The
-    second compared theorem is a general test. Suppose that a finitely generated group A lies in the
-    commutator subgroup of a group P, that A contains copies of P in every room of an infinite hotel
-    at once and in each single room, that an outer copy of A can be exchanged with A and carried into
-    the rooms, and that a switch commutes with A but is multiplied by a central element by one
-    element of the outer copy. If this central element is not 1, then the group is not hyperlinear.
+    second compared theorem is a general test. Let a group G have a finitely generated subgroup A, a
+    homomorphism from A into the commutator subgroup of a group P, and homomorphisms from P to A, one
+    for each room of an infinite hotel and one for all rooms, such that the relations called
+    FreeCopies in Lean and spelled out in the README hold. These maps need not be injective. The
+    relations are: the maps for different rooms have commuting images; the map for all rooms and
+    the map for one room differ by an element that commutes with the image of that room; A commutes
+    with its conjugate s^-1 A s by an element s whose square commutes with A; for each room an
+    element conjugates s^-1 a s to the image of a under that room's map, for every a in A, and
+    commutes with the images of A under the maps of the other rooms; and a switch commutes with A
+    and is multiplied by a central element by one element of s^-1 A s. If this central element is
+    not 1, then G is not hyperlinear.
     The group of the main theorem is built from a free group with six letters by an infinite wreath
     construction, two HNN extensions and a semidirect product. It is locally indicable by an argument
     with an action on a tree. Sofic and hyperlinear are the conditions of Theorems 3.5 and 3.6 of
