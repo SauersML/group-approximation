@@ -108,12 +108,16 @@ def IsHyperlinear (G : Type) [Group G] : Prop :=
 many rooms and of one more place outside it. A finitely generated group `A` works in the hotel, and
 a second copy of `A` works outside.
 
-* `A` lies in the commutator subgroup of a group `P`. For each `b` in `P`, the group `A` has an
-  element that does `b` in the room `k` only, and an element that does `b` in every room.
-* Conjugation by `swap` exchanges `A` and the copy outside; conjugation by `carry k` takes the copy
-  outside to the room `k`.
+* `incl` maps `A` into the commutator subgroup of a group `P`. There are homomorphisms
+  `copy k : P →* A`, one for each room `k`, and `everywhere : P →* A`, the map for all rooms. They
+  need not be injective: only the equations below tie them to the rooms.
+* Images of different rooms commute (H4), and `everywhere b * (copy k b)⁻¹` commutes with the image
+  of `copy k` (H4).
+* The copy outside, `swap⁻¹ * A * swap`, commutes with `A`, and `swap ^ 2` commutes with `A` (H1, H2).
+  Conjugation by `carry k` takes the copy outside of `a` to `copy k (incl a)`, and `carry k`
+  commutes with the images of `A` under `copy j` for the other rooms `j` (H3).
 * `switch` commutes with `A`. One element of the copy outside multiplies it by `central`, which
-  commutes with the whole group.
+  commutes with the whole group (H1, H2).
 
 The copies are free in the sense that they need no new elements: they lie in `A`. No free group is
 meant. -/
@@ -131,9 +135,9 @@ structure FreeCopies (G : Type) [Group G] where
   /-- the rooms -/
   Room : Type
   [infinite : Infinite Room]
-  /-- `copy k b` does `b` in the room `k` only -/
+  /-- the homomorphism of the room `k`; it need not be injective -/
   copy : Room → P →* A
-  /-- `everywhere b` does `b` in every room -/
+  /-- the homomorphism for all rooms; it need not be injective -/
   everywhere : P →* A
   /-- `swap⁻¹ * a * swap` is the copy of `a` outside -/
   swap : G
