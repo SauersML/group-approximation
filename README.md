@@ -44,6 +44,9 @@
 - **Do cities in the Aldous–Huang model grow at the predicted rates?** (Aldous and Huang, 2012) [Yes, above the predicted border](research/spatial-city-growth-has-the-predicted-phases.md).
 - **Can Fleming–Viot particles die infinitely often in finite time in a bounded Lipschitz domain?** (Burdzy's list, Problem 6) [Yes, with N ≥ 3, d ≥ 3](research/fleming-viot-particles-in-steep-lipschitz-domains.md).
 - **Is critical percolation in the plane universal?** (Langlands, Pouliot and Saint-Aubin, 1994; Beffara, 2007) [Yes for fair colours on periodic triangulations with box crossings](research/fair-coin-triangulations-have-cardys-formula.md).
+- **Is the flux of K-exclusion with jumps in one direction continuously differentiable and strictly concave?** (Seppäläinen, 2001) [Yes, for every K](papers/k-exclusion-flux/k-exclusion-flux.pdf), [with a Hölder continuous slope](research/k-exclusion-flux-has-a-hoelder-continuous-slope.md). [[Lean, strict concavity](https://github.com/SauersML/group-approximation/tree/palomar-packages/k-exclusion-flux)]
+- **Does the exclusion process have cutoff on expanders?** (Hermon, Kozma and Salez, 2026) [Yes, on random regular graphs, Ramanujan graphs and transitive expanders of bounded degree, at half the relaxation time times log N](research/exclusion-on-expanders-has-cutoff.md). [[Paper](papers/exclusion-expanders/exclusion-expanders.pdf)]
+- **Can particles whose forces prefer no direction form a crystal at positive temperature?** (Israel, 1975; Ruelle, 2020) [Yes, in every dimension d ≥ 2, for a summable many-body interaction of long range](papers/crystals/crystals.pdf); [the claim page](research/particles-that-like-mirror-images-form-a-crystal.md). Radial pair potentials stay open.
 
 **Rigidity and dynamics**
 
@@ -76,6 +79,7 @@
 - **Is every CAT(0) group virtually the group of a simple complex of finite groups?** (Haglund, 2008) [No](research/cat0-group-that-is-never-a-simple-complex-of-groups.md). [[Lean](palomar-packages/haglund-cat0-group)]
 - **Is the Σ¹-conjecture for Artin groups true?** [No](research/artin-sigma1-conjecture-fails-for-an-even-k4-artin-group.md). [[Lean](palomar-packages/sigma1-artin)]
 - **Do two quasi-homeomorphic ANRs have the same shape?** (Borsuk, 1975) [No](research/quasi-homeomorphic-anrs-of-different-homotopy-type.md).
+- **Can a smooth locally CAT(−1) manifold with sphere at infinity have no nonpositively curved Riemannian metric?** (Davis, Januszkiewicz and Lafont, 2012) [Yes, in every dimension n ≥ 4](research/smooth-cat-minus-one-n-manifolds-not-riemannian.md).
 
 **Infinite groups**
 
@@ -218,7 +222,6 @@
 - **Do reflections of Avramidi's 8-manifold ever give a negative Euler characteristic?** (Avramidi, 2015) [No](research/reflections-keep-l2-homology-above-the-middle.md).
 - **Does the construction of incubulable 3-pseudomanifold groups work with polyhedral metrics?** (Manning and Ruffoni, 2026) [Yes](research/cone-offs-piecewise-hyperbolic-cat-minus-one.md).
 - **Are the homology classes of ℓ¹-seminorm zero always spanned by rational classes?** (Löh, 2022) [No](research/bounded-classes-of-degree-three-not-rational.md).
-- **Can a smooth locally CAT(−1) manifold with sphere at infinity have no nonpositively curved Riemannian metric?** (Davis, Januszkiewicz and Lafont, 2012) [Yes, in every dimension n ≥ 4](research/smooth-cat-minus-one-n-manifolds-not-riemannian.md).
 - **Are the kernels of quantum representations modulo an ideal congruence subgroups?** (Detcherry, Godfard and Santharoubane, 2026) [Yes, for closed surfaces of genus at least 2](research/tqft-quotients-of-mcgs-are-congruence.md).
 - **Do quasi-isometries of nilpotent groups without Heisenberg factors coarsely keep the lower central cosets?** (Xie, 2013) [No, never if the group is nonabelian](research/nilpotent-qi-may-lose-fibres-logarithmically.md).
 - **Is every quasi-isometry of a quaternionic Heisenberg group near a generalized affine map?** (Xie, 2013) [No](research/nilpotent-qi-may-lose-fibres-logarithmically.md).
