@@ -14,6 +14,9 @@
 - **Do Brin's groups nV have property (T)?** (Zaremsky, 2023; Genevois, 2026; Sauer and Schesler, 2026) [Yes, for every n ≥ 2](research/brin-2v-has-kazhdan-t.md). [[Lean](palomar-packages/brin-nv-kazhdan)]
 - **Is every linear sofic group sofic?** (Arzhantseva and Păunescu, 2012) [No](research/linear-sofic-nonsofic-in-every-characteristic.md).
 - **Is every left-orderable or locally indicable group sofic?** (Jaikin-Zapirain and López-Álvarez, 2018; Kielak and Sun, 2024) [Not all](research/locally-indicable-group-that-is-not-hyperlinear.md). [[Lean](palomar-packages/locally-indicable-nonsofic)]
+- **Is every unimodular random graph that excludes a minor a limit of finite graphs?** (Solé-Pi, 2025) [Yes](research/unimodular-graphs-that-exclude-a-minor-are-limits.md).
+- **Is a connected unimodular Lie group sofic if its quotient by the radical is?** (Bowen and Burton, 2021) [No](research/connected-lie-group-that-is-not-sofic.md).
+- **Do extreme sofic embeddings exist for every sofic group?** (Păunescu, 2014) [No](research/sofic-group-without-extreme-sofic-embeddings.md).
 
 **Chance, physics and networks**
 
@@ -47,6 +50,7 @@
 - **Is the flux of K-exclusion with jumps in one direction continuously differentiable and strictly concave?** (Seppäläinen, 2001) [Yes, for every K](papers/k-exclusion-flux/k-exclusion-flux.pdf), [with a Hölder continuous slope](research/k-exclusion-flux-has-a-hoelder-continuous-slope.md). [[Lean, strict concavity](https://github.com/SauersML/group-approximation/tree/palomar-packages/k-exclusion-flux)]
 - **Does the exclusion process have cutoff on expanders?** (Hermon, Kozma and Salez, 2026) [Yes, on random regular graphs, Ramanujan graphs and transitive expanders of bounded degree, at half the relaxation time times log N](research/exclusion-on-expanders-has-cutoff.md). [[Paper](papers/exclusion-expanders/exclusion-expanders.pdf)]
 - **Can particles whose forces prefer no direction form a crystal at positive temperature?** (Israel, 1975; Ruelle, 2020) [Yes, in every dimension d ≥ 2, for a summable many-body interaction of long range](papers/crystals/crystals.pdf); [the claim page](research/particles-that-like-mirror-images-form-a-crystal.md). Radial pair potentials stay open.
+- **Which merger rates of neighbouring empires create an infinite empire?** (Aldous, Ong and Zhou, 2010) [Rates f(border) with ∫ dx/(x f(x)) finite](research/empires-percolate-iff-the-osgood-integral-is-finite.md).
 
 **Rigidity and dynamics**
 
@@ -66,6 +70,7 @@
 - **Is there one group that measurably contains all others?** (S. Thomas, 2026) [No](research/no-group-measurably-contains-every-fg-group.md).
 - **Does one integrability rate serve all pairs of free ergodic actions of an amenable group?** (Delabie, Koivisto, Le Maître and Tessera, 2020) [No, for every infinite finitely generated amenable group](research/no-quantitative-ornstein-weiss-theorem.md).
 - **Is a free action treeable if it weakly contains a free treeable action?** (Burton and Kechris, 2016) [Yes](research/treeability-goes-up-under-weak-containment.md). [[Lean](GroupApproximation/Treeable/GoesUp.lean)]
+- **Is every Borel action of the lamplighter group Z/2 ≀ Z hyperfinite?** (Grebík, Marks, Rozhoň and Shinko, 2026) [Yes, also for Z/2 ≀ Z^d](research/locally-finite-by-nilpotent-borel-actions-hyperfinite.md).
 
 **Shapes and spaces**
 
@@ -125,7 +130,6 @@
 - **Is every flexibly permutation-stable group permutation-stable?** (Lubotzky, Kourovka 21.85) [No](research/flexible-and-strict-permutation-stability-differ.md).
 - **Is an action of a free product sofic if its restrictions to the factors are?** (Gao, Kunnawalkam Elayavalli and Patchell, 2024) [Yes](research/free-products-of-sofic-actions-are-sofic.md).
 - **Is a group sofic if its unlabelled Cayley graph is a limit of finite graphs?** (Timár, 2011) [No](research/soficity-not-visible-in-unlabelled-cayley-graphs.md).
-- **Is every unimodular random graph that excludes a minor a limit of finite graphs?** (Solé-Pi, 2025) [Yes](research/unimodular-graphs-that-exclude-a-minor-are-limits.md).
 - **Is a group that is linear sofic in prime characteristic also linear sofic over Q?** (Stolz, 2013) [No](research/linear-soficity-depends-on-the-characteristic.md).
 - **Can a nonabelian simple group be approximated by finite solvable groups?** (Nikolov, Schneider and Thom, 2017) [Yes](research/simple-group-sofic-by-finite-p-groups.md).
 - **Is soficity of a monoid determined by its units and how they act from the right?** (Kambites, 2014) [No](research/soficity-of-monoids-depends-on-nonunit-products.md). [[Lean](palomar-packages/kambites-question-5-4)]
@@ -145,7 +149,6 @@
 - **Does matricial stability imply Hilbert–Schmidt stability?** (Eilers, Shulman and Sørensen, 2018) [No](research/matricial-stability-does-not-imply-hs-stability.md).
 - **Is there a stable group that is not polynomially stable?** (Becker, Lubotzky and Mosheiff, 2022) [Yes, BS(1,m) for every m ≥ 2](research/bs1m-is-stable-but-not-polynomially-stable.md).
 - **Is every finitely presented Sol-approximated group residually finite-solvable?** (Thom, 2018) [No](research/fp-nil-approximated-group-is-not-residually-finite.md).
-- **Is a connected unimodular Lie group sofic if its quotient by the radical is?** (Bowen and Burton, 2021) [No](research/connected-lie-group-that-is-not-sofic.md).
 - **Is the wreath product of a finite group with Z always locally stable?** (Bradford, 2022) [Yes](research/finite-group-wreath-z-is-locally-permutation-stable.md).
 - **Is there a sofic torsion-free Tarski monster?** (Ersoy, 2026) [Yes](research/sofic-torsion-free-tarski-monsters-exist.md).
 - **Can 1/4 in the definition of linear sofic groups be raised in positive characteristic?** (Arzhantseva and Cherix, 2020) [Up to 1/2, and no further](research/linear-sofic-approximations-regular-on-cyclic-subgroups.md).
@@ -158,7 +161,6 @@
 - **Is every exact group hyperlinear?** (Pestov, 2008) [No](research/exact-groups-need-not-be-hyperlinear.md).
 - **Are unrestricted wreath products of sofic groups sofic?** (Brude and Sasyk, 2020) [Not always](research/unrestricted-wreath-of-sofic-groups-can-be-nonsofic.md).
 - **Is every linear unimodular locally compact group sofic?** (Bowen and Burton, 2021) [No](research/irrational-clock-groups-are-not-sofic.md). [[Lean](palomar-packages/sofic-section-conjecture)]
-- **Do extreme sofic embeddings exist for every sofic group?** (Păunescu, 2014) [No](research/sofic-group-without-extreme-sofic-embeddings.md).
 - **Does a Krein–Milman theorem hold for sofic embeddings?** (Munteanu and Păunescu, 2021) [For F₂ yes, for SL₃(Z) no](research/extreme-sofic-embeddings-dense-or-closed.md).
 - **Has every sofic embedding at most countably many extreme cuts?** (Munteanu and Păunescu, 2026) [Yes](research/extreme-sofic-embeddings-dense-or-closed.md).
 - **Are sofic embeddings with conjugate amplifications conjugate?** (Munteanu and Păunescu, 2026) [Yes, for groups with property (T)](research/extreme-sofic-embeddings-dense-or-closed.md).
@@ -189,7 +191,6 @@
 - **If routes between small discs agree in the middle, do they share one gate?** (Aldous, 2012) [Not always](research/six-answers-on-scale-invariant-road-networks.md).
 - **If size counts at least twice as much as distance, does one city win?** (Aldous, 2007) [Yes](research/one-city-wins-when-size-beats-distance.md).
 - **Can two cities share the population for ever below β/α = 2/√3?** (Ferudun, 2026) [Yes, from 1.154 on](research/one-city-wins-when-size-beats-distance.md).
-- **Which merger rates of neighbouring empires create an infinite empire?** (Aldous, Ong and Zhou, 2010) [Rates f(border) with ∫ dx/(x f(x)) finite](research/empires-percolate-iff-the-osgood-integral-is-finite.md).
 - **Must all routes to infinity merge if each point of a scale-invariant network has only one?** (Aldous, 2012) [No](research/one-route-to-infinity-does-not-force-merging.md).
 - **How fast do reversible coagulation–fragmentation processes relax?** (Aldous, 2012) [In bounded time exactly below the condensation density](research/clusters-relax-fast-exactly-below-condensation.md).
 - **When is the spectral gap of a network known only from counts predictable?** (Aldous) [Exactly when no rarely seen edge matters](research/network-minimum-predictable-iff-no-rare-edge-matters.md).
@@ -205,7 +206,6 @@
 - **Is there a minimal subshift of finite type on Z^d that maps onto all others?** (Hochman, 2009) [No, in every dimension](research/no-universal-minimal-tiling-rule.md).
 - **Does every infinite group have a free ergodic action of positive Rokhlin entropy?** (Seward, 2015) [No](research/tester-host-has-zero-rokhlin-entropy.md).
 - **Is Rokhlin entropy of principal algebraic actions the logarithm of the Fuglede–Kadison determinant?** (Bowen, 2017) [Not over every group](research/tester-host-has-zero-rokhlin-entropy.md).
-- **Is every Borel action of the lamplighter group Z/2 ≀ Z hyperfinite?** (Grebík, Marks, Rozhoň and Shinko, 2026) [Yes, also for Z/2 ≀ Z^d](research/locally-finite-by-nilpotent-borel-actions-hyperfinite.md).
 - **For which φ is entropy an invariant of φ-integrable orbit equivalence?** (Carderi, Joseph, Le Maître and Tessera, 2022) [Exactly when log t = O(φ(t))](research/entropy-is-invariant-exactly-from-log-on.md).
 - **Is the full shift with p symbols indecomposable over groups other than Zᵈ?** (Meyerovitch, 2014) [Yes for RFRS groups, not for all](research/full-p-shift-over-rfrs-groups-is-direct-prime.md).
 - **Can a non-amenable group act faithfully with germs of subexponential growth and complexity?** (Nekrashevych, 2015) [Yes](research/slow-germ-groupoids-do-not-force-amenability.md).
