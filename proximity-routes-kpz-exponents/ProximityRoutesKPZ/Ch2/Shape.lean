@@ -18,6 +18,7 @@ when `l / k` is large and `k` is at most a small power of `l / k`.
 set_option autoImplicit false
 
 open MeasureTheory Set Metric Filter Real
+open ProximityRoutesKPZ.Cells
 open scoped ENNReal Topology
 
 namespace ProximityRoutesKPZ
@@ -389,7 +390,7 @@ theorem exists_deviation (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
 
 /-! ### Lemma 4.2: the shape -/
 
-lemma dist_xc_cellAt (x : ℂ) (i : ℤ × ℤ) (k : ℤ) :
+lemma dist_xc_shift (x : ℂ) (i : ℤ × ℤ) (k : ℤ) :
     dist (xc (cellAt x i)) (xc (cellAt x (i.1 + k, i.2))) = |(k : ℝ)| := by
   have e : xc (cellAt x (i.1 + k, i.2)) - xc (cellAt x i) = ((k : ℝ) : ℂ) := by
     apply Complex.ext
@@ -672,7 +673,7 @@ theorem exists_shape (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     obtain ⟨i, hi, hui⟩ := exists_cell (n := n) (w := u) (x := x0) (by linarith)
     obtain ⟨i', hi', hvi⟩ := exists_cell (n := n) (w := v) (x := x0) (by linarith)
     have hcw : dist (xc (cellAt x0 i)) (xc (cellAt x0 (i.1 + 600, i.2))) = 600 := by
-      rw [dist_xc_cellAt]; norm_num
+      rw [dist_xc_shift]; norm_num
     have key := shape_of_cells (E := E) (V := ω a) (u := u) (v := v) (z := z)
       (c := xc (cellAt x0 i)) (c' := xc (cellAt x0 i')) (w := xc (cellAt x0 (i.1 + 600, i.2)))
       hμ0.le hz0 hu hv hui hvi hcw (h1 _) h3 (by
