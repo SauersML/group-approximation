@@ -193,7 +193,7 @@ theorem exists_charge_bound : ∃ CR : ℝ, 0 < CR ∧ ∃ j₁ : ℕ,
       ((measurableSet_bad (L - 3) q).preimage mv))
   -- measurable versions of the events
   have valid : Valid ⟨E, ∅, (N : ℝ), μ, K⟩ := ⟨hv.one_le_μ, hv.one_le_K, hv.n_nonneg⟩
-  obtain ⟨D, -, Dm, -, hD⟩ := exists_measurable_contact PoissonContent.randomPoints hE valid
+  obtain ⟨D, D0, Dm, -, hD⟩ := exists_measurable_contact PoissonContent.randomPoints hE valid
     (α := Contents) measurable_id (o₁ := S.o₁) (o₂ := S.o₂) s1 s2 (c₁ := fun _ => S.c₁)
     (c₂ := fun _ => S.c₂) measurable_const measurable_const (xc q) (sa L) (sa L ^ 6)
   obtain ⟨D₁, D₂, D₁m, D₂m, hD'⟩ := exists_measurable_contact PoissonContent.randomPoints hE valid
