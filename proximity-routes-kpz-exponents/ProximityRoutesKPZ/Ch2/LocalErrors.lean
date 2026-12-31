@@ -349,7 +349,7 @@ theorem exists_roadErr : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
   have hc'0 : 0 < c' := lt_min (by positivity) one_pos
   set A : ℝ := max 1 (4 / c) with hA
   have hA0 : 0 < A := one_pos.trans_le (le_max_left _ _)
-  set B' : ℝ := 41 ^ 2 + (74 * A) ^ 2 * B with hB'
+  set B' : ℝ := 41 ^ 2 + (144 * A) ^ 2 * B with hB'
   have hB'0 : 0 < B' := by positivity
   refine ⟨K * 81, B', c', by positivity, hB'0, hc'0, fun Ω _ P _ ω hω E hE q => ?_⟩
   set Q : ℕ → Ω → Prop := fun n a => Occ (ω a) q (n + 10 : ℕ) ∧
@@ -370,7 +370,7 @@ theorem exists_roadErr : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
       linarith
     have h2 : P {a | ¬ LocErr E (ω a) (xc q) (7 * (n + 10 : ℕ))
         (K * (7 * (n + 10 : ℕ) + 1 + (n + 10 : ℕ)))}
-          ≤ ENNReal.ofReal ((74 * A) ^ 2 * B * exp (-c' * n)) := by
+          ≤ ENNReal.ofReal ((144 * A) ^ 2 * B * exp (-c' * n)) := by
       refine (hb Ω P ω hω E hE (xc q) _ _ (by positivity) hn10).trans
         (ENNReal.ofReal_le_ofReal ?_)
       have p1 : (n : ℝ) + 1 ≤ A * exp (c / 4 * n) := by
@@ -384,7 +384,7 @@ theorem exists_roadErr : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
         have h7 := mul_le_mul_of_nonneg_right h6 hn0
         rw [mul_add, mul_one, ← mul_assoc] at h4
         linarith
-      have p2 : 2 * (7 * ((n + 10 : ℕ) : ℝ)) + 4 ≤ 74 * A * (2 * exp (c / 4 * n) / 2) := by
+      have p2 : 2 * (7 * ((n + 10 : ℕ) : ℝ)) + 4 ≤ 144 * A * (2 * exp (c / 4 * n) / 2) := by
         rw [mul_div_cancel_left₀ _ (two_ne_zero' ℝ), mul_assoc]
         push_cast
         linarith
@@ -398,7 +398,7 @@ theorem exists_roadErr : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
         linarith
       refine (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right p3 hB.le)
         (exp_pos _).le).trans ?_
-      have p5 := mul_le_mul_of_nonneg_left p4 (show 0 ≤ (74 * A) ^ 2 * B by positivity)
+      have p5 := mul_le_mul_of_nonneg_left p4 (show 0 ≤ (144 * A) ^ 2 * B by positivity)
       refine le_trans (le_of_eq ?_) p5
       ring
     have sub : {a | ¬ Q n a} ⊆ {a | ¬ Occ (ω a) q (n + 10 : ℕ)} ∪
