@@ -41,6 +41,7 @@ theorem exists_cycle {N p : ℕ} (q : Fin (p + 1) ↪ Fin N) (r : Fin (p + 1)) :
     exact congrArg q (Fin.cycleRange_symm_succ r j)
   · exact Perm.viaFintypeEmbedding_apply_notMem_range _ _ hx
 
+set_option maxHeartbeats 1000000 in
 /-- The integral of the pairing of `dη` with a closed form is zero. -/
 theorem integral_pair_extDeriv (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ E)
     (μ : Measure E) [μ.IsAddHaarMeasure] {η : E → Form E m} {β : E → Form E (m + 1)}
@@ -222,6 +223,7 @@ theorem integral_pair_extDeriv (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ E
   simp only [A]
   rw [integral_const_mul, integral_finsetSum _ i1, C, mul_zero]
 
+set_option maxHeartbeats 1000000 in
 /-- The same for the pullback of a smooth closed form by a `C¹` map. -/
 theorem integral_pair_extDeriv_pullback (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ E)
     (μ : Measure E) [μ.IsAddHaarMeasure] {η : E → Form E m} {c : E → Form E (m + 1)} {F : E → E}
@@ -341,9 +343,10 @@ theorem integral_pair_extDeriv_pullback (e : Module.Basis (Fin ((m + 1) + (m + 1
     · refine ae_of_all _ fun y => ?_
       have h1 : Tendsto (fun n => β n y) atTop
           (𝓝 ((c (G y)).compContinuousLinearMap (DG y))) := by
-        have h2 := (contDiff_compForm (E := E) (k := m + 1) (n := 0)).continuous.tendsto
-          (c (G y), DG y)
-        exact h2.comp (((hc.continuous.tendsto _).comp (lim y)).prodMk_nhds (limD y))
+        have h2 : Tendsto (fun n => (c (Gn n y)).compContinuousLinearMap (Dn n y)) atTop
+            (𝓝 ((c (G y)).compContinuousLinearMap (DG y))) :=
+          tendsto_compForm ((hc.continuous.tendsto (G y)).comp (lim y)) (limD y)
+        exact h2
       exact (hpair.tendsto _).comp (tendsto_const_nhds.prodMk_nhds h1)
   have h0 := tendsto_nhds_unique tends (by simp only [zero]; exact tendsto_const_nhds)
   rw [← h0]

@@ -68,6 +68,14 @@ theorem contDiff_compForm [FiniteDimensional ℝ E] {n : WithTop ℕ∞} :
     exact DFunLike.congr_fun hS (p.1.compContinuousLinearMap p.2)
   rwa [h4] at h3
 
+theorem tendsto_compForm [FiniteDimensional ℝ E] {α : Type*} {l : Filter α} {f : α → Form E k}
+    {g : α → E →L[ℝ] E} {A : Form E k} {M : E →L[ℝ] E} (hf : Filter.Tendsto f l (nhds A))
+    (hg : Filter.Tendsto g l (nhds M)) :
+    Filter.Tendsto (fun x => (f x).compContinuousLinearMap (g x)) l
+      (nhds (A.compContinuousLinearMap M)) :=
+  ((contDiff_compForm (E := E) (k := k) (n := 0)).continuous.tendsto (A, M)).comp
+    (hf.prodMk_nhds hg)
+
 /-- The pairing `∑ σ, sign σ * A (first half) * B (second half)`. -/
 noncomputable def pair (e : Module.Basis (Fin (k + k)) ℝ E) (A B : Form E k) : ℂ :=
   ∑ σ : Perm (Fin (k + k)), ((Perm.sign σ : ℤ) : ℂ) *

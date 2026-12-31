@@ -193,6 +193,7 @@ theorem integral_mul_norm_le_eLpNorm {α E : Type*} [MeasurableSpace α] [Normed
 
 variable [Countable Γ] {μ : Measure Ω} [SFinite μ]
 
+set_option maxHeartbeats 2000000 in
 /-- **A nonzero degree from dense pullbacks.** -/
 theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
     (hsm : ∀ g : Γ, ContDiff ℝ 1 fun y : V => g • y)
