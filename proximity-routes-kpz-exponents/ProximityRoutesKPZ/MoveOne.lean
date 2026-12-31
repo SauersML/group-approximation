@@ -55,6 +55,12 @@ noncomputable def contactInt (a b : ℤ) (L : ℕ) : ℝ≥0∞ :=
 
 variable {E N μ K}
 
+/-- A countable sum of measurable functions is measurable. -/
+lemma measurable_series {α ι : Type*} [MeasurableSpace α] [Countable ι] {f : ι → α → ℝ≥0∞}
+    (h : ∀ i, Measurable (f i)) : Measurable fun a => ∑' i, f i a := by
+  simp only [ENNReal.tsum_eq_iSup_sum]
+  exact Measurable.iSup fun s => Finset.measurable_sum s fun i _ => h i
+
 /-! ### Facts which hold for almost all contents -/
 
 /-- What almost all contents satisfy. -/
@@ -437,7 +443,7 @@ lemma change_le : ∃ CR : ℝ, 0 < CR ∧ ∃ j₁ : ℕ, ∀ (E : Set ℂ → 
   have Tm : ∀ q L, MeasurableSet (toMeasurable (P0.prod P0) (A q L)) :=
     fun q L => measurableSet_toMeasurable _ _
   have eT : ∫⁻ p, T p ∂P0.prod P0 = ∑' q, ∑' L, w q L * (P0.prod P0) (A q L) := by
-    rw [hT, lintegral_tsum fun q => (Measurable.ennreal_tsum fun L =>
+    rw [hT, lintegral_tsum fun q => (measurable_series fun L =>
       measurable_const.indicator (Tm q L)).aemeasurable]
     refine tsum_congr fun q => ?_
     rw [lintegral_tsum fun L => (measurable_const.indicator (Tm q L)).aemeasurable]

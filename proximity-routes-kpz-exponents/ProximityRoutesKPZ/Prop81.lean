@@ -113,7 +113,7 @@ theorem exists_move_one (μ K : ℝ) (μ1 : 1 ≤ μ) (K1 : 1 ≤ K) : ∃ C : �
   have intH : ∫⁻ t in Icc (-B) B, H t
       = ∑' L, ∑' q, k q L * ((∫⁻ t in Icc (-B) B, Cm q L t)
           + ∫⁻ t in Icc (-B) B, Sm q L t) := by
-    rw [hH, lintegral_tsum fun q => (Measurable.ennreal_tsum fun L => Hm q L).aemeasurable,
+    rw [hH, lintegral_tsum fun q => (measurable_series fun L => Hm q L).aemeasurable,
       ENNReal.tsum_comm]
     refine tsum_congr fun q => ?_
     rw [lintegral_tsum fun L => (Hm q L).aemeasurable]
