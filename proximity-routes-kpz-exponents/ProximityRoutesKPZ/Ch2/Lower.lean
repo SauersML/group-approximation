@@ -346,18 +346,18 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     ENNReal.ofReal (exp (θ * X i j j' V / Q)) with hFn
   clear_value X Fn
   have hM0 : 0 ≤ μ * (B0 * s) := by positivity
-  have hrp : Meas.RandomPoints (fun W : Law.Config => W.1) := Law.randomPoints
-  have hXm : ∀ i j j', Measurable fun W : Law.Config => X i j j' W.1 := by
+  have hrp : Meas.RandomPoints (fun Ξ : Law.Config => Ξ.1) := Law.randomPoints
+  have hXm : ∀ i j j', Measurable fun Ξ : Law.Config => X i j j' Ξ.1 := by
     intro i j j'
     have h1 := measurable_Dc (E := E) Law.randomPoints hE
-      (fun W : Law.Config => Ends E W.1 x e s W k i j)
-      (fun W : Law.Config => Ends E W.1 x e s W k (i + 1) j')
+      (fun Ξ : Law.Config => Ends E Ξ.1 x e s W k i j)
+      (fun Ξ : Law.Config => Ends E Ξ.1 x e s W k (i + 1) j')
       (fun g hg u hu => measurableSet_srcSet Law.randomPoints hE _ _ _ hg hu)
       (fun g hg u hu => measurableSet_srcSet Law.randomPoints hE _ _ _ hg hu) hM0
     simp only [hX, Xp]
     exact Measurable.ite (measurableSet_allOcc Law.randomPoints _ n hs0)
       (((h1.max measurable_const).div_const μ).const_sub _) measurable_const
-  have hFm : ∀ i j j', Measurable fun W : Law.Config => Fn i j j' W.1 := fun i j j' =>
+  have hFm : ∀ i j j', Measurable fun Ξ : Law.Config => Fn i j j' Ξ.1 := fun i j j' =>
     by
       simp only [hFn]
       exact ENNReal.measurable_ofReal.comp (measurable_exp.comp
@@ -405,9 +405,9 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       have e4 : R * s = 2 * (μ * (B0 * s)) + 100 * (μ * s) := by rw [hR]; ring
       have h1 := mul_le_mul_of_nonneg_right hμ hs0.le
       linarith
-    have h1 := Dc_le_of_agree (k := k) hE he (D := D) (M := μ * (B0 * s)) hs hW0.le hD0 hM0 hρ.ge
+    have h1 := Dc_le_of_agree (k := k) hE he (D := D) (M := μ * (B0 * s)) (by linarith : (10 : ℝ) ≤ s) hW0.le hD0 hM0 hρ.ge
       hnD ag ho hDd
-    have h2 := Dc_le_of_agree (k := k) hE he (D := D) (M := μ * (B0 * s)) hs hW0.le hD0 hM0 hρ.ge
+    have h2 := Dc_le_of_agree (k := k) hE he (D := D) (M := μ * (B0 * s)) (by linarith : (10 : ℝ) ≤ s) hW0.le hD0 hM0 hρ.ge
       hnD ag.symm (occ.1 ho) hDd
     rw [le_antisymm h1 h2]
   -- the errors of the roads and of the holes
@@ -428,8 +428,10 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       refine mul_le_mul_of_nonneg_left (exp_le_exp.2 ?_) hBe.le
       linarith
   set N : ℕ := ⌈W⌉₊ + 3 with hN
-  have hsqr : (sqr N).Nonempty := ⟨0, mem_sqr (by push_cast; linarith [Nat.cast_nonneg (α := ℝ) N])
-    (by positivity) (by push_cast; linarith [Nat.cast_nonneg (α := ℝ) N]) (by positivity)⟩
+  have hsqr : (sqr N).Nonempty := by
+    have h0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
+    refine ⟨0, mem_sqr ?_ ?_ ?_ ?_⟩ <;> simp only [Prod.fst_zero, Prod.snd_zero, Int.cast_zero]
+      <;> linarith
   set Em : ℕ → ℤ → Ω → ℝ := fun i j a =>
     (sqr N).sup' hsqr fun t => |er (cellAt (cen x e s W i j) t) a| with hEm
   have hEmb : ∀ i j, ExpBound P (Em i j) (F * (Ce * (1 + 1)) * Q) := by
@@ -491,7 +493,9 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       exact mul_le_mul (mul_le_mul_of_nonneg_left (show min c3 (1 / (4 * μ)) ≤ c3 from min_le_left _ _)
         hlam0.le) hdabs
         (abs_nonneg _) (by positivity)
-    have hfarX : ∀ a, X i j j' (ω a) ≤ s - far W s j j' / μ := fun a => Xp_le_far hμ0
+    have hfarX : ∀ a, X i j j' (ω a) ≤ s - far W s j j' / μ := fun a => by
+      simp only [hX]
+      exact Xp_le_far hμ0
     have efar : far W s j j' = |(d : ℝ)| * W - W - s := by
       unfold far
       rw [← hd]; ring
@@ -916,7 +920,7 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
         ≤ ENNReal.ofReal (exp (|D0 a + D1 a| / (Ch + Ch))) := by
       intro a
       rw [ENNReal.ofReal_rpow_of_pos (exp_pos _)]
-      simp only [hH]
+      try simp only [hH]
       rw [← exp_mul]
       refine ENNReal.ofReal_le_ofReal (exp_le_exp.2 ?_)
       have h0 : 0 ≤ D0 a + D1 a := add_nonneg (hD00 a) (hD10 a)
@@ -1033,10 +1037,11 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       refine Finset.prod_congr rfl fun i hi => ?_
       have hik := Finset.mem_range.1 hi
       rw [hJj i hik.le, hJj (i + 1) hik]
+      try simp only [hFn]
     rw [eP, ← ENNReal.ofReal_mul (exp_pos _).le]
     refine ENNReal.ofReal_le_ofReal ?_
-    simp only [hH]
-    rw [← exp_add, ← Finset.sum_div, ← Finset.mul_sum, div_add_div_same]
+    try simp only [hH]
+    rw [← exp_add, ← Finset.sum_div, ← Finset.mul_sum, ← add_div]
     refine exp_le_exp.2 (div_le_div_of_nonneg_right ?_ hQ0.le)
     rw [mul_assoc θ, ← mul_add]
     refine mul_le_mul_of_nonneg_left ?_ hθ0.le
