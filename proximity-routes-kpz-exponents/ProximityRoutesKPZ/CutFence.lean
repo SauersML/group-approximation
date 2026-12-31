@@ -29,7 +29,7 @@ namespace Cut
 /-! ### A fence chosen from the points of the ring -/
 
 /-- The annulus whose points decide the fence. -/
-def ann (j : ℕ) (p : ℂ) : Set ℂ := ball p (4 * sa j) \ closedBall p (sa j)
+noncomputable def ann (j : ℕ) (p : ℂ) : Set ℂ := ball p (4 * sa j) \ closedBall p (sa j)
 
 open Classical in
 /-- A fence of the scale `j` around `p`, depending only on the points of the annulus. -/
@@ -39,7 +39,10 @@ noncomputable def fenceOf (V : Set ℂ) (j : ℕ) (p : ℂ) : List ℂ :=
 lemma fenceOf_congr {V V' : Set ℂ} {j : ℕ} {p : ℂ} (h : V ∩ ann j p = V' ∩ ann j p) :
     fenceOf V j p = fenceOf V' j p := by
   unfold fenceOf
-  simp only [h]
+  generalize hA : V ∩ ann j p = A at h ⊢
+  generalize hB : V' ∩ ann j p = B at h ⊢
+  subst h
+  rfl
 
 /-- The squares which decide whether the ring is good lie in the annulus. -/
 lemma square_subset_ann {j : ℕ} {p w : ℂ} {i : ℤ × ℤ}
@@ -122,7 +125,7 @@ lemma fenceOf_spec {V : Set ℂ} {j : ℕ} {p : ℂ} (hV : ∀ R : ℝ, (V ∩ c
 variable {M : Map} {γ : List ℂ} {j : ℕ} {q : ℤ × ℤ}
 
 /-- The points of the polyline through `γ`, clamped into the strip. -/
-def Phi (M : Map) (γ : List ℂ) : Set ℂ := clamp M '' {z | ¬ Avoids z γ}
+noncomputable def Phi (M : Map) (γ : List ℂ) : Set ℂ := clamp M '' {z | ¬ Avoids z γ}
 
 /-- The assumptions on a cell of the cut map. -/
 structure Regular (M : Map) (j : ℕ) (q : ℤ × ℤ) : Prop where
@@ -299,7 +302,7 @@ lemma Phi_joined (h : Regular M j q) {z z' : ℂ} (hz : z ∈ Phi M (fenceOf M.V
     exact mul_le_mul_of_nonneg_right (by norm_num) (pow_nonneg (by linarith) _)
   have h1 : M.K * sa j ≤ sa j ^ 2 / 1000 := by
     have := mul_le_mul_of_nonneg_right price (show 0 ≤ sa j by linarith)
-    rw [sq]
+    rw [pow_two]
     linarith
   have h2 : 2 * M.K * (8000 * sc j ^ 40) ≤ sa j ^ 5 / 500 := by
     have s4 := four_le_sc j
