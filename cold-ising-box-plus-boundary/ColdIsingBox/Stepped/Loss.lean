@@ -52,22 +52,22 @@ theorem within_mono {r r' : ℤ} {y : Cell k} (h : Within G r y) (hr : r ≤ r')
   exact ⟨w, hw, fun j ↦ (hd j).trans hr⟩
 
 /-- Next to the group, carrying a site commutes with a step to a neighbour. -/
-theorem upSite_add (hk : 2 ≤ k) (hA : Apart g (baseWall g U) (walls g U) G) (v : Site (k + 1))
+theorem upSite_add (hk : 2 ≤ k) (hA : Apart g (baseWall g U) (walls g U) (stdW g U) G) (v : Site (k + 1))
     (i : Fin (k + 1)) (hp : Within G 2 (Fin.tail v))
     (hq : Within G 2 (Fin.tail (v + (Pi.single i 1 : Site (k + 1))))) :
-    upSite (baseWall g U) v + (Pi.single i 1 : Site (k + 1)) =
-      upSite (baseWall g U) (v + (Pi.single i 1 : Site (k + 1))) := by
+    upSite (spec g U) v + (Pi.single i 1 : Site (k + 1)) =
+      upSite (spec g U) (v + (Pi.single i 1 : Site (k + 1))) := by
   obtain ⟨y, e₂⟩ : ∃ y, y = v + (Pi.single i 1 : Site (k + 1)) := ⟨_, rfl⟩
   rw [← e₂] at hq ⊢
-  have h₁ : (Fin.tail v : Cell k) ∉ near (bad (baseWall g U)) := clear_within hk hA hp
+  have h₁ := clear_within hk hA hp
   have hy : ∀ j : Fin k, (Fin.tail y : Cell k) j =
       (Fin.tail v : Cell k) j + (Pi.single i 1 : Site (k + 1)) j.succ := by
     intro j
     rw [e₂]
     rfl
-  have hb : baseWall g U (Fin.tail y) = baseWall g U (Fin.tail v) := by
+  have hb : spec g U (Fin.tail y) = spec g U (Fin.tail v) := by
     refine Fin.cases (motive := fun i ↦ y = v + (Pi.single i 1 : Site (k + 1)) →
-      baseWall g U (Fin.tail y) = baseWall g U (Fin.tail v)) ?_ ?_ i e₂
+      spec g U (Fin.tail y) = spec g U (Fin.tail v)) ?_ ?_ i e₂
     · intro e
       have e' : (Fin.tail y : Cell k) = Fin.tail v := by
         funext j
@@ -85,13 +85,13 @@ theorem upSite_add (hk : 2 ≤ k) (hA : Apart g (baseWall g U) (walls g U) G) (v
         · rw [h, Pi.single_eq_same, Pi.single_eq_same]
         · rw [Pi.single_eq_of_ne h, Pi.single_eq_of_ne (fun e ↦ h (Fin.succ_injective _ e))]
       rw [e']
-      exact (eq_of_clear_face hk h₁).symm
+      exact (eq_of_clear_face hk (isFamily_subset hA.family Finset.sdiff_subset) h₁).symm
   unfold upSite
   rw [hb]
   funext j
   refine Fin.cases ?_ (fun j ↦ ?_) j
-  · change v 0 + height (baseWall g U (Fin.tail v)) + (Pi.single i 1 : Site (k + 1)) 0 =
-      y 0 + height (baseWall g U (Fin.tail v))
+  · change v 0 + height (spec g U (Fin.tail v)) + (Pi.single i 1 : Site (k + 1)) 0 =
+      y 0 + height (spec g U (Fin.tail v))
     rw [e₂, Pi.add_apply]
     omega
   · change (Fin.tail v : Cell k) j + (Pi.single i 1 : Site (k + 1)) j.succ = (Fin.tail y : Cell k) j
@@ -105,10 +105,10 @@ theorem within_touching {Δ : Finset (Site (k + 1))} (hΔ : ∀ y ∈ Δ, (Fin.t
   · exact within_of_of (Or.inl rfl) (within_covered (hΔ _ h))
   · exact within_of_of (Or.inr rfl) (within_covered (hΔ _ h))
 
-theorem touching_image (hk : 2 ≤ k) (hA : Apart g (baseWall g U) (walls g U) G)
+theorem touching_image (hk : 2 ≤ k) (hA : Apart g (baseWall g U) (walls g U) (stdW g U) G)
     {Δ : Finset (Site (k + 1))} (hΔ : ∀ y ∈ Δ, (Fin.tail y : Cell k) ∈ covered G) :
-    touching (Δ.image (upSite (baseWall g U))) =
-      (touching Δ).image fun b ↦ ((upSite (baseWall g U) b.1, b.2) : Bond (k + 1)) := by
+    touching (Δ.image (upSite (spec g U))) =
+      (touching Δ).image fun b ↦ ((upSite (spec g U) b.1, b.2) : Bond (k + 1)) := by
   refine Finset.ext fun b ↦ ⟨fun hb ↦ ?_, fun hb ↦ ?_⟩
   · refine Finset.mem_image.2 ?_
     rcases Contours.mem_touching.1 hb with h | h
@@ -174,7 +174,7 @@ theorem cost_add {d : ℕ} (η : Site d → ZMod 2) {Λ V₁ V₂ : Finset (Site
   omega
 
 /-- **The carried states cost as much more as the flat states.** -/
-theorem cost_lift (hk : 2 ≤ k) (hg : Tame g) (hA : Apart g (baseWall g U) (walls g U) G)
+theorem cost_lift (hk : 2 ≤ k) (hg : Tame g) (hA : Apart g (baseWall g U) (walls g U) (stdW g U) G)
     {W₁ W₂ D Ds : Finset (Site (k + 1))} (h₁ : Away g U G W₁) (h₂ : Away g U G W₂)
     (hD₁ : W₁ ⊆ D) (hD₂ : W₂ ⊆ D) (hs₁ : liftState g U W₁ ⊆ Ds) (hs₂ : liftState g U W₂ ⊆ Ds)
     {m : ℕ} (hc : cost (Frame.ground k) D W₂ ≤ cost (Frame.ground k) D W₁ + m) :
@@ -185,7 +185,7 @@ theorem cost_lift (hk : 2 ≤ k) (hg : Tame g) (hA : Apart g (baseWall g U) (wal
     rw [Finset.mem_symmDiff] at hy
     tauto
   have eΔ : symmDiff (liftState g U W₁) (liftState g U W₂) =
-      (symmDiff W₁ W₂).image (upSite (baseWall g U)) := by
+      (symmDiff W₁ W₂).image (upSite (spec g U)) := by
     unfold liftState
     rw [symmDiff_symmDiff_symmDiff_comm, symmDiff_self, bot_symmDiff,
       ← Finset.image_symmDiff _ _ (upSite_injective _), symmDiff_symmDiff_symmDiff_comm,
@@ -215,16 +215,17 @@ theorem cost_lift (hk : 2 ≤ k) (hg : Tame g) (hA : Apart g (baseWall g U) (wal
   rw [key, key] at a
   omega
 
-/-! ## 2. The plaquettes of the base that are seen from the group -/
+/-! ## 2. The plaquettes of the base and special walls that are seen from the group -/
 
-theorem base_le (hk : 2 ≤ k) {b₀ : Cell k → Col} {F : Finset (Cell k → Col)}
-    (hA : Apart g b₀ F G) {x : Cell k} (hx : Within G 1 x) (v : Cell k) :
-    (Groups.plaqs b₀ v : ℝ) ≤ (dist x v + 1) ^ k := by
+theorem special_le (hk : 2 ≤ k) {b₀ : Cell k → Col} {F T : Finset (Cell k → Col)}
+    (hA : Apart g b₀ F T G) {x : Cell k} (hx : Within G 1 x) (v : Cell k) :
+    (Groups.load Groups.plaqs (insert b₀ (F \ T)) v : ℝ) ≤ (dist x v + 1) ^ k := by
   have h₀ : (0 : ℝ) ≤ (dist x v + 1) ^ k := pow_nonneg (add_nonneg dist_nonneg zero_le_one) _
-  by_cases hv : Groups.plaqs b₀ v = 0
+  by_cases hv : Groups.load Groups.plaqs (insert b₀ (F \ T)) v = 0
   · rw [hv, Nat.cast_zero]
     exact h₀
-  obtain ⟨A, hbA, hfar⟩ := hA.far
+  obtain ⟨a, ha, hav⟩ := Finset.exists_ne_zero_of_sum_ne_zero
+    (show ∑ a ∈ insert b₀ (F \ T), Groups.plaqs a v ≠ 0 from hv)
   obtain ⟨w, hw, hd⟩ := hx
   have h₁ : dist w x ≤ 1 := by
     refine dist_cell_le zero_le_one fun j ↦ ?_
@@ -238,9 +239,23 @@ theorem base_le (hk : 2 ≤ k) {b₀ : Cell k → Col} {F : Finset (Cell k → C
   obtain ⟨w', hw', h₃⟩ : ∃ w' ∈ nearCells G, dist w' v ≤ dist x v + 1 := by
     rcases hw with hw | hw
     · exact ⟨w, hw, h₂⟩
-    · obtain ⟨w', hw', h⟩ := exists_nearCell hk hA.separate hw (not_covered hk hA hv)
+    · obtain ⟨w', hw', h⟩ := exists_nearCell hk hA.separate hw (hA.outer a ha v hav)
       exact ⟨w', hw', h.trans h₂⟩
-  exact (base_far hk hbA hA.separate hfar hv hw').2.trans (pow_le_pow_left₀ dist_nonneg h₃ _)
+  obtain ⟨b, hb, hw''⟩ := Finset.mem_biUnion.1 hw'
+  have hbc := (hA.separate.1 b hb).config
+  have hwn : Groups.plaqs b w' ≠ 0 :=
+    (Groups.plaqs_ne_zero hbc).2 ((Groups.mem_support hbc).1 hw'')
+  have h₄ := hA.far a ha b hb v w' hav hwn
+  rw [dist_comm v w'] at h₄
+  have h₅ := Groups.one_le_root hk _ (Groups.one_le_load (n := Groups.plaqs) hb hwn)
+  have h₆ : Groups.root k (Groups.load Groups.plaqs (insert b₀ (F \ T)) v) ≤ dist w' v := by
+    linarith
+  have h₇ : (0 : ℝ) ≤ Groups.root k (Groups.load Groups.plaqs (insert b₀ (F \ T)) v) :=
+    Real.rpow_nonneg (Nat.cast_nonneg _) _
+  have h₈ := pow_le_pow_left₀ h₇ h₆ k
+  unfold Groups.root at h₈
+  rw [Real.rpow_inv_natCast_pow (Nat.cast_nonneg _) (by omega)] at h₈
+  exact h₈.trans (pow_le_pow_left₀ dist_nonneg h₃ _)
 
 /-- The sum of `exp (-dist / 2)` over cells is bounded. -/
 theorem exists_sum_half (k : ℕ) : ∃ A : ℝ, 0 ≤ A ∧ ∀ (u : Cell k) (V : Finset (Cell k)),
@@ -339,7 +354,7 @@ theorem card_nearby_le (J : Finset (Cell k)) :
 theorem exists_step_loss (hk : 2 ≤ k) : ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧
     ∀ (g : Cell k → ℤ) (β l s : ℝ) (U Ds : Finset (Site (k + 1)))
       (G : Finset (Cell k → Col)) (J I : Finset (Cell k)) (𝒥 : Finset (Finset (Cell k)))
-      (m r : ℝ) (n : ℕ), Tame g → 4 ≤ β → Apart g (baseWall g U) (walls g U) G →
+      (m r : ℝ) (n : ℕ), Tame g → 4 ≤ β → Apart g (baseWall g U) (walls g U) (stdW g U) G →
       G ∈ groupsOf (flatOf g U) → IsTypical m r s 𝒥 (flatOf g U) → I ∈ 𝒥 → J ⊆ I →
       J ⊆ covered G →
       loss β (SweepPaths.nearby (nearCells G ∪ J) 1) n (visible Ds (spins (ground g) U)) ≤
@@ -354,25 +369,28 @@ theorem exists_step_loss (hk : 2 ≤ k) : ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧
   obtain ⟨P, hP⟩ : ∃ P, P = visible Ds (spins (ground g) U) := ⟨_, rfl⟩
   rw [← hP]
   obtain ⟨V, hV⟩ : ∃ V : Finset (Cell k), V = P.image fun p ↦ Fin.tail p.1 := ⟨_, rfl⟩
-  have hw : wallsOf (flatOf g U) = walls g U := wallsOf_flatOf hk hg U
+  have hw : wallsOf (flatOf g U) = stdW g U := wallsOf_flatOf hk hg U
+  obtain ⟨Sp, hSp⟩ : ∃ Sp, Sp = insert (baseWall g U) (walls g U \ stdW g U) := ⟨_, rfl⟩
   have hN : ∀ v ∈ V, ((P.filter fun p ↦ Fin.tail p.1 = v).card : ℝ) ≤
       (1 + (Groups.load Groups.plaqs (wallsOf (flatOf g U)) v : ℝ)) +
-        Groups.plaqs (baseWall g U) v := by
+        Groups.load Groups.plaqs Sp v := by
     intro v _
     have h := card_visible_family (Λ := Ds) hk (isFamily_walls hk hg U) v
     rw [cols_eq_compose hk hg, spinsOf_cols, ← hP] at h
     have h' : Groups.load Groups.plaqs (insert (baseWall g U) (walls g U)) v ≤
-        Groups.plaqs (baseWall g U) v + Groups.load Groups.plaqs (walls g U) v := by
+        Groups.load Groups.plaqs Sp v + Groups.load Groups.plaqs (stdW g U) v := by
+      have e : insert (baseWall g U) (walls g U) = Sp ∪ stdW g U := by
+        rw [hSp, Finset.insert_union, Finset.sdiff_union_of_subset (stdW_subset g U)]
+      have h₀ := Finset.sum_union_inter (s₁ := Sp) (s₂ := stdW g U)
+        (f := fun b ↦ Groups.plaqs b v)
       unfold Groups.load
-      by_cases hm : baseWall g U ∈ walls g U
-      · rw [Finset.insert_eq_of_mem hm]
-        exact Nat.le_add_left _ _
-      · rw [Finset.sum_insert hm]
+      rw [e]
+      omega
     rw [hw]
     have h'' : (P.filter fun p ↦ Fin.tail p.1 = v).card ≤
-        1 + Groups.load Groups.plaqs (walls g U) v + Groups.plaqs (baseWall g U) v := by
+        1 + Groups.load Groups.plaqs (stdW g U) v + Groups.load Groups.plaqs Sp v := by
       have h₁ : ((P.filter fun p ↦ Fin.tail p.1 = v).card : ℤ) ≤
-          1 + ((Groups.plaqs (baseWall g U) v + Groups.load Groups.plaqs (walls g U) v : ℕ) : ℤ) :=
+          1 + ((Groups.load Groups.plaqs Sp v + Groups.load Groups.plaqs (stdW g U) v : ℕ) : ℤ) :=
         h.trans (by exact_mod_cast Nat.add_le_add_left h' 1)
       omega
     exact_mod_cast h''
@@ -382,9 +400,9 @@ theorem exists_step_loss (hk : 2 ≤ k) : ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧
       exact Finset.mem_image_of_mem _ hp) hN
   refine h₁.trans (add_le_add ?_ le_rfl)
   have h₂ : ∑ u ∈ Q, ∑ v ∈ V, ((1 + (Groups.load Groups.plaqs (wallsOf (flatOf g U)) v : ℝ)) +
-        Groups.plaqs (baseWall g U) v) * Real.exp (-dist u v) =
+        Groups.load Groups.plaqs Sp v) * Real.exp (-dist u v) =
       seen (flatOf g U) Q V +
-        ∑ u ∈ Q, ∑ v ∈ V, (Groups.plaqs (baseWall g U) v : ℝ) * Real.exp (-dist u v) := by
+        ∑ u ∈ Q, ∑ v ∈ V, (Groups.load Groups.plaqs Sp v : ℝ) * Real.exp (-dist u v) := by
     unfold seen
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun u _ ↦ ?_
@@ -400,9 +418,9 @@ theorem exists_step_loss (hk : 2 ≤ k) : ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧
       rw [hQ] at hu
       obtain ⟨w, hwm, hd⟩ := SweepPaths.mem_nearby.1 hu
       exact ⟨w, (Finset.mem_union.1 hwm).imp_right fun h ↦ hJ h, hd⟩
-    have h₃ : ∀ u ∈ Q, ∑ v ∈ V, (Groups.plaqs (baseWall g U) v : ℝ) * Real.exp (-dist u v) ≤ B :=
+    have h₃ : ∀ u ∈ Q, ∑ v ∈ V, (Groups.load Groups.plaqs Sp v : ℝ) * Real.exp (-dist u v) ≤ B :=
       fun u hu ↦ (Finset.sum_le_sum fun v _ ↦ mul_le_mul_of_nonneg_right
-        (base_le hk hA (hQw u hu) v) (Real.exp_pos _).le).trans (hsum u V)
+        (hSp ▸ special_le hk hA (hQw u hu) v) (Real.exp_pos _).le).trans (hsum u V)
     refine (Finset.sum_le_sum h₃).trans ?_
     rw [Finset.sum_const, nsmul_eq_mul]
     have h₄ : (Q.card : ℝ) ≤ (((nearCells G).card + J.card) * 3 ^ k : ℕ) := by

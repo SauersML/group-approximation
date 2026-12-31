@@ -43,9 +43,9 @@ variable {m : ℕ}
 /-- The height of the base under a covered cell is small if both interfaces are low. -/
 theorem height_covered {k : ℕ} {g : Cell k → ℤ} (hk : 2 ≤ k) (hg : Tame g)
     (h01 : ∀ x, g x = 0 ∨ g x = 1) {U : Finset (Site (k + 1))} {x : Cell k}
-    (hr : Regular (baseWall g U x)) {h ρ : ℕ} (hF : ∀ w ∈ flatOf g U, |w 0| ≤ (h : ℤ))
-    (hU : ∀ w ∈ U, |w 0| ≤ (ρ : ℤ)) : |height (baseWall g U x)| ≤ (h : ℤ) + ρ + 4 := by
-  obtain ⟨H, hH⟩ : ∃ H, H = height (baseWall g U x) := ⟨_, rfl⟩
+    (hr : Regular (spec g U x)) {h ρ : ℕ} (hF : ∀ w ∈ flatOf g U, |w 0| ≤ (h : ℤ))
+    (hU : ∀ w ∈ U, |w 0| ≤ (ρ : ℤ)) : |height (spec g U x)| ≤ (h : ℤ) + ρ + 4 := by
+  obtain ⟨H, hH⟩ : ∃ H, H = height (spec g U x) := ⟨_, rfl⟩
   rw [← hH]
   have key := fun z ↦ spins_regular (U := U) hk hg hr z
   rw [← hH] at key
@@ -160,12 +160,46 @@ theorem labels_le {l β c c₂ bb : ℝ} {K NG : ℕ} (hl : 1 ≤ l) (hβ : 1 �
           ring
         linarith
 
+/-- The base and the walls that are in no standard group form one group. -/
+theorem isGroup_special {k : ℕ} {g : Cell k → ℤ} (hk : 2 ≤ k) (hg : Tame g)
+    (U : Finset (Site (k + 1))) :
+    Groups.IsGroup plaqs (root k) (insert (baseWall g U) (walls g U))
+      (insert (baseWall g U) (walls g U \ stdW g U)) := by
+  have hr : ∀ m, 1 ≤ m → 1 ≤ root k m := Groups.one_le_root hk
+  obtain ⟨S, hS, hb⟩ := Groups.exists_group (n := plaqs) (r := root k)
+    (B := insert (baseWall g U) (walls g U)) (b := baseWall g U) (Finset.mem_insert_self _ _)
+  have hstd : ∀ H, Groups.IsGroup plaqs (root k) (insert (baseWall g U) (walls g U)) H →
+      baseWall g U ∉ H → H ∈ stdGroups g U := fun H hH hn ↦ (mem_stdGroups hk hg).2 ⟨hn, hH⟩
+  have e : S = insert (baseWall g U) (walls g U \ stdW g U) := by
+    ext a
+    rw [Finset.mem_insert, Finset.mem_sdiff]
+    constructor
+    · intro ha
+      by_cases h : a = baseWall g U
+      · exact Or.inl h
+      refine Or.inr ⟨(Finset.mem_insert.1 (hS.subset ha)).resolve_left h, fun hs ↦ ?_⟩
+      obtain ⟨H, hH, haH⟩ := Finset.mem_biUnion.1 hs
+      have h₁ := (mem_stdGroups hk hg).1 hH
+      have e := h₁.2.eq_of_mem hS haH ha
+      exact h₁.1 (e ▸ hb)
+    · rintro (h | ⟨ha, hs⟩)
+      · rw [h]
+        exact hb
+      obtain ⟨H, hH, haH⟩ := Groups.exists_group (n := plaqs) (r := root k)
+        (B := insert (baseWall g U) (walls g U)) (b := a) (Finset.mem_insert_of_mem ha)
+      by_cases hbH : baseWall g U ∈ H
+      · rw [hS.eq_of_mem hH hb hbH]
+        exact haH
+      · exact absurd (Finset.mem_biUnion.2 ⟨H, hstd H hH hbH, haH⟩) hs
+  rw [← e]
+  exact hS
+
 /-- What is needed of a set of stepped interfaces to carry the flat paths to it. -/
 structure StepSet (g : Cell (m + 1) → ℤ) (b₀ : Cell (m + 1) → Col)
+    (S : Finset (Cell (m + 1) → Col))
     (Q : Finset (Site (m + 1))) (Hs ρ : ℕ) (T Ts : Finset (Finset (Site (m + 1 + 1)))) : Prop where
   data : StepData g Q Hs
-  mem : ∀ U ∈ Ts, ∃ (M : ℕ) (S : Finset (Cell (m + 1) → Col)),
-    U ∈ stepClass g Q Hs M b₀ S
+  mem : ∀ U ∈ Ts, ∃ M : ℕ, U ∈ stepClass g Q Hs M b₀ S
   flat : ∀ U ∈ Ts, flatOf g U ∈ T
   low : ∀ U ∈ Ts, ∀ y ∈ U, |y 0| ≤ (ρ : ℤ)
 
@@ -177,9 +211,10 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
       D.card ≤ L ^ (m + 1 + 2) → c₁ * Real.log L ≤ r → (r : ℝ) ≤ (c₁ + 1) * Real.log L →
       (∀ J ⊆ Q, (∀ v ∈ J, ∀ w ∈ J, v 0 = w 0) →
         (∀ v ∈ J, ∀ w ∈ J, ∀ i, v i - w i ≤ (r : ℤ)) → ∃ I ∈ 𝒥, J ⊆ I ∧ I.card ≤ r + 1) →
-      ∀ (g : Cell (m + 1) → ℤ) (b₀ : Cell (m + 1) → Col) (Hs ρ h : ℕ)
+      ∀ (g : Cell (m + 1) → ℤ) (b₀ : Cell (m + 1) → Col)
+        (S : Finset (Cell (m + 1) → Col)) (Hs ρ h : ℕ)
         (Ts : Finset (Finset (Site (m + 1 + 1)))),
-        StepSet g b₀ Q Hs ρ (typicalInterfaces C L 𝒥 (cylinder Q H₀ H₀)) Ts →
+        StepSet g b₀ S Q Hs ρ (typicalInterfaces C L 𝒥 (cylinder Q H₀ H₀)) Ts →
         (∀ w ∈ D, |w 0| ≤ (h : ℤ)) → 1 ≤ p →
         ((cylinder Q Hs Hs).card : ℝ) ≤ Real.exp (p * Real.log L) →
         4 * h + 2 * ρ + 2 * ⌊Real.log L⌋₊ + ⌈p * Real.log L⌉₊ + 30 ≤ Hs →
@@ -226,7 +261,7 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
     rw [hg₂]
     positivity
   refine ⟨c₁, cP + c₂ + bb + g₁ + g₂ + 10, hc₁, by linarith, ?_⟩
-  intro C β p L H₀ r Q D 𝒥 hC hβ hL hCL hS hD hDcard hr₁ hr₂ hrows g b₀ Hs ρ h Ts hTs hDh hp
+  intro C β p L H₀ r Q D 𝒥 hC hβ hL hCL hS hD hDcard hr₁ hr₂ hrows g b₀ S Hs ρ h Ts hTs hDh hp
     hDs hroom
   obtain ⟨K, Lab, len, W, v, label, M, N, C₀, C₁, τ, hK, hW, hM, hN, hcount, hinfo⟩ :=
     hpaths C β L H₀ r Q D 𝒥 (by linarith) (by linarith) hL hCL hS hD hDcard hr₁ hr₂ hrows
@@ -253,23 +288,39 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
   obtain ⟨Ds, hDsdef⟩ : ∃ Ds, Ds = cylinder Q Hs Hs := ⟨_, rfl⟩
   rw [← hDsdef] at hDs ⊢
   -- the groups
-  have hadm : ∀ U ∈ Ts, ∀ G ∈ stdGroups g U, baseWall g U = b₀ ∧
-      Apart g (baseWall g U) (walls g U) G ∧ IsStd plaqs (root (m + 1)) G ∧
+  have hadm : ∀ U ∈ Ts, ∀ G ∈ stdGroups g U, spec g U = compose b₀ S ∧
+      Apart g (baseWall g U) (walls g U) (stdW g U) G ∧ IsStd plaqs (root (m + 1)) G ∧
         (∀ b ∈ G, IsStandard b ∧ IsInterface b) ∧ covered G ⊆ Q := by
     intro U hU G hG
-    obtain ⟨M', S, hmem⟩ := hTs.mem U hU
+    obtain ⟨M', hmem⟩ := hTs.mem U hU
     obtain ⟨-, hb, hSe, -⟩ := mem_stepClass.1 hmem
     have had := admissible_of_mem hk hTs.data hmem
     have hal := had.allowed G hG
-    refine ⟨hb, ⟨isFamily_walls hk hg U, ?_, insert b₀ S, ?_, had.special G hG⟩, hal.std,
-      fun b hb' ↦ ⟨hal.separate.1 b hb', hal.connected b hb'⟩, Removal.covered_subset hk hal⟩
-    · exact Finset.mem_powerset.1 (Finset.mem_filter.1 hG).1
-    · rw [hb]
-      exact Finset.mem_insert_self _ _
+    have hF := isFamily_walls hk hg U
+    have eS : walls g U \ stdW g U = S := hSe
+    have hspec : spec g U = compose b₀ S := by
+      unfold spec
+      rw [hb, eS]
+    have hfar : Groups.FarApart plaqs (root (m + 1))
+        (insert (baseWall g U) (walls g U \ stdW g U)) G := by
+      rw [eS, hb]
+      exact had.special G hG
+    have h₀ : baseWall g U ∉ walls g U :=
+      notMem_base (facts_of_two_le hk) hF
+    have hdis : ∀ a ∈ insert (baseWall g U) (walls g U \ stdW g U), a ∉ G := by
+      intro a ha haG
+      rcases Finset.mem_insert.1 ha with e | ha
+      · exact h₀ (e ▸ stdGroups_subset hG haG)
+      · exact (Finset.mem_sdiff.1 ha).2 (subset_stdW hG haG)
+    exact ⟨hspec, ⟨hF, subset_stdW hG, stdW_subset g U, separate_stdW hk hg U, hfar,
+      outer_of_group hk hF (stdGroups_subset hG) (isGroup_special hk hg U)
+        (Finset.mem_insert_self _ _) hdis hfar⟩,
+      hal.std, fun b hb' ↦ ⟨hal.separate.1 b hb', hal.connected b hb'⟩,
+      Removal.covered_subset hk hal⟩
   have hstep : ∀ U ∈ Ts, U ⊆ Ds ∧ NoBubble (bd (spins (ground g) U)) ∧
       IsInterface (cols g U) := by
     intro U hU
-    obtain ⟨M', S, hmem⟩ := hTs.mem U hU
+    obtain ⟨M', hmem⟩ := hTs.mem U hU
     have h₁ := (mem_stepClass.1 hmem).1
     have h₂ := (mem_stepInterfaces hk).1 h₁
     rw [hDsdef]
@@ -327,10 +378,10 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
         · exact hDh u (hXD hu)
       have hH := height_covered hk hg h01 (regular_covered hk hA hcov) (hflatlow U hU G hG)
         (hTs.low U hU)
-      have e0 : upSite (baseWall g U) u 0 = u 0 + height (baseWall g U (Fin.tail u)) := rfl
+      have e0 : upSite (spec g U) u 0 = u 0 + height (spec g U (Fin.tail u)) := rfl
       have h₁ := abs_le.1 hu0
       have h₂ := abs_le.1 hH
-      have h₃ : |upSite (baseWall g U) u 0| ≤ ((2 * h + ρ + 4 : ℕ) : ℤ) := by
+      have h₃ : |upSite (spec g U) u 0| ≤ ((2 * h + ρ + 4 : ℕ) : ℤ) := by
         rw [e0, abs_le]
         push_cast
         constructor <;> omega
@@ -349,13 +400,16 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
       · refine (hTs.low U hU y h').trans ?_
         exact_mod_cast (show ρ ≤ 2 * h + ρ + 4 by omega)
       · exact h'.2
-  have hcarried : Carried g b₀ T Ts D Ds :=
+  have hcarried : Carried g (compose b₀ S) T Ts D Ds :=
     { two := hk
       tame := hg
       zero_or_one := h01
       base := fun U hU ↦ by
-        obtain ⟨M', S, hmem⟩ := hTs.mem U hU
-        exact (mem_stepClass.1 hmem).2.1
+        obtain ⟨M', hmem⟩ := hTs.mem U hU
+        obtain ⟨-, hb, hSe, -⟩ := mem_stepClass.1 hmem
+        have eS : walls g U \ stdW g U = S := hSe
+        unfold spec
+        rw [hb, eS]
       interface := fun U hU ↦ ⟨(hstep U hU).2.2, (hstep U hU).2.1⟩
       flat := hTs.flat
       apart := fun U hU G hG ↦ (hadm U hU G hG).2.1
@@ -363,7 +417,7 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
       room := fun U hU G hG u hu hcov ↦ by
         have hH := height_covered hk hg h01
           (regular_covered hk (hadm U hU G hG).2.1 hcov) (hflatlow U hU G hG) (hTs.low U hU)
-        have e0 : upSite (baseWall g U) u 0 = u 0 + height (baseWall g U (Fin.tail u)) := rfl
+        have e0 : upSite (spec g U) u 0 = u 0 + height (spec g U (Fin.tail u)) := rfl
         have h₁ := abs_le.1 (hDh u hu)
         have h₂ := abs_le.1 hH
         rw [hDsdef]

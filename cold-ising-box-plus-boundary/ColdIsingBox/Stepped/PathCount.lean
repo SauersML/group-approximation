@@ -40,13 +40,13 @@ variable {k : ℕ} {g : Cell k → ℤ} {G : Finset (Cell k → Col)} {U W : Fin
 
 /-! ## 1. Moving the sites inside the columns -/
 
-theorem moved_lift (hk : 2 ≤ k) (hg : Tame g) (hA : Apart g (baseWall g U) (walls g U) G)
+theorem moved_lift (hk : 2 ≤ k) (hg : Tame g) (hA : Apart g (baseWall g U) (walls g U) (stdW g U) G)
     (haway : Away g U G W) {C K : Set (Cell k)} {θ : Cell k → ℤ → ℤ}
     (h : Moved C K (fun v z ↦ spins (Frame.ground k) (flatOf g U) (up v z))
       (fun v z ↦ spins (Frame.ground k) W (up v z)) θ) :
     ∃ θ', Moved C K (fun v z ↦ spins (ground g) U (up v z))
       (fun v z ↦ spins (ground g) (liftState g U W) (up v z)) θ' := by
-  obtain ⟨b, hb⟩ : ∃ b, b = baseWall g U := ⟨_, rfl⟩
+  obtain ⟨b, hb⟩ : ∃ b, b = spec g U := ⟨_, rfl⟩
   obtain ⟨θ', hθ'⟩ : ∃ θ' : Cell k → ℤ → ℤ, ∀ v z, θ' v z =
       if Regular (b v) then θ v (z - height (b v)) + height (b v) else z :=
     ⟨_, fun _ _ ↦ rfl⟩
@@ -165,17 +165,17 @@ theorem within_of_of {p : Bond (k + 1)} {y : Site (k + 1)} (hy : Of p y)
       constructor <;> omega
   exact ⟨within_two h (key _ (Or.inl rfl)), within_two h (key _ (Or.inr rfl))⟩
 
-theorem few_lift (hk : 2 ≤ k) (hg : Tame g) (hA : Apart g (baseWall g U) (walls g U) G)
+theorem few_lift (hk : 2 ≤ k) (hg : Tame g) (hA : Apart g (baseWall g U) (walls g U) (stdW g U) G)
     (W : Finset (Site (k + 1))) {Y : Set (Cell k)} (hY : ∀ x ∈ Y, Within G 1 x) {N : ℕ}
     (h : ∀ A : Finset (Bond (k + 1)),
       (∀ p ∈ A, Over Y p ∧ bd (spins (Frame.ground k) W) p ≠ 0) → A.card ≤ N)
     (A : Finset (Bond (k + 1)))
     (hAY : ∀ p ∈ A, Over Y p ∧ bd (spins (ground g) (liftState g U W)) p ≠ 0) : A.card ≤ N := by
   obtain ⟨down, hdown⟩ : ∃ down : Bond (k + 1) → Bond (k + 1), ∀ q,
-      down q = (downSite (baseWall g U) q.1, q.2) := ⟨_, fun _ ↦ rfl⟩
-  have hup : ∀ q, (upSite (baseWall g U) (down q).1, (down q).2) = q := fun q ↦ by
+      down q = (downSite (spec g U) q.1, q.2) := ⟨_, fun _ ↦ rfl⟩
+  have hup : ∀ q, (upSite (spec g U) (down q).1, (down q).2) = q := fun q ↦ by
     rw [hdown]
-    change (upSite (baseWall g U) (downSite (baseWall g U) q.1), q.2) = q
+    change (upSite (spec g U) (downSite (spec g U) q.1), q.2) = q
     rw [upSite_downSite]
   have hinj : Function.Injective down := fun q q' e ↦ by
     rw [← hup q, ← hup q', e]
@@ -329,13 +329,13 @@ structure Carried (g : Cell (m + 1) → ℤ) (b₀ : Cell (m + 1) → Col)
   two : 2 ≤ m + 1
   tame : Tame g
   zero_or_one : ∀ x, g x = 0 ∨ g x = 1
-  base : ∀ U ∈ Ts, baseWall g U = b₀
+  base : ∀ U ∈ Ts, spec g U = b₀
   interface : ∀ U ∈ Ts, IsInterface (cols g U) ∧ NoBubble (bd (spins (ground g) U))
   flat : ∀ U ∈ Ts, flatOf g U ∈ T
-  apart : ∀ U ∈ Ts, ∀ G ∈ stdGroups g U, Apart g (baseWall g U) (walls g U) G
+  apart : ∀ U ∈ Ts, ∀ G ∈ stdGroups g U, Apart g (baseWall g U) (walls g U) (stdW g U) G
   inside : ∀ U ∈ Ts, U ⊆ Ds
   room : ∀ U ∈ Ts, ∀ G ∈ stdGroups g U, ∀ w ∈ D, (Fin.tail w : Cell (m + 1)) ∈ covered G →
-    upSite (baseWall g U) w ∈ Ds
+    upSite (spec g U) w ∈ Ds
 
 /-- The flat pair that belongs to a stepped one. -/
 noncomputable def flatPair (g : Cell (m + 1) → ℤ) (i : Frame.Pairs (m + 1)) :
@@ -520,8 +520,8 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
           have key : ∀ U ∈ Ts, Compatible b₀ (cols 0 (flatOf g U)) ∧
               cols g U = graft b₀ (cols 0 (flatOf g U)) := by
             intro U hU
-            have h' := graft_conf hk (isFamily_walls hk h.tame U)
-            rw [cols_eq_compose hk h.tame, ← cols_flatOf hk h.tame U, h.base U hU] at h'
+            have h' := graft_spec hk h.tame U
+            rw [h.base U hU] at h'
             exact h'
           obtain ⟨c₁, e₁⟩ := key _ hU
           obtain ⟨c₂, e₂⟩ := key _ hU₀
@@ -531,7 +531,7 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
               if y = x then cols 0 (flatOf g q₀.1.1) x else Walls.flat 0 := ⟨_, fun _ ↦ rfl⟩
           have hbase : ∀ y, IsColumn (b₀ y) := fun y ↦ by
             rw [← h.base _ hU]
-            exact (isFamily_walls hk h.tame q.1.1).config.column y
+            exact (isConfig_spec hk h.tame q.1.1).column y
           have hcomp : ∀ (a : Cell (m + 1) → Col) (c : Col), (∀ y, a y =
               if y = x then c else Walls.flat 0) → (Regular (b₀ x) ∨ Regular c) →
               Compatible b₀ a := by
