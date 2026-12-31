@@ -300,7 +300,7 @@ theorem exists_excess_bound (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwo
         ring_nf
     refine (ENNReal.toReal_le_of_le_ofReal (by positivity) h1).trans ?_
     have h2 : (2 * (n : ℝ) + 1) ≤ (2 * A + 1) * s := by
-      have e : (2 * A + 1) * (s : ℝ) = 2 * ((2 * K + 24) * s) + s := by rw [hA]; ring
+      have e : (2 * A + 1) * (s : ℝ) = 2 * ((2 * K + 44) * s) + s := by rw [hA]; ring
       linarith
     have h3 := pow_le_pow_left₀ (by positivity) h2 2
     rw [mul_pow] at h3
