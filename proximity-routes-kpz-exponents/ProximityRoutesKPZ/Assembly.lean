@@ -283,7 +283,7 @@ def outPts (m : ℕ) (V : Set ℂ) (C : Finset (ℤ × ℤ)) : Set ℂ :=
   {u | u ∈ pts m V C ∧ big m u ∈ Outer C}
 
 /-- The lune of two points. -/
-def lune (u v : ℂ) : Set ℂ := ball u (dist u v) ∩ ball v (dist u v)
+noncomputable def lune (u v : ℂ) : Set ℂ := ball u (dist u v) ∩ ball v (dist u v)
 
 /-- A pair whose lune lies in the region. -/
 def Adm (m : ℕ) (C : Finset (ℤ × ℤ)) (u v : ℂ) : Prop := lune u v ⊆ Reg m C
