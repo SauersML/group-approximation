@@ -27,7 +27,7 @@ set_option autoImplicit false
 
 namespace ColdIsing.Stepped
 
-open Walls
+open Walls Walls.Compose
 
 /-! ## The ground state -/
 
@@ -125,8 +125,8 @@ theorem stair_up (hN : Large a₀ c₀ M N a) {t : ℤ} (ht : N < t) :
   unfold stair
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   constructor
-  · rw [if_neg (by omega)]
-  · rw [if_pos (by omega)]
+  · split_ifs <;> omega
+  · split_ifs <;> omega
 
 theorem stair_right (hN : Large a₀ c₀ M N a) {t : ℤ} (ht : N < t) :
     stair a₀ c₀ M ![t, c₀ - 1] = 1 ∧ stair a₀ c₀ M ![t, c₀] = 0 := by
@@ -135,8 +135,8 @@ theorem stair_right (hN : Large a₀ c₀ M N a) {t : ℤ} (ht : N < t) :
   unfold stair
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   constructor
-  · rw [if_neg (by omega)]
-  · rw [if_pos (by omega)]
+  · split_ifs <;> omega
+  · split_ifs <;> omega
 
 theorem upFace_bad (hN : Large a₀ c₀ M N a) {t : ℤ} (ht : N < t) : upFace a₀ t ∈ bad a := by
   have h := stair_up hN ht

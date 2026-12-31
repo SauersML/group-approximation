@@ -134,7 +134,7 @@ theorem swap_eq_prod (d : ℕ) : ∀ i j : Fin n, (j : ℕ) = i + d →
         exact hsw
 
 /-- A permutation is a product of at most as many exchanges as it moves places. -/
-theorem perm_eq_prod (m : ℕ) : ∀ ρ : Perm (Fin n), ρ.support.card = m →
+theorem perm_eq_prod (m : ℕ) : ∀ ρ : Perm (Fin n), ρ.supportFinset.card = m →
     ∃ l : List (Perm (Fin n)), l.length ≤ m ∧ l.prod = ρ ∧ ∀ τ ∈ l, ∃ i j, τ = swap i j := by
   induction m using Nat.strong_induction_on with
   | _ m ih =>
@@ -189,8 +189,8 @@ theorem variance_le_adjacent (f : Perm (Fin n) → ℝ) :
   have hρ : ∀ ρ : Perm (Fin n), change f ρ ≤ 4 * (n : ℝ) ^ 4 * adjacentChange f := by
     intro ρ
     obtain ⟨l, hl, hp, hm⟩ := perm_eq_prod _ ρ rfl
-    have hsupp : ρ.support.card ≤ n := by
-      simpa using ρ.support.card_le_univ
+    have hsupp : ρ.supportFinset.card ≤ n := by
+      simpa using ρ.supportFinset.card_le_univ
     have hA : 0 ≤ adjacentChange f := sum_nonneg fun _ _ ↦ change_nonneg _ _
     have h := change_prod f l (B := (2 * n : ℝ) ^ 2 * adjacentChange f) fun τ hτ ↦ by
       obtain ⟨i, j, rfl⟩ := hm τ hτ

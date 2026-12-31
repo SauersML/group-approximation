@@ -187,10 +187,10 @@ theorem relaxes_desc_of_step {b α δ : ℝ} {L K i P Q : ℕ} {p : Lex (Fin 1 �
       constructor
       · rintro ⟨j, _, h⟩
         rw [Subsingleton.elim j 0] at h
-        exact hlev ▸ h
+        exact h.trans_eq hlev
       · intro h
         exact ⟨0, fun j hj ↦ absurd hj (by rw [Subsingleton.elim j 0]; exact lt_irrefl _),
-          hlev.symm ▸ h⟩
+          h.trans_eq hlev.symm⟩
     have hsite : ∀ q : ℤ × ℤ, y = siteAt p q ↔ y 0 = ofLex p 0 ∧ (y 1, y 2) = q := by
       intro q
       constructor
