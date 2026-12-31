@@ -121,7 +121,7 @@ lemma pt_evenGrid {M : ℕ} (hM : 0 < M) {c : ℕ} (hc : c ≤ M) :
 
 attribute [local irreducible] OAI.Heisenberg.LayeredExchange.coinWiring
 
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 1000000 in
 /-- In every cube the line of the origin at time `0` misses the boundary with probability at most
 `(5 / β) ^ (10 / 11)`, for all large `β`. -/
 theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ β : ℝ, 5 * s₀ ≤ β →
@@ -537,10 +537,8 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
           intro m h w e
           simp only [hst] at e ⊢
           rw [pow_succ', Perm.mul_apply, e]
-          simp only [hπ, LayeredExchange.coinWiring]
-          refine Prod.ext rfl ?_
-          by_cases hc : c ⟨m % (n + 1), h⟩ = true <;>
-            simp [hc, Equiv.swap_apply_def] <;> split_ifs <;> simp_all
+          rw [hπ]
+          exact LayeredExchange.coinWiring_apply a b c _ w
         have rot : ∀ m (h : m % (n + 1) < n + 1),
             finRotate (n + 1) ⟨m % (n + 1), h⟩ = ⟨(m + 1) % (n + 1), Nat.mod_lt _ n.succ_pos⟩ := by
           intro m h

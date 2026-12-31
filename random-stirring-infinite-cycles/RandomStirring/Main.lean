@@ -4,12 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import RandomStirring.Induction
+public import RandomStirring.Bridge
 public import RandomStirring.Lattice
 public import RandomStirring.ZeroOne
 
 /-!
-# Infinite cycles from the return estimate
+# Infinite cycles from dimension three
 -/
 
 @[expose] public section
@@ -21,35 +21,20 @@ open Equiv (Perm)
 
 namespace RandomStirring
 
-theorem infinite_cycles_proof (d : ℕ) (hd : 3 ≤ d) (H : ReturnEstimate d) :
+theorem infinite_cycles_proof (d : ℕ) (hd : 3 ≤ d) :
     ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, β₀ ≤ β →
       (∀ᵐ ω ∂stirLaw d β, ∃ σ : Perm (Site d), ∀ x y, Carries ω x 0 y ↔ y = σ x) ∧
       (stirLaw d β).real {ω | (cycleOf ω 0).Finite} ≤ (5 / β) ^ ((10 : ℝ) / 11) ∧
       (5 / β) ^ ((10 : ℝ) / 11) < 1 / 4 ∧
       ∀ᵐ ω ∂stirLaw d β, ∃ x : Site d, (cycleOf ω x).Infinite := by
-  obtain ⟨p₀, hp0, hp4, cube⟩ := cube_bound H
-  set β₀ := 5 * p₀ ^ (-(11 : ℝ) / 10) with hβ₀
-  have hβ0 : 0 < β₀ := mul_pos (by norm_num) (Real.rpow_pos_of_pos hp0 _)
-  refine ⟨β₀, hβ0, fun β hβ => ?_⟩
+  obtain ⟨s₀, hs0, cube⟩ := cube_bound d hd
+  have hβ0 : (0 : ℝ) < 5 * s₀ := mul_pos (by norm_num) hs0
+  refine ⟨5 * s₀, hβ0, fun β hβ => ?_⟩
   have hβp : 0 < β := hβ0.trans_le hβ
   have h5 : 0 < 5 / β := div_pos (by norm_num) hβp
+  obtain ⟨p4, bound⟩ := cube β hβ
   set p := (5 / β) ^ ((10 : ℝ) / 11) with hp
   have pp : 0 < p := Real.rpow_pos_of_pos h5 _
-  have inv : ∀ q : ℝ, 0 < q → (q ^ (-(11 : ℝ) / 10)) ^ (-((10 : ℝ) / 11)) = q := by
-    intro q hq
-    rw [← Real.rpow_mul hq.le, show -(11 : ℝ) / 10 * -(10 / 11) = 1 by norm_num, Real.rpow_one]
-  have ple : p ≤ p₀ := by
-    have h1 : 5 / β ≤ (p₀ ^ (-(11 : ℝ) / 10))⁻¹ := by
-      rw [div_le_iff₀ hβp, inv_mul_eq_div, le_div_iff₀ (Real.rpow_pos_of_pos hp0 _)]
-      exact hβ
-    have h2 := Real.rpow_le_rpow h5.le h1 (show (0 : ℝ) ≤ 10 / 11 by norm_num)
-    rwa [Real.inv_rpow (Real.rpow_nonneg hp0.le _), ← Real.rpow_neg (Real.rpow_nonneg hp0.le _),
-      inv _ hp0] at h2
-  have βp : 5 * p ^ (-(11 : ℝ) / 10) = β := by
-    rw [hp, ← Real.rpow_mul h5.le, show (10 : ℝ) / 11 * (-(11) / 10) = -1 by norm_num,
-      Real.rpow_neg_one, inv_div]
-    field_simp
-  have bound := cube p pp ple β βp.le
   obtain ⟨M, hM, nice⟩ := ae_nice (d := d) β
   set μ := stirLaw d β with hμ
   have h0 : ∀ N : ℕ, (0 : Site d) ∈ box d N := fun N => mem_box fun k => by simp
@@ -73,10 +58,9 @@ theorem infinite_cycles_proof (d : ℕ) (hd : 3 ≤ d) (H : ReturnEstimate d) :
       have : F n ⊆ E n := Set.iInter₂_subset n le_rfl
       refine (measure_mono this).trans ?_
       rw [← ofReal_measureReal (measure_ne_top μ (E n))]
-      exact ENNReal.ofReal_le_ofReal (bound n _)
+      exact ENNReal.ofReal_le_ofReal (bound n (h0 n))
     rw [measureReal_def]
     exact ENNReal.toReal_le_of_le_ofReal pp.le ((measure_mono_ae sub).trans le)
-  have p4 : p < 1 / 4 := lt_of_le_of_lt ple hp4
   refine ⟨?_, finite, p4, ?_⟩
   · filter_upwards [nice] with ω hω
     exact exists_perm hM hω

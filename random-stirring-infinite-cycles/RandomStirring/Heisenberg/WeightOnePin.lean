@@ -25,6 +25,18 @@ open scoped Classical
 
 variable {V : Type*} [Fintype V] {n : ℕ}
 
+/-- What the layers do to a point: move to the next layer, and swap if the coin says so. -/
+lemma coinWiring_apply [DecidableEq V] (a b : Fin (n + 1) → V) (c : Fin (n + 1) → Bool)
+    (t : Fin (n + 1)) (w : V) :
+    coinWiring (finRotate (n + 1)) a b c (t, w) =
+      (finRotate (n + 1) t, (if c t then Equiv.swap (a t) (b t) else 1 : Perm V) w) := by
+  refine (wiring_apply _ _ _ _).trans (Prod.ext rfl ?_)
+  dsimp only
+  split_ifs
+  · simp only [Equiv.swap_apply_def]
+    split_ifs <;> rfl
+  · rfl
+
 /-- One period of layers, as a product of factors: one swap per layer, then the move to the next
 layer. -/
 lemma coinWiring_eq_yardPerm (a b : Fin (n + 1) → V) (c : Fin (n + 1) → Bool) :

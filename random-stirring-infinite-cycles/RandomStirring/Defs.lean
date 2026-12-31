@@ -137,43 +137,6 @@ noncomputable def meanReturn (d : ℕ) (β : ℝ) (N : ℕ) (E : Set (Box d N ×
     ℝ :=
   (∑ x ∈ X, (stirLaw d β).real {ω | ReturnsFirst ω N E τ X x}) / X.card
 
-/-! ### Sparse sets, chosen times and the hypothesis -/
-
-/-- Every ball of radius `ρ` in the maximum norm contains at most `L (1 + ρ)^(1/100)` points of
-`X`. -/
-def Sparse (L : ℝ) (X : Finset (Box d N)) : Prop :=
-  ∀ c : Site d, ∀ ρ : ℝ, 0 ≤ ρ →
-    ((X.filter fun x => ∀ k, |((x.1 k - c k : ℤ) : ℝ)| ≤ ρ).card : ℝ) ≤
-      L * (1 + ρ) ^ ((1 : ℝ) / 100)
-
-/-- Finitely many times on the circle `[0, 1)`, among them `0`, with gaps of at most `δ`. -/
-def ChosenTimes (Θ : Finset ℝ) (δ : ℝ) : Prop :=
-  (∀ θ ∈ Θ, θ ∈ Set.Ico (0 : ℝ) 1) ∧ (0 : ℝ) ∈ Θ ∧
-    ∀ u ∈ Set.Icc (0 : ℝ) 1, ∃ θ ∈ Θ, θ ≤ u ∧ u - θ ≤ δ
-
-/-- Sparse sets at chosen times miss the pins `E` with probability at most `p` to the size. -/
-def PinBound (d N : ℕ) (β L p : ℝ) (Θ : Finset ℝ) (E : Set (Box d N × ℝ)) : Prop :=
-  ∀ τ ∈ Θ, ∀ A : Finset (Box d N), A.Nonempty → Sparse L A → (∀ x ∈ A, (x, τ) ∉ E) →
-    (stirLaw d β).real {ω | ∀ x ∈ A, Misses ω N E (x, τ)} ≤ p ^ A.card
-
-open Classical in
-/-- **The hypothesis.** The return estimate of the OpenAI paper *Spontaneous magnetization in the
-quantum Heisenberg ferromagnet* (2026), Sections 4 to 7, for cycles of weight one: if sparse sets
-miss the pins `E ∪ T` only with probability `p` to their size, then the mean probability that a
-line from the sparse set `T` returns to `T` before it meets `E` is at most `p`.
-
-The paper states and proves its estimates for cycles of weight two. That they hold for weight one,
-in this form, is **not** a theorem printed there. It is not proved in Lean here. -/
-def ReturnEstimate (d : ℕ) : Prop :=
-  ∃ L : ℝ, 1 ≤ L ∧ ∃ p₀ : ℝ, 0 < p₀ ∧ p₀ < 1 / 4 ∧
-    ∀ p : ℝ, 0 < p → p ≤ p₀ → ∀ β : ℝ, 5 * p ^ (-(11 : ℝ) / 10) ≤ β →
-    ∀ (N : ℕ) (Θ : Finset ℝ), ChosenTimes Θ (p ^ (4 * d) / β) →
-    ∀ F : Finset (Box d N × ℝ), (∀ q ∈ F, q.2 ∈ Θ) →
-    ∀ τ ∈ Θ, ∀ X : Finset (Box d N), X.Nonempty → Sparse L X →
-      (∀ x ∈ X, (x, τ) ∉ boundary d N ∪ ↑F) →
-      PinBound d N β L p Θ (boundary d N ∪ ↑(F ∪ X.image fun x => (x, τ))) →
-      meanReturn d β N (boundary d N ∪ ↑F) τ X ≤ p
-
 /-! ### The stirring on the whole grid -/
 
 /-- A clock on an edge between `x` and `y` rings at time `u`. -/

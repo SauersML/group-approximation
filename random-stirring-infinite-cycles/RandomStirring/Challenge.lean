@@ -17,9 +17,7 @@ A particle sits on every point of `ℤ^d`, and neighbours exchange places at the
 clocks of rate `1/2`. The question of B. Tóth (printed as his conjecture by Elboim and Sly, and asked
 for `ℤ^d` by O. Angel): does the permutation at a large time have an infinite cycle when `d ≥ 3`?
 
-Three theorems. `first_returns_negatively_dependent` and `pin_test` are unconditional.
-`infinite_cycles` is **conditional** on `ReturnEstimate d`, the return estimate of the OpenAI paper on
-the quantum Heisenberg ferromagnet (24 September 2026), taken at weight one.
+Three theorems: `first_returns_negatively_dependent`, `pin_test` and `infinite_cycles`.
 -/
 
 @[expose] public section
@@ -143,43 +141,6 @@ noncomputable def meanReturn (d : ℕ) (β : ℝ) (N : ℕ) (E : Set (Box d N ×
     ℝ :=
   (∑ x ∈ X, (stirLaw d β).real {ω | ReturnsFirst ω N E τ X x}) / X.card
 
-/-! ### Sparse sets, chosen times and the hypothesis -/
-
-/-- Every ball of radius `ρ` in the maximum norm contains at most `L (1 + ρ)^(1/100)` points of
-`X`. -/
-def Sparse (L : ℝ) (X : Finset (Box d N)) : Prop :=
-  ∀ c : Site d, ∀ ρ : ℝ, 0 ≤ ρ →
-    ((X.filter fun x => ∀ k, |((x.1 k - c k : ℤ) : ℝ)| ≤ ρ).card : ℝ) ≤
-      L * (1 + ρ) ^ ((1 : ℝ) / 100)
-
-/-- Finitely many times on the circle `[0, 1)`, among them `0`, with gaps of at most `δ`. -/
-def ChosenTimes (Θ : Finset ℝ) (δ : ℝ) : Prop :=
-  (∀ θ ∈ Θ, θ ∈ Set.Ico (0 : ℝ) 1) ∧ (0 : ℝ) ∈ Θ ∧
-    ∀ u ∈ Set.Icc (0 : ℝ) 1, ∃ θ ∈ Θ, θ ≤ u ∧ u - θ ≤ δ
-
-/-- Sparse sets at chosen times miss the pins `E` with probability at most `p` to the size. -/
-def PinBound (d N : ℕ) (β L p : ℝ) (Θ : Finset ℝ) (E : Set (Box d N × ℝ)) : Prop :=
-  ∀ τ ∈ Θ, ∀ A : Finset (Box d N), A.Nonempty → Sparse L A → (∀ x ∈ A, (x, τ) ∉ E) →
-    (stirLaw d β).real {ω | ∀ x ∈ A, Misses ω N E (x, τ)} ≤ p ^ A.card
-
-open Classical in
-/-- **The hypothesis.** The return estimate of the OpenAI paper *Spontaneous magnetization in the
-quantum Heisenberg ferromagnet* (2026), Sections 4 to 7, for cycles of weight one: if sparse sets
-miss the pins `E ∪ T` only with probability `p` to their size, then the mean probability that a
-line from the sparse set `T` returns to `T` before it meets `E` is at most `p`.
-
-The paper states and proves its estimates for cycles of weight two. That they hold for weight one,
-in this form, is **not** a theorem printed there. It is not proved in Lean here. -/
-def ReturnEstimate (d : ℕ) : Prop :=
-  ∃ L : ℝ, 1 ≤ L ∧ ∃ p₀ : ℝ, 0 < p₀ ∧ p₀ < 1 / 4 ∧
-    ∀ p : ℝ, 0 < p → p ≤ p₀ → ∀ β : ℝ, 5 * p ^ (-(11 : ℝ) / 10) ≤ β →
-    ∀ (N : ℕ) (Θ : Finset ℝ), ChosenTimes Θ (p ^ (4 * d) / β) →
-    ∀ F : Finset (Box d N × ℝ), (∀ q ∈ F, q.2 ∈ Θ) →
-    ∀ τ ∈ Θ, ∀ X : Finset (Box d N), X.Nonempty → Sparse L X →
-      (∀ x ∈ X, (x, τ) ∉ boundary d N ∪ ↑F) →
-      PinBound d N β L p Θ (boundary d N ∪ ↑(F ∪ X.image fun x => (x, τ))) →
-      meanReturn d β N (boundary d N ∪ ↑F) τ X ≤ p
-
 /-! ### The stirring on the whole grid -/
 
 /-- A clock on an edge between `x` and `y` rings at time `u`. -/
@@ -227,10 +188,10 @@ theorem pin_test (d : ℕ) (β : ℝ) (N : ℕ) (F : Finset (Box d N × ℝ))
       meanReturn d β N E τ X ^ X.card := by
   sorry
 
-/-- **Infinite cycles from dimension three, given the return estimate.** For all large times `β` the
+/-- **Infinite cycles from dimension three.** For all large times `β` the
 stirring on `ℤ^d` defines a permutation, the cycle of the origin is finite with probability at most
 `(5 / β)^(10/11) < 1/4`, and almost surely there is an infinite cycle. -/
-theorem infinite_cycles (d : ℕ) (hd : 3 ≤ d) (H : ReturnEstimate d) :
+theorem infinite_cycles (d : ℕ) (hd : 3 ≤ d) :
     ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, β₀ ≤ β →
       (∀ᵐ ω ∂stirLaw d β, ∃ σ : Perm (Site d), ∀ x y, Carries ω x 0 y ↔ y = σ x) ∧
       (stirLaw d β).real {ω | (cycleOf ω 0).Finite} ≤ (5 / β) ^ ((10 : ℝ) / 11) ∧
