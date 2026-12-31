@@ -65,7 +65,7 @@ theorem jMeas_pull {b : Ω → Graded E} (hb : JMeas b) {g : E → E} (hg : Cont
     (hb n).comp_measurable
       (measurable_fst.prodMk (hg.continuous.measurable.comp measurable_snd))
   have h2 : StronglyMeasurable fun p : Ω × E => fderiv ℝ g p.2 :=
-    ((hg.continuous_fderiv (by simp)).comp continuous_snd).stronglyMeasurable
+    (hg.continuous_fderiv (by simp)).comp_stronglyMeasurable measurable_snd.stronglyMeasurable
   exact (continuous_formComp n).comp_stronglyMeasurable (h1.prodMk h2)
 
 theorem jMeas_cone0 {b : Ω → Graded E} (hb : JMeas b) (q : ℕ) :
@@ -137,14 +137,17 @@ theorem jMeas_family {f : Ω → E → E} (hf : ∀ om, ContDiff ℝ ∞ (f om))
       funext p
       ext v
       conv_lhs => rw [← β.sum_repr v]
-      rw [map_sum, sum_apply]
+      rw [_root_.map_sum, sum_apply]
       refine sum_congr rfl fun i _ => ?_
       rw [map_smul]
       rfl
     rw [e]
     refine Finset.stronglyMeasurable_fun_sum _ fun i _ => ?_
-    exact ((ContinuousLinearMap.smulRightL ℝ E E
-      (β.coord i).toContinuousLinearMap).continuous).comp_stronglyMeasurable (hd (β i))
+    have hc : Continuous fun y : E => (β.coord i).toContinuousLinearMap.smulRight y :=
+      isBoundedBilinearMap_smulRight.continuous.comp
+        (continuous_const.prodMk continuous_id :
+          Continuous fun y : E => ((β.coord i).toContinuousLinearMap, y))
+    exact hc.comp_stronglyMeasurable (hd (β i))
   intro n
   have h1 : StronglyMeasurable fun p : Ω × E => a n (f p.1 p.2) :=
     (ha n).continuous.comp_stronglyMeasurable hj
@@ -163,9 +166,11 @@ theorem measurable_tmap {f : Ω → E → E} (hf : ∀ om, ContDiff ℝ ∞ (f o
   have h3 : StronglyMeasurable fun om =>
       c.cones (pullG (f om) (c'.whit m a)) m (Fin.tail x) 0 (x 0 • (0 : E)) :=
     (h2 0).comp_measurable (measurable_id.prodMk measurable_const)
-  have h4 : Measurable fun om => c.integrals (pullG (f om) (c'.whit m a)) m x :=
-    ((ContinuousAlternatingMap.apply ℝ E ℂ (0 : Fin 0 → E)).continuous.comp_stronglyMeasurable
+  have h4 : Measurable fun om => c.integrals (pullG (f om) (c'.whit m a)) m x := by
+    unfold Cover.integrals
+    exact ((ContinuousAlternatingMap.apply ℝ E ℂ (0 : Fin 0 → E)).continuous.comp_stronglyMeasurable
       h3).measurable
+  unfold tmap Cover.J
   exact measurable_const.mul h4
 
 end RankOneMERigidity.Lib.Whitney

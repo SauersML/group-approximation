@@ -721,8 +721,8 @@ theorem Jop_apply (n : ℕ) (ω : Ω) (v : L2 (Tup R (k + 2))) (x : Tup R (k + 2
       ext y
       rw [Finsupp.mem_support_iff, Finsupp.single_apply, mem_singleton]
       split_ifs with h'
-      · exact ⟨fun _ => h'.symm, fun _ => one_ne_zero⟩
-      · exact ⟨fun h'' => absurd rfl h'', fun h'' => absurd h''.symm h'⟩
+      · exact ⟨fun _ => h', fun _ => one_ne_zero⟩
+      · exact ⟨fun h'' => absurd rfl h'', fun h'' => absurd h'' h'⟩
     rw [hs, sum_singleton, Finsupp.single_eq_same,
       Complex.ofReal_one, one_mul]
 
@@ -884,8 +884,9 @@ theorem density (hX : IsFundamentalDomain G X μ) (hY : IsFundamentalDomain H Y 
     rw [← lintegral_indicator_one s]
     refine lintegral_mono fun ω => ?_
     refine (tsum_entry_row_le (𝒢.T1 D n) (𝒢.norm_T1 D n) kk ω j.1).trans ?_
-    refine Set.indicator_le_indicator_of_subset (fun ω h hb => (show 𝒢.T1 D n ω (e j.1) ≠ 0 from h) ?_) (fun _ => zero_le) ω
-    exact 𝒢.T1_e D j.1 hb
+    have sub : {ω | 𝒢.T1 D n ω (e j.1) ≠ 0} ⊆ {ω | ¬𝒢.Bg n ω j.1.1} :=
+      fun ω h hb => h (𝒢.T1_e D j.1 hb)
+    exact Set.indicator_le_indicator_of_subset sub (fun _ => zero_le) ω
   have bound2 : ∀ n, ∑ x ∈ base, ∫⁻ ω in Y,
       ENNReal.ofReal (‖(crange (𝒢.T2 D n ω)).starProjection (e x)‖ ^ 2) ∂μ ≤ B2 n := by
     intro n
@@ -922,8 +923,9 @@ theorem density (hX : IsFundamentalDomain G X μ) (hY : IsFundamentalDomain H Y 
     rw [← lintegral_indicator_one s]
     refine lintegral_mono fun ω => ?_
     refine (tsum_entry_row_le (𝒢.T2 D n) (𝒢.norm_T2 D n) kk ω j.1).trans ?_
-    refine Set.indicator_le_indicator_of_subset (fun ω h hb => (show 𝒢.T2 D n ω (e j.1) ≠ 0 from h) ?_) (fun _ => zero_le) ω
-    exact 𝒢.T2_e D j.1 hb
+    have sub : {ω | 𝒢.T2 D n ω (e j.1) ≠ 0} ⊆ {ω | ¬𝒢.Ag n ω j.1.1} :=
+      fun ω h hb => h (𝒢.T2_e D j.1 hb)
+    exact Set.indicator_le_indicator_of_subset sub (fun _ => zero_le) ω
   -- the bounds tend to zero
   have lim : Tendsto (fun n => B1 n + B2 n) atTop (𝓝 0) := by
     have h1 : Tendsto B1 atTop (𝓝 (∑ _j : Base R' (k + 2), 0)) := by

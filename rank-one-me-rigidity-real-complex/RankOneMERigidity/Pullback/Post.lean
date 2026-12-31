@@ -145,7 +145,7 @@ theorem postG_whit (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) :
   rw [_root_.map_sum]
   refine sum_congr rfl fun x _ => ?_
   change postG L (M _ (x 0) (EW _ (List.ofFn (Fin.tail x)) (Cover.const0 (a fun j => (x j).1)))) n z = _
-  rw [postG_M, postG_EW L (fun i => c.contDiff_φ i.1) _ (Cover.smooth_const0 _), postG_const0]
+  rw [postG_M, postG_EW L (φ := fun i : c.near _ hA => c.φ i.1) (fun i => c.contDiff_φ i.1) _ (Cover.smooth_const0 _), postG_const0]
 
 theorem integrals_postG (k : ℕ) (x : Fin (k + 1) → Γ) {b : Graded E} (hb : Smooth b) :
     c.integrals (postG L b) k x = L (c.integrals b k x) := by
