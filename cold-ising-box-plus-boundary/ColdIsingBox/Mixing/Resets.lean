@@ -284,12 +284,12 @@ theorem exists_wide_reach (hn : 1 ≤ n) : ∃ c β₀ : ℝ, 0 ≤ c ∧ ∀ b 
         if Reach (glue (flatB h) W σ) W val v then 1 else 0) ≤ pathBound c b n L K := by
     intro W _ hW
     subst hW
-    have hlaw : law b ⟨(cylinder (base n L K) p q).map (addRightEmbedding s), flatB h⟩ =
-        law b ⟨(cylinder (base n L K) p q).map (addRightEmbedding s),
-          fun y ↦ flatB 0 (y - s)⟩ :=
-      congrArg (fun η ↦ law b ⟨(cylinder (base n L K) p q).map (addRightEmbedding s), η⟩)
-        hflat
-    rw [hlaw, mean_law_shift]
+    have hcongr : ∀ (η η' : Site (n + 2) → Bool), η = η' →
+        ∀ (W : Finset (Site (n + 2))) (f : (W → Bool) → ℝ),
+          mean (law b ⟨W, η⟩) f = mean (law b ⟨W, η'⟩) f := by
+      rintro η _ rfl W f
+      rfl
+    rw [hcongr _ _ hflat, mean_law_shift]
     refine le_trans (sum_le_sum fun σ _ ↦ mul_le_mul_of_nonneg_left ?_
       ((isProbability_law b _).nonneg σ)) hmain
     beta_reduce
@@ -352,12 +352,9 @@ theorem diff_top {b δ : ℝ} (hb : 0 ≤ b) {A : Finset (Site (n + 2))} (η : S
     (h : (mean (law b ⟨A, η⟩) fun σ ↦
       if Reach (glue η A σ) A true w then 1 else 0) ≤ δ) :
     mean (law b ⟨A, η⟩) (spinAt w) - mean (law b ⟨A, fun _ ↦ false⟩) (spinAt w) ≤ δ := by
-  have h1 := barrier hb η w
-  have h2 : (mean (law b ⟨A, η⟩) fun σ ↦ by
-      classical
-      exact if Reach (glue η A σ) A true w then 1 else 0) ≤ δ := by
-    refine le_of_eq_of_le (sum_congr rfl fun σ _ ↦ ?_) h
-    congr 1
+  have h1 : mean (law b ⟨A, η⟩) (spinAt w) ≤ mean (law b ⟨A, fun _ ↦ false⟩) (spinAt w) +
+      mean (law b ⟨A, η⟩) (fun σ ↦ if Reach (glue η A σ) A true w then 1 else 0) :=
+    (barrier hb η w).trans (le_of_eq (by congr))
   linarith
 
 /-- The same with plus and minus exchanged. -/
@@ -376,7 +373,11 @@ theorem diff_bottom {b δ : ℝ} (hb : 0 ≤ b) {A : Finset (Site (n + 2))} (η 
     refine sum_congr rfl fun σ _ ↦ ?_
     unfold spinAt
     cases h : σ w <;> simp [h]
-  have h1 := barrier hb (fun x ↦ !η x) w
+  have h1 : mean (law b ⟨A, fun x ↦ !η x⟩) (spinAt w) ≤
+      mean (law b ⟨A, fun _ ↦ false⟩) (spinAt w) + mean (law b ⟨A, fun x ↦ !η x⟩)
+        (fun σ ↦ if Reach (glue (fun x ↦ !η x) A σ) A true w then 1 else 0) := by
+    refine (barrier hb (fun x ↦ !η x) w).trans (le_of_eq ?_)
+    congr
   have h2 := hsum η
   have h3 := hsum fun _ ↦ true
   have h4 : (mean (law b ⟨A, fun x ↦ !η x⟩) fun σ ↦
