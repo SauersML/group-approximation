@@ -105,10 +105,20 @@ Green in `[library]` mode at commit 10fb9753fb:
   (`exists_ratio_bound`), Corollary 7.2 from Propositions 7.1 and 3.3 (`many_records`).
 * `EfronStein.lean`: `efron_stein`.
 
-Next: local errors `e(q)` and (1.2) from `exists_linear_route_all` and `exists_expBound_of_tail`
-(maxima by `ExpBound.sup`); the event `N_a` with locality (cf. `Fence.lean`); then `q(s) = o(s)`
-(upper bound by concatenating localized segment costs, independent when far apart; with
-`E T_s / s -> 1` and bounded second moments this gives `L^1` convergence); then Section 2.
+Added 12-31 (fourth session; see CI for the last green commit):
+* `LocalErrors.lean`: joining routes; `LocErr`; statement (1.2) (`T_le_of_locErr`); the random local
+  error with exponential tail at a disc of radius `ρ` (`exists_err`). For `e(q)` take `ρ = 7 S`,
+  `S` the first scale at which the cell is occupied (`Cells.Occ.near`), still to be done.
+* `Event.lean`: the event `N_a(x)` (`Full`, `Joined`, `Nev`), locality (`nev_iff_of_agree`,
+  `adj_local`), measurability, `exists_nev_bound`.
+* `Blocked.lean`: truncated segment costs `locCost`, locality, measurability, independence of far
+  segments (`indepFun_locCost`).
+* `LittleO.lean`: `exists_excess_bound` (replaces the subadditive ergodic theorem).
+* `QLittle.lean`: `exists_mu_qdev` (`T_n/n → μ` in mean, `q(n) = o(n)`), `exists_mu_Rq`
+  (`R(t) = o(t)`).
+
+Next: §2 (2.1) short connections, first bound, (2.2), (2.3), Lemma 2.1, Lemma 2.2; §3.
+Mathlib facts needed in §3: Prokhorov and Arzelà-Ascoli for tightness in `C`.
 
 ## Open
 

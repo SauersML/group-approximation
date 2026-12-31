@@ -324,14 +324,14 @@ lemma measurableSet_nev (h : IsPoissonProcess P ω) (hE : IsNetworkRule E) (x : 
 /-! ### Probability -/
 
 /-- The indices of the squares of side one which meet a square of half side `n`. -/
-noncomputable def box (n : ℕ) : Finset (ℤ × ℤ) :=
+noncomputable def sqr (n : ℕ) : Finset (ℤ × ℤ) :=
   Finset.Icc (-(n : ℤ)) n ×ˢ Finset.Icc (-(n : ℤ)) n
 
 lemma card_box (n : ℕ) : (box n).card = (2 * n + 1) ^ 2 := by
   have c1 : (Finset.Icc (-(n : ℤ)) n).card = 2 * n + 1 := by
     rw [Int.card_Icc]
     omega
-  rw [box, Finset.card_product, c1, pow_two]
+  rw [sqr, Finset.card_product, c1, pow_two]
 
 lemma mem_box {n : ℕ} {i : ℤ × ℤ} (h1 : -(n : ℝ) - 1 < i.1) (h2 : (i.1 : ℝ) < n + 1)
     (h3 : -(n : ℝ) - 1 < i.2) (h4 : (i.2 : ℝ) < n + 1) : i ∈ box n := by

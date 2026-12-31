@@ -77,7 +77,7 @@ lemma locCost_le (hM : 0 ≤ M) (x y : ℂ) (n : ℕ) (σ : ℝ) : locCost E V x
 
 lemma dist_xc_cellAt {n : ℕ} {i : ℤ × ℤ} (hi : i ∈ box n) (x : ℂ) :
     dist (xc (cellAt x i)) x ≤ 2 * n + 4 := by
-  rw [box, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc] at hi
+  rw [sqr, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc] at hi
   have key : ∀ (k : ℤ) (t : ℝ), -(n : ℤ) ≤ k → k ≤ n →
       |((⌊t⌋ + k : ℤ) : ℝ) + 1 / 2 - t| ≤ n + 2 := by
     intro k t h1 h2
@@ -325,11 +325,11 @@ theorem indepFun_locCost [IsProbabilityMeasure P] (h : IsPoissonProcess P ω)
     have := dist_triangle x v x'
     rw [dist_comm x v] at this
     linarith
-  set π : (Inside (closedBall x ρ)ᶜ → ℕ) → Inside (closedBall x' ρ) → ℕ := fun m A =>
-    m ⟨A.1, A.2.1, A.2.2.1, A.2.2.2.trans disj⟩ with hπ
-  have hπm : Measurable π := Measurable.of_eval fun A => measurable_pi_apply _
+  set pr : (Inside (closedBall x ρ)ᶜ → ℕ) → Inside (closedBall x' ρ) → ℕ := fun m A =>
+    m ⟨A.1, A.2.1, A.2.2.1, A.2.2.2.trans disj⟩ with hpr
+  have hprm : Measurable pr := Measurable.of_eval fun A => measurable_pi_apply _
   rw [e, e']
-  exact (h.indepFun_counts (closedBall x ρ)).comp hg (hg'.comp hπm)
+  exact (h.indepFun_counts (closedBall x ρ)).comp hg (hg'.comp hprm)
 
 end Ch2
 end ProximityRoutesKPZ
