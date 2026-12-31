@@ -75,19 +75,6 @@ lemma exponentsHold_of {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} {μ :
   by_contra hb
   exact hno ⟨l, hl, hlen, hb⟩
 
-/-- **Open.** What is left of `KPZStatement`. -/
-def OpenBounds : Prop :=
-  ∀ E : Set ℂ → ℂ → ℂ → Prop, IsNetworkRule E →
-    ∃ μ : ℝ, 1 < μ ∧ ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-      (ω : Ω → Set ℂ), IsPoissonProcess P ω →
-      (LengthBounds P μ E ω ∧
-        WanderingOrder P E (fun _ a => ω a) (fun _ a => nearest (ω a) 0)
-          (fun r a => nearest (ω a) (r : ℂ))) ∧
-      (LengthOrder P μ E (fun r a => ω a ∪ {0, (r : ℂ)}) (fun _ _ => {0})
-          (fun r _ => {(r : ℂ)}) ∧
-        WanderingOrder P E (fun r a => ω a ∪ {0, (r : ℂ)}) (fun _ _ => {0})
-          (fun r _ => {(r : ℂ)}))
-
 /-- **Open.** The bounds for the length between the nearest points which remain once the second
 moment is known (`Linear.exists_moment_bound`). -/
 def LengthBounds {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) (μ : ℝ)
@@ -109,6 +96,19 @@ theorem lengthOrder_of_bounds {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω
   refine ⟨c, C, max r₀ 1, hc, hC, fun r hr => ?_⟩
   exact ⟨(hm Ω P ω hω E hE r (le_trans (le_max_right _ _) hr)).1,
     h r (le_trans (le_max_left _ _) hr)⟩
+
+/-- **Open.** What is left of `KPZStatement`. -/
+def OpenBounds : Prop :=
+  ∀ E : Set ℂ → ℂ → ℂ → Prop, IsNetworkRule E →
+    ∃ μ : ℝ, 1 < μ ∧ ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (ω : Ω → Set ℂ), IsPoissonProcess P ω →
+      (LengthBounds P μ E ω ∧
+        WanderingOrder P E (fun _ a => ω a) (fun _ a => nearest (ω a) 0)
+          (fun r a => nearest (ω a) (r : ℂ))) ∧
+      (LengthOrder P μ E (fun r a => ω a ∪ {0, (r : ℂ)}) (fun _ _ => {0})
+          (fun r _ => {(r : ℂ)}) ∧
+        WanderingOrder P E (fun r a => ω a ∪ {0, (r : ℂ)}) (fun _ _ => {0})
+          (fun r _ => {(r : ℂ)}))
 
 /-- The statement follows from the open bounds. -/
 theorem kpz_of_openBounds (H : OpenBounds.{u}) : KPZStatement.{u} := by
