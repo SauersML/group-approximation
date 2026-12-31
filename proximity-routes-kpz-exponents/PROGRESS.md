@@ -156,28 +156,27 @@ Added 12-31 (fifth session, `Ch2/`; all green on CI, run 52996674259, commit a8d
 
 All of the above is green on CI (run 53005136318, commit 1d514dc4a4). NEXT: step 2 below.
 
-### Plan for the rest of chapter 2 (no limits, no Prokhorov, no Arzela-Ascoli)
+### Added 12-31, seventh session (`Ch2/`): Lemma 3.2, by a shorter route than the old plan
 
-* Lemma 3.2, by contradiction at one large record `L` with `P(cost_L ≤ L - ε R(L)) ≤ p`:
-  1. `exists_nondegenerate` and `p` small give `P(cost(0, L) - L > R/4) ≥ p1`; `exists_move` makes
-     it `> R/8` uniformly on boxes of half height `δ0 W` (both ends).
-  2. Fix a large `k`. A coarse piece of length `k L` whose cost is `≤ kL + η R` (η = k^-3) comes
-     from a chain of `k` fine pieces (cut at the columns, `exists_tube`, `exists_roadErr`), each
-     compared with grid points by `exists_move`; all shifts are tiny, so the chain stays in one box
-     `m` of half height `δ0 W`, and all `k` pieces at `m` have correction `≤ R/16`. These events are
-     independent for columns far apart (`locCost`, `lintegral_prod_local`), so the probability is
-     at most (number of boxes, polynomial in k) * (1 - p1)^(k/b).
-  3. Run the proof of (2.2) (`exists_lower` in `Lower.lean`) with step `s = k L` and large
-     exponent: per cell pair `(j, j')` use `exists_box_lower` at scale `kL` for the moments, step 2
-     for `|j' - j| ≤ 2`, the quadratic penalty for `|j' - j| ≥ 3`. Choose `k`, then `λ ≫ k^4`,
-     then `p`. The sum over `j'` of the factors is `< 1`, so
-     `E exp(θ (n s - cost_{ns})) ≤ C ρ^n`, against Jensen and `E cost_l / l → 1`
-     (`exists_mu_dev`). This needs a copy of `exists_lower` with the factor bound changed.
-  Then `E cost_L ≥ L` gives `Var cost_L ≥ c R(L)^2`.
-* Prop 3.3 before the limit: Efron-Stein by resampling vertical strips of width `s ~ L/N`;
-  `E Σ (j_i - j_(i-1))^2 ≤ C N` as in (2.2) with a small square added to each piece. Gives
-  `R(L) ≤ C √(L/s) log(2L/s) R(s)` at records, then `exists_ratio_bound` (Records.lean).
-* Then §§4-6 and Proposition 7.1.
+No independent blocks are used. Suppose `P(cost(0, L) <= L + A/8) <= p`.
+
+* `Uniform.lean` `exists_uniform`: every pair of vertices in neighbouring columns of a long box
+  gains `A/16` over its distance, outside a rare event (`exists_move` on grid frames).
+* `Coarse.lean` `exists_coarse`: cutting a route at the columns, length `k L` gains `k A / 32`.
+* `Variance.lean` `exists_often_below`: copy of `exists_lower` with step `k L`; with `E T_s / s -> 1`
+  this gives `P(cost_L <= L + A/8) > p`.
+* `AtRecords.lean` `exists_variance`: **Lemma 3.2**, `Var T_L >= c R(L)^2` at large records
+  with `R(L) <= eta L`.
+* `Strips.lean`: `isPoisson_strips`, `variance_le_strips` (Efron-Stein, drawing one strip anew).
+
+### Next: Prop 3.3, then §§4-6 and Proposition 7.1
+
+Non-asymptotic form of (3.1): `R(L) <= C sqrt(L/s) log(2L/s) R(s)` at large records `L`, `s <= L`;
+then `exists_ratio_bound` (Records.lean) with `beta = 7/10`. Upper bound for the variance: strips
+of width `~s/4`, `N ~ 4L/s` of them; resampling strip `i` raises the cost at most by the two
+corrections (old and new field) of the piece of the shortest route from before its first entry to
+after its last exit of the strips `i-1 .. i+1`; `E sum (j_i - j_(i-1))^2 <= C N` needs local
+versions of the variables of `exists_first_bound` and `lintegral_prod_classes`.
 
 ## Open
 
