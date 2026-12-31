@@ -26,7 +26,7 @@ noncomputable section
 namespace RankOneMERigidity.Lib.Pull
 
 open Finset Finsupp MeasureTheory Filter Lib.Chains Lib.Whitney Lib.Taut Lib.Forms
-  ContinuousAlternatingMap Lib.Whitney.Cover
+  ContinuousAlternatingMap Lib.Whitney.Cover Lib.Whitney.Frame
 open scoped ContDiff ENNReal NNReal Pointwise Topology InnerProductSpace
 
 theorem abs_isgn (m : ℕ) : |isgn m| = 1 := by
@@ -697,6 +697,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
       simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons, d0, Pi.add_apply, Pi.smul_apply,
         Pi.zero_apply, smul_zero, add_zero, smul_add]
+      try exact (congrArg _ (smul_zero _)).trans (add_zero _)
     simp only [hdh]
     rw [e]
     simp only [hκ]
