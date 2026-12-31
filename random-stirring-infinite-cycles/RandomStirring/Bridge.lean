@@ -537,7 +537,10 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
           intro m h w e
           simp only [hst] at e ⊢
           rw [pow_succ', Perm.mul_apply, e]
-          with_unfolding_all rfl
+          simp only [hπ, LayeredExchange.coinWiring]
+          refine Prod.ext rfl ?_
+          by_cases hc : c ⟨m % (n + 1), h⟩ = true <;>
+            simp [hc, Equiv.swap_apply_def] <;> split_ifs <;> simp_all
         have rot : ∀ m (h : m % (n + 1) < n + 1),
             finRotate (n + 1) ⟨m % (n + 1), h⟩ = ⟨(m + 1) % (n + 1), Nat.mod_lt _ n.succ_pos⟩ := by
           intro m h
@@ -682,10 +685,13 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
                   have l := finj.swap_apply e0.val.1 e0.val.2 w
                   have rr := (Subtype.val_injective (p := fun y => y ∈ box (k + 1) N)).swap_apply
                     (φ e0).1.1.1 ⟨edgeHead (φ e0).1.edge, (φ e0).1.2⟩ z'
-                  refine l.trans (Eq.trans ?_ rr.symm)
-                  rcases hφ e0 with ⟨-, h1, h2⟩ | ⟨-, h1, h2⟩
-                  · rw [h1, h2, hw]
-                  · rw [h1, h2, hw, Equiv.swap_comm]
+                  have mid : Equiv.swap e0.val.1.1.val e0.val.2.1.val w.1.val
+                      = Equiv.swap (φ e0).1.1.1.val (edgeHead (φ e0).1.edge) z'.val := by
+                    rcases hφ e0 with ⟨-, h1, h2⟩ | ⟨-, h1, h2⟩
+                    · rw [h1, h2, hw]
+                    · rw [h1, h2, hw, Equiv.swap_comm]
+                  unfold BoxEdge.swap
+                  convert l.trans (mid.trans rr.symm) using 4
                 show (st (base + (j + 1))).2.1.val = _
                 rw [now]
                 exact key _ _ rfl
