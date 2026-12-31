@@ -236,7 +236,9 @@ lemma Dc_le_of_agree (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W 
 lemma aemeasurable_series {α ι : Type*} [MeasurableSpace α] [Countable ι] {ν : Measure α}
     {f : ι → α → ℝ≥0∞} (h : ∀ i, AEMeasurable (f i) ν) :
     AEMeasurable (fun a => ∑' i, f i a) ν :=
-  ⟨fun a => ∑' i, (h i).mk (f i) a, Measurable.ennreal_tsum fun i => (h i).measurable_mk, by
+  ⟨fun a => ∑' i, (h i).mk (f i) a, by
+    simp only [ENNReal.tsum_eq_iSup_sum]
+    exact Measurable.iSup fun s => Finset.measurable_sum s fun i _ => (h i).measurable_mk, by
     filter_upwards [ae_all_iff.2 fun i => (h i).ae_eq_mk] with a ha
     exact tsum_congr ha⟩
 
@@ -1054,7 +1056,7 @@ theorem exists_lower_paths (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwor
   refine ⟨Gv, aemeasurable_series hm', ?_, ?_⟩
   swap
   · filter_upwards [hω.ae_nearest, hD0n, hD1n] with a hn h0 h1 l hl hlen
-    rw [← ey] at hl hlen h1 ⊢
+    rw [← ey] at hl hlen ⊢
     set y : ℂ := cen x e s W k 0 with hy
     set d0 : ℝ := if ∀ u ∈ nearest (ω a) x, dist x u ≤ s / 4 then min (D0 a) (s / 4) else D0 a
       with hd0
