@@ -225,6 +225,7 @@ theorem siteAt_notMem_wide {L K k : ℕ} (hk : k < 4 * L) (p : Lex (Fin n → �
   · exact ⟨_, by rwa [h0], hW 0⟩
   · exact ⟨_, by rwa [h1], hW 1⟩
 
+open scoped Classical in
 theorem bdry_succ (L i : ℕ) (p : Lex (Fin n → ℤ)) :
     bdry L p (i + 1) = Function.update (bdry L p i) (siteAt p (side L i)) true := by
   funext x
@@ -611,7 +612,8 @@ theorem hasChain_of_paperInputs (h : PaperInputs n) : HasChain (n + 2) := by
   have hcount := steps_le (n := n) (L := L) (C := C) (w := (wide n L (C * L)).card)
     (l := (levels n L (C * L)).card) hC hLb (card_wide_le hL1) (card_levels_le hL1)
     (f := (wide n L (C * L) \ cube (n + 2) L).card) (card_le_card sdiff_subset)
-  have e : ((n + 2 : ℕ) : ℝ) + 2 = ((n + 4 : ℕ) : ℝ) := by
+  have e : D + 2 = ((n + 4 : ℕ) : ℝ) := by
+    rw [hD]
     push_cast
     ring
   rw [e, Real.rpow_natCast]
