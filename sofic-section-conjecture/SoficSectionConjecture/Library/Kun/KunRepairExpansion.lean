@@ -169,8 +169,8 @@ theorem induce_block_hasCheegerLowerBound
   have hcard : U₀.card = U.card := Finset.card_map _
   have hvertexCard : Fintype.card (Z.induce (P.block y)).vertex =
       (P.block y).card := by
-    simp only [FiniteMultiGraph.induce]
-    convert Fintype.card_coe (P.block y)
+    exact (Fintype.card_congr (Equiv.refl _)).trans
+      (Fintype.card_coe (P.block y))
   have hhalf₀ : 2 * U₀.card ≤ (P.block y).card := by
     rw [hcard]
     rw [← hvertexCard]
