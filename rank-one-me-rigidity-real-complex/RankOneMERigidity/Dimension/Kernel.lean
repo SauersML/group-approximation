@@ -147,4 +147,27 @@ theorem Kern.mat_congr (hstar : ∀ a, π (star a) = star (π a)) (htau : ∀ a,
   ext i j
   exact sum_eq_of_coef hstar htau (h i j)
 
+/-- The operator of a kernel on functions of `(y, h)`, `h` in the group. -/
+def Kern.act (a : Kern Y G I J) (v : J → Y → G → ℂ) : I → Y → G → ℂ := fun i y h =>
+  ∑ j, ((a i j).map fun x => x.fn.f y * v j (x.g⁻¹ • y) (x.g⁻¹ * h)).sum
+
+open Classical in
+theorem Kern.act_delta [DecidableEq J] (a : Kern Y G I J) (i : I) (j : J) (g : G) (y : Y) :
+    a.act (fun j' _ h => if j' = j ∧ h = 1 then 1 else 0) i y g = coef (a i j) g y := by
+  unfold Kern.act coef
+  rw [Finset.sum_eq_single j]
+  · refine congrArg List.sum (List.map_congr_left fun x _ => ?_)
+    simp only [true_and, inv_mul_eq_one, mul_ite, mul_one, mul_zero]
+  · intro b _ hb
+    simp [hb]
+  · simp
+
+/-- Kernels acting equally have the same matrix. -/
+theorem Kern.mat_congr_act (hstar : ∀ a, π (star a) = star (π a))
+    (htau : ∀ a, τ (π a) = phi μ a) {a b : Kern Y G I J} (h : ∀ v, a.act v = b.act v) :
+    Kern.mat π a = Kern.mat π b := by
+  classical
+  refine Kern.mat_congr hstar htau fun i j g => ae_of_all _ fun y => ?_
+  rw [← Kern.act_delta, ← Kern.act_delta, h]
+
 end RankOneMERigidity.Lib.Dim
