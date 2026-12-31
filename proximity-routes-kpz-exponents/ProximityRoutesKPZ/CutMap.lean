@@ -266,10 +266,11 @@ lemma clamp_of_mem {p : ℂ} (hp : p ∈ strip M) : clamp M p = p := by
 
 lemma dist_clamp_le (p q : ℂ) : dist (clamp M p) (clamp M q) ≤ dist p q := by
   have h : |max 0 (min M.n p.re) - max 0 (min M.n q.re)| ≤ |p.re - q.re| := by
-    refine le_trans (abs_max_sub_max_le_abs _ _ 0 |>.trans_eq' ?_) ?_
-    · rw [max_comm, max_comm (min M.n q.re)]
-    · refine (abs_min_sub_min_le_max M.n p.re M.n q.re).trans ?_
-      simp
+    have h1 : |max 0 (min M.n p.re) - max 0 (min M.n q.re)| ≤ |min M.n p.re - min M.n q.re| := by
+      rw [max_comm 0, max_comm 0]
+      exact abs_max_sub_max_le_abs _ _ _
+    refine h1.trans ((abs_min_sub_min_le_max M.n p.re M.n q.re).trans ?_)
+    simp
   rw [dist_eq_norm, dist_eq_norm, Complex.norm_def, Complex.norm_def]
   refine Real.sqrt_le_sqrt ?_
   simp only [Complex.normSq_apply, clamp, Complex.sub_re, Complex.sub_im]
