@@ -289,7 +289,7 @@ theorem lift_step (hk : 2 ≤ k) (hb : IsConfig g b₀) {v : Site (k + 1)}
   · have h := graft_change (c := b₀) (a := cols 0 W) (a' := cols 0 W') hr hcols (Fin.tail y)
       (y 0) (fun h ↦ hy (by
         obtain ⟨h₁, h₂⟩ := Prod.mk.injEq .. ▸ h
-        rw [hp, ← h₁, ← h₂, site_tail])) hc hc'
+        rw [hp, ← h₂, ← h₁, site_tail])) hc hc'
     rw [← e₁, ← e₂, cols_eq_iff_mem, site_tail] at h
     exact h
   · intro h
