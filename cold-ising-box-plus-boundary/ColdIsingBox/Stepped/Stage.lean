@@ -71,7 +71,10 @@ theorem side_iff_stair {L i : ℕ} (hi : i ≤ 2 * L) {s t : ℤ}
       ((L : ℤ) + 1 - ((i + 1) / 2 : ℕ) ≤ s ∧ (L : ℤ) + 1 ≤ t) ∨
         ((L : ℤ) + 1 ≤ s ∧ (L : ℤ) + 1 - (i / 2 : ℕ) ≤ t) := by
     unfold stair
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+    change (if (L : ℤ) + 1 - ((i + 1) / 2 : ℕ) ≤ s ∧ (L : ℤ) + 1 ≤ t ∨
+          (L : ℤ) + 1 ≤ s ∧ (L : ℤ) + 1 - (i / 2 : ℕ) ≤ t then (0 : ℤ) else 1) = 0 ↔
+        ((L : ℤ) + 1 - ((i + 1) / 2 : ℕ) ≤ s ∧ (L : ℤ) + 1 ≤ t) ∨
+          ((L : ℤ) + 1 ≤ s ∧ (L : ℤ) + 1 - (i / 2 : ℕ) ≤ t)
     by_cases hc : (L : ℤ) + 1 - ((i + 1) / 2 : ℕ) ≤ s ∧ (L : ℤ) + 1 ≤ t ∨
         (L : ℤ) + 1 ≤ s ∧ (L : ℤ) + 1 - (i / 2 : ℕ) ≤ t
     · rw [if_pos hc]
