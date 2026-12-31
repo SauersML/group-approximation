@@ -403,6 +403,8 @@ theorem length_le_marked {r : ℕ} {b : List (Bool ⊕ τ)} (hb : Irreducible Si
     rw [this, Nat.zero_mul] at h₃
     omega
   have e : (2 * r + 1) * marked b = 2 * r * marked b + marked b := by ring
+  have e' : marked b * (2 * r) = 2 * r * marked b := by ring
+  rw [e'] at h₃
   rw [e]
   omega
 
@@ -524,73 +526,85 @@ theorem renewal_map {r : ℕ} {f : Bool ⊕ τ → Bool ⊕ τ} (hf : ∀ x, Sim
     obtain ⟨z, hz, rfl⟩ := hi
     exact (hf z).2 (h i z hz a b)
 
+/-- The reflection of a strip. -/
+def flipS (φ : τ → τ) : Bool ⊕ τ → Bool ⊕ τ := Sum.map not φ
+
+theorem flipS_flipS {φ : τ → τ} (inv : Function.Involutive φ) (b : List (Bool ⊕ τ)) :
+    (b.map (flipS φ)).map (flipS φ) = b := by
+  rw [List.map_map]
+  conv_rhs => rw [← List.map_id b]
+  refine List.map_congr_left fun x _ ↦ ?_
+  rcases x with c | t
+  · simp [flipS]
+  · simp [flipS, inv t]
+
+theorem bdisp_flipS {φ : τ → τ} (dp : ∀ t, S.d (φ t) = -S.d t) (b : List (Bool ⊕ τ)) :
+    S.bdisp (b.map (flipS φ)) = -S.bdisp b := by
+  induction b with
+  | nil => simp [bdisp]
+  | cons x b ih =>
+    have e : ∀ (y : Bool ⊕ τ) (c : List (Bool ⊕ τ)), S.bdisp (y :: c) = S.disp1 y + S.bdisp c :=
+      fun y c ↦ by simp [bdisp]
+    have one : S.disp1 (flipS φ x) = -S.disp1 x := by
+      rcases x with c | t
+      · cases c <;> rfl
+      · exact dp t
+    rw [List.map_cons, e, e, ih, one]
+    ring
+
+theorem bsize_flipS {φ : τ → τ} (sz : ∀ t, S.sz (φ t) = S.sz t) (b : List (Bool ⊕ τ)) :
+    S.bsize (b.map (flipS φ)) = S.bsize b := by
+  unfold bsize
+  rw [List.map_map]
+  refine congrArg _ (List.map_congr_left fun x _ ↦ ?_)
+  rcases x with c | t
+  · rfl
+  · exact sz t
+
+theorem W_flipS {φ : τ → τ} (q : ∀ t, S.q (φ t) = S.q t) (b : List (Bool ⊕ τ)) :
+    S.W (b.map (flipS φ)) = S.W b := by
+  unfold W
+  rw [List.map_map]
+  refine congrArg _ (List.map_congr_left fun x _ ↦ ?_)
+  rcases x with c | t
+  · rfl
+  · exact q t
+
+theorem isDefect_flipS {r l : ℕ} {φ : τ → τ} (sz : ∀ t, S.sz (φ t) = S.sz t)
+    (dp : ∀ t, S.d (φ t) = -S.d t) {b : List (Bool ⊕ τ)} (hb : S.IsDefect r l b) :
+    S.IsDefect r l (b.map (flipS φ)) := by
+  have simp_f : ∀ x : Bool ⊕ τ, Simple (flipS φ x) ↔ Simple x := by
+    intro x
+    rcases x with c | t <;> simp [flipS, Simple]
+  obtain ⟨i, long, small, fit, even⟩ := hb
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩
+  · exact fun e ↦ i.ne (List.map_eq_nil_iff.1 e)
+  · exact (renewal_map simp_f _ _).2 i.left
+  · rw [List.length_map]
+    exact (renewal_map simp_f _ _).2 i.right
+  · intro j j0 j1 c
+    rw [List.length_map] at j1
+    exact i.inside j j0 j1 ((renewal_map simp_f _ _).1 c)
+  · rwa [List.length_map]
+  · rwa [bsize_flipS sz]
+  · rwa [List.length_map, bdisp_flipS dp, abs_neg]
+  · rw [List.length_map, bdisp_flipS dp]
+    obtain ⟨m, hm⟩ := even
+    exact ⟨m - S.bdisp b, by omega⟩
+
+/-- The reflection of a defect. -/
+noncomputable def flipL (h : S.Good) {r l : ℕ} {φ : τ → τ} (sz : ∀ t, S.sz (φ t) = S.sz t)
+    (dp : ∀ t, S.d (φ t) = -S.d t) (b : S.Letter r l) : S.Letter r l :=
+  ⟨b.1.map (flipS φ), (mem_alphabet h).2 (isDefect_flipS sz dp ((mem_alphabet h).1 b.2))⟩
+
 /-- **The reflection** of the strips gives that of the defects. -/
 theorem symm (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} (φ : τ → τ) (inv : Function.Involutive φ)
     (q : ∀ t, S.q (φ t) = S.q t) (sz : ∀ t, S.sz (φ t) = S.sz t)
     (dp : ∀ t, S.d (φ t) = -S.d t) : (S.kinds r l T Y l₁).Symm := by
-  obtain ⟨f, hf⟩ : ∃ f : Bool ⊕ τ → Bool ⊕ τ, f = Sum.map not φ := ⟨_, rfl⟩
-  have ff : ∀ b : List (Bool ⊕ τ), (b.map f).map f = b := by
-    intro b
-    rw [List.map_map]
-    conv_rhs => rw [← List.map_id b]
-    refine List.map_congr_left fun x _ ↦ ?_
-    rcases x with c | t
-    · simp [hf]
-    · simp [hf, inv t]
-  have simp_f : ∀ x, Simple (f x) ↔ Simple x := by
-    intro x
-    rcases x with c | t <;> simp [hf, Simple]
-  have W_f : ∀ b : List (Bool ⊕ τ), S.W (b.map f) = S.W b := by
-    intro b
-    unfold W
-    rw [List.map_map]
-    refine congrArg _ (List.map_congr_left fun x _ ↦ ?_)
-    rcases x with c | t
-    · rw [hf]; rfl
-    · rw [hf]; exact q t
-  have size_f : ∀ b : List (Bool ⊕ τ), S.bsize (b.map f) = S.bsize b := by
-    intro b
-    unfold bsize
-    rw [List.map_map]
-    refine congrArg _ (List.map_congr_left fun x _ ↦ ?_)
-    rcases x with c | t
-    · rw [hf]; rfl
-    · rw [hf]; exact sz t
-  have disp_f : ∀ b : List (Bool ⊕ τ), S.bdisp (b.map f) = -S.bdisp b := by
-    intro b
-    induction b with
-    | nil => simp [bdisp]
-    | cons x b ih =>
-      have e : ∀ (y : Bool ⊕ τ) (c : List (Bool ⊕ τ)), S.bdisp (y :: c) = S.disp1 y + S.bdisp c :=
-        fun y c ↦ by simp [bdisp]
-      have one : S.disp1 (f x) = -S.disp1 x := by
-        rcases x with c | t
-        · rw [hf]; cases c <;> rfl
-        · rw [hf]; exact dp t
-      rw [List.map_cons, e, e, ih, one]
-      ring
-  have closed : ∀ b : S.Letter r l, b.1.map f ∈ S.alphabet r l := by
-    intro b
-    obtain ⟨i, long, small, fit, even⟩ := (mem_alphabet h).1 b.2
-    refine (mem_alphabet h).2 ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩
-    · exact fun e ↦ i.ne (List.map_eq_nil_iff.1 e)
-    · exact (renewal_map simp_f _ _).2 i.left
-    · rw [List.length_map]
-      exact (renewal_map simp_f _ _).2 i.right
-    · intro j j0 j1 c
-      rw [List.length_map] at j1
-      exact i.inside j j0 j1 ((renewal_map simp_f _ _).1 c)
-    · rwa [List.length_map]
-    · rwa [size_f]
-    · rwa [List.length_map, disp_f, abs_neg]
-    · rw [List.length_map, disp_f]
-      obtain ⟨m, hm⟩ := even
-      exact ⟨m - S.bdisp b.1, by omega⟩
-  refine ⟨fun b ↦ ⟨b.1.map f, closed b⟩, fun b ↦ Subtype.ext (ff b.1), fun b ↦ ⟨?_, ?_, ?_⟩⟩
-  · show S.W (b.1.map f) * S.lam r l ^ (b.1.map f).length = S.W b.1 * S.lam r l ^ b.1.length
-    rw [W_f, List.length_map]
+  refine ⟨flipL h sz dp, fun b ↦ Subtype.ext (flipS_flipS inv b.1), fun b ↦ ⟨?_, ?_, ?_⟩⟩
+  · exact congrArg₂ (fun u n ↦ u * S.lam r l ^ n) (W_flipS q b.1) (List.length_map _)
   · exact List.length_map _
-  · exact disp_f b.1
+  · exact bdisp_flipS dp b.1
 
 end Strips
 
