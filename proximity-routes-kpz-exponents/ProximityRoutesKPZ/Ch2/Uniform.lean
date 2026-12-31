@@ -226,7 +226,7 @@ theorem exists_uniform (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRul
     swap
     · have : Pt' i j = ∅ := eq_empty_of_forall_notMem fun a ha => hsI ha.1
       rw [this, measure_empty]
-      exact zero_le _
+      exact zero_le
     set t : ℝ := s - L with ht
     have ht0 : 0 ≤ t := by rw [ht]; linarith [hsI.1]
     have htD : t ≤ D2 * A := by rw [ht]; linarith [hsI.2]
