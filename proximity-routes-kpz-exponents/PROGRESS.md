@@ -21,6 +21,10 @@ Challenge that imports only Mathlib, and `comparator-*.json` must name those the
 * `Routes.lean`, `Void.lean`: routes, shortest routes, nearest points, void probability.
 * `SmallBall.lean`: `small_ball_sum`, which replaces the Berry-Esseen theorem in Theorem 7.1 of
   chapter 4 (Mathlib has the central limit theorem but no Berry-Esseen; no hypothesis is needed).
+* `Independence.lean`: the points in a region and outside it are independent (`indepFun_counts`).
+* `Planarity.lean`: almost surely general position (`ae_generalPosition`), and then two Delaunay
+  edges with four different ends are disjoint (`delaunay_edges_disjoint`). Not stated: edges with
+  one common end meet only there; general position after adding the points 0 and r.
 * `Solution.lean`: `exists_poissonProcess`; `kpz_of_openBounds` (the statement follows from the
   bounds, the existence of shortest routes being proved).
 
@@ -31,10 +35,10 @@ This is the content of the written proof. No published theorem may be assumed in
 
 ## Next steps
 
-1. Planarity: two Delaunay edges meet only in common ends (deterministic under "no four points on
-   a circle, no three on a line"; that this holds almost surely follows from `campbell`).
-2. Independence of counts in disjoint regions (from `map_counts`), equality in law of any two
-   Poisson processes.
-3. Theorem 1 of Part 1 (linear route lengths with exponential tails): good squares, the region,
-   the forest of useful pairs.
-4. Chapter 1 (fences, the cut map, Proposition 8.1), then chapters 2 to 4.
+1. Theorem 1 of Part 1 (linear route lengths with exponential tails). Still needed: the bound of
+   Lemma 1 with a rate (chains of length `L / (12 s)`; `factorial_mul_volume_descSteps` and
+   `measure_exists_tuple_le` give it), good squares (Lemma 2, uses `indepFun_counts` and
+   `rng_reachable`), counting connected sets of squares, the forest of useful pairs (Lemma 3, mostly
+   deterministic), and the holes of a connected set of squares (plane topology on the grid).
+2. Chapter 1 (fences need a simple closed path around a point, the cut map, Proposition 8.1), then
+   chapters 2 to 4. Chapter 3 uses that K_{3,3} is not planar, which Mathlib does not have.
