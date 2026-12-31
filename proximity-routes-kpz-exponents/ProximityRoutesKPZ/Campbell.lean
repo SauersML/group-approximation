@@ -226,7 +226,9 @@ lemma IsPoissonProcess.campbell_pi [IsProbabilityMeasure P] (h : IsPoissonProces
     funext a
     rw [Measure.count_apply (hfin a).measurableSet,
       encard_tuples_pi A (ω a) fun j => h.finite_inter a (hAb j)]
-    simp only [G, N, Function.comp_apply, ENat.toENNReal_coe, Nat.cast_sum, Nat.cast_prod]
+    simp only [G, N, Function.comp_apply]
+    rw [ENat.toENNReal_coe]
+    simp only [Nat.cast_sum, Nat.cast_prod]
   rw [e]
   refine ⟨hGm.comp hNm, ?_⟩
   have hmap := h.map_counts (atom A) (measurableSet_atom A hA) (isBounded_atom A hAb)
