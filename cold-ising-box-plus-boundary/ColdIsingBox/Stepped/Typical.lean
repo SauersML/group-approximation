@@ -52,16 +52,17 @@ theorem WordModel.mass_mul_vari_le_typical {W : Kinds A} {keys keys' : Finset ι
     have := restrict fun _ ↦ 1
     simpa only [mul_one] using this
   have nu : ∀ κ ∈ keys', 0 ≤ (if κ ∈ keys then mass κ else 0) := fun κ hκ ↦ hμ κ ▸ μ0 κ hκ
-  have e : (fun κ ↦ if κ ∈ keys then mass κ else 0) = μ := funext fun κ ↦ (hμ κ).symm
-  have main := M.mass_mul_vari_le good nu g G hG
-  rw [e] at main
-  refine le_trans ?_ main
-  refine (mass_mul_vari_le_sum keys mass g mass_nonneg (avg keys' μ g)).trans ?_
-  rw [← restrict]
-  rcases (sum_nonneg μ0).eq_or_lt with h | h
-  · rw [← h, zero_mul]
-    have z := (sum_eq_zero_iff_of_nonneg μ0).1 h.symm
-    exact (sum_eq_zero fun κ hκ ↦ by rw [z κ hκ, zero_mul]).le
-  · exact (ColdIsing.Flat.sum_sq_avg h g).le
+  have e : μ = fun κ ↦ if κ ∈ keys then mass κ else 0 := funext hμ
+  refine le_trans ?_ (M.mass_mul_vari_le good nu g G hG)
+  have key : (∑ κ ∈ keys, mass κ) * vari keys mass g ≤ (∑ κ ∈ keys', μ κ) * vari keys' μ g := by
+    refine (mass_mul_vari_le_sum keys mass g mass_nonneg (avg keys' μ g)).trans ?_
+    rw [← restrict]
+    rcases (sum_nonneg μ0).eq_or_lt with h | h
+    · rw [← h, zero_mul]
+      have z := (sum_eq_zero_iff_of_nonneg μ0).1 h.symm
+      exact (sum_eq_zero fun κ hκ ↦ by rw [z κ hκ, zero_mul]).le
+    · exact (ColdIsing.Flat.sum_sq_avg h g).le
+  rw [e] at key
+  exact key
 
 end ColdIsing.Stepped

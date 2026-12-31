@@ -199,7 +199,7 @@ theorem theta_shift (hk : 2 ≤ k) {g' : Cell k → ℤ} (h : Env g Q H L M Rm b
   have f := flat_env_room hk h
   have f' := flat_env_room hk h'
   have e₁ : (flatB : Cell k → Col) = (CellSym.shiftBy w).map flatB := (shiftBy_flatB w).symm
-  refine (shiftSym (β := β) w hk h).theta_map (R := R) h h' hk ?_
+  refine (shiftSym (β := β) w hk h).theta_map h h' hk R ?_
   have := (shiftSym (β := β) w hk f).clC_map (g' := fun _ ↦ 0) f
     (show Env (fun _ ↦ 0) (Q.image (CellSym.shiftBy w).ρ) H L M Rm
         ((CellSym.shiftBy w).map flatB) ((∅ : Finset (Cell k → Col)).image (CellSym.shiftBy w).map)

@@ -488,7 +488,7 @@ theorem clC_map (hk : 2 ≤ k) (R : Finset (Site k)) :
 
 include h h' in
 /-- **`Θ_R` is carried along by the symmetry.** -/
-theorem theta_map (hk : 2 ≤ k)
+theorem theta_map (hk : 2 ≤ k) (R : Finset (Site k))
     (hflat : clC (fun _ ↦ 0) (Q.image σ.ρ) H M β (flatB : Cell k → Col) ∅ (R.image σ.ρ) =
       clC (fun _ ↦ 0) Q H M β flatB ∅ R) :
     Theta g' (Q.image σ.ρ) H M β b₀' (S.image σ.τ) (R.image σ.ρ) = Theta g Q H M β b₀ S R := by
