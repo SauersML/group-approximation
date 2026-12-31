@@ -187,7 +187,8 @@ noncomputable def shiftSym (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S) :
   fval_flat T hT F _ := by
     obtain ⟨-, -, -, -, -, -, hf, -⟩ := exists_interface hk (flat_env_room hk h) hT
     have e := fC_shift (Q := Q) (H := H) (β := β) (S := ∅) w hk hf F
-    rwa [shiftBy_flatB, image_empty] at e ⊢
+    rw [shiftBy_flatB, image_empty] at e
+    exact e
 
 /-- **L5 (i).**  `Θ_R` is invariant under translations. -/
 theorem theta_shift (hk : 2 ≤ k) {g' : Cell k → ℤ} (h : Env g Q H L M Rm b₀ S)
