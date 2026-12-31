@@ -152,8 +152,11 @@ theorem exists_box_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
   obtain ⟨U2, hU2, h2⟩ := conn w0 (-e) hme
   -- the long segment
   set l : ℝ := s + 2 * t with hl
-  have hlL : 1 * L ≤ l := by rw [one_mul]; linarith
-  have hl3 : l ≤ 3 * L := by linarith
+  have htL16 : t ≤ L / 8 := by
+    have h1 := mul_le_mul hτ16 hs2 hs0.le (by norm_num)
+    linarith
+  have hlL : 1 * L ≤ l := by rw [one_mul]; linarith [hl]
+  have hl3 : l ≤ 3 * L := by linarith [hl]
   have ew : w0 = v0 + e * (l : ℂ) := by
     rw [hw0, hv0, hl, hy]
     push_cast
@@ -238,11 +241,13 @@ theorem exists_box_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
         field_simp
         ring
       have e2 : ∀ w : ℝ, 3 * lam * w / A = 3 * (lam * w / A) := fun w => by ring
-      rw [e1, exp_add, e2, e2, e2, div_mul_eq_mul_div, mul_div_assoc]
+      rw [e1, exp_add, e2, e2, e2, div_mul_eq_mul_div, mul_div_assoc (exp (lam * c0))]
       exact mul_le_mul_of_nonneg_left (amgm _ _ _) (exp_pos _).le
     refine (lintegral_mono pt).trans ?_
-    rw [lintegral_const_mul' _ _ (by rw [hk]; exact ENNReal.ofReal_ne_top),
-      lintegral_add_left' (hFm.aemeasurable.add hGm), lintegral_add_left hFm]
+    have e3 : ∫⁻ a, F a + G a + H a ∂P = (∫⁻ a, F a ∂P) + (∫⁻ a, G a ∂P) + ∫⁻ a, H a ∂P := by
+      have hFG : AEMeasurable (fun a => F a + G a) P := hFm.aemeasurable.add hGm
+      rw [lintegral_add_left' hFG, lintegral_add_left hFm]
+    rw [lintegral_const_mul' _ _ (by rw [hk]; exact ENNReal.ofReal_ne_top), e3]
     refine (mul_le_mul_right (add_le_add (add_le_add big (small U1 hU1)) (small U2 hU2)) _).trans ?_
     rw [hk, ← ENNReal.ofReal_add hCe.le zero_le_two,
       ← ENNReal.ofReal_add (by positivity) zero_le_two, ← ENNReal.ofReal_mul (by positivity)]
