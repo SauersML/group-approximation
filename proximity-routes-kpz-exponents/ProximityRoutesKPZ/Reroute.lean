@@ -78,7 +78,7 @@ lemma Twin.onEdge (h : Twin M V' j q) {x y : ℂ} (e : OnEdge M x y)
       have sh := short_edge h.reg.rule s4 good hab m (by
         refine ⟨?_, ?_⟩ <;> rw [← er] <;> linarith [ez])
       have t := dist_triangle a b (xc q)
-      rw [er] at hcon fa t
+      rw [er] at hcon fa
       linarith
     exact ⟨(h.agree a (by linarith)).1 ha, (h.agree b bfar).1 hb,
       adj_of_agree h.reg.rule s4 good h.agree (by rw [← er]; linarith) hab⟩
@@ -91,8 +91,8 @@ lemma Twin.onEdge (h : Twin M V' j q) {x y : ℂ} (e : OnEdge M x y)
   rcases one with f | f
   · obtain ⟨a', b', e'⟩ := key a b ha hb hab f
     exact ⟨a, b, a', b', e', hx, hy⟩
-  · obtain ⟨b', a', e'⟩ := key b a hb ha (adj_symm h.reg.rule hab) f
-    exact ⟨a, b, a', b', adj_symm h.reg.rule e', hx, hy⟩
+  · obtain ⟨b', a', e'⟩ := key b a hb ha (Rate.adj_symm h.reg.rule hab) f
+    exact ⟨a, b, a', b', Rate.adj_symm h.reg.rule e', hx, hy⟩
 
 /-- A step from a point far from the cell is a step of the other map, not dearer. -/
 lemma Twin.step (h : Twin M V' j q) {x y : ℂ} (s : Step M x y)
