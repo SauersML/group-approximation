@@ -215,7 +215,7 @@ theorem decays_of_decaying {𝓗 : Space (V K n) (Bdry K n)} (h𝓗 : IsHypSpace
   refine ⟨fun g => ⟨_, hs0 g⟩, ?_, fun g w hw => ?_⟩
   · refine (hsum.mul_left ((C * (2 * M') ^ q) ^ 2)).congr fun g => ?_
     change _ = (C * (2 * M') ^ q * (sq1 (g • (0 : V K n)))⁻¹ ^ q) ^ 2
-    rw [mul_pow]
+    ring
   · have e : (latticeFrame h𝓗 c).nz (single k a) k (g • w) = normz 𝓗 a (g • w) := by
       unfold Frame.nz normz
       rw [single_self]
