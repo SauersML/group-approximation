@@ -252,7 +252,8 @@ theorem exists_move_one (μ K : ℝ) (μ1 : 1 ≤ μ) (K1 : 1 ≤ K) : ∃ C : �
         · refine (Cmm q L).aemeasurable.congr (ae_of_all _ fun t => ?_)
           simp only [if_pos (show 0 ≤ q.1 ∧ q.1 < N from sq)]
           exact Ceq q L t
-        · refine aemeasurable_const.congr (ae_of_all _ fun t => ?_)
+        · refine (measurable_const : Measurable fun _ : ℝ => (0 : ℝ≥0∞)).aemeasurable.congr
+            (ae_of_all _ fun t => ?_)
           simp only [if_neg (show ¬ (0 ≤ q.1 ∧ q.1 < N) from sq)]
     have Sp : ENNReal.ofReal (2 * h) * (∑' q, cell q L a + ∑' q, cell q L b)
         ≤ ENNReal.ofReal (900 * sa L ^ 22) := by
