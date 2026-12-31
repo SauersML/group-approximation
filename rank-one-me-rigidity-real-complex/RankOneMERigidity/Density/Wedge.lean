@@ -131,14 +131,37 @@ theorem pair_swap (e : Module.Basis (Fin (k + k)) ℝ E) (A B : Form E k) :
 /-! ### Forms that are determinants of functionals -/
 
 /-- The determinant of `k` complex valued real linear functionals, as an alternating map. -/
-noncomputable def detAlt (f : Fin k → E →L[ℝ] ℂ) : E [⋀^Fin k]→ₗ[ℝ] ℂ :=
-  ((Matrix.detRowAlternating (R := ℂ) (n := Fin k)).restrictScalars ℝ).compLinearMap
-    (LinearMap.pi fun i => (f i : E →ₗ[ℝ] ℂ))
+noncomputable def detAlt (f : Fin k → E →L[ℝ] ℂ) : E [⋀^Fin k]→ₗ[ℝ] ℂ where
+  toFun v := Matrix.det (Matrix.of fun j i => f i (v j))
+  map_update_add' := by
+    intro _ v i x y
+    have h : ∀ z, (Matrix.of fun j c => f c (Function.update v i z j)) =
+        (Matrix.of fun j c => f c (v j)).updateRow i fun c => f c z := by
+      intro z
+      ext j c
+      rcases eq_or_ne j i with rfl | hj
+      · simp
+      · simp [Matrix.updateRow_ne hj, Function.update_of_ne hj]
+    have hadd : (fun c => f c (x + y)) = (fun c => f c x) + fun c => f c y :=
+      funext fun c => map_add (f c) x y
+    simp only [h, hadd, Matrix.det_updateRow_add]
+  map_update_smul' := by
+    intro _ v i a x
+    have h : ∀ z, (Matrix.of fun j c => f c (Function.update v i z j)) =
+        (Matrix.of fun j c => f c (v j)).updateRow i fun c => f c z := by
+      intro z
+      ext j c
+      rcases eq_or_ne j i with rfl | hj
+      · simp
+      · simp [Matrix.updateRow_ne hj, Function.update_of_ne hj]
+    have hsmul : (fun c => f c (a • x)) = (a : ℂ) • fun c => f c x :=
+      funext fun c => by rw [map_smul, Pi.smul_apply, Complex.real_smul, smul_eq_mul]
+    simp only [h, hsmul, Matrix.det_updateRow_smul, Complex.real_smul]
+  map_eq_zero_of_eq' := fun _ _ _ h hij =>
+    Matrix.det_zero_of_row_eq hij (funext fun c => congrArg (f c) h)
 
 theorem detAlt_apply (f : Fin k → E →L[ℝ] ℂ) (v : Fin k → E) :
-    detAlt f v = Matrix.det (Matrix.of fun j i => f i (v j)) := by
-  unfold detAlt Matrix.det
-  rfl
+    detAlt f v = Matrix.det (Matrix.of fun j i => f i (v j)) := rfl
 
 /-- The determinant of `k` complex valued real linear functionals. -/
 noncomputable def detForm (f : Fin k → E →L[ℝ] ℂ) : Form E k where
