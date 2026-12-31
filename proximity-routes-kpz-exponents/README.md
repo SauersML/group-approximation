@@ -21,6 +21,7 @@ agents, directed by Sauers, and no human expert has checked it. See `PLAN.md` an
   `ProximityRoutesKPZ.SmallBall.small_ball_sum`,
   `ProximityRoutesKPZ.IsPoissonProcess.indepFun_counts`, `ProximityRoutesKPZ.delaunay_edges_disjoint`,
   `ProximityRoutesKPZ.IsPoissonProcess.ae_generalPosition`,
+  `ProximityRoutesKPZ.Cut.exists_connections`,
   `ProximityRoutesKPZ.Linear.exists_linear_route`, `ProximityRoutesKPZ.Linear.exists_linear_bound`,
   `ProximityRoutesKPZ.Linear.exists_moment_bound`, `ProximityRoutesKPZ.Meas.measurable_routeDist`,
   `ProximityRoutesKPZ.Grid.exists_finset_grown`, `ProximityRoutesKPZ.Grid.connected_boundary`,

@@ -46,6 +46,12 @@ Chapter 1:
 * `Fence.lean`, `FenceWalk.lean`: rings, Lemma 4.1 (short edges, locality, fence, way out).
 * `Cells.lean`: Lemma 2.1. `Irregular.lean`: section 5, probability that a ring is bad.
 * `CutMap.lean`: section 6, the cut map and its cost.
+* `IrregularProb.lean`: statement (5.1), a cell is rarely irregular.
+* `CutFence.lean`, `CutWay.lean`: Lemma 6.1, fences in the cut map.
+* `Connections.lean`: Lemma 6.2 (`Cut.exists_connections`). The route is not crossed with the
+  fences as in the paper: both clamped end vertices are joined to their fences directly.
+* `Reroute.lean`: first step of Lemma 7.1, costs on or outside a fence hardly change when the
+  points inside it change (`Cut.Twin.cheap_outer`).
 
 ## Open
 
@@ -55,8 +61,14 @@ of the written proof. No theorem may be assumed instead.
 
 ## Next steps
 
-1. Rest of chapter 1: finish section 5 (`P(I(q) > j)`), Lemmas 6.1 and 6.2, section 7 (two
-   sources, contacts, Lemma 7.1), Proposition 8.1 (exploration and copy).
-2. Chapters 2 to 4. The parity argument of chapter 3 uses `Winding`, with a formula for the jump
+1. Rest of section 7: face points inside a fence (`face_to_Phi` in both maps), early points and
+   types along walks with cost within epsilon of the smallest (no geodesics are needed),
+   Lemma 7.1, contacts.
+2. Measurability in the sample of the cut-map distance: vertices of walks may be taken among the
+   two ends, the points and the crossings of edges with the faces. Then Corollary 7.2.
+3. Proposition 8.1 (exploration and copy of a Poisson process).
+4. Chapters 2 to 4. The parity argument of chapter 3 uses `Winding`, with a formula for the jump
    across an edge.
-3. The two points added at 0 and r: from the nearest points, by fences; no second linear bound.
+5. The two points added at 0 and r: from the nearest points, by fences; no second linear bound.
+6. `formalization.yaml`, the statement in the form of `Challenge`, and a current comparator file
+   (the present one names a theorem which is not declared).
