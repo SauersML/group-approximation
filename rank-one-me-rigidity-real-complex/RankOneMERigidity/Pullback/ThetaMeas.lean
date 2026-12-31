@@ -156,21 +156,20 @@ theorem jMeas_family {f : Ω → E → E} (hf : ∀ om, ContDiff ℝ ∞ (f om))
 variable {G H : Type*} [Group G] [Group H] [MulAction G E] [MulAction H E]
   (c : Cover G E) (c' : Cover H E)
 
+theorem JMeas.eval0 {b : Ω → Graded E} (hb : JMeas b) (z : E) :
+    Measurable fun om => b om 0 z 0 := by
+  have h : StronglyMeasurable fun om => b om 0 z :=
+    (hb 0).comp_measurable (measurable_id.prodMk measurable_const)
+  exact ((ContinuousAlternatingMap.apply ℝ E ℂ (0 : Fin 0 → E)).continuous.comp_stronglyMeasurable
+    h).measurable
+
 theorem measurable_tmap {f : Ω → E → E} (hf : ∀ om, ContDiff ℝ ∞ (f om))
     (hfm : ∀ z, Measurable fun om => f om z) (m : ℕ) (a : (Fin (m + 1) → H) → ℂ)
     (x : Fin (m + 1) → G) : Measurable fun om => tmap c c' (f om) m a x := by
   have h1 : JMeas fun om => pullG (f om) (c'.whit m a) :=
     jMeas_family hf hfm (c'.smooth_whit m a)
-  have h2 : JMeas fun om => c.cones (pullG (f om) (c'.whit m a)) m (Fin.tail x) :=
-    jMeas_P c.diffeo _ h1
-  have h3 : StronglyMeasurable fun om =>
-      c.cones (pullG (f om) (c'.whit m a)) m (Fin.tail x) 0 (x 0 • (0 : E)) :=
-    (h2 0).comp_measurable (measurable_id.prodMk measurable_const)
-  have h4 : Measurable fun om => c.integrals (pullG (f om) (c'.whit m a)) m x := by
-    unfold Cover.integrals
-    exact ((ContinuousAlternatingMap.apply ℝ E ℂ (0 : Fin 0 → E)).continuous.comp_stronglyMeasurable
-      h3).measurable
-  unfold tmap Cover.J
-  exact measurable_const.mul h4
+  have h2 := (jMeas_P c.diffeo (List.ofFn (Fin.tail x)) h1).eval0 (x 0 • (0 : E))
+  simp only [tmap, Cover.J, Cover.integrals, Cover.cones]
+  exact h2.const_mul _
 
 end RankOneMERigidity.Lib.Whitney
