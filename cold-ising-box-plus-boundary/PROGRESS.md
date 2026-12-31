@@ -67,7 +67,7 @@ No `sorry` anywhere. Open hypotheses:
    padding `C log_2 L` is enough for the proved resets; whether the paper's proof for `d >= 4`,
    which takes `C L`, works with it has not been checked.
 
-State: the library build is green at d3968fe42b (31 Dec).
+State: the library build is green at 9048b18f1d (31 Dec).
 
 ## Next step
 The goal is the theorem with no hypothesis, for every `d >= 3`. Open, in the order to take them:
