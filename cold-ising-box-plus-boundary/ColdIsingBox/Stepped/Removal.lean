@@ -6,6 +6,7 @@ module
 
 public import Mathlib
 public import ColdIsingBox.Stepped.Clusters
+public import ColdIsingBox.Ising.InterfaceWeight
 
 /-!
 # The weight of a stepped interface: removing standard groups
@@ -33,7 +34,7 @@ open Walls Walls.Compose GroupGas
 open Contours (Site Bond bd spins cost contours mem_contours NoBubble Escapes)
 open ColdIsing.Columns (ground)
 open ColdIsing.Frame (cylinder InSlab nearness nearness_eq)
-open InterfaceWeight (nearSum)
+open ColdIsing.InterfaceWeight (nearSum)
 
 variable {k H : ℕ} {g : Cell k → ℤ} {Q : Finset (Site k)} {U : Finset (Site (k + 1))}
   {G G' : Finset (Cell k → Col)} {β : ℝ}
