@@ -150,7 +150,17 @@ Proved, library build green at 545b854861 (31 Dec):
 `mass_mul_vari_biUnion` (same file) splits the full variance into this part and the variance of the
 class means; the second part is what the word step must bound.
 
-**Still open in P7: the step as a word.** Nothing of it is in Lean. Target:
+**Item 1 below (`Theta_R`) is written** (CI status: see the next paragraph of commits):
+* `ClusterExpansion/Interaction.lean`: particles with many-body interactions as a polymer gas.
+* `Stepped/ThetaConfig.lean`, `ThetaBounds.lean`: clusters by their feet, shift invariance, bounds.
+* `Stepped/Theta.lean`: `Env`, `sum_stepWeight_eq_Z` (the sum over a class is a partition function).
+* `Stepped/ThetaKP.lean`, `ThetaSum.lean`: `Theta`, `exists_theta` (for large `beta`: the sum of
+  `stepWeight` over `stepClass` is `constC * exp (-beta m + sum_R Theta_R)` and
+  `|Theta_R| <= (2 + 32 (k+1) 3^k |R| (1 + sum_{v near R} load v)) exp (-c |R|)`),
+  `theta_congr` (locality), `theta_flat`.  Not done: the comparison of `Theta_R` with the whole
+  plane (bound (10) of the paper is `abs_logRho_sub_le` on the step side).
+
+**Still open in P7: the step as a word.** Target:
 `Words.Kinds.variance_regular_le` (W5, green). Needed, following section 5 of
 `cold-ising-plus-boundary-...-dimension-3-proof` and section 4 of [S]:
 1. The law of the special group alone: sum `stepWeight` over the standard groups (second polymer
