@@ -97,6 +97,7 @@ lemma measurableSet_srcSet (h : Meas.RandomPoints ω) (hE : IsNetworkRule E) (G 
       {p | ∃ v ∈ ω (f p), E (ω (f p)) (u p) v ∧ Near (xc c) (u p) v} := by
     intro c
     have hG : MeasurableSet {z : α × ℂ | E (ω (f z.1)) (u z.1) z.2 ∧ Near (xc c) (u z.1) z.2} := by
+      rw [setOf_and]
       refine MeasurableSet.inter ?_ ?_
       · have h2 := Meas.meas_adj h hF hE (f := fun z : α × ℂ => f z.1) (hf.comp measurable_fst)
           (u := fun z => u z.1) (v := fun z => z.2) (hu.comp measurable_fst) measurable_snd
@@ -228,7 +229,7 @@ def Gset (x e : ℂ) (a W : ℝ) (i : ℕ) (j : ℤ) : Set (ℤ × ℤ) :=
   {c | ∃ h : ℝ, |h - j * W| ≤ W / 2 ∧ dist (xc c) (x + e * ⟨i * a, h⟩) ≤ 1}
 
 /-- The vertices from which a piece starts or at which it ends. -/
-def Ends (E : Set ℂ → ℂ → ℂ → Prop) (V : Set ℂ) (x e : ℂ) (a W : ℝ) (k i : ℕ) (j : ℤ) : Set ℂ :=
+noncomputable def Ends (E : Set ℂ → ℂ → ℂ → Prop) (V : Set ℂ) (x e : ℂ) (a W : ℝ) (k i : ℕ) (j : ℤ) : Set ℂ :=
   SrcSet E V (Gset x e a W i j) ((i = 0 ∨ i = k) ∧ j = 0) (cen x e a W i 0)
 
 /-- The part of the length of a piece which its two cells force. -/
@@ -668,11 +669,11 @@ lemma decompose (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W μ B 
       change ∑ r ∈ Finset.Ico α β, δ r ≤ _
       rw [hIco _ _ (le_max_left _ _)]
       rcases le_or_gt α (p (i + 1)) with h | h
-      · rw [hβ, max_eq_right h]
+      · rw [max_eq_right h]
         have h3 := hThi i hi
         have h4 := hTlo (i + 1) hi'
         linarith
-      · rw [hβ, max_eq_left h.le, sub_self]
+      · rw [max_eq_left h.le, sub_self]
         linarith
     obtain ⟨q, hq, hql⟩ := key
     exact le_Xp hμ0 hMa hq hql hfar
@@ -767,7 +768,7 @@ lemma decompose (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W μ B 
           rw [Ui, Ui', ji, ji']
           exact (mid i (i + 1) rfl ci ci').1
         · have hik' : i + 1 = k := by omega
-          have Ui' : U (i + 1) = S m := by simp [hU, hik']
+          have Ui' : U (i + 1) = S m := by simp [hU, hik', show k ≠ 0 by omega]
           have ji' : j (i + 1) = 0 := by simp [hj, hik']
           have hpm := hp i ci.2.2.1 ci.2.2.2
           have stop : v m ∈ Ends E V x e a W k (i + 1) (j (i + 1)) := by
