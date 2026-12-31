@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ProximityRoutesKPZ.Bypass
+public import ProximityRoutesKPZ.Tiles
 
 /-!
 # Closed cells, and walks cut into steps within one cell
