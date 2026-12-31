@@ -26,8 +26,8 @@ open Walls Groups
 open scoped Classical
 
 /-- The pieces near a cell are finitely many. -/
-theorem finite_near_pieces (u : Cell 2) : {p : Piece 2 | u ∈ near {p}}.Finite := by
-  have hbox : {x : Cell 2 | ∀ j, u j - 2 ≤ x j ∧ x j ≤ u j + 2}.Finite := by
+theorem finite_near_pieces (u : Walls.Cell 2) : {p : Piece 2 | u ∈ near {p}}.Finite := by
+  have hbox : {x : Walls.Cell 2 | ∀ j, u j - 2 ≤ x j ∧ x j ≤ u j + 2}.Finite := by
     refine (Fintype.piFinset fun j : Fin 2 ↦ Finset.Icc (u j - 2) (u j + 2)).finite_toSet.subset
       fun x hx ↦ ?_
     rw [Finset.mem_coe, Fintype.mem_piFinset]
@@ -52,13 +52,13 @@ theorem finite_near_pieces (u : Cell 2) : {p : Piece 2 | u ∈ near {p}}.Finite 
     omega
 
 /-- Over any configuration of columns, finitely many bad plaquettes are near a cell. -/
-theorem finite_plaqs {b : Cell 2 → Col} (hb : ∀ x, IsColumn (b x)) (u : Cell 2) :
+theorem finite_plaqs {b : Walls.Cell 2 → Col} (hb : ∀ x, IsColumn (b x)) (u : Walls.Cell 2) :
     {q ∈ surface b | q.under ∈ bad b ∧ u ∈ near {q.under}}.Finite :=
   ((finite_near_pieces u).biUnion fun p _ ↦ finite_fiber hb p).subset fun _ hq ↦
     Set.mem_biUnion hq.2.2 ⟨hq.1, rfl⟩
 
 /-- A wall, finite or infinite, has plaquettes exactly near its bad pieces. -/
-theorem plaqs_ne_zero_of_column {b : Cell 2 → Col} (hb : ∀ x, IsColumn (b x)) {u : Cell 2} :
+theorem plaqs_ne_zero_of_column {b : Walls.Cell 2 → Col} (hb : ∀ x, IsColumn (b x)) {u : Walls.Cell 2} :
     plaqs b u ≠ 0 ↔ u ∈ near (bad b) := by
   constructor
   · intro h
@@ -73,13 +73,13 @@ theorem plaqs_ne_zero_of_column {b : Cell 2 → Col} (hb : ∀ x, IsColumn (b x)
     exact ⟨hq.1, e ▸ hp, e ▸ hu⟩
 
 /-- All walls of a configuration, the base included. -/
-noncomputable def stepWalls (a : Cell 2 → Col) : Finset (Cell 2 → Col) :=
+noncomputable def stepWalls (a : Walls.Cell 2 → Col) : Finset (Walls.Cell 2 → Col) :=
   insert (rest a) (family a)
 
 /-- **One special group and groups of standard walls.** For the staircase ground state there is a
 group `S` containing the infinite wall; every other group consists of standard walls, is a group by
 itself, and is far from `S`. -/
-theorem exists_special_group {a₀ c₀ M : ℤ} (ha : a₀ ≤ M) (hc : c₀ ≤ M) {a : Cell 2 → Col}
+theorem exists_special_group {a₀ c₀ M : ℤ} (ha : a₀ ≤ M) (hc : c₀ ≤ M) {a : Walls.Cell 2 → Col}
     (h : IsConfig (stair a₀ c₀ M) a) :
     ∃ S, IsGroup plaqs (root 2) (stepWalls a) S ∧ rest a ∈ S ∧
       IsStd plaqs (root 2) S ∧
