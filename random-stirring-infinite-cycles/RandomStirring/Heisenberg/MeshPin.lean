@@ -81,9 +81,9 @@ theorem mesh_pin_bound (d : ℕ) (hd : 2≤d) (B : Type) [Fintype B] [Nonempty B
     norm_num
   have hh:=finite_pin_induction μ π hμ hpos
     (fun E T hT hET=>by
-      with_reducible convert LayeredExchange.wiring_pin_test a b rates hrates E T hT hET
-        using 1
-      congr! 20)
+      have h := LayeredExchange.wiring_pin_test a b rates hrates E T hT hET
+      simp only [μ, π, returnFraction, pinDensity, pinPartition, one_pow, mul_one] at h ⊢
+      convert h using 6 <;> congr! 30)
     E₀
     (cutAdmissible (fun v : Slots (B:=B) Λ=>v.1.val) ((1:ℝ)/100) L) p hp.le ?_
   · intro E hE U hU hdis
