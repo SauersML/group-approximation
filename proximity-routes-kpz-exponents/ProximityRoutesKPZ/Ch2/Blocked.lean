@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import ProximityRoutesKPZ.Ch2.LocalErrors
+public import ProximityRoutesKPZ.Ch2.Event
 public import ProximityRoutesKPZ.Independence
 public import ProximityRoutesKPZ.Law
 public import ProximityRoutesKPZ.Measurability
