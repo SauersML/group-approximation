@@ -265,6 +265,7 @@ theorem exists_lower_paths (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwor
                         dist (x + e * ((k * s : ℝ) : ℂ)) u ≤ s / 4) →
                       ∀ i, 1 ≤ i → i < k →
                         CutVertex x e s (√(s * Qs α L A s)) l i (j i)) := by
+  classical
   have hμ0 : 0 < μ := one_pos.trans_le hμ
   obtain ⟨C1, hC1, hfirst⟩ := exists_first_bound.{u} E hE α hα hα3 1 le_rfl
   obtain ⟨Ke, Be, ce, hKe, hBe, hce, hroad⟩ := exists_roadErr.{u}
@@ -1092,8 +1093,7 @@ theorem exists_lower_paths (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwor
       have e1 : d1 < s / 2 := by
         rw [hd1, if_pos g1]
         exact (min_le_right _ _).trans_lt (by linarith)
-      have := hcut e0 e1 i hi1 hik
-      rwa [hW] at this
+      exact hcut e0 e1 i hi1 hik
     set d : Fin k → ℤ := fun m => j (m.1 + 1) - j m.1 with hd
     have hJj : ∀ i ≤ k, Jd d i = j i := by
       intro i hi
