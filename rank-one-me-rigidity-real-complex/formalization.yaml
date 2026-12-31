@@ -3,11 +3,11 @@ version: "v0.4"
 
 project:
   name: >-
-    Measure equivalence rigidity of lattices in SO(2k,1) and SU(k,1), k at least 3, without integrability (unfinished)
+    Measure equivalence rigidity of lattices in SO(2k,1) and SU(k,1), k at least 3, without integrability
   description: >-
     Every countable group measure equivalent to a lattice in the isometry group of real hyperbolic space of even dimension at
     least 6, or of complex hyperbolic space of complex dimension at least 3, is such a lattice up to a finite kernel, and these
-    groups are taut. The Lean proof is unfinished: the theorems assume the density of pullbacks by the natural maps (PullbackDensity), which is not proved.
+    groups are taut. Nothing is assumed on integrability.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -44,25 +44,24 @@ related_formalizations:
 
 status:
   scope: >-
-    Unfinished. Four conditional theorems: each statement of Challenge.lean follows from PullbackDensity, a
-    proposition that is not proved (RankOneMERigidity/Reduction/Degree.lean).
+    The four statements of Challenge.lean are proved.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
-    - declaration: RankOneMERigidity.measureEquivalent_real_lattice_of
+    - declaration: RankOneMERigidity.measureEquivalent_real_lattice
       file: RankOneMERigidity/Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
-    - declaration: RankOneMERigidity.measureEquivalent_complex_lattice_of
+    - declaration: RankOneMERigidity.measureEquivalent_complex_lattice
       file: RankOneMERigidity/Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
-    - declaration: RankOneMERigidity.isTaut_real_isomGroup_of
+    - declaration: RankOneMERigidity.isTaut_real_isomGroup
       file: RankOneMERigidity/Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
-    - declaration: RankOneMERigidity.isTaut_complex_isomGroup_of
+    - declaration: RankOneMERigidity.isTaut_complex_isomGroup
       file: RankOneMERigidity/Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -91,23 +90,19 @@ alignment:
     - source: "arXiv:1006.5193v2, pages 2 and 10, rigidity without integrability"
       lean: RankOneMERigidity.measureEquivalent_real_lattice
       module: RankOneMERigidity.Challenge
-      status: "stated"
-      note: "Proved only under the hypothesis PullbackDensity."
+      status: "proved"
     - source: "arXiv:1006.5193v2, pages 2 and 10, rigidity without integrability"
       lean: RankOneMERigidity.measureEquivalent_complex_lattice
       module: RankOneMERigidity.Challenge
-      status: "stated"
-      note: "Proved only under the hypothesis PullbackDensity."
+      status: "proved"
     - source: "arXiv:1006.5193v2, pages 2 and 10, rigidity without integrability"
       lean: RankOneMERigidity.isTaut_real_isomGroup
       module: RankOneMERigidity.Challenge
-      status: "stated"
-      note: "Proved only under the hypothesis PullbackDensity."
+      status: "proved"
     - source: "arXiv:1006.5193v2, pages 2 and 10, rigidity without integrability"
       lean: RankOneMERigidity.isTaut_complex_isomGroup
       module: RankOneMERigidity.Challenge
-      status: "stated"
-      note: "Proved only under the hypothesis PullbackDensity."
+      status: "proved"
 
 acknowledgements: >-
   R. J. Zimmer (the question); U. Bader, A. Furman and R. Sauer (tautness and the reduction); G. Besson, G. Courtois and

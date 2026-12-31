@@ -13,8 +13,8 @@ public import RankOneMERigidity.Taut.Couplings.Isom
 
 The boundary maps, the natural maps, their degrees and the volume argument are those of the proof
 for integrable couplings. The reduction from all measure equivalent groups to the couplings of one
-lattice is that of Bader, Furman and Sauer. The step that is not proved, `OpenDegreeStep`,
-is a hypothesis.
+lattice is that of Bader, Furman and Sauer. The non-vanishing of the degrees is a
+hypothesis of the theorems here; `Solution.lean` supplies it.
 -/
 
 set_option autoImplicit false

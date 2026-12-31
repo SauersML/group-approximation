@@ -12,7 +12,7 @@ Sauer reduction.
 New, in `RankOneMERigidity/Reduction/`:
 * `Isometries.lean`: isometries from nonzero degrees of both natural maps (no integrability).
 * `Orientation.lean`: orientation preserving cocompact lattice over any scalars.
-* `Degree.lean`: the open statement `PullbackDensity`; nonzero degrees from it.
+* `Degree.lean`: the statement `PullbackDensity` (proved in `Pullback/Final.lean`); nonzero degrees from it.
 * `Rigidity.lean`: rigidity and tautness.
 * `../Bridge.lean`, `../Solution.lean`: to the Challenge definitions.
 
@@ -28,7 +28,7 @@ inequalities already give equality.
 3. Analytic half of Step 4 by iterated cones and Whitney forms, no de Rham theorem. Done
    (`Whitney/`).
 4. von Neumann rank and the dimension chase. Done (`Dimension/`).
-5. Cochains of the coupling as modules, chain maps as matrices, assembly. Missing (`PROGRESS.md`).
+5. Cochains of the coupling as modules, chain maps as matrices, assembly. Done (`Pullback/`).
 
 ## What Mathlib lacks
 von Neumann dimension (now in `Dimension/`), L2 cochains of a coupling.

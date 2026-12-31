@@ -10,11 +10,10 @@ public import RankOneMERigidity.Reduction.Isometries
 /-!
 # The degree of the natural map is not zero, if pullbacks are dense
 
-`PullbackDensity K n` is the open step. It is the conclusion of Step 4 of the paper proof: every
-closed square integrable form of middle degree is a limit of sums of pullbacks by the natural maps
-and of exact forms. It is a definition of a proposition: it is not proved, and the theorems that use
-it have it as a hypothesis. `naturalDegreeNeZero_of_density` proves from it that the degrees of the
-natural maps are not zero, for `ℝ` and `ℂ`.
+`PullbackDensity K n` is the conclusion of Step 4 of the paper proof: every closed square integrable
+form of middle degree is a limit of sums of pullbacks by the natural maps and of exact forms. It is
+proved in `Pullback/Final.lean` (`pullbackDensity`). `naturalDegreeNeZero_of_density` proves from it
+that the degrees of the natural maps are not zero, for `ℝ` and `ℂ`.
 -/
 
 set_option autoImplicit false
@@ -55,7 +54,7 @@ def NaturalDegreeNeZero : Prop :=
       (fun p => (frameDeriv 𝓗.L (natural 𝓑 fun b => Φ i (p.1, b)) p.2).det)
       (fun w₀ => natural 𝓑 fun b => Φ i (w₀, b)) d → d ≠ 0
 
-/-- **The open step**, not proved here. For the natural maps `F_w₀` of an ergodic self-coupling,
+/-- **Density of pullbacks.** For the natural maps `F_w₀` of an ergodic self-coupling,
 every smooth closed square integrable form `a` of middle degree is, in `L²` of
 `X × hyperbolic space`, a limit of sums `∑ f(w₀) F_w₀^* c + dη_w₀` (`Forms.Approx`), where each `c` is
 smooth, closed, with bounded Poincaré series, each `f` is invariant under the factor acting on the

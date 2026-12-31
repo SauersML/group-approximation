@@ -27,6 +27,7 @@ all its isometries, so it contains the orientation reversing and the antiholomor
 
 @[expose] public section
 
+-- BEGIN SHARED BLOCK
 
 set_option autoImplicit false
 
@@ -197,5 +198,26 @@ def IsTautRealIsomGroup : Prop :=
 def IsTautComplexIsomGroup : Prop :=
   ∀ {n : ℕ}, 3 ≤ n → ∀ (μ : Measure (isomGroup ℂ n)) [μ.IsHaarMeasure], IsTaut μ
 
+end RankOneMERigidity
+
+-- END SHARED BLOCK
+
+namespace RankOneMERigidity
+
+/-- Measure equivalence rigidity for lattices, real hyperbolic space of even dimension at least 6. -/
+theorem measureEquivalent_real_lattice : MeasureEquivalentRealLattice := by
+  sorry
+
+/-- Measure equivalence rigidity for lattices, complex hyperbolic space of dimension at least 3. -/
+theorem measureEquivalent_complex_lattice : MeasureEquivalentComplexLattice := by
+  sorry
+
+/-- Tautness of the isometry group of real hyperbolic space of even dimension at least 6. -/
+theorem isTaut_real_isomGroup : IsTautRealIsomGroup := by
+  sorry
+
+/-- Tautness of the isometry group of complex hyperbolic space of dimension at least 3. -/
+theorem isTaut_complex_isomGroup : IsTautComplexIsomGroup := by
+  sorry
 
 end RankOneMERigidity
