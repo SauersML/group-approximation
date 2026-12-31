@@ -20,7 +20,7 @@
 
 **Chance, physics and networks**
 
-- **Does random stirring of space have endless loops in dimensions 3 and 4?** (Bálint Tóth; Angel, 2003; Elboim and Sly, 2022) [Yes, at every large time](papers/random-stirring/random-stirring.pdf).
+- **Does random stirring of space have endless loops in dimensions 3 and 4?** (Bálint Tóth; Angel, 2003; Elboim and Sly, 2022) [Yes, at every large time](papers/random-stirring/random-stirring.pdf). [[Lean](https://github.com/SauersML/group-approximation/tree/palomar-packages/random-stirring-infinite-cycles)]
 - **Is every stationary state of a stochastic Ising model with short-range forces an equilibrium (Gibbs) state in dimensions d ≥ 3?** (Holley and Stroock, 1977; Liggett, 1985) [No, for every d ≥ 4](research/finite-range-allows-stationary-without-gibbs.md), with couplings that depend on the place. [[Paper](papers/one-equilibrium/one-equilibrium.pdf)]
 - **Does Glauber dynamics for the Ising model in a box of dimension d ≥ 3, with plus boundary, mix in a time polynomial in the side length?** (Martinelli and Toninelli, 2009) [Yes, at low temperature](research/cold-ising-mixes-fast-in-every-dimension.md).
 - **Are elastic displacements bounded in every domain, however rough its boundary?** (Maz'ya, 2018, Problem 42) [Not in nearly incompressible materials](research/elastic-fields-are-unbounded-for-large-alpha.md); [yes for every Poisson ratio from -1 to 0.4819](research/elastic-fields-are-bounded-in-arbitrary-domains.md).
