@@ -326,6 +326,7 @@ variable {g : Cell (m + 1) → ℤ} {b₀ : Cell (m + 1) → Col} {β : ℝ}
 /-- The stepped interfaces whose paths are carried over. -/
 structure Carried (g : Cell (m + 1) → ℤ) (b₀ : Cell (m + 1) → Col)
     (T Ts : Finset (Finset (Site (m + 1 + 1)))) (D Ds : Finset (Site (m + 1 + 1))) : Prop where
+  two : 2 ≤ m + 1
   tame : Tame g
   zero_or_one : ∀ x, g x = 0 ∨ g x = 1
   base : ∀ U ∈ Ts, baseWall g U = b₀
@@ -352,13 +353,13 @@ theorem Carried.pair (h : Carried g b₀ T Ts D Ds) {i : Frame.Pairs (m + 1)}
     i.1 ∈ Ts ∧ i.2 ∈ stdGroups g i.1 ∧ flatOf g i.1 ∈ T ∧ i.2 ∈ groupsOf (flatOf g i.1) ∧
       flatPair g i ∈ T.sigma groupsOf := by
   obtain ⟨hU, hG⟩ := Finset.mem_sigma.1 hi
-  have h₁ := mem_groupsOf_flatOf (by omega : 2 ≤ m + 1) h.tame hG
+  have h₁ := mem_groupsOf_flatOf h.two h.tame hG
   exact ⟨hU, hG, h.flat _ hU, h₁, Finset.mem_sigma.2 ⟨h.flat _ hU, h₁⟩⟩
 
 theorem Carried.injective (h : Carried g b₀ T Ts D Ds) {i i' : Frame.Pairs (m + 1)}
     (hi : i ∈ Ts.sigma fun U ↦ stdGroups g U) (hi' : i' ∈ Ts.sigma fun U ↦ stdGroups g U)
     (e : flatPair g i = flatPair g i') : i = i' := by
-  have hk : 2 ≤ m + 1 := by omega
+  have hk : 2 ≤ m + 1 := h.two
   obtain ⟨hU, -⟩ := h.pair hi
   obtain ⟨hU', -⟩ := h.pair hi'
   obtain ⟨U, G⟩ := i
@@ -398,7 +399,7 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
       (fun i ↦ len (flatPair g i)) (upPath g W)
       (fun i j ↦ upSite b₀ (v (flatPair g i) j))
       (fun i j ↦ (i.2, label (flatPair g i) j)) := by
-  have hk : 2 ≤ m + 1 := by omega
+  have hk : 2 ≤ m + 1 := h.two
   have hK₁ : 1 ≤ K' :=
     (Nat.one_le_pow _ _ (Nat.one_le_pow _ _ (by norm_num))).trans (f.count.trans hK)
   -- a step which changes the state
@@ -463,7 +464,9 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
     set F := ((Ts.sigma fun U ↦ stdGroups g U).sigma fun i ↦
       Finset.range (len (flatPair g i))).filter fun q ↦
         (q.1.2, label (flatPair g q.1) q.2) = l ∧ upPath g W q.1 (q.2 + r') = V with hF
-    change F.card ≤ K'
+    refine le_trans (le_of_eq (congrArg Finset.card (Finset.ext fun x ↦ ?_)))
+      (show F.card ≤ K' from ?_)
+    · simp only [hF, Finset.mem_filter, Finset.mem_image, Finset.mem_sigma]
     rcases F.eq_empty_or_nonempty with e | ⟨q₀, hq₀⟩
     · rw [e, Finset.card_empty]
       exact Nat.zero_le _
@@ -578,7 +581,9 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
         upPath g W q.1 (q.2 + 1) ≠ upPath g W q.1 q.2 ∧
           upSite b₀ (v (flatPair g q.1) q.2) = y).image
       fun q ↦ (q.1.2, label (flatPair g q.1) q.2) with hL
-    change L.card ≤ K'
+    refine le_trans (le_of_eq (congrArg Finset.card (Finset.ext fun x ↦ ?_)))
+      (show L.card ≤ K' from ?_)
+    · simp only [hL, Finset.mem_filter, Finset.mem_image, Finset.mem_sigma]
     have hmem : ∀ l ∈ L, ∃ i ∈ Ts.sigma fun U ↦ stdGroups g U, ∃ j < len (flatPair g i),
         W (flatPair g i) (j + 1) ≠ W (flatPair g i) j ∧ v (flatPair g i) j = downSite b₀ y ∧
           v (flatPair g i) j ∈ D ∧ (Fin.tail y : Cell (m + 1)) ∈ covered i.2 ∧
@@ -631,7 +636,9 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
         (q.1.2, label (flatPair g q.1) q.2) = l ∧
           Carries (ground g) V (upPath g W q.1 (q.2 + r'))).image
       fun q ↦ upPath g W q.1 (q.2 + r') with hF
-    change F.card ≤ K'
+    refine le_trans (le_of_eq (congrArg Finset.card (Finset.ext fun x ↦ ?_)))
+      (show F.card ≤ K' from ?_)
+    · simp only [hF, Finset.mem_filter, Finset.mem_image, Finset.mem_sigma]
     obtain ⟨b, hb⟩ : ∃ b : Bool, b.toNat = r' := by
       rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hr' with e | e
       · exact ⟨false, e.symm⟩

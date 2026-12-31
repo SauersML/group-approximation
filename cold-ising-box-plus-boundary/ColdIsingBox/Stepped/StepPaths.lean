@@ -349,7 +349,8 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
         exact_mod_cast (show ρ ≤ 2 * h + ρ + 4 by omega)
       · exact h'.2
   have hcarried : Carried g b₀ T Ts D Ds :=
-    { tame := hg
+    { two := hk
+      tame := hg
       zero_or_one := h01
       base := fun U hU ↦ by
         obtain ⟨M', S, hmem⟩ := hTs.mem U hU
