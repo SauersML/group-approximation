@@ -517,7 +517,7 @@ theorem pulled_eq (om : Ω) (z : L2 (Tup (nerve S.c₂) (S.k + 2))) (x : Tup S.R
   have hf := S.F_smooth om
   set y := S.geo.θ om (S.k + 2) (single x.1 1) with hy
   have hcoef : ∀ w, y w = coef S.c₁ S.c₂ (S.F om) (S.k + 1) x.1 w := fun w =>
-    Family.coef_θ S.family S.Fr om (S.k + 1) x.1 w
+    Family.coef_θ S.Fr S.family om (S.k + 1) x.1 w
   have hreal : ∀ w, ((y w : ℝ) : ℂ) =
       tmap S.c₁ S.c₂ (S.F om) (S.k + 1) (Pi.single w 1) x.1 := by
     intro w

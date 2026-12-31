@@ -87,8 +87,7 @@ theorem whit_delta_eq_zero [DecidableEq H] (m : ℕ) (y : Fin (m + 1) → H)
       (Metric.closedBall_mem_nhds w hr) n).self_of_nhds
   · rw [Pi.single_eq_of_ne h]
     have h0 : c'.term x (Cover.const0 (E := E) 0) = 0 := by
-      have e : Cover.const0 (E := E) 0 = (0 : ℝ) • Cover.const0 (E := E) 0 := by
-        rw [zero_smul]
+      have e : (Cover.const0 0 : Graded E) = 0 := by
         funext n w
         cases n with
         | zero =>
@@ -103,7 +102,7 @@ theorem whit_delta_eq_zero [DecidableEq H] (m : ℕ) (y : Fin (m + 1) → H)
           change W1 c'.φ a (EW c'.φ l 0) = 0
           rw [ih]
           exact W1_zero _ a
-      rw [e, zero_smul]
+      rw [e]
       unfold Cover.term
       rw [hE]
       exact M_zero _ _
@@ -227,6 +226,7 @@ theorem theta_bd [DecidableEq H] (n : ℕ) (z : Ch G (n + 1)) :
           rw [bd_single, Finsupp.coe_finsetSum, Finset.sum_apply]
           refine sum_congr rfl fun j _ => ?_
           rw [Finsupp.smul_apply, smul_eq_mul, single_apply]
+          simp only [eq_comm (a := w)]
           split_ifs <;> simp
         have ha : cdelta (Pi.single w 1 : (Fin (m + 1) → H) → ℂ) =
             fun y => ((bd (m + 1) (single y 1) w : ℝ) : ℂ) := by
@@ -236,6 +236,7 @@ theorem theta_bd [DecidableEq H] (n : ℕ) (z : Ch G (n + 1)) :
           unfold cdelta
           refine sum_congr rfl fun j _ => ?_
           rw [Pi.single_apply]
+          split_ifs <;> simp
         rw [ha, tmap_expand c c' F hf (m + 1) x fun y => bd (m + 1) (single y 1) w,
           Complex.re_sum]
         unfold timg
@@ -513,7 +514,8 @@ def geo (hF : Fills R) (h1 : R.near 1 1) (hg : ∀ g : G, Measurable fun om : Ω
       rw [e, Complex.zero_re]
   θ_meas n x y := by
     cases n with
-    | zero => exact measurable_const
+    | zero =>
+      exact (measurable_const : Measurable fun _ : Ω => push (fun _ => (1 : H)) 0 (single x 1) y)
     | succ m => exact cMeas_θ F 𝒜 m x y
   U := htpy R (𝒜.fam (c := c) (c' := c') F R) (k + 1)
   U' := htpy R (𝒜.fam (c := c) (c' := c') F R) (k + 2)
@@ -521,12 +523,12 @@ def geo (hF : Fills R) (h1 : R.near 1 1) (hg : ∀ g : G, Measurable fun om : Ω
   U_h t om _ z := by
     refine LinearMap.congr_fun (htpy_congr R _ (k + 1) om (t • om) fun g => ?_) z
     rw [smul_comm g t om]
-    exact fam_h 𝒜 F R t (g • om)
+    exact fam_h F 𝒜 R t (g • om)
   U_rips om _ y _ t ht := isR_htpy R _ h1 _ _ _ t ht
-  U_meas x y := cMeas_htpy R _ hg (cMeas_fam 𝒜 F R) (k + 1) (single x 1) y
+  U_meas x y := cMeas_htpy R _ hg (cMeas_fam F 𝒜 R) (k + 1) (single x 1) y
   U'_rips om _ x _ t ht := isR_htpy R _ h1 _ _ _ t ht
   homotopy om hω x hx := by
-    have h := bd_htpy R hF h1 (chainFamily 𝒜 (c := c) (c' := c') F R hF h1) (k + 1) om
+    have h := bd_htpy R hF h1 (chainFamily (c := c) (c' := c') F 𝒜 R hF h1) (k + 1) om
       (single x 1) (isR_single R hx 1)
     have e : 𝒜.fam (c := c) (c' := c') F R om (k + 2) (single x 1) =
         retr R (k + 2) (push (𝒜.v om) (k + 2)
