@@ -42,10 +42,7 @@ theorem term_const0_zero {m : ℕ} (x : Fin (m + 1) → H) : c'.term x (Cover.co
     | cons a l ih =>
       change W1 c'.φ a (EW c'.φ l 0) = 0
       rw [ih]
-      have h := W1_smul (φ := c'.φ) a 0 (0 : Graded E)
-      have e : (0 : ℝ) • (0 : Graded E) = 0 := smul_zero _
-      rw [e, zero_smul] at h
-      exact h
+      exact W1_zero _ a
   rw [e]
   unfold Cover.term
   rw [hE]

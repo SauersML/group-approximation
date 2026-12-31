@@ -173,7 +173,7 @@ theorem bd_contr (hF : Fills R) (h1 : R.near 1 1) : ∀ (j : ℕ) (z : Ch G (j +
         intro c
         have e : (bd 0).comp (contr R 0) = LinearMap.id := by
           refine lhom_ext' fun t => LinearMap.ext_ring ?_
-          have ht : (fun i : Fin 0 => (1 : G)) ∘ (Fin.succAbove 0) = t := Subsingleton.elim _ _
+          have ht : (fun i : Fin 0 => (1 : G)) ∘ Fin.succAbove (0 : Fin 1) = t := Subsingleton.elim _ _
           change bd 0 (contr R 0 (single t 1)) = single t 1
           rw [contr, linearCombination_single, one_smul, bd_single, Fin.sum_univ_one,
             Fin.val_zero, pow_zero, one_smul]
@@ -418,7 +418,7 @@ theorem CMeas.map {S T : Type*} [Countable S] {m n : ℕ} {c : Ω → Ch S m}
   intro y
   have e : (fun ω => linearCombination ℝ (A ω) (c ω) y) = fun ω => ∑' x, c ω x * A ω x y := by
     funext ω
-    rw [linearCombination_apply, Finsupp.sum, Finsupp.finset_sum_apply,
+    rw [linearCombination_apply, Finsupp.sum, Finsupp.coe_finsetSum, Finset.sum_apply,
       tsum_eq_sum (s := (c ω).support)]
     · rfl
     · intro x hx

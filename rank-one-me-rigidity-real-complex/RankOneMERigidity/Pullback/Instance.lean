@@ -102,8 +102,7 @@ theorem whit_delta_eq_zero [DecidableEq H] (m : ℕ) (y : Fin (m + 1) → H)
         | cons a l ih =>
           change W1 c'.φ a (EW c'.φ l 0) = 0
           rw [ih]
-          have h := W1_smul (φ := c'.φ) a 0 (0 : Graded E)
-          rwa [zero_smul, zero_smul] at h
+          exact W1_zero _ a
       rw [e, zero_smul]
       unfold Cover.term
       rw [hE]

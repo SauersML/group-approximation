@@ -33,6 +33,21 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 def cdelta {G : Type*} {m : ℕ} (a : (Fin (m + 1) → G) → ℂ) : (Fin (m + 2) → G) → ℂ :=
   fun x => ∑ j : Fin (m + 2), (-1 : ℂ) ^ (j : ℕ) * a (x ∘ j.succAbove)
 
+theorem W1_zero {ι : Type*} (φ : ι → E → ℝ) (i : ι) : W1 φ i (0 : Graded E) = 0 := by
+  funext n
+  cases n with
+  | zero => rfl
+  | succ n =>
+    funext z
+    change alternatizeUncurryFin ((fderiv ℝ (φ i) z).smulRight ((0 : Graded E) n z)) = 0
+    have e : (fderiv ℝ (φ i) z).smulRight ((0 : Graded E) n z) = 0 := by
+      ext u v
+      simp
+    rw [e]
+    exact map_zero (alternatizeUncurryFinCLM ℝ E ℂ)
+
+theorem D_deg_zero (b : Graded E) : Whitney.D b 0 = 0 := rfl
+
 open Cover
 
 theorem pullG_pullG {f h : E → E} (hf : ContDiff ℝ ∞ f) (hh : ContDiff ℝ ∞ h) (b : Graded E) :
@@ -104,10 +119,9 @@ theorem integrals_smul (k : ℕ) (x : Fin (k + 1) → Γ) (r : ℝ) (a : Graded 
   rfl
 
 theorem integrals_zero (k : ℕ) (x : Fin (k + 1) → Γ) : c.integrals (0 : Graded E) k x = 0 := by
-  have h := c.integrals_smul k x 0 (0 : Graded E)
-  have e : (0 : ℝ) • (0 : Graded E) = 0 := smul_zero _
-  rw [e, zero_smul] at h
-  exact h
+  have h := c.integrals_add k x (a := (0 : Graded E)) (b := 0) smooth_zero smooth_zero
+  rw [add_zero] at h
+  exact left_eq_add.1 h
 
 theorem integrals_sum (k : ℕ) (x : Fin (k + 1) → Γ) {κ : Type*} (s : Finset κ) (r : κ → ℝ)
     {a : κ → Graded E} (ha : ∀ i, Smooth (a i)) :
@@ -215,7 +229,7 @@ theorem D_whit (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) :
   set β : (Fin (m + 1) → T) → Graded E := fun x => const0 (a fun j => (x j).1) with hβ
   have hD : Whitney.D (c.whit m a) n z = Whitney.D (WW (fun i : T => c.φ i.1) m β) n z := by
     cases n with
-    | zero => rfl
+    | zero => simp only [D_deg_zero]
     | succ n =>
       have h : c.whit m a n =ᶠ[𝓝 z]
           WW (fun i : T => c.φ i.1) m (fun x => const0 (a fun j => (x j).1)) n :=
@@ -233,19 +247,16 @@ theorem D_whit (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) :
       | cons i l ih =>
         change W1 (fun i : T => c.φ i.1) i (EW (fun i : T => c.φ i.1) l 0) = 0
         rw [ih]
-        have h := W1_smul (φ := fun i : T => c.φ i.1) i 0 (0 : Graded E)
-        have e : (0 : ℝ) • (0 : Graded E) = 0 := smul_zero _
-        rw [e, zero_smul] at h
-        exact h
+        exact W1_zero _ i
     change M (fun i : T => c.φ i.1) (x 0)
       (EW (fun i : T => c.φ i.1) (List.ofFn (Fin.tail x)) (Whitney.D (β x))) = 0
     rw [e, e1]
     funext n w
+    change c.φ (x 0).1 w • (0 : E [⋀^Fin n]→L[ℝ] ℂ) = 0
     exact smul_zero _
   rw [h0, smul_zero', add_zero]
   have h2 := (c.whit_eventually (m + 1) (cdelta a) hA n hz).self_of_nhds
   rw [h2]
-  refine (congrFun (congrFun (rfl : ZW (fun i : T => c.φ i.1) (m + 1) β = _) n) z).trans ?_
   refine (WW_delta (fun i => c.contDiff_φ i.1) Metric.isOpen_ball hsum m β
     (fun x => const0 (cdelta a fun j => (x j).1)) z (Metric.mem_ball_self one_pos) n
     fun x n' _ => ?_).symm
