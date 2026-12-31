@@ -456,6 +456,13 @@ theorem apply_of_mem_fibre {q : S → Fin n} {σ : Perm (Fin n)} (h : σ ∈ fib
   rw [← (mem_fibre.1 h).2]
   exact σ.apply_symm_apply _
 
+/-- One exchange is at most the sum over all of them. -/
+theorem move_le_sum_swaps (f : Perm (Fin n) → ℝ) (F : Finset (Perm (Fin n))) (i j : Fin n) :
+    move f F (swap i j) ≤ ∑ p : Fin n × Fin n, move f F (swap p.1 p.2) := by
+  have h : ∀ p ∈ (univ : Finset (Fin n × Fin n)), 0 ≤ move f F (swap p.1 p.2) :=
+    fun p _ ↦ move_nonneg f F _
+  exact single_le_sum h (mem_univ (i, j))
+
 set_option maxHeartbeats 1000000 in
 /-- The variance inside a fibre: only signs move. -/
 theorem fibre_variance_le (f : Perm (Fin n) → ℝ) (q : S → Fin n) :
@@ -530,11 +537,11 @@ theorem fibre_variance_le (f : Perm (Fin n) → ℝ) (q : S → Fin n) :
         intro h σ hσ
         exact ⟨hσ, ih (fun τ hτ ↦ h τ (List.mem_cons_of_mem _ hτ)) _
           (hmul σ hσ ρ (h ρ List.mem_cons_self))⟩
-    have hmv : ∀ ρ ∈ w, move f F ρ ≤ W := fun ρ hρ ↦ by
-      obtain ⟨i, j, _, _, rfl⟩ := hm ρ hρ
-      rw [hW]
-      exact single_le_sum (f := fun p : Fin n × Fin n ↦ move f F (swap p.1 p.2))
-        (fun _ _ ↦ move_nonneg _ _ _) (mem_univ (i, j))
+    have hmv : ∀ ρ ∈ w, move f F ρ ≤ W := by
+      intro ρ hρ
+      obtain ⟨i, j, -, -, e⟩ := hm ρ hρ
+      rw [e, hW]
+      exact move_le_sum_swaps f F i j
     have h : ∑ σ ∈ F, (f σ - f (σ * w.prod)) ^ 2 ≤ (n : ℝ) ^ 2 * W :=
       sum_sq_le_word f F w F (hstay w hwK) hW0 hmv hw
     rwa [hp] at h
