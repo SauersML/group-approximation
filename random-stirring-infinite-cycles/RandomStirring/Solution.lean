@@ -6,6 +6,7 @@ module
 
 public import RandomStirring.Defs
 import RandomStirring.Yard
+import RandomStirring.PinTest
 
 /-!
 # Random stirring: the proved theorems
@@ -23,5 +24,13 @@ theorem first_returns_negatively_dependent {V : Type*} [Fintype V] [DecidableEq 
     ∑ ω, coinProb w ω * ∏ t ∈ T, h (firstReturn (yardPerm g a b ω) S t) ≤
       ∏ t ∈ T, ∑ ω, coinProb w ω * h (firstReturn (yardPerm g a b ω) S t) :=
   yard_negdep g a b w hw S T hTS h hh
+
+theorem pin_test (d : ℕ) (β : ℝ) (N : ℕ) (F : Finset (Box d N × ℝ))
+    (hF : ∀ q ∈ F, q.2 ∈ Set.Ico (0 : ℝ) 1) (E : Set (Box d N × ℝ))
+    (hE : E = ↑F ∨ E = boundary d N ∪ ↑F) (τ : ℝ) (hτ : τ ∈ Set.Ico (0 : ℝ) 1)
+    (X : Finset (Box d N)) (hX : X.Nonempty) (hXE : ∀ x ∈ X, (x, τ) ∉ E) :
+    (stirLaw d β).real {ω | ∀ x ∈ X, Misses ω N E (x, τ)} ≤
+      meanReturn d β N E τ X ^ X.card :=
+  pin_test_proof β F hF E hE τ hτ X hX hXE
 
 end RandomStirring

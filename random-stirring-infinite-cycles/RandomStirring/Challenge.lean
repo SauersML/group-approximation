@@ -139,7 +139,7 @@ def ReturnsFirst (ω : Rings d) (N : ℕ) (E : Set (Box d N × ℝ)) (τ : ℝ) 
 
 /-- The mean over `x ∈ X` of the probability that the line from `(x, τ)` returns to `X` before it
 meets `E`. -/
-noncomputable def meanReturn (d β) (N : ℕ) (E : Set (Box d N × ℝ)) (τ : ℝ) (X : Finset (Box d N)) :
+noncomputable def meanReturn (d : ℕ) (β : ℝ) (N : ℕ) (E : Set (Box d N × ℝ)) (τ : ℝ) (X : Finset (Box d N)) :
     ℝ :=
   (∑ x ∈ X, (stirLaw d β).real {ω | ReturnsFirst ω N E τ X x}) / X.card
 

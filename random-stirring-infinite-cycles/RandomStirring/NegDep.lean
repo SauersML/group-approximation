@@ -6,6 +6,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # The product inequality for adaptive readers of independent coins
@@ -150,7 +151,7 @@ lemma notMem_take {t : Fin m} {ω : K → Bool} {j : ℕ} (h : j < (R.rd t ω).l
 lemma take_flip {t : Fin m} {ω : K → Bool} {j : ℕ} (h : j < (R.rd t ω).length) :
     (R.rd t (flip (R.rd t ω)[j] ω)).take (j + 1) = (R.rd t ω).take (j + 1) :=
   R.stop t ω _ j fun k hk =>
-    flip_apply_ne (fun e => R.notMem_take h (e ▸ hk)) ω
+    flip_apply_ne (fun e => R.notMem_take h (by rw [← e]; exact hk)) ω
 
 lemma mem_rd_flip {t : Fin m} {ω : K → Bool} {k : K} (h : k ∈ R.rd t ω) :
     k ∈ R.rd t (flip k ω) := by
@@ -230,7 +231,7 @@ lemma mm_nonneg (hpos : ∀ k b, 0 < w k b) (hZ : 0 < R.Z w) (A : Finset K) (ω 
 
 lemma mm_pos (hpos : ∀ k b, 0 < w k b) (hZ : 0 < R.Z w) (A : Finset K) {ω : K → Bool}
     (h : 0 < R.μ w ω) : 0 < R.mm w A ω :=
-  lt_of_lt_of_le h (single_le_sum (fun _ _ => R.μ_nonneg hpos hZ _) (self_mem_cyl A ω))
+  lt_of_lt_of_le h (single_le_sum (f := R.μ w) (fun x _ => R.μ_nonneg hpos hZ x) (self_mem_cyl A ω))
 
 lemma mm_congr {A : Finset K} {ω ω' : K → Bool} (h : ∀ k ∈ A, ω' k = ω k) :
     R.mm w A ω' = R.mm w A ω := by
@@ -292,8 +293,7 @@ lemma sum_seen (hpos : ∀ k b, 0 < w k b) (hsum : ∀ k, w k true + w k false =
         (h := by rw [List.length_take]; omega)
       have h2 := List.getElem_take (xs := R.rd t ω) (j := j + 1) (i := j)
         (h := by rw [List.length_take]; omega)
-      rw [← hk, ← h2, hk, ← h1]
-      exact List.getElem_of_eq hte _
+      exact h1.symm.trans ((List.getElem_of_eq hte _).trans (h2.trans hk))
     refine mem_filter.2 ⟨mem_univ _, h', ?_, hk'⟩
     rw [hk', R.mem_seen]
     rw [hk, R.mem_seen] at hs
@@ -308,12 +308,13 @@ lemma sum_seen (hpos : ∀ k b, 0 < w k b) (hsum : ∀ k, w k true + w k false =
       have := congrArg (List.take j) (take_eq ω hω)
       simpa [List.take_take] using this
     have hagree : ∀ i ∈ ((R.rd t ω).take j).toFinset, flip k0 ω i = ω i := fun i hi =>
-      flip_apply_ne (fun e => hnot (e ▸ hi)) ω
+      flip_apply_ne (fun e => hnot (by rw [← e]; exact hi)) ω
     have htot : R.total (flip k0 ω) = R.total ω := by
       rw [hk, R.mem_seen] at hs
       obtain ⟨s, hs1, hs2⟩ := hs
       refine R.exch ω k0 s t (fun e => ?_) hs2 (hk ▸ List.getElem_mem h)
-      exact absurd (e ▸ hs1 : t.val < t.val) (lt_irrefl _)
+      rw [e] at hs1
+      exact lt_irrefl _ hs1
     set Q := ∏ i ∈ univ.erase k0, w i (ω i) with hQ
     have hQ0 : 0 ≤ Q := prod_nonneg fun _ _ => (hpos _ _).le
     have p1 : prob w ω = w k0 (ω k0) * Q :=
@@ -331,7 +332,7 @@ lemma sum_seen (hpos : ∀ k b, 0 < w k b) (hsum : ∀ k, w k true + w k false =
     have hcc : R.cnd (w := w) t j k0 ω + R.cnd (w := w) t j k0 (flip k0 ω) ≤ 1 := by
       rw [c2]
       unfold cnd
-      rw [div_add_div_same]
+      rw [← add_div]
       refine div_le_one_of_le₀ (le_of_eq ?_) (R.mm_nonneg hpos hZ _ _)
       rw [← R.mm_split hnot ω, Fintype.sum_bool]
       have e1 : Function.update ω k0 (ω k0) = ω := Function.update_eq_self _ _
