@@ -28,7 +28,7 @@ set_option linter.unusedSectionVars false
 @[expose] public section
 
 open MeasureTheory Filter Finset
-open scoped RealInnerProductSpace ENNReal NNReal Topology ContDiff
+open scoped RealInnerProductSpace ENNReal NNReal Topology
 
 namespace RankOneMERigidity.Lib.Forms
 
@@ -64,7 +64,9 @@ theorem normz_pull (𝓗 : Space V B) (F : V → V) (c : V → Form V k) (y : V)
 /-- A complex valued form, pulled back, is bounded by twice the norm of the minors. -/
 theorem norm_comp_le (A : V →L[ℝ] V) (w₀ : Form V k) :
     ‖w₀.compContinuousLinearMap A‖ ≤ 2 * minorNorm k A * ‖w₀‖ := by
-  have hm : 0 ≤ minorNorm k A := norm_nonneg _
+  have hm : 0 ≤ minorNorm k A := by
+    unfold minorNorm
+    exact norm_nonneg _
   have h : ∀ φ : ℂ →L[ℝ] ℝ, ‖φ‖ ≤ 1 → ∀ x : Fin k → V,
       ‖φ (w₀ fun i => A (x i))‖ ≤ minorNorm k A * ‖w₀‖ * ∏ i, ‖x i‖ := by
     intro φ hφ x
@@ -86,7 +88,7 @@ theorem norm_comp_le (A : V →L[ℝ] V) (w₀ : Form V k) :
 /-- The admissible forms to pull back: smooth, closed, with bounded Poincaré series. -/
 structure TestForm (𝓗 : Space V B) (Γ : Type*) [Group Γ] [MulAction Γ V]
     (c : V → Form V k) : Prop where
-  smooth : ContDiff ℝ ∞ c
+  smooth : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) c
   closed : ∀ y, extDeriv c y = 0
   bounded : ∃ C : ℝ≥0, ∀ z, ∑' g : Γ, ‖normz 𝓗 c (g • z)‖ₑ ^ 2 ≤ C
 
@@ -101,7 +103,7 @@ def Approx (i : Bool) (F : Ω → V → V) (ρ : Measure (Ω × V)) (a : V → F
     (∀ t, Measurable (f t)) ∧ (∀ t, ∃ C : ℝ, ∀ w₀, |f t w₀| ≤ C) ∧
     (∀ t, ∀ γ : Γ × Γ, side (!i) γ = 1 → ∀ w₀, f t (γ • w₀) = f t w₀) ∧
     (∀ t, TestForm 𝓗 Γ (c t)) ∧
-    (∀ w₀, ContDiff ℝ ∞ (η w₀)) ∧ (∀ w₀, HasCompactSupport (η w₀)) ∧
+    (∀ w₀, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (η w₀)) ∧ (∀ w₀, HasCompactSupport (η w₀)) ∧
     AEStronglyMeasurable (fun p : Ω × V => normz 𝓗 (extDeriv (η p.1)) p.2) ρ ∧
     eLpNorm (fun p : Ω × V => normz 𝓗 a p.2 -
       ∑ t, f t p.1 • normz 𝓗 (pull (F p.1) (c t)) p.2 -
@@ -287,11 +289,11 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
   -- equivariance on the two factors
   have hFi : ∀ g : Γ, ∀ᵐ p ∂μ.prod 𝓗.vol, F (inSide i g • p.1) (g • p.2) = F p.1 p.2 := by
     intro g
-    refine Measure.quasiMeasurePreserving_fst.ae ((hFe (inSide i g)).mono fun w₀ h => ?_) |>.mono
-      fun p h => h p.2
-    intro y
-    have h1 := h y
-    rwa [side_inSide, side_not_inSide, one_smul] at h1
+    have h1 : ∀ᵐ x ∂μ, ∀ y, F (inSide i g • x) (g • y) = F x y := by
+      filter_upwards [hFe (inSide i g)] with x h y
+      have h2 := h y
+      rwa [side_inSide, side_not_inSide, one_smul] at h2
+    exact (Measure.quasiMeasurePreserving_fst.ae h1).mono fun p h => h p.2
   have hFj : ∀ g : Γ, ∀ᵐ w₀ ∂μ, ∀ y, F (inSide (!i) g • w₀) y = g • F w₀ y := by
     intro g
     filter_upwards [hFe (inSide (!i) g)] with w₀ h y
@@ -336,9 +338,8 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
     have h2 : ∫⁻ p, h p ∂μ.prod (𝓗.vol.restrict D) =
         ∑' g : Γ, ∫⁻ w₀ in X i, ∫⁻ y in D, h (inSide (!i) g • w₀, y) ∂𝓗.vol ∂μ := by
       rw [lintegral_prod _ hm.aemeasurable, W.lintegral_eq_tsum']
-      refine ((Equiv.inv Γ).tsum_eq fun g => ∫⁻ w₀ in X i, ∫⁻ y in D,
-        h (inSide (!i) g • w₀, y) ∂𝓗.vol ∂μ).trans' ?_
-      rfl
+      exact (Equiv.inv Γ).tsum_eq fun g => ∫⁻ x in X i, ∫⁻ y in D,
+        h (inSide (!i) g • x, y) ∂𝓗.vol ∂μ
     have h3 : ∀ g : Γ, ∫⁻ w₀ in X i, ∫⁻ y in D, h (inSide (!i) g • w₀, y) ∂𝓗.vol ∂μ =
         ∫⁻ p in X i ×ˢ D, ‖normz 𝓗 c (g • F p.1 p.2)‖ₑ ^ 2 ∂μ.prod 𝓗.vol := by
       intro g
@@ -612,7 +613,7 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
         ((∀ t, Measurable (f t)) ∧ (∀ t, ∃ C : ℝ, ∀ w₀, |f t w₀| ≤ C) ∧
           (∀ t, ∀ γ : Γ × Γ, side (!i) γ = 1 → ∀ w₀, f t (γ • w₀) = f t w₀) ∧
           (∀ t, TestForm 𝓗 Γ (c t)) ∧
-          (∀ w₀, ContDiff ℝ ∞ (η w₀)) ∧ (∀ w₀, HasCompactSupport (η w₀))) ∧
+          (∀ w₀, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (η w₀)) ∧ (∀ w₀, HasCompactSupport (η w₀))) ∧
         MemLp (fun p => ∑ t, T (f t) (c t) p) 2 ρ ∧
         MemLp (fun p : Ω × V => normz 𝓗 (extDeriv (η p.1)) p.2) 2 ρ ∧
         eLpNorm (fun p => normz 𝓗 a p.2 -
@@ -673,7 +674,7 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
     have tl : ∀ t, MemLp (T (f t) (c t)) 2 ρ := fun t => TL _ _ (h1 t) (h2 t) (h4 t)
     have tl' : ∀ t, MemLp (T (f' t) (c' t)) 2 ρ := fun t => TL _ _ (h1' t) (h2' t) (h4' t)
     -- exact against pulled back, and against exact
-    have hsm1 : ∀ (η : Ω → V → Form V m) w₀, ContDiff ℝ ∞ (η w₀) →
+    have hsm1 : ∀ (η : Ω → V → Form V m) w₀, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (η w₀) →
         ContDiff ℝ 1 (extDeriv (η w₀)) := by
       intro η w₀ h
       have h1 : ContDiff ℝ 1 (fderiv ℝ (η w₀)) := h.fderiv_right (coe_le_infty 2)
@@ -725,7 +726,7 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
       rw [hpn]
       refine integral_pair_extDeriv e volume ((h5 w₀).of_le (coe_le_infty 1)) (h6 w₀)
         (hsm1 η' w₀ (h5' w₀)) fun z => ?_
-      rw [extDeriv_extDeriv (r := ∞) (h5' w₀) (by
+      rw [extDeriv_extDeriv (r := ((⊤ : ℕ∞) : WithTop ℕ∞)) (h5' w₀) (by
         rw [minSmoothness_of_isRCLikeNormedField]; exact coe_le_infty 2)]
       rfl
     have TTs : ∀ s t, P (T (f s) (c s)) (T (f' t) (c' t)) = 0 := fun s t =>

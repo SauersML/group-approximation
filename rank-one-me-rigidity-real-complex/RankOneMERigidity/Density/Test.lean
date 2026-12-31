@@ -177,7 +177,7 @@ theorem pull_radial_smooth {k : ℕ} (A : Form (V K n) k) :
   · have h1 : ContDiff ℝ ∞ fun y : V K n => fderiv ℝ radial y :=
       contDiff_radial.fderiv_right (coe_le_infty (⊤ + 1))
     exact contDiff_compForm.comp (contDiff_const.prodMk h1)
-  · have h1 := extDeriv_pullback (𝕜 := ℝ) (r := ∞) (ω := fun _ : V K n => A)
+  · have h1 := extDeriv_pullback (𝕜 := ℝ) (r := ∞) («ω» := fun _ : V K n => A)
       (f := radial (K := K) (n := n)) (x := y) (differentiableAt_const _)
       contDiff_radial.contDiffAt
       (by rw [minSmoothness_of_isRCLikeNormedField]; exact coe_le_infty 2)
