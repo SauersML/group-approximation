@@ -16,6 +16,7 @@ public import ProximityRoutesKPZ.Assembly
 public import ProximityRoutesKPZ.LinearBound
 public import ProximityRoutesKPZ.Moments
 public import ProximityRoutesKPZ.Rate
+public import ProximityRoutesKPZ.MuGtOne
 public import ProximityRoutesKPZ.SmallBall
 
 /-!
