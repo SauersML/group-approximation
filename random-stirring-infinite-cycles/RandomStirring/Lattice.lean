@@ -6,6 +6,7 @@ module
 
 public import RandomStirring.PinTest
 public import Mathlib.Combinatorics.SimpleGraph.Paths
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 
 /-!
 # The stirring on the whole grid
@@ -29,7 +30,7 @@ variable {d : ℕ}
 /-! ### Clusters on a short interval -/
 
 /-- The time interval number `m` of `M`. -/
-def slab (M m : ℕ) : Set ℝ := Set.Ioc ((m : ℝ) / M) ((m + 1 : ℝ) / M)
+noncomputable def slab (M m : ℕ) : Set ℝ := Set.Ioc ((m : ℝ) / M) ((m + 1 : ℝ) / M)
 
 /-- The graph of the edges that ring in interval `m`. -/
 def slabGraph (ω : Rings d) (M m : ℕ) : SimpleGraph (Site d) :=
@@ -93,14 +94,12 @@ lemma prob_occ_le (β : ℝ) {M m : ℕ} (hM : 0 < M) :
   have hU : MeasurableSet (slab M m) := measurableSet_Ioc
   have v : unif.real (slab M m) ≤ 1 / M := by
     have hMR : (0 : ℝ) < M := by exact_mod_cast hM
-    refine (measureReal_mono_null ?_ rfl).trans ?_ |>.trans_eq rfl
-    · exact Set.Subset.rfl
-    · rw [unif, measureReal_restrict_apply hU]
-      refine (measureReal_mono Set.inter_subset_left
-        (by rw [slab]; exact measure_Ioc_lt_top.ne)).trans ?_
-      rw [slab, Real.volume_real_Ioc_of_le
-        (div_le_div_of_nonneg_right (by linarith) hMR.le)]
-      rw [div_sub_div_same, add_sub_cancel_left]
+    rw [unif, measureReal_restrict_apply hU]
+    refine (measureReal_mono Set.inter_subset_left
+      (by rw [slab]; exact measure_Ioc_lt_top.ne)).trans ?_
+    rw [slab, Real.volume_real_Ioc_of_le
+      (div_le_div_of_nonneg_right (by linarith) hMR.le)]
+    exact le_of_eq (by ring)
   have c := clockLaw_compl_occ β hU
   rw [probReal_compl_eq_one_sub (measurableSet_occ hU), ← hr] at c
   have e := Real.add_one_le_exp (-r * unif.real (slab M m))
@@ -138,7 +137,7 @@ lemma prob_longPath (β : ℝ) {M : ℕ} (hM : 0 < M) (m n : ℕ) (x : Site d) :
   refine (measureReal_biUnion_finset_le _ _).trans ?_
   refine (sum_le_sum fun s _ => one s).trans_eq ?_
   rw [sum_const, card_univ, Fintype.card_fun, Fintype.card_prod, Fintype.card_fin,
-    Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul, mul_pow, mul_comm d 2]
+    Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul]
   push_cast
   ring
 
@@ -753,7 +752,7 @@ lemma finite_cycle_misses {M : ℕ} (hM : 0 < M) {ω : Rings d} (h : Nice M ω)
     simp [label, flow_zero]
   intro e he same
   rw [zero] at same
-  obtain ⟨n, -, -, hn⟩ := same.exists_pow_eq'
+  obtain ⟨n, -, hn⟩ := same.exists_pow_eq'
   obtain ⟨⟨k, hk⟩, u0, u1⟩ := he
   set z := (flow ω N 1 ^ n) ⟨0, h0⟩ with hz
   have hzc := orbit n
