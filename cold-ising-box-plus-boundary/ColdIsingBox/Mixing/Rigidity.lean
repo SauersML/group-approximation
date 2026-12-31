@@ -44,7 +44,7 @@ def flatB (h : ℤ) (x : Site (k + 1)) : Bool :=
 
 theorem signs_flatB : signs (flatB (k := k) 0) = Frame.ground k := by
   funext x
-  unfold signs flatB ground
+  unfold signs flatB Frame.ground
   by_cases h : x 0 < 0
   · have h' : ¬ (0 : ℤ) ≤ x 0 := not_le.2 h
     simp [h, h']
@@ -75,7 +75,7 @@ theorem escapes_cyl {Q : Finset (Site k)} (hQ : Escapes (0 : Site k → ZMod 2) 
       have e : (x + (Pi.single 0 t : Site (k + 1))) 0 = x 0 + t := by
         rw [Pi.add_apply, Pi.single_eq_same]
       refine ⟨fun h ↦ ht (e ▸ (mem_cylinder'.1 h).1), ?_⟩
-      unfold ground
+      unfold Frame.ground
       rw [e]
       exact if_congr hs rfl rfl
     refine ⟨0, ?_⟩
@@ -98,7 +98,7 @@ theorem escapes_cyl {Q : Finset (Site k)} (hQ : Escapes (0 : Site k → ZMod 2) 
         · rw [h, Pi.single_eq_same, Pi.single_eq_same]
         · rw [Pi.single_eq_of_ne h, Pi.single_eq_of_ne fun h' ↦ h (Fin.succ_injective _ h')]
       refine ⟨fun h ↦ ht (et ▸ (mem_cylinder'.1 h).2), ?_⟩
-      unfold ground
+      unfold Frame.ground
       rw [e0]
     refine ⟨i.succ, ?_⟩
     rcases hi with hi | hi
