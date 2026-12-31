@@ -84,7 +84,7 @@ theorem exists_move_one (μ K : ℝ) (μ1 : 1 ≤ μ) (K1 : 1 ≤ K) : ∃ C : �
     intro q L t
     refine measure_congr ?_
     filter_upwards [typ] with c tc
-    exact propext (and_congr Iff.rfl (hD q L (t, c) tc.1).1)
+    exact and_congr Iff.rfl (hD q L (t, c) tc.1).1
   have trace : ∀ q L t, P0 {c | Trace (mapOf E N μ K (Law.glue c)) (pair a b t) L q}
       ≤ Cm q L t + Sm q L t := by
     intro q L t
@@ -104,8 +104,8 @@ theorem exists_move_one (μ K : ℝ) (μ1 : 1 ≤ μ) (K1 : 1 ≤ K) : ∃ C : �
     refine ENNReal.tsum_le_tsum fun q => ENNReal.tsum_le_tsum fun L => ?_
     simp only [hk]
     split
-    · rw [mul_assoc]
-      exact mul_le_mul_right (mul_le_mul_right (trace q L t) _) _
+    · rw [mul_assoc, mul_assoc]
+      exact mul_le_mul_right (mul_le_mul_right (mul_le_mul_right (trace q L t) _) _) _
     · exact zero_le
   -- the integral of the bound
   have Hm : ∀ q L, Measurable fun t => k q L * (Cm q L t + Sm q L t) :=
@@ -242,17 +242,18 @@ theorem exists_move_one (μ K : ℝ) (μ1 : 1 ≤ μ) (K1 : 1 ≤ K) : ∃ C : �
         by_cases sq : strip q
         · rw [if_pos sq]
           refine lintegral_congr fun t => ?_
-          rw [if_pos (show 0 ≤ q.1 ∧ q.1 < N from sq), Ceq]
+          simp only [if_pos (show 0 ≤ q.1 ∧ q.1 < N from sq)]
+          exact Ceq q L t
         · rw [if_neg sq]
           refine (lintegral_zero.symm.trans (lintegral_congr fun t => ?_))
-          rw [if_neg (show ¬ (0 ≤ q.1 ∧ q.1 < N) from sq)]
+          simp only [if_neg (show ¬ (0 ≤ q.1 ∧ q.1 < N) from sq)]
       · intro q
         by_cases sq : strip q
         · refine (Cmm q L).aemeasurable.congr (ae_of_all _ fun t => ?_)
-          rw [if_pos (show 0 ≤ q.1 ∧ q.1 < N from sq), Ceq]
+          simp only [if_pos (show 0 ≤ q.1 ∧ q.1 < N from sq)]
+          exact Ceq q L t
         · refine aemeasurable_const.congr (ae_of_all _ fun t => ?_)
-          rw [if_neg (show ¬ (0 ≤ q.1 ∧ q.1 < N) from sq)]
-          exact (rfl : (0 : ℝ≥0∞) = 0)
+          simp only [if_neg (show ¬ (0 ≤ q.1 ∧ q.1 < N) from sq)]
     have Sp : ENNReal.ofReal (2 * h) * (∑' q, cell q L a + ∑' q, cell q L b)
         ≤ ENNReal.ofReal (900 * sa L ^ 22) := by
       refine (mul_le_mul_right (add_le_add (count L a) (count L b)) _).trans ?_
