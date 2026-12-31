@@ -104,7 +104,7 @@ theorem exists_move_one (μ K : ℝ) (μ1 : 1 ≤ μ) (K1 : 1 ≤ K) : ∃ C : �
     refine ENNReal.tsum_le_tsum fun q => ENNReal.tsum_le_tsum fun L => ?_
     simp only [hk]
     split
-    · rw [mul_assoc, mul_assoc]
+    · simp only [mul_assoc]
       exact mul_le_mul_right (mul_le_mul_right (mul_le_mul_right (trace q L t) _) _) _
     · exact zero_le
   -- the integral of the bound
