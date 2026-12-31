@@ -187,10 +187,14 @@ lemma measurable_card_cellFin {A : Set ℂ} (hA : MeasurableSet A) (i : ℤ × �
       if cellPoint i (p k) ∈ A ∧ ∀ l ∈ Finset.range k, cellPoint i (p l) ≠ cellPoint i (p k)
       then 1 else 0 := by
     funext p
-    rw [← card_filter_image (fun k => cellPoint i (p k)) (· ∈ A) n]
-    rfl
+    change (((Finset.range n).image fun k => cellPoint i (p k)).filter (· ∈ A)).card = _
+    rw [card_filter_image]
+    exact Finset.sum_congr rfl fun k _ => by split_ifs <;> rfl
   rw [h]
-  refine Finset.measurable_sum _ fun k _ => Measurable.ite ?_ measurable_const measurable_const
+  refine Finset.measurable_sum _ fun k _ => Measurable.ite
+    (p := fun p : ℕ → ℝ × ℝ => cellPoint i (p k) ∈ A ∧
+      ∀ l ∈ Finset.range k, cellPoint i (p l) ≠ cellPoint i (p k))
+    ?_ measurable_const measurable_const
   have hm : ∀ m, Measurable fun p : ℕ → ℝ × ℝ => cellPoint i (p m) :=
     fun m => (measurable_cellPoint i).comp (measurable_pi_apply m)
   have hrest : MeasurableSet {p : ℕ → ℝ × ℝ |
@@ -226,6 +230,7 @@ lemma ae_ne (i : ℤ × ℤ) {k l : ℕ} (hkl : k ≠ l) :
     refine lintegral_eq_zero_of_ae_eq_zero (ae_of_all _ fun x => ?_)
     have e : Prod.mk x ⁻¹' D = {y | cellPoint i y = cellPoint i x} := by
       ext y; exact eq_comm
+    change unif (Prod.mk x ⁻¹' D) = 0
     rw [e]
     exact unif_fiber i _
   rw [← hmap, Measure.map_apply ((measurable_pi_apply k).prodMk (measurable_pi_apply l)) hDm] at h0
@@ -247,6 +252,13 @@ lemma ae_injective (i : ℤ × ℤ) :
   exact (Measure.quasiMeasurePreserving_snd (μ := poissonMeasure 1)
     (ν := Measure.infinitePi fun _ : ℕ => unif)).ae h
 
+lemma norm_prod_le_one {ι : Type*} (s : Finset ι) (f : ι → ℂ) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
+    ‖∏ i ∈ s, f i‖ ≤ 1 := by
+  refine Finset.prod_induction f (fun z => ‖z‖ ≤ 1) (fun a b ha hb => ?_) (by simp) h
+  rw [norm_mul]
+  calc ‖a‖ * ‖b‖ ≤ 1 * 1 := mul_le_mul ha hb (norm_nonneg _) zero_le_one
+    _ = 1 := one_mul 1
+
 /-- The product of `g` over the points of the square `i`. -/
 noncomputable def cellProd (g : ℂ → ℂ) (i : ℤ × ℤ) (c : Cell) : ℂ :=
   ∏ k ∈ Finset.range c.1, g (cellPoint i (c.2 k))
@@ -254,13 +266,13 @@ noncomputable def cellProd (g : ℂ → ℂ) (i : ℤ × ℤ) (c : Cell) : ℂ :
 lemma measurable_cellProd {g : ℂ → ℂ} (hg : Measurable g) (i : ℤ × ℤ) :
     Measurable (cellProd g i) := by
   refine measurable_from_prod_countable_right fun n => ?_
+  change Measurable fun p : ℕ → ℝ × ℝ => ∏ k ∈ Finset.range n, g (cellPoint i (p k))
   exact Finset.measurable_prod _ fun k _ =>
     hg.comp ((measurable_cellPoint i).comp (measurable_pi_apply k))
 
 lemma norm_cellProd_le {g : ℂ → ℂ} (hg1 : ∀ z, ‖g z‖ ≤ 1) (i : ℤ × ℤ) (c : Cell) :
     ‖cellProd g i c‖ ≤ 1 := by
-  rw [cellProd, norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hg1 _)
+  exact norm_prod_le_one _ _ fun _ _ => hg1 _
 
 lemma integral_cellProd {g : ℂ → ℂ} (hg : Measurable g) (hg1 : ∀ z, ‖g z‖ ≤ 1) (i : ℤ × ℤ) :
     ∫ c, cellProd g i c ∂cellLaw = Complex.exp ((∫ x, g (cellPoint i x) ∂unif) - 1) := by
@@ -331,8 +343,7 @@ lemma measurable_test (hA : ∀ j, MeasurableSet (A j)) : Measurable (test A t) 
 
 lemma norm_test_le (z : ℂ) : ‖test A t z‖ ≤ 1 := by
   classical
-  rw [test, norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun j _ => ?_)
+  refine norm_prod_le_one _ _ fun j _ => ?_
   split
   · rw [Complex.norm_exp_ofReal_mul_I]
   · simp
@@ -450,7 +461,7 @@ lemma law_points (n : ℕ) (A : Fin n → Set ℂ) (hA : ∀ j, MeasurableSet (A
   set N : Config → Fin n → ℕ := fun a j => (points a ∩ A j).ncard with hN
   set ν : Measure (Fin n → ℕ) :=
     Measure.pi fun j => poissonMeasure (volume.real (A j)).toNNReal with hν
-  have hNm : Measurable N := measurable_pi_lambda _ fun j => measurable_ncard (hA j) (hAb j)
+  have hNm : Measurable N := Measurable.of_eval fun j => measurable_ncard (hA j) (hAb j)
   have hYm : Measurable Y := measurable_of_countable _
   have hYi : Function.Injective Y := by
     intro x y h
@@ -463,7 +474,7 @@ lemma law_points (n : ℕ) (A : Fin n → Set ℂ) (hA : ∀ j, MeasurableSet (A
     intro t m
     rw [PiLp.inner_apply, Complex.ofReal_sum, Finset.sum_mul, Complex.exp_sum]
     refine Finset.prod_congr rfl fun j _ => ?_
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     simp only [Y, RCLike.inner_apply, conj_trivial]
     push_cast
