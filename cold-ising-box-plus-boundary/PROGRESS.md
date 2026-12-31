@@ -27,7 +27,7 @@ No `sorry` anywhere. Open hypotheses (`Mixing/Core.lean`):
 `err n L = L^(-(20 d + 20))` (`d = n + 2`) is the paper's `L^(-10 (c₁ + d))` with `c₁ = d + 2`.
 The proved resets have exponentially small errors. Check it against the bounds of Proposition 2.
 
-State: see the last `Palomar package` run for the head commit.
+State: library build green (commit 00c9dc0914, CI run 52910395095; 68 files).
 
 ## Next step
 5d: levels, walls and groups for the boundary conditions `bdry L p i`. For the levels of the lowest
