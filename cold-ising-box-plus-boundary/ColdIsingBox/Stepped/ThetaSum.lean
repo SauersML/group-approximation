@@ -408,4 +408,475 @@ theorem exists_sum_le (hk : 2 ≤ k) {c : ℝ} (hc : 0 ≤ c) : ∃ β₀ : ℝ,
     linarith
   linarith
 
+/-! ## `Θ_R` -/
+
+/-- The clusters of the class whose cells are `R`. -/
+noncomputable def clC (g : Cell k → ℤ) (Q : Finset (Site k)) (H M : ℕ) (β : ℝ)
+    (b₀ : Cell k → Col) (S : Finset (Cell k → Col)) (R : Finset (Site k)) : ℝ :=
+  ∑ K ∈ (polyC g Q H M b₀ S).powerset.filter (fun K ↦ csupp suppC K = R),
+    cluster (Inc Close Meets) (wC H Q β b₀ S) K
+
+/-- The interaction of the special group alone with the foot `R`. -/
+noncomputable def ownC (Q : Finset (Site k)) (H : ℕ) (β : ℝ) (b₀ : Cell k → Col)
+    (S : Finset (Cell k → Col)) (R : Finset (Site k)) : ℝ :=
+  if R ∈ Phi Q H then -(fC H Q β b₀ S R ∅ - fC H Q β flatB ∅ R ∅) else 0
+
+/-- **`Θ_R`.** -/
+noncomputable def Theta (g : Cell k → ℤ) (Q : Finset (Site k)) (H M : ℕ) (β : ℝ)
+    (b₀ : Cell k → Col) (S : Finset (Cell k → Col)) (R : Finset (Site k)) : ℝ :=
+  ownC Q H β b₀ S R + clC g Q H M β b₀ S R - clC (fun _ ↦ 0) Q H M β flatB ∅ R
+
+/-- A finite set of cell sets outside which the class and flat ground have no terms. -/
+noncomputable def rangeC (g : Cell k → ℤ) (Q : Finset (Site k)) (H M : ℕ) (b₀ : Cell k → Col)
+    (S : Finset (Cell k → Col)) : Finset (Finset (Site k)) :=
+  Phi Q H ∪ (polyC g Q H M b₀ S).powerset.image (csupp suppC) ∪
+    (polyC (fun _ ↦ 0) Q H M (flatB : Cell k → Col) ∅).powerset.image (csupp suppC)
+
+/-- The constant, the same for all classes. -/
+noncomputable def constC (Q : Finset (Site k)) (H M : ℕ) (β : ℝ) : ℝ :=
+  Real.exp (-∑ F ∈ Phi Q H, fC H Q β (flatB : Cell k → Col) ∅ F ∅) *
+    Z (Inc Close Meets) (wC H Q β (flatB : Cell k → Col) ∅)
+      (polyC (fun _ ↦ 0) Q H M (flatB : Cell k → Col) ∅)
+
+theorem sum_clC (g : Cell k → ℤ) (Q : Finset (Site k)) (H M : ℕ) (β : ℝ) (b₀ : Cell k → Col)
+    (S : Finset (Cell k → Col)) (𝓡 : Finset (Finset (Site k)))
+    (h𝓡 : (polyC g Q H M b₀ S).powerset.image (csupp suppC) ⊆ 𝓡) :
+    ∑ R ∈ 𝓡, clC g Q H M β b₀ S R =
+      ∑ K ∈ (polyC g Q H M b₀ S).powerset,
+        cluster (Inc Close Meets) (wC H Q β b₀ S) K := by
+  unfold clC
+  exact sum_fiberwise_of_maps_to (fun K hK ↦ h𝓡 (mem_image_of_mem _ hK)) _
+
+theorem sum_ownC (Q : Finset (Site k)) (H : ℕ) (β : ℝ) (b₀ : Cell k → Col)
+    (S : Finset (Cell k → Col)) (𝓡 : Finset (Finset (Site k))) (h𝓡 : Phi Q H ⊆ 𝓡) :
+    ∑ R ∈ 𝓡, ownC Q H β b₀ S R =
+      -∑ F ∈ Phi Q H, (fC H Q β b₀ S F ∅ - fC H Q β flatB ∅ F ∅) := by
+  unfold ownC
+  rw [sum_ite_mem, inter_eq_right.2 h𝓡, sum_neg_distrib]
+
+theorem suppC_nonempty (hk : 2 ≤ k) (P : Finset (Finset (Cell k → Col)))
+    (Φ : Finset (Finset (Site k))) (hP : ∀ G ∈ P, IsAllowed Q M G) (hΦ : ∀ F ∈ Φ, F.Nonempty) :
+    ∀ v ∈ P.disjSum Φ, (suppC v).Nonempty := by
+  intro v hv
+  cases v with
+  | inl G =>
+    have hG := hP G (inl_mem_disjSum.1 hv)
+    obtain ⟨b, hb⟩ := nonempty_of_allowed hG
+    obtain ⟨u, hu⟩ := exists_plaqs hk (allowed_walls hG b hb).1
+    have hc := (allowed_walls hG b hb).1.config
+    refine ⟨u, Groups.subset_fat (n := Groups.plaqs) hb
+      ((Groups.mem_support hc).2 ((Groups.plaqs_ne_zero hc).1 hu))⟩
+  | inr F => exact hΦ F (inr_mem_disjSum.1 hv)
+
+theorem suppC_meet (hk : 2 ≤ k) (P : Finset (Finset (Cell k → Col)))
+    (Φ : Finset (Finset (Site k))) (hP : ∀ G ∈ P, IsAllowed Q M G) (hΦ : ∀ F ∈ Φ, F.Nonempty) :
+    ∀ u ∈ P.disjSum Φ, ∀ v ∈ P.disjSum Φ, Bad Close Meets u v →
+      ¬ Disjoint (suppC u) (suppC v) := by
+  have feet : ∀ (F : Finset (Site k)) (G : Finset (Cell k → Col)), Meets F G →
+      ¬ Disjoint F (Groups.fat Groups.plaqs (Groups.root k) Groups.support G) :=
+    fun F G h hd ↦ h (hd.mono_right (thick_subset_fat hk G))
+  have self : ∀ v ∈ P.disjSum Φ, ¬ Disjoint (suppC v) (suppC v) := fun v hv h ↦
+    (suppC_nonempty hk P Φ hP hΦ v hv).ne_empty (disjoint_self.1 h)
+  intro u hu v hv h
+  cases u with
+  | inl G =>
+    cases v with
+    | inl G' =>
+      rcases h with e | h
+      · rw [← e]
+        exact self _ hu
+      · intro hd
+        have hG := hP G (inl_mem_disjSum.1 hu)
+        have hG' := hP G' (inl_mem_disjSum.1 hv)
+        refine h fun b hb b' hb' x y hx hy ↦ ?_
+        by_contra hc
+        have h₁ := (allowed_walls hG b hb).1.config
+        have h₂ := (allowed_walls hG' b' hb').1.config
+        obtain ⟨z, hz, hz'⟩ := Groups.exists_mem_fat (n := Groups.plaqs) (r := Groups.root k)
+          (S := Groups.support) (G := G) (G' := G') hb hb'
+          ((Groups.mem_support h₁).2 ((Groups.plaqs_ne_zero h₁).1 hx))
+          ((Groups.mem_support h₂).2 ((Groups.plaqs_ne_zero h₂).1 hy)) (not_lt.1 hc)
+        exact disjoint_left.1 hd hz hz'
+    | inr F => exact fun hd ↦ feet F G h hd.symm
+  | inr F =>
+    cases v with
+    | inl G => exact feet F G h
+    | inr F' =>
+      have e : F = F' := h
+      rw [← e]
+      exact self _ hu
+
+theorem abs_vw_le (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S)
+    (hβ : 64 * ((k + 1 : ℕ) : ℝ) ≤ β)
+    (hDC : ∀ G ∈ pool g Q H M b₀ S, |∑ F ∈ Phi Q H, DC H Q β F G| ≤ (groupExcess G : ℝ))
+    (hrest : ∀ n : ℕ, 1 ≤ n →
+      2 * (4 * n * footB k β n ((n + 4) ^ k)) ≤ Real.exp (-(β / 8) * n) ∧
+        4 * n * footB k β n ((n + 4) ^ k) ≤ 1) :
+    ∀ A ∈ polyC g Q H M b₀ S, ∀ v ∈ A,
+      |vw Meets (act (Phi Q H) (zC β) (DC H Q β)) (rest (fC H Q β b₀ S) (DC H Q β)) A v| ≤
+        rhoC β v := by
+  intro A hA v hv
+  obtain ⟨hsub, -, -, hval⟩ := mem_polys.1 hA
+  cases v with
+  | inl G =>
+    have hG : G ∈ pool g Q H M b₀ S := inl_mem_disjSum.1 (hsub hv)
+    change |zC β G * Real.exp (-∑ F ∈ Phi Q H, DC H Q β F G)| ≤
+      Real.exp (-((β - 1) * (groupExcess G : ℝ)))
+    unfold zC
+    rw [← Real.exp_add, abs_of_pos (Real.exp_pos _)]
+    refine Real.exp_le_exp.2 ?_
+    have h₁ := (abs_le.1 (hDC G hG)).1
+    linarith
+  | inr F =>
+    have hF : F ∈ Phi Q H := inr_mem_disjSum.1 (hsub hv)
+    obtain ⟨-, hne, hlink⟩ := mem_filter.1 hF
+    obtain ⟨T, hT⟩ : ∃ T, T = A.toLeft.filter (fun G ↦ Meets F G) := ⟨_, rfl⟩
+    have hsubP : T ⊆ pool g Q H M b₀ S := fun G hG ↦ by
+      rw [hT] at hG
+      exact inl_mem_disjSum.1 (hsub (mem_toLeft.1 (mem_filter.1 hG).1))
+    have hspread : Spread Close T := fun G hG G' hG' hne ↦ by
+      rw [hT] at hG hG'
+      exact hval.1 G (mem_filter.1 hG).1 G' (mem_filter.1 hG').1 hne
+    have hm : ∀ G ∈ T, Meets F G := fun G hG ↦ by
+      rw [hT] at hG
+      exact (mem_filter.1 hG).2
+    have hadm : Admissible Q M b₀ S T := (admissible_iff hk h).2 ⟨hsubP, hspread⟩
+    have hadm₀ : Admissible Q M (flatB : Cell k → Col) ∅ T := by
+      refine ⟨hadm.allowed, hadm.apart, fun G _ a ha b _ u u' hu _ ↦ ?_⟩
+      rcases mem_insert.1 ha with e | e
+      · rw [e, plaqs_flatB] at hu
+        exact absurd rfl hu
+      · exact absurd e (notMem_empty a)
+    have h₁ := abs_rem_le hk h hadm hadm₀ hβ hlink hne hm
+    have h₂ := hrest F.card hne.card_pos
+    change |rest (fC H Q β b₀ S) (DC H Q β) F (A.toLeft.filter fun G ↦ Meets F G)| ≤
+      Real.exp (-(β / 8) * F.card)
+    rw [← hT]
+    unfold rest
+    refine (Real.abs_exp_sub_one_le ?_).trans ?_
+    · rw [abs_neg]
+      exact h₁.trans h₂.2
+    · rw [abs_neg]
+      exact (mul_le_mul_of_nonneg_left h₁ zero_le_two).trans h₂.1
+
+/-- **The expansion converges** for large `β`, in every class. -/
+theorem exists_gas (hk : 2 ≤ k) {c : ℝ} (hc : 0 ≤ c) : ∃ β₀ : ℝ,
+    64 * ((k + 1 : ℕ) : ℝ) ≤ β₀ ∧ ∀ β ≥ β₀,
+    ∀ (g : Cell k → ℤ) (Q : Finset (Site k)) (H L M Rm : ℕ) (b₀ : Cell k → Col)
+      (S : Finset (Cell k → Col)), Env g Q H L M Rm b₀ S →
+      0 < Z (Inc Close Meets) (wC H Q β b₀ S) (polyC g Q H M b₀ S) ∧
+        ∀ x : Site k, ∑ K ∈ (polyC g Q H M b₀ S).powerset.filter (fun K ↦ x ∈ csupp suppC K),
+          |cluster (Inc Close Meets) (wC H Q β b₀ S) K| *
+            Real.exp (c * (csupp suppC K).card) ≤ 1 := by
+  obtain ⟨β₁, h64, hDC⟩ := exists_abs_DC_le (k := k) hk
+  obtain ⟨β₂, hrest⟩ := exists_abs_rest_le (k := k) hk
+  obtain ⟨β₃, hsum⟩ := exists_sum_le (k := k) hk hc
+  refine ⟨max β₁ (max β₂ β₃), h64.trans (le_max_left _ _),
+    fun β hβ g Q H L M Rm b₀ S h ↦ ?_⟩
+  have h₁ : β₁ ≤ β := (le_max_left _ _).trans hβ
+  have h₂ : β₂ ≤ β := (le_max_left _ _).trans ((le_max_right _ _).trans hβ)
+  have h₃ : β₃ ≤ β := (le_max_right _ _).trans ((le_max_right _ _).trans hβ)
+  have hP : ∀ G ∈ pool g Q H M b₀ S, IsAllowed Q M G := fun G hG ↦ allowed_of_pool hk h hG
+  have hΦ : ∀ F ∈ Phi Q H, F.Nonempty ∧ FootLinked F := fun F hF ↦ (mem_filter.1 hF).2
+  exact gas_expansion (P := pool g Q H M b₀ S) (Φ := Phi Q H) (close := Close) (meets := Meets)
+    suppC close_symm (act (Phi Q H) (zC β) (DC H Q β)) (rest (fC H Q β b₀ S) (DC H Q β))
+    (rhoC β) (fun v ↦ by cases v <;> exact (Real.exp_pos _).le)
+    (abs_vw_le hk h (h64.trans h₁) (hDC β h₁ g Q H L M Rm b₀ S h) (hrest β h₂))
+    (suppC_nonempty hk _ _ hP fun F hF ↦ (hΦ F hF).1)
+    (suppC_meet hk _ _ hP fun F hF ↦ (hΦ F hF).1) hc
+    (hsum β h₃ Q M _ _ hP hΦ)
+
+/-- The clusters with the cells `R` are small. -/
+theorem abs_clC_le (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S) {c : ℝ}
+    (hgas : ∀ x : Site k,
+      ∑ K ∈ (polyC g Q H M b₀ S).powerset.filter (fun K ↦ x ∈ csupp suppC K),
+        |cluster (Inc Close Meets) (wC H Q β b₀ S) K| *
+          Real.exp (c * (csupp suppC K).card) ≤ 1) (R : Finset (Site k)) :
+    |clC g Q H M β b₀ S R| ≤ Real.exp (-c * R.card) := by
+  unfold clC
+  rcases R.eq_empty_or_nonempty with hR | ⟨x, hx⟩
+  · have h0 : ∀ K ∈ (polyC g Q H M b₀ S).powerset.filter (fun K ↦ csupp suppC K = R),
+        cluster (Inc Close Meets) (wC H Q β b₀ S) K = 0 := by
+      intro K hK
+      obtain ⟨hK, e⟩ := mem_filter.1 hK
+      have hK0 : K = ∅ := by
+        refine eq_empty_of_forall_notMem fun A hA ↦ ?_
+        obtain ⟨hsub, hne, -⟩ := mem_polys.1 (mem_powerset.1 hK hA)
+        obtain ⟨v, hv⟩ := hne
+        obtain ⟨y, hy⟩ := suppC_nonempty (M := M) (Q := Q) hk _ _
+          (fun G hG ↦ allowed_of_pool hk h hG) (fun F hF ↦ (mem_filter.1 hF).2.1) v (hsub hv)
+        have : y ∈ csupp suppC K := mem_biUnion.2 ⟨A, hA, mem_biUnion.2 ⟨v, hv, hy⟩⟩
+        rw [e, hR] at this
+        exact notMem_empty _ this
+      have h₁ := sum_cluster (Inc Close Meets) (wC H Q β b₀ S)
+        (∅ : Finset (Finset (Finset (Cell k → Col) ⊕ Finset (Site k))))
+      rw [powerset_empty, sum_singleton] at h₁
+      rw [hK0, h₁]
+      have h₂ : Z (Inc Close Meets) (wC H Q β b₀ S)
+          (∅ : Finset (Finset (Finset (Cell k → Col) ⊕ Finset (Site k)))) = 1 := by
+        unfold Z wt
+        rw [powerset_empty, sum_singleton, if_pos (fun p hp ↦ absurd hp (notMem_empty p)),
+          prod_empty]
+      rw [h₂, Real.log_one]
+    rw [sum_eq_zero h0, abs_zero]
+    exact (Real.exp_pos _).le
+  · have h₁ : ∑ K ∈ (polyC g Q H M b₀ S).powerset.filter (fun K ↦ csupp suppC K = R),
+        |cluster (Inc Close Meets) (wC H Q β b₀ S) K| * Real.exp (c * R.card) ≤ 1 := by
+      refine le_trans (le_trans (le_of_eq (sum_congr rfl fun K hK ↦ ?_)) (sum_le_sum_of_subset_of_nonneg
+        (fun K hK ↦ ?_) fun _ _ _ ↦ mul_nonneg (abs_nonneg _) (Real.exp_pos _).le)) (hgas x)
+      · rw [(mem_filter.1 hK).2]
+      · obtain ⟨hK, e⟩ := mem_filter.1 hK
+        exact mem_filter.2 ⟨hK, e.symm ▸ hx⟩
+    rw [← sum_mul] at h₁
+    refine (abs_sum_le_sum_abs _ _).trans ?_
+    rw [neg_mul, Real.exp_neg, ← one_div, le_div_iff₀ (Real.exp_pos _)]
+    exact h₁
+
+/-- The interaction of the special group alone is small. -/
+theorem abs_ownC_le (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S)
+    (hβ : 64 * ((k + 1 : ℕ) : ℝ) ≤ β) {c : ℝ} (hc : c ≤ β / 4) (R : Finset (Site k)) :
+    |ownC Q H β b₀ S R| ≤
+      32 * ((k + 1 : ℕ) : ℝ) * 3 ^ k * R.card *
+        (1 + ∑ v ∈ grow R, (Groups.load Groups.plaqs (insert b₀ S) v : ℝ)) *
+        Real.exp (-c * R.card) := by
+  obtain ⟨m, hm⟩ : ∃ m, m = ∑ v ∈ grow R, Groups.load Groups.plaqs (insert b₀ S) v := ⟨_, rfl⟩
+  have e : (∑ v ∈ grow R, (Groups.load Groups.plaqs (insert b₀ S) v : ℝ)) = (m : ℝ) := by
+    rw [hm, Nat.cast_sum]
+  rw [e]
+  unfold ownC
+  split_ifs with hR
+  swap
+  · rw [abs_zero]
+    positivity
+  have a₁ : |fC H Q β b₀ S R ∅| ≤ footB k β R.card m := by
+    refine abs_fC_le hk h (admissible_empty _ _) hβ fun v hv ↦ ?_
+    rw [biUnion_empty, union_empty, hm]
+    exact single_le_sum (f := fun v ↦ Groups.load Groups.plaqs (insert b₀ S) v)
+      (fun _ _ ↦ Nat.zero_le _) hv
+  have a₂ : |fC H Q β flatB ∅ R ∅| ≤ footB k β R.card m := by
+    refine abs_fC_le hk (flat_env hk h) (admissible_empty _ _) hβ fun v _ ↦ ?_
+    rw [biUnion_empty, union_empty]
+    refine (load_flat_insert ∅ v).trans ?_
+    unfold Groups.load
+    rw [sum_empty]
+    exact Nat.zero_le _
+  rw [abs_neg]
+  refine (abs_sub _ _).trans ((add_le_add a₁ a₂).trans ?_)
+  have h₁ : Real.exp (-β / 4 * R.card) ≤ Real.exp (-c * R.card) :=
+    Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (by linarith) (Nat.cast_nonneg _))
+  have e' : footB k β R.card m + footB k β R.card m =
+      32 * ((k + 1 : ℕ) : ℝ) * 3 ^ k * R.card * (1 + (m : ℝ)) * Real.exp (-β / 4 * R.card) := by
+    unfold footB
+    rw [Nat.cast_mul (R.card) (3 ^ k), Nat.cast_pow 3 k, Nat.cast_ofNat]
+    ring
+  rw [e']
+  exact mul_le_mul_of_nonneg_left h₁ (by positivity)
+
+/-- **The law of the special group.**  The sum of the weights of a class is a constant times
+`exp (-β m + ∑ R, Θ R)`, with `Θ R` small. -/
+theorem exists_theta (hk : 2 ≤ k) {c : ℝ} (hc : 0 ≤ c) : ∃ β₀ : ℝ, ∀ β ≥ β₀,
+    ∀ (g : Cell k → ℤ) (Q : Finset (Site k)) (H L M Rm : ℕ) (b₀ : Cell k → Col)
+      (S : Finset (Cell k → Col)), Env g Q H L M Rm b₀ S →
+      0 < constC (k := k) Q H M β ∧
+      (∀ V₀ ∈ stepClass g Q H M b₀ S, stdGroups g V₀ = ∅ →
+        ∑ U ∈ stepClass g Q H M b₀ S, stepWeight g β Q H U =
+          constC (k := k) Q H M β *
+            Real.exp (-β * ((cost (ground g) (cylinder Q H H) V₀ : ℝ) -
+                cost (ground g) (cylinder Q H H) ∅) +
+              ∑ R ∈ rangeC g Q H M b₀ S, Theta g Q H M β b₀ S R)) ∧
+      ∀ R : Finset (Site k), |Theta g Q H M β b₀ S R| ≤
+        (2 + 32 * ((k + 1 : ℕ) : ℝ) * 3 ^ k * R.card *
+          (1 + ∑ v ∈ grow R, (Groups.load Groups.plaqs (insert b₀ S) v : ℝ))) *
+          Real.exp (-c * R.card) := by
+  obtain ⟨β₁, h64, hgas⟩ := exists_gas (k := k) hk hc
+  refine ⟨max β₁ (4 * c), fun β hβ g Q H L M Rm b₀ S h ↦ ?_⟩
+  have hβ₁ : β₁ ≤ β := (le_max_left _ _).trans hβ
+  have hβ₂ : 4 * c ≤ β := (le_max_right _ _).trans hβ
+  obtain ⟨hZ, hx⟩ := hgas β hβ₁ g Q H L M Rm b₀ S h
+  obtain ⟨hZ₀, hx₀⟩ := hgas β hβ₁ _ Q H L M 1 _ _ (flat_env hk h)
+  have hconst : 0 < constC (k := k) Q H M β := mul_pos (Real.exp_pos _) hZ₀
+  refine ⟨hconst, fun V₀ hV₀ e₀ ↦ ?_, fun R ↦ ?_⟩
+  · have hsum : ∑ R ∈ rangeC g Q H M b₀ S, Theta g Q H M β b₀ S R =
+        -∑ F ∈ Phi Q H, (fC H Q β b₀ S F ∅ - fC H Q β flatB ∅ F ∅) +
+          Real.log (Z (Inc Close Meets) (wC H Q β b₀ S) (polyC g Q H M b₀ S)) -
+          Real.log (Z (Inc Close Meets) (wC H Q β (flatB : Cell k → Col) ∅)
+            (polyC (fun _ ↦ 0) Q H M (flatB : Cell k → Col) ∅)) := by
+      unfold Theta
+      rw [sum_sub_distrib, sum_add_distrib, sum_ownC, sum_clC, sum_clC, sum_cluster,
+        sum_cluster]
+      · exact subset_union_right
+      · exact subset_union_right.trans subset_union_left
+      · exact subset_union_left.trans subset_union_left
+    rw [sum_stepWeight_eq_Z hk h β hV₀ e₀, hsum]
+    unfold constC
+    rw [sum_sub_distrib]
+    obtain ⟨z, hz⟩ : ∃ z, z = Z (Inc Close Meets) (wC H Q β b₀ S) (polyC g Q H M b₀ S) :=
+      ⟨_, rfl⟩
+    obtain ⟨z₀, hz₀⟩ : ∃ z₀, z₀ = Z (Inc Close Meets) (wC H Q β (flatB : Cell k → Col) ∅)
+        (polyC (fun _ ↦ 0) Q H M (flatB : Cell k → Col) ∅) := ⟨_, rfl⟩
+    rw [← hz] at hZ ⊢
+    rw [← hz₀] at hZ₀ ⊢
+    obtain ⟨a, ha⟩ : ∃ a, a = ∑ F ∈ Phi Q H, fC H Q β b₀ S F ∅ := ⟨_, rfl⟩
+    obtain ⟨a₀, ha₀⟩ : ∃ a₀, a₀ = ∑ F ∈ Phi Q H, fC H Q β (flatB : Cell k → Col) ∅ F ∅ :=
+      ⟨_, rfl⟩
+    obtain ⟨m, hm⟩ : ∃ m, m = -β * ((cost (ground g) (cylinder Q H H) V₀ : ℝ) -
+        cost (ground g) (cylinder Q H H) ∅) := ⟨_, rfl⟩
+    rw [← ha, ← ha₀, ← hm]
+    have e : m + (-(a - a₀) + Real.log z - Real.log z₀) =
+        m + -a + a₀ + Real.log z + -Real.log z₀ := by ring
+    rw [e, Real.exp_add, Real.exp_add, Real.exp_add, Real.exp_add, Real.exp_neg (Real.log z₀),
+      Real.exp_log hZ, Real.exp_log hZ₀, Real.exp_neg a₀]
+    have h₁ := hZ₀.ne'
+    have h₂ := (Real.exp_pos a₀).ne'
+    field_simp
+  · have a₁ := abs_clC_le hk h hx R
+    have a₂ := abs_clC_le hk (flat_env hk h) hx₀ R
+    have a₃ := abs_ownC_le hk h (h64.trans hβ₁) (c := c) (by linarith) R
+    have a₄ := abs_sub (ownC Q H β b₀ S R + clC g Q H M β b₀ S R)
+      (clC (fun _ ↦ 0) Q H M β flatB ∅ R)
+    have a₅ := abs_add_le (ownC Q H β b₀ S R) (clC g Q H M β b₀ S R)
+    unfold Theta
+    nlinarith [a₁, a₂, a₃, a₄, a₅]
+
+/-! ## Locality -/
+
+theorem cluster_congr {P : Type*} [DecidableEq P] (inc : P → P → Prop) [DecidableRel inc]
+    {w w' : P → ℝ} {K : Finset P} (h : ∀ A ∈ K, w A = w' A) :
+    cluster inc w K = cluster inc w' K := by
+  unfold cluster
+  refine mob_congr fun X hX ↦ ?_
+  have e : Z inc w X = Z inc w' X := by
+    unfold Z wt
+    refine sum_congr rfl fun Y hY ↦ ?_
+    split_ifs
+    · exact prod_congr rfl fun A hA ↦ h A (hX (mem_powerset.1 hY hA))
+    · rfl
+  rw [e]
+
+/-- **`Θ_R` depends only on what the class does near `R`**: on which groups with cells in `R` are
+permitted, and on the interactions with feet inside `R`. -/
+theorem theta_congr (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S) (h' : Env g' Q H L M Rm b₀' S')
+    (β : ℝ) (R : Finset (Site k))
+    (h0 : R ∈ Phi Q H → fC H Q β b₀ S R ∅ = fC H Q β b₀' S' R ∅)
+    (h1 : ∀ G, IsAllowed Q M G →
+      Groups.fat Groups.plaqs (Groups.root k) Groups.support G ⊆ R →
+      (Groups.FarApart Groups.plaqs (Groups.root k) (insert b₀ S) G ↔
+        Groups.FarApart Groups.plaqs (Groups.root k) (insert b₀' S') G))
+    (h2 : ∀ F ∈ Phi Q H, F ⊆ R → ∀ T, Admissible Q M b₀ S T → Admissible Q M b₀' S' T →
+      (∀ G ∈ T, Meets F G) →
+      fC H Q β b₀ S F T - fC H Q β b₀ S F ∅ = fC H Q β b₀' S' F T - fC H Q β b₀' S' F ∅) :
+    Theta g Q H M β b₀ S R = Theta g' Q H M β b₀' S' R := by
+  -- a polymer of one class with cells in `R` is one of the other
+  have mono : ∀ (g₁ g₂ : Cell k → ℤ) (c₁ c₂ : Cell k → Col) (W₁ W₂ : Finset (Cell k → Col)),
+      Env g₁ Q H L M Rm c₁ W₁ → Env g₂ Q H L M Rm c₂ W₂ →
+      (∀ G, IsAllowed Q M G →
+        Groups.fat Groups.plaqs (Groups.root k) Groups.support G ⊆ R →
+        Groups.FarApart Groups.plaqs (Groups.root k) (insert c₁ W₁) G →
+        Groups.FarApart Groups.plaqs (Groups.root k) (insert c₂ W₂) G) →
+      ∀ A ∈ polyC g₁ Q H M c₁ W₁, psupp suppC A ⊆ R → A ∈ polyC g₂ Q H M c₂ W₂ := by
+    intro g₁ g₂ c₁ c₂ W₁ W₂ e₁ e₂ hf A hA hR
+    obtain ⟨hsub, hne, hlink, hval⟩ := mem_polys.1 hA
+    have hsub' : A ⊆ (pool g₂ Q H M c₂ W₂).disjSum (Phi Q H) := by
+      intro v hv
+      cases v with
+      | inl G =>
+        have hG := (mem_pool_iff hk e₁).1 (inl_mem_disjSum.1 (hsub hv))
+        have hfat : Groups.fat Groups.plaqs (Groups.root k) Groups.support G ⊆ R :=
+          fun y hy ↦ hR (mem_biUnion.2 ⟨_, hv, hy⟩)
+        exact inl_mem_disjSum.2 ((mem_pool_iff hk e₂).2 ⟨hG.1, hf G hG.1 hfat hG.2⟩)
+      | inr F => exact inr_mem_disjSum.2 (inr_mem_disjSum.1 (hsub hv))
+    have hnbr : ∀ u ∈ A, ∀ v ∈ A, v ∈ nbr (pool g₁ Q H M c₁ W₁) (Phi Q H) Meets u →
+        v ∈ nbr (pool g₂ Q H M c₂ W₂) (Phi Q H) Meets u := by
+      intro u hu v hv huv
+      cases u with
+      | inl G =>
+        cases v with
+        | inl G' =>
+          rw [inl_mem_nbr_inl huv]
+          exact self_mem_nbr _
+        | inr F =>
+          have h₁ := inr_mem_nbr_inl.1 huv
+          exact inr_mem_nbr_inl.2 ⟨inl_mem_disjSum.1 (hsub' hu), h₁.2⟩
+      | inr F =>
+        cases v with
+        | inl G =>
+          have h₁ := inl_mem_nbr_inr.1 huv
+          exact inl_mem_nbr_inr.2 ⟨inl_mem_disjSum.1 (hsub' hv), h₁.2⟩
+        | inr F' =>
+          rw [inr_mem_nbr_inr huv]
+          exact self_mem_nbr _
+    refine mem_polys.2 ⟨hsub', hne, ?_, hval⟩
+    intro B hB hB₁ hB₂
+    obtain ⟨u, hu, v, hv, huv⟩ := hlink B hB hB₁ hB₂
+    exact ⟨u, hu, v, hv, hnbr u (hB hu) v (mem_sdiff.1 hv).1 huv⟩
+  have h1' : ∀ G, IsAllowed Q M G →
+      Groups.fat Groups.plaqs (Groups.root k) Groups.support G ⊆ R →
+      Groups.FarApart Groups.plaqs (Groups.root k) (insert b₀' S') G →
+      Groups.FarApart Groups.plaqs (Groups.root k) (insert b₀ S) G :=
+    fun G hG hR ↦ (h1 G hG hR).2
+  have h1'' : ∀ G, IsAllowed Q M G →
+      Groups.fat Groups.plaqs (Groups.root k) Groups.support G ⊆ R →
+      Groups.FarApart Groups.plaqs (Groups.root k) (insert b₀ S) G →
+      Groups.FarApart Groups.plaqs (Groups.root k) (insert b₀' S') G :=
+    fun G hG hR ↦ (h1 G hG hR).1
+  have psub : ∀ K : Finset (Finset (Finset (Cell k → Col) ⊕ Finset (Site k))),
+      csupp suppC K = R → ∀ A ∈ K, psupp suppC A ⊆ R := by
+    intro K e A hA y hy
+    rw [← e]
+    exact mem_biUnion.2 ⟨A, hA, hy⟩
+  have esets : (polyC g Q H M b₀ S).powerset.filter (fun K ↦ csupp suppC K = R) =
+      (polyC g' Q H M b₀' S').powerset.filter (fun K ↦ csupp suppC K = R) := by
+    ext K
+    simp only [mem_filter, mem_powerset]
+    refine and_congr_left fun e ↦ ⟨fun hK A hA ↦ ?_, fun hK A hA ↦ ?_⟩
+    · exact mono g g' b₀ b₀' S S' h h' h1'' A (hK hA) (psub K e A hA)
+    · exact mono g' g b₀' b₀ S' S h' h h1' A (hK hA) (psub K e A hA)
+  have ecl : clC g Q H M β b₀ S R = clC g' Q H M β b₀' S' R := by
+    unfold clC
+    rw [← esets]
+    refine sum_congr rfl fun K hK ↦ cluster_congr _ fun A hA ↦ ?_
+    obtain ⟨hK, e⟩ := mem_filter.1 hK
+    have hA₁ := mem_powerset.1 hK hA
+    have hA₂ := mono g g' b₀ b₀' S S' h h' h1'' A hA₁ (psub K e A hA)
+    obtain ⟨hsub, -, -, hval⟩ := mem_polys.1 hA₁
+    obtain ⟨hsub', -, -, -⟩ := mem_polys.1 hA₂
+    unfold wC wgt
+    refine prod_congr rfl fun v hv ↦ ?_
+    cases v with
+    | inl G => rfl
+    | inr F =>
+      change rest (fC H Q β b₀ S) (DC H Q β) F (A.toLeft.filter fun G ↦ Meets F G) =
+        rest (fC H Q β b₀' S') (DC H Q β) F (A.toLeft.filter fun G ↦ Meets F G)
+      have hFR : F ⊆ R := fun y hy ↦ psub K e A hA (mem_biUnion.2 ⟨_, hv, hy⟩)
+      have hspread : Spread Close (A.toLeft.filter fun G ↦ Meets F G) :=
+        fun G hG G' hG' hne ↦ hval.1 G (mem_filter.1 hG).1 G' (mem_filter.1 hG').1 hne
+      have hadm : Admissible Q M b₀ S (A.toLeft.filter fun G ↦ Meets F G) :=
+        (admissible_iff hk h).2 ⟨fun G hG ↦
+          inl_mem_disjSum.1 (hsub (mem_toLeft.1 (mem_filter.1 hG).1)), hspread⟩
+      have hadm' : Admissible Q M b₀' S' (A.toLeft.filter fun G ↦ Meets F G) :=
+        (admissible_iff hk h').2 ⟨fun G hG ↦
+          inl_mem_disjSum.1 (hsub' (mem_toLeft.1 (mem_filter.1 hG).1)), hspread⟩
+      have h₃ := h2 F (inr_mem_disjSum.1 (hsub hv)) hFR _ hadm hadm'
+        fun G hG ↦ (mem_filter.1 hG).2
+      unfold rest
+      rw [h₃]
+  have eown : ownC Q H β b₀ S R = ownC Q H β b₀' S' R := by
+    unfold ownC
+    split_ifs with hR
+    · rw [h0 hR]
+    · rfl
+  unfold Theta
+  rw [ecl, eown]
+
+/-- `Θ_R` vanishes if near `R` the class does what flat ground does. -/
+theorem theta_flat (Q : Finset (Site k)) (H M : ℕ) (β : ℝ)
+    (R : Finset (Site k)) : Theta (fun _ ↦ 0) Q H M β (flatB : Cell k → Col) ∅ R = 0 := by
+  have h : ownC Q H β (flatB : Cell k → Col) ∅ R = 0 := by
+    unfold ownC
+    split_ifs
+    · rw [sub_self, neg_zero]
+    · rfl
+  unfold Theta
+  rw [h, zero_add, sub_self]
+
 end ColdIsing.Stepped
