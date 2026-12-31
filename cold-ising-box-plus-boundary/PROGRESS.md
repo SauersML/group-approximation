@@ -17,6 +17,11 @@ No `sorry` anywhere. One open hypothesis, `ColdIsing.Mixing.PaperInputs n` for
 2. Lemma 1: `Near` at the resets. Needs 5d and 5e (cluster expansion of the interface laws).
 These are almost all of the difficulty of the paper proof.
 
+`err n L = L^(-(20 d + 20))` (`d = n + 2`) is the paper's `L^(-10 (c₁ + d))` with `c₁ = d + 2`.
+Check this against the paper's bounds when proving part 1.
+
+State: library build green (commit 8512b3e201, CI run 52900108692).
+
 ## Next step
 5d: levels, walls and groups for the boundary conditions `bdry L p i`.
 
