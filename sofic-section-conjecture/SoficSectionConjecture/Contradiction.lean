@@ -160,7 +160,7 @@ theorem cut_lower (P : Finset Y) {h : ℝ} (hP : ((X.transport Y e).induce P).Ha
     · intro b hb
       exact ⟨⟨b, hU hb⟩, (hm _).2 hb, rfl⟩
   have hcardP : Fintype.card ((X.transport Y e).induce P).vertex = P.card := by
-    simp only [FiniteMultiGraph.induce, Fintype.card_coe]
+    exact (Fintype.card_congr (Equiv.refl _)).trans (Fintype.card_coe P)
   have hb := hP.2 U' (by rw [← Finset.card_pos, hcardU]; exact hne.card_pos)
     (by rw [hcardU, hcardP]; exact hhalf)
   rw [hcardU] at hb
