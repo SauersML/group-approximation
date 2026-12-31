@@ -12,6 +12,7 @@ public import ColdIsingBox.Stepped.Groups
 public import ColdIsingBox.Words.Shuffle
 public import ColdIsingBox.Words.Defects
 public import ColdIsingBox.Words.TrueWeight
+public import ColdIsingBox.Stepped.Law
 
 /-!
 # What is proved of the theorem in `ColdIsingBox/Challenge.lean`

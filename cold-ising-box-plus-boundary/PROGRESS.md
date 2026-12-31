@@ -47,6 +47,15 @@
 * `Stepped/Contours.lean`: P3, `Stepped.sum_varOf_stair_le` (`escapes_stair` and the general
   `Bubbles.sum_varOf_interfaces_le`; nothing new about contours was needed).
 
+* `Words/TrueWeight.lean`: the model-free steps of W5: `variance_le_of_replace` (quiet ends for
+  free, given a kernel `M` with `pi M <= B pi`), `variance_le_of_typical` (compare with the free law
+  on typical states), `pow_le_choose_mul` (mode of the binomial law, for estimate (10)). Still open
+  in W5: the bound (6) on `log rho` (comes from P5), the random walk estimate (9), and (10).
+* `Stepped/Law.lean`: first half of P5, `Stepped.massOf_stair_near` (probability of a stepped
+  interface = energy and nearby clusters, error `12 |Lambda| e^(-(beta-72)(n+1))`). Next half of
+  P5: split `cost` and `nearSum` over the special group and the standard groups (flat version:
+  `Ising/InterfaceLaw.lean`, `GroupGas.lean`).
+
 Changes of the setup: the padding is now `K = C log_2 L` (before `C L`), as in the paper's proof for
 dimension three; the errors needed are now `L^(-2 (c1 + d + 1))`, so `err n L = L^(-(4 n + 14))`
 (`L^(-18)` for `d = 3`; the flat interface gives `L^(-60)`).

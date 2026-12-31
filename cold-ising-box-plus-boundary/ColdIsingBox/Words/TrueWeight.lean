@@ -181,7 +181,8 @@ theorem pow_le_choose_mul (n k : ℕ) (hk : k ≤ n) :
       have pos : 0 < (n - j) * k := Nat.mul_pos (by omega) (by omega)
       refine Nat.le_of_mul_le_mul_right ?_ pos
       rw [← step j (by omega)]
-      exact Nat.mul_le_mul_left _ (Nat.mul_le_mul (by omega) (by omega))
+      exact Nat.mul_le_mul_left _ ((Nat.mul_le_mul (show j + 1 ≤ k by omega)
+        (show n - k ≤ n - j by omega)).trans (Nat.mul_comm _ _).le)
   have down : ∀ j, k ≤ j → j ≤ n → T j ≤ T k := by
     intro j h
     induction j, h using Nat.le_induction with
@@ -192,7 +193,8 @@ theorem pow_le_choose_mul (n k : ℕ) (hk : k ≤ n) :
       have pos : 0 < (j + 1) * (n - k) := Nat.mul_pos (by omega) (by omega)
       refine Nat.le_of_mul_le_mul_right ?_ pos
       rw [step j (by omega)]
-      exact Nat.mul_le_mul_left _ (Nat.mul_le_mul (by omega) (by omega))
+      exact Nat.mul_le_mul_left _ ((Nat.mul_le_mul (show n - j ≤ n - k by omega)
+        (show k ≤ j + 1 by omega)).trans (Nat.mul_comm _ _).le)
   have all : ∀ j ∈ range (n + 1), T j ≤ T k := by
     intro j hj
     rw [mem_range] at hj
