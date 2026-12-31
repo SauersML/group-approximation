@@ -32,7 +32,7 @@ universe u
 noncomputable def sc (j : ℕ) : ℝ := 4 * (2 : ℝ) ^ ((j : ℝ) / 10)
 
 /-- The radius at the scale `j`. -/
-noncomputable def sa (j : ℕ) : ℝ := rad (sc j)
+noncomputable def sa (j : ℕ) : ℝ := Fence.rad (sc j)
 
 lemma four_le_sc (j : ℕ) : 4 ≤ sc j := by
   unfold sc
@@ -46,7 +46,7 @@ lemma sa_eq (j : ℕ) : sa j = 400 * 4 ^ 10 * 2 ^ j := by
       push_cast
       ring
     rw [this, Real.rpow_natCast]
-  unfold sa rad sc
+  unfold sa Fence.rad sc
   rw [mul_pow, e]
   ring
 
@@ -116,8 +116,8 @@ lemma measurableSet_occ (h : IsPoissonProcess P ω) (q : ℤ × ℤ) {s : ℝ} (
 lemma measurableSet_allGood (h : IsPoissonProcess P ω) (j : ℕ) (p : ℂ) :
     MeasurableSet {a | AllGood (ω a) (sc j) p} := by
   have e : {a | AllGood (ω a) (sc j) p} = ⋂ i : ℤ × ℤ,
-      ⋂ _ : ∃ w ∈ ring (sc j) p (11 / 10) (39 / 10), w ∈ sq (ctr (sc j) p i) (sc j ^ 10 / 2),
-        {a | IsGood (ω a) (sc j) (ctr (sc j) p i)} := by
+      ⋂ _ : ∃ w ∈ Fence.ring (sc j) p (11 / 10) (39 / 10), w ∈ Good.sq (Fence.ctr (sc j) p i) (sc j ^ 10 / 2),
+        {a | IsGood (ω a) (sc j) (Fence.ctr (sc j) p i)} := by
     ext a
     simp only [mem_iInter]
     constructor
@@ -127,9 +127,9 @@ lemma measurableSet_allGood (h : IsPoissonProcess P ω) (j : ℕ) (p : ℂ) :
       exact g i ⟨w, hw, hwi⟩
   rw [e]
   refine MeasurableSet.iInter fun i => MeasurableSet.iInter fun _ => ?_
-  have m := seen_good h (four_le_sc j) (ctr (sc j) p i)
-  have le : seen ω (sq (ctr (sc j) p i) (5 * sc j ^ 10)) ≤ ‹MeasurableSpace Ω› := by
-    have : Measurable fun a (A : Inside (sq (ctr (sc j) p i) (5 * sc j ^ 10))) =>
+  have m := seen_good h (four_le_sc j) (Fence.ctr (sc j) p i)
+  have le : seen ω (Good.sq (Fence.ctr (sc j) p i) (5 * sc j ^ 10)) ≤ ‹MeasurableSpace Ω› := by
+    have : Measurable fun a (A : Inside (Good.sq (Fence.ctr (sc j) p i) (5 * sc j ^ 10))) =>
         (ω a ∩ A.1).ncard :=
       Measurable.of_eval fun A => h.measurable_count _ A.2.1 A.2.2.1
     exact this.comap_le
@@ -175,7 +175,7 @@ lemma measurableSet_out (h : IsPoissonProcess P ω) (j : ℕ) (q : ℤ × ℤ) :
 /-- Too many points in a disc are very unlikely. -/
 lemma measure_many [IsProbabilityMeasure P] (h : IsPoissonProcess P ω) {A : Set ℂ}
     (hA : MeasurableSet A) {z : ℂ} {r : ℝ} (hr : 1 ≤ r) (hAr : A ⊆ closedBall z (4 * r))
-    (hbig : 200 ≤ r) :
+    (hbig : 500 ≤ r) :
     P {a | ⌊r ^ 3⌋₊ < (ω a ∩ A).ncard} ≤ ENNReal.ofReal (Real.exp (-r ^ 3)) := by
   set n := ⌊r ^ 3⌋₊ + 1 with hn
   have hAb : Bornology.IsBounded A := isBounded_closedBall.subset hAr
@@ -218,12 +218,15 @@ lemma measure_many [IsProbabilityMeasure P] (h : IsPoissonProcess P ω) {A : Set
   rw [← Real.exp_nat_mul]
   exact Real.exp_le_exp.2 (by linarith)
 
-/-- The number of squares which can meet a ring. -/
-def squares : Finset (ℤ × ℤ) := Finset.Icc (-1600) 1600 ×ˢ Finset.Icc (-1600) 1600
-
-lemma mem_squares {s : ℝ} (hs : 4 ≤ s) {p w : ℂ} {i : ℤ × ℤ}
-    (hw : w ∈ ring s p (11 / 10) (39 / 10)) (hwi : w ∈ sq (ctr s p i) (s ^ 10 / 2)) :
-    i ∈ squares := by
+/-- The squares which can meet a ring are not many. -/
+lemma exists_squares : ∃ T : Finset (ℤ × ℤ), T.card = 3201 ^ 2 ∧
+    ∀ (s : ℝ), 4 ≤ s → ∀ (p w : ℂ) (i : ℤ × ℤ), w ∈ Fence.ring s p (11 / 10) (39 / 10) →
+      w ∈ Good.sq (Fence.ctr s p i) (s ^ 10 / 2) → i ∈ T := by
+  refine ⟨Finset.Icc (-1600) 1600 ×ˢ Finset.Icc (-1600) 1600, ?_, fun s hs p w i hw hwi => ?_⟩
+  · have c : (Finset.Icc (-1600 : ℤ) 1600).card = 3201 := by
+      rw [Int.card_Icc]
+      norm_num
+    rw [Finset.card_product, c, pow_two]
   have s10 : 0 < s ^ 10 := pow_pos (by linarith) _
   have key : ∀ (x : ℝ) (k : ℤ), |x| ≤ 39 / 10 * (400 * s ^ 10) →
       |x - s ^ 10 * (k + 1 / 2)| ≤ s ^ 10 / 2 → k ∈ Finset.Icc (-1600 : ℤ) 1600 := by
@@ -239,7 +242,7 @@ lemma mem_squares {s : ℝ} (hs : 4 ≤ s) {p w : ℂ} {i : ℤ × ℤ}
     exact hw.2
   have h1 := hwi.1
   have h2 := hwi.2
-  simp only [ctr, Complex.add_re, Complex.add_im] at h1 h2
+  simp only [Fence.ctr, Complex.add_re, Complex.add_im] at h1 h2
   refine Finset.mem_product.2 ⟨key (w - p).re i.1 ((Complex.abs_re_le_norm _).trans d) ?_,
     key (w - p).im i.2 ((Complex.abs_im_le_norm _).trans d) ?_⟩
   · rwa [Complex.sub_re, sub_sub]
@@ -255,26 +258,23 @@ lemma eventually_ring [IsProbabilityMeasure P] : ∀ᶠ j : ℕ in atTop,
   filter_upwards [e1, tendsto_sc.eventually (eventually_ge_atTop 4)] with j hj h4 Ω _ P _ ω h p
   set s := sc j with hs
   have hsm := small h4
-  have big : 200 ≤ sa j := by
-    unfold sa
-    rw [← hs]
+  have big : 500 ≤ sa j := by
+    rw [sa_eq]
+    have : (1 : ℝ) ≤ 2 ^ j := one_le_pow₀ one_le_two
     linarith
+  obtain ⟨squares, cardS, mem_squares⟩ := exists_squares
   have split : {a | ¬ Ring (ω a) j p} ⊆
-      (⋃ i ∈ squares, {a | ¬ IsGood (ω a) s (ctr s p i)}) ∪
+      (⋃ i ∈ squares, {a | ¬ IsGood (ω a) s (Fence.ctr s p i)}) ∪
         {a | ⌊sa j ^ 3⌋₊ < (ω a ∩ (ball p (4 * sa j) \ closedBall p (sa j))).ncard} := by
     intro a ha
     by_contra hcon
     simp only [mem_union, mem_iUnion, mem_setOf_eq, not_or, not_exists, not_not, not_lt] at hcon
-    exact ha ⟨fun i w hw hwi => hcon.1 i (mem_squares h4 hw hwi), hcon.2⟩
+    exact ha ⟨fun i w hw hwi => hcon.1 i (mem_squares s h4 p w i hw hwi), hcon.2⟩
   refine (measure_mono split).trans ((measure_union_le _ _).trans ?_)
-  have cardS : squares.card = 3201 ^ 2 := by
-    unfold squares
-    rw [Finset.card_product, Int.card_Icc, sq]
-    rfl
-  have t1 : P (⋃ i ∈ squares, {a | ¬ IsGood (ω a) s (ctr s p i)})
+  have t1 : P (⋃ i ∈ squares, {a | ¬ IsGood (ω a) s (Fence.ctr s p i)})
       ≤ ENNReal.ofReal (3201 ^ 2 * Real.exp (-(s ^ 2 / 2))) := by
     refine (measure_biUnion_finset_le _ _).trans ((Finset.sum_le_sum fun i _ =>
-      (measure_not_good_le h h4 (ctr s p i)).trans (ENNReal.ofReal_le_ofReal hj)).trans ?_)
+      (measure_not_good_le h h4 (Fence.ctr s p i)).trans (ENNReal.ofReal_le_ofReal hj)).trans ?_)
     rw [Finset.sum_const, nsmul_eq_mul, cardS, ENNReal.ofReal_mul (by positivity)]
     norm_num
   have t2 : P {a | ⌊sa j ^ 3⌋₊ < (ω a ∩ (ball p (4 * sa j) \ closedBall p (sa j))).ncard}
