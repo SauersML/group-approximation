@@ -370,7 +370,7 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     set V' : Set ℂ := V ∩ closedBall c ρ with hV'
     have ag : V ∩ closedBall c ρ = V' ∩ closedBall c ρ := by rw [hV', inter_assoc, inter_self]
     have occ : AllOcc V c n s ↔ AllOcc V' c n s :=
-      ⟨allOcc_of_agree hs0 le_rfl ag, allOcc_of_agree hs0 le_rfl ag.symm⟩
+      ⟨allOcc_of_agree hs0 hρ.ge ag, allOcc_of_agree hs0 hρ.ge ag.symm⟩
     simp only [hX, Xp, ← hc]
     by_cases ho : AllOcc V c n s
     swap
