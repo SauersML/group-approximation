@@ -343,6 +343,7 @@ theorem variance_le_of_defects {μ : (A → Fin (N + 1)) → ℝ} (hμ : IsProba
       rw [weightDist_comm] at this
       linarith) (by linarith)
     simp only [mul_neg, sum_neg_distrib] at h1
+    unfold birthDeath at h1 ⊢
     linarith
 
 end ColdIsing.Words
