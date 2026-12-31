@@ -105,7 +105,7 @@ Proved, library build green at 545b854861 (31 Dec):
   from `U` to `removeW g U G` with at most `L^(c beta)` labels and loss of probability.
 * Flat side: `Ising/Trace.lean` (`Removal.Trace`, `Removal.Known`), `Removal.exists_paths` exports
   them.
-**The former gap (special walls) is closed** (pushed, waiting for CI; see the last commit):
+**The former gap (special walls) is closed** (library build green, run 52976656474).  **P6 is finished**:
 * `flatOf g U` is now the flat interface of the walls of the *standard* groups only, and the paths
   are carried onto `spec g U` (base plus special walls).  The special walls need no typicality:
   they are outside what a standard group covers (`Stepped.outer_of_group`), and by separation their
@@ -132,15 +132,11 @@ No `sorry` anywhere. Open hypotheses:
    padding `C log_2 L` is enough for the proved resets; whether the paper's proof for `d >= 4`,
    which takes `C L`, works with it has not been checked.
 
-State: the library build is green at 545b854861 (31 Dec).
+State: the library build is green (run 52976656474, 31 Dec).
 
 ## Next step
 The goal is the theorem with no hypothesis, for every `d >= 3`. Open, in the order to take them:
 1. W5: estimate (9) only (see above), after P7 fixes the typical words.
-3. P6: relaxation of the standard groups given the special group (from `stepRemoval`,
-   `stepInfluence`; flat: `Ising/GroupFamilies.lean`, `InterfacesRelax.lean`) and removal of a group
-   by single flips; flat versions in `Removal.lean`, `Rearrange*.lean`, `Sweep*.lean`. `ClusterExpansion/` already
-   has the polymer expansion needed.
 4. P8.
 5. `d >= 4`: the paper `cold-ising-mixes-fast-in-dimension-4-and-higher` (or
    `...-in-every-dimension`); nothing of it is in Lean beyond the generic chain of `Mixing/`.
