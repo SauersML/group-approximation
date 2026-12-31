@@ -621,11 +621,13 @@ lemma ae_generalDist [IsProbabilityMeasure P] (h : IsPoissonProcess P ω) :
 
 /-! ### The theorem -/
 
-/-- **Theorem 1.** Route lengths are at most linear in the distance, with exponential tails. -/
-theorem exists_linear_bound : ∃ K B c : ℝ, 0 < K ∧ 0 < c ∧
+/-- **Theorem 1.** Between the points nearest to `y` and `z` there is a route of length at most
+linear in the distance, except with exponentially small probability. -/
+theorem exists_linear_route : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
     ∀ (Ω : Type*) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (ω : Ω → Set ℂ),
       IsPoissonProcess P ω → ∀ E, IsNetworkRule E → ∀ (y z : ℂ) (t : ℝ), 1 ≤ t →
-        P {a | K * (dist y z + t) < routeDist E (ω a) (nearest (ω a) y) (nearest (ω a) z)}
+        P {a | ¬ ∃ l, Connects E (ω a) (nearest (ω a) y) (nearest (ω a) z) l ∧
+            pathLength l ≤ K * (dist y z + t)}
           ≤ ENNReal.ofReal (B * Real.exp (-c * t)) := by
   classical
   obtain ⟨A, hA⟩ : ∃ A : ℕ, A = 11 ^ 3528 := ⟨_, rfl⟩
@@ -640,7 +642,8 @@ theorem exists_linear_bound : ∃ K B c : ℝ, 0 < K ∧ 0 < c ∧
     rw [hK1]
     unfold lenConst
     positivity
-  refine ⟨K1 * (1 + M0) * 882 * 5, 2, Real.log 2, by positivity, Real.log_pos (by norm_num), ?_⟩
+  refine ⟨K1 * (1 + M0) * 882 * 5, 2, Real.log 2, by positivity, two_pos,
+    Real.log_pos (by norm_num), ?_⟩
   intro Ω _ P _ ω h E hE y z t ht
   -- the squares between `y` and `z`
   set N : ℕ := ⌈dist y z / side m⌉₊ + 1 with hN
@@ -800,8 +803,8 @@ theorem exists_linear_bound : ∃ K B c : ℝ, 0 < K ∧ 0 < c ∧
     rw [nsmul_eq_mul, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
     exact ENNReal.ofReal_le_ofReal hcount
   -- outside the two events the route is short
-  have hgood : ∀ᵐ a ∂P, K1 * (1 + M0) * 882 * 5 * (dist y z + t)
-      < routeDist E (ω a) (nearest (ω a) y) (nearest (ω a) z) → a ∈ E1 ∪ E2 := by
+  have hgood : ∀ᵐ a ∂P, (¬ ∃ l, Connects E (ω a) (nearest (ω a) y) (nearest (ω a) z) l ∧
+      pathLength l ≤ K1 * (1 + M0) * 882 * 5 * (dist y z + t)) → a ∈ E1 ∪ E2 := by
     filter_upwards [ae_generalDist h, h.ae_nonempty] with a hd hne hlt
     by_contra hcon
     rw [mem_union, not_or] at hcon
@@ -833,11 +836,8 @@ theorem exists_linear_bound : ∃ K B c : ℝ, 0 < K ∧ 0 < c ∧
         (not_le.1 h3)
       rintro w ⟨hw, c, hc, hcw⟩
       exact ⟨hw, c, hCW hc, hcw⟩
-    have hroute : routeDist E (ω a) (nearest (ω a) y) (nearest (ω a) z) ≤ pathLength k := by
-      refine csInf_le ⟨0, ?_⟩ ⟨k, ⟨hkV, ?_, ⟨u, hu, hkh⟩, ⟨v, hv, hkg⟩⟩, rfl⟩
-      · rintro _ ⟨l', -, rfl⟩
-        exact pathLength_nonneg l'
-      · exact hkc.imp fun _ _ h => hE.of_rngAdj h
+    have hcon' : Connects E (ω a) (nearest (ω a) y) (nearest (ω a) z) k :=
+      ⟨hkV, hkc.imp fun _ _ h => hE.of_rngAdj h, ⟨u, hu, hkh⟩, ⟨v, hv, hkg⟩⟩
     have hbound : pathLength k ≤ K1 * (1 + M0) * 882 * 5 * (dist y z + t) := by
       refine hlen.trans ?_
       have h3 : (C.card : ℝ) + ((nearPts m (ω a) C).ncard : ℝ) ≤ (1 + M0) * n := by
@@ -858,7 +858,7 @@ theorem exists_linear_bound : ∃ K B c : ℝ, 0 < K ∧ 0 < c ∧
       calc K1 * ((1 + M0) * n) = K1 * (1 + M0) * n := by ring
         _ ≤ K1 * (1 + M0) * (882 * 5 * (dist y z + t)) := h9
         _ = K1 * (1 + M0) * 882 * 5 * (dist y z + t) := by ring
-    exact absurd (hroute.trans hbound) (not_le.2 hlt)
+    exact hlt ⟨k, hcon', hbound⟩
   refine (measure_mono_ae (hgood.mono fun a ha h => ha h)).trans ((measure_union_le _ _).trans ?_)
   refine (add_le_add hP1 hP2).trans ?_
   rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
@@ -876,6 +876,20 @@ theorem exists_linear_bound : ∃ K B c : ℝ, 0 < K ∧ 0 < c ∧
   have k1 := key s (by omega)
   have k2 := key n (by omega)
   linarith
+
+/-- **Theorem 1** for the length of a shortest route. -/
+theorem exists_linear_bound : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
+    ∀ (Ω : Type*) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (ω : Ω → Set ℂ),
+      IsPoissonProcess P ω → ∀ E, IsNetworkRule E → ∀ (y z : ℂ) (t : ℝ), 1 ≤ t →
+        P {a | K * (dist y z + t) < routeDist E (ω a) (nearest (ω a) y) (nearest (ω a) z)}
+          ≤ ENNReal.ofReal (B * Real.exp (-c * t)) := by
+  obtain ⟨K, B, c, hK, hB, hc, h⟩ := exists_linear_route
+  refine ⟨K, B, c, hK, hB, hc, fun Ω _ P _ ω hω E hE y z t ht => ?_⟩
+  refine (measure_mono ?_).trans (h Ω P ω hω E hE y z t ht)
+  rintro a ha ⟨l, hl, hlen⟩
+  have : routeDist E (ω a) (nearest (ω a) y) (nearest (ω a) z) ≤ pathLength l :=
+    csInf_le ⟨0, by rintro _ ⟨l', -, rfl⟩; exact pathLength_nonneg l'⟩ ⟨l, hl, rfl⟩
+  exact absurd (this.trans hlen) (not_le.2 ha)
 
 end Linear
 end ProximityRoutesKPZ

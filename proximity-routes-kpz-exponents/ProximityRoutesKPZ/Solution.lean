@@ -14,6 +14,7 @@ public import ProximityRoutesKPZ.Forest
 public import ProximityRoutesKPZ.Blocks
 public import ProximityRoutesKPZ.Assembly
 public import ProximityRoutesKPZ.LinearBound
+public import ProximityRoutesKPZ.Moments
 public import ProximityRoutesKPZ.SmallBall
 
 /-!
@@ -79,8 +80,7 @@ def OpenBounds : Prop :=
   ∀ E : Set ℂ → ℂ → ℂ → Prop, IsNetworkRule E →
     ∃ μ : ℝ, 1 < μ ∧ ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
       (ω : Ω → Set ℂ), IsPoissonProcess P ω →
-      (LengthOrder P μ E (fun _ a => ω a) (fun _ a => nearest (ω a) 0)
-          (fun r a => nearest (ω a) (r : ℂ)) ∧
+      (LengthBounds P μ E ω ∧
         WanderingOrder P E (fun _ a => ω a) (fun _ a => nearest (ω a) 0)
           (fun r a => nearest (ω a) (r : ℂ))) ∧
       (LengthOrder P μ E (fun r a => ω a ∪ {0, (r : ℂ)}) (fun _ _ => {0})
@@ -88,13 +88,35 @@ def OpenBounds : Prop :=
         WanderingOrder P E (fun r a => ω a ∪ {0, (r : ℂ)}) (fun _ _ => {0})
           (fun r _ => {(r : ℂ)}))
 
+/-- **Open.** The bounds for the length between the nearest points which remain once the second
+moment is known (`Linear.exists_moment_bound`). -/
+def LengthBounds {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) (μ : ℝ)
+    (E : Set ℂ → ℂ → ℂ → Prop) (ω : Ω → Set ℂ) : Prop :=
+  ∃ c C r₀ : ℝ, 0 < c ∧ 0 < C ∧ ∀ r ≥ r₀,
+    let D : Ω → ℝ := fun a => routeDist E (ω a) (nearest (ω a) 0) (nearest (ω a) (r : ℂ))
+    c * r ^ (1 / 3 : ℝ) ≤ Real.sqrt (ProbabilityTheory.variance D P) ∧
+      Real.sqrt (ProbabilityTheory.variance D P) ≤ C * r ^ (1 / 3 : ℝ) ∧
+      |(∫ a, D a ∂P) - μ * r| ≤ C * r ^ (1 / 3 : ℝ)
+
+/-- The second moment is proved, so only the bounds are needed. -/
+theorem lengthOrder_of_bounds {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] {ω : Ω → Set ℂ} (hω : IsPoissonProcess P ω)
+    {E : Set ℂ → ℂ → ℂ → Prop} (hE : IsNetworkRule E) {μ : ℝ} (h : LengthBounds P μ E ω) :
+    LengthOrder P μ E (fun _ a => ω a) (fun _ a => nearest (ω a) 0)
+      (fun r a => nearest (ω a) (r : ℂ)) := by
+  obtain ⟨c, C, r₀, hc, hC, h⟩ := h
+  obtain ⟨_, _, hm⟩ := Linear.exists_moment_bound
+  refine ⟨c, C, max r₀ 1, hc, hC, fun r hr => ?_⟩
+  exact ⟨(hm Ω P ω hω E hE r (le_trans (le_max_right _ _) hr)).1,
+    h r (le_trans (le_max_left _ _) hr)⟩
+
 /-- The statement follows from the open bounds. -/
 theorem kpz_of_openBounds (H : OpenBounds.{u}) : KPZStatement.{u} := by
   intro E hE
   obtain ⟨μ, hμ, h⟩ := H E hE
   refine ⟨μ, hμ, fun Ω _ P _ ω hω => ?_⟩
   obtain ⟨⟨h1, h2⟩, h3, h4⟩ := h Ω P ω hω
-  refine ⟨exponentsHold_of h1 h2 ?_, exponentsHold_of h3 h4 ?_⟩
+  refine ⟨exponentsHold_of (lengthOrder_of_bounds hω hE h1) h2 ?_, exponentsHold_of h3 h4 ?_⟩
   · filter_upwards [hω.ae_exists_shortest hE, hω.ae_nearest] with a ha hn r
     have := ha ∅ Set.finite_empty (nearest (ω a) 0) (nearest (ω a) (r : ℂ)) (hn 0).2
       (fun x hx => Or.inl hx.1) (fun x hx => Or.inl hx.1) (hn 0).1 (hn r).1
