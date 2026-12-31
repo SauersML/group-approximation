@@ -167,6 +167,11 @@ theorem continuous_of_cells {Y : Type*} [TopologicalSpace Y] {f : Realization F 
 
 /-! ### Points on edges -/
 
+theorem single_apply_if [DecidableEq V] (a p : V) (r : ℝ) :
+    Finsupp.single a r p = if a = p then r else 0 := by
+  rw [Finsupp.single_apply]
+  split_ifs <;> simp_all
+
 /-- The number `s`, moved into the interval from `0` to `1`. -/
 noncomputable def clamp (s : ℝ) : ℝ := max 0 (min 1 s)
 
@@ -208,8 +213,8 @@ theorem coord_edge [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
       · split_ifs
         · exact clamp_nonneg s
         · exact le_rfl
-    · rw [Finsupp.mem_support_iff, Finsupp.add_apply, Finsupp.single_apply,
-        Finsupp.single_apply] at hp
+    · rw [Finsupp.mem_support_iff, Finsupp.add_apply, single_apply_if,
+        single_apply_if] at hp
       by_cases h3 : a = p
       · exact h3 ▸ ha
       · by_cases h4 : b = p
@@ -226,7 +231,7 @@ theorem coord_edge [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
 theorem coord_edge_apply [DecidableEq V] [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
     (hab : ∃ ρ ∈ F, a ∈ ρ ∧ b ∈ ρ) (s : ℝ) (p : V) : (edge F a b s).coord p =
       (if a = p then 1 - clamp s else 0) + if b = p then clamp s else 0 := by
-  rw [coord_edge hF hab, Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
+  rw [coord_edge hF hab, Finsupp.add_apply, single_apply_if, single_apply_if]
 
 theorem mem_support_edge [Nonempty (Realization F)] (hF : IsComplex F) {a b : V}
     (hab : ∃ ρ ∈ F, a ∈ ρ ∧ b ∈ ρ) {s : ℝ} {p : V}

@@ -468,7 +468,8 @@ theorem isTreeable_of_vertices {P : X × ℕ → Prop} {A : SimpleGraph (X × �
     have hU : ∀ p q, A.Adj p q →
         (p ∈ {p : X × ℕ | p.1 ∈ orbit a x} ↔ q ∈ {p : X × ℕ | p.1 ∈ orbit a x}) := by
       intro p q hpq
-      rw [Set.mem_setOf_eq, Set.mem_setOf_eq, mem_orbit_iff, mem_orbit_iff, hAo' p q hpq]
+      change p.1 ∈ orbit a x ↔ q.1 ∈ orbit a x
+      rw [mem_orbit_iff, mem_orbit_iff, hAo' p q hpq]
     refine not_isCycle_of_inside hS (isAcyclic_of_retract (f := f) (c := c) hac ?_ ?_ ?_)
       (mem_orbit_self x) w
     · intro v v' hv

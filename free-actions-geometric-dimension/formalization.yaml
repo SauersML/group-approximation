@@ -1,0 +1,183 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Free actions of one group with different geometric dimensions (Gaboriau, 2002)
+  description: >-
+    D. Gaboriau asked in 2002 (Publ. Math. IHES 95, page 98) whether all free probability measure preserving
+    actions of a group produce orbit relations of the same geometric dimension. The answer is no. The
+    compared theorems say: there is a finitely presented group with a free treeable action on a standard
+    probability space of geometric dimension 1, while its Bernoulli shift on [0,1]^G, also free, has
+    dimension more than 1; an action of a countable group has dimension at most 1 exactly if it is treeable;
+    and a free action of dimension 0 exists only for finite groups. The complexes are by definition parts of
+    Gaboriau's universal complex; his Lemma 2.8, that every complex over the relation embeds in it, is not
+    formalized. The group is one whose Bernoulli shift is not treeable although another free action is; the
+    method of the lower bound for the cost of the shift is that of the preprint A group without fixed price
+    (OpenAI, 5 October 2026). Nothing is assumed from the literature; the formal proof uses Mathlib and
+    Lean's three standard axioms only. AI agents, directed by Sauers, found the argument and wrote the Lean
+    proof and all text, this abstract included. No human expert has reviewed it.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DS, math.GR]
+  msc2020: ["37A20", "37A15", "20E06", "20F05", "57M07"]
+
+sources:
+  - title: Do all free actions of a group have the same geometric dimension?
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument and wrote the Lean proof, the metadata and all text, directed by Sauers; the
+          method of the lower bound for the cost is that of OpenAI's preprint
+    note: >-
+      A written argument is in the public repository SauersML/group-approximation, file
+      research/torsion-free-hyperbolic-treeable-not-strongly-treeable.md. The Lean proof for Lean 4.32.0 is in
+      the same repository, folders GroupApproximation/Treeable and GroupApproximation/FixedPrice. No earlier
+      answer was found by AI agents who searched in December 2026. Two texts announced as in preparation
+      could not be seen: Gaboriau, On ergodic dimension, and Gaboriau and Tucker-Drob, Approximations and
+      dimensions of standard equivalence relations. A search can miss work, and this is not a certification
+      of priority.
+
+  - title: Invariants l2 de relations d'équivalence et de groupes
+    authors: [Damien Gaboriau]
+    year: 2002
+    type: paper
+    id: https://doi.org/10.1007/s102400200002
+    location: "Publ. Math. IHES 95 (2002), 93-150; the question on page 98; Definitions 2.6, 2.7, 3.18; Lemma 2.8"
+    relationship: background
+    contributors:
+      - name: Damien Gaboriau
+        role: problem-proposer
+    note: >-
+      "Toutes les actions libres d'un groupe produisent-elles des relations de meme dimension geometrique ?"
+      The source of the definitions. The paper states that dimension at most 1 is the same as treeable; this
+      is proved in the package.
+
+  - title: A group without fixed price
+    authors: [OpenAI]
+    year: 2026
+    type: paper
+    id: https://github.com/openai/math
+    location: "preprint of 5 October 2026, Propositions 4.1, 5.1 and 5.2, Theorem 7.1"
+    relationship: background
+    note: >-
+      The source of the method for the lower bound of the cost of the Bernoulli shift. What the proof needs is
+      proved in Lean.
+
+  - title: Approximations of standard equivalence relations and Bernoulli percolation at p_u
+    authors: [Damien Gaboriau, Robin Tucker-Drob]
+    year: 2015
+    type: paper
+    id: https://arxiv.org/abs/1509.00247
+    location: "Section 4"
+    relationship: background
+    note: >-
+      "It is unknown whether there are groups admitting free p.m.p. actions with different geometric
+      dimensions."
+
+  - title: One-ended spanning subforests and treeability of groups
+    authors: [Clinton T. Conley, Damien Gaboriau, Andrew S. Marks, Robin D. Tucker-Drob]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2104.07431
+    location: "arXiv version 3, page 5"
+    relationship: background
+    note: >-
+      "not a single group is known with two free p.m.p. actions having different geometric dimensions"
+
+  - title: Orbit Equivalence and Measured Group Theory
+    authors: [Damien Gaboriau]
+    year: 2010
+    type: paper
+    id: https://arxiv.org/abs/1009.0132
+    location: "after Theorem 7.3"
+    relationship: background
+    note: >-
+      The approximate dimension, a different invariant, can depend on the action.
+
+related_formalizations:
+  - id: https://github.com/SauersML/group-approximation/tree/76fd2a01ec862a7d4ef43b2c2499913b2cbb8296/treeable-not-strongly-treeable
+    title: A treeable group that is not strongly treeable (Gaboriau, Question VI.2, 2000)
+    authors: [Sauers]
+    relationship: adapts
+    note: >-
+      By the same project. All files of that package's proof are copied here with the namespace changed to
+      FreeActionsGeometricDimension: Alternating, Amalgam, Blocks, Bound, Choice, Classes, Compression, Cost,
+      Deploy, GoodAction, Graphs, Group, Invariant, Levels, Minimal, Pull, Relative, Restrict, Rows, Shift,
+      Skew, Transfer, Truncate, Words and the folder FixedPrice. Its Solution.lean is TreeableShift.lean here,
+      and its definitions are in Defs.lean. New here: Cut, GraphRealization, Action, DimensionOne, Dimension,
+      Solution, Challenge and the definitions of the complexes.
+
+status:
+  scope: >-
+    FreeActionsGeometricDimension/Challenge.lean states three theorems and
+    FreeActionsGeometricDimension/Solution.lean proves them, compiled with Lean and Mathlib 4.37.0. Not
+    formalized: Gaboriau's Lemma 2.8 (every complex over the relation embeds in the universal one), and that
+    the dimension of the Bernoulli shift is exactly 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: FreeActionsGeometricDimension.geometric_dimension_depends_on_action
+      file: FreeActionsGeometricDimension/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-free-actions-geometric-dimension.json
+    - declaration: FreeActionsGeometricDimension.geometricDimensionLE_one_iff
+      file: FreeActionsGeometricDimension/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-free-actions-geometric-dimension.json
+    - declaration: FreeActionsGeometricDimension.finite_of_geometricDimensionLE_zero
+      file: FreeActionsGeometricDimension/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-free-actions-geometric-dimension.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by Sauers; Lean compiled on GitHub Actions
+  notes: >-
+    Sauers directed the work. AI agents found the argument and wrote the Lean proof, the metadata and all
+    text. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    A simplicial complex over the relation is by definition a part of Gaboriau's universal complex; his Lemma
+    2.8 is not formalized. The bound on the dimension is for all simplices, and contractibility is asked for
+    almost every point. Gaboriau speaks of equivalence relations; here the actions carry these notions.
+    Treeings are graphings with a measurable set of edges and no cycles.
+
+review:
+  status: unreviewed
+  notes: >-
+    No human expert has reviewed this work.
+
+alignment:
+  namespace: FreeActionsGeometricDimension
+  statements:
+    - source: Gaboriau 2002, question on page 98
+      lean: FreeActionsGeometricDimension.geometric_dimension_depends_on_action
+      module: FreeActionsGeometricDimension.Challenge
+      status: "proved"
+      note: "Answer no, with the complexes read as parts of the universal one (Lemma 2.8 not formalized)."
+    - source: Gaboriau 2002, page 119
+      lean: FreeActionsGeometricDimension.geometricDimensionLE_one_iff
+      module: FreeActionsGeometricDimension.Challenge
+      status: "proved"
+    - source: Gaboriau 2002, page 98 (dimension 0)
+      lean: FreeActionsGeometricDimension.finite_of_geometricDimensionLE_zero
+      module: FreeActionsGeometricDimension.Challenge
+      status: "proved"
+
+acknowledgements: >-
+  The question and the theory of geometric dimension, cost and treeings are D. Gaboriau's. The lower bound for
+  the Bernoulli shift follows OpenAI's preprint A group without fixed price. Built on Lean 4 and Mathlib, with
+  the work of all their contributors. We claim no approval by anybody cited here.

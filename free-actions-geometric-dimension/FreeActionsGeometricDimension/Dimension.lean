@@ -74,7 +74,8 @@ theorem skeleton_orbit (p q : X × ℕ) (h : (skeleton K.faces).Adj p q) : q.1 �
 
 theorem mem_iff_of_skeleton (p q : X × ℕ) (h : (skeleton K.faces).Adj p q) :
     p ∈ {p : X × ℕ | p.1 ∈ orbit a x} ↔ q ∈ {p : X × ℕ | p.1 ∈ orbit a x} := by
-  rw [Set.mem_setOf_eq, Set.mem_setOf_eq, mem_orbit_iff, mem_orbit_iff,
+  change p.1 ∈ orbit a x ↔ q.1 ∈ orbit a x
+  rw [mem_orbit_iff, mem_orbit_iff,
     orbit_eq (skeleton_orbit p q h)]
 
 theorem skeleton_facesOver :
