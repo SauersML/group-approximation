@@ -139,7 +139,7 @@ lemma isClosed_exists_cond {n μ K : ℝ} (hμ : 1 ≤ μ) (hK : 1 ≤ K) (s : �
           ≤ K * dist (p.2 i.castSucc) (p.2 i.succ) := le_mul_of_one_le_left dist_nonneg hK
       exact h1.trans (le_mul_of_one_le_left
         (mul_nonneg (le_trans zero_le_one hK) dist_nonneg) hμ)
-  have total : ∑ i, dist (p.2 i.castSucc) (p.2 i.succ) ≤ μ * s := by
+  have total : ∑ i : Fin k, dist (p.2 i.castSucc) (p.2 i.succ) ≤ μ * s := by
     refine (Finset.sum_le_sum fun i _ => step i).trans ?_
     rw [← Finset.mul_sum]
     exact mul_le_mul_of_nonneg_left h.cheap μ0.le
