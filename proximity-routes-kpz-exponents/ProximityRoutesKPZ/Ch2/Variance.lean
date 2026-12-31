@@ -860,7 +860,7 @@ theorem exists_often_below (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwor
           have h4 := mul_le_mul h3 hd2 (sq_nonneg _) hc30.le
           refine h4.trans ?_
           have e1 : c3 * (16 * μ ^ 2 * s) = 16 / 180 * (μ * s) := by
-            rw [hc3]; field_simp; ring
+            rw [hc3]; field_simp
           have : 0 ≤ μ * s := by positivity
           linarith
         have h5 : exp s * (v2 * exp (-s ^ 2)) ≤ exp (-s) * exp (-κ * |(d : ℝ)|) := by
@@ -946,7 +946,7 @@ theorem exists_often_below (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwor
           rw [e1, exp_add]
           refine (mul_le_mul_of_nonneg_left am (exp_pos _).le).trans_eq (by ring)
         refine (lintegral_mono key).trans ?_
-        rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_add_left' (m1.add m2),
+        rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_add_left' (f := fun a => g1 a + g2 a) (m1.add m2),
           lintegral_add_left' m1]
         refine (mul_le_mul_right (add_le_add (add_le_add hZI (hEmI i j)) (hEmI (i + 1) j')) _).trans ?_
         rw [← ENNReal.ofReal_add hC.le zero_le_two, ← ENNReal.ofReal_add (by positivity) zero_le_two,
@@ -1143,7 +1143,6 @@ theorem exists_often_below (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwor
           ≤ ENNReal.ofReal (exp (|H0 a + H1 a| / (Ch + Ch))) := by
         intro a
         rw [ENNReal.ofReal_rpow_of_pos (exp_pos _)]
-        simp only [hG]
         rw [← exp_mul]
         refine ENNReal.ofReal_le_ofReal (exp_le_exp.2 ?_)
         have h0 : 0 ≤ H0 a + H1 a := add_nonneg (hH00 a) (hH10 a)
