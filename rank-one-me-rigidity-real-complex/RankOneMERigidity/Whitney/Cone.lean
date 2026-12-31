@@ -36,9 +36,17 @@ noncomputable def cone0 {q : ℕ} (a : Field E (q + 1)) : Field E q :=
 theorem contDiff_integrand {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff ℝ ∞ a) :
     ContDiff ℝ ∞ fun p : E × ℝ => p.2 ^ q • (a (p.2 • p.1)).curryLeft p.1 := by
   have h1 : ContDiff ℝ ∞ fun p : E × ℝ => a (p.2 • p.1) := ha.comp (contDiff_snd.smul contDiff_fst)
-  have h3 := ((curryLeftLI (𝕜 := ℝ) (E := E) (F := ℂ) (n := q)).toContinuousLinearMap.contDiff
-    (n := ∞)).comp h1
-  have h2 := h3.clm_apply (contDiff_fst (𝕜 := ℝ) (E := E) (F := ℝ) (n := ∞))
+  have hB : IsBoundedBilinearMap ℝ fun p : (E [⋀^Fin (q + 1)]→L[ℝ] ℂ) × E => p.1.curryLeft p.2 :=
+    { add_left := fun x y z => by rw [curryLeft_add]; rfl
+      smul_left := fun r x y => by rw [curryLeft_smul]; rfl
+      add_right := fun x y z => map_add _ _ _
+      smul_right := fun r x y => map_smul _ _ _
+      bound := ⟨1, one_pos, fun x y => by
+        rw [one_mul]
+        refine (x.curryLeft.le_opNorm y).trans ?_
+        rw [norm_curryLeft]⟩ }
+  have h2 : ContDiff ℝ ∞ fun p : E × ℝ => (a (p.2 • p.1)).curryLeft p.1 :=
+    hB.contDiff.comp (h1.prodMk contDiff_fst)
   exact (contDiff_snd.pow q).smul h2
 
 theorem contDiff_cone0 {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff ℝ ∞ a) :
@@ -86,17 +94,16 @@ theorem hasFDerivAt_cone0_apply {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff �
     have h5 := (h4.clm_apply (hasFDerivAt_id z)).const_smul (t ^ q)
     have h6 : (fun y => f y t) = fun y => t ^ q • L (a (t • y)) (id y) := rfl
     refine (DFunLike.congr_fun h5.fderiv u).trans ?_
-    refine congrArg (t ^ q • ·) ?_
-    exact add_comm (a (t • z) (Fin.cons u w)) (fderiv ℝ a (t • z) (t • u) (Fin.cons z w))
+    exact congrArg (fun v : ℂ => t ^ q • v)
+      (add_comm (a (t • z) (Fin.cons u w)) (fderiv ℝ a (t • z) (t • u) (Fin.cons z w)))
   rw [h1, h2.fderiv]
   have hc : Continuous fun t : ℝ => fderiv ℝ (fun y => f y t) z := by
     have : ContDiff ℝ ∞ fun t : ℝ => fderiv ℝ (fun y => f y t) z := by
-      refine ContDiff.fderiv (f := fun t y => f y t) ?_ contDiff_const (by simp)
+      refine ContDiff.fderiv (f := fun t y => f y t) (n := ∞) (m := ∞) ?_ contDiff_const (by simp)
       exact hF.comp (contDiff_snd.prodMk contDiff_fst)
     exact this.continuous
   rw [ContinuousLinearMap.intervalIntegral_apply (hc.intervalIntegrable 0 1)]
   refine intervalIntegral.integral_congr fun t _ => ?_
-  dsimp only
   rw [hD t u, map_smul]
   rfl
 

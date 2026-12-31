@@ -166,7 +166,10 @@ theorem dist_four (u v o w : Hyp K n) :
 /-- Hyperbolic space is geodesic towards a given point. -/
 theorem exists_between (o v : Hyp K n) {r : ℝ} (hr : 0 ≤ r) (hrd : r ≤ dist o v)
     (ξ₀ : Bdry K n) : ∃ w : Hyp K n, dist v w = r ∧ dist o w = dist o v - r := by
-  have _ := ξ₀
+  have : Nontrivial (V K n) := ⟨(ξ₀ : V K n), 0, fun h => by
+    have h1 : ‖(ξ₀ : V K n)‖ = 1 := Bdry.norm_eq ξ₀
+    rw [h, norm_zero] at h1
+    exact zero_ne_one h1⟩
   obtain ⟨ξ, hξ⟩ := exists_geo ((boost o)⁻¹ • v)
   have iso : ∀ x y : Hyp K n, dist (boost o • x) (boost o • y) = dist x y := fun x y => by
     change hdist _ _ = hdist _ _
