@@ -184,12 +184,12 @@ theorem summable_orbit {𝓗 : Space (V K n) (Bdry K n)} {Γ : Subgroup (hypGrou
     exact pow_le_pow_left₀ (pow_nonneg (mul_nonneg (inv_nonneg.2 (by positivity))
       (inv_nonneg.2 (sq1_pos _).le)) _) (pow_le_pow_left₀ (mul_nonneg
       (inv_nonneg.2 (by positivity)) (inv_nonneg.2 (sq1_pos _).le)) h5 _) 2
-  have total : ∑' g : Γ, ENNReal.ofReal (κ * t g) * 𝓗.vol P.D ≠ ∞ := by
+  have total : ∑' g : Γ, ENNReal.ofReal (κ * t g) * 𝓗.vol P.D ≠ ⊤ := by
     refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum low)
     rw [← lintegral_iUnion hTm hdisj, hcover, setLIntegral_univ]
     exact hi.lintegral_lt_top.ne
   rw [ENNReal.tsum_mul_right] at total
-  have h1 : ∑' g : Γ, ENNReal.ofReal (κ * t g) ≠ ∞ := fun h => by
+  have h1 : ∑' g : Γ, ENNReal.ofReal (κ * t g) ≠ ⊤ := fun h => by
     rw [h, ENNReal.top_mul hpos] at total
     exact total rfl
   have h2 := ENNReal.summable_toReal h1

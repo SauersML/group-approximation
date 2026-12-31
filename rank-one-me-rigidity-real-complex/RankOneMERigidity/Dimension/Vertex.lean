@@ -112,17 +112,12 @@ theorem tsum_measure_vertex [Countable H]
   set Z : Set Ω := (fun w : Ω => g⁻¹ • w) ⁻¹' X with hZ
   have hZm : MeasurableSet Z := hXm.preimage (hG g⁻¹).measurable
   have h1 : μ Z = μ X := (hG g⁻¹).measure_preimage hXm.nullMeasurableSet
-  rw [← h1, hFD.measure_eq_tsum Z, ← (Equiv.inv H).tsum_eq]
+  rw [← h1, hFD.measure_eq_tsum Z]
   refine tsum_congr fun h => ?_
-  simp only [Equiv.inv_apply, inv_inv]
-  have e : (fun w : Ω => h • w) ⁻¹' (Z ∩ h • Y) =
-      Y ∩ (fun w : Ω => g⁻¹ • h • w) ⁻¹' X := by
-    ext w
-    change g⁻¹ • h • w ∈ X ∧ h • w ∈ h • Y ↔ w ∈ Y ∧ g⁻¹ • h • w ∈ X
-    rw [Set.smul_mem_smul_set_iff, and_comm]
-  rw [← e]
-  refine (hH h).measure_preimage (hZm.inter ?_).nullMeasurableSet
-  rw [← Set.preimage_smul_inv]
-  exact hYm.preimage (hH h⁻¹).measurable
+  congr 1
+  ext w
+  change w ∈ Y ∧ g⁻¹ • h⁻¹ • w ∈ X ↔ w ∈ h • Z ∧ w ∈ Y
+  rw [Set.mem_smul_set_iff_inv_smul_mem]
+  exact and_comm
 
 end RankOneMERigidity.Lib.Dim

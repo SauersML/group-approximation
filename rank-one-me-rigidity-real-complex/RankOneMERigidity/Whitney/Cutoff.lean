@@ -19,7 +19,7 @@ set_option linter.unusedSectionVars false
 @[expose] public section
 
 open ContinuousAlternatingMap MeasureTheory Finset Filter
-open scoped ContDiff Topology ENNReal
+open scoped ContDiff Topology ENNReal NNReal
 
 namespace RankOneMERigidity.Lib.Whitney
 
@@ -31,7 +31,7 @@ structure Domain (c : Cover Γ E) (μ : Measure E) where
   D : Set E
   measurable : MeasurableSet D
   compact : IsCompact (closure D)
-  finite : μ D ≠ ∞
+  finite : μ D ≠ ⊤
   unique : ∀ y : E, ∃! g : Γ, g • y ∈ D
   invariant : ∀ g : Γ, MeasurePreserving (fun y : E => g • y) μ μ
 
@@ -148,7 +148,7 @@ theorem exists_dbump_bound (P : Set E) (hP : IsCompact (Metric.cthickening 1 P))
       exact mem_inter.2 ⟨hi, hm⟩
     rw [h1]
     ext v
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.sum_apply]
+    simp only [ContinuousLinearMap.comp_apply, _root_.sum_apply]
   rw [e]
   refine (norm_sum_le _ _).trans ((sum_le_sum fun i _ => h i _).trans ?_)
   rw [sum_const, nsmul_eq_mul]
@@ -308,7 +308,7 @@ theorem exists_exact_approx {μ : Measure E} (P : Domain c μ) (k : ℕ) {a : Gr
       refine iSup_le fun N => ?_
       rw [← ofReal_norm_eq_enorm, ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul hCtot0]
       exact ENNReal.ofReal_le_ofReal (bound N g z hz)
-    have hfin : ∫⁻ y, G y ^ 2 ∂μ ≠ ∞ := by
+    have hfin : ∫⁻ y, G y ^ 2 ∂μ ≠ ⊤ := by
       refine ne_top_of_le_ne_top ?_ (P.lintegral_le hGm hGle)
       refine ENNReal.mul_ne_top ?_ P.finite
       have e : ∀ g, (ENNReal.ofReal Ctot * s g) ^ 2 =
