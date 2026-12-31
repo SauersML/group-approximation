@@ -644,8 +644,11 @@ lemma tendsto_close (N : ℕ) (β : ℝ) :
       measurableSet_setOf.1 (measurable_ringtime _ _ measurableSet_Ioo)
     have near : ∀ e e' : BoxEdge d N, ∀ i i' : ℕ,
         Measurable fun ω : Rings d => |(ω e.edge).2 i - (ω e'.edge).2 i'| ≤ 1 / (L : ℝ) :=
-      fun e e' i i' => measurableSet_setOf.1 (measurableSet_le
-        ((measurable_ringtime _ _).sub (measurable_ringtime _ _)).abs measurable_const)
+      fun e e' i i' => by
+        have m : Measurable fun ω : Rings d => |(ω e.edge).2 i - (ω e'.edge).2 i'| :=
+          continuous_abs.measurable.comp
+            ((measurable_ringtime e.edge i).sub (measurable_ringtime e'.edge i'))
+        exact measurableSet_setOf.1 (measurableSet_le m measurable_const)
     have m : MeasurableSet {ω : Rings d | Apart ω N (1 / L)} :=
       measurableSet_setOf.2 <| Measurable.and
         (Measurable.forall fun e => Measurable.forall fun i => (mc e i).imp (mio e i))
@@ -1117,7 +1120,7 @@ theorem pin_test_proof (β : ℝ) (F : Finset (Box d N × ℝ))
       simp only [hσ, hP, hT, mul_ite, mul_one, mul_zero]
     rw [lhs, rhs] at nd
     refine step1.trans (add_le_add (nd.trans ?_) le_rfl)
-    refine Finset.prod_le_prod (fun x _ => sum_nonneg fun η _ => ?_) step2
+    refine Finset.prod_le_prod₀ (fun x _ => sum_nonneg fun η _ => ?_) step2
     refine prod_nonneg fun j _ => ?_
     split
     · exact (hw j).1
