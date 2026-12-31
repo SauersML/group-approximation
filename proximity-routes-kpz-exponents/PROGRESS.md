@@ -152,6 +152,10 @@ Added 12-31 (fifth session, `Ch2/`; all green on CI, run 52996674259, commit a8d
 * `Boxes.lean`: `exists_box_lower`, the second half of Lemma 2.1: for all `u, v` in balls of radius
   `D √(L A)` at distance in `[L, 2L]`, `(|u-v| - cost)⁺ / A` has every exponential moment.
 
+* `Above.lean`: `exists_above_box`, step 1 of the plan below for Lemma 3.2 (done).
+
+All of the above is green on CI (run 53005136318, commit 1d514dc4a4). NEXT: step 2 below.
+
 ### Plan for the rest of chapter 2 (no limits, no Prokhorov, no Arzela-Ascoli)
 
 * Lemma 3.2, by contradiction at one large record `L` with `P(cost_L ≤ L - ε R(L)) ≤ p`:
