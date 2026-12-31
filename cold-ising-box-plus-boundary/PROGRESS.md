@@ -140,19 +140,14 @@ Proved, library build green at 545b854861 (31 Dec):
   `mu(class) * Var(f | class) <= 2 e^2 * sum over typical U and standard groups G of
   mu(U) (f U - f (removeW U G))^2 + L^(c - beta/c) osc^2`.  Condition: `H >= 4096 (k+1) L (|Q|+1)`.
 
-**Pair sum bounded by flip energy (31 Dec), up to one open step.** `Stepped/PathCount.lean` now
-carries the paths for all bases and special groups at once: `spec_near` (the base and special walls
-are one floor within distance one of a standard group), the height of that floor splits the states,
-and `stepLabelled` / `exists_step_paths` need no fixed class. `Stepped/PairSum.lean`:
-`exists_pair_sum_le` bounds `sum_U sum_G mu(U) (f U - f (removeW U G))^2`, `f = meanOf`, by
-`L^(5 c beta)` times flip energy plus error. Take `Ts` = union of the `typClass` of
-`exists_cond_vari_le` (disjoint classes).
-
-Open here: **`SpecDetermined g`** (`PathCount.lean`): two stepped interfaces with the same standard
-group `G` and the same columns outside `covered G` have the same `spec`. Proof idea: base and
-special walls are outside `covered G` (`outer_of_group`), so they are walls of both; no wall inside
-`covered G` is close to them (the path argument of `outer_of_group`), so the groups containing the
-base agree. Also to do: instantiate `D`, `J`, `r` and join with `exists_cond_vari_le`.
+**Pair sum bounded by flip energy (31 Dec), done.** `Stepped/PathCount.lean` carries the paths for
+all bases and special groups at once: `spec_near` (the base and special walls are one floor within
+distance one of a standard group; its height splits the states) and `spec_determined` (`spec g U`
+is determined by the columns outside `covered G`). `stepLabelled` / `exists_step_paths` need no
+fixed class. `Stepped/PairSum.lean`: `exists_pair_sum_le` bounds
+`sum_U sum_G mu(U) (f U - f (removeW U G))^2`, `f = meanOf`, by `L^(5 c beta)` times flip energy
+plus error. To do: instantiate `D`, `J`, `r` and join with `exists_cond_vari_le` (`Ts` = union of
+the `typClass`, disjoint classes).
 
 **Not started: the step as a word** (letters, renewals, decorations, `rho`, sections 4 to 6 of
 [S]; the map from the special group to `Words.Kinds`).

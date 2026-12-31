@@ -183,7 +183,7 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
         (∀ w ∈ D, |w 0| ≤ (h : ℤ)) → 1 ≤ p →
         ((cylinder Q Hs Hs).card : ℝ) ≤ Real.exp (p * Real.log L) →
         4 * h + 2 * ρ + 2 * ⌊Real.log L⌋₊ + ⌈p * Real.log L⌉₊ + 30 ≤ Hs →
-        SpecDetermined g → p ≤ β → (Hs : ℝ) ≤ Real.exp (p * Real.log L) →
+        p ≤ β → (Hs : ℝ) ≤ Real.exp (p * Real.log L) →
         ∃ (K : ℕ) (Lab : Type) (len : Pairs (m + 1) → ℕ)
           (V : Pairs (m + 1) → ℕ → Finset (Site (m + 1 + 1)))
           (v : Pairs (m + 1) → ℕ → Site (m + 1 + 1)) (label : Pairs (m + 1) → ℕ → Lab),
@@ -228,7 +228,7 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
     positivity
   refine ⟨c₁, cP + c₂ + bb + g₁ + g₂ + 11, hc₁, by linarith, ?_⟩
   intro C β p L H₀ r Q D 𝒥 hC hβ hL hCL hS hD hDcard hr₁ hr₂ hrows g Hs ρ h Ts hTs hDh hp
-    hDs hroom hdet hpβ hHs
+    hDs hroom hpβ hHs
   obtain ⟨K, Lab, len, W, v, label, M, N, C₀, C₁, τ, hK, hW, hM, hN, hcount, hinfo⟩ :=
     hpaths C β L H₀ r Q D 𝒥 (by linarith) (by linarith) hL hCL hS hD hDcard hr₁ hr₂ hrows
   obtain ⟨T, hT⟩ : ∃ T, T = typicalInterfaces C L 𝒥 (cylinder Q H₀ H₀) := ⟨_, rfl⟩
@@ -378,7 +378,6 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
         have hH := height_covered hk hg h01 hr (hflatlow U hU G hG) (hTs.low U hU)
         push_cast
         exact hH
-      det := hdet
       interface := fun U hU ↦ ⟨(hstep U hU).2.2, (hstep U hU).2.1⟩
       flat := hTs.flat
       apart := fun U hU G hG ↦ (hadm U hU G hG).1

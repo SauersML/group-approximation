@@ -14,7 +14,7 @@ public import ColdIsingBox.Stepped.Tall
 For a set `Ts` of typical stepped interfaces, over all bases and special groups at once, the sum
 over the interfaces and their standard groups of the squared change of the conditional mean when
 the group is removed is at most a power of `L` times the flip energy, plus a small error.  This
-bounds the main term of `exists_cond_vari_le`.  The hypothesis `SpecDetermined g` is still open.
+bounds the main term of `exists_cond_vari_le`.
 -/
 
 @[expose] public section
@@ -48,7 +48,7 @@ theorem exists_pair_sum_le (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧
         (∀ w ∈ D, |w 0| ≤ (h : ℤ)) → 1 ≤ p →
         ((cylinder Q Hs Hs).card : ℝ) ≤ Real.exp (p * Real.log L) →
         4 * h + 2 * ρ + 2 * ⌊Real.log L⌋₊ + ⌈p * Real.log L⌉₊ + 30 ≤ Hs →
-        SpecDetermined g → p ≤ β → (Hs : ℝ) ≤ Real.exp (p * Real.log L) →
+        p ≤ β → (Hs : ℝ) ≤ Real.exp (p * Real.log L) →
         coldFrom (m + 1 + 1) ≤ β →
         ∀ (F : Finset (Site (m + 1 + 1)) → ℝ) (lo hi : ℝ),
           (∀ W ⊆ cylinder Q Hs Hs, lo ≤ F W ∧ F W ≤ hi) → ∀ n : ℕ, 2 * (m + 1 + 1) ≤ n →
@@ -64,10 +64,10 @@ theorem exists_pair_sum_le (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧
   obtain ⟨c₁, c, hc₁, hc, h⟩ := exists_step_paths (m := m) hk
   refine ⟨c₁, c, hc₁, hc, ?_⟩
   intro C β p L H₀ r Q D 𝒥 hC hβ hL hCL hS hD hDcard hr₁ hr₂ hrows g Hs ρ h' Ts hTs hDh hp
-    hDs hroom hdet hpβ hHs hcold F lo hi hF n hn
+    hDs hroom hpβ hHs hcold F lo hi hF n hn
   obtain ⟨K, Lab, len, V, v, label, hK, hlab, h₀, h₁⟩ :=
     h C β p L H₀ r Q D 𝒥 hC hβ hL hCL hS hD hDcard hr₁ hr₂ hrows g Hs ρ h' Ts hTs hDh hp hDs
-      hroom hdet hpβ hHs
+      hroom hpβ hHs
   have hsum := hlab.sum_le (by omega) hcold (escapes_step hTs.data) hF hn
   rw [Finset.sum_sigma] at hsum
   have e : ∑ U ∈ Ts, ∑ G ∈ stdGroups g U,

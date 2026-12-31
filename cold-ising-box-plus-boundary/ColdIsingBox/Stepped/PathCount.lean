@@ -461,12 +461,245 @@ theorem spec_near {k : ℕ} {g : Cell k → ℤ} (hk : 2 ≤ k) (hg : Tame g)
   obtain ⟨v, hv, h₂⟩ := hreach y hy
   exact (hspec _ _ h₁).trans ((hspec _ _ (hjoin u hu v hv)).trans (hspec _ _ h₂).symm)
 
-/-- **The open step of the removal paths**: the columns of the base and the special walls are
-determined by the columns outside what a standard group covers. -/
-def SpecDetermined {k : ℕ} (g : Cell k → ℤ) : Prop :=
-  ∀ (U U' : Finset (Site (k + 1))) (G : Finset (Cell k → Col)),
-    IsInterface (cols g U) → IsInterface (cols g U') → G ∈ stdGroups g U → G ∈ stdGroups g U' →
-      (∀ x ∉ covered G, cols g U x = cols g U' x) → spec g U = spec g U'
+/-! ### The special group is determined outside what a standard group covers -/
+
+/-- A wall of a set of pieces is a wall of another set if the two agree on all pieces that have a
+vertex in common with it. -/
+theorem isWall_transfer {k : ℕ} (P : Facts k) {S S' w : Set (Piece k)} (hw : IsWall S w)
+    (h : ∀ q v, v ∈ q.verts → v ∈ vset w → (q ∈ S ↔ q ∈ S')) : IsWall S' w := by
+  obtain ⟨p, hp⟩ := P.nonempty hw
+  obtain ⟨v, hv⟩ : ∃ v, v ∈ p.verts := Walls.Decompose.verts_nonempty p
+  have hpS' : p ∈ S' := (h p v hv ⟨p, hp, hv⟩).1 (P.subset hw hp)
+  obtain ⟨w', hw', hp'⟩ := P.exists_wall hpS'
+  have h₁ : w ⊆ w' := by
+    have h₂ : w ⊆ w ∩ w' := by
+      refine wall_subset_of_closed hw (fun q r hqr ↦ ?_) hp ⟨hp, hp'⟩
+      obtain ⟨hq, hr, u, huq, hur⟩ := hqr
+      constructor
+      · rintro ⟨hqw, hqw'⟩
+        have hrw : r ∈ w := P.mem_wall hw hr hur ⟨q, hqw, huq⟩
+        have hr' : r ∈ S' := (h r u hur ⟨q, hqw, huq⟩).1 hr
+        exact ⟨hrw, P.mem_wall hw' hr' hur ⟨q, hqw', huq⟩⟩
+      · rintro ⟨hrw, hrw'⟩
+        have hqw : q ∈ w := P.mem_wall hw hq huq ⟨r, hrw, hur⟩
+        have hq' : q ∈ S' := (h q u huq ⟨r, hrw, hur⟩).1 hq
+        exact ⟨hqw, P.mem_wall hw' hq' huq ⟨r, hrw', hur⟩⟩
+    exact fun q hq ↦ (h₂ hq).2
+  have h₃ : w' ⊆ w := by
+    refine wall_subset_of_closed hw' (fun q r hqr ↦ ?_) hp' hp
+    obtain ⟨hq, hr, u, huq, hur⟩ := hqr
+    constructor
+    · intro hqw
+      exact P.mem_wall hw ((h r u hur ⟨q, hqw, huq⟩).2 hr) hur ⟨q, hqw, huq⟩
+    · intro hrw
+      exact P.mem_wall hw ((h q u huq ⟨r, hrw, hur⟩).2 hq) huq ⟨r, hrw, hur⟩
+  rwa [h₁.antisymm h₃]
+
+/-- A wall of the base or of a wall of `U`, far from what `G` covers, is a wall of `U'`. -/
+theorem wall_transfer {k : ℕ} {g : Cell k → ℤ} (hk : 2 ≤ k) (hg : Tame g)
+    {U U' : Finset (Site (k + 1))} {C : Finset (Cell k)}
+    (hC : ∀ x ∉ C, cols g U x = cols g U' x) {b : Cell k → Col}
+    (hb : b ∈ insert (baseWall g U) (walls g U))
+    (hfar : ∀ v : Cell k, Groups.plaqs b v ≠ 0 → v ∉ C) {w : Set (Piece k)}
+    (hw : IsWall (bad b) w) :
+    IsWall (bad (cols g U')) w ∧ ∀ x ∈ near w, cols g U x = cols g U' x := by
+  have P := facts_of_two_le hk
+  have hF := isFamily_walls hk hg U
+  have hnear : ∀ x ∈ near w, cols g U x = cols g U' x := by
+    intro x hx
+    have hx' : x ∈ near (bad b) := near_mono (P.subset hw) hx
+    exact hC x (hfar x ((plaqs_ne_zero_of_column (column_of_mem hF hb)).2 hx'))
+  have hsub : bad b ⊆ bad (cols g U) := by
+    have h := bad_subset_compose P hF hb
+    rwa [cols_eq_compose hk hg U] at h
+  have hwa : IsWall (bad (cols g U)) w := by
+    refine isWall_transfer P hw fun q v hvq hvw ↦ ⟨fun h ↦ hsub h, fun h ↦ ?_⟩
+    obtain ⟨p, hp, hvp⟩ := hvw
+    have h' := mem_bad_of_common P hF hb p (P.subset hw hp) q
+    rw [cols_eq_compose hk hg U] at h'
+    exact h' h v hvp hvq
+  refine ⟨isWall_transfer P hwa fun q v hvq hvw ↦ ?_, hnear⟩
+  cases q with
+  | cell x =>
+    have e := hnear x ⟨v, hvw, hvq⟩
+    change ¬ Regular (cols g U x) ↔ ¬ Regular (cols g U' x)
+    rw [e]
+  | face x i =>
+    have h := P.mem_face.1 hvq
+    have e₁ := hnear x ⟨v, hvw, h.1⟩
+    have e₂ := hnear (x + Walls.dir i) ⟨v, hvw, h.2⟩
+    change cols g U x ≠ cols g U (x + Walls.dir i) ↔ cols g U' x ≠ cols g U' (x + Walls.dir i)
+    rw [e₁, e₂]
+
+/-- A standard wall of `U` that is far from what `G` covers is a standard wall of `U'`. -/
+theorem mem_walls_transfer {k : ℕ} {g : Cell k → ℤ} (hk : 2 ≤ k) (hg : Tame g)
+    {U U' : Finset (Site (k + 1))} {C : Finset (Cell k)}
+    (hC : ∀ x ∉ C, cols g U x = cols g U' x) {b : Cell k → Col} (hb : b ∈ walls g U)
+    (hfar : ∀ v : Cell k, Groups.plaqs b v ≠ 0 → v ∉ C) : b ∈ walls g U' := by
+  have P := facts_of_two_le hk
+  have ha := isConfig_cols g U
+  have ha' := isConfig_cols g U'
+  obtain ⟨w, ⟨hwa, hwf⟩, e⟩ := (mem_family P (hg _ ha)).1 hb
+  have hbad : bad b = w := by
+    rw [← e]
+    exact P.bad_single ha hwa hwf
+  have hst := (isFamily_walls hk hg U).standard b hb
+  have hwb : IsWall (bad b) w := by
+    have h := hst.wall
+    rwa [hbad] at h ⊢
+  obtain ⟨hw', hnear⟩ := wall_transfer hk hg hC (Finset.mem_insert_of_mem hb) hfar hwb
+  refine (mem_family P (hg _ ha')).2 ⟨w, ⟨hw', hwf⟩, ?_⟩
+  have hpart : Walls.part w (cols g U') = Walls.part w (cols g U) := by
+    unfold Walls.part
+    congr 1
+    funext x i
+    unfold Walls.cut
+    by_cases h : Piece.face x i ∈ w
+    · rw [if_pos h, if_pos h]
+      change cols g U' (x + Walls.dir i) - cols g U' x = cols g U (x + Walls.dir i) - cols g U x
+      rw [hnear x (P.near_face h).1, hnear _ (P.near_face h).2]
+    · rw [if_neg h, if_neg h]
+  have hlevel : level (cols g U') w = level (cols g U) w := by
+    have key : ∀ A B : ℤ → Prop, A = B →
+        (if h : ∃ t, A t then h.choose else 0) = (if h : ∃ t, B t then h.choose else 0) := by
+      rintro A B rfl
+      rfl
+    unfold level
+    refine key _ _ (funext fun t ↦ propext (forall₂_congr fun x hx ↦ ?_))
+    rw [hpart, hnear x hx]
+  rw [← e]
+  unfold single
+  rw [hpart, hlevel]
+
+/-- The base is determined outside what the standard groups cover. -/
+theorem bad_base_subset {k : ℕ} {g : Cell k → ℤ} (hk : 2 ≤ k) (hg : Tame g)
+    {U U' : Finset (Site (k + 1))} {C : Finset (Cell k)}
+    (hC : ∀ x ∉ C, cols g U x = cols g U' x)
+    (hfar : ∀ v : Cell k, Groups.plaqs (baseWall g U) v ≠ 0 → v ∉ C) :
+    bad (baseWall g U) ⊆ bad (baseWall g U') ∧
+      ∀ w, IsWall (bad (baseWall g U)) w → ∀ x ∈ near w, baseWall g U' x = baseWall g U x := by
+  have P := facts_of_two_le hk
+  have hF := isFamily_walls hk hg U
+  have ha := isConfig_cols g U
+  have ha' := isConfig_cols g U'
+  have key : ∀ w, IsWall (bad (baseWall g U)) w →
+      IsWall (bad (baseWall g U')) w ∧ ∀ x ∈ near w, baseWall g U' x = baseWall g U x := by
+    intro w hw
+    obtain ⟨hw', hnear⟩ := wall_transfer hk hg hC (Finset.mem_insert_self _ _) hfar hw
+    have hinf := hF.infinite w hw
+    have hwa := ((P.wall_rest ha (hg _ ha)).1 hw).1
+    refine ⟨(P.wall_rest ha' (hg _ ha')).2 ⟨hw', hinf⟩, fun x hx ↦ ?_⟩
+    change rest (cols g U') x = rest (cols g U) x
+    rw [← P.eq_rest ha' (hg _ ha') hw' hinf x hx, ← P.eq_rest ha (hg _ ha) hwa hinf x hx,
+      hnear x hx]
+  refine ⟨fun p hp ↦ ?_, fun w hw ↦ (key w hw).2⟩
+  obtain ⟨w, hw, hpw⟩ := P.exists_wall hp
+  exact P.subset (key w hw).1 hpw
+
+/-- The special group of `U` is contained in the special group of `U'`. -/
+theorem special_subset {k : ℕ} {g : Cell k → ℤ} (hk : 2 ≤ k) (hg : Tame g)
+    {U U' : Finset (Site (k + 1))} {G : Finset (Cell k → Col)}
+    (hA : Apart g (baseWall g U) (walls g U) (stdW g U) G)
+    (hC : ∀ x ∉ covered G, cols g U x = cols g U' x) (hbase : baseWall g U' = baseWall g U) :
+    walls g U \ stdW g U ⊆ walls g U' \ stdW g U' := by
+  obtain ⟨b₀, hb₀⟩ : ∃ b, b = baseWall g U := ⟨_, rfl⟩
+  have hb₀' : baseWall g U' = b₀ := by rw [hbase, hb₀]
+  obtain ⟨B, hB⟩ : ∃ B, B = insert b₀ (walls g U) := ⟨_, rfl⟩
+  obtain ⟨B', hB'⟩ : ∃ B', B' = insert b₀ (walls g U') := ⟨_, rfl⟩
+  have hr := Groups.one_le_root (k := k) hk
+  -- a wall is not in a standard group exactly if it is linked to the base
+  have hchar : ∀ V : Finset (Site (k + 1)), baseWall g V = b₀ → ∀ b ∈ walls g V,
+      (b ∉ stdW g V ↔ Relation.ReflTransGen
+        (Groups.Link Groups.plaqs (Groups.root k) (insert b₀ (walls g V))) b₀ b) := by
+    intro V hV b hb
+    have h₀ : baseWall g V ∉ walls g V :=
+      notMem_base (facts_of_two_le hk) (isFamily_walls hk hg V)
+    rw [hV] at h₀
+    constructor
+    · intro hn
+      obtain ⟨G', hG', hbG⟩ := Groups.exists_group (n := Groups.plaqs) (r := Groups.root k)
+        (B := insert b₀ (walls g V)) (b := b) (Finset.mem_insert_of_mem hb)
+      by_cases h : b₀ ∈ G'
+      · exact (hG'.mem_iff h b).1 hbG
+      refine absurd (Finset.mem_biUnion.2 ⟨G', ?_, hbG⟩) hn
+      refine (mem_stdGroups hk hg).2 ?_
+      rw [hV]
+      exact ⟨h, hG'⟩
+    · intro hchain hmem
+      obtain ⟨G', hG', hbG⟩ := Finset.mem_biUnion.1 hmem
+      obtain ⟨hn, hg'⟩ := (mem_stdGroups hk hg).1 hG'
+      rw [hV] at hn hg'
+      refine hn ((hg'.mem_iff hbG b₀).2 ?_)
+      exact Groups.gen_symm hchain fun _ _ ↦ Groups.Link.symm
+  -- the group of the base
+  obtain ⟨A, hAg, hbA⟩ := Groups.exists_group (n := Groups.plaqs) (r := Groups.root k) (B := B)
+    (b := b₀) (by rw [hB]; exact Finset.mem_insert_self _ _)
+  have hspecial : ∀ a ∈ A, a ≠ b₀ → a ∈ walls g U ∧ a ∈ walls g U' := by
+    intro a ha hne
+    have haB := hAg.subset ha
+    rw [hB] at haB
+    have haw : a ∈ walls g U := (Finset.mem_insert.1 haB).resolve_left hne
+    have hns : a ∉ stdW g U := (hchar U hb₀.symm a haw).2 (by rw [← hB]; exact (hAg.mem_iff hbA a).1 ha)
+    refine ⟨haw, mem_walls_transfer hk hg hC haw fun v hv ↦ ?_⟩
+    exact hA.outer a (Finset.mem_insert_of_mem (Finset.mem_sdiff.2 ⟨haw, hns⟩)) v hv
+  have hAB' : A ⊆ B' := by
+    intro a ha
+    rw [hB']
+    by_cases e : a = b₀
+    · rw [e]
+      exact Finset.mem_insert_self _ _
+    · exact Finset.mem_insert_of_mem (hspecial a ha e).2
+  have htransfer : ∀ c, Relation.ReflTransGen (Groups.Link Groups.plaqs (Groups.root k) B) b₀ c →
+      Relation.ReflTransGen (Groups.Link Groups.plaqs (Groups.root k) B') b₀ c := by
+    intro c hc
+    induction hc with
+    | refl => exact Relation.ReflTransGen.refl
+    | @tail c d hbc hcd ih =>
+      have hcA : c ∈ A := (hAg.mem_iff hbA c).2 hbc
+      have hdA : d ∈ A := (hAg.mem_iff hbA d).2 (hbc.tail hcd)
+      obtain ⟨-, -, u, u', hu, hu', hle⟩ := hcd
+      refine ih.tail ⟨hAB' hcA, hAB' hdA, u, u', hu, hu', ?_⟩
+      have hload : ∀ u, Groups.load Groups.plaqs A u ≤ Groups.load Groups.plaqs B' u :=
+        fun u ↦ Finset.sum_le_sum_of_subset hAB'
+      rw [Groups.IsGroup.load_eq hr hAg hcA hu, Groups.IsGroup.load_eq hr hAg hdA hu'] at hle
+      exact hle.trans (add_le_add (root_monotone k (hload u)) (root_monotone k (hload u')))
+  intro b hb
+  obtain ⟨hbw, hbn⟩ := Finset.mem_sdiff.1 hb
+  have hchain : Relation.ReflTransGen (Groups.Link Groups.plaqs (Groups.root k) B) b₀ b := by
+    rw [hB]
+    exact (hchar U hb₀.symm b hbw).1 hbn
+  have hbA' : b ∈ A := (hAg.mem_iff hbA b).2 hchain
+  have hne : b ≠ b₀ := by
+    intro e
+    have h₀ : baseWall g U ∉ walls g U :=
+      notMem_base (facts_of_two_le hk) (isFamily_walls hk hg U)
+    rw [← hb₀, ← e] at h₀
+    exact h₀ hbw
+  have hbw' := (hspecial b hbA' hne).2
+  refine Finset.mem_sdiff.2 ⟨hbw', (hchar U' hb₀' b hbw').2 ?_⟩
+  rw [← hB']
+  exact htransfer b hchain
+
+/-- **The columns of the base and the special walls are determined by the columns outside what a
+standard group covers.** -/
+theorem spec_determined {k : ℕ} {g : Cell k → ℤ} (hk : 2 ≤ k) (hg : Tame g)
+    {U U' : Finset (Site (k + 1))} {G : Finset (Cell k → Col)}
+    (hA : Apart g (baseWall g U) (walls g U) (stdW g U) G)
+    (hA' : Apart g (baseWall g U') (walls g U') (stdW g U') G)
+    (hC : ∀ x ∉ covered G, cols g U x = cols g U' x) : spec g U = spec g U' := by
+  have P := facts_of_two_le hk
+  have hC' : ∀ x ∉ covered G, cols g U' x = cols g U x := fun x hx ↦ (hC x hx).symm
+  have h₁ := bad_base_subset hk hg hC (hA.outer _ (Finset.mem_insert_self _ _))
+  have h₂ := bad_base_subset hk hg hC' (hA'.outer _ (Finset.mem_insert_self _ _))
+  have hbase : baseWall g U = baseWall g U' := by
+    refine config_ext P (isFamily_walls hk hg U).config (isFamily_walls hk hg U').config
+      (h₁.1.antisymm h₂.1) fun w hw ↦ ⟨0, fun x hx ↦ ?_⟩
+    rw [Walls.Compose.shift_zero]
+    exact h₁.2 w hw x hx
+  unfold spec
+  rw [hbase]
+  congr 1
+  exact (special_subset hk hg hA hC hbase.symm).antisymm (special_subset hk hg hA' hC' hbase)
 
 /-! ## 5. The family of the carried paths -/
 
@@ -505,7 +738,6 @@ structure Carried (g : Cell (m + 1) → ℤ) (R : ℕ)
   near : ∀ U ∈ Ts, ∀ G ∈ stdGroups g U, ∀ x y, Within G 1 x → Within G 1 y →
     spec g U x = spec g U y
   high : ∀ U ∈ Ts, ∀ G ∈ stdGroups g U, ∀ x, Within G 1 x → |height (spec g U x)| ≤ (R : ℤ)
-  det : SpecDetermined g
   interface : ∀ U ∈ Ts, IsInterface (cols g U) ∧ NoBubble (bd (spins (ground g) U))
   flat : ∀ U ∈ Ts, flatOf g U ∈ T
   apart : ∀ U ∈ Ts, ∀ G ∈ stdGroups g U, Apart g (baseWall g U) (walls g U) (stdW g U) G
@@ -687,8 +919,11 @@ theorem stepLabelled (h : Carried g R T Ts D Ds)
       obtain ⟨hU, hG', -⟩ := h.pair hi
       obtain ⟨hU₀, hG₀', -⟩ := h.pair hi₀
       rw [hb₀]
-      exact h.det _ _ l.1 (h.interface _ hU).1 (h.interface _ hU₀).1 (hG ▸ hG') (hG₀ ▸ hG₀')
-        (hcols q hq)
+      have a := h.apart _ hU _ hG'
+      have a₀ := h.apart _ hU₀ _ hG₀'
+      rw [hG] at a
+      rw [hG₀] at a₀
+      exact spec_determined hk h.tame a a₀ (hcols q hq)
     -- all these steps have the same flat state
     have hsame : ∀ q ∈ F, W (flatPair g q.1) (q.2 + r') = W (flatPair g q₀.1) (q₀.2 + r') := by
       intro q hq
