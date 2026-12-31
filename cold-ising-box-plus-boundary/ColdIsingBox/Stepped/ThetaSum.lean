@@ -775,8 +775,8 @@ theorem mem_polys_of_subset {α φ : Type*} [DecidableEq α] [DecidableEq φ] {P
   refine mem_polys.2 ⟨hsub', hne, fun B hB hB₁ hB₂ ↦ ?_, hval⟩
   obtain ⟨u, hu, v, hv, huv⟩ := hlink B hB hB₁ hB₂
   refine ⟨u, hu, v, hv, ?_⟩
-  have huA := hB hu
-  have hvA := (mem_sdiff.1 hv).1
+  have huA := (mem_sdiff.1 hu).1
+  have hvA := hB hv
   cases u with
   | inl G =>
     cases v with
@@ -792,6 +792,10 @@ theorem mem_polys_of_subset {α φ : Type*} [DecidableEq α] [DecidableEq φ] {P
     | inr F' =>
       rw [inr_mem_nbr_inr huv]
       exact self_mem_nbr _
+
+theorem vw_inr {α φ : Type*} [DecidableEq α] [DecidableEq φ] (meets : φ → α → Prop)
+    (a : α → ℝ) (h : φ → Finset α → ℝ) (B : Finset (α ⊕ φ)) (F : φ) :
+    vw meets a h B (.inr F) = h F (B.toLeft.filter fun G ↦ meets F G) := rfl
 
 set_option maxHeartbeats 800000 in
 -- the two classes have to be compared polymer by polymer
@@ -862,8 +866,7 @@ theorem theta_congr (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S) (h' : Env g' Q 
     cases v with
     | inl G => rfl
     | inr F =>
-      change PolymerGas.Interaction.rest (fC H Q β b₀ S) (DC H Q β) F (A.toLeft.filter fun G ↦ Meets F G) =
-        PolymerGas.Interaction.rest (fC H Q β b₀' S') (DC H Q β) F (A.toLeft.filter fun G ↦ Meets F G)
+      rw [vw_inr, vw_inr]
       have hFR : F ⊆ R := fun y hy ↦ psub K e A hA (mem_biUnion.2 ⟨_, hv, hy⟩)
       have hspread : Spread Close (A.toLeft.filter fun G ↦ Meets F G) :=
         fun G hG G' hG' hne ↦ hval.1 G (mem_filter.1 hG).1 G' (mem_filter.1 hG').1 hne
