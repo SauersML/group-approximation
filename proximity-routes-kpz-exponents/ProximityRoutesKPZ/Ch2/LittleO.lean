@@ -173,7 +173,7 @@ theorem exists_excess_bound (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwo
   obtain ⟨K, B, c, hK, hB, hc, hb⟩ := Linear.exists_linear_bound
   obtain ⟨C1, hC1, htail⟩ := exists_expBound_of_tail.{u} hK hB.le hc
   -- the size of the square, and the bad probability
-  set A : ℝ := 2 * K + 24 with hA
+  set A : ℝ := 2 * K + 44 with hA
   have hA0 : 0 < A := by positivity
   set pbar : ℕ → ℝ := fun s => (2 * A + 1) ^ 2 * 41 ^ 2 * ((s : ℝ) ^ 2 * exp (-(s : ℝ)))
     + B * exp (-c * s) with hpbar
@@ -203,7 +203,7 @@ theorem exists_excess_bound (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwo
   -- the parameters of the localized cost
   set σ : ℝ := (⌈√(s : ℝ)⌉₊ : ℝ) + 10 with hσ
   set M : ℝ := K * (s + s) with hM
-  set n : ℕ := ⌈M + 20 * s⌉₊ + 3 with hn
+  set n : ℕ := ⌈M + 40 * s⌉₊ + 3 with hn
   set ρ : ℝ := 2 * n + 4 + 22 * σ with hρ
   have hM0 : 0 ≤ M := by positivity
   have hσ10 : 10 ≤ σ := le_add_of_nonneg_left (Nat.cast_nonneg _)
@@ -213,23 +213,23 @@ theorem exists_excess_bound (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwo
   have hσs : σ ≤ s + 11 := by
     have := Nat.ceil_lt_add_one (sqrt_nonneg (s : ℝ))
     linarith
-  have hnl : M + 20 * s + 3 ≤ n := by
-    have := Nat.le_ceil (M + 20 * s)
+  have hnl : M + 40 * s + 3 ≤ n := by
+    have := Nat.le_ceil (M + 40 * s)
     rw [hn]
     push_cast
     linarith
-  have hnu : (n : ℝ) ≤ (2 * K + 24) * s := by
-    have h1 := Nat.ceil_lt_add_one (show 0 ≤ M + 20 * s by positivity)
-    have e : (n : ℝ) = ⌈M + 20 * s⌉₊ + 3 := by rw [hn]; push_cast; ring
-    have e2 : (2 * K + 24) * (s : ℝ) = M + 24 * s := by rw [hM]; ring
+  have hnu : (n : ℝ) ≤ (2 * K + 44) * s := by
+    have h1 := Nat.ceil_lt_add_one (show 0 ≤ M + 40 * s by positivity)
+    have e : (n : ℝ) = ⌈M + 40 * s⌉₊ + 3 := by rw [hn]; push_cast; ring
+    have e2 : (2 * K + 44) * (s : ℝ) = M + 44 * s := by rw [hM]; ring
     linarith
-  set m : ℕ := ⌈2 * ((4 * K + 322) : ℝ)⌉₊ with hm
+  set m : ℕ := ⌈2 * ((4 * K + 400) : ℝ)⌉₊ with hm
   have hρm : 2 * ρ ≤ m * s := by
-    have h1 : ρ ≤ (4 * K + 322) * s := by
-      have e : (4 * K + 322) * (s : ℝ) = 2 * ((2 * K + 24) * s) + 274 * s := by ring
+    have h1 : ρ ≤ (4 * K + 400) * s := by
+      have e : (4 * K + 400) * (s : ℝ) = 2 * ((2 * K + 44) * s) + 312 * s := by ring
       rw [hρ, e]
       linarith
-    have h2 : 2 * (4 * K + 322) ≤ (m : ℝ) := Nat.le_ceil _
+    have h2 : 2 * (4 * K + 400) ≤ (m : ℝ) := Nat.le_ceil _
     have h3 := mul_le_mul_of_nonneg_right h2 hs0.le
     linarith
   set C : ℝ := (2 * m + 1) * (2 * K) ^ 2 + 1 with hC
@@ -246,13 +246,7 @@ theorem exists_excess_bound (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwo
     rw [show (j : ℝ) - (j + 1) = -1 by ring, abs_neg, abs_one, one_mul]
   have hfit : ∀ j : ℕ, M + 2 * σ + dist (pt s j) (pt s (j + 1)) + 3 ≤ n := fun j => by
     rw [hdist]
-    have : 2 * σ + s + 3 ≤ 20 * s + 3 + 22 := by linarith
-    have h2 : 2 * σ + (s : ℝ) ≤ 20 * s := by
-      have h3 : σ ≤ (⌈√(s : ℝ)⌉₊ : ℝ) + 10 := le_of_eq hσ
-      have h4 : σ ≤ 12 * s := by
-        have := Nat.ceil_lt_add_one (sqrt_nonneg (s : ℝ))
-        linarith
-      linarith
+    have h2 : 2 * σ + (s : ℝ) ≤ 40 * s := by linarith
     linarith
   have hTm : ∀ j, Measurable (T j) := fun j => Rate.measurable_T hω hE _ _
   have hTi : ∀ j, Integrable (T j) P := fun j => Rate.integrable_T hω hE _ _
@@ -360,7 +354,7 @@ theorem exists_excess_bound (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwo
     have i2 : Integrable (fun a => s / (4 * δ) * (F j ∪ G j).indicator (fun _ => (1 : ℝ)) a) P :=
       ((integrable_const (1 : ℝ)).indicator hm).const_mul _
     refine (integral_mono ((hTi j).indicator hm) (i1.add i2) le).trans ?_
-    rw [integral_add i1 i2, integral_const_mul, integral_const_mul]
+    rw [integral_add' i1 i2, integral_const_mul, integral_const_mul]
     rw [show (fun a => (F j ∪ G j).indicator (fun _ => (1 : ℝ)) a)
       = (F j ∪ G j).indicator 1 from rfl, integral_indicator_one hm]
     have h1 := mul_le_mul_of_nonneg_left (hsq2 j).2 (show 0 ≤ δ / s by positivity)
