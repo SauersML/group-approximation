@@ -134,7 +134,8 @@ theorem pair_swap (e : Module.Basis (Fin (k + k)) ℝ E) (A B : Form E k) :
 noncomputable def detAlt (f : Fin k → E →L[ℝ] ℂ) : E [⋀^Fin k]→ₗ[ℝ] ℂ where
   toFun v := Matrix.det (Matrix.of fun j i => f i (v j))
   map_update_add' := by
-    intro _ v i x y
+    intro inst v i x y
+    obtain rfl : inst = instDecidableEqFin k := Subsingleton.elim _ _
     have h : ∀ z, (Matrix.of fun j c => f c (Function.update v i z j)) =
         (Matrix.of fun j c => f c (v j)).updateRow i fun c => f c z := by
       intro z
@@ -146,7 +147,8 @@ noncomputable def detAlt (f : Fin k → E →L[ℝ] ℂ) : E [⋀^Fin k]→ₗ[�
       funext fun c => map_add (f c) x y
     simp only [h, hadd, Matrix.det_updateRow_add]
   map_update_smul' := by
-    intro _ v i a x
+    intro inst v i a x
+    obtain rfl : inst = instDecidableEqFin k := Subsingleton.elim _ _
     have h : ∀ z, (Matrix.of fun j c => f c (Function.update v i z j)) =
         (Matrix.of fun j c => f c (v j)).updateRow i fun c => f c z := by
       intro z
