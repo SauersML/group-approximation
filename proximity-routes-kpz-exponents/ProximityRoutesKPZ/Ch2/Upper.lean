@@ -19,7 +19,7 @@ public import ProximityRoutesKPZ.Ch2.LittleO
 set_option autoImplicit false
 
 open MeasureTheory Set Metric Filter Real
-open ProximityRoutesKPZ.Grid ProximityRoutesKPZ.Good
+open ProximityRoutesKPZ.Grid ProximityRoutesKPZ.Good ProximityRoutesKPZ.Cells
 open scoped ENNReal Topology
 
 namespace ProximityRoutesKPZ
@@ -40,7 +40,7 @@ lemma exists_mgf : ∃ K c : ℝ, 0 < K ∧ 0 < c ∧ ∀ (Ω : Type u) [Measura
   obtain ⟨C, hC, h⟩ := exists_expBound_of_tail.{u} hK hB.le hc
   refine ⟨K, C⁻¹, hK, inv_pos.2 hC, fun Ω _ P _ ω hω E hE x y l hl hlc => ?_⟩
   set X : Ω → ℝ := fun a => max (Rate.T E (ω a) x y - K * dist x y) 0 with hX
-  have hXm : Measurable X := ((Rate.measurable_T hω hE x y).sub_const _).max_const _
+  have hXm : Measurable X := ((Rate.measurable_T hω hE x y).sub_const _).max measurable_const
   have hXe : ExpBound P X (C * (0 + 1)) := by
     refine h Ω P X 0 hXm (fun a => le_max_right _ _) le_rfl fun t ht => ?_
     refine (measure_mono fun a ha => ?_).trans (hb Ω P ω hω E hE x y t ht)
@@ -220,7 +220,7 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     intro i
     have h1 := measurable_locCost Law.randomPoints hE (p i) (p (i + 1)) hM0 n hs0
     exact ENNReal.measurable_ofReal.comp (measurable_exp.comp
-      ((((h1.div_const μ).sub_const s).max_const 0).const_mul θ |>.div_const Q))
+      ((((h1.div_const μ).sub_const s).max measurable_const).const_mul θ |>.div_const Q))
   have hFloc : ∀ i, ∀ V : Set ℂ, F i (V ∩ closedBall (p i) ρ) = F i V := by
     intro i V
     have h1 : locCost E V (p i) (p (i + 1)) M n s
@@ -240,7 +240,7 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     set f : Ω → ℝ := fun a => exp (|cst E μ (ω a) (p i) (p (i + 1)) - s| / (2 * C2 * Q)) with hf
     set bad : Set Ω := {a | ¬ AllOcc (ω a) (p i) n s} with hbad
     have hbm : MeasurableSet bad :=
-      (measurableSet_allOcc (V := ω) ⟨hω.locallyFinite, hω.measurable_count⟩ _ n hs0).compl
+      (measurableSet_allOcc (ω := ω) ⟨hω.locallyFinite, hω.measurable_count⟩ _ n hs0).compl
     set w : ℝ := exp (κ * s) with hw
     have hbθ : b * θ ≤ 1 / (2 * C2) := by
       have h1 := mul_le_mul_of_nonneg_left (show θ ≤ 1 / (2 * C2 * b) from min_le_left _ _) hbR.le
@@ -361,7 +361,7 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   set Bd : Set Ω := ⋃ i ∈ Finset.range k, bad i with hBd
   have hBm : MeasurableSet Bd := by
     refine Finset.measurableSet_biUnion _ fun i _ => ?_
-    exact (measurableSet_allOcc (V := ω) ⟨hω.locallyFinite, hω.measurable_count⟩ _ n hs0).compl.union
+    exact (measurableSet_allOcc (ω := ω) ⟨hω.locallyFinite, hω.measurable_count⟩ _ n hs0).compl.union
       (measurableSet_lt measurable_const (Rate.measurable_T hω hE _ _))
   have hks' : (k : ℝ) ≤ s := by
     refine hks.trans ?_

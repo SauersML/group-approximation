@@ -347,7 +347,7 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       (fun g hg u hu => measurableSet_srcSet Law.randomPoints hE _ _ _ hg hu) hM0
     simp only [hX, Xp]
     exact Measurable.ite (measurableSet_allOcc Law.randomPoints _ n hs0)
-      (((h1.max_const _).div_const μ).const_sub _) measurable_const
+      (((h1.max measurable_const).div_const μ).const_sub _) measurable_const
   have hFm : ∀ i j j', Measurable fun W : Law.Config => Fn i j j' W.1 := fun i j j' =>
     ENNReal.measurable_ofReal.comp (measurable_exp.comp (((hXm i j j').const_mul _).div_const _))
   -- locality
@@ -747,7 +747,7 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       linarith
     set bad : Set Ω := {a | ¬ AllOcc (ω a) c n s} with hbad
     have hbm : MeasurableSet bad :=
-      (measurableSet_allOcc (V := ω) ⟨hω.locallyFinite, hω.measurable_count⟩ _ n hs0).compl
+      (measurableSet_allOcc (ω := ω) ⟨hω.locallyFinite, hω.measurable_count⟩ _ n hs0).compl
     set v1 : ℝ := exp (3 - κ * |(d : ℝ)|) with hv1
     set v2 : ℝ := exp (3 * s) with hv2
     have key : ∀ᵐ a ∂P, ENNReal.ofReal (exp (lam * X i j j' (ω a) / Q))

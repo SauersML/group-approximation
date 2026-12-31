@@ -146,12 +146,14 @@ theorem exists_first_bound (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwor
   set Z : Ω → ℝ := fun a => k + |U1 a| + |U2 a| + |U3 a| + |U4 a|
     + |cst E μ (ω a) v0 w0 - 9 / 8 * s| + |cst E μ (ω a) v1 w1 - 7 / 8 * s| with hZ
   have hZb : ExpBound P Z (C * Q) := by
-    have h := ((((((expBound_const (P := P) (k := k) (b := 8 * K * Q)
+    have h := (((((((expBound_const (P := P) (k := k) (b := 8 * K * Q)
       (by rw [abs_of_pos hk0, hk]; exact mul_le_mul_of_nonneg_right (by linarith) hQ0.le)
       (by positivity)).add (abs_bound hU1)).add (abs_bound hU2)).add (abs_bound hU3)).add
       (abs_bound hU4)).add (abs_bound m0)).add (abs_bound m1))
-    refine h.mono (le_of_eq ?_)
-    rw [hC]; ring
+    refine h.mono ?_
+    rw [hC]
+    have := mul_nonneg hC2.le hQ0.le
+    linarith
   refine ⟨Z, hZb, ?_⟩
   filter_upwards [h1, h2, h3, h4, Rate.ae_triangle_sub hω hE, Rate.ae_triangle_all hω hE v1,
     Rate.ae_triangle_all hω hE w1] with a c1 c2 c3 c4 htri t1 t1' a1 b1 a2 b2 ha1 hb1 ha2 hb2
