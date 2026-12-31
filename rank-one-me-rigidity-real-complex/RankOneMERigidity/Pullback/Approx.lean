@@ -90,9 +90,9 @@ namespace Setting
 
 variable {Ω : Type} [MeasurableSpace Ω] (S : Setting (K := K) (n := n) Ω)
 
-theorem pulled_smul_I (ω : Ω) (z : L2 (Tup (nerve S.c₂) (S.k + 2)))
+theorem pulled_smul_I (om : Ω) (z : L2 (Tup (nerve S.c₂) (S.k + 2)))
     (x : Tup S.R (S.k + 2)) :
-    S.geo.pulled ω (Complex.I • z) x = Complex.I * S.geo.pulled ω z x := by
+    S.geo.pulled om (Complex.I • z) x = Complex.I * S.geo.pulled om z x := by
   classical
   have h : ∀ t, ext0 (nerve S.c₂) (Complex.I • z) t = Complex.I * ext0 (nerve S.c₂) z t := by
     intro t
@@ -105,20 +105,20 @@ theorem pulled_smul_I (ω : Ω) (z : L2 (Tup (nerve S.c₂) (S.k + 2)))
   exact sum_congr rfl fun t _ => by rw [h, mul_smul_comm]
 
 theorem measurable_Θ (z : (Fin (S.k + 2) → Side S.Γ (!S.i)) → ℂ)
-    (x : Fin (S.k + 2) → Side S.Γ S.i) : Measurable fun ω => S.Θ ω z x :=
+    (x : Fin (S.k + 2) → Side S.Γ S.i) : Measurable fun om => S.Θ om z x :=
   measurable_tmap S.c₁ S.c₂ S.F_smooth S.F_meas' (S.k + 1) z x
 
-theorem Θ_eq (z : L2 (Tup (nerve S.c₂) (S.k + 2))) (ω : Ω)
+theorem Θ_eq (z : L2 (Tup (nerve S.c₂) (S.k + 2))) (om : Ω)
     (x : Fin (S.k + 2) → Side S.Γ S.i) :
-    S.Θ ω (ext0 (nerve S.c₂) z) x =
-      (isgn (S.k + 1) : ℂ) * S.c₁.integrals (S.pw z ω) (S.k + 1) x := rfl
+    S.Θ om (ext0 (nerve S.c₂) z) x =
+      (isgn (S.k + 1) : ℂ) * S.c₁.integrals (S.pw z om) (S.k + 1) x := rfl
 
-theorem Θ_smul (z : (Fin (S.k + 2) → Side S.Γ (!S.i)) → ℂ) {ω : Ω} (hω : ω ∈ S.good)
+theorem Θ_smul (z : (Fin (S.k + 2) → Side S.Γ (!S.i)) → ℂ) {om : Ω} (hω : om ∈ S.good)
     (g : Side S.Γ S.i) (x : Fin (S.k + 2) → Side S.Γ S.i) :
-    S.Θ (g • ω) z x = S.Θ ω z fun i => g⁻¹ * x i := by
-  have e : S.F (g • ω) = S.F ω ∘ fun w : V K n => g⁻¹ • w :=
-    funext fun w => S.family.f_g g ω hω w
-  have h := tmap_left S.c₁ S.c₂ (S.F_smooth ω) g (S.k + 1) z fun i => g⁻¹ * x i
+    S.Θ (g • om) z x = S.Θ om z fun i => g⁻¹ * x i := by
+  have e : S.F (g • om) = S.F om ∘ fun w : V K n => g⁻¹ • w :=
+    funext fun w => S.family.f_g g om hω w
+  have h := tmap_left S.c₁ S.c₂ (S.F_smooth om) g (S.k + 1) z fun i => g⁻¹ * x i
   simp only [mul_inv_cancel_left] at h
   unfold Θ
   rw [e]
@@ -126,34 +126,34 @@ theorem Θ_smul (z : (Fin (S.k + 2) → Side S.Γ (!S.i)) → ℂ) {ω : Ω} (h�
 
 /-- The pullback of a square summable cocycle is square summable. -/
 theorem memL2_pulled (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.k + 2))) :
-    ∀ᵐ ω ∂S.m, Memℓp (S.geo.pulled ω z) 2 := by
+    ∀ᵐ om ∂S.m, Memℓp (S.geo.pulled om z) 2 := by
   classical
   letI : Fintype (Base S.R (S.k + 1)) := Fintype.ofFinite _
   obtain ⟨C, hC⟩ := S.pull_bound P z
   set a : (Fin (S.k + 2) → Side S.Γ (!S.i)) → ℂ := ext0 (nerve S.c₂) z with ha
-  set T : Ω → ℝ≥0∞ := fun ω => ∑' x : Tup S.R (S.k + 2), ‖S.Θ ω a x.1‖ₑ ^ 2 with hT
+  set T : Ω → ℝ≥0∞ := fun om => ∑' x : Tup S.R (S.k + 2), ‖S.Θ om a x.1‖ₑ ^ 2 with hT
   -- finite on the fundamental domain
-  have base : ∀ b : Base S.R (S.k + 1), ∀ᵐ ω ∂S.m.restrict (S.X (!S.i)),
-      ∑' g : Side S.Γ S.i, ‖S.Θ ω a fun i => g * b.1.1 i‖ₑ ^ 2 < ⊤ := by
+  have base : ∀ b : Base S.R (S.k + 1), ∀ᵐ om ∂S.m.restrict (S.X (!S.i)),
+      ∑' g : Side S.Γ S.i, ‖S.Θ om a fun i => g * b.1.1 i‖ₑ ^ 2 < ⊤ := by
     intro b
     obtain ⟨B, hB, C', h⟩ := S.Fr.exists_integrals_mean S.k b.1.1
     have h1 := h (S.m.restrict (S.X (!S.i))) (S.pw z) (S.smooth_pw z)
       (fun m y => S.sm_nz_pw z m y) C fun w _ => hC w
-    have e : ∀ ω (g : Side S.Γ S.i), ‖S.Θ ω a fun i => g * b.1.1 i‖ₑ =
-        ‖S.c₁.integrals (S.pw z ω) (S.k + 1) fun i => g * b.1.1 i‖ₑ := by
-      intro ω g
+    have e : ∀ om (g : Side S.Γ S.i), ‖S.Θ om a fun i => g * b.1.1 i‖ₑ =
+        ‖S.c₁.integrals (S.pw z om) (S.k + 1) fun i => g * b.1.1 i‖ₑ := by
+      intro om g
       rw [ha, Θ_eq, enorm_mul, enorm_isgn, one_mul]
     refine ae_lt_top (Dim.measurable_tsum_ennreal fun g =>
       (S.measurable_Θ a _).enorm.pow_const 2) (ne_top_of_le_ne_top ?_ (le_trans ?_ h1))
     · exact ENNReal.mul_ne_top ENNReal.coe_ne_top ENNReal.coe_ne_top
-    · exact le_of_eq (lintegral_congr fun ω => tsum_congr fun g => by rw [e])
-  have onX : ∀ᵐ ω ∂S.m.restrict (S.X (!S.i)), T ω ≠ ⊤ := by
-    filter_upwards [ae_all_iff.2 base] with ω hω
-    have e : T ω = ∑ b : Base S.R (S.k + 1),
-        ∑' g : Side S.Γ S.i, ‖S.Θ ω a fun i => g * b.1.1 i‖ₑ ^ 2 := by
+    · exact le_of_eq (lintegral_congr fun om => tsum_congr fun g => by rw [e])
+  have onX : ∀ᵐ om ∂S.m.restrict (S.X (!S.i)), T om ≠ ⊤ := by
+    filter_upwards [ae_all_iff.2 base] with om hω
+    have e : T om = ∑ b : Base S.R (S.k + 1),
+        ∑' g : Side S.Γ S.i, ‖S.Θ om a fun i => g * b.1.1 i‖ₑ ^ 2 := by
       rw [hT]
-      change ∑' x : Tup S.R (S.k + 2), ‖S.Θ ω a x.1‖ₑ ^ 2 = _
-      rw [← (split S.R (S.k + 1)).tsum_eq fun x => ‖S.Θ ω a x.1‖ₑ ^ 2,
+      change ∑' x : Tup S.R (S.k + 2), ‖S.Θ om a x.1‖ₑ ^ 2 = _
+      rw [← (split S.R (S.k + 1)).tsum_eq fun x => ‖S.Θ om a x.1‖ₑ ^ 2,
         ENNReal.tsum_prod', ← Summable.tsum_finsetSum fun _ _ => ENNReal.summable]
       exact tsum_congr fun g => by
         rw [tsum_fintype]
@@ -161,36 +161,36 @@ theorem memL2_pulled (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.
     rw [e]
     exact (ENNReal.sum_lt_top.2 fun b _ => hω b).ne
   -- invariance
-  have inv : ∀ (g : Side S.Γ S.i), ∀ ω ∈ S.good, T (g • ω) = T ω := by
-    intro g ω hω
+  have inv : ∀ (g : Side S.Γ S.i), ∀ om ∈ S.good, T (g • om) = T om := by
+    intro g om hω
     rw [hT]
-    change ∑' x : Tup S.R (S.k + 2), ‖S.Θ (g • ω) a x.1‖ₑ ^ 2 = _
-    rw [← (tact S.R g⁻¹ (S.k + 2)).tsum_eq fun x => ‖S.Θ ω a x.1‖ₑ ^ 2]
+    change ∑' x : Tup S.R (S.k + 2), ‖S.Θ (g • om) a x.1‖ₑ ^ 2 = _
+    rw [← (tact S.R g⁻¹ (S.k + 2)).tsum_eq fun x => ‖S.Θ om a x.1‖ₑ ^ 2]
     exact tsum_congr fun x => by
       rw [S.Θ_smul a hω]
       rfl
-  have all : ∀ᵐ ω ∂S.m, ω ∈ S.good → T ω ≠ ⊤ := by
-    set Q : Set Ω := {ω | ω ∈ S.good ∧ T ω = ⊤} with hQ
-    have key : ∀ (g : Side S.Γ S.i) (ω : Ω), ω ∈ Q → g • ω ∈ Q := fun g ω h =>
-      ⟨(S.good_g g ω).2 h.1, (inv g ω h.1).trans h.2⟩
+  have all : ∀ᵐ om ∂S.m, om ∈ S.good → T om ≠ ⊤ := by
+    set Q : Set Ω := {om | om ∈ S.good ∧ T om = ⊤} with hQ
+    have key : ∀ (g : Side S.Γ S.i) (om : Ω), om ∈ Q → g • om ∈ Q := fun g om h =>
+      ⟨(S.good_g g om).2 h.1, (inv g om h.1).trans h.2⟩
     have h0 : S.m Q = 0 := by
       refine S.fdX.measure_zero_of_invariant _ (fun g => ?_) ?_
-      · change (fun ω : Ω => g • ω) '' Q = Q
-        refine Set.Subset.antisymm (Set.image_subset_iff.2 (key g)) fun ω h => ?_
-        exact ⟨g⁻¹ • ω, key _ _ h, smul_inv_smul g ω⟩
+      · change (fun om : Ω => g • om) '' Q = Q
+        refine Set.Subset.antisymm (Set.image_subset_iff.2 (key g)) fun om h => ?_
+        exact ⟨g⁻¹ • om, key _ _ h, smul_inv_smul g om⟩
       · have h := ae_iff.1 onX
         rw [Measure.restrict_apply' (S.hX _).measurableSet] at h
-        refine measure_mono_null (fun ω hω => ?_) h
+        refine measure_mono_null (fun om hω => ?_) h
         exact ⟨fun hne => hne hω.1.2, hω.2⟩
-    refine ae_iff.2 (measure_mono_null (fun ω hω => ?_) h0)
+    refine ae_iff.2 (measure_mono_null (fun om hω => ?_) h0)
     rw [Set.mem_setOf_eq, Classical.not_imp, not_not] at hω
     exact hω
-  filter_upwards [all, S.ae_good] with ω h hω
-  have e : ∀ x : Tup S.R (S.k + 2), S.geo.pulled ω z x = S.Θ ω a x.1 := fun x =>
-    S.pulled_eq ω z x
+  filter_upwards [all, S.ae_good] with om h hω
+  have e : ∀ x : Tup S.R (S.k + 2), S.geo.pulled om z x = S.Θ om a x.1 := fun x =>
+    S.pulled_eq om z x
   refine memL2_iff.2 ?_
-  have h2 : ∑' x, ‖S.geo.pulled ω z x‖ₑ ^ 2 ≠ ⊤ := by
-    have e2 : ∑' x, ‖S.geo.pulled ω z x‖ₑ ^ 2 = T ω := tsum_congr fun x => by rw [e]
+  have h2 : ∑' x, ‖S.geo.pulled om z x‖ₑ ^ 2 ≠ ⊤ := by
+    have e2 : ∑' x, ‖S.geo.pulled om z x‖ₑ ^ 2 = T om := tsum_congr fun x => by rw [e]
     rw [e2]
     exact h hω
   refine (ENNReal.summable_toReal h2).congr fun x => ?_
@@ -285,7 +285,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     exact congrArg _ (Subtype.ext (funext fun i => by
       change (1 : Side S.Γ (!S.i))⁻¹ * u.1 i = u.1 i
       rw [inv_one, one_mul]))
-  have hDm : ∀ z ∈ D, ∀ᵐ ω ∂S.m, Memℓp (S.geo.pulled ω z) 2 := fun z _ => S.memL2_pulled P z
+  have hDm : ∀ z ∈ D, ∀ᵐ om ∂S.m, Memℓp (S.geo.pulled om z) 2 := fun z _ => S.memL2_pulled P z
   have dens := S.geo.density D S.fdX S.fdY (S.hX _).measure_ne_top (S.hX _).measure_ne_top hDc
     hDh hDZ hDd hDm
   -- the candidates
@@ -298,46 +298,46 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
   haveI : Nonempty Cand := ⟨(0, ⟨0, Fin.elim0⟩)⟩
   obtain ⟨en, hen⟩ := exists_surjective_nat Cand
   set enm : ℕ → Cand := fun m => Nat.casesOn m (0, ⟨0, Fin.elim0⟩) en with henm
-  set val : Ω → ℕ → L2 (Tup S.R (S.k + 2)) := fun ω m =>
+  set val : Ω → ℕ → L2 (Tup S.R (S.k + 2)) := fun om m =>
     ξ - (dop S.R (S.k + 1) (U (enm m).1) +
-      ∑ j : Fin (enm m).2.1, Q ((enm m).2.2 j).1 • S.geo.Th ω ((enm m).2.2 j).2.1) with hval
-  have val0 : ∀ ω, val ω 0 = ξ := by
-    intro ω
+      ∑ j : Fin (enm m).2.1, Q ((enm m).2.2 j).1 • S.geo.Th om ((enm m).2.2 j).2.1) with hval
+  have val0 : ∀ om, val om 0 = ξ := by
+    intro om
     change ξ - (dop S.R (S.k + 1) 0 + ∑ j : Fin 0, _) = ξ
     rw [map_zero, Fin.sum_univ_zero, add_zero, sub_zero]
-  have valm : ∀ m, StronglyMeasurable fun ω => val ω m := by
+  have valm : ∀ m, StronglyMeasurable fun om => val om m := by
     intro m
     refine stronglyMeasurable_const.sub (stronglyMeasurable_const.add ?_)
     exact Finset.stronglyMeasurable_fun_sum _ fun j _ =>
       (S.geo.measurable_Th _).const_smul (Q ((enm m).2.2 j).1)
-  have close : ∀ᵐ ω ∂S.m, ∀ δ : ℝ, 0 < δ → ∃ m, ‖val ω m‖ < δ := by
-    filter_upwards [dens] with ω hω δ hδ
+  have close : ∀ᵐ om ∂S.m, ∀ δ : ℝ, 0 < δ → ∃ m, ‖val om m‖ < δ := by
+    filter_upwards [dens] with om hω δ hδ
     have h := hω ξ ξc
     obtain ⟨y, hy, hyd⟩ := Metric.mem_closure_iff.1 h (δ / 2) (half_pos hδ)
     rw [SetLike.mem_coe, Submodule.span_union, Submodule.mem_sup] at hy
     obtain ⟨v, hv, w, hw, rfl⟩ := hy
     rw [← ContinuousLinearMap.coe_coe, ← LinearMap.coe_range, Submodule.span_eq] at hv
     obtain ⟨u, rfl⟩ := hv
-    have himg : S.geo.Th ω '' D = (fun z : D => S.geo.Th ω z.1) '' Set.univ := by
+    have himg : S.geo.Th om '' D = (fun z : D => S.geo.Th om z.1) '' Set.univ := by
       rw [Set.image_univ, Set.image_eq_range]
     rw [himg, Finsupp.mem_span_image_iff_linearCombination] at hw
     obtain ⟨l, -, rfl⟩ := hw
     set r := l.support.card with hr
     set zs : Fin r → D := fun j => (l.support.equivFin.symm j).1 with hzs
     set f : L2 (Tup S.R (S.k + 1)) × (Fin r → ℂ) → L2 (Tup S.R (S.k + 2)) :=
-      fun p => dop S.R (S.k + 1) p.1 + ∑ j, p.2 j • S.geo.Th ω (zs j).1 with hf
+      fun p => dop S.R (S.k + 1) p.1 + ∑ j, p.2 j • S.geo.Th om (zs j).1 with hf
     have fc : Continuous f := by
       refine ((dop S.R (S.k + 1)).continuous.comp continuous_fst).add
         (continuous_finsetSum _ fun j _ => ?_)
       exact ((continuous_apply j).comp continuous_snd).smul continuous_const
     have fy : f (u, fun j => l (zs j)) =
-        (dop S.R (S.k + 1) u) + linearCombination ℂ (fun z : D => S.geo.Th ω z.1) l := by
+        (dop S.R (S.k + 1) u) + linearCombination ℂ (fun z : D => S.geo.Th om z.1) l := by
       rw [hf]
-      change _ + ∑ j, l (zs j) • S.geo.Th ω (zs j).1 = _
+      change _ + ∑ j, l (zs j) • S.geo.Th om (zs j).1 = _
       congr 1
       rw [linearCombination_apply, Finsupp.sum, ← l.support.sum_coe_sort]
       exact (Equiv.sum_comp l.support.equivFin.symm
-        fun z : l.support => l z.1 • S.geo.Th ω z.1.1)
+        fun z : l.support => l z.1 • S.geo.Th om z.1.1)
     have dr : DenseRange (Prod.map U0 (Pi.map fun _ : Fin r => Q)) :=
       (TopologicalSpace.denseRange_denseSeq _).prodMap
         (DenseRange.piMap fun _ => TopologicalSpace.denseRange_denseSeq ℂ)
@@ -349,7 +349,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
         exact half_pos hδ⟩
     obtain ⟨m, hm⟩ := hen (q.1 + 1, ⟨r, fun j => (q.2 j, zs j)⟩)
     refine ⟨m + 1, ?_⟩
-    have e : val ω (m + 1) = ξ - f (Prod.map U0 (Pi.map fun _ : Fin r => Q) q) := by
+    have e : val om (m + 1) = ξ - f (Prod.map U0 (Pi.map fun _ : Fin r => Q) q) := by
       have e1 : enm (m + 1) = (q.1 + 1, ⟨r, fun j => (q.2 j, zs j)⟩) := hm
       simp only [hval]
       rw [e1]
@@ -379,80 +379,80 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
   have δsq : ENNReal.ofReal (δ ^ 2) = r' := by
     rw [hδ, Real.sq_sqrt r'.coe_nonneg, ENNReal.ofReal_coe_nnreal]
   -- the first good candidate
-  have ex : ∀ ω, ∃ m, ‖val ω m‖ < δ ∨ ∀ j, ¬‖val ω j‖ < δ := by
-    intro ω
-    by_cases h : ∃ m, ‖val ω m‖ < δ
+  have ex : ∀ om, ∃ m, ‖val om m‖ < δ ∨ ∀ j, ¬‖val om j‖ < δ := by
+    intro om
+    by_cases h : ∃ m, ‖val om m‖ < δ
     · exact h.imp fun _ => Or.inl
     · exact ⟨0, Or.inr fun j hj => h ⟨j, hj⟩⟩
-  set N : Ω → ℕ := fun ω => Nat.find (ex ω) with hN
-  have mlt : ∀ m, MeasurableSet {ω | ‖val ω m‖ < δ} := fun m =>
+  set N : Ω → ℕ := fun om => Nat.find (ex om) with hN
+  have mlt : ∀ m, MeasurableSet {om | ‖val om m‖ < δ} := fun m =>
     measurableSet_lt (valm m).norm.measurable measurable_const
   have Nm : Measurable N := by
     refine measurable_find ex fun m => ?_
-    have e : {ω | ‖val ω m‖ < δ ∨ ∀ j, ¬‖val ω j‖ < δ} =
-        {ω | ‖val ω m‖ < δ} ∪ ⋂ j, {ω | ‖val ω j‖ < δ}ᶜ := by
-      ext ω
+    have e : {om | ‖val om m‖ < δ ∨ ∀ j, ¬‖val om j‖ < δ} =
+        {om | ‖val om m‖ < δ} ∪ ⋂ j, {om | ‖val om j‖ < δ}ᶜ := by
+      ext om
       simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_iInter, Set.mem_compl_iff]
     rw [e]
     exact (mlt m).union (MeasurableSet.iInter fun j => (mlt j).compl)
-  obtain ⟨M, hM⟩ : ∃ M, ν {ω | M < N ω} < r' := by
-    have h := tendsto_measure_iInter_atTop (μ := ν) (s := fun M => {ω | M < N ω})
+  obtain ⟨M, hM⟩ : ∃ M, ν {om | M < N om} < r' := by
+    have h := tendsto_measure_iInter_atTop (μ := ν) (s := fun M => {om | M < N om})
       (fun M => (measurableSet_lt measurable_const Nm).nullMeasurableSet)
-      (fun i j hij ω (h : j < N ω) => lt_of_le_of_lt hij h) ⟨0, measure_ne_top _ _⟩
-    have e : (⋂ M, {ω | M < N ω}) = ∅ := by
-      refine Set.eq_empty_of_forall_notMem fun ω h => ?_
-      exact lt_irrefl _ (Set.mem_iInter.1 h (N ω))
+      (fun i j hij om (h : j < N om) => lt_of_le_of_lt hij h) ⟨0, measure_ne_top _ _⟩
+    have e : (⋂ M, {om | M < N om}) = ∅ := by
+      refine Set.eq_empty_of_forall_notMem fun om h => ?_
+      exact lt_irrefl _ (Set.mem_iInter.1 h (N om))
     rw [e, measure_empty] at h
     exact (h.eventually (gt_mem_nhds (ENNReal.coe_pos.2 hr'))).exists
-  set sel : Ω → ℕ := fun ω => if N ω ≤ M then N ω else 0 with hsel
+  set sel : Ω → ℕ := fun om => if N om ≤ M then N om else 0 with hsel
   have selm : Measurable sel :=
     Measurable.ite (measurableSet_le Nm measurable_const) Nm measurable_const
-  have selM : ∀ ω, sel ω ≤ M := by
-    intro ω
+  have selM : ∀ om, sel om ≤ M := by
+    intro om
     simp only [hsel]
     split
     · assumption
     · exact Nat.zero_le _
   -- the invariant selection
-  set Pr : Ω → ℕ → Prop := fun ω m => ∃ g : Side S.Γ S.i, g • ω ∈ S.X (!S.i) ∧ sel (g • ω) = m
+  set Pr : Ω → ℕ → Prop := fun om m => ∃ g : Side S.Γ S.i, g • om ∈ S.X (!S.i) ∧ sel (g • om) = m
     with hPr
-  have ex2 : ∀ ω, ∃ m, Pr ω m ∨ (m = 0 ∧ ∀ j, ¬Pr ω j) := by
-    intro ω
-    by_cases h : ∃ m, Pr ω m
+  have ex2 : ∀ om, ∃ m, Pr om m ∨ (m = 0 ∧ ∀ j, ¬Pr om j) := by
+    intro om
+    by_cases h : ∃ m, Pr om m
     · exact h.imp fun _ => Or.inl
     · exact ⟨0, Or.inr ⟨rfl, fun j hj => h ⟨j, hj⟩⟩⟩
-  set σ : Ω → ℕ := fun ω => Nat.find (ex2 ω) with hσ
-  have mPr : ∀ m, MeasurableSet {ω | Pr ω m} := by
+  set σ : Ω → ℕ := fun om => Nat.find (ex2 om) with hσ
+  have mPr : ∀ m, MeasurableSet {om | Pr om m} := by
     intro m
-    have e : {ω | Pr ω m} = ⋃ g : Side S.Γ S.i,
-        (fun ω : Ω => g • ω) ⁻¹' (S.X (!S.i) ∩ {ω | sel ω = m}) := by
-      ext ω
+    have e : {om | Pr om m} = ⋃ g : Side S.Γ S.i,
+        (fun om : Ω => g • om) ⁻¹' (S.X (!S.i) ∩ {om | sel om = m}) := by
+      ext om
       simp only [hPr, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_preimage, Set.mem_inter_iff]
     rw [e]
     exact MeasurableSet.iUnion fun g => (((S.hX _).measurableSet.inter
       (selm (measurableSet_singleton m))).preimage (measurable_const_smul g))
   have σm : Measurable σ := by
     refine measurable_find ex2 fun m => ?_
-    have e : {ω | Pr ω m ∨ (m = 0 ∧ ∀ j, ¬Pr ω j)} =
-        {ω | Pr ω m} ∪ ({_ω : Ω | m = 0} ∩ ⋂ j, {ω | Pr ω j}ᶜ) := by
-      ext ω
+    have e : {om | Pr om m ∨ (m = 0 ∧ ∀ j, ¬Pr om j)} =
+        {om | Pr om m} ∪ ({_ω : Ω | m = 0} ∩ ⋂ j, {om | Pr om j}ᶜ) := by
+      ext om
       simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_inter_iff, Set.mem_iInter,
         Set.mem_compl_iff]
     rw [e]
     exact (mPr m).union ((MeasurableSet.const _).inter
       (MeasurableSet.iInter fun j => (mPr j).compl))
-  have σM : ∀ ω, σ ω ≤ M := by
-    intro ω
-    rcases Nat.find_spec (ex2 ω) with ⟨g, -, h⟩ | ⟨h, -⟩
-    · change Nat.find (ex2 ω) ≤ M
+  have σM : ∀ om, σ om ≤ M := by
+    intro om
+    rcases Nat.find_spec (ex2 om) with ⟨g, -, h⟩ | ⟨h, -⟩
+    · change Nat.find (ex2 om) ≤ M
       rw [← h]
       exact selM _
-    · change Nat.find (ex2 ω) ≤ M
+    · change Nat.find (ex2 om) ≤ M
       rw [h]
       exact Nat.zero_le _
-  have σinv : ∀ (g : Side S.Γ S.i) (ω : Ω), σ (g • ω) = σ ω := by
-    intro g ω
-    have h : Pr (g • ω) = Pr ω := by
+  have σinv : ∀ (g : Side S.Γ S.i) (om : Ω), σ (g • om) = σ om := by
+    intro g om
+    have h : Pr (g • om) = Pr om := by
       funext m
       refine propext ⟨?_, ?_⟩
       · rintro ⟨h, h1, h2⟩
@@ -466,38 +466,38 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     congr 1
     funext m
     rw [h]
-  have σsel : ∀ᵐ ω ∂ν, σ ω = sel ω := by
-    have h1 : ∀ᵐ ω ∂ν, ω ∈ S.X (!S.i) := ae_restrict_mem (S.hX _).measurableSet
-    filter_upwards [h1, ae_restrict_of_ae S.ae_X] with ω hω hu
-    have h1ω : (1 : Side S.Γ S.i) • ω ∈ S.X (!S.i) := by rwa [one_smul]
-    have key : ∀ m, Pr ω m ↔ m = sel ω := by
+  have σsel : ∀ᵐ om ∂ν, σ om = sel om := by
+    have h1 : ∀ᵐ om ∂ν, om ∈ S.X (!S.i) := ae_restrict_mem (S.hX _).measurableSet
+    filter_upwards [h1, ae_restrict_of_ae S.ae_X] with om hω hu
+    have h1ω : (1 : Side S.Γ S.i) • om ∈ S.X (!S.i) := by rwa [one_smul]
+    have key : ∀ m, Pr om m ↔ m = sel om := by
       intro m
       refine ⟨?_, fun h => ⟨1, h1ω, by rw [one_smul, h]⟩⟩
       rintro ⟨g, hg, h⟩
       rw [hu.unique hg h1ω, one_smul] at h
       exact h.symm
-    rcases Nat.find_spec (ex2 ω) with h | ⟨-, h⟩
+    rcases Nat.find_spec (ex2 om) with h | ⟨-, h⟩
     · exact (key _).1 h
     · exact absurd ((key _).2 rfl) (h _)
   -- the error cochain
-  set er : Ω → L2 (Tup S.R (S.k + 2)) := fun ω => val ω (σ ω) with her
-  set uu : Ω → L2 (Tup S.R (S.k + 1)) := fun ω => U (enm (σ ω)).1 with huu
-  have coefm : ∀ (m : ℕ) (x : Tup S.R (S.k + 2)), Measurable fun ω => val ω m x := fun m x =>
+  set er : Ω → L2 (Tup S.R (S.k + 2)) := fun om => val om (σ om) with her
+  set uu : Ω → L2 (Tup S.R (S.k + 1)) := fun om => U (enm (σ om)).1 with huu
+  have coefm : ∀ (m : ℕ) (x : Tup S.R (S.k + 2)), Measurable fun om => val om m x := fun m x =>
     measurable_coeff (valm m) x
-  have erm : ∀ x : Fin (S.k + 2) → Side S.Γ S.i, Measurable fun ω => ext0 S.R (er ω) x := by
+  have erm : ∀ x : Fin (S.k + 2) → Side S.Γ S.i, Measurable fun om => ext0 S.R (er om) x := by
     intro x
     by_cases h : Rips S.R x
-    · have e : (fun ω => ext0 S.R (er ω) x) = fun ω => val ω (σ ω) ⟨x, h⟩ :=
-        funext fun ω => ext0_val S.R (er ω) ⟨x, h⟩
+    · have e : (fun om => ext0 S.R (er om) x) = fun om => val om (σ om) ⟨x, h⟩ :=
+        funext fun om => ext0_val S.R (er om) ⟨x, h⟩
       rw [e]
       exact (measurable_from_prod_countable_right (f := fun p : ℕ × Ω => val p.2 p.1 ⟨x, h⟩)
         fun m => coefm m _).comp (σm.prodMk measurable_id)
-    · have e : (fun ω => ext0 S.R (er ω) x) = fun _ => 0 := funext fun ω => by
+    · have e : (fun om => ext0 S.R (er om) x) = fun _ => 0 := funext fun om => by
         unfold ext0
         rw [dif_neg h]
       rw [e]
       exact measurable_const
-  have uum : ∀ x : Fin (S.k + 1) → Side S.Γ S.i, Measurable fun ω => ext0 S.R (uu ω) x :=
+  have uum : ∀ x : Fin (S.k + 1) → Side S.Γ S.i, Measurable fun om => ext0 S.R (uu om) x :=
     fun x => (measurable_from_nat (f := fun m => ext0 S.R (U (enm m).1) x)).comp σm
   -- the target forms and coefficients
   let T := Σ m : Fin (M + 1), Fin (enm m.1).2.1 × Bool
@@ -505,7 +505,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     cond t.2.2 (Complex.I • ((enm t.1.1).2.2 t.2.1).2.1) ((enm t.1.1).2.2 t.2.1).2.1 with hz'
   set co : T → ℝ := fun t =>
     cond t.2.2 (Q ((enm t.1.1).2.2 t.2.1).1).im (Q ((enm t.1.1).2.2 t.2.1).1).re with hco
-  set fc : T → Ω → ℝ := fun t ω => if σ ω = t.1.1 then co t else 0 with hfc
+  set fc : T → Ω → ℝ := fun t om => if σ om = t.1.1 then co t else 0 with hfc
   have z'c : ∀ t, dop (nerve S.c₂) (S.k + 2) (z' t) = 0 := by
     intro t
     have h := hDZ _ ((enm t.1.1).2.2 t.2.1).2.2
@@ -515,36 +515,36 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     · rw [cond_true, map_smul, h, smul_zero]
   have fcm : ∀ t, Measurable (fc t) := fun t =>
     Measurable.ite (σm (measurableSet_singleton _)) measurable_const measurable_const
-  have fcb : ∀ t ω, |fc t ω| ≤ |co t| := by
-    intro t ω
+  have fcb : ∀ t om, |fc t om| ≤ |co t| := by
+    intro t om
     simp only [hfc]
     split
     · exact le_rfl
     · rw [abs_zero]
       exact abs_nonneg _
-  have fcinv : ∀ t (g : Side S.Γ S.i) ω, fc t (g • ω) = fc t ω := by
-    intro t g ω
+  have fcinv : ∀ t (g : Side S.Γ S.i) om, fc t (g • om) = fc t om := by
+    intro t g om
     simp only [hfc, σinv]
-  set b : Ω → Graded (V K n) := fun ω => A + ∑ t : T, (-fc t ω) • S.pw (z' t) ω with hb
-  have bs : ∀ ω, Smooth (b ω) := fun ω =>
+  set b : Ω → Graded (V K n) := fun om => A + ∑ t : T, (-fc t om) • S.pw (z' t) om with hb
+  have bs : ∀ om, Smooth (b om) := fun om =>
     As.add (Smooth.sum _ fun t _ => (S.smooth_pw _ _).smul _)
-  have bD : ∀ ω, Whitney.D (b ω) = 0 := by
-    intro ω
+  have bD : ∀ om, Whitney.D (b om) = 0 := by
+    intro om
     simp only [hb]
     rw [D_add As (Smooth.sum _ fun t _ => (S.smooth_pw _ _).smul _), AD, zero_add,
       D_sum _ fun t _ => (S.smooth_pw _ _).smul _]
     refine sum_eq_zero fun t _ => ?_
-    have h : Whitney.D (S.pw (z' t) ω) = 0 := by
+    have h : Whitney.D (S.pw (z' t) om) = 0 := by
       unfold pw
-      rw [D_pullG (S.F_smooth ω) (S.smooth_W _), S.D_W _ (z'c t)]
+      rw [D_pullG (S.F_smooth om) (S.smooth_W _), S.D_W _ (z'c t)]
       funext m w
       ext v
       rfl
     rw [D_smul, h, smul_zero]
-  have bm : ∀ (m : ℕ) (y : V K n), StronglyMeasurable fun ω => b ω m y := by
+  have bm : ∀ (m : ℕ) (y : V K n), StronglyMeasurable fun om => b om m y := by
     intro m y
-    have e : (fun ω => b ω m y) = fun ω => A m y + ∑ t : T, (-fc t ω) • S.pw (z' t) ω m y := by
-      funext ω
+    have e : (fun om => b om m y) = fun om => A m y + ∑ t : T, (-fc t om) • S.pw (z' t) om m y := by
+      funext om
       simp only [hb, Pi.add_apply, Finset.sum_apply, Pi.smul_apply]
     rw [e]
     refine stronglyMeasurable_const.add (Finset.stronglyMeasurable_fun_sum _ fun t _ => ?_)
@@ -559,45 +559,45 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     rw [e]
     refine (jMeas_const A As m).add (Finset.stronglyMeasurable_fun_sum _ fun t _ => ?_)
     exact ((fcm t).neg.comp measurable_fst).stronglyMeasurable.smul (S.jMeas_pw (z' t) m)
-  have bk : ∀ ω y, b ω (S.k + 1) y =
-      a y + ∑ t : T, (-fc t ω) • S.pw (z' t) ω (S.k + 1) y := by
-    intro ω y
+  have bk : ∀ om y, b om (S.k + 1) y =
+      a y + ∑ t : T, (-fc t om) • S.pw (z' t) om (S.k + 1) y := by
+    intro om y
     simp only [hb, Pi.add_apply, Finset.sum_apply, Pi.smul_apply, Ak]
   -- the integrals of the error form
-  have pulled_sum : ∀ (ω : Ω) (x : Tup S.R (S.k + 2)),
-      (∑ t : T, (fc t ω : ℂ) * S.geo.pulled ω (z' t) x) =
-        ∑ j : Fin (enm (σ ω)).2.1, Q ((enm (σ ω)).2.2 j).1 *
-          S.geo.pulled ω ((enm (σ ω)).2.2 j).2.1 x := by
-    intro ω x
-    set m0 : Fin (M + 1) := ⟨σ ω, Nat.lt_succ_of_le (σM ω)⟩ with hm0
+  have pulled_sum : ∀ (om : Ω) (x : Tup S.R (S.k + 2)),
+      (∑ t : T, (fc t om : ℂ) * S.geo.pulled om (z' t) x) =
+        ∑ j : Fin (enm (σ om)).2.1, Q ((enm (σ om)).2.2 j).1 *
+          S.geo.pulled om ((enm (σ om)).2.2 j).2.1 x := by
+    intro om x
+    set m0 : Fin (M + 1) := ⟨σ om, Nat.lt_succ_of_le (σM om)⟩ with hm0
     rw [Fintype.sum_sigma, Finset.sum_eq_single m0]
     · rw [Fintype.sum_prod_type]
       refine sum_congr rfl fun j _ => ?_
       rw [Fintype.sum_bool]
-      have e1 : fc ⟨m0, j, true⟩ ω = (Q ((enm (σ ω)).2.2 j).1).im := if_pos rfl
-      have e2 : fc ⟨m0, j, false⟩ ω = (Q ((enm (σ ω)).2.2 j).1).re := if_pos rfl
-      have e3 : z' ⟨m0, j, true⟩ = Complex.I • ((enm (σ ω)).2.2 j).2.1 := rfl
-      have e4 : z' ⟨m0, j, false⟩ = ((enm (σ ω)).2.2 j).2.1 := rfl
+      have e1 : fc ⟨m0, j, true⟩ om = (Q ((enm (σ om)).2.2 j).1).im := if_pos rfl
+      have e2 : fc ⟨m0, j, false⟩ om = (Q ((enm (σ om)).2.2 j).1).re := if_pos rfl
+      have e3 : z' ⟨m0, j, true⟩ = Complex.I • ((enm (σ om)).2.2 j).2.1 := rfl
+      have e4 : z' ⟨m0, j, false⟩ = ((enm (σ om)).2.2 j).2.1 := rfl
       rw [e1, e2, e3, e4, S.pulled_smul_I]
-      conv_rhs => rw [← Complex.re_add_im (Q ((enm (σ ω)).2.2 j).1)]
+      conv_rhs => rw [← Complex.re_add_im (Q ((enm (σ om)).2.2 j).1)]
       ring
     · intro m _ hm
       refine sum_eq_zero fun p _ => ?_
-      have e : fc ⟨m, p⟩ ω = 0 := if_neg fun h => hm (Fin.ext h.symm)
+      have e : fc ⟨m, p⟩ om = 0 := if_neg fun h => hm (Fin.ext h.symm)
       rw [e, Complex.ofReal_zero, zero_mul]
     · exact fun h => absurd (mem_univ _) h
-  have good : ∀ᵐ ω ∂S.m, ω ∈ S.good ∧ ∀ z ∈ D, Memℓp (S.geo.pulled ω z) 2 :=
+  have good : ∀ᵐ om ∂S.m, om ∈ S.good ∧ ∀ z ∈ D, Memℓp (S.geo.pulled om z) 2 :=
     S.ae_good.and ((ae_ball_iff hDc).2 hDm)
-  have Jb : ∀ᵐ ω ∂ν, ∀ x : Tup S.R (S.k + 2), S.c₁.J (b ω) (S.k + 1) x.1 =
-      er ω x + cdelta (ext0 S.R (uu ω)) x.1 := by
-    filter_upwards [ae_restrict_of_ae good] with ω hω x
-    have e1 : S.c₁.integrals (b ω) (S.k + 1) x.1 = S.c₁.integrals A (S.k + 1) x.1 +
-        ∑ t : T, (-fc t ω) • S.c₁.integrals (S.pw (z' t) ω) (S.k + 1) x.1 := by
+  have Jb : ∀ᵐ om ∂ν, ∀ x : Tup S.R (S.k + 2), S.c₁.J (b om) (S.k + 1) x.1 =
+      er om x + cdelta (ext0 S.R (uu om)) x.1 := by
+    filter_upwards [ae_restrict_of_ae good] with om hω x
+    have e1 : S.c₁.integrals (b om) (S.k + 1) x.1 = S.c₁.integrals A (S.k + 1) x.1 +
+        ∑ t : T, (-fc t om) • S.c₁.integrals (S.pw (z' t) om) (S.k + 1) x.1 := by
       simp only [hb]
       rw [S.c₁.integrals_add _ _ As (Smooth.sum _ fun t _ => (S.smooth_pw _ _).smul _),
         S.c₁.integrals_sum _ _ _ _ fun t => S.smooth_pw _ _]
-    have e2 : S.c₁.J (b ω) (S.k + 1) x.1 = ξ x - ∑ t : T, (fc t ω : ℂ) *
-        S.geo.pulled ω (z' t) x := by
+    have e2 : S.c₁.J (b om) (S.k + 1) x.1 = ξ x - ∑ t : T, (fc t om : ℂ) *
+        S.geo.pulled om (z' t) x := by
       unfold Cover.J
       rw [e1, mul_add, mul_sum, ξv]
       unfold Cover.J
@@ -607,47 +607,47 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
       rw [S.pulled_eq, Θ_eq, Complex.real_smul]
       push_cast
       ring
-    have e3 : ∑ j : Fin (enm (σ ω)).2.1, Q ((enm (σ ω)).2.2 j).1 *
-        S.geo.pulled ω ((enm (σ ω)).2.2 j).2.1 x =
-        (∑ j : Fin (enm (σ ω)).2.1,
-          Q ((enm (σ ω)).2.2 j).1 • S.geo.Th ω ((enm (σ ω)).2.2 j).2.1 :
+    have e3 : ∑ j : Fin (enm (σ om)).2.1, Q ((enm (σ om)).2.2 j).1 *
+        S.geo.pulled om ((enm (σ om)).2.2 j).2.1 x =
+        (∑ j : Fin (enm (σ om)).2.1,
+          Q ((enm (σ om)).2.2 j).1 • S.geo.Th om ((enm (σ om)).2.2 j).2.1 :
             L2 (Tup S.R (S.k + 2))) x := by
       rw [lp.coeFn_sum, Finset.sum_apply]
       refine sum_congr rfl fun j _ => ?_
       rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
-        S.geo.Th_apply (hω.2 _ ((enm (σ ω)).2.2 j).2.2)]
-    have e4 : cdelta (ext0 S.R (uu ω)) x.1 = dop S.R (S.k + 1) (uu ω) x :=
-      (dop_cdelta S.R S.k (uu ω) x).symm
+        S.geo.Th_apply (hω.2 _ ((enm (σ om)).2.2 j).2.2)]
+    have e4 : cdelta (ext0 S.R (uu om)) x.1 = dop S.R (S.k + 1) (uu om) x :=
+      (dop_cdelta S.R S.k (uu om) x).symm
     rw [e2, pulled_sum, e3, e4]
-    have e5 : er ω = ξ - (dop S.R (S.k + 1) (uu ω) + ∑ j : Fin (enm (σ ω)).2.1,
-        Q ((enm (σ ω)).2.2 j).1 • S.geo.Th ω ((enm (σ ω)).2.2 j).2.1) := rfl
+    have e5 : er om = ξ - (dop S.R (S.k + 1) (uu om) + ∑ j : Fin (enm (σ om)).2.1,
+        Q ((enm (σ om)).2.2 j).1 • S.geo.Th om ((enm (σ om)).2.2 j).2.1) := rfl
     rw [e5, lp.coeFn_sub, Pi.sub_apply, lp.coeFn_add, Pi.add_apply]
     ring
   -- the homotopy
   set κ : ℝ := sgn S.k * isgn (S.k + 1) with hκ
   have κ1 : |κ| = 1 := by rw [hκ, abs_mul, abs_sgn, abs_isgn, one_mul]
-  set We : Ω → Field (V K n) (S.k + 1) := fun ω =>
-    S.c₁.whit (S.k + 1) (ext0 S.R (er ω)) (S.k + 1) with hWe
-  set W1' : Ω → Field (V K n) (S.k + 1) := fun ω =>
-    S.c₁.whit (S.k + 1) (S.c₁.integrals (b ω) (S.k + 1)) (S.k + 1) with hW1
-  set W2 : Ω → Field (V K n) (S.k + 1) := fun ω =>
-    S.c₁.whit (S.k + 1) (cdelta (ext0 S.R (uu ω))) (S.k + 1) with hW2
-  set h : Ω → Field (V K n) S.k := fun ω y =>
-    S.c₁.homo (S.k + 1) (b ω) S.k y - κ • S.c₁.whit S.k (ext0 S.R (uu ω)) S.k y with hh
-  set dh : Ω → Field (V K n) (S.k + 1) := fun ω y =>
-    b ω (S.k + 1) y + sgn S.k • W1' ω y - κ • W2 ω y with hdh
-  have hs : ∀ ω, ContDiff ℝ ∞ (h ω) := fun ω =>
-    (S.c₁.contDiff_homo (S.k + 1) (bs ω) S.k).sub
+  set We : Ω → Field (V K n) (S.k + 1) := fun om =>
+    S.c₁.whit (S.k + 1) (ext0 S.R (er om)) (S.k + 1) with hWe
+  set W1' : Ω → Field (V K n) (S.k + 1) := fun om =>
+    S.c₁.whit (S.k + 1) (S.c₁.integrals (b om) (S.k + 1)) (S.k + 1) with hW1
+  set W2 : Ω → Field (V K n) (S.k + 1) := fun om =>
+    S.c₁.whit (S.k + 1) (cdelta (ext0 S.R (uu om))) (S.k + 1) with hW2
+  set h : Ω → Field (V K n) S.k := fun om y =>
+    S.c₁.homo (S.k + 1) (b om) S.k y - κ • S.c₁.whit S.k (ext0 S.R (uu om)) S.k y with hh
+  set dh : Ω → Field (V K n) (S.k + 1) := fun om y =>
+    b om (S.k + 1) y + sgn S.k • W1' om y - κ • W2 om y with hdh
+  have hs : ∀ om, ContDiff ℝ ∞ (h om) := fun om =>
+    (S.c₁.contDiff_homo (S.k + 1) (bs om) S.k).sub
       ((S.c₁.smooth_whit S.k _ S.k).const_smul κ)
-  have dhe : ∀ ω y, extDeriv (h ω) y = dh ω y := by
-    intro ω y
-    have h1 : extDeriv (S.c₁.homo (S.k + 1) (b ω) S.k) y =
-        b ω (S.k + 1) y + sgn S.k • W1' ω y := S.c₁.global_homotopy (bs ω) (bD ω) S.k y
-    have h2 : extDeriv (S.c₁.whit S.k (ext0 S.R (uu ω)) S.k) y = W2 ω y :=
-      congrFun (congrFun (S.c₁.D_whit S.k (ext0 S.R (uu ω))) (S.k + 1)) y
-    have d1 : DifferentiableAt ℝ (S.c₁.homo (S.k + 1) (b ω) S.k) y :=
-      (S.c₁.contDiff_homo (S.k + 1) (bs ω) S.k).differentiable (by simp) y
-    have d2 : DifferentiableAt ℝ (S.c₁.whit S.k (ext0 S.R (uu ω)) S.k) y :=
+  have dhe : ∀ om y, extDeriv (h om) y = dh om y := by
+    intro om y
+    have h1 : extDeriv (S.c₁.homo (S.k + 1) (b om) S.k) y =
+        b om (S.k + 1) y + sgn S.k • W1' om y := S.c₁.global_homotopy (bs om) (bD om) S.k y
+    have h2 : extDeriv (S.c₁.whit S.k (ext0 S.R (uu om)) S.k) y = W2 om y :=
+      congrFun (congrFun (S.c₁.D_whit S.k (ext0 S.R (uu om))) (S.k + 1)) y
+    have d1 : DifferentiableAt ℝ (S.c₁.homo (S.k + 1) (b om) S.k) y :=
+      (S.c₁.contDiff_homo (S.k + 1) (bs om) S.k).differentiable (by simp) y
+    have d2 : DifferentiableAt ℝ (S.c₁.whit S.k (ext0 S.R (uu om)) S.k) y :=
       (S.c₁.smooth_whit S.k _ S.k).differentiable (by simp) y
     simp only [hdh]
     rw [← h1, ← h2]
@@ -656,25 +656,25 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     change alternatizeUncurryFinCLM ℝ (V K n) ℂ _ = _
     rw [map_sub, map_smul]
     rfl
-  have dhW : ∀ᵐ ω ∂ν, ∀ y, dh ω y = b ω (S.k + 1) y + κ • We ω y := by
-    filter_upwards [Jb] with ω hω y
-    have e : W1' ω = fun w => isgn (S.k + 1) • (W2 ω w + We ω w) := by
+  have dhW : ∀ᵐ om ∂ν, ∀ y, dh om y = b om (S.k + 1) y + κ • We om y := by
+    filter_upwards [Jb] with om hω y
+    have e : W1' om = fun w => isgn (S.k + 1) • (W2 om w + We om w) := by
       set d : (Fin (S.k + 2) → Side S.Γ S.i) → ℂ := fun x =>
-        S.c₁.integrals (b ω) (S.k + 1) x - (isgn (S.k + 1) : ℂ) *
-          (cdelta (ext0 S.R (uu ω)) x + ext0 S.R (er ω) x) with hd
+        S.c₁.integrals (b om) (S.k + 1) x - (isgn (S.k + 1) : ℂ) *
+          (cdelta (ext0 S.R (uu om)) x + ext0 S.R (er om) x) with hd
       have d0 : S.c₁.whit (S.k + 1) d = 0 := by
         refine whit_vanish S.c₁ _ _ fun x hx => ?_
         have hR := S.rips_nerve hx
         have h1 := hω ⟨x, hR⟩
-        have h2 : ext0 S.R (er ω) x = er ω ⟨x, hR⟩ := ext0_val S.R (er ω) ⟨x, hR⟩
+        have h2 : ext0 S.R (er om) x = er om ⟨x, hR⟩ := ext0_val S.R (er om) ⟨x, hR⟩
         simp only [hd]
         rw [h2, add_comm (cdelta _ x), ← h1]
         unfold Cover.J
         rw [← mul_assoc, isgn_mul_self, one_mul, sub_self]
       have h3 := S.c₁.whit_sum (S.k + 1) (univ : Finset (Fin 3))
         ![isgn (S.k + 1), isgn (S.k + 1), 1]
-        ![cdelta (ext0 S.R (uu ω)), ext0 S.R (er ω), d]
-        (S.c₁.integrals (b ω) (S.k + 1)) (fun x => by
+        ![cdelta (ext0 S.R (uu om)), ext0 S.R (er om), d]
+        (S.c₁.integrals (b om) (S.k + 1)) (fun x => by
           simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
             Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons, hd, Complex.ofReal_one]
           ring)
@@ -702,25 +702,25 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     obtain ⟨j, hj⟩ := he' g
     filter_upwards [eventually_gt_atTop j] with m hm
     exact mem_image.2 ⟨j, mem_range.2 hm, hj⟩
-  set η : ℕ → Ω → Field (V K n) S.k := fun m ω y => bump S.c (Tn m) y • h ω y with hη
-  have ηs : ∀ m ω, ContDiff ℝ ∞ (η m ω) := fun m ω => (contDiff_bump (Tn m)).smul (hs ω)
+  set η : ℕ → Ω → Field (V K n) S.k := fun m om y => bump S.c (Tn m) y • h om y with hη
+  have ηs : ∀ m om, ContDiff ℝ ∞ (η m om) := fun m om => (contDiff_bump (Tn m)).smul (hs om)
   set comp : ∀ {j : ℕ}, Field (V K n) j → V K n → (V K n [⋀^Fin j]→L[ℝ] ℂ) := fun {j} w y =>
     (w y).compContinuousLinearMap ((S.𝓗.L y).symm : V K n →L[ℝ] V K n) with hcomp
-  set Zf : ℕ → Ω → Field (V K n) (S.k + 1) := fun m ω y =>
-    alternatizeUncurryFin ((fderiv ℝ (bump S.c (Tn m)) y).smulRight (h ω y)) with hZf
-  have dη : ∀ m ω y, extDeriv (η m ω) y = Zf m ω y + bump S.c (Tn m) y • dh ω y := by
-    intro m ω y
+  set Zf : ℕ → Ω → Field (V K n) (S.k + 1) := fun m om y =>
+    alternatizeUncurryFin ((fderiv ℝ (bump S.c (Tn m)) y).smulRight (h om y)) with hZf
+  have dη : ∀ m om y, extDeriv (η m om) y = Zf m om y + bump S.c (Tn m) y • dh om y := by
+    intro m om y
     have d1 : DifferentiableAt ℝ (bump S.c (Tn m)) y :=
       (contDiff_bump (Tn m)).differentiable (by simp) y
-    have d2 : DifferentiableAt ℝ (h ω) y := (hs ω).differentiable (by simp) y
-    have e : fderiv ℝ (η m ω) y = bump S.c (Tn m) y • fderiv ℝ (h ω) y +
-        (fderiv ℝ (bump S.c (Tn m)) y).smulRight (h ω y) := fderiv_fun_smul d1 d2
+    have d2 : DifferentiableAt ℝ (h om) y := (hs om).differentiable (by simp) y
+    have e : fderiv ℝ (η m om) y = bump S.c (Tn m) y • fderiv ℝ (h om) y +
+        (fderiv ℝ (bump S.c (Tn m)) y).smulRight (h om y) := fderiv_fun_smul d1 d2
     rw [← dhe]
-    change alternatizeUncurryFinCLM ℝ (V K n) ℂ (fderiv ℝ (η m ω) y) = _
+    change alternatizeUncurryFinCLM ℝ (V K n) ℂ (fderiv ℝ (η m om) y) = _
     rw [e, map_add, map_smul, add_comm]
     rfl
-  set r : ℕ → Ω → V K n → (V K n [⋀^Fin (S.k + 1)]→L[ℝ] ℂ) := fun m ω y =>
-    comp (b ω (S.k + 1)) y - comp (extDeriv (η m ω)) y with hr
+  set r : ℕ → Ω → V K n → (V K n [⋀^Fin (S.k + 1)]→L[ℝ] ℂ) := fun m om y =>
+    comp (b om (S.k + 1)) y - comp (extDeriv (η m om)) y with hr
   -- joint measurability
   have sm : ∀ {j : ℕ} (w : Ω → Field (V K n) j),
       (StronglyMeasurable fun p : Ω × V K n => w p.1 p.2) →
@@ -728,27 +728,27 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     intro j w hw
     exact (continuous_formComp j).comp_stronglyMeasurable
       (hw.prodMk ((continuous_symm S.𝓗.L_cont).comp continuous_snd).stronglyMeasurable)
-  have homoj : JMeas fun ω => S.c₁.homo (S.k + 1) (b ω) := jMeas_homo S.c₁ _ bs bj
-  have wuj : JMeas fun ω => S.c₁.whit S.k (ext0 S.R (uu ω)) := jMeas_whit S.c₁ _ uum
-  have wej : JMeas fun ω => S.c₁.whit (S.k + 1) (ext0 S.R (er ω)) := jMeas_whit S.c₁ _ erm
-  have w1j : JMeas fun ω => S.c₁.whit (S.k + 1) (S.c₁.integrals (b ω) (S.k + 1)) := by
+  have homoj : JMeas fun om => S.c₁.homo (S.k + 1) (b om) := jMeas_homo S.c₁ _ bs bj
+  have wuj : JMeas fun om => S.c₁.whit S.k (ext0 S.R (uu om)) := jMeas_whit S.c₁ _ uum
+  have wej : JMeas fun om => S.c₁.whit (S.k + 1) (ext0 S.R (er om)) := jMeas_whit S.c₁ _ erm
+  have w1j : JMeas fun om => S.c₁.whit (S.k + 1) (S.c₁.integrals (b om) (S.k + 1)) := by
     refine jMeas_whit S.c₁ _ fun x => ?_
-    have e : (fun ω => S.c₁.integrals (b ω) (S.k + 1) x) = fun ω =>
+    have e : (fun om => S.c₁.integrals (b om) (S.k + 1) x) = fun om =>
         S.c₁.integrals A (S.k + 1) x +
-          ∑ t : T, (-fc t ω) • S.c₁.integrals (S.pw (z' t) ω) (S.k + 1) x := by
-      funext ω
+          ∑ t : T, (-fc t om) • S.c₁.integrals (S.pw (z' t) om) (S.k + 1) x := by
+      funext om
       simp only [hb]
       rw [S.c₁.integrals_add _ _ As (Smooth.sum _ fun t _ => (S.smooth_pw _ _).smul _),
         S.c₁.integrals_sum _ _ _ _ fun t => S.smooth_pw _ _]
     rw [e]
     refine measurable_const.add (Finset.measurable_fun_sum _ fun t _ => (fcm t).neg.smul ?_)
-    have e2 : (fun ω => S.c₁.integrals (S.pw (z' t) ω) (S.k + 1) x) = fun ω =>
-        (isgn (S.k + 1) : ℂ) * S.Θ ω (ext0 (nerve S.c₂) (z' t)) x := by
-      funext ω
+    have e2 : (fun om => S.c₁.integrals (S.pw (z' t) om) (S.k + 1) x) = fun om =>
+        (isgn (S.k + 1) : ℂ) * S.Θ om (ext0 (nerve S.c₂) (z' t)) x := by
+      funext om
       rw [Θ_eq, ← mul_assoc, isgn_mul_self, one_mul]
     rw [e2]
     exact measurable_const.mul (S.measurable_Θ _ _)
-  have w2j : JMeas fun ω => S.c₁.whit (S.k + 1) (cdelta (ext0 S.R (uu ω))) := by
+  have w2j : JMeas fun om => S.c₁.whit (S.k + 1) (cdelta (ext0 S.R (uu om))) := by
     refine jMeas_whit S.c₁ _ fun x => ?_
     exact Finset.measurable_fun_sum _ fun j _ => measurable_const.mul (uum _)
   have hj : StronglyMeasurable fun p : Ω × V K n => h p.1 p.2 :=
@@ -774,20 +774,20 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     exact (Zj m).add ((((contDiff_bump (c := S.c) (Tn m)).continuous.comp
       continuous_snd).stronglyMeasurable).smul dhj)
   have rj : ∀ m, StronglyMeasurable fun p : Ω × V K n => r m p.1 p.2 := fun m =>
-    (sm (fun ω => b ω (S.k + 1)) (bj _)).sub (sm (fun ω => extDeriv (η m ω)) (dηj m))
+    (sm (fun om => b om (S.k + 1)) (bj _)).sub (sm (fun om => extDeriv (η m om)) (dηj m))
   -- the dominating function
-  set G : Ω → V K n → ℝ≥0 := fun ω y =>
-    ‖comp (b ω (S.k + 1)) y‖₊ + ‖comp (We ω) y‖₊ +
-      Real.toNNReal ((S.k + 1) * C4) * ‖comp (S.c₁.homo (S.k + 1) (b ω) S.k) y‖₊ +
+  set G : Ω → V K n → ℝ≥0 := fun om y =>
+    ‖comp (b om (S.k + 1)) y‖₊ + ‖comp (We om) y‖₊ +
+      Real.toNNReal ((S.k + 1) * C4) * ‖comp (S.c₁.homo (S.k + 1) (b om) S.k) y‖₊ +
       Real.toNNReal ((S.k + 1) * C4) *
-        ‖comp (S.c₁.whit S.k (ext0 S.R (uu ω)) S.k) y‖₊ with hG
-  have bound : ∀ m, ∀ᵐ ω ∂ν, ∀ y, ‖r m ω y‖₊ ≤ G ω y := by
+        ‖comp (S.c₁.whit S.k (ext0 S.R (uu om)) S.k) y‖₊ with hG
+  have bound : ∀ m, ∀ᵐ om ∂ν, ∀ y, ‖r m om y‖₊ ≤ G om y := by
     intro m
-    filter_upwards [dhW] with ω hω y
-    set Z := (Zf m ω y).compContinuousLinearMap
+    filter_upwards [dhW] with om hω y
+    set Z := (Zf m om y).compContinuousLinearMap
       ((S.𝓗.L y).symm : V K n →L[ℝ] V K n) with hZ
-    have e : r m ω y = (1 - bump S.c (Tn m) y) • comp (b ω (S.k + 1)) y -
-        (bump S.c (Tn m) y * κ) • comp (We ω) y - Z := by
+    have e : r m om y = (1 - bump S.c (Tn m) y) • comp (b om (S.k + 1)) y -
+        (bump S.c (Tn m) y * κ) • comp (We om) y - Z := by
       simp only [hr, hcomp, hZ]
       rw [dη, hω]
       ext v
@@ -795,20 +795,20 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
         ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply, sub_smul,
         one_smul, smul_add, mul_smul]
       abel
-    have hh1 : ‖comp (h ω) y‖ ≤ ‖comp (S.c₁.homo (S.k + 1) (b ω) S.k) y‖ +
-        ‖comp (S.c₁.whit S.k (ext0 S.R (uu ω)) S.k) y‖ := by
-      have e : comp (h ω) y = comp (S.c₁.homo (S.k + 1) (b ω) S.k) y -
-          κ • comp (S.c₁.whit S.k (ext0 S.R (uu ω)) S.k) y := by
+    have hh1 : ‖comp (h om) y‖ ≤ ‖comp (S.c₁.homo (S.k + 1) (b om) S.k) y‖ +
+        ‖comp (S.c₁.whit S.k (ext0 S.R (uu om)) S.k) y‖ := by
+      have e : comp (h om) y = comp (S.c₁.homo (S.k + 1) (b om) S.k) y -
+          κ • comp (S.c₁.whit S.k (ext0 S.R (uu om)) S.k) y := by
         ext v
         rfl
       rw [e]
       refine (norm_sub_le _ _).trans_eq ?_
       rw [norm_smul, Real.norm_eq_abs, κ1, one_mul]
-    have hZle : ‖Z‖ ≤ (S.k + 1) * C4 * ‖comp (h ω) y‖ := by
+    have hZle : ‖Z‖ ≤ (S.k + 1) * C4 * ‖comp (h om) y‖ := by
       have e : Z = alternatizeUncurryFin (((fderiv ℝ (bump S.c (Tn m)) y).comp
-          ((S.𝓗.L y).symm : V K n →L[ℝ] V K n)).smulRight (comp (h ω) y)) := by
+          ((S.𝓗.L y).symm : V K n →L[ℝ] V K n)).smulRight (comp (h om) y)) := by
         ext v
-        change alternatizeUncurryFin ((fderiv ℝ (bump S.c (Tn m)) y).smulRight (h ω y))
+        change alternatizeUncurryFin ((fderiv ℝ (bump S.c (Tn m)) y).smulRight (h om y))
           (fun j => (S.𝓗.L y).symm (v j)) = _
         rw [alternatizeUncurryFin_apply, alternatizeUncurryFin_apply]
         rfl
@@ -818,11 +818,11 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
         (norm_nonneg _)) (by positivity)
     have b0 := bump_nonneg (c := S.c) (Tn m) y
     have b1 := bump_le_one (c := S.c) (Tn m) y
-    have t1 : ‖(1 - bump S.c (Tn m) y) • comp (b ω (S.k + 1)) y‖ ≤
-        ‖comp (b ω (S.k + 1)) y‖ := by
+    have t1 : ‖(1 - bump S.c (Tn m) y) • comp (b om (S.k + 1)) y‖ ≤
+        ‖comp (b om (S.k + 1)) y‖ := by
       rw [norm_smul, Real.norm_of_nonneg (by linarith)]
       exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
-    have t2 : ‖(bump S.c (Tn m) y * κ) • comp (We ω) y‖ ≤ ‖comp (We ω) y‖ := by
+    have t2 : ‖(bump S.c (Tn m) y * κ) • comp (We om) y‖ ≤ ‖comp (We om) y‖ := by
       rw [norm_smul, Real.norm_eq_abs, abs_mul, κ1, mul_one, abs_of_nonneg b0]
       exact mul_le_of_le_one_left (norm_nonneg _) b1
     have c0 : (0 : ℝ) ≤ (S.k + 1) * C4 := mul_nonneg (by positivity) hC4
@@ -842,17 +842,17 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
   have fdV : IsFundamentalDomain S.Γ P.D μV :=
     Dim.isFundamentalDomain_of_ae μV P.measurable (ae_of_all _ P.unique)
   have prod_le : ∀ (f : Ω × V K n → ℝ≥0∞), Measurable f → ∀ Cf : ℝ≥0∞,
-      (∀ y ∈ D', ∫⁻ ω, ∑' g : S.Γ, f (ω, g • y) ∂ν ≤ Cf) →
+      (∀ y ∈ D', ∫⁻ om, ∑' g : S.Γ, f (om, g • y) ∂ν ≤ Cf) →
       ∫⁻ p, f p ∂(ν.prod μV) ≤ Cf * vD := by
     intro f hf Cf hb
     rw [lintegral_prod_symm f hf.aemeasurable,
-      fdV.lintegral_eq_tsum'' fun y => ∫⁻ ω, f (ω, y) ∂ν]
-    have mg : ∀ g : S.Γ, Measurable fun y => ∫⁻ ω, f (ω, g • y) ∂ν := fun g =>
+      fdV.lintegral_eq_tsum'' fun y => ∫⁻ om, f (om, y) ∂ν]
+    have mg : ∀ g : S.Γ, Measurable fun y => ∫⁻ om, f (om, g • y) ∂ν := fun g =>
       (hf.lintegral_prod_left').comp (measurable_const_smul g)
     rw [← lintegral_tsum fun g => (mg g).aemeasurable]
-    have h1 : ∀ y ∈ P.D, ∑' g : S.Γ, ∫⁻ ω, f (ω, g • y) ∂ν ≤ Cf := by
+    have h1 : ∀ y ∈ P.D, ∑' g : S.Γ, ∫⁻ om, f (om, g • y) ∂ν ≤ Cf := by
       intro y hy
-      have mf : ∀ g : S.Γ, Measurable fun ω => f (ω, g • y) := fun g =>
+      have mf : ∀ g : S.Γ, Measurable fun om => f (om, g • y) := fun g =>
         hf.comp (measurable_id.prodMk measurable_const)
       rw [← lintegral_tsum fun g => (mf g).aemeasurable]
       exact hb y (subset_closure hy)
@@ -862,12 +862,12 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
   -- the four bounds
   have compm : ∀ {j : ℕ} (w : Ω → Field (V K n) j),
       (StronglyMeasurable fun p : Ω × V K n => w p.1 p.2) →
-      ∀ y : V K n, Measurable fun ω => ‖comp (w ω) y‖₊ := by
+      ∀ y : V K n, Measurable fun om => ‖comp (w om) y‖₊ := by
     intro j w hw y
     exact ((sm w hw).comp_measurable
       (measurable_id.prodMk measurable_const)).nnnorm
   have bbound : ∀ B : Set (V K n), IsCompact B → ∃ C : ℝ≥0, ∀ w ∈ B,
-      ∫⁻ ω, ∑' g : S.Γ, (‖comp (b ω (S.k + 1)) (g • w)‖₊ : ℝ≥0∞) ^ 2 ∂ν ≤ C := by
+      ∫⁻ om, ∑' g : S.Γ, (‖comp (b om (S.k + 1)) (g • w)‖₊ : ℝ≥0∞) ^ 2 ∂ν ≤ C := by
     intro B hB
     obtain ⟨s, hs, hsa⟩ := hdec B hB
     choose Cp hCp using fun t : T => S.pull_bound P (z' t)
@@ -888,17 +888,17 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
         exact ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.coe_ne_top) ENNReal.coe_ne_top
     refine ⟨tot.toNNReal, fun w hw => ?_⟩
     rw [ENNReal.coe_toNNReal tottop]
-    set q : Option T → Ω → S.Γ → ℝ≥0 := fun o ω g => Option.elim o ‖comp a (g • w)‖₊
-      (fun t => ‖co t‖₊ * ‖comp (S.pw (z' t) ω (S.k + 1)) (g • w)‖₊) with hq
-    refine lint_sq_le ν _ q (fun o g => ?_) (ae_of_all _ fun ω g => ?_) Cq fun o => ?_
+    set q : Option T → Ω → S.Γ → ℝ≥0 := fun o om g => Option.elim o ‖comp a (g • w)‖₊
+      (fun t => ‖co t‖₊ * ‖comp (S.pw (z' t) om (S.k + 1)) (g • w)‖₊) with hq
+    refine lint_sq_le ν _ q (fun o g => ?_) (ae_of_all _ fun om g => ?_) Cq fun o => ?_
     · cases o with
       | none => exact measurable_const
       | some t =>
-        exact measurable_const.mul (compm (fun ω => S.pw (z' t) ω (S.k + 1))
+        exact measurable_const.mul (compm (fun om => S.pw (z' t) om (S.k + 1))
           (S.jMeas_pw _ _) _)
     · rw [Fintype.sum_option]
-      have e : comp (b ω (S.k + 1)) (g • w) = comp a (g • w) +
-          ∑ t : T, (-fc t ω) • comp (S.pw (z' t) ω (S.k + 1)) (g • w) := by
+      have e : comp (b om (S.k + 1)) (g • w) = comp a (g • w) +
+          ∑ t : T, (-fc t om) • comp (S.pw (z' t) om (S.k + 1)) (g • w) := by
         ext v
         simp only [hcomp, compContinuousLinearMap_apply, ContinuousAlternatingMap.add_apply,
           ContinuousAlternatingMap.sum_apply, ContinuousAlternatingMap.smul_apply, bk]
@@ -908,7 +908,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
       rw [nnnorm_smul, nnnorm_neg]
       refine mul_le_mul_left ?_ _
       rw [← NNReal.coe_le_coe, coe_nnnorm, coe_nnnorm, Real.norm_eq_abs, Real.norm_eq_abs]
-      exact fcb t ω
+      exact fcb t om
     · cases o with
       | none =>
         have h1 : ∑' g : S.Γ, (‖comp a (g • w)‖₊ : ℝ≥0∞) ^ 2 ≤ SA := by
@@ -924,14 +924,14 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
         rw [lintegral_const]
         exact le_rfl
       | some t =>
-        have e : ∀ ω, ∑' g : S.Γ, (q (some t) ω g : ℝ≥0∞) ^ 2 = (‖co t‖₊ : ℝ≥0∞) ^ 2 *
+        have e : ∀ om, ∑' g : S.Γ, (q (some t) om g : ℝ≥0∞) ^ 2 = (‖co t‖₊ : ℝ≥0∞) ^ 2 *
             ∑' g : Side S.Γ S.i,
-              ‖(latticeFrame S.h𝓗 S.c).nz (S.pw (z' t) ω) (S.k + 1) (g • w)‖ₑ ^ 2 := by
-          intro ω
+              ‖(latticeFrame S.h𝓗 S.c).nz (S.pw (z' t) om) (S.k + 1) (g • w)‖ₑ ^ 2 := by
+          intro om
           rw [← ENNReal.tsum_mul_left]
           exact tsum_congr fun g => by
-            rw [show q (some t) ω g = ‖co t‖₊ *
-              ‖comp (S.pw (z' t) ω (S.k + 1)) (g • w)‖₊ from rfl, ENNReal.coe_mul, mul_pow]
+            rw [show q (some t) om g = ‖co t‖₊ *
+              ‖comp (S.pw (z' t) om (S.k + 1)) (g • w)‖₊ from rfl, ENNReal.coe_mul, mul_pow]
             rfl
         rw [lintegral_congr e, lintegral_const_mul' _ _
           (ENNReal.pow_ne_top ENNReal.coe_ne_top)]
@@ -941,42 +941,42 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
   obtain ⟨Cb', hCb'⟩ := bbound D' D'c
   obtain ⟨Cu, hCu⟩ := whit_sq_sum S.Fr S.R S.k D'c
   set Um : ℝ := ∑ j ∈ range (M + 1), ‖U (enm j).1‖ with hUm
-  have uub : ∀ ω, ‖uu ω‖ ≤ Um := fun ω =>
+  have uub : ∀ om, ‖uu om‖ ≤ Um := fun om =>
     Finset.single_le_sum (f := fun j => ‖U (enm j).1‖) (fun _ _ => norm_nonneg _)
-      (mem_range.2 (Nat.lt_succ_of_le (σM ω)))
-  have homob : ∀ y ∈ D', ∫⁻ ω, ∑' g : S.Γ,
-      (‖comp (S.c₁.homo (S.k + 1) (b ω) S.k) (g • y)‖₊ : ℝ≥0∞) ^ 2 ∂ν ≤ Ch * Cb := by
+      (mem_range.2 (Nat.lt_succ_of_le (σM om)))
+  have homob : ∀ y ∈ D', ∫⁻ om, ∑' g : S.Γ,
+      (‖comp (S.c₁.homo (S.k + 1) (b om) S.k) (g • y)‖₊ : ℝ≥0∞) ^ 2 ∂ν ≤ Ch * Cb := by
     intro y hy
     exact hCh ν b bs bm Cb (fun w hw => hCb w hw) y hy
-  have wub : ∀ y ∈ D', ∫⁻ ω, ∑' g : S.Γ,
-      (‖comp (S.c₁.whit S.k (ext0 S.R (uu ω)) S.k) (g • y)‖₊ : ℝ≥0∞) ^ 2 ∂ν ≤
+  have wub : ∀ y ∈ D', ∫⁻ om, ∑' g : S.Γ,
+      (‖comp (S.c₁.whit S.k (ext0 S.R (uu om)) S.k) (g • y)‖₊ : ℝ≥0∞) ^ 2 ∂ν ≤
       Cu * ENNReal.ofReal (Um ^ 2) * ν Set.univ := by
     intro y hy
     refine (lintegral_mono (g := fun _ => (Cu : ℝ≥0∞) * ENNReal.ofReal (Um ^ 2))
-      fun ω => ?_).trans_eq (lintegral_const _)
-    exact (hCu (uu ω) y hy).trans (mul_le_mul_right (ENNReal.ofReal_le_ofReal
-      (pow_le_pow_left₀ (norm_nonneg _) (uub ω) 2)) _)
+      fun om => ?_).trans_eq (lintegral_const _)
+    exact (hCu (uu om) y hy).trans (mul_le_mul_right (ENNReal.ofReal_le_ofReal
+      (pow_le_pow_left₀ (norm_nonneg _) (uub om) 2)) _)
   -- the error term
-  have erb : ∀ᵐ ω ∂ν, ENNReal.ofReal (‖er ω‖ ^ 2) ≤ ENNReal.ofReal (δ ^ 2) +
-      {ω | M < N ω}.indicator (fun _ => ENNReal.ofReal (‖ξ‖ ^ 2)) ω := by
-    filter_upwards [σsel, ae_restrict_of_ae close] with ω h1 h2
-    have e : er ω = val ω (sel ω) := by
+  have erb : ∀ᵐ om ∂ν, ENNReal.ofReal (‖er om‖ ^ 2) ≤ ENNReal.ofReal (δ ^ 2) +
+      {om | M < N om}.indicator (fun _ => ENNReal.ofReal (‖ξ‖ ^ 2)) om := by
+    filter_upwards [σsel, ae_restrict_of_ae close] with om h1 h2
+    have e : er om = val om (sel om) := by
       simp only [her, h1]
-    by_cases h : N ω ≤ M
-    · have e2 : sel ω = N ω := if_pos h
-      have h3 : ‖val ω (N ω)‖ < δ := by
-        rcases Nat.find_spec (ex ω) with h4 | h4
+    by_cases h : N om ≤ M
+    · have e2 : sel om = N om := if_pos h
+      have h3 : ‖val om (N om)‖ < δ := by
+        rcases Nat.find_spec (ex om) with h4 | h4
         · exact h4
         · obtain ⟨j, hj⟩ := h2 δ δ0
           exact absurd hj (h4 j)
       rw [e, e2]
       exact (ENNReal.ofReal_le_ofReal (pow_le_pow_left₀ (norm_nonneg _) h3.le 2)).trans
         (self_le_add_right _ _)
-    · have e2 : sel ω = 0 := if_neg h
-      have h3 : ω ∈ {ω | M < N ω} := not_le.1 h
+    · have e2 : sel om = 0 := if_neg h
+      have h3 : om ∈ {om | M < N om} := not_le.1 h
       rw [e, e2, val0, Set.indicator_of_mem h3]
       exact self_le_add_left _ _
-  have eri : ∫⁻ ω, ENNReal.ofReal (‖er ω‖ ^ 2) ∂ν ≤
+  have eri : ∫⁻ om, ENNReal.ofReal (‖er om‖ ^ 2) ∂ν ≤
       ENNReal.ofReal (δ ^ 2) * (ν Set.univ + ENNReal.ofReal (‖ξ‖ ^ 2)) := by
     refine (lintegral_mono_ae erb).trans ?_
     rw [lintegral_add_left measurable_const, lintegral_const,
@@ -986,11 +986,11 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     refine mul_le_mul_left ?_ _
     rw [δsq]
     exact hM.le
-  have web : ∀ y ∈ D', ∫⁻ ω, ∑' g : S.Γ, (‖comp (We ω) (g • y)‖₊ : ℝ≥0∞) ^ 2 ∂ν ≤
+  have web : ∀ y ∈ D', ∫⁻ om, ∑' g : S.Γ, (‖comp (We om) (g • y)‖₊ : ℝ≥0∞) ^ 2 ∂ν ≤
       CW * (ENNReal.ofReal (δ ^ 2) * (ν Set.univ + ENNReal.ofReal (‖ξ‖ ^ 2))) := by
     intro y hy
-    refine (lintegral_mono (g := fun ω => (CW : ℝ≥0∞) * ENNReal.ofReal (‖er ω‖ ^ 2))
-      fun ω => hCW (er ω) y hy).trans ?_
+    refine (lintegral_mono (g := fun om => (CW : ℝ≥0∞) * ENNReal.ofReal (‖er om‖ ^ 2))
+      fun om => hCW (er om) y hy).trans ?_
     rw [lintegral_const_mul' _ _ ENNReal.coe_ne_top]
     exact mul_le_mul_right eri _
   -- measurability on the product
@@ -998,10 +998,10 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
       (StronglyMeasurable fun p : Ω × V K n => w p.1 p.2) →
       Measurable fun p : Ω × V K n => ‖comp (w p.1) p.2‖₊ := fun w hw => (sm w hw).nnnorm
   have Gm : Measurable fun p : Ω × V K n => G p.1 p.2 := by
-    refine (((pm (fun ω => b ω (S.k + 1)) (bj _)).add (pm We (wej _))).add
-      (measurable_const.mul (pm (fun ω => S.c₁.homo (S.k + 1) (b ω) S.k) (homoj _)))).add
+    refine (((pm (fun om => b om (S.k + 1)) (bj _)).add (pm We (wej _))).add
+      (measurable_const.mul (pm (fun om => S.c₁.homo (S.k + 1) (b om) S.k) (homoj _)))).add
       (measurable_const.mul
-        (pm (fun ω => S.c₁.whit S.k (ext0 S.R (uu ω)) S.k) (wuj _)))
+        (pm (fun om => S.c₁.whit S.k (ext0 S.R (uu om)) S.k) (wuj _)))
   have Gfin : ∫⁻ p, (G p.1 p.2 : ℝ≥0∞) ^ 2 ∂(ν.prod μV) ≠ ⊤ := by
     set c5 : ℝ≥0 := Real.toNNReal ((S.k + 1) * C4) with hc5
     set Cq : Fin 4 → ℝ≥0∞ := ![(Cb' : ℝ≥0∞),
@@ -1024,29 +1024,29 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
       (ENNReal.sum_ne_top.2 fun o _ => Cqtop o)
     refine ne_top_of_le_ne_top (ENNReal.mul_ne_top tottop vDtop)
       (prod_le _ (Gm.coe_nnreal_ennreal.pow_const 2) tot fun y hy => ?_)
-    set q : Fin 4 → Ω → S.Γ → ℝ≥0 := fun o ω g =>
-      ![‖comp (b ω (S.k + 1)) (g • y)‖₊, ‖comp (We ω) (g • y)‖₊,
-        c5 * ‖comp (S.c₁.homo (S.k + 1) (b ω) S.k) (g • y)‖₊,
-        c5 * ‖comp (S.c₁.whit S.k (ext0 S.R (uu ω)) S.k) (g • y)‖₊] o with hq
+    set q : Fin 4 → Ω → S.Γ → ℝ≥0 := fun o om g =>
+      ![‖comp (b om (S.k + 1)) (g • y)‖₊, ‖comp (We om) (g • y)‖₊,
+        c5 * ‖comp (S.c₁.homo (S.k + 1) (b om) S.k) (g • y)‖₊,
+        c5 * ‖comp (S.c₁.whit S.k (ext0 S.R (uu om)) S.k) (g • y)‖₊] o with hq
     have scale : ∀ (w : Ω → S.Γ → ℝ≥0) (C : ℝ≥0∞),
-        ∫⁻ ω, ∑' g, (w ω g : ℝ≥0∞) ^ 2 ∂ν ≤ C →
-        ∫⁻ ω, ∑' g, ((c5 * w ω g : ℝ≥0) : ℝ≥0∞) ^ 2 ∂ν ≤ (c5 : ℝ≥0∞) ^ 2 * C := by
+        ∫⁻ om, ∑' g, (w om g : ℝ≥0∞) ^ 2 ∂ν ≤ C →
+        ∫⁻ om, ∑' g, ((c5 * w om g : ℝ≥0) : ℝ≥0∞) ^ 2 ∂ν ≤ (c5 : ℝ≥0∞) ^ 2 * C := by
       intro w C hw
-      have e : ∀ ω, ∑' g, ((c5 * w ω g : ℝ≥0) : ℝ≥0∞) ^ 2 =
-          (c5 : ℝ≥0∞) ^ 2 * ∑' g, (w ω g : ℝ≥0∞) ^ 2 := by
-        intro ω
+      have e : ∀ om, ∑' g, ((c5 * w om g : ℝ≥0) : ℝ≥0∞) ^ 2 =
+          (c5 : ℝ≥0∞) ^ 2 * ∑' g, (w om g : ℝ≥0∞) ^ 2 := by
+        intro om
         rw [← ENNReal.tsum_mul_left]
         exact tsum_congr fun g => by rw [ENNReal.coe_mul, mul_pow]
       rw [lintegral_congr e, lintegral_const_mul' _ _ (ENNReal.pow_ne_top ENNReal.coe_ne_top)]
       exact mul_le_mul_right hw _
-    refine lint_sq_le ν _ q (fun o g => ?_) (ae_of_all _ fun ω g => ?_) Cq fun o => ?_
+    refine lint_sq_le ν _ q (fun o g => ?_) (ae_of_all _ fun om g => ?_) Cq fun o => ?_
     · fin_cases o
-      · exact compm (fun ω => b ω (S.k + 1)) (bj _) _
+      · exact compm (fun om => b om (S.k + 1)) (bj _) _
       · exact compm We (wej _) _
       · exact measurable_const.mul
-          (compm (fun ω => S.c₁.homo (S.k + 1) (b ω) S.k) (homoj _) _)
+          (compm (fun om => S.c₁.homo (S.k + 1) (b om) S.k) (homoj _) _)
       · exact measurable_const.mul
-          (compm (fun ω => S.c₁.whit S.k (ext0 S.R (uu ω)) S.k) (wuj _) _)
+          (compm (fun om => S.c₁.whit S.k (ext0 S.R (uu om)) S.k) (wuj _) _)
     · rw [Fin.sum_univ_four]
       exact le_rfl
     · fin_cases o
@@ -1121,19 +1121,19 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
   -- assembly
   set te := (Fintype.equivFin T).symm with hte
   refine ⟨Fintype.card T, fun t => fc (te t), fun t => S.form (z' (te t)), η m,
-    fun t => fcm _, fun t => ⟨_, fcb (te t)⟩, fun t γ hγ ω => ?_, fun t => ?_,
-    fun ω => ηs m ω, fun ω => ?_, ?_, ?_⟩
+    fun t => fcm _, fun t => ⟨_, fcb (te t)⟩, fun t γ hγ om => ?_, fun t => ?_,
+    fun om => ηs m om, fun om => ?_, ?_, ?_⟩
   · have e : γ = inSide S.i (side S.i γ) := inSide_of_side S.i hγ
     rw [e]
-    exact fcinv (te t) (side S.i γ) ω
+    exact fcinv (te t) (side S.i γ) om
   · obtain ⟨B, hB⟩ := S.poincare P (z' (te t))
     exact ⟨S.smooth_W _ _, S.form_closed _ (z'c _), B, hB⟩
   · refine HasCompactSupport.intro (hasCompactSupport_bump (c := S.c) (Tn m)) fun y hy => ?_
-    change bump S.c (Tn m) y • h ω y = 0
+    change bump S.c (Tn m) y • h om y = 0
     rw [image_eq_zero_of_notMem_tsupport hy]
     ext v
     simp
-  · exact (sm (fun ω => extDeriv (η m ω)) (dηj m)).aestronglyMeasurable
+  · exact (sm (fun om => extDeriv (η m om)) (dηj m)).aestronglyMeasurable
   · have e : (fun p : Ω × V K n => normz S.𝓗 a p.2 -
         ∑ t, fc (te t) p.1 • normz S.𝓗 (pull (S.F p.1) (S.form (z' (te t)))) p.2 -
         normz S.𝓗 (extDeriv (η m p.1)) p.2) = fun p => r m p.1 p.2 := by

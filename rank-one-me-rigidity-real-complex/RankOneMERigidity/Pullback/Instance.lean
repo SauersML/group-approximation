@@ -263,32 +263,32 @@ variable {Ω : Type*} [MeasurableSpace Ω] [MulAction G Ω] [MulAction H Ω] [SM
 structure Family (μ : Measure Ω) where
   good : Set Ω
   good_meas : MeasurableSet good
-  good_g : ∀ (g : G) (ω : Ω), g • ω ∈ good ↔ ω ∈ good
-  good_h : ∀ (h : H) (ω : Ω), h • ω ∈ good ↔ ω ∈ good
-  good_ae : ∀ᵐ ω ∂μ, ω ∈ good
+  good_g : ∀ (g : G) (om : Ω), g • om ∈ good ↔ om ∈ good
+  good_h : ∀ (h : H) (om : Ω), h • om ∈ good ↔ om ∈ good
+  good_ae : ∀ᵐ om ∂μ, om ∈ good
   v : Ω → H → G
-  v_meas : ∀ h g, MeasurableSet {ω | v ω h = g}
-  v_g : ∀ (g : G), ∀ ω ∈ good, ∀ h, v (g • ω) h = g * v ω h
-  v_h : ∀ (t : H), ∀ ω ∈ good, ∀ h, v (t • ω) (t * h) = v ω h
-  fib : ∀ ω ∈ good, ∀ g, {h | v ω h = g}.Finite
+  v_meas : ∀ h g, MeasurableSet {om | v om h = g}
+  v_g : ∀ (g : G), ∀ om ∈ good, ∀ h, v (g • om) h = g * v om h
+  v_h : ∀ (t : H), ∀ om ∈ good, ∀ h, v (t • om) (t * h) = v om h
+  fib : ∀ om ∈ good, ∀ g, {h | v om h = g}.Finite
   f : Ω → E → E
-  f_smooth : ∀ ω, ContDiff ℝ ∞ (f ω)
-  f_meas : ∀ z, Measurable fun ω => f ω z
-  f_g : ∀ (g : G), ∀ ω ∈ good, ∀ z, f (g • ω) z = f ω (g⁻¹ • z)
-  f_h : ∀ (t : H), ∀ ω ∈ good, ∀ z, f (t • ω) z = t • f ω z
+  f_smooth : ∀ om, ContDiff ℝ ∞ (f om)
+  f_meas : ∀ z, Measurable fun om => f om z
+  f_g : ∀ (g : G), ∀ om ∈ good, ∀ z, f (g • om) z = f om (g⁻¹ • z)
+  f_h : ∀ (t : H), ∀ om ∈ good, ∀ z, f (t • om) z = t • f om z
 
 theorem htpy_congr {Ω : Type*} [MulAction G Ω] (R : Sc G)
     (fam : Ω → (j : ℕ) → Ch G j →ₗ[ℝ] Ch G j) :
-    ∀ (j : ℕ) (ω ω' : Ω), (∀ g : G, fam (g • ω') = fam (g • ω)) →
-      htpy R fam j ω' = htpy R fam j ω := by
+    ∀ (j : ℕ) (om om' : Ω), (∀ g : G, fam (g • om') = fam (g • om)) →
+      htpy R fam j om' = htpy R fam j om := by
   intro j
   induction j with
   | zero => exact fun _ _ _ => rfl
   | succ j ih =>
-    intro ω ω' h
+    intro om om' h
     refine lhom_ext' fun x => LinearMap.ext_ring ?_
-    change htpy R fam (j + 1) ω' (single x 1) = htpy R fam (j + 1) ω (single x 1)
-    have h' : ∀ g : G, fam (g • (x 0)⁻¹ • ω') = fam (g • (x 0)⁻¹ • ω) := by
+    change htpy R fam (j + 1) om' (single x 1) = htpy R fam (j + 1) om (single x 1)
+    have h' : ∀ g : G, fam (g • (x 0)⁻¹ • om') = fam (g • (x 0)⁻¹ • om) := by
       intro g
       rw [← mul_smul, ← mul_smul]
       exact h _
@@ -300,19 +300,19 @@ namespace Family
 
 variable (𝒜 : Family (G := G) (H := H) (E := E) (Ω := Ω) μ) [DecidableEq H]
 
-/-- The chain map at `ω`. -/
-def θ (ω : Ω) : (n : ℕ) → Ch G n →ₗ[ℝ] Ch H n := theta c c' F (𝒜.f_smooth ω)
+/-- The chain map at `om`. -/
+def θ (om : Ω) : (n : ℕ) → Ch G n →ₗ[ℝ] Ch H n := theta c c' F (𝒜.f_smooth om)
 
-theorem coef_θ (ω : Ω) (m : ℕ) (x : Fin (m + 1) → G) (y : Fin (m + 1) → H) :
-    𝒜.θ (c := c) (c' := c') F ω (m + 1) (single x 1) y = coef c c' (𝒜.f ω) m x y := by
+theorem coef_θ (om : Ω) (m : ℕ) (x : Fin (m + 1) → G) (y : Fin (m + 1) → H) :
+    𝒜.θ (c := c) (c' := c') F om (m + 1) (single x 1) y = coef c c' (𝒜.f om) m x y := by
   rw [θ, theta_single, timg_apply]
 
-theorem θ_g (g : G) {ω : Ω} (hω : ω ∈ 𝒜.good) (n : ℕ) (z : Ch G n) :
-    𝒜.θ (c := c) (c' := c') F (g • ω) n (push (g * ·) n z) = 𝒜.θ (c := c) (c' := c') F ω n z := by
-  have e : (𝒜.θ (c := c) (c' := c') F (g • ω) n).comp (push (g * ·) n) =
-      𝒜.θ (c := c) (c' := c') F ω n := by
+theorem θ_g (g : G) {om : Ω} (hω : om ∈ 𝒜.good) (n : ℕ) (z : Ch G n) :
+    𝒜.θ (c := c) (c' := c') F (g • om) n (push (g * ·) n z) = 𝒜.θ (c := c) (c' := c') F om n z := by
+  have e : (𝒜.θ (c := c) (c' := c') F (g • om) n).comp (push (g * ·) n) =
+      𝒜.θ (c := c) (c' := c') F om n := by
     refine lhom_ext' fun x => LinearMap.ext_ring ?_
-    change 𝒜.θ F (g • ω) n (push (g * ·) n (single x 1)) = 𝒜.θ F ω n (single x 1)
+    change 𝒜.θ F (g • om) n (push (g * ·) n (single x 1)) = 𝒜.θ F om n (single x 1)
     rw [push_single]
     cases n with
     | zero =>
@@ -321,18 +321,18 @@ theorem θ_g (g : G) {ω : Ω} (hω : ω ∈ 𝒜.good) (n : ℕ) (z : Ch G n) :
       rfl
     | succ m =>
       ext y
-      have e : 𝒜.f (g • ω) = 𝒜.f ω ∘ fun w : E => g⁻¹ • w := funext fun w => 𝒜.f_g g ω hω w
+      have e : 𝒜.f (g • om) = 𝒜.f om ∘ fun w : E => g⁻¹ • w := funext fun w => 𝒜.f_g g om hω w
       rw [coef_θ, coef_θ, coef, coef, e]
-      exact congrArg Complex.re (tmap_left c c' (𝒜.f_smooth ω) g m _ x)
+      exact congrArg Complex.re (tmap_left c c' (𝒜.f_smooth om) g m _ x)
   exact LinearMap.congr_fun e z
 
-theorem θ_h (t : H) {ω : Ω} (hω : ω ∈ 𝒜.good) (n : ℕ) (z : Ch G n) :
-    𝒜.θ (c := c) (c' := c') F (t • ω) n z =
-      push (t * ·) n (𝒜.θ (c := c) (c' := c') F ω n z) := by
-  have e : 𝒜.θ (c := c) (c' := c') F (t • ω) n =
-      (push (t * ·) n).comp (𝒜.θ (c := c) (c' := c') F ω n) := by
+theorem θ_h (t : H) {om : Ω} (hω : om ∈ 𝒜.good) (n : ℕ) (z : Ch G n) :
+    𝒜.θ (c := c) (c' := c') F (t • om) n z =
+      push (t * ·) n (𝒜.θ (c := c) (c' := c') F om n z) := by
+  have e : 𝒜.θ (c := c) (c' := c') F (t • om) n =
+      (push (t * ·) n).comp (𝒜.θ (c := c) (c' := c') F om n) := by
     refine lhom_ext' fun x => LinearMap.ext_ring ?_
-    change 𝒜.θ F (t • ω) n (single x 1) = push (t * ·) n (𝒜.θ F ω n (single x 1))
+    change 𝒜.θ F (t • om) n (single x 1) = push (t * ·) n (𝒜.θ F om n (single x 1))
     cases n with
     | zero =>
       change push (fun _ => (1 : H)) 0 (single x 1) =
@@ -344,10 +344,10 @@ theorem θ_h (t : H) {ω : Ω} (hω : ω ∈ 𝒜.good) (n : ℕ) (z : Ch G n) :
       have hinj : Function.Injective ((t * ·) : H → H) := mul_right_injective t
       set y' : Fin (m + 1) → H := (t⁻¹ * ·) ∘ y with hy'
       have ey : y = (t * ·) ∘ y' := funext fun i => (mul_inv_cancel_left _ _).symm
-      have e : 𝒜.f (t • ω) = (fun w : E => t • w) ∘ 𝒜.f ω := funext fun w => 𝒜.f_h t ω hω w
+      have e : 𝒜.f (t • om) = (fun w : E => t • w) ∘ 𝒜.f om := funext fun w => 𝒜.f_h t om hω w
       conv_rhs => rw [ey]
       rw [push_apply_of_injective hinj, coef_θ, coef_θ, coef, coef, e,
-        tmap_right c c' (𝒜.f_smooth ω)]
+        tmap_right c c' (𝒜.f_smooth om)]
       have ed : (fun w : Fin (m + 1) → H => (Pi.single y 1 : _ → ℂ) fun i => t * w i) =
           Pi.single y' 1 := by
         funext w
@@ -364,52 +364,52 @@ variable (R : Sc G)
 
 open Classical in
 /-- The chain maps of `G` into its Rips complex. -/
-def fam (ω : Ω) (j : ℕ) : Ch G j →ₗ[ℝ] Ch G j :=
-  if ω ∈ 𝒜.good then
-    (retr R j).comp ((push (𝒜.v ω) j).comp (𝒜.θ (c := c) (c' := c') F ω j))
+def fam (om : Ω) (j : ℕ) : Ch G j →ₗ[ℝ] Ch G j :=
+  if om ∈ 𝒜.good then
+    (retr R j).comp ((push (𝒜.v om) j).comp (𝒜.θ (c := c) (c' := c') F om j))
   else retr R j
 
 theorem chainFamily (hF : Fills R) (h1 : R.near 1 1) :
     ChainFamily R (𝒜.fam (c := c) (c' := c') F R) where
-  chain ω j z := by
-    by_cases h : ω ∈ 𝒜.good
+  chain om j z := by
+    by_cases h : om ∈ 𝒜.good
     · simp only [fam, if_pos h, LinearMap.comp_apply]
       rw [bd_retr R hF h1, bd_push, θ, ← theta_bd]
     · simp only [fam, if_neg h]
       exact bd_retr R hF h1 j z
-  zero ω := by
-    by_cases h : ω ∈ 𝒜.good
+  zero om := by
+    by_cases h : om ∈ 𝒜.good
     · rw [fam, if_pos h]
       refine lhom_ext' fun x => LinearMap.ext_ring ?_
-      change push (𝒜.v ω) 0 (push (fun _ => (1 : H)) 0 (single x 1)) = single x 1
+      change push (𝒜.v om) 0 (push (fun _ => (1 : H)) 0 (single x 1)) = single x 1
       rw [push_single, push_single]
       exact congrArg (fun a => single a (1 : ℝ)) (Subsingleton.elim _ _)
     · rw [fam, if_neg h]
       rfl
-  push s ω j z := by
-    by_cases h : ω ∈ 𝒜.good
-    · simp only [fam, if_pos h, if_pos ((𝒜.good_g s ω).2 h), LinearMap.comp_apply]
+  push s om j z := by
+    by_cases h : om ∈ 𝒜.good
+    · simp only [fam, if_pos h, if_pos ((𝒜.good_g s om).2 h), LinearMap.comp_apply]
       rw [θ_g 𝒜 F s h, ← retr_push]
       congr 1
-      have e : 𝒜.v (s • ω) = (s * ·) ∘ 𝒜.v ω := funext fun t => 𝒜.v_g s ω h t
+      have e : 𝒜.v (s • om) = (s * ·) ∘ 𝒜.v om := funext fun t => 𝒜.v_g s om h t
       rw [e]
       change mapDomain _ _ = mapDomain _ (mapDomain _ _)
       rw [← mapDomain_comp]
       rfl
-    · have h' : s • ω ∉ 𝒜.good := fun hs => h ((𝒜.good_g s ω).1 hs)
+    · have h' : s • om ∉ 𝒜.good := fun hs => h ((𝒜.good_g s om).1 hs)
       simp only [fam, if_neg h, if_neg h']
       exact retr_push R s j z
-  rips ω j z := by
+  rips om j z := by
     unfold fam
     split
     · exact isR_retr R h1 _ _
     · exact isR_retr R h1 _ _
 
-theorem fam_h (t : H) (ω : Ω) :
-    𝒜.fam (c := c) (c' := c') F R (t • ω) = 𝒜.fam (c := c) (c' := c') F R ω := by
+theorem fam_h (t : H) (om : Ω) :
+    𝒜.fam (c := c) (c' := c') F R (t • om) = 𝒜.fam (c := c) (c' := c') F R om := by
   funext j
-  by_cases h : ω ∈ 𝒜.good
-  · rw [fam, fam, if_pos h, if_pos ((𝒜.good_h t ω).2 h)]
+  by_cases h : om ∈ 𝒜.good
+  · rw [fam, fam, if_pos h, if_pos ((𝒜.good_h t om).2 h)]
     refine LinearMap.ext fun z => ?_
     simp only [LinearMap.comp_apply]
     rw [θ_h 𝒜 F t h]
@@ -418,61 +418,61 @@ theorem fam_h (t : H) (ω : Ω) :
     rw [← mapDomain_comp]
     congr 1
     funext x i
-    exact 𝒜.v_h t ω h (x i)
-  · have h' : t • ω ∉ 𝒜.good := fun ht => h ((𝒜.good_h t ω).1 ht)
+    exact 𝒜.v_h t om h (x i)
+  · have h' : t • om ∉ 𝒜.good := fun ht => h ((𝒜.good_h t om).1 ht)
     rw [fam, fam, if_neg h, if_neg h']
 
 theorem cMeas_θ (m : ℕ) (x : Fin (m + 1) → G) :
-    CMeas fun ω => 𝒜.θ (c := c) (c' := c') F ω (m + 1) (single x 1) := by
+    CMeas fun om => 𝒜.θ (c := c) (c' := c') F om (m + 1) (single x 1) := by
   intro y
   simp only [coef_θ, coef]
   exact Complex.measurable_re.comp (measurable_tmap c c' 𝒜.f_smooth 𝒜.f_meas m _ x)
 
 theorem cMeas_fam (j : ℕ) (x : Fin j → G) :
-    CMeas fun ω => 𝒜.fam (c := c) (c' := c') F R ω j (single x 1) := by
+    CMeas fun om => 𝒜.fam (c := c) (c' := c') F R om j (single x 1) := by
   classical
-  have h1 : CMeas fun ω => 𝒜.θ (c := c) (c' := c') F ω j (single x 1) := by
+  have h1 : CMeas fun om => 𝒜.θ (c := c) (c' := c') F om j (single x 1) := by
     cases j with
     | zero => exact cMeas_const (push (fun _ => (1 : H)) 0 (single x 1))
     | succ m => exact cMeas_θ 𝒜 F m x
-  have h2 : CMeas fun ω =>
-      push (𝒜.v ω) j (𝒜.θ (c := c) (c' := c') F ω j (single x 1)) := by
-    have hA : ∀ y : Fin j → H, CMeas fun ω => single (𝒜.v ω ∘ y) (1 : ℝ) := by
+  have h2 : CMeas fun om =>
+      push (𝒜.v om) j (𝒜.θ (c := c) (c' := c') F om j (single x 1)) := by
+    have hA : ∀ y : Fin j → H, CMeas fun om => single (𝒜.v om ∘ y) (1 : ℝ) := by
       intro y t
-      have e : (fun ω => single (𝒜.v ω ∘ y) (1 : ℝ) t) =
-          fun ω => if ω ∈ {ω | ∀ i, 𝒜.v ω (y i) = t i} then 1 else 0 := by
-        funext ω
+      have e : (fun om => single (𝒜.v om ∘ y) (1 : ℝ) t) =
+          fun om => if om ∈ {om | ∀ i, 𝒜.v om (y i) = t i} then 1 else 0 := by
+        funext om
         rw [single_apply]
         exact if_congr ⟨fun h i => congrFun h i, fun h => funext h⟩ rfl rfl
       rw [e]
       refine Measurable.ite ?_ measurable_const measurable_const
       rw [Set.setOf_forall]
       exact MeasurableSet.iInter fun i => 𝒜.v_meas _ _
-    have h := h1.map (fun ω y => single (𝒜.v ω ∘ y) (1 : ℝ)) hA
-    have e : ∀ ω, push (𝒜.v ω) j (𝒜.θ (c := c) (c' := c') F ω j (single x 1)) =
-        linearCombination ℝ (fun y => single (𝒜.v ω ∘ y) (1 : ℝ))
-          (𝒜.θ (c := c) (c' := c') F ω j (single x 1)) := by
-      intro ω
-      have e : push (𝒜.v ω) j = linearCombination ℝ fun y => single (𝒜.v ω ∘ y) (1 : ℝ) := by
+    have h := h1.map (fun om y => single (𝒜.v om ∘ y) (1 : ℝ)) hA
+    have e : ∀ om, push (𝒜.v om) j (𝒜.θ (c := c) (c' := c') F om j (single x 1)) =
+        linearCombination ℝ (fun y => single (𝒜.v om ∘ y) (1 : ℝ))
+          (𝒜.θ (c := c) (c' := c') F om j (single x 1)) := by
+      intro om
+      have e : push (𝒜.v om) j = linearCombination ℝ fun y => single (𝒜.v om ∘ y) (1 : ℝ) := by
         refine lhom_ext' fun y => LinearMap.ext_ring ?_
-        change push (𝒜.v ω) j (single y 1) = _
+        change push (𝒜.v om) j (single y 1) = _
         rw [push_single]
         simp
       rw [← e]
     simpa only [e] using h
   intro y
-  have e : (fun ω => 𝒜.fam (c := c) (c' := c') F R ω j (single x 1) y) =
-      fun ω => if ω ∈ 𝒜.good then
-        retr R j (push (𝒜.v ω) j (𝒜.θ (c := c) (c' := c') F ω j (single x 1))) y
+  have e : (fun om => 𝒜.fam (c := c) (c' := c') F R om j (single x 1) y) =
+      fun om => if om ∈ 𝒜.good then
+        retr R j (push (𝒜.v om) j (𝒜.θ (c := c) (c' := c') F om j (single x 1))) y
         else retr R j (single x 1) y := by
-    funext ω
+    funext om
     unfold fam
     split <;> rfl
   rw [e]
   exact Measurable.ite 𝒜.good_meas (h2.linear (retr R j) y) measurable_const
 
 /-- The geometric data of the family. -/
-def geo (hF : Fills R) (h1 : R.near 1 1) (hg : ∀ g : G, Measurable fun ω : Ω => g • ω) (k : ℕ) :
+def geo (hF : Fills R) (h1 : R.near 1 1) (hg : ∀ g : G, Measurable fun om : Ω => g • om) (k : ℕ) :
     Geo R (nerve c') k μ where
   good := 𝒜.good
   good_meas := 𝒜.good_meas
@@ -492,20 +492,20 @@ def geo (hF : Fills R) (h1 : R.near 1 1) (hg : ∀ g : G, Measurable fun ω : Ω
     | zero => exact fun i => i.elim0
     | succ n => exact isR_retr R h1 n _ t ht
   θ := 𝒜.θ (c := c) (c' := c') F
-  θ_bd ω _ z := theta_bd c c' F (𝒜.f_smooth ω) (k + 2) z
-  θ_g g ω hω n z := θ_g 𝒜 F g hω n z
-  θ_h t ω hω n z := θ_h 𝒜 F t hω n z
-  θ_rips ω _ n x _ y hy := by
+  θ_bd om _ z := theta_bd c c' F (𝒜.f_smooth om) (k + 2) z
+  θ_g g om hω n z := θ_g 𝒜 F g hω n z
+  θ_h t om hω n z := θ_h 𝒜 F t hω n z
+  θ_rips om _ n x _ y hy := by
     cases n with
     | zero => exact fun i => i.elim0
     | succ m =>
       by_contra h
       refine mem_support_iff.1 hy ?_
       rw [coef_θ, coef]
-      have e : tmap c c' (𝒜.f ω) m (Pi.single y 1) x = 0 := by
+      have e : tmap c c' (𝒜.f om) m (Pi.single y 1) x = 0 := by
         unfold tmap Cover.J
         rw [whit_delta_eq_zero c' m y h]
-        have e : pullG (𝒜.f ω) (0 : Graded E) = 0 := by
+        have e : pullG (𝒜.f om) (0 : Graded E) = 0 := by
           funext n w
           rfl
         rw [e, c.integrals_zero, mul_zero]
@@ -516,20 +516,20 @@ def geo (hF : Fills R) (h1 : R.near 1 1) (hg : ∀ g : G, Measurable fun ω : Ω
     | succ m => exact cMeas_θ 𝒜 F m x y
   U := htpy R (𝒜.fam (c := c) (c' := c') F R) (k + 1)
   U' := htpy R (𝒜.fam (c := c) (c' := c') F R) (k + 2)
-  U_g g ω _ z := htpy_push R _ g (k + 1) ω z
-  U_h t ω _ z := by
-    refine LinearMap.congr_fun (htpy_congr R _ (k + 1) ω (t • ω) fun g => ?_) z
-    rw [smul_comm g t ω]
-    exact fam_h 𝒜 F R t (g • ω)
-  U_rips ω _ y _ t ht := isR_htpy R _ h1 _ _ _ t ht
+  U_g g om _ z := htpy_push R _ g (k + 1) om z
+  U_h t om _ z := by
+    refine LinearMap.congr_fun (htpy_congr R _ (k + 1) om (t • om) fun g => ?_) z
+    rw [smul_comm g t om]
+    exact fam_h 𝒜 F R t (g • om)
+  U_rips om _ y _ t ht := isR_htpy R _ h1 _ _ _ t ht
   U_meas x y := cMeas_htpy R _ hg (cMeas_fam 𝒜 F R) (k + 1) (single x 1) y
-  U'_rips ω _ x _ t ht := isR_htpy R _ h1 _ _ _ t ht
-  homotopy ω hω x hx := by
-    have h := bd_htpy R hF h1 (chainFamily 𝒜 (c := c) (c' := c') F R hF h1) (k + 1) ω
+  U'_rips om _ x _ t ht := isR_htpy R _ h1 _ _ _ t ht
+  homotopy om hω x hx := by
+    have h := bd_htpy R hF h1 (chainFamily 𝒜 (c := c) (c' := c') F R hF h1) (k + 1) om
       (single x 1) (isR_single R hx 1)
-    have e : 𝒜.fam (c := c) (c' := c') F R ω (k + 2) (single x 1) =
-        retr R (k + 2) (push (𝒜.v ω) (k + 2)
-          (𝒜.θ (c := c) (c' := c') F ω (k + 2) (single x 1))) := by
+    have e : 𝒜.fam (c := c) (c' := c') F R om (k + 2) (single x 1) =
+        retr R (k + 2) (push (𝒜.v om) (k + 2)
+          (𝒜.θ (c := c) (c' := c') F om (k + 2) (single x 1))) := by
       rw [fam, if_pos hω]
       rfl
     rw [← e, sub_sub, h, sub_sub_cancel]

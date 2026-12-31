@@ -49,7 +49,7 @@ theorem dop_dop (n : ℕ) (v : L2 (Tup R (n + 1))) : dop R (n + 2) (dop R (n + 1
 
 end Cochains
 
-theorem adj_conj {E E' F F' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+theorem adj_conj {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     (A A' : E →L[ℂ] F) (U : E ≃ₗᵢ[ℂ] E) (V : F ≃ₗᵢ[ℂ] F) (h : ∀ x, A' (U x) = V (A x)) (w : F) :
     adjoint A' (V w) = U (adjoint A w) := by

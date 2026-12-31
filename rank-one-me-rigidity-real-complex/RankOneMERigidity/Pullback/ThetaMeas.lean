@@ -59,7 +59,7 @@ def JMeas (b : Ω → Graded E) : Prop :=
   ∀ n, StronglyMeasurable fun p : Ω × E => b p.1 n p.2
 
 theorem jMeas_pull {b : Ω → Graded E} (hb : JMeas b) {g : E → E} (hg : ContDiff ℝ ∞ g) :
-    JMeas fun ω => pullG g (b ω) := by
+    JMeas fun om => pullG g (b om) := by
   intro n
   have h1 : StronglyMeasurable fun p : Ω × E => b p.1 n (g p.2) :=
     (hb n).comp_measurable
@@ -90,26 +90,26 @@ theorem jMeas_cone0 {b : Ω → Graded E} (hb : JMeas b) (q : ℕ) :
   exact h3
 
 theorem jMeas_K {b : Ω → Graded E} (hb : JMeas b) (g : Diffeo E) :
-    JMeas fun ω => K g (b ω) := by
+    JMeas fun om => K g (b om) := by
   intro n
-  have h1 : JMeas fun ω => pullG g.toFun (b ω) := jMeas_pull hb g.smooth
-  have h2 : JMeas fun ω (m : ℕ) => cone0 (pullF g.toFun (b ω (m + 1))) :=
+  have h1 : JMeas fun om => pullG g.toFun (b om) := jMeas_pull hb g.smooth
+  have h2 : JMeas fun om (m : ℕ) => cone0 (pullF g.toFun (b om (m + 1))) :=
     fun m => jMeas_cone0 h1 m
   exact jMeas_pull h2 g.smooth_inv n
 
 theorem jMeas_P {ι : Type*} (g : ι → Diffeo E) (l : List ι) {b : Ω → Graded E} (hb : JMeas b) :
-    JMeas fun ω => P g l (b ω) := by
+    JMeas fun om => P g l (b om) := by
   induction l with
   | nil => exact hb
   | cons i l ih => exact jMeas_K ih (g i)
 
 /-- Pullback of a fixed smooth form by a measurable family of smooth maps. -/
-theorem jMeas_family {f : Ω → E → E} (hf : ∀ ω, ContDiff ℝ ∞ (f ω))
-    (hfm : ∀ z, Measurable fun ω => f ω z) {a : Graded E} (ha : Smooth a) :
-    JMeas fun ω => pullG (f ω) a := by
+theorem jMeas_family {f : Ω → E → E} (hf : ∀ om, ContDiff ℝ ∞ (f om))
+    (hfm : ∀ z, Measurable fun om => f om z) {a : Graded E} (ha : Smooth a) :
+    JMeas fun om => pullG (f om) a := by
   have hj : StronglyMeasurable fun p : Ω × E => f p.1 p.2 := by
     have h := stronglyMeasurable_uncurry_of_continuous_of_stronglyMeasurable
-      (u := fun (z : E) (ω : Ω) => f ω z) (fun ω => (hf ω).continuous)
+      (u := fun (z : E) (om : Ω) => f om z) (fun om => (hf om).continuous)
       fun z => (hfm z).stronglyMeasurable
     exact h.comp_measurable (measurable_snd.prodMk measurable_fst)
   have hd : ∀ v : E, StronglyMeasurable fun p : Ω × E => fderiv ℝ (f p.1) p.2 v := by
@@ -153,17 +153,17 @@ theorem jMeas_family {f : Ω → E → E} (hf : ∀ ω, ContDiff ℝ ∞ (f ω))
 variable {G H : Type*} [Group G] [Group H] [MulAction G E] [MulAction H E]
   (c : Cover G E) (c' : Cover H E)
 
-theorem measurable_tmap {f : Ω → E → E} (hf : ∀ ω, ContDiff ℝ ∞ (f ω))
-    (hfm : ∀ z, Measurable fun ω => f ω z) (m : ℕ) (a : (Fin (m + 1) → H) → ℂ)
-    (x : Fin (m + 1) → G) : Measurable fun ω => tmap c c' (f ω) m a x := by
-  have h1 : JMeas fun ω => pullG (f ω) (c'.whit m a) :=
+theorem measurable_tmap {f : Ω → E → E} (hf : ∀ om, ContDiff ℝ ∞ (f om))
+    (hfm : ∀ z, Measurable fun om => f om z) (m : ℕ) (a : (Fin (m + 1) → H) → ℂ)
+    (x : Fin (m + 1) → G) : Measurable fun om => tmap c c' (f om) m a x := by
+  have h1 : JMeas fun om => pullG (f om) (c'.whit m a) :=
     jMeas_family hf hfm (c'.smooth_whit m a)
-  have h2 : JMeas fun ω => c.cones (pullG (f ω) (c'.whit m a)) m (Fin.tail x) :=
+  have h2 : JMeas fun om => c.cones (pullG (f om) (c'.whit m a)) m (Fin.tail x) :=
     jMeas_P c.diffeo _ h1
-  have h3 : StronglyMeasurable fun ω =>
-      c.cones (pullG (f ω) (c'.whit m a)) m (Fin.tail x) 0 (x 0 • (0 : E)) :=
+  have h3 : StronglyMeasurable fun om =>
+      c.cones (pullG (f om) (c'.whit m a)) m (Fin.tail x) 0 (x 0 • (0 : E)) :=
     (h2 0).comp_measurable (measurable_id.prodMk measurable_const)
-  have h4 : Measurable fun ω => c.integrals (pullG (f ω) (c'.whit m a)) m x :=
+  have h4 : Measurable fun om => c.integrals (pullG (f om) (c'.whit m a)) m x :=
     ((ContinuousAlternatingMap.apply ℝ E ℂ (0 : Fin 0 → E)).continuous.comp_stronglyMeasurable
       h3).measurable
   exact measurable_const.mul h4

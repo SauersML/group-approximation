@@ -56,11 +56,11 @@ theorem jMeas_const (a : Graded E) (ha : Smooth a) : JMeas fun _ : Ω => a := fu
   ((ha n).continuous.comp continuous_snd).stronglyMeasurable
 
 theorem jMeas_M {ι : Type*} (φ : ι → E → ℝ) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) (i : ι)
-    {b : Ω → Graded E} (hb : JMeas b) : JMeas fun ω => M φ i (b ω) := fun n =>
+    {b : Ω → Graded E} (hb : JMeas b) : JMeas fun om => M φ i (b om) := fun n =>
   (((hφ i).continuous.comp continuous_snd).stronglyMeasurable).smul (hb n)
 
 theorem jMeas_W1 {ι : Type*} (φ : ι → E → ℝ) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) (i : ι)
-    {b : Ω → Graded E} (hb : JMeas b) : JMeas fun ω => W1 φ i (b ω) := by
+    {b : Ω → Graded E} (hb : JMeas b) : JMeas fun om => W1 φ i (b om) := by
   intro n
   cases n with
   | zero => exact stronglyMeasurable_const
@@ -73,15 +73,15 @@ theorem jMeas_W1 {ι : Type*} (φ : ι → E → ℝ) (hφ : ∀ i, ContDiff ℝ
     exact ((alternatizeUncurryFinCLM ℝ E ℂ (n := n)).continuous.comp h3).comp_stronglyMeasurable h2
 
 theorem jMeas_EW {ι : Type*} (φ : ι → E → ℝ) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) (l : List ι)
-    {b : Ω → Graded E} (hb : JMeas b) : JMeas fun ω => EW φ l (b ω) := by
+    {b : Ω → Graded E} (hb : JMeas b) : JMeas fun om => EW φ l (b om) := by
   induction l with
   | nil => exact hb
   | cons i l ih => exact jMeas_W1 φ hφ i ih
 
 variable {Γ : Type*} [Group Γ] [MulAction Γ E] [Countable Γ] (c : Cover Γ E)
 
-theorem jMeas_glob (m : ℕ) {β : Ω → (Fin (m + 1) → Γ) → Graded E} (hs : ∀ ω x, Smooth (β ω x))
-    (hβ : ∀ x, JMeas fun ω => β ω x) : JMeas fun ω => c.glob m (β ω) := by
+theorem jMeas_glob (m : ℕ) {β : Ω → (Fin (m + 1) → Γ) → Graded E} (hs : ∀ om x, Smooth (β om x))
+    (hβ : ∀ x, JMeas fun om => β om x) : JMeas fun om => c.glob m (β om) := by
   intro n
   refine stronglyMeasurable_finsum
     (fun (x : Fin (m + 1) → Γ) (p : Ω × E) => c.term x (β p.1 x) n p.2) (fun x => ?_) fun p => ?_
@@ -95,7 +95,7 @@ theorem jMeas_glob (m : ℕ) {β : Ω → (Fin (m + 1) → Γ) → Graded E} (hs
       (Metric.closedBall_mem_nhds p.2 one_pos) n).self_of_nhds
 
 theorem jMeas_const0 {a : Ω → ℂ} (ha : Measurable a) :
-    JMeas fun ω => Cover.const0 (E := E) (a ω) := by
+    JMeas fun om => Cover.const0 (E := E) (a om) := by
   intro n
   cases n with
   | zero =>
@@ -111,15 +111,15 @@ theorem jMeas_const0 {a : Ω → ℂ} (ha : Measurable a) :
       (ha.comp measurable_fst)).stronglyMeasurable
   | succ n => exact stronglyMeasurable_const
 
-theorem jMeas_whit (m : ℕ) {a : Ω → (Fin (m + 1) → Γ) → ℂ} (ha : ∀ x, Measurable fun ω => a ω x) :
-    JMeas fun ω => c.whit m (a ω) :=
+theorem jMeas_whit (m : ℕ) {a : Ω → (Fin (m + 1) → Γ) → ℂ} (ha : ∀ x, Measurable fun om => a om x) :
+    JMeas fun om => c.whit m (a om) :=
   jMeas_glob c m (fun _ _ => Cover.smooth_const0 _) fun x => jMeas_const0 (ha x)
 
-theorem jMeas_homo (k : ℕ) {b : Ω → Graded E} (hs : ∀ ω, Smooth (b ω)) (hb : JMeas b) :
-    JMeas fun ω => c.homo k (b ω) := by
+theorem jMeas_homo (k : ℕ) {b : Ω → Graded E} (hs : ∀ om, Smooth (b om)) (hb : JMeas b) :
+    JMeas fun om => c.homo k (b om) := by
   intro n
-  have h : ∀ m, JMeas fun ω => c.glob m (c.cones (b ω) (m + 1)) := fun m =>
-    jMeas_glob c m (fun ω x => c.smooth_cones (hs ω) _ x) fun x => jMeas_P c.diffeo _ hb
+  have h : ∀ m, JMeas fun om => c.glob m (c.cones (b om) (m + 1)) := fun m =>
+    jMeas_glob c m (fun om x => c.smooth_cones (hs om) _ x) fun x => jMeas_P c.diffeo _ hb
   exact Finset.stronglyMeasurable_fun_sum _ fun m _ => (h m n).const_smul (sgn m)
 
 end RankOneMERigidity.Lib.Whitney

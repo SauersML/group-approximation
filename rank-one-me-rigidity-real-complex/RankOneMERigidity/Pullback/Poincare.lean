@@ -215,35 +215,35 @@ theorem poincare (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.k + 
   exact hC z y₀ (subset_closure hy₀)
 
 /-- The pulled back Whitney forms. -/
-def pw (z : L2 (Tup (nerve S.c₂) (S.k + 2))) (ω : Ω) : Graded (V K n) :=
-  pullG (S.F ω) (S.W z)
+def pw (z : L2 (Tup (nerve S.c₂) (S.k + 2))) (om : Ω) : Graded (V K n) :=
+  pullG (S.F om) (S.W z)
 
-theorem smooth_pw (z : L2 (Tup (nerve S.c₂) (S.k + 2))) (ω : Ω) : Smooth (S.pw z ω) :=
-  smooth_pullG (S.F_smooth ω) (S.smooth_W z)
+theorem smooth_pw (z : L2 (Tup (nerve S.c₂) (S.k + 2))) (om : Ω) : Smooth (S.pw z om) :=
+  smooth_pullG (S.F_smooth om) (S.smooth_W z)
 
 theorem jMeas_pw (z : L2 (Tup (nerve S.c₂) (S.k + 2))) : JMeas (S.pw z) :=
   jMeas_family S.F_smooth S.F_meas' (S.smooth_W z)
 
 theorem sm_nz_pw (z : L2 (Tup (nerve S.c₂) (S.k + 2))) (m : ℕ) (w : V K n) :
-    StronglyMeasurable fun ω => (latticeFrame S.h𝓗 S.c).nz (S.pw z ω) m w :=
+    StronglyMeasurable fun om => (latticeFrame S.h𝓗 S.c).nz (S.pw z om) m w :=
   (continuous_compCLM _).comp_stronglyMeasurable
     ((S.jMeas_pw z m).comp_measurable (measurable_id.prodMk measurable_const))
 
-theorem pw_smul (z : L2 (Tup (nerve S.c₂) (S.k + 2))) {ω : Ω} (hω : ω ∈ S.good)
+theorem pw_smul (z : L2 (Tup (nerve S.c₂) (S.k + 2))) {om : Ω} (hω : om ∈ S.good)
     (g : Side S.Γ S.i) :
-    S.pw z (g⁻¹ • ω) = pullG (fun w : V K n => g • w) (S.pw z ω) := by
-  have e : S.F (g⁻¹ • ω) = S.F ω ∘ fun w : V K n => g • w := by
+    S.pw z (g⁻¹ • om) = pullG (fun w : V K n => g • w) (S.pw z om) := by
+  have e : S.F (g⁻¹ • om) = S.F om ∘ fun w : V K n => g • w := by
     funext w
-    have h := S.family.f_g g⁻¹ ω hω w
+    have h := S.family.f_g g⁻¹ om hω w
     rw [inv_inv] at h
     exact h
   unfold pw
-  rw [e, pullG_pullG (S.F_smooth ω) (S.c₁.smooth g)]
+  rw [e, pullG_pullG (S.F_smooth om) (S.c₁.smooth g)]
 
 /-- The pullbacks are square summable along orbits, in mean over the fundamental domain. -/
 theorem pull_bound (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.k + 2))) :
-    ∃ C : ℝ≥0, ∀ w : V K n, ∫⁻ ω in S.X (!S.i), ∑' g : Side S.Γ S.i,
-      ‖(latticeFrame S.h𝓗 S.c).nz (S.pw z ω) (S.k + 1) (g • w)‖ₑ ^ 2 ∂S.m ≤ C := by
+    ∃ C : ℝ≥0, ∀ w : V K n, ∫⁻ om in S.X (!S.i), ∑' g : Side S.Γ S.i,
+      ‖(latticeFrame S.h𝓗 S.c).nz (S.pw z om) (S.k + 1) (g • w)‖ₑ ^ 2 ∂S.m ≤ C := by
   classical
   obtain ⟨B, hB⟩ := S.poincare P z
   have hk : 3 ≤ S.k + 1 := Nat.succ_le_succ S.hk
@@ -255,29 +255,29 @@ theorem pull_bound (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.k 
     (ENNReal.mul_ne_top ENNReal.coe_ne_top (S.hX _).measure_ne_top)
   refine ⟨M.toNNReal, fun w => ?_⟩
   rw [ENNReal.coe_toNNReal Mtop]
-  set f : Ω → ℝ≥0∞ := fun ω =>
-    ‖(latticeFrame S.h𝓗 S.c).nz (S.pw z ω) (S.k + 1) w‖ₑ ^ 2 with hf
+  set f : Ω → ℝ≥0∞ := fun om =>
+    ‖(latticeFrame S.h𝓗 S.c).nz (S.pw z om) (S.k + 1) w‖ₑ ^ 2 with hf
   have fm : Measurable f := (S.sm_nz_pw z _ w).enorm.pow_const 2
-  have step1 : ∫⁻ ω in S.X (!S.i), ∑' g : Side S.Γ S.i,
-      ‖(latticeFrame S.h𝓗 S.c).nz (S.pw z ω) (S.k + 1) (g • w)‖ₑ ^ 2 ∂S.m ≤
-      ∫⁻ ω, f ω ∂S.m := by
+  have step1 : ∫⁻ om in S.X (!S.i), ∑' g : Side S.Γ S.i,
+      ‖(latticeFrame S.h𝓗 S.c).nz (S.pw z om) (S.k + 1) (g • w)‖ₑ ^ 2 ∂S.m ≤
+      ∫⁻ om, f om ∂S.m := by
     rw [S.fdX.lintegral_eq_tsum' f,
       ← lintegral_tsum (fun g : Side S.Γ S.i => (fm.comp (measurable_const_smul g⁻¹)).aemeasurable)]
     refine lintegral_mono_ae (ae_restrict_of_ae ?_)
-    filter_upwards [S.ae_good] with ω hω
+    filter_upwards [S.ae_good] with om hω
     refine ENNReal.tsum_le_tsum fun g => pow_le_pow_left' ?_ 2
     rw [← ofReal_norm, ← ofReal_norm]
     refine ENNReal.ofReal_le_ofReal ?_
-    have h := S.Fr.norm_nz_pull_le g⁻¹ (S.pw z (g⁻¹ • ω)) (S.k + 1) (g • w)
+    have h := S.Fr.norm_nz_pull_le g⁻¹ (S.pw z (g⁻¹ • om)) (S.k + 1) (g • w)
     rw [inv_smul_smul] at h
-    have e : pullG (fun w : V K n => g⁻¹ • w) (S.pw z (g⁻¹ • ω)) = S.pw z ω := by
+    have e : pullG (fun w : V K n => g⁻¹ • w) (S.pw z (g⁻¹ • om)) = S.pw z om := by
       rw [S.pw_smul z hω g, pullG_pullG (S.c₁.smooth g) (S.c₁.smooth g⁻¹)]
       have e' : ((fun w : V K n => g • w) ∘ fun w : V K n => g⁻¹ • w) = id := by
         funext w
         exact smul_inv_smul g w
       rw [e']
       funext m y
-      change (S.pw z ω m y).compContinuousLinearMap (fderiv ℝ id y) = S.pw z ω m y
+      change (S.pw z om m y).compContinuousLinearMap (fderiv ℝ id y) = S.pw z om m y
       rw [fderiv_id]
       ext v
       rfl
@@ -285,22 +285,22 @@ theorem pull_bound (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.k 
     exact h
   refine step1.trans ?_
   -- the pointwise bound by the target form
-  set e : Ω → ℝ≥0∞ := fun ω => ‖normz S.𝓗 (S.form z) (S.F ω w)‖ₑ ^ 2 with he
+  set e : Ω → ℝ≥0∞ := fun om => ‖normz S.𝓗 (S.form z) (S.F om w)‖ₑ ^ 2 with he
   have em : Measurable e :=
     ((continuous_normz S.𝓗 (S.smooth_W z (S.k + 1)).continuous).measurable.comp
       (S.F_meas' w)).enorm.pow_const 2
-  have pt : ∀ ω, f ω ≤ ENNReal.ofReal K0 ^ 2 * e ω := by
-    intro ω
+  have pt : ∀ om, f om ≤ ENNReal.ofReal K0 ^ 2 * e om := by
+    intro om
     rw [hf, he, ← mul_pow]
     refine pow_le_pow_left' ?_ 2
-    have e1 : (latticeFrame S.h𝓗 S.c).nz (S.pw z ω) (S.k + 1) w =
-        normz S.𝓗 (pull (S.F ω) (S.form z)) w := rfl
-    have h1 : ‖normz S.𝓗 (pull (S.F ω) (S.form z)) w‖ ≤
-        K0 * ‖normz S.𝓗 (S.form z) (S.F ω w)‖ := by
+    have e1 : (latticeFrame S.h𝓗 S.c).nz (S.pw z om) (S.k + 1) w =
+        normz S.𝓗 (pull (S.F om) (S.form z)) w := rfl
+    have h1 : ‖normz S.𝓗 (pull (S.F om) (S.form z)) w‖ ≤
+        K0 * ‖normz S.𝓗 (S.form z) (S.F om w)‖ := by
       rw [normz_pull]
       refine (norm_comp_le _ _).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
       exact mul_le_mul_of_nonneg_left
-        (minorNorm_natural_le S.𝓑 (S.ha S.i ω) hk w) zero_le_two
+        (minorNorm_natural_le S.𝓑 (S.ha S.i om) hk w) zero_le_two
     have K0nn : 0 ≤ K0 := by
       have hh : (0 : ℝ) ≤ S.𝓗.h := S.𝓗.h_pos.le
       refine mul_nonneg zero_le_two (mul_nonneg (mul_nonneg (pow_nonneg (by positivity) _)
@@ -316,19 +316,19 @@ theorem pull_bound (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.k 
       (em.comp (measurable_const_smul t⁻¹)).aemeasurable)]
   refine (lintegral_mono_ae (g := fun _ => (B : ℝ≥0∞)) (ae_restrict_of_ae ?_)).trans_eq
     (by rw [setLIntegral_const])
-  filter_upwards [S.ae_good] with ω hω
-  have e2 : ∀ t : Side S.Γ (!S.i), e (t⁻¹ • ω) =
-      ‖normz S.𝓗 (S.form z) ((show S.Γ from t)⁻¹ • S.F ω w)‖ₑ ^ 2 := by
+  filter_upwards [S.ae_good] with om hω
+  have e2 : ∀ t : Side S.Γ (!S.i), e (t⁻¹ • om) =
+      ‖normz S.𝓗 (S.form z) ((show S.Γ from t)⁻¹ • S.F om w)‖ₑ ^ 2 := by
     intro t
-    have h := S.family.f_h t⁻¹ ω hω w
-    change S.F (t⁻¹ • ω) w = t⁻¹ • S.F ω w at h
+    have h := S.family.f_h t⁻¹ om hω w
+    change S.F (t⁻¹ • om) w = t⁻¹ • S.F om w at h
     rw [he]
-    change ‖normz S.𝓗 (S.form z) (S.F (t⁻¹ • ω) w)‖ₑ ^ 2 = _
+    change ‖normz S.𝓗 (S.form z) (S.F (t⁻¹ • om) w)‖ₑ ^ 2 = _
     rw [h]
     rfl
   rw [tsum_congr e2]
   have h := (Equiv.inv S.Γ).tsum_eq
-    (fun t : S.Γ => ‖normz S.𝓗 (S.form z) (t • S.F ω w)‖ₑ ^ 2)
+    (fun t : S.Γ => ‖normz S.𝓗 (S.form z) (t • S.F om w)‖ₑ ^ 2)
   exact h.trans_le (hB _)
 
 end Setting

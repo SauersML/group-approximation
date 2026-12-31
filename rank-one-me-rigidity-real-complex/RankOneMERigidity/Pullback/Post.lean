@@ -52,7 +52,7 @@ theorem postG_D {b : Graded E} (hb : Smooth b) : postG L (D b) = D (postG L b) :
     ext v
     change L (alternatizeUncurryFin (fderiv ℝ (b n) z) v) =
       alternatizeUncurryFin (T.comp (fderiv ℝ (b n) z)) v
-    rw [alternatizeUncurryFin_apply, alternatizeUncurryFin_apply, map_sum]
+    rw [alternatizeUncurryFin_apply, alternatizeUncurryFin_apply, _root_.map_sum]
     exact sum_congr rfl fun i _ => map_zsmul L _ _
 
 theorem postG_pullG (f : E → E) (b : Graded E) : postG L (pullG f b) = pullG f (postG L b) := rfl
@@ -92,7 +92,7 @@ theorem postG_P {ι : Type*} (g : ι → Diffeo E) (l : List ι) {b : Graded E} 
     change postG L (K (g i) (P g l b)) = K (g i) (P g l (postG L b))
     rw [postG_K L (g i) (hb.P g l), ih]
 
-theorem postG_const0 (z : ℂ) : postG L (const0 (E := E) z) = const0 (L z) := by
+theorem postG_const0 (z : ℂ) : postG L (Cover.const0 (E := E) z) = Cover.const0 (L z) := by
   funext n w
   ext v
   cases n with
@@ -142,10 +142,10 @@ theorem postG_whit (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) :
   unfold WW
   simp only [Finset.sum_apply]
   change ContinuousLinearMap.compContinuousAlternatingMapCLM ℝ E ℂ ℂ (ι := Fin n) L _ = _
-  rw [map_sum]
+  rw [_root_.map_sum]
   refine sum_congr rfl fun x _ => ?_
-  change postG L (M _ (x 0) (EW _ (List.ofFn (Fin.tail x)) (const0 (a fun j => (x j).1)))) n z = _
-  rw [postG_M, postG_EW L (fun i => c.contDiff_φ i.1) _ (smooth_const0 _), postG_const0]
+  change postG L (M _ (x 0) (EW _ (List.ofFn (Fin.tail x)) (Cover.const0 (a fun j => (x j).1)))) n z = _
+  rw [postG_M, postG_EW L (fun i => c.contDiff_φ i.1) _ (Cover.smooth_const0 _), postG_const0]
 
 theorem integrals_postG (k : ℕ) (x : Fin (k + 1) → Γ) {b : Graded E} (hb : Smooth b) :
     c.integrals (postG L b) k x = L (c.integrals b k x) := by

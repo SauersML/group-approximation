@@ -24,7 +24,7 @@ noncomputable section
 namespace RankOneMERigidity.Lib.Pull
 
 open ContinuousLinearMap Filter Topology Finset Finsupp MeasureTheory Lib.Chains
-open scoped InnerProductSpace ENNReal Pointwise
+open scoped InnerProductSpace ENNReal Pointwise Classical
 
 /-! ### Hilbert space lemmas -/
 
@@ -39,7 +39,7 @@ theorem norm_le_of_inner_eq {C : Submodule ℂ E} [C.HasOrthogonalProjection] {e
     rw [C.inner_starProjection_left_eq_right, C.starProjection_eq_self_iff.2 ha]
   have h2 : ‖a‖ * ‖a‖ ≤ ‖C.starProjection e‖ * ‖a‖ := by
     have h3 := congrArg norm (h.trans h1)
-    rw [inner_self_eq_norm_sq_to_K, norm_pow, RCLike.norm_ofReal, abs_norm, sq] at h3
+    rw [inner_self_eq_norm_sq_to_K, norm_pow, RCLike.norm_ofReal, abs_norm, pow_two] at h3
     rw [h3]
     exact norm_inner_le_norm _ _
   rcases (norm_nonneg a).eq_or_lt with h0 | h0
@@ -73,7 +73,7 @@ theorem norm_sq_proj_le (W N C1 C2 : Submodule ℂ E) [W.HasOrthogonalProjection
   have na := norm_le_of_inner_eq (C := C2) (h2 a aN) ka
   have nb := norm_le_of_inner_eq (C := C1) (h1 b bW bN) kb
   have pyth : ‖p‖ ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 := by
-    rw [epab, sq, sq, sq]
+    rw [epab, pow_two, pow_two, pow_two]
     exact norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero a b ab
   rw [pyth, add_comm]
   exact add_le_add (pow_le_pow_left₀ (norm_nonneg _) nb 2)
@@ -460,7 +460,8 @@ theorem T2_of {n : ℕ} {ω : Ω} (hω : ω ∈ 𝒢.good) : 𝒢.T2 D n ω = �
   rw [T2, if_pos hω]
 
 theorem norm_cB_inv (n : ℕ) : ‖((𝒢.cB n)⁻¹ : ℂ)‖ = (𝒢.cB n)⁻¹ := by
-  rw [norm_inv, Complex.norm_real, Real.norm_of_nonneg (𝒢.norm_dB n).choose_spec.1.le]
+  have h : 0 ≤ 𝒢.cB n := (𝒢.norm_dB n).choose_spec.1.le
+  rw [norm_inv, Complex.norm_real, Real.norm_of_nonneg h]
 
 theorem norm_T1 (n : ℕ) (ω : Ω) : ‖𝒢.T1 D n ω‖ ≤ 1 := by
   classical
@@ -469,7 +470,7 @@ theorem norm_T1 (n : ℕ) (ω : Ω) : ‖𝒢.T1 D n ω‖ ≤ 1 := by
   swap
   · rw [norm_zero]
     exact zero_le_one
-  have hc := (𝒢.norm_dB n).choose_spec
+  have hc : 0 < 𝒢.cB n ∧ ∀ ω, ‖𝒢.dB n ω‖ ≤ 𝒢.cB n := (𝒢.norm_dB n).choose_spec
   rw [norm_smul, norm_cB_inv, inv_mul_le_one₀ hc.1]
   refine (opNorm_comp_le _ _).trans ?_
   rw [LinearIsometryEquiv.norm_map]
@@ -504,7 +505,7 @@ theorem measOp_Bop (n : ℕ) : MeasOp (𝒢.Bop n) := by
       rfl
     · rfl
   rw [e]
-  exact Measurable.ite (𝒢.measurable_Bg n x.1).setOf (𝒢.measurable_of_v x.1 _) measurable_const
+  exact Measurable.ite (𝒢.measurable_Bg n x.1).setOf (𝒢.measurable_of_v x.1 fun v => 𝒢.ρ (k + 2) (single v 1) t.1) measurable_const
 
 theorem measOp_Jop (n : ℕ) : MeasOp (𝒢.Jop n) := by
   classical
@@ -532,7 +533,7 @@ theorem measOp_T1 [Countable D] (n : ℕ) : MeasOp (𝒢.T1 D n) := by
     · rw [Set.indicator_of_notMem hω, T1, if_neg hω]
       rfl
   rw [e]
-  exact (((𝒢.measOp_P D).apply (h1 v)).const_smul _).indicator 𝒢.good_meas
+  exact (((𝒢.measOp_P D).apply (h1 v)).const_smul ((𝒢.cB n)⁻¹ : ℂ)).indicator 𝒢.good_meas
 
 theorem measOp_T2 [Countable D] (n : ℕ) : MeasOp (𝒢.T2 D n) := by
   classical
@@ -610,7 +611,7 @@ theorem Jop_h (t : H) (n : ℕ) (ω : Ω) : 𝒢.Jop n (t • ω) = 𝒢.Jop n �
   have e : 𝒢.Jrow n (t • ω) = 𝒢.Jrow n ω := by
     funext x
     unfold Jrow
-    simp only [𝒢.Ag_h]
+    exact if_congr (𝒢.Ag_h t n ω x.1) rfl rfl
   unfold Jop
   rw [e]
 
@@ -624,7 +625,7 @@ theorem T1_g (g : G) (n : ℕ) (ω : Ω) (w : L2 (Tup R' (k + 3))) :
   swap
   · have h' : g • ω ∉ 𝒢.good := by rwa [𝒢.good_g]
     classical
-    rw [T1, T1, if_neg hω, if_neg h', _root_.zero_apply, _root_.zero_apply, map_zero]
+    simp [T1, hω, h']
   have h' : g • ω ∈ 𝒢.good := (𝒢.good_g g ω).2 hω
   have ha : adjoint (𝒢.dB n (g • ω)) w = tr R g _ (adjoint (𝒢.dB n ω) w) := by
     refine adj_conj (𝒢.dB n ω) (𝒢.dB n (g • ω)) (tr R g _) (LinearIsometryEquiv.refl ℂ _)
@@ -646,7 +647,7 @@ theorem T1_h (hDh : ∀ t : H, ∀ z ∈ D, tr R' t (k + 2) z ∈ D) (t : H) (n 
   swap
   · have h' : t • ω ∉ 𝒢.good := by rwa [𝒢.good_h]
     classical
-    rw [T1, T1, if_neg hω, if_neg h', _root_.zero_apply, _root_.zero_apply]
+    simp [T1, hω, h']
   have h' : t • ω ∈ 𝒢.good := (𝒢.good_h t ω).2 hω
   have ha : adjoint (𝒢.dB n (t • ω)) (tr R' t _ w) = adjoint (𝒢.dB n ω) w := by
     refine adj_conj (𝒢.dB n ω) (𝒢.dB n (t • ω)) (LinearIsometryEquiv.refl ℂ _) (tr R' t _)
@@ -716,7 +717,13 @@ theorem Jop_apply (n : ℕ) (ω : Ω) (v : L2 (Tup R (k + 2))) (x : Tup R (k + 2
   unfold rowv Jrow
   split_ifs
   · simp
-  · rw [Finsupp.support_single_ne_zero _ one_ne_zero, sum_singleton, single_eq_same,
+  · have hs : (single x (1 : ℝ)).support = {x} := by
+      ext y
+      rw [Finsupp.mem_support_iff, Finsupp.single_apply, mem_singleton]
+      split_ifs with h'
+      · exact ⟨fun _ => h'.symm, fun _ => one_ne_zero⟩
+      · exact ⟨fun h'' => absurd rfl h'', fun h'' => absurd h''.symm h'⟩
+    rw [hs, sum_singleton, Finsupp.single_eq_same,
       Complex.ofReal_one, one_mul]
 
 theorem Jop_e (n : ℕ) (ω : Ω) (x : Tup R (k + 2)) [Decidable (𝒢.Ag n ω x.1)] :
@@ -877,7 +884,7 @@ theorem density (hX : IsFundamentalDomain G X μ) (hY : IsFundamentalDomain H Y 
     rw [← lintegral_indicator_one s]
     refine lintegral_mono fun ω => ?_
     refine (tsum_entry_row_le (𝒢.T1 D n) (𝒢.norm_T1 D n) kk ω j.1).trans ?_
-    refine Set.indicator_le_indicator_of_subset (fun ω h hb => h ?_) (fun _ => zero_le) ω
+    refine Set.indicator_le_indicator_of_subset (fun ω h hb => (show 𝒢.T1 D n ω (e j.1) ≠ 0 from h) ?_) (fun _ => zero_le) ω
     exact 𝒢.T1_e D j.1 hb
   have bound2 : ∀ n, ∑ x ∈ base, ∫⁻ ω in Y,
       ENNReal.ofReal (‖(crange (𝒢.T2 D n ω)).starProjection (e x)‖ ^ 2) ∂μ ≤ B2 n := by
@@ -908,14 +915,14 @@ theorem density (hX : IsFundamentalDomain G X μ) (hY : IsFundamentalDomain H Y 
       exact tsum_prod_fin _
     rw [sum_base]
     simp only [l]
-    refine (transport_diag (X := Y) (Y := Y) hY a am ag ah univ univ).trans_le
+    refine (transport_diag hY a am ag ah univ univ).trans_le
       (sum_le_sum fun j _ => ?_)
     simp only [ha, ← r, split_one]
     have s : MeasurableSet {ω | ¬𝒢.Ag n ω j.1.1} := (𝒢.measurable_Ag n j.1.1).not.setOf
     rw [← lintegral_indicator_one s]
     refine lintegral_mono fun ω => ?_
     refine (tsum_entry_row_le (𝒢.T2 D n) (𝒢.norm_T2 D n) kk ω j.1).trans ?_
-    refine Set.indicator_le_indicator_of_subset (fun ω h hb => h ?_) (fun _ => zero_le) ω
+    refine Set.indicator_le_indicator_of_subset (fun ω h hb => (show 𝒢.T2 D n ω (e j.1) ≠ 0 from h) ?_) (fun _ => zero_le) ω
     exact 𝒢.T2_e D j.1 hb
   -- the bounds tend to zero
   have lim : Tendsto (fun n => B1 n + B2 n) atTop (𝓝 0) := by
