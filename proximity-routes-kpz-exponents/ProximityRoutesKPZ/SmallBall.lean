@@ -116,9 +116,9 @@ lemma norm_sq_charFun_le {m σ2 ρ t : ℝ} (hm : m = ∫ x, x ∂ν) (hσ : σ2
       (h1.mul_prod h1).const_mul 2
     have i12 : Integrable (fun p : ℝ × ℝ => (p.1 - m) ^ 2 * 1 + 1 * (p.2 - m) ^ 2)
         (ν.prod ν) := i1.add i2
-    rw [e, integral_sub i12 i3, integral_add i1 i2, integral_const_mul,
+    rw [e, integral_sub i12 i3, integral_add i1 i2,
       integral_prod_mul (fun x => (x - m) ^ 2) (fun _ => (1 : ℝ)),
-      integral_prod_mul (fun _ => (1 : ℝ)) (fun x => (x - m) ^ 2),
+      integral_prod_mul (fun _ => (1 : ℝ)) (fun x => (x - m) ^ 2), integral_const_mul,
       integral_prod_mul (fun x => x - m) (fun x => x - m), hmean]
     simp [← hσ]
     ring

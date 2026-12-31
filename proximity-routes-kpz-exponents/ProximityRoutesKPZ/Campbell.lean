@@ -226,7 +226,9 @@ lemma IsPoissonProcess.campbell_pi [IsProbabilityMeasure P] (h : IsPoissonProces
     funext a
     rw [Measure.count_apply (hfin a).measurableSet,
       encard_tuples_pi A (ω a) fun j => h.finite_inter a (hAb j)]
-    simp [G, N]
+    simp only [G, N, Function.comp_apply]
+    push_cast
+    rfl
   rw [e]
   refine ⟨hGm.comp hNm, ?_⟩
   have hmap := h.map_counts (atom A) (measurableSet_atom A hA) (isBounded_atom A hAb)
@@ -304,7 +306,9 @@ theorem IsPoissonProcess.campbell [IsProbabilityMeasure P] (h : IsPoissonProcess
           rw [← inter_iUnion, iUnion_closedBall_nat, inter_univ]
         rw [e]
         exact countable_iUnion fun n => (h.locallyFinite a n).countable
-      refine (countable_univ_pi fun _ : Fin k => hc).mono fun f hf i _ => hf.2 i
+      exact Set.Countable.mono (fun f (hf : f ∈ tuples (ω a) k) =>
+        (fun i _ => hf.2 i : f ∈ Set.univ.pi fun _ : Fin k => ω a))
+        (countable_univ_pi fun _ : Fin k => hc)
     exact this.measurableSet
   have key : ∀ (n : ℕ) (B : Set (Fin k → ℂ)), MeasurableSet B →
       Measurable (fun a => Measure.count (tuples (ω a) k ∩ (B ∩ Q n))) ∧
@@ -340,11 +344,11 @@ theorem IsPoissonProcess.campbell [IsProbabilityMeasure P] (h : IsPoissonProcess
           = Measure.count (tuples (ω a) k ∩ Q n)
             - Measure.count (tuples (ω a) k ∩ (t ∩ Q n)) := by
         intro a
-        have hsplit := measure_inter_add_diff (μ := Measure.count) (tuples (ω a) k ∩ Q n) htm'
+        have hsplit := measure_inter_add_sdiff (μ := Measure.count) (tuples (ω a) k ∩ Q n) htm'
         have e1 : tuples (ω a) k ∩ Q n ∩ t = tuples (ω a) k ∩ (t ∩ Q n) := by
           rw [inter_assoc, inter_comm (Q n)]
         have e2 : (tuples (ω a) k ∩ Q n) \ t = tuples (ω a) k ∩ (tᶜ ∩ Q n) := by
-          rw [sdiff_eq, inter_assoc, inter_comm (Q n)]
+          rw [Set.sdiff_eq, inter_assoc, inter_comm (Q n)]
         rw [e1, e2] at hsplit
         have hne : Measure.count (tuples (ω a) k ∩ (t ∩ Q n)) ≠ ∞ := by
           have hf : (tuples (ω a) k ∩ (t ∩ Q n)).Finite := by
