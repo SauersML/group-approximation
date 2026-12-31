@@ -167,7 +167,9 @@ theorem warm_erase {b B : ℝ} (hb : 0 ≤ b) (hB : 1 + Real.exp (2 * d * b) ≤
           change s.fill (Function.update σ ⟨w, hwA⟩ true) v = s.fill σ v
           rw [fill_update, Function.update_of_ne]
           intro e
-          exact hw' (e ▸ v.2)
+          have h4 := v.2
+          rw [e] at h4
+          exact hw' h4
         have h3 := hback _ h2 (Function.update_self _ _ _)
         rw [← h3, Function.update_idem, ← hc, Function.update_eq_self]
       · exact Or.inl (hback σ h1 hc)
@@ -191,13 +193,14 @@ theorem warm_erase {b B : ℝ} (hb : 0 ≤ b) (hB : 1 + Real.exp (2 * d * b) ≤
 are in the box in this coordinate: it has at most one neighbour in `A`, so its spin changes the
 number of unequal pairs by at most one. -/
 theorem unequal_flip_le {A : Finset (Site d)} {s : Site d → Bool} {v : Site d} (hv : v ∉ A)
-    (L : ℤ) (j : Fin d) (hj : v j = 0 ∨ v j = L + 1) (hA : ∀ u ∈ A, 1 ≤ u j ∧ u j ≤ L)
+    (L : ℕ) (j : Fin d) (hj : v j = 0 ∨ v j = (L : ℤ) + 1)
+    (hA : ∀ u ∈ A, 1 ≤ u j ∧ u j ≤ (L : ℤ))
     (c : Bool) : |unequal A s - unequal A (Function.update s v c)| ≤ 1 := by
   have hcard : (touching A ∩ touching {v}).card ≤ 1 := by
     refine card_le_one.2 fun e he e' he' ↦ ?_
     have key : ∀ e : Bond d, e ∈ touching A ∩ touching {v} →
         (v j = 0 ∧ e.1 = v ∧ e.2 = j) ∨
-          (v j = L + 1 ∧ tip e = v ∧ e.2 = j) := by
+          (v j = (L : ℤ) + 1 ∧ tip e = v ∧ e.2 = j) := by
       intro e he
       obtain ⟨h1, h2⟩ := mem_inter.1 he
       have ht : tip e = e.1 + (Pi.single e.2 1 : Site d) := rfl

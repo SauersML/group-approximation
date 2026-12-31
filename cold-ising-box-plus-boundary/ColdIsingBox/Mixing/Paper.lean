@@ -60,6 +60,7 @@ def side (L k : ℕ) : ℤ × ℤ :=
 def siteAt (p : Lex (Fin n → ℤ)) (q : ℤ × ℤ) : Site (n + 2) :=
   Fin.append (ofLex p) ![q.1, q.2]
 
+open scoped Classical in
 /-- The boundary condition `(p, i)`. -/
 def bdry (L : ℕ) (p : Lex (Fin n → ℤ)) (i : ℕ) (x : Site (n + 2)) : Bool :=
   decide (p < level x ∨ ∃ k < i, x = siteAt p (side L k))
@@ -259,7 +260,7 @@ theorem warm_desc {b B : ℝ} (hb : 0 ≤ b) (hB : Real.exp (2 * b) ≤ B) {L K 
       · rw [h, Function.update_self, Function.update_self]
       · rw [Function.update_of_ne h, Function.update_of_ne h, glue_of_notMem σ hx]
   rw [e]
-  exact unequal_flip_le hv (L : ℤ) j hj hW true
+  exact unequal_flip_le hv L j hj hW true
 
 theorem chain_descent {b α δ B ε : ℝ} (hb : 0 ≤ b) (hB : Real.exp (2 * b) ≤ B) {L K : ℕ}
     {c s₀ : Stage (n + 2)} (hc : c.free ⊆ wide n L K)
@@ -604,7 +605,8 @@ theorem hasChain_of_paperInputs (h : PaperInputs n) : HasChain (n + 2) := by
     fun x hx ↦ escape_wide 0 (Subset.refl _) hx
   have h4 := chain_freeze hb0 hB.ge (fun A hA he ↦ hrel true A hA he) _ (wide n L (C * L)) rfl
     (box_subset_wide L (C * L)) (Subset.refl _) hesc _ h3
-  rw [hα, herr, hB, hD] at h4
+  have eD : D + 2 + D = D + 2 + ((n + 2 : ℕ) : ℝ) := by rw [← hD]
+  rw [hα, herr, hB, eD] at h4
   refine ⟨_, ⟨∅, fun _ ↦ false⟩, ?_, rfl, fun _ _ _ ↦ rfl, h4⟩
   have hcount := steps_le (n := n) (L := L) (C := C) (w := (wide n L (C * L)).card)
     (l := (levels n L (C * L)).card) hC hLb (card_wide_le hL1) (card_levels_le hL1)
