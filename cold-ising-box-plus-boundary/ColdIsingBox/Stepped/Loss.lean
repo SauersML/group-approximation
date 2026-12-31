@@ -385,7 +385,7 @@ theorem exists_step_loss (hk : 2 ≤ k) : ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧
         (f := fun b ↦ Groups.plaqs b v)
       unfold Groups.load
       rw [e]
-      omega
+      exact le_trans (Nat.le_add_right _ _) (le_of_eq h₀)
     rw [hw]
     have h'' : (P.filter fun p ↦ Fin.tail p.1 = v).card ≤
         1 + Groups.load Groups.plaqs (stdW g U) v + Groups.load Groups.plaqs Sp v := by

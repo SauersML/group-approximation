@@ -91,7 +91,7 @@ theorem low_of_typical (hk : 2 ≤ k) (hD : StepData g Q H) (hR : 1 ≤ R)
   rw [hy0, abs_le]
   by_contra hcon
   have h₁ := hcomp x z (by omega)
-  rw [← cols_eq_compose hk hg] at h₁
+  rw [cols_eq_compose hk hg] at h₁
   have h₂ : spins (ground g) U (site x z) = ground g (site x z) := by
     rw [spins_eq_cols, h₁]
     rfl

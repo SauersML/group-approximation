@@ -105,9 +105,16 @@ Proved, library build green at 545b854861 (31 Dec):
   from `U` to `removeW g U G` with at most `L^(c beta)` labels and loss of probability.
 * Flat side: `Ising/Trace.lean` (`Removal.Trace`, `Removal.Known`), `Removal.exists_paths` exports
   them.
-**P6 is not finished.**  Open: the set `Ts` has to be shown to have nearly full probability, i.e.
-`StepSet.flat` (`flatOf g U` typical; the local loads of the special walls are not controlled),
-and `StepSet.low` with `rho = H/4` from `flat_heights`/`tall_rare`.
+**The former gap (special walls) is closed** (pushed, waiting for CI; see the last commit):
+* `flatOf g U` is now the flat interface of the walls of the *standard* groups only, and the paths
+  are carried onto `spec g U` (base plus special walls).  The special walls need no typicality:
+  they are outside what a standard group covers (`Stepped.outer_of_group`), and by separation their
+  load at `v` is at most `dist^k` (`Stepped.special_le`), like the base.
+* `Stepped/Rare.lean`: `exists_chance_not_typical` (flat part typical with nearly full
+  probability, from `stepGroups_rare`), `low_of_typical`, `exists_stepSet` (the `Ts` with
+  `StepSet`, probability at least `1 - L^(c - beta/c)` in `stepClass g Q H L b0 S`, given
+  `Low g R (compose b0 S)`).  Special groups with `Low` not holding are rare by `flat_heights` /
+  `tall_rare` (under the true law; P7 has to do the decomposition over `(b0, S)`).
 
 (b) tall special groups: **proved**, `Stepped/Tall.lean` (built green in CI run 52963224397).
   No removal estimate for special walls is needed for heights: the number of plaquettes of the whole
@@ -117,10 +124,6 @@ and `StepSet.low` with `rho = H/4` from `flat_heights`/`tall_rare`.
   and `Low g (H/4)` hold (the hypotheses of `stepClass_inSlab`, and the slab hypotheses of
   `stepRemoval`, `stepInfluence`).  `tall_rare`: the other interfaces have probability at most
   `exp (-(beta H / 16))`.
-  **Not covered**: *local* loads of the finite walls of the special group (they count in the loads
-  of `flatOf g U`).  A global bound does not give this, and removing such a wall alone is not
-  controlled, because nearby base plaquettes enter the cluster error.  In the paper these walls are
-  part of the letters of the step word (P7).
 
 ## Remaining
 No `sorry` anywhere. Open hypotheses:
