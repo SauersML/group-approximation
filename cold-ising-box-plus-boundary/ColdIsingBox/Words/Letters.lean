@@ -36,6 +36,8 @@ structure Strips (τ : Type*) where
   q : τ → ℝ
   sz : τ → ℕ
   d : τ → ℤ
+  /-- which blocks of strips can occur as defects (the realizable ones) -/
+  ok : List (Bool ⊕ τ) → Prop := fun _ ↦ True
 
 namespace Strips
 
@@ -66,11 +68,11 @@ def bsize (b : List (Bool ⊕ τ)) : ℕ := (b.map S.size1).sum
 /-- Its displacement. -/
 def bdisp (b : List (Bool ⊕ τ)) : ℤ := (b.map S.disp1).sum
 
-/-- A defect: an irreducible block of at least two strips, of size at most `l`, whose
+/-- A defect: an allowed irreducible block of at least two strips, of size at most `l`, whose
 displacement has the parity of its duration. -/
 def IsDefect (r l : ℕ) (b : List (Bool ⊕ τ)) : Prop :=
   Irreducible Simple r b ∧ 1 < b.length ∧ S.bsize b ≤ l ∧
-    Even ((b.length : ℤ) + S.bdisp b)
+    Even ((b.length : ℤ) + S.bdisp b) ∧ S.ok b
 
 open scoped Classical in
 /-- All defects. -/
@@ -511,12 +513,38 @@ theorem small_tail (h : S.Good) {r l : ℕ} {β c : ℝ} (β0 : 0 ≤ β)
   · rw [le_div_iff₀ R, mul_comm]
     exact hβ
 
-/-- **The kinds of a strip model are good**: decorated strips of weight `exp (-β size)` with `β`
-large. -/
-theorem good (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} {β c : ℝ} (β0 : 0 ≤ β)
-    (hq : ∀ t, S.q t ≤ Real.exp (-β * S.sz t))
-    (hc : 2 * Real.exp (-c) + ∑ t, Real.exp (-c * S.sz t) ≤ 1)
-    (hβ : (2 * r + 2) * (c + 38) ≤ β)
+/-- **The tail bound from a count of the allowed blocks.**  This is the form for a geometry in
+which the pieces of one strip are connected only through other strips, so that the number of blocks
+of a given size is not a product over the strips. -/
+theorem small_tail_of_count (h : S.Good) {r l : ℕ} {a c : ℝ}
+    (hw : ∀ b, S.IsDefect r l b → S.W b ≤ Real.exp (-a * S.bsize b))
+    (hcount : ∀ (n : ℕ) (B : Finset (List (Bool ⊕ τ))),
+      (∀ b ∈ B, S.IsDefect r l b ∧ S.bsize b = n) → (B.card : ℝ) ≤ Real.exp (c * n))
+    (ha : c + 38 ≤ a) :
+    ∑ b : S.Letter r l, (S.W b.1 * S.lam r l ^ b.1.length) * Real.exp (30 * (S.bsize b.1 : ℝ)) ≤
+      1 / 1000 := by
+  have d : ∀ b : S.Letter r l, S.IsDefect r l b.1 := fun b ↦ (mem_alphabet h).1 b.2
+  have len : ∀ b : S.Letter r l, 1 ≤ b.1.length := fun b ↦ by
+    have := (d b).2.1
+    omega
+  refine sum_tail_le (A := S.Letter r l) (b := a) (c := c)
+    (fun b ↦ S.W b.1 * S.lam r l ^ b.1.length) (fun b ↦ S.bsize b.1)
+    (fun b ↦ (len b).trans (length_le_bsize h _)) (fun b ↦ ?_) (fun n ↦ ?_) ha
+  · have lm := lam_spec h r l
+    have p₁ : S.lam r l ^ b.1.length ≤ 1 := pow_le_one₀ lm.1.le (by linarith [lm.2.1])
+    exact (mul_le_of_le_one_right (W_pos h _).le p₁).trans (hw _ (d b))
+  · have inj : Set.InjOn (fun b : S.Letter r l ↦ b.1)
+        ↑(univ.filter fun b : S.Letter r l ↦ S.bsize b.1 = n) :=
+      fun _ _ _ _ e ↦ Subtype.ext e
+    rw [← card_image_of_injOn inj]
+    refine hcount n _ fun b hb ↦ ?_
+    obtain ⟨x, hx, rfl⟩ := mem_image.1 hb
+    exact ⟨d x, (mem_filter.1 hx).2⟩
+
+/-- The kinds of a strip model are good once the tail bound holds. -/
+theorem good_of_small (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ}
+    (small : ∑ b : S.Letter r l,
+      (S.W b.1 * S.lam r l ^ b.1.length) * Real.exp (30 * (S.bsize b.1 : ℝ)) ≤ 1 / 1000)
     (even_TY : Even ((T : ℤ) + Y)) (Y_le : |Y| ≤ 1) (T_large : 1000 ≤ T) (l_le : 100 * l ≤ T)
     (l₁_le : 4 * l₁ ≤ T) : (S.kinds r l T Y l₁).Good := by
   have d : ∀ b : S.Letter r l, S.IsDefect r l b.1 := fun b ↦ (mem_alphabet h).1 b.2
@@ -528,7 +556,7 @@ theorem good (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} {β c : ℝ} (β0
       t_pos := len
       t_le := fun b ↦ ?_
       s_le := fun b ↦ ?_
-      even_ts := fun b ↦ (d b).2.2.2
+      even_ts := fun b ↦ (d b).2.2.2.1
       w_pos := fun b ↦ (len b).trans (length_le_bsize h _)
       w_le := fun b ↦ (d b).2.2.1
       even_TY := even_TY
@@ -536,7 +564,7 @@ theorem good (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} {β c : ℝ} (β0
       T_large := T_large
       l_le := l_le
       l₁_le := l₁_le
-      small := ?_ }
+      small := small }
   · have := length_le_bsize h b.1
     show b.1.length ≤ 2 * S.bsize b.1
     omega
@@ -544,7 +572,16 @@ theorem good (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} {β c : ℝ} (β0
     have c := length_le_bsize h b.1
     show |S.bdisp b.1| + (b.1.length : ℤ) ≤ 2 * (S.bsize b.1 : ℤ)
     omega
-  exact small_tail h β0 hq hc hβ
+
+/-- **The kinds of a strip model are good**: decorated strips of weight `exp (-β size)` with `β`
+large. -/
+theorem good (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} {β c : ℝ} (β0 : 0 ≤ β)
+    (hq : ∀ t, S.q t ≤ Real.exp (-β * S.sz t))
+    (hc : 2 * Real.exp (-c) + ∑ t, Real.exp (-c * S.sz t) ≤ 1)
+    (hβ : (2 * r + 2) * (c + 38) ≤ β)
+    (even_TY : Even ((T : ℤ) + Y)) (Y_le : |Y| ≤ 1) (T_large : 1000 ≤ T) (l_le : 100 * l ≤ T)
+    (l₁_le : 4 * l₁ ≤ T) : (S.kinds r l T Y l₁).Good :=
+  good_of_small h (small_tail h β0 hq hc hβ) even_TY Y_le T_large l_le l₁_le
 
 /-! ## The reflection -/
 
@@ -603,13 +640,13 @@ theorem W_flipS {φ : τ → τ} (q : ∀ t, S.q (φ t) = S.q t) (b : List (Bool
   · exact q t
 
 theorem isDefect_flipS {r l : ℕ} {φ : τ → τ} (sz : ∀ t, S.sz (φ t) = S.sz t)
-    (dp : ∀ t, S.d (φ t) = -S.d t) {b : List (Bool ⊕ τ)} (hb : S.IsDefect r l b) :
-    S.IsDefect r l (b.map (flipS φ)) := by
+    (dp : ∀ t, S.d (φ t) = -S.d t) (okf : ∀ b, S.ok b → S.ok (b.map (flipS φ)))
+    {b : List (Bool ⊕ τ)} (hb : S.IsDefect r l b) : S.IsDefect r l (b.map (flipS φ)) := by
   have simp_f : ∀ x : Bool ⊕ τ, Simple (flipS φ x) ↔ Simple x := by
     intro x
     rcases x with c | t <;> simp [flipS, Simple]
-  obtain ⟨i, long, small, even⟩ := hb
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_⟩
+  obtain ⟨i, long, small, even, okb⟩ := hb
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, okf b okb⟩
   · exact fun e ↦ i.ne (List.map_eq_nil_iff.1 e)
   · exact (renewal_map simp_f _ _).2 i.left
   · rw [List.length_map]
@@ -625,14 +662,16 @@ theorem isDefect_flipS {r l : ℕ} {φ : τ → τ} (sz : ∀ t, S.sz (φ t) = S
 
 /-- The reflection of a defect. -/
 noncomputable def flipL (h : S.Good) {r l : ℕ} {φ : τ → τ} (sz : ∀ t, S.sz (φ t) = S.sz t)
-    (dp : ∀ t, S.d (φ t) = -S.d t) (b : S.Letter r l) : S.Letter r l :=
-  ⟨b.1.map (flipS φ), (mem_alphabet h).2 (isDefect_flipS sz dp ((mem_alphabet h).1 b.2))⟩
+    (dp : ∀ t, S.d (φ t) = -S.d t) (okf : ∀ b, S.ok b → S.ok (b.map (flipS φ)))
+    (b : S.Letter r l) : S.Letter r l :=
+  ⟨b.1.map (flipS φ), (mem_alphabet h).2 (isDefect_flipS sz dp okf ((mem_alphabet h).1 b.2))⟩
 
 /-- **The reflection** of the strips gives that of the defects. -/
 theorem symm (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} (φ : τ → τ) (inv : Function.Involutive φ)
     (q : ∀ t, S.q (φ t) = S.q t) (sz : ∀ t, S.sz (φ t) = S.sz t)
-    (dp : ∀ t, S.d (φ t) = -S.d t) : (S.kinds r l T Y l₁).Symm := by
-  refine ⟨flipL h sz dp, fun b ↦ Subtype.ext (flipS_flipS inv b.1), fun b ↦ ⟨?_, ?_, ?_⟩⟩
+    (dp : ∀ t, S.d (φ t) = -S.d t) (okf : ∀ b, S.ok b → S.ok (b.map (flipS φ))) :
+    (S.kinds r l T Y l₁).Symm := by
+  refine ⟨flipL h sz dp okf, fun b ↦ Subtype.ext (flipS_flipS inv b.1), fun b ↦ ⟨?_, ?_, ?_⟩⟩
   · exact congrArg₂ (fun u n ↦ u * S.lam r l ^ n) (W_flipS q b.1) (List.length_map _)
   · exact List.length_map _
   · exact bdisp_flipS dp b.1
