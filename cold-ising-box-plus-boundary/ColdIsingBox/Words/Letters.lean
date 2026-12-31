@@ -454,6 +454,49 @@ theorem card_bsize_le (h : S.Good) {c : ℝ}
     ← div_eq_mul_inv, div_le_one (Real.exp_pos _)] at k
   exact k
 
+/-- The tail bound of the defects. -/
+theorem small_tail (h : S.Good) {r l : ℕ} {β c : ℝ} (β0 : 0 ≤ β)
+    (hq : ∀ t, S.q t ≤ Real.exp (-β * S.sz t))
+    (hc : 2 * Real.exp (-c) + ∑ t, Real.exp (-c * S.sz t) ≤ 1)
+    (hβ : (2 * r + 2) * (c + 38) ≤ β) :
+    ∑ b : S.Letter r l, (S.W b.1 * S.lam r l ^ b.1.length) * Real.exp (30 * (S.bsize b.1 : ℝ)) ≤
+      1 / 1000 := by
+  have d : ∀ b : S.Letter r l, S.IsDefect r l b.1 := fun b ↦ (mem_alphabet h).1 b.2
+  have len : ∀ b : S.Letter r l, 1 ≤ b.1.length := fun b ↦ by
+    have := (d b).2.1
+    omega
+  have R : (0 : ℝ) < 2 * r + 2 := by positivity
+  refine sum_tail_le (A := S.Letter r l) (b := β / (2 * r + 2)) (c := c)
+    (fun b ↦ S.W b.1 * S.lam r l ^ b.1.length) (fun b ↦ S.bsize b.1)
+    (fun b ↦ (len b).trans (length_le_bsize h _)) (fun b ↦ ?_) (fun n ↦ ?_) ?_
+  · have lm := lam_spec h r l
+    have p₁ : S.lam r l ^ b.1.length ≤ 1 := pow_le_one₀ lm.1.le (by linarith [lm.2.1])
+    show S.W b.1 * S.lam r l ^ b.1.length ≤ Real.exp (-(β / (2 * r + 2)) * S.bsize b.1)
+    refine (mul_le_of_le_one_right (W_pos h _).le p₁).trans ((W_le h hq _).trans ?_)
+    refine Real.exp_le_exp.2 ?_
+    have a := length_le_marked (d b).1 (d b).2.1
+    have m := marked_le_excess h b.1
+    have s := bsize_le (S := S) b.1
+    have t : S.bsize b.1 ≤ (2 * r + 2) * S.excess b.1 := by
+      have := a.trans (Nat.mul_le_mul_left _ m)
+      have e : (2 * r + 2) * S.excess b.1 = (2 * r + 1) * S.excess b.1 + S.excess b.1 := by ring
+      omega
+    have tR : (S.bsize b.1 : ℝ) ≤ (2 * r + 2) * S.excess b.1 := by exact_mod_cast t
+    have : β / (2 * r + 2) * S.bsize b.1 ≤ β * S.excess b.1 := by
+      rw [div_mul_eq_mul_div, div_le_iff₀ R]
+      have := mul_le_mul_of_nonneg_left tR β0
+      linarith
+    linarith
+  · have inj : Set.InjOn (fun b : S.Letter r l ↦ b.1)
+        ↑(univ.filter fun b : S.Letter r l ↦ S.bsize b.1 = n) :=
+      fun _ _ _ _ e ↦ Subtype.ext e
+    rw [← card_image_of_injOn inj]
+    refine card_bsize_le h hc n _ fun b hb ↦ ?_
+    obtain ⟨a, ha, rfl⟩ := mem_image.1 hb
+    exact (mem_filter.1 ha).2
+  · rw [le_div_iff₀ R, mul_comm]
+    exact hβ
+
 /-- **The kinds of a strip model are good**: decorated strips of weight `exp (-β size)` with `β`
 large. -/
 theorem good (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} {β c : ℝ} (β0 : 0 ≤ β)
@@ -483,36 +526,7 @@ theorem good (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} {β c : ℝ} (β0
   · have := length_le_bsize h b.1
     show b.1.length ≤ 2 * S.bsize b.1
     omega
-  have R : (0 : ℝ) < 2 * r + 2 := by positivity
-  refine sum_tail_le (b := β / (2 * r + 2)) (c := c) _ (fun b ↦ S.bsize b.1)
-    (fun b ↦ (len b).trans (length_le_bsize h _)) (fun b ↦ ?_) (fun n ↦ ?_) ?_
-  · have lm := lam_spec h r l
-    have p₁ : S.lam r l ^ b.1.length ≤ 1 := pow_le_one₀ lm.1.le (by linarith [lm.2.1])
-    show S.W b.1 * S.lam r l ^ b.1.length ≤ Real.exp (-(β / (2 * r + 2)) * S.bsize b.1)
-    refine (mul_le_of_le_one_right (W_pos h _).le p₁).trans ((W_le h hq _).trans ?_)
-    refine Real.exp_le_exp.2 ?_
-    have a := length_le_marked (d b).1 (d b).2.1
-    have m := marked_le_excess h b.1
-    have s := bsize_le (S := S) b.1
-    have t : S.bsize b.1 ≤ (2 * r + 2) * S.excess b.1 := by
-      have := a.trans (Nat.mul_le_mul_left _ m)
-      have e : (2 * r + 2) * S.excess b.1 = (2 * r + 1) * S.excess b.1 + S.excess b.1 := by ring
-      omega
-    have tR : (S.bsize b.1 : ℝ) ≤ (2 * r + 2) * S.excess b.1 := by exact_mod_cast t
-    have : β / (2 * r + 2) * S.bsize b.1 ≤ β * S.excess b.1 := by
-      rw [div_mul_eq_mul_div, div_le_iff₀ R]
-      have := mul_le_mul_of_nonneg_left tR β0
-      linarith
-    linarith
-  · have inj : Set.InjOn (fun b : S.Letter r l ↦ b.1)
-        ↑(univ.filter fun b : S.Letter r l ↦ S.bsize b.1 = n) :=
-      fun _ _ _ _ e ↦ Subtype.ext e
-    rw [← card_image_of_injOn inj]
-    refine card_bsize_le h hc n _ fun b hb ↦ ?_
-    obtain ⟨a, ha, rfl⟩ := mem_image.1 hb
-    exact (mem_filter.1 ha).2
-  · rw [le_div_iff₀ R, mul_comm]
-    exact hβ
+  exact small_tail h β0 hq hc hβ
 
 /-! ## The reflection -/
 
