@@ -32,6 +32,8 @@ public import ProximityRoutesKPZ.CutWay
 public import ProximityRoutesKPZ.Connections
 public import ProximityRoutesKPZ.Reroute
 public import ProximityRoutesKPZ.Contacts
+public import ProximityRoutesKPZ.CutMeas
+public import ProximityRoutesKPZ.ContactMeas
 
 /-!
 # What is proved so far

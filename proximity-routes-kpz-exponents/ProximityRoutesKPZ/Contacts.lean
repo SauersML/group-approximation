@@ -543,7 +543,7 @@ lemma Pair.early (h : Pair M V' S j q) {v : ℂ} (mv : OnMap M v) (tv : turns M 
     refine le_of_forall_pos_le_add fun ε hε => ?_
     have hε' : 0 < min ε (sa j ^ 5 / 10) := lt_min hε (by positivity)
     obtain ⟨l, hl, lt⟩ := exists_walk_lt (h.conn' _ v
-      (show OnMap { M with V := V' } S.o₂ from h.side₂.onMap) mv') hε'
+      (OnSide.onMap (M := { M with V := V' }) h.side₂) mv') hε'
     have m1 := min_le_left ε (sa j ^ 5 / 10)
     have m2 := min_le_right ε (sa j ^ 5 / 10)
     have miss : ¬ Meets (ring { M with V := V' } j q) l := by
@@ -683,7 +683,7 @@ lemma Pair.type (h : Pair M V' S j q) {y : ℂ} (my : OnMap M y) (hy : dist y (x
       have := d_triangle valid j21 j1y
       linarith
     by_cases at2 : S.c₁ < d { M with V := V' } S.o₂ S.o₁ + S.c₂
-    · refine Or.inl ⟨S.o₁, show OnMap { M with V := V' } S.o₁ from h.side₁.onMap, close, ?_⟩
+    · refine Or.inl ⟨S.o₁, OnSide.onMap (M := { M with V := V' }) h.side₁, close, ?_⟩
       rw [d_self valid', zero_add]
       exact at2
     · refine Or.inr ⟨?_, close.le⟩
