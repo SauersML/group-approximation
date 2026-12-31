@@ -1,0 +1,15 @@
+{
+  "challenge_module": "RankOneMERigidity.Challenge",
+  "solution_module": "RankOneMERigidity.Solution",
+  "theorem_names": [
+    "RankOneMERigidity.measureEquivalent_real_lattice",
+    "RankOneMERigidity.measureEquivalent_complex_lattice",
+    "RankOneMERigidity.isTaut_real_isomGroup",
+    "RankOneMERigidity.isTaut_complex_isomGroup"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
