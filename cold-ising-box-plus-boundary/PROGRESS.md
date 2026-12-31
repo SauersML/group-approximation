@@ -147,6 +147,9 @@ Proved, library build green at 545b854861 (31 Dec):
 * `Stepped/Given.lean`: **`exists_given_vari_le`** (d = 3): for any set of classes near the level,
   `sum mu(class) Var(meanOf F | class) <= L^(c beta) * flip energy + small errors`.
 
+`mass_mul_vari_biUnion` (same file) splits the full variance into this part and the variance of the
+class means; the second part is what the word step must bound.
+
 **Still open in P7: the step as a word.** Nothing of it is in Lean. Target:
 `Words.Kinds.variance_regular_le` (W5, green). Needed, following section 5 of
 `cold-ising-plus-boundary-...-dimension-3-proof` and section 4 of [S]:

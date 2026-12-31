@@ -254,4 +254,62 @@ theorem exists_given_vari_le : ∃ c c' : ℝ, 0 < c ∧ 0 < c' ∧ AtScales fun
   exact hconds.trans (add_le_add
     (mul_le_mul_of_nonneg_left hpairs (by positivity)) le_rfl)
 
+/-- **The law of total variance** over disjoint classes: the variance over their union is the mean
+of the variances given the class, plus the variance of the class means under the class masses.  With
+`exists_given_vari_le` for the first part, the second (the law of the special group) is what remains
+of the estimate for a boundary condition with a step. -/
+theorem mass_mul_vari_biUnion {ι Ω : Type*} (K : Finset ι) (S : ι → Finset Ω) (μ f : Ω → ℝ)
+    (hdis : Set.PairwiseDisjoint (↑K) S) (hμ : ∀ x, 0 < μ x) :
+    (∑ x ∈ K.biUnion S, μ x) * vari (K.biUnion S) μ f =
+      (∑ κ ∈ K, (∑ x ∈ S κ, μ x) * vari (S κ) μ f) +
+        (∑ κ ∈ K, ∑ x ∈ S κ, μ x) *
+          vari K (fun κ ↦ ∑ x ∈ S κ, μ x) (fun κ ↦ Frame.avg (S κ) μ f) := by
+  have hM : ∑ x ∈ K.biUnion S, μ x = ∑ κ ∈ K, ∑ x ∈ S κ, μ x := Finset.sum_biUnion hdis
+  rcases (K.biUnion S).eq_empty_or_nonempty with he | hne
+  · have h0 : ∀ κ ∈ K, S κ = ∅ := fun κ hκ ↦
+      Finset.subset_empty.1 (he ▸ Finset.subset_biUnion_of_mem S hκ)
+    have h1 : ∑ κ ∈ K, (∑ x ∈ S κ, μ x) * vari (S κ) μ f = 0 :=
+      Finset.sum_eq_zero fun κ hκ ↦ by rw [h0 κ hκ, Finset.sum_empty, zero_mul]
+    have h2 : ∑ κ ∈ K, ∑ x ∈ S κ, μ x = 0 :=
+      Finset.sum_eq_zero fun κ hκ ↦ by rw [h0 κ hκ, Finset.sum_empty]
+    rw [h1, h2, he, Finset.sum_empty, zero_mul, zero_mul, add_zero]
+  have hpos : 0 < ∑ x ∈ K.biUnion S, μ x := Finset.sum_pos (fun x _ ↦ hμ x) hne
+  have hpos' : 0 < ∑ κ ∈ K, ∑ x ∈ S κ, μ x := hM ▸ hpos
+  have hfirst : ∀ κ, ∑ x ∈ S κ, μ x * f x = (∑ x ∈ S κ, μ x) * Frame.avg (S κ) μ f := by
+    intro κ
+    rcases (S κ).eq_empty_or_nonempty with e | h
+    · rw [e, Finset.sum_empty, Finset.sum_empty, zero_mul]
+    · have h' : (∑ x ∈ S κ, μ x) ≠ 0 := (Finset.sum_pos (fun x _ ↦ hμ x) h).ne'
+      unfold Frame.avg
+      rw [mul_div_cancel₀ _ h']
+  have ht : Frame.avg K (fun κ ↦ ∑ x ∈ S κ, μ x) (fun κ ↦ Frame.avg (S κ) μ f) =
+      Frame.avg (K.biUnion S) μ f := by
+    unfold Frame.avg
+    rw [Finset.sum_biUnion hdis, Finset.sum_biUnion hdis]
+    exact congrArg (· / _) (Finset.sum_congr rfl fun κ _ ↦ (hfirst κ).symm)
+  obtain ⟨t, htdef⟩ : ∃ t, t = Frame.avg (K.biUnion S) μ f := ⟨_, rfl⟩
+  have hsplit : ∀ κ, ∑ x ∈ S κ, μ x * (f x - t) ^ 2 =
+      (∑ x ∈ S κ, μ x) * vari (S κ) μ f +
+        (∑ x ∈ S κ, μ x) * (Frame.avg (S κ) μ f - t) ^ 2 := by
+    intro κ
+    rcases (S κ).eq_empty_or_nonempty with e | h
+    · rw [e, Finset.sum_empty, Finset.sum_empty, zero_mul, zero_mul, add_zero]
+    have h' : 0 < ∑ x ∈ S κ, μ x := Finset.sum_pos (fun x _ ↦ hμ x) h
+    rw [← ColdIsing.Flat.sum_sq_avg h' f]
+    obtain ⟨m, hm⟩ : ∃ m, m = Frame.avg (S κ) μ f := ⟨_, rfl⟩
+    have h₀ : ∑ x ∈ S κ, μ x * (f x - m) = 0 := by
+      simp only [mul_sub]
+      rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hfirst κ, ← hm, sub_self]
+    rw [← hm]
+    have e : ∀ x, μ x * (f x - t) ^ 2 =
+        μ x * (f x - m) ^ 2 + 2 * (m - t) * (μ x * (f x - m)) + μ x * (m - t) ^ 2 :=
+      fun x ↦ by ring
+    simp only [e]
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul, h₀,
+      mul_zero, add_zero]
+  rw [← ColdIsing.Flat.sum_sq_avg hpos f, ← ColdIsing.Flat.sum_sq_avg hpos'
+    (fun κ ↦ Frame.avg (S κ) μ f), ht, ← htdef, Finset.sum_biUnion hdis,
+    ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun κ _ ↦ hsplit κ
+
 end ColdIsing.Stepped
