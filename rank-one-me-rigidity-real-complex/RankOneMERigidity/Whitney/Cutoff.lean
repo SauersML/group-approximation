@@ -213,9 +213,10 @@ theorem exists_exact_approx {μ : Measure E} (P : Domain c μ) (k : ℕ) {a : Gr
       ((F.L y).symm : E →L[ℝ] E) with hr
   have hrc : ∀ N, Continuous (r N) := by
     intro N
-    have h1 : Continuous fun y => a (k + 1) y + sgn k • w y - extDeriv (η N) y :=
-      ((ha (k + 1)).continuous.add (hws.continuous.const_smul _)).sub
+    have h1 : Continuous fun y => a (k + 1) y + sgn k • w y - extDeriv (η N) y := by
+      refine Continuous.sub (Continuous.add (ha (k + 1)).continuous ?_)
         (contDiff_extDeriv (hηs N)).continuous
+      exact Continuous.const_smul hws.continuous (sgn k)
     exact (RankOneMERigidity.Lib.Forms.contDiff_compForm (n := 0)).continuous.comp
       (h1.prodMk F.cont_symm)
   -- the uniform bound
@@ -288,7 +289,7 @@ theorem exists_exact_approx {μ : Measure E} (P : Domain c μ) (k : ℕ) {a : Gr
       filter_upwards [Metric.closedBall_mem_nhds y one_pos] with v hv
       exact c.sum_φ hy hN hv
     have h3 : bump c (T N) y = 1 := h2.self_of_nhds
-    have h4 : fderiv ℝ (bump c (T N)) y = 0 := by rw [h2.fderiv_eq, fderiv_fun_const]; rfl
+    have h4 : fderiv ℝ (bump c (T N)) y = 0 := by rw [h2.fderiv_eq, fderiv_fun_const]
     have h5 : alternatizeUncurryFin ((0 : E →L[ℝ] ℝ).smulRight (h y)) = 0 := by
       have e : (0 : E →L[ℝ] ℝ).smulRight (h y) = 0 := by
         ext u v
@@ -306,7 +307,7 @@ theorem exists_exact_approx {μ : Measure E} (P : Domain c μ) (k : ℕ) {a : Gr
     have hGle : ∀ g : Γ, ∀ z ∈ P.D, G (g • z) ≤ ENNReal.ofReal Ctot * s g := by
       intro g z hz
       refine iSup_le fun N => ?_
-      rw [← ofReal_norm_eq_enorm, ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul hCtot0]
+      rw [← ofReal_norm, ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul hCtot0]
       exact ENNReal.ofReal_le_ofReal (bound N g z hz)
     have hfin : ∫⁻ y, G y ^ 2 ∂μ ≠ ⊤ := by
       refine ne_top_of_le_ne_top ?_ (P.lintegral_le hGm hGle)
@@ -314,7 +315,7 @@ theorem exists_exact_approx {μ : Measure E} (P : Domain c μ) (k : ℕ) {a : Gr
       have e : ∀ g, (ENNReal.ofReal Ctot * s g) ^ 2 =
           ENNReal.ofReal (Ctot ^ 2) * ENNReal.ofReal ((s g : ℝ) ^ 2) := by
         intro g
-        rw [mul_pow, ENNReal.ofReal_pow hCtot0, ENNReal.ofReal_pow (s g).2,
+        rw [mul_pow, ENNReal.ofReal_pow hCtot0, ENNReal.ofReal_pow (s g).coe_nonneg,
           ENNReal.ofReal_coe_nnreal]
       simp only [e]
       rw [ENNReal.tsum_mul_left]
@@ -327,7 +328,7 @@ theorem exists_exact_approx {μ : Measure E} (P : Domain c μ) (k : ℕ) {a : Gr
     · simpa using h
     · refine tendsto_const_nhds.congr' ?_
       filter_upwards [lim y] with N hN
-      rw [hN, enorm_zero, zero_pow two_ne_zero]
+      simp [hN]
   have key2 : Tendsto (fun N => eLpNorm (r N) 2 μ) atTop (𝓝 0) := by
     have e : ∀ N, eLpNorm (r N) 2 μ = (∫⁻ y, ‖r N y‖ₑ ^ 2 ∂μ) ^ (1 / 2 : ℝ) := by
       intro N
@@ -341,7 +342,9 @@ theorem exists_exact_approx {μ : Measure E} (P : Domain c μ) (k : ℕ) {a : Gr
   refine ⟨η N, hηs N, ?_, hN⟩
   refine HasCompactSupport.intro (hasCompactSupport_bump (c := c) (T N)) fun y hy => ?_
   change bump c (T N) y • h y = 0
-  rw [image_eq_zero_of_notMem_tsupport hy, zero_smul]
+  rw [image_eq_zero_of_notMem_tsupport hy]
+  ext v
+  simp
 
 end Frame
 

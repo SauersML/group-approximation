@@ -52,30 +52,37 @@ theorem mrank_add_le (f g : Matrix ι κ N) : mrank (f + g) ≤ mrank f + mrank 
     Matrix.mul_add, Matrix.add_mul]
   exact s _ _
 
+section Sequences
+
+variable {p q r : ℕ → Type} [∀ n, Fintype (p n)] [∀ n, Fintype (q n)] [∀ n, Fintype (r n)]
+
 /-- Two sequences of matrices agree up to a rank tending to zero. -/
-def Approx (S T : ℕ → Matrix ι κ N) : Prop := Tendsto (fun n => mrank (S n - T n)) atTop (𝓝 0)
+def Approx (S T : ∀ n, Matrix (p n) (q n) N) : Prop :=
+  Tendsto (fun n => mrank (S n - T n)) atTop (𝓝 0)
 
 /-- A sequence whose rank tends to zero. -/
-def Small (S : ℕ → Matrix ι κ N) : Prop := Tendsto (fun n => mrank (S n)) atTop (𝓝 0)
+def Small (S : ∀ n, Matrix (p n) (q n) N) : Prop := Tendsto (fun n => mrank (S n)) atTop (𝓝 0)
 
-theorem Small.of_le {S : ℕ → Matrix ι κ N} {r : ℕ → ℝ} (h : ∀ n, mrank (S n) ≤ r n)
-    (hr : Tendsto r atTop (𝓝 0)) : Small S :=
-  squeeze_zero (fun n => mrank_nonneg _) h hr
+theorem Small.of_le {S : ∀ n, Matrix (p n) (q n) N} {t : ℕ → ℝ} (h : ∀ n, mrank (S n) ≤ t n)
+    (ht : Tendsto t atTop (𝓝 0)) : Small S :=
+  squeeze_zero (fun n => mrank_nonneg _) h ht
 
-theorem Small.add {S T : ℕ → Matrix ι κ N} (hS : Small S) (hT : Small T) :
+theorem Small.add {S T : ∀ n, Matrix (p n) (q n) N} (hS : Small S) (hT : Small T) :
     Small fun n => S n + T n :=
   Small.of_le (fun n => mrank_add_le _ _) (by simpa using Tendsto.add hS hT)
 
-theorem Small.mul_left {S : ℕ → Matrix κ μ N} (hS : Small S) (T : ℕ → Matrix ι κ N) :
-    Small fun n => T n * S n :=
+theorem Small.mul_left {S : ∀ n, Matrix (p n) (q n) N} (hS : Small S)
+    (T : ∀ n, Matrix (r n) (p n) N) : Small fun n => T n * S n :=
   Small.of_le (fun n => mrank_mul_le_right _ _) hS
 
-theorem Small.mul_right {S : ℕ → Matrix ι κ N} (hS : Small S) (T : ℕ → Matrix κ μ N) :
-    Small fun n => S n * T n :=
+theorem Small.mul_right {S : ∀ n, Matrix (p n) (q n) N} (hS : Small S)
+    (T : ∀ n, Matrix (q n) (r n) N) : Small fun n => S n * T n :=
   Small.of_le (fun n => mrank_mul_le_left _ _) hS
 
+end Sequences
+
 /-- A constant sequence with rank tending to zero is zero. -/
-theorem eq_zero_of_small {Q : Matrix ι κ N} (h : Small fun _ => Q) : Q = 0 :=
+theorem eq_zero_of_small {Q : Matrix ι κ N} (h : Small fun _ : ℕ => Q) : Q = 0 :=
   mrank_eq_zero.1 (tendsto_nhds_unique tendsto_const_nhds h)
 
 /-- The rank of `y` on the range of `fᴴ` is the rank of `f * y`. -/

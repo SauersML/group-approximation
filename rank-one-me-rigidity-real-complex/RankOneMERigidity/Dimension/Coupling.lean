@@ -129,6 +129,7 @@ theorem exists_coupling_algebra [Countable H] (μ : Measure Ω)
     (hG : ∀ g : G, MeasurePreserving (fun w : Ω => g • w) μ μ)
     (hH : ∀ h : H, MeasurePreserving (fun w : Ω => h • w) μ μ)
     {Y : Set Ω} (hYm : MeasurableSet Y) (hYf : μ Y ≠ ⊤) (hY : ∀ᵐ w ∂μ, ∃! h : H, h • w ∈ Y) :
+    haveI := measurableConstSMul_inv (H := H) (Ω := Ω) fun g : G => (hG g).measurable
     ∃ (N : Type) (_ : TracialVonNeumannAlgebra N) (π : Mono (Inv H Ω) G →* N),
       (∀ a, π (star a) = star (π a)) ∧ (∀ a, τ (π a) = phi (nu H μ Y) a) ∧
       ∀ x : N, Spans (Set.range π) x := by

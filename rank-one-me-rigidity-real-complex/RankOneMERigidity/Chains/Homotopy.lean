@@ -98,8 +98,9 @@ theorem hmt_natural {T : Type*} {f' g' : (j : ℕ) → Ch T j →ₗ[ℝ] Ch T j
       have hb : bd j (push s (j + 1) (single x 1)) = push s j (bd j (single x 1)) :=
         bd_push s _
       have h1 : push s (j + 1) (single x 1) = single (s ∘ x) 1 := push_single _ _ _
-      rw [h1, hmt_single, hmt_single, push_cone, map_sub, map_sub, ← hg, ← hf, ← ih, ← hb, h1]
-      rfl
+      rw [h1, hmt_single, hmt_single, push_cone]
+      refine congrArg (cone (s (x 0)) (j + 1)) ?_
+      rw [map_sub, map_sub, ← hg, ← hf, ← ih, ← hb, h1]
     exact LinearMap.congr_fun e z
 
 end RankOneMERigidity.Lib.Chains
