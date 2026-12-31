@@ -23,7 +23,7 @@ set_option linter.unusedSectionVars false
 namespace RankOneMERigidity.Lib.Dim
 
 open MeasureTheory
-open scoped ComplexConjugate
+open scoped ComplexConjugate ComplexOrder
 
 variable {Y : Type} [MeasurableSpace Y] {G : Type} [Group G] [MulAction G Y]
   [MeasurableConstSMul G Y] {μ : Measure Y} [IsFiniteMeasure μ] [SMulInvariantMeasure G Y μ]
@@ -127,7 +127,7 @@ theorem sum_eq_of_coef (hstar : ∀ a, π (star a) = star (π a)) (htau : ∀ a,
     intro b
     rw [hd, mul_sub, map_sub, tau_star_mul_sum hstar htau, tau_star_mul_sum hstar htau,
       sub_eq_zero]
-    exact integral_congr_ae ((h b.g).mono fun y hy => by rw [hy])
+    exact integral_congr_ae ((h b.g).mono fun y hy => by simp only [hy])
   have key' : ∀ m : List (Mono Y G), τ (star (m.map π).sum * d) = 0 := by
     intro m
     induction m with
