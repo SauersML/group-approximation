@@ -23,6 +23,7 @@ set_option autoImplicit false
 
 open Finset
 open Equiv (Perm)
+open Fin.NatCast Fin.CommRing
 
 namespace RandomStirring.Yard
 
@@ -164,7 +165,7 @@ lemma ret_swapped {s t : X} (hs : s ∈ S0) (ht : t ∈ S0) (hst : s ≠ t) {n m
     intro i hi
     have h1 : (F' ^ i) ((F ^ (m + 1)) t) = (F ^ i) ((F ^ (m + 1)) t) := by
       refine pow_congr_along i fun j hj => ?_
-      rw [← Perm.mul_apply, ← pow_add]
+      rw [← Perm.mul_apply (F ^ j), ← pow_add]
       refine off _ (fun e => ?_) (fun e => ?_)
       · exact hst (line_disjoint F S0 ht hs (by omega) hn (e.trans hp)).1.symm
       · have := (line_disjoint F S0 ht ht (by omega) hm (e.trans hq)).2
@@ -220,7 +221,7 @@ lemma prefix_addCoin (acc : List K) (o : Option K) : acc <+: addCoin acc o := by
   cases o with
   | none => exact List.prefix_rfl
   | some k =>
-    unfold addCoin
+    change acc <+: if k ∈ acc then acc else acc ++ [k]
     split
     · exact List.prefix_rfl
     · exact List.prefix_append _ _
@@ -230,7 +231,7 @@ lemma length_addCoin (acc : List K) (o : Option K) :
   cases o with
   | none => exact Nat.le_succ _
   | some k =>
-    unfold addCoin
+    change (if k ∈ acc then acc else acc ++ [k]).length ≤ acc.length + 1
     split
     · exact Nat.le_succ _
     · simp
@@ -240,7 +241,7 @@ lemma mem_addCoin {acc : List K} {o : Option K} {k : K} :
   cases o with
   | none => simp [addCoin]
   | some j =>
-    unfold addCoin
+    change k ∈ (if j ∈ acc then acc else acc ++ [j]) ↔ k ∈ acc ∨ some j = some k
     split
     · rename_i h
       refine ⟨Or.inl, fun hk => hk.elim id fun e => ?_⟩
@@ -251,7 +252,7 @@ lemma nodup_addCoin {acc : List K} (h : acc.Nodup) (o : Option K) : (addCoin acc
   cases o with
   | none => exact h
   | some k =>
-    unfold addCoin
+    change (if k ∈ acc then acc else acc ++ [k]).Nodup
     split
     · exact h
     · rename_i hk
@@ -311,7 +312,7 @@ variable (S : Finset V)
 def S0 : Finset (V × Fin M) := S ×ˢ {0}
 
 lemma mem_S0 {x : V × Fin M} : x ∈ S0 (M := M) S ↔ x.1 ∈ S ∧ x.2 = 0 := by
-  simp [S0, mem_product]
+  rw [S0, mem_product, mem_singleton]
 
 lemma start_mem {s : V} (hs : s ∈ S) : (s, (0 : Fin M)) ∈ S0 (M := M) S := by
   simp [mem_S0, hs]

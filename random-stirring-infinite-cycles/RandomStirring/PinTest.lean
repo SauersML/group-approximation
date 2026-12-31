@@ -595,7 +595,7 @@ lemma sum_coinProb_le (hG : IsGrid G) (β : ℝ)
       MeasurableSet {ω : Rings d | coins N G ω = η} := by
     intro η
     have mc : Measurable fun ω : Rings d => coins N G ω := by
-      refine measurable_pi_lambda _ fun j => ?_
+      refine measurable_pi_iff.2 fun j => ?_
       refine Fin.lastCases ?_ (fun j => ?_) j
       · simp only [coins, Fin.snoc_last]; exact measurable_const
       · simp only [coins, Fin.snoc_castSucc]
@@ -631,7 +631,10 @@ lemma tendsto_close (N : ℕ) (β : ℝ) :
   have meas : ∀ L : ℕ, MeasurableSet (Close (d := d) N L) := by
     intro L
     have mc : ∀ e : BoxEdge d N, ∀ i : ℕ, MeasurableSet {ω : Rings d | i < (ω e.edge).1} :=
-      fun e i => (measurable_fst.comp (measurable_pi_apply e.edge)) measurableSet_Ioi
+      fun e i => by
+        have m : Measurable fun ω : Rings d => (ω e.edge).1 :=
+          measurable_fst.comp (measurable_pi_apply e.edge)
+        exact m (measurableSet_Ioi (a := i))
     have m : MeasurableSet {ω : Rings d | Apart ω N (1 / L)} := by
       unfold Apart
       simp only [Set.setOf_and, Set.ofPred_forall]
@@ -1058,7 +1061,7 @@ theorem pin_test_proof (β : ℝ) (F : Finset (Box d N × ℝ))
         simpa using this
       have mc : MeasurableSet {ω : Rings d | coins N G ω ∈ Yᶜ} := by
         have mc : Measurable fun ω : Rings d => coins N G ω := by
-          refine measurable_pi_lambda _ fun j => ?_
+          refine measurable_pi_iff.2 fun j => ?_
           refine Fin.lastCases ?_ (fun j => ?_) j
           · simp only [coins, Fin.snoc_last]; exact measurable_const
           · simp only [coins, Fin.snoc_castSucc]

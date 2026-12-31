@@ -27,7 +27,7 @@ variable {d : ℕ}
 def shiftRings (v : Site d) (ω : Rings d) : Rings d := fun e => ω (e.1 + v, e.2)
 
 lemma measurable_shiftRings (v : Site d) : Measurable (shiftRings (d := d) v) :=
-  measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  measurable_pi_iff.2 fun _ => measurable_pi_apply _
 
 lemma map_shiftRings (β : ℝ) (v : Site d) :
     (stirLaw d β).map (shiftRings v) = stirLaw d β := by
@@ -47,8 +47,10 @@ lemma map_shiftRings (β : ℝ) (v : Site d) :
       add_sub_cancel_right, Prod.mk.eta]
     rfl
   rw [Measure.map_apply (measurable_shiftRings v)
-    (MeasurableSet.pi s.countable_toSet fun i _ => ht i), e,
-    Measure.infinitePi_pi _ fun _ _ => ht _, prod_image fun a _ b _ h => inj h]
+    (MeasurableSet.pi s.countable_toSet ht), e,
+    Measure.infinitePi_pi _ (fun x hx => by
+      obtain ⟨a, ha, rfl⟩ := mem_image.1 hx
+      simpa [ht'] using ht a ha), prod_image fun a _ b _ h => inj h]
   refine prod_congr rfl fun a _ => ?_
   simp [ht']
 
@@ -80,7 +82,9 @@ lemma carries_iff (ω : Rings d) (x y : Site d) (t : ℝ) :
       exact Carries.jump ⟨e, ends, i, hi, rfl⟩ h1 h2 h3 (ih _ _ h4)
 
 lemma measurableSet_count (e : Edge d) (i : ℕ) : MeasurableSet {ω : Rings d | i < (ω e).1} :=
-  (measurable_fst.comp (measurable_pi_apply e)) measurableSet_Ioi
+  by
+  have m : Measurable fun ω : Rings d => (ω e).1 := measurable_fst.comp (measurable_pi_apply e)
+  exact m (measurableSet_Ioi (a := i))
 
 /-- No ring at `x` at a time `v` with a measurable condition. -/
 lemma measurableSet_noRing (x z : Site d) (C : Rings d → ℝ → Prop)
@@ -246,7 +250,7 @@ lemma carries_shift {ω : Rings d} {v x y : Site d} {t : ℝ}
     exact h _ u h1 h2 c
   | @jump a z b t u hr htu hu hfirst _ ih =>
     refine Carries.jump (z := z - v) ?_ htu hu (fun z' w h1 h2 c => ?_)
-      (ih (z - v) (sub_add_cancel z v) hb)
+      (ih (sub_add_cancel z v) hb)
     · rw [ringsAt_shift, sub_add_cancel, ha]; exact hr
     · rw [ringsAt_shift, ha] at c
       exact hfirst _ w h1 h2 c
@@ -300,7 +304,7 @@ lemma real_someInfinite_sq (hd : 0 < d) (β : ℝ) :
     generateFrom_measurableCylinders.symm mA (ε := ENNReal.ofReal δ)
     (ENNReal.ofReal_pos.2 δ0)
   obtain ⟨J, S, mS, rfl⟩ := (mem_measurableCylinders _).1 hB
-  set B := cylinder J S with hBdef
+  set B := cylinder (α := fun _ : Edge d => Clock) J S with hBdef
   have mB : MeasurableSet B := mS.cylinder J
   have dist : μ.real (B ∆ A) ≤ δ := by
     rw [measureReal_def]
@@ -328,7 +332,7 @@ lemma real_someInfinite_sq (hd : 0 < d) (β : ℝ) :
       (fun g (i : J) => g ⟨((i : Edge d).1 + v, (i : Edge d).2),
         mem_image_of_mem _ i.2⟩) ⁻¹' S with hS'
     have mS' : MeasurableSet S' :=
-      (measurable_pi_lambda _ fun i => measurable_pi_apply _) mS
+      (measurable_pi_iff.2 fun i => measurable_pi_apply _) mS
     have eC : C = (fun (ω : Rings d) (i : J') => ω i) ⁻¹' S' := rfl
     have eB : B = (fun (ω : Rings d) (i : J) => ω i) ⁻¹' S := rfl
     have := two.measure_inter_preimage_eq_mul S S' mS mS'
