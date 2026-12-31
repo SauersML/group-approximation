@@ -309,7 +309,7 @@ theorem MeasOp.apply {T : Ω → E →L[ℂ] F} (hT : MeasOp T) {u : Ω → E} (
       · rw [Set.indicator_of_mem]
         rfl
       · intro c _ hc
-        exact Set.indicator_of_notMem (fun h => hc h.symm) _
+        exact Set.indicator_of_notMem (fun h => hc (Set.mem_singleton_iff.1 h).symm) _
       · exact fun h => absurd (SimpleFunc.mem_range_self _ _) h
     rw [e]
     exact Finset.stronglyMeasurable_fun_sum _ fun c _ =>
