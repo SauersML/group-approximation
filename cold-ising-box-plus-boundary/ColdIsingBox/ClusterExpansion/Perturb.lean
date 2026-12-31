@@ -18,8 +18,6 @@ at a time bounds the change of its logarithm (the analytic step of lemma L9 of `
 
 set_option autoImplicit false
 
-open scoped Classical
-
 namespace PolymerGas
 
 open Finset
