@@ -36,23 +36,26 @@ theorem WordModel.mass_mul_vari_le_typical {W : Kinds A} {keys keys' : Finset ι
     (hG : ∀ w ∈ W.full, G w = g (M.key w)) :
     (∑ κ ∈ keys, mass κ) * vari keys mass g ≤
       M.b * (M.total * variance (W.trueLaw M.rho) (fun x ↦ G x.1)) := by
-  set μ : ι → ℝ := fun κ ↦ if κ ∈ keys then mass κ else 0 with hμ
+  obtain ⟨μ, hμ⟩ : ∃ μ : ι → ℝ, ∀ κ, μ κ = if κ ∈ keys then mass κ else 0 := ⟨_, fun _ ↦ rfl⟩
   have μ0 : ∀ κ ∈ keys', 0 ≤ μ κ := by
     intro κ _
     rw [hμ]
-    change 0 ≤ if κ ∈ keys then mass κ else 0
     split_ifs with h
     · exact mass_nonneg κ h
     · exact le_rfl
   have restrict : ∀ f : ι → ℝ, ∑ κ ∈ keys', μ κ * f κ = ∑ κ ∈ keys, mass κ * f κ := by
     intro f
     rw [← sum_subset hsub fun κ _ hκ ↦ by
-      rw [show μ κ = 0 from if_neg hκ, zero_mul]]
-    exact sum_congr rfl fun κ hκ ↦ by rw [show μ κ = mass κ from if_pos hκ]
+      rw [hμ, if_neg hκ, zero_mul]]
+    exact sum_congr rfl fun κ hκ ↦ by rw [hμ, if_pos hκ]
   have total : ∑ κ ∈ keys', μ κ = ∑ κ ∈ keys, mass κ := by
     have := restrict fun _ ↦ 1
     simpa only [mul_one] using this
-  refine le_trans ?_ (M.mass_mul_vari_le good μ0 g G hG)
+  have nu : ∀ κ ∈ keys', 0 ≤ (if κ ∈ keys then mass κ else 0) := fun κ hκ ↦ hμ κ ▸ μ0 κ hκ
+  have e : (fun κ ↦ if κ ∈ keys then mass κ else 0) = μ := funext fun κ ↦ (hμ κ).symm
+  have main := M.mass_mul_vari_le good nu g G hG
+  rw [e] at main
+  refine le_trans ?_ main
   refine (mass_mul_vari_le_sum keys mass g mass_nonneg (avg keys' μ g)).trans ?_
   rw [← restrict]
   rcases (sum_nonneg μ0).eq_or_lt with h | h

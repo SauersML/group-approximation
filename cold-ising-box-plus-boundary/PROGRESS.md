@@ -260,14 +260,19 @@ untouched.
 
 ## P7, DESIGN-P7.md lemma by lemma
 
-* Prerequisite 9.1 (`Words/`): done.
-* L1 `Stepped/Field.lean`: done.
-* L2 `Stepped/Support.lean` (`theta_support`): done; `exists_gas` now gives positivity of `Z` on
-  every subfamily.
-* L3 `Stepped/Relevance.lean` (`theta_irrelevant`): done.
-* L4 `Stepped/Bound.lean` (`abs_theta_le`): done.
-* L6 `Stepped/Psi.lean`: bounds done, exact identity open.
-* L5 (next): abstract cell symmetry (cells, pieces, vertices, plaquettes, column map), transport of
-  `plaqs`, `IsAllowed`, `FarApart`, `pool`, `polys` (`cluster_map`); instances translation
-  (`fval_translate`) and reflection (`ψ a z = 1 - a (-z-1)`, base shifted by 1 with `fval_shift`).
-* L7 to L18: open.
+Done and compiled:
+* Prerequisite 9.1 (`Words/`).
+* L1 `Stepped/Field.lean`, L2 `Stepped/Support.lean`, L3 `Stepped/Relevance.lean`,
+  L4 `Stepped/Bound.lean`, L6 bounds `Stepped/Psi.lean`.
+* L5 general part `Stepped/Transport.lean` (`WallSym.theta_map`).
+* L15 (`exists_wordModel_of_strips` exports key, rho, b), L18 `Stepped/Typical.lean`.
+
+Pushed, check CI: `Stepped/CellSym.lean` (translations, mirror `mirrorCol c`),
+`Stepped/SymEnv.lean` (`BaseSym.compose_map`, `isFamily_map`), `Stepped/Shift.lean`
+(L5 (i), `theta_shift`).
+
+L5 (ii) is replaced by symmetrizing `Θ` (DESIGN-P7.md §10).
+
+Open: `Env` of a mirrored or translated class, `Θ♭`, `Θsym`; L6 exact identity; L7 to L14;
+L16, L17; S1 to S5; assembly; §9.
+Next step: L9 (two boxes) or `Stepped/Diag.lean` (path fields) for L7, L8.

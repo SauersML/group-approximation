@@ -26,6 +26,7 @@ namespace ColdIsing.Stepped
 
 open Walls Walls.Compose GroupGas Finset
 open ColdIsing.Frame (IsAllowed groupExcess)
+open Contours (Site)
 
 /-- A symmetry of the cells and columns. -/
 structure CellSym (k : ℕ) where

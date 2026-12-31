@@ -242,9 +242,9 @@ theorem act_grp {G : Finset (Cell k → Col)} (hG : IsAllowed Q M G) :
     act (Phi (Q.image σ.ρ) H) (zC β) (DC H (Q.image σ.ρ) β) (σ.grp G) =
       act (Phi Q H) (zC β) (DC H Q β) G := by
   unfold act
-  rw [σ.zC_grp, σ.sum_phi]
-  congr 3
-  exact sum_congr rfl fun F hF ↦ σ.dC hF hG
+  have e : ∑ F ∈ Phi Q H, DC H (Q.image σ.ρ) β (σ.foot' F) (σ.grp G) =
+      ∑ F ∈ Phi Q H, DC H Q β F G := sum_congr rfl fun F hF ↦ σ.dC hF hG
+  rw [σ.zC_grp, σ.sum_phi, e]
 
 /-! ## The class -/
 
@@ -263,23 +263,28 @@ theorem pool_grp (hk : 2 ≤ k) (G : Finset (Cell k → Col)) :
     σ.τ.injective.injOn (fun b hb u ↦ ?_) fun b _ u ↦ σ.plaqs b u
   · rw [image_insert, Function.update_self]
     refine congrArg _ (image_congr fun b hb ↦ ?_)
-    rw [Function.update_of_ne]
-    exact fun e ↦ n₀ (e ▸ hb)
+    have ne : b ≠ b₀ := fun h₀ ↦ n₀ (by rw [← h₀]; exact hb)
+    rw [Function.update_of_ne ne]
   · intro a ha c hc e
+    have ne : ∀ x ∈ S, x ≠ b₀ := fun x hx h₀ ↦ n₀ (by rwa [h₀] at hx)
     rcases mem_insert.1 (mem_coe.1 ha) with ha | ha <;>
       rcases mem_insert.1 (mem_coe.1 hc) with hc | hc
     · rw [ha, hc]
-    · rw [ha, Function.update_self, Function.update_of_ne (fun e ↦ n₀ (e ▸ hc))] at e
-      exact absurd (mem_image_of_mem σ.τ hc) (e ▸ n₀')
-    · rw [hc, Function.update_self, Function.update_of_ne (fun e ↦ n₀ (e ▸ ha))] at e
-      exact absurd (mem_image_of_mem σ.τ ha) (e.symm ▸ n₀')
-    · rw [Function.update_of_ne (fun e ↦ n₀ (e ▸ ha)),
-        Function.update_of_ne (fun e ↦ n₀ (e ▸ hc))] at e
+    · rw [ha, Function.update_self, Function.update_of_ne (ne c hc)] at e
+      refine absurd (mem_image_of_mem σ.τ hc) ?_
+      rw [← e]
+      exact n₀'
+    · rw [hc, Function.update_self, Function.update_of_ne (ne a ha)] at e
+      refine absurd (mem_image_of_mem σ.τ ha) ?_
+      rw [e]
+      exact n₀'
+    · rw [Function.update_of_ne (ne a ha), Function.update_of_ne (ne c hc)] at e
       exact σ.τ.injective e
   · rcases mem_insert.1 hb with e | e
     · rw [e, Function.update_self]
       exact σ.plaqs_base u
-    · rw [Function.update_of_ne (fun e' ↦ n₀ (e' ▸ e))]
+    · have ne : b ≠ b₀ := fun h₀ ↦ n₀ (by rwa [h₀] at e)
+      rw [Function.update_of_ne ne]
       exact σ.plaqs b u
 
 theorem mem_disj {P P' : Finset (Finset (Cell k → Col))} {Φ Φ' : Finset (Finset (Site k))}
@@ -303,7 +308,7 @@ theorem polys_map (hk : 2 ≤ k) (A : Finset (Finset (Cell k → Col) ⊕ Finset
   have sub : σ.poly A ⊆ (pool g' (Q.image σ.ρ) H M b₀' (S.image σ.τ)).disjSum
       (Phi (Q.image σ.ρ) H) ↔ A ⊆ (pool g Q H M b₀ S).disjSum (Phi Q H) := by
     rw [poly_apply, image_subset_iff]
-    exact ⟨fun h v hv ↦ (mem v).1 (h v hv), fun h v hv ↦ (mem v).2 (h v hv)⟩
+    exact ⟨fun h v hv ↦ (mem v).1 (h v hv), fun h v hv ↦ (mem v).2 (h hv)⟩
   rw [sub]
   refine and_congr_right fun hA ↦ ?_
   have hstd : ∀ G ∈ A.toLeft, ∀ b ∈ G, IsStandard b := fun G hG ↦
@@ -396,13 +401,14 @@ theorem weight_map (hk : 2 ≤ k) {A : Finset (Finset (Cell k → Col) ⊕ Finse
     have e : (A.toLeft.filter fun G ↦ Meets F G).image σ.grp =
         (A.toLeft.filter fun G ↦ Meets F G).image (image σ.τ) :=
       image_congr fun G _ ↦ σ.grp_apply G
-    unfold PolymerGas.Interaction.rest
-    rw [sum_image σ.grp.injective.injOn, e, foot_apply, σ.fval _ hadm F hF]
+    have ed : ∑ G ∈ A.toLeft.filter (fun G ↦ Meets F G),
+        DC H (Q.image σ.ρ) β (σ.foot' F) (σ.grp G) =
+          ∑ G ∈ A.toLeft.filter (fun G ↦ Meets F G), DC H Q β F G :=
+      sum_congr rfl fun G hG' ↦ σ.dC hF (hG G (mem_filter.1 hG').1)
     have e₀ := σ.fval ∅ (admissible_empty _ _) F hF
     rw [image_empty] at e₀
-    rw [e₀, ← foot_apply]
-    congr 4
-    exact sum_congr rfl fun G hG' ↦ σ.dC hF (hG G (mem_filter.1 hG').1)
+    unfold PolymerGas.Interaction.rest
+    rw [sum_image σ.grp.injective.injOn, ed, e, foot_apply, σ.fval _ hadm F hF, e₀]
 
 include h h' in
 theorem clC_map (hk : 2 ≤ k) (R : Finset (Site k)) :
@@ -473,7 +479,7 @@ theorem clC_map (hk : 2 ≤ k) (R : Finset (Site k)) :
     | inr F => exact σ.foot_apply F
   unfold clC
   rw [sum_filter, sum_filter, himg, map_eq_image (f := σ.poly.toEmbedding), powerset_image,
-    sum_image (image_injective σ.poly.injective).injOn]
+    sum_image (image_injective σ.poly.toEmbedding.injective).injOn]
   refine sum_congr rfl fun K hK ↦ ?_
   have hK' := mem_powerset.1 hK
   have e : K.image σ.poly.toEmbedding = K.map σ.poly.toEmbedding := (map_eq_image _ _).symm
