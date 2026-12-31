@@ -56,12 +56,17 @@
     `sum_weight_fast_le` (the random walk bound inside (9)), `variance_free` (`wordVar` is the
     variance under the free law of quiet words).
   - `Words.Kinds.variance_true_le`: section 6 for an abstract density `rho` of the words.
-  - **Not proved, estimate (9)**: `variance_true_le` takes `hG` (typical words `G` have at least
-    half of the free mass) as a hypothesis, and its bound contains the true mass of the words
-    outside `G`. Both need the cost of conditioning on the end point (the renewal and second
-    moment argument before (7)) and the form of `rho` that P6/P7 give the words. The hypotheses
-    `hlo`, `hhi`, `hrep` on `rho` have to be derived from `abs_logRho_sub_le` once P7 maps words
-    to step groups. The energy is that of the function cut off outside `G`.
+  - **Estimate (9) and what followed from it** (`Words/{Regular,Typical,TrueStep}.lean`; see the
+    CI note under Remaining): the typical words are `Kinds.Regular`; `sum_bad_le` is (9);
+    `free_mass_ge` is the cost of conditioning on the end point (by symmetry of the defects and
+    Cauchy-Schwarz, no local limit theorem); `variance_regular_le` is `variance_true_le` with
+    `hG`, `hslow`, `hlo`, `hhi`, `hrep` and the two masses all proved.
+    **What P7 has to supply:** `Kinds.Symm` (defects symmetric under up/down) and the two bounds
+    `hup`, `hlow` on `rho` by `Kinds.cost2 κ u v = cost1 κ u + cost1 κ v.reverse` for every split
+    `u ++ v` near the middle.  `cost1` charges a letter of size `w` at time `τ` with
+    `w * (exp (-τ/64) + 1_{τ ≤ κ w})`, and `2 w` up to the last fast beginning: this is what
+    `abs_logRho_sub_le` gives cell by cell (bound (10) of the paper).  That conversion, from the
+    cells of the step group to the letters, needs P7's map and is not in Lean yet.
 * P5 (law of a stepped interface), **proved**:
   `Stepped/Energy.lean` (columns = base plus standard walls; standard walls are flat outside the box,
   can be removed, and `cost_remove` splits the energy into that of the base and the excesses),
