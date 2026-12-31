@@ -567,7 +567,9 @@ theorem sum_ker {x : List (Bool ⊕ A)} (hx : x ∈ K.full) : ∑ y ∈ K.free, 
     unfold ker
     refine div_ne_zero ?_ c
     rw [Ne, Nat.cast_eq_zero]
-    exact (card_pos.2 ⟨p, mem_filter.2 ⟨hp, rfl⟩⟩).ne'
+    have m : p ∈ (K.pairs x).filter (fun q ↦ q.1 ++ K.mid x ++ q.2 = p.1 ++ K.mid x ++ p.2) :=
+      mem_filter.2 ⟨hp, rfl⟩
+    exact (card_pos.2 ⟨p, m⟩).ne'
   unfold ker
   rw [← sum_div, ← Nat.cast_sum, ← card_eq_sum_card_fiberwise maps, div_self c]
 
