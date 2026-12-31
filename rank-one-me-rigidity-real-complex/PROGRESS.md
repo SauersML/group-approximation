@@ -44,6 +44,13 @@ coupling), `Dimension/Vertex.lean` (the equivariant vertex map and its finite fi
 `Chains/Homotopy.lean` (equivariant chain maps of the full simplex which agree on points are
 naturally homotopic), `Dimension/Chase.lean` (sizes of the target may grow with the cutoff).
 
+Also done: `Dimension/Kernel.lean` (matrices over the crossed product from kernels; identities
+are checked on functions of `(y, h)` through `Kern.act`, `Kern.mat_congr_act`) and
+`Dimension/Cochain.lean` (Rips coboundary `cobd` of the source side and `cobd_mat_sq`).
+
+Next step: instantiate `Scale` for the orbit distance of a lattice; then the target-side modules
+and the matrices of `Θ` and `B` with `Kern`.
+
 Plan for the rest. `Γ_s` is the factor acting on the source (side `i`), `Γ_t` the other one,
 `Y` a fundamental domain of `Γ_t`, `X` one of `Γ_s`, `M = L^∞(Y) ⋊ Γ_s`.
 1. Cochains. Source: `L²(Y × tuples of Γ_s)`, a free `M`-module on the tuples beginning at `e`.
