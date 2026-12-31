@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import FullDeckCutoff.Upper
 public import FullDeckCutoff.HeatComparison
 public import FullDeckCutoff.ProductGap
