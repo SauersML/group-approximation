@@ -241,15 +241,16 @@ theorem exists_cond_vari_le {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
     mul_le_mul_of_nonneg_right hC (zero_le_one.trans hl)
   have h4096 : 4096 * (m + 2) * (Q.card + 1) ≤ H := by
     refine le_trans (Nat.mul_le_mul_right _ ?_) hroom
-    exact Nat.le_mul_of_pos_right _ (by omega)
+    exact Nat.le_mul_of_pos_right _ (lt_of_lt_of_le (by norm_num) hL)
   have h1 : 8192 ≤ 4096 * (m + 2) * (Q.card + 1) := by
-    have h := Nat.mul_le_mul (Nat.mul_le_mul_left 4096 (show 2 ≤ m + 2 by omega))
-      (show 1 ≤ Q.card + 1 by omega)
+    have h := Nat.mul_le_mul (Nat.mul_le_mul_left 4096 (Nat.le_add_left 2 m))
+      (Nat.le_add_left 1 Q.card)
     exact le_trans (by norm_num) h
-  have hH : 384 ≤ H := by omega
+  have hH : 384 ≤ H := le_trans (by norm_num) (h1.trans h4096)
   have h8Q : 8 * (m + 1 + 1) * Q.card ≤ H :=
     le_trans (Nat.mul_le_mul (Nat.mul_le_mul_right _ (by norm_num)) (Nat.le_succ _)) h4096
-  have hroomR : Room H (H / 4) := ⟨by omega, by omega⟩
+  have hroomR : Room H (H / 4) :=
+    ⟨(Nat.le_div_iff_mul_le (by norm_num)).2 (le_trans (by norm_num) hH), Nat.mul_div_le _ _⟩
   have hk2 : ((m + 1 + 1 : ℕ) : ℝ) = ((m + 2 : ℕ) : ℝ) := rfl
   have h3 : (3 : ℝ) ≤ ((m + 2 : ℕ) : ℝ) := by exact_mod_cast (show 3 ≤ m + 2 by omega)
   obtain ⟨μ, hμ⟩ : ∃ μ, μ = Bubbles.massOf β (ground g) (cylinder Q H H) := ⟨_, rfl⟩

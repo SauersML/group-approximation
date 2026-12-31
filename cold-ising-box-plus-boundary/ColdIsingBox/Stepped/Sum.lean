@@ -184,7 +184,7 @@ theorem true_mass_near (hk : 2 ≤ k) (hD : StepData g Q H) (hβ : 24 * ((k + 1 
 
 /-- A conditional estimate for `W` gives one for a weight `μ` comparable with `W`. -/
 theorem sum_bad_le {Ω : Type*} {F : Finset Ω} {μ W : Ω → ℝ} {s e ε : ℝ} (hs : 0 ≤ s)
-    (hε : 0 ≤ ε) (p : Ω → Prop) (hW : ∀ x ∈ F, 0 ≤ W x)
+    (hε : 0 ≤ ε) (p : Ω → Prop) [DecidablePred p] (hW : ∀ x ∈ F, 0 ≤ W x)
     (hhi : ∀ x ∈ F, μ x ≤ s * Real.exp e * W x) (hlo : ∀ x ∈ F, s * Real.exp (-e) * W x ≤ μ x)
     (h : chance F W p ≤ ε) :
     ∑ x ∈ F, (if p x then μ x else 0) ≤ Real.exp (2 * e) * ε * ∑ x ∈ F, μ x := by
@@ -210,6 +210,9 @@ theorem sum_bad_le {Ω : Type*} {F : Finset Ω} {μ W : Ω → ℝ} {s e ε : �
   refine h₂.trans ((mul_le_mul_of_nonneg_left h₁ (mul_nonneg hs (Real.exp_pos _).le)).trans ?_)
   rw [e₁]
   exact mul_le_mul_of_nonneg_left h₃ (mul_nonneg (Real.exp_pos _).le hε)
+
+theorem le_half_mul {L M : ℕ} (h₁ : L / 8 ≤ M) (h₂ : 1024 ≤ M) : L ≤ 32 * (M / 2) := by
+  omega
 
 /-- The base and the walls outside the standard groups. -/
 noncomputable def stepKey (g : Cell k → ℤ) (U : Finset (Site (k + 1))) :
@@ -271,9 +274,11 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
     exact le_trans (by norm_num) h
   have hMH : 24 * M ≤ H :=
     le_trans (Nat.mul_le_mul_right _ (by omega : 24 ≤ 8 * L)) hLM
+  have h1M : 1024 ≤ M := h1024.trans hbig
+  have hML : M ≤ H := le_trans (Nat.le_mul_of_pos_left M (by norm_num : 0 < 24)) hMH
   have hsize : Sizes (m + 1) L H M Q :=
-    ⟨hS.base, hS.outside, hS.side, by omega, hS.long, hLM⟩
-  have hH : 384 ≤ H := by omega
+    ⟨hS.base, hS.outside, hS.side, le_trans (by norm_num) h1M, hS.long, hLM⟩
+  have hH : 384 ≤ H := le_trans (by norm_num) (h1M.trans hML)
   have h256 : 128 * (m + 1 + 1) * (Q.card + 1) * 2 ≤ M := by
     refine le_trans ?_ hbig
     have e : 128 * (m + 1 + 1) * (Q.card + 1) * 2 = 256 * (m + 2) * (Q.card + 1) := by ring
@@ -282,12 +287,24 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
   have h128n : 128 * (m + 1 + 1) * (Q.card + 1) ≤ n := by
     rw [hn, Nat.le_div_iff_mul_le (by norm_num)]
     exact h256
-  have h128 : 128 * (m + 1 + 1) * (Q.card + 1) ≤ H := by omega
+  have h128 : 128 * (m + 1 + 1) * (Q.card + 1) ≤ H :=
+    le_trans (le_trans (Nat.le_mul_of_pos_right _ (by norm_num : 0 < 2)) h256) hML
   have h12 : 12 * (m + 1 + 1) * Q.card ≤ n :=
     le_trans (Nat.mul_le_mul (Nat.mul_le_mul_right _ (by norm_num)) (Nat.le_succ _)) h128n
   have h8Q : 8 * (m + 1 + 1) * Q.card ≤ H :=
     le_trans (Nat.mul_le_mul (Nat.mul_le_mul_right _ (by norm_num)) (Nat.le_succ _)) h128
-  have hroomR : Room H (H / 4) := ⟨by omega, by omega⟩
+  have hroomR : Room H (H / 4) :=
+    ⟨(Nat.le_div_iff_mul_le (by norm_num)).2 (le_trans (by norm_num) hH), Nat.mul_div_le _ _⟩
+  have hnn : n * 2 ≤ M := by
+    rw [hn]
+    exact Nat.div_mul_le_self _ _
+  have hn8 : n ≤ H / 8 := by
+    refine (Nat.le_div_iff_mul_le (by norm_num)).2 (le_trans ?_ hMH)
+    calc n * 8 = n * 2 * 4 := by ring
+      _ ≤ M * 4 := Nat.mul_le_mul_right _ hnn
+      _ ≤ 24 * M := by
+        rw [mul_comm]
+        exact Nat.mul_le_mul_right _ (by norm_num)
   have hk2 : ((m + 1 + 1 : ℕ) : ℝ) = ((m + 2 : ℕ) : ℝ) := rfl
   have h3 : (3 : ℝ) ≤ ((m + 2 : ℕ) : ℝ) := by exact_mod_cast (show 3 ≤ m + 2 by omega)
   obtain ⟨F, hF⟩ : ∃ F, F = stepInterfaces g (cylinder Q H H) := ⟨_, rfl⟩
@@ -311,7 +328,7 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
     rw [hlowdef] at h
     have h' : cost (ground g) (cylinder Q H H) U <
         cost (ground g) (cylinder Q H H) ∅ + n := h
-    omega
+    exact lt_of_lt_of_le h' (Nat.add_le_add_left hn8 _)
   have hcap : ∀ U ∈ F, low U → ∀ G ∈ stdGroups g U, groupExcess G ≤ (M : ℤ) := by
     intro U hU h G hG
     have hUF : U ∈ stepInterfaces g (cylinder Q H H) := hF ▸ hU
@@ -333,7 +350,8 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
     have h' : cost (ground g) (cylinder Q H H) U <
         cost (ground g) (cylinder Q H H) ∅ + n := h
     have h₄ := h₀.trans h12
-    have h₂ : cost (ground g) (cylinder Q H H) U ≤ M := by omega
+    have h₂ : cost (ground g) (cylinder Q H H) U ≤ M :=
+      le_trans (le_trans h'.le (Nat.add_le_add_right h₄ _)) (le_trans (le_of_eq (mul_two n).symm) hnn)
     have h₃ : (cost (ground g) (cylinder Q H H) U : ℤ) ≤ (M : ℤ) := by exact_mod_cast h₂
     unfold groupExcess
     omega
@@ -499,7 +517,9 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
       have h₃ := Nat.div_mul_le_self L 8
       calc L / 8 * (8 * L) = (L / 8 * 8) * L := by ring
         _ ≤ L * L := Nat.mul_le_mul_right _ h₃
-    have h₄ : L ≤ 32 * n := by omega
+    have h₄ : L ≤ 32 * n := by
+      rw [hn]
+      exact le_half_mul h₂ h1M
     have h₅ : (L : ℝ) ≤ 32 * n := by exact_mod_cast h₄
     have h₆ : Real.log L ≤ (L : ℝ) := Real.log_le_self hL₀.le
     linarith
@@ -530,9 +550,12 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
       have := mul_le_mul (show Real.exp 1 ≤ 3 by linarith) (show Real.exp 1 ≤ 3 by linarith)
         h₀ (by norm_num)
       linarith
-    have h₂ : (3 : ℝ) ^ 3 ≤ (L : ℝ) ^ 3 := pow_le_pow_left₀ (by norm_num) hL₃ 3
-    rw [show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
-    norm_num at h₂ ⊢
+    have h₂ : (27 : ℝ) ≤ (L : ℝ) ^ (3 : ℕ) :=
+      le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hL₃ 3)
+    have e : (L : ℝ) ^ (3 : ℝ) = (L : ℝ) ^ (3 : ℕ) := by
+      rw [← Real.rpow_natCast]
+      norm_num
+    rw [e]
     linarith
   obtain ⟨y, hy⟩ : ∃ y : ℝ, y = (L : ℝ) ^ (c₀ - β / (128 * c₀)) := ⟨_, rfl⟩
   have hy₀ : 0 ≤ y := by
@@ -540,8 +563,8 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
     exact Real.rpow_nonneg hL₀.le _
   rw [← hy] at x₁ x₂
   have s₁ : Real.exp (2 * 1) * ε + Real.exp (-(β * n / 2)) ≤ (Real.exp (2 * 1) + 1) * y := by
-    have := mul_le_mul_of_nonneg_left x₁ (Real.exp_pos (2 * 1)).le
-    linarith
+    rw [add_mul, one_mul]
+    exact add_le_add (mul_le_mul_of_nonneg_left x₁ (Real.exp_pos (2 * 1)).le) x₂
   refine s₁.trans ((mul_le_mul_of_nonneg_right he hy₀).trans ?_)
   rw [hy, ← Real.rpow_add hL₀]
   refine Real.rpow_le_rpow_of_exponent_le hL₁ ?_
