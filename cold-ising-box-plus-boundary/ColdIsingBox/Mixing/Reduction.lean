@@ -123,16 +123,15 @@ theorem mixes_of_hasChain {d : ℕ} (hd : 2 ≤ d) (h : HasChain d) :
   have hL1 : (1 : ℝ) ≤ L := by linarith
   have hL0 : (0 : ℝ) < L := one_pos.trans_le hL1
   obtain ⟨n, s₀, hn, hs₀, hlow, hch⟩ := h₁ L hLa
-  obtain ⟨c, hc⟩ : ∃ c : Stage d, c = frozen (cube d L) := ⟨_, rfl⟩
+  generalize hc : frozen (cube d L) = c at hlow hch σ ⊢
   have hcout : ∀ v, c.out v = true := by
     intro v
-    rw [hc]
+    rw [← hc]
     rfl
   have hcard : (c.free.card : ℝ) = (L : ℝ) ^ (d : ℝ) := by
-    rw [hc, Real.rpow_natCast]
+    rw [← hc, Real.rpow_natCast]
     change (((cube d L).card : ℕ) : ℝ) = _
     rw [ColdIsing.PlusStart.card_cube, Nat.cast_pow]
-  rw [← hc] at hlow hch σ ⊢
   have hn0 : n ≠ 0 := by
     intro h0
     rw [h0] at hch
@@ -174,7 +173,7 @@ theorem mixes_of_hasChain {d : ℕ} (hd : 2 ≤ d) (h : HasChain d) :
       have h5 := le_mul_of_one_le_right h4 hb1
       linarith)) ht)
     rw [ColdIsing.Spins.gibbs_eq, ColdIsing.Spins.glauber_eq] at h3
-    rw [hc]
+    rw [← hc]
     exact h3
   have hfinal := tv_any_start_le hb0 ht0 c σ hP hν hE
     fun f hf ↦ hle f f (le_of_fill_le hf)

@@ -32,11 +32,11 @@ theorem plus_boundary_mixing_of_hasChain (d : ℕ) (hd : 3 ≤ d)
   obtain ⟨L₀, h''⟩ := h' b hb
   refine ⟨L₀, fun L hL σ t ht ↦ ?_⟩
   have h1 := h'' L hL σ t ht
-  have e1 : ColdIsing.Stages.dyn b (ColdIsing.PlusStart.frozen (cube d L)) =
+  have e1 : ColdIsing.Stages.dyn b (ColdIsing.PlusStart.frozen (ColdIsing.Frame.cube d L)) =
       glauber (weight b plus (cube d L)) := by
     rw [weight_eq, glauber_eq]
     rfl
-  have e2 : ColdIsing.Stages.law b (ColdIsing.PlusStart.frozen (cube d L)) =
+  have e2 : ColdIsing.Stages.law b (ColdIsing.PlusStart.frozen (ColdIsing.Frame.cube d L)) =
       gibbs (weight b plus (cube d L)) := by
     rw [weight_eq, gibbs_eq]
     rfl
