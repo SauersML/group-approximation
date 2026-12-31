@@ -27,7 +27,6 @@ all its isometries, so it contains the orientation reversing and the antiholomor
 
 @[expose] public section
 
--- BEGIN SHARED BLOCK (byte-identical in `RankOneMERigidity/Challenge.lean` and `RankOneMERigidity/Defs.lean`)
 
 set_option autoImplicit false
 
@@ -198,6 +197,5 @@ def IsTautRealIsomGroup : Prop :=
 def IsTautComplexIsomGroup : Prop :=
   ∀ {n : ℕ}, 3 ≤ n → ∀ (μ : Measure (isomGroup ℂ n)) [μ.IsHaarMeasure], IsTaut μ
 
--- END SHARED BLOCK
 
 end RankOneMERigidity
