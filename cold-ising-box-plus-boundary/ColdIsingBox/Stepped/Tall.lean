@@ -6,7 +6,6 @@ module
 
 public import Mathlib
 public import ColdIsingBox.Stepped.Slab
-public import ColdIsingBox.Stepped.Law
 public import ColdIsingBox.Ising.RareInterfaces
 public import ColdIsingBox.Ising.Frame.Region
 
