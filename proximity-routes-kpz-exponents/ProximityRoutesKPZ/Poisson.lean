@@ -214,7 +214,7 @@ lemma measurable_card_cellFin {A : Set ℂ} (hA : MeasurableSet A) (i : ℤ × �
       ext p; simp
     rw [e]
     exact Finset.measurableSet_biInter _ fun l _ => (measurableSet_eq_fun (hm l) (hm k)).compl
-  exact key _ ((hm k hA).inter hrest) fun _ => Iff.rfl
+  convert key _ ((hm k hA).inter hrest) (fun _ => Iff.rfl)
 
 lemma unif_fiber (i : ℤ × ℤ) (z : ℂ) : unif {p | cellPoint i p = z} = 0 := by
   have h := Measure.map_apply (μ := unif) (measurable_cellPoint i) (measurableSet_singleton z)
