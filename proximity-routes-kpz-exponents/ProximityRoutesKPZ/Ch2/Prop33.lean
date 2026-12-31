@@ -51,7 +51,9 @@ lemma exists_large_base {K : ℝ} (hK : 0 < K) :
 theorem exists_ratio (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) (α : ℝ)
     (hα : 0 < α) (hα3 : α ≤ 1 / 3) :
     ∃ μ : ℝ, 1 < μ ∧ ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-      (ω : Ω → Set ℂ), IsPoissonProcess P ω → ∃ C : ℝ, 0 < C ∧ ∀ s t : ℝ, 1 ≤ s → s ≤ t →
+      (ω : Ω → Set ℂ), IsPoissonProcess P ω →
+        Tendsto (fun n : ℕ => qdev E μ P ω n / n) atTop (𝓝 0) ∧
+          ∃ C : ℝ, 0 < C ∧ ∀ s t : ℝ, 1 ≤ s → s ≤ t →
         Rq (fun n : ℕ => qdev E μ P ω n) α t
           ≤ C * (t / s) ^ (7 / 10 : ℝ) * Rq (fun n : ℕ => qdev E μ P ω n) α s := by
   obtain ⟨μ, hμ1, hlim, c, η, L0, hc, hη, hL0, hlow⟩ := exists_variance.{u} E hE α hα hα3
@@ -78,6 +80,7 @@ theorem exists_ratio (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     rw [hμμ]; exact (hq Ω P ω hω).2.2.2
   set q : ℕ → ℝ := fun n : ℕ => qdev E μ P ω n with hqdef
   have hRo := tendsto_Rq_div (q := q) (α := α) hα.le (by linarith) hqo
+  refine ⟨hqo, ?_⟩
   obtain ⟨T, hT⟩ := eventually_atTop.1 (hRo.eventually_le_const hη)
   set K : ℝ := √(C / c) with hK
   have hK0 : 0 < K := sqrt_pos.2 (div_pos hC hc)
