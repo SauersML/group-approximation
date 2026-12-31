@@ -230,7 +230,7 @@ theorem exists_tube (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     have c2 := coord b1' b2' h1' h2' d'
     have := ha q.re q.im q'.re q'.im c1.1 c1.2 c2.1 c2.2
     rw [eu, ev] at this
-    exact (this n1 n2).trans (le_abs_self _)
+    exact this n1 n2
   -- the three pieces on the line
   have nrm : ∀ t : ℝ, 0 ≤ t → ‖(⟨t, 0⟩ : ℂ)‖ = t := fun t ht => by
     have e : (⟨t, 0⟩ : ℂ) = (t : ℂ) := by apply Complex.ext <;> simp
