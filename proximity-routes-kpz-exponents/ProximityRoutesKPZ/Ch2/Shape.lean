@@ -512,8 +512,9 @@ theorem exists_shape (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   have hmlo : C1 * r ≤ m := by linarith
   have hnm : n ≤ m := by omega
   clear_value m n
+  have hm0 : (0 : ℝ) < m := by linarith
   set L : ℝ := 16 * m with hL
-  have hL0 : 0 < L := by positivity
+  have hL0 : 0 < L := by rw [hL]; exact mul_pos (by norm_num) hm0
   have hL1 : 1 ≤ L := by linarith
   have hS : Setting E μ P ω α L (Rq q α L) := setting_Rq hL1
   set z : ℝ := r ^ (9 / 10 : ℝ) / 4 with hz
@@ -563,7 +564,8 @@ theorem exists_shape (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       refine hZ.mono ?_
       rw [hD, mul_assoc]
       refine mul_le_mul_of_nonneg_left (hQle.trans (hRL.trans ?_)) hCf.le
-      rw [mul_assoc, ← mul_rpow (by positivity) hr00.le]
+      refine le_trans ?_ (mul_assoc M ((48 * C1) ^ (7 / 10 : ℝ)) (r ^ (7 / 10 : ℝ))).symm.le
+      rw [← mul_rpow (show (0 : ℝ) ≤ 48 * C1 by positivity) hr00.le]
       refine mul_le_mul_of_nonneg_left (rpow_le_rpow hL0.le ?_ (by norm_num)) hM0.le
       have e : 48 * C1 * r = 48 * (C1 * r) := by ring
       linarith
