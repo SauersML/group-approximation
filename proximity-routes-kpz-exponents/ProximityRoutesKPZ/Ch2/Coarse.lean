@@ -133,9 +133,8 @@ theorem exists_moment (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule
   refine ⟨Z, hZm, hZ0, ?_, ?_⟩
   · have e2 : ∀ a, lam * Z a / A = lam * (K m * M ^ α) * Z a / At := by
       intro a
-      have := hKM.ne'
-      rw [hAt]
-      field_simp
+      rw [hAt, div_eq_div_iff hA0.ne' (mul_ne_zero hKM.ne' hA0.ne')]
+      ring
     simp only [e2]
     exact hZI.trans (ENNReal.ofReal_le_ofReal
       (Finset.single_le_sum (fun m _ => (hCb m).le) hmS))
