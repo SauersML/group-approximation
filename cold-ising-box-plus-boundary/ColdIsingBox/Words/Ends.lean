@@ -117,7 +117,7 @@ theorem sum_sq_le_word (f : Perm (Fin n) → ℝ) (O : Finset (Perm (Fin n)))
     ∑ σ ∈ Y, (f σ - f (σ * w.prod)) ^ 2 ≤ (m : ℝ) ^ 2 * B := by
   refine (sum_sq_le_path f O w Y hY).trans ?_
   have h : (w.map (move f O)).sum ≤ w.length * B := by
-    have := List.sum_le_card_nsmul (w.map (move f O)) B fun x hx ↦ by
+    have := List.sum_le_length_nsmul (w.map (move f O)) B fun x hx ↦ by
       obtain ⟨ρ, hρ, rfl⟩ := List.mem_map.1 hx
       exact hw ρ hρ
     simpa using this
@@ -130,7 +130,7 @@ theorem sum_sq_le_word (f : Perm (Fin n) → ℝ) (O : Finset (Perm (Fin n)))
 theorem perm_eq_prod_support (ρ : Perm (Fin n)) :
     ∃ w : List (Perm (Fin n)), w.length ≤ n ∧ w.prod = ρ ∧
       ∀ τ ∈ w, ∃ i j, ρ i ≠ i ∧ ρ j ≠ j ∧ τ = swap i j := by
-  have key : ∀ m, ∀ ρ : Perm (Fin n), ρ.support.card = m →
+  have key : ∀ m, ∀ ρ : Perm (Fin n), ρ.supportFinset.card = m →
       ∃ w : List (Perm (Fin n)), w.length ≤ m ∧ w.prod = ρ ∧
         ∀ τ ∈ w, ∃ i j, ρ i ≠ i ∧ ρ j ≠ j ∧ τ = swap i j := by
     intro m
@@ -143,7 +143,7 @@ theorem perm_eq_prod_support (ρ : Perm (Fin n)) :
         by_contra h
         push Not at h
         exact h1 (Equiv.ext h)
-      have hlt := Perm.card_support_swap_mul hx
+      have hlt := Perm.card_supportFinset_swap_mul hx
       rw [hρ] at hlt
       obtain ⟨w, hw, hp, hm⟩ := ih _ hlt (swap x (ρ x) * ρ) rfl
       have hx' : ρ (ρ x) ≠ ρ x := fun e ↦ hx (ρ.injective e)
@@ -160,7 +160,7 @@ theorem perm_eq_prod_support (ρ : Perm (Fin n)) :
         · obtain ⟨i, j, hi, hj, e⟩ := hm τ h
           exact ⟨i, j, hsub i hi, hsub j hj, e⟩
   obtain ⟨w, hw, hp, hm⟩ := key _ ρ rfl
-  exact ⟨w, hw.trans (by simpa using ρ.support.card_le_univ), hp, hm⟩
+  exact ⟨w, hw.trans (by simpa using ρ.supportFinset.card_le_univ), hp, hm⟩
 
 /-- The variance on a finite set is at most the mean squared difference of two points. -/
 theorem sum_sq_sub_mean_le {β : Type*} (F : Finset β) (g : β → ℝ) :
@@ -169,7 +169,7 @@ theorem sum_sq_sub_mean_le {β : Type*} (F : Finset β) (g : β → ℝ) :
   rcases F.eq_empty_or_nonempty with rfl | hF
   · simp
   have hN : (0 : ℝ) < F.card := by exact_mod_cast hF.card_pos
-  rw [sum_div]
+  conv_rhs => rw [sum_div]
   refine sum_le_sum fun x _ ↦ ?_
   have h := sq_sum_le_card_mul_sum_sq (s := F) (f := fun y ↦ g x - g y)
   rw [sum_sub_distrib, sum_const, nsmul_eq_mul] at h
@@ -309,6 +309,7 @@ theorem quiet_word (S : Finset (Fin n)) (l d : ℕ) : ∀ a b : Fin n, (b : ℕ)
       · have := mem_inner.1 (mem_quiet.1 hτ k c)
         omega
 
+set_option maxHeartbeats 1000000 in
 /-- The change under any exchange of two places is bounded by the changes under the exchanges of
 adjacent places. -/
 theorem move_swap_le (hS : S.card < (inner n l).card) (f : Perm (Fin n) → ℝ) {A : ℝ}
@@ -427,8 +428,7 @@ theorem move_swap_le (hS : S.card < (inner n l).card) (f : Perm (Fin n) → ℝ)
     refine le_trans (le_of_eq (if_pos hk2).symm)
       (single_le_sum (f := fun k ↦ if σ k ∉ S then (f σ - f (σ * swap a b)) ^ 2 else 0)
         (fun _ _ ↦ ?_) hk1)
-    split_ifs
-    exacts [sq_nonneg _, le_rfl]
+    split_ifs <;> positivity
   refine hcover.trans ((sum_le_sum hk).trans ?_)
   rw [sum_const, nsmul_eq_mul]
   have hc : ((inner n l).card : ℝ) ≤ n := by
@@ -456,13 +456,15 @@ theorem apply_of_mem_fibre {q : S → Fin n} {σ : Perm (Fin n)} (h : σ ∈ fib
   rw [← (mem_fibre.1 h).2]
   exact σ.apply_symm_apply _
 
+set_option maxHeartbeats 1000000 in
 /-- The variance inside a fibre: only signs move. -/
 theorem fibre_variance_le (f : Perm (Fin n) → ℝ) (q : S → Fin n) :
     ∑ σ ∈ fibre S l q, (f σ - (∑ τ ∈ fibre S l q, f τ) / (fibre S l q).card) ^ 2 ≤
       (n : ℝ) ^ 2 * ∑ p : Fin n × Fin n, move f (fibre S l q) (swap p.1 p.2) := by
-  set F := fibre S l q with hF
-  set W := ∑ p : Fin n × Fin n, move f F (swap p.1 p.2) with hW
-  have hW0 : 0 ≤ W := sum_nonneg fun _ _ ↦ move_nonneg _ _ _
+  obtain ⟨F, hF⟩ : ∃ F, F = fibre S l q := ⟨_, rfl⟩
+  obtain ⟨W, hW⟩ : ∃ W, W = ∑ p : Fin n × Fin n, move f F (swap p.1 p.2) := ⟨_, rfl⟩
+  rw [← hF, ← hW]
+  have hW0 : 0 ≤ W := hW ▸ sum_nonneg fun _ _ ↦ move_nonneg _ _ _
   rcases F.eq_empty_or_nonempty with h | ⟨σ₀, hσ₀⟩
   · rw [h, sum_empty]
     positivity
@@ -471,7 +473,8 @@ theorem fibre_variance_le (f : Perm (Fin n) → ℝ) (q : S → Fin n) :
   have hmul : ∀ σ ∈ F, ∀ π ∈ K, σ * π ∈ F := by
     intro σ hσ π hπ
     have hπ' : ∀ s, π (q s) = q s := (mem_filter.1 hπ).2
-    have hσF : σ ∈ fibre S l q := hσ
+    have hσF : σ ∈ fibre S l q := hF ▸ hσ
+    rw [hF]
     refine mem_fibre.2 ⟨mem_quiet.2 fun k hk ↦ ?_, ?_⟩
     · rw [Perm.mul_apply] at hk
       have e : π k = q ⟨_, hk⟩ := by
@@ -479,10 +482,10 @@ theorem fibre_variance_le (f : Perm (Fin n) → ℝ) (q : S → Fin n) :
         rw [apply_of_mem_fibre hσF]
       have e' : k = q ⟨_, hk⟩ := π.injective (e.trans (hπ' _).symm)
       refine mem_quiet.1 (mem_fibre.1 hσF).1 k ?_
-      have h2 : σ k ∈ S := by
-        conv_lhs => rw [e', apply_of_mem_fibre hσF]
-        exact hk
-      exact h2
+      have h3 := apply_of_mem_fibre hσF ⟨_, hk⟩
+      rw [← e'] at h3
+      rw [h3]
+      exact hk
     · rw [places_mul, (mem_fibre.1 hσF).2]
       funext s
       rw [Equiv.symm_apply_eq]
@@ -490,7 +493,7 @@ theorem fibre_variance_le (f : Perm (Fin n) → ℝ) (q : S → Fin n) :
   have hdiv : ∀ σ ∈ F, ∀ τ ∈ F, σ⁻¹ * τ ∈ K := by
     intro σ hσ τ hτ
     refine mem_filter.2 ⟨mem_univ _, fun s ↦ ?_⟩
-    rw [Perm.mul_apply, apply_of_mem_fibre hτ, Perm.inv_eq_iff_eq, apply_of_mem_fibre hσ]
+    rw [Perm.mul_apply, apply_of_mem_fibre (hF ▸ hτ), Perm.inv_eq_iff_eq, apply_of_mem_fibre (hF ▸ hσ)]
   have himg : ∀ σ ∈ F, K.image (σ * ·) = F := by
     intro σ hσ
     ext τ
@@ -527,10 +530,13 @@ theorem fibre_variance_le (f : Perm (Fin n) → ℝ) (q : S → Fin n) :
         intro h σ hσ
         exact ⟨hσ, ih (fun τ hτ ↦ h τ (List.mem_cons_of_mem _ hτ)) _
           (hmul σ hσ ρ (h ρ List.mem_cons_self))⟩
-    have h := sum_sq_le_word f F w F (hstay w hwK) hW0 (fun ρ hρ ↦ by
+    have hmv : ∀ ρ ∈ w, move f F ρ ≤ W := fun ρ hρ ↦ by
       obtain ⟨i, j, _, _, rfl⟩ := hm ρ hρ
+      rw [hW]
       exact single_le_sum (f := fun p : Fin n × Fin n ↦ move f F (swap p.1 p.2))
-        (fun _ _ ↦ move_nonneg _ _ _) (mem_univ (i, j))) hw
+        (fun _ _ ↦ move_nonneg _ _ _) (mem_univ (i, j))
+    have h : ∑ σ ∈ F, (f σ - f (σ * w.prod)) ^ 2 ≤ (n : ℝ) ^ 2 * W :=
+      sum_sq_le_word f F w F (hstay w hwK) hW0 hmv hw
     rwa [hp] at h
   refine (sum_sq_sub_mean_le F f).trans ?_
   rw [div_le_iff₀ hN, hpairs]
@@ -560,6 +566,7 @@ theorem exists_perm_inner (q q' : S → Fin n) (hq : Function.Injective q)
   rw [show q' s = ((r' s : {k // k ∈ inner n l}) : Fin n) from rfl,
     Perm.ofSubtype_apply_coe, h1]
 
+set_option maxHeartbeats 2000000 in
 /-- **Arrangements with quiet ends.** -/
 theorem variance_le_quiet (hS : S.card < (inner n l).card) (f : Perm (Fin n) → ℝ) :
     ∑ σ ∈ quiet S l, (f σ - (∑ τ ∈ quiet S l, f τ) / (quiet S l).card) ^ 2 ≤
