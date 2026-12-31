@@ -7,6 +7,7 @@ module
 public import RankOneMERigidity.Whitney.Cutoff
 public import RankOneMERigidity.Taut.Frame.Assembly
 public import RankOneMERigidity.Taut.Quotient.Motion
+public import RankOneMERigidity.Taut.Lattice.Hyp
 
 /-!
 # The cover, the frame and the fundamental domain of a cocompact lattice
