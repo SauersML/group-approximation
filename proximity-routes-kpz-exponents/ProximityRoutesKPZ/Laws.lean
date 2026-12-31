@@ -20,7 +20,7 @@ set_option autoImplicit false
 open MeasureTheory Set Metric Filter
 open ProximityRoutesKPZ.Good ProximityRoutesKPZ.Cells ProximityRoutesKPZ.Fence
 open ProximityRoutesKPZ.Irregular ProximityRoutesKPZ.Law ProximityRoutesKPZ.Relabel
-open ProximityRoutesKPZ.Cut
+open ProximityRoutesKPZ.Cut ProbabilityTheory
 open scoped ENNReal
 
 namespace ProximityRoutesKPZ
@@ -79,7 +79,7 @@ lemma measurable_moved (hE : IsNetworkRule E) (hv : Valid (mapOf E N μ K ∅)) 
     intro M
     refine (measurable_pi_apply t).comp ?_
     exact measurable_run M (fun _ : Contents × Contents => strat E N μ K S)
-      (fun n s => (measurableSet_strat E N μ K S hE hv s1 s2 n s).preimage measurable_snd) ∅
+      (fun n s => (measurableSet_strat hE hv s1 s2 n s).preimage measurable_snd) ∅
       measurable_fst measurable_snd
   have e : (fun p : Contents × Contents => moved E N μ K S p.1 p.2 t) ⁻¹' B
       = ⋃ M : ℕ, ⋂ k : ℕ, ⋂ _ : M ≤ k,
@@ -142,7 +142,7 @@ lemma law_moved (hE : IsNetworkRule E) (hv : Valid (mapOf E N μ K ∅)) (s1 : S
     have e : (fun p : Contents × Contents => R (moved E N μ K S p.1 p.2)) ⁻¹' Set.univ.pi A
         = (fun p : Contents × Contents => moved E N μ K S p.1 p.2) ⁻¹' Set.pi (s : Set _) A' := by
       ext p
-      simp only [mem_preimage, Set.mem_univ_pi, Set.mem_pi, Finset.mem_coe]
+      simp only [mem_preimage, Set.mem_pi, Set.mem_univ, true_implies, Finset.mem_coe]
       constructor
       · intro h i hi
         simp only [hA', dif_pos hi]
@@ -154,7 +154,7 @@ lemma law_moved (hE : IsNetworkRule E) (hv : Valid (mapOf E N μ K ∅)) (s1 : S
     have Pm : MeasurableSet (Set.pi (s : Set (ℤ × ℤ)) A') :=
       MeasurableSet.pi s.countable_toSet fun i _ => A'm i
     have final := lintegral_final nu ρ J (strat E N μ K S)
-      (measurableSet_strat E N μ K S hE hv s1 s2) (fresh_strat E N μ K S) feeds s
+      (measurableSet_strat hE hv s1 s2) (fresh_strat E N μ K S) feeds s
       (fun t ht => hs t (Finset.mem_coe.1 ht)) A' A'm
     rw [e, ← lintegral_indicator_one (mm Pm),
       lintegral_prod _ (measurable_one.indicator (mm Pm)).aemeasurable]
@@ -247,7 +247,7 @@ lemma content_mix (U : Set ℂ) (y : Contents) (W : Set ℂ)
   have g : w + corner v ∈ Law.glue y ↔ w ∈ (y v).1 := by
     change w + corner v - corner (tileOf (w + corner v)) ∈ (y (tileOf (w + corner v))).1 ↔ _
     rw [tv, add_sub_cancel_right]
-  simp only [mix, mem_union, mem_inter_iff, mem_sdiff, g]
+  simp only [mix, mem_union, mem_inter_iff, Set.mem_sdiff, g]
   tauto
 
 /-- A cell inside the disc keeps its law. -/
