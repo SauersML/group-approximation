@@ -1,0 +1,150 @@
+/-
+Copyright (c) 2026 Sauers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import RankOneMERigidity.Dimension.Crossed
+public import Mathlib.Data.Matrix.Mul
+
+/-!
+# Matrices over the crossed product from equivariant kernels
+
+A kernel is a matrix of finite lists of monomials `f u_g`. Composition of kernels is the matrix
+product, and two kernels with the same coefficient functions give the same matrix, so identities
+between cochain operators can be checked pointwise.
+-/
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+@[expose] public section
+
+namespace RankOneMERigidity.Lib.Dim
+
+open MeasureTheory
+open scoped ComplexConjugate
+
+variable {Y : Type} [MeasurableSpace Y] {G : Type} [Group G] [MulAction G Y]
+  [MeasurableConstSMul G Y] {μ : Measure Y} [IsFiniteMeasure μ] [SMulInvariantMeasure G Y μ]
+  {N : Type} [TracialVonNeumannAlgebra N] {π : Mono Y G →* N}
+  {I J K : Type} [Fintype J]
+
+/-- A matrix of finite sums of monomials. -/
+abbrev Kern (Y : Type) [MeasurableSpace Y] (G I J : Type) := I → J → List (Mono Y G)
+
+/-- The composition of kernels. -/
+noncomputable def Kern.comp (a : Kern Y G I J) (b : Kern Y G J K) : Kern Y G I K :=
+  fun i k => (Finset.univ : Finset J).toList.flatMap fun j =>
+    (a i j).flatMap fun x => (b j k).map fun y => x * y
+
+/-- The matrix of a kernel. -/
+noncomputable def Kern.mat (π : Mono Y G →* N) (a : Kern Y G I J) : Matrix I J N :=
+  fun i j => ((a i j).map π).sum
+
+theorem sum_map_flatMap {α β : Type} (l : List α) (f : α → List β) (g : β → N) :
+    ((l.flatMap f).map g).sum = (l.map fun x => ((f x).map g).sum).sum := by
+  induction l with
+  | nil => rfl
+  | cons x l ih => simp [ih]
+
+theorem Kern.mat_comp (a : Kern Y G I J) (b : Kern Y G J K) :
+    Kern.mat π (a.comp b) = Kern.mat π a * Kern.mat π b := by
+  ext i k
+  rw [Matrix.mul_apply]
+  unfold Kern.mat Kern.comp
+  rw [sum_map_flatMap, Finset.sum_map_toList]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [sum_map_flatMap, ← List.sum_map_mul_right]
+  refine congrArg List.sum (List.map_congr_left fun x _ => ?_)
+  rw [List.map_map, ← List.sum_map_mul_left]
+  exact congrArg List.sum (List.map_congr_left fun y _ => map_mul π x y)
+
+open Classical in
+/-- The coefficient function of `u_g` in a list of monomials. -/
+noncomputable def coef (l : List (Mono Y G)) (g : G) (y : Y) : ℂ :=
+  (l.map fun x => if x.g = g then x.fn.f y else 0).sum
+
+theorem integrable_coef_term (b : Mono Y G) (x : Mono Y G) :
+    Integrable (fun y => conj (b.fn.f y) * x.fn.f y) μ := by
+  obtain ⟨C, hC⟩ := b.fn.bdd
+  obtain ⟨D, hD⟩ := x.fn.bdd
+  refine Integrable.of_bound ((Complex.continuous_conj.measurable.comp b.fn.meas).mul
+    x.fn.meas).aestronglyMeasurable (C * D) (ae_of_all _ fun y => ?_)
+  rw [norm_mul, RCLike.norm_conj]
+  exact mul_le_mul (hC y) (hD y) (norm_nonneg _) ((norm_nonneg _).trans (hC y))
+
+theorem integrable_coef (b : Mono Y G) (l : List (Mono Y G)) :
+    Integrable (fun y => conj (b.fn.f y) * coef l b.g y) μ := by
+  classical
+  induction l with
+  | nil => simp [coef]
+  | cons x l ih =>
+    have e : (fun y => conj (b.fn.f y) * coef (x :: l) b.g y) = fun y =>
+        (if x.g = b.g then conj (b.fn.f y) * x.fn.f y else 0) +
+          conj (b.fn.f y) * coef l b.g y := by
+      funext y
+      simp only [coef, List.map_cons, List.sum_cons, mul_add, mul_ite, mul_zero]
+    rw [e]
+    refine Integrable.add ?_ ih
+    by_cases h : x.g = b.g
+    · simpa only [if_pos h] using integrable_coef_term b x
+    · simp only [if_neg h]
+      exact integrable_zero _ _ _
+
+theorem tau_star_mul_sum (hstar : ∀ a, π (star a) = star (π a)) (htau : ∀ a, τ (π a) = phi μ a)
+    (b : Mono Y G) (l : List (Mono Y G)) :
+    τ (star (π b) * (l.map π).sum) = ∫ y, conj (b.fn.f y) * coef l b.g y ∂μ := by
+  classical
+  induction l with
+  | nil => simp [coef]
+  | cons x l ih =>
+    have e : (fun y => conj (b.fn.f y) * coef (x :: l) b.g y) = fun y =>
+        (if x.g = b.g then conj (b.fn.f y) * x.fn.f y else 0) +
+          conj (b.fn.f y) * coef l b.g y := by
+      funext y
+      simp only [coef, List.map_cons, List.sum_cons, mul_add, mul_ite, mul_zero]
+    have h1 : Integrable (fun y => if x.g = b.g then conj (b.fn.f y) * x.fn.f y else 0) μ := by
+      by_cases h : x.g = b.g
+      · simpa only [if_pos h] using integrable_coef_term b x
+      · simp only [if_neg h]
+        exact integrable_zero _ _ _
+    rw [List.map_cons, List.sum_cons, mul_add, map_add, ih, e,
+      integral_add h1 (integrable_coef b l), ← hstar, ← map_mul, htau, phi_star_mul]
+    congr 1
+    by_cases h : b.g = x.g
+    · rw [if_pos h]
+      simp only [if_pos h.symm]
+    · rw [if_neg h]
+      simp only [if_neg (Ne.symm h), integral_zero]
+
+/-- Lists with the same coefficient functions have the same sum in the algebra. -/
+theorem sum_eq_of_coef (hstar : ∀ a, π (star a) = star (π a)) (htau : ∀ a, τ (π a) = phi μ a)
+    {l l' : List (Mono Y G)} (h : ∀ g, ∀ᵐ y ∂μ, coef l g y = coef l' g y) :
+    (l.map π).sum = (l'.map π).sum := by
+  set d := (l.map π).sum - (l'.map π).sum with hd
+  have key : ∀ b : Mono Y G, τ (star (π b) * d) = 0 := by
+    intro b
+    rw [hd, mul_sub, map_sub, tau_star_mul_sum hstar htau, tau_star_mul_sum hstar htau,
+      sub_eq_zero]
+    exact integral_congr_ae ((h b.g).mono fun y hy => by rw [hy])
+  have key' : ∀ m : List (Mono Y G), τ (star (m.map π).sum * d) = 0 := by
+    intro m
+    induction m with
+    | nil => simp
+    | cons x m ih => rw [List.map_cons, List.sum_cons, star_add, add_mul, map_add, key, ih, add_zero]
+  have h0 : τ (star d * d) = 0 := by
+    conv_lhs => arg 2; arg 1; arg 1; rw [hd]
+    rw [star_sub, sub_mul, map_sub, key', key', sub_zero]
+  have : d = 0 := by
+    by_contra hne
+    exact (τ_pos hne).ne' h0
+  exact sub_eq_zero.1 this
+
+theorem Kern.mat_congr (hstar : ∀ a, π (star a) = star (π a)) (htau : ∀ a, τ (π a) = phi μ a)
+    {a b : Kern Y G I J} (h : ∀ i j g, ∀ᵐ y ∂μ, coef (a i j) g y = coef (b i j) g y) :
+    Kern.mat π a = Kern.mat π b := by
+  ext i j
+  exact sum_eq_of_coef hstar htau (h i j)
+
+end RankOneMERigidity.Lib.Dim
