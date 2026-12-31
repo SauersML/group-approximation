@@ -117,7 +117,10 @@ Added 12-31 (fourth session; see CI for the last green commit):
 * `QLittle.lean`: `exists_mu_qdev` (`T_n/n → μ` in mean, `q(n) = o(n)`), `exists_mu_Rq`
   (`R(t) = o(t)`).
 
-Green on CI (run 52973250626): everything listed above except `exists_roadErr`, pushed after it.
+All of it is green on CI (commit of run 52976857317).
+
+For (2.1): use `exists_locErr_bound` for the small rectangles at the end of the halving and
+`ExpBound.sup` for the maxima; `qdev` bounds the single segments after `map_T_eq`.
 
 Next: §2 (2.1) short connections, first bound, (2.2), (2.3), Lemma 2.1, Lemma 2.2; §3.
 Mathlib facts needed in §3: Prokhorov and Arzelà-Ascoli for tightness in `C`.
