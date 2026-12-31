@@ -252,10 +252,8 @@ lemma volume_cocircular :
     unfold incircle cross
     ring
   change volume {d : ℂ | incircle a b c d = 0} = 0
-  refine measure_mono_null (fun d hd => ?_) (volume_circle _ _ _ _ hα)
-  have h0 : incircle a b c d = 0 := hd
-  rw [e] at h0
-  exact h0
+  simp only [e]
+  exact volume_circle _ _ _ _ hα
 
 variable {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} {ω : Ω → Set ℂ}
   [IsProbabilityMeasure P]
