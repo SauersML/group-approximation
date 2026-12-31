@@ -537,7 +537,7 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
           intro m h w e
           simp only [hst] at e ⊢
           rw [pow_succ', Perm.mul_apply, e]
-          rfl
+          with_unfolding_all rfl
         have rot : ∀ m (h : m % (n + 1) < n + 1),
             finRotate (n + 1) ⟨m % (n + 1), h⟩ = ⟨(m + 1) % (n + 1), Nat.mod_lt _ n.succ_pos⟩ := by
           intro m h
@@ -646,7 +646,9 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
                     have ne : (⟨_, lt1⟩ : Fin G.card) ≠ ⟨_, lt0⟩ := by
                       intro h
                       exact hne' (Fin.ext (by have := congrArg Fin.val h; simp at this; omega))
-                    exact Set.disjoint_left.1 (dj ne) hcell' (et ▸ hcell)
+                    exact Set.disjoint_left.1 (dj ne) hcell' (by
+                      change ringTime ω ring' ∈ cell G (2 * i + (φ e0).2.val)
+                      rw [et]; exact hcell)
                   have := edge.injective (φinj (Prod.ext eb eo))
                   have := congrArg Fin.val this
                   simp only at this
@@ -674,17 +676,16 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
                     w.1.val = z'.val →
                     (Equiv.swap e0.val.1 e0.val.2 w).1.val = ((φ e0).1.swap z').val := by
                   intro w z' hw
-                  have slotEq : ∀ u v : SpatialFrame.Slots (B := PUnit) Λ, u = v ↔ u.1.val = v.1.val :=
-                    fun u v => ⟨fun h => by rw [h], fun h =>
-                      Prod.ext (Subtype.ext h) rfl⟩
-                  unfold BoxEdge.swap
-                  rw [Equiv.swap_apply_def, Equiv.swap_apply_def]
-                  simp only [slotEq, Subtype.ext_iff, hw]
+                  have finj : Function.Injective
+                      (fun v : SpatialFrame.Slots (B := PUnit) Λ => v.1.val) :=
+                    fun u v h => Prod.ext (Subtype.ext h) rfl
+                  have l := finj.swap_apply e0.val.1 e0.val.2 w
+                  have rr := (Subtype.val_injective (p := fun y => y ∈ box (k + 1) N)).swap_apply
+                    (φ e0).1.1.1 ⟨edgeHead (φ e0).1.edge, (φ e0).1.2⟩ z'
+                  refine l.trans (Eq.trans ?_ rr.symm)
                   rcases hφ e0 with ⟨-, h1, h2⟩ | ⟨-, h1, h2⟩
-                  · rw [h1, h2]
-                    split_ifs <;> first | rfl | exact hw | assumption
-                  · rw [h1, h2]
-                    split_ifs <;> simp_all
+                  · rw [h1, h2, hw]
+                  · rw [h1, h2, hw, Equiv.swap_comm]
                 show (st (base + (j + 1))).2.1.val = _
                 rw [now]
                 exact key _ _ rfl
@@ -717,7 +718,7 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
               rw [ptG _ (by omega), ht, KM]
               push_cast; field_simp; ring
             by_cases h : ringTime ω s ≤ pt G (2 * i + 1)
-            · exact ⟨0, by rw [e0]; exact hlt, h⟩
+            · exact ⟨0, by show pt G (2 * i) < _; rw [e0]; exact hlt, h⟩
             · exact ⟨1, not_le.1 h, by
                 show ringTime ω s ≤ pt G (2 * i + 1 + 1)
                 rw [e2]; exact s3⟩
@@ -768,13 +769,15 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
         set i := l / q with hi
         set j := l % q with hj
         have lK : l < K * q := by
-          have := Nat.mod_lt m n.succ_pos
-          omega
+          have hn1 : n + 1 = K * q := hNat
+          rw [← hn1]
+          exact Nat.mod_lt m n.succ_pos
         have iK : i < K := (Nat.div_lt_iff_lt_mul qpos).2 lK
         have split : m = P * (n + 1) + i * q + j := by
-          have h1 := Nat.div_add_mod m (n + 1)
-          have h2 := Nat.div_add_mod l q
-          rw [mul_comm] at h1 h2
+          have h1 : P * (n + 1) + l = m := by
+            rw [mul_comm]; exact Nat.div_add_mod m (n + 1)
+          have h2 : i * q + j = l := by
+            rw [mul_comm]; exact Nat.div_add_mod l q
           omega
         obtain ⟨u, hu, e⟩ := (block P i iK _ rfl (period P i iK.le (starts P))).1 j
           (hmod _).le
@@ -792,7 +795,7 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
         intro i
         have h1 := (memBox N v.val).1 v.property i
         have h2 := hne i
-        omega
+        rcases abs_cases (v.val i) with ⟨e, -⟩ | ⟨e, -⟩ <;> rw [e] at h1 h2 ⊢ <;> omega
       refine miss (v, u) bd ?_
       have l0 : label ω N (⟨0, h0⟩, 0) = ⟨0, h0⟩ := by
         unfold label
@@ -832,7 +835,7 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
           split_ifs
           exacts [this.1, by linarith [this.2]]
       calc (stirLaw (k + 1) β).real {ω | coins N G ω ∘ ι ∈ Y}
-          ≤ (stirLaw (k + 1) β).real (⋃ η ∈ Z, {ω | coins N G ω = η}) := measureReal_mono cover
+          ≤ (stirLaw (k + 1) β).real (⋃ η ∈ Z, {ω | coins N G ω = η}) := measureReal_mono cover (measure_ne_top _ _)
         _ ≤ ∑ η ∈ Z, (stirLaw (k + 1) β).real {ω | coins N G ω = η} :=
             measureReal_biUnion_finset_le _ _
         _ ≤ ∑ η ∈ Z, coinProb (yw N G β) η := sum_le_sum each
