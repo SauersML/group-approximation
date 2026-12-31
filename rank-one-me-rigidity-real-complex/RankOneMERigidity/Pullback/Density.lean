@@ -245,7 +245,7 @@ theorem measurable_Th (z : L2 (Tup R' (k + 2))) : StronglyMeasurable fun ω => �
       rw [ENNReal.toReal_ofReal (sq_nonneg _)]
     rw [e]
     have h : Measurable fun ω => ∑' x, ENNReal.ofReal (‖𝒢.pulled ω z x‖ ^ 2) :=
-      Measurable.ennreal_tsum fun x =>
+      measurable_tsum_ennreal fun x =>
         ((𝒢.measurable_pulled z x).norm.pow_const 2).ennreal_ofReal
     exact (h (measurableSet_singleton ⊤)).compl.mem
   have e : (fun ω => 𝒢.Th ω z x) =
@@ -943,7 +943,7 @@ theorem density (hX : IsFundamentalDomain G X μ) (hY : IsFundamentalDomain H Y 
         (tendsto_pi_nhds.2 fun ω =>
           ENNReal.tendsto_ofReal (tendsto_norm_sq_Vk _ (𝒢.norm_T1 D n ω) _))
       simp only [← tsum_entry_col]
-      exact Measurable.ennreal_tsum fun y =>
+      exact measurable_tsum_ennreal fun y =>
         measurable_entry (𝒢.measOp_T1 D n) (𝒢.norm_T1 D n) j x y
     rw [← lintegral_add_left m1]
     refine lintegral_mono_ae ?_
