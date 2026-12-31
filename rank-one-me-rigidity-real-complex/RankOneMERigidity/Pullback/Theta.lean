@@ -46,6 +46,12 @@ theorem W1_zero {ι : Type*} (φ : ι → E → ℝ) (i : ι) : W1 φ i (0 : Gra
     rw [e]
     exact map_zero (alternatizeUncurryFinCLM ℝ E ℂ)
 
+theorem M_zero {ι : Type*} (φ : ι → E → ℝ) (i : ι) : M φ i (0 : Graded E) = 0 := by
+  funext n z
+  ext v
+  change φ i z • (0 : ℂ) = 0
+  exact smul_zero _
+
 theorem D_deg_zero (b : Graded E) : Whitney.D b 0 = 0 := rfl
 
 open Cover
@@ -234,13 +240,12 @@ theorem D_WW_const0 (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) (T : Finset Γ)
     change M (fun i : T => c.φ i.1) (x 0) (EW (fun i : T => c.φ i.1) (List.ofFn (Fin.tail x))
       (Whitney.D (const0 (E := E) (a fun j => (x j).1)))) = 0
     rw [D_const0, e1]
-    funext n w
-    change c.φ (x 0).1 w • (0 : E [⋀^Fin n]→L[ℝ] ℂ) = 0
-    exact smul_zero _
+    exact M_zero _ _
   rw [D_WW (fun i : T => c.contDiff_φ i.1) m _ (fun x => smooth_const0 _), h0]
   have e0 : (-1 : ℝ) ^ m • (0 : Graded E) = 0 := by
     funext n w
-    change (-1 : ℝ) ^ m • (0 : E [⋀^Fin n]→L[ℝ] ℂ) = 0
+    ext v
+    change (-1 : ℝ) ^ m • (0 : ℂ) = 0
     exact smul_zero _
   rw [e0, add_zero]
   refine (WW_delta (fun i : T => c.contDiff_φ i.1) Metric.isOpen_ball hsum m _

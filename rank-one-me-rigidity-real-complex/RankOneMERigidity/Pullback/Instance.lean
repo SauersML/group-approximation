@@ -106,8 +106,7 @@ theorem whit_delta_eq_zero [DecidableEq H] (m : ℕ) (y : Fin (m + 1) → H)
       rw [e, zero_smul]
       unfold Cover.term
       rw [hE]
-      funext n w
-      exact smul_zero _
+      exact M_zero _ _
     rw [h0]
     rfl
 

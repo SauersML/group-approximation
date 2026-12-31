@@ -69,7 +69,7 @@ theorem lint_sq_le {α ι κ : Type*} [MeasurableSpace α] [Countable ι] [Finty
     exact_mod_cast h1
   refine (lintegral_mono_ae pt).trans ?_
   rw [lintegral_const_mul' _ _ (ENNReal.natCast_ne_top _), lintegral_finsetSum _ fun o _ => m o]
-  exact mul_le_mul_right (sum_le_sum fun o _ => hC o) _
+  exact mul_le_mul_right (Finset.sum_le_sum fun o _ => hC o) _
 
 theorem separable_L2 (I : Type*) [Countable I] [DecidableEq I] :
     TopologicalSpace.SeparableSpace (L2 I) := by
@@ -904,7 +904,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
           ContinuousAlternatingMap.sum_apply, ContinuousAlternatingMap.smul_apply, bk]
       rw [e]
       refine (nnnorm_add_le _ _).trans (add_le_add_right ((nnnorm_sum_le _ _).trans
-        (sum_le_sum fun t _ => ?_)) _)
+        (Finset.sum_le_sum fun t _ => ?_)) _)
       rw [nnnorm_smul, nnnorm_neg]
       refine mul_le_mul_left ?_ _
       rw [← NNReal.coe_le_coe, coe_nnnorm, coe_nnnorm, Real.norm_eq_abs, Real.norm_eq_abs]
@@ -942,7 +942,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
   obtain ⟨Cu, hCu⟩ := whit_sq_sum S.Fr S.R S.k D'c
   set Um : ℝ := ∑ j ∈ range (M + 1), ‖U (enm j).1‖ with hUm
   have uub : ∀ ω, ‖uu ω‖ ≤ Um := fun ω =>
-    single_le_sum (f := fun j => ‖U (enm j).1‖) (fun _ _ => norm_nonneg _)
+    Finset.single_le_sum (f := fun j => ‖U (enm j).1‖) (fun _ _ => norm_nonneg _)
       (mem_range.2 (Nat.lt_succ_of_le (σM ω)))
   have homob : ∀ y ∈ D', ∫⁻ ω, ∑' g : S.Γ,
       (‖comp (S.c₁.homo (S.k + 1) (b ω) S.k) (g • y)‖₊ : ℝ≥0∞) ^ 2 ∂ν ≤ Ch * Cb := by

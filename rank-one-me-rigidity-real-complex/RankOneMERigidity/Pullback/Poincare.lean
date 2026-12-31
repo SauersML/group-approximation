@@ -46,8 +46,7 @@ theorem term_const0_zero {m : ℕ} (x : Fin (m + 1) → H) : c'.term x (Cover.co
   rw [e]
   unfold Cover.term
   rw [hE]
-  funext n w
-  exact smul_zero _
+  exact M_zero _ _
 
 /-- A Whitney form of a cochain which vanishes on the nerve is zero. -/
 theorem whit_vanish (m : ℕ) (a : (Fin (m + 1) → H) → ℂ)
@@ -157,7 +156,7 @@ theorem whit_sq_sum {G : Type} [Group G] {V : Type*} [NormedAddCommGroup V] [Nor
   rw [mul_assoc]
   refine mul_le_mul_right ?_ _
   rw [Summable.tsum_finsetSum fun _ _ => ENNReal.summable]
-  refine (sum_le_sum fun x _ => ?_).trans_eq (by rw [sum_const, card_univ, ← hN, nsmul_eq_mul])
+  refine (Finset.sum_le_sum fun x _ => ?_).trans_eq (by rw [sum_const, card_univ, ← hN, nsmul_eq_mul])
   refine tsum_ext0_le R v (fun g : G => fun i => g * (x i).1) fun g g' hg => ?_
   exact mul_right_cancel (congrFun hg 0)
 
@@ -305,7 +304,7 @@ theorem pull_bound (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.k 
     have K0nn : 0 ≤ K0 := by
       have hh : (0 : ℝ) ≤ S.𝓗.h := S.𝓗.h_pos.le
       refine mul_nonneg zero_le_two (mul_nonneg (mul_nonneg (pow_nonneg (by positivity) _)
-        (by positivity)) (sum_nonneg fun j _ => mul_nonneg (Nat.cast_nonneg _)
+        (by positivity)) (Finset.sum_nonneg fun j _ => mul_nonneg (Nat.cast_nonneg _)
           (minorNorm_nonneg _ _)))
     rw [e1, ← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_mul K0nn]
     exact ENNReal.ofReal_le_ofReal h1

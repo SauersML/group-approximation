@@ -203,8 +203,8 @@ theorem sparse_B (n : ℕ) : ∃ N, ∀ ω, Sparse (𝒢.Brow n ω) N := by
     rw [e]
     have h1 : |𝒢.ρ (k + 2) (single w 1) s| ≤ (M : ℝ) := by
       refine le_trans ?_ hM
-      refine le_trans ?_ (single_le_sum (fun w _ => sum_nonneg fun s _ => abs_nonneg _) hw)
-      exact single_le_sum (f := fun s => |𝒢.ρ (k + 2) (single w 1) s|)
+      refine le_trans ?_ (Finset.single_le_sum (fun w _ => Finset.sum_nonneg fun s _ => abs_nonneg _) hw)
+      exact Finset.single_le_sum (f := fun s => |𝒢.ρ (k + 2) (single w 1) s|)
         (fun s _ => abs_nonneg _) hs
     exact h1.trans (by exact_mod_cast (show M ≤ N by omega))
 
@@ -285,7 +285,7 @@ theorem sparse_J (n : ℕ) (ω : Ω) : Sparse (𝒢.Jrow n ω) 1 := by
     · rw [Jrow, if_neg hx] at h ⊢
       rw [Finsupp.single_apply] at h ⊢
       split_ifs at h ⊢ with e
-      · exact ⟨e.symm, rfl⟩
+      · exact ⟨e, rfl⟩
       · exact absurd rfl h
   refine ⟨fun x => ?_, fun y => ?_, fun x y => ?_⟩
   · refine (card_le_card (s := (𝒢.Jrow n ω x).support) (t := {x}) fun y hy => ?_).trans

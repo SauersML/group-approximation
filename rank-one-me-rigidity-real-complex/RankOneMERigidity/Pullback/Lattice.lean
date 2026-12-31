@@ -448,7 +448,7 @@ def scale : ℝ := 4 * 2 + 2 * S.hypC + 2 +
     |orbitDist S.Γ (show S.Γ from 1) (show S.Γ from h)|
 
 theorem scale_ge : 4 * 2 + 2 * S.hypC + 2 ≤ S.scale :=
-  le_add_of_nonneg_right (sum_nonneg fun _ _ => abs_nonneg _)
+  le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => abs_nonneg _)
 
 /-- The Rips complex of the source. -/
 def R : Sc (Side S.Γ S.i) where
@@ -487,7 +487,7 @@ theorem nerve_le {a b : Side S.Γ S.i} (h : (nerve S.c₁).near a b) : S.R.near 
   have h3 : |orbitDist S.Γ (show S.Γ from 1) (show S.Γ from a⁻¹ * b)| ≤
       ∑ h ∈ (nerve S.c₁).finite.toFinset,
         |orbitDist S.Γ (show S.Γ from 1) (show S.Γ from h)| :=
-    single_le_sum (f := fun h : Side S.Γ S.i =>
+    Finset.single_le_sum (f := fun h : Side S.Γ S.i =>
       |orbitDist S.Γ (show S.Γ from 1) (show S.Γ from h)|) (fun _ _ => abs_nonneg _)
       ((nerve S.c₁).finite.mem_toFinset.2 h1)
   have h4 := S.exists_hyp.choose_spec.1
