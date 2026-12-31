@@ -44,7 +44,7 @@ def HasTestPair {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 section Radial
 
 variable {K : Type*} [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K] [IsHypScalar K]
-  {n : ℕ}
+  [MeasurableSpace K] [BorelSpace K] {n : ℕ}
 
 /-- The map of the chart onto the unit ball. -/
 noncomputable def radial (y : V K n) : V K n := (√(1 + ‖y‖ ^ 2))⁻¹ • y
@@ -191,7 +191,7 @@ theorem pull_radial_smooth {k : ℕ} (A : Form (V K n) k) :
     rfl
 
 /-- The integral of the pairing of the pullbacks of two constant forms. -/
-theorem integral_pair_pull_radial [MeasurableSpace (V K n)] [BorelSpace (V K n)] {m : ℕ}
+theorem integral_pair_pull_radial {m : ℕ}
     (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ (V K n)) (A C : Form (V K n) (m + 1))
     (h : pair e A C ≠ 0) :
     ∫ y, pair e (pull radial (fun _ => A) y) (pull radial (fun _ => C) y) ≠ 0 := by
@@ -207,6 +207,7 @@ theorem integral_pair_pull_radial [MeasurableSpace (V K n)] [BorelSpace (V K n)]
     refine Eq.trans ?_ h2.symm
     refine integral_congr_ae (ae_of_all _ fun y => ?_)
     have h3 := hdet y
+    dsimp only
     rw [(hasFDerivAt_radial y).fderiv] at h3 ⊢
     rw [abs_of_nonneg h3, smul_eq_mul, mul_one]
   have h2 : ∀ y : V K n, pair e (pull radial (fun _ => A) y) (pull radial (fun _ => C) y) =
@@ -217,9 +218,10 @@ theorem integral_pair_pull_radial [MeasurableSpace (V K n)] [BorelSpace (V K n)]
   exact (ENNReal.toReal_pos (Metric.measure_ball_pos volume 0 one_pos).ne'
     measure_ball_lt_top.ne).ne'
 
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 1000000 in
 /-- Square integrability from a bound in the frames. -/
-theorem memLp_of_bound [MeasurableSpace (V K n)] [BorelSpace (V K n)]
-    [MeasurableSpace (Bdry K n)] (𝓗 : Space (V K n) (Bdry K n))
+theorem memLp_of_bound (𝓗 : Space (V K n) (Bdry K n))
     {k : ℕ} {a : V K n → Form (V K n) k} (ha : Continuous a) (C : ℝ)
     (h : ∀ y, ‖normz 𝓗 a y‖ ^ 2 * (𝓗.L y : V K n →L[ℝ] V K n).det ≤
       C * (1 + ‖y‖ ^ 2) ^ (-((Module.finrank ℝ (V K n) : ℝ) + 1) / 2)) :
@@ -236,8 +238,7 @@ theorem memLp_of_bound [MeasurableSpace (V K n)] [BorelSpace (V K n)]
     (r := (Module.finrank ℝ (V K n) : ℝ) + 1) (by linarith)).const_mul C
   refine h1.mono' (((hc.norm.pow 2).mul hdc).aestronglyMeasurable.congr
     (ae_of_all _ fun y => ?_)) (ae_of_all _ fun y => ?_)
-  · rw [ENNReal.toReal_ofReal (𝓗.L_det y).le]
-    rfl
+  · simp only [Pi.mul_apply, Pi.pow_apply, ENNReal.toReal_ofReal (𝓗.L_det y).le]
   · rw [ENNReal.toReal_ofReal (𝓗.L_det y).le, Real.norm_of_nonneg
       (mul_nonneg (by positivity) (𝓗.L_det y).le)]
     exact h y
@@ -245,7 +246,10 @@ theorem memLp_of_bound [MeasurableSpace (V K n)] [BorelSpace (V K n)]
 theorem rpow_eq_inv_sqrt_pow (y : V K n) (N : ℕ) :
     (1 + ‖y‖ ^ 2) ^ (-(N : ℝ) / 2) = (√(1 + ‖y‖ ^ 2))⁻¹ ^ N := by
   have h0 : (0 : ℝ) ≤ 1 + ‖y‖ ^ 2 := by positivity
-  rw [Real.sqrt_eq_rpow, ← Real.rpow_neg h0, ← Real.rpow_natCast, ← Real.rpow_mul h0]
+  rw [Real.sqrt_eq_rpow]
+  set x := 1 + ‖y‖ ^ 2 with hx
+  clear_value x
+  rw [← Real.rpow_neg h0, ← Real.rpow_natCast, ← Real.rpow_mul h0]
   congr 1
   ring
 
@@ -255,7 +259,7 @@ end Radial
 
 section Real
 
-variable {n m : ℕ} [MeasurableSpace (V ℝ n)] [BorelSpace (V ℝ n)] [MeasurableSpace (Bdry ℝ n)]
+variable {n m : ℕ}
 
 theorem hasTestPair_real {𝓗 : Space (V ℝ n) (Bdry ℝ n)} (h𝓗 : IsHypSpace 𝓗)
     (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ (V ℝ n)) : HasTestPair 𝓗 e := by
@@ -352,7 +356,7 @@ end Real
 
 section Complex
 
-variable {n m : ℕ} [MeasurableSpace (V ℂ n)] [BorelSpace (V ℂ n)] [MeasurableSpace (Bdry ℂ n)]
+variable {n m : ℕ}
 
 /-- The coordinates and their conjugates. -/
 noncomputable def coordZ (i : Fin n) : V ℂ n →L[ℝ] ℂ :=
