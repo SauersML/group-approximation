@@ -68,7 +68,7 @@ theorem bd_cone_zero (v : S) (z : Ch S 0) : bd 0 (cone v 0 z) = z := by
   | single x r =>
     rw [← smul_single_one x r, map_smul, map_smul, cone_single, bd_single]
     congr 1
-    simp only [univ_unique, Fin.default_eq_zero, sum_singleton, Fin.val_zero, pow_zero, one_smul]
+    rw [Fin.sum_univ_one, Fin.val_zero, pow_zero, one_smul]
     congr 1
     exact Subsingleton.elim _ _
 
@@ -163,8 +163,13 @@ theorem bd_prism (f g : S → T) {j : ℕ} (z : Ch S (j + 1)) :
         rw [cone_single, Fin.cons_self_tail]
       rw [h]
       generalize single (Fin.tail x) r = w
+      have e : push f 0 w = push g 0 w := by
+        unfold push
+        congr 2
+        funext x
+        exact Subsingleton.elim _ _
       rw [prism_cone, prism_zero, sub_zero, bd_cone, bd_cone_zero, prism_zero, add_zero,
-        push_cone]
+        push_cone, e]
   | succ j ih =>
     induction z using Finsupp.induction_linear with
     | zero => simp
@@ -218,14 +223,15 @@ theorem prism_support (f g : S → T) {j : ℕ} (z : Ch S j) :
     obtain ⟨w, hw, rfl⟩ := mem_image.1 (mapDomain_support (support_smul hy))
     have h1 : ∀ a, ∃ b, w a = f (x b) ∨ w a = g (x b) := by
       rcases mem_union.1 (support_sub hw) with hw | hw
-      · rw [cone_single, support_single_ne_zero _ one_ne_zero, mem_singleton] at hw
+      · rw [cone_single] at hw
+        replace hw := mem_singleton.1 (support_single_subset hw)
         intro a
         subst hw
         cases a using Fin.cases with
         | zero => exact ⟨0, Or.inr rfl⟩
         | succ a => exact ⟨a.succ, Or.inr rfl⟩
       · obtain ⟨x', hx', h⟩ := ih (single (Fin.tail x) 1) w hw
-        rw [support_single_ne_zero _ one_ne_zero, mem_singleton] at hx'
+        replace hx' := mem_singleton.1 (support_single_subset hx')
         subst hx'
         intro a
         obtain ⟨b, hb⟩ := h a
@@ -268,7 +274,7 @@ theorem exists_filling {δ c : ℝ} (H : IsHyperbolicSet d δ c) (hδ : 0 ≤ δ
       ∃ u : Ch S (j + 2), IsRips d R u ∧ bd (j + 1) u = z from h _ z rfl hz hbd
   intro N
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     intro z hN hz hbd
     by_cases hfar : ∀ v ∈ verts z, d o v ≤ R / 2
     · refine ⟨cone o (j + 1) z, isRips_cone hz (by rw [H.self]; exact hR0) fun x hx a => ?_, ?_⟩

@@ -47,7 +47,7 @@ end Couplings
 section Space
 
 variable {K : Type*} [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K]
-  [Taut.IsHypScalar K] {n : ℕ}
+  [Taut.IsHypScalar K] [MeasurableSpace K] [BorelSpace K] {n : ℕ}
 
 theorem hypDist_val (x y : Taut.Hyp K n) : hypDist x.val y.val = dist x y := by
   have h : form (column x.val) (column y.val) = 1 - Taut.hdot x.val y.val :=
@@ -101,7 +101,7 @@ theorem IsLattice.map {G G' : Type*} [Group G] [TopologicalSpace G] [MeasurableS
 section Isometries
 
 variable {K : Type*} [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K]
-  [Taut.IsHypScalar K] {n : ℕ}
+  [Taut.IsHypScalar K] [MeasurableSpace K] [BorelSpace K] {n : ℕ}
 
 theorem toEquiv_mem (S : Taut.Hyp K n ≃ᵢ Taut.Hyp K n) :
     (S.toEquiv : Equiv.Perm (hypSpace K n)) ∈ isomGroup K n := by
@@ -147,7 +147,7 @@ end Isometries
 section Transfer
 
 variable {K : Type} [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K]
-  [Taut.IsHypScalar K] {n : ℕ}
+  [Taut.IsHypScalar K] [MeasurableSpace K] [BorelSpace K] {n : ℕ}
 
 theorem measureEquivalent_of_evenDim (hdeg : Taut.NaturalDegreeNeZero.{0, 0} K n)
     (hn : 2 ≤ n) (hN : 6 ≤ n * Module.finrank ℝ K)

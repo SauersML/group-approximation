@@ -24,10 +24,12 @@ def mτ : Matrix ι ι N →ₗ[ℂ] ℂ := τ ∘ₗ traceLinearMap ι ℂ N
 
 theorem mτ_apply (f : Matrix ι ι N) : mτ f = ∑ i, τ (f i i) := map_sum τ ..
 theorem mτ_comm (f : Matrix ι κ N) (g : Matrix κ ι N) : mτ (f * g) = mτ (g * f) := by
-  simp only [mτ_apply, mul_apply, map_sum, τ_comm (f ..)]; exact Finset.sum_comm
+  simp only [mτ_apply, Matrix.mul_apply, map_sum]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => τ_comm _ _
 
 theorem mτ_star_mul (f : Matrix ι κ N) : mτ (fᴴ * f) = (∑ p : κ × ι, ‖f p.2 p.1‖₂ ^ 2 : ℝ) := by
-  simp [mτ_apply, mul_apply, τ_star_mul_self, Fintype.sum_prod_type]
+  simp [mτ_apply, Matrix.mul_apply, τ_star_mul_self, Fintype.sum_prod_type]
 
 theorem mτ_pos {f : Matrix ι κ N} (h : f ≠ 0) : 0 < mτ (fᴴ * f) := by
   rw [mτ_star_mul, Complex.zero_lt_real]
