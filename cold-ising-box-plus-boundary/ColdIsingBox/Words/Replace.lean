@@ -840,7 +840,7 @@ the typical words `G`, and the masses of the words which are not typical.
 The density `rho` is `e^b`-bounded on both sides on the typical words with quiet ends, it does not
 decrease by more than `e^(-b)` when the slow ends of a typical word are replaced, the typical words
 have slow ends, and they have at least half of the free mass. -/
-theorem variance_true_le {ρ : List (Bool ⊕ A) → ℝ} (ρ0 : ∀ x ∈ K.full, 0 < ρ x) {b : ℝ}
+theorem variance_true_le {ρ : List (Bool ⊕ A) → ℝ} (ρ0 : ∀ x ∈ K.full, 0 ≤ ρ x) {b : ℝ}
     (G : Finset (List (Bool ⊕ A))) (hslow : ∀ x ∈ G, K.Slow x)
     (hlo : ∀ x ∈ G, x ∈ K.free → Real.exp (-b) ≤ ρ x)
     (hhi : ∀ x ∈ G, x ∈ K.free → ρ x ≤ Real.exp b)
@@ -867,7 +867,7 @@ theorem variance_true_le {ρ : List (Bool ⊕ A) → ℝ} (ρ0 : ∀ x ∈ K.ful
   set Zt := ∑ y : ↥K.full, K.wwt y.1 * ρ y.1 with hZt
   have Zfpos : 0 < Zf := sum_free_pos h
   have wr0 : ∀ y : ↥K.full, 0 ≤ K.wwt y.1 * ρ y.1 := fun y ↦
-    mul_nonneg (wwt_nonneg h _) (ρ0 _ y.2).le
+    mul_nonneg (wwt_nonneg h _) (ρ0 _ y.2)
   -- a typical word with quiet ends
   have Gpos : 0 < ∑ w ∈ K.free.filter (· ∈ G), K.wwt w := lt_of_lt_of_le (by positivity) hG
   have typ : Real.exp (-b) * (∑ w ∈ K.free.filter (· ∈ G), K.wwt w) ≤
@@ -1000,7 +1000,7 @@ theorem variance_true_le {ρ : List (Bool ⊕ A) → ℝ} (ρ0 : ∀ x ∈ K.ful
         exact sum_coe_sort K.full fun w ↦ if w ∈ G then K.wwt w * K.ker w y.1 else 0
       rw [e]
       have c0 : 0 ≤ Real.exp b * ρ y.1 / Zt :=
-        div_nonneg (mul_nonneg (Real.exp_pos _).le (ρ0 _ y.2).le) Ztpos.le
+        div_nonneg (mul_nonneg (Real.exp_pos _).le (ρ0 _ y.2)) Ztpos.le
       refine (mul_le_mul_of_nonneg_left key c0).trans_eq ?_
       rw [πv]
       ring
