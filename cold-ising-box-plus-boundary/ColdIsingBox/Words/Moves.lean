@@ -757,9 +757,6 @@ theorem card_open_ge {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T)
   have hl := h.l_le
   have hl1 := h.l₁_le
   have wl : w ≤ K.l := hw ▸ h.w_le a
-  obtain ⟨d, hd, hY0⟩ : ∃ d : ℕ, 400 * d ≤ K.T ∧ |K.Y| ≤ 1 + (d : ℤ) :=
-    ⟨K.l₁ / 100, by omega, h.Y_le⟩
-  have hY := abs_le.1 hY0
   have su := fits_signs h hf
   obtain ⟨c, hc⟩ : ∃ c, c = K.cnt m := ⟨_, rfl⟩
   obtain ⟨u, hcu⟩ : ∃ u, u = c (.inl true) := ⟨_, rfl⟩
@@ -775,7 +772,11 @@ theorem card_open_ge {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T)
   have uv : (u + v : ℤ) = K.T - K.k₂ m := by rw [eu, ev]; exact su
   obtain ⟨I, hI⟩ : ∃ I : ℕ, I + 2 * K.l₁ = u + v := ⟨u + v - 2 * K.l₁, by omega⟩
   have fz := hf.2
-  have uT : K.T ≤ 4 * u ∧ K.T ≤ 4 * v ∧ 5 * I ≥ 2 * K.T + 10 * w := by omega
+  have uT : K.T ≤ 4 * u ∧ K.T ≤ 4 * v ∧ 5 * I ≥ 2 * K.T + 10 * w := by
+    obtain ⟨d, hd, hY0⟩ : ∃ d : ℕ, 400 * d ≤ K.T ∧ |K.Y| ≤ 1 + (d : ℤ) :=
+      ⟨K.l₁ / 100, by omega, h.Y_le⟩
+    have hY := abs_le.1 hY0
+    omega
   obtain ⟨c', hc'⟩ : ∃ c' : Bool ⊕ A → ℕ,
       c' = fun x ↦ c x - (alt w : List (Bool ⊕ A)).count x := ⟨_, rfl⟩
   have ec' : ∀ x, c' x = c x - (alt w : List (Bool ⊕ A)).count x := fun x ↦ by rw [hc']

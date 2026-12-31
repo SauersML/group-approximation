@@ -257,3 +257,17 @@ start of the plane `Theta_R`; still open: the polymer sum `clC`/`Theta` built fr
 independence of the height, and the comparison with the box (`abs_logRho_sub_le` can serve with a
 large reference box instead).  `τ`, `ok`, `enc`, `hup`, `hlow`, the `WordModel` and P8 are
 untouched.
+
+## P7, DESIGN-P7.md lemma by lemma
+
+* Prerequisite 9.1 (`Words/`): done.
+* L1 `Stepped/Field.lean`: done.
+* L2 `Stepped/Support.lean` (`theta_support`): done; `exists_gas` now gives positivity of `Z` on
+  every subfamily.
+* L3 `Stepped/Relevance.lean` (`theta_irrelevant`): done.
+* L4 `Stepped/Bound.lean` (`abs_theta_le`): done.
+* L6 `Stepped/Psi.lean`: bounds done, exact identity open.
+* L5 (next): abstract cell symmetry (cells, pieces, vertices, plaquettes, column map), transport of
+  `plaqs`, `IsAllowed`, `FarApart`, `pool`, `polys` (`cluster_map`); instances translation
+  (`fval_translate`) and reflection (`ψ a z = 1 - a (-z-1)`, base shifted by 1 with `fval_shift`).
+* L7 to L18: open.

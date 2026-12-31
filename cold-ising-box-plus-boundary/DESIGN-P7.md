@@ -342,3 +342,18 @@ Atypical classes are added at the end by their probability (9.3).
    L11 has no existing Lean lemma that applies as stated.
 6. Constants in L7, L11 (`C`, `c₁`, `K`) were argued as in the paper, not computed. L2's claim that
    fats of allowed groups are linked, and L5's reflection formula, should be checked first.
+
+## 10. Changes made while formalizing
+
+* **9.1.** `Kinds.Good.Y_le` is now `|Y| ≤ 1 + l₁ / 100`, not `|Y| ≤ l₁`: the words of
+  `free_mass_ge` begin with `|Y|` signs in front, which costs `2^{-|Y|}`. So typicality must ask
+  `|Y_e| ≤ l₁ / 100`. Constants: `h2` is `(T+1)² exp(2 − 5T/1000)`, the margin of `h3` is
+  `3 l₁ / 100`.
+* **L1** (`Stepped/Field.lean`) goes through `existsUnique_sites`: it needs `IsInterface a`,
+  `Low g H a` (not `H/4`), and no standard groups.
+* **L3** (`Stepped/Relevance.lean`) needs no flat heights: `n_R = 0` gives `¬MeetsS` and
+  `FarApart` directly. The only condition on the constants is `√N₀ + 1 ≤ r₁`.
+* **L4** (`Stepped/Bound.lean`): `c ≥ 24`; `Σ_{v ∈ grow R} N v ≤ 9 |R| n_R`.
+* **L6** (`Stepped/Psi.lean`) is the inequality used for bounds (`sum_exp_linked_le`,
+  `sum_exp_relevance_le`). The exact identity with `ψ̄ (dir q)`, `χ n` (needed in L12 and for
+  `W sign = 1`) is still to do, with the translation invariance of `relPlaq`.
