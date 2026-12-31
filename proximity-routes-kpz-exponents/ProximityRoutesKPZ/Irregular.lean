@@ -222,18 +222,21 @@ lemma measure_many [IsProbabilityMeasure P] (h : IsPoissonProcess P ω) {A : Set
 lemma exists_squares : ∃ T : Finset (ℤ × ℤ), T.card = 3201 ^ 2 ∧
     ∀ (s : ℝ), 4 ≤ s → ∀ (p w : ℂ) (i : ℤ × ℤ), w ∈ Fence.ring s p (11 / 10) (39 / 10) →
       w ∈ Good.sq (Fence.ctr s p i) (s ^ 10 / 2) → i ∈ T := by
-  refine ⟨Finset.Icc (-1600) 1600 ×ˢ Finset.Icc (-1600) 1600, ?_, fun s hs p w i hw hwi => ?_⟩
-  · have c : (Finset.Icc (-1600 : ℤ) 1600).card = 3201 := by
+  obtain ⟨N, hN⟩ : ∃ N : ℕ, N = 1600 := ⟨_, rfl⟩
+  refine ⟨Finset.Icc (-(N : ℤ)) N ×ˢ Finset.Icc (-(N : ℤ)) N, ?_,
+    fun s hs p w i hw hwi => ?_⟩
+  · have c : (Finset.Icc (-(N : ℤ)) N).card = 2 * N + 1 := by
       rw [Int.card_Icc]
-      norm_num
-    rw [Finset.card_product, c, pow_two]
+      omega
+    rw [Finset.card_product, c, pow_two, show 2 * N + 1 = 3201 by omega]
   have s10 : 0 < s ^ 10 := pow_pos (by linarith) _
   have key : ∀ (x : ℝ) (k : ℤ), |x| ≤ 39 / 10 * (400 * s ^ 10) →
-      |x - s ^ 10 * (k + 1 / 2)| ≤ s ^ 10 / 2 → k ∈ Finset.Icc (-1600 : ℤ) 1600 := by
+      |x - s ^ 10 * (k + 1 / 2)| ≤ s ^ 10 / 2 → k ∈ Finset.Icc (-(N : ℤ)) N := by
     intro x k h1 h2
     rw [abs_le] at h1 h2
-    have u : (k : ℝ) * s ^ 10 ≤ 1600 * s ^ 10 := by linarith [h1.2, h2.1]
-    have l : (-1600 : ℝ) * s ^ 10 ≤ k * s ^ 10 := by linarith [h1.1, h2.2]
+    have hNr : (N : ℝ) = 1600 := by exact_mod_cast hN
+    have u : (k : ℝ) * s ^ 10 ≤ (N : ℝ) * s ^ 10 := by rw [hNr]; linarith [h1.2, h2.1]
+    have l : -(N : ℝ) * s ^ 10 ≤ k * s ^ 10 := by rw [hNr]; linarith [h1.1, h2.2]
     have u' := le_of_mul_le_mul_right u s10
     have l' := le_of_mul_le_mul_right l s10
     exact Finset.mem_Icc.2 ⟨by exact_mod_cast l', by exact_mod_cast u'⟩
