@@ -202,7 +202,7 @@ theorem Motion.critical_map (g : L.Motion) {μ : Measure (Boundary V)} [IsFinite
     HasFDerivAt (L.energy (μ.map g.bd)) (0 : V →L[ℝ] ℝ) (g.toFun q) := by
   have hy := g.mapsTo hq
   have hi : DifferentiableAt ℝ g.invFun (g.toFun q) :=
-    (g.smooth_inv.contDiffAt (isOpen_ball.mem_nhds hy)).differentiableAt one_ne_zero
+    (g.smooth_inv.contDiffAt (isOpen_ball.mem_nhds hy)).differentiableAt (by simp)
   have h1 : HasFDerivAt (L.energy μ) (0 : V →L[ℝ] ℝ) (g.invFun (g.toFun q)) := by
     rwa [g.left_inv hq]
   have h2 := h1.comp (g.toFun q) hi.hasFDerivAt

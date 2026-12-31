@@ -122,6 +122,9 @@ structure Barycentre (𝓗 : Space E B) where
   /-- smooth dependence of the barycentre of the mixed measures -/
   smooth : ∀ Ψ : B → B, Measurable Ψ → (∀ y, NullSingletonClass ((𝓗.ν y).map Ψ)) →
     ContDiff ℝ 1 fun p => bar (mix 𝓗 Ψ p)
+  /-- the natural map `y ↦ bar (Ψ_* ν_y)` is infinitely differentiable -/
+  smooth_top : ∀ Ψ : B → B, Measurable Ψ → (∀ y, NullSingletonClass ((𝓗.ν y).map Ψ)) →
+    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) fun y => bar ((𝓗.ν y).map Ψ)
   /-- (2.1) for the mixed measures, for a change of the two points -/
   deriv : ∀ Ψ : B → B, Measurable Ψ → (∀ y, NullSingletonClass ((𝓗.ν y).map Ψ)) →
     ∀ (p : ℝ × E × E) (v v' w : E),

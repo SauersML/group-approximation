@@ -270,7 +270,7 @@ theorem barSmooth [CompleteSpace E] {L : Lines V} (hL : L.Homogeneous) : L.BarSm
     obtain ⟨φ, hφ, hφ0, hev, -⟩ := barSmooth_at hL hΨ hw h0 hs hp g hg
     have hgi : ContDiffAt ℝ 1 g.invFun (φ p) := by
       rw [hφ0]
-      exact g.smooth_inv.contDiffAt (ball_mem_nhds _ one_pos)
+      exact (g.smooth_inv.contDiffAt (ball_mem_nhds _ one_pos)).of_le (by simp)
     refine ((hgi.comp p hφ).congr_of_eventuallyEq ?_).contDiffWithinAt
     filter_upwards [hev, hw.isOpen.mem_nhds hp] with q hq hqU
     haveI := hfin q hqU

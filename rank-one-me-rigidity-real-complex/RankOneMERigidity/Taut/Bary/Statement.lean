@@ -87,8 +87,8 @@ structure Motion (L : Lines V) where
   mapsTo_inv : MapsTo invFun (ball 0 1) (ball 0 1)
   left_inv : LeftInvOn invFun toFun (ball 0 1)
   right_inv : RightInvOn invFun toFun (ball 0 1)
-  smooth : ContDiffOn ℝ 1 toFun (ball 0 1)
-  smooth_inv : ContDiffOn ℝ 1 invFun (ball 0 1)
+  smooth : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) toFun (ball 0 1)
+  smooth_inv : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) invFun (ball 0 1)
   busemann_sub : ∀ ξ, ∀ x ∈ ball (0 : V) 1, ∀ y ∈ ball (0 : V) 1,
     L.busemann (bd ξ) (toFun y) - L.busemann (bd ξ) (toFun x) = L.busemann ξ y - L.busemann ξ x
 

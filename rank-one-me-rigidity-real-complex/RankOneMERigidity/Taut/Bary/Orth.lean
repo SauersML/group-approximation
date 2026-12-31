@@ -55,10 +55,10 @@ theorem Motion.exists_isometry (g : L.Motion) (hg : g.toFun 0 = 0) :
     have h := g.left_inv (zero_mem_ball (V := V))
     rwa [hg] at h
   have hd : HasFDerivAt g.toFun (fderiv ℝ g.toFun 0) 0 :=
-    ((g.smooth.contDiffAt (ball_mem_nhds _ one_pos)).differentiableAt one_ne_zero).hasFDerivAt
+    ((g.smooth.contDiffAt (ball_mem_nhds _ one_pos)).differentiableAt (by simp)).hasFDerivAt
   have hd' : HasFDerivAt g.invFun (fderiv ℝ g.invFun 0) 0 :=
     ((g.smooth_inv.contDiffAt (ball_mem_nhds _ one_pos)).differentiableAt
-      one_ne_zero).hasFDerivAt
+      (by simp)).hasFDerivAt
   set D := fderiv ℝ g.toFun 0
   set E := fderiv ℝ g.invFun 0
   -- the derivatives of the two maps are inverse to each other

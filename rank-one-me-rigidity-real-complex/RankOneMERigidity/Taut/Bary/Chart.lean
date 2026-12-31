@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import RankOneMERigidity.Taut.Bary.Top
 public import RankOneMERigidity.Taut.Bary.Minors
 public import RankOneMERigidity.Taut.Bary.Mix
 public import RankOneMERigidity.Taut.Deform.Statement
@@ -112,7 +113,7 @@ theorem hasFDerivAt_frame (M : IsModel L ν h e k 𝓗) (y : V) :
     HasFDerivAt (fun z => (k y).toFun (toBall z)) (𝓗.L y : V →L[ℝ] V) y := by
   rw [M.L_eq]
   have h1 : DifferentiableAt ℝ (k y).toFun (toBall y) :=
-    ((k y).smooth.contDiffAt (isOpen_ball.mem_nhds (toBall_mem y))).differentiableAt one_ne_zero
+    ((k y).smooth.contDiffAt (isOpen_ball.mem_nhds (toBall_mem y))).differentiableAt (by simp)
   exact (h1.hasFDerivAt.comp y (hasFDerivAt_toBall y)).differentiableAt.hasFDerivAt
 
 omit [BorelSpace V] [FiniteDimensional ℝ V] in
@@ -335,7 +336,7 @@ theorem deriv_cbar_mix (p : ℝ × V × V) (v v' w : V) :
     have h3 : DifferentiableAt ℝ (k (F p)).toFun (L.bar (L.mixed ν h (conj e Ψ) (toMix p))) := by
       rw [← hball p]
       exact ((k (F p)).smooth.contDiffAt
-        (isOpen_ball.mem_nhds (toBall_mem _))).differentiableAt one_ne_zero
+        (isOpen_ball.mem_nhds (toBall_mem _))).differentiableAt (by simp)
     exact DifferentiableAt.comp (f := fun r => L.bar (L.mixed ν h (conj e Ψ) r)) (toMix p) h3 h2
   have hc : HasFDerivAt (toMix : ℝ × V × V → ℝ × V × V)
       ((ContinuousLinearMap.fst ℝ ℝ (V × V)).prod
@@ -409,7 +410,7 @@ theorem frameDeriv_eq (y : V) :
     exact (k y).left_inv (toBall_mem y)
   have hNd : DifferentiableAt ℝ N 0 := by
     have h1 : DifferentiableAt ℝ (k y).invFun 0 :=
-      ((k y).smooth_inv.contDiffAt (ball_mem_nhds _ one_pos)).differentiableAt one_ne_zero
+      ((k y).smooth_inv.contDiffAt (ball_mem_nhds _ one_pos)).differentiableAt (by simp)
     have h2 : DifferentiableAt ℝ (L.natural ν h (conj e Ψ)) ((k y).invFun 0) := by
       rw [hinv]
       exact (hsm.contDiffAt (isOpen_ball.mem_nhds (toBall_mem y))).differentiableAt one_ne_zero
@@ -419,7 +420,7 @@ theorem frameDeriv_eq (y : V) :
         rw [Function.comp_apply, hinv, hball]
       rw [h4]
       exact ((k (F y)).smooth.contDiffAt
-        (isOpen_ball.mem_nhds (toBall_mem _))).differentiableAt one_ne_zero
+        (isOpen_ball.mem_nhds (toBall_mem _))).differentiableAt (by simp)
     exact h3.comp 0 (h2.comp 0 h1)
   have h1 : HasFDerivAt (fun z => (k (F y)).toFun (toBall (F z)))
       ((𝓗.L (F y) : V →L[ℝ] V) ∘L fderiv ℝ F y) y :=
@@ -445,6 +446,28 @@ theorem frameDeriv_eq (y : V) :
 
 end Mixtures
 
+/-- The natural map in the chart is smooth. -/
+theorem contDiff_cbar_natural (hL : L.Homogeneous) (hν : L.IsVisual ν h)
+    (M : IsModel L ν h e k 𝓗) {Ψ : B → B} (hΨ : Measurable Ψ)
+    (hΨ' : ∀ y, NullSingletonClass ((𝓗.ν y).map Ψ)) :
+    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) fun y => cbar L e ((𝓗.ν y).map Ψ) := by
+  have hadm := M.admissible_conj hΨ hΨ'
+  have h1 := Lines.contDiffOn_natural_top hL hν hadm
+  have h2 : MapsTo (L.natural ν h (conj e Ψ)) (ball 0 1) (ball 0 1) :=
+    (Lines.naturalSmooth hL ν h (conj e Ψ) hν hadm).1
+  have h3 : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (toBall : V → V) :=
+    OpenPartialHomeomorph.contDiff_univUnitBall
+  have h4 : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (ofBall : V → V) (ball 0 1) :=
+    OpenPartialHomeomorph.contDiffOn_univUnitBall_symm
+  have h5 := (h4.comp h1 h2).comp h3.contDiffOn fun p (_ : p ∈ univ) => toBall_mem p
+  have h6 : (fun y => cbar L e ((𝓗.ν y).map Ψ)) =
+      (ofBall ∘ L.natural ν h (conj e Ψ)) ∘ toBall := by
+    funext y
+    rw [cbar, M.map_ν hΨ]
+    rfl
+  rw [h6]
+  exact contDiffOn_univ.1 h5
+
 /-! ### The result -/
 
 /-- The barycentre in the chart, with all that the deformation uses of it. -/
@@ -467,6 +490,7 @@ noncomputable def barycentre (hdet : Det.JacobianBound.{0}) (hL : L.Homogeneous)
     haveI := isProbabilityMeasure_push e k μ q
     rw [L.trace_hess htr, M.h_eq, hh, Module.finrank_eq_card_basis b.toBasis]
   smooth _ hΨ hΨ' := contDiff_cbar_mix hL hν M hΨ hΨ'
+  smooth_top _ hΨ hΨ' := contDiff_cbar_natural hL hν M hΨ hΨ'
   deriv _ hΨ hΨ' p v v' w := by
     rw [M.h_eq]
     exact deriv_cbar_mix hL hν M hΨ hΨ' p v v' w
