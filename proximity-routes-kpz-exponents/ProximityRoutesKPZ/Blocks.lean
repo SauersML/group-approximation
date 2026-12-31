@@ -472,7 +472,9 @@ lemma Good.joined_short {m : ℕ} (hm : 0 < m) {V : Set ℂ}
       dsimp only at e
       rw [← e] at h2
       exact lt_irrefl _ h2
-  have hab0 : Bad (a, b) := ⟨ha, hb, hab, fun e => hcon (e ▸ ReflTransGen.refl), hcon⟩
+  have hab0 : Bad (a, b) := ⟨ha, hb, hab, fun e => hcon (by
+    have e' : a = b := e
+    rw [e']), hcon⟩
   choose next hnext hlt hsh using fun p : {p : ℂ × ℂ // Bad p ∧ In p} => child p.1 p.2.1 p.2.2
   set f : ℂ × ℂ → ℂ × ℂ := fun p => if h : Bad p ∧ In p then next ⟨p, h⟩ else p with hf
   set e : ℕ → ℂ × ℂ := fun n => f^[n] (a, b) with he
