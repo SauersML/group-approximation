@@ -25,20 +25,28 @@ Challenge that imports only Mathlib, and `comparator-*.json` must name those the
 * `Planarity.lean`: almost surely general position (`ae_generalPosition`), and then two Delaunay
   edges with four different ends are disjoint (`delaunay_edges_disjoint`). Not stated: edges with
   one common end meet only there; general position after adding the points 0 and r.
+* `Grid.lean`, `Peierls.lean`, `Forest.lean`: counting connected sets of squares, connectedness of
+  boundaries on the grid, tails of clusters of rare bad squares, the forest of useful pairs.
+* `Blocks.lean`, `Assembly.lean`, `LinearBound.lean`: **Theorem 1 of Part 1**
+  (`Linear.exists_linear_route`, `Linear.exists_linear_bound`): between the points nearest to `y`
+  and `z` there is a route of length at most `K (|y - z| + t)` except with probability
+  `B exp (-c t)`, for every network covered.
+* `Measurability.lean`: the length of a shortest route is a random variable.
+* `Moments.lean`: it has two moments, and its mean is at most `C r` (`Linear.exists_moment_bound`).
 * `Solution.lean`: `exists_poissonProcess`; `kpz_of_openBounds` (the statement follows from the
-  bounds, the existence of shortest routes being proved).
+  bounds, existence of shortest routes and the second moment between nearest points being proved).
 
 ## Open
 
-`OpenBounds` in `Solution.lean`: for both kinds of end points, `LengthOrder` and `WanderingOrder`.
-This is the content of the written proof. No published theorem may be assumed instead.
+`OpenBounds` in `Solution.lean`: `LengthBounds` and `WanderingOrder` between the nearest points,
+`LengthOrder` and `WanderingOrder` with the two points added, and the constant `mu > 1`. This is the
+content of chapters 1 to 4 of the written proof. No published theorem may be assumed instead.
 
 ## Next steps
 
-1. Theorem 1 of Part 1 (linear route lengths with exponential tails). Still needed: the bound of
-   Lemma 1 with a rate (chains of length `L / (12 s)`; `factorial_mul_volume_descSteps` and
-   `measure_exists_tuple_le` give it), good squares (Lemma 2, uses `indepFun_counts` and
-   `rng_reachable`), counting connected sets of squares, the forest of useful pairs (Lemma 3, mostly
-   deterministic), and the holes of a connected set of squares (plane topology on the grid).
-2. Chapter 1 (fences need a simple closed path around a point, the cut map, Proposition 8.1), then
+1. Theorem 1 with the points `0` and `r` added (the cluster must contain the squares within five of
+   theirs, and distances from the added points must be shown to be different); measurability and
+   second moment for that case.
+2. Existence of `mu`, from subadditivity and the linear bound, and `mu > 1`.
+3. Chapter 1 (fences need a simple closed path around a point, the cut map, Proposition 8.1), then
    chapters 2 to 4. Chapter 3 uses that K_{3,3} is not planar, which Mathlib does not have.
