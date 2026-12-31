@@ -19,7 +19,7 @@ classification:
 sources:
   - title: "The middle L2 pairing detects the degree of the natural map of a coupling"
     type: original-proof
-    relationship: formalizes
+    relationship: other
     contributors:
       - name: AI agents
         role: >-
