@@ -6,16 +6,18 @@ module
 
 public import ColdIsingBox.Challenge
 public import ColdIsingBox.Link
-public import ColdIsingBox.Mixing.Paper
+public import ColdIsingBox.Mixing.Core
 
 /-!
 # What is proved of the theorem in `ColdIsingBox/Challenge.lean`
 
-* `plus_boundary_mixing_of_hasChain`: the statement of the Challenge, given any suitable chain of
-  equilibria.
-* `plus_boundary_mixing_of_paperInputs`: the statement, given the weak Poincaré inequalities of the
-  descent and the closeness of the equilibria at the resets (`ColdIsing.Mixing.PaperInputs`), which
-  are not yet proved. See `PROGRESS.md`.
+The statement is proved under hypotheses about the stages of the descent, which are not proved
+here. See `PROGRESS.md`.
+
+* `plus_boundary_mixing_three_of_descent`: in dimension three, given only the weak Poincaré
+  inequalities of the descent (`ColdIsing.Mixing.DescentRelaxes 1`, Proposition 2 of the paper).
+* `plus_boundary_mixing_of_coreInputs`: in every dimension, given these and the closeness of the
+  equilibria at the wrapped resets (`ColdIsing.Mixing.CoreInputs`, the rest of Lemma 1).
 -/
 
 @[expose] public section
@@ -51,5 +53,16 @@ theorem plus_boundary_mixing_of_paperInputs (n : ℕ) (hn : 1 ≤ n)
     PlusBoundaryMixing (n + 2) :=
   plus_boundary_mixing_of_hasChain (n + 2) (by omega)
     (ColdIsing.Mixing.hasChain_of_paperInputs h)
+
+/-- The theorem of the Challenge, given Proposition 2 and the wrapped resets. -/
+theorem plus_boundary_mixing_of_coreInputs (n : ℕ) (hn : 1 ≤ n)
+    (h : ColdIsing.Mixing.CoreInputs n) :
+    PlusBoundaryMixing (n + 2) :=
+  plus_boundary_mixing_of_paperInputs n hn (ColdIsing.Mixing.paperInputs_of_core hn h)
+
+/-- **Dimension three**: the theorem of the Challenge, given Proposition 2 of the paper only. -/
+theorem plus_boundary_mixing_three_of_descent (h : ColdIsing.Mixing.DescentRelaxes 1) :
+    PlusBoundaryMixing 3 :=
+  plus_boundary_mixing_of_coreInputs 1 le_rfl (ColdIsing.Mixing.coreInputs_one h)
 
 end ColdIsingBox

@@ -15,7 +15,8 @@ gas (`Ising/Bubbles.lean`), the start from all plus (`Ising/PlusStartPower.lean`
 2. Worst start from all plus and a process below all minus: done, `Mixing/WorstStart.lean`.
 3. Chain with warm and reset steps: done, `Mixing/Chain.lean`.
 4. Constants: done, `Mixing/Reduction.lean`.
-5. `HasChain d`: 5a to 5c done (`Mixing/Paper.lean`, `Mixing/Densities.lean`); 5d to 5g open.
+5. `HasChain d`: 5a to 5c done (`Mixing/Paper.lean`, `Mixing/Densities.lean`); 5d to 5g open,
+   except the non-wrapped resets (`Mixing/Barrier.lean`, `Rigidity.lean`, `Resets.lean`).
    5a. Define `W`, ground states `γ_p`, boundary conditions `(p,i)`, the list of stages (section 1).
    5b. Densities between consecutive stages (`Stages.warm_insert` and a one-boundary-spin variant).
    5c. Stages 1 and 3 have no interface: `PlusStart.relaxes_frozen` (stage 1 after a spin flip).

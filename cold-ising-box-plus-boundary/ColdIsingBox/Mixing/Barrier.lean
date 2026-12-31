@@ -212,6 +212,7 @@ theorem cond_le {b : ℝ} (hb : 0 ≤ b) {A U : Finset (Site d)} (hUA : U ⊆ A)
     rw [← hfib h, sum_filter, sum_div]
     refine sum_congr rfl fun σ _ ↦ ?_
     rw [law_eq]
+    beta_reduce
     by_cases h1 : F σ
     · rw [ite_eq_left h1, ite_eq_left ((hF σ).1 h1), div_mul_eq_mul_div]
     · rw [ite_eq_right h1, ite_eq_right (mt (hF σ).2 h1), mul_zero, zero_div]
@@ -225,6 +226,7 @@ theorem cond_le {b : ℝ} (hb : 0 ≤ b) {A U : Finset (Site d)} (hUA : U ⊆ A)
     unfold mean
     rw [← sum_sub_distrib]
     refine sum_congr rfl fun σ _ ↦ ?_
+    beta_reduce
     rw [hg]
     split_ifs <;> ring
   have h3 := hsplit (spinAt v)
@@ -274,6 +276,7 @@ theorem Reach.spin_eq {f : Site d → Bool} {A : Finset (Site d)} {val : Bool} {
     (h : Reach f A val x) : f x = val := by
   cases h <;> assumption
 
+set_option maxHeartbeats 1000000 in
 /-- **The barrier.**  If no path of plus spins leads to `v`, there is a surface of minus spins
 around `v`. -/
 theorem barrier {b : ℝ} (hb : 0 ≤ b) {A : Finset (Site d)} (η : Site d → Bool) (v : A) :
@@ -297,7 +300,7 @@ theorem barrier {b : ℝ} (hb : 0 ≤ b) {A : Finset (Site d)} (η : Site d → 
     intro S hS
     obtain ⟨σ₀, _, hσ₀⟩ := mem_image.1 hS
     have hRHS : 0 ≤ p * ∑ σ ∈ univ.filter (fun σ ↦ C σ = S), weight b ⟨A, η⟩ σ :=
-      mul_nonneg hp0 (sum_nonneg fun σ _ ↦ (weight_pos b _ σ).le)
+      mul_nonneg hp0 (sum_nonneg fun σ _ ↦ (weight_pos b (⟨A, η⟩ : Stage d) σ).le)
     by_cases hvS : (v : Site d) ∈ S
     · refine le_trans (le_of_eq (sum_eq_zero fun σ hσ ↦ ?_)) hRHS
       have h1 : (v : Site d) ∈ C σ := (mem_filter.1 hσ).2.symm ▸ hvS
@@ -446,7 +449,7 @@ theorem barrier {b : ℝ} (hb : 0 ≤ b) {A : Finset (Site d)} (η : Site d → 
       rw [e, div_le_iff₀ hZ] at h3
       exact h3
     rw [hset]
-    refine le_trans (sum_le_sum fun σ _ ↦ mul_le_mul_of_nonneg_left ?_ (weight_pos b _ σ).le) ?_
+    refine le_trans (sum_le_sum fun σ _ ↦ mul_le_mul_of_nonneg_left ?_ (weight_pos b (⟨A, η⟩ : Stage d) σ).le) ?_
     · show spinAt v σ * c σ ≤ spinAt v σ
       refine mul_le_of_le_one_right (spinAt_nonneg _ _) ?_
       rw [hc]
@@ -502,6 +505,7 @@ theorem weight_not (b : ℝ) (η : Site d → Bool) (A : Finset (Site d)) (σ : 
     refine sum_congr rfl fun e _ ↦ ?_
     rw [glue_not]
     unfold bad
+    beta_reduce
     cases glue η A σ e.1 <;> cases glue η A σ (tip e) <;> rfl
   change Real.exp (-b * unequal A (glue (fun x ↦ !η x) A (fun a ↦ !σ a))) =
     Real.exp (-b * unequal A (glue η A σ))

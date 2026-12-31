@@ -6,18 +6,24 @@ time at most `L^(c b)`. The question goes back to F. Martinelli and F. L. Tonine
 (arXiv:0905.3040). The paper proof is in the research pages
 `cold-ising-mixes-fast-in-every-dimension` (and `-proof`) of the main branch.
 
-**The theorem is not yet proved in Lean.** What is proved is the reduction to one missing input.
+**The theorem is not yet proved in Lean.** What is proved is the statement under hypotheses.
 
-* **Main theorems.** `ColdIsingBox.plus_boundary_mixing_of_paperInputs` and
-  `ColdIsingBox.plus_boundary_mixing_of_hasChain` give the statement under a hypothesis.
+* **Main theorems.** `ColdIsingBox.plus_boundary_mixing_three_of_descent` (dimension three) and
+  `ColdIsingBox.plus_boundary_mixing_of_coreInputs` (every dimension) give the statement under a
+  hypothesis.
 
-The hypothesis `ColdIsing.Mixing.PaperInputs n` (dimension `n + 2`, in
-`ColdIsingBox/Mixing/Paper.lean`) has two parts, both statements about equilibria, not about the
-dynamics over time: the weak Poincaré inequality for every stage of the descent, whose boundary
-condition makes an interface with steps (Proposition 2 of the paper proof), and the closeness of the
-equilibria in the box at the resets (Lemma 1). These are the paper's own results, not external
-published theorems. Proved in Lean: the chain of stages with its densities, the relaxation of the
-stages without interface, the comparison with the true dynamics, and the passage to the worst start.
+In dimension three the only hypothesis is `ColdIsing.Mixing.DescentRelaxes 1`: the weak Poincare
+inequality for every stage of the descent, whose boundary condition makes an interface with steps
+(Proposition 2 of the paper proof). In higher dimensions `ColdIsing.Mixing.CoreInputs n` asks in
+addition that the equilibria almost agree in the box at the *wrapped* resets, where the level of
+the boundary condition changes in a coordinate other than the last one (part of Lemma 1). These are
+the paper's own results, not external published theorems.
+
+Proved in Lean: the chain of stages with its densities, the relaxation of the stages without
+interface, the other resets (from all minus, to all plus, and from each level to the next), the
+comparison with the true dynamics, and the passage to the worst start. The resets use the rigidity
+of the flat interface (R. L. Dobrushin), proved in the files copied from `cold-ising-plus-start`,
+and a barrier argument (`Mixing/Barrier.lean`).
 
 No `sorry`, no axioms beyond the three standard ones.
 
