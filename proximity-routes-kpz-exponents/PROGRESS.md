@@ -41,6 +41,12 @@ Challenge that imports only Mathlib, and `comparator-*.json` must name those the
   outside passes through a point of the walk (`Winding.route_meets`).
 * `Solution.lean`: `exists_poissonProcess`; `kpz_of_openBounds`.
 
+Chapter 1:
+* `Good.lean`, `GoodProb.lean`: good squares, Lemma 3.1.
+* `Fence.lean`, `FenceWalk.lean`: rings, Lemma 4.1 (short edges, locality, fence, way out).
+* `Cells.lean`: Lemma 2.1. `Irregular.lean`: section 5, probability that a ring is bad.
+* `CutMap.lean`: section 6, the cut map and its cost.
+
 ## Open
 
 `OpenBounds` in `Solution.lean`: `LengthBounds` and `WanderingOrder` between the nearest points,
@@ -49,10 +55,8 @@ of the written proof. No theorem may be assumed instead.
 
 ## Next steps
 
-1. Chapter 1: Lemma 2.1, good squares (Lemma 3.1), fences (Lemma 4.1, with `Winding`; no simple
-   path is needed, a closed walk is enough, so K_{3,3} and Jordan are not needed), irregularity,
-   the cut map, Lemmas 6 and 7, Proposition 8.1.
-2. The two points added at 0 and r: from the nearest points, by fences (the networks with and
-   without the added points agree away from them, Lemma 4.1(2)); no second linear bound.
-3. Chapters 2 to 4. The parity argument of chapter 3 uses `Winding`, with a formula for the jump
+1. Rest of chapter 1: finish section 5 (`P(I(q) > j)`), Lemmas 6.1 and 6.2, section 7 (two
+   sources, contacts, Lemma 7.1), Proposition 8.1 (exploration and copy).
+2. Chapters 2 to 4. The parity argument of chapter 3 uses `Winding`, with a formula for the jump
    across an edge.
+3. The two points added at 0 and r: from the nearest points, by fences; no second linear bound.
