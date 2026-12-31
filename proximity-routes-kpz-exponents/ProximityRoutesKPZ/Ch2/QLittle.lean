@@ -303,12 +303,15 @@ theorem exists_mu_qdev (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRul
       (ae_of_all _ fun a => by rw [norm_eq_abs, abs_exp]; exact h1 a)
   have h1I : ∫ a, exp (l * Z n a) ∂P ≤ 2 := by
     refine (integral_mono hZ1 i4 h1).trans ?_
-    rw [integral_add i3 ((iZ' n).const_mul _), integral_add (integrable_const _) (hZ2.div_const _),
-      integral_div, integral_const_mul]
+    rw [integral_add i3 ((iZ' n).const_mul _), integral_add (integrable_const _) (hZ2.div_const _)]
     simp only [integral_const, probReal_univ, one_smul]
-    have h3 : (∫ a, exp (2 * l * Z n a) ∂P) / (4 * R) ≤ 1 / 8 := by
-      rw [div_le_iff₀ (by positivity), hR]
+    have h3 : ∫ a, exp (2 * l * Z n a) / (4 * R) ∂P ≤ 1 / 8 := by
+      rw [integral_div, div_le_iff₀ (by positivity)]
+      have : (1 : ℝ) / 8 * (4 * R) = Ml := by rw [hR]; ring
       linarith
+    have h4 : ∫ a, R / δ * Z n a ∂P ≤ 1 / 8 := by
+      rw [integral_const_mul]
+      exact hnZ
     linarith
   have e : ∀ a, |tau E μ ω n a - n| / (ε * n) = l * Z n a := by
     intro a
