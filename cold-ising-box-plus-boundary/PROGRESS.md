@@ -161,6 +161,12 @@ class means; the second part is what the word step must bound.
 4. `hup`, `hlow`: `log rho` against `Kinds.cost2`, from `Stepped.abs_logRho_sub_le`.
 5. Then apply `variance_regular_le`. P8 also needs the local moves (two short stretches).
 
+* `Stepped/WordStep.lean` (first tools): `mass_mul_vari_le_of_fiber` (variance over classes from
+  variance over words with a map `key` onto classes; needs only
+  `mass(class) <= b * sum of word weights over the fiber`), `exp_sum_eq_decorations` and
+  `decoration_weight` (the positive weights `q_R`).  Items 1 (the expansion giving `Theta_R`),
+  2 (letters, renewals, bijection), 3 and 4 above are still open.
+
 ## Remaining
 No `sorry` anywhere. Open hypotheses:
 1. `d = 3`: `StairRelaxes` only (`Stepped/Stage.lean`); see the table in PLAN.md (P3 to P8).
