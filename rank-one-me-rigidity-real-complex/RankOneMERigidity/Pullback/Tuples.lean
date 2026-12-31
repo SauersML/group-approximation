@@ -125,7 +125,7 @@ theorem rips_of_mem_bd {n : ℕ} {t : Fin (n + 1) → G} (ht : Rips R t) {y : Fi
     (hy : y ∈ (bd n (single t 1)).support) : ∃ i : Fin (n + 1), y = t ∘ i.succAbove := by
   classical
   rw [bd_single] at hy
-  obtain ⟨i, -, hi⟩ := mem_biUnion.1 (support_finset_sum hy)
+  obtain ⟨i, -, hi⟩ := mem_biUnion.1 (Finsupp.support_finsetSum hy)
   exact ⟨i, mem_singleton.1 (support_single_subset (support_smul hi))⟩
 
 theorem rips_bd {n : ℕ} {t : Fin (n + 1) → G} (ht : Rips R t) :
@@ -136,10 +136,10 @@ theorem rips_bd {n : ℕ} {t : Fin (n + 1) → G} (ht : Rips R t) :
 theorem abs_bd_le {n : ℕ} (t : Fin (n + 1) → G) (y : Fin n → G) :
     |bd n (single t 1) y| ≤ (n + 1 : ℕ) := by
   classical
-  rw [bd_single, finsetSum_apply]
+  rw [bd_single, Finsupp.finset_sum_apply]
   refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun i _ => ?_ :
     _ ≤ ∑ _i : Fin (n + 1), (1 : ℝ)).trans_eq (by simp))
-  rw [Finsupp.smul_apply, single_apply, smul_eq_mul, abs_mul, abs_pow, abs_neg, abs_one, one_pow,
+  rw [Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul, abs_mul, abs_pow, abs_neg, abs_one, one_pow,
     one_mul]
   split <;> simp
 

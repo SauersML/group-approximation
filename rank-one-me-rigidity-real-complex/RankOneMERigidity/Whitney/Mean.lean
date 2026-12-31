@@ -32,6 +32,7 @@ theorem continuous_curry {q : ℕ} (w : E) :
       ext v; rfl) ‖w‖ fun a => ?_
   refine (a.curryLeft.le_opNorm w).trans_eq ?_
   rw [norm_curryLeft]
+  exact mul_comm _ _
 
 theorem continuous_compCLM {n : ℕ} (A : E →L[ℝ] E) :
     Continuous fun a : E [⋀^Fin n]→L[ℝ] ℂ => a.compContinuousLinearMap A := by
@@ -40,7 +41,6 @@ theorem continuous_compCLM {n : ℕ} (A : E →L[ℝ] E) :
       ext v; rfl) (‖A‖ ^ n) fun a => ?_
   refine (norm_compContinuousLinearMap_le _ _).trans_eq ?_
   rw [Fintype.card_fin, mul_comm]
-  rfl
 
 theorem sq_lintegral_le {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsProbabilityMeasure μ]
     {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) : (∫⁻ x, f x ∂μ) ^ 2 ≤ ∫⁻ x, f x ^ 2 ∂μ := by
@@ -99,7 +99,8 @@ theorem mtame_K (g : Diffeo E) : MTame 1 (K g) := by
         exact (continuous_pow n).smul
           ((continuous_curry w).comp (h1.comp (continuous_id.smul continuous_const)))
       · exact ((continuous_curry w).comp_stronglyMeasurable
-          ((continuous_compCLM _).comp_stronglyMeasurable (hm _ _))).const_smul _
+          ((continuous_compCLM (n := n + 1) (fderiv ℝ g.toFun (t • w))).comp_stronglyMeasurable
+          (hm (n + 1) (g.toFun (t • w))))).const_smul _
     exact h.integral_prod_left'
   · set A₁ : Set E := g.inv '' A with hA₁
     have hA₁c : IsCompact A₁ := hA.image g.smooth_inv.continuous
@@ -137,7 +138,8 @@ theorem mtame_K (g : Diffeo E) : MTame 1 (K g) := by
         rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
         refine setLIntegral_mono' measurableSet_Ioc fun t ht => ?_
         have ht' : t ∈ Set.Icc (0 : ℝ) 1 := ⟨ht.1.le, ht.2⟩
-        rw [hf, ← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_mul (mul_nonneg
+        simp only [hf]
+        rw [← ofReal_norm, ← ENNReal.ofReal_mul (mul_nonneg
           (le_max_right _ _) (pow_nonneg hc₂ _))]
         refine ENNReal.ofReal_le_ofReal ?_
         rw [norm_smul, Real.norm_eq_abs, abs_pow, abs_of_nonneg ht.1.le]
@@ -329,7 +331,8 @@ theorem exists_homo_mean (k : ℕ) {D : Set E} (hD : IsCompact D) :
     refine (ENNReal.ofReal_le_ofReal h).trans_eq ?_
     rw [ENNReal.ofReal_sum_of_nonneg fun j _ => by positivity]
     refine sum_congr rfl fun j _ => ?_
-    rw [hu, ← ofReal_norm, mul_pow, ENNReal.ofReal_mul (Nat.cast_nonneg _),
+    simp only [hu]
+    rw [← ofReal_norm, mul_pow, ENNReal.ofReal_mul (Nat.cast_nonneg _),
       ENNReal.ofReal_mul (pow_nonneg (co0 j) _), ENNReal.ofReal_pow (co0 j),
       ENNReal.ofReal_pow (norm_nonneg _), ENNReal.ofReal_natCast, ENNReal.coe_mul,
       ENNReal.coe_natCast, ENNReal.coe_pow]
@@ -376,8 +379,9 @@ theorem exists_homo_mean (k : ℕ) {D : Set E} (hD : IsCompact D) :
   rw [← split _ homo, lintegral_finsetSum _ fun j _ => ((um j).pow_const 2).const_mul _,
     hcst, ENNReal.coe_finsetSum, sum_mul]
   refine sum_le_sum fun j _ => ?_
-  rw [lintegral_const_mul _ ((um j).pow_const 2), ENNReal.coe_mul, mul_assoc]
-  exact mul_le_mul_right (term j) _
+  rw [lintegral_const_mul _ ((um j).pow_const 2)]
+  refine (mul_le_mul_right (term j) _).trans_eq ?_
+  rw [← mul_assoc, ← ENNReal.coe_mul]
 
 end Frame
 

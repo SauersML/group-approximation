@@ -121,6 +121,8 @@ theorem contDiffOn_natural_top {L : Lines V} (hL : L.Homogeneous) {ν : Measure 
     {p | p.1.1.1 - p.1.1.2 p.2.1 ≠ 0 ∧ p.1.2.1 - p.1.2.2 p.2.2 ≠ 0 ∧
       0 < 1 - ‖p.2.1‖ ^ 2 ∧ 0 < 1 - ‖p.2.2‖ ^ 2} with hOdef
   have hO : IsOpen O := by
+    rw [hOdef]
+    simp only [Set.setOf_and]
     refine (isOpen_ne_fun ?_ continuous_const).inter ((isOpen_ne_fun ?_ continuous_const).inter
       ((isOpen_lt continuous_const ?_).inter (isOpen_lt continuous_const ?_)))
     · fun_prop
@@ -190,7 +192,7 @@ theorem contDiffOn_natural_top {L : Lines V} (hL : L.Homogeneous) {ν : Measure 
     haveI := hfin' y hy
     have hs := hν.smallAtoms hL hΦ hy
     have hb : L.bar (((L.visual ν h y).map Φ).map g.bd) = Fg y := barEquivariant hL _ (hfin y hy) hs g
-    rw [hGm y hy _ (g.mapsTo (hmap hy)), ← hb]
+    rw [hGm y hy (Fg y) (g.mapsTo (hmap hy)), ← hb]
     exact (L.isBar_bar (hs.map g.bd)).meanGrad_eq_zero
   have hFg0 : Fg y₀ = 0 := hg
   have hmem : ((y₀, 0) : V × V) ∈ ball (0 : V) 1 ×ˢ ball (0 : V) 1 := ⟨hy₀, mem_ball_self one_pos⟩
@@ -223,7 +225,9 @@ theorem contDiffOn_natural_top {L : Lines V} (hL : L.Homogeneous) {ν : Measure 
     filter_upwards [ht.eventually (hcd.eventually_apply_eq_iff_implicitFunction hpn hinv),
       isOpen_ball.mem_nhds hy₀] with y h1 hy
     have h2 : G (y, Fg y) = G (y₀, 0) := by
-      rw [hzero y hy, ← hFg0, hzero y₀ hy₀]
+      have h3 := hzero y₀ hy₀
+      rw [hFg0] at h3
+      rw [hzero y hy, h3]
     have h3 : φ y = Fg y := h1.1 h2
     rw [h3]
     exact (g.left_inv (hmap hy)).symm

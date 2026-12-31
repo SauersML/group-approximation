@@ -38,6 +38,11 @@ def crange (T : F →L[ℂ] E) : Submodule ℂ E :=
 instance (T : F →L[ℂ] E) : CompleteSpace (crange T) :=
   (Submodule.isClosed_topologicalClosure _).completeSpace_coe
 
+theorem measurable_tsum_ennreal {ι α : Type*} [Countable ι] [MeasurableSpace α]
+    {f : ι → α → ℝ≥0∞} (h : ∀ i, Measurable (f i)) : Measurable fun x => ∑' i, f i x := by
+  simp only [ENNReal.tsum_eq_iSup_sum]
+  exact Measurable.iSup fun s => Finset.measurable_fun_sum s fun i _ => h i
+
 theorem mem_crange (T : F →L[ℂ] E) (w : F) : T w ∈ crange T :=
   Submodule.le_topologicalClosure _ ⟨w, rfl⟩
 
@@ -95,7 +100,7 @@ theorem transport_free {I J : Type*} (a : Ω → G × I → H × J → ℝ≥0�
       have := hh h⁻¹ ω (1, i) (h, j)
       rw [inv_mul_cancel] at this
       exact this.symm
-    simp only [e]
+    rw [lintegral_congr fun ω => tsum_congr fun h => e ω h]
     rw [lintegral_tsum fun h => (Finset.measurable_fun_sum _ fun j _ =>
       (ha _ _).comp (measurable_const_smul _)).aemeasurable,
       ← hY.lintegral_eq_tsum' (fun ω => ∑ j ∈ t, a ω (1, i) (1, j)),
@@ -109,7 +114,7 @@ theorem transport_free {I J : Type*} (a : Ω → G × I → H × J → ℝ≥0�
       have := hg g⁻¹ ω (g, i) (1, j)
       rw [inv_mul_cancel] at this
       exact this.symm
-    simp only [e]
+    rw [lintegral_congr fun ω => tsum_congr fun g => e ω g]
     rw [lintegral_tsum fun g => (Finset.measurable_fun_sum _ fun i _ =>
       (ha _ _).comp (measurable_const_smul _)).aemeasurable,
       ← hX.lintegral_eq_tsum' (fun ω => ∑ i ∈ s, a ω (1, i) (1, j)),
@@ -230,7 +235,7 @@ theorem lintegral_dim_le {I J Ω : Type*} [DecidableEq I] [DecidableEq J] [Count
     ∑ x ∈ s, ∫⁻ ω, ENNReal.ofReal (‖(crange (T ω)).starProjection (e x)‖ ^ 2) ∂ν ≤ B := by
   set f : ℕ → Ω → ℝ≥0∞ := fun k ω => ∑ x ∈ s, ∑' y, entry T k ω x y with hf
   have hfm : ∀ k, Measurable (f k) := fun k => Finset.measurable_fun_sum _ fun x _ =>
-    Measurable.ennreal_tsum fun y => measurable_entry hm hT k x y
+    measurable_tsum_ennreal fun y => measurable_entry hm hT k x y
   have hlim : ∀ ω, Tendsto (fun k => f k ω) atTop
       (𝓝 (∑ x ∈ s, ENNReal.ofReal (‖(crange (T ω)).starProjection (e x)‖ ^ 2))) := by
     intro ω
@@ -242,7 +247,7 @@ theorem lintegral_dim_le {I J Ω : Type*} [DecidableEq I] [DecidableEq J] [Count
     intro x _
     refine measurable_of_tendsto_metrizable
       (f := fun k ω => ∑' y, entry T k ω x y)
-      (fun k => Measurable.ennreal_tsum fun y => measurable_entry hm hT k x y)
+      (fun k => measurable_tsum_ennreal fun y => measurable_entry hm hT k x y)
       (tendsto_pi_nhds.2 fun ω => ?_)
     simp only [tsum_entry_col]
     exact ENNReal.tendsto_ofReal (tendsto_norm_sq_Vk (T ω) (hT ω) (e x))
@@ -255,7 +260,7 @@ theorem lintegral_dim_le {I J Ω : Type*} [DecidableEq I] [DecidableEq J] [Count
     (Frequently.of_forall fun k => ?_))
   rw [hf]
   rw [lintegral_finsetSum _ fun x _ =>
-    Measurable.ennreal_tsum fun y => measurable_entry hm hT k x y]
+    measurable_tsum_ennreal fun y => measurable_entry hm hT k x y]
   exact hB k
 
 end RankOneMERigidity.Lib.Pull
