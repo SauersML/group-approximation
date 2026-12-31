@@ -98,7 +98,7 @@ lemma run_first (x : I → β) {i t : I} : ∀ (m : ℕ) (σ : Strategy I β) (n
       fun k hk => first (k + 1) (Nat.succ_lt_succ hk)
 
 /-- **The first content written at a place stays there.** -/
-lemma final_first (σ : Strategy I β) (x z : I → β) {i t : I} {m : ℕ}
+lemma final_first [Countable I] (σ : Strategy I β) (x z : I → β) {i t : I} {m : ℕ}
     (h : trace σ x m = (i, some t)) (first : ∀ k < m, (trace σ x k).2 ≠ some t) :
     final σ x z t = x i := by
   obtain ⟨n, hn, hm⟩ := ((eventually_run σ x z t).and (eventually_gt_atTop m)).exists
