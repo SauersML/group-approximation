@@ -268,7 +268,7 @@
 - **Does F₂/[N,N] act faithfully on the line if F₂/N is an infinite Burnside group?** (Navas, 2014) [No](research/abelianized-cover-locally-indicable-iff-no-perfect.md).
 - **Is it decidable whether an element of CT(Z) has only finite cycles, or none?** (Kohl, Kourovka 21.74(b), (c)) [No, both are undecidable](research/ct-z-finite-cycle-problems-are-undecidable.md).
 - **Does right-orderability survive making a normal abelian subgroup divisible?** (Bludov, 2009) [Not always](research/divisible-closure-can-destroy-right-orderability.md).
-- **Is every group in the class of Monod and Shalom acylindrically hyperbolic?** (Belegradek, 2013) [No, not even finitely generated ones](research/finitely-generated-torsion-group-in-monod-shalom-class.md). [[Lean](GroupApproximation/MonodShalom/Main.lean)]
+- **Is every group in the class of Monod and Shalom acylindrically hyperbolic?** (Belegradek, 2013) [No, not even finitely generated ones](research/finitely-generated-torsion-group-in-monod-shalom-class.md). [[Lean, for a countable group](GroupApproximation/MonodShalom/Main.lean)]
 - **Are the pure mapping class groups of the graphs Γ(n,0) and Γ(n,1) isomorphic?** (Domat, Hoganson and Kwak, 2023) [No, for no n](research/free-normal-subgroups-count-rays-of-graphs.md).
 - **Is the infinite pure braid group boundedly acyclic?** (Campagnolo, Fournier-Facio, Lodha and Moraschini, 2023) [No](research/infinite-pure-braid-group-is-not-boundedly-acyclic.md).
 - **If all left orders of a group are Conradian, is it residually almost nilpotent?** (Deroin, Navas and Rivas) [No](research/left-orderable-subexponential-growth-containing-q.md).
