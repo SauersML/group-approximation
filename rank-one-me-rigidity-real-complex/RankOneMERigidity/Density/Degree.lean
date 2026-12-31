@@ -67,20 +67,22 @@ theorem norm_comp_le (A : V →L[ℝ] V) (w₀ : Form V k) :
   have hm : 0 ≤ minorNorm k A := by
     unfold minorNorm
     exact norm_nonneg _
-  have h : ∀ φ : ℂ →L[ℝ] ℝ, ‖φ‖ ≤ 1 → ∀ x : Fin k → V,
-      ‖φ (w₀ fun i => A (x i))‖ ≤ minorNorm k A * ‖w₀‖ * ∏ i, ‖x i‖ := by
+  have h : ∀ φ : ℂ →L[ℝ] ℝ, (∀ z : ℂ, ‖(φ z : ℝ)‖ ≤ ‖z‖) → ∀ x : Fin k → V,
+      ‖(φ (w₀ fun i => A (x i)) : ℝ)‖ ≤ minorNorm k A * ‖w₀‖ * ∏ i, ‖x i‖ := by
     intro φ hφ x
     have h1 : ‖φ.compContinuousAlternatingMap w₀‖ ≤ ‖w₀‖ := by
-      refine ContinuousAlternatingMap.opNorm_le_bound (norm_nonneg _) fun y => ?_
-      refine (φ.le_opNorm _).trans ?_
-      refine (mul_le_mul hφ (w₀.le_opNorm y) (norm_nonneg _) zero_le_one).trans_eq ?_
-      rw [one_mul]
-    have h2 := (Minors.norm_pullback_le k A (φ.compContinuousAlternatingMap w₀)).trans
+      refine ContinuousAlternatingMap.opNorm_le_bound _ (norm_nonneg _) fun y => ?_
+      exact (hφ _).trans (w₀.le_opNorm y)
+    have h2 := (norm_pullback_le k A (φ.compContinuousAlternatingMap w₀)).trans
       (mul_le_mul_of_nonneg_left h1 hm)
     exact ((φ.compContinuousAlternatingMap w₀).compContinuousLinearMap A).le_of_opNorm_le h2 x
-  refine ContinuousAlternatingMap.opNorm_le_bound (by positivity) fun x => ?_
-  have h1 := h Complex.reCLM Complex.reCLM_norm.le x
-  have h2 := h Complex.imCLM Complex.imCLM_norm.le x
+  have h0 : 0 ≤ 2 * minorNorm k A * ‖w₀‖ :=
+    mul_nonneg (mul_nonneg zero_le_two hm) (norm_nonneg _)
+  refine ContinuousAlternatingMap.opNorm_le_bound _ h0 fun x => ?_
+  have h1 := h Complex.reCLM (fun z => by
+    rw [Complex.reCLM_apply, Real.norm_eq_abs]; exact Complex.abs_re_le_norm z) x
+  have h2 := h Complex.imCLM (fun z => by
+    rw [Complex.imCLM_apply, Real.norm_eq_abs]; exact Complex.abs_im_le_norm z) x
   rw [Real.norm_eq_abs] at h1 h2
   refine (Complex.norm_le_abs_re_add_abs_im _).trans ((add_le_add h1 h2).trans_eq ?_)
   ring
@@ -361,9 +363,9 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
       TestForm 𝓗 Γ c → MemLp (T f c) 2 ρ := by
     intro f c hf ⟨C, hC⟩ hc
     have h1 : MemLp (fun p : Ω × V => normz 𝓗 c (F p.1 p.2)) 2 ρ := by
-      refine ⟨((continuous_normz 𝓗 hc.smooth.continuous).stronglyMeasurable
-        |>.comp_measurable hFm).aestronglyMeasurable, ?_⟩
-      rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top two_ne_zero ENNReal.ofNat_ne_top]
+      rw [memLp_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top
+        ((continuous_normz 𝓗 hc.smooth.continuous).stronglyMeasurable
+          |>.comp_measurable hFm).aestronglyMeasurable]
       have h2 : (2 : ℝ≥0∞).toReal = ((2 : ℕ) : ℝ) := by norm_num
       simp only [h2, ENNReal.rpow_natCast]
       exact (half c hc).lt_top
@@ -386,7 +388,7 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
         (((ContinuousAlternatingMap.apply ℝ V ℂ _).continuous.comp continuous_fst).mul
           ((ContinuousAlternatingMap.apply ℝ V ℂ _).continuous.comp continuous_snd))
     refine Integrable.mono' ((hx.norm.integrable_mul hy.norm).const_mul CW)
-      (hc.comp_aestronglyMeasurable₂ hx.1 hy.1) (ae_of_all _ fun p => ?_)
+      (hc.comp_aestronglyMeasurable₂ hx.aestronglyMeasurable hy.aestronglyMeasurable) (ae_of_all _ fun p => ?_)
     exact hCW _ _
   have TT : ∀ (f f' : Ω → ℝ) (c c' : V → Form V (m + 1)), Measurable f → Measurable f' →
       (∃ C, ∀ w₀, |f w₀| ≤ C) → (∃ C, ∀ w₀, |f' w₀| ≤ C) →
@@ -424,8 +426,13 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
       dsimp only
       rw [h1, hfi _ (side_not_inSide i g), hfi' _ (side_not_inSide i g)]
     have h1 := setIntegral_eq_of_ae_invariant (G := Γ) S U hΦi
+    have hI' : IntegrableOn Φ (X (!i) ×ˢ Set.univ) (μ.prod 𝓗.vol) := by
+      rw [IntegrableOn, ← hρ1]
+      exact hΦI
+    have hΦD : Integrable Φ (μ.prod (𝓗.vol.restrict D)) := by
+      have h2 := h1.2 hI'
+      rwa [IntegrableOn, ← hρ2] at h2
     rw [← hρ1, ← hρ2] at h1
-    have hΦD : Integrable Φ (μ.prod (𝓗.vol.restrict D)) := h1.2 hΦI
     change ∫ p, Φ p ∂ρ = 0
     rw [h1.1]
     letI actP : MulAction Γ (Ω × V) :=
@@ -439,7 +446,7 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
           rw [map_mul, mul_smul] }
     have hQ : ∀ g : Γ, MeasurePreserving (fun p : Ω × V => g • p)
         (μ.prod (𝓗.vol.restrict D)) (μ.prod (𝓗.vol.restrict D)) := fun g =>
-      (hms (inSide (!i) g)).prod (MeasurePreserving.id _)
+      (hms (inSide (!i) g)).prod (MeasurePreserving.id (𝓗.vol.restrict D))
     haveI : MeasurableConstSMul Γ (Ω × V) := ⟨fun g => (hQ g).measurable⟩
     haveI : SMulInvariantMeasure Γ (Ω × V) (μ.prod (𝓗.vol.restrict D)) :=
       ⟨fun g s hs => (hQ g).measure_preimage hs.nullMeasurableSet⟩
@@ -604,7 +611,7 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
     rw [h2, h2] at h1
     dsimp only
     rw [ENNReal.toReal_ofReal (𝓗.L_det z).le, Complex.real_smul, h1]
-    rfl
+    try rfl
   -- approximants
   have approx : ∀ a : V → Form V (m + 1), Continuous a → MemLp (normz 𝓗 a) 2 𝓗.vol →
       Approx (Γ := Γ) 𝓗 i F ρ a → MemLp (fun p : Ω × V => normz 𝓗 a p.2) 2 ρ ∧
@@ -624,14 +631,15 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
     refine ⟨h0, fun ε hε hεt => ?_⟩
     obtain ⟨r, f, c, η, h1, h2, h3, h4, h5, h6, h7, h8⟩ := hA ε hε
     have hS : MemLp (fun p => ∑ t, T (f t) (c t) p) 2 ρ :=
-      memLp_finsetSum _ fun t _ => TL (f t) (c t) (h1 t) (h2 t) (h4 t)
+      memLp_finsetSum (μ := ρ) (p := 2) Finset.univ (f := fun t => T (f t) (c t))
+        fun t _ => TL (f t) (c t) (h1 t) (h2 t) (h4 t)
     have h9 : eLpNorm (fun p => normz 𝓗 a p.2 -
         (∑ t, T (f t) (c t) p + normz 𝓗 (extDeriv (η p.1)) p.2)) 2 ρ < ε := by
       simp only [← sub_sub]
       exact h8
     have hR : MemLp (fun p => normz 𝓗 a p.2 -
         (∑ t, T (f t) (c t) p + normz 𝓗 (extDeriv (η p.1)) p.2)) 2 ρ :=
-      ⟨h0.1.sub (hS.1.add h7), h9.trans hεt.lt_top⟩
+      (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (h9.trans hεt.lt_top)
     have hE : MemLp (fun p : Ω × V => normz 𝓗 (extDeriv (η p.1)) p.2) 2 ρ := by
       refine ((h0.sub hS).sub hR).ae_eq (ae_of_all _ fun p => ?_)
       simp only [Pi.sub_apply]
@@ -800,13 +808,13 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
         ENNReal.toReal_le_of_le_ofReal hδ.le h2.le
       have e3 : (eLpNorm x 2 ρ).toReal ≤ A + δ := by
         have h4 : eLpNorm x 2 ρ ≤ eLpNorm u 2 ρ + eLpNorm (fun p => u p - x p) 2 ρ := by
-          have h5 := eLpNorm_sub_le (μ := ρ) (p := 2) ha0.1 dx.1 one_le_two
+          have h5 := eLpNorm_sub_le (μ := ρ) (p := 2) (f := u) (g := fun p => u p - x p) one_le_two
           have h6 : (u - fun p => u p - x p) = x := by
             funext p
             exact sub_sub_cancel _ _
           rwa [h6] at h5
-        refine (ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨ha0.2.ne, dx.2.ne⟩) h4).trans ?_
-        rw [ENNReal.toReal_add ha0.2.ne dx.2.ne]
+        refine (ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨ha0.eLpNorm_lt_top.ne, dx.eLpNorm_lt_top.ne⟩) h4).trans ?_
+        rw [ENNReal.toReal_add ha0.eLpNorm_lt_top.ne dx.eLpNorm_lt_top.ne]
         exact add_le_add le_rfl e1
       have e4 : P u v = P (fun p => u p - x p) v + P x (fun p => v p - y p) := by
         have h4 := (padd _ _ v dx hx hb0).1
