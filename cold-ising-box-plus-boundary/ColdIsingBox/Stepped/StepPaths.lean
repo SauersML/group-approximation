@@ -69,12 +69,14 @@ theorem height_covered {k : ℕ} {g : Cell k → ℤ} (hk : 2 ≤ k) (hg : Tame 
     have e := key (-(ρ : ℤ) - 2)
     rw [hstep _ (lt_abs.2 (Or.inr (by omega))), hflat _ (lt_abs.2 (Or.inl (by omega))),
       Walls.Compose.flat_of_lt (by omega), Walls.Compose.flat_of_le (by omega)] at e
-    exact one_ne_zero (by simpa using e)
+    rw [Int.cast_one, Int.cast_zero] at e
+    exact one_ne_zero (α := ZMod 2) e
   · by_contra hcon
     have e := key ((ρ : ℤ) + 2)
     rw [hstep _ (lt_abs.2 (Or.inl (by omega))), hflat _ (lt_abs.2 (Or.inr (by omega))),
       Walls.Compose.flat_of_le (by omega), Walls.Compose.flat_of_lt (by omega)] at e
-    exact zero_ne_one (by simpa using e)
+    rw [Int.cast_one, Int.cast_zero] at e
+    exact zero_ne_one (α := ZMod 2) e
 
 /-- The plaquettes of a low state are low. -/
 theorem visible_low {k : ℕ} {g : Cell k → ℤ} (h01 : ∀ x, g x = 0 ∨ g x = 1)
