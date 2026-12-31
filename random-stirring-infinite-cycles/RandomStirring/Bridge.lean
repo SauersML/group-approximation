@@ -105,10 +105,9 @@ lemma pt_evenGrid {M : ℕ} (hM : 0 < M) {c : ℕ} (hc : c ≤ M) :
   have card := evenGrid_card hM
   rcases Nat.lt_or_eq_of_le hc with h | h
   swap
-  · subst h
-    rw [div_self hMR]
-    have e := pt_card (G := evenGrid M)
-    rwa [card] at e
+  · have e := pt_card (G := evenGrid M)
+    rw [card] at e
+    rw [h, e, div_self hMR]
   have mem : ∀ k : Fin M, ((k.val : ℝ) / M) ∈ evenGrid M := fun k =>
     mem_image.2 ⟨k.val, mem_range.2 k.isLt, rfl⟩
   have uniq := Finset.orderEmbOfFin_unique card mem (evenGrid_strictMono hM)
@@ -120,6 +119,10 @@ lemma pt_evenGrid {M : ℕ} (hM : 0 < M) {c : ℕ} (hc : c ≤ M) :
 
 /-! ### The bound in a cube -/
 
+attribute [local irreducible] OAI.Heisenberg.LayeredExchange.coinWiring
+  OAI.Heisenberg.Return.HasHit
+
+set_option maxHeartbeats 2000000 in
 /-- In every cube the line of the origin at time `0` misses the boundary with probability at most
 `(5 / β) ^ (10 / 11)`, for all large `β`. -/
 theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ β : ℝ, 5 * s₀ ≤ β →
@@ -259,7 +262,7 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
       rcases a with ⟨a0, a1, a2⟩ | ⟨a0, a1, a2⟩ <;> rcases b with ⟨b0, b1, b2⟩ | ⟨b0, b1, b2⟩
       · exact Prod.ext (key (a1.symm.trans b1) (a2.symm.trans b2)) (a0.trans b0.symm)
       · exact (no (a1.symm.trans b2) (a2.symm.trans b1)).elim
-      · exact (no (a2.symm.trans b1) (a1.symm.trans b2)).elim
+      · exact (no (a1.symm.trans b2) (a2.symm.trans b1)).elim
       · exact Prod.ext (key (a1.symm.trans b1) (a2.symm.trans b2)) (a0.trans b0.symm)
     intro b o
     exact ((Fintype.bijective_iff_injective_and_card φ).2 ⟨φinj, card⟩).2 (b, o)
@@ -360,7 +363,7 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
     have admissible : Exposure.cutAdmissible
         (fun v : SpatialFrame.Slots (B := PUnit) Λ => v.1.val) ((1 : ℝ) / 100)
         ((2 * (k + 1) : ℕ) : ℝ) U := by
-      refine ⟨0, {v0}, by rw [hU, image_singleton], fun z h hh => ?_⟩
+      refine ⟨0, {v0}, by rw [hU]; ext x; simp, fun z h hh => ?_⟩
       have c1 : (({v0} : Finset (SpatialFrame.Slots (B := PUnit) Λ)).filter
           fun v => dist v.1.val z ≤ h).card ≤ 1 := (card_filter_le _ _).trans (card_singleton _).le
       refine (Nat.cast_le.2 c1).trans ?_
@@ -382,6 +385,7 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
     set G := evenGrid M with hGdef
     have hG : IsGrid G := evenGrid_isGrid Mpos
     have Gcard : G.card = M := evenGrid_card Mpos
+    have ptG : ∀ c ≤ M, pt G c = (c : ℝ) / M := fun c hc => pt_evenGrid Mpos hc
     have : NeZero G.card := ⟨by omega⟩
     have cellLt : ∀ (j : Fin (n + 1)) (o : Fin 2), 2 * (j.val / q) + o.val < G.card := by
       intro j o
@@ -418,7 +422,7 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
       have len : unif.real (cell G (slotOf j).1) = 1 / (M : ℝ) := by
         have lt : (slotOf j).1.val < M := by have := (slotOf j).1.isLt; omega
         unfold cell
-        rw [hGdef, pt_evenGrid Mpos lt.le, pt_evenGrid Mpos lt]
+        rw [ptG _ lt.le, ptG _ lt]
         have MR : (0 : ℝ) < M := by exact_mod_cast Mpos
         rw [measureReal_def, unif_Ioc (by positivity)
           (div_le_div_of_nonneg_right (by exact_mod_cast Nat.le_succ _) MR.le)
@@ -431,19 +435,24 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
       push_cast
       field_simp
       ring
+    have dens : ∀ c, Pin.pinDensity (LayeredExchange.layerWeight (fun _ : Fin (n + 1) => r K))
+        (LayeredExchange.coinWiring (finRotate (n + 1)) a b) E c
+          = coinProb (fun _ => r K) c := by
+      intro c
+      have one : ∑ c, LayeredExchange.layerWeight (fun _ : Fin (n + 1) => r K) c = 1 := by
+        have := LayeredExchange.layerWeight_sum (fun _ : Fin (n + 1) => r K)
+        convert this using 2
+      unfold Pin.pinDensity Pin.pinPartition
+      simp only [one_pow, mul_one]
+      rw [one, div_one]
+      rfl
     have discrete : ∑ c ∈ Y, coinProb (fun _ => r K) c ≤ p := by
       have hcard : U.card = 1 := by rw [hU, card_singleton]
       rw [hcard, pow_one] at disc
       refine le_trans (le_of_eq ?_) disc
       rw [hY, sum_filter]
-      refine sum_congr (by ext; simp) fun c _ => ?_
-      refine if_congr Iff.rfl ?_ rfl
-      have one : ∑ c, LayeredExchange.layerWeight (fun _ : Fin (n + 1) => r K) c = 1 := by
-        have := LayeredExchange.layerWeight_sum (fun _ : Fin (n + 1) => r K)
-        convert this using 2
-      unfold Pin.pinDensity Pin.pinPartition
-      simp only [one_pow, mul_one, one, div_one]
-      rfl
+      simp only [dens]
+      exact Finset.sum_congr (by ext; simp) (fun c _ => by congr)
     -- a line that misses in the stirring misses in the layers
     have sub : {ω : Rings (k + 1) | Misses ω N (boundary (k + 1) N) (⟨0, h0⟩, 0)}
         ⊆ {ω | coins N G ω ∘ ι ∈ Y} ∪ Close (d := k + 1) N K := by
@@ -474,7 +483,7 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
         intro i o u hi hu
         have lt : 2 * i + o.val < M := by have := o.isLt; omega
         unfold cell at hu
-        rw [hGdef, pt_evenGrid Mpos lt.le, pt_evenGrid Mpos lt] at hu
+        rw [ptG _ lt.le, ptG _ lt] at hu
         obtain ⟨h1, h2⟩ := hu
         have o2 : (o.val : ℝ) ≤ 1 := by exact_mod_cast (by have := o.isLt; omega : o.val ≤ 1)
         have o0 : (0 : ℝ) ≤ o.val := Nat.cast_nonneg _
@@ -703,10 +712,10 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
             have lt1 : 2 * i + 1 < M := by omega
             have KM : (M : ℝ) = 2 * K := by rw [hM]; push_cast; ring
             have e0 : pt G (2 * i) = t i := by
-              rw [hGdef, pt_evenGrid Mpos lt0.le, ht, KM]
+              rw [ptG _ lt0.le, ht, KM]
               push_cast; field_simp
             have e2 : pt G (2 * i + 1 + 1) = t (i + 1) := by
-              rw [hGdef, pt_evenGrid Mpos (by omega), ht, KM]
+              rw [ptG _ (by omega), ht, KM]
               push_cast; field_simp; ring
             by_cases h : ringTime ω s ≤ pt G (2 * i + 1)
             · exact ⟨0, by rw [e0]; exact hlt, h⟩
