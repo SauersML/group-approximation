@@ -812,7 +812,7 @@ theorem exists_move (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     have mv := norm_move (t := (co pc).re) (h := (co pc).im) (a0 := a0) (a1 := a1) (b0 := b0)
       (b1 := b1) (K := hh * W) (T := τ * L / 2) (by positivity) (by
         have h1 := (abs_le.1 hco1).1
-        have h2 := (le_abs_self a0).trans (ha0.trans hDA)
+        have h2 := (le_abs_self a0).trans (ha0.trans (hDAW.trans hDW))
         linarith) hk
     rw [← dpcf, ← dpcf] at mv
     have term2 : (hh * W) ^ 2 / (τ * L / 2) ^ 2 * |a1 - a0| ≤ ε * A / 4 := by
@@ -902,15 +902,16 @@ theorem exists_move (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     have each : ∀ q ∈ Cl, P {a | ε * A / 8 < e q a}
         ≤ ENNReal.ofReal (Be * exp (2 * ce) * exp (-(ce * ε / (8 * Ke)) * L ^ α)) := by
       intro q _
-      refine (measure_mono fun a (ha : ε * A / 8 < e q a) => ?_).trans ((heT q nn).trans
-        (ENNReal.ofReal_le_ofReal ?_))
-      · change Ke * ((nn : ℝ) + 1) < e q a
+      have sub : {a | ε * A / 8 < e q a} ⊆ {a | Ke * ((nn : ℝ) + 1) < e q a} := by
+        intro a (ha : ε * A / 8 < e q a)
+        change Ke * ((nn : ℝ) + 1) < e q a
         refine lt_of_le_of_lt ?_ ha
         rw [hnn1]
         have h1 := Nat.floor_le (show 0 ≤ y by linarith)
         have h2 := mul_le_mul_of_nonneg_left h1 hKe.le
         have e1 : Ke * y = ε * A / 8 := by rw [hy]; field_simp
         linarith
+      refine (measure_mono sub).trans ((heT q nn).trans (ENNReal.ofReal_le_ofReal ?_))
       · rw [mul_assoc, ← exp_add]
         refine mul_le_mul_of_nonneg_left (exp_le_exp.2 ?_) hBe.le
         have h1 := Nat.lt_floor_add_one y
@@ -927,6 +928,7 @@ theorem exists_move (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     have h1 : Cl.card ≤ (Finset.Icc (-J) J).card * 49 := by
       refine Finset.card_image_le.trans_eq ?_
       rw [Finset.card_product, card_sqr]
+      try norm_num
     have hJ0 : 0 ≤ J := by
       have : (0 : ℤ) ≤ ⌈h0 * W⌉ := Int.ceil_nonneg (mul_nonneg (by linarith) hW0.le)
       omega

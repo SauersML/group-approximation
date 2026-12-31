@@ -138,22 +138,42 @@ Added 12-31 (fifth session, `Ch2/`; all green on CI, run 52996674259, commit a8d
 * `Nondeg.lean` `setting_Rq` (the setting holds with `A = R(L)` at every `L >= 1`),
   `exists_nondegenerate`: at large records `P(|T_L/mu - L| > R(L)/4) >= p`.
 
+### Added 12-31, sixth session (`Ch2/`)
+
+* `Extend.lean`: `exists_setting_extend` (the setting at scale `M L` with `A' = K M^α A`; this is how
+  lengths above `L` are reached), `exists_ball_bound` (first bound on two balls of radius `2 W_s`),
+  `expBound_of_lintegral`.
+* `Tube.lean`: `exists_tube` is now uniform: one event for all `z, z'` within `W` of the centres
+  (with `nearest` a singleton).
+* `Move.lean`: `exists_move`, the modulus estimate which replaces Lemma 3.1. For every `ε, γ` there
+  is `δ`: moving the near end by `|a| ≤ D A` along and `δ W` across changes the cost by
+  `(a1 - a0)` up to `ε A`, except with probability `γ`, uniformly (`A = R(L)`, `W = √(L A)`,
+  length `σ ∈ [L, 2L]`). The far end is moved by reversing the frame.
+* `Boxes.lean`: `exists_box_lower`, the second half of Lemma 2.1: for all `u, v` in balls of radius
+  `D √(L A)` at distance in `[L, 2L]`, `(|u-v| - cost)⁺ / A` has every exponential moment.
+
 ### Plan for the rest of chapter 2 (no limits, no Prokhorov, no Arzela-Ascoli)
 
-* NEXT: the modulus estimate (all inputs are proved).
-* Lemma 3.1 replaced by a modulus estimate before the limit: for every `eps` there is `delta`
-  with, for large records `L`, `P(sup over boxes of |S^L(x,y)-S^L(x',y')| > eps) <= eps`
-  (cut at time `tau*L` before the end, Lemma 2.2, reconnect, Lemma 2.1 at length `tau*L`).
-* Lemma 3.2 before the limit, by contradiction along records with `P(S^L(0,0) < -eta) -> 0`:
-  boxes by the modulus and stationarity; `S^L(0,0) > d` with probability `>= p1` from
-  `expNorm = Q` and higher moments; `sum_j (E exp(-lambda Y_j^L))^(1/b) >= 1` as in (2.2);
-  `Y_j^L <= eta` for `|j| <= 1` forces all `k` pieces to have no correction, pieces in different
-  residue classes independent.
-* Prop 3.3 before the limit: `Var (T_L - L)/Q >= c` (Lemma 3.2); Efron-Stein by resampling
-  vertical strips of width `s ~ L/N` (the change is bounded by the first bound on the cells used,
-  `exists_first_bound` is enough); `E sum (j_i - j_(i-1))^2 <= C N` as in (2.2) with a small
-  square added to each piece. Gives `Q_L <= C sqrt(L/s) log(L/s) Q_s`, then
-  `exists_ratio_bound` (Records.lean).
+* Lemma 3.2, by contradiction at one large record `L` with `P(cost_L ≤ L - ε R(L)) ≤ p`:
+  1. `exists_nondegenerate` and `p` small give `P(cost(0, L) - L > R/4) ≥ p1`; `exists_move` makes
+     it `> R/8` uniformly on boxes of half height `δ0 W` (both ends).
+  2. Fix a large `k`. A coarse piece of length `k L` whose cost is `≤ kL + η R` (η = k^-3) comes
+     from a chain of `k` fine pieces (cut at the columns, `exists_tube`, `exists_roadErr`), each
+     compared with grid points by `exists_move`; all shifts are tiny, so the chain stays in one box
+     `m` of half height `δ0 W`, and all `k` pieces at `m` have correction `≤ R/16`. These events are
+     independent for columns far apart (`locCost`, `lintegral_prod_local`), so the probability is
+     at most (number of boxes, polynomial in k) * (1 - p1)^(k/b).
+  3. Run the proof of (2.2) (`exists_lower` in `Lower.lean`) with step `s = k L` and large
+     exponent: per cell pair `(j, j')` use `exists_box_lower` at scale `kL` for the moments, step 2
+     for `|j' - j| ≤ 2`, the quadratic penalty for `|j' - j| ≥ 3`. Choose `k`, then `λ ≫ k^4`,
+     then `p`. The sum over `j'` of the factors is `< 1`, so
+     `E exp(θ (n s - cost_{ns})) ≤ C ρ^n`, against Jensen and `E cost_l / l → 1`
+     (`exists_mu_dev`). This needs a copy of `exists_lower` with the factor bound changed.
+  Then `E cost_L ≥ L` gives `Var cost_L ≥ c R(L)^2`.
+* Prop 3.3 before the limit: Efron-Stein by resampling vertical strips of width `s ~ L/N`;
+  `E Σ (j_i - j_(i-1))^2 ≤ C N` as in (2.2) with a small square added to each piece. Gives
+  `R(L) ≤ C √(L/s) log(2L/s) R(s)` at records, then `exists_ratio_bound` (Records.lean).
+* Then §§4-6 and Proposition 7.1.
 
 ## Open
 
