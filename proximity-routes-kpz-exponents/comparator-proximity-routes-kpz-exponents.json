@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ProximityRoutesKPZ.Challenge",
+  "solution_module": "ProximityRoutesKPZ.Solution",
+  "theorem_names": [
+    "ProximityRoutesKPZ.kpz_exponents",
+    "ProximityRoutesKPZ.exists_poissonProcess"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
