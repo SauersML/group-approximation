@@ -107,9 +107,10 @@ section Topology
 
 variable (R : Type) [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
 
-theorem continuous_entry (i k : Fin 5) : Continuous fun g : thomG0 R ↦ g.1.1 i k :=
-  (continuous_apply k).comp ((continuous_apply i).comp
-    (continuous_subtypeVal.comp continuous_subtypeVal))
+theorem continuous_entry (i k : Fin 5) : Continuous fun g : thomG0 R ↦ g.1.1 i k := by
+  have h : Continuous fun A : Matrix.SpecialLinearGroup (Fin 5) R ↦ A.1 i k :=
+    (continuous_apply k).comp ((continuous_apply i).comp continuous_subtypeVal)
+  exact h.comp continuous_subtypeVal
 
 theorem isClosed_thomG0 [T2Space R] :
     IsClosed ((thomG0 R : Subgroup (Matrix.SpecialLinearGroup (Fin 5) R)) :
