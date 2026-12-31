@@ -188,7 +188,10 @@ class means; the second part is what the word step must bound.
 
 **Open:** the geometry only (PLAN.md, "The special group as a word"): the strip type `τ` of the
 decorated special group and its encoding; its weight against `exp (-β m + ∑ Θ_R)`; `hup`, `hlow`
-(item 4); then item 5 and P8.  Note the marking radius `N(v)` needed for `|s| <= t`.
+(item 4); then item 5 and P8.
+**Blocking first:** `Kinds.Good.s_le` (`|s| <= t`) is false for the geometry, and the `N(v)` marking
+does not repair it.  `Words/` has to be generalized to `|(t +- s)/2| <= w` (PLAN.md, "The special
+group as a word"); do this before building `τ`.
 
 **P7 assembly** (31 Dec):
 * `Stepped/WordModel.lean`: `WordModel W keys mass` (a map `key` from words onto the classes, a

@@ -83,14 +83,27 @@ concatenation are then purely combinatorial: `Words/Renewal.lean`.  Letters, wei
 normalization, `Kinds.Good` (tail bound by Kraft), `Kinds.Symm` and "words = strip sequences":
 `Words/Letters.lean` (`Strips`).
 
-**A point where the paper's letters need care.**  `Kinds.Good.s_le` asks `|s_a| <= t_a`, and the
-move of `Words/Moves.lean` (replace a defect by signs of the same duration and displacement) needs
-it.  A finite wall of the special group shaped as a thin diagonal band moves the step by `n` in
-`s` while occupying few strips in `t`.  Fix on the geometry side, with no change to `Words/`: a
-strip is also marked (not simple) if it is within distance `N(v)` (not only `2 N(v)^(1/2)`) of a
-cell `v` with `N(v) > N_0`.  The duration of a defect stays at most a constant times its excess,
-and then `|s_a| <= t_a`.  `Strips.IsDefect` records `|s| <= t` and parity; the encoding has to
-prove them.
+**`|s_a| <= t_a` is false for the geometry; `Words/` has to change.**  `Kinds.Good.s_le` asks
+`|s_a| <= t_a`, and `Kinds.repl` (`Words/Moves.lean`) replaces a defect by `(t+s)/2` plus and
+`(t-s)/2` minus signs.  The paper only has `|(t_a +- s_a)/2| <= |a|`: one of the two numbers can
+be negative.  A thin diagonal band of the step group (a finite wall, or a detour of the infinite
+wall) moves the step by `n` in `s` while occupying boundedly many strips in `t`.  The earlier fix
+(mark the strips within distance `N(v)` of a large cell) does not work: along a band of width one
+every `N(v)` is bounded by a constant, below `N_0`, so marking adds boundedly many strips, not `n`.
+Such defects of bounded size have positive density, so they cannot be discarded as atypical.
+(Paper argument, not checked in Lean.)
+
+Change needed, following Lemma 5 (c) of the surface paper:
+* `Kinds.Good.s_le`: `|s_a| <= t_a` becomes `|(t_a +- s_a)/2| <= w_a` (so `|s_a| <= 2 w_a`).
+* The move: take `r = 8 w_a`; if the `r` letters after the defect `a` are signs with at least
+  `w_a` of each kind, replace these `r + 1` letters by a word of `r + t_a` signs with the same
+  displacement.  The density is at most `exp (c w_a)`, a power of `L` since `w_a <= l`.
+* Uses of `s_le` to redo: `Law.lean` (`abs_pot_sub`, `abs_pot_second`: the constants go in terms
+  of `w`), `LawGap.lean` (`|k3| <= k2`), `Moves.lean` (`repl_mem`, `repl_injective`, `E`),
+  `Lemma.lean` (its sums over `repl`), `Regular.lean`, `Tilt.lean` (exponential tilts: smaller
+  tilt), `Replace.lean` (`abs_disp_le`, `abs_wdisp_le` and their users).
+* `Letters.lean`: `Strips.IsDefect` then asks `|(length +- disp)/2| <= bsize`, which follows from
+  a per-strip bound `|d| <= sz` in `Strips.Good`; no marking radius is needed.
 
 **Still to do (geometry).**
 * `τ`, finite, and `enc : (class, decorations) -> List (Bool ⊕ τ)`, injective, with inverse on
