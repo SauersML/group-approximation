@@ -41,3 +41,30 @@ nothing was copied from it. Mathlib gives `poissonMeasure`, `Measure.infinitePi`
 Planar Poisson processes and the Mecke formula; Jordan curve theorem and planarity of K_{3,3};
 Berry-Esseen; concentration inequalities for explorations. This is a very large development
 (tens of thousands of lines).
+
+## Chapter 2 of the written proof, split into lemmas
+
+Folder `ProximityRoutesKPZ/Ch2/`. "done" means it has a proof with no `sorry`.
+
+Tools
+* T1 exponential norms `|X|_1` (`ExpNorm.lean`): monotone, triangle, maximum of N, tail, from a
+  moment bound, from a linear tail bound, attained. (done)
+* T2 rotations; the law of `T(x,y)` depends on `|x-y|` (`Deviation.lean`, `map_T_eq`). (done)
+* T3 Efron-Stein (`EfronStein.lean`). (done)
+* T4 records: `R`, `w`, `R(t) = o(t)`, existence of records, iteration of Proposition 3.3, growth of
+  the maximum across record-free dyadic intervals (`Records.lean`). (done)
+
+Section 1: (1.1) for all vertices of two cells (needs the region of `LinearBound.lean` opened up);
+local errors `e(q)`, (1.2); the event `N_a(x)`: locality and `P(N_a^c) <= C a^C e^(-ca)`.
+
+Section 2: `q(s)` finite and `<= C s`, `E T_s >= s` (done, `exists_expBound_dev`, `exists_mu_dev`);
+`T_s/s -> 1` in probability and `q(s) = o(s)` (subadditive ergodic theorem, not in Mathlib: use the
+localized costs of `N_a` and independence); (2.1) short connections by halving; first bound;
+(2.2), (2.3) by cuts, cells and Hölder over residue classes; Lemma 2.1; Lemma 2.2 (tube).
+
+Section 3: interpolated fields `D^L_(u,v)`; Lemma 3.1 compactness (tightness in `C`, Prokhorov,
+Arzelà-Ascoli) and items 1-3; Lemma 3.2; Proposition 3.3 (uses T3, T4).
+
+Section 4: Lemma 4.1, Lemma 4.2 (shape). Section 5: Lemma 5.1 (directions), Corollary 5.2.
+Section 6: certified routes, Lemma 6.1, Lemma 6.2. Section 7: Lemma 7.0 (done,
+`MuGtOne.lean`), Proposition 7.1 (fast discs), Corollary 7.2 (from T4, 7.1, 3.3).

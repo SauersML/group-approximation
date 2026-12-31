@@ -110,7 +110,7 @@ lemma ExpBound.of_moment {C : ℝ} {k : ℕ} (ha : 0 < a) (hX : AEStronglyMeasur
     exact key w
   refine ⟨mul_pos hk0 ha, hX, hi', ?_⟩
   refine (integral_mono hi' hg key).trans ?_
-  rw [integral_add (integrable_const _) (hi.const_mul _), integral_const_mul]
+  rw [integral_add (integrable_const _) (hi.const_mul _), integral_const_mul (2 / ((k : ℝ) * 2 ^ k))]
   simp only [integral_const, probReal_univ, smul_eq_mul, one_mul]
   have h5 : (2 / (k * 2 ^ k)) * ∫ w, exp (|X w| / a) ∂P ≤ (2 / (k * 2 ^ k)) * 2 ^ k :=
     mul_le_mul_of_nonneg_left (hC.trans hCk) (by positivity)
@@ -134,7 +134,7 @@ lemma ExpBound.add (hX : ExpBound P X a) (hY : ExpBound P Y b) :
       exact div_le_div_of_nonneg_right (abs_add_le _ _) hab.le
     refine (exp_le_exp.2 h1).trans ?_
     have := convexOn_exp.2 (Set.mem_univ (|X w| / a)) (Set.mem_univ (|Y w| / b))
-      (a := a / (a + b)) (b := b / (a + b)) (by positivity) (by positivity)
+      (show 0 ≤ a / (a + b) by positivity) (show 0 ≤ b / (a + b) by positivity)
       (by field_simp)
     simpa only [smul_eq_mul] using this
   have hg := (hX.integrable.const_mul (a / (a + b))).add (hY.integrable.const_mul (b / (a + b)))
@@ -177,8 +177,9 @@ lemma ExpBound.sup {ι : Type*} {s : Finset ι} (hs : s.Nonempty) {Z : ι → Ω
     (abs_nonneg (Z i₀ w)).trans (Finset.le_sup' (fun i => |Z i w|) hi₀)
   have hMm : AEStronglyMeasurable M P := by
     have : AEMeasurable (s.sup' hs fun i w => |Z i w|) P :=
-      Finset.sup'_induction hs _ (fun _ hf _ hg => hf.sup hg)
-        (fun i hi => (h i hi).meas.aemeasurable.abs)
+      Finset.sup'_induction (p := fun g : Ω → ℝ => AEMeasurable g P) hs _
+        (fun _ hf _ hg => AEMeasurable.sup' hf hg)
+        (fun i hi => continuous_abs.measurable.comp_aemeasurable (h i hi).meas.aemeasurable)
     refine this.aestronglyMeasurable.congr (ae_of_all _ fun w => ?_)
     rw [Finset.sup'_apply]
   have key : ∀ w, exp (|M w| / a) ≤ ∑ i ∈ s, exp (|Z i w| / a) := by
