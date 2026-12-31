@@ -134,9 +134,15 @@ lemma short_edge (hE : IsNetworkRule E) (hs : 4 ≤ s) (hg : AllGood V s p) {x y
   have hsm := small hs
   have hr1 := hr.1
   have hr2 := hr.2
-  have key : ∀ a b : ℂ, E V x y → segment ℝ a b = segment ℝ x y → dist a b = dist x y →
+  have key : ∀ a b : ℂ, E V x y → (a = x ∧ b = y) ∨ (a = y ∧ b = x) →
       dist z a < 3 * s → False := by
-    intro a b h' hseg hd hza
+    intro a b h' hab hza
+    have hseg : segment ℝ a b = segment ℝ x y := by
+      rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      exacts [rfl, segment_symm ℝ _ _]
+    have hd : dist a b = dist x y := by
+      rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      exacts [rfl, dist_comm _ _]
     have hd0 : 0 < dist a b := by linarith
     set θ : ℝ := 13 / 2 * s / dist a b with hθ
     have θ0 : 0 ≤ θ := by positivity
@@ -157,60 +163,13 @@ lemma short_edge (hE : IsNetworkRule E) (hs : 4 ≤ s) (hg : AllGood V s p) {x y
     have t2 := dist_triangle4 z a u p
     rw [dist_comm a u] at t2
     have ur : u ∈ ring s p (111 / 100) (38 / 10) := ⟨by linarith, by linarith⟩
-    rcases near_end hE hs hg h' useg ur with e | e
-    · have : dist u x < 3 * s := e
-      have hxa : x = a ∨ x = b := by
-        have hx : x ∈ segment ℝ a b := hseg ▸ left_mem_segment ℝ x y
-        have hy : y ∈ segment ℝ a b := hseg ▸ right_mem_segment ℝ x y
-        have h1 := dist_add_dist_of_mem_segment hx
-        have h2 := dist_add_dist_of_mem_segment hy
-        have h3 := dist_triangle4 x a b y
-        have h4 := dist_triangle4 x b a y
-        rcases eq_or_ne x a with rfl | hxa
-        · exact Or.inl rfl
-        rcases eq_or_ne x b with rfl | hxb
-        · exact Or.inr rfl
-        exfalso
-        have p1 := dist_pos.2 hxa
-        have p2 := dist_pos.2 hxb
-        rw [dist_comm a x] at h1
-        rw [dist_comm a y] at h2
-        have := dist_triangle x a y
-        have := dist_triangle x b y
-        rw [dist_comm a y] at *
-        rw [dist_comm b y] at *
-        linarith
-      rcases hxa with rfl | rfl
-      · linarith
-      · linarith
-    · have : dist u y < 3 * s := e
-      have hya : y = a ∨ y = b := by
-        have hx : x ∈ segment ℝ a b := hseg ▸ left_mem_segment ℝ x y
-        have hy : y ∈ segment ℝ a b := hseg ▸ right_mem_segment ℝ x y
-        have h1 := dist_add_dist_of_mem_segment hx
-        have h2 := dist_add_dist_of_mem_segment hy
-        rcases eq_or_ne y a with rfl | hya
-        · exact Or.inl rfl
-        rcases eq_or_ne y b with rfl | hyb
-        · exact Or.inr rfl
-        exfalso
-        have p1 := dist_pos.2 hya
-        have p2 := dist_pos.2 hyb
-        rw [dist_comm a x] at h1
-        rw [dist_comm a y] at h2
-        have := dist_triangle y a x
-        have := dist_triangle y b x
-        rw [dist_comm y x] at *
-        rw [dist_comm y a] at *
-        rw [dist_comm a x] at *
-        rw [dist_comm b x] at *
-        linarith
-      rcases hya with rfl | rfl
-      · linarith
-      · linarith
+    have fa : 3 * s ≤ dist u a := by rw [ua]; linarith
+    have fb : 3 * s ≤ dist u b := by rw [ub]; linarith
+    rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+      rcases near_end hE hs hg h' useg ur with e | e <;> linarith
   rcases near_end hE hs hg h hz ⟨by linarith, by linarith⟩ with e | e
-  · exact key x y h rfl rfl e
-  · exact key y x h (segment_symm ℝ y x) (dist_comm y x) e
+  · exact key x y h (Or.inl ⟨rfl, rfl⟩) e
+  · exact key y x h (Or.inr ⟨rfl, rfl⟩) e
 
 /-! ### The inside is not seen outside -/
 
@@ -413,7 +372,7 @@ lemma adj_of_agree (hE : IsNetworkRule E) (hs : 4 ≤ s) (hg : AllGood V s p) {V
     refine ⟨hne, o, ρ, hox, hoy, Set.disjoint_left.2 fun v hv hv' => ?_⟩
     by_cases hin : rad s ≤ dist v p
     · exact Set.disjoint_left.1 hd hv ((hV v hin).2 hv')
-    obtain ⟨c, c1, c2, hc⟩ := disc_in_disc hr hx hox hv (not_le.1 hin)
+    obtain ⟨c, c1, c2, hc⟩ := disc_in_disc hr hx ((dist_comm x o).trans hox) hv (not_le.1 hin)
     obtain ⟨w, hw, hwc, -⟩ := fill_disc hs hg c1 c2
     exact Set.disjoint_left.1 hd (hc hwc) hw
 
