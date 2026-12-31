@@ -82,11 +82,9 @@ lemma coinWiring_eq_yardPerm (a b : Fin (n + 1) → V) (c : Fin (n + 1) → Bool
   rfl
 
 lemma nextPoint_eq_firstReturn {W : Type*} [Fintype W] [DecidableEq W] (π : Perm W)
-    (P : Set W) (i : P) :
-    (nextPermutation π P i : W) =
-      RandomStirring.firstReturn π (univ.filter (· ∈ P)) i.val := by
-  have mem : ∀ x, x ∈ univ.filter (· ∈ P) ↔ x ∈ P := by simp
-  have h : ∃ m, 0 < m ∧ (π ^ m) i.val ∈ univ.filter (· ∈ P) :=
+    (P : Set W) (i : P) (S : Finset W) (mem : ∀ x, x ∈ S ↔ x ∈ P) :
+    (nextPermutation π P i : W) = RandomStirring.firstReturn π S i.val := by
+  have h : ∃ m, 0 < m ∧ (π ^ m) i.val ∈ S :=
     ⟨nextTime π P i, nextTime_pos π P i, (mem _).2 (by
       rw [nextPoint_spec]; exact (nextPoint π P i).property)⟩
   have e : Nat.find h = nextTime π P i := by
@@ -124,7 +122,7 @@ theorem wiring_pin_test (a b : Fin (n + 1) → V) (p : Fin (n + 1) → ℝ)
   have r0 : ∀ t ∈ T, 0 ≤ ret t := fun t _ =>
     sum_nonneg fun c _ => by split_ifs; exacts [μ0 c, le_rfl]
   have nx : ∀ c, ∀ i : P, (nextPermutation (π c) P i : Fin (n + 1) × V) = fr c i.val :=
-    fun c i => nextPoint_eq_firstReturn (π c) P i
+    fun c i => nextPoint_eq_firstReturn (π c) P i S (fun x => by simp [hS])
   have frac : returnFraction μ π E T = (∑ t ∈ T, ret t) / T.card := by
     unfold returnFraction
     congr 1
@@ -133,8 +131,11 @@ theorem wiring_pin_test (a b : Fin (n + 1) → V) (p : Fin (n + 1) → ℝ)
         (mem_testPins E T _).2 ht, rfl⟩) (fun i _ => ?_)
     refine sum_congr rfl fun c _ => ?_
     rw [dens]
-    refine if_congr ?_ rfl rfl
-    rw [mem_testPins, nx]
+    have e : nextPermutation (π c) P i ∈ testPins E T ↔ fr c i.val ∈ T := by
+      rw [mem_testPins, nx]
+    by_cases h : fr c i.val ∈ T
+    · rw [if_pos h, if_pos (e.2 h)]
+    · rw [if_neg h, if_neg (mt e.1 h)]
   have event : ∀ c, (∀ i ∈ T, ¬ HasHit (π c) E i) ↔ ∀ t ∈ T, fr c t ∈ T := by
     intro c
     rw [← testPins_event (π c) E T hET]
@@ -159,7 +160,9 @@ theorem wiring_pin_test (a b : Fin (n + 1) → V) (p : Fin (n + 1) → ℝ)
       = ∑ c, μ c * ∏ t ∈ T, (if fr c t ∈ T then (1 : ℝ) else 0) := by
     refine sum_congr rfl fun c _ => ?_
     rw [dens, prod_boole, mul_ite, mul_one, mul_zero]
-    exact if_congr (event c) rfl rfl
+    by_cases h : ∀ t ∈ T, fr c t ∈ T
+    · rw [if_pos h, if_pos ((event c).2 h)]
+    · rw [if_neg h, if_neg (mt (event c).1 h)]
   have rhs : (∏ t ∈ T, ∑ c, μ c * (if fr c t ∈ T then (1 : ℝ) else 0)) = ∏ t ∈ T, ret t := by
     refine prod_congr rfl fun t _ => sum_congr rfl fun c _ => ?_
     rw [mul_ite, mul_one, mul_zero]
