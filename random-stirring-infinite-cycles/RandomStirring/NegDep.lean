@@ -157,8 +157,8 @@ lemma mem_rd_flip {t : Fin m} {ω : K → Bool} {k : K} (h : k ∈ R.rd t ω) :
     k ∈ R.rd t (flip k ω) := by
   obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.1 h
   have h1 := R.take_flip hj
-  have h2 : (R.rd t ω)[j] ∈ (R.rd t ω).take (j + 1) := by
-    rw [List.take_succ_eq_append_getElem hj]; simp
+  have h2 : (R.rd t ω)[j] ∈ (R.rd t ω).take (j + 1) :=
+    List.mem_iff_getElem.2 ⟨j, by rw [List.length_take]; omega, List.getElem_take⟩
   rw [← h1] at h2
   exact List.mem_of_mem_take h2
 
@@ -263,8 +263,8 @@ noncomputable def cnd (t : Fin m) (j : ℕ) (k : K) (ω : K → Bool) : ℝ :=
 
 lemma toFinset_take_succ {l : List K} {j : ℕ} (h : j < l.length) :
     (l.take (j + 1)).toFinset = insert l[j] (l.take j).toFinset := by
-  rw [List.take_succ_eq_append_getElem h]
-  ext; simp [or_comm]
+  rw [List.take_succ_eq_append_getElem h, List.toFinset_append, List.toFinset_cons,
+    List.toFinset_nil, insert_empty_eq, Finset.union_comm, ← Finset.insert_eq]
 
 /-- Coins that another reader has seen: their conditional law is, on average, the coin itself. -/
 lemma sum_seen (hpos : ∀ k b, 0 < w k b) (hsum : ∀ k, w k true + w k false = 1)
@@ -350,12 +350,12 @@ lemma sum_seen (hpos : ∀ k b, 0 < w k b) (hsum : ∀ k, w k true + w k false =
       · rw [add_comm]; exact hsum k0
       · exact hsum k0
     have key : φ ω + φ (flip k0 ω) = R.total ω * Q / R.Z w *
-        (R.cnd (w := w) t j k0 ω + R.cnd (w := w) t j k0 (flip k0 ω) - 1) := by
+        (R.cnd (w := w) t j k0 ω + R.cnd (w := w) t j k0 (flip k0 ω)
+          - (w k0 (ω k0) + w k0 (!ω k0))) := by
       simp only [hφ, μ, flip_apply_self, htot, p1, p2]
-      rw [← hww]
       field_simp
       ring
-    rw [key]
+    rw [key, hww]
     exact mul_nonpos_of_nonneg_of_nonpos
       (div_nonneg (mul_nonneg (R.total_nonneg _) hQ0) hZ.le) (by linarith)
   have hinv : ∑ ω ∈ H, φ (flip k0 ω) = ∑ ω ∈ H, φ ω :=

@@ -7,6 +7,7 @@ module
 public import RandomStirring.Defs
 import RandomStirring.Yard
 import RandomStirring.PinTest
+import RandomStirring.Main
 
 /-!
 # Random stirring: the proved theorems
@@ -14,6 +15,7 @@ import RandomStirring.PinTest
 
 @[expose] public section
 
+open MeasureTheory
 open Equiv (Perm)
 
 namespace RandomStirring
@@ -32,5 +34,13 @@ theorem pin_test (d : ℕ) (β : ℝ) (N : ℕ) (F : Finset (Box d N × ℝ))
     (stirLaw d β).real {ω | ∀ x ∈ X, Misses ω N E (x, τ)} ≤
       meanReturn d β N E τ X ^ X.card :=
   pin_test_proof β F hF E hE τ hτ X hX hXE
+
+theorem infinite_cycles (d : ℕ) (hd : 3 ≤ d) (H : ReturnEstimate d) :
+    ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, β₀ ≤ β →
+      (∀ᵐ ω ∂stirLaw d β, ∃ σ : Perm (Site d), ∀ x y, Carries ω x 0 y ↔ y = σ x) ∧
+      (stirLaw d β).real {ω | (cycleOf ω 0).Finite} ≤ (5 / β) ^ ((10 : ℝ) / 11) ∧
+      (5 / β) ^ ((10 : ℝ) / 11) < 1 / 4 ∧
+      ∀ᵐ ω ∂stirLaw d β, ∃ x : Site d, (cycleOf ω x).Infinite :=
+  infinite_cycles_proof d hd H
 
 end RandomStirring
