@@ -246,7 +246,8 @@ lemma vertex_to_fence (h : Regular M j q) {v : ℂ} (hv : v ∈ M.V)
   refine (steps W fun u hu => (Wmem u hu).2).trans ?_
   have len : (W.length : ℝ) = m.length + 1 := by
     simp [hW]
-  have a3 : (1 : ℝ) ≤ sa j ^ 3 := one_le_pow₀ (by linarith)
+  have a3 : (2 : ℝ) ≤ sa j ^ 3 :=
+    le_trans (by linarith) (le_self_pow₀ (by linarith : (1 : ℝ) ≤ sa j) (by norm_num))
   rw [len]
   have := mul_le_mul_of_nonneg_right (show (m.length : ℝ) + 1 ≤ 2 * sa j ^ 3 + 1 by linarith)
     (show 0 ≤ 31 / 10 * sa j by linarith)
@@ -275,6 +276,7 @@ lemma edge_to_Phi (h : Regular M j q) {x : ℂ} (hx : dist x (xc q) ≤ 145 / 10
       (show 0 ≤ 31 / 10 * sa j + 8 * sa j ^ 4 by
         have := pow_nonneg (show 0 ≤ sa j by linarith) 4
         linarith)
+    have a5 : 0 ≤ sa j ^ 5 := pow_nonneg (by linarith) _
     have e : sa j ^ 5 = sa j * sa j ^ 4 := by ring
     have := mul_le_mul_of_nonneg_left a4 (show 0 ≤ sa j by linarith)
     linarith
