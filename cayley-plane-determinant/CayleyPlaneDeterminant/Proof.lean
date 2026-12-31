@@ -8,6 +8,8 @@ public import CayleyPlaneDeterminant.Octonion
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
 /-!
 # The determinant inequality
@@ -75,7 +77,7 @@ lemma lift_one : lift 1 = (8 : ℝ) • 1 := by
     apply tan_ext <;> simp [norm_ob]
   have h3 : x = WithLp.toLp 2 (x.fst, 0) + WithLp.toLp 2 (0, x.snd) := by
     apply tan_ext <;> simp
-  rw [lift_apply, ContinuousLinearMap.sum_apply, Fintype.sum_sum_type]
+  rw [lift_apply, sum_apply, Fintype.sum_sum_type]
   change ∑ i, qB (tb (Sum.inl i)) (tb (Sum.inl i)) x
     + ∑ i, qB (tb (Sum.inr i)) (tb (Sum.inr i)) x = (8 : ℝ) • x
   rw [Finset.sum_congr rfl fun i _ => h1 i, Finset.sum_congr rfl fun i _ => h2 i,
@@ -84,26 +86,20 @@ lemma lift_one : lift 1 = (8 : ℝ) • 1 := by
   norm_num
 
 /-- `T A = (L A - A)/7`. -/
-noncomputable def mix (A : Tangent →L[ℝ] Tangent) : Tangent →L[ℝ] Tangent :=
-  (1 / (8 - 1) : ℝ) • (lift A - A)
+noncomputable def mix : (Tangent →L[ℝ] Tangent) →ₗ[ℝ] (Tangent →L[ℝ] Tangent) :=
+  (1 / (8 - 1) : ℝ) • (lift - LinearMap.id)
+
+lemma mix_apply (A : Tangent →L[ℝ] Tangent) : mix A = (1 / (8 - 1) : ℝ) • (lift A - A) := rfl
 
 lemma mix_one : mix 1 = 1 := by
-  have h : (8 : ℝ) • (1 : Tangent →L[ℝ] Tangent) - 1 = (8 - 1 : ℝ) • 1 := by
-    rw [sub_smul, one_smul]
-  rw [mix, lift_one, h, smul_smul]
+  rw [mix_apply, lift_one]
+  match_scalars
   norm_num
-
-lemma mix_sum_smul {ι : Type*} (s : Finset ι) (r : ι → ℝ) (A : ι → Tangent →L[ℝ] Tangent) :
-    mix (∑ i ∈ s, r i • A i) = ∑ i ∈ s, r i • mix (A i) := by
-  unfold mix
-  rw [map_sum, ← Finset.sum_sub_distrib, Finset.smul_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [map_smul, ← smul_sub, smul_comm]
 
 lemma mix_outer (u x : Tangent) (hu : ‖u‖ = 1) :
     mix (outer u) x =
       (1 / (8 - 1) : ℝ) • ((cayleyLine u).starProjection x - ⟪u, x⟫ • u) := by
-  rw [mix, lift_outer, starProjection_cayleyLine u hu]
+  rw [mix_apply, lift_outer, starProjection_cayleyLine u hu]
   rfl
 
 lemma mem_cayleyLine (u : Tangent) (hu : ‖u‖ = 1) : u ∈ cayleyLine u := by
@@ -116,8 +112,8 @@ lemma mem_cayleyLine (u : Tangent) (hu : ‖u‖ = 1) : u ∈ cayleyLine u := by
       rw [mul_conj_cancel_left, ← add_smul, hab, one_smul]
     · change mul u.fst (mul (conj u.fst) u.snd) + ‖u.snd‖ ^ 2 • u.snd = u.snd
       rw [mul_conj_cancel_left, ← add_smul, hab, one_smul]
-  rw [← h]
-  exact Submodule.starProjection_apply_mem _ _
+  have hmem := (cayleyLine u).starProjection_apply_mem u
+  rwa [h] at hmem
 
 lemma mix_outer_nonneg (u x : Tangent) (hu : ‖u‖ = 1) : 0 ≤ ⟪x, mix (outer u) x⟫ := by
   rw [mix_outer u x hu, inner_smul_right, inner_sub_right, inner_smul_right]
@@ -161,13 +157,12 @@ lemma trace_mix_outer (u : Tangent) (hu : ‖u‖ = 1) : ∑ i, ⟪tb i, mix (ou
   have h4 : ∑ i, ⟪tb i, outer u (tb i)⟫ = 1 := by
     have h := tb.sum_inner_mul_inner u u
     rw [real_inner_self_eq_norm_sq, hu, one_pow] at h
-    rw [← h]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [outer_apply, inner_smul_right, real_inner_comm u (tb i)]
+    refine (Finset.sum_congr rfl fun i _ => ?_).trans h
+    rw [outer_apply, inner_smul_right]
   have h5 : ∀ i, ⟪tb i, mix (outer u) (tb i)⟫ =
       (1 / (8 - 1) : ℝ) * (⟪tb i, qB u u (tb i)⟫ - ⟪tb i, outer u (tb i)⟫) := by
     intro i
-    rw [mix, lift_outer, ← inner_sub_right, ← inner_smul_right]
+    rw [mix_apply, lift_outer, ← inner_sub_right, ← inner_smul_right]
     rfl
   rw [Finset.sum_congr rfl fun i _ => h5 i, ← Finset.mul_sum, Finset.sum_sub_distrib, h3, h4]
   norm_num
@@ -180,7 +175,7 @@ theorem det_le_det_mix (H : Tangent →L[ℝ] Tangent)
   set e := hs.eigenvectorBasis hn with he
   set l := hs.eigenvalues hn with hl
   have hHe : ∀ i, H (e i) = l i • e i := fun i => by
-    simpa using hs.apply_eigenvectorBasis hn i
+    exact hs.apply_eigenvectorBasis hn i
   have hen : ∀ i, ‖e i‖ = 1 := e.orthonormal.1
   have hl0 : ∀ i, 0 ≤ l i := fun i => by
     have h := hp (e i)
@@ -189,21 +184,21 @@ theorem det_le_det_mix (H : Tangent →L[ℝ] Tangent)
     apply ContinuousLinearMap.ext
     intro x
     conv_lhs => rw [← e.sum_repr' x]
-    rw [map_sum, ContinuousLinearMap.sum_apply]
+    rw [map_sum, sum_apply]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_smul, hHe, ContinuousLinearMap.smul_apply, outer_apply, smul_comm]
   have hid : ∑ i, outer (e i) = 1 := by
     apply ContinuousLinearMap.ext
     intro x
-    rw [ContinuousLinearMap.sum_apply]
+    rw [sum_apply]
     exact e.sum_repr' x
   have hmix : mix H = ∑ i, l i • mix (outer (e i)) := by
     conv_lhs => rw [hdec]
-    exact mix_sum_smul _ _ _
+    simp [map_sum]
   have hs' : (mix H : Tangent →ₗ[ℝ] Tangent).IsSymmetric := by
     intro x y
     change ⟪mix H x, y⟫ = ⟪x, mix H y⟫
-    rw [hmix, ContinuousLinearMap.sum_apply, ContinuousLinearMap.sum_apply, sum_inner,
+    rw [hmix, sum_apply, sum_apply, sum_inner,
       inner_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply, inner_smul_left,
@@ -212,21 +207,20 @@ theorem det_le_det_mix (H : Tangent →L[ℝ] Tangent)
   set m := hs'.eigenvalues hn with hm
   have hfn : ∀ j, ‖f j‖ = 1 := f.orthonormal.1
   have hMf : ∀ j, mix H (f j) = m j • f j := fun j => by
-    simpa using hs'.apply_eigenvectorBasis hn j
+    exact hs'.apply_eigenvectorBasis hn j
   set M : Fin n → Fin n → ℝ := fun i j => ⟪f j, mix (outer (e i)) (f j)⟫ with hM
   have hM0 : ∀ i j, 0 ≤ M i j := fun i j => mix_outer_nonneg _ _ (hen i)
   have hmM : ∀ j, m j = ∑ i, M i j * l i := fun j => by
     have h : ⟪f j, mix H (f j)⟫ = m j := by
       rw [hMf, inner_smul_right, real_inner_self_eq_norm_sq, hfn, one_pow, mul_one]
-    rw [← h, hmix, ContinuousLinearMap.sum_apply, inner_sum]
+    rw [← h, hmix, sum_apply, inner_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [ContinuousLinearMap.smul_apply, inner_smul_right, mul_comm]
   have hcol : ∀ j, ∑ i, M i j = 1 := fun j => by
-    have h : mix (∑ i, outer (e i)) = ∑ i, mix (outer (e i)) := by
-      simpa using mix_sum_smul Finset.univ (fun _ => (1 : ℝ)) (fun i => outer (e i))
+    have h : mix (∑ i, outer (e i)) = ∑ i, mix (outer (e i)) := map_sum _ _ _
     rw [hid, mix_one] at h
     have h' := congrArg (fun A : Tangent →L[ℝ] Tangent => ⟪f j, A (f j)⟫) h
-    simp only [ContinuousLinearMap.sum_apply, inner_sum] at h'
+    simp only [sum_apply, inner_sum] at h'
     rw [show (1 : Tangent →L[ℝ] Tangent) (f j) = f j from rfl, real_inner_self_eq_norm_sq,
       hfn, one_pow] at h'
     exact h'.symm
@@ -245,7 +239,7 @@ theorem det_le_det_mix (H : Tangent →L[ℝ] Tangent)
         rw [← Real.rpow_sum_of_nonneg (hl0 i) (fun j _ => hM0 i j), hrow, Real.rpow_one]
     _ = ∏ j, ∏ i, l i ^ M i j := Finset.prod_comm
     _ ≤ ∏ j, m j := by
-        refine Finset.prod_le_prod (fun j _ => ?_) (fun j _ => ?_)
+        refine Finset.prod_le_prod₀ (fun j _ => ?_) (fun j _ => ?_)
         · exact Finset.prod_nonneg fun i _ => Real.rpow_nonneg (hl0 i) _
         · rw [hmM]
           exact Real.geom_mean_le_arith_mean_weighted _ _ _ (fun i _ => hM0 i j) (hcol j)
@@ -268,8 +262,8 @@ lemma norm_outer_le (u : Tangent) (hu : ‖u‖ = 1) : ‖outer u‖ ≤ 1 := by
 lemma integrable_outer (μ : Measure Ω) [IsProbabilityMeasure μ] (w : Ω → Tangent)
     (hw : AEStronglyMeasurable w μ) (hunit : ∀ᵐ θ ∂μ, ‖w θ‖ = 1) :
     Integrable (fun θ => outer (w θ)) μ :=
-  Integrable.of_bound (continuous_outer.comp_aestronglyMeasurable hw) 1
-    (hunit.mono fun _ h => norm_outer_le _ h)
+  ⟨continuous_outer.comp_aestronglyMeasurable hw,
+    HasFiniteIntegral.of_bounded (C := 1) (hunit.mono fun _ h => norm_outer_le _ h)⟩
 
 lemma lineAverage_eq (μ : Measure Ω) (w : Ω → Tangent) (hunit : ∀ᵐ θ ∂μ, ‖w θ‖ = 1) :
     lineAverage μ w = ∫ θ, outer (w θ) ∂μ := by
@@ -289,7 +283,7 @@ lemma average_eq (μ : Measure Ω) [IsProbabilityMeasure μ] (w : Ω → Tangent
     rw [h1, ContinuousLinearMap.integral_comp_comm _ (integrable_outer μ w hw hunit),
       lineAverage_eq μ w hunit]
     rfl
-  rw [h, mix]
+  rw [h, mix_apply]
 
 lemma inner_lineAverage (μ : Measure Ω) [IsProbabilityMeasure μ] (w : Ω → Tangent)
     (hw : AEStronglyMeasurable w μ) (hunit : ∀ᵐ θ ∂μ, ‖w θ‖ = 1) (x y : Tangent) :
