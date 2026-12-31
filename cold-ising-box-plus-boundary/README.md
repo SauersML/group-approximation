@@ -8,15 +8,16 @@ time at most `L^(c b)`. The question goes back to F. Martinelli and F. L. Tonine
 
 **The theorem is not yet proved in Lean.** What is proved is the statement under hypotheses.
 
-* **Main theorems.** `plus_boundary_mixing_three_of_stair`, `ColdIsingBox.plus_boundary_mixing_three_of_halfStep`,
+* **Main theorems.** `ColdIsingBox.plus_boundary_mixing_three_of_stair`,
+  `ColdIsingBox.plus_boundary_mixing_three_of_halfStep`,
   `ColdIsingBox.plus_boundary_mixing_three_of_step`,
   `ColdIsingBox.plus_boundary_mixing_three_of_descent` (dimension three) and
   `ColdIsingBox.plus_boundary_mixing_of_coreInputs` (every dimension) give the statement under a
   hypothesis.
 
-In dimension three the only hypothesis is `ColdIsing.Mixing.StepRelaxes`: the weak Poincare
-inequality for the stages whose boundary condition has a step (the part of Proposition 2 of the
-paper proof that concerns a step). The stages with a flat boundary condition are proved, from the
+In dimension three the only hypothesis is `ColdIsing.Stepped.StairRelaxes`: the weak Poincare
+inequality in the box whose ground state is a staircase (the part of Proposition 2 of the paper
+proof that concerns a step, after the symmetry of the box). The stages with a flat boundary condition are proved, from the
 weak Poincare inequality for a flat interface of the package `cold-ising-plus-start`. In higher
 dimensions `ColdIsing.Mixing.CoreInputs n` asks for all stages of the descent, and in addition that
 the equilibria almost agree in the box at the *wrapped* resets, where the level of the boundary

@@ -20,6 +20,11 @@
   spins that are not next to the free sites.
 * `Mixing/FlatStages.lean`: the flat stages in `d = 3` (from `ColdIsing.Flat.t2`), and
   `descentRelaxes_of_step : StepRelaxes -> DescentRelaxes 1`.
+* `Mixing/Mirror.lean`, `Mixing/Step.lean`: the symmetry (P2); `HalfStepRelaxes -> StepRelaxes`.
+* `Stepped/Walls.lean`: for the staircase ground state there is exactly one infinite wall; a
+  stepped configuration is its base plus finitely many standard walls (`Stepped.decomposition`).
+* `Stepped/Stage.lean`: `StairRelaxes -> HalfStepRelaxes`; the ground state of the box is
+  `Stepped.stair`.
 
 Changes of the setup: the padding is now `K = C log_2 L` (before `C L`), as in the paper's proof for
 dimension three; the errors needed are now `L^(-2 (c1 + d + 1))`, so `err n L = L^(-(4 n + 14))`
@@ -27,7 +32,7 @@ dimension three; the errors needed are now `L^(-2 (c1 + d + 1))`, so `err n L = 
 
 ## Remaining
 No `sorry` anywhere. Open hypotheses:
-1. `d = 3`: `StepRelaxes` only (`Mixing/FlatStages.lean`); see the table in PLAN.md (P2 to P8).
+1. `d = 3`: `StairRelaxes` only (`Stepped/Stage.lean`); see the table in PLAN.md (P3 to P8).
 2. `d >= 4`: all stages of the descent, and `Near` at the wrapped resets (`Wraps p' p`). The
    padding `C log_2 L` is enough for the proved resets; whether the paper's proof for `d >= 4`,
    which takes `C L`, works with it has not been checked.
@@ -35,7 +40,8 @@ No `sorry` anywhere. Open hypotheses:
 State: library build green (commit 273c87aa6a, CI run 52911856018; 91 files).
 
 ## Next step
-P2 (small, self-contained), then P4: walls for a boundary condition with a step.
+P4, groups: the excess of the infinite wall is infinite, so measure it in a finite window as the
+difference to the staircase. Then P3, P5.
 
 No `comparator-*.json` or `formalization.yaml` yet: add them when the Challenge theorem is proved.
 Use `[library cold-ising-box-plus-boundary]` in commit messages.

@@ -31,15 +31,14 @@ gas (`Ising/Bubbles.lean`), the start from all plus (`Ising/PlusStartPower.lean`
 ## Proposition 2 in dimension three (`DescentRelaxes 1`)
 Sections refer to `research/cold-ising-plus-boundary-mixes-fast-in-dimension-3-proof.md`.
 `[S]` is the proof for SOS surfaces that it uses. P1 and `descentRelaxes_of_step` are in
-`Mixing/FlatStages.lean`. P2 to P8 together are the Lean statement `StepRelaxes`; only that one is
-stated in Lean, since P3 to P8 need definitions (stepped interfaces) that do not exist yet.
+`Mixing/FlatStages.lean`. P3 to P8 together are the Lean statement `StairRelaxes` (`Stepped/Stage.lean`).
 
 | name | content | state |
 |---|---|---|
 | P1 flat stages | stages `(p, 4L)`: flat boundary condition | **proved** |
-| P2 symmetry | `i > 2L` from `i <= 2L`: rotate, reflect the height, exchange spins | open |
+| P2 symmetry | `i > 2L` from `i <= 2L`: rotate, reflect the height, exchange spins | **proved** (`Mixing/Step.lean`) |
 | P3 contours | relaxation of the contours given a stepped interface (section 2) | open |
-| P4 walls | walls and groups with one infinite wall (sections 4, 5) | open |
+| P4 walls | walls and groups with one infinite wall (sections 4, 5) | walls **proved** (`Stepped/Walls.lean`), groups open |
 | P5 law | law of a stepped interface by cluster expansion (sections 4, 5) | open |
 | P6 removal | remove a finite group by single flips, given the step (section 4) | open |
 | P7 word | the step group as a random word (section 5 and [S], sections 4 to 6) | open |
