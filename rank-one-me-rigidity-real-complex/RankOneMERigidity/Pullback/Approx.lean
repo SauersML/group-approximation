@@ -129,6 +129,7 @@ theorem memL2_pulled (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.
     ∀ᵐ om ∂S.m, Memℓp (S.geo.pulled om z) 2 := by
   classical
   letI : Fintype (Base S.R (S.k + 1)) := Fintype.ofFinite _
+  haveI : SigmaFinite S.m := S.hc.sigmaFinite
   obtain ⟨C, hC⟩ := S.pull_bound P z
   set a : (Fin (S.k + 2) → Side S.Γ (!S.i)) → ℂ := ext0 (nerve S.c₂) z with ha
   set T : Ω → ℝ≥0∞ := fun om => ∑' x : Tup S.R (S.k + 2), ‖S.Θ om a x.1‖ₑ ^ 2 with hT
@@ -138,7 +139,7 @@ theorem memL2_pulled (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.
     intro b
     obtain ⟨B, hB, C', h⟩ := S.Fr.exists_integrals_mean S.k b.1.1
     have h1 := h (S.m.restrict (S.X (!S.i))) (S.pw z) (S.smooth_pw z)
-      (fun m y => S.sm_nz_pw z m y) C fun w _ => hC w
+      (fun m y => (S.jMeas_pw z).at_point m y) C fun w _ => hC w
     have e : ∀ om (g : Side S.Γ S.i), ‖S.Θ om a fun i => g * b.1.1 i‖ₑ =
         ‖S.c₁.integrals (S.pw z om) (S.k + 1) fun i => g * b.1.1 i‖ₑ := by
       intro om g
@@ -164,7 +165,8 @@ theorem memL2_pulled (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.
   have inv : ∀ (g : Side S.Γ S.i), ∀ om ∈ S.good, T (g • om) = T om := by
     intro g om hω
     rw [hT]
-    change ∑' x : Tup S.R (S.k + 2), ‖S.Θ (g • om) a x.1‖ₑ ^ 2 = _
+    change ∑' x : Tup S.R (S.k + 2), ‖S.Θ (g • om) a x.1‖ₑ ^ 2 =
+      ∑' x : Tup S.R (S.k + 2), ‖S.Θ om a x.1‖ₑ ^ 2
     rw [← (tact S.R g⁻¹ (S.k + 2)).tsum_eq fun x => ‖S.Θ om a x.1‖ₑ ^ 2]
     exact tsum_congr fun x => by
       rw [S.Θ_smul a hω]
@@ -209,10 +211,10 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     rw [hν, Measure.restrict_apply_univ]
     exact (S.hX _).measure_ne_top.lt_top⟩
   letI : Fintype (Base S.R (S.k + 1)) := Fintype.ofFinite _
-  set A : Graded (V K n) := single (S.k + 1) a with hA
+  set A : Graded (V K n) := Lib.Taut.single (S.k + 1) a with hA
   have As : Smooth A := smooth_single ha
   have AD : Whitney.D A = 0 := D_single hcl
-  have Ak : A (S.k + 1) = a := single_self _ _
+  have Ak : A (S.k + 1) = a := Lib.Taut.single_self _ _
   have hdec : (latticeFrame S.h𝓗 S.c).Decays A (S.k + 1) := decays_of_decaying S.h𝓗 P haD
   -- the cocycle of the integrals
   have hξm : Memℓp (fun x : Tup S.R (S.k + 2) => S.c₁.J A (S.k + 1) x.1) 2 := by
