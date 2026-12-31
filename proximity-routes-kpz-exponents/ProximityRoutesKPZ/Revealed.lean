@@ -528,7 +528,7 @@ lemma strict (h : Nice E N μ K S c) (F : Finset (ℤ × ℤ)) {o o' : ℂ} (os 
   set a := alpha M F o q + t with ha
   -- the other source reaches every unknown cell later, by a definite amount
   set G := (((F.biUnion fun k => nbr k 2) ∪ nbr (tileOf o') 2)).filter
-    fun q1 => (0 ≤ q1.1 ∧ q1.1 < N ∧ q1 ∉ F) ∧ alpha M F o' q1 + t' ≠ ⊤ with hG
+    fun q1 : ℤ × ℤ => (0 ≤ q1.1 ∧ q1.1 < (N : ℤ) ∧ q1 ∉ F) ∧ alpha M F o' q1 + t' ≠ ⊤ with hG
   set m := G.inf fun q1 => alpha M F o' q1 + t' with hm
   have am : a < m := by
     rw [hm, Finset.lt_inf_iff (lt_top_iff_ne_top.2 fin)]
@@ -542,13 +542,13 @@ lemma strict (h : Nice E N μ K S c) (F : Finset (ℤ × ℤ)) {o o' : ℂ} (os 
     exact Finset.inf_le (Finset.mem_filter.2
       ⟨reach (ENNReal.add_ne_top.1 e).1, ⟨a1, a2, a3⟩, e⟩)
   have at_t : t ≠ ⊤ := (ENNReal.add_ne_top.1 fin).2
-  have lt : alpha M F o q < m - t := ENNReal.lt_sub_iff_add_lt.2 am
+  have lt : alpha M F o q < m - t := lt_tsub_iff_right.2 am
   obtain ⟨y, hy, l, w, ch, hl⟩ := exists_of_alpha_lt lt
   have my : OnMap M y := onMap_of_walk w.reverse (onMap_side h os)
   refine ⟨y, hy, my, ?_⟩
   have up : ENNReal.ofReal (d M o y) + t < m :=
     (add_le_add (ENNReal.ofReal_le_ofReal (d_le_cost hv w)) le_rfl).trans_lt
-      (ENNReal.lt_sub_iff_add_lt.1 hl)
+      (lt_tsub_iff_right.1 hl)
   refine up.trans_le ?_
   have walks : ∀ l, Walk M o' y l → m ≤ ENNReal.ofReal (cost M l) + t' := by
     intro l hl
