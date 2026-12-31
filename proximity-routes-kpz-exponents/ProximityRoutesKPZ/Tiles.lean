@@ -144,6 +144,24 @@ lemma map_content (h : IsPoissonProcess P ω) (q : ℤ × ℤ) :
   rw [e, e0, ← Measure.map_map (measurable_contentConfig 0) (measurable_conf h'),
     ← Measure.map_map (measurable_contentConfig 0) (measurable_conf h), map_conf_eq h' h]
 
+/-- The content of a square is seen by the numbers of points in any region which holds it. -/
+lemma seen_content (h : IsPoissonProcess P ω) (q : ℤ × ℤ) (U : Set ℂ) (sub : tile q ⊆ U)
+    {B : Set Config} (hB : MeasurableSet B) :
+    MeasurableSet[MeasurableSpace.comap (fun a (A : Inside U) => (ω a ∩ A.1).ncard)
+      inferInstance] ((fun a => contentConfig (conf h a) q) ⁻¹' B) := by
+  obtain ⟨T, hT, rfl⟩ := hB
+  set g : (Inside U → ℕ) → Inside (univ : Set ℂ) → ℕ := fun t A =>
+    t ⟨tile q ∩ (fun v => v - corner q) ⁻¹' A.1,
+      (measurableSet_tile q).inter ((measurable_id.sub_const (corner q)) A.2.1),
+      (bounded_shift A.2.2.1 q).subset inter_subset_right, inter_subset_left.trans sub⟩ with hg
+  have gm : Measurable g := Measurable.of_eval fun A => measurable_pi_apply _
+  refine ⟨g ⁻¹' T, gm hT, ?_⟩
+  ext a
+  have e : g (fun A : Inside U => (ω a ∩ A.1).ncard) = counts (contentConfig (conf h a) q) :=
+    funext fun A => (ncard_content (ω a) q A.1).symm
+  change g (fun A : Inside U => (ω a ∩ A.1).ncard) ∈ T ↔ counts (contentConfig (conf h a) q) ∈ T
+  rw [e]
+
 /-- The contents of the squares are independent. -/
 lemma iIndep_content (h : IsPoissonProcess P ω) :
     iIndepFun (fun q a => contentConfig (conf h a) q) P := by
@@ -163,44 +181,14 @@ lemma iIndep_content (h : IsPoissonProcess P ω) :
     set Y : Ω → (Inside (tile q₀)ᶜ → ℕ) := fun a A => (ω a ∩ A.1).ncard with hY
     have ind : IndepFun X Y P := h.indepFun_counts (tile q₀)
     have inside : MeasurableSet[MeasurableSpace.comap X inferInstance]
-        ((fun a => contentConfig (conf h a) q₀) ⁻¹' B q₀) := by
-      have : Measurable[MeasurableSpace.comap X inferInstance]
-          fun a => contentConfig (conf h a) q₀ := by
-        letI : MeasurableSpace Ω := MeasurableSpace.comap X inferInstance
-        refine measurable_comap_iff.2 (Measurable.of_eval fun A => ?_)
-        have B' : Inside (tile q₀) := ⟨_, (measurableSet_tile q₀).inter
-          ((measurable_id.sub_const (corner q₀)) A.2.1),
-          (bounded_shift A.2.2.1 q₀).subset inter_subset_right, inter_subset_left⟩
-        have e : (fun a => counts (contentConfig (conf h a) q₀) A)
-            = fun a => X a ⟨tile q₀ ∩ (fun v => v - corner q₀) ⁻¹' A.1,
-              (measurableSet_tile q₀).inter ((measurable_id.sub_const (corner q₀)) A.2.1),
-              (bounded_shift A.2.2.1 q₀).subset inter_subset_right, inter_subset_left⟩ := by
-          funext a
-          exact ncard_content (ω a) q₀ A.1
-        change Measurable fun a => counts (contentConfig (conf h a) q₀) A
-        rw [e]
-        exact (measurable_pi_apply _).comp (comap_measurable X)
-      exact this (hB q₀ (Finset.mem_insert_self _ _))
+        ((fun a => contentConfig (conf h a) q₀) ⁻¹' B q₀) :=
+      seen_content h q₀ (tile q₀) subset_rfl (hB q₀ (Finset.mem_insert_self _ _))
     have outside : MeasurableSet[MeasurableSpace.comap Y inferInstance]
         (⋂ i ∈ s, (fun a => contentConfig (conf h a) i) ⁻¹' B i) := by
       refine Finset.measurableSet_biInter s fun i hi => ?_
       have ne : i ≠ q₀ := fun e => hq (e ▸ hi)
-      have : Measurable[MeasurableSpace.comap Y inferInstance]
-          fun a => contentConfig (conf h a) i := by
-        letI : MeasurableSpace Ω := MeasurableSpace.comap Y inferInstance
-        refine measurable_comap_iff.2 (Measurable.of_eval fun A => ?_)
-        have sub : tile i ∩ (fun v => v - corner i) ⁻¹' A.1 ⊆ (tile q₀)ᶜ :=
-          fun v hv c => ne (hv.1.symm.trans c)
-        have e : (fun a => counts (contentConfig (conf h a) i) A)
-            = fun a => Y a ⟨tile i ∩ (fun v => v - corner i) ⁻¹' A.1,
-              (measurableSet_tile i).inter ((measurable_id.sub_const (corner i)) A.2.1),
-              (bounded_shift A.2.2.1 i).subset inter_subset_right, sub⟩ := by
-          funext a
-          exact ncard_content (ω a) i A.1
-        change Measurable fun a => counts (contentConfig (conf h a) i) A
-        rw [e]
-        exact (measurable_pi_apply _).comp (comap_measurable Y)
-      exact this (hB i (Finset.mem_insert_of_mem hi))
+      exact seen_content h i (tile q₀)ᶜ (fun v hv c => ne (hv.symm.trans c))
+        (hB i (Finset.mem_insert_of_mem hi))
     exact (indep_of_indep_of_le_left ((IndepFun_iff_Indep X Y P).1 ind) le_rfl).indepSet_of_measurableSet
       inside outside |>.measure_inter_eq_mul
 

@@ -53,6 +53,23 @@ Chapter 1:
 * `Reroute.lean`: first step of Lemma 7.1, costs on or outside a fence hardly change when the
   points inside it change (`Cut.Twin.cheap_outer`).
 
+Section 7 and the tools of Proposition 8.1 (added 12-31, second session):
+* `Contacts.lean`: walks cut at a cost (`walk_split`), costs across a changed fence
+  (`Twin.near`), two sources with delays (`Sources`, `pot`, `toRight`, `best`, `Contact`,
+  `Special`), **Lemma 7.1** (`Pair.erase`). Contacts use strict inequalities and a real radius.
+* `CutMeas.lean`: walks of bounded cost are an event (closed projection over the vertices, so no
+  reduction of walks is needed); `level` is a measurable form of `d` and `toRight`; the cut map of
+  a Poisson process is connected a.s. (`ae_connected`).
+* `ContactMeas.lean`: contacts and the exceptional case are events up to the null set where the map
+  is not connected (`exists_measurable_contact`, with random delays, for product with `c`).
+* `Mix.lean`: inside from one sample, outside from another, is a Poisson process (`isPoisson_mix`).
+* `Erase.lean`: **Corollary 7.2** (`exists_erase_bound`), for fixed delays.
+* `Relabel.lean`: exploration and copy for independent contents (`Relabel.lintegral_final`): the
+  abstract form of the coupling of Proposition 8.1 and of statement (8.1) (take for `ρ` Dirac
+  measures outside the disc).
+* `Tiles.lean`: a Poisson process is the gluing of independent contents of unit squares
+  (`Law.isPoisson_glue`); `Law.tileLaw`.
+
 ## Open
 
 `OpenBounds` in `Solution.lean`: `LengthBounds` and `WanderingOrder` between the nearest points,
@@ -61,14 +78,17 @@ of the written proof. No theorem may be assumed instead.
 
 ## Next steps
 
-1. Rest of section 7: face points inside a fence (`face_to_Phi` in both maps), early points and
-   types along walks with cost within epsilon of the smallest (no geodesics are needed),
-   Lemma 7.1, contacts.
-2. Measurability in the sample of the cut-map distance: vertices of walks may be taken among the
-   two ends, the points and the crossings of edges with the faces. Then Corollary 7.2.
-3. Proposition 8.1 (exploration and copy of a Poisson process).
-4. Chapters 2 to 4. The parity argument of chapter 3 uses `Winding`, with a formula for the jump
+1. Proposition 8.1. Work on `ℤ × ℤ → Law.Config` with `infinitePi tileLaw`, points `Law.glue c`.
+   Note that the squares of `Tiles` are `[q, q+1)`, the same as the cells of the paper (check
+   `Cells.xc`). Define the exploration as a `Relabel.Strategy` (source = next cell chosen from the
+   revealed contents, target = the cell, or the cell above for label A, `none` if taken), prove it
+   measurable and `Fresh`, and that `Relabel.final` then agrees with the old map moved by `e₂` on
+   copied cells (paper, "Copied cells"). The new process is `glue (final σ c z)`; its law is given
+   by `lintegral_final` with `J = univ`, `ρ = tileLaw`. Then the new route along fences and the
+   identity for `∫ U dc`. `J(h) = ∫ Σ_q P(∃ j, sa j ≤ h ∧ Touch j q h (h^6)) dc`; to use it with
+   Corollary 7.2 sum `exists_erase_bound` over `q` and integrate over `c`.
+2. Chapters 2 to 4. The parity argument of chapter 3 uses `Winding`, with a formula for the jump
    across an edge.
-5. The two points added at 0 and r: from the nearest points, by fences; no second linear bound.
-6. `formalization.yaml`, the statement in the form of `Challenge`, and a current comparator file
+3. The two points added at 0 and r: from the nearest points, by fences; no second linear bound.
+4. `formalization.yaml`, the statement in the form of `Challenge`, and a current comparator file
    (the present one names a theorem which is not declared).

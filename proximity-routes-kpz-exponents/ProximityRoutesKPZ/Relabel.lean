@@ -291,7 +291,7 @@ lemma lintegral_run (J : Set I) {G : (I → β) → ℝ≥0∞} (hG : Measurable
     obtain ⟨F', hF'⟩ : ∃ F' : Finset I, F' = match σ.tgt with
         | none => F
         | some t => if t ∈ F then F else insert t F := ⟨_, rfl⟩
-    have F'eq : ∀ b z, (write σ.tgt b z F).2 = F' := by
+    have F'eq : ∀ (b : β) (z : I → β), (write σ.tgt b z F).2 = F' := by
       intro b z
       rw [hF']
       rcases σ.tgt with _ | t
