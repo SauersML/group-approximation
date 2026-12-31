@@ -474,7 +474,7 @@ theorem free_mass_ge (sym : K.Symm) :
     norm_num
   have pw : Real.exp (-(K.l₁ : ℝ) / 400) ≤ (2 * K.P) ^ K.l₁ := by
     have c := pow_le_pow_left₀ (Real.exp_pos _).le two K.l₁
-    refine le_trans (Real.exp_le_exp.2 ?_) (le_of_eq_of_le (Real.exp_nat_mul _ _) c)
+    refine le_trans (Real.exp_le_exp.2 ?_) (le_of_eq_of_le (Real.exp_natCast_mul _ _) c)
     have : (0 : ℝ) ≤ K.l₁ := Nat.cast_nonneg _
     linarith
   have mass : Real.exp (-(K.l₁ : ℝ) / 400) * (999 / 1000) ≤ ∑ y ∈ D, a y := by
@@ -562,16 +562,16 @@ theorem cost1_le (h : K.Good) (κ : ℕ) (hκ : κ * (K.l + 1) ≤ K.l₁) (hl :
     rw [← len, List.drop_left]
   have z := hZ j (by rw [pd]; omega)
   rw [tj, zsum_append] at z
-  have late : ∀ (v : List (Bool ⊕ A)), (∀ x ∈ v, x ∈ u) → ∀ τ, 2 * K.l₁ ≤ τ →
+  have late : ∀ (v : List (Bool ⊕ A)) (τ : ℕ), 2 * K.l₁ ≤ τ →
       K.costF κ τ v ≤ ((K.l : ℝ) + 1) *
         ∑ t ∈ Ico τ (τ + K.wdur v), Real.exp (-(t : ℝ) / 64) := by
     intro v
     induction v with
     | nil =>
-      intro _ τ _
+      intro τ _
       simp [costF, wdur]
     | cons x v ih =>
-      intro _ τ hτ
+      intro τ hτ
       have d := dur_pos h x
       have zx : K.sz x ≤ K.l + 1 := by
         rcases x with b | a'
@@ -582,9 +582,7 @@ theorem cost1_le (h : K.Good) (κ : ℕ) (hκ : κ * (K.l + 1) ≤ K.l₁) (hl :
         have := (c'.trans (Nat.mul_le_mul_left κ zx)).trans hκ
         omega
       have wc : K.wdur (x :: v) = K.dur x + K.wdur v := by simp [wdur]
-      have r := ih (fun y hy ↦ by
-        rename_i hsub
-        exact hsub y (List.mem_cons_of_mem _ hy)) (τ + K.dur x) (by omega)
+      have r := ih (τ + K.dur x) (by omega)
       simp only [costF]
       have first : (K.sz x : ℝ) * gfac κ τ (K.sz x) ≤
           ((K.l : ℝ) + 1) * Real.exp (-(τ : ℝ) / 64) := by
@@ -603,7 +601,7 @@ theorem cost1_le (h : K.Good) (κ : ℕ) (hκ : κ * (K.l + 1) ≤ K.l₁) (hl :
     rw [pd]
     omega
   have rest : K.costF κ (K.wdur (u.take j)) (u.drop j) ≤ 65 * ((K.l : ℝ) + 1) := by
-    refine (late _ (fun x hx ↦ List.mem_of_mem_drop hx) _ dj).trans ?_
+    refine (late _ _ dj).trans ?_
     have sub : Ico (K.wdur (u.take j)) (K.wdur (u.take j) + K.wdur (u.drop j)) ⊆
         range (K.wdur (u.take j) + K.wdur (u.drop j)) := fun t ht ↦
       mem_range.2 (mem_Ico.1 ht).2

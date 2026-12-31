@@ -154,10 +154,10 @@ theorem sum_split_le {α : Type*} [DecidableEq α] (S : Finset (List α))
     (g := fun u ↦ u.take (n u)) (fun u hu ↦ mem_image_of_mem _ hu), mul_sum]
   refine sum_le_sum fun v hv ↦ ?_
   set X := S.filter fun u ↦ u.take (n u) = v with hX
-  have back : ∀ u ∈ X, v ++ u.drop (n u) = u := by
+  have back : ∀ u : List α, u ∈ X → v ++ u.drop (n u) = u := by
     intro u hu
     rw [← (mem_filter.1 hu).2, List.take_append_drop]
-  have inj : Set.InjOn (fun u ↦ u.drop (n u)) X := by
+  have inj : Set.InjOn (fun u : List α ↦ u.drop (n u)) X := by
     intro a ha b hb e
     dsimp only at e
     rw [← back a ha, ← back b hb, e]
@@ -184,7 +184,7 @@ theorem sum_exp_neg_div_le {c : ℝ} (hc : 0 < c) (n : ℕ) :
   set r := Real.exp (-(1 / c)) with hr
   have e : ∀ τ : ℕ, Real.exp (-(τ : ℝ) / c) = r ^ τ := by
     intro τ
-    rw [hr, ← Real.exp_nat_mul]
+    rw [hr, ← Real.exp_natCast_mul]
     congr 1
     ring
   have r0 : 0 ≤ r := (Real.exp_pos _).le
@@ -464,9 +464,9 @@ theorem sum_cost_le (κ : ℕ) {ε : ℝ} (ε0 : 0 ≤ ε) (ε1 : ε ≤ 1 / 300
           have we : (K.w a : ℝ) ≤ Real.exp (K.w a) := by
             have := Real.add_one_le_exp (K.w a : ℝ)
             linarith
-          have sq := pow_le_pow_left₀ w0 we 2
-          refine (mul_le_mul_of_nonneg_right sq (Real.exp_pos _).le).trans_eq ?_
-          rw [sq, ← Real.exp_add, ← Real.exp_add]
+          have hsq := pow_le_pow_left₀ w0 we 2
+          refine (mul_le_mul_of_nonneg_right hsq (Real.exp_pos _).le).trans_eq ?_
+          rw [_root_.sq, ← Real.exp_add, ← Real.exp_add]
           congr 1
           ring
         · exact mul_le_mul_of_nonneg_right (by linarith) (Nat.cast_nonneg _)
