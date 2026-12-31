@@ -358,7 +358,7 @@ theorem variance_words_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
   have re : ∀ (a : A) (q : (A → Fin (K.T + 1)) → ℝ), (∀ m, 0 ≤ q m) →
       ∑ n ∈ G with up n a ∈ G, q (up n a) ≤ ∑ m ∈ G with 0 < (m a : ℕ), q m := by
     intro a q q0
-    have inj : Set.InjOn (fun n ↦ up n a) ↑(G.filter fun n ↦ up n a ∈ G) := by
+    have inj : Set.InjOn (fun n : A → Fin (K.T + 1) ↦ up n a) ↑(G.filter fun n ↦ up n a ∈ G) := by
       intro n hn n' hn' e
       rw [mem_coe, mem_filter] at hn hn'
       have h3 := lt_of_mem_typical h hn.1 a
@@ -484,7 +484,7 @@ theorem variance_words_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
         refine (sum_le_sum fun a _ ↦ e a).trans ?_
         rw [← mul_sum]
         exact (mul_le_mul_of_nonneg_left h.small (Nat.cast_nonneg _)).trans (le_of_eq (by ring))
-      rw [← mul_sum, mul_comm ((K.T : ℝ) / 1000)]
+      rw [mul_comm ((K.T : ℝ) / 1000)]
       exact mul_le_mul_of_nonneg_left le (mul_nonneg (l0 n) (V_nonneg g n))
   -- the energies
   set S : ℝ := ∑ n ∈ G, K.law n * ((∑ x ∈ K.words n, K.swapSum g n x) / (K.words n).card) with hS
