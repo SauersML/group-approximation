@@ -11,6 +11,7 @@ public import ProximityRoutesKPZ.Independence
 public import ProximityRoutesKPZ.Planarity
 public import ProximityRoutesKPZ.Peierls
 public import ProximityRoutesKPZ.Forest
+public import ProximityRoutesKPZ.Blocks
 public import ProximityRoutesKPZ.SmallBall
 
 /-!
