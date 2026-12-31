@@ -141,4 +141,63 @@ lemma empty_disc_template {S : Set ℂ} (hS : IsTemplate S) {V : Set ℂ} {x y u
   refine (gabrielAdj_of_templateAdj hS h).2.mono_left (ball_subset_ball' ?_)
   linarith
 
+/-- The distance from the centre of a disc to a point of a chord. -/
+lemma normSq_sub_chord (x y o : ℂ) (a b : ℝ) (hab : a + b = 1) :
+    Complex.normSq (a • x + b • y - o) =
+      a * Complex.normSq (x - o) + b * Complex.normSq (y - o) - a * b * Complex.normSq (x - y) := by
+  obtain rfl : b = 1 - a := by linarith
+  simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im, Complex.add_re, Complex.add_im,
+    Complex.real_smul, Complex.re_ofReal_mul, Complex.im_ofReal_mul]
+  ring
+
+/-- Statement (1.1) for the Delaunay triangulation: near a point of an edge at distance at least `t`
+from both ends there is an empty disc of radius `t / 2`. -/
+lemma empty_disc_delaunay {V : Set ℂ} {x y u : ℂ} {t : ℝ} (h : delaunayAdj V x y)
+    (hu : u ∈ segment ℝ x y) (ht : 0 ≤ t) (hx : t ≤ dist u x) (hy : t ≤ dist u y) :
+    ∃ c : ℂ, dist c u ≤ t / 2 ∧ Disjoint (ball c (t / 2)) V := by
+  obtain ⟨_, o, ρ, hox, hoy, hdisj⟩ := h
+  obtain ⟨a, b, ha, hb, hab, hu'⟩ := hu
+  have hρ : 0 ≤ ρ := hox ▸ dist_nonneg
+  have sq : ∀ v w : ℂ, Complex.normSq (v - w) = dist v w ^ 2 := by
+    intro v w
+    rw [Complex.normSq_eq_norm_sq, dist_eq_norm]
+  have ex : dist u x = b * dist x y := by
+    have e : u - x = (b : ℂ) * (y - x) := by
+      have ha' : a = 1 - b := by linarith
+      rw [← hu', ha', Complex.real_smul, Complex.real_smul]; push_cast; ring
+    rw [dist_eq_norm, e, norm_mul, Complex.norm_real, Real.norm_of_nonneg hb, dist_comm,
+      dist_eq_norm]
+  have ey : dist u y = a * dist x y := by
+    have e : u - y = (a : ℂ) * (x - y) := by
+      have hb' : b = 1 - a := by linarith
+      rw [← hu', hb', Complex.real_smul, Complex.real_smul]; push_cast; ring
+    rw [dist_eq_norm, e, norm_mul, Complex.norm_real, Real.norm_of_nonneg ha, ← dist_eq_norm]
+  have hpow : dist u o ^ 2 + t ^ 2 ≤ ρ ^ 2 := by
+    have key := normSq_sub_chord x y o a b hab
+    rw [hu', sq, sq, sq, sq, dist_comm x o, dist_comm y o, hox, hoy] at key
+    have hmul : t * t ≤ (b * dist x y) * (a * dist x y) :=
+      mul_le_mul (ex ▸ hx) (ey ▸ hy) ht (mul_nonneg hb dist_nonneg)
+    have hρρ : a * ρ ^ 2 + b * ρ ^ 2 = ρ ^ 2 := by rw [← add_mul, hab, one_mul]
+    nlinarith
+  have hdρ : dist u o ≤ ρ := by
+    have := dist_nonneg (x := u) (y := o)
+    nlinarith [sq_nonneg t]
+  have htρ : t ≤ ρ := by nlinarith [sq_nonneg (dist u o)]
+  rcases lt_or_ge (dist u o) (t / 2) with hd | hd
+  · refine ⟨o, by rw [dist_comm]; exact hd.le, hdisj.mono_left (ball_subset_ball ?_)⟩
+    linarith
+  rcases ht.eq_or_lt with h0 | hpos
+  · refine ⟨u, by rw [dist_self]; linarith, ?_⟩
+    rw [ball_eq_empty.2 (by linarith)]
+    exact Set.empty_disjoint _
+  have hD : 0 < dist u o := lt_of_lt_of_le (half_pos hpos) hd
+  set l : ℝ := t / 2 / dist u o with hl
+  have hl0 : 0 ≤ l := div_nonneg (by linarith) hD.le
+  have hl1 : l ≤ 1 := (div_le_one hD).2 hd
+  have hlD : l * dist u o = t / 2 := div_mul_cancel₀ _ hD.ne'
+  refine ⟨AffineMap.lineMap u o l, ?_, hdisj.mono_left (ball_subset_ball' ?_)⟩
+  · rw [dist_lineMap_left, Real.norm_of_nonneg hl0, hlD]
+  · rw [dist_lineMap_right, Real.norm_of_nonneg (by linarith), sub_mul, one_mul, hlD]
+    linarith
+
 end ProximityRoutesKPZ

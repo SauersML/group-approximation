@@ -63,7 +63,7 @@ structure IsTemplate (S : Set ℂ) : Prop where
   subset_lune : S ⊆ Metric.ball (-1 : ℂ) 2 ∩ Metric.ball (1 : ℂ) 2
 
 /-- The template moved by the similarity which takes `-1` to `x` and `1` to `y`. -/
-def region (S : Set ℂ) (x y : ℂ) : Set ℂ := (fun z => (x + y) / 2 + (y - x) / 2 * z) '' S
+noncomputable def region (S : Set ℂ) (x y : ℂ) : Set ℂ := (fun z => (x + y) / 2 + (y - x) / 2 * z) '' S
 
 /-- Two points are joined when their template holds no point of `V`. The Gabriel graph, the relative
 neighbourhood graph and the beta-skeletons with `1 ≤ β ≤ 2` are of this kind. -/
