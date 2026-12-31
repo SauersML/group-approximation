@@ -323,6 +323,7 @@ theorem card_quiet (c : Bool ⊕ A → ℕ) (I : ℕ)
   rw [bij, card_product, ← m1, ← m2]
   ring
 
+open scoped Classical in
 /-- The number of words. -/
 theorem card_words {n : A → Fin (K.T + 1)} (hf : K.Fits n) :
     ((K.words n).card : ℝ) =
@@ -631,6 +632,7 @@ theorem factorial_add_le (m j : ℕ) : (m + j).factorial ≤ m.factorial * (m + 
           Nat.mul_le_mul_left _ (ih.trans (Nat.mul_le_mul_left _ e))
       _ = m.factorial * ((m + j + 1) ^ j * (m + j + 1)) := by ring
 
+set_option maxHeartbeats 2000000 in
 open scoped Classical in
 /-- **The pattern is not rare**: among the words with a defect of kind `a` more, the places where
 a defect of kind `a` is followed by the signs `+ - ...` are a proportion at least `200 ^ (-w)`. -/

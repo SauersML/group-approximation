@@ -189,9 +189,12 @@ class means; the second part is what the word step must bound.
 **Open:** the geometry only (PLAN.md, "The special group as a word"): the strip type `τ` of the
 decorated special group and its encoding; its weight against `exp (-β m + ∑ Θ_R)`; `hup`, `hlow`
 (item 4); then item 5 and P8.
-**Blocking first:** `Kinds.Good.s_le` (`|s| <= t`) is false for the geometry, and the `N(v)` marking
-does not repair it.  `Words/` has to be generalized to `|(t +- s)/2| <= w` (PLAN.md, "The special
-group as a word"); do this before building `τ`.
+**Words generalized** (31 Dec): `Kinds.Good.s_le` is now `|s| + t <= 2 w` (the paper's
+`|(t ± s)/2| <= w`; counterexample to `|s| <= t` in PLAN.md).  `Kinds.repl` replaces a defect and
+the following `2 w` signs `+ - ...` by signs (`card_open_ge`: that pattern has probability
+`>= 200^(-w)`).  `variance_words_le`, `variance_regular_le`, `wordBound` carry an extra factor
+`200^l`.  `Strips.IsDefect` no longer bounds the displacement; `Strips.Good.d_le : |d t| <= sz t`
+is what the geometry has to supply.  Next: build `τ`.
 
 **P7 assembly** (31 Dec):
 * `Stepped/WordModel.lean`: `WordModel W keys mass` (a map `key` from words onto the classes, a
