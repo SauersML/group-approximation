@@ -25,7 +25,7 @@ open Finset
 variable {P : Type*} [DecidableEq P] {inc : P → P → Prop} [DecidableRel inc]
 
 /-- The polymers of `S`, other than `p`, that are compatible with `p`. -/
-noncomputable def free (inc : P → P → Prop) (S : Finset P) (p : P) : Finset P :=
+def free (inc : P → P → Prop) [DecidableRel inc] (S : Finset P) (p : P) : Finset P :=
   (S.erase p).filter fun q ↦ ¬ inc p q ∧ ¬ inc q p
 
 theorem Z_congr_weight {w w' : P → ℝ} {S : Finset P} (h : ∀ q ∈ S, w q = w' q) :
