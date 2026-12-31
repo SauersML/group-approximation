@@ -6,6 +6,8 @@ module
 
 public import ProximityRoutesKPZ.Ch2.Uniform
 public import ProximityRoutesKPZ.Ch2.Lower
+public import ProximityRoutesKPZ.Ch2.Boxes
+public import ProximityRoutesKPZ.Ch2.Extend
 
 /-!
 # Chapter 2, §3: the pieces of length `k L`
