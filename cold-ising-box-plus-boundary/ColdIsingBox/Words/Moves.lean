@@ -736,6 +736,7 @@ theorem ratio_le {x y I I' k u v u' v' w T P : ℕ} (P0 : 0 < P)
   refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left s2 W0)
   ring
 
+set_option maxHeartbeats 1000000 in
 open scoped Classical in
 /-- **The pattern is not rare**: among the words with a defect of kind `a` more, the places where
 a defect of kind `a` is followed by the signs `+ - ...` are a proportion at least `200 ^ (-w)`. -/
