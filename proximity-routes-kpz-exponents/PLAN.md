@@ -24,8 +24,7 @@ nothing was copied from it. Mathlib gives `poissonMeasure`, `Measure.infinitePi`
 
 * A. Poisson process: existence (done); void probability; independence of the restrictions to
   disjoint regions; resampling a disc; the Mecke formula for tuples (needed for chains).
-* B. Geometry: inclusions RNG, template, Gabriel, Delaunay (done); empty disc (1.1) (template done,
-  Delaunay open); edges do not cross (planarity); routes (partly done); a shortest route exists.
+* B. Geometry: inclusions RNG, template, Gabriel, Delaunay (done); empty disc (1.1) (done); edges do not cross (planarity); routes (partly done); a shortest route exists (done).
 * C. Linear bound (Part 1): descending chains (Mecke), good squares, the region, the forest of
   useful pairs (Lemma 3), holes of a connected set of squares.
 * D. Chapter 1: rho(q) (Lemma 2.1), good squares, fences (Lemma 4.1, needs a Jordan curve for

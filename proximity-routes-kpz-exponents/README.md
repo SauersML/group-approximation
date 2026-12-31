@@ -15,5 +15,6 @@ written proof is in the repository SauersML/group-approximation, page
 agents, directed by Sauers, and no human expert has checked it. See `PLAN.md` and `PROGRESS.md`.
 
 * **Main theorems.** Proved: `ProximityRoutesKPZ.exists_poissonProcess`,
-  `ProximityRoutesKPZ.exists_route_of_finite`, `ProximityRoutesKPZ.empty_disc_template`.
+  `ProximityRoutesKPZ.exists_route_of_finite`, `ProximityRoutesKPZ.empty_disc_template`,
+  `ProximityRoutesKPZ.empty_disc_delaunay`, `ProximityRoutesKPZ.exists_shortest`.
   Not proved: the theorem kpz_exponents.
