@@ -27,6 +27,7 @@ public import ProximityRoutesKPZ.Cells
 public import ProximityRoutesKPZ.Irregular
 public import ProximityRoutesKPZ.CutMap
 public import ProximityRoutesKPZ.IrregularProb
+public import ProximityRoutesKPZ.CutFence
 
 /-!
 # What is proved so far

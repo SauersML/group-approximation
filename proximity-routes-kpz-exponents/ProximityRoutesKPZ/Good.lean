@@ -383,7 +383,8 @@ short route of the relative neighbourhood graph which stays near the square. -/
 lemma exists_route (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hg : IsGood V s z) (hs : 4 ≤ s)
     {u v : ℂ} (hu : u ∈ V) (hv : v ∈ V) (huq : u ∈ sq z (3 / 2 * s ^ 10))
     (hvq : v ∈ sq z (3 / 2 * s ^ 10)) :
-    ∃ l : List ℂ, l.IsChain (rngAdj V) ∧ l.Nodup ∧ l.head? = some u ∧ l.getLast? = some v ∧
+    ∃ l : List ℂ, l.IsChain (fun a b => rngAdj V a b ∧ dist a b < 4 * s) ∧ l.Nodup ∧
+      l.head? = some u ∧ l.getLast? = some v ∧
       (∀ w ∈ l, w ∈ V ∧ w ∈ sq z (2 * s ^ 10)) ∧ pathLength l ≤ s ^ 40 := by
   classical
   have hs0 : (0 : ℝ) < s := by linarith
@@ -493,7 +494,7 @@ lemma exists_route (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hg : IsGoo
       exacts [ha, ih b hc.2 hc.1.2.2.1 x hx]
   obtain ⟨m, hm, hnd, hhead, hlst, hsub, -⟩ := exists_nodup_chain (u :: l) hl
   have mmem : ∀ x ∈ m, x ∈ V ∩ sq z (2 * s ^ 10) := fun x hx => allmem l u hl uq x (hsub x hx)
-  refine ⟨m, hm.imp fun _ _ h => h.1, hnd, by rw [hhead]; rfl, ?_, mmem, ?_⟩
+  refine ⟨m, hm.imp fun _ _ h => ⟨h.1, h.2.2.2⟩, hnd, by rw [hhead]; rfl, ?_, mmem, ?_⟩
   · rw [hlst, List.getLast?_eq_some_getLast (List.cons_ne_nil _ _), hlast]
   -- few points and short steps
   have hcard : m.length ≤ ⌊s ^ 30⌋₊ := by

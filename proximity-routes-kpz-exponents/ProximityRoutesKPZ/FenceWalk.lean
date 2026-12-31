@@ -39,7 +39,7 @@ lemma turn_append (x : ℂ) : ∀ (l m : List ℂ) (v : ℂ), l.getLast? = some 
 
 /-- A closed walk of the network which goes around the inner part of a ring. -/
 structure IsFence (V : Set ℂ) (s : ℝ) (p : ℂ) (γ : List ℂ) : Prop where
-  chain : γ.IsChain (rngAdj V)
+  chain : γ.IsChain fun a b => rngAdj V a b ∧ dist a b < 4 * s
   closed : ∃ v, γ.head? = some v ∧ γ.getLast? = some v
   mem : ∀ v ∈ γ, v ∈ V
   annulus : ∀ v ∈ γ, 145 / 100 * rad s < dist v p ∧ dist v p < 155 / 100 * rad s
@@ -109,7 +109,7 @@ lemma exists_fence (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hs : 4 ≤
   set u : ℕ → ℂ := fun k => U (c k) with hu
   have uV : ∀ k, u k ∈ V := fun k => (hU _ (cring k)).1
   have uc : ∀ k, dist (u k) (c k) < 3 / 2 * s := fun k => (hU _ (cring k)).2
-  have route : ∀ k, ∃ l : List ℂ, l.IsChain (rngAdj V) ∧ l.head? = some (u k) ∧
+  have route : ∀ k, ∃ l : List ℂ, l.IsChain (fun a b => rngAdj V a b ∧ dist a b < 4 * s) ∧ l.head? = some (u k) ∧
       l.getLast? = some (u (k + 1)) ∧ (∀ v ∈ l, v ∈ V ∧ dist v (c k) ≤ 4 * L) ∧
       pathLength l ≤ s ^ 40 := by
     intro k
@@ -173,7 +173,7 @@ lemma exists_fence (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hs : 4 ≤
       | cons b r =>
         rw [ht, List.getLast?_cons_cons] at h
         rw [List.getLast?_append_of_ne_nil _ (List.cons_ne_nil _ _), h]
-  have γc : ∀ n, (γ n).IsChain (rngAdj V) := by
+  have γc : ∀ n, (γ n).IsChain (fun a b => rngAdj V a b ∧ dist a b < 4 * s) := by
     intro n
     induction n with
     | zero => rw [γ0]; exact List.isChain_singleton _
@@ -374,7 +374,7 @@ lemma exists_way_out (hE : IsNetworkRule E) (hfin : ∀ R : ℝ, (V ∩ closedBa
   have hsm := small hs
   have hr : 0 < rad s := by linarith
   obtain ⟨v0, h1, h2⟩ := hγ.closed
-  have γchain : γ.IsChain (E V) := hγ.chain.imp fun _ _ h => hE.of_rngAdj h
+  have γchain : γ.IsChain (E V) := hγ.chain.imp fun _ _ h => hE.of_rngAdj h.1
   have Zin : ∀ z ∈ Z, z ∈ V ∧ z ∉ γ ∧ dist z p < 155 / 100 * rad s := by
     intro z hz
     have both : z ∈ V ∧ z ∉ γ ∧ turn z γ = turn x γ := by
@@ -384,8 +384,8 @@ lemma exists_way_out (hE : IsNetworkRule E) (hfin : ∀ R : ℝ, (V ∩ closedBa
         refine ⟨e.2.1, e.2.2, ?_⟩
         rw [← ih.2.2]
         by_contra hne
-        have av1 := avoids_of_notMem hV e.2.1 hγ.chain hγ.mem e.2.2
-        have av2 := avoids_of_notMem hV ih.1 hγ.chain hγ.mem ih.2.1
+        have av1 := avoids_of_notMem hV e.2.1 (hγ.chain.imp fun _ _ h => h.1) hγ.mem e.2.2
+        have av2 := avoids_of_notMem hV ih.1 (hγ.chain.imp fun _ _ h => h.1) hγ.mem ih.2.1
         have v0γ : v0 ∈ γ := List.mem_of_head? h1
         obtain ⟨v, hv, hvγ⟩ := route_meets hE hV h1 h2 γchain hγ.mem [b, c] b c
           (List.isChain_pair.2 e.1) (fun v hv => by
