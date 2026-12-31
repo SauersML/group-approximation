@@ -281,7 +281,7 @@ theorem exists_exact_approx {μ : Measure E} (P : Domain c μ) (k : ℕ) {a : Gr
     intro y
     have hy : IsCompact (Metric.closedBall y 1) := isCompact_closedBall y 1
     have h1 : ∀ᶠ N in atTop, c.near _ hy ⊆ T N := by
-      have := (eventually_all_finset (c.near _ hy)).2 fun g _ => hT g
+      have := (Finset.eventually_all (c.near _ hy)).2 fun g _ => hT g
       filter_upwards [this] with N hN g hg using hN g hg
     filter_upwards [h1] with N hN
     have h2 : bump c (T N) =ᶠ[𝓝 y] fun _ => (1 : ℝ) := by

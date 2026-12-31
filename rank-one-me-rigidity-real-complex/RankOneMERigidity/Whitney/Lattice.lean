@@ -156,15 +156,17 @@ theorem term_eventually_zero {m : ℕ} {x : Fin (m + 1) → Γ} {b : Graded E} (
   cases i using Fin.cases with
   | zero =>
     filter_upwards [h] with w hw
-    change c.φ (x 0) w • _ = 0
-    rw [hw, zero_smul]
+    change c.φ (x 0) w • (EW c.φ (List.ofFn (Fin.tail x)) b) n w = 0
+    ext v
+    simp [hw]
   | succ i =>
     have hm : x i.succ ∈ List.ofFn (Fin.tail x) := by
       rw [List.mem_ofFn]
       exact ⟨i, rfl⟩
     filter_upwards [EW_eq_zero_of_mem _ b y hm h c.contDiff_φ hb n] with w hw
-    change c.φ (x 0) w • EW c.φ (List.ofFn (Fin.tail x)) b n w = 0
-    rw [hw, smul_zero]
+    change c.φ (x 0) w • (EW c.φ (List.ofFn (Fin.tail x)) b) n w = 0
+    ext v
+    simp [hw]
 
 /-- The global Whitney sum. -/
 noncomputable def glob (c : Cover Γ E) (m : ℕ) (β : (Fin (m + 1) → Γ) → Graded E) : Graded E :=
@@ -176,7 +178,7 @@ theorem glob_eventually {m : ℕ} {β : (Fin (m + 1) → Γ) → Graded E} (hβ 
     (hy : A ∈ 𝓝 y) : ∀ᶠ w in 𝓝 y, c.glob m β n w =
       WW (fun i : T => c.φ i.1) m (fun x => β (fun j => (x j).1)) n w := by
   classical
-  filter_upwards [hy.nhds_set_of_mem] with w hw
+  filter_upwards [eventually_mem_nhds_iff.2 hy] with w hw
   have hw' : w ∈ A := mem_of_mem_nhds hw
   set S : Finset (Fin (m + 1) → Γ) :=
     (univ : Finset (Fin (m + 1) → T)).image fun x j => (x j).1 with hS
@@ -268,13 +270,12 @@ theorem global_homotopy {a : Graded E} (ha : Smooth a) (hcl : D a = 0) (k : ℕ)
     induction l with
     | nil => rfl
     | cons i l ih =>
-      change K (c.diffeo i.1) (P (fun i : T => c.diffeo i.1) l a) = K (c.diffeo i.1) _
-      rw [ih]
+      exact congrArg (K (c.diffeo i.1)) ih
   have hh : (c.homo (k + 1) a) k =ᶠ[𝓝 z]
       (hW (fun i : T => c.diffeo i.1) (fun i : T => c.φ i.1) (k + 1) a) k := by
     have h : ∀ᶠ w in 𝓝 z, ∀ m ∈ range (k + 1), c.glob m (c.cones a (m + 1)) k w =
         WW (fun i : T => c.φ i.1) m (fun x => c.cones a (m + 1) (fun j => (x j).1)) k w :=
-      (eventually_all_finset _).2 fun m _ =>
+      (Finset.eventually_all _).2 fun m _ =>
         c.glob_eventually (c.smooth_cones ha _) hA (subset_refl _) k hz
     filter_upwards [h] with w hw
     unfold homo hW
