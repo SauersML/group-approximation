@@ -41,14 +41,14 @@ variable {k : ℕ} {g : Cell k → ℤ} {b₀ : Cell k → Col} {F G : Finset (C
 
 /-! ## 1. The base is flat where a group acts -/
 
-/-- **The base is flat wherever a finite wall group covers or is irregular.** -/
-theorem base_regular (hk : 2 ≤ k) (hF : IsFamily g b₀ F) (hG : G ⊆ F) {x : Cell k}
-    (hx : ¬ Regular (b₀ x)) :
+/-- **Near a bad piece of the base a group of walls does nothing.** -/
+theorem base_flat (hk : 2 ≤ k) (hF : IsFamily g b₀ F) (hG : G ⊆ F) {x : Cell k}
+    (hx : x ∈ near (bad b₀)) :
     x ∉ GroupSetting.irregular G ∧ Groups.conf G x = Walls.flat 0 := by
   have P : Facts k := facts_of_two_le hk
   have hGs : Groups.Separate G :=
     ⟨fun b hb ↦ hF.standard b (hG hb), fun b hb b' hb' h ↦ hF.apart b (hG hb) b' (hG hb') h⟩
-  obtain ⟨v, ⟨p, hp, hvp⟩, hvx⟩ := near_of_irregular P hx
+  obtain ⟨v, ⟨p, hp, hvp⟩, hvx⟩ := hx
   obtain ⟨w, hw, hpw⟩ := P.exists_wall hp
   have hxw : x ∈ near w := ⟨v, ⟨p, hpw, hvp⟩, hvx⟩
   have hvs : vset w ⊆ vset (bad b₀) := by
@@ -77,6 +77,12 @@ theorem base_regular (hk : 2 ≤ k) (hF : IsFamily g b₀ F) (hG : G ⊆ F) {x :
     | cell y => exact Or.inl ⟨y, P.near_cell hq, rfl⟩
     | face y i => exact Or.inr (Set.mem_iUnion.2 ⟨i, y, (P.near_face hq).1, rfl⟩)
   exact hF.infinite w hw hwfin
+
+/-- **The base is flat wherever a finite wall group covers or is irregular.** -/
+theorem base_regular (hk : 2 ≤ k) (hF : IsFamily g b₀ F) (hG : G ⊆ F) {x : Cell k}
+    (hx : ¬ Regular (b₀ x)) :
+    x ∉ GroupSetting.irregular G ∧ Groups.conf G x = Walls.flat 0 :=
+  base_flat hk hF hG (near_of_irregular (facts_of_two_le hk) hx)
 
 /-! ## 2. Restricting the family of walls -/
 
