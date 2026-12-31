@@ -73,7 +73,24 @@ Section 7 and the tools of Proposition 8.1 (added 12-31, second session):
   same law of the cost to the right face (`lintegral_toRight_shift`); `integral_min_delay` is the
   integral over the delay used at the end of Proposition 8.1.
 
-All of the above builds in `[library]` mode (commit e2c03d31bf).
+**Proposition 8.1 (added 12-31, third session):**
+* `Bypass.lean`: the new route along fences (`Cut.bypass`).
+* `Walks.lean`: walks split into steps within cells.
+* `Explore.lean`: the exploration as a `Relabel.Strategy`; `Revealed.lean`: labels are right, every
+  cell near the map is revealed, copied contents arrive at their places.
+* `Copy.lean`: copied cells, charged cells, pointwise bound (`Explore.min_moved`).
+* `Laws.lean`: law after the exploration; resampling inside a disc.
+* `Charge.lean`: a cell is rarely charged (`Explore.exists_charge_bound`, by Corollary 7.2).
+* `MoveOne.lean`: expectation and the integral over the delay.
+* `Prop81.lean`: **Proposition 8.1**, `Explore.exists_move_one`. It is stated for the process
+  `Law.glue c` under `Explore.P0` (all Poisson processes have the same law, `Law.map_conf_eq`).
+  `F c a` is the cost from `(0, a)` to the right face of the strip of width `N > 0`.
+  The bound is over scales `L` with `R = sa L`: `R^5 exp(-sc (L-3)^2 / 4)` times
+  `contactInt a b L + R^22`, where `contactInt` integrates over `|t| <= K (|a-b|+1)` the sum over
+  cells of the probability of `Reg` at scale `L` and `Contact` at distance `R^7`, tolerance `R^42`.
+  Chapter 3's `J(h)` should be at least this (`contactInt L <= J(sa L ^ 7)`).
+
+All of the above builds in `[library]` mode (commit efe6235487).
 
 ## Open
 
@@ -83,17 +100,8 @@ of the written proof. No theorem may be assumed instead.
 
 ## Next steps
 
-1. Proposition 8.1. Work on `ℤ × ℤ → Law.Config` with `infinitePi tileLaw`, points `Law.glue c`.
-   Note that the squares of `Tiles` are `[q, q+1)`, the same as the cells of the paper (check
-   `Cells.xc`). Define the exploration as a `Relabel.Strategy` (source = next cell chosen from the
-   revealed contents, target = the cell, or the cell above for label A, `none` if taken), prove it
-   measurable and `Fresh`, and that `Relabel.final` then agrees with the old map moved by `e₂` on
-   copied cells (paper, "Copied cells"). The new process is `glue (final σ c z)`; its law is given
-   by `lintegral_final` with `J = univ`, `ρ = tileLaw`. Then the new route along fences and the
-   identity for `∫ U dc`. `J(h) = ∫ Σ_q P(∃ j, sa j ≤ h ∧ Touch j q h (h^6)) dc`; to use it with
-   Corollary 7.2 sum `exists_erase_bound` over `q` and integrate over `c`.
-2. Chapters 2 to 4. The parity argument of chapter 3 uses `Winding`, with a formula for the jump
+1. Chapters 2 to 4. The parity argument of chapter 3 uses `Winding`, with a formula for the jump
    across an edge.
-3. The two points added at 0 and r: from the nearest points, by fences; no second linear bound.
-4. `formalization.yaml`, the statement in the form of `Challenge`, and a current comparator file
+2. The two points added at 0 and r: from the nearest points, by fences; no second linear bound.
+3. `formalization.yaml`, the statement in the form of `Challenge`, and a current comparator file
    (the present one names a theorem which is not declared).
