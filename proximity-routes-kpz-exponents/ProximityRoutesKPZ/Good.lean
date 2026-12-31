@@ -193,12 +193,70 @@ lemma Ends.extend {V : Set ℂ} {B : ℝ} {x0 a b c d : ℂ} {l : List ℂ} (h :
 
 /-! ### Good squares -/
 
+/-- A path with decreasing steps from the middle of the square whose last point is the first one
+far from the start. -/
+def Viol (s : ℝ) (z : ℂ) (k : ℕ) : Set (Fin (k + 1) → ℂ) :=
+  {x | Function.Injective x ∧ (∀ i : Fin k, dist (x i.castSucc) (x i.succ) < 4 * s) ∧
+    (StrictAnti fun i : Fin k => dist (x i.castSucc) (x i.succ)) ∧ x 0 ∈ sq z (2 * s ^ 10) ∧
+    (∀ i : Fin k, dist (x i.castSucc) (x 0) < s ^ 10 / 4) ∧ s ^ 10 / 4 ≤ dist (x (Fin.last k)) (x 0)}
+
 /-- A good square with centre `z` and side `s ^ 10`. -/
 structure IsGood (V : Set ℂ) (s : ℝ) (z : ℂ) : Prop where
   occ : ∀ w ∈ sq z (9 / 2 * s ^ 10), ∃ v ∈ V, idx s (v - z) = idx s (w - z)
-  nopath : ∀ (l : List ℂ) (x0 : ℂ), l.Nodup → (∀ v ∈ l, v ∈ V) → l.head? = some x0 →
-    Desc (4 * s) l → x0 ∈ sq z (2 * s ^ 10) → ∀ v ∈ l, dist v x0 < s ^ 10 / 4
+  nopath : ∀ (k : ℕ), ∀ x ∈ Viol s z k, ¬ ∀ i, x i ∈ V
   count : (V ∩ sq z (9 / 2 * s ^ 10)).ncard ≤ ⌊s ^ 30⌋₊
+
+lemma getElem_stepLengths : ∀ (l : List ℂ) (i : ℕ) (hi : i + 1 < l.length),
+    ∃ h : i < (stepLengths l).length, (stepLengths l)[i] = dist (l[i]'(by omega)) l[i + 1]
+  | [], i, hi => by simp at hi
+  | [_], i, hi => by simp at hi
+  | a :: b :: l, 0, _ => ⟨by simp [stepLengths], rfl⟩
+  | a :: b :: l, i + 1, hi => by
+    obtain ⟨h, e⟩ := getElem_stepLengths (b :: l) i (by simpa using hi)
+    exact ⟨by simpa [stepLengths] using h, by simpa [stepLengths] using e⟩
+
+/-- In a good square the descending paths from its middle stay near their starts. -/
+lemma IsGood.stays {V : Set ℂ} {s : ℝ} {z : ℂ} (hg : IsGood V s z) (hs : 0 < s) (l : List ℂ)
+    (x0 : ℂ) (hnd : l.Nodup) (hV : ∀ v ∈ l, v ∈ V) (hhead : l.head? = some x0)
+    (hdesc : Desc (4 * s) l) (hx0 : x0 ∈ sq z (2 * s ^ 10)) : ∀ v ∈ l, dist v x0 < s ^ 10 / 4 := by
+  classical
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨v, hv, hfar⟩ := hcon
+  obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.1 hv
+  have hex : ∃ k, ∃ h : k < l.length, s ^ 10 / 4 ≤ dist (l[k]'h) x0 := ⟨j, hj, hfar⟩
+  obtain ⟨hk, hfk⟩ := Nat.find_spec hex
+  set k := Nat.find hex with hkd
+  have l0 : ∀ h : 0 < l.length, l[0]'h = x0 := by
+    intro h
+    rw [List.head?_eq_some_head (List.length_pos_iff.1 h)] at hhead
+    rw [← Option.some.inj hhead, List.head_eq_getElem]
+  have p := desc_pairwise hdesc
+  rw [List.pairwise_cons] at p
+  set x : Fin (k + 1) → ℂ := fun i => l[i.1]'(lt_of_lt_of_le i.2 hk) with hx
+  have x0e : x 0 = x0 := l0 _
+  have st : ∀ i : Fin k, ∃ h : i.1 < (stepLengths l).length,
+      dist (x i.castSucc) (x i.succ) = (stepLengths l)[i.1] := by
+    intro i
+    obtain ⟨h, e⟩ := getElem_stepLengths l i.1 (by have := i.2; omega)
+    exact ⟨h, e.symm⟩
+  refine hg.nopath k x ⟨fun i i' h => ?_, fun i => ?_, fun i i' h => ?_, x0e ▸ hx0, fun i => ?_, ?_⟩
+    fun i => hV _ (List.getElem_mem _)
+  · exact Fin.ext ((hnd.getElem_inj_iff).1 h)
+  · obtain ⟨h, e⟩ := st i
+    rw [e]
+    exact p.1 _ (List.getElem_mem _)
+  · obtain ⟨h1, e1⟩ := st i
+    obtain ⟨h2, e2⟩ := st i'
+    dsimp only
+    rw [e1, e2]
+    exact List.pairwise_iff_getElem.1 p.2 i.1 i'.1 h1 h2 h
+  · rw [x0e]
+    have := Nat.find_min hex (show i.1 < Nat.find hex from i.2)
+    rw [not_exists] at this
+    exact not_le.1 (this _)
+  · rw [x0e]
+    exact hfk
 
 variable {V : Set ℂ} {s : ℝ} {z : ℂ}
 
@@ -228,7 +286,7 @@ lemma rng_of_ends (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hg : IsGood
   | _ n ih =>
     intro l h hab
     have s10 : (0 : ℝ) < s ^ 10 := by positivity
-    have near := hg.nopath l x0 h.nodup h.mem h.head h.desc hx02
+    have near := hg.stays (by linarith) l x0 h.nodup h.mem h.head h.desc hx02
     obtain ⟨pre, hl⟩ := h.last
     have al : a ∈ l := by simp [hl]
     have bl : b ∈ l := by simp [hl]
@@ -250,7 +308,7 @@ lemma rng_of_ends (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hg : IsGood
         (c = a ∨ c = b ∨ d = a ∨ d = b) → Relation.ReflTransGen (Step V s z) c d := by
       intro c d hc hd' hcd hlt hshare
       obtain ⟨x, y, l', h', hxy⟩ := h.extend hc hd' hcd hlt hshare
-      have near' := hg.nopath l' x0 h'.nodup h'.mem h'.head h'.desc hx02
+      have near' := hg.stays (by linarith) l' x0 h'.nodup h'.mem h'.head h'.desc hx02
       obtain ⟨pre', hl'⟩ := h'.last
       have xl : x ∈ l' := by simp [hl']
       have yl : y ∈ l' := by simp [hl']
@@ -278,9 +336,13 @@ lemma rng_of_ends (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hg : IsGood
       have r := ih _ dec x y rfl l' h' xy
       rcases hxy with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · exact r
-      · refine Relation.ReflTransGen.symmetric (fun u v huv => ?_) r
-        exact ⟨⟨huv.1.1.symm, by rw [dist_comm, inter_comm]; exact huv.1.2⟩, huv.2.2.1,
-          huv.2.1, by rw [dist_comm]; exact huv.2.2.2⟩
+      · have sym : ∀ u v, Step V s z u v → Step V s z v u := fun u v huv =>
+          ⟨⟨huv.1.1.symm, by rw [dist_comm, inter_comm]; exact huv.1.2⟩, huv.2.2.1,
+            huv.2.1, by rw [dist_comm]; exact huv.2.2.2⟩
+        clear hxy
+        induction r with
+        | refl => exact Relation.ReflTransGen.refl
+        | tail _ e ih => exact Relation.ReflTransGen.head (sym _ _ e) ih
     have pa : p ≠ a := by
       rintro rfl
       exact lt_irrefl _ hpb

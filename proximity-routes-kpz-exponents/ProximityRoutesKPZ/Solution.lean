@@ -20,6 +20,7 @@ public import ProximityRoutesKPZ.MuGtOne
 public import ProximityRoutesKPZ.SmallBall
 public import ProximityRoutesKPZ.Winding
 public import ProximityRoutesKPZ.Good
+public import ProximityRoutesKPZ.GoodProb
 
 /-!
 # What is proved so far
