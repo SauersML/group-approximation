@@ -88,12 +88,26 @@ Proved, library build green at 8419c65c67 (31 Dec):
 * `Stepped/Graft.lean`: `graft_compose` (a stepped interface is its flat standard groups grafted
   onto the special group), `graft_injective`, `graft_change` (single changes stay single changes).
 
-**Open: removal of a group by single flips** (the stepped form of `Frame.TypicalPaths`).
-Suggested route: graft the flat paths of `Ising/Removal.lean` with `Stepped/Graft.lean`.
-To prove: (i) the flat path of `G` changes only cells where the special columns are flat (not yet
-checked against `RearrangePaths`, `SweepPaths`); (ii) `IsRare` from `stepGroups_rare` gives typical
-standard groups; (iii) the loss estimate (`loss_le`) with the special group's plaquettes included
-(section 4 of the dimension 3 paper: they add at most `c|J|` to `N^(J)`).
+* `Stepped/Lift.lean`: the flat flip paths carried to the stepped boundary.  With
+  `flatOf g U` = the flat interface of *all* finite walls of `U` (nested special walls included):
+  `base_regular` (the base is flat where a finite wall group covers or is irregular),
+  `mem_groupsOf_flatOf`, `lift_flatOf`, `lift_remove_flatOf` (`lift` of `remove (flatOf g U) G`
+  is `removeW g U G`), `lift_step`, `lift_path` (single flips stay single flips), and
+  `lift_first_part` (the first half `RearrangePaths.path`, fully carried over).
+
+**P6 is not finished.**  Open:
+(a, rest) the sweep half of the flat path: `SweepPaths.Setting.exists_labelled` has to export that
+  its intermediate states `conf g S a l b` agree with `a` outside `S = covered G` (true: for a
+  `Good` label `l.cell ∈ swept ⊆ S`), so that `lift_path` applies; then the `Bubbles.Labelled`
+  conditions (`starts`, `labels`, `sets`, `mass`) have to be moved through `lift`.
+(b) typicality.  `stepGroups_rare` covers standard groups only.  The finite walls of the special
+  group also count in the loads of `flatOf g U`, and they are part of `b₀, S` which
+  `stepGroups_relax` fixes; their rarity (and `Low g R (compose b₀ S)`) needs a new removal
+  estimate for those walls (`Stepped/Clusters.exists_one_group` assumes a whole group of
+  `insert base walls`; the base stays next to the removed walls).  Not proved, not designed in
+  detail.
+(c) the loss estimate (`Removal.loss_le`, `Small`, `exists_first`, `exists_second`) with the base
+  plaquettes added.
 
 ## Remaining
 No `sorry` anywhere. Open hypotheses:
