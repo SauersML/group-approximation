@@ -10,9 +10,9 @@ public import ProximityRoutesKPZ.Ch2.First
 /-!
 # Chapter 2, §2: the tube (Lemma 2.2)
 
-Outside an event of probability `≤ C exp (-c H²)`, every route between the points nearest to `z`
-and `z'` whose length is within one of the smallest stays within `H W` of the line through the
-centres.
+Outside an event of probability `≤ C exp (-c H²)`, for all `z` and `z'` within `W` of the two
+centres every route between the points nearest to them whose length is within one of the smallest
+stays within `H W` of the line through the centres.
 -/
 
 @[expose] public section
@@ -80,18 +80,19 @@ theorem exists_tube (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     ∃ c C B : ℝ, 0 < c ∧ 0 < C ∧ 1 ≤ B ∧ ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω)
       [IsProbabilityMeasure P] (ω : Ω → Set ℂ), IsPoissonProcess P ω → ∀ L A : ℝ,
         Setting E μ P ω α L A → ∀ (x f : ℂ), ‖f‖ = 1 → ∀ σ : ℝ, 1000000 ≤ σ →
-          Qs α L A σ ≤ σ / 1000000 → B * σ ≤ L → ∀ z z' : ℂ,
-            dist z x ≤ √(σ * Qs α L A σ) → dist z' (x + f * (σ : ℂ)) ≤ √(σ * Qs α L A σ) →
-              ∀ H : ℝ, 0 ≤ H → H ≤ σ / √(σ * Qs α L A σ) →
-                P {a | ∃ l, Connects E (ω a) (nearest (ω a) z) (nearest (ω a) z') l ∧
+          Qs α L A σ ≤ σ / 1000000 → B * σ ≤ L →
+            ∀ H : ℝ, 0 ≤ H → H ≤ σ / √(σ * Qs α L A σ) →
+              P {a | ∃ z z' : ℂ, dist z x ≤ √(σ * Qs α L A σ) ∧
+                  dist z' (x + f * (σ : ℂ)) ≤ √(σ * Qs α L A σ) ∧
+                  (nearest (ω a) z).Subsingleton ∧ (nearest (ω a) z').Subsingleton ∧
+                  ∃ l, Connects E (ω a) (nearest (ω a) z) (nearest (ω a) z') l ∧
                     pathLength l ≤ Rate.T E (ω a) z z' + 1 ∧
                     ∃ y ∈ l, H * √(σ * Qs α L A σ) < |((starRingEnd ℂ) f * (y - x)).im|}
-                  ≤ ENNReal.ofReal (C * exp (-c * H ^ 2)) := by
+                ≤ ENNReal.ofReal (C * exp (-c * H ^ 2)) := by
   have hμ0 : 0 < μ := one_pos.trans_le hμ
   obtain ⟨C1, hC1, hfirst⟩ := exists_first_bound.{u} E hE α hα hα3 2 one_le_two
-  obtain ⟨K, Bl, cl, hK, hBl, hcl, hlin⟩ := Linear.exists_linear_bound
   obtain ⟨Ch, hCh, hhole⟩ := exists_hole.{u}
-  set R : ℝ := 4 * K + 4 with hR
+  set R : ℝ := 4 * μ + 4 with hR
   set D : ℝ := R + 2 with hD
   set M : ℝ := 2 * D + 2 * R + 4 with hM
   set Cg : ℝ := 3 * (D + R + 1) with hCg
@@ -103,8 +104,8 @@ theorem exists_tube (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
   have hκ0 : 0 < κ := lt_min (by positivity) one_pos
   have hκ1 : κ ≤ 1 := min_le_right _ _
   set H0 : ℝ := 28 * Cg + 2 with hH0
-  set c : ℝ := min (min (κ / 8) cl) (1 / Ch) with hc
-  have hc0 : 0 < c := lt_min (lt_min (by positivity) hcl) (by positivity)
+  set c : ℝ := min (min (κ / 8) (1 / (C1 * M))) (1 / Ch) with hc
+  have hc0 : 0 < c := lt_min (lt_min (by positivity) (by positivity)) (by positivity)
   set f0 : ℤ → ℝ := fun j => exp (-(κ / 4) * |(j : ℝ)|) with hf0
   have hf0s : Summable f0 := summable_exp_abs (by positivity)
   set Sf : ℝ := ∑' j, f0 j with hSf
@@ -113,11 +114,11 @@ theorem exists_tube (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
   have hG0 : 0 ≤ G := by
     have : 0 ≤ 1024 * R + 5 := by linarith
     positivity
-  set C : ℝ := exp (c * H0 ^ 2) + (2 + Bl + G) with hC
+  set C : ℝ := exp (c * H0 ^ 2) + (4 + G) with hC
   have hC0 : 0 < C := by positivity
   clear_value M Cg κ H0 c G C
   refine ⟨c, C, 3 * M, hc0, hC0, by linarith,
-    fun Ω _ P _ ω hω L A hS x f hf σ hσ hQσ hσL z z' hz hz' H hH hHW => ?_⟩
+    fun Ω _ P _ ω hω L A hS x f hf σ hσ hQσ hσL H hH hHW => ?_⟩
   have hL0 : 0 < L := one_pos.trans_le hS.one_le
   have hA0 : 0 < A := (rpow_pos_of_pos hL0 _).trans_le hS.rpow_le
   have hσ0 : (0 : ℝ) < σ := by linarith
@@ -359,7 +360,7 @@ theorem exists_tube (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     have h1 : exp (c * H0 ^ 2) * exp (-c * H ^ 2) ≤ C * exp (-c * H ^ 2) := by
       refine mul_le_mul_of_nonneg_right ?_ (exp_pos _).le
       rw [hC]
-      have : 0 ≤ 2 + Bl + G := by positivity
+      have : 0 ≤ 4 + G := by positivity
       linarith
     refine le_trans ?_ h1
     rw [← exp_add]
@@ -375,17 +376,19 @@ theorem exists_tube (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     refine h1.trans ?_
     rw [div_le_iff₀ (by positivity), pow_two]
     exact mul_le_mul_of_nonneg_left (le_mul_of_one_le_right hσ0.le hQ1) hσ0.le
-  obtain ⟨N, hNb, hN0, hNn⟩ := hhole Ω P ω hω z
+  obtain ⟨N, hNb, hN0, hNn⟩ := hhole Ω P ω hω x
   set Bad1 : Set Ω := {a | σ ≤ |N a|} with hBad1
-  set Bad2 : Set Ω := {a | K * (dist z z' + σ) < Rate.T E (ω a) z z'} with hBad2
+  set Bad2 : Set Ω := {a | σ ≤ |Z2 a|} with hBad2
   set th : ℤ → ℝ := fun j => (j : ℝ) ^ 2 * Q / (20 * Cg) with hth
   set Ev : ℤ → ℤ → Set Ω := fun i j => {a | ok i j ∧ H / 2 ≤ |(j : ℝ)| ∧
     (th j ≤ |Z1 a| ∨ th j ≤ |Z2 a| ∨ th j ≤ |Z3 a| ∨ th j ≤ |Z4 i j a| ∨ th j ≤ |Z5 i j a|)}
     with hEv
   -- the event is inside the union of the bad ones
-  have incl : ∀ᵐ a ∂P, a ∈ {a | ∃ l, Connects E (ω a) (nearest (ω a) z) (nearest (ω a) z') l ∧
-        pathLength l ≤ Rate.T E (ω a) z z' + 1 ∧
-        ∃ y ∈ l, H * W < |((starRingEnd ℂ) f * (y - x)).im|} →
+  have incl : ∀ᵐ a ∂P, a ∈ {a | ∃ z z' : ℂ, dist z x ≤ W ∧ dist z' (x + f * (σ : ℂ)) ≤ W ∧
+        (nearest (ω a) z).Subsingleton ∧ (nearest (ω a) z').Subsingleton ∧
+        ∃ l, Connects E (ω a) (nearest (ω a) z) (nearest (ω a) z') l ∧
+          pathLength l ≤ Rate.T E (ω a) z z' + 1 ∧
+          ∃ y ∈ l, H * W < |((starRingEnd ℂ) f * (y - x)).im|} →
       a ∈ Bad1 ∪ Bad2 ∪ ⋃ j : ℤ, ⋃ i ∈ Finset.Icc (-I j) (I j), Ev i j := by
     have allbox : ∀ᵐ a ∂P, ∀ i j, ok i j → ∀ β1 β2 : ℝ, |β1| ≤ len j / 2 → |β2| ≤ W / 2 →
         ∀ y : ℂ, y = x + f * ⟨i * len j + β1, j * W + β2⟩ → (nearest (ω a) y).Subsingleton →
@@ -399,17 +402,16 @@ theorem exists_tube (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
       by_cases h : ok i j
       · exact (hbox i j h).mono fun a ha _ => ha
       · exact ae_of_all _ fun a h' => (h h').elim
-    filter_upwards [allbox, b1, b2, b3, hNn, Rate.ae_nearest_unique hω z,
-      Rate.ae_nearest_unique hω z', Rate.ae_nearest_unique hω v0, Rate.ae_nearest_unique hω w0,
-      Rate.ae_triangle_sub hω hE] with a hb c1 c2 c3 hn nz nz' nv nw tri
-    rintro ⟨l, hl, hlT, y, hyl, hfar⟩
+    filter_upwards [allbox, b1, b2, b3, hNn, hω.ae_nearest, Rate.ae_nearest_unique hω v0,
+      Rate.ae_nearest_unique hω w0, Rate.ae_triangle_sub hω hE] with a hb c1 c2 c3 hn hne nv nw tri
+    rintro ⟨z, z', hz, hz', nz, nz', l, hl, hlT, y, hyl, hfar⟩
     by_cases h1 : a ∈ Bad1
     · exact Or.inl (Or.inl h1)
     by_cases h2 : a ∈ Bad2
     · exact Or.inl (Or.inr h2)
     refine Or.inr ?_
     have hNσ : N a < σ := (le_abs_self _).trans_lt (not_le.1 h1)
-    have hT : Rate.T E (ω a) z z' ≤ K * (dist z z' + σ) := not_lt.1 h2
+    have hZ2σ : |Z2 a| < σ := not_le.1 h2
     -- coordinates
     have hff : f * (starRingEnd ℂ) f = 1 := by
       rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hf]
@@ -424,22 +426,57 @@ theorem exists_tube (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     set h : ℝ := ((starRingEnd ℂ) f * (y - x)).im with hh
     have hyxy : y = x + f * ⟨t, h⟩ := by
       rw [ht, hh, Complex.eta, back]
-    have hxx' : dist z z' ≤ 2 * σ := by
+    have hcost2 : Rate.T E (ω a) z z' ≤ 3 * (μ * σ) := by
+      set zt : ℝ := ((starRingEnd ℂ) f * (z - x)).re with hzt
+      set zh : ℝ := ((starRingEnd ℂ) f * (z - x)).im with hzh
+      set zt' : ℝ := ((starRingEnd ℂ) f * (z' - x1)).re with hzt'
+      set zh' : ℝ := ((starRingEnd ℂ) f * (z' - x1)).im with hzh'
+      have ez : z = x + f * ⟨zt, zh⟩ := by rw [hzt, hzh, Complex.eta, back]
+      have ez' : z' = x1 + f * ⟨zt', zh'⟩ := by
+        rw [hzt', hzh', Complex.eta, ← mul_assoc, hff, one_mul, add_sub_cancel]
+      have bz : ‖(starRingEnd ℂ) f * (z - x)‖ ≤ W := (len_c z).le.trans hz
+      have bz' : ‖(starRingEnd ℂ) f * (z' - x1)‖ ≤ W := by
+        rw [norm_mul, Complex.norm_conj, hf, one_mul, ← dist_eq_norm]
+        exact hz'
+      have azt : |zt| ≤ W := (Complex.abs_re_le_norm _).trans bz
+      have azh : |zh| ≤ W := (Complex.abs_im_le_norm _).trans bz
+      have azt' : |zt'| ≤ W := (Complex.abs_re_le_norm _).trans bz'
+      have azh' : |zh'| ≤ W := (Complex.abs_im_le_norm _).trans bz'
+      have sm : ∀ {r : ℝ}, |r| ≤ W → |r| ≤ σ / 512 := fun hr => by linarith
+      have flat : ∀ Δt r : ℝ, |(0 : ℝ)| * |r| ≤ ‖(⟨Δt, 0⟩ : ℂ)‖ * (W / 2) := fun Δt r => by
+        rw [abs_zero, zero_mul]
+        positivity
+      have l2 := c2 zt zh zt' zh' (sm azt) azh (sm azt') azh' (flat _ _) (flat _ _) z z' ez (by
+          have e : (⟨σ + zt', 0 + zh'⟩ : ℂ) = (σ : ℂ) + ⟨zt', zh'⟩ := by
+            apply Complex.ext
+            · simp only [Complex.add_re, Complex.ofReal_re]
+            · simp only [Complex.add_im, Complex.ofReal_im]
+          rw [e]
+          conv_lhs => rw [ez']
+          rw [hx1]; ring) nz nz'
       have e : dist x x1 = σ := by
         rw [hx1, dist_eq_norm, sub_add_cancel_left, norm_neg, norm_mul, hf, one_mul,
           Complex.norm_real, norm_of_nonneg hσ0.le]
       have h3 := dist_triangle4 z x x1 z'
       rw [e, dist_comm x1 z'] at h3
+      have h4 := (abs_le.1 (l2.trans (le_abs_self _))).2
+      have h5 : cst E μ (ω a) z z' ≤ 3 * σ := by linarith
+      unfold cst at h5
+      rw [div_le_iff₀ hμ0] at h5
       linarith
     have hyx : dist y x ≤ R * σ := by
       obtain ⟨u, hu, hhead⟩ := hl.head
+      obtain ⟨u0, hu0⟩ := (hne x).1
       have h3 := dist_le_pathLength_of_mem l u y hhead hyl
-      have h4 := dist_triangle4 y u z x
-      rw [dist_comm y u, dist_comm u z] at h4
-      have h5 := hn u hu
-      have h6 := mul_le_mul_of_nonneg_left hxx' hK.le
-      have h7 : R * σ = 4 * (K * σ) + 4 * σ := by rw [hR]; ring
-      have h8 : 0 ≤ K * σ := mul_nonneg hK.le hσ0.le
+      have h4 := dist_triangle y u x
+      rw [dist_comm y u] at h4
+      have h5 := hn u0 hu0
+      have h6 := hu.2 u0 hu0.1
+      have h7 : dist z u0 ≤ W + N a := (dist_triangle z x u0).trans (add_le_add hz h5)
+      have h8 := dist_triangle u z x
+      rw [dist_comm u z] at h8
+      have h9 : R * σ = 3 * (μ * σ) + μ * σ + 4 * σ := by rw [hR]; ring
+      have h10 : σ ≤ μ * σ := le_mul_of_one_le_left hσ0.le hμ
       linarith
     have ht_le : |t| ≤ R * σ := (Complex.abs_re_le_norm _).trans ((len_c y).le.trans hyx)
     have hh_le : |h| ≤ R * σ := (Complex.abs_im_le_norm _).trans ((len_c y).le.trans hyx)
@@ -743,11 +780,23 @@ theorem exists_tube (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     have h3 := mul_le_mul h2 hHσ (sq_nonneg H) (by positivity)
     have e : 1 / Ch * σ = σ / Ch := by ring
     linarith
-  have P2 : P Bad2 ≤ ENNReal.ofReal (Bl * exp (-c * H ^ 2)) := by
-    refine (hlin Ω P ω hω E hE z z' σ (by linarith)).trans (ENNReal.ofReal_le_ofReal ?_)
-    refine mul_le_mul_of_nonneg_left (exp_le_exp.2 ?_) hBl.le
-    have h2 : c ≤ cl := by rw [hc]; exact (min_le_left _ _).trans (min_le_right _ _)
-    have h3 := mul_le_mul h2 hHσ (sq_nonneg H) hcl.le
+  have P2 : P Bad2 ≤ ENNReal.ofReal (2 * exp (-c * H ^ 2)) := by
+    have h1 := hZ2.tail σ
+    rw [← ofReal_measureReal (measure_ne_top P Bad2)]
+    refine ENNReal.ofReal_le_ofReal (h1.trans (mul_le_mul_of_nonneg_left (exp_le_exp.2 ?_)
+      two_pos.le))
+    have h2 : c ≤ 1 / (C1 * M) := by rw [hc]; exact (min_le_left _ _).trans (min_le_right _ _)
+    have h3 : H ^ 2 * Q ≤ σ := by
+      have h4 := pow_le_pow_left₀ hH hHW 2
+      rw [div_pow, hW2, le_div_iff₀ (by positivity)] at h4
+      refine le_of_mul_le_mul_right ?_ hσ0
+      exact le_trans (le_of_eq (by ring)) (h4.trans_eq (by ring))
+    have hCM : 0 < C1 * M := mul_pos hC1 (one_pos.trans_le hM1)
+    have h5 : c * H ^ 2 ≤ σ / (C1 * M * Q) := by
+      rw [le_div_iff₀ (mul_pos hCM hQ0)]
+      have h6 : c * (C1 * M) ≤ 1 := (le_div_iff₀ hCM).1 h2
+      have h7 := mul_le_mul h6 h3 (mul_nonneg (sq_nonneg H) hQ0.le) zero_le_one
+      exact le_trans (le_of_eq (by ring)) (h7.trans_eq (one_mul _))
     linarith
   have Ptail : ∀ (Z : Ω → ℝ), ExpBound P Z (C1 * M * Q) → ∀ j : ℤ,
       P {a | th j ≤ |Z a|} ≤ ENNReal.ofReal (2 * exp (-κ * (j : ℝ) ^ 2)) := by
@@ -877,8 +926,8 @@ theorem exists_tube (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
   rw [← ENNReal.ofReal_add (by positivity) (by positivity),
     ← ENNReal.ofReal_add (by positivity) (by positivity)]
   refine ENNReal.ofReal_le_ofReal ?_
-  have : 2 * exp (-c * H ^ 2) + Bl * exp (-c * H ^ 2) + G * exp (-c * H ^ 2)
-      = (2 + Bl + G) * exp (-c * H ^ 2) := by ring
+  have : 2 * exp (-c * H ^ 2) + 2 * exp (-c * H ^ 2) + G * exp (-c * H ^ 2)
+      = (4 + G) * exp (-c * H ^ 2) := by ring
   rw [this]
   refine mul_le_mul_of_nonneg_right ?_ e0.le
   rw [hC]
