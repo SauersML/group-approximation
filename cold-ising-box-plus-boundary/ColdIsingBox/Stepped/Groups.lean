@@ -26,14 +26,14 @@ open Walls Walls.Compose Groups
 open scoped Classical
 
 /-- The pieces near a cell are finitely many. -/
-theorem finite_near_pieces (u : Walls.Cell 2) : {p : Piece 2 | u ∈ near {p}}.Finite := by
-  have hbox : {x : Walls.Cell 2 | ∀ j, u j - 2 ≤ x j ∧ x j ≤ u j + 2}.Finite := by
-    refine (Fintype.piFinset fun j : Fin 2 ↦ Finset.Icc (u j - 2) (u j + 2)).finite_toSet.subset
+theorem finite_near_pieces {k : ℕ} (u : Walls.Cell k) : {p : Piece k | u ∈ near {p}}.Finite := by
+  have hbox : {x : Walls.Cell k | ∀ j, u j - 2 ≤ x j ∧ x j ≤ u j + 2}.Finite := by
+    refine (Fintype.piFinset fun j : Fin k ↦ Finset.Icc (u j - 2) (u j + 2)).finite_toSet.subset
       fun x hx ↦ ?_
     rw [Finset.mem_coe, Fintype.mem_piFinset]
     exact fun j ↦ Finset.mem_Icc.2 (hx j)
   refine ((hbox.image Piece.cell).union
-    ((hbox.prod (Set.finite_univ (α := Fin 2))).image fun y ↦ Piece.face y.1 y.2)).subset
+    ((hbox.prod (Set.finite_univ (α := Fin k))).image fun y ↦ Piece.face y.1 y.2)).subset
     fun p hp ↦ ?_
   obtain ⟨v, ⟨q, hq, hvq⟩, hvu⟩ := hp
   have e : q = p := hq
@@ -53,13 +53,13 @@ theorem finite_near_pieces (u : Walls.Cell 2) : {p : Piece 2 | u ∈ near {p}}.F
     omega
 
 /-- Over any configuration of columns, finitely many bad plaquettes are near a cell. -/
-theorem finite_plaqs {b : Walls.Cell 2 → Col} (hb : ∀ x, IsColumn (b x)) (u : Walls.Cell 2) :
+theorem finite_plaqs {k : ℕ} {b : Walls.Cell k → Col} (hb : ∀ x, IsColumn (b x)) (u : Walls.Cell k) :
     {q ∈ surface b | q.under ∈ bad b ∧ u ∈ near {q.under}}.Finite :=
   ((finite_near_pieces u).biUnion fun p _ ↦ finite_fiber hb p).subset fun _ hq ↦
     Set.mem_biUnion hq.2.2 ⟨hq.1, rfl⟩
 
 /-- A wall, finite or infinite, has plaquettes exactly near its bad pieces. -/
-theorem plaqs_ne_zero_of_column {b : Walls.Cell 2 → Col} (hb : ∀ x, IsColumn (b x)) {u : Walls.Cell 2} :
+theorem plaqs_ne_zero_of_column {k : ℕ} {b : Walls.Cell k → Col} (hb : ∀ x, IsColumn (b x)) {u : Walls.Cell k} :
     plaqs b u ≠ 0 ↔ u ∈ near (bad b) := by
   constructor
   · intro h

@@ -55,7 +55,7 @@ theorem mem_stdGroups (hk : 2 ≤ k) (hg : Tame g) :
   rw [Finset.mem_filter, Finset.mem_powerset]
   refine and_congr_left fun hG ↦ ⟨fun h hb ↦ h₀ (h hb), fun h b hb ↦ ?_⟩
   rcases Finset.mem_insert.1 (hG.subset hb) with e | hb'
-  · exact absurd (e ▸ hb) h
+  · exact (h (by rw [← e]; exact hb)).elim
   · exact hb'
 
 theorem stdGroups_subset (hG : G ∈ stdGroups g U) : G ⊆ walls g U := by
