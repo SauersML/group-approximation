@@ -211,7 +211,7 @@ theorem exists_uniform (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRul
     intro d hd
     have h1 : (d * W) ^ 2 ≤ M ^ 2 * (L * A) := by
       have := pow_le_pow_left₀ (abs_nonneg _) hd 2
-      rwa [sq_abs, mul_pow, hW2] at this
+      rwa [sq_abs, mul_pow M, hW2] at this
     have h2 : σ d ≤ L + M ^ 2 * A / 2 := by
       have h3 : 0 ≤ L + M ^ 2 * A / 2 := by positivity
       refine (pow_le_pow_iff_left₀ (hσ0 d).le h3 two_ne_zero).1 ?_
@@ -224,9 +224,7 @@ theorem exists_uniform (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRul
     set s : ℝ := dist (u0 i j.1) (v0 i j.2) with hs
     by_cases hsI : s ∈ Icc L (L + D2 * A)
     swap
-    · have : Pt' i j = ∅ := by
-        ext a; simp only [hPt', mem_setOf_eq, mem_empty_iff_false, iff_false, not_and]
-        exact fun h => absurd h hsI
+    · have : Pt' i j = ∅ := eq_empty_of_forall_notMem fun a ha => hsI ha.1
       rw [this, measure_empty]
       exact zero_le _
     set t : ℝ := s - L with ht
@@ -245,7 +243,6 @@ theorem exists_uniform (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRul
       have hB : MeasurableSet {y : ℝ | y / μ < s + A / 10} :=
         measurableSet_lt (measurable_id.div_const μ) measurable_const
       have := congrArg (fun ν : Measure ℝ => ν {y : ℝ | y / μ < s + A / 10}) (m1.trans m2.symm)
-      simp only at this
       rw [Measure.map_apply (Rate.measurable_T hω hE _ _) hB,
         Measure.map_apply (Rate.measurable_T hω hE _ _) hB] at this
       exact this
@@ -351,7 +348,7 @@ theorem exists_uniform (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRul
   change a ∈ Bad
   by_contra hcon
   -- the frame
-  have round : ∀ β : ℝ, |β| ≤ N * W → ∃ n : ℤ, n ∈ Finset.Icc (-(N + 1 : ℤ)) (N + 1) ∧
+  have rnd : ∀ β : ℝ, |β| ≤ N * W → ∃ n : ℤ, n ∈ Finset.Icc (-(N + 1 : ℤ)) (N + 1) ∧
       |β - n * W| ≤ W / 2 := by
     intro β hβ
     have h1 : |β / W| ≤ N := by
@@ -370,8 +367,8 @@ theorem exists_uniform (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRul
       rw [e, abs_mul, abs_of_pos hW0]
       have := mul_le_mul_of_nonneg_right (abs_sub_round (β / W)) hW0.le
       linarith
-  obtain ⟨n, hn, hnβ⟩ := round β1 hβ1
-  obtain ⟨n', hn', hnβ'⟩ := round β2 hβ2
+  obtain ⟨n, hn, hnβ⟩ := rnd β1 hβ1
+  obtain ⟨n', hn', hnβ'⟩ := rnd β2 hβ2
   set d : ℤ := n' - n with hd
   have hdm := hdW n n' hn hn'
   rw [← hd] at hdm
@@ -519,7 +516,8 @@ theorem exists_uniform (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRul
     · rw [hend, ev, dist_eq_norm, add_sub_cancel_left, norm_mul, hfn, one_mul]
       have h1 : ‖(⟨a2, b2⟩ : ℂ)‖ = ‖(⟨α2, β2 - n' * W⟩ : ℂ)‖ := by
         have := congrArg norm hz2
-        rwa [norm_mul, norm_mul, hfn, he, one_mul, one_mul] at this
+        rw [norm_mul, hfn, one_mul, norm_mul, he, one_mul] at this
+        exact this
       rw [h1]
       refine (Complex.norm_le_abs_re_add_abs_im _).trans ?_
       change |α2| + |β2 - n' * W| ≤ W
