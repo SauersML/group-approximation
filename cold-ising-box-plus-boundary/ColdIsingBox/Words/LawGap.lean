@@ -332,7 +332,7 @@ theorem sum_clipped_untypical :
 
 /-- On the typical set the numbers are as they should be. -/
 theorem typical_bounds {n : A → Fin (K.T + 1)} (hn : n ∈ K.typical) :
-    0 ≤ K.k₁ n ∧ K.k₁ n ≤ K.k₂ n ∧ |K.k₃ n| ≤ K.k₂ n ∧ 100 * K.k₂ n ≤ K.T := by
+    0 ≤ K.k₁ n ∧ K.k₁ n ≤ K.k₂ n ∧ |K.k₃ n| ≤ (K.T : ℤ) / 100 ∧ 100 * K.k₂ n ≤ K.T := by
   have hs : K.size n ≤ K.M := by simpa [typical] using hn
   have h2 : K.k₂ n ≤ 2 * (K.size n : ℤ) := by
     unfold k₂ size
@@ -344,9 +344,17 @@ theorem typical_bounds {n : A → Fin (K.T + 1)} (hn : n ∈ K.typical) :
   refine ⟨sum_nonneg fun a _ ↦ Int.natCast_nonneg _, sum_le_sum fun a _ ↦ ?_, ?_, ?_⟩
   · have : (1 : ℤ) ≤ K.t a := by exact_mod_cast h.t_pos a
     nlinarith [Int.natCast_nonneg (n a : ℕ)]
-  · refine le_trans (abs_sum_le_sum_abs _ _) (sum_le_sum fun a _ ↦ ?_)
-    rw [abs_mul, Nat.abs_cast]
-    exact mul_le_mul_of_nonneg_left (h.s_le a) (Int.natCast_nonneg _)
+  · have h3 : |K.k₃ n| ≤ 2 * (K.size n : ℤ) := by
+      unfold k₃ size
+      push_cast
+      rw [mul_sum]
+      refine le_trans (abs_sum_le_sum_abs _ _) (sum_le_sum fun a _ ↦ ?_)
+      rw [abs_mul, Nat.abs_cast]
+      have s : |K.s a| ≤ 2 * (K.w a : ℤ) := by
+        linarith [h.s_le a, Int.natCast_nonneg (K.t a)]
+      exact (mul_le_mul_of_nonneg_left s (Int.natCast_nonneg _)).trans_eq (by ring)
+    have : 200 * K.M ≤ K.T := Nat.mul_div_le _ _
+    omega
   · have : 200 * K.M ≤ K.T := Nat.mul_div_le _ _
     omega
 

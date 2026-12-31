@@ -67,9 +67,9 @@ def bsize (b : List (Bool ⊕ τ)) : ℕ := (b.map S.size1).sum
 def bdisp (b : List (Bool ⊕ τ)) : ℤ := (b.map S.disp1).sum
 
 /-- A defect: an irreducible block of at least two strips, of size at most `l`, whose
-displacement fits its duration. -/
+displacement has the parity of its duration. -/
 def IsDefect (r l : ℕ) (b : List (Bool ⊕ τ)) : Prop :=
-  Irreducible Simple r b ∧ 1 < b.length ∧ S.bsize b ≤ l ∧ |S.bdisp b| ≤ (b.length : ℤ) ∧
+  Irreducible Simple r b ∧ 1 < b.length ∧ S.bsize b ≤ l ∧
     Even ((b.length : ℤ) + S.bdisp b)
 
 open scoped Classical in
@@ -85,6 +85,7 @@ abbrev Letter (r l : ℕ) := ↥(S.alphabet r l)
 structure Good : Prop where
   q_pos : ∀ t, 0 < S.q t
   sz_pos : ∀ t, 1 ≤ S.sz t
+  d_le : ∀ t, |S.d t| ≤ S.sz t
 
 variable {S}
 
@@ -99,6 +100,19 @@ theorem length_le_bsize (h : S.Good) (b : List (Bool ⊕ τ)) : b.length ≤ S.b
       · exact h.sz_pos t
     rw [e, List.length_cons]
     omega
+
+theorem abs_bdisp_le (h : S.Good) (b : List (Bool ⊕ τ)) : |S.bdisp b| ≤ (S.bsize b : ℤ) := by
+  induction b with
+  | nil => simp [bdisp, bsize]
+  | cons x b ih =>
+    have e : S.bsize (x :: b) = S.size1 x + S.bsize b := by simp [bsize]
+    have f : S.bdisp (x :: b) = S.disp1 x + S.bdisp b := by simp [bdisp]
+    have one : |S.disp1 x| ≤ (S.size1 x : ℤ) := by
+      rcases x with c | t
+      · cases c <;> simp [disp1, size1]
+      · exact h.d_le t
+    rw [e, f, Nat.cast_add]
+    exact (abs_add_le _ _).trans (add_le_add one ih)
 
 theorem mem_alphabet (h : S.Good) {r l : ℕ} {b : List (Bool ⊕ τ)} :
     b ∈ S.alphabet r l ↔ S.IsDefect r l b := by
@@ -513,8 +527,8 @@ theorem good (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} {β c : ℝ} (β0
     { p_pos := fun b ↦ mul_pos (W_pos h _) (pow_pos (lam_spec h r l).1 _)
       t_pos := len
       t_le := fun b ↦ ?_
-      s_le := fun b ↦ (d b).2.2.2.1
-      even_ts := fun b ↦ (d b).2.2.2.2
+      s_le := fun b ↦ ?_
+      even_ts := fun b ↦ (d b).2.2.2
       w_pos := fun b ↦ (len b).trans (length_le_bsize h _)
       w_le := fun b ↦ (d b).2.2.1
       even_TY := even_TY
@@ -525,6 +539,10 @@ theorem good (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} {β c : ℝ} (β0
       small := ?_ }
   · have := length_le_bsize h b.1
     show b.1.length ≤ 2 * S.bsize b.1
+    omega
+  · have a := abs_bdisp_le h b.1
+    have c := length_le_bsize h b.1
+    show |S.bdisp b.1| + (b.1.length : ℤ) ≤ 2 * (S.bsize b.1 : ℤ)
     omega
   exact small_tail h β0 hq hc hβ
 
@@ -590,8 +608,8 @@ theorem isDefect_flipS {r l : ℕ} {φ : τ → τ} (sz : ∀ t, S.sz (φ t) = S
   have simp_f : ∀ x : Bool ⊕ τ, Simple (flipS φ x) ↔ Simple x := by
     intro x
     rcases x with c | t <;> simp [flipS, Simple]
-  obtain ⟨i, long, small, fit, even⟩ := hb
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩
+  obtain ⟨i, long, small, even⟩ := hb
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_⟩
   · exact fun e ↦ i.ne (List.map_eq_nil_iff.1 e)
   · exact (renewal_map simp_f _ _).2 i.left
   · rw [List.length_map]
@@ -601,7 +619,6 @@ theorem isDefect_flipS {r l : ℕ} {φ : τ → τ} (sz : ∀ t, S.sz (φ t) = S
     exact i.inside j j0 j1 ((renewal_map simp_f _ _).1 c)
   · rwa [List.length_map]
   · rwa [bsize_flipS sz]
-  · rwa [List.length_map, bdisp_flipS dp, abs_neg]
   · rw [List.length_map, bdisp_flipS dp]
     obtain ⟨m, hm⟩ := even
     exact ⟨m - S.bdisp b, by omega⟩

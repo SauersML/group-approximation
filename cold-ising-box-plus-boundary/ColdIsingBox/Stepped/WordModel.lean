@@ -142,7 +142,7 @@ noncomputable def wordBound (K : Kinds A) (κ : ℕ) (ρ : List (Bool ⊕ A) →
             else condLaw (K.trueLaw ρ) K.quietSet y) * (g x.1 - g y.1) ^ 2)
       + 6 * (K.B10 * Real.exp (2 * (C0 + 30 * ε * K.l₁)))
         * (2 * Real.exp (4 * (C0 + 30 * ε * K.l₁)) *
-            (2000 * (K.T : ℝ) ^ 8 *
+            (2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l *
                 K.wordEnergy (fun w ↦ if w ∈ K.full.filter K.Regular then g w else lo)
               + (4 * Real.exp (1 - K.T / 250)
                   + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000))) * (hi - lo) ^ 2)

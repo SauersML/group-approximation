@@ -13,7 +13,8 @@ public import ColdIsingBox.Words.Arrangements
 
 Lemma 5 of the paper on surfaces, `Kinds.variance_words_le`: the law of the words of duration `T`
 and displacement `Y` with quiet ends and small defects satisfies a weak Poincare inequality, with a
-polynomial constant and an exponentially small error, for the exchanges of adjacent letters and
+constant polynomial in `T` and exponential in the largest size `l` (which is of order `log L`), and
+an exponentially small error, for the exchanges of adjacent letters and
 the replacements of one defect by signs.
 -/
 
@@ -259,7 +260,7 @@ noncomputable def wordEnergy (K : Kinds A) (g : List (Bool ⊕ A) → ℝ) : ℝ
 theorem variance_words_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
     (h2 : (K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000) ≤ 1 / 2)
     (g : List (Bool ⊕ A) → ℝ) (lo hi : ℝ) (hg : ∀ x, lo ≤ g x ∧ g x ≤ hi) :
-    K.wordVar g ≤ 2000 * (K.T : ℝ) ^ 8 * K.wordEnergy g
+    K.wordVar g ≤ 2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l * K.wordEnergy g
       + (4 * Real.exp (1 - K.T / 250) + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000)))
         * (hi - lo) ^ 2 := by
   classical
@@ -371,10 +372,10 @@ theorem variance_words_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
     rw [mem_filter] at hn ⊢
     exact ⟨hn.2, by rw [up_same (lt_of_mem_typical h hn.1 a)]; omega⟩
   have good : ∑ n ∈ G, ∑ a with up n a ∈ G, K.law n * K.birth a n * (F' (up n a) - F' n) ^ 2 ≤
-      3 * ((K.T : ℝ) / 200 * W + Ea + K.T / 1000 * W) := by
+      3 * 200 ^ K.l * ((K.T : ℝ) / 200 * W + Ea + K.T / 1000 * W) := by
     have each : ∀ n ∈ G, ∀ a, up n a ∈ G →
         K.law n * K.birth a n * (F' (up n a) - F' n) ^ 2 ≤
-          3 * (K.law (up n a) * ((up n a a : ℕ) : ℝ) * K.V g (up n a)
+          3 * 200 ^ K.l * (K.law (up n a) * ((up n a a : ℕ) : ℝ) * K.V g (up n a)
             + K.law (up n a) * K.E g a (up n a)
             + K.law n * K.V g n * (K.T * K.p a * 4 ^ K.t a)) := by
       intro n hn a hu
@@ -394,7 +395,15 @@ theorem variance_words_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
         push_cast
         ring
       have npos : (0 : ℝ) < (n a : ℕ) + 1 := by positivity
-      refine (mul_le_mul_of_nonneg_left s m0).trans ?_
+      have s' : (K.F g (up n a) - K.F g n) ^ 2 ≤
+          3 * 200 ^ K.l * (K.V g (up n a) + K.E g a (up n a) / ((n a : ℕ) + 1) + B * K.V g n) := by
+        refine s.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+          (pow_le_pow_right₀ (by norm_num) (h.w_le a)) (by norm_num)) ?_)
+        refine add_nonneg (add_nonneg (V_nonneg g _) (div_nonneg (E_nonneg g a _) npos.le))
+          (mul_nonneg ?_ (V_nonneg g _))
+        rw [hB]
+        positivity
+      refine (mul_le_mul_of_nonneg_left s' m0).trans ?_
       have t3 : K.law n * K.birth a n * (B * K.V g n) ≤
           K.law n * K.V g n * (K.T * K.p a * 4 ^ K.t a) := by
         have := mul_le_mul_of_nonneg_left d (mul_nonneg (l0 n) (V_nonneg g n))
@@ -408,18 +417,18 @@ theorem variance_words_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
       have t1 : K.law n * K.birth a n * K.V g (up n a) =
           K.law (up n a) * ((up n a a : ℕ) : ℝ) * K.V g (up n a) := by
         rw [b, na]
-      calc K.law n * K.birth a n * (3 * (K.V g (up n a) + K.E g a (up n a) / ((n a : ℕ) + 1)
-              + B * K.V g n))
-          = 3 * (K.law n * K.birth a n * K.V g (up n a)
+      calc K.law n * K.birth a n * (3 * 200 ^ K.l * (K.V g (up n a)
+              + K.E g a (up n a) / ((n a : ℕ) + 1) + B * K.V g n))
+          = 3 * 200 ^ K.l * (K.law n * K.birth a n * K.V g (up n a)
               + K.law n * K.birth a n * (K.E g a (up n a) / ((n a : ℕ) + 1))
               + K.law n * K.birth a n * (B * K.V g n)) := by ring
         _ ≤ _ := by
             rw [t1, t2]
-            linarith
+            exact mul_le_mul_of_nonneg_left (add_le_add le_rfl t3) (by positivity)
     refine (sum_le_sum fun n hn ↦ sum_le_sum fun a ha ↦
       each n hn a (mem_filter.1 ha).2).trans ?_
     simp only [← mul_sum, sum_add_distrib]
-    refine mul_le_mul_of_nonneg_left (add_le_add (add_le_add ?_ ?_) ?_) (by norm_num)
+    refine mul_le_mul_of_nonneg_left (add_le_add (add_le_add ?_ ?_) ?_) (by positivity)
     · set q : A → (A → Fin (K.T + 1)) → ℝ := fun a m ↦ K.law m * ((m a : ℕ) : ℝ) * K.V g m with hq
       have q0 : ∀ a m, 0 ≤ q a m := fun a m ↦
         mul_nonneg (mul_nonneg (l0 m) (Nat.cast_nonneg _)) (V_nonneg g m)
@@ -524,7 +533,7 @@ theorem variance_words_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
     exact mem_range.2 (lt_of_lt_of_le (mem_range.1 (mem_filter.1 hia).1) (length_words_le h hx))
   have T7 : (1 : ℝ) ≤ (K.T : ℝ) ^ 7 := one_le_pow₀ T1
   have T8 : (K.T : ℝ) ^ 8 = K.T * (K.T : ℝ) ^ 7 := by ring
-  have final : W + 8 * (3 * ((K.T : ℝ) / 200 * W + Ea + K.T / 1000 * W)) ≤
+  have final0 : W + 8 * (3 * ((K.T : ℝ) / 200 * W + Ea + K.T / 1000 * W)) ≤
       2000 * (K.T : ℝ) ^ 8 * (S + R) := by
     have a1 : W + 8 * (3 * ((K.T : ℝ) / 200 * W + Ea + K.T / 1000 * W)) ≤
         2 * K.T * W + 24 * R := by
@@ -542,6 +551,12 @@ theorem variance_words_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
       refine mul_le_mul_of_nonneg_right ?_ R0
       have : (1 : ℝ) ≤ (K.T : ℝ) ^ 8 := one_le_pow₀ T1
       linarith
+    linarith
+  have M1 : (1 : ℝ) ≤ 200 ^ K.l := one_le_pow₀ (by norm_num)
+  have final : W + 8 * (3 * 200 ^ K.l * ((K.T : ℝ) / 200 * W + Ea + K.T / 1000 * W)) ≤
+      2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l * (S + R) := by
+    have m := mul_le_mul_of_nonneg_left final0 (zero_le_one.trans M1)
+    have w := mul_le_mul_of_nonneg_right M1 W0
     linarith
   rw [split, eSR]
   linarith

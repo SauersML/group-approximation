@@ -111,25 +111,27 @@ theorem length_le_wdur (w : List (Bool ⊕ A)) : w.length ≤ K.wdur w := by
     rw [e, List.length_cons]
     omega
 
-theorem abs_disp_le (x : Bool ⊕ A) : |K.disp x| ≤ (K.dur x : ℤ) ∧ Even ((K.dur x : ℤ) + K.disp x) := by
+theorem even_disp (x : Bool ⊕ A) : Even ((K.dur x : ℤ) + K.disp x) := by
   rcases x with b | a
   · cases b
-    · exact ⟨by simp [disp, dur], ⟨0, by simp [disp, dur]⟩⟩
-    · exact ⟨by simp [disp, dur], ⟨1, by simp [disp, dur]⟩⟩
-  · exact ⟨h.s_le a, h.even_ts a⟩
+    · exact ⟨0, by simp [disp, dur]⟩
+    · exact ⟨1, by simp [disp, dur]⟩
+  · exact h.even_ts a
 
-theorem abs_wdisp_le (w : List (Bool ⊕ A)) :
-    |K.wdisp w| ≤ (K.wdur w : ℤ) ∧ Even ((K.wdur w : ℤ) + K.wdisp w) := by
+theorem even_wdisp (w : List (Bool ⊕ A)) : Even ((K.wdur w : ℤ) + K.wdisp w) := by
   induction w with
   | nil => simp [wdur, wdisp]
   | cons a w ih =>
     have e : K.wdur (a :: w) = K.dur a + K.wdur w := by simp [wdur]
     have f : K.wdisp (a :: w) = K.disp a + K.wdisp w := by simp [wdisp]
-    obtain ⟨a1, a2⟩ := abs_disp_le h a
-    rw [e, f, Nat.cast_add]
-    refine ⟨(abs_add_le _ _).trans (add_le_add a1 ih.1), ?_⟩
-    rw [add_add_add_comm]
-    exact a2.add ih.2
+    rw [e, f, Nat.cast_add, add_add_add_comm]
+    exact (even_disp h a).add ih
+
+omit h [DecidableEq A] in
+/-- A slow word has `|disp| ≤ dur`. -/
+theorem abs_le_of_slow {v : List (Bool ⊕ A)} (hv : 4 * |K.wdisp v| ≤ 3 * (K.wdur v : ℤ)) :
+    |K.wdisp v| ≤ (K.wdur v : ℤ) := by
+  linarith [abs_nonneg (K.wdisp v)]
 
 theorem dur_le (x : Bool ⊕ A) : K.dur x ≤ 2 * K.l + 1 := by
   rcases x with b | a
@@ -396,29 +398,30 @@ omit h in
 def block (K : Kinds A) (v : List (Bool ⊕ A)) : Finset (List (Bool ⊕ A)) :=
   signWords (((K.wdur v : ℤ) + K.wdisp v) / 2).toNat (((K.wdur v : ℤ) - K.wdisp v) / 2).toNat
 
-theorem block_numbers (v : List (Bool ⊕ A)) :
+theorem block_numbers (v : List (Bool ⊕ A)) (hv : |K.wdisp v| ≤ (K.wdur v : ℤ)) :
     (((((K.wdur v : ℤ) + K.wdisp v) / 2).toNat : ℕ) : ℤ) =
         ((K.wdur v : ℤ) + K.wdisp v) / 2 ∧
       (((((K.wdur v : ℤ) - K.wdisp v) / 2).toNat : ℕ) : ℤ) =
         ((K.wdur v : ℤ) - K.wdisp v) / 2 ∧
       (((K.wdur v : ℤ) + K.wdisp v) / 2).toNat + (((K.wdur v : ℤ) - K.wdisp v) / 2).toNat =
         K.wdur v := by
-  obtain ⟨a, r, hr⟩ := abs_wdisp_le h v
-  have b := abs_le.1 a
+  obtain ⟨r, hr⟩ := even_wdisp h v
+  have b := abs_le.1 hv
   have e1 : (((((K.wdur v : ℤ) + K.wdisp v) / 2).toNat : ℕ) : ℤ) =
       ((K.wdur v : ℤ) + K.wdisp v) / 2 := Int.toNat_of_nonneg (by omega)
   have e2 : (((((K.wdur v : ℤ) - K.wdisp v) / 2).toNat : ℕ) : ℤ) =
       ((K.wdur v : ℤ) - K.wdisp v) / 2 := Int.toNat_of_nonneg (by omega)
   exact ⟨e1, e2, by omega⟩
 
-theorem block_spec {v w : List (Bool ⊕ A)} (hw : w ∈ K.block v) :
+theorem block_spec {v w : List (Bool ⊕ A)} (hv : |K.wdisp v| ≤ (K.wdur v : ℤ))
+    (hw : w ∈ K.block v) :
     K.wdur w = K.wdur v ∧ K.wdisp w = K.wdisp v ∧ K.wwt w = K.P ^ K.wdur v ∧
       w.length = K.wdur v ∧ ∀ x ∈ w, ∃ b, x = .inl b := by
-  obtain ⟨e1, e2, e3⟩ := block_numbers h v
+  obtain ⟨e1, e2, e3⟩ := block_numbers h v hv
   obtain ⟨a, b, c, d, e⟩ := signWords_spec (K := K) hw
   rw [e3] at a c d
   refine ⟨a, ?_, c, d, e⟩
-  obtain ⟨-, r, hr⟩ := abs_wdisp_le h v
+  obtain ⟨r, hr⟩ := even_wdisp h v
   rw [b, e1, e2]
   omega
 
@@ -525,12 +528,13 @@ theorem of_ker_ne_zero {x y : List (Bool ⊕ A)} (hk : K.ker x y ≠ 0) :
   simp
 
 /-- The new word has the same duration and displacement, and quiet ends. -/
-theorem mem_free_of_ker {x y : List (Bool ⊕ A)} (hx : x ∈ K.full) (hk : K.ker x y ≠ 0) :
+theorem mem_free_of_ker {x y : List (Bool ⊕ A)} (hx : x ∈ K.full) (hsl : K.Slow x)
+    (hk : K.ker x y ≠ 0) :
     y ∈ K.free := by
   obtain ⟨p, hp, rfl⟩ := of_ker_ne_zero hk
   obtain ⟨p1, p2⟩ := mem_product.1 hp
-  obtain ⟨d1, s1, -, n1, g1⟩ := block_spec h p1
-  obtain ⟨d2, s2, -, n2, g2⟩ := block_spec h p2
+  obtain ⟨d1, s1, -, n1, g1⟩ := block_spec h (abs_le_of_slow hsl.1) p1
+  obtain ⟨d2, s2, -, n2, g2⟩ := block_spec h (abs_le_of_slow hsl.2) p2
   obtain ⟨hd, hs⟩ := (mem_full h).1 hx
   obtain ⟨⟨a, -⟩, b, -⟩ := ends_spec h hd
   have x3 := pre_mid_suf (K := K) x
@@ -558,12 +562,12 @@ theorem mem_free_of_ker {x y : List (Bool ⊕ A)} (hx : x ∈ K.full) (hk : K.ke
     rw [len]
     omega
 
-theorem sum_ker {x : List (Bool ⊕ A)} (hx : x ∈ K.full) : ∑ y ∈ K.free, K.ker x y = 1 := by
+theorem sum_ker {x : List (Bool ⊕ A)} (hx : x ∈ K.full) (hsl : K.Slow x) : ∑ y ∈ K.free, K.ker x y = 1 := by
   have ne : (K.pairs x).Nonempty := (block_nonempty h _).product (block_nonempty h _)
   have c : ((K.pairs x).card : ℝ) ≠ 0 := by exact_mod_cast (card_pos.2 ne).ne'
   have maps : ∀ p ∈ K.pairs x, p.1 ++ K.mid x ++ p.2 ∈ K.free := by
     intro p hp
-    refine mem_free_of_ker h hx ?_
+    refine mem_free_of_ker h hx hsl ?_
     unfold ker
     refine div_ne_zero ?_ c
     rw [Ne, Nat.cast_eq_zero]
@@ -596,8 +600,9 @@ theorem sum_glue_le {y : List (Bool ⊕ A)} {τ₁ τ₂ : ℕ} (X : Finset (Lis
     intro x hx p hp e
     obtain ⟨-, -, t1, t2⟩ := hX x hx
     obtain ⟨p1, p2⟩ := mem_product.1 hp
-    have n1 : p.1.length = τ₁ := (block_spec h p1).2.2.2.1.trans t1
-    have n2 : p.2.length = τ₂ := (block_spec h p2).2.2.2.1.trans t2
+    have sl := (hX x hx).1
+    have n1 : p.1.length = τ₁ := (block_spec h (abs_le_of_slow sl.1) p1).2.2.2.1.trans t1
+    have n2 : p.2.length = τ₂ := (block_spec h (abs_le_of_slow sl.2) p2).2.2.2.1.trans t2
     have len : y.length = τ₁ + (K.mid x).length + τ₂ := by
       rw [← e, List.length_append, List.length_append, n1, n2]
     have a : y1 = p.1 := by
@@ -620,8 +625,8 @@ theorem sum_glue_le {y : List (Bool ⊕ A)} {τ₁ τ₂ : ℕ} (X : Finset (Lis
   obtain ⟨q1, q2⟩ := mem_product.1 hq
   rw [a1] at q1
   rw [a2] at q2
-  obtain ⟨d1, m1, w1, -, -⟩ := block_spec h q1
-  obtain ⟨d2, m2, w2, -, -⟩ := block_spec h q2
+  obtain ⟨d1, m1, w1, -, -⟩ := block_spec h (abs_le_of_slow s0.1) q1
+  obtain ⟨d2, m2, w2, -, -⟩ := block_spec h (abs_le_of_slow s0.2) q2
   rw [t10] at d1 w1
   rw [t20] at d2 w2
   set k1 := (((K.wdur y1 : ℤ) + K.wdisp y1) / 2).toNat with hk1
@@ -635,8 +640,8 @@ theorem sum_glue_le {y : List (Bool ⊕ A)} {τ₁ τ₂ : ℕ} (X : Finset (Lis
         (((K.wdur v : ℤ) - K.wdisp v) / 2).toNat ≤
           7 * (((K.wdur v : ℤ) + K.wdisp v) / 2).toNat := by
     intro v hv
-    obtain ⟨e1, e2, e3⟩ := block_numbers h v
-    obtain ⟨-, r, hr⟩ := abs_wdisp_le h v
+    obtain ⟨e1, e2, e3⟩ := block_numbers h v (abs_le_of_slow hv)
+    obtain ⟨r, hr⟩ := even_wdisp h v
     have l := le_abs_self (K.wdisp v)
     have l' := neg_le_abs (K.wdisp v)
     omega
@@ -646,8 +651,10 @@ theorem sum_glue_le {y : List (Bool ⊕ A)} {τ₁ τ₂ : ℕ} (X : Finset (Lis
   have slow2 : 4 * |K.wdisp y2| ≤ 3 * (K.wdur y2 : ℤ) := by
     rw [m2, d2, ← t20]
     exact s0.2
-  have n1 : k1 + j1 = τ₁ := (block_numbers h y1).2.2.trans d1
-  have n2 : k2 + j2 = τ₂ := (block_numbers h y2).2.2.trans d2
+  have v1 := abs_le_of_slow slow1
+  have v2 := abs_le_of_slow slow2
+  have n1 : k1 + j1 = τ₁ := (block_numbers h y1 v1).2.2.trans d1
+  have n2 : k2 + j2 = τ₂ := (block_numbers h y2 v2).2.2.trans d2
   -- the words which may be the ends of the old word
   set V := X.image K.pre with hV
   set W := X.image K.suf with hW
@@ -656,15 +663,14 @@ theorem sum_glue_le {y : List (Bool ⊕ A)} {τ₁ τ₂ : ℕ} (X : Finset (Lis
     have key := sum_weight_le_binomial h (bal y1 slow1).1 (bal y1 slow1).2 V (fun v hv ↦ by
       obtain ⟨x, hx, rfl⟩ := mem_image.1 hv
       obtain ⟨p, hp, e⟩ := data x hx
-      have b := block_spec h (mem_product.1 hp).1
       rw [(hX x hx).2.2.1]
       exact n1.symm) (fun v hv ↦ by
       obtain ⟨x, hx, rfl⟩ := mem_image.1 hv
       obtain ⟨p, hp, e⟩ := data x hx
-      have b := block_spec h (mem_product.1 hp).1
+      have b := block_spec h (abs_le_of_slow (hX x hx).1.1) (mem_product.1 hp).1
       rw [← b.2.1, (parts x hx p hp e).1]
-      obtain ⟨e1, e2, -⟩ := block_numbers h y1
-      obtain ⟨-, r, hr⟩ := abs_wdisp_le h y1
+      obtain ⟨e1, e2, -⟩ := block_numbers h y1 v1
+      obtain ⟨r, hr⟩ := even_wdisp h y1
       omega)
     rw [n1] at key
     exact key
@@ -676,10 +682,10 @@ theorem sum_glue_le {y : List (Bool ⊕ A)} {τ₁ τ₂ : ℕ} (X : Finset (Lis
       exact n2.symm) (fun v hv ↦ by
       obtain ⟨x, hx, rfl⟩ := mem_image.1 hv
       obtain ⟨p, hp, e⟩ := data x hx
-      have b := block_spec h (mem_product.1 hp).2
+      have b := block_spec h (abs_le_of_slow (hX x hx).1.2) (mem_product.1 hp).2
       rw [← b.2.1, (parts x hx p hp e).2.2]
-      obtain ⟨e1, e2, -⟩ := block_numbers h y2
-      obtain ⟨-, r, hr⟩ := abs_wdisp_le h y2
+      obtain ⟨e1, e2, -⟩ := block_numbers h y2 v2
+      obtain ⟨r, hr⟩ := even_wdisp h y2
       omega)
     rw [n2] at key
     exact key
@@ -703,11 +709,11 @@ theorem sum_glue_le {y : List (Bool ⊕ A)} {τ₁ τ₂ : ℕ} (X : Finset (Lis
     obtain ⟨p1, p2⟩ := mem_product.1 hp
     have card : ((K.pairs x).card : ℝ) = N := by
       have u1 : K.block (K.pre x) = K.block y1 := by
-        have b := block_spec h p1
+        have b := block_spec h (abs_le_of_slow (hX x hx).1.1) p1
         unfold block
         rw [← b.1, ← b.2.1, b1]
       have u2 : K.block (K.suf x) = K.block y2 := by
-        have b := block_spec h p2
+        have b := block_spec h (abs_le_of_slow (hX x hx).1.2) p2
         unfold block
         rw [← b.1, ← b.2.1, b3]
       unfold pairs
@@ -855,7 +861,7 @@ theorem variance_true_le {ρ : List (Bool ⊕ A) → ℝ} (ρ0 : ∀ x ∈ K.ful
           (g x.1 - g y.1) ^ 2)
       + 2 * (K.B10 * Real.exp b + 1 / ∑ y ∈ K.quietSet, K.trueLaw ρ y)
         * (2 * Real.exp (2 * b) *
-            (2000 * (K.T : ℝ) ^ 8 * K.wordEnergy (fun w ↦ if w ∈ G then g w else lo)
+            (2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l * K.wordEnergy (fun w ↦ if w ∈ G then g w else lo)
               + (4 * Real.exp (1 - K.T / 250)
                   + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000))) * (hi - lo) ^ 2)
           + (∑ x : ↥K.full with x.1 ∉ G, condLaw (K.trueLaw ρ) K.quietSet x) * (hi - lo) ^ 2) := by
@@ -935,16 +941,16 @@ theorem variance_true_le {ρ : List (Bool ⊕ A) → ℝ} (ρ0 : ∀ x ∈ K.ful
         split_ifs with d
         · rfl
         · by_contra e
-          exact d (mem_free_of_ker h x.2 e)
-      rw [sum_congr rfl fun y _ ↦ a y, sum_full_free h fun w ↦ K.ker x.1 w, sum_ker h x.2]
+          exact d (mem_free_of_ker h x.2 (hslow _ c) e)
+      rw [sum_congr rfl fun y _ ↦ a y, sum_full_free h fun w ↦ K.ker x.1 w, sum_ker h x.2 (hslow _ c)]
     · exact νP.sum_eq_one
   have MQ : ∀ x y, y ∉ Q → M x y = 0 := by
     intro x y hy
     rw [hM]
     dsimp only
-    split_ifs
+    split_ifs with c
     · by_contra e
-      exact hy ((mem_quietSet h).2 (mem_free_of_ker h x.2 e))
+      exact hy ((mem_quietSet h).2 (mem_free_of_ker h x.2 (hslow _ c) e))
     · exact if_neg hy
   have B0 : 0 ≤ K.B10 := by
     unfold B10
@@ -1083,7 +1089,7 @@ theorem variance_true_le {ρ : List (Bool ⊕ A) → ℝ} (ρ0 : ∀ x ∈ K.ful
       · exact νP.nonneg x
   have step3 : variance (condLaw π Q) f ≤
       2 * Real.exp (2 * b) *
-          (2000 * (K.T : ℝ) ^ 8 * K.wordEnergy gc
+          (2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l * K.wordEnergy gc
             + (4 * Real.exp (1 - K.T / 250)
                 + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000))) * (hi - lo) ^ 2)
         + (∑ x : ↥K.full with x.1 ∉ G, condLaw π Q x) * (hi - lo) ^ 2 := by

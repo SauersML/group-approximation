@@ -540,13 +540,11 @@ theorem sum_fast_tilt_le {η : ℝ} (η0 : 0 ≤ η) (η1 : η ≤ 1 / 1500) {τ
       field_simp
     have defects : ∑ a : A, q (.inr a) ≤ 1 / 1000 := by
       refine sum_p_exp_le h (c := fun a ↦ η * K.w a + u * K.s a - l * K.t a) fun a ↦ ?_
-      have s : |(K.s a : ℝ)| ≤ (K.t a : ℝ) := by exact_mod_cast h.s_le a
-      have t : (K.t a : ℝ) ≤ 2 * (K.w a : ℝ) := by exact_mod_cast h.t_le a
+      have s : |(K.s a : ℝ)| + (K.t a : ℝ) ≤ 2 * (K.w a : ℝ) := by exact_mod_cast h.s_le a
       have t0 : (0 : ℝ) ≤ (K.t a : ℝ) := Nat.cast_nonneg _
-      have us : u * (K.s a : ℝ) ≤ (K.t a : ℝ) := by
+      have us : u * (K.s a : ℝ) ≤ |(K.s a : ℝ)| := by
         refine (le_abs_self _).trans ?_
         rw [abs_mul, hu, one_mul]
-        exact s
       have lt := mul_le_mul_of_nonneg_right low t0
       have w0 : (0 : ℝ) ≤ (K.w a : ℝ) := Nat.cast_nonneg _
       have ew := mul_le_mul_of_nonneg_right (show η ≤ 1 by linarith) w0

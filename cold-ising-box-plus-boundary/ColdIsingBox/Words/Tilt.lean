@@ -236,13 +236,12 @@ theorem sum_tilt_le {u : ℝ} (hu : |u| ≤ 1) :
     refine le_trans (sum_le_sum fun a _ ↦ ?_) h.small
     refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (h.p_pos a).le
     simp only [disp, dur]
-    have s : |(K.s a : ℝ)| ≤ (K.t a : ℝ) := by exact_mod_cast h.s_le a
-    have t : (K.t a : ℝ) ≤ 2 * (K.w a : ℝ) := by exact_mod_cast h.t_le a
+    have s : |(K.s a : ℝ)| + (K.t a : ℝ) ≤ 2 * (K.w a : ℝ) := by exact_mod_cast h.s_le a
     have t0 : (0 : ℝ) ≤ (K.t a : ℝ) := Nat.cast_nonneg _
-    have us : u * (K.s a : ℝ) ≤ (K.t a : ℝ) := by
+    have us : u * (K.s a : ℝ) ≤ |(K.s a : ℝ)| := by
       refine (le_abs_self _).trans ?_
       rw [abs_mul]
-      exact (mul_le_mul hu s (abs_nonneg _) zero_le_one).trans_eq (one_mul _)
+      exact (mul_le_mul_of_nonneg_right hu (abs_nonneg _)).trans_eq (one_mul _)
     have lt := mul_le_mul_of_nonneg_right low t0
     have w0 : (0 : ℝ) ≤ (K.w a : ℝ) := Nat.cast_nonneg _
     linarith

@@ -62,7 +62,8 @@ structure Good : Prop where
   p_pos : ∀ a, 0 < K.p a
   t_pos : ∀ a, 1 ≤ K.t a
   t_le : ∀ a, K.t a ≤ 2 * K.w a
-  s_le : ∀ a, |K.s a| ≤ K.t a
+  /-- `|(t ± s) / 2| ≤ w` -/
+  s_le : ∀ a, |K.s a| + K.t a ≤ 2 * K.w a
   even_ts : ∀ a, Even ((K.t a : ℤ) + K.s a)
   w_pos : ∀ a, 1 ≤ K.w a
   w_le : ∀ a, K.w a ≤ K.l
@@ -185,16 +186,17 @@ theorem abs_G_second (x j k : ℤ) :
 
 /-- The first differences of the potential. -/
 theorem abs_pot_sub (a : A) (x₁ x₂ x₃ : ℤ) (hx : Even (x₂ + x₃)) :
-    |K.pot (x₁ + 1) (x₂ + K.t a) (x₃ + K.s a) - K.pot x₁ x₂ x₃ - Real.log K.T| ≤ 12 * K.t a := by
+    |K.pot (x₁ + 1) (x₂ + K.t a) (x₃ + K.s a) - K.pot x₁ x₂ x₃ - Real.log K.T| ≤ 24 * K.w a := by
   have ht := h.t_pos a
-  have hs := abs_le.1 (h.s_le a)
+  have hs := abs_le.1 (show |K.s a| ≤ 2 * K.w a - K.t a by linarith [h.s_le a])
+  have htw := h.t_le a
   obtain ⟨j, hj⟩ := h.even_ts a
   obtain ⟨i, hi⟩ := h.even_TY
   obtain ⟨r, hr⟩ := hx
   set hu : ℤ := j with hhu
   set hv : ℤ := K.t a - j with hhv
-  have hu0 : 0 ≤ hu := by omega
-  have hv0 : 0 ≤ hv := by omega
+  have huw : |hu| ≤ (K.w a : ℤ) := abs_le.2 (by omega)
+  have hvw : |hv| ≤ (K.w a : ℤ) := abs_le.2 (by omega)
   have eu : (K.T + K.Y - (x₂ + K.t a) - (x₃ + K.s a)) / 2 =
       (K.T + K.Y - x₂ - x₃) / 2 + -hu := by omega
   have ev : (K.T - K.Y - (x₂ + K.t a) + (x₃ + K.s a)) / 2 =
@@ -209,8 +211,9 @@ theorem abs_pot_sub (a : A) (x₁ x₂ x₃ : ℤ) (hx : Even (x₂ + x₃)) :
   have b4 := abs_G_sub h ((K.T + K.Y - x₂ - x₃) / 2) (-hu)
   have b5 := abs_G_sub h ((K.T - K.Y - x₂ + x₃) / 2) (-hv)
   have htR : (1 : ℝ) ≤ K.t a := by exact_mod_cast ht
-  have huR : (0 : ℝ) ≤ (hu : ℝ) := by exact_mod_cast hu0
-  have hvR : (0 : ℝ) ≤ (hv : ℝ) := by exact_mod_cast hv0
+  have huR : |(hu : ℝ)| ≤ (K.w a : ℝ) := by exact_mod_cast huw
+  have hvR : |(hv : ℝ)| ≤ (K.w a : ℝ) := by exact_mod_cast hvw
+  have htwR : (K.t a : ℝ) ≤ 2 * (K.w a : ℝ) := by exact_mod_cast htw
   have huv : (hu : ℝ) + hv = K.t a := by
     have : hu + hv = K.t a := by omega
     exact_mod_cast this
@@ -221,16 +224,16 @@ theorem abs_pot_sub (a : A) (x₁ x₂ x₃ : ℤ) (hx : Even (x₂ + x₃)) :
   have c2 : |((-K.t a : ℤ) : ℝ)| = K.t a := by
     push_cast
     rw [abs_neg, Nat.abs_cast]
-  have c4 : |((-hu : ℤ) : ℝ)| = hu := by
+  have c4 : |((-hu : ℤ) : ℝ)| ≤ (K.w a : ℝ) := by
     push_cast
-    rw [abs_neg, abs_of_nonneg huR]
-  have c5 : |((-hv : ℤ) : ℝ)| = hv := by
+    rwa [abs_neg]
+  have c5 : |((-hv : ℤ) : ℝ)| ≤ (K.w a : ℝ) := by
     push_cast
-    rw [abs_neg, abs_of_nonneg hvR]
+    rwa [abs_neg]
   rw [c1] at b1
   rw [c2] at b2 b3
-  rw [c4] at b4
-  rw [c5] at b5
+  replace b4 := b4.trans (mul_le_mul_of_nonneg_right c4 zero_le_two)
+  replace b5 := b5.trans (mul_le_mul_of_nonneg_right c5 zero_le_two)
   have hP := P_bounds h
   have hlog : -Real.log K.P ≤ 2 ∧ Real.log K.P ≤ 0 := by
     have hPpos := P_pos h
@@ -264,18 +267,20 @@ theorem abs_pot_second (a b : A) (x₁ x₂ x₃ : ℤ) (hx : Even (x₂ + x₃)
       ≤ 100 * K.w a * K.w b / K.T := by
   have ht := h.t_pos a
   have ht' := h.t_pos b
-  have hs := abs_le.1 (h.s_le a)
-  have hs' := abs_le.1 (h.s_le b)
+  have hs := abs_le.1 (show |K.s a| ≤ 2 * K.w a - K.t a by linarith [h.s_le a])
+  have hs' := abs_le.1 (show |K.s b| ≤ 2 * K.w b - K.t b by linarith [h.s_le b])
+  have htw := h.t_le a
+  have htw' := h.t_le b
   obtain ⟨j, hj⟩ := h.even_ts a
   obtain ⟨j', hj'⟩ := h.even_ts b
   obtain ⟨i, hi⟩ := h.even_TY
   obtain ⟨r, hr⟩ := hx
   set ha : ℤ := K.t a - j with hha
   set hb : ℤ := K.t b - j' with hhb
-  have j0 : 0 ≤ j := by omega
-  have j0' : 0 ≤ j' := by omega
-  have a0 : 0 ≤ ha := by omega
-  have b0 : 0 ≤ hb := by omega
+  have jw : |j| ≤ (K.w a : ℤ) := abs_le.2 (by omega)
+  have jw' : |j'| ≤ (K.w b : ℤ) := abs_le.2 (by omega)
+  have aw : |ha| ≤ (K.w a : ℤ) := abs_le.2 (by omega)
+  have bw : |hb| ≤ (K.w b : ℤ) := abs_le.2 (by omega)
   set u : ℤ := (K.T + K.Y - x₂ - x₃) / 2 with hu
   set v : ℤ := (K.T - K.Y - x₂ + x₃) / 2 with hv
   have eu1 : (K.T + K.Y - (x₂ + K.t b + K.t a) - (x₃ + K.s b + K.s a)) / 2 = u + -j' + -j := by
@@ -318,18 +323,18 @@ theorem abs_pot_second (a b : A) (x₁ x₂ x₃ : ℤ) (hx : Even (x₂ + x₃)
     intro n
     push_cast
     rw [abs_neg, Nat.abs_cast]
-  have n3 : ∀ (i : ℤ) (n : ℕ), 0 ≤ i → i ≤ n → |((-i : ℤ) : ℝ)| ≤ n := by
-    intro i n hi hin
-    have h1 : (0 : ℝ) ≤ i := by exact_mod_cast hi
-    have h2 : (i : ℝ) ≤ n := by exact_mod_cast hin
+  have n3 : ∀ (i : ℤ) (n : ℕ), |i| ≤ n → |((-i : ℤ) : ℝ)| ≤ n := by
+    intro i n hi
+    have h1 : |(i : ℝ)| ≤ n := by exact_mod_cast hi
     push_cast
-    rwa [abs_neg, abs_of_nonneg h1]
+    rwa [abs_neg]
   have b1 := bound y (1 - K.t a) (1 - K.t b) _ _ (n1 _ ht) (n1 _ ht')
   have b2 := bound z (-K.t a) (-K.t b) _ _ (n2 _) (n2 _)
   have b3 := bound m (-K.t a) (-K.t b) _ _ (n2 _) (n2 _)
-  have b4 := bound u (-j) (-j') (K.t a) (K.t b) (n3 _ _ j0 (by omega)) (n3 _ _ j0' (by omega))
-  have b5 := bound v (-ha) (-hb) (K.t a) (K.t b) (n3 _ _ a0 (by omega)) (n3 _ _ b0 (by omega))
-  have main : (K.t b : ℝ) * (K.t a * c) * 5 ≤ 100 * K.w a * K.w b / K.T := by
+  have b4 := bound u (-j) (-j') (K.w a) (K.w b) (n3 _ _ jw) (n3 _ _ jw')
+  have b5 := bound v (-ha) (-hb) (K.w a) (K.w b) (n3 _ _ aw) (n3 _ _ bw)
+  have main : (K.t b : ℝ) * (K.t a * c) * 3 + (K.w b : ℝ) * (K.w a * c) * 2 ≤
+      100 * K.w a * K.w b / K.T := by
     have hT := h.T_large
     have hTpos : (0 : ℝ) < K.T := by exact_mod_cast (show 0 < K.T by omega)
     have hc5 : c ≤ 5 / K.T := by
@@ -339,8 +344,15 @@ theorem abs_pot_second (a b : A) (x₁ x₂ x₃ : ℤ) (hx : Even (x₂ + x₃)
     have w2 : (K.t b : ℝ) ≤ 2 * K.w b := by exact_mod_cast h.t_le b
     have : (K.t b : ℝ) * (K.t a * c) ≤ (2 * K.w b) * ((2 * K.w a) * (5 / K.T)) :=
       mul_le_mul w2 (mul_le_mul w1 hc5 c0 (by positivity)) (by positivity) (by positivity)
-    calc (K.t b : ℝ) * (K.t a * c) * 5
-        ≤ (2 * K.w b) * ((2 * K.w a) * (5 / K.T)) * 5 := by linarith
+    have this' : (K.w b : ℝ) * (K.w a * c) ≤ K.w b * (K.w a * (5 / K.T)) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hc5 (Nat.cast_nonneg _))
+        (Nat.cast_nonneg _)
+    have nn : (0 : ℝ) ≤ K.w a * K.w b / K.T := by positivity
+    calc (K.t b : ℝ) * (K.t a * c) * 3 + (K.w b : ℝ) * (K.w a * c) * 2
+        ≤ (2 * K.w b) * ((2 * K.w a) * (5 / K.T)) * 3 + K.w b * (K.w a * (5 / K.T)) * 2 := by
+          linarith
+      _ = 70 * (K.w a * K.w b / K.T) := by ring
+      _ ≤ 100 * (K.w a * K.w b / K.T) := by linarith
       _ = 100 * K.w a * K.w b / K.T := by ring
   refine le_trans ?_ main
   unfold pot
@@ -369,7 +381,6 @@ theorem birth_le (a : A) (n : A → Fin (K.T + 1)) :
   have hT := h.T_large
   have hTpos : (0 : ℝ) < K.T := by exact_mod_cast (show 0 < K.T by omega)
   have h1 := (abs_le.1 (abs_pot_sub h a (K.k₁ n) _ _ (even_k h n))).2
-  have h2 : (K.t a : ℝ) ≤ 2 * K.w a := by exact_mod_cast h.t_le a
   unfold birth
   refine le_trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2
     (show _ ≤ Real.log K.T + 24 * K.w a by linarith)) (h.p_pos a).le) (le_of_eq ?_)

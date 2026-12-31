@@ -318,15 +318,44 @@ theorem free_mass_ge (sym : K.Symm) :
     · intro f _ g _ q
       exact List.ofFn_injective (List.map_injective_iff.2 Sum.inl_injective q)
   -- the half words
-  set X : Finset (List (Bool ⊕ A)) := (Sg ×ˢ K.durWords n).image fun p ↦ p.1 ++ p.2 with hX
+  set Wn := (K.durWords n).filter fun w ↦ |K.wdisp w| ≤ (n : ℤ) with hWn
+  have Wmass : 998 / 1000 ≤ ∑ w ∈ Wn, K.wwt w := by
+    have n249 : 249 ≤ n := by omega
+    have fast := sum_weight_fast_le h (τ := n)
+      ((K.durWords n).filter fun w ↦ ¬|K.wdisp w| ≤ (n : ℤ))
+      (fun w hw ↦ (mem_durWords h).1 (mem_filter.1 hw).1)
+      (fun w hw ↦ by
+        have := (mem_filter.1 hw).2
+        omega)
+    have small : Real.exp (-(n : ℝ) / 5) ≤ 1 / 2000 := by
+      have h1 : (2000 : ℝ) ≤ Real.exp 8 := by
+        have a := Real.exp_one_gt_d9
+        have e : Real.exp 8 = Real.exp 1 ^ 8 := by
+          rw [← Real.exp_nat_mul]
+          norm_num
+        rw [e]
+        exact le_trans (by norm_num)
+          (pow_le_pow_left₀ (by norm_num) (show (2.7 : ℝ) ≤ Real.exp 1 by linarith) 8)
+      have h2 : -(n : ℝ) / 5 ≤ -8 := by
+        have : (249 : ℝ) ≤ n := by exact_mod_cast n249
+        linarith
+      refine (Real.exp_le_exp.2 h2).trans ?_
+      rw [Real.exp_neg, one_div]
+      exact inv_anti₀ (by norm_num) h1
+    have split := sum_filter_add_sum_filter_not (K.durWords n)
+      (fun w ↦ |K.wdisp w| ≤ (n : ℤ)) K.wwt
+    have all := durWords_mass h n
+    rw [← hWn] at split
+    linarith
+  set X : Finset (List (Bool ⊕ A)) := (Sg ×ˢ Wn).image fun p ↦ p.1 ++ p.2 with hX
   have inj : Set.InjOn (fun p : List (Bool ⊕ A) × List (Bool ⊕ A) ↦ p.1 ++ p.2)
-      (Sg ×ˢ K.durWords n : Finset _) := by
+      (Sg ×ˢ Wn : Finset _) := by
     intro p hp q hq w
     have a := (mem_product.1 hp).1
     have b := (mem_product.1 hq).1
     obtain ⟨u, v⟩ := List.append_inj w (((sg _ a).2.1).trans ((sg _ b).2.1).symm)
     exact Prod.ext u v
-  have Xm : ∑ x ∈ X, K.wwt x = (2 * K.P) ^ K.l₁ * ∑ w ∈ K.durWords n, K.wwt w := by
+  have Xm : ∑ x ∈ X, K.wwt x = (2 * K.P) ^ K.l₁ * ∑ w ∈ Wn, K.wwt w := by
     rw [hX, sum_image inj, sum_product, ← sgm, sum_mul_sum]
     exact sum_congr rfl fun s _ ↦ sum_congr rfl fun w _ ↦ wwt_append s w
   have Xp : ∀ x ∈ X, K.wdur x = K.l₁ + n ∧ ∀ i b, x[i]? = some (.inr b) → K.l₁ ≤ i := by
@@ -334,7 +363,7 @@ theorem free_mass_ge (sym : K.Symm) :
     obtain ⟨p, hp, rfl⟩ := mem_image.1 hx
     obtain ⟨a, b⟩ := mem_product.1 hp
     obtain ⟨s1, s2, s3⟩ := sg _ a
-    refine ⟨by rw [wdur_append, s1, (mem_durWords h).1 b], fun i c hi ↦ ?_⟩
+    refine ⟨by rw [wdur_append, s1, (mem_durWords h).1 (mem_filter.1 b).1], fun i c hi ↦ ?_⟩
     by_contra q
     rw [List.getElem?_append_left (by omega)] at hi
     obtain ⟨b', e'⟩ := s3 _ (List.mem_of_getElem? hi)
@@ -455,8 +484,28 @@ theorem free_mass_ge (sym : K.Symm) :
     have sub : D ⊆ Icc (-((K.l₁ + n : ℕ) : ℤ)) ((K.l₁ + n : ℕ) : ℤ) := by
       intro y hy
       obtain ⟨x, hx, rfl⟩ := mem_image.1 hy
-      have b := (abs_wdisp_le h x).1
-      rw [(Xp x hx).1] at b
+      have b : |K.wdisp x| ≤ ((K.l₁ + n : ℕ) : ℤ) := by
+        obtain ⟨p, hp, rfl⟩ := mem_image.1 hx
+        obtain ⟨a, b⟩ := mem_product.1 hp
+        have signs : |K.wdisp p.1| ≤ (K.l₁ : ℤ) := by
+          obtain ⟨f, -, e⟩ := mem_image.1 a
+          have : ∀ z : List Bool, |K.wdisp (z.map Sum.inl)| ≤ (z.length : ℤ) := by
+            intro z
+            induction z with
+            | nil => simp [wdisp]
+            | cons b z ih =>
+              have c : K.wdisp ((b :: z).map Sum.inl) =
+                  K.disp (.inl b) + K.wdisp (z.map Sum.inl) := by simp [wdisp]
+              have d : |K.disp (.inl b : Bool ⊕ A)| = 1 := by cases b <;> simp [disp]
+              rw [c, List.length_cons]
+              refine (abs_add_le _ _).trans ?_
+              rw [d]
+              push_cast
+              linarith
+          rw [← e]
+          simpa using this (List.ofFn f)
+        rw [wdisp_append, Nat.cast_add]
+        exact (abs_add_le _ _).trans (add_le_add signs (mem_filter.1 b).2)
       exact mem_Icc.2 (abs_le.1 b)
     refine (card_le_card sub).trans ?_
     rw [Int.card_Icc]
@@ -477,10 +526,10 @@ theorem free_mass_ge (sym : K.Symm) :
     refine le_trans (Real.exp_le_exp.2 ?_) (le_of_eq_of_le (Real.exp_natCast_mul _ _) c)
     have : (0 : ℝ) ≤ K.l₁ := Nat.cast_nonneg _
     linarith
-  have mass : Real.exp (-(K.l₁ : ℝ) / 400) * (999 / 1000) ≤ ∑ y ∈ D, a y := by
+  have mass : Real.exp (-(K.l₁ : ℝ) / 400) * (998 / 1000) ≤ ∑ y ∈ D, a y := by
     rw [tot, Xm]
-    exact mul_le_mul pw (durWords_mass h n) (by norm_num) (pow_nonneg (by linarith) _)
-  have sqm : Real.exp (-(K.l₁ : ℝ) / 200) * (998 / 1000) ≤ (∑ y ∈ D, a y) ^ 2 := by
+    exact mul_le_mul pw Wmass (by norm_num) (pow_nonneg (by linarith) _)
+  have sqm : Real.exp (-(K.l₁ : ℝ) / 200) * (996 / 1000) ≤ (∑ y ∈ D, a y) ^ 2 := by
     have c := pow_le_pow_left₀ (by positivity) mass 2
     refine le_trans ?_ c
     have ex : Real.exp (-(K.l₁ : ℝ) / 400) ^ 2 = Real.exp (-(K.l₁ : ℝ) / 200) := by
@@ -782,7 +831,7 @@ theorem variance_regular_le (h : K.Good) (sym : K.Symm) (κ : ℕ) {ε C0 : ℝ}
             else condLaw (K.trueLaw ρ) K.quietSet y) * (g x.1 - g y.1) ^ 2)
       + 6 * (K.B10 * Real.exp (2 * (C0 + 30 * ε * K.l₁)))
         * (2 * Real.exp (4 * (C0 + 30 * ε * K.l₁)) *
-            (2000 * (K.T : ℝ) ^ 8 *
+            (2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l *
                 K.wordEnergy (fun w ↦ if w ∈ K.full.filter K.Regular then g w else lo)
               + (4 * Real.exp (1 - K.T / 250)
                   + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000))) * (hi - lo) ^ 2)
@@ -833,38 +882,6 @@ theorem variance_regular_le (h : K.Good) (sym : K.Symm) (κ : ℕ) {ε C0 : ℝ}
     have b := cost1_regular h κ hκ hl r.2.1 r.2.2.2 s d2
     unfold cost2
     linarith
-  have new : ∀ x ∈ G, ∀ y, K.ker x y ≠ 0 → y ∈ K.full ∧ Real.exp (-B) ≤ ρ y := by
-    intro x hx y hk
-    obtain ⟨full, r⟩ := (memG x).1 hx
-    have yf := ((mem_free h).1 (mem_free_of_ker h full hk)).1
-    refine ⟨yf, (dens y yf (Or.inr ⟨x, full, r, hk⟩) ?_).1⟩
-    obtain ⟨-, -, d1, d2, s, p⟩ := halves y yf
-    obtain ⟨q, hq, eq⟩ := of_ker_ne_zero hk
-    obtain ⟨q1, q2⟩ := mem_product.1 hq
-    obtain ⟨m1, s1, -, -, g1⟩ := block_spec h q1
-    obtain ⟨m2, s2, -, -, g2⟩ := block_spec h q2
-    have d := ((mem_full h).1 full).1
-    obtain ⟨⟨e1, e2⟩, e3, e4⟩ := ends_spec h d
-    have x3 := pre_mid_suf (K := K) x
-    have a := cost1_replaced h κ hκ hl hT (a := K.pre x) (a' := q.1) (m := K.mid x) (c := K.suf x)
-      (c' := q.2) (u := K.half K.T y) (x3.symm ▸ r.1) (x3.symm ▸ r.2.2.1) (x3.symm ▸ d) g1 m1 s1
-      e1 e2 m2 e4 (eq.symm ▸ p) d1
-    have rx : (K.suf x).reverse ++ (K.mid x).reverse ++ (K.pre x).reverse = x.reverse := by
-      conv_rhs => rw [← x3]
-      rw [List.reverse_append, List.reverse_append, List.append_assoc]
-    have ry : q.2.reverse ++ (K.mid x).reverse ++ q.1.reverse = y.reverse := by
-      rw [← eq, List.reverse_append, List.reverse_append, List.append_assoc]
-    have b := cost1_replaced h κ hκ hl hT (a := (K.suf x).reverse) (a' := q.2.reverse)
-      (m := (K.mid x).reverse) (c := (K.pre x).reverse) (c' := q.1.reverse)
-      (u := (y.drop (K.cutT K.T y)).reverse) (rx.symm ▸ r.2.1) (rx.symm ▸ r.2.2.2)
-      (by rw [rx, wdur_reverse]; exact d) (fun z hz ↦ g2 z (List.mem_reverse.1 hz))
-      (by rw [wdur_reverse, wdur_reverse]; exact m2)
-      (by rw [K.wdisp_reverse, K.wdisp_reverse]; exact s2)
-      (by rw [wdur_reverse]; exact e3) (by rw [wdur_reverse]; exact e4)
-      (by rw [wdur_reverse, wdur_reverse]; exact m1) (by rw [wdur_reverse]; exact e2)
-      (ry.symm ▸ s) d2
-    unfold cost2
-    linarith
   have slow : ∀ x ∈ G, K.Slow x := by
     intro x hx
     obtain ⟨full, r⟩ := (memG x).1 hx
@@ -888,6 +905,38 @@ theorem variance_regular_le (h : K.Good) (sym : K.Symm) (κ : ℕ) {ε C0 : ℝ}
       unfold Fast at nf
       rw [wdur_reverse, K.wdisp_reverse] at nf
       exact not_lt.1 nf
+  have new : ∀ x ∈ G, ∀ y, K.ker x y ≠ 0 → y ∈ K.full ∧ Real.exp (-B) ≤ ρ y := by
+    intro x hx y hk
+    obtain ⟨full, r⟩ := (memG x).1 hx
+    have yf := ((mem_free h).1 (mem_free_of_ker h full (slow x hx) hk)).1
+    refine ⟨yf, (dens y yf (Or.inr ⟨x, full, r, hk⟩) ?_).1⟩
+    obtain ⟨-, -, d1, d2, s, p⟩ := halves y yf
+    obtain ⟨q, hq, eq⟩ := of_ker_ne_zero hk
+    obtain ⟨q1, q2⟩ := mem_product.1 hq
+    obtain ⟨m1, s1, -, -, g1⟩ := block_spec h (abs_le_of_slow (slow x hx).1) q1
+    obtain ⟨m2, s2, -, -, g2⟩ := block_spec h (abs_le_of_slow (slow x hx).2) q2
+    have d := ((mem_full h).1 full).1
+    obtain ⟨⟨e1, e2⟩, e3, e4⟩ := ends_spec h d
+    have x3 := pre_mid_suf (K := K) x
+    have a := cost1_replaced h κ hκ hl hT (a := K.pre x) (a' := q.1) (m := K.mid x) (c := K.suf x)
+      (c' := q.2) (u := K.half K.T y) (x3.symm ▸ r.1) (x3.symm ▸ r.2.2.1) (x3.symm ▸ d) g1 m1 s1
+      e1 e2 m2 e4 (eq.symm ▸ p) d1
+    have rx : (K.suf x).reverse ++ (K.mid x).reverse ++ (K.pre x).reverse = x.reverse := by
+      conv_rhs => rw [← x3]
+      rw [List.reverse_append, List.reverse_append, List.append_assoc]
+    have ry : q.2.reverse ++ (K.mid x).reverse ++ q.1.reverse = y.reverse := by
+      rw [← eq, List.reverse_append, List.reverse_append, List.append_assoc]
+    have b := cost1_replaced h κ hκ hl hT (a := (K.suf x).reverse) (a' := q.2.reverse)
+      (m := (K.mid x).reverse) (c := (K.pre x).reverse) (c' := q.1.reverse)
+      (u := (y.drop (K.cutT K.T y)).reverse) (rx.symm ▸ r.2.1) (rx.symm ▸ r.2.2.2)
+      (by rw [rx, wdur_reverse]; exact d) (fun z hz ↦ g2 z (List.mem_reverse.1 hz))
+      (by rw [wdur_reverse, wdur_reverse]; exact m2)
+      (by rw [K.wdisp_reverse, K.wdisp_reverse]; exact s2)
+      (by rw [wdur_reverse]; exact e3) (by rw [wdur_reverse]; exact e4)
+      (by rw [wdur_reverse, wdur_reverse]; exact m1) (by rw [wdur_reverse]; exact e2)
+      (ry.symm ▸ s) d2
+    unfold cost2
+    linarith
   -- the masses
   set Zf := ∑ w ∈ K.free, K.wwt w with hZf
   have Zfpos : 0 < Zf := sum_free_pos h
@@ -1023,7 +1072,7 @@ theorem variance_regular_le (h : K.Good) (sym : K.Symm) (κ : ℕ) {ε C0 : ℝ}
     have e : ∑ x : ↥K.full with x.1 ∈ G, π x = ∑ y ∈ Q, ∑ x : ↥K.full with x.1 ∈ G,
         π x * K.ker x.1 y.1 := by
       rw [sum_comm]
-      refine sum_congr rfl fun x _ ↦ ?_
+      refine sum_congr rfl fun x hx ↦ ?_
       have a : ∑ y ∈ Q, K.ker x.1 y.1 = 1 := by
         have b : ∑ y ∈ Q, K.ker x.1 y.1 =
             ∑ y : ↥K.full, if y.1 ∈ K.free then K.ker x.1 y.1 else 0 := by
@@ -1032,7 +1081,8 @@ theorem variance_regular_le (h : K.Good) (sym : K.Symm) (κ : ℕ) {ε C0 : ℝ}
             rw [sum_ite_mem, univ_inter]
           rw [c]
           exact sum_congr rfl fun y _ ↦ if_congr (mem_quietSet h) rfl rfl
-        rw [b, sum_full_free h fun w ↦ K.ker x.1 w, sum_ker h x.2]
+        rw [b, sum_full_free h fun w ↦ K.ker x.1 w,
+          sum_ker h x.2 (slow _ (mem_filter.1 hx).2)]
       rw [← mul_sum, a, mul_one]
     rw [e, mul_sum]
     refine sum_le_sum fun y _ ↦ ?_
@@ -1101,12 +1151,12 @@ theorem variance_regular_le (h : K.Good) (sym : K.Symm) (κ : ℕ) {ε C0 : ℝ}
   have bad0 : 0 ≤ ∑ x : ↥K.full with x.1 ∉ G, condLaw π Q x :=
     sum_nonneg fun x _ ↦ (condLaw_isProbability πP πQpos).nonneg x
   have inner : 2 * Real.exp (4 * B) *
-        (2000 * (K.T : ℝ) ^ 8 * K.wordEnergy (fun w ↦ if w ∈ G then g w else lo)
+        (2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l * K.wordEnergy (fun w ↦ if w ∈ G then g w else lo)
           + (4 * Real.exp (1 - K.T / 250)
               + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000))) * (hi - lo) ^ 2)
         + (∑ x : ↥K.full with x.1 ∉ G, condLaw π Q x) * (hi - lo) ^ 2 ≤
       2 * Real.exp (4 * B) *
-        (2000 * (K.T : ℝ) ^ 8 * K.wordEnergy (fun w ↦ if w ∈ G then g w else lo)
+        (2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l * K.wordEnergy (fun w ↦ if w ∈ G then g w else lo)
           + (4 * Real.exp (1 - K.T / 250)
               + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000))) * (hi - lo) ^ 2)
         + 2 * D * η * (hi - lo) ^ 2 :=

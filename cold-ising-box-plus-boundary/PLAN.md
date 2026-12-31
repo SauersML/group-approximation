@@ -93,17 +93,19 @@ every `N(v)` is bounded by a constant, below `N_0`, so marking adds boundedly ma
 Such defects of bounded size have positive density, so they cannot be discarded as atypical.
 (Paper argument, not checked in Lean.)
 
-Change needed, following Lemma 5 (c) of the surface paper:
-* `Kinds.Good.s_le`: `|s_a| <= t_a` becomes `|(t_a +- s_a)/2| <= w_a` (so `|s_a| <= 2 w_a`).
-* The move: take `r = 8 w_a`; if the `r` letters after the defect `a` are signs with at least
-  `w_a` of each kind, replace these `r + 1` letters by a word of `r + t_a` signs with the same
-  displacement.  The density is at most `exp (c w_a)`, a power of `L` since `w_a <= l`.
-* Uses of `s_le` to redo: `Law.lean` (`abs_pot_sub`, `abs_pot_second`: the constants go in terms
-  of `w`), `LawGap.lean` (`|k3| <= k2`), `Moves.lean` (`repl_mem`, `repl_injective`, `E`),
-  `Lemma.lean` (its sums over `repl`), `Regular.lean`, `Tilt.lean` (exponential tilts: smaller
-  tilt), `Replace.lean` (`abs_disp_le`, `abs_wdisp_le` and their users).
-* `Letters.lean`: `Strips.IsDefect` then asks `|(length +- disp)/2| <= bsize`, which follows from
-  a per-strip bound `|d| <= sz` in `Strips.Good`; no marking radius is needed.
+**Counterexample (checked against the encoding, 31 Dec).**  A wall of the step group going
+`E N E N ... E N` (`n` pairs): `t = x - y` takes only two values, so it lies in two strips, while
+`s` advances by `2 n` and the excess length (the size) is of order `n`.  As a `Strips` block
+`[d, d']` with `S.bdisp = 2 n`, `length = 2`, `bsize ~ n`: `|s| <= t` reads `2 n <= 2`, false for
+`n >= 2`, while `|(t ± s)/2| = n ∓ 1 <= w` holds.  In general `Strips.Good.d_le : |d| <= sz` per
+strip gives `|bdisp| <= bsize`, hence `|bdisp| + length <= 2 bsize`.
+
+**Done (`Words/`).**  `Kinds.Good.s_le : |s a| + t a <= 2 w a`.  The move `Kinds.repl` acts on a
+defect of size `w` followed by the `2 w` signs `+ - + - ...` and writes `2 w + t` signs with the
+same displacement; it is injective for each place, and the pattern has probability at least
+`200 ^ (-w)` (`Kinds.card_open_ge`, by inserting the pattern).  The constant of
+`variance_words_le` is now `2000 T^8 200^l`.  The signs replacing the two ends of a word need the
+ends to be slow (`abs_le_of_slow`).
 
 **Still to do (geometry).**
 * `τ`, finite, and `enc : (class, decorations) -> List (Bool ⊕ τ)`, injective, with inverse on
