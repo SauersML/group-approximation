@@ -215,7 +215,7 @@ lemma measurePreserving_steps (n : ℕ) :
           (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 1) => ℂ) 0).symm (y, k)
             = Fin.cons y k := by
         intro m y k
-        change Fin.insertNth 0 y k = _
+        change Fin.insertNth (α := fun _ => ℂ) 0 y k = _
         rw [Fin.insertNth_zero']
       rw [steps_cons]
       simp only [Function.comp_apply, Prod.map_apply, id_eq, ha, Fin.cons_zero, Fin.tail_cons]
@@ -313,8 +313,8 @@ theorem IsPoissonProcess.ae_noChain (h : IsPoissonProcess P ω) : ∀ᵐ a ∂P,
       have hle : ∀ n : ℕ, P Bad ≤ c * ENNReal.ofReal (d.toReal ^ n / (n)!) := by
         intro n
         have h1 : P Bad ≤ volume (chainSet n R s) :=
-          (measure_mono fun a (ha : ∀ m : ℕ,
-              (tuples (ω a) (m + 1) ∩ chainSet m R s).Nonempty) => ha n).trans
+          (measure_mono (show Bad ⊆ {a | (tuples (ω a) (n + 1) ∩ chainSet n R s).Nonempty}
+            from fun a ha => ha n)).trans
             (h.measure_exists_tuple_le (measurableSet_chainSet n R s))
         have h2 : volume (chainSet n R s) = c * volume (descSteps n s) := by
           rw [chainSet, (measurePreserving_steps n).measure_preimage
