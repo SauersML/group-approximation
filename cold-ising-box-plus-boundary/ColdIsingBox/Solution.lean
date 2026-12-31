@@ -6,7 +6,7 @@ module
 
 public import ColdIsingBox.Challenge
 public import ColdIsingBox.Link
-public import ColdIsingBox.Mixing.FlatStages
+public import ColdIsingBox.Mixing.Step
 
 /-!
 # What is proved of the theorem in `ColdIsingBox/Challenge.lean`
@@ -14,6 +14,9 @@ public import ColdIsingBox.Mixing.FlatStages
 The statement is proved under hypotheses about the stages of the descent, which are not proved
 here. See `PROGRESS.md`.
 
+* `plus_boundary_mixing_three_of_halfStep`: in dimension three, given only the weak Poincaré
+  inequalities in the stepped box with at most half of the side plus
+  (`ColdIsing.Mixing.HalfStepRelaxes`).
 * `plus_boundary_mixing_three_of_step`: in dimension three, given only the weak Poincaré
   inequalities of the stages whose boundary condition has a step (`ColdIsing.Mixing.StepRelaxes`).
 * `plus_boundary_mixing_three_of_descent`: in dimension three, given only the weak Poincaré
@@ -71,5 +74,10 @@ theorem plus_boundary_mixing_three_of_descent (h : ColdIsing.Mixing.DescentRelax
 theorem plus_boundary_mixing_three_of_step (h : ColdIsing.Mixing.StepRelaxes) :
     PlusBoundaryMixing 3 :=
   plus_boundary_mixing_three_of_descent (ColdIsing.Mixing.descentRelaxes_of_step h)
+
+/-- **Dimension three**: the theorem of the Challenge, given the stepped box for `i ≤ 2 L`. -/
+theorem plus_boundary_mixing_three_of_halfStep (h : ColdIsing.Mixing.HalfStepRelaxes) :
+    PlusBoundaryMixing 3 :=
+  plus_boundary_mixing_three_of_step (ColdIsing.Mixing.stepRelaxes_of_half h)
 
 end ColdIsingBox
