@@ -169,7 +169,8 @@ lemma exists_first [IsProbabilityMeasure P] {Q : ℕ → Ω → Prop} {B c : ℝ
     rcases h1 with h1 | h1
     · exact by_contra fun hq => h1 (subset_toMeasurable P {b | ¬ Q (Nat.find (hex' a)) b} hq)
     · exact absurd (h1 n) hn
-  · refine (measure_mono fun a (ha : n < Nat.find (hex' a)) => ?_).trans (hbP n)
+  · refine (measure_mono (show {a | n < Nat.find (hex' a)} ⊆ bad n from fun a ha => ?_)).trans
+      (hbP n)
     have := Nat.find_min (hex' a) ha
     rw [not_or, not_not] at this
     exact this.1

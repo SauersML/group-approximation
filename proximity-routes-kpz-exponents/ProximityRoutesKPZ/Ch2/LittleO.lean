@@ -316,8 +316,8 @@ theorem exists_excess_bound (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwo
   have hGP : ∀ j, P.real (G j) ≤ B * exp (-c * s) := by
     intro j
     refine ENNReal.toReal_le_of_le_ofReal (by positivity) ?_
-    refine (measure_mono fun a (ha : M < T j a) => ?_).trans
-      (hb Ω P ω hω E hE (pt s j) (pt s (j + 1)) s hsR)
+    refine (measure_mono (show G j ⊆ {a | K * (dist (pt s j) (pt s (j + 1)) + s) < T j a}
+      from fun a (ha : M < T j a) => ?_)).trans (hb Ω P ω hω E hE (pt s j) (pt s (j + 1)) s hsR)
     change K * (dist (pt s j) (pt s (j + 1)) + s) < T j a
     rwa [hdist, ← hM]
   have hbadP : ∀ j, P.real (F j ∪ G j) ≤ pbar s := fun j =>
