@@ -104,7 +104,7 @@ lemma Viol_mem (hs : 4 ≤ s) {k : ℕ} {x : Fin (k + 1) → ℂ} (hx : x ∈ Vi
         have h2 := hnear (Fin.last j)
         rw [Fin.succ_last] at h1
         have := dist_triangle (x (Fin.last (j + 1))) (x (Fin.last j).castSucc) (x 0)
-        rw [dist_comm (x (Fin.last (j + 1)))] at this
+        rw [dist_comm (x 0)] at this
         linarith
   have := dist_triangle (x i) (x 0) z
   have c := Complex.abs_re_le_norm (x i - z)
@@ -200,7 +200,8 @@ lemma card_indices (hs : 4 ≤ s) :
   have hs0 : (0 : ℝ) < s := by linarith
   set N : ℕ := ⌈9 / 2 * s ^ 9⌉₊ with hN
   set J : Finset ℤ := Finset.Icc (-(N : ℤ)) N with hJ
-  have h9 : (1 : ℝ) ≤ s ^ 9 := one_le_pow₀ (by linarith)
+  have h9 : (2 : ℝ) ≤ s ^ 9 :=
+    le_trans (by linarith) (le_self_pow₀ (by linarith : (1 : ℝ) ≤ s) (by norm_num))
   refine ⟨J ×ˢ J, ?_, fun w hw => ?_⟩
   · have c : J.card = 2 * N + 1 := by
       rw [hJ, Int.card_Icc]
@@ -294,7 +295,8 @@ lemma measure_not_good_le [IsProbabilityMeasure P] (h : IsPoissonProcess P ω) (
         simp only [Fin.mk.injEq] at this
         exact Fin.ext this
       refine ⟨?_, fun i => ?_, fun i i' hii => ?_⟩
-      · rw [y0, mem_closedBall]
+      · change y 0 ∈ closedBall z (3 * s ^ 10)
+        rw [y0, mem_closedBall]
         refine (norm_le_of_sq h0).trans (le_of_eq (by ring))
       · rw [st]
         exact hstep _
@@ -398,10 +400,10 @@ lemma measure_not_good_le [IsProbabilityMeasure P] (h : IsPoissonProcess P ω) (
 lemma eventually_badBound_le : ∀ᶠ s : ℝ in atTop, badBound s ≤ Real.exp (-(s ^ 2 / 2)) := by
   have e1 : ∀ᶠ s : ℝ in atTop, (11 * s ^ 9) ^ 2 * Real.exp (-s ^ 2)
       ≤ Real.exp (-(s ^ 2 / 2)) / 3 := by
-    have t := (tendsto_pow_mul_exp_neg_atTop_nhds_zero 9).comp
+    have t := (Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 9).comp
       (tendsto_pow_atTop (α := ℝ) (n := 2) two_ne_zero)
     have t2 : Tendsto (fun s : ℝ => 363 * ((s ^ 2) ^ 9 * Real.exp (-(s ^ 2 / 2)))) atTop (𝓝 0) := by
-      have h := (tendsto_pow_mul_exp_neg_atTop_nhds_zero 9).comp
+      have h := (Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 9).comp
         ((tendsto_pow_atTop (α := ℝ) (n := 2) two_ne_zero).atTop_div_const two_pos)
       have h' := h.const_mul (363 * 2 ^ 9)
       rw [mul_zero] at h'
@@ -423,7 +425,7 @@ lemma eventually_badBound_le : ∀ᶠ s : ℝ in atTop, badBound s ≤ Real.exp 
         ((tendsto_pow_atTop (α := ℝ) (n := 10) (by norm_num)).eventually_ge_atTop _))
   have e2 : ∀ᶠ s : ℝ in atTop, 36 * s ^ 20 * Real.exp (-(s ^ 9 / 16))
       ≤ Real.exp (-(s ^ 2 / 2)) / 3 := by
-    have h := (tendsto_pow_mul_exp_neg_atTop_nhds_zero 3).comp
+    have h := (Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 3).comp
       ((tendsto_pow_atTop (α := ℝ) (n := 9) (by norm_num)).atTop_div_const
         (show (0 : ℝ) < 32 by norm_num))
     have h' := h.const_mul (108 * 32 ^ 3)
