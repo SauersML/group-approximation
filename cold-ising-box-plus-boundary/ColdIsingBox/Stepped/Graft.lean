@@ -114,8 +114,9 @@ theorem graft_compose (P : Facts k) (hF : IsFamily g b₀ F) (hT : T ⊆ F)
           Finset.erase_insert_of_ne (fun e ↦ h₀' (by rw [e]; exact hbT)),
           Finset.sum_insert (fun h ↦ h₀' (Finset.mem_erase.1 h).2), height_flat, zero_add, ← ht]
       refine ⟨Or.inl ⟨s, hcore⟩, ?_⟩
-      rw [if_pos (⟨s, hcore⟩ : Regular (compose b₀ (F \ T) x)), hcore, height_flat, h₁, h₂,
-        shift_shift, add_comm s t]
+      split_ifs with hc
+      · rw [hcore, height_flat, h₁, h₂, shift_shift, add_comm s t]
+      · exact absurd ⟨s, hcore⟩ hc
   exact ⟨fun x ↦ (key x).1, funext fun x ↦ (key x).2⟩
 
 /-- **The flat configuration can be read from the graft.** -/
