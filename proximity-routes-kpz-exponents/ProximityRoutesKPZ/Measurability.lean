@@ -511,7 +511,7 @@ theorem measurable_routeDist (h : RandomPoints ω) {E : Set ℂ → ℂ → ℂ 
     obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hlen
     refine ⟨k, fun i => l[i.1]'(by omega), ?_, fun i => hl.mem _ (List.getElem_mem _)⟩
     refine List.ext_getElem (by simp [hk]) fun i h1 h2 => ?_
-    simp
+    exact (List.getElem_ofFn h2).symm
   set R : ℝ → Set Ω := fun b => ⋃ k : ℕ, {a | ∃ x : Fin (k + 1) → ℂ, (∀ i, x i ∈ ω a) ∧
     Connects E (ω a) (nearest (ω a) y) (nearest (ω a) z) (List.ofFn x) ∧
       x ∈ {x | pathLength (List.ofFn x) < b}} with hR
