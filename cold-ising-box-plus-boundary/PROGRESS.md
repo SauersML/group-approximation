@@ -210,6 +210,19 @@ is what the geometry has to supply.  Next: build `τ`.
   weights for `sum_tail_le`, `Kinds.Symm`, and `hup`/`hlow` from `abs_logRho_sub_le`.  This needs
   the comparison of `Theta_R` with the whole plane if the letter weights are taken in the plane.
 
+**P7, tools for the geometry** (31 Dec, later):
+* `Words/Letters.lean`: `Strips.ok` restricts the defects to the realizable blocks (arbitrary strip
+  sequences are not all special groups, but `hlow` needs every regular word to be realized;
+  `symm` then needs `ok` to be invariant under the reflection).  `small_tail_of_count`,
+  `good_of_small`, `card_le_of_code`: the tail bound from a count of whole blocks.  The per-strip
+  condition of `Strips.good` cannot hold for the geometry: the pieces of the walls in one strip are
+  connected only through other strips, so their positions are not paid for by the size of that
+  strip.  Use `small_tail_of_count` (count by a walk through the walls of the block).
+* `Words/CellCost.lean`: `cellSum_le_cost1`, `cellSum_le_cost2`: the cell sum of bound (10),
+  collected letter by letter, is at most `2 a * cost2`; this is the word side of `hup`/`hlow`.
+* Still to build: `τ`, `ok`, `enc`; the plane `Θ` and its translation invariance; the cell masses
+  `M j` and distances of `cellSum_le_cost2` from the geometry and `abs_logRho_sub_le`.
+
 ## Remaining
 No `sorry` anywhere. Open hypotheses:
 1. `d = 3`: `StairRelaxes` only (`Stepped/Stage.lean`); see the table in PLAN.md (P3 to P8).

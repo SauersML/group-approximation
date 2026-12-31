@@ -541,6 +541,30 @@ theorem small_tail_of_count (h : S.Good) {r l : ℕ} {a c : ℝ}
     obtain ⟨x, hx, rfl⟩ := mem_image.1 hb
     exact ⟨d x, (mem_filter.1 hx).2⟩
 
+/-- **The count of blocks from a code**: blocks of size `n` that are written injectively as words
+of length at most `m * n` in a finite alphabet are at most `exp (c n)`, if
+`(card + 1) ^ m <= exp c`.  A walk through the connected pieces of a block is such a code. -/
+theorem card_le_of_code {α β' : Type*} [Fintype α] [DecidableEq α] (B : Finset β')
+    (code : β' → List α) (inj : Set.InjOn code B) (m n : ℕ)
+    (hlen : ∀ b ∈ B, (code b).length ≤ m * n) {c : ℝ}
+    (hc : ((Fintype.card α : ℝ) + 1) ^ m ≤ Real.exp c) : (B.card : ℝ) ≤ Real.exp (c * n) := by
+  -- pad the codes with a new letter to the length `m * n`
+  set pad : β' → (Fin (m * n) → Option α) := fun b i ↦ (code b)[(i : ℕ)]? with hpad
+  have pinj : Set.InjOn pad B := by
+    intro x hx y hy e
+    refine inj hx hy (List.ext_getElem? fun i ↦ ?_)
+    rcases Nat.lt_or_ge i (m * n) with h | h
+    · exact congrFun e ⟨i, h⟩
+    · rw [List.getElem?_eq_none ((hlen x hx).trans h), List.getElem?_eq_none ((hlen y hy).trans h)]
+  have le : B.card ≤ (Fintype.card α + 1) ^ (m * n) := by
+    rw [← card_image_of_injOn pinj]
+    refine (card_le_univ _).trans_eq ?_
+    rw [Fintype.card_fun, Fintype.card_option, Fintype.card_fin]
+  have leR : (B.card : ℝ) ≤ ((Fintype.card α : ℝ) + 1) ^ (m * n) := by exact_mod_cast le
+  refine leR.trans ?_
+  rw [pow_mul, mul_comm c, Real.exp_nat_mul]
+  exact pow_le_pow_left₀ (by positivity) hc n
+
 /-- The kinds of a strip model are good once the tail bound holds. -/
 theorem good_of_small (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ}
     (small : ∑ b : S.Letter r l,

@@ -95,8 +95,8 @@ theorem zsum_eq_sum (u : List (Bool ⊕ A)) (f : ℕ → ℝ)
     rw [List.length_cons, sum_range_succ', e, Nat.cast_add, add_comm (K.sz x : ℝ)]
     congr 1
     · refine ih (fun j ↦ f (j + 1)) fun j hj ↦ ?_
-      simpa using hf (j + 1) (by simpa using Nat.succ_lt_succ hj)
-    · simpa using hf 0 (by simp)
+      exact hf (j + 1) (by rw [List.length_cons]; omega)
+    · exact hf 0 (Nat.succ_pos _)
 
 /-- The letters of a word that begins at the time `τ`, one by one. -/
 theorem sum_le_costF (κ : ℕ) (u : List (Bool ⊕ A)) (τ : ℕ) (f : ℕ → ℝ) (C : ℝ)
@@ -111,11 +111,13 @@ theorem sum_le_costF (κ : ℕ) (u : List (Bool ⊕ A)) (τ : ℕ) (f : ℕ → 
     rw [List.length_cons, sum_range_succ', e, mul_add, add_comm (C * _)]
     refine add_le_add ?_ ?_
     · refine ih (τ + K.dur x) (fun j ↦ f (j + 1)) fun j hj ↦ ?_
-      have h := hf (j + 1) (by simpa using Nat.succ_lt_succ hj)
+      have h := hf (j + 1) (by rw [List.length_cons]; omega)
       have w : K.wdur ((x :: u).take (j + 1)) = K.dur x + K.wdur (u.take j) := by simp [wdur]
       rw [w, ← add_assoc] at h
-      simpa using h
-    · simpa [wdur] using hf 0 (by simp)
+      exact h
+    · have h : f 0 ≤ C * ((K.sz x : ℝ) * gfac κ (τ + K.wdur []) (K.sz x)) :=
+        hf 0 (Nat.succ_pos _)
+      simpa [wdur] using h
 
 /-- **The cells of a word against its cost.**  `M j` is the mass of the cells of the letter `j`,
 `d j` their distance from the complement of the square; beyond the longest fast beginning that
