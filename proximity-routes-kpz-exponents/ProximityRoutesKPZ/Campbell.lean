@@ -188,14 +188,16 @@ lemma encard_tuples_pi (S : Set ℂ) (hS : ∀ j, (S ∩ A j).Finite) :
     refine Finset.prod_congr rfl fun T _ => ?_
     rw [Nat.card_eq_fintype_card, Fintype.card_embedding_eq, ← Nat.card_coe_set_eq,
       Nat.card_eq_fintype_card]
-  have hUfin : (⋃ σ ∈ choices (k := k), C σ).Finite :=
-    (choices (k := k)).finite_toSet.biUnion fun σ _ => hfin σ
-  rw [hunion, ← hUfin.cast_ncard_eq]
+  have hU : (⋃ σ ∈ choices (k := k), C σ)
+      = ↑((choices (k := k)).biUnion fun σ => (hfin σ).toFinset) := by
+    simp
+  have hdisj' : ((choices (k := k)) : Set _).PairwiseDisjoint fun σ => (hfin σ).toFinset := by
+    intro σ hσ τ hτ hne
+    simpa [Function.onFun, Set.Finite.disjoint_toFinset] using hdisj hσ hτ hne
+  rw [hunion, hU, Set.encard_coe_eq_coe_finsetCard, Finset.card_biUnion hdisj']
   congr 1
-  rw [← finsum_mem_one, finsum_mem_biUnion hdisj (Finset.finite_toSet _) fun σ _ => hfin σ,
-    finsum_mem_coe_finset]
   refine Finset.sum_congr rfl fun σ _ => ?_
-  rw [finsum_mem_one, hcard]
+  rw [← hcard σ, Set.ncard_eq_toFinset_card _ (hfin σ)]
 
 end Atoms
 

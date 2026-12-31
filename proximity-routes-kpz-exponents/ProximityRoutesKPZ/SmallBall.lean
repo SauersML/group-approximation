@@ -114,7 +114,9 @@ lemma norm_sq_charFun_le {m σ2 ρ t : ℝ} (hm : m = ∫ x, x ∂ν) (hσ : σ2
       (integrable_const 1).mul_prod h2
     have i3 : Integrable (fun p : ℝ × ℝ => 2 * ((p.1 - m) * (p.2 - m))) (ν.prod ν) :=
       (h1.mul_prod h1).const_mul 2
-    rw [e, integral_sub (i1.add i2) i3, integral_add i1 i2, integral_const_mul,
+    have i12 : Integrable (fun p : ℝ × ℝ => (p.1 - m) ^ 2 * 1 + 1 * (p.2 - m) ^ 2)
+        (ν.prod ν) := i1.add i2
+    rw [e, integral_sub i12 i3, integral_add i1 i2, integral_const_mul,
       integral_prod_mul (fun x => (x - m) ^ 2) (fun _ => (1 : ℝ)),
       integral_prod_mul (fun _ => (1 : ℝ)) (fun x => (x - m) ^ 2),
       integral_prod_mul (fun x => x - m) (fun x => x - m), hmean]
@@ -185,8 +187,8 @@ lemma integral_exp_neg_sq_gaussian (v : ℝ≥0) (hv : v ≠ 0) {c : ℝ} (hc : 
     field_simp
     ring
   simp_rw [e]
-  rw [integral_const_mul, integral_gaussian, ← Real.sqrt_inv, one_div, ← Real.sqrt_inv,
-    ← Real.sqrt_mul (by positivity)]
+  rw [integral_const_mul, integral_gaussian, ← Real.sqrt_inv,
+    ← Real.sqrt_mul (by positivity), one_div (Real.sqrt _), ← Real.sqrt_inv]
   congr 1
   have : (0 : ℝ) < 1 + 2 * c * v := by positivity
   field_simp
@@ -233,9 +235,9 @@ lemma measureReal_interval_le {k : ℕ} (a K : ℝ) (hK : 0 < K) :
     intro t
     have e : ∀ x, F x t = cexp ((-(a * t) : ℝ) * I) * ∏ i, cexp ((t : ℂ) * (x i : ℂ) * I) := by
       intro x
+      change cexp ((((∑ i, x i - a) * t : ℝ) : ℂ) * I) = _
       rw [← Complex.exp_sum, ← Complex.exp_add]
       congr 1
-      simp only [hS]
       push_cast
       rw [← Finset.sum_mul, ← Finset.mul_sum]
       ring
@@ -267,10 +269,13 @@ lemma measureReal_interval_le {k : ℕ} (a K : ℝ) (hK : 0 < K) :
     have h1 : ∫ x, Set.indicator {x | |S x| ≤ K} (fun _ => Real.exp (-(1 / 2))) x ∂μ
         ≤ ∫ x, Real.exp (-(S x ^ 2 / (2 * K ^ 2))) ∂μ := by
       refine integral_mono ((integrable_const _).indicator hm) hg fun x => ?_
-      refine Set.indicator_le' (fun y hy => ?_) (fun y _ => Real.exp_nonneg _) x
+      rw [Set.indicator_apply]
+      split_ifs with hx
+      swap
+      · exact Real.exp_nonneg _
       refine Real.exp_le_exp.2 (neg_le_neg ?_)
-      have hy2 : S y ^ 2 ≤ K ^ 2 := by
-        have : |S y| ≤ K := hy
+      have hy2 : S x ^ 2 ≤ K ^ 2 := by
+        have : |S x| ≤ K := hx
         exact sq_le_sq' (abs_le.1 this).1 (abs_le.1 this).2
       rw [div_le_iff₀ (by positivity)]
       linarith
@@ -309,12 +314,12 @@ theorem small_ball_sum {k : ℕ} (hk : 0 < k) {m σ2 ρ : ℝ} (hm : m = ∫ x, 
         linarith
       have hsq := norm_sq_charFun_le ν h3 hm hσ hρ ht
       have e : Real.exp (-(σ2 * t ^ 2 / 2)) = Real.exp (-(σ2 * t ^ 2 / 4)) ^ 2 := by
-        rw [sq, ← Real.exp_add]; ring_nf
+        rw [sq (Real.exp _), ← Real.exp_add]; ring_nf
       rw [e] at hsq
       have hle : ‖charFun ν t‖ ≤ Real.exp (-(σ2 * t ^ 2 / 4)) :=
         le_of_pow_le_pow_left₀ two_ne_zero (Real.exp_nonneg _) hsq
       have := pow_le_pow_left₀ (norm_nonneg _) hle k
-      rw [← Real.exp_nat_mul] at this
+      rw [← Real.exp_natCast_mul] at this
       have e2 : (k : ℝ) * -(σ2 * t ^ 2 / 4) = -(c * t ^ 2) := by rw [hc]; ring
       rw [e2] at this
       exact this.trans (le_add_of_nonneg_right (by positivity))
@@ -358,7 +363,7 @@ theorem small_ball_sum {k : ℕ} (hk : 0 < k) {m σ2 ρ : ℝ} (hm : m = ∫ x, 
     nlinarith [sq_nonneg K]
   · rw [hvc, hT]
     field_simp
-    ring
+    try ring
 
 end SmallBall
 end ProximityRoutesKPZ
