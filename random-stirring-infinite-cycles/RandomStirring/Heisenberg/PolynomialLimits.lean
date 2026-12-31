@@ -241,8 +241,7 @@ end
 noncomputable section
 open scoped Classical Topology
 open Set Filter Metric
-namespace Heisenberg.Pin
 
-end Heisenberg.Pin
-
+end
+end
 end OAI
