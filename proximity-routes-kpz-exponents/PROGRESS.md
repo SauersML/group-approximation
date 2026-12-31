@@ -92,7 +92,7 @@ Section 7 and the tools of Proposition 8.1 (added 12-31, second session):
 
 All of the above builds in `[library]` mode (commit efe6235487).
 
-## Chapter 2 (folder `ProximityRoutesKPZ/Ch2/`, lemma list in PLAN.md) — started, far from complete
+## Chapter 2 (folder `ProximityRoutesKPZ/Ch2/`, lemma list in PLAN.md): §§1-2 done, §§3-7 open
 
 Green in `[library]` mode at commit 10fb9753fb:
 * `ExpNorm.lean`: `ExpBound P X a` (`|X|_1 <= a`), `expNorm`, triangle, maximum of N, tail, moment
@@ -122,18 +122,25 @@ All of it is green on CI (commit of run 52976857317).
 For (2.1): use `exists_locErr_bound` for the small rectangles at the end of the halving and
 `ExpBound.sup` for the maxima; `qdev` bounds the single segments after `map_T_eq`.
 
-Added 12-31 (fifth session, `Ch2/`; check CI, some of these may still have errors):
+Added 12-31 (fifth session, `Ch2/`; all green on CI, run 52996674259, commit a8d0a1763a):
 * `Sweep.lean` (`cst`, `exists_sweep`), `Short.lean` (`Setting`, `Qs`, statement (2.1)
-  `exists_short`, `exists_dist_bound`), `First.lean` (`exists_first_bound`, first bound of
-  Lemma 2.1), `Indep.lean` (`lintegral_prod_classes`), `Upper.lean` (statement (2.3)
-  `exists_upper`), `Pieces.lean` (`Xp`, `decompose`: cutting a route at the cuts),
-  `Lower.lean` (statement (2.2) `exists_lower`, for `10^6 <= s`, `Q_s <= s/10^6`).
+  `exists_short`, `exists_dist_bound`).
+* `First.lean` `exists_first_bound`: first bound of Lemma 2.1, uniformly over two rectangles
+  (half sides `s/256` along, `C0 W_s` across), for points whose nearest set is a singleton.
+* `Indep.lean` (`lintegral_prod_classes`), `Upper.lean` (statement (2.3) `exists_upper`).
+* `Pieces.lean` (`SrcSet`, `Dc`, `Xp`, `sub_route`, `decompose`), `Lower.lean` (statement (2.2)
+  `exists_lower`, `exists_hole`, `tsum_pi_prod`).
+* `Every.lean` `exists_every`: every exponent, for one segment with `κ L <= l <= M L`.
+  (The uniform version over two intervals with every exponent is NOT proved; the plan below does
+  not need it beyond finitely many places.)
+* `Tube.lean` `exists_tube`: Lemma 2.2 for two given places within `W` of the two centres
+  (`split_route`, `norm_ge_add`).
+* `Nondeg.lean` `setting_Rq` (the setting holds with `A = R(L)` at every `L >= 1`),
+  `exists_nondegenerate`: at large records `P(|T_L/mu - L| > R(L)/4) >= p`.
 
 ### Plan for the rest of chapter 2 (no limits, no Prokhorov, no Arzela-Ascoli)
 
-* Lemma 2.1, every exponent: (2.2)+(2.3) with a large fixed `k` (`Q_(l/k) = k^-alpha Q_l`);
-  intervals: the first bound with prolongations `tau*s`, `D = tau^(-(1+alpha)/2)` in (2.1).
-* Lemma 2.2 (tube) as written.
+* NEXT: the modulus estimate (all inputs are proved).
 * Lemma 3.1 replaced by a modulus estimate before the limit: for every `eps` there is `delta`
   with, for large records `L`, `P(sup over boxes of |S^L(x,y)-S^L(x',y')| > eps) <= eps`
   (cut at time `tau*L` before the end, Lemma 2.2, reconnect, Lemma 2.1 at length `tau*L`).
