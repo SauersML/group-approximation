@@ -21,6 +21,16 @@ open Finset
 
 namespace ColdIsing.Words
 
+/-- Letters are compared by the decidable equality. -/
+@[reducible] def sumBEq (α β : Type*) [DecidableEq α] [DecidableEq β] : BEq (α ⊕ β) :=
+  instBEqOfDecidableEq
+
+/-- Letters are compared by the decidable equality. -/
+@[reducible] def optionBEq (α : Type*) [DecidableEq α] : BEq (Option α) :=
+  instBEqOfDecidableEq
+
+attribute [local instance 2000] sumBEq optionBEq
+
 section count
 
 variable {α : Type*} [Fintype α] [DecidableEq α]

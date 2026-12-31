@@ -26,6 +26,8 @@ open Finset FiniteMarkov
 
 namespace ColdIsing.Words
 
+attribute [local instance 2000] sumBEq optionBEq
+
 namespace Kinds
 
 variable {A : Type*} [Fintype A] [DecidableEq A] {K : Kinds A}
@@ -54,6 +56,7 @@ noncomputable def words (K : Kinds A) (n : A → Fin (K.T + 1)) : Finset (List (
 
 theorem mem_words {n : A → Fin (K.T + 1)} {w : List (Bool ⊕ A)} :
     w ∈ K.words n ↔ K.Fits n ∧ (∀ x, w.count x = K.cnt n x) ∧ K.Quiet w := by
+  classical
   unfold words
   split_ifs with h
   · rw [mem_filter, mem_lists]

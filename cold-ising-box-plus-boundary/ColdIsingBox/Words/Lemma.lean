@@ -25,6 +25,8 @@ open Finset FiniteMarkov
 
 namespace ColdIsing.Words
 
+attribute [local instance 2000] sumBEq optionBEq
+
 /-- Exchange the letters at the places `i` and `i + 1`. -/
 def swapAt {α : Type*} (i : ℕ) (w : List α) : List α :=
   match w[i]?, w[i + 1]? with
