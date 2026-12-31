@@ -31,7 +31,7 @@ open scoped ENNReal
 namespace ProximityRoutesKPZ
 namespace Relabel
 
-variable {I β : Type*} [DecidableEq I]
+variable {I β : Type*} [DecidableEq I] [MeasurableSpace β]
 
 /-- The source and the place of the step `m`. -/
 def trace : Strategy I β → (I → β) → ℕ → I × Option I
@@ -216,7 +216,7 @@ lemma isClosed_within (F : Finset (ℤ × ℤ)) : IsClosed (within F) :=
 
 lemma mem_within {F : Finset (ℤ × ℤ)} {a b : ℂ} :
     (a, b) ∈ within F ↔ ∃ k ∈ F, a ∈ csq k ∧ b ∈ csq k := by
-  simp [within]
+  simp only [within, mem_iUnion, mem_prod, exists_prop]
 
 lemma isClosed_endIn (q : ℤ × ℤ) : IsClosed (endIn q) := (isClosed_csq q).preimage continuous_snd
 
@@ -301,8 +301,7 @@ lemma choice_notMem (V : Set ℂ) (R : Finset (ℤ × ℤ)) : (choice E N μ K S
 
 lemma choice_of_best {V : Set ℂ} {R : Finset (ℤ × ℤ)} {q : ℤ × ℤ} (h : Best E N μ K S V R q) :
     choice E N μ K S V R
-      = (near R q, @decide (timeA E N μ K S V R q ≤ timeB E N μ K S V R q)
-          (Classical.propDecidable _)) := by
+      = (near R q, decide (timeA E N μ K S V R q ≤ timeB E N μ K S V R q)) := by
   have ex : ∃ q, Best E N μ K S V R q := ⟨q, h⟩
   unfold choice
   rw [dif_pos ex]
@@ -526,7 +525,7 @@ lemma measurable_pick (hE : IsNetworkRule E) (hv : Valid (mapOf E N μ K ∅)) (
   by_cases c : it.2 = true
   · simp only [c, iff_true]
     exact le
-  · simp only [c, iff_false]
+  · simp only [c, Bool.false_eq_true, iff_false]
     exact le.compl
 
 lemma measurableSet_slog (hE : IsNetworkRule E) (hv : Valid (mapOf E N μ K ∅))
