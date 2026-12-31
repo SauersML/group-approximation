@@ -462,8 +462,9 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
       rw [← hν]
       rw [← Measure.prod_restrict, Measure.restrict_univ] at h4 ⊢
       rw [← integral_prod _ h4]
-      refine integral_congr_ae (ae_restrict_of_ae ?_)
-      refine Measure.quasiMeasurePreserving_fst.ae ((hFj g).and (hJj g)) |>.mono fun p h => ?_
+      refine integral_congr_ae ?_
+      refine (Measure.quasiMeasurePreserving_fst.ae
+        (ae_restrict_of_ae ((hFj g).and (hJj g)))).mono fun p h => ?_
       change Φ (inSide (!i) g • p.1, p.2) = t g p
       rw [hΦe, h.2 p.2]
       dsimp only [ht]
