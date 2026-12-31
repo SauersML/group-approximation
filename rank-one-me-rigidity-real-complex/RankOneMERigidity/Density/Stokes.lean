@@ -56,7 +56,7 @@ theorem integral_pair_extDeriv (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ E
       refine Fin.cons_injective_iff.2 ⟨?_, Fin.natAdd_injective _ _⟩
       rintro ⟨j, hj⟩
       have := congrArg Fin.val hj
-      simp at this
+      simp at this <;>
       omega⟩ with hq₂
   have q₂0 : q₂ 0 = Fin.castAdd (m + 1) 0 := rfl
   have q₂s : ∀ j : Fin (m + 1), q₂ j.succ = Fin.natAdd (m + 1) j := fun j => rfl
@@ -130,7 +130,7 @@ theorem integral_pair_extDeriv (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ E
         rw [hσ, Perm.mul_apply, hfix]
         rintro ⟨i, hi⟩
         have := congrArg Fin.val hi
-        simp [hq₁] at this
+        simp [hq₁] at this <;>
         omega
       have et : t σ = r.removeNth fun i => e (σ' (Fin.castAdd (m + 1) i)) := by
         funext j
@@ -190,7 +190,7 @@ theorem integral_pair_extDeriv (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ E
           simp [q₂0] at this
         · intro hi
           have := congrArg Fin.val hi
-          simp [q₂s] at this
+          simp [q₂s] at this <;>
           omega
       have eu : u σ = r.removeNth (x σ') := by
         funext j
@@ -293,19 +293,19 @@ theorem integral_pair_extDeriv_pullback (e : Module.Basis (Fin ((m + 1) + (m + 1
   have hβs : ∀ n, ContDiff ℝ 1 (β n) := by
     intro n
     have h1 : ContDiff ℝ 1 fun y => c (Gn n y) :=
-      (hc.comp (hGns n)).of_le (by exact_mod_cast le_top)
+      (hc.comp (hGns n)).of_le (coe_le_infty 1)
     have h2 : ContDiff ℝ 1 fun y => fderiv ℝ (Gn n) y :=
-      (hGns n).fderiv_right (by exact_mod_cast le_top)
-    exact contDiff_continuousAlternatingMapCompContinuousLinearMap h1 h2
+      (hGns n).fderiv_right (coe_le_infty 2)
+    exact contDiff_compForm.comp (h1.prodMk h2)
   have hβc : ∀ n y, extDeriv (β n) y = 0 := by
     intro n y
     simp only [hβ]
     rw [extDeriv_pullback (r := ∞) ((hc.differentiable (by simp)) _) ((hGns n).contDiffAt)
-      (by rw [minSmoothness_of_isRCLikeNormedField]; exact_mod_cast le_top), hclosed]
+      (by rw [minSmoothness_of_isRCLikeNormedField]; exact coe_le_infty 2), hclosed]
     ext v
     rfl
   have zero : ∀ n, ∫ y, pair e (extDeriv η y) (β n y) ∂μ = 0 := fun n =>
-    integral_pair_extDeriv e μ (hη.of_le (by exact_mod_cast le_top)) hηc (hβs n) (hβc n)
+    integral_pair_extDeriv e μ (hη.of_le (coe_le_infty 1)) hηc (hβs n) (hβc n)
   -- the limit
   obtain ⟨CW, hCW0, hCW⟩ := norm_pair_le e
   obtain ⟨Cc, hCc⟩ := (isCompact_closedBall (0 : E) C0).exists_bound_of_continuousOn
@@ -314,7 +314,7 @@ theorem integral_pair_extDeriv_pullback (e : Module.Basis (Fin ((m + 1) + (m + 1
     (hCc 0 (Metric.mem_closedBall_self ((norm_nonneg _).trans (hC0 0))))
   have hdη : Continuous fun y => extDeriv η y := by
     have h1 : Continuous fun y => fderiv ℝ η y :=
-      (hη.of_le (by exact_mod_cast le_top : (1 : WithTop ℕ∞) ≤ ∞)).continuous_fderiv one_ne_zero
+      (hη.of_le (coe_le_infty 1)).continuous_fderiv one_ne_zero
     exact (ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ E ℂ).continuous.comp h1
   have hdηc : HasCompactSupport fun y => extDeriv η y :=
     (hηc.fderiv ℝ).comp_left (g := ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ E ℂ)
@@ -341,9 +341,7 @@ theorem integral_pair_extDeriv_pullback (e : Module.Basis (Fin ((m + 1) + (m + 1
     · refine ae_of_all _ fun y => ?_
       have h1 : Tendsto (fun n => β n y) atTop
           (𝓝 ((c (G y)).compContinuousLinearMap (DG y))) := by
-        have h2 := ((contDiff_continuousAlternatingMapCompContinuousLinearMap (𝕜 := ℝ)
-          (n := 0) (f := fun p : Form E (m + 1) × (E →L[ℝ] E) => p.1)
-          (g := fun p => p.2) contDiff_fst contDiff_snd).continuous).tendsto
+        have h2 := (contDiff_compForm (E := E) (k := m + 1) (n := 0)).continuous.tendsto
           (c (G y), DG y)
         exact h2.comp (((hc.continuous.tendsto _).comp (lim y)).prodMk_nhds (limD y))
       exact (hpair.tendsto _).comp (tendsto_const_nhds.prodMk_nhds h1)

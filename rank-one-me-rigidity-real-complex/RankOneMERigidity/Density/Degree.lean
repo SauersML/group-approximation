@@ -47,9 +47,7 @@ noncomputable def pull (F : V → V) (c : V → Form V k) (y : V) : Form V k :=
 
 theorem continuous_compForm : Continuous fun p : Form V k × (V →L[ℝ] V) =>
     p.1.compContinuousLinearMap p.2 :=
-  (contDiff_continuousAlternatingMapCompContinuousLinearMap (𝕜 := ℝ) (n := 0)
-    (f := fun p : Form V k × (V →L[ℝ] V) => p.1) (g := fun p => p.2) contDiff_fst
-    contDiff_snd).continuous
+  (contDiff_compForm (E := V) (k := k) (n := 0)).continuous
 
 theorem continuous_normz (𝓗 : Space V B) {c : V → Form V k} (hc : Continuous c) :
     Continuous (normz 𝓗 c) :=
@@ -677,7 +675,7 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
     have hsm1 : ∀ (η : Ω → V → Form V m) ω, ContDiff ℝ ∞ (η ω) →
         ContDiff ℝ 1 (extDeriv (η ω)) := by
       intro η ω h
-      have h1 : ContDiff ℝ 1 (fderiv ℝ (η ω)) := h.fderiv_right (by exact_mod_cast le_top)
+      have h1 : ContDiff ℝ 1 (fderiv ℝ (η ω)) := h.fderiv_right (coe_le_infty 2)
       exact (ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ V ℂ).contDiff.comp h1
     have swap : ∀ x y : Ω × V → Form V (m + 1),
         P x y = ((Equiv.Perm.sign (swapHalves (m + 1)) : ℤ) : ℂ) * P y x := by
@@ -724,10 +722,10 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
       refine fub _ _ hE hE' fun ω => ?_
       simp only [hEd, hEd']
       rw [hpn]
-      refine integral_pair_extDeriv e volume ((h5 ω).of_le (by exact_mod_cast le_top)) (h6 ω)
+      refine integral_pair_extDeriv e volume ((h5 ω).of_le (coe_le_infty 1)) (h6 ω)
         (hsm1 η' ω (h5' ω)) fun z => ?_
       rw [extDeriv_extDeriv (r := ∞) (h5' ω) (by
-        rw [minSmoothness_of_isRCLikeNormedField]; exact_mod_cast le_top)]
+        rw [minSmoothness_of_isRCLikeNormedField]; exact coe_le_infty 2)]
       rfl
     have TTs : ∀ s t, P (T (f s) (c s)) (T (f' t) (c' t)) = 0 := fun s t =>
       TT _ _ _ _ (h1 s) (h1' t) (h2 s) (h2' t) (h3 s) (h3' t) (h4 s) (h4' t)

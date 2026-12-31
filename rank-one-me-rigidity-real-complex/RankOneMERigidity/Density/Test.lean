@@ -175,12 +175,12 @@ theorem pull_radial_smooth {k : ℕ} (A : Form (V K n) k) :
     ContDiff ℝ ∞ (pull radial fun _ => A) ∧ ∀ y, extDeriv (pull radial fun _ => A) y = 0 := by
   refine ⟨?_, fun y => ?_⟩
   · have h1 : ContDiff ℝ ∞ fun y : V K n => fderiv ℝ radial y :=
-      contDiff_radial.fderiv_right (by exact_mod_cast le_top)
-    exact contDiff_continuousAlternatingMapCompContinuousLinearMap contDiff_const h1
+      contDiff_radial.fderiv_right (coe_le_infty (⊤ + 1))
+    exact contDiff_compForm.comp (contDiff_const.prodMk h1)
   · have h1 := extDeriv_pullback (𝕜 := ℝ) (r := ∞) (ω := fun _ : V K n => A)
       (f := radial (K := K) (n := n)) (x := y) (differentiableAt_const _)
       contDiff_radial.contDiffAt
-      (by rw [minSmoothness_of_isRCLikeNormedField]; exact_mod_cast le_top)
+      (by rw [minSmoothness_of_isRCLikeNormedField]; exact coe_le_infty 2)
     refine h1.trans ?_
     have h2 : extDeriv (fun _ : V K n => A) (radial y) = 0 := by
       unfold extDeriv
