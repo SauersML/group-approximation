@@ -352,8 +352,12 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     have h1 := measurable_Dc (E := E) Law.randomPoints hE
       (fun Ξ : Law.Config => Ends E Ξ.1 x e s W k i j)
       (fun Ξ : Law.Config => Ends E Ξ.1 x e s W k (i + 1) j')
-      (fun g hg u hu => measurableSet_srcSet Law.randomPoints hE _ _ _ hg hu)
-      (fun g hg u hu => measurableSet_srcSet Law.randomPoints hE _ _ _ hg hu) hM0
+      (fun g hg u hu => by
+        simp only [Ends]
+        exact measurableSet_srcSet Law.randomPoints hE _ _ _ hg hu)
+      (fun g hg u hu => by
+        simp only [Ends]
+        exact measurableSet_srcSet Law.randomPoints hE _ _ _ hg hu) hM0
     simp only [hX, Xp]
     exact Measurable.ite (measurableSet_allOcc Law.randomPoints _ n hs0)
       (((h1.max measurable_const).div_const μ).const_sub _) measurable_const
@@ -515,9 +519,9 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
           linarith
         rw [div_le_iff₀ hQ0]
         refine (mul_le_mul_of_nonneg_left h1 hlam0.le).trans ?_
-        have h5 : κ ≤ lam * (1 / (4 * μ)) :=
-          mul_le_mul_of_nonneg_left (show min c3 (1 / (4 * μ)) ≤ 1 / (4 * μ) from min_le_right _ _)
-          hlam0.le
+        have h5 : κ ≤ lam * (1 / (4 * μ)) := by
+          rw [hκ]
+          exact mul_le_mul_of_nonneg_left (min_le_right _ _) hlam0.le
         have h6 := mul_le_mul h5 (mul_le_mul_of_nonneg_left hQW (abs_nonneg (d : ℝ)))
           (by positivity) (by positivity)
         have e1 : lam * -(|(d : ℝ)| * W / (4 * μ)) = -(lam * (1 / (4 * μ)) * (|(d : ℝ)| * W)) := by
@@ -587,7 +591,9 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       have := rpow_le_rpow_of_exponent_le (show (1 : ℝ) ≤ 1 + 4 * μ by linarith)
         (show α ≤ 1 by linarith)
       rwa [rpow_one] at this
-    have hQQσ : Q ≤ Qs α L A σ := Qs_mono hα.le hL0 hA0.le hs0.le hσlo
+    have hQQσ : Q ≤ Qs α L A σ := by
+      rw [hQ]
+      exact Qs_mono hα.le hL0 hA0.le hs0.le hσlo
     set Zs : Ω → ℝ := fun a => |Z a| + Em i j a + Em (i + 1) j' a with hZs
     have hZsb : ExpBound P Zs (Cs * Q) := by
       have h1 : ExpBound P (fun a => |Z a|) (C1 * (1 + 4 * μ) * Q) := by
@@ -722,8 +728,10 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
           rw [e2]
           exact (abs_sub _ _).trans (by linarith)
         have hΔlo : |(d : ℝ)| * W / 3 ≤ |Δ| := by
-          have h10 := abs_sub_abs_le_abs_sub ((d : ℝ) * W) Δ
-          rw [abs_sub_comm, abs_mul, abs_of_pos hW0] at h10
+          have h10 : |(d : ℝ) * W| - |Δ| ≤ |Δ - (d : ℝ) * W| := by
+            rw [abs_sub_comm Δ]
+            exact abs_sub_abs_le_abs_sub _ _
+          rw [abs_mul, abs_of_pos hW0] at h10
           have h11 := mul_le_mul_of_nonneg_right hd3' hW0.le
           linarith
         have hΔhi : |Δ| ≤ |(d : ℝ)| * W + W := by
@@ -1047,6 +1055,7 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     refine mul_le_mul_of_nonneg_left ?_ hθ0.le
     have : cst E μ (ω a) x y = pathLength l / μ := by rw [hlen]; rfl
     rw [this]
+    simp only [hX]
     exact hj
   refine (lintegral_mono_ae key).trans ?_
   have hm : ∀ d, AEMeasurable (fun a => Pd d a * ENNReal.ofReal (H a)) P := fun d =>
