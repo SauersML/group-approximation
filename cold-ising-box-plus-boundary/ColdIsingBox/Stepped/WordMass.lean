@@ -82,7 +82,7 @@ theorem exists_wordModel {k : ℕ} (hk : 2 ≤ k) : ∃ β₀ : ℝ, ∀ β ≥ 
   refine (h β hβ g Q H L M Rm κ.1 κ.2 (env κ hκ) hH hQ (V₀ κ) (hV₀ κ hκ).1
     (hV₀ κ hκ).2).trans ?_
   rw [mul_assoc C]
-  refine mul_le_mul ?_ (hw κ hκ) (Real.exp_pos _).le hC0
+  refine mul_le_mul ?_ (by convert hw κ hκ) (Real.exp_pos _).le hC0
   rw [hC]
   exact mul_le_mul_of_nonneg_left (le_max_left _ _) (mul_nonneg hs (Real.exp_pos _).le)
 
