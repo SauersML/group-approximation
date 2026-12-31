@@ -140,17 +140,23 @@ Proved, library build green at 545b854861 (31 Dec):
   `mu(class) * Var(f | class) <= 2 e^2 * sum over typical U and standard groups G of
   mu(U) (f U - f (removeW U G))^2 + L^(c - beta/c) osc^2`.  Condition: `H >= 4096 (k+1) L (|Q|+1)`.
 
-**Pair sum bounded by flip energy (31 Dec), done.** `Stepped/PathCount.lean` carries the paths for
-all bases and special groups at once: `spec_near` (the base and special walls are one floor within
-distance one of a standard group; its height splits the states) and `spec_determined` (`spec g U`
-is determined by the columns outside `covered G`). `stepLabelled` / `exists_step_paths` need no
-fixed class. `Stepped/PairSum.lean`: `exists_pair_sum_le` bounds
-`sum_U sum_G mu(U) (f U - f (removeW U G))^2`, `f = meanOf`, by `L^(5 c beta)` times flip energy
-plus error. To do: instantiate `D`, `J`, `r` and join with `exists_cond_vari_le` (`Ts` = union of
-the `typClass`, disjoint classes).
+**The step-independent half of (7) is done** (library green, run 52987681767, 31 Dec):
+* `Stepped/PathCount.lean`: paths carried for all bases and special groups at once (`spec_near`,
+  `spec_determined`).
+* `Stepped/PairSum.lean`: `exists_pair_sum_le` (removal changes bounded by flip energy).
+* `Stepped/Given.lean`: **`exists_given_vari_le`** (d = 3): for any set of classes near the level,
+  `sum mu(class) Var(meanOf F | class) <= L^(c beta) * flip energy + small errors`.
 
-**Not started: the step as a word** (letters, renewals, decorations, `rho`, sections 4 to 6 of
-[S]; the map from the special group to `Words.Kinds`).
+**Still open in P7: the step as a word.** Nothing of it is in Lean. Target:
+`Words.Kinds.variance_regular_le` (W5, green). Needed, following section 5 of
+`cold-ising-plus-boundary-...-dimension-3-proof` and section 4 of [S]:
+1. The law of the special group alone: sum `stepWeight` over the standard groups (second polymer
+   expansion in the plane, `Theta_R`, with `ClusterExpansion/Gas.lean`).
+2. Positive weights: decorations `q_R >= 0`; renewals; letters as a finite alphabet with a size
+   cut; the map words <-> decorated special groups (bijection, weights factorize).
+3. Tail bound `sum p_a e^(30 w_a) <= 1/1000` (`Kinds.Good`), `Kinds.Symm` (rotation-reflection).
+4. `hup`, `hlow`: `log rho` against `Kinds.cost2`, from `Stepped.abs_logRho_sub_le`.
+5. Then apply `variance_regular_le`. P8 also needs the local moves (two short stretches).
 
 ## Remaining
 No `sorry` anywhere. Open hypotheses:
@@ -159,12 +165,12 @@ No `sorry` anywhere. Open hypotheses:
    padding `C log_2 L` is enough for the proved resets; whether the paper's proof for `d >= 4`,
    which takes `C L`, works with it has not been checked.
 
-State: the library build is green (run 52976656474, 31 Dec).
+State: the library build is green (run 52987681767, 31 Dec).
 
 ## Next step
 The goal is the theorem with no hypothesis, for every `d >= 3`. Open, in the order to take them:
 1. W5 estimate (9): see the W5 notes.
-2. The joined path family (above), then the special group as a random word (letters, renewals,
+2. The special group as a random word (letters, renewals,
    decorations, `rho`; section 5 of the dimension 3 paper). Nothing of this is in Lean.
 4. P8.
 5. `d >= 4`: the paper `cold-ising-mixes-fast-in-dimension-4-and-higher` (or
