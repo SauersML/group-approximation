@@ -173,45 +173,46 @@ theorem efron_stein : ∀ (n : ℕ) (X : Fin n → Type*) [∀ i, MeasurableSpac
     simp [h]
   | succ n ih =>
     intro X _ μ _ f hf h2
-    set φ := MeasurableEquiv.piFinSuccAbove X 0 with hφ
-    have hmp := measurePreserving_piFinSuccAbove μ 0
     set ν := Measure.pi fun j : Fin n => μ (Fin.succ j) with hν
-    have hmp' : MeasurePreserving φ.symm ((μ 0).prod ν) (Measure.pi μ) := by
-      have h := hmp.symm _
-      simpa only [Fin.succAbove_zero] using h
+    set ψ : X 0 × (∀ j : Fin n, X (Fin.succ j)) → ∀ i, X i := fun p => Fin.cons p.1 p.2 with hψ
+    have hψm : Measurable ψ := by
+      refine measurable_pi_iff.2 fun i => ?_
+      induction i using Fin.cases with
+      | zero => simpa only [hψ, Fin.cons_zero] using measurable_fst
+      | succ j =>
+        simp only [hψ, Fin.cons_succ]
+        exact (measurable_pi_apply j).comp measurable_snd
+    have hmap : Measure.pi μ = ((μ 0).prod ν).map ψ := by
+      refine Measure.pi_eq fun t ht => ?_
+      have e : ψ ⁻¹' Set.univ.pi t = t 0 ×ˢ Set.univ.pi fun j : Fin n => t j.succ := by
+        ext p
+        simp only [hψ, Set.mem_preimage, Set.mem_univ_pi, Set.mem_prod, Fin.forall_fin_succ,
+          Fin.cons_zero, Fin.cons_succ]
+      rw [Measure.map_apply hψm (MeasurableSet.univ_pi ht), e, Measure.prod_prod, hν,
+        Measure.pi_pi, Fin.prod_univ_succ]
+    have hmp' : MeasurePreserving ψ ((μ 0).prod ν) (Measure.pi μ) := ⟨hψm, hmap.symm⟩
     set F : X 0 × (∀ j : Fin n, X (Fin.succ j)) → ℝ := fun p => f (Fin.cons p.1 p.2) with hF
-    have hFe : F = f ∘ φ.symm := by
-      funext p
-      simp only [hF, hφ, comp_apply, MeasurableEquiv.piFinSuccAbove_symm_apply,
-        Fin.insertNthEquiv_apply, Fin.insertNth_zero']
+    have hFe : F = f ∘ ψ := rfl
     have hFm : Measurable F := by
       rw [hFe]
-      exact hf.comp φ.symm.measurable
+      exact hf.comp hψm
     have hF2 : MemLp F 2 ((μ 0).prod ν) := by
       rw [hFe]
       exact h2.comp_measurePreserving hmp'
     have transfer : ∀ G : (∀ i, X i) → ℝ≥0∞, Measurable G →
         ∫⁻ x, G x ∂(Measure.pi μ) = ∫⁻ p, G (Fin.cons p.1 p.2) ∂((μ 0).prod ν) := by
       intro G hG
-      rw [← hmp'.lintegral_comp hG]
-      refine lintegral_congr fun p => ?_
-      simp only [hφ, MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv_apply,
-        Fin.insertNth_zero']
+      exact (hmp'.lintegral_comp hG).symm
     have hev : evariance f (Measure.pi μ) = evariance F ((μ 0).prod ν) := by
       have hmean : ∫ x, f x ∂(Measure.pi μ) = ∫ p, F p ∂((μ 0).prod ν) := by
-        rw [hFe]
-        exact (hmp'.integral_comp φ.symm.measurableEmbedding f).symm
+        rw [hmap, integral_map hψm.aemeasurable hf.aestronglyMeasurable]
       unfold evariance
       rw [transfer _ ((hf.sub measurable_const).enorm.pow_const 2), hmean]
     rw [hev, Fin.sum_univ_succ]
     refine (evariance_prod_le hFm hF2).trans (add_le_add (le_of_eq ?_) ?_)
     · have hG := measurable_evariance_update μ hf 0
       rw [transfer _ hG, lintegral_prod_symm (μ := μ 0) (ν := ν) _
-        (hG.comp (by
-          have : Measurable fun p : X 0 × (∀ j : Fin n, X (Fin.succ j)) => φ.symm p :=
-            φ.symm.measurable
-          simpa only [hφ, MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv_apply,
-            Fin.insertNth_zero'] using this)).aemeasurable]
+        (hG.comp hψm).aemeasurable]
       refine lintegral_congr fun b => ?_
       simp only [Fin.update_cons_zero, hF, lintegral_const, measure_univ, mul_one]
     · have hsq := hF2.integrable_sq.prod_right_ae
@@ -228,9 +229,7 @@ theorem efron_stein : ∀ (n : ℕ) (X : Fin n → Type*) [∀ i, MeasurableSpac
       have hm : ∀ j : Fin n, Measurable fun p : X 0 × (∀ j : Fin n, X (Fin.succ j)) =>
           evariance (fun y => f (update (Fin.cons p.1 p.2 : ∀ i, X i) j.succ y)) (μ j.succ) := by
         intro j
-        have h := (measurable_evariance_update μ hf j.succ).comp φ.symm.measurable
-        simpa only [comp_def, hφ, MeasurableEquiv.piFinSuccAbove_symm_apply,
-          Fin.insertNthEquiv_apply, Fin.insertNth_zero'] using h
+        exact (measurable_evariance_update μ hf j.succ).comp hψm
       rw [lintegral_finsetSum]
       · refine Finset.sum_congr rfl fun j _ => ?_
         rw [transfer _ (measurable_evariance_update μ hf j.succ),

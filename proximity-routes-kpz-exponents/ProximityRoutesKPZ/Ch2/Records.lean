@@ -257,5 +257,136 @@ lemma Mq_le_pow_card {K : ℝ} (hK : 1 ≤ K)
       rw [Nat.floor_natCast] at h1 h2
       exact hr ⟨L, hL, h1, h2⟩
 
+/-- **Corollary 7.2**, from the lower bound of Proposition 7.1 and the upper growth of
+Proposition 3.3: between `h^100` and `h^4000` at least `c log h` dyadic intervals contain a record,
+and `R ≥ h^4` at these records. -/
+theorem many_records {c C : ℝ} (hc : 0 < c) (hC : 0 < C)
+    (hlow : ∀ᶠ n : ℕ in atTop, c * (n : ℝ) ^ (1 / 20 : ℝ) ≤ q n)
+    (hup : ∀ s t : ℝ, 1 ≤ s → s ≤ t →
+      Rq q (1 / 100) t ≤ C * (t / s) ^ (7 / 10 : ℝ) * Rq q (1 / 100) s) :
+    ∃ c' : ℝ, 0 < c' ∧ ∀ᶠ h : ℝ in atTop,
+      c' * log h ≤ (recordScales q (1 / 100) ⌈100 * logb 2 h⌉₊ ⌊4000 * logb 2 h⌋₊).card ∧
+      ∀ L : ℕ, IsRecord q (1 / 100) L → h ^ 100 ≤ (L : ℝ) → h ^ 4 ≤ Rq q (1 / 100) L := by
+  set α : ℝ := 1 / 100 with hα
+  set K : ℝ := max 2 (C * 2 ^ (7 / 10 : ℝ)) with hK
+  have hK1 : 1 < K := lt_of_lt_of_le one_lt_two (le_max_left _ _)
+  have hlK : 0 < log K := log_pos hK1
+  have hl2 : (0 : ℝ) < log 2 := log_pos one_lt_two
+  have hdouble : ∀ j : ℕ, Mq q α (2 ^ (j + 1) : ℕ) ≤ K * Mq q α (2 ^ j : ℕ) := by
+    intro j
+    set t : ℝ := ((2 ^ j : ℕ) : ℝ) with ht
+    have ht1 : 1 ≤ t := by
+      rw [ht]; exact_mod_cast Nat.one_le_two_pow
+    have ht0 : 0 < t := one_pos.trans_le ht1
+    have e : ((2 ^ (j + 1) : ℕ) : ℝ) = 2 * t := by rw [ht]; push_cast; ring
+    rw [e]
+    have h := hup t (2 * t) ht1 (by linarith)
+    rw [mul_div_assoc, div_self ht0.ne', mul_one] at h
+    have h1 : t ^ α * Mq q α (2 * t) ≤ (2 * t) ^ α * Mq q α (2 * t) :=
+      mul_le_mul_of_nonneg_right (rpow_le_rpow ht0.le (by linarith) (by rw [hα]; norm_num))
+        Mq_pos.le
+    have h2 : t ^ α * Mq q α (2 * t) ≤ t ^ α * (K * Mq q α t) := by
+      refine h1.trans (h.trans ?_)
+      rw [Rq, mul_left_comm]
+      exact mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_right (le_max_right _ _) Mq_pos.le) (rpow_nonneg ht0.le _)
+    exact le_of_mul_le_mul_left h2 (rpow_pos_of_pos ht0 _)
+  obtain ⟨N, hN⟩ := eventually_atTop.1 hlow
+  set A : ℝ := C * Rq q α 1 with hA
+  have hA0 : 0 < A := mul_pos hC (Rq_pos one_pos)
+  refine ⟨1 / log K, by positivity, ?_⟩
+  have hlog : Tendsto log atTop atTop := tendsto_log_atTop
+  filter_upwards [eventually_ge_atTop (2 : ℝ), eventually_ge_atTop (N : ℝ),
+    eventually_ge_atTop c⁻¹, hlog.eventually_ge_atTop (log A - log c + log 2)]
+    with h h2 hNh hch hlh
+  have hh0 : (0 : ℝ) < h := by linarith
+  have hh1 : (1 : ℝ) ≤ h := by linarith
+  set l : ℝ := logb 2 h with hl
+  have hl1 : 1 ≤ l := by
+    rw [hl, le_logb_iff_rpow_le one_lt_two hh0, rpow_one]
+    exact h2
+  have hll : l * log 2 = log h := by
+    rw [hl, logb, div_mul_cancel₀ _ hl2.ne']
+  set j0 := ⌈100 * l⌉₊ with hj0
+  set j1 := ⌊4000 * l⌋₊ with hj1
+  have hj0l : (j0 : ℝ) ≤ 100 * l + 1 := (Nat.ceil_lt_add_one (by positivity)).le
+  have hj0g : 100 * l ≤ (j0 : ℝ) := Nat.le_ceil _
+  have hj1g : 4000 * l - 1 ≤ (j1 : ℝ) := (Nat.sub_one_lt_floor _).le
+  have hj : j0 ≤ j1 := by
+    have : (j0 : ℝ) ≤ j1 := by linarith
+    exact_mod_cast this
+  have big : ∀ L : ℕ, h ^ 100 ≤ (L : ℝ) → c * h ^ 5 ≤ q L := by
+    intro L hL
+    have h3 : h ≤ h ^ 100 := le_self_pow₀ hh1 (by norm_num)
+    have h4 : N ≤ L := by exact_mod_cast hNh.trans (h3.trans hL)
+    refine le_trans (mul_le_mul_of_nonneg_left ?_ hc.le) (hN L h4)
+    have h5 : ((h ^ 100 : ℝ)) ^ (1 / 20 : ℝ) = h ^ 5 := by
+      rw [← rpow_natCast h 100, ← rpow_mul hh0.le, ← rpow_natCast h 5]
+      norm_num
+    rw [← h5]
+    exact rpow_le_rpow (by positivity) hL (by norm_num)
+  constructor
+  swap
+  · intro L hL hLh
+    have h3 : h ^ 4 ≤ c * h ^ 5 := by
+      have : 1 ≤ c * h := by
+        have := mul_le_mul_of_nonneg_left hch hc.le
+        rwa [mul_inv_cancel₀ hc.ne'] at this
+      calc h ^ 4 = 1 * h ^ 4 := (one_mul _).symm
+        _ ≤ c * h * h ^ 4 := mul_le_mul_of_nonneg_right this (by positivity)
+        _ = c * h ^ 5 := by ring
+    rw [← hL.2]
+    exact h3.trans (big L hLh)
+  have hcard := Mq_le_pow_card hK1.le hdouble hj
+  set n := (recordScales q α j0 j1).card with hn
+  have pow2 : ∀ j : ℕ, ((2 ^ j : ℕ) : ℝ) = (2 : ℝ) ^ (j : ℝ) := fun j => by
+    rw [rpow_natCast]; push_cast; rfl
+  have hlo : c * (2 : ℝ) ^ ((j1 : ℝ) * (1 / 20 - α)) ≤ Mq q α (2 ^ j1 : ℕ) := by
+    have h1 : h ^ 100 ≤ ((2 ^ j1 : ℕ) : ℝ) := by
+      have e : h ^ 100 = (2 : ℝ) ^ (100 * l) := by
+        rw [mul_comm, rpow_mul zero_le_two, hl, rpow_logb two_pos (by norm_num) hh0]
+        exact (rpow_natCast h 100).symm
+      rw [pow2, e]
+      exact rpow_le_rpow_of_exponent_le one_le_two (by linarith)
+    have h3 : h ≤ h ^ 100 := le_self_pow₀ hh1 (by norm_num)
+    have h4 : N ≤ 2 ^ j1 := by exact_mod_cast hNh.trans (h3.trans h1)
+    have h5 := mul_le_mul_of_nonneg_right (hN _ h4)
+      (rpow_nonneg (Nat.cast_nonneg (α := ℝ) (2 ^ j1)) (-α))
+    refine le_trans (le_of_eq ?_) (h5.trans (le_Mq Nat.one_le_two_pow (by rw [Nat.floor_natCast])))
+    rw [mul_assoc, ← rpow_add (by positivity), pow2, ← rpow_mul zero_le_two]
+    congr 2
+  have hhi : Mq q α (2 ^ j0 : ℕ) ≤ A * (2 : ℝ) ^ ((j0 : ℝ) * (7 / 10 - α)) := by
+    set t : ℝ := ((2 ^ j0 : ℕ) : ℝ) with ht
+    have ht1 : 1 ≤ t := by
+      rw [ht]; exact_mod_cast Nat.one_le_two_pow
+    have ht0 : 0 < t := one_pos.trans_le ht1
+    have h1 := hup 1 t le_rfl ht1
+    rw [div_one, Rq] at h1
+    have e : t ^ (7 / 10 : ℝ) = t ^ α * (2 : ℝ) ^ ((j0 : ℝ) * (7 / 10 - α)) := by
+      have : (2 : ℝ) ^ ((j0 : ℝ) * (7 / 10 - α)) = t ^ (7 / 10 - α) := by
+        rw [ht, pow2, ← rpow_mul zero_le_two]
+      rw [this, ← rpow_add ht0]
+      congr 1
+      ring
+    refine le_of_mul_le_mul_left (h1.trans_eq ?_) (rpow_pos_of_pos ht0 α)
+    rw [e, hA]
+    ring
+  have h1 : c * (2 : ℝ) ^ ((j1 : ℝ) * (1 / 20 - α))
+      ≤ K ^ n * (A * (2 : ℝ) ^ ((j0 : ℝ) * (7 / 10 - α))) :=
+    hlo.trans (hcard.trans (mul_le_mul_of_nonneg_left hhi (pow_nonneg (by linarith) _)))
+  have hK0 : 0 < K := by linarith
+  have h3 := log_le_log (mul_pos hc (rpow_pos_of_pos two_pos _)) h1
+  rw [log_mul hc.ne' (rpow_pos_of_pos two_pos _).ne', log_rpow two_pos,
+    log_mul (pow_pos hK0 _).ne' (mul_pos hA0 (rpow_pos_of_pos two_pos _)).ne', log_pow,
+    log_mul hA0.ne' (rpow_pos_of_pos two_pos _).ne', log_rpow two_pos] at h3
+  have e1 : (1 / 20 : ℝ) - α = 4 / 100 := by rw [hα]; norm_num
+  have e2 : (7 / 10 : ℝ) - α = 69 / 100 := by rw [hα]; norm_num
+  rw [e1, e2] at h3
+  have h4 := mul_le_mul_of_nonneg_right hj1g hl2.le
+  have h5 := mul_le_mul_of_nonneg_right hj0l hl2.le
+  have hlh0 : 0 ≤ log h := log_nonneg hh1
+  rw [one_div_mul_eq_div, div_le_iff₀ hlK]
+  nlinarith
+
 end Ch2
 end ProximityRoutesKPZ
