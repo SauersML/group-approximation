@@ -140,13 +140,22 @@ Proved, library build green at 545b854861 (31 Dec):
   `mu(class) * Var(f | class) <= 2 e^2 * sum over typical U and standard groups G of
   mu(U) (f U - f (removeW U G))^2 + L^(c - beta/c) osc^2`.  Condition: `H >= 4096 (k+1) L (|Q|+1)`.
 
-**Open for (7) with a step** (the next step): bound the pair sum in `exists_cond_vari_le`, with
-`f = meanOf beta (ground g) Lambda F`, by the flip energy.  `exists_step_paths` gives `Labelled`
-only for one base and special group (`Carried.base`), and `Labelled.sum_le` has a global energy, so
-the classes must be joined into one family.  `PathCount.stepLabelled` uses `Carried.base` in
-`starts`, `labels`, `sets`.  Idea: the special group is a single floor near a standard group, so
-`card_carried` and the labels only need the height there (a factor `2 rho + 1 <= L^p`); for `starts`
-the base and special group must still be recovered from the state and the label.
+**Pair sum bounded by flip energy (31 Dec), up to one open step.** `Stepped/PathCount.lean` now
+carries the paths for all bases and special groups at once: `spec_near` (the base and special walls
+are one floor within distance one of a standard group), the height of that floor splits the states,
+and `stepLabelled` / `exists_step_paths` need no fixed class. `Stepped/PairSum.lean`:
+`exists_pair_sum_le` bounds `sum_U sum_G mu(U) (f U - f (removeW U G))^2`, `f = meanOf`, by
+`L^(5 c beta)` times flip energy plus error. Take `Ts` = union of the `typClass` of
+`exists_cond_vari_le` (disjoint classes).
+
+Open here: **`SpecDetermined g`** (`PathCount.lean`): two stepped interfaces with the same standard
+group `G` and the same columns outside `covered G` have the same `spec`. Proof idea: base and
+special walls are outside `covered G` (`outer_of_group`), so they are walls of both; no wall inside
+`covered G` is close to them (the path argument of `outer_of_group`), so the groups containing the
+base agree. Also to do: instantiate `D`, `J`, `r` and join with `exists_cond_vari_le`.
+
+**Not started: the step as a word** (letters, renewals, decorations, `rho`, sections 4 to 6 of
+[S]; the map from the special group to `Words.Kinds`).
 
 ## Remaining
 No `sorry` anywhere. Open hypotheses:

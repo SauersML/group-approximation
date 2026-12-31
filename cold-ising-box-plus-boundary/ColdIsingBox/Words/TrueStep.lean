@@ -174,12 +174,7 @@ theorem durWords_mass (n : ℕ) : 999 / 1000 ≤ ∑ w ∈ K.durWords n, K.wwt w
         · omega
         · rfl
         · rfl
-    rw [sum_congr rfl e, sum_ite_eq']
-    split_ifs with a b b
-    · rfl
-    · rfl
-    · exact absurd (mem_range.2 (by omega)) b
-    · rfl
+    rw [sum_congr rfl e, sum_ite_eq', if_pos (mem_range.2 (show n + 1 - K.dur x < n + 1 by omega))]
   have S : ∀ n, ∑ m ∈ range (n + 1), u m * Q (n - m) = 1 := by
     intro n
     induction n with
@@ -400,6 +395,11 @@ theorem free_mass_ge (sym : K.Symm) :
           · exact ⟨c', rfl⟩
         obtain ⟨b', rfl⟩ := this
         have := q2 _ _ hy
+        have lx1 : K.l₁ ≤ p.1.length := by
+          obtain ⟨z, hz, ez⟩ := mem_image.1 a1
+          have := (sg _ (mem_product.1 hz).1).2.1
+          rw [← ez, List.length_append]
+          omega
         omega
   have ginj : Set.InjOn glue Pr := by
     intro p hp q hq w
@@ -526,10 +526,10 @@ theorem cost1_le (h : K.Good) (κ : ℕ) (hκ : κ * (K.l + 1) ≤ K.l₁) (hl :
       exact_mod_cast (show K.zsum (K.head u) + K.zsum (u.drop (K.lastFast u)) ≤ Z by omega)
     unfold cost1
     linarith
-  have c : 2 * K.l₁ ≤ 2 * K.wdur u := by omega
+  have c : 4 * K.l₁ ≤ 2 * K.wdur u := by omega
   obtain ⟨p, q, le, -⟩ := half_spec h c
-  set j := K.cutT (2 * K.l₁) u with hj
-  have pd : K.wdur (u.take j) = K.wdur (K.half (2 * K.l₁) u) := rfl
+  set j := K.cutT (4 * K.l₁) u with hj
+  have pd : K.wdur (u.take j) = K.wdur (K.half (4 * K.l₁) u) := rfl
   have nj : K.lastFast u ≤ j := by
     by_contra c'
     have c'' : j < K.lastFast u := not_le.1 c'
@@ -558,8 +558,9 @@ theorem cost1_le (h : K.Good) (κ : ℕ) (hκ : κ * (K.l + 1) ≤ K.l₁) (hl :
     have len : (K.head u).length = K.lastFast u := by
       unfold head
       rw [List.length_take, Nat.min_eq_left (K.lastFast_le u)]
-    conv_lhs => rw [r]
-    rw [← len, List.drop_left]
+    have t := List.drop_left (l₁ := K.head u) (l₂ := m ++ u.drop j)
+    rw [← r, len] at t
+    exact t
   have z := hZ j (by rw [pd]; omega)
   rw [tj, zsum_append] at z
   have late : ∀ (v : List (Bool ⊕ A)) (τ : ℕ), 2 * K.l₁ ≤ τ →
@@ -695,23 +696,19 @@ theorem cost1_replaced (h : K.Good) (κ : ℕ) (hκ : κ * (K.l + 1) ≤ K.l₁)
       omega
     · right
       refine ⟨v.length - a'.length, ?_⟩
+      have p1 : v <+: a' ++ m ++ c' := (List.take_prefix _ _).trans p
       rcases le_or_gt v.length (a' ++ m).length with q' | q'
-      · rw [e, List.take_append_of_le_length q', List.take_append, List.take_of_length_le q.le,
-          List.length_take]
-        rw [List.length_append] at q'
-        congr 2
-        have l : v.length ≤ (a' ++ m ++ c').length := by
-          rw [e]
-          exact List.length_take_le' _ _
-        rw [Nat.min_eq_left (by omega)]
+      · have pre : v <+: a' ++ m :=
+          List.prefix_of_prefix_length_le p1 (List.prefix_append _ _) q'
+        have t := List.prefix_iff_eq_take.1 pre
+        rwa [List.take_append, List.take_of_length_le q.le] at t
       · exfalso
         have long : K.wdur (a' ++ m) ≤ K.wdur v := by
-          have pre : a' ++ m <+: v := by
-            rw [e, List.take_append]
-            rw [List.take_of_length_le q'.le]
-            exact List.prefix_append _ _
+          have pre : a' ++ m <+: v :=
+            List.prefix_of_prefix_length_le (List.prefix_append _ _) p1 q'.le
           obtain ⟨r, hr⟩ := pre
-          rw [← hr, wdur_append]
+          have := congrArg K.wdur hr
+          rw [wdur_append (K := K) (a' ++ m) r] at this
           omega
         rw [wdur_append] at long
         omega
