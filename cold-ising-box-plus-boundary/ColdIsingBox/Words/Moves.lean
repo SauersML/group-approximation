@@ -632,7 +632,110 @@ theorem factorial_add_le (m j : ℕ) : (m + j).factorial ≤ m.factorial * (m + 
           Nat.mul_le_mul_left _ (ih.trans (Nat.mul_le_mul_left _ e))
       _ = m.factorial * ((m + j + 1) ^ j * (m + j + 1)) := by ring
 
-set_option maxHeartbeats 2000000 in
+omit h in
+/-- The ratio of the numbers of words with and without `w` pairs of signs. -/
+theorem ratio_le {x y I I' k u v u' v' w T P : ℕ} (P0 : 0 < P)
+    (X : x * ((I.factorial * P) * (u.factorial * v.factorial)) =
+      (I + k).factorial * (u + v).factorial)
+    (Y : y * ((I'.factorial * P) * (u'.factorial * v'.factorial)) =
+      (I' + k).factorial * (u' + v').factorial)
+    (hI : I = I' + 2 * w) (hu : u = u' + w) (hv : v = v' + w) (T0' : 0 < T)
+    (IkT : I + k ≤ T) (uvT : u + v ≤ T) (hI' : 2 * T ≤ 5 * I') (hu' : T ≤ 5 * u')
+    (hv' : T ≤ 5 * v') (_ : 0 ≤ w) : (x : ℝ) ≤ 200 ^ w * y := by
+  obtain ⟨t, ht⟩ : ∃ t : ℝ, t = T := ⟨_, rfl⟩
+  have T0 : (0 : ℝ) < t := by rw [ht]; exact Nat.cast_pos.2 T0'
+  have up : ∀ p q j : ℕ, p = q + j → p ≤ T →
+      (p.factorial : ℝ) ≤ q.factorial * t ^ j := by
+    intro p q j e pT
+    have a : p.factorial ≤ q.factorial * T ^ j := by
+      have b := factorial_add_le q j
+      rw [← e] at b
+      exact b.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left pT _))
+    have c := (Nat.cast_le (α := ℝ)).2 a
+    rwa [Nat.cast_mul, Nat.cast_pow, ← ht] at c
+  have low : ∀ (p q j : ℕ) (r : ℝ), p = q + j → 0 ≤ r → r ≤ (q : ℝ) + 1 →
+      (q.factorial : ℝ) * r ^ j ≤ p.factorial := by
+    intro p q j r e r0 rq
+    have a : q.factorial * (q + 1) ^ j ≤ p.factorial := by
+      rw [e]
+      exact Nat.factorial_mul_pow_le_factorial
+    have c := (Nat.cast_le (α := ℝ)).2 a
+    rw [Nat.cast_mul, Nat.cast_pow, Nat.cast_add, Nat.cast_one] at c
+    exact (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ r0 rq _) (Nat.cast_nonneg _)).trans c
+  have fifth : ∀ q : ℕ, T ≤ 5 * q → t / 5 ≤ (q : ℝ) + 1 := by
+    intro q hq
+    have a := (Nat.cast_le (α := ℝ)).2 hq
+    rw [Nat.cast_mul, Nat.cast_ofNat, ← ht] at a
+    linarith
+  have l1 : (I'.factorial : ℝ) * (2 * t / 5) ^ (2 * w) ≤ I.factorial := by
+    refine low I I' (2 * w) _ hI (by positivity) ?_
+    have a := (Nat.cast_le (α := ℝ)).2 hI'
+    rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_ofNat, ← ht] at a
+    linarith
+  have l2 : (u'.factorial : ℝ) * (t / 5) ^ w ≤ u.factorial :=
+    low u u' w _ hu (by positivity) (fifth _ hu')
+  have l3 : (v'.factorial : ℝ) * (t / 5) ^ w ≤ v.factorial :=
+    low v v' w _ hv (by positivity) (fifth _ hv')
+  have a1 : ((I + k).factorial : ℝ) ≤ (I' + k).factorial * t ^ (2 * w) :=
+    up _ _ _ (by omega) IkT
+  have a2 : ((u + v).factorial : ℝ) ≤ (u' + v').factorial * t ^ (2 * w) :=
+    up _ _ _ (by omega) uvT
+  have rX : (x : ℝ) * (((I.factorial : ℝ) * P) * (u.factorial * v.factorial)) =
+      (I + k).factorial * (u + v).factorial := by
+    have c := congrArg (Nat.cast (R := ℝ)) X
+    simpa only [Nat.cast_mul] using c
+  have rY : (y : ℝ) * (((I'.factorial : ℝ) * P) * (u'.factorial * v'.factorial)) =
+      (I' + k).factorial * (u' + v').factorial := by
+    have c := congrArg (Nat.cast (R := ℝ)) Y
+    simpa only [Nat.cast_mul] using c
+  have Ppos : (0 : ℝ) < P := Nat.cast_pos.2 P0
+  have fpos : ∀ j : ℕ, (0 : ℝ) < j.factorial := fun j ↦ Nat.cast_pos.2 j.factorial_pos
+  obtain ⟨D, hD⟩ : ∃ D : ℝ, D = ((I.factorial : ℝ) * P) * (u.factorial * v.factorial) :=
+    ⟨_, rfl⟩
+  have Dpos : 0 < D := by
+    rw [hD]
+    exact mul_pos (mul_pos (fpos _) Ppos) (mul_pos (fpos _) (fpos _))
+  refine le_of_mul_le_mul_right ?_ Dpos
+  have s1 : (x : ℝ) * D ≤
+      (y : ℝ) * (((I'.factorial : ℝ) * P) * (u'.factorial * v'.factorial)) *
+        (t ^ (2 * w) * t ^ (2 * w)) := by
+    rw [hD, rX, rY]
+    refine (mul_le_mul a1 a2 (fpos _).le (mul_nonneg (fpos _).le (pow_nonneg T0.le _))).trans_eq ?_
+    ring
+  have const : t ^ (2 * w) * t ^ (2 * w) ≤
+      200 ^ w * ((2 * t / 5) ^ (2 * w) * ((t / 5) ^ w * (t / 5) ^ w)) := by
+    have e1 : t ^ (2 * w) * t ^ (2 * w) = (t ^ 4) ^ w := by
+      rw [← pow_add, ← pow_mul]
+      congr 1
+      omega
+    have e2 : (200 : ℝ) ^ w * ((2 * t / 5) ^ (2 * w) * ((t / 5) ^ w * (t / 5) ^ w)) =
+        (200 * ((2 * t / 5) ^ 2 * ((t / 5) * (t / 5)))) ^ w := by
+      rw [pow_mul, ← mul_pow, ← mul_pow, ← mul_pow]
+    rw [e1, e2]
+    refine pow_le_pow_left₀ (pow_nonneg T0.le _) ?_ w
+    have : 0 ≤ t ^ 4 := pow_nonneg T0.le _
+    have e3 : 200 * ((2 * t / 5) ^ 2 * ((t / 5) * (t / 5))) = 32 / 25 * t ^ 4 := by ring
+    rw [e3]
+    linarith
+  have s2 : ((I'.factorial : ℝ) * (2 * t / 5) ^ (2 * w)) * P *
+      ((u'.factorial * (t / 5) ^ w) * (v'.factorial * (t / 5) ^ w)) ≤ D := by
+    have t5 : (0 : ℝ) ≤ t / 5 := by positivity
+    have t2 : (0 : ℝ) ≤ 2 * t / 5 := by positivity
+    rw [hD]
+    exact mul_le_mul (mul_le_mul_of_nonneg_right l1 Ppos.le)
+      (mul_le_mul l2 l3 (mul_nonneg (fpos _).le (pow_nonneg t5 _)) (fpos _).le)
+      (mul_nonneg (mul_nonneg (fpos _).le (pow_nonneg t5 _))
+        (mul_nonneg (fpos _).le (pow_nonneg t5 _)))
+      (mul_nonneg (fpos _).le Ppos.le)
+  have K0 : (0 : ℝ) ≤ (y : ℝ) * (((I'.factorial : ℝ) * P) *
+      (u'.factorial * v'.factorial)) :=
+    mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (mul_nonneg (fpos _).le Ppos.le)
+      (mul_nonneg (fpos _).le (fpos _).le))
+  refine s1.trans ((mul_le_mul_of_nonneg_left const K0).trans ?_)
+  have W0 : (0 : ℝ) ≤ 200 ^ w * y := mul_nonneg (pow_nonneg (by norm_num) _) (Nat.cast_nonneg _)
+  refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left s2 W0)
+  ring
+
 open scoped Classical in
 /-- **The pattern is not rare**: among the words with a defect of kind `a` more, the places where
 a defect of kind `a` is followed by the signs `+ - ...` are a proportion at least `200 ^ (-w)`. -/
@@ -696,97 +799,10 @@ theorem card_open_ge {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T)
   rw [← ew] at X
   -- the two numbers of words
   have main : ((K.words m).card : ℝ) ≤ 200 ^ w * W.card := by
-    set P := ∏ d, (c (.inr d)).factorial with hP
-    have rX : ((K.words m).card : ℝ) * (((I.factorial : ℝ) * P) * (u.factorial * v.factorial)) =
-        (I + k).factorial * (u + v).factorial := by
-      rw [hP]
-      exact_mod_cast X
-    have rW : (W.card : ℝ) * (((I'.factorial : ℝ) * P) * (u'.factorial * v'.factorial)) =
-        (I' + k).factorial * (u' + v').factorial := by
-      rw [hP]
-      exact_mod_cast W'
-    have T0 : (0 : ℝ) < K.T := by exact_mod_cast (show 0 < K.T by omega)
-    obtain ⟨t, ht⟩ : ∃ t : ℝ, t = K.T := ⟨_, rfl⟩
-    rw [← ht] at T0
-    have IkT : I + k ≤ K.T := by omega
-    have uvT : u + v ≤ K.T := by omega
-    have a1 : ((I + k).factorial : ℝ) ≤ (I' + k).factorial * t ^ (2 * w) := by
-      have e : I + k = I' + k + 2 * w := by omega
-      have := factorial_add_le (I' + k) (2 * w)
-      rw [← e] at this
-      rw [ht]
-      exact_mod_cast this.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left IkT _))
-    have a2 : ((u + v).factorial : ℝ) ≤ (u' + v').factorial * t ^ (2 * w) := by
-      have e : u + v = u' + v' + 2 * w := by omega
-      have := factorial_add_le (u' + v') (2 * w)
-      rw [← e] at this
-      rw [ht]
-      exact_mod_cast this.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left uvT _))
-    have low : ∀ (p q j : ℕ) (r : ℝ), p = q + j → 0 ≤ r → r ≤ (q : ℝ) + 1 →
-        (q.factorial : ℝ) * r ^ j ≤ p.factorial := by
-      intro p q j r e r0 rq
-      have := Nat.factorial_mul_pow_le_factorial (m := q) (n := j)
-      rw [← e] at this
-      have c : (q.factorial : ℝ) * ((q : ℝ) + 1) ^ j ≤ p.factorial := by exact_mod_cast this
-      exact (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ r0 rq _) (Nat.cast_nonneg _)).trans c
-    have l1 : (I'.factorial : ℝ) * (2 * t / 5) ^ (2 * w) ≤ I.factorial := by
-      refine low I I' (2 * w) _ hI' (by positivity) ?_
-      have : 2 * K.T ≤ 5 * I' := by omega
-      have : (2 : ℝ) * t ≤ 5 * (I' : ℝ) := by rw [ht]; exact_mod_cast this
-      linarith
-    have l2 : (u'.factorial : ℝ) * (t / 5) ^ w ≤ u.factorial := by
-      refine low u u' w _ hu' (by positivity) ?_
-      have : K.T ≤ 5 * u' := by omega
-      have : t ≤ 5 * (u' : ℝ) := by rw [ht]; exact_mod_cast this
-      linarith
-    have l3 : (v'.factorial : ℝ) * (t / 5) ^ w ≤ v.factorial := by
-      refine low v v' w _ hv' (by positivity) ?_
-      have : K.T ≤ 5 * v' := by omega
-      have : t ≤ 5 * (v' : ℝ) := by rw [ht]; exact_mod_cast this
-      linarith
-    have Ppos : (0 : ℝ) < P := by
-      exact_mod_cast prod_pos fun d _ ↦ Nat.factorial_pos (c (.inr d))
-    have fpos : ∀ j : ℕ, (0 : ℝ) < j.factorial := fun j ↦ by exact_mod_cast j.factorial_pos
-    set D : ℝ := ((I.factorial : ℝ) * P) * (u.factorial * v.factorial) with hD
-    have Dpos : 0 < D := mul_pos (mul_pos (fpos _) Ppos) (mul_pos (fpos _) (fpos _))
-    refine le_of_mul_le_mul_right ?_ Dpos
-    have s1 : ((K.words m).card : ℝ) * D ≤
-        (W.card : ℝ) * (((I'.factorial : ℝ) * P) * (u'.factorial * v'.factorial)) *
-          (t ^ (2 * w) * t ^ (2 * w)) := by
-      rw [rX, rW]
-      refine (mul_le_mul a1 a2 (fpos _).le (mul_nonneg (fpos _).le (by positivity))).trans_eq ?_
-      ring
-    have const : t ^ (2 * w) * t ^ (2 * w) ≤
-        200 ^ w * ((2 * t / 5) ^ (2 * w) * ((t / 5) ^ w * (t / 5) ^ w)) := by
-      have e1 : t ^ (2 * w) * t ^ (2 * w) = (t ^ 4) ^ w := by
-        rw [← pow_add, ← pow_mul]
-        congr 1
-        omega
-      have e2 : 200 ^ w * ((2 * t / 5) ^ (2 * w) * ((t / 5) ^ w * (t / 5) ^ w)) =
-          (200 * ((2 * t / 5) ^ 2 * ((t / 5) * (t / 5)))) ^ w := by
-        rw [pow_mul, ← mul_pow, ← mul_pow, ← mul_pow]
-      rw [e1, e2]
-      refine pow_le_pow_left₀ (by positivity) ?_ w
-      have : 0 ≤ t ^ 4 := by positivity
-      have e3 : 200 * ((2 * t / 5) ^ 2 * ((t / 5) * (t / 5))) = 32 / 25 * t ^ 4 := by ring
-      rw [e3]
-      linarith
-    have s2 : ((I'.factorial : ℝ) * (2 * t / 5) ^ (2 * w)) * P *
-        ((u'.factorial * (t / 5) ^ w) * (v'.factorial * (t / 5) ^ w)) ≤ D := by
-      rw [hD]
-      refine mul_le_mul (mul_le_mul_of_nonneg_right l1 Ppos.le)
-        (mul_le_mul l2 l3 (mul_nonneg (fpos _).le (by positivity)) (fpos _).le)
-        (mul_nonneg (mul_nonneg (fpos _).le (by positivity))
-          (mul_nonneg (fpos _).le (by positivity)))
-        (mul_nonneg (fpos _).le Ppos.le)
-    have K0 : (0 : ℝ) ≤ (W.card : ℝ) * (((I'.factorial : ℝ) * P) *
-        (u'.factorial * v'.factorial)) :=
-      mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (mul_nonneg (fpos _).le Ppos.le)
-        (mul_nonneg (fpos _).le (fpos _).le))
-    refine s1.trans ((mul_le_mul_of_nonneg_left const K0).trans ?_)
-    have W0 : (0 : ℝ) ≤ 200 ^ w * W.card := mul_nonneg (by positivity) (Nat.cast_nonneg _)
-    refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left s2 W0)
-    ring
+    refine ratio_le (I := I) (I' := I') (k := k) (u := u) (v := v) (u' := u') (v' := v')
+      (T := K.T) (P := ∏ d, (c (.inr d)).factorial)
+      (prod_pos fun d _ ↦ Nat.factorial_pos _) X W' hI' hu' hv'
+      (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   -- the words with the pattern
   have inj : W.card * ((n a : ℕ) + 1) ≤
       ∑ x ∈ K.words m, ((letterPlaces x (.inr a)).filter fun i ↦ K.Open x i a).card := by
