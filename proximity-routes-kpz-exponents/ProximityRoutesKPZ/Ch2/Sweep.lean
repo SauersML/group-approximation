@@ -199,7 +199,7 @@ theorem exists_sweep : ∃ C : ℝ, 1 ≤ C ∧ ∀ (Ω : Type u) [MeasurableSpa
         have h1 : (k : ℝ) + 1 ≤ ((k : ℝ) + 1) ^ 2 := le_self_pow₀ (by linarith) two_ne_zero
         exact h1.trans (le_mul_of_one_le_right (sq_nonneg _) (by linarith [pi_gt_three]))
       refine (measure_mono fun a ha => ?_).trans
-        ((hω.void measurableSet_ball isBounded_ball).trans_le (ENNReal.ofReal_le_ofReal ?_))
+        ((hω.void (A := ball y ((k : ℝ) + 1)) measurableSet_ball isBounded_ball).trans_le (ENNReal.ofReal_le_ofReal ?_))
       · have e : ω a ∩ ball y ((k : ℝ) + 1) = ∅ := not_nonempty_iff_eq_empty.1 ha
         simp [e]
       · rw [one_mul]
@@ -272,8 +272,8 @@ theorem exists_sweep : ∃ C : ℝ, 1 ≤ C ∧ ∀ (Ω : Type u) [MeasurableSpa
     have h4 := mul_le_mul_of_nonneg_left h3 hK.le
     have e3 : K * (2 * ρ + k + 1 + 1 + (k + 1))
         = K * (2 * ρ + 2 * m + 3) + 2 * K * (N a) := by rw [e]; ring
-    rw [e3, hC2, mul_assoc]
-    exact add_le_add h4 le_rfl
+    rw [e3, hC2]
+    exact add_le_add (h4.trans_eq (mul_assoc _ _ _).symm) le_rfl
   refine h2.trans (add_le_add ?_ le_rfl)
   exact mul_le_mul_of_nonneg_right (le_trans (le_max_right _ _) (le_max_right _ _)) (by linarith)
 
