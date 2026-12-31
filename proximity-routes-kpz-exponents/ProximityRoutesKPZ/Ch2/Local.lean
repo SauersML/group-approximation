@@ -100,7 +100,7 @@ theorem exists_linear_route_all : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
     rw [hK1]
     unfold lenConst
     positivity
-  refine ⟨K1 * (1 + M0) * 882 * 23, 2, Real.log 2, by positivity, two_pos,
+  refine ⟨K1 * (1 + M0) * 882 * 24, 2, Real.log 2, by positivity, two_pos,
     Real.log_pos (by norm_num), ?_⟩
   intro Ω _ P _ ω h E hE y z t ht
   -- the squares between `y` and `z`
@@ -276,7 +276,7 @@ theorem exists_linear_route_all : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
   have hgood : ∀ᵐ a ∂P, (¬ ∀ y1 z1 : ℂ, (y1 = y ∨ y1 ∈ ω a ∧ dist y y1 ≤ 1) →
       (z1 = z ∨ z1 ∈ ω a ∧ dist z z1 ≤ 1) →
       ∃ l, Connects E (ω a) (nearest (ω a) y1) (nearest (ω a) z1) l ∧
-        pathLength l ≤ K1 * (1 + M0) * 882 * 23 * (dist y z + t)) → a ∈ E1 ∪ E2 := by
+        pathLength l ≤ K1 * (1 + M0) * 882 * 24 * (dist y z + t)) → a ∈ E1 ∪ E2 := by
     filter_upwards [ae_generalDist h, h.ae_nonempty] with a hd hne hlt
     by_contra hcon
     rw [mem_union, not_or] at hcon
@@ -313,6 +313,7 @@ theorem exists_linear_route_all : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
       · refine hnby _ (near_idx hL (hd1.trans ?_))
         rw [Nat.cast_one, one_mul]
         have := six_le_side hm
+        have : (1 : ℝ) ≤ m := by exact_mod_cast hm
         linarith
     have hz1S : big m z1 ∈ S := by
       rcases hz1 with rfl | ⟨-, hd1⟩
@@ -320,12 +321,13 @@ theorem exists_linear_route_all : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
       · refine hnbz _ (near_idx hL (hd1.trans ?_))
         rw [Nat.cast_one, one_mul]
         have := six_le_side hm
+        have : (1 : ℝ) ≤ m := by exact_mod_cast hm
         linarith
     obtain ⟨k, hkV, hkc, ⟨u, hu, hkh⟩, ⟨v, hv, hkg⟩, hlen⟩ :=
       hset.exists_route (hSC hy1S) (hSC hz1S) hne
     have hcon' : Connects E (ω a) (nearest (ω a) y1) (nearest (ω a) z1) k :=
       ⟨hkV, hkc.imp fun _ _ h => hE.of_rngAdj h, ⟨u, hu, hkh⟩, ⟨v, hv, hkg⟩⟩
-    have hbound : pathLength k ≤ K1 * (1 + M0) * 882 * 23 * (dist y z + t) := by
+    have hbound : pathLength k ≤ K1 * (1 + M0) * 882 * 24 * (dist y z + t) := by
       refine hlen.trans ?_
       have h3 : (C.card : ℝ) + ((nearPts m (ω a) C).ncard : ℝ) ≤ (1 + M0) * n := by
         have h4 : (C.card : ℝ) ≤ n := by exact_mod_cast hCn
@@ -333,7 +335,7 @@ theorem exists_linear_route_all : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
           have : (nearPts m (ω a) C).ncard ≤ M0 * n := hpts.le
           exact_mod_cast this
         linarith
-      have h6 : (n : ℝ) ≤ 882 * 23 * (dist y z + t) := by
+      have h6 : (n : ℝ) ≤ 882 * 24 * (dist y z + t) := by
         have h7 : (T : ℝ) ≤ t + 1 := (Nat.ceil_lt_add_one (by linarith)).le
         have e : (n : ℝ) = 882 * ((S.card : ℝ) + T) := by rw [hn, hs]; push_cast; ring
         have h8 : (0 : ℝ) ≤ dist y z := dist_nonneg
@@ -343,8 +345,8 @@ theorem exists_linear_route_all : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
       refine (mul_le_mul_of_nonneg_left h3 hK10.le).trans ?_
       have h9 := mul_le_mul_of_nonneg_left h6 (show 0 ≤ K1 * (1 + M0) by positivity)
       calc K1 * ((1 + M0) * n) = K1 * (1 + M0) * n := by ring
-        _ ≤ K1 * (1 + M0) * (882 * 23 * (dist y z + t)) := h9
-        _ = K1 * (1 + M0) * 882 * 23 * (dist y z + t) := by ring
+        _ ≤ K1 * (1 + M0) * (882 * 24 * (dist y z + t)) := h9
+        _ = K1 * (1 + M0) * 882 * 24 * (dist y z + t) := by ring
     exact ⟨k, hcon', hbound⟩
   refine (measure_mono_ae (hgood.mono fun a ha h => ha h)).trans ((measure_union_le _ _).trans ?_)
   refine (add_le_add hP1 hP2).trans ?_
