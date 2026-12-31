@@ -35,12 +35,12 @@ def quiet (S : Finset (Fin n)) (l : ℕ) : Finset (Perm (Fin n)) :=
   univ.filter fun σ ↦ ∀ k, σ k ∈ S → k ∈ inner n l
 
 /-- The squared changes of `f` under the right multiplication by `ρ`, inside `O`. -/
-noncomputable def move (f : Perm (Fin n) → ℝ) (O : Finset (Perm (Fin n)))
+noncomputable def changeIn (f : Perm (Fin n) → ℝ) (O : Finset (Perm (Fin n)))
     (ρ : Perm (Fin n)) : ℝ :=
   ∑ σ ∈ O with σ * ρ ∈ O, (f σ - f (σ * ρ)) ^ 2
 
-theorem move_nonneg (f : Perm (Fin n) → ℝ) (O : Finset (Perm (Fin n))) (ρ : Perm (Fin n)) :
-    0 ≤ move f O ρ :=
+theorem changeIn_nonneg (f : Perm (Fin n) → ℝ) (O : Finset (Perm (Fin n))) (ρ : Perm (Fin n)) :
+    0 ≤ changeIn f O ρ :=
   sum_nonneg fun _ _ ↦ sq_nonneg _
 
 /-- The word `w`, started at `σ`, stays in `O`. -/
@@ -66,15 +66,15 @@ theorem stays_append {O : Finset (Perm (Fin n))} {σ : Perm (Fin n)}
 /-- **Paths.** Changes along a word that stays in `O`. -/
 theorem sum_sq_le_path (f : Perm (Fin n) → ℝ) (O : Finset (Perm (Fin n)))
     (w : List (Perm (Fin n))) (Y : Finset (Perm (Fin n))) (hY : ∀ σ ∈ Y, Stays O σ w) :
-    ∑ σ ∈ Y, (f σ - f (σ * w.prod)) ^ 2 ≤ w.length * (w.map (move f O)).sum := by
+    ∑ σ ∈ Y, (f σ - f (σ * w.prod)) ^ 2 ≤ w.length * (w.map (changeIn f O)).sum := by
   induction w generalizing Y with
   | nil => simp
   | cons ρ w ih =>
-    have h1 : ∑ σ ∈ Y, (f σ - f (σ * ρ)) ^ 2 ≤ move f O ρ := by
+    have h1 : ∑ σ ∈ Y, (f σ - f (σ * ρ)) ^ 2 ≤ changeIn f O ρ := by
       refine sum_le_sum_of_subset_of_nonneg (fun σ hσ ↦ ?_) fun _ _ _ ↦ sq_nonneg _
       exact mem_filter.2 ⟨(hY σ hσ).1, (hY σ hσ).2.mem⟩
     have h2 : ∑ σ ∈ Y, (f (σ * ρ) - f (σ * ρ * w.prod)) ^ 2 ≤
-        w.length * (w.map (move f O)).sum := by
+        w.length * (w.map (changeIn f O)).sum := by
       have h := ih (Y.image (· * ρ)) fun τ hτ ↦ by
         obtain ⟨σ, hσ, rfl⟩ := mem_image.1 hτ
         exact (hY σ hσ).2
@@ -105,24 +105,24 @@ theorem sum_sq_le_path (f : Perm (Fin n) → ℝ) (O : Finset (Perm (Fin n)))
     refine h3.trans ?_
     calc (m + 1) * ∑ σ ∈ Y, (f σ - f (σ * ρ)) ^ 2 +
           (m + 1) / m * ∑ σ ∈ Y, (f (σ * ρ) - f (σ * ρ * w.prod)) ^ 2
-        ≤ (m + 1) * move f O ρ + (m + 1) / m * (m * (w.map (move f O)).sum) := by
+        ≤ (m + 1) * changeIn f O ρ + (m + 1) / m * (m * (w.map (changeIn f O)).sum) := by
           gcongr
-      _ = (m + 1) * (move f O ρ + (w.map (move f O)).sum) := by
+      _ = (m + 1) * (changeIn f O ρ + (w.map (changeIn f O)).sum) := by
           field_simp
 
 /-- A word whose letters have changes at most `B`. -/
 theorem sum_sq_le_word (f : Perm (Fin n) → ℝ) (O : Finset (Perm (Fin n)))
     (w : List (Perm (Fin n))) (Y : Finset (Perm (Fin n))) (hY : ∀ σ ∈ Y, Stays O σ w)
-    {B : ℝ} (hB : 0 ≤ B) (hw : ∀ ρ ∈ w, move f O ρ ≤ B) {m : ℕ} (hm : w.length ≤ m) :
+    {B : ℝ} (hB : 0 ≤ B) (hw : ∀ ρ ∈ w, changeIn f O ρ ≤ B) {m : ℕ} (hm : w.length ≤ m) :
     ∑ σ ∈ Y, (f σ - f (σ * w.prod)) ^ 2 ≤ (m : ℝ) ^ 2 * B := by
   refine (sum_sq_le_path f O w Y hY).trans ?_
-  have h : (w.map (move f O)).sum ≤ w.length * B := by
-    have := List.sum_le_length_nsmul (w.map (move f O)) B fun x hx ↦ by
+  have h : (w.map (changeIn f O)).sum ≤ w.length * B := by
+    have := List.sum_le_length_nsmul (w.map (changeIn f O)) B fun x hx ↦ by
       obtain ⟨ρ, hρ, rfl⟩ := List.mem_map.1 hx
       exact hw ρ hρ
     simpa using this
   have hm' : (w.length : ℝ) ≤ m := by exact_mod_cast hm
-  calc (w.length : ℝ) * (w.map (move f O)).sum ≤ w.length * (w.length * B) := by gcongr
+  calc (w.length : ℝ) * (w.map (changeIn f O)).sum ≤ w.length * (w.length * B) := by gcongr
     _ = (w.length : ℝ) ^ 2 * B := by ring
     _ ≤ (m : ℝ) ^ 2 * B := by gcongr
 
@@ -312,9 +312,9 @@ theorem quiet_word (S : Finset (Fin n)) (l d : ℕ) : ∀ a b : Fin n, (b : ℕ)
 set_option maxHeartbeats 1000000 in
 /-- The change under any exchange of two places is bounded by the changes under the exchanges of
 adjacent places. -/
-theorem move_swap_le (hS : S.card < (inner n l).card) (f : Perm (Fin n) → ℝ) {A : ℝ}
-    (hA : 0 ≤ A) (hadj : ∀ p ∈ adjacent n, move f (quiet S l) (swap p.1 p.2) ≤ A)
-    (a b : Fin n) : move f (quiet S l) (swap a b) ≤ 36 * (n : ℝ) ^ 3 * A := by
+theorem changeIn_swap_le (hS : S.card < (inner n l).card) (f : Perm (Fin n) → ℝ) {A : ℝ}
+    (hA : 0 ≤ A) (hadj : ∀ p ∈ adjacent n, changeIn f (quiet S l) (swap p.1 p.2) ≤ A)
+    (a b : Fin n) : changeIn f (quiet S l) (swap a b) ≤ 36 * (n : ℝ) ^ 3 * A := by
   have hn : (1 : ℝ) ≤ n := by exact_mod_cast (show 1 ≤ n by have := a.isLt; omega)
   have hn3 : (n : ℝ) ^ 2 ≤ (n : ℝ) ^ 3 := pow_le_pow_right₀ hn (by norm_num)
   have h0 : 0 ≤ 36 * (n : ℝ) ^ 3 * A := by positivity
@@ -329,7 +329,7 @@ theorem move_swap_le (hS : S.card < (inner n l).card) (f : Perm (Fin n) → ℝ)
   have hbn := b.isLt
   have hword : ∀ a b : Fin n, (a : ℕ) < b → ((b : ℕ) + l < n ∨ l ≤ (a : ℕ)) →
       ∃ w : List (Perm (Fin n)), w.length ≤ 2 * n ∧ w.prod = swap a b ∧
-        (∀ ρ ∈ w, move f (quiet S l) ρ ≤ A) ∧
+        (∀ ρ ∈ w, changeIn f (quiet S l) ρ ≤ A) ∧
         ∀ σ ∈ quiet S l, σ * swap a b ∈ quiet S l → Stays (quiet S l) σ w := by
     intro a b h1 h2
     have := b.isLt
@@ -337,7 +337,7 @@ theorem move_swap_le (hS : S.card < (inner n l).card) (f : Perm (Fin n) → ℝ)
     refine ⟨w, by omega, hp, fun ρ hρ ↦ ?_, hst⟩
     obtain ⟨p, hp', rfl⟩ := hm ρ hρ
     exact hadj p hp'
-  unfold move
+  unfold changeIn
   by_cases hside : (b : ℕ) + l < n ∨ l ≤ (a : ℕ)
   · obtain ⟨w, hw, hp, hm, hst⟩ := hword a b hlt hside
     have h := sum_sq_le_word f (quiet S l) w
@@ -457,22 +457,22 @@ theorem apply_of_mem_fibre {q : S → Fin n} {σ : Perm (Fin n)} (h : σ ∈ fib
   exact σ.apply_symm_apply _
 
 /-- One exchange is at most the sum over all of them. -/
-theorem move_le_sum_swaps (f : Perm (Fin n) → ℝ) (F : Finset (Perm (Fin n))) (i j : Fin n) :
-    move f F (swap i j) ≤ ∑ p : Fin n × Fin n, move f F (swap p.1 p.2) := by
+theorem changeIn_le_sum_swaps (f : Perm (Fin n) → ℝ) (F : Finset (Perm (Fin n))) (i j : Fin n) :
+    changeIn f F (swap i j) ≤ ∑ p : Fin n × Fin n, changeIn f F (swap p.1 p.2) := by
   have key : ∀ g : Fin n → Fin n → ℝ, (∀ a b, 0 ≤ g a b) →
       g i j ≤ ∑ p : Fin n × Fin n, g p.1 p.2 := fun g hg ↦
     single_le_sum (f := fun p : Fin n × Fin n ↦ g p.1 p.2) (fun p _ ↦ hg _ _) (mem_univ (i, j))
-  exact key (fun a b ↦ move f F (swap a b)) fun a b ↦ move_nonneg f F _
+  exact key (fun a b ↦ changeIn f F (swap a b)) fun a b ↦ changeIn_nonneg f F _
 
 set_option maxHeartbeats 1000000 in
 /-- The variance inside a fibre: only signs move. -/
 theorem fibre_variance_le (f : Perm (Fin n) → ℝ) (q : S → Fin n) :
     ∑ σ ∈ fibre S l q, (f σ - (∑ τ ∈ fibre S l q, f τ) / (fibre S l q).card) ^ 2 ≤
-      (n : ℝ) ^ 2 * ∑ p : Fin n × Fin n, move f (fibre S l q) (swap p.1 p.2) := by
+      (n : ℝ) ^ 2 * ∑ p : Fin n × Fin n, changeIn f (fibre S l q) (swap p.1 p.2) := by
   obtain ⟨F, hF⟩ : ∃ F, F = fibre S l q := ⟨_, rfl⟩
-  obtain ⟨W, hW⟩ : ∃ W, W = ∑ p : Fin n × Fin n, move f F (swap p.1 p.2) := ⟨_, rfl⟩
+  obtain ⟨W, hW⟩ : ∃ W, W = ∑ p : Fin n × Fin n, changeIn f F (swap p.1 p.2) := ⟨_, rfl⟩
   rw [← hF, ← hW]
-  have hW0 : 0 ≤ W := hW ▸ sum_nonneg fun _ _ ↦ move_nonneg _ _ _
+  have hW0 : 0 ≤ W := hW ▸ sum_nonneg fun _ _ ↦ changeIn_nonneg _ _ _
   rcases F.eq_empty_or_nonempty with h | ⟨σ₀, hσ₀⟩
   · rw [h, sum_empty]
     positivity
@@ -538,11 +538,11 @@ theorem fibre_variance_le (f : Perm (Fin n) → ℝ) (q : S → Fin n) :
         intro h σ hσ
         exact ⟨hσ, ih (fun τ hτ ↦ h τ (List.mem_cons_of_mem _ hτ)) _
           (hmul σ hσ ρ (h ρ List.mem_cons_self))⟩
-    have hmv : ∀ ρ ∈ w, move f F ρ ≤ W := by
+    have hmv : ∀ ρ ∈ w, changeIn f F ρ ≤ W := by
       intro ρ hρ
       obtain ⟨i, j, -, -, e⟩ := hm ρ hρ
       rw [e, hW]
-      exact move_le_sum_swaps f F i j
+      exact changeIn_le_sum_swaps f F i j
     have h : ∑ σ ∈ F, (f σ - f (σ * w.prod)) ^ 2 ≤ (n : ℝ) ^ 2 * W :=
       sum_sq_le_word f F w F (hstay w hwK) hW0 hmv hw
     rwa [hp] at h
@@ -578,16 +578,16 @@ set_option maxHeartbeats 2000000 in
 /-- **Arrangements with quiet ends.** -/
 theorem variance_le_quiet (hS : S.card < (inner n l).card) (f : Perm (Fin n) → ℝ) :
     ∑ σ ∈ quiet S l, (f σ - (∑ τ ∈ quiet S l, f τ) / (quiet S l).card) ^ 2 ≤
-      72 * (n : ℝ) ^ 7 * ∑ p ∈ adjacent n, move f (quiet S l) (swap p.1 p.2) := by
+      72 * (n : ℝ) ^ 7 * ∑ p ∈ adjacent n, changeIn f (quiet S l) (swap p.1 p.2) := by
   set O := quiet S l with hO
-  set A := ∑ p ∈ adjacent n, move f O (swap p.1 p.2) with hAdef
-  have hA : 0 ≤ A := sum_nonneg fun _ _ ↦ move_nonneg _ _ _
+  set A := ∑ p ∈ adjacent n, changeIn f O (swap p.1 p.2) with hAdef
+  have hA : 0 ≤ A := sum_nonneg fun _ _ ↦ changeIn_nonneg _ _ _
   set B := 36 * (n : ℝ) ^ 3 * A with hBdef
   have hB0 : 0 ≤ B := by positivity
-  have hB : ∀ a b : Fin n, move f O (swap a b) ≤ B := fun a b ↦
-    move_swap_le hS f hA (fun p hp ↦ single_le_sum
-      (f := fun p : Fin n × Fin n ↦ move f O (swap p.1 p.2))
-      (fun _ _ ↦ move_nonneg _ _ _) hp) a b
+  have hB : ∀ a b : Fin n, changeIn f O (swap a b) ≤ B := fun a b ↦
+    changeIn_swap_le hS f hA (fun p hp ↦ single_le_sum
+      (f := fun p : Fin n × Fin n ↦ changeIn f O (swap p.1 p.2))
+      (fun _ _ ↦ changeIn_nonneg _ _ _) hp) a b
   rcases O.eq_empty_or_nonempty with h | ⟨σ₀, hσ₀⟩
   · rw [h, sum_empty]
     positivity
@@ -702,10 +702,10 @@ theorem variance_le_quiet (hS : S.card < (inner n l).card) (f : Perm (Fin n) →
     refine (sum_le_sum fun q _ ↦ fibre_variance_le f q).trans ?_
     rw [← mul_sum, sum_comm]
     have h : ∀ p : Fin n × Fin n,
-        ∑ q ∈ X, move f (fibre S l q) (swap p.1 p.2) ≤ B := by
+        ∑ q ∈ X, changeIn f (fibre S l q) (swap p.1 p.2) ≤ B := by
       intro p
       refine le_trans ?_ (hB p.1 p.2)
-      unfold move
+      unfold changeIn
       rw [sum_filter, ← hsplit]
       refine sum_le_sum fun q _ ↦ ?_
       rw [sum_filter]

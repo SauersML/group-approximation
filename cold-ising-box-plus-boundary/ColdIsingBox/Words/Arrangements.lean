@@ -87,10 +87,10 @@ theorem variance_le_quietWords (c : Fin n → L) (D : L → Prop) [DecidablePred
   have hmean : (∑ σ ∈ quiet S l, f (c ∘ σ)) / (quiet S l).card =
       (∑ v ∈ O, f v) / O.card := by
     rw [hsum, hcard, mul_div_mul_left _ _ hNpos.ne']
-  have hmove : ∀ ρ : Perm (Fin n), move (fun σ ↦ f (c ∘ σ)) (quiet S l) ρ =
+  have hmove : ∀ ρ : Perm (Fin n), changeIn (fun σ ↦ f (c ∘ σ)) (quiet S l) ρ =
       N * ∑ w ∈ O with w ∘ ρ ∈ O, (f w - f (w ∘ ρ)) ^ 2 := by
     intro ρ
-    unfold move
+    unfold changeIn
     have e : ∀ σ : Perm (Fin n), σ * ρ ∈ quiet S l ↔ (c ∘ σ) ∘ ρ ∈ O := fun σ ↦ hmem (σ * ρ)
     rw [sum_filter, sum_filter,
       ← hsum fun w ↦ if w ∘ ρ ∈ O then (f w - f (w ∘ ρ)) ^ 2 else 0]

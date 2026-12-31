@@ -37,7 +37,7 @@ Sections refer to `research/cold-ising-plus-boundary-mixes-fast-in-dimension-3-p
 |---|---|---|
 | P1 flat stages | stages `(p, 4L)`: flat boundary condition | **proved** |
 | P2 symmetry | `i > 2L` from `i <= 2L`: rotate, reflect the height, exchange spins | **proved** (`Mixing/Step.lean`) |
-| P3 contours | relaxation of the contours given a stepped interface (section 2) | open |
+| P3 contours | relaxation of the contours given a stepped interface (section 2) | **proved** (`Stepped/Contours.lean`) |
 | P4 walls | walls and groups with one infinite wall (sections 4, 5) | **proved**: walls (`Stepped/Walls.lean`), groups (`Stepped/Groups.lean`) |
 | P5 law | law of a stepped interface by cluster expansion (sections 4, 5) | open |
 | P6 removal | remove a finite group by single flips, given the step (section 4) | open |
@@ -63,7 +63,7 @@ weight the product of the letters' `p`. The argument is one-dimensional, so it s
 |---|---|---|
 | W1 arrangements | `Var <= 4 n^4 sum` of the changes under adjacent exchanges, all permutations | \
 **proved** (`Words/Shuffle.lean`) |
-| W2 quiet ends | the same for arrangements whose first and last `l_1` letters are signs | open |
+| W2 quiet ends | the same for arrangements whose first and last `l_1` letters are signs | **proved** (`Words/Ends.lean`, `Words/Arrangements.lean`) |
 | W3 defect numbers | the birth and death chain on the numbers of defects has gap `>= 1/2` | **proved** (`Words/Defects.lean`, numbers cut at `N` for each kind) |
 | W4 words | combine W2 and W3: replace a block of size `9 l` by signs (Lemma 5 (c)) | open |
 | W5 true weight | factor `rho(S)` of the square, typical words, quiet ends for free (section 6) | open |
