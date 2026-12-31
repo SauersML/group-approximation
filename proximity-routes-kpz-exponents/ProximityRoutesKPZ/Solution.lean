@@ -5,7 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ProximityRoutesKPZ.Poisson
-public import ProximityRoutesKPZ.Void
+public import ProximityRoutesKPZ.Chains
+public import ProximityRoutesKPZ.SmallBall
 
 /-!
 # What is proved so far

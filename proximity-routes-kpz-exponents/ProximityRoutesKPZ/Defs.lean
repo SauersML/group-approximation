@@ -9,13 +9,10 @@ public import Mathlib
 /-!
 # The definitions
 
-The shared block repeats the definitions of the file `Challenge` byte for byte. All proof files
-import this file.
+The definitions which the statements of the file `Challenge` use. The Challenge imports this file.
 -/
 
 @[expose] public section
-
--- BEGIN SHARED BLOCK (byte-identical in `ProximityRoutesKPZ/Challenge.lean` and `ProximityRoutesKPZ/Defs.lean`)
 
 set_option autoImplicit false
 
@@ -120,5 +117,3 @@ structure ExponentsHold {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) (μ 
       ≤ ENNReal.ofReal ε
 
 end ProximityRoutesKPZ
-
--- END SHARED BLOCK
