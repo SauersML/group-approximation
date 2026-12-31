@@ -18,7 +18,7 @@ every good enough model, then the group is not hyperlinear and not MF.
 
 @[expose] public section
 
--- BEGIN SHARED BLOCK (byte-identical in `HotelGroupNotHyperlinear/Challenge.lean` and `HotelGroupNotHyperlinear/Solution.lean`)
+-- BEGIN SHARED BLOCK (byte-identical in `HotelGroupNotHyperlinear/Challenge.lean` and `HotelGroupNotHyperlinear/Distance.lean`)
 
 set_option autoImplicit false
 
@@ -94,6 +94,7 @@ theorem permU_mul {n : ℕ} (σ τ : Equiv.Perm (Fin n)) : permU (σ * τ) = per
   ext i k
   rw [Matrix.mul_apply, Finset.sum_eq_single (τ k), permMat_apply, permMat_apply, permMat_apply]
   · simp
+    split_ifs <;> rfl
   · intro j _ hj
     simp [permMat_apply, hj]
   · exact fun h => absurd (Finset.mem_univ _) h
@@ -123,9 +124,11 @@ theorem sum_column {n : ℕ} (a b : Fin n) :
 
 /-- The square of the distance of two permutation matrices is twice the proportion of points where the permutations differ. -/
 theorem hsDist_permU {n : ℕ} (σ τ : Equiv.Perm (Fin n)) : hsDist (permU σ) (permU τ) = √(2 * permDist σ τ) := by
+  have h1 : ∀ j, ∑ i, ‖(permU σ).1 i j - (permU τ).1 i j‖ ^ 2 = if σ j ≠ τ j then (2 : ℝ) else 0 :=
+    fun j => sum_column (σ j) (τ j)
   have h : ∑ i, ∑ j, ‖(permU σ).1 i j - (permU τ).1 i j‖ ^ 2
       = 2 * ((Finset.univ.filter fun i => σ i ≠ τ i).card : ℝ) := by
-    rw [Finset.sum_comm, Finset.sum_congr rfl fun j _ => sum_column (σ j) (τ j), ← Finset.sum_filter, Finset.sum_const,
+    rw [Finset.sum_comm, Finset.sum_congr rfl fun j _ => h1 j, ← Finset.sum_filter, Finset.sum_const,
       nsmul_eq_mul, mul_comm]
   rw [hsDist, h, permDist, mul_div_assoc]
 
@@ -149,6 +152,9 @@ section Away
 open Proof
 
 variable {G : Type} [Group G] {c : G}
+
+theorem fsq_sub_swap {m : Type*} [Fintype m] (A B : Matrix m m ℂ) : fsq (A - B) = fsq (B - A) := by
+  rw [← fsq_neg, neg_sub]
 
 theorem hsDist_eq {n : ℕ} (u v : Matrix.unitaryGroup (Fin n) ℂ) :
     hsDist u v = √(fsq ((u : Matrix (Fin n) (Fin n) ℂ) - (v : Matrix (Fin n) (Fin n) ℂ)) / n) := rfl
@@ -183,7 +189,7 @@ theorem not_isHyperlinear (A : Lamps.AwayFromMinusOne c) (hc : c ≠ 1) : ¬ IsH
   · have hn0 : (0 : ℝ) < n := Nat.cast_pos.2 hn
     have h5 := hF θ fun a ha b hb => by
       have h6 := h1 a (hEF a ha) b (hEF b hb) (hEm a ha b hb)
-      rw [hsDist_eq, Real.sqrt_lt_sqrt_iff_of_pos hr, div_lt_iff₀ hn0, fsq_sub_comm] at h6
+      rw [hsDist_eq, Real.sqrt_lt_sqrt_iff_of_pos hr, div_lt_iff₀ hn0, fsq_sub_swap] at h6
       rw [Fintype.card_fin]
       exact h6.le
     rw [Fintype.card_fin] at h5

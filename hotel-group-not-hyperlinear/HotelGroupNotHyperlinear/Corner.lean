@@ -183,7 +183,7 @@ theorem exists_round (x : Matrix n n ℂ) {δ : ℝ} (hδ : 0 < δ) :
       continuous_const))).add (continuous_const.mul (continuous_fsq.comp
         (Complex.continuous_ofReal.smul continuous_const)))
   have hf0 : f 0 < 2 * fsq (xᴴ * x - 1) + δ := by
-    have h1 : f 0 = 2 * fsq (xᴴ * x - 1) := by simp [hf, hX]
+    have h1 : f 0 = 2 * fsq (xᴴ * x - 1) := by simp [hf, hX, fsq]
     rw [h1]; linarith
   obtain ⟨η, hη, hball⟩ := Metric.eventually_nhds_iff.1 ((hfc.tendsto 0).eventually (gt_mem_nhds hf0))
   -- only finitely many `t` are bad

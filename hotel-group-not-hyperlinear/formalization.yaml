@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A finitely presented group that is not sofic, not hyperlinear and not MF
+  description: >-
+    Are all groups sofic (Gromov, Weiss), hyperlinear (Connes' embedding problem for groups) or MF?
+    This package proves that there is a finitely presented group with none of the three properties.
+    It is not the first such answer: Sauer and Schesler, with an appendix by Fournier-Facio, had
+    shown that such groups exist, and OpenAI that groups which are not sofic exist. The group here,
+    given by ten generators and finitely many relations acting on a hotel of lamps, is another one,
+    with another proof. Sofic and hyperlinear are the conditions of Theorems 3.5 and 3.6 of
+    Pestov's survey, MF is Definition 2.7 of Carrion, Dadarlat and Eckhardt. The formal proof uses
+    Mathlib and Lean's three standard axioms only. AI agents, directed by the author, found the
+    argument and wrote the Lean proof and all text, this abstract included. No human expert has
+    reviewed this work.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR, math.OA]
+  msc2020: ["20F65", "20F05", "20E26", "46L05"]
+
+sources:
+  - title: A finitely presented group that is not sofic, not hyperlinear and not MF
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof, the metadata and all text, under the author's
+          direction
+    note: >-
+      Made in December 2026 in the public repository SauersML/group-approximation. No claim of
+      priority is made.
+
+  - title: "Higher Brin-Thompson groups are Kazhdan"
+    authors: [Roman Sauer, Eduard Schesler, Francesco Fournier-Facio]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2610.09524
+    relationship: background
+    note: >-
+      Theorem 1.4: there are groups that are not sofic, not hyperlinear and not MF. Earlier than this work. Not used in the proof.
+
+  - title: "Nonsofic groups exist"
+    authors: [OpenAI]
+    year: 2026
+    type: paper
+    id: https://cdn.openai.com/pdf/ten-proofs-oai.pdf
+    relationship: background
+    note: >-
+      Groups that are not sofic exist. Not used in the proof.
+
+  - title: "Nonhyperlinear groups exist"
+    authors: [Jihao Liu]
+    year: 2026
+    type: paper
+    id: https://jihaoliu.org/ai-results/nonhyperlinear-groups-exist-2026-09-20.pdf
+    relationship: background
+    note: >-
+      Groups that are not hyperlinear. Not used in the proof.
+
+  - title: "Hyperlinear and sofic groups: a brief guide"
+    authors: [Vladimir G. Pestov]
+    year: 2008
+    type: paper
+    id: https://arxiv.org/abs/0804.3968
+    relationship: background
+    note: >-
+      The definitions of sofic and hyperlinear (Theorems 3.5, 3.6, Remark 3.7).
+
+  - title: "On groups with quasidiagonal C*-algebras"
+    authors: [José R. Carrión, Marius Dadarlat, Caleb Eckhardt]
+    year: 2013
+    type: paper
+    id: https://arxiv.org/abs/1210.4050
+    relationship: background
+    note: >-
+      The definition of MF (Definition 2.7).
+
+  - title: "On general minimax theorems"
+    authors: [Maurice Sion]
+    year: 1958
+    type: paper
+    location: "Pacific J. Math. 8 (1958), 171-176"
+    relationship: background
+    note: >-
+      The minimax theorem, used through Mathlib.
+
+status:
+  scope: >-
+    HotelGroupNotHyperlinear/Challenge.lean states one theorem, main_result: there is a finitely
+    presented group that is not sofic, not hyperlinear and not MF. HotelGroupNotHyperlinear/Solution.lean
+    proves it from the other modules of the package. Not formalized: that the definitions used here are
+    equivalent to the definitions by metric ultraproducts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: HotelGroupNotHyperlinear.main_result
+      file: HotelGroupNotHyperlinear/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-hotel-group-not-hyperlinear.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    The author directed the work. AI agents found the argument and wrote the Lean development, the
+    metadata and all text. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The maps in the definitions of sofic and hyperlinear are defined on the whole group and nothing is
+    asked outside the finite set, which is the same. The distance that separates different elements
+    depends on the group only.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate AI agents read the written proof and the statement of an earlier form of the Lean theorem.
+    No human expert has reviewed this work.
+
+alignment:
+  namespace: HotelGroupNotHyperlinear
+  statements:
+    - source: Sauer and Schesler, arXiv:2610.09524, Theorem 1.4 (existence; another group and proof here)
+      lean: HotelGroupNotHyperlinear.main_result
+      module: HotelGroupNotHyperlinear.Challenge
+      status: proved
+      note: >-
+        Existence of a group that is not sofic, not hyperlinear and not MF, here finitely presented.
+
+acknowledgements: >-
+  That groups can fail to be sofic is a discovery of OpenAI (2026). Groups that are not hyperlinear were
+  found by J. Liu, and groups that are neither hyperlinear nor MF by R. Sauer and E. Schesler with
+  F. Fournier-Facio. The notions are due to M. Gromov and B. Weiss (sofic), A. Connes (hyperlinear),
+  and J. Carrion, M. Dadarlat and C. Eckhardt (MF); the form used here is partly from V. G. Pestov's
+  survey. The proof uses the minimax theorem of J. von Neumann and M. Sion (in Mathlib by A.
+  Chambert-Loir and A. Dedecker, after H. Komiya). Built on Lean 4 and Mathlib, with the work of all
+  their contributors. We claim no approval by anybody cited here.

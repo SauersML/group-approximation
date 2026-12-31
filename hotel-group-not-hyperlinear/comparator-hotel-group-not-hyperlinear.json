@@ -1,0 +1,6 @@
+{
+  "challenge_module": "HotelGroupNotHyperlinear.Challenge",
+  "solution_module": "HotelGroupNotHyperlinear.Solution",
+  "theorem_names": ["HotelGroupNotHyperlinear.main_result"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
