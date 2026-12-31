@@ -102,21 +102,23 @@ theorem map_conf_eq (h : IsPoissonProcess P ω) (h' : IsPoissonProcess P' ω') :
       (fun i => (I.equivFin.symm i).1.2.1) (fun i => (I.equivFin.symm i).1.2.2.1)
     set g : (Fin I.card → ℕ) → I → ℕ := fun n A => n (I.equivFin A) with hg
     have hgm : Measurable g := Measurable.of_eval fun A => measurable_pi_apply _
-    have e : ∀ (Ω₀ : Type _) (ω₀ : Ω₀ → Set ℂ),
-        (fun a (A : I) => (ω₀ a ∩ A.1.1).ncard)
-          = g ∘ fun a i => (ω₀ a ∩ (I.equivFin.symm i).1.1).ncard := by
-      intro Ω₀ ω₀
+    have e : (fun a (A : I) => (ω a ∩ A.1.1).ncard)
+        = g ∘ fun a i => (ω a ∩ (I.equivFin.symm i).1.1).ncard := by
       funext a A
       simp [hg]
-    have m1 : ∀ (Ω₀ : Type _) [MeasurableSpace Ω₀] (P₀ : Measure Ω₀) (ω₀ : Ω₀ → Set ℂ),
-        IsPoissonProcess P₀ ω₀ →
-        Measurable fun a i => (ω₀ a ∩ (I.equivFin.symm i).1.1).ncard :=
-      fun _ _ _ _ h₀ => Measurable.of_eval fun i =>
-        h₀.measurable_count _ (I.equivFin.symm i).1.2.1 (I.equivFin.symm i).1.2.2.1
+    have e' : (fun a (A : I) => (ω' a ∩ A.1.1).ncard)
+        = g ∘ fun a i => (ω' a ∩ (I.equivFin.symm i).1.1).ncard := by
+      funext a A
+      simp [hg]
+    have m1 : Measurable fun a i => (ω a ∩ (I.equivFin.symm i).1.1).ncard :=
+      Measurable.of_eval fun i =>
+        h.measurable_count _ (I.equivFin.symm i).1.2.1 (I.equivFin.symm i).1.2.2.1
+    have m1' : Measurable fun a i => (ω' a ∩ (I.equivFin.symm i).1.1).ncard :=
+      Measurable.of_eval fun i =>
+        h'.measurable_count _ (I.equivFin.symm i).1.2.1 (I.equivFin.symm i).1.2.2.1
     change P'.map (fun a (A : I) => (ω' a ∩ A.1.1).ncard)
       = P.map fun a (A : I) => (ω a ∩ A.1.1).ncard
-    rw [e Ω' ω', e Ω ω, ← Measure.map_map hgm (m1 Ω' P' ω' h'),
-      ← Measure.map_map hgm (m1 Ω P ω h), key]
+    rw [e, e', ← Measure.map_map hgm m1', ← Measure.map_map hgm m1, key]
   refine Measure.ext fun s hs => ?_
   obtain ⟨t, ht, rfl⟩ := MeasurableSpace.measurableSet_comap.1 hs
   have m : MeasurableSet (counts ⁻¹' t) := measurable_counts ht
