@@ -1,6 +1,7 @@
 # Lattices in SO(2k,1) and SU(k,1), k >= 3, under measure equivalence, without integrability
 
-**Unfinished: one `sorry` remains in the proof.** The statements are not yet verified in Lean.
+**Unfinished: one step is not proved.** The four statements are verified in Lean only under the
+hypothesis `OpenDegreeStep`.
 
 ## Statements (`RankOneMERigidity/Challenge.lean`)
 
@@ -17,16 +18,18 @@ SauersML/group-approximation (commit a5f86fa2e7). It has had AI review only.
 
 ## State of the Lean proof
 
-Proved: everything except the statement `naturalDegreeNeZero`
-(`RankOneMERigidity/Reduction/Degree.lean`): for an ergodic self-coupling of a cocompact lattice,
-in even real dimension at least 6, the degree of a natural map is not zero. This is Steps 1-4 of
-the paper proof (L2 harmonic forms and a comparison with simplicial cochains). It is the
-mathematical core of the result. It is the paper's own argument, not a theorem of the literature.
+* **Main theorems.** `RankOneMERigidity.measureEquivalent_real_lattice_of`,
+  `RankOneMERigidity.measureEquivalent_complex_lattice_of`,
+  `RankOneMERigidity.isTaut_real_isomGroup_of`, `RankOneMERigidity.isTaut_complex_isomGroup_of`
+  (`RankOneMERigidity/Solution.lean`). Each gives a statement of the Challenge from the
+  hypothesis `OpenDegreeStep`.
 
-From that statement, Lean code proves the four theorems: a lattice that preserves the orientation,
-boundary maps, natural maps and their degrees, the volume argument, and the reduction of Bader,
-Furman and Sauer to all measure equivalent groups. Most of this code is that of the package
-`hyperbolic-lattice-couplings`.
+`OpenDegreeStep` (`RankOneMERigidity/Reduction/Degree.lean`) says: for an ergodic self-coupling of
+a cocompact lattice, in even real dimension at least 6, the degree of a natural map is not zero. It
+is Steps 1-4 of the paper proof. It is the paper's own argument, not a theorem of the literature,
+and it is the mathematical core of the result. Everything else is proved: a lattice that preserves
+the orientation, boundary maps, natural maps and degrees, the volume argument, and the reduction of
+Bader, Furman and Sauer to all measure equivalent groups.
 
 One change against the paper: the degree is shown nonzero in both directions, so the volume
 argument gives equal covolumes, and Step 5's Euler characteristic count is not needed.

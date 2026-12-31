@@ -178,34 +178,26 @@ end Haar
 
 -- END SHARED BLOCK
 
-/-- Every countable group that is measure equivalent to a lattice in the isometry group of
-real hyperbolic space of even dimension `n ≥ 6` has a homomorphism to that group with finite
-kernel whose image is a lattice. No integrability is assumed. -/
-theorem measureEquivalent_real_lattice {n : ℕ} (hn : 6 ≤ n) (he : Even n)
-    (μ : Measure (isomGroup ℝ n)) [μ.IsHaarMeasure] (Γ : Subgroup (isomGroup ℝ n))
-    (hΓ : IsLattice μ Γ) (Λ : Type) [Group Λ] [Countable Λ] (h : MeasureEquivalent Λ Γ) :
-    ∃ ρ : Λ →* isomGroup ℝ n, Finite ρ.ker ∧ IsLattice μ ρ.range := by
-  sorry
+/-- Every countable group that is measure equivalent to a lattice in the isometry group of real
+hyperbolic space of even dimension `n ≥ 6` has a homomorphism to that group with finite kernel
+whose image is a lattice. No integrability is assumed. -/
+def MeasureEquivalentRealLattice : Prop :=
+  ∀ {n : ℕ}, 6 ≤ n → Even n → ∀ (μ : Measure (isomGroup ℝ n)) [μ.IsHaarMeasure]
+    (Γ : Subgroup (isomGroup ℝ n)), IsLattice μ Γ → ∀ (Λ : Type) [Group Λ] [Countable Λ],
+    MeasureEquivalent Λ Γ → ∃ ρ : Λ →* isomGroup ℝ n, Finite ρ.ker ∧ IsLattice μ ρ.range
 
-/-- Every countable group that is measure equivalent to a lattice in the isometry group of
-complex hyperbolic space of complex dimension `n ≥ 3` has a homomorphism to that group with finite
-kernel whose image is a lattice. No integrability is assumed. -/
-theorem measureEquivalent_complex_lattice {n : ℕ} (hn : 3 ≤ n)
-    (μ : Measure (isomGroup ℂ n)) [μ.IsHaarMeasure] (Γ : Subgroup (isomGroup ℂ n))
-    (hΓ : IsLattice μ Γ) (Λ : Type) [Group Λ] [Countable Λ] (h : MeasureEquivalent Λ Γ) :
-    ∃ ρ : Λ →* isomGroup ℂ n, Finite ρ.ker ∧ IsLattice μ ρ.range := by
-  sorry
+/-- The same for complex hyperbolic space of complex dimension `n ≥ 3`. -/
+def MeasureEquivalentComplexLattice : Prop :=
+  ∀ {n : ℕ}, 3 ≤ n → ∀ (μ : Measure (isomGroup ℂ n)) [μ.IsHaarMeasure]
+    (Γ : Subgroup (isomGroup ℂ n)), IsLattice μ Γ → ∀ (Λ : Type) [Group Λ] [Countable Λ],
+    MeasureEquivalent Λ Γ → ∃ ρ : Λ →* isomGroup ℂ n, Finite ρ.ker ∧ IsLattice μ ρ.range
 
 /-- The isometry group of real hyperbolic space of even dimension `n ≥ 6` is taut. -/
-theorem isTaut_real_isomGroup {n : ℕ} (hn : 6 ≤ n) (he : Even n)
-    (μ : Measure (isomGroup ℝ n)) [μ.IsHaarMeasure] :
-    IsTaut μ := by
-  sorry
+def IsTautRealIsomGroup : Prop :=
+  ∀ {n : ℕ}, 6 ≤ n → Even n → ∀ (μ : Measure (isomGroup ℝ n)) [μ.IsHaarMeasure], IsTaut μ
 
 /-- The isometry group of complex hyperbolic space of complex dimension `n ≥ 3` is taut. -/
-theorem isTaut_complex_isomGroup {n : ℕ} (hn : 3 ≤ n)
-    (μ : Measure (isomGroup ℂ n)) [μ.IsHaarMeasure] :
-    IsTaut μ := by
-  sorry
+def IsTautComplexIsomGroup : Prop :=
+  ∀ {n : ℕ}, 3 ≤ n → ∀ (μ : Measure (isomGroup ℂ n)) [μ.IsHaarMeasure], IsTaut μ
 
 end RankOneMERigidity

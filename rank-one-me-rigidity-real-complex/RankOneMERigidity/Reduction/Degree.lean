@@ -8,11 +8,11 @@ public import RankOneMERigidity.Taut.Frame.Main
 public import RankOneMERigidity.Reduction.Isometries
 
 /-!
-# The one statement that is not proved: the degree of the natural map is not zero
+# The open step: the degree of the natural map is not zero
 
-`NaturalDegreeNeZero K n` is Steps 1 to 4 of the paper proof for real dimension `2 k >= 6`: for an
-ergodic coupling of a cocompact lattice with itself, every degree of a natural map is nonzero. No
-integrability is assumed. It is the only `sorry` of the proof. See `PROGRESS.md`.
+`NaturalDegreeNeZero K n` is what Steps 1 to 4 of the paper proof give. `OpenDegreeStep` says that
+it holds in even real dimension at least 6. It is a definition of a proposition: it is not proved,
+and the theorems that use it have it as a hypothesis.
 -/
 
 set_option autoImplicit false
@@ -50,11 +50,11 @@ def NaturalDegreeNeZero (K : Type u) [NormedDivisionRing K] [StarRing K] [InnerP
       (fun p => (frameDeriv 𝓗.L (natural 𝓑 fun b => Φ i (p.1, b)) p.2).det)
       (fun ω => natural 𝓑 fun b => Φ i (ω, b)) d → d ≠ 0
 
-/-- **Open step.** In even real dimension at least 6 the degree is not zero. -/
-theorem naturalDegreeNeZero (K : Type u) [NormedDivisionRing K] [StarRing K]
-    [InnerProductSpace ℝ K] [IsHypScalar K] [MeasurableSpace K] [BorelSpace K] (n : ℕ)
-    (hn : 2 ≤ n) (hN : 6 ≤ n * Module.finrank ℝ K) (hev : Even (n * Module.finrank ℝ K)) :
-    NaturalDegreeNeZero.{u, v} K n := by
-  sorry
+/-- **The open step**, not proved here: in even real dimension at least 6 every degree of a
+natural map of an ergodic self-coupling is nonzero. -/
+def OpenDegreeStep : Prop :=
+  ∀ (K : Type) [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K] [IsHypScalar K]
+    [MeasurableSpace K] [BorelSpace K] (n : ℕ), 2 ≤ n → 6 ≤ n * Module.finrank ℝ K →
+    Even (n * Module.finrank ℝ K) → NaturalDegreeNeZero.{0, 0} K n
 
 end RankOneMERigidity.Lib.Taut

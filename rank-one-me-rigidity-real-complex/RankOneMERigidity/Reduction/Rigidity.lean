@@ -13,8 +13,8 @@ public import RankOneMERigidity.Taut.Couplings.Isom
 
 The boundary maps, the natural maps, their degrees and the volume argument are those of the proof
 for integrable couplings. The reduction from all measure equivalent groups to the couplings of one
-lattice is that of Bader, Furman and Sauer. The only step that is not proved is
-`naturalDegreeNeZero`.
+lattice is that of Bader, Furman and Sauer. The step that is not proved, `OpenDegreeStep`,
+is a hypothesis.
 -/
 
 set_option autoImplicit false
@@ -79,8 +79,9 @@ end RankOneMERigidity.Lib.Taut
 namespace RankOneMERigidity.Lib.Taut
 
 variable (K : Type) [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K] [IsHypScalar K]
-  (n : ℕ)
+  (n : ℕ) (hstep : OpenDegreeStep)
 
+include hstep in
 /-- A lattice all of whose ergodic self-couplings are given by isometries. -/
 theorem exists_rigid_lattice (hn : 2 ≤ n) (hN : 6 ≤ n * Module.finrank ℝ K)
     (hev : Even (n * Module.finrank ℝ K)) (hex : ExistsUniformLattice K n) :
@@ -92,15 +93,17 @@ theorem exists_rigid_lattice (hn : 2 ≤ n) (hN : 6 ≤ n * Module.finrank ℝ K
   refine ⟨Γ, hΓ, fun Ω _ _ _ m hc he => ?_⟩
   letI : MeasurableSpace K := borel K
   haveI : BorelSpace K := ⟨rfl⟩
-  exact isGivenByIsometries_of_degree (naturalDegreeNeZero K n hn hN hev) hn (by omega) hΓ hO hc he
+  exact isGivenByIsometries_of_degree (hstep K n hn hN hev) hn (by omega) hΓ hO hc he
 
+include hstep in
 /-- The isometry group is taut. -/
 theorem isTaut_evenDim (hn : 2 ≤ n) (hN : 6 ≤ n * Module.finrank ℝ K)
     (hev : Even (n * Module.finrank ℝ K)) (hex : ExistsUniformLattice K n)
     (μ : Measure (Hyp K n ≃ᵢ Hyp K n)) [μ.IsHaarMeasure] : Couplings.IsTaut μ := by
-  obtain ⟨Γ, hΓ, h⟩ := exists_rigid_lattice K n hn hN hev hex
+  obtain ⟨Γ, hΓ, h⟩ := exists_rigid_lattice K n hstep hn hN hev hex
   exact Couplings.isTaut_isom hn hΓ h μ
 
+include hstep in
 /-- All countable groups that are measure equivalent to a lattice are lattices, up to a finite
 kernel. -/
 theorem measureEquivalent_evenDim (hn : 2 ≤ n) (hN : 6 ≤ n * Module.finrank ℝ K)
@@ -109,7 +112,7 @@ theorem measureEquivalent_evenDim (hn : 2 ≤ n) (hN : 6 ≤ n * Module.finrank 
     (Γ' : Subgroup (Hyp K n ≃ᵢ Hyp K n)) (hΓ' : Couplings.IsLattice μ Γ')
     (hme : MeasureEquivalent Λ Γ') :
     ∃ ρ : Λ →* (Hyp K n ≃ᵢ Hyp K n), Finite ρ.ker ∧ Couplings.IsLattice μ ρ.range := by
-  obtain ⟨Γ, hΓ, h⟩ := exists_rigid_lattice K n hn hN hev hex
+  obtain ⟨Γ, hΓ, h⟩ := exists_rigid_lattice K n hstep hn hN hev hex
   haveI : IsIsometricSMul Γ (Hyp K n) := isIsometricSMul_subgroup Γ
   have ha : IsUniformAction Γ (Hyp K n) := uniformActionOfLattice K n Γ hΓ
   haveI : Countable Γ := countable_of_isUniformAction ha
