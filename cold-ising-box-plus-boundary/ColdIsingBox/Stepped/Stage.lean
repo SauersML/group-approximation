@@ -34,7 +34,7 @@ def stairOut (L i : ℕ) (x : Site 3) : Bool :=
     (Fin.tail x) ≤ x 0)
 
 /-- The box of heights `-P, …, Q - 1` over the square, with the staircase outside. -/
-def stairStage (L P Q i : ℕ) : Stage 3 :=
+noncomputable def stairStage (L P Q i : ℕ) : Stage 3 :=
   ⟨cylinder (base 1 L 0) P Q, stairOut L i⟩
 
 /-- **The stages with a staircase ground state**: what is left of Proposition 2 in dimension three.
@@ -72,9 +72,12 @@ theorem side_iff_stair {L i : ℕ} (hi : i ≤ 2 * L) {s t : ℤ}
         ((L : ℤ) + 1 ≤ s ∧ (L : ℤ) + 1 - (i / 2 : ℕ) ≤ t) := by
     unfold stair
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-    split_ifs with h
-    · exact iff_of_true rfl h
-    · exact iff_of_false one_ne_zero h
+    by_cases hc : (L : ℤ) + 1 - ((i + 1) / 2 : ℕ) ≤ s ∧ (L : ℤ) + 1 ≤ t ∨
+        (L : ℤ) + 1 ≤ s ∧ (L : ℤ) + 1 - (i / 2 : ℕ) ≤ t
+    · rw [if_pos hc]
+      exact iff_of_true rfl hc
+    · rw [if_neg hc]
+      exact iff_of_false one_ne_zero hc
   rw [e]
   constructor
   · rintro ⟨k, hk, h⟩

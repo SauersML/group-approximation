@@ -22,7 +22,7 @@ set_option autoImplicit false
 
 namespace ColdIsing.Stepped
 
-open Walls Groups
+open Walls Walls.Compose Groups
 open scoped Classical
 
 /-- The pieces near a cell are finitely many. -/
@@ -49,6 +49,7 @@ theorem finite_near_pieces (u : Walls.Cell 2) : {p : Piece 2 | u ∈ near {p}}.F
     refine Or.inr ⟨(x, i), ⟨fun j ↦ ?_, Set.mem_univ _⟩, rfl⟩
     have h1 : x j ≤ v j ∧ v j ≤ x j + 1 := hvq.2 j
     have h2 := hu j
+    change u j - 2 ≤ x j ∧ x j ≤ u j + 2
     omega
 
 /-- Over any configuration of columns, finitely many bad plaquettes are near a cell. -/
