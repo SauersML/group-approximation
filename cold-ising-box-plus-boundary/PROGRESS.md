@@ -47,10 +47,21 @@
 * `Stepped/Contours.lean`: P3, `Stepped.sum_varOf_stair_le` (`escapes_stair` and the general
   `Bubbles.sum_varOf_interfaces_le`; nothing new about contours was needed).
 
-* `Words/TrueWeight.lean`: the model-free steps of W5: `variance_le_of_replace` (quiet ends for
-  free, given a kernel `M` with `pi M <= B pi`), `variance_le_of_typical` (compare with the free law
-  on typical states), `pow_le_choose_mul` (mode of the binomial law, for estimate (10)). Still open
-  in W5: the bound (6) on `log rho` (comes from P5), the random walk estimate (9), and (10).
+* W5 (green in the library build; `Words/{TrueWeight,Square,Tilt,Replace}.lean`):
+  - `Stepped.abs_logRho_sub_le`: estimate (6)/(10), the bound on `log rho`, where `rho` is the
+    weight in the cylinder over the square divided by the weight in a larger cylinder
+    (`massOf_stair_logRho`). The caller supplies `Compare.Shifted`/`Stays` with `Z` = cells of the
+    step and walls, and the reference surface.
+  - `Words.Kinds.sum_weight_le_binomial`, `sum_replace_le` (estimate (10)),
+    `sum_weight_fast_le` (the random walk bound inside (9)), `variance_free` (`wordVar` is the
+    variance under the free law of quiet words).
+  - `Words.Kinds.variance_true_le`: section 6 for an abstract density `rho` of the words.
+  - **Not proved, estimate (9)**: `variance_true_le` takes `hG` (typical words `G` have at least
+    half of the free mass) as a hypothesis, and its bound contains the true mass of the words
+    outside `G`. Both need the cost of conditioning on the end point (the renewal and second
+    moment argument before (7)) and the form of `rho` that P6/P7 give the words. The hypotheses
+    `hlo`, `hhi`, `hrep` on `rho` have to be derived from `abs_logRho_sub_le` once P7 maps words
+    to step groups. The energy is that of the function cut off outside `G`.
 * P5 (law of a stepped interface), **proved**:
   `Stepped/Energy.lean` (columns = base plus standard walls; standard walls are flat outside the box,
   can be removed, and `cost_remove` splits the energy into that of the base and the excesses),
@@ -77,12 +88,7 @@ State: the library build is green at 752b2473fe (31 Dec).
 
 ## Next step
 The goal is the theorem with no hypothesis, for every `d >= 3`. Open, in the order to take them:
-1. W5 (section 6 of the paper on surfaces): the weight `rho(S)` of the square, typical words,
-   quiet ends for free. It is stated for decorated curves, whose letters and weights are produced
-   by the interface law (P5); state it for an abstract `Kinds` plus a density `rho` of the words
-   with `|log rho|` bounded on typical words. `Kinds` wants a finite set `A` of defect kinds (all of
-   size at most `l`), `p` with `sum p e^(30 w) <= 1/1000`; the signs then have weight
-   `P = (1 - sum p)/2`.
+1. W5: estimate (9) only (see above), after P7 fixes the typical words.
 3. P6: relaxation of the standard groups given the special group (from `stepRemoval`,
    `stepInfluence`; flat: `Ising/GroupFamilies.lean`, `InterfacesRelax.lean`) and removal of a group
    by single flips; flat versions in `Removal.lean`, `Rearrange*.lean`, `Sweep*.lean`. `ClusterExpansion/` already
