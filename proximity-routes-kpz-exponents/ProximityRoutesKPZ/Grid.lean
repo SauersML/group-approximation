@@ -95,7 +95,8 @@ lemma card_walks (k m : ℕ) (a : ℤ × ℤ) : (walks k m a).card ≤ ((2 * k +
     refine Finset.card_biUnion_le.trans ?_
     refine (Finset.sum_le_card_nsmul _ _ (((2 * k + 1) ^ 2) ^ m)
       fun b _ => Finset.card_image_le.trans (ih b)).trans ?_
-    rw [card_box, smul_eq_mul, pow_succ']
+    rw [card_box, smul_eq_mul]
+    exact (pow_succ' _ _).ge
 
 lemma mem_walks {k : ℕ} : ∀ (l : List (ℤ × ℤ)) (a : ℤ × ℤ), l.IsChain (Near k) →
     l.head? = some a → l ∈ walks k (l.length - 1) a
@@ -136,6 +137,7 @@ lemma exists_increments (δ : ℤ → ZMod 2) : ∃ F : ℤ → ZMod 2, ∀ n, F
   refine ⟨fun n => if 0 ≤ n then ∑ i ∈ Finset.range n.toNat, δ i
     else ∑ i ∈ Finset.range (-n).toNat, δ (-(i : ℤ) - 1), fun n => ?_⟩
   have two : ∀ a b : ZMod 2, a = a + b + b := by decide
+  dsimp only
   rcases le_or_gt 0 n with h | h
   · have h1 : (n + 1).toNat = n.toNat + 1 := by omega
     simp only [if_pos h, if_pos (show 0 ≤ n + 1 by omega), h1, Finset.sum_range_succ,
@@ -255,9 +257,7 @@ lemma exists_potential (g : ℤ × ℤ → ℤ × ℤ → ZMod 2) (hsymm : ∀ a
   · rw [hv, hv']; exact flip _ _ (hvert x' v)
   · rw [hself]; simp
   · exact hvert x' y
-  · rw [hv, hv']
-    have := flip _ _ (hanti x v)
-    exact this
+  · rw [hv, hv']; exact hanti x v
   · exact hhor x y'
   · exact hdiag x y
 
