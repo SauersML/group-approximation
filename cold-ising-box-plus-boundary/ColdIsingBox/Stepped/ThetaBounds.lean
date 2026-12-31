@@ -168,7 +168,7 @@ def Sees2 (X : Finset (Cell k → Col)) (F : Finset (Site k)) : Prop :=
 
 theorem exists_of_load_ne {X : Finset (Cell k → Col)} {v : Site k}
     (h : Groups.load Groups.plaqs X v ≠ 0) : ∃ b ∈ X, Groups.plaqs b v ≠ 0 :=
-  Groups.exists_of_load h
+  GroupGas.exists_of_load h
 
 /-- Over the cells next to a foot that comes near two objects far from each other, each of the two,
 and every third one far from them, has few plaquettes. -/
