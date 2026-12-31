@@ -15,3 +15,7 @@ so that the open part shrinks to the resets and the stages of the descent.
 
 No `comparator-*.json` or `formalization.yaml` yet: add them when the Challenge theorem is proved.
 Use `[library cold-ising-box-plus-boundary]` in commit messages.
+
+While unfinished, `Challenge.lean` imports `Defs.lean` (library mode imports all modules at once, so
+a copy of the definitions would clash). Before `build-only`, paste the definitions of `Defs.lean`
+into the Challenge as a shared block.
