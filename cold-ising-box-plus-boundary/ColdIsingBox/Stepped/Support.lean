@@ -48,7 +48,10 @@ theorem footLinked_biUnion {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι
       Relation.ReflTransGen (fun u v ↦ v ∈ s.biUnion f ∧ v ∈ Groups.cube u 1) a b := by
     intro i hi a ha b hb
     have h := (LinkedSets.linked_iff hsymm _).1 (h₁ i hi) a ha b hb
-    exact h.mono fun u v h ↦ ⟨mem_biUnion.2 ⟨i, hi, h.1⟩, h.2⟩
+    clear hb
+    induction h with
+    | refl => exact .refl
+    | tail _ h ih => exact ih.tail ⟨mem_biUnion.2 ⟨i, hi, h.1⟩, h.2⟩
   by_contra hc
   set B := s.filter fun j ↦ ∀ z ∈ f j,
     Relation.ReflTransGen (fun u v ↦ v ∈ s.biUnion f ∧ v ∈ Groups.cube u 1) x z with hB
@@ -120,7 +123,7 @@ theorem footLinked_csupp (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S)
       (inc_symm close_symm) (A := K \ B) (B := B) hB₂ hB₁ sdiff_disjoint
       (fun p hp q hq ⟨u, hu, v, hv, huv⟩ ↦ hcon ⟨p, hp, q, hq,
         meet p (hK (mem_sdiff.1 hp).1) q (hK (hB hq)) u hu v hv huv⟩)
-      (fun X hX ↦ hpos X (hX.trans (e ▸ hK)))
+      (fun X hX ↦ hpos X (hX.trans (by rw [e]; exact hK)))
     rwa [e] at this
 
 /-- The clusters with the cells `R` vanish unless `R` is nonempty and connected. -/

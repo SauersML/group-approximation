@@ -736,7 +736,7 @@ theorem ratio_le {x y I I' k u v u' v' w T P : ℕ} (P0 : 0 < P)
   refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left s2 W0)
   ring
 
-set_option maxHeartbeats 600000 in
+set_option maxHeartbeats 1200000 in
 open scoped Classical in
 /-- **The pattern is not rare**: among the words with a defect of kind `a` more, the places where
 a defect of kind `a` is followed by the signs `+ - ...` are a proportion at least `200 ^ (-w)`. -/
@@ -757,7 +757,9 @@ theorem card_open_ge {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T)
   have hl := h.l_le
   have hl1 := h.l₁_le
   have wl : w ≤ K.l := hw ▸ h.w_le a
-  have hY := abs_le.1 h.Y_le
+  obtain ⟨d, hd, hY0⟩ : ∃ d : ℕ, 400 * d ≤ K.T ∧ |K.Y| ≤ 1 + (d : ℤ) :=
+    ⟨K.l₁ / 100, by omega, h.Y_le⟩
+  have hY := abs_le.1 hY0
   have su := fits_signs h hf
   obtain ⟨c, hc⟩ : ∃ c, c = K.cnt m := ⟨_, rfl⟩
   obtain ⟨u, hcu⟩ : ∃ u, u = c (.inl true) := ⟨_, rfl⟩

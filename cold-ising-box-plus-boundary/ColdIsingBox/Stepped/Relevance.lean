@@ -86,6 +86,7 @@ theorem exists_plaqs_le {g : Cell k → ℤ} {b : Cell k → Col} (hg : ∀ x, g
       rw [mem_coe, mem_image]
       refine ⟨(x, i), mem_product.2 ⟨Groups.mem_cube.2 (Groups.gap_le_iff.2 fun j ↦ ?_),
         mem_univ _⟩, by rw [hz]⟩
+      change (u j - x j).natAbs ≤ 1
       have := hx j
       have := hv j
       omega
@@ -158,7 +159,7 @@ theorem root_two (m : ℕ) : Groups.root 2 m = Real.sqrt m := by
 theorem not_meetsS_of_relevance (h : Env g Q H L M Rm b₀ S) {R : Finset (Site k)} (hr : 1 ≤ r)
     (h0 : relevance r N₀ b₀ S R = 0) : ¬MeetsS b₀ S R := by
   rintro ⟨x, hx, c, hc, w, hw, hg⟩
-  obtain ⟨p, hp, hwp⟩ := mem_near_iff.1 hw
+  obtain ⟨p, hp, hwp⟩ := Groups.mem_near_iff.1 hw
   have hcol := special_column h hc
   obtain ⟨q, hq⟩ := Set.nonempty_of_ncard_ne_zero
     (Nat.one_le_iff_ne_zero.1 (one_le_over hcol hp))
@@ -188,7 +189,7 @@ theorem farApart_of_relevance {H L M Rm r N₀ : ℕ} {g : Cell 2 → ℤ} {Q : 
     have hb'c : IsConfig 0 b' := (hG.separate.1 b' hb').config
     exact hfat (Groups.mem_fat.2 ⟨b', hb', u', (Groups.mem_support hb'c).2
       ((Groups.plaqs_ne_zero hb'c).1 hu'), hy₂⟩)
-  rw [root_two, Real.floor_real_sqrt_eq_nat_sqrt] at hy₁
+  rw [root_two, Real.nat_floor_real_sqrt_eq_nat_sqrt] at hy₁
   have hcol := special_column h hb
   by_cases hN : sload b₀ S u ≤ N₀
   · obtain ⟨q, hq⟩ := Set.nonempty_of_ncard_ne_zero hu
