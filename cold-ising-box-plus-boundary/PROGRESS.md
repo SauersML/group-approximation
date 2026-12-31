@@ -269,7 +269,7 @@ Done and compiled:
 
 Also compiled (commit 52df2c7): `Stepped/CellSym.lean` (translations, mirror `mirrorCol c`),
 `Stepped/SymEnv.lean` (`BaseSym.compose_map`, `isFamily_map`), `Stepped/Shift.lean`
-(L5 (i), `theta_shift`). `Stepped/Decor.lean` (probability part of L13): check CI.
+(L5 (i), `theta_shift`). `Stepped/Decor.lean` (probability part of L13): compiled (commit 45f8b75).
 
 L5 (ii) is replaced by symmetrizing `Θ` (DESIGN-P7.md §10).
 
