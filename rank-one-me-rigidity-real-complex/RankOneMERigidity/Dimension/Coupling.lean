@@ -134,7 +134,7 @@ theorem exists_coupling_algebra [Countable H] (μ : Measure Ω)
       (∀ a, π (star a) = star (π a)) ∧ (∀ a, τ (π a) = phi (nu H μ Y) a) ∧
       ∀ x : N, Spans (Set.range π) x := by
   haveI := measurableConstSMul_inv (H := H) (Ω := Ω) fun g : G => (hG g).measurable
-  haveI := isFiniteMeasure_nu H μ Y hYf
+  haveI := isFiniteMeasure_nu (H := H) μ Y hYf
   haveI := smulInvariant_nu (G := G) μ hG hH hYm hY
   exact exists_crossed (nu H μ Y)
 

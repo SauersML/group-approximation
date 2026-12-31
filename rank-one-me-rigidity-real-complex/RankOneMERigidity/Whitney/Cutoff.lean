@@ -328,7 +328,7 @@ theorem exists_exact_approx {μ : Measure E} (P : Domain c μ) (k : ℕ) {a : Gr
     · simpa using h
     · refine tendsto_const_nhds.congr' ?_
       filter_upwards [lim y] with N hN
-      simp [hN]
+      rw [hN, ← ofReal_norm, norm_zero, ENNReal.ofReal_zero, zero_pow two_ne_zero]
   have key2 : Tendsto (fun N => eLpNorm (r N) 2 μ) atTop (𝓝 0) := by
     have e : ∀ N, eLpNorm (r N) 2 μ = (∫⁻ y, ‖r N y‖ₑ ^ 2 ∂μ) ^ (1 / 2 : ℝ) := by
       intro N
