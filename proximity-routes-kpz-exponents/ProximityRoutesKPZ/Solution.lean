@@ -30,6 +30,7 @@ public import ProximityRoutesKPZ.IrregularProb
 public import ProximityRoutesKPZ.CutFence
 public import ProximityRoutesKPZ.CutWay
 public import ProximityRoutesKPZ.Connections
+public import ProximityRoutesKPZ.Reroute
 
 /-!
 # What is proved so far
