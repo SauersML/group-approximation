@@ -99,8 +99,8 @@ theorem exists_given_vari_le : ∃ c c' : ℝ, 0 < c ∧ 0 < c' ∧ AtScales fun
           (show 0 < 16 * C by linarith))).mono fun L hL' ↦ by
           obtain ⟨hL, hlog⟩ := hL'
           refine ⟨hC, hβ.1, hβ.2.1, hβ.2.2, ?_, ?_, by linarith⟩
-    · exact_mod_cast (le_max_left 3 ⌈C⌉₊).trans hL
-    · exact (Nat.le_ceil C).trans (Nat.cast_le.2 ((le_max_right 3 ⌈C⌉₊).trans hL))
+          · exact_mod_cast (le_max_left 3 ⌈C⌉₊).trans hL
+          · exact (Nat.le_ceil C).trans (Nat.cast_le.2 ((le_max_right 3 ⌈C⌉₊).trans hL))
   refine ((hcond fun _ ↦ 4).and hscales).mono ?_
   rintro C β L ⟨hcond', hC, hβ, hβ9, hcold, hL, hCL, hCl⟩ g Q H hD hS hHlo hHhi keys hkeys F lo hi hF
     n hn
@@ -209,12 +209,12 @@ theorem exists_given_vari_le : ∃ c c' : ℝ, 0 < c ∧ 0 < c' ∧ AtScales fun
       have e₂ : L ^ 9 = L * L ^ 8 := by ring
       omega
     have e : Real.exp (9 * Real.log L) = (L : ℝ) ^ 9 := by
-      rw [show (9 : ℝ) = ((9 : ℕ) : ℝ) by norm_num, Real.exp_nat_mul, Real.exp_log hL₀]
+      rw [show (9 : ℝ) = ((9 : ℕ) : ℝ) by norm_num, Real.exp_natCast_mul, Real.exp_log hL₀]
     rw [e]
     exact_mod_cast h₁
   have hHexp : (H : ℝ) ≤ Real.exp (9 * Real.log L) := by
     have e : Real.exp (9 * Real.log L) = (L : ℝ) ^ 9 := by
-      rw [show (9 : ℝ) = ((9 : ℕ) : ℝ) by norm_num, Real.exp_nat_mul, Real.exp_log hL₀]
+      rw [show (9 : ℝ) = ((9 : ℕ) : ℝ) by norm_num, Real.exp_natCast_mul, Real.exp_log hL₀]
     rw [e]
     exact_mod_cast hHhi.trans (Nat.pow_le_pow_right (by omega) (by norm_num : 6 ≤ 9))
   have hfar : 4 * L + 2 * ρ + 2 * ⌊Real.log L⌋₊ + ⌈9 * Real.log L⌉₊ + 30 ≤ H := by
