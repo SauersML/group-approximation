@@ -375,7 +375,7 @@ as in `SweepPaths.Setting.exists_labelled`. -/
 theorem lift_second_part (hk : 2 ≤ k) (hF : IsFamily g b₀ F) (hG : G ⊆ F) {len : ℕ}
     {V : ℕ → Finset (Site (k + 1))} {v : ℕ → Site (k + 1)} {η a : Site (k + 1) → ZMod 2}
     (hstep : ∀ j < len, V (j + 1) = V j ∨ V (j + 1) = symmDiff (V j) {v j})
-    (hout : ∀ j ≤ len, ∀ y, Fin.tail y ∉ GroupSetting.covered G → spins η (V j) y = a y)
+    (hout : ∀ j ≤ len, ∀ y : Site (k + 1), Fin.tail y ∉ GroupSetting.covered G → spins η (V j) y = a y)
     (h₀ : Compatible b₀ (cols 0 (V 0))) :
     (∀ j ≤ len, Compatible b₀ (cols 0 (V j))) ∧
       ∀ j < len, lift g b₀ (V (j + 1)) = lift g b₀ (V j) ∨
