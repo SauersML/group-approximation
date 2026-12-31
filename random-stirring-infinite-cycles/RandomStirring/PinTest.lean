@@ -225,7 +225,7 @@ lemma pt_le_one (hG : IsGrid G) {c : ℕ} (h : c ≤ G.card) : pt G c ≤ 1 := b
   exact (pt_le_iff hG h le_rfl).2 h
 
 /-- The cell after the grid time `c`. -/
-def cell (G : Finset ℝ) (c : ℕ) : Set ℝ := Set.Ioc (pt G c) (pt G (c + 1))
+noncomputable def cell (G : Finset ℝ) (c : ℕ) : Set ℝ := Set.Ioc (pt G c) (pt G (c + 1))
 
 lemma disjoint_cells (hG : IsGrid G) :
     Pairwise (Function.onFun Disjoint fun c : Fin G.card => cell G c) := by
@@ -557,8 +557,9 @@ lemma law_coins (hG : IsGrid G) (β : ℝ) (η : Fin (nSlots (d := d) N G + 1) �
       · have := h (slot N G j).2 (slot N G j).1
         simp only [hη', slot, Prod.mk.eta, Equiv.apply_symm_apply] at this
         simp only [coins, Fin.snoc_castSucc, slot]
-        rw [Bool.eq_iff_iff, decide_eq_true_eq]
-        exact this
+        first
+          | exact decide_eq_true_iff.trans this
+          | exact Bool.eq_iff_iff.2 (decide_eq_true_iff.trans this)
   have mt : ∀ x ∈ univ.image (BoxEdge.edge : BoxEdge d N → Edge d), MeasurableSet (t x) := by
     intro x hx
     obtain ⟨e, -, rfl⟩ := mem_image.1 hx
@@ -609,8 +610,11 @@ lemma sum_coinProb_le (hG : IsGrid G) (β : ℝ)
     exact mc (measurableSet_singleton η)
   have union : {ω : Rings d | coins N G ω ∈ Y} = ⋃ η ∈ Y, {ω | coins N G ω = η} := by
     ext ω; simp
-  rw [union, measureReal_biUnion_finset
-    (fun a _ b _ h => Set.disjoint_left.2 fun ω ha hb => h (ha.symm.trans hb)) fun η _ => m η]
+  have dj : (Y : Set (Fin (nSlots (d := d) N G + 1) → Bool)).PairwiseDisjoint
+      fun η => {ω : Rings d | coins N G ω = η} :=
+    fun x _ y _ h => Set.disjoint_left.2 fun ω (hx : coins N G ω = x) (hy : coins N G ω = y) =>
+      h (hx.symm.trans hy)
+  rw [union, measureReal_biUnion_finset dj fun η _ => m η]
   refine sum_le_sum fun η _ => ?_
   rcases law_coins hG β η with h | h
   · exact h.ge
@@ -630,23 +634,24 @@ lemma tendsto_close (N : ℕ) (β : ℝ) :
     Tendsto (fun L : ℕ => (stirLaw d β).real (Close (d := d) N L)) atTop (𝓝 0) := by
   have meas : ∀ L : ℕ, MeasurableSet (Close (d := d) N L) := by
     intro L
-    have mc : ∀ e : BoxEdge d N, ∀ i : ℕ, MeasurableSet {ω : Rings d | i < (ω e.edge).1} :=
-      fun e i => by
-        have m : Measurable fun ω : Rings d => (ω e.edge).1 :=
-          measurable_fst.comp (measurable_pi_apply e.edge)
-        exact m (measurableSet_Ioi (a := i))
-    have m : MeasurableSet {ω : Rings d | Apart ω N (1 / L)} := by
-      unfold Apart
-      simp only [Set.setOf_and, Set.ofPred_forall]
-      refine MeasurableSet.inter ?_ ?_
-      · exact MeasurableSet.iInter fun e => MeasurableSet.iInter fun i =>
-          (mc e i).himp (measurable_ringtime _ _ measurableSet_Ioo)
-      · refine MeasurableSet.iInter fun e => MeasurableSet.iInter fun i =>
-          (mc e i).himp ?_
-        refine MeasurableSet.iInter fun e' => MeasurableSet.iInter fun i' => (mc e' i').himp ?_
-        refine (measurableSet_le ((measurable_ringtime _ _).sub
-          (measurable_ringtime _ _)).abs measurable_const).himp ?_
-        exact MeasurableSet.const _
+    have mc : ∀ e : BoxEdge d N, ∀ i : ℕ, Measurable fun ω : Rings d => i < (ω e.edge).1 := by
+      intro e i
+      have m : Measurable fun ω : Rings d => (ω e.edge).1 :=
+        measurable_fst.comp (measurable_pi_apply e.edge)
+      exact measurableSet_setOf.1 (m (measurableSet_Ioi (a := i)))
+    have mio : ∀ e : BoxEdge d N, ∀ i : ℕ,
+        Measurable fun ω : Rings d => (ω e.edge).2 i ∈ Set.Ioo (0 : ℝ) 1 := fun e i =>
+      measurableSet_setOf.1 (measurable_ringtime _ _ measurableSet_Ioo)
+    have near : ∀ e e' : BoxEdge d N, ∀ i i' : ℕ,
+        Measurable fun ω : Rings d => |(ω e.edge).2 i - (ω e'.edge).2 i'| ≤ 1 / (L : ℝ) :=
+      fun e e' i i' => measurableSet_setOf.1 (measurableSet_le
+        ((measurable_ringtime _ _).sub (measurable_ringtime _ _)).abs measurable_const)
+    have m : MeasurableSet {ω : Rings d | Apart ω N (1 / L)} :=
+      measurableSet_setOf.2 <| Measurable.and
+        (Measurable.forall fun e => Measurable.forall fun i => (mc e i).imp (mio e i))
+        (Measurable.forall fun e => Measurable.forall fun i => (mc e i).imp <|
+          Measurable.forall fun e' => Measurable.forall fun i' => (mc e' i').imp <|
+            (near e e' i i').imp measurable_const)
     exact m.compl
   have anti : Antitone fun L : ℕ => Close (d := d) N (L + 1) := by
     intro L L' h ω hω hA
@@ -685,7 +690,7 @@ lemma tendsto_close (N : ℕ) (β : ℝ) :
     have m2 : (⟨e', i'⟩ : Σ _ : BoxEdge d N, ℕ) ∈ R := by simp [hR, hi']
     refine absurd (hL _ m1 _ m2 fun h => c ?_) (not_lt.2 hle)
     injection h with h1 h2
-    exact ⟨h1, eq_of_heq h2⟩
+    exact ⟨h1, h2⟩
   have t := tendsto_measure_iInter_atTop (μ := stirLaw d β)
     (fun L => (meas (L + 1)).nullMeasurableSet) anti ⟨0, measure_ne_top _ _⟩
   rw [null] at t
@@ -990,8 +995,9 @@ theorem pin_test_proof (β : ℝ) (F : Finset (Box d N × ℝ))
               have : (j : ℝ) + 1 ≤ k := by exact_mod_cast jk
               linarith
             refine ⟨j + 1, 0, hn, ?_, lower 0 hn _ ?_, upper 0 hn _ ub⟩
-            · rw [pt_zero hG, flow_zero, Perm.one_apply, pow_succ', Perm.mul_apply, ← p1, same]
-              exact pos
+            · have e1 : flow ω N 1 = flow ω N e.2 := by rw [← p1]; exact same
+              rw [pt_zero hG, flow_zero, Perm.one_apply, pow_succ', Perm.mul_apply]
+              exact (congrArg (fun F : Perm (Box d N) => F ((flow ω N 1 ^ j) z)) e1).trans pos
             · rw [pt_zero hG]; push_cast; linarith
         · have same : flow ω N e.2 = flow ω N (pt G c) := by
             refine flow_no_ring ω hcell.1.le fun s hs => ?_
@@ -1083,7 +1089,7 @@ theorem pin_test_proof (β : ℝ) (F : Finset (Box d N × ℝ))
         ≤ ret x + μ.real (Close (d := d) N L) := by
       intro x hx
       refine (sum_coinProb_le hG β (Yx x)).trans ?_
-      refine (measureReal_mono (μ := μ) (t₂ := {ω | ReturnsFirst ω N E τ X x}
+      refine (measureReal_mono (μ := μ) (s₂ := {ω | ReturnsFirst ω N E τ X x}
         ∪ Close (d := d) N L) fun ω hω => ?_).trans (measureReal_union_le _ _)
       by_cases h : Apart ω N (1 / L)
       swap
@@ -1111,7 +1117,7 @@ theorem pin_test_proof (β : ℝ) (F : Finset (Box d N × ℝ))
       simp only [hσ, hP, hT, mul_ite, mul_one, mul_zero]
     rw [lhs, rhs] at nd
     refine step1.trans (add_le_add (nd.trans ?_) le_rfl)
-    refine prod_le_prod (fun x _ => sum_nonneg fun η _ => ?_) step2
+    refine Finset.prod_le_prod (fun x _ => sum_nonneg fun η _ => ?_) step2
     refine prod_nonneg fun j _ => ?_
     split
     · exact (hw j).1
