@@ -242,6 +242,89 @@ open Walls
 open Contours (Site contours)
 open Compare (visible)
 
+/-- The clusters over a group, from a bound for the pull of the group on the plaquettes of any
+surface `τ`. -/
+theorem over_le_of_sum (hk : 2 ≤ k) {β C X : ℝ} (hβ : 64 * ((k + 1 : ℕ) : ℝ) ≤ β)
+    {G : Finset (Cell k → Col)} {Λ : Finset (Site (k + 1))} {n : ℕ} {τ : Site (k + 1) → ZMod 2}
+    (h : ∀ α : ℝ, 2 ≤ α → ∑ b ∈ visible Λ τ, pull α (cells G) (Fin.tail b.1) ≤ C * X) :
+    cutAbs β (contours Λ) n τ (Over (↑(fat G) : Set (Site k))) ≤
+      16 * ((k + 1 : ℕ) : ℝ) * 3 ^ k * C * Real.exp (-(β / 8)) * X := by
+  have hk' : (3 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) := by
+    have h : 3 ≤ k + 1 := by omega
+    exact_mod_cast h
+  obtain ⟨α, hα⟩ : ∃ α : ℝ, α = β / 16 := ⟨_, rfl⟩
+  have hα₂ : 2 ≤ α := by linarith
+  have h₁ := cutAbs_over_le (Λ := Λ) (n := n) (τ := τ)
+    (by omega : 1 ≤ k) hβ (α := α) (by linarith) (by linarith) (fat G)
+  have h₂ : ∑ b ∈ visible Λ τ, pull α (fat G) (Fin.tail b.1) ≤
+      3 ^ k * Real.exp α * (C * X) := by
+    calc ∑ b ∈ visible Λ τ, pull α (fat G) (Fin.tail b.1)
+        ≤ ∑ b ∈ visible Λ τ, 3 ^ k * Real.exp α * pull α (cells G) (Fin.tail b.1) :=
+          Finset.sum_le_sum fun b _ ↦ pull_fat_le (by linarith) (fun q hq ↦ exists_of_fat hq) _
+      _ = 3 ^ k * Real.exp α * ∑ b ∈ visible Λ τ, pull α (cells G) (Fin.tail b.1) :=
+          (Finset.mul_sum _ _ _).symm
+      _ ≤ 3 ^ k * Real.exp α * (C * X) := mul_le_mul_of_nonneg_left (h α hα₂) (by positivity)
+  refine h₁.trans ((mul_le_mul_of_nonneg_left h₂ (by positivity)).trans (le_of_eq ?_))
+  have h₃ : Real.exp (-(β / 8)) = Real.exp (-(β / 4 - α)) * Real.exp α := by
+    rw [← Real.exp_add, hα]
+    refine congrArg Real.exp ?_
+    ring
+  rw [h₃]
+  ring
+
+/-- The clusters over two groups, from a bound for the pull of both on the plaquettes of any
+surface `τ`. -/
+theorem both_le_of_sum (hk : 2 ≤ k) {β C N : ℝ} (hβ : 64 * ((k + 1 : ℕ) : ℝ) ≤ β)
+    {G G' : Finset (Cell k → Col)} {Λ : Finset (Site (k + 1))} {n : ℕ}
+    {τ : Site (k + 1) → ZMod 2}
+    (h : ∀ α : ℝ, 4 ≤ α → α / 2 = β / 64 → ∑ b ∈ visible Λ τ,
+      pull α (cells G) (Fin.tail b.1) * pull α (cells G') (Fin.tail b.1) ≤ C * N) :
+    cutAbs β (contours Λ) n τ
+        (fun K ↦ Over (↑(fat G) : Set (Site k)) K ∧ Over (↑(fat G') : Set (Site k)) K) ≤
+      16 * ((k + 1 : ℕ) : ℝ) * (3 ^ k * 3 ^ k) * C * Real.exp (-(β / 8)) * N := by
+  have hk' : (3 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) := by
+    have h : 3 ≤ k + 1 := by omega
+    exact_mod_cast h
+  obtain ⟨α, hα⟩ : ∃ α : ℝ, α = β / 32 := ⟨_, rfl⟩
+  have hα₄ : 4 ≤ α := by linarith
+  have hα₀ : 0 ≤ α := by linarith
+  have hhalf : α / 2 = β / 64 := by
+    rw [hα]
+    ring
+  have htwo' := h α hα₄ hhalf
+  obtain ⟨m, hm⟩ : ∃ m : ℝ, m = 3 ^ k * Real.exp α := ⟨_, rfl⟩
+  have hm₀ : 0 ≤ m := by
+    rw [hm]
+    positivity
+  have hfat : ∀ (A : Finset (Cell k → Col)) (v : Site k),
+      pull α (fat A) v ≤ m * pull α (cells A) v := by
+    intro A v
+    rw [hm]
+    exact pull_fat_le hα₀ (fun q hq ↦ exists_of_fat hq) v
+  have h₁ := cutAbs_both_le (Λ := Λ) (n := n) (τ := τ)
+    (by omega : 1 ≤ k) hβ (α := α) hα₀ (by linarith) (fat G) (fat G')
+  have h₂ : ∑ b ∈ visible Λ τ,
+      pull α (fat G) (Fin.tail b.1) * pull α (fat G') (Fin.tail b.1) ≤ m * m * (C * N) := by
+    calc ∑ b ∈ visible Λ τ, pull α (fat G) (Fin.tail b.1) * pull α (fat G') (Fin.tail b.1)
+        ≤ ∑ b ∈ visible Λ τ,
+            m * m * (pull α (cells G) (Fin.tail b.1) * pull α (cells G') (Fin.tail b.1)) := by
+          refine Finset.sum_le_sum fun b _ ↦ ?_
+          have h := mul_le_mul (hfat G (Fin.tail b.1)) (hfat G' (Fin.tail b.1)) (pull_nonneg _ _ _)
+            (mul_nonneg hm₀ (pull_nonneg _ _ _))
+          rwa [mul_mul_mul_comm] at h
+      _ = m * m * ∑ b ∈ visible Λ τ,
+            pull α (cells G) (Fin.tail b.1) * pull α (cells G') (Fin.tail b.1) :=
+          (Finset.mul_sum _ _ _).symm
+      _ ≤ m * m * (C * N) := mul_le_mul_of_nonneg_left htwo' (mul_nonneg hm₀ hm₀)
+  refine h₁.trans ((mul_le_mul_of_nonneg_left h₂ (by positivity)).trans (le_of_eq ?_))
+  have h₃ : Real.exp (-(β / 8)) =
+      Real.exp (-(β / 4 - 2 * α)) * (Real.exp α * Real.exp α) := by
+    rw [← Real.exp_add, ← Real.exp_add, hα]
+    refine congrArg Real.exp ?_
+    ring
+  rw [h₃, hm]
+  ring
+
 /-- **The clusters over a group** have together at most a small multiple of its excess. -/
 theorem exists_over_le (hk : 2 ≤ k) : ∃ D : ℝ, 0 < D ∧ ∀ β : ℝ, 64 * ((k + 1 : ℕ) : ℝ) ≤ β →
     ∀ (F F' G : Finset (Cell k → Col)) (Λ : Finset (Site (k + 1))) (n : ℕ), Groups.Separate F →
@@ -251,30 +334,7 @@ theorem exists_over_le (hk : 2 ≤ k) : ∃ D : ℝ, 0 < D ∧ ∀ β : ℝ, 64 
           D * Real.exp (-(β / 8)) * ((∑ b ∈ G, excess b : ℤ) : ℝ) := by
   obtain ⟨C, hC, hone⟩ := exists_one_group hk
   refine ⟨16 * ((k + 1 : ℕ) : ℝ) * 3 ^ k * C, by positivity, fun β hβ F F' G Λ n hF hF' hG ↦ ?_⟩
-  have hk' : (3 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) := by
-    have h : 3 ≤ k + 1 := by omega
-    exact_mod_cast h
-  obtain ⟨α, hα⟩ : ∃ α : ℝ, α = β / 16 := ⟨_, rfl⟩
-  have hα₂ : 2 ≤ α := by linarith
-  have h₁ := cutAbs_over_le (Λ := Λ) (n := n) (τ := Columns.spinsOf (Groups.conf F'))
-    (by omega : 1 ≤ k) hβ (α := α) (by linarith) (by linarith) (fat G)
-  have h₂ : ∑ b ∈ visible Λ (Columns.spinsOf (Groups.conf F')), pull α (fat G) (Fin.tail b.1) ≤
-      3 ^ k * Real.exp α * (C * ((∑ b ∈ G, excess b : ℤ) : ℝ)) := by
-    calc ∑ b ∈ visible Λ (Columns.spinsOf (Groups.conf F')), pull α (fat G) (Fin.tail b.1)
-        ≤ ∑ b ∈ visible Λ (Columns.spinsOf (Groups.conf F')),
-            3 ^ k * Real.exp α * pull α (cells G) (Fin.tail b.1) :=
-          Finset.sum_le_sum fun b _ ↦ pull_fat_le (by linarith) (fun q hq ↦ exists_of_fat hq) _
-      _ = 3 ^ k * Real.exp α * ∑ b ∈ visible Λ (Columns.spinsOf (Groups.conf F')),
-            pull α (cells G) (Fin.tail b.1) := (Finset.mul_sum _ _ _).symm
-      _ ≤ 3 ^ k * Real.exp α * (C * ((∑ b ∈ G, excess b : ℤ) : ℝ)) :=
-          mul_le_mul_of_nonneg_left (hone α hα₂ F F' G Λ hF hF' hG) (by positivity)
-  refine h₁.trans ((mul_le_mul_of_nonneg_left h₂ (by positivity)).trans (le_of_eq ?_))
-  have h₃ : Real.exp (-(β / 8)) = Real.exp (-(β / 4 - α)) * Real.exp α := by
-    rw [← Real.exp_add, hα]
-    refine congrArg Real.exp ?_
-    ring
-  rw [h₃]
-  ring
+  exact over_le_of_sum hk hβ fun α hα ↦ hone α hα F F' G Λ hF hF' hG
 
 /-- **The clusters over two groups** have together at most a small multiple of the sum of
 `exp (-(β / 64) * dist u u')` over the cells of the two groups. -/
@@ -289,53 +349,9 @@ theorem exists_both_le (hk : 2 ≤ k) : ∃ D : ℝ, 0 < D ∧ ∀ β : ℝ, 64 
   obtain ⟨C, hC, htwo⟩ := exists_two_groups hk
   refine ⟨16 * ((k + 1 : ℕ) : ℝ) * (3 ^ k * 3 ^ k) * C, by positivity,
     fun β hβ F F' G G' Λ n hF hF' hG hG' hne ↦ ?_⟩
-  have hk' : (3 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) := by
-    have h : 3 ≤ k + 1 := by omega
-    exact_mod_cast h
-  obtain ⟨α, hα⟩ : ∃ α : ℝ, α = β / 32 := ⟨_, rfl⟩
-  have hα₄ : 4 ≤ α := by linarith
-  have hα₀ : 0 ≤ α := by linarith
-  have hhalf : α / 2 = β / 64 := by
-    rw [hα]
-    ring
-  have htwo' := htwo α hα₄ F F' G G' Λ hF hF' hG hG' hne
-  rw [hhalf] at htwo'
-  obtain ⟨N, hN⟩ : ∃ N : ℝ,
-      N = ∑ u ∈ cells G, ∑ u' ∈ cells G', Real.exp (-(β / 64 * dist u u')) := ⟨_, rfl⟩
-  rw [← hN] at htwo' ⊢
-  obtain ⟨m, hm⟩ : ∃ m : ℝ, m = 3 ^ k * Real.exp α := ⟨_, rfl⟩
-  have hm₀ : 0 ≤ m := by
-    rw [hm]
-    positivity
-  have hfat : ∀ (A : Finset (Cell k → Col)) (v : Site k),
-      pull α (fat A) v ≤ m * pull α (cells A) v := by
-    intro A v
-    rw [hm]
-    exact pull_fat_le hα₀ (fun q hq ↦ exists_of_fat hq) v
-  have h₁ := cutAbs_both_le (Λ := Λ) (n := n) (τ := Columns.spinsOf (Groups.conf F'))
-    (by omega : 1 ≤ k) hβ (α := α) hα₀ (by linarith) (fat G) (fat G')
-  have h₂ : ∑ b ∈ visible Λ (Columns.spinsOf (Groups.conf F')),
-      pull α (fat G) (Fin.tail b.1) * pull α (fat G') (Fin.tail b.1) ≤ m * m * (C * N) := by
-    calc ∑ b ∈ visible Λ (Columns.spinsOf (Groups.conf F')),
-          pull α (fat G) (Fin.tail b.1) * pull α (fat G') (Fin.tail b.1)
-        ≤ ∑ b ∈ visible Λ (Columns.spinsOf (Groups.conf F')),
-            m * m * (pull α (cells G) (Fin.tail b.1) * pull α (cells G') (Fin.tail b.1)) := by
-          refine Finset.sum_le_sum fun b _ ↦ ?_
-          have h := mul_le_mul (hfat G (Fin.tail b.1)) (hfat G' (Fin.tail b.1)) (pull_nonneg _ _ _)
-            (mul_nonneg hm₀ (pull_nonneg _ _ _))
-          rwa [mul_mul_mul_comm] at h
-      _ = m * m * ∑ b ∈ visible Λ (Columns.spinsOf (Groups.conf F')),
-            pull α (cells G) (Fin.tail b.1) * pull α (cells G') (Fin.tail b.1) :=
-          (Finset.mul_sum _ _ _).symm
-      _ ≤ m * m * (C * N) := mul_le_mul_of_nonneg_left htwo' (mul_nonneg hm₀ hm₀)
-  refine h₁.trans ((mul_le_mul_of_nonneg_left h₂ (by positivity)).trans (le_of_eq ?_))
-  have h₃ : Real.exp (-(β / 8)) =
-      Real.exp (-(β / 4 - 2 * α)) * (Real.exp α * Real.exp α) := by
-    rw [← Real.exp_add, ← Real.exp_add, hα]
-    refine congrArg Real.exp ?_
-    ring
-  rw [h₃, hm]
-  ring
+  refine both_le_of_sum hk hβ fun α hα hhalf ↦ ?_
+  have h := htwo α hα F F' G G' Λ hF hF' hG hG' hne
+  rwa [hhalf] at h
 
 theorem mul_exp_neg_le_one {D x : ℝ} (h : D ≤ x) : D * Real.exp (-x) ≤ 1 := by
   have h₁ : D ≤ Real.exp x := by linarith [Real.add_one_le_exp x]
