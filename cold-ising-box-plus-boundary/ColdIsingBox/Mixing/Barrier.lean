@@ -449,7 +449,8 @@ theorem barrier {b : ℝ} (hb : 0 ≤ b) {A : Finset (Site d)} (η : Site d → 
       rw [e, div_le_iff₀ hZ] at h3
       exact h3
     rw [hset]
-    refine le_trans (sum_le_sum fun σ _ ↦ mul_le_mul_of_nonneg_left ?_ (weight_pos b (⟨A, η⟩ : Stage d) σ).le) ?_
+    refine le_trans (sum_le_sum (g := fun σ ↦ weight b ⟨A, η⟩ σ * spinAt v σ) fun σ _ ↦
+      mul_le_mul_of_nonneg_left ?_ (weight_pos b (⟨A, η⟩ : Stage d) σ).le) ?_
     · show spinAt v σ * c σ ≤ spinAt v σ
       refine mul_le_of_le_one_right (spinAt_nonneg _ _) ?_
       rw [hc]
@@ -478,6 +479,7 @@ theorem barrier {b : ℝ} (hb : 0 ≤ b) {A : Finset (Site d)} (η : Site d → 
   unfold mean
   rw [← sum_add_distrib]
   refine sum_le_sum fun σ _ ↦ ?_
+  beta_reduce
   rw [← mul_add]
   refine mul_le_mul_of_nonneg_left ?_ ((isProbability_law b _).nonneg σ)
   rw [hc]
