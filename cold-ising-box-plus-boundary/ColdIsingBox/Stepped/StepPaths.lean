@@ -53,9 +53,8 @@ theorem height_covered {k : ℕ} {g : Cell k → ℤ} (hk : 2 ≤ k) (hg : Tame 
       ((Walls.flat 0 z : ℤ) : ZMod 2) := by
     intro z hz
     have hn : site x z ∉ flatOf g U := fun hm ↦ absurd (hF _ hm) (not_le.2 hz)
-    unfold spins
-    rw [Contours.ind_of_notMem hn, add_zero]
-    rfl
+    rw [RearrangePaths.spins_ground, Columns.spinsOf_site]
+    exact congrArg _ (Frame.columns_iff.2 hn)
   have hstep : ∀ (z : ℤ), (ρ : ℤ) < |z| → spins (ground g) U (site x z) =
       ((Walls.flat (g x) z : ℤ) : ZMod 2) := by
     intro z hz
@@ -163,7 +162,7 @@ theorem labels_le {l β c c₂ bb : ℝ} {K NG : ℕ} (hl : 1 ≤ l) (hβ : 1 �
 structure StepSet (g : Cell (m + 1) → ℤ) (b₀ : Cell (m + 1) → Col)
     (Q : Finset (Site (m + 1))) (Hs ρ : ℕ) (T Ts : Finset (Finset (Site (m + 1 + 1)))) : Prop where
   data : StepData g Q Hs
-  mem : ∀ U ∈ Ts, ∃ (M : ℕ) (S : Finset (Finset (Cell (m + 1) → Col))),
+  mem : ∀ U ∈ Ts, ∃ (M : ℕ) (S : Finset (Cell (m + 1) → Col)),
     U ∈ stepClass g Q Hs M b₀ S
   flat : ∀ U ∈ Ts, flatOf g U ∈ T
   low : ∀ U ∈ Ts, ∀ y ∈ U, |y 0| ≤ (ρ : ℤ)
