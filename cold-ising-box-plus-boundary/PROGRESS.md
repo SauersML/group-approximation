@@ -125,6 +125,24 @@ Proved, library build green at 545b854861 (31 Dec):
   `stepRemoval`, `stepInfluence`).  `tall_rare`: the other interfaces have probability at most
   `exp (-(beta H / 16))`.
 
+## P7: sum over the base and the special group
+* `Stepped/Sum.lean`: `true_chance_high` (many plaquettes are rare, any threshold),
+  `true_mass_near` (true law = constant * `stepWeight` up to a factor `e`, long cylinder),
+  `sum_bad_le`, `exists_true_typical` (**under the true law the flat part is typical with
+  probability `1 - L^(c - beta/c)`**; these interfaces satisfy `StepSet` in every class, their
+  special group is `Low g (H/4)`, standard groups have excess at most `L`).
+* `Stepped/Cond.lean`: `class_vari_le`, `exists_cond_vari_le`: summed over classes,
+  `mu(class) * Var(f | class) <= 2 e^2 * sum over typical U and standard groups G of
+  mu(U) (f U - f (removeW U G))^2 + L^(c - beta/c) osc^2`.  Condition: `H >= 4096 (k+1) L (|Q|+1)`.
+
+**Open for (7) with a step** (the next step): bound the pair sum in `exists_cond_vari_le`, with
+`f = meanOf beta (ground g) Lambda F`, by the flip energy.  `exists_step_paths` gives `Labelled`
+only for one base and special group (`Carried.base`), and `Labelled.sum_le` has a global energy, so
+the classes must be joined into one family.  `PathCount.stepLabelled` uses `Carried.base` in
+`starts`, `labels`, `sets`.  Idea: the special group is a single floor near a standard group, so
+`card_carried` and the labels only need the height there (a factor `2 rho + 1 <= L^p`); for `starts`
+the base and special group must still be recovered from the state and the label.
+
 ## Remaining
 No `sorry` anywhere. Open hypotheses:
 1. `d = 3`: `StairRelaxes` only (`Stepped/Stage.lean`); see the table in PLAN.md (P3 to P8).
@@ -136,7 +154,9 @@ State: the library build is green (run 52976656474, 31 Dec).
 
 ## Next step
 The goal is the theorem with no hypothesis, for every `d >= 3`. Open, in the order to take them:
-1. W5: estimate (9) only (see above), after P7 fixes the typical words.
+1. W5 estimate (9): see the W5 notes.
+2. The joined path family (above), then the special group as a random word (letters, renewals,
+   decorations, `rho`; section 5 of the dimension 3 paper). Nothing of this is in Lean.
 4. P8.
 5. `d >= 4`: the paper `cold-ising-mixes-fast-in-dimension-4-and-higher` (or
    `...-in-every-dimension`); nothing of it is in Lean beyond the generic chain of `Mixing/`.

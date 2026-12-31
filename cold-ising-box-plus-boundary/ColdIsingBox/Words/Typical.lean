@@ -347,7 +347,7 @@ theorem sum_bad_side_le (κ : ℕ) {ε C0 : ℝ} (ε0 : 0 ≤ ε) (ε1 : ε ≤ 
     have Xfree : ∀ a ∈ X, ∀ b ∈ X, a <+: b → a = b :=
       fun a ha b hb p ↦ Ufree a (mem_filter.1 ha).1 b (mem_filter.1 hb).1 p
     have mass := sum_heavy_le h hl X Xfree fun u hu ↦ (mem_filter.1 hu).2
-    have sq : ∑ u ∈ X, K.wwt u * Real.exp (2 * ε * K.cost1 κ u) ≤ 50 := by
+    have hsq : ∑ u ∈ X, K.wwt u * Real.exp (2 * ε * K.cost1 κ u) ≤ 50 := by
       have r := sum_cost1_le h κ (ε := 2 * ε) (by linarith) (by linarith) (by linarith) 0 X Xfree
         (fun _ _ ↦ Nat.zero_le _)
       simpa using r
@@ -362,7 +362,7 @@ theorem sum_bad_side_le (κ : ℕ) {ε C0 : ℝ} (ε0 : 0 ≤ ε) (ε1 : ε ≤ 
     have e2 : ∑ u ∈ X, (Real.sqrt (K.wwt u) * Real.exp (ε * K.cost1 κ u)) ^ 2 =
         ∑ u ∈ X, K.wwt u * Real.exp (2 * ε * K.cost1 κ u) := by
       refine sum_congr rfl fun u _ ↦ ?_
-      rw [mul_pow, Real.sq_sqrt (wwt_nonneg h u), sq, ← Real.exp_add]
+      rw [mul_pow, Real.sq_sqrt (wwt_nonneg h u), _root_.sq, ← Real.exp_add]
       congr 2
       ring
     have e3 : ∑ u ∈ X, Real.sqrt (K.wwt u) ^ 2 = ∑ u ∈ X, K.wwt u :=
@@ -370,7 +370,7 @@ theorem sum_bad_side_le (κ : ℕ) {ε C0 : ℝ} (ε0 : 0 ≤ ε) (ε1 : ε ≤ 
     rw [e1, e2, e3] at cs
     have bound : (∑ u ∈ X, a1 u) ^ 2 ≤ (8 * Real.exp (-(K.l₁ : ℝ) / 20)) ^ 2 := by
       refine cs.trans ?_
-      have m := mul_le_mul sq mass (sum_nonneg fun u _ ↦ wwt_nonneg h u)
+      have m := mul_le_mul hsq mass (sum_nonneg fun u _ ↦ wwt_nonneg h u)
         (by norm_num : (0 : ℝ) ≤ 50)
       refine m.trans ?_
       have ex : Real.exp (-(K.l₁ : ℝ) / 2) ≤ Real.exp (-(K.l₁ : ℝ) / 20) ^ 2 := by
@@ -407,9 +407,6 @@ theorem sum_bad_side_le (κ : ℕ) {ε C0 : ℝ} (ε0 : 0 ≤ ε) (ε1 : ε ≤ 
   rw [e]
   have p := mul_pos (Real.exp_pos C0) (Real.exp_pos (-(K.l₁ : ℝ) / 20))
   linarith
-
-omit h [DecidableEq A] in
-theorem wdur_reverse' (w : List (Bool ⊕ A)) : K.wdur w.reverse = K.wdur w := wdur_reverse w
 
 theorem reverse_mem_full {w : List (Bool ⊕ A)} (hw : w ∈ K.full) : w.reverse ∈ K.full := by
   rw [mem_full h] at hw ⊢
