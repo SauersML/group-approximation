@@ -249,17 +249,30 @@ structure Special (g : Cell k → ℤ) (Q : Finset (Site k)) (b₀ : Cell k → 
   std : Groups.IsStd Groups.plaqs (Groups.root k) (insert b₀ S)
   outside : ∀ x, x ∉ Q → b₀ x = flat (g x) ∧ ∀ b ∈ S, b x = flat 0
 
-theorem special_of_mem (hk : 2 ≤ k) (hD : StepData g Q H) (hU : U ∈ stepClass g Q H M b₀ S) :
-    Special g Q b₀ S := by
-  obtain ⟨hU, rfl, rfl, -⟩ := mem_stepClass.1 hU
+theorem special_parts (hk : 2 ≤ k) (hD : StepData g Q H)
+    (hU : U ∈ stepInterfaces g (cylinder Q H H)) :
+    Special g Q (baseWall g U) (walls g U \ (stdGroups g U).biUnion id) := by
   have hg := hD.tame
   obtain ⟨hsub, hi⟩ := (mem_stepInterfaces hk).1 hU
   have hint := isInterface_parts hk hg hi
-  refine ⟨isFamily_subset (isFamily_walls hk hg U) Finset.sdiff_subset, hint.1,
-    fun b hb ↦ hint.2 b (Finset.mem_sdiff.1 hb).1,
-    (isGroup_special hk hg U).isStd (Groups.one_le_root hk), fun x hx ↦ ?_⟩
-  exact ⟨base_outside hk hg hD.zero_or_one hD.out hsub hx,
-    fun b hb ↦ flat_outside hk hg hD.zero_or_one hD.out hsub (Finset.mem_sdiff.1 hb).1 hx⟩
+  have h₁ : IsFamily g (baseWall g U) (walls g U \ (stdGroups g U).biUnion id) :=
+    isFamily_sdiff hk hg U _
+  have h₂ : Groups.IsStd Groups.plaqs (Groups.root k)
+      (insert (baseWall g U) (walls g U \ (stdGroups g U).biUnion id)) :=
+    Groups.IsGroup.isStd (Groups.one_le_root hk) (isGroup_special hk hg U)
+  exact
+    { family := h₁
+      base := hint.1
+      walls := fun b hb ↦ hint.2 b (Finset.mem_sdiff.1 hb).1
+      std := h₂
+      outside := fun x hx ↦ ⟨base_outside hk hg hD.zero_or_one hD.out hsub hx,
+        fun b hb ↦ flat_outside hk hg hD.zero_or_one hD.out hsub (Finset.mem_sdiff.1 hb).1 hx⟩ }
+
+theorem special_of_mem (hk : 2 ≤ k) (hD : StepData g Q H) (hU : U ∈ stepClass g Q H M b₀ S) :
+    Special g Q b₀ S := by
+  obtain ⟨hU', hb, hS, -⟩ := mem_stepClass.1 hU
+  rw [← hb, ← hS]
+  exact special_parts hk hD hU'
 
 /-- The standard groups of an interface in the class. -/
 structure Admissible (Q : Finset (Site k)) (M : ℕ) (b₀ : Cell k → Col)
@@ -268,22 +281,33 @@ structure Admissible (Q : Finset (Site k)) (M : ℕ) (b₀ : Cell k → Col)
   apart : ∀ G ∈ 𝒯, ∀ G' ∈ 𝒯, G ≠ G' → Groups.FarApart Groups.plaqs (Groups.root k) G G'
   special : ∀ G ∈ 𝒯, Groups.FarApart Groups.plaqs (Groups.root k) (insert b₀ S) G
 
-theorem admissible_of_mem (hk : 2 ≤ k) (hD : StepData g Q H)
-    (hU : U ∈ stepClass g Q H M b₀ S) : Admissible Q M b₀ S (stdGroups g U) := by
-  obtain ⟨hU, rfl, rfl, hcap⟩ := mem_stepClass.1 hU
-  have P := facts_of_two_le hk
+theorem admissible_parts (hk : 2 ≤ k) (hD : StepData g Q H)
+    (hU : U ∈ stepInterfaces g (cylinder Q H H))
+    (hcap : ∀ G ∈ stdGroups g U, groupExcess G ≤ M) :
+    Admissible Q M (baseWall g U) (walls g U \ (stdGroups g U).biUnion id) (stdGroups g U) := by
   have hg := hD.tame
   have hr := Groups.one_le_root hk
   obtain ⟨hsub, hi⟩ := (mem_stepInterfaces hk).1 hU
   have hint := isInterface_parts hk hg hi
   have hsep := separate_walls hk hg U
-  refine ⟨fun G hG ↦ ?_, fun G hG G' hG' hne ↦ (isGroup_of_std hG).farApart hr
-    (isGroup_of_std hG') hne, fun G hG ↦ (isGroup_special hk hg U).farApart hr
-      (isGroup_of_std hG) fun e ↦ ?_⟩
+  refine ⟨fun G hG ↦ ?_, fun G hG G' hG' hne ↦ ?_, fun G hG ↦ ?_⟩
   · have hGw := stdGroups_subset hG
-    exact ⟨(isGroup_of_std hG).isStd hr, hsep.subset hGw, fun b hb ↦ hint.2 b (hGw hb),
-      fun b hb x hx ↦ flat_outside hk hg hD.zero_or_one hD.out hsub (hGw hb) hx, hcap G hG⟩
-  · exact ((mem_stdGroups hk hg).1 hG).1 (by rw [← e]; exact Finset.mem_insert_self _ _)
+    exact
+      { std := Groups.IsGroup.isStd hr (isGroup_of_std hG)
+        separate := hsep.subset hGw
+        connected := fun b hb ↦ hint.2 b (hGw hb)
+        outside := fun b hb x hx ↦
+          flat_outside hk hg hD.zero_or_one hD.out hsub (hGw hb) hx
+        cap := hcap G hG }
+  · exact Groups.IsGroup.farApart hr (isGroup_of_std hG) (isGroup_of_std hG') hne
+  · refine Groups.IsGroup.farApart hr (isGroup_special hk hg U) (isGroup_of_std hG) fun e ↦ ?_
+    exact ((mem_stdGroups hk hg).1 hG).1 (by rw [← e]; exact Finset.mem_insert_self _ _)
+
+theorem admissible_of_mem (hk : 2 ≤ k) (hD : StepData g Q H)
+    (hU : U ∈ stepClass g Q H M b₀ S) : Admissible Q M b₀ S (stdGroups g U) := by
+  obtain ⟨hU', hb, hS, hcap⟩ := mem_stepClass.1 hU
+  rw [← hb, ← hS]
+  exact admissible_parts hk hD hU' hcap
 
 /-- A configuration is determined by its columns. -/
 theorem eq_of_cols_eq {V : Finset (Site (k + 1))} (h : cols g U = cols g V) : U = V :=
