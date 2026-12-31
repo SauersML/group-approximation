@@ -1057,7 +1057,7 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   rw [esum, ← ENNReal.ofReal_one, ← ENNReal.ofReal_add zero_le_one (by positivity)]
   refine ENNReal.ofReal_le_ofReal ?_
   have h1 : 1 + (2 * Sf) ^ k ≤ (1 + 2 * Sf) ^ k := by
-    have key : ∀ m : ℕ, 1 + (2 * Sf) ^ (m + 1) ≤ (1 + 2 * Sf) ^ (m + 1) := by
+    have ind : ∀ m : ℕ, 1 + (2 * Sf) ^ (m + 1) ≤ (1 + 2 * Sf) ^ (m + 1) := by
       intro m
       induction m with
       | zero => simp
@@ -1070,7 +1070,7 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
             = 1 + (2 * Sf) ^ (m + 1 + 1) + (2 * Sf + (2 * Sf) ^ (m + 1)) := by ring
         linarith
     obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
-    exact key m
+    exact ind m
   have h4 : Sf ^ k * 2 ≤ (2 * Sf) ^ k := by
     rw [mul_pow, mul_comm]
     refine mul_le_mul_of_nonneg_right ?_ (pow_nonneg hSf0 _)

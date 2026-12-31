@@ -333,7 +333,7 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
         _ = N0 ^ 2 * 41 ^ 2 * (s ^ 2 * (w * exp (-s ^ 2))) := by ring
         _ ≤ _ := h6
     refine (add_le_add hfi hbP).trans ?_
-    rw [← ENNReal.ofReal_add two_pos.le (by positivity)]
+    rw [← ENNReal.ofReal_add two_pos.le (by positivity), ← hG]
   -- the product
   have prod : ∫⁻ a, ∏ i ∈ Finset.range k, F i (ω a) ∂P ≤ ENNReal.ofReal (G ^ k) := by
     refine (lintegral_prod_classes hω hb0 (fun i => closedBall (p i) ρ)
@@ -573,7 +573,7 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     have h4 := le_mul_of_one_le_right (add_nonneg hF10 hF20) h2
     exact h4.trans (le_mul_of_one_le_right (by positivity) h3)
   have h5 : G ^ k + (F1 + F2) * G ^ (k - 1) * k ≤ (G + (F1 + F2)) ^ k := by
-    have key : ∀ m : ℕ, G ^ (m + 1) + (F1 + F2) * G ^ m * (m + 1 : ℕ) ≤ (G + (F1 + F2)) ^ (m + 1) := by
+    have ind : ∀ m : ℕ, G ^ (m + 1) + (F1 + F2) * G ^ m * (m + 1 : ℕ) ≤ (G + (F1 + F2)) ^ (m + 1) := by
       intro m
       induction m with
       | zero => simp
@@ -591,7 +591,7 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
         linarith
     obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
     rw [Nat.add_sub_cancel]
-    exact key m
+    exact ind m
   rw [show G + F1 + F2 = G + (F1 + F2) by ring]
   linarith
 
