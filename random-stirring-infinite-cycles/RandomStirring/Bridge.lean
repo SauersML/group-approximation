@@ -689,7 +689,7 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
                     · rw [h1, h2, hw]
                     · rw [h1, h2, hw, Equiv.swap_comm]
                   unfold BoxEdge.swap
-                  convert l.trans (mid.trans rr.symm) using 4
+                  exact l.symm.trans (mid.trans rr)
                 show (st (base + (j + 1))).2.1.val = _
                 rw [now]
                 exact key _ _ rfl
