@@ -387,5 +387,315 @@ theorem exists_deviation (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
     refine h8.trans (mul_le_mul (by linarith) (hexp _ (min_le_right _ _)) (exp_pos _).le
       (by linarith))
 
+/-! ### Lemma 4.2: the shape -/
+
+lemma dist_xc_cellAt (x : ℂ) (i : ℤ × ℤ) (k : ℤ) :
+    dist (xc (cellAt x i)) (xc (cellAt x (i.1 + k, i.2))) = |(k : ℝ)| := by
+  have e : xc (cellAt x (i.1 + k, i.2)) - xc (cellAt x i) = ((k : ℝ) : ℂ) := by
+    apply Complex.ext
+    · simp only [xc, cellAt, Complex.sub_re, Complex.ofReal_re, Int.cast_add]; ring
+    · simp [xc, cellAt]
+  rw [dist_comm, dist_eq_norm, e, Complex.norm_real, Real.norm_eq_abs]
+
+lemma norm_xc_sub_le {x : ℂ} {n : ℕ} {i i' : ℤ × ℤ} (hi : i ∈ sqr n) (hi' : i' ∈ sqr n) :
+    dist (xc (cellAt x i)) (xc (cellAt x i')) ≤ 4 * n := by
+  simp only [sqr, Finset.mem_product, Finset.mem_Icc] at hi hi'
+  rw [dist_eq_norm]
+  refine (Complex.norm_le_abs_re_add_abs_im _).trans ?_
+  have key : ∀ a b c : ℤ, -(n : ℤ) ≤ a → a ≤ n → -(n : ℤ) ≤ b → b ≤ n →
+      |(((c + a : ℤ) : ℝ) + 1 / 2) - (((c + b : ℤ) : ℝ) + 1 / 2)| ≤ 2 * n := by
+    intro a b c h1 h2 h3 h4
+    have e : (((c + a : ℤ) : ℝ) + 1 / 2) - (((c + b : ℤ) : ℝ) + 1 / 2) = ((a - b : ℤ) : ℝ) := by
+      push_cast; ring
+    have h5 : |a - b| ≤ 2 * (n : ℤ) := abs_le.2 ⟨by omega, by omega⟩
+    rw [e, ← Int.cast_abs]
+    exact_mod_cast h5
+  have h1 := key i.1 i'.1 ⌊x.re⌋ hi.1.1 hi.1.2 hi'.1.1 hi'.1.2
+  have h2 := key i.2 i'.2 ⌊x.im⌋ hi.2.1 hi.2.2 hi'.2.1 hi'.2.2
+  simp only [xc, cellAt, Complex.sub_re, Complex.sub_im]
+  linarith
+
+/-- The deterministic step of Lemma 4.2: cell centres within one of the two vertices. -/
+lemma shape_of_cells {V : Set ℂ} {u v c c' w : ℂ} {μ z : ℝ} (hμ : 0 ≤ μ) (hz : 0 ≤ z)
+    (hu : u ∈ V) (hv : v ∈ V) (huc : dist u c ≤ 1) (hvc : dist v c' ≤ 1)
+    (hcw : dist c w = 600) (hw : (nearest V w).Subsingleton)
+    (tri : ∀ x y z : ℂ, (nearest V y).Subsingleton →
+      Rate.T E V x z ≤ Rate.T E V x y + Rate.T E V y z)
+    (bnd : ∀ d d' y y' : ℂ, 256 ≤ dist d d' → ((d = c ∧ d' = c') ∨ (d = c ∧ d' = w) ∨
+        (d = w ∧ d' = c')) → dist y d ≤ 1 → dist y' d' ≤ 1 → (nearest V y).Subsingleton →
+      (nearest V y').Subsingleton → |cst E μ V y y' - dist y y'| ≤ z) :
+    |cst E μ V u v - dist u v| ≤ 2 * z + 1500 := by
+  have nu : (nearest V u).Subsingleton := by rw [nearest_self hu]; exact subsingleton_singleton
+  have nv : (nearest V v).Subsingleton := by rw [nearest_self hv]; exact subsingleton_singleton
+  rcases le_or_gt 256 (dist c c') with h | h
+  · have := bnd c c' u v h (Or.inl ⟨rfl, rfl⟩) huc hvc nu nv
+    linarith
+  have hwc' : 256 ≤ dist w c' := by
+    have := dist_triangle c c' w
+    rw [dist_comm c' w] at this
+    linarith
+  have ww : dist w w ≤ 1 := by rw [dist_self]; exact zero_le_one
+  have h1 := bnd c w u w (by rw [hcw]; norm_num) (Or.inr (Or.inl ⟨rfl, rfl⟩)) huc ww nu hw
+  have h2 := bnd w c' w v hwc' (Or.inr (Or.inr ⟨rfl, rfl⟩)) ww hvc hw nv
+  have huw : dist u w ≤ 601 := by
+    have := dist_triangle u c w
+    linarith
+  have hwv : dist w v ≤ 858 := by
+    have h3 := dist_triangle w c c'
+    have h4 := dist_triangle w c' v
+    rw [dist_comm w c] at h3
+    rw [dist_comm c' v] at h4
+    linarith
+  have huv : dist u v ≤ 258 := by
+    have h3 := dist_triangle4 u c c' v
+    rw [dist_comm c' v] at h3
+    linarith
+  have h5 : cst E μ V u v ≤ cst E μ V u w + cst E μ V w v := by
+    unfold cst
+    rw [← add_div]
+    exact div_le_div_of_nonneg_right (tri u w v hw) hμ
+  have h6 := cst_nonneg (E := E) (V := V) hμ u v
+  have h7 := (abs_le.1 h1).2
+  have h8 := (abs_le.1 h2).2
+  have h9 := dist_nonneg (x := u) (y := v)
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Lemma 4.2 (shape).** -/
+theorem exists_shape (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) (α : ℝ) (hα : 0 < α)
+    (hα3 : α ≤ 1 / 3) (μ : ℝ) (hμ : 1 ≤ μ) (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω)
+    [IsProbabilityMeasure P] (ω : Ω → Set ℂ) (hω : IsPoissonProcess P ω)
+    (hr : ∃ Cr : ℝ, 0 < Cr ∧ ∀ s t : ℝ, 1 ≤ s → s ≤ t →
+      Rq (fun n : ℕ => qdev E μ P ω n) α t
+        ≤ Cr * (t / s) ^ (7 / 10 : ℝ) * Rq (fun n : ℕ => qdev E μ P ω n) α s)
+    (C1 : ℝ) (hC1 : 1 ≤ C1) :
+    ∃ C c r0 : ℝ, 0 < C ∧ 0 < c ∧ ∀ r : ℝ, r0 ≤ r → ∀ x0 : ℂ,
+      P {a | ¬ ∀ u ∈ ω a, ∀ v ∈ ω a, dist u x0 ≤ C1 * r → dist v x0 ≤ C1 * r →
+          |cst E μ (ω a) u v - dist u v| ≤ r ^ (9 / 10 : ℝ)}
+        ≤ ENNReal.ofReal (C * exp (-c * r ^ (1 / 5 : ℝ))) := by
+  obtain ⟨Cf, hCf, hfirst⟩ := exists_first_bound.{u} E hE α hα hα3 2 one_le_two
+  obtain ⟨Cr, hCr, hrat⟩ := hr
+  have hμ0 : 0 < μ := one_pos.trans_le hμ
+  set q : ℕ → ℝ := fun n : ℕ => qdev E μ P ω n with hq
+  set M : ℝ := Cr * Rq q α 1 with hM
+  have hM0 : 0 < M := mul_pos hCr (Rq_pos one_pos)
+  have hC10 : 0 < C1 := one_pos.trans_le hC1
+  set D : ℝ := Cf * (M * (48 * C1) ^ (7 / 10 : ℝ)) with hD
+  have hD0 : 0 < D := mul_pos hCf (mul_pos hM0 (rpow_pos_of_pos (by positivity) _))
+  set c : ℝ := 1 / (8 * D) with hc
+  have hc0 : 0 < c := by positivity
+  have big : ∀ᶠ r : ℝ in atTop, 2000 ≤ C1 * r ∧ 1 ≤ r ∧ 6000 ≤ r ^ (9 / 10 : ℝ) ∧
+      (r ^ (1 / 5 : ℝ)) ^ (20 : ℝ) * exp (-(c / 2) * r ^ (1 / 5 : ℝ)) ≤ 1 := by
+    have h1 : Tendsto (fun r : ℝ => C1 * r) atTop atTop := tendsto_id.const_mul_atTop hC10
+    have h2 : Tendsto (fun r : ℝ => r ^ (9 / 10 : ℝ)) atTop atTop :=
+      tendsto_rpow_atTop (by norm_num)
+    have h3 := (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero 20 (c / 2) (half_pos hc0)).comp
+      (tendsto_rpow_atTop (show (0 : ℝ) < 1 / 5 by norm_num))
+    exact (h1.eventually_ge_atTop _).and ((eventually_ge_atTop _).and
+      ((h2.eventually_ge_atTop _).and (h3.eventually_le_const one_pos)))
+  obtain ⟨r0, hr0⟩ := eventually_atTop.1 big
+  set C : ℝ := 2 * (9 * C1) ^ 4 * 16 with hC
+  refine ⟨C, c / 2, r0, by positivity, half_pos hc0, fun r hrr x0 => ?_⟩
+  obtain ⟨h2000, hr1, h6000, hexp⟩ := hr0 r hrr
+  have hr00 : 0 < r := one_pos.trans_le hr1
+  set n : ℕ := ⌈C1 * r⌉₊ + 2 with hn
+  set m : ℕ := n + 600 with hm
+  have hnlo : C1 * r + 2 ≤ n := by
+    have := Nat.le_ceil (C1 * r)
+    rw [hn]; push_cast; linarith
+  have hnhi : (n : ℝ) ≤ C1 * r + 3 := by
+    have := (Nat.ceil_lt_add_one (show 0 ≤ C1 * r by positivity)).le
+    rw [hn]; push_cast; linarith
+  have hmR : (m : ℝ) = n + 600 := by rw [hm]; push_cast; ring
+  have hmhi : (m : ℝ) ≤ 2 * (C1 * r) := by linarith
+  have hmlo : C1 * r ≤ m := by linarith
+  set L : ℝ := 16 * m with hL
+  have hL0 : 0 < L := by positivity
+  have hL1 : 1 ≤ L := by linarith
+  have hS : Setting E μ P ω α L (Rq q α L) := setting_Rq hL1
+  set z : ℝ := r ^ (9 / 10 : ℝ) / 4 with hz
+  have hz0 : 0 ≤ z := by positivity
+  have hRL : Rq q α L ≤ M * L ^ (7 / 10 : ℝ) := by
+    have := hrat 1 L le_rfl hL1
+    rw [div_one] at this
+    refine this.trans_eq ?_
+    rw [hM]; ring
+  -- one variable for each pair of cells
+  have pair : ∀ i i' : ℤ × ℤ, ∃ Z : Ω → ℝ, ExpBound P Z (D * r ^ (7 / 10 : ℝ)) ∧
+      (i ∈ sqr m → i' ∈ sqr m → 256 ≤ dist (xc (cellAt x0 i)) (xc (cellAt x0 i')) →
+        ∀ᵐ a ∂P, ∀ y y' : ℂ, dist y (xc (cellAt x0 i)) ≤ 1 →
+          dist y' (xc (cellAt x0 i')) ≤ 1 → (nearest (ω a) y).Subsingleton →
+          (nearest (ω a) y').Subsingleton → |cst E μ (ω a) y y' - dist y y'| ≤ Z a) := by
+    intro i i'
+    have hD7 : 0 < D * r ^ (7 / 10 : ℝ) := mul_pos hD0 (rpow_pos_of_pos hr00 _)
+    have triv : ExpBound P (fun _ => (0 : ℝ)) (D * r ^ (7 / 10 : ℝ)) := by
+      refine ⟨hD7, aestronglyMeasurable_const, integrable_const _, ?_⟩
+      simp
+    by_cases h : i ∈ sqr m ∧ i' ∈ sqr m ∧ 256 ≤ dist (xc (cellAt x0 i)) (xc (cellAt x0 i'))
+    swap
+    · exact ⟨_, triv, fun h1 h2 h3 => absurd ⟨h1, h2, h3⟩ h⟩
+    obtain ⟨hi, hi', hd⟩ := h
+    set d : ℂ := xc (cellAt x0 i) with hd1
+    set d' : ℂ := xc (cellAt x0 i') with hd2
+    set σ : ℝ := dist d d' with hσ
+    have hσ0 : 0 < σ := by linarith
+    have hσhi : σ ≤ 4 * m := norm_xc_sub_le hi hi'
+    set fd : ℂ := (d' - d) / (σ : ℂ) with hfd
+    have hσC : (σ : ℂ) ≠ 0 := by exact_mod_cast hσ0.ne'
+    have hfd1 : ‖fd‖ = 1 := by
+      rw [hfd, norm_div, Complex.norm_real, norm_of_nonneg hσ0.le, ← dist_eq_norm, dist_comm,
+        div_self hσ0.ne']
+    have hfdσ : fd * (σ : ℂ) = d' - d := by rw [hfd, div_mul_cancel₀ _ hσC]
+    have hff : fd * (starRingEnd ℂ) fd = 1 := by
+      rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hfd1]
+      simp
+    obtain ⟨Z, hZ, hZb⟩ := hfirst Ω P ω hω μ hμ L _ hS d fd hfd1 σ hd (by linarith)
+    have hσL : σ ≤ L := by linarith
+    have hQle : Qs α L (Rq q α L) σ ≤ Rq q α L := by
+      refine mul_le_of_le_one_left (Rq_pos hL0).le ?_
+      exact rpow_le_one (div_nonneg hσ0.le hL0.le) ((div_le_one hL0).2 hσL) hα.le
+    have hQ1 : 1 ≤ Qs α L (Rq q α L) σ :=
+      (one_le_rpow (by linarith) hα.le).trans (rpow_le_Qs hL0 hS.rpow_le hσ0.le)
+    have hZ' : ExpBound P Z (D * r ^ (7 / 10 : ℝ)) := by
+      refine hZ.mono ?_
+      rw [hD, mul_assoc]
+      refine mul_le_mul_of_nonneg_left (hQle.trans (hRL.trans ?_)) hCf.le
+      rw [mul_assoc, ← mul_rpow (by positivity) hr00.le]
+      refine mul_le_mul_of_nonneg_left (rpow_le_rpow hL0.le ?_ (by norm_num)) hM0.le
+      have e : 48 * C1 * r = 48 * (C1 * r) := by ring
+      linarith
+    refine ⟨Z, hZ', fun _ _ _ => hZb.mono fun a ha y y' hy hy' nu nv => ?_⟩
+    set w : ℂ := (starRingEnd ℂ) fd * (y - d) with hw
+    set w' : ℂ := (starRingEnd ℂ) fd * (y' - d') with hw'
+    have nw : ‖w‖ ≤ 1 := by
+      rw [hw, norm_mul, Complex.norm_conj, hfd1, one_mul, ← dist_eq_norm]
+      exact hy
+    have nw' : ‖w'‖ ≤ 1 := by
+      rw [hw', norm_mul, Complex.norm_conj, hfd1, one_mul, ← dist_eq_norm]
+      exact hy'
+    have ez : d + fd * ⟨w.re, w.im⟩ = y := by
+      rw [Complex.eta, hw, ← mul_assoc, hff, one_mul, add_sub_cancel]
+    have ez' : d + fd * ⟨σ + w'.re, w'.im⟩ = y' := by
+      have e1 : (⟨σ + w'.re, w'.im⟩ : ℂ) = (σ : ℂ) + w' := by
+        apply Complex.ext <;> simp
+      rw [e1, mul_add, hfdσ, hw', ← mul_assoc, hff, one_mul]
+      ring
+    have h1a : (1 : ℝ) ≤ σ / 256 := by rw [le_div_iff₀ (by norm_num)]; linarith
+    have h1b : (1 : ℝ) ≤ 2 * √(σ * Qs α L (Rq q α L) σ) := by
+      have : 1 ≤ √(σ * Qs α L (Rq q α L) σ) := by
+        refine le_sqrt_of_sq_le ?_
+        rw [one_pow]
+        exact one_le_mul_of_one_le_of_one_le (by linarith) hQ1
+      linarith
+    have hfb := ha w.re w.im w'.re w'.im
+      (((Complex.abs_re_le_norm w).trans nw).trans h1a)
+      (((Complex.abs_im_le_norm w).trans nw).trans h1b)
+      (((Complex.abs_re_le_norm w').trans nw').trans h1a)
+      (((Complex.abs_im_le_norm w').trans nw').trans h1b)
+    rw [ez, ez'] at hfb
+    exact hfb nu nv
+  choose Z hZ hZb using pair
+  set bad : Set Ω := ⋃ p ∈ sqr m ×ˢ sqr m, {a | z ≤ |Z p.1 p.2 a|} with hbad
+  have Pbad : P bad ≤ ENNReal.ofReal (C * exp (-(c / 2) * r ^ (1 / 5 : ℝ))) := by
+    have one : ∀ p : (ℤ × ℤ) × (ℤ × ℤ), P {a | z ≤ |Z p.1 p.2 a|}
+        ≤ ENNReal.ofReal (2 * exp (-c * r ^ (1 / 5 : ℝ))) := by
+      intro p
+      have h := (hZ p.1 p.2).tail z
+      have e : z / (D * r ^ (7 / 10 : ℝ)) = 2 * c * r ^ (1 / 5 : ℝ) := by
+        have e1 : r ^ (9 / 10 : ℝ) = r ^ (7 / 10 : ℝ) * r ^ (1 / 5 : ℝ) := by
+          rw [← rpow_add hr00]; norm_num
+        have := (rpow_pos_of_pos hr00 (7 / 10 : ℝ)).ne'
+        have := hD0.ne'
+        rw [hz, hc, e1]
+        field_simp
+        ring
+      rw [e] at h
+      have h2 : P.real {a | z ≤ |Z p.1 p.2 a|} ≤ 2 * exp (-c * r ^ (1 / 5 : ℝ)) := by
+        refine h.trans (mul_le_mul_of_nonneg_left (exp_le_exp.2 ?_) zero_le_two)
+        have := mul_nonneg hc0.le (rpow_nonneg hr00.le (1 / 5 : ℝ))
+        linarith
+      rw [← ofReal_measureReal]
+      exact ENNReal.ofReal_le_ofReal h2
+    refine (measure_biUnion_finset_le _ _).trans ((Finset.sum_le_card_nsmul _ _ _
+      fun p _ => one p).trans ?_)
+    rw [nsmul_eq_mul, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have hcard : (((sqr m ×ˢ sqr m).card : ℕ) : ℝ) ≤ (9 * C1) ^ 4 * r ^ 4 := by
+      rw [Finset.card_product, card_sqr]
+      push_cast
+      have h1 : (2 * m + 1 : ℝ) ≤ 9 * C1 * r / 2 := by
+        have e : 9 * C1 * r = 9 * (C1 * r) := by ring
+        linarith
+      have h2 := pow_le_pow_left₀ (by positivity) h1 4
+      have e : (2 * (m : ℝ) + 1) ^ 2 * (2 * m + 1) ^ 2 = (2 * m + 1) ^ 4 := by ring
+      rw [e]
+      refine h2.trans ?_
+      have e2 : (9 * C1 * r / 2) ^ 4 = (9 * C1) ^ 4 * r ^ 4 / 16 := by ring
+      rw [e2]
+      exact div_le_self (by positivity) (by norm_num)
+    have hr4 : (r ^ (1 / 5 : ℝ)) ^ (20 : ℝ) = r ^ 4 := by
+      rw [← rpow_mul hr00.le, ← rpow_natCast]
+      norm_num
+    rw [hr4] at hexp
+    have esplit : exp (-c * r ^ (1 / 5 : ℝ))
+        = exp (-(c / 2) * r ^ (1 / 5 : ℝ)) * exp (-(c / 2) * r ^ (1 / 5 : ℝ)) := by
+      rw [← exp_add]; congr 1; ring
+    set e1 : ℝ := exp (-(c / 2) * r ^ (1 / 5 : ℝ)) with he1
+    have he10 : 0 ≤ e1 := (exp_pos _).le
+    refine (mul_le_mul_of_nonneg_right hcard (by positivity)).trans ?_
+    rw [esplit, hC]
+    have h3 := mul_le_mul_of_nonneg_left hexp (show 0 ≤ 2 * (9 * C1) ^ 4 * e1 by positivity)
+    have h4 : 0 ≤ (9 * C1) ^ 4 * e1 := by positivity
+    have e3 : (9 * C1) ^ 4 * r ^ 4 * (2 * (e1 * e1))
+        = 2 * (9 * C1) ^ 4 * e1 * (r ^ 4 * e1) := by ring
+    rw [e3]
+    linarith
+  have good : ∀ᵐ a ∂P, a ∉ bad → ∀ u ∈ ω a, ∀ v ∈ ω a, dist u x0 ≤ C1 * r →
+      dist v x0 ≤ C1 * r → |cst E μ (ω a) u v - dist u v| ≤ r ^ (9 / 10 : ℝ) := by
+    have n1 : ∀ᵐ a ∂P, ∀ i : ℤ × ℤ, (nearest (ω a) (xc (cellAt x0 i))).Subsingleton :=
+      ae_all_iff.2 fun i => Rate.ae_nearest_unique hω _
+    have n2 : ∀ᵐ a ∂P, ∀ i i' : ℤ × ℤ, i ∈ sqr m → i' ∈ sqr m →
+        256 ≤ dist (xc (cellAt x0 i)) (xc (cellAt x0 i')) → ∀ y y' : ℂ,
+          dist y (xc (cellAt x0 i)) ≤ 1 → dist y' (xc (cellAt x0 i')) ≤ 1 →
+          (nearest (ω a) y).Subsingleton → (nearest (ω a) y').Subsingleton →
+            |cst E μ (ω a) y y' - dist y y'| ≤ Z i i' a := by
+      refine ae_all_iff.2 fun i => ae_all_iff.2 fun i' => ?_
+      by_cases h : i ∈ sqr m ∧ i' ∈ sqr m ∧ 256 ≤ dist (xc (cellAt x0 i)) (xc (cellAt x0 i'))
+      · exact (hZb i i' h.1 h.2.1 h.2.2).mono fun _ h' _ _ _ => h'
+      · exact ae_of_all _ fun _ h1 h2 h3 => absurd ⟨h1, h2, h3⟩ h
+    filter_upwards [n1, n2, Rate.ae_triangle_sub hω hE] with a h1 h2 h3 hnb u hu v hv du dv
+    have hnm : n ≤ m := by omega
+    have mono : ∀ i ∈ sqr n, i ∈ sqr m ∧ (i.1 + 600, i.2) ∈ sqr m := by
+      intro i hi
+      simp only [sqr, Finset.mem_product, Finset.mem_Icc] at hi ⊢
+      omega
+    obtain ⟨i, hi, hui⟩ := exists_cell (n := n) (w := u) (x := x0) (by linarith)
+    obtain ⟨i', hi', hvi⟩ := exists_cell (n := n) (w := v) (x := x0) (by linarith)
+    have hcw : dist (xc (cellAt x0 i)) (xc (cellAt x0 (i.1 + 600, i.2))) = 600 := by
+      rw [dist_xc_cellAt]; norm_num
+    have key := shape_of_cells (E := E) (V := ω a) (u := u) (v := v) (z := z)
+      (c := xc (cellAt x0 i)) (c' := xc (cellAt x0 i')) (w := xc (cellAt x0 (i.1 + 600, i.2)))
+      hμ0.le hz0 hu hv hui hvi hcw (h1 _) h3 (by
+        intro d d' y y' hd hcases hy hy' nu nv
+        have main : ∀ k k' : ℤ × ℤ, k ∈ sqr m → k' ∈ sqr m → d = xc (cellAt x0 k) →
+            d' = xc (cellAt x0 k') → |cst E μ (ω a) y y' - dist y y'| ≤ z := by
+          intro k k' hk hk' e e'
+          subst e e'
+          refine (h2 k k' hk hk' hd y y' hy hy' nu nv).trans ((le_abs_self _).trans ?_)
+          by_contra hcon
+          refine hnb (mem_iUnion₂.2 ⟨(k, k'), Finset.mem_product.2 ⟨hk, hk'⟩, ?_⟩)
+          exact (not_le.1 hcon).le
+        rcases hcases with ⟨e, e'⟩ | ⟨e, e'⟩ | ⟨e, e'⟩
+        · exact main i i' (mono i hi).1 (mono i' hi').1 e e'
+        · exact main i _ (mono i hi).1 (mono i hi).2 e e'
+        · exact main _ i' (mono i hi).2 (mono i' hi').1 e e')
+    refine key.trans ?_
+    rw [hz]
+    linarith
+  refine le_trans (measure_mono_ae ?_) Pbad
+  filter_upwards [good] with a ha hfail
+  by_contra hcon
+  exact hfail (ha hcon)
+
 end Ch2
 end ProximityRoutesKPZ
