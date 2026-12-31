@@ -183,7 +183,8 @@ class means; the second part is what the word step must bound.
   word model: joins `exists_given_vari_le`, `mass_mul_vari_biUnion` and the words);
   `variance_le_wordBound` (= `variance_regular_le`, bounds the hypothesis `E₂`).
 * `Stepped/WordMass.lean`: `exists_class_mass_le`: a class has mass at most a common constant times
-  `exp (-beta m + sum Theta_R)`; so `mass_le` is about this weight of the special group.
+  `exp (-beta m + sum Theta_R)`; `exists_wordModel`: a `WordModel` exists once this weight is at
+  most `b` times the weight of the words over each class.
 * `Words/Tail.lean`: `sum_tail_le`: `Kinds.Good.small` from at most `exp (c n)` defects of size
   `n`, each of weight at most `exp (-b n)`, `b >= c + 38`.
 * Still open: construct the `WordModel` (renewals, letters, decorations `q_R`), its count and
