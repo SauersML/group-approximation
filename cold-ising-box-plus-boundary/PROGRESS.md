@@ -56,8 +56,8 @@
     `sum_weight_fast_le` (the random walk bound inside (9)), `variance_free` (`wordVar` is the
     variance under the free law of quiet words).
   - `Words.Kinds.variance_true_le`: section 6 for an abstract density `rho` of the words.
-  - **Estimate (9) and what followed from it** (`Words/{Regular,Typical,TrueStep}.lean`; see the
-    CI note under Remaining): the typical words are `Kinds.Regular`; `sum_bad_le` is (9);
+  - **Estimate (9) and what followed from it** (`Words/{Regular,Typical,TrueStep}.lean`, built green
+    in CI run 52983874213): the typical words are `Kinds.Regular`; `sum_bad_le` is (9);
     `free_mass_ge` is the cost of conditioning on the end point (by symmetry of the defects and
     Cauchy-Schwarz, no local limit theorem); `variance_regular_le` is `variance_true_le` with
     `hG`, `hslow`, `hlo`, `hhi`, `hrep` and the two masses all proved.
