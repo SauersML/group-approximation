@@ -264,21 +264,28 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
   have hLM : 8 * L * M ≤ H := by
     rw [hM]
     exact Nat.mul_div_le _ _
-  have e512 : 512 * (m + 2) * (Q.card + 1) =
-      512 * ((m + 2) * Q.card) + 512 * m + 1024 := by ring
-  have e128 : 128 * (m + 1 + 1) * (Q.card + 1) =
-      128 * ((m + 2) * Q.card) + 128 * m + 256 := by ring
-  have e12 : 12 * (m + 1 + 1) * Q.card = 12 * ((m + 2) * Q.card) := by ring
+  have h1024 : 1024 ≤ 512 * (m + 2) * (Q.card + 1) := by
+    have h := Nat.mul_le_mul (Nat.mul_le_mul_left 512 (show 2 ≤ m + 2 by omega))
+      (show 1 ≤ Q.card + 1 by omega)
+    exact le_trans (by norm_num) h
   have hMH : 24 * M ≤ H :=
     le_trans (Nat.mul_le_mul_right _ (by omega : 24 ≤ 8 * L)) hLM
   have hsize : Sizes (m + 1) L H M Q :=
     ⟨hS.base, hS.outside, hS.side, by omega, hS.long, hLM⟩
   have hH : 384 ≤ H := by omega
+  have h256 : 128 * (m + 1 + 1) * (Q.card + 1) * 2 ≤ M := by
+    refine le_trans ?_ hbig
+    have e : 128 * (m + 1 + 1) * (Q.card + 1) * 2 = 256 * (m + 2) * (Q.card + 1) := by ring
+    rw [e]
+    exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by norm_num))
+  have h128n : 128 * (m + 1 + 1) * (Q.card + 1) ≤ n := by
+    rw [hn, Nat.le_div_iff_mul_le (by norm_num)]
+    exact h256
   have h128 : 128 * (m + 1 + 1) * (Q.card + 1) ≤ H := by omega
-  have h128n : 128 * (m + 1 + 1) * (Q.card + 1) ≤ n := by omega
-  have h8Q : 8 * (m + 1 + 1) * Q.card ≤ H := by
-    have e : 8 * (m + 1 + 1) * Q.card = 8 * ((m + 2) * Q.card) := by ring
-    omega
+  have h12 : 12 * (m + 1 + 1) * Q.card ≤ n :=
+    le_trans (Nat.mul_le_mul (Nat.mul_le_mul_right _ (by norm_num)) (Nat.le_succ _)) h128n
+  have h8Q : 8 * (m + 1 + 1) * Q.card ≤ H :=
+    le_trans (Nat.mul_le_mul (Nat.mul_le_mul_right _ (by norm_num)) (Nat.le_succ _)) h128
   have hroomR : Room H (H / 4) := ⟨by omega, by omega⟩
   have hk2 : ((m + 1 + 1 : ℕ) : ℝ) = ((m + 2 : ℕ) : ℝ) := rfl
   have h3 : (3 : ℝ) ≤ ((m + 2 : ℕ) : ℝ) := by exact_mod_cast (show 3 ≤ m + 2 by omega)
@@ -324,6 +331,7 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
     rw [hlowdef] at h
     have h' : cost (ground g) (cylinder Q H H) U <
         cost (ground g) (cylinder Q H H) ∅ + n := h
+    have h₄ := h₀.trans h12
     have h₂ : cost (ground g) (cylinder Q H H) U ≤ M := by omega
     have h₃ : (cost (ground g) (cylinder Q H H) U : ℤ) ≤ (M : ℤ) := by exact_mod_cast h₂
     unfold groupExcess
@@ -359,8 +367,10 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
     refine ⟨hD, fun U hU ↦ ⟨L, (Finset.mem_inter.1 hU).2⟩,
       fun U hU ↦ (hgood U (Finset.mem_inter.1 hU).1).2.1, fun U hU y hy ↦ ?_⟩
     obtain ⟨p, q⟩ := (hgood U (Finset.mem_inter.1 hU).1).2.2 y hy
-    have p' : -((H / 4 : ℕ) : ℤ) ≤ y 0 := by exact_mod_cast p
-    have q' : y 0 + 1 ≤ ((H / 4 : ℕ) : ℤ) := by exact_mod_cast q
+    obtain ⟨E, hE⟩ : ∃ E : ℕ, E = H / 4 := ⟨_, rfl⟩
+    rw [← hE] at p q ⊢
+    have p' : -(E : ℤ) ≤ y 0 := by exact_mod_cast p
+    have q' : y 0 + 1 ≤ (E : ℤ) := by exact_mod_cast q
     rw [abs_le]
     push_cast
     omega
@@ -401,7 +411,7 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
       exact TypicalInterfaces.four_terms_le hl hβ₃ hβ₄ (by linarith)
         (TypicalInterfaces.cells_le_exp (m + 1) hL₃) h𝒥
     have hnear := fun U ↦ true_mass_near (β := β) hk hD (by rw [hk2]; linarith) hH h8Q U
-    refine sum_bad_le (s := InterfaceWeight.scale β (ground g) (cylinder Q H H))
+    refine sum_bad_le (μ := μ) (e := 1) (s := InterfaceWeight.scale β (ground g) (cylinder Q H H))
       (W := stepWeight g β Q H) ?_ hε₀ _ (fun U _ ↦ hW₀ U)
       (fun U _ ↦ by rw [hμ]; exact (hnear U).1) (fun U _ ↦ by rw [hμ]; exact (hnear U).2) h₂
     unfold InterfaceWeight.scale
@@ -422,14 +432,13 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
         obtain ⟨hUF, hlo⟩ := Finset.mem_filter.1 hU'
         rw [← e]
         exact hclass U hUF hlo
-      · split_ifs
-        · exact hμ₀ U
-        · exact le_rfl
+      · split_ifs <;> first | exact hμ₀ U | exact le_rfl
     refine (Finset.sum_le_sum h₁).trans ?_
     rw [← Finset.mul_sum]
     refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (Real.exp_pos _).le hε₀)
-    have hdis : ((F.filter low).image (stepKey g) : Set _).PairwiseDisjoint
-        fun κ ↦ stepClass g Q H M κ.1 κ.2 := by
+    have hdis : Set.PairwiseDisjoint (↑((F.filter low).image (stepKey g)))
+        (fun κ : (Cell (m + 1) → Col) × Finset (Cell (m + 1) → Col) ↦
+          stepClass g Q H M κ.1 κ.2) := by
       intro κ _ κ' _ hne
       refine Finset.disjoint_left.2 fun U hU hU' ↦ hne ?_
       obtain ⟨-, a₁, a₂, -⟩ := mem_stepClass.1 hU
@@ -465,11 +474,9 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
             rw [hGd]
             exact Finset.mem_filter.2 ⟨hU, hlo, hty⟩
           simp [hmem, hlo, hty]
-        · simp only [hlo, hty, not_true_eq_false, not_false_eq_true, if_true, if_false,
-            add_zero]
-          split_ifs
-          · exact le_rfl
-          · exact h0
+        · have e : ¬¬low U := not_not_intro hlo
+          rw [ite_eq_left hlo, ite_eq_left hty, ite_eq_right e, add_zero]
+          split_ifs <;> first | exact le_rfl | exact h0
       · have hmem : U ∉ Gd := by
           rw [hGd, Finset.mem_filter]
           exact fun h ↦ hlo h.2.1
