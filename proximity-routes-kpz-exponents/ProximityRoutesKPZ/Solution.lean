@@ -22,6 +22,7 @@ public import ProximityRoutesKPZ.Winding
 public import ProximityRoutesKPZ.Good
 public import ProximityRoutesKPZ.GoodProb
 public import ProximityRoutesKPZ.Fence
+public import ProximityRoutesKPZ.FenceWalk
 
 /-!
 # What is proved so far

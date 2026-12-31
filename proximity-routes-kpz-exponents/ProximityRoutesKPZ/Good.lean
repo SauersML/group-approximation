@@ -264,6 +264,15 @@ variable {V : Set ℂ} {s : ℝ} {z : ℂ}
 def Step (V : Set ℂ) (s : ℝ) (z a b : ℂ) : Prop :=
   rngAdj V a b ∧ a ∈ V ∩ sq z (2 * s ^ 10) ∧ b ∈ V ∩ sq z (2 * s ^ 10) ∧ dist a b < 4 * s
 
+lemma step_symm {V : Set ℂ} {s : ℝ} {z a b : ℂ} (h : Relation.ReflTransGen (Step V s z) a b) :
+    Relation.ReflTransGen (Step V s z) b a := by
+  induction h with
+  | refl => exact Relation.ReflTransGen.refl
+  | tail _ e ih =>
+    exact Relation.ReflTransGen.head
+      ⟨⟨e.1.1.symm, by rw [dist_comm, inter_comm]; exact e.1.2⟩, e.2.2.1, e.2.1,
+        by rw [dist_comm]; exact e.2.2.2⟩ ih
+
 /-- The last step of a descending path is replaced by a route of the relative neighbourhood
 graph near the start. -/
 lemma rng_of_ends (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hg : IsGood V s z) (hs : 1 ≤ s)
@@ -336,12 +345,7 @@ lemma rng_of_ends (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hg : IsGood
       have r := ih _ dec x y rfl l' h' xy
       rcases hxy with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · exact r
-      · have sym : ∀ u v, Step V s z u v → Step V s z v u := fun u v huv =>
-          ⟨⟨huv.1.1.symm, by rw [dist_comm, inter_comm]; exact huv.1.2⟩, huv.2.2.1,
-            huv.2.1, by rw [dist_comm]; exact huv.2.2.2⟩
-        induction r with
-        | refl => exact Relation.ReflTransGen.refl
-        | tail _ e ih => exact Relation.ReflTransGen.head (sym _ _ e) ih
+      · exact step_symm r
     have pa : p ≠ a := by
       rintro rfl
       exact lt_irrefl _ hpb
