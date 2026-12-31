@@ -1023,9 +1023,9 @@ lemma Setting.pathLength_le (h : Setting m V C) {l : List ℂ} (hc : l.IsChain (
   rw [pathLength_eq_zip, ← hZ]
   have hZN : (Z.length : ℝ) ≤ (nearPts m V C).ncard := by exact_mod_cast hsteps
   have hFN : (F.length : ℝ) ≤ (nearPts m V C).ncard := by exact_mod_cast hFlen.trans hsteps
-  set N : ℝ := (nearPts m V C).ncard with hN
+  set N : ℝ := ((nearPts m V C).ncard : ℝ) with hN
   have hN0 : 0 ≤ N := Nat.cast_nonneg _
-  set c : ℝ := C.card with hc'
+  set c : ℝ := (C.card : ℝ) with hc'
   have hc0 : 0 ≤ c := Nat.cast_nonneg _
   have h2 : 3 * m * (Z.length : ℝ) ≤ 3 * m * N := mul_le_mul_of_nonneg_left hZN (by positivity)
   have h3 : 3 * (m : ℝ) * N + N + 27378 * side m ^ 2 * c ≤ lenConst m * (c + N) := by
