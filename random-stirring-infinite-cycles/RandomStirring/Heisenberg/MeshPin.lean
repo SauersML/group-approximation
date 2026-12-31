@@ -35,7 +35,7 @@ lemma image_testPins {X : Type*} (E : Set X) (U : Finset X) :
 
 theorem mesh_pin_bound (d : ℕ) (hd : 2≤d) (B : Type) [Fintype B] [Nonempty B]
     (L : ℝ) (hL : (2*(d+1):ℕ)≤L) :
-    ∃ s₀ : ℝ,0<s₀ ∧ ∀ s : ℝ,s₀≤s → ∃ p : ℝ,p=s^(-(10/11:ℝ)) ∧ 0<p ∧ p<1/4 ∧
+    ∃ s₀ : ℝ,0<s₀ ∧ ∀ s : ℝ, s₀ ≤ s → ∃ p : ℝ,p=s^(-(10/11:ℝ)) ∧ 0<p ∧ p<1/4 ∧
       ∀ (Λ F : Finset (Site (d+1))) (q : ℕ) [NeZero q]
         (edge : Fin q ≃ Edges (B:=B) Step Λ) (a₀ b₀ : ℕ → Slots (B:=B) Λ)
         (_ha₀ : ∀ j : Fin q,a₀ j=(edge j).val.1)
