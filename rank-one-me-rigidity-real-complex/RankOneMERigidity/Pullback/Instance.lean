@@ -227,7 +227,6 @@ theorem theta_bd [DecidableEq H] (n : ℕ) (z : Ch G (n + 1)) :
           refine sum_congr rfl fun j _ => ?_
           rw [Finsupp.smul_apply, smul_eq_mul, single_apply]
           simp only [eq_comm (a := w)]
-          split_ifs <;> simp
         have ha : cdelta (Pi.single w 1 : (Fin (m + 1) → H) → ℂ) =
             fun y => ((bd (m + 1) (single y 1) w : ℝ) : ℂ) := by
           funext y
@@ -445,7 +444,7 @@ theorem cMeas_fam (j : ℕ) (x : Fin j → G) :
           fun om => if om ∈ {om | ∀ i, 𝒜.v om (y i) = t i} then 1 else 0 := by
         funext om
         rw [single_apply]
-        exact if_congr ⟨fun h i => congrFun h i, fun h => funext h⟩ rfl rfl
+        exact if_congr ⟨fun h i => (congrFun h i).symm, fun h => funext fun i => (h i).symm⟩ rfl rfl
       rw [e]
       refine Measurable.ite ?_ measurable_const measurable_const
       rw [Set.setOf_forall]
@@ -525,7 +524,7 @@ def geo (hF : Fills R) (h1 : R.near 1 1) (hg : ∀ g : G, Measurable fun om : Ω
     rw [smul_comm g t om]
     exact fam_h F 𝒜 R t (g • om)
   U_rips om _ y _ t ht := isR_htpy R _ h1 _ _ _ t ht
-  U_meas x y := cMeas_htpy R _ hg (cMeas_fam F 𝒜 R) (k + 1) (single x 1) y
+  U_meas x y := cMeas_htpy R hg (cMeas_fam F 𝒜 R) (k + 1) (single x 1) y
   U'_rips om _ x _ t ht := isR_htpy R _ h1 _ _ _ t ht
   homotopy om hω x hx := by
     have h := bd_htpy R hF h1 (chainFamily (c := c) (c' := c') F 𝒜 R hF h1) (k + 1) om
