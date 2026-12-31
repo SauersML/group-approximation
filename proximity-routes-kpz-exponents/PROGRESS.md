@@ -172,14 +172,23 @@ No independent blocks are used. Suppose `P(cost(0, L) <= L + A/8) <= p`.
 * `Prop33.lean`: `def VarUpper` (**open**: the upper bound of the variance at records) and
   `exists_ratio_of_varUpper` (**Proposition 3.3** from it). Green, run 53022929185.
 
-### Next: prove `VarUpper`, then §§4-6 and Proposition 7.1
+### Added 12-31, eighth session (`Ch2/`): Proposition 3.3 without conditions, and §4
 
-Non-asymptotic form of (3.1): `R(L) <= C sqrt(L/s) log(2L/s) R(s)` at large records `L`, `s <= L`;
-then `exists_ratio_bound` (Records.lean) with `beta = 7/10`. Upper bound for the variance: strips
-of width `~s/4`, `N ~ 4L/s` of them; resampling strip `i` raises the cost at most by the two
-corrections (old and new field) of the piece of the shortest route from before its first entry to
-after its last exit of the strips `i-1 .. i+1`; `E sum (j_i - j_(i-1))^2 <= C N` needs local
-versions of the variables of `exists_first_bound` and `lintegral_prod_classes`.
+State at commit 0433c501b8. Check the CI result before relying on any of it.
+
+* `Lower.lean` `exists_lower_paths`: as `exists_lower`, keeping the cells of the shortest route.
+* `VarUpper.lean` `exists_var_upper`: `Var tau_L <= C (L/s) log(2L/s)^2 R(s)^2` for `L <= B s`,
+  `C` independent of `B`. No records needed.
+* `Prop33.lean` `exists_ratio`: **Proposition 3.3**, and `q(n)/n -> 0` for the same `mu`.
+* `Shape.lean` `exists_many_steps` (gives `mu`, the ratio bound, an exponential moment of `k`
+  steps), `exists_deviation` (**Lemma 4.1**), `exists_shape` (**Lemma 4.2**, item 1, for all
+  pairs of vertices). Item 2 (the cut map) is open.
+
+### Next
+
+Lemma 4.2 item 2 (cut map `M_n`, `exists_connections`), Lemma 5.1, Cor 5.2, Lemmas 6.1, 6.2
+(chapter 2 §§5-6), then Proposition 7.1 and Cor 7.2 (7.1 needs only Lemma 4.2 item 1,
+Proposition 3.3, `exists_tube` and the linear bound for a conditioned disc).
 
 ## Open
 

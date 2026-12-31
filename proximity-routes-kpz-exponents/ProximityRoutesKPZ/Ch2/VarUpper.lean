@@ -1126,7 +1126,7 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
     exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right h6.le_two hw)
   have GMae : ∀ i, AEMeasurable (GM i) π := fun i => by
     simp only [hGM]
-    exact AEMeasurable.ennreal_tsum (GMm i)
+    exact aemeasurable_series (GMm i)
   set lM : ℕ → (Fin N → Ω) → ℝ := fun i z => log (exp 1 + (GM i z).toReal) with hlM
   have lMd : ∀ i z, lM i z ^ 2 ≤ 4 * (exp 1 + (GM i z).toReal) := fun i z =>
     sq_log_le (le_add_of_le_of_nonneg he1 ENNReal.toReal_nonneg)

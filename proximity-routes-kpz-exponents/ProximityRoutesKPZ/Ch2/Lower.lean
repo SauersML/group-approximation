@@ -233,6 +233,13 @@ lemma Dc_le_of_agree (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W 
     obtain ⟨t, ht, hpt⟩ := exists_cell (all p hp)
     exact adj_of_agree hE hσ (hocc t ht) (agree_cell hσ0 hρ ag ht) hpq (left_mem_segment ℝ p q) hpt
 
+lemma aemeasurable_series {α ι : Type*} [MeasurableSpace α] [Countable ι] {ν : Measure α}
+    {f : ι → α → ℝ≥0∞} (h : ∀ i, AEMeasurable (f i) ν) :
+    AEMeasurable (fun a => ∑' i, f i a) ν :=
+  ⟨fun a => ∑' i, (h i).mk (f i) a, Measurable.ennreal_tsum fun i => (h i).measurable_mk, by
+    filter_upwards [ae_all_iff.2 fun i => (h i).ae_eq_mk] with a ha
+    exact tsum_congr ha⟩
+
 /-! ### The statement -/
 
 set_option maxHeartbeats 1600000 in
@@ -1044,7 +1051,7 @@ theorem exists_lower_paths (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwor
   have hm' : ∀ d, AEMeasurable
       (fun a => ENNReal.ofReal (wt d) * (Pd d a * ENNReal.ofReal (H a))) P := fun d =>
     (hm d).const_mul _
-  refine ⟨Gv, AEMeasurable.ennreal_tsum hm', ?_, ?_⟩
+  refine ⟨Gv, aemeasurable_series hm', ?_, ?_⟩
   swap
   · filter_upwards [hω.ae_nearest, hD0n, hD1n] with a hn h0 h1 l hl hlen
     rw [← ey] at hl hlen h1 ⊢
