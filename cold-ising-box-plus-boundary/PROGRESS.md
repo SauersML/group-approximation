@@ -102,12 +102,18 @@ Proved, library build green at 545b854861 (31 Dec):
   apply them to the joined path of `Removal.labelledPaths_of_parts` in one theorem, and move the
   `Bubbles.Labelled` conditions (`starts`, `labels`, `sets`, `mass`) through `lift` (`mass`
   depends on (c)).
-(b) typicality.  `stepGroups_rare` covers standard groups only.  The finite walls of the special
-  group also count in the loads of `flatOf g U`, and they are part of `b₀, S` which
-  `stepGroups_relax` fixes; their rarity (and `Low g R (compose b₀ S)`) needs a new removal
-  estimate for those walls (`Stepped/Clusters.exists_one_group` assumes a whole group of
-  `insert base walls`; the base stays next to the removed walls).  Not proved, not designed in
-  detail.
+(b) tall special groups: **proved**, `Stepped/Tall.lean` (built green in CI run 52963224397).
+  No removal estimate for special walls is needed for heights: the number of plaquettes of the whole
+  interface bounds its height (`height_le_cost`, also after removing walls, `remove_height_le`),
+  and `TrueLaw.lawOf_high_le` applies since `H >= 128 (k+1) (|Q|+1)`.  `flat_heights`: with fewer
+  than `H/8` additional plaquettes, `U` and every `removeW g U A` are within `H/4`, so `Room H (H/4)`
+  and `Low g (H/4)` hold (the hypotheses of `stepClass_inSlab`, and the slab hypotheses of
+  `stepRemoval`, `stepInfluence`).  `tall_rare`: the other interfaces have probability at most
+  `exp (-(beta H / 16))`.
+  **Not covered**: *local* loads of the finite walls of the special group (they count in the loads
+  of `flatOf g U`).  A global bound does not give this, and removing such a wall alone is not
+  controlled, because nearby base plaquettes enter the cluster error.  In the paper these walls are
+  part of the letters of the step word (P7).
 (c) the loss estimate (`Removal.loss_le`, `Small`, `exists_first`, `exists_second`) with the base
   plaquettes added.
 
