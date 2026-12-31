@@ -45,7 +45,7 @@ theorem prod_one_add_mono {y : V → ℝ} (hy : ∀ v, 0 ≤ y v) {A B : Finset 
   refine le_mul_of_one_le_left (prod_nonneg fun v _ ↦ add_nonneg zero_le_one (hy v)) ?_
   calc (1 : ℝ) = ∏ _v ∈ B \ A, (1 : ℝ) := prod_const_one.symm
     _ ≤ ∏ v ∈ B \ A, (1 + y v) :=
-      prod_le_prod (fun _ _ ↦ zero_le_one) fun v _ ↦ le_add_of_nonneg_right (hy v)
+      prod_le_prod₀ (fun _ _ ↦ zero_le_one) fun v _ ↦ le_add_of_nonneg_right (hy v)
 
 theorem sum_reached_prod_le {σ y : V → ℝ} (hσ : ∀ v, 0 ≤ σ v) (hy : ∀ v, 0 ≤ y v)
     (S : Finset V) (h : ∀ u ∈ S, σ u * ∏ v ∈ nb u, (1 + y v) ≤ y u) :
@@ -574,7 +574,7 @@ theorem gas_expansion (hs : ∀ G G', close G G' → close G' G) (a : α → ℝ
       refine (sum_le_sum h₄).trans ?_
       rw [sum_const, nsmul_eq_mul, mul_one]
     have h₅ : ∏ v ∈ nbr P Φ meets u ∩ P.disjSum Φ, (1 + y v) ≤ Real.exp (supp u).card := by
-      refine le_trans (prod_le_prod (fun v _ ↦ add_nonneg zero_le_one (hy0 v)) fun v _ ↦ ?_)
+      refine le_trans (prod_le_prod₀ (fun v _ ↦ add_nonneg zero_le_one (hy0 v)) fun v _ ↦ ?_)
         (le_of_eq_of_le (Real.exp_sum _ _).symm (Real.exp_le_exp.2 h₁))
       rw [add_comm]
       exact Real.add_one_le_exp _
@@ -589,7 +589,7 @@ theorem gas_expansion (hs : ∀ G G', close G G' → close G' G) (a : α → ℝ
     obtain ⟨u, hu, v, hv, huv⟩ := hl B hB hB₁ hB₂
     refine ⟨u, hu, v, hv, ?_⟩
     rw [hnb']
-    exact mem_inter.2 ⟨huv, hA (mem_sdiff.1 hu).1⟩
+    exact mem_inter.2 ⟨huv, hA (hB hv)⟩
   have htree' : ∀ u ∈ P.disjSum Φ, σ u * ∏ v ∈ nb' u, (1 + y v) ≤ y u := fun u hu ↦ by
     rw [hnb']
     exact htree u hu
@@ -610,7 +610,7 @@ theorem gas_expansion (hs : ∀ G G', close G G' → close G' G) (a : α → ℝ
         have h₄ : |wgt meets a h A| ≤ ∏ w ∈ A, ρ w := by
           unfold wgt
           rw [abs_prod]
-          exact prod_le_prod (fun _ _ ↦ abs_nonneg _) fun w hw ↦ hρ A hA w hw
+          exact prod_le_prod₀ (fun _ _ ↦ abs_nonneg _) fun w hw ↦ hρ A hA w hw
         have h₅ := Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left h₃ (by linarith : 0 ≤ c + 1))
         rw [mul_sum, Real.exp_sum] at h₅
         refine (mul_le_mul h₄ h₅ (Real.exp_pos _).le (prod_nonneg fun w _ ↦ hρ0 w)).trans
