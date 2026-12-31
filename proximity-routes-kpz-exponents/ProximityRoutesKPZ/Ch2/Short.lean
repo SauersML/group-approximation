@@ -112,7 +112,10 @@ theorem exists_dist_bound (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwork
       have h3 := h0 Ω P ω hω E hE μ hμ n (by exact_mod_cast hn1)
       exact (h3.of_expNorm_le hQn (hS.q_le n hn1 hnL)).mono
         (Qs_mono hα hL0 hA0.le (Nat.cast_nonneg n) hnd)
-    have h4 := (hqn.add (short _ _ hnd')).add
+    have hqn' : ExpBound P (fun a => |tau E μ ω n a - n|) (Qs α L A d) :=
+      hqn.mono' (continuous_abs.comp_aestronglyMeasurable hqn.meas) le_rfl
+        (ae_of_all _ fun a => by rw [abs_abs])
+    have h4 := (hqn'.add (short _ _ hnd')).add
       (expBound_const (P := P) (k := 1) (b := 1) (by simp) one_pos)
     refine (h4.mono' hm.aestronglyMeasurable le_rfl ?_).mono (by nlinarith [mul_nonneg hC2.le hQ0])
     filter_upwards [Rate.ae_triangle hω hE 0 (n : ℂ) (d : ℂ),
@@ -364,7 +367,7 @@ theorem exists_short (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       have hlow : h (i + 1) * (15 / 16 * t) ≤ d := by
         rw [hdn]
         refine mul_le_mul_of_nonneg_left ((hcre p.2).trans ?_) (hh0 _).le
-        exact (le_abs_self _).trans (Complex.abs_re_le_norm _)
+        exact Complex.re_le_norm (corner t c l1 l2 p.2)
       have hup : d ≤ h i * t := by
         have h1 : ‖corner t c l1 l2 p.2‖ ≤ 2 * t := by
           refine (Complex.norm_le_abs_re_add_abs_im _).trans ?_
@@ -443,8 +446,9 @@ theorem exists_short (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
         h6.trans (h7.trans (div_le_div_of_nonneg_right h8 (by positivity)))
       rw [← le_div_iff₀ hl2] at h9
       refine h9.trans ?_
-      rw [hF, div_div, div_mul_eq_mul_div]
-      exact div_le_div_of_nonneg_right (by linarith) (by positivity)
+      rw [hF, div_div]
+      exact (div_le_div_of_nonneg_right (show Q ≤ 2 * Q by linarith)
+        (by positivity)).trans_eq (by ring)
     refine (mul_le_mul_of_nonneg_right h4 (by linarith)).trans ?_
     have h10 : 2 * (J : ℝ) + 2 ≤ (2 + 2 * F) * Q := by
       have e : (2 + 2 * F) * Q = 2 * Q + 2 * (F * Q) := by ring
