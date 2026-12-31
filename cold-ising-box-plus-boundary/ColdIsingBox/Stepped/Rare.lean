@@ -6,6 +6,7 @@ module
 
 public import Mathlib
 public import ColdIsingBox.Stepped.StepPaths
+public import ColdIsingBox.Stepped.Relax
 
 /-!
 # Nearly all stepped interfaces satisfy `StepSet`
