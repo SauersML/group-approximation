@@ -736,7 +736,7 @@ theorem ratio_le {x y I I' k u v u' v' w T P : ℕ} (P0 : 0 < P)
   refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left s2 W0)
   ring
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 600000 in
 open scoped Classical in
 /-- **The pattern is not rare**: among the words with a defect of kind `a` more, the places where
 a defect of kind `a` is followed by the signs `+ - ...` are a proportion at least `200 ^ (-w)`. -/
@@ -794,12 +794,15 @@ theorem card_open_ge {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T)
   obtain ⟨W, hWd⟩ : ∃ W, W = (lists c').filter K.Quiet := ⟨_, rfl⟩
   have X : ((lists c).filter K.Quiet).card *
       ((I.factorial * ∏ d, (c (.inr d)).factorial) * (u.factorial * v.factorial)) =
-      (I + k).factorial * (u + v).factorial := card_quiet (K := K) c I hI
+      (I + k).factorial * (u + v).factorial := by
+    rw [hk, hcu, hcv]
+    exact card_quiet (K := K) c I (by rw [← hcu, ← hcv]; exact hI)
   have W' : W.card *
       ((I'.factorial * ∏ d, (c (.inr d)).factorial) * (u'.factorial * v'.factorial)) =
       (I' + k).factorial * (u' + v').factorial := by
     have z := card_quiet (K := K) c' I' (by rw [eu', ev']; omega)
     simp only [eu', ev', ek'] at z
+    rw [hk, hWd]
     exact z
   have ew : K.words m = (lists c).filter K.Quiet := by
     unfold words
@@ -861,7 +864,8 @@ theorem card_open_ge {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T)
       subst e2
       have il := (List.getElem?_eq_some_iff.1 (mem_filter.1 hp.2).2).1
       have il' := (List.getElem?_eq_some_iff.1 (mem_filter.1 hq.2).2).1
-      rw [ins_injective il il' e1]
+      have r : y = y' := ins_injective il il' e1
+      rw [r]
   have inj' : (W.card : ℝ) * ((n a : ℕ) + 1) ≤
       ∑ x ∈ K.words m, (((letterPlaces x (.inr a)).filter fun i ↦ K.Open x i a).card : ℝ) := by
     exact_mod_cast inj
