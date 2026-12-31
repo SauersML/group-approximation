@@ -25,7 +25,7 @@ noncomputable section
 namespace RankOneMERigidity.Lib.Pull
 
 open Finset Finsupp MeasureTheory Filter Lib.Chains Lib.Whitney Lib.Taut Lib.Forms
-  ContinuousAlternatingMap
+  ContinuousAlternatingMap Lib.Whitney.Cover
 open scoped ContDiff ENNReal NNReal Pointwise Topology InnerProductSpace
 
 theorem abs_isgn (m : ℕ) : |isgn m| = 1 := by
@@ -56,7 +56,7 @@ theorem lint_sq_le {α ι κ : Type*} [MeasurableSpace α] [Countable ι] [Finty
     (hC : ∀ o, ∫⁻ a, ∑' i, (q o a i : ℝ≥0∞) ^ 2 ∂ν ≤ C o) :
     ∫⁻ a, ∑' i, (p a i : ℝ≥0∞) ^ 2 ∂ν ≤ Fintype.card κ * ∑ o, C o := by
   have m : ∀ o, Measurable fun a => ∑' i, (q o a i : ℝ≥0∞) ^ 2 := fun o =>
-    Dim.measurable_tsum_ennreal fun i => (hq o i).coe_nnreal_ennreal.pow_const 2
+    measurable_tsum_ennreal fun i => (hq o i).coe_nnreal_ennreal.pow_const 2
   have pt : ∀ᵐ a ∂ν, ∑' i, (p a i : ℝ≥0∞) ^ 2 ≤
       Fintype.card κ * ∑ o, ∑' i, (q o a i : ℝ≥0∞) ^ 2 := by
     filter_upwards [h] with a ha
@@ -143,7 +143,7 @@ theorem memL2_pulled (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.
         ‖S.c₁.integrals (S.pw z om) (S.k + 1) fun i => g * b.1.1 i‖ₑ := by
       intro om g
       rw [ha, Θ_eq, enorm_mul, enorm_isgn, one_mul]
-    refine ae_lt_top (Dim.measurable_tsum_ennreal fun g =>
+    refine ae_lt_top (measurable_tsum_ennreal fun g =>
       (S.measurable_Θ a _).enorm.pow_const 2) (ne_top_of_le_ne_top ?_ (le_trans ?_ h1))
     · exact ENNReal.mul_ne_top ENNReal.coe_ne_top ENNReal.coe_ne_top
     · exact le_of_eq (lintegral_congr fun om => tsum_congr fun g => by rw [e])
