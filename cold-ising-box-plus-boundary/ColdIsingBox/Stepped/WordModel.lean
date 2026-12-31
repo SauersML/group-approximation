@@ -209,6 +209,7 @@ theorem exists_step_vari_le : ∃ c c' : ℝ, 0 < c ∧ 0 < c' ∧ AtScales fun 
     obtain ⟨-, b₁, b₂, -⟩ := mem_stepClass.1 hU'
     exact Prod.ext (a₁.symm.trans b₁) (a₂.symm.trans b₂)
   have hlh : lo ≤ hi := (hF ∅).1.trans (hF ∅).2
+  unfold givenBound
   convert mass_mul_vari_le_of_model good keys _ _ _ hdis (fun U ↦ Bubbles.massOf_pos U) hne M hlh
     (meanOf_between hF) (h' g Q H hD hS h₁ h₂ keys hlow F lo hi hF n hn) hword
 
