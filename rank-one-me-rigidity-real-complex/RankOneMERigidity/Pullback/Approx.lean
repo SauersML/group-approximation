@@ -7,6 +7,7 @@ module
 public import RankOneMERigidity.Pullback.Poincare
 public import RankOneMERigidity.Pullback.MeasGlob
 public import RankOneMERigidity.Whitney.Cutoff
+public import RankOneMERigidity.Density.Decay
 
 /-!
 # Pullbacks and exact forms are dense
@@ -266,7 +267,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
   have hDZ : ∀ z ∈ D, dop (nerve S.c₂) (S.k + 2) z = 0 := by
     intro z hz
     obtain ⟨t, y, hy, rfl⟩ := Set.mem_iUnion.1 hz
-    rw [dop_tr (nerve S.c₂) t (S.k + 1), D1Z y hy, map_zero]
+    rw [dop_tr (nerve S.c₂) t (S.k + 1), D1Z y hy, _root_.map_zero]
   have hDh : ∀ t : Side S.Γ (!S.i), ∀ z ∈ D, tr (nerve S.c₂) t (S.k + 2) z ∈ D := by
     intro t z hz
     obtain ⟨s, y, hy, rfl⟩ := Set.mem_iUnion.1 hz
@@ -281,12 +282,15 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     have h1 : (⟨z, hz⟩ : Z) ∈ closure D0 := hD0d _
     have h2 := map_mem_closure (t := D1) continuous_subtype_val h1
       fun y hy => Set.mem_image_of_mem _ hy
-    refine closure_mono (fun y hy => Set.mem_iUnion.2 ⟨1, y, hy, ?_⟩) h2
-    refine lp.ext (funext fun u => ?_)
-    rw [tr_apply']
-    exact congrArg _ (Subtype.ext (funext fun i => by
-      change (1 : Side S.Γ (!S.i))⁻¹ * u.1 i = u.1 i
-      rw [inv_one, one_mul]))
+    have sub : D1 ⊆ D := by
+      intro y hy
+      refine Set.mem_iUnion.2 ⟨1, y, hy, ?_⟩
+      refine lp.ext (funext fun u => ?_)
+      rw [tr_apply']
+      exact congrArg _ (Subtype.ext (funext fun i => by
+        change (1 : Side S.Γ (!S.i))⁻¹ * u.1 i = u.1 i
+        rw [inv_one, one_mul]))
+    exact closure_mono sub h2
   have hDm : ∀ z ∈ D, ∀ᵐ om ∂S.m, Memℓp (S.geo.pulled om z) 2 := fun z _ => S.memL2_pulled P z
   have dens := S.geo.density D S.fdX S.fdY (S.hX _).measure_ne_top (S.hX _).measure_ne_top hDc
     hDh hDZ hDd hDm
@@ -306,7 +310,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
   have val0 : ∀ om, val om 0 = ξ := by
     intro om
     change ξ - (dop S.R (S.k + 1) 0 + ∑ j : Fin 0, _) = ξ
-    rw [map_zero, Fin.sum_univ_zero, add_zero, sub_zero]
+    rw [_root_.map_zero, Fin.sum_univ_zero, add_zero, sub_zero]
   have valm : ∀ m, StronglyMeasurable fun om => val om m := by
     intro m
     refine stronglyMeasurable_const.sub (stronglyMeasurable_const.add ?_)
@@ -370,12 +374,14 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
   have D'c : IsCompact D' := P.compact
   obtain ⟨CW, hCW⟩ := whit_sq_sum S.Fr S.R (S.k + 1) D'c
   set vD : ℝ≥0∞ := S.𝓗.vol D' with hvD
+  haveI : IsLocallyFiniteMeasure S.𝓗.vol := IsLocallyFiniteMeasure.withDensity_ofReal
+    (ContinuousLinearMap.continuous_det.comp S.𝓗.L_cont)
   have vDtop : vD ≠ ⊤ := D'c.measure_lt_top.ne
   set Kc : ℝ≥0∞ := vD * CW * (ν Set.univ + ENNReal.ofReal (‖ξ‖ ^ 2)) with hKc
   have Ktop : Kc ≠ ⊤ := ENNReal.mul_ne_top (ENNReal.mul_ne_top vDtop ENNReal.coe_ne_top)
     (ENNReal.add_ne_top.2 ⟨measure_ne_top _ _, ENNReal.ofReal_ne_top⟩)
   obtain ⟨r', hr', hr'K⟩ := ENNReal.exists_nnreal_pos_mul_lt Ktop
-    (c := ε ^ 2) (pow_ne_zero 2 hε.ne')
+    (show ε ^ 2 ≠ 0 from pow_ne_zero 2 hε.ne')
   set δ : ℝ := √(r' : ℝ) with hδ
   have δ0 : 0 < δ := Real.sqrt_pos.2 (NNReal.coe_pos.2 hr')
   have δsq : ENNReal.ofReal (δ ^ 2) = r' := by
@@ -1087,7 +1093,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
         simp
       simp only [hZf]
       rw [h6, e]
-      exact map_zero (alternatizeUncurryFinCLM ℝ (V K n) ℂ)
+      exact _root_.map_zero (alternatizeUncurryFinCLM ℝ (V K n) ℂ)
     have e : r m p.1 p.2 = -(κ • comp (We p.1) p.2) := by
       simp only [hr, hcomp]
       rw [dη, h5, h7, zero_add, one_smul, hp]
