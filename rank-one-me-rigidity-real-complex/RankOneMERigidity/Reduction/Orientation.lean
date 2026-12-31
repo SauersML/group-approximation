@@ -134,7 +134,7 @@ theorem exists_oriented_uniformLattice (h : ExistsUniformLattice K n) :
           refine mul_pos_of_neg_of_neg ?_ (hneg g hgP)
           refine lt_of_le_of_ne (not_lt.1 fun h => hsinv ((jac_pos_iff s⁻¹
             (norm_frac_lt g h0)).1 h)) (jac_ne_zero _ (norm_frac_lt g h0))
-        refine ⟨s⁻¹ * g, ⟨mul_mem (inv_mem hsΓ) hg, hmem⟩, Or.inr ⟨g • y, hgy, ?_⟩⟩
+        refine ⟨s⁻¹ * g, Subgroup.mem_inf.2 ⟨Γ.mul_mem (Γ.inv_mem hsΓ) hg, hmem⟩, Or.inr ⟨g • y, hgy, ?_⟩⟩
         exact (mul_smul s⁻¹ g y).symm
   · intro g
     have hg : 0 < jac (g : hypGroup K n) 0 := g.2.2
