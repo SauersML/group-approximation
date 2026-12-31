@@ -104,7 +104,7 @@ lemma Viol_mem (hs : 4 ≤ s) {k : ℕ} {x : Fin (k + 1) → ℂ} (hx : x ∈ Vi
         have h2 := hnear (Fin.last j)
         rw [Fin.succ_last] at h1
         have := dist_triangle (x (Fin.last (j + 1))) (x (Fin.last j).castSucc) (x 0)
-        rw [dist_comm (x 0)] at this
+        rw [dist_comm (x (Fin.last (j + 1))) (x (Fin.last j).castSucc)] at this
         linarith
   have := dist_triangle (x i) (x 0) z
   have c := Complex.abs_re_le_norm (x i - z)
