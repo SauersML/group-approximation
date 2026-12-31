@@ -189,7 +189,7 @@ class means; the second part is what the word step must bound.
 **Open:** the geometry only (PLAN.md, "The special group as a word"): the strip type `τ` of the
 decorated special group and its encoding; its weight against `exp (-β m + ∑ Θ_R)`; `hup`, `hlow`
 (item 4); then item 5 and P8.
-**Words generalized** (31 Dec): `Kinds.Good.s_le` is now `|s| + t <= 2 w` (the paper's
+**Words generalized** (31 Dec, library green, CI run 53031614828): `Kinds.Good.s_le` is now `|s| + t <= 2 w` (the paper's
 `|(t ± s)/2| <= w`; counterexample to `|s| <= t` in PLAN.md).  `Kinds.repl` replaces a defect and
 the following `2 w` signs `+ - ...` by signs (`card_open_ge`: that pattern has probability
 `>= 200^(-w)`).  `variance_words_le`, `variance_regular_le`, `wordBound` carry an extra factor
