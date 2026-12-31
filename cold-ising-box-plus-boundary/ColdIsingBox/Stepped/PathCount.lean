@@ -611,7 +611,7 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
     have hsub : L ⊆ 𝒢 ×ˢ Lf := by
       intro l hl
       refine Finset.mem_product.2 ⟨Finset.mem_image_of_mem _ hl, ?_⟩
-      obtain ⟨i, hi, j, hj, hne, hv, -, -, e⟩ := hmem l hl
+      obtain ⟨i, hi, j, hj, hne, hv, _, _, e⟩ := hmem l hl
       rw [hLf]
       refine Finset.mem_image.2 ⟨⟨flatPair g i, j⟩, Finset.mem_filter.2 ⟨Finset.mem_sigma.2
         ⟨(h.pair hi).2.2.2.2, Finset.mem_range.2 hj⟩, hne, hv⟩, ?_⟩
@@ -620,7 +620,7 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
       refine hNG (Fin.tail y) 𝒢 fun G hG ↦ ?_
       rw [h𝒢] at hG
       obtain ⟨l, hl, e⟩ := Finset.mem_image.1 hG
-      obtain ⟨i, hi, -, -, -, -, -, hc, e'⟩ := hmem l hl
+      obtain ⟨i, hi, _, _, _, _, _, hc, e'⟩ := hmem l hl
       have e'' : i.2 = G := (congrArg Prod.fst e').trans e
       exact ⟨i.1, (h.pair hi).1, e'' ▸ (h.pair hi).2.1, e'' ▸ hc⟩
     have hLfle : Lf.card ≤ K := by
