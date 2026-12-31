@@ -210,7 +210,7 @@ theorem integral_pair_pull_radial [MeasurableSpace (V K n)] [BorelSpace (V K n)]
     rw [(hasFDerivAt_radial y).fderiv] at h3 ⊢
     rw [abs_of_nonneg h3, smul_eq_mul, mul_one]
   have h2 : ∀ y : V K n, pair e (pull radial (fun _ => A) y) (pull radial (fun _ => C) y) =
-      ((fderiv ℝ radial y).det : ℂ) * pair e A C := fun y => pair_comp e A C _
+      (((fderiv ℝ radial y).det : ℝ) : ℂ) * pair e A C := fun y => pair_comp e A C _
   simp only [h2]
   rw [integral_mul_const, integral_complex_ofReal, h1]
   refine mul_ne_zero (Complex.ofReal_ne_zero.2 ?_) h

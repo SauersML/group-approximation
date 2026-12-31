@@ -36,14 +36,14 @@ noncomputable def pair (e : Module.Basis (Fin (k + k)) ℝ E) (A B : Form E k) :
 
 /-- The multilinear map whose alternatization is the pairing. -/
 noncomputable def tensorMap (A B : Form E k) :
-    MultilinearMap ℝ (fun _ : Fin (k + k) => E) ℂ :=
+    MultilinearMap (RingHom.id ℝ) (fun _ : Fin (k + k) => E) ℂ :=
   (((LinearMap.mul' ℝ ℂ).compMultilinearMap
     (A.toContinuousMultilinearMap.toMultilinearMap.domCoprod
       B.toContinuousMultilinearMap.toMultilinearMap)).domDomCongr finSumFinEquiv)
 
 theorem tensorMap_apply (A B : Form E k) (v : Fin (k + k) → E) :
     tensorMap A B v = A (fun i => v (Fin.castAdd k i)) * B (fun i => v (Fin.natAdd k i)) := by
-  simp [tensorMap, finSumFinEquiv_apply_left, finSumFinEquiv_apply_right]
+  rfl
 
 theorem alternatization_apply_pair (e : Module.Basis (Fin (k + k)) ℝ E) (A B : Form E k)
     (v : Fin (k + k) → E) :
@@ -62,7 +62,7 @@ theorem pair_eq_alternatization (e : Module.Basis (Fin (k + k)) ℝ E) (A B : Fo
 /-- The pairing is multiplied by the determinant under pullback. -/
 theorem pair_comp (e : Module.Basis (Fin (k + k)) ℝ E) (A B : Form E k) (M : E →L[ℝ] E) :
     pair e (A.compContinuousLinearMap M) (B.compContinuousLinearMap M) =
-      (LinearMap.det (M : E →ₗ[ℝ] E) : ℂ) * pair e A B := by
+      ((LinearMap.det (M : E →ₗ[ℝ] E) : ℝ) : ℂ) * pair e A B := by
   set g := MultilinearMap.alternatization (tensorMap A B) with hg
   have h1 : pair e (A.compContinuousLinearMap M) (B.compContinuousLinearMap M) =
       g (fun i => M (e i)) := by
@@ -106,10 +106,14 @@ def swapHalves (k : ℕ) : Perm (Fin (k + k)) :=
   finSumFinEquiv.symm.trans ((Equiv.sumComm _ _).trans finSumFinEquiv)
 
 theorem swapHalves_castAdd (i : Fin k) : swapHalves k (Fin.castAdd k i) = Fin.natAdd k i := by
-  simp [swapHalves]
+  unfold swapHalves
+  rw [Equiv.trans_apply, finSumFinEquiv_symm_apply_castAdd]
+  rfl
 
 theorem swapHalves_natAdd (i : Fin k) : swapHalves k (Fin.natAdd k i) = Fin.castAdd k i := by
-  simp [swapHalves]
+  unfold swapHalves
+  rw [Equiv.trans_apply, finSumFinEquiv_symm_apply_natAdd]
+  rfl
 
 /-- Exchanging the two forms multiplies the pairing by a sign. -/
 theorem pair_swap (e : Module.Basis (Fin (k + k)) ℝ E) (A B : Form E k) :
@@ -126,18 +130,27 @@ theorem pair_swap (e : Module.Basis (Fin (k + k)) ℝ E) (A B : Form E k) :
 
 /-! ### Forms that are determinants of functionals -/
 
+/-- The determinant of `k` complex valued real linear functionals, as an alternating map. -/
+noncomputable def detAlt (f : Fin k → E →L[ℝ] ℂ) : E [⋀^Fin k]→ₗ[ℝ] ℂ :=
+  ((Matrix.detRowAlternating (R := ℂ) (n := Fin k)).restrictScalars ℝ).compLinearMap
+    (LinearMap.pi fun i => (f i : E →ₗ[ℝ] ℂ))
+
+theorem detAlt_apply (f : Fin k → E →L[ℝ] ℂ) (v : Fin k → E) :
+    detAlt f v = Matrix.det (Matrix.of fun j i => f i (v j)) := by
+  unfold detAlt Matrix.det
+  rfl
+
 /-- The determinant of `k` complex valued real linear functionals. -/
 noncomputable def detForm (f : Fin k → E →L[ℝ] ℂ) : Form E k where
-  toAlternatingMap :=
-    ((Matrix.detRowAlternating (R := ℂ) (n := Fin k)).restrictScalars ℝ).compLinearMap
-      (LinearMap.pi fun i => (f i : E →ₗ[ℝ] ℂ))
+  toAlternatingMap := detAlt f
   cont := by
-    change Continuous fun v : Fin k → E => Matrix.det (Matrix.of fun j i => f i (v j))
-    exact Continuous.matrix_det (continuous_matrix fun j i =>
-      (f i).continuous.comp (continuous_apply j))
+    have h : Continuous fun v : Fin k → E => Matrix.det (Matrix.of fun j i => f i (v j)) :=
+      Continuous.matrix_det (continuous_matrix fun j i =>
+        (f i).continuous.comp (continuous_apply j))
+    exact h.congr fun v => (detAlt_apply f v).symm
 
 theorem detForm_apply (f : Fin k → E →L[ℝ] ℂ) (v : Fin k → E) :
-    detForm f v = Matrix.det (Matrix.of fun j i => f i (v j)) := rfl
+    detForm f v = Matrix.det (Matrix.of fun j i => f i (v j)) := detAlt_apply f v
 
 /-- The pairing of two determinants is the determinant of all the functionals. -/
 theorem pair_detForm (e : Module.Basis (Fin (k + k)) ℝ E) (f g : Fin k → E →L[ℝ] ℂ) :
