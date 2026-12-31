@@ -159,6 +159,7 @@ noncomputable def detAlt (f : Fin k → E →L[ℝ] ℂ) : E [⋀^Fin k]→ₗ[�
     have hsmul : (fun c => f c (a • x)) = (a : ℂ) • fun c => f c x :=
       funext fun c => by rw [map_smul, Pi.smul_apply, Complex.real_smul, smul_eq_mul]
     simp only [h, hsmul, Matrix.det_updateRow_smul, Complex.real_smul]
+    rfl
   map_eq_zero_of_eq' := fun _ _ _ h hij =>
     Matrix.det_zero_of_row_eq hij (funext fun c => congrArg (f c) h)
 
