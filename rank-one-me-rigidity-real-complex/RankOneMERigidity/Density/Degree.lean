@@ -64,9 +64,7 @@ theorem normz_pull (𝓗 : Space V B) (F : V → V) (c : V → Form V k) (y : V)
 /-- A complex valued form, pulled back, is bounded by twice the norm of the minors. -/
 theorem norm_comp_le (A : V →L[ℝ] V) (w₀ : Form V k) :
     ‖w₀.compContinuousLinearMap A‖ ≤ 2 * minorNorm k A * ‖w₀‖ := by
-  have hm : 0 ≤ minorNorm k A := by
-    unfold minorNorm
-    exact norm_nonneg _
+  have hm : 0 ≤ minorNorm k A := minorNorm_nonneg k A
   have h : ∀ φ : ℂ →L[ℝ] ℝ, (∀ z : ℂ, ‖(φ z : ℝ)‖ ≤ ‖z‖) → ∀ x : Fin k → V,
       ‖(φ (w₀ fun i => A (x i)) : ℝ)‖ ≤ minorNorm k A * ‖w₀‖ * ∏ i, ‖x i‖ := by
     intro φ hφ x
@@ -363,16 +361,17 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
       TestForm 𝓗 Γ c → MemLp (T f c) 2 ρ := by
     intro f c hf ⟨C, hC⟩ hc
     have h1 : MemLp (fun p : Ω × V => normz 𝓗 c (F p.1 p.2)) 2 ρ := by
-      rw [memLp_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top
+      have hsm : AEStronglyMeasurable (fun p : Ω × V => normz 𝓗 c (F p.1 p.2)) ρ :=
         ((continuous_normz 𝓗 hc.smooth.continuous).stronglyMeasurable
-          |>.comp_measurable hFm).aestronglyMeasurable]
+          |>.comp_measurable hFm).aestronglyMeasurable
+      rw [memLp_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hsm]
       have h2 : (2 : ℝ≥0∞).toReal = ((2 : ℕ) : ℝ) := by norm_num
       simp only [h2, ENNReal.rpow_natCast]
       exact (half c hc).lt_top
     refine h1.of_le_mul (c := C * (2 * Λ)) (Tm f c hf hc.smooth.continuous).aestronglyMeasurable
       (ae_of_all _ fun p => ?_)
     have hC0 : 0 ≤ C := (abs_nonneg _).trans (hC p.1)
-    have hΛ0 : 0 ≤ Λ := (norm_nonneg _).trans (hΛ p.1 p.2)
+    have hΛ0 : 0 ≤ Λ := (minorNorm_nonneg _ _).trans (hΛ p.1 p.2)
     simp only [hT, normz_pull, norm_smul, Real.norm_eq_abs]
     rw [mul_assoc]
     refine mul_le_mul (hC p.1) ((norm_comp_le _ _).trans ?_) (norm_nonneg _) hC0
@@ -435,29 +434,17 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
     rw [← hρ1, ← hρ2] at h1
     change ∫ p, Φ p ∂ρ = 0
     rw [h1.1]
-    letI actP : MulAction Γ (Ω × V) :=
-      { smul := fun g p => (inSide (!i) g • p.1, p.2)
-        one_smul := fun p => by
-          change (inSide (!i) (1 : Γ) • p.1, p.2) = p
-          rw [map_one, one_smul]
-        mul_smul := fun g g' p => by
-          change (inSide (!i) (g * g') • p.1, p.2) =
-            (inSide (!i) g • inSide (!i) g' • p.1, p.2)
-          rw [map_mul, mul_smul] }
-    have hQ : ∀ g : Γ, MeasurePreserving (fun p : Ω × V => g • p)
-        (μ.prod (𝓗.vol.restrict D)) (μ.prod (𝓗.vol.restrict D)) := fun g =>
-      (hms (inSide (!i) g)).prod (MeasurePreserving.id (𝓗.vol.restrict D))
-    haveI : MeasurableConstSMul Γ (Ω × V) := ⟨fun g => (hQ g).measurable⟩
-    haveI : SMulInvariantMeasure Γ (Ω × V) (μ.prod (𝓗.vol.restrict D)) :=
-      ⟨fun g s hs => (hQ g).measure_preimage hs.nullMeasurableSet⟩
-    have W : IsFundamentalDomain Γ (X i ×ˢ (Set.univ : Set V)) (μ.prod (𝓗.vol.restrict D)) := by
-      refine isFundamentalDomain_of_existsUnique ((hXm _).prod MeasurableSet.univ) ?_
-      have h2 : ∀ᵐ w₀ ∂μ, ∃! g : Γ, inSide (!i) g • w₀ ∈ X i := by
-        refine existsUnique_inSide (i := !i) ?_
-        simpa only [Bool.not_not] using hX i
-      filter_upwards [Measure.quasiMeasurePreserving_fst.ae h2] with p hp
-      refine (existsUnique_congr fun g => ?_).1 hp
-      exact ⟨fun h => ⟨h, Set.mem_univ _⟩, fun h => h.1⟩
+    letI actΩ' : MulAction Γ Ω := MulAction.compHom Ω (inSide (Γ := Γ) (!i))
+    haveI : MeasurableConstSMul Γ Ω := ⟨fun g => hmsm (inSide (!i) g)⟩
+    haveI : SMulInvariantMeasure Γ Ω μ :=
+      ⟨fun g s hs => (hms (inSide (!i) g)).measure_preimage hs.nullMeasurableSet⟩
+    have W : IsFundamentalDomain Γ (X i) μ := by
+      refine isFundamentalDomain_of_existsUnique (hXm _) (existsUnique_inSide (i := !i) ?_)
+      simpa only [Bool.not_not] using hX i
+    have hi : ∀ g : Γ, Integrable (fun p : Ω × V => Φ (inSide (!i) g • p.1, p.2))
+        (μ.prod (𝓗.vol.restrict D)) := fun g =>
+      ((hms (inSide (!i) g)).prod
+        (MeasurePreserving.id (𝓗.vol.restrict D))).integrable_comp_of_integrable hΦD
     set ν₁ : Measure (Ω × V) := (μ.prod 𝓗.vol).restrict (X i ×ˢ D) with hν₁
     have hν : (μ.prod (𝓗.vol.restrict D)).restrict (X i ×ˢ Set.univ) = ν₁ := by
       rw [hν₁, ← Measure.prod_restrict, ← Measure.prod_restrict, Measure.restrict_univ]
@@ -467,11 +454,14 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
     set t : Γ → Ω × V → ℂ := fun g p => (f (inSide (!i) g • p.1) : ℂ) *
       (f' (inSide (!i) g • p.1) : ℂ) * ((J p : ℂ) * w (g • F p.1 p.2)) with ht
     have h3 : ∫ p, Φ p ∂μ.prod (𝓗.vol.restrict D) = ∑' g : Γ, ∫ p, t g p ∂ν₁ := by
-      rw [W.integral_eq_tsum' Φ hΦD]
-      refine ((Equiv.inv Γ).tsum_eq fun g => ∫ p, Φ (g • p)
-        ∂(μ.prod (𝓗.vol.restrict D)).restrict (X i ×ˢ Set.univ)).trans ?_
+      rw [integral_prod _ hΦD, W.integral_eq_tsum' _ hΦD.integral_prod_left]
+      refine ((Equiv.inv Γ).tsum_eq fun g => ∫ x in X i, ∫ y, Φ (inSide (!i) g • x, y)
+        ∂𝓗.vol.restrict D ∂μ).trans ?_
       refine tsum_congr fun g => ?_
-      rw [hν]
+      have h4 := (hi g).restrict (s := X i ×ˢ (Set.univ : Set V))
+      rw [← hν]
+      rw [← Measure.prod_restrict, Measure.restrict_univ] at h4 ⊢
+      rw [← integral_prod _ h4]
       refine integral_congr_ae (ae_restrict_of_ae ?_)
       refine Measure.quasiMeasurePreserving_fst.ae ((hFj g).and (hJj g)) |>.mono fun p h => ?_
       change Φ (inSide (!i) g • p.1, p.2) = t g p
@@ -585,7 +575,7 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
         exact ENNReal.mul_ne_top hKt (measure_ne_top _ _)
       · refine le_trans (ENNReal.tsum_le_tsum fun g => ?_) (hsum (p.1, F p.1 p.2))
         rw [htq, enorm_mul]
-        refine mul_le_of_le_one_left (zero_le _) ?_
+        refine mul_le_of_le_one_left zero_le ?_
         rw [← ofReal_norm, ENNReal.ofReal_le_one, Complex.norm_real]
         exact hJ _ _
     rw [h3, ← integral_tsum tm tsum_fin, ← hqF]
@@ -739,49 +729,34 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
       rfl
     have TTs : ∀ s t, P (T (f s) (c s)) (T (f' t) (c' t)) = 0 := fun s t =>
       TT _ _ _ _ (h1 s) (h1' t) (h2 s) (h2' t) (h3 s) (h3' t) (h4 s) (h4' t)
-    have left : ∀ y, MemLp y 2 ρ → (∀ s, P (T (f s) (c s)) y = 0) →
-        P (fun p => ∑ s, T (f s) (c s) p) y = 0 := by
-      intro y hy h
-      simp only [hPdef, pair, ContinuousAlternatingMap.sum_apply] at h ⊢
-      have h' : ∀ p, (∑ σ : Equiv.Perm (Fin ((m + 1) + (m + 1))), ((Equiv.Perm.sign σ : ℤ) : ℂ) *
-          ((∑ s, T (f s) (c s) p fun i => e (σ (Fin.castAdd (m + 1) i))) *
-            y p fun i => e (σ (Fin.natAdd (m + 1) i)))) =
-          ∑ s, pair e (T (f s) (c s) p) (y p) := by
+    have left : ∀ (n : ℕ) (x : Fin n → Ω × V → Form V (m + 1)), (∀ s, MemLp (x s) 2 ρ) →
+        ∀ y, MemLp y 2 ρ → (∀ s, P (x s) y = 0) → P (fun p => ∑ s, x s p) y = 0 := by
+      intro n x hx y hy h
+      have h' : ∀ p, pair e (∑ s, x s p) (y p) = ∑ s, pair e (x s p) (y p) := by
         intro p
         unfold pair
+        simp only [ContinuousAlternatingMap.sum_apply]
         rw [sum_comm]
         refine sum_congr rfl fun σ _ => ?_
         rw [sum_mul, mul_sum]
-      rw [integral_congr_ae (ae_of_all _ h'), integral_finsetSum _ fun s _ => PI _ _ (tl s) hy]
+      simp only [hPdef] at h ⊢
+      rw [integral_congr_ae (ae_of_all _ h'), integral_finsetSum _ fun s _ => PI _ _ (hx s) hy]
       exact sum_eq_zero fun s _ => h s
-    have PTE : P (fun p => ∑ s, T (f s) (c s) p) E' = 0 := left _ hE' TE
-    have PTT : P (fun p => ∑ s, T (f s) (c s) p) (fun p => ∑ t, T (f' t) (c' t) p) = 0 := by
-      refine left _ hS' fun s => ?_
+    set S₁ : Ω × V → Form V (m + 1) := fun p => ∑ t, T (f t) (c t) p with hS₁
+    set S₂ : Ω × V → Form V (m + 1) := fun p => ∑ t, T (f' t) (c' t) p with hS₂
+    have PTE : P S₁ E' = 0 := left _ _ tl _ hE' TE
+    have PTT : P S₁ S₂ = 0 := by
+      refine left _ _ tl _ hS' fun s => ?_
       rw [swap]
-      have h7 : P (fun p => ∑ t, T (f' t) (c' t) p) (T (f s) (c s)) = 0 := by
-        have h8 : ∀ t, P (T (f' t) (c' t)) (T (f s) (c s)) = 0 := fun t => by
-          rw [swap, TTs, mul_zero]
-        simp only [hPdef, pair, ContinuousAlternatingMap.sum_apply] at h8 ⊢
-        have h' : ∀ p, (∑ σ : Equiv.Perm (Fin ((m + 1) + (m + 1))),
-            ((Equiv.Perm.sign σ : ℤ) : ℂ) *
-            ((∑ t, T (f' t) (c' t) p fun i => e (σ (Fin.castAdd (m + 1) i))) *
-              T (f s) (c s) p fun i => e (σ (Fin.natAdd (m + 1) i)))) =
-            ∑ t, pair e (T (f' t) (c' t) p) (T (f s) (c s) p) := by
-          intro p
-          unfold pair
-          rw [sum_comm]
-          refine sum_congr rfl fun σ _ => ?_
-          rw [sum_mul, mul_sum]
-        rw [integral_congr_ae (ae_of_all _ h'),
-          integral_finsetSum _ fun t _ => PI _ _ (tl' t) (tl s)]
-        exact sum_eq_zero fun t _ => h8 t
-      rw [h7, mul_zero]
-    have PET : P E (fun p => ∑ t, T (f' t) (c' t) p) = 0 := by
+      refine mul_eq_zero_of_right _ (left _ _ tl' _ (tl s) fun t => ?_)
+      rw [swap, TTs, mul_zero]
+    have PET : P E S₂ = 0 := by
       rw [swap]
-      refine mul_eq_zero_of_right _ (left _ hE fun t => ?_)
+      refine mul_eq_zero_of_right _ (left _ _ tl' _ hE fun t => ?_)
       rw [swap, ET, mul_zero]
-    rw [(padd _ _ _ hS hE (hS'.add hE')).1, (padd _ _ _ hS' hE' hS).2,
-      (padd _ _ _ hS' hE' hE).2, PTT, PTE, PET, EE]
+    have hY : MemLp (fun p => S₂ p + E' p) 2 ρ := hS'.add hE'
+    rw [(padd S₁ E (fun p => S₂ p + E' p) hS hE hY).1, (padd S₂ E' S₁ hS' hE' hS).2,
+      (padd S₂ E' E hS' hE' hE).2, PTT, PTE, PET, EE]
     simp
   -- so `u` and `v` pair to zero
   have est : ∀ x y : Ω × V → Form V (m + 1), MemLp x 2 ρ → MemLp y 2 ρ →
@@ -852,7 +827,8 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
     exact W.measure_ne_zero (NeZero.ne μ)
   rw [h1] at Puv
   refine hab ((mul_eq_zero.1 Puv).resolve_left ?_)
-  rw [Complex.ofReal_ne_zero, measureReal_restrict_apply_univ]
+  refine Complex.ofReal_ne_zero.2 ?_
+  rw [measureReal_restrict_apply_univ]
   exact ENNReal.toReal_ne_zero.2 ⟨h2, hXf _⟩
 
 end RankOneMERigidity.Lib.Forms
