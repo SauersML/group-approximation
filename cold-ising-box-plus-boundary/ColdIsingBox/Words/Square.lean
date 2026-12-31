@@ -103,7 +103,8 @@ theorem exists_bdry_above {V : Finset (Site (D + 1))} {x : Site (D + 1)} (hx : x
 theorem self_mem_near (hD : 1 ≤ D) (b : Bond (D + 1)) : b ∈ near b := by
   have : Nontrivial (Fin (D + 1)) := Fin.nontrivial_iff_two_le.2 (by omega)
   obtain ⟨j, hj⟩ := exists_ne b.2
-  exact mem_near.2 ⟨b.1, b.2, j, hj.symm, Contours.mem_square.2 (Or.inl rfl), Contours.mem_square.2 (Or.inl rfl)⟩
+  exact mem_near.2
+    ⟨b.1, b.2, j, hj.symm, Contours.mem_square.2 (Or.inl rfl), Contours.mem_square.2 (Or.inl rfl)⟩
 
 /-- The pull of the cells `Z` on the cell `v`, each with a factor that decays with the distance
 `far` of the cell from the outside. -/
@@ -329,7 +330,8 @@ theorem massOf_stair_logRho {L i H : ℕ} (hH : 1 ≤ H) {β : ℝ} (hβ : 72 �
           Real.exp (logRho (boxStair L i) β (base 1 L 0) Q' H U) * Real.exp t := by
   obtain ⟨t, ht, e⟩ := massOf_stair_stepWeight (L := L) (i := i) (H := H) hH hβ U
   refine ⟨t, ht, ?_⟩
-  rw [e, stepWeight_eq_mul_exp (Q' := Q'), mul_assoc (InterfaceWeight.scale _ _ _)]
+  rw [e, stepWeight_eq_mul_exp (Q := base 1 L 0) (Q' := Q')]
+  ring
 
 end Rho
 

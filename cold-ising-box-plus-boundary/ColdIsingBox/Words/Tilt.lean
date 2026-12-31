@@ -302,8 +302,8 @@ theorem sum_weight_fast_le {τ : ℕ} (S : Finset (List (Bool ⊕ A))) (hS : ∀
         have := mul_le_mul (show 2 * K.P ≤ 1 by linarith) c2 (Real.cosh_pos 1).le zero_le_one
         linarith
       refine a.trans ?_
-      have q := Real.quadratic_le_exp_of_nonneg (show (0 : ℝ) ≤ 0.44 by norm_num)
-      norm_num at q ⊢
+      have q := Real.sum_le_exp_of_nonneg (show (0 : ℝ) ≤ 0.44 by norm_num) 4
+      norm_num [Finset.sum_range_succ, Nat.factorial] at q ⊢
       linarith
     have t0 : (0 : ℝ) ≤ τ := Nat.cast_nonneg _
     have := mul_le_mul_of_nonneg_right lg t0
@@ -395,7 +395,7 @@ theorem sum_weight_le_binomial {k m : ℕ} (hk : k ≤ 7 * m) (hm : m ≤ 7 * k)
   have key : Real.exp ((Real.log (2 * K.P * Real.cosh u) + 1 / 500) * τ - u * ((k : ℝ) - m)) =
       Real.exp (τ / 500) * K.P ^ τ * ((τ / k) ^ k * (τ / m) ^ m) := by
     have a : Real.exp (Real.log (2 * K.P * Real.cosh u) * τ) = K.P ^ τ * (2 * Real.cosh u) ^ τ := by
-      rw [mul_comm, Real.exp_nat_mul, Real.exp_log pos, ← mul_pow]
+      rw [mul_comm, Real.exp_natCast_mul, Real.exp_log pos, ← mul_pow]
       congr 1
       ring
     have b : (2 * Real.cosh u) ^ τ =
@@ -403,9 +403,9 @@ theorem sum_weight_le_binomial {k m : ℕ} (hk : k ≤ 7 * m) (hm : m ≤ 7 * k)
       have c : (2 * Real.cosh u) ^ τ = (2 * Real.cosh u) ^ k * (2 * Real.cosh u) ^ m := by
         rw [← pow_add]
       have d : (2 * Real.cosh u) ^ k = (τ / k) ^ k * Real.exp (k * u) := by
-        rw [Real.exp_nat_mul, ← mul_pow, ← ch]
+        rw [Real.exp_natCast_mul, ← mul_pow, ← ch]
       have e : (2 * Real.cosh u) ^ m = (τ / m) ^ m * Real.exp (m * -u) := by
-        rw [Real.exp_nat_mul, ← mul_pow, ← ch']
+        rw [Real.exp_natCast_mul, ← mul_pow, ← ch']
       have f : Real.exp (u * ((k : ℝ) - m)) = Real.exp (k * u) * Real.exp (m * -u) := by
         rw [← Real.exp_add]
         congr 1
