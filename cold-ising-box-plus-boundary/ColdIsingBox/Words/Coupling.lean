@@ -39,8 +39,8 @@ theorem sq_mean_sub_le (X Y : Finset Ω) (g : Ω → ℝ) (k : Ω → Ω → ℝ
   rw [← hm, ← hm']
   have hpt : ∀ x y, (m - m') ^ 2 ≤ 3 * ((g x - m) ^ 2 + (g x - g y) ^ 2 + (g y - m') ^ 2) := by
     intro x y
-    nlinarith [sq_nonneg (g x - m + (g x - g y)), sq_nonneg (g x - m - (g y - m')),
-      sq_nonneg (g x - g y + (g y - m'))]
+    nlinarith [sq_nonneg (g x - m + (g x - g y)), sq_nonneg (g x - m + (g y - m')),
+      sq_nonneg (g x - g y - (g y - m'))]
   have h : (m - m') ^ 2 ≤
       ∑ x ∈ X, ∑ y ∈ Y, k x y * (3 * ((g x - m) ^ 2 + (g x - g y) ^ 2 + (g y - m') ^ 2)) := by
     calc (m - m') ^ 2 = ∑ x ∈ X, ∑ y ∈ Y, k x y * (m - m') ^ 2 := by

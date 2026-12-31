@@ -101,7 +101,7 @@ theorem variance_le_quietWords (c : Fin n → L) (D : L → Prop) [DecidablePred
     · rw [if_neg h, if_neg fun c ↦ h ((e σ).2 c)]
   have h := variance_le_quiet (S := S) (l := l) hD fun σ ↦ f (c ∘ σ)
   rw [hmean, hsum fun w ↦ (f w - (∑ v ∈ O, f v) / O.card) ^ 2,
-    sum_congr rfl fun p _ ↦ hmove (swap p.1 p.2), ← mul_sum, mul_left_comm] at h
+    sum_congr rfl fun (p : Fin n × Fin n) _ ↦ hmove (swap p.1 p.2), ← mul_sum, mul_left_comm] at h
   exact le_of_mul_le_mul_left h hNpos
 
 end ColdIsing.Words
