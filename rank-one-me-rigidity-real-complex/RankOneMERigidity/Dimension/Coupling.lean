@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import RankOneMERigidity.Dimension.Crossed
+public import RankOneMERigidity.Dimension.Vertex
 public import Mathlib.MeasureTheory.Group.FundamentalDomain
 
 /-!
@@ -46,8 +47,9 @@ def Inv (_H : Type) (Ω : Type) : Type := Ω
 
 instance instMeasurableSpaceInv : MeasurableSpace (Inv H Ω) := invariantSets H Ω
 
-theorem measurableSet_inv {E : Set (Inv H Ω)} :
-    MeasurableSet E ↔ @MeasurableSet Ω m0 E ∧ ∀ h : H, (fun w : Ω => h • w) ⁻¹' (E : Set Ω) = E :=
+theorem measurableSet_inv {E : Set Ω} :
+    @MeasurableSet (Inv H Ω) instMeasurableSpaceInv E ↔
+      @MeasurableSet Ω m0 E ∧ ∀ h : H, (fun w : Ω => h • w) ⁻¹' E = E :=
   measurableSet_invariantSets
 
 instance : MulAction G (Inv H Ω) := inferInstanceAs (MulAction G Ω)
@@ -87,7 +89,7 @@ theorem smulInvariant_nu [Countable H] (μ : Measure Ω)
   refine ⟨fun g E hE => ?_⟩
   haveI : MeasurableConstSMul H Ω := ⟨fun h => (hH h).measurable⟩
   haveI : SMulInvariantMeasure H Ω μ := ⟨fun h s hs => (hH h).measure_preimage hs.nullMeasurableSet⟩
-  have hFD : IsFundamentalDomain H Y μ := IsFundamentalDomain.mk' hYm.nullMeasurableSet hY
+  have hFD : IsFundamentalDomain H Y μ := isFundamentalDomain_of_ae μ hYm hY
   have hgY : IsFundamentalDomain H (g • Y) μ := by
     have h := hFD.preimage_of_equiv (ν := μ) (f := fun w : Ω => g⁻¹ • w)
       (hG g⁻¹).quasiMeasurePreserving (e := id) Function.bijective_id fun h w => smul_comm _ _ _
@@ -101,7 +103,8 @@ theorem smulInvariant_nu [Countable H] (μ : Measure Ω)
     have e : (fun w : Ω => g • w) ⁻¹' ((E : Set Ω) ∩ g • Y) =
         (fun w : Ω => g • w) ⁻¹' (E : Set Ω) ∩ Y := by
       ext w
-      simp [Set.smul_mem_smul_set_iff]
+      change g • w ∈ (E : Set Ω) ∧ g • w ∈ g • Y ↔ g • w ∈ (E : Set Ω) ∧ w ∈ Y
+      rw [Set.smul_mem_smul_set_iff]
     rw [← e]
     exact (hG g).measure_preimage (hE'.1.inter (by
       rw [← Set.preimage_smul_inv]

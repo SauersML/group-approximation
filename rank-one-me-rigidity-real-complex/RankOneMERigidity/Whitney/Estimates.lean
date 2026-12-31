@@ -192,12 +192,12 @@ theorem exists_cones_bound {m : ℕ} (x : Fin m → Γ) (n : ℕ) {D : Set E} (h
   have h2 : ∀ w ∈ B, ‖pullG (fun w : E => g • w) a (n + m) w‖ ≤ M * d₁ ^ (n + m) := by
     intro w hw
     refine (F.norm_le_nz _ _ _).trans (mul_le_mul ((F.norm_nz_pull_le g a _ w).trans (hM w hw))
-      (pow_le_pow_left₀ (norm_nonneg _) ((hc₁ w hw).trans (le_max_left _ _)) _)
+      (pow_le_pow_left₀ (norm_nonneg _) ((hc₁ w hw).trans (le_max_left c₁ 0)) _)
       (pow_nonneg (norm_nonneg _) _) ((norm_nonneg _).trans (hM w hw)))
   have h3 : ‖Q n z‖ ≤ C * (M * d₁ ^ (n + m)) :=
     h _ (smooth_pullG (c.smooth g) ha) _ h2 z hz
   refine h1.trans ((F.norm_nz_le Q n z).trans ?_)
-  refine (mul_le_mul h3 (pow_le_pow_left₀ (norm_nonneg _) ((hc₂ z hz).trans (le_max_left _ _)) n)
+  refine (mul_le_mul h3 (pow_le_pow_left₀ (norm_nonneg _) ((hc₂ z hz).trans (le_max_left c₂ 0)) n)
     (pow_nonneg (norm_nonneg _) _) ((norm_nonneg _).trans h3)).trans_eq ?_
   ring
 
