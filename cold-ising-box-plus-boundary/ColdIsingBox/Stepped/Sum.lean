@@ -8,6 +8,7 @@ public import Mathlib
 public import ColdIsingBox.Stepped.Rare
 public import ColdIsingBox.Stepped.Law
 public import ColdIsingBox.Stepped.Tall
+public import ColdIsingBox.Ising.FlatInterface
 
 /-!
 # The flat part is typical under the true law
@@ -133,7 +134,7 @@ theorem true_mass_near (hk : 2 ≤ k) (hD : StepData g Q H) (hβ : 24 * ((k + 1 
     have hH' : (384 : ℝ) ≤ H := by exact_mod_cast hH
     have hc : 4 * ((k + 1 : ℕ) : ℝ) * (cylinder Q H H).card ≤ (H : ℝ) ^ 2 := by
       have h₁ : 4 * (k + 1) * (cylinder Q H H).card ≤ H ^ 2 := by
-        have h₂ := Nat.mul_le_mul_left (4 * (k + 1)) (ColdIsing.TrueLaw.card_cylinder_le Q H H)
+        have h₂ := Nat.mul_le_mul_left (4 * (k + 1)) (ColdIsing.Flat.card_cylinder_le Q H H)
         have e : 4 * (k + 1) * ((H + H) * Q.card) = (8 * (k + 1) * Q.card) * H := by ring
         rw [sq]
         exact (h₂.trans_eq e).trans (Nat.mul_le_mul_right _ hQ)
