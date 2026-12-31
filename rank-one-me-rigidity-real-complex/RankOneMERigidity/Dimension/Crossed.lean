@@ -130,7 +130,7 @@ theorem phi_comm (a b : Mono Y G) : phi μ (a * b) = phi μ (b * a) := by
     rw [if_pos e, if_pos (h.1 e)]
     have hb : b.g = a.g⁻¹ := eq_inv_of_mul_eq_one_right e
     change ∫ y, a.fn.f y * b.fn.f (a.g⁻¹ • y) ∂μ = ∫ y, b.fn.f y * a.fn.f (b.g⁻¹ • y) ∂μ
-    rw [← integral_smul_eq_self (μ := μ) (fun y => b.fn.f y * a.fn.f (b.g⁻¹ • y)) a.g⁻¹]
+    rw [← integral_smul_eq_self (μ := μ) (fun y => b.fn.f y * a.fn.f (b.g⁻¹ • y)) (g := a.g⁻¹)]
     refine integral_congr_ae (ae_of_all _ fun y => ?_)
     dsimp only
     rw [hb, inv_inv, smul_inv_smul, mul_comm]
@@ -145,7 +145,7 @@ theorem phi_star_mul (a b : Mono Y G) :
     ∫ y, conj (a.fn.f (a.g • y)) * b.fn.f ((a.g⁻¹)⁻¹ • y) ∂μ else 0) = _
   by_cases e : a.g = b.g
   · rw [if_pos e, if_pos (by rw [e, inv_mul_cancel])]
-    rw [← integral_smul_eq_self (μ := μ) (fun y => conj (a.fn.f y) * b.fn.f y) a.g]
+    rw [← integral_smul_eq_self (μ := μ) (fun y => conj (a.fn.f y) * b.fn.f y) (g := a.g)]
     simp only [inv_inv]
   · rw [if_neg e, if_neg (mt inv_mul_eq_one.1 e)]
 
@@ -209,6 +209,7 @@ theorem form_phi (s : Finset (Mono Y G)) (c : Mono Y G → ℂ) :
   refine sum_congr rfl fun h _ => sum_congr rfl fun a ha => ?_
   rw [sum_filter]
   refine sum_congr rfl fun b _ => ?_
+  dsimp only
   rw [phi_star_mul]
   have hah : a.g = h := (mem_filter.1 ha).2
   by_cases hb : b.g = h
@@ -269,7 +270,7 @@ theorem exists_crossed :
           (∑ b ∈ s.filter (fun b => x * b = b'), c b) =
             ∑ b ∈ s, c b * phi μ (star a' * (x * b)) := by
         intro a'
-        rw [← push]
+        rw [← push fun y => phi μ (star a' * y)]
         exact sum_congr rfl fun b' _ => mul_comm _ _
       symm
       simp only [mul_assoc, ← mul_sum]
@@ -315,7 +316,7 @@ theorem exists_crossed :
     simp only [h3]
   rw [e, form_phi, Complex.ofReal_re, Complex.ofReal_re, mul_sum]
   refine sum_le_sum fun h _ => ?_
-  rw [← integral_smul_eq_self (μ := μ) (fun y => ‖part s c h y‖ ^ 2) x.g⁻¹, ← integral_const_mul]
+  rw [← integral_smul_eq_self (μ := μ) (fun y => ‖part s c h y‖ ^ 2) (g := x.g⁻¹), ← integral_const_mul]
   have hi : Integrable (fun y => ‖part s c h (x.g⁻¹ • y)‖ ^ 2) μ :=
     (measurePreserving_smul x.g⁻¹ μ).integrable_comp_of_integrable (integrable_part μ s c h)
   refine integral_mono_of_nonneg (ae_of_all _ fun y => sq_nonneg _) (hi.const_mul _)

@@ -69,6 +69,7 @@ theorem bd_cone_zero (v : S) (z : Ch S 0) : bd 0 (cone v 0 z) = z := by
     rw [← smul_single_one x r, map_smul, map_smul, cone_single, bd_single]
     congr 1
     rw [Fin.sum_univ_one, Fin.val_zero, pow_zero, one_smul]
+    exact congrArg (single · (1 : ℝ)) (Subsingleton.elim _ _)
 
 /-- `∂ (v * z) = z - v * ∂ z`. -/
 theorem bd_cone (v : S) {j : ℕ} (z : Ch S (j + 1)) :

@@ -145,7 +145,6 @@ theorem eq_zero_of_approx_inverse {j k l j' k' l' : Type} [Fintype j] [Fintype k
   have h6 : Q * (A n * B n - (e + δ₀ * U n + W n * δ₁)) * (-R) = Q - Q * (A n * B n) * R := by
     rw [Matrix.mul_neg, Matrix.mul_sub, Matrix.sub_mul, h2, neg_sub]
   rw [h6, h5]
-  simp only [Matrix.mul_neg, Matrix.neg_mul]
   abel
 
 end RankOneMERigidity.Lib.Dim

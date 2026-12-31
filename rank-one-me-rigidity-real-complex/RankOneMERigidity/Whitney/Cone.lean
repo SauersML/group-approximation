@@ -36,9 +36,9 @@ noncomputable def cone0 {q : ℕ} (a : Field E (q + 1)) : Field E q :=
 theorem contDiff_integrand {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff ℝ ∞ a) :
     ContDiff ℝ ∞ fun p : E × ℝ => p.2 ^ q • (a (p.2 • p.1)).curryLeft p.1 := by
   have h1 : ContDiff ℝ ∞ fun p : E × ℝ => a (p.2 • p.1) := ha.comp (contDiff_snd.smul contDiff_fst)
-  have h2 : ContDiff ℝ ∞ fun p : E × ℝ =>
-      curryLeftLI (𝕜 := ℝ) (E := E) (F := ℂ) (n := q) (a (p.2 • p.1)) p.1 :=
-    ((curryLeftLI (𝕜 := ℝ) (E := E) (F := ℂ) (n := q)).contDiff.comp h1).clm_apply contDiff_fst
+  have h3 := ((curryLeftLI (𝕜 := ℝ) (E := E) (F := ℂ) (n := q)).toContinuousLinearMap.contDiff
+    (n := ∞)).comp h1
+  have h2 := h3.clm_apply (contDiff_fst (𝕜 := ℝ) (E := E) (F := ℝ) (n := ∞))
   exact (contDiff_snd.pow q).smul h2
 
 theorem contDiff_cone0 {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff ℝ ∞ a) :
@@ -86,9 +86,8 @@ theorem hasFDerivAt_cone0_apply {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff �
     have h5 := (h4.clm_apply (hasFDerivAt_id z)).const_smul (t ^ q)
     have h6 : (fun y => f y t) = fun y => t ^ q • L (a (t • y)) (id y) := rfl
     refine (DFunLike.congr_fun h5.fderiv u).trans ?_
-    change t ^ q • (_ + _) = _
-    rw [add_comm]
-    rfl
+    refine congrArg (t ^ q • ·) ?_
+    exact add_comm (a (t • z) (Fin.cons u w)) (fderiv ℝ a (t • z) (t • u) (Fin.cons z w))
   rw [h1, h2.fderiv]
   have hc : Continuous fun t : ℝ => fderiv ℝ (fun y => f y t) z := by
     have : ContDiff ℝ ∞ fun t : ℝ => fderiv ℝ (fun y => f y t) z := by
