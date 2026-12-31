@@ -186,7 +186,7 @@ lemma exists_reg_bound : ∃ C : ℝ, 0 < C ∧ ∃ j₀ : ℕ, ∀ j ≥ j₀,
       intro k
       refine (h1 (j + k) (le_trans hj (Nat.le_add_right _ _)) Ω P ω h (xc q)).trans
         (ENNReal.ofReal_le_ofReal ?_)
-      rw [← hA, mul_assoc, ← Real.exp_add]
+      rw [mul_assoc, ← Real.exp_add]
       refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) A0.le
       have := sc_sq_add j k
       rw [← ht] at this
