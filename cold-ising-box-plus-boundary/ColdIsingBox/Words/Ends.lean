@@ -459,9 +459,10 @@ theorem apply_of_mem_fibre {q : S → Fin n} {σ : Perm (Fin n)} (h : σ ∈ fib
 /-- One exchange is at most the sum over all of them. -/
 theorem move_le_sum_swaps (f : Perm (Fin n) → ℝ) (F : Finset (Perm (Fin n))) (i j : Fin n) :
     move f F (swap i j) ≤ ∑ p : Fin n × Fin n, move f F (swap p.1 p.2) := by
-  have h : ∀ p ∈ (univ : Finset (Fin n × Fin n)), 0 ≤ move f F (swap p.1 p.2) :=
-    fun p _ ↦ move_nonneg f F _
-  exact single_le_sum h (mem_univ (i, j))
+  have key : ∀ g : Fin n → Fin n → ℝ, (∀ a b, 0 ≤ g a b) →
+      g i j ≤ ∑ p : Fin n × Fin n, g p.1 p.2 := fun g hg ↦
+    single_le_sum (f := fun p : Fin n × Fin n ↦ g p.1 p.2) (fun p _ ↦ hg _ _) (mem_univ (i, j))
+  exact key (fun a b ↦ move f F (swap a b)) fun a b ↦ move_nonneg f F _
 
 set_option maxHeartbeats 1000000 in
 /-- The variance inside a fibre: only signs move. -/
