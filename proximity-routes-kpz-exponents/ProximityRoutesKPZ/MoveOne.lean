@@ -76,8 +76,9 @@ lemma ae_reg : ∀ᵐ c ∂P0, ∀ q, ∃ j, Reg (Law.glue c) j q := by
     rwa [ENNReal.ofReal_zero] at this
   refine ae_iff.2 (nonpos_iff_eq_zero.1 (ge_of_tendsto t ?_))
   refine eventually_atTop.2 ⟨j₂, fun j hj => ?_⟩
-  refine le_trans (measure_mono fun c hc r => hc ⟨j, r⟩) (hreg j hj Contents P0 Law.glue
-    isPoisson0 q)
+  have sub : {c : Contents | ¬ ∃ j, Reg (Law.glue c) j q}
+      ⊆ {c : Contents | ¬ Reg (Law.glue c) j q} := fun c hc r => hc ⟨j, r⟩
+  exact (measure_mono sub).trans (hreg j hj Contents P0 Law.glue isPoisson0 q)
 
 lemma ae_typical (hE : IsNetworkRule E) (valid : Valid ⟨E, ∅, (N : ℝ), μ, K⟩) :
     ∀ᵐ c ∂P0, Typical E N μ K c := by
@@ -154,13 +155,13 @@ lemma map_moved (hE : IsNetworkRule E) (hv : Valid (mapOf E N μ K ∅)) {S : So
   have mm := measurable_moved E N μ K S hE hv s1 s2
   refine Measure.eq_infinitePi _ fun s A hA => ?_
   have Pm : MeasurableSet (Set.pi (s : Set (ℤ × ℤ)) A) :=
-    MeasurableSet.pi s.countable_toSet fun i _ => hA i
+    MeasurableSet.pi s.countable_toSet fun i hi => hA i hi
   have := law_moved E N μ K S hE hv s1 s2 (fun _ => nu) s (fun _ _ => ⟨rfl, rfl⟩)
     (Set.pi (s : Set (ℤ × ℤ)) A) Pm
     (fun y y' h => forall₂_congr fun i hi => by rw [h i hi])
   rw [Measure.map_apply mm Pm]
   refine this.trans ?_
-  rw [P0, Measure.infinitePi_pi _ fun i _ => hA i]
+  rw [P0, Measure.infinitePi_pi _ hA]
 
 /-! ### Ties -/
 
@@ -294,7 +295,7 @@ lemma change_le : ∃ CR : ℝ, 0 < CR ∧ ∃ j₁ : ℕ, ∀ (E : Set ℂ → 
     ae_of_ae_map mm.aemeasurable (ml.symm ▸ typ)
   have typ1 : ∀ᵐ p ∂P0.prod P0, Typical E N μ K p.1 :=
     Measure.quasiMeasurePreserving_fst.ae typ
-  have tie1 := Measure.quasiMeasurePreserving_fst.ae (ν := P0) (μ := P0) tie
+  have tie1 := (Measure.quasiMeasurePreserving_fst (μ := P0) (ν := P0)).ae tie
   set U : Contents → ℝ := fun c => min (G E N μ K a c) (G E N μ K b c + t) with hU
   set V : Contents → ℝ := fun c => min (G E N μ K (a + 1) c) (G E N μ K b c + t) with hV
   have Um : Measurable U :=
@@ -576,15 +577,15 @@ lemma integral_change (hE : IsNetworkRule E) (valid : Valid ⟨E, ∅, (N : ℝ)
   have i4 : Integrable (fun c => D c ^ 2 / 2 - D' c ^ 2 / 2) P0 := i1.sub i2
   rw [integral_add i3 i4, integral_sub i1 i2, integral_const_mul, integral_div, integral_div,
     integral_step hE valid a, mul_zero, zero_add, sub_div]
-  congr 2
-  · congr 1
+  have e1 : ∫ c, D c ^ 2 ∂P0 = ∫ c, (F E N μ K c a - F E N μ K c b) ^ 2 ∂P0 := by
     refine integral_congr_ae ?_
     filter_upwards [typ] with c tc
     simp only [hD, G_eq valid tc.1]
-  · congr 1
+  have e2 : ∫ c, D' c ^ 2 ∂P0 = ∫ c, (F E N μ K c (a + 1) - F E N μ K c b) ^ 2 ∂P0 := by
     refine integral_congr_ae ?_
     filter_upwards [typ] with c tc
     simp only [hD', G_eq valid tc.1]
+  rw [e1, e2]
 
 /-! ### The exceptional case -/
 
@@ -606,7 +607,7 @@ lemma card_nbr_le (q : ℤ × ℤ) {r : ℝ} (r0 : 0 ≤ r) : ((nbr q r).card : 
     rwa [Nat.cast_mul, side, side] at this
   have up : (⌈r⌉ : ℝ) ≤ r + 1 := (Int.ceil_lt_add_one r).le
   have c0' : (0 : ℝ) ≤ ⌈r⌉ := by exact_mod_cast c0
-  rw [sq]
+  rw [pow_two]
   exact le'.trans (mul_le_mul (by linarith) (by linarith) (by linarith) (by linarith))
 
 end Explore
