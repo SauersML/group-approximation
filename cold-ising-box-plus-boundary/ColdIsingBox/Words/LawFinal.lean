@@ -314,8 +314,8 @@ theorem law_balance {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T)
     K.law n * K.birth a n = K.law (up n a) * ((n a : ℕ) + 1) := by
   have b := clipped_balance h ha
   unfold law
-  rw [exact_eq h hn, exact_eq h hu, div_mul_eq_mul_div, div_mul_eq_mul_div, mul_assoc, b,
-    ← mul_assoc]
+  rw [exact_eq h hn, exact_eq h hu]
+  linear_combination (K.P ^ K.T / ((K.T / 4).factorial : ℝ) / ∑ m, K.exact m) * b
 
 omit h in
 theorem lt_of_mem_typical (h : K.Good) {n : A → Fin (K.T + 1)} (hn : n ∈ K.typical) (a : A) :
@@ -548,9 +548,9 @@ theorem variance_law_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
           have le : ν n * K.birth a n * (Fh n - Fh (up n a)) ^ 2 ≤ P₂ n a := by
             rw [e, ← b]
             refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (νpos n).le (birth_nonneg h a n))
-            exact O2 n n _ (Fhb _).1 (Fhb _).2 |>.trans' (le_of_eq (by
-              have f1 : Fh n = F n := if_pos hn
-              rw [f1]))
+            have f1 : Fh n = F n := if_pos hn
+            rw [f1]
+            exact O2 n n _ (Fhb _).1 (Fhb _).2
           linarith
       · have hu : up n a ∉ G := by
           intro c
