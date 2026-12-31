@@ -458,7 +458,7 @@ noncomputable def V (K : Kinds A) (g : List (Bool ⊕ A) → ℝ) (n : A → Fin
 /-- The mean squared change of `g` when a defect of kind `a` of the words with the numbers `n` is
 replaced. -/
 noncomputable def E (K : Kinds A) (g : List (Bool ⊕ A) → ℝ) (a : A) (n : A → Fin (K.T + 1)) : ℝ :=
-  (∑ x ∈ K.words n, ∑ i ∈ places x (.inr a), (g x - g (K.repl i x)) ^ 2) / (K.words n).card
+  (∑ x ∈ K.words n, ∑ i ∈ letterPlaces x (.inr a), (g x - g (K.repl i x)) ^ 2) / (K.words n).card
 
 omit h in
 theorem V_nonneg (g : List (Bool ⊕ A) → ℝ) (n : A → Fin (K.T + 1)) : 0 ≤ K.V g n :=
@@ -480,13 +480,13 @@ theorem sq_F_sub_le (g : List (Bool ⊕ A) → ℝ) {n : A → Fin (K.T + 1)} {a
   have Ypos : (0 : ℝ) < Y.card := by exact_mod_cast card_words_pos h hn
   set c : ℝ := ((n a : ℕ) + 1) * X.card with hc
   have cpos : 0 < c := mul_pos (by positivity) Xpos
-  set P : List (Bool ⊕ A) → Finset ℕ := fun x ↦ places x (.inr a) with hP
+  set P : List (Bool ⊕ A) → Finset ℕ := fun x ↦ letterPlaces x (.inr a) with hP
   have mP : ∀ x, ∀ i ∈ P x, x[i]? = some (.inr a) := fun x i hi ↦ (mem_filter.1 hi).2
   have cP : ∀ x ∈ X, (P x).card = (n a : ℕ) + 1 := by
     intro x hx
     rw [hP]
     dsimp only
-    rw [card_places, (mem_words.1 hx).2.1]
+    rw [card_letterPlaces, (mem_words.1 hx).2.1]
     exact up_same ha
   have into : ∀ x ∈ X, ∀ i ∈ P x, K.repl i x ∈ Y := fun x hx i hi ↦
     repl_mem h ha hn hx (mP x i hi)

@@ -65,7 +65,7 @@ weight the product of the letters' `p`. The argument is one-dimensional, so it s
 **proved** (`Words/Shuffle.lean`) |
 | W2 quiet ends | the same for arrangements whose first and last `l_1` letters are signs | **proved** (`Words/Ends.lean`, `Words/Arrangements.lean`) |
 | W3 defect numbers | the birth and death chain on the numbers of defects has gap `>= 1/2` | **proved** (`Words/Defects.lean`, numbers cut at `N` for each kind) |
-| W4 words | combine W2 and W3: replace a block of size `9 l` by signs (Lemma 5 (c)) | open |
+| W4 words | combine W2 and W3 (Lemma 5 (b), (c)) | **proved** (`Words/Lemma.lean`) |
 | W5 true weight | factor `rho(S)` of the square, typical words, quiet ends for free (section 6) | open |
 
 P5 and P6 produce the letters and `rho`; they are needed before W1 to W5 say anything about the

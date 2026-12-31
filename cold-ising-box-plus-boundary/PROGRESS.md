@@ -33,6 +33,15 @@
   `Words.variance_le_quietWords`.
 * `Words/Coupling.lean`: `Words.sq_mean_sub_le`, two means compared through a coupling (the
   inequality for `F(D+a) - F(D)` in part (c) of Lemma 5).
+* `Words/LogFact.lean`, `Words/Law.lean`, `LawGap.lean`, `LawFinal.lean`: W4 (b),
+  `Words.Kinds.variance_law_le`, the law of the defect numbers. No Stirling and no smooth cut:
+  `clipFact` (clipped log factorial) replaces both.
+* `Words/Lists.lean`, `Moves.lean`, `Lemma.lean`: W4 (c) and Lemma 5 whole,
+  `Words.Kinds.variance_words_le` (constant `2000 T^8`, moves: adjacent exchanges and `repl`, the
+  replacement of one defect by signs; the paper's longer random block is not needed, since replacing
+  the defect alone already has bounded densities). Hypotheses: `Kinds.Good` (in particular
+  `sum p e^(30 w) <= 1/1000`, sizes `w <= l <= T/100`, quiet ends `l1 <= T/4`) and two smallness
+  conditions on the errors.
 * `Stepped/Contours.lean`: P3, `Stepped.sum_varOf_stair_le` (`escapes_stair` and the general
   `Bubbles.sum_varOf_interfaces_le`; nothing new about contours was needed).
 
@@ -51,12 +60,12 @@ State: see the last CI run of the branch for this folder.
 
 ## Next step
 The goal is the theorem with no hypothesis, for every `d >= 3`. Open, in the order to take them:
-1. W4 (Lemma 5 of the paper on surfaces). (a) is `variance_le_quietWords`. Left:
-   (b) the law `mu(D)` of the defect numbers, with `W(a)` estimated by Stirling, the smooth
-   cutoff, and `variance_le_of_defects`; (c) the coupling that replaces a block of `8|a|`
-   signs behind a random defect `a` by `8|a| + t_a` signs, to feed into `sq_mean_sub_le`.
-   Words have variable length `N = T - a_2 + #defects`; `quietWords` is for one `D`.
-2. W5 (section 6 of that paper).
+1. W5 (section 6 of the paper on surfaces): the weight `rho(S)` of the square, typical words,
+   quiet ends for free. It is stated for decorated curves, whose letters and weights are produced
+   by the interface law (P5); state it for an abstract `Kinds` plus a density `rho` of the words
+   with `|log rho|` bounded on typical words. `Kinds` wants a finite set `A` of defect kinds (all of
+   size at most `l`), `p` with `sum p e^(30 w) <= 1/1000`; the signs then have weight
+   `P = (1 - sum p)/2`.
 3. P5, P6: law and removal for the special group; flat versions in `Ising/InterfaceWeight.lean`,
    `GroupGas.lean`, `Removal.lean`, `Rearrange*.lean`, `Sweep*.lean`. `ClusterExpansion/` already
    has the polymer expansion needed.

@@ -512,7 +512,7 @@ theorem variance_words_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
     rw [← sum_div, sum_comm]
     refine div_le_div_of_nonneg_right (sum_le_sum fun x hx ↦ ?_) (Nat.cast_nonneg _)
     have disj : (↑(univ : Finset A) : Set A).PairwiseDisjoint fun a ↦
-        places x (.inr a : Bool ⊕ A) := by
+        letterPlaces x (.inr a : Bool ⊕ A) := by
       intro a _ b _ hab
       rw [Function.onFun, disjoint_left]
       intro i h3 h4

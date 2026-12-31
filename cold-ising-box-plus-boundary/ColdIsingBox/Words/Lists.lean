@@ -159,17 +159,17 @@ theorem card_lists_mul (c : α → ℕ) :
     rw [this, mul_comm]
 
 /-- The places of the letter `z` in `w`. -/
-def places (w : List α) (z : α) : Finset ℕ := (range w.length).filter fun i ↦ w[i]? = some z
+def letterPlaces (w : List α) (z : α) : Finset ℕ := (range w.length).filter fun i ↦ w[i]? = some z
 
 omit [Fintype α] in
-theorem card_places (w : List α) (z : α) : (places w z).card = w.count z := by
+theorem card_letterPlaces (w : List α) (z : α) : (letterPlaces w z).card = w.count z := by
   induction w using List.reverseRecOn with
-  | nil => simp [places]
+  | nil => simp [letterPlaces]
   | append_singleton w a ih =>
-    have e : places (w ++ [a]) z =
-        places w z ∪ if a = z then {w.length} else ∅ := by
+    have e : letterPlaces (w ++ [a]) z =
+        letterPlaces w z ∪ if a = z then {w.length} else ∅ := by
       ext i
-      unfold places
+      unfold letterPlaces
       rw [mem_filter, mem_range, mem_union, mem_filter, mem_range, List.length_append,
         List.length_singleton]
       rcases lt_trichotomy i w.length with h | h | h
@@ -194,10 +194,10 @@ theorem card_places (w : List α) (z : α) : (places w z).card = w.count z := by
         have h1 : ¬i < w.length + 1 := by omega
         have h2 : ¬i < w.length := by omega
         simp [h1, h2, this]
-    have d : Disjoint (places w z) (if a = z then {w.length} else ∅) := by
+    have d : Disjoint (letterPlaces w z) (if a = z then {w.length} else ∅) := by
       split_ifs
       · rw [disjoint_singleton_right]
-        simp [places]
+        simp [letterPlaces]
       · exact disjoint_empty_right _
     rw [e, card_union_of_disjoint d, ih, List.count_append, List.count_singleton]
     by_cases c : a = z
