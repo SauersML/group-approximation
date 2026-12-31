@@ -297,7 +297,6 @@ theorem mem_image_upSite (b₀ : Cell k → Col) (B : Finset (Site (k + 1))) (x 
   have e : site x z = upSite b₀ (site x (z - height (b₀ x))) := by
     rw [upSite_apply, sub_add_cancel]
   rw [e, (upSite_injective b₀).mem_finset_image]
-  rw [upSite_apply, sub_add_cancel]
 
 theorem spins_eq_cols (g : Cell k → ℤ) (V : Finset (Site (k + 1))) (x : Cell k) (z : ℤ) :
     spins (ground g) V (site x z) = ((cols g V x z : ℤ) : ZMod 2) := by
