@@ -333,7 +333,7 @@ theorem sum_exact_untypical :
   have fin : Real.exp (-(2 * K.M)) * ((K.T + 1) * Real.exp (K.T / 1000)) ≤
       Real.exp (-(K.T / 250)) / (K.T + 1) * ((K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000)) := by
     have e : Real.exp (-(K.T / 250)) / (K.T + 1) * ((K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000))
-        = (K.T + 1) * (Real.exp (-(K.T / 500)) * Real.exp (2 - 5 * K.T / 1000)) := by
+        = (K.T + 1) * (Real.exp (-(K.T / 250)) * Real.exp (2 - 5 * K.T / 1000)) := by
       field_simp
     rw [e, mul_left_comm, ← Real.exp_add, ← Real.exp_add]
     refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) Tpos.le

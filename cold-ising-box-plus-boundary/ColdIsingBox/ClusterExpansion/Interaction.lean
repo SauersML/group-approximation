@@ -530,7 +530,7 @@ theorem gas_expansion (hs : ∀ G G', close G G' → close G' G) (a : α → ℝ
     {c : ℝ} (hc : 0 ≤ c)
     (hsum : ∀ x : X, ∑ v ∈ (P.disjSum Φ).filter (fun v ↦ x ∈ supp v),
       ρ v * Real.exp ((c + 2) * (supp v).card) ≤ 1 / 2) :
-    0 < Z (Inc close meets) (wgt meets a h) (polys P Φ close meets) ∧
+    (∀ W ⊆ polys P Φ close meets, 0 < Z (Inc close meets) (wgt meets a h) W) ∧
       ∀ x : X, ∑ K ∈ (polys P Φ close meets).powerset.filter (fun K ↦ x ∈ csupp supp K),
         |cluster (Inc close meets) (wgt meets a h) K| * Real.exp (c * (csupp supp K).card) ≤ 1 := by
   obtain ⟨σ, hσ⟩ : ∃ σ : α ⊕ φ → ℝ, ∀ v, σ v = ρ v * Real.exp ((c + 1) * (supp v).card) :=
@@ -650,17 +650,21 @@ theorem gas_expansion (hs : ∀ G G', close G G' → close G' G) (a : α → ℝ
     obtain ⟨v, hv⟩ := (mem_polys.1 hA).2.1
     obtain ⟨x, hx⟩ := hne v ((mem_polys.1 hA).1 hv)
     exact ⟨x, mem_biUnion.2 ⟨v, hv, hx⟩⟩
-  have hex := expansion (inc := Inc close meets) (w := wgt meets a h) (inc_symm hs) hθ
-    (fun A ↦ ((psupp supp A).card : ℝ)) (polys P Φ close meets)
-    (fun A hA ↦ by
+  have hex : ∀ W ⊆ polys P Φ close meets, _ := fun W hW ↦ expansion (inc := Inc close meets)
+    (w := wgt meets a h) (inc_symm hs) hθ (fun A ↦ ((psupp supp A).card : ℝ)) W
+    (fun A hA' ↦ by
+      have hA := hW hA'
       rw [henl]
       obtain ⟨x, hx⟩ := hnonempty A hA
       refine le_trans ?_ (hpoly x)
       exact single_le_sum (f := fun A ↦ |wgt meets a h A| *
         Real.exp ((c + 1) * (psupp supp A).card))
         (fun _ _ ↦ mul_nonneg (abs_nonneg _) (Real.exp_pos _).le) (mem_filter.2 ⟨hA, hx⟩))
-    (fun A hA ↦ by
+    (fun A hA' ↦ by
+      have hA := hW hA'
       rw [sum_congr rfl fun B _ ↦ by rw [henl B]]
+      refine le_trans (sum_le_sum_of_subset_of_nonneg (filter_subset_filter _ hW) fun B _ _ ↦
+        mul_nonneg zero_le_two (mul_nonneg (abs_nonneg _) (Real.exp_pos _).le)) ?_
       have h₁ : ∀ B ∈ (polys P Φ close meets).filter (fun B ↦ B ≠ A ∧ Inc close meets A B),
           2 * (|wgt meets a h B| * Real.exp ((c + 1) * (psupp supp B).card)) ≤
             ∑ x ∈ psupp supp A, if x ∈ psupp supp B then
@@ -693,7 +697,7 @@ theorem gas_expansion (hs : ∀ G G', close G G' → close G' G) (a : α → ℝ
           linarith [hpoly x]
       refine (sum_le_sum h₃).trans ?_
       rw [sum_const, nsmul_eq_mul, mul_one])
-  refine ⟨hex.1, fun x ↦ ?_⟩
+  refine ⟨fun W hW ↦ (hex W hW).1, fun x ↦ ?_⟩
   have h₁ : ∀ K ∈ (polys P Φ close meets).powerset.filter (fun K ↦ x ∈ csupp supp K),
       |cluster (Inc close meets) (wgt meets a h) K| * Real.exp (c * (csupp supp K).card) ≤
         ∑ A ∈ (polys P Φ close meets).filter (fun A ↦ x ∈ psupp supp A),
@@ -718,7 +722,7 @@ theorem gas_expansion (hs : ∀ G G', close G G' → close G' G) (a : α → ℝ
           Real.exp (c * (csupp supp K).card) else 0) ≤
         2 * (|wgt meets a h A| * Real.exp ((c + 1) * (psupp supp A).card)) := by
     intro A hA
-    have h₄ := hex.2 A (mem_filter.1 hA).1
+    have h₄ := (hex _ Subset.rfl).2 A (mem_filter.1 hA).1
     rw [henl] at h₄
     rw [← sum_filter]
     refine le_trans (sum_le_sum_of_subset_of_nonneg (fun K hK ↦ ?_) fun K _ _ ↦

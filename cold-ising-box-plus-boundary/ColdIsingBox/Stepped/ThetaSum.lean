@@ -564,7 +564,7 @@ theorem exists_gas (hk : 2 ≤ k) {c : ℝ} (hc : 0 ≤ c) : ∃ β₀ : ℝ,
     64 * ((k + 1 : ℕ) : ℝ) ≤ β₀ ∧ ∀ β ≥ β₀,
     ∀ (g : Cell k → ℤ) (Q : Finset (Site k)) (H L M Rm : ℕ) (b₀ : Cell k → Col)
       (S : Finset (Cell k → Col)), Env g Q H L M Rm b₀ S →
-      0 < Z (Inc Close Meets) (wC H Q β b₀ S) (polyC g Q H M b₀ S) ∧
+      (∀ W ⊆ polyC g Q H M b₀ S, 0 < Z (Inc Close Meets) (wC H Q β b₀ S) W) ∧
         ∀ x : Site k, ∑ K ∈ (polyC g Q H M b₀ S).powerset.filter (fun K ↦ x ∈ csupp suppC K),
           |cluster (Inc Close Meets) (wC H Q β b₀ S) K| *
             Real.exp (c * (csupp suppC K).card) ≤ 1 := by
@@ -705,7 +705,9 @@ theorem exists_theta (hk : 2 ≤ k) {c : ℝ} (hc : 0 ≤ c) : ∃ β₀ : ℝ, 
   have hβ₁ : β₁ ≤ β := (le_max_left _ _).trans hβ
   have hβ₂ : 4 * c ≤ β := (le_max_right _ _).trans hβ
   obtain ⟨hZ, hx⟩ := hgas β hβ₁ g Q H L M Rm b₀ S h
+  replace hZ := hZ _ Subset.rfl
   obtain ⟨hZ₀, hx₀⟩ := hgas β hβ₁ _ Q H L M 1 _ _ (flat_env hk h)
+  replace hZ₀ := hZ₀ _ Subset.rfl
   have hconst : 0 < constC (k := k) Q H M β := mul_pos (Real.exp_pos _) hZ₀
   refine ⟨hconst, fun V₀ hV₀ e₀ ↦ ?_, fun R ↦ ?_⟩
   · have hsum : ∑ R ∈ rangeC g Q H M b₀ S, Theta g Q H M β b₀ S R =
