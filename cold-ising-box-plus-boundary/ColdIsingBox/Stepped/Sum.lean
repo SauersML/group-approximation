@@ -228,7 +228,7 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
       (𝒥.card : ℝ) ≤ (L : ℝ) ^ a C →
       ∃ Gd ⊆ stepInterfaces g (cylinder Q H H),
         (∀ (b₀ : Cell (m + 1) → Col) (S : Finset (Cell (m + 1) → Col)),
-          StepSet g b₀ S Q H (H / 4 + 1) (typicalInterfaces C L 𝒥 (cylinder Q H H))
+          StepSet g Q H (H / 4 + 1) (typicalInterfaces C L 𝒥 (cylinder Q H H))
             (Gd ∩ stepClass g Q H L b₀ S)) ∧
         (∀ U ∈ Gd, U ∈ stepClass g Q H L (stepKey g U).1 (stepKey g U).2 ∧
           Low g (H / 4) (compose (stepKey g U).1 (stepKey g U).2)) ∧
@@ -385,7 +385,7 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
   · rw [hGd, ← hF]
     exact Finset.filter_subset _ _
   · rw [← hT]
-    refine ⟨hD, fun U hU ↦ ⟨L, (Finset.mem_inter.1 hU).2⟩,
+    refine ⟨hD, fun U hU ↦ ⟨L, b₀, S, (Finset.mem_inter.1 hU).2⟩,
       fun U hU ↦ (hgood U (Finset.mem_inter.1 hU).1).2.1, fun U hU y hy ↦ ?_⟩
     obtain ⟨p, q⟩ := (hgood U (Finset.mem_inter.1 hU).1).2.2.1 y hy
     obtain ⟨E, hE⟩ : ∃ E : ℕ, E = H / 4 := ⟨_, rfl⟩

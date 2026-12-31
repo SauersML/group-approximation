@@ -295,7 +295,180 @@ theorem card_carried (hk : 2 ≤ k) (h01 : ∀ x, g x = 0 ∨ g x = 1) {C K : Se
       rw [← hback S, Contours.bd_spins, Contours.ind_of_notMem hp₂, add_zero]
       exact h₄
 
-/-! ## 4. The family of the carried paths -/
+/-! ## 4. The base and the special walls near a standard group -/
+
+/-- **The special group is a single floor near a standard group**: the columns of the base and the
+special walls are the same at all cells within distance one of the group. -/
+theorem spec_near {k : ℕ} {g : Cell k → ℤ} (hk : 2 ≤ k) (hg : Tame g)
+    {U : Finset (Site (k + 1))} {G : Finset (Cell k → Col)}
+    (hA : Apart g (baseWall g U) (walls g U) (stdW g U) G)
+    (hstd : Groups.IsStd Groups.plaqs (Groups.root k) G) {x y : Cell k} (hx : Within G 1 x)
+    (hy : Within G 1 y) : spec g U x = spec g U y := by
+  have hF : IsFamily g (baseWall g U) (walls g U \ stdW g U) :=
+    isFamily_subset (isFamily_walls hk hg U) Finset.sdiff_subset
+  have hGs := hA.separate
+  obtain ⟨Clr, hClr⟩ : ∃ Clr : Cell k → Prop, ∀ u, Clr u ↔
+      ∀ a ∈ insert (baseWall g U) (walls g U \ stdW g U), u ∉ near (bad a) := ⟨_, fun _ ↦ Iff.rfl⟩
+  obtain ⟨R, hR⟩ : ∃ R : Cell k → Cell k → Prop, ∀ u v, R u v ↔
+      Groups.Step u v ∧ Clr u ∧ Clr v := ⟨_, fun _ _ ↦ Iff.rfl⟩
+  have hsymm : ∀ u v, R u v → R v u := fun u v h ↦ by
+    rw [hR] at h ⊢
+    exact ⟨Groups.Step.symm h.1, h.2.2, h.2.1⟩
+  have hspec : ∀ u v, Relation.ReflTransGen R u v → spec g U u = spec g U v := by
+    intro u v h
+    induction h with
+    | refl => rfl
+    | @tail a b _ hab ih =>
+      refine ih.trans ?_
+      rw [hR, hClr, hClr] at hab
+      obtain ⟨hs, ha, hb⟩ := hab
+      obtain ⟨i, e | e⟩ := hs.exists_dir
+      · rw [e]
+        exact eq_of_clear_face hk hF ha
+      · rw [e]
+        exact (eq_of_clear_face hk hF hb).symm
+  have hclr₂ : ∀ u, Within G 2 u → Clr u := fun u hu ↦ (hClr u).2 (clear_within hk hA hu)
+  have hnear : ∀ b ∈ G, ∀ u, Groups.plaqs b u ≠ 0 → u ∈ nearCells G ∧ Clr u := by
+    intro b hb u hu
+    have hc := (hGs.1 b hb).config
+    have h₁ : u ∈ nearCells G :=
+      Finset.mem_biUnion.2 ⟨b, hb, (Groups.mem_support hc).2 ((Groups.plaqs_ne_zero hc).1 hu)⟩
+    exact ⟨h₁, hclr₂ u ⟨u, Or.inl h₁, fun j ↦ by rw [sub_self, abs_zero]; norm_num⟩⟩
+  -- the cells near the walls of the group are joined
+  have hjoin : ∀ u ∈ nearCells G, ∀ v ∈ nearCells G, Relation.ReflTransGen R u v := by
+    intro u hu v hv
+    obtain ⟨b, hb, hu'⟩ := Finset.mem_biUnion.1 hu
+    obtain ⟨b', hb', hv'⟩ := Finset.mem_biUnion.1 hv
+    have hu₁ : Groups.plaqs b u ≠ 0 := (Groups.plaqs_ne_zero (hGs.1 b hb).config).2
+      ((Groups.mem_support (hGs.1 b hb).config).1 hu')
+    have hv₁ : Groups.plaqs b' v ≠ 0 := (Groups.plaqs_ne_zero (hGs.1 b' hb').config).2
+      ((Groups.mem_support (hGs.1 b' hb').config).1 hv')
+    refine Groups.IsGroup.connect hstd (R := R) (fun c hc x y hx hy ↦ ?_)
+      (fun c hc c' hc' x y hx hy hxy ↦ ?_) hb hb' hu₁ hv₁
+    · have h := Groups.chain_plaqs (facts_of_two_le hk) (hGs.1 c hc) x y hx hy
+      have key : Relation.ReflTransGen R x y ∧ Groups.plaqs c y ≠ 0 := by
+        clear hy
+        induction h with
+        | refl => exact ⟨Relation.ReflTransGen.refl, hx⟩
+        | tail _ h ih =>
+          exact ⟨ih.1.tail ((hR _ _).2 ⟨h.1, (hnear c hc _ ih.2).2, (hnear c hc _ h.2).2⟩), h.2⟩
+      exact key.1
+    · have h := Groups.exists_path (Groups.gap x y) x y le_rfl
+      have hcw : ∀ w, Groups.gap w x + Groups.gap w y ≤ Groups.gap x y + 1 → Clr w := by
+        intro w hw
+        rw [hClr]
+        intro a ha haw
+        have haw' : Groups.plaqs a w ≠ 0 := (plaqs_ne_zero_of_column (hA.column ha)).2 haw
+        have f₁ := hA.far a ha c hc w x haw' hx
+        have f₂ := hA.far a ha c' hc' w y haw' hy
+        have f₃ := Groups.one_le_root hk _
+          (Groups.one_le_load (n := Groups.plaqs) ha haw')
+        have f₄ : (Groups.gap w x : ℝ) + Groups.gap w y ≤ Groups.gap x y + 1 := by
+          exact_mod_cast hw
+        rw [Groups.dist_eq_gap] at f₁ f₂ hxy
+        linarith
+      have key : ∀ z, Relation.ReflTransGen (fun u v ↦ Groups.Step u v ∧
+          Groups.gap v x + Groups.gap v y ≤ Groups.gap x y + 1) x z →
+            Relation.ReflTransGen R x z ∧ Clr z := by
+        intro z hz
+        induction hz with
+        | refl => exact ⟨Relation.ReflTransGen.refl, (hnear c hc x hx).2⟩
+        | tail _ h ih =>
+          exact ⟨ih.1.tail ((hR _ _).2 ⟨h.1, ih.2, hcw _ h.2⟩), hcw _ h.2⟩
+      exact (key y h).1
+  -- a cell within distance one is joined to a cell near a wall
+  have hreach : ∀ z, Within G 1 z → ∃ u ∈ nearCells G, Relation.ReflTransGen R z u := by
+    intro z hz
+    obtain ⟨w, hw, hd⟩ := hz
+    have hzw : Groups.gap z w ≤ 1 := Groups.gap_le_iff.2 fun j ↦ by
+      have h := abs_le.1 (hd j)
+      omega
+    have hclrw : ∀ v, Groups.gap v w ≤ 2 → Clr v := fun v hv ↦ by
+      refine hclr₂ v ⟨w, hw, fun j ↦ ?_⟩
+      have h := Groups.gap_le_iff.1 hv j
+      rw [abs_le]
+      omega
+    have h₁ : Relation.ReflTransGen R z w := by
+      have h := Groups.exists_path (Groups.gap z w) z w le_rfl
+      have hstep : ∀ v, Groups.gap v z + Groups.gap v w ≤ Groups.gap z w + 1 → Clr v :=
+        fun v hv ↦ hclrw v (by omega)
+      have key : ∀ t, Relation.ReflTransGen (fun u v ↦ Groups.Step u v ∧
+          Groups.gap v z + Groups.gap v w ≤ Groups.gap z w + 1) z t →
+            Relation.ReflTransGen R z t ∧ Clr t := by
+        intro t ht
+        induction ht with
+        | refl => exact ⟨Relation.ReflTransGen.refl, hclrw z (hzw.trans (by norm_num))⟩
+        | tail _ h ih =>
+          exact ⟨ih.1.tail ((hR _ _).2 ⟨h.1, ih.2, hstep _ h.2⟩), hstep _ h.2⟩
+      exact (key w h).1
+    rcases hw with hw | hw
+    · exact ⟨w, hw, h₁⟩
+    have hi : 0 < k := by omega
+    obtain ⟨i₀, -⟩ : ∃ i : Fin k, i = ⟨0, hi⟩ := ⟨_, rfl⟩
+    obtain ⟨p, hp⟩ : ∃ p : ℕ → Cell k, ∀ n j, p n j = if j = i₀ then w j + n else w j :=
+      ⟨_, fun _ _ ↦ rfl⟩
+    have hp₀ : p 0 = w := funext fun j ↦ by
+      rw [hp]
+      split_ifs <;> simp
+    have hstep : ∀ n, Groups.Step (p n) (p (n + 1)) := fun n ↦ by
+      refine ⟨i₀, Or.inl ?_, fun j hj ↦ ?_⟩
+      · rw [hp, hp, if_pos rfl, if_pos rfl]
+        push_cast
+        ring
+      · rw [hp, hp, if_neg hj, if_neg hj]
+    have hcov : ∀ u ∈ covered G, Clr u := fun u hu ↦
+      hclr₂ u ⟨u, Or.inr hu, fun j ↦ by rw [sub_self, abs_zero]; norm_num⟩
+    have hex : ∃ n, p n ∈ nearCells G := by
+      by_contra hno
+      have hall : ∀ n, p n ∈ covered G := by
+        intro n
+        induction n with
+        | zero => rwa [hp₀]
+        | succ n ih =>
+          have hn : ∀ b ∈ G, p n ∉ near (bad b) := fun b hb h ↦
+            hno ⟨n, Finset.mem_biUnion.2 ⟨b, hb, (Groups.mem_support (hGs.1 b hb).config).2 h⟩⟩
+          have e := Groups.outside_const (facts_of_two_le hk) hGs (hstep n) hn
+          refine (GroupSetting.mem_covered hk hGs).2 ?_
+          rw [← e]
+          exact (GroupSetting.mem_covered hk hGs).1 ih
+      have hinj : Function.Injective p := fun a b e ↦ by
+        have h := congrFun e i₀
+        rw [hp, hp, if_pos rfl, if_pos rfl] at h
+        omega
+      exact Set.infinite_of_injective_forall_mem (s := (↑(covered G) : Set (Cell k))) hinj
+        (fun n ↦ Finset.mem_coe.2 (hall n)) (covered G).finite_toSet
+    have key : ∀ n, n ≤ Nat.find hex → p n ∈ covered G ∧ Relation.ReflTransGen R w (p n) := by
+      intro n
+      induction n with
+      | zero =>
+        intro _
+        rw [hp₀]
+        exact ⟨hw, Relation.ReflTransGen.refl⟩
+      | succ n ih =>
+        intro hn
+        obtain ⟨h₂, h₃⟩ := ih (Nat.le_of_succ_le hn)
+        have hnot : ∀ b ∈ G, p n ∉ near (bad b) := fun b hb h ↦
+          Nat.find_min hex (Nat.lt_of_succ_le hn)
+            (Finset.mem_biUnion.2 ⟨b, hb, (Groups.mem_support (hGs.1 b hb).config).2 h⟩)
+        have e := Groups.outside_const (facts_of_two_le hk) hGs (hstep n) hnot
+        have h₄ : p (n + 1) ∈ covered G := by
+          refine (GroupSetting.mem_covered hk hGs).2 ?_
+          rw [← e]
+          exact (GroupSetting.mem_covered hk hGs).1 h₂
+        exact ⟨h₄, h₃.tail ((hR _ _).2 ⟨hstep n, hcov _ h₂, hcov _ h₄⟩)⟩
+    exact ⟨_, Nat.find_spec hex, h₁.trans (key _ le_rfl).2⟩
+  obtain ⟨u, hu, h₁⟩ := hreach x hx
+  obtain ⟨v, hv, h₂⟩ := hreach y hy
+  exact (hspec _ _ h₁).trans ((hspec _ _ (hjoin u hu v hv)).trans (hspec _ _ h₂).symm)
+
+/-- **The open step of the removal paths**: the columns of the base and the special walls are
+determined by the columns outside what a standard group covers. -/
+def SpecDetermined {k : ℕ} (g : Cell k → ℤ) : Prop :=
+  ∀ (U U' : Finset (Site (k + 1))) (G : Finset (Cell k → Col)),
+    IsInterface (cols g U) → IsInterface (cols g U') → G ∈ stdGroups g U → G ∈ stdGroups g U' →
+      (∀ x ∉ covered G, cols g U x = cols g U' x) → spec g U = spec g U'
+
+/-! ## 5. The family of the carried paths -/
 
 variable {m : ℕ}
 
@@ -315,7 +488,7 @@ structure FlatPaths (β : ℝ) (D : Finset (Site (m + 1 + 1)))
       ((2 * (m + 1) + 1) * N) V G (W ⟨V, G⟩ (j + b.toNat))
   count : (2 ^ (Pieces.degree (m + 1) + 1)) ^ ((2 * (m + 1) + 1) * N) ≤ K
 
-variable {g : Cell (m + 1) → ℤ} {b₀ : Cell (m + 1) → Col} {β : ℝ}
+variable {g : Cell (m + 1) → ℤ} {R : ℕ} {β : ℝ}
   {D Ds : Finset (Site (m + 1 + 1))} {T Ts : Finset (Finset (Site (m + 1 + 1)))} {K K' NG : ℕ}
   {Lab : Type} {len : Frame.Pairs (m + 1) → ℕ}
   {W : Frame.Pairs (m + 1) → ℕ → Finset (Site (m + 1 + 1))}
@@ -324,12 +497,15 @@ variable {g : Cell (m + 1) → ℤ} {b₀ : Cell (m + 1) → Col} {β : ℝ}
   {τ : Lab → Bool → Cell (m + 1) → ℤ → ZMod 2}
 
 /-- The stepped interfaces whose paths are carried over. -/
-structure Carried (g : Cell (m + 1) → ℤ) (b₀ : Cell (m + 1) → Col)
+structure Carried (g : Cell (m + 1) → ℤ) (R : ℕ)
     (T Ts : Finset (Finset (Site (m + 1 + 1)))) (D Ds : Finset (Site (m + 1 + 1))) : Prop where
   two : 2 ≤ m + 1
   tame : Tame g
   zero_or_one : ∀ x, g x = 0 ∨ g x = 1
-  base : ∀ U ∈ Ts, spec g U = b₀
+  near : ∀ U ∈ Ts, ∀ G ∈ stdGroups g U, ∀ x y, Within G 1 x → Within G 1 y →
+    spec g U x = spec g U y
+  high : ∀ U ∈ Ts, ∀ G ∈ stdGroups g U, ∀ x, Within G 1 x → |height (spec g U x)| ≤ (R : ℤ)
+  det : SpecDetermined g
   interface : ∀ U ∈ Ts, IsInterface (cols g U) ∧ NoBubble (bd (spins (ground g) U))
   flat : ∀ U ∈ Ts, flatOf g U ∈ T
   apart : ∀ U ∈ Ts, ∀ G ∈ stdGroups g U, Apart g (baseWall g U) (walls g U) (stdW g U) G
@@ -348,7 +524,7 @@ noncomputable def upPath (g : Cell (m + 1) → ℤ)
     Finset (Site (m + 1 + 1)) :=
   liftState g i.1 (W (flatPair g i) j)
 
-theorem Carried.pair (h : Carried g b₀ T Ts D Ds) {i : Frame.Pairs (m + 1)}
+theorem Carried.pair (h : Carried g R T Ts D Ds) {i : Frame.Pairs (m + 1)}
     (hi : i ∈ Ts.sigma fun U ↦ stdGroups g U) :
     i.1 ∈ Ts ∧ i.2 ∈ stdGroups g i.1 ∧ flatOf g i.1 ∈ T ∧ i.2 ∈ groupsOf (flatOf g i.1) ∧
       flatPair g i ∈ T.sigma groupsOf := by
@@ -356,9 +532,9 @@ theorem Carried.pair (h : Carried g b₀ T Ts D Ds) {i : Frame.Pairs (m + 1)}
   have h₁ := mem_groupsOf_flatOf h.two h.tame hG
   exact ⟨hU, hG, h.flat _ hU, h₁, Finset.mem_sigma.2 ⟨h.flat _ hU, h₁⟩⟩
 
-theorem Carried.injective (h : Carried g b₀ T Ts D Ds) {i i' : Frame.Pairs (m + 1)}
+theorem Carried.injective (h : Carried g R T Ts D Ds) {i i' : Frame.Pairs (m + 1)}
     (hi : i ∈ Ts.sigma fun U ↦ stdGroups g U) (hi' : i' ∈ Ts.sigma fun U ↦ stdGroups g U)
-    (e : flatPair g i = flatPair g i') : i = i' := by
+    (hs : spec g i.1 = spec g i'.1) (e : flatPair g i = flatPair g i') : i = i' := by
   have hk : 2 ≤ m + 1 := h.two
   obtain ⟨hU, -⟩ := h.pair hi
   obtain ⟨hU', -⟩ := h.pair hi'
@@ -368,18 +544,17 @@ theorem Carried.injective (h : Carried g b₀ T Ts D Ds) {i i' : Frame.Pairs (m 
   have e₃ : U = U' := by
     have a := lift_flatOf hk h.tame U
     have a' := lift_flatOf hk h.tame U'
-    change U ∈ Ts at hU
-    change U' ∈ Ts at hU'
+    change spec g U = spec g U' at hs
     change flatOf g U = flatOf g U' at e₁
-    rw [h.base U hU] at a
-    rw [h.base U' hU', ← e₁] at a'
+    rw [hs] at a
+    rw [← e₁] at a'
     exact a.symm.trans a'
   subst e₃
   cases e₂
   rfl
 
 /-- The flat states are as the flat interface away from the group. -/
-theorem Carried.away (h : Carried g b₀ T Ts D Ds)
+theorem Carried.away (h : Carried g R T Ts D Ds)
     (f : FlatPaths β D T K len W v label r M N 𝒥 C₀ C₁ τ) {i : Frame.Pairs (m + 1)}
     (hi : i ∈ Ts.sigma fun U ↦ stdGroups g U) {j : ℕ} (hj : j ≤ len (flatPair g i)) :
     Away g i.1 i.2 (W (flatPair g i) j) ∧ W (flatPair g i) j ⊆ D := by
@@ -387,26 +562,35 @@ theorem Carried.away (h : Carried g b₀ T Ts D Ds)
   exact ⟨(f.trace _ hV _ hG j hj).away, f.labelled.inside _ hp j hj⟩
 
 /-- **The carried paths satisfy the conditions on paths with labels.** -/
-theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
+theorem stepLabelled (h : Carried g R T Ts D Ds)
     (f : FlatPaths β D T K len W v label r M N 𝒥 C₀ C₁ τ)
     (hNG : ∀ (y : Cell (m + 1)) (𝒢 : Finset (Finset (Cell (m + 1) → Col))),
       (∀ G ∈ 𝒢, ∃ U ∈ Ts, G ∈ stdGroups g U ∧ y ∈ covered G) → 𝒢.card ≤ NG)
-    (hK : K ≤ K') (hKG : NG * K ≤ K')
+    (hKR : (2 * R + 1) * K ≤ K') (hKG : NG * ((2 * R + 1) * K) ≤ K')
     (hmass : ∀ i ∈ Ts.sigma fun U ↦ stdGroups g U, ∀ j ≤ len (flatPair g i),
       massOf β (ground g) Ds (upPath g W i 0) ≤
         K' * massOf β (ground g) Ds (upPath g W i j)) :
     Labelled β (ground g) Ds (Ts.sigma fun U ↦ stdGroups g U) K'
       (fun i ↦ len (flatPair g i)) (upPath g W)
-      (fun i j ↦ upSite b₀ (v (flatPair g i) j))
+      (fun i j ↦ upSite (spec g i.1) (v (flatPair g i) j))
       (fun i j ↦ (i.2, label (flatPair g i) j)) := by
   have hk : 2 ≤ m + 1 := h.two
-  have hK₁ : 1 ≤ K' :=
-    (Nat.one_le_pow _ _ (Nat.one_le_pow _ _ (by norm_num))).trans (f.count.trans hK)
+  have hK : K ≤ K' := (Nat.le_mul_of_pos_left K (Nat.succ_pos _)).trans hKR
+  have hK₀ : 1 ≤ K :=
+    (Nat.one_le_pow _ _ (Nat.one_le_pow _ _ (by norm_num))).trans f.count
+  have hK₁ : 1 ≤ K' := hK₀.trans hK
+  have hcard : (Finset.Icc (-(R : ℤ)) R).card = 2 * R + 1 := by
+    rw [Int.card_Icc]
+    omega
+  have hwithin : ∀ (G : Finset (Cell (m + 1) → Col)) (x : Cell (m + 1)), x ∈ covered G →
+      Within G 1 x := fun G x hx ↦
+    ⟨x, Or.inr hx, fun j ↦ by rw [sub_self, abs_zero]; norm_num⟩
   -- a step which changes the state
   have hchange : ∀ i ∈ Ts.sigma fun U ↦ stdGroups g U, ∀ j < len (flatPair g i),
       upPath g W i (j + 1) ≠ upPath g W i j →
         v (flatPair g i) j ∈ D ∧ (Fin.tail (v (flatPair g i) j) : Cell (m + 1)) ∈ covered i.2 ∧
-          upPath g W i (j + 1) = symmDiff (upPath g W i j) {upSite b₀ (v (flatPair g i) j)} := by
+          upPath g W i (j + 1) =
+            symmDiff (upPath g W i j) {upSite (spec g i.1) (v (flatPair g i) j)} := by
     intro i hi j hj hne
     obtain ⟨hU, -, -, -, hp⟩ := h.pair hi
     rcases f.labelled.step _ hp j hj with e | ⟨hv, e⟩
@@ -419,7 +603,7 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
       tauto
     · unfold upPath liftState
       rw [e, ← symmDiff_assoc (flatOf g i.1), Finset.image_symmDiff _ _ (upSite_injective _),
-        Finset.image_singleton, symmDiff_assoc, h.base _ hU]
+        Finset.image_singleton, symmDiff_assoc]
   have hinside : ∀ i ∈ Ts.sigma fun U ↦ stdGroups g U, ∀ j ≤ len (flatPair g i),
       upPath g W i j ⊆ Ds := by
     intro i hi j hj y hy
@@ -453,8 +637,8 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
     · exact Or.inl hne
     obtain ⟨-, -, e⟩ := hchange i hi j hj hne
     refine Or.inr ⟨?_, e⟩
-    have hmem : upSite b₀ (v (flatPair g i) j) ∈ upPath g W i (j + 1) ∨
-        upSite b₀ (v (flatPair g i) j) ∈ upPath g W i j := by
+    have hmem : upSite (spec g i.1) (v (flatPair g i) j) ∈ upPath g W i (j + 1) ∨
+        upSite (spec g i.1) (v (flatPair g i) j) ∈ upPath g W i j := by
       rw [e, Finset.mem_symmDiff, Finset.mem_singleton]
       tauto
     rcases hmem with a | a
@@ -478,6 +662,33 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
       obtain ⟨h₁, h₂, h₃⟩ := Finset.mem_filter.1 hq
       obtain ⟨h₄, h₅⟩ := Finset.mem_sigma.1 h₁
       exact ⟨h₄, Finset.mem_range.1 h₅, congrArg Prod.fst h₂, congrArg Prod.snd h₂, h₃⟩
+    -- outside what the group covers the configurations of these steps agree
+    have hcols : ∀ q ∈ F, ∀ x ∉ covered l.1, cols g q.1.1 x = cols g q₀.1.1 x := by
+      intro q hq x hc
+      obtain ⟨hi, hj, hG, -, hV⟩ := hmem q hq
+      obtain ⟨hi₀, hj₀, hG₀, -, hV₀⟩ := hmem q₀ hq₀
+      have ha := (h.away f hi (show q.2 + r' ≤ _ by omega)).1
+      have ha₀ := (h.away f hi₀ (show q₀.2 + r' ≤ _ by omega)).1
+      have eV : upPath g W q.1 (q.2 + r') = upPath g W q₀.1 (q₀.2 + r') := hV.trans hV₀.symm
+      funext z'
+      have a := spins_liftState_same (ha.column (hG.symm ▸ hc)) z'
+      have a₀ := spins_liftState_same (ha₀.column (hG₀.symm ▸ hc)) z'
+      refine (cols_eq_iff_mem g _ _ x z').2 ?_
+      have e : spins (ground g) q.1.1 (site x z') = spins (ground g) q₀.1.1 (site x z') :=
+        a.symm.trans ((congrArg (fun S ↦ spins (ground g) S (site x z')) eV).trans a₀)
+      have e' : ind q.1.1 (site x z') = ind q₀.1.1 (site x z') := add_left_cancel e
+      change site x z' ∈ q.1.1 ↔ site x z' ∈ q₀.1.1
+      rw [← Contours.ind_ne_zero, ← Contours.ind_ne_zero, e']
+    obtain ⟨b₀, hb₀⟩ : ∃ b, b = spec g q₀.1.1 := ⟨_, rfl⟩
+    have hbase' : ∀ q ∈ F, spec g q.1.1 = b₀ := by
+      intro q hq
+      obtain ⟨hi, -, hG, -⟩ := hmem q hq
+      obtain ⟨hi₀, -, hG₀, -⟩ := hmem q₀ hq₀
+      obtain ⟨hU, hG', -⟩ := h.pair hi
+      obtain ⟨hU₀, hG₀', -⟩ := h.pair hi₀
+      rw [hb₀]
+      exact h.det _ _ l.1 (h.interface _ hU).1 (h.interface _ hU₀).1 (hG ▸ hG') (hG₀ ▸ hG₀')
+        (hcols q hq)
     -- all these steps have the same flat state
     have hsame : ∀ q ∈ F, W (flatPair g q.1) (q.2 + r') = W (flatPair g q₀.1) (q₀.2 + r') := by
       intro q hq
@@ -501,37 +712,28 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
           (z + height (b₀ x))
         have a₀ := spins_liftState hk h.tame hr₀ (W (flatPair g q₀.1) (q₀.2 + r'))
           (z + height (b₀ x))
-        rw [h.base _ hU, add_sub_cancel_right] at a
-        rw [h.base _ hU₀, add_sub_cancel_right] at a₀
+        rw [hbase' q hq, add_sub_cancel_right] at a
+        rw [hbase' q₀ hq₀, add_sub_cancel_right] at a₀
         rw [← a, ← a₀]
         exact congrArg (fun S ↦ spins (ground g) S (site x (z + height (b₀ x)))) eV
       · have hc₀ : x ∉ covered q₀.1.2 := by rwa [hG₀, ← hG]
-        have hUx : cols g q.1.1 x = cols g q₀.1.1 x := by
-          funext z'
-          have a := spins_liftState_same (ha.column hc) z'
-          have a₀ := spins_liftState_same (ha₀.column hc₀) z'
-          refine (cols_eq_iff_mem g _ _ x z').2 ?_
-          have e : spins (ground g) q.1.1 (site x z') = spins (ground g) q₀.1.1 (site x z') :=
-            a.symm.trans ((congrArg (fun S ↦ spins (ground g) S (site x z')) eV).trans a₀)
-          have e' : ind q.1.1 (site x z') = ind q₀.1.1 (site x z') := add_left_cancel e
-          change site x z' ∈ q.1.1 ↔ site x z' ∈ q₀.1.1
-          rw [← Contours.ind_ne_zero, ← Contours.ind_ne_zero, e']
+        have hUx : cols g q.1.1 x = cols g q₀.1.1 x := hcols q hq x (hG ▸ hc)
         have hflat : cols 0 (flatOf g q.1.1) x = cols 0 (flatOf g q₀.1.1) x := by
-          have key : ∀ U ∈ Ts, Compatible b₀ (cols 0 (flatOf g U)) ∧
+          have key : ∀ U, spec g U = b₀ → Compatible b₀ (cols 0 (flatOf g U)) ∧
               cols g U = graft b₀ (cols 0 (flatOf g U)) := by
             intro U hU
             have h' := graft_spec hk h.tame U
-            rw [h.base U hU] at h'
+            rw [hU] at h'
             exact h'
-          obtain ⟨c₁, e₁⟩ := key _ hU
-          obtain ⟨c₂, e₂⟩ := key _ hU₀
+          obtain ⟨c₁, e₁⟩ := key _ (hbase' q hq)
+          obtain ⟨c₂, e₂⟩ := key _ (hbase' q₀ hq₀)
           obtain ⟨a₁, ha₁⟩ : ∃ a : Cell (m + 1) → Col, ∀ y, a y =
               if y = x then cols 0 (flatOf g q.1.1) x else Walls.flat 0 := ⟨_, fun _ ↦ rfl⟩
           obtain ⟨a₂, ha₂⟩ : ∃ a : Cell (m + 1) → Col, ∀ y, a y =
               if y = x then cols 0 (flatOf g q₀.1.1) x else Walls.flat 0 := ⟨_, fun _ ↦ rfl⟩
           have hbase : ∀ y, IsColumn (b₀ y) := fun y ↦ by
-            rw [← h.base _ hU]
-            exact (isConfig_spec hk h.tame q.1.1).column y
+            rw [hb₀]
+            exact (isConfig_spec hk h.tame q₀.1.1).column y
           have hcomp : ∀ (a : Cell (m + 1) → Col) (c : Col), (∀ y, a y =
               if y = x then c else Walls.flat 0) → (Regular (b₀ x) ∨ Regular c) →
               Compatible b₀ a := by
@@ -572,19 +774,23 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
         ⟨(h.pair hi).2.2.2.2, Finset.mem_range.2 hj⟩, hl, hsame q hq'⟩)
     · obtain ⟨e₁, e₂⟩ := Sigma.mk.inj e
       have e₃ := h.injective (hmem q (Finset.mem_coe.1 hq)).1
-        (hmem q' (Finset.mem_coe.1 hq')).1 e₁
+        (hmem q' (Finset.mem_coe.1 hq')).1
+        ((hbase' q (Finset.mem_coe.1 hq)).trans (hbase' q' (Finset.mem_coe.1 hq')).symm) e₁
       exact Sigma.ext e₃ e₂
   · -- the labels of the steps in which a given site changes
     set L := (((Ts.sigma fun U ↦ stdGroups g U).sigma fun i ↦
       Finset.range (len (flatPair g i))).filter fun q ↦
         upPath g W q.1 (q.2 + 1) ≠ upPath g W q.1 q.2 ∧
-          upSite b₀ (v (flatPair g q.1) q.2) = y).image
+          upSite (spec g q.1.1) (v (flatPair g q.1) q.2) = y).image
       fun q ↦ (q.1.2, label (flatPair g q.1) q.2) with hL
     refine le_trans (le_of_eq (congrArg Finset.card (Finset.ext fun x ↦ ?_)))
       (show L.card ≤ K' from ?_)
     · simp only [hL, Finset.mem_filter, Finset.mem_image, Finset.mem_sigma]
+    obtain ⟨ds, hds⟩ : ∃ ds : ℤ → Site (m + 1 + 1), ∀ n, ds n = site (Fin.tail y) (y 0 - n) :=
+      ⟨_, fun _ ↦ rfl⟩
     have hmem : ∀ l ∈ L, ∃ i ∈ Ts.sigma fun U ↦ stdGroups g U, ∃ j < len (flatPair g i),
-        W (flatPair g i) (j + 1) ≠ W (flatPair g i) j ∧ v (flatPair g i) j = downSite b₀ y ∧
+        W (flatPair g i) (j + 1) ≠ W (flatPair g i) j ∧
+          (∃ n ∈ Finset.Icc (-(R : ℤ)) R, v (flatPair g i) j = ds n) ∧
           v (flatPair g i) j ∈ D ∧ (Fin.tail y : Cell (m + 1)) ∈ covered i.2 ∧
             (i.2, label (flatPair g i) j) = l := by
       intro l hl
@@ -593,26 +799,29 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
       obtain ⟨h₁, h₂, h₃⟩ := Finset.mem_filter.1 hq
       obtain ⟨h₄, h₅⟩ := Finset.mem_sigma.1 h₁
       have h₆ := hchange q.1 h₄ q.2 (Finset.mem_range.1 h₅) h₂
-      refine ⟨q.1, h₄, q.2, Finset.mem_range.1 h₅,
-        fun e' ↦ h₂ (congrArg (liftState g q.1.1) e'), ?_, h₆.1, ?_, e⟩
-      · rw [← h₃, downSite_upSite]
-      · rw [← h₃, tail_upSite]
+      have ev : v (flatPair g q.1) q.2 = downSite (spec g q.1.1) y := by
+        rw [← h₃, downSite_upSite]
+      have ht : (Fin.tail y : Cell (m + 1)) ∈ covered q.1.2 := by
+        rw [← h₃, tail_upSite]
         exact h₆.2.1
-    rcases L.eq_empty_or_nonempty with e | ⟨l₀, hl₀⟩
-    · rw [e, Finset.card_empty]
-      exact Nat.zero_le _
-    obtain ⟨_, _, _, _, _, e₀, hD₀, _⟩ := hmem l₀ hl₀
-    rw [e₀] at hD₀
-    have hflatK := f.labelled.labels (downSite b₀ y) hD₀
+      obtain ⟨hU, hG', -⟩ := h.pair h₄
+      refine ⟨q.1, h₄, q.2, Finset.mem_range.1 h₅,
+        fun e' ↦ h₂ (congrArg (liftState g q.1.1) e'),
+        ⟨height (spec g q.1.1 (Fin.tail y)), ?_, ?_⟩, h₆.1, ht, e⟩
+      · rw [Finset.mem_Icc]
+        exact abs_le.1 (h.high _ hU _ hG' _ (hwithin _ _ ht))
+      · exact ev.trans (hds _).symm
     set 𝒢 := L.image Prod.fst with h𝒢
-    set Lf := (((T.sigma groupsOf).sigma fun i ↦ Finset.range (len i)).filter fun q ↦
-      W q.1 (q.2 + 1) ≠ W q.1 q.2 ∧ v q.1 q.2 = downSite b₀ y).image
-        fun q ↦ label q.1 q.2 with hLf
-    have hsub : L ⊆ 𝒢 ×ˢ Lf := by
+    obtain ⟨Lf, hLf⟩ : ∃ Lf : ℤ → Finset Lab, ∀ n, Lf n = if ds n ∈ D then
+        (((T.sigma groupsOf).sigma fun i ↦ Finset.range (len i)).filter fun q ↦
+          W q.1 (q.2 + 1) ≠ W q.1 q.2 ∧ v q.1 q.2 = ds n).image fun q ↦ label q.1 q.2
+        else ∅ := ⟨_, fun _ ↦ rfl⟩
+    have hsub : L ⊆ 𝒢 ×ˢ (Finset.Icc (-(R : ℤ)) R).biUnion Lf := by
       intro l hl
       refine Finset.mem_product.2 ⟨Finset.mem_image_of_mem _ hl, ?_⟩
-      obtain ⟨i, hi, j, hj, hne, hv, _, _, e⟩ := hmem l hl
-      rw [hLf]
+      obtain ⟨i, hi, j, hj, hne, ⟨n, hn, hv⟩, hD', -, e⟩ := hmem l hl
+      refine Finset.mem_biUnion.2 ⟨n, hn, ?_⟩
+      rw [hLf, if_pos (hv ▸ hD')]
       refine Finset.mem_image.2 ⟨⟨flatPair g i, j⟩, Finset.mem_filter.2 ⟨Finset.mem_sigma.2
         ⟨(h.pair hi).2.2.2.2, Finset.mem_range.2 hj⟩, hne, hv⟩, ?_⟩
       exact congrArg Prod.snd e
@@ -623,9 +832,14 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
       obtain ⟨i, hi, _, _, _, _, _, hc, e'⟩ := hmem l hl
       have e'' : i.2 = G := (congrArg Prod.fst e').trans e
       exact ⟨i.1, (h.pair hi).1, e'' ▸ (h.pair hi).2.1, e'' ▸ hc⟩
-    have hLfle : Lf.card ≤ K := by
+    have hLfle : ((Finset.Icc (-(R : ℤ)) R).biUnion Lf).card ≤ (2 * R + 1) * K := by
+      rw [← hcard]
+      refine Finset.card_biUnion_le_card_mul _ _ _ fun n _ ↦ ?_
       rw [hLf]
-      exact hflatK
+      split_ifs with hD'
+      · exact f.labelled.labels (ds n) hD'
+      · rw [Finset.card_empty]
+        exact Nat.zero_le _
     refine (Finset.card_le_card hsub).trans ?_
     rw [Finset.card_product]
     exact (Nat.mul_le_mul h𝒢le hLfle).trans hKG
@@ -674,20 +888,47 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
         fun x hx ↦ ?_
       obtain ⟨w, hw, hd⟩ := hnear x hx
       exact Finset.mem_coe.2 (SweepPaths.mem_nearby.2 ⟨w, Finset.mem_union.2 hw, hd⟩)
+    -- the states are divided by the height of the special group near the group
+    obtain ⟨P, hP⟩ : ∃ P : ℤ → Finset (Site (m + 1 + 1)) → Prop, ∀ n S, P n S ↔
+        ∃ i ∈ Ts.sigma fun U ↦ stdGroups g U, i.2 = l.1 ∧
+          (∀ x ∈ C₀ l.2, height (spec g i.1 x) = n) ∧
+          ∃ X : Finset (Site (m + 1 + 1)), S = liftState g i.1 X ∧ Away g i.1 i.2 X ∧
+            Known (C₀ l.2) (C₁ l.2) (τ l.2 b) ((2 * (m + 1) + 1) * N) (flatOf g i.1) i.2 X :=
+      ⟨_, fun _ _ ↦ Iff.rfl⟩
+    have hsplit : F ⊆ (Finset.Icc (-(R : ℤ)) R).biUnion fun n ↦ F.filter (P n) := by
+      intro S hS
+      obtain ⟨-, i, hi, hG, X, e, ha, hkn⟩ := hmem S hS
+      have key : ∃ n ∈ Finset.Icc (-(R : ℤ)) R, ∀ x ∈ C₀ l.2, height (spec g i.1 x) = n := by
+        rcases (C₀ l.2).eq_empty_or_nonempty with he | ⟨x₀, hx₀⟩
+        · refine ⟨0, Finset.mem_Icc.2 ⟨by omega, by omega⟩, fun x hx ↦ ?_⟩
+          rw [he] at hx
+          exact absurd hx (Set.notMem_empty x)
+        obtain ⟨hU, hG', -⟩ := h.pair hi
+        have hw : ∀ x ∈ C₀ l.2, Within i.2 1 x := fun x hx ↦ by
+          rw [hG]
+          exact hnear x (Or.inl hx)
+        refine ⟨_, Finset.mem_Icc.2 (abs_le.1 (h.high _ hU _ hG' _ (hw _ hx₀))), fun x hx ↦ ?_⟩
+        rw [h.near _ hU _ hG' x x₀ (hw x hx) (hw x₀ hx₀)]
+      obtain ⟨n, hn, hn'⟩ := key
+      exact Finset.mem_biUnion.2 ⟨n, hn, Finset.mem_filter.2
+        ⟨hS, (hP _ _).2 ⟨i, hi, hG, hn', X, e, ha, hkn⟩⟩⟩
+    refine (Finset.card_le_card hsplit).trans (le_trans ?_ hKR)
+    rw [← hcard]
+    refine Finset.card_biUnion_le_card_mul _ _ _ fun n _ ↦ ?_
     refine card_carried hk h.zero_or_one (C := C₀ l.2) (K := C₁ l.2) hfin
-      (fun x z ↦ τ l.2 b x (z - height (b₀ x))) (N := (2 * (m + 1) + 1) * N) V F
-      (fun S hS ↦ (hmem S hS).1) (fun S hS ↦ ?_) (fun S hS S' hS' x hx z ↦ ?_)
-      (fun hne S hS A hA ↦ ?_) hK₁ (f.count.trans hK)
-    · obtain ⟨-, i, hi, -, X, rfl, ha, hkn⟩ := hmem S hS
+      (fun x z ↦ τ l.2 b x (z - n)) (N := (2 * (m + 1) + 1) * N) V (F.filter (P n))
+      (fun S hS ↦ (hmem S (Finset.mem_filter.1 hS).1).1) (fun S hS ↦ ?_)
+      (fun S hS S' hS' x hx z ↦ ?_) (fun hne S hS A hA ↦ ?_) hK₀ f.count
+    · obtain ⟨-, i, hi, -, X, rfl, ha, hkn⟩ := hmem S (Finset.mem_filter.1 hS).1
       obtain ⟨hU, hG, -⟩ := h.pair hi
       obtain ⟨θ, hθ⟩ := hkn.moved
       obtain ⟨θ', hθ'⟩ := moved_lift hk h.tame (h.apart _ hU _ hG) ha hθ
       refine ⟨_, θ', hθ', ?_⟩
       rw [RearrangePaths.stack_up]
       exact (h.interface _ hU).2
-    · have key : ∀ S ∈ F, spins (ground g) S (up x z) = τ l.2 b x (z - height (b₀ x)) := by
+    · have key : ∀ S ∈ F.filter (P n), spins (ground g) S (up x z) = τ l.2 b x (z - n) := by
         intro S hS
-        obtain ⟨-, i, hi, hG, X, rfl, -, hkn⟩ := hmem S hS
+        obtain ⟨i, hi, hG, hn, X, rfl, -, hkn⟩ := (hP _ _).1 (Finset.mem_filter.1 hS).2
         obtain ⟨hU, hG', -⟩ := h.pair hi
         have hw : Within i.2 1 x := by
           rw [hG]
@@ -695,10 +936,10 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
         have hr := regular_of_clear hk (clear_within hk (h.apart _ hU _ hG')
           (within_two hw (y' := x) (fun j ↦ by rw [sub_self, abs_zero]; exact zero_le_one)))
         have a := spins_liftState hk h.tame hr X z
-        rw [h.base _ hU] at a
+        rw [hn x hx] at a
         exact a.trans (hkn.known x hx _)
       rw [key S hS, key S' hS']
-    · obtain ⟨-, i, hi, hG, X, rfl, -, hkn⟩ := hmem S hS
+    · obtain ⟨-, i, hi, hG, X, rfl, -, hkn⟩ := hmem S (Finset.mem_filter.1 hS).1
       obtain ⟨hU, hG', -⟩ := h.pair hi
       refine few_lift hk h.tame (h.apart _ hU _ hG') X (Y := C₀ l.2 ∪ C₁ l.2) (fun x hx ↦ ?_)
         (fun A' hA' ↦ hkn.few hne A' hA') A hA

@@ -161,11 +161,11 @@ theorem labels_le {l β c c₂ bb : ℝ} {K NG : ℕ} (hl : 1 ≤ l) (hβ : 1 �
         linarith
 
 /-- What is needed of a set of stepped interfaces to carry the flat paths to it. -/
-structure StepSet (g : Cell (m + 1) → ℤ) (b₀ : Cell (m + 1) → Col)
-    (S : Finset (Cell (m + 1) → Col))
+structure StepSet (g : Cell (m + 1) → ℤ)
     (Q : Finset (Site (m + 1))) (Hs ρ : ℕ) (T Ts : Finset (Finset (Site (m + 1 + 1)))) : Prop where
   data : StepData g Q Hs
-  mem : ∀ U ∈ Ts, ∃ M : ℕ, U ∈ stepClass g Q Hs M b₀ S
+  mem : ∀ U ∈ Ts, ∃ (M : ℕ) (b₀ : Cell (m + 1) → Col) (S : Finset (Cell (m + 1) → Col)),
+    U ∈ stepClass g Q Hs M b₀ S
   flat : ∀ U ∈ Ts, flatOf g U ∈ T
   low : ∀ U ∈ Ts, ∀ y ∈ U, |y 0| ≤ (ρ : ℤ)
 
@@ -177,13 +177,13 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
       D.card ≤ L ^ (m + 1 + 2) → c₁ * Real.log L ≤ r → (r : ℝ) ≤ (c₁ + 1) * Real.log L →
       (∀ J ⊆ Q, (∀ v ∈ J, ∀ w ∈ J, v 0 = w 0) →
         (∀ v ∈ J, ∀ w ∈ J, ∀ i, v i - w i ≤ (r : ℤ)) → ∃ I ∈ 𝒥, J ⊆ I ∧ I.card ≤ r + 1) →
-      ∀ (g : Cell (m + 1) → ℤ) (b₀ : Cell (m + 1) → Col)
-        (S : Finset (Cell (m + 1) → Col)) (Hs ρ h : ℕ)
+      ∀ (g : Cell (m + 1) → ℤ) (Hs ρ h : ℕ)
         (Ts : Finset (Finset (Site (m + 1 + 1)))),
-        StepSet g b₀ S Q Hs ρ (typicalInterfaces C L 𝒥 (cylinder Q H₀ H₀)) Ts →
+        StepSet g Q Hs ρ (typicalInterfaces C L 𝒥 (cylinder Q H₀ H₀)) Ts →
         (∀ w ∈ D, |w 0| ≤ (h : ℤ)) → 1 ≤ p →
         ((cylinder Q Hs Hs).card : ℝ) ≤ Real.exp (p * Real.log L) →
         4 * h + 2 * ρ + 2 * ⌊Real.log L⌋₊ + ⌈p * Real.log L⌉₊ + 30 ≤ Hs →
+        SpecDetermined g → p ≤ β → (Hs : ℝ) ≤ Real.exp (p * Real.log L) →
         ∃ (K : ℕ) (Lab : Type) (len : Pairs (m + 1) → ℕ)
           (V : Pairs (m + 1) → ℕ → Finset (Site (m + 1 + 1)))
           (v : Pairs (m + 1) → ℕ → Site (m + 1 + 1)) (label : Pairs (m + 1) → ℕ → Lab),
@@ -226,9 +226,9 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
   have hg₂₀ : 0 ≤ g₂ := by
     rw [hg₂]
     positivity
-  refine ⟨c₁, cP + c₂ + bb + g₁ + g₂ + 10, hc₁, by linarith, ?_⟩
-  intro C β p L H₀ r Q D 𝒥 hC hβ hL hCL hS hD hDcard hr₁ hr₂ hrows g b₀ S Hs ρ h Ts hTs hDh hp
-    hDs hroom
+  refine ⟨c₁, cP + c₂ + bb + g₁ + g₂ + 11, hc₁, by linarith, ?_⟩
+  intro C β p L H₀ r Q D 𝒥 hC hβ hL hCL hS hD hDcard hr₁ hr₂ hrows g Hs ρ h Ts hTs hDh hp
+    hDs hroom hdet hpβ hHs
   obtain ⟨K, Lab, len, W, v, label, M, N, C₀, C₁, τ, hK, hW, hM, hN, hcount, hinfo⟩ :=
     hpaths C β L H₀ r Q D 𝒥 (by linarith) (by linarith) hL hCL hS hD hDcard hr₁ hr₂ hrows
   obtain ⟨T, hT⟩ : ∃ T, T = typicalInterfaces C L 𝒥 (cylinder Q H₀ H₀) := ⟨_, rfl⟩
@@ -254,19 +254,16 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
   obtain ⟨Ds, hDsdef⟩ : ∃ Ds, Ds = cylinder Q Hs Hs := ⟨_, rfl⟩
   rw [← hDsdef] at hDs ⊢
   -- the groups
-  have hadm : ∀ U ∈ Ts, ∀ G ∈ stdGroups g U, spec g U = compose b₀ S ∧
+  have hadm : ∀ U ∈ Ts, ∀ G ∈ stdGroups g U,
       Apart g (baseWall g U) (walls g U) (stdW g U) G ∧ IsStd plaqs (root (m + 1)) G ∧
         (∀ b ∈ G, IsStandard b ∧ IsInterface b) ∧ covered G ⊆ Q := by
     intro U hU G hG
-    obtain ⟨M', hmem⟩ := hTs.mem U hU
+    obtain ⟨M', b₀, S, hmem⟩ := hTs.mem U hU
     obtain ⟨-, hb, hSe, -⟩ := mem_stepClass.1 hmem
     have had := admissible_of_mem hk hTs.data hmem
     have hal := had.allowed G hG
     have hF := isFamily_walls hk hg U
     have eS : walls g U \ stdW g U = S := hSe
-    have hspec : spec g U = compose b₀ S := by
-      unfold spec
-      rw [hb, eS]
     have hfar : Groups.FarApart plaqs (root (m + 1))
         (insert (baseWall g U) (walls g U \ stdW g U)) G := by
       rw [eS, hb]
@@ -278,7 +275,7 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
       rcases Finset.mem_insert.1 ha with e | ha
       · exact h₀ (e ▸ stdGroups_subset hG haG)
       · exact (Finset.mem_sdiff.1 ha).2 (subset_stdW hG haG)
-    exact ⟨hspec, ⟨hF, subset_stdW hG, stdW_subset g U, separate_stdW hk hg U, hfar,
+    exact ⟨⟨hF, subset_stdW hG, stdW_subset g U, separate_stdW hk hg U, hfar,
       outer_of_group hk hF (stdGroups_subset hG) (isGroup_special hk hg U)
         (Finset.mem_insert_self _ _) hdis hfar⟩,
       hal.std, fun b hb' ↦ ⟨hal.separate.1 b hb', hal.connected b hb'⟩,
@@ -286,7 +283,7 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
   have hstep : ∀ U ∈ Ts, U ⊆ Ds ∧ NoBubble (bd (spins (ground g) U)) ∧
       IsInterface (cols g U) := by
     intro U hU
-    obtain ⟨M', hmem⟩ := hTs.mem U hU
+    obtain ⟨M', b₀, S, hmem⟩ := hTs.mem U hU
     have h₁ := (mem_stepClass.1 hmem).1
     have h₂ := (mem_stepInterfaces hk).1 h₁
     rw [hDsdef]
@@ -326,7 +323,7 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
       X ⊆ D → liftState g U X ⊆ Ds ∧
         ∀ y ∈ liftState g U X, |y 0| ≤ ((2 * h + ρ + 4 : ℕ) : ℤ) := by
     intro U hU G hG X hX hXD
-    have hA := (hadm U hU G hG).2.1
+    have hA := (hadm U hU G hG).1
     have hmem : ∀ y ∈ liftState g U X, y ∈ U ∨ (y ∈ Ds ∧ |y 0| ≤ ((2 * h + ρ + 4 : ℕ) : ℤ)) := by
       intro y hy
       rcases Finset.mem_symmDiff.1 hy with ⟨hy, -⟩ | ⟨hy, -⟩
@@ -357,7 +354,7 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
       push_cast at h₄
       refine mem_cylinder.2 ⟨⟨by omega, by omega⟩, ?_⟩
       rw [tail_upSite]
-      exact (hadm U hU G hG).2.2.2.2 hcov
+      exact (hadm U hU G hG).2.2.2 hcov
     refine ⟨fun y hy ↦ ?_, fun y hy ↦ ?_⟩
     · rcases hmem y hy with h' | h'
       · exact (hstep U hU).1 h'
@@ -366,30 +363,36 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
       · refine (hTs.low U hU y h').trans ?_
         exact_mod_cast (show ρ ≤ 2 * h + ρ + 4 by omega)
       · exact h'.2
-  have hcarried : Carried g (compose b₀ S) T Ts D Ds :=
+  have hcarried : Carried g (h + ρ + 4) T Ts D Ds :=
     { two := hk
       tame := hg
       zero_or_one := h01
-      base := fun U hU ↦ by
-        obtain ⟨M', hmem⟩ := hTs.mem U hU
-        obtain ⟨-, hb, hSe, -⟩ := mem_stepClass.1 hmem
-        have eS : walls g U \ stdW g U = S := hSe
-        unfold spec
-        rw [hb, eS]
+      near := fun U hU G hG x y hx hy ↦
+        spec_near hk hg (hadm U hU G hG).1 (hadm U hU G hG).2.1 hx hy
+      high := fun U hU G hG x hx ↦ by
+        have hx₂ : Within G 2 x := by
+          obtain ⟨w, hw, hd⟩ := hx
+          exact ⟨w, hw, fun j ↦ (hd j).trans (by norm_num)⟩
+        have hr : Regular (spec g U x) :=
+          regular_of_clear hk (clear_within hk (hadm U hU G hG).1 hx₂)
+        have hH := height_covered hk hg h01 hr (hflatlow U hU G hG) (hTs.low U hU)
+        push_cast
+        exact hH
+      det := hdet
       interface := fun U hU ↦ ⟨(hstep U hU).2.2, (hstep U hU).2.1⟩
       flat := hTs.flat
-      apart := fun U hU G hG ↦ (hadm U hU G hG).2.1
+      apart := fun U hU G hG ↦ (hadm U hU G hG).1
       inside := fun U hU ↦ (hstep U hU).1
       room := fun U hU G hG u hu hcov ↦ by
         have hH := height_covered hk hg h01
-          (regular_covered hk (hadm U hU G hG).2.1 hcov) (hflatlow U hU G hG) (hTs.low U hU)
+          (regular_covered hk (hadm U hU G hG).1 hcov) (hflatlow U hU G hG) (hTs.low U hU)
         have e0 : upSite (spec g U) u 0 = u 0 + height (spec g U (Fin.tail u)) := rfl
         have h₁ := abs_le.1 (hDh u hu)
         have h₂ := abs_le.1 hH
         rw [hDsdef]
         refine mem_cylinder.2 ⟨⟨by omega, by omega⟩, ?_⟩
         rw [tail_upSite]
-        exact (hadm U hU G hG).2.2.2.2 hcov }
+        exact (hadm U hU G hG).2.2.2 hcov }
   -- the number of the groups around a cell
   obtain ⟨NG, hNGdef⟩ : ∃ NG : ℕ, NG = ⌊Real.exp (c₂ * l)⌋₊ := ⟨_, rfl⟩
   have hNGle : (NG : ℝ) ≤ Real.exp (c₂ * l) := by
@@ -403,7 +406,7 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
     have h₁ := hkeys l 0 y (𝒢.image fun G ↦ (G, (0 : ℤ))) fun q hq ↦ by
       obtain ⟨G, hG, rfl⟩ := Finset.mem_image.1 hq
       obtain ⟨U, hU, hGU, hy⟩ := h𝒢 G hG
-      obtain ⟨-, hA, hstd, hint, -⟩ := hadm U hU G hGU
+      obtain ⟨hA, hstd, hint, -⟩ := hadm U hU G hGU
       have hex := (htyp U hU).excess_le G (mem_groupsOf_flatOf hk hg hGU)
       rw [← hl] at hex
       exact ⟨hstd, hint, Groups.groupAround_of_ne hk hA.separate
@@ -412,13 +415,15 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
     rw [hNGdef]
     exact Nat.le_floor h₁
   -- the number of the labels
-  obtain ⟨K', hK'⟩ : ∃ K' : ℕ, K' = (NG + 1) * K + ⌈Real.exp (bb * β * l)⌉₊ := ⟨_, rfl⟩
-  have hKK : K ≤ K' := by
-    rw [hK']
-    exact (Nat.le_mul_of_pos_left K (Nat.succ_pos NG)).trans (Nat.le_add_right _ _)
-  have hKG : NG * K ≤ K' := by
-    rw [hK']
-    exact (Nat.mul_le_mul_right K (Nat.le_succ NG)).trans (Nat.le_add_right _ _)
+  obtain ⟨KR, hKR'⟩ : ∃ KR : ℕ, KR = (2 * (h + ρ + 4) + 1) * K := ⟨_, rfl⟩
+  obtain ⟨K', hK'⟩ : ∃ K' : ℕ, K' = (NG + 1) * KR + ⌈Real.exp (bb * β * l)⌉₊ := ⟨_, rfl⟩
+  have hKRK : (2 * (h + ρ + 4) + 1) * K ≤ K' := by
+    rw [hK', ← hKR']
+    exact (Nat.le_mul_of_pos_left KR (Nat.succ_pos NG)).trans (Nat.le_add_right _ _)
+  have hKK : K ≤ K' := (Nat.le_mul_of_pos_left K (Nat.succ_pos _)).trans hKRK
+  have hKG : NG * ((2 * (h + ρ + 4) + 1) * K) ≤ K' := by
+    rw [hK', ← hKR']
+    exact (Nat.mul_le_mul_right KR (Nat.le_succ NG)).trans (Nat.le_add_right _ _)
   have hKbb : Real.exp (bb * β * l) ≤ K' := by
     refine (Nat.le_ceil _).trans (Nat.cast_le.2 ?_)
     rw [hK']
@@ -438,7 +443,7 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
     change massOf β (ground g) Ds (liftState g U (W ⟨flatOf g U, G⟩ 0)) ≤
       K' * massOf β (ground g) Ds (liftState g U (W ⟨flatOf g U, G⟩ j))
     rw [f.first _ hV _ hG', liftState_flatOf]
-    have hA := (hadm U hU G hG).2.1
+    have hA := (hadm U hU G hG).1
     have htr := f.trace _ hV _ hG' j hj
     obtain ⟨J, I, W₀, sh, hI, hJI, hIc, hJ, hW₀D, haw₀, hsh₀, hc₀, hsh₁, hshb, hc₁'⟩ := htr.data
     have haw : Away g U G (W ⟨flatOf g U, G⟩ j) := htr.away
@@ -562,16 +567,25 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
     refine h₁₂.trans (mul_le_mul_of_nonneg_right ?_ (Bubbles.massOf_pos _).le)
     rw [show bb * l * β = bb * β * l by ring]
     exact hKbb
-  refine ⟨K', _, _, _, _, _, ?_, stepLabelled hcarried f hNG hKK hKG hmassle, ?_, ?_⟩
-  · have h₁ := labels_le (K := K) (NG := NG) (c := cP) (c₂ := c₂) (bb := bb) hl₁ hβ₁
-      (by linarith) hc₂ hbb₀ (by
+  refine ⟨K', _, _, _, _, _, ?_, stepLabelled hcarried f hNG hKRK hKG hmassle, ?_, ?_⟩
+  · have hKRle : (KR : ℝ) ≤ Real.exp ((cP + 1) * β * l) := by
+      have hn : 2 * (h + ρ + 4) + 1 ≤ Hs := by omega
+      have h₂ : (((2 * (h + ρ + 4) + 1 : ℕ)) : ℝ) ≤ Real.exp (β * l) := by
+        refine (Nat.cast_le.2 hn).trans (hHs.trans ?_)
+        rw [← hl]
+        exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right hpβ hl₀)
+      have h₃ : (K : ℝ) ≤ Real.exp (cP * β * l) := by
         rw [Real.rpow_def_of_pos hL₀, ← hl] at hK
-        rwa [show cP * β * l = l * (cP * β) by ring]) hNGle
+        rwa [show cP * β * l = l * (cP * β) by ring]
+      rw [hKR', Nat.cast_mul, show (cP + 1) * β * l = β * l + cP * β * l by ring, Real.exp_add]
+      exact mul_le_mul h₂ h₃ (Nat.cast_nonneg _) (Real.exp_pos _).le
+    have h₁ := labels_le (K := KR) (NG := NG) (c := cP + 1) (c₂ := c₂) (bb := bb) hl₁ hβ₁
+      (by linarith) hc₂ hbb₀ hKRle hNGle
     rw [← hK'] at h₁
     refine h₁.trans ?_
     rw [Real.rpow_def_of_pos hL₀, ← hl]
     refine Real.exp_le_exp.2 ?_
-    have h₂ : cP + c₂ + bb + 4 ≤ cP + c₂ + bb + g₁ + g₂ + 10 := by linarith
+    have h₂ : cP + 1 + c₂ + bb + 4 ≤ cP + c₂ + bb + g₁ + g₂ + 11 := by linarith
     have h₃ := mul_le_mul_of_nonneg_right h₂ (mul_nonneg hβ₀ hl₀)
     refine le_trans (le_of_eq (by ring)) (h₃.trans (le_of_eq (by ring)))
   · intro i hi
@@ -584,7 +598,7 @@ theorem exists_step_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 
     have e : W (flatPair g i) (len (flatPair g i)) = Frame.remove (flatOf g i.1) i.2 :=
       f.last _ hV _ hG'
     rw [e]
-    refine liftState_remove hk hg (hstep _ hU).2.2 (hadm _ hU _ hG).2.1 ?_
+    refine liftState_remove hk hg (hstep _ hU).2.2 (hadm _ hU _ hG).1 ?_
     have h₁ := (f.trace _ hV _ hG' _ le_rfl).away
     rw [show W ⟨flatOf g i.1, i.2⟩ (len ⟨flatOf g i.1, i.2⟩) = Frame.remove (flatOf g i.1) i.2
       from e] at h₁

@@ -167,7 +167,7 @@ theorem exists_stepSet {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c ∧ ∀
       StepData g Q H → Sizes (m + 1) L H L Q → Sizes (m + 1) L H₀ L Q → Room H R → 1 ≤ R →
       Low g R (compose b₀ S) → (𝒥.card : ℝ) ≤ (L : ℝ) ^ a C →
       ∃ Ts ⊆ stepClass g Q H L b₀ S,
-        StepSet g b₀ S Q H (R + (⌊C * Real.log L / 8⌋₊ + 1) + 1)
+        StepSet g Q H (R + (⌊C * Real.log L / 8⌋₊ + 1) + 1)
           (typicalInterfaces C L 𝒥 (cylinder Q H₀ H₀)) Ts ∧
         chance (stepClass g Q H L b₀ S) (stepWeight g β Q H) (fun U ↦ U ∉ Ts) ≤
           (L : ℝ) ^ (c - β / c) := by
@@ -191,7 +191,7 @@ theorem exists_stepSet {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c ∧ ∀
   rw [← hT]
   refine ⟨(stepClass g Q H L b₀ S).filter fun U ↦ flatOf g U ∈ T, Finset.filter_subset _ _,
     ?_, ?_⟩
-  · refine ⟨hD, fun U hU ↦ ⟨L, (Finset.mem_filter.1 hU).1⟩,
+  · refine ⟨hD, fun U hU ↦ ⟨L, b₀, S, (Finset.mem_filter.1 hU).1⟩,
       fun U hU ↦ (Finset.mem_filter.1 hU).2, fun U hU ↦ ?_⟩
     obtain ⟨hUc, hUT⟩ := Finset.mem_filter.1 hU
     rw [hT] at hUT
