@@ -160,40 +160,6 @@ theorem labels_le {l β c c₂ bb : ℝ} {K NG : ℕ} (hl : 1 ≤ l) (hβ : 1 �
           ring
         linarith
 
-/-- The base and the walls that are in no standard group form one group. -/
-theorem isGroup_special {k : ℕ} {g : Cell k → ℤ} (hk : 2 ≤ k) (hg : Tame g)
-    (U : Finset (Site (k + 1))) :
-    Groups.IsGroup plaqs (root k) (insert (baseWall g U) (walls g U))
-      (insert (baseWall g U) (walls g U \ stdW g U)) := by
-  have hr : ∀ m, 1 ≤ m → 1 ≤ root k m := Groups.one_le_root hk
-  obtain ⟨S, hS, hb⟩ := Groups.exists_group (n := plaqs) (r := root k)
-    (B := insert (baseWall g U) (walls g U)) (b := baseWall g U) (Finset.mem_insert_self _ _)
-  have hstd : ∀ H, Groups.IsGroup plaqs (root k) (insert (baseWall g U) (walls g U)) H →
-      baseWall g U ∉ H → H ∈ stdGroups g U := fun H hH hn ↦ (mem_stdGroups hk hg).2 ⟨hn, hH⟩
-  have e : S = insert (baseWall g U) (walls g U \ stdW g U) := by
-    ext a
-    rw [Finset.mem_insert, Finset.mem_sdiff]
-    constructor
-    · intro ha
-      by_cases h : a = baseWall g U
-      · exact Or.inl h
-      refine Or.inr ⟨(Finset.mem_insert.1 (hS.subset ha)).resolve_left h, fun hs ↦ ?_⟩
-      obtain ⟨H, hH, haH⟩ := Finset.mem_biUnion.1 hs
-      have h₁ := (mem_stdGroups hk hg).1 hH
-      have e := h₁.2.eq_of_mem hS haH ha
-      exact h₁.1 (e ▸ hb)
-    · rintro (h | ⟨ha, hs⟩)
-      · rw [h]
-        exact hb
-      obtain ⟨H, hH, haH⟩ := Groups.exists_group (n := plaqs) (r := root k)
-        (B := insert (baseWall g U) (walls g U)) (b := a) (Finset.mem_insert_of_mem ha)
-      by_cases hbH : baseWall g U ∈ H
-      · rw [hS.eq_of_mem hH hb hbH]
-        exact haH
-      · exact absurd (Finset.mem_biUnion.2 ⟨H, hstd H hH hbH, haH⟩) hs
-  rw [← e]
-  exact hS
-
 /-- What is needed of a set of stepped interfaces to carry the flat paths to it. -/
 structure StepSet (g : Cell (m + 1) → ℤ) (b₀ : Cell (m + 1) → Col)
     (S : Finset (Cell (m + 1) → Col))
