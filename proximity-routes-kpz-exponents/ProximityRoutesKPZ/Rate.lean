@@ -167,7 +167,8 @@ lemma T_translate (hE : IsNetworkRule E) (v y z : ℂ) :
   have e : (fun w => w - -v) '' ((fun w => w - v) '' V) = V := by
     rw [image_image]
     simp
-  simpa only [e, sub_neg_eq_add, sub_add_cancel] using h
+  simp only [e] at h
+  simpa only [sub_neg_eq_add, sub_add_cancel] using h
 
 variable {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} {ω : Ω → Set ℂ}
   [IsProbabilityMeasure P]
@@ -317,10 +318,10 @@ lemma exists_rate (h : IsPoissonProcess P ω) (hE : IsNetworkRule E) :
     ⟨0, by
       rintro _ ⟨n, rfl⟩
       exact div_nonneg (f_nonneg _) (Nat.cast_nonneg _)⟩
-  set μ := (sub 1).lim with hμ
-  have hn : Tendsto (fun n : ℕ => f P ω E n / n) atTop (𝓝 μ) := by
-    have := (sub 1).tendsto_lim (bdd 1)
-    simpa only [mul_one] using this
+  have sub1 : Subadditive fun n : ℕ => f P ω E n := by simpa only [mul_one] using sub 1
+  have bdd1 : BddBelow (range fun n : ℕ => f P ω E n / n) := by simpa only [mul_one] using bdd 1
+  set μ := sub1.lim with hμ
+  have hn : Tendsto (fun n : ℕ => f P ω E n / n) atTop (𝓝 μ) := sub1.tendsto_lim bdd1
   -- between integers
   obtain ⟨C, hC, hm⟩ := moments_T.{u}
   have small : ∀ s : ℝ, 0 ≤ s → s ≤ 1 → f P ω E s ≤ C := by
