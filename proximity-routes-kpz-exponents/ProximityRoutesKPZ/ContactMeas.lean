@@ -257,7 +257,7 @@ lemma stable_type (hv : Valid M) (conn : Connected M) {o o' x : ℂ} (mo : OnMap
   have a := (d_along hv conn mo my ch my').1
   have b := (d_along hv conn mo' my ch my').2
   have t := dist_triangle y' y x
-  rw [dist_comm y'] at t
+  rw [dist_comm y' y] at t
   exact ⟨by linarith, by linarith⟩
 
 lemma stable_low (hv : Valid M) (conn : Connected M) {S : Sources} (m1 : OnMap M S.o₁)
@@ -285,7 +285,7 @@ lemma stable_low (hv : Valid M) (conn : Connected M) {S : Sources} (m1 : OnMap M
     rw [← min_add_add_right]
     exact min_le_min (by linarith) (by linarith)
   have t := dist_triangle y' y x
-  rw [dist_comm y'] at t
+  rw [dist_comm y' y] at t
   exact ⟨by linarith, by linarith⟩
 
 /-! ### The events -/

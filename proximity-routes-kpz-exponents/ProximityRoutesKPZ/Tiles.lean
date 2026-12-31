@@ -287,12 +287,13 @@ theorem isPoisson_glue (h : IsPoissonProcess P ω) :
         ext v
         simp only [mem_iUnion, exists_prop, SetLike.mem_coe]
         exact ⟨fun hv => ⟨tileOf v, near v hv.2, hv, rfl⟩, fun ⟨_, _, hv, _⟩ => hv⟩
+      have dis : (T : Set (ℤ × ℤ)).PairwiseDisjoint fun q => glue c ∩ A ∩ tile q :=
+        fun q _ r _ ne => disjoint_left.2 fun v h1 h2 => ne (h1.2.symm.trans h2.2)
+      have sum := Set.Finite.ncard_biUnion (s := fun q => glue c ∩ A ∩ tile q) T.finite_toSet
+        (fun q _ => fin.subset inter_subset_left) dis
+      rw [← e, finsum_mem_coe_finset] at sum
       simp only [each]
-      conv_lhs => rw [e]
-      rw [Set.Finite.ncard_biUnion T.finite_toSet
-        (fun q _ => fin.subset inter_subset_left)
-        (fun q _ r _ ne => disjoint_left.2 fun v h1 h2 => ne (h1.2.symm.trans h2.2)),
-        finsum_mem_coe_finset]
+      exact sum
     rw [total]
     refine Finset.measurable_sum _ fun q _ => ?_
     have bdd : Bornology.IsBounded (tile 0 ∩ (fun w => w + corner q) ⁻¹' A) := by
