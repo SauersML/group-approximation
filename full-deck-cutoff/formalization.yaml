@@ -49,7 +49,7 @@ sources:
     type: paper
     id: https://arxiv.org/abs/1905.02146
     location: "Remark 1"
-    relationship: formalizes
+    relationship: background
     note: "The question, Remark 1: \"Improving this to a true cutoff (i.e. C_l = c_l) remains a fascinating open problem.\" Its Corollary 2 is the order n of the mixing time, which settled a conjecture of D. Wilson. Published in Ann. Appl. Probab. (2021)."
 
   - title: "Mixing times of lozenge tiling and card shuffling Markov chains"
