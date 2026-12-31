@@ -399,7 +399,6 @@ def family : Family (G := Side S.Γ S.i) (H := Side S.Γ (!S.i)) (E := V K n) (�
         exact Dim.vmap_spec (S.good_dim hω) h
       · simp only [Set.mem_setOf_eq, v, if_neg hω, Set.mem_union, Set.mem_inter_iff, hω,
           false_and, false_or, Set.mem_compl_iff, not_false_eq_true, true_and, if_false]
-        exact Iff.rfl
     rw [e]
     refine (S.measurableSet_good.inter ?_).union
       (S.measurableSet_good.compl.inter (MeasurableSet.const _))
