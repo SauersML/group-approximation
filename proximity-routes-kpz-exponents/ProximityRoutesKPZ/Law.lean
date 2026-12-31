@@ -57,26 +57,31 @@ lemma measurable_conf (h : IsPoissonProcess P ω) : Measurable (conf h) :=
 variable {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'} {ω' : Ω' → Set ℂ}
   [IsProbabilityMeasure P] [IsProbabilityMeasure P']
 
+/-- The law of finitely many numbers of points is a function of the sets alone. -/
+lemma map_fin_eq {Ω₀ : Type*} [MeasurableSpace Ω₀] {P₀ : Measure Ω₀} [IsProbabilityMeasure P₀]
+    {ω₀ : Ω₀ → Set ℂ} (h₀ : IsPoissonProcess P₀ ω₀) {k : ℕ} (A : Fin k → Set ℂ)
+    (hA : ∀ i, MeasurableSet (A i)) (hAb : ∀ i, Bornology.IsBounded (A i)) :
+    P₀.map (fun a i => (ω₀ a ∩ A i).ncard)
+      = (Measure.pi fun T => poissonMeasure (volume (atom A T)).toReal.toNNReal).map
+        fun n i => ∑ T ∈ Finset.univ.filter
+          (fun T : {T : Finset (Fin k) // T.Nonempty} => i ∈ T.1), n T := by
+  classical
+  set g : ({T : Finset (Fin k) // T.Nonempty} → ℕ) → Fin k → ℕ := fun n i =>
+    ∑ T ∈ Finset.univ.filter (fun T : {T : Finset (Fin k) // T.Nonempty} => i ∈ T.1), n T with hg
+  have hXm : Measurable fun a T => (ω₀ a ∩ atom A T).ncard := Measurable.of_eval fun T =>
+    h₀.measurable_count _ (measurableSet_atom A hA T) (isBounded_atom A hAb T)
+  have e : (fun a i => (ω₀ a ∩ A i).ncard) = g ∘ fun a T => (ω₀ a ∩ atom A T).ncard := by
+    funext a i
+    exact ncard_eq_sum_atom A (ω₀ a) i (h₀.finite_inter a (hAb i))
+  rw [e, ← Measure.map_map (measurable_of_countable g) hXm,
+    h₀.map_counts (atom A) (measurableSet_atom A hA) (isBounded_atom A hAb)
+      (pairwise_disjoint_atom A)]
+
 /-- Finitely many numbers of points have the same law for all Poisson processes. -/
 lemma map_fin (h : IsPoissonProcess P ω) (h' : IsPoissonProcess P' ω') {k : ℕ} (A : Fin k → Set ℂ)
     (hA : ∀ i, MeasurableSet (A i)) (hAb : ∀ i, Bornology.IsBounded (A i)) :
     P.map (fun a i => (ω a ∩ A i).ncard) = P'.map fun a i => (ω' a ∩ A i).ncard := by
-  classical
-  set g : ({T : Finset (Fin k) // T.Nonempty} → ℕ) → Fin k → ℕ := fun n i =>
-    ∑ T ∈ Finset.univ.filter (fun T : {T : Finset (Fin k) // T.Nonempty} => i ∈ T.1), n T with hg
-  have key : ∀ (Ω₀ : Type _) [MeasurableSpace Ω₀] (P₀ : Measure Ω₀) [IsProbabilityMeasure P₀]
-      (ω₀ : Ω₀ → Set ℂ), IsPoissonProcess P₀ ω₀ → P₀.map (fun a i => (ω₀ a ∩ A i).ncard)
-        = (Measure.pi fun T => poissonMeasure (volume (atom A T)).toReal.toNNReal).map g := by
-    intro Ω₀ _ P₀ _ ω₀ h₀
-    have hXm : Measurable fun a T => (ω₀ a ∩ atom A T).ncard := Measurable.of_eval fun T =>
-      h₀.measurable_count _ (measurableSet_atom A hA T) (isBounded_atom A hAb T)
-    have e : (fun a i => (ω₀ a ∩ A i).ncard) = g ∘ fun a T => (ω₀ a ∩ atom A T).ncard := by
-      funext a i
-      exact ncard_eq_sum_atom A (ω₀ a) i (h₀.finite_inter a (hAb i))
-    rw [e, ← Measure.map_map (measurable_of_countable g) hXm,
-      h₀.map_counts (atom A) (measurableSet_atom A hA) (isBounded_atom A hAb)
-        (pairwise_disjoint_atom A)]
-  rw [key Ω P ω h, key Ω' P' ω' h']
+  rw [map_fin_eq h A hA hAb, map_fin_eq h' A hA hAb]
 
 /-- **All Poisson processes of rate `1` have the same law.** -/
 theorem map_conf_eq (h : IsPoissonProcess P ω) (h' : IsPoissonProcess P' ω') :
@@ -85,11 +90,12 @@ theorem map_conf_eq (h : IsPoissonProcess P ω) (h' : IsPoissonProcess P' ω') :
     have m := measurable_counts_conf h
     have m' := measurable_counts_conf h'
     have : IsProbabilityMeasure (P.map fun a => counts (conf h a)) :=
-      Measure.isProbabilityMeasure_map m.aemeasurable
+      ⟨by rw [Measure.map_apply m MeasurableSet.univ, preimage_univ, measure_univ]⟩
     have : IsProbabilityMeasure (P'.map fun a => counts (conf h' a)) :=
-      Measure.isProbabilityMeasure_map m'.aemeasurable
+      ⟨by rw [Measure.map_apply m' MeasurableSet.univ, preimage_univ, measure_univ]⟩
     refine IsProjectiveLimit.unique (P := fun I : Finset (Inside (univ : Set ℂ)) =>
       (P.map fun a => counts (conf h a)).map I.restrict) (fun I => rfl) fun I => ?_
+    dsimp only
     rw [Measure.map_map (Finset.measurable_restrict I) m',
       Measure.map_map (Finset.measurable_restrict I) m]
     have key := map_fin h' h (fun i => (I.equivFin.symm i).1.1)
