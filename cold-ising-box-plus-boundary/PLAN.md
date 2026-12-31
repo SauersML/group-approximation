@@ -73,3 +73,30 @@ Ising model.
 
 ## Missing from Mathlib
 Cluster expansions, Dobrushin walls, weak Poincaré inequalities. The first and third exist here.
+
+## The special group as a word (design, 31 Dec)
+**Encoding.**  The special group together with its decorations (the sets `R` with `q_R`) is a list
+`x : List (Bool ⊕ τ)` indexed by the strips `t = x - y ∈ [0, T)`.  `inl b` is one unit square
+(right or down); `inr d` is any other strip: its pieces of the special walls (positions and heights
+relative to the entry), and its share of the decorations.  Renewals, blocks, unique parsing and
+concatenation are then purely combinatorial: `Words/Renewal.lean`.  Letters, weights,
+normalization, `Kinds.Good` (tail bound by Kraft), `Kinds.Symm` and "words = strip sequences":
+`Words/Letters.lean` (`Strips`).
+
+**A point where the paper's letters need care.**  `Kinds.Good.s_le` asks `|s_a| <= t_a`, and the
+move of `Words/Moves.lean` (replace a defect by signs of the same duration and displacement) needs
+it.  A finite wall of the special group shaped as a thin diagonal band moves the step by `n` in
+`s` while occupying few strips in `t`.  Fix on the geometry side, with no change to `Words/`: a
+strip is also marked (not simple) if it is within distance `N(v)` (not only `2 N(v)^(1/2)`) of a
+cell `v` with `N(v) > N_0`.  The duration of a defect stays at most a constant times its excess,
+and then `|s_a| <= t_a`.  `Strips.IsDefect` records `|s| <= t` and parity; the encoding has to
+prove them.
+
+**Still to do (geometry).**
+* `τ`, finite, and `enc : (class, decorations) -> List (Bool ⊕ τ)`, injective, with inverse on
+  sequences whose blocks are signs or defects and that fit in the square (hlow needs every regular
+  word to be realized).
+* `exp (-β m + ∑ Θ_R)` = constant * sum over decorations of `∏ q` of the strips * `rho`
+  (`Stepped.exp_sum_eq_decorations`), `rho` = ratio of the box weight to the plane weight.  `Θ`
+  in the plane (limit of boxes) and its translation invariance are not in Lean.
+* per-strip weight `<= exp (-β sz)` and `∑_d exp (-c sz d) + 2 exp (-c) <= 1`.

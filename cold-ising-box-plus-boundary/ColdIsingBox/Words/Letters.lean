@@ -145,7 +145,7 @@ theorem exists_lam (h : S.Good) (r l : ℕ) : ∃ x : ℝ, 0 < x ∧ x ≤ 1 / 2
     linarith
   obtain ⟨x, hx, e⟩ := intermediate_value_Icc (by norm_num : (0 : ℝ) ≤ 1 / 2) cont.continuousOn
     (show (1 : ℝ) ∈ Set.Icc (S.total r l 0) (S.total r l (1 / 2)) from
-      ⟨h0 ▸ zero_le_one, h1⟩)
+      ⟨by rw [h0]; exact zero_le_one, h1⟩)
   refine ⟨x, lt_of_le_of_ne hx.1 fun z ↦ ?_, hx.2, e⟩
   rw [← z, h0] at e
   exact zero_ne_one e
@@ -251,8 +251,8 @@ theorem wwt_kinds (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} (w : List (B
 /-! ## The words are the strip sequences -/
 
 theorem irreducible_sign {r : ℕ} (c : Bool) :
-    Irreducible (τ := Bool ⊕ τ) Simple r [.inl c] := by
-  have all : ∀ j, Renewal (Simple (τ := τ)) r [.inl c] j := by
+    Irreducible (σ := Bool ⊕ τ) Simple r [.inl c] := by
+  have all : ∀ j, Renewal (Simple (τ := τ)) r [(.inl c : Bool ⊕ τ)] j := by
     intro j i y hi _ _
     have : y = .inl c := List.mem_singleton.1 (List.mem_of_getElem? hi)
     subst this
@@ -402,8 +402,8 @@ theorem length_le_marked {r : ℕ} {b : List (Bool ⊕ τ)} (hb : Irreducible Si
     have : marked b = 0 := by omega
     rw [this, Nat.zero_mul] at h₃
     omega
-  rw [add_mul, one_mul, mul_comm 2 r, ← mul_assoc]
-  rw [mul_comm (marked b), mul_comm 2 r] at h₃
+  have e : (2 * r + 1) * marked b = 2 * r * marked b + marked b := by ring
+  rw [e]
   omega
 
 theorem W_le (h : S.Good) {β : ℝ} (hq : ∀ t, S.q t ≤ Real.exp (-β * S.sz t))
@@ -528,34 +528,34 @@ theorem renewal_map {r : ℕ} {f : Bool ⊕ τ → Bool ⊕ τ} (hf : ∀ x, Sim
 theorem symm (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} (φ : τ → τ) (inv : Function.Involutive φ)
     (q : ∀ t, S.q (φ t) = S.q t) (sz : ∀ t, S.sz (φ t) = S.sz t)
     (dp : ∀ t, S.d (φ t) = -S.d t) : (S.kinds r l T Y l₁).Symm := by
-  set f : Bool ⊕ τ → Bool ⊕ τ := Sum.map not φ with hf
+  obtain ⟨f, hf⟩ : ∃ f : Bool ⊕ τ → Bool ⊕ τ, f = Sum.map not φ := ⟨_, rfl⟩
   have ff : ∀ b : List (Bool ⊕ τ), (b.map f).map f = b := by
     intro b
     rw [List.map_map]
     conv_rhs => rw [← List.map_id b]
     refine List.map_congr_left fun x _ ↦ ?_
     rcases x with c | t
-    · simp [f]
-    · simp [f, inv t]
+    · simp [hf]
+    · simp [hf, inv t]
   have simp_f : ∀ x, Simple (f x) ↔ Simple x := by
     intro x
-    rcases x with c | t <;> simp [f, Simple]
+    rcases x with c | t <;> simp [hf, Simple]
   have W_f : ∀ b : List (Bool ⊕ τ), S.W (b.map f) = S.W b := by
     intro b
     unfold W
     rw [List.map_map]
     refine congrArg _ (List.map_congr_left fun x _ ↦ ?_)
     rcases x with c | t
-    · rfl
-    · exact q t
+    · rw [hf]; rfl
+    · rw [hf]; exact q t
   have size_f : ∀ b : List (Bool ⊕ τ), S.bsize (b.map f) = S.bsize b := by
     intro b
     unfold bsize
     rw [List.map_map]
     refine congrArg _ (List.map_congr_left fun x _ ↦ ?_)
     rcases x with c | t
-    · rfl
-    · exact sz t
+    · rw [hf]; rfl
+    · rw [hf]; exact sz t
   have disp_f : ∀ b : List (Bool ⊕ τ), S.bdisp (b.map f) = -S.bdisp b := by
     intro b
     induction b with
@@ -565,8 +565,8 @@ theorem symm (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} (φ : τ → τ) 
         fun y c ↦ by simp [bdisp]
       have one : S.disp1 (f x) = -S.disp1 x := by
         rcases x with c | t
-        · cases c <;> rfl
-        · exact dp t
+        · rw [hf]; cases c <;> rfl
+        · rw [hf]; exact dp t
       rw [List.map_cons, e, e, ih, one]
       ring
   have closed : ∀ b : S.Letter r l, b.1.map f ∈ S.alphabet r l := by
