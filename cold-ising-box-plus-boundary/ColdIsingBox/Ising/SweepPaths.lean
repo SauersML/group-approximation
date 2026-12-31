@@ -432,9 +432,14 @@ theorem Setting.exists_labelled (h : Setting η Λ s κ g S C X T a I H B R M N)
     (hK₁ : 2 * H * (R * (2 * (B + H + 1))) ≤ K) (hK₂ : M * (2 * H) ≤ K)
     (hK₃ : (2 ^ (degree (m + 1) + 1)) ^ ((2 * (m + 1) + 1) * N) ≤ K) :
     ∃ (len : ι → ℕ) (U : ι → ℕ → Finset (Site (m + 1 + 1))) (v : ι → ℕ → Site (m + 1 + 1))
-      (label : ι → ℕ → Key × Label m), Labelled β η Λ s K len U v label ∧ ∀ i ∈ s,
+      (label : ι → ℕ → Key × Label m), Labelled β η Λ s K len U v label ∧ (∀ i ∈ s,
         spins η (U i 0) = stack (raised (a i) (g (κ i))) ∧ spins η (U i (len i)) = stack (a i) ∧
-          ∀ j ≤ len i, ∀ y : Site (m + 1 + 1), Fin.tail y ∉ S (κ i) → spins η (U i j) y = stack (a i) y := by
+          ∀ j ≤ len i, ∀ y : Site (m + 1 + 1), Fin.tail y ∉ S (κ i) →
+            spins η (U i j) y = stack (a i) y) ∧
+        ∀ i ∈ s, ∀ j < len i, ∃ l : Label m, label i j = (κ i, l) ∧
+          Good (g (κ i)) (S (κ i)) H B l ∧
+          spins η (U i j) = stack (conf (g (κ i)) (S (κ i)) (a i) l false) ∧
+          spins η (U i (j + 1)) = stack (conf (g (κ i)) (S (κ i)) (a i) l true) := by
   classical
   have hK₀ : 1 ≤ K :=
     (by positivity : 0 < (2 ^ (degree (m + 1) + 1)) ^ ((2 * (m + 1) + 1) * N)).trans_le hK₃
@@ -687,7 +692,8 @@ theorem Setting.exists_labelled (h : Setting η Λ s κ g S C X T a I H B R M N)
   -- all together
   refine ⟨n, U, fun i j ↦ up (lab i j).cell (lab i j).height, fun i j ↦ (κ i, lab i j),
     ⟨hlen, fun i _ j _ ↦ hsub i j, fun i hi j hj ↦ ?_, fun i hi j hj ↦ ?_, fun r hr l V ↦ ?_,
-      fun y _ ↦ ?_, fun r hr W hW l ↦ ?_⟩, fun i hi ↦ ⟨?_, ?_, ?_⟩⟩
+      fun y _ ↦ ?_, fun r hr W hW l ↦ ?_⟩, fun i hi ↦ ⟨?_, ?_, ?_⟩, fun i hi j hj ↦
+    ⟨lab i j, rfl, hgood i hi j hj, ?_, ?_⟩⟩
   · -- one site at a time
     have h₁ : spins η (U i j) = stack (conf (g (κ i)) (S (κ i)) (a i) (lab i j) false) := by
       rw [← he₀]
@@ -746,6 +752,10 @@ theorem Setting.exists_labelled (h : Setting η Λ s κ g S C X T a I H B R M N)
       exact congrFun (conf_eq_of_notMem (h.support i hi) (a i) (hgood i hi j h') (e 0) hy) (y 0)
     · have h₁ : j = n i := by omega
       rw [h₁, hlast i hi]
+  · have h₁ := hspins' i hi j hj 0 (Nat.zero_le 1)
+    rwa [he₀, Nat.add_zero] at h₁
+  · have h₁ := hspins' i hi j hj 1 le_rfl
+    rwa [he₁] at h₁
 
 end Paths
 
