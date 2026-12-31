@@ -73,8 +73,6 @@ def IsMF (G : Type) [Group G] : Prop :=
 
 -- END SHARED BLOCK
 
-namespace HotelGroupNotHyperlinear
-
 /-- There is a finitely presented group that is not sofic, not hyperlinear and not MF. -/
 theorem main_result : ∃ (G : Type) (_ : Group G),
     Group.IsFinitelyPresented G ∧ ¬ IsSofic G ∧ ¬ IsHyperlinear G ∧ ¬ IsMF G := by
