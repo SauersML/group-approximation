@@ -33,6 +33,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 def cdelta {G : Type*} {m : ℕ} (a : (Fin (m + 1) → G) → ℂ) : (Fin (m + 2) → G) → ℂ :=
   fun x => ∑ j : Fin (m + 2), (-1 : ℂ) ^ (j : ℕ) * a (x ∘ j.succAbove)
 
+open Cover
+
 theorem pullG_pullG {f h : E → E} (hf : ContDiff ℝ ∞ f) (hh : ContDiff ℝ ∞ h) (b : Graded E) :
     pullG h (pullG f b) = pullG (f ∘ h) b := by
   funext n
@@ -103,7 +105,9 @@ theorem integrals_smul (k : ℕ) (x : Fin (k + 1) → Γ) (r : ℝ) (a : Graded 
 
 theorem integrals_zero (k : ℕ) (x : Fin (k + 1) → Γ) : c.integrals (0 : Graded E) k x = 0 := by
   have h := c.integrals_smul k x 0 (0 : Graded E)
-  rwa [zero_smul, zero_smul] at h
+  have e : (0 : ℝ) • (0 : Graded E) = 0 := smul_zero _
+  rw [e, zero_smul] at h
+  exact h
 
 theorem integrals_sum (k : ℕ) (x : Fin (k + 1) → Γ) {κ : Type*} (s : Finset κ) (r : κ → ℝ)
     {a : κ → Graded E} (ha : ∀ i, Smooth (a i)) :
@@ -195,6 +199,7 @@ theorem whit_eventually (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) {A : Set E}
       WW (fun i : c.near A hA => c.φ i.1) m (fun x => const0 (a fun j => (x j).1)) n w :=
   c.glob_eventually (β := fun x => const0 (a x)) (fun x => smooth_const0 _) hA (subset_refl _) n hy
 
+set_option maxHeartbeats 1000000 in
 theorem D_whit (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) :
     Whitney.D (c.whit m a) = c.whit (m + 1) (cdelta a) := by
   funext n z
@@ -211,7 +216,11 @@ theorem D_whit (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) :
   have hD : Whitney.D (c.whit m a) n z = Whitney.D (WW (fun i : T => c.φ i.1) m β) n z := by
     cases n with
     | zero => rfl
-    | succ n => exact (c.whit_eventually m a hA n hz).extDeriv_eq
+    | succ n =>
+      have h : c.whit m a n =ᶠ[𝓝 z]
+          WW (fun i : T => c.φ i.1) m (fun x => const0 (a fun j => (x j).1)) n :=
+        c.whit_eventually m a hA n hz
+      exact h.extDeriv_eq
   rw [hD, D_WW (fun i => c.contDiff_φ i.1) m β (fun x => smooth_const0 _)]
   have h0 : WW (fun i : T => c.φ i.1) m (fun x => Whitney.D (β x)) = 0 := by
     unfold WW
@@ -225,7 +234,11 @@ theorem D_whit (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) :
         change W1 (fun i : T => c.φ i.1) i (EW (fun i : T => c.φ i.1) l 0) = 0
         rw [ih]
         have h := W1_smul (φ := fun i : T => c.φ i.1) i 0 (0 : Graded E)
-        rwa [zero_smul, zero_smul] at h
+        have e : (0 : ℝ) • (0 : Graded E) = 0 := smul_zero _
+        rw [e, zero_smul] at h
+        exact h
+    change M (fun i : T => c.φ i.1) (x 0)
+      (EW (fun i : T => c.φ i.1) (List.ofFn (Fin.tail x)) (Whitney.D (β x))) = 0
     rw [e, e1]
     funext n w
     exact smul_zero _
@@ -356,7 +369,6 @@ theorem pullG_term (s : Γ) {m : ℕ} (x : Fin (m + 1) → Γ) (z : ℂ) :
       ext v
       change const0 (E := E) z 0 0 _ = const0 (E := E) z 0 0 v
       congr 1
-      exact Subsingleton.elim _ _
     | succ n =>
       ext v
       rfl
@@ -386,8 +398,9 @@ theorem pullG_whit (s : Γ) (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) :
     by_contra h
     exact hx (c.term_eventually_zero (smooth_const0 _) hA h
       (Metric.closedBall_mem_nhds (s • w) one_pos) n).self_of_nhds
-  set L := compContinuousLinearMapCLM (𝕜 := ℝ) (ι := Fin n) (G := ℂ)
-    (fderiv ℝ (fun y : E => s • y) w) with hL
+  set L : (E [⋀^Fin n]→L[ℝ] ℂ) →L[ℝ] (E [⋀^Fin n]→L[ℝ] ℂ) :=
+    ContinuousAlternatingMap.compContinuousLinearMapCLM
+      (fderiv ℝ (fun y : E => s • y) w) with hL
   have h1 : pullG (fun w : E => s • w) (c.whit m a) n w =
       L (∑ᶠ x : Fin (m + 1) → Γ, c.term x (const0 (a x)) n (s • w)) := rfl
   have h2 := L.toLinearMap.toAddMonoidHom.map_finsum hfin

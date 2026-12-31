@@ -100,7 +100,7 @@ theorem mtame_K (g : Diffeo E) : MTame 1 (K g) := by
           ((continuous_curry w).comp (h1.comp (continuous_id.smul continuous_const)))
       · exact ((continuous_curry w).comp_stronglyMeasurable
           ((continuous_compCLM (n := n + 1) (fderiv ℝ g.toFun (t • w))).comp_stronglyMeasurable
-          (hm (n + 1) (g.toFun (t • w))))).const_smul _
+          (hm (n + 1) (g.toFun (t • w))))).const_smul (t ^ n : ℝ)
     exact h.integral_prod_left'
   · set A₁ : Set E := g.inv '' A with hA₁
     have hA₁c : IsCompact A₁ := hA.image g.smooth_inv.continuous
@@ -139,7 +139,7 @@ theorem mtame_K (g : Diffeo E) : MTame 1 (K g) := by
         refine setLIntegral_mono' measurableSet_Ioc fun t ht => ?_
         have ht' : t ∈ Set.Icc (0 : ℝ) 1 := ⟨ht.1.le, ht.2⟩
         simp only [hf]
-        rw [← ofReal_norm, ← ENNReal.ofReal_mul (mul_nonneg
+        rw [← ofReal_norm, ← ofReal_norm (b i (n + 1) (g.toFun (t • w))), ← ENNReal.ofReal_mul (mul_nonneg
           (le_max_right _ _) (pow_nonneg hc₂ _))]
         refine ENNReal.ofReal_le_ofReal ?_
         rw [norm_smul, Real.norm_eq_abs, abs_pow, abs_of_nonneg ht.1.le]

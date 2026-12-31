@@ -136,7 +136,7 @@ theorem rips_bd {n : ℕ} {t : Fin (n + 1) → G} (ht : Rips R t) :
 theorem abs_bd_le {n : ℕ} (t : Fin (n + 1) → G) (y : Fin n → G) :
     |bd n (single t 1) y| ≤ (n + 1 : ℕ) := by
   classical
-  rw [bd_single, Finsupp.finset_sum_apply]
+  rw [bd_single, Finsupp.coe_finsetSum, Finset.sum_apply]
   refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun i _ => ?_ :
     _ ≤ ∑ _i : Fin (n + 1), (1 : ℝ)).trans_eq (by simp))
   rw [Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul, abs_mul, abs_pow, abs_neg, abs_one, one_pow,

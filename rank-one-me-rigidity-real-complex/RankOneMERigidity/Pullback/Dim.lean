@@ -100,7 +100,10 @@ theorem transport_free {I J : Type*} (a : Ω → G × I → H × J → ℝ≥0�
       have := hh h⁻¹ ω (1, i) (h, j)
       rw [inv_mul_cancel] at this
       exact this.symm
-    rw [lintegral_congr fun ω => tsum_congr fun h => e ω h]
+    have e' : (fun ω => ∑' h : H, ∑ j ∈ t, a ω (1, i) (h, j)) =
+        fun ω => ∑' h : H, ∑ j ∈ t, a (h⁻¹ • ω) (1, i) (1, j) :=
+      funext fun ω => tsum_congr (e ω)
+    rw [e']
     rw [lintegral_tsum fun h => (Finset.measurable_fun_sum _ fun j _ =>
       (ha _ _).comp (measurable_const_smul _)).aemeasurable,
       ← hY.lintegral_eq_tsum' (fun ω => ∑ j ∈ t, a ω (1, i) (1, j)),
@@ -114,7 +117,10 @@ theorem transport_free {I J : Type*} (a : Ω → G × I → H × J → ℝ≥0�
       have := hg g⁻¹ ω (g, i) (1, j)
       rw [inv_mul_cancel] at this
       exact this.symm
-    rw [lintegral_congr fun ω => tsum_congr fun g => e ω g]
+    have e' : (fun ω => ∑' g : G, ∑ i ∈ s, a ω (g, i) (1, j)) =
+        fun ω => ∑' g : G, ∑ i ∈ s, a (g⁻¹ • ω) (1, i) (1, j) :=
+      funext fun ω => tsum_congr (e ω)
+    rw [e']
     rw [lintegral_tsum fun g => (Finset.measurable_fun_sum _ fun i _ =>
       (ha _ _).comp (measurable_const_smul _)).aemeasurable,
       ← hX.lintegral_eq_tsum' (fun ω => ∑ i ∈ s, a ω (1, i) (1, j)),
