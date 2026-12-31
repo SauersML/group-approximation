@@ -150,7 +150,7 @@ Proved, library build green at 545b854861 (31 Dec):
 `mass_mul_vari_biUnion` (same file) splits the full variance into this part and the variance of the
 class means; the second part is what the word step must bound.
 
-**Item 1 below (`Theta_R`) is written** (CI status: see the next paragraph of commits):
+**Item 1 below (`Theta_R`) is proved** (library green, CI run 53002285923):
 * `ClusterExpansion/Interaction.lean`: particles with many-body interactions as a polymer gas.
 * `Stepped/ThetaConfig.lean`, `ThetaBounds.lean`: clusters by their feet, shift invariance, bounds.
 * `Stepped/Theta.lean`: `Env`, `sum_stepWeight_eq_Z` (the sum over a class is a partition function).
