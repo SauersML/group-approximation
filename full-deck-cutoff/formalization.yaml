@@ -1,0 +1,203 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A full deck of cards on the hypercube, on Hamming graphs, and on any product of n small connected
+    networks has total variation cutoff (answers the open problem in Remark 1 of Hermon and Salez)
+  description: >-
+    Put a different card on every place of a finite network and let the two cards at the ends of each
+    edge change places at random moments (the interchange process). J. Hermon and J. Salez proved that on
+    products of n graphs with a fixed number of places the mixing time is of order n, and in Remark 1,
+    about the Hamming graphs (the hypercube included), called a true cutoff "a fascinating open problem".
+    The theorems give it: on the words of length n over q letters the deck has total variation cutoff at
+    the time n log q / (2q), for the hypercube n log 2 / 4. More generally, for any sequence of products
+    of n connected networks with between 2 and l places each, with l fixed and arbitrary symmetric rates,
+    the deck has cutoff at half the relaxation time of one card times the logarithm of the number of
+    cards, from every start. The upper bound uses the octopus inequality of Caputo, Liggett and
+    Richthammer (proved here too), the comparison with the heat kernel of Hermon, Kozma and Salez (proved
+    here too), a bound by rows and columns, and the Golden-Thompson inequality; the method of the lower
+    bound is Wilson's. The theorems use only the axioms propext, Classical.choice and Quot.sound. AI
+    agents, directed by Sauers, found the argument and wrote the Lean proof and all text, this abstract
+    included. No human expert has reviewed this work. We make no claim of priority.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.PR, math.CO]
+  msc2020: ["60J27", "60B15", "60K35", "05C81"]
+
+sources:
+  - title: A full deck on products of networks mixes abruptly
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof, the metadata and all text, under the author's
+          direction
+    note: >-
+      The written proof is in the public repository SauersML/group-approximation, pages
+      research/a-full-deck-on-products-of-networks-mixes-abruptly.md and
+      research/a-full-deck-on-the-hypercube-mixes-abruptly.md. They contain further statements that are
+      not formalized, among them the bound in the chi-squared distance.
+
+  - title: "The interchange process on high-dimensional products"
+    authors: [Jonathan Hermon, Justin Salez]
+    year: 2021
+    type: paper
+    id: https://arxiv.org/abs/1905.02146
+    location: "Remark 1"
+    relationship: formalizes
+    note: "The question, Remark 1: \"Improving this to a true cutoff (i.e. C_l = c_l) remains a fascinating open problem.\" Its Corollary 2 is the order n of the mixing time, which settled a conjecture of D. Wilson. Published in Ann. Appl. Probab. (2021)."
+
+  - title: "Mixing times of lozenge tiling and card shuffling Markov chains"
+    authors: [David Bruce Wilson]
+    year: 2004
+    type: paper
+    id: https://arxiv.org/abs/math/0102193
+    location: "Section 9.1"
+    relationship: background
+    note: "The method of the lower bound, and in Section 9.1 the lower bound for the hypercube with the sharp constant. Ann. Appl. Probab. 14 (2004)."
+
+  - title: "Proof of Aldous' spectral gap conjecture"
+    authors: [Pietro Caputo, Thomas M. Liggett, Thomas Richthammer]
+    year: 2010
+    type: paper
+    id: https://arxiv.org/abs/0906.1238
+    location: "Theorem 2.3"
+    relationship: background
+    note: "The octopus inequality, Theorem 2.3. J. Amer. Math. Soc. 23 (2010), 831-851. The Lean proof of it is adapted from the repository google-deepmind/formal-papers (Apache-2.0)."
+
+  - title: "Universality of cutoff for the Exclusion Process"
+    authors: [Jonathan Hermon, Gady Kozma, Justin Salez]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2609.31187
+    location: "Proposition 3"
+    relationship: background
+    note: "The comparison with the heat kernel (Proposition 3), and the plan to treat low and high layers differently."
+
+  - title: "Spectral comparison on Specht modules and mixing of the interchange process"
+    authors: [Gil Alon]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2610.22151
+    relationship: background
+    note: "An energy bound for a layer, used in the written proof for the hypercube. The Lean proof works with sums over sets of cards instead."
+
+  - title: "The interchange process versus independent random walks"
+    authors: [Haoran Zhu]
+    year: 2026
+    type: paper
+    id: https://haoran-horace-zhu.github.io/assets/pdf/zhu-interchange-process-versus-independent-random-walks.pdf
+    relationship: background
+    note: "Nearest other work: cutoff for the whole deck in the L^p distances, 1 < p < infinity, for every sequence of networks, at a time known up to a constant factor. An AI agent searched the text by words and found no statement about total variation cutoff for these networks."
+
+  - title: "Cutoffs for exclusion and interchange processes on finite graphs"
+    authors: [Joe P. Chen, Rodrigo Marinho]
+    year: 2020
+    type: paper
+    id: https://arxiv.org/abs/2010.16227
+    relationship: background
+    note: "Announced cutoff for the full deck on the hypercube. Listed by arXiv as withdrawn, with the comment \"There is a gap in the proof in Section 5 of the paper\". Only the abstract was read."
+
+  - title: "From independent walks to interacting particles"
+    authors: [Jonathan Hermon]
+    year: 2026
+    type: other
+    relationship: background
+    note: "A talk announced for the UBC mathematics colloquium in autumn 2026, which may contain a theorem of this kind. We know only search excerpts of its abstract."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    FullDeckCutoff/Challenge.lean states four theorems: total variation cutoff for the deck on Hamming
+    graphs, on the hypercube, and on products of small connected networks with symmetric rates; and the
+    spectral gap of a product is the smallest gap of its factors. FullDeckCutoff/Defs.lean repeats the
+    definitions, and FullDeckCutoff/Solution.lean proves the theorems. The statement of the written
+    proof about the chi-squared distance is not formalized as a theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: FullDeckCutoff.cutoff_hamming
+      file: FullDeckCutoff/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-full-deck-cutoff.json
+    - declaration: FullDeckCutoff.cutoff_hypercube
+      file: FullDeckCutoff/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-full-deck-cutoff.json
+    - declaration: FullDeckCutoff.cutoff_products
+      file: FullDeckCutoff/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-full-deck-cutoff.json
+    - declaration: FullDeckCutoff.spectralGap_productRates
+      file: FullDeckCutoff/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-full-deck-cutoff.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument and wrote the Lean development, the metadata and all text. The author
+    directed the work. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    Only total variation. Cutoff is stated for factors 1 - d and 1 + d of the cutoff time with 0 < d < 1;
+    that the distance does not increase with time, which covers larger factors, is not stated as a
+    theorem. Each edge of a Hamming graph rings at rate 1. Remark 1 writes its bounds (21) and (22) with
+    the mixing time divided by l^n, while its Corollary 2 gives the order n log l; we read the question as
+    whether the lower and upper constants of the mixing time on its true order agree, which does not
+    depend on this. Uniformity in the networks and the start is expressed by taking them arbitrary for
+    every n. Products of networks other than complete graphs, and arbitrary rates, go beyond the
+    question.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The written proof for products of networks was read line by line by one AI agent other than its
+    author. No human expert has reviewed this work.
+
+alignment:
+  namespace: FullDeckCutoff
+  statements:
+    - source: "J. Hermon and J. Salez, arXiv:1905.02146, Remark 1"
+      lean: FullDeckCutoff.cutoff_hamming
+      module: FullDeckCutoff.Challenge
+      status: "proved"
+      note: "Answers the question."
+    - source: "J. Hermon and J. Salez, arXiv:1905.02146, Remark 1"
+      lean: FullDeckCutoff.cutoff_hypercube
+      module: FullDeckCutoff.Challenge
+      status: "proved"
+      note: "The case of two letters."
+    - source: "research/a-full-deck-on-products-of-networks-mixes-abruptly.md"
+      lean: FullDeckCutoff.cutoff_products
+      module: FullDeckCutoff.Challenge
+      status: "proved"
+      note: "A wider theorem; total variation part."
+    - source: "research/a-full-deck-on-products-of-networks-mixes-abruptly.md"
+      lean: FullDeckCutoff.spectralGap_productRates
+      module: FullDeckCutoff.Challenge
+      status: "proved"
+      note: "Identifies the relaxation time in cutoff_products with that of the slowest factor."
+
+acknowledgements: >-
+  The question is from the paper of Jonathan Hermon and Justin Salez. The octopus inequality is due to
+  Pietro Caputo, Thomas Liggett and Thomas Richthammer, and its Lean proof is adapted from the work of the
+  PaperLib contributors in google-deepmind/formal-papers. The comparison with the heat kernel is due to
+  Jonathan Hermon, Gady Kozma and Justin Salez, the method of the lower bound to David Wilson, and the
+  trace inequality to Sidney Golden and Colin Thompson. Built on Lean 4 and Mathlib, with the work of all
+  their contributors. We claim no approval by anybody cited here.

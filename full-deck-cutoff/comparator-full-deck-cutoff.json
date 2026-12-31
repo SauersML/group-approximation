@@ -1,0 +1,15 @@
+{
+  "challenge_module": "FullDeckCutoff.Challenge",
+  "solution_module": "FullDeckCutoff.Solution",
+  "theorem_names": [
+    "FullDeckCutoff.cutoff_hamming",
+    "FullDeckCutoff.cutoff_hypercube",
+    "FullDeckCutoff.cutoff_products",
+    "FullDeckCutoff.spectralGap_productRates"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
