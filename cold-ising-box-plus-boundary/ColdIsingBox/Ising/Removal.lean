@@ -1148,7 +1148,7 @@ theorem exists_paths (hk : 2 ≤ m + 1) : ∃ c₁ c a : ℝ, 0 ≤ c₁ ∧ 1 �
       exact known_of_path hk hflat hG b (by omega)
     · obtain ⟨s, rfl⟩ := Nat.exists_eq_add_of_le h'
       obtain ⟨l', e, h₁⟩ := hknown _ hi s (by omega)
-      rw [Nat.add_assoc, Bubbles.joined_add, Bubbles.joined_add, e]
+      rw [Nat.add_assoc (RearrangePaths.steps ⟨U, G⟩), Bubbles.joined_add, Bubbles.joined_add, e]
       exact h₁ b
 
 /-- The theorem `typicalPaths_of_rareGroups`, with the dimension of the base written `1 + 1`. -/
