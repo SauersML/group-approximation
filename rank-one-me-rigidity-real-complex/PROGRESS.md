@@ -2,7 +2,7 @@
 
 ## State
 The four theorems of `Challenge.lean` are proved in `Solution.lean`, with no hypothesis. No `sorry`
-outside `Challenge.lean`, no `axiom`. Next: `[build-only]`, then `[preflight]`.
+outside `Challenge.lean`, no `axiom`. Preflight is green at afd653bb3f (run 53010203286). Not submitted.
 
 Route for density of pullbacks (von Neumann dimension counted in `l^2`, no crossed product):
 1. `Pullback/{Ell,Tuples,Proj,Dim,Field,Geo,Cuts,Density}.lean`: discrete density: every cocycle of
