@@ -744,8 +744,10 @@ theorem card_open_ge {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T)
     (((n a : ℕ) + 1) * (K.words (up n a)).card : ℝ) ≤ 200 ^ K.w a *
       ∑ x ∈ K.words (up n a),
         (((letterPlaces x (.inr a)).filter fun i ↦ K.Open x i a).card : ℝ) := by
-  set m := up n a with hm
-  set w := K.w a with hw
+  obtain ⟨m, hm⟩ : ∃ m, m = up n a := ⟨_, rfl⟩
+  obtain ⟨w, hw⟩ : ∃ w, w = K.w a := ⟨_, rfl⟩
+  rw [← hm] at hu ⊢
+  rw [← hw]
   have cpos := card_words_pos h hu
   have hf : K.Fits m := (mem_words.1 (card_pos.1 cpos).choose_spec).1
   obtain ⟨b1, b2, b3, b4⟩ := typical_bounds h hu
@@ -753,16 +755,16 @@ theorem card_open_ge {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T)
   have hT := h.T_large
   have hl := h.l_le
   have hl1 := h.l₁_le
-  have wl : w ≤ K.l := h.w_le a
+  have wl : w ≤ K.l := hw ▸ h.w_le a
   have hY := abs_le.1 h.Y_le
   have su := fits_signs h hf
-  set c := K.cnt m with hc
-  set u := c (.inl true) with hcu
-  set v := c (.inl false) with hcv
-  set k := ∑ d, c (.inr d) with hk
-  have eu : u = ((K.T + K.Y - K.k₂ m - K.k₃ m) / 2).toNat := cnt_true m
-  have ev : v = ((K.T - K.Y - K.k₂ m + K.k₃ m) / 2).toNat := cnt_false m
-  have ek : ∀ d, c (.inr d) = m d := cnt_inr m
+  obtain ⟨c, hc⟩ : ∃ c, c = K.cnt m := ⟨_, rfl⟩
+  obtain ⟨u, hcu⟩ : ∃ u, u = c (.inl true) := ⟨_, rfl⟩
+  obtain ⟨v, hcv⟩ : ∃ v, v = c (.inl false) := ⟨_, rfl⟩
+  obtain ⟨k, hk⟩ : ∃ k, k = ∑ d, c (.inr d) := ⟨_, rfl⟩
+  have eu : u = ((K.T + K.Y - K.k₂ m - K.k₃ m) / 2).toNat := by rw [hcu, hc, cnt_true]
+  have ev : v = ((K.T - K.Y - K.k₂ m + K.k₃ m) / 2).toNat := by rw [hcv, hc, cnt_false]
+  have ek : ∀ d, c (.inr d) = m d := fun d ↦ by rw [hc, cnt_inr]
   have kk : (k : ℤ) = K.k₁ m := by
     rw [k₁_eq_sum, hk]
     exact congrArg _ (sum_congr rfl fun d _ ↦ ek d)
@@ -771,19 +773,24 @@ theorem card_open_ge {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T)
   obtain ⟨I, hI⟩ : ∃ I : ℕ, I + 2 * K.l₁ = u + v := ⟨u + v - 2 * K.l₁, by omega⟩
   have fz := hf.2
   have uT : K.T ≤ 4 * u ∧ K.T ≤ 4 * v ∧ 5 * I ≥ 2 * K.T + 10 * w := by omega
-  set c' : Bool ⊕ A → ℕ := fun x ↦ c x - (alt w : List (Bool ⊕ A)).count x with hc'
-  have eu' : c' (.inl true) = u - w :=
-    congrArg (fun j ↦ u - j) (count_alt (A := A) w (.inl true))
-  have ev' : c' (.inl false) = v - w :=
-    congrArg (fun j ↦ v - j) (count_alt (A := A) w (.inl false))
-  have ek' : ∀ d, c' (.inr d) = c (.inr d) := fun d ↦
-    congrArg (fun j ↦ c (.inr d) - j) (count_alt (A := A) w (.inr d))
+  obtain ⟨c', hc'⟩ : ∃ c' : Bool ⊕ A → ℕ,
+      c' = fun x ↦ c x - (alt w : List (Bool ⊕ A)).count x := ⟨_, rfl⟩
+  have ec' : ∀ x, c' x = c x - (alt w : List (Bool ⊕ A)).count x := fun x ↦ by rw [hc']
+  have eu' : c' (.inl true) = u - w := by
+    have a : (alt w : List (Bool ⊕ A)).count (.inl true) = w := count_alt w (.inl true)
+    rw [ec', a, ← hcu]
+  have ev' : c' (.inl false) = v - w := by
+    have a : (alt w : List (Bool ⊕ A)).count (.inl false) = w := count_alt w (.inl false)
+    rw [ec', a, ← hcv]
+  have ek' : ∀ d, c' (.inr d) = c (.inr d) := fun d ↦ by
+    have a : (alt w : List (Bool ⊕ A)).count (.inr d) = 0 := count_alt w (.inr d)
+    rw [ec', a, Nat.sub_zero]
   obtain ⟨u', hu'⟩ : ∃ u', u = u' + w := ⟨u - w, by omega⟩
   obtain ⟨v', hv'⟩ : ∃ v', v = v' + w := ⟨v - w, by omega⟩
   obtain ⟨I', hI'⟩ : ∃ I', I = I' + 2 * w := ⟨I - 2 * w, by omega⟩
   replace eu' : c' (.inl true) = u' := by rw [eu']; omega
   replace ev' : c' (.inl false) = v' := by rw [ev']; omega
-  set W := (lists c').filter K.Quiet with hWd
+  obtain ⟨W, hWd⟩ : ∃ W, W = (lists c').filter K.Quiet := ⟨_, rfl⟩
   have X : ((lists c).filter K.Quiet).card *
       ((I.factorial * ∏ d, (c (.inr d)).factorial) * (u.factorial * v.factorial)) =
       (I + k).factorial * (u + v).factorial := card_quiet (K := K) c I hI
@@ -795,7 +802,7 @@ theorem card_open_ge {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T)
     exact z
   have ew : K.words m = (lists c).filter K.Quiet := by
     unfold words
-    rw [if_pos hf]
+    rw [if_pos hf, hc]
   rw [← ew] at X
   -- the two numbers of words
   have main : ((K.words m).card : ℝ) ≤ 200 ^ w * W.card := by
@@ -808,9 +815,8 @@ theorem card_open_ge {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T)
       ∑ x ∈ K.words m, ((letterPlaces x (.inr a)).filter fun i ↦ K.Open x i a).card := by
     have places : ∀ y ∈ W, (letterPlaces y (.inr a : Bool ⊕ A)).card = (n a : ℕ) + 1 := by
       intro y hy
-      rw [card_letterPlaces, mem_lists.1 (mem_filter.1 hy).1]
-      change c' (.inr a) = _
-      rw [ek', ek]
+      rw [hWd] at hy
+      rw [card_letterPlaces, mem_lists.1 (mem_filter.1 hy).1, ek', ek, hm]
       exact up_same ha
     have e : W.card * ((n a : ℕ) + 1) =
         (W.sigma fun y ↦ letterPlaces y (.inr a : Bool ⊕ A)).card := by
@@ -824,19 +830,23 @@ theorem card_open_ge {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T)
       obtain ⟨hy, hi⟩ := hp
       have hi' : y[i]? = some (.inr a) := (mem_filter.1 hi).2
       have il := (List.getElem?_eq_some_iff.1 hi').1
+      rw [hWd] at hy
       obtain ⟨yc, yq⟩ := mem_filter.1 hy
       refine ⟨?_, mem_filter.2 ⟨mem_filter.2 ⟨mem_range.2 ?_, ?_⟩, open_ins il⟩⟩
       · rw [ew, mem_filter, mem_lists]
         refine ⟨fun x ↦ ?_, quiet_ins hi' yq⟩
-        rw [count_ins, mem_lists.1 yc x]
+        rw [count_ins, mem_lists.1 yc x, ec' x, ← hw]
         refine Nat.sub_add_cancel ?_
-        rw [count_alt]
         rcases x with (_ | _) | d
-        · change w ≤ v
+        · have a : (alt w : List (Bool ⊕ A)).count (.inl false) = w := count_alt w (.inl false)
+          rw [a, ← hcv]
           omega
-        · change w ≤ u
+        · have a : (alt w : List (Bool ⊕ A)).count (.inl true) = w := count_alt w (.inl true)
+          rw [a, ← hcu]
           omega
-        · exact Nat.zero_le _
+        · have a : (alt w : List (Bool ⊕ A)).count (.inr d) = 0 := count_alt w (.inr d)
+          rw [a]
+          exact Nat.zero_le _
       · unfold ins
         rw [List.length_append, List.length_append, List.length_take, List.length_drop]
         omega
