@@ -466,7 +466,7 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
         (q.1.2, label (flatPair g q.1) q.2) = l ∧ upPath g W q.1 (q.2 + r') = V with hF
     refine le_trans (le_of_eq (congrArg Finset.card (Finset.ext fun x ↦ ?_)))
       (show F.card ≤ K' from ?_)
-    · simp only [hF, Finset.mem_filter, Finset.mem_image, Finset.mem_sigma]
+    · simp only [hF, Finset.mem_filter, Finset.mem_sigma]
     rcases F.eq_empty_or_nonempty with e | ⟨q₀, hq₀⟩
     · rw [e, Finset.card_empty]
       exact Nat.zero_le _
@@ -515,8 +515,7 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
             a.symm.trans ((congrArg (fun S ↦ spins (ground g) S (site x z')) eV).trans a₀)
           have e' : ind q.1.1 (site x z') = ind q₀.1.1 (site x z') := add_left_cancel e
           change site x z' ∈ q.1.1 ↔ site x z' ∈ q₀.1.1
-          by_cases a₁ : site x z' ∈ q.1.1 <;> by_cases a₂ : site x z' ∈ q₀.1.1 <;>
-            simp_all [ind]
+          rw [← Contours.ind_ne_zero, ← Contours.ind_ne_zero, e']
         have hflat : cols 0 (flatOf g q.1.1) x = cols 0 (flatOf g q₀.1.1) x := by
           have key : ∀ U ∈ Ts, Compatible b₀ (cols 0 (flatOf g U)) ∧
               cols g U = graft b₀ (cols 0 (flatOf g U)) := by
@@ -602,7 +601,7 @@ theorem stepLabelled (h : Carried g b₀ T Ts D Ds)
     rcases L.eq_empty_or_nonempty with e | ⟨l₀, hl₀⟩
     · rw [e, Finset.card_empty]
       exact Nat.zero_le _
-    obtain ⟨-, -, -, -, -, e₀, hD₀, -⟩ := hmem l₀ hl₀
+    obtain ⟨_, _, _, _, _, e₀, hD₀, _⟩ := hmem l₀ hl₀
     rw [e₀] at hD₀
     have hflatK := f.labelled.labels (downSite b₀ y) hD₀
     set 𝒢 := L.image Prod.fst with h𝒢
