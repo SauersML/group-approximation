@@ -366,8 +366,8 @@ lemma mem_Ends (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W : ℝ}
 def CutVertex (x e : ℂ) (a W : ℝ) (l : List ℂ) (i : ℕ) (j : ℤ) : Prop :=
   ∃ q, q + 1 < l.length ∧ (∀ q' ≤ q, ((starRingEnd ℂ) e * (l.getD q' 0 - x)).re < i * a) ∧
     (i : ℝ) * a ≤ ((starRingEnd ℂ) e * (l.getD (q + 1) 0 - x)).re ∧
-    |((starRingEnd ℂ) e * (l.getD (q + 1) 0 - x)).im|
-      ≤ (|(j : ℝ)| + 1 / 2) * W + dist (l.getD q 0) (l.getD (q + 1) 0)
+    |((starRingEnd ℂ) e * (l.getD (q + 1) 0 - x)).im - j * W|
+      ≤ W / 2 + dist (l.getD q 0) (l.getD (q + 1) 0)
 
 set_option maxHeartbeats 1600000 in
 /-- **A route from `x` to `x + k a e` gives cells on the cuts** with
@@ -808,18 +808,14 @@ lemma decompose_cuts (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W 
       have ji : j i = J i := by simp [hj, hi1, hik]
       have hpm := hp i c.2.2.1 c.2.2.2
       refine ⟨p i, by omega, hbef i c.2.2.1 c.2.2.2, hpge i c.2.2.1 c.2.2.2, ?_⟩
-      change |g (v (p i + 1))| ≤ (|(j i : ℝ)| + 1 / 2) * W + δ (p i)
+      change |g (v (p i + 1)) - (j i : ℝ) * W| ≤ W / 2 + δ (p i)
       rw [ji]
-      have h1 : |g (Pt i)| ≤ |(J i : ℝ)| * W + W / 2 := by
-        have h2 := abs_sub_abs_le_abs_sub (g (Pt i)) ((J i : ℝ) * W)
-        rw [abs_mul, abs_of_pos hW] at h2
-        linarith [JW i]
       have h3 : dist (Pt i) (v (p i + 1)) ≤ δ (p i) := by
         rw [(hPd i c).2]
         exact mul_le_of_le_one_left (hδ0 _) (by linarith [ht0 i c.2.2.1 c.2.2.2])
-      have h4 := abs_sub_abs_le_abs_sub (g (v (p i + 1))) (g (Pt i))
+      have h4 := abs_sub_le (g (v (p i + 1))) (g (Pt i)) ((J i : ℝ) * W)
       have h5 := (hgd (v (p i + 1)) (Pt i)).trans ((dist_comm _ _).le.trans h3)
-      linarith
+      linarith [JW i]
     refine finish j (by simp [hj]) (by simp [hj]) 0 h9 ?_ (fun _ _ => cuts)
     have hsum := Finset.sum_le_sum piece
     rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,

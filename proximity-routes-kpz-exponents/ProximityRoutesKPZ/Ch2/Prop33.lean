@@ -5,15 +5,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ProximityRoutesKPZ.Ch2.AtRecords
+public import ProximityRoutesKPZ.Ch2.VarUpper
 public import ProximityRoutesKPZ.Ch2.QLittle
 public import ProximityRoutesKPZ.Ch2.Records
 
 /-!
-# Chapter 2, §3: Proposition 3.3, reduced to the upper bound of the variance
+# Chapter 2, §3: Proposition 3.3
 
-`VarUpper` is the upper bound `Var T_L ≤ C (L / s) log ^ 2 (2 L / s) R(s) ^ 2` at records, which is
-still open. With Lemma 3.2 (`exists_variance`) and the iteration (`exists_ratio_bound`) it gives
-Proposition 3.3.
+From the upper bound of the variance (`exists_var_upper`), Lemma 3.2 (`exists_variance`) and the
+iteration (`exists_ratio_bound`).
 -/
 
 @[expose] public section
@@ -27,14 +27,6 @@ namespace ProximityRoutesKPZ
 namespace Ch2
 
 universe u
-
-/-- **Open step**: the upper bound of the variance at records, by Efron-Stein on strips. -/
-def VarUpper (E : Set ℂ → ℂ → ℂ → Prop) (α μ : ℝ) : Prop :=
-  ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-    (ω : Ω → Set ℂ), IsPoissonProcess P ω → ∃ C L0 s0 : ℝ, 0 < C ∧ ∀ L : ℕ,
-      IsRecord (fun n : ℕ => qdev E μ P ω n) α L → L0 ≤ (L : ℝ) → ∀ s : ℝ, s0 ≤ s → s ≤ L →
-        ∫ a, (tau E μ ω L a - ∫ b, tau E μ ω L b ∂P) ^ 2 ∂P
-          ≤ C * (L / s) * log (2 * L / s) ^ 2 * Rq (fun n : ℕ => qdev E μ P ω n) α s ^ 2
 
 /-- A large number `B` with `K log (2 B) ≤ B ^ (1 / 5)`. -/
 lemma exists_large_base {K : ℝ} (hK : 0 < K) :
@@ -55,17 +47,17 @@ lemma exists_large_base {K : ℝ} (hK : 0 < K) :
   rw [hc]
   field_simp
 
-/-- **Proposition 3.3**, given the upper bound of the variance. -/
-theorem exists_ratio_of_varUpper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) (α : ℝ)
+/-- **Proposition 3.3.** -/
+theorem exists_ratio (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) (α : ℝ)
     (hα : 0 < α) (hα3 : α ≤ 1 / 3) :
-    ∃ μ : ℝ, 1 < μ ∧ (VarUpper.{u} E α μ →
-      ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-        (ω : Ω → Set ℂ), IsPoissonProcess P ω → ∃ C : ℝ, 0 < C ∧ ∀ s t : ℝ, 1 ≤ s → s ≤ t →
-          Rq (fun n : ℕ => qdev E μ P ω n) α t
-            ≤ C * (t / s) ^ (7 / 10 : ℝ) * Rq (fun n : ℕ => qdev E μ P ω n) α s) := by
+    ∃ μ : ℝ, 1 < μ ∧ ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (ω : Ω → Set ℂ), IsPoissonProcess P ω → ∃ C : ℝ, 0 < C ∧ ∀ s t : ℝ, 1 ≤ s → s ≤ t →
+        Rq (fun n : ℕ => qdev E μ P ω n) α t
+          ≤ C * (t / s) ^ (7 / 10 : ℝ) * Rq (fun n : ℕ => qdev E μ P ω n) α s := by
   obtain ⟨μ, hμ1, hlim, c, η, L0, hc, hη, hL0, hlow⟩ := exists_variance.{u} E hE α hα hα3
   obtain ⟨μ', hμ', hq⟩ := exists_mu_qdev.{u} E hE
-  refine ⟨μ, hμ1, fun hV Ω _ P _ ω hω => ?_⟩
+  obtain ⟨C, hC, hup⟩ := exists_var_upper.{u} E hE α hα hα3 μ hμ1.le
+  refine ⟨μ, hμ1, fun Ω _ P _ ω hω => ?_⟩
   -- the two constants `μ` are the same
   have hμμ : μ = μ' := by
     have key : ∀ ν : ℝ, 0 < ν →
@@ -87,12 +79,12 @@ theorem exists_ratio_of_varUpper (E : Set ℂ → ℂ → ℂ → Prop) (hE : Is
   set q : ℕ → ℝ := fun n : ℕ => qdev E μ P ω n with hqdef
   have hRo := tendsto_Rq_div (q := q) (α := α) hα.le (by linarith) hqo
   obtain ⟨T, hT⟩ := eventually_atTop.1 (hRo.eventually_le_const hη)
-  obtain ⟨C, L1, s0, hC, hup⟩ := hV Ω P ω hω
   set K : ℝ := √(C / c) with hK
   have hK0 : 0 < K := sqrt_pos.2 (div_pos hC hc)
   obtain ⟨B, hB1, hBK⟩ := exists_large_base hK0
   have hB0 : 0 < B := one_pos.trans hB1
-  set t0 : ℝ := max (max 1 T) (max s0 (max L0 L1)) with ht0
+  obtain ⟨s0, hs0⟩ := hup B hB1.le Ω P ω hω hqo
+  set t0 : ℝ := max (max 1 T) (max s0 L0) with ht0
   have ht01 : 1 ≤ t0 := (le_max_left _ _).trans (le_max_left _ _)
   refine exists_ratio_bound (B := B) (β := 7 / 10) (t₀ := t0) hα.le (by norm_num) hB1 ht01
     fun t ht => ?_
@@ -102,10 +94,7 @@ theorem exists_ratio_of_varUpper (E : Set ℂ → ℂ → ℂ → Prop) (hE : Is
   have htp : 0 < t := one_pos.trans_le ht1
   have htT : T ≤ t := ((le_max_right _ _).trans (le_max_left _ _)).trans ht
   have hts : s0 ≤ t := ((le_max_left _ _).trans (le_max_right _ _)).trans ht
-  have htL0 : L0 ≤ t :=
-    (((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)).trans ht
-  have htL1 : L1 ≤ t :=
-    (((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)).trans ht
+  have htL0 : L0 ≤ t := ((le_max_right _ _).trans (le_max_right _ _)).trans ht
   obtain ⟨L, hrec, htL, hLB, he⟩ := exists_record_of_ratio (q := q) (α := α) (β := 7 / 10)
     hB1.le (by linarith) htp hcon
   have hLp : (0 : ℝ) < L := htp.trans htL
@@ -113,7 +102,7 @@ theorem exists_ratio_of_varUpper (E : Set ℂ → ℂ → ℂ → Prop) (hE : Is
     have := hT L (htT.trans htL.le)
     rwa [div_le_iff₀ hLp] at this
   have h1 := hlow Ω P ω hω L hrec (htL0.trans htL.le) hRL
-  have h2 := hup L hrec (htL1.trans htL.le) t hts htL.le
+  have h2 := hs0 L t hts htL.le hLB
   set r : ℝ := L / t with hr
   have hr1 : 1 ≤ r := (one_le_div htp).2 htL.le
   have hr0 : 0 < r := one_pos.trans_le hr1
