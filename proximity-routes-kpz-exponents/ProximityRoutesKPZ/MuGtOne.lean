@@ -151,8 +151,8 @@ theorem exists_longer {E : Set ℂ → ℂ → ℂ → Prop} (hE : IsNetworkRule
   set l := side k with hl
   have hl1 : (1 : ℝ) ≤ l := by
     rw [hl]
-    unfold side
-    nlinarith
+    exact one_le_mul_of_one_le_of_one_le (by norm_num)
+      (one_le_pow₀ (le_trans (by norm_num) hkr))
   set p : ℝ≥0∞ := ENNReal.ofReal ε with hp
   have hp1 : p ≤ 1 := by
     rw [hp, ENNReal.ofReal_le_one, hε]
@@ -292,7 +292,7 @@ theorem exists_longer {E : Set ℂ → ℂ → ℂ → Prop} (hE : IsNetworkRule
     have near0 : ∀ (y w : ℂ), w ∈ nearest (ω a) y → dist y w = infDist y (ω a) := by
       intro y w hw
       refine le_antisymm ?_ (infDist_le_dist_of_mem hw.1)
-      exact (le_infDist (hnear y).1.of_subtype_nonempty_of_subset_nearest).2 hw.2
+      exact (le_infDist ⟨w, hw.1⟩).2 hw.2
     have d0 := near0 0 s hs
     have dr := near0 r t ht
     have hr' : dist (0 : ℂ) (r : ℂ) = r := by
@@ -301,7 +301,7 @@ theorem exists_longer {E : Set ℂ → ℂ → ℂ → Prop} (hE : IsNetworkRule
       have h1 := dist_triangle4 (0 : ℂ) s t r
       rw [hr', d0, dist_comm t, dr] at h1
       linarith
-    have low : dist s t ≤ pathLength γ := dist_le_pathLength hsh htl
+    have low : dist s t ≤ pathLength γ := dist_le_pathLength γ s t hsh htl
     by_cases haZ : a ∈ Z
     · rw [indicator_of_notMem (by simpa using haZ), add_zero, ← hT]
       exact base.trans low
@@ -418,14 +418,17 @@ theorem exists_longer {E : Set ℂ → ℂ → ℂ → Prop} (hE : IsNetworkRule
   obtain ⟨ir, mr⟩ := hinf Ω P ω h (r : ℂ)
   have iZ : Integrable (Zᶜ.indicator fun _ => c1 * r) P := (integrable_const _).indicator hZm.compl
   have ic : Integrable (fun _ : Ω => r) P := integrable_const _
-  have key := integral_mono_ae (((ic.sub i0).sub ir).add iZ) (integrable_T h hE 0 r) point
-  have e : ∫ a, ((((fun _ => r) - fun a => infDist 0 (ω a)) - fun a => infDist (r : ℂ) (ω a))
-      + Zᶜ.indicator fun _ => c1 * r) a ∂P
+  have i1 : Integrable (fun a => r - infDist 0 (ω a)) P := ic.sub i0
+  have i2 : Integrable (fun a => r - infDist 0 (ω a) - infDist (r : ℂ) (ω a)) P := i1.sub ir
+  have key := integral_mono_ae (i2.add iZ) (integrable_T h hE 0 r) point
+  have e : ∫ a, (r - infDist 0 (ω a) - infDist (r : ℂ) (ω a)
+      + Zᶜ.indicator (fun _ => c1 * r) a) ∂P
       = r - ∫ a, infDist 0 (ω a) ∂P - ∫ a, infDist (r : ℂ) (ω a) ∂P
         + P.real Zᶜ * (c1 * r) := by
-    rw [integral_add' ((ic.sub i0).sub ir) iZ, integral_sub' (ic.sub i0) ir,
-      integral_sub' ic i0, integral_const, integral_indicator_const _ hZm.compl]
+    rw [integral_add i2 iZ, integral_sub i1 ir, integral_sub ic i0, integral_const,
+      integral_indicator_const _ hZm.compl]
     simp
+  simp only [Pi.add_apply] at key
   rw [e] at key
   have hPc : 1 / 2 ≤ P.real Zᶜ := by
     rw [probReal_compl_eq_one_sub hZm]
