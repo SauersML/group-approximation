@@ -77,6 +77,24 @@ Changes of the setup: the padding is now `K = C log_2 L` (before `C L`), as in t
 dimension three; the errors needed are now `L^(-2 (c1 + d + 1))`, so `err n L = L^(-(4 n + 14))`
 (`L^(-18)` for `d = 3`; the flat interface gives `L^(-60)`).
 
+## P6 (standard groups given the special group)
+Proved, library build green at 8419c65c67 (31 Dec):
+* `Stepped/Slab.lean`: `stepClass g Q H M b₀ S` (base and special walls fixed, standard groups of
+  excess at most `M`), `exists_config` (every admissible set of standard groups occurs),
+  `stepClass_inSlab` (the slab `H/2+1` that `stepRemoval` and `stepInfluence` assume).
+  Hypotheses: `Sizes k L H M Q`, `Room H R` (`4R <= H`), `Low g R (compose b₀ S)`: the special
+  group alone is within `R` of the level. Rarity of special groups taller than `R` is not proved.
+* `Stepped/Relax.lean`: `stepRemove`, `stepGroups_relax`, `stepGroups_rare`.
+* `Stepped/Graft.lean`: `graft_compose` (a stepped interface is its flat standard groups grafted
+  onto the special group), `graft_injective`, `graft_change` (single changes stay single changes).
+
+**Open: removal of a group by single flips** (the stepped form of `Frame.TypicalPaths`).
+Suggested route: graft the flat paths of `Ising/Removal.lean` with `Stepped/Graft.lean`.
+To prove: (i) the flat path of `G` changes only cells where the special columns are flat (not yet
+checked against `RearrangePaths`, `SweepPaths`); (ii) `IsRare` from `stepGroups_rare` gives typical
+standard groups; (iii) the loss estimate (`loss_le`) with the special group's plaquettes included
+(section 4 of the dimension 3 paper: they add at most `c|J|` to `N^(J)`).
+
 ## Remaining
 No `sorry` anywhere. Open hypotheses:
 1. `d = 3`: `StairRelaxes` only (`Stepped/Stage.lean`); see the table in PLAN.md (P3 to P8).
