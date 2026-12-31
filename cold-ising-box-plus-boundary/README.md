@@ -8,7 +8,7 @@ time at most `L^(c b)`. The question goes back to F. Martinelli and F. L. Tonine
 
 **The theorem is not yet proved in Lean.** What is proved is the statement under hypotheses.
 
-* **Main theorems.** `ColdIsingBox.plus_boundary_mixing_three_of_halfStep`,
+* **Main theorems.** `plus_boundary_mixing_three_of_stair`, `ColdIsingBox.plus_boundary_mixing_three_of_halfStep`,
   `ColdIsingBox.plus_boundary_mixing_three_of_step`,
   `ColdIsingBox.plus_boundary_mixing_three_of_descent` (dimension three) and
   `ColdIsingBox.plus_boundary_mixing_of_coreInputs` (every dimension) give the statement under a
