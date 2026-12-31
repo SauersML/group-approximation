@@ -207,11 +207,14 @@ theorem efron_stein : ∀ (n : ℕ) (X : Fin n → Type*) [∀ i, MeasurableSpac
       have hmean : ∫ x, f x ∂(Measure.pi μ) = ∫ p, F p ∂((μ 0).prod ν) := by
         rw [hmap, integral_map hψm.aemeasurable hf.aestronglyMeasurable]
       unfold evariance
-      rw [transfer _ ((hf.sub measurable_const).enorm.pow_const 2), hmean]
+      rw [← hmean]
+      exact transfer (fun x => ‖f x - ∫ y, f y ∂(Measure.pi μ)‖ₑ ^ 2)
+        ((hf.sub_const _).enorm.pow_const 2)
     rw [hev, Fin.sum_univ_succ]
     refine (evariance_prod_le hFm hF2).trans (add_le_add (le_of_eq ?_) ?_)
     · have hG := measurable_evariance_update μ hf 0
-      rw [transfer _ hG, lintegral_prod_symm (μ := μ 0) (ν := ν) _
+      rw [transfer _ hG, lintegral_prod_symm (fun p : X 0 × (∀ j : Fin n, X (Fin.succ j)) =>
+        evariance (fun y => f (update (Fin.cons p.1 p.2 : ∀ i, X i) 0 y)) (μ 0))
         (hG.comp hψm).aemeasurable]
       refine lintegral_congr fun b => ?_
       simp only [Fin.update_cons_zero, hF, lintegral_const, measure_univ, mul_one]
