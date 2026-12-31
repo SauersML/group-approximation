@@ -19,7 +19,7 @@ noncomputable section
 
 namespace RankOneMERigidity.Lib.Pull
 
-open ContinuousLinearMap Filter Topology Finset
+open ContinuousLinearMap Filter Topology Finset MeasureTheory
 open scoped InnerProductSpace ComplexConjugate ENNReal
 
 /-- Square summable functions. -/

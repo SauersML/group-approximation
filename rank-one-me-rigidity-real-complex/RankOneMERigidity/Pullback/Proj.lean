@@ -23,7 +23,7 @@ noncomputable section
 
 namespace RankOneMERigidity.Lib.Pull
 
-open ContinuousLinearMap Filter Topology Finset
+open ContinuousLinearMap Filter Topology Finset MeasureTheory
 open scoped InnerProductSpace ComplexOrder
 
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
@@ -142,7 +142,7 @@ theorem continuous_sq (k : ℕ) : Continuous (sq k) := by
   fun_prop
 
 theorem comp_adjoint_nonneg (T : F →L[ℂ] E) : 0 ≤ T ∘L adjoint T :=
-  (nonneg_iff_isPositive _).2 (isPositive_self_comp_adjoint T)
+  nonneg_iff_isPositive.2 (isPositive_self_comp_adjoint T)
 
 theorem norm_comp_adjoint_le (T : F →L[ℂ] E) (h : ‖T‖ ≤ 1) : ‖T ∘L adjoint T‖ ≤ 1 := by
   refine (opNorm_comp_le _ _).trans ?_
@@ -193,7 +193,7 @@ theorem adjoint_comp_pow (T : F →L[ℂ] E) (m : ℕ) :
     have h : adjoint T ∘L (1 - T ∘L adjoint T) = (1 - adjoint T ∘L T) ∘L adjoint T := by
       ext v
       simp
-    rw [pow_succ, pow_succ, mul_def, ← comp_assoc, ih, comp_assoc, h]
+    rw [pow_succ, pow_succ, ContinuousLinearMap.mul_def, ← comp_assoc, ih, comp_assoc, h]
     rfl
 
 theorem Vk_comp_adjoint_Vk (T : F →L[ℂ] E) (h : ‖T‖ ≤ 1) (k : ℕ) :
@@ -234,7 +234,7 @@ theorem norm_adjoint_Vk_le (T : F →L[ℂ] E) (h : ‖T‖ ≤ 1) (k : ℕ) (w 
     ‖adjoint (Vk T k) w‖ ^ 2 ≤ ‖w‖ ^ 2 := by
   rw [norm_sq_adjoint_Vk T h]
   have h0 : 0 ≤ adjoint T ∘L T :=
-    (nonneg_iff_isPositive _).2 (isPositive_adjoint_comp_self T)
+    nonneg_iff_isPositive.2 (isPositive_adjoint_comp_self T)
   have h1 : ‖adjoint T ∘L T‖ ≤ 1 := by
     refine (opNorm_comp_le _ _).trans ?_
     rw [LinearIsometryEquiv.norm_map]
@@ -243,7 +243,7 @@ theorem norm_adjoint_Vk_le (T : F →L[ℂ] E) (h : ‖T‖ ≤ 1) (k : ℕ) (w 
     rw [← cfc_one_sub_pow (IsSelfAdjoint.of_nonneg h0)]
     refine cfc_nonneg fun x hx => ?_
     exact pow_nonneg (by linarith [(spectrum_subset h0 h1 hx).2]) _
-  have h2 := ((nonneg_iff_isPositive _).1 hp).re_inner_nonneg_right w
+  have h2 := (nonneg_iff_isPositive.1 hp).re_inner_nonneg_right w
   rw [inner_sub_right, map_sub, inner_self_eq_norm_sq]
   linarith
 
