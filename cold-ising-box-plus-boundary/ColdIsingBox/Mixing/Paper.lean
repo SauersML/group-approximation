@@ -86,27 +86,27 @@ def levels (n L K : ℕ) : Finset (Lex (Fin n → ℤ)) :=
 
 /-- The errors that are allowed. -/
 def err (n L : ℕ) : ℝ :=
-  (L : ℝ) ^ (-(10 * ((((n + 2 : ℕ) : ℝ) + 2) + ((n + 2 : ℕ) : ℝ))))
+  (L : ℝ) ^ (-(2 * ((((n + 2 : ℕ) : ℝ) + 2) + ((n + 2 : ℕ) : ℝ) + 1)))
 
-/-- **What is not proved here.** For a suitable length `K = C L` of `W`, for large `b` and all large
+/-- **What is not proved here.** For a suitable length `K = C log₂ L` of `W`, for large `b` and all large
 `L`: every stage of the descent satisfies a weak Poincaré inequality (Proposition 2 of the paper),
 and at each reset the two equilibria almost agree in the box (Lemma 1). The resets are: from all
 minus to the highest level, from each level to the next lower one, and from the lowest level to all
 plus. -/
 def PaperInputs (n : ℕ) : Prop :=
   ∃ C : ℕ, 1 ≤ C ∧ ∃ b₀ c₀ : ℝ, ∀ b : ℝ, b₀ ≤ b → ∃ L₀ : ℕ, ∀ L : ℕ, L₀ ≤ L →
-    (∀ p ∈ levels n L (C * L), ∀ i, 1 ≤ i → i ≤ 4 * L →
-      Relaxes b ((L : ℝ) ^ (c₀ * b)) (err n L) (desc L (C * L) p i)) ∧
-    (∀ p ∈ levels n L (C * L), (∀ r ∈ levels n L (C * L), r ≤ p) →
-      Near b (err n L) (frozen (cube (n + 2) L)) ⟨wide n L (C * L), fun _ ↦ false⟩
-        (desc L (C * L) p 0)) ∧
-    (∀ p' ∈ levels n L (C * L), ∀ p ∈ levels n L (C * L), p' < p →
-      (∀ r ∈ levels n L (C * L), p' < r → p ≤ r) →
-        Near b (err n L) (frozen (cube (n + 2) L)) (desc L (C * L) p (4 * L))
-          (desc L (C * L) p' 0)) ∧
-    (∀ p ∈ levels n L (C * L), (∀ r ∈ levels n L (C * L), p ≤ r) →
-      Near b (err n L) (frozen (cube (n + 2) L)) (desc L (C * L) p (4 * L))
-        ⟨wide n L (C * L), fun _ ↦ true⟩)
+    (∀ p ∈ levels n L (C * Nat.log 2 L), ∀ i, 1 ≤ i → i ≤ 4 * L →
+      Relaxes b ((L : ℝ) ^ (c₀ * b)) (err n L) (desc L (C * Nat.log 2 L) p i)) ∧
+    (∀ p ∈ levels n L (C * Nat.log 2 L), (∀ r ∈ levels n L (C * Nat.log 2 L), r ≤ p) →
+      Near b (err n L) (frozen (cube (n + 2) L)) ⟨wide n L (C * Nat.log 2 L), fun _ ↦ false⟩
+        (desc L (C * Nat.log 2 L) p 0)) ∧
+    (∀ p' ∈ levels n L (C * Nat.log 2 L), ∀ p ∈ levels n L (C * Nat.log 2 L), p' < p →
+      (∀ r ∈ levels n L (C * Nat.log 2 L), p' < r → p ≤ r) →
+        Near b (err n L) (frozen (cube (n + 2) L)) (desc L (C * Nat.log 2 L) p (4 * L))
+          (desc L (C * Nat.log 2 L) p' 0)) ∧
+    (∀ p ∈ levels n L (C * Nat.log 2 L), (∀ r ∈ levels n L (C * Nat.log 2 L), p ≤ r) →
+      Near b (err n L) (frozen (cube (n + 2) L)) (desc L (C * Nat.log 2 L) p (4 * L))
+        ⟨wide n L (C * Nat.log 2 L), fun _ ↦ true⟩)
 
 /-! ## Geometry -/
 
@@ -412,8 +412,8 @@ theorem chain_freeze {b α δ B ε : ℝ} (hb : 0 ≤ b) (hB : 1 + Real.exp (2 *
 
 /-! ## The number of the sites -/
 
-theorem card_wide_le {L C : ℕ} (hL : 1 ≤ L) :
-    (wide n L (C * L)).card ≤ ((8 * C + 2) * L) ^ (n + 2) := by
+theorem card_wide_le {L C K : ℕ} (hL : 1 ≤ L) (hK : K ≤ C * L) :
+    (wide n L K).card ≤ ((8 * C + 2) * L) ^ (n + 2) := by
   unfold wide
   rw [Fintype.card_piFinset]
   refine (prod_le_pow_card univ _ ((8 * C + 2) * L) fun j _ ↦ ?_).trans_eq
@@ -423,11 +423,12 @@ theorem card_wide_le {L C : ℕ} (hL : 1 ≤ L) :
     push_cast
     ring
   rw [e]
+  have hK' : (K : ℤ) ≤ ((C * L : ℕ) : ℤ) := by exact_mod_cast hK
   unfold lo hi
   split_ifs <;> omega
 
-theorem card_levels_le {L C : ℕ} (hL : 1 ≤ L) :
-    (levels n L (C * L)).card ≤ ((8 * C + 2) * L) ^ n := by
+theorem card_levels_le {L C K : ℕ} (hL : 1 ≤ L) (hK : K ≤ C * L) :
+    (levels n L K).card ≤ ((8 * C + 2) * L) ^ n := by
   unfold levels
   refine card_image_le.trans ?_
   rw [Fintype.card_piFinset, prod_const, card_univ, Fintype.card_fin]
@@ -437,6 +438,7 @@ theorem card_levels_le {L C : ℕ} (hL : 1 ≤ L) :
     push_cast
     ring
   rw [e]
+  have hK' : (K : ℤ) ≤ ((C * L : ℕ) : ℤ) := by exact_mod_cast hK
   omega
 
 /-- The number of the steps of the chain. -/
@@ -506,7 +508,7 @@ theorem hasChain_of_paperInputs (h : PaperInputs n) : HasChain (n + 2) := by
   obtain ⟨D, hD⟩ : ∃ D : ℝ, D = ((n + 2 : ℕ) : ℝ) := ⟨_, rfl⟩
   have hD0 : 0 ≤ D := hD ▸ Nat.cast_nonneg _
   have hd : 2 ≤ n + 2 := by omega
-  obtain ⟨c₂, hc₂⟩ : ∃ c₂ : ℝ, c₂ = 2 * (D + 2) + 6 * (10 * ((D + 2) + D) + (D + 2)) + 3 :=
+  obtain ⟨c₂, hc₂⟩ : ∃ c₂ : ℝ, c₂ = 2 * (D + 2) + 6 * (2 * ((D + 2) + D + 1) + (D + 2)) + 3 :=
     ⟨_, rfl⟩
   have hc₂0 : 0 ≤ c₂ := by
     rw [hc₂]
@@ -529,6 +531,7 @@ theorem hasChain_of_paperInputs (h : PaperInputs n) : HasChain (n + 2) := by
   have hLr : (1 : ℝ) ≤ L := by exact_mod_cast hL1
   have hL0 : (0 : ℝ) < L := one_pos.trans_le hLr
   obtain ⟨hdesc, htop, hnext, hbottom⟩ := h₁ L hLa
+  have hKle : C * Nat.log 2 L ≤ C * L := Nat.mul_le_mul_left C (Nat.log_le_self 2 L)
   obtain ⟨x, hx⟩ : ∃ x : ℝ, x = Real.log L := ⟨_, rfl⟩
   have hx1 : 1 ≤ x := by
     rw [hx, Real.le_log_iff_exp_le hL0]
@@ -537,11 +540,11 @@ theorem hasChain_of_paperInputs (h : PaperInputs n) : HasChain (n + 2) := by
   have hpow : ∀ y : ℝ, (L : ℝ) ^ y = Real.exp (x * y) := by
     intro y
     rw [hx, Real.rpow_def_of_pos hL0]
-  have hcard : ∀ A ⊆ wide n L (C * L), (A.card : ℝ) ≤ Real.exp ((D + 2) * x) := by
+  have hcard : ∀ A ⊆ wide n L (C * Nat.log 2 L), (A.card : ℝ) ≤ Real.exp ((D + 2) * x) := by
     intro A hA
     have h1 : A.card ≤ L ^ (n + 4) := by
-      have h2 := steps_le (n := n) (L := L) (C := C) (w := (wide n L (C * L)).card) (l := 0)
-        hC hLb (card_wide_le hL1) (Nat.zero_le _) (f := 0) (Nat.zero_le _)
+      have h2 := steps_le (n := n) (L := L) (C := C) (w := (wide n L (C * Nat.log 2 L)).card) (l := 0)
+        hC hLb (card_wide_le hL1 hKle) (Nat.zero_le _) (f := 0) (Nat.zero_le _)
       have h3 := card_le_card hA
       omega
     have h4 : (A.card : ℝ) ≤ (L : ℝ) ^ (n + 4) := by exact_mod_cast h1
@@ -551,14 +554,14 @@ theorem hasChain_of_paperInputs (h : PaperInputs n) : HasChain (n + 2) := by
       ring
     rwa [e, ← hpow, Real.rpow_natCast]
   obtain ⟨α, hα⟩ : ∃ α : ℝ, α = (L : ℝ) ^ (max c₀ c₂ * b) := ⟨_, rfl⟩
-  have herr : err n L = (L : ℝ) ^ (-(10 * ((D + 2) + D))) := by
+  have herr : err n L = (L : ℝ) ^ (-(2 * ((D + 2) + D + 1))) := by
     rw [hD]
     rfl
-  have hrel : ∀ (c : Bool) (A : Finset (Site (n + 2))), A ⊆ wide n L (C * L) →
+  have hrel : ∀ (c : Bool) (A : Finset (Site (n + 2))), A ⊆ wide n L (C * Nat.log 2 L) →
       Escapes (fun _ : Site (n + 2) ↦ (if c then 0 else 1 : ZMod 2)) A →
       Relaxes b α (err n L) ⟨A, fun _ ↦ c⟩ := by
     intro c A hA hesc
-    have h1 := relaxes_const_pow (D := D + 2) (K := 10 * ((D + 2) + D)) (x := x) hd hb3 hb1 hb2
+    have h1 := relaxes_const_pow (D := D + 2) (K := 2 * ((D + 2) + D + 1)) (x := x) hd hb3 hb1 hb2
       (by linarith) (by linarith) hx1 (hcard A hA) c hesc
     rw [← hc₂] at h1
     refine ColdIsing.PlusStart.weakPoincare_mono (isProbability_law b _) (isGenerator_dyn b _)
@@ -567,8 +570,8 @@ theorem hasChain_of_paperInputs (h : PaperInputs n) : HasChain (n + 2) := by
       exact Real.rpow_le_rpow_of_exponent_le hLr
         (mul_le_mul_of_nonneg_right (le_max_right _ _) hb0)
     · rw [herr, hpow]
-  have hdesc' : ∀ p ∈ levels n L (C * L), ∀ i, 1 ≤ i → i ≤ 4 * L →
-      Relaxes b α (err n L) (desc L (C * L) p i) := by
+  have hdesc' : ∀ p ∈ levels n L (C * Nat.log 2 L), ∀ i, 1 ≤ i → i ≤ 4 * L →
+      Relaxes b α (err n L) (desc L (C * Nat.log 2 L) p i) := by
     intro p hp i hi hi'
     refine ColdIsing.PlusStart.weakPoincare_mono (isProbability_law b _) (isGenerator_dyn b _)
       ?_ le_rfl (hdesc p hp i hi hi')
@@ -583,35 +586,35 @@ theorem hasChain_of_paperInputs (h : PaperInputs n) : HasChain (n + 2) := by
       linarith
     rw [hB]
     linarith
-  have hsub : (frozen (cube (n + 2) L)).free ⊆ wide n L (C * L) := box_subset_wide L (C * L)
+  have hsub : (frozen (cube (n + 2) L)).free ⊆ wide n L (C * Nat.log 2 L) := box_subset_wide L (C * Nat.log 2 L)
   -- step 1
   have h1 := chain_free (α := α) (δ := err n L) (B := B) (ε := err n L)
-    (c := frozen (cube (n + 2) L)) (L := L) (K := C * L) hb0 hB.ge
-    (fun A hA hesc ↦ hrel false A hA hesc) _ (wide n L (C * L)) rfl (Subset.refl _)
+    (c := frozen (cube (n + 2) L)) (L := L) (K := C * Nat.log 2 L) hb0 hB.ge
+    (fun A hA hesc ↦ hrel false A hA hesc) _ (wide n L (C * Nat.log 2 L)) rfl (Subset.refl _)
     (fun x hx _ _ _ ↦ hx)
   -- the reset to the highest level
-  have hne : (levels n L (C * L)).Nonempty := by
+  have hne : (levels n L (C * Nat.log 2 L)).Nonempty := by
     refine Nonempty.image ⟨fun _ ↦ 0, Fintype.mem_piFinset.2 fun _ ↦ ?_⟩ _
     rw [mem_Icc]
     omega
-  have htopmem := (levels n L (C * L)).max'_mem hne
-  have h2 := Chain.reset (s' := desc L (C * L) ((levels n L (C * L)).max' hne) 0) h1 hsub hsub
-    (htop _ htopmem fun r hr ↦ (levels n L (C * L)).le_max' r hr)
+  have htopmem := (levels n L (C * Nat.log 2 L)).max'_mem hne
+  have h2 := Chain.reset (s' := desc L (C * Nat.log 2 L) ((levels n L (C * Nat.log 2 L)).max' hne) 0) h1 hsub hsub
+    (htop _ htopmem fun r hr ↦ (levels n L (C * Nat.log 2 L)).le_max' r hr)
     (fun v hv hv' ↦ absurd (hsub hv) hv')
   -- step 2
   have h3 := chain_descent hb0 hBflip hsub hdesc' hnext hbottom _ _ hne rfl (Subset.refl _)
     (fun _ _ y hy _ ↦ hy) _ h2
   -- step 3
-  have hesc : Escapes (fun _ : Site (n + 2) ↦ (0 : ZMod 2)) (wide n L (C * L)) :=
+  have hesc : Escapes (fun _ : Site (n + 2) ↦ (0 : ZMod 2)) (wide n L (C * Nat.log 2 L)) :=
     fun x hx ↦ escape_wide 0 (Subset.refl _) hx
-  have h4 := chain_freeze hb0 hB.ge (fun A hA he ↦ hrel true A hA he) _ (wide n L (C * L)) rfl
-    (box_subset_wide L (C * L)) (Subset.refl _) hesc _ h3
+  have h4 := chain_freeze hb0 hB.ge (fun A hA he ↦ hrel true A hA he) _ (wide n L (C * Nat.log 2 L)) rfl
+    (box_subset_wide L (C * Nat.log 2 L)) (Subset.refl _) hesc _ h3
   have eD : D + 2 + D = D + 2 + ((n + 2 : ℕ) : ℝ) := by rw [← hD]
   rw [hα, herr, hB, eD] at h4
   refine ⟨_, ⟨∅, fun _ ↦ false⟩, ?_, rfl, fun _ _ _ ↦ rfl, h4⟩
-  have hcount := steps_le (n := n) (L := L) (C := C) (w := (wide n L (C * L)).card)
-    (l := (levels n L (C * L)).card) hC hLb (card_wide_le hL1) (card_levels_le hL1)
-    (f := (wide n L (C * L) \ cube (n + 2) L).card) (card_le_card sdiff_subset)
+  have hcount := steps_le (n := n) (L := L) (C := C) (w := (wide n L (C * Nat.log 2 L)).card)
+    (l := (levels n L (C * Nat.log 2 L)).card) hC hLb (card_wide_le hL1 hKle) (card_levels_le hL1 hKle)
+    (f := (wide n L (C * Nat.log 2 L) \ cube (n + 2) L).card) (card_le_card sdiff_subset)
   have e : D + 2 = ((n + 4 : ℕ) : ℝ) := by
     rw [hD]
     push_cast

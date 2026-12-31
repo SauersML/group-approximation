@@ -32,20 +32,20 @@ noncomputable section
 /-- **The missing input.** In `ℤ^d`, for large `b` and all large `L`, there is a chain of at most
 `L ^ c₁` steps from a stage without free sites to the box of side `L` with plus outside. Each warm
 step has a weak Poincaré inequality with the constant `L ^ (c₀ * b)`, and the errors are below
-`L ^ (-10 * (c₁ + d))`. -/
+`L ^ (-2 * (c₁ + d + 1))`. -/
 def HasChain (d : ℕ) : Prop :=
   ∃ b₀ c₀ c₁ : ℝ, 0 ≤ c₀ ∧ 0 ≤ c₁ ∧ ∀ b : ℝ, b₀ ≤ b → ∃ L₀ : ℕ, ∀ L : ℕ, L₀ ≤ L →
     ∃ (n : ℕ) (s₀ : Stage d), (n : ℝ) ≤ (L : ℝ) ^ c₁ ∧ s₀.free = ∅ ∧
       Low (frozen (cube d L)) s₀ ∧
-      Chain b ((L : ℝ) ^ (c₀ * b)) ((L : ℝ) ^ (-(10 * (c₁ + d))))
-        (1 + Real.exp (2 * d * b)) ((L : ℝ) ^ (-(10 * (c₁ + d))))
+      Chain b ((L : ℝ) ^ (c₀ * b)) ((L : ℝ) ^ (-(2 * (c₁ + d + 1))))
+        (1 + Real.exp (2 * d * b)) ((L : ℝ) ^ (-(2 * (c₁ + d + 1))))
         (frozen (cube d L)) s₀ n (frozen (cube d L))
 
 /-- The error of the chain: `y` is the time of one stage divided by the constant. -/
 theorem error_bound {L c₁ D K B n y : ℝ} (hL : 1 ≤ L) (hLK : 4 * K ^ 2 ≤ L) (hc : 0 ≤ c₁)
-    (hD : 2 ≤ D) (hK : K = 5 * (c₁ + D)) (hB : 0 ≤ B) (hn0 : 0 ≤ n) (hn : n ≤ L ^ c₁)
+    (hD : 2 ≤ D) (hK : K = c₁ + D + 1) (hB : 0 ≤ B) (hn0 : 0 ≤ n) (hn : n ≤ L ^ c₁)
     (hy : L ≤ y) :
-    L ^ D * (n * (B * (Real.exp (-y) + √(L ^ (-(10 * (c₁ + D))))) + L ^ (-(10 * (c₁ + D))))) ≤
+    L ^ D * (n * (B * (Real.exp (-y) + √(L ^ (-(2 * (c₁ + D + 1))))) + L ^ (-(2 * (c₁ + D + 1))))) ≤
       (2 * B + 1) / L := by
   have hL0 : 0 < L := one_pos.trans_le hL
   have hK0 : 0 ≤ K := by
@@ -65,20 +65,21 @@ theorem error_bound {L c₁ D K B n y : ℝ} (hL : 1 ≤ L) (hLK : 4 * K ^ 2 ≤
   have h1 : Real.exp (-y) ≤ L ^ (-K) := by
     rw [Real.rpow_def_of_pos hL0, Real.exp_le_exp]
     linarith
-  have h2 : √(L ^ (-(10 * (c₁ + D)))) = L ^ (-K) := by
+  have h2 : √(L ^ (-(2 * (c₁ + D + 1)))) = L ^ (-K) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hL0.le, hK]
     congr 1
     ring
-  have h3 : L ^ (-(10 * (c₁ + D))) ≤ L ^ (-K) :=
+  have h3 : L ^ (-(2 * (c₁ + D + 1))) ≤ L ^ (-K) :=
     Real.rpow_le_rpow_of_exponent_le hL (by rw [hK]; linarith)
   have hq : 0 ≤ L ^ (-K) := Real.rpow_nonneg hL0.le _
-  have h4 : B * (Real.exp (-y) + √(L ^ (-(10 * (c₁ + D))))) + L ^ (-(10 * (c₁ + D))) ≤
+  have h4 : B * (Real.exp (-y) + √(L ^ (-(2 * (c₁ + D + 1))))) + L ^ (-(2 * (c₁ + D + 1))) ≤
       (2 * B + 1) * L ^ (-K) := by
     rw [h2]
     have h5 := mul_le_mul_of_nonneg_left h1 hB
     linarith
   have h6 : 0 ≤ (2 * B + 1) * L ^ (-K) := mul_nonneg (by linarith) hq
-  have h7 : n * (B * (Real.exp (-y) + √(L ^ (-(10 * (c₁ + D))))) + L ^ (-(10 * (c₁ + D)))) ≤
+  have h7 : n * (B * (Real.exp (-y) + √(L ^ (-(2 * (c₁ + D + 1))))) +
+      L ^ (-(2 * (c₁ + D + 1)))) ≤
       L ^ c₁ * ((2 * B + 1) * L ^ (-K)) :=
     (mul_le_mul_of_nonneg_left h4 hn0).trans (mul_le_mul_of_nonneg_right hn h6)
   refine (mul_le_mul_of_nonneg_left h7 (Real.rpow_nonneg hL0.le _)).trans ?_
@@ -112,7 +113,7 @@ theorem mixes_of_hasChain {d : ℕ} (hd : 2 ≤ d) (h : HasChain d) :
   have hB0 : 0 ≤ B := by
     rw [hB]
     exact (add_pos one_pos (Real.exp_pos _)).le
-  obtain ⟨K, hK⟩ : ∃ K : ℝ, K = 5 * (c₁ + d) := ⟨_, rfl⟩
+  obtain ⟨K, hK⟩ : ∃ K : ℝ, K = c₁ + d + 1 := ⟨_, rfl⟩
   refine ⟨max (max L₁ L₂) (max ⌈4 * K ^ 2⌉₊ ⌈32 * (B + 1)⌉₊), fun L hL σ t ht ↦ ?_⟩
   have hLa : L₁ ≤ L := ((le_max_left _ _).trans (le_max_left _ _)).trans hL
   have hLb : L₂ ≤ L := ((le_max_right _ _).trans (le_max_left _ _)).trans hL

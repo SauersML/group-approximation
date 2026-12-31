@@ -6,7 +6,7 @@ module
 
 public import ColdIsingBox.Challenge
 public import ColdIsingBox.Link
-public import ColdIsingBox.Mixing.Core
+public import ColdIsingBox.Mixing.FlatStages
 
 /-!
 # What is proved of the theorem in `ColdIsingBox/Challenge.lean`
@@ -14,6 +14,8 @@ public import ColdIsingBox.Mixing.Core
 The statement is proved under hypotheses about the stages of the descent, which are not proved
 here. See `PROGRESS.md`.
 
+* `plus_boundary_mixing_three_of_step`: in dimension three, given only the weak Poincaré
+  inequalities of the stages whose boundary condition has a step (`ColdIsing.Mixing.StepRelaxes`).
 * `plus_boundary_mixing_three_of_descent`: in dimension three, given only the weak Poincaré
   inequalities of the descent (`ColdIsing.Mixing.DescentRelaxes 1`, Proposition 2 of the paper).
 * `plus_boundary_mixing_of_coreInputs`: in every dimension, given these and the closeness of the
@@ -64,5 +66,10 @@ theorem plus_boundary_mixing_of_coreInputs (n : ℕ) (hn : 1 ≤ n)
 theorem plus_boundary_mixing_three_of_descent (h : ColdIsing.Mixing.DescentRelaxes 1) :
     PlusBoundaryMixing 3 :=
   plus_boundary_mixing_of_coreInputs 1 le_rfl (ColdIsing.Mixing.coreInputs_one h)
+
+/-- **Dimension three**: the theorem of the Challenge, given the stages with a step only. -/
+theorem plus_boundary_mixing_three_of_step (h : ColdIsing.Mixing.StepRelaxes) :
+    PlusBoundaryMixing 3 :=
+  plus_boundary_mixing_three_of_descent (ColdIsing.Mixing.descentRelaxes_of_step h)
 
 end ColdIsingBox
