@@ -44,14 +44,17 @@ structure IsNetwork (w : V → V → ℝ) : Prop where
 `(Δ f) x = ∑ y, w x y * (f x - f y)`. -/
 def laplacian (w : V → V → ℝ) : (V → ℝ) →ₗ[ℝ] (V → ℝ) where
   toFun f x := ∑ y, w x y * (f x - f y)
-  map_add' f g := by
-    ext x
-    simp only [Pi.add_apply, ← Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl fun y _ => by ring
-  map_smul' c f := by
-    ext x
-    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun y _ => by ring
+  map_add' f g := funext fun x =>
+    (Finset.sum_congr rfl fun y _ =>
+      show w x y * ((f x + g x) - (f y + g y)) =
+          w x y * (f x - f y) + w x y * (g x - g y) from
+        (congrArg (w x y * ·) (add_sub_add_comm (f x) (g x) (f y) (g y))).trans
+          (mul_add _ _ _)).trans Finset.sum_add_distrib
+  map_smul' c f := funext fun x =>
+    (Finset.sum_congr rfl fun y _ =>
+      show w x y * (c * f x - c * f y) = c * (w x y * (f x - f y)) from
+        (congrArg (w x y * ·) (mul_sub c (f x) (f y)).symm).trans
+          (mul_left_comm _ _ _)).trans (Finset.mul_sum _ _ _).symm
 
 /-- The spectral gap of one card: the smallest eigenvalue of the Laplacian that is not zero. -/
 def spectralGap (w : V → V → ℝ) : ℝ :=
