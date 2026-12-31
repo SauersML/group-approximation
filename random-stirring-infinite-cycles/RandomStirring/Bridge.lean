@@ -107,8 +107,8 @@ lemma pt_evenGrid {M : ℕ} (hM : 0 < M) {c : ℕ} (hc : c ≤ M) :
   swap
   · subst h
     rw [div_self hMR]
-    conv_lhs => arg 2; rw [← card]
-    exact pt_card _
+    have e := pt_card (G := evenGrid M)
+    rwa [card] at e
   have mem : ∀ k : Fin M, ((k.val : ℝ) / M) ∈ evenGrid M := fun k =>
     mem_image.2 ⟨k.val, mem_range.2 k.isLt, rfl⟩
   have uniq := Finset.orderEmbOfFin_unique card mem (evenGrid_strictMono hM)
@@ -116,8 +116,7 @@ lemma pt_evenGrid {M : ℕ} (hM : 0 < M) {c : ℕ} (hc : c ≤ M) :
   rw [dif_pos (by omega : c < (evenGrid M).card)]
   have := congrFun uniq ⟨c, h⟩
   refine Eq.trans ?_ this.symm
-  rw [Finset.orderEmbOfFin_apply, Finset.orderEmbOfFin_apply]
-  simp only [card, Fin.val_cast]
+  exact Finset.orderEmbOfFin_eq_orderEmbOfFin_iff.2 rfl
 
 /-! ### The bound in a cube -/
 
@@ -160,7 +159,7 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
     intro i
     have := hx i
     omega
-  have near : ∀ z ∈ F, ∀ w, Cycle.Step z w → w ∈ Λ := by
+  have near : ∀ z ∈ F, ∀ w, Geometry.Step z w → w ∈ Λ := by
     intro z hz w hw
     rw [hF, memBox] at hz
     rw [hΛ, memBox]
@@ -174,7 +173,7 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
     · rw [other i h]
       omega
   -- the directed edges of the cube
-  set D := Flow.Edges (B := PUnit) Cycle.Step Λ with hD
+  set D := SpatialFrame.Edges (B := PUnit) Geometry.Step Λ with hD
   set q := Fintype.card D with hq
   set edge : Fin q ≃ D := (Fintype.equivFin D).symm with hedge
   -- each directed edge reads one half of each step of the clock of one edge
@@ -227,10 +226,10 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
         rintro ⟨b, o⟩
         set x : Λ := ⟨b.1.1.val, b.1.1.property⟩ with hx
         set y : Λ := ⟨edgeHead b.edge, b.2⟩ with hy
-        have st : Cycle.Step x.val y.val := by
+        have st : Geometry.Step x.val y.val := by
           refine ⟨b.1.2, Or.inl (by simp [hx, hy, edgeHead, BoxEdge.edge]), fun i hi => ?_⟩
           simp [hx, hy, edgeHead, BoxEdge.edge, hi]
-        have st' : Cycle.Step y.val x.val := by
+        have st' : Geometry.Step y.val x.val := by
           obtain ⟨j, hj, o⟩ := st
           exact ⟨j, hj.symm, fun i hi => (o i hi).symm⟩
         fin_cases o
@@ -274,8 +273,8 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
     exact Fintype.card_pos_iff.2 ⟨e⟩
   have : NeZero q := ⟨qpos.ne'⟩
   have hmod : ∀ n, n % q < q := fun n => Nat.mod_lt _ qpos
-  set a₀ : ℕ → Flow.Slots (B := PUnit) Λ := fun n => (edge ⟨n % q, hmod n⟩).val.1 with ha₀
-  set b₀ : ℕ → Flow.Slots (B := PUnit) Λ := fun n => (edge ⟨n % q, hmod n⟩).val.2 with hb₀
+  set a₀ : ℕ → SpatialFrame.Slots (B := PUnit) Λ := fun n => (edge ⟨n % q, hmod n⟩).val.1 with ha₀
+  set b₀ : ℕ → SpatialFrame.Slots (B := PUnit) Λ := fun n => (edge ⟨n % q, hmod n⟩).val.2 with hb₀
   have ev := bound Λ F q edge a₀ b₀
     (fun j => by simp only [ha₀, Nat.mod_eq_of_lt j.isLt, Fin.eta])
     (fun j => by simp only [hb₀, Nat.mod_eq_of_lt j.isLt, Fin.eta])
@@ -352,23 +351,23 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
         linarith
       exact_mod_cast this
     set n := K * q - 1 with hn
-    set a : Fin (n + 1) → Flow.Slots (B := PUnit) Λ := fun j => a₀ (j.val % q) with ha
-    set b : Fin (n + 1) → Flow.Slots (B := PUnit) Λ := fun j => b₀ (j.val % q) with hb
-    set E : Set (Fin (n + 1) × Flow.Slots (B := PUnit) Λ) := {z | z.2.1.val ∉ F} with hE
+    set a : Fin (n + 1) → SpatialFrame.Slots (B := PUnit) Λ := fun j => a₀ (j.val % q) with ha
+    set b : Fin (n + 1) → SpatialFrame.Slots (B := PUnit) Λ := fun j => b₀ (j.val % q) with hb
+    set E : Set (Fin (n + 1) × SpatialFrame.Slots (B := PUnit) Λ) := {z | z.2.1.val ∉ F} with hE
     have originF : (0 : Site (k + 1)) ∈ F := by rw [hF, memBox]; simp
-    set v0 : Flow.Slots (B := PUnit) Λ := (⟨0, FΛ originF⟩, PUnit.unit) with hv0
-    set U : Finset (Fin (n + 1) × Flow.Slots (B := PUnit) Λ) := {(0, v0)} with hU
+    set v0 : SpatialFrame.Slots (B := PUnit) Λ := (⟨0, FΛ originF⟩, PUnit.unit) with hv0
+    set U : Finset (Fin (n + 1) × SpatialFrame.Slots (B := PUnit) Λ) := {(0, v0)} with hU
     have admissible : Exposure.cutAdmissible
-        (fun v : Flow.Slots (B := PUnit) Λ => v.1.val) ((1 : ℝ) / 100)
+        (fun v : SpatialFrame.Slots (B := PUnit) Λ => v.1.val) ((1 : ℝ) / 100)
         ((2 * (k + 1) : ℕ) : ℝ) U := by
       refine ⟨0, {v0}, by rw [hU, image_singleton], fun z h hh => ?_⟩
-      have c1 : (({v0} : Finset (Flow.Slots (B := PUnit) Λ)).filter
+      have c1 : (({v0} : Finset (SpatialFrame.Slots (B := PUnit) Λ)).filter
           fun v => dist v.1.val z ≤ h).card ≤ 1 := (card_filter_le _ _).trans (card_singleton _).le
       refine (Nat.cast_le.2 c1).trans ?_
       rw [Nat.cast_one]
       refine one_le_mul_of_one_le_of_one_le ?_ (Real.one_le_rpow (by linarith) (by norm_num))
       exact_mod_cast (by omega : 1 ≤ 2 * (k + 1))
-    have disj : Disjoint E (U : Set (Fin (n + 1) × Flow.Slots (B := PUnit) Λ)) := by
+    have disj : Disjoint E (U : Set (Fin (n + 1) × SpatialFrame.Slots (B := PUnit) Λ)) := by
       rw [hU, coe_singleton, Set.disjoint_singleton_right]
       exact fun h => h originF
     have disc := hK δpos n q qpos le_rfl (hNat ▸ Dvd.intro_left K rfl) a b
@@ -521,8 +520,8 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
       have visit : ∀ m : ℕ, ∃ (P : ℕ) (u : ℝ) (v : Box (k + 1) N), u ∈ Set.Icc (0 : ℝ) 1 ∧
           v = flow ω N u ((flow ω N 1 ^ P) ⟨0, h0⟩) ∧
           ((π ^ m) (0, v0)).2.1.val = v.val := by
-        set st : ℕ → Fin (n + 1) × Flow.Slots (B := PUnit) Λ := fun m => (π ^ m) (0, v0) with hst
-        have stsucc : ∀ m (h : m % (n + 1) < n + 1) (w : Flow.Slots (B := PUnit) Λ),
+        set st : ℕ → Fin (n + 1) × SpatialFrame.Slots (B := PUnit) Λ := fun m => (π ^ m) (0, v0) with hst
+        have stsucc : ∀ m (h : m % (n + 1) < n + 1) (w : SpatialFrame.Slots (B := PUnit) Λ),
             st m = (⟨m % (n + 1), h⟩, w) →
             st (m + 1) = (finRotate (n + 1) ⟨m % (n + 1), h⟩,
               (if c ⟨m % (n + 1), h⟩ then
@@ -663,11 +662,11 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
                   rw [← add_assoc, next, hcj, av, bv]
                   rfl
                 refine Subtype.ext ?_
-                have key : ∀ (w : Flow.Slots (B := PUnit) Λ) (z' : Box (k + 1) N),
+                have key : ∀ (w : SpatialFrame.Slots (B := PUnit) Λ) (z' : Box (k + 1) N),
                     w.1.val = z'.val →
                     (Equiv.swap e0.val.1 e0.val.2 w).1.val = ((φ e0).1.swap z').val := by
                   intro w z' hw
-                  have slotEq : ∀ u v : Flow.Slots (B := PUnit) Λ, u = v ↔ u.1.val = v.1.val :=
+                  have slotEq : ∀ u v : SpatialFrame.Slots (B := PUnit) Λ, u = v ↔ u.1.val = v.1.val :=
                     fun u v => ⟨fun h => by rw [h], fun h =>
                       Prod.ext (Subtype.ext h) rfl⟩
                   unfold BoxEdge.swap
