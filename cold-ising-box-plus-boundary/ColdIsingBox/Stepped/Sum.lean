@@ -227,7 +227,8 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
         (∀ (b₀ : Cell (m + 1) → Col) (S : Finset (Cell (m + 1) → Col)),
           StepSet g b₀ S Q H (H / 4 + 1) (typicalInterfaces C L 𝒥 (cylinder Q H H))
             (Gd ∩ stepClass g Q H L b₀ S)) ∧
-        (∀ U ∈ Gd, U ∈ stepClass g Q H L (stepKey g U).1 (stepKey g U).2) ∧
+        (∀ U ∈ Gd, U ∈ stepClass g Q H L (stepKey g U).1 (stepKey g U).2 ∧
+          Low g (H / 4) (compose (stepKey g U).1 (stepKey g U).2)) ∧
         chance (stepInterfaces g (cylinder Q H H))
             (Bubbles.massOf β (ground g) (cylinder Q H H)) (fun U ↦ U ∉ Gd) ≤
           (L : ℝ) ^ (c - β / c) := by
@@ -342,7 +343,8 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
   -- the good interfaces
   obtain ⟨Gd, hGd⟩ : ∃ Gd, Gd = F.filter fun U ↦ low U ∧ typ U := ⟨_, rfl⟩
   have hgood : ∀ U ∈ Gd, U ∈ stepClass g Q H L (stepKey g U).1 (stepKey g U).2 ∧
-      flatOf g U ∈ T ∧ InSlab ((H / 4 : ℕ) : ℝ) U := by
+      flatOf g U ∈ T ∧ InSlab ((H / 4 : ℕ) : ℝ) U ∧
+      Low g (H / 4) (compose (stepKey g U).1 (stepKey g U).2) := by
     intro U hU
     rw [hGd, Finset.mem_filter] at hU
     obtain ⟨hUF, hlo, hty⟩ := hU
@@ -354,19 +356,20 @@ theorem exists_true_typical {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c �
       have h₃ := IsTypical.excess_le hty G hG
       have h₄ : (groupExcess G : ℝ) ≤ (L : ℝ) := h₃.trans (Real.log_le_self hL₀.le)
       exact_mod_cast h₄
-    refine ⟨?_, ?_, (flat_heights hk hD h128 (hF ▸ hUF) (hfew U hUF hlo)).2.1⟩
+    have hfh := flat_heights hk hD h128 (hF ▸ hUF) (hfew U hUF hlo)
+    refine ⟨?_, ?_, hfh.2.1, hfh.2.2.2⟩
     · exact mem_stepClass.2 ⟨hF ▸ hUF, rfl, rfl, h₂ ▸ hsmall⟩
     · rw [hT]
       refine mem_typicalInterfaces.2 ⟨?_, hty⟩
       unfold Frame.capped at h₁ ⊢
       exact Finset.mem_filter.2 ⟨(Finset.mem_filter.1 h₁).1, hsmall⟩
-  refine ⟨Gd, ?_, fun b₀ S ↦ ?_, fun U hU ↦ (hgood U hU).1, ?_⟩
+  refine ⟨Gd, ?_, fun b₀ S ↦ ?_, fun U hU ↦ ⟨(hgood U hU).1, (hgood U hU).2.2.2⟩, ?_⟩
   · rw [hGd, ← hF]
     exact Finset.filter_subset _ _
   · rw [← hT]
     refine ⟨hD, fun U hU ↦ ⟨L, (Finset.mem_inter.1 hU).2⟩,
       fun U hU ↦ (hgood U (Finset.mem_inter.1 hU).1).2.1, fun U hU y hy ↦ ?_⟩
-    obtain ⟨p, q⟩ := (hgood U (Finset.mem_inter.1 hU).1).2.2 y hy
+    obtain ⟨p, q⟩ := (hgood U (Finset.mem_inter.1 hU).1).2.2.1 y hy
     obtain ⟨E, hE⟩ : ∃ E : ℕ, E = H / 4 := ⟨_, rfl⟩
     rw [← hE] at p q ⊢
     have p' : -(E : ℤ) ≤ y 0 := by exact_mod_cast p
