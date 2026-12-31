@@ -177,6 +177,19 @@ class means; the second part is what the word step must bound.
   `decoration_weight` (the positive weights `q_R`).  Items 1 (the expansion giving `Theta_R`),
   2 (letters, renewals, bijection), 3 and 4 above are still open.
 
+**Words side of the word model** (31 Dec, library green, run 53020804037):
+* `Words/Renewal.lean`: renewals, irreducible blocks, unique parsing and concatenation.
+* `Words/Letters.lean`: `Strips` (decorated strips: weight, size, displacement): letters are the
+  irreducible blocks, normalization `lam`, `Strips.good` (tail bound by Kraft, item 3 done),
+  `Strips.symm` (from a reflection of the strips), words = strip sequences (`expand_inj`,
+  `exists_expand`), weights (`wwt_kinds`).
+* `Stepped/StripModel.lean`: `exists_wordModel_of_strips`: a `WordModel` from a mass bound over
+  strip sequences.
+
+**Open:** the geometry only (PLAN.md, "The special group as a word"): the strip type `τ` of the
+decorated special group and its encoding; its weight against `exp (-β m + ∑ Θ_R)`; `hup`, `hlow`
+(item 4); then item 5 and P8.  Note the marking radius `N(v)` needed for `|s| <= t`.
+
 **P7 assembly** (31 Dec):
 * `Stepped/WordModel.lean`: `WordModel W keys mass` (a map `key` from words onto the classes, a
   density `rho`, and `mass κ <= b * weight of the words over κ`); `exists_step_vari_le` (P7 given a
