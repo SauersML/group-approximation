@@ -151,6 +151,45 @@ theorem Kern.mat_congr (hstar : ∀ a, π (star a) = star (π a)) (htau : ∀ a,
 def Kern.act (a : Kern Y G I J) (v : J → Y → G → ℂ) : I → Y → G → ℂ := fun i y h =>
   ∑ j, ((a i j).map fun x => x.fn.f y * v j (x.g⁻¹ • y) (x.g⁻¹ * h)).sum
 
+theorem list_sum_sum {α : Type} {M : Type*} [AddCommMonoid M] (l : List α) (f : α → J → M) :
+    (l.map fun x => ∑ j, f x j).sum = ∑ j, (l.map fun x => f x j).sum := by
+  induction l with
+  | nil => simp
+  | cons x l ih => simp [ih, Finset.sum_add_distrib]
+
+theorem sum_map_flatMap' {α β M : Type*} [AddCommMonoid M] (l : List α) (f : α → List β)
+    (g : β → M) : ((l.flatMap f).map g).sum = (l.map fun x => ((f x).map g).sum).sum := by
+  induction l with
+  | nil => rfl
+  | cons x l ih => simp [ih]
+
+theorem Kern.act_comp [Fintype K] (a : Kern Y G I J) (b : Kern Y G J K) (v : K → Y → G → ℂ) :
+    (a.comp b).act v = a.act (b.act v) := by
+  funext i y h
+  unfold Kern.act Kern.comp
+  have e : ∀ k, (((Finset.univ : Finset J).toList.flatMap fun j =>
+      (a i j).flatMap fun x => (b j k).map fun z => x * z).map
+        fun x => x.fn.f y * v k (x.g⁻¹ • y) (x.g⁻¹ * h)).sum =
+      ∑ j, ((a i j).map fun x => ((b j k).map fun z => x.fn.f y *
+        (z.fn.f (x.g⁻¹ • y) * v k (z.g⁻¹ • x.g⁻¹ • y) (z.g⁻¹ * (x.g⁻¹ * h)))).sum).sum := by
+    intro k
+    rw [sum_map_flatMap', Finset.sum_map_toList]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [sum_map_flatMap']
+    refine congrArg List.sum (List.map_congr_left fun x _ => ?_)
+    rw [List.map_map]
+    refine congrArg List.sum (List.map_congr_left fun z _ => ?_)
+    change x.fn.f y * z.fn.f (x.g⁻¹ • y) * v k ((x.g * z.g)⁻¹ • y) ((x.g * z.g)⁻¹ * h) = _
+    rw [mul_inv_rev, mul_smul, mul_assoc, mul_assoc z.g⁻¹]
+  simp only [e]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [← list_sum_sum]
+  refine congrArg List.sum (List.map_congr_left fun x _ => ?_)
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [← List.sum_map_mul_left]
+
 open Classical in
 theorem Kern.act_delta [DecidableEq J] (a : Kern Y G I J) (i : I) (j : J) (g : G) (y : Y) :
     a.act (fun j' _ h => if j' = j ∧ h = 1 then 1 else 0) i y g = coef (a i j) g y := by

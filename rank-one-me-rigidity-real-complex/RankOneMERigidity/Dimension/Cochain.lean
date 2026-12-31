@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import RankOneMERigidity.Dimension.Kernel
+public import RankOneMERigidity.Chains.Rips
 
 /-!
 # The coboundary of the Rips complex of a group, as matrices over the crossed product
@@ -74,7 +75,7 @@ theorem cobd_act (n : ℕ) (v : Simp R n → Y → G → ℂ) (x : Simp R (n + 1
         (-1) ^ (i : ℕ) *
           v z ((x.1 (i.succAbove 0))⁻¹ • y) ((x.1 (i.succAbove 0))⁻¹ * h) else 0 := by
     intro z
-    rw [sum_map_flatMap, Fin.sum_univ_def]
+    rw [sum_map_flatMap', Fin.sum_univ_def]
     refine congrArg List.sum (List.map_congr_left fun i _ => ?_)
     split_ifs <;> simp [Bdd.const]
   simp only [e]
@@ -94,7 +95,7 @@ theorem spread_act (n : ℕ) (v : Simp R n → Y → G → ℂ) (y : Y) (h : G) 
       ∑ i : Fin (n + 2), (-1) ^ (i : ℕ) *
         spread R v y h (w ∘ i.succAbove) fun a b => hw _ _ := by
   unfold spread
-  rw [cobd_act]
+  refine (cobd_act R n v _ _ _).trans ?_
   refine sum_congr rfl fun i _ => ?_
   congr 1
   have e : ∀ u : G, (w 0)⁻¹ * w (i.succAbove 0) = u → u⁻¹ * (w 0)⁻¹ = (w (i.succAbove 0))⁻¹ := by
@@ -109,5 +110,49 @@ theorem spread_act (n : ℕ) (v : Simp R n → Y → G → ℂ) (y : Y) (h : G) 
     rw [smul_smul, e _ rfl]
   · change ((w 0)⁻¹ * w (i.succAbove 0))⁻¹ * ((w 0)⁻¹ * h) = (w (i.succAbove 0))⁻¹ * h
     rw [← mul_assoc, e _ rfl]
+
+/-- The coboundary squares to zero. -/
+theorem cobd_mat_sq [Countable G] {μ : Measure Y} [IsFiniteMeasure μ]
+    [SMulInvariantMeasure G Y μ] {N : Type} [TracialVonNeumannAlgebra N] {π : Mono Y G →* N}
+    (hstar : ∀ a, π (star a) = star (π a)) (htau : ∀ a, τ (π a) = phi μ a) (n : ℕ) :
+    Kern.mat π (cobd (Y := Y) R (n + 1)) * Kern.mat π (cobd (Y := Y) R n) = 0 := by
+  classical
+  have h0 : Kern.mat π (fun _ _ => [] : Kern Y G (Simp R (n + 2)) (Simp R n)) = 0 := by
+    ext i j
+    simp [Kern.mat]
+  rw [← Kern.mat_comp, ← h0]
+  refine Kern.mat_congr_act hstar htau fun v => ?_
+  rw [Kern.act_comp]
+  funext x y h
+  have e0 : Kern.act (fun _ _ => [] : Kern Y G (Simp R (n + 2)) (Simp R n)) v x y h = 0 := by
+    simp [Kern.act]
+  rw [e0, cobd_act]
+  set F : (Fin (n + 1) → G) → ℂ := fun w =>
+    if hw : ∀ i j, R.near (w i) (w j) then spread R v y h w hw else 0 with hF
+  have hx := x.2.2
+  have e1 : ∀ i : Fin (n + 3),
+      (cobd (Y := Y) R n).act v (face R x i) ((x.1 (i.succAbove 0))⁻¹ • y)
+        ((x.1 (i.succAbove 0))⁻¹ * h) =
+      ∑ j : Fin (n + 2), (-1) ^ (j : ℕ) * F ((x.1 ∘ i.succAbove) ∘ j.succAbove) := by
+    intro i
+    change spread R ((cobd (Y := Y) R n).act v) y h (x.1 ∘ i.succAbove)
+      (fun a b => hx _ _) = _
+    rw [spread_act]
+    refine sum_congr rfl fun j _ => ?_
+    rw [hF]
+    dsimp only
+    rw [dif_pos]
+  simp only [e1]
+  have key := congrArg (Finsupp.linearCombination ℝ F)
+    (Lib.Chains.bd_bd (S := G) (j := n + 1) (Finsupp.single x.1 1))
+  rw [map_zero, Lib.Chains.bd_single, map_sum, map_sum] at key
+  rw [← key]
+  refine sum_congr rfl fun i _ => ?_
+  rw [map_smul, map_smul, Lib.Chains.bd_single, map_sum, mul_sum, smul_sum]
+  refine sum_congr rfl fun j _ => ?_
+  rw [map_smul, Finsupp.linearCombination_single, one_smul, Complex.real_smul,
+    Complex.real_smul]
+  push_cast
+  ring
 
 end RankOneMERigidity.Lib.Dim
