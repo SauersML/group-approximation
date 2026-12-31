@@ -20,7 +20,9 @@ agents, directed by Sauers, and no human expert has checked it. See `PLAN.md` an
   `ProximityRoutesKPZ.IsPoissonProcess.ae_exists_shortest`,
   `ProximityRoutesKPZ.SmallBall.small_ball_sum`,
   `ProximityRoutesKPZ.IsPoissonProcess.indepFun_counts`, `ProximityRoutesKPZ.delaunay_edges_disjoint`,
-  `ProximityRoutesKPZ.IsPoissonProcess.ae_generalPosition`, `ProximityRoutesKPZ.empty_disc_template`,
+  `ProximityRoutesKPZ.IsPoissonProcess.ae_generalPosition`,
+  `ProximityRoutesKPZ.Grid.exists_finset_grown`, `ProximityRoutesKPZ.Grid.connected_boundary`,
+  `ProximityRoutesKPZ.Grid.measure_le_cluster`, `ProximityRoutesKPZ.Forest.exists_useful_path`, `ProximityRoutesKPZ.empty_disc_template`,
   `ProximityRoutesKPZ.empty_disc_delaunay`, `ProximityRoutesKPZ.kpz_of_openBounds` (a reduction:
   its hypothesis OpenBounds is not proved).
   Not proved: the statement KPZStatement.

@@ -9,6 +9,8 @@ public import ProximityRoutesKPZ.Poisson
 public import ProximityRoutesKPZ.Chains
 public import ProximityRoutesKPZ.Independence
 public import ProximityRoutesKPZ.Planarity
+public import ProximityRoutesKPZ.Peierls
+public import ProximityRoutesKPZ.Forest
 public import ProximityRoutesKPZ.SmallBall
 
 /-!
