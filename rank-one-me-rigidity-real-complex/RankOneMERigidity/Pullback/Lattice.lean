@@ -443,7 +443,12 @@ theorem exists_hyp : ∃ c : ℝ, 0 ≤ c ∧ IsHyperbolicSet (orbitDist S.Γ) 2
 def hypC : ℝ := S.exists_hyp.choose
 
 /-- The scale. -/
-def scale : ℝ := 4 * 2 + 2 * S.hypC + 2
+def scale : ℝ := 4 * 2 + 2 * S.hypC + 2 +
+  ∑ h ∈ (nerve S.c₁).finite.toFinset,
+    |orbitDist S.Γ (show S.Γ from 1) (show S.Γ from h)|
+
+theorem scale_ge : 4 * 2 + 2 * S.hypC + 2 ≤ S.scale :=
+  le_add_of_nonneg_right (sum_nonneg fun _ _ => abs_nonneg _)
 
 /-- The Rips complex of the source. -/
 def R : Sc (Side S.Γ S.i) where
@@ -458,13 +463,40 @@ theorem R_one : S.R.near 1 1 := by
   change orbitDist S.Γ (show S.Γ from 1) (show S.Γ from 1) ≤ S.scale
   have h := S.exists_hyp.choose_spec
   rw [h.2.self]
-  unfold scale hypC
+  refine le_trans ?_ S.scale_ge
+  unfold hypC
   linarith [h.1]
 
 theorem R_fills : Fills S.R := by
   intro j z hz hbd
   have h := S.exists_hyp.choose_spec
-  exact exists_filling (R := S.scale) h.2 zero_le_two h.1 le_rfl (show S.Γ from 1) z hz hbd
+  exact exists_filling (R := S.scale) h.2 zero_le_two h.1 S.scale_ge (show S.Γ from 1) z hz hbd
+
+/-- The nerve of the source cover lies in the Rips complex. -/
+theorem nerve_le {a b : Side S.Γ S.i} (h : (nerve S.c₁).near a b) : S.R.near a b := by
+  have h1 : (nerve S.c₁).near 1 (a⁻¹ * b) := by
+    rw [← (nerve S.c₁).mul a, mul_one, mul_inv_cancel_left]
+    exact h
+  have h2 : orbitDist S.Γ a b = orbitDist S.Γ (show S.Γ from 1) (show S.Γ from a⁻¹ * b) := by
+    have e := orbitDist_mul S.Γ (show S.Γ from a) (show S.Γ from 1) (show S.Γ from a⁻¹ * b)
+    rw [mul_one, show (show S.Γ from a) * (show S.Γ from a⁻¹ * b) = (show S.Γ from b) from
+      mul_inv_cancel_left (show S.Γ from a) b] at e
+    exact e
+  change orbitDist S.Γ a b ≤ S.scale
+  rw [h2]
+  have h3 : |orbitDist S.Γ (show S.Γ from 1) (show S.Γ from a⁻¹ * b)| ≤
+      ∑ h ∈ (nerve S.c₁).finite.toFinset,
+        |orbitDist S.Γ (show S.Γ from 1) (show S.Γ from h)| :=
+    single_le_sum (f := fun h : Side S.Γ S.i =>
+      |orbitDist S.Γ (show S.Γ from 1) (show S.Γ from h)|) (fun _ _ => abs_nonneg _)
+      ((nerve S.c₁).finite.mem_toFinset.2 h1)
+  have h4 := S.exists_hyp.choose_spec.1
+  refine (le_abs_self _).trans (h3.trans (le_add_of_nonneg_left ?_))
+  unfold hypC
+  linarith
+
+theorem rips_nerve {n : ℕ} {x : Fin n → Side S.Γ S.i} (h : Rips (nerve S.c₁) x) :
+    Rips S.R x := fun i j => S.nerve_le (h i j)
 
 /-- The geometric data. -/
 def geo : Geo S.R (nerve S.c₂) S.k S.m :=
