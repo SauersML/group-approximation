@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A group in the class of Monod and Shalom that is not acylindrically hyperbolic
+  description: >-
+    I. Belegradek asked (arXiv:1306.1256v3, Question 8.2) whether every countable
+    group G with H^2_b(G; l^2(G)) not zero is acylindrically hyperbolic.
+
+    Compared theorem one answers no: there is a countable group with
+    H^2_b(G; l^2(G)) not zero, for real and complex coefficients, in which every
+    element has finite order or is conjugate to its square, and which is not
+    acylindrically hyperbolic. Compared theorem two: every group with this
+    property of its elements is not acylindrically hyperbolic.
+
+    The group is a tower of HNN extensions over the free product of a group of
+    order three and an infinite cyclic group. Bounded 2-cocycles extend over
+    each step with the same bound.
+
+    The group is not claimed to be finitely generated. The proofs use only the
+    axioms propext, Classical.choice and Quot.sound. AI agents, directed by
+    Sauers, found the argument and wrote the Lean proof and this text. No human
+    expert has reviewed it.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: [20F65, 20J06, 20F67, 20E06]
+
+sources:
+  - title: "A countable group in the class of Monod and Shalom that is not acylindrically hyperbolic"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof and wrote the prose, under the
+          author's direction
+    note: >-
+      In the public repository SauersML/group-approximation a written proof of the
+      negative answer is there since 16 December 2026, 15:42 UTC (commit 4e032b0481),
+      and the Lean proof for Lean 4.32.0 since 16 December 2026, 19:06 UTC (commit
+      39d26ec90a). The group of the Lean proof is not the torsion-free group of the
+      written proof. A web search by AI agents on 16 December 2026 found no earlier
+      example with a proof.
+
+  - title: "Topology of open nonpositively curved manifolds"
+    authors: ["Igor Belegradek"]
+    year: "2013"
+    type: preprint
+    id: "https://arxiv.org/abs/1306.1256"
+    location: "version 3, Question 8.2"
+    relationship: formalizes
+    note: >-
+      The question: "Is every group in C_reg acylindrically hyperbolic?" The definitions of C_reg and of an acylindrically hyperbolic group are taken from here.
+
+  - title: "C*-simplicity and the unique trace property for discrete groups"
+    authors: ["Emmanuel Breuillard", "Mehrdad Kalantar", "Matthew Kennedy", "Narutaka Ozawa"]
+    year: "2014"
+    type: preprint
+    id: "https://arxiv.org/abs/1410.2518"
+    location: "version 3, after Theorem 6.5"
+    relationship: background
+    note: >-
+      States that C_reg properly contains the class of acylindrically hyperbolic groups, without example, proof or reference.
+
+  - title: "Acylindrical hyperbolicity of groups acting on trees"
+    authors: ["Ashot Minasyan", "Denis Osin"]
+    year: "2013"
+    type: preprint
+    id: "https://arxiv.org/abs/1310.6289"
+    location: "Section 2.4"
+    relationship: background
+    note: >-
+      Discusses the known examples and asks about finitely presented groups. Read in part.
+
+  - title: "Acylindrically hyperbolic groups"
+    authors: ["Denis Osin"]
+    year: "2013"
+    type: preprint
+    id: "https://arxiv.org/abs/1304.1246"
+    location: "Section 2.2"
+    relationship: background
+    note: >-
+      Conventions: a hyperbolic space is geodesic. Read in part.
+
+  - title: "Induced quasi-cocycles on groups with hyperbolically embedded subgroups"
+    authors: ["Michael Hull", "Denis Osin"]
+    year: "2012"
+    type: preprint
+    id: "https://arxiv.org/abs/1203.5436"
+    location: "main theorem"
+    relationship: background
+    note: >-
+      Acylindrically hyperbolic groups are in C_reg (after Hamenstaedt). Cited, not used in the proof.
+
+  - title: "Isometric embeddings in bounded cohomology"
+    authors: ["Michelle Bucher", "Marc Burger", "Roberto Frigerio", "Alessandra Iozzi", "Cristina Pagliantini", "Maria Beatrice Pozzetti"]
+    year: "2013"
+    type: preprint
+    id: "https://arxiv.org/abs/1305.2612"
+    location: "the construction over the Bass-Serre tree"
+    relationship: background
+    note: >-
+      The idea of the extension of bounded cocycles over trees, for trivial real coefficients. Read in part.
+
+  - title: "Quasi-morphisms on free groups"
+    authors: ["Pascal Rolli"]
+    year: "2009"
+    type: preprint
+    id: "https://arxiv.org/abs/0911.4234"
+    location: "Proposition 4.2"
+    relationship: background
+    note: >-
+      The idea for free products. Read in part.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The Challenge states that there is a countable group in the class C_reg that
+    is not acylindrically hyperbolic, and the criterion used for the latter. Both
+    are proved in full, with no assumption beyond those in the statements. Not
+    formalized: finitely generated, torsion-free or finitely presented examples,
+    and the inclusion of acylindrically hyperbolic groups in C_reg.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: MonodShalomNotAcylindrical.exists_inCreg_not_acylindricallyHyperbolic
+      file: MonodShalomNotAcylindrical/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-monod-shalom-not-acylindrical.json
+    - declaration: MonodShalomNotAcylindrical.not_isAcylindricallyHyperbolic_of_finite_order_or_conj_sq
+      file: MonodShalomNotAcylindrical/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-monod-shalom-not-acylindrical.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions and on a separate Linux machine
+  notes: >-
+    AI agents found the argument and wrote the Lean proof and the text. Sauers
+    directed the work. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    A hyperbolic space is a geodesic metric space, as in Osin, with hyperbolicity
+    written by Gromov products. The space of an acylindrically hyperbolic group
+    lives in the universe of the group. Cochains are homogeneous; the class is
+    non-zero if some bounded 2-cocycle is not the coboundary of a bounded
+    1-cochain. One misprint in the printed definition is corrected.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    An AI agent compared the formal statement with the printed question and found
+    it faithful. The finished package has not been reviewed yet. No human expert
+    has reviewed this work.
+
+alignment:
+  namespace: MonodShalomNotAcylindrical
+  statements:
+    - source: "Belegradek, arXiv:1306.1256v3, Question 8.2"
+      lean: MonodShalomNotAcylindrical.exists_inCreg_not_acylindricallyHyperbolic
+      module: MonodShalomNotAcylindrical.Challenge
+      status: "proved"
+      note: "Negative answer; the group is countable, not claimed finitely generated."
+    - source: "Criterion used for the answer"
+      lean: MonodShalomNotAcylindrical.not_isAcylindricallyHyperbolic_of_finite_order_or_conj_sq
+      module: MonodShalomNotAcylindrical.Challenge
+      status: "proved"
+      note: "The reason why the group is not acylindrically hyperbolic."
+
+acknowledgements: >-
+  The question is due to I. Belegradek, the class to N. Monod and Y. Shalom, and
+  the notion of an acylindrically hyperbolic group to D. Osin. Credit for the
+  ideas used goes to the authors listed under sources and to G. Higman,
+  B. H. Neumann and H. Neumann. Built on Lean 4 and Mathlib, with the work of all
+  their contributors. We claim no approval by anybody cited here.
