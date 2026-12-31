@@ -238,7 +238,7 @@ theorem reach_le_chance (hk : 1 ≤ k) (b : ℝ) {D : Finset (Site (k + 1))}
       (fun W hW ↦ ?_) fun σ _ ↦ ?_
     · rw [← config_flipped (η := flatB 0) σ, ← config_flipped (η := flatB 0) τ, e]
     · exact ⟨config (flatB 0) D W, mem_univ _, flipped_config (mem_powerset.1 hW)⟩
-    · rw [hF, plusOf_flipped, ← signs_flatB, prob_flipped]
+    · rw [hF, plusOf_flipped, ← signs_flatB, prob_flipped, gibbs_apply]
       rfl
   have h2 : ∀ U ∈ flatInterfaces D, massOf b (Frame.ground k) D U =
       ∑ V ∈ farSets (Frame.ground k) D U, prob b (Frame.ground k) D (symmDiff U V) := fun _ _ ↦ rfl
@@ -257,6 +257,7 @@ theorem reach_le_chance (hk : 1 ≤ k) (b : ℝ) {D : Finset (Site (k + 1))}
   rw [htot, div_one]
   refine sum_le_sum fun U hU ↦ ?_
   have hUD : U ⊆ D := mem_powerset.1 (mem_filter.1 hU).1
+  beta_reduce
   by_cases hs : InSlab r U
   · rw [ite_eq_right (not_not_intro hs), mul_zero]
     refine le_of_eq (sum_eq_zero fun V hV ↦ ?_)
@@ -283,6 +284,7 @@ theorem chance_mass_nonneg (b : ℝ) (D : Finset (Site (k + 1)))
       div_nonneg (Real.exp_pos _).le (sum_nonneg fun _ _ ↦ (Real.exp_pos _).le)
   unfold ColdIsing.Frame.chance ColdIsing.Frame.avg
   refine div_nonneg (sum_nonneg fun U _ ↦ mul_nonneg (h U) ?_) (sum_nonneg fun U _ ↦ h U)
+  beta_reduce
   split_ifs
   · exact zero_le_one
   · exact le_rfl

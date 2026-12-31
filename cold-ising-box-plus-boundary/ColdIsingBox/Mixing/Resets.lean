@@ -288,6 +288,7 @@ theorem exists_wide_reach (hn : 1 ≤ n) : ∃ c β₀ : ℝ, 0 ≤ c ∧ ∀ b 
     rw [mean_law_shift]
     refine le_trans (sum_le_sum fun σ _ ↦ mul_le_mul_of_nonneg_left ?_
       ((isProbability_law b _).nonneg σ)) hmain
+    beta_reduce
     split_ifs with h1 h2
     · exact le_rfl
     · exact absurd (reach_shift (fun x ↦ glue_shift _ s (flatB 0) σ x) h1) h2
@@ -380,6 +381,7 @@ theorem diff_bottom {b δ : ℝ} (hb : 0 ≤ b) {A : Finset (Site (n + 2))} (η 
     rw [mean_law_not]
     refine le_trans (sum_le_sum fun σ _ ↦ mul_le_mul_of_nonneg_left ?_
       ((isProbability_law b _).nonneg σ)) h
+    beta_reduce
     split_ifs with h5 h6
     · exact le_rfl
     · rw [glue_not] at h5
