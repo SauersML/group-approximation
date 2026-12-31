@@ -62,20 +62,20 @@ theorem normz_pull (𝓗 : Space V B) (F : V → V) (c : V → Form V k) (y : V)
   simp only [ContinuousLinearEquiv.symm_apply_apply]
 
 /-- A complex valued form, pulled back, is bounded by twice the norm of the minors. -/
-theorem norm_comp_le (A : V →L[ℝ] V) (ω : Form V k) :
-    ‖ω.compContinuousLinearMap A‖ ≤ 2 * minorNorm k A * ‖ω‖ := by
+theorem norm_comp_le (A : V →L[ℝ] V) (w₀ : Form V k) :
+    ‖w₀.compContinuousLinearMap A‖ ≤ 2 * minorNorm k A * ‖w₀‖ := by
   have hm : 0 ≤ minorNorm k A := norm_nonneg _
   have h : ∀ φ : ℂ →L[ℝ] ℝ, ‖φ‖ ≤ 1 → ∀ x : Fin k → V,
-      ‖φ (ω fun i => A (x i))‖ ≤ minorNorm k A * ‖ω‖ * ∏ i, ‖x i‖ := by
+      ‖φ (w₀ fun i => A (x i))‖ ≤ minorNorm k A * ‖w₀‖ * ∏ i, ‖x i‖ := by
     intro φ hφ x
-    have h1 : ‖φ.compContinuousAlternatingMap ω‖ ≤ ‖ω‖ := by
+    have h1 : ‖φ.compContinuousAlternatingMap w₀‖ ≤ ‖w₀‖ := by
       refine ContinuousAlternatingMap.opNorm_le_bound (norm_nonneg _) fun y => ?_
       refine (φ.le_opNorm _).trans ?_
-      refine (mul_le_mul hφ (ω.le_opNorm y) (norm_nonneg _) zero_le_one).trans_eq ?_
+      refine (mul_le_mul hφ (w₀.le_opNorm y) (norm_nonneg _) zero_le_one).trans_eq ?_
       rw [one_mul]
-    have h2 := (Minors.norm_pullback_le k A (φ.compContinuousAlternatingMap ω)).trans
+    have h2 := (Minors.norm_pullback_le k A (φ.compContinuousAlternatingMap w₀)).trans
       (mul_le_mul_of_nonneg_left h1 hm)
-    exact ((φ.compContinuousAlternatingMap ω).compContinuousLinearMap A).le_of_opNorm_le h2 x
+    exact ((φ.compContinuousAlternatingMap w₀).compContinuousLinearMap A).le_of_opNorm_le h2 x
   refine ContinuousAlternatingMap.opNorm_le_bound (by positivity) fun x => ?_
   have h1 := h Complex.reCLM Complex.reCLM_norm.le x
   have h2 := h Complex.imCLM Complex.imCLM_norm.le x
@@ -98,10 +98,10 @@ variable (𝓗 : Space V B) {Γ : Type*} [Group Γ] [MulAction Γ V] {Ω : Type*
 def Approx (i : Bool) (F : Ω → V → V) (ρ : Measure (Ω × V)) (a : V → Form V (m + 1)) : Prop :=
   ∀ ε : ℝ≥0∞, 0 < ε → ∃ (r : ℕ) (f : Fin r → Ω → ℝ) (c : Fin r → V → Form V (m + 1))
     (η : Ω → V → Form V m),
-    (∀ t, Measurable (f t)) ∧ (∀ t, ∃ C : ℝ, ∀ ω, |f t ω| ≤ C) ∧
-    (∀ t, ∀ γ : Γ × Γ, side (!i) γ = 1 → ∀ ω, f t (γ • ω) = f t ω) ∧
+    (∀ t, Measurable (f t)) ∧ (∀ t, ∃ C : ℝ, ∀ w₀, |f t w₀| ≤ C) ∧
+    (∀ t, ∀ γ : Γ × Γ, side (!i) γ = 1 → ∀ w₀, f t (γ • w₀) = f t w₀) ∧
     (∀ t, TestForm 𝓗 Γ (c t)) ∧
-    (∀ ω, ContDiff ℝ ∞ (η ω)) ∧ (∀ ω, HasCompactSupport (η ω)) ∧
+    (∀ w₀, ContDiff ℝ ∞ (η w₀)) ∧ (∀ w₀, HasCompactSupport (η w₀)) ∧
     AEStronglyMeasurable (fun p : Ω × V => normz 𝓗 (extDeriv (η p.1)) p.2) ρ ∧
     eLpNorm (fun p : Ω × V => normz 𝓗 a p.2 -
       ∑ t, f t p.1 • normz 𝓗 (pull (F p.1) (c t)) p.2 -
@@ -142,12 +142,12 @@ theorem inSide_mul_comm (i : Bool) (g : Γ) (γ : Γ × Γ) :
 
 /-- Almost every orbit of the factor on the side `i` meets `X` exactly once. -/
 theorem existsUnique_inSide {μ : Measure Ω} {i : Bool} {X : Set Ω}
-    (h : ∀ᵐ ω ∂μ, ∃! γ : Γ × Γ, side (!i) γ = 1 ∧ γ • ω ∈ X) :
-    ∀ᵐ ω ∂μ, ∃! g : Γ, inSide i g • ω ∈ X := by
-  filter_upwards [h] with ω hω
-  obtain ⟨γ, ⟨h1, h2⟩, h3⟩ := hω
+    (h : ∀ᵐ w₀ ∂μ, ∃! γ : Γ × Γ, side (!i) γ = 1 ∧ γ • w₀ ∈ X) :
+    ∀ᵐ w₀ ∂μ, ∃! g : Γ, inSide i g • w₀ ∈ X := by
+  filter_upwards [h] with w₀ hw₀
+  obtain ⟨γ, ⟨h1, h2⟩, h3⟩ := hw₀
   refine ⟨side i γ, ?_, fun g hg => ?_⟩
-  · change inSide i (side i γ) • ω ∈ X
+  · change inSide i (side i γ) • w₀ ∈ X
     rw [← inSide_of_side i h1]
     exact h2
   · have h4 := h3 (inSide i g) ⟨side_not_inSide i g, hg⟩
@@ -174,7 +174,7 @@ theorem det_comp_motion (𝓗 : Space V B) {Γ : Type*} [Group Γ] [MulAction Γ
   have h3 := hdet g y
   change LinearMap.det (frameDeriv 𝓗.L (fun y => g • y) y : V →ₗ[ℝ] V) = 1 at h3
   rw [h3, mul_one]
-  rfl
+  try rfl
 
 theorem integral_mul_norm_le_eLpNorm {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E]
     {ρ : Measure α} {x y : α → E} (hx : MemLp x 2 ρ) (hy : MemLp y 2 ρ) :
@@ -199,14 +199,14 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
     (hsm : ∀ g : Γ, ContDiff ℝ 1 fun y : V => g • y)
     (hdet : ∀ (g : Γ) y, (frameDeriv 𝓗.L (fun y => g • y) y).det = 1)
     (hv : ∀ g : Γ, MeasurePreserving (fun y : V => g • y) 𝓗.vol 𝓗.vol)
-    (hms : ∀ γ : Γ × Γ, MeasurePreserving (fun ω : Ω => γ • ω) μ μ) (hμ : μ ≠ 0)
+    (hms : ∀ γ : Γ × Γ, MeasurePreserving (fun w₀ : Ω => γ • w₀) μ μ) (hμ : μ ≠ 0)
     {X : Bool → Set Ω} (hXm : ∀ i, MeasurableSet (X i)) (hXf : ∀ i, μ (X i) ≠ ∞)
-    (hX : ∀ i, ∀ᵐ ω ∂μ, ∃! γ : Γ × Γ, side i γ = 1 ∧ γ • ω ∈ X i)
+    (hX : ∀ i, ∀ᵐ w₀ ∂μ, ∃! γ : Γ × Γ, side i γ = 1 ∧ γ • w₀ ∈ X i)
     {D : Set V} (hDm : MeasurableSet D) (hDf : 𝓗.vol D ≠ ∞) (hD : ∀ y : V, ∃! g : Γ, g • y ∈ D)
     (i : Bool) {F : Ω → V → V} (hFm : Measurable fun p : Ω × V => F p.1 p.2)
-    (hFc : ∀ ω, ContDiff ℝ 1 (F ω)) (hFe : Equivariant (Γ := Γ) μ i (!i) F)
-    (hJ : ∀ ω y, ‖(frameDeriv 𝓗.L (F ω) y).det‖ ≤ 1) {Λ : ℝ}
-    (hΛ : ∀ ω y, minorNorm (m + 1) (frameDeriv 𝓗.L (F ω) y) ≤ Λ)
+    (hFc : ∀ w₀, ContDiff ℝ 1 (F w₀)) (hFe : Equivariant (Γ := Γ) μ i (!i) F)
+    (hJ : ∀ w₀ y, ‖(frameDeriv 𝓗.L (F w₀) y).det‖ ≤ 1) {Λ : ℝ}
+    (hΛ : ∀ w₀ y, minorNorm (m + 1) (frameDeriv 𝓗.L (F w₀) y) ≤ Λ)
     {a b : V → Form V (m + 1)} (ha : Continuous a) (hb : Continuous b)
     (haL : MemLp (normz 𝓗 a) 2 𝓗.vol) (hbL : MemLp (normz 𝓗 b) 2 𝓗.vol)
     (hab : ∫ y, pair e (a y) (b y) ≠ 0)
@@ -223,11 +223,11 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
     ⟨by rw [Measure.restrict_apply_univ]; exact (hXf _).lt_top⟩
   obtain ⟨CW, hCW0, hCW⟩ := norm_pair_le e
   have hsmul : ∀ g : Γ, Measurable fun y : V => g • y := fun g => (hsm g).continuous.measurable
-  have hmsm : ∀ γ : Γ × Γ, Measurable fun ω : Ω => γ • ω := fun γ => (hms γ).measurable
+  have hmsm : ∀ γ : Γ × Γ, Measurable fun w₀ : Ω => γ • w₀ := fun γ => (hms γ).measurable
   -- the Jacobian
   set J : Ω × V → ℝ := fun p => (frameDeriv 𝓗.L (F p.1) p.2).det with hJdef
   have hdF : Measurable fun p : Ω × V => frameDeriv 𝓗.L (F p.1) p.2 :=
-    measurable_frameDeriv (Q := F) 𝓗.L_cont hFm fun ω => (hFc ω).differentiable one_ne_zero
+    measurable_frameDeriv (Q := F) 𝓗.L_cont hFm fun w₀ => (hFc w₀).differentiable one_ne_zero
   have hJm : Measurable J := ContinuousLinearMap.continuous_det.measurable.comp hdF
   -- the determinant after composing with a motion
   have hcomp : ∀ (g : Γ) (G : V → V), Differentiable ℝ G → ∀ y,
@@ -248,7 +248,7 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
     have h3 := hdet g (G y)
     change LinearMap.det (frameDeriv 𝓗.L (fun y => g • y) (G y) : V →ₗ[ℝ] V) = 1 at h3
     rw [h3, one_mul]
-    rfl
+    try rfl
   -- the pulled back terms
   set T : (Ω → ℝ) → (V → Form V (m + 1)) → Ω × V → Form V (m + 1) :=
     fun f c p => f p.1 • normz 𝓗 (pull (F p.1) c) p.2 with hT
@@ -269,7 +269,7 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
   haveI : MeasurableConstSMul Γ (Ω × V) := ⟨fun g => (hP g).measurable⟩
   haveI : SMulInvariantMeasure Γ (Ω × V) (μ.prod 𝓗.vol) :=
     ⟨fun g s hs => (hP g).measure_preimage hs.nullMeasurableSet⟩
-  have hXi : ∀ᵐ ω ∂μ, ∃! g : Γ, inSide i g • ω ∈ X (!i) :=
+  have hXi : ∀ᵐ w₀ ∂μ, ∃! g : Γ, inSide i g • w₀ ∈ X (!i) :=
     existsUnique_inSide (hX (!i))
   have S : IsFundamentalDomain Γ (X (!i) ×ˢ (Set.univ : Set V)) (μ.prod 𝓗.vol) := by
     refine isFundamentalDomain_of_existsUnique ((hXm _).prod MeasurableSet.univ) ?_
@@ -287,22 +287,22 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
   -- equivariance on the two factors
   have hFi : ∀ g : Γ, ∀ᵐ p ∂μ.prod 𝓗.vol, F (inSide i g • p.1) (g • p.2) = F p.1 p.2 := by
     intro g
-    refine Measure.quasiMeasurePreserving_fst.ae ((hFe (inSide i g)).mono fun ω h => ?_) |>.mono
+    refine Measure.quasiMeasurePreserving_fst.ae ((hFe (inSide i g)).mono fun w₀ h => ?_) |>.mono
       fun p h => h p.2
     intro y
     have h1 := h y
     rwa [side_inSide, side_not_inSide, one_smul] at h1
-  have hFj : ∀ g : Γ, ∀ᵐ ω ∂μ, ∀ y, F (inSide (!i) g • ω) y = g • F ω y := by
+  have hFj : ∀ g : Γ, ∀ᵐ w₀ ∂μ, ∀ y, F (inSide (!i) g • w₀) y = g • F w₀ y := by
     intro g
-    filter_upwards [hFe (inSide (!i) g)] with ω h y
+    filter_upwards [hFe (inSide (!i) g)] with w₀ h y
     have h1 := h y
     rwa [side_inSide_not, side_not_inSide_not, one_smul] at h1
-  have hJj : ∀ g : Γ, ∀ᵐ ω ∂μ, ∀ y, J (inSide (!i) g • ω, y) = J (ω, y) := by
+  have hJj : ∀ g : Γ, ∀ᵐ w₀ ∂μ, ∀ y, J (inSide (!i) g • w₀, y) = J (w₀, y) := by
     intro g
-    filter_upwards [hFj g] with ω h y
-    have h1 : F (inSide (!i) g • ω) = fun y => g • F ω y := funext h
+    filter_upwards [hFj g] with w₀ h y
+    have h1 : F (inSide (!i) g • w₀) = fun y => g • F w₀ y := funext h
     simp only [hJdef, h1]
-    exact hcomp g (F ω) ((hFc ω).differentiable one_ne_zero) y
+    exact hcomp g (F w₀) ((hFc w₀).differentiable one_ne_zero) y
   have hJi : ∀ g : Γ, ∀ᵐ p ∂μ.prod 𝓗.vol, J (inSide i g • p.1, g • p.2) = J p := by
     intro g
     refine Measure.quasiMeasurePreserving_fst.ae (hFe (inSide i g)) |>.mono fun p h => ?_
@@ -334,21 +334,21 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
       refine isFundamentalDomain_of_existsUnique (hXm _) (existsUnique_inSide (i := !i) ?_)
       simpa only [Bool.not_not] using hX i
     have h2 : ∫⁻ p, h p ∂μ.prod (𝓗.vol.restrict D) =
-        ∑' g : Γ, ∫⁻ ω in X i, ∫⁻ y in D, h (inSide (!i) g • ω, y) ∂𝓗.vol ∂μ := by
+        ∑' g : Γ, ∫⁻ w₀ in X i, ∫⁻ y in D, h (inSide (!i) g • w₀, y) ∂𝓗.vol ∂μ := by
       rw [lintegral_prod _ hm.aemeasurable, W.lintegral_eq_tsum']
-      refine ((Equiv.inv Γ).tsum_eq fun g => ∫⁻ ω in X i, ∫⁻ y in D,
-        h (inSide (!i) g • ω, y) ∂𝓗.vol ∂μ).trans' ?_
+      refine ((Equiv.inv Γ).tsum_eq fun g => ∫⁻ w₀ in X i, ∫⁻ y in D,
+        h (inSide (!i) g • w₀, y) ∂𝓗.vol ∂μ).trans' ?_
       rfl
-    have h3 : ∀ g : Γ, ∫⁻ ω in X i, ∫⁻ y in D, h (inSide (!i) g • ω, y) ∂𝓗.vol ∂μ =
+    have h3 : ∀ g : Γ, ∫⁻ w₀ in X i, ∫⁻ y in D, h (inSide (!i) g • w₀, y) ∂𝓗.vol ∂μ =
         ∫⁻ p in X i ×ˢ D, ‖normz 𝓗 c (g • F p.1 p.2)‖ₑ ^ 2 ∂μ.prod 𝓗.vol := by
       intro g
       have hm' : Measurable fun p : Ω × V => ‖normz 𝓗 c (g • F p.1 p.2)‖ₑ ^ 2 :=
         (((continuous_normz 𝓗 hc.smooth.continuous).stronglyMeasurable
           |>.comp_measurable ((hsmul g).comp hFm)).enorm).pow_const 2
       rw [← Measure.prod_restrict, lintegral_prod _ hm'.aemeasurable]
-      refine lintegral_congr_ae (ae_restrict_of_ae ((hFj g).mono fun ω hω => ?_))
+      refine lintegral_congr_ae (ae_restrict_of_ae ((hFj g).mono fun w₀ hw₀ => ?_))
       refine lintegral_congr fun y => ?_
-      simp only [hh, hω y]
+      simp only [hh, hw₀ y]
     have hm' : ∀ g : Γ, Measurable fun p : Ω × V => ‖normz 𝓗 c (g • F p.1 p.2)‖ₑ ^ 2 :=
       fun g => (((continuous_normz 𝓗 hc.smooth.continuous).stronglyMeasurable
         |>.comp_measurable ((hsmul g).comp hFm)).enorm).pow_const 2
@@ -356,7 +356,7 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
     refine ne_top_of_le_ne_top ?_ (lintegral_mono fun p => hC (F p.1 p.2))
     rw [setLIntegral_const, Measure.prod_prod]
     exact ENNReal.mul_ne_top ENNReal.coe_ne_top (ENNReal.mul_ne_top (hXf i) hDf)
-  have TL : ∀ (f : Ω → ℝ) (c : V → Form V (m + 1)), Measurable f → (∃ C, ∀ ω, |f ω| ≤ C) →
+  have TL : ∀ (f : Ω → ℝ) (c : V → Form V (m + 1)), Measurable f → (∃ C, ∀ w₀, |f w₀| ≤ C) →
       TestForm 𝓗 Γ c → MemLp (T f c) 2 ρ := by
     intro f c hf ⟨C, hC⟩ hc
     have h1 : MemLp (fun p : Ω × V => normz 𝓗 c (F p.1 p.2)) 2 ρ := by
@@ -388,9 +388,9 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
       (hc.comp_aestronglyMeasurable₂ hx.1 hy.1) (ae_of_all _ fun p => ?_)
     exact hCW _ _
   have TT : ∀ (f f' : Ω → ℝ) (c c' : V → Form V (m + 1)), Measurable f → Measurable f' →
-      (∃ C, ∀ ω, |f ω| ≤ C) → (∃ C, ∀ ω, |f' ω| ≤ C) →
-      (∀ γ : Γ × Γ, side (!i) γ = 1 → ∀ ω, f (γ • ω) = f ω) →
-      (∀ γ : Γ × Γ, side (!i) γ = 1 → ∀ ω, f' (γ • ω) = f' ω) →
+      (∃ C, ∀ w₀, |f w₀| ≤ C) → (∃ C, ∀ w₀, |f' w₀| ≤ C) →
+      (∀ γ : Γ × Γ, side (!i) γ = 1 → ∀ w₀, f (γ • w₀) = f w₀) →
+      (∀ γ : Γ × Γ, side (!i) γ = 1 → ∀ w₀, f' (γ • w₀) = f' w₀) →
       TestForm 𝓗 Γ c → TestForm 𝓗 Γ c' → ∫ p, pair e (T f c p) (T f' c' p) ∂ρ = 0 := by
     intro f f' c c' hf hf' hfb hfb' hfi hfi' hc hc'
     set w : V → ℂ := fun z => pair e (normz 𝓗 c z) (normz 𝓗 c' z) with hw
@@ -444,7 +444,7 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
       ⟨fun g s hs => (hQ g).measure_preimage hs.nullMeasurableSet⟩
     have W : IsFundamentalDomain Γ (X i ×ˢ (Set.univ : Set V)) (μ.prod (𝓗.vol.restrict D)) := by
       refine isFundamentalDomain_of_existsUnique ((hXm _).prod MeasurableSet.univ) ?_
-      have h2 : ∀ᵐ ω ∂μ, ∃! g : Γ, inSide (!i) g • ω ∈ X i := by
+      have h2 : ∀ᵐ w₀ ∂μ, ∃! g : Γ, inSide (!i) g • w₀ ∈ X i := by
         refine existsUnique_inSide (i := !i) ?_
         simpa only [Bool.not_not] using hX i
       filter_upwards [Measure.quasiMeasurePreserving_fst.ae h2] with p hp
@@ -525,12 +525,12 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
       intro p
       rw [← toReal_enorm]
       exact ENNReal.toReal_mono hKt ((enorm_tsum_le_tsum_enorm).trans (hsum p))
-    have qi : ∀ γ : Γ × Γ, ∀ ω z, q (γ • ω, side (!i) γ • z) = q (ω, z) := by
-      intro γ ω z
+    have qi : ∀ γ : Γ × Γ, ∀ w₀ z, q (γ • w₀, side (!i) γ • z) = q (w₀, z) := by
+      intro γ w₀ z
       refine Eq.trans (tsum_congr fun g => ?_)
-        ((Equiv.mulRight (side (!i) γ)).tsum_eq fun g => q₀ g (ω, z))
-      have h1 : inSide (!i) g • γ • ω =
-          inSide i (side i γ) • inSide (!i) (g * side (!i) γ) • ω := by
+        ((Equiv.mulRight (side (!i) γ)).tsum_eq fun g => q₀ g (w₀, z))
+      have h1 : inSide (!i) g • γ • w₀ =
+          inSide i (side i γ) • inSide (!i) (g * side (!i) γ) • w₀ := by
         rw [← mul_smul, ← mul_smul, inSide_mul_comm]
       simp only [hq₀, Equiv.coe_mulRight, h1, hfi _ (side_not_inSide i _),
         hfi' _ (side_not_inSide i _), mul_smul]
@@ -542,8 +542,8 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
             rw [← Real.norm_eq_abs]
             refine (φ.le_opNorm _).trans ?_
             exact (mul_le_mul hφ (qb p) (norm_nonneg _) zero_le_one).trans_eq (one_mul _)⟩
-          (fun γ => ae_of_all _ fun ω y => by
-            change φ (q (γ • ω, side (!i) γ • y)) = φ (q (ω, y))
+          (fun γ => ae_of_all _ fun w₀ y => by
+            change φ (q (γ • w₀, side (!i) γ • y)) = φ (q (w₀, y))
             rw [qi])
         rw [hd0, Int.cast_zero, zero_mul] at h1
         exact h1
@@ -609,10 +609,10 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
       Approx (Γ := Γ) 𝓗 i F ρ a → MemLp (fun p : Ω × V => normz 𝓗 a p.2) 2 ρ ∧
       ∀ ε : ℝ≥0∞, 0 < ε → ε ≠ ∞ → ∃ (r : ℕ) (f : Fin r → Ω → ℝ)
         (c : Fin r → V → Form V (m + 1)) (η : Ω → V → Form V m),
-        ((∀ t, Measurable (f t)) ∧ (∀ t, ∃ C : ℝ, ∀ ω, |f t ω| ≤ C) ∧
-          (∀ t, ∀ γ : Γ × Γ, side (!i) γ = 1 → ∀ ω, f t (γ • ω) = f t ω) ∧
+        ((∀ t, Measurable (f t)) ∧ (∀ t, ∃ C : ℝ, ∀ w₀, |f t w₀| ≤ C) ∧
+          (∀ t, ∀ γ : Γ × Γ, side (!i) γ = 1 → ∀ w₀, f t (γ • w₀) = f t w₀) ∧
           (∀ t, TestForm 𝓗 Γ (c t)) ∧
-          (∀ ω, ContDiff ℝ ∞ (η ω)) ∧ (∀ ω, HasCompactSupport (η ω))) ∧
+          (∀ w₀, ContDiff ℝ ∞ (η w₀)) ∧ (∀ w₀, HasCompactSupport (η w₀))) ∧
         MemLp (fun p => ∑ t, T (f t) (c t) p) 2 ρ ∧
         MemLp (fun p : Ω × V => normz 𝓗 (extDeriv (η p.1)) p.2) 2 ρ ∧
         eLpNorm (fun p => normz 𝓗 a p.2 -
@@ -673,10 +673,10 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
     have tl : ∀ t, MemLp (T (f t) (c t)) 2 ρ := fun t => TL _ _ (h1 t) (h2 t) (h4 t)
     have tl' : ∀ t, MemLp (T (f' t) (c' t)) 2 ρ := fun t => TL _ _ (h1' t) (h2' t) (h4' t)
     -- exact against pulled back, and against exact
-    have hsm1 : ∀ (η : Ω → V → Form V m) ω, ContDiff ℝ ∞ (η ω) →
-        ContDiff ℝ 1 (extDeriv (η ω)) := by
-      intro η ω h
-      have h1 : ContDiff ℝ 1 (fderiv ℝ (η ω)) := h.fderiv_right (coe_le_infty 2)
+    have hsm1 : ∀ (η : Ω → V → Form V m) w₀, ContDiff ℝ ∞ (η w₀) →
+        ContDiff ℝ 1 (extDeriv (η w₀)) := by
+      intro η w₀ h
+      have h1 : ContDiff ℝ 1 (fderiv ℝ (η w₀)) := h.fderiv_right (coe_le_infty 2)
       exact (ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ V ℂ).contDiff.comp h1
     have swap : ∀ x y : Ω × V → Form V (m + 1),
         P x y = ((Equiv.Perm.sign (swapHalves (m + 1)) : ℤ) : ℂ) * P y x := by
@@ -685,7 +685,7 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
       rw [← integral_const_mul]
       exact integral_congr_ae (ae_of_all _ fun p => pair_swap e _ _)
     have fub : ∀ x y : Ω × V → Form V (m + 1), MemLp x 2 ρ → MemLp y 2 ρ →
-        (∀ ω, ∫ z, pair e (x (ω, z)) (y (ω, z)) ∂𝓗.vol = 0) → P x y = 0 := by
+        (∀ w₀, ∫ z, pair e (x (w₀, z)) (y (w₀, z)) ∂𝓗.vol = 0) → P x y = 0 := by
       intro x y hx hy h
       simp only [hPdef]
       rw [hρ, integral_prod _ (hρ ▸ PI x y hx hy)]
@@ -700,32 +700,32 @@ theorem degree_ne_zero (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V)
       ring
     have ET : ∀ t, P E (T (f' t) (c' t)) = 0 := by
       intro t
-      refine fub _ _ hE (tl' t) fun ω => ?_
-      have h7 : ∀ z, pair e (E (ω, z)) (T (f' t) (c' t) (ω, z)) = (f' t ω : ℂ) *
-          pair e (normz 𝓗 (extDeriv (η ω)) z) (normz 𝓗 (pull (F ω) (c' t)) z) :=
+      refine fub _ _ hE (tl' t) fun w₀ => ?_
+      have h7 : ∀ z, pair e (E (w₀, z)) (T (f' t) (c' t) (w₀, z)) = (f' t w₀ : ℂ) *
+          pair e (normz 𝓗 (extDeriv (η w₀)) z) (normz 𝓗 (pull (F w₀) (c' t)) z) :=
         fun z => scal _ _ _
       rw [integral_congr_ae (ae_of_all _ h7), integral_const_mul, hpn]
-      have h8 := integral_pair_extDeriv_pullback e volume (h5 ω) (h6 ω) (h4' t).smooth
-        (h4' t).closed (hFc ω)
+      have h8 := integral_pair_extDeriv_pullback e volume (h5 w₀) (h6 w₀) (h4' t).smooth
+        (h4' t).closed (hFc w₀)
       exact mul_eq_zero_of_right _ h8
     have TE : ∀ t, P (T (f t) (c t)) E' = 0 := by
       intro t
       rw [swap]
-      refine mul_eq_zero_of_right _ (fub _ _ hE' (tl t) fun ω => ?_)
-      have h7 : ∀ z, pair e (E' (ω, z)) (T (f t) (c t) (ω, z)) = (f t ω : ℂ) *
-          pair e (normz 𝓗 (extDeriv (η' ω)) z) (normz 𝓗 (pull (F ω) (c t)) z) :=
+      refine mul_eq_zero_of_right _ (fub _ _ hE' (tl t) fun w₀ => ?_)
+      have h7 : ∀ z, pair e (E' (w₀, z)) (T (f t) (c t) (w₀, z)) = (f t w₀ : ℂ) *
+          pair e (normz 𝓗 (extDeriv (η' w₀)) z) (normz 𝓗 (pull (F w₀) (c t)) z) :=
         fun z => scal _ _ _
       rw [integral_congr_ae (ae_of_all _ h7), integral_const_mul, hpn]
-      have h8 := integral_pair_extDeriv_pullback e volume (h5' ω) (h6' ω) (h4 t).smooth
-        (h4 t).closed (hFc ω)
+      have h8 := integral_pair_extDeriv_pullback e volume (h5' w₀) (h6' w₀) (h4 t).smooth
+        (h4 t).closed (hFc w₀)
       exact mul_eq_zero_of_right _ h8
     have EE : P E E' = 0 := by
-      refine fub _ _ hE hE' fun ω => ?_
+      refine fub _ _ hE hE' fun w₀ => ?_
       simp only [hEd, hEd']
       rw [hpn]
-      refine integral_pair_extDeriv e volume ((h5 ω).of_le (coe_le_infty 1)) (h6 ω)
-        (hsm1 η' ω (h5' ω)) fun z => ?_
-      rw [extDeriv_extDeriv (r := ∞) (h5' ω) (by
+      refine integral_pair_extDeriv e volume ((h5 w₀).of_le (coe_le_infty 1)) (h6 w₀)
+        (hsm1 η' w₀ (h5' w₀)) fun z => ?_
+      rw [extDeriv_extDeriv (r := ∞) (h5' w₀) (by
         rw [minSmoothness_of_isRCLikeNormedField]; exact coe_le_infty 2)]
       rfl
     have TTs : ∀ s t, P (T (f s) (c s)) (T (f' t) (c' t)) = 0 := fun s t =>

@@ -47,19 +47,19 @@ def NaturalDegreeNeZero : Prop :=
   ∀ (X : Bool → Set Ω) (D : Set (V K n)), (∀ i, IsSideDomain (Γ := Γ) m i (X i)) →
     IsChartDomain Γ D →
   ∀ Φ : Bool → Ω × Bdry K n → Bdry K n, (∀ i, Measurable (Φ i)) →
-    (∀ i ω, Admissible 𝓗 fun b => Φ i (ω, b)) →
-    (∀ i, ∀ γ : Γ × Γ, ∀ᵐ ω ∂m, ∀ᵐ b ∂𝓗.ν 0,
-      Φ i (γ • ω, side i γ • b) = side (!i) γ • Φ i (ω, b)) →
+    (∀ i w₀, Admissible 𝓗 fun b => Φ i (w₀, b)) →
+    (∀ i, ∀ γ : Γ × Γ, ∀ᵐ w₀ ∂m, ∀ᵐ b ∂𝓗.ν 0,
+      Φ i (γ • w₀, side i γ • b) = side (!i) γ • Φ i (w₀, b)) →
   ∀ (i : Bool) (d : ℤ), HasDegree ((m.prod 𝓗.vol).restrict (X i ×ˢ D))
       ((m.prod 𝓗.vol).restrict (X (!i) ×ˢ D)) (Invariant (Γ := Γ) m (!i))
       (fun p => (frameDeriv 𝓗.L (natural 𝓑 fun b => Φ i (p.1, b)) p.2).det)
-      (fun ω => natural 𝓑 fun b => Φ i (ω, b)) d → d ≠ 0
+      (fun w₀ => natural 𝓑 fun b => Φ i (w₀, b)) d → d ≠ 0
 
-/-- **The open step**, not proved here. For the natural maps `F_ω` of an ergodic self-coupling,
+/-- **The open step**, not proved here. For the natural maps `F_w₀` of an ergodic self-coupling,
 every smooth closed square integrable form `a` of middle degree is, in `L²` of
-`X × hyperbolic space`, a limit of sums `∑ f(ω) F_ω^* c + dη_ω` (`Forms.Approx`), where each `c` is
+`X × hyperbolic space`, a limit of sums `∑ f(w₀) F_w₀^* c + dη_w₀` (`Forms.Approx`), where each `c` is
 smooth, closed, with bounded Poincaré series, each `f` is invariant under the factor acting on the
-source only, and each `η_ω` is smooth with compact support.
+source only, and each `η_w₀` is smooth with compact support.
 
 In the paper this is Step 4: the closed span of these sums is a module over the von Neumann algebra
 of the lattice, the pullback is injective on reduced `L²` cohomology, and the dimensions agree. -/
@@ -72,13 +72,13 @@ def PullbackDensity : Prop :=
     IsCoupling Γ Γ m → IsErgodic Γ Γ m →
   ∀ (X : Bool → Set Ω), (∀ i, IsSideDomain (Γ := Γ) m i (X i)) →
   ∀ Φ : Bool → Ω × Bdry K n → Bdry K n, (∀ i, Measurable (Φ i)) →
-    (∀ i ω, Admissible 𝓗 fun b => Φ i (ω, b)) →
-    (∀ i, ∀ γ : Γ × Γ, ∀ᵐ ω ∂m, ∀ᵐ b ∂𝓗.ν 0,
-      Φ i (γ • ω, side i γ • b) = side (!i) γ • Φ i (ω, b)) →
+    (∀ i w₀, Admissible 𝓗 fun b => Φ i (w₀, b)) →
+    (∀ i, ∀ γ : Γ × Γ, ∀ᵐ w₀ ∂m, ∀ᵐ b ∂𝓗.ν 0,
+      Φ i (γ • w₀, side i γ • b) = side (!i) γ • Φ i (w₀, b)) →
   ∀ (i : Bool) (k : ℕ), (k + 1) + (k + 1) = Module.finrank ℝ (V K n) →
   ∀ a : V K n → Form (V K n) (k + 1), ContDiff ℝ ∞ a → (∀ y, extDeriv a y = 0) →
     MemLp (normz 𝓗 a) 2 𝓗.vol →
-    Approx (Γ := Γ) 𝓗 i (fun ω => natural 𝓑 fun b => Φ i (ω, b))
+    Approx (Γ := Γ) 𝓗 i (fun w₀ => natural 𝓑 fun b => Φ i (w₀, b))
       ((m.restrict (X (!i))).prod 𝓗.vol) a
 
 variable {K n}
@@ -109,11 +109,11 @@ theorem naturalDegreeNeZero_of_density (hP : PullbackDensity.{u, v} K n)
     hc.measurePreserving hc.ne_zero (X := X) (fun i => (hX i).measurableSet)
     (fun i => (hX i).measure_ne_top) (fun i => (hX i).existsUnique)
     hD.measurableSet (vol_ne_top 𝓗 hD.isCompact_closure) hD.existsUnique i
-    (F := fun ω => natural 𝓑 fun b => Φ i (ω, b))
-    (measurable_natural 𝓑 (hm i) (ha i)) (fun ω => contDiff_natural 𝓑 (ha i ω))
+    (F := fun w₀ => natural 𝓑 fun b => Φ i (w₀, b))
+    (measurable_natural 𝓑 (hm i) (ha i)) (fun w₀ => contDiff_natural 𝓑 (ha i w₀))
     (equivariant_natural act (ha i) (hq i))
-    (fun ω y => (𝓑.jac _ (ha i ω).measurable (ha i ω).noAtoms y).1)
-    (fun ω y => minorNorm_natural_le 𝓑 (ha i ω) hk2 y)
+    (fun w₀ y => (𝓑.jac _ (ha i w₀).measurable (ha i w₀).noAtoms y).1)
+    (fun w₀ y => minorNorm_natural_le 𝓑 (ha i w₀) hk2 y)
     hac.continuous hbc.continuous haL hbL hab
     (hP 𝓗 h𝓗 𝓑 h𝓑 Γ hΓ hO Ω m hc he X hX Φ hm ha hq i k hk a hac hacl haL)
     (hP 𝓗 h𝓗 𝓑 h𝓑 Γ hΓ hO Ω m hc he X hX Φ hm ha hq i k hk b hbc hbcl hbL) hd
