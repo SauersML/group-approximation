@@ -17,6 +17,7 @@ gives bounded operators on square summable cochains.
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
+open scoped Classical
 
 @[expose] public section
 
@@ -33,10 +34,20 @@ variable {G H : Type} [Group G] [Group H] [Countable G] [Countable H]
 theorem push_eq_mapDomain {S T : Type*} (f : S → T) {j : ℕ} (c : Ch S j) :
     push f j c = mapDomain (fun x => f ∘ x) c := rfl
 
+theorem mapDomain_apply_inj {α β M : Type*} [AddCommMonoid M] {g : α → β}
+    (hg : Function.Injective g) (c : α →₀ M) (x : α) : mapDomain g c (g x) = c x := by
+  classical
+  induction c using Finsupp.induction_linear with
+  | zero => rw [mapDomain_zero, Finsupp.zero_apply, Finsupp.zero_apply]
+  | add a b ha hb => rw [mapDomain_add, Finsupp.add_apply, Finsupp.add_apply, ha, hb]
+  | single y r =>
+    rw [mapDomain_single, Finsupp.single_apply, Finsupp.single_apply]
+    simp only [hg.eq_iff]
+
 theorem push_apply_of_injective {S T : Type*} {f : S → T} (hf : Function.Injective f) {j : ℕ}
     (c : Ch S j) (x : Fin j → S) : push f j c (f ∘ x) = c x := by
   rw [push_eq_mapDomain]
-  exact mapDomain_apply (f := fun x : Fin j → S => f ∘ x)
+  exact mapDomain_apply_inj (g := fun x : Fin j → S => f ∘ x)
     (fun _ _ h => funext fun i => hf (congrFun h i)) c x
 
 /-- The geometric data, in cochain degree `k + 2` vertices. -/
@@ -195,13 +206,13 @@ theorem Ug_g (g : G) (n : ℕ) {ω : Ω} (hω : ω ∈ 𝒢.good) (y : Fin (k + 
   refine and_congr_right fun _ => ?_
   constructor
   · intro a t ht
-    have := a ((g * ·) ∘ t) (by rwa [mapDomain_apply hinj])
-    rw [mapDomain_apply hinj] at this
+    have := a ((g * ·) ∘ t) (by rwa [mapDomain_apply_inj hinj])
+    rw [mapDomain_apply_inj hinj] at this
     simpa only [Function.comp_apply, small_mul] using this
   · intro a t ht
     have hm : t = (g * ·) ∘ ((g⁻¹ * ·) ∘ t) :=
       funext fun i => (mul_inv_cancel_left g (t i)).symm
-    rw [hm, mapDomain_apply hinj] at ht ⊢
+    rw [hm, mapDomain_apply_inj hinj] at ht ⊢
     simpa only [Function.comp_apply, small_mul] using a _ ht
 
 theorem Ag_g (g : G) (n : ℕ) (ω : Ω) (x : Fin (k + 2) → G) :
@@ -245,13 +256,13 @@ theorem Ag_h (t : H) (n : ℕ) (ω : Ω) (x : Fin (k + 2) → G) :
     rw [𝒢.Bg_h, Function.comp_apply, 𝒢.v_h t ω hω]
   constructor
   · intro a y hy
-    have := a ((t * ·) ∘ y) (by rwa [mapDomain_apply (tup_inj t _)])
-    rw [mapDomain_apply (tup_inj t _), key] at this
+    have := a ((t * ·) ∘ y) (by rwa [mapDomain_apply_inj (tup_inj t _)])
+    rw [mapDomain_apply_inj (tup_inj t _), key] at this
     exact this
   · intro a y hy
     have hm : y = (t * ·) ∘ ((t⁻¹ * ·) ∘ y) :=
       funext fun i => (mul_inv_cancel_left t (y i)).symm
-    rw [hm, mapDomain_apply (tup_inj t _)] at hy ⊢
+    rw [hm, mapDomain_apply_inj (tup_inj t _)] at hy ⊢
     rw [key]
     exact a _ hy
 
@@ -287,7 +298,7 @@ theorem eventually_Ug (ω : Ω) (y : Fin (k + 1) → G) : ∀ᶠ n in atTop, �
 
 theorem eventually_Ag {ω : Ω} (hω : ω ∈ 𝒢.good) (x : Fin (k + 2) → G) :
     ∀ᶠ n in atTop, 𝒢.Ag n ω x := by
-  have h3 : ∀ᶠ n in atTop, ∀ y, 𝒢.θ ω (k + 2) (single x 1) y ≠ 0 →
+  have h3 : ∀ᶠ n : ℕ in atTop, ∀ y, 𝒢.θ ω (k + 2) (single x 1) y ≠ 0 →
       |𝒢.θ ω (k + 2) (single x 1) y| ≤ n ∧ 𝒢.Bg n ω y ∧ Small n (x 0) (𝒢.v ω (y 0)) :=
     eventually_finsupp _ _ fun y => (eventually_abs_le _).and
       ((𝒢.eventually_Bg hω y).and (eventually_small _ _))
@@ -321,7 +332,7 @@ theorem measurable_of_v {β : Type*} [MeasurableSpace β] {m : ℕ} (x : Fin m �
     (f : (Fin m → G) → β) : Measurable fun ω => f fun i => 𝒢.v ω (x i) := by
   letI : MeasurableSpace G := ⊤
   have h : Measurable fun ω => fun i => 𝒢.v ω (x i) :=
-    measurable_pi_lambda _ fun i => measurable_to_countable' fun g => 𝒢.v_meas (x i) g
+    measurable_pi_iff.2 fun i => measurable_to_countable' fun g => 𝒢.v_meas (x i) g
   exact (measurable_of_countable f).comp h
 
 theorem measurable_fiber_le (n : ℕ) (h : H) :
@@ -353,7 +364,7 @@ theorem measurable_Bg (n : ℕ) {m : ℕ} (x : Fin m → H) : Measurable fun ω 
       fun a i => (a i).2⟩)
   rw [e]
   exact 𝒢.good_meas.mem.and ((Measurable.forall fun i => 𝒢.measurable_fiber_le n (x i)).and
-    (𝒢.measurable_of_v x _))
+    (𝒢.measurable_of_v x fun g : Fin m → G => ∀ i j, Small n (g i) (g j)))
 
 theorem measurable_Ug (n : ℕ) (y : Fin (k + 1) → G) : Measurable fun ω => 𝒢.Ug n ω y := by
   refine (measurable_card_le _ (𝒢.U_meas y) n).and

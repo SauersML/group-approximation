@@ -213,33 +213,16 @@ theorem whit_eventually (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) {A : Set E}
       WW (fun i : c.near A hA => c.φ i.1) m (fun x => const0 (a fun j => (x j).1)) n w :=
   c.glob_eventually (β := fun x => const0 (a x)) (fun x => smooth_const0 _) hA (subset_refl _) n hy
 
-set_option maxHeartbeats 1000000 in
-theorem D_whit (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) :
-    Whitney.D (c.whit m a) = c.whit (m + 1) (cdelta a) := by
-  funext n z
-  set A := Metric.closedBall z 1 with hAdef
-  have hA : IsCompact A := isCompact_closedBall z 1
-  have hz : A ∈ 𝓝 z := Metric.closedBall_mem_nhds z one_pos
-  set T := c.near A hA with hT
-  have hsum : ∀ w ∈ Metric.ball z 1, ∑ i : T, c.φ i.1 w = 1 := by
-    intro w hw
-    have h := c.sum_φ hA (subset_refl T) (Metric.ball_subset_closedBall hw)
-    rw [← h]
-    exact sum_coe_sort T fun g => c.φ g w
-  set β : (Fin (m + 1) → T) → Graded E := fun x => const0 (a fun j => (x j).1) with hβ
-  have hD : Whitney.D (c.whit m a) n z = Whitney.D (WW (fun i : T => c.φ i.1) m β) n z := by
-    cases n with
-    | zero => simp only [D_deg_zero]
-    | succ n =>
-      have h : c.whit m a n =ᶠ[𝓝 z]
-          WW (fun i : T => c.φ i.1) m (fun x => const0 (a fun j => (x j).1)) n :=
-        c.whit_eventually m a hA n hz
-      exact h.extDeriv_eq
-  rw [hD, D_WW (fun i => c.contDiff_φ i.1) m β (fun x => smooth_const0 _)]
-  have h0 : WW (fun i : T => c.φ i.1) m (fun x => Whitney.D (β x)) = 0 := by
+theorem D_WW_const0 (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) (T : Finset Γ) (z : E)
+    (hsum : ∀ w ∈ Metric.ball z 1, ∑ i : T, c.φ i.1 w = 1) (n : ℕ) :
+    Whitney.D (WW (fun i : T => c.φ i.1) m
+        (fun x => const0 (a fun j => (x j).1))) n z =
+      WW (fun i : T => c.φ i.1) (m + 1)
+        (fun x => const0 (cdelta a fun j => (x j).1)) n z := by
+  have h0 : WW (fun i : T => c.φ i.1) m
+      (fun x => Whitney.D (const0 (E := E) (a fun j => (x j).1))) = 0 := by
     unfold WW
     refine sum_eq_zero fun x _ => ?_
-    have e : Whitney.D (β x) = 0 := D_const0 _
     have e1 : ∀ l : List T, EW (fun i : T => c.φ i.1) l (0 : Graded E) = 0 := by
       intro l
       induction l with
@@ -248,16 +231,16 @@ theorem D_whit (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) :
         change W1 (fun i : T => c.φ i.1) i (EW (fun i : T => c.φ i.1) l 0) = 0
         rw [ih]
         exact W1_zero _ i
-    change M (fun i : T => c.φ i.1) (x 0)
-      (EW (fun i : T => c.φ i.1) (List.ofFn (Fin.tail x)) (Whitney.D (β x))) = 0
-    rw [e, e1]
+    rw [D_const0, e1]
     funext n w
     change c.φ (x 0).1 w • (0 : E [⋀^Fin n]→L[ℝ] ℂ) = 0
     exact smul_zero _
-  rw [h0, smul_zero', add_zero]
-  have h2 := (c.whit_eventually (m + 1) (cdelta a) hA n hz).self_of_nhds
-  rw [h2]
-  refine (WW_delta (fun i => c.contDiff_φ i.1) Metric.isOpen_ball hsum m β
+  rw [D_WW (fun i : T => c.contDiff_φ i.1) m _ (fun x => smooth_const0 _), h0]
+  have e0 : (-1 : ℝ) ^ m • (0 : Graded E) = 0 := by
+    funext n w
+    exact smul_zero _
+  rw [e0, add_zero]
+  refine (WW_delta (fun i : T => c.contDiff_φ i.1) Metric.isOpen_ball hsum m _
     (fun x => const0 (cdelta a fun j => (x j).1)) z (Metric.mem_ball_self one_pos) n
     fun x n' _ => ?_).symm
   have e : (cdelta a fun j => (x j).1) = ∑ j : Fin (m + 2), (((-1 : ℝ) ^ (j : ℕ) : ℝ) : ℂ) *
@@ -269,6 +252,28 @@ theorem D_whit (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) :
   rw [e]
   exact const0_sum univ (fun j : Fin (m + 2) => (-1 : ℝ) ^ (j : ℕ))
     (fun j => a fun i => (x (j.succAbove i)).1) n' z
+
+theorem D_whit (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) :
+    Whitney.D (c.whit m a) = c.whit (m + 1) (cdelta a) := by
+  funext n z
+  have hA : IsCompact (Metric.closedBall z 1) := isCompact_closedBall z 1
+  have hz : Metric.closedBall z 1 ∈ 𝓝 z := Metric.closedBall_mem_nhds z one_pos
+  have hsum : ∀ w ∈ Metric.ball z 1, ∑ i : c.near _ hA, c.φ i.1 w = 1 := by
+    intro w hw
+    have h := c.sum_φ hA (subset_refl (c.near _ hA)) (Metric.ball_subset_closedBall hw)
+    rw [← h]
+    exact sum_coe_sort (c.near _ hA) fun g => c.φ g w
+  have hD : Whitney.D (c.whit m a) n z = Whitney.D (WW (fun i : c.near _ hA => c.φ i.1) m
+      (fun x => const0 (a fun j => (x j).1))) n z := by
+    cases n with
+    | zero => rw [D_deg_zero, D_deg_zero]
+    | succ n =>
+      have h : c.whit m a n =ᶠ[𝓝 z]
+          WW (fun i : c.near _ hA => c.φ i.1) m (fun x => const0 (a fun j => (x j).1)) n :=
+        c.whit_eventually m a hA n hz
+      exact h.extDeriv_eq
+  rw [hD, c.D_WW_const0 m a _ z hsum n]
+  exact (c.whit_eventually (m + 1) (cdelta a) hA n hz).self_of_nhds.symm
 
 /-- The Whitney form of a finite combination of cochains. -/
 theorem whit_sum (m : ℕ) {κ : Type*} (s : Finset κ) (r : κ → ℝ) (b : κ → (Fin (m + 1) → Γ) → ℂ)

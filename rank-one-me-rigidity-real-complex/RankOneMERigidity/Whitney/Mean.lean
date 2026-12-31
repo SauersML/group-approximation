@@ -150,7 +150,7 @@ theorem mtame_K (g : Diffeo E) : MTame 1 (K g) := by
             ‖b i (n + 1) (g.toFun (t • w))‖ * c₂ ^ (n + 1) :=
           (norm_pullF_le _ _ _).trans (mul_le_mul_of_nonneg_left
             (pow_le_pow_left₀ (norm_nonneg _) (h₂ _ (hstar t ht')) _) (norm_nonneg _))
-        refine (mul_le_mul h3 ((show ‖w‖ ≤ R from hR w hwA).trans (le_max_left _ _)) (norm_nonneg _)
+        refine (mul_le_mul h3 ((show ‖w‖ ≤ R from hR w hwA).trans (le_max_left R 0)) (norm_nonneg _)
           (mul_nonneg (norm_nonneg _) (pow_nonneg hc₂ _))).trans_eq ?_
         ring
       have h4 : ‖K g (b i) n z‖ₑ ≤

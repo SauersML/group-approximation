@@ -52,8 +52,7 @@ theorem measurable_starProjection_cspan {Ω Λ : Type*} [MeasurableSpace Ω] [Co
   have wm : ∀ j, StronglyMeasurable fun ω => w ω j := by
     intro j
     have h1 : Measurable fun ω => ((1 + ‖u ω j‖)⁻¹ : ℂ) :=
-      (Complex.measurable_ofReal.comp (measurable_const.add (hu j).norm.measurable)).inv.congr
-        (funext fun ω => by simp)
+      (measurable_const.add (Complex.measurable_ofReal.comp (hu j).norm.measurable)).inv
     exact h1.stronglyMeasurable.smul (hu j)
   have w1 : ∀ ω j, ‖w ω j‖ ≤ 1 := by
     intro ω j
@@ -84,7 +83,8 @@ theorem measurable_starProjection_cspan {Ω Λ : Type*} [MeasurableSpace Ω] [Co
     refine ((Av ω v).mapL (innerSL ℂ v)).congr_fun fun j => ?_
     rw [innerSL_apply_apply, opv, inner_smul_right, inner_smul_right,
       ← inner_conj_symm v (w ω j), RCLike.mul_conj]
-    norm_cast
+    push_cast
+    rfl
   have Asa : ∀ ω (a b : E), ⟪A ω a, b⟫_ℂ = ⟪a, A ω b⟫_ℂ := by
     intro ω a b
     have h1 := (Av ω a).mapL (innerSLFlip ℂ b)
@@ -122,7 +122,7 @@ theorem measurable_starProjection_cspan {Ω Λ : Type*} [MeasurableSpace Ω] [Co
       Submodule.mem_orthogonal]
     intro v hv
     have h0 : ⟪v, A ω v⟫_ℂ = 0 := Submodule.inner_left_of_mem_orthogonal
-      (Submodule.le_topologicalClosure _ ⟨v, rfl⟩) hv
+      (Submodule.le_topologicalClosure _ (LinearMap.mem_range_self (A ω : E →ₗ[ℂ] E) v)) hv
     have h1 := Ain ω v
     rw [h0] at h1
     have h2 : HasSum (fun j => δ j * ‖⟪w ω j, v⟫_ℂ‖ ^ 2) 0 := by

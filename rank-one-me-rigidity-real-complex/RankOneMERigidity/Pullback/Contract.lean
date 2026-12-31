@@ -173,7 +173,7 @@ theorem bd_contr (hF : Fills R) (h1 : R.near 1 1) : ∀ (j : ℕ) (z : Ch G (j +
         intro c
         have e : (bd 0).comp (contr R 0) = LinearMap.id := by
           refine lhom_ext' fun t => LinearMap.ext_ring ?_
-          have ht : (fun i : Fin 0 => (1 : G)) ∘ Fin.succAbove (0 : Fin 1) = t := Subsingleton.elim _ _
+          have ht : (fun i : Fin 1 => (1 : G)) ∘ Fin.succAbove (0 : Fin 1) = t := Subsingleton.elim _ _
           change bd 0 (contr R 0 (single t 1)) = single t 1
           rw [contr, linearCombination_single, one_smul, bd_single, Fin.sum_univ_one,
             Fin.val_zero, pow_zero, one_smul]
