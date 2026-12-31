@@ -23,19 +23,15 @@ Step 5 of the paper (Euler characteristic) is not needed: with d != 0 and d' != 
 inequalities already give equality.
 
 ## Lemma tree
-1. Middle forms on the ball that do not pair to zero. Done (`Density/Test.lean`), by pullbacks of
-   constant forms; no representation theory and no harmonic forms.
-2. Pullbacks f F^*c are square integrable. Done.
-3. d = 0 implies the pullbacks pair to zero; exact forms pair to zero with closed ones. Done.
-4. von Neumann dimension of closed submodules of sums of L2(M), M = L^oo(Y) x Gamma:
-   faithful, subadditive, continuity under cutoffs. Missing.
-5. L2 de Rham theorem (Dodziuk 1977) for a cocompact triangulated manifold. Missing.
-6. Invariant triangulation of hyperbolic space. Partly in `Taut/Simplex`.
-7. Measurable chain maps, homotopies, cutoff estimate (ii)-(iv): measure theory and linear algebra.
-Items 4-7 prove `PullbackDensity`.
+1. Middle forms on the ball that do not pair to zero. Done (`Density/Test.lean`).
+2. Pullbacks f F^*c are square integrable; exact forms pair to zero with closed ones. Done.
+3. Analytic half of Step 4 by iterated cones and Whitney forms, no de Rham theorem. Done
+   (`Whitney/`).
+4. von Neumann rank and the dimension chase. Done (`Dimension/`).
+5. Cochains of the coupling as modules, chain maps as matrices, assembly. Missing (`PROGRESS.md`).
 
 ## What Mathlib lacks
-L2 de Rham / Hodge theory, von Neumann dimension, triangulations of manifolds.
+von Neumann dimension (now in `Dimension/`), L2 cochains of a coupling.
 
 ## Outside libraries looked at (30 December 2026)
 constantterm/gln at 9924a353 (Apache-2.0) and scottnarmstrong/DeGiorgi at 4c1b3077 (Apache-2.0):

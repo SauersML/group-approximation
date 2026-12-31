@@ -36,4 +36,12 @@ hypothesis holds: an unfolding over the group, Stokes' theorem against `C^1` pul
 explicit forms on the ball that do not pair to zero. Against the paper: the degree is shown nonzero
 in both directions, so Step 5 (the Euler characteristic) is not needed.
 
+Toward `PullbackDensity`, proved in Lean but not yet connected to it: square integrable closed
+forms are Whitney forms of their integrals over iterated cones up to exact forms (`Whitney/`);
+the dimension chase (`Dimension/`, the von Neumann algebra hull ported from
+constantterm/gln, commit 9924a353b78b2920c20fdf585ae0e302d6206451, Apache-2.0); the crossed
+product of a coupling; homotopies of chain maps (`Chains/`). Missing: the cochain spaces of the
+coupling as modules over that algebra, the two chain maps between them as matrices, and the
+assembly. See `PROGRESS.md`.
+
 Text and code by AI agents, directed by Sauers. No human expert has reviewed this work.
