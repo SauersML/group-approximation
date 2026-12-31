@@ -341,7 +341,8 @@ lemma measure_bad_far [IsProbabilityMeasure P] (h : IsPoissonProcess P ω) {m : 
     have h1 : MeasurableSet[seen ω U] (bad ω m q) := seen_bad h hm q
     have h2 : MeasurableSet[seen ω Uᶜ] (⋂ b ∈ T, bad ω m b) := by
       refine @Finset.measurableSet_biInter _ _ (seen ω Uᶜ) _ T fun b hb => ?_
-      refine seen_mono (U := around5 m b) (fun z hz hzq => ?_) _ (seen_bad h hm b)
+      refine seen_mono (U := around5 m b) (V := Uᶜ)
+        (show around5 m b ⊆ Uᶜ from fun z hz hzq => ?_) _ (seen_bad h hm b)
       have hne : q ≠ b := fun e => hq (e ▸ hb)
       refine (hT.2 b hb hne).1 ?_
       have a1 := abs_le.1 hzq.1
@@ -449,14 +450,15 @@ lemma measure_bad_le [IsProbabilityMeasure P] (h : IsPoissonProcess P ω) {m : �
       rw [ENNReal.le_div_iff_mul_le (Or.inl (by exact_mod_cast (Nat.factorial_ne_zero _)))
         (Or.inl (ENNReal.natCast_ne_top _)), mul_comm]
       exact factorial_mul_volume_descSteps _ _
-    rw [hball, ENNReal.ofReal_mul (by positivity)]
+    rw [hball, ENNReal.ofReal_mul (p := (5 * side m) ^ 2 * Real.pi) (by positivity)]
     exact mul_le_mul_right hdesc _
   refine (measure_mono hsub).trans ((measure_union_le _ _).trans ?_)
   unfold badBound
   rw [ENNReal.ofReal_add (by positivity) (by positivity)]
   refine add_le_add ((measure_biUnion_finset_le _ _).trans ?_) h2
   simp only [h1, Finset.sum_const, nsmul_eq_mul, Finset.card_product, hJc]
-  rw [ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_natCast, sq]
+  rw [ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_natCast]
+  exact le_of_eq (by rw [sq (9 * ratio m)])
 
 /-- `x ^ n / n ! ≤ (e x / n) ^ n`. -/
 lemma pow_div_factorial_le {x : ℝ} (hx : 0 ≤ x) (n : ℕ) :
@@ -857,7 +859,7 @@ theorem exists_linear_bound : ∃ K B c : ℝ, 0 < K ∧ 0 < c ∧
         _ ≤ K1 * (1 + M0) * (882 * 5 * (dist y z + t)) := h9
         _ = K1 * (1 + M0) * 882 * 5 * (dist y z + t) := by ring
     exact absurd (hroute.trans hbound) (not_le.2 hlt)
-  refine (measure_mono_ae hgood).trans ((measure_union_le _ _).trans ?_)
+  refine (measure_mono_ae (hgood.mono fun a ha h => ha h)).trans ((measure_union_le _ _).trans ?_)
   refine (add_le_add hP1 hP2).trans ?_
   rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
   refine ENNReal.ofReal_le_ofReal ?_
