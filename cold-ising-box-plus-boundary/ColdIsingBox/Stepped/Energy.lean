@@ -118,7 +118,7 @@ theorem walls_remove (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1)))
 
 theorem base_remove (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1)))
     (A : Finset (Cell k → Col)) : baseWall g (removeW g U A) = baseWall g U := by
-  unfold base
+  unfold baseWall
   rw [cols_remove hk hg]
   exact rest_compose (facts_of_two_le hk) (isFamily_sdiff hk hg U A)
 
