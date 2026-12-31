@@ -261,8 +261,7 @@ lemma end_route (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W Q : �
       rw [abs_le]
       constructor <;> linarith
     rw [hσ] at short
-    rw [dist_comm w y] at h1
-    linarith
+    linarith [dist_comm w y]
   · rw [hrl]
     linarith
 
@@ -972,7 +971,7 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
       rw [integral_const_mul, integral_add i2 (lui.const_mul _), integral_add i1 (lbi.div_const _),
         integral_add (integrable_const _) (lfi.div_const _), integral_div, integral_div,
         integral_const_mul]
-      simp
+      simp [hlf, hlb, hlu]
     rw [e, hcΛ]
     have h6 := div_le_div_of_nonneg_right lfb (pow_nonneg hκ.le 6)
     have h7 := div_le_div_of_nonneg_right lbb (pow_nonneg hκ.le 6)
@@ -1251,7 +1250,10 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
         refine hbad fun x hx y w hxy hw hwd => ?_
         obtain ⟨p, hp, hpl⟩ := hz x hx y w hxy hw hwd
         exact ⟨p, hp, hpl.trans hcon⟩
-      refine (measure_mono_ae sub).trans ((hert k).trans (ENNReal.ofReal_le_ofReal ?_))
+      have sub' : {z | ¬ RoadErr E (W' z) (cellAt 0 t) Q} ≤ᵐ[Pz] {z | Ke * (k + 1) < er z} := by
+        filter_upwards [sub] with z hz
+        exact hz
+      refine (measure_mono_ae sub').trans ((hert k).trans (ENNReal.ofReal_le_ofReal ?_))
       rw [mul_assoc]
       refine mul_le_mul_of_nonneg_left ?_ hBe.le
       have h6 := (Nat.lt_floor_add_one (Q / Ke)).le
@@ -1422,7 +1424,7 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
     rw [integral_add iq4 i5, integral_add iq i4, integral_const_mul, integral_const_mul,
       integral_add i123 i3, integral_add i12 (integrable_const _), integral_add i1 i2,
       integral_const_mul, integral_const_mul, integral_const_mul, integral_indicator_const _ Bdm]
-    simp only [integral_const, probReal_univ, one_smul, smul_eq_mul]
+    simp only [integral_const, probReal_univ, one_smul, smul_eq_mul, one_mul]
     have hl2' : (1 : ℝ) ≤ log (3 * N) ^ 2 := one_le_pow₀ hlN
     set l2 : ℝ := log (3 * N) ^ 2 with hl2
     have b1 : Pz.real Bd * (1 / (4 * δ)) ≤ 1 / 4 := by
