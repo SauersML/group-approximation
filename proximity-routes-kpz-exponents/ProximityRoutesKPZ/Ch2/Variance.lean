@@ -134,13 +134,16 @@ set_option maxHeartbeats 6400000 in
 theorem exists_often_below (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) (α : ℝ)
     (hα : 0 < α) (hα3 : α ≤ 1 / 3) :
     ∃ μ : ℝ, 1 < μ ∧ (∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-      (ω : Ω → Set ℂ), IsPoissonProcess P ω → ∀ s : ℝ, 1 ≤ s → s ≤ ∫ a, tau E μ ω s a ∂P) ∧
+      (ω : Ω → Set ℂ), IsPoissonProcess P ω →
+        Tendsto (fun s => (∫ a, tau E μ ω s a ∂P) / s) atTop (𝓝 1) ∧
+        ∀ s : ℝ, 1 ≤ s → s ≤ ∫ a, tau E μ ω s a ∂P) ∧
     ∃ p η L0 : ℝ, 0 < p ∧ 0 < η ∧ 1 ≤ L0 ∧
       ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
         (ω : Ω → Set ℂ), IsPoissonProcess P ω → ∀ L A : ℝ, Setting E μ P ω α L A → L0 ≤ L →
           A ≤ η * L → ENNReal.ofReal p < P {a | cst E μ (ω a) 0 (L : ℂ) ≤ L + A / 8} := by
   obtain ⟨μ, hμ1, hmu⟩ := exists_mu_dev.{u} E hE
-  refine ⟨μ, hμ1, fun Ω _ P _ ω hω s hs => ((hmu Ω P ω hω).2 s hs).1, ?_⟩
+  refine ⟨μ, hμ1, fun Ω _ P _ ω hω => ⟨(hmu Ω P ω hω).1,
+    fun s hs => ((hmu Ω P ω hω).2 s hs).1⟩, ?_⟩
   have hμ : 1 ≤ μ := hμ1.le
   have hμ0 : 0 < μ := one_pos.trans_le hμ
   obtain ⟨Cdev, hCdev, hdev⟩ := exists_expBound_dev.{u}

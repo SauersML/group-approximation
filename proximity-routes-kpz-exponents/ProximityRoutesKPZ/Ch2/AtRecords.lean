@@ -47,7 +47,10 @@ lemma ExpBound.integrable_sq_sub {Ω : Type*} [MeasurableSpace Ω] {P : Measure 
 /-- **The variance at records** is of order `R ^ 2`. -/
 theorem exists_variance (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) (α : ℝ)
     (hα : 0 < α) (hα3 : α ≤ 1 / 3) :
-    ∃ μ : ℝ, 1 < μ ∧ ∃ c η L0 : ℝ, 0 < c ∧ 0 < η ∧ 1 ≤ L0 ∧
+    ∃ μ : ℝ, 1 < μ ∧ (∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (ω : Ω → Set ℂ), IsPoissonProcess P ω →
+        Tendsto (fun s => (∫ a, tau E μ ω s a ∂P) / s) atTop (𝓝 1)) ∧
+    ∃ c η L0 : ℝ, 0 < c ∧ 0 < η ∧ 1 ≤ L0 ∧
       ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
         (ω : Ω → Set ℂ), IsPoissonProcess P ω → ∀ L : ℕ,
           IsRecord (fun n : ℕ => qdev E μ P ω n) α L → L0 ≤ (L : ℝ) →
@@ -58,7 +61,7 @@ theorem exists_variance (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRu
   have hμ : 1 ≤ μ := hμ1.le
   obtain ⟨p0, η0, L2, hp0, hη0, hL2, hnd⟩ := exists_nondegenerate.{u} E hE α hα hα3 μ hμ
   obtain ⟨Cd, hCd, hdev⟩ := exists_expBound_dev.{u}
-  refine ⟨μ, hμ1, min (p0 / 144) (p1 / 576), min η0 η1, max L1 L2,
+  refine ⟨μ, hμ1, fun Ω _ P _ ω hω => (hmean Ω P ω hω).1, min (p0 / 144) (p1 / 576), min η0 η1, max L1 L2,
     lt_min (by positivity) (by positivity), lt_min hη0 hη1, hL1.trans (le_max_left _ _),
     fun Ω _ P _ ω hω L hrec hL hRL => ?_⟩
   have hLL1 : L1 ≤ (L : ℝ) := (le_max_left _ _).trans hL
@@ -104,7 +107,7 @@ theorem exists_variance (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRu
     rw [mul_comm] at h6
     exact h6.trans h2
   -- the mean is at least `L`
-  have hmL : (L : ℝ) ≤ m := hmean Ω P ω hω L hL1'
+  have hmL : (L : ℝ) ≤ m := (hmean Ω P ω hω).2 L hL1'
   have hc1 : min (p0 / 144) (p1 / 576) * R ^ 2 ≤ p0 / 144 * R ^ 2 :=
     mul_le_mul_of_nonneg_right (min_le_left _ _) (sq_nonneg _)
   have hc2 : min (p0 / 144) (p1 / 576) * R ^ 2 ≤ p1 / 576 * R ^ 2 :=
