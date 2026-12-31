@@ -753,7 +753,8 @@ theorem Setting.exists_labelled (h : Setting η Λ s κ g S C X T a I H B R M N)
     · have h₁ : j = n i := by omega
       rw [h₁, hlast i hi]
   · have h₁ := hspins' i hi j hj 0 (Nat.zero_le 1)
-    rwa [he₀, Nat.add_zero] at h₁
+    rw [he₀] at h₁
+    exact h₁
   · have h₁ := hspins' i hi j hj 1 le_rfl
     rwa [he₁] at h₁
 
