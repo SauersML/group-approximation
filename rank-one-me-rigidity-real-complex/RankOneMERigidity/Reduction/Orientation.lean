@@ -49,8 +49,9 @@ theorem jac_one {x : V K n} (hx : ‖x‖ < 1) : jac (1 : hypGroup K n) x = 1 :=
     have h3 : ∀ᶠ y : V K n in 𝓝 x, ‖y‖ < 1 := continuous_norm.continuousAt.eventually_lt_const hx
     filter_upwards [h3] with y _
     exact frac_one y
-  rw [jac, h2.fderiv_eq, fderiv_id']
-  exact LinearMap.det_id
+  rw [jac, h2.fderiv_eq]
+  exact (congrArg ContinuousLinearMap.det (hasFDerivAt_id (𝕜 := ℝ) x).fderiv).trans
+    LinearMap.det_id
 
 theorem jac_ne_zero (g : hypGroup K n) {x : V K n} (hx : ‖x‖ < 1) : jac g x ≠ 0 := by
   intro h0
@@ -126,7 +127,7 @@ theorem exists_oriented_uniformLattice (h : ExistsUniformLattice K n) :
       · have h0 : ‖(0 : V K n)‖ < 1 := by simp
         have hneg : ∀ a : hypGroup K n, a ∉ posSubgroup K n → jac a 0 < 0 := fun a ha =>
           lt_of_le_of_ne (not_lt.1 ha) (jac_ne_zero a h0)
-        have hsinv : s⁻¹ ∉ posSubgroup K n := fun h => hsP (inv_inv s ▸ inv_mem h)
+        have hsinv : s⁻¹ ∉ posSubgroup K n := fun h => hsP (by simpa using inv_mem h)
         have hmem : s⁻¹ * g ∈ posSubgroup K n := by
           change 0 < jac (s⁻¹ * g) 0
           rw [jac_mul _ _ h0]
