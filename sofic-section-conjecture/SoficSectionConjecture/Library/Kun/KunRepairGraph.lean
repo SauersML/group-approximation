@@ -168,19 +168,25 @@ noncomputable def internalEdgeEquiv
     {e : X.edge // e ∈ internalEdges X P} ≃
       {e : (graph X P marker marker_ne).edge //
         e ∈ targetInternalEdges X P marker marker_ne} where
-  toFun e := ⟨Sum.inl ⟨e.1, e.2⟩,
-    Finset.mem_filter.mpr ⟨Finset.mem_univ _, trivial⟩⟩
+  toFun e := ⟨Sum.inl ⟨e.1, e.2⟩, by
+    unfold targetInternalEdges
+    rw [Finset.mem_filter]
+    exact ⟨Finset.mem_univ _, trivial⟩⟩
   invFun b := by
     rcases b with ⟨e, he⟩
     rcases e with e | s
     · exact ⟨e.1, e.2⟩
-    · exact False.elim (Finset.mem_filter.mp he).2
+    · unfold targetInternalEdges at he
+      rw [Finset.mem_filter] at he
+      exact False.elim he.2
   left_inv _ := rfl
   right_inv b := by
     rcases b with ⟨e, he⟩
     rcases e with e | s
     · rfl
-    · exact False.elim (Finset.mem_filter.mp he).2
+    · unfold targetInternalEdges at he
+      rw [Finset.mem_filter] at he
+      exact False.elim he.2
 
 /-- Occurrence-level witness: delete each crossing occurrence and insert its
 two repaired stubs, retaining every internal occurrence verbatim. -/
@@ -237,7 +243,10 @@ noncomputable def boundaryEncoding
   have heBoundary := (Finset.mem_filter.mp e.2).2
   by_cases heInternal : e.1 ∈ internalEdges X P
   · exact Sum.inl ⟨Sum.inl ⟨e.1, heInternal⟩,
-      Finset.mem_filter.mpr ⟨Finset.mem_univ _, heBoundary⟩⟩
+      by
+        unfold FiniteMultiGraph.boundary
+        rw [Finset.mem_filter]
+        exact ⟨Finset.mem_univ _, heBoundary⟩⟩
   · have heCrossing : e.1 ∈ X.crossingEdges P.block := by
       have hne : P.block (X.first e.1) ≠ P.block (X.second e.1) := by
         intro heq
@@ -248,8 +257,10 @@ noncomputable def boundaryEncoding
       by_cases hmarker : marker s ∈ U
       · exact Sum.inr ⟨s, Finset.mem_filter.mpr
           ⟨Finset.mem_univ _, hfirst, hmarker⟩⟩
-      · exact Sum.inl ⟨Sum.inr s, Finset.mem_filter.mpr
-          ⟨Finset.mem_univ _, Or.inl ⟨hfirst, hmarker⟩⟩⟩
+      · exact Sum.inl ⟨Sum.inr s, by
+          unfold FiniteMultiGraph.boundary
+          rw [Finset.mem_filter]
+          exact ⟨Finset.mem_univ _, Or.inl ⟨hfirst, hmarker⟩⟩⟩
     · have hsecond : X.second e.1 ∈ U := by
         rcases heBoundary with h | h
         · exact False.elim (hfirst h.1)
@@ -258,8 +269,10 @@ noncomputable def boundaryEncoding
       by_cases hmarker : marker s ∈ U
       · exact Sum.inr ⟨s, Finset.mem_filter.mpr
           ⟨Finset.mem_univ _, hsecond, hmarker⟩⟩
-      · exact Sum.inl ⟨Sum.inr s, Finset.mem_filter.mpr
-          ⟨Finset.mem_univ _, Or.inl ⟨hsecond, hmarker⟩⟩⟩
+      · exact Sum.inl ⟨Sum.inr s, by
+          unfold FiniteMultiGraph.boundary
+          rw [Finset.mem_filter]
+          exact ⟨Finset.mem_univ _, Or.inl ⟨hsecond, hmarker⟩⟩⟩
 
 @[simp] theorem encodedOriginal_boundaryEncoding
     (X : FiniteMultiGraph) (P : BlockStructure X.vertex)
