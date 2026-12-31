@@ -547,6 +547,48 @@ lemma ae_update [IsProbabilityMeasure P] {N : ℕ} (i : Fin N) {p : (Fin N → �
   rw [Pi.zero_apply, hF, indicator_of_mem this] at hb
   exact one_ne_zero hb
 
+/-! ### The setting is a property of the law -/
+
+/-- The norm of the deviation is the same for all Poisson processes. -/
+lemma qdev_congr {Ω' : Type u} [MeasurableSpace Ω'] {P' : Measure Ω'} {ω' : Ω' → Set ℂ}
+    [IsProbabilityMeasure P] [IsProbabilityMeasure P'] (h : IsPoissonProcess P ω)
+    (h' : IsPoissonProcess P' ω') (hE : IsNetworkRule E) (μ s : ℝ) :
+    qdev E μ P' ω' s = qdev E μ P ω s := by
+  set F : Law.Config → ℝ := fun V => Rate.T E V.1 0 (s : ℂ) / μ - s with hFdef
+  have hF : Measurable F :=
+    ((Meas.measurable_routeDist Law.randomPoints hE 0 (s : ℂ)).div_const μ).sub_const s
+  have law : P'.map (fun a => F (Law.conf h' a)) = P.map fun a => F (Law.conf h a) := by
+    have := congrArg (Measure.map F) (Law.map_conf_eq h' h)
+    rw [Measure.map_map hF (Law.measurable_conf h'), Measure.map_map hF (Law.measurable_conf h)]
+      at this
+    exact this
+  have key : ∀ c : ℝ, ExpBound P' (fun a => F (Law.conf h' a)) c
+      ↔ ExpBound P (fun a => F (Law.conf h a)) c := by
+    intro c
+    have m : Measurable fun a => F (Law.conf h a) := hF.comp (Law.measurable_conf h)
+    have m' : Measurable fun a => F (Law.conf h' a) := hF.comp (Law.measurable_conf h')
+    have hid : IdentDistrib (fun a => F (Law.conf h' a)) (fun a => F (Law.conf h a)) P' P :=
+      ⟨m'.aemeasurable, m.aemeasurable, law⟩
+    have hu : Measurable fun t : ℝ => exp (|t| / c) :=
+      measurable_exp.comp (continuous_abs.measurable.div_const c)
+    have hid' := hid.comp hu
+    constructor
+    · intro hb
+      exact ⟨hb.pos, m.aestronglyMeasurable, hid'.integrable_iff.1 hb.integrable,
+        hid'.integral_eq.symm.trans_le hb.le_two⟩
+    · intro hb
+      exact ⟨hb.pos, m'.aestronglyMeasurable, hid'.integrable_iff.2 hb.integrable,
+        hid'.integral_eq.trans_le hb.le_two⟩
+  have e : {c | ExpBound P' (fun a => F (Law.conf h' a)) c}
+      = {c | ExpBound P (fun a => F (Law.conf h a)) c} := Set.ext key
+  exact congrArg sInf e
+
+lemma Setting.congr {Ω' : Type u} [MeasurableSpace Ω'] {P' : Measure Ω'} {ω' : Ω' → Set ℂ}
+    [IsProbabilityMeasure P] [IsProbabilityMeasure P'] {α L A : ℝ} (hS : Setting E μ P ω α L A)
+    (h : IsPoissonProcess P ω) (h' : IsPoissonProcess P' ω') (hE : IsNetworkRule E) :
+    Setting E μ P' ω' α L A :=
+  ⟨hS.one_le, hS.rpow_le, fun s hs hsL => (qdev_congr h h' hE μ s).trans_le (hS.q_le s hs hsL)⟩
+
 /-! ### The bound -/
 
 lemma add4_pow6 {a b c d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) :
@@ -822,6 +864,7 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
   set π := Measure.pi fun _ : Fin N => P with hπ
   set W' : (Fin N → Ω) → Set ℂ := strips ω U with hW'
   have hQP : IsPoissonProcess π W' := isPoisson_strips hω hUm hUd hUc
+  have hSπ : Setting E μ π W' α s R := Setting.congr hS hω hQP hE
   have agree : ∀ (z : Fin N → Ω) (i : Fin N) (b : Ω) (w : ℂ), w ∉ U i →
       (w ∈ W' z ↔ w ∈ W' (update z i b)) := by
     intro z i b w hw
@@ -831,11 +874,11 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
     rintro rfl
     exact hw hk
   -- the variables of the whole route
-  obtain ⟨Gf, hGfm, hGfi, hGf⟩ := hpaths (Fin N → Ω) π W' hQP s R hS 0 1 norm_one a N ha6 hQa
+  obtain ⟨Gf, hGfm, hGfi, hGf⟩ := hpaths (Fin N → Ω) π W' hQP s R hSπ 0 1 norm_one a N ha6 hQa
     ((mul_le_mul_of_nonneg_right hB1l ha0.le).trans (by
       have := (le_div_iff₀ hB10).1 haB
       linarith)) hN1
-  obtain ⟨Gb, hGbm, hGbi, hGb⟩ := hpaths (Fin N → Ω) π W' hQP s R hS (ℓ : ℂ) (-1)
+  obtain ⟨Gb, hGbm, hGbi, hGb⟩ := hpaths (Fin N → Ω) π W' hQP s R hSπ (ℓ : ℂ) (-1)
     (by rw [norm_neg, norm_one]) a N ha6 hQa
     ((mul_le_mul_of_nonneg_right hB1l ha0.le).trans (by
       have := (le_div_iff₀ hB10).1 haB
@@ -844,7 +887,7 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
   have eb : (ℓ : ℂ) + (-1) * (((N : ℝ) * a : ℝ) : ℂ) = 0 := by rw [hNa]; ring
   simp only [ef] at hGf
   simp only [eb] at hGb
-  have hup := hupper (Fin N → Ω) π W' hQP μ hμ s R hS 0 1 norm_one a N (by linarith) has hN1
+  have hup := hupper (Fin N → Ω) π W' hQP μ hμ s R hSπ 0 1 norm_one a N (by linarith) has hN1
     hNa2
   simp only [ef] at hup
   rw [hNa] at hup
@@ -1063,7 +1106,7 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
       have h7 := mul_le_mul_of_nonneg_left (show 256 * μ ≤ B1 by linarith) ha0.le
       have : 0 ≤ μ * a := by positivity
       linarith
-    obtain ⟨Z, hZ, hZb⟩ := hfirst (Fin N → Ω) π W' hQP μ hμ s R hS c fd hfd1 σ
+    obtain ⟨Z, hZ, hZb⟩ := hfirst (Fin N → Ω) π W' hQP μ hμ s R hSπ c fd hfd1 σ
       (by linarith) hσs
     have hQσ : Qs α s R σ ≤ 15 * μ * Q := by
       refine (Qs_mono hα.le hsp hR0.le hσ0.le hσhi).trans ?_
