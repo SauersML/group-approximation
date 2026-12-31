@@ -355,6 +355,7 @@ theorem integral_pair_extDeriv_pullback (e : Module.Basis (Fin ((m + 1) + (m + 1
   · have h1 : y ∈ Metric.ball (0 : E) (R + 2) :=
       Metric.closedBall_subset_ball (by linarith) (hR hy)
     have h2 : DG y = fderiv ℝ F y := hGF' y hy
+    dsimp only
     rw [h2, hGF y h1]
   · have h1 : extDeriv η y = 0 := by
       have h2 : fderiv ℝ η y = 0 := fderiv_of_notMem_tsupport ℝ hy
