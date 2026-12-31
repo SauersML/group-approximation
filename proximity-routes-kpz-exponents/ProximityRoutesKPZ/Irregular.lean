@@ -252,7 +252,7 @@ lemma exists_squares : ∃ T : Finset (ℤ × ℤ), T.card = 3201 ^ 2 ∧
   · rwa [Complex.sub_im, sub_sub]
 
 /-- **The probability that a ring is not good.** -/
-lemma eventually_ring [IsProbabilityMeasure P] : ∀ᶠ j : ℕ in atTop,
+lemma eventually_ring : ∀ᶠ j : ℕ in atTop,
     ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
       (ω : Ω → Set ℂ), IsPoissonProcess P ω → ∀ p : ℂ,
       P {a | ¬ Ring (ω a) j p}

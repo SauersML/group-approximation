@@ -107,7 +107,7 @@ lemma sc_sq_add (j k : ℕ) : sc j ^ 2 / 4 + k / 4 ≤ sc (j + k) ^ 2 / 4 := by
   have one : (1 : ℝ) ≤ (2 : ℝ) ^ ((j : ℝ) / 5) := Real.one_le_rpow one_le_two (by positivity)
   have lin : 1 + (k : ℝ) / 8 ≤ (2 : ℝ) ^ ((k : ℝ) / 5) := by
     rw [Real.rpow_def_of_pos two_pos]
-    refine le_trans ?_ (by rw [add_comm]; exact Real.add_one_le_exp _)
+    have ex := Real.add_one_le_exp (Real.log 2 * (k / 5))
     have l := Real.log_two_gt_d9
     have := mul_le_mul_of_nonneg_right l.le (show (0 : ℝ) ≤ k / 5 by positivity)
     have k0 : (0 : ℝ) ≤ k := Nat.cast_nonneg _
