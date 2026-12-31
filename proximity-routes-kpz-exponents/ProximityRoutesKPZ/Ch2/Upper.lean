@@ -171,6 +171,7 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   set F2 : ℝ := 2 * exp (2 * θ * K1 * max ((2 * θ * K1 / (c0 / 2)) ^ (α / 2)⁻¹) 1) with hF2
   have hF10 : 0 ≤ F1 := by positivity
   have hF20 : 0 ≤ F2 := by positivity
+  clear_value R b θ c0 κ N0 G D F1 F2
   refine ⟨θ, G + F1 + F2, hθ0, by linarith, fun Ω _ P _ ω hω μ hμ L A hS x e he s k hs hsL hk
     hks => ?_⟩
   have hμ0 : 0 < μ := one_pos.trans_le hμ
@@ -182,6 +183,7 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   have hsQ : s ^ α ≤ Q := rpow_le_Qs hL0 hS.rpow_le hs0.le
   have hQ1 : 1 ≤ Q := (one_le_rpow hs1 hα.le).trans hsQ
   have hQ0 : 0 < Q := one_pos.trans_le hQ1
+  clear_value Q
   have hsdiv : s / Q ≤ s ^ (1 - α) := by
     rw [div_le_iff₀ hQ0]
     have h1 := mul_le_mul_of_nonneg_left hsQ (rpow_nonneg hs0.le (1 - α))
@@ -197,6 +199,7 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     have := Nat.ceil_lt_add_one (show 0 ≤ M + 3 * s + 3 by positivity)
     rw [← hn] at this
     linarith
+  clear_value M n
   have h2n : (2 * n + 1 : ℝ) ≤ N0 * s := by
     have e1 : N0 * s = 2 * M + 17 * s := by rw [hN0, hM]; ring
     linarith
@@ -215,11 +218,14 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     push_cast
     rw [sub_add_cancel_left, abs_neg, abs_one, one_mul]
   have hp0 : p 0 = x := by simp [hp]
+  clear_value ρ p
   set F : ℕ → Set ℂ → ℝ≥0∞ := fun i V =>
     ENNReal.ofReal (exp (θ * max (locCost E V (p i) (p (i + 1)) M n s / μ - s) 0 / Q)) with hF
+  clear_value F
   have hFm : ∀ i, Measurable fun W : Law.Config => F i W.1 := by
     intro i
     have h1 := measurable_locCost Law.randomPoints hE (p i) (p (i + 1)) hM0 n hs0
+    simp only [hF]
     exact ENNReal.measurable_ofReal.comp (measurable_exp.comp
       ((((h1.div_const μ).sub_const s).max measurable_const).const_mul θ |>.div_const Q))
   have hFloc : ∀ i, ∀ V : Set ℂ, F i (V ∩ closedBall (p i) ρ) = F i V := by
@@ -244,7 +250,7 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       (measurableSet_allOcc (ω := ω) ⟨hω.locallyFinite, hω.measurable_count⟩ _ n hs0).compl
     set w : ℝ := exp (κ * s) with hw
     have hbθ : b * θ ≤ 1 / (2 * C2) := by
-      have h1 := mul_le_mul_of_nonneg_left (show θ ≤ 1 / (2 * C2 * b) from min_le_left _ _) hbR.le
+      have h1 := mul_le_mul_of_nonneg_left (show θ ≤ 1 / (2 * C2 * b) by rw [hθ]; exact min_le_left _ _) hbR.le
       have e1 : (b : ℝ) * (1 / (2 * C2 * b)) = 1 / (2 * C2) := by field_simp
       linarith
     have key : ∀ᵐ a ∂P, F i (ω a) ^ (b : ℝ)
@@ -313,7 +319,8 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       have h3 : exp s * (w * exp (-s ^ 2)) ≤ exp ((κ + 1) ^ 2 / 4) := by
         rw [hw, ← exp_add, ← exp_add]
         refine exp_le_exp.2 ?_
-        nlinarith [sq_nonneg (s - (κ + 1) / 2)]
+        have e : (κ + 1) ^ 2 / 4 - (s + (κ * s + -s ^ 2)) = (s - (κ + 1) / 2) ^ 2 := by ring
+        linarith [sq_nonneg (s - (κ + 1) / 2)]
       have h4 : s ^ 2 * (w * exp (-s ^ 2)) ≤ 2 * exp ((κ + 1) ^ 2 / 4) := by
         refine (mul_le_mul_of_nonneg_right h2 (by positivity)).trans ?_
         rw [mul_assoc]
@@ -379,10 +386,12 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       have h2 : (2 * n + 1 : ℝ) ^ 2 ≤ (N0 * s) ^ 2 := pow_le_pow_left₀ (by positivity) h2n 2
       have h3 : exp (-s ^ 2) ≤ exp (-c0 * s) := by
         refine exp_le_exp.2 ?_
-        have h4 := mul_le_mul_of_nonneg_right (show c0 ≤ s from (min_le_right _ _).trans hs1) hs0.le
-        nlinarith
+        have h4 := mul_le_mul_of_nonneg_right (show c0 ≤ s by rw [hc0]; exact (min_le_right _ _).trans hs1) hs0.le
+        rw [pow_two, neg_mul]
+        exact neg_le_neg h4
       have h5 : exp (-c * s) ≤ exp (-c0 * s) :=
-        exp_le_exp.2 (mul_le_mul_of_nonneg_right (neg_le_neg (min_le_left _ _)) hs0.le)
+        exp_le_exp.2 (mul_le_mul_of_nonneg_right
+          (neg_le_neg (show c0 ≤ c by rw [hc0]; exact min_le_left _ _)) hs0.le)
       have h6 : (1 : ℝ) ≤ s ^ 2 := one_le_pow₀ hs1
       have h7 := mul_le_mul h2 (mul_le_mul_of_nonneg_left h3 (show (0 : ℝ) ≤ 41 ^ 2 by positivity))
         (by positivity) (by positivity)
@@ -401,7 +410,7 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   set w : ℝ := exp (c0 / 2 * s) with hw
   have hw0 : 0 < w := exp_pos _
   set y : ℂ := x + e * ((k * s : ℝ) : ℂ) with hy
-  have hyp : p k = y := rfl
+  have hyp : p k = y := by rw [hp, hy]
   have hdxy : dist x y = k * s := by
     rw [← hp0, ← hyp, hpd]
     rw [Nat.cast_zero, zero_sub, abs_neg, abs_of_nonneg (Nat.cast_nonneg _)]
@@ -411,7 +420,7 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     set l : ℝ := 2 * θ / (μ * Q) with hl
     have hl0 : 0 ≤ l := by positivity
     have hlc : l ≤ c1 := by
-      have h1 : 1 ≤ μ * Q := by nlinarith
+      have h1 : 1 ≤ μ * Q := one_le_mul_of_one_le_of_one_le hμ hQ1
       refine (div_le_self (by positivity) h1).trans ?_
       have := min_le_right (1 / (2 * C2 * b)) (c1 / 2)
       rw [← hθ] at this

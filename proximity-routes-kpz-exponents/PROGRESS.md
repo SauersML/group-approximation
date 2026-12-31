@@ -122,8 +122,31 @@ All of it is green on CI (commit of run 52976857317).
 For (2.1): use `exists_locErr_bound` for the small rectangles at the end of the halving and
 `ExpBound.sup` for the maxima; `qdev` bounds the single segments after `map_T_eq`.
 
-Next: §2 (2.1) short connections, first bound, (2.2), (2.3), Lemma 2.1, Lemma 2.2; §3.
-Mathlib facts needed in §3: Prokhorov and Arzelà-Ascoli for tightness in `C`.
+Added 12-31 (fifth session, `Ch2/`; check CI, some of these may still have errors):
+* `Sweep.lean` (`cst`, `exists_sweep`), `Short.lean` (`Setting`, `Qs`, statement (2.1)
+  `exists_short`, `exists_dist_bound`), `First.lean` (`exists_first_bound`, first bound of
+  Lemma 2.1), `Indep.lean` (`lintegral_prod_classes`), `Upper.lean` (statement (2.3)
+  `exists_upper`), `Pieces.lean` (`Xp`, `decompose`: cutting a route at the cuts),
+  `Lower.lean` (statement (2.2) `exists_lower`, for `10^6 <= s`, `Q_s <= s/10^6`).
+
+### Plan for the rest of chapter 2 (no limits, no Prokhorov, no Arzela-Ascoli)
+
+* Lemma 2.1, every exponent: (2.2)+(2.3) with a large fixed `k` (`Q_(l/k) = k^-alpha Q_l`);
+  intervals: the first bound with prolongations `tau*s`, `D = tau^(-(1+alpha)/2)` in (2.1).
+* Lemma 2.2 (tube) as written.
+* Lemma 3.1 replaced by a modulus estimate before the limit: for every `eps` there is `delta`
+  with, for large records `L`, `P(sup over boxes of |S^L(x,y)-S^L(x',y')| > eps) <= eps`
+  (cut at time `tau*L` before the end, Lemma 2.2, reconnect, Lemma 2.1 at length `tau*L`).
+* Lemma 3.2 before the limit, by contradiction along records with `P(S^L(0,0) < -eta) -> 0`:
+  boxes by the modulus and stationarity; `S^L(0,0) > d` with probability `>= p1` from
+  `expNorm = Q` and higher moments; `sum_j (E exp(-lambda Y_j^L))^(1/b) >= 1` as in (2.2);
+  `Y_j^L <= eta` for `|j| <= 1` forces all `k` pieces to have no correction, pieces in different
+  residue classes independent.
+* Prop 3.3 before the limit: `Var (T_L - L)/Q >= c` (Lemma 3.2); Efron-Stein by resampling
+  vertical strips of width `s ~ L/N` (the change is bounded by the first bound on the cells used,
+  `exists_first_bound` is enough); `E sum (j_i - j_(i-1))^2 <= C N` as in (2.2) with a small
+  square added to each piece. Gives `Q_L <= C sqrt(L/s) log(L/s) Q_s`, then
+  `exists_ratio_bound` (Records.lean).
 
 ## Open
 

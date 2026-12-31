@@ -323,7 +323,11 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   have hsW2 : s ≤ W ^ 2 := by
     rw [hW2]
     exact le_mul_of_one_le_right hs0.le hQ1
-  have hW2' : 2 ≤ W := by nlinarith
+  have hW2' : 2 ≤ W := by
+    by_contra h
+    have := mul_lt_mul'' (not_le.1 h) (not_le.1 h) hW0.le hW0.le
+    rw [pow_two] at hsW2
+    linarith
   set n : ℕ := ⌈R * s⌉₊ with hn
   have hnlo : R * s ≤ n := Nat.le_ceil _
   have hnhi : (n : ℝ) ≤ R * s + 1 := (Nat.ceil_lt_add_one (by positivity)).le
@@ -857,7 +861,8 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
           ≤ exp ((μ + 4) ^ 2 / 4) * exp (-κ * |(d : ℝ)|) := by
         rw [hv2, ← exp_add, ← exp_add, ← exp_add]
         refine exp_le_exp.2 ?_
-        nlinarith [sq_nonneg (s - (μ + 4) / 2)]
+        have e : (μ + 4) ^ 2 / 4 - (4 * s + μ * s - s ^ 2) = (s - (μ + 4) / 2) ^ 2 := by ring
+        linarith [sq_nonneg (s - (μ + 4) / 2)]
       have h6 : s ^ 2 * (v2 * exp (-s ^ 2))
           ≤ 2 * exp ((μ + 4) ^ 2 / 4) * exp (-κ * |(d : ℝ)|) := by
         refine (mul_le_mul_of_nonneg_right h2 (by positivity)).trans ?_
