@@ -27,9 +27,9 @@ In a box over a base `Q`, with plus outside from the height `0` on and minus bel
 set_option autoImplicit false
 
 open Finset FiniteMarkov
-open Contours (Site Bond Escapes NoBubble Far bd ind spins bdry near)
+open Contours (Site Bond Escapes NoBubble Far bd spins bdry near)
 open Bubbles (prob farSets massOf)
-open ColdIsing.Frame (ground cylinder flatInterfaces InSlab chance)
+open ColdIsing.Frame (cylinder flatInterfaces InSlab chance Sizes)
 open ColdIsing.Stages ColdIsing.Spins
 
 namespace ColdIsing.Mixing
@@ -42,7 +42,7 @@ variable {k : ℕ}
 def flatB (h : ℤ) (x : Site (k + 1)) : Bool :=
   decide (h ≤ x 0)
 
-theorem signs_flatB : signs (flatB (k := k) 0) = ground k := by
+theorem signs_flatB : signs (flatB (k := k) 0) = Frame.ground k := by
   funext x
   unfold signs flatB ground
   by_cases h : x 0 < 0
@@ -64,13 +64,13 @@ theorem mem_cylinder' {Q : Finset (Site k)} {p q : ℕ} {x : Site (k + 1)} :
 
 /-- Lines lead away from a box. -/
 theorem escapes_cyl {Q : Finset (Site k)} (hQ : Escapes (0 : Site k → ZMod 2) Q) (p q : ℕ) :
-    Escapes (ground k) (cylinder Q p q) := by
+    Escapes (Frame.ground k) (cylinder Q p q) := by
   intro x hx
   by_cases hQx : Fin.tail x ∈ Q
   · have h0 : ¬(-(p : ℤ) ≤ x 0 ∧ x 0 < (q : ℤ)) := fun h ↦ hx (mem_cylinder'.2 ⟨h, hQx⟩)
     have key : ∀ t : ℤ, ¬(-(p : ℤ) ≤ x 0 + t ∧ x 0 + t < (q : ℤ)) → (x 0 + t < 0 ↔ x 0 < 0) →
         x + (Pi.single 0 t : Site (k + 1)) ∉ cylinder Q p q ∧
-          ground k (x + (Pi.single 0 t : Site (k + 1))) = ground k x := by
+          Frame.ground k (x + (Pi.single 0 t : Site (k + 1))) = Frame.ground k x := by
       intro t ht hs
       have e : (x + (Pi.single 0 t : Site (k + 1))) 0 = x 0 + t := by
         rw [Pi.add_apply, Pi.single_eq_same]
@@ -85,7 +85,7 @@ theorem escapes_cyl {Q : Finset (Site k)} (hQ : Escapes (0 : Site k → ZMod 2) 
   · obtain ⟨i, hi⟩ := hQ _ hQx
     have key : ∀ t : ℤ, Fin.tail x + (Pi.single i t : Site k) ∉ Q →
         x + (Pi.single i.succ t : Site (k + 1)) ∉ cylinder Q p q ∧
-          ground k (x + (Pi.single i.succ t : Site (k + 1))) = ground k x := by
+          Frame.ground k (x + (Pi.single i.succ t : Site (k + 1))) = Frame.ground k x := by
       intro t ht
       have e0 : (x + (Pi.single i.succ t : Site (k + 1))) 0 = x 0 := by
         rw [Pi.add_apply, Pi.single_eq_of_ne (Fin.succ_ne_zero i).symm, add_zero]
@@ -107,7 +107,7 @@ theorem escapes_cyl {Q : Finset (Site k)} (hQ : Escapes (0 : Site k → ZMod 2) 
 
 /-- The spins of the set `W`, as plus and minus. -/
 def plusOf (W : Finset (Site (k + 1))) (x : Site (k + 1)) : Bool :=
-  decide (spins (ground k) W x = 0)
+  decide (spins (Frame.ground k) W x = 0)
 
 theorem two_vals : ∀ a b : ZMod 2, decide (a = 0) = decide (b = 0) → a = b := by decide
 
@@ -116,30 +116,30 @@ theorem add_eq_of : ∀ a b c d : ZMod 2, a + b + (c + d) = 0 → b + d = 0 → 
 
 /-- **Along a path of equal spins the bubbles are not entered.** -/
 theorem spins_of_reach (hk : 1 ≤ k) {D U V : Finset (Site (k + 1))} (hU : U ⊆ D) (hV : V ⊆ D)
-    (hfar : Far (bd (spins (ground k) U)) (bdry V)) {val : Bool} {x : Site (k + 1)}
+    (hfar : Far (bd (spins (Frame.ground k) U)) (bdry V)) {val : Bool} {x : Site (k + 1)}
     (h : Reach (plusOf (symmDiff U V)) D val x) :
-    ind V x = 0 ∧ plusOf U x = val := by
-  have hsp : ∀ y, spins (ground k) (symmDiff U V) y = spins (ground k) U y + ind V y := by
+    Contours.ind V x = 0 ∧ plusOf U x = val := by
+  have hsp : ∀ y, spins (Frame.ground k) (symmDiff U V) y = spins (Frame.ground k) U y + Contours.ind V y := by
     intro y
     unfold Contours.spins
     rw [Contours.ind_symmDiff, add_assoc]
   induction h with
   | @base x hx hv =>
-    have h1 : ind V x = 0 := Contours.ind_of_notMem fun h ↦ hx (hV h)
+    have h1 : Contours.ind V x = 0 := Contours.ind_of_notMem fun h ↦ hx (hV h)
     refine ⟨h1, ?_⟩
     unfold plusOf at hv ⊢
     rwa [hsp, h1, add_zero] at hv
   | @step x y hx hxy hv ih =>
     have hxv := hx.spin_eq
-    have heq : spins (ground k) (symmDiff U V) x = spins (ground k) (symmDiff U V) y :=
+    have heq : spins (Frame.ground k) (symmDiff U V) x = spins (Frame.ground k) (symmDiff U V) y :=
       two_vals _ _ (hxv.trans hv.symm)
     rw [hsp, hsp] at heq
     obtain ⟨j, hj⟩ := hxy
     have key : ∀ z w : Site (k + 1), w = z + (Pi.single j 1 : Site (k + 1)) →
-        spins (ground k) U z + ind V z + (spins (ground k) U w + ind V w) = 0 →
-          ind V z + ind V w = 0 ∧ spins (ground k) U z + spins (ground k) U w = 0 := by
+        spins (Frame.ground k) U z + Contours.ind V z + (spins (Frame.ground k) U w + Contours.ind V w) = 0 →
+          Contours.ind V z + Contours.ind V w = 0 ∧ spins (Frame.ground k) U z + spins (Frame.ground k) U w = 0 := by
       intro z w hw hsum
-      have hbd : ind V z + ind V w = 0 := by
+      have hbd : Contours.ind V z + Contours.ind V w = 0 := by
         by_contra hne
         have hb : ((z, j) : Bond (k + 1)) ∈ bdry V := by
           rw [Contours.mem_bdry]
@@ -150,15 +150,15 @@ theorem spins_of_reach (hk : 1 ≤ k) {D U V : Finset (Site (k + 1))} (hU : U �
         unfold Contours.bd at h0
         rw [← hw] at h0
         refine hne ?_
-        have h2 := add_eq_of _ _ _ _ (show ind V z + spins (ground k) U z +
-          (ind V w + spins (ground k) U w) = 0 by
-            rw [add_comm (ind V z), add_comm (ind V w)]
+        have h2 := add_eq_of _ _ _ _ (show Contours.ind V z + spins (Frame.ground k) U z +
+          (Contours.ind V w + spins (Frame.ground k) U w) = 0 by
+            rw [add_comm (Contours.ind V z), add_comm (Contours.ind V w)]
             exact hsum) h0
         exact h2
       exact ⟨hbd, add_eq_of _ _ _ _ hsum hbd⟩
     have hself : ∀ a : ZMod 2, a + a = 0 := by decide
     have hzero : ∀ a b : ZMod 2, a + b = 0 → a = b := by decide
-    have h1 : ind V x + ind V y = 0 ∧ spins (ground k) U x + spins (ground k) U y = 0 := by
+    have h1 : Contours.ind V x + Contours.ind V y = 0 ∧ spins (Frame.ground k) U x + spins (Frame.ground k) U y = 0 := by
       rcases hj with hj | hj
       · exact key x y hj (by rw [heq, hself])
       · obtain ⟨a, b⟩ := key y x hj (by rw [← heq, hself])
@@ -171,7 +171,7 @@ theorem spins_of_reach (hk : 1 ≤ k) {D U V : Finset (Site (k + 1))} (hU : U �
 
 /-- A site far from the level is not reached if the interface stays in the slab. -/
 theorem not_reach_of_inSlab (hk : 1 ≤ k) {D U V : Finset (Site (k + 1))} (hU : U ⊆ D)
-    (hV : V ⊆ D) (hfar : Far (bd (spins (ground k) U)) (bdry V)) {r : ℝ} (hr0 : 0 ≤ r)
+    (hV : V ⊆ D) (hfar : Far (bd (spins (Frame.ground k) U)) (bdry V)) {r : ℝ} (hr0 : 0 ≤ r)
     (hr : InSlab r U) {val : Bool} {v : Site (k + 1)}
     (hv : val = true ∧ ((v 0 : ℤ) : ℝ) < -r ∨ val = false ∧ r ≤ ((v 0 : ℤ) : ℝ))
     (h : Reach (plusOf (symmDiff U V)) D val v) : False := by
@@ -180,11 +180,11 @@ theorem not_reach_of_inSlab (hk : 1 ≤ k) {D U V : Finset (Site (k + 1))} (hU :
     intro hvU
     have h2 := hr v hvU
     rcases hv with ⟨_, h3⟩ | ⟨_, h3⟩ <;> linarith [h2.1, h2.2]
-  have h4 : plusOf U v = decide (ground k v = 0) := by
+  have h4 : plusOf U v = decide (Frame.ground k v = 0) := by
     unfold plusOf Contours.spins
     rw [Contours.ind_of_notMem hout, add_zero]
   rw [h4] at h1
-  unfold ground at h1
+  unfold Frame.ground at h1
   rcases hv with ⟨hval, h3⟩ | ⟨hval, h3⟩
   · have h5 : v 0 < 0 := by
       have h6 : ((v 0 : ℤ) : ℝ) < 0 := by linarith
@@ -202,10 +202,10 @@ theorem plusOf_flipped (D : Finset (Site (k + 1))) (σ : D → Bool) :
   funext x
   have h : ∀ a c : Bool,
       decide ((if c then (0 : ZMod 2) else 1) + (if a ≠ c then 1 else 0) = 0) = a := by decide
-  have e : ground k x = if flatB (k := k) 0 x then 0 else 1 := by
+  have e : Frame.ground k x = if flatB (k := k) 0 x then 0 else 1 := by
     rw [← signs_flatB]
     rfl
-  have e' : ind (flipped (flatB 0) D σ) x =
+  have e' : Contours.ind (flipped (flatB 0) D σ) x =
       if glue (flatB (k := k) 0) D σ x ≠ flatB 0 x then 1 else 0 := by
     by_cases hx : glue (flatB (k := k) 0) D σ x ≠ flatB 0 x
     · have hxD : x ∈ D := by
@@ -219,16 +219,16 @@ theorem plusOf_flipped (D : Finset (Site (k + 1))) (σ : D → Bool) :
 
 /-- **A deep path is at most as likely as an interface that leaves the slab.** -/
 theorem reach_le_chance (hk : 1 ≤ k) (b : ℝ) {D : Finset (Site (k + 1))}
-    (hD : Escapes (ground k) D) {r : ℝ} (hr0 : 0 ≤ r) {val : Bool} {v : Site (k + 1)}
+    (hD : Escapes (Frame.ground k) D) {r : ℝ} (hr0 : 0 ≤ r) {val : Bool} {v : Site (k + 1)}
     (hv : val = true ∧ ((v 0 : ℤ) : ℝ) < -r ∨ val = false ∧ r ≤ ((v 0 : ℤ) : ℝ))
     [DecidablePred fun σ : D → Bool ↦ Reach (glue (flatB 0) D σ) D val v] :
     (mean (law b ⟨D, flatB 0⟩) fun σ ↦
         if Reach (glue (flatB 0) D σ) D val v then 1 else 0) ≤
-      chance (flatInterfaces D) (massOf b (ground k) D) fun U ↦ ¬ InSlab r U := by
+      chance (flatInterfaces D) (massOf b (Frame.ground k) D) fun U ↦ ¬ InSlab r U := by
   classical
   have hd : 2 ≤ k + 1 := by omega
   obtain ⟨F, hF⟩ : ∃ F : Finset (Site (k + 1)) → ℝ,
-      ∀ W, F W = prob b (ground k) D W * if Reach (plusOf W) D val v then 1 else 0 :=
+      ∀ W, F W = prob b (Frame.ground k) D W * if Reach (plusOf W) D val v then 1 else 0 :=
     ⟨_, fun _ ↦ rfl⟩
   have h1 : (mean (law b ⟨D, flatB 0⟩) fun σ ↦
       if Reach (glue (flatB 0) D σ) D val v then 1 else 0) = ∑ W ∈ D.powerset, F W := by
@@ -240,16 +240,16 @@ theorem reach_le_chance (hk : 1 ≤ k) (b : ℝ) {D : Finset (Site (k + 1))}
     · exact ⟨config (flatB 0) D W, mem_univ _, flipped_config (mem_powerset.1 hW)⟩
     · rw [hF, plusOf_flipped, ← signs_flatB, prob_flipped]
       rfl
-  have h2 : ∀ U ∈ flatInterfaces D, massOf b (ground k) D U =
-      ∑ V ∈ farSets (ground k) D U, prob b (ground k) D (symmDiff U V) := fun _ _ ↦ rfl
+  have h2 : ∀ U ∈ flatInterfaces D, massOf b (Frame.ground k) D U =
+      ∑ V ∈ farSets (Frame.ground k) D U, prob b (Frame.ground k) D (symmDiff U V) := fun _ _ ↦ rfl
   have hsplit : ∀ G : Finset (Site (k + 1)) → ℝ, ∑ W ∈ D.powerset, G W =
-      ∑ U ∈ flatInterfaces D, ∑ V ∈ farSets (ground k) D U, G (symmDiff U V) := by
+      ∑ U ∈ flatInterfaces D, ∑ V ∈ farSets (Frame.ground k) D U, G (symmDiff U V) := by
     intro G
     rw [Contours.sum_split hd hD G]
     unfold flatInterfaces Bubbles.farSets
     exact sum_congr (filter_congr fun _ _ ↦ Iff.rfl) fun U _ ↦
       sum_congr (filter_congr fun _ _ ↦ Iff.rfl) fun _ _ ↦ rfl
-  have htot : ∑ U ∈ flatInterfaces D, massOf b (ground k) D U = 1 := by
+  have htot : ∑ U ∈ flatInterfaces D, massOf b (Frame.ground k) D U = 1 := by
     rw [sum_congr rfl h2, ← hsplit]
     exact Bubbles.sum_prob
   rw [h1, hsplit]
@@ -275,9 +275,9 @@ theorem reach_le_chance (hk : 1 ≤ k) (b : ℝ) {D : Finset (Site (k + 1))}
 
 theorem chance_mass_nonneg (b : ℝ) (D : Finset (Site (k + 1)))
     (E : Finset (Site (k + 1)) → Prop) :
-    0 ≤ chance (flatInterfaces D) (massOf b (ground k) D) E := by
+    0 ≤ chance (flatInterfaces D) (massOf b (Frame.ground k) D) E := by
   classical
-  have h : ∀ U, 0 ≤ massOf b (ground k) D U := fun U ↦ by
+  have h : ∀ U, 0 ≤ massOf b (Frame.ground k) D U := fun U ↦ by
     unfold Bubbles.massOf Bubbles.prob
     exact sum_nonneg fun _ _ ↦
       div_nonneg (Real.exp_pos _).le (sum_nonneg fun _ _ ↦ (Real.exp_pos _).le)
@@ -304,7 +304,7 @@ theorem exists_reach_small (hk : 2 ≤ k) : ∃ c β₀ : ℝ, 0 ≤ c ∧ ∀ b
       (mean (law b ⟨cylinder Q p q, flatB 0⟩) fun σ ↦
         if Reach (glue (flatB 0) (cylinder Q p q) σ) (cylinder Q p q) val v then 1 else 0) ≤ δ' := by
   obtain ⟨c₁, β₁, h₁⟩ := ColdIsing.Frame.cylinderHeights hk
-  obtain ⟨c₂, β₂, h₂⟩ := ColdIsing.Frame.trueLaw (one_le_two.trans hk)
+  obtain ⟨c₂, β₂, h₂⟩ := ColdIsing.TrueLaw.trueLaw (one_le_two.trans hk)
   refine ⟨max (max c₁ c₂) 0, max β₁ β₂, le_max_right _ _, ?_⟩
   intro b hb L Q hsz p q r hr hrp hrq hp hq δ' hδ' hle val v hv _
   have hc1 : c₁ ≤ max (max c₁ c₂) 0 := (le_max_left _ _).trans (le_max_left _ _)
@@ -316,7 +316,7 @@ theorem exists_reach_small (hk : 2 ≤ k) : ∃ c β₀ : ℝ, 0 ≤ c ∧ ∀ b
   have hC0 : 0 ≤ C := hC ▸ le_max_right _ _
   have hb1 : β₁ ≤ b := (le_max_left _ _).trans hb
   have hb2 : β₂ ≤ b := (le_max_right _ _).trans hb
-  have hD : Escapes (ground k) (cylinder Q p q) := escapes_cyl hsz.outside p q
+  have hD : Escapes (Frame.ground k) (cylinder Q p q) := escapes_cyl hsz.outside p q
   have hreg : ColdIsing.Frame.IsRegion Q H (4 * r) (cylinder Q p q) := by
     refine ⟨fun x hx ↦ ?_, fun x hx h1 h2 ↦ ?_, hD⟩
     · have h := mem_cylinder'.1 hx
