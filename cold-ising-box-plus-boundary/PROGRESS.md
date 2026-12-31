@@ -95,13 +95,20 @@ Proved, library build green at 545b854861 (31 Dec):
   is `removeW g U G`), `lift_step`, `lift_path` (single flips stay single flips), and
   `lift_first_part` (the first half `RearrangePaths.path`, fully carried over).
 
-**P6 is not finished.**  Open:
-(a, rest) Both halves are now carried over step by step: `lift_first_part`, and
-  `lift_second_part` (using the new conclusion of `SweepPaths.Setting.exists_labelled` /
-  `Removal.exists_second`: the states agree with the end surface outside `covered G`).  Not done:
-  apply them to the joined path of `Removal.labelledPaths_of_parts` in one theorem, and move the
-  `Bubbles.Labelled` conditions (`starts`, `labels`, `sets`, `mass`) through `lift` (`mass`
-  depends on (c)).
+**P6 (a) and (c) proved** (library build green at 17119f7929, run 52970616259):
+* `Stepped/Paths.lean`: `clear` (no bad base pieces within distance two of a standard group),
+  `liftState` (a flat state carried to the stepped boundary), `shifted_lift`, `bd_lift`.
+* `Stepped/PathCount.lean`: `stepLabelled`: the carried paths satisfy `Bubbles.Labelled`.
+* `Stepped/Loss.lean`: `cost_lift`, `exists_step_loss` (loss near a standard group, including the
+  base and special group's plaquettes: boundedly many are seen from each cell near the group).
+* `Stepped/StepPaths.lean`: `exists_step_paths`: for a set `Ts` satisfying `StepSet`, removal paths
+  from `U` to `removeW g U G` with at most `L^(c beta)` labels and loss of probability.
+* Flat side: `Ising/Trace.lean` (`Removal.Trace`, `Removal.Known`), `Removal.exists_paths` exports
+  them.
+**P6 is not finished.**  Open: the set `Ts` has to be shown to have nearly full probability, i.e.
+`StepSet.flat` (`flatOf g U` typical; the local loads of the special walls are not controlled),
+and `StepSet.low` with `rho = H/4` from `flat_heights`/`tall_rare`.
+
 (b) tall special groups: **proved**, `Stepped/Tall.lean` (built green in CI run 52963224397).
   No removal estimate for special walls is needed for heights: the number of plaquettes of the whole
   interface bounds its height (`height_le_cost`, also after removing walls, `remove_height_le`),
@@ -114,8 +121,6 @@ Proved, library build green at 545b854861 (31 Dec):
   of `flatOf g U`).  A global bound does not give this, and removing such a wall alone is not
   controlled, because nearby base plaquettes enter the cluster error.  In the paper these walls are
   part of the letters of the step word (P7).
-(c) the loss estimate (`Removal.loss_le`, `Small`, `exists_first`, `exists_second`) with the base
-  plaquettes added.
 
 ## Remaining
 No `sorry` anywhere. Open hypotheses:
