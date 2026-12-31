@@ -232,9 +232,9 @@ lemma ae_nearest_unique (h : IsPoissonProcess P ω) (y : ℂ) :
     exacts [hx.1, hx'.1]
 
 /-- Routes can be joined at the point nearest to a place. -/
-lemma ae_triangle (h : IsPoissonProcess P ω) (hE : IsNetworkRule E) (x y z : ℂ) :
-    ∀ᵐ a ∂P, T E (ω a) x z ≤ T E (ω a) x y + T E (ω a) y z := by
-  filter_upwards [h.ae_exists_shortest hE, h.ae_nearest, ae_nearest_unique h y] with a ha hn hu
+lemma ae_triangle_all (h : IsPoissonProcess P ω) (hE : IsNetworkRule E) (y : ℂ) :
+    ∀ᵐ a ∂P, ∀ x z : ℂ, T E (ω a) x z ≤ T E (ω a) x y + T E (ω a) y z := by
+  filter_upwards [h.ae_exists_shortest hE, h.ae_nearest, ae_nearest_unique h y] with a ha hn hu x z
   have ex : ∀ y z : ℂ, ∃ l, Connects E (ω a) (nearest (ω a) y) (nearest (ω a) z) l ∧
       pathLength l = T E (ω a) y z := by
     intro y z
@@ -279,6 +279,10 @@ lemma ae_triangle (h : IsPoissonProcess P ω) (hE : IsNetworkRule E) (x y z : �
     csInf_le ⟨0, by rintro _ ⟨l, -, rfl⟩; exact pathLength_nonneg l⟩ ⟨_, con, rfl⟩
   rw [pathLength_append l1 r p hpl, e1, e2] at le
   exact le
+
+lemma ae_triangle (h : IsPoissonProcess P ω) (hE : IsNetworkRule E) (x y z : ℂ) :
+    ∀ᵐ a ∂P, T E (ω a) x z ≤ T E (ω a) x y + T E (ω a) y z :=
+  (ae_triangle_all h hE y).mono fun _ ha => ha x z
 
 /-- The mean route length from `0` to `r`. -/
 noncomputable def f (P : Measure Ω) (ω : Ω → Set ℂ) (E : Set ℂ → ℂ → ℂ → Prop) (r : ℝ) : ℝ :=
