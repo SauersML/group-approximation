@@ -50,7 +50,10 @@ theorem level_zero : Ψ.σ.κ (flat 0) = flat 0 := by
   rw [Ψ.flat_eq, map_zero]
 
 theorem base_flat (h : ℤ) : Ψ.τ.κ (flat h) = flat (Ψ.ε h + Ψ.d) := by
-  rw [Ψ.base_eq, Ψ.flat_eq, shift_flat]
+  rw [Ψ.base_eq, Ψ.flat_eq]
+  funext z
+  change (if z - Ψ.d < Ψ.ε h then (1 : ℤ) else 0) = if z < Ψ.ε h + Ψ.d then 1 else 0
+  exact if_congr (by omega) rfl rfl
 
 theorem base_map_apply (a : Cell k → Col) (x : Cell k) :
     Ψ.τ.map a (Ψ.σ.ρ x) = Ψ.τ.κ (a x) := by

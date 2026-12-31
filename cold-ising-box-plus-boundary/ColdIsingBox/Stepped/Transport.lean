@@ -486,23 +486,30 @@ theorem clC_map (hk : 2 ≤ k) (R : Finset (Site k)) :
   rw [e, supp K hK', cl K hK']
   exact if_congr (image_injective σ.ρ.injective).eq_iff rfl rfl
 
+theorem ownC_map (R : Finset (Site k)) :
+    ownC (Q.image σ.ρ) H β b₀' (S.image σ.τ) (R.image σ.ρ) = ownC Q H β b₀ S R := by
+  rw [← foot_apply]
+  by_cases hR : R ∈ Phi Q H
+  · have h₁ := σ.fval ∅ (admissible_empty _ _) R hR
+    have h₂ := σ.fval_flat ∅ (admissible_empty _ _) R hR
+    rw [image_empty, ← foot_apply] at h₁ h₂
+    have hR' := (σ.phi_mem R).2 hR
+    unfold ownC
+    rw [if_pos hR, if_pos hR', h₁, h₂]
+  · have hR' := mt (σ.phi_mem R).1 hR
+    unfold ownC
+    rw [if_neg hR, if_neg hR']
+
 include h h' in
 /-- **`Θ_R` is carried along by the symmetry.** -/
 theorem theta_map (hk : 2 ≤ k) (R : Finset (Site k))
     (hflat : clC (fun _ ↦ 0) (Q.image σ.ρ) H M β (flatB : Cell k → Col) ∅ (R.image σ.ρ) =
       clC (fun _ ↦ 0) Q H M β flatB ∅ R) :
     Theta g' (Q.image σ.ρ) H M β b₀' (S.image σ.τ) (R.image σ.ρ) = Theta g Q H M β b₀ S R := by
+  have own := σ.ownC_map R
+  have cl := σ.clC_map h h' hk R
   unfold Theta
-  rw [σ.clC_map h h' hk, hflat]
-  congr 2
-  unfold ownC
-  rw [← foot_apply]
-  by_cases hR : R ∈ Phi Q H
-  · have h₁ := σ.fval ∅ (admissible_empty _ _) R hR
-    have h₂ := σ.fval_flat ∅ (admissible_empty _ _) R hR
-    rw [image_empty, ← foot_apply] at h₁ h₂
-    rw [if_pos hR, if_pos ((σ.phi_mem R).2 hR), h₁, h₂]
-  · rw [if_neg hR, if_neg (mt (σ.phi_mem R).1 hR)]
+  rw [own, cl, hflat]
 
 end WallSym
 
