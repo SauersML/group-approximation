@@ -78,7 +78,7 @@ dimension three; the errors needed are now `L^(-2 (c1 + d + 1))`, so `err n L = 
 (`L^(-18)` for `d = 3`; the flat interface gives `L^(-60)`).
 
 ## P6 (standard groups given the special group)
-Proved, library build green at 8419c65c67 (31 Dec):
+Proved, library build green at 545b854861 (31 Dec):
 * `Stepped/Slab.lean`: `stepClass g Q H M b₀ S` (base and special walls fixed, standard groups of
   excess at most `M`), `exists_config` (every admissible set of standard groups occurs),
   `stepClass_inSlab` (the slab `H/2+1` that `stepRemoval` and `stepInfluence` assume).
@@ -96,10 +96,12 @@ Proved, library build green at 8419c65c67 (31 Dec):
   `lift_first_part` (the first half `RearrangePaths.path`, fully carried over).
 
 **P6 is not finished.**  Open:
-(a, rest) the sweep half of the flat path: `SweepPaths.Setting.exists_labelled` has to export that
-  its intermediate states `conf g S a l b` agree with `a` outside `S = covered G` (true: for a
-  `Good` label `l.cell ∈ swept ⊆ S`), so that `lift_path` applies; then the `Bubbles.Labelled`
-  conditions (`starts`, `labels`, `sets`, `mass`) have to be moved through `lift`.
+(a, rest) Both halves are now carried over step by step: `lift_first_part`, and
+  `lift_second_part` (using the new conclusion of `SweepPaths.Setting.exists_labelled` /
+  `Removal.exists_second`: the states agree with the end surface outside `covered G`).  Not done:
+  apply them to the joined path of `Removal.labelledPaths_of_parts` in one theorem, and move the
+  `Bubbles.Labelled` conditions (`starts`, `labels`, `sets`, `mass`) through `lift` (`mass`
+  depends on (c)).
 (b) typicality.  `stepGroups_rare` covers standard groups only.  The finite walls of the special
   group also count in the loads of `flatOf g U`, and they are part of `b₀, S` which
   `stepGroups_relax` fixes; their rarity (and `Low g R (compose b₀ S)`) needs a new removal
@@ -116,7 +118,7 @@ No `sorry` anywhere. Open hypotheses:
    padding `C log_2 L` is enough for the proved resets; whether the paper's proof for `d >= 4`,
    which takes `C L`, works with it has not been checked.
 
-State: the library build is green at 752b2473fe (31 Dec).
+State: the library build is green at 545b854861 (31 Dec).
 
 ## Next step
 The goal is the theorem with no hypothesis, for every `d >= 3`. Open, in the order to take them:
