@@ -36,11 +36,9 @@ noncomputable def cone0 {q : ℕ} (a : Field E (q + 1)) : Field E q :=
 theorem contDiff_integrand {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff ℝ ∞ a) :
     ContDiff ℝ ∞ fun p : E × ℝ => p.2 ^ q • (a (p.2 • p.1)).curryLeft p.1 := by
   have h1 : ContDiff ℝ ∞ fun p : E × ℝ => a (p.2 • p.1) := ha.comp (contDiff_snd.smul contDiff_fst)
-  let L : (E [⋀^Fin (q + 1)]→L[ℝ] ℂ) →L[ℝ] E →L[ℝ] E [⋀^Fin q]→L[ℝ] ℂ :=
-    (curryLeftLI (𝕜 := ℝ) (E := E) (F := ℂ) (n := q)).toContinuousLinearMap
-  have h2 : ContDiff ℝ ∞ fun p : E × ℝ => L (a (p.2 • p.1)) p.1 := by
-    have h3 : ContDiff ℝ ∞ fun p : E × ℝ => L (a (p.2 • p.1)) := L.contDiff.comp h1
-    exact h3.clm_apply contDiff_fst
+  have h2 : ContDiff ℝ ∞ fun p : E × ℝ =>
+      curryLeftLI (𝕜 := ℝ) (E := E) (F := ℂ) (n := q) (a (p.2 • p.1)) p.1 :=
+    ((curryLeftLI (𝕜 := ℝ) (E := E) (F := ℂ) (n := q)).contDiff.comp h1).clm_apply contDiff_fst
   exact (contDiff_snd.pow q).smul h2
 
 theorem contDiff_cone0 {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff ℝ ∞ a) :
@@ -87,7 +85,7 @@ theorem hasFDerivAt_cone0_apply {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff �
       L.hasFDerivAt.comp z h3
     have h5 := (h4.clm_apply (hasFDerivAt_id z)).const_smul (t ^ q)
     have h6 : (fun y => f y t) = fun y => t ^ q • L (a (t • y)) (id y) := rfl
-    rw [h6, h5.fderiv]
+    refine (DFunLike.congr_fun h5.fderiv u).trans ?_
     change t ^ q • (_ + _) = _
     rw [add_comm]
     rfl
@@ -142,7 +140,9 @@ theorem extDeriv_cone0 {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff ℝ ∞ a)
         (t • fderiv ℝ a (t • z) (v i) (Fin.cons z (i.removeNth v)) +
           a (t • z) (Fin.cons (v i) (i.removeNth v)))) from
         (ci i).const_smul _).intervalIntegrable 0 1]
-    exact sum_congr rfl fun i _ => (intervalIntegral.integral_smul _ _).symm
+    refine sum_congr rfl fun i _ => ?_
+    rcases neg_one_pow_eq_or ℤ (i : ℕ) with h | h <;>
+      simp only [h, one_smul, neg_one_zsmul, intervalIntegral.integral_neg]
   have cs : Continuous fun t : ℝ => ∑ i : Fin (q + 1), (-1 : ℤ) ^ (i : ℕ) • (t ^ q •
       (t • fderiv ℝ a (t • z) (v i) (Fin.cons z (i.removeNth v)) +
         a (t • z) (Fin.cons (v i) (i.removeNth v)))) :=

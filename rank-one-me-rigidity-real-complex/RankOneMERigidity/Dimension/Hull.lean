@@ -52,7 +52,7 @@ theorem map (h : Spans s x) {t : Set M} (f : N →ₗ[ℂ] M) (c : ∀ (a : ℕ 
 theorem trans (h : Spans s x) (k : ∀ x ∈ s, Spans t x) : Spans t x := h.map .id (fun _ _ => id) k
 theorem mono (h : Spans s x) (l : s ⊆ t) : Spans t x := h.trans fun _ m => mem (l m)
 
-theorem conj (h : Spans s x) (y z) (k : ∀ x ∈ s, Spans t (y * x * z)) : Spans t (y * x * z) :=
+theorem conj_spans (h : Spans s x) (y z) (k : ∀ x ∈ s, Spans t (y * x * z)) : Spans t (y * x * z) :=
   h.map (.mulLeftRight ℂ (y, z)) (fun _ _ t => (t.const_mul y).mul_const z) k
 
 theorem mul (h : Spans s x) (k : Spans t y) (m : ∀ x ∈ s, ∀ y ∈ t, x * y ∈ r) : Spans r (x * y) :=

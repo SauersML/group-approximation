@@ -69,8 +69,6 @@ theorem bd_cone_zero (v : S) (z : Ch S 0) : bd 0 (cone v 0 z) = z := by
     rw [← smul_single_one x r, map_smul, map_smul, cone_single, bd_single]
     congr 1
     rw [Fin.sum_univ_one, Fin.val_zero, pow_zero, one_smul]
-    congr 1
-    exact Subsingleton.elim _ _
 
 /-- `∂ (v * z) = z - v * ∂ z`. -/
 theorem bd_cone (v : S) {j : ℕ} (z : Ch S (j + 1)) :
@@ -169,7 +167,7 @@ theorem bd_prism (f g : S → T) {j : ℕ} (z : Ch S (j + 1)) :
         funext x
         exact Subsingleton.elim _ _
       rw [prism_cone, prism_zero, sub_zero, bd_cone, bd_cone_zero, prism_zero, add_zero,
-        push_cone, e]
+        push_cone, push_cone, e]
   | succ j ih =>
     induction z using Finsupp.induction_linear with
     | zero => simp

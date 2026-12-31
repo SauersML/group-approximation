@@ -33,7 +33,7 @@ theorem naturalDegreeNeZero_complex {n : ℕ} (hn : 3 ≤ n)
     (h : PullbackDensity.{0, 0} ℂ n) : NaturalDegreeNeZero.{0, 0} ℂ n :=
   naturalDegreeNeZero_of_density h (fun _ h𝓗 _ e => Forms.hasTestPair_complex h𝓗 e)
     (by rw [Complex.finrank_real_complex]; omega)
-    (by rw [Complex.finrank_real_complex]; exact even_two.mul_right n)
+    (by rw [Complex.finrank_real_complex]; exact even_two_mul n)
 
 theorem measureEquivalent_real_lattice_of
     (h : ∀ n, 6 ≤ n → Even n → PullbackDensity.{0, 0} ℝ n) :

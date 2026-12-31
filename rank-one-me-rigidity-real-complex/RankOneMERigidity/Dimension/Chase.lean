@@ -123,8 +123,8 @@ theorem eq_zero_of_approx_inverse {j k l j' k' l' : Type} [Fintype j] [Fintype k
     exact mrank_mul_le_left _ _
   have h0 : Small fun n => Q * (A n * B n - (e + δ₀ * U n + W n * δ₁)) * (-R) :=
     (Small.mul_left hAB fun _ => Q).mul_right fun _ => -R
-  have h1 := ((h0.add (hQA.mul_right fun n => -(B n * R))).add
-    ((hE.mul_right fun n => -(B n * R)).add (hC.mul_left fun n => -(Q * A n))))
+  have h1 := ((h0.add (hQA.mul_right fun n => B n * R)).add
+    ((hE.mul_right fun n => B n * R).add (hC.mul_left fun n => Q * A n)))
   refine eq_zero_of_small (Small.of_le (fun n => le_of_eq (congrArg mrank ?_)) h1)
   have h2 : Q * (e + δ₀ * U n + W n * δ₁) * R = Q := by
     have h7 : Q * e * R = Q := by rw [Matrix.mul_assoc, heR, hQR]
