@@ -79,7 +79,7 @@ theorem nearSum_eq_sum_foot (β : ℝ) (Λ : Finset (Site (k + 1))) (n : ℕ)
   rw [nearSum_eq_cutSum]
   unfold fval cutSum feet
   refine (sum_fiberwise_of_maps_to (g := foot) (t := (contours Λ).powerset.image foot)
-    (fun K hK ↦ mem_image_of_mem _ (mem_filter.1 hK).1) _).symm.trans
+    (fun K hK ↦ mem_image_of_mem _ (mem_cut.1 hK).1) _).symm.trans
     (sum_congr rfl fun F _ ↦ sum_congr (Finset.ext fun K ↦ ?_) fun _ _ ↦ rfl)
   rw [mem_filter, mem_cut, mem_cut]
   simp only [and_true, and_assoc]
