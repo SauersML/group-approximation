@@ -434,6 +434,116 @@ lemma meas_pathLength : ∀ k : ℕ, Measurable fun x : Fin k → ℂ => pathLen
     exact ((measurable_pi_apply 0).dist (measurable_pi_apply 1)).add
       ((meas_pathLength (k + 1)).comp (Measurable.of_eval fun i => measurable_pi_apply i.succ))
 
+/-- The events that some route exists, and that some route shorter than `b` exists. -/
+theorem measurableSet_route (h : RandomPoints ω) {E : Set ℂ → ℂ → ℂ → Prop}
+    (hE : IsNetworkRule E) (y z : ℂ) :
+    (∀ b : ℝ, MeasurableSet {a | ∃ l,
+        Connects E (ω a) (nearest (ω a) y) (nearest (ω a) z) l ∧ pathLength l < b}) ∧
+      MeasurableSet {a | ∃ l, Connects E (ω a) (nearest (ω a) y) (nearest (ω a) z) l} := by
+  classical
+  have hF : (∅ : Set ℂ).Finite := finite_empty
+  -- the events that some route of `k + 1` points exists, shorter than `b`
+  have ev : ∀ (k : ℕ) (B : Set (Fin (k + 1) → ℂ)), MeasurableSet B →
+      MeasurableSet {a | ∃ x : Fin (k + 1) → ℂ, (∀ i, x i ∈ ω a) ∧
+        Connects E (ω a) (nearest (ω a) y) (nearest (ω a) z) (List.ofFn x) ∧ x ∈ B} := by
+    intro k B hB
+    have near : ∀ (i : Fin (k + 1)) (c : ℂ), MeasurableSet {q : Ω × (Fin (k + 1) → ℂ) |
+        ∀ w ∈ ω q.1 ∪ ∅, dist c (q.2 i) ≤ dist c w} := by
+      intro i c
+      refine h.meas_forallV hF (f := fun q : Ω × (Fin (k + 1) → ℂ) => q.1) measurable_fst
+        (G := {z | dist c (z.1.2 i) ≤ dist c z.2}) (measurableSet_le ?_ ?_)
+      · exact measurable_const.dist
+          ((measurable_pi_apply i).comp (measurable_snd.comp measurable_fst))
+      · exact measurable_const.dist measurable_snd
+    set G : Set (Ω × (Fin (k + 1) → ℂ)) :=
+      (⋂ i : Fin k, {q | E (ω q.1 ∪ ∅) (q.2 i.castSucc) (q.2 i.succ)}) ∩
+      {q | ∀ w ∈ ω q.1 ∪ ∅, dist y (q.2 0) ≤ dist y w} ∩
+      {q | ∀ w ∈ ω q.1 ∪ ∅, dist z (q.2 (Fin.last k)) ≤ dist z w} ∩ (Prod.snd ⁻¹' B) with hG
+    have hGm : MeasurableSet G := by
+      refine (((MeasurableSet.iInter fun i => ?_).inter (near 0 y)).inter
+        (near (Fin.last k) z)).inter (hB.preimage measurable_snd)
+      exact meas_adj h hF hE (f := fun q : Ω × (Fin (k + 1) → ℂ) => q.1) measurable_fst
+        ((measurable_pi_apply _).comp measurable_snd)
+        ((measurable_pi_apply _).comp measurable_snd)
+    have := h.meas_tuple hF (k + 1) (f := fun a : Ω => a) measurable_id hGm
+    have e : {a | ∃ x : Fin (k + 1) → ℂ, (∀ i, x i ∈ ω a) ∧
+        Connects E (ω a) (nearest (ω a) y) (nearest (ω a) z) (List.ofFn x) ∧ x ∈ B}
+        = {a | ∃ x : Fin (k + 1) → ℂ, (∀ i, x i ∈ ω a ∪ ∅) ∧ (a, x) ∈ G} := by
+      ext a
+      refine exists_congr fun x => ?_
+      rw [union_empty]
+      refine and_congr_right fun hx => ?_
+      have chain : (List.ofFn x).IsChain (E (ω a)) ↔
+          ∀ i : Fin k, E (ω a) (x i.castSucc) (x i.succ) := by
+        rw [List.isChain_iff_getElem]
+        simp only [List.length_ofFn, List.getElem_ofFn]
+        constructor
+        · exact fun hc i => hc i.1 (by omega)
+        · exact fun hc i hi => hc ⟨i, by omega⟩
+      have hhead : (List.ofFn x).head? = some (x 0) := by rw [List.ofFn_succ]; rfl
+      have hlast : (List.ofFn x).getLast? = some (x (Fin.last k)) := by
+        rw [List.getLast?_eq_some_getLast (by simp), List.getLast_ofFn]
+        rfl
+      simp only [hG, mem_inter_iff, mem_iInter, mem_setOf_eq, mem_preimage, union_empty]
+      constructor
+      · rintro ⟨⟨-, hc, ⟨s, hs, hsh⟩, ⟨t, ht, htl⟩⟩, hxB⟩
+        rw [hhead] at hsh
+        rw [hlast] at htl
+        cases hsh
+        cases htl
+        exact ⟨⟨⟨chain.1 hc, hs.2⟩, ht.2⟩, hxB⟩
+      · rintro ⟨⟨⟨hc, hs⟩, ht⟩, hxB⟩
+        refine ⟨⟨fun v hv => ?_, chain.2 hc, ⟨x 0, ⟨hx 0, hs⟩, hhead⟩,
+          ⟨x (Fin.last k), ⟨hx _, ht⟩, hlast⟩⟩, hxB⟩
+        obtain ⟨i, rfl⟩ := List.mem_ofFn.1 hv
+        exact hx i
+    rw [e]
+    exact this
+  -- every route is a tuple
+  have tup : ∀ (a : Ω) (l : List ℂ), Connects E (ω a) (nearest (ω a) y) (nearest (ω a) z) l →
+      ∃ (k : ℕ) (x : Fin (k + 1) → ℂ), l = List.ofFn x ∧ ∀ i, x i ∈ ω a := by
+    intro a l hl
+    obtain ⟨s, -, hs⟩ := hl.head
+    have hlen : l.length ≠ 0 := by
+      intro h0
+      rw [List.length_eq_zero_iff] at h0
+      simp [h0] at hs
+    obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hlen
+    refine ⟨k, fun i => l[i.1]'(by omega), ?_, fun i => hl.mem _ (List.getElem_mem _)⟩
+    refine List.ext_getElem (by simp [hk]) fun i h1 h2 => ?_
+    exact (List.getElem_ofFn h2).symm
+  set R : ℝ → Set Ω := fun b => ⋃ k : ℕ, {a | ∃ x : Fin (k + 1) → ℂ, (∀ i, x i ∈ ω a) ∧
+    Connects E (ω a) (nearest (ω a) y) (nearest (ω a) z) (List.ofFn x) ∧
+      x ∈ {x | pathLength (List.ofFn x) < b}} with hR
+  set N : Set Ω := (⋃ k : ℕ, {a | ∃ x : Fin (k + 1) → ℂ, (∀ i, x i ∈ ω a) ∧
+    Connects E (ω a) (nearest (ω a) y) (nearest (ω a) z) (List.ofFn x) ∧
+      x ∈ (univ : Set (Fin (k + 1) → ℂ))})ᶜ with hN
+  have hRm : ∀ b, MeasurableSet (R b) := fun b => MeasurableSet.iUnion fun k =>
+    ev k _ (measurableSet_lt (meas_pathLength (k + 1)) measurable_const)
+  have hNm : MeasurableSet N := (MeasurableSet.iUnion fun k => ev k _ MeasurableSet.univ).compl
+  have eR : ∀ b, {a | ∃ l, Connects E (ω a) (nearest (ω a) y) (nearest (ω a) z) l ∧
+      pathLength l < b} = R b := by
+    intro b
+    ext a
+    constructor
+    · rintro ⟨l, hl, hlt⟩
+      obtain ⟨k, x, rfl, hx⟩ := tup a l hl
+      exact mem_iUnion.2 ⟨k, x, hx, hl, hlt⟩
+    · intro ha
+      obtain ⟨k, x, -, hc, hlt⟩ := mem_iUnion.1 ha
+      exact ⟨_, hc, hlt⟩
+  have eN : {a | ∃ l, Connects E (ω a) (nearest (ω a) y) (nearest (ω a) z) l} = Nᶜ := by
+    ext a
+    rw [hN, compl_compl]
+    constructor
+    · rintro ⟨l, hl⟩
+      obtain ⟨k, x, rfl, hx⟩ := tup a l hl
+      exact mem_iUnion.2 ⟨k, x, hx, hl, mem_univ _⟩
+    · intro ha
+      obtain ⟨k, x, -, hc, -⟩ := mem_iUnion.1 ha
+      exact ⟨_, hc⟩
+  exact ⟨fun b => eR b ▸ hRm b, eN ▸ hNm.compl⟩
+
 /-- **The length of a shortest route between the points nearest to two places is a random
 variable.** -/
 theorem measurable_routeDist (h : RandomPoints ω) {E : Set ℂ → ℂ → ℂ → Prop}

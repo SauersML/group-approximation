@@ -167,7 +167,7 @@ lemma exists_first [IsProbabilityMeasure P] {Q : ℕ → Ω → Prop} {B c : ℝ
   · filter_upwards [hex] with a ⟨n, hn⟩
     have h1 := Nat.find_spec (hex' a)
     rcases h1 with h1 | h1
-    · exact by_contra fun hq => h1 (subset_toMeasurable P _ hq)
+    · exact by_contra fun hq => h1 (subset_toMeasurable P {b | ¬ Q (Nat.find (hex' a)) b} hq)
     · exact absurd (h1 n) hn
   · refine (measure_mono fun a (ha : n < Nat.find (hex' a)) => ?_).trans (hbP n)
     have := Nat.find_min (hex' a) ha
@@ -276,7 +276,8 @@ theorem exists_err : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
       have e : c * (2 / c * log (2 * ρ + 4)) = 2 * log (2 * ρ + 4) := by field_simp
       linarith
     have e : (2 * ρ + 4) ^ 2 = exp (2 * log (2 * ρ + 4)) := by
-      rw [two_mul, exp_add, exp_log h4, pow_two]
+      rw [show 2 * log (2 * ρ + 4) = log (2 * ρ + 4) + log (2 * ρ + 4) from two_mul _, exp_add,
+        exp_log h4, pow_two]
     rw [e, ← exp_add, exp_le_one_iff]
     linarith
   obtain ⟨N, hNm, hNQ, hNt⟩ := exists_first (P := P)
