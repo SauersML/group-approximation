@@ -20,6 +20,7 @@ set_option autoImplicit false
 @[expose] public section
 
 open Equiv Finset
+open scoped ContDiff
 
 namespace RankOneMERigidity.Lib.Forms
 
@@ -28,6 +29,44 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {k : ℕ}
 /-- Complex valued `k`-forms. -/
 abbrev Form (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] (k : ℕ) : Type _ :=
   E [⋀^Fin k]→L[ℝ] ℂ
+
+/-- Forms on a finite dimensional space are a finite dimensional space. -/
+noncomputable def evalBasis [FiniteDimensional ℝ E] (k : ℕ) :
+    Form E k →L[ℝ] ((Fin k → Fin (Module.finrank ℝ E)) → ℂ) :=
+  ContinuousLinearMap.pi fun σ => ContinuousAlternatingMap.apply ℝ E ℂ
+    fun i => Module.finBasis ℝ E (σ i)
+
+theorem evalBasis_injective [FiniteDimensional ℝ E] :
+    Function.Injective (evalBasis (E := E) k) := by
+  intro A C h
+  refine ContinuousAlternatingMap.toAlternatingMap_injective ?_
+  exact (Module.finBasis ℝ E).ext_alternating fun σ _ => congrFun h σ
+
+theorem coe_le_infty (j : ℕ∞) : (j : WithTop ℕ∞) ≤ ∞ := WithTop.coe_le_coe.2 le_top
+
+/-- Pullback of a form by a linear map is smooth in the pair. -/
+theorem contDiff_compForm [FiniteDimensional ℝ E] {n : WithTop ℕ∞} :
+    ContDiff ℝ n fun p : Form E k × (E →L[ℝ] E) => p.1.compContinuousLinearMap p.2 := by
+  obtain ⟨S, hS⟩ := (evalBasis (E := E) k).toLinearMap.exists_leftInverse_of_injective
+    (LinearMap.ker_eq_bot.2 evalBasis_injective)
+  have h1 : ContDiff ℝ n fun p : Form E k × (E →L[ℝ] E) =>
+      evalBasis k (p.1.compContinuousLinearMap p.2) := by
+    refine contDiff_pi.2 fun σ => ?_
+    set L : Form E k × (E →L[ℝ] E) →L[ℝ] Form E k × (Fin k → E) :=
+      (ContinuousLinearMap.fst ℝ (Form E k) (E →L[ℝ] E)).prod (ContinuousLinearMap.pi fun i =>
+        (ContinuousLinearMap.apply ℝ E (Module.finBasis ℝ E (σ i))).comp
+          (ContinuousLinearMap.snd ℝ (Form E k) (E →L[ℝ] E))) with hL
+    have h2 : ContDiff ℝ n fun q : Form E k × (Fin k → E) => q.1 q.2 :=
+      contDiff_iff_contDiffAt.2 fun q =>
+        (ContinuousAlternatingMap.cpolynomialAt_apply (𝕜 := ℝ) (f := q)).analyticAt.contDiffAt
+    exact h2.comp L.contDiff
+  have h3 := (LinearMap.toContinuousLinearMap S).contDiff.comp h1
+  have h4 : (LinearMap.toContinuousLinearMap S ∘ fun p : Form E k × (E →L[ℝ] E) =>
+      evalBasis k (p.1.compContinuousLinearMap p.2)) =
+      fun p => p.1.compContinuousLinearMap p.2 := by
+    funext p
+    exact DFunLike.congr_fun hS (p.1.compContinuousLinearMap p.2)
+  rwa [h4] at h3
 
 /-- The pairing `∑ σ, sign σ * A (first half) * B (second half)`. -/
 noncomputable def pair (e : Module.Basis (Fin (k + k)) ℝ E) (A B : Form E k) : ℂ :=
