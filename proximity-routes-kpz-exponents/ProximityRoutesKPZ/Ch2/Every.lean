@@ -25,30 +25,35 @@ namespace Ch2
 
 universe u
 
-/-- **Every exponent.** For lengths comparable to `L`, the deviation of the cost of a segment from
+/-- **Every exponent.** For lengths comparable to `L` (between `κ L` and `M L`), the deviation of the cost of a segment from
 its length has exponential moments of all orders on the scale `Q_l`. -/
 theorem exists_every (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) (α : ℝ) (hα : 0 < α)
     (hα3 : α ≤ 1 / 3) (μ : ℝ) (hμ : 1 ≤ μ) :
-    ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∀ lam κ : ℝ, 0 ≤ lam → 0 < κ → ∃ C η L0 : ℝ, 0 < C ∧ 0 < η ∧ 1 ≤ L0 ∧
+    ∀ lam κ M : ℝ, 0 ≤ lam → 0 < κ → 0 ≤ M → ∃ C η L0 : ℝ, 0 < C ∧ 0 < η ∧ 1 ≤ L0 ∧
       ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
         (ω : Ω → Set ℂ), IsPoissonProcess P ω → ∀ L A : ℝ, Setting E μ P ω α L A → L0 ≤ L →
-          A ≤ η * L → ∀ (x e : ℂ), ‖e‖ = 1 → ∀ l : ℝ, κ * L ≤ l → l ≤ c * L →
+          A ≤ η * L → ∀ (x e : ℂ), ‖e‖ = 1 → ∀ l : ℝ, κ * L ≤ l → l ≤ M * L →
             ∫⁻ a, ENNReal.ofReal (exp (lam * |cst E μ (ω a) x (x + e * (l : ℂ)) - l|
               / Qs α L A l)) ∂P ≤ ENNReal.ofReal C := by
   obtain ⟨θ1, C1, B, hθ1, hC1, hB, hlow⟩ := exists_lower.{u} E hE α hα hα3 μ hμ
   obtain ⟨θ2, C2, hθ2, hC2, hup⟩ := exists_upper.{u} E hE α hα hα3
   have hB0 : 0 < B := one_pos.trans_le hB
-  refine ⟨1 / B, by positivity, (div_le_one hB0).2 hB, fun lam κ hlam hκ => ?_⟩
+  intro lam κ M hlam hκ hM
   set θ : ℝ := min θ1 θ2 with hθ
   have hθ0 : 0 < θ := lt_min hθ1 hθ2
-  set k : ℕ := ⌈(lam / θ) ^ α⁻¹⌉₊ + 1 with hk
+  set k : ℕ := ⌈(lam / θ) ^ α⁻¹⌉₊ + ⌈B * M⌉₊ + 1 with hk
   have hk1 : 1 ≤ k := Nat.succ_le_succ (Nat.zero_le _)
   have hk0 : (0 : ℝ) < k := by exact_mod_cast hk1
   have hk1' : (1 : ℝ) ≤ k := by exact_mod_cast hk1
+  have hkBM : B * M ≤ k := by
+    refine (Nat.le_ceil _).trans ?_
+    rw [hk]; push_cast
+    linarith [Nat.cast_nonneg (α := ℝ) ⌈(lam / θ) ^ α⁻¹⌉₊]
   have hka : lam ≤ θ * (k : ℝ) ^ α := by
     have h1 : (lam / θ) ^ α⁻¹ ≤ k := by
       refine (Nat.le_ceil _).trans ?_
-      rw [hk]; push_cast; linarith
+      rw [hk]; push_cast
+      linarith [Nat.cast_nonneg (α := ℝ) ⌈B * M⌉₊]
     have h2 := rpow_le_rpow (rpow_nonneg (div_nonneg hlam hθ0.le) _) h1 hα.le
     rw [rpow_inv_rpow (div_nonneg hlam hθ0.le) hα.ne', div_le_iff₀ hθ0] at h2
     linarith
@@ -89,11 +94,11 @@ theorem exists_every (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     have e2 : t ^ α * (η * L) = t ^ α * σ ^ (1 - α) * L / 1000000 := by rw [hη]; ring
     linarith
   have hsL : B * s ≤ L := by
-    have h1 : s ≤ l := by
-      rw [← hks]
-      exact le_mul_of_one_le_left hs0.le hk1'
-    have h2 := mul_le_mul_of_nonneg_left (h1.trans hl2) hB0.le
-    have e1 : B * (1 / B * L) = L := by field_simp
+    have h1 : B * l ≤ k * L := by
+      have h2 := mul_le_mul_of_nonneg_left hl2 hB0.le
+      have h3 := mul_le_mul_of_nonneg_right hkBM hL0.le
+      linarith
+    rw [hs, ← mul_div_assoc, div_le_iff₀ hk0]
     linarith
   have hsL' : s ≤ L := (le_mul_of_one_le_left hs0.le hB).trans hsL
   have hks' : (k : ℝ) ≤ s ^ (α / 2) := by
