@@ -42,8 +42,8 @@ variable {c : Cover Γ E} (F : Frame c)
 noncomputable def nz (b : Graded E) (n : ℕ) (y : E) : E [⋀^Fin n]→L[ℝ] ℂ :=
   (b n y).compContinuousLinearMap ((F.L y).symm : E →L[ℝ] E)
 
-theorem norm_comp_le_one {n : ℕ} (ω : E [⋀^Fin n]→L[ℝ] ℂ) {A : E →L[ℝ] E} (h : ‖A‖ ≤ 1) :
-    ‖ω.compContinuousLinearMap A‖ ≤ ‖ω‖ :=
+theorem norm_comp_le_one {n : ℕ} (om : E [⋀^Fin n]→L[ℝ] ℂ) {A : E →L[ℝ] E} (h : ‖A‖ ≤ 1) :
+    ‖om.compContinuousLinearMap A‖ ≤ ‖om‖ :=
   (norm_compContinuousLinearMap_le _ _).trans
     (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) h))
 
@@ -332,15 +332,15 @@ theorem exists_integrals_bound (k : ℕ) (s : Finset (Fin (k + 2) → Γ)) :
   have h1 := h a ha g M hM0 (fun w hw => by rw [hn]; exact hM w hw) (Fin.tail x)
     (mem_image_of_mem _ hx) (x 0 • (0 : E)) ⟨x, hx, rfl⟩
   refine le_trans ?_ h1
-  set ω := F.nz (c.cones a (k + 1) fun i => g * Fin.tail x i) 0 (g • x 0 • (0 : E)) with hω
-  have e : c.integrals a (k + 1) (fun i => g * x i) = ω 0 := by
+  set om := F.nz (c.cones a (k + 1) fun i => g * Fin.tail x i) 0 (g • x 0 • (0 : E)) with hω
+  have e : c.integrals a (k + 1) (fun i => g * x i) = om 0 := by
     unfold Cover.integrals
     rw [mul_smul]
     change _ = (c.cones a (k + 1) fun i => g * Fin.tail x i) 0 (g • x 0 • (0 : E)) _
     congr 1
     exact Subsingleton.elim _ _
   rw [e]
-  exact (ω.le_opNorm 0).trans_eq (by rw [Fin.prod_univ_zero, mul_one])
+  exact (om.le_opNorm 0).trans_eq (by rw [Fin.prod_univ_zero, mul_one])
 
 /-- **The Whitney form** of a cochain on a translate is bounded by the values near it. -/
 theorem exists_whit_bound (m : ℕ) {D : Set E} (hA : IsCompact (Metric.cthickening 1 D)) :

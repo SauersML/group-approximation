@@ -62,7 +62,7 @@ theorem norm_cone0_le {q : ℕ} {a : Field E (q + 1)} {z : E} {M : ℝ}
 theorem norm_pullF_le {n : ℕ} (g : E → E) (a : Field E n) (z : E) :
     ‖pullF g a z‖ ≤ ‖a (g z)‖ * ‖fderiv ℝ g z‖ ^ n := by
   refine (norm_compContinuousLinearMap_le _ _).trans ?_
-  rfl
+  rw [Fintype.card_fin]
 
 theorem exists_bound_fderiv {g : E → E} (hg : ContDiff ℝ ∞ g) {A : Set E} (hA : IsCompact A) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ z ∈ A, ‖fderiv ℝ g z‖ ≤ C := by
@@ -113,21 +113,21 @@ theorem tame_P (l : List ι) : Tame l.length (P g l) := by
     exact h
 
 theorem norm_alternatizeUncurryFin_smulRight_le {n : ℕ} (f : E →L[ℝ] ℝ)
-    (ω : E [⋀^Fin n]→L[ℝ] ℂ) :
-    ‖alternatizeUncurryFin (f.smulRight ω)‖ ≤ (n + 1) * (‖f‖ * ‖ω‖) := by
+    (b : E [⋀^Fin n]→L[ℝ] ℂ) :
+    ‖alternatizeUncurryFin (f.smulRight b)‖ ≤ (n + 1) * (‖f‖ * ‖b‖) := by
   refine opNorm_le_bound _ (by positivity) fun v => ?_
   rw [alternatizeUncurryFin_apply]
-  have h : ∀ i : Fin (n + 1), ‖(-1 : ℤ) ^ (i : ℕ) • (f.smulRight ω) (v i) (i.removeNth v)‖ ≤
-      ‖f‖ * ‖ω‖ * ∏ j, ‖v j‖ := by
+  have h : ∀ i : Fin (n + 1), ‖(-1 : ℤ) ^ (i : ℕ) • (f.smulRight b) (v i) (i.removeNth v)‖ ≤
+      ‖f‖ * ‖b‖ * ∏ j, ‖v j‖ := by
     intro i
-    have hs : ‖(-1 : ℤ) ^ (i : ℕ) • (f.smulRight ω) (v i) (i.removeNth v)‖ =
-        ‖(f.smulRight ω) (v i) (i.removeNth v)‖ := by
+    have hs : ‖(-1 : ℤ) ^ (i : ℕ) • (f.smulRight b) (v i) (i.removeNth v)‖ =
+        ‖(f.smulRight b) (v i) (i.removeNth v)‖ := by
       rcases neg_one_pow_eq_or ℤ (i : ℕ) with h | h <;> rw [h] <;> simp
     rw [hs]
-    change ‖f (v i) • ω (i.removeNth v)‖ ≤ _
+    change ‖f (v i) • b (i.removeNth v)‖ ≤ _
     rw [norm_smul, Fin.prod_univ_succAbove (fun j => ‖v j‖) i]
-    refine (mul_le_mul (f.le_opNorm _) (ω.le_opNorm _) (norm_nonneg _) (by positivity)).trans_eq ?_
-    change ‖f‖ * ‖v i‖ * (‖ω‖ * ∏ j, ‖v (i.succAbove j)‖) = _
+    refine (mul_le_mul (f.le_opNorm _) (b.le_opNorm _) (norm_nonneg _) (by positivity)).trans_eq ?_
+    change ‖f‖ * ‖v i‖ * (‖b‖ * ∏ j, ‖v (i.succAbove j)‖) = _
     ring
   refine (norm_sum_le _ _).trans ((sum_le_sum fun i _ => h i).trans_eq ?_)
   rw [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
@@ -187,6 +187,7 @@ theorem EW_eq_zero_of_mem (l : List ι) (b : Graded E) (z : E) {i : ι} (hi : i 
         filter_upwards [ih hi n] with w hw
         refine base _ (n + 1) w fun m hm => ?_
         obtain rfl : m = n := by omega
+        change (fderiv ℝ (φ j) w).smulRight (EW φ l b m w) = 0
         rw [hw]
         ext u v
         simp
