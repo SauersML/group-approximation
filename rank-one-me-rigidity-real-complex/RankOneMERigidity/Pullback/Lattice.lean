@@ -61,7 +61,10 @@ instance sideComm {Γ : Type} [Group Γ] {Ω : Type*} [MulAction (Γ × Γ) Ω] 
   refine ⟨fun g h om => ?_⟩
   rw [side_smul_def, side_smul_def, side_smul_def, side_smul_def, ← mul_smul, ← mul_smul]
   congr 1
-  cases i <;> refine Prod.ext ?_ ?_ <;> simp [inSide]
+  cases i <;> refine Prod.ext ?_ ?_ <;>
+    first
+      | exact (one_mul _).trans (mul_one _).symm
+      | exact (mul_one _).trans (one_mul _).symm
 
 /-- A cover, seen by `Side Γ i`. -/
 def sideCover {Γ : Type} [Group Γ] {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -395,7 +398,8 @@ def family : Family (G := Side S.Γ S.i) (H := Side S.Γ (!S.i)) (E := V K n) (�
         rw [← e]
         exact Dim.vmap_spec (S.good_dim hω) h
       · simp only [Set.mem_setOf_eq, v, if_neg hω, Set.mem_union, Set.mem_inter_iff, hω,
-          false_and, false_or, Set.mem_compl_iff, not_false_eq_true, true_and]
+          false_and, false_or, Set.mem_compl_iff, not_false_eq_true, true_and, if_false]
+        exact Iff.rfl
     rw [e]
     refine (S.measurableSet_good.inter ?_).union
       (S.measurableSet_good.compl.inter (MeasurableSet.const _))
@@ -420,13 +424,13 @@ def family : Family (G := Side S.Γ S.i) (H := Side S.Γ (!S.i)) (E := V K n) (�
   f_meas := S.F_meas'
   f_g g om hω z := by
     have h := S.eq0_good hω (inSide S.i g) (g⁻¹ • z)
-    rw [side_inSide, side_not_inSide, one_smul] at h
+    erw [side_inSide, side_not_inSide, one_smul] at h
     change S.F ((inSide S.i g : S.Γ × S.Γ) • om) z = S.F om (g⁻¹ • z)
     rw [← h]
     exact congrArg _ (smul_inv_smul (show S.Γ from g) z).symm
   f_h t om hω z := by
     have h := S.eq0_good hω (inSide (!S.i) t) z
-    rw [side_inSide_not, side_not_inSide_not, one_smul] at h
+    erw [side_inSide_not, side_not_inSide_not, one_smul] at h
     exact h
 
 /-! ### The Rips complex -/
@@ -555,7 +559,7 @@ theorem pulled_eq (om : Ω) (z : L2 (Tup (nerve S.c₂) (S.k + 2))) (x : Tup S.R
       simp
     change tmap S.c₁ S.c₂ (S.F om) (S.k + 1) a x.1 = _
     conv_lhs => rw [e]
-    rw [hadd, tmap_cmul S.c₁ S.c₂ hf, h1, h2, mul_sum, ← sum_add_distrib]
+    rw [hadd, tmap_cmul S.c₁ S.c₂ hf, h1, h2, Finset.mul_sum, ← sum_add_distrib]
     refine sum_congr rfl fun w _ => ?_
     rw [← hT] at *
     rw [hreal]
