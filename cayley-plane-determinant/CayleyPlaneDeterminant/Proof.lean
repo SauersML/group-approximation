@@ -186,7 +186,7 @@ theorem det_le_det_mix (H : Tangent →L[ℝ] Tangent)
     conv_lhs => rw [← e.sum_repr' x]
     rw [map_sum, sum_apply]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [map_smul, hHe, ContinuousLinearMap.smul_apply, outer_apply, smul_comm]
+    rw [map_smul, hHe, smul_apply, outer_apply, smul_comm]
   have hid : ∑ i, outer (e i) = 1 := by
     apply ContinuousLinearMap.ext
     intro x
@@ -201,7 +201,7 @@ theorem det_le_det_mix (H : Tangent →L[ℝ] Tangent)
     rw [hmix, sum_apply, sum_apply, sum_inner,
       inner_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply, inner_smul_left,
+    rw [smul_apply, smul_apply, inner_smul_left,
       inner_smul_right, mix_outer_symm _ _ _ (hen i), conj_trivial]
   set f := hs'.eigenvectorBasis hn with hf
   set m := hs'.eigenvalues hn with hm
@@ -215,7 +215,7 @@ theorem det_le_det_mix (H : Tangent →L[ℝ] Tangent)
       rw [hMf, inner_smul_right, real_inner_self_eq_norm_sq, hfn, one_pow, mul_one]
     rw [← h, hmix, sum_apply, inner_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [ContinuousLinearMap.smul_apply, inner_smul_right, mul_comm]
+    rw [smul_apply, inner_smul_right, mul_comm]
   have hcol : ∀ j, ∑ i, M i j = 1 := fun j => by
     have h : mix (∑ i, outer (e i)) = ∑ i, mix (outer (e i)) := map_sum _ _ _
     rw [hid, mix_one] at h

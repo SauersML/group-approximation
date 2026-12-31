@@ -221,9 +221,7 @@ theorem starProjection_cayleyLine (u : Tangent) (hu : ‖u‖ = 1) :
         have hnorm : ‖α⁻¹ • n‖ ^ 2 = α⁻¹ * ‖b‖ ^ 2 := by
           rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, hnn]
           field_simp
-        rw [mul_sub_left, conj_smul, mul_smul_right x.snd, mul_smul_right (mul c (α⁻¹ • n)),
-          ← conj_smul α⁻¹ n, conj_smul α⁻¹ n, ← mul_smul_right (mul c (α⁻¹ • n)),
-          ← conj_smul, mul_mul_conj, hnorm]
+        rw [mul_sub_left, mul_mul_conj, conj_smul, mul_smul_right, hnorm]
         have hb : ‖b‖ ^ 2 = 1 - α := by linarith
         have hx : mul x.snd (conj n) = c - α • x.fst := by rw [hc]; abel
         rw [hx, hb, smul_sub, smul_smul, inv_mul_cancel₀ hα, one_smul, mul_sub, mul_one,
