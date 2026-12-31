@@ -141,44 +141,40 @@ theorem sum_exp_relBig_le {c : ℝ} (hc : 10 ≤ c) {N : Cell 2 → ℕ} {B : �
     (U : Finset (Cell 2)) (hU : ∀ R ∈ 𝓡, ∀ p ∈ relBig N₀ R N, p.1 ∈ U) :
     ∑ R ∈ 𝓡, Real.exp (-(c / 2) * R.card) * (relBig N₀ R N).ncard ≤
       2 * Real.exp (-(c / 2)) * 25 * ∑ u ∈ U, (N u : ℝ) := by
-  set D : Cell 2 → Finset (Cell 2) := fun u ↦
-    (Groups.cube u (2 * Nat.sqrt (N u) + 1)).filter fun w ↦
-      N₀ < N u ∧ (Groups.gap u w : ℝ) ≤ 2 * Real.sqrt (N u) with hD
-  have mem : ∀ R : Finset (Cell 2), ∀ p, p ∈ relBig N₀ R N → p.2 ∈ D p.1 := by
-    rintro R p ⟨-, hN, hg⟩
-    refine mem_filter.2 ⟨Groups.mem_cube.2 ?_, hN, hg⟩
-    have h₁ : Real.sqrt (N p.1) < Nat.sqrt (N p.1) + 1 := Real.real_sqrt_lt_nat_sqrt_succ
-    have h₂ : (Groups.gap p.1 p.2 : ℝ) < ((2 * Nat.sqrt (N p.1) + 2 : ℕ) : ℝ) := by
+  obtain ⟨D, hD⟩ : ∃ D : Cell 2 → Finset (Cell 2), ∀ u w, w ∈ D u ↔
+      w ∈ Groups.cube u (2 * Nat.sqrt (N u) + 1) ∧ N₀ < N u ∧
+        (Groups.gap u w : ℝ) ≤ 2 * Real.sqrt (N u) :=
+    ⟨fun u ↦ (Groups.cube u (2 * Nat.sqrt (N u) + 1)).filter fun w ↦
+      N₀ < N u ∧ (Groups.gap u w : ℝ) ≤ 2 * Real.sqrt (N u), fun _ _ ↦ mem_filter⟩
+  have mem : ∀ (u w : Cell 2), N₀ < N u → (Groups.gap u w : ℝ) ≤ 2 * Real.sqrt (N u) →
+      w ∈ D u := by
+    intro u w hN hg
+    refine (hD u w).2 ⟨Groups.mem_cube.2 ?_, hN, hg⟩
+    have h₁ : Real.sqrt (N u) < Nat.sqrt (N u) + 1 := Real.real_sqrt_lt_nat_sqrt_succ
+    have h₂ : (Groups.gap u w : ℝ) < ((2 * Nat.sqrt (N u) + 2 : ℕ) : ℝ) := by
       push_cast
       linarith
-    have h₃ : Groups.gap p.1 p.2 < 2 * Nat.sqrt (N p.1) + 2 := by exact_mod_cast h₂
+    have h₃ : Groups.gap u w < 2 * Nat.sqrt (N u) + 2 := by exact_mod_cast h₂
     omega
   have e : ∀ R ∈ 𝓡, Real.exp (-(c / 2) * R.card) * (relBig N₀ R N).ncard =
       ∑ u ∈ U, ∑ w ∈ D u, if w ∈ R then Real.exp (-(c / 2) * R.card) else 0 := by
     intro R hR
-    have h₁ : relBig N₀ R N = ↑((U.sigma fun u ↦ (D u).filter fun w ↦ w ∈ R).image
-        fun p ↦ (p.1, p.2)) := by
-      ext ⟨u, w⟩
-      rw [coe_image]
+    have h₁ : relBig N₀ R N = ↑((U ×ˢ R).filter fun p ↦ p.2 ∈ D p.1) := by
+      ext p
+      rw [coe_filter]
       constructor
       · intro h
-        exact ⟨⟨u, w⟩, mem_coe.2 (mem_sigma.2 ⟨hU R hR _ h,
-          mem_filter.2 ⟨mem R _ h, h.1⟩⟩), rfl⟩
-      · rintro ⟨⟨u', w'⟩, hp, he⟩
-        obtain ⟨-, hw⟩ := mem_sigma.1 (mem_coe.1 hp)
-        obtain ⟨hw, hwR⟩ := mem_filter.1 hw
-        obtain ⟨-, hN, hg⟩ := mem_filter.1 hw
-        simp only [Prod.mk.injEq] at he
-        obtain ⟨rfl, rfl⟩ := he
-        exact ⟨hwR, hN, hg⟩
-    have inj : Set.InjOn (fun p : Σ _ : Cell 2, Cell 2 ↦ (p.1, p.2))
-        ↑(U.sigma fun u ↦ (D u).filter fun w ↦ w ∈ R) := by
-      rintro ⟨u, w⟩ _ ⟨u', w'⟩ _ he
-      simp only [Prod.mk.injEq] at he
-      obtain ⟨rfl, rfl⟩ := he
-      rfl
-    conv_lhs => rw [h₁, Set.ncard_coe_finset, card_image_of_injOn inj, card_sigma]
-    rw [Nat.cast_sum, mul_sum]
+        exact ⟨mem_product.2 ⟨hU R hR _ h, h.1⟩, mem _ _ h.2.1 h.2.2⟩
+      · rintro ⟨hp, hw⟩
+        have h := (hD _ _).1 hw
+        exact ⟨(mem_product.1 hp).2, h.2.1, h.2.2⟩
+    have h₂ : (relBig N₀ R N).ncard = ∑ u ∈ U, ((D u).filter fun w ↦ w ∈ R).card := by
+      rw [h₁, Set.ncard_coe_finset, card_filter, sum_product]
+      refine sum_congr rfl fun u _ ↦ ?_
+      rw [← card_filter]
+      refine congrArg Finset.card (Finset.ext fun w ↦ ?_)
+      rw [mem_filter, mem_filter, and_comm]
+    rw [h₂, Nat.cast_sum, mul_sum]
     refine sum_congr rfl fun u _ ↦ ?_
     rw [← sum_filter, sum_const, nsmul_eq_mul, mul_comm]
   rw [sum_congr rfl e, sum_comm, mul_sum]
@@ -188,7 +184,7 @@ theorem sum_exp_relBig_le {c : ℝ} (hc : 10 ≤ c) {N : Cell 2 → ℕ} {B : �
     simp only [sum_empty, sum_const_zero]
     positivity
   have N1 : 1 ≤ N u := by
-    have := (mem_filter.1 hw₀).2.1
+    have := ((hD u w₀).1 hw₀).2.1
     omega
   rw [sum_comm]
   have one : ∀ w ∈ D u, (∑ R ∈ 𝓡, if w ∈ R then Real.exp (-(c / 2) * R.card) else 0) ≤
@@ -202,7 +198,7 @@ theorem sum_exp_relBig_le {c : ℝ} (hc : 10 ≤ c) {N : Cell 2 → ℕ} {B : �
   refine (sum_le_sum one).trans ?_
   rw [sum_const, nsmul_eq_mul]
   have card : (D u).card ≤ 25 * N u := by
-    refine (card_filter_le _ _).trans ?_
+    refine (card_le_card fun w hw ↦ ((hD u w).1 hw).1).trans ?_
     rw [Groups.card_cube]
     have h₁ := Nat.sqrt_le' (N u)
     have h₂ : 1 ≤ Nat.sqrt (N u) := Nat.le_sqrt.2 (by omega)
