@@ -58,6 +58,10 @@ theorem norm_sub_smul_alt (a b : E [⋀^Fin j]→L[ℝ] ℂ) {κ : ℝ} (h : |κ
     ‖a - κ • b‖ ≤ ‖a‖ + ‖b‖ :=
   (norm_sub_le _ _).trans_eq (by rw [norm_smul, Real.norm_eq_abs, h, one_mul])
 
+theorem nnnorm_neg_smul_alt (a : E [⋀^Fin j]→L[ℝ] ℂ) {κ : ℝ} (h : |κ| = 1) :
+    ‖-(κ • a)‖₊ = ‖a‖₊ := by
+  rw [← NNReal.coe_inj, coe_nnnorm, coe_nnnorm, norm_neg, norm_smul, Real.norm_eq_abs, h, one_mul]
+
 theorem norm_cut_alt (B W Z : E [⋀^Fin j]→L[ℝ] ℂ) {hn c H1 H2 β κ : ℝ} (b0 : 0 ≤ β)
     (b1 : β ≤ 1) (κ1 : |κ| = 1) (c0 : 0 ≤ c) (hZ : ‖Z‖ ≤ c * hn) (hh : hn ≤ H1 + H2) :
     ‖(1 - β) • B - (β * κ) • W - Z‖ ≤ ‖B‖ + ‖W‖ + c * H1 + c * H2 := by
@@ -778,8 +782,8 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
         (fderiv ℝ (bump S.c (Tn m)) y).smulRight (h om y) := fderiv_fun_smul d1 d2
     refine Eq.trans ?_ (congrArg (fun x => Zf m om y + bump S.c (Tn m) y • x) (dhe om y))
     change alternatizeUncurryFinCLM ℝ (V K n) ℂ (fderiv ℝ (η m om) y) = _
-    rw [e, map_add, map_smul, add_comm]
-    rfl
+    rw [e, map_add, map_smul]
+    exact add_comm _ _
   set r : ℕ → Ω → V K n → (V K n [⋀^Fin (S.k + 1)]→L[ℝ] ℂ) := fun m om y =>
     comp (b om (S.k + 1)) y - comp (extDeriv (η m om)) y with hr
   -- joint measurability
@@ -1142,13 +1146,13 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
         ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
         ContinuousAlternatingMap.neg_apply]
       abel
-    have e1 : ‖κ‖₊ = 1 := by
-      rw [← NNReal.coe_inj, coe_nnnorm, Real.norm_eq_abs, κ1, NNReal.coe_one]
-    rw [e, nnnorm_neg, nnnorm_smul, e1, one_mul]
+    rw [e]
+    exact congrArg (fun x : ℝ≥0 => (x : ℝ≥0∞) ^ 2) (nnnorm_neg_smul_alt _ κ1).symm
   have dct := tendsto_lintegral_of_dominated_convergence (μ := ν.prod μV)
     (F := fun m p => (‖r m p.1 p.2‖₊ : ℝ≥0∞) ^ 2)
     (f := fun p => (‖comp (We p.1) p.2‖₊ : ℝ≥0∞) ^ 2) (fun p => (G p.1 p.2 : ℝ≥0∞) ^ 2)
-    (fun m => (rj m).nnnorm.coe_nnreal_ennreal.pow_const 2)
+    (fun m => (measurable_nnnorm_joint_alt (fun p : Ω × V K n => r m p.1 p.2)
+      (rj m)).coe_nnreal_ennreal.pow_const 2)
     (fun m => by
       filter_upwards [Measure.quasiMeasurePreserving_fst.ae (bound m)] with p hp
       exact pow_le_pow_left' (ENNReal.coe_le_coe.2 (hp p.2)) 2)
