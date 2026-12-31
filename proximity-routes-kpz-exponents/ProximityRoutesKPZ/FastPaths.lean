@@ -675,10 +675,10 @@ lemma sum_excess (g : ℕ → ℂ) (J : Finset ℕ) (m b : ℕ → ℕ) (hmb : �
   have tri : ∀ a c : ℕ, a ≤ c → dist (g a) (g c) ≤ D c - D a := fun a c h =>
     piece a c h ▸ dist_le_Ico_sum_dist g h
   induction J using Finset.induction_on_max generalizing n with
-  | h0 =>
+  | empty =>
     simp only [Finset.sum_empty, zero_add]
     exact dist_le_range_sum_dist g n
-  | step a J ha ih =>
+  | insert a J ha ih =>
     have haJ : a ∉ J := fun h => lt_irrefl a (ha a h)
     rw [Finset.sum_insert haJ]
     have mem : ∀ j ∈ J, j ∈ insert a J := fun j hj => Finset.mem_insert_of_mem hj
@@ -971,7 +971,7 @@ lemma excess {E : Set ℂ → ℂ → ℂ → Prop} (hE : IsNetworkRule E) {V : 
     refine hgood j hj (bad_of_long hE hk (edge i hi1) h (left_mem_segment ℝ _ _) ?_)
     have hd := bmin j hj i h1 h2
     have : Near 1 (big k (g (m j))) (big k (g i)) :=
-      near_idx hL (by rw [Nat.cast_one, one_mul, ← hl]; linarith)
+      near_idx hL (by rw [Nat.cast_one, one_mul]; linarith)
     simp only [hq, if_neg (good_short j hj)]
     exact ⟨this.1.trans (by norm_num), this.2.trans (by norm_num)⟩
   have within : ∀ j ∈ G, ∀ i, m j ≤ i → i ≤ b j → dist (g (m j)) (g i) < l / 4 + 8 * k := by
@@ -1046,9 +1046,11 @@ lemma excess {E : Set ℂ → ℂ → ℂ → Prop} (hE : IsNetworkRule E) {V : 
         exact Fin.ext (by dsimp only at h; omega)
     have xlen : ∀ i, x i < len := fun i => lt_of_le_of_lt (xr i).2 hbl
     refine hgood j hj (Or.inr ⟨fun i => g (x i), ⟨fun i i' h => ?_, fun i => ?_⟩, ?_⟩)
-    · rw [gget _ (xlen i), gget _ (xlen i')] at h
+    · dsimp only at h
+      rw [gget _ (xlen i), gget _ (xlen i')] at h
       exact xinj ((hn.getElem_inj_iff).1 h)
-    · rw [gget _ (xlen i)]
+    · dsimp only
+      rw [gget _ (xlen i)]
       exact hV _ (List.getElem_mem _)
     have hd1 := within j hj (b j) hmb le_rfl
     refine ⟨?_, ?_, ?_, fun i => ?_⟩
