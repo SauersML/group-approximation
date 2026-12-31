@@ -74,7 +74,8 @@ lemma isLetter_num {e : ℤ} (he : e = 1 ∨ e = -1) : IsLetter {num 1} (num e) 
 lemma closure_num : Subgroup.closure {num 1} = ⊤ := by
   rw [Subgroup.eq_top_iff']
   intro g
-  obtain ⟨k, rfl⟩ := exists_num g
+  obtain ⟨k, hg⟩ := exists_num g
+  rw [hg]
   have h1 : num k = num 1 ^ k := by
     change Multiplicative.ofAdd k = Multiplicative.ofAdd (1 : ℤ) ^ k
     rw [← ofAdd_zsmul, smul_eq_mul, mul_one]
@@ -122,10 +123,10 @@ lemma wordLength_num {e : ℤ} (he : e = 1 ∨ e = -1) (m : ℕ) :
 /-- The integers with the generator `1`: the retreat depth of every element is `0`. -/
 theorem retreatDepth_num (g : Multiplicative ℤ) : retreatDepth {num 1} g = 0 := by
   obtain ⟨e, m, he, rfl⟩ : ∃ (e : ℤ) (m : ℕ), (e = 1 ∨ e = -1) ∧ g = num (e * m) := by
-    obtain ⟨k, rfl⟩ := exists_num g
+    obtain ⟨k, hg⟩ := exists_num g
     by_cases hk : 0 ≤ k
-    · exact ⟨1, k.toNat, Or.inl rfl, congrArg num (by omega)⟩
-    · exact ⟨-1, (-k).toNat, Or.inr rfl, congrArg num (by omega)⟩
+    · exact ⟨1, k.toNat, Or.inl rfl, hg.trans (congrArg num (by omega))⟩
+    · exact ⟨-1, (-k).toNat, Or.inr rfl, hg.trans (congrArg num (by omega))⟩
   refine Nat.le_zero.1 (Nat.sInf_le ?_)
   change InInfiniteComponent {num 1} (ball {num 1}
     ((wordLength {num 1} (num (e * m)) : ℤ) - (0 : ℕ) - 1))ᶜ (num (e * m))
