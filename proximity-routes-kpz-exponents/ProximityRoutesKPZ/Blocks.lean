@@ -403,6 +403,12 @@ lemma exists_desc (e : ℕ → ℂ × ℂ) (n : ℕ) (hne : ∀ i ≤ n, (e i).1
 
 /-! ### Lemma 2 -/
 
+lemma rtg_mono {α : Type*} {r p : α → α → Prop} (h : ∀ a b, r a b → p a b) {a b : α}
+    (hab : ReflTransGen r a b) : ReflTransGen p a b := by
+  induction hab with
+  | refl => exact ReflTransGen.refl
+  | tail _ hbc ih => exact ih.tail (h _ _ hbc)
+
 /-- A short road of the relative neighbourhood graph. -/
 def Link (m : ℕ) (V : Set ℂ) (u v : ℂ) : Prop :=
   u ∈ V ∧ v ∈ V ∧ rngAdj V u v ∧ dist u v < 3 * m
@@ -443,8 +449,7 @@ lemma Good.joined_short {m : ℕ} (hm : 0 < m) {V : Set ℂ}
     rw [inter_comm, dist_comm]
     exact h3.2
   have hsw : ∀ u v, ReflTransGen R u v → ReflTransGen R v u := fun u v h => by
-    have := h.swap
-    exact this.mono fun x y h => hsymm _ _ h
+    exact rtg_mono (fun x y h => hsymm _ _ h) h.swap
   have child : ∀ p : ℂ × ℂ, Bad p → In p → ∃ p' : ℂ × ℂ, Bad p' ∧
       dist p'.1 p'.2 < dist p.1 p.2 ∧ ∃ c, IsEnd c p ∧ IsEnd c p' := by
     rintro ⟨u, v⟩ ⟨hu, hv, huv, hne, hnot⟩ ⟨hiu, hiv⟩
@@ -478,7 +483,7 @@ lemma Good.joined_short {m : ℕ} (hm : 0 < m) {V : Set ℂ}
     intro n h1 h2
     have : e (n + 1) = next ⟨e n, h1, h2⟩ := by rw [hsucc, hf]; exact dif_pos ⟨h1, h2⟩
     rw [this]
-    exact ⟨hnext _, hlt _, hsh _⟩
+    exact ⟨hnext ⟨e n, h1, h2⟩, hlt ⟨e n, h1, h2⟩, hsh ⟨e n, h1, h2⟩⟩
   have hbρ : In (a, b) := by
     have hm3 : 3 * (m : ℝ) ≤ ρ := by
       rw [hρ]
@@ -634,7 +639,7 @@ lemma Good.joined {m : ℕ} (hm : 0 < m) {V : Set ℂ} (hV : ∀ R : ℝ, (V ∩
       refine (dist_ctr_le hm haq).trans ?_
       push_cast
       linarith
-    refine (hq.joined_short hm hV ha hb hac hab).mono fun x y h => ⟨h.1, ?_, ?_⟩
+    refine rtg_mono (fun x y h => ⟨h.1, ?_, ?_⟩) (hq.joined_short hm hV ha hb hac hab)
     · refine near_big_of_dist_ctr hm ?_
       have := dist_triangle x a (ctr m q)
       linarith [h.2.1]
