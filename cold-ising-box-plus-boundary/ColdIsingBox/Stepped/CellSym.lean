@@ -20,6 +20,8 @@ symmetries.
 
 set_option autoImplicit false
 
+open scoped Classical
+
 namespace ColdIsing.Stepped
 
 open Walls Walls.Compose GroupGas Finset
@@ -115,7 +117,7 @@ theorem rtg_image {α : Type*} (e : α ≃ α) {R R' : α → α → Prop}
       refine (h _ _).1 ?_
       rwa [e.apply_symm_apply, e.apply_symm_apply]
     have := hr.lift e.symm h'
-    rwa [e.symm_apply_apply, e.symm_apply_apply] at this
+    simpa only [Function.onFun, Equiv.symm_apply_apply] using this
   · intro hr
     exact hr.lift e fun a b hab ↦ (h a b).2 hab
 
@@ -141,8 +143,11 @@ theorem size_map (a : Cell k → Col) : size (σ.map a) = size a := by
       σ.μ '' {p ∈ surface a | p.under ∈ bad a} := by
     ext q
     obtain ⟨p, rfl⟩ := σ.μ.surjective q
-    rw [σ.μ.injective.mem_set_image, Set.mem_setOf_eq, Set.mem_setOf_eq, σ.surface_map,
-      σ.bad_map, σ.under, σ.μ.injective.mem_set_image, σ.π.injective.mem_set_image]
+    rw [σ.μ.injective.mem_set_image]
+    change (σ.μ p ∈ surface (σ.map a) ∧ (σ.μ p).under ∈ bad (σ.map a)) ↔
+      (p ∈ surface a ∧ p.under ∈ bad a)
+    rw [σ.surface_map, σ.bad_map, σ.under, σ.μ.injective.mem_set_image,
+      σ.π.injective.mem_set_image]
   rw [e, Set.ncard_image_of_injective _ σ.μ.injective]
 
 theorem excess_map (a : Cell k → Col) : Walls.excess (σ.map a) = Walls.excess a := by
@@ -160,9 +165,12 @@ theorem plaqs_map (a : Cell k → Col) (u : Cell k) :
       σ.μ '' {q ∈ surface a | q.under ∈ bad a ∧ u ∈ near {q.under}} := by
     ext q
     obtain ⟨p, rfl⟩ := σ.μ.surjective q
-    rw [σ.μ.injective.mem_set_image, Set.mem_setOf_eq, Set.mem_setOf_eq, σ.surface_map,
-      σ.bad_map, σ.under, σ.μ.injective.mem_set_image, σ.π.injective.mem_set_image,
-      ← Set.image_singleton, σ.near_image, σ.ρ.injective.mem_set_image]
+    rw [σ.μ.injective.mem_set_image]
+    change (σ.μ p ∈ surface (σ.map a) ∧ (σ.μ p).under ∈ bad (σ.map a) ∧
+        σ.ρ u ∈ near {(σ.μ p).under}) ↔ (p ∈ surface a ∧ p.under ∈ bad a ∧ u ∈ near {p.under})
+    rw [σ.surface_map, σ.bad_map, σ.under, σ.μ.injective.mem_set_image,
+      σ.π.injective.mem_set_image, ← Set.image_singleton, σ.near_image,
+      σ.ρ.injective.mem_set_image]
   rw [e, Set.ncard_image_of_injective _ σ.μ.injective]
 
 theorem support_map (a : Cell k → Col) (u : Cell k) :
