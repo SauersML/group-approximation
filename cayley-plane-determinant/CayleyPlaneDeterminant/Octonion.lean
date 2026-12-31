@@ -216,7 +216,7 @@ theorem starProjection_cayleyLine (u : Tangent) (hu : ‖u‖ = 1) :
       rw [← hcm, WithLp.prod_inner_apply]
       change ⟪x.fst - c, d⟫ + ⟪x.snd - mul c (α⁻¹ • n), mul d (α⁻¹ • n)⟫ = 0
       rw [real_inner_comm (mul d (α⁻¹ • n)), inner_mul_left, real_inner_comm d,
-        ← inner_add_left]
+        ← inner_add_right]
       have h0 : x.fst - c + mul (x.snd - mul c (α⁻¹ • n)) (conj (α⁻¹ • n)) = 0 := by
         have hnorm : ‖α⁻¹ • n‖ ^ 2 = α⁻¹ * ‖b‖ ^ 2 := by
           rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, hnn]
@@ -229,6 +229,6 @@ theorem starProjection_cayleyLine (u : Tangent) (hu : ‖u‖ = 1) :
         rw [hx, hb, smul_sub, smul_smul, inv_mul_cancel₀ hα, one_smul, mul_sub, mul_one,
           inv_mul_cancel₀ hα, sub_smul, one_smul]
         abel
-      rw [h0, inner_zero_left]
+      rw [h0, inner_zero_right]
 
 end CayleyPlaneDeterminant
