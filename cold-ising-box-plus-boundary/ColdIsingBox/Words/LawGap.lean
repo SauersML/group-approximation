@@ -48,7 +48,8 @@ theorem sum_up {N : ℕ} {n : A → Fin (N + 1)} {a : A} (ha : (n a : ℕ) < N) 
 theorem k₁_up {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T) :
     K.k₁ (up n a) = K.k₁ n + 1 := by
   have h := sum_up ha fun _ ↦ 1
-  simpa only [mul_one] using h
+  simp only [mul_one] at h
+  exact h
 
 theorem k₂_up {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T) :
     K.k₂ (up n a) = K.k₂ n + K.t a := sum_up ha fun c ↦ (K.t c : ℤ)
@@ -186,7 +187,7 @@ theorem sum_prod_pow_le (x : A → ℝ) (hx : ∀ a, 0 ≤ x a) (N : ℕ) :
       Real.exp (∑ a, x a) := by
   rw [← Fintype.prod_sum fun a (k : Fin (N + 1)) ↦ x a ^ (k : ℕ) / ((k : ℕ).factorial : ℝ),
     Real.exp_sum]
-  refine prod_le_prod (fun a _ ↦ sum_nonneg fun k _ ↦ ?_) fun a _ ↦ ?_
+  refine prod_le_prod₀ (fun a _ ↦ sum_nonneg fun k _ ↦ ?_) fun a _ ↦ ?_
   · exact div_nonneg (pow_nonneg (hx a) _) (Nat.cast_nonneg _)
   · rw [Fin.sum_univ_eq_sum_range fun k ↦ x a ^ k / (k.factorial : ℝ)]
     exact Real.sum_le_exp_of_nonneg (hx a) _

@@ -445,23 +445,24 @@ noncomputable def F (K : Kinds A) (g : List (Bool ⊕ A) → ℝ) (n : A → Fin
 noncomputable def V (K : Kinds A) (g : List (Bool ⊕ A) → ℝ) (n : A → Fin (K.T + 1)) : ℝ :=
   (∑ x ∈ K.words n, (g x - K.F g n) ^ 2) / (K.words n).card
 
-/-- The mean squared change of `g` when a defect of the words with the numbers `n` is replaced. -/
-noncomputable def E (K : Kinds A) (g : List (Bool ⊕ A) → ℝ) (n : A → Fin (K.T + 1)) : ℝ :=
-  (∑ x ∈ K.words n, ∑ i ∈ range K.T, (g x - g (K.repl i x)) ^ 2) / (K.words n).card
+/-- The mean squared change of `g` when a defect of kind `a` of the words with the numbers `n` is
+replaced. -/
+noncomputable def E (K : Kinds A) (g : List (Bool ⊕ A) → ℝ) (a : A) (n : A → Fin (K.T + 1)) : ℝ :=
+  (∑ x ∈ K.words n, ∑ i ∈ places x (.inr a), (g x - g (K.repl i x)) ^ 2) / (K.words n).card
 
 omit h in
 theorem V_nonneg (g : List (Bool ⊕ A) → ℝ) (n : A → Fin (K.T + 1)) : 0 ≤ K.V g n :=
   div_nonneg (sum_nonneg fun _ _ ↦ sq_nonneg _) (Nat.cast_nonneg _)
 
 omit h in
-theorem E_nonneg (g : List (Bool ⊕ A) → ℝ) (n : A → Fin (K.T + 1)) : 0 ≤ K.E g n :=
+theorem E_nonneg (g : List (Bool ⊕ A) → ℝ) (a : A) (n : A → Fin (K.T + 1)) : 0 ≤ K.E g a n :=
   div_nonneg (sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sq_nonneg _) (Nat.cast_nonneg _)
 
 /-- **One more defect.** -/
 theorem sq_F_sub_le (g : List (Bool ⊕ A) → ℝ) {n : A → Fin (K.T + 1)} {a : A}
     (ha : (n a : ℕ) < K.T) (hn : n ∈ K.typical) (hu : up n a ∈ K.typical) :
     (K.F g (up n a) - K.F g n) ^ 2 ≤
-      3 * (K.V g (up n a) + K.E g (up n a) / ((n a : ℕ) + 1) +
+      3 * (K.V g (up n a) + K.E g a (up n a) / ((n a : ℕ) + 1) +
         (K.T * (K.words n).card / (((n a : ℕ) + 1) * (K.words (up n a)).card)) * K.V g n) := by
   set X := K.words (up n a) with hX
   set Y := K.words n with hY
@@ -522,18 +523,13 @@ theorem sq_F_sub_le (g : List (Bool ⊕ A) → ℝ) {n : A → Fin (K.T + 1)} {a
   have main := sq_mean_sub_le X Y g k (A := 1) (B := K.T * Y.card / c)
     (fun x _ y _ ↦ div_nonneg (Nat.cast_nonneg _) cpos.le) mass
     (fun x hx ↦ (row x hx).le) col
-  have energy : ∑ x ∈ X, ∑ y ∈ Y, k x y * (g x - g y) ^ 2 ≤ K.E g (up n a) / ((n a : ℕ) + 1) := by
-    have e : K.E g (up n a) / ((n a : ℕ) + 1) =
-        ∑ x ∈ X, (∑ i ∈ range K.T, (g x - g (K.repl i x)) ^ 2) / c := by
+  have energy : ∑ x ∈ X, ∑ y ∈ Y, k x y * (g x - g y) ^ 2 ≤ K.E g a (up n a) / ((n a : ℕ) + 1) := by
+    have e : K.E g a (up n a) / ((n a : ℕ) + 1) =
+        ∑ x ∈ X, (∑ i ∈ P x, (g x - g (K.repl i x)) ^ 2) / c := by
       unfold E
       rw [← hX, ← sum_div, hc, div_div, mul_comm]
     rw [e]
-    refine sum_le_sum fun x hx ↦ ?_
-    rw [push x hx fun y ↦ (g x - g y) ^ 2]
-    refine div_le_div_of_nonneg_right ?_ cpos.le
-    refine sum_le_sum_of_subset_of_nonneg (fun i hi ↦ ?_) fun _ _ _ ↦ sq_nonneg _
-    have h1 := (eq_take_cons_drop (mP _ _ hi)).1
-    exact mem_range.2 (lt_of_lt_of_le h1 (length_words_le h hx))
+    exact sum_le_sum fun x hx ↦ (push x hx fun y ↦ (g x - g y) ^ 2).le
   rw [one_mul] at main
   change (K.F g (up n a) - K.F g n) ^ 2 ≤
     3 * (K.V g (up n a) + ∑ x ∈ X, ∑ y ∈ Y, k x y * (g x - g y) ^ 2 +
