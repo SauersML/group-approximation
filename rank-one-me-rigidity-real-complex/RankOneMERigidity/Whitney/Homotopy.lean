@@ -66,7 +66,8 @@ theorem extDeriv_eq {n : ℕ} (a : Field E n) :
 theorem contDiff_extDeriv {n : ℕ} {a : Field E n} (ha : ContDiff ℝ ∞ a) :
     ContDiff ℝ ∞ (extDeriv a) := by
   rw [extDeriv_eq]
-  exact (alternatizeUncurryFinCLM ℝ E ℂ).contDiff.comp (ha.fderiv_right (by simp))
+  exact (alternatizeUncurryFinCLM ℝ E ℂ).contDiff.comp
+    (ha.fderiv_right (m := ∞) (by simp))
 
 theorem extDeriv_zero' {n : ℕ} : extDeriv (0 : Field E n) = 0 := by
   funext z
@@ -103,7 +104,10 @@ theorem D_add {a b : Graded E} (ha : Smooth a) (hb : Smooth b) : D (a + b) = D a
 theorem D_smul (r : ℝ) (a : Graded E) : D (r • a) = r • D a := by
   funext n
   cases n with
-  | zero => exact (smul_zero _).symm
+  | zero =>
+    funext z
+    ext v
+    simp [Whitney.D]
   | succ n =>
     funext z
     exact extDeriv_smul r (a n)
@@ -116,7 +120,7 @@ theorem D_zero : D (0 : Graded E) = 0 := by
 
 theorem contDiff_pullF {n : ℕ} {g : E → E} (hg : ContDiff ℝ ∞ g) {a : Field E n}
     (ha : ContDiff ℝ ∞ a) : ContDiff ℝ ∞ (pullF g a) :=
-  contDiff_compForm.comp ((ha.comp hg).prodMk (hg.fderiv_right (by simp)))
+  contDiff_compForm.comp ((ha.comp hg).prodMk (hg.fderiv_right (m := ∞) (by simp)))
 
 theorem extDeriv_pullF {n : ℕ} {g : E → E} (hg : ContDiff ℝ ∞ g) {a : Field E n}
     (ha : ContDiff ℝ ∞ a) : extDeriv (pullF g a) = pullF g (extDeriv a) := by
@@ -159,7 +163,6 @@ theorem cone0_add {q : ℕ} {a b : Field E (q + 1)} (ha : ContDiff ℝ ∞ a) (h
   unfold cone0
   rw [← intervalIntegral.integral_add (hc ha) (hc hb)]
   refine intervalIntegral.integral_congr fun t _ => ?_
-  dsimp only
   rw [Pi.add_apply, curryLeft_add]
   exact smul_add _ _ _
 
@@ -169,7 +172,6 @@ theorem cone0_smul {q : ℕ} (r : ℝ) (a : Field E (q + 1)) : cone0 (r • a) =
   unfold cone0
   rw [← intervalIntegral.integral_smul]
   refine intervalIntegral.integral_congr fun t _ => ?_
-  dsimp only
   rw [Pi.smul_apply, curryLeft_smul]
   exact smul_comm _ _ _
 
@@ -190,17 +192,31 @@ theorem K_smul (g : Diffeo E) (r : ℝ) (a : Graded E) : K g (r • a) = r • K
   rfl
 
 theorem K_zero (g : Diffeo E) : K g (0 : Graded E) = 0 := by
-  have h := K_smul g 0 (0 : Graded E)
-  rwa [zero_smul, zero_smul] at h
+  have hs : Smooth (0 : Graded E) := fun _ => contDiff_const
+  have h := K_add g hs hs
+  rw [add_zero] at h
+  exact left_eq_add.1 h
 
 theorem K_C (g h : Diffeo E) (b : Graded E) : K g (C h b) = 0 := by
   funext n
-  have h1 : pullF g.toFun (C h b (n + 1)) = (0 : ℝ) • (0 : Field E (n + 1)) := by
-    rw [zero_smul]
-    rfl
+  have h1 : pullF g.toFun (C h b (n + 1)) = 0 := rfl
+  have h2 : cone0 (0 : Field E (n + 1)) = 0 := by
+    have h3 := cone0_add (a := (0 : Field E (n + 1))) (b := 0) contDiff_const contDiff_const
+    rw [add_zero] at h3
+    exact left_eq_add.1 h3
   change pullF g.inv (cone0 (pullF g.toFun (C h b (n + 1)))) = 0
-  rw [h1, cone0_smul, zero_smul]
+  rw [h1, h2]
   rfl
+
+theorem neg_pow_smul (n : ℕ) (x : Graded E) : (-1 : ℝ) ^ (n + 1) • x = -((-1 : ℝ) ^ n • x) := by
+  funext m z
+  ext v
+  simp [pow_succ]
+
+theorem smul_zero' (r : ℝ) : r • (0 : Graded E) = 0 := by
+  funext m z
+  ext v
+  simp
 
 /-- **The cone formula** for the moved cone operator. -/
 theorem D_K (g : Diffeo E) {b : Graded E} (hb : Smooth b) :
@@ -213,7 +229,7 @@ theorem D_K (g : Diffeo E) {b : Graded E} (hb : Smooth b) :
     change (0 : E [⋀^Fin 0]→L[ℝ] ℂ) w +
       (cone0 (pullF g.toFun (extDeriv (b 0))) (g.inv z)).compContinuousLinearMap
         (fderiv ℝ g.inv z) w = b 0 z w - b 0 (g.toFun 0) 0
-    rw [← extDeriv_pullF g.smooth (hb 0), ContinuousAlternatingMap.zero_apply, zero_add,
+    rw [← extDeriv_pullF g.smooth (hb 0), zero_apply, zero_add,
       compContinuousLinearMap_apply,
       cone0_extDeriv_zero (contDiff_pullF g.smooth (hb 0))]
     change b 0 (g.toFun (g.inv z)) _ - b 0 (g.toFun 0) _ = _
@@ -312,8 +328,6 @@ theorem D_P (l : List ι) {b : Graded E} (hb : Smooth b) :
         (∑ j ∈ range l.length, (-1 : ℝ) ^ j • P g ((i :: l).eraseIdx (j + 1)) b) +
           (-1 : ℝ) ^ l.length • P g (i :: l) (D b) := by
       have hx : Smooth ((-1 : ℝ) ^ l.length • P g l (D b)) := (hb.D.P g l).smul _
-      have e : D (P g l b) + (-1 : ℝ) • (-vertexTerm g l b) =
-          D (P g l b) + vertexTerm g l b := by rw [neg_one_smul, neg_neg]
       have e' : D (P g l b) + vertexTerm g l b =
           (∑ j ∈ range l.length, (-1 : ℝ) ^ j • P g (l.eraseIdx j) b) +
             (-1 : ℝ) ^ l.length • P g l (D b) := by
@@ -327,12 +341,14 @@ theorem D_P (l : List ι) {b : Graded E} (hb : Smooth b) :
         rfl
       · rw [K_smul]
         rfl
-    rw [h1, h2, List.length_cons, sum_range_succ', pow_zero, one_smul, List.eraseIdx_cons_zero]
-    have h4 : ∀ j, (-1 : ℝ) ^ (j + 1) • P g ((i :: l).eraseIdx (j + 1)) b =
-        -((-1 : ℝ) ^ j • P g ((i :: l).eraseIdx (j + 1)) b) := by
-      intro j
-      rw [pow_succ, mul_neg_one, neg_smul]
-    simp only [h4, sum_neg_distrib, pow_succ, mul_neg_one, neg_smul, vertexTerm]
+    have h5 : ∑ j ∈ range l.length, (-1 : ℝ) ^ (j + 1) • P g ((i :: l).eraseIdx (j + 1)) b =
+        -∑ j ∈ range l.length, (-1 : ℝ) ^ j • P g ((i :: l).eraseIdx (j + 1)) b := by
+      rw [← sum_neg_distrib]
+      exact sum_congr rfl fun j _ => neg_pow_smul j _
+    change D (P g (i :: l) b) =
+      (∑ j ∈ range (l.length + 1), (-1 : ℝ) ^ j • P g ((i :: l).eraseIdx j) b) +
+        (-1 : ℝ) ^ (l.length + 1) • P g (i :: l) (D b) - C (g i) (P g l b)
+    rw [h1, h2, sum_range_succ', pow_zero, one_smul, List.eraseIdx_cons_zero, h5, neg_pow_smul]
     abel
 
 /-! ### Whitney forms -/
@@ -358,8 +374,8 @@ theorem D_M (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) (i : ι) {b : Graded E} (hb :
   cases n with
   | zero =>
     funext z
-    change (0 : E [⋀^Fin 0]→L[ℝ] ℂ) = 0 + φ i z • 0
-    rw [smul_zero, add_zero]
+    ext v
+    simp [Whitney.D, Whitney.M, W1]
   | succ n =>
     funext z
     have h1 : DifferentiableAt ℝ (φ i) z := (hφ i).differentiable (by simp) z
@@ -367,11 +383,13 @@ theorem D_M (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) (i : ι) {b : Graded E} (hb :
     change alternatizeUncurryFin (fderiv ℝ (fun y => φ i y • b n y) z) =
       alternatizeUncurryFin ((fderiv ℝ (φ i) z).smulRight (b n z)) +
         φ i z • alternatizeUncurryFin (fderiv ℝ (b n) z)
-    rw [fderiv_fun_smul h1 h2, alternatizeUncurryFin_add, alternatizeUncurryFin_smul, add_comm]
+    rw [fderiv_fun_smul h1 h2, alternatizeUncurryFin_add, alternatizeUncurryFin_smul]
+    exact add_comm _ _
 
 theorem Smooth.W1 (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) (i : ι) {b : Graded E} (hb : Smooth b) :
     Smooth (W1 φ i b) := by
-  have h : W1 φ i b = Whitney.D (Whitney.M φ i b) - Whitney.M φ i (Whitney.D b) := by
+  have h : Whitney.W1 φ i b =
+      Whitney.D (Whitney.M φ i b) - Whitney.M φ i (Whitney.D b) := by
     rw [D_M hφ i hb, add_sub_cancel_right]
   rw [h]
   exact (hb.M hφ i).D.sub (hb.D.M hφ i)
@@ -383,7 +401,8 @@ theorem D_W1 (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) (i : ι) {b : Graded E} (hb 
   rw [D_D (hb.M hφ i), D_add (hb.W1 hφ i) (hb.D.M hφ i), D_M hφ i hb.D, D_D hb] at h2
   have h3 : M φ i (0 : Graded E) = 0 := by
     funext n z
-    exact smul_zero _
+    ext v
+    simp [Whitney.M]
   rw [h3, add_zero] at h2
   exact eq_neg_of_add_eq_zero_left h2.symm
 
@@ -400,7 +419,10 @@ theorem Smooth.EW (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) (l : List ι) {b : Grad
 theorem W1_smul (i : ι) (r : ℝ) (b : Graded E) : W1 φ i (r • b) = r • W1 φ i b := by
   funext n
   cases n with
-  | zero => exact (smul_zero _).symm
+  | zero =>
+    funext z
+    ext v
+    simp [W1]
   | succ n =>
     funext z
     change alternatizeUncurryFin ((fderiv ℝ (φ i) z).smulRight (r • b n z)) =
@@ -416,7 +438,7 @@ theorem D_EW (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) (l : List ι) {b : Graded E}
   | nil => simp [EW]
   | cons i l ih =>
     change D (W1 φ i (EW φ l b)) = _
-    rw [D_W1 hφ i (hb.EW hφ l), ih, W1_smul, List.length_cons, pow_succ, mul_neg_one, neg_smul]
+    rw [D_W1 hφ i (hb.EW hφ l), ih, W1_smul, List.length_cons, neg_pow_smul]
     rfl
 
 /-- The value of `W1` depends only on the value of the form at the point. -/
@@ -431,7 +453,7 @@ theorem W1_apply_sum {κ : Type*} (s : Finset κ) (i : ι) (b : κ → Graded E)
     have e : (fderiv ℝ (φ i) z).smulRight (c n z) =
         ∑ k ∈ s, (fderiv ℝ (φ i) z).smulRight (b k n z) := by
       refine ContinuousLinearMap.ext fun u => ?_
-      rw [ContinuousLinearMap.sum_apply]
+      rw [_root_.sum_apply]
       change fderiv ℝ (φ i) z u • c n z = ∑ k ∈ s, fderiv ℝ (φ i) z u • b k n z
       rw [h, smul_sum]
     rw [e]
@@ -457,13 +479,13 @@ theorem sum_EW_insert (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) {U : Set E} (hU : I
     | succ n =>
       have e : ∑ t, (fderiv ℝ (φ t) z).smulRight (b n z) = 0 := by
         refine ContinuousLinearMap.ext fun u => ?_
-        rw [ContinuousLinearMap.sum_apply]
+        rw [_root_.sum_apply]
         change ∑ t, fderiv ℝ (φ t) z u • b n z = 0
-        rw [← sum_smul, ← ContinuousLinearMap.sum_apply, h0, ContinuousLinearMap.zero_apply,
+        rw [← sum_smul, ← _root_.sum_apply, h0, ContinuousLinearMap.zero_apply,
           zero_smul]
       have h := map_sum (alternatizeUncurryFinCLM ℝ E ℂ)
         (fun t => (fderiv ℝ (φ t) z).smulRight (b n z)) univ
-      rw [e, map_zero] at h
+      rw [e, _root_.map_zero] at h
       exact h.symm
   induction m generalizing n with
   | zero =>
@@ -622,7 +644,7 @@ theorem WW_delta (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) {U : Set E} (hU : IsOpen
         (β (Fin.cons i (k.removeNth ((Fin.insertNthEquiv (fun _ => ι) k) (t, y'))))) n z = 0 := by
       intro y'
       have e : ∀ t, k.removeNth ((Fin.insertNthEquiv (fun _ => ι) k) (t, y')) = y' := fun t =>
-        Fin.removeNth_insertNth k t y'
+        Fin.removeNth_insertNth (α := fun _ => ι) k t y'
       simp only [e]
       exact sum_EW_insert hφ hU h1 _ k y' z hz n
     rw [sum_eq_zero fun y' _ => h y', smul_zero, smul_zero]
@@ -647,9 +669,7 @@ theorem eraseIdx_ofFn {α : Type*} {m : ℕ} (x : Fin (m + 1) → α) (j : Fin (
     | succ j =>
       rw [Fin.val_succ, List.eraseIdx_cons_succ, ih (fun a => x a.succ) j]
       conv_rhs => rw [List.ofFn_succ]
-      congr 1
-      · simp
-      · exact congrArg List.ofFn (funext fun a => by simp)
+      exact List.cons_eq_cons.2 ⟨by simp, congrArg List.ofFn (funext fun a => by simp)⟩
 
 /-- The signs of the homotopy. -/
 noncomputable def sgn : ℕ → ℝ
@@ -690,7 +710,7 @@ theorem whitney_homotopy (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) {U : Set E} (hU 
         C (g (x 0)) (β m (Fin.tail x)) := by
     intro m x
     have h := D_P g (List.ofFn x) ha
-    rw [hcl, P_zero, smul_zero, add_zero, List.length_ofFn] at h
+    rw [hcl, P_zero, smul_zero', add_zero, List.length_ofFn] at h
     have e : vertexTerm g (List.ofFn x) a = C (g (x 0)) (β m (Fin.tail x)) := by
       rw [List.ofFn_succ]
       rfl
@@ -743,7 +763,8 @@ theorem whitney_homotopy (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) {U : Set E} (hU 
       intro _
       rw [sum_range_one, term, pow_zero, one_smul]
       change (1 : ℝ) • (Zm 0 + WW φ 0 (fun x => D (β 1 x)) (k + 1) z) = _
-      rw [first, one_smul, show sgn 0 = 1 from rfl, one_smul, add_comm]
+      rw [first, one_smul, show sgn 0 = 1 from rfl, one_smul]
+      exact add_comm _ _
     | succ N ih =>
       intro hN
       rw [sum_range_succ, ih (by omega), term]
@@ -756,8 +777,11 @@ theorem whitney_homotopy (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) {U : Set E} (hU 
         change (-1 : ℝ) ^ N * sgn N * (-1 : ℝ) ^ (N + 1) = _
         rw [pow_succ]
         linear_combination (-sgn N) * h
-      rw [e, neg_smul]
-      abel
+      rw [e]
+      ext v
+      simp only [ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
+        Complex.real_smul, Complex.ofReal_neg]
+      ring
   have last : Zm k = whitney φ (k + 1) (integral g (k := k + 1) a) (k + 1) z := by
     refine (WW_delta hφ hU h1 k (β (k + 1)) _ z hz (k + 1) fun x n' hn => ?_).symm
     obtain rfl : n' = 0 := by omega

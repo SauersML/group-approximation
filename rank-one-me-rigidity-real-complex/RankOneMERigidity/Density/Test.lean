@@ -32,14 +32,22 @@ namespace RankOneMERigidity.Lib.Forms
 
 open Lib.Taut Lib.Taut.Deform
 
-/-- Two smooth closed `L²` forms of middle degree with a nonzero pairing. -/
+/-- A pointwise bound in the frames which is square integrable. -/
+def Decaying {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] {B : Type*} [MeasurableSpace B]
+    (𝓗 : Space V B) {k : ℕ} (a : V → Form V k) : Prop :=
+  ∃ q : ℕ, ∃ C : ℝ, 0 ≤ C ∧ (∀ y, ‖normz 𝓗 a y‖ ≤ C * (√(1 + ‖y‖ ^ 2))⁻¹ ^ q) ∧
+    Integrable (fun y => ((√(1 + ‖y‖ ^ 2))⁻¹ ^ q) ^ 2) 𝓗.vol
+
+/-- There are two closed forms of middle degree, square integrable and with explicit decay,
+which do not pair to zero. -/
 def HasTestPair {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] {B : Type*} [MeasurableSpace B]
     (𝓗 : Space V B) {m : ℕ} (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ V) : Prop :=
   ∃ a b : V → Form V (m + 1), ContDiff ℝ ∞ a ∧ ContDiff ℝ ∞ b ∧
     (∀ y, extDeriv a y = 0) ∧ (∀ y, extDeriv b y = 0) ∧
     MemLp (normz 𝓗 a) 2 𝓗.vol ∧ MemLp (normz 𝓗 b) 2 𝓗.vol ∧
-    ∫ y, pair e (a y) (b y) ≠ 0
+    Decaying 𝓗 a ∧ Decaying 𝓗 b ∧ ∫ y, pair e (a y) (b y) ≠ 0
 
 section Radial
 
@@ -253,6 +261,33 @@ theorem rpow_eq_inv_sqrt_pow (y : V K n) (N : ℕ) :
   congr 1
   ring
 
+/-- A function whose product with the density is below an integrable power is integrable. -/
+theorem integrable_vol_of_bound (𝓗 : Space (V K n) (Bdry K n)) {f : V K n → ℝ}
+    (hf : Continuous f) (h0 : ∀ y, 0 ≤ f y)
+    (h : ∀ y, f y * (𝓗.L y : V K n →L[ℝ] V K n).det ≤
+      (√(1 + ‖y‖ ^ 2))⁻¹ ^ (Module.finrank ℝ (V K n) + 1)) :
+    Integrable f 𝓗.vol := by
+  have hdc : Continuous fun y => (𝓗.L y : V K n →L[ℝ] V K n).det :=
+    ContinuousLinearMap.continuous_det.comp 𝓗.L_cont
+  unfold Space.vol
+  rw [integrable_withDensity_iff hdc.measurable.ennreal_ofReal
+    (ae_of_all _ fun _ => ENNReal.ofReal_lt_top)]
+  have h1 := integrable_rpow_neg_one_add_norm_sq (E := V K n) (μ := volume)
+    (r := (Module.finrank ℝ (V K n) : ℝ) + 1) (by linarith)
+  refine h1.mono' ((hf.mul hdc).aestronglyMeasurable.congr
+    (ae_of_all _ fun y => ?_)) (ae_of_all _ fun y => ?_)
+  · simp only [Pi.mul_apply, ENNReal.toReal_ofReal (𝓗.L_det y).le]
+  · rw [ENNReal.toReal_ofReal (𝓗.L_det y).le, Real.norm_of_nonneg
+      (mul_nonneg (h0 y) (𝓗.L_det y).le)]
+    refine (h y).trans_eq ?_
+    rw [show -((Module.finrank ℝ (V K n) : ℝ) + 1) =
+      -(((Module.finrank ℝ (V K n) + 1 : ℕ) : ℝ)) by push_cast; ring, rpow_eq_inv_sqrt_pow]
+
+theorem continuous_inv_sqrt_pow (q : ℕ) :
+    Continuous fun y : V K n => ((√(1 + ‖y‖ ^ 2))⁻¹ ^ q) ^ 2 := by
+  refine ((Continuous.inv₀ (by fun_prop) fun y => ?_).pow q).pow 2
+  exact Real.sqrt_ne_zero'.2 (by positivity)
+
 end Radial
 
 /-! ### Real hyperbolic space -/
@@ -279,6 +314,74 @@ theorem hasTestPair_real {𝓗 : Space (V ℝ n) (Bdry ℝ n)} (h𝓗 : IsHypSpa
     rw [h1, Matrix.det_one, mul_one]
     exact mul_ne_zero (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
       (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
+  have decay : ∀ A : Form (V ℝ n) (m + 1), Decaying 𝓗 (pull radial fun _ => A) := by
+    intro A
+    have key : ∀ y : V ℝ n, ‖normz 𝓗 (pull radial fun _ => A) y‖ ≤
+        ‖A‖ * (√(1 + ‖y‖ ^ 2))⁻¹ ^ (m + 1) ∧
+        (𝓗.L y : V ℝ n →L[ℝ] V ℝ n).det = (√(1 + ‖y‖ ^ 2))⁻¹ := by
+      intro y
+      set s := √(1 + ‖y‖ ^ 2) with hs
+      have h0 : (0 : ℝ) < 1 + ‖y‖ ^ 2 := by positivity
+      have hs0 : 0 < s := Real.sqrt_pos.2 h0
+      have hs1 : 1 ≤ s := Real.one_le_sqrt.2 (by nlinarith [norm_nonneg y])
+      have hs2 : s ^ 2 = 1 + ‖y‖ ^ 2 := Real.sq_sqrt h0.le
+      have hP : ∀ v : V ℝ n, rmul y (hdot y v) = ⟪y, v⟫ • y := by
+        intro v
+        have h1 : hdot y v = ⟪y, v⟫ := by
+          rw [← inner_one_hdot y v]
+          simp
+        ext i
+        simp [h1, mul_comm]
+      have hM : ‖radialM y‖ ≤ s⁻¹ := by
+        refine ContinuousLinearMap.opNorm_le_bound _ (inv_nonneg.2 hs0.le) fun v => ?_
+        refine (sq_le_sq₀ (norm_nonneg _) (by positivity)).1 ?_
+        rw [radialM_apply, hP, ← hs, smul_smul, norm_sub_sq_real, norm_smul, norm_smul,
+          real_inner_smul_left, real_inner_smul_right, real_inner_comm y v, mul_pow, mul_pow,
+          mul_pow, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs]
+        set t := ⟪y, v⟫ with ht
+        set c := s⁻¹ ^ 2 * (1 + s)⁻¹ with hc
+        have hn : ‖y‖ ^ 2 = s ^ 2 - 1 := by rw [hs2]; ring
+        have hc0 : 0 ≤ c := by rw [hc]; positivity
+        have h1 : c * (s ^ 2 - 1) ≤ 2 * s⁻¹ := by
+          have h2 : c * (s ^ 2 - 1) = s⁻¹ * ((s - 1) * s⁻¹) := by
+            rw [hc]
+            field_simp
+            ring
+          have h3 : (s - 1) * s⁻¹ ≤ 1 := by
+            rw [← div_eq_mul_inv, div_le_one hs0]
+            linarith
+          rw [h2]
+          have h4 := mul_le_mul_of_nonneg_left h3 (inv_nonneg.2 hs0.le)
+          have h5 := inv_nonneg.2 hs0.le
+          exact h4.trans (by rw [mul_one]; linarith)
+        have h6 := mul_le_mul_of_nonneg_left h1 (mul_nonneg hc0 (sq_nonneg t))
+        rw [hn]
+        nlinarith [h6]
+      have hdet : (𝓗.L y : V ℝ n →L[ℝ] V ℝ n).det = s⁻¹ := by
+        rw [h𝓗.frame_eq]
+        have h1 : (frame y : V ℝ n →ₗ[ℝ] V ℝ n) = LinearMap.id +
+            (((1 + s)⁻¹ - s⁻¹) • (innerSL ℝ y : V ℝ n →ₗ[ℝ] ℝ)).smulRight y := by
+          refine LinearMap.ext fun v => ?_
+          change frame y v = v + (((1 + s)⁻¹ - s⁻¹) * ⟪y, v⟫) • y
+          rw [frame_apply, hP, ← hs]
+          module
+        change LinearMap.det (frame y : V ℝ n →ₗ[ℝ] V ℝ n) = _
+        rw [h1, det_id_add_rankOne]
+        have hn : ‖y‖ ^ 2 = s ^ 2 - 1 := by rw [hs2]; ring
+        have h2 : (1 : ℝ) + s ≠ 0 := by positivity
+        rw [hn]
+        field_simp
+        ring
+      have h1 : ‖normz 𝓗 (pull radial fun _ => A) y‖ ≤ ‖A‖ * s⁻¹ ^ (m + 1) := by
+        rw [normz_pull_radial h𝓗]
+        refine (ContinuousAlternatingMap.norm_compContinuousLinearMap_le _ _).trans ?_
+        rw [Fintype.card_fin]
+        exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hM _) (norm_nonneg _)
+      exact ⟨h1, hdet⟩
+    refine ⟨m + 1, ‖A‖, norm_nonneg _, fun y => (key y).1,
+      integrable_vol_of_bound 𝓗 (continuous_inv_sqrt_pow _) (fun y => sq_nonneg _) fun y => ?_⟩
+    rw [(key y).2, ← pow_mul, ← pow_succ, hN]
+    exact le_of_eq (by ring)
   have bound : ∀ A : Form (V ℝ n) (m + 1), MemLp (normz 𝓗 (pull radial fun _ => A)) 2 𝓗.vol := by
     intro A
     refine memLp_of_bound 𝓗 (pull_radial_smooth A).1.continuous (‖A‖ ^ 2) fun y => ?_
@@ -346,7 +449,8 @@ theorem hasTestPair_real {𝓗 : Space (V ℝ n) (Bdry ℝ n)} (h𝓗 : IsHypSpa
       (inv_nonneg.2 hs0.le)).trans_eq ?_
     ring
   exact ⟨_, _, (pull_radial_smooth A).1, (pull_radial_smooth C).1, (pull_radial_smooth A).2,
-    (pull_radial_smooth C).2, bound A, bound C, integral_pair_pull_radial e A C hne⟩
+    (pull_radial_smooth C).2, bound A, bound C, decay A, decay C,
+    integral_pair_pull_radial e A C hne⟩
 
 end Real
 
@@ -548,6 +652,17 @@ theorem hasTestPair_complex {𝓗 : Space (V ℂ n) (Bdry ℂ n)} (h𝓗 : IsHyp
       rpow_eq_inv_sqrt_pow, ← hs, hN, mul_pow, ← pow_mul, mul_comm]
     refine mul_le_mul_of_nonneg_left ?_ (by positivity)
     exact pow_le_pow_of_le_one (inv_nonneg.2 hs0.le) (inv_le_one_of_one_le₀ hs1) (by omega)
+  have decay : ∀ (A : Form (V ℂ (m + 1)) (m + 1)),
+      (∀ y : V ℂ (m + 1), ‖A.compContinuousLinearMap (radialM y)‖ =
+        (√(1 + ‖y‖ ^ 2))⁻¹ ^ (m + 2) * ‖A‖) → Decaying 𝓗 (pull radial fun _ => A) := by
+    intro A hAn
+    refine ⟨m + 2, ‖A‖, norm_nonneg _, fun y => ?_,
+      integrable_vol_of_bound 𝓗 (continuous_inv_sqrt_pow _) (fun y => sq_nonneg _) fun y => ?_⟩
+    · rw [normz_pull_radial h𝓗, hAn, mul_comm]
+    · have hs1 : (1 : ℝ) ≤ √(1 + ‖y‖ ^ 2) := Real.one_le_sqrt.2 (by nlinarith [norm_nonneg y])
+      rw [hdet, mul_one, ← pow_mul, hN]
+      exact pow_le_pow_of_le_one (inv_nonneg.2 (zero_le_one.trans hs1))
+        (inv_le_one_of_one_le₀ hs1) (by omega)
   have hcompA : ∀ y : V ℂ (m + 1), A.compContinuousLinearMap (radialM y) =
       (((√(1 + ‖y‖ ^ 2))⁻¹ ^ (m + 2) : ℝ)) • A := by
     intro y
@@ -574,7 +689,8 @@ theorem hasTestPair_complex {𝓗 : Space (V ℂ n) (Bdry ℂ n)} (h𝓗 : IsHyp
     rw [h, norm_smul, Real.norm_of_nonneg (by positivity)]
   exact ⟨_, _, (pull_radial_smooth A).1, (pull_radial_smooth C).1, (pull_radial_smooth A).2,
     (pull_radial_smooth C).2, bound A fun y => hnorm A y (hcompA y),
-    bound C fun y => hnorm C y (hcompC y), integral_pair_pull_radial e A C hne⟩
+    bound C fun y => hnorm C y (hcompC y), decay A fun y => hnorm A y (hcompA y),
+    decay C fun y => hnorm C y (hcompC y), integral_pair_pull_radial e A C hne⟩
 
 end Complex
 

@@ -77,7 +77,7 @@ def PullbackDensity : Prop :=
       Φ i (γ • w₀, side i γ • b) = side (!i) γ • Φ i (w₀, b)) →
   ∀ (i : Bool) (k : ℕ), (k + 1) + (k + 1) = Module.finrank ℝ (V K n) →
   ∀ a : V K n → Form (V K n) (k + 1), ContDiff ℝ ∞ a → (∀ y, extDeriv a y = 0) →
-    MemLp (normz 𝓗 a) 2 𝓗.vol →
+    MemLp (normz 𝓗 a) 2 𝓗.vol → Decaying 𝓗 a →
     Approx (Γ := Γ) 𝓗 i (fun w₀ => natural 𝓑 fun b => Φ i (w₀, b))
       ((m.restrict (X (!i))).prod 𝓗.vol) a
 
@@ -102,7 +102,7 @@ theorem naturalDegreeNeZero_of_density (hP : PullbackDensity.{u, v} K n)
   haveI : Countable Γ := Quotient.countable_of_isUniformLattice hΓ
   haveI : SigmaFinite m := hc.sigmaFinite
   set e := Module.finBasisOfFinrankEq ℝ (V K n) hk.symm with he'
-  obtain ⟨a, b, hac, hbc, hacl, hbcl, haL, hbL, hab⟩ := htest 𝓗 h𝓗 k e
+  obtain ⟨a, b, hac, hbc, hacl, hbcl, haL, hbL, haD, hbD, hab⟩ := htest 𝓗 h𝓗 k e
   have act := hypActionStatement K n 𝓗 𝓑 h𝓗 h𝓑 Γ hO
   exact degree_ne_zero 𝓗 (Γ := Γ) e
     (fun g => Quotient.contDiff_smul (g : hypGroup K n)) act.det_eq_one act.measurePreserving
@@ -115,7 +115,7 @@ theorem naturalDegreeNeZero_of_density (hP : PullbackDensity.{u, v} K n)
     (fun w₀ y => (𝓑.jac _ (ha i w₀).measurable (ha i w₀).noAtoms y).1)
     (fun w₀ y => minorNorm_natural_le 𝓑 (ha i w₀) hk2 y)
     hac.continuous hbc.continuous haL hbL hab
-    (hP 𝓗 h𝓗 𝓑 h𝓑 Γ hΓ hO Ω m hc he X hX Φ hm ha hq i k hk a hac hacl haL)
-    (hP 𝓗 h𝓗 𝓑 h𝓑 Γ hΓ hO Ω m hc he X hX Φ hm ha hq i k hk b hbc hbcl hbL) hd
+    (hP 𝓗 h𝓗 𝓑 h𝓑 Γ hΓ hO Ω m hc he X hX Φ hm ha hq i k hk a hac hacl haL haD)
+    (hP 𝓗 h𝓗 𝓑 h𝓑 Γ hΓ hO Ω m hc he X hX Φ hm ha hq i k hk b hbc hbcl hbL hbD) hd
 
 end RankOneMERigidity.Lib.Taut
