@@ -69,7 +69,7 @@ instance selectiveEdgeDecidableEq (X : FiniteMultiGraph)
     DecidableEq (SelectiveEdge X P B) := inferInstance
 
 /-- The selective repaired graph. -/
-def graph (X : FiniteMultiGraph) (P : BlockStructure X.vertex)
+@[reducible] def graph (X : FiniteMultiGraph) (P : BlockStructure X.vertex)
     (B : Finset X.vertex) (marker : GoodCrossingStub X P B → X.vertex)
     (marker_ne : ∀ s, marker s ≠ stubEndpoint X P s.1) :
     FiniteMultiGraph where
