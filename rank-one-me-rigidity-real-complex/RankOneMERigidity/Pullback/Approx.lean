@@ -40,7 +40,19 @@ theorem continuous_smulRight_alt :
 theorem measurable_nnnorm_alt {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
     (f : Ω × X → E [⋀^Fin j]→L[ℝ] ℂ) (hf : StronglyMeasurable f) (y : X) :
     Measurable fun om => ‖f (om, y)‖₊ :=
-  (hf.comp_measurable (measurable_id.prodMk measurable_const)).nnnorm
+  (hf.comp_measurable (measurable_id.prodMk measurable_const)).nnnorm.measurable
+
+theorem measurable_nnnorm_joint_alt {Ω : Type*} [MeasurableSpace Ω]
+    (f : Ω → E [⋀^Fin j]→L[ℝ] ℂ) (hf : StronglyMeasurable f) : Measurable fun om => ‖f om‖₊ :=
+  hf.nnnorm.measurable
+
+theorem nnnorm_add_sum_alt {ι : Type*} [Fintype ι] (a : E [⋀^Fin j]→L[ℝ] ℂ)
+    (f : ι → E [⋀^Fin j]→L[ℝ] ℂ) (c : ι → ℝ) (d : ι → ℝ≥0) (h : ∀ t, ‖c t‖₊ ≤ d t) :
+    ‖a + ∑ t, c t • f t‖₊ ≤ ‖a‖₊ + ∑ t, d t * ‖f t‖₊ := by
+  refine (nnnorm_add_le _ _).trans (add_le_add_right ((nnnorm_sum_le _ _).trans
+    (Finset.sum_le_sum fun t _ => ?_)) _)
+  rw [nnnorm_smul]
+  exact mul_le_mul_left (h t) _
 
 theorem norm_sub_smul_alt (a b : E [⋀^Fin j]→L[ℝ] ℂ) {κ : ℝ} (h : |κ| = 1) :
     ‖a - κ • b‖ ≤ ‖a‖ + ‖b‖ :=
@@ -764,7 +776,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     have d2 : DifferentiableAt ℝ (h om) y := (hs om).differentiable (by simp) y
     have e : fderiv ℝ (η m om) y = bump S.c (Tn m) y • fderiv ℝ (h om) y +
         (fderiv ℝ (bump S.c (Tn m)) y).smulRight (h om y) := fderiv_fun_smul d1 d2
-    rw [← dhe om y]
+    refine Eq.trans ?_ (congrArg (fun x => Zf m om y + bump S.c (Tn m) y • x) (dhe om y))
     change alternatizeUncurryFinCLM ℝ (V K n) ℂ (fderiv ℝ (η m om) y) = _
     rw [e, map_add, map_smul, add_comm]
     rfl
@@ -940,11 +952,9 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
         simp only [hcomp, compContinuousLinearMap_apply, ContinuousAlternatingMap.add_apply,
           ContinuousAlternatingMap.sum_apply, ContinuousAlternatingMap.smul_apply, bk]
       rw [e]
-      refine (nnnorm_add_le _ _).trans (add_le_add_right ((nnnorm_sum_le _ _).trans
-        (Finset.sum_le_sum fun t _ => ?_)) _)
-      rw [nnnorm_smul, nnnorm_neg]
-      refine mul_le_mul_left ?_ _
-      rw [← NNReal.coe_le_coe, coe_nnnorm, coe_nnnorm, Real.norm_eq_abs, Real.norm_eq_abs]
+      refine nnnorm_add_sum_alt _ _ (fun t => -fc t om) (fun t => ‖co t‖₊) fun t => ?_
+      rw [nnnorm_neg, ← NNReal.coe_le_coe, coe_nnnorm, coe_nnnorm, Real.norm_eq_abs,
+        Real.norm_eq_abs]
       exact fcb t om
     · cases o with
       | none =>
@@ -1033,7 +1043,8 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
   -- measurability on the product
   have pm : ∀ {j : ℕ} (w : Ω → Field (V K n) j),
       (StronglyMeasurable fun p : Ω × V K n => w p.1 p.2) →
-      Measurable fun p : Ω × V K n => ‖comp (w p.1) p.2‖₊ := fun w hw => (sm w hw).nnnorm
+      Measurable fun p : Ω × V K n => ‖comp (w p.1) p.2‖₊ := fun w hw =>
+    measurable_nnnorm_joint_alt (fun p : Ω × V K n => comp (w p.1) p.2) (sm w hw)
   have Gm : Measurable fun p : Ω × V K n => G p.1 p.2 := by
     refine (((pm (fun om => b om (S.k + 1)) (bj _)).add (pm We (wej _))).add
       (measurable_const.mul (pm (fun om => S.c₁.homo (S.k + 1) (b om) S.k) (homoj _)))).add
