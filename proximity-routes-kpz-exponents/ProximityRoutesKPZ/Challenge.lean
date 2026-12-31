@@ -15,9 +15,12 @@ the plane: if `D_r` is the length of the shortest route between two vertices at 
 orders of magnitude of `T_r` and of `Var D_r`?
 <https://www.stat.berkeley.edu/~aldous/Research/OP/random_proximity.html>
 
-`kpz_exponents` states the answer: `sd D_r` has order `r ^ (1/3)` and `T_r` has order
+`KPZStatement` is the answer: `sd D_r` has order `r ^ (1/3)` and `T_r` has order
 `r ^ (2/3)`, both for the two points nearest to `0` and `r`, and for two points put at `0` and `r`.
-`exists_poissonProcess` shows that the assumption on the random points can be satisfied.
+`PoissonProcessExists` says that the assumption on the random points can be satisfied.
+
+While the proof is unfinished, the two statements are propositions and this file proves nothing.
+`Solution` proves `PoissonProcessExists`; `KPZStatement` is open.
 -/
 
 @[expose] public section
@@ -34,19 +37,18 @@ universe u
 beta-skeletons with `1 ≤ β ≤ 2`) and for the Delaunay triangulation on a Poisson process of rate
 `1`, shortest routes have length fluctuations of order `r ^ (1/3)` and stray by order
 `r ^ (2/3)`. The constant `μ > 1` depends on the network only. -/
-theorem kpz_exponents (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) :
+def KPZStatement : Prop :=
+  ∀ E : Set ℂ → ℂ → ℂ → Prop, IsNetworkRule E →
     ∃ μ : ℝ, 1 < μ ∧ ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
       (ω : Ω → Set ℂ), IsPoissonProcess P ω →
       ExponentsHold P μ E (fun _ a => ω a) (fun _ a => nearest (ω a) 0)
           (fun r a => nearest (ω a) (r : ℂ)) ∧
         ExponentsHold P μ E (fun r a => ω a ∪ {0, (r : ℂ)}) (fun _ _ => {0})
-          (fun r _ => {(r : ℂ)}) := by
-  sorry
+          (fun r _ => {(r : ℂ)})
 
 /-- A Poisson point process of rate `1` in the plane exists. -/
-theorem exists_poissonProcess :
-    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
-      (ω : Ω → Set ℂ), IsPoissonProcess P ω := by
-  sorry
+def PoissonProcessExists : Prop :=
+  ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+    (ω : Ω → Set ℂ), IsPoissonProcess P ω
 
 end ProximityRoutesKPZ

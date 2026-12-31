@@ -122,8 +122,8 @@ noncomputable def choices : Finset (Fin k → {T : Finset (Fin k) // T.Nonempty}
 
 /-- Number of tuples of different points with the `i`-th one in `A i`. -/
 lemma encard_tuples_pi (S : Set ℂ) (hS : ∀ j, (S ∩ A j).Finite) :
-    (tuples S k ∩ Set.univ.pi A).encard = (∑ σ ∈ choices (k := k),
-      ∏ T, (S ∩ atom A T).ncard.descFactorial (Fintype.card {i // σ i = T}) : ℕ) := by
+    (tuples S k ∩ Set.univ.pi A).encard = Nat.cast (R := ℕ∞) (∑ σ ∈ choices (k := k),
+      ∏ T, (S ∩ atom A T).ncard.descFactorial (Fintype.card {i // σ i = T})) := by
   classical
   have hF : ∀ T, (S ∩ atom A T).Finite := by
     intro T
@@ -226,9 +226,7 @@ lemma IsPoissonProcess.campbell_pi [IsProbabilityMeasure P] (h : IsPoissonProces
     funext a
     rw [Measure.count_apply (hfin a).measurableSet,
       encard_tuples_pi A (ω a) fun j => h.finite_inter a (hAb j)]
-    simp only [G, N, Function.comp_apply]
-    push_cast
-    rfl
+    simp only [G, N, Function.comp_apply, ENat.toENNReal_coe, Nat.cast_sum, Nat.cast_prod]
   rw [e]
   refine ⟨hGm.comp hNm, ?_⟩
   have hmap := h.map_counts (atom A) (measurableSet_atom A hA) (isBounded_atom A hAb)

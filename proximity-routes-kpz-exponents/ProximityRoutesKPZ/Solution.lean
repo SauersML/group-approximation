@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import ProximityRoutesKPZ.Challenge
 public import ProximityRoutesKPZ.Poisson
 public import ProximityRoutesKPZ.Chains
 public import ProximityRoutesKPZ.SmallBall
@@ -11,21 +12,88 @@ public import ProximityRoutesKPZ.SmallBall
 /-!
 # What is proved so far
 
-`exists_poissonProcess` of the file `Challenge` is proved. The theorem `kpz_exponents` is not yet
-proved; see `PROGRESS.md`.
+`PoissonProcessExists` of the file `Challenge` is proved. `KPZStatement` is not yet proved.
+`kpz_of_openBounds` derives it from `OpenBounds`, the bounds on length and straying which remain to
+be proved; see `PROGRESS.md`.
 -/
 
 @[expose] public section
 
 set_option autoImplicit false
 
+open MeasureTheory
+
 namespace ProximityRoutesKPZ
 
+universe u
+
 /-- A Poisson point process of rate `1` in the plane exists. -/
-theorem exists_poissonProcess :
-    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω)
-      (_ : MeasureTheory.IsProbabilityMeasure P) (ω : Ω → Set ℂ), IsPoissonProcess P ω :=
+theorem exists_poissonProcess : PoissonProcessExists :=
   ⟨PoissonConstruction.Config, inferInstance, PoissonConstruction.configLaw, inferInstance,
     PoissonConstruction.points, PoissonConstruction.isPoisson⟩
+
+/-- **Open.** The two bounds on the length of routes of order `r ^ (1/3)`, as in `ExponentsHold`. -/
+def LengthOrder {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) (μ : ℝ)
+    (E : Set ℂ → ℂ → ℂ → Prop) (V s t : ℝ → Ω → Set ℂ) : Prop :=
+  ∃ c C r₀ : ℝ, 0 < c ∧ 0 < C ∧ ∀ r ≥ r₀,
+    let D : Ω → ℝ := fun a => routeDist E (V r a) (s r a) (t r a)
+    MemLp D 2 P ∧
+      c * r ^ (1 / 3 : ℝ) ≤ Real.sqrt (ProbabilityTheory.variance D P) ∧
+      Real.sqrt (ProbabilityTheory.variance D P) ≤ C * r ^ (1 / 3 : ℝ) ∧
+      |(∫ a, D a ∂P) - μ * r| ≤ C * r ^ (1 / 3 : ℝ)
+
+/-- **Open.** With high probability no shortest route strays much less or much more than
+`r ^ (2/3)`. That a shortest route exists is proved. -/
+def WanderingOrder {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
+    (E : Set ℂ → ℂ → ℂ → Prop) (V s t : ℝ → Ω → Set ℂ) : Prop :=
+  ∀ ε > (0 : ℝ), ∃ c C r₀ : ℝ, 0 < c ∧ 0 < C ∧ ∀ r ≥ r₀,
+    P {a | ∃ l, Connects E (V r a) (s r a) (t r a) l ∧
+        pathLength l = routeDist E (V r a) (s r a) (t r a) ∧
+        ¬ (c * r ^ (2 / 3 : ℝ) ≤ wandering l ∧ wandering l ≤ C * r ^ (2 / 3 : ℝ))}
+      ≤ ENNReal.ofReal ε
+
+lemma exponentsHold_of {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} {μ : ℝ}
+    {E : Set ℂ → ℂ → ℂ → Prop} {V s t : ℝ → Ω → Set ℂ} (hl : LengthOrder P μ E V s t)
+    (hw : WanderingOrder P E V s t)
+    (hex : ∀ᵐ a ∂P, ∀ r, ∃ l, Connects E (V r a) (s r a) (t r a) l ∧
+      pathLength l = routeDist E (V r a) (s r a) (t r a)) :
+    ExponentsHold P μ E V s t := by
+  refine ⟨hl, fun ε hε => ?_⟩
+  obtain ⟨c, C, r₀, hc, hC, h⟩ := hw ε hε
+  refine ⟨c, C, r₀, hc, hC, fun r hr => le_trans (measure_mono_ae ?_) (h r hr)⟩
+  filter_upwards [hex] with a ha hbad
+  by_contra hno
+  refine hbad ⟨ha r, fun l hl hlen => ?_⟩
+  by_contra hb
+  exact hno ⟨l, hl, hlen, hb⟩
+
+/-- **Open.** What is left of `KPZStatement`. -/
+def OpenBounds : Prop :=
+  ∀ E : Set ℂ → ℂ → ℂ → Prop, IsNetworkRule E →
+    ∃ μ : ℝ, 1 < μ ∧ ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (ω : Ω → Set ℂ), IsPoissonProcess P ω →
+      (LengthOrder P μ E (fun _ a => ω a) (fun _ a => nearest (ω a) 0)
+          (fun r a => nearest (ω a) (r : ℂ)) ∧
+        WanderingOrder P E (fun _ a => ω a) (fun _ a => nearest (ω a) 0)
+          (fun r a => nearest (ω a) (r : ℂ))) ∧
+      (LengthOrder P μ E (fun r a => ω a ∪ {0, (r : ℂ)}) (fun _ _ => {0})
+          (fun r _ => {(r : ℂ)}) ∧
+        WanderingOrder P E (fun r a => ω a ∪ {0, (r : ℂ)}) (fun _ _ => {0})
+          (fun r _ => {(r : ℂ)}))
+
+/-- The statement follows from the open bounds. -/
+theorem kpz_of_openBounds (H : OpenBounds.{u}) : KPZStatement.{u} := by
+  intro E hE
+  obtain ⟨μ, hμ, h⟩ := H E hE
+  refine ⟨μ, hμ, fun Ω _ P _ ω hω => ?_⟩
+  obtain ⟨⟨h1, h2⟩, h3, h4⟩ := h Ω P ω hω
+  refine ⟨exponentsHold_of h1 h2 ?_, exponentsHold_of h3 h4 ?_⟩
+  · filter_upwards [hω.ae_exists_shortest hE, hω.ae_nearest] with a ha hn r
+    have := ha ∅ Set.finite_empty (nearest (ω a) 0) (nearest (ω a) (r : ℂ)) (hn 0).2
+      (fun x hx => Or.inl hx.1) (fun x hx => Or.inl hx.1) (hn 0).1 (hn r).1
+    rwa [Set.union_empty] at this
+  · filter_upwards [hω.ae_exists_shortest hE] with a ha r
+    exact ha {0, (r : ℂ)} (Set.toFinite _) {0} {(r : ℂ)} (Set.finite_singleton _)
+      (by simp) (by simp) (Set.singleton_nonempty _) (Set.singleton_nonempty _)
 
 end ProximityRoutesKPZ

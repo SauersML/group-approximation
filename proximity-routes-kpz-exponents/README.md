@@ -9,12 +9,16 @@ relative neighbourhood graph, the beta-skeletons with `1 <= beta <= 2` and the D
 triangulation, the length has standard deviation of order `r^(1/3)` and the route strays by order
 `r^(2/3)`.
 
-**The Lean proof is not finished.** The statement is in `ProximityRoutesKPZ/Challenge.lean`. The
-written proof is in the repository SauersML/group-approximation, page
+**The Lean proof is not finished.** The statement is `KPZStatement` in
+`ProximityRoutesKPZ/Challenge.lean`. The written proof is in the repository
+SauersML/group-approximation, page
 `research/shortest-routes-in-proximity-networks-have-kpz-proof.md`; it was found and written by AI
 agents, directed by Sauers, and no human expert has checked it. See `PLAN.md` and `PROGRESS.md`.
 
 * **Main theorems.** Proved: `ProximityRoutesKPZ.exists_poissonProcess`,
-  `ProximityRoutesKPZ.exists_route_of_finite`, `ProximityRoutesKPZ.empty_disc_template`,
-  `ProximityRoutesKPZ.empty_disc_delaunay`, `ProximityRoutesKPZ.exists_shortest`.
-  Not proved: the theorem kpz_exponents.
+  `ProximityRoutesKPZ.IsPoissonProcess.campbell`, `ProximityRoutesKPZ.IsPoissonProcess.ae_noChain`,
+  `ProximityRoutesKPZ.IsPoissonProcess.ae_exists_shortest`,
+  `ProximityRoutesKPZ.SmallBall.small_ball_sum`, `ProximityRoutesKPZ.empty_disc_template`,
+  `ProximityRoutesKPZ.empty_disc_delaunay`, `ProximityRoutesKPZ.kpz_of_openBounds` (a reduction:
+  its hypothesis `OpenBounds` is not proved).
+  Not proved: the statement KPZStatement.
