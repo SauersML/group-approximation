@@ -69,6 +69,11 @@ Section 7 and the tools of Proposition 8.1 (added 12-31, second session):
   measures outside the disc).
 * `Tiles.lean`: a Poisson process is the gluing of independent contents of unit squares
   (`Law.isPoisson_glue`); `Law.tileLaw`.
+* `Shift.lean`: the cut map commutes with vertical shifts, so all sources on the left face have the
+  same law of the cost to the right face (`lintegral_toRight_shift`); `integral_min_delay` is the
+  integral over the delay used at the end of Proposition 8.1.
+
+All of the above builds in `[library]` mode (commit e2c03d31bf).
 
 ## Open
 
