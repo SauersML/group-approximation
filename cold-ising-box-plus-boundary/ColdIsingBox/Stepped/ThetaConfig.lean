@@ -42,8 +42,8 @@ def foot (K : Finset (Finset (Bond (k + 1)))) : Finset (Site k) :=
   (K.biUnion id).image fun b ↦ Fin.tail b.1
 
 theorem over_iff_foot (Q : Set (Site k)) (K : Finset (Finset (Bond (k + 1)))) :
-    Over Q K ↔ ∃ x ∈ foot K, x ∈ Q := by
-  unfold Over foot
+    GroupGas.Over Q K ↔ ∃ x ∈ foot K, x ∈ Q := by
+  unfold GroupGas.Over foot
   constructor
   · rintro ⟨b, hb, hQ⟩
     exact ⟨_, mem_image_of_mem _ hb, hQ⟩
@@ -80,9 +80,9 @@ theorem nearSum_eq_sum_foot (β : ℝ) (Λ : Finset (Site (k + 1))) (n : ℕ)
   unfold fval cutSum feet
   rw [← sum_fiberwise_of_maps_to (g := foot) (t := (contours Λ).powerset.image foot)
     fun K hK ↦ mem_image_of_mem _ (mem_filter.1 hK).1]
-  refine sum_congr rfl fun F _ ↦ sum_congr ?_ fun _ _ ↦ rfl
-  ext K
-  simp only [mem_filter, and_true, and_assoc]
+  refine sum_congr rfl fun F _ ↦ sum_congr (Finset.ext fun K ↦ ?_) fun _ _ ↦ rfl
+  rw [mem_filter, mem_cut, mem_cut]
+  simp only [and_true, and_assoc]
 
 /-- A foot that does not come near the changed cells does not notice the change. -/
 theorem fval_shift {β : ℝ} {B : Finset (Site k)} {H n : ℕ} (hk : 1 ≤ k) {Q : Set (Site k)}
@@ -92,11 +92,12 @@ theorem fval_shift {β : ℝ} {B : Finset (Site k)} {H n : ℕ} (hk : 1 ≤ k) {
     {F : Finset (Site k)} (hF : ∀ x ∈ F, x ∉ Q) :
     fval β (cylinder B H H) n τ₀ F = fval β (cylinder B H H) n τ F := by
   have e : ∀ σ : Site (k + 1) → ZMod 2, fval β (cylinder B H H) n σ F =
-      cutSum β (contours (cylinder B H H)) n σ (fun K ↦ ¬ Over Q K ∧ foot K = F) := by
+      cutSum β (contours (cylinder B H H)) n σ (fun K ↦ ¬ GroupGas.Over Q K ∧ foot K = F) := by
     intro σ
     unfold fval cutSum
-    refine sum_congr (filter_congr fun K _ ↦ ?_) fun _ _ ↦ rfl
-    refine and_congr_right fun _ ↦ and_congr_right fun _ ↦ ?_
+    refine sum_congr (Finset.ext fun K ↦ ?_) fun _ _ ↦ rfl
+    rw [mem_cut, mem_cut]
+    refine and_congr_right fun _ ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦ ?_
     refine ⟨fun hK ↦ ⟨fun ho ↦ ?_, hK⟩, fun h ↦ h.2⟩
     obtain ⟨x, hx, hQ⟩ := (over_iff_foot Q K).1 ho
     rw [hK] at hx
@@ -214,7 +215,7 @@ theorem compose_eq_shift_conf (P : Facts k) (hF : IsFamily g b₀ (S ∪ T)) (hT
       · exact hr c h
       · exact hreg c h
     rw [compose_of_regular hall, Groups.conf_of_regular P hT hreg, P.shift_flat, hsplit,
-      sum_union hdis]
+      sum_union hdis, add_comm]
   · obtain ⟨c, hcT, hirr⟩ : ∃ c ∈ T, ¬ Regular (c x) := by
       by_contra h
       exact hreg fun c hc ↦ by
@@ -229,7 +230,7 @@ theorem compose_eq_shift_conf (P : Facts k) (hF : IsFamily g b₀ (S ∪ T)) (hT
         sum_insert (fun h ↦ h₀' (mem_erase.1 h).2), height_flat, zero_add]
     have hcS : c ∉ insert b₀ S := fun h ↦ disjoint_left.1 hdis h hcT
     have he : (insert b₀ (S ∪ T)).erase c = insert b₀ S ∪ T.erase c := by
-      rw [hsplit, erase_union_distrib, erase_of_notMem hcS]
+      rw [hsplit, erase_union_distrib, erase_eq_of_notMem hcS]
     have hd : Disjoint (insert b₀ S) (T.erase c) := hdis.mono_right (erase_subset _ _)
     rw [compose_near_bad P hF hcF hnear, h₂, shift_shift, he, sum_union hd]
 
