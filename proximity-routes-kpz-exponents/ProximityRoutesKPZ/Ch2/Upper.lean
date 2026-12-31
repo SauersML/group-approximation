@@ -232,7 +232,7 @@ theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     intro i V
     have h1 : locCost E V (p i) (p (i + 1)) M n s
         = locCost E (V ∩ closedBall (p i) ρ) (p i) (p (i + 1)) M n s := by
-      refine locCost_of_agree hE hs le_rfl (by rw [inter_assoc, inter_self]) hM0 ?_
+      refine locCost_of_agree hE hs hρ.ge (by rw [inter_assoc, inter_self]) hM0 ?_
       rw [hp1]
       linarith
     simp only [hF, ← h1]

@@ -277,7 +277,7 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   set lam : ℝ := 2 * b * θ with hlam
   have hlam0 : 0 < lam := by positivity
   have hlamCs : lam * (Cs + 1) ≤ 1 := by
-    have h1 := mul_le_mul_of_nonneg_left (show θ ≤ 1 / (2 * b * (Cs + 1)) from min_le_left _ _)
+    have h1 := mul_le_mul_of_nonneg_left (show θ ≤ 1 / (2 * b * (Cs + 1)) by rw [hθ]; exact min_le_left _ _)
       (show (0 : ℝ) ≤ 2 * b * (Cs + 1) by positivity)
     rw [mul_one_div_cancel (by positivity)] at h1
     rw [hlam]
@@ -299,6 +299,7 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   have hSf0 : 0 ≤ Sf := tsum_nonneg hf0
   set B : ℝ := 4 * (1 + 4 * μ) with hB
   have hB1 : 1 ≤ B := by rw [hB]; linarith
+  clear_value B0 c3 F Cs R b θ lam κ N0 G f Sf B
   refine ⟨θ, 1 + 2 * Sf, B, hθ0, by linarith, hB1,
     fun Ω _ P _ ω hω L A hS x e he s k hs hQs hsL hk => ?_⟩
   have hL0 : 0 < L := one_pos.trans_le hS.one_le
@@ -328,6 +329,7 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     have := mul_lt_mul'' (not_le.1 h) (not_le.1 h) hW0.le hW0.le
     rw [pow_two] at hsW2
     linarith
+  clear_value Q W
   set n : ℕ := ⌈R * s⌉₊ with hn
   have hnlo : R * s ≤ n := Nat.le_ceil _
   have hnhi : (n : ℝ) ≤ R * s + 1 := (Nat.ceil_lt_add_one (by positivity)).le
@@ -338,9 +340,11 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   have h2n : (2 * n + 1 : ℝ) ≤ N0 * s := by
     have e1 : N0 * s = 2 * (R * s) + 5 * s := by rw [hN0]; ring
     linarith
+  clear_value n ρ
   set X : ℕ → ℤ → ℤ → Set ℂ → ℝ := fun i j j' V => Xp E V x e s W μ B0 k n i j j' with hX
   set Fn : ℕ → ℤ → ℤ → Set ℂ → ℝ≥0∞ := fun i j j' V =>
     ENNReal.ofReal (exp (θ * X i j j' V / Q)) with hFn
+  clear_value X Fn
   have hM0 : 0 ≤ μ * (B0 * s) := by positivity
   have hrp : Meas.RandomPoints (fun W : Law.Config => W.1) := Law.randomPoints
   have hXm : ∀ i j j', Measurable fun W : Law.Config => X i j j' W.1 := by
@@ -354,7 +358,10 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     exact Measurable.ite (measurableSet_allOcc Law.randomPoints _ n hs0)
       (((h1.max measurable_const).div_const μ).const_sub _) measurable_const
   have hFm : ∀ i j j', Measurable fun W : Law.Config => Fn i j j' W.1 := fun i j j' =>
-    ENNReal.measurable_ofReal.comp (measurable_exp.comp (((hXm i j j').const_mul _).div_const _))
+    by
+      simp only [hFn]
+      exact ENNReal.measurable_ofReal.comp (measurable_exp.comp
+        (((hXm i j j').const_mul _).div_const _))
   -- locality
   have hloc : ∀ i j j', ∀ V : Set ℂ, X i j j' (V ∩ closedBall (cen x e s W i j) ρ)
       = X i j j' V := by
@@ -398,9 +405,9 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       have e4 : R * s = 2 * (μ * (B0 * s)) + 100 * (μ * s) := by rw [hR]; ring
       have h1 := mul_le_mul_of_nonneg_right hμ hs0.le
       linarith
-    have h1 := Dc_le_of_agree (k := k) hE he (D := D) (M := μ * (B0 * s)) hs hW0.le hD0 hM0 le_rfl
+    have h1 := Dc_le_of_agree (k := k) hE he (D := D) (M := μ * (B0 * s)) hs hW0.le hD0 hM0 hρ.ge
       hnD ag ho hDd
-    have h2 := Dc_le_of_agree (k := k) hE he (D := D) (M := μ * (B0 * s)) hs hW0.le hD0 hM0 le_rfl
+    have h2 := Dc_le_of_agree (k := k) hE he (D := D) (M := μ * (B0 * s)) hs hW0.le hD0 hM0 hρ.ge
       hnD ag.symm (occ.1 ho) hDd
     rw [le_antisymm h1 h2]
   -- the errors of the roads and of the holes
@@ -481,7 +488,8 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       exact le_mul_of_one_le_left (abs_nonneg _) h1
     have hκ3 : κ * |(d : ℝ)| ≤ lam * c3 * (d : ℝ) ^ 2 := by
       rw [hκ]
-      exact mul_le_mul (mul_le_mul_of_nonneg_left (min_le_left _ _) hlam0.le) hdabs
+      exact mul_le_mul (mul_le_mul_of_nonneg_left (show min c3 (1 / (4 * μ)) ≤ c3 from min_le_left _ _)
+        hlam0.le) hdabs
         (abs_nonneg _) (by positivity)
     have hfarX : ∀ a, X i j j' (ω a) ≤ s - far W s j j' / μ := fun a => Xp_le_far hμ0
     have efar : far W s j j' = |(d : ℝ)| * W - W - s := by
@@ -504,7 +512,8 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
         rw [div_le_iff₀ hQ0]
         refine (mul_le_mul_of_nonneg_left h1 hlam0.le).trans ?_
         have h5 : κ ≤ lam * (1 / (4 * μ)) :=
-          mul_le_mul_of_nonneg_left (min_le_right _ _) hlam0.le
+          mul_le_mul_of_nonneg_left (show min c3 (1 / (4 * μ)) ≤ 1 / (4 * μ) from min_le_right _ _)
+          hlam0.le
         have h6 := mul_le_mul h5 (mul_le_mul_of_nonneg_left hQW (abs_nonneg (d : ℝ)))
           (by positivity) (by positivity)
         have e1 : lam * -(|(d : ℝ)| * W / (4 * μ)) = -(lam * (1 / (4 * μ)) * (|(d : ℝ)| * W)) := by
@@ -898,7 +907,7 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     have h1 := hD0b.add hD1b
     have hθH : 2 * θ * (9 * B0 + 1) * (Ch + Ch) ≤ 1 := by
       have h2 := mul_le_mul_of_nonneg_left
-        (show θ ≤ 1 / (4 * (9 * B0 + 1) * (Ch + 1)) from min_le_right _ _)
+        (show θ ≤ 1 / (4 * (9 * B0 + 1) * (Ch + 1)) by rw [hθ]; exact min_le_right _ _)
         (show (0 : ℝ) ≤ 4 * (9 * B0 + 1) * (Ch + 1) by positivity)
       rw [mul_one_div_cancel (by positivity)] at h2
       have h3 : 0 ≤ θ * (9 * B0 + 1) := by positivity
