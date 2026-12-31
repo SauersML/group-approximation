@@ -120,6 +120,7 @@ theorem exists_step_family (hk : 2 ≤ k) (hg : Tame g)
     fun U hU ↦ congrArg W (hψ U hU), fun U hU ↦ congrArg f (hψ U hU),
     fun φ ↦ Finset.sum_image fun U hU V hV h ↦ hinj hU hV h⟩
 
+set_option maxHeartbeats 1000000 in
 /-- **The standard groups relax given the special group.** -/
 theorem stepGroups_relax (hk : 2 ≤ k) : ∃ β₀ : ℝ, ∀ β ≥ β₀, ∀ (g : Cell k → ℤ)
     (Q : Finset (Site k)) (L H M R : ℕ) (b₀ : Cell k → Col) (S : Finset (Cell k → Col)),
@@ -177,15 +178,32 @@ theorem stepGroups_relax (hk : 2 ≤ k) : ∃ β₀ : ℝ, ∀ β ≥ β₀, ∀
     rw [e'] at h'
     have hmem : ∀ A ∈ insert G (insert G' 𝒮), A ∈ insert G 𝒮 ∨ A ∈ insert G' 𝒮 := by
       intro A hA
-      simp only [Finset.mem_insert] at hA ⊢
-      tauto
+      rcases Finset.mem_insert.1 hA with a | a
+      · exact Or.inl (Finset.mem_insert.2 (Or.inl a))
+      rcases Finset.mem_insert.1 a with a | a
+      · exact Or.inr (Finset.mem_insert.2 (Or.inl a))
+      · exact Or.inl (Finset.mem_insert_of_mem a)
     have hAd : Admissible Q M b₀ S (insert G (insert G' 𝒮)) := by
       refine ⟨fun A hA ↦ (hmem A hA).elim (h.allowed A) (h'.allowed A), fun A hA B hB hne ↦ ?_,
         fun A hA ↦ (hmem A hA).elim (h.special A) (h'.special A)⟩
       have key : (A ∈ insert G 𝒮 ∧ B ∈ insert G 𝒮) ∨ (A ∈ insert G' 𝒮 ∧ B ∈ insert G' 𝒮) ∨
           (A = G ∧ B = G') ∨ (A = G' ∧ B = G) := by
-        simp only [Finset.mem_insert] at hA hB ⊢
-        tauto
+        have split : ∀ C ∈ insert G (insert G' 𝒮), C = G ∨ C = G' ∨ C ∈ 𝒮 := fun C hC ↦
+          (Finset.mem_insert.1 hC).imp_right Finset.mem_insert.1
+        have old₁ : ∀ C ∈ 𝒮, C ∈ insert G 𝒮 := fun C hC ↦ Finset.mem_insert_of_mem hC
+        have old₂ : ∀ C ∈ 𝒮, C ∈ insert G' 𝒮 := fun C hC ↦ Finset.mem_insert_of_mem hC
+        have g₁ : ∀ C, C = G → C ∈ insert G 𝒮 := fun C hC ↦ Finset.mem_insert.2 (Or.inl hC)
+        have g₂ : ∀ C, C = G' → C ∈ insert G' 𝒮 := fun C hC ↦ Finset.mem_insert.2 (Or.inl hC)
+        rcases split A hA with a | a | a <;> rcases split B hB with b | b | b
+        · exact Or.inl ⟨g₁ A a, g₁ B b⟩
+        · exact Or.inr (Or.inr (Or.inl ⟨a, b⟩))
+        · exact Or.inl ⟨g₁ A a, old₁ B b⟩
+        · exact Or.inr (Or.inr (Or.inr ⟨a, b⟩))
+        · exact Or.inr (Or.inl ⟨g₂ A a, g₂ B b⟩)
+        · exact Or.inr (Or.inl ⟨g₂ A a, old₂ B b⟩)
+        · exact Or.inl ⟨old₁ A a, g₁ B b⟩
+        · exact Or.inr (Or.inl ⟨old₂ A a, g₂ B b⟩)
+        · exact Or.inl ⟨old₁ A a, old₁ B b⟩
       rcases key with ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩
       · exact h.apart A a B b hne
       · exact h'.apart A a B b hne
