@@ -39,7 +39,7 @@ Sections refer to `research/cold-ising-plus-boundary-mixes-fast-in-dimension-3-p
 | P2 symmetry | `i > 2L` from `i <= 2L`: rotate, reflect the height, exchange spins | **proved** (`Mixing/Step.lean`) |
 | P3 contours | relaxation of the contours given a stepped interface (section 2) | **proved** (`Stepped/Contours.lean`) |
 | P4 walls | walls and groups with one infinite wall (sections 4, 5) | **proved**: walls (`Stepped/Walls.lean`), groups (`Stepped/Groups.lean`) |
-| P5 law | law of a stepped interface by cluster expansion (sections 4, 5) | open |
+| P5 law | law of a stepped interface by cluster expansion (sections 4, 5) | **proved** (`Stepped/{Energy,Clusters,Removal,Law}.lean`) |
 | P6 removal | remove a finite group by single flips, given the step (section 4) | open |
 | P7 word | the step group as a random word (section 5 and [S], sections 4 to 6) | open |
 | P8 moves | move the step, compare conditional means (section 6) | open |

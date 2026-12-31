@@ -51,10 +51,16 @@
   free, given a kernel `M` with `pi M <= B pi`), `variance_le_of_typical` (compare with the free law
   on typical states), `pow_le_choose_mul` (mode of the binomial law, for estimate (10)). Still open
   in W5: the bound (6) on `log rho` (comes from P5), the random walk estimate (9), and (10).
-* `Stepped/Law.lean`: first half of P5, `Stepped.massOf_stair_near` (probability of a stepped
-  interface = energy and nearby clusters, error `12 |Lambda| e^(-(beta-72)(n+1))`). Next half of
-  P5: split `cost` and `nearSum` over the special group and the standard groups (flat version:
-  `Ising/InterfaceLaw.lean`, `GroupGas.lean`).
+* P5 (law of a stepped interface), **proved**:
+  `Stepped/Energy.lean` (columns = base plus standard walls; standard walls are flat outside the box,
+  can be removed, and `cost_remove` splits the energy into that of the base and the excesses),
+  `Stepped/Clusters.lean` (standard groups = groups without the base, i.e. all but the special
+  group; removing one leaves the others; the interface is shifted away from it; its pull on all
+  plaquettes, the special group included), `Stepped/Removal.lean` (`StepData`, `stepEnergy`,
+  `stepWeight`, `stepRemoval`, `stepInfluence`), `Stepped/Law.lean` (`massOf_stair_near`,
+  `stepData_stair`, `massOf_stair_stepWeight`: probability = constant * `stepWeight` * `exp t`).
+  `stepRemoval` and `stepInfluence` assume that the interfaces before and after removal lie in the
+  slab `H/2+1`; P6 has to supply this (flat version: `Ising/Heights.lean`, `GroupFamilies.lean`).
 
 Changes of the setup: the padding is now `K = C log_2 L` (before `C L`), as in the paper's proof for
 dimension three; the errors needed are now `L^(-2 (c1 + d + 1))`, so `err n L = L^(-(4 n + 14))`
@@ -67,7 +73,7 @@ No `sorry` anywhere. Open hypotheses:
    padding `C log_2 L` is enough for the proved resets; whether the paper's proof for `d >= 4`,
    which takes `C L`, works with it has not been checked.
 
-State: the library build is green at 9048b18f1d (31 Dec).
+State: the library build is green at 752b2473fe (31 Dec).
 
 ## Next step
 The goal is the theorem with no hypothesis, for every `d >= 3`. Open, in the order to take them:
@@ -77,8 +83,9 @@ The goal is the theorem with no hypothesis, for every `d >= 3`. Open, in the ord
    with `|log rho|` bounded on typical words. `Kinds` wants a finite set `A` of defect kinds (all of
    size at most `l`), `p` with `sum p e^(30 w) <= 1/1000`; the signs then have weight
    `P = (1 - sum p)/2`.
-3. P5, P6: law and removal for the special group; flat versions in `Ising/InterfaceWeight.lean`,
-   `GroupGas.lean`, `Removal.lean`, `Rearrange*.lean`, `Sweep*.lean`. `ClusterExpansion/` already
+3. P6: relaxation of the standard groups given the special group (from `stepRemoval`,
+   `stepInfluence`; flat: `Ising/GroupFamilies.lean`, `InterfacesRelax.lean`) and removal of a group
+   by single flips; flat versions in `Removal.lean`, `Rearrange*.lean`, `Sweep*.lean`. `ClusterExpansion/` already
    has the polymer expansion needed.
 4. P8.
 5. `d >= 4`: the paper `cold-ising-mixes-fast-in-dimension-4-and-higher` (or
