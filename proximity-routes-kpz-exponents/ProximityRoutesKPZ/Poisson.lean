@@ -191,10 +191,20 @@ lemma measurable_card_cellFin {A : Set ℂ} (hA : MeasurableSet A) (i : ℤ × �
     rw [card_filter_image]
     exact Finset.sum_congr rfl fun k _ => by split_ifs <;> rfl
   rw [h]
-  refine Finset.measurable_sum _ fun k _ => Measurable.ite
-    (p := fun p : ℕ → ℝ × ℝ => cellPoint i (p k) ∈ A ∧
-      ∀ l ∈ Finset.range k, cellPoint i (p l) ≠ cellPoint i (p k))
-    ?_ measurable_const measurable_const
+  refine Finset.measurable_sum _ fun k _ => ?_
+  have key : ∀ S : Set (ℕ → ℝ × ℝ), MeasurableSet S → (∀ p, p ∈ S ↔ cellPoint i (p k) ∈ A ∧
+      ∀ l ∈ Finset.range k, cellPoint i (p l) ≠ cellPoint i (p k)) →
+      Measurable fun p : ℕ → ℝ × ℝ => if cellPoint i (p k) ∈ A ∧
+        ∀ l ∈ Finset.range k, cellPoint i (p l) ≠ cellPoint i (p k) then 1 else 0 := by
+    intro S hS hmem
+    have e : (fun p : ℕ → ℝ × ℝ => if cellPoint i (p k) ∈ A ∧
+        ∀ l ∈ Finset.range k, cellPoint i (p l) ≠ cellPoint i (p k) then 1 else 0)
+        = S.indicator fun _ => (1 : ℕ) := by
+      funext p
+      rw [Set.indicator_apply]
+      exact if_congr (hmem p).symm rfl rfl
+    rw [e]
+    exact measurable_const.indicator hS
   have hm : ∀ m, Measurable fun p : ℕ → ℝ × ℝ => cellPoint i (p m) :=
     fun m => (measurable_cellPoint i).comp (measurable_pi_apply m)
   have hrest : MeasurableSet {p : ℕ → ℝ × ℝ |
@@ -204,7 +214,7 @@ lemma measurable_card_cellFin {A : Set ℂ} (hA : MeasurableSet A) (i : ℤ × �
       ext p; simp
     rw [e]
     exact Finset.measurableSet_biInter _ fun l _ => (measurableSet_eq_fun (hm l) (hm k)).compl
-  exact (hm k hA).inter hrest
+  exact key _ ((hm k hA).inter hrest) fun _ => Iff.rfl
 
 lemma unif_fiber (i : ℤ × ℤ) (z : ℂ) : unif {p | cellPoint i p = z} = 0 := by
   have h := Measure.map_apply (μ := unif) (measurable_cellPoint i) (measurableSet_singleton z)
