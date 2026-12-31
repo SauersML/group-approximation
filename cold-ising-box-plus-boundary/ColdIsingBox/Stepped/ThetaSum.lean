@@ -797,6 +797,10 @@ theorem vw_inr {α φ : Type*} [DecidableEq α] [DecidableEq φ] (meets : φ →
     (a : α → ℝ) (h : φ → Finset α → ℝ) (B : Finset (α ⊕ φ)) (F : φ) :
     vw meets a h B (.inr F) = h F (B.toLeft.filter fun G ↦ meets F G) := rfl
 
+theorem vw_inl {α φ : Type*} [DecidableEq α] [DecidableEq φ] (meets : φ → α → Prop)
+    (a : α → ℝ) (h : φ → Finset α → ℝ) (B : Finset (α ⊕ φ)) (G : α) :
+    vw meets a h B (.inl G) = a G := rfl
+
 set_option maxHeartbeats 800000 in
 -- the two classes have to be compared polymer by polymer
 /-- **`Θ_R` depends only on what the class does near `R`**: on which groups with cells in `R` are
@@ -864,7 +868,7 @@ theorem theta_congr (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S) (h' : Env g' Q 
     unfold wC wgt
     refine prod_congr rfl fun v hv ↦ ?_
     cases v with
-    | inl G => rfl
+    | inl G => rw [vw_inl, vw_inl]
     | inr F =>
       rw [vw_inr, vw_inr]
       have hFR : F ⊆ R := fun y hy ↦ psub K e A hA (mem_biUnion.2 ⟨_, hv, hy⟩)
