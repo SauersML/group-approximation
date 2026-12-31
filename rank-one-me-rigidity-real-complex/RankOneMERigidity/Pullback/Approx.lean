@@ -727,7 +727,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
       StronglyMeasurable fun p : Ω × V K n => comp (w p.1) p.2 := by
     intro j w hw
     exact (continuous_formComp j).comp_stronglyMeasurable
-      (hw.prodMk ((continuous_symm S.𝓗.L_cont).comp continuous_snd).stronglyMeasurable)
+      (hw.prodMk (continuous_symm S.𝓗.L_cont).comp_stronglyMeasurable measurable_snd.stronglyMeasurable)
   have homoj : JMeas fun om => S.c₁.homo (S.k + 1) (b om) := jMeas_homo S.c₁ _ bs bj
   have wuj : JMeas fun om => S.c₁.whit S.k (ext0 S.R (uu om)) := jMeas_whit S.c₁ _ uum
   have wej : JMeas fun om => S.c₁.whit (S.k + 1) (ext0 S.R (er om)) := jMeas_whit S.c₁ _ erm
@@ -759,11 +759,11 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
   have Zj : ∀ m, StronglyMeasurable fun p : Ω × V K n => Zf m p.1 p.2 := by
     intro m
     have h1 : StronglyMeasurable fun p : Ω × V K n => fderiv ℝ (bump S.c (Tn m)) p.2 :=
-      (((contDiff_bump (c := S.c) (Tn m)).continuous_fderiv (by simp)).comp
-        continuous_snd).stronglyMeasurable
+      ((contDiff_bump (c := S.c) (Tn m)).continuous_fderiv (by simp)).comp_stronglyMeasurable
+        measurable_snd.stronglyMeasurable
     have h3 : Continuous fun q : (V K n →L[ℝ] ℝ) × (V K n [⋀^Fin S.k]→L[ℝ] ℂ) =>
         q.1.smulRight q.2 :=
-      (ContinuousLinearMap.smulRightL ℝ (V K n) (V K n [⋀^Fin S.k]→L[ℝ] ℂ)).continuous₂
+      isBoundedBilinearMap_smulRight.continuous
     exact ((alternatizeUncurryFinCLM ℝ (V K n) ℂ (n := S.k)).continuous.comp
       h3).comp_stronglyMeasurable (h1.prodMk hj)
   have dηj : ∀ m, StronglyMeasurable fun p : Ω × V K n => extDeriv (η m p.1) p.2 := by
@@ -771,8 +771,8 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     have e : (fun p : Ω × V K n => extDeriv (η m p.1) p.2) = fun p =>
         Zf m p.1 p.2 + bump S.c (Tn m) p.2 • dh p.1 p.2 := funext fun p => dη m p.1 p.2
     rw [e]
-    exact (Zj m).add ((((contDiff_bump (c := S.c) (Tn m)).continuous.comp
-      continuous_snd).stronglyMeasurable).smul dhj)
+    exact (Zj m).add (((contDiff_bump (c := S.c) (Tn m)).continuous.comp_stronglyMeasurable
+      measurable_snd.stronglyMeasurable).smul dhj)
   have rj : ∀ m, StronglyMeasurable fun p : Ω × V K n => r m p.1 p.2 := fun m =>
     (sm (fun om => b om (S.k + 1)) (bj _)).sub (sm (fun om => extDeriv (η m om)) (dηj m))
   -- the dominating function

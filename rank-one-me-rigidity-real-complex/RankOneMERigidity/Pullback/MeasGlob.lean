@@ -53,11 +53,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {Ω : Type*} [MeasurableSpace Ω]
 
 theorem jMeas_const (a : Graded E) (ha : Smooth a) : JMeas fun _ : Ω => a := fun n =>
-  ((ha n).continuous.comp continuous_snd).stronglyMeasurable
+  (ha n).continuous.comp_stronglyMeasurable measurable_snd.stronglyMeasurable
 
 theorem jMeas_M {ι : Type*} (φ : ι → E → ℝ) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) (i : ι)
     {b : Ω → Graded E} (hb : JMeas b) : JMeas fun om => M φ i (b om) := fun n =>
-  (((hφ i).continuous.comp continuous_snd).stronglyMeasurable).smul (hb n)
+  ((hφ i).continuous.comp_stronglyMeasurable measurable_snd.stronglyMeasurable).smul (hb n)
 
 theorem jMeas_W1 {ι : Type*} (φ : ι → E → ℝ) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) (i : ι)
     {b : Ω → Graded E} (hb : JMeas b) : JMeas fun om => W1 φ i (b om) := by
@@ -66,10 +66,10 @@ theorem jMeas_W1 {ι : Type*} (φ : ι → E → ℝ) (hφ : ∀ i, ContDiff ℝ
   | zero => exact stronglyMeasurable_const
   | succ n =>
     have h1 : StronglyMeasurable fun p : Ω × E => fderiv ℝ (φ i) p.2 :=
-      (((hφ i).continuous_fderiv (by simp)).comp continuous_snd).stronglyMeasurable
+      ((hφ i).continuous_fderiv (by simp)).comp_stronglyMeasurable measurable_snd.stronglyMeasurable
     have h2 := h1.prodMk (hb n)
     have h3 : Continuous fun q : (E →L[ℝ] ℝ) × (E [⋀^Fin n]→L[ℝ] ℂ) => q.1.smulRight q.2 :=
-      (ContinuousLinearMap.smulRightL ℝ E (E [⋀^Fin n]→L[ℝ] ℂ)).continuous₂
+      isBoundedBilinearMap_smulRight.continuous
     exact ((alternatizeUncurryFinCLM ℝ E ℂ (n := n)).continuous.comp h3).comp_stronglyMeasurable h2
 
 theorem jMeas_EW {ι : Type*} (φ : ι → E → ℝ) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) (l : List ι)
@@ -107,8 +107,8 @@ theorem jMeas_const0 {a : Ω → ℂ} (ha : Measurable a) :
         map_smul' := fun _ _ => by
           ext v
           rfl }
-    exact (L.continuous_of_finiteDimensional.measurable.comp
-      (ha.comp measurable_fst)).stronglyMeasurable
+    exact L.continuous_of_finiteDimensional.comp_stronglyMeasurable
+      (ha.comp measurable_fst).stronglyMeasurable
   | succ n => exact stronglyMeasurable_const
 
 theorem jMeas_whit (m : ℕ) {a : Ω → (Fin (m + 1) → Γ) → ℂ} (ha : ∀ x, Measurable fun om => a om x) :

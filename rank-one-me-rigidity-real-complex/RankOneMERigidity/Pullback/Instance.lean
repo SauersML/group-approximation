@@ -77,17 +77,17 @@ theorem whit_delta_eq_zero [DecidableEq H] (m : ℕ) (y : Fin (m + 1) → H)
   have hn : y i ∉ c'.near _ hA := by
     rw [c'.mem_near]
     rintro ⟨z, hz, h0⟩
-    exact hrU hz (Set.mem_smul_set_iff_inv_smul_mem.2 (subset_tsupport _ h0))
-  change ∑ᶠ x : Fin (m + 1) → H, c'.term x (const0 ((Pi.single y 1 : (Fin (m + 1) → H) → ℂ) x)) n w
+    exact hrU hz (Set.mem_smul_set_iff_inv_smul_mem.2 h0)
+  change ∑ᶠ x : Fin (m + 1) → H, c'.term x (Cover.const0 ((Pi.single y 1 : (Fin (m + 1) → H) → ℂ) x)) n w
     = 0
   refine finsum_eq_zero_of_forall_eq_zero fun x => ?_
   by_cases h : x = y
   · subst h
-    exact (c'.term_eventually_zero (smooth_const0 _) hA hn
+    exact (c'.term_eventually_zero (Cover.smooth_const0 _) hA hn
       (Metric.closedBall_mem_nhds w hr) n).self_of_nhds
   · rw [Pi.single_eq_of_ne h]
-    have h0 : c'.term x (const0 (E := E) 0) = 0 := by
-      have e : const0 (E := E) 0 = (0 : ℝ) • const0 (E := E) 0 := by
+    have h0 : c'.term x (Cover.const0 (E := E) 0) = 0 := by
+      have e : Cover.const0 (E := E) 0 = (0 : ℝ) • Cover.const0 (E := E) 0 := by
         rw [zero_smul]
         funext n w
         cases n with
@@ -136,7 +136,7 @@ theorem tmap_expand [DecidableEq H] (m : ℕ) (x : Fin (m + 1) → G)
   have hbS : ∀ z ∈ S, b z = a z := by
     intro z hz
     change ∑ y ∈ S, (a y : ℂ) * (Pi.single y 1 : _ → ℂ) z = a z
-    rw [sum_eq_single z]
+    rw [Finset.sum_eq_single z]
     · rw [Pi.single_eq_same, mul_one]
     · intro y _ hy
       rw [Pi.single_eq_of_ne hy.symm, mul_zero]
@@ -161,9 +161,9 @@ theorem timg_apply [DecidableEq H] (m : ℕ) (x : Fin (m + 1) → G) (y : Fin (m
     timg c c' F hf m x y = coef c c' f m x y := by
   classical
   unfold timg
-  rw [Finsupp.finset_sum_apply]
+  rw [Finsupp.coe_finsetSum, Finset.sum_apply]
   by_cases hy : y ∈ tset c c' F hf m x
-  · rw [sum_eq_single y]
+  · rw [Finset.sum_eq_single y]
     · rw [single_eq_same]
     · exact fun z _ hz => single_eq_of_ne hz.symm
     · exact fun h => absurd hy h
@@ -224,9 +224,10 @@ theorem theta_bd [DecidableEq H] (n : ℕ) (z : Ch G (n + 1)) :
             ∑ j : Fin (m + 2), (-1 : ℝ) ^ (j : ℕ) *
               (if y ∘ j.succAbove = w then 1 else 0) := by
           intro y
-          rw [bd_single, Finsupp.finset_sum_apply]
+          rw [bd_single, Finsupp.coe_finsetSum, Finset.sum_apply]
           refine sum_congr rfl fun j _ => ?_
           rw [Finsupp.smul_apply, smul_eq_mul, single_apply]
+          split_ifs <;> simp
         have ha : cdelta (Pi.single w 1 : (Fin (m + 1) → H) → ℂ) =
             fun y => ((bd (m + 1) (single y 1) w : ℝ) : ℂ) := by
           funext y
@@ -238,14 +239,14 @@ theorem theta_bd [DecidableEq H] (n : ℕ) (z : Ch G (n + 1)) :
         rw [ha, tmap_expand c c' F hf (m + 1) x fun y => bd (m + 1) (single y 1) w,
           Complex.re_sum]
         unfold timg
-        rw [map_sum, Finsupp.finset_sum_apply]
+        rw [map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
         refine sum_congr rfl fun y _ => ?_
         have es : single y (coef c c' f (m + 1) x y) =
             coef c c' f (m + 1) x y • single y (1 : ℝ) := by rw [smul_single_one]
         rw [es, map_smul, Finsupp.smul_apply, smul_eq_mul, Complex.re_ofReal_mul, coef, mul_comm]
       have hR : theta c c' F hf (m + 1) (bd (m + 1) (single x 1)) w =
           (cdelta (tmap c c' f m (Pi.single w 1)) x).re := by
-        rw [bd_single, map_sum, Finsupp.finset_sum_apply]
+        rw [bd_single, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
         unfold cdelta
         rw [Complex.re_sum]
         refine sum_congr rfl fun j _ => ?_
@@ -389,7 +390,7 @@ theorem chainFamily (hF : Fills R) (h1 : R.near 1 1) :
   push s om j z := by
     by_cases h : om ∈ 𝒜.good
     · simp only [fam, if_pos h, if_pos ((𝒜.good_g s om).2 h), LinearMap.comp_apply]
-      rw [θ_g 𝒜 F s h, ← retr_push]
+      rw [θ_g F 𝒜 s h, ← retr_push]
       congr 1
       have e : 𝒜.v (s • om) = (s * ·) ∘ 𝒜.v om := funext fun t => 𝒜.v_g s om h t
       rw [e]
@@ -412,7 +413,7 @@ theorem fam_h (t : H) (om : Ω) :
   · rw [fam, fam, if_pos h, if_pos ((𝒜.good_h t om).2 h)]
     refine LinearMap.ext fun z => ?_
     simp only [LinearMap.comp_apply]
-    rw [θ_h 𝒜 F t h]
+    rw [θ_h F 𝒜 t h]
     congr 1
     change mapDomain _ (mapDomain _ _) = mapDomain _ _
     rw [← mapDomain_comp]
@@ -434,7 +435,7 @@ theorem cMeas_fam (j : ℕ) (x : Fin j → G) :
   have h1 : CMeas fun om => 𝒜.θ (c := c) (c' := c') F om j (single x 1) := by
     cases j with
     | zero => exact cMeas_const (push (fun _ => (1 : H)) 0 (single x 1))
-    | succ m => exact cMeas_θ 𝒜 F m x
+    | succ m => exact cMeas_θ F 𝒜 m x
   have h2 : CMeas fun om =>
       push (𝒜.v om) j (𝒜.θ (c := c) (c' := c') F om j (single x 1)) := by
     have hA : ∀ y : Fin j → H, CMeas fun om => single (𝒜.v om ∘ y) (1 : ℝ) := by
@@ -485,7 +486,7 @@ def geo (hF : Fills R) (h1 : R.near 1 1) (hg : ∀ g : G, Measurable fun om : Ω
   v_h := 𝒜.v_h
   fib := 𝒜.fib
   ρ := retr R
-  ρ_bd n z := bd_retr R hF h1 n z
+  ρ_bd n z := (bd_retr R hF h1 n z).symm
   ρ_g g n z := retr_push R g n z
   ρ_rips n x t ht := by
     cases n with
@@ -493,8 +494,8 @@ def geo (hF : Fills R) (h1 : R.near 1 1) (hg : ∀ g : G, Measurable fun om : Ω
     | succ n => exact isR_retr R h1 n _ t ht
   θ := 𝒜.θ (c := c) (c' := c') F
   θ_bd om _ z := theta_bd c c' F (𝒜.f_smooth om) (k + 2) z
-  θ_g g om hω n z := θ_g 𝒜 F g hω n z
-  θ_h t om hω n z := θ_h 𝒜 F t hω n z
+  θ_g g om hω n z := θ_g F 𝒜 g hω n z
+  θ_h t om hω n z := θ_h F 𝒜 t hω n z
   θ_rips om _ n x _ y hy := by
     cases n with
     | zero => exact fun i => i.elim0
@@ -513,7 +514,7 @@ def geo (hF : Fills R) (h1 : R.near 1 1) (hg : ∀ g : G, Measurable fun om : Ω
   θ_meas n x y := by
     cases n with
     | zero => exact measurable_const
-    | succ m => exact cMeas_θ 𝒜 F m x y
+    | succ m => exact cMeas_θ F 𝒜 m x y
   U := htpy R (𝒜.fam (c := c) (c' := c') F R) (k + 1)
   U' := htpy R (𝒜.fam (c := c) (c' := c') F R) (k + 2)
   U_g g om _ z := htpy_push R _ g (k + 1) om z
