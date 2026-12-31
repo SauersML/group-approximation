@@ -150,7 +150,7 @@ lemma isClosed_exists_cond {n μ K : ℝ} (hμ : 1 ≤ μ) (hK : 1 ≤ K) (s : �
     induction k with
     | zero =>
       intro z c
-      rw [Subsingleton.elim c 0, dist_self]
+      rw [Fin.fin_one_eq_zero c, dist_self]
       simp
     | succ k ih =>
       intro z c
