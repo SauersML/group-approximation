@@ -159,7 +159,7 @@ theorem rng_reachable_of_noChain {V : Set ℂ} (hV : ∀ R : ℝ, (V ∩ closedB
   exact hanti (himono (Nat.succ_lt_succ hab))
 
 /-- The steps of a tuple. -/
-def steps {n : ℕ} (f : Fin (n + 1) → ℂ) : Fin n → ℂ := fun i => f i.succ - f i.castSucc
+noncomputable def steps {n : ℕ} (f : Fin (n + 1) → ℂ) : Fin n → ℂ := fun i => f i.succ - f i.castSucc
 
 lemma steps_cons {n : ℕ} (x : ℂ) (g : Fin (n + 1) → ℂ) :
     steps (Fin.cons x g : Fin (n + 2) → ℂ) = Fin.cons (g 0 - x) (steps g) := by
@@ -206,13 +206,25 @@ lemma measurePreserving_steps (n : ℕ) :
           ∘ MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 2) => ℂ) 0 := by
       funext f
       obtain ⟨x, g, rfl⟩ : ∃ x g, f = Fin.cons x g := ⟨f 0, Fin.tail f, (Fin.cons_self_tail f).symm⟩
+      have ha : ∀ (m : ℕ) (f : Fin (m + 1) → ℂ),
+          MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 1) => ℂ) 0 f = (f 0, Fin.tail f) := by
+        intro m f
+        change (f 0, Fin.removeNth 0 f) = _
+        rw [Fin.removeNth_zero]
+      have hb : ∀ (m : ℕ) (y : ℂ) (k : Fin m → ℂ),
+          (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 1) => ℂ) 0).symm (y, k)
+            = Fin.cons y k := by
+        intro m y k
+        change Fin.insertNth 0 y k = _
+        rw [Fin.insertNth_zero']
       rw [steps_cons]
-      rfl
+      simp only [Function.comp_apply, Prod.map_apply, id_eq, ha, Fin.cons_zero, Fin.tail_cons]
+      exact Prod.ext rfl (hb n _ _).symm
     rw [e]
     exact h
 
 /-- Steps shorter than `s` with strictly decreasing lengths. -/
-def descSteps (n : ℕ) (s : ℝ) : Set (Fin n → ℂ) :=
+noncomputable def descSteps (n : ℕ) (s : ℝ) : Set (Fin n → ℂ) :=
   {y | (∀ i, ‖y i‖ < s) ∧ StrictAnti fun i => ‖y i‖}
 
 lemma measurableSet_descSteps (n : ℕ) (s : ℝ) : MeasurableSet (descSteps n s) := by
@@ -277,7 +289,7 @@ lemma factorial_mul_volume_descSteps (n : ℕ) (s : ℝ) :
   exact h
 
 /-- Chains of `n` steps which start in the disc of radius `R`. -/
-def chainSet (n : ℕ) (R s : ℝ) : Set (Fin (n + 1) → ℂ) :=
+noncomputable def chainSet (n : ℕ) (R s : ℝ) : Set (Fin (n + 1) → ℂ) :=
   (fun f => (f 0, steps f)) ⁻¹' (closedBall (0 : ℂ) R ×ˢ descSteps n s)
 
 lemma measurableSet_chainSet (n : ℕ) (R s : ℝ) : MeasurableSet (chainSet n R s) :=
@@ -301,7 +313,8 @@ theorem IsPoissonProcess.ae_noChain (h : IsPoissonProcess P ω) : ∀ᵐ a ∂P,
       have hle : ∀ n : ℕ, P Bad ≤ c * ENNReal.ofReal (d.toReal ^ n / (n)!) := by
         intro n
         have h1 : P Bad ≤ volume (chainSet n R s) :=
-          (measure_mono fun a ha => ha n).trans
+          (measure_mono fun a (ha : ∀ m : ℕ,
+              (tuples (ω a) (m + 1) ∩ chainSet m R s).Nonempty) => ha n).trans
             (h.measure_exists_tuple_le (measurableSet_chainSet n R s))
         have h2 : volume (chainSet n R s) = c * volume (descSteps n s) := by
           rw [chainSet, (measurePreserving_steps n).measure_preimage
