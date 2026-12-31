@@ -274,10 +274,8 @@ theorem hasTestPair_real {𝓗 : Space (V ℝ n) (Bdry ℝ n)} (h𝓗 : IsHypSpa
     have h1 : (Matrix.of fun a c => h a (e c)) = (1 : Matrix _ _ ℂ) := by
       ext a c
       change ((e.coord a (e c) : ℝ) : ℂ) = _
-      rw [Module.Basis.coord_apply, e.repr_self, Matrix.one_apply, Finsupp.single_apply]
-      by_cases hac : a = c
-      · rw [hac, if_pos rfl, if_pos rfl, Complex.ofReal_one]
-      · rw [if_neg (Ne.symm hac), if_neg hac, Complex.ofReal_zero]
+      simp only [Module.Basis.coord_apply, e.repr_self, Matrix.one_apply, Finsupp.single_apply]
+      split_ifs <;> simp_all [eq_comm]
     rw [h1, Matrix.det_one, mul_one]
     exact mul_ne_zero (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
       (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
@@ -317,7 +315,7 @@ theorem hasTestPair_real {𝓗 : Space (V ℝ n) (Bdry ℝ n)} (h𝓗 : IsHypSpa
         rw [h2]
         have h4 := mul_le_mul_of_nonneg_left h3 (inv_nonneg.2 hs0.le)
         have h5 := inv_nonneg.2 hs0.le
-        linarith
+        exact h4.trans (by rw [mul_one]; linarith)
       have h6 := mul_le_mul_of_nonneg_left h1 (mul_nonneg hc0 (sq_nonneg t))
       rw [hn]
       nlinarith [h6]
@@ -485,6 +483,7 @@ theorem hasTestPair_complex {𝓗 : Space (V ℂ n) (Bdry ℂ n)} (h𝓗 : IsHyp
       simp only [hL, LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply,
         ContinuousLinearMap.coe_coe, smul_eq_mul, LinearMap.zero_apply] at h1
       rw [Fin.sum_univ_add] at h1
+      simp only [hh, Fin.append_left, Fin.append_right] at h1
       simpa [hh, Fin.append_left, Fin.append_right, coordZ_apply, coordZbar_apply,
         Pi.single_apply, apply_ite, mul_ite] using h1
     have hz : ∀ i : Fin (m + 1),

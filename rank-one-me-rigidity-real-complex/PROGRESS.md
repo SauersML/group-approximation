@@ -1,5 +1,23 @@
 # Progress
 
+## Current goal (unconditional): prove `PullbackDensity` for the two test forms
+
+Route found that avoids Dodziuk's theorem, triangulations and the Poincaré lemma. Only forms with
+bounded Poincaré series (`TestForm`) need to be approximated.
+
+1. Cochains on the ordered Rips complex of `Γ` (acyclic by the Rips lemma); finitely many orbits.
+2. Simplices in the chart by iterated cones, made equivariant by translating the first vertex.
+3. `I a` = integrals of a test form over these simplices: square summable by the Poincaré series.
+4. `W c` = Whitney forms of a partition of unity. For a test form, `a - W (I a) = d (h a)` with
+   an explicit cone homotopy `h`, and `h a` is in `L²`.
+5. `Θ c' = I (F^* (W' c'))` and a measurable equivariant chain map `B` back. `Θ ∘ B` is homotopic
+   to the identity by acyclicity. Cut off the rows; errors have small von Neumann rank.
+6. `Dimension/Chase.lean` (done, rank theory ported from constantterm/gln 9924a353, Apache-2.0):
+   the complement of the pullback classes is zero. Apply `W`, then step 4.
+7. The von Neumann algebra of the coupling: hull of a positive definite class function (to port
+   from gln `TracialUltrapower`).
+
+
 ## State
 Library mode: no `sorry` anywhere. The four theorems of `Solution.lean` take one hypothesis,
 `Lib.Taut.PullbackDensity` (`RankOneMERigidity/Reduction/Degree.lean`), for `ℝ` in even dimension
