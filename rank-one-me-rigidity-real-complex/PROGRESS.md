@@ -1,8 +1,11 @@
 # Progress
 
 ## Done
-All files of the package are written; see PLAN.md. State of compilation: see the last
-`[library rank-one-me-rigidity-real-complex]` run on GitHub.
+All files of the package compile (GitHub Actions run 52900663615, commit 04c9b12dfa,
+Lean 4.37.0: `Build completed successfully`), including Challenge and Solution; see PLAN.md.
+That run is red only because the workflow's Build step fails on any `sorry` outside
+Challenge.lean, in library mode too, and `Reduction/Degree.lean` has one. So the later step that
+checks the axioms of all library files did not run.
 
 ## Remaining sorries (outside Challenge.lean): 1
 `Lib.Taut.naturalDegreeNeZero`, `RankOneMERigidity/Reduction/Degree.lean`. Needs items 1-7 of
