@@ -81,7 +81,7 @@ theorem linked_translate (w : Site d) {A : Finset (Bond d)} (h : Linked near A) 
     exact ⟨a, mem_sdiff.2 ⟨ha, fun c ↦ hxB (e ▸ (mem_filter.1 c).2)⟩⟩
   obtain ⟨a, ha, b, hb, hab⟩ := h _ (filter_subset _ _) h₁ h₂
   obtain ⟨haA, haB⟩ := mem_sdiff.1 ha
-  refine ⟨translate w a, mem_sdiff.2 ⟨mem_image_of_mem _ haA, fun c ↦
+  refine ⟨Compare.translate w a, mem_sdiff.2 ⟨mem_image_of_mem _ haA, fun c ↦
     haB (mem_filter.2 ⟨haA, c⟩)⟩, Compare.translate w b, (mem_filter.1 hb).2, translate_near w hab⟩
 
 theorem contours_translate (w : Site d) {Λ : Finset (Site d)} {Γ : Finset (Bond d)}
