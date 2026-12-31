@@ -190,7 +190,7 @@ lemma lintegral_toRight_shift (h : IsPoissonProcess P ω) (hE : IsNetworkRule E)
     fun x V => level ⟨E, V.1, n, μ, K⟩ (rightFace n) x 0 with hG
   have Gm : ∀ x : ℂ, x.re = 0 → Measurable (G x) := by
     intro x hx
-    exact measurable_level (ω := fun V : Law.Config.{0} => V.1) Law.randomPoints hE hv
+    exact measurable_level (ω := fun V : Law.Config => V.1) Law.randomPoints hE hv
       (isClosed_rightFace n) measurable_id measurable_const measurable_const fun _ => face x hx
   have Ge : ∀ {Ω' : Type u} [MeasurableSpace Ω'] {P' : Measure Ω'} [IsProbabilityMeasure P']
       {ω' : Ω' → Set ℂ} (h₀ : IsPoissonProcess P' ω') (x : ℂ), x.re = 0 →
