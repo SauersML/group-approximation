@@ -173,7 +173,7 @@ theorem cone0_smul {q : ℕ} (r : ℝ) (a : Field E (q + 1)) : cone0 (r • a) =
   rw [← intervalIntegral.integral_smul]
   refine intervalIntegral.integral_congr fun t _ => ?_
   rw [Pi.smul_apply, curryLeft_smul]
-  exact smul_comm _ _ _
+  exact smul_comm (t ^ q) r ((a (t • z)).curryLeft z)
 
 theorem K_add (g : Diffeo E) {a b : Graded E} (ha : Smooth a) (hb : Smooth b) :
     K g (a + b) = K g a + K g b := by
@@ -471,7 +471,6 @@ theorem sum_EW_insert (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) {U : Set E} (hU : I
       Filter.eventuallyEq_of_mem (hU.mem_nhds hz) h1
     rw [← fderiv_fun_sum fun i _ => (hφ i).differentiable (by simp) z, e.fderiv_eq,
       fderiv_fun_const]
-    rfl
   have base : ∀ (b : Graded E) (n : ℕ), ∑ t, W1 φ t b n z = 0 := by
     intro b n
     cases n with
@@ -481,7 +480,7 @@ theorem sum_EW_insert (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) {U : Set E} (hU : I
         refine ContinuousLinearMap.ext fun u => ?_
         rw [_root_.sum_apply]
         change ∑ t, fderiv ℝ (φ t) z u • b n z = 0
-        rw [← sum_smul, ← _root_.sum_apply, h0, ContinuousLinearMap.zero_apply,
+        rw [← sum_smul, ← _root_.sum_apply, h0, _root_.zero_apply,
           zero_smul]
       have h := map_sum (alternatizeUncurryFinCLM ℝ E ℂ)
         (fun t => (fderiv ℝ (φ t) z).smulRight (b n z)) univ

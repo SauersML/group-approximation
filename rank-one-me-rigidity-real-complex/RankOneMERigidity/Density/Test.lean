@@ -296,6 +296,7 @@ section Real
 
 variable {n m : ℕ}
 
+set_option maxHeartbeats 2000000 in
 theorem hasTestPair_real {𝓗 : Space (V ℝ n) (Bdry ℝ n)} (h𝓗 : IsHypSpace 𝓗)
     (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ (V ℝ n)) : HasTestPair 𝓗 e := by
   have hN : Module.finrank ℝ (V ℝ n) = (m + 1) + (m + 1) := by
@@ -554,6 +555,7 @@ theorem detForm_comp_radialM (y : V ℂ n) (f : Fin n → V ℂ n →L[ℝ] ℂ)
     simp [hb]
   rw [h1, Matrix.det_mul, Matrix.det_transpose, LinearMap.det_toMatrix, mul_comm]
 
+set_option maxHeartbeats 2000000 in
 theorem hasTestPair_complex {𝓗 : Space (V ℂ n) (Bdry ℂ n)} (h𝓗 : IsHypSpace 𝓗)
     (e : Module.Basis (Fin ((m + 1) + (m + 1))) ℝ (V ℂ n)) : HasTestPair 𝓗 e := by
   have hN : Module.finrank ℝ (V ℂ n) = (m + 1) + (m + 1) := by
