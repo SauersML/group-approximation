@@ -224,8 +224,9 @@ def Outer (C : Finset (ℤ × ℤ)) : Set (ℤ × ℤ) := {b | Joined {x | ¬ Nb
 lemma not_Nb_of_far {b : ℤ × ℤ} (h : rad C + 3 < b.1 ∨ rad C + 3 < b.2 ∨ b.1 < -(rad C + 3) ∨
     b.2 < -(rad C + 3)) : ¬ Nb C 3 b := by
   rintro ⟨c, hc, h1, h2⟩
-  have r := le_rad hc
-  rw [abs_le] at r h1 h2
+  have r1 := abs_le.1 (le_rad hc).1
+  have r2 := abs_le.1 (le_rad hc).2
+  rw [abs_le] at h1 h2
   push_cast at h1 h2
   omega
 
@@ -564,7 +565,7 @@ lemma Setting.roads_out (h : Setting m V C) {s : ℂ} (hs : s ∈ pts m V C)
       by_cases hu4 : Nb C 4 (big m u)
       · have hru := hI.1 hu4
         have hlong1 : 3 * m < dist u v → Nb C 1 (big m u) := fun hlong =>
-          h.long_avoid hr hlong ends.1 (dist_comm u v).le hu4
+          h.long_avoid hr hlong ends.1 le_rfl hu4
         by_cases hv4 : Nb C 4 (big m v)
         · refine ⟨fun _ => ?_, fun hc => (hc hv4).elim⟩
           rcases le_or_gt (dist u v) (3 * m) with hsh | hlong
@@ -591,7 +592,7 @@ lemma Setting.roads_out (h : Setting m V C) {s : ℂ} (hs : s ∈ pts m V C)
             by_contra hlong
             rw [not_le] at hlong
             exact far_of_long hlong v hvv
-              (h.long_avoid hr hlong (dist_comm v u ▸ le_rfl) ends.2 hv4)
+              (h.long_avoid hr hlong (dist_comm v u).le ends.2 hv4)
           have hn := near_of_short hsh
           have hv3 : ¬ Nb C 3 (big m v) := fun h3 => hu4 (h3.step hn.symm)
           refine ⟨fun _ => ?_, fun hc => (hc hv4).elim⟩
@@ -612,7 +613,7 @@ lemma Setting.roads_out (h : Setting m V C) {s : ℂ} (hs : s ∈ pts m V C)
                 · exact mem_closedBall.2 ends.2
               exact far_of_long hlong z hz
                 (h.long_avoid hr hlong hzuv.1 hzuv.2 (h3.mono (by norm_num)))
-            exact joined_mono hfar (joined_of_convex hL (convex_segment u v) huv hvv)
+            exact joined_mono (fun i hi => hfar i hi) (joined_of_convex hL (convex_segment u v) huv hvv)
   obtain ⟨hoX, hfin⟩ := main o hpath
   rcases hfin with hd | hI
   · exact hd
@@ -884,7 +885,7 @@ noncomputable def lenConst (m : ℕ) : ℝ := 3 * m + 1 + 27378 * side m ^ 2
 /-- The length of a path of roads without repeated points. -/
 lemma Setting.pathLength_le (h : Setting m V C) {l : List ℂ} (hc : l.IsChain (Road m V C))
     (hn : l.Nodup) :
-    pathLength l ≤ lenConst m * (C.card + (nearPts m V C).ncard) := by
+    pathLength l ≤ lenConst m * ((C.card : ℝ) + ((nearPts m V C).ncard : ℝ)) := by
   classical
   have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   have hL := side_pos h.pos
@@ -1002,7 +1003,8 @@ lemma Setting.pathLength_le (h : Setting m V C) {l : List ℂ} (hc : l.IsChain (
       · exact (key q.1 q.2 p.1 p.2 uq up hlt).symm
       · exact key p.1 p.2 q.1 q.2 up uq hlt
     intro p hp q hq hpq
-    exact List.Pairwise.forall (fun _ _ h => h.symm) hdiff hp hq hpq
+    have : Std.Symm fun p q : ℂ × ℂ => Disjoint (disc p) (disc q) := ⟨fun _ _ h => h.symm⟩
+    exact hdiff.forall hp hq hpq
   have hFlen : F.length ≤ Z.length := List.length_filter_le _ _
   have hFsum : (F.map fun p => dist p.1 p.2).sum
       ≤ F.length + (F.map fun p => dist p.1 p.2 ^ 2).sum / 2 := by
@@ -1037,7 +1039,7 @@ theorem Setting.exists_route (h : Setting m V C) {y z : ℂ} (hy : big m y ∈ C
     (hz : big m z ∈ C) (hne : V.Nonempty) :
     ∃ l : List ℂ, (∀ v ∈ l, v ∈ V) ∧ l.IsChain (rngAdj V) ∧
       (∃ s ∈ nearest V y, l.head? = some s) ∧ (∃ t ∈ nearest V z, l.getLast? = some t) ∧
-      pathLength l ≤ lenConst m * (C.card + (nearPts m V C).ncard) := by
+      pathLength l ≤ lenConst m * ((C.card : ℝ) + ((nearPts m V C).ncard : ℝ)) := by
   obtain ⟨s, hs⟩ := nonempty_nearest h.locFin hne y
   obtain ⟨t, ht⟩ := nonempty_nearest h.locFin hne z
   have reach : ∀ y s : ℂ, big m y ∈ C → s ∈ nearest V y →
