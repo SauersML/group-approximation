@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import RankOneMERigidity.Bridge
-public import RankOneMERigidity.Statements
 
 /-!
 # The statements of `RankOneMERigidity/Challenge.lean`, from the open step

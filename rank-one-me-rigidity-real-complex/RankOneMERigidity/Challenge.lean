@@ -176,8 +176,6 @@ def IsTaut (μ : Measure G) : Prop :=
 
 end Haar
 
--- END SHARED BLOCK
-
 /-- Every countable group that is measure equivalent to a lattice in the isometry group of real
 hyperbolic space of even dimension `n ≥ 6` has a homomorphism to that group with finite kernel
 whose image is a lattice. No integrability is assumed. -/
@@ -199,5 +197,7 @@ def IsTautRealIsomGroup : Prop :=
 /-- The isometry group of complex hyperbolic space of complex dimension `n ≥ 3` is taut. -/
 def IsTautComplexIsomGroup : Prop :=
   ∀ {n : ℕ}, 3 ≤ n → ∀ (μ : Measure (isomGroup ℂ n)) [μ.IsHaarMeasure], IsTaut μ
+
+-- END SHARED BLOCK
 
 end RankOneMERigidity
