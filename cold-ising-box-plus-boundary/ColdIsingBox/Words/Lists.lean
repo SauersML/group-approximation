@@ -213,13 +213,28 @@ def fill : List (Option A) → List Bool → List (Bool ⊕ A)
   | none :: m, b :: σ => .inl b :: fill m σ
   | none :: m, [] => fill m []
 
+@[simp] theorem signs_nil : signs ([] : List (Bool ⊕ A)) = [] := rfl
+
+@[simp] theorem signs_inl (b : Bool) (w : List (Bool ⊕ A)) : signs (.inl b :: w) = b :: signs w :=
+  rfl
+
+@[simp] theorem signs_inr (a : A) (w : List (Bool ⊕ A)) : signs (.inr a :: w) = signs w := rfl
+
+@[simp] theorem shape_nil : shape ([] : List (Bool ⊕ A)) = [] := rfl
+
+@[simp] theorem shape_inl (b : Bool) (w : List (Bool ⊕ A)) :
+    shape (.inl b :: w) = none :: shape w := rfl
+
+@[simp] theorem shape_inr (a : A) (w : List (Bool ⊕ A)) :
+    shape (.inr a :: w) = some a :: shape w := rfl
+
 theorem fill_shape (w : List (Bool ⊕ A)) : fill (shape w) (signs w) = w := by
   induction w with
   | nil => rfl
   | cons x w ih =>
     cases x with
-    | inl b => simpa [shape, signs, fill] using ih
-    | inr a => simpa [shape, signs, fill] using ih
+    | inl b => simp [fill, ih]
+    | inr a => simp [fill, ih]
 
 variable [DecidableEq A]
 
@@ -235,42 +250,38 @@ theorem shape_fill (m : List (Option A)) (σ : List Bool) (h : m.count none = σ
     | some a =>
       have h' : m.count none = σ.length := by simpa using h
       obtain ⟨h1, h2⟩ := ih σ h'
-      constructor
-      · simpa [shape, fill] using h1
-      · simpa [signs, fill] using h2
+      exact ⟨by simp [fill, h1], by simp [fill, h2]⟩
     | none =>
       cases σ with
       | nil => simp at h
       | cons b σ =>
         have h' : m.count none = σ.length := by simpa using h
         obtain ⟨h1, h2⟩ := ih σ h'
-        constructor
-        · simpa [shape, fill] using h1
-        · simpa [signs, fill] using h2
+        exact ⟨by simp [fill, h1], by simp [fill, h2]⟩
 
 theorem count_inr (w : List (Bool ⊕ A)) (a : A) : w.count (.inr a) = (shape w).count (some a) := by
   induction w with
   | nil => rfl
   | cons x w ih =>
     cases x with
-    | inl b => simpa [shape, List.count_cons] using ih
-    | inr c => simpa [shape, List.count_cons] using ih
+    | inl b => simp [List.count_cons, ih]
+    | inr c => simp [List.count_cons, ih]
 
 theorem count_inl (w : List (Bool ⊕ A)) (b : Bool) : w.count (.inl b) = (signs w).count b := by
   induction w with
   | nil => rfl
   | cons x w ih =>
     cases x with
-    | inl c => simpa [signs, List.count_cons] using ih
-    | inr a => simpa [signs, List.count_cons] using ih
+    | inl c => simp [List.count_cons, ih]
+    | inr a => simp [List.count_cons, ih]
 
 theorem count_none (w : List (Bool ⊕ A)) : (shape w).count none = (signs w).length := by
   induction w with
   | nil => rfl
   | cons x w ih =>
     cases x with
-    | inl c => simpa [shape, signs, List.count_cons] using ih
-    | inr a => simpa [shape, signs, List.count_cons] using ih
+    | inl c => simp [List.count_cons, ih]
+    | inr a => simp [List.count_cons, ih]
 
 end fill
 

@@ -49,6 +49,7 @@ theorem k₁_up {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T) :
     K.k₁ (up n a) = K.k₁ n + 1 := by
   have h := sum_up ha fun _ ↦ 1
   simp only [mul_one] at h
+  unfold k₁
   exact h
 
 theorem k₂_up {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T) :
