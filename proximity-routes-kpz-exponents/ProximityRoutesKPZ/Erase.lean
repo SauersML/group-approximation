@@ -176,10 +176,13 @@ theorem exists_erase_bound : ∃ j₀ : ℕ, ∀ j ≥ j₀,
     refine lintegral_mono fun b => ?_
     by_cases bH : b ∈ H
     · rw [indicator_of_mem bH]
-      exact (measure_mono fun a ha => ha.1).trans (small b)
+      have sub : (fun a => (a, b)) ⁻¹' (Y ∩ Prod.snd ⁻¹' H) ⊆ {a | (a, b) ∈ Y} :=
+        fun a ha => ha.1
+      exact (measure_mono sub).trans (small b)
     · rw [indicator_of_notMem bH]
-      refine le_of_eq (measure_mono_null (fun a ha => ?_) measure_empty)
-      exact absurd ha.2 bH
+      have sub : (fun a => (a, b)) ⁻¹' (Y ∩ Prod.snd ⁻¹' H) ⊆ ∅ :=
+        fun a ha => bH ha.2
+      exact le_of_eq (measure_mono_null sub measure_empty)
   have step2 : (2 : ℝ≥0∞)⁻¹ * P H ≤ (P.prod P) G := by
     rw [Measure.prod_apply_symm Gm, ← lintegral_indicator_const Hm]
     refine lintegral_mono fun b => ?_
@@ -191,7 +194,7 @@ theorem exists_erase_bound : ∃ j₀ : ℕ, ∀ j ≥ j₀,
   have Gmeas : (P.prod P) G = (P.prod P) {p | Trace (M p) S j q} := by
     refine measure_congr ?_
     filter_upwards [ae_good] with p gp
-    exact propext (Geq p gp)
+    exact Geq p gp
   have PH : P H ≤ 2 * (P.prod P) G := by
     have := mul_le_mul_right step2 2
     rwa [← mul_assoc, ENNReal.mul_inv_cancel two_ne_zero ENNReal.ofNat_ne_top, one_mul] at this
