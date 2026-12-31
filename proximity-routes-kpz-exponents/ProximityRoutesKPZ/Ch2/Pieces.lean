@@ -109,6 +109,7 @@ lemma measurableSet_srcSet (h : Meas.RandomPoints ω) (hE : IsNetworkRule E) (G 
         change MeasurableSet {z : α × ℂ | Near (xc c) (u z.1) z.2}
         rw [e]
         refine MeasurableSet.iUnion fun q => ?_
+        rw [setOf_and, setOf_and]
         refine (MeasurableSet.const _).inter ((MeasurableSet.const _).inter ?_)
         have m1 : Measurable fun z : α × ℂ => u z.1 := hu.comp measurable_fst
         exact measurableSet_lt ((m1.add ((measurable_snd.sub m1).const_mul _)).dist
