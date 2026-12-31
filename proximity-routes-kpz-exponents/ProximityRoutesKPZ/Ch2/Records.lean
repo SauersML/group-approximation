@@ -37,18 +37,18 @@ def IsRecord (q : ℕ → ℝ) (α : ℝ) (L : ℕ) : Prop := 1 ≤ L ∧ q L = 
 
 lemma one_le_Mq : 1 ≤ Mq q α t := by
   unfold Mq
-  exact Finset.le_fold_max.2 (Or.inl le_rfl)
+  exact (Finset.le_fold_max _).2 (Or.inl le_rfl)
 
 lemma Mq_pos : 0 < Mq q α t := one_pos.trans_le one_le_Mq
 
 lemma le_Mq {u : ℕ} (hu : 1 ≤ u) (hut : u ≤ ⌊t⌋₊) : q u * (u : ℝ) ^ (-α) ≤ Mq q α t := by
   unfold Mq
-  exact Finset.le_fold_max.2 (Or.inr ⟨u, Finset.mem_Icc.2 ⟨hu, hut⟩, le_rfl⟩)
+  exact (Finset.le_fold_max _).2 (Or.inr ⟨u, Finset.mem_Icc.2 ⟨hu, hut⟩, le_rfl⟩)
 
 lemma Mq_le {c : ℝ} (h1 : 1 ≤ c) (h : ∀ u : ℕ, 1 ≤ u → u ≤ ⌊t⌋₊ → q u * (u : ℝ) ^ (-α) ≤ c) :
     Mq q α t ≤ c := by
   unfold Mq
-  exact Finset.fold_max_le.2 ⟨h1, fun u hu => h u (Finset.mem_Icc.1 hu).1 (Finset.mem_Icc.1 hu).2⟩
+  exact (Finset.fold_max_le _).2 ⟨h1, fun u hu => h u (Finset.mem_Icc.1 hu).1 (Finset.mem_Icc.1 hu).2⟩
 
 lemma Mq_mono (h : s ≤ t) : Mq q α s ≤ Mq q α t :=
   Mq_le one_le_Mq fun _ hu hus => le_Mq hu (hus.trans (Nat.floor_le_floor h))
@@ -118,7 +118,7 @@ lemma exists_record {a b : ℝ} (h : Mq q α a < Mq q α b) :
     ∃ L : ℕ, IsRecord q α L ∧ ⌊a⌋₊ < L ∧ L ≤ ⌊b⌋₊ ∧ Mq q α L = Mq q α b := by
   have h1 : 1 < Mq q α b := one_le_Mq.trans_lt h
   have h2 : Mq q α b ≤ (Finset.Icc 1 ⌊b⌋₊).fold max 1 fun u => q u * (u : ℝ) ^ (-α) := le_rfl
-  rcases Finset.le_fold_max.1 h2 with h3 | ⟨L, hL, hle⟩
+  rcases (Finset.le_fold_max _).1 h2 with h3 | ⟨L, hL, hle⟩
   · exact absurd h3 (not_le.2 h1)
   obtain ⟨hL1, hLb⟩ := Finset.mem_Icc.1 hL
   have hL0 : (0 : ℝ) < L := by exact_mod_cast hL1
@@ -249,7 +249,7 @@ lemma Mq_le_pow_card {K : ℝ} (hK : 1 ≤ K)
     rw [hs]
     split_ifs with hr
     · have hn' : n ∉ recordScales q α j0 n := by simp [recordScales]
-      rw [Finset.card_insert_of_notMem hn', pow_succ', mul_assoc]
+      rw [Finset.card_insert_of_notMem hn', pow_succ' K, mul_assoc]
       exact (h n).trans (mul_le_mul_of_nonneg_left ih hK0)
     · refine le_trans ?_ ih
       by_contra hc

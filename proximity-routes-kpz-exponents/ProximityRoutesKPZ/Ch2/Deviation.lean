@@ -243,9 +243,8 @@ theorem exists_expBound_dev : ∃ C : ℝ, 0 < C ∧ ∀ (Ω : Type u) [Measurab
     have e : ∀ _a : Ω, exp (|(-s)| / (s / log 2)) = 2 := fun _ => by
       rw [abs_neg, abs_of_nonneg hs0, div_div_cancel₀ (by positivity : s ≠ 0), exp_log two_pos]
     refine ⟨by positivity, aestronglyMeasurable_const, ?_, ?_⟩
-    · simp only [e]
-      exact integrable_const _
-    · simp only [e]
+    · exact (integrable_const (2 : ℝ)).congr (ae_of_all _ fun a => (e a).symm)
+    · rw [integral_congr_ae (ae_of_all _ e)]
       simp
   have h4 := h2.add h3
   simp only [← sub_eq_add_neg] at h4
