@@ -7,6 +7,8 @@ module
 public import ProximityRoutesKPZ.Challenge
 public import ProximityRoutesKPZ.Poisson
 public import ProximityRoutesKPZ.Chains
+public import ProximityRoutesKPZ.Independence
+public import ProximityRoutesKPZ.Planarity
 public import ProximityRoutesKPZ.SmallBall
 
 /-!

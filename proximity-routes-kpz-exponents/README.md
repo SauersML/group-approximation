@@ -18,7 +18,9 @@ agents, directed by Sauers, and no human expert has checked it. See `PLAN.md` an
 * **Main theorems.** Proved: `ProximityRoutesKPZ.exists_poissonProcess`,
   `ProximityRoutesKPZ.IsPoissonProcess.campbell`, `ProximityRoutesKPZ.IsPoissonProcess.ae_noChain`,
   `ProximityRoutesKPZ.IsPoissonProcess.ae_exists_shortest`,
-  `ProximityRoutesKPZ.SmallBall.small_ball_sum`, `ProximityRoutesKPZ.empty_disc_template`,
+  `ProximityRoutesKPZ.SmallBall.small_ball_sum`,
+  `ProximityRoutesKPZ.IsPoissonProcess.indepFun_counts`, `ProximityRoutesKPZ.delaunay_edges_disjoint`,
+  `ProximityRoutesKPZ.IsPoissonProcess.ae_generalPosition`, `ProximityRoutesKPZ.empty_disc_template`,
   `ProximityRoutesKPZ.empty_disc_delaunay`, `ProximityRoutesKPZ.kpz_of_openBounds` (a reduction:
   its hypothesis OpenBounds is not proved).
   Not proved: the statement KPZStatement.
