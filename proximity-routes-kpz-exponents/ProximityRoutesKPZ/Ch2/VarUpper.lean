@@ -257,10 +257,9 @@ lemma end_route (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W Q : �
       + |((starRingEnd ℂ) e * (w - x)).im - j * W| at h2
     have h3 : |((starRingEnd ℂ) e * (w - x)).re - c * a| ≤ W / 5 := by
       have h4 := hre (q + 1) le_rfl
-      rw [← hw] at h4 hge
+      rw [← hw] at h4
       rw [abs_le]
       constructor <;> linarith
-    rw [← hw, ← hv] at him
     rw [hσ] at short
     rw [dist_comm w y] at h1
     linarith
@@ -456,8 +455,9 @@ lemma moment_log6 {α : Type*} [MeasurableSpace α] {ν : Measure α} [IsProbabi
   have e : ∫ a, B a ∂ν
       = 32 * ((N * log C) ^ 6 + 6 ^ 6 * ((exp 1 + ∫ a, g a ∂ν) / C ^ N)) := by
     simp only [hB]
+    have hg' : Integrable (fun a => exp 1 + g a) ν := (integrable_const _).add hg
     rw [integral_const_mul, integral_add (integrable_const _)
-      ((((integrable_const _).add hg).div_const _).const_mul _), integral_const_mul,
+      ((hg'.div_const _).const_mul _), integral_const_mul,
       integral_div, integral_add (integrable_const _) hg]
     simp
   rw [e]
@@ -521,17 +521,17 @@ lemma sq_log_le {t : ℝ} (ht : 1 ≤ t) : log t ^ 2 ≤ 4 * t := by
 lemma ae_update [IsProbabilityMeasure P] {N : ℕ} (i : Fin N) {p : (Fin N → Ω) → Prop}
     (h : ∀ᵐ z ∂(Measure.pi fun _ : Fin N => P), p z) :
     ∀ᵐ z ∂(Measure.pi fun _ : Fin N => P), ∀ᵐ b ∂P, p (update z i b) := by
-  set π := Measure.pi fun _ : Fin N => P with hπ
-  set S := toMeasurable π {z | ¬ p z} with hS
+  set Pz := Measure.pi fun _ : Fin N => P with hPz
+  set S := toMeasurable Pz {z | ¬ p z} with hS
   have Sm : MeasurableSet S := measurableSet_toMeasurable _ _
-  have S0 : π S = 0 := by
+  have S0 : Pz S = 0 := by
     rw [hS, measure_toMeasurable]
     exact ae_iff.1 h
   set F : (Fin N → Ω) → ℝ≥0∞ := S.indicator 1 with hF
   have Fm : Measurable F := measurable_one.indicator Sm
-  have h1 : ∫⁻ z, ∫⁻ b, F (update z i b) ∂P ∂π = ∫⁻ z, ∫⁻ _b, F z ∂P ∂π :=
+  have h1 : ∫⁻ z, ∫⁻ b, F (update z i b) ∂P ∂Pz = ∫⁻ z, ∫⁻ _b, F z ∂P ∂Pz :=
     lintegral_update_swap (P := P) i (G := fun y _ => F y) (Fm.comp measurable_fst)
-  have h2 : ∫⁻ z, ∫⁻ _b, F z ∂P ∂π = 0 := by
+  have h2 : ∫⁻ z, ∫⁻ _b, F z ∂P ∂Pz = 0 := by
     simp only [lintegral_const, measure_univ, mul_one]
     rw [hF, lintegral_indicator_one Sm, S0]
   have hup : Measurable fun q : (Fin N → Ω) × Ω => update q.1 i q.2 := measurable_update'
@@ -861,10 +861,10 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
       have h6 := Nat.lt_floor_add_one (max z.re 0 / a)
       rw [← hm, div_lt_iff₀ ha0] at h6
       exact (le_max_left _ _).trans_lt h6
-  set π := Measure.pi fun _ : Fin N => P with hπ
+  set Pz := Measure.pi fun _ : Fin N => P with hPz
   set W' : (Fin N → Ω) → Set ℂ := strips ω U with hW'
-  have hQP : IsPoissonProcess π W' := isPoisson_strips hω hUm hUd hUc
-  have hSπ : Setting E μ π W' α s R := Setting.congr hS hω hQP hE
+  have hQP : IsPoissonProcess Pz W' := isPoisson_strips hω hUm hUd hUc
+  have hSPz : Setting E μ Pz W' α s R := Setting.congr hS hω hQP hE
   have agree : ∀ (z : Fin N → Ω) (i : Fin N) (b : Ω) (w : ℂ), w ∉ U i →
       (w ∈ W' z ↔ w ∈ W' (update z i b)) := by
     intro z i b w hw
@@ -874,11 +874,11 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
     rintro rfl
     exact hw hk
   -- the variables of the whole route
-  obtain ⟨Gf, hGfm, hGfi, hGf⟩ := hpaths (Fin N → Ω) π W' hQP s R hSπ 0 1 norm_one a N ha6 hQa
+  obtain ⟨Gf, hGfm, hGfi, hGf⟩ := hpaths (Fin N → Ω) Pz W' hQP s R hSPz 0 1 norm_one a N ha6 hQa
     ((mul_le_mul_of_nonneg_right hB1l ha0.le).trans (by
       have := (le_div_iff₀ hB10).1 haB
       linarith)) hN1
-  obtain ⟨Gb, hGbm, hGbi, hGb⟩ := hpaths (Fin N → Ω) π W' hQP s R hSπ (ℓ : ℂ) (-1)
+  obtain ⟨Gb, hGbm, hGbi, hGb⟩ := hpaths (Fin N → Ω) Pz W' hQP s R hSPz (ℓ : ℂ) (-1)
     (by rw [norm_neg, norm_one]) a N ha6 hQa
     ((mul_le_mul_of_nonneg_right hB1l ha0.le).trans (by
       have := (le_div_iff₀ hB10).1 haB
@@ -887,7 +887,7 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
   have eb : (ℓ : ℂ) + (-1) * (((N : ℝ) * a : ℝ) : ℂ) = 0 := by rw [hNa]; ring
   simp only [ef] at hGf
   simp only [eb] at hGb
-  have hup := hupper (Fin N → Ω) π W' hQP μ hμ s R hSπ 0 1 norm_one a N (by linarith) has hN1
+  have hup := hupper (Fin N → Ω) Pz W' hQP μ hμ s R hSPz 0 1 norm_one a N (by linarith) has hN1
     hNa2
   simp only [ef] at hup
   rw [hNa] at hup
@@ -898,19 +898,19 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
   set gu : (Fin N → Ω) → ℝ := fun z => exp (θ2 * Y z / Q) with hgu
   have gum : Measurable gu :=
     measurable_exp.comp ((((fm.sub_const _).max measurable_const).const_mul _).div_const _)
-  have gui : Integrable gu π :=
+  have gui : Integrable gu Pz :=
     (lintegral_ofReal_ne_top_iff_integrable gum.aestronglyMeasurable
       (ae_of_all _ fun _ => (exp_pos _).le)).1 (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hup)
-  have gub : ∫ z, gu z ∂π ≤ C2 ^ N := by
+  have gub : ∫ z, gu z ∂Pz ≤ C2 ^ N := by
     have h6 := hup
-    change ∫⁻ z, ENNReal.ofReal (gu z) ∂π ≤ _ at h6
+    change ∫⁻ z, ENNReal.ofReal (gu z) ∂Pz ≤ _ at h6
     rw [← ofReal_integral_eq_lintegral_ofReal gui (ae_of_all _ fun _ => (exp_pos _).le)] at h6
     exact (ENNReal.ofReal_le_ofReal_iff (pow_nonneg (by linarith) _)).1 h6
-  have toR : ∀ (G : (Fin N → Ω) → ℝ≥0∞) (C : ℝ), 0 ≤ C → AEMeasurable G π →
-      ∫⁻ z, G z ∂π ≤ ENNReal.ofReal C → Integrable (fun z => (G z).toReal) π ∧
-        ∫ z, (G z).toReal ∂π ≤ C ∧ ∀ᵐ z ∂π, G z < ⊤ := by
+  have toR : ∀ (G : (Fin N → Ω) → ℝ≥0∞) (C : ℝ), 0 ≤ C → AEMeasurable G Pz →
+      ∫⁻ z, G z ∂Pz ≤ ENNReal.ofReal C → Integrable (fun z => (G z).toReal) Pz ∧
+        ∫ z, (G z).toReal ∂Pz ≤ C ∧ ∀ᵐ z ∂Pz, G z < ⊤ := by
     intro G C hC hm hi
-    have hne : ∫⁻ z, G z ∂π ≠ ⊤ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hi
+    have hne : ∫⁻ z, G z ∂Pz ≠ ⊤ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hi
     have hlt := ae_lt_top' hm hne
     refine ⟨integrable_toReal_of_lintegral_ne_top hm hne, ?_, hlt⟩
     rw [integral_toReal hm hlt]
@@ -939,12 +939,12 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
     have h8 : 0 ≤ 2 * τ / κ * lu z := mul_nonneg (div_nonneg (by linarith) hκ.le) (lu0 z)
     simp only [hΛ]
     linarith
-  have Λm : AEMeasurable Λ π := by
-    have m1' : AEMeasurable lf π :=
+  have Λm : AEMeasurable Λ Pz := by
+    have m1' : AEMeasurable lf Pz :=
       measurable_log.comp_aemeasurable (gfi.aemeasurable.const_add _)
-    have m2' : AEMeasurable lb π :=
+    have m2' : AEMeasurable lb Pz :=
       measurable_log.comp_aemeasurable (gbi.aemeasurable.const_add _)
-    have m3' : AEMeasurable lu π :=
+    have m3' : AEMeasurable lu Pz :=
       measurable_log.comp_aemeasurable (gui.aemeasurable.const_add _)
     exact (((m1'.div_const κ).const_add 1).add (m2'.div_const κ)).add (m3'.const_mul _)
   set Λ6 : (Fin N → Ω) → ℝ := fun z => Λ z ^ 6 / (N : ℝ) ^ 6 with hΛ6
@@ -958,15 +958,15 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
       (mul_nonneg (div_nonneg (show 0 ≤ 2 * τ by linarith) hκ.le) (lu0 z))
     rw [one_pow, div_pow, div_pow, mul_pow] at h6
     exact h6
-  have Λbi : Integrable Λb π :=
+  have Λbi : Integrable Λb Pz :=
     ((((integrable_const 1).add (lfi.div_const _)).add (lbi.div_const _)).add
       (lui.const_mul _)).const_mul _
-  have Λbb : ∫ z, Λb z ∂π ≤ cΛ * (N : ℝ) ^ 6 := by
-    have e : ∫ z, Λb z ∂π = 1024 * (1 + (∫ z, lf z ^ 6 ∂π) / κ ^ 6
-        + (∫ z, lb z ^ 6 ∂π) / κ ^ 6 + (2 * τ / κ) ^ 6 * ∫ z, lu z ^ 6 ∂π) := by
-      have i1 : Integrable (fun z => (1 : ℝ) + lf z ^ 6 / κ ^ 6) π :=
+  have Λbb : ∫ z, Λb z ∂Pz ≤ cΛ * (N : ℝ) ^ 6 := by
+    have e : ∫ z, Λb z ∂Pz = 1024 * (1 + (∫ z, lf z ^ 6 ∂Pz) / κ ^ 6
+        + (∫ z, lb z ^ 6 ∂Pz) / κ ^ 6 + (2 * τ / κ) ^ 6 * ∫ z, lu z ^ 6 ∂Pz) := by
+      have i1 : Integrable (fun z => (1 : ℝ) + lf z ^ 6 / κ ^ 6) Pz :=
         (integrable_const 1).add (lfi.div_const _)
-      have i2 : Integrable (fun z => 1 + lf z ^ 6 / κ ^ 6 + lb z ^ 6 / κ ^ 6) π :=
+      have i2 : Integrable (fun z => 1 + lf z ^ 6 / κ ^ 6 + lb z ^ 6 / κ ^ 6) Pz :=
         i1.add (lbi.div_const _)
       simp only [hΛb]
       rw [integral_const_mul, integral_add i2 (lui.const_mul _), integral_add i1 (lbi.div_const _),
@@ -985,14 +985,14 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
           + (2 * τ / κ) ^ 6 * m2 * (N : ℝ) ^ 6) := by ring
     rw [e2]
     linarith
-  have Λ6m : AEStronglyMeasurable Λ6 π := ((Λm.pow_const 6).div_const _).aestronglyMeasurable
+  have Λ6m : AEStronglyMeasurable Λ6 Pz := ((Λm.pow_const 6).div_const _).aestronglyMeasurable
   have Λ60 : ∀ z, 0 ≤ Λ6 z := fun z =>
     div_nonneg (pow_nonneg (zero_le_one.trans (Λ1 z)) _) hN6.le
-  have Λ6i : Integrable Λ6 π := by
+  have Λ6i : Integrable Λ6 Pz := by
     refine (Λbi.div_const ((N : ℝ) ^ 6)).mono' Λ6m (ae_of_all _ fun z => ?_)
     rw [norm_of_nonneg (Λ60 z)]
     exact div_le_div_of_nonneg_right (Λbd z) hN6.le
-  have Λ6b : ∫ z, Λ6 z ∂π ≤ cΛ := by
+  have Λ6b : ∫ z, Λ6 z ∂Pz ≤ cΛ := by
     refine (integral_mono Λ6i (Λbi.div_const _) fun z =>
       div_le_div_of_nonneg_right (Λbd z) hN6.le).trans ?_
     rw [integral_div, div_le_iff₀ hN6]
@@ -1029,16 +1029,16 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
     have h12 := two_mul_le_add_sq (log (3 * N)) (Λ z / N)
     rw [add_sq] at h9
     linarith
-  have lJm : AEStronglyMeasurable (fun z => lJ z ^ 2) π :=
+  have lJm : AEStronglyMeasurable (fun z => lJ z ^ 2) Pz :=
     ((measurable_log.comp_aemeasurable ((Λm.const_mul 2).const_add 1)).pow_const
       2).aestronglyMeasurable
-  have lJbi : Integrable (fun z => 2 * log (3 * N) ^ 2 + 2 + 2 * Λ6 z) π :=
+  have lJbi : Integrable (fun z => 2 * log (3 * N) ^ 2 + 2 + 2 * Λ6 z) Pz :=
     (integrable_const _).add (Λ6i.const_mul _)
-  have lJi : Integrable (fun z => lJ z ^ 2) π :=
+  have lJi : Integrable (fun z => lJ z ^ 2) Pz :=
     lJbi.mono' lJm (ae_of_all _ fun z => by
       rw [norm_of_nonneg (sq_nonneg _)]
       exact lJd z)
-  have lJb : ∫ z, lJ z ^ 2 ∂π ≤ (4 + 2 * cΛ) * log (3 * N) ^ 2 := by
+  have lJb : ∫ z, lJ z ^ 2 ∂Pz ≤ (4 + 2 * cΛ) * log (3 * N) ^ 2 := by
     refine (integral_mono lJi lJbi lJd).trans ?_
     rw [integral_add (integrable_const _) (Λ6i.const_mul _), integral_const_mul]
     simp only [integral_const, probReal_univ, one_smul]
@@ -1048,13 +1048,13 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
   -- the variables of the single steps
   set ctr : ℕ → ℤ → ℂ := fun i j => ⟨((i - 1 : ℕ) : ℝ) * a, j * W⟩ with hctr
   set ctr' : ℕ → ℤ → ℂ := fun i k => ⟨((N - (N - 2 - i) : ℕ) : ℝ) * a, k * W⟩ with hctr'
-  have stepZ : ∀ (i : ℕ) (j d : ℤ), ∃ Z : (Fin N → Ω) → ℝ, ExpBound π Z (Cz * Q) ∧
-      (i < N → |(d : ℝ)| * W ≤ 12 * μ * a → ∀ᵐ z ∂π, ∀ y y' : ℂ,
+  have stepZ : ∀ (i : ℕ) (j d : ℤ), ∃ Z : (Fin N → Ω) → ℝ, ExpBound Pz Z (Cz * Q) ∧
+      (i < N → |(d : ℝ)| * W ≤ 12 * μ * a → ∀ᵐ z ∂Pz, ∀ y y' : ℂ,
         dist y (ctr i j) ≤ 2 * W → dist y' (ctr' i (j + d)) ≤ 2 * W →
         (nearest (W' z) y).Subsingleton → (nearest (W' z) y').Subsingleton →
           |cst E μ (W' z) y y' - dist y y'| ≤ Z z) := by
     intro i j d
-    have triv : ExpBound π (fun _ => (0 : ℝ)) (Cz * Q) := by
+    have triv : ExpBound Pz (fun _ => (0 : ℝ)) (Cz * Q) := by
       refine ⟨mul_pos hCz0 hQ0, aestronglyMeasurable_const, integrable_const _, ?_⟩
       simp
     by_cases hc : i < N ∧ |(d : ℝ)| * W ≤ 12 * μ * a
@@ -1106,7 +1106,7 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
       have h7 := mul_le_mul_of_nonneg_left (show 256 * μ ≤ B1 by linarith) ha0.le
       have : 0 ≤ μ * a := by positivity
       linarith
-    obtain ⟨Z, hZ, hZb⟩ := hfirst (Fin N → Ω) π W' hQP μ hμ s R hSπ c fd hfd1 σ
+    obtain ⟨Z, hZ, hZb⟩ := hfirst (Fin N → Ω) Pz W' hQP μ hμ s R hSPz c fd hfd1 σ
       (by linarith) hσs
     have hQσ : Qs α s R σ ≤ 15 * μ * Q := by
       refine (Qs_mono hα.le hsp hR0.le hσ0.le hσhi).trans ?_
@@ -1116,7 +1116,7 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
         (show α ≤ 1 by linarith)
       rwa [rpow_one] at this
     have hQQσ : Q ≤ Qs α s R σ := Qs_mono hα.le hsp hR0.le ha0.le hσlo
-    have hZ' : ExpBound π Z (Cz * Q) := by
+    have hZ' : ExpBound Pz Z (Cz * Q) := by
       refine hZ.mono ?_
       rw [hCz, mul_assoc]
       exact mul_le_mul_of_nonneg_left hQσ hCf.le
@@ -1153,9 +1153,9 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
     ∑' p : ℤ × ℤ, ENNReal.ofReal (exp (|Z i p.1 p.2 z| / (Cz * Q)) * (wgt p.1 * wgt p.2))
     with hGM
   have GMm : ∀ (i : ℕ) (p : ℤ × ℤ), AEMeasurable (fun z => ENNReal.ofReal
-      (exp (|Z i p.1 p.2 z| / (Cz * Q)) * (wgt p.1 * wgt p.2))) π := fun i p =>
+      (exp (|Z i p.1 p.2 z| / (Cz * Q)) * (wgt p.1 * wgt p.2))) Pz := fun i p =>
     ((aesm_exp_abs (hZ i p.1 p.2).meas _).aemeasurable.mul_const _).ennreal_ofReal
-  have GMi : ∀ i, ∫⁻ z, GM i z ∂π ≤ ENNReal.ofReal (2 * S2) := by
+  have GMi : ∀ i, ∫⁻ z, GM i z ∂Pz ≤ ENNReal.ofReal (2 * S2) := by
     intro i
     simp only [hGM]
     rw [lintegral_tsum (GMm i), hS2, ← tsum_mul_left,
@@ -1167,21 +1167,21 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
     rw [← ofReal_integral_eq_lintegral_ofReal (h6.integrable.mul_const _)
       (ae_of_all _ fun _ => mul_nonneg (exp_pos _).le hw), integral_mul_const]
     exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right h6.le_two hw)
-  have GMae : ∀ i, AEMeasurable (GM i) π := fun i => by
+  have GMae : ∀ i, AEMeasurable (GM i) Pz := fun i => by
     simp only [hGM]
     exact aemeasurable_series (GMm i)
   set lM : ℕ → (Fin N → Ω) → ℝ := fun i z => log (exp 1 + (GM i z).toReal) with hlM
   have lMd : ∀ i z, lM i z ^ 2 ≤ 4 * (exp 1 + (GM i z).toReal) := fun i z =>
     sq_log_le (le_add_of_le_of_nonneg he1 ENNReal.toReal_nonneg)
-  have lMall : ∀ i, Integrable (fun z => lM i z ^ 2) π ∧ ∫ z, lM i z ^ 2 ∂π ≤ mM := by
+  have lMall : ∀ i, Integrable (fun z => lM i z ^ 2) Pz ∧ ∫ z, lM i z ^ 2 ∂Pz ≤ mM := by
     intro i
     obtain ⟨mi, mb, -⟩ := toR (GM i) (2 * S2) (by positivity) (GMae i) (GMi i)
-    have bi : Integrable (fun z => 4 * (exp 1 + (GM i z).toReal)) π :=
+    have bi : Integrable (fun z => 4 * (exp 1 + (GM i z).toReal)) Pz :=
       ((integrable_const _).add mi).const_mul _
-    have m : AEStronglyMeasurable (fun z => lM i z ^ 2) π :=
+    have m : AEStronglyMeasurable (fun z => lM i z ^ 2) Pz :=
       ((measurable_log.comp_aemeasurable (mi.aemeasurable.const_add _)).pow_const
         2).aestronglyMeasurable
-    have ii : Integrable (fun z => lM i z ^ 2) π :=
+    have ii : Integrable (fun z => lM i z ^ 2) Pz :=
       bi.mono' m (ae_of_all _ fun z => by
         rw [norm_of_nonneg (sq_nonneg _)]
         exact lMd i z)
@@ -1193,7 +1193,7 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
   set Good : (Fin N → Ω) → Prop := fun z => AllOcc (W' z) 0 n (W / 100) ∧
     (∀ t ∈ sqr n, RoadErr E (W' z) (cellAt 0 t) Q) ∧
     ∀ y ∈ Gp, ∀ y' ∈ Gp, Rate.T E (W' z) y y' ≤ K * (dist y y' + Q) with hGood
-  set Bd : Set (Fin N → Ω) := toMeasurable π {z | ¬ Good z} with hBd
+  set Bd : Set (Fin N → Ω) := toMeasurable Pz {z | ¬ Good z} with hBd
   have Bdm : MeasurableSet Bd := measurableSet_toMeasurable _ _
   have hcard : ((sqr n).card : ℝ) ≤ 9 * (n : ℝ) ^ 2 := by
     rw [card_sqr]
@@ -1209,13 +1209,13 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
     have h7 : (Gp.card : ℝ) ≤ (sqr n).card + 2 := by exact_mod_cast h6
     have h8 := pow_le_pow_left₀ (by norm_num) hn10 2
     linarith
-  have PB : π Bd ≤ ENNReal.ofReal (Cb * (n : ℝ) ^ 4 * exp (-cm * a ^ α)) := by
+  have PB : Pz Bd ≤ ENNReal.ofReal (Cb * (n : ℝ) ^ 4 * exp (-cm * a ^ α)) := by
     set e0 : ℝ := exp (-cm * a ^ α) with he0
     have expo : ∀ t : ℝ, cm * a ^ α ≤ t → exp (-t) ≤ e0 := fun t ht => by
       rw [he0, neg_mul]
       exact exp_le_exp.2 (neg_le_neg ht)
     have haα : 0 ≤ a ^ α := rpow_nonneg ha0.le _
-    have b1 : π {z | ¬ AllOcc (W' z) 0 n (W / 100)}
+    have b1 : Pz {z | ¬ AllOcc (W' z) 0 n (W / 100)}
         ≤ ENNReal.ofReal (9 * (n : ℝ) ^ 2 * (1681 * e0)) := by
       refine (measure_not_allOcc hQP 0 n (by linarith)).trans (ENNReal.ofReal_le_ofReal ?_)
       have h6 : exp (-(W / 100) ^ 2) ≤ e0 := by
@@ -1230,10 +1230,10 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
       refine mul_le_mul h7 ?_ (by positivity) (by positivity)
       rw [show (41 : ℝ) ^ 2 = 1681 by norm_num]
       exact mul_le_mul_of_nonneg_left h6 (by norm_num)
-    have b2 : ∀ t : ℤ × ℤ, π {z | ¬ RoadErr E (W' z) (cellAt 0 t) Q}
+    have b2 : ∀ t : ℤ × ℤ, Pz {z | ¬ RoadErr E (W' z) (cellAt 0 t) Q}
         ≤ ENNReal.ofReal (Be * exp (2 * ce) * e0) := by
       intro t
-      obtain ⟨er, -, -, herc, hert⟩ := hroad (Fin N → Ω) π W' hQP E hE (cellAt 0 t)
+      obtain ⟨er, -, -, herc, hert⟩ := hroad (Fin N → Ω) Pz W' hQP E hE (cellAt 0 t)
       set k : ℕ := ⌊Q / Ke⌋₊ - 1 with hk
       have hfl : 1 ≤ ⌊Q / Ke⌋₊ := Nat.le_floor (by
         rw [Nat.cast_one, one_le_div hKe]; exact hKeQ)
@@ -1243,7 +1243,7 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
       have hkQ : Ke * (k + 1) ≤ Q := by
         rw [hk1, mul_comm, ← le_div_iff₀ hKe]
         exact Nat.floor_le (div_nonneg hQ0.le hKe.le)
-      have sub : ∀ᵐ z ∂π, ¬ RoadErr E (W' z) (cellAt 0 t) Q → Ke * (k + 1) < er z := by
+      have sub : ∀ᵐ z ∂Pz, ¬ RoadErr E (W' z) (cellAt 0 t) Q → Ke * (k + 1) < er z := by
         filter_upwards [herc] with z hz hbad
         refine hkQ.trans_lt ?_
         by_contra hcon
@@ -1267,11 +1267,11 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
         rw [neg_mul]; linarith)) ?_
       rw [exp_add]
       exact mul_le_mul_of_nonneg_left h10 (exp_pos _).le
-    have b3 : ∀ y y' : ℂ, π {z | ¬ Rate.T E (W' z) y y' ≤ K * (dist y y' + Q)}
+    have b3 : ∀ y y' : ℂ, Pz {z | ¬ Rate.T E (W' z) y y' ≤ K * (dist y y' + Q)}
         ≤ ENNReal.ofReal (Bk * e0) := by
       intro y y'
       refine (measure_mono fun z hz => ?_).trans
-        ((hlin (Fin N → Ω) π W' hQP E hE y y' Q hQ1).trans (ENNReal.ofReal_le_ofReal ?_))
+        ((hlin (Fin N → Ω) Pz W' hQP E hE y y' Q hQ1).trans (ENNReal.ofReal_le_ofReal ?_))
       · change K0 * (dist y y' + Q) < Rate.T E (W' z) y y'
         refine lt_of_le_of_lt ?_ (not_le.1 hz)
         exact mul_le_mul_of_nonneg_right hKK (add_nonneg dist_nonneg hQ0.le)
@@ -1289,13 +1289,13 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
       refine hz ⟨not_not.1 c1, fun t ht => not_not.1 (c2 t ht), fun y hy y' hy' => ?_⟩
       exact not_not.1 (c3 (y, y') (Finset.mem_product.2 ⟨hy, hy'⟩))
     have he00 : 0 ≤ e0 := (exp_pos _).le
-    have s2 : π (⋃ t ∈ sqr n, {z | ¬ RoadErr E (W' z) (cellAt 0 t) Q})
+    have s2 : Pz (⋃ t ∈ sqr n, {z | ¬ RoadErr E (W' z) (cellAt 0 t) Q})
         ≤ ENNReal.ofReal (9 * (n : ℝ) ^ 2 * (Be * exp (2 * ce) * e0)) := by
       refine (measure_biUnion_finset_le _ _).trans ?_
       refine (Finset.sum_le_card_nsmul _ _ _ fun t _ => b2 t).trans ?_
       rw [nsmul_eq_mul, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
       exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hcard (by positivity))
-    have s3 : π (⋃ p ∈ Gp ×ˢ Gp, {z | ¬ Rate.T E (W' z) p.1 p.2 ≤ K * (dist p.1 p.2 + Q)})
+    have s3 : Pz (⋃ p ∈ Gp ×ˢ Gp, {z | ¬ Rate.T E (W' z) p.1 p.2 ≤ K * (dist p.1 p.2 + Q)})
         ≤ ENNReal.ofReal (100 * (n : ℝ) ^ 4 * (Bk * e0)) := by
       refine (measure_biUnion_finset_le _ _).trans ?_
       refine (Finset.sum_le_card_nsmul _ _ _ fun p _ => b3 p.1 p.2).trans ?_
@@ -1317,8 +1317,8 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
         + (n : ℝ) ^ 4 * (9 * (Be * exp (2 * ce)) * e0) + 100 * (n : ℝ) ^ 4 * (Bk * e0) := by
       rw [hCb]; ring
     linarith
-  have PBr : π.real Bd * ℓ ^ 4 ≤ 1 := by
-    have h6 : π.real Bd ≤ Cb * (n : ℝ) ^ 4 * exp (-cm * a ^ α) :=
+  have PBr : Pz.real Bd * ℓ ^ 4 ≤ 1 := by
+    have h6 : Pz.real Bd ≤ Cb * (n : ℝ) ^ 4 * exp (-cm * a ^ α) :=
       ENNReal.toReal_le_of_le_ofReal (by positivity) PB
     have h7 : exp (-cm * a ^ α) ≤ exp (-c' * s ^ α) := by
       refine exp_le_exp.2 ?_
@@ -1348,14 +1348,14 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
   -- the fourth moment
   set δ : ℝ := (ℓ ^ 4)⁻¹ with hδ
   have hδ0 : 0 < δ := inv_pos.2 (pow_pos hℓ0 _)
-  have f4 : Integrable (fun z => f z ^ 4) π ∧ δ * ∫ z, f z ^ 4 ∂π ≤ mT := by
+  have f4 : Integrable (fun z => f z ^ 4) Pz ∧ δ * ∫ z, f z ^ 4 ∂Pz ≤ mT := by
     set T : (Fin N → Ω) → ℝ := fun z => Rate.T E (W' z) 0 (ℓ : ℂ) with hT
     have d0ℓ : dist (0 : ℂ) (ℓ : ℂ) = ℓ := by
       rw [dist_zero_left, Complex.norm_real, norm_of_nonneg hℓ0.le]
-    have hb : ExpBound π T (Ct * (ℓ + 1)) := by
-      refine htail (Fin N → Ω) π T ℓ (Rate.measurable_T hQP hE 0 (ℓ : ℂ))
+    have hb : ExpBound Pz T (Ct * (ℓ + 1)) := by
+      refine htail (Fin N → Ω) Pz T ℓ (Rate.measurable_T hQP hE 0 (ℓ : ℂ))
         (fun _ => Rate.T_nonneg _ _) hℓ0.le fun t ht => ?_
-      have := hlin (Fin N → Ω) π W' hQP E hE 0 (ℓ : ℂ) t ht
+      have := hlin (Fin N → Ω) Pz W' hQP E hE 0 (ℓ : ℂ) t ht
       rwa [d0ℓ] at this
     set A0 : ℝ := Ct * (ℓ + 1) with hA0
     have hA00 : 0 < A0 := hb.pos
@@ -1370,12 +1370,12 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
       norm_num [Nat.factorial]
       ring
     have bi := hb.integrable.const_mul (24 * A0 ^ 4)
-    have ii : Integrable (fun z => f z ^ 4) π :=
+    have ii : Integrable (fun z => f z ^ 4) Pz :=
       bi.mono' (fm.pow_const 4).aestronglyMeasurable (ae_of_all _ fun z => by
         rw [norm_of_nonneg (pow_nonneg (f0 z) _)]
         exact pt z)
     refine ⟨ii, ?_⟩
-    have h6 : ∫ z, f z ^ 4 ∂π ≤ 24 * A0 ^ 4 * 2 := by
+    have h6 : ∫ z, f z ^ 4 ∂Pz ≤ 24 * A0 ^ 4 * 2 := by
       refine (integral_mono ii bi pt).trans ?_
       rw [integral_const_mul]
       exact mul_le_mul_of_nonneg_left hb.le_two (by positivity)
@@ -1400,23 +1400,23 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
     indicator_nonneg (fun _ _ => by positivity) z
   have H0 : ∀ i z, 0 ≤ H i z := fun i z =>
     add_nonneg (add_nonneg (Hq0 i z) (mul_nonneg hδ0.le (pow_nonneg (f0 z) _))) (Hi0 z)
-  have Hall : ∀ i, Integrable (H i) π ∧ ∫ z, H i z ∂π ≤ A' * Q ^ 2 * log (3 * N) ^ 2 := by
+  have Hall : ∀ i, Integrable (H i) Pz ∧ ∫ z, H i z ∂Pz ≤ A' * Q ^ 2 * log (3 * N) ^ 2 := by
     intro i
     obtain ⟨li, lbnd⟩ := lMall i
-    have i1 : Integrable (fun z => 5 * Cz ^ 2 * lM i z ^ 2) π := li.const_mul _
-    have i2 : Integrable (fun z => 320 * Cz ^ 2 * lJ z ^ 2) π := lJi.const_mul _
-    have i3 : Integrable (fun z => 80 * K ^ 2 * Λ6 z) π := Λ6i.const_mul _
-    have i12 : Integrable (fun z => 5 * Cz ^ 2 * lM i z ^ 2 + 320 * Cz ^ 2 * lJ z ^ 2) π :=
+    have i1 : Integrable (fun z => 5 * Cz ^ 2 * lM i z ^ 2) Pz := li.const_mul _
+    have i2 : Integrable (fun z => 320 * Cz ^ 2 * lJ z ^ 2) Pz := lJi.const_mul _
+    have i3 : Integrable (fun z => 80 * K ^ 2 * Λ6 z) Pz := Λ6i.const_mul _
+    have i12 : Integrable (fun z => 5 * Cz ^ 2 * lM i z ^ 2 + 320 * Cz ^ 2 * lJ z ^ 2) Pz :=
       i1.add i2
-    have i123 : Integrable (fun z => 5 * Cz ^ 2 * lM i z ^ 2 + 320 * Cz ^ 2 * lJ z ^ 2 + 80) π :=
+    have i123 : Integrable (fun z => 5 * Cz ^ 2 * lM i z ^ 2 + 320 * Cz ^ 2 * lJ z ^ 2 + 80) Pz :=
       i12.add (integrable_const _)
     have iq : Integrable (fun z => Q ^ 2 * (5 * Cz ^ 2 * lM i z ^ 2 + 320 * Cz ^ 2 * lJ z ^ 2
-        + 80 + 80 * K ^ 2 * Λ6 z)) π := (i123.add i3).const_mul _
-    have i4 : Integrable (fun z => δ * f z ^ 4) π := f4.1.const_mul _
-    have i5 : Integrable (Bd.indicator fun _ => 1 / (4 * δ)) π :=
+        + 80 + 80 * K ^ 2 * Λ6 z)) Pz := (i123.add i3).const_mul _
+    have i4 : Integrable (fun z => δ * f z ^ 4) Pz := f4.1.const_mul _
+    have i5 : Integrable (Bd.indicator fun _ => 1 / (4 * δ)) Pz :=
       (integrable_const _).indicator Bdm
     have iq4 : Integrable (fun z => Q ^ 2 * (5 * Cz ^ 2 * lM i z ^ 2 + 320 * Cz ^ 2 * lJ z ^ 2
-        + 80 + 80 * K ^ 2 * Λ6 z) + δ * f z ^ 4) π := iq.add i4
+        + 80 + 80 * K ^ 2 * Λ6 z) + δ * f z ^ 4) Pz := iq.add i4
     refine ⟨iq4.add i5, ?_⟩
     simp only [hH]
     rw [integral_add iq4 i5, integral_add iq i4, integral_const_mul, integral_const_mul,
@@ -1425,24 +1425,24 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
     simp only [integral_const, probReal_univ, one_smul, smul_eq_mul]
     have hl2' : (1 : ℝ) ≤ log (3 * N) ^ 2 := one_le_pow₀ hlN
     set l2 : ℝ := log (3 * N) ^ 2 with hl2
-    have b1 : π.real Bd * (1 / (4 * δ)) ≤ 1 / 4 := by
-      have e : π.real Bd * (1 / (4 * δ)) = π.real Bd * ℓ ^ 4 / 4 := by
+    have b1 : Pz.real Bd * (1 / (4 * δ)) ≤ 1 / 4 := by
+      have e : Pz.real Bd * (1 / (4 * δ)) = Pz.real Bd * ℓ ^ 4 / 4 := by
         rw [hδ]
         field_simp
       rw [e]
       linarith
-    have q1 : 5 * Cz ^ 2 * ∫ z, lM i z ^ 2 ∂π ≤ 5 * Cz ^ 2 * mM * l2 :=
+    have q1 : 5 * Cz ^ 2 * ∫ z, lM i z ^ 2 ∂Pz ≤ 5 * Cz ^ 2 * mM * l2 :=
       (mul_le_mul_of_nonneg_left lbnd (by positivity)).trans
         (le_mul_of_one_le_right (by positivity) hl2')
-    have q2 : 320 * Cz ^ 2 * ∫ z, lJ z ^ 2 ∂π ≤ 320 * Cz ^ 2 * (4 + 2 * cΛ) * l2 := by
+    have q2 : 320 * Cz ^ 2 * ∫ z, lJ z ^ 2 ∂Pz ≤ 320 * Cz ^ 2 * (4 + 2 * cΛ) * l2 := by
       rw [mul_assoc (320 * Cz ^ 2)]
       exact mul_le_mul_of_nonneg_left lJb (by positivity)
-    have q3 : 80 * K ^ 2 * ∫ z, Λ6 z ∂π ≤ 80 * K ^ 2 * cΛ * l2 :=
+    have q3 : 80 * K ^ 2 * ∫ z, Λ6 z ∂Pz ≤ 80 * K ^ 2 * cΛ * l2 :=
       (mul_le_mul_of_nonneg_left Λ6b (by positivity)).trans
         (le_mul_of_one_le_right (by positivity) hl2')
     have q4 : (80 : ℝ) ≤ 80 * l2 := le_mul_of_one_le_right (by norm_num) hl2'
     have hQ2 : (1 : ℝ) ≤ Q ^ 2 := one_le_pow₀ hQ1
-    have rest : δ * ∫ z, f z ^ 4 ∂π + π.real Bd * (1 / (4 * δ)) ≤ (mT + 1) * (Q ^ 2 * l2) := by
+    have rest : δ * ∫ z, f z ^ 4 ∂Pz + Pz.real Bd * (1 / (4 * δ)) ≤ (mT + 1) * (Q ^ 2 * l2) := by
       have h6 : (1 : ℝ) ≤ Q ^ 2 * l2 := one_le_mul_of_one_le_of_one_le hQ2 hl2'
       have h7 := le_mul_of_one_le_right (show 0 ≤ mT + 1 by positivity) h6
       linarith [f4.2]
@@ -1454,7 +1454,7 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
     rw [e, add_assoc]
     exact add_le_add main rest
   -- the facts which hold almost surely
-  have good : ∀ᵐ z ∂π,
+  have good : ∀ᵐ z ∂Pz,
       (∀ y ∈ Gp, (nearest (W' z) y).Nonempty ∧ (nearest (W' z) y).Subsingleton) ∧
       (∀ y ∈ Gp, ∀ y' ∈ Gp, ∃ m, Connects E (W' z) (nearest (W' z) y) (nearest (W' z) y') m ∧
         pathLength m = Rate.T E (W' z) y y') ∧
@@ -1463,17 +1463,17 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
         (nearest (W' z) y).Subsingleton → (nearest (W' z) y').Subsingleton →
           |cst E μ (W' z) y y' - dist y y'| ≤ Z i j d z) ∧
       (∀ i < N, GM i z < ⊤) ∧ Gf z < ⊤ ∧ Gb z < ⊤ := by
-    have n1 : ∀ᵐ z ∂π, ∀ y ∈ Gp, (nearest (W' z) y).Nonempty ∧ (nearest (W' z) y).Subsingleton := by
+    have n1 : ∀ᵐ z ∂Pz, ∀ y ∈ Gp, (nearest (W' z) y).Nonempty ∧ (nearest (W' z) y).Subsingleton := by
       refine (eventually_all_finset Gp).2 fun y _ => ?_
       filter_upwards [hQP.ae_nearest, Rate.ae_nearest_unique hQP y] with z h6 h7
       exact ⟨(h6 y).1, h7⟩
-    have n2 : ∀ᵐ z ∂π, ∀ y ∈ Gp, ∀ y' ∈ Gp, ∃ m, Connects E (W' z) (nearest (W' z) y)
+    have n2 : ∀ᵐ z ∂Pz, ∀ y ∈ Gp, ∀ y' ∈ Gp, ∃ m, Connects E (W' z) (nearest (W' z) y)
         (nearest (W' z) y') m ∧ pathLength m = Rate.T E (W' z) y y' := by
       filter_upwards [hQP.ae_exists_shortest hE, hQP.ae_nearest] with z h6 hn y _ y' _
       have := h6 ∅ finite_empty (nearest (W' z) y) (nearest (W' z) y') (hn y).2
         (fun w hw => Or.inl hw.1) (fun w hw => Or.inl hw.1) (hn y).1 (hn y').1
       rwa [union_empty] at this
-    have n3 : ∀ᵐ z ∂π, ∀ i < N, ∀ j d : ℤ, |(d : ℝ)| * W ≤ 12 * μ * a → ∀ y y' : ℂ,
+    have n3 : ∀ᵐ z ∂Pz, ∀ i < N, ∀ j d : ℤ, |(d : ℝ)| * W ≤ 12 * μ * a → ∀ y y' : ℂ,
         dist y (ctr i j) ≤ 2 * W → dist y' (ctr' i (j + d)) ≤ 2 * W →
         (nearest (W' z) y).Subsingleton → (nearest (W' z) y').Subsingleton →
           |cst E μ (W' z) y y' - dist y y'| ≤ Z i j d z := by
@@ -1481,7 +1481,7 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
       by_cases hi : i < N
       swap
       · exact ae_of_all _ fun _ h => absurd h hi
-      have : ∀ᵐ z ∂π, ∀ j d : ℤ, |(d : ℝ)| * W ≤ 12 * μ * a → ∀ y y' : ℂ,
+      have : ∀ᵐ z ∂Pz, ∀ j d : ℤ, |(d : ℝ)| * W ≤ 12 * μ * a → ∀ y y' : ℂ,
           dist y (ctr i j) ≤ 2 * W → dist y' (ctr' i (j + d)) ≤ 2 * W →
           (nearest (W' z) y).Subsingleton → (nearest (W' z) y').Subsingleton →
             |cst E μ (W' z) y y' - dist y y'| ≤ Z i j d z := by
@@ -1490,14 +1490,14 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
         · exact (hZb i j d hi hd).mono fun _ h _ => h
         · exact ae_of_all _ fun _ h => absurd h hd
       exact this.mono fun _ h _ => h
-    have n4 : ∀ᵐ z ∂π, ∀ i < N, GM i z < ⊤ := by
+    have n4 : ∀ᵐ z ∂Pz, ∀ i < N, GM i z < ⊤ := by
       refine ae_all_iff.2 fun i => ?_
       have := ae_lt_top' (GMae i) (ne_top_of_le_ne_top ENNReal.ofReal_ne_top (GMi i))
       exact this.mono fun _ h _ => h
     filter_upwards [n1, n2, n3, n4, gft, gbt] with z h6 h7 h8 h9 h10 h11
     exact ⟨h6, h7, h8, h9, h10, h11⟩
   -- the increase from one strip
-  have step : ∀ i : Fin N, ∀ᵐ z ∂π, ∀ᵐ b ∂P,
+  have step : ∀ i : Fin N, ∀ᵐ z ∂Pz, ∀ᵐ b ∂P,
       max (f (update z i b) - f z) 0 ^ 2 ≤ H i z + H i (update z i b) := by
     intro i
     filter_upwards [good, ae_update i good, hGf, hGb] with z gz gz' hpf hpb
@@ -1827,16 +1827,16 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
   -- integration
   set V : ℝ := A' * Q ^ 2 * log (3 * N) ^ 2 with hV
   have hV0 : 0 ≤ V := by positivity
-  have piece : ∀ i : Fin N, ∫⁻ z, ∫⁻ b, ENNReal.ofReal (max (f (update z i b) - f z) 0 ^ 2) ∂P ∂π
+  have piece : ∀ i : Fin N, ∫⁻ z, ∫⁻ b, ENNReal.ofReal (max (f (update z i b) - f z) 0 ^ 2) ∂P ∂Pz
       ≤ ENNReal.ofReal (2 * V) := by
     intro i
     obtain ⟨Hi, Hb⟩ := Hall i
     set h : (Fin N → Ω) → ℝ≥0∞ := fun z => ENNReal.ofReal (H i z) with hh
-    have hm : AEMeasurable h π := Hi.aemeasurable.ennreal_ofReal
+    have hm : AEMeasurable h Pz := Hi.aemeasurable.ennreal_ofReal
     set g := hm.mk h with hg
     have gm : Measurable g := hm.measurable_mk
-    have eg : ∀ᵐ z ∂π, h z = g z := hm.ae_eq_mk
-    have key : ∀ᵐ z ∂π, ∫⁻ b, ENNReal.ofReal (max (f (update z i b) - f z) 0 ^ 2) ∂P
+    have eg : ∀ᵐ z ∂Pz, h z = g z := hm.ae_eq_mk
+    have key : ∀ᵐ z ∂Pz, ∫⁻ b, ENNReal.ofReal (max (f (update z i b) - f z) 0 ^ 2) ∂P
         ≤ g z + ∫⁻ b, g (update z i b) ∂P := by
       filter_upwards [step i, eg, ae_update i eg] with z h1 h2 h3
       have mz : Measurable fun b => g (update z i b) := gm.comp (measurable_update z)
@@ -1851,11 +1851,11 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
       rwa [lintegral_add_left measurable_const, lintegral_const, measure_univ, mul_one] at h4
     refine (lintegral_mono_ae key).trans ?_
     rw [lintegral_add_left gm]
-    have swap : ∫⁻ z, ∫⁻ b, g (update z i b) ∂P ∂π = ∫⁻ z, g z ∂π := by
-      have h1 : ∫⁻ z, ∫⁻ b, g (update z i b) ∂P ∂π = ∫⁻ z, ∫⁻ _b, g z ∂P ∂π :=
+    have swap : ∫⁻ z, ∫⁻ b, g (update z i b) ∂P ∂Pz = ∫⁻ z, g z ∂Pz := by
+      have h1 : ∫⁻ z, ∫⁻ b, g (update z i b) ∂P ∂Pz = ∫⁻ z, ∫⁻ _b, g z ∂P ∂Pz :=
         lintegral_update_swap (P := P) i (G := fun y _ => g y) (gm.comp measurable_fst)
       simpa only [lintegral_const, measure_univ, mul_one] using h1
-    have intg : ∫⁻ z, g z ∂π ≤ ENNReal.ofReal V := by
+    have intg : ∫⁻ z, g z ∂Pz ≤ ENNReal.ofReal V := by
       rw [← lintegral_congr_ae eg]
       simp only [hh]
       rw [← ofReal_integral_eq_lintegral_ofReal Hi (ae_of_all _ (H0 _))]
@@ -1868,7 +1868,7 @@ theorem exists_var_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
   have T2 : MemLp T 2 P := (hmom Ω P ω hω E hE 0 (ℓ : ℂ)).1
   have es := variance_le_strips hω hE hUm hUd hUc 0 (ℓ : ℂ) T2
   have each : ∀ i : Fin N, ∫⁻ z, ∫⁻ b, ENNReal.ofReal
-      ((Rate.T E (strips ω U (update z i b)) 0 (ℓ : ℂ) - Rate.T E (strips ω U z) 0 (ℓ : ℂ)) ^ 2) ∂P ∂π
+      ((Rate.T E (strips ω U (update z i b)) 0 (ℓ : ℂ) - Rate.T E (strips ω U z) 0 (ℓ : ℂ)) ^ 2) ∂P ∂Pz
       ≤ ENNReal.ofReal (μ ^ 2 * (4 * V)) := by
     intro i
     have e : ∀ z b, ENNReal.ofReal ((Rate.T E (strips ω U (update z i b)) 0 (ℓ : ℂ)
