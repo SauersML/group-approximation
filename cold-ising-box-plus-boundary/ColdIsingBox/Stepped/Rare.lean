@@ -108,10 +108,10 @@ theorem low_of_typical (hk : 2 ≤ k) (hD : StepData g Q H) (hR : 1 ≤ R)
 
 /-- **The flat interface of the standard walls is rarely not typical**, given the special group. -/
 theorem exists_chance_not_typical (hk : 2 ≤ k) : ∃ β₀ : ℝ, ∀ β ≥ β₀, ∀ (g : Cell k → ℤ)
-    (Q : Finset (Site k)) (L H H₀ R : ℕ) (b₀ : Cell k → Col) (S : Finset (Cell k → Col)),
-      StepData g Q H → Sizes k L H L Q → Sizes k L H₀ L Q → Room H R → Low g R (compose b₀ S) →
+    (Q : Finset (Site k)) (L M H H₀ R : ℕ) (b₀ : Cell k → Col) (S : Finset (Cell k → Col)),
+      StepData g Q H → Sizes k L H M Q → Sizes k L H₀ M Q → Room H R → Low g R (compose b₀ S) →
       ∀ m r s : ℝ, 0 ≤ r → 0 ≤ s → ∀ 𝒥 : Finset (Finset (Cell k)),
-        chance (stepClass g Q H L b₀ S) (stepWeight g β Q H)
+        chance (stepClass g Q H M b₀ S) (stepWeight g β Q H)
             (fun U ↦ ¬ IsTypical m r s 𝒥 (flatOf g U)) ≤
           (((L + 2) ^ k : ℕ) : ℝ) * Real.exp (-((β - 1) / 2 * m)) +
             (((L + 2) ^ k : ℕ) : ℝ) * Real.exp (1 - (β - 1) / 4 * r) +
@@ -119,21 +119,21 @@ theorem exists_chance_not_typical (hk : 2 ≤ k) : ∃ β₀ : ℝ, ∀ β ≥ �
             (((L + 2) ^ k : ℕ) : ℝ) * Real.exp (1 - (β - 1) / 2 * s) := by
   obtain ⟨β₁, hrare⟩ := stepGroups_rare hk
   obtain ⟨c₀, hfew⟩ := TypicalInterfaces.exists_fewGroups hk
-  refine ⟨max β₁ (max (c₀ + 1) 5), fun β hβ g Q L H H₀ R b₀ S hD hS hS₀ hR hlow m r s hr hs 𝒥 ↦ ?_⟩
+  refine ⟨max β₁ (max (c₀ + 1) 5), fun β hβ g Q L M H H₀ R b₀ S hD hS hS₀ hR hlow m r s hr hs 𝒥 ↦ ?_⟩
   have hβ₁ : β₁ ≤ β := (le_max_left _ _).trans hβ
   have hβ₂ : c₀ + 1 ≤ β := ((le_max_left _ _).trans (le_max_right _ _)).trans hβ
   have hβ₃ : 5 ≤ β := ((le_max_right _ _).trans (le_max_right _ _)).trans hβ
-  have hw : ∀ U ∈ stepClass g Q H L b₀ S, 0 ≤ stepWeight g β Q H U := fun U _ ↦ by
+  have hw : ∀ U ∈ stepClass g Q H M b₀ S, 0 ≤ stepWeight g β Q H U := fun U _ ↦ by
     unfold stepWeight
     exact (Real.exp_pos _).le
   have hfew' : (cappedSetting hk hS₀).FewGroups (β - 1) :=
-    hfew (β - 1) (by linarith) L L Q hS₀.base (allGroups L (cylinder Q H₀ H₀))
+    hfew (β - 1) (by linarith) L M Q hS₀.base (allGroups M (cylinder Q H₀ H₀))
       (TypicalInterfaces.isAllowed_of_mem_allGroups hk hS₀)
-  have hsub : ∀ U ∈ stepClass g Q H L b₀ S, stdGroups g U ⊆ (cappedSetting hk hS₀).groups := by
+  have hsub : ∀ U ∈ stepClass g Q H M b₀ S, stdGroups g U ⊆ (cappedSetting hk hS₀).groups := by
     intro U hU G hG
     obtain ⟨h₁, h₂⟩ := flatOf_mem_capped hk hD hS₀ hU
     exact mem_allGroups.2 ⟨flatOf g U, h₁, by rw [h₂]; exact hG⟩
-  have hisRare : Typical.IsRare (stepClass g Q H L b₀ S) (stepWeight g β Q H) (stdGroups g)
+  have hisRare : Typical.IsRare (stepClass g Q H M b₀ S) (stepWeight g β Q H) (stdGroups g)
       (cappedSetting hk hS₀).groups ((cappedSetting hk hS₀).activity (β - 1)) := by
     refine
       { nonneg := hw
@@ -141,11 +141,11 @@ theorem exists_chance_not_typical (hk : 2 ≤ k) : ∃ β₀ : ℝ, ∀ β ≥ �
         activity_nonneg := fun G _ ↦ ((cappedSetting hk hS₀).activity_pos (β - 1) G).le
         mass_le := fun T hT ↦ ?_ }
     have h := TypicalInterfaces.mass_le_of_chance_le hw
-      (hrare β hβ₁ g Q L H L R b₀ S hD hS hR hlow T)
+      (hrare β hβ₁ g Q L H M R b₀ S hD hS hR hlow T)
     have e : ∏ G ∈ T, (cappedSetting hk hS₀).activity (β - 1) G =
         ∏ G ∈ T, Real.exp (-((β - 1) * groupExcess G)) :=
       Finset.prod_congr rfl fun G hG ↦ TypicalInterfaces.activity_setting hk hS₀.base
-        (allGroups L (cylinder Q H₀ H₀)) (TypicalInterfaces.isAllowed_of_mem_allGroups hk hS₀)
+        (allGroups M (cylinder Q H₀ H₀)) (TypicalInterfaces.isAllowed_of_mem_allGroups hk hS₀)
         (β - 1) (hT hG)
     rw [e]
     exact h
@@ -212,7 +212,7 @@ theorem exists_stepSet {m : ℕ} (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c ∧ ∀
       rw [hT]
       exact mem_typicalInterfaces.2 ⟨(flatOf_mem_capped hk hD hS₀ hU).1, h'⟩
     refine (TypicalInterfaces.chance_mono hw h₁).trans ?_
-    refine (hβ₀ β hβ₁ g Q L H H₀ R b₀ S hD hS hS₀ hR hlow (Real.log L)
+    refine (hβ₀ β hβ₁ g Q L L H H₀ R b₀ S hD hS hS₀ hR hlow (Real.log L)
       (C * Real.log L / 8 - 1) (Real.log L) (by linarith) (by linarith) 𝒥).trans ?_
     rw [Real.rpow_def_of_pos hL₀] at h𝒥 ⊢
     exact TypicalInterfaces.four_terms_le hl hβ₃ hβ₄ (by linarith)
