@@ -10,6 +10,7 @@ public import ColdIsingBox.Mixing.Step
 public import ColdIsingBox.Stepped.Stage
 public import ColdIsingBox.Stepped.Groups
 public import ColdIsingBox.Words.Shuffle
+public import ColdIsingBox.Words.Defects
 
 /-!
 # What is proved of the theorem in `ColdIsingBox/Challenge.lean`
