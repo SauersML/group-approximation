@@ -354,7 +354,10 @@ theorem diff_top {b δ : ℝ} (hb : 0 ≤ b) {A : Finset (Site (n + 2))} (η : S
     mean (law b ⟨A, η⟩) (spinAt w) - mean (law b ⟨A, fun _ ↦ false⟩) (spinAt w) ≤ δ := by
   have h1 : mean (law b ⟨A, η⟩) (spinAt w) ≤ mean (law b ⟨A, fun _ ↦ false⟩) (spinAt w) +
       mean (law b ⟨A, η⟩) (fun σ ↦ if Reach (glue η A σ) A true w then 1 else 0) :=
-    (barrier hb η w).trans (le_of_eq (by congr))
+    (barrier hb η w).trans (le_of_eq (by
+      first
+      | (congr; done)
+      | (congr; funext σ; split_ifs <;> rfl)))
   linarith
 
 /-- The same with plus and minus exchanged. -/
@@ -377,7 +380,9 @@ theorem diff_bottom {b δ : ℝ} (hb : 0 ≤ b) {A : Finset (Site (n + 2))} (η 
       mean (law b ⟨A, fun _ ↦ false⟩) (spinAt w) + mean (law b ⟨A, fun x ↦ !η x⟩)
         (fun σ ↦ if Reach (glue (fun x ↦ !η x) A σ) A true w then 1 else 0) := by
     refine (barrier hb (fun x ↦ !η x) w).trans (le_of_eq ?_)
-    congr
+    first
+    | (congr; done)
+    | (congr; funext σ; split_ifs <;> rfl)
   have h2 := hsum η
   have h3 := hsum fun _ ↦ true
   have h4 : (mean (law b ⟨A, fun x ↦ !η x⟩) fun σ ↦
