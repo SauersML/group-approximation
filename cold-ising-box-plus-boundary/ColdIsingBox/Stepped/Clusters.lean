@@ -157,7 +157,7 @@ theorem compose_of_regular_part (P : Facts k) {b₀ : Cell k → Col} {F : Finse
         simp only [Finset.mem_erase, Finset.mem_sdiff, and_assoc]
       rw [h₁]
       exact (Finset.sum_sdiff fun b hb ↦ Finset.mem_erase.2
-        ⟨fun e ↦ hcG (e ▸ hb), hsub hb⟩).symm
+        ⟨fun e ↦ hcG (by rw [← e]; exact hb), hsub hb⟩).symm
     rw [hsum]
   · have hr : ∀ b ∈ insert b₀ (F \ G), Regular (b x) := fun b hb ↦ by
       by_contra hn
