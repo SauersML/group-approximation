@@ -28,6 +28,8 @@ which holds the infinite walls, and finitely many standard walls of the flat gro
 
 set_option autoImplicit false
 
+open scoped Classical
+
 namespace ColdIsing.Stepped
 
 open Walls Walls.Compose
