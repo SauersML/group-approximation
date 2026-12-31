@@ -32,7 +32,7 @@ open Finset FiniteMarkov
 open ColdIsing.Frame (vari)
 open ColdIsing.Words
 open ColdIsing.Columns (ground)
-open ColdIsing.Frame (cylinder Sizes)
+open ColdIsing.Frame (cylinder Sizes AtScales)
 open Contours (Site)
 open Walls Walls.Compose
 open Bubbles (massOf meanOf flipEnergy coldFrom)
