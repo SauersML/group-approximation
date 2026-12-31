@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A determinant inequality for the Cayley hyperbolic plane
+  description: >-
+    Inequality (15) of Ruan, The Cayley hyperbolic space and volume entropy rigidity: det((H' - H)/7) is at least det H,
+    where H averages the projections to the lines of unit tangent vectors of the Cayley plane and H' the projections
+    to their Cayley lines.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DG, math.MG]
+  msc2020: [53C35, 15A45, 17A75]
+
+sources:
+  - title: "The Cayley hyperbolic space and volume entropy rigidity"
+    authors: ["Yuping Ruan"]
+    year: "2022"
+    type: paper
+    id: "https://arxiv.org/abs/2203.14418v1"
+    relationship: formalizes
+    note: >-
+      Inequality (15) on page 12, which the paper leaves open for the Cayley hyperbolic space.
+  - title: "The Hadamard determinant inequality - extensions to operators on a Hilbert space"
+    authors: ["Soumyashant Nayak"]
+    year: "2018"
+    type: paper
+    id: "https://arxiv.org/abs/1704.05421"
+    relationship: background
+    note: >-
+      Corollary 4.16 contains the matrix inequality used. The proof here is a short argument by doubly stochastic
+      matrices.
+
+status:
+  scope: >-
+    The statement of Challenge.lean is proved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: CayleyPlaneDeterminant.det_lineAverage_le
+      file: CayleyPlaneDeterminant/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by Sauers; Lean compiled on GitHub Actions
+  notes: >-
+    The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The tangent spaces are identified with pairs of octonions as in the paper; the plane, its metric and its Busemann
+    functions are not formalized. The measure is any probability measure and the unit vectors any measurable family.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human expert has reviewed this work.
+
+alignment:
+  namespace: CayleyPlaneDeterminant
+  statements:
+    - source: "arXiv:2203.14418v1, inequality (15), page 12"
+      lean: CayleyPlaneDeterminant.det_lineAverage_le
+      module: CayleyPlaneDeterminant.Challenge
+      status: "proved"
+
+acknowledgements: >-
+  Y. Ruan (the question); G. Besson, G. Courtois and S. Gallot (the complex and quaternionic cases); S. Nayak. Built on
+  Lean 4 and Mathlib.

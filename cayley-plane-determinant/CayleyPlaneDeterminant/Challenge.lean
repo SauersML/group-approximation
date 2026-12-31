@@ -53,6 +53,7 @@ and the Cayley line of a vector is the one of the paper, Section 2.
 
 @[expose] public section
 
+-- BEGIN SHARED BLOCK
 
 set_option autoImplicit false
 
@@ -95,13 +96,14 @@ noncomputable def lineAverage (μ : Measure Ω) (w : Ω → Tangent) : Tangent �
 noncomputable def cayleyAverage (μ : Measure Ω) (w : Ω → Tangent) : Tangent →L[ℝ] Tangent :=
   ∫ θ, (cayleyLine (w θ)).starProjection ∂μ
 
+-- END SHARED BLOCK
 
-/-- Inequality (15) for the Cayley hyperbolic plane: `det((Ĥ - H)/(d - 1)) ≥ det(H)` with `d = 8`,
-for every probability measure and every measurable family `w` of unit vectors. -/
-def main_result_statement : Prop :=
-  ∀ (μ : Measure Ω) [IsProbabilityMeasure μ] (w : Ω → Tangent)
-    (hw : AEStronglyMeasurable w μ) (hunit : ∀ᵐ θ ∂μ, ‖w θ‖ = 1),
+/-- **Inequality (15) for the Cayley hyperbolic plane**: `det((Ĥ - H)/(d - 1)) ≥ det(H)` with
+`d = 8`, for every probability measure and every measurable family `w` of unit vectors. -/
+theorem det_lineAverage_le (μ : Measure Ω) [IsProbabilityMeasure μ] (w : Ω → Tangent)
+    (hw : AEStronglyMeasurable w μ) (hunit : ∀ᵐ θ ∂μ, ‖w θ‖ = 1) :
     (lineAverage μ w).det ≤
-      ((1 / (8 - 1) : ℝ) • (cayleyAverage μ w - lineAverage μ w)).det
+      ((1 / (8 - 1) : ℝ) • (cayleyAverage μ w - lineAverage μ w)).det := by
+  sorry
 
 end CayleyPlaneDeterminant

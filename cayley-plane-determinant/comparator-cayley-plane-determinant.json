@@ -1,0 +1,12 @@
+{
+  "challenge_module": "CayleyPlaneDeterminant.Challenge",
+  "solution_module": "CayleyPlaneDeterminant.Solution",
+  "theorem_names": [
+    "CayleyPlaneDeterminant.det_lineAverage_le"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
