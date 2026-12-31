@@ -111,7 +111,7 @@ lemma harmonic_firstHit {W : Type*} (π : Perm V) (P : Set V) (g : V → W)
   have hn (n : ℕ) : ∀ x (h : HasHit π P x), hitTime π P x h = n →
       g (hitPoint π P x h) = g x := by
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro x h he
       by_cases hx : x ∈ P
       · simp [hitPoint, hitTime_zero π P x h hx]

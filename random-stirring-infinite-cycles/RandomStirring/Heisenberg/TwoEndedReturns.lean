@@ -74,7 +74,7 @@ theorem finite_pin_induction (μ : Ω → ℝ) (π : Ω → Equiv.Perm V)
     exact h _ E rfl hE
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro E hcard hE T hT hET
     by_cases hn : T.Nonempty
     · have hproper : unpinned (E∪(T:Set V)) ⊂ unpinned E := by

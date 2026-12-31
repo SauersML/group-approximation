@@ -27,7 +27,7 @@ theorem nextPoint_preserves_iff (π : Perm V) (E T : Set V)
   · intro hnext
     have hall (n : ℕ) : ∀ i ∈ T, (π ^ n) i ∉ E := by
       induction n using Nat.strong_induction_on with
-      | h n ih =>
+      | ind n ih =>
         intro i hi hE
         have hn : 0 < n := by
           by_contra h
