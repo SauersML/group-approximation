@@ -40,12 +40,14 @@ theorem exists_wordModel_of_strips (S : Strips τ) (hS : S.Good) (r l T : ℕ) (
     (rho0 : ∀ w ∈ (S.kinds r l T Y l₁).full, 0 ≤ rho (S.expand r l w))
     (mass_le : ∀ κ ∈ keys, mass κ ≤ b * ∑ x ∈ X, (if key x = κ then S.W x * rho x else 0))
     (good : (S.kinds r l T Y l₁).Good) :
-    Nonempty (WordModel (S.kinds r l T Y l₁) keys mass) := by
+    ∃ M : WordModel (S.kinds r l T Y l₁) keys mass,
+      M.key = (fun w ↦ key (S.expand r l w)) ∧ M.rho = (fun w ↦ rho (S.expand r l w)) ∧
+        M.b = b / S.lam r l ^ T := by
   set K := S.kinds r l T Y l₁ with hK
   have lam0 := (Strips.lam_spec hS r l).1
   have lamT : 0 < S.lam r l ^ T := pow_pos lam0 _
   refine ⟨⟨fun w ↦ key (S.expand r l w), fun w ↦ rho (S.expand r l w), b / S.lam r l ^ T,
-    div_nonneg b0 lamT.le, key_mem, rho0, fun κ hκ ↦ (mass_le κ hκ).trans ?_⟩⟩
+    div_nonneg b0 lamT.le, key_mem, rho0, fun κ hκ ↦ (mass_le κ hκ).trans ?_⟩, rfl, rfl, rfl⟩
   rw [div_mul_eq_mul_div, le_div_iff₀ lamT, mul_assoc]
   refine mul_le_mul_of_nonneg_left ?_ b0
   -- the sequences of `X` are among those of the words
