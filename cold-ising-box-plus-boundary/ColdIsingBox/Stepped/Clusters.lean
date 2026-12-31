@@ -44,11 +44,11 @@ open scoped Classical in
 noncomputable def stdGroups (g : Cell k → ℤ) (U : Finset (Site (k + 1))) :
     Finset (Finset (Cell k → Col)) :=
   (walls g U).powerset.filter fun G ↦
-    Groups.IsGroup Groups.plaqs (Groups.root k) (insert (base g U) (walls g U)) G
+    Groups.IsGroup Groups.plaqs (Groups.root k) (insert (baseWall g U) (walls g U)) G
 
 theorem mem_stdGroups (hk : 2 ≤ k) (hg : Tame g) :
-    G ∈ stdGroups g U ↔ base g U ∉ G ∧
-      Groups.IsGroup Groups.plaqs (Groups.root k) (insert (base g U) (walls g U)) G := by
+    G ∈ stdGroups g U ↔ baseWall g U ∉ G ∧
+      Groups.IsGroup Groups.plaqs (Groups.root k) (insert (baseWall g U) (walls g U)) G := by
   classical
   have h₀ := notMem_base (facts_of_two_le hk) (isFamily_walls hk hg U)
   unfold stdGroups
@@ -63,7 +63,7 @@ theorem stdGroups_subset (hG : G ∈ stdGroups g U) : G ⊆ walls g U := by
   exact Finset.mem_powerset.1 (Finset.mem_filter.1 hG).1
 
 theorem isGroup_of_std (hG : G ∈ stdGroups g U) :
-    Groups.IsGroup Groups.plaqs (Groups.root k) (insert (base g U) (walls g U)) G := by
+    Groups.IsGroup Groups.plaqs (Groups.root k) (insert (baseWall g U) (walls g U)) G := by
   classical
   exact (Finset.mem_filter.1 hG).2
 
@@ -106,9 +106,9 @@ theorem isGroup_sdiff {ι : Type*} [DecidableEq ι] {n : ι → Cell k → ℕ} 
   · intro h
     exact Groups.gen_mono h fun c d hcd ↦ ((hlink c d).1 hcd).1
 
-theorem insert_sdiff_base (hk : 2 ≤ k) (hg : Tame g) (hG : base g U ∉ G) :
-    insert (base g U) (walls g U) \ G =
-      insert (base g (removeW g U G)) (walls g (removeW g U G)) := by
+theorem insert_sdiff_base (hk : 2 ≤ k) (hg : Tame g) (hG : baseWall g U ∉ G) :
+    insert (baseWall g U) (walls g U) \ G =
+      insert (baseWall g (removeW g U G)) (walls g (removeW g U G)) := by
   rw [base_remove hk hg, walls_remove hk hg, Finset.insert_sdiff_of_notMem _ hG]
 
 /-- **Removing a standard group leaves the other standard groups as they are.** -/
@@ -128,8 +128,8 @@ theorem removeW_removeW (hk : 2 ≤ k) (hg : Tame g) (A B : Finset (Cell k → C
   have e : (walls g U \ A) \ B = walls g U \ (A ∪ B) := by
     ext b
     simp only [Finset.mem_sdiff, Finset.mem_union, not_or, and_assoc]
-  change sitesOf g (compose (base g (removeW g U A)) (walls g (removeW g U A) \ B)) =
-    sitesOf g (compose (base g U) (walls g U \ (A ∪ B)))
+  change sitesOf g (compose (baseWall g (removeW g U A)) (walls g (removeW g U A) \ B)) =
+    sitesOf g (compose (baseWall g U) (walls g U \ (A ∪ B)))
   rw [base_remove hk hg, walls_remove hk hg, e]
 
 /-- If the walls in `G` are all regular at a cell, the composition there is the one without them,

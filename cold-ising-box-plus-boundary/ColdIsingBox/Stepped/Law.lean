@@ -57,10 +57,11 @@ theorem stairSpins_eq (L i : ℕ) : stairSpins L i = Columns.ground (boxStair L 
   have e : Columns.ground (boxStair L i) x =
       ((Walls.flat (boxStair L i (Fin.tail x)) (x 0) : ℤ) : ZMod 2) := rfl
   rw [e]
-  unfold stairSpins stairOut
-  by_cases h : boxStair L i (Fin.tail x) ≤ x 0
-  · rw [if_pos (decide_eq_true h), Walls.Compose.flat_of_le h, Int.cast_zero]
-  · rw [if_neg (fun h' ↦ h (of_decide_eq_true h')), Walls.Compose.flat_of_lt (not_le.1 h),
+  unfold stairSpins stairOut boxStair
+  by_cases h : stair ((L : ℤ) + 1 - ((i + 1) / 2 : ℕ)) ((L : ℤ) + 1 - (i / 2 : ℕ)) ((L : ℤ) + 1)
+      (Fin.tail x) ≤ x 0
+  · rw [ite_eq_left (decide_eq_true h), Walls.Compose.flat_of_le h, Int.cast_zero]
+  · rw [ite_eq_right (fun h' ↦ h (of_decide_eq_true h')), Walls.Compose.flat_of_lt (not_le.1 h),
       Int.cast_one]
 
 /-- **The staircase has the properties that the removal of groups asks for.** -/

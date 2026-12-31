@@ -140,13 +140,13 @@ theorem one_le_excess (hk : 2 ≤ k) (hD : StepData g Q H) (hG : G ∈ stdGroups
     (fun c hc ↦ zero_le_one.trans (hone c hc)) hb)
 
 theorem spins_eq_compose (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1))) :
-    spins (ground g) U = Columns.spinsOf (compose (base g U) (walls g U)) := by
+    spins (ground g) U = Columns.spinsOf (compose (baseWall g U) (walls g U)) := by
   rw [cols_eq_compose hk hg, spinsOf_cols]
 
 theorem spins_removeW (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1)))
     (A : Finset (Cell k → Col)) :
     spins (ground g) (removeW g U A) =
-      Columns.spinsOf (compose (base g U) (walls g U \ A)) := by
+      Columns.spinsOf (compose (baseWall g U) (walls g U \ A)) := by
   rw [← cols_remove hk hg, spinsOf_cols]
 
 /-- The clusters over a standard group, in the interface with or without other walls. -/

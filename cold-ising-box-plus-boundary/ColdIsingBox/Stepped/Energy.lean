@@ -48,7 +48,7 @@ noncomputable def walls (g : Cell k → ℤ) (U : Finset (Site (k + 1))) : Finse
   Walls.family (cols g U)
 
 /-- The base: the columns without the standard walls. -/
-noncomputable def base (g : Cell k → ℤ) (U : Finset (Site (k + 1))) : Cell k → Col :=
+noncomputable def baseWall (g : Cell k → ℤ) (U : Finset (Site (k + 1))) : Cell k → Col :=
   Walls.rest (cols g U)
 
 open scoped Classical in
@@ -59,7 +59,7 @@ noncomputable def sitesOf (g : Cell k → ℤ) (a : Cell k → Col) : Finset (Si
 /-- The interface without the standard walls in `A`. -/
 noncomputable def removeW (g : Cell k → ℤ) (U : Finset (Site (k + 1)))
     (A : Finset (Cell k → Col)) : Finset (Site (k + 1)) :=
-  sitesOf g (compose (base g U) (walls g U \ A))
+  sitesOf g (compose (baseWall g U) (walls g U \ A))
 
 open scoped Classical in
 /-- The interfaces in `Λ`: the configurations without bubbles. -/
@@ -81,11 +81,11 @@ theorem spinsOf_cols (g : Cell k → ℤ) (U : Finset (Site (k + 1))) :
   Columns.spinsOf_columns _
 
 theorem isFamily_walls (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1))) :
-    IsFamily g (base g U) (walls g U) :=
+    IsFamily g (baseWall g U) (walls g U) :=
   (family_of_config (facts_of_two_le hk) hg (isConfig_cols g U)).1
 
 theorem cols_eq_compose (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1))) :
-    compose (base g U) (walls g U) = cols g U :=
+    compose (baseWall g U) (walls g U) = cols g U :=
   (family_of_config (facts_of_two_le hk) hg (isConfig_cols g U)).2
 
 /-- The standard walls are standard, with disjoint sets of vertices. -/
@@ -102,12 +102,12 @@ theorem cols_sitesOf {a : Cell k → Col} (ha : IsConfig g a) : cols g (sitesOf 
 /-! ## Removal of walls -/
 
 theorem isFamily_sdiff (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1)))
-    (A : Finset (Cell k → Col)) : IsFamily g (base g U) (walls g U \ A) :=
+    (A : Finset (Cell k → Col)) : IsFamily g (baseWall g U) (walls g U \ A) :=
   isFamily_subset (isFamily_walls hk hg U) Finset.sdiff_subset
 
 theorem cols_remove (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1)))
     (A : Finset (Cell k → Col)) :
-    cols g (removeW g U A) = compose (base g U) (walls g U \ A) :=
+    cols g (removeW g U A) = compose (baseWall g U) (walls g U \ A) :=
   cols_sitesOf (isConfig_compose (facts_of_two_le hk) (isFamily_sdiff hk hg U A))
 
 theorem walls_remove (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1)))
@@ -117,7 +117,7 @@ theorem walls_remove (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1)))
   exact family_compose (facts_of_two_le hk) (isFamily_sdiff hk hg U A)
 
 theorem base_remove (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1)))
-    (A : Finset (Cell k → Col)) : base g (removeW g U A) = base g U := by
+    (A : Finset (Cell k → Col)) : baseWall g (removeW g U A) = baseWall g U := by
   unfold base
   rw [cols_remove hk hg]
   exact rest_compose (facts_of_two_le hk) (isFamily_sdiff hk hg U A)
@@ -128,7 +128,7 @@ theorem isInterface_remove (hk : 2 ≤ k) (hg : Tame g) (hU : IsInterface (cols 
   have hV := isConfig_cols g (removeW g U A)
   refine (isInterface_iff hk P hV (hg _ hV)).2 ?_
   have h := (isInterface_iff hk P (isConfig_cols g U) (hg _ (isConfig_cols g U))).1 hU
-  change IsInterface (base g (removeW g U A)) ∧
+  change IsInterface (baseWall g (removeW g U A)) ∧
     ∀ b ∈ walls g (removeW g U A), IsInterface b
   rw [base_remove hk hg, walls_remove hk hg]
   exact ⟨h.1, fun b hb ↦ h.2 b (Finset.mem_sdiff.1 hb).1⟩
@@ -223,16 +223,16 @@ theorem flat_outside (hk : 2 ≤ k) (hg : Tame g) (h01 : ∀ x, g x = 0 ∨ g x 
 /-- Outside the base of the box the base of the configuration is the ground state. -/
 theorem base_outside (hk : 2 ≤ k) (hg : Tame g) (h01 : ∀ x, g x = 0 ∨ g x = 1)
     (hout : Escapes (fun x ↦ (g x : ZMod 2)) Q) (hU : U ⊆ cylinder Q p q)
-    {x : Cell k} (hx : x ∉ Q) : base g U x = flat (g x) := by
+    {x : Cell k} (hx : x ∉ Q) : baseWall g U x = flat (g x) := by
   have P := facts_of_two_le hk
   have hF := isFamily_walls hk hg U
   have h0 : ∀ b ∈ walls g U, b x = flat 0 := fun b hb ↦ flat_outside hk hg h01 hout hU hb hx
-  have h := compose_of_mem P (Finset.mem_insert_self (base g U) (walls g U)) (x := x)
+  have h := compose_of_mem P (Finset.mem_insert_self (baseWall g U) (walls g U)) (x := x)
     fun b' hb' hne ↦ by
       rcases Finset.mem_insert.1 hb' with e | hb'
       · exact absurd e hne
       · exact ⟨0, h0 b' hb'⟩
-  have hsum : ∑ b ∈ (insert (base g U) (walls g U)).erase (base g U), height (b x) = 0 := by
+  have hsum : ∑ b ∈ (insert (baseWall g U) (walls g U)).erase (baseWall g U), height (b x) = 0 := by
     rw [Finset.erase_insert (notMem_base P hF)]
     exact Finset.sum_eq_zero fun b hb ↦ by rw [h0 b hb, height_flat]
   rw [hsum, shift_zero, cols_eq_compose hk hg, cols_outside hU hx] at h
@@ -254,7 +254,7 @@ theorem remove_mem (hk : 2 ≤ k) (hg : Tame g) (h01 : ∀ x, g x = 0 ∨ g x = 
   have h₆ : y 0 + 1 ≤ (H : ℤ) := by exact_mod_cast h₄
   refine mem_cylinder.2 ⟨⟨h₅, by omega⟩, ?_⟩
   by_contra hcon
-  have hall : ∀ b ∈ insert (base g U) (walls g U \ A), Regular (b (Fin.tail y)) := by
+  have hall : ∀ b ∈ insert (baseWall g U) (walls g U \ A), Regular (b (Fin.tail y)) := by
     intro b hb
     rcases Finset.mem_insert.1 hb with e | hb
     · rw [e, base_outside hk hg h01 hout hsub hcon]
