@@ -177,6 +177,19 @@ class means; the second part is what the word step must bound.
   `decoration_weight` (the positive weights `q_R`).  Items 1 (the expansion giving `Theta_R`),
   2 (letters, renewals, bijection), 3 and 4 above are still open.
 
+**P7 assembly** (31 Dec):
+* `Stepped/WordModel.lean`: `WordModel W keys mass` (a map `key` from words onto the classes, a
+  density `rho`, and `mass κ <= b * weight of the words over κ`); `exists_step_vari_le` (P7 given a
+  word model: joins `exists_given_vari_le`, `mass_mul_vari_biUnion` and the words);
+  `variance_le_wordBound` (= `variance_regular_le`, bounds the hypothesis `E₂`).
+* `Stepped/WordMass.lean`: `exists_class_mass_le`: a class has mass at most a common constant times
+  `exp (-beta m + sum Theta_R)`; so `mass_le` is about this weight of the special group.
+* `Words/Tail.lean`: `sum_tail_le`: `Kinds.Good.small` from at most `exp (c n)` defects of size
+  `n`, each of weight at most `exp (-b n)`, `b >= c + 38`.
+* Still open: construct the `WordModel` (renewals, letters, decorations `q_R`), its count and
+  weights for `sum_tail_le`, `Kinds.Symm`, and `hup`/`hlow` from `abs_logRho_sub_le`.  This needs
+  the comparison of `Theta_R` with the whole plane if the letter weights are taken in the plane.
+
 ## Remaining
 No `sorry` anywhere. Open hypotheses:
 1. `d = 3`: `StairRelaxes` only (`Stepped/Stage.lean`); see the table in PLAN.md (P3 to P8).
