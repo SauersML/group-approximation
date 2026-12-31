@@ -209,6 +209,90 @@ theorem stronglyMeasurable_countable {β γ α : Type*} [Countable β] [Measurab
   exact stronglyMeasurable_uncurry_of_continuous_of_stronglyMeasurable
     (fun _ => continuous_of_discreteTopology) h
 
+/-- **The integrals of a family over the translates of a simplex in square mean.** -/
+theorem exists_integrals_mean (k : ℕ) (x : Fin (k + 2) → Γ) :
+    ∃ B : Set E, IsCompact B ∧ ∃ C : ℝ≥0, ∀ {ι : Type} [MeasurableSpace ι] (ν : Measure ι)
+      [SFinite ν] (a : ι → Graded E), (∀ i, Smooth (a i)) →
+      (∀ n y, StronglyMeasurable fun i => a i n y) → ∀ M : ℝ≥0∞,
+      (∀ w ∈ B, ∫⁻ i, ∑' g : Γ, ‖F.nz (a i) (k + 1) (g • w)‖ₑ ^ 2 ∂ν ≤ M) →
+      ∫⁻ i, ∑' g : Γ, ‖c.integrals (a i) (k + 1) (fun l => g * x l)‖ₑ ^ 2 ∂ν ≤ C * M := by
+  classical
+  have tame : MTame (k + 1) (P c.diffeo (List.ofFn (Fin.tail x))) := by
+    have h := mtame_P c.diffeo (List.ofFn (Fin.tail x))
+    rwa [List.length_ofFn] at h
+  set z : E := x 0 • (0 : E) with hz
+  obtain ⟨B, hB, C, hC⟩ := tame.bound 0 {z} isCompact_singleton
+  obtain ⟨d, hd⟩ := hB.exists_bound_of_continuousOn F.cont.continuousOn
+  set d₁ := max d 0 with hd₁
+  have d₁0 : 0 ≤ d₁ := le_max_right _ _
+  refine ⟨B, hB, C * Real.toNNReal (d₁ ^ (k + 1)) ^ 2,
+    fun {ι} _ ν _ a ha hm M hM => ?_⟩
+  letI : MeasurableSpace Γ := ⊤
+  set b : Γ × ι → Graded E := fun p => pullG (fun w : E => p.1 • w) (a p.2) with hb
+  have bs : ∀ p, Smooth (b p) := fun p => smooth_pullG (c.smooth p.1) (ha p.2)
+  have bm : ∀ n y, StronglyMeasurable fun p => b p n y := by
+    intro n y
+    refine stronglyMeasurable_countable (f := fun (g : Γ) (i : ι) =>
+      pullG (fun w : E => g • w) (a i) n y) fun g => ?_
+    exact (continuous_compCLM _).comp_stronglyMeasurable (hm _ _)
+  set ν' : Measure (Γ × ι) := Measure.count.prod ν with hν'
+  have split : ∀ f : Γ × ι → ℝ≥0∞, Measurable f →
+      ∫⁻ p, f p ∂ν' = ∫⁻ i, ∑' g : Γ, f (g, i) ∂ν := by
+    intro f hf
+    rw [hν', lintegral_prod_symm f hf.aemeasurable]
+    exact lintegral_congr fun i => lintegral_count _
+  have inB : ∀ w ∈ B, ∫⁻ p, ‖b p (0 + (k + 1)) w‖ₑ ^ 2 ∂ν' ≤
+      ENNReal.ofReal (d₁ ^ (k + 1)) ^ 2 * M := by
+    intro w hw
+    have e : 0 + (k + 1) = k + 1 := Nat.zero_add _
+    rw [e]
+    have le : ∀ p : Γ × ι, ‖b p (k + 1) w‖ₑ ^ 2 ≤
+        ENNReal.ofReal (d₁ ^ (k + 1)) ^ 2 * ‖F.nz (a p.2) (k + 1) (p.1 • w)‖ₑ ^ 2 := by
+      intro p
+      rw [← mul_pow]
+      refine pow_le_pow_left' ?_ 2
+      rw [← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_mul (pow_nonneg d₁0 _)]
+      refine ENNReal.ofReal_le_ofReal ((F.norm_le_nz _ _ _).trans ?_)
+      rw [mul_comm (d₁ ^ (k + 1))]
+      exact mul_le_mul (F.norm_nz_pull_le p.1 (a p.2) _ w)
+        (pow_le_pow_left₀ (norm_nonneg _) ((hd w hw).trans (le_max_left _ _)) _)
+        (pow_nonneg (norm_nonneg _) _) (norm_nonneg _)
+    refine (lintegral_mono le).trans ?_
+    rw [lintegral_const_mul' _ _ (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)]
+    refine mul_le_mul_right ?_ _
+    have nm : Measurable fun p : Γ × ι => ‖F.nz (a p.2) (k + 1) (p.1 • w)‖ₑ ^ 2 := by
+      refine (StronglyMeasurable.enorm ?_).pow_const 2
+      refine stronglyMeasurable_countable
+        (f := fun (g : Γ) (i : ι) => F.nz (a i) (k + 1) (g • w)) fun g => ?_
+      exact (continuous_compCLM _).comp_stronglyMeasurable (hm _ _)
+    rw [split _ nm]
+    exact hM w hw
+  have pt : ∀ (g : Γ) (i : ι), ‖c.integrals (a i) (k + 1) (fun l => g * x l)‖ₑ ≤
+      ‖P c.diffeo (List.ofFn (Fin.tail x)) (b (g, i)) 0 z‖ₑ := by
+    intro g i
+    have et : Fin.tail (fun l => g * x l) = fun l => g * Fin.tail x l := rfl
+    have e : c.integrals (a i) (k + 1) (fun l => g * x l) =
+        P c.diffeo (List.ofFn (Fin.tail x)) (b (g, i)) 0 z 0 := by
+      unfold Cover.integrals
+      rw [et, cones_smul]
+      change (c.cones (b (g, i)) (k + 1) (Fin.tail x) 0 (g⁻¹ • ((g * x 0) • (0 : E))))
+        (fun j => fderiv ℝ (fun w : E => g⁻¹ • w) ((g * x 0) • (0 : E)) ((0 : Fin 0 → E) j)) = _
+      rw [mul_smul, inv_smul_smul]
+      exact congrArg _ (Subsingleton.elim _ _)
+    rw [e, ← ofReal_norm, ← ofReal_norm]
+    refine ENNReal.ofReal_le_ofReal
+      (((P c.diffeo (List.ofFn (Fin.tail x)) (b (g, i)) 0 z).le_opNorm 0).trans_eq ?_)
+    rw [Finset.univ_eq_empty, Finset.prod_empty, mul_one]
+  have um : Measurable fun p : Γ × ι =>
+      ‖P c.diffeo (List.ofFn (Fin.tail x)) (b p) 0 z‖ₑ ^ 2 :=
+    (tame.meas b bs bm _ _).enorm.pow_const 2
+  refine (lintegral_mono fun i => ENNReal.tsum_le_tsum fun g =>
+    pow_le_pow_left' (pt g i) 2).trans ?_
+  rw [← split _ um]
+  refine (hC ν' b bs bm _ inB z rfl).trans_eq ?_
+  rw [ENNReal.coe_mul, ENNReal.coe_pow, mul_assoc]
+  rfl
+
 /-- **The homotopy of a family in square mean.** -/
 theorem exists_homo_mean (k : ℕ) {D : Set E} (hD : IsCompact D) :
     ∃ B : Set E, IsCompact B ∧ ∃ C : ℝ≥0, ∀ {ι : Type} [MeasurableSpace ι] (ν : Measure ι)
