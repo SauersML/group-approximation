@@ -168,19 +168,19 @@ noncomputable def internalEdgeEquiv
     {e : X.edge // e ∈ internalEdges X P} ≃
       {e : (graph X P marker marker_ne).edge //
         e ∈ targetInternalEdges X P marker marker_ne} where
-  toFun e := ⟨Sum.inl ⟨e.1, e.2⟩, by
-    simp [targetInternalEdges]⟩
+  toFun e := ⟨Sum.inl ⟨e.1, e.2⟩,
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _, trivial⟩⟩
   invFun b := by
     rcases b with ⟨e, he⟩
     rcases e with e | s
     · exact ⟨e.1, e.2⟩
-    · simp [targetInternalEdges] at he
+    · exact False.elim (Finset.mem_filter.mp he).2
   left_inv _ := rfl
   right_inv b := by
     rcases b with ⟨e, he⟩
     rcases e with e | s
     · rfl
-    · simp [targetInternalEdges] at he
+    · exact False.elim (Finset.mem_filter.mp he).2
 
 /-- Occurrence-level witness: delete each crossing occurrence and insert its
 two repaired stubs, retaining every internal occurrence verbatim. -/
@@ -233,7 +233,6 @@ noncomputable def boundaryEncoding
         {a : (graph X P marker marker_ne).edge //
           a ∈ (graph X P marker marker_ne).boundary U}
         {s : CrossingStub X P // s ∈ badStubs X P marker U} := by
-  classical
   intro e
   have heBoundary := (Finset.mem_filter.mp e.2).2
   by_cases heInternal : e.1 ∈ internalEdges X P
@@ -269,7 +268,6 @@ noncomputable def boundaryEncoding
     (U : Finset X.vertex) (e : {e : X.edge // e ∈ X.boundary U}) :
     encodedOriginal X P marker marker_ne U
         (boundaryEncoding X P marker marker_ne U e) = e.1 := by
-  classical
   by_cases heInternal : e.1 ∈ internalEdges X P
   · simp [boundaryEncoding, heInternal, encodedOriginal]
   · have heCrossing : e.1 ∈ X.crossingEdges P.block := by
