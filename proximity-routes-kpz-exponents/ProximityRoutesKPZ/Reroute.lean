@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ProximityRoutesKPZ.Connections
+public import ProximityRoutesKPZ.Rate
 
 /-!
 # Changing the points inside a fence
@@ -77,7 +78,7 @@ lemma Twin.onEdge (h : Twin M V' j q) {x y : ℂ} (e : OnEdge M x y)
       have sh := short_edge h.reg.rule s4 good hab m (by
         refine ⟨?_, ?_⟩ <;> rw [← er] <;> linarith [ez])
       have t := dist_triangle a b (xc q)
-      rw [er] at hsm hcon fa t
+      rw [er] at hcon fa t
       linarith
     exact ⟨(h.agree a (by linarith)).1 ha, (h.agree b bfar).1 hb,
       adj_of_agree h.reg.rule s4 good h.agree (by rw [← er]; linarith) hab⟩
