@@ -43,9 +43,9 @@ noncomputable def nz (b : Graded E) (n : ℕ) (y : E) : E [⋀^Fin n]→L[ℝ] �
   (b n y).compContinuousLinearMap ((F.L y).symm : E →L[ℝ] E)
 
 theorem norm_comp_le_one {n : ℕ} (om : E [⋀^Fin n]→L[ℝ] ℂ) {A : E →L[ℝ] E} (h : ‖A‖ ≤ 1) :
-    ‖om.compContinuousLinearMap A‖ ≤ ‖om‖ :=
-  (norm_compContinuousLinearMap_le _ _).trans
-    (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) h))
+    ‖om.compContinuousLinearMap A‖ ≤ ‖om‖ := by
+  refine (norm_compContinuousLinearMap_le _ _).trans ?_
+  exact mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) h)
 
 /-- `nz` of a pullback by a group element. -/
 theorem norm_nz_pull_le (g : Γ) (b : Graded E) (n : ℕ) (y : E) :
@@ -68,11 +68,13 @@ theorem norm_le_nz (b : Graded E) (n : ℕ) (y : E) :
     change b n y v = b n y (fun i => (F.L y).symm (F.L y (v i)))
     simp only [ContinuousLinearEquiv.symm_apply_apply]
   conv_lhs => rw [e]
-  exact norm_compContinuousLinearMap_le _ _
+  refine (norm_compContinuousLinearMap_le _ _).trans ?_
+  rw [Fintype.card_fin]
 
 theorem norm_nz_le (b : Graded E) (n : ℕ) (y : E) :
-    ‖F.nz b n y‖ ≤ ‖b n y‖ * ‖((F.L y).symm : E →L[ℝ] E)‖ ^ n :=
-  norm_compContinuousLinearMap_le _ _
+    ‖F.nz b n y‖ ≤ ‖b n y‖ * ‖((F.L y).symm : E →L[ℝ] E)‖ ^ n := by
+  refine (norm_compContinuousLinearMap_le _ _).trans ?_
+  rw [Fintype.card_fin]
 
 /-- The differentials of the partition are uniformly bounded in the frame. -/
 theorem exists_dφ_bound : ∃ C : ℝ, 0 ≤ C ∧ ∀ (g : Γ) (y : E),

@@ -27,49 +27,50 @@ namespace RankOneMERigidity.Lib.Dim
 variable {G H Ω : Type} [Group G] [Group H] [MulAction G Ω] [MulAction H Ω] [SMulCommClass G H Ω]
   [m0 : MeasurableSpace Ω]
 
+/-- The σ-algebra of the `H`-invariant measurable sets. -/
+@[reducible] def invariantSets (H Ω : Type) [Group H] [MulAction H Ω] [m0 : MeasurableSpace Ω] :
+    MeasurableSpace Ω :=
+  ⨅ h : H, @MeasurableSpace.invariants Ω m0 fun w => h • w
+
+theorem measurableSet_invariantSets {E : Set Ω} :
+    MeasurableSet[invariantSets H Ω] E ↔
+      MeasurableSet E ∧ ∀ h : H, (fun w : Ω => h • w) ⁻¹' E = E := by
+  unfold invariantSets
+  rw [MeasurableSpace.measurableSet_iInf]
+  refine ⟨fun h => ⟨(MeasurableSpace.measurableSet_invariants.1 (h 1)).1, fun g =>
+    (MeasurableSpace.measurableSet_invariants.1 (h g)).2⟩, fun h g =>
+    MeasurableSpace.measurableSet_invariants.2 ⟨h.1, h.2 g⟩⟩
+
 /-- `Ω` with the σ-algebra of the `H`-invariant measurable sets. -/
 def Inv (_H : Type) (Ω : Type) : Type := Ω
 
-/-- The point of `Ω`. -/
-def Inv.val (w : Inv H Ω) : Ω := w
+instance instMeasurableSpaceInv : MeasurableSpace (Inv H Ω) := invariantSets H Ω
 
-instance instMeasurableSpaceInv : MeasurableSpace (Inv H Ω) where
-  MeasurableSet' E := @MeasurableSet Ω m0 E ∧ ∀ h : H, (fun w : Ω => h • w) ⁻¹' E = E
-  measurableSet_empty := ⟨@MeasurableSet.empty Ω m0, fun _ => rfl⟩
-  measurableSet_compl E hE := ⟨@MeasurableSet.compl Ω E m0 hE.1, fun h => by
-    change ((fun w : Ω => h • w) ⁻¹' E)ᶜ = Eᶜ
-    rw [hE.2 h]
-    rfl⟩
-  measurableSet_iUnion f hf := ⟨@MeasurableSet.iUnion Ω ℕ m0 _ f fun n => (hf n).1, fun h => by
-    change (fun w : Ω => h • w) ⁻¹' (⋃ n, (f n : Set Ω)) = ⋃ n, (f n : Set Ω)
-    rw [Set.preimage_iUnion]
-    exact Set.iUnion_congr fun n => (hf n).2 h⟩
+theorem measurableSet_inv {E : Set (Inv H Ω)} :
+    MeasurableSet E ↔ @MeasurableSet Ω m0 E ∧ ∀ h : H, (fun w : Ω => h • w) ⁻¹' (E : Set Ω) = E :=
+  measurableSet_invariantSets
 
 instance : MulAction G (Inv H Ω) := inferInstanceAs (MulAction G Ω)
 
-variable (hG : ∀ g : G, Measurable fun w : Ω => g • w)
-
 theorem measurableConstSMul_inv (hG : ∀ g : G, Measurable fun w : Ω => g • w) :
     MeasurableConstSMul G (Inv H Ω) := by
-  refine ⟨fun g E hE => ⟨(hG g) hE.1, fun h => ?_⟩⟩
-  change (fun w : Ω => h • w) ⁻¹' ((fun w : Ω => g • w) ⁻¹' (E : Set Ω)) =
-    (fun w : Ω => g • w) ⁻¹' (E : Set Ω)
+  refine ⟨fun g => fun E hE => ?_⟩
+  rw [measurableSet_inv] at hE ⊢
+  refine ⟨(hG g) hE.1, fun h => ?_⟩
   ext w
   change g • h • w ∈ (E : Set Ω) ↔ g • w ∈ (E : Set Ω)
   rw [smul_comm]
   exact Set.ext_iff.1 (hE.2 h) (g • w)
 
-theorem measurable_val : Measurable (Inv.val : Inv H Ω → Inv H Ω) := measurable_id
-
 /-- The measure of the part in the fundamental domain. -/
 noncomputable def nu (μ : Measure Ω) (Y : Set Ω) : Measure (Inv H Ω) :=
-  @Measure.trim Ω (instMeasurableSpaceInv (H := H)) m0 (μ.restrict Y) fun _ hE => hE.1
+  @Measure.trim Ω (invariantSets H Ω) m0 (μ.restrict Y) fun _ hE =>
+    (measurableSet_invariantSets.1 hE).1
 
 theorem nu_apply (μ : Measure Ω) (Y : Set Ω) {E : Set (Inv H Ω)} (hE : MeasurableSet E) :
     nu (H := H) μ Y E = μ ((E : Set Ω) ∩ Y) := by
-  unfold nu
-  rw [trim_measurableSet_eq _ hE]
-  exact Measure.restrict_apply hE.1
+  refine (trim_measurableSet_eq _ hE).trans ?_
+  exact Measure.restrict_apply (measurableSet_inv.1 hE).1
 
 theorem isFiniteMeasure_nu (μ : Measure Ω) (Y : Set Ω) (hY : μ Y ≠ ⊤) :
     IsFiniteMeasure (nu (H := H) μ Y) := by
@@ -95,16 +96,17 @@ theorem smulInvariant_nu [Countable H] (μ : Measure Ω)
   have hm : MeasurableSet (@Set.preimage (Inv H Ω) (Inv H Ω) (fun w => g • w) E) :=
     (measurableConstSMul_inv (H := H) fun g => (hG g).measurable).measurable_const_smul g hE
   rw [nu_apply μ Y hm, nu_apply μ Y hE]
+  have hE' := measurableSet_inv.1 hE
   have h1 : μ ((fun w : Ω => g • w) ⁻¹' (E : Set Ω) ∩ Y) = μ ((E : Set Ω) ∩ g • Y) := by
     have e : (fun w : Ω => g • w) ⁻¹' ((E : Set Ω) ∩ g • Y) =
         (fun w : Ω => g • w) ⁻¹' (E : Set Ω) ∩ Y := by
       ext w
       simp [Set.smul_mem_smul_set_iff]
     rw [← e]
-    exact (hG g).measure_preimage (hE.1.inter (by
+    exact (hG g).measure_preimage (hE'.1.inter (by
       rw [← Set.preimage_smul_inv]
       exact hYm.preimage (hG g⁻¹).measurable)).nullMeasurableSet
-  exact h1.trans (hgY.measure_set_eq hFD hE.1 fun h => hE.2 h)
+  exact h1.trans (hgY.measure_set_eq hFD hE'.1 fun h => hE'.2 h)
 
 /-- **The tracial algebra of a coupling.** -/
 theorem exists_coupling_algebra [Countable H] (μ : Measure Ω)

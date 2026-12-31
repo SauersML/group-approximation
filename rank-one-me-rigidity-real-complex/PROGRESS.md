@@ -38,12 +38,19 @@ decay `Forms.Decaying`). Check the CI run of the head commit
 * `Density/Test.lean`: the two forms for `ℝ` and `ℂ`.
 
 ## Remaining
-`PullbackDensity`:
-1. `Frame.Decays` from `Forms.Decaying` (Harnack on the orbit plus disjoint translates).
-2. `δ (I a) = 0`, and `I a` as a cocycle on the Rips complex.
-3. Cochains on the coupling as modules over `Dimension/Crossed.lean`; rank of cutoffs.
-4. The cochain maps `Θ` and `B`, `Θ ∘ B ≃ 1` by `Chains/Rips.lean`; `Chase` needs index types
-   that depend on the cutoff level.
-5. Assemble: apply `W` and `exists_exact_approx`, obtaining `Forms.Approx`.
+`PullbackDensity`. Done toward it: `Density/Decay.lean` (decay on orbits),
+`Whitney/Cocycle.lean` (`I a` is a cocycle), `Dimension/Coupling.lean` (the algebra of a coupling).
+
+Plan for the rest. `Γ_s` is the factor acting on the source (side `i`), `Γ_t` the other one,
+`Y` a fundamental domain of `Γ_t`, `X` one of `Γ_s`, `M = L^∞(Y) ⋊ Γ_s`.
+* Source cochains: `L²(Y × tuples of Γ_s)`, a free `M`-module on the tuples beginning at `e`.
+* Target cochains: `L²(Y × tuples of Γ_t) ≅ L²(Ω)^n`; cut `X` into pieces injective into `Y`
+  to get `e'` and finitely generated truncations (`Chase` then needs sizes depending on `n`).
+* `A = Θ : v ↦ I (F^* (W v))`, `B u (y, x') = u (y, φ_y x')`, `φ_ω h` = the `g` with
+  `g⁻¹ h⁻¹ ω ∈ X`, extended to Rips chains by `Chains/Rips.lean` fillings.
+* `A B = 1 + δU + Wδ` exactly; cut the rows to make the matrices bounded; `Chase` kills the
+  complement `Q` of the closed span of pullbacks and coboundaries.
+* Then `I a ∈` that span over `Y`; move to `X` through the fibres of `X → Y` (finitely many
+  except on a small set), apply `W`, and `Frame.exists_exact_approx` gives `Forms.Approx`.
 
 No external theorem is taken as a hypothesis.
