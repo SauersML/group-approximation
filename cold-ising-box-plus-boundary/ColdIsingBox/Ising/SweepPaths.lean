@@ -391,6 +391,37 @@ theorem Setting.card_le (h : Setting η Λ s κ g S C X T a I H B R M N) {i : ι
   refine ENat.coe_le_coe.1 (hcard.trans (h₁.trans (le_trans (add_le_add h₂ ?_) h₄.le)))
   gcongr
 
+open scoped Classical in
+/-- On the way the columns outside `S` do not change. -/
+theorem conf_eq_of_notMem {g : Site (m + 1) → ℤ} {S : Finset (Site (m + 1))}
+    (hS : ∀ v, g v ≠ 0 → v ∈ S) (a : Site (m + 1) → ℤ → ZMod 2) {H B : ℕ} {l : Label m}
+    (hl : Good g S H B l) (b : Bool) {v : Site (m + 1)} (hv : v ∉ S) :
+    conf g S a l b v = a v := by
+  have hR : v ∉ swept g S l.back l.level := fun h ↦ hv (swept_subset _ _ h)
+  have hne : v ≠ l.cell := fun e ↦ hR (by rw [e]; exact hl.cell)
+  have hg : g v = 0 := by
+    by_contra h
+    exact hv (hS v h)
+  have hbase : Slide.base g l.back l.level v = 0 := by
+    cases l.back
+    · change min (g v) ((l.level : ℤ) + 1) = 0
+      omega
+    · change max (min (g v) 0) (-(l.level : ℤ)) = 0
+      omega
+  have hh : heights (Slide.base g l.back l.level) (swept g S l.back l.level) l.cell v = 0 := by
+    unfold heights
+    rw [if_neg fun h ↦ hR h.1, hbase, sub_zero]
+  have key : ∀ z : ℤ, state a (heights (Slide.base g l.back l.level)
+      (swept g S l.back l.level) l.cell) l.cell z v = a v := by
+    intro z
+    funext y
+    unfold state
+    rw [if_neg fun h ↦ hne h.1, hh, sub_zero]
+  unfold Slide.conf
+  cases turn l.back b
+  · exact key _
+  · exact key _
+
 /-- **The paths that lower the groups.**  They start at the surfaces `a i` at the heights `g` and
 end at the surfaces `a i`.  The hypothesis `hmass` bounds the loss of probability on the way. -/
 theorem Setting.exists_labelled (h : Setting η Λ s κ g S C X T a I H B R M N) {β : ℝ} {K : ℕ}
@@ -402,7 +433,8 @@ theorem Setting.exists_labelled (h : Setting η Λ s κ g S C X T a I H B R M N)
     (hK₃ : (2 ^ (degree (m + 1) + 1)) ^ ((2 * (m + 1) + 1) * N) ≤ K) :
     ∃ (len : ι → ℕ) (U : ι → ℕ → Finset (Site (m + 1 + 1))) (v : ι → ℕ → Site (m + 1 + 1))
       (label : ι → ℕ → Key × Label m), Labelled β η Λ s K len U v label ∧ ∀ i ∈ s,
-        spins η (U i 0) = stack (raised (a i) (g (κ i))) ∧ spins η (U i (len i)) = stack (a i) := by
+        spins η (U i 0) = stack (raised (a i) (g (κ i))) ∧ spins η (U i (len i)) = stack (a i) ∧
+          ∀ j ≤ len i, ∀ y, Fin.tail y ∉ S (κ i) → spins η (U i j) y = stack (a i) y := by
   classical
   have hK₀ : 1 ≤ K :=
     (by positivity : 0 < (2 ^ (degree (m + 1) + 1)) ^ ((2 * (m + 1) + 1) * N)).trans_le hK₃
@@ -655,7 +687,7 @@ theorem Setting.exists_labelled (h : Setting η Λ s κ g S C X T a I H B R M N)
   -- all together
   refine ⟨n, U, fun i j ↦ up (lab i j).cell (lab i j).height, fun i j ↦ (κ i, lab i j),
     ⟨hlen, fun i _ j _ ↦ hsub i j, fun i hi j hj ↦ ?_, fun i hi j hj ↦ ?_, fun r hr l V ↦ ?_,
-      fun y _ ↦ ?_, fun r hr W hW l ↦ ?_⟩, fun i hi ↦ ⟨?_, ?_⟩⟩
+      fun y _ ↦ ?_, fun r hr W hW l ↦ ?_⟩, fun i hi ↦ ⟨?_, ?_, ?_⟩⟩
   · -- one site at a time
     have h₁ : spins η (U i j) = stack (conf (g (κ i)) (S (κ i)) (a i) (lab i j) false) := by
       rw [← he₀]
@@ -705,6 +737,15 @@ theorem Setting.exists_labelled (h : Setting η Λ s κ g S C X T a I H B R M N)
     exact ⟨q.1, h₄, q.2, h₅, congrArg Prod.fst h₃, congrArg Prod.snd h₃, h₆, h₂⟩
   · rw [hspins i hi 0 (Nat.zero_le _), hfirst i hi]
   · rw [hspins i hi (n i) le_rfl, hlast i hi]
+  · intro j hj y hy
+    rw [hspins i hi j hj]
+    rcases Nat.lt_or_ge j (n i) with h' | h'
+    · have h₁ : x i j = conf (g (κ i)) (S (κ i)) (a i) (lab i j) (e 0) :=
+        hstate i hi j h' 0 (Nat.zero_le 1)
+      rw [h₁]
+      exact congrFun (conf_eq_of_notMem (h.support i hi) (a i) (hgood i hi j h') (e 0) hy) (y 0)
+    · have h₁ : j = n i := by omega
+      rw [h₁, hlast i hi]
 
 end Paths
 

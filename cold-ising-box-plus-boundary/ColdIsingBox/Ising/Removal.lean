@@ -710,7 +710,9 @@ theorem exists_second (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c ∧
         Labelled β (ground (m + 1)) D (T.sigma groupsOf) K len V x label ∧
           ∀ i ∈ T.sigma groupsOf, spins (ground (m + 1)) (V i 0) =
               stack (raised (signs (columns (remove i.1 i.2))) (rise i.2)) ∧
-            spins (ground (m + 1)) (V i (len i)) = stack (signs (columns (remove i.1 i.2))) := by
+            spins (ground (m + 1)) (V i (len i)) = stack (signs (columns (remove i.1 i.2))) ∧
+            ∀ j ≤ len i, ∀ y, Fin.tail y ∉ covered i.2 → spins (ground (m + 1)) (V i j) y =
+              stack (signs (columns (remove i.1 i.2))) y := by
   obtain ⟨c, hc, hmass⟩ := SweepMass.exists_mass_le.{0, 0} m
   refine ⟨c, hc, ?_⟩
   intro a ρ R l β E L H₀ r M B n M' N K Q D 𝒥 T h hM' hN hβ hE hK₀ hK₁ hK₂ hK₃
@@ -1095,7 +1097,8 @@ theorem exists_paths (hk : 2 ≤ m + 1) : ∃ c₁ c : ℝ, 0 ≤ c₁ ∧ 1 ≤
       exact le_ceil_exp hnum.2.2 hparts.2.2.2)
   exact ⟨(K₁ + 1) * (K₂ + 1), _, _, _, _, _,
     product_le hL₀ hl hy hy₁ hb₁₀ hb₂₀ (add_nonneg hg₁₀ hg₂₀) hK₁ hK₂,
-    labelledPaths_of_parts hk hsmall.flat hA hlab hends⟩
+    labelledPaths_of_parts hk hsmall.flat hA hlab
+      fun i hi ↦ ⟨(hends i hi).1, (hends i hi).2.1⟩⟩
 
 /-- The theorem `typicalPaths_of_rareGroups`, with the dimension of the base written `1 + 1`. -/
 theorem typicalPaths_plane (hrare : RareGroups (1 + 1)) : TypicalPaths (1 + 1) := by

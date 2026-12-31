@@ -369,4 +369,33 @@ theorem lift_first_part (hk : 2 ≤ k) (hg : Tame g) (hU : IsInterface (cols g U
   · rw [h0, cols_flatOf hk hg]
     exact (graft_conf hk hF).1
 
+/-- **The second part of the flat removal paths is carried over.**  Here `V` is a path of single
+flips whose states agree, outside the cells that `G` covers, with a state compatible with the base,
+as in `SweepPaths.Setting.exists_labelled`. -/
+theorem lift_second_part (hk : 2 ≤ k) (hF : IsFamily g b₀ F) (hG : G ⊆ F) {len : ℕ}
+    {V : ℕ → Finset (Site (k + 1))} {v : ℕ → Site (k + 1)} {η a : Site (k + 1) → ZMod 2}
+    (hstep : ∀ j < len, V (j + 1) = V j ∨ V (j + 1) = symmDiff (V j) {v j})
+    (hout : ∀ j ≤ len, ∀ y, Fin.tail y ∉ GroupSetting.covered G → spins η (V j) y = a y)
+    (h₀ : Compatible b₀ (cols 0 (V 0))) :
+    (∀ j ≤ len, Compatible b₀ (cols 0 (V j))) ∧
+      ∀ j < len, lift g b₀ (V (j + 1)) = lift g b₀ (V j) ∨
+        lift g b₀ (V (j + 1)) = symmDiff (lift g b₀ (V j)) {upSite b₀ (v j)} := by
+  have hGs : Groups.Separate G :=
+    ⟨fun b hb ↦ hF.standard b (hG hb), fun b hb b' hb' h ↦ hF.apart b (hG hb) b' (hG hb') h⟩
+  refine lift_path (g := g) hk hF.config hstep (fun j hj hne ↦ ?_) h₀
+  have hv : Fin.tail (v j) ∈ GroupSetting.covered G := by
+    by_contra h
+    refine hne ?_
+    have e : V (j + 1) = symmDiff (V j) {v j} := (hstep j hj).resolve_left hne
+    have h₁ : spins η (V (j + 1)) (v j) = spins η (V j) (v j) :=
+      (hout (j + 1) hj (v j) h).trans (hout j hj.le (v j) h).symm
+    have h₂ : ind (V (j + 1)) (v j) = ind (V j) (v j) := add_left_cancel h₁
+    have h₃ : v j ∈ V (j + 1) ↔ v j ∈ V j := by
+      unfold ind at h₂
+      by_cases a₁ : v j ∈ V (j + 1) <;> by_cases a₂ : v j ∈ V j <;> simp_all
+    rw [e, Finset.mem_symmDiff, Finset.mem_singleton] at h₃
+    tauto
+  by_contra hb
+  exact (GroupSetting.mem_covered hk hGs).1 hv (base_regular hk hF hG hb).2
+
 end ColdIsing.Stepped
