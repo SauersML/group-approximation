@@ -87,25 +87,26 @@ theorem mrank_rangeProjection_adjoint_mul (f : Matrix ι κ N) (y : Matrix κ μ
 /-- **The end of Step 4.** `δ₀, δ₁` and `δ₀', δ₁'` are the coboundaries into and out of the degree
 in question, `R` and `R'` the projections onto reduced cohomology, `A` and `B` the cutoff chain maps,
 `U` and `W` the cutoff homotopy. A matrix `Q = Q R` with `Q A_n R' → 0` in rank is zero. -/
-theorem eq_zero_of_approx_inverse {j k l j' k' l' : Type} [Fintype j] [Fintype k] [Fintype l]
-    [Fintype j'] [Fintype k'] [Fintype l'] [DecidableEq k] [DecidableEq k']
-    {δ₀ : Matrix k j N} {δ₁ : Matrix l k N} {δ₀' : Matrix k' j' N} {δ₁' : Matrix l' k' N}
-    {e R Q : Matrix k k N} {e' R' : Matrix k' k' N}
-    {A : ℕ → Matrix k k' N} {Aprev : ℕ → Matrix j j' N} {B : ℕ → Matrix k' k N}
-    {Bnext : ℕ → Matrix l' l N} {U : ℕ → Matrix j k N} {W : ℕ → Matrix k l N}
+theorem eq_zero_of_approx_inverse {j k l : Type} {j' k' l' : ℕ → Type} [Fintype j] [Fintype k] [Fintype l]
+    [∀ n, Fintype (j' n)] [∀ n, Fintype (k' n)] [∀ n, Fintype (l' n)] [DecidableEq k]
+    [∀ n, DecidableEq (k' n)]
+    {δ₀ : Matrix k j N} {δ₁ : Matrix l k N} {δ₀' : ∀ n, Matrix (k' n) (j' n) N} {δ₁' : ∀ n, Matrix (l' n) (k' n) N}
+    {e R Q : Matrix k k N} {e' R' : ∀ n, Matrix (k' n) (k' n) N}
+    {A : ∀ n, Matrix k (k' n) N} {Aprev : ∀ n, Matrix j (j' n) N} {B : ∀ n, Matrix (k' n) k N}
+    {Bnext : ∀ n, Matrix (l' n) l N} {U : ℕ → Matrix j k N} {W : ℕ → Matrix k l N}
     (hRδ : R * δ₀ = 0) (hδR : δ₁ * R = 0) (hQR : Q * R = Q)
-    (heR : e * R = R) (hAe : ∀ n, A n * e' = A n)
-    (hR' : R' = e' - matrixRangeProjection δ₀' - matrixRangeProjection δ₁'ᴴ)
-    (hA : Approx (fun n => δ₀ * Aprev n) (fun n => A n * δ₀'))
-    (hB : Approx (fun n => δ₁' * B n) (fun n => Bnext n * δ₁))
+    (heR : e * R = R) (hAe : ∀ n, A n * e' n = A n)
+    (hR' : ∀ n, R' n = e' n - matrixRangeProjection (δ₀' n) - matrixRangeProjection (δ₁' n)ᴴ)
+    (hA : Approx (fun n => δ₀ * Aprev n) (fun n => A n * δ₀' n))
+    (hB : Approx (fun n => δ₁' n * B n) (fun n => Bnext n * δ₁))
     (hAB : Approx (fun n => A n * B n) (fun n => e + δ₀ * U n + W n * δ₁))
-    (hQA : Small fun n => Q * A n * R') : Q = 0 := by
+    (hQA : Small fun n => Q * A n * R' n) : Q = 0 := by
   have hQδ : Q * δ₀ = 0 := by rw [← hQR, Matrix.mul_assoc, hRδ, Matrix.mul_zero]
   -- the part of `Q A B R` through the closure of the coboundaries
-  have hE : Small fun n => Q * A n * matrixRangeProjection δ₀' := by
-    have h1 : Small fun n => Q * (A n * δ₀') := by
+  have hE : Small fun n => Q * A n * matrixRangeProjection (δ₀' n) := by
+    have h1 : Small fun n => Q * (A n * δ₀' n) := by
       refine Small.of_le (fun n => ?_) hA
-      have h2 : Q * (A n * δ₀') = (-Q) * (δ₀ * Aprev n - A n * δ₀') := by
+      have h2 : Q * (A n * δ₀' n) = (-Q) * (δ₀ * Aprev n - A n * δ₀' n) := by
         rw [Matrix.neg_mul, Matrix.mul_sub, ← Matrix.mul_assoc Q δ₀, hQδ, Matrix.zero_mul,
           zero_sub, neg_neg]
       rw [h2]
@@ -113,10 +114,10 @@ theorem eq_zero_of_approx_inverse {j k l j' k' l' : Type} [Fintype j] [Fintype k
     refine Small.of_le (fun n => le_of_eq ?_) h1
     rw [mrank_mul_matrixRangeProjection, Matrix.mul_assoc]
   -- the part orthogonal to the cocycles
-  have hC : Small fun n => matrixRangeProjection δ₁'ᴴ * (B n * R) := by
+  have hC : Small fun n => matrixRangeProjection (δ₁' n)ᴴ * (B n * R) := by
     refine Small.of_le (fun n => ?_) hB
     rw [mrank_rangeProjection_adjoint_mul]
-    have h2 : δ₁' * (B n * R) = (δ₁' * B n - Bnext n * δ₁) * R := by
+    have h2 : δ₁' n * (B n * R) = (δ₁' n * B n - Bnext n * δ₁) * R := by
       rw [Matrix.sub_mul, Matrix.mul_assoc (Bnext n), hδR, Matrix.mul_zero, sub_zero,
         Matrix.mul_assoc]
     rw [h2]
@@ -131,15 +132,15 @@ theorem eq_zero_of_approx_inverse {j k l j' k' l' : Type} [Fintype j] [Fintype k
     rw [Matrix.mul_add, Matrix.mul_add, ← Matrix.mul_assoc Q δ₀, hQδ,
       Matrix.zero_mul, add_zero, Matrix.add_mul, h7, Matrix.mul_assoc Q, Matrix.mul_assoc (W n),
       hδR, Matrix.mul_zero, Matrix.mul_zero, add_zero]
-  have h3 : A n = A n * R' + A n * matrixRangeProjection δ₀' +
-      A n * matrixRangeProjection δ₁'ᴴ := by
+  have h3 : A n = A n * R' n + A n * matrixRangeProjection (δ₀' n) +
+      A n * matrixRangeProjection (δ₁' n)ᴴ := by
     rw [← Matrix.mul_add, ← Matrix.mul_add, hR']
-    have h4 : e' - matrixRangeProjection δ₀' - matrixRangeProjection δ₁'ᴴ +
-        matrixRangeProjection δ₀' + matrixRangeProjection δ₁'ᴴ = e' := by abel
+    have h4 : e' n - matrixRangeProjection (δ₀' n) - matrixRangeProjection (δ₁' n)ᴴ +
+        matrixRangeProjection (δ₀' n) + matrixRangeProjection (δ₁' n)ᴴ = e' n := by abel
     rw [h4, hAe]
-  have h5 : Q * (A n * B n) * R = Q * A n * R' * (B n * R) +
-      (Q * A n * matrixRangeProjection δ₀' * (B n * R) +
-        Q * A n * (matrixRangeProjection δ₁'ᴴ * (B n * R))) := by
+  have h5 : Q * (A n * B n) * R = Q * A n * R' n * (B n * R) +
+      (Q * A n * matrixRangeProjection (δ₀' n) * (B n * R) +
+        Q * A n * (matrixRangeProjection (δ₁' n)ᴴ * (B n * R))) := by
     conv_lhs => rw [h3]
     simp only [Matrix.add_mul, Matrix.mul_add, Matrix.mul_assoc, add_assoc]
   have h6 : Q * (A n * B n - (e + δ₀ * U n + W n * δ₁)) * (-R) = Q - Q * (A n * B n) * R := by

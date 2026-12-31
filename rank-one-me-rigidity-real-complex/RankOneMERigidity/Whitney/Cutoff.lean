@@ -138,7 +138,6 @@ theorem exists_dbump_bound (P : Set E) (hP : IsCompact (Metric.cthickening 1 P))
       rw [h3, hw]
     have e : c.φ i =ᶠ[𝓝 (g • z)] fun _ => (0 : ℝ) := h2
     rw [e.fderiv_eq, fderiv_fun_const]
-    rfl
   have e : (fderiv ℝ (bump c T) (g • z)).comp ((F.L (g • z)).symm : E →L[ℝ] E) =
       ∑ i ∈ T ∩ S, (fderiv ℝ (c.φ i) (g • z)).comp ((F.L (g • z)).symm : E →L[ℝ] E) := by
     have h1 : fderiv ℝ (bump c T) (g • z) = ∑ i ∈ T ∩ S, fderiv ℝ (c.φ i) (g • z) := by
@@ -155,6 +154,7 @@ theorem exists_dbump_bound (P : Set E) (hP : IsCompact (Metric.cthickening 1 P))
   refine mul_le_mul_of_nonneg_right ?_ hC₀
   exact_mod_cast (card_le_card inter_subset_right).trans card_image_le
 
+set_option maxHeartbeats 2000000 in
 /-- **The analytic half of Step 4.** -/
 theorem exists_exact_approx {μ : Measure E} (P : Domain c μ) (k : ℕ) {a : Graded E}
     (ha : Smooth a) (hcl : D a = 0) (hdec : F.Decays a (k + 1)) (ε : ℝ≥0∞) (hε : 0 < ε) :
