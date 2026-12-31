@@ -64,7 +64,7 @@ weight the product of the letters' `p`. The argument is one-dimensional, so it s
 | W1 arrangements | `Var <= 4 n^4 sum` of the changes under adjacent exchanges, all permutations | \
 **proved** (`Words/Shuffle.lean`) |
 | W2 quiet ends | the same for arrangements whose first and last `l_1` letters are signs | open |
-| W3 defect numbers | the birth and death chain on the numbers of defects has gap `>= 1/2` | open |
+| W3 defect numbers | the birth and death chain on the numbers of defects has gap `>= 1/2` | **proved** (`Words/Defects.lean`, numbers cut at `N` for each kind) |
 | W4 words | combine W2 and W3: replace a block of size `9 l` by signs (Lemma 5 (c)) | open |
 | W5 true weight | factor `rho(S)` of the square, typical words, quiet ends for free (section 6) | open |
 

@@ -27,7 +27,7 @@
   `Stepped.stair`.
 * `Stepped/Groups.lean`: one group contains the infinite wall; the others are standard groups of
   finite walls, far from it.
-* `Words/Shuffle.lean`: W1 of PLAN.md.
+* `Words/Shuffle.lean`, `Words/Defects.lean`: W1 and W3 of PLAN.md.
 
 Changes of the setup: the padding is now `K = C log_2 L` (before `C L`), as in the paper's proof for
 dimension three; the errors needed are now `L^(-2 (c1 + d + 1))`, so `err n L = L^(-(4 n + 14))`
@@ -40,12 +40,21 @@ No `sorry` anywhere. Open hypotheses:
    padding `C log_2 L` is enough for the proved resets; whether the paper's proof for `d >= 4`,
    which takes `C L`, works with it has not been checked.
 
-State: library build green (commit 273c87aa6a, CI run 52911856018; 91 files).
+State: see the last CI run of the branch for this folder.
 
 ## Next step
-P5, the law of the special group by a cluster expansion (start from `Ising/InterfaceWeight.lean`
-and `Ising/GroupGas.lean`, which do it for the flat ground state), or W2 and W3 in PLAN.md, which
-need nothing else.
+The goal is the theorem with no hypothesis, for every `d >= 3`. Open, in the order to take them:
+1. W2 (quiet ends): condition on the places of the defects; apply `Words.variance_le_adjacent` to
+   the signs and to the inner places; then realize an exchange by adjacent ones as in part (a) of
+   Lemma 5 of the surfaces paper.
+2. P3: contours given a stepped interface; flat version in `Ising/ConditionalMeans.lean`.
+3. P5, P6: law and removal for the special group; flat versions in `Ising/InterfaceWeight.lean`,
+   `GroupGas.lean`, `Removal.lean`, `Rearrange*.lean`, `Sweep*.lean`. `ClusterExpansion/` already
+   has the polymer expansion needed.
+4. W4, W5, P8.
+5. `d >= 4`: the paper `cold-ising-mixes-fast-in-dimension-4-and-higher` (or
+   `...-in-every-dimension`); nothing of it is in Lean beyond the generic chain of `Mixing/`.
+6. Wrapped resets (`Mixing.Wraps`) for `d >= 4`.
 
 No `comparator-*.json` or `formalization.yaml` yet: add them when the Challenge theorem is proved.
 Use `[library cold-ising-box-plus-boundary]` in commit messages.
