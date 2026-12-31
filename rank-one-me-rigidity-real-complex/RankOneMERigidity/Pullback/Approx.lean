@@ -199,6 +199,7 @@ theorem memL2_pulled (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.
   refine (ENNReal.summable_toReal h2).congr fun x => ?_
   rw [ENNReal.toReal_pow, toReal_enorm]
 
+set_option maxHeartbeats 2000000 in
 /-- **Step 4**: a closed decaying form is a limit of pullbacks and exact forms. -/
 theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1))
     (ha : ContDiff ℝ ∞ a) (hcl : ∀ y, extDeriv a y = 0) (haD : Decaying S.𝓗 a) :
@@ -363,12 +364,12 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     rw [e, ← dist_eq_norm]
     have h1 : dist (f (Prod.map U0 (Pi.map fun _ : Fin r => Q) q)) (f (u, fun j => l (zs j))) <
         δ / 2 := hq
-    rw [fy] at h1
-    refine (dist_triangle _ _ _).trans_lt ?_
-    rw [dist_comm _ (_ + _)] at h1
+    have hyd' : dist ξ (f (u, fun j => l (zs j))) < δ / 2 := by
+      rw [fy]
+      exact hyd
     rw [dist_comm] at h1
-    calc dist ξ _ + dist _ _ < δ / 2 + δ / 2 := add_lt_add hyd (by rwa [dist_comm])
-      _ = δ := add_halves δ
+    exact (dist_triangle _ (f (u, fun j => l (zs j))) _).trans_lt
+      ((add_lt_add hyd' h1).trans_eq (add_halves δ))
   -- the constants
   set D' := closure P.D with hD'
   have D'c : IsCompact D' := P.compact
@@ -409,7 +410,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
       (fun i j hij om (h : j < N om) => lt_of_le_of_lt hij h) ⟨0, measure_ne_top _ _⟩
     have e : (⋂ M, {om | M < N om}) = ∅ := by
       refine Set.eq_empty_of_forall_notMem fun om h => ?_
-      exact lt_irrefl _ (Set.mem_iInter.1 h (N om))
+      exact lt_irrefl (N om) (show N om < N om from Set.mem_iInter.1 h (N om))
     rw [e, measure_empty] at h
     exact (h.eventually (gt_mem_nhds (ENNReal.coe_pos.2 hr'))).exists
   set sel : Ω → ℕ := fun om => if N om ≤ M then N om else 0 with hsel
