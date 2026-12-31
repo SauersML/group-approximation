@@ -1,0 +1,14 @@
+{
+  "challenge_module": "FreeActionsGeometricDimension.Challenge",
+  "solution_module": "FreeActionsGeometricDimension.Solution",
+  "theorem_names": [
+    "FreeActionsGeometricDimension.geometric_dimension_depends_on_action",
+    "FreeActionsGeometricDimension.geometricDimensionLE_one_iff",
+    "FreeActionsGeometricDimension.finite_of_geometricDimensionLE_zero"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
