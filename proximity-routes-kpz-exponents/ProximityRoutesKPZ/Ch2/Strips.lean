@@ -140,6 +140,75 @@ lemma evariance_le_sq {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsPro
     rw [this]
     exact le_top
 
+/-- Drawing one variable anew is a symmetric operation. -/
+lemma lintegral_update_swap [IsProbabilityMeasure P] (i : Fin N)
+    {G : (Fin N → Ω) → (Fin N → Ω) → ℝ≥0∞} (hG : Measurable (uncurry G)) :
+    ∫⁻ z, ∫⁻ b, G (update z i b) z ∂P ∂(Measure.pi fun _ : Fin N => P)
+      = ∫⁻ z, ∫⁻ b, G z (update z i b) ∂P ∂(Measure.pi fun _ : Fin N => P) := by
+  cases N with
+  | zero => exact i.elim0
+  | succ n =>
+    set e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => Ω) i with he
+    have hmp := measurePreserving_piFinSuccAbove (fun _ : Fin (n + 1) => P) i
+    set ν := Measure.pi fun _ : Fin n => P with hν
+    have split : ∀ F : (Fin (n + 1) → Ω) → ℝ≥0∞, Measurable F →
+        ∫⁻ z, F z ∂(Measure.pi fun _ : Fin (n + 1) => P)
+          = ∫⁻ r, ∫⁻ a, F (i.insertNth a r) ∂P ∂ν := by
+      intro F hF
+      have h1 := (hmp.symm e).lintegral_comp hF
+      rw [← h1, lintegral_prod_symm (fun p => F (e.symm p))
+        (hF.comp e.symm.measurable).aemeasurable]
+      rfl
+    have hup : Measurable fun q : (Fin (n + 1) → Ω) × Ω => update q.1 i q.2 := measurable_update'
+    have m1 : Measurable fun z => ∫⁻ b, G (update z i b) z ∂P :=
+      Measurable.lintegral_prod_right'
+        (f := fun q : (Fin (n + 1) → Ω) × Ω => G (update q.1 i q.2) q.1)
+        (hG.comp (hup.prodMk measurable_fst))
+    have m2 : Measurable fun z => ∫⁻ b, G z (update z i b) ∂P :=
+      Measurable.lintegral_prod_right'
+        (f := fun q : (Fin (n + 1) → Ω) × Ω => G q.1 (update q.1 i q.2))
+        (hG.comp (measurable_fst.prodMk hup))
+    rw [split _ m1, split _ m2]
+    refine lintegral_congr fun r => ?_
+    simp only [Fin.update_insertNth]
+    have hins : Measurable fun a : Ω => (i.insertNth a r : Fin (n + 1) → Ω) :=
+      e.symm.measurable.comp (measurable_prodMk_right (y := r))
+    exact lintegral_lintegral_swap
+      (f := fun a b => G (i.insertNth b r) (i.insertNth a r))
+      (hG.comp ((hins.comp measurable_snd).prodMk (hins.comp measurable_fst))).aemeasurable
+
+/-- Only the increase counts, twice. -/
+lemma lintegral_sq_update [IsProbabilityMeasure P] (i : Fin N) {f : (Fin N → Ω) → ℝ}
+    (hf : Measurable f) :
+    ∫⁻ z, ∫⁻ b, ENNReal.ofReal ((f (update z i b) - f z) ^ 2) ∂P
+        ∂(Measure.pi fun _ : Fin N => P)
+      = 2 * ∫⁻ z, ∫⁻ b, ENNReal.ofReal (max (f (update z i b) - f z) 0 ^ 2) ∂P
+        ∂(Measure.pi fun _ : Fin N => P) := by
+  set G : (Fin N → Ω) → (Fin N → Ω) → ℝ≥0∞ :=
+    fun y z => ENNReal.ofReal (max (f y - f z) 0 ^ 2) with hG
+  have hGm : Measurable (uncurry G) :=
+    ((((hf.comp measurable_fst).sub (hf.comp measurable_snd)).max measurable_const).pow_const
+      2).ennreal_ofReal
+  have split : ∀ y z, ENNReal.ofReal ((f y - f z) ^ 2) = G y z + G z y := by
+    intro y z
+    simp only [hG]
+    rw [← ENNReal.ofReal_add (sq_nonneg _) (sq_nonneg _)]
+    congr 1
+    rcases le_total (f y) (f z) with h | h
+    · rw [max_eq_right (sub_nonpos.2 h), max_eq_left (sub_nonneg.2 h)]; ring
+    · rw [max_eq_left (sub_nonneg.2 h), max_eq_right (sub_nonpos.2 h)]; ring
+  have hup : Measurable fun q : (Fin N → Ω) × Ω => update q.1 i q.2 := measurable_update'
+  have m1 : Measurable fun q : (Fin N → Ω) × Ω => G (update q.1 i q.2) q.1 :=
+    hGm.comp (hup.prodMk measurable_fst)
+  have inner : ∀ z, ∫⁻ b, ENNReal.ofReal ((f (update z i b) - f z) ^ 2) ∂P
+      = ∫⁻ b, G (update z i b) z ∂P + ∫⁻ b, G z (update z i b) ∂P := by
+    intro z
+    simp only [split]
+    exact lintegral_add_left (m1.comp measurable_prodMk_left) _
+  simp only [inner]
+  rw [lintegral_add_left (Measurable.lintegral_prod_right' m1), ← lintegral_update_swap i hGm,
+    two_mul]
+
 /-- **The variance of the cost, piece by piece.** -/
 theorem variance_le_strips [IsProbabilityMeasure P] (h : IsPoissonProcess P ω)
     {E : Set ℂ → ℂ → ℂ → Prop} (hE : IsNetworkRule E) {U : Fin N → Set ℂ}

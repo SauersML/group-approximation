@@ -167,9 +167,12 @@ No independent blocks are used. Suppose `P(cost(0, L) <= L + A/8) <= p`.
   this gives `P(cost_L <= L + A/8) > p`.
 * `AtRecords.lean` `exists_variance`: **Lemma 3.2**, `Var T_L >= c R(L)^2` at large records
   with `R(L) <= eta L`.
-* `Strips.lean`: `isPoisson_strips`, `variance_le_strips` (Efron-Stein, drawing one strip anew).
+* `Strips.lean`: `isPoisson_strips`, `variance_le_strips` (Efron-Stein, drawing one strip anew),
+  `lintegral_sq_update` (only the increase counts, twice).
+* `Prop33.lean`: `def VarUpper` (**open**: the upper bound of the variance at records) and
+  `exists_ratio_of_varUpper` (**Proposition 3.3** from it). Green, run 53022929185.
 
-### Next: Prop 3.3, then §§4-6 and Proposition 7.1
+### Next: prove `VarUpper`, then §§4-6 and Proposition 7.1
 
 Non-asymptotic form of (3.1): `R(L) <= C sqrt(L/s) log(2L/s) R(s)` at large records `L`, `s <= L`;
 then `exists_ratio_bound` (Records.lean) with `beta = 7/10`. Upper bound for the variance: strips
