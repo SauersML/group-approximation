@@ -120,8 +120,9 @@ lemma moved_copied (h : Nice E N μ K S c) {win : Bool} {q : ℤ × ℤ} (cp : C
     (hu : dist u (xc q + shiftOf win) < 22 * s0 h q) :
     u ∈ Law.glue (moved E N μ K S c z) ↔ u - shiftOf win ∈ Law.glue c := by
   have m1 : dist (u - shiftOf win) (xc q) < 22 * s0 h q := by
-    rwa [dist_eq_norm, sub_right_comm, sub_sub, ← dist_eq_norm, add_comm] at hu
-    
+    have e : dist (u - shiftOf win) (xc q) = dist u (xc q + shiftOf win) := by
+      rw [dist_eq_norm, dist_eq_norm, sub_sub, add_comm (shiftOf win)]
+    rwa [e]
   have mem := tileOf_mem_nbr m1
   have key : ∀ (w : ℤ × ℤ), tileOf (u - shiftOf win) = w →
       moved E N μ K S c z (tileOf u) = c w → corner (tileOf u) = corner w + shiftOf win →
@@ -183,7 +184,9 @@ lemma step_copied (h : Nice E N μ K S c) {win : Bool} {q : ℤ × ℤ} (cp : Co
   have occ1 : Occ (shift M v).V q' (s0 h q) := by
     intro w hw
     have wq : w - v ∈ ball (xc q) (20 * s0 h q) := by
-      rw [mem_ball, dist_eq_norm, sub_right_comm, sub_sub, ← dist_eq_norm, add_comm, ← xq]
+      have e : dist (w - v) (xc q) = dist w (xc q') := by
+        rw [xq, dist_eq_norm, dist_eq_norm, sub_sub, add_comm v]
+      rw [mem_ball, e]
       exact hw
     obtain ⟨u, hu, e⟩ := (s0_spec h q).2 (w - v) wq
     refine ⟨u + v, ⟨u, hu, rfl⟩, ?_⟩
@@ -524,8 +527,7 @@ lemma toRight_moved (h : Both j₀ E N μ K S c z) (win : Bool) {o o' : ℂ} {co
   have goods : ∀ a ∈ g, Good a := by
     intro a ha
     obtain ⟨l1, l2, w1, w2, sum⟩ := onmap a ha
-    have ma : OnMap M a := onMap_of_walk w2.reverse (side o os).onMap |> fun _ =>
-      onMap_of_walk w2 my
+    have ma : OnMap M a := onMap_of_walk w2 my
     have h1 := d_le_cost valid w1
     have h2 := d_le_cost valid w2
     have tr : toRight M a ≤ d M a y := toRight_le valid a ys yr
@@ -663,7 +665,7 @@ theorem min_moved (h : Both j₀ E N μ K S c z) (c1 : S.c₁ = 0)
       Finset.sum_congr rfl fun y hy => (indicator_of_mem (hZ y hy)
         (fun q => ENNReal.ofReal (sa (L q) ^ 5))).symm
     rw [e]
-    exact ENNReal.sum_le_tsum _
+    exact sum_le_tsum _
   · refine (ENNReal.ofReal_le_ofReal (min_le_left _ _)).trans ?_
     rw [ENNReal.ofReal_coe_nnreal]
 
