@@ -160,7 +160,7 @@ theorem wide_eq_map (hn : 1 ≤ n) {L K p q : ℕ} {h : ℤ} (hp : (p : ℤ) = h
   rw [mem_shift, mem_cylinder', mem_wide, mem_base, hsplit]
   have h0 : shiftBy n K h 0 = h := by
     unfold shiftBy
-    rw [if_pos Fin.val_zero]
+    rw [if_pos (show ((0 : Fin (n + 2)) : ℕ) = 0 from rfl)]
   refine and_congr ?_ (forall_congr' fun j ↦ ?_)
   · have hn0 : ((0 : Fin (n + 2)) : ℕ) < n := by
       rw [Fin.val_zero]
@@ -243,7 +243,7 @@ theorem exists_wide_reach (hn : 1 ≤ n) : ∃ c β₀ : ℝ, 0 ≤ c ∧ ∀ b 
   have hs0 : s 0 = h := by
     rw [hs]
     unfold shiftBy
-    rw [if_pos Fin.val_zero]
+    rw [if_pos (show ((0 : Fin (n + 2)) : ℕ) = 0 from rfl)]
   have hflat : (flatB h : Site (n + 2) → Bool) = fun y ↦ flatB 0 (y - s) := by
     funext y
     unfold flatB
@@ -284,21 +284,25 @@ theorem exists_wide_reach (hn : 1 ≤ n) : ∃ c β₀ : ℝ, 0 ≤ c ∧ ∀ b 
         if Reach (glue (flatB h) W σ) W val v then 1 else 0) ≤ pathBound c b n L K := by
     intro W _ hW
     subst hW
-    rw [hflat] at *
-    rw [mean_law_shift]
+    have hlaw : law b ⟨(cylinder (base n L K) p q).map (addRightEmbedding s), flatB h⟩ =
+        law b ⟨(cylinder (base n L K) p q).map (addRightEmbedding s),
+          fun y ↦ flatB 0 (y - s)⟩ :=
+      congrArg (fun η ↦ law b ⟨(cylinder (base n L K) p q).map (addRightEmbedding s), η⟩)
+        hflat
+    rw [hlaw, mean_law_shift]
     refine le_trans (sum_le_sum fun σ _ ↦ mul_le_mul_of_nonneg_left ?_
       ((isProbability_law b _).nonneg σ)) hmain
     beta_reduce
     split_ifs with h1 h2
     · exact le_rfl
-    · exact absurd (reach_shift (fun x ↦ glue_shift _ s (flatB 0) σ x) h1) h2
+    · exact absurd (reach_shift (fun x ↦ by rw [hflat]; exact glue_shift _ s (flatB 0) σ x) h1) h2
     · exact zero_le_one
     · exact le_rfl
   exact key _ e
 
 /-! ## 4. Closeness in the box -/
 
-theorem trace_eq {b : ℝ} {L K : ℕ} (η : Site (n + 2) → Bool) (σ : wide n L K → Bool) :
+theorem trace_eq {L K : ℕ} (η : Site (n + 2) → Bool) (σ : wide n L K → Bool) :
     trace (frozen (cube (n + 2) L)) ⟨wide n L K, η⟩ σ =
       fun v : cube (n + 2) L ↦ σ ⟨v, box_subset_wide L K v.2⟩ :=
   funext fun v ↦ glue_of_mem σ (box_subset_wide L K v.2)
@@ -308,7 +312,7 @@ theorem mean_marginal (b : ℝ) {L K : ℕ} (η : Site (n + 2) → Bool)
     mean (marginal b (frozen (cube (n + 2) L)) ⟨wide n L K, η⟩) f =
       mean (law b ⟨wide n L K, η⟩) fun σ ↦ f fun v ↦ σ ⟨v, box_subset_wide L K v.2⟩ := by
   refine (mean_transport _ _ f).trans ?_
-  exact sum_congr rfl fun σ _ ↦ by rw [trace_eq (b := b)]
+  exact sum_congr rfl fun σ _ ↦ by beta_reduce; rw [trace_eq]
 
 /-- The marginals of two boundary conditions between `lo` and `hi` are close if the spins of `lo`
 and `hi` are. -/
@@ -354,7 +358,6 @@ theorem diff_top {b δ : ℝ} (hb : 0 ≤ b) {A : Finset (Site (n + 2))} (η : S
       exact if Reach (glue η A σ) A true w then 1 else 0) ≤ δ := by
     refine le_of_eq_of_le (sum_congr rfl fun σ _ ↦ ?_) h
     congr 1
-    split_ifs <;> rfl
   linarith
 
 /-- The same with plus and minus exchanged. -/
@@ -372,7 +375,7 @@ theorem diff_bottom {b δ : ℝ} (hb : 0 ≤ b) {A : Finset (Site (n + 2))} (η 
     rw [← (isProbability_law b (⟨A, η'⟩ : Stage (n + 2))).sum_eq_one, ← sum_sub_distrib]
     refine sum_congr rfl fun σ _ ↦ ?_
     unfold spinAt
-    cases σ w <;> simp
+    cases h : σ w <;> simp [h]
   have h1 := barrier hb (fun x ↦ !η x) w
   have h2 := hsum η
   have h3 := hsum fun _ ↦ true
@@ -490,6 +493,7 @@ theorem level_first (hn : 1 ≤ n) (x : Site (n + 2)) : ofLex (level x) ⟨0, hn
   refine congrArg x (Fin.ext ?_)
   rfl
 
+open scoped Classical in
 /-- The boundary condition at the top lies below plus from the height `L + 2 K` on. -/
 theorem bdry_top_le (hn : 1 ≤ n) (L K : ℕ) :
     bdry L (topLevel n L K) 0 ≤ flatB (k := n + 1) ((L : ℤ) + 2 * K) := by
@@ -503,6 +507,7 @@ theorem bdry_top_le (hn : 1 ≤ n) (L K : ℕ) :
     exact not_le.1 hcon
   · exact absurd hk (Nat.not_lt_zero k)
 
+open scoped Classical in
 /-- Plus from the height `1 - 2 K` on lies below the boundary condition at the bottom. -/
 theorem le_bdry_bottom (hn : 1 ≤ n) (L K i : ℕ) :
     flatB (k := n + 1) (1 - 2 * (K : ℤ)) ≤ bdry L (bottomLevel n K) i := by
@@ -658,6 +663,7 @@ theorem level_siteAt (p : Lex (Fin n → ℤ)) (q : ℤ × ℤ) : level (siteAt 
   rw [Fin.append_left]
   rfl
 
+open scoped Classical in
 /-- **The reset from a level to the next one**, if there is no level of `ℤ ^ n` in between: the two
 equilibria are equal. -/
 theorem near_next {b ε : ℝ} (hε : 0 ≤ ε) {L K : ℕ} (hK : 1 ≤ K) {p p' : Lex (Fin n → ℤ)}
