@@ -23,6 +23,7 @@ noncomputable section
 namespace RankOneMERigidity.Lib.Whitney
 
 open Finset MeasureTheory Lib.Pull
+open scoped Pointwise
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type} [Group H] [MulAction H E] (c' : Cover H E)
@@ -104,8 +105,7 @@ theorem tsum_ext0_le {G : Type} [Group G] (R : Sc G) {n : ℕ} (v : L2 (Tup R n)
     by_contra h
     refine ht ?_
     have h0 : ext0 R v t = 0 := by
-      unfold ext0
-      rw [dif_neg h]
+      exact dif_neg fun hh => h hh
     change ‖ext0 R v t‖ₑ ^ 2 = 0
     rw [h0, enorm_zero, zero_pow two_ne_zero]
   rw [← tsum_subtype_eq_of_support_subset hs, norm_sq_L2,
@@ -226,8 +226,11 @@ theorem jMeas_pw (z : L2 (Tup (nerve S.c₂) (S.k + 2))) : JMeas (S.pw z) :=
 
 theorem sm_nz_pw (z : L2 (Tup (nerve S.c₂) (S.k + 2))) (m : ℕ) (w : V K n) :
     StronglyMeasurable fun om => (latticeFrame S.h𝓗 S.c).nz (S.pw z om) m w :=
-  (continuous_compCLM _).comp_stronglyMeasurable
-    ((S.jMeas_pw z m).comp_measurable (measurable_id.prodMk measurable_const))
+  by
+  have h : StronglyMeasurable fun om => S.pw z om m w :=
+    (S.jMeas_pw z m).comp_measurable (measurable_id.prodMk measurable_const)
+  exact (continuous_compCLM
+    (((latticeFrame S.h𝓗 S.c).L w).symm : V K n →L[ℝ] V K n)).comp_stronglyMeasurable h
 
 theorem pw_smul (z : L2 (Tup (nerve S.c₂) (S.k + 2))) {om : Ω} (hω : om ∈ S.good)
     (g : Side S.Γ S.i) :
@@ -262,7 +265,8 @@ theorem pull_bound (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.k 
       ‖(latticeFrame S.h𝓗 S.c).nz (S.pw z om) (S.k + 1) (g • w)‖ₑ ^ 2 ∂S.m ≤
       ∫⁻ om, f om ∂S.m := by
     rw [S.fdX.lintegral_eq_tsum' f,
-      ← lintegral_tsum (fun g : Side S.Γ S.i => (fm.comp (measurable_const_smul g⁻¹)).aemeasurable)]
+      ← lintegral_tsum (f := fun (g : Side S.Γ S.i) om => f (g⁻¹ • om))
+        fun g => (fm.comp (measurable_const_smul g⁻¹)).aemeasurable]
     refine lintegral_mono_ae (ae_restrict_of_ae ?_)
     filter_upwards [S.ae_good] with om hω
     refine ENNReal.tsum_le_tsum fun g => pow_le_pow_left' ?_ 2
@@ -287,7 +291,7 @@ theorem pull_bound (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.k 
   -- the pointwise bound by the target form
   set e : Ω → ℝ≥0∞ := fun om => ‖normz S.𝓗 (S.form z) (S.F om w)‖ₑ ^ 2 with he
   have em : Measurable e :=
-    ((continuous_normz S.𝓗 (S.smooth_W z (S.k + 1)).continuous).measurable.comp
+    ((continuous_normz S.𝓗 (S.smooth_W z (S.k + 1)).continuous).stronglyMeasurable.comp_measurable
       (S.F_meas' w)).enorm.pow_const 2
   have pt : ∀ om, f om ≤ ENNReal.ofReal K0 ^ 2 * e om := by
     intro om
@@ -312,8 +316,8 @@ theorem pull_bound (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.k 
   rw [lintegral_const_mul _ em, hM]
   refine mul_le_mul_right ?_ _
   rw [S.fdY.lintegral_eq_tsum' e,
-    ← lintegral_tsum (fun t : Side S.Γ (!S.i) =>
-      (em.comp (measurable_const_smul t⁻¹)).aemeasurable)]
+    ← lintegral_tsum (f := fun (t : Side S.Γ (!S.i)) om => e (t⁻¹ • om))
+      fun t => (em.comp (measurable_const_smul t⁻¹)).aemeasurable]
   refine (lintegral_mono_ae (g := fun _ => (B : ℝ≥0∞)) (ae_restrict_of_ae ?_)).trans_eq
     (by rw [setLIntegral_const])
   filter_upwards [S.ae_good] with om hω
