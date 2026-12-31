@@ -28,6 +28,7 @@ public import ProximityRoutesKPZ.Irregular
 public import ProximityRoutesKPZ.CutMap
 public import ProximityRoutesKPZ.IrregularProb
 public import ProximityRoutesKPZ.CutFence
+public import ProximityRoutesKPZ.CutWay
 
 /-!
 # What is proved so far

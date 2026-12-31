@@ -63,7 +63,7 @@ lemma tendsto_sc : Tendsto sc atTop atTop := by
 /-- The ring at the scale `j` around `p` is good and does not hold too many points. -/
 def Ring (V : Set ℂ) (j : ℕ) (p : ℂ) : Prop :=
   AllGood V (sc j) p ∧
-    (V ∩ (ball p (4 * sa j) \ closedBall p (sa j))).ncard ≤ ⌊sa j ^ 3⌋₊
+    (V ∩ (ball p (4 * sa j) \ ball p (sa j))).ncard ≤ ⌊sa j ^ 3⌋₊
 
 /-- The points near the cell leave no large holes and are not too many. -/
 def In (V : Set ℂ) (j : ℕ) (q : ℤ × ℤ) : Prop :=
@@ -142,7 +142,7 @@ lemma measurableSet_ncard_le (h : IsPoissonProcess P ω) {A : Set ℂ} (hA : Mea
 lemma measurableSet_ring (h : IsPoissonProcess P ω) (j : ℕ) (p : ℂ) :
     MeasurableSet {a | Ring (ω a) j p} :=
   (measurableSet_allGood h j p).inter (measurableSet_ncard_le h
-    (measurableSet_ball.diff measurableSet_closedBall) (isBounded_ball.subset sdiff_subset) _)
+    (measurableSet_ball.diff measurableSet_ball) (isBounded_ball.subset sdiff_subset) _)
 
 lemma measurableSet_in (h : IsPoissonProcess P ω) (j : ℕ) (q : ℤ × ℤ) :
     MeasurableSet {a | In (ω a) j q} := by
@@ -268,7 +268,7 @@ lemma eventually_ring : ∀ᶠ j : ℕ in atTop,
   obtain ⟨squares, cardS, mem_squares⟩ := exists_squares
   have split : {a | ¬ Ring (ω a) j p} ⊆
       (⋃ i ∈ squares, {a | ¬ IsGood (ω a) s (Fence.ctr s p i)}) ∪
-        {a | ⌊sa j ^ 3⌋₊ < (ω a ∩ (ball p (4 * sa j) \ closedBall p (sa j))).ncard} := by
+        {a | ⌊sa j ^ 3⌋₊ < (ω a ∩ (ball p (4 * sa j) \ ball p (sa j))).ncard} := by
     intro a ha
     by_contra hcon
     simp only [mem_union, mem_iUnion, mem_setOf_eq, not_or, not_exists, not_not, not_lt] at hcon
@@ -280,9 +280,9 @@ lemma eventually_ring : ∀ᶠ j : ℕ in atTop,
       (measure_not_good_le h h4 (Fence.ctr s p i)).trans (ENNReal.ofReal_le_ofReal hj)).trans ?_)
     rw [Finset.sum_const, nsmul_eq_mul, cardS, ENNReal.ofReal_mul (by positivity)]
     norm_num
-  have t2 : P {a | ⌊sa j ^ 3⌋₊ < (ω a ∩ (ball p (4 * sa j) \ closedBall p (sa j))).ncard}
+  have t2 : P {a | ⌊sa j ^ 3⌋₊ < (ω a ∩ (ball p (4 * sa j) \ ball p (sa j))).ncard}
       ≤ ENNReal.ofReal (Real.exp (-(s ^ 2 / 2))) := by
-    refine (measure_many h (measurableSet_ball.diff measurableSet_closedBall) (one_le_sa j)
+    refine (measure_many h (measurableSet_ball.diff measurableSet_ball) (one_le_sa j)
       (sdiff_subset.trans ball_subset_closedBall) big).trans
       (ENNReal.ofReal_le_ofReal (Real.exp_le_exp.2 (neg_le_neg ?_)))
     have h1 : s ≤ sa j := by
