@@ -4,14 +4,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import ColdIsingBox.Challenge
 public import ColdIsingBox.Link
-public import ColdIsingBox.Mixing.Reduction
+public import ColdIsingBox.Mixing.Paper
 
 /-!
 # What is proved of the theorem in `ColdIsingBox/Challenge.lean`
 
-`plus_boundary_mixing_of_hasChain` is the statement of the Challenge under the hypothesis
-`ColdIsing.Mixing.HasChain d`, which is not yet proved. See `PROGRESS.md`.
+* `plus_boundary_mixing_of_hasChain`: the statement of the Challenge, given any suitable chain of
+  equilibria.
+* `plus_boundary_mixing_of_paperInputs`: the statement, given the weak Poincaré inequalities of the
+  descent and the closeness of the equilibria at the resets (`ColdIsing.Mixing.PaperInputs`), which
+  are not yet proved. See `PROGRESS.md`.
 -/
 
 @[expose] public section
@@ -23,10 +27,7 @@ namespace ColdIsingBox
 /-- The theorem of the Challenge, given the chain of equilibria. -/
 theorem plus_boundary_mixing_of_hasChain (d : ℕ) (hd : 3 ≤ d)
     (h : ColdIsing.Mixing.HasChain d) :
-    ∃ b₀ c : ℝ, ∀ b : ℝ, b₀ ≤ b → ∃ L₀ : ℕ, ∀ L : ℕ, L₀ ≤ L →
-      ∀ (σ : cube d L → Bool) (t : ℝ), (L : ℝ) ^ (c * b) ≤ t →
-        tvDist (lawAt (weight b plus (cube d L)) σ t) (gibbs (weight b plus (cube d L))) ≤
-          1 / 4 := by
+    PlusBoundaryMixing d := by
   obtain ⟨b₀, c, h'⟩ := ColdIsing.Mixing.mixes_of_hasChain (by omega) h
   refine ⟨b₀, c, fun b hb ↦ ?_⟩
   obtain ⟨L₀, h''⟩ := h' b hb
@@ -42,5 +43,13 @@ theorem plus_boundary_mixing_of_hasChain (d : ℕ) (hd : 3 ≤ d)
     rfl
   rw [e1, e2] at h1
   exact h1
+
+/-- The theorem of the Challenge, given Proposition 2 (for the descent) and Lemma 1 (resets) of the
+paper. -/
+theorem plus_boundary_mixing_of_paperInputs (n : ℕ) (hn : 1 ≤ n)
+    (h : ColdIsing.Mixing.PaperInputs n) :
+    PlusBoundaryMixing (n + 2) :=
+  plus_boundary_mixing_of_hasChain (n + 2) (by omega)
+    (ColdIsing.Mixing.hasChain_of_paperInputs h)
 
 end ColdIsingBox
