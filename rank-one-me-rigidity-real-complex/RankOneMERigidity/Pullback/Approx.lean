@@ -29,6 +29,39 @@ open Finset Finsupp MeasureTheory Filter Lib.Chains Lib.Whitney Lib.Taut Lib.For
   ContinuousAlternatingMap Lib.Whitney.Cover Lib.Whitney.Frame
 open scoped ContDiff ENNReal NNReal Pointwise Topology InnerProductSpace
 
+section Alternating
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {j : ℕ}
+
+theorem continuous_smulRight_alt :
+    Continuous fun q : (E →L[ℝ] ℝ) × (E [⋀^Fin j]→L[ℝ] ℂ) => q.1.smulRight q.2 :=
+  isBoundedBilinearMap_smulRight.continuous
+
+theorem measurable_nnnorm_alt {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
+    (f : Ω × X → E [⋀^Fin j]→L[ℝ] ℂ) (hf : StronglyMeasurable f) (y : X) :
+    Measurable fun om => ‖f (om, y)‖₊ :=
+  (hf.comp_measurable (measurable_id.prodMk measurable_const)).nnnorm
+
+theorem norm_sub_smul_alt (a b : E [⋀^Fin j]→L[ℝ] ℂ) {κ : ℝ} (h : |κ| = 1) :
+    ‖a - κ • b‖ ≤ ‖a‖ + ‖b‖ :=
+  (norm_sub_le _ _).trans_eq (by rw [norm_smul, Real.norm_eq_abs, h, one_mul])
+
+theorem norm_cut_alt (B W Z : E [⋀^Fin j]→L[ℝ] ℂ) {hn c H1 H2 β κ : ℝ} (b0 : 0 ≤ β)
+    (b1 : β ≤ 1) (κ1 : |κ| = 1) (c0 : 0 ≤ c) (hZ : ‖Z‖ ≤ c * hn) (hh : hn ≤ H1 + H2) :
+    ‖(1 - β) • B - (β * κ) • W - Z‖ ≤ ‖B‖ + ‖W‖ + c * H1 + c * H2 := by
+  have t1 : ‖(1 - β) • B‖ ≤ ‖B‖ := by
+    rw [norm_smul, Real.norm_of_nonneg (by linarith)]
+    exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
+  have t2 : ‖(β * κ) • W‖ ≤ ‖W‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_mul, κ1, mul_one, abs_of_nonneg b0]
+    exact mul_le_of_le_one_left (norm_nonneg _) b1
+  refine (norm_sub_le _ _).trans ?_
+  refine (add_le_add ((norm_sub_le _ _).trans (add_le_add t1 t2))
+    (hZ.trans (mul_le_mul_of_nonneg_left hh c0))).trans_eq ?_
+  ring
+
+end Alternating
+
 theorem abs_isgn (m : ℕ) : |isgn m| = 1 := by
   induction m with
   | zero => simp [isgn]
@@ -718,8 +751,10 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     exact mem_image.2 ⟨j, mem_range.2 hm, hj⟩
   set η : ℕ → Ω → Field (V K n) S.k := fun m om y => bump S.c (Tn m) y • h om y with hη
   have ηs : ∀ m om, ContDiff ℝ ∞ (η m om) := fun m om => (contDiff_bump (Tn m)).smul (hs om)
-  set comp : ∀ {j : ℕ}, Field (V K n) j → V K n → (V K n [⋀^Fin j]→L[ℝ] ℂ) := fun {j} w y =>
-    (w y).compContinuousLinearMap ((S.𝓗.L y).symm : V K n →L[ℝ] V K n) with hcomp
+  let comp : ∀ {j : ℕ}, Field (V K n) j → V K n → (V K n [⋀^Fin j]→L[ℝ] ℂ) := fun {j} w y =>
+    (w y).compContinuousLinearMap ((S.𝓗.L y).symm : V K n →L[ℝ] V K n)
+  have hcomp : ∀ {j : ℕ} (w : Field (V K n) j) (y : V K n), comp w y =
+      (w y).compContinuousLinearMap ((S.𝓗.L y).symm : V K n →L[ℝ] V K n) := fun _ _ => rfl
   set Zf : ℕ → Ω → Field (V K n) (S.k + 1) := fun m om y =>
     alternatizeUncurryFin ((fderiv ℝ (bump S.c (Tn m)) y).smulRight (h om y)) with hZf
   have dη : ∀ m om y, extDeriv (η m om) y = Zf m om y + bump S.c (Tn m) y • dh om y := by
@@ -729,7 +764,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     have d2 : DifferentiableAt ℝ (h om) y := (hs om).differentiable (by simp) y
     have e : fderiv ℝ (η m om) y = bump S.c (Tn m) y • fderiv ℝ (h om) y +
         (fderiv ℝ (bump S.c (Tn m)) y).smulRight (h om y) := fderiv_fun_smul d1 d2
-    rw [← dhe]
+    rw [← dhe om y]
     change alternatizeUncurryFinCLM ℝ (V K n) ℂ (fderiv ℝ (η m om) y) = _
     rw [e, map_add, map_smul, add_comm]
     rfl
@@ -741,7 +776,8 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
       StronglyMeasurable fun p : Ω × V K n => comp (w p.1) p.2 := by
     intro j w hw
     exact (continuous_formComp j).comp_stronglyMeasurable
-      (hw.prodMk (continuous_symm S.𝓗.L_cont).comp_stronglyMeasurable measurable_snd.stronglyMeasurable)
+      (hw.prodMk ((continuous_symm S.𝓗.L_cont).comp_stronglyMeasurable
+        measurable_snd.stronglyMeasurable))
   have homoj : JMeas fun om => S.c₁.homo (S.k + 1) (b om) := jMeas_homo S.c₁ _ bs bj
   have wuj : JMeas fun om => S.c₁.whit S.k (ext0 S.R (uu om)) := jMeas_whit S.c₁ _ uum
   have wej : JMeas fun om => S.c₁.whit (S.k + 1) (ext0 S.R (er om)) := jMeas_whit S.c₁ _ erm
@@ -776,8 +812,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
       ((contDiff_bump (c := S.c) (Tn m)).continuous_fderiv (by simp)).comp_stronglyMeasurable
         measurable_snd.stronglyMeasurable
     have h3 : Continuous fun q : (V K n →L[ℝ] ℝ) × (V K n [⋀^Fin S.k]→L[ℝ] ℂ) =>
-        q.1.smulRight q.2 :=
-      isBoundedBilinearMap_smulRight.continuous
+        q.1.smulRight q.2 := continuous_smulRight_alt
     exact ((alternatizeUncurryFinCLM ℝ (V K n) ℂ (n := S.k)).continuous.comp
       h3).comp_stronglyMeasurable (h1.prodMk hj)
   have dηj : ∀ m, StronglyMeasurable fun p : Ω × V K n => extDeriv (η m p.1) p.2 := by
@@ -816,8 +851,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
         ext v
         rfl
       rw [e]
-      refine (norm_sub_le _ _).trans_eq ?_
-      rw [norm_smul, Real.norm_eq_abs, κ1, one_mul]
+      exact norm_sub_smul_alt _ _ κ1
     have hZle : ‖Z‖ ≤ (S.k + 1) * C4 * ‖comp (h om) y‖ := by
       have e : Z = alternatizeUncurryFin (((fderiv ℝ (bump S.c (Tn m)) y).comp
           ((S.𝓗.L y).symm : V K n →L[ℝ] V K n)).smulRight (comp (h om) y)) := by
@@ -832,23 +866,13 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
         (norm_nonneg _)) (by positivity)
     have b0 := bump_nonneg (c := S.c) (Tn m) y
     have b1 := bump_le_one (c := S.c) (Tn m) y
-    have t1 : ‖(1 - bump S.c (Tn m) y) • comp (b om (S.k + 1)) y‖ ≤
-        ‖comp (b om (S.k + 1)) y‖ := by
-      rw [norm_smul, Real.norm_of_nonneg (by linarith)]
-      exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
-    have t2 : ‖(bump S.c (Tn m) y * κ) • comp (We om) y‖ ≤ ‖comp (We om) y‖ := by
-      rw [norm_smul, Real.norm_eq_abs, abs_mul, κ1, mul_one, abs_of_nonneg b0]
-      exact mul_le_of_le_one_left (norm_nonneg _) b1
     have c0 : (0 : ℝ) ≤ (S.k + 1) * C4 := mul_nonneg (by positivity) hC4
     rw [← NNReal.coe_le_coe]
     simp only [hG, NNReal.coe_add, NNReal.coe_mul, coe_nnnorm, Real.coe_toNNReal _ c0]
     rw [e]
-    refine (norm_sub_le _ _).trans ?_
-    refine (add_le_add ((norm_sub_le _ _).trans (add_le_add t1 t2))
-      (hZle.trans (mul_le_mul_of_nonneg_left hh1 c0))).trans_eq ?_
-    ring
+    exact norm_cut_alt _ _ _ b0 b1 κ1 c0 hZle hh1
   -- square means of the four terms
-  set μV := S.𝓗.vol with hμV
+  let μV : Measure (V K n) := S.𝓗.vol
   letI : MeasurableSpace S.Γ := ⊤
   haveI : MeasurableConstSMul S.Γ (V K n) := ⟨fun g => (S.c.smooth g).continuous.measurable⟩
   haveI : SMulInvariantMeasure S.Γ (V K n) μV :=
@@ -878,8 +902,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
       (StronglyMeasurable fun p : Ω × V K n => w p.1 p.2) →
       ∀ y : V K n, Measurable fun om => ‖comp (w om) y‖₊ := by
     intro j w hw y
-    exact ((sm w hw).comp_measurable
-      (measurable_id.prodMk measurable_const)).nnnorm
+    exact measurable_nnnorm_alt (fun p : Ω × V K n => comp (w p.1) p.2) (sm w hw) y
   have bbound : ∀ B : Set (V K n), IsCompact B → ∃ C : ℝ≥0, ∀ w ∈ B,
       ∫⁻ om, ∑' g : S.Γ, (‖comp (b om (S.k + 1)) (g • w)‖₊ : ℝ≥0∞) ^ 2 ∂ν ≤ C := by
     intro B hB
