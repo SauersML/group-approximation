@@ -513,7 +513,7 @@ theorem abs_vw_le (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S)
       2 * (4 * n * footB k β n ((n + 4) ^ k)) ≤ Real.exp (-(β / 8) * n) ∧
         4 * n * footB k β n ((n + 4) ^ k) ≤ 1) :
     ∀ A ∈ polyC g Q H M b₀ S, ∀ v ∈ A,
-      |vw Meets (act (Phi Q H) (zC β) (DC H Q β)) (rest (fC H Q β b₀ S) (DC H Q β)) A v| ≤
+      |vw Meets (act (Phi Q H) (zC β) (DC H Q β)) (PolymerGas.Interaction.rest (fC H Q β b₀ S) (DC H Q β)) A v| ≤
         rhoC β v := by
   intro A hA v hv
   obtain ⟨hsub, -, -, hval⟩ := mem_polys.1 hA
@@ -549,10 +549,10 @@ theorem abs_vw_le (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S)
       · exact absurd e (notMem_empty a)
     have h₁ := abs_rem_le hk h hadm hadm₀ hβ hlink hne hm
     have h₂ := hrest F.card hne.card_pos
-    change |rest (fC H Q β b₀ S) (DC H Q β) F (A.toLeft.filter fun G ↦ Meets F G)| ≤
+    change |PolymerGas.Interaction.rest (fC H Q β b₀ S) (DC H Q β) F (A.toLeft.filter fun G ↦ Meets F G)| ≤
       Real.exp (-(β / 8) * F.card)
     rw [← hT]
-    unfold rest
+    unfold PolymerGas.Interaction.rest
     refine (Real.abs_exp_sub_one_le ?_).trans ?_
     · rw [abs_neg]
       exact h₁.trans h₂.2
@@ -579,12 +579,31 @@ theorem exists_gas (hk : 2 ≤ k) {c : ℝ} (hc : 0 ≤ c) : ∃ β₀ : ℝ,
   have hP : ∀ G ∈ pool g Q H M b₀ S, IsAllowed Q M G := fun G hG ↦ allowed_of_pool hk h hG
   have hΦ : ∀ F ∈ Phi Q H, F.Nonempty ∧ FootLinked F := fun F hF ↦ (mem_filter.1 hF).2
   exact gas_expansion (P := pool g Q H M b₀ S) (Φ := Phi Q H) (close := Close) (meets := Meets)
-    suppC close_symm (act (Phi Q H) (zC β) (DC H Q β)) (rest (fC H Q β b₀ S) (DC H Q β))
+    suppC close_symm (act (Phi Q H) (zC β) (DC H Q β)) (PolymerGas.Interaction.rest (fC H Q β b₀ S) (DC H Q β))
     (rhoC β) (fun v ↦ by cases v <;> exact (Real.exp_pos _).le)
     (abs_vw_le hk h (h64.trans h₁) (hDC β h₁ g Q H L M Rm b₀ S h) (hrest β h₂))
     (suppC_nonempty hk _ _ hP fun F hF ↦ (hΦ F hF).1)
     (suppC_meet hk _ _ hP fun F hF ↦ (hΦ F hF).1) hc
     (hsum β h₃ Q M _ _ hP hΦ)
+
+/-- A bound on the terms through a point bounds the terms with a given set. -/
+theorem abs_sum_fiber_le {ι X : Type*} [DecidableEq X] (𝒦 : Finset ι) (f : ι → Finset X)
+    (a : ι → ℝ) (c : ℝ) {R : Finset X} {x : X} (hx : x ∈ R)
+    (h : ∑ K ∈ 𝒦.filter (fun K ↦ x ∈ f K), |a K| * Real.exp (c * (f K).card) ≤ 1) :
+    |∑ K ∈ 𝒦.filter (fun K ↦ f K = R), a K| ≤ Real.exp (-c * R.card) := by
+  have h₁ : ∑ K ∈ 𝒦.filter (fun K ↦ f K = R), |a K| * Real.exp (c * R.card) =
+      ∑ K ∈ 𝒦.filter (fun K ↦ f K = R), |a K| * Real.exp (c * (f K).card) :=
+    sum_congr rfl fun K hK ↦ by rw [(mem_filter.1 hK).2]
+  have h₂ : 𝒦.filter (fun K ↦ f K = R) ⊆ 𝒦.filter (fun K ↦ x ∈ f K) := by
+    intro K hK
+    obtain ⟨hK, e⟩ := mem_filter.1 hK
+    exact mem_filter.2 ⟨hK, e.symm ▸ hx⟩
+  have h₃ := h₁.le.trans ((sum_le_sum_of_subset_of_nonneg h₂ fun _ _ _ ↦
+    mul_nonneg (abs_nonneg _) (Real.exp_pos _).le).trans h)
+  rw [← sum_mul] at h₃
+  refine (abs_sum_le_sum_abs _ _).trans ?_
+  rw [neg_mul, Real.exp_neg, ← one_div, le_div_iff₀ (Real.exp_pos _)]
+  exact h₃
 
 /-- The clusters with the cells `R` are small. -/
 theorem abs_clC_le (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S) {c : ℝ}
@@ -615,22 +634,15 @@ theorem abs_clC_le (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S) {c : ℝ}
       have h₂ : Z (Inc Close Meets) (wC H Q β b₀ S)
           (∅ : Finset (Finset (Finset (Cell k → Col) ⊕ Finset (Site k)))) = 1 := by
         unfold Z wt
-        rw [powerset_empty, sum_singleton, if_pos (fun p hp ↦ absurd hp (notMem_empty p)),
-          prod_empty]
+        rw [powerset_empty, sum_singleton]
+        split_ifs with hc
+        · exact prod_empty
+        · exact absurd (fun p hp ↦ absurd hp (notMem_empty p)) hc
       rw [h₂, Real.log_one]
     rw [sum_eq_zero h0, abs_zero]
     exact (Real.exp_pos _).le
-  · have h₁ : ∑ K ∈ (polyC g Q H M b₀ S).powerset.filter (fun K ↦ csupp suppC K = R),
-        |cluster (Inc Close Meets) (wC H Q β b₀ S) K| * Real.exp (c * R.card) ≤ 1 := by
-      refine le_trans (le_trans (le_of_eq (sum_congr rfl fun K hK ↦ ?_)) (sum_le_sum_of_subset_of_nonneg
-        (fun K hK ↦ ?_) fun _ _ _ ↦ mul_nonneg (abs_nonneg _) (Real.exp_pos _).le)) (hgas x)
-      · rw [(mem_filter.1 hK).2]
-      · obtain ⟨hK, e⟩ := mem_filter.1 hK
-        exact mem_filter.2 ⟨hK, e.symm ▸ hx⟩
-    rw [← sum_mul] at h₁
-    refine (abs_sum_le_sum_abs _ _).trans ?_
-    rw [neg_mul, Real.exp_neg, ← one_div, le_div_iff₀ (Real.exp_pos _)]
-    exact h₁
+  · exact abs_sum_fiber_le (polyC g Q H M b₀ S).powerset (csupp suppC)
+      (cluster (Inc Close Meets) (wC H Q β b₀ S)) c hx (hgas x)
 
 /-- The interaction of the special group alone is small. -/
 theorem abs_ownC_le (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S)
@@ -753,6 +765,36 @@ theorem cluster_congr {P : Type*} [DecidableEq P] (inc : P → P → Prop) [Deci
     · rfl
   rw [e]
 
+/-- A polymer stays one if fewer or other particles are permitted, all its own still among
+them. -/
+theorem mem_polys_of_subset {α φ : Type*} [DecidableEq α] [DecidableEq φ] {P P' : Finset α}
+    {Φ : Finset φ} {close : α → α → Prop} {meets : φ → α → Prop} {A : Finset (α ⊕ φ)}
+    (hA : A ∈ polys P Φ close meets) (hsub' : A ⊆ P'.disjSum Φ) :
+    A ∈ polys P' Φ close meets := by
+  obtain ⟨-, hne, hlink, hval⟩ := mem_polys.1 hA
+  refine mem_polys.2 ⟨hsub', hne, fun B hB hB₁ hB₂ ↦ ?_, hval⟩
+  obtain ⟨u, hu, v, hv, huv⟩ := hlink B hB hB₁ hB₂
+  refine ⟨u, hu, v, hv, ?_⟩
+  have huA := hB hu
+  have hvA := (mem_sdiff.1 hv).1
+  cases u with
+  | inl G =>
+    cases v with
+    | inl G' =>
+      rw [inl_mem_nbr_inl huv]
+      exact self_mem_nbr _
+    | inr F =>
+      exact inr_mem_nbr_inl.2 ⟨inl_mem_disjSum.1 (hsub' huA), (inr_mem_nbr_inl.1 huv).2⟩
+  | inr F =>
+    cases v with
+    | inl G =>
+      exact inl_mem_nbr_inr.2 ⟨inl_mem_disjSum.1 (hsub' hvA), (inl_mem_nbr_inr.1 huv).2⟩
+    | inr F' =>
+      rw [inr_mem_nbr_inr huv]
+      exact self_mem_nbr _
+
+set_option maxHeartbeats 800000 in
+-- the two classes have to be compared polymer by polymer
 /-- **`Θ_R` depends only on what the class does near `R`**: on which groups with cells in `R` are
 permitted, and on the interactions with feet inside `R`. -/
 theorem theta_congr (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S) (h' : Env g' Q H L M Rm b₀' S')
@@ -775,40 +817,15 @@ theorem theta_congr (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S) (h' : Env g' Q 
         Groups.FarApart Groups.plaqs (Groups.root k) (insert c₂ W₂) G) →
       ∀ A ∈ polyC g₁ Q H M c₁ W₁, psupp suppC A ⊆ R → A ∈ polyC g₂ Q H M c₂ W₂ := by
     intro g₁ g₂ c₁ c₂ W₁ W₂ e₁ e₂ hf A hA hR
-    obtain ⟨hsub, hne, hlink, hval⟩ := mem_polys.1 hA
-    have hsub' : A ⊆ (pool g₂ Q H M c₂ W₂).disjSum (Phi Q H) := by
-      intro v hv
-      cases v with
-      | inl G =>
-        have hG := (mem_pool_iff hk e₁).1 (inl_mem_disjSum.1 (hsub hv))
-        have hfat : Groups.fat Groups.plaqs (Groups.root k) Groups.support G ⊆ R :=
-          fun y hy ↦ hR (mem_biUnion.2 ⟨_, hv, hy⟩)
-        exact inl_mem_disjSum.2 ((mem_pool_iff hk e₂).2 ⟨hG.1, hf G hG.1 hfat hG.2⟩)
-      | inr F => exact inr_mem_disjSum.2 (inr_mem_disjSum.1 (hsub hv))
-    have hnbr : ∀ u ∈ A, ∀ v ∈ A, v ∈ nbr (pool g₁ Q H M c₁ W₁) (Phi Q H) Meets u →
-        v ∈ nbr (pool g₂ Q H M c₂ W₂) (Phi Q H) Meets u := by
-      intro u hu v hv huv
-      cases u with
-      | inl G =>
-        cases v with
-        | inl G' =>
-          rw [inl_mem_nbr_inl huv]
-          exact self_mem_nbr _
-        | inr F =>
-          have h₁ := inr_mem_nbr_inl.1 huv
-          exact inr_mem_nbr_inl.2 ⟨inl_mem_disjSum.1 (hsub' hu), h₁.2⟩
-      | inr F =>
-        cases v with
-        | inl G =>
-          have h₁ := inl_mem_nbr_inr.1 huv
-          exact inl_mem_nbr_inr.2 ⟨inl_mem_disjSum.1 (hsub' hv), h₁.2⟩
-        | inr F' =>
-          rw [inr_mem_nbr_inr huv]
-          exact self_mem_nbr _
-    refine mem_polys.2 ⟨hsub', hne, ?_, hval⟩
-    intro B hB hB₁ hB₂
-    obtain ⟨u, hu, v, hv, huv⟩ := hlink B hB hB₁ hB₂
-    exact ⟨u, hu, v, hv, hnbr u (hB hu) v (mem_sdiff.1 hv).1 huv⟩
+    refine mem_polys_of_subset hA fun v hv ↦ ?_
+    have hsub := (mem_polys.1 hA).1
+    cases v with
+    | inl G =>
+      have hG := (mem_pool_iff hk e₁).1 (inl_mem_disjSum.1 (hsub hv))
+      have hfat : Groups.fat Groups.plaqs (Groups.root k) Groups.support G ⊆ R :=
+        fun y hy ↦ hR (mem_biUnion.2 ⟨_, hv, hy⟩)
+      exact inl_mem_disjSum.2 ((mem_pool_iff hk e₂).2 ⟨hG.1, hf G hG.1 hfat hG.2⟩)
+    | inr F => exact inr_mem_disjSum.2 (inr_mem_disjSum.1 (hsub hv))
   have h1' : ∀ G, IsAllowed Q M G →
       Groups.fat Groups.plaqs (Groups.root k) Groups.support G ⊆ R →
       Groups.FarApart Groups.plaqs (Groups.root k) (insert b₀' S') G →
@@ -845,8 +862,8 @@ theorem theta_congr (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S) (h' : Env g' Q 
     cases v with
     | inl G => rfl
     | inr F =>
-      change rest (fC H Q β b₀ S) (DC H Q β) F (A.toLeft.filter fun G ↦ Meets F G) =
-        rest (fC H Q β b₀' S') (DC H Q β) F (A.toLeft.filter fun G ↦ Meets F G)
+      change PolymerGas.Interaction.rest (fC H Q β b₀ S) (DC H Q β) F (A.toLeft.filter fun G ↦ Meets F G) =
+        PolymerGas.Interaction.rest (fC H Q β b₀' S') (DC H Q β) F (A.toLeft.filter fun G ↦ Meets F G)
       have hFR : F ⊆ R := fun y hy ↦ psub K e A hA (mem_biUnion.2 ⟨_, hv, hy⟩)
       have hspread : Spread Close (A.toLeft.filter fun G ↦ Meets F G) :=
         fun G hG G' hG' hne ↦ hval.1 G (mem_filter.1 hG).1 G' (mem_filter.1 hG').1 hne
@@ -858,7 +875,7 @@ theorem theta_congr (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S) (h' : Env g' Q 
           inl_mem_disjSum.1 (hsub' (mem_toLeft.1 (mem_filter.1 hG).1)), hspread⟩
       have h₃ := h2 F (inr_mem_disjSum.1 (hsub hv)) hFR _ hadm hadm'
         fun G hG ↦ (mem_filter.1 hG).2
-      unfold rest
+      unfold PolymerGas.Interaction.rest
       rw [h₃]
   have eown : ownC Q H β b₀ S R = ownC Q H β b₀' S' R := by
     unfold ownC

@@ -62,7 +62,7 @@ theorem one_le_groupExcess (hk : 2 ≤ k) (hG : IsAllowed Q M G) : 1 ≤ groupEx
   obtain ⟨b, hb⟩ := nonempty_of_allowed hG
   have h₁ : ∀ c ∈ G, 1 ≤ Walls.excess c := by
     intro c hc
-    have h₂ := Groups.two_mul_size_le (allowed_walls hG c hc).1.config
+    have h₂ := Walls.two_mul_size_le (allowed_walls hG c hc).1.config
     have h₃ : (1 : ℤ) ≤ (Walls.size c : ℤ) := by
       exact_mod_cast hd.one_le_size c (allowed_walls hG c hc)
     omega
