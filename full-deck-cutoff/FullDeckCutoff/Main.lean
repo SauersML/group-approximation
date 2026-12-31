@@ -117,7 +117,7 @@ theorem products_cutoff
     rw [Fintype.card_pi, Nat.cast_prod]
     calc (2 : ℝ) ^ n = ∏ _i : Fin n, (2 : ℝ) := by
           rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-      _ ≤ _ := Finset.prod_le_prod (fun _ _ => by norm_num) fun i _ => by exact_mod_cast h2 n i
+      _ ≤ _ := Finset.prod_le_prod₀ (fun _ _ => by norm_num) fun i _ => by exact_mod_cast h2 n i
   have hcard2 : ∀ n, 1 ≤ n → 2 ≤ Fintype.card (∀ i, V n i) := by
     intro n hn
     have h1 : (2 : ℝ) ≤ (2 : ℝ) ^ n := by

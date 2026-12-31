@@ -436,7 +436,7 @@ lemma cardHeat_product_ge (hw : ∀ i, IsNetwork (w i)) {g : ℝ} (hg : ∀ i, G
     _ = ∏ i, (Fintype.card (W i) : ℝ)⁻¹ * (1 - 1 / (2 * n)) := by
         rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
     _ ≤ ∏ i, cardHeat (w i) t (x i) (y i) :=
-        Finset.prod_le_prod (fun i _ => mul_nonneg (inv_pos.2 (hcard i)).le (by linarith))
+        Finset.prod_le_prod₀ (fun i _ => mul_nonneg (inv_pos.2 (hcard i)).le (by linarith))
           fun i _ => hfac i
 
 /-- The rates of a product are symmetric and not negative. -/

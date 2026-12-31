@@ -355,7 +355,7 @@ lemma trace_cardHeat_product_le (hw : ∀ i, IsNetwork (w i)) {g : ℝ} (hg : �
       _ ≤ _ := Real.add_one_le_exp _
   rw [h1]
   calc ∏ i, trace (cardHeat (w i) t) ≤ ∏ _i : Fin n, Real.exp (ℓ * Real.exp (-t * g)) :=
-        Finset.prod_le_prod (fun i _ => h2 i) fun i _ => h3 i
+        Finset.prod_le_prod₀ (fun i _ => h2 i) fun i _ => h3 i
     _ = _ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_nat_mul]
 
 /-- The product is cut into blocks of at most `m` factors. When every block is mixed, the logarithm of the return trace is at
@@ -378,7 +378,7 @@ lemma log_returnTrace_le_of_blocks
   have h3 : (Fintype.card (∀ i, W' i) : ℝ) ≤ (ℓ : ℝ) ^ m := by
     rw [Fintype.card_pi, Nat.cast_prod]
     calc ∏ i, (Fintype.card (W' i) : ℝ) ≤ ∏ _i : ι, (ℓ : ℝ) :=
-          Finset.prod_le_prod (fun _ _ => Nat.cast_nonneg _) fun i _ => by
+          Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) fun i _ => by
             exact_mod_cast (hw' i).card_le
       _ = (ℓ : ℝ) ^ Fintype.card ι := by rw [Finset.prod_const, Finset.card_univ]
       _ ≤ (ℓ : ℝ) ^ m := pow_le_pow_right₀ hℓ hι
@@ -440,7 +440,7 @@ theorem returnTrace_product_le
     rw [Fintype.card_pi, Nat.cast_prod]
     calc (2 : ℝ) ^ n = ∏ _i : Fin n, (2 : ℝ) := by
           rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-      _ ≤ _ := Finset.prod_le_prod (fun _ _ => by norm_num) fun i _ => by exact_mod_cast h2 i
+      _ ≤ _ := Finset.prod_le_prod₀ (fun _ _ => by norm_num) fun i _ => by exact_mod_cast h2 i
   have hNn : (n : ℝ) ≤ Fintype.card (∀ i, W i) := by
     have h1 : (n : ℝ) ≤ (2 : ℝ) ^ n := by exact_mod_cast (Nat.lt_two_pow_self).le
     exact h1.trans hN2
