@@ -178,11 +178,7 @@ theorem exists_between (o v : Hyp K n) {r : ℝ} (hr : 0 ≤ r) (hrd : r ≤ dis
   rw [hD] at hξ
   refine ⟨boost o • geo ξ (dist o v - r), ?_, ?_⟩
   · have h1 : dist ((boost o)⁻¹ • v) (geo ξ (dist o v - r)) = r := by
-      rw [← hξ, dist_geo]
-      rw [hξ]
-      have h2 : dist o v - (dist o v - r) = r := by ring
-      rw [← hD, hξ] at h2 ⊢
-      rw [h2, abs_of_nonneg hr]
+      rw [← hξ, dist_geo, sub_sub_cancel, abs_of_nonneg hr]
     rw [← hv, iso, h1]
   · conv_lhs => rw [← h0]
     rw [iso, ← geo_zero ξ, dist_geo, zero_sub, abs_neg, abs_of_nonneg (by linarith)]
