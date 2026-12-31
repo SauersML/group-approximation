@@ -197,7 +197,7 @@ lemma map_update (ρ : I → Measure β) [∀ i, IsProbabilityMeasure (ρ i)] (i
     · simp only [update_of_ne hk]
       exact (measurable_pi_apply k).comp measurable_snd
   refine Measure.eq_infinitePi _ fun s t ht => ?_
-  rw [Measure.map_apply m (MeasurableSet.pi s.countable_toSet fun k _ => ht k)]
+  rw [Measure.map_apply m (MeasurableSet.pi s.countable_toSet fun k hk => ht k hk)]
   by_cases hi : i ∈ s
   · have e : (fun p : β × (I → β) => update p.2 i p.1) ⁻¹' Set.pi s t
         = t i ×ˢ Set.pi (s.erase i) t := by
@@ -213,7 +213,8 @@ lemma map_update (ρ : I → Measure β) [∀ i, IsProbabilityMeasure (ρ i)] (i
           simpa using h1
         · rw [update_of_ne e]
           exact h2 k ⟨e, hk⟩
-    rw [e, Measure.prod_prod, Measure.infinitePi_pi _ (fun k _ => ht k),
+    rw [e, Measure.prod_prod,
+      Measure.infinitePi_pi _ (fun k hk => ht k (Finset.mem_of_mem_erase hk)),
       Finset.mul_prod_erase s (fun k => ρ k (t k)) hi]
   · have e : (fun p : β × (I → β) => update p.2 i p.1) ⁻¹' Set.pi s t
         = univ ×ˢ Set.pi s t := by
@@ -221,7 +222,7 @@ lemma map_update (ρ : I → Measure β) [∀ i, IsProbabilityMeasure (ρ i)] (i
       simp only [mem_preimage, Set.mem_pi, Finset.mem_coe, mem_prod, mem_univ, true_and]
       refine forall₂_congr fun k hk => ?_
       rw [update_of_ne fun (e : k = i) => hi (e ▸ hk)]
-    rw [e, Measure.prod_prod, measure_univ, one_mul, Measure.infinitePi_pi _ (fun k _ => ht k)]
+    rw [e, Measure.prod_prod, measure_univ, one_mul, Measure.infinitePi_pi _ (fun k hk => ht k hk)]
 
 lemma lintegral_resample (ρ : I → Measure β) [∀ i, IsProbabilityMeasure (ρ i)] (i : I)
     {f : (I → β) → ℝ≥0∞} (hf : Measurable f) :
@@ -235,8 +236,8 @@ lemma lintegral_resample (ρ : I → Measure β) [∀ i, IsProbabilityMeasure (�
     · simp only [update_of_ne hk]
       exact (measurable_pi_apply k).comp measurable_snd
   conv_lhs => rw [← map_update ρ i]
-  rw [lintegral_map hf m, lintegral_prod _ (hf.comp m).aemeasurable]
-  rfl
+  rw [lintegral_map hf m,
+    lintegral_prod (fun p : β × (I → β) => f (update p.2 i p.1)) (hf.comp m).aemeasurable]
 
 variable [Countable I] (ν : Measure β) [IsProbabilityMeasure ν]
   (ρ : I → Measure β) [∀ i, IsProbabilityMeasure (ρ i)]
@@ -287,12 +288,12 @@ lemma lintegral_run (J : Set I) {G : (I → β) → ℝ≥0∞} (hG : Measurable
       exact (tailm n s).preimage (measurable_const.prodMk measurable_id)
     set i := σ.src with hi
     set w : β → (I → β) → (I → β) := fun b z => (write σ.tgt b z F).1 with hw
-    set F' : Finset I := (write σ.tgt (β := β) (I := I) (F := F) (b := Classical.choice
-      (nonempty_of_isProbabilityMeasure ν))
-      (y := fun _ => Classical.choice (nonempty_of_isProbabilityMeasure ν))).2 with hF'
+    obtain ⟨F', hF'⟩ : ∃ F' : Finset I, F' = match σ.tgt with
+        | none => F
+        | some t => if t ∈ F then F else insert t F := ⟨_, rfl⟩
     have F'eq : ∀ b z, (write σ.tgt b z F).2 = F' := by
       intro b z
-      simp only [hF']
+      rw [hF']
       rcases σ.tgt with _ | t
       · rfl
       · simp only [write]
