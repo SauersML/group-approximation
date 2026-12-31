@@ -267,9 +267,9 @@ Done and compiled:
 * L5 general part `Stepped/Transport.lean` (`WallSym.theta_map`).
 * L15 (`exists_wordModel_of_strips` exports key, rho, b), L18 `Stepped/Typical.lean`.
 
-Pushed, check CI: `Stepped/CellSym.lean` (translations, mirror `mirrorCol c`),
+Also compiled (commit 52df2c7): `Stepped/CellSym.lean` (translations, mirror `mirrorCol c`),
 `Stepped/SymEnv.lean` (`BaseSym.compose_map`, `isFamily_map`), `Stepped/Shift.lean`
-(L5 (i), `theta_shift`).
+(L5 (i), `theta_shift`). `Stepped/Decor.lean` (probability part of L13): check CI.
 
 L5 (ii) is replaced by symmetrizing `Θ` (DESIGN-P7.md §10).
 

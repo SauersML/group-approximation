@@ -35,7 +35,7 @@ theorem exp_mul_sum_le_sum_avoid (hq : ∀ R ∈ 𝓡, 0 ≤ q R) (hT : T ⊆ �
   rw [sum_powerset_prod, sum_powerset_prod, ← prod_sdiff hT]
   have h₁ : ∏ R ∈ T, (1 + q R) ≤ Real.exp (∑ R ∈ T, q R) := by
     rw [Real.exp_sum]
-    refine prod_le_prod (fun R hR ↦ ?_) fun R _ ↦ ?_
+    refine prod_le_prod₀ (fun R hR ↦ ?_) fun R _ ↦ ?_
     · have := hq R (hT hR)
       linarith
     · have := Real.add_one_le_exp (q R)
