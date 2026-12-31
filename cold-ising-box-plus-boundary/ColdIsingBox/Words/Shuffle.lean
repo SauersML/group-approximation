@@ -124,10 +124,8 @@ theorem swap_eq_prod (d : ℕ) : ∀ i j : Fin n, (j : ℕ) = i + d →
         have := congrArg Fin.val e
         omega
       rw [List.prod_append, List.prod_cons, List.prod_singleton, hp]
-      have e := swap_mul_swap_mul_swap (x := j) (y := k) (z := i) hik.symm.symm hij
-      rw [swap_comm k j, swap_comm i k]
-      rw [swap_comm i j]
-      exact e
+      exact (swap_mul_swap_mul_swap (x := i) (y := k) (z := j) hik hij).trans
+        (swap_comm j i)
     · rcases List.mem_append.1 hρ with h' | h'
       · rcases List.mem_cons.1 h' with rfl | h''
         · exact hsw
