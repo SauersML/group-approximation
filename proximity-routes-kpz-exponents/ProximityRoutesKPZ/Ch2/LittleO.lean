@@ -286,7 +286,7 @@ theorem exists_excess_bound (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwo
   have hFP : ∀ j, P.real (F j) ≤ (2 * A + 1) ^ 2 * 41 ^ 2 * ((s : ℝ) ^ 2 * exp (-(s : ℝ))) := by
     intro j
     have h1 : P (F j) ≤ ENNReal.ofReal ((2 * n + 1) ^ 2 * (41 ^ 2 * exp (-(s : ℝ)))) := by
-      have sub : F j ⊆ ⋃ i ∈ box n, {a | ¬ Occ (ω a) (cellAt (pt s j) i) σ} := by
+      have sub : F j ⊆ ⋃ i ∈ sqr n, {a | ¬ Occ (ω a) (cellAt (pt s j) i) σ} := by
         intro a ha
         by_contra hcon
         refine ha fun i hi => by_contra fun ho => hcon (mem_iUnion₂.2 ⟨i, hi, ho⟩)
@@ -300,7 +300,7 @@ theorem exists_excess_bound (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwo
           linarith
         have h2 := pow_le_pow_left₀ (sqrt_nonneg _) h1 2
         rwa [sq_sqrt hs0.le] at h2
-      · rw [card_box, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
+      · rw [card_sqr, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
           ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
         push_cast
         ring_nf

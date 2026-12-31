@@ -38,7 +38,7 @@ variable {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} {ω : Ω → Set �
 noncomputable def cellAt (x : ℂ) (i : ℤ × ℤ) : ℤ × ℤ := (⌊x.re⌋ + i.1, ⌊x.im⌋ + i.2)
 
 /-- All cells of the square of half side `n` around `x` are occupied at scale `σ`. -/
-def AllOcc (V : Set ℂ) (x : ℂ) (n : ℕ) (σ : ℝ) : Prop := ∀ i ∈ box n, Occ V (cellAt x i) σ
+def AllOcc (V : Set ℂ) (x : ℂ) (n : ℕ) (σ : ℝ) : Prop := ∀ i ∈ sqr n, Occ V (cellAt x i) σ
 
 /-- The route length from `x` to `y`, truncated at `M`. -/
 noncomputable def cut (E : Set ℂ → ℂ → ℂ → Prop) (V : Set ℂ) (x y : ℂ) (M : ℝ) : ℝ :=
@@ -75,7 +75,7 @@ lemma locCost_le (hM : 0 ≤ M) (x y : ℂ) (n : ℕ) (σ : ℝ) : locCost E V x
 
 /-! ### Locality -/
 
-lemma dist_xc_cellAt {n : ℕ} {i : ℤ × ℤ} (hi : i ∈ box n) (x : ℂ) :
+lemma dist_xc_cellAt {n : ℕ} {i : ℤ × ℤ} (hi : i ∈ sqr n) (x : ℂ) :
     dist (xc (cellAt x i)) x ≤ 2 * n + 4 := by
   rw [sqr, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc] at hi
   have key : ∀ (k : ℤ) (t : ℝ), -(n : ℤ) ≤ k → k ≤ n →
@@ -99,7 +99,7 @@ lemma dist_xc_cellAt {n : ℕ} {i : ℤ × ℤ} (hi : i ∈ box n) (x : ℂ) :
 
 /-- The cell which holds `w` is one of the cells around `x`. -/
 lemma exists_cell {n : ℕ} {w x : ℂ} (h : dist w x + 2 ≤ n) :
-    ∃ i ∈ box n, dist w (xc (cellAt x i)) ≤ 1 := by
+    ∃ i ∈ sqr n, dist w (xc (cellAt x i)) ≤ 1 := by
   set i : ℤ × ℤ := (⌊w.re⌋ - ⌊x.re⌋, ⌊w.im⌋ - ⌊x.im⌋) with hi
   have e : cellAt x i = (⌊w.re⌋, ⌊w.im⌋) := by
     simp [cellAt, hi]
@@ -116,7 +116,7 @@ lemma exists_cell {n : ℕ} {w x : ℂ} (h : dist w x + 2 ≤ n) :
     constructor <;> linarith [h1.1, h1.2]
   have k1 := key w.re x.re (le_trans (add_le_add (Complex.abs_re_le_norm (w - x)) le_rfl) hwx)
   have k2 := key w.im x.im (le_trans (add_le_add (Complex.abs_im_le_norm (w - x)) le_rfl) hwx)
-  refine ⟨i, mem_box k1.1 k1.2 k2.1 k2.2, ?_⟩
+  refine ⟨i, mem_sqr k1.1 k1.2 k2.1 k2.2, ?_⟩
   rw [e, dist_eq_norm]
   refine (Complex.norm_le_abs_re_add_abs_im _).trans ?_
   have c : ∀ a : ℝ, |a - ((⌊a⌋ : ℝ) + 1 / 2)| ≤ 1 / 2 := by
@@ -133,7 +133,7 @@ lemma exists_cell {n : ℕ} {w x : ℂ} (h : dist w x + 2 ≤ n) :
 variable {n : ℕ} {σ ρ : ℝ}
 
 lemma agree_cell (hσ : 0 < σ) (hρ : 2 * n + 4 + 22 * σ ≤ ρ)
-    (e : V ∩ closedBall x ρ = V' ∩ closedBall x ρ) {i : ℤ × ℤ} (hi : i ∈ box n) :
+    (e : V ∩ closedBall x ρ = V' ∩ closedBall x ρ) {i : ℤ × ℤ} (hi : i ∈ sqr n) :
     V ∩ ball (xc (cellAt x i)) (22 * σ) = V' ∩ ball (xc (cellAt x i)) (22 * σ) := by
   have sub : ball (xc (cellAt x i)) (22 * σ) ⊆ closedBall x ρ := by
     intro w hw
@@ -251,7 +251,7 @@ lemma measurableSet_occ_points (h : Meas.RandomPoints ω) (q : ℤ × ℤ) {σ :
 
 lemma measurableSet_allOcc (h : Meas.RandomPoints ω) (x : ℂ) (n : ℕ) {σ : ℝ} (hσ : 0 < σ) :
     MeasurableSet {a | AllOcc (ω a) x n σ} := by
-  have e : {a | AllOcc (ω a) x n σ} = ⋂ i ∈ box n, {a | Occ (ω a) (cellAt x i) σ} := by
+  have e : {a | AllOcc (ω a) x n σ} = ⋂ i ∈ sqr n, {a | Occ (ω a) (cellAt x i) σ} := by
     ext a
     simp only [mem_iInter]
     rfl

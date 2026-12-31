@@ -327,14 +327,14 @@ lemma measurableSet_nev (h : IsPoissonProcess P ω) (hE : IsNetworkRule E) (x : 
 noncomputable def sqr (n : ℕ) : Finset (ℤ × ℤ) :=
   Finset.Icc (-(n : ℤ)) n ×ˢ Finset.Icc (-(n : ℤ)) n
 
-lemma card_box (n : ℕ) : (box n).card = (2 * n + 1) ^ 2 := by
+lemma card_sqr (n : ℕ) : (sqr n).card = (2 * n + 1) ^ 2 := by
   have c1 : (Finset.Icc (-(n : ℤ)) n).card = 2 * n + 1 := by
     rw [Int.card_Icc]
     omega
   rw [sqr, Finset.card_product, c1, pow_two]
 
-lemma mem_box {n : ℕ} {i : ℤ × ℤ} (h1 : -(n : ℝ) - 1 < i.1) (h2 : (i.1 : ℝ) < n + 1)
-    (h3 : -(n : ℝ) - 1 < i.2) (h4 : (i.2 : ℝ) < n + 1) : i ∈ box n := by
+lemma mem_sqr {n : ℕ} {i : ℤ × ℤ} (h1 : -(n : ℝ) - 1 < i.1) (h2 : (i.1 : ℝ) < n + 1)
+    (h3 : -(n : ℝ) - 1 < i.2) (h4 : (i.2 : ℝ) < n + 1) : i ∈ sqr n := by
   have key : ∀ k : ℤ, -(n : ℝ) - 1 < k → (k : ℝ) < n + 1 → k ∈ Finset.Icc (-(n : ℤ)) n := by
     intro k a1 a2
     have b1 : -(n : ℤ) - 1 < k := by exact_mod_cast a1
@@ -349,7 +349,7 @@ lemma measure_not_full [IsProbabilityMeasure P] (h : IsPoissonProcess P ω) (x :
   have hs : 0 < s := by positivity
   set n : ℕ := ⌈300 * C⌉₊ with hn
   set A : ℤ × ℤ → Set ℂ := fun i => {v | idx s (v - x) = i} with hA
-  have hsub : {o | ¬ Full (ω o) x a C} ⊆ ⋃ i ∈ box n, {o | (ω o ∩ A i).ncard = 0} := by
+  have hsub : {o | ¬ Full (ω o) x a C} ⊆ ⋃ i ∈ sqr n, {o | (ω o ∩ A i).ncard = 0} := by
     intro o ho
     by_contra hcon
     simp only [mem_iUnion, mem_setOf_eq, not_exists] at hcon
@@ -371,7 +371,7 @@ lemma measure_not_full [IsProbabilityMeasure P] (h : IsPoissonProcess P ω) (x :
       exact mem_ball.1 hw
     have k1 := key _ ((Complex.abs_re_le_norm _).trans_lt d)
     have k2 := key _ ((Complex.abs_im_le_norm _).trans_lt d)
-    have mem : idx s (w - x) ∈ box n := mem_box k1.1 k1.2 k2.1 k2.2
+    have mem : idx s (w - x) ∈ sqr n := mem_sqr k1.1 k1.2 k2.1 k2.2
     obtain ⟨v, hv⟩ := nonempty_of_ncard_ne_zero (hcon _ mem)
     exact ⟨v, hv.1, hv.2⟩
   have one : ∀ i : ℤ × ℤ, P {o | (ω o ∩ A i).ncard = 0} = ENNReal.ofReal (exp (-s ^ 2)) := by
@@ -391,7 +391,7 @@ lemma measure_not_full [IsProbabilityMeasure P] (h : IsPoissonProcess P ω) (x :
       ENNReal.toReal_ofReal (sq_nonneg _)]
   refine (measure_mono hsub).trans ((measure_biUnion_finset_le _ _).trans ?_)
   simp only [one, Finset.sum_const, nsmul_eq_mul]
-  rw [card_box, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
+  rw [card_sqr, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
   refine ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right ?_ (exp_pos _).le)
   have h1 : (n : ℝ) < 300 * C + 1 := Nat.ceil_lt_add_one (by positivity)
   push_cast
@@ -423,7 +423,7 @@ theorem exists_nev_bound : ∃ K : ℝ, 0 < K ∧ ∀ B : ℝ, 1 ≤ B → ∃ C
     (z1 = z p.2 ∨ z1 ∈ ω o ∧ dist (z p.2) z1 ≤ 1) →
       ∃ l, Connects E (ω o) (nearest (ω o) y1) (nearest (ω o) z1) l ∧
         pathLength l ≤ K * (dist (z p.1) (z p.2) + a)} with hF
-  have near : ∀ v : ℂ, dist v x ≤ B * a → ∃ i ∈ box n, dist (z i) v ≤ 1 := by
+  have near : ∀ v : ℂ, dist v x ≤ B * a → ∃ i ∈ sqr n, dist (z i) v ≤ 1 := by
     intro v hv
     set i : ℤ × ℤ := (round (v - x).re, round (v - x).im) with hi
     have hvx : ‖v - x‖ ≤ B * a := by rwa [← dist_eq_norm]
@@ -436,7 +436,7 @@ theorem exists_nev_bound : ∃ K : ℝ, 0 < K ∧ ∀ B : ℝ, 1 ≤ B → ∃ C
       constructor <;> linarith [h3.1, h3.2]
     have k1 := key _ ((Complex.abs_re_le_norm _).trans hvx)
     have k2 := key _ ((Complex.abs_im_le_norm _).trans hvx)
-    refine ⟨i, mem_box k1.1 k1.2 k2.1 k2.2, ?_⟩
+    refine ⟨i, mem_sqr k1.1 k1.2 k2.1 k2.2, ?_⟩
     rw [dist_comm, dist_eq_norm]
     refine (Complex.norm_le_abs_re_add_abs_im _).trans ?_
     have e1 : (v - z i).re = (v - x).re - round (v - x).re := by
@@ -448,7 +448,7 @@ theorem exists_nev_bound : ∃ K : ℝ, 0 < K ∧ ∀ B : ℝ, 1 ≤ B → ∃ C
     rw [e1, e2]
     linarith [abs_sub_round (v - x).re, abs_sub_round (v - x).im]
   have sub : {o | ¬ Nev E (ω o) x a B C (3 * K)}
-      ⊆ {o | ¬ Full (ω o) x a C} ∪ ⋃ p ∈ box n ×ˢ box n, F p := by
+      ⊆ {o | ¬ Full (ω o) x a C} ∪ ⋃ p ∈ sqr n ×ˢ sqr n, F p := by
     intro o ho
     by_contra hcon
     rw [mem_union, not_or] at hcon
@@ -497,7 +497,7 @@ theorem exists_nev_bound : ∃ K : ℝ, 0 < K ∧ ∀ B : ℝ, 1 ≤ B → ∃ C
       have h3 : a ≤ a ^ 2 := le_self_pow₀ ha two_ne_zero
       nlinarith
     exact h1.trans (le_mul_of_one_le_left (exp_pos _).le (one_le_pow₀ ha))
-  have hpairs : P (⋃ p ∈ box n ×ˢ box n, F p)
+  have hpairs : P (⋃ p ∈ sqr n ×ˢ sqr n, F p)
       ≤ ENNReal.ofReal ((2 * B + 4) ^ 4 * B0 * (a ^ 4 * exp (-c * a))) := by
     refine (measure_biUnion_finset_le _ _).trans ((Finset.sum_le_card_nsmul _ _
       (ENNReal.ofReal (B0 * exp (-c0 * a))) fun p _ => hb Ω P ω hω E hE _ _ a ha).trans ?_)
@@ -507,8 +507,8 @@ theorem exists_nev_bound : ∃ K : ℝ, 0 < K ∧ ∀ B : ℝ, 1 ≤ B → ∃ C
     have h1 : ((2 * n + 1 : ℕ) : ℝ) ≤ (2 * B + 4) * a := by
       push_cast
       nlinarith
-    have h2 : (((box n ×ˢ box n).card : ℕ) : ℝ) ≤ (2 * B + 4) ^ 4 * a ^ 4 := by
-      rw [Finset.card_product, card_box, ← pow_two, ← pow_mul, Nat.cast_pow, ← mul_pow]
+    have h2 : (((sqr n ×ˢ sqr n).card : ℕ) : ℝ) ≤ (2 * B + 4) ^ 4 * a ^ 4 := by
+      rw [Finset.card_product, card_sqr, ← pow_two, ← pow_mul, Nat.cast_pow, ← mul_pow]
       exact pow_le_pow_left₀ (Nat.cast_nonneg _) h1 4
     have h3 : exp (-c0 * a) ≤ exp (-c * a) := by
       refine exp_le_exp.2 ?_
