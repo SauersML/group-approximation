@@ -211,7 +211,8 @@ theorem graft_spec (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1))) :
       cols g U = graft (spec g U) (cols 0 (flatOf g U)) := by
   have h := graft_compose (facts_of_two_le hk) (isFamily_walls hk hg U) (stdW_subset g U)
     (separate_stdW hk hg U)
-  rw [cols_flatOf hk hg, cols_eq_compose hk hg]
+  rw [cols_eq_compose hk hg U] at h
+  rw [cols_flatOf hk hg]
   exact h
 
 theorem lift_flatOf (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1))) :
