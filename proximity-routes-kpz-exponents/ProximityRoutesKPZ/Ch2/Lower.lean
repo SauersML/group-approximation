@@ -235,6 +235,7 @@ lemma Dc_le_of_agree (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W 
 
 /-! ### The statement -/
 
+set_option maxHeartbeats 1600000 in
 /-- **Statement (2.2).** -/
 theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) (α : ℝ) (hα : 0 < α)
     (hα3 : α ≤ 1 / 3) (μ : ℝ) (hμ : 1 ≤ μ) :

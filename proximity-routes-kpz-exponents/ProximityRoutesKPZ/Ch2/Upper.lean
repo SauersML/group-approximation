@@ -133,6 +133,7 @@ lemma sub_linear_le {b c p a : ℝ} (hb : 0 ≤ b) (hc : 0 < c) (hp : 0 < p) (hp
     have : 0 ≤ c * a := mul_nonneg hc.le ha0.le
     linarith
 
+set_option maxHeartbeats 1600000 in
 /-- **Statement (2.3).** -/
 theorem exists_upper (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) (α : ℝ) (hα : 0 < α)
     (hα3 : α ≤ 1 / 3) :

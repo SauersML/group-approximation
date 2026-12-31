@@ -129,6 +129,7 @@ lemma measurableSet_srcSet (h : Meas.RandomPoints ω) (hE : IsNetworkRule E) (G 
   exact mem.inter ((MeasurableSet.biUnion (to_countable G) fun c _ => road c).union
     ((MeasurableSet.const _).inter near))
 
+set_option maxHeartbeats 1600000 in
 lemma measurable_Dc (h : Meas.RandomPoints ω) (hE : IsNetworkRule E) (S T : Ω → Set ℂ)
     (hS : ∀ {α : Type u} [MeasurableSpace α] (f : α → Ω), Measurable f → ∀ u : α → ℂ,
       Measurable u → MeasurableSet {p | u p ∈ S (f p)})
@@ -359,6 +360,7 @@ lemma mem_Ends (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W : ℝ}
   exact ⟨⟨hu, Or.inl ⟨c, hcG, v, hv, huv, n1⟩⟩,
     ⟨hv, Or.inl ⟨c, hcG, u, hu, Rate.adj_symm hE huv, n2⟩⟩⟩
 
+set_option maxHeartbeats 1600000 in
 /-- **A route from `x` to `x + k a e` gives cells on the cuts** with
 `k a - cost ≤ ∑ Xp + (error at the ends)`. -/
 lemma decompose (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W μ B : ℝ} (ha : 0 < a)
