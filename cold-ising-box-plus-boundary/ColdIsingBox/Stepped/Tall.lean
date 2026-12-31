@@ -35,7 +35,7 @@ open scoped Classical
 namespace ColdIsing.Stepped
 
 open Walls Walls.Compose
-open Contours (Site Bond bd spins cost touching NoBubble Escapes near square mem_near mem_square)
+open Contours (Site Bond bd spins cost touching NoBubble Escapes near square mem_near)
 open ColdIsing.Columns (ground)
 open ColdIsing.Frame (cylinder mem_cylinder InSlab)
 open ColdIsing.TrueLaw (own mem_own rim mem_rim interfaces)
@@ -53,7 +53,7 @@ theorem height_of_mem_square {d : ℕ} {u : Site (d + 1)} {i j : Fin (d + 1)} {b
     have h₁ := ColdIsing.TrueLaw.single_bounds m (0 : Fin (d + 1))
     rw [Pi.add_apply]
     omega
-  rcases mem_square.1 hb with e | e | e | e
+  rcases Contours.mem_square.1 hb with e | e | e | e
   · rw [e]
     exact ⟨le_rfl, by change u 0 ≤ u 0 + 1; omega⟩
   · rw [e]
@@ -367,9 +367,9 @@ theorem height_le_cost (h01 : ∀ x, g x = 0 ∨ g x = 1) {C : Finset (Site (k +
   have hy0 : y 0 = z := by
     rw [e]
     rfl
-  have hflip : ∀ z' : ℤ, ¬(Columns.site x z' ∈ U ↔ Columns.site x (z' + 1) ∈ U) → z' ≠ -1 →
+  have hflip : ∀ z' : ℤ, ¬(Columns.site x z' ∈ U ↔ Columns.site x (z' + 1) ∈ U) → z' ≠ -1 → z' ≠ 0 →
       -((cost (ground g) C U : ℤ) + 3) ≤ z' ∧ z' ≤ (cost (ground g) C U : ℤ) + 2 := by
-    intro z' hne hz
+    intro z' hne hz hz0
     have hbond : ((Columns.site x z', 0) : Bond (k + 1)) ∈ own (ground g) C U := by
       refine mem_own.2 ⟨Contours.mem_touching.2 ?_, ?_⟩
       · change Columns.site x z' ∈ C ∨ Columns.site x z' + (Pi.single 0 1 : Site (k + 1)) ∈ C
@@ -390,18 +390,10 @@ theorem height_le_cost (h01 : ∀ x, g x = 0 ∨ g x = 1) {C : Finset (Site (k +
           rfl
         have hsame : ground g (Columns.site x z') = ground g (Columns.site x (z' + 1)) := by
           rw [hg, hg]
-          rcases h01 x with h | h <;> rw [h] <;> rcases lt_or_gt_of_ne hz with hz' | hz'
-          all_goals first
-            | rw [Walls.Compose.flat_of_lt (by omega), Walls.Compose.flat_of_lt (by omega)]
-            | rw [Walls.Compose.flat_of_le (by omega), Walls.Compose.flat_of_le (by omega)]
-            | skip
-          all_goals
-            rcases eq_or_ne z' 0 with h0 | h0
-            · subst h0
-              rw [Walls.Compose.flat_of_le (by omega), Walls.Compose.flat_of_le (by omega)]
-            · first
-                | rw [Walls.Compose.flat_of_lt (by omega), Walls.Compose.flat_of_lt (by omega)]
-                | rw [Walls.Compose.flat_of_le (by omega), Walls.Compose.flat_of_le (by omega)]
+          have hx := h01 x
+          rcases lt_or_ge z' (g x) with h | h
+          · rw [Walls.Compose.flat_of_lt h, Walls.Compose.flat_of_lt (by omega)]
+          · rw [Walls.Compose.flat_of_le h, Walls.Compose.flat_of_le (by omega)]
         have hdec : ∀ a : ZMod 2, ∀ p q : ZMod 2, p ≠ q → a + p + (a + q) ≠ 0 := by decide
         unfold spins
         rw [← hsame]
@@ -444,13 +436,15 @@ theorem height_le_cost (h01 : ∀ x, g x = 0 ∨ g x = 1) {C : Finset (Site (k +
     omega
   rw [hy0]
   constructor
-  · by_cases h : T.min' hne - 1 = -1
+  · by_cases h : T.min' hne - 1 = -1 ∨ T.min' hne - 1 = 0
     · omega
-    · have h₁ := hflip _ hbot h
+    · rw [not_or] at h
+      have h₁ := hflip _ hbot h.1 h.2
       omega
-  · by_cases h : T.max' hne = -1
+  · by_cases h : T.max' hne = -1 ∨ T.max' hne = 0
     · omega
-    · have h₁ := hflip _ htop h
+    · rw [not_or] at h
+      have h₁ := hflip _ htop h.1 h.2
       omega
 
 /-! ## 4. Removing walls does not make the interface taller than this bound -/
@@ -580,14 +574,16 @@ theorem flat_heights (hk : 2 ≤ k) (hD : StepData g Q H)
     calc 128 = 128 * 1 * 1 := rfl
       _ ≤ 128 * (k + 1) * (Q.card + 1) :=
         Nat.mul_le_mul (Nat.mul_le_mul_left _ (by omega)) (by omega)
+  obtain ⟨m, hm⟩ : ∃ m : ℕ, m = H / 4 := ⟨_, rfl⟩
   have hslab : ∀ V : Finset (Site (k + 1)), (∀ y ∈ V,
       -((cost (ground g) (cylinder Q H H) U : ℤ) + 3) ≤ y 0 ∧
         y 0 + 1 ≤ (cost (ground g) (cylinder Q H H) U : ℤ) + 3) →
       InSlab ((H / 4 : ℕ) : ℝ) V := by
+    rw [← hm]
     intro V h y hy
     obtain ⟨h₁, h₂⟩ := h y hy
-    have h₃ : -((H / 4 : ℕ) : ℤ) ≤ y 0 := by omega
-    have h₄ : y 0 + 1 ≤ ((H / 4 : ℕ) : ℤ) := by omega
+    have h₃ : -(m : ℤ) ≤ y 0 := by omega
+    have h₄ : y 0 + 1 ≤ (m : ℤ) := by omega
     exact ⟨by exact_mod_cast h₃, by exact_mod_cast h₄⟩
   obtain ⟨hsub, hi⟩ := (mem_stepInterfaces hk).1 hU
   have hb : NoBubble (bd (spins (ground g) U)) := by
@@ -623,7 +619,7 @@ theorem tall_rare (hk : 2 ≤ k) (hD : StepData g Q H)
   have hint : stepInterfaces g C = interfaces (ground g) C := by
     refine Finset.ext fun V ↦ ?_
     unfold stepInterfaces ColdIsing.TrueLaw.interfaces
-    rw [Finset.mem_filter, Finset.mem_filter]
+    rw [Finset.mem_filter]
   have havg : ∀ f : Finset (Site (k + 1)) → ℝ,
       ColdIsing.Frame.avg (stepInterfaces g C) (Bubbles.massOf β (ground g) C) f =
         ∑ U ∈ interfaces (ground g) C, ColdIsing.TrueLaw.law (ground g) C C β U * f U := by
