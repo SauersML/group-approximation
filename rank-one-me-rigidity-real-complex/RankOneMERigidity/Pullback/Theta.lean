@@ -231,6 +231,8 @@ theorem D_WW_const0 (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) (T : Finset Γ)
         change W1 (fun i : T => c.φ i.1) i (EW (fun i : T => c.φ i.1) l 0) = 0
         rw [ih]
         exact W1_zero _ i
+    change M (fun i : T => c.φ i.1) (x 0) (EW (fun i : T => c.φ i.1) (List.ofFn (Fin.tail x))
+      (Whitney.D (const0 (E := E) (a fun j => (x j).1)))) = 0
     rw [D_const0, e1]
     funext n w
     change c.φ (x 0).1 w • (0 : E [⋀^Fin n]→L[ℝ] ℂ) = 0
@@ -238,6 +240,7 @@ theorem D_WW_const0 (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) (T : Finset Γ)
   rw [D_WW (fun i : T => c.contDiff_φ i.1) m _ (fun x => smooth_const0 _), h0]
   have e0 : (-1 : ℝ) ^ m • (0 : Graded E) = 0 := by
     funext n w
+    change (-1 : ℝ) ^ m • (0 : E [⋀^Fin n]→L[ℝ] ℂ) = 0
     exact smul_zero _
   rw [e0, add_zero]
   refine (WW_delta (fun i : T => c.contDiff_φ i.1) Metric.isOpen_ball hsum m _
@@ -261,8 +264,7 @@ theorem D_whit (m : ℕ) (a : (Fin (m + 1) → Γ) → ℂ) :
   have hsum : ∀ w ∈ Metric.ball z 1, ∑ i : c.near _ hA, c.φ i.1 w = 1 := by
     intro w hw
     have h := c.sum_φ hA (subset_refl (c.near _ hA)) (Metric.ball_subset_closedBall hw)
-    rw [← h]
-    exact sum_coe_sort (c.near _ hA) fun g => c.φ g w
+    exact (sum_coe_sort (c.near _ hA) fun g => c.φ g w).trans h
   have hD : Whitney.D (c.whit m a) n z = Whitney.D (WW (fun i : c.near _ hA => c.φ i.1) m
       (fun x => const0 (a fun j => (x j).1))) n z := by
     cases n with

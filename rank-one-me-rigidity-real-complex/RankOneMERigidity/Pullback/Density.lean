@@ -603,7 +603,7 @@ theorem Jop_g (g : G) (n : ℕ) (ω : Ω) (w : L2 (Tup R (k + 2))) :
   rw [ex, 𝒢.Ag_g]
   split_ifs
   · rfl
-  rw [single_apply, single_apply]
+  rw [Finsupp.single_apply, Finsupp.single_apply]
   simp only [(tact R g (k + 2)).injective.eq_iff]
 
 theorem Jop_h (t : H) (n : ℕ) (ω : Ω) : 𝒢.Jop n (t • ω) = 𝒢.Jop n ω := by

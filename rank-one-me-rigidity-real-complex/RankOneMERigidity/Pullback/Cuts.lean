@@ -95,7 +95,7 @@ theorem β_rips (ω : Ω) {n : ℕ} (c : Ch H n) : ∀ t ∈ (𝒢.β ω n c).su
     refine sum_congr rfl fun x _ => ?_
     rw [← map_smul, Finsupp.smul_single_one]
   rw [e] at ht
-  obtain ⟨x, -, hx⟩ := mem_biUnion.1 (support_finset_sum ht)
+  obtain ⟨x, -, hx⟩ := mem_biUnion.1 (Finsupp.support_finsetSum ht)
   have h := support_smul hx
   rw [β_single] at h
   exact 𝒢.ρ_rips n _ t h
@@ -137,10 +137,10 @@ theorem sparse_B (n : ℕ) : ∃ N, ∀ ω, Sparse (𝒢.Brow n ω) N := by
     intro ω x hx
     refine ⟨fun i => (𝒢.v ω (x.1 0))⁻¹ * 𝒢.v ω (x.1 i), Fintype.mem_piFinset.2 fun i =>
       mem_smallSet.2 (hx.2.2 0 i), ?_⟩
-    rw [β_single, ← 𝒢.ρ_g, push_single]
-    congr 2
-    exact congrArg (fun f => single f (1 : ℝ))
-      (funext fun i => (mul_inv_cancel_left _ _).symm)
+    have e : 𝒢.v ω ∘ x.1 = (fun g : G => 𝒢.v ω (x.1 0) * g) ∘
+        fun i => (𝒢.v ω (x.1 0))⁻¹ * 𝒢.v ω (x.1 i) :=
+      funext fun i => (mul_inv_cancel_left (𝒢.v ω (x.1 0)) (𝒢.v ω (x.1 i))).symm
+    rw [β_single, ← 𝒢.ρ_g, push_single, ← e]
   have val : ∀ ω (x : Tup R' (k + 2)) (t : Tup R (k + 2)), 𝒢.Brow n ω x t ≠ 0 →
       𝒢.Bg n ω x.1 ∧ ∃ w ∈ W, ∃ s ∈ S, t.1 = (𝒢.v ω (x.1 0) * ·) ∘ s ∧
         𝒢.Brow n ω x t = 𝒢.ρ (k + 2) (single w 1) s := by
@@ -283,7 +283,7 @@ theorem sparse_J (n : ℕ) (ω : Ω) : Sparse (𝒢.Jrow n ω) 1 := by
     · rw [Jrow, if_pos hx] at h
       exact absurd rfl h
     · rw [Jrow, if_neg hx] at h ⊢
-      rw [single_apply] at h ⊢
+      rw [Finsupp.single_apply] at h ⊢
       split_ifs at h ⊢ with e
       · exact ⟨e.symm, rfl⟩
       · exact absurd rfl h
