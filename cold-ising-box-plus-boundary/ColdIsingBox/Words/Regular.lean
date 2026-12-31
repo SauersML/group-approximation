@@ -17,14 +17,10 @@ of the letters, each weighted by a factor that decays in time (`Kinds.cost1`).
 
 * `Kinds.sum_cost_le`: tilting the weights of the letters by the cost changes a sum over words,
   none of which starts another, by a bounded factor only.
-* `Kinds.sum_bad_le` (estimate (9)): the words which are not regular have small weight, also
-  with the density `rho`.
-* `Kinds.free_mass_ge`: **the cost of conditioning on the end point** is polynomial.  The paper
-  uses the local limit theorem; here the defects are symmetric and a word of duration `T` with a
-  given end is made of two halves, so Cauchy-Schwarz suffices.
-* `Kinds.variance_regular_le`: the variance under the true law of the words.
+* `Kinds.sum_cost1_le`: the mean of the exponential of the cost is bounded, and it is small on
+  the words whose longest fast beginning is long.
 
-The caller (P7) supplies the symmetry of the kinds of defects and the two bounds on `rho`.
+`Words/Typical.lean` uses these for estimate (9).
 -/
 
 @[expose] public section
