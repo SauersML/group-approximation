@@ -120,7 +120,6 @@ lemma pt_evenGrid {M : ℕ} (hM : 0 < M) {c : ℕ} (hc : c ≤ M) :
 /-! ### The bound in a cube -/
 
 attribute [local irreducible] OAI.Heisenberg.LayeredExchange.coinWiring
-  OAI.Heisenberg.Return.HasHit
 
 set_option maxHeartbeats 2000000 in
 /-- In every cube the line of the origin at time `0` misses the boundary with probability at most
@@ -424,12 +423,11 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
         unfold cell
         rw [ptG _ lt.le, ptG _ lt]
         have MR : (0 : ℝ) < M := by exact_mod_cast Mpos
-        rw [measureReal_def, unif_Ioc (by positivity)
+        rw [unif_Ioc (by positivity)
           (div_le_div_of_nonneg_right (by exact_mod_cast Nat.le_succ _) MR.le)
           (by rw [div_le_one MR]; exact_mod_cast lt)]
-        rw [ENNReal.toReal_ofReal]
-        · push_cast; ring
-        · rw [← sub_div]; push_cast; rw [add_sub_cancel_left]; positivity
+        push_cast
+        ring
       rw [len, Real.coe_toNNReal _ (by positivity), hx, hM]
       congr 2
       push_cast
@@ -451,8 +449,9 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
       rw [hcard, pow_one] at disc
       refine le_trans (le_of_eq ?_) disc
       rw [hY, sum_filter]
-      simp only [dens]
-      exact Finset.sum_congr (by ext; simp) (fun c _ => by congr)
+      refine Finset.sum_congr (by ext; simp) (fun c _ => ?_)
+      have e := dens c
+      split_ifs <;> first | rfl | (convert e.symm using 3) | contradiction
     -- a line that misses in the stirring misses in the layers
     have sub : {ω : Rings (k + 1) | Misses ω N (boundary (k + 1) N) (⟨0, h0⟩, 0)}
         ⊆ {ω | coins N G ω ∘ ι ∈ Y} ∪ Close (d := k + 1) N K := by
@@ -806,6 +805,8 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
         exact Equiv.symm_apply_apply _ _
       rw [l0, l1]
       exact Equiv.Perm.sameCycle_pow_right.2 (Equiv.Perm.SameCycle.refl _ _)
+    have : IsProbabilityMeasure (stirLaw (k + 1) β) := by
+      unfold stirLaw; infer_instance
     -- the probabilities
     have prob : (stirLaw (k + 1) β).real {ω | coins N G ω ∘ ι ∈ Y} ≤ p := by
       set Z := univ.filter (fun η : Fin (nSlots (d := k + 1) N G + 1) → Bool => η ∘ ι ∈ Y)
@@ -839,8 +840,6 @@ theorem cube_bound (d : ℕ) (hd : 3 ≤ d) : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ �
         _ = ∑ c ∈ Y, coinProb (fun _ => r K) c := by
             rw [show yw (d := k + 1) N G β ∘ ι = fun _ => r K from funext weights]
         _ ≤ p := discrete
-    have : IsProbabilityMeasure (stirLaw (k + 1) β) := by
-      unfold stirLaw; infer_instance
     calc (stirLaw (k + 1) β).real {ω | Misses ω N (boundary (k + 1) N) (⟨0, h0⟩, 0)}
         ≤ (stirLaw (k + 1) β).real
             ({ω | coins N G ω ∘ ι ∈ Y} ∪ Close (d := k + 1) N K) := measureReal_mono sub
