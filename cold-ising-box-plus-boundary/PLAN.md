@@ -28,5 +28,28 @@ gas (`Ising/Bubbles.lean`), the start from all plus (`Ising/PlusStartPower.lean`
    5g. The random word, lowest level (section 6, and section 5 of the dimension 3 page, and the
        SOS proof page).
 
+## Proposition 2 in dimension three (`DescentRelaxes 1`)
+Sections refer to `research/cold-ising-plus-boundary-mixes-fast-in-dimension-3-proof.md`.
+`[S]` is the proof for SOS surfaces that it uses. P1 and `descentRelaxes_of_step` are in
+`Mixing/FlatStages.lean`. P2 to P8 together are the Lean statement `StepRelaxes`; only that one is
+stated in Lean, since P3 to P8 need definitions (stepped interfaces) that do not exist yet.
+
+| name | content | state |
+|---|---|---|
+| P1 flat stages | stages `(p, 4L)`: flat boundary condition | **proved** |
+| P2 symmetry | `i > 2L` from `i <= 2L`: rotate, reflect the height, exchange spins | open |
+| P3 contours | relaxation of the contours given a stepped interface (section 2) | open |
+| P4 walls | walls and groups with one infinite wall (sections 4, 5) | open |
+| P5 law | law of a stepped interface by cluster expansion (sections 4, 5) | open |
+| P6 removal | remove a finite group by single flips, given the step (section 4) | open |
+| P7 word | the step group as a random word (section 5 and [S], sections 4 to 6) | open |
+| P8 moves | move the step, compare conditional means (section 6) | open |
+
+Reuse for P3 to P6: the flat versions are `Ising/ConditionalMeans.lean`, `Walls/`,
+`Ising/Groups*.lean`, `Ising/Removal.lean`, `Rearrange*.lean`, `Sweep*.lean`. They use the flat
+ground state `Frame.ground` throughout; they have to be restated for a boundary condition with a
+step, where one wall is infinite. No Lean text of [S] was found in this repository, so P7 has to be
+written from the start.
+
 ## Missing from Mathlib
 Cluster expansions, Dobrushin walls, weak Poincaré inequalities. The first and third exist here.

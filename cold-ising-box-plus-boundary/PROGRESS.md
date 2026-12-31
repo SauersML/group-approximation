@@ -16,22 +16,26 @@
 * `Mixing/Core.lean`: `CoreInputs n` gives `PaperInputs n`; `DescentRelaxes 1` gives
   `CoreInputs 1`.
 
+* `Mixing/Transport.lean`: a weak Poincare inequality under translation and under a change of
+  spins that are not next to the free sites.
+* `Mixing/FlatStages.lean`: the flat stages in `d = 3` (from `ColdIsing.Flat.t2`), and
+  `descentRelaxes_of_step : StepRelaxes -> DescentRelaxes 1`.
+
+Changes of the setup: the padding is now `K = C log_2 L` (before `C L`), as in the paper's proof for
+dimension three; the errors needed are now `L^(-2 (c1 + d + 1))`, so `err n L = L^(-(4 n + 14))`
+(`L^(-18)` for `d = 3`; the flat interface gives `L^(-60)`).
+
 ## Remaining
-No `sorry` anywhere. Open hypotheses (`Mixing/Core.lean`):
-1. Proposition 2 for the descent: `Relaxes b (L^(c₀ b)) (err n L) (desc L (C L) p i)`, `1 ≤ i ≤ 4L`
-   (`DescentRelaxes n`). The only one for `d = 3`. Needs PLAN.md 5d, 5f, 5g.
-2. For `d ≥ 4`: `Near` at the wrapped resets (`Wraps p' p`). Needs interface laws with a step in
-   the boundary condition (PLAN.md 5d, 5e); the flat localisation used for the other resets does
-   not apply, since both boundary conditions have steps.
+No `sorry` anywhere. Open hypotheses:
+1. `d = 3`: `StepRelaxes` only (`Mixing/FlatStages.lean`); see the table in PLAN.md (P2 to P8).
+2. `d >= 4`: all stages of the descent, and `Near` at the wrapped resets (`Wraps p' p`). The
+   padding `C log_2 L` is enough for the proved resets; whether the paper's proof for `d >= 4`,
+   which takes `C L`, works with it has not been checked.
 
-`err n L = L^(-(20 d + 20))` (`d = n + 2`) is the paper's `L^(-10 (c₁ + d))` with `c₁ = d + 2`.
-The proved resets have exponentially small errors. Check it against the bounds of Proposition 2.
-
-State: library build green (commit 00c9dc0914, CI run 52910395095; 68 files).
+State: library build green (commit 273c87aa6a, CI run 52911856018; 91 files).
 
 ## Next step
-5d: levels, walls and groups for the boundary conditions `bdry L p i`. For the levels of the lowest
-stages, `Ising/Groups*.lean` treats flat ground states only.
+P2 (small, self-contained), then P4: walls for a boundary condition with a step.
 
 No `comparator-*.json` or `formalization.yaml` yet: add them when the Challenge theorem is proved.
 Use `[library cold-ising-box-plus-boundary]` in commit messages.
