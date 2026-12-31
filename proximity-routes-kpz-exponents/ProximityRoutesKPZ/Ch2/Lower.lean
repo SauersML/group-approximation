@@ -236,16 +236,26 @@ lemma Dc_le_of_agree (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W 
 /-! ### The statement -/
 
 set_option maxHeartbeats 1600000 in
-/-- **Statement (2.2).** -/
-theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) (α : ℝ) (hα : 0 < α)
+/-- **Statement (2.2)**, keeping the cells of the shortest route. -/
+theorem exists_lower_paths (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) (α : ℝ) (hα : 0 < α)
     (hα3 : α ≤ 1 / 3) (μ : ℝ) (hμ : 1 ≤ μ) :
-    ∃ θ C B : ℝ, 0 < θ ∧ 1 ≤ C ∧ 1 ≤ B ∧ ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω)
-      [IsProbabilityMeasure P] (ω : Ω → Set ℂ), IsPoissonProcess P ω →
+    ∃ θ κ C B : ℝ, 0 < θ ∧ 0 < κ ∧ 1 ≤ C ∧ 1 ≤ B ∧ ∀ (Ω : Type u) [MeasurableSpace Ω]
+      (P : Measure Ω) [IsProbabilityMeasure P] (ω : Ω → Set ℂ), IsPoissonProcess P ω →
         ∀ L A : ℝ, Setting E μ P ω α L A → ∀ (x e : ℂ), ‖e‖ = 1 → ∀ (s : ℝ) (k : ℕ),
           1000000 ≤ s → Qs α L A s ≤ s / 1000000 → B * s ≤ L → 1 ≤ k →
-            ∫⁻ a, ENNReal.ofReal (exp (θ * max (k * s - cst E μ (ω a) x (x + e * ((k * s : ℝ) : ℂ)))
-                0 / Qs α L A s)) ∂P
-              ≤ ENNReal.ofReal (C ^ k) := by
+            ∃ Gv : Ω → ℝ≥0∞, AEMeasurable Gv P ∧ ∫⁻ a, Gv a ∂P ≤ ENNReal.ofReal (C ^ k) ∧
+              ∀ᵐ a ∂P, ∀ l : List ℂ, Connects E (ω a) (nearest (ω a) x)
+                  (nearest (ω a) (x + e * ((k * s : ℝ) : ℂ))) l →
+                pathLength l = Rate.T E (ω a) x (x + e * ((k * s : ℝ) : ℂ)) →
+                  ∃ j : ℕ → ℤ, j 0 = 0 ∧ j k = 0 ∧
+                    ENNReal.ofReal (exp (θ * (k * s - cst E μ (ω a) x (x + e * ((k * s : ℝ) : ℂ)))
+                        / Qs α L A s
+                        + κ * ∑ i ∈ Finset.range k, |((j (i + 1) - j i : ℤ) : ℝ)|)) ≤ Gv a ∧
+                    ((∀ u ∈ nearest (ω a) x, dist x u ≤ s / 4) →
+                      (∀ u ∈ nearest (ω a) (x + e * ((k * s : ℝ) : ℂ)),
+                        dist (x + e * ((k * s : ℝ) : ℂ)) u ≤ s / 4) →
+                      ∀ i, 1 ≤ i → i < k →
+                        CutVertex x e s (√(s * Qs α L A s)) l i (j i)) := by
   have hμ0 : 0 < μ := one_pos.trans_le hμ
   obtain ⟨C1, hC1, hfirst⟩ := exists_first_bound.{u} E hE α hα hα3 1 le_rfl
   obtain ⟨Ke, Be, ce, hKe, hBe, hce, hroad⟩ := exists_roadErr.{u}
@@ -292,15 +302,28 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     have : 0 ≤ N0 ^ 2 * 41 ^ 2 * (2 * exp ((μ + 4) ^ 2 / 4)) := by positivity
     have := exp_pos (3 : ℝ)
     linarith
-  set f : ℤ → ℝ := fun d => G ^ (1 / (2 * b) : ℝ) * exp (-(κ / (2 * b)) * |(d : ℝ)|) with hf
-  have hf0 : ∀ d, 0 ≤ f d := fun d => by positivity
-  have hfs : Summable f := (summable_exp_abs (show 0 < κ / (2 * b) by positivity)).mul_left _
+  set κ' : ℝ := κ / (4 * b) with hκ'
+  have hκ'0 : 0 < κ' := by positivity
+  set f0 : ℤ → ℝ := fun d => G ^ (1 / (2 * b) : ℝ) * exp (-(κ / (2 * b)) * |(d : ℝ)|) with hf0d
+  have hf00 : ∀ d, 0 ≤ f0 d := fun d => by positivity
+  set f : ℤ → ℝ := fun d => f0 d * exp (κ' * |(d : ℝ)|) with hf
+  have hf0 : ∀ d, 0 ≤ f d := fun d => mul_nonneg (hf00 d) (exp_pos _).le
+  have hfs : Summable f := by
+    have e : f = fun d : ℤ => G ^ (1 / (2 * b) : ℝ) * exp (-κ' * |(d : ℝ)|) := by
+      funext d
+      simp only [hf, hf0d, hκ']
+      rw [mul_assoc, ← exp_add]
+      congr 2
+      field_simp
+      ring
+    rw [e]
+    exact (summable_exp_abs hκ'0).mul_left _
   set Sf : ℝ := ∑' d, f d with hSf
   have hSf0 : 0 ≤ Sf := tsum_nonneg hf0
   set B : ℝ := 4 * (1 + 4 * μ) with hB
   have hB1 : 1 ≤ B := by rw [hB]; linarith
-  clear_value B0 c3 F Cs R b θ lam κ N0 G f Sf B
-  refine ⟨θ, 1 + 2 * Sf, B, hθ0, by linarith, hB1,
+  clear_value B0 c3 F Cs R b θ lam κ N0 G κ' f0 Sf B
+  refine ⟨θ, κ', 1 + 2 * Sf, B, hθ0, hκ'0, by linarith, hB1,
     fun Ω _ P _ ω hω L A hS x e he s k hs hQs hsL hk => ?_⟩
   have hL0 : 0 < L := one_pos.trans_le hS.one_le
   have hA0 : 0 < A := (rpow_pos_of_pos hL0 _).trans_le hS.rpow_le
@@ -948,7 +971,7 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   have hPm : ∀ d, Measurable (Pd d) := fun d =>
     Finset.measurable_prod _ fun i _ => (hFm _ _ _).comp (Law.measurable_conf hω)
   have term : ∀ d : Fin k → ℤ, ∫⁻ a, Pd d a * ENNReal.ofReal (H a) ∂P
-      ≤ (∏ i, ENNReal.ofReal (f (d i))) * ENNReal.ofReal 2 := by
+      ≤ (∏ i, ENNReal.ofReal (f0 (d i))) * ENNReal.ofReal 2 := by
     intro d
     have hJ : ∀ i, Jd d (i + 1) - Jd d i = dz d i := fun i => by
       simp only [hJd, Finset.sum_range_succ, add_sub_cancel_left]
@@ -999,7 +1022,7 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
         have := exp_pos (-κ * |(d i : ℝ)|)
         positivity)]
       congr 1
-      simp only [hf]
+      simp only [hf0d]
       rw [mul_rpow (by positivity) (exp_pos _).le, ← exp_mul]
       have e2 : (1 / b : ℝ) * (1 / 2) = 1 / (2 * b) := by ring
       rw [e2]
@@ -1009,27 +1032,59 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       have := ENNReal.rpow_le_rpow_of_exponent_le (x := ENNReal.ofReal 2) (y := 1 / 2) (z := 1)
         (ENNReal.one_le_ofReal.2 one_le_two) (by norm_num)
       rwa [ENNReal.rpow_one] at this
-  have key : ∀ᵐ a ∂P, ENNReal.ofReal (exp (θ * max (k * s
-        - cst E μ (ω a) x (x + e * ((k * s : ℝ) : ℂ))) 0 / Q))
-      ≤ 1 + ∑' d : Fin k → ℤ, Pd d a * ENNReal.ofReal (H a) := by
-    have ey : cen x e s W k 0 = x + e * ((k * s : ℝ) : ℂ) := by
-      unfold cen
-      congr 2
-      apply Complex.ext <;> simp
-    filter_upwards [hω.ae_exists_shortest hE, hω.ae_nearest, hD0n, hD1n] with a ha hn h0 h1
-    rw [← ey]
+  have ey : cen x e s W k 0 = x + e * ((k * s : ℝ) : ℂ) := by
+    unfold cen
+    congr 2
+    apply Complex.ext <;> simp
+  set wt : (Fin k → ℤ) → ℝ := fun d => exp (κ' * ∑ i, |(d i : ℝ)|) with hwt
+  set Gv : Ω → ℝ≥0∞ := fun a =>
+    ∑' d : Fin k → ℤ, ENNReal.ofReal (wt d) * (Pd d a * ENNReal.ofReal (H a)) with hGv
+  have hm : ∀ d, AEMeasurable (fun a => Pd d a * ENNReal.ofReal (H a)) P := fun d =>
+    (hPm d).aemeasurable.mul hHm
+  have hm' : ∀ d, AEMeasurable
+      (fun a => ENNReal.ofReal (wt d) * (Pd d a * ENNReal.ofReal (H a))) P := fun d =>
+    (hm d).const_mul _
+  refine ⟨Gv, AEMeasurable.ennreal_tsum hm', ?_, ?_⟩
+  swap
+  · filter_upwards [hω.ae_nearest, hD0n, hD1n] with a hn h0 h1 l hl hlen
+    rw [← ey] at hl hlen h1 ⊢
     set y : ℂ := cen x e s W k 0 with hy
-    have := ha ∅ finite_empty (nearest (ω a) x) (nearest (ω a) y) (hn x).2
-      (fun w hw => Or.inl hw.1) (fun w hw => Or.inl hw.1) (hn x).1 (hn y).1
-    rw [union_empty] at this
-    obtain ⟨l, hl, hlen⟩ := this
-    rcases le_total (k * s - cst E μ (ω a) x y) 0 with hle | hle
-    · rw [max_eq_right hle, mul_zero, zero_div, exp_zero, ENNReal.ofReal_one]
-      exact le_self_add
-    refine le_trans ?_ le_add_self
-    rw [max_eq_left hle]
-    obtain ⟨j, j0, _, hj⟩ := decompose (W := W) (μ := μ) (B := B0) (k := k) (n := n) hE he hs0 hW0
-      hμ hB01 hk hl h0 h1
+    set d0 : ℝ := if ∀ u ∈ nearest (ω a) x, dist x u ≤ s / 4 then min (D0 a) (s / 4) else D0 a
+      with hd0
+    set d1 : ℝ := if ∀ u ∈ nearest (ω a) y, dist y u ≤ s / 4 then min (D1 a) (s / 4) else D1 a
+      with hd1
+    have h0' : ∀ u ∈ nearest (ω a) x, dist x u ≤ d0 := by
+      intro u hu
+      rw [hd0]
+      split
+      · rename_i h
+        exact le_min (h0 u hu) (h u hu)
+      · exact h0 u hu
+    have h1' : ∀ u ∈ nearest (ω a) y, dist y u ≤ d1 := by
+      intro u hu
+      rw [hd1]
+      split
+      · rename_i h
+        exact le_min (h1 u hu) (h u hu)
+      · exact h1 u hu
+    have d0D : d0 ≤ D0 a := by
+      rw [hd0]; split
+      exacts [min_le_left _ _, le_rfl]
+    have d1D : d1 ≤ D1 a := by
+      rw [hd1]; split
+      exacts [min_le_left _ _, le_rfl]
+    obtain ⟨j, j0, jk, hj, hcut⟩ := decompose_cuts (W := W) (μ := μ) (B := B0) (k := k) (n := n)
+      hE he hs0 hW0 hμ hB01 hk hl h0' h1'
+    refine ⟨j, j0, jk, ?_, fun g0 g1 i hi1 hik => ?_⟩
+    swap
+    · have e0 : d0 < s / 2 := by
+        rw [hd0, if_pos g0]
+        exact (min_le_right _ _).trans_lt (by linarith)
+      have e1 : d1 < s / 2 := by
+        rw [hd1, if_pos g1]
+        exact (min_le_right _ _).trans_lt (by linarith)
+      have := hcut e0 e1 i hi1 hik
+      rwa [hW] at this
     set d : Fin k → ℤ := fun m => j (m.1 + 1) - j m.1 with hd
     have hJj : ∀ i ≤ k, Jd d i = j i := by
       intro i hi
@@ -1038,6 +1093,8 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
         have hmk : m < k := (Finset.mem_range.1 hm).trans_le hi
         simp only [hdz, dif_pos hmk, hd]
       rw [e1, Finset.sum_range_sub j, j0, sub_zero]
+    have esum : ∑ i ∈ Finset.range k, |((j (i + 1) - j i : ℤ) : ℝ)| = ∑ i, |(d i : ℝ)| :=
+      (Fin.sum_univ_eq_sum_range (fun i => |((j (i + 1) - j i : ℤ) : ℝ)|) k).symm
     refine le_trans ?_ (ENNReal.le_tsum d)
     have eP : Pd d a = ENNReal.ofReal (exp (∑ i ∈ Finset.range k,
         θ * X i (j i) (j (i + 1)) (ω a) / Q)) := by
@@ -1046,49 +1103,90 @@ theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       have hik := Finset.mem_range.1 hi
       rw [hJj i hik.le, hJj (i + 1) hik]
       try simp only [hFn]
-    rw [eP, ← ENNReal.ofReal_mul (exp_pos _).le]
+    rw [eP, ← ENNReal.ofReal_mul (exp_pos _).le, ← ENNReal.ofReal_mul (exp_pos _).le]
     refine ENNReal.ofReal_le_ofReal ?_
     try simp only [hH]
-    rw [← exp_add, ← Finset.sum_div, ← Finset.mul_sum, ← add_div]
-    refine exp_le_exp.2 (div_le_div_of_nonneg_right ?_ hQ0.le)
+    try simp only [hwt]
+    rw [← exp_add, ← exp_add, esum, add_comm]
+    refine exp_le_exp.2 (add_le_add le_rfl ?_)
+    rw [← Finset.sum_div, ← Finset.mul_sum, ← add_div]
+    refine div_le_div_of_nonneg_right ?_ hQ0.le
     rw [mul_assoc θ, ← mul_add]
     refine mul_le_mul_of_nonneg_left ?_ hθ0.le
     have : cst E μ (ω a) x y = pathLength l / μ := by rw [hlen]; rfl
     rw [this]
+    have h5 := mul_le_mul_of_nonneg_left (add_le_add d0D d1D)
+      (show (0 : ℝ) ≤ 9 * B0 + 1 by positivity)
     simp only [hX]
-    exact hj
-  refine (lintegral_mono_ae key).trans ?_
-  have hm : ∀ d, AEMeasurable (fun a => Pd d a * ENNReal.ofReal (H a)) P := fun d =>
-    (hPm d).aemeasurable.mul hHm
-  rw [lintegral_add_left measurable_const, lintegral_const, measure_univ, mul_one,
-    lintegral_tsum hm]
-  refine (add_le_add le_rfl (ENNReal.tsum_le_tsum term)).trans ?_
+    linarith
+  have term' : ∀ d : Fin k → ℤ,
+      ∫⁻ a, ENNReal.ofReal (wt d) * (Pd d a * ENNReal.ofReal (H a)) ∂P
+        ≤ (∏ i, ENNReal.ofReal (f (d i))) * ENNReal.ofReal 2 := by
+    intro d
+    rw [lintegral_const_mul'' _ (hm d)]
+    refine (mul_le_mul' le_rfl (term d)).trans_eq ?_
+    have e : ENNReal.ofReal (wt d) = ∏ i, ENNReal.ofReal (exp (κ' * |(d i : ℝ)|)) := by
+      simp only [hwt]
+      rw [Finset.mul_sum, exp_sum, ENNReal.ofReal_prod_of_nonneg fun _ _ => (exp_pos _).le]
+    rw [e, ← mul_assoc, ← Finset.prod_mul_distrib]
+    congr 1
+    refine Finset.prod_congr rfl fun i _ => ?_
+    rw [← ENNReal.ofReal_mul (exp_pos _).le, mul_comm]
+  simp only [hGv]
+  rw [lintegral_tsum hm']
+  refine (ENNReal.tsum_le_tsum term').trans ?_
   have esum : ∑' d : Fin k → ℤ, (∏ i, ENNReal.ofReal (f (d i))) * ENNReal.ofReal 2
       = ENNReal.ofReal (Sf ^ k * 2) := by
     rw [ENNReal.tsum_mul_right, tsum_pi_prod (fun m => ENNReal.ofReal (f m)),
       ← ENNReal.ofReal_tsum_of_nonneg hf0 hfs, ← hSf, ← ENNReal.ofReal_pow hSf0,
       ← ENNReal.ofReal_mul (pow_nonneg hSf0 _)]
-  rw [esum, ← ENNReal.ofReal_one, ← ENNReal.ofReal_add zero_le_one (by positivity)]
+  rw [esum]
   refine ENNReal.ofReal_le_ofReal ?_
-  have h1 : 1 + (2 * Sf) ^ k ≤ (1 + 2 * Sf) ^ k := by
-    have ind : ∀ m : ℕ, 1 + (2 * Sf) ^ (m + 1) ≤ (1 + 2 * Sf) ^ (m + 1) := by
-      intro m
-      induction m with
-      | zero => simp
-      | succ m ih =>
-        have h2 := mul_le_mul_of_nonneg_right ih (show 0 ≤ 1 + 2 * Sf by positivity)
-        rw [← pow_succ] at h2
-        refine le_trans ?_ h2
-        have h3 : 0 ≤ (2 * Sf) ^ (m + 1) := by positivity
-        have e1 : (1 + (2 * Sf) ^ (m + 1)) * (1 + 2 * Sf)
-            = 1 + (2 * Sf) ^ (m + 1 + 1) + (2 * Sf + (2 * Sf) ^ (m + 1)) := by ring
-        linarith
-    obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
-    exact ind m
   have h4 : Sf ^ k * 2 ≤ (2 * Sf) ^ k := by
     rw [mul_pow, mul_comm]
     refine mul_le_mul_of_nonneg_right ?_ (pow_nonneg hSf0 _)
     exact le_self_pow₀ one_le_two (by omega)
+  exact h4.trans (pow_le_pow_left₀ (by positivity) (by linarith) k)
+
+/-- **Statement (2.2).** -/
+theorem exists_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) (α : ℝ) (hα : 0 < α)
+    (hα3 : α ≤ 1 / 3) (μ : ℝ) (hμ : 1 ≤ μ) :
+    ∃ θ C B : ℝ, 0 < θ ∧ 1 ≤ C ∧ 1 ≤ B ∧ ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω)
+      [IsProbabilityMeasure P] (ω : Ω → Set ℂ), IsPoissonProcess P ω →
+        ∀ L A : ℝ, Setting E μ P ω α L A → ∀ (x e : ℂ), ‖e‖ = 1 → ∀ (s : ℝ) (k : ℕ),
+          1000000 ≤ s → Qs α L A s ≤ s / 1000000 → B * s ≤ L → 1 ≤ k →
+            ∫⁻ a, ENNReal.ofReal (exp (θ * max (k * s - cst E μ (ω a) x (x + e * ((k * s : ℝ) : ℂ)))
+                0 / Qs α L A s)) ∂P
+              ≤ ENNReal.ofReal (C ^ k) := by
+  obtain ⟨θ, κ, C, B, hθ, hκ, hC, hB, h⟩ := exists_lower_paths.{u} E hE α hα hα3 μ hμ
+  refine ⟨θ, 2 * C, B, hθ, by linarith, hB,
+    fun Ω _ P _ ω hω L A hS x e he s k hs hQs hsL hk => ?_⟩
+  obtain ⟨Gv, hGm, hGi, hG⟩ := h Ω P ω hω L A hS x e he s k hs hQs hsL hk
+  have key : ∀ᵐ a ∂P, ENNReal.ofReal (exp (θ * max (k * s
+        - cst E μ (ω a) x (x + e * ((k * s : ℝ) : ℂ))) 0 / Qs α L A s)) ≤ 1 + Gv a := by
+    filter_upwards [hω.ae_exists_shortest hE, hω.ae_nearest, hG] with a ha hn hg
+    set y : ℂ := x + e * ((k * s : ℝ) : ℂ) with hy
+    have := ha ∅ finite_empty (nearest (ω a) x) (nearest (ω a) y) (hn x).2
+      (fun w hw => Or.inl hw.1) (fun w hw => Or.inl hw.1) (hn x).1 (hn y).1
+    rw [union_empty] at this
+    obtain ⟨l, hl, hlen⟩ := this
+    rcases le_total (k * s - cst E μ (ω a) x y) 0 with hle | hle
+    · rw [max_eq_right hle, mul_zero, zero_div, exp_zero, ENNReal.ofReal_one]
+      exact le_self_add
+    rw [max_eq_left hle]
+    obtain ⟨j, -, -, hj, -⟩ := hg l hl hlen
+    refine le_trans (ENNReal.ofReal_le_ofReal (exp_le_exp.2 ?_)) (hj.trans le_add_self)
+    exact le_add_of_nonneg_right (mul_nonneg hκ.le (Finset.sum_nonneg fun _ _ => abs_nonneg _))
+  refine (lintegral_mono_ae key).trans ?_
+  rw [lintegral_add_left measurable_const, lintegral_const, measure_univ, mul_one]
+  refine (add_le_add le_rfl hGi).trans ?_
+  have hC0 : 0 ≤ C := zero_le_one.trans hC
+  rw [← ENNReal.ofReal_one, ← ENNReal.ofReal_add zero_le_one (pow_nonneg hC0 _)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have h1 : 1 ≤ C ^ k := one_le_pow₀ hC
+  have h2 : (2 : ℝ) ≤ 2 ^ k := le_self_pow₀ one_le_two (by omega)
+  have h3 := mul_le_mul_of_nonneg_right h2 (pow_nonneg hC0 k)
+  rw [mul_pow]
   linarith
 
 end Ch2

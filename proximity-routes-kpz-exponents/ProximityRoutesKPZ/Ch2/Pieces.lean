@@ -362,10 +362,17 @@ lemma mem_Ends (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W : ℝ}
   exact ⟨⟨hu, Or.inl ⟨c, hcG, v, hv, huv, n1⟩⟩,
     ⟨hv, Or.inl ⟨c, hcG, u, hu, Rate.adj_symm hE huv, n2⟩⟩⟩
 
+/-- A vertex of the route just after its first crossing of the cut `i`, near the height `j W`. -/
+def CutVertex (x e : ℂ) (a W : ℝ) (l : List ℂ) (i : ℕ) (j : ℤ) : Prop :=
+  ∃ q, q + 1 < l.length ∧ (∀ q' ≤ q, ((starRingEnd ℂ) e * (l.getD q' 0 - x)).re < i * a) ∧
+    (i : ℝ) * a ≤ ((starRingEnd ℂ) e * (l.getD (q + 1) 0 - x)).re ∧
+    |((starRingEnd ℂ) e * (l.getD (q + 1) 0 - x)).im|
+      ≤ (|(j : ℝ)| + 1 / 2) * W + dist (l.getD q 0) (l.getD (q + 1) 0)
+
 set_option maxHeartbeats 1600000 in
 /-- **A route from `x` to `x + k a e` gives cells on the cuts** with
 `k a - cost ≤ ∑ Xp + (error at the ends)`. -/
-lemma decompose (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W μ B : ℝ} (ha : 0 < a)
+lemma decompose_cuts (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W μ B : ℝ} (ha : 0 < a)
     (hW : 0 < W) (hμ : 1 ≤ μ) (hB : 1 ≤ B) {k n : ℕ} (hk : 1 ≤ k) {l : List ℂ}
     (hl : Connects E V (nearest V x) (nearest V (cen x e a W k 0)) l) {d0 d1 : ℝ}
     (h0 : ∀ u ∈ nearest V x, dist x u ≤ d0)
@@ -373,7 +380,8 @@ lemma decompose (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W μ B 
     ∃ j : ℕ → ℤ, j 0 = 0 ∧ j k = 0 ∧
       (k : ℝ) * a - pathLength l / μ
         ≤ (∑ i ∈ Finset.range k, Xp E V x e a W μ B k n i (j i) (j (i + 1)))
-          + (9 * B + 1) * (d0 + d1) := by
+          + (9 * B + 1) * (d0 + d1) ∧
+      (d0 < a / 2 → d1 < a / 2 → ∀ i, 1 ≤ i → i < k → CutVertex x e a W l i (j i)) := by
   classical
   have hμ0 : 0 < μ := one_pos.trans_le hμ
   have hB0 : 0 ≤ B := zero_le_one.trans hB
@@ -682,12 +690,14 @@ lemma decompose (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W μ B 
   have finish : ∀ j : ℕ → ℤ, j 0 = 0 → j k = 0 → ∀ err : ℝ, err ≤ (9 * B + 1) * (d0 + d1) →
       (k : ℝ) * a ≤ (∑ i ∈ Finset.range k, Xp E V x e a W μ B k n i (j i) (j (i + 1)))
         + S m / μ + err →
+      (d0 < a / 2 → d1 < a / 2 → ∀ i, 1 ≤ i → i < k → CutVertex x e a W l i (j i)) →
       ∃ j : ℕ → ℤ, j 0 = 0 ∧ j k = 0 ∧
         (k : ℝ) * a - pathLength l / μ
           ≤ (∑ i ∈ Finset.range k, Xp E V x e a W μ B k n i (j i) (j (i + 1)))
-            + (9 * B + 1) * (d0 + d1) := by
-    intro j j0 jk err herr h
-    refine ⟨j, j0, jk, ?_⟩
+            + (9 * B + 1) * (d0 + d1) ∧
+          (d0 < a / 2 → d1 < a / 2 → ∀ i, 1 ≤ i → i < k → CutVertex x e a W l i (j i)) := by
+    intro j j0 jk err herr h hcut
+    refine ⟨j, j0, jk, ?_, hcut⟩
     rw [hlen]
     linarith
   have h9 : 0 ≤ (9 * B + 1) * (d0 + d1) := by positivity
@@ -792,7 +802,25 @@ lemma decompose (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W μ B 
             unfold far
             rw [ji, ji', zero_sub, Int.cast_neg, abs_neg]
             linarith
-    refine finish j (by simp [hj]) (by simp [hj]) 0 h9 ?_
+    have cuts : ∀ i, 1 ≤ i → i < k → CutVertex x e a W l i (j i) := by
+      intro i hi1 hik
+      have c := hcr i hi1 hik
+      have ji : j i = J i := by simp [hj, hi1, hik]
+      have hpm := hp i c.2.2.1 c.2.2.2
+      refine ⟨p i, by omega, hbef i c.2.2.1 c.2.2.2, hpge i c.2.2.1 c.2.2.2, ?_⟩
+      change |g (v (p i + 1))| ≤ (|(j i : ℝ)| + 1 / 2) * W + δ (p i)
+      rw [ji]
+      have h1 : |g (Pt i)| ≤ |(J i : ℝ)| * W + W / 2 := by
+        have h2 := abs_sub_abs_le_abs_sub (g (Pt i)) ((J i : ℝ) * W)
+        rw [abs_mul, abs_of_pos hW] at h2
+        linarith [JW i]
+      have h3 : dist (Pt i) (v (p i + 1)) ≤ δ (p i) := by
+        rw [(hPd i c).2]
+        exact mul_le_of_le_one_left (hδ0 _) (by linarith [ht0 i c.2.2.1 c.2.2.2])
+      have h4 := abs_sub_abs_le_abs_sub (g (v (p i + 1))) (g (Pt i))
+      have h5 := (hgd (v (p i + 1)) (Pt i)).trans ((dist_comm _ _).le.trans h3)
+      linarith
+    refine finish j (by simp [hj]) (by simp [hj]) 0 h9 ?_ (fun _ _ => cuts)
     have hsum := Finset.sum_le_sum piece
     rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
       ← Finset.sum_div, Finset.sum_range_sub U] at hsum
@@ -833,7 +861,7 @@ lemma decompose (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W μ B 
           exact_mod_cast lt_of_mul_lt_mul_right this ha.le
       refine finish (fun _ => 0) rfl rfl (9 * B * (d0 + d1)) (by
         have : 0 ≤ d0 + d1 := add_nonneg hd00 hd11
-        linarith) ?_
+        linarith) ?_ (fun h1 h2 => absurd ⟨h1, h2⟩ hgood)
       have piece : ∀ i ∈ Finset.range k, a ≤ Xp E V x e a W μ B k n i 0 0 + B * a := by
         intro i _
         have h2 := Xp_ge (E := E) (V := V) (x := x) (e := e) (a := a) (W := W) (μ := μ) (B := B)
@@ -1030,11 +1058,26 @@ lemma decompose (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W μ B 
     have jk : j k = 0 := by
       simp only [hj, if_neg (show ¬ k < i1 by omega), if_neg (lt_irrefl k)]
     refine finish j j0 jk (9 * B * (d0 + d1) + (d0 + d1) / μ) ?_ ?_
+      (fun h1 h2 => absurd ⟨h1, h2⟩ hgood)
     · have h3 : (d0 + d1) / μ ≤ d0 + d1 := div_le_self (add_nonneg hd00 hd11) hμ
       linarith
     have e2 : (T i1 + d0 + (S m - T i2 + d1)) / μ
         = S m / μ - (T i2 - T i1) / μ + (d0 + d1) / μ := by ring
     linarith
+
+/-- `decompose_cuts` without the vertices. -/
+lemma decompose (hE : IsNetworkRule E) {x e : ℂ} (he : ‖e‖ = 1) {a W μ B : ℝ} (ha : 0 < a)
+    (hW : 0 < W) (hμ : 1 ≤ μ) (hB : 1 ≤ B) {k n : ℕ} (hk : 1 ≤ k) {l : List ℂ}
+    (hl : Connects E V (nearest V x) (nearest V (cen x e a W k 0)) l) {d0 d1 : ℝ}
+    (h0 : ∀ u ∈ nearest V x, dist x u ≤ d0)
+    (h1 : ∀ u ∈ nearest V (cen x e a W k 0), dist (cen x e a W k 0) u ≤ d1) :
+    ∃ j : ℕ → ℤ, j 0 = 0 ∧ j k = 0 ∧
+      (k : ℝ) * a - pathLength l / μ
+        ≤ (∑ i ∈ Finset.range k, Xp E V x e a W μ B k n i (j i) (j (i + 1)))
+          + (9 * B + 1) * (d0 + d1) := by
+  obtain ⟨j, j0, jk, h, -⟩ :=
+    decompose_cuts (n := n) (W := W) hE he ha hW hμ hB hk hl h0 h1
+  exact ⟨j, j0, jk, h⟩
 
 end Ch2
 end ProximityRoutesKPZ
