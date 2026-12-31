@@ -1,0 +1,14 @@
+{
+  "challenge_module": "RandomStirring.Challenge",
+  "solution_module": "RandomStirring.Solution",
+  "theorem_names": [
+    "RandomStirring.first_returns_negatively_dependent",
+    "RandomStirring.pin_test",
+    "RandomStirring.infinite_cycles"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

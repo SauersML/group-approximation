@@ -1,6 +1,10 @@
 # Progress
 
-* Definitions and statements: `Defs.lean`, `Challenge.lean`.
-* `NegDep.lean`, `Yard.lean`, theorem 1 in `Solution.lean` (first CI run pending).
-* Next: `Clocks.lean`, `PinTest.lean` (theorem 2), then `Induction.lean`, `Lattice.lean`,
-  `ZeroOne.lean` (theorem 3).
+All three compared theorems are proved (`Solution.lean`), with no `sorry` outside `Challenge.lean`.
+`infinite_cycles` is conditional on `ReturnEstimate` (defined in `Defs.lean`).
+
+Files: `NegDep`, `Yard` (theorem 1); `Clocks`, `PinTest` (theorem 2); `Induction`, `Lattice`,
+`ZeroOne`, `Main` (theorem 3).
+
+Remaining for an unconditional theorem: prove `ReturnEstimate`. See PLAN.md, "Removing the
+hypothesis": port the public Apache-2.0 Lean proof of the OpenAI preprint and change the weight.

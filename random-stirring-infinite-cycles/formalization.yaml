@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Random stirring on Z^d, d >= 3, has infinite cycles at large times, conditional on a return estimate
+  description: >-
+    Neighbouring particles on the grid Z^d change places at the rings of independent clocks. The
+    question, printed as a conjecture of B. Toth by Elboim and Sly and asked for Z^d by O. Angel, is
+    whether the permutation at a large time has an infinite cycle when d >= 3. It was known for d >= 5.
+    The third theorem answers it for every d >= 3 CONDITIONALLY on a return estimate, which is Sections
+    4 to 7 of the OpenAI preprint on the quantum Heisenberg ferromagnet (2026) taken at cycle weight
+    one; that estimate is not proved in Lean here and is not printed in the preprint in this form. Two
+    theorems are unconditional: an inequality for first returns of products of independent random
+    swaps, and the pin test that follows from it. AI agents, directed by Sauers, wrote the argument,
+    the Lean proof and all text, this abstract included. No human expert has reviewed this work. We
+    make no claim of priority.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.PR, math-ph]
+  msc2020: ["60K35", "60J27", "82B10"]
+
+sources:
+  - title: Random stirring has infinite cycles from three dimensions on
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          wrote the written proof, the Lean proof, the metadata and all text, under the author's
+          direction
+    note: >-
+      In the public repository SauersML/group-approximation, pages
+      research/random-stirring-has-infinite-cycles-from-dimension-three.md and
+      research/random-stirring-infinite-cycles-proof.md, and papers/random-stirring/.
+
+  - title: Spontaneous magnetization in the quantum Heisenberg ferromagnet
+    authors: [OpenAI]
+    year: 2026
+    type: paper
+    id: https://github.com/openai/math/tree/main/preprints/Spontaneous-magnetization-in-the-quantum-Heisenberg-ferromagnet-September-24-2026
+    location: "Sections 2 to 7"
+    relationship: background
+    note: >-
+      The method, and the source of the hypothesis ReturnEstimate (there for cycle weight two).
+
+  - title: "Infinite cycles in the interchange process in five dimensions"
+    authors: [Dor Elboim, Allan Sly]
+    year: 2022
+    type: paper
+    id: https://arxiv.org/abs/2211.17023
+    relationship: background
+    note: "The case d >= 5, and the statement of the conjecture."
+
+  - title: "Random infinite permutations and the cyclic time random walk"
+    authors: [Omer Angel]
+    year: 2003
+    type: paper
+    relationship: background
+    note: "Conjecture 9 and Problem 11."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    RandomStirring/Challenge.lean states three theorems. first_returns_negatively_dependent and
+    pin_test are unconditional. infinite_cycles takes the Prop ReturnEstimate as a hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: RandomStirring.first_returns_negatively_dependent
+      file: RandomStirring/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-random-stirring-infinite-cycles.json
+    - declaration: RandomStirring.pin_test
+      file: RandomStirring/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-random-stirring-infinite-cycles.json
+    - declaration: RandomStirring.infinite_cycles
+      file: RandomStirring/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-random-stirring-infinite-cycles.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents wrote the argument, the Lean development, the metadata and all text. The author directed
+    the work. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The main theorem is conditional on ReturnEstimate, see above. ReturnEstimate assumes only that the
+    return probability is at most p (the written proof asserts o(p)), for cubes centred at the origin.
+    Times are divided by the period. The inequality for first returns is not stated for limits in law.
+    In the written proof it is proved with relative entropy; the Lean proof uses the same idea through
+    the inequality log x <= x - 1.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The written proof was read by several AI agents. No human expert has reviewed this work.
+
+alignment:
+  namespace: RandomStirring
+  statements:
+    - source: "research/first-returns-of-random-swaps-are-negatively-dependent.md"
+      lean: RandomStirring.first_returns_negatively_dependent
+      module: RandomStirring.Challenge
+      status: "proved"
+    - source: "papers/random-stirring, Proposition (pin test)"
+      lean: RandomStirring.pin_test
+      module: RandomStirring.Challenge
+      status: "proved"
+    - source: "papers/random-stirring, Theorem 1"
+      lean: RandomStirring.infinite_cycles
+      module: RandomStirring.Challenge
+      status: "proved"
+      note: "Conditional on ReturnEstimate."
+
+acknowledgements: >-
+  The question goes back to Balint Toth and Omer Angel. The method of the conditional theorem is that of
+  the OpenAI preprint cited above. Built on Lean 4 and Mathlib, with the work of all their
+  contributors. We claim no approval by anybody cited here.
