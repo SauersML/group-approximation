@@ -51,7 +51,7 @@ noncomputable def price (μ K : ℝ) (b : Bool) (u v : ℂ) : ℝ :=
 
 /-- The vertices `z` form a walk from `x` to an end related to `y`, of price at most `s`, whose
 edge steps lie on the edges with the ends given by `σ` and `w`. -/
-structure Cond (n μ K s : ℝ) (R : Set (ℂ × ℂ)) {k m : ℕ} (σ : Fin k → Option (Fin m × Fin m))
+structure Cond (n μ K s : ℝ) (T R : Set (ℂ × ℂ)) {k m : ℕ} (σ : Fin k → Option (Fin m × Fin m))
     (x y : ℂ) (w : Fin m → ℂ) (z : Fin (k + 1) → ℂ) : Prop where
   first : z 0 = x
   last : (y, z (Fin.last k)) ∈ R
@@ -61,15 +61,16 @@ structure Cond (n μ K s : ℝ) (R : Set (ℂ × ℂ)) {k m : ℕ} (σ : Fin k �
   face : ∀ i, σ i = none → (z i.castSucc).re = (z i.succ).re ∧
     ((z i.castSucc).re = 0 ∨ (z i.castSucc).re = n)
   cheap : ∑ i, price μ K (σ i).isSome (z i.castSucc) (z i.succ) ≤ s
+  keep : ∀ i : Fin k, (z i.castSucc, z i.succ) ∈ T
 
 lemma mem_segment_iff_dist (a b c : ℂ) :
     c ∈ segment ℝ a b ↔ dist a c + dist c b = dist a b := by
   rw [mem_segment_iff_wbtw, dist_add_dist_eq_iff]
 
-lemma isClosed_cond (n μ K s : ℝ) {R : Set (ℂ × ℂ)} (hR : IsClosed R) {k m : ℕ}
+lemma isClosed_cond (n μ K s : ℝ) {T R : Set (ℂ × ℂ)} (hT : IsClosed T) (hR : IsClosed R) {k m : ℕ}
     (σ : Fin k → Option (Fin m × Fin m)) :
     IsClosed {p : (ℂ × ℂ × (Fin m → ℂ)) × (Fin (k + 1) → ℂ) |
-      Cond n μ K s R σ p.1.1 p.1.2.1 p.1.2.2 p.2} := by
+      Cond n μ K s T R σ p.1.1 p.1.2.1 p.1.2.2 p.2} := by
   have z : ∀ i : Fin (k + 1),
       Continuous fun p : (ℂ × ℂ × (Fin m → ℂ)) × (Fin (k + 1) → ℂ) => p.2 i :=
     fun i => (continuous_apply i).comp continuous_snd
@@ -81,7 +82,7 @@ lemma isClosed_cond (n μ K s : ℝ) {R : Set (ℂ × ℂ)} (hR : IsClosed R) {k
       Continuous fun p : (ℂ × ℂ × (Fin m → ℂ)) × (Fin (k + 1) → ℂ) => (p.2 i).re :=
     fun i => Complex.continuous_re.comp (z i)
   have e : {p : (ℂ × ℂ × (Fin m → ℂ)) × (Fin (k + 1) → ℂ) |
-        Cond n μ K s R σ p.1.1 p.1.2.1 p.1.2.2 p.2}
+        Cond n μ K s T R σ p.1.1 p.1.2.1 p.1.2.2 p.2}
       = {p | p.2 0 = p.1.1} ∩ {p | (p.1.2.1, p.2 (Fin.last k)) ∈ R} ∩
         (⋂ i, {p | 0 ≤ (p.2 i).re ∧ (p.2 i).re ≤ n}) ∩
         (⋂ i, ⋂ e, ⋂ _ : σ i = some e,
@@ -89,16 +90,18 @@ lemma isClosed_cond (n μ K s : ℝ) {R : Set (ℂ × ℂ)} (hR : IsClosed R) {k
             p.2 i.succ ∈ segment ℝ (p.1.2.2 e.1) (p.1.2.2 e.2)}) ∩
         (⋂ i, ⋂ _ : σ i = none, {p | (p.2 i.castSucc).re = (p.2 i.succ).re ∧
           ((p.2 i.castSucc).re = 0 ∨ (p.2 i.castSucc).re = n)}) ∩
-        {p | ∑ i, price μ K (σ i).isSome (p.2 i.castSucc) (p.2 i.succ) ≤ s} := by
+        {p | ∑ i, price μ K (σ i).isSome (p.2 i.castSucc) (p.2 i.succ) ≤ s} ∩
+        (⋂ i : Fin k, {p | (p.2 i.castSucc, p.2 i.succ) ∈ T}) := by
     ext p
     simp only [mem_inter_iff, mem_iInter, mem_setOf_eq]
     constructor
     · intro h
-      exact ⟨⟨⟨⟨⟨h.first, h.last⟩, h.strip⟩, h.edge⟩, h.face⟩, h.cheap⟩
-    · rintro ⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩
-      exact ⟨h1, h2, h3, h4, h5, h6⟩
+      exact ⟨⟨⟨⟨⟨⟨h.first, h.last⟩, h.strip⟩, h.edge⟩, h.face⟩, h.cheap⟩, h.keep⟩
+    · rintro ⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩
+      exact ⟨h1, h2, h3, h4, h5, h6, h7⟩
   rw [e]
-  refine ((((IsClosed.inter ?_ ?_).inter ?_).inter ?_).inter ?_).inter ?_
+  refine (((((IsClosed.inter ?_ ?_).inter ?_).inter ?_).inter ?_).inter ?_).inter
+    (isClosed_iInter fun i => hT.preimage ((z _).prodMk (z _)))
   · exact isClosed_eq (z 0) (continuous_fst.comp continuous_fst)
   · exact hR.preimage ((continuous_fst.comp (continuous_snd.comp continuous_fst)).prodMk
       (z (Fin.last k)))
@@ -122,13 +125,13 @@ lemma isClosed_cond (n μ K s : ℝ) {R : Set (ℂ × ℂ)} (hR : IsClosed R) {k
     · exact continuous_const.mul ((z _).dist (z _))
 
 /-- The ends of the edges for which there is a walk form a closed set. -/
-lemma isClosed_exists_cond {n μ K : ℝ} (hμ : 1 ≤ μ) (hK : 1 ≤ K) (s : ℝ) {R : Set (ℂ × ℂ)}
-    (hR : IsClosed R) {k m : ℕ} (σ : Fin k → Option (Fin m × Fin m)) :
-    IsClosed {p : ℂ × ℂ × (Fin m → ℂ) | ∃ z, Cond n μ K s R σ p.1 p.2.1 p.2.2 z} := by
+lemma isClosed_exists_cond {n μ K : ℝ} (hμ : 1 ≤ μ) (hK : 1 ≤ K) (s : ℝ) {T R : Set (ℂ × ℂ)}
+    (hT : IsClosed T) (hR : IsClosed R) {k m : ℕ} (σ : Fin k → Option (Fin m × Fin m)) :
+    IsClosed {p : ℂ × ℂ × (Fin m → ℂ) | ∃ z, Cond n μ K s T R σ p.1 p.2.1 p.2.2 z} := by
   have μ0 : 0 < μ := lt_of_lt_of_le one_pos hμ
-  refine isClosed_proj (isClosed_cond n μ K s hR σ) (fun p => μ * s + ‖p.1‖)
+  refine isClosed_proj (isClosed_cond n μ K s hT hR σ) (fun p => μ * s + ‖p.1‖)
     (continuous_const.add continuous_fst.norm) (fun _ => 0) fun p hp => ?_
-  have h : Cond n μ K s R σ p.1.1 p.1.2.1 p.1.2.2 p.2 := hp
+  have h : Cond n μ K s T R σ p.1.1 p.1.2.1 p.1.2.2 p.2 := hp
   have step : ∀ i, dist (p.2 i.castSucc) (p.2 i.succ)
       ≤ μ * price μ K (σ i).isSome (p.2 i.castSucc) (p.2 i.succ) := by
     intro i
@@ -195,13 +198,24 @@ lemma cost_ofFn : ∀ (k : ℕ) (z : Fin (k + 1) → ℂ),
 def Within (M : Map) (R : Set (ℂ × ℂ)) (x y : ℂ) (s : ℝ) : Prop :=
   ∃ b, (y, b) ∈ R ∧ ∃ l, Walk M x b l ∧ cost M l ≤ s
 
-lemma within_iff (hv : Valid M) {R : Set (ℂ × ℂ)} {x y : ℂ} (hx : x ∈ strip M) (s : ℝ) :
-    Within M R x y s ↔ ∃ k m : ℕ, ∃ σ : Fin k → Option (Fin m × Fin m), ∃ w : Fin m → ℂ,
+/-- There is a walk whose steps are in `T`, of cost at most `s`, to an end related to `y`. -/
+def WithinT (M : Map) (T R : Set (ℂ × ℂ)) (x y : ℂ) (s : ℝ) : Prop :=
+  ∃ b, (y, b) ∈ R ∧ ∃ l, Walk M x b l ∧ l.IsChain (fun a c => (a, c) ∈ T) ∧ cost M l ≤ s
+
+lemma within_eq_univ {R : Set (ℂ × ℂ)} {x y : ℂ} {s : ℝ} :
+    Within M R x y s ↔ WithinT M univ R x y s := by
+  have all : ∀ l : List ℂ, l.IsChain (fun a c => (a, c) ∈ (univ : Set (ℂ × ℂ))) := fun l =>
+    List.isChain_iff_getElem.2 fun _ _ => mem_univ _
+  exact exists_congr fun b => and_congr_right fun _ => exists_congr fun l =>
+    and_congr_right fun _ => (and_iff_right (all l)).symm
+
+lemma withinT_iff (hv : Valid M) {T R : Set (ℂ × ℂ)} {x y : ℂ} (hx : x ∈ strip M) (s : ℝ) :
+    WithinT M T R x y s ↔ ∃ k m : ℕ, ∃ σ : Fin k → Option (Fin m × Fin m), ∃ w : Fin m → ℂ,
       (∀ i, w i ∈ M.V) ∧ (∀ i e, σ i = some e → M.E M.V (w e.1) (w e.2)) ∧
-        ∃ z, Cond M.n M.μ M.K s R σ x y w z := by
+        ∃ z, Cond M.n M.μ M.K s T R σ x y w z := by
   classical
   constructor
-  · rintro ⟨b, hb, l, hl, hc⟩
+  · rintro ⟨b, hb, l, hl, ht, hc⟩
     obtain ⟨k, hk⟩ : ∃ k, l.length = k + 1 := by
       rcases l with _ | ⟨a, t⟩
       · exact absurd hl.head (by simp)
@@ -222,6 +236,8 @@ lemma within_iff (hv : Valid M) {R : Set (ℂ × ℂ)} {x y : ℂ} (hx : x ∈ s
       intro i
       have := (List.isChain_iff_getElem.1 hl.chain) i.val (by omega)
       exact this
+    have keep : ∀ i : Fin k, (z i.castSucc, z i.succ) ∈ T := fun i =>
+      (List.isChain_iff_getElem.1 ht) i.val (by omega)
     have zs : ∀ i, z i ∈ strip M := by
       intro i
       refine Fin.cases ?_ (fun i => ?_) i
@@ -270,7 +286,7 @@ lemma within_iff (hv : Valid M) {R : Set (ℂ × ℂ)} {x y : ℂ} (hx : x ∈ s
         rw [← Option.some.inj he]
         exact ⟨Fin.append_left _ _ _, Fin.append_right _ _ _⟩
       refine ⟨k, k + k, σ, w, fun i => ?_, fun i e he => ?_, z, z0, zl ▸ hb, zs,
-        fun i e he => ?_, fun i he => ?_, cheap σ fun i => ?_⟩
+        fun i e he => ?_, fun i he => ?_, cheap σ fun i => ?_, keep⟩
       · refine Fin.addCases (fun i => ?_) (fun i => ?_) i
         · rw [hw, Fin.append_left]
           exact ha i
@@ -289,7 +305,7 @@ lemma within_iff (hv : Valid M) {R : Set (ℂ × ℂ)} {x y : ℂ} (hx : x ∈ s
     · rw [not_exists] at some_edge
       refine ⟨k, 0, fun _ => none, Fin.elim0, fun i => i.elim0,
         fun i e he => by simp at he, z, z0, zl ▸ hb, zs, fun i e he => by simp at he,
-        fun i _ => face i (some_edge i), cheap _ fun i => by simp [some_edge i]⟩
+        fun i _ => face i (some_edge i), cheap _ fun i => by simp [some_edge i], keep⟩
   · rintro ⟨k, m, σ, w, hw, hE, z, hz⟩
     have edge : ∀ i e, σ i = some e → OnEdge M (z i.castSucc) (z i.succ) := by
       intro i e he
@@ -300,7 +316,7 @@ lemma within_iff (hv : Valid M) {R : Set (ℂ × ℂ)} {x y : ℂ} (hx : x ∈ s
       rcases h : σ i with _ | e
       · exact Or.inr (hz.face i h)
       · exact Or.inl (edge i e h)
-    refine ⟨z (Fin.last k), hz.last, List.ofFn z, ⟨?_, ?_, ?_⟩, ?_⟩
+    refine ⟨z (Fin.last k), hz.last, List.ofFn z, ⟨?_, ?_, ?_⟩, ?_, ?_⟩
     · refine List.isChain_iff_getElem.2 fun i hi => ?_
       rw [List.length_ofFn] at hi
       rw [List.getElem_ofFn, List.getElem_ofFn]
@@ -308,6 +324,10 @@ lemma within_iff (hv : Valid M) {R : Set (ℂ × ℂ)} {x y : ℂ} (hx : x ∈ s
     · rw [List.ofFn_succ, hz.first]
       rfl
     · rw [List.ofFn_succ', List.concat_eq_append, List.getLast?_concat]
+    · refine List.isChain_iff_getElem.2 fun i hi => ?_
+      rw [List.length_ofFn] at hi
+      rw [List.getElem_ofFn, List.getElem_ofFn]
+      exact hz.keep ⟨i, by omega⟩
     · rw [cost_ofFn]
       refine le_trans (Finset.sum_le_sum fun i _ => ?_) hz.cheap
       rcases h : σ i with _ | e
@@ -322,21 +342,21 @@ lemma within_iff (hv : Valid M) {R : Set (ℂ × ℂ)} {x y : ℂ} (hx : x ∈ s
 variable {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} {ω : Ω → Set ℂ}
   {E : Set ℂ → ℂ → ℂ → Prop} {n μ K : ℝ}
 
-lemma measurableSet_within (h : Meas.RandomPoints ω) (hE : IsNetworkRule E)
-    (hv : Valid ⟨E, ∅, n, μ, K⟩) {R : Set (ℂ × ℂ)} (hR : IsClosed R) {α : Type u}
+lemma measurableSet_withinT (h : Meas.RandomPoints ω) (hE : IsNetworkRule E)
+    (hv : Valid ⟨E, ∅, n, μ, K⟩) {T R : Set (ℂ × ℂ)} (hT : IsClosed T) (hR : IsClosed R) {α : Type u}
     [MeasurableSpace α] {f : α → Ω} (hf : Measurable f) {x y : α → ℂ} (hx : Measurable x)
     (hy : Measurable y) (xs : ∀ p, 0 ≤ (x p).re ∧ (x p).re ≤ n) (s : ℝ) :
-    MeasurableSet {p | Within ⟨E, ω (f p), n, μ, K⟩ R (x p) (y p) s} := by
-  have e : {p | Within ⟨E, ω (f p), n, μ, K⟩ R (x p) (y p) s}
+    MeasurableSet {p | WithinT ⟨E, ω (f p), n, μ, K⟩ T R (x p) (y p) s} := by
+  have e : {p | WithinT ⟨E, ω (f p), n, μ, K⟩ T R (x p) (y p) s}
       = ⋃ k : ℕ, ⋃ m : ℕ, ⋃ σ : Fin k → Option (Fin m × Fin m),
         {p | ∃ w : Fin m → ℂ, (∀ i, w i ∈ ω (f p) ∪ ∅) ∧
           (p, w) ∈ (⋂ i, ⋂ e, ⋂ _ : σ i = some e,
               {r : α × (Fin m → ℂ) | E (ω (f r.1) ∪ ∅) (r.2 e.1) (r.2 e.2)}) ∩
             (fun r : α × (Fin m → ℂ) => (x r.1, y r.1, r.2)) ⁻¹'
-              {t | ∃ z, Cond n μ K s R σ t.1 t.2.1 t.2.2 z}} := by
+              {t | ∃ z, Cond n μ K s T R σ t.1 t.2.1 t.2.2 z}} := by
     ext p
     have valid : Valid ⟨E, ω (f p), n, μ, K⟩ := ⟨hv.one_le_μ, hv.one_le_K, hv.n_nonneg⟩
-    rw [mem_setOf_eq, within_iff valid (show x p ∈ strip ⟨E, ω (f p), n, μ, K⟩ from xs p)]
+    rw [mem_setOf_eq, withinT_iff valid (show x p ∈ strip ⟨E, ω (f p), n, μ, K⟩ from xs p)]
     simp only [mem_iUnion, mem_setOf_eq, union_empty, mem_inter_iff, mem_iInter, mem_preimage]
   rw [e]
   refine MeasurableSet.iUnion fun k => MeasurableSet.iUnion fun m =>
@@ -347,8 +367,16 @@ lemma measurableSet_within (h : Meas.RandomPoints ω) (hE : IsNetworkRule E)
     exact Meas.meas_adj h finite_empty hE (hf.comp measurable_fst)
       ((measurable_pi_apply e.1).comp measurable_snd)
       ((measurable_pi_apply e.2).comp measurable_snd)
-  · refine (isClosed_exists_cond hv.one_le_μ hv.one_le_K s hR σ).measurableSet.preimage ?_
+  · refine (isClosed_exists_cond hv.one_le_μ hv.one_le_K s hT hR σ).measurableSet.preimage ?_
     exact (hx.comp measurable_fst).prodMk ((hy.comp measurable_fst).prodMk measurable_snd)
+
+lemma measurableSet_within (h : Meas.RandomPoints ω) (hE : IsNetworkRule E)
+    (hv : Valid ⟨E, ∅, n, μ, K⟩) {R : Set (ℂ × ℂ)} (hR : IsClosed R) {α : Type u}
+    [MeasurableSpace α] {f : α → Ω} (hf : Measurable f) {x y : α → ℂ} (hx : Measurable x)
+    (hy : Measurable y) (xs : ∀ p, 0 ≤ (x p).re ∧ (x p).re ≤ n) (s : ℝ) :
+    MeasurableSet {p | Within ⟨E, ω (f p), n, μ, K⟩ R (x p) (y p) s} := by
+  simp only [within_eq_univ]
+  exact measurableSet_withinT h hE hv isClosed_univ hR hf hx hy xs s
 
 /-- The infimum of the rational levels which are reached. -/
 lemma measurable_sInf_level {α : Type*} [MeasurableSpace α] {W : ℚ → Set α}
