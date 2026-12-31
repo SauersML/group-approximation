@@ -101,7 +101,7 @@ theorem pulled_smul_I (om : Ω) (z : L2 (Tup (nerve S.c₂) (S.k + 2)))
     · rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
     · rw [mul_zero]
   unfold Geo.pulled ev
-  rw [linearCombination_apply, linearCombination_apply, Finsupp.sum, Finsupp.sum, mul_sum]
+  rw [linearCombination_apply, linearCombination_apply, Finsupp.sum, Finsupp.sum, Finset.mul_sum]
   exact sum_congr rfl fun t _ => by rw [h, mul_smul_comm]
 
 theorem measurable_Θ (z : (Fin (S.k + 2) → Side S.Γ (!S.i)) → ℂ)
@@ -599,7 +599,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     have e2 : S.c₁.J (b om) (S.k + 1) x.1 = ξ x - ∑ t : T, (fc t om : ℂ) *
         S.geo.pulled om (z' t) x := by
       unfold Cover.J
-      rw [e1, mul_add, mul_sum, ξv]
+      rw [e1, mul_add, Finset.mul_sum, ξv]
       unfold Cover.J
       rw [sub_eq_add_neg, ← sum_neg_distrib]
       congr 1

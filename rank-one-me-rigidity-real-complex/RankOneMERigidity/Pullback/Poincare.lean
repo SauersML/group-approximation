@@ -74,7 +74,7 @@ theorem whit_vanish (m : ℕ) (a : (Fin (m + 1) → H) → ℂ)
   have hn : x i ∉ c'.near _ hA := by
     rw [c'.mem_near]
     rintro ⟨z, hz, h0⟩
-    exact hrU hz (Set.mem_smul_set_iff_inv_smul_mem.2 (subset_tsupport _ h0))
+    exact hrU hz (Set.mem_smul_set_iff_inv_smul_mem.2 h0)
   exact (c'.term_eventually_zero (Cover.smooth_const0 _) hA hn
     (Metric.closedBall_mem_nhds w hr) n).self_of_nhds
 
@@ -229,6 +229,7 @@ theorem sm_nz_pw (z : L2 (Tup (nerve S.c₂) (S.k + 2))) (m : ℕ) (w : V K n) :
   by
   have h : StronglyMeasurable fun om => S.pw z om m w :=
     (S.jMeas_pw z m).comp_measurable (measurable_id.prodMk measurable_const)
+  unfold Frame.nz
   exact (continuous_compCLM
     (((latticeFrame S.h𝓗 S.c).L w).symm : V K n →L[ℝ] V K n)).comp_stronglyMeasurable h
 
@@ -290,9 +291,12 @@ theorem pull_bound (P : Domain S.c S.𝓗.vol) (z : L2 (Tup (nerve S.c₂) (S.k 
   refine step1.trans ?_
   -- the pointwise bound by the target form
   set e : Ω → ℝ≥0∞ := fun om => ‖normz S.𝓗 (S.form z) (S.F om w)‖ₑ ^ 2 with he
-  have em : Measurable e :=
-    ((continuous_normz S.𝓗 (S.smooth_W z (S.k + 1)).continuous).stronglyMeasurable.comp_measurable
-      (S.F_meas' w)).enorm.pow_const 2
+  have em : Measurable e := by
+    have h : Measurable fun om => ‖normz S.𝓗 (S.form z) (S.F om w)‖ :=
+      ((continuous_normz S.𝓗 (S.smooth_W z (S.k + 1)).continuous).norm).measurable.comp
+        (S.F_meas' w)
+    simp only [he, ← ofReal_norm]
+    exact h.ennreal_ofReal.pow_const 2
   have pt : ∀ om, f om ≤ ENNReal.ofReal K0 ^ 2 * e om := by
     intro om
     rw [hf, he, ← mul_pow]
