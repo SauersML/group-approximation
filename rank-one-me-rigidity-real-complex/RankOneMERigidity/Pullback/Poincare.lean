@@ -227,8 +227,7 @@ theorem jMeas_pw (z : L2 (Tup (nerve S.c₂) (S.k + 2))) : JMeas (S.pw z) :=
 theorem sm_nz_pw (z : L2 (Tup (nerve S.c₂) (S.k + 2))) (m : ℕ) (w : V K n) :
     StronglyMeasurable fun om => (latticeFrame S.h𝓗 S.c).nz (S.pw z om) m w :=
   by
-  have h : StronglyMeasurable fun om => S.pw z om m w :=
-    (S.jMeas_pw z m).comp_measurable (measurable_id.prodMk measurable_const)
+  have h : StronglyMeasurable fun om => S.pw z om m w := (S.jMeas_pw z).at_point m w
   unfold Frame.nz
   exact (continuous_compCLM
     (((latticeFrame S.h𝓗 S.c).L w).symm : V K n →L[ℝ] V K n)).comp_stronglyMeasurable h

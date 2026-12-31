@@ -156,6 +156,10 @@ theorem jMeas_family {f : Ω → E → E} (hf : ∀ om, ContDiff ℝ ∞ (f om))
 variable {G H : Type*} [Group G] [Group H] [MulAction G E] [MulAction H E]
   (c : Cover G E) (c' : Cover H E)
 
+theorem JMeas.at_point {b : Ω → Graded E} (hb : JMeas b) (m : ℕ) (w : E) :
+    StronglyMeasurable fun om => b om m w :=
+  (hb m).comp_measurable (measurable_id.prodMk measurable_const)
+
 theorem JMeas.eval0 {b : Ω → Graded E} (hb : JMeas b) (z : E) :
     Measurable fun om => b om 0 z 0 := by
   have h : StronglyMeasurable fun om => b om 0 z :=
