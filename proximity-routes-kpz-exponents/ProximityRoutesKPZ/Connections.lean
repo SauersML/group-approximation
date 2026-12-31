@@ -82,10 +82,9 @@ lemma nearest_near (h : Regular M j q) {x : ℂ} (hx : x ∈ nearest M.V (xc q))
   obtain ⟨v, hv, d⟩ := occ.fill s0 (w := xc q) (by
     rw [dist_self]
     positivity)
-  have := hx.2 v hv
-  rw [dist_comm] at this d
-  rw [dist_comm x] at d
-  rw [dist_comm x]
+  have h1 := hx.2 v hv
+  have h2 : dist x (xc q) ≤ dist v (xc q) := by
+    rwa [dist_comm x, dist_comm v]
   have a6 := sa_big j
   linarith
 
