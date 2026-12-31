@@ -30,7 +30,7 @@ set_option autoImplicit false
 namespace ColdIsing.Removal
 
 open Walls (Cell Col Piece Facts Regular bad near shift facts_of_two_le)
-open Walls.Compose (height_flat)
+open Walls.Compose (height_flat near_of_irregular)
 open Groups (Separate conf)
 open Contours (Site Bond bd spins cost ind)
 open Frame (ground columns wallsOf groupsOf groupExcess remove flatInterfaces)
@@ -103,7 +103,7 @@ theorem shifted_path {k : ℕ} {Λ U : Finset (Site (k + 1))} {G : Finset (Cell 
 
 
 /-- The cells of the first part of the paths with a known column. -/
-def firstC (l : Finset (Cell (m + 1) → Col) × ℤ × ℕ) : Set (Site (m + 1)) :=
+noncomputable def firstC (l : Finset (Cell (m + 1) → Col) × ℤ × ℕ) : Set (Site (m + 1)) :=
   near (bad (conf l.1))
 
 /-- The columns over these cells. -/
@@ -129,11 +129,9 @@ theorem trace_of_path (hk : 2 ≤ m + 1) (hU : U ∈ flatInterfaces Λ) (hG : G 
     (hM : groupExcess G ≤ (M : ℤ)) {I : Finset (Cell (m + 1))} (hI : I ∈ 𝒥)
     (hIc : I.card ≤ r + 1) : Trace r M N 𝒥 D U G (RearrangePaths.path ⟨U, G⟩ j) := by
   have h₁ := RearrangePaths.cost_path_le hk hU hG D hj
-  refine ⟨path_away hk hU hG hj, ∅, I, _, 0, hI, Finset.empty_subset _, hIc,
-    Finset.empty_subset _, hWD, path_away hk hU hG hj,
-    RearrangePaths.path_zero (k := m + 1) ⟨U, G⟩ ▸ ?_, by omega, ?_, fun v ↦ ?_, by omega⟩
-  · rw [RearrangePaths.path_zero]
-    exact shifted_path hk hU hG hj ∅
+  refine ⟨path_away hk hU hG hj, ∅, I, RearrangePaths.path ⟨U, G⟩ j, 0, hI,
+    Finset.empty_subset _, hIc, Finset.empty_subset _, hWD, path_away hk hU hG hj,
+    shifted_path hk hU hG hj ∅, by omega, ?_, fun v ↦ ?_, by omega⟩
   · refine ⟨fun _ _ _ _ ↦ rfl, fun u _ x _ ↦ ?_⟩
     rw [Pi.zero_apply, Pi.single_zero, add_zero]
   · rw [Pi.zero_apply, abs_zero]
@@ -199,9 +197,9 @@ variable {T : Finset (Finset (Site (m + 1 + 1)))} {H B R M' : ℕ}
 /-- The key of a pair: the group and the height of its floor. -/
 abbrev Key (m : ℕ) := Finset (Cell (m + 1) → Col) × ℤ
 
-def secC (q : Key m) : Set (Site (m + 1)) := ↑(nearCells q.1)
+noncomputable def secC (q : Key m) : Set (Site (m + 1)) := ↑(nearCells q.1)
 
-def secK (q : Key m) (l : Label m) : Set (Site (m + 1)) :=
+noncomputable def secK (q : Key m) (l : Label m) : Set (Site (m + 1)) :=
   {v | ∃ w ∈ slice (rise q.1) (covered q.1) l, ∀ j, |v j - w j| ≤ 1}
 
 noncomputable def secτ (q : Key m) (l : Label m) (b : Bool) : Site (m + 1) → ℤ → ZMod 2 :=
@@ -296,6 +294,8 @@ theorem known_of_sweep (hk : 2 ≤ m + 1) (h : SecSetting D T M B R M' N)
     rw [e]
     exact congrFun (SweepPaths.conf_congr (rise i.2) (covered i.2) l b (h.floor i hi x hx)) z
   · rw [hset] at hA
-    exact h.card_le hi hl b fun p hp ↦ ⟨(hA p hp).1, by rw [← h₁]; exact (hA p hp).2⟩
+    exact h.card_le hi hl b fun p hp ↦ ⟨(hA p hp).1,
+      show bd (stack (Slide.conf (rise i.2) (covered i.2)
+        (signs (columns (remove i.1 i.2))) l b)) p ≠ 0 from h₁ ▸ (hA p hp).2⟩
 
 end ColdIsing.Removal

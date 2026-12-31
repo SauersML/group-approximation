@@ -11,6 +11,7 @@ public import ColdIsingBox.Ising.GroupRemoval
 public import ColdIsingBox.Ising.PathLoss
 public import ColdIsingBox.Ising.RearrangePaths
 public import ColdIsingBox.Ising.SweepMass
+public import ColdIsingBox.Ising.Trace
 
 /-!
 # Typical interfaces over the plane, and the paths that remove a group of walls
