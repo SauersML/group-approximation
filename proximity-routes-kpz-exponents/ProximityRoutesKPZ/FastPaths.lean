@@ -289,11 +289,10 @@ lemma volume_thin {k : ℕ} (hk : 0 < k) {a b : ℂ} (h1 : side k / 5 < dist a b
         rw [e, e']
         exact div_le_div_of_nonneg_right (by norm_num) (by positivity)
       have h6 : 0 ≤ height k := by
+        have := side_pos hk
         unfold height
         positivity
-      exact (abs_le_abs_of_nonneg h6 le_rfl).trans' (by
-        rw [abs_of_nonneg h6]
-        exact (abs_le_of_sq_le_sq (h4.le.trans h5) h6))
+      exact abs_le_of_sq_le_sq (h4.le.trans h5) h6
     have e : rotation c (v + -a) = z := by
       rw [rotation_apply, hz, ← sub_eq_add_neg]
     change rotation c (v + -a) ∈ R
@@ -366,6 +365,7 @@ lemma volume_tset {k : ℕ} (hk : 0 < k) (q : ℤ × ℤ) :
     intro z r hr
     rw [Complex.volume_ball, hpi, ← ENNReal.ofReal_pow hr, ← ENNReal.ofReal_mul (by positivity)]
   have hh : 0 ≤ height k := by
+    have := side_pos hk
     unfold height
     positivity
   set A : ℝ := 6 * side k * (2 * height k) with hA
@@ -380,12 +380,14 @@ lemma volume_tset {k : ℕ} (hk : 0 < k) (q : ℤ × ℤ) :
     by_cases hd : side k / 5 < dist x0 x1 ∧ dist x0 x1 < 2 * side k
     · refine (measure_mono (t := univ.pi fun _ : Fin 10 =>
         {v : ℂ | dist v x0 + dist v x1 < dist x0 x1 + slack k})
-        fun y hy i _ => hy.2.2.2 i).trans ?_
+        fun y hy i _ => (show (x0, x1, y) ∈ S from hy).2.2.2 i).trans ?_
       rw [volume_pi_pi]
       refine (Finset.prod_le_prod' fun _ _ => volume_thin hk hd.1 hd.2).trans (le_of_eq ?_)
       rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
     · have : Prod.mk x1 ⁻¹' (Prod.mk x0 ⁻¹' S) = ∅ :=
-        eq_empty_of_forall_notMem fun y hy => hd ⟨hy.2.1, hy.2.2.1⟩
+        eq_empty_of_forall_notMem fun y hy =>
+          have hy' : (x0, x1, y) ∈ S := hy
+          hd ⟨hy'.2.1, hy'.2.2.1⟩
       simp [this]
   refine (volume_le_slices hSm (B := ball (ctr k q) (4 * side k)) measurableSet_ball
     (c := ENNReal.ofReal ((2 * side k) ^ 2 * Real.pi * A ^ 10)) (fun p hp => hp.1)
@@ -408,6 +410,7 @@ lemma measure_Bad_le [IsProbabilityMeasure P] (h : IsPoissonProcess P ω) {k : �
   set M : ℤ := ((64 * k : ℕ) : ℤ) with hM
   have hr : (0 : ℤ) < M := by
     have : 0 < 64 * k := by positivity
+    simp only [hM]
     exact_mod_cast this
   set J : ℤ → Finset ℤ := fun a => Finset.Ico (M * (a - 3)) (M * (a + 4)) with hJ
   have hJc : ∀ a, (J a).card = 7 * (64 * k) := by
@@ -446,6 +449,7 @@ lemma measure_Bad_le [IsProbabilityMeasure P] (h : IsPoissonProcess P ω) {k : �
   have h2 := (h.measure_exists_tuple_le (isOpen_tset k q).measurableSet).trans (volume_tset hk q)
   refine (measure_mono hsub).trans ((measure_union_le _ _).trans ?_)
   have hh : 0 ≤ height k := by
+    have := side_pos hk
     unfold height
     positivity
   have hL := side_pos hk
@@ -483,11 +487,11 @@ lemma exists_badBound_lt {ε : ℝ} (hε : 0 < ε) : ∃ k : ℕ, 6 ≤ k ∧ ba
       ring_nf
     rw [e]
     push_cast
-    ring
+    try ring
   · rw [hc]
     unfold height side
     field_simp
-    ring
+    try ring
 
 /-! ### A walk along a route -/
 
@@ -596,7 +600,7 @@ lemma exists_walk_squares {k : ℕ} (hk : 0 < k) (γ : List ℂ) (s : ℂ) (hs :
   have hL := side_pos hk
   have hlen := pathLength_nonneg γ
   set N := ⌈pathLength γ / side k⌉₊ with hN
-  set w := (List.range (N + 1)).map fun i => big k (par γ (i * side k)) with hw
+  set w := (List.range (N + 1)).map fun i : ℕ => big k (par γ ((i : ℝ) * side k)) with hw
   set l := big k 0 :: w with hl
   have hstep : ∀ a b : ℂ, dist a b ≤ side k → Near 1 (big k a) (big k b) := fun a b h =>
     near_idx hL (by rwa [Nat.cast_one, one_mul])
