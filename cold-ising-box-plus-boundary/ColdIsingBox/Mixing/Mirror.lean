@@ -85,7 +85,9 @@ theorem unequal_mirror (D : Finset (Site d)) (c : Site d) (f : Site d → Bool) 
     rw [mem_touching_iff, mem_mirror, mem_mirror, h1, h2, sub_sub_cancel, sub_sub_cancel]
     exact he.symm
   · unfold bad
-    rw [h1, h2, sub_sub_cancel, sub_sub_cancel]
+    rw [h1, h2]
+    beta_reduce
+    rw [sub_sub_cancel, sub_sub_cancel]
     exact if_congr eq_comm rfl rfl
 
 theorem weight_mirror (b : ℝ) (D : Finset (Site d)) (c : Site d) (η : Site d → Bool)
@@ -143,7 +145,9 @@ theorem relaxes_mirror {b α δ : ℝ} (D : Finset (Site d)) (c : Site d) (η : 
       rw [hupd, hupd, weight_mirror, weight_mirror, Bool.not_true, Bool.not_false]
       have h1 := weight_pos b ⟨D, η⟩ (Function.update σ v true)
       have h2 := weight_pos b ⟨D, η⟩ (Function.update σ v false)
-      rw [eq_sub_iff_add_eq, ← add_div, add_comm (weight b ⟨D, η⟩ (Function.update σ v false))]
+      rw [eq_sub_iff_add_eq,
+        add_comm (weight b ⟨D, η⟩ (Function.update σ v false))]
+      rw [← add_div, add_comm (weight b ⟨D, η⟩ (Function.update σ v false))]
       exact div_self (add_pos h1 h2).ne'
     change heatBath (rule (weight b ⟨D.map (mirror c), fun y ↦ !η (c - y)⟩))
         (mirrorConfig D c σ) (mirrorConfig D c τ) = heatBath (rule (weight b ⟨D, η⟩)) σ τ
