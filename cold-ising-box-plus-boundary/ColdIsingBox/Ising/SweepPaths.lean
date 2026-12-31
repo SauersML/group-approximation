@@ -434,7 +434,7 @@ theorem Setting.exists_labelled (h : Setting η Λ s κ g S C X T a I H B R M N)
     ∃ (len : ι → ℕ) (U : ι → ℕ → Finset (Site (m + 1 + 1))) (v : ι → ℕ → Site (m + 1 + 1))
       (label : ι → ℕ → Key × Label m), Labelled β η Λ s K len U v label ∧ ∀ i ∈ s,
         spins η (U i 0) = stack (raised (a i) (g (κ i))) ∧ spins η (U i (len i)) = stack (a i) ∧
-          ∀ j ≤ len i, ∀ y, Fin.tail y ∉ S (κ i) → spins η (U i j) y = stack (a i) y := by
+          ∀ j ≤ len i, ∀ y : Site (m + 1 + 1), Fin.tail y ∉ S (κ i) → spins η (U i j) y = stack (a i) y := by
   classical
   have hK₀ : 1 ≤ K :=
     (by positivity : 0 < (2 ^ (degree (m + 1) + 1)) ^ ((2 * (m + 1) + 1) * N)).trans_le hK₃

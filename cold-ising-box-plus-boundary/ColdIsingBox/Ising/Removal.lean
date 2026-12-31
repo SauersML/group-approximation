@@ -711,7 +711,7 @@ theorem exists_second (hk : 2 ≤ m + 1) : ∃ c : ℝ, 0 < c ∧
           ∀ i ∈ T.sigma groupsOf, spins (ground (m + 1)) (V i 0) =
               stack (raised (signs (columns (remove i.1 i.2))) (rise i.2)) ∧
             spins (ground (m + 1)) (V i (len i)) = stack (signs (columns (remove i.1 i.2))) ∧
-            ∀ j ≤ len i, ∀ y, Fin.tail y ∉ covered i.2 → spins (ground (m + 1)) (V i j) y =
+            ∀ j ≤ len i, ∀ y : Site (m + 1 + 1), Fin.tail y ∉ covered i.2 → spins (ground (m + 1)) (V i j) y =
               stack (signs (columns (remove i.1 i.2))) y := by
   obtain ⟨c, hc, hmass⟩ := SweepMass.exists_mass_le.{0, 0} m
   refine ⟨c, hc, ?_⟩
