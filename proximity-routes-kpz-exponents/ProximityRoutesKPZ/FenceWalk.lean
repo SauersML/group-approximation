@@ -93,7 +93,7 @@ lemma exists_fence (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hs : 4 ≤
     have := mul_le_mul_of_nonneg_left h1 (show (0 : ℝ) ≤ 600 * L by positivity)
     have t : 600 * θ ≤ 1 / 2 := by
       rw [hθ]
-      linarith [Real.pi_le_four]
+      linarith [Real.pi_lt_d2]
     have := mul_le_mul_of_nonneg_right t s10.le
     linarith
   have cring : ∀ k, c k ∈ ring s p (11 / 10) (39 / 10) := by
@@ -133,13 +133,15 @@ lemma exists_fence (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hs : 4 ≤
     linarith
   choose l hlc hlh hlt hlm hll using route
   -- the routes one after another
-  set γ : ℕ → List ℂ := fun n => Nat.rec [u 0] (fun k g => g ++ (l k).tail) n with hγ
-  have γ0 : γ 0 = [u 0] := rfl
-  have γs : ∀ n, γ (n + 1) = γ n ++ (l n).tail := fun _ => rfl
+  obtain ⟨γ, γ0, γs⟩ : ∃ γ : ℕ → List ℂ, γ 0 = [u 0] ∧ ∀ n, γ (n + 1) = γ n ++ (l n).tail :=
+    ⟨fun n => Nat.rec [u 0] (fun k g => g ++ (l k).tail) n, rfl, fun _ => rfl⟩
   have lcons : ∀ k, l k = u k :: (l k).tail := by
     intro k
     cases h : l k with
-    | nil => simp [h] at hlh; exact absurd (hlh k) (by simp [h])
+    | nil =>
+      have := hlh k
+      rw [h] at this
+      simp at this
     | cons a r =>
       have := hlh k
       rw [h] at this
@@ -153,12 +155,12 @@ lemma exists_fence (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hs : 4 ≤
   have γh : ∀ n, (γ n).head? = some (u 0) := by
     intro n
     induction n with
-    | zero => rfl
+    | zero => rw [γ0]; rfl
     | succ n ih => rw [γs, List.head?_append_of_ne_nil _ (γne n), ih]
   have γl : ∀ n, (γ n).getLast? = some (u n) := by
     intro n
     induction n with
-    | zero => rfl
+    | zero => rw [γ0]; rfl
     | succ n ih =>
       rw [γs]
       have h := hlt n
@@ -174,7 +176,7 @@ lemma exists_fence (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hs : 4 ≤
   have γc : ∀ n, (γ n).IsChain (rngAdj V) := by
     intro n
     induction n with
-    | zero => exact List.isChain_singleton _
+    | zero => rw [γ0]; exact List.isChain_singleton _
     | succ n ih =>
       rw [γs]
       have h := hlc n
@@ -189,6 +191,7 @@ lemma exists_fence (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hs : 4 ≤
     induction n with
     | zero =>
       intro v hv
+      rw [γ0] at hv
       exact Or.inl (List.mem_singleton.1 hv)
     | succ n ih =>
       intro v hv
@@ -235,7 +238,7 @@ lemma exists_fence (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hs : 4 ≤
   have av : ∀ x, dist x p ≤ 145 / 100 * rad s → ∀ n, Avoids x (γ n) := by
     intro x hx n
     induction n with
-    | zero => exact List.isChain_singleton _
+    | zero => rw [γ0]; exact List.isChain_singleton _
     | succ n ih =>
       rw [γs]
       have h := avoids_of_disc (far x hx n) fun v hv => (hlm n v hv).2
