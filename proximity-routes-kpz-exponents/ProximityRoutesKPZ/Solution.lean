@@ -18,6 +18,7 @@ public import ProximityRoutesKPZ.Moments
 public import ProximityRoutesKPZ.Rate
 public import ProximityRoutesKPZ.MuGtOne
 public import ProximityRoutesKPZ.SmallBall
+public import ProximityRoutesKPZ.Winding
 
 /-!
 # What is proved so far
@@ -99,10 +100,14 @@ theorem lengthOrder_of_bounds {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω
   exact ⟨(hm Ω P ω hω E hE r (le_trans (le_max_right _ _) hr)).1,
     h r (le_trans (le_max_left _ _) hr)⟩
 
-/-- **Open.** What is left of `KPZStatement`. -/
+/-- **Open.** What is left of `KPZStatement`: the bounds, for the rate `μ > 1` whose existence is
+proved (`Fast.exists_mu`). -/
 def OpenBounds : Prop :=
-  ∀ E : Set ℂ → ℂ → ℂ → Prop, IsNetworkRule E →
-    ∃ μ : ℝ, 1 < μ ∧ ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+  ∀ E : Set ℂ → ℂ → ℂ → Prop, IsNetworkRule E → ∀ μ : ℝ, 1 < μ →
+    (∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (ω : Ω → Set ℂ), IsPoissonProcess P ω →
+        Filter.Tendsto (fun r => Rate.f P ω E r / r) Filter.atTop (nhds μ)) →
+    ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
       (ω : Ω → Set ℂ), IsPoissonProcess P ω →
       (LengthBounds P μ E ω ∧
         WanderingOrder P E (fun _ a => ω a) (fun _ a => nearest (ω a) 0)
@@ -115,9 +120,10 @@ def OpenBounds : Prop :=
 /-- The statement follows from the open bounds. -/
 theorem kpz_of_openBounds (H : OpenBounds.{u}) : KPZStatement.{u} := by
   intro E hE
-  obtain ⟨μ, hμ, h⟩ := H E hE
+  obtain ⟨μ, hμ, hrate⟩ := Fast.exists_mu.{u} E hE
   refine ⟨μ, hμ, fun Ω _ P _ ω hω => ?_⟩
-  obtain ⟨⟨h1, h2⟩, h3, h4⟩ := h Ω P ω hω
+  obtain ⟨⟨h1, h2⟩, h3, h4⟩ :=
+    H E hE μ hμ (fun Ω _ P _ ω hω => (hrate Ω P ω hω).1) Ω P ω hω
   refine ⟨exponentsHold_of (lengthOrder_of_bounds hω hE h1) h2 ?_, exponentsHold_of h3 h4 ?_⟩
   · filter_upwards [hω.ae_exists_shortest hE, hω.ae_nearest] with a ha hn r
     have := ha ∅ Set.finite_empty (nearest (ω a) 0) (nearest (ω a) (r : ℂ)) (hn 0).2
