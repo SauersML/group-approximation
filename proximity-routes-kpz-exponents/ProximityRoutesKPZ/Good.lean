@@ -339,7 +339,6 @@ lemma rng_of_ends (hV : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite) (hg : IsGood
       · have sym : ∀ u v, Step V s z u v → Step V s z v u := fun u v huv =>
           ⟨⟨huv.1.1.symm, by rw [dist_comm, inter_comm]; exact huv.1.2⟩, huv.2.2.1,
             huv.2.1, by rw [dist_comm]; exact huv.2.2.2⟩
-        clear hxy
         induction r with
         | refl => exact Relation.ReflTransGen.refl
         | tail _ e ih => exact Relation.ReflTransGen.head (sym _ _ e) ih
