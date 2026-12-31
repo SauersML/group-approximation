@@ -269,13 +269,14 @@ lemma integral_clm_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] 
   have hi : Integrable f μ := ⟨hm, HasFiniteIntegral.of_bounded (C := 1) hb⟩
   exact ⟨ContinuousLinearMap.integral_apply hi y, hi.apply_continuousLinearMap y⟩
 
-lemma integral_clm_comp {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G] (μ : Measure Ω)
-    [IsProbabilityMeasure μ] {f : Ω → E →L[ℝ] E} (hm : AEStronglyMeasurable f μ)
-    (hb : ∀ᵐ θ ∂μ, ‖f θ‖ ≤ 1) (L : (E →L[ℝ] E) →L[ℝ] G) :
+lemma integral_clm_comp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] (μ : Measure Ω) [IsProbabilityMeasure μ] {f : Ω → E →L[ℝ] E}
+    (hm : AEStronglyMeasurable f μ) (hb : ∀ᵐ θ ∂μ, ‖f θ‖ ≤ 1)
+    (L : (E →L[ℝ] E) →ₗ[ℝ] (E →L[ℝ] E)) :
     ∫ θ, L (f θ) ∂μ = L (∫ θ, f θ ∂μ) := by
+  have : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hi : Integrable f μ := ⟨hm, HasFiniteIntegral.of_bounded (C := 1) hb⟩
-  exact L.integral_comp_comm hi
+  exact L.toContinuousLinearMap.integral_comp_comm hi
 
 lemma lineAverage_eq (μ : Measure Ω) (w : Ω → Tangent) (hunit : ∀ᵐ θ ∂μ, ‖w θ‖ = 1) :
     lineAverage μ w = ∫ θ, outer (w θ) ∂μ := by
@@ -288,12 +289,12 @@ lemma average_eq (μ : Measure Ω) [IsProbabilityMeasure μ] (w : Ω → Tangent
     (hw : AEStronglyMeasurable w μ) (hunit : ∀ᵐ θ ∂μ, ‖w θ‖ = 1) :
     (1 / (8 - 1) : ℝ) • (cayleyAverage μ w - lineAverage μ w) = mix (lineAverage μ w) := by
   have h : cayleyAverage μ w = lift (lineAverage μ w) := by
-    have h1 : cayleyAverage μ w = ∫ θ, lift.toContinuousLinearMap (outer (w θ)) ∂μ := by
+    have h1 : cayleyAverage μ w = ∫ θ, lift (outer (w θ)) ∂μ := by
       refine integral_congr_ae (hunit.mono fun θ h => ?_)
       change (cayleyLine (w θ)).starProjection = lift (outer (w θ))
       rw [lift_outer, starProjection_cayleyLine _ h]
     have h2 := integral_clm_comp μ (continuous_outer.comp_aestronglyMeasurable hw)
-      (hunit.mono fun _ h => norm_outer_le _ h) lift.toContinuousLinearMap
+      (hunit.mono fun _ h => norm_outer_le _ h) lift
     rw [h1, lineAverage_eq μ w hunit]
     exact h2
   rw [h, mix_apply]
@@ -307,7 +308,8 @@ lemma inner_lineAverage (μ : Measure Ω) [IsProbabilityMeasure μ] (w : Ω → 
     rw [lineAverage_eq μ w hunit]
     exact h.1
   have h2 : Integrable (fun θ => outer (w θ) y) μ := h.2
-  rw [h1, ← integral_inner h2]
+  rw [h1]
+  refine ((innerSL ℝ x).integral_comp_comm h2).symm.trans ?_
   refine integral_congr_ae (Filter.Eventually.of_forall fun θ => ?_)
   change ⟪x, outer (w θ) y⟫ = ⟪x, w θ⟫ * ⟪w θ, y⟫
   rw [outer_apply, inner_smul_right, mul_comm]
