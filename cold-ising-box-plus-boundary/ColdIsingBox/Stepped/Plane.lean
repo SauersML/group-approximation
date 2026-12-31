@@ -48,10 +48,10 @@ theorem mem_cylinder_iff {Q : Finset (Site k)} {p q : ℕ} {x : Site (k + 1)} :
 
 /-- The cluster `K`, moved by the vector `w`. -/
 def shiftC (w : Site d) (K : Finset (Finset (Bond d))) : Finset (Finset (Bond d)) :=
-  K.image fun Γ ↦ Γ.image (translate w)
+  K.image fun Γ ↦ Γ.image (Compare.translate w)
 
 theorem image_translate_neg (w : Site d) (Γ : Finset (Bond d)) :
-    (Γ.image (translate w)).image (translate (-w)) = Γ := by
+    (Γ.image (Compare.translate w)).image (Compare.translate (-w)) = Γ := by
   rw [image_image]
   conv_rhs => rw [← image_id (s := Γ)]
   exact image_congr fun b _ ↦ translate_neg w b
@@ -67,14 +67,14 @@ theorem shiftC_neg' (w : Site d) (K : Finset (Finset (Bond d))) : shiftC w (shif
   rwa [neg_neg] at h
 
 theorem linked_translate (w : Site d) {A : Finset (Bond d)} (h : Linked near A) :
-    Linked near (A.image (translate w)) := by
+    Linked near (A.image (Compare.translate w)) := by
   intro B hB hne hne'
-  have m : ∀ x ∈ B, ∃ a ∈ A, translate w a = x := fun x hx ↦ mem_image.1 (hB hx)
-  have h₁ : (A.filter fun a ↦ translate w a ∈ B).Nonempty := by
+  have m : ∀ x ∈ B, ∃ a ∈ A, Compare.translate w a = x := fun x hx ↦ mem_image.1 (hB hx)
+  have h₁ : (A.filter fun a ↦ Compare.translate w a ∈ B).Nonempty := by
     obtain ⟨x, hx⟩ := hne
     obtain ⟨a, ha, e⟩ := m x hx
     exact ⟨a, mem_filter.2 ⟨ha, e.symm ▸ hx⟩⟩
-  have h₂ : (A \ A.filter fun a ↦ translate w a ∈ B).Nonempty := by
+  have h₂ : (A \ A.filter fun a ↦ Compare.translate w a ∈ B).Nonempty := by
     obtain ⟨x, hx⟩ := hne'
     obtain ⟨hxA, hxB⟩ := mem_sdiff.1 hx
     obtain ⟨a, ha, e⟩ := mem_image.1 hxA
@@ -82,10 +82,10 @@ theorem linked_translate (w : Site d) {A : Finset (Bond d)} (h : Linked near A) 
   obtain ⟨a, ha, b, hb, hab⟩ := h _ (filter_subset _ _) h₁ h₂
   obtain ⟨haA, haB⟩ := mem_sdiff.1 ha
   refine ⟨translate w a, mem_sdiff.2 ⟨mem_image_of_mem _ haA, fun c ↦
-    haB (mem_filter.2 ⟨haA, c⟩)⟩, translate w b, (mem_filter.1 hb).2, translate_near w hab⟩
+    haB (mem_filter.2 ⟨haA, c⟩)⟩, Compare.translate w b, (mem_filter.1 hb).2, translate_near w hab⟩
 
 theorem contours_translate (w : Site d) {Λ : Finset (Site d)} {Γ : Finset (Bond d)}
-    (h : Γ ∈ contours Λ) : Γ.image (translate w) ∈ contours (Λ.image fun x ↦ x + w) := by
+    (h : Γ ∈ contours Λ) : Γ.image (Compare.translate w) ∈ contours (Λ.image fun x ↦ x + w) := by
   obtain ⟨⟨V, hV, e⟩, hne, hl⟩ := mem_contours.1 h
   refine mem_contours.2 ⟨⟨V.image fun x ↦ x + w, image_subset_image hV, ?_⟩,
     hne.image _, linked_translate w hl⟩
@@ -110,7 +110,7 @@ theorem size_shiftC (w : Site d) (K : Finset (Finset (Bond d))) : size (shiftC w
   exact sum_congr rfl fun Γ _ ↦ card_image_of_injective _ (translate_injective w)
 
 theorem bd_translate (w : Site d) (τ : Site d → ZMod 2) (b : Bond d) :
-    bd (fun x ↦ τ (x - w)) (translate w b) = bd τ b := by
+    bd (fun x ↦ τ (x - w)) (Compare.translate w b) = bd τ b := by
   have e : b.1 + w + (Pi.single b.2 1 : Site d) - w = b.1 + (Pi.single b.2 1 : Site d) := by
     abel
   change τ (b.1 + w - w) + τ (b.1 + w + (Pi.single b.2 1 : Site d) - w) =
@@ -120,7 +120,7 @@ theorem bd_translate (w : Site d) (τ : Site d → ZMod 2) (b : Bond d) :
 theorem sees_shiftC (w : Site d) {τ : Site d → ZMod 2} {K : Finset (Finset (Bond d))}
     (h : Sees τ K) : Sees (fun x ↦ τ (x - w)) (shiftC w K) := by
   obtain ⟨Γ, hΓ, a, ha, b, hb, h0⟩ := h
-  refine ⟨_, mem_image_of_mem _ hΓ, _, mem_image_of_mem _ ha, translate w b,
+  refine ⟨_, mem_image_of_mem _ hΓ, _, mem_image_of_mem _ ha, Compare.translate w b,
     translate_near w hb, ?_⟩
   rwa [bd_translate]
 
@@ -162,7 +162,7 @@ theorem cutSum_translate {D : ℕ} (w : Site (D + 1)) (β : ℝ) (Λ : Finset (S
 
 theorem foot_shiftC (w : Site (k + 1)) (K : Finset (Finset (Bond (k + 1)))) :
     foot (shiftC w K) = (foot K).image fun x ↦ x + (Fin.tail w : Site k) := by
-  have e : (shiftC w K).biUnion id = (K.biUnion id).image (translate w) := by
+  have e : (shiftC w K).biUnion id = (K.biUnion id).image (Compare.translate w) := by
     ext b
     simp only [shiftC, mem_biUnion, mem_image, id_eq]
     constructor
@@ -179,7 +179,7 @@ theorem cylinder_translate (a : Site k) (B : Finset (Site k)) (p q : ℕ) :
     cylinder (B.image fun x ↦ x + a) p q =
       (cylinder B p q).image fun x ↦ x + (Fin.cons 0 a : Site (k + 1)) := by
   ext y
-  rw [mem_cylinder_iff, mem_image]
+  rw [mem_cylinder_iff, mem_image (s := cylinder B p q)]
   constructor
   · rintro ⟨h0, h⟩
     obtain ⟨b, hb, e⟩ := mem_image.1 h
