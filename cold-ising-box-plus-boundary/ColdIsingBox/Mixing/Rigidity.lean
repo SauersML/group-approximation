@@ -239,7 +239,11 @@ theorem reach_le_chance (hk : 1 ≤ k) (b : ℝ) {D : Finset (Site (k + 1))}
     · rw [← config_flipped (η := flatB 0) σ, ← config_flipped (η := flatB 0) τ, e]
     · exact ⟨config (flatB 0) D W, mem_univ _, flipped_config (mem_powerset.1 hW)⟩
     · rw [hF, plusOf_flipped, ← signs_flatB, prob_flipped, gibbs_apply]
-      rfl
+      beta_reduce
+      refine congrArg₂ (· * ·) ?_ ?_
+      · rw [law_eq, part_eq]
+        exact congrArg₂ (· / ·) rfl (sum_congr (by ext; simp) fun _ _ ↦ rfl)
+      · split_ifs <;> rfl
   have h2 : ∀ U ∈ flatInterfaces D, massOf b (Frame.ground k) D U =
       ∑ V ∈ farSets (Frame.ground k) D U, prob b (Frame.ground k) D (symmDiff U V) := fun _ _ ↦ rfl
   have hsplit : ∀ G : Finset (Site (k + 1)) → ℝ, ∑ W ∈ D.powerset, G W =
