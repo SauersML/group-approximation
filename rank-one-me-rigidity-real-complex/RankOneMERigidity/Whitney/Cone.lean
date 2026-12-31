@@ -38,8 +38,9 @@ theorem contDiff_integrand {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff ℝ �
   have h1 : ContDiff ℝ ∞ fun p : E × ℝ => a (p.2 • p.1) := ha.comp (contDiff_snd.smul contDiff_fst)
   let L : (E [⋀^Fin (q + 1)]→L[ℝ] ℂ) →L[ℝ] E →L[ℝ] E [⋀^Fin q]→L[ℝ] ℂ :=
     (curryLeftLI (𝕜 := ℝ) (E := E) (F := ℂ) (n := q)).toContinuousLinearMap
-  have h2 : ContDiff ℝ ∞ fun p : E × ℝ => L (a (p.2 • p.1)) p.1 :=
-    (L.contDiff.comp h1).clm_apply contDiff_fst
+  have h2 : ContDiff ℝ ∞ fun p : E × ℝ => L (a (p.2 • p.1)) p.1 := by
+    have h3 : ContDiff ℝ ∞ fun p : E × ℝ => L (a (p.2 • p.1)) := L.contDiff.comp h1
+    exact h3.clm_apply contDiff_fst
   exact (contDiff_snd.pow q).smul h2
 
 theorem contDiff_cone0 {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff ℝ ∞ a) :
@@ -71,12 +72,9 @@ theorem hasFDerivAt_cone0_apply {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff �
   have h2 := intervalIntegral.hasFDerivAt_integral_of_contDiffOn (μ := volume) (f := f)
     (x₀ := z) (u := Set.univ) Filter.univ_mem (a := 0) (b := 1)
     (hF.of_le (by exact_mod_cast le_top)).contDiffOn
-  have hD : ∀ t : ℝ, HasFDerivAt (fun y => f y t)
-      (t ^ q • (((ContinuousAlternatingMap.apply ℝ E ℂ w).comp
-          (curryLeftLI (𝕜 := ℝ) (E := E) (F := ℂ) (n := q)).toContinuousLinearMap).comp
-        ((fderiv ℝ a (t • z)).comp (t • ContinuousLinearMap.id ℝ E))).flip z +
-        t ^ q • (ContinuousAlternatingMap.apply ℝ E ℂ w).comp (a (t • z)).curryLeft) z := by
-    intro t
+  have hD : ∀ (t : ℝ) (u : E), fderiv ℝ (fun y => f y t) z u =
+      t ^ q • (fderiv ℝ a (t • z) (t • u) (Fin.cons z w) + a (t • z) (Fin.cons u w)) := by
+    intro t u
     let L : (E [⋀^Fin (q + 1)]→L[ℝ] ℂ) →L[ℝ] E →L[ℝ] ℂ :=
       (ContinuousLinearMap.compL ℝ E (E [⋀^Fin q]→L[ℝ] ℂ) ℂ
         (ContinuousAlternatingMap.apply ℝ E ℂ w)).comp
@@ -88,10 +86,10 @@ theorem hasFDerivAt_cone0_apply {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff �
         (L.comp ((fderiv ℝ a (t • z)).comp (t • ContinuousLinearMap.id ℝ E))) z :=
       L.hasFDerivAt.comp z h3
     have h5 := (h4.clm_apply (hasFDerivAt_id z)).const_smul (t ^ q)
-    refine h5.congr_fderiv ?_
-    ext u
-    change t ^ q • (_ + _) = t ^ q • _ + t ^ q • _
-    rw [smul_add, add_comm]
+    have h6 : (fun y => f y t) = fun y => t ^ q • L (a (t • y)) (id y) := rfl
+    rw [h6, h5.fderiv]
+    change t ^ q • (_ + _) = _
+    rw [add_comm]
     rfl
   rw [h1, h2.fderiv]
   have hc : Continuous fun t : ℝ => fderiv ℝ (fun y => f y t) z := by
@@ -102,9 +100,7 @@ theorem hasFDerivAt_cone0_apply {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff �
   rw [ContinuousLinearMap.intervalIntegral_apply (hc.intervalIntegrable 0 1)]
   refine intervalIntegral.integral_congr fun t _ => ?_
   dsimp only
-  rw [(hD t).fderiv]
-  change t ^ q • (fderiv ℝ a (t • z) (t • u) (Fin.cons z w)) + t ^ q • a (t • z) (Fin.cons u w) = _
-  rw [map_smul, smul_add]
+  rw [hD t u, map_smul]
   rfl
 
 /-- **The cone formula** in positive degree. -/
@@ -141,7 +137,7 @@ theorem extDeriv_cone0 {q : ℕ} {a : Field E (q + 1)} (ha : ContDiff ℝ ∞ a)
       ∫ t in (0 : ℝ)..1, ∑ i : Fin (q + 1), (-1 : ℤ) ^ (i : ℕ) • (t ^ q •
         (t • fderiv ℝ a (t • z) (v i) (Fin.cons z (i.removeNth v)) +
           a (t • z) (Fin.cons (v i) (i.removeNth v)))) := by
-    rw [intervalIntegral.integral_finsetSum fun i _ =>
+    rw [intervalIntegral.integral_finsetSum fun (i : Fin (q + 1)) _ =>
       (show Continuous fun t : ℝ => (-1 : ℤ) ^ (i : ℕ) • (t ^ q •
         (t • fderiv ℝ a (t • z) (v i) (Fin.cons z (i.removeNth v)) +
           a (t • z) (Fin.cons (v i) (i.removeNth v)))) from
