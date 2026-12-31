@@ -149,8 +149,9 @@ section Transfer
 variable {K : Type} [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K]
   [Taut.IsHypScalar K] {n : ℕ}
 
-theorem measureEquivalent_of_evenDim (hstep : Taut.OpenDegreeStep) (hn : 2 ≤ n) (hN : 6 ≤ n * Module.finrank ℝ K)
-    (hev : Even (n * Module.finrank ℝ K)) (hex : Taut.ExistsUniformLattice K n)
+theorem measureEquivalent_of_evenDim (hdeg : Taut.NaturalDegreeNeZero.{0, 0} K n)
+    (hn : 2 ≤ n) (hN : 6 ≤ n * Module.finrank ℝ K)
+     (hex : Taut.ExistsUniformLattice K n)
     (μ : Measure (isomGroup K n)) [μ.IsHaarMeasure] (Γ : Subgroup (isomGroup K n))
     (hΓ : IsLattice μ Γ) (Λ : Type) [Group Λ] [Countable Λ] (h : MeasureEquivalent Λ Γ) :
     ∃ ρ : Λ →* isomGroup K n, Finite ρ.ker ∧ IsLattice μ ρ.range := by
@@ -158,7 +159,7 @@ theorem measureEquivalent_of_evenDim (hstep : Taut.OpenDegreeStep) (hn : 2 ≤ n
   have he' := continuous_isomEquiv_symm (K := K) (n := n)
   haveI : (μ.map (isomEquiv K n)).IsHaarMeasure := (isomEquiv K n).isHaarMeasure_map μ he he'
   have h1 := hΓ.map (isomEquiv K n) he he'
-  obtain ⟨ρ, hρ, hρL⟩ := Taut.measureEquivalent_evenDim K n hstep hn hN hev hex
+  obtain ⟨ρ, hρ, hρL⟩ := Taut.measureEquivalent_evenDim K n hdeg hn hN hex
     (μ.map (isomEquiv K n)) Λ _ ⟨h1.discrete, h1.covolume⟩
     (h.toTaut.congr_right ((isomEquiv K n).subgroupMap Γ))
   refine ⟨((isomEquiv K n).symm : _ →* isomGroup K n).comp ρ, ?_, ?_⟩
@@ -175,8 +176,9 @@ theorem measureEquivalent_of_evenDim (hstep : Taut.OpenDegreeStep) (hn : 2 ≤ n
     rw [Measure.map_map he'.measurable he.measurable, h4, Measure.map_id, MonoidHom.map_range] at h3
     exact h3
 
-theorem isTaut_of_evenDim (hstep : Taut.OpenDegreeStep) (hn : 2 ≤ n) (hN : 6 ≤ n * Module.finrank ℝ K)
-    (hev : Even (n * Module.finrank ℝ K)) (hex : Taut.ExistsUniformLattice K n)
+theorem isTaut_of_evenDim (hdeg : Taut.NaturalDegreeNeZero.{0, 0} K n)
+    (hn : 2 ≤ n) (hN : 6 ≤ n * Module.finrank ℝ K)
+     (hex : Taut.ExistsUniformLattice K n)
     (μ : Measure (isomGroup K n)) [μ.IsHaarMeasure] : IsTaut μ := by
   intro Ω _ _ act m hm
   have he := continuous_isomEquiv (K := K) (n := n)
@@ -233,7 +235,7 @@ theorem isTaut_of_evenDim (hstep : Taut.OpenDegreeStep) (hn : 2 ≤ n) (hN : 6 �
         change j (e.symm (g * p.1), p.2) = (e.symm 1, e.symm g) • j (e.symm p.1, p.2)
         rw [map_mul, map_one]
         exact hp
-  obtain ⟨⟨Φ, hΦ⟩, huniq⟩ := Taut.isTaut_evenDim K n hstep hn hN hev hex (μ.map e) Ω m hc
+  obtain ⟨⟨Φ, hΦ⟩, huniq⟩ := Taut.isTaut_evenDim K n hdeg hn hN hex (μ.map e) Ω m hc
   refine ⟨⟨e.symm ∘ Φ, he'.measurable.comp hΦ.measurable, fun g h => ?_⟩, fun Φ₁ Φ₂ h1 h2 => ?_⟩
   · filter_upwards [hΦ.equivariant (e g) (e h)] with ω hω
     change e.symm (Φ ((g, h) • ω)) = g * e.symm (Φ ω) * h⁻¹

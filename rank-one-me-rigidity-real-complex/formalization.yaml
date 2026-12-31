@@ -7,7 +7,7 @@ project:
   description: >-
     Every countable group measure equivalent to a lattice in the isometry group of real hyperbolic space of even dimension at
     least 6, or of complex hyperbolic space of complex dimension at least 3, is such a lattice up to a finite kernel, and these
-    groups are taut. The Lean proof is unfinished: the nonvanishing of the degree of the natural map is not proved.
+    groups are taut. The Lean proof is unfinished: the theorems assume the density of pullbacks by the natural maps (PullbackDensity), which is not proved.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -44,31 +44,28 @@ related_formalizations:
 
 status:
   scope: >-
-    Unfinished. The four theorems of Challenge.lean are derived from one statement, naturalDegreeNeZero, which has a sorry.
-  sorry_count: 1
+    Unfinished. Four conditional theorems: each statement of Challenge.lean follows from PullbackDensity, a
+    proposition that is not proved (RankOneMERigidity/Reduction/Degree.lean).
+  sorry_count: 0
   sorry_in_definitions: 0
-  axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+  axioms: [propext, Classical.choice, Quot.sound]
   main_results:
-    - declaration: RankOneMERigidity.measureEquivalent_real_lattice
+    - declaration: RankOneMERigidity.measureEquivalent_real_lattice_of
       file: RankOneMERigidity/Solution.lean
-      sorry_count: 1
-      axioms: [propext, sorryAx, Classical.choice, Quot.sound]
-      comparator_config: comparator-rank-one-me-rigidity-real-complex.json
-    - declaration: RankOneMERigidity.measureEquivalent_complex_lattice
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: RankOneMERigidity.measureEquivalent_complex_lattice_of
       file: RankOneMERigidity/Solution.lean
-      sorry_count: 1
-      axioms: [propext, sorryAx, Classical.choice, Quot.sound]
-      comparator_config: comparator-rank-one-me-rigidity-real-complex.json
-    - declaration: RankOneMERigidity.isTaut_real_isomGroup
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: RankOneMERigidity.isTaut_real_isomGroup_of
       file: RankOneMERigidity/Solution.lean
-      sorry_count: 1
-      axioms: [propext, sorryAx, Classical.choice, Quot.sound]
-      comparator_config: comparator-rank-one-me-rigidity-real-complex.json
-    - declaration: RankOneMERigidity.isTaut_complex_isomGroup
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: RankOneMERigidity.isTaut_complex_isomGroup_of
       file: RankOneMERigidity/Solution.lean
-      sorry_count: 1
-      axioms: [propext, sorryAx, Classical.choice, Quot.sound]
-      comparator_config: comparator-rank-one-me-rigidity-real-complex.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
 
 automation:
   methods:
@@ -95,22 +92,22 @@ alignment:
       lean: RankOneMERigidity.measureEquivalent_real_lattice
       module: RankOneMERigidity.Challenge
       status: "stated"
-      note: "Proof incomplete: one sorry."
+      note: "Proved only under the hypothesis PullbackDensity."
     - source: "arXiv:1006.5193v2, pages 2 and 10, rigidity without integrability"
       lean: RankOneMERigidity.measureEquivalent_complex_lattice
       module: RankOneMERigidity.Challenge
       status: "stated"
-      note: "Proof incomplete: one sorry."
+      note: "Proved only under the hypothesis PullbackDensity."
     - source: "arXiv:1006.5193v2, pages 2 and 10, rigidity without integrability"
       lean: RankOneMERigidity.isTaut_real_isomGroup
       module: RankOneMERigidity.Challenge
       status: "stated"
-      note: "Proof incomplete: one sorry."
+      note: "Proved only under the hypothesis PullbackDensity."
     - source: "arXiv:1006.5193v2, pages 2 and 10, rigidity without integrability"
       lean: RankOneMERigidity.isTaut_complex_isomGroup
       module: RankOneMERigidity.Challenge
       status: "stated"
-      note: "Proof incomplete: one sorry."
+      note: "Proved only under the hypothesis PullbackDensity."
 
 acknowledgements: >-
   R. J. Zimmer (the question); U. Bader, A. Furman and R. Sauer (tautness and the reduction); G. Besson, G. Courtois and

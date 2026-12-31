@@ -79,40 +79,39 @@ end RankOneMERigidity.Lib.Taut
 namespace RankOneMERigidity.Lib.Taut
 
 variable (K : Type) [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K] [IsHypScalar K]
-  (n : ℕ) (hstep : OpenDegreeStep)
+  [MeasurableSpace K] [BorelSpace K]
+  (n : ℕ) (hdeg : NaturalDegreeNeZero.{0, 0} K n)
 
-include hstep in
+include hdeg in
 /-- A lattice all of whose ergodic self-couplings are given by isometries. -/
 theorem exists_rigid_lattice (hn : 2 ≤ n) (hN : 6 ≤ n * Module.finrank ℝ K)
-    (hev : Even (n * Module.finrank ℝ K)) (hex : ExistsUniformLattice K n) :
+    (hex : ExistsUniformLattice K n) :
     ∃ Γ : Subgroup (hypGroup K n), IsUniformLattice Γ ∧
       ∀ (Ω : Type) [MeasurableSpace Ω] [StandardBorelSpace Ω] [MulAction (Γ × Γ) Ω]
         (m : Measure Ω), IsCoupling Γ Γ m → IsErgodic Γ Γ m →
           IsGivenByIsometries Γ Γ (Hyp K n) m := by
   obtain ⟨Γ, hΓ, hO⟩ := exists_oriented_uniformLattice K n hex
   refine ⟨Γ, hΓ, fun Ω _ _ _ m hc he => ?_⟩
-  letI : MeasurableSpace K := borel K
-  haveI : BorelSpace K := ⟨rfl⟩
-  exact isGivenByIsometries_of_degree (hstep K n hn hN hev) hn (by omega) hΓ hO hc he
+  exact isGivenByIsometries_of_degree hdeg hn (by omega) hΓ hO hc he
 
-include hstep in
+include hdeg in
 /-- The isometry group is taut. -/
 theorem isTaut_evenDim (hn : 2 ≤ n) (hN : 6 ≤ n * Module.finrank ℝ K)
-    (hev : Even (n * Module.finrank ℝ K)) (hex : ExistsUniformLattice K n)
+    (hex : ExistsUniformLattice K n)
     (μ : Measure (Hyp K n ≃ᵢ Hyp K n)) [μ.IsHaarMeasure] : Couplings.IsTaut μ := by
-  obtain ⟨Γ, hΓ, h⟩ := exists_rigid_lattice K n hstep hn hN hev hex
+  obtain ⟨Γ, hΓ, h⟩ := exists_rigid_lattice K n hdeg hn hN hex
   exact Couplings.isTaut_isom hn hΓ h μ
 
-include hstep in
+include hdeg in
 /-- All countable groups that are measure equivalent to a lattice are lattices, up to a finite
 kernel. -/
 theorem measureEquivalent_evenDim (hn : 2 ≤ n) (hN : 6 ≤ n * Module.finrank ℝ K)
-    (hev : Even (n * Module.finrank ℝ K)) (hex : ExistsUniformLattice K n)
+    (hex : ExistsUniformLattice K n)
     (μ : Measure (Hyp K n ≃ᵢ Hyp K n)) [μ.IsHaarMeasure] (Λ : Type) [Group Λ] [Countable Λ]
     (Γ' : Subgroup (Hyp K n ≃ᵢ Hyp K n)) (hΓ' : Couplings.IsLattice μ Γ')
     (hme : MeasureEquivalent Λ Γ') :
     ∃ ρ : Λ →* (Hyp K n ≃ᵢ Hyp K n), Finite ρ.ker ∧ Couplings.IsLattice μ ρ.range := by
-  obtain ⟨Γ, hΓ, h⟩ := exists_rigid_lattice K n hstep hn hN hev hex
+  obtain ⟨Γ, hΓ, h⟩ := exists_rigid_lattice K n hdeg hn hN hex
   haveI : IsIsometricSMul Γ (Hyp K n) := isIsometricSMul_subgroup Γ
   have ha : IsUniformAction Γ (Hyp K n) := uniformActionOfLattice K n Γ hΓ
   haveI : Countable Γ := countable_of_isUniformAction ha

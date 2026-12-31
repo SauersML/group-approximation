@@ -1,7 +1,7 @@
 # Lattices in SO(2k,1) and SU(k,1), k >= 3, under measure equivalence, without integrability
 
 **Unfinished: one step is not proved.** The four statements are verified in Lean only under the
-hypothesis `OpenDegreeStep`.
+hypothesis `PullbackDensity`.
 
 ## Statements (`RankOneMERigidity/Challenge.lean`)
 
@@ -21,17 +21,19 @@ SauersML/group-approximation (commit a5f86fa2e7). It has had AI review only.
 * **Main theorems.** `RankOneMERigidity.measureEquivalent_real_lattice_of`,
   `RankOneMERigidity.measureEquivalent_complex_lattice_of`,
   `RankOneMERigidity.isTaut_real_isomGroup_of`, `RankOneMERigidity.isTaut_complex_isomGroup_of`
-  (`RankOneMERigidity/Solution.lean`). Each gives a statement of the Challenge from the
-  hypothesis `OpenDegreeStep`.
+  (`RankOneMERigidity/Solution.lean`). Each gives a statement of the Challenge from a
+  hypothesis on density of pullbacks.
 
-`OpenDegreeStep` (`RankOneMERigidity/Reduction/Degree.lean`) says: for an ergodic self-coupling of
-a cocompact lattice, in even real dimension at least 6, the degree of a natural map is not zero. It
-is Steps 1-4 of the paper proof. It is the paper's own argument, not a theorem of the literature,
-and it is the mathematical core of the result. Everything else is proved: a lattice that preserves
-the orientation, boundary maps, natural maps and degrees, the volume argument, and the reduction of
-Bader, Furman and Sauer to all measure equivalent groups.
+The hypothesis is `PullbackDensity` (`RankOneMERigidity/Reduction/Degree.lean`): for the natural
+maps of an ergodic self-coupling, every smooth closed square integrable form of middle degree on
+the coupling side is an `L^2` limit of sums of pullbacks `f F^*c` and of exact forms. This is the
+conclusion of Step 4 of the paper proof, where it follows from von Neumann dimension theory and the
+`L^2` de Rham theorem. It is the paper's own step, not a theorem of the literature, and it is not
+proved here. No von Neumann algebra, Hodge theory or cohomology occurs in its statement.
 
-One change against the paper: the degree is shown nonzero in both directions, so the volume
-argument gives equal covolumes, and Step 5's Euler characteristic count is not needed.
+Everything else is proved, including that the degree of the natural map is not zero if the
+hypothesis holds: an unfolding over the group, Stokes' theorem against `C^1` pullbacks, and two
+explicit forms on the ball that do not pair to zero. Against the paper: the degree is shown nonzero
+in both directions, so Step 5 (the Euler characteristic) is not needed.
 
 Text and code by AI agents, directed by Sauers. No human expert has reviewed this work.
