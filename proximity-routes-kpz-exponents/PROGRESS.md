@@ -92,6 +92,24 @@ Section 7 and the tools of Proposition 8.1 (added 12-31, second session):
 
 All of the above builds in `[library]` mode (commit efe6235487).
 
+## Chapter 2 (folder `ProximityRoutesKPZ/Ch2/`, lemma list in PLAN.md) — started, far from complete
+
+Green in `[library]` mode at commit 10fb9753fb:
+* `ExpNorm.lean`: `ExpBound P X a` (`|X|_1 <= a`), `expNorm`, triangle, maximum of N, tail, moment
+  and linear-tail criteria, the infimum is attained.
+* `Deviation.lean`: rotation invariance, `map_T_eq`; `tau`, `qdev`; `q(s) <= C s`
+  (`exists_expBound_dev`); `E T_s >= s`, `E T_s / s -> 1` (`exists_mu_dev`).
+* `Local.lean`: statement (1.1) (`Linear.exists_linear_route_all`): one exponentially rare event
+  for all vertices within distance 1 of two places, and the points nearest to them.
+* `Records.lean`: `Mq`, `Rq`, `IsRecord`, `R = o(t)`, records, the iteration of Proposition 3.3
+  (`exists_ratio_bound`), Corollary 7.2 from Propositions 7.1 and 3.3 (`many_records`).
+* `EfronStein.lean`: `efron_stein`.
+
+Next: local errors `e(q)` and (1.2) from `exists_linear_route_all` and `exists_expBound_of_tail`
+(maxima by `ExpBound.sup`); the event `N_a` with locality (cf. `Fence.lean`); then `q(s) = o(s)`
+(upper bound by concatenating localized segment costs, independent when far apart; with
+`E T_s / s -> 1` and bounded second moments this gives `L^1` convergence); then Section 2.
+
 ## Open
 
 `OpenBounds` in `Solution.lean`: `LengthBounds` and `WanderingOrder` between the nearest points,
