@@ -145,10 +145,10 @@ noncomputable def wordBound (K : Kinds A) (κ : ℕ) (ρ : List (Bool ⊕ A) →
             (2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l *
                 K.wordEnergy (fun w ↦ if w ∈ K.full.filter K.Regular then g w else lo)
               + (4 * Real.exp (1 - K.T / 250)
-                  + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000))) * (hi - lo) ^ 2)
+                  + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000))) * (hi - lo) ^ 2)
           + 2 * (K.B10 * Real.exp (2 * (C0 + 30 * ε * K.l₁)))
             * (36000 * (K.T + 1) *
-                Real.exp (C0 + (C0 + 30 * ε * K.l₁) - 9 * K.l₁ / 200)) * (hi - lo) ^ 2)
+                Real.exp (C0 + (C0 + 30 * ε * K.l₁) - 3 * K.l₁ / 100)) * (hi - lo) ^ 2)
 
 /-- **The variance over the words**, in the form used by `mass_mul_vari_le_of_model`. -/
 theorem variance_le_wordBound {K : Kinds A} (h : K.Good) (sym : K.Symm) (κ : ℕ) {ε C0 : ℝ}
@@ -160,8 +160,8 @@ theorem variance_le_wordBound {K : Kinds A} (h : K.Good) (sym : K.Symm) (κ : �
       (K.Regular (u ++ v) ∨ ∃ x ∈ K.full, K.Regular x ∧ K.ker x (u ++ v) ≠ 0) →
       Real.exp (-(C0 + ε * K.cost2 κ u v)) ≤ ρ (u ++ v))
     (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
-    (h2 : (K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000) ≤ 1 / 2)
-    (h3 : 100000 * (K.T + 1) * Real.exp (3 * C0 + 90 * ε * K.l₁ - 9 * K.l₁ / 200) ≤ 1)
+    (h2 : (K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000) ≤ 1 / 2)
+    (h3 : 100000 * (K.T + 1) * Real.exp (3 * C0 + 90 * ε * K.l₁ - 3 * K.l₁ / 100) ≤ 1)
     (g : List (Bool ⊕ A) → ℝ) (lo hi : ℝ) (hg : ∀ x, lo ≤ g x ∧ g x ≤ hi) :
     variance (K.trueLaw ρ) (fun x ↦ g x.1) ≤ wordBound K κ ρ C0 ε g lo hi :=
   Kinds.variance_regular_le h sym κ ε0 ε1 εκ C00 hκ hl hT ρ0 hup hlow h1 h2 h3 g lo hi hg

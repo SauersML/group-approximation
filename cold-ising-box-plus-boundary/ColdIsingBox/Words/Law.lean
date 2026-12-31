@@ -68,7 +68,8 @@ structure Good : Prop where
   w_pos : ∀ a, 1 ≤ K.w a
   w_le : ∀ a, K.w a ≤ K.l
   even_TY : Even ((K.T : ℤ) + K.Y)
-  Y_le : |K.Y| ≤ 1
+  /-- the ends of the word may differ in height by a small part of the quiet stretches -/
+  Y_le : |K.Y| ≤ 1 + (K.l₁ / 100 : ℕ)
   T_large : 1000 ≤ K.T
   l_le : 100 * K.l ≤ K.T
   l₁_le : 4 * K.l₁ ≤ K.T

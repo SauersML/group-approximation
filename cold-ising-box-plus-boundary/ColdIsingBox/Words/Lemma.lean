@@ -258,10 +258,10 @@ noncomputable def wordEnergy (K : Kinds A) (g : List (Bool ⊕ A) → ℝ) : ℝ
 
 /-- **Lemma 5: words with quiet ends.** -/
 theorem variance_words_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
-    (h2 : (K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000) ≤ 1 / 2)
+    (h2 : (K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000) ≤ 1 / 2)
     (g : List (Bool ⊕ A) → ℝ) (lo hi : ℝ) (hg : ∀ x, lo ≤ g x ∧ g x ≤ hi) :
     K.wordVar g ≤ 2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l * K.wordEnergy g
-      + (4 * Real.exp (1 - K.T / 250) + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000)))
+      + (4 * Real.exp (1 - K.T / 250) + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000)))
         * (hi - lo) ^ 2 := by
   classical
   set G := K.typical with hG
@@ -335,7 +335,7 @@ theorem variance_words_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
       linarith [(hg x).1, (hg x).2, (Fb n cp).1, (Fb n cp).2]
   set W : ℝ := ∑ n ∈ G, K.law n * K.V g n with hW
   have W0 : 0 ≤ W := sum_nonneg fun n _ ↦ mul_nonneg (l0 n) (V_nonneg g n)
-  have μc : ∑ n ∈ Gᶜ, K.law n ≤ (K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000) := by
+  have μc : ∑ n ∈ Gᶜ, K.law n ≤ (K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000) := by
     have t := sum_exact_untypical h
     have le0 : K.exact K.none0 ≤ ∑ n, K.exact n :=
       single_le_sum (fun n _ ↦ exact_nonneg h n) (mem_univ _)
@@ -343,7 +343,7 @@ theorem variance_words_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
     rw [← sum_div, div_le_iff₀ (sum_exact_pos h), mul_comm]
     exact t.trans (mul_le_mul_of_nonneg_right le0 (by positivity))
   have inside : ∑ n, K.law n * K.V g n ≤
-      W + (K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000) * O ^ 2 := by
+      W + (K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000) * O ^ 2 := by
     rw [← sum_add_sum_compl G]
     refine add_le_add le_rfl (le_trans ?_ (mul_le_mul_of_nonneg_right μc (sq_nonneg _)))
     rw [sum_mul]

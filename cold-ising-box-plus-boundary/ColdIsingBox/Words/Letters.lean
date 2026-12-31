@@ -569,7 +569,7 @@ theorem card_le_of_code {α β' : Type*} [Fintype α] [DecidableEq α] (B : Fins
 theorem good_of_small (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ}
     (small : ∑ b : S.Letter r l,
       (S.W b.1 * S.lam r l ^ b.1.length) * Real.exp (30 * (S.bsize b.1 : ℝ)) ≤ 1 / 1000)
-    (even_TY : Even ((T : ℤ) + Y)) (Y_le : |Y| ≤ 1) (T_large : 1000 ≤ T) (l_le : 100 * l ≤ T)
+    (even_TY : Even ((T : ℤ) + Y)) (Y_le : |Y| ≤ 1 + (l₁ / 100 : ℕ)) (T_large : 1000 ≤ T) (l_le : 100 * l ≤ T)
     (l₁_le : 4 * l₁ ≤ T) : (S.kinds r l T Y l₁).Good := by
   have d : ∀ b : S.Letter r l, S.IsDefect r l b.1 := fun b ↦ (mem_alphabet h).1 b.2
   have len : ∀ b : S.Letter r l, 1 ≤ b.1.length := fun b ↦ by
@@ -603,7 +603,7 @@ theorem good (h : S.Good) {r l T : ℕ} {Y : ℤ} {l₁ : ℕ} {β c : ℝ} (β0
     (hq : ∀ t, S.q t ≤ Real.exp (-β * S.sz t))
     (hc : 2 * Real.exp (-c) + ∑ t, Real.exp (-c * S.sz t) ≤ 1)
     (hβ : (2 * r + 2) * (c + 38) ≤ β)
-    (even_TY : Even ((T : ℤ) + Y)) (Y_le : |Y| ≤ 1) (T_large : 1000 ≤ T) (l_le : 100 * l ≤ T)
+    (even_TY : Even ((T : ℤ) + Y)) (Y_le : |Y| ≤ 1 + (l₁ / 100 : ℕ)) (T_large : 1000 ≤ T) (l_le : 100 * l ≤ T)
     (l₁_le : 4 * l₁ ≤ T) : (S.kinds r l T Y l₁).Good :=
   good_of_small h (small_tail h β0 hq hc hβ) even_TY Y_le T_large l_le l₁_le
 

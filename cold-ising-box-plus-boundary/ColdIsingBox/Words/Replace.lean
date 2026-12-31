@@ -853,7 +853,7 @@ theorem variance_true_le {ρ : List (Bool ⊕ A) → ℝ} (ρ0 : ∀ x ∈ K.ful
     (hrep : ∀ x ∈ G, x ∈ K.full → ∀ y, K.ker x y ≠ 0 → ρ x ≤ Real.exp b * ρ y)
     (hG : (∑ w ∈ K.free, K.wwt w) / 2 ≤ ∑ w ∈ K.free.filter (· ∈ G), K.wwt w)
     (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
-    (h2 : (K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000) ≤ 1 / 2)
+    (h2 : (K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000) ≤ 1 / 2)
     (g : List (Bool ⊕ A) → ℝ) (lo hi : ℝ) (hg : ∀ x, lo ≤ g x ∧ g x ≤ hi) :
     variance (K.trueLaw ρ) (fun x ↦ g x.1) ≤
       2 * (∑ x : ↥K.full, ∑ y : ↥K.full, K.trueLaw ρ x *
@@ -863,7 +863,7 @@ theorem variance_true_le {ρ : List (Bool ⊕ A) → ℝ} (ρ0 : ∀ x ∈ K.ful
         * (2 * Real.exp (2 * b) *
             (2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l * K.wordEnergy (fun w ↦ if w ∈ G then g w else lo)
               + (4 * Real.exp (1 - K.T / 250)
-                  + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000))) * (hi - lo) ^ 2)
+                  + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000))) * (hi - lo) ^ 2)
           + (∑ x : ↥K.full with x.1 ∉ G, condLaw (K.trueLaw ρ) K.quietSet x) * (hi - lo) ^ 2) := by
   classical
   set π := K.trueLaw ρ with hπd
@@ -1091,7 +1091,7 @@ theorem variance_true_le {ρ : List (Bool ⊕ A) → ℝ} (ρ0 : ∀ x ∈ K.ful
       2 * Real.exp (2 * b) *
           (2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l * K.wordEnergy gc
             + (4 * Real.exp (1 - K.T / 250)
-                + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000))) * (hi - lo) ^ 2)
+                + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000))) * (hi - lo) ^ 2)
         + (∑ x : ↥K.full with x.1 ∉ G, condLaw π Q x) * (hi - lo) ^ 2 := by
     refine step2.trans (add_le_add ?_ (mul_le_mul_of_nonneg_right rest (sq_nonneg _)))
     exact mul_le_mul_of_nonneg_left (vfree.trans words)

@@ -236,7 +236,7 @@ theorem durWords_mass (n : ℕ) : 999 / 1000 ≤ ∑ w ∈ K.durWords n, K.wwt w
 /-- **The cost of conditioning on the end point**: the words with quiet ends which end at the
 right place have a weight that is not small. -/
 theorem free_mass_ge (sym : K.Symm) :
-    Real.exp (-(K.l₁ : ℝ) / 200) / (3 * (K.T + 1)) ≤ ∑ w ∈ K.free, K.wwt w := by
+    Real.exp (-(K.l₁ : ℝ) / 50) / (3 * (K.T + 1)) ≤ ∑ w ∈ K.free, K.wwt w := by
   obtain ⟨σ, inv, sp⟩ := sym
   set m : Bool ⊕ A → Bool ⊕ A := Sum.map not σ with hm
   have minv : Function.Involutive m := by
@@ -267,22 +267,24 @@ theorem free_mass_ge (sym : K.Symm) :
   obtain ⟨y0, hy0⟩ := h.even_TY
   set δ := K.Y.natAbs with hδ
   set n := (K.T - 2 * K.l₁ - δ) / 2 with hn
-  have dY : δ = 0 ∨ δ = 1 := by omega
+  have dY : δ ≤ 1 + K.l₁ / 100 := by omega
   have len : 2 * n + 2 * K.l₁ + δ = K.T := by omega
-  -- the sign in front
-  set e : List (Bool ⊕ A) := if K.Y = 1 then [.inl true] else if K.Y = -1 then [.inl false]
-    else [] with he
+  -- the signs in front
+  set e : List (Bool ⊕ A) := List.replicate δ (.inl (decide (0 ≤ K.Y))) with he
   have ep : K.wdur e = δ ∧ K.wdisp e = K.Y ∧ K.wwt e = K.P ^ δ ∧ e.length = δ ∧
       ∀ x ∈ e, ∃ b, x = .inl b := by
-    rw [he]
-    split_ifs with a b
-    · have d1 : δ = 1 := by omega
-      simp [d1, wdur, wdisp, wwt, dur, disp, wt, a]
-    · have d1 : δ = 1 := by omega
-      simp [d1, wdur, wdisp, wwt, dur, disp, wt, b]
-    · have c : K.Y = 0 := by omega
-      have d0 : δ = 0 := by omega
-      simp [d0, wdur, wdisp, wwt, c]
+    refine ⟨?_, ?_, ?_, by rw [he, List.length_replicate],
+      fun x hx ↦ ⟨_, List.eq_of_mem_replicate hx⟩⟩
+    · rw [he]
+      simp [wdur, dur]
+    · rw [he]
+      by_cases c : 0 ≤ K.Y
+      · simp [wdisp, disp, c]
+        omega
+      · simp [wdisp, disp, c]
+        omega
+    · rw [he]
+      simp [wwt, wt]
   -- the signs of the end
   set Sg : Finset (List (Bool ⊕ A)) :=
     (univ : Finset (Fin K.l₁ → Bool)).image fun f ↦ (List.ofFn f).map Sum.inl with hSg
@@ -320,7 +322,7 @@ theorem free_mass_ge (sym : K.Symm) :
   -- the half words
   set Wn := (K.durWords n).filter fun w ↦ |K.wdisp w| ≤ (n : ℤ) with hWn
   have Wmass : 998 / 1000 ≤ ∑ w ∈ Wn, K.wwt w := by
-    have n249 : 249 ≤ n := by omega
+    have n240 : 240 ≤ n := by omega
     have fast := sum_weight_fast_le h (τ := n)
       ((K.durWords n).filter fun w ↦ ¬|K.wdisp w| ≤ (n : ℤ))
       (fun w hw ↦ (mem_durWords h).1 (mem_filter.1 hw).1)
@@ -337,7 +339,7 @@ theorem free_mass_ge (sym : K.Symm) :
         exact le_trans (by norm_num)
           (pow_le_pow_left₀ (by norm_num) (show (2.7 : ℝ) ≤ Real.exp 1 by linarith) 8)
       have h2 : -(n : ℝ) / 5 ≤ -8 := by
-        have : (249 : ℝ) ≤ n := by exact_mod_cast n249
+        have : (240 : ℝ) ≤ n := by exact_mod_cast n240
         linarith
       refine (Real.exp_le_exp.2 h2).trans ?_
       rw [Real.exp_neg, one_div]
@@ -542,17 +544,47 @@ theorem free_mass_ge (sym : K.Symm) :
   have sq0 : 0 ≤ ∑ y ∈ D, a y ^ 2 := sum_nonneg fun y _ ↦ sq_nonneg _
   have c' : (D.card : ℝ) ≤ K.T + 1 := by exact_mod_cast card
   have s2 := sqm.trans (cs.trans (mul_le_mul_of_nonneg_right c' sq0))
-  have half : 0.499 ≤ K.P ^ δ := by
-    rcases dY with d | d <;> rw [d]
-    · norm_num
-    · rw [pow_one]
+  have half : 0.499 * Real.exp (-(7 * K.l₁ / 1000)) ≤ K.P ^ δ := by
+    have p0 : (0.499 : ℝ) ≤ K.P := by
       norm_num
       linarith
-  have final := mul_le_mul half (le_refl (∑ y ∈ D, a y ^ 2)) sq0 (by positivity)
+    have p1 : K.P ≤ 1 := by linarith [(P_bounds h).2]
+    have x7 : Real.exp (-(7 / 10)) ≤ (0.499 : ℝ) := by
+      have c : (1000 / 499 : ℝ) ≤ Real.exp (7 / 10) :=
+        le_trans (by norm_num [sum_range_succ, Nat.factorial])
+          (Real.sum_le_exp_of_nonneg (by norm_num) 6)
+      rw [Real.exp_neg]
+      refine (inv_anti₀ (by norm_num) c).trans ?_
+      norm_num
+    set k := δ - 1 with hk
+    refine le_trans ?_ (pow_le_pow_of_le_one (P_pos h).le p1 (show δ ≤ k + 1 by omega))
+    rw [pow_succ, mul_comm]
+    refine mul_le_mul ?_ p0 (by norm_num) (pow_nonneg (P_pos h).le _)
+    have c := pow_le_pow_left₀ (Real.exp_pos _).le (x7.trans p0) k
+    refine le_trans (Real.exp_le_exp.2 ?_) (le_of_eq_of_le (Real.exp_nat_mul _ _) c)
+    have : 100 * (k : ℝ) ≤ K.l₁ := by exact_mod_cast (show 100 * k ≤ K.l₁ by omega)
+    linarith
+  have final := mul_le_mul half (le_refl (∑ y ∈ D, a y ^ 2)) sq0 (pow_nonneg (P_pos h).le _)
   rw [← pairs] at final s2
   refine le_trans ?_ (final.trans low)
   rw [div_le_iff₀ (by positivity)]
-  have e0 := (Real.exp_pos (-(K.l₁ : ℝ) / 200)).le
+  have ex : Real.exp (-(7 * K.l₁ / 1000)) * Real.exp (-(K.l₁ : ℝ) / 200) =
+      Real.exp (-(12 * K.l₁ / 1000)) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  have le : Real.exp (-(K.l₁ : ℝ) / 50) ≤ Real.exp (-(12 * K.l₁ / 1000)) := by
+    refine Real.exp_le_exp.2 ?_
+    have : (0 : ℝ) ≤ K.l₁ := Nat.cast_nonneg _
+    linarith
+  have c := mul_le_mul_of_nonneg_left s2 (show (0 : ℝ) ≤ 0.499 * Real.exp (-(7 * K.l₁ / 1000)) by
+    have := (Real.exp_pos (-(7 * (K.l₁ : ℝ) / 1000))).le
+    positivity)
+  have c' : 0.499 * 0.996 * Real.exp (-(12 * K.l₁ / 1000)) ≤
+      (K.T + 1) * (0.499 * Real.exp (-(7 * K.l₁ / 1000)) * ∑ p ∈ Pr, K.wwt p.1 * K.wwt p.2) := by
+    rw [← ex]
+    linarith
+  have := (Real.exp_pos (-(12 * (K.l₁ : ℝ) / 1000))).le
   linarith
 
 /-! ## The costs of the halves of typical words -/
@@ -822,8 +854,8 @@ theorem variance_regular_le (h : K.Good) (sym : K.Symm) (κ : ℕ) {ε C0 : ℝ}
       (K.Regular (u ++ v) ∨ ∃ x ∈ K.full, K.Regular x ∧ K.ker x (u ++ v) ≠ 0) →
       Real.exp (-(C0 + ε * K.cost2 κ u v)) ≤ ρ (u ++ v))
     (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
-    (h2 : (K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000) ≤ 1 / 2)
-    (h3 : 100000 * (K.T + 1) * Real.exp (3 * C0 + 90 * ε * K.l₁ - 9 * K.l₁ / 200) ≤ 1)
+    (h2 : (K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000) ≤ 1 / 2)
+    (h3 : 100000 * (K.T + 1) * Real.exp (3 * C0 + 90 * ε * K.l₁ - 3 * K.l₁ / 100) ≤ 1)
     (g : List (Bool ⊕ A) → ℝ) (lo hi : ℝ) (hg : ∀ x, lo ≤ g x ∧ g x ≤ hi) :
     variance (K.trueLaw ρ) (fun x ↦ g x.1) ≤
       2 * (∑ x : ↥K.full, ∑ y : ↥K.full, K.trueLaw ρ x *
@@ -834,10 +866,10 @@ theorem variance_regular_le (h : K.Good) (sym : K.Symm) (κ : ℕ) {ε C0 : ℝ}
             (2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l *
                 K.wordEnergy (fun w ↦ if w ∈ K.full.filter K.Regular then g w else lo)
               + (4 * Real.exp (1 - K.T / 250)
-                  + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000))) * (hi - lo) ^ 2)
+                  + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000))) * (hi - lo) ^ 2)
           + 2 * (K.B10 * Real.exp (2 * (C0 + 30 * ε * K.l₁)))
             * (36000 * (K.T + 1) *
-                Real.exp (C0 + (C0 + 30 * ε * K.l₁) - 9 * K.l₁ / 200)) * (hi - lo) ^ 2) := by
+                Real.exp (C0 + (C0 + 30 * ε * K.l₁) - 3 * K.l₁ / 100)) * (hi - lo) ^ 2) := by
   set G := K.full.filter K.Regular with hGd
   set B := C0 + 30 * ε * K.l₁ with hB
   have Tl := h.T_large
@@ -943,8 +975,8 @@ theorem variance_regular_le (h : K.Good) (sym : K.Symm) (κ : ℕ) {ε C0 : ℝ}
   have Zlow := free_mass_ge h sym
   rw [← hZf] at Zlow
   have T0 : (0 : ℝ) < K.T + 1 := by positivity
-  have gap : 36000 * (K.T + 1) * Real.exp (C0 + B - 9 * K.l₁ / 200) ≤ 36 / 100 := by
-    have le : C0 + B - 9 * K.l₁ / 200 ≤ 3 * C0 + 90 * ε * K.l₁ - 9 * K.l₁ / 200 := by
+  have gap : 36000 * (K.T + 1) * Real.exp (C0 + B - 3 * K.l₁ / 100) ≤ 36 / 100 := by
+    have le : C0 + B - 3 * K.l₁ / 100 ≤ 3 * C0 + 90 * ε * K.l₁ - 3 * K.l₁ / 100 := by
       have := mul_nonneg ε0 l1
       rw [hB]
       linarith
@@ -966,21 +998,21 @@ theorem variance_regular_le (h : K.Good) (sym : K.Symm) (κ : ℕ) {ε C0 : ℝ}
     rw [← hZf] at split
     have small : 6000 * Real.exp (-(K.l₁ : ℝ) / 20) ≤ Zf / 2 := by
       have a : Real.exp (-(K.l₁ : ℝ) / 20) =
-          Real.exp (-(9 * (K.l₁ : ℝ) / 200)) * Real.exp (-(K.l₁ : ℝ) / 200) := by
+          Real.exp (-(3 * (K.l₁ : ℝ) / 100)) * Real.exp (-(K.l₁ : ℝ) / 50) := by
         rw [← Real.exp_add]
         congr 1
         ring
-      have b : 36000 * (K.T + 1) * Real.exp (-(9 * (K.l₁ : ℝ) / 200)) ≤ 1 := by
-        have le : -(9 * (K.l₁ : ℝ) / 200) ≤ 3 * C0 + 90 * ε * K.l₁ - 9 * K.l₁ / 200 := by
+      have b : 36000 * (K.T + 1) * Real.exp (-(3 * (K.l₁ : ℝ) / 100)) ≤ 1 := by
+        have le : -(3 * (K.l₁ : ℝ) / 100) ≤ 3 * C0 + 90 * ε * K.l₁ - 3 * K.l₁ / 100 := by
           have := mul_nonneg ε0 l1
           linarith
         have := mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 le)
           (show (0 : ℝ) ≤ 36000 * (K.T + 1) by positivity)
         have z := mul_nonneg T0.le
-          (Real.exp_pos (3 * C0 + 90 * ε * K.l₁ - 9 * K.l₁ / 200)).le
+          (Real.exp_pos (3 * C0 + 90 * ε * K.l₁ - 3 * K.l₁ / 100)).le
         linarith
       rw [div_le_iff₀ (by positivity)] at Zlow
-      have c := mul_le_mul_of_nonneg_right b (Real.exp_pos (-(K.l₁ : ℝ) / 200)).le
+      have c := mul_le_mul_of_nonneg_right b (Real.exp_pos (-(K.l₁ : ℝ) / 50)).le
       have e : 36000 * (K.T + 1) * Real.exp (-(K.l₁ : ℝ) / 20) ≤ 3 * (K.T + 1) * Zf := by
         rw [a]
         linarith
@@ -1010,7 +1042,7 @@ theorem variance_regular_le (h : K.Good) (sym : K.Symm) (κ : ℕ) {ε C0 : ℝ}
     · rw [πv]
       exact div_nonneg (wr0 x) Ztpos.le
     · rw [sum_congr rfl fun x _ ↦ πv x, ← sum_div, div_self Ztpos.ne']
-  set η := 36000 * (K.T + 1) * Real.exp (C0 + B - 9 * K.l₁ / 200) with hη
+  set η := 36000 * (K.T + 1) * Real.exp (C0 + B - 3 * K.l₁ / 100) with hη
   have η0 : 0 ≤ η := mul_nonneg (by positivity) (Real.exp_pos _).le
   have badπ : ∑ x : ↥K.full with x.1 ∉ G, π x ≤ η := by
     have r := sum_bad_le h κ ε0 ε1 εκ hl hT ρ0 hup (K.full.filter fun w ↦ w ∉ G) (fun w hw ↦ by
@@ -1023,24 +1055,24 @@ theorem variance_regular_le (h : K.Good) (sym : K.Symm) (κ : ℕ) {ε C0 : ℝ}
     rw [e, div_le_iff₀ Ztpos]
     refine r.trans (le_trans ?_ (mul_le_mul_of_nonneg_left ZtG η0))
     have a : η * (Real.exp (-B) * (Zf / 2)) =
-        18000 * Real.exp (C0 - 9 * K.l₁ / 200) * ((K.T + 1) * Zf) := by
-      have : Real.exp (C0 + B - 9 * K.l₁ / 200) * Real.exp (-B) =
-          Real.exp (C0 - 9 * K.l₁ / 200) := by
+        18000 * Real.exp (C0 - 3 * K.l₁ / 100) * ((K.T + 1) * Zf) := by
+      have : Real.exp (C0 + B - 3 * K.l₁ / 100) * Real.exp (-B) =
+          Real.exp (C0 - 3 * K.l₁ / 100) := by
         rw [← Real.exp_add]
         congr 1
         ring
       rw [← this, hη]
       ring
     have b : Real.exp (C0 - K.l₁ / 20) =
-        Real.exp (C0 - 9 * K.l₁ / 200) * Real.exp (-(K.l₁ : ℝ) / 200) := by
+        Real.exp (C0 - 3 * K.l₁ / 100) * Real.exp (-(K.l₁ : ℝ) / 50) := by
       rw [← Real.exp_add]
       congr 1
       ring
-    have c : Real.exp (-(K.l₁ : ℝ) / 200) ≤ 3 * ((K.T + 1) * Zf) := by
+    have c : Real.exp (-(K.l₁ : ℝ) / 50) ≤ 3 * ((K.T + 1) * Zf) := by
       rw [div_le_iff₀ (by positivity)] at Zlow
       linarith
     rw [a, b]
-    have := mul_le_mul_of_nonneg_left c (Real.exp_pos (C0 - 9 * K.l₁ / 200)).le
+    have := mul_le_mul_of_nonneg_left c (Real.exp_pos (C0 - 3 * K.l₁ / 100)).le
     linarith
   -- the words with quiet ends have a large part of the true law
   have B10pos : 1 ≤ K.B10 := by
@@ -1153,12 +1185,12 @@ theorem variance_regular_le (h : K.Good) (sym : K.Symm) (κ : ℕ) {ε C0 : ℝ}
   have inner : 2 * Real.exp (4 * B) *
         (2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l * K.wordEnergy (fun w ↦ if w ∈ G then g w else lo)
           + (4 * Real.exp (1 - K.T / 250)
-              + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000))) * (hi - lo) ^ 2)
+              + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000))) * (hi - lo) ^ 2)
         + (∑ x : ↥K.full with x.1 ∉ G, condLaw π Q x) * (hi - lo) ^ 2 ≤
       2 * Real.exp (4 * B) *
         (2000 * (K.T : ℝ) ^ 8 * 200 ^ K.l * K.wordEnergy (fun w ↦ if w ∈ G then g w else lo)
           + (4 * Real.exp (1 - K.T / 250)
-              + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000))) * (hi - lo) ^ 2)
+              + 2 * ((K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000))) * (hi - lo) ^ 2)
         + 2 * D * η * (hi - lo) ^ 2 :=
     add_le_add le_rfl (mul_le_mul_of_nonneg_right badQ (sq_nonneg _))
   have outer : 2 * (K.B10 * Real.exp (2 * B) + 1 / ∑ y ∈ Q, π y) ≤ 6 * D := by

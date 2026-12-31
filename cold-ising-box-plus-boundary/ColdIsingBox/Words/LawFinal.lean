@@ -54,23 +54,58 @@ theorem exact_none0 :
   rw [e4, add_zero, div_self f]
   simp
 
-theorem choose_middle_ge :
-    (2 : ℝ) ^ K.T / (K.T + 1) ≤ (K.T.choose ((K.T + K.Y) / 2).toNat : ℝ) := by
+theorem choose_middle_ge : (2 : ℝ) ^ K.T / (K.T + 1) * Real.exp (-(K.T / 1000) - 1) ≤
+    (K.T.choose ((K.T + K.Y) / 2).toNat : ℝ) := by
   have hY := abs_le.1 h.Y_le
-  have e : K.T.choose ((K.T + K.Y) / 2).toNat = K.T.choose (K.T / 2) := by
-    obtain ⟨i, hi⟩ := h.even_TY
-    have : ((K.T + K.Y) / 2).toNat = K.T / 2 ∨ ((K.T + K.Y) / 2).toNat = K.T - K.T / 2 := by omega
-    rcases this with h | h
-    · rw [h]
-    · rw [h, Nat.choose_symm (Nat.div_le_self _ _)]
+  have hT := h.T_large
+  have hl := h.l₁_le
+  have key : ∀ d, K.T / 2 + d ≤ K.T * 2 / 3 →
+      K.T.choose (K.T / 2) ≤ 2 ^ d * K.T.choose (K.T / 2 + d) := by
+    intro d
+    induction d with
+    | zero => simp
+    | succ d ih =>
+      intro hd
+      refine (ih (by omega)).trans ?_
+      rw [pow_succ, mul_assoc]
+      refine Nat.mul_le_mul_left _ ?_
+      have e := Nat.choose_succ_right_eq K.T (K.T / 2 + d)
+      refine Nat.le_of_mul_le_mul_right (c := K.T / 2 + d + 1) ?_ (by omega)
+      rw [mul_assoc 2, show K.T / 2 + (d + 1) = K.T / 2 + d + 1 from rfl, e, mul_left_comm]
+      exact Nat.mul_le_mul_left _ (by omega)
+  set u := ((K.T + K.Y) / 2).toNat with hu
+  obtain ⟨i, hi⟩ := h.even_TY
+  have uT : u ≤ K.T := by omega
+  obtain ⟨d, hd, e⟩ : ∃ d, 800 * d ≤ K.T + 800 ∧ K.T.choose u = K.T.choose (K.T / 2 + d) := by
+    rcases le_total (K.T / 2) u with c | c
+    · exact ⟨u - K.T / 2, by omega, by rw [show K.T / 2 + (u - K.T / 2) = u by omega]⟩
+    · refine ⟨K.T - u - K.T / 2, by omega, ?_⟩
+      rw [show K.T / 2 + (K.T - u - K.T / 2) = K.T - u by omega, Nat.choose_symm uT]
   have h1 : 2 ^ K.T ≤ (K.T + 1) * K.T.choose (K.T / 2) := by
     rw [← Nat.sum_range_choose K.T]
     refine (sum_le_sum fun i _ ↦ Nat.choose_le_middle i K.T).trans (le_of_eq ?_)
     rw [sum_const, card_range, smul_eq_mul]
-  rw [e, div_le_iff₀ (by positivity), mul_comm]
-  exact_mod_cast h1
+  have h2 : 2 ^ K.T ≤ (K.T + 1) * (2 ^ d * K.T.choose u) := by
+    rw [e]
+    exact h1.trans (Nat.mul_le_mul_left _ (key d (by omega)))
+  have h3 : (2 : ℝ) ^ d * Real.exp (-(K.T / 1000) - 1) ≤ 1 := by
+    have e2 : (2 : ℝ) ^ d = Real.exp (d * Real.log 2) := by
+      rw [Real.exp_nat_mul, Real.exp_log two_pos]
+    rw [e2, ← Real.exp_add]
+    refine Real.exp_le_one_iff.2 ?_
+    have l2 := Real.log_two_lt_d9
+    have d' : 800 * (d : ℝ) ≤ K.T + 800 := by exact_mod_cast hd
+    have T' : (1000 : ℝ) ≤ K.T := by exact_mod_cast hT
+    have := mul_le_mul_of_nonneg_left l2.le (Nat.cast_nonneg (α := ℝ) d)
+    linarith
+  have h4 : (2 : ℝ) ^ K.T / (K.T + 1) ≤ 2 ^ d * (K.T.choose u : ℝ) := by
+    rw [div_le_iff₀ (by positivity), mul_comm (2 ^ d * _)]
+    exact_mod_cast h2
+  refine (mul_le_mul_of_nonneg_right h4 (Real.exp_pos _).le).trans ?_
+  rw [mul_right_comm]
+  exact mul_le_of_le_one_left (Nat.cast_nonneg _) h3
 
-theorem exact_none0_ge : Real.exp (-(K.T / 500)) / (K.T + 1) ≤ K.exact K.none0 := by
+theorem exact_none0_ge : Real.exp (-(K.T / 250)) / (K.T + 1) ≤ K.exact K.none0 := by
   have hP : Real.exp (-(2 / 1000)) ≤ 2 * K.P := by
     have h1 : (999 : ℝ) / 1000 ≤ 2 * K.P := by
       have := sum_p_le h
@@ -80,17 +115,28 @@ theorem exact_none0_ge : Real.exp (-(K.T / 500)) / (K.T + 1) ≤ K.exact K.none0
     rw [Real.exp_neg, inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
     refine le_trans ?_ (Real.add_one_le_exp _)
     norm_num
-  have h2 : Real.exp (-(K.T / 500)) ≤ (2 * K.P) ^ K.T := by
+  have h2 : Real.exp (-(2 * K.T / 1000)) ≤ (2 * K.P) ^ K.T := by
     have := pow_le_pow_left₀ (Real.exp_pos _).le hP K.T
     refine le_trans (le_of_eq ?_) this
     rw [← Real.exp_nat_mul]
     congr 1
     ring
+  have h3 : Real.exp (-(K.T / 250)) ≤
+      Real.exp (-(2 * K.T / 1000)) * Real.exp (-(K.T / 1000) - 1) := by
+    rw [← Real.exp_add]
+    refine Real.exp_le_exp.2 ?_
+    have T' : (1000 : ℝ) ≤ K.T := by exact_mod_cast h.T_large
+    linarith
   rw [exact_none0 h]
   refine le_trans ?_ (mul_le_mul_of_nonneg_right (choose_middle_ge h)
     (pow_nonneg (P_pos h).le _))
-  rw [div_mul_eq_mul_div, ← mul_pow]
-  exact div_le_div_of_nonneg_right h2 (by positivity)
+  have e : (2 : ℝ) ^ K.T / (K.T + 1) * Real.exp (-(K.T / 1000) - 1) * K.P ^ K.T =
+      (2 * K.P) ^ K.T * Real.exp (-(K.T / 1000) - 1) / (K.T + 1) := by
+    rw [mul_pow]
+    ring
+  rw [e]
+  exact div_le_div_of_nonneg_right
+    (h3.trans (mul_le_mul_of_nonneg_right h2 (Real.exp_pos _).le)) (by positivity)
 
 theorem exact_none0_pos : 0 < K.exact K.none0 :=
   lt_of_lt_of_le (div_pos (Real.exp_pos _) (by positivity)) (exact_none0_ge h)
@@ -228,7 +274,7 @@ theorem exact_le_term (n : A → Fin (K.T + 1)) (hn : K.k₂ n ≤ K.T) :
 /-- The true weight of the untypical numbers. -/
 theorem sum_exact_untypical :
     ∑ n ∈ K.typicalᶜ, K.exact n ≤
-      K.exact K.none0 * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000)) := by
+      K.exact K.none0 * ((K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000)) := by
   have hPpos := P_pos h
   set S := K.typicalᶜ.filter fun n ↦ K.k₂ n ≤ K.T with hS
   have e0 : ∑ n ∈ K.typicalᶜ, K.exact n = ∑ n ∈ S, K.exact n := by
@@ -285,9 +331,9 @@ theorem sum_exact_untypical :
   rw [← mul_sum]
   refine (mul_le_mul_of_nonneg_left tot (Real.exp_pos _).le).trans ?_
   have fin : Real.exp (-(2 * K.M)) * ((K.T + 1) * Real.exp (K.T / 1000)) ≤
-      Real.exp (-(K.T / 500)) / (K.T + 1) * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000)) := by
-    have e : Real.exp (-(K.T / 500)) / (K.T + 1) * ((K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000))
-        = (K.T + 1) * (Real.exp (-(K.T / 500)) * Real.exp (2 - 7 * K.T / 1000)) := by
+      Real.exp (-(K.T / 250)) / (K.T + 1) * ((K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000)) := by
+    have e : Real.exp (-(K.T / 250)) / (K.T + 1) * ((K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000))
+        = (K.T + 1) * (Real.exp (-(K.T / 500)) * Real.exp (2 - 5 * K.T / 1000)) := by
       field_simp
     rw [e, mul_left_comm, ← Real.exp_add, ← Real.exp_add]
     refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) Tpos.le
@@ -330,12 +376,12 @@ theorem lt_of_mem_typical (h : K.Good) {n : A → Fin (K.T + 1)} (hn : n ∈ K.t
 
 /-- **The numbers of defects.** -/
 theorem variance_law_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
-    (h2 : (K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000) ≤ 1 / 2)
+    (h2 : (K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000) ≤ 1 / 2)
     (F : (A → Fin (K.T + 1)) → ℝ) (lo hi : ℝ) (hF : ∀ n, lo ≤ F n ∧ F n ≤ hi) :
     variance K.law F ≤
       8 * (∑ n ∈ K.typical, ∑ a with up n a ∈ K.typical,
           K.law n * K.birth a n * (F (up n a) - F n) ^ 2)
-        + (4 * Real.exp (1 - K.T / 250) + (K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000))
+        + (4 * Real.exp (1 - K.T / 250) + (K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000))
           * (hi - lo) ^ 2 := by
   classical
   set G := K.typical with hG
@@ -376,7 +422,7 @@ theorem variance_law_le (h1 : Real.exp (1 - K.T / 250) ≤ 1 / 2)
   set μG := ∑ n ∈ G, K.law n with hμG
   set νG := ∑ n ∈ G, ν n with hνG
   have lprob := law_isProbability h
-  have μc : ∑ n ∈ Gᶜ, K.law n ≤ (K.T + 1) ^ 2 * Real.exp (2 - 7 * K.T / 1000) := by
+  have μc : ∑ n ∈ Gᶜ, K.law n ≤ (K.T + 1) ^ 2 * Real.exp (2 - 5 * K.T / 1000) := by
     have t := sum_exact_untypical h
     have le0 : K.exact K.none0 ≤ ∑ n, K.exact n :=
       single_le_sum (fun n _ ↦ exact_nonneg h n) (mem_univ _)
