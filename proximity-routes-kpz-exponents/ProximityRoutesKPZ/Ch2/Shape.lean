@@ -510,6 +510,8 @@ theorem exists_shape (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   have hmR : (m : ℝ) = n + 600 := by rw [hm]; push_cast; ring
   have hmhi : (m : ℝ) ≤ 2 * (C1 * r) := by linarith
   have hmlo : C1 * r ≤ m := by linarith
+  have hnm : n ≤ m := by omega
+  clear_value m n
   set L : ℝ := 16 * m with hL
   have hL0 : 0 < L := by positivity
   have hL1 : 1 ≤ L := by linarith
@@ -665,7 +667,6 @@ theorem exists_shape (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       · exact (hZb i i' h.1 h.2.1 h.2.2).mono fun _ h' _ _ _ => h'
       · exact ae_of_all _ fun _ h1 h2 h3 => absurd ⟨h1, h2, h3⟩ h
     filter_upwards [n1, n2, Rate.ae_triangle_sub hω hE] with a h1 h2 h3 hnb u hu v hv du dv
-    have hnm : n ≤ m := by omega
     have mono : ∀ i ∈ sqr n, i ∈ sqr m ∧ (i.1 + 600, i.2) ∈ sqr m := by
       intro i hi
       simp only [sqr, Finset.mem_product, Finset.mem_Icc] at hi ⊢

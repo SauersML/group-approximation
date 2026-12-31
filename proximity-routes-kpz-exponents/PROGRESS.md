@@ -174,7 +174,10 @@ No independent blocks are used. Suppose `P(cost(0, L) <= L + A/8) <= p`.
 
 ### Added 12-31, eighth session (`Ch2/`): Proposition 3.3 without conditions, and §4
 
-State at commit 0433c501b8. Check the CI result before relying on any of it.
+`VarUpper.lean` and `Prop33.lean` are green on CI (run 53049619341, commit 129d9ee4d6).
+For `Shape.lean` check the CI result of the latest commit.
+Tips: `π` is `Real.pi` under `open Real`; a Poisson process on another space needs
+`Setting.congr` (VarUpper.lean).
 
 * `Lower.lean` `exists_lower_paths`: as `exists_lower`, keeping the cells of the shortest route.
 * `VarUpper.lean` `exists_var_upper`: `Var tau_L <= C (L/s) log(2L/s)^2 R(s)^2` for `L <= B s`,
