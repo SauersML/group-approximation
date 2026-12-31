@@ -25,6 +25,9 @@
   stepped configuration is its base plus finitely many standard walls (`Stepped.decomposition`).
 * `Stepped/Stage.lean`: `StairRelaxes -> HalfStepRelaxes`; the ground state of the box is
   `Stepped.stair`.
+* `Stepped/Groups.lean`: one group contains the infinite wall; the others are standard groups of
+  finite walls, far from it.
+* `Words/Shuffle.lean`: W1 of PLAN.md.
 
 Changes of the setup: the padding is now `K = C log_2 L` (before `C L`), as in the paper's proof for
 dimension three; the errors needed are now `L^(-2 (c1 + d + 1))`, so `err n L = L^(-(4 n + 14))`
@@ -40,8 +43,9 @@ No `sorry` anywhere. Open hypotheses:
 State: library build green (commit 273c87aa6a, CI run 52911856018; 91 files).
 
 ## Next step
-P4, groups: the excess of the infinite wall is infinite, so measure it in a finite window as the
-difference to the staircase. Then P3, P5.
+P5, the law of the special group by a cluster expansion (start from `Ising/InterfaceWeight.lean`
+and `Ising/GroupGas.lean`, which do it for the flat ground state), or W2 and W3 in PLAN.md, which
+need nothing else.
 
 No `comparator-*.json` or `formalization.yaml` yet: add them when the Challenge theorem is proved.
 Use `[library cold-ising-box-plus-boundary]` in commit messages.

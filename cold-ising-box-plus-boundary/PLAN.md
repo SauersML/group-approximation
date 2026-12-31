@@ -38,7 +38,7 @@ Sections refer to `research/cold-ising-plus-boundary-mixes-fast-in-dimension-3-p
 | P1 flat stages | stages `(p, 4L)`: flat boundary condition | **proved** |
 | P2 symmetry | `i > 2L` from `i <= 2L`: rotate, reflect the height, exchange spins | **proved** (`Mixing/Step.lean`) |
 | P3 contours | relaxation of the contours given a stepped interface (section 2) | open |
-| P4 walls | walls and groups with one infinite wall (sections 4, 5) | walls **proved** (`Stepped/Walls.lean`), groups open |
+| P4 walls | walls and groups with one infinite wall (sections 4, 5) | **proved**: walls (`Stepped/Walls.lean`), groups (`Stepped/Groups.lean`) |
 | P5 law | law of a stepped interface by cluster expansion (sections 4, 5) | open |
 | P6 removal | remove a finite group by single flips, given the step (section 4) | open |
 | P7 word | the step group as a random word (section 5 and [S], sections 4 to 6) | open |
@@ -49,6 +49,27 @@ Reuse for P3 to P6: the flat versions are `Ising/ConditionalMeans.lean`, `Walls/
 ground state `Frame.ground` throughout; they have to be restated for a boundary condition with a
 step, where one wall is infinite. No Lean text of [S] was found in this repository, so P7 has to be
 written from the start.
+
+### Sub-statements of P7 (the step as a random word)
+From Lemma 5 and section 6 of the paper on surfaces
+(`research/sos-surfaces-without-a-floor-mix-in-polynomial-time-proof.md`). Letters: a finite
+alphabet (all letters of size at most `l = C log L`), each with duration `t_a`, displacement `s_a`,
+size `|a|` with `|(t_a +- s_a)/2| <= |a|`; two letters `+`, `-` of weight `p = 1/2 - eps` and
+defects with `sum p_a e^(c |a|) <= eps`. A word has a given total duration `T` and displacement,
+weight the product of the letters' `p`. The argument is one-dimensional, so it suffices in `d = 3`;
+`d >= 4` needs a rigid step surface.
+
+| name | content | state |
+|---|---|---|
+| W1 arrangements | `Var <= 4 n^4 sum` of the changes under adjacent exchanges, all permutations | \
+**proved** (`Words/Shuffle.lean`) |
+| W2 quiet ends | the same for arrangements whose first and last `l_1` letters are signs | open |
+| W3 defect numbers | the birth and death chain on the numbers of defects has gap `>= 1/2` | open |
+| W4 words | combine W2 and W3: replace a block of size `9 l` by signs (Lemma 5 (c)) | open |
+| W5 true weight | factor `rho(S)` of the square, typical words, quiet ends for free (section 6) | open |
+
+P5 and P6 produce the letters and `rho`; they are needed before W1 to W5 say anything about the
+Ising model.
 
 ## Missing from Mathlib
 Cluster expansions, Dobrushin walls, weak Poincaré inequalities. The first and third exist here.

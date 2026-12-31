@@ -8,6 +8,8 @@ public import ColdIsingBox.Challenge
 public import ColdIsingBox.Link
 public import ColdIsingBox.Mixing.Step
 public import ColdIsingBox.Stepped.Stage
+public import ColdIsingBox.Stepped.Groups
+public import ColdIsingBox.Words.Shuffle
 
 /-!
 # What is proved of the theorem in `ColdIsingBox/Challenge.lean`
