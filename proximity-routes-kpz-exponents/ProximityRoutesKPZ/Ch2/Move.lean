@@ -24,7 +24,8 @@ the two connections.
 set_option autoImplicit false
 
 open MeasureTheory Set Metric Filter Real
-open ProximityRoutesKPZ.Grid ProximityRoutesKPZ.Good
+open ProximityRoutesKPZ.Grid ProximityRoutesKPZ.Linear ProximityRoutesKPZ.Good
+  ProximityRoutesKPZ.Cells
 open scoped ENNReal Topology
 
 namespace ProximityRoutesKPZ
@@ -80,6 +81,7 @@ lemma norm_move {t h a0 a1 b0 b1 K T : ℝ} (hT : 0 < T) (hta : T ≤ t - a0) (h
     rw [norm_mul, Complex.norm_conj, ← hn] at h1
     refine le_trans (le_of_eq ?_) h1
     simp [hv0, hv1, Complex.mul_re]
+    try ring
   have main : n * (n - ‖v1‖) ≤ (t - a0) * (a1 - a0) + (h - b0) * (b1 - b0) := by
     have e : n * (n - ‖v1‖) = n ^ 2 - n * ‖v1‖ := by ring
     have e2 : (t - a0) * (a1 - a0) + (h - b0) * (b1 - b0)
@@ -123,6 +125,7 @@ lemma norm_move {t h a0 a1 b0 b1 K T : ℝ} (hT : 0 < T) (hta : T ≤ t - a0) (h
   refine le_of_mul_le_mul_left ?_ hn0
   refine main.trans ((add_le_add t1 t2).trans (le_of_eq (by ring)))
 
+set_option maxHeartbeats 3200000 in
 /-- **Moving the near end.** -/
 theorem exists_move (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) (α : ℝ) (hα : 0 < α)
     (hα3 : α ≤ 1 / 3) (μ : ℝ) (hμ : 1 ≤ μ) (D ε γ : ℝ) (hD : 1 ≤ D) (hε : 0 < ε)
