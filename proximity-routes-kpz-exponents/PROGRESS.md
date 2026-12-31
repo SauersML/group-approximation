@@ -107,8 +107,8 @@ Green in `[library]` mode at commit 10fb9753fb:
 
 Added 12-31 (fourth session; see CI for the last green commit):
 * `LocalErrors.lean`: joining routes; `LocErr`; statement (1.2) (`T_le_of_locErr`); the random local
-  error with exponential tail at a disc of radius `ρ` (`exists_err`). For `e(q)` take `ρ = 7 S`,
-  `S` the first scale at which the cell is occupied (`Cells.Occ.near`), still to be done.
+  error with exponential tail at a disc of radius `ρ` (`exists_err`); the local error `e(q)` for all
+  ends of roads at a cell (`exists_roadErr`).
 * `Event.lean`: the event `N_a(x)` (`Full`, `Joined`, `Nev`), locality (`nev_iff_of_agree`,
   `adj_local`), measurability, `exists_nev_bound`.
 * `Blocked.lean`: truncated segment costs `locCost`, locality, measurability, independence of far
@@ -116,6 +116,8 @@ Added 12-31 (fourth session; see CI for the last green commit):
 * `LittleO.lean`: `exists_excess_bound` (replaces the subadditive ergodic theorem).
 * `QLittle.lean`: `exists_mu_qdev` (`T_n/n → μ` in mean, `q(n) = o(n)`), `exists_mu_Rq`
   (`R(t) = o(t)`).
+
+Green on CI (run 52973250626): everything listed above except `exists_roadErr`, pushed after it.
 
 Next: §2 (2.1) short connections, first bound, (2.2), (2.3), Lemma 2.1, Lemma 2.2; §3.
 Mathlib facts needed in §3: Prokhorov and Arzelà-Ascoli for tightness in `C`.

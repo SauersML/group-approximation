@@ -330,5 +330,103 @@ theorem exists_err : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
       refine mul_le_mul_of_nonneg_left (exp_le_exp.2 ?_) hB.le
       linarith
 
+/-! ### The local error of a cell -/
+
+/-- From every end of a road which meets the disc of radius one at the centre of the cell, a route
+of length at most `t` leads to a point nearest to the centre. -/
+def RoadErr (E : Set ℂ → ℂ → ℂ → Prop) (V : Set ℂ) (q : ℤ × ℤ) (t : ℝ) : Prop :=
+  ∀ x ∈ V, ∀ y z : ℂ, E V x y → z ∈ segment ℝ x y → dist z (xc q) ≤ 1 →
+    ∃ l, Connects E V {x} (nearest V (xc q)) l ∧ pathLength l ≤ t
+
+/-- **The local error `e(q)`** has an exponential tail, uniformly in the cell. -/
+theorem exists_roadErr : ∃ K B c : ℝ, 0 < K ∧ 0 < B ∧ 0 < c ∧
+    ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (ω : Ω → Set ℂ),
+      IsPoissonProcess P ω → ∀ E, IsNetworkRule E → ∀ q : ℤ × ℤ,
+        ∃ e : Ω → ℝ, Measurable e ∧ (∀ a, 0 ≤ e a) ∧ (∀ᵐ a ∂P, RoadErr E (ω a) q (e a)) ∧
+          ∀ n : ℕ, P {a | K * (n + 1) < e a} ≤ ENNReal.ofReal (B * exp (-c * n)) := by
+  obtain ⟨K, B, c, hK, hB, hc, hb⟩ := exists_locErr_bound.{u}
+  set c' : ℝ := min (c / 2) 1 with hc'
+  have hc'0 : 0 < c' := lt_min (by positivity) one_pos
+  set A : ℝ := max 1 (4 / c) with hA
+  have hA0 : 0 < A := one_pos.trans_le (le_max_left _ _)
+  set B' : ℝ := 41 ^ 2 + (74 * A) ^ 2 * B with hB'
+  have hB'0 : 0 < B' := by positivity
+  refine ⟨K * 81, B', c', by positivity, hB'0, hc'0, fun Ω _ P _ ω hω E hE q => ?_⟩
+  set Q : ℕ → Ω → Prop := fun n a => Occ (ω a) q (n + 10 : ℕ) ∧
+    LocErr E (ω a) (xc q) (7 * (n + 10 : ℕ)) (K * (7 * (n + 10 : ℕ) + 1 + (n + 10 : ℕ))) with hQ
+  have hfail : ∀ n : ℕ, P {a | ¬ Q n a} ≤ ENNReal.ofReal (B' * exp (-c' * n)) := by
+    intro n
+    have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+    have hn10 : (1 : ℝ) ≤ ((n + 10 : ℕ) : ℝ) := by push_cast; linarith
+    have h1 : P {a | ¬ Occ (ω a) q (n + 10 : ℕ)}
+        ≤ ENNReal.ofReal (41 ^ 2 * exp (-c' * n)) := by
+      refine (Irregular.measure_not_occ hω q (by linarith)).trans (ENNReal.ofReal_le_ofReal ?_)
+      refine mul_le_mul_of_nonneg_left (exp_le_exp.2 ?_) (by positivity)
+      have h2 : c' * n ≤ 1 * n := mul_le_mul_of_nonneg_right (min_le_right _ _) hn0
+      have h3 : (n : ℝ) ≤ ((n + 10 : ℕ) : ℝ) ^ 2 := by
+        refine le_trans ?_ (le_self_pow₀ hn10 two_ne_zero)
+        push_cast
+        linarith
+      linarith
+    have h2 : P {a | ¬ LocErr E (ω a) (xc q) (7 * (n + 10 : ℕ))
+        (K * (7 * (n + 10 : ℕ) + 1 + (n + 10 : ℕ)))}
+          ≤ ENNReal.ofReal ((74 * A) ^ 2 * B * exp (-c' * n)) := by
+      refine (hb Ω P ω hω E hE (xc q) _ _ (by positivity) hn10).trans
+        (ENNReal.ofReal_le_ofReal ?_)
+      have p1 : (n : ℝ) + 1 ≤ A * exp (c / 4 * n) := by
+        have h3 := add_one_le_exp (c / 4 * n)
+        have h4 := mul_le_mul_of_nonneg_left h3 hA0.le
+        have h5 : (1 : ℝ) ≤ A := le_max_left _ _
+        have h6 : 1 ≤ A * (c / 4) := by
+          have := mul_le_mul_of_nonneg_right (le_max_right 1 (4 / c))
+            (show 0 ≤ c / 4 by positivity)
+          rwa [div_mul_div_cancel₀ hc.ne', div_self four_ne_zero] at this
+        have h7 := mul_le_mul_of_nonneg_right h6 hn0
+        rw [mul_add, mul_one, ← mul_assoc] at h4
+        linarith
+      have p2 : 2 * (7 * ((n + 10 : ℕ) : ℝ)) + 4 ≤ 74 * A * (2 * exp (c / 4 * n) / 2) := by
+        rw [mul_div_cancel_left₀ _ (two_ne_zero' ℝ), mul_assoc]
+        push_cast
+        linarith
+      rw [mul_div_cancel_left₀ _ (two_ne_zero' ℝ)] at p2
+      have p3 := pow_le_pow_left₀ (by positivity) p2 2
+      have p4 : exp (c / 4 * n) ^ 2 * exp (-c * ((n + 10 : ℕ) : ℝ)) ≤ exp (-c' * n) := by
+        rw [pow_two, ← exp_add, ← exp_add]
+        refine exp_le_exp.2 ?_
+        have h8 : c' * n ≤ c / 2 * n := mul_le_mul_of_nonneg_right (min_le_left _ _) hn0
+        push_cast
+        linarith
+      refine (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right p3 hB.le)
+        (exp_pos _).le).trans ?_
+      have p5 := mul_le_mul_of_nonneg_left p4 (show 0 ≤ (74 * A) ^ 2 * B by positivity)
+      refine le_trans (le_of_eq ?_) p5
+      ring
+    have sub : {a | ¬ Q n a} ⊆ {a | ¬ Occ (ω a) q (n + 10 : ℕ)} ∪
+        {a | ¬ LocErr E (ω a) (xc q) (7 * (n + 10 : ℕ))
+          (K * (7 * (n + 10 : ℕ) + 1 + (n + 10 : ℕ)))} := fun a ha => not_and_or.1 ha
+    refine (measure_mono sub).trans ((measure_union_le _ _).trans ((add_le_add h1 h2).trans ?_))
+    rw [← ENNReal.ofReal_add (by positivity) (by positivity), hB']
+    exact ENNReal.ofReal_le_ofReal (le_of_eq (by ring))
+  obtain ⟨N, hNm, hNQ, hNt⟩ := exists_first (P := P) (Q := Q) hB'0.le hc'0 hfail
+  refine ⟨fun a => K * (8 * N a + 81), ?_, fun a => by positivity, ?_, fun n => ?_⟩
+  · have : Measurable fun a => (N a : ℝ) := (measurable_from_top (f := fun k : ℕ => (k : ℝ))).comp hNm
+    exact ((this.const_mul 8).add_const 81).const_mul K
+  · filter_upwards [hNQ] with a ha x hx y z hxy hz hzq
+    have h10 : (10 : ℝ) ≤ ((N a + 10 : ℕ) : ℝ) := by
+      push_cast
+      linarith [Nat.cast_nonneg (α := ℝ) (N a)]
+    have near := (ha.1.near h10 hE hxy hz hzq).1
+    obtain ⟨l, hl, hlen⟩ := ha.2 x hx near
+    refine ⟨l, hl, hlen.trans (le_of_eq ?_)⟩
+    push_cast
+    ring
+  · refine (measure_mono (show {a | K * 81 * (n + 1) < K * (8 * N a + 81)} ⊆ {a | n < N a} from
+      fun a ha => ?_)).trans (hNt n)
+    change K * 81 * (n + 1) < K * (8 * N a + 81) at ha
+    rw [mul_assoc] at ha
+    have h1 := lt_of_mul_lt_mul_left ha hK.le
+    have h2 : (n : ℝ) < N a := by linarith [Nat.cast_nonneg (α := ℝ) n]
+    exact_mod_cast h2
+
 end Ch2
 end ProximityRoutesKPZ
