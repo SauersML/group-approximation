@@ -162,7 +162,7 @@ by the numbers. -/
 theorem of_mem_words {n : A → Fin (K.T + 1)} {w : List (Bool ⊕ A)} (hw : w ∈ K.words n) :
     K.wdur w = K.T ∧ K.wdisp w = K.Y ∧
       K.wwt w = (∏ a, K.p a ^ (n a : ℕ)) * K.P ^ (K.T - K.k₂ n).toNat := by
-  obtain ⟨hf, hc, -⟩ := (mem_words h).1 hw
+  obtain ⟨hf, hc, -⟩ := mem_words.1 hw
   have c1 : w.count (.inl true) = ((K.T + K.Y - K.k₂ n - K.k₃ n) / 2).toNat := hc _
   have c2 : w.count (.inl false) = ((K.T - K.Y - K.k₂ n + K.k₃ n) / 2).toNat := hc _
   have c3 : ∀ a, w.count (.inr a) = (n a : ℕ) := fun a ↦ hc _
@@ -210,7 +210,7 @@ theorem mem_words_of_quiet {w : List (Bool ⊕ A)} (hd : K.wdur w = K.T) (hs : K
   rw [hs, ← k3] at e
   have u : (w.count (.inl true) : ℤ) = (K.T + K.Y - K.k₂ n - K.k₃ n) / 2 := by omega
   have v : (w.count (.inl false) : ℤ) = (K.T - K.Y - K.k₂ n + K.k₃ n) / 2 := by omega
-  refine ⟨n, (mem_words h).2 ⟨⟨?_, ?_, ?_⟩, fun x ↦ ?_, hq⟩⟩
+  refine ⟨n, mem_words.2 ⟨⟨?_, ?_, ?_⟩, fun x ↦ ?_, hq⟩⟩
   · have key : K.k₂ n + 2 * K.l₁ ≤ K.T := by
       by_cases c : ∀ a, w.count (.inr a) = 0
       · have z : K.k₂ n = 0 := by
@@ -293,7 +293,7 @@ theorem mem_free {w : List (Bool ⊕ A)} : w ∈ K.free ↔ w ∈ K.full ∧ K.Q
   constructor
   · rintro ⟨n, -, hw⟩
     have a := of_mem_words h hw
-    exact ⟨⟨a.1, a.2.1⟩, ((mem_words h).1 hw).2.2⟩
+    exact ⟨⟨a.1, a.2.1⟩, (mem_words.1 hw).2.2⟩
   · rintro ⟨⟨a, b⟩, c⟩
     obtain ⟨n, hn⟩ := mem_words_of_quiet h a b c
     exact ⟨n, mem_univ _, hn⟩
@@ -314,8 +314,8 @@ theorem sum_free (f : List (Bool ⊕ A) → ℝ) :
     rw [Function.onFun, disjoint_left]
     intro w hn hm
     refine nm (funext fun a ↦ Fin.ext ?_)
-    have x : w.count (.inr a) = (n a : ℕ) := ((mem_words h).1 hn).2.1 _
-    have y : w.count (.inr a) = (m a : ℕ) := ((mem_words h).1 hm).2.1 _
+    have x : w.count (.inr a) = (n a : ℕ) := (mem_words.1 hn).2.1 _
+    have y : w.count (.inr a) = (m a : ℕ) := (mem_words.1 hm).2.1 _
     omega
 
 theorem sum_free_wwt : ∑ w ∈ K.free, K.wwt w = ∑ n, K.exact n := by
@@ -499,7 +499,7 @@ def Slow (K : Kinds A) (x : List (Bool ⊕ A)) : Prop :=
   4 * |K.wdisp (K.pre x)| ≤ 3 * (K.wdur (K.pre x) : ℤ) ∧
     4 * |K.wdisp (K.suf x)| ≤ 3 * (K.wdur (K.suf x) : ℤ)
 
-instance (x : List (Bool ⊕ A)) : Decidable (K.Slow x) := inferInstanceAs (Decidable (_ ∧ _))
+noncomputable instance (x : List (Bool ⊕ A)) : Decidable (K.Slow x) := inferInstanceAs (Decidable (_ ∧ _))
 
 omit h in
 /-- The pairs of words in signs which may replace the two ends of `x`. -/
@@ -566,7 +566,8 @@ theorem sum_ker {x : List (Bool ⊕ A)} (hx : x ∈ K.full) : ∑ y ∈ K.free, 
     refine mem_free_of_ker h hx ?_
     unfold ker
     refine div_ne_zero ?_ c
-    exact_mod_cast (card_pos.2 ⟨p, mem_filter.2 ⟨hp, rfl⟩⟩).ne'
+    rw [Ne, Nat.cast_eq_zero]
+    exact (card_pos.2 ⟨p, mem_filter.2 ⟨hp, rfl⟩⟩).ne'
   unfold ker
   rw [← sum_div, ← Nat.cast_sum, ← card_eq_sum_card_fiberwise maps, div_self c]
 
