@@ -13,6 +13,7 @@ public import ProximityRoutesKPZ.Peierls
 public import ProximityRoutesKPZ.Forest
 public import ProximityRoutesKPZ.Blocks
 public import ProximityRoutesKPZ.Assembly
+public import ProximityRoutesKPZ.LinearBound
 public import ProximityRoutesKPZ.SmallBall
 
 /-!
