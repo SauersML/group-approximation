@@ -226,6 +226,8 @@ theorem exists_coarse (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule
           A ≤ η * L → P {a | cst E μ (ω a) 0 (L : ℂ) ≤ L + A / 8} ≤ ENNReal.ofReal p →
           ∀ x e : ℂ, ‖e‖ = 1 → ∀ d : ℤ, |(d : ℝ)| ≤ D1 →
             ∃ Bad : Set Ω, P Bad ≤ ENNReal.ofReal ε0 ∧ ∀ᵐ a ∂P, a ∉ Bad →
+              (∃ n : ℕ, √(k * L * A) + 10 ≤ n ∧ AllOcc (ω a) x n (A / 16) ∧
+                AllOcc (ω a) (x + e * ⟨k * L, d * √(k * L * A)⟩) n (A / 16)) ∧
               ∀ α1 β1 α2 β2 : ℝ, |α1| ≤ A / 2 → |α2| ≤ A / 2 →
                 |β1| ≤ √(k * L * A) / 2 + A → |β2| ≤ √(k * L * A) / 2 + A →
                 x + e * ⟨α1, β1⟩ ∈ ω a →
@@ -465,9 +467,11 @@ theorem exists_coarse (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule
     rw [hn]; push_cast; linarith
   set σo : ℝ := A / 16 with hσo
   have hσo10 : 10 ≤ σo := by rw [hσo]; linarith
-  set Bo : Set Ω := {a | ¬ AllOcc (ω a) x n σo} with hBo
-  have hocc : P Bo ≤ ENNReal.ofReal (ε0 / 6) := by
-    refine (measure_not_allOcc hω x n (by linarith)).trans (ENNReal.ofReal_le_ofReal ?_)
+  set x' : ℂ := x + e * ⟨s, d * W⟩ with hx'
+  set Bo : Set Ω := {a | ¬ AllOcc (ω a) x n σo} ∪ {a | ¬ AllOcc (ω a) x' n σo} with hBo
+  have hocc1 : ∀ z : ℂ, P {a | ¬ AllOcc (ω a) z n σo} ≤ ENNReal.ofReal (ε0 / 6) := by
+    intro z
+    refine (measure_not_allOcc hω z n (by linarith)).trans (ENNReal.ofReal_le_ofReal ?_)
     refine le_trans ?_ htl
     have h1 : (2 * n + 1 : ℝ) ≤ Cn * L := by
       have h2 : Cn * L = 2 * (5 * μ * s) + 14 * L + L := by rw [hCn, hs]; ring
@@ -485,6 +489,10 @@ theorem exists_coarse (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule
       (by positivity) (by positivity)
     refine h4.trans_eq ?_
     rw [hCocc]; ring
+  have hocc : P Bo ≤ ENNReal.ofReal (ε0 / 3) := by
+    refine (measure_union_le _ _).trans ((add_le_add (hocc1 x) (hocc1 x')).trans_eq ?_)
+    rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+    congr 1; ring
   refine ⟨Bo ∪ Bt' ∪ Bu, ?_, ?_⟩
   · have e1 : ENNReal.ofReal ε0 = ENNReal.ofReal (ε0 / 3) + ENNReal.ofReal (ε0 / 3)
         + ENNReal.ofReal (ε0 / 3) := by
@@ -493,13 +501,21 @@ theorem exists_coarse (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule
       congr 1; ring
     rw [e1]
     refine (measure_union_le _ _).trans (add_le_add ((measure_union_le _ _).trans
-      (add_le_add ?_ htb')) hun)
-    exact hocc.trans (ENNReal.ofReal_le_ofReal (by linarith))
+      (add_le_add hocc htb')) hun)
   filter_upwards [hω.ae_exists_shortest hE] with a ha
-  intro hnb α1 β1 α2 β2 hα1 hα2 hβ1 hβ2 hu hv
+  intro hnb
   rw [mem_union, mem_union, not_or, not_or] at hnb
   obtain ⟨⟨hBo', hBt''⟩, hBu'⟩ := hnb
-  have hAll : AllOcc (ω a) x n σo := not_not.1 hBo'
+  rw [hBo, mem_union, not_or] at hBo'
+  have hAll : AllOcc (ω a) x n σo := not_not.1 hBo'.1
+  have hsW0 : W ≤ s := by
+    refine (pow_le_pow_iff_left₀ hW0.le hs0.le two_ne_zero).1 ?_
+    rw [hW2, pow_two]
+    exact mul_le_mul_of_nonneg_left (by linarith) hs0.le
+  refine ⟨⟨n, ?_, hAll, not_not.1 hBo'.2⟩, ?_⟩
+  · have h1 := mul_le_mul_of_nonneg_right hμ hs0.le
+    linarith
+  intro α1 β1 α2 β2 hα1 hα2 hβ1 hβ2 hu hv
   set u : ℂ := x + e * ⟨α1, β1⟩ with huu
   set v : ℂ := x + e * ⟨s + α2, d * W + β2⟩ with hvv
   have nu : nearest (ω a) u = {u} := nearest_self hu
