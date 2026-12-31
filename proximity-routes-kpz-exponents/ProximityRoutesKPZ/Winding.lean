@@ -125,8 +125,8 @@ lemma continuousOn_turn (S : Set ℂ) : ∀ l : List ℂ, (∀ x ∈ S, Avoids x
     have ha : a - x ≠ 0 := sub_ne_zero.2 (ne_of_notMem_segment hx').1
     have c : ContinuousAt (fun x : ℂ => (b - x) / (a - x)) x :=
       (continuousAt_const.sub continuousAt_id).div (continuousAt_const.sub continuousAt_id) ha
-    exact (ContinuousAt.comp (g := Complex.arg)
-      (Complex.continuousAt_arg (ratio_mem_slitPlane hx')) c).continuousWithinAt
+    exact Filter.Tendsto.comp (Complex.continuousAt_arg (ratio_mem_slitPlane hx'))
+      c.continuousWithinAt
 
 /-- The turning of a closed walk is the same on a connected set which avoids it. -/
 lemma turn_eq_of_preconnected {S : Set ℂ} (hS : IsPreconnected S) {l : List ℂ} {a : ℂ}
@@ -198,7 +198,7 @@ lemma turn_halfPlane (x u : ℂ) : ∀ (l : List ℂ) (a b : ℂ),
         (div_pos (norm_pos_iff.2 z20) (norm_pos_iff.2 z10))
         ⟨by linarith [a1.2, a2.1], by linarith [a1.1, a2.2]⟩
     have e : turn x (c :: d :: l) = Complex.arg ((d - x) / (c - x)) + turn x (d :: l) := rfl
-    rw [e, step, ih, ← hz2]
+    rw [e, step, ih]
     ring
 
 /-- The points of a disc which does not hold `x` lie in a half plane as seen from `x`. -/
@@ -290,11 +290,11 @@ lemma share_end (hE : IsNetworkRule E) (hV : GeneralPosition V) {a b c d z : ℂ
 
 /-- **A route which leaves the inside of a closed walk of the network passes through one of its
 points.** -/
-lemma route_meets (hE : IsNetworkRule E) (hV : GeneralPosition V) {π : List ℂ} {p : ℂ}
-    (h1 : π.head? = some p) (h2 : π.getLast? = some p) (hπ : π.IsChain (E V))
-    (hπV : ∀ v ∈ π, v ∈ V) : ∀ (l : List ℂ) (x y : ℂ), l.IsChain (E V) → (∀ v ∈ l, v ∈ V) →
-    l.head? = some x → l.getLast? = some y → Avoids x π → Avoids y π → p ≠ x → p ≠ y →
-    turn x π ≠ turn y π → ∃ v ∈ l, v ∈ π
+lemma route_meets (hE : IsNetworkRule E) (hV : GeneralPosition V) {γ : List ℂ} {p : ℂ}
+    (h1 : γ.head? = some p) (h2 : γ.getLast? = some p) (hγ : γ.IsChain (E V))
+    (hγV : ∀ v ∈ γ, v ∈ V) : ∀ (l : List ℂ) (x y : ℂ), l.IsChain (E V) → (∀ v ∈ l, v ∈ V) →
+    l.head? = some x → l.getLast? = some y → Avoids x γ → Avoids y γ → p ≠ x → p ≠ y →
+    turn x γ ≠ turn y γ → ∃ v ∈ l, v ∈ γ
   | [], x, _, _, _, h, _, _, _, _, _, _ => by simp at h
   | [c], x, y, _, _, h, h', _, _, _, _, ht => by
     simp only [List.head?_cons, Option.some.injEq, List.getLast?_singleton] at h h'
@@ -302,42 +302,42 @@ lemma route_meets (hE : IsNetworkRule E) (hV : GeneralPosition V) {π : List ℂ
   | c :: d :: l, x, y, hc, hV', h, h', ax, ay, px, py, ht => by
     simp only [List.head?_cons, Option.some.injEq] at h
     subst h
-    by_cases hd : d ∈ π
+    by_cases hd : d ∈ γ
     · exact ⟨d, by simp, hd⟩
-    by_cases hcπ : c ∈ π
-    · exact ⟨c, by simp, hcπ⟩
+    by_cases hcγ : c ∈ γ
+    · exact ⟨c, by simp, hcγ⟩
     have hcd := List.isChain_cons_cons.1 hc
     have hcV := hV' c (by simp)
     have hdV := hV' d (by simp)
-    have clear : ∀ z ∈ segment ℝ c d, Avoids z π := by
+    have clear : ∀ z ∈ segment ℝ c d, Avoids z γ := by
       intro z hz
       by_contra hn
       obtain ⟨i, hi, hz'⟩ := exists_of_not_avoids hn
-      have m1 : π[i]'(by omega) ∈ π := List.getElem_mem _
-      have m2 : π[i + 1] ∈ π := List.getElem_mem _
-      rcases share_end hE hV hcV hdV (hπV _ m1) (hπV _ m2) hcd.1
-        (List.isChain_iff_getElem.1 hπ i hi) hz hz' with e | e | e | e
-      exacts [hcπ (e ▸ m1), hcπ (e ▸ m2), hd (e ▸ m1), hd (e ▸ m2)]
-    have hp : p ∈ π := List.mem_of_head? h1
+      have m1 : γ[i]'(by omega) ∈ γ := List.getElem_mem _
+      have m2 : γ[i + 1] ∈ γ := List.getElem_mem _
+      rcases share_end hE hV hcV hdV (hγV _ m1) (hγV _ m2) hcd.1
+        (List.isChain_iff_getElem.1 hγ i hi) hz hz' with e | e | e | e
+      exacts [hcγ (e ▸ m1), hcγ (e ▸ m2), hd (e ▸ m1), hd (e ▸ m2)]
+    have hp : p ∈ γ := List.mem_of_head? h1
     have pz : ∀ z ∈ segment ℝ c d, p ≠ z := by
       intro z hz e
       -- a point of an edge which is a point of the walk is an end of the edge
       have := clear z hz
-      rcases π with _ | ⟨a1, _ | ⟨a2, r⟩⟩
+      rcases γ with _ | ⟨a1, _ | ⟨a2, r⟩⟩
       · simp at h1
       · simp only [List.head?_cons, Option.some.injEq, List.getLast?_singleton] at h1
         exact absurd (by simp [turn]) ht
       · simp only [List.head?_cons, Option.some.injEq] at h1
         rw [avoids_cons_cons] at this
         exact this.1 (by rw [← e, h1]; exact left_mem_segment ℝ _ _)
-    have same : turn c π = turn d π :=
+    have same : turn c γ = turn d γ :=
       turn_eq_of_preconnected (convex_segment c d).isPreconnected h1 h2
         (fun z hz => ⟨clear z hz, pz z hz⟩) (left_mem_segment ℝ c d) (right_mem_segment ℝ c d)
-    obtain ⟨v, hv, hvπ⟩ := route_meets hE hV h1 h2 hπ hπV (d :: l) d y hcd.2
+    obtain ⟨v, hv, hvγ⟩ := route_meets hE hV h1 h2 hγ hγV (d :: l) d y hcd.2
       (fun v hv => hV' v (List.mem_cons_of_mem _ hv)) rfl (by simpa using h')
       (clear d (right_mem_segment ℝ c d)) ay (pz d (right_mem_segment ℝ c d)) py
       (same ▸ ht)
-    exact ⟨v, List.mem_cons_of_mem _ hv, hvπ⟩
+    exact ⟨v, List.mem_cons_of_mem _ hv, hvγ⟩
 
 end Winding
 end ProximityRoutesKPZ
