@@ -177,7 +177,7 @@ theorem graft_conf (hk : 2 ≤ k) (hF : IsFamily g b₀ F) :
     Compatible b₀ (Groups.conf F) ∧ compose b₀ F = graft b₀ (Groups.conf F) := by
   have hsep : Groups.Separate F := ⟨hF.standard, hF.apart⟩
   have h := graft_compose (facts_of_two_le hk) hF (subset_rfl : F ⊆ F) hsep
-  rwa [Finset.sdiff_self, Finset.bot_eq_empty, compose_empty hk] at h
+  rwa [Finset.sdiff_self, compose_empty hk] at h
 
 theorem lift_flatOf (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1))) :
     lift g (baseWall g U) (flatOf g U) = U := by
@@ -239,6 +239,16 @@ theorem isConfig_graft (hk : 2 ≤ k) {a : Cell k → Col} (hb : IsConfig g b₀
     unfold graft
     rw [if_pos ⟨g x, e₁⟩, e₁, e₂, height_flat, P.shift_flat, zero_add]
 
+theorem eq_symmDiff_singleton {α : Type*} [DecidableEq α] {A B : Finset α} {p : α}
+    (h : ∀ y, y ≠ p → (y ∈ B ↔ y ∈ A)) (hp : ¬ (p ∈ B ↔ p ∈ A)) : B = symmDiff A {p} := by
+  ext y
+  rw [Finset.mem_symmDiff, Finset.mem_singleton]
+  by_cases hy : y = p
+  · subst hy
+    tauto
+  · have := h y hy
+    tauto
+
 /-- **One flip where the base is flat** is one flip of the stepped interface. -/
 theorem lift_step (hk : 2 ≤ k) (hb : IsConfig g b₀) {v : Site (k + 1)}
     (e : W' = symmDiff W {v}) (hr : Regular (b₀ (Fin.tail v))) (hc : Compatible b₀ (cols 0 W)) :
@@ -269,20 +279,23 @@ theorem lift_step (hk : 2 ≤ k) (hb : IsConfig g b₀) {v : Site (k + 1)}
     cols_sitesOf (isConfig_graft hk hb (isConfig_cols 0 W) hc)
   have e₂ : cols g (lift g b₀ W') = graft b₀ (cols 0 W') :=
     cols_sitesOf (isConfig_graft hk hb (isConfig_cols 0 W') hc')
-  have hsame : ∀ y, y ≠ upSite b₀ v → (y ∈ lift g b₀ W' ↔ y ∈ lift g b₀ W) := by
-    intro y hy
-    have h := graft_change (c := b₀) (a := cols 0 W) (a' := cols 0 W') hr hcols (Fin.tail y)
+  obtain ⟨p, hp⟩ : ∃ p, p = Columns.site (Fin.tail v) (v 0 + height (b₀ (Fin.tail v))) :=
+    ⟨_, rfl⟩
+  have hpe : upSite b₀ v = p := hp.symm
+  rw [hpe]
+  generalize lift g b₀ W = A at e₁ ⊢
+  generalize lift g b₀ W' = B at e₂ ⊢
+  refine eq_symmDiff_singleton (fun y hy ↦ ?_) ?_
+  · have h := graft_change (c := b₀) (a := cols 0 W) (a' := cols 0 W') hr hcols (Fin.tail y)
       (y 0) (fun h ↦ hy (by
         obtain ⟨h₁, h₂⟩ := Prod.mk.injEq .. ▸ h
-        rw [← site_tail y, h₁, h₂]
-        rfl)) hc hc'
+        rw [hp, ← h₁, ← h₂, site_tail])) hc hc'
     rw [← e₁, ← e₂, cols_eq_iff_mem, site_tail] at h
     exact h
-  have hdiff : ¬ (upSite b₀ v ∈ lift g b₀ W' ↔ upSite b₀ v ∈ lift g b₀ W) := by
-    intro h
-    have h₁ : cols g (lift g b₀ W') (Fin.tail v) (v 0 + height (b₀ (Fin.tail v))) =
-        cols g (lift g b₀ W) (Fin.tail v) (v 0 + height (b₀ (Fin.tail v))) :=
-      (cols_eq_iff_mem _ _ _ _ _).2 h
+  · intro h
+    have h₁ : cols g B (Fin.tail v) (v 0 + height (b₀ (Fin.tail v))) =
+        cols g A (Fin.tail v) (v 0 + height (b₀ (Fin.tail v))) :=
+      (cols_eq_iff_mem _ _ _ _ _).2 (by rw [← hp]; exact h)
     have h₂ : ∀ a : Cell k → Col,
         graft b₀ a (Fin.tail v) (v 0 + height (b₀ (Fin.tail v))) = a (Fin.tail v) (v 0) := by
       intro a
@@ -291,13 +304,7 @@ theorem lift_step (hk : 2 ≤ k) (hb : IsConfig g b₀) {v : Site (k + 1)}
       change a (Fin.tail v) (v 0 + height (b₀ (Fin.tail v)) - height (b₀ (Fin.tail v))) = _
       rw [add_sub_cancel_right]
     rw [e₁, e₂, h₂, h₂, cols_eq_iff_mem, site_tail, hmem] at h₁
-    tauto
-  ext y
-  rw [Finset.mem_symmDiff, Finset.mem_singleton]
-  by_cases hy : y = upSite b₀ v
-  · subst hy
-    tauto
-  · have h := hsame y hy
+    have h₃ : v = v := rfl
     tauto
 
 /-- **A path of single flips where the base is flat** is carried to a path of single flips. -/
