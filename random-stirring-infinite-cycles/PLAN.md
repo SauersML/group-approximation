@@ -1,38 +1,57 @@
-# Plan
+# Plan and map
 
 Source: `research/random-stirring-has-infinite-cycles-from-dimension-three.md`, its proof page and
-`papers/random-stirring/random-stirring.tex`.
+`papers/random-stirring/random-stirring.tex`. [H] = OpenAI, *Spontaneous magnetization in the quantum
+Heisenberg ferromagnet*, with its Lean proof, openai/math commit
+`0364b3e06d1c3b91010358658966a9ae79491f15`.
 
-## Statements (Challenge.lean)
-1. `first_returns_negatively_dependent` (unconditional).
-2. `pin_test` (unconditional).
-3. `infinite_cycles`, conditional on `ReturnEstimate d`.
+## Own files
+* `Defs`, `Challenge`, `Solution`: statements and results.
+* `NegDep`, `Yard`: the inequality for first returns (theorem 1).
+* `Clocks`, `PinTest`: theorem 2.
+* `Heisenberg/WeightOnePin`: the pin test for the layers, from theorem 1.
+* `Bridge`: layers to Poisson clocks; the bound in a cube.
+* `Lattice`, `ZeroOne`, `Main`: from cubes to `Z^d` (theorem 3).
 
-`ReturnEstimate` is the paper's Proposition "return estimate": [H] = OpenAI, *Spontaneous
-magnetization in the quantum Heisenberg ferromagnet*, Sections 4 to 7, at cycle weight one. It is not
-a theorem printed in [H] (which has weight two). Only `r <= p` is assumed, weaker than `r = o(p)`.
+## The ported files, by section of [H]
+* Section 2, marks: `CycleWeights`, `ExposedEnergy`.
+* Section 3, pin test: `SimultaneousPins`, `PinDensity` (definitions only, see below).
+* Section 4, exposed paths and returns: `DeterminantExposure`, `FirstReturns`, `ConditionalMoments`,
+  `ExchangeDeterminants`, `ExchangeCycles`, `FiniteHistories`, `LayerExposure`, `HittingKernels`,
+  `HittingEnergy`, `ReturnConditioning`, `LayerEnergy`, `KilledContractions`, `QuietSweeps`.
+* Section 5, sparse obstacles: `SparseCrossings`, `SpatialClocks`, `ClockInsertions`,
+  `ClockWitnesses`, `HistoryMarginals`, `CrossingTails`, `LatticeRegularity`, `LayerRegularity`,
+  `ClockTails`.
+* Section 6, flows: `LatticePaths`, `LatticeCuts`, `LatticeHulls`, `HullComponents`, `HullRouting`,
+  `RegularComponents`, `RoutedNetworks`, `NetworkEnergy`, `LatticeFlows`, `FlowRouting`,
+  `FlowCongestion`, `SparseEnergy`, `RegularKernels`.
+* Section 7, leakage and bootstrap: `RoutedDissipation`, `WeightedLeakage`, `MeanLeakage`,
+  `RoundEnergy`, `CyclicEnergy`, `HoleReturns`, `AveragedEnergy`, `CutContractions`,
+  `ScheduledResiduals`, `ReversedExposure`, `PeriodicLeakage`, `PolynomialLimits`,
+  `TwoEndedReturns`, `PinBridge`, `RegularPin`, `BootstrapMeshBounds`, `PeriodicReturnEstimate`,
+  `BootstrapParameters`, `MeshPin`.
 
-## Lemma tree
-* `NegDep.lean`: product inequality for adaptive readers of independent coins. Elementary proof
-  (`log x <= x - 1`), no entropy library.
-* `Yard.lean`: lines in `V x Fin M`, stopping property, exchange of ends; gives theorem 1.
-* `Clocks.lean`: Poisson clocks: distinct times a.s.; occupation of disjoint cells is Bernoulli.
-* `PinTest.lean`: couple the cube with a finite yard on a time grid that contains all pin times; on
-  the event that no cell has two rings the two agree; the grid mesh goes to 0. The boundary at all
-  times needs no second limit (a site is held through a grid point).
-* `Induction.lean`: induction on the number of space-time grid points without a pin.
-* `Lattice.lean`: a.s. finite clusters on short time intervals, so `Carries` is a permutation; the
-  cube and the grid agree on finite cycles.
-* `ZeroOne.lean`: the event "some cycle is infinite" has probability 0 or 1 (cylinder
-  approximation and a far shift).
+## What changes at weight one
+Definitions (`2 ^ missingCount` becomes `1 ^ missingCount`):
+`Exposure.layerWeight` (`CycleWeights`), `Pin.pinPartition` and `Pin.pinDensity`
+(`SimultaneousPins`), and the same weight written out inside the statements or proofs in
+`AveragedEnergy`, `CutContractions`, `HoleReturns`, `LayerEnergy`, `LayerExposure`,
+`PeriodicLeakage`.
 
-## Removing the hypothesis (not attempted here)
-OpenAI publishes a Lean proof of [H]: github.com/openai/math,
-`lean/OAI/MathematicalPhysics/Heisenberg/` (about 150 files, 25,000 lines, Mathlib only, Lean
-4.34.1, Apache-2.0). Porting it and changing the cycle weight from 2 to 1 (the table in the paper
-lists the places; the pin test is replaced by `pin_test`) would give `ReturnEstimate`. This is the
-route to an unconditional theorem.
+Lemmas whose proof changes:
+* `Cycle.weight_swap_le` (`ExchangeCycles`): now immediate.
+* `Pin.finite_pin_induction` (`TwoEndedReturns`): takes the pin test as a hypothesis instead of
+  stability of the permutation symbol.
+* `Bootstrap.mesh_pin_bound` (`MeshPin`): gets the pin test from `wiring_pin_test`.
 
-## Reuse checked
-`full-deck-cutoff` (interchange on products, spectral), AxiomMath/CycleCutoff (shuffle on a cycle),
-reflection positivity libraries (not used by [H]): nothing needed here.
+Removed: stability of polynomials and splicing (`StablePolynomials`, `StableSections`,
+`PinSymmetrization`, `PermutationSymbols`, `PinSplicing`, `StablePinLaw`), and the end of
+`PolynomialLimits`, `SimultaneousPins`, `PinDensity`. This is the only part of [H] that needs weight
+two. The files on spin operators and states are not used.
+
+Every other bound of [H] goes through as printed: constants such as `2 p` in the factorial bound
+are still true at weight one.
+
+Not about the weight: `choose_parameters` (`BootstrapParameters`) and `mesh_pin_bound` now hold for
+every large time `s` with `p = s ^ (-10/11)`, not for one, which gives the rate in theorem 3.
+For Lean 4.37 the only proof changes were the case name in strong induction.

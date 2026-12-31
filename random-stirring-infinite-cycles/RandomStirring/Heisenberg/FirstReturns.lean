@@ -2,7 +2,8 @@
 Ported from openai/math, revision 0364b3e06d1c3b91010358658966a9ae79491f15,
 lean/OAI/MathematicalPhysics/Heisenberg/FirstReturns.lean.
 Released there under the Apache License 2.0 (see LICENSE).
-Modified here: module system, Lean 4.37, cycle weight one.
+Changes here: module system and Lean 4.37; where weights occur, cycle weight one.
+The changes are listed in PLAN.md.
 -/
 module
 

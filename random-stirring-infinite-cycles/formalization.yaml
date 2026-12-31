@@ -3,18 +3,17 @@ version: "v0.4"
 
 project:
   name: >-
-    Random stirring on Z^d, d >= 3, has infinite cycles at large times, conditional on a return estimate
+    Random stirring on Z^d, d >= 3, has infinite cycles at large times
   description: >-
     Neighbouring particles on the grid Z^d change places at the rings of independent clocks. The
     question, printed as a conjecture of B. Toth by Elboim and Sly and asked for Z^d by O. Angel, is
     whether the permutation at a large time has an infinite cycle when d >= 3. It was known for d >= 5.
-    The third theorem answers it for every d >= 3 CONDITIONALLY on a return estimate, which is Sections
-    4 to 7 of the OpenAI preprint on the quantum Heisenberg ferromagnet (2026) taken at cycle weight
-    one; that estimate is not proved in Lean here and is not printed in the preprint in this form. Two
-    theorems are unconditional: an inequality for first returns of products of independent random
-    swaps, and the pin test that follows from it. AI agents, directed by Sauers, wrote the argument,
-    the Lean proof and all text, this abstract included. No human expert has reviewed this work. We
-    make no claim of priority.
+    The third theorem answers it for every d >= 3. Its proof runs the Lean proof published by
+    OpenAI for the quantum Heisenberg ferromagnet (cycle weight two) at cycle weight one; the one
+    step that needs weight two is replaced by an inequality for first returns of products of
+    independent random swaps, which is the first theorem. AI agents, directed by Sauers, wrote the
+    argument, the changes to the ported code, the new Lean code and all text, this abstract
+    included. No human expert has reviewed this work. We make no claim of priority.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -45,7 +44,7 @@ sources:
     location: "Sections 2 to 7"
     relationship: background
     note: >-
-      The method, and the source of the hypothesis ReturnEstimate (there for cycle weight two).
+      The method. The preprint treats cycle weight two.
 
   - title: "Infinite cycles in the interchange process in five dimensions"
     authors: [Dor Elboim, Allan Sly]
@@ -62,12 +61,19 @@ sources:
     relationship: background
     note: "Conjecture 9 and Problem 11."
 
-related_formalizations: []
+related_formalizations:
+  - id: https://github.com/openai/math
+    title: "OAI, lean/OAI/MathematicalPhysics/Heisenberg"
+    authors: [OpenAI]
+    relationship: adapts
+    note: >-
+      The files in RandomStirring/Heisenberg except WeightOnePin.lean are ported from this
+      development, commit 0364b3e06d1c3b91010358658966a9ae79491f15, Apache License 2.0: module system, Lean 4.37, cycle
+      weight one. PLAN.md lists the changes. Each file names the commit and its source file.
 
 status:
   scope: >-
-    RandomStirring/Challenge.lean states three theorems. first_returns_negatively_dependent and
-    pin_test are unconditional. infinite_cycles takes the Prop ReturnEstimate as a hypothesis.
+    RandomStirring/Challenge.lean states three theorems, all proved without extra hypotheses.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -99,11 +105,11 @@ automation:
 
 fidelity:
   divergences: >-
-    The main theorem is conditional on ReturnEstimate, see above. ReturnEstimate assumes only that the
-    return probability is at most p (the written proof asserts o(p)), for cubes centred at the origin.
-    Times are divided by the period. The inequality for first returns is not stated for limits in law.
-    In the written proof it is proved with relative entropy; the Lean proof uses the same idea through
-    the inequality log x <= x - 1.
+    In the third theorem the constant beta_0 is not explicit. The written proof takes the return
+    estimate in continuous time; the Lean proof takes it for a model cut into time layers, as the
+    ported code does, and then lets the layers become thin. The inequality for first returns is not
+    stated for limits in law. In the written proof it is proved with relative entropy; the Lean
+    proof uses the same idea through the inequality log x <= x - 1.
 
 review:
   status: agent-reviewed
@@ -125,9 +131,8 @@ alignment:
       lean: RandomStirring.infinite_cycles
       module: RandomStirring.Challenge
       status: "proved"
-      note: "Conditional on ReturnEstimate."
 
 acknowledgements: >-
-  The question goes back to Balint Toth and Omer Angel. The method of the conditional theorem is that of
-  the OpenAI preprint cited above. Built on Lean 4 and Mathlib, with the work of all their
+  The question goes back to Balint Toth and Omer Angel. The method of the third theorem, and much of
+  its Lean code, are OpenAI's. Built on Lean 4 and Mathlib, with the work of all their
   contributors. We claim no approval by anybody cited here.
