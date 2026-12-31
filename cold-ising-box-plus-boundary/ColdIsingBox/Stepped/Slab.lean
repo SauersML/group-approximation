@@ -139,6 +139,7 @@ theorem low_compose (P : Facts k) (hF : IsFamily g b₀ F) (hT : T ⊆ F) (hsep 
       change b x (z - (s + t)) = b x (z - s - t)
       rw [sub_add_eq_sub_sub]
     rw [e, hlowT x (z - s) (by omega)]
+    change flat 0 (z - s) = flat (g x) z
     rcases hz with hz | hz
     · rw [Walls.Compose.flat_of_le (by omega),
         Walls.Compose.flat_of_le (by rcases h01 x with h | h <;> omega)]
@@ -233,6 +234,12 @@ theorem isGroup_special (hk : 2 ≤ k) (hg : Tame g) (U : Finset (Site (k + 1)))
         · exact absurd ⟨B, (mem_stdGroups hk hg).2 ⟨hbB, hB⟩, hcB⟩ hn
   rwa [e] at hA
 
+theorem isInterface_parts (hk : 2 ≤ k) (hg : Tame g) (hi : IsInterface (cols g U)) :
+    IsInterface (baseWall g U) ∧ ∀ b ∈ walls g U, IsInterface b := by
+  unfold baseWall walls
+  exact (isInterface_iff hk (facts_of_two_le hk) (isConfig_cols g U)
+    (hg _ (isConfig_cols g U))).1 hi
+
 /-- What is fixed by one interface of the class. -/
 structure Special (g : Cell k → ℤ) (Q : Finset (Site k)) (b₀ : Cell k → Col)
     (S : Finset (Cell k → Col)) : Prop where
@@ -245,10 +252,9 @@ structure Special (g : Cell k → ℤ) (Q : Finset (Site k)) (b₀ : Cell k → 
 theorem special_of_mem (hk : 2 ≤ k) (hD : StepData g Q H) (hU : U ∈ stepClass g Q H M b₀ S) :
     Special g Q b₀ S := by
   obtain ⟨hU, rfl, rfl, -⟩ := mem_stepClass.1 hU
-  have P := facts_of_two_le hk
   have hg := hD.tame
   obtain ⟨hsub, hi⟩ := (mem_stepInterfaces hk).1 hU
-  have hint := (isInterface_iff hk P (isConfig_cols g U) (hg _ (isConfig_cols g U))).1 hi
+  have hint := isInterface_parts hk hg hi
   refine ⟨isFamily_subset (isFamily_walls hk hg U) Finset.sdiff_subset, hint.1,
     fun b hb ↦ hint.2 b (Finset.mem_sdiff.1 hb).1,
     (isGroup_special hk hg U).isStd (Groups.one_le_root hk), fun x hx ↦ ?_⟩
@@ -269,7 +275,7 @@ theorem admissible_of_mem (hk : 2 ≤ k) (hD : StepData g Q H)
   have hg := hD.tame
   have hr := Groups.one_le_root hk
   obtain ⟨hsub, hi⟩ := (mem_stepInterfaces hk).1 hU
-  have hint := (isInterface_iff hk P (isConfig_cols g U) (hg _ (isConfig_cols g U))).1 hi
+  have hint := isInterface_parts hk hg hi
   have hsep := separate_walls hk hg U
   refine ⟨fun G hG ↦ ?_, fun G hG G' hG' hne ↦ (isGroup_of_std hG).farApart hr
     (isGroup_of_std hG') hne, fun G hG ↦ (isGroup_special hk hg U).farApart hr
