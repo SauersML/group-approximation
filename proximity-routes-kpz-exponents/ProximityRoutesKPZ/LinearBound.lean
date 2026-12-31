@@ -166,7 +166,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {ω : Ω → Set ℂ
 
 /-- What the points in `U` tell. -/
 @[implicit_reducible]
-def seen (ω : Ω → Set ℂ) (U : Set ℂ) : MeasurableSpace Ω :=
+noncomputable def seen (ω : Ω → Set ℂ) (U : Set ℂ) : MeasurableSpace Ω :=
   MeasurableSpace.comap (fun a (A : Inside U) => (ω a ∩ A.1).ncard) inferInstance
 
 lemma seen_mono {U V : Set ℂ} (h : U ⊆ V) : seen ω U ≤ seen ω V := by
