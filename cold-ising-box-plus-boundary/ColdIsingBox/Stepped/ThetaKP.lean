@@ -60,12 +60,15 @@ theorem nonempty_of_allowed (hG : IsAllowed Q M G) : G.Nonempty := by
 theorem one_le_groupExcess (hk : 2 ≤ k) (hG : IsAllowed Q M G) : 1 ≤ groupExcess G := by
   obtain ⟨c₀, hd⟩ := Groups.exists_countData (k := k) hk
   obtain ⟨b, hb⟩ := nonempty_of_allowed hG
-  have h₁ := Groups.two_mul_sum_size_le (G := G) fun b hb ↦ (allowed_walls hG b hb).1.config
-  have h₂ : 1 ≤ ∑ b ∈ G, Walls.size b :=
-    (hd.one_le_size b (allowed_walls hG b hb)).trans
-      (single_le_sum (f := fun b ↦ Walls.size b) (fun _ _ ↦ Nat.zero_le _) hb)
+  have h₁ : ∀ c ∈ G, 1 ≤ Walls.excess c := by
+    intro c hc
+    have h₂ := Groups.two_mul_size_le (allowed_walls hG c hc).1.config
+    have h₃ : (1 : ℤ) ≤ (Walls.size c : ℤ) := by
+      exact_mod_cast hd.one_le_size c (allowed_walls hG c hc)
+    omega
   unfold groupExcess
-  omega
+  exact (h₁ b hb).trans (single_le_sum (f := fun c ↦ Walls.excess c)
+    (fun c hc ↦ zero_le_one.trans (h₁ c hc)) hb)
 
 theorem thick_eq_fat (G : Finset (Cell k → Col)) : thick G = GroupGas.fat G := rfl
 

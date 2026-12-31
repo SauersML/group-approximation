@@ -355,13 +355,13 @@ theorem fval_eq_zero {Λ : Finset (Site (k + 1))} {n : ℕ} {τ : Site (k + 1) �
     {F : Finset (Site k)} (hF : ¬ (F.Nonempty ∧ FootLinked F)) : fval β Λ n τ F = 0 := by
   unfold fval cutSum
   refine sum_eq_zero fun K hK ↦ ?_
-  obtain ⟨hK, -, hsee, hfoot⟩ := mem_filter.1 hK
+  obtain ⟨hK, -, hsee, hfoot⟩ := mem_cut.1 hK
   by_contra hne
   refine hF ⟨?_, ?_⟩
   · obtain ⟨Γ, hΓ, a, ha, -⟩ := hsee
     rw [← hfoot]
     exact ⟨_, mem_image_of_mem _ (mem_biUnion.2 ⟨Γ, hΓ, ha⟩)⟩
-  · have hlink := linked_of_cluster_ne_zero
+  · have hlink := TrueLaw.linked_of_cluster_ne_zero
       (fun Γ hΓ ↦ linked_of_mem Γ (mem_powerset.1 hK hΓ)) hne
     rw [← hfoot]
     exact LinkedSets.linked_image (f := fun b : Bond (k + 1) ↦ (Fin.tail b.1 : Site k))

@@ -78,9 +78,9 @@ theorem nearSum_eq_sum_foot (β : ℝ) (Λ : Finset (Site (k + 1))) (n : ℕ)
     nearSum β Λ n (bd τ) = ∑ F ∈ feet Λ, fval β Λ n τ F := by
   rw [nearSum_eq_cutSum]
   unfold fval cutSum feet
-  rw [← sum_fiberwise_of_maps_to (g := foot) (t := (contours Λ).powerset.image foot)
-    fun K hK ↦ mem_image_of_mem _ (mem_filter.1 hK).1]
-  refine sum_congr rfl fun F _ ↦ sum_congr (Finset.ext fun K ↦ ?_) fun _ _ ↦ rfl
+  refine (sum_fiberwise_of_maps_to (g := foot) (t := (contours Λ).powerset.image foot)
+    (fun K hK ↦ mem_image_of_mem _ (mem_filter.1 hK).1) _).symm.trans
+    (sum_congr rfl fun F _ ↦ sum_congr (Finset.ext fun K ↦ ?_) fun _ _ ↦ rfl)
   rw [mem_filter, mem_cut, mem_cut]
   simp only [and_true, and_assoc]
 
@@ -232,7 +232,7 @@ theorem compose_eq_shift_conf (P : Facts k) (hF : IsFamily g b₀ (S ∪ T)) (hT
     have he : (insert b₀ (S ∪ T)).erase c = insert b₀ S ∪ T.erase c := by
       rw [hsplit, erase_union_distrib, erase_eq_of_notMem hcS]
     have hd : Disjoint (insert b₀ S) (T.erase c) := hdis.mono_right (erase_subset _ _)
-    rw [compose_near_bad P hF hcF hnear, h₂, shift_shift, he, sum_union hd]
+    rw [compose_near_bad P hF hcF hnear, h₂, shift_shift, he, sum_union hd, add_comm]
 
 /-- Removing the base and the special group shifts the spins away from them. -/
 theorem shifted_special (P : Facts k) (hF : IsFamily g b₀ (S ∪ T)) (hT : Groups.Separate T)
