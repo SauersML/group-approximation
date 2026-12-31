@@ -38,6 +38,7 @@ public import ProximityRoutesKPZ.Mix
 public import ProximityRoutesKPZ.Erase
 public import ProximityRoutesKPZ.Relabel
 public import ProximityRoutesKPZ.Tiles
+public import ProximityRoutesKPZ.Shift
 
 /-!
 # What is proved so far
