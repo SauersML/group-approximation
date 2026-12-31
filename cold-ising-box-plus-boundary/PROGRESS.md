@@ -42,6 +42,8 @@
   the defect alone already has bounded densities). Hypotheses: `Kinds.Good` (in particular
   `sum p e^(30 w) <= 1/1000`, sizes `w <= l <= T/100`, quiet ends `l1 <= T/4`) and two smallness
   conditions on the errors.
+* `Words/Cutting.lean`: Lemma 2 of the paper on surfaces (`variance_le_of_cut`) and the change to
+  a law with bounded density (`variance_le_of_density`), for W5, section 7 and P6.
 * `Stepped/Contours.lean`: P3, `Stepped.sum_varOf_stair_le` (`escapes_stair` and the general
   `Bubbles.sum_varOf_interfaces_le`; nothing new about contours was needed).
 
@@ -56,7 +58,7 @@ No `sorry` anywhere. Open hypotheses:
    padding `C log_2 L` is enough for the proved resets; whether the paper's proof for `d >= 4`,
    which takes `C L`, works with it has not been checked.
 
-State: see the last CI run of the branch for this folder.
+State: the library build is green at d3968fe42b (31 Dec).
 
 ## Next step
 The goal is the theorem with no hypothesis, for every `d >= 3`. Open, in the order to take them:
