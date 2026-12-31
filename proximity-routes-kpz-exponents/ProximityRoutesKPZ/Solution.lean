@@ -23,6 +23,8 @@ public import ProximityRoutesKPZ.Good
 public import ProximityRoutesKPZ.GoodProb
 public import ProximityRoutesKPZ.Fence
 public import ProximityRoutesKPZ.FenceWalk
+public import ProximityRoutesKPZ.Cells
+public import ProximityRoutesKPZ.Irregular
 
 /-!
 # What is proved so far
