@@ -488,17 +488,16 @@ theorem clC_map (hk : 2 ≤ k) (R : Finset (Site k)) :
 
 theorem ownC_map (R : Finset (Site k)) :
     ownC (Q.image σ.ρ) H β b₀' (S.image σ.τ) (R.image σ.ρ) = ownC Q H β b₀ S R := by
-  rw [← foot_apply]
+  have iff : R.image σ.ρ ∈ Phi (Q.image σ.ρ) H ↔ R ∈ Phi Q H := by
+    have := σ.phi_mem R
+    rwa [foot_apply] at this
+  unfold ownC
   by_cases hR : R ∈ Phi Q H
   · have h₁ := σ.fval ∅ (admissible_empty _ _) R hR
     have h₂ := σ.fval_flat ∅ (admissible_empty _ _) R hR
-    rw [image_empty, ← foot_apply] at h₁ h₂
-    have hR' := (σ.phi_mem R).2 hR
-    unfold ownC
-    rw [if_pos hR, if_pos hR', h₁, h₂]
-  · have hR' := mt (σ.phi_mem R).1 hR
-    unfold ownC
-    rw [if_neg hR, if_neg hR']
+    rw [image_empty] at h₁ h₂
+    rw [if_pos hR, if_pos (iff.2 hR), h₁, h₂]
+  · rw [if_neg hR, if_neg (mt iff.1 hR)]
 
 include h h' in
 /-- **`Θ_R` is carried along by the symmetry.** -/
