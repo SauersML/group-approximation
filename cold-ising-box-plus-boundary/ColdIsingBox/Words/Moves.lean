@@ -38,6 +38,20 @@ def cnt (K : Kinds A) (n : A → Fin (K.T + 1)) : Bool ⊕ A → ℕ
   | .inl false => ((K.T - K.Y - K.k₂ n + K.k₃ n) / 2).toNat
   | .inr a => n a
 
+theorem cnt_true (n : A → Fin (K.T + 1)) :
+    K.cnt n (.inl true) = ((K.T + K.Y - K.k₂ n - K.k₃ n) / 2).toNat := by
+  unfold cnt
+  rfl
+
+theorem cnt_false (n : A → Fin (K.T + 1)) :
+    K.cnt n (.inl false) = ((K.T - K.Y - K.k₂ n + K.k₃ n) / 2).toNat := by
+  unfold cnt
+  rfl
+
+theorem cnt_inr (n : A → Fin (K.T + 1)) (a : A) : K.cnt n (.inr a) = n a := by
+  unfold cnt
+  rfl
+
 /-- No defect among the first and last `l₁` letters. -/
 def Quiet (K : Kinds A) (w : List (Bool ⊕ A)) : Prop :=
   ∀ i a, w[i]? = some (.inr a) → K.l₁ ≤ i ∧ i + K.l₁ < w.length
@@ -374,27 +388,20 @@ theorem repl_mem {n : A → Fin (K.T + 1)} {a : A} (ha : (n a : ℕ) < K.T)
     obtain ⟨m, hm⟩ := h.even_TY
     obtain ⟨r, hr⟩ := even_k h n
     rcases x with (_ | _) | b
-    · have c1 : K.cnt n (.inl false) = ((K.T - K.Y - K.k₂ n + K.k₃ n) / 2).toNat := rfl
-      have c2 : K.cnt (up n a) (.inl false) =
-        ((K.T - K.Y - K.k₂ (up n a) + K.k₃ (up n a)) / 2).toNat := rfl
-      rw [c2, e2, e3] at h1
+    · rw [cnt_false, e2, e3] at h1
       rw [e2, e3] at v1
+      rw [cnt_false]
       simp only [beq_iff_eq, reduceCtorEq, if_false] at h1
-      dsimp only
+      change _ + (((K.t a : ℤ) - K.s a) / 2).toNat + _ = _
       omega
-    · have c1 : K.cnt n (.inl true) = ((K.T + K.Y - K.k₂ n - K.k₃ n) / 2).toNat := rfl
-      have c2 : K.cnt (up n a) (.inl true) =
-        ((K.T + K.Y - K.k₂ (up n a) - K.k₃ (up n a)) / 2).toNat := rfl
-      rw [c2, e2, e3] at h1
+    · rw [cnt_true, e2, e3] at h1
       rw [e2, e3] at u1
+      rw [cnt_true]
       simp only [beq_iff_eq, reduceCtorEq, if_false] at h1
-      dsimp only
+      change _ + (((K.t a : ℤ) + K.s a) / 2).toNat + _ = _
       omega
-    · have c1 : K.cnt n (.inr b) = n b := rfl
-      have c2 : K.cnt (up n a) (.inr b) = up n a b := rfl
-      rw [c2] at h1
-      dsimp only
-      rw [c1]
+    · rw [cnt_inr] at h1 ⊢
+      change _ + 0 + _ = _
       by_cases hb : b = a
       · subst hb
         rw [up_same ha] at h1
