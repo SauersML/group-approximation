@@ -140,7 +140,7 @@ theorem sum_exp_relBig_le {c : ℝ} (hc : 10 ≤ c) {N : Cell 2 → ℕ} {B : �
     (N₀ : ℕ) (𝓡 : Finset (Finset (Site 2))) (h𝓡 : ∀ R ∈ 𝓡, FootLinked R)
     (U : Finset (Cell 2)) (hU : ∀ R ∈ 𝓡, ∀ p ∈ relBig N₀ R N, p.1 ∈ U) :
     ∑ R ∈ 𝓡, Real.exp (-(c / 2) * R.card) * (relBig N₀ R N).ncard ≤
-      2 * Real.exp (-(c / 2)) * 25 * ∑ u ∈ U, (N u : ℝ) := by
+      2 * Real.exp (-(c / 2)) * 49 * ∑ u ∈ U, (N u : ℝ) := by
   obtain ⟨D, hD⟩ : ∃ D : Cell 2 → Finset (Cell 2), ∀ u w, w ∈ D u ↔
       w ∈ Groups.cube u (2 * Nat.sqrt (N u) + 1) ∧ N₀ < N u ∧
         (Groups.gap u w : ℝ) ≤ 2 * Real.sqrt (N u) :=
@@ -197,13 +197,13 @@ theorem sum_exp_relBig_le {c : ℝ} (hc : 10 ≤ c) {N : Cell 2 → ℕ} {B : �
     · rw [card_singleton, Nat.cast_one, mul_one]
   refine (sum_le_sum one).trans ?_
   rw [sum_const, nsmul_eq_mul]
-  have card : (D u).card ≤ 25 * N u := by
+  have card : (D u).card ≤ 49 * N u := by
     refine (card_le_card fun w hw ↦ ((hD u w).1 hw).1).trans ?_
     rw [Groups.card_cube]
     have h₁ := Nat.sqrt_le' (N u)
     have h₂ : 1 ≤ Nat.sqrt (N u) := Nat.le_sqrt.2 (by omega)
     nlinarith
-  have card' : ((D u).card : ℝ) ≤ 25 * N u := by exact_mod_cast card
+  have card' : ((D u).card : ℝ) ≤ 49 * N u := by exact_mod_cast card
   have := mul_le_mul_of_nonneg_right card'
     (show (0 : ℝ) ≤ 2 * Real.exp (-(c / 2)) by positivity)
   linarith
@@ -217,7 +217,7 @@ theorem sum_exp_relevance_le {c : ℝ} (hc : 10 ≤ c) {H L M Rm r N₀ : ℕ} {
     (U : Finset (Cell 2)) (hU : ∀ R ∈ 𝓡, ∀ p ∈ relBig N₀ R (sload b₀ S), p.1 ∈ U) :
     ∑ R ∈ 𝓡, Real.exp (-(c / 2) * R.card) * relevance r N₀ b₀ S R ≤
       2 * Real.exp (-(c / 2)) * ((2 * r + 5) ^ 2 * ∑ b ∈ insert b₀ S, ((P b).card : ℝ) +
-        25 * ∑ u ∈ U, (sload b₀ S u : ℝ)) := by
+        49 * ∑ u ∈ U, (sload b₀ S u : ℝ)) := by
   obtain ⟨B, hB⟩ := exists_sload_le h
   have split : ∑ R ∈ 𝓡, Real.exp (-(c / 2) * R.card) * relevance r N₀ b₀ S R =
       (∑ b ∈ insert b₀ S, ∑ R ∈ 𝓡, Real.exp (-(c / 2) * R.card) * (relPlaq r R b).ncard) +
