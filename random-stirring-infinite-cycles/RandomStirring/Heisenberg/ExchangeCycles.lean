@@ -195,10 +195,7 @@ lemma finrank_comparison {K W : Type*} [Field K] [AddCommGroup W] [Module K W]
 
  theorem weight_swap_le (π : Perm V) (P : Set V) (a b : V) :
     (1:ℝ)^missingCount (π * swap a b) P ≤ 2 * (1:ℝ)^missingCount π P := by
-  calc
-    _ ≤ (2:ℝ) ^ (missingCount π P + 1) :=
-      pow_le_pow_right₀ (by norm_num) (missingCount_swap_le π P a b)
-    _ = _ := by rw [pow_succ]; ring
+  simp
 
 end
 
