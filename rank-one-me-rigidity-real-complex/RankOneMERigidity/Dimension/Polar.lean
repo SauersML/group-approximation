@@ -28,7 +28,8 @@ theorem exists_conv_of_monotone {a : ℕ → N} (m : Monotone a) (h : ∀ n, 0 �
   exact (tr_mul_mono p ((sub_le_self _ (h i)).trans (k n))).trans_lt (by simpa using (le_abs_self _).trans_lt (d n l))
 
 theorem abs_mul_eq_zero : CFC.abs x * y = 0 ↔ x * y = 0 := by
-  rw [← CStarRing.star_mul_self_eq_zero_iff, ← CStarRing.star_mul_self_eq_zero_iff (x * y), star_mul, star_mul, (CFC.abs_nonneg x).star_eq,
+  rw [← CStarRing.star_mul_self_eq_zero_iff,
+    ← (CStarRing.star_mul_self_eq_zero_iff : star (x * y) * (x * y) = 0 ↔ x * y = 0), star_mul, star_mul, (CFC.abs_nonneg x).star_eq,
     mul_assoc, ← mul_assoc (CFC.abs x), CFC.abs_mul_abs, mul_assoc, mul_assoc]
 
 structure IsPolar (x v : N) : Prop where
@@ -134,7 +135,7 @@ theorem supp_mul_le (x y : N) : supp (x * y) ≤ supp x := supp_mono (by simp +c
 theorem supp_smul {a : ℂ} (h : a ≠ 0) (x : N) : supp (a • x) = supp x := supp_congr (by simp [h])
 
 @[simp] theorem supp_mul_star (x : N) : supp (x * star x) = supp x :=
-  (supp_mul_le ..).antisymm (supp_mono fun z h => (CStarRing.mul_star_self_eq_zero_iff _).1 (by rw [star_mul, ← mul_assoc, mul_assoc z, h, zero_mul]))
+  (supp_mul_le ..).antisymm (supp_mono fun z h => CStarRing.mul_star_self_eq_zero_iff.1 (by rw [star_mul, ← mul_assoc, mul_assoc z, h, zero_mul]))
 
 theorem IsPolar.mul_star (h : IsPolar x v) : v * star v = supp x := by rw [← supp_proj h.isProj, supp_mul_star, supp_congr fun _ => h.left_zero]
 

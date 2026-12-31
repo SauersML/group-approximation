@@ -298,7 +298,7 @@ theorem hasTestPair_real {𝓗 : Space (V ℝ n) (Bdry ℝ n)} (h𝓗 : IsHypSpa
       refine ContinuousLinearMap.opNorm_le_bound _ (inv_nonneg.2 hs0.le) fun v => ?_
       refine (sq_le_sq₀ (norm_nonneg _) (by positivity)).1 ?_
       rw [radialM_apply, hP, ← hs, smul_smul, norm_sub_sq_real, norm_smul, norm_smul,
-        real_inner_smul_left, real_inner_smul_right, real_inner_comm v y, mul_pow, mul_pow,
+        real_inner_smul_left, real_inner_smul_right, real_inner_comm y v, mul_pow, mul_pow,
         mul_pow, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs]
       set t := ⟪y, v⟫ with ht
       set c := s⁻¹ ^ 2 * (1 + s)⁻¹ with hc
