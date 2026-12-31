@@ -28,8 +28,8 @@ set_option autoImplicit false
 
 open Finset FiniteMarkov
 open Contours (Site Bond Escapes NoBubble Far bd ind spins bdry near)
-open Bubbles (prob farSets)
-open ColdIsing.Frame (ground cylinder flatInterfaces InSlab massOf chance)
+open Bubbles (prob farSets massOf)
+open ColdIsing.Frame (ground cylinder flatInterfaces InSlab chance)
 open ColdIsing.Stages ColdIsing.Spins
 
 namespace ColdIsing.Mixing
