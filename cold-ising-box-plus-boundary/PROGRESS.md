@@ -249,3 +249,11 @@ While unfinished, `Challenge.lean` imports `Defs.lean` and states the result as 
 `PlusBoundaryMixing d` (a `sorry` theorem fails the library axiom check, and library mode imports
 all modules at once, so copied definitions would clash). Before `build-only`: paste the definitions
 of `Defs.lean` into the Challenge as a shared block and turn the `Prop` into a theorem with `sorry`.
+
+**Plane cluster sums** (31 Dec, library green, run 53036000748): `Stepped/Plane.lean`.
+`fval_eq_plane` (the clusters of one foot `F` do not depend on the horizontal region `B ⊇ F`,
+same height and cut-off), `fvalPlane`, `fvalPlane_translate`, `cutSum_translate`.  This is the
+start of the plane `Theta_R`; still open: the polymer sum `clC`/`Theta` built from `fvalPlane`,
+independence of the height, and the comparison with the box (`abs_logRho_sub_le` can serve with a
+large reference box instead).  `τ`, `ok`, `enc`, `hup`, `hlow`, the `WordModel` and P8 are
+untouched.
