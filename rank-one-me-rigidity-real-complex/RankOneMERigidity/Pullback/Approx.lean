@@ -549,7 +549,11 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
       funext m w
       ext v
       rfl
-    rw [D_smul, h, smul_zero]
+    rw [D_smul, h]
+    funext m w
+    ext v
+    change (-fc t om) • (0 : ℂ) = 0
+    exact smul_zero _
   have bm : ∀ (m : ℕ) (y : V K n), StronglyMeasurable fun om => b om m y := by
     intro m y
     have e : (fun om => b om m y) = fun om => A m y + ∑ t : T, (-fc t om) • S.pw (z' t) om m y := by
@@ -558,7 +562,7 @@ theorem approx (P : Domain S.c S.𝓗.vol) (a : V K n → Form (V K n) (S.k + 1)
     rw [e]
     refine stronglyMeasurable_const.add (Finset.stronglyMeasurable_fun_sum _ fun t _ => ?_)
     exact (fcm t).neg.stronglyMeasurable.smul
-      ((S.jMeas_pw (z' t) m).comp_measurable (measurable_id.prodMk measurable_const))
+      ((S.jMeas_pw (z' t)).at_point m y)
   have bj : JMeas b := by
     intro m
     have e : (fun p : Ω × V K n => b p.1 m p.2) = fun p =>
