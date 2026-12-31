@@ -94,7 +94,7 @@ theorem permU_mul {n : ℕ} (σ τ : Equiv.Perm (Fin n)) : permU (σ * τ) = per
   ext i k
   rw [Matrix.mul_apply, Finset.sum_eq_single (τ k), permMat_apply, permMat_apply, permMat_apply]
   · simp
-    split_ifs <;> rfl
+    split_ifs <;> simp [*]
   · intro j _ hj
     simp [permMat_apply, hj]
   · exact fun h => absurd (Finset.mem_univ _) h
