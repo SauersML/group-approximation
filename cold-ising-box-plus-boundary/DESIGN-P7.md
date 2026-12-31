@@ -357,3 +357,11 @@ Atypical classes are added at the end by their probability (9.3).
 * **L6** (`Stepped/Psi.lean`) is the inequality used for bounds (`sum_exp_linked_le`,
   `sum_exp_relevance_le`). The exact identity with `ψ̄ (dir q)`, `χ n` (needed in L12 and for
   `W sign = 1`) is still to do, with the translation invariance of `relPlaq`.
+* **L5 (ii) is false as stated.** `foot K` is the set of cells under the *lower* ends of the
+  bonds of a cluster, so it does not commute with a reflection of bonds: `Θ_R` of the reflected
+  data is not `Θ_{φR}`. Fix: use everywhere (in `Θ♭` and in L10)
+  `Θsym_R (data) := (Θ_R (data) + Θ_{φR} (φ data)) / 2`. It is exactly equivariant under `φ`
+  (an involution), its sum over `R` is the logarithm of the partition function of the class
+  because `φ` keeps the class weights, and L2, L3, L4 hold for it since `FootLinked`, `n_R`,
+  `Env` are kept by `φ`. So no reflection of bonds or clusters is needed: only of walls
+  (`Stepped/CellSym.lean`). `Stepped/Transport.lean` is then used for translations only.
