@@ -481,26 +481,19 @@ theorem shifted_lift (hk : 2 ≤ k) (hg : Tame g) (hA : Apart g (baseWall g U) (
 
 /-- Around the group a plaquette of the carried state is the plaquette of the flat one, moved up. -/
 theorem bd_lift (hk : 2 ≤ k) (hg : Tame g) (hA : Apart g (baseWall g U) (walls g U) G)
-    (W : Finset (Site (k + 1))) {p : Bond (k + 1)} (hp : Within G 1 (Fin.tail p.1)) :
+    (W : Finset (Site (k + 1))) {p : Bond (k + 1)} (hp : Within G 2 (Fin.tail p.1))
+    (hq : Within G 2 (Fin.tail (p.1 + (Pi.single p.2 1 : Site (k + 1))))) :
     bd (spins (ground g) (liftState g U W))
         (upSite (baseWall g U) p.1, p.2) = bd (spins (Frame.ground k) W) p := by
   obtain ⟨y, e₂⟩ : ∃ y, y = p.1 + (Pi.single p.2 1 : Site (k + 1)) := ⟨_, rfl⟩
-  obtain ⟨w, hw, hd⟩ := hp
-  have hstep := fun j : Fin k ↦ Stack.step_le p.2 j.succ
+  rw [← e₂] at hq
   have hy : ∀ j : Fin k, (Fin.tail y : Cell k) j =
       (Fin.tail p.1 : Cell k) j + (Pi.single p.2 1 : Site (k + 1)) j.succ := by
     intro j
     rw [e₂]
     rfl
-  have h₁ : (Fin.tail p.1 : Cell k) ∉ near (bad (baseWall g U)) := by
-    refine clear_within hk hA ⟨w, hw, fun j ↦ (hd j).trans (by norm_num)⟩
-  have h₂ : (Fin.tail y : Cell k) ∉ near (bad (baseWall g U)) := by
-    refine clear_within hk hA ⟨w, hw, fun j ↦ ?_⟩
-    have h := abs_le.1 (hd j)
-    have h' := hstep j
-    have h'' := hy j
-    rw [abs_le]
-    constructor <;> omega
+  have h₁ : (Fin.tail p.1 : Cell k) ∉ near (bad (baseWall g U)) := clear_within hk hA hp
+  have h₂ : (Fin.tail y : Cell k) ∉ near (bad (baseWall g U)) := clear_within hk hA hq
   have hb : baseWall g U (Fin.tail y) = baseWall g U (Fin.tail p.1) := by
     refine Fin.cases (motive := fun i ↦ y = p.1 + (Pi.single i 1 : Site (k + 1)) →
       baseWall g U (Fin.tail y) = baseWall g U (Fin.tail p.1)) ?_ ?_ p.2 e₂
