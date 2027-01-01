@@ -123,8 +123,16 @@ theorem even_sum_of_isVertex : ∀ d : Fin 4 → ℤ, IsVertex d → Even (∑ l
       simp [this]
     · rw [h]
       exact even_two
-  rw [Finset.even_sum_iff_even_card_odd]
-  exact key
+  have e : ∑ l, d l = (∑ l, (d l - if Odd (d l) then 1 else 0)) +
+      ((Finset.univ.filter fun l => Odd (d l)).card : ℤ) := by
+    rw [Finset.sum_sub_distrib, Finset.sum_boole]
+    ring
+  rw [e]
+  refine (Finset.even_sum _ fun l _ => ?_).add ((Int.even_coe_nat _).2 key)
+  split_ifs with h1
+  · exact h1.sub_odd odd_one
+  · rw [sub_zero]
+    exact Int.not_odd_iff_even.1 h1
 
 theorem isVertex_sub {n v : Fin 4 → ℤ} (hv : ∀ l, Even (v l)) (hn : IsVertex n) :
     IsVertex (n - v) := by
@@ -156,7 +164,7 @@ theorem omega_add (κ η : ℝ) {v n : Fin 4 → ℤ} (hv : ∀ l, Even (v l)) (
   exact Finset.sum_congr rfl fun l _ => by
     have := congrFun h l
     simp only [Pi.sub_apply, Pi.add_apply] at this
-    rw [this]
+    rw [Pi.add_apply, this]
 
 /-- The unit vector `s * e i`. -/
 def unit (i : Fin 4) (s : ℤ) : Fin 4 → ℤ := Pi.single i s
@@ -461,7 +469,9 @@ theorem exists_base_triangle {i j : Fin 4} (hij : i ≠ j) {σ ς : ℤ} (hσ : 
           refine hnot ?_
           have e : unit n σ + unit n τ = 0 ∨ unit n σ + unit n τ = unit n (2 * σ) := by
             have hst : σ + τ = 0 ∨ σ + τ = 2 * σ := by omega
-            have e' : unit n σ + unit n τ = unit n (σ + τ) := (Pi.single_add n σ τ).symm
+            have e' : unit n σ + unit n τ = unit n (σ + τ) := by
+              unfold unit
+              rw [Pi.single_add]
             rcases hst with h | h
             · exact Or.inl (by rw [e', h]; exact Pi.single_zero n)
             · exact Or.inr (by rw [e', h])

@@ -44,6 +44,27 @@ structure IsSmoothOpenEmbedding (E : Type*) [NormedAddCommGroup E] [NormedSpace 
   smooth : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ i
   smooth_inv : ∃ j : W → O, ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ j (range i) ∧ ∀ x, j (i x) = x
 
+/-- The two open pieces, as one family. -/
+def TwoPieces (P Q : Type u) : Bool → Type u
+  | true => P
+  | false => Q
+
+instance (P Q : Type u) [TopologicalSpace P] [TopologicalSpace Q] :
+    ∀ b, TopologicalSpace (TwoPieces P Q b)
+  | true => inferInstanceAs (TopologicalSpace P)
+  | false => inferInstanceAs (TopologicalSpace Q)
+
+instance (E : Type*) [TopologicalSpace E] (P Q : Type u) [TopologicalSpace P] [TopologicalSpace Q]
+    [ChartedSpace E P] [ChartedSpace E Q] : ∀ b, ChartedSpace E (TwoPieces P Q b)
+  | true => inferInstanceAs (ChartedSpace E P)
+  | false => inferInstanceAs (ChartedSpace E Q)
+
+instance (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] (P Q : Type u) [TopologicalSpace P]
+    [TopologicalSpace Q] [ChartedSpace E P] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ P]
+    [IsManifold 𝓘(ℝ, E) ∞ Q] : ∀ b, IsManifold 𝓘(ℝ, E) ∞ (TwoPieces P Q b)
+  | true => inferInstanceAs (IsManifold 𝓘(ℝ, E) ∞ P)
+  | false => inferInstanceAs (IsManifold 𝓘(ℝ, E) ∞ Q)
+
 theorem exists_isManifold_exchange [T2Space W] [T2Space T] (h : IsConical ρ)
     (hi : IsSmoothOpenEmbedding E i) (hi' : IsSmoothOpenEmbedding E i')
     (hflip : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun x : O => (ρ x)⁻¹ ^ 2 • x) {x | ρ x ≠ 0}) :
@@ -58,19 +79,7 @@ theorem exists_isManifold_exchange [T2Space W] [T2Space T] (h : IsConical ρ)
     (h.isCompact_core.image hi.isOpenEmbedding.continuous).isClosed.isOpen_compl⟩
   let B : TopologicalSpace.Opens T := ⟨(i' '' {x | ρ x = 0})ᶜ,
     (h.isCompact_core.image hi'.isOpenEmbedding.continuous).isClosed.isOpen_compl⟩
-  let M : Bool → Type _ := fun b => cond b A B
-  letI : ∀ b, TopologicalSpace (M b) := fun b => by
-    cases b
-    · exact inferInstanceAs (TopologicalSpace B)
-    · exact inferInstanceAs (TopologicalSpace A)
-  letI : ∀ b, ChartedSpace E (M b) := fun b => by
-    cases b
-    · exact inferInstanceAs (ChartedSpace E B)
-    · exact inferInstanceAs (ChartedSpace E A)
-  haveI : ∀ b, IsManifold 𝓘(ℝ, E) ∞ (M b) := fun b => by
-    cases b
-    · exact inferInstanceAs (IsManifold 𝓘(ℝ, E) ∞ B)
-    · exact inferInstanceAs (IsManifold 𝓘(ℝ, E) ∞ A)
+  let M : Bool → Type u := TwoPieces A B
   let ι : ∀ b, M b → h.Exchange hinj hinj' := fun b => by
     cases b
     · exact h.new hinj hinj'
@@ -146,7 +155,7 @@ theorem exists_isManifold_exchange [T2Space W] [T2Space T] (h : IsConical ρ)
       have e : i (h.flip (h.flip z)).1 = i z.1 := by
         have : h.flip (h.flip z) = z := Subtype.ext (h.flip_flip z)
         rw [this]
-      obtain ⟨g, hg, hev⟩ := key i' i hi' hi B A x (h.flip z) hz' y (by rw [e, h1]; rfl)
+      obtain ⟨g, hg, hev⟩ := key i' i hi' hi B A x (h.flip z) hz' y (by rw [e, h1])
         fun w => ⟨hB w, hA (h.flip w)⟩
       refine ⟨g, hg, ?_⟩
       filter_upwards [hev] with x' hx'

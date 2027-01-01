@@ -60,8 +60,8 @@ theorem bary_mem {V A : Finset E} (hA : A ⊆ V) (hne : A.Nonempty) :
 theorem affine_bary (f : E →ᵃ[ℝ] ℝ) {A : Finset E} (hne : A.Nonempty) :
     1 - f (bary A) = (A.card : ℝ)⁻¹ * ∑ v ∈ A, (1 - f v) := by
   have hc : (A.card : ℝ) ≠ 0 := by exact_mod_cast hne.card_pos.ne'
-  rw [bary, affine_sum f A _ id (by simp [hc]), Finset.sum_sub_distrib, Finset.mul_sum,
-    mul_sub, Finset.mul_sum]
+  have h := affine_sum f A (fun _ => (A.card : ℝ)⁻¹) (fun v => v) (by simp [hc])
+  rw [bary, h, Finset.sum_sub_distrib, Finset.mul_sum, mul_sub, Finset.mul_sum]
   simp [hc]
 
 /-- A family of proper faces of the convex hull of `V`, closed under intersections. -/
@@ -262,7 +262,7 @@ theorem tendsto_weight (j : ℕ) (e : ℕ → ℕ) (he : ∀ a b, a < b → b �
     refine h2.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
     have htk : t ^ e k ≠ 0 := (pow_pos ht _).ne'
-    rw [weight_eq j (fun i => t ^ e i) δ k, div_right_comm, sub_div, div_self htk]
+    rw [weight_eq j (fun i => t ^ e i) δ k, div_right_comm, sub_div (t ^ e k), div_self htk]
     congr 2
     rw [Finset.sum_div]
     refine Finset.sum_congr rfl fun i hi => ?_

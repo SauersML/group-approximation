@@ -78,7 +78,7 @@ theorem Witness.succ {n : ℕ} (hn : 1 ≤ n) (w : Witness n) : Nonempty (Witnes
   obtain ⟨x, hx, hu⟩ := w.once y hy
   refine ⟨(x, z), Prod.ext hx rfl, ?_⟩
   rintro ⟨x', z'⟩ e
-  exact Prod.ext (hu x' (congrArg Prod.fst e)) (congrArg Prod.snd e)
+  exact Prod.ext (hu x' (congrArg Prod.fst e)) (congrArg Prod.snd e :)
 
 theorem witness_of_open (h4 : OpenDim4) {n : ℕ} (hn : 4 ≤ n) :
     Nonempty (Witness n) := by
