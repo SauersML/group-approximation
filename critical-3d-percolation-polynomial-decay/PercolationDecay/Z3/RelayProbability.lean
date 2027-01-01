@@ -14,12 +14,12 @@ namespace OAI
 
 universe uOmega
 
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical Filter Topology
+open _root_.MeasureTheory ProbabilityTheory Classical Filter Topology
 
 open scoped ENNReal BigOperators Matrix
 
 namespace CriticalZ3
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical
+open _root_.MeasureTheory ProbabilityTheory Classical
 namespace Model
 
 theorem box_internal (m : Model) (B : Box) (e : m.Bit) :
@@ -164,7 +164,7 @@ theorem finite_relay_bound (μ : _root_.MeasureTheory.Measure Ω) [_root_.Measur
 end MeasureTheory
 
 namespace CriticalZ3
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical
+open _root_.MeasureTheory ProbabilityTheory Classical
 namespace ScaleData
 variable {model : Model} (s : ScaleData model)
 

@@ -12,7 +12,7 @@ public import PercolationDecay.Z3.Scales
 
 namespace OAI
 
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical Filter Topology
+open _root_.MeasureTheory ProbabilityTheory Classical Filter Topology
 
 open scoped ENNReal BigOperators Matrix
 

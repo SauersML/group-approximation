@@ -12,7 +12,7 @@ public import PercolationDecay.Z3.ConditionalQuality
 
 namespace OAI
 
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical Filter
+open _root_.MeasureTheory ProbabilityTheory Classical Filter
 
 open scoped ENNReal BigOperators Matrix
 
@@ -62,7 +62,7 @@ theorem error_budgets {f : ℝ} (hf0 : 0 < f) (hf1 : f < 1) :
 end CriticalScales
 
 namespace CriticalZ3
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical
+open _root_.MeasureTheory ProbabilityTheory Classical
 namespace Model
 noncomputable def law : (m : Model) → ℝ → Measure m.Config
   | .bond,p => bondLaw p

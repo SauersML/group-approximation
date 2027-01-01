@@ -14,14 +14,14 @@ namespace OAI
 
 universe uOmega
 
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical Filter Topology Function
+open _root_.MeasureTheory ProbabilityTheory Classical Filter Topology Function
 
 open scoped ENNReal BigOperators Matrix
 
 open Filter Topology
 
 namespace PlanarBoundary
-open Classical _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory
+open Classical _root_.MeasureTheory ProbabilityTheory
 variable {Ω : Type uOmega} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
 
 def blocked {n : ℕ} (Bad : Point → Set Ω) (c : Code n) : Set Ω :=

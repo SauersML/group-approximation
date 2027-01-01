@@ -12,12 +12,12 @@ public import PercolationDecay.Z3.ExplorationSurvival
 
 namespace OAI
 
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical Filter Topology Function
+open _root_.MeasureTheory ProbabilityTheory Classical Filter Topology Function
 
 open scoped ENNReal BigOperators Matrix
 
 namespace BlockPercolation
-open Classical _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory PlanarBoundary
+open Classical _root_.MeasureTheory ProbabilityTheory PlanarBoundary
 variable {E : Type}
 
 def active (J : Point → Finset E) (ω : E → Bool) (v : Point) : Prop :=
@@ -132,7 +132,7 @@ theorem survival (p : Set.Icc (0 : ℝ) 1) (J : Point → Finset E)
 end BlockPercolation
 
 namespace CriticalZ3
-open Classical _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory PlanarBoundary
+open Classical _root_.MeasureTheory ProbabilityTheory PlanarBoundary
 
 /-- The planar sublattice used only for the elementary strict upper threshold. -/
 def planarEmbed (v : Point) : Vertex := ![v.1,v.2,0]

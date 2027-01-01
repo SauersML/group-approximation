@@ -14,12 +14,12 @@ namespace OAI
 
 universe uF
 
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical Filter Topology Function
+open _root_.MeasureTheory ProbabilityTheory Classical Filter Topology Function
 
 open scoped ENNReal BigOperators Matrix
 
 namespace AdaptiveReveals
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical
+open _root_.MeasureTheory ProbabilityTheory Classical
 open InfiniteConditioning
 variable {E V S : Type} [Countable E] [DecidableEq V]
 
@@ -196,7 +196,7 @@ end Scheme
 end AdaptiveReveals
 
 namespace InfiniteConditioning
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical
+open _root_.MeasureTheory ProbabilityTheory Classical
 variable {E : Type} [Countable E]
 
 omit [Countable E] in

@@ -377,6 +377,7 @@ theorem cov_colour {p : E → ℝ} (hp : IsProb p) (hT : T ⊆ A) (y : V) :
       refine ⟨fun _ => ind_nonneg _, fun _ => ind_le_one _, fun a b _ _ hab _ => ?_⟩
       refine ind_mono fun ⟨t, ht, s, hs, c⟩ => ⟨t, ht, s, hs, ?_⟩
       have htX : Sum.inl t ∈ X := Or.inl ⟨t, hT ht, rfl⟩
+      clear hs
       have : Reach (auxEnds ends) X a (.inl s) ∧
           Conn ends (b ∘ Sum.inl) t s := by
         induction c with

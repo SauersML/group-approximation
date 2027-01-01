@@ -12,12 +12,12 @@ public import PercolationDecay.Z3.Peierls
 
 namespace OAI
 
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical Filter Topology Function
+open _root_.MeasureTheory ProbabilityTheory Classical Filter Topology Function
 
 open scoped ENNReal BigOperators Matrix
 
 namespace CriticalZ3
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical
+open _root_.MeasureTheory ProbabilityTheory Classical
 namespace Coarse
 abbrev Point := PlanarBoundary.Point
 abbrev Direction := PlanarBoundary.Direction
@@ -207,7 +207,7 @@ end Coarse
 end CriticalZ3
 
 namespace CriticalZ3
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical
+open _root_.MeasureTheory ProbabilityTheory Classical
 namespace LatticeGraph
 
 def Subgraph (G H : LatticeGraph) : Prop := G.vertices ⊆ H.vertices ∧ G.edges ⊆ H.edges

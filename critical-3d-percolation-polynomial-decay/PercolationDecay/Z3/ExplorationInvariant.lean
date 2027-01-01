@@ -12,12 +12,12 @@ public import PercolationDecay.Z3.Exploration
 
 namespace OAI
 
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical Filter Topology Function
+open _root_.MeasureTheory ProbabilityTheory Classical Filter Topology Function
 
 open scoped ENNReal BigOperators Matrix
 
 namespace CriticalZ3
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
+open _root_.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
 namespace Coarse.Exploration
 variable {m : Model} {r : ℕ}
 
@@ -191,7 +191,7 @@ end Coarse.Exploration
 end CriticalZ3
 
 namespace CriticalZ3
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
+open _root_.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
 namespace Coarse.Exploration
 variable {m : Model} {r : ℕ}
 

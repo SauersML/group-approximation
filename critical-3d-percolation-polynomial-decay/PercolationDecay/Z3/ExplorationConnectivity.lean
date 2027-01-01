@@ -12,7 +12,7 @@ public import PercolationDecay.Z3.ExplorationProbability
 
 namespace OAI
 
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical Filter Topology Function
+open _root_.MeasureTheory ProbabilityTheory Classical Filter Topology Function
 
 open scoped ENNReal BigOperators Matrix
 
@@ -23,7 +23,7 @@ theorem _root_.MeasureTheory.finite_measureReal_mono_ae {Ω : Type*}
     (measure_mono_ae h)
 
 namespace CriticalZ3
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
+open _root_.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
 namespace LatticeGraph
 
 theorem Subgraph.containsBox {G H : LatticeGraph} (h : G.Subgraph H) {B : Box}

@@ -12,12 +12,12 @@ public import PercolationDecay.Z3.ExplorationConnectivity
 
 namespace OAI
 
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical Filter Topology Function
+open _root_.MeasureTheory ProbabilityTheory Classical Filter Topology Function
 
 open scoped ENNReal BigOperators Matrix
 
 namespace InfiniteConditioning.History
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical
+open _root_.MeasureTheory ProbabilityTheory Classical
 variable {E : Type} [Countable E]
 
 omit [Countable E] in
@@ -33,7 +33,7 @@ theorem observe_pattern (h : History E) (R : Finset E) {ω : E → Bool}
 end InfiniteConditioning.History
 
 namespace CriticalZ3
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
+open _root_.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
 namespace Model
 
 def Connected : (m : Model) → m.Config → Vertex → Vertex → Prop
@@ -143,7 +143,7 @@ end Coarse
 end CriticalZ3
 
 namespace CriticalZ3
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
+open _root_.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
 namespace Coarse
 
 theorem scales_percolate {m : Model} (sc : ScaleData m) :

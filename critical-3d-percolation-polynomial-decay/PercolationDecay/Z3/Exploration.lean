@@ -12,12 +12,12 @@ public import PercolationDecay.Z3.AdaptiveReveals
 
 namespace OAI
 
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical Filter Topology Function
+open _root_.MeasureTheory ProbabilityTheory Classical Filter Topology Function
 
 open scoped ENNReal BigOperators Matrix
 
 namespace CriticalZ3
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
+open _root_.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
 namespace Coarse
 
 /-- A packet stores exactly the finite parent-chain graph, extended only on assignment. -/
@@ -122,7 +122,7 @@ end Coarse
 end CriticalZ3
 
 namespace CriticalZ3
-open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
+open _root_.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
 namespace Coarse
 
 theorem outward_injective : Function.Injective outward := by
