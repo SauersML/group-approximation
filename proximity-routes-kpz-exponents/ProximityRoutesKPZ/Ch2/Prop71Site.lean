@@ -58,12 +58,12 @@ lemma tendsto_log_pow (k : ℕ) : Tendsto (fun r : ℕ => Dr r ^ k / r) atTop (�
 structure Large (r : ℕ) : Prop where
   D : 20000 ≤ Dr r
   r1 : (1 : ℝ) ≤ r
-  Dr : 100 * P71.Dr r ≤ r
-  pr : pr r ≤ r
+  Dsmall : 100 * Dr r ≤ r
+  psmall : pr r ≤ r
 
 lemma Large.D4 {r : ℕ} (L : Large r) : P71.Dr r ^ 4 ≤ mr r := Nat.le_ceil _
 
-lemma Large.pr_ge {r : ℕ} (L : Large r) : Dr r ^ 4 ≤ pr r := by
+lemma Large.pr_ge {r : ℕ} (L : Large r) : P71.Dr r ^ 4 ≤ P71.pr r := by
   have h1 := L.D4
   have h2 := L.D
   have m0 : (0 : ℝ) ≤ mr r := Nat.cast_nonneg _
@@ -146,10 +146,10 @@ lemma tendsto_loss : Tendsto (fun r : ℕ => loss r / r) atTop (𝓝 0) := by
 /-! ### The highway event -/
 
 /-- The small discs around the places. -/
-def dots (z : ℂ) (r : ℕ) : Set ℂ := ⋃ i ∈ Iic (2 * r), ball (place z r i) (tol r)
+noncomputable def dots (z : ℂ) (r : ℕ) : Set ℂ := ⋃ i ∈ Iic (2 * r), ball (place z r i) (tol r)
 
 /-- The corridor holds one point near each place and no other point. -/
-def Sset (z : ℂ) (r : ℕ) : Set Law.Config :=
+noncomputable def Sset (z : ℂ) (r : ℕ) : Set Law.Config :=
   {V | (∀ i ≤ 2 * r, (V.1 ∩ ball (place z r i) (tol r)).ncard = 1) ∧
     (V.1 ∩ (corridor z r \ dots z r)).ncard = 0}
 
@@ -232,7 +232,7 @@ lemma exists_highway {z : ℂ} {r : ℕ} {V : Law.Config} (hV : V ∈ Sset z r) 
     exact ⟨(mem i hi).1, ball_subset_corridor z hi (mem i hi).2⟩
 
 /-- The sets whose numbers of points describe `Sset`. -/
-def cellA (z : ℂ) (r : ℕ) (j : Fin (2 * r + 2)) : Set ℂ :=
+noncomputable def cellA (z : ℂ) (r : ℕ) (j : Fin (2 * r + 2)) : Set ℂ :=
   if (j : ℕ) ≤ 2 * r then ball (place z r j) (tol r) else corridor z r \ dots z r
 
 lemma measurableSet_cellA (z : ℂ) (r : ℕ) (j : Fin (2 * r + 2)) : MeasurableSet (cellA z r j) := by
@@ -402,21 +402,21 @@ noncomputable def nd (r : ℕ) : ℕ := ⌈200 * r / Dr r⌉₊
 noncomputable def nc (r : ℕ) : ℕ := ⌈3 * r / pr r⌉₊ + 1
 
 /-- Points outside the corridor in every disc of radius `D / 4`. -/
-def Dense' (z : ℂ) (r : ℕ) : Set Law.Config :=
+noncomputable def Dense' (z : ℂ) (r : ℕ) : Set Law.Config :=
   {V | ∀ k ∈ box (nd r),
     (V.1 ∩ (ball (gp (Dr r / 16) z k) (Dr r / 16) \ corridor z r)).ncard ≠ 0}
 
 /-- Not too many points outside the corridor. -/
-def Count' (z : ℂ) (r : ℕ) : Set Law.Config :=
+noncomputable def Count' (z : ℂ) (r : ℕ) : Set Law.Config :=
   {V | ∀ k ∈ box (nc r),
     (V.1 ∩ (closedBall (gp (pr r) z k) (3 * pr r) \ corridor z r)).ncard ≤ Mc r}
 
 /-- A long chain near `z`. -/
-def Chain' (z : ℂ) (r : ℕ) : Set Law.Config :=
+noncomputable def Chain' (z : ℂ) (r : ℕ) : Set Law.Config :=
   {V | WChain V.1 (V.1 ∩ corridor z r) (6 * Dr r) z (3 * r) (mr r)}
 
 /-- The good event. -/
-def Gset (z : ℂ) (r : ℕ) : Set Law.Config := Dense' z r ∩ Count' z r ∩ (Chain' z r)ᶜ
+noncomputable def Gset (z : ℂ) (r : ℕ) : Set Law.Config := Dense' z r ∩ Count' z r ∩ (Chain' z r)ᶜ
 
 lemma measurableSet_Dense (z : ℂ) (r : ℕ) : MeasurableSet (Dense' z r) := by
   have e : Dense' z r = ⋂ k ∈ box (nd r), {V : Law.Config |

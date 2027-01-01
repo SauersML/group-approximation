@@ -116,8 +116,8 @@ lemma site_of (hE : IsNetworkRule E) {r : ℕ} (L : Large r) {a V : Law.Config} 
   have pr4 := L.pr_ge
   have Dp : Dr r ≤ pr r := (le_self_pow₀ (by linarith) (by norm_num)).trans pr4
   have p0 : (20000 : ℝ) ≤ pr r := by linarith
-  have prr := L.pr
-  have Dr100 := L.Dr
+  have prr := L.psmall
+  have Dr100 := L.Dsmall
   obtain ⟨⟨hd, hc⟩, hch⟩ := hG
   have dense : ∀ q, dist q z ≤ 10 * r → ∃ v ∈ a.1, v ∉ corridor z r ∧ dist v q < Dr r / 4 := by
     intro q hq
@@ -437,7 +437,7 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   have D00 : 0 < Dr r := by linarith
   have r1 := L.r1
   have r0 : (0 : ℝ) < r := by linarith
-  have Dr100 := L.Dr
+  have Dr100 := L.Dsmall
   have rμ : (r : ℝ) ≤ μ * r := le_mul_of_one_le_left r0.le hμ
   have loss0 : 0 ≤ loss r := by unfold loss; positivity
   set σ : ℝ := (r : ℝ) / M with hσ

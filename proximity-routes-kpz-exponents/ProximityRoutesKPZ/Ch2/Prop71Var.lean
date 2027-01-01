@@ -41,7 +41,7 @@ lemma isPoisson_canon (h : IsPoissonProcess P ω) :
   exact h.law n A hA hAb hd k
 
 /-- The points of `p.1` in `U` and the points of `p.2` outside. -/
-def swap (U : Set ℂ) (p : Law.Config × Law.Config) : Law.Config :=
+noncomputable def swap (U : Set ℂ) (p : Law.Config × Law.Config) : Law.Config :=
   ⟨Law.mix U p.1.1 p.2.1, fun R => by
     refine ((p.1.2 R).union (p.2.2 R)).subset ?_
     rintro v ⟨⟨h1, -⟩ | ⟨h1, -⟩, h2⟩
@@ -49,7 +49,7 @@ def swap (U : Set ℂ) (p : Law.Config × Law.Config) : Law.Config :=
     · exact Or.inr ⟨h1, h2⟩⟩
 
 /-- `F` depends only on the points in `B`. -/
-def Dep {α : Type*} (B : Set ℂ) (F : Law.Config → α) : Prop :=
+noncomputable def Dep {α : Type*} (B : Set ℂ) (F : Law.Config → α) : Prop :=
   ∀ V W : Law.Config, V.1 ∩ B = W.1 ∩ B → F V = F W
 
 lemma Dep.mono {α : Type*} {B C : Set ℂ} {F : Law.Config → α} (h : Dep B F) (hBC : B ⊆ C) :

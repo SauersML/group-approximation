@@ -155,7 +155,7 @@ lemma Site.adj (S : Site E w V z r N m D h) {i : ℕ} (hi : i + 1 ≤ 2 * r) :
     exact lt_irrefl _ h1
 
 /-- The highway from `h i` to `h (i + k)`, as a list. -/
-def road (h : ℕ → ℂ) (i k : ℕ) : List ℂ := (List.range' i (k + 1)).map h
+noncomputable def road (h : ℕ → ℂ) (i k : ℕ) : List ℂ := (List.range' i (k + 1)).map h
 
 lemma road_zero (h : ℕ → ℂ) (i : ℕ) : road h i 0 = [h i] := rfl
 
@@ -354,7 +354,7 @@ lemma Site.survive (S : Site E w V z r N m D h) {u v : ℂ} (huv : E w u v)
       linarith
 
 /-- A point near a place of the highway. -/
-def Close (z : ℂ) (r : ℕ) (D : ℝ) (v : ℂ) : Prop := ∃ i ≤ 2 * r, dist v (place z r i) ≤ 5 * D
+noncomputable def Close (z : ℂ) (r : ℕ) (D : ℝ) (v : ℂ) : Prop := ∃ i ≤ 2 * r, dist v (place z r i) ≤ 5 * D
 
 lemma Site.far_of_not_close (S : Site E w V z r N m D h) {v : ℂ} (hv : ¬ Close z r D v) :
     ∀ p ∈ corridor z r, 3 * D < dist v p := by

@@ -444,7 +444,7 @@ lemma count_good {n : ℕ} {c : ℕ → ℂ} {B : Finset ℕ} {X r μ L a ε δ 
 /-! ### Walks through rare squares -/
 
 /-- The walk with start `w.1` and steps `w.2`. -/
-def walk {n : ℕ} (w : (ℤ × ℤ) × (Fin n → ℤ × ℤ)) (k : ℕ) : ℤ × ℤ :=
+noncomputable def walk {n : ℕ} (w : (ℤ × ℤ) × (Fin n → ℤ × ℤ)) (k : ℕ) : ℤ × ℤ :=
   w.1 + ∑ i ∈ Finset.univ.filter (fun i : Fin n => (i : ℕ) < k), w.2 i
 
 /-- Every sequence is such a walk. -/

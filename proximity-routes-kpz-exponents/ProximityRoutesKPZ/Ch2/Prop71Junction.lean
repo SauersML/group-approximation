@@ -25,7 +25,7 @@ namespace ProximityRoutesKPZ
 namespace P71
 
 /-- A short edge of the relative neighbourhood graph inside the disc `closedBall x ρ`. -/
-def Hop (V : Set ℂ) (x : ℂ) (ρ D : ℝ) (a b : ℂ) : Prop :=
+noncomputable def Hop (V : Set ℂ) (x : ℂ) (ρ D : ℝ) (a b : ℂ) : Prop :=
   a ∈ V ∧ b ∈ V ∧ rngAdj V a b ∧ dist a b < D ∧ dist x a ≤ ρ ∧ dist x b ≤ ρ
 
 variable {V H : Set ℂ} {x : ℂ} {ρ D : ℝ} {m : ℕ}
@@ -43,7 +43,7 @@ lemma joined_symm {a b : ℂ} (h : ReflTransGen (Hop V x ρ D) a b) :
 
 /-- A chain of `m + 1` points of `V` outside `H` with decreasing steps, where each step starts at
 the previous point or at a point of `H` near it. -/
-def WChain (V H : Set ℂ) (D : ℝ) (x : ℂ) (ρ : ℝ) (m : ℕ) : Prop :=
+noncomputable def WChain (V H : Set ℂ) (D : ℝ) (x : ℂ) (ρ : ℝ) (m : ℕ) : Prop :=
   ∃ (y : Fin (m + 1) → ℂ) (a : Fin m → ℂ), Function.Injective y ∧ (∀ i, y i ∈ V ∧ y i ∉ H) ∧
     dist x (y 0) ≤ ρ ∧
     (∀ i : Fin m, a i = y i.castSucc ∨ (a i ∈ H ∧ dist (y i.castSucc) (a i) < D)) ∧
@@ -52,7 +52,7 @@ def WChain (V H : Set ℂ) (D : ℝ) (x : ℂ) (ρ : ℝ) (m : ℕ) : Prop :=
     StrictAnti fun i : Fin m => dist (a i) (y i.succ)
 
 /-- Two pairs of points have a common point. -/
-def Shares (p q : ℂ × ℂ) : Prop := p.1 = q.1 ∨ p.1 = q.2 ∨ p.2 = q.1 ∨ p.2 = q.2
+noncomputable def Shares (p q : ℂ × ℂ) : Prop := p.1 = q.1 ∨ p.1 = q.2 ∨ p.2 = q.1 ∨ p.2 = q.2
 
 /-- From a chain in which no two consecutive points are in `H` one gets a `WChain`. -/
 lemma wchain_of_chain (z : ℕ → ℂ) (hinj : ∀ i ≤ 2 * m + 1, ∀ j ≤ 2 * m + 1, z i = z j → i = j)

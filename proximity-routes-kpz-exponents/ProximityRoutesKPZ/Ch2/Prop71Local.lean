@@ -158,15 +158,15 @@ lemma connects_singleton {l : List ℂ} (h1 : ∀ a ∈ l, a ∈ V) (h2 : l.IsCh
 /-! ### The limit shape near a place -/
 
 /-- The restriction to the ball which matters for a place. -/
-def near' (V : Set ℂ) (z : ℂ) (μ : ℝ) (r : ℕ) : Set ℂ := V ∩ closedBall z (20 * μ * r)
+noncomputable def near' (V : Set ℂ) (z : ℂ) (μ : ℝ) (r : ℕ) : Set ℂ := V ∩ closedBall z (20 * μ * r)
 
 /-- The shape of the network fails near `z`. -/
-def BadW (E : Set ℂ → ℂ → ℂ → Prop) (μ δ : ℝ) (r : ℕ) (z : ℂ) (W : Set ℂ) : Prop :=
+noncomputable def BadW (E : Set ℂ → ℂ → ℂ → Prop) (μ δ : ℝ) (r : ℕ) (z : ℂ) (W : Set ℂ) : Prop :=
   ∃ u ∈ W, ∃ v ∈ W, dist u z ≤ 3 * r ∧ dist v z ≤ 3 * r ∧
     δ * μ * r < |routeDist E W {u} {v} - μ * dist u v|
 
 /-- Every disc of radius `D / 4` near `z` holds a point. -/
-def Dense12 (V : Set ℂ) (z : ℂ) (μ : ℝ) (r : ℕ) : Prop :=
+noncomputable def Dense12 (V : Set ℂ) (z : ℂ) (μ : ℝ) (r : ℕ) : Prop :=
   ∀ c, dist c z ≤ 12 * μ * r → ∃ a ∈ V, dist a c < Dr r / 4
 
 variable {μ δ : ℝ} {r : ℕ}
@@ -214,7 +214,7 @@ lemma of_near (hE : IsNetworkRule E) (hμ : 1 ≤ μ) (L : Large r) (hd : Dense1
     rwa [mem_singleton_iff.1 hx] at h
   have D0 : 0 < Dr r := by linarith [L.D]
   have rμ : (r : ℝ) ≤ μ * r := le_mul_of_one_le_left (Nat.cast_nonneg r) hμ
-  have Dr100 := L.Dr
+  have Dr100 := L.Dsmall
   refine connects_singleton (fun a ha => (h.mem a ha).1) ?_ h3 h4
   refine h.chain.imp_of_mem_imp fun a b ha _ hab => ?_
   refine restrict_edge hE (R0 := 12 * μ * r) (D := Dr r) (R := 20 * μ * r) D0 hd ?_ ?_ hab
@@ -295,7 +295,7 @@ lemma lower_of_good (hE : IsNetworkRule E) (hμ : 1 ≤ μ) (hδ : 0 ≤ δ)
 noncomputable def ng (μ : ℝ) (r : ℕ) : ℕ := ⌈208 * μ * r / Dr r⌉₊ + 1
 
 /-- The grid condition which makes the region dense. -/
-def Grid12 (z : ℂ) (μ : ℝ) (r : ℕ) : Set Law.Config :=
+noncomputable def Grid12 (z : ℂ) (μ : ℝ) (r : ℕ) : Set Law.Config :=
   {V | ∀ k ∈ box (ng μ r), (V.1 ∩ ball (gp (Dr r / 16) z k) (Dr r / 16)).ncard ≠ 0}
 
 lemma measurableSet_Grid12 (z : ℂ) (μ : ℝ) (r : ℕ) : MeasurableSet (Grid12 z μ r) := by
@@ -477,7 +477,7 @@ lemma dep_Gset (z : ℂ) {r : ℕ} (L : Large r) : Dep (closedBall z (20 * r)) (
   have pr4 := L.pr_ge
   have Dp : Dr r ≤ pr r := (le_self_pow₀ (by linarith) (by norm_num)).trans pr4
   have p0 : (20000 : ℝ) ≤ pr r := by linarith
-  have prr := L.pr
+  have prr := L.psmall
   have gpd : ∀ (s : ℝ), 0 ≤ s → ∀ (n : ℕ), ∀ k ∈ box n, dist (gp s z k) z ≤ 2 * (s * n) := by
     intro s s0 n k hk
     rw [box, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc] at hk
@@ -512,7 +512,7 @@ lemma dep_Gset (z : ℂ) {r : ℕ} (L : Large r) : Dep (closedBall z (20 * r)) (
       field_simp
     have := dist_triangle p (gp (Dr r / 16) z k) z
     have := mem_ball.1 hp.1
-    have := L.Dr
+    have := L.Dsmall
     linarith
   -- the count condition
   have d2 : (V ∈ Count' z r) = (W ∈ Count' z r) := by
@@ -597,7 +597,7 @@ lemma dep_Gset (z : ℂ) {r : ℕ} (L : Large r) : Dep (closedBall z (20 * r)) (
 /-! ### Long walks meet few bad places -/
 
 /-- The event that some walk with distinct sites meets many bad places. -/
-def Wbad {α : Type*} (bad : ℤ × ℤ → Set α) (M N0 N1 K : ℕ) : Set α :=
+noncomputable def Wbad {α : Type*} (bad : ℤ × ℤ → Set α) (M N0 N1 K : ℕ) : Set α :=
   ⋃ N ∈ Finset.Icc N0 N1, ⋃ q ∈ box K,
     ⋃ w ∈ Fintype.piFinset (fun _ : Fin N => box (M + 1)),
       {a | (∀ j < N, ∀ k < N, walk (q, w) j = walk (q, w) k → j = k) ∧

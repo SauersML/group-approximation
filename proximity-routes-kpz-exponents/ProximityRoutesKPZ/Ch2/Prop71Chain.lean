@@ -27,7 +27,7 @@ namespace P71
 universe u
 
 /-- The first point and the steps from the anchors. -/
-def shear {n : ℕ} (F : Fin n → ℂ → ℂ) (y : Fin (n + 1) → ℂ) : ℂ × (Fin n → ℂ) :=
+noncomputable def shear {n : ℕ} (F : Fin n → ℂ → ℂ) (y : Fin (n + 1) → ℂ) : ℂ × (Fin n → ℂ) :=
   (y 0, fun i => y i.succ - F i (y i.castSucc))
 
 lemma shear_cons {n : ℕ} (F : Fin (n + 1) → ℂ → ℂ) (x : ℂ) (g : Fin (n + 1) → ℂ) :
