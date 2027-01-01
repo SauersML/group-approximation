@@ -67,8 +67,8 @@ theorem exists_decay {T K C : ℝ} (hT : 0 < T) (hK : 0 ≤ K) (hC : 0 ≤ C) :
       (p : ℝ) = t / 4 - E / δ ^ 2 → (k : ℝ) = t / 2 - p - F / δ → 0 ≤ σ →
       σ * δ ≤ 51 / 100 * T → δ ^ 3 * k ≤ 51 / 100 * T → E ≤ -σ + K + δ * e →
       -σ - K ≤ E → -(C * (1 + σ)) - K + e ≤ F →
-      δ⁻¹ * ‖core p (-(k : ℤ)) t (1 - (6 / 5 * min σ (3 * T / (8 * δ)) / T
-          + (3 * K / T + 1)) * δ)‖ ≤ M * Real.exp (-(κ * σ ^ 3)) := by
+      ∃ r : ℝ, 0 < r ∧ r < 2 ∧
+        δ⁻¹ * ‖core p (-(k : ℤ)) t r‖ ≤ M * Real.exp (-(κ * σ ^ 3)) := by
   set c0 : ℝ := 3 * K / T + 1 with hc0
   have hc01 : 1 ≤ c0 := by
     have : 0 ≤ 3 * K / T := div_nonneg (by linarith) hT.le
@@ -264,6 +264,7 @@ theorem exists_decay {T K C : ℝ} (hT : 0 < T) (hK : 0 ≤ K) (hC : 0 ≤ C) :
       have : 0 ≤ T * c ^ 3 := mul_nonneg hT.le (pow_nonneg hc0' 3)
       linarith
     linarith
+  refine ⟨1 - x, by linarith, by linarith, ?_⟩
   have h := inv_mul_norm_core_le p k (t := t) (x := x) (δ := δ) (g := g) hx0 hxle hδ hg0 hgap
   refine h.trans ?_
   rw [mul_assoc, ← Real.exp_add]

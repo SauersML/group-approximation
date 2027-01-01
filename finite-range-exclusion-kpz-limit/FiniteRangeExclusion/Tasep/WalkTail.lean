@@ -21,20 +21,20 @@ set_option autoImplicit false
 namespace FiniteRangeExclusion.Tasep
 
 /-- Only the values of `B` at the possible points of the first passage matter. -/
-theorem walkSum_congr (y : ℕ → ℤ) {B B' : ℕ → ℤ → ℝ} (N : ℕ)
-    (h : ∀ j v, j < N → y j < v → (0 < j → v < y (j - 1)) → B j v = B' j v) :
-    ∀ (n j : ℕ), j + n ≤ N → ∀ w : ℤ, (0 < j → w < y (j - 1)) →
+theorem walkSum_congr (y : ℕ → ℤ) {B B' : ℕ → ℤ → ℝ} (N j₀ : ℕ)
+    (h : ∀ j v, j₀ ≤ j → j < N → y j < v → (0 < j → v < y (j - 1)) → B j v = B' j v) :
+    ∀ (n j : ℕ), j₀ ≤ j → j + n ≤ N → ∀ w : ℤ, (0 < j → w < y (j - 1)) →
       walkSum y B n j w = walkSum y B' n j w := by
   intro n
   induction n with
-  | zero => intro j _ w _; rfl
+  | zero => intro j _ _ w _; rfl
   | succ n ih =>
-    intro j hj w hw'
+    intro j h0 hj w hw'
     rw [walkSum, walkSum]
     split_ifs with hw
-    · exact h j w (by omega) hw hw'
+    · exact h j w h0 (by omega) hw hw'
     · refine tsum_congr fun s => ?_
-      rw [ih (j + 1) (by omega) _ fun _ => ?_]
+      rw [ih (j + 1) (by omega) (by omega) _ fun _ => ?_]
       rw [Nat.add_sub_cancel]
       omega
 
