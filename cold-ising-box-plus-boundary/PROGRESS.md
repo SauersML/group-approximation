@@ -348,3 +348,13 @@ is local at junctions).  GREEN at e8a7c8d28d (run 53128238220).
 `Stepped/Chain.lean` (`chain`, `front_chain`, `sum_texc_chain`: the field of a word, its duration,
 displacement and excess) and `Stepped/Confine.lean` (`abs_sub_lt_card`, `near_of_group`: the two
 facts which confine a block, first step of L11) are GREEN at 87f64d89c9 (run 53130820945).
+
+## L11 without decorations (Stepped/)
+
+Written, CI pending: Normal (blocks with straight tails), Box (bad pieces of a
+normal block are in a box), CoreInf (core of an infinite wall is connected),
+OneWall (a normal block has one infinite wall), Anchored and CodeCount (the two
+counting lemmas), BlockData, BaseCode, CellCode, BlockCount.
+Main statement: `exists_card_blocks` (BlockCount.lean).
+Next: decorations (sets R) in the count, decorated blocks and weights, then
+L10, rest of L12, L13, L14, L16, L17, S1-S4, section 9, P7 assembly, P8.
