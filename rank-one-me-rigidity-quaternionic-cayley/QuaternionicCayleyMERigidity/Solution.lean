@@ -23,6 +23,8 @@ open Lib Lib.Taut
 
 theorem measureEquivalent_quaternionic_lattice : MeasureEquivalentQuaternionicLattice := by
   intro n hn μ _ Γ hΓ Λ _ _ hme
+  letI : MeasurableSpace ℍ[ℝ] := borel ℍ[ℝ]
+  haveI : BorelSpace ℍ[ℝ] := ⟨rfl⟩
   exact measureEquivalent_transfer (isomEquiv ℍ[ℝ] n) continuous_isomEquiv
     continuous_isomEquiv_symm
     (fun ν _ Λ _ _ Γ hΓ h => Quaternionic.measureEquivalent_lattice hn ν Λ Γ hΓ h) μ Γ hΓ Λ hme
@@ -34,6 +36,8 @@ theorem measureEquivalent_cayley_lattice : MeasureEquivalentCayleyLattice := by
 
 theorem isTaut_quaternionic_isomGroup : IsTautQuaternionicIsomGroup := by
   intro n hn μ _
+  letI : MeasurableSpace ℍ[ℝ] := borel ℍ[ℝ]
+  haveI : BorelSpace ℍ[ℝ] := ⟨rfl⟩
   exact isTaut_transfer (isomEquiv ℍ[ℝ] n) continuous_isomEquiv continuous_isomEquiv_symm
     (fun ν _ => Quaternionic.isTaut hn ν) μ
 
