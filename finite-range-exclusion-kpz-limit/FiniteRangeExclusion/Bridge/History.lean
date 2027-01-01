@@ -85,7 +85,7 @@ theorem measurable_rest (l : List (Fin (n + 1))) :
       (measurable_pi_apply 0).comp ((measurable_pi_apply k).comp measurable_snd)
     refine ((h0.fst.sub measurable_fst).prodMk h0.snd).prodMk ?_
     exact Measurable.of_eval fun m =>
-      ((measurable_pi_apply (m + 1)).comp (measurable_pi_apply k)).comp measurable_snd
+      (measurable_pi_apply (m + 1)).comp ((measurable_pi_apply k).comp measurable_snd)
   | cons k l ih =>
     exact ih.comp ((measurable_fst.sub ((measurable_wait k).comp measurable_snd)).prodMk
       ((measurable_after k).comp measurable_snd))
