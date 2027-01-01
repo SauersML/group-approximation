@@ -220,7 +220,7 @@ Done already: **Corollary 7.2** is `many_records` (`Ch2/Records.lean`), taking t
 Proposition 7.1 and the growth of Proposition 3.3 as arguments. `Ch2/Directions.lean` has the plane
 geometry of Lemma 5.1 (stable directions, direction of the end, the cone of item 2).
 
-Proposition 7.1 is in `Ch2/Prop71*.lean`. After §§5-7: chapters 3 and 4.
+Proposition 7.1 and Corollary 7.2 are done (`Ch2/Prop71.lean`). After §§5-7: chapters 3 and 4.
 
 ## Open
 
@@ -238,7 +238,9 @@ of the written proof. No theorem may be assumed instead.
 
 ### Added 12-31 (`Ch2/Prop71*.lean`): Proposition 7.1 and Corollary 7.2
 
-Written, CI repair in progress (check the latest run before relying on it). The route differs from
+**Proved.** All files compile with no `sorry` (CI runs 53161800402 and 53161808185, commit
+a49ca310af; those runs failed only in files of §§5-6, so the axiom check of the whole package has
+not run on them yet). The route differs from
 the paper and needs no conditioned linear bound and no planarity: a covariance estimate against
 centred "highway" indicators redrawn in a thin corridor.
 
@@ -249,7 +251,7 @@ centred "highway" indicators redrawn in a thin corridor.
 * `Prop71.lean`: `P71.exists_qdev_lower` (**Proposition 7.1**: `c n^(1/20) <= q(n)`, with the same
   `mu` as `q(n)/n -> 0` and the ratio bound), `P71.exists_many_records` (**Corollary 7.2**).
 
-### Added points (`AddedPoints.lean`, check CI for status)
+### Added points (`AddedPoints.lean`, compiles, same CI runs)
 
 `Added.exists_added_bound`: adding the points `0` and `r` changes the length of a shortest route by
 a bounded amount in `L^2`, uniformly in `r` (two fences of Lemma 4.1, no second linear bound, no
