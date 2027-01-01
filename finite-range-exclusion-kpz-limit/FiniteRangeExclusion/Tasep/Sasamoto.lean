@@ -145,7 +145,7 @@ theorem V_eq_det (a : ℕ → ℕ) : ∀ (n : ℕ) (z : Fin n → ℕ), StrictMo
       change _ = Matrix.det _
       congr 1
       ext i k
-      rw [Matrix.of_apply, sum_apply]
+      rw [Matrix.of_apply, Finset.sum_apply]
     rw [e, hms]
     refine sum_congr rfl fun w hw => ?_
     have hw' : ∀ i : Fin n, z i.castSucc < w i ∧ w i ≤ z i.succ := fun i =>
@@ -208,9 +208,9 @@ theorem abs_W_le (a : ℕ → ℕ) (n : ℕ) (x : Fin n → ℕ) : |W a n x| ≤
 theorem summable_left (a : ℕ → ℕ) (n : ℕ) (f : Fin n → ℕ → ℝ) (hf : ∀ l, Rapid (f l)) :
     Summable fun x => W a n x * (tailMatrix n f x).det := by
   have key : Summable fun x : Fin n → ℕ =>
-      ∑ σ : Perm (Fin n), ∏ k, |sumFrom^[n - 1 - (k : ℕ)] (f (σ k)) (x k)| :=
+      ∑ σ : Perm (Fin n), ∏ k : Fin n, |sumFrom^[n - 1 - (k : ℕ)] (f (σ k)) (x k)| :=
     summable_sum fun σ _ => summable_pi_prod
-      (fun k z => |sumFrom^[n - 1 - (k : ℕ)] (f (σ k)) z|) (fun _ _ => abs_nonneg _)
+      (fun (k : Fin n) z => |sumFrom^[n - 1 - (k : ℕ)] (f (σ k)) z|) (fun _ _ => abs_nonneg _)
       fun k => ((hf _).iterate _).summable_abs
   refine Summable.of_norm_bounded key fun x => ?_
   rw [Real.norm_eq_abs, abs_mul, det_rows]

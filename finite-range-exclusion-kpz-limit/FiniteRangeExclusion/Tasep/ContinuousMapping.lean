@@ -26,6 +26,8 @@ variable {ι Ω' E : Type*} {l : Filter ι} [MeasurableSpace Ω'] [PseudoMetricS
   {P' : Measure Ω'} {U : ι → Type*} [∀ i, MeasurableSpace (U i)] {μ : ∀ i, Measure (U i)}
   {φ : ∀ i, U i → E} {Z₀ : Ω' → E} {g : ∀ i, U i → ℝ} {g₀ : E → ℝ} {M : ℝ}
 
+section Mapping
+
 /-- The upper bound in the extended continuous mapping theorem. -/
 theorem eventually_integral_le_of_ae_convergence [l.IsCountablyGenerated] [l.NeBot]
     [∀ i, IsProbabilityMeasure (μ i)] [IsProbabilityMeasure P']
