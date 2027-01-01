@@ -356,10 +356,11 @@ theorem count_insert {S : Finset V} (hxS : x ∉ S) (hxA : x ∉ A) :
               refine hτ.2.2 v u hv c ?_
               rw [coe_insert, Set.mem_insert_iff] at hu
               exact hu.resolve_left hux
-    simp only [show ∀ b, ind (Legal ends ↑(insert x S) A ω (ext (τ, b)))
+    have val : ∀ b, ind (Legal ends ↑(insert x S) A ω (ext (τ, b)))
       = ind ((b = true → ∀ a, Conn ends ω a x → a ∉ A) ∧
-          (∀ s ∈ S, Conn ends ω s x → τ s = b)) from
-      fun b => congrArg ind (propext (char b)), Fintype.sum_bool]
+          (∀ s ∈ S, Conn ends ω s x → τ s = b)) :=
+      fun b => congrArg ind (propext (char b))
+    rw [Fintype.sum_bool, val true, val false]
     by_cases hA : ∃ a ∈ A, Conn ends ω x a
     · obtain ⟨a, ha, ca⟩ := hA
       have red : ∀ s ∈ S, Conn ends ω s x → τ s = false := by

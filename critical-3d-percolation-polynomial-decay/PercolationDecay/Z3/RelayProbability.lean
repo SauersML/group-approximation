@@ -34,7 +34,7 @@ theorem internal_mono (m : Model) {D T : Set Vertex} (h : D ⊆ T) {e : m.Bit}
 
 theorem UniformOn.box (m : Model) {p : m.Bit → Set.Icc (0:ℝ) 1} {q : Set.Icc (0:ℝ) 1}
     {D : Set Vertex} (h : m.UniformOn p q D) (B : Box) (hB : ∀ x, B.Contains x → x ∈ D) :
-    ∀ e ∈ B.bits m, p e = q := fun e he => h e (m.internal_mono hB ((m.box_internal B e).mp he))
+    ∀ e ∈ B.bits m, p e = q := fun e he => h e (m.internal_mono (D := {x | B.Contains x}) (fun x hx => hB x hx) ((m.box_internal B e).mp he))
 
 theorem seedReaches_target_mono (m : Model) (c : Vertex) (a b : ℕ) {T U : Set Vertex} (h : T ⊆ U) :
     m.SeedReaches c a b T ⊆ m.SeedReaches c a b U := by
@@ -245,7 +245,7 @@ theorem relay_in_frame (G : LatticeGraph) (p : model.Bit → Set.Icc (0:ℝ) 1)
       · rintro x ⟨y,hy,rfl⟩
         apply (s.routeBox_contains S (i+1) _).mpr
         exact ⟨y,hface hy,rfl⟩
-  have h := finite_relay_bound (ProductCylinder.law p) A s.η 13 hi
+  have h := MeasureTheory.finite_relay_bound (ProductCylinder.law p) A s.η 13 hi
   norm_num only [Nat.cast_ofNat] at h
   apply le_trans (measureReal_mono (μ := ProductCylinder.law p) ?_) h
   intro ω hω
