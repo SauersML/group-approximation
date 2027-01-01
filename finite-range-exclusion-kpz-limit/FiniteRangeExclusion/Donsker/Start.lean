@@ -6,6 +6,7 @@ module
 
 public import FiniteRangeExclusion.Donsker.Law
 public import FiniteRangeExclusion.Donsker.Measurable
+public import FiniteRangeExclusion.Donsker.ChainLaw
 public import Mathlib.Probability.Kernel.MeasurableIntegral
 
 /-!
@@ -454,10 +455,26 @@ theorem measurable_scaledHeight (p : ℤ →₀ ℝ≥0) (d T t X : ℝ) :
   exact (((m _).add (((m _).sub (m _)).const_mul _)).sub_const _).const_mul _
 
 open scoped Classical in
-/-- **Random starts follow from fixed starts.** -/
-theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
-    ExclusionRandomStartStatement := by
-  intro p hp hgen μ hμ hev W hW Ω _ P _ G hG hlaw κ hκ m n t ht0 htm τ X F
+/-- **Random starts, jointly with finitely many values of the start**, follow from fixed
+starts. -/
+theorem randomStart_joint (H : ExclusionEveryStartStatement) (p : ℤ →₀ ℝ≥0) (hp : 0 < drift p)
+    (hgen : AddSubgroup.closure {v : ℤ | 0 < p v} = ⊤) (μ : ℝ → Measure (Config × ℤ))
+    (hμ : ∀ T, IsProbabilityMeasure (μ T)) (hev : ∀ T, ∀ᵐ s ∂(μ T), Even s.2)
+    (W : ℝ → Config × ℤ → (ℝ →ᵇ ℝ))
+    (hW : ∀ T s X, W T s X = rescale T 0 (heightOf s.1 s.2) X / (1 + |X|))
+    {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (G : Ω → (ℝ →ᵇ ℝ)) (hG : AEStronglyMeasurable G P)
+    (hlaw : ∀ F : (ℝ →ᵇ ℝ) →ᵇ ℝ≥0,
+      Tendsto (fun T => ∫⁻ s, (F (W T s) : ℝ≥0∞) ∂(μ T)) atTop
+        (𝓝 (∫⁻ ω, (F (G ω) : ℝ≥0∞) ∂P)))
+    (κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ)) (hκ : ∀ t > 0, IsKPZKernel t (κ t)) (m n k : ℕ)
+    (t : Fin m → ℝ) (ht0 : ∀ i, 0 < t i) (htm : StrictMono t) (τ : Fin n → Fin m)
+    (X : Fin n → ℝ) (y : Fin k → ℝ) (F : ((Fin n → ℝ) × (Fin k → ℝ)) →ᵇ ℝ) :
+    Tendsto (fun T => ∫ w, F (fun i =>
+        - scaledHeight (exclusion p) (drift p) T w.2 w.1.1 w.1.2 (t (τ i)) (X i),
+        fun j => W T w.1 (y j)) ∂((μ T).prod (clockLaw ℤ)))
+      atTop (𝓝 (∫ ω, pathMeanFrom κ t (weightedStart (G ω))
+        (fun r => F (fun i => r (τ i).succ (X i), fun j => G ω (y j))) ∂P)) := by
   have := isProbabilityMeasure_clockLaw ℤ
   -- the kernels of the chain are Markov
   have hd : ∀ i : Fin m, IsMarkovKernel (κ (increments t i)) := by
@@ -471,8 +488,18 @@ theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
           (⟨i, Nat.lt_of_succ_lt hi⟩ : Fin m).succ := rfl
       rw [e, Fin.cons_succ]
       exact sub_pos.2 (htm (Fin.mk_lt_mk.2 (Nat.lt_succ_self i)))
-  set F' : (Fin (m + 1) → C(ℝ, ℝ)) → ℝ := fun r => F fun i => r (τ i).succ (X i) with hF'
-  set g₀ : (ℝ →ᵇ ℝ) → ℝ := fun w => pathMeanFrom κ t (weightedStart w) F' with hg₀
+  set ev : (ℝ →ᵇ ℝ) → (Fin k → ℝ) := fun w j => w (y j) with hev'
+  have cev : Continuous ev := continuous_pi fun j => continuous_eval_const (F := ℝ →ᵇ ℝ) (y j)
+  set π : (Fin m → C(ℝ, ℝ)) → (Fin n → ℝ) := fun r i => r (τ i) (X i) with hπ
+  have mπ : Measurable π := measurable_pi_iff.2 fun i =>
+    (continuous_eval_const (X i)).measurable.comp (measurable_pi_apply _)
+  set g₀ : (ℝ →ᵇ ℝ) → ℝ := fun w =>
+    chainMean κ m (increments t) (weightedStart w) (fun r => F (π r, ev w)) with hg₀
+  have g₀eq : ∀ w : ℝ →ᵇ ℝ, pathMeanFrom κ t (weightedStart w)
+      (fun r => F (fun i => r (τ i).succ (X i), fun j => w (y j))) = g₀ w := by
+    intro w
+    unfold pathMeanFrom
+    simp only [Fin.cons_succ, hg₀, hπ, hev']
   have g₀b : ∀ w, |g₀ w| ≤ ‖F‖ := by
     intro w
     refine abs_chainMean_le κ m _ hd _ _ fun r => ?_
@@ -483,37 +510,50 @@ theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
     change Continuous fun q : (ℝ →ᵇ ℝ) × ℝ => -((1 + |q.2|) * q.1 q.2)
     exact ((continuous_const.add continuous_snd.abs).mul continuous_eval).neg
   have g₀m : AEStronglyMeasurable (fun ω => g₀ (G ω)) P := by
-    have mF : Measurable fun q : C(ℝ, ℝ) × (Fin m → C(ℝ, ℝ)) => F' (Fin.cons q.1 q.2) := by
-      have mc : Measurable fun q : C(ℝ, ℝ) × (Fin m → C(ℝ, ℝ)) =>
-          (Fin.cons q.1 q.2 : Fin (m + 1) → C(ℝ, ℝ)) := by
-        refine measurable_pi_iff.2 fun i => ?_
-        induction i using Fin.cases with
-        | zero => simpa only [Fin.cons_zero] using measurable_fst
-        | succ i =>
-          simp only [Fin.cons_succ]
-          exact (measurable_pi_apply i).comp measurable_snd
-      have mF' : Measurable F' :=
-        F.continuous.measurable.comp (measurable_pi_iff.2 fun i =>
-          (continuous_eval_const (X i)).measurable.comp (measurable_pi_apply _))
-      exact mF'.comp mc
-    have sm := stronglyMeasurable_chainMean κ m (increments t) hd (A := C(ℝ, ℝ)) id
-      measurable_id _ mF
-    have ws : AEStronglyMeasurable (fun ω => weightedStart (G ω)) P :=
-      cstart.comp_aestronglyMeasurable hG
-    exact (sm.measurable.comp_aemeasurable ws.aemeasurable).aestronglyMeasurable
+    set G' := hG.mk G with hG'
+    have sG : StronglyMeasurable G' := hG.stronglyMeasurable_mk
+    have ws : Measurable fun ω => weightedStart (G' ω) :=
+      (cstart.comp_stronglyMeasurable sG).measurable
+    have mF : Measurable fun q : Ω × (Fin m → C(ℝ, ℝ)) => F (π q.2, ev (G' q.1)) :=
+      F.continuous.measurable.comp ((mπ.comp measurable_snd).prodMk
+        ((cev.comp_stronglyMeasurable sG).measurable.comp measurable_fst))
+    have sm := stronglyMeasurable_chainMean κ m (increments t) hd (A := Ω) _ ws _ mF
+    refine sm.aestronglyMeasurable.congr ?_
+    filter_upwards [hG.ae_eq_mk] with ω hω
+    rw [hω]
   -- the conditional expectations given the start
-  set obs : ℝ → (Config × ℤ) × Marks ℤ → ℝ := fun T q => F fun i =>
+  set obs : ℝ → (Config × ℤ) × Marks ℤ → (Fin n → ℝ) := fun T q i =>
     -scaledHeight (exclusion p) (drift p) T q.2 q.1.1 q.1.2 (t (τ i)) (X i) with hobs
   have mobs : ∀ T, Measurable (obs T) := fun T =>
-    F.continuous.measurable.comp (measurable_pi_iff.2 fun i =>
-      (measurable_scaledHeight p _ _ _ _).neg)
-  set gT : ℝ → Config × ℤ → ℝ := fun T s => ∫ ω, obs T (s, ω) ∂(clockLaw ℤ) with hgT
+    measurable_pi_iff.2 fun i => (measurable_scaledHeight p _ _ _ _).neg
+  have mW : ∀ T, Measurable fun s : Config × ℤ => ev (W T s) := by
+    intro T
+    refine measurable_pi_iff.2 fun j => ?_
+    simp only [hev', hW]
+    refine Measurable.div_const ?_ _
+    unfold rescale interp
+    have mh : ∀ x : ℤ, Measurable fun s : Config × ℤ => (heightOf s.1 s.2 x : ℝ) := by
+      intro x
+      simp only [heightOf_cast]
+      have mstep : ∀ z : ℤ, Measurable fun s : Config × ℤ => (stepOf (s.1 z) : ℝ) := fun z =>
+        (measurable_of_finite (fun b : Bool => (stepOf b : ℝ))).comp
+          ((measurable_pi_apply z).comp measurable_fst)
+      refine ((measurable_of_countable (Int.cast : ℤ → ℝ)).comp measurable_snd).add ?_
+      unfold walk
+      split
+      · exact Finset.measurable_fun_sum _ fun z _ => mstep z
+      · exact (Finset.measurable_fun_sum _ fun z _ => mstep z).neg
+    exact (((mh _).add (((mh _).sub (mh _)).const_mul _)).sub_const _).const_mul _
+  set Φ : ℝ → (Config × ℤ) × Marks ℤ → ℝ := fun T q => F (obs T q, ev (W T q.1)) with hΦ
+  have mΦ : ∀ T, Measurable (Φ T) := fun T =>
+    F.continuous.measurable.comp ((mobs T).prodMk ((mW T).comp measurable_fst))
+  set gT : ℝ → Config × ℤ → ℝ := fun T s => ∫ ω, Φ T (s, ω) ∂(clockLaw ℤ) with hgT
   have mgT : ∀ T, StronglyMeasurable (gT T) := fun T =>
-    (mobs T).stronglyMeasurable.integral_prod_right'
+    (mΦ T).stronglyMeasurable.integral_prod_right'
   have gTb : ∀ T s, |gT T s| ≤ ‖F‖ := by
     intro T s
     have := norm_integral_le_of_norm_le_const (μ := clockLaw ℤ) (C := ‖F‖)
-      (f := fun ω => obs T (s, ω)) (ae_of_all _ fun ω => F.norm_coe_le_norm _)
+      (f := fun ω => Φ T (s, ω)) (ae_of_all _ fun ω => F.norm_coe_le_norm _)
     simpa using this
   -- odd heights do not occur
   set e : Config × ℤ → Config × ℤ := fun s => if Even s.2 then s else (s.1, 0) with he
@@ -611,7 +651,7 @@ theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
       intro N
       filter_upwards [eventually_gt_atTop (Ts N)] with T hT k hk
       exact (mono.lt_iff_lt.1 (hk ▸ hT)).le
-    have conv := H p hp hgen (fun T => (s' T).1) (fun T => (s' T).2) (fun T => by
+    have conv := fun Fo : (Fin n → ℝ) →ᵇ ℝ => H p hp hgen (fun T => (s' T).1) (fun T => (s' T).2) (fun T => by
         rcases s'cases T with ⟨k, -, h⟩ | h
         · rw [h]
           exact (hss k).2.2
@@ -648,28 +688,96 @@ theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
         calc 1 / ((k : ℝ) + 1) * (1 + |y|) ≤ 1 / (N + 1) * (1 + |R|) :=
               mul_le_mul h1 (by linarith) (by positivity) (by positivity)
           _ < d / (1 + |R|) * (1 + |R|) := mul_lt_mul_of_pos_right hN R0
-          _ = d := div_mul_cancel₀ _ R0.ne') κ hκ m n t ht0 htm τ X F
+          _ = d := div_mul_cancel₀ _ R0.ne') κ hκ m n t ht0 htm τ X Fo
     have neg : -h₀ = weightedStart x := by
       ext y
       rfl
-    rw [neg] at conv
-    have conv' : Tendsto (fun k => gT (Ts k) (ss k)) atTop (𝓝 (g₀ x)) := by
-      refine (conv.comp Tsinf).congr fun k => ?_
-      simp only [Function.comp_apply, hgT, hobs, s'T k]
+    have := isMarkovKernel_chainKernel κ m (increments t) hd
+    have conv : ∀ Fo : (Fin n → ℝ) →ᵇ ℝ, Tendsto (fun T => ∫ ω, Fo (fun i =>
+        - scaledHeight (exclusion p) (drift p) T ω (s' T).1 (s' T).2 (t (τ i)) (X i))
+          ∂(clockLaw ℤ)) atTop
+        (𝓝 (pathMeanFrom κ t (-h₀) (fun r => Fo (fun i => r (τ i).succ (X i))))) := conv
+    have conv' : Tendsto (fun j => gT (Ts j) (ss j)) atTop (𝓝 (g₀ x)) := by
+      have lim : g₀ x = ∫ r, F (π r, ev x)
+          ∂(chainKernel κ m (increments t) (weightedStart x)) :=
+        (integral_chainKernel κ m (increments t) hd _ (fun r => F (π r, ev x))
+          (F.continuous.measurable.comp (mπ.prodMk measurable_const))
+          (fun r => by rw [← Real.norm_eq_abs]; exact F.norm_coe_le_norm _)).symm
+      rw [lim]
+      have evW : Tendsto (fun j => ev (W (Ts j) (ss j))) atTop (𝓝 (ev x)) := by
+        refine (cev.tendsto x).comp (tendsto_iff_dist_tendsto_zero.2 ?_)
+        exact squeeze_zero (fun _ => dist_nonneg) (fun j => (hss j).1.le)
+          tendsto_one_div_add_atTop_nhds_zero_nat
+      refine tendsto_integral_of_continuous_convergence (l := atTop) (E := Fin n → ℝ)
+        (U := fun _ : ℕ => Marks ℤ) (μ := fun _ => clockLaw ℤ)
+        (φ := fun j ω => obs (Ts j) (ss j, ω)) (g := fun j ω => Φ (Ts j) (ss j, ω))
+        (g₀ := fun o => F (o, ev x)) (M := ‖F‖) (Z₀ := π)
+        (P' := chainKernel κ m (increments t) (weightedStart x))
+        (fun j ω => by rw [← Real.norm_eq_abs]; exact F.norm_coe_le_norm _)
+        (fun j => ((mΦ _).comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable)
+        (fun Ψ => ?_) (fun o ε' hε' => ?_) mπ.aestronglyMeasurable
+        (F.continuous.comp_aestronglyMeasurable
+          (mπ.aestronglyMeasurable.prodMk aestronglyMeasurable_const))
+        (fun o => by rw [← Real.norm_eq_abs]; exact F.norm_coe_le_norm _)
+      · -- the observables converge in law
+        set Ψr : (Fin n → ℝ) →ᵇ ℝ := Ψ.comp _ (NNReal.isometry_coe.lipschitz) with hΨr
+        have cv : Tendsto (fun j => ∫ ω, Ψr (obs (Ts j) (ss j, ω)) ∂(clockLaw ℤ)) atTop
+            (𝓝 (pathMeanFrom κ t (-h₀) (fun r => Ψr fun i => r (τ i).succ (X i)))) := by
+          refine ((conv Ψr).comp Tsinf).congr fun j => ?_
+          simp only [Function.comp_apply, hobs, s'T j]
+        have e1 : ∫ r, Ψr (π r) ∂(chainKernel κ m (increments t) (weightedStart x)) =
+            pathMeanFrom κ t (-h₀) (fun r => Ψr fun i => r (τ i).succ (X i)) := by
+          rw [neg, integral_chainKernel κ m (increments t) hd _ (fun r => Ψr (π r))
+            (Ψr.continuous.measurable.comp mπ) (M := ‖Ψr‖)
+            (fun r => by rw [← Real.norm_eq_abs]; exact Ψr.norm_coe_le_norm _)]
+          unfold pathMeanFrom
+          simp only [Fin.cons_succ, hπ]
+        rw [← e1] at cv
+        have lint : ∀ {A : Type} [MeasurableSpace A] (ν : Measure A) [IsProbabilityMeasure ν]
+            (Z : A → (Fin n → ℝ)), Measurable Z →
+            ∫⁻ a, (Ψ (Z a) : ℝ≥0∞) ∂ν = ENNReal.ofReal (∫ a, Ψr (Z a) ∂ν) := by
+          intro A _ ν _ Z mZ
+          have i : Integrable (fun a => Ψr (Z a)) ν :=
+            Integrable.of_bound (Ψr.continuous.comp_aestronglyMeasurable
+              mZ.aestronglyMeasurable) ‖Ψr‖ (ae_of_all _ fun a => Ψr.norm_coe_le_norm _)
+          rw [ofReal_integral_eq_lintegral_ofReal i (ae_of_all _ fun a => (Ψ (Z a)).coe_nonneg)]
+          refine lintegral_congr fun a => ?_
+          change (Ψ (Z a) : ℝ≥0∞) = ENNReal.ofReal ((Ψ (Z a) : ℝ≥0) : ℝ)
+          rw [ENNReal.ofReal_coe_nnreal]
+        rw [lint _ π mπ]
+        refine (ENNReal.tendsto_ofReal cv).congr fun j => ?_
+        exact (lint (clockLaw ℤ) _
+          ((mobs _).comp (measurable_const.prodMk measurable_id))).symm
+      · -- continuous convergence of the test function
+        have cF : ContinuousAt (fun q : (Fin n → ℝ) × (Fin k → ℝ) => F q) (o, ev x) :=
+          F.continuous.continuousAt
+        obtain ⟨δ, δ0, hδ⟩ := Metric.continuousAt_iff.1 cF ε' hε'
+        refine ⟨δ, δ0, ?_⟩
+        filter_upwards [Metric.tendsto_nhds.1 evW δ δ0] with j hj ω hω
+        have := hδ (x := (obs (Ts j) (ss j, ω), ev (W (Ts j) (ss j))))
+          (by rw [Prod.dist_eq]; exact max_lt hω hj)
+        rw [Real.dist_eq] at this
+        exact this.le
     obtain ⟨k, hk⟩ := (Metric.tendsto_nhds.1 conv' ε hε).exists
     rw [Real.dist_eq] at hk
     exact absurd (hss k).2.1 (not_lt.2 hk.le)
+  simp only [g₀eq]
   refine main.congr fun T => ?_
-  have iobs : Integrable (obs T) ((μ T).prod (clockLaw ℤ)) := by
-    have := hμ T
-    exact Integrable.of_bound (mobs T).aestronglyMeasurable ‖F‖
-      (ae_of_all _ fun q => F.norm_coe_le_norm _)
   have := hμ T
-  rw [show (∫ w, F (fun i => -scaledHeight (exclusion p) (drift p) T w.2 w.1.1 w.1.2 (t (τ i))
-      (X i)) ∂((μ T).prod (clockLaw ℤ))) = ∫ w, obs T w ∂((μ T).prod (clockLaw ℤ)) from rfl,
-    integral_prod _ iobs]
+  have iΦ : Integrable (Φ T) ((μ T).prod (clockLaw ℤ)) :=
+    Integrable.of_bound (mΦ T).aestronglyMeasurable ‖F‖
+      (ae_of_all _ fun q => F.norm_coe_le_norm _)
+  change _ = ∫ w, Φ T w ∂((μ T).prod (clockLaw ℤ))
+  rw [integral_prod _ iΦ]
   refine integral_congr_ae ?_
   filter_upwards [ae_e T] with s hs
   rw [hs]
+
+/-- **Random starts follow from fixed starts.** -/
+theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
+    ExclusionRandomStartStatement := by
+  intro p hp hgen μ hμ hev W hW Ω _ P _ G hG hlaw κ hκ m n t ht0 htm τ X F
+  exact randomStart_joint H p hp hgen μ hμ hev W hW P G hG hlaw κ hκ m n 0 t ht0 htm τ X
+    Fin.elim0 (F.compContinuous ⟨Prod.fst, continuous_fst⟩)
 
 end FiniteRangeExclusion.Donsker
