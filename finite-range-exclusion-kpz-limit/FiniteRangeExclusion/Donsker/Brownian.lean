@@ -84,14 +84,14 @@ theorem measureReal_gridBad_le [IsProbabilityMeasure P] (hX : IsPreBrownianReal 
   have law : ∀ i, HasLaw (Y i) (gaussianReal 0 h) P := by
     intro i
     have := hX.hasLaw_sub (p (i + 1)) (p i)
-    have e : nndist (p (i + 1)).val (p i).val = h := by
+    have e : nnDist (p (i + 1)).val (p i).val = h := by
       have hstep : p (i + 1) = p i + h := by
         simp only [hp, gridPoint, hh]
         push_cast
         ring
       rw [hstep]
       refine NNReal.eq ?_
-      rw [coe_nndist, Real.dist_eq]
+      rw [coe_nnDist, Real.dist_eq]
       change |((p i + h : ℝ≥0) : ℝ) - (p i : ℝ)| = h
       rw [NNReal.coe_add, add_sub_cancel_left, abs_of_nonneg h.2]
     rw [e] at this
@@ -409,22 +409,22 @@ theorem exists_modification [IsProbabilityMeasure P] (hX : IsPreBrownianReal X P
             eLpNorm id 2 (P.map (X (dyad M t) - X t)) :=
           (eLpNorm_map_measure aestronglyMeasurable_id
             ((mX _).sub (mX _)).aemeasurable).symm
-        have v : (nndist (dyad M t).val t.val : ℝ) ≤ (1 / 2) ^ M := by
-          rw [coe_nndist, Real.dist_eq]
+        have v : (nnDist (dyad M t).val t.val : ℝ) ≤ (1 / 2) ^ M := by
+          rw [coe_nnDist, Real.dist_eq]
           have h1 : ((dyad M t : ℝ≥0) : ℝ) ≤ t := by exact_mod_cast dyad_le M t
           have h2 : (t : ℝ) < dyad M t + 1 / 2 ^ M := by exact_mod_cast lt_dyad_add M t
           change |((dyad M t : ℝ≥0) : ℝ) - t| ≤ _
           rw [abs_sub_comm, abs_of_nonneg (by linarith), div_pow, one_pow]
           linarith
         rw [e, law.map_eq]
-        have m2 : MemLp (id : ℝ → ℝ) 2 (gaussianReal 0 (nndist (dyad M t).val t.val)) :=
+        have m2 : MemLp (id : ℝ → ℝ) 2 (gaussianReal 0 (nnDist (dyad M t).val t.val)) :=
           memLp_id_gaussianReal' 2 (by simp)
         rw [m2.eLpNorm_eq_integral_rpow_norm two_ne_zero (by simp)]
         refine ENNReal.ofReal_le_ofReal ?_
         have i2 : ∫ x, ‖(id x : ℝ)‖ ^ (2 : ℝ≥0∞).toReal
-            ∂(gaussianReal 0 (nndist (dyad M t).val t.val)) =
-            (nndist (dyad M t).val t.val : ℝ) := by
-          have := variance_id_gaussianReal (μ := 0) (v := nndist (dyad M t).val t.val)
+            ∂(gaussianReal 0 (nnDist (dyad M t).val t.val)) =
+            (nnDist (dyad M t).val t.val : ℝ) := by
+          have := variance_id_gaussianReal (μ := 0) (v := nnDist (dyad M t).val t.val)
           rw [variance_of_integral_eq_zero aemeasurable_id (by simp)] at this
           simpa using this
         rw [i2, ENNReal.toReal_ofNat, ← one_div, ← Real.sqrt_eq_rpow]
@@ -660,9 +660,9 @@ theorem StandardBM.integral_exp_increments [IsProbabilityMeasure P] (hB : Standa
   have law : ∀ i, P.map (D i) = gaussianReal 0 δ.toNNReal := by
     intro i
     have := (hB.pre.hasLaw_sub (τ i.succ) (τ i.castSucc)).map_eq
-    have e : nndist (τ i.succ).val (τ i.castSucc).val = δ.toNNReal := by
+    have e : nnDist (τ i.succ).val (τ i.castSucc).val = δ.toNNReal := by
       refine NNReal.eq ?_
-      rw [coe_nndist, Real.dist_eq, Real.coe_toNNReal _ hδ]
+      rw [coe_nnDist, Real.dist_eq, Real.coe_toNNReal _ hδ]
       change |((τ i.succ : ℝ≥0) : ℝ) - (τ i.castSucc : ℝ)| = δ
       have v : ∀ k : Fin (N + 1), (τ k : ℝ) = ((k : ℕ) : ℝ) * δ := fun k =>
         Real.coe_toNNReal _ (mul_nonneg (Nat.cast_nonneg _) hδ)
