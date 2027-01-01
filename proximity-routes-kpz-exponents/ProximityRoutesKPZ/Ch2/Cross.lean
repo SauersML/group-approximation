@@ -18,7 +18,7 @@ the mean cost subadditive up to `C n^δ`.
 
 set_option autoImplicit false
 
-open MeasureTheory Set Metric Filter Real
+open MeasureTheory Set Metric Filter Real ProbabilityTheory
 open ProximityRoutesKPZ.Cells ProximityRoutesKPZ.Cut
 open scoped ENNReal Topology
 
@@ -38,7 +38,7 @@ theorem isPoisson_mix2 [IsProbabilityMeasure P] (h : IsPoissonProcess P ω)
     intro a b A hA
     have e : mix U (ω a) (ω' b) ∩ A = ω a ∩ (A ∩ U) ∪ ω' b ∩ (A \ U) := by
       ext v
-      simp only [mix, mem_inter_iff, mem_union, mem_sdiff]
+      simp only [mix, mem_inter_iff, mem_union, Set.mem_sdiff]
       tauto
     rw [e]
     refine ncard_union_eq (disjoint_left.2 fun v h1 h2 => h2.2.2 h1.2.2) ?_ ?_
@@ -75,7 +75,7 @@ theorem isPoisson_mix2 [IsProbabilityMeasure P] (h : IsPoissonProcess P ω)
   have same : P.map Y' = P.map Y := by
     set G : Config → Fin n → ℕ := fun V i => (V.1 ∩ (A i \ U)).ncard with hG
     have Gm : Measurable G := Measurable.of_eval fun i =>
-      randomPoints.measurable_count _ ((hA i).diff hU) ((hAb i).subset sdiff_subset)
+      randomPoints.count _ ((hA i).diff hU) ((hAb i).subset sdiff_subset)
     have e1 : Y' = G ∘ conf h' := rfl
     have e2 : Y = G ∘ conf h := rfl
     rw [e1, e2, ← Measure.map_map Gm (measurable_conf h'),

@@ -203,6 +203,17 @@ Tips: `π` is `Real.pi` under `open Real`. Keep large `set` numbers (`m + 600`) 
   (`exists_face_moment`), `Flat.lean` `exists_flat`: **Lemma 6.2** (fourth moment, often below at
   records, walks within one of the cheapest stay in `|x2| <= H W` up to `C exp(-c H^2) + o(1)`).
 
+### Chapter 3, first pieces (`Ch3/`; check CI)
+
+* `NoThree.lean` `no_three`: the planar fact of Lemma 1.1 (three disjoint ways between two places
+  do not exist), by turnings at one end; no `K_(3,3)`. Compiled.
+* `Bands.lean`: costs computed after redrawing the points outside a horizontal band; for disjoint
+  bands they are uncorrelated. Compiled.
+* `UpperExact.lean` `upper_of_variance`: Theorem 5.1 (`q(n) <= C n^(1/3)`) from the bound
+  `E (F(0) - F(b))^2 <= C (b + 1)` (Corollary 4.2, still open).
+* Open in chapter 3: §1 (Lemma 1.1 on routes), §2 (the change), §3 (scales), Proposition 4.1,
+  Corollary 4.2, Corollary 5.2.
+
 ### Next
 
 Done already: **Corollary 7.2** is `many_records` (`Ch2/Records.lean`), taking the bound of
