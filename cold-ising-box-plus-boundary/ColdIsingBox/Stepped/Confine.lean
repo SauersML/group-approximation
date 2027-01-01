@@ -8,6 +8,7 @@ public import Mathlib
 public import ColdIsingBox.Stepped.Blocks
 public import ColdIsingBox.Stepped.Chain
 public import ColdIsingBox.Stepped.GlueWalls
+public import ColdIsingBox.Stepped.GlueGroup
 public import ColdIsingBox.Ising.Walls.Count
 
 /-!
@@ -283,5 +284,51 @@ theorem card_finite_walls_le {r N₀ : ℕ} (B : Block r N₀ s) :
     rw [sum_add_distrib, sum_const, card_range, nsmul_eq_mul, mul_one]
     rfl
   exact cast.trans ((sum_le_sum each).trans_eq sum)
+
+/-- **A block is confined**: every loaded cell of a finite wall is near a loaded cell of the
+infinite wall, at a distance bounded by the excess, the duration and the root of the largest
+load. -/
+theorem block_confined {r N₀ : ℕ} (B : Block r N₀ s) (E M : ℕ) (hE : B.exc + B.n ≤ E)
+    (hM : ∀ u, Groups.root 2 (Groups.plaqs B.b u) ≤ M) :
+    ∀ c ∈ family B.b, ∀ u, Groups.plaqs c u ≠ 0 → ∃ u₀, Groups.plaqs (rest B.b) u₀ ≠ 0 ∧
+      Groups.gap u u₀ ≤ E * (E + 2 + 2 * M) := by
+  have P : Facts 2 := facts_of_two_le le_rfl
+  have fw := B.good.few
+  have ha : IsConfig (diagH s B.σ) B.b := ⟨B.good.near.column, B.good.near.finite⟩
+  have small : ∑ w ∈ finWalls B.b, w.ncard ≤ E := by
+    have := (card_finite_walls_le B).trans hE
+    exact_mod_cast this
+  have one : ∀ w ∈ finWalls B.b, 1 ≤ w.ncard := by
+    intro w hw
+    rw [P.mem_finWalls fw] at hw
+    exact (Set.ncard_pos hw.2).2 (P.nonempty hw.1)
+  have walls : (finWalls B.b).card ≤ E := by
+    rw [card_eq_sum_ones]
+    exact (sum_le_sum one).trans small
+  have card : (family B.b).card ≤ E := by
+    unfold family
+    exact card_image_le.trans walls
+  have n₀ : rest B.b ∈ insert (rest B.b) (family B.b) := mem_insert_self _ _
+  have diam : ∀ c ∈ family B.b, ∀ u u', Groups.plaqs c u ≠ 0 → Groups.plaqs c u' ≠ 0 →
+      Groups.gap u u' ≤ E + 2 := by
+    intro c hc u u' hu hu'
+    have std := (isFamily_family P ha fw).standard c hc
+    unfold family at hc
+    obtain ⟨w, hw, rfl⟩ := mem_image.1 hc
+    have hw' := (P.mem_finWalls fw).1 hw
+    have e : bad (single B.b w) = w := P.bad_single ha hw'.1 hw'.2
+    have size : w.ncard ≤ E :=
+      (single_le_sum (f := Set.ncard) (fun _ _ ↦ Nat.zero_le _) hw).trans small
+    have := gap_le_of_standard std (e.symm ▸ hw'.2) hu hu'
+    rw [e] at this
+    omega
+  have load : ∀ u, Groups.root 2 (Groups.load Groups.plaqs
+      (insert (rest B.b) (family B.b)) u) ≤ M := by
+    intro u
+    rw [load_config ha fw u]
+    exact hM u
+  intro c hc u hu
+  obtain ⟨u₀, n0, g⟩ := near_rest B.good.group n₀ (E + 2) M diam load c hc u hu
+  exact ⟨u₀, n0, g.trans (Nat.mul_le_mul_right _ card)⟩
 
 end ColdIsing.Stepped
