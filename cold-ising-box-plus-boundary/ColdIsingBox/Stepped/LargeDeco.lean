@@ -119,8 +119,8 @@ theorem le_sum_forall_small {ι : Type*} (J : Finset ι) (w : ι → α → ℝ)
     refine (sum_le_sum each).trans ?_
     rw [sum_comm]
     refine sum_le_sum fun j _ ↦ ?_
-    rw [sum_filter]
-    refine sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun D hD _ ↦ ?_
+    refine (sum_le_sum_of_subset_of_nonneg (filter_subset _ _)
+      fun D hD _ ↦ ?_).trans_eq (sum_filter _ _).symm
     split_ifs
     · exact nn D hD
     · exact le_rfl
