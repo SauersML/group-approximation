@@ -432,6 +432,22 @@ noncomputable def rangeC (g : Cell k → ℤ) (Q : Finset (Site k)) (H M : ℕ) 
   Phi Q H ∪ (polyC g Q H M b₀ S).powerset.image (csupp suppC) ∪
     (polyC (fun _ ↦ 0) Q H M (flatB : Cell k → Col) ∅).powerset.image (csupp suppC)
 
+theorem theta_eq_zero_of_notMem (g : Cell k → ℤ) (Q : Finset (Site k)) (H M : ℕ) (β : ℝ)
+    (b₀ : Cell k → Col) (S : Finset (Cell k → Col)) (R : Finset (Site k))
+    (h : R ∉ rangeC g Q H M b₀ S) : Theta g Q H M β b₀ S R = 0 := by
+  unfold rangeC at h
+  rw [mem_union, mem_union, not_or, not_or] at h
+  obtain ⟨⟨h₁, h₂⟩, h₃⟩ := h
+  have c₁ : ownC Q H β b₀ S R = 0 := if_neg h₁
+  have c₂ : clC g Q H M β b₀ S R = 0 := by
+    refine sum_eq_zero fun K hK ↦ absurd ?_ h₂
+    exact mem_image.2 ⟨K, (mem_filter.1 hK).1, (mem_filter.1 hK).2⟩
+  have c₃ : clC (fun _ ↦ 0) Q H M β (flatB : Cell k → Col) ∅ R = 0 := by
+    refine sum_eq_zero fun K hK ↦ absurd ?_ h₃
+    exact mem_image.2 ⟨K, (mem_filter.1 hK).1, (mem_filter.1 hK).2⟩
+  unfold Theta
+  rw [c₁, c₂, c₃, zero_add, sub_zero]
+
 /-- The constant, the same for all classes. -/
 noncomputable def constC (Q : Finset (Site k)) (H M : ℕ) (β : ℝ) : ℝ :=
   Real.exp (-∑ F ∈ Phi Q H, fC H Q β (flatB : Cell k → Col) ∅ F ∅) *

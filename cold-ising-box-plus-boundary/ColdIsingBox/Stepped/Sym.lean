@@ -158,36 +158,9 @@ theorem abs_thetas_le {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ β ≥ β
 
 /-! ## The sum over `R` -/
 
-theorem clC_eq_zero_of_forall (g' : Cell k → ℤ) (b : Cell k → Col)
-    (W : Finset (Cell k → Col)) (R : Finset (Site k))
-    (hn : ∀ K, K ∈ (polyC g' Q H M b W).powerset → csupp suppC K ≠ R) :
-    clC g' Q H M β b W R = 0 := by
-  unfold clC
-  refine sum_eq_zero fun K hK ↦ ?_
-  obtain ⟨hK, e⟩ := mem_filter.1 hK
-  exact absurd e (hn K hK)
-
-theorem theta_eq_zero_of_notMem (R : Finset (Site k)) (h : R ∉ rangeC g Q H M b₀ S) :
-    Theta g Q H M β b₀ S R = 0 := by
-  have c₁ : ownC Q H β b₀ S R = 0 := by
-    unfold ownC
-    refine if_neg fun c ↦ h ?_
-    unfold rangeC
-    exact mem_union_left _ (mem_union_left _ c)
-  have c₂ : clC g Q H M β b₀ S R = 0 := by
-    refine clC_eq_zero_of_forall g b₀ S R fun K hK e ↦ h ?_
-    unfold rangeC
-    exact mem_union_left _ (mem_union_right _ (mem_image.2 ⟨K, hK, e⟩))
-  have c₃ : clC (fun _ ↦ 0) Q H M β (flatB : Cell k → Col) ∅ R = 0 := by
-    refine clC_eq_zero_of_forall (fun _ ↦ 0) flatB ∅ R fun K hK e ↦ h ?_
-    unfold rangeC
-    exact mem_union_right _ (mem_image.2 ⟨K, hK, e⟩)
-  unfold Theta
-  rw [c₁, c₂, c₃, zero_add, sub_zero]
-
 theorem sum_theta_of_subset (𝓡 : Finset (Finset (Site k))) (h : rangeC g Q H M b₀ S ⊆ 𝓡) :
     ∑ R ∈ 𝓡, Theta g Q H M β b₀ S R = ∑ R ∈ rangeC g Q H M b₀ S, Theta g Q H M β b₀ S R :=
-  (sum_subset h fun R _ hR ↦ theta_eq_zero_of_notMem R hR).symm
+  (sum_subset h fun R _ hR ↦ theta_eq_zero_of_notMem g Q H M β b₀ S R hR).symm
 
 /-- **The sum of `Θsym` is the sum of `Θ` up to a constant.** -/
 theorem exists_sum_thetas (hk : 2 ≤ k) : ∃ β₀ : ℝ, ∀ β ≥ β₀,
