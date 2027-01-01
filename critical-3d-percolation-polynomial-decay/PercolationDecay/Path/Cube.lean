@@ -12,7 +12,7 @@ public import PercolationDecay.Path.Cov
 Induction on the number of edges whose probability is not `0` or `1`.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 open Finset
 open scoped BigOperators Classical

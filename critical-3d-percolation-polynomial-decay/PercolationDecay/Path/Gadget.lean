@@ -13,7 +13,7 @@ Replace each vertex by a path of always open edges, and attach the old edges to
 different vertices of that path. All degrees become at most three.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 open Finset
 open scoped BigOperators Classical

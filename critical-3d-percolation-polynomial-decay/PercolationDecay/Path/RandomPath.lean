@@ -14,7 +14,7 @@ From the current vertex choose uniformly among the open neighbours from which
 the number of legal colourings of the network without the edges of the path.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 open Finset
 open scoped BigOperators Classical

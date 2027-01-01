@@ -16,7 +16,7 @@ colourings, the probability that `T` misses `S` is at most the cube root of
 the unweighted probability. After Yu Feng, arXiv:2612.24674.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 open Finset
 open scoped BigOperators Classical

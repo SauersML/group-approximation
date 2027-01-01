@@ -10,7 +10,7 @@ public import Mathlib
 # The scalar inequality behind the exponent one third
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 namespace PercolationDecay
 

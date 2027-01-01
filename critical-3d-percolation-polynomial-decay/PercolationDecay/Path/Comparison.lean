@@ -13,7 +13,7 @@ If every path from `o` to `A` misses `T` with probability at most `c ^ 3`, then
 `P(o ↔ A, o ↮ T) ≤ c * P(o ↔ A)`. After Yu Feng, arXiv:2612.24674, Theorem 1.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 open Finset
 open scoped BigOperators Classical

@@ -13,7 +13,7 @@ Edges are labels with two ends. A configuration `ω : E → Bool` has the weight
 `∏ e, (p e if ω e, else 1 - p e)`, and all probabilities are finite sums.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 open Finset
 open scoped BigOperators Classical
@@ -41,7 +41,7 @@ theorem Conn.refl (ends : E → V × V) (ω : E → Bool) (x : V) : Conn ends ω
 
 theorem Conn.symm (h : Conn ends ω x y) : Conn ends ω y x := by
   induction h with
-  | refl => exact .refl
+  | refl => exact Conn.refl _ _ _
   | tail _ h ih => exact ih.head h.symm
 
 theorem Conn.trans (h : Conn ends ω x y) (h' : Conn ends ω y z) : Conn ends ω x z :=

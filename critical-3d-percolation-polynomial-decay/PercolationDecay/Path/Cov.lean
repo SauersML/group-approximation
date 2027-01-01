@@ -13,7 +13,7 @@ Obtained from the van den Berg–Häggström–Kahn theorem on a larger network 
 two new vertices, one joined to the red and one to the blue vertices.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 open Finset
 open scoped BigOperators Classical

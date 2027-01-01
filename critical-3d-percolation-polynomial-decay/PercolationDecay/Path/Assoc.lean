@@ -17,7 +17,7 @@ decrease with the open cluster of `Y` are positively correlated. The proof
 resamples the edges away from `X`, then the edges away from `Y`, and repeats.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 open Finset
 open scoped BigOperators Classical
