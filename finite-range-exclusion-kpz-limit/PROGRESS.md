@@ -38,6 +38,14 @@ So the whole equilibrium theorem needs exactly two inputs:
 
 Compiling on CI is in progress for the new `Bridge/` files.
 
+For track T, in `Bridge/Finite.lean`: `Bridge.tasep_law`. If the particles of
+`eta` to the right of `y m` are exactly at `y 0 > ... > y m`
+(`Bridge.Tagged y eta`), then there is a random `X` with
+`P (X in A) = (Tasep.tasepRings (m+1)).semi t (A.indicator 1) y`, and a.s. the
+rightmost particles of `state (exclusion Bridge.tasep)` are at `X`
+(`Tagged X`), the number of particles at sites `>= 0` is the old one plus the
+flux (`Counted`). So you need not redo the Harris step.
+
 ## Track T status (folders `Fredholm/`, `Tasep/`)
 
 Route: Schuetz, then Borodin-Ferrari-Prahofer-Sasamoto, then the
