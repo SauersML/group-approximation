@@ -438,7 +438,7 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
       (((Zm p).div_const Q).sub_const (pen p)).exp.ennreal_ofReal
     have Mm : AEMeasurable M P := by
       refine ⟨fun w => ∑' p : ℤ × ℤ, (termm p).mk _ w,
-        Measurable.ennreal_tsum fun p => (termm p).measurable_mk, ?_⟩
+        Measurable.tsum fun p => (termm p).measurable_mk, ?_⟩
       filter_upwards [ae_all_iff.2 fun p => (termm p).ae_eq_mk] with w hw
       exact tsum_congr hw
     have Mint : ∫⁻ w, M w ∂P ≤ ENNReal.ofReal (Cb * S) := by
