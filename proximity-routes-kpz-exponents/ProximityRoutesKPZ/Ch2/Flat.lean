@@ -1581,10 +1581,10 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
           linarith
         have zc : z ∈ core := List.mem_of_head? hh
         have fc : f ∈ core := List.mem_of_getLast? hla
-        obtain ⟨u, w1v, uV, w1V, zu, -, du, dw1, rd1⟩ := walk_vertices gp hE σ10 hAll
-          (ch.take (i + 1)) c1h c1l pon (near2 z zc) (near2 p hp)
-        obtain ⟨w2v, v', w2V, vV, -, vf, dw2, dv, rd2⟩ := walk_vertices gp hE σ10 hAll
-          (ch.drop i) c2h c2l fon (near2 p hp) (near2 f fc)
+        obtain ⟨u, w1v, uV, w1V, zu, -, du, dw1, rd1⟩ := walk_vertices (l := c1) gp hE σ10
+          hAll (ch.take (i + 1)) c1h c1l pon (near2 z zc) (near2 p hp)
+        obtain ⟨w2v, v', w2V, vV, -, vf, dw2, dv, rd2⟩ := walk_vertices (l := c2) gp hE σ10
+          hAll (ch.drop i) c2h c2l fon (near2 p hp) (near2 f fc)
         have e4 : 4 * μ * s = 4 * (μ * s) := by ring
         have e3 : 3 * μ * s = 3 * (μ * s) := by ring
         have close : ∀ p0 p' : ℂ, p' ∈ core → dist p0 p' ≤ 8 * σ → dist p0 0 ≤ 3 * μ * s := by
