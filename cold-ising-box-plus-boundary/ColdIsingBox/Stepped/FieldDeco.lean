@@ -6,7 +6,7 @@ module
 
 public import Mathlib
 public import ColdIsingBox.Stepped.DecoLocal
-public import ColdIsingBox.Stepped.NearLocal
+public import ColdIsingBox.Stepped.NearWeight
 public import ColdIsingBox.Stepped.BlockDeco
 public import ColdIsingBox.Stepped.Mirror
 
@@ -63,7 +63,7 @@ theorem Block.qR_eq_qF (B : Block r N₀ s) (R : Finset (Cell 2)) :
 /-- **`q_R` before a junction.** -/
 theorem qF_left (J : Junction r N₀ s j σ τ a b) (ga : Good s σ a) (gb : Good s τ b)
     (h : Envs Q₀ H L M (glue s j a b) R) (h' : Envs Q₀ H L M a R)
-    (big : 4 * Real.sqrt N₀ + 10 < r) (wide : 2 * rm + 4 ≤ r)
+    (big : 4 * Real.sqrt N₀ + 10 < r) (wide : 2 * rm + 8 ≤ r)
     (left : ∀ w ∈ R, tm s w < j - r) (card : R.card ≤ N₀) :
     qF Q₀ H L M rm N₀ β c (glue s j a b) R = qF Q₀ H L M rm N₀ β c a R := by
   have room : 4 ≤ r := by
@@ -85,7 +85,7 @@ theorem qF_left (J : Junction r N₀ s j σ τ a b) (ga : Good s σ a) (gb : Goo
 /-- **`q_R` after a junction.** -/
 theorem qF_right (J : Junction r N₀ s j σ τ a b) (ga : Good s σ a) (gb : Good s τ b)
     (h : Envs Q₀ H L M (glue s j a b) R) (h' : Envs Q₀ H L M b R)
-    (big : 4 * Real.sqrt N₀ + 10 < r) (wide : 2 * rm + 4 ≤ r)
+    (big : 4 * Real.sqrt N₀ + 10 < r) (wide : 2 * rm + 8 ≤ r)
     (right : ∀ w ∈ R, j + r < tm s w) (card : R.card ≤ N₀) :
     qF Q₀ H L M rm N₀ β c (glue s j a b) R = qF Q₀ H L M rm N₀ β c b R := by
   have room : 4 ≤ r := by

@@ -70,15 +70,14 @@ theorem Same.relBig (h : Same r N₀ s t₀ t₁ a b) (na : NearPath s σ a) (nb
   rw [h.plaqs na nb lo hi]
 
 theorem Same.nR (h : Same r N₀ s t₀ t₁ a b) (na : NearPath s σ a) (nb : NearPath s τ b)
-    (wide : 2 * rm + 4 ≤ r) (ins : Inside r s t₀ t₁ R) : nR rm N₀ a R = nR rm N₀ b R := by
+    (wide : 2 * rm + 8 ≤ r) (ins : Inside r s t₀ t₁ R) : nR rm N₀ a R = nR rm N₀ b R := by
   unfold Stepped.nR
-  rw [h.relBig na nb ins, relPlaq_congr (d := b)]
-  rintro q ⟨u, hu, w, hw, g⟩ x hx
-  have p := ptime_near (s := s) hu
-  have t := tm_cellsOf (s := s) hx
-  have d := abs_tm_sub_le (s := s) u w
+  rw [h.relBig na nb ins]
+  congr 2
+  refine relPlaq_congr fun p hp x hx ↦ ?_
+  obtain ⟨w, hw, t1, t2⟩ := near_time (s := s) hp
+  have := tm_cellsOf (s := s) hx
   obtain ⟨w0, w1⟩ := ins w hw
-  have := abs_cases (tm s w - tm s u)
   exact h.agree x (by omega) (by omega)
 
 /-- A small group inside sees only the field between the two times. -/
@@ -239,7 +238,7 @@ theorem Same.thRaw (h : Same r N₀ s t₀ t₁ a b) (ga : Good s σ a) (gb : Go
 /-- **`q_R` only sees the field between two clear times around `R`.** -/
 theorem Same.qF (h : Same r N₀ s t₀ t₁ a b) (ga : Good s σ a) (gb : Good s τ b)
     (ea : Envs Q₀ H L M a R) (eb : Envs Q₀ H L M b R) (big : 4 * Real.sqrt N₀ + 10 < r)
-    (wide : 2 * rm + 4 ≤ r) (ins : Inside r s t₀ t₁ R) (card : R.card ≤ N₀) :
+    (wide : 2 * rm + 8 ≤ r) (ins : Inside r s t₀ t₁ R) (card : R.card ≤ N₀) :
     qF Q₀ H L M rm N₀ β c a R = qF Q₀ H L M rm N₀ β c b R := by
   have one := h.thRaw (β := β) ga gb ea.1 eb.1 big ins card
   have two := h.mirror.thRaw (β := β) (good_mir ga) (good_mir gb) ea.2 eb.2 big

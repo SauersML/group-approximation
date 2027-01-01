@@ -375,3 +375,6 @@ weights), `BoxEnv.lean` (`env_step`, two-valued step ground), `BlockEnv.lean` (`
 cube), `DecoLocal.lean` (`HasEnv`, `thRaw_left`, `thRaw_right`: `Θ♭` ignores the field beyond a
 junction). Next in L12: same for `x_R`, `q_R` of a block inside a word; the decorations of a word
 as a disjoint union; the reference weight identity.
+`MirrorEnv.lean` (`Block.env_mir`), `FieldDeco.lean` (`qF`, equal to `Block.qR`; `qF_left`,
+`qF_right`, `qF_shift`), `Strip.lean` (`Same.qF`: `q_R` only sees the field between two clear
+times around `R`; `nR_left` was already in `NearWeight.lean`).
