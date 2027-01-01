@@ -151,6 +151,7 @@ theorem tsum_sum_range_mul {g h : ℕ → ℝ} (hg : PolyBound g) (hh : Rapid h)
     refine (((HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).summable_iff.2
       hP').tsum_sigma).trans (tsum_congr fun m => ?_)
     rw [tsum_fintype]
+    simp only [Function.comp_apply]
     have e : ∀ p : antidiagonal m,
         P ((HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)) ⟨m, p⟩) = g (p : ℕ × ℕ).1 * h m := by
       intro p

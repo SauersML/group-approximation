@@ -477,7 +477,9 @@ theorem tsum_W_det : ∀ (n : ℕ) (a : ℕ → ℕ) (f : Fin n → ℕ → ℝ)
       · rw [if_neg ha, zero_mul, sum_eq_zero fun w _ => if_neg fun h => ha h.2.1, zero_mul]
       rw [if_pos ha, sum_congr rfl fun w hw =>
         if_pos (⟨hsz, ha, hw⟩ : StrictMono z ∧ a n ≤ p.1 ∧ w ∈ box), ← hbox]
+      change _ = (F z * ∑ x ∈ box, V a n x) * (-1) ^ n
       ring
+    clear_value P F
     rw [hL, hR, Summable.tsum_prod (f := fun p : ℕ × (Fin n → ℕ) => ∑' w, P p.1 w p.2)
       hsum.prod]
     · refine tsum_congr fun t => ?_
