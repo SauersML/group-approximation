@@ -38,13 +38,6 @@ theorem clip_of_abs_le {M x : ℝ} (h : |x| ≤ M) : clip M x = x := by
 theorem continuous_clip (M : ℝ) : Continuous (clip M) :=
   continuous_const.max (continuous_id.min continuous_const)
 
-/-- `|Bfun|` is the norm of the circle integral. -/
-theorem abs_Bfun_eq {r : ℝ} (h0 : 0 < r) (h2 : r < 2) (t : ℝ) (m' : ℕ) (v' : ℤ) (j : ℕ) (w : ℤ)
-    (hk : 0 ≤ v' - w + (m' - j : ℕ)) :
-    |Bfun t m' v' j w|
-      = ‖core (v' - w + (m' - j : ℕ)).toNat (-((m' - j : ℕ) : ℤ)) t r‖ := by
-  rw [← Bfun_eq_core h0 h2 t m' v' j w hk, Complex.norm_real, Real.norm_eq_abs]
-
 variable {α : Type*} {l : Filter α}
 
 /-- **The walk side.** A bound for all starting points, and the limit from almost every one. -/
