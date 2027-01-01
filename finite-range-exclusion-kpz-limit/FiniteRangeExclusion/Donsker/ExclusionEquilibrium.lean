@@ -240,7 +240,7 @@ theorem equilibriumLimit_of_everyStartAt {p : ℤ →₀ ℝ≥0} (H : EveryStar
       rw [startW_apply, mul_div_cancel₀ _ w.ne']
       change _ = -scaledHeight (exclusion p) (drift p) T ω.2 ω.1 0 0 x
       unfold scaledHeight
-      rw [zero_mul, zero_div, state_zero supp hω, zero_mul, zero_div]
+      simp only [zero_mul, zero_div, state_zero supp hω]
       simp [e]
     | succ i =>
       simp only [hΦ, Fin.cases_succ, Equiv.apply_symm_apply]
@@ -260,7 +260,7 @@ theorem equilibriumLimit_of_everyStartAt {p : ℤ →₀ ℝ≥0} (H : EveryStar
     with hρ₀
   have num := main (ρ₀ * F)
   have den := main ρ₀
-  have e1 : ∀ h, pathMeanFrom κ t h (ρ₀ * F) = ρ h * pathMeanFrom κ t h F := by
+  have e1 : ∀ h, pathMeanFrom κ t h (⇑(ρ₀ * F)) = ρ h * pathMeanFrom κ t h F := by
     intro h
     unfold pathMeanFrom
     rw [← chainMean_const_mul]
@@ -282,7 +282,7 @@ theorem equilibriumLimit_of_everyStart (H : ExclusionEveryStartStatement) (p : �
 theorem equilibriumLimit_tasep (H : EveryStartAt (Finsupp.single 1 1)) :
     EquilibriumLimit (exclusion (Finsupp.single 1 1)) 1 := by
   have d : drift (Finsupp.single 1 1) = 1 := by
-    rw [drift, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.sum_singleton]
+    rw [drift, Finsupp.support_single _ one_ne_zero, Finset.sum_singleton]
     simp
   have h := equilibriumLimit_of_everyStartAt H (d ▸ one_pos)
   rwa [d] at h
@@ -297,7 +297,8 @@ theorem closure_oriented {p : ℤ →₀ ℝ≥0} (h : Generates p) :
       intro u hu
       rcases hq u hu with c | c
       · exact AddSubgroup.subset_closure c
-      · have := neg_mem (AddSubgroup.subset_closure (k := {v : ℤ | 0 < q v}) (x := -u) c)
+      · have c' : -u ∈ {v : ℤ | 0 < q v} := c
+        have := neg_mem (AddSubgroup.subset_closure c')
         rwa [neg_neg] at this
     rcases add_pos_iff.1 hv with c | c
     · exact key v c
