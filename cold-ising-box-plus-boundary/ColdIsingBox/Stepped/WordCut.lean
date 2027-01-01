@@ -68,6 +68,8 @@ structure IsCut (r N₀ : ℕ) (s j k y z : ℤ) (a : Cell 2 → Col) (D : Finse
   fine : ∀ p ∈ l, Fine p
   linked : ∀ p ∈ l, ∀ R ∈ p.2, FootLinked R
   nc : ∀ p ∈ l, 0 < p.1.n ∧ ∀ t : ℤ, 0 < t → t < p.1.n → ¬Clear r N₀ s p.1.b p.2 t
+  short : ∀ ℓ : ℕ, (∀ t : ℤ, j ≤ t → t + ℓ ≤ k → ∃ u, t < u ∧ u < t + ℓ ∧ Clear r N₀ s a D u) →
+    ∀ p ∈ l, p.1.n ≤ ℓ
 
 variable (room : 7 ≤ r) (load : 27 ≤ N₀) (big : 4 * Real.sqrt N₀ + 10 < r)
 include room load big
@@ -92,7 +94,9 @@ theorem exists_cut (hk : Front r N₀ s k z σ' a) : ∀ (n : ℕ) (j y : ℤ) (
         obtain ⟨-, ⟨w, hw⟩, -, ins⟩ := hD R hR
         have := ins w hw
         omega
-      refine ⟨[], ?_, ?_, ?_, ?_, ?_, ?_⟩
+      refine ⟨[], ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+      rotate_right
+      · exact fun _ _ p hp ↦ absurd hp List.not_mem_nil
       · simp [chainTime, jk]
       · change cutL s j y a = cutL s k z a
         rw [jk, yz]
@@ -249,7 +253,26 @@ theorem exists_cut (hk : Front r N₀ s k z σ' a) : ∀ (n : ℕ) (j y : ℤ) (
         omega
       have le : Nat.find ex ≤ t' := Nat.find_le (e ▸ full)
       omega
-    refine ⟨(B, E) :: l, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    have short : ∀ ℓ : ℕ,
+        (∀ t : ℤ, j ≤ t → t + ℓ ≤ k → ∃ u, t < u ∧ u < t + ℓ ∧ Clear r N₀ s a D u) →
+        ∀ p ∈ (B, E) :: l, p.1.n ≤ ℓ := by
+      intro ℓ often p hp
+      rcases List.mem_cons.1 hp with rfl | hp
+      · change B.n ≤ ℓ
+        by_contra long
+        obtain ⟨u, u1, u2, cu⟩ := often j le_rfl (by omega)
+        obtain ⟨t', ht'⟩ : ∃ t' : ℕ, (t' : ℤ) + 1 = u - j := ⟨(u - j - 1).toNat, by omega⟩
+        have e : j + ((t' + 1 : ℕ) : ℤ) = u := by
+          push_cast
+          omega
+        have le : Nat.find ex ≤ t' := Nat.find_le (e.symm ▸ cu)
+        omega
+      · refine cut.short ℓ (fun t t1 t2 ↦ ?_) p hp
+        obtain ⟨u, u1, u2, cu⟩ := often t (by omega) t2
+        refine ⟨u, u1, u2, clear_iff_apart.2 ⟨(clear_iff_apart.1 cu).1, fun R hR ↦ ?_⟩⟩
+        rw [h₂] at hR
+        exact (clear_iff_apart.1 cu).2 R (mem_filter.1 hR).1
+    refine ⟨(B, E) :: l, ?_, ?_, ?_, ?_, ?_, ?_, short⟩
     · rw [List.map_cons, chainTime_cons, cut.time, Bn]
       ring
     · rw [List.map_cons]
