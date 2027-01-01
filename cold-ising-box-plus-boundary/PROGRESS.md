@@ -299,3 +299,21 @@ Handoff (1 Jan, run 53087785261 green): also `psiBar_le`, `chi_le` in `Stepped/L
 The main theorem is not proved yet.
 Tool note: do not share a scratchpad `push.sh` between agents; a clash made one push go to
 another package's worktree.
+
+## L7 and L8 (31 Dec, third session)
+The excess of a block is defined time by time, and L8 is done with ONE binary gluing operation
+(simpler than the design: fields agree only at the junction time, and cutting is gluing with a
+straight field).
+* `Stepped/Excess.lean`: `ptime`, `texc s a t` (additional plaquettes over the bad pieces of the
+  time `t`, minus 1), `texc_nonneg`, `straight_of_texc`, `texc_of_straight`, `NearPath`.
+* `Stepped/Drift.lean`: `wexc`, `abs_sub_le_wexc` (L7: displacement <= 2 excess + 3 n).
+* `Stepped/Clear.lean`: `Clear r N0 s a D j`, `duration_le` (L7: n <= 1 + C (excess + sum |R|)).
+* `Stepped/Glue.lean`: `glue s j a b`, `Junction` (7 <= r, 27 <= N0, agree at time j, both clear).
+  Excess, loads, clear times are local.  `GlueWalls.lean` (finite walls and base), `GlueGroup.lean`
+  (`OneGroup`, needs `4 sqrt N0 + 10 < r`), `GlueInterface.lean` (`IsInterface`),
+  `Tails.lean` (`Tail` = straight far away, gives `FewWalls`; `Junction.joint`).
+* `Stepped/Translate.lean`, `Blocks.lean` (`Good`, `Front`, `Block`, `attach`, `front_attach`,
+  `texc_attach`), `Cut.lean` (`line`, `cutL`, `cutR`, `glue_cut`, `front_cutL/R`).
+* `Stepped/Cost.lean`: `sum_plates_sub` (energy difference = sum of `texc` differences).
+Still open for L12: extracting the list of blocks of a class field from its clear times, and the
+decorations (which block each `R` belongs to).  Then L10, L11, L13, L14, L16, L17, S1-S5.
