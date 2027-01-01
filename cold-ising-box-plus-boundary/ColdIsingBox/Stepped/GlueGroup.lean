@@ -99,19 +99,16 @@ theorem load_config (hg : Tame g) (ha : IsConfig g a) (u : Cell 2) :
 
 /-! ## No link crosses a clear time -/
 
-theorem no_cross (hc : Clear r N₀ s a D j) (room : 3 ≤ r) (big : 4 * Real.sqrt N₀ + 2 < r)
-    {u u' : Cell 2} (left : tm s u < j) (right : j ≤ tm s u')
-    (apart : tm s u + r - 2 ≤ tm s u')
+theorem no_cross_left (hc : Clear r N₀ s a D j) (room : 7 ≤ r) (big : 4 * Real.sqrt N₀ + 10 < r)
+    {u u' : Cell 2} (left : tm s u + r - 2 ≤ j) (right : j - 5 ≤ tm s u')
     (close : dist u u' ≤ Groups.root 2 (Groups.plaqs a u) + Groups.root 2 (Groups.plaqs a u')) :
     False := by
   rw [Groups.dist_eq_gap, root_two, root_two] at close
   have time := abs_tm_sub_le (s := s) u u'
-  have time' : ((tm s u' - tm s u : ℤ) : ℝ) ≤ 2 * (Groups.gap u u' : ℝ) := by
-    have := le_trans (le_abs_self _) time
-    exact_mod_cast this
-  have far : (r : ℝ) - 2 ≤ 2 * (Groups.gap u u' : ℝ) := by
-    refine le_trans ?_ time'
-    have : (r : ℤ) - 2 ≤ tm s u' - tm s u := by omega
+  have far : (r : ℝ) - 7 ≤ 2 * (Groups.gap u u' : ℝ) := by
+    have : (r : ℤ) - 7 ≤ 2 * (Groups.gap u u' : ℤ) := by
+      have := le_trans (le_abs_self _) time
+      omega
     exact_mod_cast this
   have large : ∀ n : ℕ, (Groups.gap u u' : ℝ) ≤ 2 * Real.sqrt n → N₀ < n := by
     intro n hn
@@ -120,13 +117,46 @@ theorem no_cross (hc : Clear r N₀ s a D j) (room : 3 ≤ r) (big : 4 * Real.sq
     linarith
   rcases le_total (Real.sqrt (Groups.plaqs a u')) (Real.sqrt (Groups.plaqs a u)) with m | m
   · have g : (Groups.gap u u' : ℝ) ≤ 2 * Real.sqrt (Groups.plaqs a u) := by linarith
-    have := hc.disc_left (large _ g) left g
+    have := hc.disc_left (large _ g) (by omega) g
     omega
   · have g : (Groups.gap u u' : ℝ) ≤ 2 * Real.sqrt (Groups.plaqs a u') := by linarith
     have g' : (Groups.gap u' u : ℝ) ≤ 2 * Real.sqrt (Groups.plaqs a u') := by
       rwa [Groups.gap_comm]
-    have := hc.disc_right (large _ g') right g'
+    rcases lt_or_ge (tm s u') j with t | t
+    · have := hc.disc_left (large _ g') t g'
+      omega
+    · have := hc.disc_right (large _ g') t g'
+      omega
+
+theorem no_cross_right (hc : Clear r N₀ s a D j) (room : 7 ≤ r)
+    (big : 4 * Real.sqrt N₀ + 10 < r) {u u' : Cell 2} (right : j + r - 2 ≤ tm s u)
+    (left : tm s u' ≤ j + 5)
+    (close : dist u u' ≤ Groups.root 2 (Groups.plaqs a u) + Groups.root 2 (Groups.plaqs a u')) :
+    False := by
+  rw [Groups.dist_eq_gap, root_two, root_two] at close
+  have time := abs_tm_sub_le (s := s) u u'
+  have far : (r : ℝ) - 7 ≤ 2 * (Groups.gap u u' : ℝ) := by
+    have : (r : ℤ) - 7 ≤ 2 * (Groups.gap u u' : ℤ) := by
+      have := le_trans (neg_le_abs _) time
+      omega
+    exact_mod_cast this
+  have large : ∀ n : ℕ, (Groups.gap u u' : ℝ) ≤ 2 * Real.sqrt n → N₀ < n := by
+    intro n hn
+    by_contra c
+    have : Real.sqrt n ≤ Real.sqrt N₀ := Real.sqrt_le_sqrt (Nat.cast_le.2 (not_lt.1 c))
+    linarith
+  rcases le_total (Real.sqrt (Groups.plaqs a u')) (Real.sqrt (Groups.plaqs a u)) with m | m
+  · have g : (Groups.gap u u' : ℝ) ≤ 2 * Real.sqrt (Groups.plaqs a u) := by linarith
+    have := hc.disc_right (large _ g) (by omega) g
     omega
+  · have g : (Groups.gap u u' : ℝ) ≤ 2 * Real.sqrt (Groups.plaqs a u') := by linarith
+    have g' : (Groups.gap u' u : ℝ) ≤ 2 * Real.sqrt (Groups.plaqs a u') := by
+      rwa [Groups.gap_comm]
+    rcases lt_or_ge (tm s u') j with t | t
+    · have := hc.disc_left (large _ g') t g'
+      omega
+    · have := hc.disc_right (large _ g') t g'
+      omega
 
 /-! ## Linking in the glued field -/
 
@@ -192,64 +222,16 @@ theorem cell_right {w : Set (Piece 2)} (hw : w ∈ rwalls s j b) {u : Cell 2}
   have := side p hp
   omega
 
-theorem rest_agree_left {x : Cell 2} (hx : tm s x ≤ j + r - 1) :
-    rest (glue s j a b) x = rest a x := by
+theorem rest_lt {x : Cell 2} (hx : tm s x < j) : rest (glue s j a b) x = rest a x := by
   rw [h.rest_glue]
-  unfold glue
-  split_ifs with c
-  · rfl
-  have room := h.room
-  have P : Facts 2 := facts_of_two_le le_rfl
-  have eq : ∀ d : Cell 2 → Col, ∑ w ∈ finWalls d, part w d x = 0 → rest d x = d x := by
-    intro d z
-    change d x - ∑ w ∈ finWalls d, part w d x = d x
-    rw [z, sub_zero]
-  have split : ∀ d : Cell 2 → Col, ∑ w ∈ finWalls d, part w d x =
-      ∑ w ∈ lwalls s j d, part w d x + ∑ w ∈ rwalls s j d, part w d x := fun d ↦
-    (sum_filter_add_sum_filter_not _ _ _).symm
-  have za : ∑ w ∈ finWalls a, part w a x = 0 := by
-    rw [split, sum_eq_zero fun w hw ↦ (h.left_data hw).2.2 x (by omega), zero_add]
-    refine sum_eq_zero fun w hw ↦ ?_
-    obtain ⟨w1, fin, side⟩ := h.mem_rwalls_data h.config_left h.left h.clear_left hw
-    exact part_zero_right h.config_left w1 fin side hx
-  have zb : ∑ w ∈ finWalls b, part w b x = 0 := by
-    rw [split, sum_eq_zero fun w hw ↦ (h.right_data hw).2.2 x hx, add_zero]
-    refine sum_eq_zero fun w hw ↦ ?_
-    obtain ⟨w1, fin, side⟩ := h.mem_lwalls_data h.config_right h.right h.clear_right hw
-    exact part_zero_left h.config_right w1 fin side (by omega)
-  rw [eq a za, eq b zb]
-  exact (h.agree x (by omega) (by omega)).symm
+  exact if_pos hx
 
-theorem rest_agree_right {x : Cell 2} (hx : j - r + 1 ≤ tm s x) :
-    rest (glue s j a b) x = rest b x := by
+theorem rest_ge {x : Cell 2} (hx : j ≤ tm s x) : rest (glue s j a b) x = rest b x := by
   rw [h.rest_glue]
-  unfold glue
-  split_ifs with c
-  swap
-  · rfl
-  have room := h.room
-  have eq : ∀ d : Cell 2 → Col, ∑ w ∈ finWalls d, part w d x = 0 → rest d x = d x := by
-    intro d z
-    change d x - ∑ w ∈ finWalls d, part w d x = d x
-    rw [z, sub_zero]
-  have split : ∀ d : Cell 2 → Col, ∑ w ∈ finWalls d, part w d x =
-      ∑ w ∈ lwalls s j d, part w d x + ∑ w ∈ rwalls s j d, part w d x := fun d ↦
-    (sum_filter_add_sum_filter_not _ _ _).symm
-  have za : ∑ w ∈ finWalls a, part w a x = 0 := by
-    rw [split, sum_eq_zero fun w hw ↦ (h.left_data hw).2.2 x hx, zero_add]
-    refine sum_eq_zero fun w hw ↦ ?_
-    obtain ⟨w1, fin, side⟩ := h.mem_rwalls_data h.config_left h.left h.clear_left hw
-    exact part_zero_right h.config_left w1 fin side (by omega)
-  have zb : ∑ w ∈ finWalls b, part w b x = 0 := by
-    rw [split, sum_eq_zero fun w hw ↦ (h.right_data hw).2.2 x (by omega), add_zero]
-    refine sum_eq_zero fun w hw ↦ ?_
-    obtain ⟨w1, fin, side⟩ := h.mem_lwalls_data h.config_right h.right h.clear_right hw
-    exact part_zero_left h.config_right w1 fin side hx
-  rw [eq a za, eq b zb]
-  exact h.agree x (by omega) (by omega)
+  exact if_neg (by omega)
 
 /-- **The glued field has one group.** -/
-theorem oneGroup (big : 4 * Real.sqrt N₀ + 2 < r) (ga : OneGroup a) (gb : OneGroup b) :
+theorem oneGroup (big : 4 * Real.sqrt N₀ + 10 < r) (ga : OneGroup a) (gb : OneGroup b) :
     OneGroup (glue s j a b) := by
   have P : Facts 2 := facts_of_two_le le_rfl
   have room := h.room
@@ -304,30 +286,30 @@ theorem oneGroup (big : 4 * Real.sqrt N₀ + 2 < r) (ga : OneGroup a) (gb : OneG
         have cu' := h.cell_left hw hu'
         have yC := famL w hw
         have Nu' : Groups.load Groups.plaqs C u' = Groups.plaqs a u' := by
-          rw [loadC, h.toJunction.plaqs_left (by omega)]
+          rw [loadC, h.toJunction.plaqs_lt (by omega)]
         rw [mem_insert] at hx
         rcases hx with ex | ex
         · -- the link to the base
           rw [ex] at hu
-          have lt : tm s u < j := by
+          have lt : tm s u < j - 5 := by
             by_contra c
             have close' : dist u' u ≤ Groups.root 2 (Groups.plaqs a u') +
                 Groups.root 2 (Groups.plaqs a u) := by
               rw [dist_comm, add_comm]
               exact close
-            exact no_cross h.clear_left room big (by omega) (not_lt.1 c) (by omega) close'
+            exact no_cross_left h.clear_left room big cu' (by omega) close'
           have same : Groups.plaqs (rest (glue s j a b)) u = Groups.plaqs (rest a) u := by
-            refine plaqs_congr fun p hp x hx ↦ h.rest_agree_left ?_
+            refine plaqs_congr fun p hp x hx ↦ h.rest_lt ?_
             have := ptime_near (s := s) hp
             have := tm_cellsOf (s := s) hx
             omega
           refine .single ⟨base, yC, u, u', same.symm ▸ hu, hu', ?_⟩
-          rw [Nu', loadC, h.toJunction.plaqs_left lt]
+          rw [Nu', loadC, h.toJunction.plaqs_lt (by omega)]
           exact close
         · rcases members a x ex with ⟨v, hv, ev⟩ | ⟨v, hv, ev⟩
           · have cu := h.cell_left hv (u := u) (ev.symm ▸ hu)
             refine (ih v hv ev).tail ⟨ev ▸ famL v hv, yC, u, u', hu, hu', ?_⟩
-            rw [Nu', loadC, h.toJunction.plaqs_left (by omega)]
+            rw [Nu', loadC, h.toJunction.plaqs_lt (by omega)]
             exact close
           · -- no link from a wall on the other side
             exfalso
@@ -344,7 +326,7 @@ theorem oneGroup (big : 4 * Real.sqrt N₀ + 2 < r) (ga : OneGroup a) (gb : OneG
                 Groups.root 2 (Groups.plaqs a u) := by
               rw [dist_comm, add_comm]
               exact close
-            exact no_cross h.clear_left room big (by omega) (by omega) (by omega) close'
+            exact no_cross_left h.clear_left room big cu' (by omega) close'
     exact key _ (ga _ mem) w hw rfl
   · -- a wall of the second field
     have mem : single b w ∈ family b :=
@@ -372,20 +354,24 @@ theorem oneGroup (big : 4 * Real.sqrt N₀ + 2 < r) (ga : OneGroup a) (gb : OneG
         have cu' := h.cell_right hw hu'
         have yC := famR w hw
         have Nu' : Groups.load Groups.plaqs C u' = Groups.plaqs b u' := by
-          rw [loadC, h.toJunction.plaqs_right (by omega)]
+          rw [loadC, h.toJunction.plaqs_gt (by omega)]
         rw [mem_insert] at hx
         rcases hx with ex | ex
         · rw [ex] at hu
-          have le : j ≤ tm s u := by
+          have le : j + 5 < tm s u := by
             by_contra c
-            exact no_cross h.clear_right room big (not_le.1 c) (by omega) (by omega) close
+            have close' : dist u' u ≤ Groups.root 2 (Groups.plaqs b u') +
+                Groups.root 2 (Groups.plaqs b u) := by
+              rw [dist_comm, add_comm]
+              exact close
+            exact no_cross_right h.clear_right room big cu' (by omega) close'
           have same : Groups.plaqs (rest (glue s j a b)) u = Groups.plaqs (rest b) u := by
-            refine plaqs_congr fun p hp x hx ↦ h.rest_agree_right ?_
+            refine plaqs_congr fun p hp x hx ↦ h.rest_ge ?_
             have := ptime_near (s := s) hp
             have := tm_cellsOf (s := s) hx
             omega
           refine .single ⟨base, yC, u, u', same.symm ▸ hu, hu', ?_⟩
-          rw [Nu', loadC, h.toJunction.plaqs_right le]
+          rw [Nu', loadC, h.toJunction.plaqs_gt (by omega)]
           exact close
         · rcases members b x ex with ⟨v, hv, ev⟩ | ⟨v, hv, ev⟩
           · exfalso
@@ -398,10 +384,14 @@ theorem oneGroup (big : 4 * Real.sqrt N₀ + 2 < r) (ga : OneGroup a) (gb : OneG
               obtain ⟨p, hp, t1, t2⟩ := tm_of_near (s := s) this
               have := side p hp
               omega
-            exact no_cross h.clear_right room big (by omega) (by omega) (by omega) close
+            have close' : dist u' u ≤ Groups.root 2 (Groups.plaqs b u') +
+                Groups.root 2 (Groups.plaqs b u) := by
+              rw [dist_comm, add_comm]
+              exact close
+            exact no_cross_right h.clear_right room big cu' (by omega) close'
           · have cu := h.cell_right hv (u := u) (ev.symm ▸ hu)
             refine (ih v hv ev).tail ⟨ev ▸ famR v hv, yC, u, u', hu, hu', ?_⟩
-            rw [Nu', loadC, h.toJunction.plaqs_right (by omega)]
+            rw [Nu', loadC, h.toJunction.plaqs_gt (by omega)]
             exact close
     exact key _ (gb _ mem) w hw rfl
 

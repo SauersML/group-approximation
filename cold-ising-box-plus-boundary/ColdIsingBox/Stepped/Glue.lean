@@ -201,14 +201,40 @@ theorem Clear.disc_right {D : Finset (Finset (Cell 2))} (h : Clear r N₀ s a D 
   · obtain ⟨v, e, le⟩ := exists_mid (s := s) u w (m := j + r) (Or.inr (by omega))
     exact h.quiet u v hu (abs_le.2 (by omega)) (le_trans (Nat.cast_le.2 le) g)
 
+/-! ## The load of a straight stretch -/
+
+theorem straight_plaqs_le (h : NearPath s σ a) {u : Cell 2}
+    (z : ∀ t, tm s u - 3 ≤ t → t ≤ tm s u + 2 → texc s a t = 0) : Groups.plaqs a u ≤ 27 := by
+  rw [plaqs_eq_sum h]
+  have one : ∀ p ∈ badAround a u, platesOver a p ≤ 1 := by
+    intro p hp
+    rw [mem_badAround] at hp
+    have t := ptime_near (s := s) hp.2
+    have le := sum_le_texc h (ptime s p) (T := {p}) fun q hq ↦ by
+      rw [mem_singleton.1 hq]
+      exact ⟨hp.1, rfl⟩
+    rw [sum_singleton, z _ t.1 t.2] at le
+    cases p with
+    | cell x =>
+      have := two_le_pexc_cell h hp.1
+      omega
+    | face x i =>
+      rw [pexc_face] at le
+      omega
+  refine (sum_le_sum one).trans ?_
+  rw [sum_const, smul_eq_mul, mul_one]
+  exact (card_filter_le _ _).trans (card_around u)
+
 /-! ## The junction -/
 
-/-- Two fields which can be glued at the time `j`. -/
+/-- Two fields which can be glued at the time `j`: they agree at the cells of the time `j`, and
+both are clear there. -/
 structure Junction (r N₀ : ℕ) (s j : ℤ) (σ τ : ℤ → ℤ) (a b : Cell 2 → Col) : Prop where
-  room : 3 ≤ r
+  room : 7 ≤ r
+  load : 27 ≤ N₀
   left : NearPath s σ a
   right : NearPath s τ b
-  agree : ∀ x, j - r ≤ tm s x → tm s x ≤ j + r → a x = b x
+  agree : ∀ x, tm s x = j → a x = b x
   clear_left : Clear r N₀ s a ∅ j
   clear_right : Clear r N₀ s b ∅ j
 
@@ -217,17 +243,15 @@ namespace Junction
 variable (h : Junction r N₀ s j σ τ a b)
 include h
 
-theorem glue_left {x : Cell 2} (hx : tm s x ≤ j + r) : glue s j a b x = a x := by
+theorem glue_left {x : Cell 2} (hx : tm s x ≤ j) : glue s j a b x = a x := by
   unfold glue
   split_ifs with c
   · rfl
-  · exact (h.agree x (by omega) hx).symm
+  · exact (h.agree x (by omega)).symm
 
-theorem glue_right {x : Cell 2} (hx : j - r ≤ tm s x) : glue s j a b x = b x := by
+theorem glue_right {x : Cell 2} (hx : j ≤ tm s x) : glue s j a b x = b x := by
   unfold glue
-  split_ifs with c
-  · exact h.agree x hx (by omega)
-  · rfl
+  rw [if_neg (by omega)]
 
 theorem near : NearPath s (fun t ↦ if t < j then σ t else τ t) (glue s j a b) := by
   constructor
@@ -252,23 +276,32 @@ theorem near : NearPath s (fun t ↦ if t < j then σ t else τ t) (glue s j a b
       rw [e τ (by rw [if_neg c]), ← q]
       exact if_neg c
 
+theorem texc_lt {t : ℤ} (ht : t < j) : texc s (glue s j a b) t = texc s a t :=
+  texc_congr fun _ _ hx ↦ h.glue_left (by omega)
+
+theorem texc_ge {t : ℤ} (ht : j ≤ t) : texc s (glue s j a b) t = texc s b t :=
+  texc_congr fun _ hx _ ↦ h.glue_right (by omega)
+
 theorem texc_left {t : ℤ} (ht : t < j + r) : texc s (glue s j a b) t = texc s a t := by
   rcases lt_or_ge t j with c | c
+  · exact h.texc_lt c
   · have := h.room
-    exact texc_congr fun x _ hx ↦ h.glue_left (by omega)
-  · rw [texc_congr (b := b) fun x hx _ ↦ h.glue_right (by omega)]
-    exact texc_congr fun x hx hx' ↦ (h.agree x (by omega) (by omega)).symm
+    rw [h.texc_ge c, h.clear_right.straight t (by omega) ht,
+      h.clear_left.straight t (by omega) ht]
 
-theorem texc_right {t : ℤ} (ht : j - r ≤ t) : texc s (glue s j a b) t = texc s b t :=
-  texc_congr fun x hx _ ↦ h.glue_right (by omega)
+theorem texc_right {t : ℤ} (ht : j - r ≤ t) : texc s (glue s j a b) t = texc s b t := by
+  rcases lt_or_ge t j with c | c
+  · have := h.room
+    rw [h.texc_lt c, h.clear_right.straight t ht (by omega),
+      h.clear_left.straight t ht (by omega)]
+  · exact h.texc_ge c
 
-theorem plaqs_left {u : Cell 2} (hu : tm s u < j) :
+theorem plaqs_lt {u : Cell 2} (hu : tm s u ≤ j - 4) :
     Groups.plaqs (glue s j a b) u = Groups.plaqs a u := by
   have c : ∀ p : Piece 2, u ∈ Walls.near {p} → ∀ x ∈ cellsOf p, glue s j a b x = a x := by
     intro p hp x hx
     have := ptime_near (s := s) hp
     have := tm_cellsOf (s := s) hx
-    have := h.room
     exact h.glue_left (by omega)
   have set : badAround (glue s j a b) u = badAround a u := by
     ext p
@@ -277,13 +310,12 @@ theorem plaqs_left {u : Cell 2} (hu : tm s u < j) :
   rw [plaqs_eq_sum h.near, plaqs_eq_sum h.left, set]
   exact sum_congr rfl fun p hp ↦ plates_congr (c p (mem_badAround.1 hp).2)
 
-theorem plaqs_right {u : Cell 2} (hu : j ≤ tm s u) :
+theorem plaqs_gt {u : Cell 2} (hu : j + 4 ≤ tm s u) :
     Groups.plaqs (glue s j a b) u = Groups.plaqs b u := by
   have c : ∀ p : Piece 2, u ∈ Walls.near {p} → ∀ x ∈ cellsOf p, glue s j a b x = b x := by
     intro p hp x hx
     have := ptime_near (s := s) hp
     have := tm_cellsOf (s := s) hx
-    have := h.room
     exact h.glue_right (by omega)
   have set : badAround (glue s j a b) u = badAround b u := by
     ext p
@@ -291,6 +323,19 @@ theorem plaqs_right {u : Cell 2} (hu : j ≤ tm s u) :
     exact and_congr_left fun hp ↦ bad_congr (c p hp)
   rw [plaqs_eq_sum h.near, plaqs_eq_sum h.right, set]
   exact sum_congr rfl fun p hp ↦ plates_congr (c p (mem_badAround.1 hp).2)
+
+/-- Near the junction the loads are small. -/
+theorem small {u : Cell 2} (l : j - 3 ≤ tm s u) (r' : tm s u ≤ j + 3) :
+    Groups.plaqs a u ≤ N₀ ∧ Groups.plaqs b u ≤ N₀ ∧ Groups.plaqs (glue s j a b) u ≤ N₀ := by
+  have room := h.room
+  have n := h.load
+  refine ⟨(straight_plaqs_le h.left fun t t1 t2 ↦ ?_).trans n,
+    (straight_plaqs_le h.right fun t t1 t2 ↦ ?_).trans n,
+    (straight_plaqs_le h.near fun t t1 t2 ↦ ?_).trans n⟩
+  · exact h.clear_left.straight t (by omega) (by omega)
+  · exact h.clear_right.straight t (by omega) (by omega)
+  · rw [h.texc_left (by omega)]
+    exact h.clear_left.straight t (by omega) (by omega)
 
 /-- The times up to `j` are clear for the glued field if they are for the first one. -/
 theorem clear_iff_left {D : Finset (Finset (Cell 2))} {k : ℤ} (hk : k ≤ j) :
@@ -309,17 +354,25 @@ theorem clear_iff_left {D : Finset (Finset (Cell 2))} {k : ℤ} (hk : k ≤ j) :
   · intro c
     refine ⟨fun t h1 h2 ↦ straight t h2 ▸ c.straight t h1 h2, fun u w hu hw g ↦ ?_, c.apart⟩
     rcases lt_or_ge (tm s u) j with t | t
-    · rw [← h.plaqs_left t] at hu g
+    · have t' : tm s u ≤ j - 4 := by
+        by_contra n
+        have := (h.small (u := u) (by omega) (by omega)).1
+        omega
+      rw [← h.plaqs_lt t'] at hu g
       exact c.quiet u w hu hw g
     · exact far a h.clear_left u w hu t hw g
   · intro c
     refine ⟨fun t h1 h2 ↦ (straight t h2).trans (c.straight t h1 h2), fun u w hu hw g ↦ ?_,
       c.apart⟩
-    rcases lt_or_ge (tm s u) j with t | t
-    · rw [h.plaqs_left t] at hu g
+    have out : tm s u ≤ j - 4 ∨ j + 4 ≤ tm s u := by
+      by_contra n
+      have := (h.small (u := u) (by omega) (by omega)).2.2
+      omega
+    rcases out with t | t
+    · rw [h.plaqs_lt t] at hu g
       exact c.quiet u w hu hw g
-    · rw [h.plaqs_right t] at hu g
-      exact far b h.clear_right u w hu t hw g
+    · rw [h.plaqs_gt t] at hu g
+      exact far b h.clear_right u w hu (by omega) hw g
 
 /-- The times from `j` on are clear for the glued field if they are for the second one. -/
 theorem clear_iff_right {D : Finset (Finset (Cell 2))} {k : ℤ} (hk : j ≤ k) :
@@ -338,15 +391,23 @@ theorem clear_iff_right {D : Finset (Finset (Cell 2))} {k : ℤ} (hk : j ≤ k) 
     refine ⟨fun t h1 h2 ↦ straight t h1 ▸ c.straight t h1 h2, fun u w hu hw g ↦ ?_, c.apart⟩
     rcases lt_or_ge (tm s u) j with t | t
     · exact far b h.clear_right u w hu t hw g
-    · rw [← h.plaqs_right t] at hu g
+    · have t' : j + 4 ≤ tm s u := by
+        by_contra n
+        have := (h.small (u := u) (by omega) (by omega)).2.1
+        omega
+      rw [← h.plaqs_gt t'] at hu g
       exact c.quiet u w hu hw g
   · intro c
     refine ⟨fun t h1 h2 ↦ (straight t h1).trans (c.straight t h1 h2), fun u w hu hw g ↦ ?_,
       c.apart⟩
-    rcases lt_or_ge (tm s u) j with t | t
-    · rw [h.plaqs_left t] at hu g
-      exact far a h.clear_left u w hu t hw g
-    · rw [h.plaqs_right t] at hu g
+    have out : tm s u ≤ j - 4 ∨ j + 4 ≤ tm s u := by
+      by_contra n
+      have := (h.small (u := u) (by omega) (by omega)).2.2
+      omega
+    rcases out with t | t
+    · rw [h.plaqs_lt t] at hu g
+      exact far a h.clear_left u w hu (by omega) hw g
+    · rw [h.plaqs_gt t] at hu g
       exact c.quiet u w hu hw g
 
 /-- The glued field is clear at the junction. -/
