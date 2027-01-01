@@ -224,3 +224,16 @@ of the written proof. No theorem may be assumed instead.
 2. The two points added at 0 and r: from the nearest points, by fences; no second linear bound.
 3. `formalization.yaml`, the statement in the form of `Challenge`, and a current comparator file
    (the present one names a theorem which is not declared).
+
+### Added 12-31 (`Ch2/Prop71*.lean`): Proposition 7.1 and Corollary 7.2
+
+Written, CI repair in progress (check the latest run before relying on it). The route differs from
+the paper and needs no conditioned linear bound and no planarity: a covariance estimate against
+centred "highway" indicators redrawn in a thin corridor.
+
+* `Prop71Junction.lean` short junctions, `Prop71Chain.lean` long chains are rare,
+  `Prop71Cut.lean` routes which use a highway (`Site.through`), `Prop71Var.lean` redrawing and
+  orthogonality, `Prop71Site.lean` highway and good events, `Prop71Path.lean` cutting a route and
+  walks through rare squares, `Prop71Local.lean` bad places are rare.
+* `Prop71.lean`: `P71.exists_qdev_lower` (**Proposition 7.1**: `c n^(1/20) <= q(n)`, with the same
+  `mu` as `q(n)/n -> 0` and the ratio bound), `P71.exists_many_records` (**Corollary 7.2**).
