@@ -27,7 +27,7 @@ For each `T` let a start be given such that `|𝔥_T(X,0)| <= A(1+|X|)` for all 
 
 * `finite-range-exclusion-has-the-kpz-limit`: the comparison without error term, order for a small perturbation, and the analytic step.
 * `reversible-moves-keep-the-limit-from-every-start`: corner starts on an interval, their exact growth, and the enclosure of a start. Both rest on A. Aggarwal, I. Corwin and M. Hegde, arXiv:2412.18117, Theorem 2.10.
-* The order of heights up to a logarithm. If 1 is an allowed jump, this is Lemma 7.9 of D. Dauvergne and L. Zhang, arXiv:2412.13032v3 (stated for `p(1) > 1/2`; a change of the unit of time covers `p(1) > 0`). For all other laws it is `long-jumps-keep-the-height-order-up-to-a-logarithm`.
+* The order of heights up to a logarithm. If 1 is an allowed jump, this is Lemma 7.9 of D. Dauvergne and L. Zhang, arXiv:2412.13032v3 (stated for `p(1) > 1/2`; their proof uses this only once, as a lower bound on a rate, so it holds for `p(1) > 0` with other constants. A change of the unit of time would not do it: it does not change `p(1)` relative to the drift). For all other laws it is `long-jumps-keep-the-height-order-up-to-a-logarithm`.
 
 ## What others have
 
