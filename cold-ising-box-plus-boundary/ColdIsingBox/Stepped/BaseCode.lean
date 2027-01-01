@@ -28,7 +28,7 @@ open Walls Walls.Compose Finset
 variable {s : ℤ} {r N₀ : ℕ} {B : Block r N₀ s} {c₁ c₂ K R : ℤ}
 
 /-- The neighbours of a plaquette. -/
-noncomputable def nbP (p : Plaq 2) : Finset (Plaq 2) := (around p).filter (Adjacent p)
+noncomputable def nbP (p : Plaq 2) : Finset (Plaq 2) := (Walls.around p).filter (Adjacent p)
 
 theorem mem_nbP {p q : Plaq 2} : q ∈ nbP p ↔ Adjacent p q := by
   unfold nbP
@@ -36,7 +36,7 @@ theorem mem_nbP {p q : Plaq 2} : q ∈ nbP p ↔ Adjacent p q := by
   exact ⟨fun h ↦ h.2, fun h ↦ ⟨Walls.mem_around h, h⟩⟩
 
 theorem card_nbP (p : Plaq 2) : (nbP p).card ≤ 24 :=
-  (card_filter_le _ _).trans (card_around_le p)
+  (card_filter_le _ _).trans (Walls.card_around_le p)
 
 theorem nbP_symm (p q : Plaq 2) (h : q ∈ nbP p) : p ∈ nbP q :=
   mem_nbP.2 (adjacent_symm (mem_nbP.1 h))
@@ -130,7 +130,7 @@ theorem card_slabP_le (s c₁ c₂ : ℤ) (n : ℕ) : (slabP s c₁ c₂ n).card
 /-- The code of the base: the plaquettes of its core from eight steps before the start to eight
 steps after the end. -/
 def InCode (B : Block r N₀ s) (p : Plaq 2) : Prop :=
-  p ∈ core (rest B.b) ∧ -8 ≤ ptime s p.under ∧ ptime s p.under < B.n + 8
+  p ∈ Walls.core (rest B.b) ∧ -8 ≤ ptime s p.under ∧ ptime s p.under < B.n + 8
 
 /-- The plaquettes which can be in the code. -/
 noncomputable def codeBound (B : Block r N₀ s) : Finset (Plaq 2) :=
@@ -270,7 +270,7 @@ theorem codeP_anchored (h : B.Normal) (F : Frame B c₁ c₂ K R) :
   have int : IsInterface (rest B.b) := ((isInterface_iff le_rfl P ha fw).1 B.good.interface).1
   have mem := fun p ↦ mem_codeP (p := p) h F
   -- a plaquette near the end of the window is in the slab
-  have slab : ∀ p ∈ core (rest B.b),
+  have slab : ∀ p ∈ Walls.core (rest B.b),
       (-8 ≤ ptime s p.under ∧ ptime s p.under ≤ -6) ∨
         (B.n + 5 ≤ ptime s p.under ∧ ptime s p.under ≤ B.n + 7) → p ∈ slabP s c₁ c₂ B.n := by
     rintro p ⟨ps, ov⟩ t
@@ -362,7 +362,7 @@ theorem codeP_anchored (h : B.Normal) (F : Frame B c₁ c₂ K R) :
     | tail _ l ih => exact ⟨.head ⟨nbP_symm _ _ l.1, ih.2⟩ ih.1, l.2⟩
   obtain ⟨χ, hχ⟩ : ∃ χ : Plaq 2 → ZMod 2, ∀ q, χ q =
       if Relation.ReflTransGen (Inside nbP (codeP B)) p₀ q then 1 else 0 := ⟨_, fun _ ↦ rfl⟩
-  have step : ∀ a ∈ core (rest B.b), ∀ b ∈ core (rest B.b), Adjacent a b →
+  have step : ∀ a ∈ Walls.core (rest B.b), ∀ b ∈ Walls.core (rest B.b), Adjacent a b →
       Relation.ReflTransGen (Inside nbP (codeP B)) p₀ a →
         Relation.ReflTransGen (Inside nbP (codeP B)) p₀ b := by
     intro a ac b bc adj path
@@ -376,7 +376,7 @@ theorem codeP_anchored (h : B.Normal) (F : Frame B c₁ c₂ K R) :
       fun q ↦ bm ((mem b).2 ⟨bc, q⟩)
     have := a'.2
     exact no ⟨a, slab a ac (by omega), am, back⟩
-  have same : ∀ a ∈ core (rest B.b), ∀ b ∈ core (rest B.b), Adjacent a b → χ a = χ b := by
+  have same : ∀ a ∈ Walls.core (rest B.b), ∀ b ∈ Walls.core (rest B.b), Adjacent a b → χ a = χ b := by
     intro a ac b bc adj
     rw [hχ, hχ]
     exact if_congr ⟨step a ac b bc adj, step b bc a ac (adjacent_symm adj)⟩ rfl rfl
@@ -386,7 +386,7 @@ theorem codeP_anchored (h : B.Normal) (F : Frame B c₁ c₂ K R) :
     simp only [tm, Matrix.cons_val_zero, Matrix.cons_val_one]
     omega
   have far : Piece.face ![m, c₁ - 1] 1 ∈ bad (rest B.b) := tl m (by omega)
-  have farc : Plaq.ver ![m, c₁ - 1] 1 0 ∈ core (rest B.b) := by
+  have farc : Plaq.ver ![m, c₁ - 1] 1 0 ∈ Walls.core (rest B.b) := by
     obtain ⟨n1, n2⟩ := P.near_face far
     refine ⟨?_, far⟩
     change rest B.b ![m, c₁ - 1] 0 ≠ rest B.b (![m, c₁ - 1] + dir 1) 0
@@ -398,7 +398,7 @@ theorem codeP_anchored (h : B.Normal) (F : Frame B c₁ c₂ K R) :
     simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
     have a : ¬c₁ ≤ c₁ - 1 := by omega
     simp [a, flat]
-  have p₀c : p₀ ∈ core (rest B.b) := ((mem p₀).1 hp₀).1
+  have p₀c : p₀ ∈ Walls.core (rest B.b) := ((mem p₀).1 hp₀).1
   have wall := isWall_rest h far
   have eq := core_connected' wall col int same p₀ p₀c _ farc
   rw [hχ, hχ, if_pos Relation.ReflTransGen.refl] at eq
