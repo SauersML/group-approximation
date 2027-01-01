@@ -248,3 +248,13 @@ centred "highway" indicators redrawn in a thin corridor.
   walks through rare squares, `Prop71Local.lean` bad places are rare.
 * `Prop71.lean`: `P71.exists_qdev_lower` (**Proposition 7.1**: `c n^(1/20) <= q(n)`, with the same
   `mu` as `q(n)/n -> 0` and the ratio bound), `P71.exists_many_records` (**Corollary 7.2**).
+
+### Added points (`AddedPoints.lean`, check CI for status)
+
+`Added.exists_added_bound`: adding the points `0` and `r` changes the length of a shortest route by
+a bounded amount in `L^2`, uniformly in `r` (two fences of Lemma 4.1, no second linear bound, no
+general position after adding points). `Added.lengthOrder_added`: `LengthBounds` for the nearest
+points gives `LengthOrder` with the two points added. `Added.measurable_added`: measurability.
+Still open for the added points: `WanderingOrder`. The added points change only the inside of the
+two fences (`Added.middle`, `Added.splice`), but the wandering estimate of chapters 3-4 has to be
+uniform over routes between points of the two fences to transfer.
