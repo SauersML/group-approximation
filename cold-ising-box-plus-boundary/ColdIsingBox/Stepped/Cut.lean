@@ -130,7 +130,6 @@ theorem front_cutL (big : 4 * Real.sqrt N₀ + 10 < r) :
   have K := J.joint h.tail f.tail
   refine ⟨_, ⟨J.near, J.tail h.tail f.tail, K.isInterface h.interface f.interface,
     K.oneGroup big h.group f.group, fun t ↦ by
-      dsimp only
       split_ifs
       exacts [h.even t, f.even t]⟩, J.clear_junction, h.at_time.1, fun x hx ↦ ?_⟩
   unfold cutL
@@ -144,7 +143,6 @@ theorem front_cutR (big : 4 * Real.sqrt N₀ + 10 < r) :
   have K := J.joint f.tail h.tail
   refine ⟨_, ⟨J.near, J.tail f.tail h.tail, K.isInterface f.interface h.interface,
     K.oneGroup big f.group h.group, fun t ↦ by
-      dsimp only
       split_ifs
       exacts [f.even t, h.even t]⟩, J.clear_junction, h.at_time.1, fun x hx ↦ ?_⟩
   unfold cutR

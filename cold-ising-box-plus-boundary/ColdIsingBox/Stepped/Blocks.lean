@@ -107,7 +107,6 @@ theorem front_attach (room : 7 ≤ r) (load : 27 ≤ N₀) (big : 4 * Real.sqrt 
   rw [e1, e2, add_comm, add_comm B.v] at atn
   refine ⟨_, ⟨J.near, J.tail h.tail Bg.tail, K.isInterface h.interface Bg.interface,
     K.oneGroup big h.group Bg.group, fun t ↦ by
-      dsimp only
       split_ifs
       exacts [h.even t, Bg.even t]⟩, (J.clear_iff_right le).2 cl, ?_⟩
   refine ⟨atn.1, fun x hx ↦ ?_⟩

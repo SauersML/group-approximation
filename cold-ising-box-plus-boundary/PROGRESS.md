@@ -320,3 +320,5 @@ decorations (which block each `R` belongs to).  Then L10, L11, L13, L14, L16, L1
 Added after that: `Stepped/Extract.lean` (`exists_block`: the block between two clear times of a
 field, the other direction of `attach`) and `Stepped/Split.lean` (decorations split at clear
 times: `side_of_linked`, `before`, `after`).
+All of the above is GREEN in library mode: commit ac95355d85, run 53105442896.
+CI runs of this branch queue for 10-25 minutes; push small batches.
