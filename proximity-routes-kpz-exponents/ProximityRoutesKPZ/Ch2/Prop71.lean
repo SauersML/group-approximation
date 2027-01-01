@@ -1584,7 +1584,8 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
         linarith
       refine count_good (n := N) (c := c') (B := Bk) (X := X) (r := r) (μ := μ) (L := T a)
         (a := 2 * Dr r + δ * r) (ε := ε) (δ := 2 * δ') (M := M) hμ (by linarith) r0
-        (fun k hk => (cn k hk).le) hre hL (Finset.filter_subset _ _) BkN hsum (by positivity)
+        (fun k hk => (cn k hk).le) hre hL (Finset.filter_subset _ _) BkN hsum
+        (add_nonneg (mul_nonneg zero_le_two D00.le) (mul_nonneg δ0.le r0.le))
         ε0.le (by positivity) ?_ ?_
       · have e : (2 * Dr r + δ * r) / r = 2 * Dr r / r + δ := by
           rw [add_div, mul_div_cancel_right₀ _ r0.ne']
