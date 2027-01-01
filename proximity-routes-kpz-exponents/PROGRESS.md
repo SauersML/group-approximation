@@ -174,24 +174,27 @@ No independent blocks are used. Suppose `P(cost(0, L) <= L + A/8) <= p`.
 
 ### Added 12-31, eighth session (`Ch2/`): Proposition 3.3 without conditions, and §4
 
-`VarUpper.lean` and `Prop33.lean` are green on CI (run 53049619341, commit 129d9ee4d6).
-For `Shape.lean` check the CI result of the latest commit.
-Tips: `π` is `Real.pi` under `open Real`; a Poisson process on another space needs
-`Setting.congr` (VarUpper.lean).
+All green on CI (run 53063322638, commit 67b43d8778), no `sorry`.
 
 * `Lower.lean` `exists_lower_paths`: as `exists_lower`, keeping the cells of the shortest route.
 * `VarUpper.lean` `exists_var_upper`: `Var tau_L <= C (L/s) log(2L/s)^2 R(s)^2` for `L <= B s`,
-  `C` independent of `B`. No records needed.
+  `C` independent of `B`. No records needed. Also `qdev_congr`, `Setting.congr`.
 * `Prop33.lean` `exists_ratio`: **Proposition 3.3**, and `q(n)/n -> 0` for the same `mu`.
 * `Shape.lean` `exists_many_steps` (gives `mu`, the ratio bound, an exponential moment of `k`
-  steps), `exists_deviation` (**Lemma 4.1**), `exists_shape` (**Lemma 4.2**, item 1, for all
-  pairs of vertices). Item 2 (the cut map) is open.
+  steps), `exists_deviation` (**Lemma 4.1**), `exists_shape` (**Lemma 4.2**, item 1, all pairs of
+  vertices). Later lemmas should take `mu` and the ratio bound from `exists_many_steps`.
+* `ShapeCut.lean` `exists_shape_cut` (**Lemma 4.2**, item 2, all points of `M_N`, `N >= r/C1`,
+  error `r^(24/25)`); also `exists_near_segment`, `re_mem_of_ellipse`, `walk_of_route`.
+
+Tips: `π` is `Real.pi` under `open Real`. Keep large `set` numbers (`m + 600`) behind
+`clear_value`. A CI round takes 20 to 45 minutes.
 
 ### Next
 
-Lemma 4.2 item 2 (cut map `M_n`, `exists_connections`), Lemma 5.1, Cor 5.2, Lemmas 6.1, 6.2
-(chapter 2 §§5-6), then Proposition 7.1 and Cor 7.2 (7.1 needs only Lemma 4.2 item 1,
-Proposition 3.3, `exists_tube` and the linear bound for a conditioned disc).
+Lemma 5.1 (directions; uses `exists_shape`, `exists_shape_cut` at dyadic radii), Corollary 5.2,
+Lemmas 6.1, 6.2, then Proposition 7.1 and Corollary 7.2. Proposition 7.1 does not need §§5-6:
+it uses Lemma 4.2 item 1, Proposition 3.3, `exists_tube` and the linear bound for a conditioned
+disc. Nothing of these is written yet.
 
 ## Open
 
