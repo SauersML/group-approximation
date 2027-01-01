@@ -365,3 +365,13 @@ Atypical classes are added at the end by their probability (9.3).
   because `φ` keeps the class weights, and L2, L3, L4 hold for it since `FootLinked`, `n_R`,
   `Env` are kept by `φ`. So no reflection of bonds or clusters is needed: only of walls
   (`Stepped/CellSym.lean`). `Stepped/Transport.lean` is then used for translations only.
+* **L7, L8** (`Stepped/Excess.lean` to `Extract.lean`).  The excess is defined time by time,
+  `texc a t` (plaquettes over the bad pieces of time `t` minus their flat counts, minus 1), so
+  `exc B = ∑ texc` and additivity is free (`Cost.sum_plates_sub`).  There is one gluing
+  operation, `glue s j a b` (`a` before time `j`, `b` after).  The two fields need to agree only at
+  the time `j` (not on a window); both must be `Clear` there.  Constants: `7 ≤ r₀`, `27 ≤ N₀`,
+  `4√N₀ + 10 < r₀`, and `108 ≤ N₀` for the duration bound.  Cutting at a clear time is gluing with
+  a straight field, so no separate decomposition of walls is needed.  No common ground state:
+  straight tails give finitely many finite walls (`few_of_tail`).
+* **Blocks** (section 3): `Block r N₀ s` is (duration, end positions, field); decorations are to be
+  added as a separate component.  `attach` and `exists_block` are the two directions of L8.
