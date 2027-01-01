@@ -655,9 +655,10 @@ lemma measure_Wbad {α : Type*} [MeasurableSpace α] {μ : Measure α} (bad : �
         ((measure_many_bad bad p p1 R hind (walk (q, w)) hv (N / (400 * M ^ 2))).trans
           (le_of_eq ?_))
       · exact fun a ha => ha.2
-      rw [Nat.div_div_eq_div_mul, ← hJ, hp, ← ENNReal.ofReal_pow (pow_nonneg c0.le _), ← pow_mul,
-        ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_pow (by norm_num),
-        ENNReal.ofReal_ofNat]
+      rw [Nat.div_div_eq_div_mul, ← hJ, hp,
+        ENNReal.ofReal_mul (pow_nonneg (zero_le_two : (0 : ℝ) ≤ 2) N),
+        ENNReal.ofReal_pow (zero_le_two : (0 : ℝ) ≤ 2) N, ENNReal.ofReal_ofNat, pow_mul,
+        ENNReal.ofReal_pow (pow_nonneg c0.le J) (N / J)]
     refine (measure_biUnion_finset_le _ _).trans ((Finset.sum_le_sum each).trans ?_)
     rw [Finset.sum_const, Fintype.card_piFinset, Finset.prod_const, Finset.card_univ,
       Fintype.card_fin, card_box, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
