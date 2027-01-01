@@ -478,7 +478,7 @@ lemma dep_Gset (z : ℂ) {r : ℕ} (L : Large r) : Dep (closedBall z (20 * r)) (
   have Dp : Dr r ≤ pr r := (le_self_pow₀ (by linarith) (by norm_num)).trans pr4
   have p0 : (20000 : ℝ) ≤ pr r := by linarith
   have prr := L.psmall
-  have gpd : ∀ (s : ℝ), 0 ≤ s → ∀ (n : ℕ), ∀ k ∈ box n, dist (gp s z k) z ≤ 2 * (s * n) := by
+  have gpd : ∀ (s : ℝ), 0 ≤ s → ∀ (n : ℕ), ∀ k ∈ box n, dist (gp s z k) z ≤ 3 / 2 * (s * n) := by
     intro s s0 n k hk
     rw [box, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc] at hk
     have one : ∀ j : ℤ, -(n : ℤ) ≤ j → j ≤ n → |s * (j : ℝ)| ≤ s * n := by
@@ -490,11 +490,18 @@ lemma dep_Gset (z : ℂ) {r : ℕ} (L : Large r) : Dep (closedBall z (20 * r)) (
     have e : gp s z k - z = ⟨s * k.1, s * k.2⟩ := by
       rw [gp, add_sub_cancel_left]
     rw [dist_eq_norm, e]
-    refine (Complex.norm_le_abs_re_add_abs_im _).trans ?_
     have a := one k.1 hk.1.1 hk.1.2
     have b := one k.2 hk.2.1 hk.2.2
-    change |s * (k.1 : ℝ)| + |s * (k.2 : ℝ)| ≤ _
-    linarith
+    have n0 : 0 ≤ s * (n : ℝ) := mul_nonneg s0 (Nat.cast_nonneg _)
+    have a2 : (s * (k.1 : ℝ)) ^ 2 ≤ (s * n) ^ 2 := by
+      rw [← sq_abs]
+      exact pow_le_pow_left₀ (abs_nonneg _) a 2
+    have b2 : (s * (k.2 : ℝ)) ^ 2 ≤ (s * n) ^ 2 := by
+      rw [← sq_abs]
+      exact pow_le_pow_left₀ (abs_nonneg _) b 2
+    rw [Complex.norm_def, Real.sqrt_le_left (by positivity), Complex.normSq_apply]
+    change (s * (k.1 : ℝ)) * (s * (k.1 : ℝ)) + (s * (k.2 : ℝ)) * (s * (k.2 : ℝ)) ≤ _
+    nlinarith
   intro V W e
   have loc : ∀ A : Set ℂ, A ⊆ closedBall z (20 * r) → V.1 ∩ A = W.1 ∩ A := fun A hA =>
     dep_inter hA e
@@ -538,16 +545,15 @@ lemma dep_Gset (z : ℂ) {r : ℕ} (L : Large r) : Dep (closedBall z (20 * r)) (
     have key : ∀ V W : Law.Config, V.1 ∩ closedBall z (20 * r) = W.1 ∩ closedBall z (20 * r) →
         V ∈ Chain' z r → W ∈ Chain' z r := by
       rintro V W e ⟨y, a, hinj, hy, h0, ha, hai, had, hanti⟩
-      set m := mr r with hm
-      have hp : 3 * (r : ℝ) + 12 * Dr r * m + 6 * Dr r ≤ 20 * r := by
-        have e1 : pr r = 12 * Dr r * m + 30 * Dr r := by rw [hm]; unfold pr; ring
+      have hp : 3 * (r : ℝ) + 12 * Dr r * mr r + 6 * Dr r ≤ 20 * r := by
+        have e1 : pr r = 12 * Dr r * mr r + 30 * Dr r := by unfold pr; ring
         linarith
-      have step : ∀ i : Fin m, dist (y i.castSucc) (a i) ≤ 6 * Dr r := by
+      have step : ∀ i : Fin (mr r), dist (y i.castSucc) (a i) ≤ 6 * Dr r := by
         intro i
         rcases ha i with h | h
         · rw [h, dist_self]; linarith
         · exact h.2.le
-      have far : ∀ i : Fin (m + 1), dist (y i) z ≤ 3 * r + 12 * Dr r * i := by
+      have far : ∀ i : Fin (mr r + 1), dist (y i) z ≤ 3 * r + 12 * Dr r * i := by
         intro i
         induction i using Fin.induction with
         | zero => simpa [dist_comm] using h0
@@ -560,15 +566,15 @@ lemma dep_Gset (z : ℂ) {r : ℕ} (L : Large r) : Dep (closedBall z (20 * r)) (
           rw [Fin.val_succ]
           push_cast
           linarith
-      have inb : ∀ i : Fin (m + 1), dist (y i) z ≤ 20 * r := by
+      have inb : ∀ i : Fin (mr r + 1), dist (y i) z ≤ 20 * r := by
         intro i
-        have : (i : ℝ) ≤ m := by exact_mod_cast Nat.lt_succ_iff.1 i.2
+        have : (i : ℝ) ≤ mr r := by exact_mod_cast Nat.lt_succ_iff.1 i.2
         have := mul_le_mul_of_nonneg_left this (show 0 ≤ 12 * Dr r by linarith)
         have := far i
         linarith
-      have ina : ∀ i : Fin m, dist (a i) z ≤ 20 * r := by
+      have ina : ∀ i : Fin (mr r), dist (a i) z ≤ 20 * r := by
         intro i
-        have : (i : ℝ) ≤ m := by exact_mod_cast i.2.le
+        have : (i : ℝ) ≤ mr r := by exact_mod_cast i.2.le
         have := mul_le_mul_of_nonneg_left this (show 0 ≤ 12 * Dr r by linarith)
         have h1 := far i.castSucc
         rw [Fin.val_castSucc] at h1
