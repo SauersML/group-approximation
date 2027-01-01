@@ -55,8 +55,8 @@ theorem mem_of_faces (hK : IsComplex K) {σ τ : Cell d} (hσ : σ ∈ K)
       rcases h j with h1 | ⟨h2, h3⟩
       · rw [h1, ← hj', Function.update_eq_self]
         exact ih
-      · have hf := hK.face _ ih j (by rw [hj']; exact h2)
-        rw [hj'] at hf
+      · have hf := hK.face _ ih j (by simpa only [if_neg hj] using h2)
+        simp only [if_neg hj] at hf ⊢
         rcases h3 with h3 | h3 <;> rw [h3]
         · exact hf.1
         · exact hf.2
@@ -69,7 +69,7 @@ theorem F_eq_one (h0 : 0 < ε) (h1 : ε < 1 / 8) (hK : IsComplex K) {σ : Cell d
   rw [F_eq h0 h1]
   have : ∀ S, mass ε a S * chi K (cellAt a S) = mass ε a S := by
     intro S
-    by_cases hm : mass ε a S = 0
+    rcases eq_or_ne (mass ε a S) 0 with hm | hm
     · rw [hm, zero_mul]
     have hmem : cellAt a S ∈ K := by
       refine mem_of_faces hK hσ fun i => ?_
