@@ -267,7 +267,7 @@ theorem pull_reach (α : Auto) (x : Vertex) (h : ℕ) (F : Set Vertex) :
       · change BondOpen (fun e => ω (α.b e)) _ _
         rw [α.open_map, α.v.apply_symm_apply, α.v.apply_symm_apply]
         exact s.2.2
-    simpa using this
+    simpa [Function.onFun] using this
 
 theorem pr_pull (α : Auto) (q : Set.Icc (0 : ℝ) 1) {A : Set BondConfig}
     (hA : MeasurableSet A) : Pr q (α.pull ⁻¹' A) = Pr q A := by
@@ -312,8 +312,9 @@ def arm_prob (q : Set.Icc (0 : ℝ) 1) (n : ℕ) : ℝ := Pr q (arm 0 n)
 
 theorem pr_arm (q : Set.Icc (0 : ℝ) 1) (x : Vertex) (n : ℕ) :
     Pr q (arm x n) = arm_prob q n := by
-  rw [arm_prob, ← (translate x).pr_pull q (measurable_reach _ _ _ : MeasurableSet (arm 0 n)),
-    Auto.pull_arm, translate_zero]
+  unfold arm_prob
+  have := (translate x).pr_pull q (A := arm 0 n) (measurable_reach _ _ _)
+  rwa [Auto.pull_arm, translate_zero] at this
 
 theorem arm_prob_antitone (q : Set.Icc (0 : ℝ) 1) : Antitone (arm_prob q) :=
   fun _ _ h => measureReal_mono (arm_antitone 0 h)
@@ -341,7 +342,7 @@ theorem pow_le_arm_prob (q : Set.Icc (0 : ℝ) 1) (n : ℕ) : (q : ℝ) ^ n ≤ 
     simpa [ray] using this
   have := InfiniteConditioning.allValue_probability_constant (fun _ : Bond => q) J q
     (fun _ _ => rfl) true
-  rw [if_pos rfl, card] at this
+  simp only [InfiniteConditioning.bitProbability, if_true, card] at this
   exact this.symm.le.trans (measureReal_mono sub)
 
 theorem pr_arm_inter (q : Set.Icc (0 : ℝ) 1) {x y : Vertex} {n : ℕ} (h : 2 * n < dist x y) :
