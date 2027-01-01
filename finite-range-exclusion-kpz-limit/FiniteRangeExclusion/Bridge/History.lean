@@ -78,13 +78,13 @@ theorem measurable_rest (l : List (Fin (n + 1))) :
     Measurable fun p : ℝ × Waits n => rest p.1 l p.2 := by
   induction l with
   | nil =>
-    refine measurable_pi_lambda _ fun k => ?_
+    refine Measurable.of_eval fun k => ?_
     refine measurable_cons.comp (f := fun p : ℝ × Waits n =>
       (lower p.1 (p.2 k 0), fun m => p.2 k (m + 1))) ?_
     have h0 : Measurable fun p : ℝ × Waits n => p.2 k 0 :=
       ((measurable_pi_apply 0).comp (measurable_pi_apply k)).comp measurable_snd
     refine ((h0.fst.sub measurable_fst).prodMk h0.snd).prodMk ?_
-    exact measurable_pi_lambda _ fun m =>
+    exact Measurable.of_eval fun m =>
       ((measurable_pi_apply (m + 1)).comp (measurable_pi_apply k)).comp measurable_snd
   | cons k l ih =>
     exact ih.comp ((measurable_fst.sub ((measurable_wait k).comp measurable_snd)).prodMk
@@ -97,7 +97,7 @@ def MarkMeasurable (m : ℕ) (g : List unitInterval → ℝ≥0∞) : Prop :=
 theorem MarkMeasurable.tail {m : ℕ} {g : List unitInterval → ℝ≥0∞} (hg : MarkMeasurable (m + 1) g)
     (u : unitInterval) : MarkMeasurable m fun v => g (u :: v) := by
   have : Measurable fun v : Fin m → unitInterval => (Fin.cons u v : Fin (m + 1) → unitInterval) := by
-    refine measurable_pi_lambda _ fun i => ?_
+    refine Measurable.of_eval fun i => ?_
     cases i using Fin.cases with
     | zero => exact measurable_const
     | succ i => simpa using measurable_pi_apply i
@@ -110,11 +110,11 @@ theorem measurable_marks (l : List (Fin (n + 1))) {g : List unitInterval → ℝ
       Measurable f ∧ ∀ ω, marks l ω = List.ofFn (f ω) := by
     intro l
     induction l with
-    | nil => exact ⟨fun _ i => i.elim0, measurable_pi_lambda _ fun i => i.elim0, fun _ => rfl⟩
+    | nil => exact ⟨fun _ i => i.elim0, Measurable.of_eval fun i => i.elim0, fun _ => rfl⟩
     | cons k l ih =>
       obtain ⟨f, hf, e⟩ := ih
       refine ⟨fun ω => Fin.cons (ω k 0).2 (f (after k ω)), ?_, fun ω => ?_⟩
-      · refine measurable_pi_lambda _ fun i => ?_
+      · refine Measurable.of_eval fun i => ?_
         cases i using Fin.cases with
         | zero => exact measurable_mark k
         | succ i => exact (measurable_pi_apply i).comp (hf.comp (measurable_after k))
@@ -140,7 +140,7 @@ theorem lintegral_none {d : ℝ} (hd : 0 ≤ d) {G : Waits n → ℝ≥0∞} (hG
       ENNReal.ofReal (Real.exp (-d)) ^ (n + 1) * ∫⁻ ω, G ω ∂(waitLaw n) := by
   have hc : Measurable fun q : (Fin (n + 1) → ℝ × unitInterval) ×
       (Fin (n + 1) → ℕ → ℝ × unitInterval) => fun j => cons (q.1 j) (q.2 j) :=
-    measurable_pi_lambda _ fun j => measurable_cons.comp
+    Measurable.of_eval fun j => measurable_cons.comp
       (((measurable_pi_apply j).comp measurable_fst).prodMk
         ((measurable_pi_apply j).comp measurable_snd))
   have split : ∀ H : Waits n → ℝ≥0∞, Measurable H → ∫⁻ ω, H ω ∂(waitLaw n) =
@@ -150,7 +150,7 @@ theorem lintegral_none {d : ℝ} (hd : 0 ≤ d) {G : Waits n → ℝ≥0∞} (hG
     unfold waitLaw
     conv_lhs => rw [← map_cons_pi (n + 1)]
     rw [lintegral_map hH hc]
-    exact lintegral_prod_symm _ (f := fun q : (Fin (n + 1) → ℝ × unitInterval) ×
+    exact lintegral_prod_symm (f := fun q : (Fin (n + 1) → ℝ × unitInterval) ×
       (Fin (n + 1) → ℕ → ℝ × unitInterval) => H fun j => cons (q.1 j) (q.2 j))
       (hH.comp hc).aemeasurable
   have hr : Measurable fun ω : Waits n => G (rest d [] ω) :=
@@ -248,11 +248,11 @@ theorem lintegral_hist (l : List (Fin (n + 1))) {d : ℝ} (hd : 0 ≤ d)
           Measurable f ∧ ∀ ω, marks l ω = List.ofFn (f ω) := by
         intro l
         induction l with
-        | nil => exact ⟨fun _ i => i.elim0, measurable_pi_lambda _ fun i => i.elim0, fun _ => rfl⟩
+        | nil => exact ⟨fun _ i => i.elim0, Measurable.of_eval fun i => i.elim0, fun _ => rfl⟩
         | cons k l ih =>
           obtain ⟨f, hf, e⟩ := ih
           refine ⟨fun ω => Fin.cons (ω k 0).2 (f (after k ω)), ?_, fun ω => ?_⟩
-          · refine measurable_pi_lambda _ fun i => ?_
+          · refine Measurable.of_eval fun i => ?_
             cases i using Fin.cases with
             | zero => exact measurable_mark k
             | succ i => exact (measurable_pi_apply i).comp (hf.comp (measurable_after k))
@@ -263,7 +263,7 @@ theorem lintegral_hist (l : List (Fin (n + 1))) {d : ℝ} (hd : 0 ≤ d)
         g (p.1 :: List.ofFn p.2) := by
       have : Measurable fun p : unitInterval × (Fin m → unitInterval) =>
           (Fin.cons p.1 p.2 : Fin (m + 1) → unitInterval) := by
-        refine measurable_pi_lambda _ fun i => ?_
+        refine Measurable.of_eval fun i => ?_
         cases i using Fin.cases with
         | zero => exact measurable_fst
         | succ i => exact (measurable_pi_apply i).comp measurable_snd
@@ -336,7 +336,7 @@ theorem lintegral_hist (l : List (Fin (n + 1))) {d : ℝ} (hd : 0 ≤ d)
                     refine ihi (Z := Z × unitInterval) (fun p v => H p.1 (p.2 :: v)) ?_
                     have hc : Measurable fun q : (Z × unitInterval) × (Fin i → unitInterval) =>
                         (q.1.1, (Fin.cons q.1.2 q.2 : Fin (i + 1) → unitInterval)) := by
-                      refine measurable_fst.fst.prodMk (measurable_pi_lambda _ fun a => ?_)
+                      refine measurable_fst.fst.prodMk (Measurable.of_eval fun a => ?_)
                       cases a using Fin.cases with
                       | zero => exact measurable_fst.snd
                       | succ a => exact (measurable_pi_apply a).comp measurable_snd
@@ -346,7 +346,7 @@ theorem lintegral_hist (l : List (Fin (n + 1))) {d : ℝ} (hd : 0 ≤ d)
                 have hc : Measurable fun q : (unitInterval × unitInterval) ×
                     (Fin j → unitInterval) =>
                     (q.1.1, (Fin.cons q.1.2 q.2 : Fin (j + 1) → unitInterval)) := by
-                  refine measurable_fst.fst.prodMk (measurable_pi_lambda _ fun a => ?_)
+                  refine measurable_fst.fst.prodMk (Measurable.of_eval fun a => ?_)
                   cases a using Fin.cases with
                   | zero => exact measurable_fst.snd
                   | succ a => exact (measurable_pi_apply a).comp measurable_snd

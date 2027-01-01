@@ -53,7 +53,7 @@ theorem lintegral_expMeasure {g : ℝ → ℝ≥0∞} (hg : Measurable g) :
     ∫⁻ x, g x ∂(expMeasure 1) = ∫⁻ x in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-x)) * g x := by
   have e : expMeasure 1 = volume.withDensity (exponentialPDF 1) := rfl
   rw [e, lintegral_withDensity_eq_lintegral_mul _
-    (measurable_exponentialPDFReal 1).ennreal_ofReal hg,
+    (show Measurable (exponentialPDF 1) from (measurable_exponentialPDFReal 1).ennreal_ofReal) hg,
     ← setLIntegral_congr (Ioi_ae_eq_Ici (a := (0 : ℝ))).symm, ← lintegral_indicator measurableSet_Ici]
   refine lintegral_congr fun x => ?_
   by_cases hx : 0 ≤ x
@@ -68,8 +68,10 @@ theorem lintegral_memoryless {g : ℝ → ℝ≥0∞} (hg : Measurable g) {a : �
     (hg.comp (measurable_id.sub_const a)).indicator measurableSet_Ioi
   rw [lintegral_expMeasure hm, lintegral_expMeasure hg, ← lintegral_indicator measurableSet_Ioi,
     ← lintegral_indicator measurableSet_Ioi,
-    ← lintegral_const_mul _ ((by fun_prop : Measurable fun x : ℝ =>
-      ENNReal.ofReal (Real.exp (-x))).mul hg |>.indicator measurableSet_Ioi),
+    ← lintegral_const_mul _ (f := fun x : ℝ => (Ioi (0 : ℝ)).indicator
+      (fun x => ENNReal.ofReal (Real.exp (-x)) * g x) x)
+      (((by fun_prop : Measurable fun x : ℝ => ENNReal.ofReal (Real.exp (-x))).mul hg).indicator
+        measurableSet_Ioi),
     ← lintegral_add_right_eq_self _ a]
   refine lintegral_congr fun y => ?_
   by_cases hy : 0 < y
@@ -119,7 +121,7 @@ theorem lintegral_lower (n : ℕ) {a : ℝ} (ha : 0 ≤ a) {G : (Fin n → ℝ �
       Set.univ.pi fun _ => {p | a < p.1} := by
     ext w; simp [Set.mem_pi]
   have hm : Measurable fun w : Fin n → ℝ × unitInterval => fun j => lower a (w j) :=
-    measurable_pi_lambda _ fun j => (measurable_lower a).comp (measurable_pi_apply j)
+    Measurable.of_eval fun j => (measurable_lower a).comp (measurable_pi_apply j)
   have key : ((Measure.pi fun _ : Fin n => oneLaw).restrict
         (Set.univ.pi fun _ => {p | a < p.1})).map (fun w j => lower a (w j)) =
       ENNReal.ofReal (Real.exp (-a)) ^ n • Measure.pi fun _ : Fin n => oneLaw := by
@@ -148,7 +150,7 @@ def cons (p : ℝ × unitInterval) (x : ℕ → ℝ × unitInterval) : ℕ → �
 
 theorem measurable_cons :
     Measurable fun q : (ℝ × unitInterval) × (ℕ → ℝ × unitInterval) => cons q.1 q.2 := by
-  refine measurable_pi_lambda _ fun m => ?_
+  refine Measurable.of_eval fun m => ?_
   cases m with
   | zero => exact measurable_fst
   | succ m => exact (measurable_pi_apply m).comp measurable_snd
@@ -158,7 +160,7 @@ theorem cons_head_tail (x : ℕ → ℝ × unitInterval) : cons (x 0) (fun m => 
 
 theorem map_cons : (oneLaw.prod clockSeq).map (fun q => cons q.1 q.2) = clockSeq := by
   refine Measure.eq_infinitePi _ fun s t ht => ?_
-  rw [Measure.map_apply measurable_cons (MeasurableSet.pi s.countable_toSet fun i _ => ht i)]
+  rw [Measure.map_apply measurable_cons (MeasurableSet.pi s.countable_toSet fun i hi => ht i hi)]
   set s' : Finset ℕ := s.preimage Nat.succ Nat.succ_injective.injOn with hs'
   set A : Set (ℝ × unitInterval) := if 0 ∈ s then t 0 else Set.univ with hA
   have e : (fun q : (ℝ × unitInterval) × (ℕ → ℝ × unitInterval) => cons q.1 q.2) ⁻¹'
@@ -177,7 +179,7 @@ theorem map_cons : (oneLaw.prod clockSeq).map (fun q => cons q.1 q.2) = clockSeq
       | zero => rw [if_pos hm] at h0; exact h0
       | succ m => exact h1 m hm
   have hbox : clockSeq (Set.pi s' fun m => t (m + 1)) = ∏ m ∈ s', oneLaw (t (m + 1)) :=
-    Measure.infinitePi_pi _ fun m _ => ht (m + 1)
+    Measure.infinitePi_pi _ fun m hm => ht (m + 1) (by simpa [hs'] using hm)
   rw [e, Measure.prod_prod, hbox]
   have hprod : ∏ m ∈ s', oneLaw (t (m + 1)) = ∏ m ∈ s.erase 0, oneLaw (t m) := by
     refine Finset.prod_bij (fun m _ => m + 1) (fun m hm => ?_) (fun _ _ _ _ h => by omega)
@@ -196,7 +198,7 @@ theorem lintegral_clockSeq {G : (ℕ → ℝ × unitInterval) → ℝ≥0∞} (h
     ∫⁻ x, G x ∂clockSeq = ∫⁻ p, ∫⁻ x, G (cons p x) ∂clockSeq ∂oneLaw := by
   conv_lhs => rw [← map_cons]
   rw [lintegral_map hG measurable_cons,
-    lintegral_prod _ (f := fun q => G (cons q.1 q.2)) (hG.comp measurable_cons).aemeasurable]
+    lintegral_prod (f := fun q => G (cons q.1 q.2)) (hG.comp measurable_cons).aemeasurable]
 
 /-- All clocks at once: heads and tails are independent. -/
 theorem map_cons_pi (n : ℕ) :
@@ -206,7 +208,7 @@ theorem map_cons_pi (n : ℕ) :
     (ℕ → ℝ × unitInterval) (Fin n) (fun _ => oneLaw) (fun _ => clockSeq)).symm
   set g : (Fin n → (ℝ × unitInterval) × (ℕ → ℝ × unitInterval)) → Fin n → ℕ → ℝ × unitInterval :=
     fun z j => cons (z j).1 (z j).2 with hg
-  have hgm : Measurable g := measurable_pi_lambda _ fun j =>
+  have hgm : Measurable g := Measurable.of_eval fun j =>
     measurable_cons.comp (measurable_pi_apply j)
   have e : (fun q : (Fin n → ℝ × unitInterval) × (Fin n → ℕ → ℝ × unitInterval) =>
       fun j => cons (q.1 j) (q.2 j)) = g ∘ (MeasurableEquiv.arrowProdEquivProdArrow
@@ -229,9 +231,9 @@ def after (e : Fin (n + 1)) (ω : Waits n) : Waits n :=
     fun j => cons (lower (ω e 0).1 (ω (e.succAbove j) 0)) fun m => ω (e.succAbove j) (m + 1)
 
 theorem measurable_after (e : Fin (n + 1)) : Measurable (after (n := n) e) := by
-  refine measurable_pi_lambda _ fun k => ?_
+  refine Measurable.of_eval fun k => ?_
   have h0 : ∀ k : Fin (n + 1), Measurable fun ω : Waits n => fun m => ω k (m + 1) := fun k =>
-    measurable_pi_lambda _ fun m => (measurable_pi_apply (m + 1)).comp (measurable_pi_apply k)
+    Measurable.of_eval fun m => (measurable_pi_apply (m + 1)).comp (measurable_pi_apply k)
   rcases eq_or_ne k e with h | h
   · subst h
     simp only [after, Fin.insertNth_apply_same]
@@ -277,7 +279,7 @@ theorem lintegral_firstRing (e : Fin (n + 1))
       ∫⁻ z, F (Φ z) ∂(clockSeq.prod (Measure.pi fun _ : Fin n => clockSeq)) := by
     unfold waitLaw
     rw [← hsplit.map_eq, lintegral_map hFm Φ.measurable]
-  rw [e1, lintegral_prod _ (f := fun z => F (Φ z)) (hFm.comp Φ.measurable).aemeasurable,
+  rw [e1, lintegral_prod (f := fun z => F (Φ z)) (hFm.comp Φ.measurable).aemeasurable,
     lintegral_clockSeq (G := fun y => ∫⁻ r, F (Φ (y, r)) ∂(Measure.pi fun _ : Fin n => clockSeq))
       ((hFm.comp Φ.measurable).lintegral_prod_right')]
   -- the other clocks
@@ -312,7 +314,7 @@ theorem lintegral_firstRing (e : Fin (n + 1))
     have hΦc : Measurable fun r : Fin n → ℕ → ℝ × unitInterval => Φ (cons p y, r) :=
       Φ.measurable.comp measurable_prodMk_left
     have hc : Measurable fun q : (Fin n → ℝ × unitInterval) × (Fin n → ℕ → ℝ × unitInterval) =>
-        fun j => cons (q.1 j) (q.2 j) := measurable_pi_lambda _ fun j => measurable_cons.comp
+        fun j => cons (q.1 j) (q.2 j) := Measurable.of_eval fun j => measurable_cons.comp
       (((measurable_pi_apply j).comp measurable_fst).prodMk
         ((measurable_pi_apply j).comp measurable_snd))
     have split : ∀ H : (Fin n → ℕ → ℝ × unitInterval) → ℝ≥0∞, Measurable H →
@@ -322,7 +324,7 @@ theorem lintegral_firstRing (e : Fin (n + 1))
       intro H hH
       conv_lhs => rw [← map_cons_pi n]
       rw [lintegral_map hH hc]
-      exact lintegral_prod_symm _ (f := fun q : (Fin n → ℝ × unitInterval) ×
+      exact lintegral_prod_symm (f := fun q : (Fin n → ℝ × unitInterval) ×
         (Fin n → ℕ → ℝ × unitInterval) => H fun j => cons (q.1 j) (q.2 j))
         (hH.comp hc).aemeasurable
     have hGm : Measurable fun r : Fin n → ℕ → ℝ × unitInterval => G (p.1, p.2, Φ (y, r)) :=
@@ -349,7 +351,7 @@ theorem lintegral_firstRing (e : Fin (n + 1))
       hG.comp (measurable_const.prodMk (measurable_const.prodMk measurable_id))
     unfold waitLaw
     rw [← hsplit.map_eq, lintegral_map hm Φ.measurable]
-    exact (lintegral_prod _ (f := fun z => G (x, u, Φ z))
+    exact (lintegral_prod (f := fun z => G (x, u, Φ z))
       (hm.comp Φ.measurable).aemeasurable).symm
   have hI : Measurable fun q : (ℝ × unitInterval) × (ℕ → ℝ × unitInterval) =>
       ∫⁻ r, F (Φ (cons q.1 q.2, r)) ∂(Measure.pi fun _ : Fin n => clockSeq) :=
@@ -391,7 +393,7 @@ theorem lintegral_firstRing (e : Fin (n + 1))
     rfl
   rw [main]
   unfold oneLaw
-  rw [lintegral_prod _ (f := fun p : ℝ × unitInterval => H p.1)
+  rw [lintegral_prod (f := fun p : ℝ × unitInterval => H p.1)
     (hHm.comp measurable_fst).aemeasurable]
   simp only [lintegral_const, measure_univ, mul_one]
   rw [lintegral_expMeasure hHm]

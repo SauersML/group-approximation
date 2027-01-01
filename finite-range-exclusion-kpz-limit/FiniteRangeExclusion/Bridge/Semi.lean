@@ -220,7 +220,7 @@ theorem measurable_runW (l : List (Fin (n + 1))) (x : X) (h : X → ℝ≥0∞) 
       simp only [e]
       exact ih.comp ((hs.comp (measurable_fst.prodMk
         ((measurable_pi_apply (0 : Fin (l.length + 1))).comp measurable_snd))).prodMk
-        (measurable_pi_lambda _ fun i => (measurable_pi_apply i.succ).comp measurable_snd))
+        (Measurable.of_eval fun i => (measurable_pi_apply i.succ).comp measurable_snd))
   have := (measurable_from_top (f := h)).comp
     ((key l).comp (measurable_const.prodMk measurable_id (a := x)))
   exact this
