@@ -781,10 +781,10 @@ theorem upper_of_variance (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwork
     (MeasurePreserving.id P).prod measurePreserving_fst
   have pr2 : MeasurePreserving (fun t : Ω × (Ω × Ω) => (t.1, t.2.2)) m3 (P.prod P) :=
     (MeasurePreserving.id P).prod measurePreserving_snd
-  have back : ∀ {Z : Type u} [MeasurableSpace Z] {nu : Measure Z} {π : Ω × (Ω × Ω) → Z},
-      MeasurePreserving π m3 nu → ∀ f : Z → ℝ, Integrable f nu →
-        ∫ t, f (π t) ∂m3 = ∫ z, f z ∂nu := by
-    intro Z _ nu π mp f fi
+  have back : ∀ {Z : Type u} [MeasurableSpace Z] {nu : Measure Z} {pj : Ω × (Ω × Ω) → Z},
+      MeasurePreserving pj m3 nu → ∀ f : Z → ℝ, Integrable f nu →
+        ∫ t, f (pj t) ∂m3 = ∫ z, f z ∂nu := by
+    intro Z _ nu pj mp f fi
     have := integral_map (μ := m3) mp.measurable.aemeasurable
       (f := f) (by rw [mp.map_eq]; exact fi.aestronglyMeasurable)
     rw [mp.map_eq] at this
