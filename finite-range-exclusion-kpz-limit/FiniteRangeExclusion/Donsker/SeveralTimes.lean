@@ -5,15 +5,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import FiniteRangeExclusion.Donsker.Markov
-public import FiniteRangeExclusion.Donsker.Equilibrium
+public import FiniteRangeExclusion.Donsker.CompactStart
 
 /-!
 # Several times from one time
 
-`everyStartAt_of_oneTime`: if from every converging sequence of fixed starts the rescaled height at
-one time converges in law, in the weighted uniform norm, to the kernel of the KPZ fixed point, then
-the heights at finitely many times converge to the Markov chain of the kernels. The state at the
-first time is a random start for the later times, by the Markov property.
+`everyStartAt_of_one_time`: suppose that from every converging sequence of fixed starts the heights
+at finitely many points at one time converge (`EveryStartN p 1`), and that they are tight
+(`TightAt p`). Then the heights at finitely many times converge to the Markov chain of the
+kernels. The state at the first time is a random start for the later times, by the Markov
+property.
 -/
 
 @[expose] public section
@@ -34,27 +35,20 @@ noncomputable def restart (p : ℤ →₀ ℝ≥0) (T t : ℝ) (ω : Marks ℤ) 
   ((full p (t * T / drift p) ω η).1,
     a + 2 * (full p (t * T / drift p) ω η).2 - 2 * ⌊t * T / 4⌋)
 
-/-- **One time.** From every converging sequence of fixed starts, the height at one time, as a
-start, converges in law in the weighted uniform norm, to the kernel of the KPZ fixed point. -/
-def OneTimeAt (p : ℤ →₀ ℝ≥0) : Prop :=
+/-- **Tightness at one time.** From every converging sequence of fixed starts, the rescaled height
+at one time has a tight modulus of continuity on compact sets and a tight linear bound. -/
+def TightAt (p : ℤ →₀ ℝ≥0) : Prop :=
   ∀ (η : ℝ → Config) (a : ℝ → ℤ), (∀ T, Even (a T)) →
     ∀ (A : ℝ), (∀ᶠ T in atTop, ∀ X,
         |rescale T 0 (heightOf (η T) (a T)) X| ≤ A * (1 + |X|)) →
     ∀ h₀ : C(ℝ, ℝ), (∀ K : ℝ, TendstoUniformlyOn
         (fun T => rescale T 0 (heightOf (η T) (a T))) h₀ atTop (Icc (-K) K)) →
-    ∀ κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ), (∀ t > 0, IsKPZKernel t (κ t)) →
     ∀ t : ℝ, 0 < t →
-    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (G : Ω → (ℝ →ᵇ ℝ)),
-      IsProbabilityMeasure P ∧ AEStronglyMeasurable G P ∧
-      (∀ F : (ℝ →ᵇ ℝ) →ᵇ ℝ≥0,
-        Tendsto (fun T => ∫⁻ ω, (F (startW T (restart p T t ω (η T) (a T))) : ℝ≥0∞)
-          ∂(clockLaw ℤ)) atTop (𝓝 (∫⁻ ω, (F (G ω) : ℝ≥0∞) ∂P))) ∧
-      P.map (fun ω => weightedStart (G ω)) = κ t (-h₀)
-
-theorem continuous_weightedStart : Continuous weightedStart := by
-  refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
-  change Continuous fun q : (ℝ →ᵇ ℝ) × ℝ => -((1 + |q.2|) * q.1 q.2)
-  exact ((continuous_const.add continuous_snd.abs).mul continuous_eval).neg
+    (∀ K e ε : ℝ, 0 < e → 0 < ε → ∃ δ > 0, ∀ᶠ T in atTop,
+        (clockLaw ℤ).real {ω | Rough (fun _ : Unit =>
+          prof T (restart p T t ω (η T) (a T))) K δ e} ≤ ε) ∧
+    (∀ ε : ℝ, 0 < ε → ∃ M : ℝ, ∀ᶠ T in atTop,
+        (clockLaw ℤ).real {ω | prof T (restart p T t ω (η T) (a T)) ∉ bounded M} ≤ ε)
 
 theorem measurable_rescale_state (T c : ℝ) (a : ℤ) (X : ℝ) :
     Measurable fun S : Config × ℤ => rescale T c (heightOf S.1 (a + 2 * S.2)) X := by
@@ -184,100 +178,131 @@ theorem everyStartN_zero (p : ℤ →₀ ℝ≥0) : EveryStartN p 0 := by
   rw [l, r]
   exact tendsto_const_nhds
 
-/-- One time. -/
-theorem everyStartN_one (H : OneTimeAt p) : EveryStartN p 1 := by
-  intro η a ha A hA h₀ hh κ hκ n t ht0 htm τ X F
+theorem measurable_restart (p : ℤ →₀ ℝ≥0) (T t : ℝ) (η : Config) (a : ℤ) :
+    Measurable fun ω => restart p T t ω η a := by
+  have m : Measurable fun ω => full p (t * T / drift p) ω η :=
+    (measurable_full _).comp (measurable_const.prodMk measurable_id)
+  exact m.fst.prodMk
+    ((measurable_of_countable fun f : ℤ => a + 2 * f - 2 * ⌊t * T / 4⌋).comp m.snd)
+
+/-- The state at one time converges in law, as a random start. -/
+theorem tendsto_restart (H : EveryStartN p 1) (Ht : TightAt p) (η : ℝ → Config) (a : ℝ → ℤ)
+    (ha : ∀ T, Even (a T)) (A : ℝ) (hA : ∀ᶠ T in atTop, ∀ X,
+      |rescale T 0 (heightOf (η T) (a T)) X| ≤ A * (1 + |X|)) (h₀ : C(ℝ, ℝ))
+    (hh : ∀ K : ℝ, TendstoUniformlyOn (fun T => rescale T 0 (heightOf (η T) (a T))) h₀ atTop
+      (Icc (-K) K))
+    (κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ)) (hκ : ∀ t > 0, IsKPZKernel t (κ t)) (t0 : ℝ)
+    (t00 : 0 < t0) (G : C(ℝ, ℝ) →ᵇ ℝ) :
+    Tendsto (fun T => ∫ ω, G (-prof T (restart p T t0 ω (η T) (a T))) ∂(clockLaw ℤ)) atTop
+      (𝓝 (∫ x, G x ∂(κ t0 (-h₀)))) := by
   have := isProbabilityMeasure_clockLaw ℤ
-  obtain ⟨Ω, _, P, G, hP, hG, hlaw, hmap⟩ := H η a ha A hA h₀ hh κ hκ (t 0) (ht0 0)
-  have τ0 : ∀ i, τ i = 0 := fun i => Subsingleton.elim _ _
-  set S : ℝ → Marks ℤ → Config × ℤ := fun T ω => restart p T (t 0) ω (η T) (a T) with hS
+  have := (hκ t0 t00).markov
+  set S : ℝ → Marks ℤ → Config × ℤ := fun T ω => restart p T t0 ω (η T) (a T) with hS
+  have mS : ∀ T, Measurable (S T) := fun T => measurable_restart p T t0 (η T) (a T)
+  set Z : ℝ → Marks ℤ → Unit → C(ℝ, ℝ) := fun T ω _ => -prof T (S T ω) with hZ
+  have mZ : ∀ T (k : Unit) (x : ℝ), Measurable fun ω => Z T ω k x := fun T _ x =>
+    (continuous_eval_const (F := C(ℝ, ℝ)) x).measurable.comp
+      ((continuous_neg.measurable).comp ((measurable_prof T).comp (mS T)))
   set err : ℝ → ℝ := fun T =>
-    (T / 2) ^ (-(1 / 3 : ℝ)) * (t 0 * T / 2 - 2 * ⌊t 0 * T / 4⌋) with herr
-  set g₀ : (ℝ →ᵇ ℝ) → ℝ := fun w => F (fun i => -(w (X i) * (1 + |X i|))) with hg₀
-  have cg₀ : Continuous g₀ := by
-    refine F.continuous.comp (continuous_pi fun i => ?_)
-    exact ((continuous_eval_const (F := ℝ →ᵇ ℝ) (X i)).mul continuous_const).neg
-  set obs : ℝ → Marks ℤ → (Fin n → ℝ) := fun T ω i =>
-    -scaledHeight (exclusion p) (drift p) T ω (η T) (a T) (t (τ i)) (X i) with hobs
-  have mobs : ∀ T, Measurable (obs T) := fun T => measurable_pi_iff.2 fun i =>
-    ((measurable_scaledHeight p _ _ _ _).comp
-      (measurable_const.prodMk measurable_id (x := (η T, a T)))).neg
-  have link : ∀ T ω, obs T ω = fun i => -(startW T (S T ω) (X i) * (1 + |X i|)) + err T := by
-    intro T ω
-    funext i
-    have w : (0 : ℝ) < 1 + |X i| := by positivity
-    rw [startW_apply, div_mul_cancel₀ _ w.ne']
-    simp only [hobs, hS, restart, herr, full, τ0 i]
-    rw [rescale_shift T 0 (t 0 * T / 2)]
-    unfold scaledHeight
-    ring
-  have main : Tendsto (fun T => ∫ ω, F (obs T ω) ∂(clockLaw ℤ)) atTop
-      (𝓝 (∫ ω, g₀ (G ω) ∂P)) := by
-    refine tendsto_integral_of_continuous_convergence (E := ℝ →ᵇ ℝ)
-      (μ := fun _ : ℝ => clockLaw ℤ) (φ := fun T ω => startW T (S T ω))
-      (g := fun T ω => F (obs T ω)) (g₀ := g₀) (M := ‖F‖)
-      (fun T ω => by rw [← Real.norm_eq_abs]; exact F.norm_coe_le_norm _)
-      (fun T => (F.continuous.measurable.comp (mobs T)).aestronglyMeasurable) hlaw
-      (fun x ε hε => ?_) hG (cg₀.comp_aestronglyMeasurable hG)
-      (fun w => by rw [← Real.norm_eq_abs]; exact F.norm_coe_le_norm _)
-    set y : Fin n → ℝ := fun i => -(x (X i) * (1 + |X i|)) with hy
-    have cF : ContinuousAt (fun q => F q) y := F.continuous.continuousAt
-    obtain ⟨δ, δ0, hδ⟩ := Metric.continuousAt_iff.1 cF ε hε
-    set B : ℝ := ∑ i : Fin n, (1 + |X i|) with hB
-    have B0 : 0 ≤ B := Finset.sum_nonneg fun i _ => by positivity
-    refine ⟨δ / (2 * (B + 1)), by positivity, ?_⟩
-    filter_upwards [Metric.tendsto_nhds.1 (tendsto_shift_error (t 0)) (δ / 2) (half_pos δ0)]
-      with T hT ω hω
-    have he : |err T| < δ / 2 := by simpa [Real.dist_eq] using hT
-    have close : dist (obs T ω) y < δ := by
-      rw [dist_pi_lt_iff δ0]
-      intro i
-      have h1 := (BoundedContinuousFunction.dist_coe_le_dist (X i)).trans hω.le
-      rw [Real.dist_eq] at h1 ⊢
-      have w : (0 : ℝ) ≤ 1 + |X i| := by positivity
-      have le : 1 + |X i| ≤ B :=
-        Finset.single_le_sum (f := fun i => 1 + |X i|) (fun i _ => by positivity)
-          (Finset.mem_univ i)
-      have h2 : |(startW T (S T ω) (X i) - x (X i)) * (1 + |X i|)| ≤ δ / 2 := by
-        rw [abs_mul, abs_of_nonneg w]
-        calc |startW T (S T ω) (X i) - x (X i)| * (1 + |X i|)
-            ≤ δ / (2 * (B + 1)) * (B + 1) :=
-              mul_le_mul h1 (by linarith) w (by positivity)
-          _ = δ / 2 := by field_simp
-      have e : obs T ω i - y i =
-          err T - (startW T (S T ω) (X i) - x (X i)) * (1 + |X i|) := by
-        rw [link]
-        simp only [hy]
-        ring
-      rw [e]
-      refine (abs_sub _ _).trans_lt ?_
-      linarith
-    have := hδ close
-    rw [Real.dist_eq] at this
-    exact this.le
-  have lim : ∫ ω, g₀ (G ω) ∂P =
-      pathMeanFrom κ t (-h₀) (fun r => F (fun i => r (τ i).succ (X i))) := by
-    have mF : Measurable fun g : C(ℝ, ℝ) => F (fun i => g (X i)) :=
-      F.continuous.measurable.comp (measurable_pi_iff.2 fun i =>
-        (continuous_eval_const (X i)).measurable)
-    have r : pathMeanFrom κ t (-h₀) (fun r => F (fun i => r (τ i).succ (X i))) =
-        ∫ g, F (fun i => g (X i)) ∂(κ (increments t 0) (-h₀)) := by
-      unfold pathMeanFrom
-      simp only [Fin.cons_succ, τ0]
-      rfl
-    have i0 : increments t 0 = t 0 := by simp [increments]
-    have am : AEMeasurable (fun ω => weightedStart (G ω)) P :=
-      (continuous_weightedStart.comp_aestronglyMeasurable hG).aemeasurable
-    rw [r, i0, ← hmap, integral_map am mF.aestronglyMeasurable]
-    refine integral_congr_ae (ae_of_all _ fun ω => ?_)
-    refine congrArg F (funext fun i => ?_)
-    change -(G ω (X i) * (1 + |X i|)) = -((1 + |X i|) * G ω (X i))
-    ring
-  rw [← lim]
+    (T / 2) ^ (-(1 / 3 : ℝ)) * (t0 * T / 2 - 2 * ⌊t0 * T / 4⌋) with herr
+  have fdd : ∀ s : Finset ℝ, ∀ F : (Unit × s → ℝ) →ᵇ ℝ,
+      Tendsto (fun T => ∫ ω, F (fun q => Z T ω q.1 q.2) ∂(clockLaw ℤ)) atTop
+        (𝓝 (∫ x : C(ℝ, ℝ), F (fun q => x q.2) ∂(κ t0 (-h₀)))) := by
+    intro s
+    have mZv : ∀ T, Measurable fun ω => fun q : Unit × s => Z T ω q.1 q.2 := fun T =>
+      measurable_pi_iff.2 fun q => mZ T q.1 q.2
+    have mZ₀ : Measurable fun x : C(ℝ, ℝ) => fun q : Unit × s => x q.2 :=
+      measurable_pi_iff.2 fun q => (continuous_eval_const (q.2 : ℝ)).measurable
+    have law : ConvLaw atTop (fun T ω (q : Unit × s) => Z T ω q.1 q.2) (clockLaw ℤ)
+        (fun (x : C(ℝ, ℝ)) (q : Unit × s) => x q.2) (κ t0 (-h₀)) := by
+      refine convLaw_of_lipschitz (fun T => (mZv T).aestronglyMeasurable)
+        mZ₀.aestronglyMeasurable fun Fl ⟨C, hC⟩ ⟨K, hK⟩ => ?_
+      have bFl : ∀ y, ‖Fl y‖ ≤ ‖Fl 0‖ + C := by
+        intro y
+        have h1 := hC y 0
+        rw [dist_eq_norm] at h1
+        have h2 := norm_le_norm_add_norm_sub' (Fl y) (Fl 0)
+        linarith
+      set e := s.equivFin with he
+      set X : Fin s.card → ℝ := fun i => (e.symm i : ℝ) with hX
+      set V : (Fin s.card → ℝ) → (Unit × s → ℝ) := fun v q => v (e q.2) with hV
+      have cV : Continuous V := continuous_pi fun q => continuous_apply _
+      set Fb : (Fin s.card → ℝ) →ᵇ ℝ := BoundedContinuousFunction.ofNormedAddCommGroup
+        (fun v => Fl (V v)) (hK.continuous.comp cV) _ (fun v => bFl _) with hFb
+      set obs : ℝ → Marks ℤ → (Fin s.card → ℝ) := fun T ω i =>
+        -scaledHeight (exclusion p) (drift p) T ω (η T) (a T) t0 (X i) with hobs
+      have mobs : ∀ T, Measurable (obs T) := fun T => measurable_pi_iff.2 fun i =>
+        ((measurable_scaledHeight p _ _ _ _).comp
+          (measurable_const.prodMk measurable_id (x := (η T, a T)))).neg
+      have conv : Tendsto (fun T => ∫ ω, Fb (obs T ω) ∂(clockLaw ℤ)) atTop
+          (𝓝 (pathMeanFrom κ (fun _ : Fin 1 => t0) (-h₀)
+            (fun r => Fb (fun i => r (Fin.succ 0) (X i))))) :=
+        H η a ha A hA h₀ hh κ hκ s.card (fun _ => t0) (fun _ => t00)
+          (Subsingleton.strictMono _) (fun _ => 0) X Fb
+      have r : pathMeanFrom κ (fun _ : Fin 1 => t0) (-h₀)
+            (fun r => Fb (fun i => r (Fin.succ 0) (X i))) =
+          ∫ x, Fb (fun i => x (X i)) ∂(κ (increments (fun _ : Fin 1 => t0) 0) (-h₀)) := by
+        unfold pathMeanFrom
+        simp only [Fin.cons_succ]
+        rfl
+      have i0 : increments (fun _ : Fin 1 => t0) 0 = t0 := by simp [increments]
+      have back : ∀ x : C(ℝ, ℝ), Fb (fun i => x (X i)) = Fl (fun q => x q.2) := by
+        intro x
+        change Fl (V fun i => x (X i)) = _
+        refine congrArg Fl (funext fun q => ?_)
+        simp only [hV, hX, Equiv.symm_apply_apply]
+      rw [r, i0] at conv
+      simp only [back] at conv
+      have diff : Tendsto (fun T => (∫ ω, Fl (fun q => Z T ω q.1 q.2) ∂(clockLaw ℤ)) -
+          ∫ ω, Fb (obs T ω) ∂(clockLaw ℤ)) atTop (𝓝 0) := by
+        have e0 : Tendsto (fun T => (K : ℝ) * |err T|) atTop (𝓝 ((K : ℝ) * |0|)) :=
+          (tendsto_shift_error t0).abs.const_mul _
+        rw [abs_zero, mul_zero] at e0
+        refine squeeze_zero_norm (fun T => ?_) e0
+        have i1 : Integrable (fun ω => Fl (fun q => Z T ω q.1 q.2)) (clockLaw ℤ) :=
+          Integrable.of_bound (hK.continuous.comp_aestronglyMeasurable
+            (mZv T).aestronglyMeasurable) _ (ae_of_all _ fun ω => bFl _)
+        have i2 : Integrable (fun ω => Fb (obs T ω)) (clockLaw ℤ) :=
+          Integrable.of_bound (Fb.continuous.comp_aestronglyMeasurable
+            (mobs T).aestronglyMeasurable) ‖Fb‖ (ae_of_all _ fun ω => Fb.norm_coe_le_norm _)
+        rw [← integral_sub i1 i2]
+        refine (norm_integral_le_of_norm_le_const (C := (K : ℝ) * |err T|)
+          (ae_of_all _ fun ω => ?_)).trans (by simp)
+        change ‖Fl (fun q => Z T ω q.1 q.2) - Fl (V (obs T ω))‖ ≤ _
+        rw [← dist_eq_norm]
+        refine (hK.dist_le_mul _ _).trans (mul_le_mul_of_nonneg_left ?_ K.coe_nonneg)
+        refine (dist_pi_le_iff (abs_nonneg _)).2 fun q => ?_
+        have v : Z T ω q.1 q.2 = V (obs T ω) q - err T := by
+          have x : X (e q.2) = q.2 := by simp only [hX, Equiv.symm_apply_apply]
+          change -(rescale T 0 (heightOf (S T ω).1 (S T ω).2) q.2) = obs T ω (e q.2) - err T
+          simp only [hobs, x, hS, restart, herr, full]
+          rw [rescale_shift T 0 (t0 * T / 2)]
+          unfold scaledHeight
+          ring
+        rw [Real.dist_eq, v, sub_sub_cancel_left, abs_neg]
+      have := diff.add conv
+      rw [zero_add] at this
+      exact this.congr fun T => sub_add_cancel _ _
+    exact law
+  have modulus : ∀ K e ε : ℝ, 0 < e → 0 < ε →
+      ∃ δ > 0, ∀ᶠ T in atTop, (clockLaw ℤ).real {ω | Rough (Z T ω) K δ e} ≤ ε := by
+    intro K e ε e0 ε0
+    obtain ⟨δ, δ0, h⟩ := (Ht η a ha A hA h₀ hh t0 t00).1 K e ε e0 ε0
+    refine ⟨δ, δ0, h.mono fun T hT => ?_⟩
+    have es : {ω | Rough (Z T ω) K δ e} =
+        {ω | Rough (fun _ : Unit => prof T (restart p T t0 ω (η T) (a T))) K δ e} := by
+      ext ω
+      simp only [mem_setOf_eq, Rough, hZ, hS, ContinuousMap.neg_apply, neg_sub_neg, abs_sub_comm]
+    rw [es]
+    exact hT
+  have main := convLaw_of_fdd_of_modulus (l := atTop) (P := clockLaw ℤ) (P' := κ t0 (-h₀))
+    (Z := Z) (Z₀ := fun (x : C(ℝ, ℝ)) (_ : Unit) => x) mZ
+    (fun _ x => (continuous_eval_const (F := C(ℝ, ℝ)) x).measurable) fdd modulus
+    (G.compContinuous ⟨fun z : Unit → C(ℝ, ℝ) => z (), continuous_apply ()⟩)
   exact main
 
 /-- One more time. -/
-theorem everyStartN_succ (hd : 0 < drift p) (H : OneTimeAt p) {m : ℕ}
+theorem everyStartN_succ (hd : 0 < drift p) (H : EveryStartN p 1) (Ht : TightAt p) {m : ℕ}
     (IH : EveryStartN p (m + 1)) : EveryStartN p (m + 2) := by
   intro η a ha A hA h₀ hh κ hκ n t ht0 htm τ X F
   have := isProbabilityMeasure_clockLaw ℤ
@@ -286,7 +311,6 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : OneTimeAt p) {m : ℕ}
     intro h
     rw [drift, h, Finset.sum_empty] at hd
     exact lt_irrefl _ hd
-  obtain ⟨Ω, _, P, G, hP, hG, hlaw, hmap⟩ := H η a ha A hA h₀ hh κ hκ (t 0) (ht0 0)
   -- the later times
   set u : Fin (m + 1) → ℝ := fun i => t i.succ - t 0 with hu
   have u0 : ∀ i, 0 < u i := fun i => sub_pos.2 (htm (Fin.succ_pos i))
@@ -304,8 +328,11 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : OneTimeAt p) {m : ℕ}
     exact (mfull _ _).fst.prodMk
       ((measurable_of_countable fun f : ℤ => a T + 2 * f - 2 * ⌊t 0 * T / 4⌋).comp
         (mfull _ _).snd)
-  have even_S : ∀ T, ∀ᵐ ω ∂(clockLaw ℤ), Even (S T ω).2 := fun T => ae_of_all _ fun ω =>
+  have even_S : ∀ T ω, Even (S T ω).2 := fun T ω =>
     ((ha T).add (even_two_mul _)).sub (even_two_mul _)
+  have := (hκ (t 0) (ht0 0)).markov
+  have hlaw := tendsto_restart H Ht η a ha A hA h₀ hh κ hκ (t 0) (ht0 0)
+  have hlin := (Ht η a ha A hA h₀ hh (t 0) (ht0 0)).2
   set err : ℝ → ℝ := fun T =>
     (T / 2) ^ (-(1 / 3 : ℝ)) * (t 0 * T / 2 - 2 * ⌊t 0 * T / 4⌋) with herr
   have err0 : Tendsto err atTop (𝓝 0) := tendsto_shift_error (t 0)
@@ -323,7 +350,7 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : OneTimeAt p) {m : ℕ}
     ((measurable_scaledHeight p _ _ _ _).comp
       (measurable_const.prodMk measurable_id (x := (η T, a T)))).neg
   set Z : ℝ → Marks ℤ × Marks ℤ → (Fin n → ℝ) := fun T w i =>
-    if τ i = 0 then -(startW T (S T w.1) (X i) * (1 + |X i|))
+    if τ i = 0 then -prof T (S T w.1) (X i)
     else -scaledHeight (exclusion p) (drift p) T w.2 (S T w.1).1 (S T w.1).2 (u (τ' i)) (X i)
     with hZ
   have mZ : ∀ T, Measurable (Z T) := by
@@ -331,17 +358,8 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : OneTimeAt p) {m : ℕ}
     refine measurable_pi_iff.2 fun i => ?_
     by_cases h : τ i = 0
     · simp only [hZ, if_pos h]
-      have e : (fun w : Marks ℤ × Marks ℤ => -(startW T (S T w.1) (X i) * (1 + |X i|))) =
-          fun w => -(rescale T 0 (heightOf (full p (t 0 * T / drift p) w.1 (η T)).1
-            (a T - 2 * ⌊t 0 * T / 4⌋ + 2 * (full p (t 0 * T / drift p) w.1 (η T)).2))
-              (X i)) := by
-        funext w
-        have pos : (0 : ℝ) < 1 + |X i| := by positivity
-        rw [startW_apply, div_mul_cancel₀ _ pos.ne']
-        simp only [hS, restart, sub_add_eq_add_sub]
-      rw [e]
-      exact ((measurable_rescale_state T 0 _ (X i)).comp
-        ((mfull _ _).comp measurable_fst)).neg
+      exact (continuous_eval_const (F := C(ℝ, ℝ)) (X i)).measurable.comp
+        ((continuous_neg.measurable).comp ((measurable_prof T).comp ((mS T).comp measurable_fst)))
     · simp only [hZ, if_neg h]
       exact ((measurable_scaledHeight p _ _ _ _).comp
         (((mS T).comp measurable_fst).prodMk measurable_snd)).neg
@@ -410,9 +428,8 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : OneTimeAt p) {m : ℕ}
       intro w
       funext i
       by_cases h : τ i = 0
-      · have pos : (0 : ℝ) < 1 + |X i| := by positivity
-        simp only [ho, hZ, if_pos h]
-        rw [startW_apply, div_mul_cancel₀ _ pos.ne']
+      · simp only [ho, hZ, if_pos h]
+        change _ = -(rescale T 0 (heightOf (S T w.1).1 (S T w.1).2) (X i)) + err T
         simp only [hS, restart, herr, ← hs]
         rw [rescale_shift T 0 (t 0 * T / 2)]
         ring
@@ -480,20 +497,19 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : OneTimeAt p) {m : ℕ}
       BoundedContinuousFunction.ofNormedAddCommGroup Fl hK.continuous _ bFl with hFb
     -- the function of the later observables and the start
     set Ψ : (Fin n → ℝ) × (Fin n → ℝ) → (Fin n → ℝ) := fun q i =>
-      if τ i = 0 then -(q.2 i * (1 + |X i|)) else q.1 i with hΨ
+      if τ i = 0 then q.2 i else q.1 i with hΨ
     have cΨ : Continuous Ψ := by
       refine continuous_pi fun i => ?_
       by_cases h : τ i = 0
       · simp only [hΨ, if_pos h]
-        exact (((continuous_apply i).comp continuous_snd).mul continuous_const).neg
+        exact (continuous_apply i).comp continuous_snd
       · simp only [hΨ, if_neg h]
         exact (continuous_apply i).comp continuous_fst
-    have conv := randomStart_joint_of IH (fun _ => clockLaw ℤ) S mS (fun _ => inferInstance)
-      even_S startW startW_apply P G hG hlaw κ hκ n n u u0 um τ' X X
-      (Fb.compContinuous ⟨Ψ, cΨ⟩)
-    have lim : ∫ ω, pathMeanFrom κ u (weightedStart (G ω))
+    have conv := randomStart_compact IH (clockLaw ℤ) S mS even_S (κ (t 0) (-h₀)) hlaw hlin
+      κ hκ n n u u0 um τ' X X (Fb.compContinuous ⟨Ψ, cΨ⟩)
+    have lim : ∫ g, chainMean κ (m + 1) (increments u) g
           (fun r => (Fb.compContinuous ⟨Ψ, cΨ⟩)
-            (fun i => r (τ' i).succ (X i), fun j => G ω (X j))) ∂P =
+            (fun i => r (τ' i) (X i), fun j => g (X j))) ∂(κ (t 0) (-h₀)) =
         ∫ r, Fl (π r) ∂(chainKernel κ (m + 2) (increments t) (-h₀)) := by
       have bπ : ∀ r, |Fl (π r)| ≤ ‖Fl 0‖ + C := fun r => by
         rw [← Real.norm_eq_abs]
@@ -530,26 +546,21 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : OneTimeAt p) {m : ℕ}
       have sm : StronglyMeasurable M :=
         stronglyMeasurable_chainMean κ (m + 1) (increments u) mku (A := C(ℝ, ℝ)) id
           measurable_id _ mcons
-      have am : AEMeasurable (fun ω => weightedStart (G ω)) P :=
-        (continuous_weightedStart.comp_aestronglyMeasurable hG).aemeasurable
-      rw [r, ← hmap, integral_map am sm.aestronglyMeasurable]
-      refine integral_congr_ae (ae_of_all _ fun ω => ?_)
-      change chainMean κ (m + 1) (increments u) (weightedStart (G ω)) _ =
-        chainMean κ (m + 1) (increments u) (weightedStart (G ω)) _
+      rw [r]
+      refine integral_congr_ae (ae_of_all _ fun g => ?_)
+      change chainMean κ (m + 1) (increments u) g _ = chainMean κ (m + 1) (increments u) g _
       congr 1
       funext r
       change Fl (Ψ _) = Fl (π _)
       refine congrArg Fl (funext fun i => ?_)
       by_cases h : τ i = 0
       · simp only [hΨ, hπ, if_pos h, h, Fin.cons_zero]
-        change -(G ω (X i) * (1 + |X i|)) = -((1 + |X i|) * G ω (X i))
-        ring
-      · simp only [hΨ, hπ, if_neg h, Fin.cons_succ]
+      · simp only [hΨ, hπ, if_neg h]
         rw [← succτ i h, Fin.cons_succ]
     rw [lim] at conv
     have iZ : ∀ T, ∫ w, (Fb.compContinuous ⟨Ψ, cΨ⟩) (fun i =>
           -scaledHeight (exclusion p) (drift p) T w.2 (S T w.1).1 (S T w.1).2 (u (τ' i)) (X i),
-          fun j => startW T (S T w.1) (X j)) ∂((clockLaw ℤ).prod (clockLaw ℤ)) =
+          fun j => -prof T (S T w.1) (X j)) ∂((clockLaw ℤ).prod (clockLaw ℤ)) =
         ∫ w, Fl (Z T w) ∂((clockLaw ℤ).prod (clockLaw ℤ)) := by
       intro T
       refine integral_congr_ae (ae_of_all _ fun w => ?_)
@@ -597,15 +608,16 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : OneTimeAt p) {m : ℕ}
   exact law F
 
 /-- **Several times from one time.** -/
-theorem everyStartAt_of_oneTime (hd : 0 < drift p) (H : OneTimeAt p) : EveryStartAt p := by
+theorem everyStartAt_of_one_time (hd : 0 < drift p) (H : EveryStartN p 1) (Ht : TightAt p) :
+    EveryStartAt p := by
   have all : ∀ m, EveryStartN p m := by
     intro m
     induction m with
     | zero => exact everyStartN_zero p
     | succ m ih =>
       cases m with
-      | zero => exact everyStartN_one H
-      | succ m => exact everyStartN_succ hd H ih
+      | zero => exact H
+      | succ m => exact everyStartN_succ hd H Ht ih
   intro η a ha A hA h₀ hh κ hκ m n
   exact all m η a ha A hA h₀ hh κ hκ n
 

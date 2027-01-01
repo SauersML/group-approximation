@@ -141,12 +141,11 @@ F and T: use these, do not redo them.
 
 * `Markov`: `lintegral_state_add_local`, the Markov property of the process
   on the line at several times.
-* `SeveralTimes`: `everyStartAt_of_oneTime : 0 < drift p -> OneTimeAt p ->
-  EveryStartAt p`. T: you need only ONE time. `OneTimeAt` asks that the
-  height at time t, as a start (`restart`, `startW`), converges in law in the
-  weighted uniform norm to `kappa t (-h0)`.
+* `CompactStart`: `randomStart_compact`: random starts converging in law in
+  `C(R, R)` with a tight linear bound.
+* `SeveralTimes`: `everyStartAt_of_one_time : 0 < drift p -> EveryStartN p 1
+  -> TightAt p -> EveryStartAt p`. T: you need only ONE time: finitely many
+  points at one time, from fixed starts (`EveryStartN p 1`).
 
-D claims next: `OneTimeAt` from (a) convergence of the height at finitely many
-points at one time and (b) modulus and weighted tail bounds for the heights;
-then (b) itself for TASEP. T: deliver only (a) (and `KPZExists`); say here if
-you already started on (b).
+D does `TightAt (single 1 1)` next (modulus and linear bound). T: please do
+not duplicate it; if you already started on tightness, say so here.
