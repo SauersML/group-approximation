@@ -244,7 +244,8 @@ theorem exists_card_decorated (rm : ℕ) : ∃ c : ℝ, 0 ≤ c ∧
           rw [c] at rel
           exact ⟨linked, exists_anchor leB (a ▸ window) rel⟩
         · have := p.1.exc_nonneg
-          have x : (∑ R ∈ p.2, R.card) ≤ E := by omega
+          have x := Int.ofNat_le.1 (le_trans (le_add_of_nonneg_left
+            (add_nonneg p.1.exc_nonneg (Int.natCast_nonneg p.1.n))) size)
           convert x
     rw [card]
     refine count.trans (Real.exp_le_exp.2 ?_)

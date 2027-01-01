@@ -7,6 +7,8 @@ module
 public import Mathlib
 public import ColdIsingBox.Stepped.BlockDeco
 public import ColdIsingBox.Stepped.Local
+public import ColdIsingBox.Stepped.BlockData
+public import ColdIsingBox.Stepped.Chain
 
 /-!
 # The weight of a block (P7 S4, definitions)
