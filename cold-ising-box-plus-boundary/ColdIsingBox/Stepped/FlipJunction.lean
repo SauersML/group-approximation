@@ -79,7 +79,7 @@ theorem family_flipField (n : ℤ) (h : NearPath s σ a) (fw : FewWalls a) :
   have ha : IsConfig (diagH s σ) a := ⟨h.column, h.finite⟩
   have fam := isFamily_family P ha fw
   have fam' := (flipB (k := 2) n).isFamily_map (g' := flipG n (diagH s σ))
-    (fun x ↦ flip_base_flat n (diagH s σ) x) fam
+    (fun x ↦ flip_base_flat (g := diagH s σ) n x) fam
   have comp : compose ((flipB n).τ.map (rest a)) ((family a).image (flipB n).σ.map) =
       flipField n a := by
     funext x
