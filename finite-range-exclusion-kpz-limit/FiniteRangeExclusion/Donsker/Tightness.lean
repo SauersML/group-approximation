@@ -137,7 +137,7 @@ theorem donsker_continuous [IsProbabilityMeasure P] [IsProbabilityMeasure P']
   · -- finitely many values, from the weighted norm
     have ev : Continuous fun (w : ℝ →ᵇ ℝ) (q : Unit × s) => (1 + |(q.2 : ℝ)|) * w q.2 :=
       continuous_pi fun q => continuous_const.mul
-        (BoundedContinuousFunction.continuous_eval_const (x := (q.2 : ℝ)))
+        (continuous_eval_const (F := ℝ →ᵇ ℝ) (q.2 : ℝ))
     have conv := donsker_brownian (P := P') h hc hn hB (G.compContinuous ⟨_, ev⟩)
     have back : ∀ (f : ℝ → ℝ) (x : ℝ), wdiv f x = f x / (1 + |x|) →
         (1 + |x|) * wdiv f x = f x := by
