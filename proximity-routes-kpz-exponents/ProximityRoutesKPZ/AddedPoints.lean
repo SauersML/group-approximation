@@ -174,7 +174,7 @@ lemma exists_part {R : ℂ → ℂ → Prop} (hR : ∀ a b, R a b → R b a) {l 
 lemma glue {R : ℂ → ℂ → Prop} {l₁ l₂ : List ℂ} {s c t : ℂ} (h₁ : l₁.IsChain R)
     (h₂ : l₂.IsChain R) (hs : l₁.head? = some s) (hc₁ : l₁.getLast? = some c)
     (hc₂ : l₂.head? = some c) (ht : l₂.getLast? = some t) :
-    ∃ l : List ℂ, l.IsChain R ∧ (∀ v ∈ l, v ∈ l₁ ∨ v ∈ l₂) ∧ l.head? = some s ∧
+    ∃ l : List ℂ, l.IsChain R ∧ (∀ v, v ∈ l ↔ v ∈ l₁ ∨ v ∈ l₂) ∧ l.head? = some s ∧
       l.getLast? = some t ∧ pathLength l = pathLength l₁ + pathLength l₂ := by
   induction l₁ generalizing s with
   | nil => simp at hs
@@ -183,7 +183,10 @@ lemma glue {R : ℂ → ℂ → Prop} {l₁ l₂ : List ℂ} {s c t : ℂ} (h₁
     cases l₁ with
     | nil =>
       obtain rfl : a = c := by simpa using hc₁
-      exact ⟨l₂, h₂, fun v hv => Or.inr hv, hc₂, ht, by simp [pathLength]⟩
+      refine ⟨l₂, h₂, fun v => ⟨Or.inr, fun h => h.elim (fun h => ?_) id⟩, hc₂, ht,
+        by simp [pathLength]⟩
+      rw [List.mem_singleton.1 h]
+      exact List.mem_of_head? hc₂
     | cons b l₁ =>
       rw [List.isChain_cons_cons] at h₁
       obtain ⟨l, k1, k2, k3, k4, k5⟩ := ih (s := b) h₁.2 rfl
@@ -192,13 +195,10 @@ lemma glue {R : ℂ → ℂ → Prop} {l₁ l₂ : List ℂ} {s c t : ℂ} (h₁
       | nil => simp at k3
       | cons b' l =>
         obtain rfl : b' = b := by simpa using k3
-        refine ⟨a :: b' :: l, List.isChain_cons_cons.2 ⟨h₁.1, k1⟩, fun v hv => ?_, rfl,
+        refine ⟨a :: b' :: l, List.isChain_cons_cons.2 ⟨h₁.1, k1⟩, fun v => ?_, rfl,
           by simpa [List.getLast?_cons_cons] using k4, ?_⟩
-        · rcases List.mem_cons.1 hv with rfl | hv
-          · exact Or.inl List.mem_cons_self
-          · rcases k2 v hv with h | h
-            · exact Or.inl (List.mem_cons_of_mem _ h)
-            · exact Or.inr h
+        · rw [List.mem_cons (a := v) (b := a) (l := b' :: l), k2 v,
+            List.mem_cons (a := v) (b := a) (l := b' :: l₁), or_assoc]
         · simp only [pathLength] at k5 ⊢
           rw [k5, add_assoc]
 
@@ -554,7 +554,7 @@ lemma middle (hE : IsNetworkRule E) {s1 : ℝ} {p1 : ℂ} (hV : GeneralPosition 
     (ha : g.head? = some a) (hb : g.getLast? = some b)
     (hap : dist a p ≤ 145 / 100 * rad s) (hbp : dist b p1 ≤ 145 / 100 * rad s1) :
     ∃ (md : List ℂ) (u v : ℂ), u ∈ γ0 ∧ v ∈ γ1 ∧ md.IsChain (E V) ∧ (∀ z ∈ md, z ∈ V) ∧
-      md.head? = some u ∧ md.getLast? = some v ∧ pathLength md ≤ pathLength g ∧
+      md.head? = some u ∧ md.getLast? = some v ∧ md <:+: g ∧ pathLength md ≤ pathLength g ∧
       ∀ z ∈ md, 145 / 100 * rad s ≤ dist z p ∧ 145 / 100 * rad s1 ≤ dist z p1 := by
   have hbout := far1 b hbp
   obtain ⟨c, u, d, e, huγ, hd⟩ := exists_last (Q := fun v => v ∈ γ0) g
@@ -589,7 +589,7 @@ lemma middle (hE : IsNetworkRule E) {s1 : ℝ} {p1 : ℂ} (hV : GeneralPosition 
       rw [hmd, e'.1]
       rfl
   have mV : ∀ z ∈ md, z ∈ V := fun z hz => hgV z (inf.subset hz)
-  refine ⟨md, u, v, huγ, hvγ, hg.infix inf, mV, mh, by simp [hmd], pathLength_infix inf,
+  refine ⟨md, u, v, huγ, hvγ, hg.infix inf, mV, mh, by simp [hmd], inf, pathLength_infix inf,
     fun z hz => ⟨?_, ?_⟩⟩
   · by_contra hzp
     rw [not_le] at hzp
@@ -643,7 +643,8 @@ lemma splice (hE : IsNetworkRule E) {a0 f0 md f1 a1 : List ℂ} {x0 w0 u v w1 x1
     (h3 : f1.head? = some v) (l3 : f1.getLast? = some w1)
     (h4 : a1.head? = some x1) (l4 : a1.getLast? = some w1) :
     ∃ l : List ℂ, Connects E V {x0} {x1} l ∧ pathLength l
-      = pathLength a0 + pathLength f0 + pathLength md + pathLength f1 + pathLength a1 := by
+      = pathLength a0 + pathLength f0 + pathLength md + pathLength f1 + pathLength a1
+      ∧ (∀ z ∈ l, z ∈ a0 ∨ z ∈ f0 ∨ z ∈ md ∨ z ∈ f1 ∨ z ∈ a1) ∧ ∀ z ∈ md, z ∈ l := by
   have c4' : a1.reverse.IsChain (E V) := by
     rw [List.isChain_reverse]
     exact c4.imp fun _ _ h => Rate.adj_symm hE h
@@ -652,18 +653,23 @@ lemma splice (hE : IsNetworkRule E) {a0 f0 md f1 a1 : List ℂ} {x0 w0 u v w1 x1
   obtain ⟨b3, b3c, b3m, b3h, b3l, b3p⟩ := glue b2c c3 b2h b2l h3 l3
   obtain ⟨b4, b4c, b4m, b4h, b4l, b4p⟩ := glue b3c c4' b3h b3l
     (by rw [List.head?_reverse]; exact l4) (by rw [List.getLast?_reverse]; exact h4)
-  refine ⟨b4, ⟨fun z hz => ?_, b4c, ⟨x0, rfl, b4h⟩, ⟨x1, rfl, b4l⟩⟩, ?_⟩
-  · rcases b4m z hz with h | h
+  have src : ∀ z ∈ b4, z ∈ a0 ∨ z ∈ f0 ∨ z ∈ md ∨ z ∈ f1 ∨ z ∈ a1 := by
+    intro z hz
+    rcases (b4m z).1 hz with h | h
     swap
-    · exact m4 z (List.mem_reverse.1 h)
-    rcases b3m z h with h | h
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (List.mem_reverse.1 h))))
+    rcases (b3m z).1 h with h | h
     swap
-    · exact m3 z h
-    rcases b2m z h with h | h
+    · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
+    rcases (b2m z).1 h with h | h
     swap
-    · exact m2 z h
-    rcases b1m z h with h | h
-    exacts [m0 z h, m1 z h]
+    · exact Or.inr (Or.inr (Or.inl h))
+    rcases (b1m z).1 h with h | h
+    exacts [Or.inl h, Or.inr (Or.inl h)]
+  refine ⟨b4, ⟨fun z hz => ?_, b4c, ⟨x0, rfl, b4h⟩, ⟨x1, rfl, b4l⟩⟩, ?_, src,
+    fun z hz => (b4m z).2 (Or.inl ((b3m z).2 (Or.inl ((b2m z).2 (Or.inr hz)))))⟩
+  · rcases src z hz with h | h | h | h | h
+    exacts [m0 z h, m1 z h, m2 z h, m3 z h, m4 z h]
   · rw [b4p, b3p, b2p, b1p, Rate.pathLength_reverse]
 
 lemma routeDist_le {V S T : Set ℂ} {l : List ℂ} (h : Connects E V S T l) :
@@ -851,7 +857,7 @@ lemma change_le (hE : IsNetworkRule E) (hVf : ∀ R : ℝ, (V ∩ closedBall 0 R
       have single : ∀ z : ℂ, z ∈ V ∪ G → [z].IsChain (E (V ∪ G)) ∧ ∀ u ∈ [z], u ∈ V ∪ G :=
         fun z hz => ⟨List.isChain_singleton z, fun u hu => List.mem_singleton.1 hu ▸ hz⟩
       have hw'V : w' ∈ V ∪ G := Or.inl (hγ.mem w' hw')
-      obtain ⟨l, l1, l2⟩ := splice hE a1 fw (single w' hw'V).1 (single w' hw'V).1 b1 a2
+      obtain ⟨l, l1, l2, -⟩ := splice hE a1 fw (single w' hw'V).1 (single w' hw'V).1 b1 a2
         (fun z hz => Or.inl (f4 z hz)) (single w' hw'V).2 (single w' hw'V).2 b2 a3 a4 f2 f3
         (md := [w']) (f1 := [w']) rfl rfl rfl rfl b3 b4
       refine ⟨l, l1, ?_⟩
@@ -940,7 +946,7 @@ lemma change_le (hE : IsNetworkRule E) (hVf : ∀ R : ℝ, (V ∩ closedBall 0 R
     obtain ⟨g, gc, ge⟩ := ex0
     obtain ⟨a, ha, gh⟩ := gc.head
     obtain ⟨b, hb, gl⟩ := gc.last
-    obtain ⟨md, u, v, hu, hv, mc, mm, mh, ml, mp, mfar⟩ := middle hE hV h0 h1 far0 far1
+    obtain ⟨md, u, v, hu, hv, mc, mm, mh, ml, -, mp, mfar⟩ := middle hE hV h0 h1 far0 far1
       gc.chain gc.mem gh gl
       (by have := near0 a ha; rw [hrad]; linarith)
       (by have := near1 b hb; rw [hrad]; linarith)
@@ -960,7 +966,7 @@ lemma change_le (hE : IsNetworkRule E) (hVf : ∀ R : ℝ, (V ∩ closedBall 0 R
       reach J p1 γ1 hR1 h1 hR1J.1.2 F Subset.rfl placed1 (r : ℂ) (Or.inr (by simp [hF])) x1
     obtain ⟨f, f1, f2, f3, f4, f5⟩ := along hE (four_le_sc J) hR0.1 h0 placed0 hw0 hu
     obtain ⟨k, k1, k2, k3, k4, k5⟩ := along hE (four_le_sc J) hR1.1 h1 placed1 hv hw1
-    obtain ⟨l, l1, l2⟩ := splice hE a1 f1 mc' k1 b1 a2 (fun z hz => Or.inl (f4 z hz))
+    obtain ⟨l, l1, l2, -⟩ := splice hE a1 f1 mc' k1 b1 a2 (fun z hz => Or.inl (f4 z hz))
       (fun z hz => Or.inl (mm z hz)) (fun z hz => Or.inl (k4 z hz)) b2 a3 a4 f2 f3 mh ml k2 k3
       b3 b4
     refine (routeDist_le l1).trans ?_
@@ -1051,7 +1057,7 @@ lemma change_le (hE : IsNetworkRule E) (hVf : ∀ R : ℝ, (V ∩ closedBall 0 R
       exact no_jump hE (four_le_sc J) hR1.1 subset_union_left (Rate.adj_symm hE ebr)
         (by rw [hrad]; linarith) (by rw [hrad]; linarith)
         (by rw [hrad, dist_comm]; linarith)
-    obtain ⟨md, u, v, hu, hv, mc', mm, mh, ml, mp, -⟩ := middle hE hV h0 h1 far0 far1
+    obtain ⟨md, u, v, hu, hv, mc', mm, mh, ml, -, mp, -⟩ := middle hE hV h0 h1 far0 far1
       mc mV ha hb (by rw [hrad]; exact hap) (by rw [hrad]; exact hbp)
     have mpg : pathLength md ≤ pathLength g := by
       refine mp.trans (le_trans (pathLength_infix ?_) n6)
@@ -1064,7 +1070,7 @@ lemma change_le (hE : IsNetworkRule E) (hVf : ∀ R : ℝ, (V ∩ closedBall 0 R
     obtain ⟨f, f1, f2, f3, f4, f5⟩ := along hE (four_le_sc J) hR0.1 h0 (none p0) hw0 hu
     obtain ⟨k, k1, k2, k3, k4, k5⟩ := along hE (four_le_sc J) hR1.1 h1 (none p1) hv hw1
     rw [union_empty] at a1 a2 b1 b2 f1 k1
-    obtain ⟨l, l1, l2⟩ := splice hE a1 f1 mc' k1 b1 a2 f4 mm k4 b2 a3 a4 f2 f3 mh ml k2 k3 b3 b4
+    obtain ⟨l, l1, l2, -⟩ := splice hE a1 f1 mc' k1 b1 a2 f4 mm k4 b2 a3 a4 f2 f3 mh ml k2 k3 b3 b4
     have route : Connects E V (nearest V 0) (nearest V (r : ℂ)) l := by
       refine ⟨l1.mem, l1.chain, ?_, ?_⟩
       · obtain ⟨x, hx, h⟩ := l1.head
@@ -1077,6 +1083,382 @@ lemma change_le (hE : IsNetworkRule E) (hVf : ∀ R : ℝ, (V ∩ closedBall 0 R
     rw [hrad] at f5 k5
     rw [l2, ← ge]
     linarith
+  rw [abs_le]
+  constructor <;> linarith
+
+/-! ### How far the route strays when the points are added -/
+
+lemma dist_head_le : ∀ (l : List ℂ) (x : ℂ), l.head? = some x → ∀ v ∈ l,
+    dist v x ≤ pathLength l
+  | [], _, h, _, _ => by simp at h
+  | [a], x, h, v, hv => by
+    obtain rfl : a = x := by simpa using h
+    rw [List.mem_singleton.1 hv, dist_self]
+    exact pathLength_nonneg _
+  | a :: b :: l, x, h, v, hv => by
+    obtain rfl : a = x := by simpa using h
+    rcases List.mem_cons.1 hv with rfl | hv
+    · rw [dist_self]
+      exact pathLength_nonneg _
+    have h1 := dist_head_le (b :: l) b rfl v hv
+    have t := dist_triangle v b a
+    rw [dist_comm b a] at t
+    simp only [pathLength] at h1 ⊢
+    linarith
+
+lemma dist_last_le (l : List ℂ) (y : ℂ) (h : l.getLast? = some y) (v : ℂ) (hv : v ∈ l) :
+    dist v y ≤ pathLength l := by
+  have := dist_head_le l.reverse y (by rw [List.head?_reverse]; exact h) v
+    (List.mem_reverse.2 hv)
+  rwa [Rate.pathLength_reverse] at this
+
+lemma pathLength_mid (u : ℂ) (b : List ℂ) : ∀ a : List ℂ,
+    pathLength (a ++ u :: b) = pathLength (a ++ [u]) + pathLength (u :: b)
+  | [] => by simp [pathLength]
+  | [x] => by simp [pathLength]
+  | x :: y :: t => by
+    have ih := pathLength_mid u b (y :: t)
+    simp only [List.cons_append, pathLength] at ih ⊢
+    linarith
+
+/-- Moving the ends of a segment a little changes the distance from it a little. -/
+lemma infDist_segment_le {a b c d v : ℂ} {δ : ℝ} (h1 : dist a c ≤ δ) (h2 : dist b d ≤ δ) :
+    Metric.infDist v (segment ℝ a b) ≤ Metric.infDist v (segment ℝ c d) + δ := by
+  have key : Metric.infDist v (segment ℝ a b) - δ ≤ Metric.infDist v (segment ℝ c d) := by
+    refine (Metric.le_infDist ⟨c, left_mem_segment ℝ c d⟩).2 fun w hw => ?_
+    obtain ⟨α, β, hα, hβ, hαβ, rfl⟩ := hw
+    have m : α • a + β • b ∈ segment ℝ a b := ⟨α, β, hα, hβ, hαβ, rfl⟩
+    have e : dist (α • c + β • d) (α • a + β • b) ≤ δ := by
+      rw [dist_comm, dist_eq_norm]
+      have e' : α • a + β • b - (α • c + β • d) = α • (a - c) + β • (b - d) := by
+        rw [smul_sub, smul_sub]
+        abel
+      rw [e']
+      refine (norm_add_le _ _).trans ?_
+      rw [norm_smul, norm_smul, Real.norm_of_nonneg hα, Real.norm_of_nonneg hβ,
+        ← dist_eq_norm, ← dist_eq_norm]
+      have x1 := mul_le_mul_of_nonneg_left h1 hα
+      have x2 := mul_le_mul_of_nonneg_left h2 hβ
+      have : α * δ + β * δ = δ := by rw [← add_mul, hαβ, one_mul]
+      linarith
+    have t := Metric.infDist_le_dist_of_mem (x := v) m
+    have t' := dist_triangle v (α • c + β • d) (α • a + β • b)
+    linarith
+  linarith
+
+lemma wandering_nonneg' (l : List ℂ) : 0 ≤ wandering l :=
+  Real.sSup_nonneg (by rintro _ ⟨v, -, rfl⟩; exact Metric.infDist_nonneg)
+
+/-- Two walks whose points are shared or close to the ends stray about equally far. -/
+lemma wandering_le_of {l l' : List ℂ} {a b c d : ℂ} {δ K : ℝ}
+    (ha : l.head? = some a) (hb : l.getLast? = some b)
+    (hc : l'.head? = some c) (hd : l'.getLast? = some d)
+    (hac : dist a c ≤ δ) (hbd : dist b d ≤ δ) (hδ : 0 ≤ δ) (hδK : δ ≤ K)
+    (h : ∀ v ∈ l, v ∈ l' ∨ dist v a ≤ K ∨ dist v b ≤ K) :
+    wandering l ≤ wandering l' + K := by
+  have e1 : l.headD 0 = a := by rw [List.headD_eq_head?_getD, ha]; rfl
+  have e2 : l.getLastD 0 = b := by rw [List.getLastD_eq_getLast?, hb]; rfl
+  have e3 : l'.headD 0 = c := by rw [List.headD_eq_head?_getD, hc]; rfl
+  have e4 : l'.getLastD 0 = d := by rw [List.getLastD_eq_getLast?, hd]; rfl
+  have w0 := wandering_nonneg' l'
+  unfold wandering at w0 ⊢
+  rw [e1, e2, e3, e4] at *
+  refine Real.sSup_le ?_ (add_nonneg w0 (hδ.trans hδK))
+  rintro _ ⟨v, hv, rfl⟩
+  dsimp only
+  rcases h v hv with h' | h' | h'
+  · have t := infDist_segment_le (v := v) hac hbd
+    have bdd : BddAbove ((fun v => Metric.infDist v (segment ℝ c d)) '' {v | v ∈ l'}) :=
+      (l'.finite_toSet.image _).bddAbove
+    have := le_csSup bdd (mem_image_of_mem _ (show v ∈ {v | v ∈ l'} from h'))
+    linarith
+  · have := Metric.infDist_le_dist_of_mem (x := v) (left_mem_segment ℝ a b)
+    linarith
+  · have := Metric.infDist_le_dist_of_mem (x := v) (right_mem_segment ℝ a b)
+    linarith
+
+/-- The way from a point well inside to some point of the fence. -/
+lemma reach_fence (hE : IsNetworkRule E) (hV : GeneralPosition V)
+    (hVf : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite)
+    (hex : ∀ F : Set ℂ, F.Finite → ∀ S T : Set ℂ, S.Finite → S ⊆ V ∪ F → T ⊆ V ∪ F →
+      S.Nonempty → T.Nonempty →
+      ∃ l, Connects E (V ∪ F) S T l ∧ pathLength l = routeDist E (V ∪ F) S T)
+    {i : ℕ} {p : ℂ} {γ : List ℂ} (hR : Irregular.Ring V i p) (hγ : IsFence V (sc i) p γ)
+    (hcnt : (V ∩ ball p (sa i)).ncard ≤ ⌊sa i ^ 3⌋₊) {x : ℂ} (hx : x ∈ V)
+    (hxp : dist x p ≤ sa i / 2) :
+    ∃ (m : List ℂ) (w : ℂ), w ∈ γ ∧ m.IsChain (E V) ∧ (∀ v ∈ m, v ∈ V) ∧
+      m.head? = some x ∧ m.getLast? = some w ∧ pathLength m ≤ 13 * sa i ^ 4 := by
+  obtain ⟨w0, hw0, -⟩ := hγ.closed
+  have hw0γ := List.mem_of_mem_head? hw0
+  obtain ⟨l, hl, -⟩ := hex ∅ finite_empty {x} {w0} (finite_singleton _)
+    (by rw [union_empty]; simpa using hx) (by rw [union_empty]; simpa using hγ.mem w0 hw0γ)
+    (singleton_nonempty _) (singleton_nonempty _)
+  obtain ⟨x', hx', hh⟩ := hl.head
+  obtain ⟨y', hy', hlast⟩ := hl.last
+  rw [mem_singleton_iff] at hx' hy'
+  subst x' y'
+  have := to_fence (F := ∅) hE (four_le_sc i) hR.1 hV hγ (fun f hf => hf.elim) finite_empty
+    (by simp) hVf hcnt hR.2 (Or.inl hx) hxp hl.chain hl.mem hh hlast hw0γ
+  simpa only [union_empty] using this
+
+/-- **The added points change the shortest route only near its ends.** For one configuration
+which is regular at all scales from `J` on around both places, and `r` large compared with that
+scale: a shortest route between the two added points is matched by a route between the points
+nearest to `0` and `r` which is almost shortest and strays about equally far. -/
+lemma wander_change (hE : IsNetworkRule E) (hVf : ∀ R : ℝ, (V ∩ closedBall 0 R).Finite)
+    (hV : GeneralPosition V)
+    (hex : ∀ F : Set ℂ, F.Finite → ∀ S T : Set ℂ, S.Finite → S ⊆ V ∪ F → T ⊆ V ∪ F →
+      S.Nonempty → T.Nonempty →
+      ∃ l, Connects E (V ∪ F) S T l ∧ pathLength l = routeDist E (V ∪ F) S T)
+    {r : ℝ} (hr : 0 ≤ r) {J : ℕ} (hJ : ∀ i, J ≤ i → Reg V i (cellOf 0) ∧ Reg V i (cellOf r))
+    (hfar : 8 * sa J ≤ r) {g : List ℂ} (gc : Connects E (V ∪ {0, (r : ℂ)}) {0} {(r : ℂ)} g)
+    (ge : pathLength g = routeDist E (V ∪ {0, (r : ℂ)}) {0} {(r : ℂ)}) :
+    ∃ l, Connects E V (nearest V 0) (nearest V (r : ℂ)) l ∧
+      pathLength l ≤ routeDist E V (nearest V 0) (nearest V (r : ℂ)) + 60 * sa (J + 6) ^ 4 ∧
+      |wandering l - wandering g| ≤ 60 * sa (J + 6) ^ 4 := by
+  have change := change_le hE hVf hV hex hr hJ
+  set p0 : ℂ := xc (cellOf 0) with hp0
+  set p1 : ℂ := xc (cellOf r) with hp1
+  have d0 : dist (0 : ℂ) p0 ≤ 1 := by simpa using dist_cellOf 0
+  have d1 : dist (r : ℂ) p1 ≤ 1 := dist_cellOf r
+  obtain ⟨⟨n0, hn0⟩, near0⟩ := nearest_close (hJ J le_rfl).1.1 d0 hVf
+  obtain ⟨⟨n1, hn1⟩, near1⟩ := nearest_close (hJ J le_rfl).2.1 d1 hVf
+  have hb0 := near0 n0 hn0
+  have hb1 := near1 n1 hn1
+  have hsaJ : 400 * 4 ^ 10 ≤ sa J := by
+    rw [sa_eq]
+    have : (1 : ℝ) ≤ 2 ^ J := one_le_pow₀ one_le_two
+    linarith
+  have sa6 : sa (J + 6) = 64 * sa J := by
+    rw [sa_eq, sa_eq, pow_add]
+    ring
+  have hR0J := (hJ J le_rfl).1
+  have hR1J := (hJ J le_rfl).2
+  have hR0 : Irregular.Ring V J p0 := hR0J.2 J le_rfl
+  have hR1 : Irregular.Ring V J p1 := hR1J.2 J le_rfl
+  obtain ⟨γ0, h0⟩ := exists_fence hVf (four_le_sc J) hR0.1
+  obtain ⟨γ1, h1⟩ := exists_fence hVf (four_le_sc J) hR1.1
+  have hrad : rad (sc J) = sa J := rfl
+  have nr : dist (0 : ℂ) (r : ℂ) = r := by
+    rw [dist_zero_left, Complex.norm_real, Real.norm_of_nonneg hr]
+  have d01 : r - 2 ≤ dist p0 p1 := by
+    have t := dist_triangle4 (0 : ℂ) p0 p1 (r : ℂ)
+    rw [dist_comm p1] at t
+    linarith
+  have far : ∀ v p q : ℂ, r - 2 ≤ dist p q → dist v p ≤ 155 / 100 * sa J →
+      155 / 100 * sa J ≤ dist v q := by
+    intro v p q hpq hv
+    have t := dist_triangle p v q
+    rw [dist_comm p v] at t
+    linarith
+  have d10 : r - 2 ≤ dist p1 p0 := by rw [dist_comm]; exact d01
+  have y0 : dist n0 p0 ≤ sa J / 2 := by linarith
+  have y1 : dist n1 p1 ≤ sa J / 2 := by linarith
+  have far0 : ∀ v, dist v p0 ≤ 155 / 100 * rad (sc J) → 155 / 100 * rad (sc J) ≤ dist v p1 :=
+    fun v hv => far v p0 p1 d01 hv
+  have far1 : ∀ v, dist v p1 ≤ 145 / 100 * rad (sc J) → 155 / 100 * rad (sc J) ≤ dist v p0 :=
+    fun v hv => far v p1 p0 d10 (by rw [hrad] at hv; linarith)
+  -- the part of the route between its last visit to `0` and the next visit to `r`
+  obtain ⟨x, hx, gh⟩ := gc.head
+  obtain ⟨y, hy, gl⟩ := gc.last
+  rw [mem_singleton_iff] at hx hy
+  subst x y
+  have ne0r : (r : ℂ) ≠ 0 := by
+    intro h
+    have : r = 0 := by exact_mod_cast h
+    linarith
+  obtain ⟨c, z0, e, eg, hz0, he⟩ := exists_last (Q := fun v => v = 0) g
+    ⟨0, List.mem_of_head? gh, rfl⟩
+  subst z0
+  have re : (r : ℂ) ∈ e := by
+    have := List.mem_of_getLast? gl
+    rw [eg] at gl
+    rw [List.getLast?_append_cons] at gl
+    rcases List.mem_cons.1 (List.mem_of_getLast? gl) with h | h
+    exacts [(ne0r h).elim, h]
+  obtain ⟨m, z1, d, ee, hz1, hm⟩ := exists_first (Q := fun v => v = (r : ℂ)) e ⟨_, re, rfl⟩
+  subst z1
+  have inf : 0 :: (m ++ [(r : ℂ)]) <:+: g := ⟨c, d, by rw [eg, ee]; simp⟩
+  have n1' : (0 :: (m ++ [(r : ℂ)])).IsChain (E (V ∪ {0, (r : ℂ)})) := gc.chain.infix inf
+  have mV : ∀ v ∈ m, v ∈ V := by
+    intro v hv
+    have hve : v ∈ e := by rw [ee]; exact List.mem_append_left _ hv
+    have hvg : v ∈ g := by
+      rw [eg]
+      exact List.mem_append_right _ (List.mem_cons_of_mem _ hve)
+    rcases gc.mem v hvg with h | h
+    · exact h
+    rcases h with h | h
+    · exact (he v hve h).elim
+    rw [mem_singleton_iff] at h
+    exact (hm v hv h).elim
+  have mne : m ≠ [] := by
+    rintro rfl
+    have e' : E (V ∪ {0, (r : ℂ)}) 0 (r : ℂ) := (List.isChain_cons_cons.1 n1').1
+    have far' := far (r : ℂ) p1 p0 d10 (by linarith)
+    exact no_jump hE (four_le_sc J) hR0.1 subset_union_left e' (by rw [hrad]; linarith)
+      (by rw [hrad]; linarith) (by rw [hrad, nr]; linarith)
+  obtain ⟨a, ha⟩ : ∃ a, m.head? = some a := by
+    cases m with
+    | nil => exact (mne rfl).elim
+    | cons a m => exact ⟨a, rfl⟩
+  obtain ⟨b, hb⟩ : ∃ b, m.getLast? = some b :=
+    ⟨m.getLast mne, List.getLast?_eq_some_getLast mne⟩
+  have mc : m.IsChain (E V) := by
+    have inf' : m <:+: 0 :: (m ++ [(r : ℂ)]) := ⟨[0], [(r : ℂ)], by simp⟩
+    exact (n1'.infix inf').imp fun _ _ h => adj_of_subset hE subset_union_left h
+  have e0a : E (V ∪ {0, (r : ℂ)}) 0 a := by
+    cases m with
+    | nil => exact (mne rfl).elim
+    | cons c' m =>
+      obtain rfl : c' = a := by simpa using ha
+      exact (List.isChain_cons_cons.1 n1').1
+  have ebr : E (V ∪ {0, (r : ℂ)}) b (r : ℂ) := by
+    have e' : 0 :: (m ++ [(r : ℂ)]) = (0 :: m.dropLast) ++ [b, (r : ℂ)] := by
+      have hbl : m.getLast mne = b := by
+        rw [List.getLast?_eq_some_getLast mne] at hb
+        exact Option.some.inj hb
+      conv_lhs => rw [← List.dropLast_concat_getLast mne]
+      rw [hbl]
+      simp
+    rw [e'] at n1'
+    exact (List.isChain_cons_cons.1 (n1'.suffix (List.suffix_append _ _))).1
+  have hap : dist a p0 ≤ 145 / 100 * sa J := by
+    by_contra h
+    have t' := dist_triangle a 0 p0
+    rw [dist_comm a 0] at t'
+    exact no_jump hE (four_le_sc J) hR0.1 subset_union_left e0a (by rw [hrad]; linarith)
+      (by rw [hrad]; linarith) (by rw [hrad]; linarith)
+  have hbp : dist b p1 ≤ 145 / 100 * sa J := by
+    by_contra h
+    have t' := dist_triangle b (r : ℂ) p1
+    exact no_jump hE (four_le_sc J) hR1.1 subset_union_left (Rate.adj_symm hE ebr)
+      (by rw [hrad]; linarith) (by rw [hrad]; linarith)
+      (by rw [hrad, dist_comm]; linarith)
+  obtain ⟨md, u, v, hu, hv, mc', mm, mh, ml, minf, -, -⟩ := middle hE hV h0 h1 far0 far1
+    mc mV ha hb (by rw [hrad]; exact hap) (by rw [hrad]; exact hbp)
+  obtain ⟨a0, w0, hw0, a1, a2, a3, a4, a5⟩ :=
+    reach_fence hE hV hVf hex hR0 h0 hR0J.1.2 hn0.1 y0
+  obtain ⟨b0, w1, hw1, b1, b2, b3, b4, b5⟩ :=
+    reach_fence hE hV hVf hex hR1 h1 hR1J.1.2 hn1.1 y1
+  have none : ∀ (p : ℂ), ∀ f ∈ (∅ : Set ℂ), Placed V (sc J) p f := fun p f hf => hf.elim
+  obtain ⟨f, f1, f2, f3, f4, f5⟩ := along hE (four_le_sc J) hR0.1 h0 (none p0) hw0 hu
+  obtain ⟨k, k1, k2, k3, k4, k5⟩ := along hE (four_le_sc J) hR1.1 h1 (none p1) hv hw1
+  rw [union_empty] at f1 k1
+  obtain ⟨l, l1, l2, lsrc, lmd⟩ := splice hE a1 f1 mc' k1 b1 a2 f4 mm k4 b2 a3 a4 f2 f3 mh ml k2 k3
+    b3 b4
+  have route : Connects E V (nearest V 0) (nearest V (r : ℂ)) l := by
+    refine ⟨l1.mem, l1.chain, ?_, ?_⟩
+    · obtain ⟨x, hx, h⟩ := l1.head
+      rw [mem_singleton_iff] at hx
+      exact ⟨n0, hn0, hx ▸ h⟩
+    · obtain ⟨x, hx, h⟩ := l1.last
+      rw [mem_singleton_iff] at hx
+      exact ⟨n1, hn1, hx ▸ h⟩
+  have lh : l.head? = some n0 := by
+    obtain ⟨x, hx, h⟩ := l1.head
+    rw [mem_singleton_iff] at hx
+    exact hx ▸ h
+  have ll : l.getLast? = some n1 := by
+    obtain ⟨x, hx, h⟩ := l1.last
+    rw [mem_singleton_iff] at hx
+    exact hx ▸ h
+  -- the lengths
+  have p4 : 0 ≤ sa J ^ 4 := pow_nonneg (by linarith) 4
+  have hK : sa (J + 6) ^ 4 = 16777216 * sa J ^ 4 := by rw [sa6]; ring
+  rw [hrad] at f5 k5
+  have llen : pathLength l ≤ pathLength md + 28 * sa J ^ 4 := by rw [l2]; linarith
+  have Dl := routeDist_le route
+  -- the route with the added points around the shared part
+  obtain ⟨m1, m2, em⟩ := minf
+  obtain ⟨t1, et1⟩ : ∃ t, md = u :: t := by
+    cases md with
+    | nil => simp at mh
+    | cons z t => exact ⟨t, by rw [show z = u by simpa using mh]⟩
+  obtain ⟨t2, et2⟩ : ∃ t, md = t ++ [v] := by
+    have ne : md ≠ [] := by rw [et1]; simp
+    refine ⟨md.dropLast, ?_⟩
+    have hbl : md.getLast ne = v := by
+      rw [List.getLast?_eq_some_getLast ne] at ml
+      exact Option.some.inj ml
+    rw [← hbl, List.dropLast_concat_getLast]
+  set P : List ℂ := c ++ 0 :: m1 with hP
+  set S : List ℂ := m2 ++ (r : ℂ) :: d with hS
+  have gsplit : g = P ++ md ++ S := by
+    rw [eg, ee, ← em, hP, hS]
+    simp
+  have len1 : pathLength g = pathLength (P ++ [u]) + pathLength (md ++ S) := by
+    have e' : g = P ++ u :: (t1 ++ S) := by rw [gsplit, et1]; simp
+    have e'' : md ++ S = u :: (t1 ++ S) := by rw [et1]; simp
+    rw [e', pathLength_mid, e'']
+  have len2 : pathLength (md ++ S) = pathLength md + pathLength (v :: S) := by
+    have e' : md ++ S = t2 ++ v :: S := by rw [et2]; simp
+    rw [e', pathLength_mid, ← et2]
+  have gh' : (P ++ [u]).head? = some 0 := by
+    have e' : g = (P ++ [u]) ++ (t1 ++ S) := by rw [gsplit, et1]; simp
+    have ne : P ++ [u] ≠ [] := by simp
+    rw [e', List.head?_append_of_ne_nil _ ne] at gh
+    exact gh
+  have gl' : (v :: S).getLast? = some (r : ℂ) := by
+    have e' : g = (P ++ t2) ++ v :: S := by rw [gsplit, et2]; simp
+    rw [e', List.getLast?_append_cons] at gl
+    exact gl
+  rw [abs_le] at change
+  have ends : pathLength (P ++ [u]) + pathLength (v :: S) ≤ 58 * sa (J + 6) ^ 4 := by
+    rw [hK] at change ⊢
+    linarith [change.2]
+  have n01 := pathLength_nonneg (P ++ [u])
+  have n02 := pathLength_nonneg (v :: S)
+  have mdg : pathLength md ≤ pathLength g := by linarith
+  have e0n : dist n0 0 ≤ sa J := by
+    have t := dist_triangle n0 p0 0
+    rw [dist_comm p0] at t
+    linarith
+  have ern : dist n1 (r : ℂ) ≤ sa J := by
+    have t := dist_triangle n1 p1 (r : ℂ)
+    rw [dist_comm p1] at t
+    linarith
+  have saK : sa J ≤ 60 * sa (J + 6) ^ 4 := by
+    have : sa J ≤ sa J ^ 4 := le_self_pow₀ (by linarith) (by norm_num)
+    rw [hK]
+    linarith
+  refine ⟨l, route, by rw [hK] at change ⊢; linarith [change.1, change.2], ?_⟩
+  have near_l : ∀ z ∈ l, z ∈ g ∨ dist z n0 ≤ 60 * sa (J + 6) ^ 4
+      ∨ dist z n1 ≤ 60 * sa (J + 6) ^ 4 := by
+    intro z hz
+    have big : 28 * sa J ^ 4 ≤ 60 * sa (J + 6) ^ 4 := by rw [hK]; linarith
+    rcases lsrc z hz with h | h | h | h | h
+    · have := dist_head_le a0 n0 a3 z h
+      exact Or.inr (Or.inl (by linarith))
+    · have x1 := dist_head_le f w0 f2 z h
+      have x2 := dist_head_le a0 n0 a3 w0 (List.mem_of_getLast? a4)
+      have t := dist_triangle z w0 n0
+      exact Or.inr (Or.inl (by linarith))
+    · refine Or.inl ?_
+      rw [gsplit]
+      exact List.mem_append_left _ (List.mem_append_right _ h)
+    · have x1 := dist_last_le k w1 k3 z h
+      have x2 := dist_head_le b0 n1 b3 w1 (List.mem_of_getLast? b4)
+      have t := dist_triangle z w1 n1
+      exact Or.inr (Or.inr (by linarith))
+    · have := dist_head_le b0 n1 b3 z h
+      exact Or.inr (Or.inr (by linarith))
+  have near_g : ∀ z ∈ g, z ∈ l ∨ dist z 0 ≤ 60 * sa (J + 6) ^ 4
+      ∨ dist z (r : ℂ) ≤ 60 * sa (J + 6) ^ 4 := by
+    intro z hz
+    have s6 : 0 ≤ sa (J + 6) ^ 4 := by rw [hK]; linarith
+    rw [gsplit, List.mem_append, List.mem_append] at hz
+    rcases hz with (h | h) | h
+    · have := dist_head_le (P ++ [u]) 0 gh' z (List.mem_append_left _ h)
+      exact Or.inr (Or.inl (by linarith))
+    swap
+    · have := dist_last_le (v :: S) (r : ℂ) gl' z (List.mem_cons_of_mem _ h)
+      exact Or.inr (Or.inr (by linarith))
+    exact Or.inl (lmd z h)
+  have hδ : 0 ≤ sa J := by linarith
+  have w1' := wandering_le_of (l := l) (l' := g) lh ll gh gl e0n ern hδ saK near_l
+  have w2' := wandering_le_of (l := g) (l' := l) gh gl lh ll (by rw [dist_comm]; exact e0n)
+    (by rw [dist_comm]; exact ern) hδ saK near_g
   rw [abs_le]
   constructor <;> linarith
 
