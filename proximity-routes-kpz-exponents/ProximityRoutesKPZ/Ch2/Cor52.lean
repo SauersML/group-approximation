@@ -788,7 +788,7 @@ theorem exists_mean_cross (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwork
       ((Im j).comp measurable_fst).mul ((Gm j).comp measurable_snd)
     have Fint : ∫⁻ p, F p.1 ∂(P.prod P) = ∫⁻ a, F a ∂P := by
       rw [lintegral_prod (fun p : Ω × Ω => F p.1) (Fm.comp measurable_fst).aemeasurable]
-      exact lintegral_congr fun a => by rw [lintegral_const, measure_univ, mul_one]
+      exact lintegral_congr fun a => by simp
     have Sint : ∫⁻ p, ∑ j ∈ S, (Ej j).indicator (fun _ => (1 : ℝ≥0∞)) p.1 * G j p.2 ∂(P.prod P)
         = ∫⁻ a, F a ∂P := by
       rw [lintegral_finsetSum _ fun j _ => termm j]
