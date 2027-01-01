@@ -35,7 +35,8 @@ theorem Fluct.of_map {A : Type*} [MeasurableSpace A] {Q : Measure A} [IsFiniteMe
   unfold Measure.real
   refine ENNReal.toReal_mono (measure_ne_top Q _) ?_
   rw [← law]
-  exact Measure.le_map_apply hY.aemeasurable _
+  exact Measure.le_map_apply hY.aemeasurable
+    {ω | ∃ y ∈ Icc a (a + L), b < |f ω y - f ω a|}
 
 theorem rescale_sub_rescale {T : ℝ} (hT : 0 < T) (c : ℝ) (η : Config) (a : ℤ) (x y : ℝ) :
     rescale T c (heightOf η a) x - rescale T c (heightOf η a) y =
@@ -175,7 +176,7 @@ theorem equilibrium_of_fdd {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'
   refine ⟨Finset.univ.inf' Finset.univ_nonempty δ,
     (Finset.lt_inf'_iff _).2 fun k _ => δ0 k, ?_⟩
   filter_upwards [eventually_all.2 h] with T hT
-  refine le_trans (measureReal_mono (t := ⋃ k ∈ (Finset.univ : Finset (Fin (n + 1))),
+  refine le_trans (measureReal_mono (s₂ := ⋃ k ∈ (Finset.univ : Finset (Fin (n + 1))),
     {ω | ∃ x ∈ Icc (-K) K, ∃ y ∈ Icc (-K) K, |x - y| ≤ δ k ∧
       η < |heightVector R d T t ω k x - heightVector R d T t ω k y|}) ?_ (measure_ne_top _ _))
     ((measureReal_biUnion_finset_le _ _).trans ((Finset.sum_le_sum fun k _ => hT k).trans_eq ?_))
