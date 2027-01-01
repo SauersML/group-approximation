@@ -229,4 +229,240 @@ structure WalkScaling {α : Type*} (l : Filter α) (δ : α → ℝ) (n : α →
   contB : Continuous fun q : ℝ × ℝ => Bl q.1 q.2
   boundB : ∀ σ z, |Bl σ z| ≤ M
 
+variable {α : Type*} {l : Filter α} {δ : α → ℝ} {n : α → ℕ} {y : α → ℕ → ℤ} {w c : α → ℤ}
+  {B : α → ℕ → ℤ → ℝ} {h : ℝ → ℝ} {Bl : ℝ → ℝ → ℝ} {a M : ℝ}
+
+/-- The path of the walk, read off the weighted function. -/
+def pathOf (x : ℝ →ᵇ ℝ) (σ : ℝ) : ℝ := x σ * (1 + |σ|)
+
+theorem continuous_pathOf (x : ℝ →ᵇ ℝ) : Continuous (pathOf x) :=
+  x.continuous.mul (continuous_const.add continuous_abs)
+
+theorem abs_pathOf_sub_le (x x' : ℝ →ᵇ ℝ) (σ : ℝ) :
+    |pathOf x σ - pathOf x' σ| ≤ dist x x' * (1 + |σ|) := by
+  unfold pathOf
+  rw [← sub_mul, abs_mul, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 1 + |σ|)]
+  refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+  rw [← Real.dist_eq]
+  exact BoundedContinuousFunction.dist_coe_le_dist σ
+
+/-- The value of the walk on the shared sample space. -/
+noncomputable def walkVal (y : α → ℕ → ℤ) (B : α → ℕ → ℤ → ℝ) (n : α → ℕ) (w : α → ℤ)
+    (i : α) (u : ℤ → ℕ) : ℝ :=
+  stopVal (y i) (B i) (n i) 0 (w i) fun k : ℕ => u k
+
+/-- **Continuous convergence of the stopped values.** -/
+theorem tendsto_walkVal (H : WalkScaling l δ n y w c B h Bl a M) {β : Type*} {m : Filter β}
+    {i : β → α} (hi : Tendsto i m l) {u : β → ℤ → ℕ} {x : ℝ →ᵇ ℝ} {p : β → ℝ →ᵇ ℝ}
+    (hp : Tendsto p m (𝓝 x))
+    (hpath : ∀ b (j : ℕ), pathOf (p b) (j * δ (i b) ^ 2)
+      = δ (i b) * walk (fun z => xi z (u b)) j)
+    (hc : ContinuousAt (hit fun σ : ℝ≥0 => pathOf x σ - h σ) (-a)) :
+    Tendsto (fun b => walkVal y B n w (i b) (u b)) m (𝓝 (limitVal h Bl a (pathOf x))) := by
+  set g : ℝ≥0 → ℝ := fun σ => pathOf x σ - h σ with hg
+  set δ' : β → ℝ≥0 := fun b => ⟨δ (i b), (H.pos _).le⟩ with hδ'
+  set grid : β → ℕ → ℝ≥0 := fun b j => j * δ' b ^ 2 with hgrid
+  set S : β → Set ℝ≥0 := fun b => {σ | ∃ j < n (i b), σ = grid b j} with hS
+  set gn : β → ℝ≥0 → ℝ := fun b σ => pathOf (p b) σ
+    - δ (i b) * (y (i b) ⌊(σ : ℝ) / δ (i b) ^ 2⌋₊ + 2 * ⌊(σ : ℝ) / δ (i b) ^ 2⌋₊ - c (i b))
+    with hgn
+  set v : β → ℝ := fun b => -(δ (i b) * (w (i b) - c (i b))) with hv
+  have hcoe : ∀ b j, ((grid b j : ℝ≥0) : ℝ) = j * δ (i b) ^ 2 := by
+    intro b j
+    simp only [hgrid, hδ', NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_pow, NNReal.coe_mk]
+  have hδ0 : Tendsto (fun b => δ (i b)) m (𝓝 0) := H.zero.comp hi
+  have hfloor : ∀ b (j : ℕ), ⌊((grid b j : ℝ≥0) : ℝ) / δ (i b) ^ 2⌋₊ = j := by
+    intro b j
+    have : δ (i b) ^ 2 ≠ 0 := pow_ne_zero _ (H.pos _).ne'
+    rw [hcoe, mul_div_assoc, div_self this, mul_one, Nat.floor_natCast]
+  have hunif : ∀ T : ℝ≥0, ∀ e > 0, ∀ᶠ b in m, ∀ σ ∈ S b, σ ≤ T → |gn b σ - g σ| < e := by
+    intro T e he
+    have h1 := hi.eventually (H.boundary T (e / 2) (half_pos he))
+    have h2 : ∀ᶠ b in m, dist (p b) x * (1 + T) < e / 2 := by
+      have := (tendsto_iff_dist_tendsto_zero.1 hp).mul_const (1 + (T : ℝ))
+      rw [zero_mul] at this
+      exact this.eventually_lt_const (half_pos he)
+    filter_upwards [h1, h2] with b hb1 hb2 σ hσ hσT
+    obtain ⟨j, _, rfl⟩ := hσ
+    have hle : (j : ℝ) * δ (i b) ^ 2 ≤ T := by
+      rw [← hcoe]
+      exact_mod_cast hσT
+    have h3 := hb1 j (by rwa [mul_comm])
+    have h4 := abs_pathOf_sub_le (p b) x (j * δ (i b) ^ 2)
+    have h5 : |(j : ℝ) * δ (i b) ^ 2| = j * δ (i b) ^ 2 := abs_of_nonneg (by positivity)
+    rw [h5] at h4
+    have h6 : dist (p b) x * (1 + j * δ (i b) ^ 2) ≤ dist (p b) x * (1 + T) :=
+      mul_le_mul_of_nonneg_left (by linarith) dist_nonneg
+    have e1 : δ (i b) ^ 2 * (j : ℝ) = j * δ (i b) ^ 2 := mul_comm _ _
+    rw [e1] at h3
+    simp only [hgn, hg, hfloor]
+    rw [hcoe]
+    have := abs_sub_lt_iff.1 h3
+    have := abs_le.1 (h4.trans h6)
+    rw [abs_sub_lt_iff]
+    constructor <;> linarith
+  have hdense : ∀ σ : ℝ≥0, ∃ z : β → ℝ≥0, (∀ᶠ b in m, z b ∈ S b) ∧ Tendsto z m (𝓝 σ) := by
+    intro σ
+    refine ⟨fun b => grid b ⌊(σ : ℝ) / δ (i b) ^ 2⌋₊, ?_, ?_⟩
+    · have h1 := (H.levels.comp hi).eventually_gt_atTop (σ : ℝ)
+      filter_upwards [h1] with b hb
+      refine ⟨_, ?_, rfl⟩
+      have h2 : (σ : ℝ) / δ (i b) ^ 2 < n (i b) := by
+        rw [div_lt_iff₀ (pow_pos (H.pos _) 2), mul_comm]
+        exact hb
+      exact (Nat.floor_lt (div_nonneg σ.coe_nonneg (sq_nonneg _))).2 h2
+    · rw [← NNReal.tendsto_coe]
+      have hlow : Tendsto (fun b => (σ : ℝ) - δ (i b) ^ 2) m (𝓝 σ) := by
+        simpa using (hδ0.pow 2).const_sub (σ : ℝ)
+      refine tendsto_of_tendsto_of_tendsto_of_le_of_le hlow tendsto_const_nhds (fun b => ?_)
+        fun b => ?_
+      · have hd := pow_pos (H.pos (i b)) 2
+        have h1 := Nat.lt_floor_add_one ((σ : ℝ) / δ (i b) ^ 2)
+        rw [div_lt_iff₀ hd] at h1
+        change (σ : ℝ) - δ (i b) ^ 2 ≤ ((grid b _ : ℝ≥0) : ℝ)
+        rw [hcoe]
+        linarith
+      · have hd := pow_pos (H.pos (i b)) 2
+        have h1 := Nat.floor_le (div_nonneg σ.coe_nonneg hd.le)
+        rw [le_div_iff₀ hd] at h1
+        change ((grid b _ : ℝ≥0) : ℝ) ≤ σ
+        rw [hcoe]
+        exact h1
+  have hvt : Tendsto v m (𝓝 (-a)) := (H.start.comp hi).neg
+  have hgc : Continuous g :=
+    ((continuous_pathOf x).comp NNReal.continuous_coe).sub (H.contH.comp NNReal.continuous_coe)
+  have hhit := tendsto_hitOn hunif hdense hvt hc hgc
+  set P : β → ℕ → Prop := fun b j => y (i b) j < pos (w (i b)) (fun k : ℕ => u b k) j with hP
+  have hPiff : ∀ b j, P b j ↔ v b < gn b (grid b j) := by
+    intro b j
+    have hd := H.pos (i b)
+    have e : gn b (grid b j) - v b = δ (i b)
+        * ((pos (w (i b)) (fun k : ℕ => u b k) j : ℝ) - y (i b) j) := by
+      simp only [hgn, hv, hfloor]
+      rw [hcoe, hpath, pos_eq_walk]
+      ring
+    rw [← sub_pos (a := gn b _), e, mul_pos_iff_of_pos_left hd, sub_pos, Int.cast_lt]
+  -- the stopped value when the grid hitting time is below a bound
+  have hfirst : ∀ b (T : ℝ≥0), hitOn (S b) (gn b) (v b) < T → ∃ j < n (i b), P b j
+      ∧ (∀ k < j, ¬ P b k) ∧ hitOn (S b) (gn b) (v b) = (grid b j : ℝ≥0∞) := by
+    intro b T hT
+    classical
+    obtain ⟨σ, hσ, hlt, _⟩ := hitOn_lt_iff.1 hT
+    obtain ⟨j, hj, rfl⟩ := hσ
+    have hex : ∃ j, P b j := ⟨j, (hPiff b j).2 hlt⟩
+    set j0 := Nat.find hex with hj0
+    have hj0P : P b j0 := Nat.find_spec hex
+    have hj0le : j0 ≤ j := Nat.find_min' hex ((hPiff b j).2 hlt)
+    refine ⟨j0, hj0le.trans_lt hj, hj0P, fun k hk => Nat.find_min hex hk, le_antisymm ?_ ?_⟩
+    · exact sInf_le ⟨grid b j0, ⟨⟨j0, hj0le.trans_lt hj, rfl⟩, (hPiff b j0).1 hj0P⟩, rfl⟩
+    · refine le_sInf ?_
+      rintro _ ⟨z, ⟨⟨k, hk, rfl⟩, hz⟩, rfl⟩
+      have : j0 ≤ k := Nat.find_min' hex ((hPiff b k).2 hz)
+      refine ENNReal.coe_le_coe.2 ?_
+      simp only [hgrid]
+      exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 this) (zero_le _)
+  have hval : ∀ b j, j < n (i b) → P b j → (∀ k < j, ¬ P b k) →
+      walkVal y B n w (i b) (u b)
+        = B (i b) j (pos (w (i b)) (fun k : ℕ => u b k) j) := by
+    intro b j hj hPj hmin
+    have h := stopVal_eq_of_first (y (i b)) (B (i b)) (n (i b)) 0 (w (i b))
+      (fun k : ℕ => u b k) j hj (by simpa only [Nat.zero_add] using hPj)
+      (fun k hk => by simpa only [Nat.zero_add] using not_lt.1 (hmin k hk))
+    rwa [Nat.zero_add] at h
+  unfold limitVal
+  split_ifs with htop
+  · set τ := hit g (-a) with hτ
+    obtain ⟨T, hT⟩ : ∃ T : ℝ≥0, τ < T := by
+      lift τ to ℝ≥0 using htop.ne with τ0
+      obtain ⟨T, hT⟩ := exists_gt τ0
+      exact ⟨T, ENNReal.coe_lt_coe.2 hT⟩
+    have hev := hhit.eventually_lt_const hT
+    classical
+    set J : β → ℕ := fun b => if hb : hitOn (S b) (gn b) (v b) < T then
+      (hfirst b T hb).choose else 0 with hJ
+    have hJs : ∀ᶠ b in m, J b < n (i b) ∧ P b (J b) ∧ (∀ k < J b, ¬ P b k)
+        ∧ hitOn (S b) (gn b) (v b) = (grid b (J b) : ℝ≥0∞) := by
+      filter_upwards [hev] with b hb
+      have := (hfirst b T hb).choose_spec
+      simp only [hJ, dif_pos hb]
+      exact this
+    have htime : Tendsto (fun b => (J b : ℝ) * δ (i b) ^ 2) m (𝓝 τ.toReal) := by
+      have h1 := (ENNReal.tendsto_toReal htop.ne).comp hhit
+      refine h1.congr' (hJs.mono fun b hb => ?_)
+      simp only [Function.comp, hb.2.2.2, ENNReal.coe_toReal, hcoe]
+    have hposL : Tendsto (fun b => δ (i b)
+        * ((pos (w (i b)) (fun k : ℕ => u b k) (J b) : ℝ) + 2 * J b - c (i b))) m
+        (𝓝 (a + pathOf x τ.toReal)) := by
+      have h1 : Tendsto (fun b => pathOf (p b) (J b * δ (i b) ^ 2)) m
+          (𝓝 (pathOf x τ.toReal)) := by
+        have h2 : Tendsto (fun b => pathOf x (J b * δ (i b) ^ 2)) m (𝓝 (pathOf x τ.toReal)) :=
+          ((continuous_pathOf x).tendsto _).comp htime
+        have h3 : Tendsto (fun b => pathOf (p b) (J b * δ (i b) ^ 2)
+            - pathOf x (J b * δ (i b) ^ 2)) m (𝓝 0) := by
+          refine squeeze_zero_norm (a := fun b => dist (p b) x * (1 + |(J b : ℝ) * δ (i b) ^ 2|))
+            (fun b => abs_pathOf_sub_le _ _ _) ?_
+          have := (tendsto_iff_dist_tendsto_zero.1 hp).mul (htime.abs.const_add 1)
+          rwa [zero_mul] at this
+        have := h3.add h2
+        rw [zero_add] at this
+        exact this.congr fun b => by ring
+      have h4 := (H.start.comp hi).add h1
+      refine h4.congr fun b => ?_
+      simp only [Function.comp]
+      rw [hpath, pos_eq_walk]
+      ring
+    rw [Metric.tendsto_nhds]
+    intro e he
+    obtain ⟨r, hr, hnear⟩ := H.near τ.toReal (a + pathOf x τ.toReal) (e / 2) (half_pos he)
+    have h1 := Metric.tendsto_nhds.1 htime r hr
+    have h2 := Metric.tendsto_nhds.1 hposL r hr
+    filter_upwards [hJs, h1, h2, hi.eventually hnear] with b hb hb1 hb2 hb3
+    rw [Real.dist_eq, hval b (J b) hb.1 hb.2.1 hb.2.2.1]
+    refine (hb3 (J b) _ hb.2.1 ?_ ?_).trans_lt (half_lt_self he)
+    · rwa [mul_comm, ← Real.dist_eq]
+    · rwa [← Real.dist_eq]
+  · have htop' : hit g (-a) = ⊤ := not_lt_top_iff.1 htop
+    rw [htop'] at hhit
+    rw [Metric.tendsto_nhds]
+    intro e he
+    obtain ⟨L, hL⟩ := H.far (e / 2) (half_pos he)
+    have h1 : ∀ᶠ b in m, (L.toNNReal : ℝ≥0∞) < hitOn (S b) (gn b) (v b) :=
+      (tendsto_order.1 hhit).1 _ ENNReal.coe_lt_top
+    filter_upwards [h1, hi.eventually hL] with b hb hb2
+    rw [Real.dist_eq, sub_zero]
+    by_cases hex : ∃ j < n (i b), P b j
+    swap
+    · have : walkVal y B n w (i b) (u b) = 0 := by
+        refine stopVal_eq_zero _ _ _ _ _ _ fun k hk => ?_
+        rw [Nat.zero_add]
+        exact not_lt.1 fun hlt => hex ⟨k, hk, hlt⟩
+      rwa [this, abs_zero]
+    classical
+    obtain ⟨j, hj, hPj⟩ := hex
+    have hex' : ∃ j, P b j := ⟨j, hPj⟩
+    set j0 := Nat.find hex' with hj0
+    have hj0n : j0 < n (i b) := (Nat.find_min' hex' hPj).trans_lt hj
+    have hj0P : P b j0 := Nat.find_spec hex'
+    have hmin : ∀ k < j0, ¬ P b k := fun k hk => Nat.find_min hex' hk
+    rw [hval b j0 hj0n hj0P hmin]
+    refine (hb2 j0 _ hj0P (fun hpos => ?_) ?_).trans_lt (half_lt_self he)
+    · have h2 := not_lt.1 (hmin (j0 - 1) (by omega))
+      have e1 : j0 = (j0 - 1) + 1 := by omega
+      have h3 : pos (w (i b)) (fun k : ℕ => u b k) j0
+          < pos (w (i b)) (fun k : ℕ => u b k) (j0 - 1) := by
+        conv_lhs => rw [e1]
+        unfold pos
+        rw [sum_range_succ]
+        push_cast
+        have : (0 : ℤ) ≤ (u b ((j0 - 1 : ℕ) : ℤ) : ℤ) := Int.natCast_nonneg _
+        omega
+      omega
+    · have h2 : hitOn (S b) (gn b) (v b) ≤ (grid b j0 : ℝ≥0∞) :=
+        sInf_le ⟨grid b j0, ⟨⟨j0, hj0n, rfl⟩, (hPiff b j0).1 hj0P⟩, rfl⟩
+      have h3 := ENNReal.coe_lt_coe.1 (hb.trans_le h2)
+      have h4 : (L.toNNReal : ℝ) ≤ ((grid b j0 : ℝ≥0) : ℝ) := by exact_mod_cast h3.le
+      rw [hcoe] at h4
+      rw [mul_comm]
+      exact (Real.le_coe_toNNReal L).trans h4
+
 end FiniteRangeExclusion.Tasep
