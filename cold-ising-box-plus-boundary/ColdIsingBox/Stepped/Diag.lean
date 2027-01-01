@@ -1,0 +1,384 @@
+/-
+Copyright (c) 2026 Sauers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import Mathlib
+public import ColdIsingBox.Stepped.Walls
+
+/-!
+# The column field of a path
+
+Section 1 of `DESIGN-P7.md`.  A path `σ` with steps `±1` gives the field which is `1` high on the
+cells beyond the path and `0` high before it.  Its bad pieces are the faces `γ t`, one per step of
+the path; the face `γ t` is the edge from the vertex `w t` to the vertex `w (t+1)`.  So the field
+has exactly one wall, which is infinite.
+-/
+
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Classical
+
+namespace ColdIsing.Stepped
+
+open Walls Walls.Compose
+
+/-- A path with steps `±1`. -/
+def IsPath (σ : ℤ → ℤ) : Prop := ∀ t, σ (t + 1) = σ t + 1 ∨ σ (t + 1) = σ t - 1
+
+namespace IsPath
+
+variable {σ : ℤ → ℤ}
+
+theorem parity (h : IsPath σ) (t : ℤ) : (σ t - t - σ 0) % 2 = 0 := by
+  induction t using Int.induction_on with
+  | zero => omega
+  | succ n ih =>
+    rcases h n with e | e <;> omega
+  | pred n ih =>
+    have := h (-(n : ℤ) - 1)
+    rw [show -(n : ℤ) - 1 + 1 = -(n : ℤ) by ring] at this
+    omega
+
+theorem abs_sub_le (h : IsPath σ) (t : ℤ) (n : ℕ) : |σ (t + n) - σ t| ≤ n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have e := h (t + n)
+    rw [show t + (n : ℤ) + 1 = t + ((n + 1 : ℕ) : ℤ) by push_cast; ring] at e
+    rw [abs_le] at ih ⊢
+    push_cast at e ⊢
+    omega
+
+end IsPath
+
+/-- The time of the centre of the cell `x`. -/
+def tm (s : ℤ) (x : Cell 2) : ℤ := x 0 - x 1 - s
+
+/-- The position of the centre of the cell `x` across the path. -/
+def sm (x : Cell 2) : ℤ := x 0 + x 1 + 1
+
+/-- The height of the field of the path `σ`. -/
+def diagH (s : ℤ) (σ : ℤ → ℤ) (x : Cell 2) : ℤ := if σ (tm s x) < sm x then 0 else 1
+
+/-- The column field of the path `σ`. -/
+def diag (s : ℤ) (σ : ℤ → ℤ) : Cell 2 → Col := fun x ↦ flat (diagH s σ x)
+
+/-- The vertex of the path at the time `t`. -/
+def wpt (s : ℤ) (σ : ℤ → ℤ) (t : ℤ) : Cell 2 := ![(t + s + σ t) / 2, (σ t - t - s) / 2]
+
+/-- The face of the step of the path from `t` to `t + 1`. -/
+def gam (s : ℤ) (σ : ℤ → ℤ) (t : ℤ) : Piece 2 :=
+  if σ (t + 1) = σ t - 1 then .face ![(wpt s σ t) 0 - 1, (wpt s σ t) 1 - 1] 0
+  else .face ![(wpt s σ t) 0, (wpt s σ t) 1 - 1] 1
+
+variable {s : ℤ} {σ : ℤ → ℤ}
+
+theorem wpt_eq (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) (t : ℤ) :
+    2 * wpt s σ t 0 = t + s + σ t ∧ 2 * wpt s σ t 1 = σ t - t - s := by
+  have := h.parity t
+  unfold wpt
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+  omega
+
+theorem wpt_succ (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) (t : ℤ) :
+    wpt s σ (t + 1) = if σ (t + 1) = σ t - 1
+      then ![(wpt s σ t) 0, (wpt s σ t) 1 - 1] else ![(wpt s σ t) 0 + 1, (wpt s σ t) 1] := by
+  have a := wpt_eq h hs t
+  have b := wpt_eq h hs (t + 1)
+  rcases h t with e | e
+  · rw [if_neg (by omega), cell_eta (wpt s σ (t + 1))]
+    congr 1
+    · omega
+    · congr 1
+      omega
+  · rw [if_pos e, cell_eta (wpt s σ (t + 1))]
+    congr 1
+    · omega
+    · congr 1
+      omega
+
+theorem wpt_injective (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) :
+    Function.Injective (wpt s σ) := by
+  intro t u e
+  have a := wpt_eq h hs t
+  have b := wpt_eq h hs u
+  rw [e] at a
+  omega
+
+/-- The vertices of the face of a step are its two ends. -/
+theorem mem_gam (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) (t : ℤ) (v : Cell 2) :
+    v ∈ (gam s σ t).verts ↔ v = wpt s σ t ∨ v = wpt s σ (t + 1) := by
+  have ext2 : ∀ a b : Cell 2, a = b ↔ a 0 = b 0 ∧ a 1 = b 1 := fun a b ↦ by
+    rw [funext_iff, Fin.forall_fin_two]
+  rw [wpt_succ h hs]
+  unfold gam
+  split_ifs <;>
+    simp only [Piece.verts, Set.mem_setOf_eq, Fin.forall_fin_two, ext2, Matrix.cons_val_zero,
+      Matrix.cons_val_one] <;> omega
+
+theorem gam_injective (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) :
+    Function.Injective (gam s σ) := by
+  intro t u e
+  have a := wpt_eq h hs t
+  have b := wpt_eq h hs u
+  rcases h t with ht | ht <;> rcases h u with hu | hu <;>
+    unfold gam at e
+  · rw [if_neg (by omega), if_neg (by omega)] at e
+    obtain ⟨e, -⟩ := Piece.face.inj e
+    have e₀ := congrFun e 0
+    have e₁ := congrFun e 1
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at e₀ e₁
+    omega
+  · rw [if_neg (by omega), if_pos hu] at e
+    exact absurd (Piece.face.inj e).2 (by decide)
+  · rw [if_pos ht, if_neg (by omega)] at e
+    exact absurd (Piece.face.inj e).2 (by decide)
+  · rw [if_pos ht, if_pos hu] at e
+    obtain ⟨e, -⟩ := Piece.face.inj e
+    have e₀ := congrFun e 0
+    have e₁ := congrFun e 1
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at e₀ e₁
+    omega
+
+theorem diag_ne (a b : Cell 2) : diag s σ a ≠ diag s σ b ↔ diagH s σ a ≠ diagH s σ b :=
+  not_congr ⟨fun h ↦ flat_inj h, fun h ↦ congrArg flat h⟩
+
+theorem not_bad_cell (x : Cell 2) : Piece.cell x ∉ bad (diag s σ) :=
+  not_not_intro ⟨diagH s σ x, rfl⟩
+
+/-- The faces across which the field changes: direction `0`. -/
+theorem face_zero (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) (x : Cell 2) :
+    Piece.face x 0 ∈ bad (diag s σ) ↔
+      σ (tm s x + 1) = σ (tm s x) - 1 ∧ σ (tm s x) = sm x + 1 := by
+  have e : x = ![x 0, x 1] := cell_eta x
+  have n : x + dir 0 = ![x 0 + 1, x 1] := by
+    conv_lhs => rw [e]
+    exact add_dir_zero _ _
+  have t' : tm s (x + dir 0) = tm s x + 1 := by
+    rw [n]
+    simp only [tm, Matrix.cons_val_zero, Matrix.cons_val_one]
+    ring
+  have m' : sm (x + dir 0) = sm x + 1 := by
+    rw [n]
+    simp only [sm, Matrix.cons_val_zero, Matrix.cons_val_one]
+    ring
+  have par := h.parity (tm s x)
+  have q : (σ (tm s x) - sm x) % 2 ≠ 0 := by
+    unfold tm sm at *
+    omega
+  change diag s σ x ≠ diag s σ (x + dir 0) ↔ _
+  rw [diag_ne]
+  unfold diagH
+  rw [t', m']
+  rcases h (tm s x) with a | a <;> rw [a] <;> split_ifs <;> omega
+
+/-- The faces across which the field changes: direction `1`. -/
+theorem face_one (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) (x : Cell 2) :
+    Piece.face x 1 ∈ bad (diag s σ) ↔
+      σ (tm s x) = σ (tm s x - 1) + 1 ∧ σ (tm s x) = sm x + 1 := by
+  have e : x = ![x 0, x 1] := cell_eta x
+  have n : x + dir 1 = ![x 0, x 1 + 1] := by
+    conv_lhs => rw [e]
+    exact add_dir_one _ _
+  have t' : tm s (x + dir 1) = tm s x - 1 := by
+    rw [n]
+    simp only [tm, Matrix.cons_val_zero, Matrix.cons_val_one]
+    ring
+  have m' : sm (x + dir 1) = sm x + 1 := by
+    rw [n]
+    simp only [sm, Matrix.cons_val_zero, Matrix.cons_val_one]
+    ring
+  have par := h.parity (tm s x)
+  have q : (σ (tm s x) - sm x) % 2 ≠ 0 := by
+    unfold tm sm at *
+    omega
+  have st := h (tm s x - 1)
+  rw [sub_add_cancel] at st
+  change diag s σ x ≠ diag s σ (x + dir 1) ↔ _
+  rw [diag_ne]
+  unfold diagH
+  rw [t', m']
+  split_ifs <;> omega
+
+/-- **The bad pieces of the field of a path are the faces of its steps.** -/
+theorem bad_diag (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) :
+    bad (diag s σ) = Set.range (gam s σ) := by
+  ext p
+  constructor
+  · intro hp
+    cases p with
+    | cell x => exact absurd hp (not_bad_cell x)
+    | face x i =>
+      have e : x = ![x 0, x 1] := cell_eta x
+      fin_cases i
+      · change Piece.face x 0 ∈ bad (diag s σ) at hp
+        change Piece.face x 0 ∈ _
+        obtain ⟨a, b⟩ := (face_zero h hs x).1 hp
+        refine ⟨tm s x, ?_⟩
+        have w := wpt_eq h hs (tm s x)
+        unfold gam
+        rw [if_pos a]
+        congr 1
+        conv_rhs => rw [e]
+        unfold tm sm at *
+        congr 1
+        · omega
+        · congr 1
+          omega
+      · change Piece.face x 1 ∈ bad (diag s σ) at hp
+        change Piece.face x 1 ∈ _
+        obtain ⟨a, b⟩ := (face_one h hs x).1 hp
+        refine ⟨tm s x - 1, ?_⟩
+        have w := wpt_eq h hs (tm s x - 1)
+        unfold gam
+        rw [sub_add_cancel, if_neg (by omega)]
+        congr 1
+        conv_rhs => rw [e]
+        unfold tm sm at *
+        congr 1
+        · omega
+        · congr 1
+          omega
+  · rintro ⟨t, rfl⟩
+    have w := wpt_eq h hs t
+    rcases h t with a | a
+    · have g : gam s σ t = .face ![(wpt s σ t) 0, (wpt s σ t) 1 - 1] 1 := by
+        unfold gam
+        rw [if_neg (by omega)]
+      rw [g, face_one h hs]
+      have t' : tm s ![(wpt s σ t) 0, (wpt s σ t) 1 - 1] = t + 1 := by
+        simp only [tm, Matrix.cons_val_zero, Matrix.cons_val_one]
+        omega
+      have m' : sm ![(wpt s σ t) 0, (wpt s σ t) 1 - 1] = σ t := by
+        simp only [sm, Matrix.cons_val_zero, Matrix.cons_val_one]
+        omega
+      rw [t', m', add_sub_cancel_right]
+      exact ⟨a, a⟩
+    · have g : gam s σ t = .face ![(wpt s σ t) 0 - 1, (wpt s σ t) 1 - 1] 0 := by
+        unfold gam
+        rw [if_pos a]
+      rw [g, face_zero h hs]
+      have t' : tm s ![(wpt s σ t) 0 - 1, (wpt s σ t) 1 - 1] = t := by
+        simp only [tm, Matrix.cons_val_zero, Matrix.cons_val_one]
+        omega
+      have m' : sm ![(wpt s σ t) 0 - 1, (wpt s σ t) 1 - 1] = σ t - 1 := by
+        simp only [sm, Matrix.cons_val_zero, Matrix.cons_val_one]
+        omega
+      rw [t', m']
+      exact ⟨a, by omega⟩
+
+theorem linked_gam (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) (t : ℤ) :
+    Linked (bad (diag s σ)) (gam s σ t) (gam s σ (t + 1)) ∧
+      Linked (bad (diag s σ)) (gam s σ (t + 1)) (gam s σ t) := by
+  have m : ∀ u, gam s σ u ∈ bad (diag s σ) := fun u ↦ by
+    rw [bad_diag h hs]
+    exact ⟨u, rfl⟩
+  have a : wpt s σ (t + 1) ∈ (gam s σ t).verts := (mem_gam h hs t _).2 (Or.inr rfl)
+  have b : wpt s σ (t + 1) ∈ (gam s σ (t + 1)).verts := (mem_gam h hs (t + 1) _).2 (Or.inl rfl)
+  exact ⟨⟨m _, m _, _, a, b⟩, ⟨m _, m _, _, b, a⟩⟩
+
+theorem reach_gam (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) (t : ℤ) :
+    Relation.ReflTransGen (Linked (bad (diag s σ))) (gam s σ 0) (gam s σ t) := by
+  induction t using Int.induction_on with
+  | zero => exact .refl
+  | succ n ih => exact ih.tail (linked_gam h hs n).1
+  | pred n ih =>
+    have := (linked_gam h hs (-(n : ℤ) - 1)).2
+    rw [sub_add_cancel] at this
+    exact ih.tail this
+
+/-- **The field of a path has one wall, and it is infinite.** -/
+theorem isWall_diag (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) (w : Set (Piece 2)) :
+    IsWall (bad (diag s σ)) w ↔ w = bad (diag s σ) := by
+  have sym : ∀ p q, Linked (bad (diag s σ)) p q → Linked (bad (diag s σ)) q p := by
+    rintro p q ⟨hp, hq, v, a, b⟩
+    exact ⟨hq, hp, v, b, a⟩
+  have all : ∀ p ∈ bad (diag s σ), {q | Relation.ReflTransGen (Linked (bad (diag s σ))) p q} =
+      bad (diag s σ) := by
+    intro p hp
+    have from0 : ∀ u ∈ bad (diag s σ),
+        Relation.ReflTransGen (Linked (bad (diag s σ))) (gam s σ 0) u := by
+      intro u hu
+      rw [bad_diag h hs] at hu
+      obtain ⟨t, rfl⟩ := hu
+      exact reach_gam h hs t
+    have back : Relation.ReflTransGen (Linked (bad (diag s σ))) p (gam s σ 0) :=
+      Relation.ReflTransGen.symmetric (fun a b h ↦ sym a b h) (from0 p hp)
+    ext q
+    refine ⟨fun hq ↦ ?_, fun hq ↦ back.trans (from0 q hq)⟩
+    induction hq with
+    | refl => exact hp
+    | tail _ l _ => exact l.2.1
+  have ne : gam s σ 0 ∈ bad (diag s σ) := by
+    rw [bad_diag h hs]
+    exact ⟨0, rfl⟩
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    exact all p hp
+  · intro e
+    exact ⟨_, ne, e.trans (all _ ne).symm⟩
+
+theorem infinite_wall_diag (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) (w : Set (Piece 2))
+    (hw : IsWall (bad (diag s σ)) w) : w.Infinite := by
+  rw [(isWall_diag h hs w).1 hw, bad_diag h hs]
+  exact Set.infinite_range_of_injective (gam_injective h hs)
+
+/-- Paths which agree outside a finite stretch give fields which agree at all but finitely many
+cells. -/
+theorem finite_diag_ne {σ' : ℤ → ℤ} (h : IsPath σ) (h' : IsPath σ') {A : ℤ} {n : ℕ}
+    (e : ∀ t, t < A ∨ A + n < t → σ t = σ' t) : {x | diag s σ x ≠ diag s σ' x}.Finite := by
+  obtain ⟨B, hB⟩ : ∃ B : ℤ, B = |σ A| + |σ' A| + n := ⟨_, rfl⟩
+  have sub : {x | diag s σ x ≠ diag s σ' x} ⊆
+      (fun p : ℤ × ℤ ↦ (![(p.2 - 1 + p.1 + s) / 2, (p.2 - 1 - p.1 - s) / 2] : Cell 2)) ''
+        (Set.Icc A (A + n) ×ˢ Set.Icc (-B - 1) (B + 1)) := by
+    intro x hx
+    have ne : diagH s σ x ≠ diagH s σ' x := fun c ↦ hx (congrArg flat c)
+    have range : A ≤ tm s x ∧ tm s x ≤ A + n := by
+      by_contra out
+      refine ne ?_
+      unfold diagH
+      rw [e (tm s x) (by omega)]
+    obtain ⟨k, hk⟩ : ∃ k : ℕ, tm s x = A + k := ⟨(tm s x - A).toNat, by omega⟩
+    have kn : (k : ℤ) ≤ n := by omega
+    have a := h.abs_sub_le A k
+    have b := h'.abs_sub_le A k
+    rw [← hk, abs_le] at a b
+    have c := abs_le.1 (le_refl |σ A|)
+    have d := abs_le.1 (le_refl |σ' A|)
+    have mr : -B - 1 ≤ sm x ∧ sm x ≤ B + 1 := by
+      by_contra out
+      refine ne ?_
+      unfold diagH
+      split_ifs <;> omega
+    refine ⟨(tm s x, sm x), ⟨range, mr⟩, ?_⟩
+    rw [cell_eta x]
+    simp only [tm, sm, Matrix.cons_val_zero, Matrix.cons_val_one]
+    congr 1
+    · omega
+    · congr 1
+      omega
+  exact (((Set.finite_Icc _ _).prod (Set.finite_Icc _ _)).image _).subset sub
+
+theorem isColumn_diag (x : Cell 2) : IsColumn (diag s σ x) := isColumn_flat _
+
+/-- The field of a path which agrees with the ground state far along is a configuration, and the
+field alone is a family. -/
+theorem isFamily_diag {g : Cell 2 → ℤ} {σ₀ : ℤ → ℤ} (hg : ∀ x, g x = diagH s σ₀ x)
+    (h₀ : IsPath σ₀) (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) {A : ℤ} {n : ℕ}
+    (e : ∀ t, t < A ∨ A + n < t → σ t = σ₀ t) : IsFamily g (diag s σ) ∅ where
+  config := by
+    refine ⟨isColumn_diag, ?_⟩
+    refine (finite_diag_ne (s := s) h h₀ e).subset fun x hx ↦ ?_
+    change diag s σ x ≠ flat (diagH s σ₀ x)
+    rw [← hg]
+    exact hx
+  infinite := infinite_wall_diag h hs
+  standard b hb := absurd hb (Finset.notMem_empty b)
+  apart_base b hb := absurd hb (Finset.notMem_empty b)
+  apart b hb := absurd hb (Finset.notMem_empty b)
+
+end ColdIsing.Stepped

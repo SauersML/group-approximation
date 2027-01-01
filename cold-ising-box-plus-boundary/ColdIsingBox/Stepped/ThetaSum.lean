@@ -770,9 +770,9 @@ theorem cluster_congr {P : Type*} [DecidableEq P] (inc : P → P → Prop) [Deci
 /-- A polymer stays one if fewer or other particles are permitted, all its own still among
 them. -/
 theorem mem_polys_of_subset {α φ : Type*} [DecidableEq α] [DecidableEq φ] {P P' : Finset α}
-    {Φ : Finset φ} {close : α → α → Prop} {meets : φ → α → Prop} {A : Finset (α ⊕ φ)}
-    (hA : A ∈ polys P Φ close meets) (hsub' : A ⊆ P'.disjSum Φ) :
-    A ∈ polys P' Φ close meets := by
+    {Φ Φ' : Finset φ} {close : α → α → Prop} {meets : φ → α → Prop} {A : Finset (α ⊕ φ)}
+    (hA : A ∈ polys P Φ close meets) (hsub' : A ⊆ P'.disjSum Φ') :
+    A ∈ polys P' Φ' close meets := by
   obtain ⟨-, hne, hlink, hval⟩ := mem_polys.1 hA
   refine mem_polys.2 ⟨hsub', hne, fun B hB hB₁ hB₂ ↦ ?_, hval⟩
   obtain ⟨u, hu, v, hv, huv⟩ := hlink B hB hB₁ hB₂
@@ -786,11 +786,13 @@ theorem mem_polys_of_subset {α φ : Type*} [DecidableEq α] [DecidableEq φ] {P
       rw [inl_mem_nbr_inl huv]
       exact self_mem_nbr _
     | inr F =>
-      exact inr_mem_nbr_inl.2 ⟨inl_mem_disjSum.1 (hsub' huA), (inr_mem_nbr_inl.1 huv).2⟩
+      exact inr_mem_nbr_inl.2 ⟨inl_mem_disjSum.1 (hsub' huA), inr_mem_disjSum.1 (hsub' hvA),
+        (inr_mem_nbr_inl.1 huv).2.2⟩
   | inr F =>
     cases v with
     | inl G =>
-      exact inl_mem_nbr_inr.2 ⟨inl_mem_disjSum.1 (hsub' hvA), (inl_mem_nbr_inr.1 huv).2⟩
+      exact inl_mem_nbr_inr.2 ⟨inl_mem_disjSum.1 (hsub' hvA), inr_mem_disjSum.1 (hsub' huA),
+        (inl_mem_nbr_inr.1 huv).2.2⟩
     | inr F' =>
       rw [inr_mem_nbr_inr huv]
       exact self_mem_nbr _

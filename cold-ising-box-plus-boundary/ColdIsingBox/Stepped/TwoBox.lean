@@ -91,6 +91,7 @@ theorem isAllowed_of_support (hk : 2 ≤ k) (hS : Sizes k L H M Q) (hG : IsAllow
   rw [mem_union, not_or] at hz
   have path := hS.connected hk x hx z hz.1
   have same : b x = b z := by
+    clear hz
     induction path with
     | refl => rfl
     | tail _ h ih => exact ih.trans (step _ _ h)
