@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import FiniteRangeExclusion.Donsker.Start
+public import Mathlib.Probability.Independence.InfinitePi
 
 /-!
 # The equilibrium start
@@ -41,26 +42,25 @@ theorem headSum_increments {N : ℕ} (a : Fin (N + 1) → ℝ) (k : Fin (N + 1))
     headSum (fun i : Fin N => a i.succ - a i.castSucc) k = a k - a 0 := by
   set b : ℕ → ℝ := fun j => a ⟨min j N, Nat.lt_succ_of_le (min_le_right _ _)⟩ with hb
   have hk : (k : ℕ) ≤ N := Nat.le_of_lt_succ k.isLt
+  have bk : ∀ (j : ℕ) (hj : j < N + 1), b j = a ⟨j, hj⟩ := fun j hj =>
+    congrArg a (Fin.ext (min_eq_left (Nat.le_of_lt_succ hj)))
   have e : headSum (fun i : Fin N => a i.succ - a i.castSucc) k =
       ∑ j ∈ Finset.range k, (b (j + 1) - b j) := by
     refine Finset.sum_congr rfl fun j hj => ?_
     have jN : j < N := lt_of_lt_of_le (Finset.mem_range.1 hj) hk
-    rw [dif_pos jN]
-    congr 2
-    · exact Fin.ext (min_eq_left (Nat.succ_le_of_lt jN)).symm
-    · exact Fin.ext (min_eq_left jN.le).symm
-  rw [e, Finset.sum_range_sub]
-  congr 2
-  · exact Fin.ext (min_eq_left hk)
-  · exact Fin.ext (Nat.zero_min N)
+    rw [dif_pos jN, bk (j + 1) (Nat.succ_lt_succ jN), bk j (Nat.lt_succ_of_lt jN)]
+    rfl
+  rw [e, Finset.sum_range_sub, bk k k.isLt, bk 0 (Nat.succ_pos _)]
+  rfl
 
 /-- Two Brownian laws give the values at finitely many points the same law. -/
 theorem IsBrownianLaw.map_finset {β β' : Measure C(ℝ, ℝ)} (h : IsBrownianLaw β)
     (h' : IsBrownianLaw β') (I : Finset ℝ) :
     β.map (fun f (i : I) => f i) = β'.map (fun f (i : I) => f i) := by
   set s : Finset ℝ := insert 0 I with hs
-  obtain ⟨N, hN⟩ : ∃ N, s.card = N + 1 :=
-    ⟨s.card - 1, (Nat.succ_pred_eq_of_pos (Finset.card_pos.2 ⟨0, Finset.mem_insert_self _ _⟩)).symm⟩
+  obtain ⟨N, hN⟩ : ∃ N, s.card = N + 1 := by
+    have : 0 < s.card := Finset.card_pos.2 ⟨0, Finset.mem_insert_self (0 : ℝ) I⟩
+    exact ⟨s.card - 1, by omega⟩
   set τ : Fin (N + 1) → ℝ := s.orderEmbOfFin hN with hτ
   have mono : Monotone τ := (s.orderEmbOfFin hN).monotone
   have inv : ∀ x ∈ s, ∃ k, τ k = x := by
@@ -111,11 +111,18 @@ theorem IsBrownianLaw.unique {β β' : Measure C(ℝ, ℝ)} (h : IsBrownianLaw �
   have := h'.1
   set R : C(ℝ, ℝ) → ℚ → ℝ := fun f q => f q with hR
   have mR : Measurable R := measurable_pi_iff.2 fun q => (continuous_eval_const (q : ℝ)).measurable
-  have inj : Function.Injective R := by
-    intro f g hfg
-    refine DFunLike.coe_injective ?_
-    exact Rat.denseRange_cast.equalizer f.continuous g.continuous hfg
-  have emb : MeasurableEmbedding R := mR.measurableEmbedding inj
+  -- the values at the rationals generate the measurable sets
+  have gen : @Measurable C(ℝ, ℝ) C(ℝ, ℝ) (MeasurableSpace.comap R inferInstance) _ id := by
+    refine (@ContinuousMap.measurable_iff_eval _ _ _ _ _ _ _ _
+      (MeasurableSpace.comap R inferInstance) id).2 fun x => ?_
+    obtain ⟨q, hqr, hq⟩ := mem_closure_iff_seq_limit.1 (Rat.denseRange_cast x)
+    choose r hr using hqr
+    refine @measurable_of_tendsto_metrizable C(ℝ, ℝ) ℝ
+      (MeasurableSpace.comap R inferInstance) _ _ _ _ (fun n f => f (r n)) _ (fun n => ?_)
+      (tendsto_pi_nhds.2 fun f => ?_)
+    · exact (measurable_pi_apply (r n)).comp (comap_measurable R)
+    · refine (f.continuous.tendsto x).comp ?_
+      simpa only [hr] using hq
   have e : β.map R = β'.map R := by
     have proj : ∀ γ : Measure C(ℝ, ℝ),
         IsProjectiveLimit (γ.map R) fun J : Finset ℚ => (γ.map R).map J.restrict :=
@@ -138,8 +145,9 @@ theorem IsBrownianLaw.unique {β β' : Measure C(ℝ, ℝ)} (h : IsBrownianLaw �
     refine (proj β).unique ?_
     rw [same]
     exact proj β'
-  have := congrArg (Measure.comap R) e
-  rwa [emb.comap_map, emb.comap_map] at this
+  refine Measure.ext fun S hS => ?_
+  obtain ⟨U, hU, rfl⟩ := gen hS
+  rw [← Measure.map_apply mR hU, ← Measure.map_apply mR hU, e]
 
 /-! ## Linear growth of random paths -/
 
@@ -183,7 +191,7 @@ theorem isProbabilityMeasure_siteLaw_zero : IsProbabilityMeasure (siteLaw 0) := 
 
 theorem integral_siteLaw_zero (g : Bool → ℝ) : ∫ b, g b ∂(siteLaw 0) = (g true + g false) / 2 := by
   have := isProbabilityMeasure_siteLaw_zero
-  rw [integral_fintype _ Integrable.of_finite, Fintype.sum_bool]
+  rw [integral_fintype Integrable.of_finite, Fintype.sum_bool]
   have v : ∀ b : Bool, (siteLaw 0).real {b} = 1 / 2 := by
     intro b
     unfold Measure.real siteLaw
@@ -279,7 +287,7 @@ theorem exists_rescale_bound (T : ℝ) (η : Config) (a : ℤ) :
   have e : rescale T 0 (heightOf η a) X =
       k₁ * (linear (fun m => (heightOf η a m : ℝ)) (2 * X * k₂) - 0) := rfl
   have w : (0 : ℝ) < 1 + |X| := by positivity
-  rw [abs_div, abs_of_pos w, div_le_iff₀ w, e, abs_mul, mul_assoc]
+  rw [abs_div, abs_of_pos w, div_le_iff₀ w, e, abs_mul, mul_assoc |k₁|]
   refine mul_le_mul_of_nonneg_left ((hl _).trans ?_) (abs_nonneg _)
   rw [abs_mul, abs_mul, abs_two]
   have := abs_nonneg X
@@ -326,7 +334,7 @@ theorem equilibrium_of_randomStart (H : ExclusionRandomStartStatement) (p : ℤ 
   have := isProbabilityMeasure_clockLaw ℤ
   obtain ⟨Ω, _, P, B, _, hB⟩ := exists_standardBM
   set e : Config → Config × ℤ := fun η => (η, 0) with he
-  have me : MeasurableEmbedding e := measurableEmbedding_prodMk_right 0
+  have me : MeasurableEmbedding e := measurableEmbedding_prod_mk_right 0
   have prob : IsProbabilityMeasure (fairLaw.map e) :=
     (Measure.isProbabilityMeasure_map_iff me.measurable.aemeasurable).2 inferInstance
   set G : Ω × Ω → (ℝ →ᵇ ℝ) := fun ω => wdiv (twoSided (√2) B ω) with hG
@@ -388,7 +396,8 @@ theorem equilibrium_of_randomStart (H : ExclusionRandomStartStatement) (p : ℤ 
       refine measurable_pi_iff.2 fun i => ?_
       induction i using Fin.cases with
       | zero => simpa only [Fin.cons_zero] using measurable_fst
-      | succ i => simp only [Fin.cons_succ]
+      | succ i =>
+        simp only [Fin.cons_succ]
         exact (measurable_pi_apply i).comp measurable_snd
     have mF' : Measurable F' :=
       F.continuous.measurable.comp (measurable_pi_iff.2 fun i =>

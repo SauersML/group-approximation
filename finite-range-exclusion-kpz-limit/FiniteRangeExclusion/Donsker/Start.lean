@@ -427,11 +427,10 @@ theorem measurable_heightOf_state (p : ℤ →₀ ℝ≥0) (t : ℝ) (x : ℤ) :
       (heightOf (state (exclusion p) q.2 t q.1.1).1
         (q.1.2 + 2 * (state (exclusion p) q.2 t q.1.1).2) x : ℝ) := by
   have ms : Measurable fun q : (Config × ℤ) × Marks ℤ =>
-      state (exclusion p) q.2 t q.1.1 := by
-    have h1 := measurable_state (exclusion p) (measurable_rate_exclusion p) t
-    have h2 : Measurable fun q : (Config × ℤ) × Marks ℤ => (q.1.1, q.2) :=
-      measurable_fst.fst.prodMk measurable_snd
-    exact Measurable.comp (g := fun r : Config × Marks ℤ => state (exclusion p) r.2 t r.1) h1 h2
+      state (exclusion p) q.2 t q.1.1 :=
+    measurable_state_comp (exclusion p) (measurable_rate_exclusion p) t
+      (f := fun q : (Config × ℤ) × Marks ℤ => q.1.1) (g := fun q => q.2)
+      measurable_fst.fst measurable_snd
   have mstep : ∀ y : ℤ, Measurable fun q : (Config × ℤ) × Marks ℤ =>
       (stepOf ((state (exclusion p) q.2 t q.1.1).1 y) : ℝ) := fun y =>
     (measurable_of_finite (fun b : Bool => (stepOf b : ℝ))).comp
@@ -489,8 +488,9 @@ theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
         refine measurable_pi_iff.2 fun i => ?_
         induction i using Fin.cases with
         | zero => simpa only [Fin.cons_zero] using measurable_fst
-        | succ i => simp only [Fin.cons_succ]
-        exact (measurable_pi_apply i).comp measurable_snd
+        | succ i =>
+          simp only [Fin.cons_succ]
+          exact (measurable_pi_apply i).comp measurable_snd
       have mF' : Measurable F' :=
         F.continuous.measurable.comp (measurable_pi_iff.2 fun i =>
           (continuous_eval_const (X i)).measurable.comp (measurable_pi_apply _))
@@ -588,8 +588,9 @@ theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
       rw [mono.injective h.choose_spec]
     have s'cases : ∀ T, (∃ k, Ts k = T ∧ s' T = ss k) ∨ s' T = (η T, a T) := by
       intro T
-      by_cases h : ∃ k, Ts k = T
-      · exact Or.inl ⟨h.choose, h.choose_spec, dif_pos h⟩
+      rcases em (∃ k, Ts k = T) with h | h
+      · refine Or.inl ⟨h.choose, h.choose_spec, ?_⟩
+        exact dif_pos h
       · exact Or.inr (dif_neg h)
     -- at the chosen times the rescaled height is near `h₀`
     have near : ∀ k y, |rescale (Ts k) 0 (heightOf (ss k).1 (ss k).2) y - h₀ y| ≤

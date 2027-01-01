@@ -68,7 +68,8 @@ theorem StandardBM.integral_exp_times_anti [IsProbabilityMeasure P] (hB : Standa
     {τ : Fin (N + 1) → ℝ≥0} (anti : Antitone τ) (r : Fin N → ℝ) :
     ∫ ω, exp ((∑ i, r i * (B (τ i.succ) ω - B (τ i.castSucc) ω) : ℝ) * I) ∂P =
       ∏ i, exp (-((((τ i.castSucc : ℝ) - τ i.succ) * r i ^ 2 / 2 : ℝ) : ℂ)) := by
-  have mono : Monotone fun i => τ i.rev := fun i j h => anti ((Fin.rev_strictAnti (n := N + 1)).antitone h)
+  have mono : Monotone fun i : Fin (N + 1) => τ i.rev :=
+    anti.comp (Fin.rev_strictAnti.antitone)
   have h := hB.integral_exp_times mono fun i => -r i.rev
   have e1 : ∀ i : Fin N, (i.succ).rev = (i.rev).castSucc := Fin.rev_succ
   have e2 : ∀ i : Fin N, (i.castSucc).rev = (i.rev).succ := Fin.rev_castSucc

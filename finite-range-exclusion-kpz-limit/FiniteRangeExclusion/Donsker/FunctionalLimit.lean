@@ -54,7 +54,8 @@ theorem isEmbedding_restrictions : IsEmbedding restrictions := by
         (@nhds _ (TopologicalSpace.induced restrictions inferInstance) f)
         (𝓝 (restrictions f n)) := by
       rw [nhds_induced]
-      exact ((continuous_apply n).tendsto _).comp tendsto_comap
+      exact ((continuous_apply (A := fun k : ℕ => C(Icc (-(k : ℝ)) k, ℝ)) n).tendsto _).comp
+        tendsto_comap
     rw [ContinuousMap.tendsto_iff_tendstoUniformly, Metric.tendstoUniformly_iff] at t
     rw [Metric.tendstoUniformlyOn_iff]
     intro ε hε
@@ -124,7 +125,7 @@ theorem node_mem (m : ℕ) (j : ℤ) : node m j ∈ nodes m := by
 /-- The piecewise linear function with the values `v` at the grid points. -/
 noncomputable def polygon (m : ℕ) (v : nodes m → ℝ) : C(ℝ, ℝ) :=
   ⟨fun x => linear (fun j => v ⟨node m j, node_mem m j⟩) (((m : ℝ) + 1) * x),
-    (continuous_interp fun j => v ⟨node m j, node_mem m j⟩).comp (continuous_const_mul _)⟩
+    (continuous_linear fun j => v ⟨node m j, node_mem m j⟩).comp (continuous_const_mul _)⟩
 
 theorem continuous_polygon (m : ℕ) : Continuous (polygon m) := by
   refine continuous_iff_continuousAt.2 fun v => ?_
@@ -262,14 +263,17 @@ theorem tendsto_measureReal_rough [IsFiniteMeasure P'] (Z₀ : Ω' → κ → C(
   rintro ω ⟨k, x, hx, y, hy, hxy, h⟩
   -- move to nearby rational points
   have cf := (Z₀ ω k).continuous
+  have c1 : Continuous fun q : ℝ × ℝ => q.1 := continuous_fst
+  have c2 : Continuous fun q : ℝ × ℝ => q.2 := continuous_snd
   set U : Set (ℝ × ℝ) := {q | q.1 ∈ Ioo (-(K + 1)) (K + 1) ∧ q.2 ∈ Ioo (-(K + 1)) (K + 1) ∧
     |q.1 - q.2| < 2 / (n + 1) ∧ η / 2 < |Z₀ ω k q.1 - Z₀ ω k q.2|} with hU
   have oU : IsOpen U := by
-    refine (isOpen_Ioo.preimage continuous_fst).inter
-      ((isOpen_Ioo.preimage continuous_snd).inter
-      ((isOpen_lt (continuous_fst.sub continuous_snd).abs continuous_const).inter
-      (isOpen_lt continuous_const ?_)))
-    exact ((cf.comp continuous_fst).sub (cf.comp continuous_snd)).abs
+    have o1 : IsOpen (Ioo (-(K + 1)) (K + 1) : Set ℝ) := isOpen_Ioo
+    have c3 : Continuous fun q : ℝ × ℝ => |q.1 - q.2| := (c1.sub c2).abs
+    have c4 : Continuous fun q : ℝ × ℝ => |Z₀ ω k q.1 - Z₀ ω k q.2| :=
+      ((cf.comp c1).sub (cf.comp c2)).abs
+    exact (o1.preimage c1).inter ((o1.preimage c2).inter
+      ((isOpen_lt c3 continuous_const).inter (isOpen_lt continuous_const c4)))
   have ne : U.Nonempty := by
     refine ⟨(x, y), ⟨by linarith [hx.1], by linarith [hx.2]⟩,
       ⟨by linarith [hy.1], by linarith [hy.2]⟩, lt_of_le_of_lt hxy ?_,
@@ -279,6 +283,17 @@ theorem tendsto_measureReal_rough [IsFiniteMeasure P'] (Z₀ : Ω' → κ → C(
     (Rat.denseRange_cast.prodMap Rat.denseRange_cast).exists_mem_open oU ne
   simp only [hA, mem_iUnion, mem_setOf_eq]
   exact ⟨k, a, b, Ioo_subset_Icc_self hab.1, Ioo_subset_Icc_self hab.2.1, hab.2.2.1, hab.2.2.2⟩
+
+theorem measurable_of_eval {A κ : Type*} [MeasurableSpace A] [Countable κ] (W : A → κ → C(ℝ, ℝ))
+    (h : ∀ k x, Measurable fun a => W a k x) : Measurable W :=
+  measurable_pi_iff.2 fun k => ContinuousMap.measurable_iff_eval.2 (h k)
+
+theorem measurable_approx {A κ : Type*} [MeasurableSpace A] [Countable κ] (m : ℕ)
+    (W : A → κ → C(ℝ, ℝ)) (h : ∀ k x, Measurable fun a => W a k x) :
+    Measurable fun a k => approx m (W a k) :=
+  measurable_of_eval _ fun k x =>
+    (continuous_eval_const x).measurable.comp ((continuous_polygon m).measurable.comp
+      (measurable_pi_iff.2 fun s => h k s))
 
 /-- **Convergence in law in `C(ℝ, ℝ)`** from finitely many values and tight moduli of
 continuity. -/
@@ -294,12 +309,9 @@ theorem convLaw_of_fdd_of_modulus [l.IsCountablyGenerated] [IsProbabilityMeasure
     (F : (κ → C(ℝ, ℝ)) →ᵇ ℝ) :
     Tendsto (fun i => ∫ ω, F (Z i ω) ∂P) l (𝓝 (∫ ω, F (Z₀ ω) ∂P')) := by
   letI : MetricSpace C(ℝ, ℝ) := compactMetric
-  have meas : ∀ {A : Type _} [MeasurableSpace A] (W : A → κ → C(ℝ, ℝ)),
-      (∀ k x, Measurable fun a => W a k x) → Measurable W := fun W h =>
-    measurable_pi_iff.2 fun k => ContinuousMap.measurable_iff_eval.2 (h k)
   have main : ConvLaw l Z P Z₀ P' := by
-    refine convLaw_of_approx (fun i => (meas _ (mZ i)).stronglyMeasurable.aestronglyMeasurable)
-      (meas _ mZ₀).stronglyMeasurable.aestronglyMeasurable fun ε hε => ?_
+    refine convLaw_of_approx (fun i => (measurable_of_eval _ (mZ i)).stronglyMeasurable.aestronglyMeasurable)
+      (measurable_of_eval _ mZ₀).stronglyMeasurable.aestronglyMeasurable fun ε hε => ?_
     obtain ⟨K, η, η0, close⟩ := exists_compactMetric (half_pos hε)
     have far : ∀ (m : ℕ) (δ : ℝ), K ≤ m → 1 / ((m : ℝ) + 1) ≤ δ → ∀ f : κ → C(ℝ, ℝ),
         ε < dist f (fun k => approx m (f k)) → Rough f (K + 1) δ (η / 2) := by
@@ -318,14 +330,9 @@ theorem convLaw_of_fdd_of_modulus [l.IsCountablyGenerated] [IsProbabilityMeasure
       obtain ⟨n, hn⟩ := exists_nat_one_div_lt (lt_min δ0 δ'0)
       exact ⟨max K n, le_max_left _ _,
         (Nat.one_div_le_one_div (le_max_right _ _)).trans hn.le⟩
-    have mapp : ∀ {A : Type _} [MeasurableSpace A] (W : A → κ → C(ℝ, ℝ)),
-        (∀ k x, Measurable fun a => W a k x) → Measurable fun a k => approx m (W a k) :=
-      fun W h => meas _ fun k x =>
-        (continuous_eval_const x).measurable.comp ((continuous_polygon m).measurable.comp
-          (measurable_pi_iff.2 fun s => h k s))
     refine ⟨fun i ω k => approx m (Z i ω k), fun ω k => approx m (Z₀ ω k),
-      fun i => (mapp _ (mZ i)).stronglyMeasurable.aestronglyMeasurable,
-      (mapp _ mZ₀).stronglyMeasurable.aestronglyMeasurable, fun G => ?_, ?_, ?_⟩
+      fun i => (measurable_approx m _ (mZ i)).stronglyMeasurable.aestronglyMeasurable,
+      (measurable_approx m _ mZ₀).stronglyMeasurable.aestronglyMeasurable, fun G => ?_, ?_, ?_⟩
     · have c : Continuous fun (v : κ × nodes m → ℝ) (k : κ) => polygon m fun s => v (k, s) :=
         continuous_pi fun k => (continuous_polygon m).comp
           (continuous_pi fun s => continuous_apply (k, s))
