@@ -63,7 +63,7 @@ theorem plaqs_eq_sum' (hc : ∀ x, IsColumn (c x)) (u : Cell 2) :
     q ∈ surface c ∧ q.under ∈ badAround c u
   rw [mem_badAround]
 
-theorem sum_plaqs_family (hb : IsFamily g b₀ F) (u : Cell 2) :
+theorem sum_plaqs_family {g : Cell 2 → ℤ} (hb : IsFamily g b₀ F) (u : Cell 2) :
     ∑ b ∈ insert b₀ F, Groups.plaqs b u = Groups.plaqs (compose b₀ F) u := by
   have P : Facts 2 := facts_of_two_le le_rfl
   have col : ∀ b ∈ insert b₀ F, ∀ x, IsColumn (b x) := fun b m ↦ column_of_mem hb m
@@ -283,7 +283,7 @@ theorem oneGroup (big : 4 * Real.sqrt N₀ + 10 < r) (ga : OneGroup a) (gb : One
         have inf : ∀ v, IsWall (bad (rest a)) v → v.Infinite := fun v hv ↦
           ((P.wall_rest h.config_left h.few_left).1 hv).2
         exact absurd (inf _ (e ▸ st.wall)) (by
-          rw [P.bad_single h.config_left w1 fin]
+          rw [← e, P.bad_single h.config_left w1 fin]
           exact not_not.2 fin)
       | @tail x y reach l ih =>
         intro w hw e
@@ -351,7 +351,7 @@ theorem oneGroup (big : 4 * Real.sqrt N₀ + 10 < r) (ga : OneGroup a) (gb : One
         have inf : ∀ v, IsWall (bad (rest b)) v → v.Infinite := fun v hv ↦
           ((P.wall_rest h.config_right h.few_right).1 hv).2
         exact absurd (inf _ (e ▸ st.wall)) (by
-          rw [P.bad_single h.config_right w1 fin]
+          rw [← e, P.bad_single h.config_right w1 fin]
           exact not_not.2 fin)
       | @tail x y reach l ih =>
         intro w hw e
