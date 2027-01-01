@@ -254,6 +254,7 @@ section Transfer
 
 variable {G G' : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [BorelSpace G]
   [IsTopologicalGroup G] [Group G'] [TopologicalSpace G'] [MeasurableSpace G'] [BorelSpace G']
+  [IsTopologicalGroup G'] [LocallyCompactSpace G'] [PolishSpace G']
 
 /-- The statement on lattices passes along an isomorphism that is a homeomorphism. -/
 theorem measureEquivalent_transfer (e : G ≃* G') (he : Continuous e) (he' : Continuous e.symm)
