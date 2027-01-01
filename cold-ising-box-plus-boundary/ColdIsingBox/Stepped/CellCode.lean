@@ -36,14 +36,14 @@ theorem card_nbC (u : Cell 2) : (nbC u).card ≤ 9 := by
   rw [Groups.card_cube]
   norm_num
 
-theorem mem_square {u x : Cell 2} {p : ℕ} :
+theorem mem_cube_coord {u x : Cell 2} {p : ℕ} :
     x ∈ Groups.cube u p ↔ ∀ i, u i - (p : ℤ) ≤ x i ∧ x i ≤ u i + p := by
   rw [Groups.mem_cube, Groups.gap_le_iff]
   exact forall_congr' fun i ↦ by omega
 
 theorem nbC_symm (u x : Cell 2) (h : x ∈ nbC u) : u ∈ nbC x := by
   unfold nbC at h ⊢
-  rw [mem_square] at h ⊢
+  rw [mem_cube_coord] at h ⊢
   intro i
   have := h i
   omega
@@ -62,7 +62,7 @@ theorem inside_square {u x : Cell 2} {p : ℕ} (sub : Groups.cube u p ⊆ U)
     (hx : x ∈ Groups.cube u p) : Relation.ReflTransGen (Inside nbC U) u x := by
   obtain ⟨c, hc⟩ : ∃ c : ℕ → Cell 2, ∀ k i, c k i = max (u i - k) (min (x i) (u i + k)) :=
     ⟨fun k i ↦ max (u i - k) (min (x i) (u i + k)), fun _ _ ↦ rfl⟩
-  rw [mem_square] at hx
+  rw [mem_cube_coord] at hx
   have c0 : c 0 = u := by
     funext i
     rw [hc]
@@ -80,13 +80,13 @@ theorem inside_square {u x : Cell 2} {p : ℕ} (sub : Groups.cube u p ⊆ U)
       intro h
       refine (ih (by omega)).tail ⟨?_, sub ?_⟩
       · unfold nbC
-        rw [mem_square]
+        rw [mem_cube_coord]
         intro i
         rw [hc, hc]
         have := hx i
         push_cast
         omega
-      · rw [mem_square]
+      · rw [mem_cube_coord]
         intro i
         rw [hc]
         have := hx i
@@ -100,19 +100,19 @@ theorem inside_join {u u' : Cell 2} {p p' : ℕ} (sub : Groups.cube u p ⊆ U)
   obtain ⟨w, hw⟩ : ∃ w : Cell 2, ∀ i, w i = max (u i - p) (u' i - p') :=
     ⟨fun i ↦ max (u i - p) (u' i - p'), fun _ ↦ rfl⟩
   have m : w ∈ Groups.cube u p := by
-    rw [mem_square]
+    rw [mem_cube_coord]
     intro i
     have := abs_le.1 (meet i)
     rw [hw]
     omega
   have m' : w ∈ Groups.cube u' p' := by
-    rw [mem_square]
+    rw [mem_cube_coord]
     intro i
     have := abs_le.1 (meet i)
     rw [hw]
     omega
   have center : u' ∈ U := sub' (by
-    rw [mem_square]
+    rw [mem_cube_coord]
     intro i
     omega)
   exact (inside_square sub m).trans (inside_symm center (inside_square sub' m')).1
@@ -145,7 +145,7 @@ theorem mem_loaded {E : ℕ} {u : Cell 2} :
     refine ⟨⟨q, hq, ?_⟩, h⟩
     obtain ⟨v, ⟨p, hp, hv⟩, hx⟩ := hu
     rw [Set.mem_singleton_iff.1 hp] at hv
-    rw [mem_square]
+    rw [mem_cube_coord]
     intro i
     have a := Walls.base_le hv i
     have b : u i ≤ v i ∧ v i ≤ u i + 1 := hx i
@@ -158,7 +158,7 @@ theorem square_sub_cellsU {E : ℕ} {u : Cell 2} (h : u ∈ loaded B E) :
 
 theorem center_cellsU {E : ℕ} {u : Cell 2} (h : u ∈ loaded B E) : u ∈ cellsU B E :=
   square_sub_cellsU h (by
-    rw [mem_square]
+    rw [mem_cube_coord]
     intro i
     omega)
 

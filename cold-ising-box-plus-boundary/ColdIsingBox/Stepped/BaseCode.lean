@@ -256,6 +256,7 @@ theorem card_codeP_le (B : Block r N₀ s) : ((codeP B).card : ℤ) ≤ 22 * (B.
   have q := card_winP (B := B) (a := -16) (b := B.n + 16) (by omega) (by omega)
   omega
 
+set_option maxRecDepth 8000 in
 /-- **Each plaquette of the code is joined inside it to the slab next to the tails.** -/
 theorem codeP_anchored (h : B.Normal) (F : Frame B c₁ c₂ K R) :
     ∀ p ∈ codeP B, ∃ z ∈ slabP s c₁ c₂ B.n, z ∈ codeP B ∧

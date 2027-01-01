@@ -386,7 +386,7 @@ theorem family_anchored {E : ℕ} :
     have wp : p ∈ winP B (-halfWin E) (B.n + halfWin E) :=
       mem_winP.2 ⟨m.1, by omega, by omega⟩
     refine square_sub_cellsU (base_loaded wp) ?_
-    rw [mem_square]
+    rw [mem_cube_coord]
     intro i
     have q := Walls.base_le hv i
     have two : 2 ≤ rad B (Walls.base p) := Nat.le_add_left _ _
