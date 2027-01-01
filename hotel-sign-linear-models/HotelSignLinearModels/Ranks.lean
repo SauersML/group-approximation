@@ -103,9 +103,10 @@ theorem cut_list (l : List (End K V × End K V)) (W : Submodule K V) :
     obtain ⟨W', hle, hfix, hdim⟩ := ih
     refine ⟨W' ⊓ (LinearMap.ker (q.1 - 1)).comap q.2, inf_le_left.trans hle, ?_, ?_⟩
     · intro v hv r hr
-      rcases List.mem_cons.1 hr with rfl | hr
-      · have h := hv.2
-        rw [Submodule.mem_comap, LinearMap.mem_ker, LinearMap.sub_apply, sub_eq_zero] at h
+      rcases List.mem_cons.1 hr with e | hr
+      · have h : q.2 v ∈ LinearMap.ker (q.1 - 1) := hv.2
+        rw [LinearMap.mem_ker, LinearMap.sub_apply, sub_eq_zero] at h
+        rw [e]
         exact h
       · exact hfix v hv.1 r hr
     · have := cut_ker W' q.1 q.2
