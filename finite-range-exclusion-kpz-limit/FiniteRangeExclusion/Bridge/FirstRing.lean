@@ -192,13 +192,22 @@ theorem map_cons : (oneLaw.prod clockSeq).map (fun q => cons q.1 q.2) = clockSeq
   rw [hprod, hA]
   split
   · exact Finset.mul_prod_erase s (fun m => oneLaw (t m)) ‹_›
-  · rw [measure_univ, one_mul, Finset.erase_of_notMem ‹_›]
+  · rw [measure_univ, one_mul, Finset.erase_eq_of_notMem ‹_›]
 
 theorem lintegral_clockSeq {G : (ℕ → ℝ × unitInterval) → ℝ≥0∞} (hG : Measurable G) :
     ∫⁻ x, G x ∂clockSeq = ∫⁻ p, ∫⁻ x, G (cons p x) ∂clockSeq ∂oneLaw := by
   conv_lhs => rw [← map_cons]
   rw [lintegral_map hG measurable_cons,
     lintegral_prod (f := fun q => G (cons q.1 q.2)) (hG.comp measurable_cons).aemeasurable]
+
+theorem measurable_consPi (n : ℕ) :
+    Measurable fun q : (Fin n → ℝ × unitInterval) × (Fin n → ℕ → ℝ × unitInterval) =>
+      fun j => cons (q.1 j) (q.2 j) := by
+  refine Measurable.of_eval fun j => Measurable.of_eval fun m => ?_
+  cases m with
+  | zero => exact (measurable_pi_apply j).comp measurable_fst
+  | succ m =>
+    exact (measurable_pi_apply m).comp ((measurable_pi_apply j).comp measurable_snd)
 
 /-- All clocks at once: heads and tails are independent. -/
 theorem map_cons_pi (n : ℕ) :
@@ -314,9 +323,7 @@ theorem lintegral_firstRing (e : Fin (n + 1))
     have hΦc : Measurable fun r : Fin n → ℕ → ℝ × unitInterval => Φ (cons p y, r) :=
       Φ.measurable.comp measurable_prodMk_left
     have hc : Measurable fun q : (Fin n → ℝ × unitInterval) × (Fin n → ℕ → ℝ × unitInterval) =>
-        fun j => cons (q.1 j) (q.2 j) := Measurable.of_eval fun j => measurable_cons.comp
-      (((measurable_pi_apply j).comp measurable_fst).prodMk
-        ((measurable_pi_apply j).comp measurable_snd))
+        fun j => cons (q.1 j) (q.2 j) := measurable_consPi n
     have split : ∀ H : (Fin n → ℕ → ℝ × unitInterval) → ℝ≥0∞, Measurable H →
         ∫⁻ r, H r ∂(Measure.pi fun _ : Fin n => clockSeq) =
           ∫⁻ t, ∫⁻ h, H (fun j => cons (h j) (t j)) ∂(Measure.pi fun _ : Fin n => oneLaw)
@@ -385,17 +392,25 @@ theorem lintegral_firstRing (e : Fin (n + 1))
       simp only [indicator_of_notMem this, mul_zero, Pi.zero_apply]
     exact Measure.quasiMeasurePreserving_fst.ae h0
   have main : ∫⁻ p, ∫⁻ y, ∫⁻ r, F (Φ (cons p y, r)) ∂(Measure.pi fun _ : Fin n => clockSeq)
-        ∂clockSeq ∂oneLaw = ∫⁻ p, H p.1 ∂oneLaw := by
+        ∂clockSeq ∂oneLaw = ∫⁻ p, ENNReal.ofReal (Real.exp (-p.1)) ^ n *
+          ∫⁻ ω, G (p.1, p.2, ω) ∂(waitLaw n) ∂oneLaw := by
     refine lintegral_congr_ae (pos.mono fun p hp => ?_)
     simp only [inner p hp]
     rw [lintegral_const_mul _ (f := fun y => ∫⁻ r, G (p.1, p.2, Φ (y, r))
       ∂(Measure.pi fun _ : Fin n => clockSeq)) (hJm.comp measurable_prodMk_left), back]
-    rfl
+  have hbig : Measurable fun p : ℝ × unitInterval => ENNReal.ofReal (Real.exp (-p.1)) ^ n *
+      ∫⁻ ω, G (p.1, p.2, ω) ∂(waitLaw n) :=
+    (((by fun_prop : Measurable fun p : ℝ × unitInterval => Real.exp (-p.1))
+      ).ennreal_ofReal.pow_const n).mul hK
   rw [main]
   unfold oneLaw
-  rw [lintegral_prod (f := fun p : ℝ × unitInterval => H p.1)
-    (hHm.comp measurable_fst).aemeasurable]
-  simp only [lintegral_const, measure_univ, mul_one]
+  rw [lintegral_prod (f := fun p : ℝ × unitInterval => ENNReal.ofReal (Real.exp (-p.1)) ^ n *
+    ∫⁻ ω, G (p.1, p.2, ω) ∂(waitLaw n)) hbig.aemeasurable]
+  have hu : ∀ x : ℝ, ∫⁻ u : unitInterval, ENNReal.ofReal (Real.exp (-x)) ^ n *
+      ∫⁻ ω, G (x, u, ω) ∂(waitLaw n) = H x := fun x =>
+    lintegral_const_mul _ (f := fun u : unitInterval => ∫⁻ ω, G (x, u, ω) ∂(waitLaw n))
+      (hK.comp measurable_prodMk_left)
+  simp only [hu]
   rw [lintegral_expMeasure hHm]
   refine setLIntegral_congr_fun measurableSet_Ioi fun x _ => ?_
   have e : Real.exp (-((n + 1) * x)) = Real.exp (-x) * Real.exp (-x) ^ n := by

@@ -140,9 +140,7 @@ theorem lintegral_none {d : ℝ} (hd : 0 ≤ d) {G : Waits n → ℝ≥0∞} (hG
       ENNReal.ofReal (Real.exp (-d)) ^ (n + 1) * ∫⁻ ω, G ω ∂(waitLaw n) := by
   have hc : Measurable fun q : (Fin (n + 1) → ℝ × unitInterval) ×
       (Fin (n + 1) → ℕ → ℝ × unitInterval) => fun j => cons (q.1 j) (q.2 j) :=
-    Measurable.of_eval fun j => measurable_cons.comp
-      (((measurable_pi_apply j).comp measurable_fst).prodMk
-        ((measurable_pi_apply j).comp measurable_snd))
+    measurable_consPi (n + 1)
   have split : ∀ H : Waits n → ℝ≥0∞, Measurable H → ∫⁻ ω, H ω ∂(waitLaw n) =
       ∫⁻ t, ∫⁻ h, H (fun j => cons (h j) (t j)) ∂(Measure.pi fun _ : Fin (n + 1) => oneLaw)
         ∂(Measure.pi fun _ : Fin (n + 1) => clockSeq) := by
