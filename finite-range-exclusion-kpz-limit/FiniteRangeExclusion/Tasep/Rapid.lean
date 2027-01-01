@@ -125,6 +125,7 @@ theorem tsum_pi_prod : ∀ {n : ℕ} (h : Fin n → ℕ → ℝ), (∀ i, Summab
       exact summable_pi_prod (fun i z => |h i.succ z|) (fun _ _ => abs_nonneg _) fun i => hs i.succ
     rw [tsum_mul_tsum_of_summable_norm h1 h2]
     refine tsum_congr fun p => ?_
+    symm
     change h 0 p.1 * ∏ i : Fin n, h i.succ (p.2 i)
       = ∏ i : Fin (n + 1), h i ((Fin.cons p.1 p.2 : Fin (n + 1) → ℕ) i)
     rw [Fin.prod_univ_succ]

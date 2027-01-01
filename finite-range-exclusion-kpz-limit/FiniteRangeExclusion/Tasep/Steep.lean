@@ -461,6 +461,26 @@ theorem norm_coreFun_le (p : ℕ) (q : ℤ) {t r : ℝ} (hr : 0 < r) (hr2 : r < 
   rw [mul_pow, ← Real.exp_nat_mul]
   linear_combination ((2 - r) ^ p * r ^ q) * e
 
+theorem norm_avg_le {f : ℝ → ℂ} {M : ℝ} (h : ∀ θ, ‖f θ‖ ≤ M) : ‖avg f‖ ≤ M := by
+  have h1 := intervalIntegral.norm_integral_le_of_norm_le_const (a := 0) (b := 2 * π) (C := M)
+    (f := f) fun θ _ => h θ
+  have h2 : (0 : ℝ) < 2 * π := by positivity
+  have h3 : ‖(2 * π : ℂ)⁻¹‖ = (2 * π)⁻¹ := by
+    rw [norm_inv, norm_mul, Complex.norm_ofNat, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_pos Real.pi_pos]
+  rw [sub_zero, abs_of_pos h2] at h1
+  rw [avg, norm_mul, h3, inv_mul_le_iff₀ h2]
+  linarith
+
+/-- The uniform bound: the value of the integrand on the real axis. -/
+theorem norm_core_le (p : ℕ) (q : ℤ) {t r : ℝ} (hr : 0 < r) (hr2 : r < 2)
+    (hg : 2 * p / (2 - r) ^ 2 ≤ t / 2) :
+    ‖core p q t r‖ ≤ (2 - r) ^ p * r ^ q * Real.exp (t * (r - 1) / 2) := by
+  have h2 : 0 ≤ 2 - r := by linarith
+  refine norm_avg_le fun θ => (norm_coreFun_le p q hr hr2 θ).trans ?_
+  refine mul_le_of_le_one_right (by positivity) (Real.exp_le_one_iff.2 (neg_nonpos.2 ?_))
+  exact mul_nonneg (mul_nonneg hr.le (sub_nonneg.2 (Real.cos_le_one θ))) (sub_nonneg.2 hg)
+
 /-- The average over `[-π, π]`, with the variable scaled. -/
 theorem core_div_eq (p : ℕ) (q : ℤ) (t r : ℝ) {δ : ℝ} (hδ : 0 < δ) :
     (δ : ℂ)⁻¹ * core p q t r
