@@ -86,8 +86,14 @@ Done:
   bound for the walk), `Fredholm/Step` (determinant of a step kernel).
 * `WalkSide`: scaling limit of the walk side (`tendsto_walk_side`).
 
-Next: bound for the `Afun` side, limit of `Kt`, Fredholm limit; two sided
-form with `extKernel`; general starts; tightness; `KPZExists`,
+* `ASide`, `WalkBound`, `HitAE`, `KernelLimit`: scaling limit of the whole
+  kernel with domination (`tendsto_kernel_main`).
+* `HeatBound`, `Fredholm/Product`, `DetLimit`: `tendsto_det_Kent` (limit of the
+  finite determinant, Fredholm determinant of `limitKernel`).
+* `ProbLimit`: `tendsto_tasep_prob` (finitely many particles, one-sided data).
+
+Next: match `limitKernel` with `hitKernel` / `extKernel` (`v = -a`,
+`W -> -W`); general two sided starts; tightness; `KPZExists`;
 `Donsker.EveryStartAt`.
 
 Needed from the process of the Challenge (whoever ports Harris): for finitely
