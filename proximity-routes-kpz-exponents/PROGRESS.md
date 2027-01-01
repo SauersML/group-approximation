@@ -257,6 +257,8 @@ centred "highway" indicators redrawn in a thin corridor.
 a bounded amount in `L^2`, uniformly in `r` (two fences of Lemma 4.1, no second linear bound, no
 general position after adding points). `Added.lengthOrder_added`: `LengthBounds` for the nearest
 points gives `LengthOrder` with the two points added. `Added.measurable_added`: measurability.
-Still open for the added points: `WanderingOrder`. The added points change only the inside of the
-two fences (`Added.middle`, `Added.splice`), but the wandering estimate of chapters 3-4 has to be
-uniform over routes between points of the two fences to transfer.
+**Target for chapter 4 (wandering):** prove `Added.WanderingNear P E ω` (all routes
+between the nearest points which are at most a constant `L` longer than a shortest one). Then
+`Added.wanderingOrder_nearest` and `Added.wanderingOrder_added` give both `WanderingOrder` fields
+of `OpenBounds`; `Added.lengthOrder_added` gives its third field from `LengthBounds`
+(check CI for `wanderingOrder_added`).
