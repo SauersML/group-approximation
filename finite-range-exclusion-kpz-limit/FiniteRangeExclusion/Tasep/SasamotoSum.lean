@@ -477,7 +477,7 @@ theorem tsum_W_det : ∀ (n : ℕ) (a : ℕ → ℕ) (f : Fin n → ℕ → ℝ)
       swap
       · rw [if_neg ha, zero_mul, sum_eq_zero fun w _ => if_neg fun h => ha h.2.1, zero_mul]
       rw [if_pos ha, sum_congr rfl fun w hw =>
-        if_pos (⟨hsz, ha, hw⟩ : StrictMono z ∧ a n ≤ p.1 ∧ w ∈ box), ← hbox]
+        if_pos (⟨hsz, ha, hw⟩ : StrictMono z ∧ a n ≤ p.1 ∧ w ∈ box)]
       ring
     change _ = ∑' z, Vm a (n + 1) z * F z
     clear_value P F
