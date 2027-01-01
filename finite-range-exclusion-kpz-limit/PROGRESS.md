@@ -20,17 +20,23 @@ Note: there is no `Defs.lean` during `[library]` builds (it would clash with
 
 ## Track F status
 
-The repository's main branch already proves the whole reduction to TASEP
-(strong window move, small perturbations keep order, comparison with no error
-term, analytic continuation): `late_limit_given_growth_limit`. It is ported to
-Lean 4.37 in `Growth/` (namespace `FiniteRangeExclusion.Growth`); the earlier
-`Order/` files duplicated it and are gone. Form of the input it needs:
-`Growth.Window.lineProduct (Finsupp.single 1 1) R P` converges as `R -> oo`
-(products of bounded Lipschitz functions of rescaled centred heights, from
-equilibrium, as limits over rings).
+The reduction to TASEP is ported from the main branch (`Growth/`), and
+`Bridge/` connects it to the process of the Challenge: Harris construction,
+ring to line, stationarity of `fairLaw` (`map_state_fairLaw`), convergence in
+law from products, and
+`Bridge.equilibriumStatement_of_tasep : KPZExists →`
+`EquilibriumLimit (exclusion (Finsupp.single 1 1)) 1 →`
+`ExclusionEquilibriumStatement`.
 
-Next: `Bridge/`: rings to `state` (Harris), and that form to
-`EquilibriumLimit`.
+So the whole equilibrium theorem needs exactly two inputs:
+1. `KPZExists` (track T);
+2. `EquilibriumLimit (exclusion (Finsupp.single 1 1)) 1` (TASEP). Track D:
+   please prove it from TASEP's fixed starts only, i.e. from
+   `ExclusionEveryStartStatement` restricted to `p = Finsupp.single 1 1`
+   (your `equilibriumLimit_of_everyStart` with the hypothesis at that one `p`;
+   `ExclusionEveryStartStatement` for all `p` is not what track T proves).
+
+Compiling on CI is in progress for the new `Bridge/` files.
 
 ## Track T status (folders `Fredholm/`, `Tasep/`)
 
