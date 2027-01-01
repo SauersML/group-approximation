@@ -216,7 +216,7 @@ lemma cheap_inside {n K r C1 C3 δ s : ℝ} {u v : ℂ} {x0 : ℂ} {l : List ℂ
     have plast : (pre ++ [w]).getLast? = some w := by simp
     have split : pathLength l = pathLength (pre ++ [w]) + pathLength (w :: suf) := by
       conv_lhs => rw [e']
-      exact pathLength_append _ _ w plast
+      exact Rate.pathLength_append _ _ w plast
     have c1 : Connects E V {u} {w} (pre ++ [w]) := by
       refine ⟨fun z hz => hl.mem z ?_, ?_, ⟨u, rfl, ?_⟩, ⟨w, rfl, plast⟩⟩
       · rw [e']
@@ -264,7 +264,7 @@ lemma cheap_inside {n K r C1 C3 δ s : ℝ} {u v : ℂ} {x0 : ℂ} {l : List ℂ
 lemma exists_strip_cell {N : ℕ} (hN : 1 ≤ N) {u : ℂ} (h0 : 0 ≤ u.re) (h1 : u.re ≤ N) :
     ∃ q : ℤ × ℤ, 0 ≤ (xc q).re ∧ (xc q).re ≤ N ∧ dist u (xc q) ≤ 1 ∧
       |(q.1 : ℝ) - u.re| ≤ 2 ∧ |(q.2 : ℝ) - u.im| ≤ 2 := by
-  set k : ℤ := min ⌊u.re⌋ (N - 1) with hk
+  set k : ℤ := min ⌊u.re⌋ ((N : ℤ) - 1) with hk
   have hk0 : 0 ≤ k := le_min (Int.floor_nonneg.2 h0) (by omega)
   have hkN : k ≤ (N : ℤ) - 1 := min_le_right _ _
   have hk0' : (0 : ℝ) ≤ k := by exact_mod_cast hk0
@@ -461,16 +461,15 @@ theorem exists_shape_cut (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkR
       swap
       · refine le_of_eq_of_le (measure_mono_null (t := ∅) (fun a ha => ?_) measure_empty) bot_le
         exact hp ⟨ha.1, ha.2.1⟩
-      refine (measure_mono (t := {a | ¬ ∀ u u', OnMap ⟨E, ω a, N, μ, K⟩ u →
-        dist u (xc (cellAt x0 p.1)) ≤ 1 → OnMap ⟨E, ω a, N, μ, K⟩ u' →
-        dist u' (xc (cellAt x0 p.2)) ≤ 1 → Cheap ⟨E, ω a, N, μ, K⟩ u u'
-          (K2 * (dist (xc (cellAt x0 p.1)) (xc (cellAt x0 p.2)) + s))})
-        fun a ha => ha.2.2).trans ?_
-      refine (hconn Ω P ω hω E hE N μ (Nat.cast_nonneg _) hμ _ _ hp.1 hp.2 s hh0).trans
-        (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left ?_ hCc.le))
-      refine expo cc _ ((min_le_right _ _).trans (min_le_left _ _)) ?_
-      rw [hs, ← rpow_mul hr00.le]
-      exact rpow_le_rpow_of_exponent_le hr1 (by norm_num)
+      have X := (hconn Ω P ω hω E hE N μ (Nat.cast_nonneg _) hμ _ _ hp.1 hp.2 s hh0).trans
+        (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
+          (show exp (-cc * s ^ (1 / 25 : ℝ)) ≤ e by
+            refine expo cc _ ((min_le_right _ _).trans (min_le_left _ _)) ?_
+            rw [hs, ← rpow_mul hr00.le]
+            exact rpow_le_rpow_of_exponent_le hr1 (by norm_num)) hCc.le))
+      refine le_trans (measure_mono ?_) X
+      intro a ha
+      exact ha.2.2
     refine (measure_biUnion_finset_le _ _).trans ((Finset.sum_le_card_nsmul _ _ _
       fun p _ => one p).trans ?_)
     rw [nsmul_eq_mul, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
