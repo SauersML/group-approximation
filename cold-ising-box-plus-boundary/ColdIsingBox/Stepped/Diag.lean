@@ -488,4 +488,140 @@ theorem exists_crossing {a : Cell 2 → Col} (ha : {x | a x ≠ diag s σ x}.Fin
   obtain ⟨rfl, rfl⟩ := Piece.face.inj ex
   omega
 
+/-- **A field with the heights `0` and `1` is an interface.** -/
+theorem isInterface_zeroOne {h : Cell 2 → ℤ} (h01 : ∀ x, h x = 0 ∨ h x = 1) :
+    IsInterface fun x ↦ flat (h x) := by
+  obtain ⟨a, ha⟩ : ∃ a : Cell 2 → Col, ∀ x, a x = flat (h x) := ⟨_, fun _ ↦ rfl⟩
+  have hfun : (fun x ↦ flat (h x)) = a := funext fun x ↦ (ha x).symm
+  rw [hfun]
+  obtain ⟨E, hE⟩ : ∃ E : Plaq 2 → Plaq 2 → Prop,
+      ∀ p q, E p q ↔ p ∈ surface a ∧ q ∈ surface a ∧ Adjacent p q := ⟨_, fun _ _ ↦ Iff.rfl⟩
+  have hrel : (fun p q ↦ p ∈ surface a ∧ q ∈ surface a ∧ Adjacent p q) = E :=
+    funext₂ fun p q ↦ propext (hE p q).symm
+  have back : ∀ p q, Relation.ReflTransGen E p q → Relation.ReflTransGen E q p := by
+    intro p q hpq
+    induction hpq with
+    | refl => exact .refl
+    | tail _ l ih =>
+      refine .head ((hE _ _).2 ?_) ih
+      obtain ⟨m₁, m₂, adj⟩ := (hE _ _).1 l
+      refine ⟨m₂, m₁, ?_⟩
+      rcases adj with ⟨x, i, z, u, v⟩ | ⟨x, i, j, z, ne, u, v⟩
+      · exact Or.inl ⟨x, i, z, v, u⟩
+      · exact Or.inr ⟨x, i, j, z, ne, v, u⟩
+  have top : ∀ x, Plaq.hor x (h x) ∈ surface a := by
+    intro x
+    change a x (h x - 1) ≠ a x (h x)
+    rw [ha]
+    unfold flat
+    rw [if_pos (by omega), if_neg (lt_irrefl _)]
+    decide
+  have edge : ∀ (x : Cell 2) (i : Fin 2) (z : ℤ) (p q : Plaq 2), p ∈ surface a →
+      q ∈ surface a → p ∈ flatEdge x i z → q ∈ flatEdge x i z → E p q :=
+    fun x i z p q hp hq u v ↦ (hE p q).2 ⟨hp, hq, Or.inl ⟨x, i, z, u, v⟩⟩
+  have m₁ : ∀ (x : Cell 2) (i : Fin 2) (z : ℤ), Plaq.hor x z ∈ flatEdge x i z :=
+    fun _ _ _ ↦ Or.inl rfl
+  have m₂ : ∀ (x : Cell 2) (i : Fin 2) (z : ℤ), Plaq.hor (x + dir i) z ∈ flatEdge x i z :=
+    fun _ _ _ ↦ Or.inr (Or.inl rfl)
+  have m₃ : ∀ (x : Cell 2) (i : Fin 2) (z : ℤ), Plaq.ver x i (z - 1) ∈ flatEdge x i z :=
+    fun _ _ _ ↦ Or.inr (Or.inr (Or.inl rfl))
+  have m₄ : ∀ (x : Cell 2) (i : Fin 2) (z : ℤ), Plaq.ver x i z ∈ flatEdge x i z :=
+    fun _ _ _ ↦ Or.inr (Or.inr (Or.inr rfl))
+  have side : ∀ (x : Cell 2) (i : Fin 2), h x ≠ h (x + dir i) → Plaq.ver x i 0 ∈ surface a := by
+    intro x i ne
+    change a x 0 ≠ a (x + dir i) 0
+    rw [ha, ha]
+    unfold flat
+    rcases h01 x with e | e <;> rcases h01 (x + dir i) with f | f
+    · exact absurd (e.trans f.symm) ne
+    · rw [e, f, if_neg (lt_irrefl _), if_pos zero_lt_one]
+      decide
+    · rw [e, f, if_pos zero_lt_one, if_neg (lt_irrefl _)]
+      decide
+    · exact absurd (e.trans f.symm) ne
+  have lower : ∀ (x : Cell 2) (i : Fin 2) (z : ℤ), z = 0 → (h x = 0 ∨ h x = 1) →
+      Plaq.ver x i z ∈ flatEdge x i (h x) := by
+    intro x i z hz h'
+    subst hz
+    rcases h' with e | e <;> rw [e]
+    · exact m₄ x i 0
+    · exact m₃ x i 1
+  have near : ∀ (x : Cell 2) (i : Fin 2),
+      Relation.ReflTransGen E (.hor x (h x)) (.hor (x + dir i) (h (x + dir i))) := by
+    intro x i
+    by_cases e : h x = h (x + dir i)
+    · refine .single (edge x i (h x) _ _ (top _) (top _) (m₁ _ _ _) ?_)
+      rw [← e]
+      exact m₂ _ _ _
+    · have v := side x i e
+      have first : E (.hor x (h x)) (.ver x i 0) :=
+        edge x i (h x) _ _ (top _) v (m₁ _ _ _) (lower x i 0 rfl (h01 x))
+      have second : E (.ver x i 0) (.hor (x + dir i) (h (x + dir i))) := by
+        refine edge x i (h (x + dir i)) _ _ v (top _) ?_ (m₂ _ _ _)
+        rcases h01 (x + dir i) with f | f <;> rw [f]
+        · exact m₄ x i 0
+        · exact m₃ x i 1
+      exact (Relation.ReflTransGen.single first).tail second
+  have line : ∀ (i : Fin 2) (x : Cell 2) (n : ℤ), Relation.ReflTransGen E (.hor x (h x))
+      (.hor (x + Pi.single i n) (h (x + Pi.single i n))) := by
+    intro i x n
+    have next : ∀ m : ℤ, x + Pi.single i m + dir i = x + Pi.single i (m + 1) := fun m ↦ by
+      unfold dir
+      rw [add_assoc, ← Pi.single_add]
+    induction n using Int.induction_on with
+    | zero =>
+      rw [Pi.single_zero, add_zero]
+    | succ n ih =>
+      have := near (x + Pi.single i (n : ℤ)) i
+      rw [next] at this
+      exact ih.trans this
+    | pred n ih =>
+      have := near (x + Pi.single i (-(n : ℤ) - 1)) i
+      rw [next, sub_add_cancel] at this
+      exact ih.trans (back _ _ this)
+  have all : ∀ x y : Cell 2, Relation.ReflTransGen E (.hor x (h x)) (.hor y (h y)) := by
+    intro x y
+    have e : x + Pi.single 0 (y 0 - x 0) + Pi.single 1 (y 1 - x 1) = y := by
+      funext j
+      fin_cases j <;> simp
+    have two := line 1 (x + Pi.single 0 (y 0 - x 0)) (y 1 - x 1)
+    rw [e] at two
+    exact (line 0 x (y 0 - x 0)).trans two
+  have home : ∀ p ∈ surface a, ∃ x : Cell 2, Relation.ReflTransGen E p (.hor x (h x)) := by
+    intro p hp
+    cases p with
+    | hor x z =>
+      have ez : z = h x := by
+        have c : a x (z - 1) ≠ a x z := hp
+        rw [ha] at c
+        unfold flat at c
+        by_contra ne
+        refine c (if_congr ?_ rfl rfl)
+        omega
+      subst ez
+      exact ⟨x, .refl⟩
+    | ver x i z =>
+      have c : a x z ≠ a (x + dir i) z := hp
+      have ez : z = 0 := by
+        rw [ha, ha] at c
+        unfold flat at c
+        by_contra ne
+        refine c (if_congr ?_ rfl rfl)
+        have := h01 x
+        have := h01 (x + dir i)
+        omega
+      exact ⟨x, .single (edge x i (h x) _ _ hp (top x) (lower x i z ez (h01 x)) (m₁ _ _ _))⟩
+  intro p hp q hq
+  rw [hrel]
+  obtain ⟨x, hx⟩ := home p hp
+  obtain ⟨y, hy⟩ := home q hq
+  exact hx.trans ((all x y).trans (back _ _ hy))
+
+theorem isInterface_diag : IsInterface (diag s σ) :=
+  isInterface_zeroOne fun x ↦ by
+    unfold diagH
+    split_ifs
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+
 end ColdIsing.Stepped
