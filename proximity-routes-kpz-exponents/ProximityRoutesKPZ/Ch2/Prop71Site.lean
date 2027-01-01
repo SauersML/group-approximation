@@ -903,7 +903,10 @@ lemma prob_bad (hQ : IsPoissonProcess Q fun V : Law.Config => V.1) {r : ℕ} (L 
         (dep_Sset z r).swap_in subset_rfl b a
       by_cases hb : b ∈ Sset z r
       · rw [indicator_of_mem hb]
-        exact (measure_mono fun a ha => ha.2).trans (prob_Chain hQ L z hb)
+        refine le_trans (measure_mono ?_) (prob_Chain hQ L z hb)
+        intro a ha
+        simp only [mem_preimage, mem_inter_iff] at ha
+        exact ha.2
       · have : Prod.mk b ⁻¹' (swap (corridor z r) ⁻¹' (Sset z r ∩ Chain' z r)) = ∅ :=
           by
             ext a
