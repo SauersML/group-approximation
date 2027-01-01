@@ -292,3 +292,10 @@ the same class weight, `sum_stepWeight_flip`); `Stepped/Sym.lean` (`Thetas`, L5:
 without overhangs is a path field), `Stepped/DiagClass.lean` (`env_diag`: the classes of L14).
 Open: L7, L8, L10-L14, L16, L17, S1-S5, assembly, and section 9 (variance between end data,
 short steps, atypical special groups), which has no full design yet.
+
+Handoff (1 Jan, run 53087785261 green): also `psiBar_le`, `chi_le` in `Stepped/Local.lean`
+(sizes of the L6 weights).  Next in order: L7 proper (excess of a block; `exists_crossing` and
+`exists_path_of_mono` are the two ingredients ready), then L8 (cut and glue), L11 (count).
+The main theorem is not proved yet.
+Tool note: do not share a scratchpad `push.sh` between agents; a clash made one push go to
+another package's worktree.
