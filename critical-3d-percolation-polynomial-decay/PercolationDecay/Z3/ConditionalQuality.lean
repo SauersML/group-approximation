@@ -6,7 +6,7 @@ system and Mathlib 4.37.0.
 -/
 module
 
-public import PercolationDecay.Z3.Conditioning
+public import PercolationDecay.Z3.SeedQuality
 
 @[expose] public section
 

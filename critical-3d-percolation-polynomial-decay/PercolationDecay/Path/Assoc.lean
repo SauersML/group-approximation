@@ -39,7 +39,7 @@ theorem harris {p : E → ℝ} (hp : IsProb p) {f g : (E → Bool) → ℝ}
     have h2 : (a ⊔ b) e = (a e || b e) := rfl
     rw [h1, h2]
     cases a e <;> cases b e <;> simp [mul_comm]
-  have h := fkg (wt p) f g (fun ω => wt_nonneg hp ω) hf0 hg0 hmod hf hg
+  have h := fkg f g (wt p) (fun ω => wt_nonneg hp ω) hf0 hg0 hmod hf hg
   rw [sum_wt, one_mul] at h
   exact h
 
@@ -49,7 +49,8 @@ theorem harris_anti {p : E → ℝ} (hp : IsProb p) {f g : (E → Bool) → ℝ}
     ex p f * ex p g ≤ ex p (fun ω => f ω * g ω) := by
   have h := harris hp (f := fun ω => 1 - f ω) (g := fun ω => 1 - g ω)
     (fun ω => by linarith [hf1 ω]) (fun ω => by linarith [hg1 ω])
-    (fun a b hab => by simpa using hf hab) (fun a b hab => by simpa using hg hab)
+    (fun a b hab => by have := hf hab; simp only; linarith)
+    (fun a b hab => by have := hg hab; simp only; linarith)
   have e : (fun ω => (1 - f ω) * (1 - g ω))
       = fun ω => (1 - f ω - g ω) + f ω * g ω := by
     funext ω; ring
@@ -409,6 +410,7 @@ theorem merge_closed (hs : Sep ends X Y ω) :
       obtain ⟨x, hx, cx⟩ := hx1
       obtain ⟨y, hy, cy⟩ := hy1
       exact hsa y hy ⟨x, hx, cx.trans cy.symm⟩
+    · exact (Bool.false_ne_true hc).elim
   · rfl
 
 theorem wt_closed_pos {p : E → ℝ} (hp1 : ∀ e, p e < 1) :
