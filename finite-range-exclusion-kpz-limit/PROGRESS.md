@@ -36,8 +36,24 @@ Done:
 * `Tasep/SchutzF.lean`, `Tasep/Schutz.lean`: Schuetz's formula `D` (forward
   equation, initial condition, no particle left of its start).
 
-Next: uniqueness for the forward equation; BFPS (finite determinant);
-biorthogonal functions by geometric walks; kernel limit; tightness.
+* `Tasep/Rapid.lean`, `Andreief.lean`, `Sasamoto.lean`, `SasamotoSum.lean`:
+  Sasamoto's triangular array identity.
+* `Tasep/FiniteKernel.lean`, `TasepKernel.lean`: sum of Schuetz over a region
+  is `det (1 - Kfin)` (BFPS as a finite matrix).
+* `Tasep/Process.lean`: the chain `tasepRings` (on `Growth.Rings`) has Schuetz
+  transition probabilities; `tasep_prob_eq_det`.
+* `Tasep/Poly.lean`, `Biorth.lean`, `MQRKernel.lean`, `KernelEq.lean`:
+  biorthogonal polynomials and the random walk form of the kernel (`Kfin_eq`).
+* `Fredholm/Discrete.lean`: finite determinant = Fredholm series; change of
+  measure.
+* `Tasep/Contour.lean`: `F (-k)` and `Sbar` as integrals over circles.
+
+Next: steepest descent to `sKernel`; walk hitting to Brownian hitting; kernel
+limit; general starts; tightness; several times; `KPZExists`.
+
+Needed from the process of the Challenge (whoever ports Harris): for finitely
+many TASEP particles the law of `state (exclusion (single 1 1))` is
+`Tasep.tasepRings` (semigroup of `Growth.Rings`).
 
 ## Track D status (folder `Donsker/`, namespace `FiniteRangeExclusion.Donsker`)
 
