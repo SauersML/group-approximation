@@ -27,17 +27,18 @@ namespace ColdIsing.Stepped
 
 open Walls Walls.Compose Finset
 
-variable {c₁ c₂ : ℤ} {K H L M Rm : ℕ}
+variable {τ c₁ c₂ : ℤ} {K H L M Rm : ℕ}
 
 /-- The two-valued step. -/
-def stepG (c₁ c₂ : ℤ) (x : Cell 2) : ℤ := if (if x 0 ≤ 0 then c₁ else c₂) ≤ x 1 then 0 else 1
+def stepG (τ c₁ c₂ : ℤ) (x : Cell 2) : ℤ := if (if x 0 ≤ τ then c₁ else c₂) ≤ x 1 then 0 else 1
 
-theorem stepG_cases (c₁ c₂ : ℤ) (x : Cell 2) : stepG c₁ c₂ x = 0 ∨ stepG c₁ c₂ x = 1 := by
+theorem stepG_cases (τ c₁ c₂ : ℤ) (x : Cell 2) :
+    stepG τ c₁ c₂ x = 0 ∨ stepG τ c₁ c₂ x = 1 := by
   unfold stepG
   split_ifs <;> simp
 
 /-- **The step is tame.** -/
-theorem tame_stepG (c₁ c₂ : ℤ) : Tame (stepG c₁ c₂) := by
+theorem tame_stepG (τ c₁ c₂ : ℤ) : Tame (stepG τ c₁ c₂) := by
   intro a ha
   obtain ⟨s, hs⟩ : ∃ s : ℤ, s = 0 := ⟨_, rfl⟩
   obtain ⟨σ, hσ⟩ : ∃ σ : ℤ → ℤ, ∀ t, σ t = t + 2 * (if t < 0 then c₁ else c₂) :=
@@ -58,10 +59,11 @@ theorem tame_stepG (c₁ c₂ : ℤ) : Tame (stepG c₁ c₂) := by
       rw [hσ]
       split_ifs <;> (unfold tm sm; omega)
     rw [if_congr key rfl rfl]
-  have differ : {x : Cell 2 | flat (stepG c₁ c₂ x) ≠ diag s σ x}.Finite := by
-    obtain ⟨m, hm⟩ : ∃ m : ℤ, m = |c₁| + |c₂| + 2 := ⟨_, rfl⟩
+  have differ : {x : Cell 2 | flat (stepG τ c₁ c₂ x) ≠ diag s σ x}.Finite := by
+    obtain ⟨m, hm⟩ : ∃ m : ℤ, m = |τ| + |c₁| + |c₂| + 2 := ⟨_, rfl⟩
     have a1 := abs_le.1 (le_refl |c₁|)
     have a2 := abs_le.1 (le_refl |c₂|)
+    have a3 := abs_le.1 (le_refl |τ|)
     refine (((Finset.Icc (-m) m) ×ˢ (Finset.Icc (-m) m)).image
       fun p : ℤ × ℤ ↦ (![p.1, p.2] : Cell 2)).finite_toSet.subset fun x hx ↦ ?_
     refine mem_coe.2 (mem_image.2 ⟨(x 0, x 1), ?_, ?_⟩)
@@ -69,7 +71,7 @@ theorem tame_stepG (c₁ c₂ : ℤ) : Tame (stepG c₁ c₂) := by
     · funext i
       have two : i = 0 ∨ i = 1 := by omega
       rcases two with rfl | rfl <;> rfl
-    have hx' : ¬((if x 0 ≤ 0 then c₁ else c₂) ≤ x 1 ↔
+    have hx' : ¬((if x 0 ≤ τ then c₁ else c₂) ≤ x 1 ↔
         (if tm s x < 0 then c₁ else c₂) ≤ x 1) := fun q ↦ by
       refine hx ?_
       rw [diag_eq]
@@ -80,7 +82,7 @@ theorem tame_stepG (c₁ c₂ : ℤ) : Tame (stepG c₁ c₂) := by
     split_ifs at hx' <;> omega
   have near : NearPath s σ a := by
     refine ⟨ha.column, (ha.finite.union differ).subset fun x hx ↦ ?_⟩
-    by_cases e : a x = flat (stepG c₁ c₂ x)
+    by_cases e : a x = flat (stepG τ c₁ c₂ x)
     · exact Or.inr fun q ↦ hx (e.trans q)
     · exact Or.inl e
   refine few_of_tail near ?_
@@ -106,7 +108,7 @@ theorem tame_stepG (c₁ c₂ : ℤ) : Tame (stepG c₁ c₂) := by
 
 /-- The square of half side `K` is escaped by the step. -/
 theorem escapes_stepG (h₁ : |c₁| ≤ K) (h₂ : |c₂| ≤ K) :
-    Escapes (fun x ↦ (stepG c₁ c₂ x : ZMod 2)) (Groups.cube (0 : Cell 2) K) := by
+    Escapes (fun x ↦ (stepG τ c₁ c₂ x : ZMod 2)) (Groups.cube (0 : Cell 2) K) := by
   intro x hx
   have a1 := abs_le.1 h₁
   have a2 := abs_le.1 h₂
@@ -133,13 +135,13 @@ theorem escapes_stepG (h₁ : |c₁| ≤ K) (h₂ : |c₂| ≤ K) :
     intro v
     simp [Pi.add_apply]
   refine ⟨1, ?_⟩
-  by_cases z : (if x 0 ≤ 0 then c₁ else c₂) ≤ x 1
+  by_cases z : (if x 0 ≤ τ then c₁ else c₂) ≤ x 1
   · refine Or.inl fun n ↦ ⟨outside _ ?_, ?_⟩
     · obtain ⟨e0, e1⟩ := co n
       rw [e0, e1]
       split_ifs at z <;> omega
     · obtain ⟨e0, e1⟩ := co n
-      have a : stepG c₁ c₂ (x + Pi.single 1 (n : ℤ)) = stepG c₁ c₂ x := by
+      have a : stepG τ c₁ c₂ (x + Pi.single 1 (n : ℤ)) = stepG τ c₁ c₂ x := by
         unfold stepG
         rw [e0, e1, if_pos z, if_pos (le_trans z (by omega))]
       exact congrArg (fun k : ℤ ↦ (k : ZMod 2)) a
@@ -148,14 +150,14 @@ theorem escapes_stepG (h₁ : |c₁| ≤ K) (h₂ : |c₂| ≤ K) :
       rw [e0, e1]
       split_ifs at z <;> omega
     · obtain ⟨e0, e1⟩ := co (-n)
-      have a : stepG c₁ c₂ (x + Pi.single 1 (-(n : ℤ))) = stepG c₁ c₂ x := by
+      have a : stepG τ c₁ c₂ (x + Pi.single 1 (-(n : ℤ))) = stepG τ c₁ c₂ x := by
         unfold stepG
         rw [e0, e1, if_neg z, if_neg (fun q ↦ z (le_trans q (by omega)))]
       exact congrArg (fun k : ℤ ↦ (k : ZMod 2)) a
 
 theorem stepData_stepG (h₁ : |c₁| ≤ K) (h₂ : |c₂| ≤ K) (hH : 8 ≤ H) :
-    StepData (stepG c₁ c₂) (Groups.cube (0 : Cell 2) K) H :=
-  ⟨tame_stepG c₁ c₂, stepG_cases c₁ c₂, escapes_stepG h₁ h₂, hH⟩
+    StepData (stepG τ c₁ c₂) (Groups.cube (0 : Cell 2) K) H :=
+  ⟨tame_stepG τ c₁ c₂, stepG_cases τ c₁ c₂, escapes_stepG h₁ h₂, hH⟩
 
 /-- **A field which is the step outside the box, in one group and low, gives an environment.** -/
 theorem env_step {g : Cell 2 → ℤ} {Q : Finset (Contours.Site 2)} {a : Cell 2 → Col}

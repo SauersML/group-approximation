@@ -252,7 +252,7 @@ def Block.side (B : Block r N₀ s) (E : ℕ) : ℤ :=
 /-- **Outside the square the block is the step.** -/
 theorem Block.eq_step (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) {K : ℕ}
     (hK : B.side E ≤ K) (x : Cell 2) (out : x ∉ Groups.cube (0 : Cell 2) K) :
-    B.b x = flat (stepG B.c₁ B.c₂ x) := by
+    B.b x = flat (stepG 0 B.c₁ B.c₂ x) := by
   have nn : (0 : ℤ) ≤ B.n := Nat.cast_nonneg _
   have au := abs_le.1 (le_refl |B.u|)
   have av := abs_le.1 (le_refl |B.v|)
@@ -285,7 +285,7 @@ theorem Block.eq_step (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) {K : ℕ
   have l0 := le_abs.1 (le_refl |x 0|)
   have l1 := le_abs.1 (le_refl |x 1|)
   have g : ∀ c : ℤ, (c ≤ x 1 ↔ (if x 0 ≤ 0 then B.c₁ else B.c₂) ≤ x 1) →
-      B.b x = flat (if c ≤ x 1 then 0 else 1) → B.b x = flat (stepG B.c₁ B.c₂ x) := by
+      B.b x = flat (if c ≤ x 1 then 0 else 1) → B.b x = flat (stepG 0 B.c₁ B.c₂ x) := by
     intro c e q
     rw [q]
     unfold stepG
