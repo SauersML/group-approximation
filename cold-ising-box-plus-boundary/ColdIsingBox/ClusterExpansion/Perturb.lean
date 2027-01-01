@@ -210,6 +210,58 @@ theorem abs_sum_fiber_cluster_sub_le (w' : P → ℝ) (S : Finset P) (R : Finset
   rw [← mul_sub, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
   exact h R' (mem_powerset.1 hR')
 
+/-- The partition function with the polymers that conflict with `p` removed is not much larger, if
+the clusters through each point have a small total. -/
+theorem abs_Z_free_le (U : Finset P) (pos : ∀ V ⊆ U, 0 < Z inc w V)
+    (hx : ∀ x, ∑ K ∈ U.powerset.filter (fun K ↦ x ∈ K.biUnion sp), |cluster inc w K| ≤ 1)
+    (S : Finset P) (hS : S ⊆ U) (p : P)
+    (bad : ∀ q ∈ S, q = p ∨ inc p q ∨ inc q p → ∃ x ∈ sp p, x ∈ sp q) :
+    |Z inc w (free inc S p)| ≤ Real.exp (sp p).card * Z inc w S := by
+  have sub : free inc S p ⊆ S := fun q hq ↦ mem_of_mem_erase (mem_filter.1 hq).1
+  have zf := pos _ (sub.trans hS)
+  have zS := pos _ hS
+  have d : Real.log (Z inc w S) - Real.log (Z inc w (free inc S p)) =
+      ∑ K ∈ S.powerset \ (free inc S p).powerset, cluster inc w K := by
+    rw [← sum_cluster, ← sum_cluster, sum_sdiff_eq_sub (powerset_mono.2 sub)]
+  have key : ∀ K ∈ S.powerset \ (free inc S p).powerset,
+      |cluster inc w K| ≤ ∑ x ∈ sp p, if x ∈ K.biUnion sp then |cluster inc w K| else 0 := by
+    intro K hK
+    obtain ⟨hK, hK'⟩ := mem_sdiff.1 hK
+    rw [mem_powerset] at hK hK'
+    obtain ⟨q, hq, hq'⟩ := not_subset.1 hK'
+    have conflict : q = p ∨ inc p q ∨ inc q p := by
+      by_contra h
+      rw [not_or, not_or] at h
+      exact hq' (mem_filter.2 ⟨mem_erase.2 ⟨h.1, hK hq⟩, h.2.1, h.2.2⟩)
+    obtain ⟨x, hxp, hxq⟩ := bad q (hK hq) conflict
+    have one := single_le_sum (f := fun x ↦ if x ∈ K.biUnion sp then |cluster inc w K| else 0)
+      (fun y _ ↦ by
+        split_ifs
+        · exact abs_nonneg _
+        · exact le_rfl) hxp
+    rwa [if_pos (mem_biUnion.2 ⟨q, hq, hxq⟩)] at one
+  have bound : |∑ K ∈ S.powerset \ (free inc S p).powerset, cluster inc w K| ≤ (sp p).card := by
+    refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum key).trans ?_)
+    rw [sum_comm]
+    have each : ∀ x ∈ sp p, (∑ K ∈ S.powerset \ (free inc S p).powerset,
+        if x ∈ K.biUnion sp then |cluster inc w K| else 0) ≤ 1 := by
+      intro x _
+      rw [← sum_filter]
+      refine le_trans (sum_le_sum_of_subset_of_nonneg (fun K hK ↦ ?_) fun _ _ _ ↦
+        abs_nonneg _) (hx x)
+      obtain ⟨hK, hxK⟩ := mem_filter.1 hK
+      exact mem_filter.2 ⟨powerset_mono.2 hS (mem_sdiff.1 hK).1, hxK⟩
+    refine (sum_le_sum each).trans (le_of_eq ?_)
+    rw [sum_const, nsmul_eq_mul, mul_one]
+  rw [← d] at bound
+  have low := (abs_le.1 bound).1
+  rw [abs_of_pos zf]
+  have e : Real.exp (sp p).card * Z inc w S =
+      Real.exp ((sp p).card + Real.log (Z inc w S)) := by
+    rw [Real.exp_add, Real.exp_log zS]
+  rw [e, ← Real.log_le_iff_le_exp zf]
+  linarith
+
 end Support
 
 end PolymerGas
