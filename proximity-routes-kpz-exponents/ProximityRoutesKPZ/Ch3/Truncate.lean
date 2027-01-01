@@ -113,7 +113,7 @@ lemma trace_append : ∀ (l m : List ℂ) (x y : ℂ), l.getLast? = some x → m
   | [a], [], _, _, _, h => by simp at h
   | [a], b :: m, x, y, h, h' => by
     simp only [List.getLast?_singleton, Option.some.injEq, List.head?_cons] at h h'
-    subst h h'
+    subst x y
     have e : Trace [a] ∪ segment ℝ a b = segment ℝ a b :=
       union_eq_right.2 (singleton_subset_iff.2 (left_mem_segment ℝ a b))
     rw [e]
