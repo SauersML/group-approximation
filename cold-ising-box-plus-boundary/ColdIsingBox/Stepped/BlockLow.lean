@@ -21,6 +21,7 @@ open scoped Classical
 namespace ColdIsing.Stepped
 
 open Walls Walls.Compose Finset ColdIsing.Heights
+open ColdIsing.Frame (Sizes)
 
 variable {s : ℤ} {r N₀ : ℕ} {B : Block r N₀ s}
 
@@ -141,12 +142,14 @@ theorem Block.column_far (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) (x : 
     unfold flat
     rw [if_pos (by omega)]
 
-/-- **The environment of a translated normal block.** -/
-theorem Block.env (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) (w : Cell 2) {K H L M Rm : ℕ}
-    (hK : B.side E + |w 0| + |w 1| ≤ K) (hH : 8 ≤ H) (low : 2 * E + 3 ≤ Rm)
-    (room : Room H Rm) (sizes : Sizes 2 L H M (Groups.cube (0 : Cell 2) K)) :
-    Env (stepG (-w 0) (B.c₁ - w 1) (B.c₂ - w 1)) (Groups.cube (0 : Cell 2) K) H L M Rm
-      (rest fun x ↦ B.b (x + w)) (family fun x ↦ B.b (x + w)) := by
+/-- A translated normal block: its steps, its far field and its columns. -/
+theorem Block.translate (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) (w : Cell 2) {K : ℕ}
+    (hK : B.side E + |w 0| + |w 1| ≤ K) :
+    |B.c₁ - w 1| ≤ K ∧ |B.c₂ - w 1| ≤ K ∧
+      (∀ x : Cell 2, x ∉ Groups.cube (0 : Cell 2) K →
+        B.b (x + w) = flat (stepG (-w 0) (B.c₁ - w 1) (B.c₂ - w 1) x)) ∧
+      ∀ (x : Cell 2) (z : ℤ), ((2 * E + 3 : ℕ) : ℤ) ≤ z ∨ z < -((2 * E + 3 : ℕ) : ℤ) →
+        ∀ d : ℤ, d = 0 ∨ d = 1 → B.b (x + w) z = flat d z := by
   have nn : (0 : ℤ) ≤ B.n := Nat.cast_nonneg _
   have w0 := abs_le.1 (le_refl |w 0|)
   have w1 := abs_le.1 (le_refl |w 1|)
@@ -204,6 +207,19 @@ theorem Block.env (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) (w : Cell 2)
           ⟨Or.inl rfl, Or.inr rfl⟩ i
     simp only [Pi.zero_apply]
     rcases t with rfl | rfl <;> omega
+  exact ⟨c1, c2, out, fun x z far d d01 ↦ B.column_far h hE _ z far d d01⟩
+
+/-- **The environment of a translated normal block.** -/
+theorem Block.env (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) (w : Cell 2) {K H L M Rm : ℕ}
+    (hK : B.side E + |w 0| + |w 1| ≤ K) (hH : 8 ≤ H) (low : 2 * E + 3 ≤ Rm)
+    (room : Room H Rm) (sizes : Sizes 2 L H M (Groups.cube (0 : Cell 2) K)) :
+    Env (stepG (-w 0) (B.c₁ - w 1) (B.c₂ - w 1)) (Groups.cube (0 : Cell 2) K) H L M Rm
+      (rest fun x ↦ B.b (x + w)) (family fun x ↦ B.b (x + w)) := by
+  obtain ⟨c1, c2, out, col⟩ := B.translate h hE w hK
+  have e : (fun x ↦ B.b (x + w)) = (tr (-w)).map B.b := by
+    funext x
+    rw [tr_apply, sub_neg_eq_add]
+  have good := B.good.tr (-w)
   have config : IsConfig (stepG (-w 0) (B.c₁ - w 1) (B.c₂ - w 1)) (fun x ↦ B.b (x + w)) := by
     refine ⟨fun x ↦ B.good.near.column _, (Groups.cube (0 : Cell 2) K).finite_toSet.subset
       fun x hx ↦ ?_⟩
@@ -216,6 +232,6 @@ theorem Block.env (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) (w : Cell 2)
     rcases hz with q | q
     · exact Or.inl (by omega)
     · exact Or.inr (by omega)
-  exact B.column_far h hE _ z far _ (stepG_cases _ _ _ _)
+  exact col x z far _ (stepG_cases _ _ _ _)
 
 end ColdIsing.Stepped
