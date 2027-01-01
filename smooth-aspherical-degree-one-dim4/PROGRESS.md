@@ -14,6 +14,11 @@ CI: the step "Show the errors of all files at once" lists the errors of every fi
 * `Smooth/Collar.lean`: collar coordinates of a compact regular level set.
 * `Smooth/Product.lean`, `CircleTopClass.lean`: dimension raising by circles.
 * `Reduction.lean`: `statement_of_open : OpenDim4 -> (statement for every n >= 4)`.
+* `Geometry/Planes.lean`: `lem:planes` (the planes of the squared lattice, all simplices).
+* `Geometry/Faces.lean`, `Geometry/Cut.lean`: `lem:faces`, `lem:cut` (cutting off all faces).
+* `Geometry/Barycentric.lean`: the subdivision embeds (injectivity in `lem:Lsharp`).
+* `Geometry/Move.lean`: `lem:move` by Euler steps, no flows.
+* `Geometry/Thicken.lean`: the smooth neighbourhood of a cubical complex, no critical points.
 
 ## Open: `OpenDim4` (a `Witness 4`)
 DESIGN.md "from scratch" items 2-9, and:

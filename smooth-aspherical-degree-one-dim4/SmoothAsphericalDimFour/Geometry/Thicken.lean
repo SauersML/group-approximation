@@ -221,7 +221,7 @@ theorem contDiff_weight (h0 : 0 < ε) (h1 : ε < 1 / 8) (c : ℤ × Bool) :
   · by_cases h : |x - k| < 1 / 2 - ε
     · have e : weight ε (k, false) =ᶠ[𝓝 x] fun y => 1 - prob ε y := by
         have : ∀ᶠ y in 𝓝 x, |y - k| < 1 / 2 :=
-          ((continuous_id.sub continuous_const).abs.tendsto x).eventually_lt_const
+          ((continuous_id.sub (continuous_const (y := (k : ℝ)))).abs.tendsto x).eventually_lt_const
             (h.trans (by linarith))
         filter_upwards [this] with y hy
         simp only [weight, Bool.false_eq_true, if_false, if_pos hy]
@@ -229,7 +229,7 @@ theorem contDiff_weight (h0 : 0 < ε) (h1 : ε < 1 / 8) (c : ℤ × Bool) :
     · -- here the weight vanishes near `x`
       have e : weight ε (k, false) =ᶠ[𝓝 x] fun _ => 0 := by
         have : ∀ᶠ y in 𝓝 x, 1 / 2 - 2 * ε < |y - k| :=
-          ((continuous_id.sub continuous_const).abs.tendsto x).eventually_const_lt
+          ((continuous_id.sub (continuous_const (y := (k : ℝ)))).abs.tendsto x).eventually_const_lt
             (lt_of_lt_of_le (by linarith) (not_lt.1 h))
         filter_upwards [this] with y hy
         simp only [weight, Bool.false_eq_true, if_false]
@@ -274,7 +274,7 @@ def F (ε : ℝ) (K : Finset (Cell d)) (a : Fin d → ℝ) : ℝ := ∑ σ ∈ K
 
 theorem contDiff_F (h0 : 0 < ε) (h1 : ε < 1 / 8) (K : Finset (Cell d)) : ContDiff ℝ ∞ (F ε K) :=
   ContDiff.sum fun σ _ => contDiff_prod fun i _ =>
-    (contDiff_weight h0 h1 (σ i)).comp (contDiff_apply ℝ ℝ i)
+    (contDiff_weight h0 h1 (σ i)).comp (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin d => ℝ) i).contDiff
 
 /-- The cell of `a` with the intervals in the coordinates of `S`. -/
 def cellAt (a : Fin d → ℝ) (S : Finset (Fin d)) : Cell d :=
@@ -464,7 +464,7 @@ theorem fderiv_ne_zero (h0 : 0 < ε) (h1 : ε < 1 / 8) {K : Finset (Cell d)} (hK
       have prodU : ∀ (T : Finset (Fin d)) (g : ℝ → ℝ), i ∉ T →
           ∏ j ∈ T, g (Function.update a i s j) = ∏ j ∈ T, g (a j) := fun T g hT =>
         Finset.prod_congr rfl fun j hj => by
-          rw [Function.update_of_ne (fun h => hT (h ▸ hj))]
+          rw [Function.update_of_ne (fun h : j = i => hT (by rw [← h]; exact hj))]
       have m0 : ∀ S ∈ (Finset.univ.erase i).powerset,
           mass ε (Function.update a i s) S = (1 - prob ε s) * R S := by
         intro S hS
@@ -497,7 +497,7 @@ theorem fderiv_ne_zero (h0 : 0 < ε) (h1 : ε < 1 / 8) {K : Finset (Cell d)} (hK
       have h5 : (⌊a i⌋ : ℝ) < a i := lt_of_le_of_ne h3 (Ne.symm hfl)
       have h6 : |a i - round (a i)| < 1 / 2 := by linarith
       filter_upwards [lt_mem_nhds h5, gt_mem_nhds h4,
-        ((continuous_id.sub continuous_const).abs.tendsto (a i)).eventually_lt_const h6]
+        ((continuous_id.sub (continuous_const (y := (round (a i) : ℝ)))).abs.tendsto (a i)).eventually_lt_const h6]
         with s hs1 hs2 hs3
       exact ⟨Int.floor_eq_iff.2 ⟨hs1.le, hs2⟩, round_eq_of_abs_lt hs3⟩
     have D1 : HasDerivAt (fun s => F ε K (Function.update a i s)) (c * (B - A)) (a i) := by
@@ -512,7 +512,7 @@ theorem fderiv_ne_zero (h0 : 0 < ε) (h1 : ε < 1 / 8) {K : Finset (Cell d)} (hK
         rw [Function.update_eq_self, ← hd]
         exact ((contDiff_F h0 h1 K).differentiable (by simp) a).hasFDerivAt
       have h := hf.comp_hasDerivAt (a i) (hasDerivAt_update a i (a i))
-      simpa using h
+      exact h.congr_deriv (by simp)
     have hBA : B = A := by
       have := D1.unique D2
       rcases mul_eq_zero.1 this with h | h

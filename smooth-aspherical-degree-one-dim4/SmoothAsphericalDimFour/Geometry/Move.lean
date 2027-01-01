@@ -107,17 +107,22 @@ theorem exists_smooth_near {n : ℕ} {V : (Fin n → ℝ) → (Fin n → ℝ)} {
       have h := hV.norm_sub_le z (z + (y - x))
       have e : z - (z + (y - x)) = x - y := by abel
       rwa [e, ← dist_eq_norm x y] at h
-    have h := φ.dist_normed_convolution_le (μ := volume) (g := g) (x₀ := x)
-      (z₀ := (0 : Fin n → ℝ)) (ε := K * dist x y) hgc.aestronglyMeasurable fun z _ => hgb z
-    have e : (φ.normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) x = v x - v y := by
-      rw [hv, convolution_def, convolution_def, convolution_def, ← integral_sub (hex x) (hex y)]
+    have e : v x - v y = ∫ t, φ.normed volume t • g (x - t) := by
+      rw [hv, convolution_def, convolution_def]
+      simp only [ContinuousLinearMap.lsmul_apply]
+      rw [← integral_sub (hex x) (hex y)]
       refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
       have e2 : x - t + (y - x) = y - t := by abel
-      simp only [hg, ContinuousLinearMap.lsmul_apply, smul_sub, e2]
-    rw [e, dist_zero_right] at h
-    rw [dist_eq_norm (v x)]
-    exact h
-  · have h := φ.dist_normed_convolution_le (μ := volume) (g := V) (x₀ := x) (z₀ := V x)
+      simp only [hg, smul_sub, e2]
+    rw [dist_eq_norm (v x), e]
+    refine (norm_integral_le_of_norm_le (φ.integrable_normed.mul_const (K * dist x y))
+      (Filter.Eventually.of_forall fun t => ?_)).trans_eq ?_
+    · rw [norm_smul, Real.norm_of_nonneg (φ.nonneg_normed t)]
+      refine mul_le_mul_of_nonneg_left ?_ (φ.nonneg_normed t)
+      have := hgb (x - t)
+      rwa [dist_zero_right] at this
+    · rw [integral_mul_const, φ.integral_normed, one_mul]
+  · have h := φ.dist_normed_convolution_le (μ := volume) (g := V) (x₀ := x)
       (ε := K * r) hV.continuous.aestronglyMeasurable fun z hz =>
         (hV.dist_le_mul z x).trans (mul_le_mul_of_nonneg_left (le_of_lt hz) K.2)
     rw [dist_eq_norm] at h
