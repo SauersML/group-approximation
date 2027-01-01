@@ -261,4 +261,5 @@ points gives `LengthOrder` with the two points added. `Added.measurable_added`: 
 between the nearest points which are at most a constant `L` longer than a shortest one). Then
 `Added.wanderingOrder_nearest` and `Added.wanderingOrder_added` give both `WanderingOrder` fields
 of `OpenBounds`; `Added.lengthOrder_added` gives its third field from `LengthBounds`
-(check CI for `wanderingOrder_added`).
+All of `AddedPoints.lean` and
+`Ch2/Prop71*.lean` compiles (CI run 53191260757, commit b200b3846b).
