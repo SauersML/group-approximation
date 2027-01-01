@@ -157,26 +157,30 @@ theorem abs_thetas_le {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ β ≥ β
 
 /-! ## The sum over `R` -/
 
+theorem clC_eq_zero_of_forall (g' : Cell k → ℤ) (b : Cell k → Col)
+    (W : Finset (Cell k → Col)) (R : Finset (Site k))
+    (hn : ∀ K, K ∈ (polyC g' Q H M b W).powerset → csupp suppC K ≠ R) :
+    clC g' Q H M β b W R = 0 := by
+  unfold clC
+  refine sum_eq_zero fun K hK ↦ ?_
+  obtain ⟨hK, e⟩ := mem_filter.1 hK
+  exact absurd e (hn K hK)
+
 theorem theta_eq_zero_of_notMem (R : Finset (Site k)) (h : R ∉ rangeC g Q H M b₀ S) :
     Theta g Q H M β b₀ S R = 0 := by
-  unfold rangeC at h
-  rw [mem_union, mem_union, not_or, not_or] at h
-  obtain ⟨⟨h₁, h₂⟩, h₃⟩ := h
-  have z : ∀ (g' : Cell k → ℤ) (b : Cell k → Col) (W : Finset (Cell k → Col)),
-      (∀ K ∈ (polyC g' Q H M b W).powerset, csupp suppC K ≠ R) →
-      clC g' Q H M β b W R = 0 := by
-    intro g' b W hn
-    unfold clC
-    refine sum_eq_zero fun K hK ↦ ?_
-    obtain ⟨hK, e⟩ := mem_filter.1 hK
-    exact absurd e (hn K hK)
-  have c₂ : clC g Q H M β b₀ S R = 0 :=
-    z g b₀ S fun K hK e ↦ h₂ (e ▸ mem_image_of_mem (csupp suppC) hK)
-  have c₃ : clC (fun _ ↦ 0) Q H M β (flatB : Cell k → Col) ∅ R = 0 :=
-    z (fun _ ↦ 0) flatB ∅ fun K hK e ↦ h₃ (e ▸ mem_image_of_mem (csupp suppC) hK)
   have c₁ : ownC Q H β b₀ S R = 0 := by
     unfold ownC
-    rw [if_neg h₁]
+    refine if_neg fun c ↦ h ?_
+    unfold rangeC
+    exact mem_union_left _ (mem_union_left _ c)
+  have c₂ : clC g Q H M β b₀ S R = 0 := by
+    refine clC_eq_zero_of_forall g b₀ S R fun K hK e ↦ h ?_
+    unfold rangeC
+    exact mem_union_left _ (mem_union_right _ (mem_image.2 ⟨K, hK, e⟩))
+  have c₃ : clC (fun _ ↦ 0) Q H M β (flatB : Cell k → Col) ∅ R = 0 := by
+    refine clC_eq_zero_of_forall (fun _ ↦ 0) flatB ∅ R fun K hK e ↦ h ?_
+    unfold rangeC
+    exact mem_union_right _ (mem_image.2 ⟨K, hK, e⟩)
   unfold Theta
   rw [c₁, c₂, c₃, zero_add, sub_zero]
 
