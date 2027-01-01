@@ -41,6 +41,9 @@ theorem bits_mono (m : Model) {B C : Box} (h : ∀ x, B.Contains x → C.Contain
   · exact (mem_bonds C e).mpr ⟨h _ ((mem_bonds B e).mp he).1,h _ ((mem_bonds B e).mp he).2⟩
   · exact (mem_vertices C e).mpr (h _ ((mem_vertices B e).mp he))
 
+@[simp] theorem center_mem_cube (c : Vertex) (r : ℕ) : (cube c r).Contains c := by
+  rw [contains_cube]; intro i; simp
+
 end Box
 
 namespace LatticeGraph

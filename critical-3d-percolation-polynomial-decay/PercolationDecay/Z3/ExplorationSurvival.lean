@@ -181,13 +181,6 @@ theorem scales_percolate {m : Model} (sc : ScaleData m) :
   rw [m.law_coe_eq_product]
   exact ENNReal.toReal_pos_iff.mp hinf |>.1
 
-/-- Positive percolation is open to the left throughout the open unit interval. -/
-theorem lower_percolating_parameter (m : Model) {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
-    (hInf : 0 < m.law p (m.InfiniteAt 0)) :
-    ∃ q ∈ Set.Icc (0:ℝ) 1, q < p ∧ 0 < m.law q (m.InfiniteAt 0) := by
-  obtain ⟨sc,hsc⟩ := exists_scales m hp hp1 hInf
-  exact ⟨sc.q,sc.q.property,hsc ▸ sc.q_lt,scales_percolate sc⟩
-
 end Coarse
 end CriticalZ3
 

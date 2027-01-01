@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    At the critical point of bond percolation on Z^3 the one-arm probability decays polynomially
+  description: >-
+    Bond percolation on the cubic lattice with parameter p_c, the infimum of the
+    p at which the origin lies in an infinite open cluster with positive
+    probability. Compared theorem: there are C and a > 0 such that for all n >= 1
+    the probability that the origin is joined by open edges to a point at
+    sup-distance n is at most C n^(-a). No value of a is computed.
+
+    The theorem is due to D. Demin (Zenodo, December 2026) and to Yu Feng
+    (arXiv, December 2026). Demin also published a Lean formalization before
+    this one. This package follows Feng's proof and reuses the renormalization
+    of OpenAI's Lean proof that there is no infinite cluster at p_c on Z^3.
+
+    The proofs use only the axioms propext, Classical.choice and Quot.sound. AI
+    agents, directed by Sauers, wrote the Lean proof and this text. No human
+    expert has reviewed it.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.PR]
+  msc2020: [60K35, 82B43]
+
+sources:
+  - title: "Critical percolation decays polynomially (arXiv:2612.24674)"
+    authors: ["Yu Feng"]
+    year: "2026"
+    type: preprint
+    id: "https://arxiv.org/abs/2612.24674"
+    relationship: formalizes
+    note: "The path comparison and the route from it to the estimates of the block exploration."
+
+  - title: "Polynomial one-arm decay for critical percolation (Zenodo 25143778)"
+    authors: ["D. Demin"]
+    year: "2026"
+    type: preprint
+    id: "https://doi.org/10.5281/zenodo.25143778"
+    relationship: background
+    note: >-
+      Earlier proof of the theorem, for bond and site percolation and all d >= 3,
+      dated 13 December 2026, with a different path inequality.
+
+  - title: "Critical bond and site percolation on the cubic lattice"
+    authors: ["OpenAI"]
+    year: "2026"
+    type: other
+    id: "https://github.com/openai/math"
+    location: "commit a2bbc6fd79, lean/OAI/Probability/CriticalZ3"
+    relationship: other
+    note: >-
+      No infinite cluster at p_c on Z^3. The model, symmetries, block exploration
+      and contour argument of that Lean proof are reused here (Apache-2.0).
+
+related_formalizations:
+  - title: "D. Demin, Lean formalization of polynomial one-arm decay"
+    id: "https://doi.org/10.5281/zenodo.25150724"
+    relationship: other
+    note: >-
+      Prior formalization of the same theorem and more, in Lean 4.36, CC BY 4.0.
+      Not built or checked by us; none of its code is used.
+
+status:
+  scope: >-
+    Bond percolation on Z^3 only: polynomial decay of the one-arm probability at
+    p_c. Not covered: site percolation, d > 3, any value of the exponent.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PercolationDecay.critical_bond_one_arm_polynomial_decay
+      file: PercolationDecay/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-critical-3d-percolation-polynomial-decay.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The Challenge uses the definitions of OpenAI's formalization: an edge is a
+    pair of a point and a coordinate direction, and distance is the sup-norm.
+
+review:
+  status: "unreviewed"
+  notes: "No human expert has reviewed this work."
+
+alignment:
+  namespace: PercolationDecay
+  statements:
+    - source: "Yu Feng, arXiv:2612.24674"
+      lean: PercolationDecay.critical_bond_one_arm_polynomial_decay
+      module: PercolationDecay.Challenge
+      status: "proved"
+      note: "Feng states the bound for all d >= 3; here d = 3."
+
+acknowledgements: >-
+  The theorem is due to D. Demin and Yu Feng. The block exploration and much of
+  the Lean code are from OpenAI's openai/math (Apache-2.0). The correlation
+  inequality used is due to J. van den Berg, O. Haggstrom and J. Kahn. Built on
+  Lean 4 and Mathlib. We claim no approval by anybody cited here.

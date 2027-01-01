@@ -16,6 +16,12 @@ open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical F
 
 open scoped ENNReal BigOperators Matrix
 
+theorem _root_.MeasureTheory.finite_measureReal_mono_ae {Ω : Type*}
+    [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ] {A B : Set Ω}
+    (h : A ≤ᵐ[μ] B) : μ.real A ≤ μ.real B :=
+  (ENNReal.toReal_le_toReal (measure_ne_top μ A) (measure_ne_top μ B)).mpr
+    (measure_mono_ae h)
+
 namespace CriticalZ3
 open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical InfiniteConditioning
 namespace LatticeGraph

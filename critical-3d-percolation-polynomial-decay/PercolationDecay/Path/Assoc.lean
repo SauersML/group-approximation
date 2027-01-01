@@ -39,7 +39,7 @@ theorem harris {p : E → ℝ} (hp : IsProb p) {f g : (E → Bool) → ℝ}
     have h2 : (a ⊔ b) e = (a e || b e) := rfl
     rw [h1, h2]
     cases a e <;> cases b e <;> simp [mul_comm]
-  have h := fkg f g (wt p) (fun ω => wt_nonneg hp ω) hf0 hg0 hmod hf hg
+  have h := fkg f g (wt p) (fun ω => wt_nonneg hp ω) hf0 hg0 hf hg hmod
   rw [sum_wt, one_mul] at h
   exact h
 
