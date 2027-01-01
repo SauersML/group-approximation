@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    In linear models of the hotel group the sign fixes what the programs fix
+  description: >-
+    For a finitely presented group with a central sign c other than 1, and for any ten matrices over
+    any field that need not satisfy its relations, c fixes all vectors fixed by seven of the
+    generators, except for at most C times the sum of the ranks by which the relations are broken.
+    It restricts approximate linear representations in the rank distance. It does not decide whether
+    such models exist. The argument is elementary and may be folklore. AI agents, directed by the
+    author, wrote the proof and all text. No human expert has reviewed this work.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20E26", "20F05", "20C99"]
+
+sources:
+  - title: In linear models of the hotel group the sign fixes what the programs fix
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof, the metadata and all text, under the author's
+          direction
+    note: >-
+      Made in the public repository SauersML/group-approximation. No claim of priority is made.
+
+  - title: "Linear sofic groups and algebras"
+    authors: [Goulnara Arzhantseva, Liviu Paunescu]
+    year: 2012
+    type: paper
+    id: https://arxiv.org/abs/1212.6780
+    relationship: background
+    note: >-
+      The notion of approximate linear representation in the rank distance.
+
+  - title: "Sofic groups and profinite topology on free groups"
+    authors: [Lev Glebsky, Luis Manuel Rivera]
+    year: 2008
+    type: paper
+    id: https://arxiv.org/abs/0709.0026
+    relationship: background
+    note: >-
+      The open question whether every group is weakly sofic. Not answered here.
+
+status:
+  scope: >-
+    HotelSignLinearModels/Challenge.lean states one theorem, main_result: the word sign is not in the
+    normal closure of the relations, and the dimension bound holds for all representations of the
+    free group on ten letters over all fields (in Type). HotelSignLinearModels/Solution.lean proves
+    it. Not formalized: the statement for tensor powers, and any statement about the existence of
+    models.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: HotelSignLinearModels.main_result
+      file: HotelSignLinearModels/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-hotel-sign-linear-models.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    The author directed the work. AI agents found the argument and wrote the Lean development, the
+    metadata and all text. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    None known.
+
+review:
+  status: unreviewed
+  notes: >-
+    No human expert has reviewed this work.
+
+alignment:
+  namespace: HotelSignLinearModels
+  statements:
+    - source: research page hotel-sign-fixes-what-the-programs-fix-in-linear-models
+      lean: HotelSignLinearModels.main_result
+      module: HotelSignLinearModels.Challenge
+      status: proved
+      note: >-
+        A restriction on linear models of the hotel group.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib, with the work of all their contributors.
