@@ -38,3 +38,19 @@ Done:
 
 Next: uniqueness for the forward equation; BFPS (finite determinant);
 biorthogonal functions by geometric walks; kernel limit; tightness.
+
+## Track D status (folder `Donsker/`, namespace `FiniteRangeExclusion.Donsker`)
+
+Written (CI is being made green):
+* `Approx`: `ConvLaw`, approximation theorem (Billingsley 3.2), extended
+  continuous mapping with bounded conditional expectations.
+* `Maximal`, `Weighted`, `Walk`: `donsker` (two-sided, weighted norm, any iid
+  steps with a fourth moment).
+* `Brownian`: `exists_standardBM`, `donsker_brownian`.
+* `Law`: `exists_isBrownianLaw`, `exists_isBrownianReal` (last two parts of
+  `KPZExists`).
+* `Measurable`: `measurable_state` (state is measurable in start and marks).
+* `Start`: `randomStart_of_everyStart :
+  ExclusionEveryStartStatement → ExclusionRandomStartStatement`.
+
+F and T: use these, do not redo them.
