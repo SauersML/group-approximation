@@ -61,7 +61,8 @@ theorem affine_bary (f : E →ᵃ[ℝ] ℝ) {A : Finset E} (hne : A.Nonempty) :
     1 - f (bary A) = (A.card : ℝ)⁻¹ * ∑ v ∈ A, (1 - f v) := by
   have hc : (A.card : ℝ) ≠ 0 := by exact_mod_cast hne.card_pos.ne'
   have h := affine_sum f A (fun _ => (A.card : ℝ)⁻¹) (fun v => v) (by simp [hc])
-  rw [bary, h, Finset.sum_sub_distrib, Finset.mul_sum, mul_sub, Finset.mul_sum]
+  rw [bary, h, Finset.sum_sub_distrib, mul_sub, Finset.mul_sum, Finset.mul_sum]
+  congr 1
   simp [hc]
 
 /-- A family of proper faces of the convex hull of `V`, closed under intersections. -/
