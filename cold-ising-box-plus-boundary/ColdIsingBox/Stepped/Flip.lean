@@ -188,13 +188,13 @@ theorem flip_walls_walls (S : Finset (Cell k → Col)) :
 def flipG (g : Cell k → ℤ) : Cell k → ℤ := fun x ↦ 1 - g ((flipB c).σ.ρ x)
 
 theorem flip_base_flat (x : Cell k) :
-    (flipB c).τ.κ (flat (g x)) = flat (flipG c g ((flipB c).σ.ρ x)) := by
+    (flipB (k := k) c).τ.κ (flat (g x)) = flat (flipG c g ((flipB c).σ.ρ x)) := by
   rw [flip_base_kappa, mirrorCol_flat]
   unfold flipG
   rw [flip_rho_rho]
 
 theorem flip_base_flat' (x : Cell k) :
-    (flipB c).τ.κ (flat (flipG c g x)) = flat (g ((flipB c).σ.ρ x)) := by
+    (flipB (k := k) c).τ.κ (flat (flipG c g x)) = flat (g ((flipB c).σ.ρ x)) := by
   rw [flip_base_kappa, mirrorCol_flat]
   unfold flipG
   rw [sub_sub_cancel]
@@ -226,7 +226,7 @@ theorem flip_tame (h : Tame g) : Tame (flipG c g) := by
     rw [flip_base_rho]
     exact flip_base_flat' c x
   have few := h _ hb
-  refine (few.preimage (image_injective.2
+  refine (few.preimage (Set.image_injective.2
     (flipB (k := k) c).τ.π.injective).injOn).subset fun w hw ↦ ?_
   refine ⟨?_, hw.2.image _⟩
   rw [(flipB c).τ.bad_map]
@@ -305,7 +305,7 @@ theorem isStd_image {f : (Cell k → Col) → (Cell k → Col)} {ρ : Cell k ≃
     · rwa [load_image_of iA pA, load_image_of iA pA, hd]
   refine ⟨f b, mem_image_of_mem _ hb, fun x ↦ ⟨fun hx ↦ ?_, fun hx ↦ ?_⟩⟩
   · obtain ⟨y, hy, rfl⟩ := mem_image.1 hx
-    exact Relation.ReflTransGen.lift f link ((hA y).1 hy)
+    exact Relation.ReflTransGen.lift f link _ _ ((hA y).1 hy)
   · induction hx with
     | refl => exact mem_image_of_mem _ hb
     | tail _ h _ => exact h.2.1
@@ -389,7 +389,7 @@ theorem flip_admissible (hk : 2 ≤ k) (h : Special g Q b₀ S)
     {T : Finset (Finset (Cell k → Col))} (hT : Admissible Q M b₀ S T) :
     Admissible (Q.image (flipB c).σ.ρ) M ((flipB c).τ.map b₀) (S.image (flipB c).σ.map)
       (T.image (image (flipB c).σ.map)) := by
-  have inj : ∀ G : Finset (Cell k → Col), Set.InjOn (flipB c).σ.map G :=
+  have inj : ∀ G : Finset (Cell k → Col), Set.InjOn (flipB c).σ.map (G : Set (Cell k → Col)) :=
     fun G ↦ (flipB c).σ.map.injective.injOn
   have pl : ∀ G : Finset (Cell k → Col), ∀ b ∈ G, ∀ u,
       Groups.plaqs ((flipB c).σ.map b) ((flipB c).σ.ρ u) = Groups.plaqs b u :=
@@ -695,6 +695,8 @@ theorem flip_ground (y : Site (k + 1)) :
     rw [e]
     unfold flat
     split_ifs <;> omega
+  change ((flat (flipG c g ((flipB c).σ.ρ (Fin.tail y))) (-y 0) : ℤ) : ZMod 2) =
+    ((flat (g (Fin.tail y)) (y 0) : ℤ) : ZMod 2) + 1
   rw [f, Int.cast_sub, Int.cast_one]
   generalize ((flat (g (Fin.tail y)) (y 0) : ℤ) : ZMod 2) = v
   revert v
