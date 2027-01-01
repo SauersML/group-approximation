@@ -223,8 +223,10 @@ package (CI run 53202917655, commit 6e04bb3a08).
   and a route of one contact near another forces the places together (`prefix_disc`, `tail_disc`).
 * `Separate.lean` `no_three_discs`: planar part of Lemma 1.1: no three disjoint walks between the
   circles around two places, each with its own way to infinity.
-* Open in chapter 3: Lemma 1.1 assembled (build the walks from the routes of two contacts), §2 (the
-  change), §3 (scales), Proposition 4.1, Corollary 5.2.
+* `Truncate.lean` `no_two_places`, `Lemma11.lean` `routes_false`, `Lemma11Contacts.lean`
+  `contacts_close`: **Lemma 1.1** for contacts (check CI: these were pushed unbuilt).
+* Open in chapter 3: counting contacts from Lemma 1.1, §2 (the change), §3 (scales),
+  Proposition 4.1, Corollary 5.2.
 
 ### Next
 
