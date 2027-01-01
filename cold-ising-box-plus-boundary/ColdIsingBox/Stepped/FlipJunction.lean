@@ -84,8 +84,8 @@ theorem family_flipField (n : ℤ) (h : NearPath s σ a) (fw : FewWalls a) :
       flipField n a := by
     funext x
     obtain ⟨y, rfl⟩ := (flipB (k := 2) n).σ.ρ.surjective x
-    rw [(flipB (k := 2) n).compose_map le_rfl fam, compose_family P ha fw,
-      (flipB (k := 2) n).base_map_apply]
+    rw [(flipB (k := 2) n).compose_map le_rfl fam, compose_family P ha fw]
+    exact ((flipB (k := 2) n).base_map_apply a y).symm
   have back := config_of_family P fam'
   rw [comp] at back
   exact ⟨back.2.2.1, back.2.2.2⟩
