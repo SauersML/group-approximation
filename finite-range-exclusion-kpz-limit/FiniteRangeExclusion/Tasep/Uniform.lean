@@ -161,4 +161,40 @@ theorem value_le_exp (p k : ℕ) (t : ℝ) {x : ℝ} (hx : 0 ≤ x) (hx2 : x ≤
   rw [e3]
   linarith
 
+/-- **The uniform bound.** With radius `1 - x` and a gap of order `δ⁻²`, the rescaled
+integral is bounded by the value at the saddle. -/
+theorem inv_mul_norm_core_le (p k : ℕ) {t x δ g : ℝ} (hx : 0 ≤ x) (hx2 : x ≤ 1 / 2)
+    (hδ : 0 < δ) (hg : 0 < g) (hG : g ≤ δ ^ 2 * (t / 2 - 2 * p / (1 + x) ^ 2)) :
+    δ⁻¹ * ‖core p (-(k : ℤ)) t (1 - x)‖
+      ≤ Real.sqrt (π / g) / 2 * Real.exp (-x * (t / 2 - p - k) - x ^ 2 * ((p : ℝ) - k) / 2
+          + x ^ 3 * ((p : ℝ) + k) / 3 + k * x ^ 4 / 2) := by
+  set G := t / 2 - 2 * p / (1 + x) ^ 2 with hGd
+  have hG0 : 0 < G := pos_of_mul_pos_right (hg.trans_le hG) (sq_nonneg δ)
+  have e1 : 2 - (1 - x) = 1 + x := by ring
+  have h := norm_core_le_sqrt p (-(k : ℤ)) (t := t) (r := 1 - x) (by linarith) (by linarith)
+    (by rwa [e1])
+  rw [e1, ← hGd] at h
+  have e2 : t * (1 - x - 1) / 2 = -(t * x) / 2 := by ring
+  rw [e2] at h
+  have h3 := value_le_exp p k t hx hx2
+  have h4 : Real.sqrt (π / (G / π ^ 2)) / (2 * π) ≤ δ * (Real.sqrt (π / g) / 2) := by
+    have e3 : Real.sqrt (π / (G / π ^ 2)) = π * Real.sqrt (π / G) := by
+      have : π / (G / π ^ 2) = π ^ 2 * (π / G) := by
+        field_simp
+      rw [this, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq Real.pi_pos.le]
+    have e4 : π * Real.sqrt (π / G) / (2 * π) = Real.sqrt (π / G) / 2 := by
+      field_simp
+    have e5 : δ * Real.sqrt (π / g) = Real.sqrt (π / (g / δ ^ 2)) := by
+      have : π / (g / δ ^ 2) = δ ^ 2 * (π / g) := by
+        field_simp
+      rw [this, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hδ.le]
+    rw [e3, e4, ← mul_div_assoc, e5]
+    refine div_le_div_of_nonneg_right (Real.sqrt_le_sqrt ?_) (by norm_num)
+    refine div_le_div_of_nonneg_left Real.pi_pos.le (div_pos hg (pow_pos hδ 2)) ?_
+    rw [div_le_iff₀ (pow_pos hδ 2), mul_comm]
+    exact hG
+  have h5 := h.trans (mul_le_mul h3 h4 (by positivity) (Real.exp_nonneg _))
+  rw [inv_mul_le_iff₀ hδ]
+  exact h5.trans_eq (by ring)
+
 end FiniteRangeExclusion.Tasep
