@@ -165,20 +165,12 @@ theorem rest_eq (h : B.Normal) (h' : B'.Normal) (en : B.n = B'.n) (eu : B.u = B'
       tails x₀ (Or.inl t0)]
   exact eq_of_ver (cols B) (cols B') ver col
 
-/-- The number of cells around a block is linear in the excess and the duration. -/
-theorem card_cellsU_le {E : ℕ} (hE : B.exc + B.n ≤ E) :
-    (cellsU B E).card ≤ 882 * (9 * E + 332) := by
+/-- The loads of the cells around a block add up to at most a linear amount. -/
+theorem sum_loaded_le {E : ℕ} (hE : B.exc + B.n ≤ E) :
+    ∑ u ∈ loaded B E, Groups.plaqs B.b u ≤ 18 * (9 * E + 332) := by
   have nn : (0 : ℤ) ≤ B.n := Nat.cast_nonneg _
   have hw0 : halfWin E = 4 * E + 150 := rfl
   obtain ⟨T, hT⟩ : ∃ T, T = halfWin E + 16 := ⟨_, rfl⟩
-  have square : ∀ u ∈ loaded B E, (Groups.cube u (rad B u)).card ≤ 49 * Groups.plaqs B.b u := by
-    intro u hu
-    have pos : 1 ≤ Groups.plaqs B.b u := Nat.one_le_iff_ne_zero.2 (mem_loaded.1 hu).1
-    have a := Nat.sqrt_le_self (Groups.plaqs B.b u)
-    have b := Nat.sqrt_le' (Groups.plaqs B.b u)
-    rw [Groups.card_cube]
-    unfold rad
-    nlinarith
   have around : ∀ u ∈ loaded B E, badAround B.b u ⊆
       (winP B (-T) (B.n + T)).filter fun q ↦ u ∈ near {q} := by
     intro u hu q hq
@@ -206,13 +198,27 @@ theorem card_cellsU_le {E : ℕ} (hE : B.exc + B.n ≤ E) :
     rw [Groups.card_cube]
     norm_num
   have plates := sum_plates_winP (B := B) (a := -T) (b := B.n + T) (by omega) (by omega)
-  have total : (cellsU B E).card ≤ ∑ u ∈ loaded B E, 49 * Groups.plaqs B.b u :=
-    card_biUnion_le.trans (sum_le_sum square)
-  rw [← mul_sum] at total
   have last : ∑ q ∈ winP B (-T) (B.n + T), platesOver B.b q ≤ 2 * (9 * E + 332) := by
     have : ∑ q ∈ winP B (-T) (B.n + T), (platesOver B.b q : ℤ) ≤ 2 * (9 * E + 332) := by
       omega
     exact_mod_cast this
+  omega
+
+/-- The number of cells around a block is linear in the excess and the duration. -/
+theorem card_cellsU_le {E : ℕ} (hE : B.exc + B.n ≤ E) :
+    (cellsU B E).card ≤ 882 * (9 * E + 332) := by
+  have square : ∀ u ∈ loaded B E, (Groups.cube u (rad B u)).card ≤ 49 * Groups.plaqs B.b u := by
+    intro u hu
+    have pos : 1 ≤ Groups.plaqs B.b u := Nat.one_le_iff_ne_zero.2 (mem_loaded.1 hu).1
+    have a := Nat.sqrt_le_self (Groups.plaqs B.b u)
+    have b := Nat.sqrt_le' (Groups.plaqs B.b u)
+    rw [Groups.card_cube]
+    unfold rad
+    nlinarith
+  have total : (cellsU B E).card ≤ ∑ u ∈ loaded B E, 49 * Groups.plaqs B.b u :=
+    card_biUnion_le.trans (sum_le_sum square)
+  rw [← mul_sum] at total
+  have := sum_loaded_le hE
   omega
 
 /-- The cells around a block are joined to the slab. -/
