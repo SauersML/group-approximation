@@ -1,0 +1,12 @@
+{
+  "challenge_module": "PercolationDecay.Challenge",
+  "solution_module": "PercolationDecay.Solution",
+  "theorem_names": [
+    "PercolationDecay.critical_bond_one_arm_polynomial_decay"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
