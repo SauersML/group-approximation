@@ -657,7 +657,7 @@ lemma measure_Wbad {α : Type*} [MeasurableSpace α] {μ : Measure α} (bad : �
       · exact fun a ha => ha.2
       rw [Nat.div_div_eq_div_mul, ← hJ, hp,
         ENNReal.ofReal_mul (pow_nonneg (zero_le_two : (0 : ℝ) ≤ 2) N),
-        ENNReal.ofReal_pow (zero_le_two : (0 : ℝ) ≤ 2) N, ENNReal.ofReal_ofNat, pow_mul,
+        ENNReal.ofReal_pow (zero_le_two : (0 : ℝ) ≤ 2) N, ENNReal.ofReal_ofNat, pow_mul (cw M) J (N / J),
         ENNReal.ofReal_pow (pow_nonneg c0.le J) (N / J)]
     refine (measure_biUnion_finset_le _ _).trans ((Finset.sum_le_sum each).trans ?_)
     rw [Finset.sum_const, Fintype.card_piFinset, Finset.prod_const, Finset.card_univ,
