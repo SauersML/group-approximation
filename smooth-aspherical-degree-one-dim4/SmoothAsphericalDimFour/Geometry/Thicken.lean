@@ -220,7 +220,7 @@ theorem contDiff_weight (h0 : 0 < ε) (h1 : ε < 1 / 8) (c : ℤ × Bool) :
   cases b
   · by_cases h : |x - k| < 1 / 2 - ε
     · have e : weight ε (k, false) =ᶠ[𝓝 x] fun y => 1 - prob ε y := by
-        have : ∀ᶠ y in 𝓝 x, |y - k| < 1 / 2 :=
+        have : ∀ᶠ y : ℝ in 𝓝 x, |y - (k : ℝ)| < 1 / 2 :=
           ((continuous_id.sub (continuous_const (y := (k : ℝ)))).abs.tendsto x).eventually_lt_const
             (h.trans (by linarith))
         filter_upwards [this] with y hy
@@ -228,7 +228,7 @@ theorem contDiff_weight (h0 : 0 < ε) (h1 : ε < 1 / 8) (c : ℤ × Bool) :
       exact (contDiff_const.sub contDiff_prob).contDiffAt.congr_of_eventuallyEq e
     · -- here the weight vanishes near `x`
       have e : weight ε (k, false) =ᶠ[𝓝 x] fun _ => 0 := by
-        have : ∀ᶠ y in 𝓝 x, 1 / 2 - 2 * ε < |y - k| :=
+        have : ∀ᶠ y : ℝ in 𝓝 x, 1 / 2 - 2 * ε < |y - (k : ℝ)| :=
           ((continuous_id.sub (continuous_const (y := (k : ℝ)))).abs.tendsto x).eventually_const_lt
             (lt_of_lt_of_le (by linarith) (not_lt.1 h))
         filter_upwards [this] with y hy
