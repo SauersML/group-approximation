@@ -147,13 +147,13 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
 /-- A path with small fluctuations has at most linear growth. -/
 theorem ae_wdiv_apply [IsFiniteMeasure P] {f : Ω → ℝ → ℝ} (hf : IsRandomPath f) {C : ℝ}
-    (hC : 0 ≤ C) (hF : Fluct P f C 0) : ∀ᵐ ω ∂P, ∀ x, wdiv (f ω) x = f ω x / (1 + |x|) := by
+    {h : ℝ} (hC : 0 ≤ C) (hF : Fluct P f C h) : ∀ᵐ ω ∂P, ∀ x, wdiv (f ω) x = f ω x / (1 + |x|) := by
   set bad : Set Ω := {ω | ¬ ∃ K : ℝ, ∀ x, |f ω x / (1 + |x|)| ≤ K} with hbad
-  have le : ∀ n : ℕ, P.real bad ≤ 200 * C / (1 ^ 4 * ((n : ℝ) + 1) ^ 2) := by
-    intro n
+  have le : ∀ᶠ n : ℕ in atTop, P.real bad ≤ 200 * C / (1 ^ 4 * ((n : ℝ) + 1) ^ 2) := by
+    filter_upwards [tendsto_natCast_atTop_atTop.eventually_ge_atTop h] with n hn
     have R0 : (0 : ℝ) < (n : ℝ) + 1 := by positivity
     refine le_trans (measureReal_mono ?_ (measure_ne_top P _))
-      (measureReal_tail_le hf hC hF one_pos R0 R0.le)
+      (measureReal_tail_le hf hC hF one_pos R0 (by linarith))
     intro ω hω
     by_contra hcon
     refine hω (exists_weight_bound (hf.continuous ω) (R := (n : ℝ) + 1) (c := 1) fun x hx => ?_)
@@ -165,12 +165,11 @@ theorem ae_wdiv_apply [IsFiniteMeasure P] {f : Ω → ℝ → ℝ} (hf : IsRando
       simp only [one_pow, one_mul]
       exact (tendsto_pow_atTop two_ne_zero).comp
         (tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop)
-    exact le_antisymm (ge_of_tendsto' lim le) measureReal_nonneg
+    exact le_antisymm (ge_of_tendsto lim le) measureReal_nonneg
   have : ∀ᵐ ω ∂P, ω ∉ bad :=
     measure_eq_zero_iff_ae_notMem.1 ((measureReal_eq_zero_iff (measure_ne_top P _)).1 zero)
   filter_upwards [this] with ω hω x
-  have h := not_not.1 hω
-  obtain ⟨K, hK⟩ := h
+  obtain ⟨K, hK⟩ := not_not.1 hω
   exact wdiv_apply (hf.continuous ω) hK x
 
 /-! ## Fair steps -/
