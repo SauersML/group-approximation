@@ -38,6 +38,22 @@ structure Same (r N₀ : ℕ) (s t₀ t₁ : ℤ) (a b : Cell 2 → Col) : Prop 
 def Inside (r : ℕ) (s t₀ t₁ : ℤ) (R : Finset (Cell 2)) : Prop :=
   ∀ w ∈ R, t₀ + r < tm s w ∧ tm s w < t₁ - r
 
+/-- A large load does not reach a cell far before a clear time from beyond it. -/
+theorem not_big_before {e : Cell 2 → Col} {j : ℤ} (cl : Clear r N₀ s e ∅ j) {u w : Cell 2}
+    (hu : j - 4 < tm s u) (hw : tm s w < j - r) (r4 : 4 ≤ r) (big : N₀ < Groups.plaqs e u) :
+    ¬(Groups.gap u w : ℝ) ≤ 2 * Real.sqrt (Groups.plaqs e u) := by
+  intro g
+  obtain ⟨v, tv, gv⟩ := exists_mid (s := s) u w (m := j - r) (Or.inr ⟨hw.le, by omega⟩)
+  exact cl.quiet u v big (abs_le.2 (by omega)) (le_trans (by exact_mod_cast gv) g)
+
+/-- The same on the other side. -/
+theorem not_big_after {e : Cell 2 → Col} {j : ℤ} (cl : Clear r N₀ s e ∅ j) {u w : Cell 2}
+    (hu : tm s u < j + 4) (hw : j + r < tm s w) (r4 : 4 ≤ r) (big : N₀ < Groups.plaqs e u) :
+    ¬(Groups.gap u w : ℝ) ≤ 2 * Real.sqrt (Groups.plaqs e u) := by
+  intro g
+  obtain ⟨v, tv, gv⟩ := exists_mid (s := s) u w (m := j + r) (Or.inl ⟨by omega, hw.le⟩)
+  exact cl.quiet u v big (abs_le.2 (by omega)) (le_trans (by exact_mod_cast gv) g)
+
 theorem Same.plaqs (h : Same r N₀ s t₀ t₁ a b) (na : NearPath s σ a) (nb : NearPath s τ b)
     {u : Cell 2} (l : t₀ + 4 ≤ tm s u) (g : tm s u ≤ t₁ - 4) :
     Groups.plaqs a u = Groups.plaqs b u := by

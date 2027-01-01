@@ -68,7 +68,7 @@ theorem sum_large_le (hq : ∀ x ∈ S, 0 ≤ q x) (hw : ∀ x ∈ S, 0 ≤ w x)
         rw [← mul_sum, all]
     _ ≤ Real.exp (-(t * m)) *
           ∏ x ∈ S, ((1 + q x) * Real.exp (q x * (Real.exp (t * w x) - 1))) := by
-        refine mul_le_mul_of_nonneg_left (prod_le_prod (fun x hx ↦ ?_) each) (Real.exp_pos _).le
+        refine mul_le_mul_of_nonneg_left (prod_le_prod₀ (fun x hx ↦ ?_) each) (Real.exp_pos _).le
         exact add_nonneg zero_le_one (mul_nonneg (hq x hx) (Real.exp_pos _).le)
     _ = _ := by
         rw [prod_mul_distrib, ← Real.exp_sum, sub_eq_add_neg, Real.exp_add]
