@@ -563,15 +563,24 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       have e3 : Dr r / 16 * (208 * μ * r / Dr r + 2) = 13 * (μ * r) + Dr r / 8 := by
         field_simp
         ring
-      have h4 : dist (gp (Dr r / 16) z j) z ≤ 2 * (Dr r / 16 * ng μ r) := by
+      have h4 : dist (gp (Dr r / 16) z j) z ≤ 3 / 2 * (Dr r / 16 * ng μ r) := by
         have e4 : gp (Dr r / 16) z j - z = ⟨Dr r / 16 * j.1, Dr r / 16 * j.2⟩ := by
           rw [gp, add_sub_cancel_left]
         rw [dist_eq_norm, e4]
-        refine (Complex.norm_le_abs_re_add_abs_im _).trans ?_
         have a := one j.1 hj.1.1 hj.1.2
         have b := one j.2 hj.2.1 hj.2.2
-        change |Dr r / 16 * (j.1 : ℝ)| + |Dr r / 16 * (j.2 : ℝ)| ≤ _
-        linarith
+        have n0' : 0 ≤ Dr r / 16 * (ng μ r : ℝ) :=
+          mul_nonneg (by linarith) (Nat.cast_nonneg _)
+        have a2 : (Dr r / 16 * (j.1 : ℝ)) ^ 2 ≤ (Dr r / 16 * ng μ r) ^ 2 := by
+          rw [← sq_abs]
+          exact pow_le_pow_left₀ (abs_nonneg _) a 2
+        have b2 : (Dr r / 16 * (j.2 : ℝ)) ^ 2 ≤ (Dr r / 16 * ng μ r) ^ 2 := by
+          rw [← sq_abs]
+          exact pow_le_pow_left₀ (abs_nonneg _) b 2
+        rw [Complex.norm_def, Real.sqrt_le_left (by positivity), Complex.normSq_apply]
+        change (Dr r / 16 * (j.1 : ℝ)) * (Dr r / 16 * (j.1 : ℝ))
+          + (Dr r / 16 * (j.2 : ℝ)) * (Dr r / 16 * (j.2 : ℝ)) ≤ _
+        nlinarith
       have := dist_triangle v (gp (Dr r / 16) z j) z
       have := mem_ball.1 hv
       linarith
@@ -604,7 +613,7 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
         (closedBall (zc r M a) (20 * μ * r)) (closedBall (zc r M b) (20 * μ * r)) := by
       intro a ha b hb hab
       refine closedBall_disjoint_closedBall ?_
-      have h := hT ha hb hab
+      have h : ¬ Grid.Near R a b := hT ha hb hab
       have R41 : 41 * (μ * r) ≤ σ * R := by
         have h1 := Nat.le_ceil (41 * μ * M)
         have h2 : 41 * μ * M ≤ (R : ℝ) := by rw [hR]; push_cast; linarith
@@ -640,7 +649,7 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   have η0 : 0 < η := by positivity
   set Rq1 : ℝ := Rq q (1 / 100) 1 with hRq1
   have Rq10 : 0 < Rq1 := by
-    have := Ch2.rpow_le_Rq (q := q) (α := 1 / 100) (L := 1) zero_le_one
+    have := Ch2.rpow_le_Rq (q := q) (α := 1 / 100) (t := 1) zero_le_one
     rw [Real.one_rpow] at this
     linarith
   set K : ℝ := Cr * Rq1 * Bt ^ (7 / 10 : ℝ) with hK
@@ -758,7 +767,9 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     intro V
     rw [Tτ, mul_pow]
     refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)
-    nlinarith [sq_nonneg (τ V - 2 * n)]
+    have key : ∀ x y : ℝ, x ^ 2 ≤ 2 * (x - y) ^ 2 + 2 * y ^ 2 := fun x y => by
+      nlinarith [sq_nonneg (x - 2 * y)]
+    exact key _ _
   have i2 : Integrable (fun V => μ ^ 2 * (2 * (τ V - n) ^ 2 + 2 * n ^ 2)) Q :=
     ((sq.1.const_mul 2).add (integrable_const _)).const_mul _
   have iT2 : Integrable (fun V => T V ^ 2) Q := by
@@ -788,7 +799,7 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
   have Lt0 : 0 < Lt := one_pos.trans_le Lt1
   have nLt : (n : ℝ) ≤ Lt := le_mul_of_one_le_left n0.le hBt
   have Qn0 : 0 < Qn := by
-    have h1 := Ch2.rpow_le_Rq (q := q) (α := 1 / 100) (L := Lt) Lt0.le
+    have h1 := Ch2.rpow_le_Rq (q := q) (α := 1 / 100) (t := Lt) Lt0.le
     have h2 := Real.rpow_pos_of_pos Lt0 (1 / 100 : ℝ)
     exact mul_pos (Real.rpow_pos_of_pos (div_pos n0 Lt0) _) (h2.trans_le h1)
   have QnK : Qn ≤ K * (n : ℝ) ^ (7 / 10 : ℝ) := by
@@ -979,6 +990,7 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       ring
     exact ⟨h.1.congr (ae_of_all _ e), h.2.trans (integral_congr_ae (ae_of_all _ e))⟩
   -- the bound for the sum of the changes
+  classical
   set B : Law.Config → ℝ := fun a =>
     if a ∈ Bs then p * loss r * C1 * (T a / r + 1) else -(p * c0 * n) with hBdef
   have main : ∀ᵐ a ∂Q, ∑ k ∈ Z, F a * I k a ≤ B a := by
@@ -1940,6 +1952,7 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     have i1 : Integrable (fun a => T a ^ 2 / lam) Q := iT2.div_const _
     refine (setIntegral_mono_on iT.integrableOn ((integrable_const lam).add i1).integrableOn Bsm
       fun a _ => le a).trans ?_
+    simp only [Pi.add_apply]
     rw [integral_add (integrable_const lam).integrableOn i1.integrableOn, setIntegral_const,
       smul_eq_mul, ← hb, mul_comm b]
     refine add_le_add le_rfl ?_
@@ -1988,7 +2001,9 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
         have e : (C2 + 2) * (5 * η) = 5 / 32 := by rw [hη]; field_simp
         linarith
       have := mul_le_mul_of_nonneg_left bc n0.le
-      linarith [TB]
+      have nb0 : 0 ≤ (n : ℝ) * b := mul_nonneg n0.le b0
+      have TB' : J' ≤ 3 * C2 * n * b + n / 3 := TB
+      linarith
     have h5 := mul_le_mul_of_nonneg_left h4 (show 0 ≤ p * c0 by positivity)
     linarith
   -- the covariances
@@ -2016,7 +2031,7 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
       have : (V ∈ Ends) = (W ∈ Ends) := by
         change (_ ∧ _) = (_ ∧ _)
         rw [h1, h2]
-      classical
+      change Ends.indicator (fun _ => (1 : ℝ)) V = Ends.indicator (fun _ => (1 : ℝ)) W
       simp only [indicator_apply, this]
     · have := farU k hk v hvU
       rcases hv with hv | hv
@@ -2049,7 +2064,7 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     set S' : Law.Config → ℝ := fun a => ∑ k ∈ Z, resid Q (U k) (G k) a with hS'
     have e2 : ∀ a, S' a ^ 2
         = ∑ k ∈ Z, ∑ l ∈ Z, resid Q (U k) (G k) a * resid Q (U l) (G l) a := fun a => by
-      rw [hS', sq, Finset.sum_mul_sum]
+      rw [hS', pow_two, Finset.sum_mul_sum]
     have iS' : Integrable (fun a => S' a ^ 2) Q := by
       simp only [e2]
       exact integrable_finsetSum _ fun k _ => integrable_finsetSum _ fun l _ => irr k l
@@ -2232,8 +2247,8 @@ theorem exists_qdev_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwork
   obtain ⟨μ, hμ, h⟩ := prop71_canon E hE
   refine ⟨μ, hμ, fun Ω _ P _ ω hω => ?_⟩
   have hm := Law.measurable_conf hω
-  have : IsProbabilityMeasure (P.map (Law.conf hω)) := Measure.isProbabilityMeasure_map
-    hm.aemeasurable
+  have : IsProbabilityMeasure (P.map (Law.conf hω)) := (Measure.isProbabilityMeasure_map_iff
+    hm.aemeasurable).2 inferInstance
   have hQ := isPoisson_canon hω
   have e : (fun n : ℕ => Ch2.qdev E μ P ω n)
       = fun n : ℕ => Ch2.qdev E μ (P.map (Law.conf hω)) (fun V : Law.Config => V.1) n := by
