@@ -8,6 +8,7 @@ public import Mathlib
 public import ColdIsingBox.Stepped.Bound
 public import ColdIsingBox.Stepped.Flip
 public import ColdIsingBox.Stepped.Shift
+public import ColdIsingBox.Stepped.TwoBox
 
 /-!
 # The symmetric `Θ`
@@ -287,5 +288,37 @@ theorem thetas_shift (w : Cell k) (hk : 2 ≤ k) {g' : Cell k → ℤ} (h : Env 
   unfold Thetas ThetaF
   rw [← hc, theta_shift w hk h h', flip_image_shift, flip_image_shift, flip_base_map_shift,
     walls, two]
+
+/-! ## Two boxes -/
+
+/-- **L9** for the symmetric `Θ`. -/
+theorem abs_thetas_two_le {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ β ≥ β₀,
+    ∀ (g : Cell 2 → ℤ) (Q Q' : Finset (Site 2)) (H L M Rm Rm' : ℕ) (b₀ : Cell 2 → Col)
+      (S : Finset (Cell 2 → Col)), Env g Q H L M Rm b₀ S → Env g Q' H L M Rm' b₀ S → Q ⊆ Q' →
+      Room H (Rm + 1) → Room H (Rm' + 1) →
+      ∀ (r N₀ : ℕ), Nat.sqrt N₀ + 1 ≤ r → ∀ (R : Finset (Site 2)) (d : ℕ), 1 ≤ d →
+      (∀ y ∈ R, ∀ z ∉ Q, d ≤ Groups.gap y z) →
+      |Thetas g Q H L M β b₀ S R - Thetas g Q' H L M β b₀ S R| ≤
+        Real.exp (-(c / 8) * R.card) * relevance r N₀ b₀ S R * Real.exp (-(β * d / 32)) := by
+  obtain ⟨β₀, hθ⟩ := abs_theta_two_le hc
+  refine ⟨β₀, fun β hβ g Q Q' H L M Rm Rm' b₀ S h h' hQ room room' r N₀ hr R d hd1 hd ↦ ?_⟩
+  have a := hθ β hβ g Q Q' H L L M Rm Rm' b₀ S h h' hQ r N₀ hr R d hd1 hd
+  have far : ∀ y ∈ R.image (flipB ((L : ℤ) + 2)).σ.ρ,
+      ∀ z ∉ Q.image (flipB ((L : ℤ) + 2)).σ.ρ, d ≤ Groups.gap y z := by
+    intro y hy z hz
+    obtain ⟨x, hx, rfl⟩ := mem_image.1 hy
+    obtain ⟨w, rfl⟩ := (flipB (k := 2) ((L : ℤ) + 2)).σ.ρ.surjective z
+    rw [(flipB (k := 2) ((L : ℤ) + 2)).σ.gap]
+    exact hd x hx w fun m ↦ hz (mem_image_of_mem _ m)
+  have b := hθ β hβ _ _ _ H L L M (Rm + 1) (Rm' + 1) _ _ (flip_env le_rfl h room)
+    (flip_env le_rfl h' room') (image_subset_image hQ) r N₀ hr _ d hd1 far
+  rw [relevance_flip _ le_rfl h.special.family,
+    card_image_of_injective _ (flipB (k := 2) ((L : ℤ) + 2)).σ.ρ.injective] at b
+  unfold Thetas ThetaF
+  have e : ∀ x y z w : ℝ, (x + y) / 2 - (z + w) / 2 = ((x - z) + (y - w)) / 2 :=
+    fun _ _ _ _ ↦ by ring
+  rw [e, abs_div, abs_two, div_le_iff₀ two_pos]
+  refine (abs_add_le _ _).trans ((add_le_add a b).trans (le_of_eq ?_))
+  ring
 
 end ColdIsing.Stepped
