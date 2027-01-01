@@ -259,12 +259,12 @@ theorem Below.ring {a a' : ℤ} {l l' : List Bool} (h : Below a l a' l') (b : Bo
       · obtain ⟨rfl, rfl⟩ := c
         refine goal _ _ _ _ ?_ ?_ (by ring) rfl
         all_goals
-          cases b <;> cases y <;> cases y₂ <;>
+          cases x <;> cases y <;> cases y₂ <;>
             simp_all [stepOf, Int.even_add, Int.even_sub] <;> omega
       · obtain ⟨rfl, rfl⟩ := c'
         refine goal _ _ _ _ ?_ ?_ rfl (by ring)
         all_goals
-          cases b <;> cases x <;> cases x₂ <;>
+          cases y <;> cases x <;> cases x₂ <;>
             simp_all [stepOf, Int.even_add, Int.even_sub] <;> omega
       · exact h
   | succ i ih =>
