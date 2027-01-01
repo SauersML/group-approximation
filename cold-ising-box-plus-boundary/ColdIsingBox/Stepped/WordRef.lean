@@ -89,7 +89,7 @@ theorem wordSum_le (h : Front r N₀ s T Y σ a) (fine : ∀ p ∈ l, Fine p)
     wordSum Q₀ H L M rm ρ₀ β c l m ≤
       (l.map fun p ↦ p.1.base rm ρ₀ β c).prod *
         ∏ R ∈ wordSet T Y l, (1 + qF Q₀ H L M rm N₀ β c (chain T Y a (l.map Prod.fst)) R) := by
-  rw [wordSum_eq, prod_wordSet room load big wide l T Y σ a h fine eb ea]
+  rw [wordSum_eq, prod_wordSet room load big wide (1 + ·) l T Y σ a h fine eb ea]
   refine mul_le_mul_of_nonneg_left (List.prod_map_le_prod_map₀ _ _ (fun p hp ↦ ?_)
     fun p hp ↦ ?_) (List.prod_nonneg fun x hx ↦ ?_)
   · refine sum_nonneg fun D hD ↦ prod_nonneg fun R hR ↦ pos p hp R ?_
@@ -111,7 +111,7 @@ theorem le_wordSum (h : Front r N₀ s T Y σ a) (fine : ∀ p ∈ l, Fine p)
         ((l.map fun p ↦ p.1.base rm ρ₀ β c).prod *
           ∏ R ∈ wordSet T Y l, (1 + qF Q₀ H L M rm N₀ β c (chain T Y a (l.map Prod.fst)) R)) ≤
       wordSum Q₀ H L M rm ρ₀ β c l m := by
-  rw [wordSum_eq, prod_wordSet room load big wide l T Y σ a h fine eb ea, mul_left_comm]
+  rw [wordSum_eq, prod_wordSet room load big wide (1 + ·) l T Y σ a h fine eb ea, mul_left_comm]
   refine mul_le_mul_of_nonneg_left ?_ (List.prod_nonneg fun x hx ↦ ?_)
   swap
   · obtain ⟨p, -, rfl⟩ := List.mem_map.1 hx
