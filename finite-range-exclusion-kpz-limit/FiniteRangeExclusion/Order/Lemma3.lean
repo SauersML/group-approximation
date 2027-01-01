@@ -506,7 +506,7 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
   have hQsum : ∀ (s : WinState m A) (Γ : Finset (WinState m A)),
       ∑ s' ∈ Γ, Q s s' =
         ∑ u ∈ univ.filter (fun u => ((u, s.2) : WinState m A) ∈ Γ), windowGen N k V s.1 u :=
-    fun s Γ => hQsum0 s Γ
+    fun s Γ => by convert hQsum0 s Γ
   -- increasing sets of states, class by class
   have up : ∀ (Γ : Finset (WinState m A)), IsUpperSet (Γ : Set (WinState m A)) →
       ∀ (x y : A) (u v : Pattern m), Below x.1 (List.ofFn u) y.1 (List.ofFn v) →
@@ -524,8 +524,7 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
     exact ⟨u', rfl, up Γ hΓ x x u u' h hu⟩
   -- a word that separates, as a tuple of moves
   have sep : ∀ (Γ : Finset (WinState m A)), IsUpperSet (Γ : Set (WinState m A)) →
-      ∀ (x y : A) (u v : Pattern m) (z : A) (pre post ws) ,
-        (∀ r, Below z.1 (List.ofFn r) z.1 (List.ofFn r) → True) →
+      ∀ (x y : A) (u v : Pattern m) (z : A) (pre post : List Bool) (ws : List (ℕ × Bool)),
         ¬ (∃ r, List.ofFn r = pre ++ true :: false :: post ∧ ((r, z) : WinState m A) ∈ Γ) →
         (∃ r, List.ofFn r = pre ++ false :: true :: post ∧ ((r, z) : WinState m A) ∈ Γ) →
         (pre ++ true :: false :: post).length = m + 1 →
@@ -533,7 +532,7 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
         Below z.1 (pre ++ false :: true :: post) y.1 (runL ws (List.ofFn v)) →
         ∃ c : Fin N → Move m, ((runM (List.ofFn c) u, x) : WinState m A) ∉ Γ ∧
           ((runM (List.ofFn c) v, y) : WinState m A) ∈ Γ := by
-    intro Γ hΓ x y u v z pre post ws _ hlo hhi hlen h1 h2
+    intro Γ hΓ x y u v z pre post ws hlo hhi hlen h1 h2
     obtain ⟨ms, hms⟩ := exists_moves (m := m) ws
     rw [← hms] at h1 h2
     have o1 : ((runM ms u, x) : WinState m A) ∉ Γ := by
@@ -587,7 +586,7 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
           rw [not_or, not_not, not_not] at hc
           exact hne (Prod.ext (α := Pattern m) (β := A) (List.ofFn_injective hc.2) (Subtype.ext hc.1))
         obtain ⟨ws, h1, h2⟩ := separate_low hbel hne' pre post hp
-        obtain ⟨c, hc1, hc2⟩ := sep Γ hΓ x y w w' x pre post ws (fun _ _ => trivial) hlo hhi
+        obtain ⟨c, hc1, hc2⟩ := sep Γ hΓ x y w w' x pre post ws hlo hhi
           (by rw [hp.length_eq]; simp) h1 h2
         have hstrict := strongSet_strict (N := N) (w := w) (w' := w') (G := G) (G' := G')
           (fun c h => by
@@ -655,7 +654,7 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
           rw [not_or, not_not, not_not] at hc
           exact hne (Prod.ext (α := Pattern m) (β := A) (List.ofFn_injective hc.2) (Subtype.ext hc.1))
         obtain ⟨ws, h1, h2⟩ := separate_high hbel hne' pre post hp
-        obtain ⟨c, hc1, hc2⟩ := sep Γ hΓ x y w w' y pre post ws (fun _ _ => trivial) hlo hhi
+        obtain ⟨c, hc1, hc2⟩ := sep Γ hΓ x y w w' y pre post ws hlo hhi
           (by rw [hp.length_eq]; simp) h1 h2
         have hstrict := strongSet_strict (N := N) (w := w') (w' := w) (G := G'ᶜ) (G' := Gᶜ)
           hmono c (by rw [mem_compl, not_not]; simpa [hG'] using hc2)
