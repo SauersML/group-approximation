@@ -93,6 +93,7 @@ theorem near_infinite (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) {w : Set
   have symm : ∀ x y : Piece 2, Walls.Linked (bad B.b) x y → Walls.Linked (bad B.b) y x := by
     rintro x y ⟨hx, hy, v, vx, vy⟩
     exact ⟨hy, hx, v, vy, vx⟩
+  have hw' : IsWall (bad B.b) w := hw
   obtain ⟨p₀, -, hw0⟩ := hw
   have from₀ : ∀ q ∈ w, Relation.ReflTransGen (Walls.Linked (bad B.b)) p₀ q := by
     intro q hq
@@ -118,7 +119,7 @@ theorem near_infinite (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) {w : Set
         exact ⟨q, q1, q2, q3, .head ⟨l, mem_insert_of_mem cW⟩ q4⟩
       · exact ⟨c, l.2.1, cW, ⟨a, aW, l⟩, .single ⟨l, mem_insert_self _ _⟩⟩
   obtain ⟨q, qb, qW, ⟨c, cW, cq⟩, qpath⟩ := exit p path (inW p (P.subset
-    (⟨p₀, by assumption, hw0⟩ : IsWall (bad B.b) w) hp) t0 tn)
+    hw' hp) t0 tn)
   have out : ptime s q < 0 ∨ (B.n : ℤ) ≤ ptime s q := by
     by_contra c
     exact qW (inW q qb (by omega) (by omega))
@@ -126,14 +127,14 @@ theorem near_infinite (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) {w : Set
     intro i
     have := abs_sub_lt_card (insert q W) (Walls.Linked (bad B.b)) (fun y ↦ Walls.base y i)
       (fun _ _ l ↦ abs_base_sub_le l i) (p := p) (q := q)
-      (mem_insert_of_mem (inW p (P.subset (⟨p₀, by assumption, hw0⟩ : IsWall (bad B.b) w) hp)
+      (mem_insert_of_mem (inW p (P.subset hw' hp)
         t0 tn)) qpath
     have := card_insert_le q W
     omega
   have near := (abs_base_coords (s := s) d).1
   have ct : c ∈ winPieces B.good.near B.n := hW ▸ cW
   rw [mem_winPieces] at ct
-  have tq : -3 ≤ ptime s q ∧ ptime s q ≤ B.n + 3 := by
+  have tq : -4 ≤ ptime s q ∧ ptime s q ≤ B.n + 4 := by
     have a1 := (abs_base_coords (s := s) (p := c) (q := q) (D := 1)
       fun i ↦ abs_base_sub_le cq i).2
     have a2 := abs_le.1 (abs_ptime_base (s := s) c)
@@ -145,6 +146,33 @@ theorem near_infinite (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) {w : Set
   have qs := sm_tail h qb out
   rw [abs_le] at near ⊢
   rcases qs with ⟨c1, c2⟩ | ⟨c1, c2⟩ <;> rw [abs_le] at c2 <;> omega
+
+/-- The base of a piece has a vertex in common with it. -/
+theorem base_near (p : Piece 2) : Walls.base p ∈ near {p} := by
+  obtain ⟨v, hv⟩ : ∃ v, v ∈ p.verts := by
+    cases p with
+    | cell x => exact ⟨x, fun j ↦ ⟨le_rfl, by omega⟩⟩
+    | face x i =>
+      refine ⟨x + dir i, by simp [dir], fun j ↦ ?_⟩
+      simp only [Pi.add_apply, dir, Pi.single_apply]
+      split_ifs <;> omega
+  exact ⟨v, ⟨p, rfl, hv⟩, fun j ↦ Walls.base_le hv j⟩
+
+/-- A wall has a plate over each of its bad pieces, so the base cell of that piece is loaded. -/
+theorem plaqs_base {b : Cell 2 → Col} (hc : ∀ x, IsColumn (b x)) {p : Piece 2} (hp : p ∈ bad b) :
+    Groups.plaqs b (Walls.base p) ≠ 0 := by
+  have m : p ∈ badAround b (Walls.base p) := mem_badAround.2 ⟨hp, base_near p⟩
+  have one : 1 ≤ platesOver b p := by
+    cases p with
+    | cell x =>
+      have irr : ¬Regular (b x) := hp
+      have := three_le_jumps (hc x) irr
+      rw [over_cell]
+      omega
+    | face x i => exact one_le_over hc hp
+  rw [plaqs_eq_sum' hc]
+  have le := single_le_sum (f := platesOver b) (fun _ _ ↦ Nat.zero_le _) m
+  omega
 
 /-- The base of a bad piece of the base of the field is near it. -/
 theorem near_rest_cell {u : Cell 2} (hu : Groups.plaqs (rest B.b) u ≠ 0) :
@@ -179,42 +207,8 @@ theorem near_bad (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) {p : Piece 2}
   have ew : bad (single B.b w) = w := P.bad_single ha hw fin
   have column : ∀ x, IsColumn (single B.b w x) :=
     ((isFamily_family P ha fw).standard _ cm).config.column
-  have loaded : Groups.plaqs (single B.b w) (Walls.base p) ≠ 0 := by
-    have pb : p ∈ bad (single B.b w) := ew.symm ▸ pw
-    have nb : Walls.base p ∈ Walls.near {p} := by
-      obtain ⟨v, hv⟩ : ∃ v, v ∈ p.verts := by
-        cases p with
-        | cell x => exact ⟨x, fun j ↦ ⟨le_rfl, by omega⟩⟩
-        | face x i =>
-          refine ⟨x + dir i, by simp [dir], fun j ↦ ?_⟩
-          simp only [Pi.add_apply, dir, Pi.single_apply]
-          split_ifs <;> omega
-      refine ⟨v, ⟨p, rfl, hv⟩, ?_⟩
-      intro j
-      exact Walls.base_le hv j
-    have some : ∃ q ∈ surface (single B.b w), q.under = p := by
-      cases p with
-      | cell x =>
-        have irr : ¬Regular (single B.b w x) := pb
-        have := three_le_jumps (column x) irr
-        obtain ⟨z, hz⟩ : (jumps (single B.b w x)).Nonempty :=
-          Set.nonempty_of_ncard_ne_zero (by omega)
-        exact ⟨.hor x z, hz, rfl⟩
-      | face x i =>
-        have ne : single B.b w x ≠ single B.b w (x + dir i) := pb
-        obtain ⟨z, hz⟩ := Function.ne_iff.1 ne
-        exact ⟨.ver x i z, hz, rfl⟩
-    obtain ⟨q, hq, e⟩ := some
-    have mem : q ∈ {q ∈ surface (single B.b w) | q.under ∈ bad (single B.b w) ∧
-        Walls.base p ∈ Walls.near {q.under}} := ⟨hq, e.symm ▸ pb, e.symm ▸ nb⟩
-    have fin' : {q ∈ surface (single B.b w) | q.under ∈ bad (single B.b w) ∧
-        Walls.base p ∈ Walls.near {q.under}}.Finite := by
-      have sub : {q ∈ surface (single B.b w) | q.under ∈ bad (single B.b w) ∧
-          Walls.base p ∈ Walls.near {q.under}} ⊆
-          {q ∈ surface (single B.b w) | q.under ∈ around (Walls.base p)} :=
-        fun q hq ↦ ⟨hq.1, mem_around hq.2.2⟩
-      exact (finite_surface_over column (around (Walls.base p))).subset sub
-    exact (Set.ncard_pos fin').2 ⟨q, mem⟩ |>.ne'
+  have loaded : Groups.plaqs (single B.b w) (Walls.base p) ≠ 0 :=
+    plaqs_base column (ew.symm ▸ pw)
   obtain ⟨u₀, n0, g⟩ := block_confined' B E hE _ cm _ loaded
   rw [← hD] at g
   obtain ⟨p₀, p0b, cl⟩ := near_rest_cell n0

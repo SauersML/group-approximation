@@ -396,8 +396,8 @@ theorem codeP_anchored (h : B.Normal) (F : Frame B c₁ c₂ K R) :
       rfl
     rw [F.left _ (by omega), F.left _ (by omega), pair_add_dir_one, sub_add_cancel]
     simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
-    rw [if_neg (by omega), if_pos le_rfl]
-    simp [flat]
+    have a : ¬c₁ ≤ c₁ - 1 := by omega
+    simp [a, flat]
   have p₀c : p₀ ∈ core (rest B.b) := ((mem p₀).1 hp₀).1
   have wall := isWall_rest h far
   have eq := core_connected' wall col int same p₀ p₀c _ farc

@@ -162,17 +162,6 @@ theorem center_cellsU {E : ℕ} {u : Cell 2} (h : u ∈ loaded B E) : u ∈ cell
     intro i
     omega)
 
-/-- The base of a piece has a vertex in common with it. -/
-theorem base_near (p : Piece 2) : Walls.base p ∈ near {p} := by
-  obtain ⟨v, hv⟩ : ∃ v, v ∈ p.verts := by
-    cases p with
-    | cell x => exact ⟨x, fun j ↦ ⟨le_rfl, by omega⟩⟩
-    | face x i =>
-      refine ⟨x + dir i, by simp [dir], fun j ↦ ?_⟩
-      simp only [Pi.add_apply, dir, Pi.single_apply]
-      split_ifs <;> omega
-  exact ⟨v, ⟨p, rfl, hv⟩, fun j ↦ Walls.base_le hv j⟩
-
 /-- A bad piece of the window has a loaded base. -/
 theorem base_loaded {E : ℕ} {p : Piece 2}
     (hp : p ∈ winP B (-halfWin E) (B.n + halfWin E)) : Walls.base p ∈ loaded B E := by

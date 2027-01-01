@@ -44,14 +44,17 @@ theorem pair_eta (x : Cell 2) : x = ![x 0, x 1] := by
 /-- A function on the integers which does not change between `a` and `b`. -/
 theorem int_const {f : ℤ → ℤ} {a b : ℤ} (le : a ≤ b)
     (h : ∀ k, a ≤ k → k < b → f (k + 1) = f k) : f b = f a := by
-  have key : ∀ c, a ≤ c → c ≤ b → f c = f a := by
-    intro c hc
-    induction c, hc using Int.le_induction with
-    | base => exact fun _ ↦ rfl
-    | succ k hk ih =>
+  have key : ∀ k : ℕ, a + k ≤ b → f (a + k) = f a := by
+    intro k
+    induction k with
+    | zero => exact fun _ ↦ by rw [Nat.cast_zero, add_zero]
+    | succ k ih =>
       intro u
-      rw [h k hk (by omega), ih (by omega)]
-  exact key b le le_rfl
+      push_cast at u ⊢
+      rw [← add_assoc, h _ (by omega) (by omega), ih (by omega)]
+  have e : a + ((b - a).toNat : ℤ) = b := by omega
+  have := key (b - a).toNat e.le
+  rwa [e] at this
 
 /-- Where the two tails are. -/
 structure Frame (B : Block r N₀ s) (c₁ c₂ K R : ℤ) : Prop where
@@ -68,14 +71,10 @@ structure Frame (B : Block r N₀ s) (c₁ c₂ K R : ℤ) : Prop where
 theorem exists_frame (h : B.Normal) : ∃ c₁ c₂ K R, Frame B c₁ c₂ K R := by
   have pu : (B.u + 0 + s) % 2 = 0 := by
     have a := B.at_start.1
-    have e := B.good.even 0
-    rw [a] at e
-    exact e
+    exact a
   have pv : (B.v + B.n + s) % 2 = 0 := by
     have a := B.at_end.1
-    have e := B.good.even B.n
-    rw [a] at e
-    exact e
+    exact a
   obtain ⟨c₁, hc₁⟩ : ∃ c : ℤ, 2 * c = B.u - s := ⟨(B.u - s) / 2, by omega⟩
   obtain ⟨c₂, hc₂⟩ : ∃ c : ℤ, 2 * c = B.v - B.n - s := ⟨(B.v - B.n - s) / 2, by omega⟩
   have left : ∀ x : Cell 2, tm s x ≤ 0 → B.b x = flat (if c₁ ≤ x 1 then 0 else 1) := by
@@ -155,10 +154,10 @@ theorem lface_bad (F : Frame B c₁ c₂ K R) {m : ℤ} (hm : tm s ![m, c₁ - 1
     omega
   rw [F.left _ (by omega), F.left _ t, pair_add_dir_one, sub_add_cancel]
   simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
-  rw [if_neg (by omega), if_pos le_rfl]
+  have a : ¬c₁ ≤ c₁ - 1 := by omega
   intro e
   have := congrFun e 0
-  simp [flat] at this
+  simp [a, flat] at this
 
 theorem rface_bad (F : Frame B c₁ c₂ K R) {m : ℤ} (hm : (B.n : ℤ) + 1 ≤ tm s ![m, c₂ - 1]) :
     lface c₂ m ∈ bad B.b := by
@@ -168,10 +167,10 @@ theorem rface_bad (F : Frame B c₁ c₂ K R) {m : ℤ} (hm : (B.n : ℤ) + 1 �
     omega
   rw [F.right _ (by omega), F.right _ t, pair_add_dir_one, sub_add_cancel]
   simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
-  rw [if_neg (by omega), if_pos le_rfl]
+  have a : ¬c₂ ≤ c₂ - 1 := by omega
   intro e
   have := congrFun e 0
-  simp [flat] at this
+  simp [a, flat] at this
 
 /-- Two consecutive tail faces are linked. -/
 theorem linked_lface {S : Set (Piece 2)} {c m : ℤ} (h : lface c m ∈ S) (h' : lface c (m + 1) ∈ S) :
@@ -200,12 +199,17 @@ theorem wall_line {S w : Set (Piece 2)} (hw : IsWall S w) {c M : ℤ}
       fun a ↦ P.mem_wall hw (down _ (by omega)) v1 ⟨_, a, v2⟩⟩
   have all : ∀ m ≤ M, (lface c m ∈ w ↔ lface c M ∈ w) := by
     intro m hm
-    induction m, hm using Int.le_induction_down with
-    | base => exact Iff.rfl
-    | pred k hk ih =>
-      have := step (k - 1) (by omega)
-      rw [sub_add_cancel] at this
-      exact this.trans ih
+    have key : ∀ j : ℕ, (lface c (M - j) ∈ w ↔ lface c M ∈ w) := by
+      intro j
+      induction j with
+      | zero => rw [Nat.cast_zero, sub_zero]
+      | succ j ih =>
+        have a := step (M - (j + 1 : ℕ)) (by omega)
+        rw [show M - ((j + 1 : ℕ) : ℤ) + 1 = M - (j : ℤ) by push_cast; ring] at a
+        exact a.trans ih
+    have e : M - ((M - m).toNat : ℤ) = m := by omega
+    have := key (M - m).toNat
+    rwa [e] at this
   exact fun m hm ↦ (all m hm).2 ((all m₀ le).1 h)
 
 /-- The same for the right tail. -/
@@ -221,9 +225,17 @@ theorem wall_line_up {S w : Set (Piece 2)} (hw : IsWall S w) {c M : ℤ}
       fun a ↦ P.mem_wall hw (up _ hm) v1 ⟨_, a, v2⟩⟩
   have all : ∀ m, M ≤ m → (lface c m ∈ w ↔ lface c M ∈ w) := by
     intro m hm
-    induction m, hm using Int.le_induction with
-    | base => exact Iff.rfl
-    | succ k hk ih => exact (step k hk).symm.trans ih
+    have key : ∀ j : ℕ, (lface c (M + j) ∈ w ↔ lface c M ∈ w) := by
+      intro j
+      induction j with
+      | zero => rw [Nat.cast_zero, add_zero]
+      | succ j ih =>
+        have a := step (M + (j : ℤ)) (by omega)
+        rw [show M + ((j + 1 : ℕ) : ℤ) = M + (j : ℤ) + 1 by push_cast; ring]
+        exact a.symm.trans ih
+    have e : M + ((m - M).toNat : ℤ) = m := by omega
+    have := key (m - M).toNat
+    rwa [e] at this
   exact fun m hm ↦ (all m hm).2 ((all m₀ le).1 h)
 
 /-- **An infinite wall of a normal block contains a far face of the left tail.** -/
@@ -406,8 +418,10 @@ theorem lface_mem_infinite (F : Frame B c₁ c₂ K R) {w : Set (Piece 2)}
       rw [shape y (by omega) (by omega), shape (y + 1) (by omega) (by omega)]
       exact congrArg flat (if_congr (by omega) rfl rfl)
     have jump := gin ![m, c - 1] 1 isin
+    have a : ¬c ≤ c - 1 := by omega
     rw [pair_add_dir_one, sub_add_cancel, hf, hf, shape c (by omega) (by omega),
-      shape (c - 1) (by omega) (by omega), if_pos le_rfl, if_neg (by omega)] at jump
+      shape (c - 1) (by omega) (by omega)] at jump
+    simp only [a, le_refl, if_true, if_false] at jump
     have f0 : flat 0 0 = 0 := by simp [flat]
     have f1 : flat 1 0 = 1 := by simp [flat]
     rw [f0, f1] at jump

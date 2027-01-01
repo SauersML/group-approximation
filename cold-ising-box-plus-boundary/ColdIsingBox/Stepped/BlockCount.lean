@@ -28,22 +28,6 @@ open Walls Walls.Compose Finset
 
 variable {s : ℤ} {r N₀ : ℕ} {B B' : Block r N₀ s} {c₁ c₂ K R c₁' c₂' K' R' : ℤ}
 
-/-- A wall has a plate over each of its bad pieces, so the base cell of that piece is loaded. -/
-theorem plaqs_base {b : Cell 2 → Col} (hc : ∀ x, IsColumn (b x)) {p : Piece 2} (hp : p ∈ bad b) :
-    Groups.plaqs b (Walls.base p) ≠ 0 := by
-  have m : p ∈ badAround b (Walls.base p) := mem_badAround.2 ⟨hp, base_near p⟩
-  have one : 1 ≤ platesOver b p := by
-    cases p with
-    | cell x =>
-      have irr : ¬Regular (b x) := hp
-      have := three_le_jumps (hc x) irr
-      rw [over_cell]
-      omega
-    | face x i => exact one_le_over hc hp
-  rw [plaqs_eq_sum' hc]
-  have le := single_le_sum (f := platesOver b) (fun _ _ ↦ Nat.zero_le _) m
-  omega
-
 /-- The frames of two blocks with the same ends agree. -/
 theorem frame_eq (F : Frame B c₁ c₂ K R) (F' : Frame B' c₁' c₂' K' R') (h : B.Normal)
     (h' : B'.Normal) (en : B.n = B'.n) (eu : B.u = B'.u) (ev : B.v = B'.v) :
