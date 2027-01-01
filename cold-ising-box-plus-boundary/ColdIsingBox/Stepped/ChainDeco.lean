@@ -133,7 +133,8 @@ theorem tm_wordSet (l : List (Block r N₀ s × Finset (Finset (Cell 2)))) :
     obtain ⟨e1, -⟩ := place_spec h.at_time.1 p.1.at_start.1
     obtain ⟨σ', f⟩ := front_attach room load big h p.1
     have n0 : (0 : ℤ) ≤ p.1.n := Nat.cast_nonneg _
-    change R ∈ _ ∪ _ at hR
+    change R ∈ (p.2.image fun R ↦ R.image fun x ↦ x + place T Y p.1.u) ∪
+      wordSet (T + p.1.n) (Y - p.1.u + p.1.v) l at hR
     rcases mem_union.1 hR with m | m
     · obtain ⟨R₀, m₀, rfl⟩ := mem_image.1 m
       obtain ⟨ne, -, ins⟩ := fine p (List.mem_cons_self) R₀ m₀
@@ -205,7 +206,10 @@ theorem prod_wordSet (wide : 2 * rm + 8 ≤ r)
         omega
       rw [same.qF g.toGood (p.1.good.tr _) eA eB big wide inside (card_image_le.trans card),
         qF_shift ne, p.1.qR_eq_qF]
-    change ∏ R ∈ _ ∪ _, _ = _
+    have unfold_ : wordSet T Y (p :: l) =
+        (p.2.image fun R ↦ R.image fun x ↦ x + place T Y p.1.u) ∪
+          wordSet (T + p.1.n) (Y - p.1.u + p.1.v) l := rfl
+    rw [unfold_]
     rw [prod_union disj, prod_image inj, List.map_cons, List.map_cons, List.prod_cons]
     refine congrArg₂ _ (prod_congr rfl fun R hR ↦ congrArg (1 + ·) (first R hR)) ?_
     exact ih _ _ _ _ f fine' (fun q hq ↦ eb q (List.mem_cons_of_mem _ hq))
