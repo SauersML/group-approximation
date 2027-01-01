@@ -50,6 +50,15 @@ Let `i` go along `w`, then `e -> 0` (monotone convergence):
 So `sum d_(p,k) log p` is at most both `log Delta(A)` and `log H(A)`. (For matrices that are not injective
 `Delta(A)` can exceed `H(A)`.) []
 
+## 1b. The parameter version
+
+Let `M(t)` be a finite matrix over `F[t]` of rank `r` over `F(t)`, and `g` the gcd of its `r x r` minors. The number of
+invariant factors of `M` divisible by `t - lambda` is `r - rank M(lambda)`, so
+`sum_lambda (r - rank M(lambda)) <= deg g <= sum over the rows of their degree`. Apply this over the algebraic closure
+to `M = A_i`, whose rows have the degrees of the rows of `A`, for a finite set of `lambda`; divide by `|V_i|` and take
+`lim_w`. Here `rk(A) = lim_w rank_(F(t))(A_i)/|V_i|`. Over a finite field the `[F(lambda):F]` conjugates of `lambda`
+give the same rank. []
+
 ## 2. Theorem 2
 
 Let `Q` be amenable and locally indicable and `F` a field. Then `F Q` is an Ore domain, and for its Ore division ring

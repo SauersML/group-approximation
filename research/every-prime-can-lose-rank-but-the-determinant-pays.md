@@ -26,6 +26,15 @@ So the ranks mod `p` tend to the rank over `Q` as `p -> infinity`, at a speed th
 `A`, not on `G` or on the approximation. If `Delta(A) = 1`, the rank is the same in every characteristic. The first
 inequality sharpens the determinant conjecture `Delta(A) >= 1`, which Elek and Szabo proved for sofic groups.
 
+**The same with a parameter in place of the prime.** Let `F` be any field, `A` a matrix over `F[t][G]`, and `D` the sum
+over the rows of `A` of the largest degree in `t`. Let `rk(A)` be its rank at the generic point, over `F(t)`. Then
+
+    sum over all lambda in the algebraic closure of F of ( rk(A) - rk(A(lambda)) )   <=   D.
+
+So a sofic group ring pencil loses rank at only countably many parameters, with total loss at most `D`. In particular,
+over a finite field `F` with `q` elements, `rk(A) - rk(A(lambda)) <= D / [F(lambda) : F]`: ranks at points of large
+degree converge to the generic rank.
+
 **Theorem 2 (an explicit set of bad primes).** Let `G` be residually (amenable and locally indicable), and let
 `rk_p` be the rank over the Hughes-free division ring of `F_p G`, which is an integer for each matrix. Then
 
