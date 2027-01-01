@@ -89,4 +89,46 @@ theorem le_sum_small (hq : ∀ x ∈ S, 0 ≤ q x) (hw : ∀ x ∈ S, 0 ≤ w x)
   rw [sub_mul, one_mul]
   linarith
 
+/-- **Losses add over the factors of a product.** -/
+theorem le_prod_of_losses {ι : Type*} (l : List ι) (f g e : ι → ℝ) (he : ∀ i ∈ l, 0 ≤ e i)
+    (hf : ∀ i ∈ l, 0 ≤ f i) (hg : ∀ i ∈ l, 0 ≤ g i) (h : ∀ i ∈ l, (1 - e i) * f i ≤ g i) :
+    (1 - (l.map e).sum) * (l.map f).prod ≤ (l.map g).prod := by
+  have nn : ∀ k : List ι, (∀ i ∈ k, 0 ≤ f i) → 0 ≤ (k.map f).prod := by
+    intro k hk
+    refine List.prod_nonneg fun x hx ↦ ?_
+    obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hx
+    exact hk i hi
+  induction l with
+  | nil => simp
+  | cons i l ih =>
+    have tail : ∀ j ∈ l, j ∈ i :: l := fun j hj ↦ List.mem_cons_of_mem _ hj
+    have hi : i ∈ i :: l := List.mem_cons_self
+    have rest := ih (fun j hj ↦ he j (tail j hj)) (fun j hj ↦ hf j (tail j hj))
+      (fun j hj ↦ hg j (tail j hj)) (fun j hj ↦ h j (tail j hj))
+    have G : 0 ≤ (l.map g).prod := by
+      refine List.prod_nonneg fun x hx ↦ ?_
+      obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hx
+      exact hg j (tail j hj)
+    have F := nn l fun j hj ↦ hf j (tail j hj)
+    have E : 0 ≤ (l.map e).sum := by
+      refine List.sum_nonneg fun x hx ↦ ?_
+      obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hx
+      exact he j (tail j hj)
+    rw [List.map_cons, List.map_cons, List.map_cons, List.sum_cons, List.prod_cons,
+      List.prod_cons]
+    by_cases c : 0 ≤ 1 - e i - (l.map e).sum
+    · have a : 0 ≤ 1 - e i := by linarith
+      have b : 0 ≤ 1 - (l.map e).sum := by linarith [he i hi]
+      have d : 1 - (e i + (l.map e).sum) ≤ (1 - e i) * (1 - (l.map e).sum) := by
+        nlinarith [mul_nonneg (he i hi) E]
+      calc (1 - (e i + (l.map e).sum)) * (f i * (l.map f).prod)
+          ≤ (1 - e i) * (1 - (l.map e).sum) * (f i * (l.map f).prod) :=
+            mul_le_mul_of_nonneg_right d (mul_nonneg (hf i hi) F)
+        _ = ((1 - e i) * f i) * ((1 - (l.map e).sum) * (l.map f).prod) := by ring
+        _ ≤ g i * (l.map g).prod :=
+            mul_le_mul (h i hi) rest (mul_nonneg b F) (hg i hi)
+    · have z : (1 - (e i + (l.map e).sum)) * (f i * (l.map f).prod) ≤ 0 :=
+        mul_nonpos_of_nonpos_of_nonneg (by linarith) (mul_nonneg (hf i hi) F)
+      exact z.trans (mul_nonneg (hg i hi) G)
+
 end ColdIsing.Stepped
