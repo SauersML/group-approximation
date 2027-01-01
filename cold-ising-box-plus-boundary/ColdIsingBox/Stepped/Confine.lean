@@ -6,6 +6,8 @@ module
 
 public import Mathlib
 public import ColdIsingBox.Stepped.Blocks
+public import ColdIsingBox.Stepped.Chain
+public import ColdIsingBox.Stepped.GlueWalls
 public import ColdIsingBox.Ising.Walls.Count
 
 /-!
@@ -218,5 +220,65 @@ theorem gap_le_of_standard {c : Cell 2 → Col} (h : IsStandard c) (fin : (bad c
   have a2 := abs_le.1 (cp' i)
   have := abs_cases (Walls.base p i - Walls.base p' i)
   omega
+
+/-- The bad pieces of one time are at most one more than its excess. -/
+theorem card_tpieces_le (h : NearPath s σ a) (t : ℤ) :
+    ((finite_tpieces h t).toFinset.card : ℤ) ≤ texc s a t + 1 := by
+  rw [texc_eq h, sub_add_cancel, card_eq_sum_ones, Nat.cast_sum]
+  refine sum_le_sum fun p hp ↦ ?_
+  rw [mem_toFinset_tpieces h t p] at hp
+  exact_mod_cast one_le_pexc h hp.1
+
+/-- **The finite walls of a block are small**: together they have at most as many pieces as the
+excess and the duration of the block. -/
+theorem card_finite_walls_le {r N₀ : ℕ} (B : Block r N₀ s) :
+    ∑ w ∈ finWalls B.b, (w.ncard : ℤ) ≤ B.exc + B.n := by
+  have P : Facts 2 := facts_of_two_le le_rfl
+  have fw := B.good.few
+  have h := B.good.near
+  have inside : ∀ w ∈ finWalls B.b, ∀ p ∈ w, p ∈ (range B.n).biUnion fun t : ℕ ↦
+      (finite_tpieces h t).toFinset := by
+    intro w hw p hp
+    rw [P.mem_finWalls fw] at hw
+    have bp : p ∈ bad B.b := P.subset hw.1 hp
+    have t0 : 0 ≤ ptime s p ∧ ptime s p < B.n := by
+      by_contra c
+      refine infinite_of_straight fw h hw.1 hp (B.straight _ ?_) hw.2
+      omega
+    refine mem_biUnion.2 ⟨(ptime s p).toNat, mem_range.2 (by omega), ?_⟩
+    rw [mem_toFinset_tpieces h _ p]
+    exact ⟨bp, by omega⟩
+  have fin : ∀ w ∈ finWalls B.b, w.Finite := fun w hw ↦ ((P.mem_finWalls fw).1 hw).2
+  obtain ⟨f, hf⟩ : ∃ f : Set (Piece 2) → Finset (Piece 2),
+      ∀ w, f w = ((range B.n).biUnion fun t : ℕ ↦ (finite_tpieces h t).toFinset).filter
+        (· ∈ w) := ⟨_, fun _ ↦ rfl⟩
+  have card : ∀ w ∈ finWalls B.b, w.ncard = (f w).card := by
+    intro w hw
+    rw [← Set.ncard_coe_finset]
+    congr 1
+    ext p
+    rw [hf, mem_coe, mem_filter]
+    exact ⟨fun hp ↦ ⟨inside w hw p hp, hp⟩, fun h ↦ h.2⟩
+  have disj : Set.PairwiseDisjoint (finWalls B.b : Set (Set (Piece 2))) f := by
+    intro w hw w' hw' ne
+    change Disjoint (f w) (f w')
+    rw [disjoint_left]
+    intro p hp hp'
+    rw [hf, mem_filter] at hp hp'
+    have a1 := ((P.mem_finWalls fw).1 (mem_coe.1 hw)).1
+    have a2 := ((P.mem_finWalls fw).1 (mem_coe.1 hw')).1
+    exact ne ((Decompose.eq_class a1 hp.2).trans (Decompose.eq_class a2 hp'.2).symm)
+  have total : ∑ w ∈ finWalls B.b, w.ncard ≤
+      ∑ t ∈ range B.n, (finite_tpieces h t).toFinset.card := by
+    rw [sum_congr rfl card, ← card_biUnion disj]
+    refine (card_le_card fun p hp ↦ ?_).trans card_biUnion_le
+    obtain ⟨w, -, hp⟩ := mem_biUnion.1 hp
+    rw [hf, mem_filter] at hp
+    exact hp.1
+  have cast : ∑ w ∈ finWalls B.b, (w.ncard : ℤ) ≤
+      ∑ t ∈ range B.n, ((finite_tpieces h t).toFinset.card : ℤ) := by exact_mod_cast total
+  refine cast.trans ((sum_le_sum fun t _ ↦ card_tpieces_le h (t : ℤ)).trans (le_of_eq ?_))
+  rw [sum_add_distrib, sum_const, card_range]
+  simp [Block.exc]
 
 end ColdIsing.Stepped
