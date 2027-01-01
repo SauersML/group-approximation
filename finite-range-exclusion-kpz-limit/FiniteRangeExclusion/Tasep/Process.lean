@@ -195,7 +195,7 @@ theorem hasDerivAt_transP {y x : Fin N → ℤ} (hy : StrictAnti y) (hx : Strict
     · exact tsum_zero
 
 theorem transP_zero (y x : Fin N → ℤ) : transP y 0 x = if y = x then 1 else 0 := by
-  unfold trans
+  unfold transP
   rw [(tasepRings N).semi_zero (tame_point x)]
   rfl
 
