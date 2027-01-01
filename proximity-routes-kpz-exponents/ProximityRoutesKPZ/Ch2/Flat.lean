@@ -235,7 +235,8 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     set s : ℝ := (n : ℝ) with hs
     have s0 : 0 < s := by linarith
     have s11 : 1 ≤ s := by linarith
-    have nn : 1 ≤ n := by exact_mod_cast s11
+    have nn : 1 ≤ n := by
+      exact_mod_cast (show (1 : ℝ) ≤ (n : ℝ) from s11)
     have hval : ∀ V : Set ℂ, Valid ⟨E, V, n, μ, K⟩ := fun _ => ⟨hμ, hK, Nat.cast_nonneg _⟩
     set Q : ℝ := Rq q α s with hQ
     have hSs : Setting E μ P ω α s Q := setting_Rq s11
@@ -382,12 +383,12 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     -- the windows
     have boxes : ∀ p : ℤ × ℤ, ∃ Z : Ω → ℝ, AEMeasurable Z P ∧
         (∫⁻ w, ENNReal.ofReal (exp (Z w / Q)) ∂P ≤ ENNReal.ofReal Cb) ∧
-        ∀ᵐ w ∂P, |(p.2 : ℝ)| * W ≤ 7 / 4 * s → ∀ u v : ℂ,
+        ∀ᵐ w ∂P, |(p.2 : ℝ)| * W ≤ 17 / 10 * s → ∀ u v : ℂ,
           dist u (⟨0, p.1 * W⟩ : ℂ) ≤ W → dist v (⟨s, (p.1 + p.2) * W⟩ : ℂ) ≤ W →
             (nearest (ω w) u).Subsingleton → (nearest (ω w) v).Subsingleton →
               dist u v - cst E μ (ω w) u v ≤ Z w := by
       intro p
-      by_cases hp : |(p.2 : ℝ)| * W ≤ 7 / 4 * s
+      by_cases hp : |(p.2 : ℝ)| * W ≤ 17 / 10 * s
       swap
       · refine ⟨fun _ => 0, aemeasurable_const, ?_, ae_of_all _ fun w h => (hp h).elim⟩
         simp only [zero_div, exp_zero, lintegral_const, measure_univ, mul_one]
@@ -420,7 +421,7 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
         refine (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 ?_
         rw [Complex.sq_norm, Complex.normSq_apply]
         change s * s + p.2 * W * (p.2 * W) ≤ (2 * s) ^ 2
-        have h1 : |(p.2 : ℝ) * W| ≤ 7 / 4 * s := by rwa [abs_mul, abs_of_pos W0]
+        have h1 : |(p.2 : ℝ) * W| ≤ 17 / 10 * s := by rwa [abs_mul, abs_of_pos W0]
         have h2 := pow_le_pow_left₀ (abs_nonneg _) h1 2
         rw [sq_abs] at h2
         nlinarith
@@ -435,7 +436,11 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     have termm : ∀ p : ℤ × ℤ,
         AEMeasurable (fun w => ENNReal.ofReal (exp (Z p w / Q - pen p))) P := fun p =>
       (((Zm p).div_const Q).sub_const (pen p)).exp.ennreal_ofReal
-    have Mm : AEMeasurable M P := AEMeasurable.ennreal_tsum termm
+    have Mm : AEMeasurable M P := by
+      refine ⟨fun w => ∑' p : ℤ × ℤ, (termm p).mk _ w,
+        Measurable.ennreal_tsum fun p => (termm p).measurable_mk, ?_⟩
+      filter_upwards [ae_all_iff.2 fun p => (termm p).ae_eq_mk] with w hw
+      exact tsum_congr hw
     have Mint : ∫⁻ w, M w ∂P ≤ ENNReal.ofReal (Cb * S) := by
       rw [hM, lintegral_tsum termm]
       have term : ∀ p : ℤ × ℤ, ∫⁻ w, ENNReal.ofReal (exp (Z p w / Q - pen p)) ∂P
@@ -453,7 +458,8 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     have Gt : ∀ (w : Ω) (t : ℝ), M w ≤ ENNReal.ofReal (exp t) →
         ∀ p, Z p w / Q - pen p ≤ t := by
       intro w t h p
-      have h1 : ENNReal.ofReal (exp (Z p w / Q - pen p)) ≤ M w := ENNReal.le_tsum p
+      have h1 : ENNReal.ofReal (exp (Z p w / Q - pen p)) ≤ M w :=
+        ENNReal.le_tsum (f := fun r => ENNReal.ofReal (exp (Z r w / Q - pen r))) p
       have h2 := h1.trans h
       rw [ENNReal.ofReal_le_ofReal_iff (exp_pos _).le, exp_le_exp] at h2
       exact h2
@@ -467,7 +473,7 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
         (∀ z1 z2 z3 : ℂ, (nearest (ω w) z2).Subsingleton →
           Rate.T E (ω w) z1 z3 ≤ Rate.T E (ω w) z1 z2 + Rate.T E (ω w) z2 z3) ∧
         Connected ⟨E, ω w, n, μ, K⟩ ∧
-        (∀ p : ℤ × ℤ, |(p.2 : ℝ)| * W ≤ 7 / 4 * s → ∀ u v : ℂ,
+        (∀ p : ℤ × ℤ, |(p.2 : ℝ)| * W ≤ 17 / 10 * s → ∀ u v : ℂ,
           dist u (⟨0, p.1 * W⟩ : ℂ) ≤ W → dist v (⟨s, (p.1 + p.2) * W⟩ : ℂ) ≤ W →
             (nearest (ω w) u).Subsingleton → (nearest (ω w) v).Subsingleton →
               dist u v - cst E μ (ω w) u v ≤ Z p w) := by
@@ -625,9 +631,8 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
           rw [e1]
           refine (norm_add_le _ _).trans ?_
           have h2 := norm_sub_le (v - y) (u - x)
-          rw [← dist_eq_norm, ← dist_eq_norm] at h2
+          rw [← dist_eq_norm v y, ← dist_eq_norm u x] at h2
           rw [Complex.norm_real, norm_of_nonneg (by positivity)]
-          rw [← dist_eq_norm, ← dist_eq_norm]
           linarith
         rw [div_le_iff₀ s0]
         rw [hσ] at h1
@@ -679,10 +684,10 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
         (by rw [hσ] at vre; linarith) Complex.zero_re nearl hB
       refine (toRight_le (hval (ω w)) 0 fs fre).trans (ch.2.trans ?_)
       rw [hT]
-      refine add_le_add ?_ le_rfl
       have h1 : dist 0 u + 3 * a + 8 * σ ≤ 5 * a := by
         rw [dist_comm]; rw [hσ] at du0 ⊢; linarith
-      exact (mul_le_mul_of_nonneg_left h1 K0.le).trans_eq (by ring)
+      have h2 := mul_le_mul_of_nonneg_left h1 K0.le
+      linarith [show K * (5 * a) = 5 * K * a by ring]
     -- the lower side: a cheap walk and the windows of its two ends
     have lower : ∀ᵐ w ∂P, w ∉ Bad → ∀ t : ℝ, (∀ p, Z p w / Q - pen p ≤ t) → ∀ (y' : ℂ)
         (l : List ℂ), Walk ⟨E, ω w, n, μ, K⟩ 0 y' l → y'.re = s →
@@ -761,7 +766,7 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
           rw [e]
           exact (abs_add_le _ _).trans (add_le_add (abs_sub _ _) le_rfl)
         linarith
-      have kW : |(k : ℝ)| * W ≤ 7 / 4 * s := by
+      have kW : |(k : ℝ)| * W ≤ 17 / 10 * s := by
         by_contra hfar
         rw [not_le] at hfar
         have h1 : 16 / 10 * s ≤ |(f - z).im| := by linarith
@@ -1005,6 +1010,9 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
           dsimp only
           rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_add (by positivity)
             (by positivity), mul_add, mul_assoc]
+          congr 1
+          rw [hA1]
+          ring
         rw [lintegral_congr e, lintegral_add_right _ measurable_const,
           lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_const, measure_univ, mul_one]
         refine (add_le_add (mul_le_mul le_rfl Yint bot_le bot_le) le_rfl).trans (le_of_eq ?_)
@@ -1644,9 +1652,8 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
           rw [e1]
           refine (norm_add_le _ _).trans ?_
           have h2 := norm_sub_le (v' - f) (u - z)
-          rw [← dist_eq_norm, ← dist_eq_norm] at h2
+          rw [← dist_eq_norm v' f, ← dist_eq_norm u z] at h2
           rw [e2, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
-          rw [← dist_eq_norm, ← dist_eq_norm]
           linarith
         have duv16 : 16 * σ + (3 / 4 * H + 1 / 2) * W ≤ s / 16 := by
           have h1 := mul_le_mul_of_nonneg_right
@@ -1656,9 +1663,9 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
           rw [hσ]
           linarith
         have vu_lo : s - s / 16 ≤ dist v' u := by
-          have h1 := norm_sub_norm_le (1 * (s : ℂ)) (v' - u)
-          rw [norm_sub_rev, one_mul, Complex.norm_real, norm_of_nonneg s0.le,
-            ← dist_eq_norm] at h1
+          have h1 := norm_sub_norm_le (s : ℂ) (v' - u)
+          rw [Complex.norm_real, norm_of_nonneg s0.le,
+            norm_sub_rev (s : ℂ) (v' - u), ← dist_eq_norm v' u] at h1
           rw [one_mul] at duv
           linarith
         have R0vu : R0 ≤ dist v' u := by
