@@ -2,8 +2,8 @@
 
 Read `DESIGN.md` for the route. Tracks and files (keep to your own):
 
-* F (finite-range core, squeeze, process): `FiniteRangeExclusion/Order/`,
-  `FiniteRangeExclusion/Growth/`, `Challenge.lean`.
+* F (finite-range core, squeeze, process): `FiniteRangeExclusion/Growth/`,
+  `Challenge.lean` (and a new `Bridge/`).
 * T (Fredholm series, Airy, TASEP to the KPZ fixed point):
   `FiniteRangeExclusion/Tasep/`.
 * D (Donsker): `FiniteRangeExclusion/Donsker/`.
@@ -18,8 +18,19 @@ Track D's consumers: `EquilibriumLimit`, `ExclusionRandomStartStatement`.
 Note: there is no `Defs.lean` during `[library]` builds (it would clash with
 `Challenge.lean`); import `FiniteRangeExclusion.Challenge`.
 
-Signature fix: `massey_keepsOrder` needs zero row sums `hrow` (false without:
-two ordered states, `Q = diag(0,-1)`).
+## Track F status
+
+The repository's main branch already proves the whole reduction to TASEP
+(strong window move, small perturbations keep order, comparison with no error
+term, analytic continuation): `late_limit_given_growth_limit`. It is ported to
+Lean 4.37 in `Growth/` (namespace `FiniteRangeExclusion.Growth`); the earlier
+`Order/` files duplicated it and are gone. Form of the input it needs:
+`Growth.Window.lineProduct (Finsupp.single 1 1) R P` converges as `R -> oo`
+(products of bounded Lipschitz functions of rescaled centred heights, from
+equilibrium, as limits over rings).
+
+Next: `Bridge/`: rings to `state` (Harris), and that form to
+`EquilibriumLimit`.
 
 ## Track T status (folders `Fredholm/`, `Tasep/`)
 

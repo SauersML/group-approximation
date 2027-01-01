@@ -6,6 +6,8 @@ module
 
 public import FiniteRangeExclusion.Growth.Window.Hop
 public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 /-!

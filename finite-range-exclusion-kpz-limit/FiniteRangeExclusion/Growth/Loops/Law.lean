@@ -81,7 +81,7 @@ theorem law_split (q : ℤ →₀ ℝ) (r : ℕ) (hr : ∀ v, q v ≠ 0 → v.na
   ext v
   rw [Finsupp.add_apply, Finsupp.add_apply, sum_single_pos q r hr, sum_single_neg q r hr,
     Finsupp.single_apply]
-  by_cases h0 : (0 : ℤ) = v
+  by_cases h0 : v = (0 : ℤ)
   · subst h0
     simp
   · rw [if_neg h0]

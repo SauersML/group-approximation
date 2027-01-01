@@ -103,7 +103,7 @@ theorem slice_le (n : ℕ) (a b d : ℝ) (o y : Fin (n + 2))
     have h1 : Real.cosh c ^ j ≤ Real.exp (d * (c ^ 2 + c' ^ 2) / 2) := by
       calc Real.cosh c ^ j ≤ Real.exp (c ^ 2 / 2) ^ j :=
             pow_le_pow_left₀ (Real.cosh_pos c).le (Real.cosh_le_exp_half_sq c) j
-        _ = Real.exp (j * (c ^ 2 / 2)) := (Real.exp_nat_mul _ j).symm
+        _ = Real.exp (j * (c ^ 2 / 2)) := (Real.exp_natCast_mul j _).symm
         _ ≤ Real.exp (d * (c ^ 2 + c' ^ 2) / 2) := by
             refine Real.exp_le_exp.2 ?_
             have h2 : (j : ℝ) * (c ^ 2 / 2) ≤ d * (c ^ 2 / 2) :=
