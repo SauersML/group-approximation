@@ -1,0 +1,15 @@
+{
+  "challenge_module": "QuaternionicCayleyMERigidity.Challenge",
+  "solution_module": "QuaternionicCayleyMERigidity.Solution",
+  "theorem_names": [
+    "QuaternionicCayleyMERigidity.measureEquivalent_quaternionic_lattice",
+    "QuaternionicCayleyMERigidity.measureEquivalent_cayley_lattice",
+    "QuaternionicCayleyMERigidity.isTaut_quaternionic_isomGroup",
+    "QuaternionicCayleyMERigidity.isTaut_cayley_isomGroup"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

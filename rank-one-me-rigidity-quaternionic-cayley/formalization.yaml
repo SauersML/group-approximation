@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Measure equivalence rigidity of lattices in Sp(n,1), n at least 2, and F4(-20), without integrability
+  description: >-
+    Every countable group measure equivalent to a lattice in the isometry group of quaternionic hyperbolic space of dimension
+    at least 2, or of the Cayley hyperbolic plane, is such a lattice up to a finite kernel, and these groups are taut.
+    Nothing is assumed on integrability.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR, math.DG, math.DS]
+  msc2020: [22E40, 37A20, 53C24, 53C35, 22D55]
+
+sources:
+  - title: "Lattices in Sp(n,1), n at least 2, and in F4(-20) are measure equivalence rigid"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean code and the prose, under the direction of Sauers
+    note: >-
+      SauersML/group-approximation, research/quaternionic-lattices-are-measure-equivalence-rigid-proof.md.
+  - title: "Integrable measure equivalence and rigidity of hyperbolic lattices"
+    authors: ["Uri Bader", "Alex Furman", "Roman Sauer"]
+    year: "2013"
+    type: paper
+    id: "https://arxiv.org/abs/1006.5193"
+    relationship: background
+    note: >-
+      The question, the notion of a taut group and the reduction from all groups to couplings of one lattice.
+
+related_formalizations:
+  - id: https://github.com/SauersML/group-approximation
+    title: The package hyperbolic-lattice-couplings on the branch palomar-packages
+    relationship: adapts
+    note: >-
+      Library files copied from that package, namespace renamed; four further files ported from the main branch. Four files are ported from the main branch of the same repository.
+
+status:
+  scope: >-
+    The four statements of Challenge.lean are proved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: QuaternionicCayleyMERigidity.measureEquivalent_quaternionic_lattice
+      file: QuaternionicCayleyMERigidity/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: QuaternionicCayleyMERigidity.measureEquivalent_cayley_lattice
+      file: QuaternionicCayleyMERigidity/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: QuaternionicCayleyMERigidity.isTaut_quaternionic_isomGroup
+      file: QuaternionicCayleyMERigidity/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: QuaternionicCayleyMERigidity.isTaut_cayley_isomGroup
+      file: QuaternionicCayleyMERigidity/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by Sauers; Lean compiled on GitHub Actions
+  notes: >-
+    The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The groups are all isometries of the unit ball of H^n, and of the unit ball of O^2 with the distance formula of Mostow. Lattices are discrete subgroups for which a set
+    of finite Haar measure meets every coset. Measure equivalence uses standard Borel couplings.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No human expert has reviewed this work.
+
+alignment:
+  namespace: QuaternionicCayleyMERigidity
+  statements:
+    - source: "arXiv:1006.5193v2, pages 2 and 10, rigidity without integrability"
+      lean: QuaternionicCayleyMERigidity.measureEquivalent_quaternionic_lattice
+      module: QuaternionicCayleyMERigidity.Challenge
+      status: "proved"
+    - source: "arXiv:1006.5193v2, pages 2 and 10, rigidity without integrability"
+      lean: QuaternionicCayleyMERigidity.measureEquivalent_cayley_lattice
+      module: QuaternionicCayleyMERigidity.Challenge
+      status: "proved"
+    - source: "arXiv:1006.5193v2, pages 2 and 10, rigidity without integrability"
+      lean: QuaternionicCayleyMERigidity.isTaut_quaternionic_isomGroup
+      module: QuaternionicCayleyMERigidity.Challenge
+      status: "proved"
+    - source: "arXiv:1006.5193v2, pages 2 and 10, rigidity without integrability"
+      lean: QuaternionicCayleyMERigidity.isTaut_cayley_isomGroup
+      module: QuaternionicCayleyMERigidity.Challenge
+      status: "proved"
+
+acknowledgements: >-
+  R. J. Zimmer (the question); U. Bader, A. Furman and R. Sauer (tautness and the reduction); G. Besson, G. Courtois and
+  S. Gallot (natural maps); A. Savini (natural maps for couplings); A. Borel, B. Kostant, D. Kazhdan (lattices, property (T)). Built on Lean 4 and Mathlib.
