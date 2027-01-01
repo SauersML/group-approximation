@@ -122,7 +122,7 @@ theorem tsum_pi_prod : ∀ {n : ℕ} (h : Fin n → ℕ → ℝ), (∀ i, Summab
     have h1 : Summable fun z => ‖h 0 z‖ := by simpa only [Real.norm_eq_abs] using hs 0
     have h2 : Summable fun x : Fin n → ℕ => ‖∏ i, h i.succ (x i)‖ := by
       simp only [Real.norm_eq_abs, Finset.abs_prod]
-      exact summable_pi_prod _ (fun _ _ => abs_nonneg _) fun i => hs i.succ
+      exact summable_pi_prod (fun i z => |h i.succ z|) (fun _ _ => abs_nonneg _) fun i => hs i.succ
     rw [tsum_mul_tsum_of_summable_norm h1 h2]
     refine tsum_congr fun p => ?_
     change h 0 p.1 * ∏ i : Fin n, h i.succ (p.2 i)
