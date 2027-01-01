@@ -6,6 +6,7 @@ module
 
 public import Mathlib
 public import ColdIsingBox.Stepped.Confine
+public import ColdIsingBox.Stepped.Extract
 public import ColdIsingBox.Stepped.Drift
 
 /-!
@@ -117,6 +118,13 @@ theorem sm_tail {B : Block r N₀ s} (h : B.Normal) {q : Piece 2} (hq : q ∈ ba
       · exact Or.inl (tm_add_dir_zero x)
       · exact Or.inr (tm_add_dir_one x)
     rw [base]
+    have pt : (ptime s (.face x i) = tm s x ∧ tm s (x + dir i) = tm s x + 1) ∨
+        (ptime s (.face x i) = tm s x - 1 ∧ tm s (x + dir i) = tm s x - 1) := by
+      fin_cases i
+      · refine Or.inl ⟨?_, tm_add_dir_zero x⟩
+        change tm s x - 0 = tm s x
+        omega
+      · exact Or.inr ⟨rfl, tm_add_dir_one x⟩
     rcases out with c | c
     · refine Or.inl ⟨c, ?_⟩
       rcases flat_tail h x (Or.inl (by omega)) with ⟨_, e⟩ | ⟨c', _⟩
