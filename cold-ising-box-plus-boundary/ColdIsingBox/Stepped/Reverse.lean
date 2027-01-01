@@ -25,7 +25,7 @@ namespace ColdIsing.Stepped
 
 open Finset LinkedSets
 open Contours (Site Bond bd ind bdry mem_bdry near contours mem_contours square mem_square
-  mem_near Touch contourWeight touching mem_touching)
+  mem_near Touch touching mem_touching)
 open ColdIsing.GroupGas
 open ColdIsing.Compare
 open TrueLaw
