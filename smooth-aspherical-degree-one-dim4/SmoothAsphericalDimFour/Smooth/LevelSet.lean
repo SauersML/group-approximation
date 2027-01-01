@@ -80,8 +80,8 @@ theorem exists_sliceChart {f : X → F} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F
   have hD : HasFDerivAt Ψ (f' : E →L[ℝ] EuclideanSpace ℝ (Fin d) × F) a := by
     rw [hf']
     have h1 : HasFDerivAt (fun x => Q (x - a)) Q a := by
-      have h := Q.hasFDerivAt.comp a ((hasFDerivAt_id a).sub_const a)
-      simpa using h
+      exact (Q.hasFDerivAt.comp a ((hasFDerivAt_id a).sub_const a)).congr_fderiv
+        (ContinuousLinearMap.comp_id Q)
     exact h1.prodMk (hgat.differentiableAt (by simp)).hasFDerivAt
   have hstrict : HasStrictFDerivAt Ψ (f' : E →L[ℝ] EuclideanSpace ℝ (Fin d) × F) a :=
     hΨa.hasStrictFDerivAt' hD (by simp)

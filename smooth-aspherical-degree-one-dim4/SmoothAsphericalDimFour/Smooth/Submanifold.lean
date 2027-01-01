@@ -98,7 +98,9 @@ def chart (s : SliceChart E F S d) (z₀ : S) :
 theorem chart_symm_val (s : SliceChart E F S d) (z₀ : S) {y : EuclideanSpace ℝ (Fin d)}
     (h : y ∈ (s.chart z₀).target) : ((s.chart z₀).symm y : X) = s.e.symm (y, 0) := by
   have h' : (y, (0 : F)) ∈ s.e.target := h
-  change (dite _ _ _ : S).1 = _
+  classical
+  change (dite ((y, (0 : F)) ∈ s.e.target)
+    (fun h => (⟨s.e.symm (y, 0), s.symm_mem h⟩ : S)) (fun _ => z₀)).1 = _
   rw [dif_pos h']
 
 variable (c : ∀ z : S, SliceChart E F S d) (hc : ∀ z : S, (z : X) ∈ (c z).e.source)
