@@ -31,6 +31,16 @@ the entropy rate is `H(X_1) - H(X_1 | tail)`, and the walk is Liouville exactly 
 tail. So "Liouville means orthogonal to the tail" is their theorem in other words. It needs no Hilbert space, and the
 theorem above says that no global Hilbert space can add anything to it.
 
+**Cheap copies and entropy.** A guess went further: for self-similar groups, `h(mu) > 0` exactly when some copying
+map, inner or not, makes `N` copies for fewer than `sqrt(N)` letters. Take `A` finitely generated, not abelian, with
+finite abelianization.
+
+* One direction holds, for all such `A`: if `p_A(N) < sqrt(N)` for one `N`, then `A` is not amenable
+  (`proper-actions-make-every-copying-expensive`), so `h(mu) > 0` for every symmetric generating `mu` of finite entropy.
+* The converse is false. The Bellaterra automaton group is self-similar and is the free product `Z/2 * Z/2 * Z/2`
+  (Muntyan; see Savchuk and Vorobets, arXiv:0806.4801). Simple random walk on it has `h > 0`. It has the Haagerup
+  property, so `p_A(N) >= sqrt(N)` for every `N`, for arbitrary injective copies.
+
 **What was known.** That the interaction information of the exclusive-or is `-1` bit is textbook (McGill 1954;
 Yeung's signed measure). The statement above is a short form of it. We make no claim of novelty.
 
