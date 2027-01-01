@@ -136,7 +136,7 @@ lemma near_vertex {u : ℂ} (hfin : (V ∩ closedBall u 1).Finite) (hu : u ∈ V
     · exact (strict v hv hne).le
 
 /-- A route between two vertices which is longer than every nearby cost of the dense places. -/
-lemma le_of_pos {μ A L δ M : ℝ} {c u v : ℂ} {ℓ : ℝ} (hμ : 0 ≤ μ) (hA : 0 < A) (hδ : 0 < δ)
+lemma le_of_pos {μ A L δ : ℝ} {c u v : ℂ} {ℓ : ℝ} (hμ : 0 ≤ μ) (hA : 0 < A) (hδ : 0 < δ)
     (hL : 0 < L) (hfu : (V ∩ closedBall u 1).Finite) (hfv : (V ∩ closedBall v 1).Finite)
     (hu : u ∈ V) (hv : v ∈ V) (hur : |(u - c).re| ≤ A) (hui : |(u - c).im| ≤ δ * √(L * A))
     (hvr : |(v - c).re - L| ≤ A) (hvi : |(v - c).im| ≤ δ * √(L * A))
