@@ -6,6 +6,7 @@ module
 
 public import ProximityRoutesKPZ.Ch2.FreeDirs
 public import ProximityRoutesKPZ.Ch2.Below
+public import ProximityRoutesKPZ.CutFence
 
 /-!
 # Chapter 2, Lemma 6.1: fast crossings of a rectangle
@@ -199,7 +200,8 @@ theorem exists_fast (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
   obtain ⟨hsL0, hs6, hsR, hsμ, hsU, hsO, hsA⟩ := hs1 s ((le_max_left _ _).trans hL)
   have s0 : 0 < s := by linarith
   have s11 : 1 ≤ s := by linarith
-  have hLn1 : 1 ≤ L := by exact_mod_cast s11
+  have hLn1 : 1 ≤ L := by
+    exact_mod_cast (show (1 : ℝ) ≤ (L : ℝ) from s11)
   set A : ℝ := Rq q α s with hA
   have hS : Setting E μ P ω α s A := setting_Rq s11
   have hA0 : 0 < A := (rpow_pos_of_pos s0 _).trans_le hS.rpow_le
@@ -548,7 +550,7 @@ theorem exists_fast (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     have hα1 : dist (vp (α' + 1)) u ≤ 2 * R0 + 8 * σ := by
       have h1 := hedge α' (by omega)
       have := dist_triangle (vp (α' + 1)) (vp α') u
-      rw [dist_comm (vp (α' + 1))] at this
+      rw [dist_comm (vp (α' + 1)) (vp α')] at this
       linarith
     have hα1β : α' + 1 < β := by
       rcases lt_or_eq_of_le (Nat.succ_le_of_lt αβ) with h | h
@@ -570,7 +572,7 @@ theorem exists_fast (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
     have short : pathLength l' ≤ pathLength l := by
       have h1 := pathLength_suffix_le ((l.take (j + 1)).take i) l'
       rw [List.take_append_drop] at h1
-      exact h1.trans (pathLength_take_le l (j + 1))
+      exact h1.trans (Cut.pathLength_take_le l (j + 1))
     have inside : ∀ z ∈ l', z ∈ l ∧ 2 * R0 < dist z u ∧ 2 * R0 < dist z v := by
       intro z hz
       obtain ⟨k, hk, e1⟩ := List.mem_iff_getElem.1 hz
@@ -665,7 +667,7 @@ theorem exists_fast (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
         intro w' hw'
         refine mem_rect z hz w' ?_
         have := dist_triangle w' (xc (cellAt x t)) z
-        rw [dist_comm _ z] at this
+        rw [dist_comm (xc (cellAt x t)) z] at this
         linarith [mem_ball.1 hw']
       rw [← inter_eq_right.2 ballsub, ← inter_assoc, ← inter_assoc, hV']
     · exact (div_le_div_of_nonneg_right short hμ0.le).trans hcost
