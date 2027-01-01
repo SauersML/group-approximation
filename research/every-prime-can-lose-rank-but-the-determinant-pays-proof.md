@@ -85,7 +85,8 @@ For a chain complex, `b_n = (number of n-cells) - rk(d_n) - rk(d_(n+1))` in each
 
 ## 2b. Theorem 2b
 
-We may take `G` finitely generated. For every field `F` the rank of `B` over `F G` is `lim rank_F(B[T])/|T|` along a
+We may take `G` finitely generated, by a subgroup that contains the support of `A` and representatives of all cosets
+of `E`, so the index stays `M`. For every field `F` the rank of `B` over `F G` is `lim rank_F(B[T])/|T|` along a
 Følner sequence `T`, where `B[T]` is the finite matrix with both rows and columns cut down to `T` (Linnell, Lück and
 Sauer, arXiv:1003.0434, Theorem 2.2). Cutting down does not increase row norms, so (1) holds for `G`. Restricting to
 `E`, which has index `M`, multiplies the number of rows and columns by `M` and gives `rk_E = M rk_G` in every

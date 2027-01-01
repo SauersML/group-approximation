@@ -2,7 +2,7 @@
 rg: 2
 id: cheap-self-copying-says-nothing-about-quotients
 kind: claim
-title: "Cheap self-copying does not give property (T): a finitely generated simple sofic group copies itself 2^k times for O(k) letters and has an unbounded action on a Hilbert space, and every group with finite abelianization is a retract of such a copier"
+title: "Cheap self-copying does not give property (T): a finitely generated simple sofic group copies itself 2^k times for O(k) letters and has an unbounded action on a Hilbert space, and every finitely generated group with finite abelianization is a retract of such a copier"
 distinct_from:
   one-inequality-behind-both-copying-borders: "That gives almost fixed points for actions of the group that contains the conjugators. This shows that nothing more follows for the copied group."
   proper-actions-make-every-copying-expensive: "That excludes proper actions. This shows that cheap copies leave quotients completely free."

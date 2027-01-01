@@ -49,7 +49,7 @@ where `b_n` are the `L^2`-Betti numbers in that characteristic and `d_n` are the
 the set is bounded explicitly. The bound is attained: for `G` trivial and `A = (p)` one has `H(A) = p`.
 
 **Theorem 2b (virtually torsion-free amenable groups).** Let `G` have a subgroup `E` of finite index `M` that is
-torsion-free elementary amenable, for example `G` virtually polycyclic. Then again
+torsion-free elementary amenable, for example `G` virtually polycyclic. Let `rk_p` be the rank along Følner sets. Then again
 `product over p of p^(rk(A) - rk_p(A)) <= H(A)`, the ranks lie in `(1/M) Z`, and so **every prime with
 `rk_p(A) != rk(A)` is at most `H(A)^M`**.
 
@@ -62,7 +62,7 @@ torsion-free elementary amenable, for example `G` virtually polycyclic. Then aga
 zero divisor in `F_p[G]`**, so `rk_p(A) < 1` for every `p`.
 
 `G` is amenable and residually finite. So for such groups "equal ranks for all but finitely many primes" is false, even
-for an element that is invertible over `C`. The lamplighter group has no torsion-free subgroup of finite index. Theorem 1 is what remains true: the losses are positive at every prime, but
+for an element that is invertible in `l^1(G)`. The lamplighter group has no torsion-free subgroup of finite index. Theorem 1 is what remains true: the losses are positive at every prime, but
 `sum_p (1 - rk_p(A)) log p <= log H(A) = log sqrt(40)`.
 
 **Why.** Theorem 1: on a finite approximation the product of the invariant factors is the greatest common divisor of the
@@ -71,11 +71,13 @@ of the rows. Theorem 3: inside `F_p[G]`
 there are idempotents that cut out a segment of length `n` of the lamps. On that segment `A` is a tridiagonal matrix
 with determinant `2^n F_(2n+2)`, a Fibonacci number. Every prime divides some Fibonacci number.
 
-**What this says about the product formula.** The formula with equality, `sum_p (rank losses) log p = log Delta(A)`, is
-false: for `A = t - 2` over `Z` there is no loss at any prime, but `Delta = 2`. The exact finite identity has two more
-terms, which are nonnegative: `log det'(A_i) = sum_(p,k) (number of invariant factors divisible by p^k) log p +
-h(row space of A_i) + h(column space of A_i)`, where `h(W)` is the log covolume of the lattice `W cap Z^n`. This is
-classical. The defect in the product formula is the height of the kernel and of the image.
+**What this says about the product formula.** The formula with equality, `sum_(p,k) d_(p,k) log p = log Delta(A)`, is
+false: for `A = t - 2` over `Z` every `d_(p,k)` is 0, but `Delta = 2`. On the quotient `Z/n` the cokernel is
+`Z/(2^n - 1)`: the torsion is there, at ever larger primes. So two things separate the two sides. In the limit, torsion
+can escape to large `p^k`, because the limit of a sum is not the sum of the limits. And already on one finite model
+there are heights: `log det'(A_i) = sum_(p,k) (number of invariant factors divisible by p^k) log p + h(row space of
+A_i) + h(column space of A_i)`, where `h(W)` is the log covolume of the lattice `W cap Z^n`. This identity is
+classical.
 
 **What was known.** For amenable `G`, and for sofic approximations, the determinant bounds the growth of torsion
 (Lück, and Elek-Szabo). For one space and one prime it is standard that `log |torsion| / log p` bounds the difference
@@ -88,6 +90,7 @@ segments is the method of Grigorchuk, Linnell, Schick and Zuk, and of Dicks and 
 **Status.** Written proofs by one AI agent. No person has checked them. Not in Lean. Theorem 2 uses results of
 Avramidi-Lück and of Linnell-Lück-Sauer.
 
-**Open.** Is `rk_p` independent of the sofic approximation? Is `sum_(p,k) d_(p,k) log p = log Delta(A)` for square
-matrices with `rk = n` (Lück's torsion growth conjecture)? Do torsion-free groups satisfy `rk_p = rk` for `p > H(A)`
-in general?
+**Open.** Is `rk_p` independent of the sofic approximation? For square matrices with `rk = n`, does
+`sum_(p,k) #{invariant factors of A_i divisible by p^k} log p / |V_i|`, with the sum taken before the limit, tend to
+`log Delta(A)` (Lück's approximation problem for the determinant and torsion)? Do torsion-free groups satisfy
+`rk_p = rk` for `p > H(A)` in general?
