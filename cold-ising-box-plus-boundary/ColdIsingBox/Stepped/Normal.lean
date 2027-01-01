@@ -125,30 +125,41 @@ theorem sm_tail {B : Block r N₀ s} (h : B.Normal) {q : Piece 2} (hq : q ∈ ba
         change tm s x - 0 = tm s x
         omega
       · exact Or.inr ⟨rfl, tm_add_dir_one x⟩
+    have fin : ∀ u v : ℤ, flat (if u + tm s x < sm x then 0 else 1) ≠
+        flat (if v + tm s (x + dir i) < sm (x + dir i) then 0 else 1) →
+          (u + tm s x < sm x ∧ ¬v + tm s (x + dir i) < sm (x + dir i)) ∨
+            (¬u + tm s x < sm x ∧ v + tm s (x + dir i) < sm (x + dir i)) := by
+      intro u v q
+      by_cases h1 : u + tm s x < sm x <;> by_cases h2 : v + tm s (x + dir i) < sm (x + dir i)
+      · exact absurd (by rw [if_pos h1, if_pos h2]) q
+      · exact Or.inl ⟨h1, h2⟩
+      · exact Or.inr ⟨h1, h2⟩
+      · exact absurd (by rw [if_neg h1, if_neg h2]) q
     rcases out with c | c
     · refine Or.inl ⟨c, ?_⟩
-      rcases flat_tail h x (Or.inl (by omega)) with ⟨_, e⟩ | ⟨c', _⟩
-      swap
-      · omega
-      rcases flat_tail h (x + dir i) (Or.inl (by omega)) with ⟨_, e'⟩ | ⟨c', _⟩
-      swap
-      · omega
-      rw [e, e'] at ne
-      have := fun q : (if B.u + tm s x < sm x then (0 : ℤ) else 1) =
-        (if B.u + tm s (x + dir i) < sm (x + dir i) then 0 else 1) ↦ ne (congrArg flat q)
+      have left : ∀ z : Cell 2, tm s z ≤ 0 →
+          B.b z = flat (if B.u + tm s z < sm z then 0 else 1) := by
+        intro z hz
+        rw [h.left z hz]
+        change flat (if lineP 0 B.u (tm s z) < sm z then 0 else 1) = _
+        unfold lineP
+        rw [sub_zero]
+      rw [left x (by omega), left (x + dir i) (by omega)] at ne
+      have := fin _ _ ne
       rw [abs_le]
-      split_ifs at this <;> omega
+      omega
     · refine Or.inr ⟨c, ?_⟩
-      rcases flat_tail h x (Or.inr (by omega)) with ⟨c', _⟩ | ⟨_, e⟩
-      · have z : tm s x = 0 := by omega
-        have nz : (B.n : ℤ) = 0 := by omega
+      have right : ∀ z : Cell 2, (B.n : ℤ) ≤ tm s z →
+          B.b z = flat (if B.v - B.n + tm s z < sm z then 0 else 1) := by
+        intro z hz
+        rw [h.right z hz]
+        change flat (if lineP B.n B.v (tm s z) < sm z then 0 else 1) = _
+        unfold lineP
+        refine congrArg flat (if_congr ?_ rfl rfl)
         omega
-      rcases flat_tail h (x + dir i) (Or.inr (by omega)) with ⟨c', _⟩ | ⟨_, e'⟩
-      · omega
-      rw [e, e'] at ne
-      have := fun q : (if B.v + (tm s x - B.n) < sm x then (0 : ℤ) else 1) =
-        (if B.v + (tm s (x + dir i) - B.n) < sm (x + dir i) then 0 else 1) ↦ ne (congrArg flat q)
+      rw [right x (by omega), right (x + dir i) (by omega)] at ne
+      have := fin _ _ ne
       rw [abs_le]
-      split_ifs at this <;> omega
+      omega
 
 end ColdIsing.Stepped
