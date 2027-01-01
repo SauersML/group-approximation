@@ -204,7 +204,7 @@ theorem joined (hfin : (V ∩ closedBall x ρ).Finite) (hD : 0 < D) (hρ : (2 * 
         linarith
       have hne : (C (q n)).Nonempty := by
         obtain ⟨⟨u, v⟩, hqn⟩ : ∃ p, q n = p := ⟨_, rfl⟩
-        rw [hqn] at hbad hnear
+        rw [hqn] at hbad hnear ⊢
         obtain ⟨hu, hv, hl, hnj⟩ := hbad
         change u ∈ V at hu
         change v ∈ V at hv
