@@ -239,7 +239,8 @@ lemma integral_mul_resid (hQ : IsPoissonProcess Q fun V : Law.Config => V.1)
   have l : ∫ a, T a * resid Q U G a ∂Q = ∫ a, T a * χ a ∂Q - ∫ a, T a * share Q U G a ∂Q := by
     rw [← integral_sub i1 i2]
     refine integral_congr_ae (ae_of_all _ fun a => ?_)
-    rw [resid, mul_sub]
+    unfold resid
+    exact mul_sub _ _ _
   have l1 : ∫ a, T a * χ a ∂Q = ∫ p, T (swap U p) * χ (swap U p) ∂(Q.prod Q) := by
     rw [integral_split hQ hU i1, integral_prod_symm _ j1]
   have l2 : ∫ a, T a * share Q U G a ∂Q = ∫ p, T p.2 * χ (swap U p) ∂(Q.prod Q) := by

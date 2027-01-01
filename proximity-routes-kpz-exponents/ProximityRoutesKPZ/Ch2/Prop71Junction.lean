@@ -99,14 +99,15 @@ lemma wchain_of_chain (z : ℕ → ℂ) (hinj : ∀ i ≤ 2 * m + 1, ∀ j ≤ 2
   set a : Fin m → ℂ := fun i => if z (idx i + 1) ∈ H then z (idx i + 1) else z (idx i) with ha
   -- the step which ends at `y (i + 1)`
   have key : ∀ i : Fin m, ∃ k, k < 2 * m + 1 ∧ a i = z k ∧ y i.succ = z (k + 1) ∧
-      idx i ≤ k ∧ k < idx (i + 1) := by
+      idx i ≤ k ∧ k < idx (i.val + 1) := by
     intro i
-    have h1 : idx (i + 1) ≤ 2 * m + 1 := (bound _).trans (by have := i.2; omega)
-    have e : y i.succ = z (idx (i + 1)) := by simp [hy]
+    have h1 : idx (i.val + 1) ≤ 2 * m + 1 :=
+      (bound (i.val + 1)).trans (by have := i.2; omega)
+    have e : y i.succ = z (idx (i.val + 1)) := by simp [hy]
     by_cases h : z (idx i + 1) ∈ H
-    · have e2 : idx (i + 1) = idx i + 2 := by rw [idxs, if_pos h]
+    · have e2 : idx (i.val + 1) = idx i + 2 := by rw [idxs, if_pos h]
       refine ⟨idx i + 1, by omega, by simp [ha, h], by rw [e, e2], by omega, by omega⟩
-    · have e2 : idx (i + 1) = idx i + 1 := by rw [idxs, if_neg h]
+    · have e2 : idx (i.val + 1) = idx i + 1 := by rw [idxs, if_neg h]
       refine ⟨idx i, by omega, by simp [ha, h], by rw [e, e2], le_rfl, by omega⟩
   have aH : ∀ i : Fin m, a i ∈ H → z (idx i + 1) ∈ H ∧ a i = z (idx i + 1) := by
     intro i hi
@@ -124,7 +125,7 @@ lemma wchain_of_chain (z : ℕ → ℂ) (hinj : ∀ i ≤ 2 * m + 1, ∀ j ≤ 2
       have e : a i = z (idx i + 1) := by simp [ha, h]
       rw [e]
       have := lt i
-      exact hstep _ (by omega)
+      exact hstep (idx i) (by omega)
     · exact Or.inl (by simp [ha, hy, h])
   · obtain ⟨_, ei⟩ := aH i hi
     have hj : a j ∈ H := h ▸ hi
@@ -139,7 +140,7 @@ lemma wchain_of_chain (z : ℕ → ℂ) (hinj : ∀ i ≤ 2 * m + 1, ∀ j ≤ 2
     change dist (a j) (y j.succ) < dist (a i) (y i.succ)
     rw [e1, e2, f1, f2]
     refine hanti k l ?_ hl
-    have : idx (i + 1) ≤ idx j := mono.monotone (Nat.succ_le_of_lt hij)
+    have : idx (i.val + 1) ≤ idx j := mono.monotone (Nat.succ_le_of_lt hij)
     omega
 
 /-- **The junction lemma.** -/
@@ -202,7 +203,7 @@ theorem joined (hfin : (V ∩ closedBall x ρ).Finite) (hD : 0 < D) (hρ : (2 * 
         have : (n : ℝ) ≤ N := by exact_mod_cast (show n ≤ N by omega)
         linarith
       have hne : (C (q n)).Nonempty := by
-        obtain ⟨u, v⟩ := hqn : q n
+        obtain ⟨⟨u, v⟩, hqn⟩ : ∃ p, q n = p := ⟨_, rfl⟩
         rw [hqn] at hbad hnear
         obtain ⟨hu, hv, hl, hnj⟩ := hbad
         change u ∈ V at hu
