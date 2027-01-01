@@ -52,11 +52,21 @@ theorem nR_mirror (B : Block r N₀ s) (R : Finset (Cell 2)) :
     nR rm N₀ B.mirror.b (R.image mirrorCell) = nR rm N₀ B.b R :=
   nR_map mir rm N₀ B.b R
 
+/-- A path with the ends of the block and tails of slope `e`. -/
+def canonPath (u v e : ℤ) (n : ℕ) : ℤ → ℤ := fun t ↦
+  if t ≤ 0 then u + e * t else if (n : ℤ) ≤ t then v + e * (t - n) else u + t % 2
+
+/-- The slope of the first step. -/
+noncomputable def Block.e (B : Block r N₀ s) : ℤ := if AtTime s B.b 1 (B.u + 1) then 1 else -1
+
+/-- The path used for the environment of a block.  It depends on the field and the ends only. -/
+noncomputable def Block.canon (B : Block r N₀ s) : ℤ → ℤ := canonPath B.u B.v B.e B.n
+
 /-- **`Θ♭` of a block.** -/
 noncomputable def Block.thFlat (B : Block r N₀ s) (Q₀ : Finset (Contours.Site 2)) (H L M : ℕ)
     (β : ℝ) (R : Finset (Cell 2)) : ℝ :=
-  (thRaw Q₀ H L M β s B.σ B.b R +
-    thRaw Q₀ H L M β s B.mirror.σ B.mirror.b (R.image mirrorCell)) / 2
+  (thRaw Q₀ H L M β s B.canon B.b R +
+    thRaw Q₀ H L M β s B.mirror.canon B.mirror.b (R.image mirrorCell)) / 2
 
 theorem Block.thFlat_mirror (B : Block r N₀ s) (R : Finset (Cell 2)) :
     B.mirror.thFlat Q₀ H L M β (R.image mirrorCell) = B.thFlat Q₀ H L M β R := by
@@ -79,12 +89,12 @@ theorem Block.xR_mirror (B : Block r N₀ s) (R : Finset (Cell 2)) :
 /-- **L4** for `Θ♭` of a block. -/
 theorem abs_thFlat_le (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ β ≥ β₀,
     ∀ (Q₀ : Finset (Contours.Site 2)) (H L M r rm N₀ : ℕ) (s : ℤ) (B : Block r N₀ s),
-      Nat.sqrt N₀ + 1 ≤ rm → ∀ R : Finset (Cell 2),
+      Good s B.canon B.b → Good s B.mirror.canon B.mirror.b → Nat.sqrt N₀ + 1 ≤ rm → ∀ R : Finset (Cell 2),
         |B.thFlat Q₀ H L M β R| ≤ B.xR rm c R := by
   obtain ⟨β₀, h⟩ := abs_thRaw_le hc
-  refine ⟨β₀, fun β hβ Q₀ H L M r rm N₀ s B hr R ↦ ?_⟩
-  have a := h β hβ Q₀ H L M s B.σ B.b B.good rm N₀ hr R
-  have b := h β hβ Q₀ H L M s B.mirror.σ B.mirror.b B.mirror.good rm N₀ hr (R.image mirrorCell)
+  refine ⟨β₀, fun β hβ Q₀ H L M r rm N₀ s B g g' hr R ↦ ?_⟩
+  have a := h β hβ Q₀ H L M s B.canon B.b g rm N₀ hr R
+  have b := h β hβ Q₀ H L M s B.mirror.canon B.mirror.b g' rm N₀ hr (R.image mirrorCell)
   rw [nR_mirror, card_mirrorSet] at b
   unfold Block.thFlat Block.xR
   rw [abs_div, abs_two, div_le_iff₀ two_pos]
