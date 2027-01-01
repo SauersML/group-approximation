@@ -359,7 +359,8 @@ theorem exists_tube_slack (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwork
       · exact (hbox i j h).mono fun a ha _ => ha
       · exact ae_of_all _ fun a h' => (h h').elim
     filter_upwards [allbox, b1, b2, b3, hNn, hω.ae_nearest, Rate.ae_nearest_unique hω v0,
-      Rate.ae_nearest_unique hω w0, Rate.ae_triangle_sub hω hE] with a hb c1 c2 c3 hn hne nv nw tri
+      Rate.ae_nearest_unique hω w0, Rate.ae_triangle_sub hω hE,
+      hω.ae_exists_shortest hE] with a hb c1 c2 c3 hn hne nv nw tri shr
     rintro ⟨z, z', hz, hz', nz, nz', y, hyV, hlT, hfar⟩
     by_cases h1 : a ∈ Bad1
     · exact Or.inl (Or.inl h1)
@@ -421,9 +422,22 @@ theorem exists_tube_slack (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwork
       rw [div_le_iff₀ hμ0] at h5
       linarith
     have hyx : dist y x ≤ R * σ := by
+      have hy1 : nearest (ω a) y = {y} := nearest_self hyV
+      have sh := shr ∅ finite_empty (nearest (ω a) z) (nearest (ω a) y) (hne z).2
+        (fun v hv => Or.inl hv.1) (fun v hv => Or.inl hv.1) (hne z).1 (hne y).1
+      rw [union_empty] at sh
+      obtain ⟨l, hl, hlen⟩ := sh
       obtain ⟨u, hu, hhead⟩ := hl.head
+      obtain ⟨y', hy', hlast⟩ := hl.last
+      rw [hy1, mem_singleton_iff] at hy'
+      rw [hy'] at hlast
+      have h3' : pathLength l ≤ Rate.T E (ω a) z z' + μ * Q := by
+        have h := Rate.T_nonneg (E := E) (V := ω a) y z'
+        have e : pathLength l = Rate.T E (ω a) z y := hlen
+        linarith
+      have h3'' : μ * Q ≤ μ * σ := mul_le_mul_of_nonneg_left (by linarith) hμ0.le
       obtain ⟨u0, hu0⟩ := (hne x).1
-      have h3 := dist_le_pathLength_of_mem l u y hhead hyl
+      have h3 := dist_le_pathLength_of_mem l u y hhead (List.mem_of_getLast? hlast)
       have h4 := dist_triangle y u x
       rw [dist_comm y u] at h4
       have h5 := hn u0 hu0
@@ -500,7 +514,7 @@ theorem exists_tube_slack (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwork
     rw [not_or, not_or, not_or, not_or, not_le, not_le, not_le, not_le, not_le] at hcon
     obtain ⟨k1, k2, k3, k4, k5⟩ := hcon
     have ny : (nearest (ω a) y).Subsingleton := by
-      rw [nearest_self (hl.mem y hyl)]
+      rw [nearest_self hyV]
       exact subsingleton_singleton
     have hyy : y = x + f * ⟨i * len j + (t - i * len j), j * W + (h - j * W)⟩ := by
       rw [add_sub_cancel, add_sub_cancel]

@@ -189,17 +189,27 @@ All green on CI (run 53063322638, commit 67b43d8778), no `sorry`.
 Tips: `π` is `Real.pi` under `open Real`. Keep large `set` numbers (`m + 600`) behind
 `clear_value`. A CI round takes 20 to 45 minutes.
 
+### Added 12-31, ninth session (`Ch2/`): §§5-6 (check CI; new files were pushed unbuilt)
+
+* `PlanarWalk.lean`, `Scales.lean`, `Lemma51.lean` `exists_directions`: **Lemma 5.1** for the cut map.
+* `CrossTools.lean`, `Cross.lean`, `Cor52.lean` `exists_mean_cross`: **Corollary 5.2**.
+* `UniformLow.lean`, `BelowTools.lean`, `Below.lean` `exists_below`: the lower deviation of
+  **Lemma 3.2**, `P(cost_L <= L - c R(L)) >= p` at large records. Not proved before (only the
+  variance); §6 and chapters 3, 4 need it.
+* `FreeDirs.lean` `exists_free_dirs`: Lemma 5.1 for shortest free routes (`Shortest`).
+* `Crossing.lean` `exists_fast`: **Lemma 6.1**, in every place and direction (`Fast`, `rect`).
+* `TubeSlack.lean` `exists_tube_slack`: Lemma 2.2 with excess `mu Q`, through one vertex.
+* `FaceWalk.lean` (`walk_vertices`, `face_walk`, `walk_core`), `FaceMoment.lean`
+  (`exists_face_moment`), `Flat.lean` `exists_flat`: **Lemma 6.2** (fourth moment, often below at
+  records, walks within one of the cheapest stay in `|x2| <= H W` up to `C exp(-c H^2) + o(1)`).
+
 ### Next
 
 Done already: **Corollary 7.2** is `many_records` (`Ch2/Records.lean`), taking the bound of
 Proposition 7.1 and the growth of Proposition 3.3 as arguments. `Ch2/Directions.lean` has the plane
 geometry of Lemma 5.1 (stable directions, direction of the end, the cone of item 2).
 
-Open: the rest of Lemma 5.1 (apply `exists_shape`, `exists_shape_cut` at dyadic radii to the walks
-of `M_n`), Corollary 5.2, Lemmas 6.1, 6.2, and Proposition 7.1. Proposition 7.1 does not need
-§§5-6: Lemma 4.2 item 1, Proposition 3.3, `exists_tube`, and the linear bound for a sample with a
-conditioned disc. That last point needs `LinearBound.lean` (and `GoodProb.lean`) restated for a
-general process, since they assume `IsPoissonProcess`.
+Proposition 7.1 is in `Ch2/Prop71*.lean`. After §§5-7: chapters 3 and 4.
 
 ## Open
 

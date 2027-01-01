@@ -1061,7 +1061,7 @@ theorem exists_flat (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
       linarith
     -- often below
     · set Bl : Set Ω := {w | cst E μ (ω w) 0 ((n : ℝ) : ℂ) ≤ n - cb * Q} with hBl
-      have PBl : ENNReal.ofReal pb ≤ P Bl := hbelow n hrec (hs ▸ hsb)
+      have PBl : ENNReal.ofReal pb ≤ P Bl := hbelow n hrec hsb
       set G : Set Ω := {w | toRight ⟨E, ω w, n, μ, K⟩ 0 ≤ s - cb / 2 * Q} with hG
       have main' : ∀ᵐ w ∂P, w ∈ Bl → w ∈ G ∪ Bad := by
         filter_upwards [upper, typ] with w up ⟨gp, near, sh, ux, uy, u0, us, tri, con, zz⟩ hw

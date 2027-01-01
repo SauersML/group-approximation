@@ -69,7 +69,7 @@ lemma chain_directions {p : ℕ → ℂ} {z : ℂ} {i0 i1 : ℕ} {D0 B : ℝ} (h
         rw [← hdd] at h
         have tri : d - ‖p j - z‖ ≤ ‖p j - p i‖ := by
           have := norm_sub_norm_le (p i - z) (p j - z)
-          rwa [sub_sub_sub_cancel_right, norm_sub_rev, ← hdd] at this
+          rwa [sub_sub_sub_cancel_right, norm_sub_rev (p i) (p j), ← hdd] at this
         have sm := small d hd
         have pos : p j - z ≠ 0 := by
           intro h0
@@ -364,7 +364,7 @@ lemma exists_union_scales {C c r0 : ℝ} (hC : 0 < C) (hc : 0 < c) :
     by_cases hk : ρ0 ≤ (2 : ℝ) ^ k
     swap
     · simp [hk]
-    rw [iUnion_pos hk]
+    simp only [hk, iUnion_true]
     set r : ℝ := 2 ^ k with hr
     obtain ⟨h1, h2, h3⟩ := hr1 r (((le_max_left _ _).trans hρ).trans hk)
     have r00 : 0 < r := one_pos.trans_le h1
