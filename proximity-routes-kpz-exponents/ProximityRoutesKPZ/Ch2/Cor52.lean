@@ -186,7 +186,7 @@ theorem exists_mean_cross (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwork
     exists_low.{u} E hE α hα hα3 μ hμ Ω P ω hω hr C1 hC11
   obtain ⟨Cd, cd, Rd, hCd, hcd, hdirs⟩ :=
     exists_directions.{u} E hE α hα hα3 μ hμ K hK Ω P ω hω hr
-  set C0 : ℝ := 2 * K2 + 2 with hC0
+  set C0 : ℝ := 4 * K2 + 2 with hC0
   set b : ℕ → ℝ := fun n =>
     (∫⁻ a, ENNReal.ofReal (min (acr E μ K n 0 (ω a)) (C0 * n)) ∂P).toReal with hb
   have bfin : ∀ n : ℕ, ∫⁻ a, ENNReal.ofReal (min (acr E μ K n 0 (ω a)) (C0 * n)) ∂P ≠ ∞ := by
@@ -481,13 +481,19 @@ theorem exists_mean_cross (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwork
       refine (measure_not_allOcc hν 0 m σ1).trans (ENNReal.ofReal_le_ofReal ?_)
       have h1 := pow_le_pow_left₀ (by positivity) mhi 2
       have h2 : exp (-σ ^ 2) ≤ e := by
-        have h3 : (g : ℝ) ≤ σ ^ 2 := by
-          have h4 : (g : ℝ) * 1000 ≤ g * g := mul_le_mul_of_nonneg_left gR (Nat.cast_nonneg _)
-          rw [hσ, div_pow, le_div_iff₀ (by norm_num)]
-          nlinarith
         have h5 : (n : ℝ) ^ (δ / 60) ≤ σ ^ 2 := by
-          refine (nδ 1 (by norm_num)).trans ?_
-          rwa [rpow_one]
+          refine (nδ (1 / 2) (by norm_num)).trans ?_
+          rw [← sqrt_eq_rpow, hσ, div_pow, le_div_iff₀ (by norm_num)]
+          have s1 : (30 : ℝ) ≤ √(g : ℝ) := by
+            rw [le_sqrt' (by norm_num)]
+            linarith
+          have s2 : √(g : ℝ) ^ 2 = g := sq_sqrt (Nat.cast_nonneg _)
+          have s3 := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by norm_num) s1 3)
+            (sqrt_nonneg (g : ℝ))
+          have e4 : √(g : ℝ) ^ 3 * √(g : ℝ) = (√(g : ℝ) ^ 2) ^ 2 := by ring
+          rw [e4, s2] at s3
+          have s4 := sqrt_nonneg (g : ℝ)
+          linarith
         have := expo 1 (σ ^ 2) ((min_le_right _ _).trans (min_le_right _ _)) h5
         rwa [neg_one_mul] at this
       refine (mul_le_mul h1 (mul_le_mul_of_nonneg_left h2 (by positivity)) (by positivity)
@@ -731,7 +737,7 @@ theorem exists_mean_cross (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwork
         acr_eq hμ hK Complex.zero_re conw
       have C0n : K2 * (2 * n + 2) ≤ C0 * n := by
         have h1 : 2 * K2 ≤ 2 * K2 * n := le_mul_of_one_le_right (by linarith) n1
-        have e1 : C0 * n = 2 * K2 * n + 2 * n := by rw [hC0]; ring
+        have e1 : C0 * n = 2 * K2 * n + 2 * K2 * n + 2 * n := by rw [hC0]; ring
         have e2 : K2 * (2 * n + 2) = 2 * K2 * n + 2 * K2 := by ring
         linarith
       have gap : (K + 3) + K2 * (μ * (K + 2) + 2 + 3 * g) ≤ C3 * g - 1 := by
@@ -781,7 +787,7 @@ theorem exists_mean_cross (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwork
         (Ej j).indicator (fun _ => (1 : ℝ≥0∞)) p.1 * G j p.2 := fun j =>
       ((Im j).comp measurable_fst).mul ((Gm j).comp measurable_snd)
     have Fint : ∫⁻ p, F p.1 ∂(P.prod P) = ∫⁻ a, F a ∂P := by
-      rw [lintegral_prod _ (Fm.comp measurable_fst).aemeasurable]
+      rw [lintegral_prod (fun p : Ω × Ω => F p.1) (Fm.comp measurable_fst).aemeasurable]
       exact lintegral_congr fun a => by rw [lintegral_const, measure_univ, mul_one]
     have Sint : ∫⁻ p, ∑ j ∈ S, (Ej j).indicator (fun _ => (1 : ℝ≥0∞)) p.1 * G j p.2 ∂(P.prod P)
         = ∫⁻ a, F a ∂P := by
