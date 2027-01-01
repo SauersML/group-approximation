@@ -181,7 +181,6 @@ theorem exists_face_moment (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwor
     ring
   have geo : Summable fun k : ℕ => D * exp (-(cc / 4) * (n : ℝ) ^ (1 / 25 : ℝ)) * q ^ k :=
     (summable_geometric_of_lt_one q0 q1).mul_left _
-  have b1 : ∀ k, 1 ≤ b k ^ 4 ∨ True := fun _ => Or.inr trivial
   have null : P (⋂ k, G k) = 0 := by
     have h1 : ∀ k, P (⋂ k, G k) ≤ ENNReal.ofReal (e k) := fun k =>
       (measure_mono (iInter_subset _ k)).trans (PG k)
