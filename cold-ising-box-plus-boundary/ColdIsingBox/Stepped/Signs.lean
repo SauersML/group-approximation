@@ -175,7 +175,7 @@ theorem signB_xB : (signB (r := r) hs load up).xB rm ρ₀ c = psiV c rm ρ₀ :
         largeAt_line (by omega) load 0
       rw [n, one, none, sum_empty, add_zero, singleton_biUnion, sum_singleton,
         lg, finsum_mem_empty, add_zero,
-        finsum_mem_eq_finite_toFinset_sum _ (finite_tpieces (nearPath_line (s := s)) 0)]
+        finsum_mem_eq_finite_toFinset_sum _ (finite_tpieces near 0)]
     rw [x, n, one, sum_singleton, b, xT_line (by omega) load]
   cases up
   · exact ((upBlock (r := r) hs load).xB_mirror).trans a
