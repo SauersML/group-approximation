@@ -6,6 +6,7 @@ module
 
 public import Mathlib
 public import ColdIsingBox.Stepped.Blocks
+public import ColdIsingBox.Stepped.Relevance
 
 /-!
 # Groups across a clear time
