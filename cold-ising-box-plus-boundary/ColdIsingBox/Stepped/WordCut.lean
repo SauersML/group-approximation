@@ -154,7 +154,7 @@ theorem exists_cut (hk : Front r N₀ s k z σ' a) : ∀ (n : ℕ) (j y : ℤ) (
       have a2 := right x hx
       rcases lt_abs.1 a1 with h | h <;> omega
     have lt : (k - k').toNat < n := by omega
-    obtain ⟨l, cut⟩ := ih _ lt k' z' σ D₂ f' (by omega) inside₂
+    obtain ⟨l, cut⟩ := ih _ lt k' z' σ' D₂ f' (by omega) inside₂
     have first : Fine (B, E) ∧ ∀ R ∈ E, FootLinked R := by
       have each : ∀ R ∈ E, ∃ R₀ ∈ D, (∀ x ∈ R₀, tm s x < k') ∧
           R = R₀.image fun x ↦ x - w := by
@@ -182,18 +182,24 @@ theorem exists_cut (hk : Front r N₀ s k z σ' a) : ∀ (n : ℕ) (j y : ℤ) (
         have ne₀ : A₀.Nonempty := by
           obtain ⟨x, hx⟩ := ne
           obtain ⟨x₀, hx₀, rfl⟩ := mem_image.1 (sub hx)
-          exact ⟨x₀, hA ▸ mem_filter.2 ⟨hx₀, hx⟩⟩
+          refine ⟨x₀, ?_⟩
+          rw [hA]
+          exact mem_filter.2 ⟨hx₀, hx⟩
         have rest₀ : (R₀ \ A₀).Nonempty := by
           obtain ⟨x, hx⟩ := rest
           obtain ⟨hx, nx⟩ := mem_sdiff.1 hx
           obtain ⟨x₀, hx₀, rfl⟩ := mem_image.1 hx
-          exact ⟨x₀, mem_sdiff.2 ⟨hx₀, fun h ↦ nx (mem_filter.1 (hA ▸ h)).2⟩⟩
-        obtain ⟨u, hu, v, hv, uv⟩ := li A₀ (hA ▸ filter_subset _ _) ne₀ rest₀
+          refine ⟨x₀, mem_sdiff.2 ⟨hx₀, fun h ↦ nx ?_⟩⟩
+          rw [hA] at h
+          exact (mem_filter.1 h).2
+        obtain ⟨u, hu, v, hv, uv⟩ := li A₀ (by rw [hA]; exact filter_subset _ _) ne₀ rest₀
         obtain ⟨hu, nu⟩ := mem_sdiff.1 hu
         rw [hA] at hv
         obtain ⟨-, hv⟩ := mem_filter.1 hv
-        refine ⟨u - w, mem_sdiff.2 ⟨mem_image_of_mem (fun x ↦ x - w) hu, fun h ↦
-          nu (hA ▸ mem_filter.2 ⟨hu, h⟩)⟩, v - w, hv, ?_⟩
+        refine ⟨u - w, mem_sdiff.2 ⟨mem_image_of_mem (fun x ↦ x - w) hu, fun h ↦ nu ?_⟩,
+          v - w, hv, ?_⟩
+        · rw [hA]
+          exact mem_filter.2 ⟨hu, h⟩
         rw [Groups.mem_cube] at uv ⊢
         refine Groups.gap_le_iff.2 fun i ↦ ?_
         have := Groups.gap_le_iff.1 uv i
@@ -216,9 +222,12 @@ theorem exists_cut (hk : Front r N₀ s k z σ' a) : ∀ (n : ℕ) (j y : ℤ) (
       have moved := clear_tr (w := w) c0
       rw [e1] at moved
       have glued := (J.clear_iff_right (D := ∅) (k := t + j) (by omega)).2 moved
-      change Clear r N₀ s (attach j y (cutL s j y a) B) ∅ (t + j) at glued
-      rw [Bat] at glued
-      have cA := (clear_cutL f' room load (by omega)).1 glued
+      have whole : Clear r N₀ s (attach j y (cutL s j y a) B) ∅ (t + j) := by
+        unfold attach
+        rw [← hw]
+        exact glued
+      rw [Bat] at whole
+      have cA := (clear_cutL f' room load (by omega)).1 whole
       have full : Clear r N₀ s a D (t + j) := by
         refine clear_iff_apart.2 ⟨cA, fun R hR x hx ↦ ?_⟩
         rcases sides R hR with left | right
