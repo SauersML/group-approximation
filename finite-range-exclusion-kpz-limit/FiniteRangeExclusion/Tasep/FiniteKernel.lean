@@ -121,7 +121,7 @@ theorem tsum_sum_range_mul {g h : ℕ → ℝ} (hg : PolyBound g) (hh : Rapid h)
       have := (abs_nonneg _).trans (hC 0)
       simpa using this
     have key : Summable fun p : ℕ × ℕ => ((p.1 : ℝ) + 1) ^ r * |h (p.1 + p.2)| := by
-      rw [← (sigmaAntidiagonalEquivProd (A := ℕ)).summable_iff]
+      rw [← (HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).summable_iff]
       refine (summable_sigma_of_nonneg fun p => by positivity).2
         ⟨fun m => Summable.of_finite, ?_⟩
       refine Summable.of_nonneg_of_le (fun m => tsum_nonneg fun p => by positivity)
@@ -129,7 +129,7 @@ theorem tsum_sum_range_mul {g h : ℕ → ℝ} (hg : PolyBound g) (hh : Rapid h)
       rw [tsum_fintype]
       have hb : ∀ p : antidiagonal m,
           ((fun p : ℕ × ℕ => ((p.1 : ℝ) + 1) ^ r * |h (p.1 + p.2)|) ∘
-            (sigmaAntidiagonalEquivProd (A := ℕ))) ⟨m, p⟩ ≤ ((m : ℝ) + 1) ^ r * |h m| := by
+            (HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ))) ⟨m, p⟩ ≤ ((m : ℝ) + 1) ^ r * |h m| := by
         intro p
         have hp := mem_antidiagonal.1 p.2
         have hle : (p : ℕ × ℕ).1 ≤ m := by omega
@@ -147,12 +147,12 @@ theorem tsum_sum_range_mul {g h : ℕ → ℝ} (hg : PolyBound g) (hh : Rapid h)
     rw [hP'.tsum_prod]
     exact tsum_congr fun w => tsum_mul_left
   have h2 : ∑' p, P p = ∑' z, (∑ w ∈ range (z + 1), g w) * h z := by
-    rw [← (sigmaAntidiagonalEquivProd (A := ℕ)).tsum_eq P,
-      ((sigmaAntidiagonalEquivProd (A := ℕ)).summable_iff.2 hP').tsum_sigma]
+    rw [← (HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).tsum_eq P,
+      ((HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).summable_iff.2 hP').tsum_sigma]
     refine tsum_congr fun m => ?_
     rw [tsum_fintype]
     have e : ∀ p : antidiagonal m,
-        P ((sigmaAntidiagonalEquivProd (A := ℕ)) ⟨m, p⟩) = g (p : ℕ × ℕ).1 * h m := by
+        P ((HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)) ⟨m, p⟩) = g (p : ℕ × ℕ).1 * h m := by
       intro p
       change g (p : ℕ × ℕ).1 * h ((p : ℕ × ℕ).1 + (p : ℕ × ℕ).2) = _
       rw [mem_antidiagonal.1 p.2]

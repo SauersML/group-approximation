@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Antidiag.Prod
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Finset.NatAntidiagonal
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
 
 /-!
 # Functions on `ℕ` that decay faster than every power
@@ -47,12 +50,12 @@ theorem Rapid.sumFrom {f : ℕ → ℝ} (h : Rapid f) : Rapid (sumFrom f) := by
   set H : ℕ × ℕ → ℝ := fun p => ((p.1 : ℝ) + 1) ^ r * |f (p.1 + p.2)| with hH
   have hH0 : ∀ p, 0 ≤ H p := fun p => by positivity
   have hsum : Summable H := by
-    rw [← (sigmaAntidiagonalEquivProd (A := ℕ)).summable_iff]
+    rw [← (HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).summable_iff]
     refine (summable_sigma_of_nonneg fun p => hH0 _).2 ⟨fun m => Summable.of_finite, ?_⟩
     refine Summable.of_nonneg_of_le (fun m => tsum_nonneg fun p => hH0 _) (fun m => ?_) (h (r + 1))
     rw [tsum_fintype]
     have hb : ∀ p : antidiagonal m,
-        (H ∘ (sigmaAntidiagonalEquivProd (A := ℕ))) ⟨m, p⟩ ≤ ((m : ℝ) + 1) ^ r * |f m| := by
+        (H ∘ (HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ))) ⟨m, p⟩ ≤ ((m : ℝ) + 1) ^ r * |f m| := by
       intro p
       have hp := mem_antidiagonal.1 p.2
       have hle : (p : ℕ × ℕ).1 ≤ m := by omega
