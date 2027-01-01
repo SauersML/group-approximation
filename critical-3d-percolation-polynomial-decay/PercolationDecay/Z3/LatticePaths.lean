@@ -34,6 +34,13 @@ namespace Box
 noncomputable def bits (B : Box) : (m : Model) → Finset m.Bit
   | .bond => B.bonds
   | .site => B.vertices
+theorem bits_mono (m : Model) {B C : Box} (h : ∀ x, B.Contains x → C.Contains x) :
+    B.bits m ⊆ C.bits m := by
+  intro e he
+  cases m
+  · exact (mem_bonds C e).mpr ⟨h _ ((mem_bonds B e).mp he).1,h _ ((mem_bonds B e).mp he).2⟩
+  · exact (mem_vertices C e).mpr (h _ ((mem_vertices B e).mp he))
+
 end Box
 
 namespace LatticeGraph
