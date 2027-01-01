@@ -300,11 +300,11 @@ theorem closure_oriented {p : ℤ →₀ ℝ≥0} (h : Generates p) :
       rcases hq u hu with c | c
       · exact AddSubgroup.subset_closure c
       · have c' : -u ∈ {v : ℤ | 0 < q v} := c
-        have := neg_mem (AddSubgroup.subset_closure c')
+        have := AddSubgroup.neg_mem _ (AddSubgroup.subset_closure c')
         rwa [neg_neg] at this
     rcases add_pos_iff.1 hv with c | c
     · exact key v c
-    · have := neg_mem (key (-v) c)
+    · have := AddSubgroup.neg_mem _ (key (-v) c)
       rwa [neg_neg] at this
   unfold oriented
   split

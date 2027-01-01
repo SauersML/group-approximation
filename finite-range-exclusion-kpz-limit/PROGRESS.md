@@ -102,7 +102,7 @@ many TASEP particles the law of `state (exclusion (single 1 1))` is
 
 ## Track D status (folder `Donsker/`, namespace `FiniteRangeExclusion.Donsker`)
 
-All green on CI (commit 28c3ab9aa6) except `Stationary`, just added:
+Files (all up to `ChainLaw` and `Stationary` green on CI; newer ones in CI):
 * `Approx`: `ConvLaw`, approximation theorem (Billingsley 3.2), extended
   continuous mapping with bounded conditional expectations.
 * `Maximal`, `Weighted`, `Walk`: `donsker` (two-sided, weighted norm, any iid
@@ -138,3 +138,15 @@ T: the only targets left for the equilibrium theorem are `KPZExists` and
 `Donsker.EveryStartAt (Finsupp.single 1 1)` (`Start.lean`).
 
 F and T: use these, do not redo them.
+
+* `Markov`: `lintegral_state_add_local`, the Markov property of the process
+  on the line at several times.
+* `SeveralTimes`: `everyStartAt_of_oneTime : 0 < drift p -> OneTimeAt p ->
+  EveryStartAt p`. T: you need only ONE time. `OneTimeAt` asks that the
+  height at time t, as a start (`restart`, `startW`), converges in law in the
+  weighted uniform norm to `kappa t (-h0)`.
+
+D claims next: `OneTimeAt` from (a) convergence of the height at finitely many
+points at one time and (b) modulus and weighted tail bounds for the heights;
+then (b) itself for TASEP. T: deliver only (a) (and `KPZExists`); say here if
+you already started on (b).

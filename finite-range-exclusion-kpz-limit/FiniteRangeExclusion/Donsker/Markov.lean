@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import FiniteRangeExclusion.Donsker.Measurable
+public import FiniteRangeExclusion.Donsker.Start
 public import FiniteRangeExclusion.Bridge.Chain
 public import FiniteRangeExclusion.Bridge.State
 
@@ -200,7 +200,7 @@ theorem ae_runFinite_eq (hp : p.support.Nonempty) (N : ℕ) {t : ℝ} (ht : 0 �
   filter_upwards [hmp.quasiMeasurePreserving.ae ae_positive,
     hmp.quasiMeasurePreserving.ae (ae_exists_hist hd)] with ω hpos ⟨l, hl⟩
   refine ⟨⟨l, hl⟩, fun η => ?_⟩
-  rw [stateAt_eq _ _ hl, runFinite_eq hp box ω hpos hl]
+  rw [stateAt_eq _ _ hl, runFinite_eq _ hp box ω hpos hl]
 
 /-- **The Markov property of the box process.** -/
 theorem lintegral_box_add (hp : p.support.Nonempty) (N : ℕ) {s : ℝ} (hs : 0 ≤ s) {u : ι → ℝ}
@@ -286,6 +286,7 @@ theorem lintegral_box_add (hp : p.support.Nonempty) (N : ℕ) {s : ℝ} (hs : 0 
     rw [h1.2]
     simp only [hZ, orbit_stateAt, o0, ← hc, ← ha, ← hβ]
   set y := Z (β * s) (pick c ω) with hy
+  clear_value y
   have my : Measurable (Φ y) := mΦ y
   rw [← hmp.lintegral_comp my]
   refine lintegral_congr_ae ?_
@@ -311,7 +312,7 @@ theorem ae_box_agree (hp : p.support.Nonempty) (K : ℕ) {t : ℝ} (ht : 0 ≤ t
   have hd : 0 ≤ (exclusion p).bound * t := mul_nonneg (bound_pos hp).le ht
   filter_upwards [hmp.quasiMeasurePreserving.ae ae_positive,
     hmp.quasiMeasurePreserving.ae (ae_exists_hist hd)] with ω hpos ⟨l, hl⟩ η η' h
-  rw [runFinite_eq hp box ω hpos hl, runFinite_eq hp box ω hpos hl]
+  rw [runFinite_eq _ hp box ω hpos hl, runFinite_eq _ hp box ω hpos hl]
   refine agreeOn_runW _ _ (fun k => ?_) _ _ _ _ ⟨h, rfl⟩
   obtain ⟨h1, h2⟩ := (box.mem (boxClock hp K k)).1 ⟨k, rfl⟩
   have x : |(((boxClock hp K k).1 : ℤ) : ℝ)| ≤ K := by
