@@ -561,7 +561,7 @@ lemma dep_Gset (z : ℂ) {r : ℕ} (L : Large r) : Dep (closedBall z (20 * r)) (
           have h1 := step i
           have h2 := had i
           have := dist_triangle4 (y i.succ) (a i) (y i.castSucc) z
-          rw [dist_comm (y i.succ), dist_comm (a i) (y i.castSucc)] at this
+          rw [dist_comm (y i.succ) (a i), dist_comm (a i) (y i.castSucc)] at this
           rw [Fin.val_castSucc] at ih
           rw [Fin.val_succ]
           push_cast
@@ -580,7 +580,7 @@ lemma dep_Gset (z : ℂ) {r : ℕ} (L : Large r) : Dep (closedBall z (20 * r)) (
         rw [Fin.val_castSucc] at h1
         have := step i
         have := dist_triangle (a i) (y i.castSucc) z
-        rw [dist_comm (a i)] at this
+        rw [dist_comm (a i) (y i.castSucc)] at this
         linarith
       have tr : ∀ p, dist p z ≤ 20 * r → (p ∈ V.1 ↔ p ∈ W.1) := by
         intro p hp
@@ -652,7 +652,8 @@ lemma measure_Wbad {α : Type*} [MeasurableSpace α] {μ : Measure α} (bad : �
       · refine le_of_eq_of_le (measure_mono_null (t := ∅) ?_ measure_empty) zero_le
         exact fun a ha => (hv ha.1).elim
       refine le_trans (measure_mono ?_)
-        ((measure_many_bad bad p p1 R hind (walk (q, w)) hv _).trans (le_of_eq ?_))
+        ((measure_many_bad bad p p1 R hind (walk (q, w)) hv (N / (400 * M ^ 2))).trans
+          (le_of_eq ?_))
       · exact fun a ha => ha.2
       rw [Nat.div_div_eq_div_mul, ← hJ, hp, ← ENNReal.ofReal_pow (pow_nonneg c0.le _), ← pow_mul,
         ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_pow (by norm_num),
