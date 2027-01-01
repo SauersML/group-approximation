@@ -46,11 +46,11 @@ theorem mem_large (B : Block P.r P.N₀ P.s) {u : Cell 2} (h : P.N₀ < Groups.p
     omega
   have ne : Groups.plaqs B.b u ≠ 0 := by omega
   unfold Groups.plaqs at ne
-  obtain ⟨q, -, -, near⟩ := Set.nonempty_of_ncard_ne_zero ne
+  obtain ⟨q, -, qb, near⟩ := Set.nonempty_of_ncard_ne_zero ne
   have t := ptime_near (s := P.s) near
   unfold Block.large
   rw [mem_filter, mem_biUnion]
-  refine ⟨⟨q.under, mem_winP.2 ⟨by assumption, by omega, by omega⟩, mem_pcells.2 near⟩,
+  refine ⟨⟨q.under, mem_winP.2 ⟨qb, by omega, by omega⟩, mem_pcells.2 near⟩,
     h, by omega, by omega⟩
 
 theorem large_subset (B : Block P.r P.N₀ P.s) (E : ℕ) : B.large ⊆ loaded B E := by
@@ -306,7 +306,7 @@ theorem exists_small_tail (r rm : ℕ) (far : 2 * rm + 8 ≤ r) : ∃ c₀ : ℝ
           (by omega) R)
       (m := m) (by rw [hβP]; exact (le_max_right _ _).trans hβ) (by rw [hcP]; linarith)
     refine bound.trans_eq ?_
-    rw [hr, hrm]
+    rw [show Zw P.r P.rm = Zw r rm by rw [hr, hrm]]
     have size : (P.size x.1 : ℝ) = (200 * r + 1000) * (x.1.1.ex x.1.2 : ℝ) := by
       have a := cast_size x.spec.1
       have k : (P.Kc : ℤ) = 200 * r + 1000 := by

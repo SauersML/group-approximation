@@ -178,7 +178,7 @@ theorem Block.far_flat (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) (x : Ce
     intro z hz
     rcases end_ z with e | e
     · exact e
-    · have := hM _ ⟨z, e, rfl⟩
+    · have : |sm z| ≤ M := hM _ ⟨z, e, rfl⟩
       omega
   by_cases pos : 0 < sm x
   · rw [if_pos pos]
