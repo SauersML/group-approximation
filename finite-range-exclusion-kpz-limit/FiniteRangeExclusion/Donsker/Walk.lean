@@ -156,7 +156,7 @@ theorem isRandomPath_scaledWalk (h : IsStep P ξ v) (c n : ℝ) :
 
 /-- The constant in the fluctuation bound of the rescaled walk. -/
 noncomputable def walkConst (P : Measure Ω) (ξ : ℤ → Ω → ℝ) (v c : ℝ) : ℝ :=
-  16 * ((∫ ω, ξ 0 ω ^ 4 ∂P) + 3 * v ^ 2) * (c + 2) ^ 2
+  16 * ((∫ ω, ξ 0 ω ^ 4 ∂P) + 3 * v ^ 2) * (3 * c) ^ 2
 
 theorem walkConst_nonneg (P : Measure Ω) (ξ : ℤ → Ω → ℝ) (v c : ℝ) : 0 ≤ walkConst P ξ v c := by
   have : 0 ≤ ∫ ω, ξ 0 ω ^ 4 ∂P := integral_nonneg fun ω => by positivity
@@ -258,12 +258,11 @@ theorem fluct_scaledWalk [IsProbabilityMeasure P] (h : IsStep P ξ v) (hc : 0 < 
   have K0 : 0 ≤ K := by
     have : 0 ≤ ∫ ω, ξ 0 ω ^ 4 ∂P := integral_nonneg fun ω => by positivity
     positivity
-  have hM2 : (M : ℝ) ≤ (c + 2) * (n * L) := by
-    have : 1 ≤ n * L * c := by linarith [show c * n * L = n * L * c by ring]
-    have nL : 0 ≤ n * L := (mul_pos hn Lpos).le
-    nlinarith
+  have hM2 : (M : ℝ) ≤ (3 * c) * (n * L) := by
+    have e : (3 * c) * (n * L) = 3 * (c * n * L) := by ring
+    linarith
   have hfin : t ^ 4 * P.real {ω | ∃ k ≤ M, t < |∑ i ∈ Finset.range k, X i ω|} ≤
-      K * ((c + 2) * (n * L)) ^ 2 :=
+      K * ((3 * c) * (n * L)) ^ 2 :=
     (hmax.trans hmom).trans
       (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ M.cast_nonneg hM2 2) K0)
   refine (measureReal_mono hsub).trans ?_
@@ -276,12 +275,30 @@ theorem fluct_scaledWalk [IsProbabilityMeasure P] (h : IsStep P ξ v) (hc : 0 < 
   rw [t4] at hfin
   have n2 : (0 : ℝ) < n ^ 2 := by positivity
   refine le_of_mul_le_mul_left ?_ n2
-  have e : walkConst P ξ v c * L ^ 2 * n ^ 2 = 16 * (K * ((c + 2) * (n * L)) ^ 2) := by
+  have e : walkConst P ξ v c * L ^ 2 * n ^ 2 = 16 * (K * ((3 * c) * (n * L)) ^ 2) := by
     rw [walkConst, ← hK]
     ring
   nlinarith
 
 /-! ## Finite-dimensional convergence -/
+
+theorem charFun_map_toLp {κ : Type*} [Fintype κ] {Ω'' : Type*} [MeasurableSpace Ω'']
+    (Q : Measure Ω'') {W : Ω'' → κ → ℝ} (mW : Measurable W) (t : EuclideanSpace ℝ κ) :
+    charFun (Q.map fun ω => WithLp.toLp 2 (W ω)) t =
+      ∫ ω, exp ((∑ j, t j * W ω j : ℝ) * I) ∂Q := by
+  have m : Measurable fun ω => WithLp.toLp 2 (W ω) :=
+    (show Measurable (WithLp.toLp 2 : (κ → ℝ) → EuclideanSpace ℝ κ) by fun_prop).comp mW
+  rw [charFun_apply, integral_map m.aemeasurable (by fun_prop)]
+  refine integral_congr_ae (ae_of_all _ fun ω => ?_)
+  simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial]
+
+theorem integral_map_toLp {κ : Type*} [Fintype κ] {Ω'' : Type*} [MeasurableSpace Ω'']
+    (Q : Measure Ω'') {W : Ω'' → κ → ℝ} (mW : Measurable W)
+    {G : EuclideanSpace ℝ κ → ℝ} (hG : Continuous G) :
+    ∫ x, G x ∂(Q.map fun ω => WithLp.toLp 2 (W ω)) = ∫ ω, G (WithLp.toLp 2 (W ω)) ∂Q := by
+  have m : Measurable fun ω => WithLp.toLp 2 (W ω) :=
+    (show Measurable (WithLp.toLp 2 : (κ → ℝ) → EuclideanSpace ℝ κ) by fun_prop).comp mW
+  exact integral_map m.aemeasurable hG.aestronglyMeasurable
 
 /-- Convergence in law of random vectors from convergence of the characteristic functions. -/
 theorem convLaw_of_integral_exp {κ : Type*} [Fintype κ] [IsProbabilityMeasure P]
@@ -307,34 +324,22 @@ theorem convLaw_of_integral_exp {κ : Type*} [Fintype κ] [IsProbabilityMeasure 
   let μ : ProbabilityMeasure (EuclideanSpace ℝ κ) :=
     ⟨P'.map (fun ω => WithLp.toLp 2 (V₀ ω)),
       (Measure.isProbabilityMeasure_map_iff (mL.comp hV₀).aemeasurable).2 inferInstance⟩
-  have cf : ∀ {Ω'' : Type _} [MeasurableSpace Ω''] (Q : Measure Ω'') (W : Ω'' → κ → ℝ),
-      Measurable W → ∀ t : EuclideanSpace ℝ κ,
-      charFun (Q.map fun ω => WithLp.toLp 2 (W ω)) t =
-        ∫ ω, exp ((∑ j, t j * W ω j : ℝ) * I) ∂Q := by
-    intro Ω'' _ Q W mW t
-    rw [charFun_apply, integral_map (mL.comp mW).aemeasurable (by fun_prop)]
-    refine integral_congr_ae (ae_of_all _ fun ω => ?_)
-    simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial]
   have hμ : Tendsto μs l (𝓝 μ) := by
     refine ProbabilityMeasure.tendsto_iff_tendsto_charFun.2 fun t => ?_
     change Tendsto (fun i => charFun (P.map fun ω => WithLp.toLp 2 (V' i ω)) t) l
       (𝓝 (charFun (P'.map fun ω => WithLp.toLp 2 (V₀ ω)) t))
-    rw [cf P' V₀ hV₀]
+    rw [charFun_map_toLp P' hV₀]
     refine (h fun j => t j).congr' (eV.mono fun i hi => ?_)
-    rw [cf P (V' i) (mV' i), hi]
+    rw [charFun_map_toLp P (mV' i), hi]
   intro F
   set G : EuclideanSpace ℝ κ →ᵇ ℝ := F.compContinuous ⟨WithLp.ofLp, by fun_prop⟩ with hG
   have := ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.1 hμ G
-  have e : ∀ {Ω'' : Type _} [MeasurableSpace Ω''] (Q : Measure Ω'') (W : Ω'' → κ → ℝ),
-      Measurable W → ∫ x, G x ∂(Q.map fun ω => WithLp.toLp 2 (W ω)) = ∫ ω, F (W ω) ∂Q := by
-    intro Ω'' _ Q W mW
-    rw [integral_map (mL.comp mW).aemeasurable G.continuous.aestronglyMeasurable]
-    rfl
   change Tendsto (fun i => ∫ x, G x ∂(P.map fun ω => WithLp.toLp 2 (V' i ω))) l
     (𝓝 (∫ x, G x ∂(P'.map fun ω => WithLp.toLp 2 (V₀ ω)))) at this
-  rw [e P' V₀ hV₀] at this
+  rw [integral_map_toLp P' hV₀ G.continuous] at this
   refine this.congr' (eV.mono fun i hi => ?_)
-  rw [e P (V' i) (mV' i), hi]
+  rw [integral_map_toLp P (mV' i) G.continuous, hi]
+  rfl
 
 theorem norm_pow_sub_pow_le {a b : ℂ} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) (m : ℕ) :
     ‖a ^ m - b ^ m‖ ≤ m * ‖a - b‖ := by
@@ -413,6 +418,7 @@ theorem tendsto_charFun_pow [IsProbabilityMeasure P] {X : Ω → ℝ} (mX : AEMe
   · have : IsProbabilityMeasure (P.map X) :=
       (Measure.isProbabilityMeasure_map_iff mX).2 inferInstance
     simp
+    exact tendsto_const_nhds
   have : IsProbabilityMeasure (P.map X) := (Measure.isProbabilityMeasure_map_iff mX).2 inferInstance
   set x : ι → ℝ := fun i => v * t ^ 2 / (2 * n i) with hx
   set b : ι → ℂ := fun i => (Real.exp (-x i) : ℂ) with hb
@@ -593,7 +599,7 @@ theorem integral_exp_blockSum [IsProbabilityMeasure P] (h : IsStep P ξ v) {c n 
   set Y : ℤ → Ω → ℝ := fun y ω => s y * ξ y ω with hY
   have mY : ∀ y, Measurable (Y y) := fun y => (h.measurable y).const_mul _
   have iY : iIndepFun Y P := h.indep.comp (fun y x => s y * x) fun y => measurable_const_mul _
-  have key := (iY.restrict (U : Set ℤ)).charFun_map_fun_finsetSum_eq_prod
+  have key := (iY.restrict U).charFun_map_fun_finsetSum_eq_prod
     (s := U) (X := Y) (fun y _ => (mY y).aemeasurable)
   have lhs : ∫ ω, exp ((∑ j, t j * blockSum ξ c n δ N ω j : ℝ) * I) ∂P =
       charFun (P.map fun ω => ∑ y ∈ U, Y y ω) 1 := by
@@ -635,8 +641,8 @@ theorem convLaw_blockSum [IsProbabilityMeasure P] [IsProbabilityMeasure P']
     rw [e]
     exact tendsto_charFun_pow (h.measurable 0).aemeasurable h.mean h.var
       (h.memLp.mono_exponent (by norm_num)) hn (tendsto_card_block hc.le hδ.le j.1 hn) (t j)
-  refine lim.congr' ((hn.eventually_ge_atTop 0).mono fun i hi => ?_)
-  rw [integral_exp_blockSum h hc.le hi hδ.le]
+  exact lim.congr' ((hn.eventually_ge_atTop 0).mono fun i hi =>
+    (integral_exp_blockSum h hc.le hi hδ.le N t).symm)
 
 /-- The increments of the rescaled walk differ little from the block sums. -/
 theorem abs_incr_sub_blockSum_le (ξ : ℤ → Ω → ℝ) {c n δ : ℝ} (hc : 0 ≤ c) (hn : 0 ≤ n)
@@ -719,7 +725,8 @@ theorem convLaw_incr_scaledWalk [IsProbabilityMeasure P] [IsProbabilityMeasure P
     rw [ha]
     field_simp
     ring
-  refine (measureReal_mono hsub).trans ((measureReal_biUnion_finset_le _ _).trans ?_)
+  refine (measureReal_mono hsub (measure_ne_top P _)).trans
+    ((measureReal_biUnion_finset_le _ _).trans ?_)
   have each : ∀ j : Cells N, P.real ({ω | a < |ξ (y1 j) ω|} ∪ {ω | a < |ξ (y0 j) ω|}) ≤
       2 * (v / a ^ 2) := by
     intro j
@@ -736,6 +743,12 @@ theorem convLaw_incr_scaledWalk [IsProbabilityMeasure P] [IsProbabilityMeasure P
 
 /-! ## Donsker's theorem -/
 
+theorem Fluct.mono {Ω'' : Type*} [MeasurableSpace Ω''] {Q : Measure Ω''} {f : Ω'' → ℝ → ℝ}
+    {C₁ C₂ s : ℝ} (hF : Fluct Q f C₁ s) (hC : C₁ ≤ C₂) : Fluct Q f C₂ s := by
+  intro a L b h1 h2 h3
+  exact (hF a L b h1 h2 h3).trans
+    (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hC (sq_nonneg L)) (by positivity))
+
 /-- **Donsker's invariance principle** for the two-sided walk, in the norm
 `sup |f x| / (1 + |x|)`. -/
 theorem donsker [IsProbabilityMeasure P] [IsProbabilityMeasure P'] [l.IsCountablyGenerated]
@@ -743,16 +756,11 @@ theorem donsker [IsProbabilityMeasure P] [IsProbabilityMeasure P'] [l.IsCountabl
     {g : Ω' → ℝ → ℝ} (hg : IsRandomPath g) {C : ℝ} (hFg : Fluct P' g C 0)
     (hgg : GridGaussian P' g (c * v)) :
     ConvLaw l (fun i ω => wdiv (scaledWalk ξ c (n i) ω)) P (fun ω => wdiv (g ω)) P' := by
-  have mono : ∀ {Ω'' : Type _} [MeasurableSpace Ω''] (Q : Measure Ω'') (f : Ω'' → ℝ → ℝ)
-      {C₁ C₂ s : ℝ}, C₁ ≤ C₂ → Fluct Q f C₁ s → Fluct Q f C₂ s := by
-    intro Ω'' _ Q f C₁ C₂ s hC hF a L b h1 h2 h3
-    exact (hF a L b h1 h2 h3).trans
-      (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hC (sq_nonneg L)) (by positivity))
   have w0 := walkConst_nonneg P ξ v c
   refine convLaw_wdiv (C := max C (walkConst P ξ v c)) (h := fun i => c⁻¹ * (n i)⁻¹)
     (w0.trans (le_max_right _ _)) (fun i => isRandomPath_scaledWalk h c (n i)) hg
-    (fun i => mono P _ (le_max_right _ _) (fluct_scaledWalk h hc (n i)))
-    (mono P' g (le_max_left _ _) hFg) ?_ fun δ hδ N =>
+    (fun i => (fluct_scaledWalk h hc (n i)).mono (le_max_right _ _))
+    (hFg.mono (le_max_left _ _)) ?_ fun δ hδ N =>
       convLaw_incr_scaledWalk h hc hδ hn hg hgg N
   simpa using (tendsto_inv_atTop_zero.comp hn).const_mul c⁻¹
 
