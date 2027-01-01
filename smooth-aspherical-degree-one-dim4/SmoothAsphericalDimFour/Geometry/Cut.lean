@@ -495,13 +495,13 @@ theorem eventually_exists_point :
   exact ht ⟨j, hj⟩ s hs
 
 omit [Finite ι] in
-/-- **The functions of a chain are independent.** -/
-theorem linearIndependent_chain {j : ℕ} (s : Fin (j + 1) → ι) (hs : F.IsChain s) :
-    LinearIndependent ℝ fun a => (F.m (s a)).linear := by
+/-- The functions of a chain are independent already on the differences of points of the polytope. -/
+theorem eq_zero_of_sum_chain {j : ℕ} (s : Fin (j + 1) → ι) (hs : F.IsChain s)
+    (g : Fin (j + 1) → ℝ)
+    (hg : ∀ y ∈ convexHull ℝ (V : Set E), ∀ z ∈ convexHull ℝ (V : Set E),
+      ∑ a, g a * (F.m (s a)).linear (y - z) = 0) : ∀ a, g a = 0 := by
   classical
   have hVne : V.Nonempty := (F.nonempty (s 0)).mono (F.sub _)
-  rw [Fintype.linearIndependent_iff]
-  intro g hg
   set B : Fin (j + 2) → E := fun n =>
     if h : n.1 < j + 1 then bary (F.r (s ⟨n.1, h⟩)) else bary V with hB
   have hz : ∀ (a : Fin (j + 1)) (n : Fin (j + 2)), n.1 ≤ a.1 → F.d (s a) (B n) = 0 := by
@@ -521,8 +521,13 @@ theorem linearIndependent_chain {j : ℕ} (s : Fin (j + 1) → ι) (hs : F.IsCha
       exact F.d_bary_pos _ subset_rfl (F.proper _)
   have hrel : ∀ n : Fin (j + 2), ∑ a, g a * F.d (s a) (B n) = 0 := by
     intro n
-    have h1 := congrArg (fun φ : E →ₗ[ℝ] ℝ => φ (B n - B 0)) hg
-    simp only [LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.zero_apply, smul_eq_mul] at h1
+    have hB' : ∀ n : Fin (j + 2), B n ∈ convexHull ℝ (V : Set E) := by
+      intro n
+      simp only [hB]
+      split
+      · exact bary_mem (F.sub _) (F.nonempty _)
+      · exact bary_mem subset_rfl hVne
+    have h1 := hg _ (hB' n) _ (hB' 0)
     have h2 : ∀ a, (F.m (s a)).linear (B n - B 0) = - F.d (s a) (B n) := fun a => by
       have h3 := (F.m (s a)).linearMap_vsub (B n) (B 0)
       rw [vsub_eq_sub, vsub_eq_sub] at h3
@@ -544,6 +549,16 @@ theorem linearIndependent_chain {j : ℕ} (s : Fin (j + 1) → ι) (hs : F.IsCha
       · rw [ih c.1 (h ▸ h2) c rfl, zero_mul]
       · rw [hz c _ (Nat.succ_le_of_lt h2), mul_zero]
     · exact fun h => absurd (Finset.mem_univ a) h
+
+omit [Finite ι] in
+/-- **The functions of a chain are independent.** -/
+theorem linearIndependent_chain {j : ℕ} (s : Fin (j + 1) → ι) (hs : F.IsChain s) :
+    LinearIndependent ℝ fun a => (F.m (s a)).linear := by
+  rw [Fintype.linearIndependent_iff]
+  intro g hg
+  refine F.eq_zero_of_sum_chain s hs g fun y _ z _ => ?_
+  have h1 := congrArg (fun φ : E →ₗ[ℝ] ℝ => φ (y - z)) hg
+  simpa only [LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.zero_apply, smul_eq_mul] using h1
 
 end Faces
 

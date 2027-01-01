@@ -108,7 +108,8 @@ theorem F_eq_one (h0 : 0 < ε) (h1 : ε < 1 / 8) (hK : IsComplex K) {σ : Cell d
             linarith [h3.2, hai.1]
           have h5 : round (a i) ≤ k + 1 := by
             by_contra h
-            have : (k : ℝ) + 2 ≤ round (a i) := by exact_mod_cast (not_le.1 h)
+            have : (k : ℝ) + 2 ≤ round (a i) := by
+              exact_mod_cast (show k + 2 ≤ round (a i) by omega)
             linarith [h3.1, hai.2]
           have h6 : round (a i) = k ∨ round (a i) = k + 1 := by omega
           rcases h6 with h6 | h6
