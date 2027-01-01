@@ -7,6 +7,7 @@ module
 public import Mathlib
 public import ColdIsingBox.Stepped.TwoBox
 public import ColdIsingBox.Stepped.Shift
+public import ColdIsingBox.Stepped.Psi
 
 /-!
 # The relevance weights add up to a local sum
@@ -261,5 +262,87 @@ theorem chi_shift (w : Cell k) (hψ : ∀ R : Finset (Cell k), ψ (R.image fun x
   have := (CellSym.shiftBy w).gap u z
   change Groups.gap (u + w) (z + w) = Groups.gap u z at this
   rw [this]
+
+/-! ## The sizes of the two weights (dimension three) -/
+
+theorem card_pcells (p : Piece 2) : (pcells p).card ≤ 9 := by
+  have h := (ncard_near_le (k := 2) (Set.finite_singleton p)).2
+  rw [Set.ncard_singleton] at h
+  unfold pcells
+  rw [← Set.ncard_eq_toFinset_card _ (ncard_near_le (Set.finite_singleton p)).1]
+  exact h
+
+/-- A wall plaquette carries a small weight. -/
+theorem psiBar_le {c : ℝ} (hc : 10 ≤ c) (r ρ₀ : ℕ) (p : Piece 2) :
+    psiBar (fun R ↦ Real.exp (-(c / 2) * R.card)) r ρ₀ p ≤
+      18 * (2 * r + 1) ^ 2 * Real.exp (-(c / 2)) := by
+  obtain ⟨C, hC⟩ : ∃ C : Finset (Cell 2), C = (pcells p).biUnion fun u ↦ Groups.cube u r :=
+    ⟨_, rfl⟩
+  have card : C.card ≤ 9 * (2 * r + 1) ^ 2 := by
+    rw [hC]
+    refine card_biUnion_le.trans ?_
+    rw [sum_congr rfl fun u _ ↦ Groups.card_cube u r, sum_const, smul_eq_mul]
+    exact Nat.mul_le_mul_right _ (card_pcells p)
+  have h : ∀ R ∈ nearSets r ρ₀ (pcells p), FootLinked R ∧ ∃ v ∈ C, v ∈ R := by
+    intro R hR
+    obtain ⟨hl, -, u, hu, w, hw, hg⟩ := mem_nearSets.1 hR
+    exact ⟨hl, w, hC ▸ mem_biUnion.2 ⟨u, hu, Groups.mem_cube.2 hg⟩, hw⟩
+  refine (sum_exp_linked_le hc C _ h).trans ?_
+  have : (C.card : ℝ) ≤ 9 * (2 * r + 1) ^ 2 := by exact_mod_cast card
+  refine mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le
+  linarith
+
+/-- A cell of load `n` carries a small multiple of `n`. -/
+theorem chi_le {c : ℝ} (hc : 10 ≤ c) (ρ₀ : ℕ) (u : Cell 2) (n : ℕ) :
+    chi (fun R ↦ Real.exp (-(c / 2) * R.card)) ρ₀ u n ≤
+      2 * (4 * Nat.sqrt n + 3) ^ 2 * Real.exp (-(c / 2)) := by
+  obtain ⟨D, hD⟩ : ∃ D : Finset (Cell 2), D = Groups.cube u (2 * Nat.sqrt n + 1) := ⟨_, rfl⟩
+  have near : ∀ w : Cell 2, (Groups.gap u w : ℝ) ≤ 2 * Real.sqrt n → w ∈ D := by
+    intro w hw
+    rw [hD]
+    refine Groups.mem_cube.2 ?_
+    have a : Real.sqrt n < Nat.sqrt n + 1 := by
+      have b : (n : ℝ) < (Nat.sqrt n + 1) ^ 2 := by exact_mod_cast Nat.lt_succ_sqrt' n
+      exact (Real.sqrt_lt' (by positivity)).2 b
+    have : (Groups.gap u w : ℝ) < ((2 * Nat.sqrt n + 2 : ℕ) : ℝ) := by
+      push_cast
+      linarith
+    have : Groups.gap u w < 2 * Nat.sqrt n + 2 := by exact_mod_cast this
+    omega
+  have swap : chi (fun R ↦ Real.exp (-(c / 2) * R.card)) ρ₀ u n ≤
+      ∑ w ∈ D, ∑ R ∈ (nearSets (2 * n) ρ₀ {u}).filter (fun R ↦ w ∈ R),
+        Real.exp (-(c / 2) * R.card) := by
+    unfold chi
+    have e : ∑ w ∈ D, ∑ R ∈ (nearSets (2 * n) ρ₀ {u}).filter (fun R ↦ w ∈ R),
+        Real.exp (-(c / 2) * R.card) =
+        ∑ R ∈ nearSets (2 * n) ρ₀ {u}, Real.exp (-(c / 2) * R.card) *
+          (D.filter fun w ↦ w ∈ R).card := by
+      simp only [sum_filter]
+      rw [sum_comm]
+      refine sum_congr rfl fun R _ ↦ ?_
+      rw [← sum_filter, sum_const, nsmul_eq_mul, mul_comm]
+    rw [e]
+    refine sum_le_sum fun R _ ↦ mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le
+    refine Nat.cast_le.2 (card_le_card fun w hw ↦ ?_)
+    obtain ⟨hw, hg⟩ := mem_filter.1 hw
+    exact mem_filter.2 ⟨near w hg, hw⟩
+  refine swap.trans ?_
+  have one : ∀ w ∈ D, ∑ R ∈ (nearSets (2 * n) ρ₀ {u}).filter (fun R ↦ w ∈ R),
+      Real.exp (-(c / 2) * R.card) ≤ 2 * Real.exp (-(c / 2)) := by
+    intro w _
+    have h : ∀ R ∈ (nearSets (2 * n) ρ₀ {u}).filter (fun R ↦ w ∈ R),
+        FootLinked R ∧ ∃ v ∈ ({w} : Finset (Cell 2)), v ∈ R := by
+      intro R hR
+      obtain ⟨hR, hw⟩ := mem_filter.1 hR
+      exact ⟨(mem_nearSets.1 hR).1, w, mem_singleton_self w, hw⟩
+    have := sum_exp_linked_le hc {w} _ h
+    rwa [card_singleton, Nat.cast_one, mul_one] at this
+  refine (sum_le_sum one).trans (le_of_eq ?_)
+  have card : D.card = (4 * Nat.sqrt n + 3) ^ 2 := by
+    rw [hD, Groups.card_cube]
+    ring
+  rw [sum_const, card, nsmul_eq_mul]
+  push_cast
+  ring
 
 end ColdIsing.Stepped
