@@ -122,9 +122,9 @@ theorem tsum_sum_range_mul {g h : ℕ → ℝ} (hg : PolyBound g) (hh : Rapid h)
       simpa using this
     have key : Summable fun p : ℕ × ℕ => ((p.1 : ℝ) + 1) ^ r * |h (p.1 + p.2)| := by
       rw [← (HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).summable_iff]
-      refine (summable_sigma_of_nonneg fun p => by positivity).2
+      refine (summable_sigma_of_nonneg fun p => mul_nonneg (pow_nonneg (by positivity) _) (abs_nonneg _)).2
         ⟨fun m => Summable.of_finite, ?_⟩
-      refine Summable.of_nonneg_of_le (fun m => tsum_nonneg fun p => by positivity)
+      refine Summable.of_nonneg_of_le (fun m => tsum_nonneg fun _ => mul_nonneg (pow_nonneg (by positivity) _) (abs_nonneg _))
         (fun m => ?_) (hh (r + 1))
       rw [tsum_fintype]
       have hb : ∀ p : antidiagonal m,
@@ -145,11 +145,11 @@ theorem tsum_sum_range_mul {g h : ℕ → ℝ} (hg : PolyBound g) (hh : Rapid h)
     exact mul_le_mul_of_nonneg_right (hC _) (abs_nonneg _)
   have h1 : ∑' p, P p = ∑' w, g w * sumFrom h w := by
     rw [hP'.tsum_prod]
-    exact tsum_congr fun w => tsum_mul_left
+    exact tsum_congr fun w => (tsum_mul_left : ∑' c, g w * h (w + c) = g w * ∑' c, h (w + c))
   have h2 : ∑' p, P p = ∑' z, (∑ w ∈ range (z + 1), g w) * h z := by
-    rw [← (HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).tsum_eq P,
-      ((HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).summable_iff.2 hP').tsum_sigma]
-    refine tsum_congr fun m => ?_
+    rw [← (HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).tsum_eq P]
+    refine (((HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).summable_iff.2
+      hP').tsum_sigma).trans (tsum_congr fun m => ?_)
     rw [tsum_fintype]
     have e : ∀ p : antidiagonal m,
         P ((HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)) ⟨m, p⟩) = g (p : ℕ × ℕ).1 * h m := by
@@ -224,11 +224,17 @@ theorem Hd_eq (a : ℕ → ℕ) (n : ℕ) {f : ℕ → ℝ} (hf : Rapid f) (d : 
       (fun u => if u < a (n - 1 - e) then Hd a n f e u else 0) with hF
     have hFr : ∀ e, Rapid (F e) := fun e => (hcut e).iterate _
     have e2 : Hd a n f d = fun z => sumFrom^[d] f z - ∑ e ∈ range d, F e z := ih
-    conv_lhs => rw [Hd, e1, sumFrom_sub hH (hcut d)]
-    conv_lhs => rw [e2]
-    rw [sumFrom_sub (hf.iterate d) (hsumR _ F hFr).1, (hsumR _ F hFr).2]
+    have k1 : Hd a n f (d + 1) = fun z => sumFrom (Hd a n f d) z
+        - sumFrom (fun u => if u < a (n - 1 - d) then Hd a n f d u else 0) z := by
+      rw [Hd, e1, sumFrom_sub hH (hcut d)]
+    have k2 : sumFrom (Hd a n f d) = fun z => sumFrom (sumFrom^[d] f) z
+        - ∑ e ∈ range d, sumFrom (F e) z := by
+      conv_lhs => rw [e2]
+      rw [sumFrom_sub (hf.iterate d) (hsumR _ F hFr).1, (hsumR _ F hFr).2]
+    rw [k1, k2]
     funext z
     rw [sum_range_succ, Function.iterate_succ', Function.comp_apply]
+    dsimp only
     have e3 : ∀ e ∈ range d, sumFrom (F e) z = sumFrom^[d + 1 - e]
         (fun u => if u < a (n - 1 - e) then Hd a n f e u else 0) z := by
       intro e he
@@ -237,7 +243,7 @@ theorem Hd_eq (a : ℕ → ℕ) (n : ℕ) {f : ℕ → ℝ} (hf : Rapid f) (d : 
         omega
       rw [this, Function.iterate_succ', Function.comp_apply]
     have e4 : d + 1 - d = 1 := by omega
-    rw [sum_congr rfl e3, e4, Function.iterate_one, e2]
+    rw [sum_congr rfl e3, e4, Function.iterate_one]
     ring
 
 section Matrices
@@ -400,7 +406,9 @@ theorem det_one_add_Lm : (1 + Lm a n).det = 1 := by
   refine prod_eq_one fun m _ => ?_
   have : (1 + Lm a n).toSquareBlock (fun p : Pts a n => p.1) m = 1 := by
     ext ⟨p, hp⟩ ⟨q, hq⟩
-    rw [Matrix.toSquareBlock_def, Matrix.of_apply, Matrix.add_apply]
+    change (1 + Lm a n) p q
+      = (1 : Matrix {x : Pts a n // x.1 = m} {x : Pts a n // x.1 = m} ℝ) ⟨p, hp⟩ ⟨q, hq⟩
+    rw [Matrix.add_apply]
     have h0 : Lm a n p q = 0 := by
       rw [Lm, Matrix.of_apply, if_neg]
       rw [hp, hq]

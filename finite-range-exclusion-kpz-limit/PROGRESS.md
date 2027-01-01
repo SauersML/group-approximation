@@ -59,8 +59,16 @@ Done:
   measure.
 * `Tasep/Contour.lean`: `F (-k)` and `Sbar` as integrals over circles.
 
-Next: steepest descent to `sKernel`; walk hitting to Brownian hitting; kernel
-limit; general starts; tightness; several times; `KPZExists`.
+* `Tasep/Steep.lean`: both kernel factors are one integral `core`; steepest
+  descent `Scaling.tendsto_core_S`, uniform bound `norm_core_le`.
+* `Tasep/WalkKernel.lean`: `det (1 - Kfin) = det (1 - Kt)`, `Kt` = sum of
+  `Afun * walkSum` minus geometric transition probabilities.
+* `Tasep/WalkExpect.lean`, `Hitting.lean`, `ContinuousMapping.lean`,
+  `WalkLimit.lean`: the walk expectation converges to the Brownian hitting
+  expectation (`tendsto_walkSum`, for a.e. level; uses Donsker of track D).
+
+Next: limit of `Kt` (Riemann sum over `w`, dominated), Fredholm limit;
+two sided form with `extKernel`; general starts; tightness; `KPZExists`.
 
 Needed from the process of the Challenge (whoever ports Harris): for finitely
 many TASEP particles the law of `state (exclusion (single 1 1))` is

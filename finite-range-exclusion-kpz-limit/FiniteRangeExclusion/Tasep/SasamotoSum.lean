@@ -387,7 +387,7 @@ theorem tsum_W_det : ∀ (n : ℕ) (a : ℕ → ℕ) (f : Fin n → ℕ → ℝ)
       have h1 : |(if a n ≤ q.1.1 then (1 : ℝ) else 0)| ≤ 1 := by split_ifs <;> simp
       have h2 : |∏ i, cell q.2 i (q.1.2 i)| ≤ 1 := by
         rw [abs_prod]
-        exact prod_le_one (fun _ _ => abs_nonneg _) fun _ _ => abs_cell_le _ _ _
+        exact prod_le_one₀ (fun _ _ => abs_nonneg _) fun _ _ => abs_cell_le _ _ _
       have h3 : |((-1 : ℝ)) ^ n| = 1 := by simp
       simp only [hP, hR, if_pos hmem, abs_mul, h3, one_mul]
       refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
@@ -476,9 +476,10 @@ theorem tsum_W_det : ∀ (n : ℕ) (a : ℕ → ℕ) (f : Fin n → ℕ → ℝ)
       swap
       · rw [if_neg ha, zero_mul, sum_eq_zero fun w _ => if_neg fun h => ha h.2.1, zero_mul]
       rw [if_pos ha, sum_congr rfl fun w hw =>
-        if_pos (⟨hsz, ha, hw⟩ : StrictMono z ∧ a n ≤ p.1 ∧ w ∈ box)]
+        if_pos (⟨hsz, ha, hw⟩ : StrictMono z ∧ a n ≤ p.1 ∧ w ∈ box), ← hbox]
       ring
-    rw [hL, hR, hsum.tsum_prod, (hsum.prod).tsum_prod]
+    rw [hL, hR, Summable.tsum_prod (f := fun p : ℕ × (Fin n → ℕ) => ∑' w, P p.1 w p.2)
+      hsum.prod]
     · refine tsum_congr fun t => ?_
       have ht : Summable fun q : (Fin n → ℕ) × (Fin n → ℕ) => P t q.2 q.1 := by
         have hinj : Function.Injective fun q : (Fin n → ℕ) × (Fin n → ℕ) => ((t, q.1), q.2) := by
