@@ -104,7 +104,7 @@ theorem proj_apply (δ : ℝ) (N : ℕ) (f : ℝ → ℝ) (x : ℝ) :
   rw [proj, BoundedContinuousFunction.coe_sum, Finset.sum_apply, Finset.sum_div,
     ← Finset.sum_coe_sort (Finset.Ico (-(N : ℤ)) N)]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [BoundedContinuousFunction.coe_smul, ramp_apply, smul_eq_mul, mul_div_assoc]
+  rw [BoundedContinuousFunction.coe_smul, Pi.smul_apply, ramp_apply, smul_eq_mul, mul_div_assoc]
   rfl
 
 theorem sum_Ico_int_sub (g : ℤ → ℝ) {a b : ℤ} (h : a ≤ b) :
@@ -305,7 +305,7 @@ def Fluct (P : Measure Ω) (f : Ω → ℝ → ℝ) (C h : ℝ) : Prop :=
 
 theorem measurable_incr {f : Ω → ℝ → ℝ} (hf : IsRandomPath f) (δ : ℝ) (N : ℕ) :
     Measurable fun ω => incr δ N (f ω) :=
-  measurable_pi_lambda _ fun _ => (hf.measurable _).sub (hf.measurable _)
+  measurable_pi_iff.2 fun _ => (hf.measurable _).sub (hf.measurable _)
 
 /-- The event that `|f y| > ε |y|` for some `|y| ≥ R` is unlikely for large `R`. -/
 theorem measureReal_tail_le [IsFiniteMeasure P] {f : Ω → ℝ → ℝ} (hf : IsRandomPath f)
@@ -403,7 +403,7 @@ theorem measureReal_dist_proj_le [IsFiniteMeasure P] {f : Ω → ℝ → ℝ} (h
       exact mul_le_mul_of_nonneg_left (by linarith) hε.le
   have hAb : P.real A ≤ 2 * C * ((N : ℝ) * δ) * δ / ε ^ 4 := by
     refine (measureReal_biUnion_finset_le _ _).trans ?_
-    refine (Finset.sum_le_sum fun j _ => hF ((j : ℝ) * δ) δ ε hhδ hδ hε).trans_eq ?_
+    refine (Finset.sum_le_sum fun (j : ℤ) _ => hF ((j : ℝ) * δ) δ ε hhδ hδ hε).trans_eq ?_
     rw [Finset.sum_const, Int.card_Ico, nsmul_eq_mul]
     have e : ((N : ℤ) - -(N : ℤ)).toNat = 2 * N := by omega
     rw [e]
@@ -420,19 +420,19 @@ theorem aestronglyMeasurable_wdiv [IsFiniteMeasure P] {f : Ω → ℝ → ℝ} (
   set c : ℕ → ℝ → ℝ := fun m x => max (-(m + 1 : ℝ)) (min (m + 1) x) with hc
   have cc : ∀ m, Continuous (c m) := fun m =>
     continuous_const.max (continuous_const.min continuous_id)
-  have cle : ∀ m x, |c m x| ≤ m + 1 := fun m x => abs_le.2 ⟨le_max_left _ _,
+  have cle : ∀ (m : ℕ) (x : ℝ), |c m x| ≤ m + 1 := fun m x => abs_le.2 ⟨le_max_left _ _,
     max_le (by linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]) (min_le_left _ _)⟩
-  have cid : ∀ m x, |x| ≤ (m : ℝ) + 1 → c m x = x := by
+  have cid : ∀ (m : ℕ) (x : ℝ), |x| ≤ (m : ℝ) + 1 → c m x = x := by
     intro m x hx
     have := abs_le.1 hx
     simp only [hc, min_eq_right this.2, max_eq_right this.1]
-  have hbound : ∀ ω m, ∃ M : ℝ, 0 ≤ M ∧ ∀ x, |f ω (c m x)| ≤ M := by
+  have hbound : ∀ ω (m : ℕ), ∃ M : ℝ, 0 ≤ M ∧ ∀ x, |f ω (c m x)| ≤ M := by
     intro ω m
     obtain ⟨M, hM⟩ := (isCompact_Icc (a := -(m + 1 : ℝ)) (b := m + 1)).exists_bound_of_continuousOn
       (hf.continuous ω).continuousOn
     refine ⟨max M 0, le_max_right _ _, fun x => ?_⟩
     exact (hM _ (abs_le.1 (cle m x))).trans (le_max_left _ _)
-  have hstop : ∀ ω m x, wdiv (fun y => f ω (c m y)) x = f ω (c m x) / (1 + |x|) := by
+  have hstop : ∀ ω (m : ℕ) (x : ℝ), wdiv (fun y => f ω (c m y)) x = f ω (c m x) / (1 + |x|) := by
     intro ω m x
     obtain ⟨M, -, hM⟩ := hbound ω m
     exact wdiv_apply ((hf.continuous ω).comp (cc m))
@@ -499,7 +499,7 @@ theorem aestronglyMeasurable_wdiv [IsFiniteMeasure P] {f : Ω → ℝ → ℝ} (
       · obtain ⟨M, hM0, hM⟩ := hbound ω m
         exact ⟨M, fun x => (abs_div_weight_le _ _).trans (hM x)⟩
       · rw [NR] at hz
-        have e : c m x = c m z := by
+        have ecm : c m x = c m z := by
           have hm0 : (0 : ℝ) ≤ m + 1 := by positivity
           rcases (abs_eq hm0).1 hz with h | h
           · subst h
@@ -518,7 +518,7 @@ theorem aestronglyMeasurable_wdiv [IsFiniteMeasure P] {f : Ω → ℝ → ℝ} (
             rw [cid m (-(m + 1)) (by rw [abs_neg, abs_of_nonneg hm0])]
             simp only [hc]
             exact max_eq_left ((min_le_right _ _).trans (by linarith))
-        rw [e, sub_self, abs_zero]
+        rw [ecm, sub_self, abs_zero]
         have : (0 : ℝ) ≤ 2 * (e / 4) := by linarith
         positivity
     rw [hinc, dist_comm]
