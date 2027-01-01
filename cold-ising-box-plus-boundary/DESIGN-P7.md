@@ -382,3 +382,10 @@ Atypical classes are added at the end by their probability (9.3).
   canonical one (`canonPath`); `Θ♭` uses it, and `Θ♭` of a block is the mean of the values on the
   block and on its mirror image.  Count: `exists_card_defects`, `exists_count_words`.  Weights:
   `wt_le`, `exists_small_tail` (first `c`, depending on `r`, `rm`, then `β`).
+* **Open in L12: the environment of a block field.**  `Θ♭` (`thAt`) is evaluated over any heights
+  for which the translated field is an environment of the reference box, and is `0` if there are
+  none.  L4 and the weight bound do not need existence.  Locality (`q_R` of a glued field equals that
+  of the block) does: still to construct `g` for a defect block.  Its far field is not that of a
+  path (`|v - u|` may exceed `n`), but for `Normal` blocks it is the two-valued step
+  `g x = 0 ↔ h (x 0) ≤ x 1`, `h` taking one value for `x 0 ≤ 0` and one for `x 0 > 0`.  Tameness
+  follows from `few_of_tail`, `Escapes` uses the direction `e₁`.
