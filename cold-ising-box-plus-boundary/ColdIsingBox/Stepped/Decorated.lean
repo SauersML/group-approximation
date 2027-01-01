@@ -88,11 +88,10 @@ theorem diagH_moved (s : ℤ) (σ : ℤ → ℤ) (w x : Cell 2) :
   have b : sm (x - w) = sm x - (w 0 + w 1) := by
     simp only [sm, Pi.sub_apply]
     ring
-  unfold diagH
-  dsimp only
-  rw [a, b]
-  refine if_congr ?_ rfl rfl
-  omega
+  have key : σ (tm s x - (w 0 - w 1)) + (w 0 + w 1) < sm x ↔ σ (tm s (x - w)) < sm (x - w) := by
+    rw [a, b]
+    omega
+  exact if_congr key rfl rfl
 
 /-- `Θ♭` does not change when the field and the set are translated together. -/
 theorem thRaw_shift (h : R.Nonempty) (w : Cell 2) :

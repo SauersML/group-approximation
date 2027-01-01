@@ -244,7 +244,8 @@ theorem exists_card_decorated (rm : ℕ) : ∃ c : ℝ, 0 ≤ c ∧
           rw [c] at rel
           exact ⟨linked, exists_anchor leB (a ▸ window) rel⟩
         · have := p.1.exc_nonneg
-          omega
+          have x : (∑ R ∈ p.2, R.card) ≤ E := by omega
+          convert x
     rw [card]
     refine count.trans (Real.exp_le_exp.2 ?_)
     have a := card_anchors_le (rm := rm) leB
@@ -252,10 +253,13 @@ theorem exists_card_decorated (rm : ℕ) : ∃ c : ℝ, 0 ≤ c ∧
       refine a.trans ?_
       rw [hM, mul_assoc, mul_assoc]
       refine Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ ?_)
-      nlinarith
+      have x : 9 * E ≤ (9 * rm + 332) * E := Nat.mul_le_mul_right _ (by omega)
+      rw [Nat.mul_succ]
+      omega
     have c : ((anchors B rm E).card : ℝ) ≤ M * (E + 1) := by exact_mod_cast b
     have e0 : (0 : ℝ) ≤ E := Nat.cast_nonneg _
-    nlinarith
+    rw [add_mul]
+    linarith only [c, e0]
   have split := card_eq_sum_card_fiberwise (f := key) (s := 𝔅) (t := 𝔅.image key)
     fun p hp ↦ mem_image_of_mem _ hp
   have total : (𝔅.card : ℝ) ≤ ((𝔅.image key).card : ℝ) * Real.exp ((5 + M) * (E + 1)) := by
