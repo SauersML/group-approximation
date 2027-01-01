@@ -68,7 +68,7 @@ theorem defect_flipD {p : P.DBlock} (h : P.Defect p) : P.Defect (flipD p h.sym) 
     have x := h.dec A hA
     refine ⟨footLinked_map mir x.linked, card_image_le.trans x.small, ?_, fun w hw ↦ ?_, ?_⟩
     · have e : nR P.rm P.N₀ (flipD p h.sym).1.b (A.image mirrorCell) =
-          nR P.rm P.N₀ p.1.b A := p.1.nR_mirror A
+          nR P.rm P.N₀ p.1.b A := nR_mirror p.1 A
       rw [e]
       exact x.relevant
     · obtain ⟨z, hz, rfl⟩ := mem_image.1 hw

@@ -311,7 +311,7 @@ theorem exists_card_defects (rm : ℕ) : ∃ c₁ : ℝ, 0 ≤ c₁ ∧
       · obtain ⟨A, hA, rfl⟩ := mem_image.1 hR
         have x := d.dec A hA
         refine ⟨footLinked_map mir x.linked, ?_, fun w hw ↦ ?_⟩
-        · rw [q.1.nR_mirror]
+        · rw [nR_mirror q.1]
           exact x.relevant
         · obtain ⟨z, hz, rfl⟩ := mem_image.1 hw
           have := x.inside z hz
