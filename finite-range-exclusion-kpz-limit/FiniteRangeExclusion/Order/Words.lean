@@ -6,6 +6,7 @@ module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.List.Count
+public import Mathlib.Data.Bool.Count
 public import Mathlib.Data.Finset.Max
 public import FiniteRangeExclusion.Order.Rings
 
@@ -513,9 +514,11 @@ theorem separate_high {a a' : ℤ} {w w' : List Bool} (h : Below a w a' w')
   refine ⟨ws.map fun r => (r.1, !r.2), ?_, ?_⟩
   · have := h2.mirror
     rw [runL_not, map_not_not] at this
-    simpa [map_not_not] using this
+    have e : ((fun x : Bool => !x) ∘ fun x => !x) = id := by funext x; simp
+    simpa [e] using this
   · have := h1.mirror
     rw [runL_not, map_not_not] at this
-    simpa [map_not_not] using this
+    have e : ((fun x : Bool => !x) ∘ fun x => !x) = id := by funext x; simp
+    simpa [e] using this
 
 end FiniteRangeExclusion
