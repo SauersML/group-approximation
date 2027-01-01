@@ -141,7 +141,7 @@ lemma exists_edge : ∀ (g : List ℂ) (t : ℝ), 2 ≤ g.length → 0 ≤ t →
       refine ⟨i + 1, by simpa using hi, ?_, ?_, ?_, ?_⟩
       · rw [time_cons]; linarith
       · rw [time_cons]; linarith
-      · rw [time_cons, time_cons, h3, add_assoc]; rfl
+      · rw [time_cons a b, h3, time_cons a b, add_assoc]; rfl
       · rw [poly, if_neg (not_le.2 h)]
         exact h4
 
