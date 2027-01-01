@@ -59,10 +59,8 @@ def re (v : X) : E →ᵃ[ℝ] ℝ := Complex.reLm.toAffineMap.comp (D.w v)
 /-- The imaginary part of `w v`. -/
 def im (v : X) : E →ᵃ[ℝ] ℝ := Complex.imLm.toAffineMap.comp (D.w v)
 
-omit [FiniteDimensional ℝ E] [Fintype X] [DecidableEq X] in
 @[simp] theorem re_apply (v : X) (x : E) : D.re v x = (D.w v x).re := rfl
 
-omit [FiniteDimensional ℝ E] [Fintype X] [DecidableEq X] in
 @[simp] theorem im_apply (v : X) (x : E) : D.im v x = (D.w v x).im := rfl
 
 /-- The pairs of vertices that are not joined. -/
@@ -90,7 +88,6 @@ def P1 (ε R ν : ℝ) : D.Index × (X → Bool × Bool) → E →ᵃ[ℝ] ℝ :
   D.f ε R c.1 + ν • ∑ v, ((if (c.2 v).1 then (1 : ℝ) else -1) • D.re v +
     (if (c.2 v).2 then (1 : ℝ) else -1) • D.im v)
 
-omit [FiniteDimensional ℝ E] [Fintype X] [DecidableEq X] in
 theorem sum_apply' {ι : Type*} (s : Finset ι) (g : ι → E →ᵃ[ℝ] ℝ) (x : E) :
     (∑ j ∈ s, g j) x = ∑ j ∈ s, g j x := by
   classical
@@ -98,7 +95,6 @@ theorem sum_apply' {ι : Type*} (s : Finset ι) (g : ι → E →ᵃ[ℝ] ℝ) (
   | empty => simp
   | insert a s ha ih => simp [Finset.sum_insert ha, ih]
 
-omit [DecidableEq X] in
 theorem P1_apply (ε R ν : ℝ) (c : D.Index × (X → Bool × Bool)) (x : E) :
     D.P1 ε R ν c x = D.f ε R c.1 x + ν * ∑ v, ((if (c.2 v).1 then (1 : ℝ) else -1) * (D.w v x).re +
       (if (c.2 v).2 then (1 : ℝ) else -1) * (D.w v x).im) := by
@@ -109,13 +105,11 @@ theorem P1_apply (ε R ν : ℝ) (c : D.Index × (X → Bool × Bool)) (x : E) :
 def signs (x : E) : X → Bool × Bool := fun v =>
   (decide (0 ≤ (D.w v x).re), decide (0 ≤ (D.w v x).im))
 
-omit [FiniteDimensional ℝ E] [Fintype X] [DecidableEq X] in
 theorem sign_mul_le (b : Bool) (r : ℝ) : (if b then (1 : ℝ) else -1) * r ≤ |r| := by
   cases b
   · simpa using neg_le_abs r
   · simpa using le_abs_self r
 
-omit [FiniteDimensional ℝ E] [Fintype X] [DecidableEq X] in
 theorem sign_mul_eq (r : ℝ) : (if decide (0 ≤ r) then (1 : ℝ) else -1) * r = |r| := by
   by_cases h : 0 ≤ r
   · simp [h, abs_of_nonneg h]
@@ -124,11 +118,9 @@ theorem sign_mul_eq (r : ℝ) : (if decide (0 ≤ r) then (1 : ℝ) else -1) * r
 /-- `∑ |re w| + |im w|`. -/
 def absSum (x : E) : ℝ := ∑ v, (|(D.w v x).re| + |(D.w v x).im|)
 
-omit [FiniteDimensional ℝ E] [DecidableEq X] in
 theorem absSum_nonneg (x : E) : 0 ≤ D.absSum x :=
   Finset.sum_nonneg fun _ _ => add_nonneg (abs_nonneg _) (abs_nonneg _)
 
-omit [DecidableEq X] in
 theorem P1_signs (ε R ν : ℝ) (c : D.Index) (x : E) :
     D.P1 ε R ν (c, D.signs x) x = D.f ε R c x + ν * D.absSum x := by
   rw [D.P1_apply]
@@ -137,7 +129,6 @@ theorem P1_signs (ε R ν : ℝ) (c : D.Index) (x : E) :
     simp only [signs]
     rw [sign_mul_eq, sign_mul_eq]
 
-omit [DecidableEq X] in
 theorem mem_poly_P1 {ε R ν : ℝ} (hν : 0 ≤ ν) {x : E} :
     x ∈ poly (D.P1 ε R ν) ↔ ∀ c, D.f ε R c x + ν * D.absSum x ≤ 1 := by
   constructor
@@ -150,14 +141,12 @@ theorem mem_poly_P1 {ε R ν : ℝ} (hν : 0 ≤ ν) {x : E} :
     refine add_le_add le_rfl (mul_le_mul_of_nonneg_left ?_ hν)
     exact Finset.sum_le_sum fun v _ => add_le_add (sign_mul_le _ _) (sign_mul_le _ _)
 
-omit [DecidableEq X] in
 theorem f_le_of_mem {ε R ν : ℝ} (hν : 0 ≤ ν) {x : E} (hx : x ∈ poly (D.P1 ε R ν)) (c : D.Index) :
     D.f ε R c x ≤ 1 := by
   have h := (D.mem_poly_P1 hν).1 hx c
   have := mul_nonneg hν (D.absSum_nonneg x)
   linarith
 
-omit [DecidableEq X] in
 theorem isCompact_poly {ε R ν : ℝ} (hν : 0 ≤ ν) (hR : 0 < R) : IsCompact (poly (D.P1 ε R ν)) := by
   have hcl : IsClosed (poly (D.P1 ε R ν)) := by
     have h : poly (D.P1 ε R ν) = ⋂ c, {x | D.P1 ε R ν c x ≤ 1} := by
@@ -266,7 +255,6 @@ def OnPlane (v : X) (r : Finset E) : Prop := ∀ x ∈ r, D.w v x = 0
 def flip (u : X) (b : Bool) (s : X → Bool × Bool) : X → Bool × Bool :=
   Function.update s u (if b then (!(s u).1, (s u).2) else ((s u).1, !(s u).2))
 
-omit [FiniteDimensional ℝ E] [Fintype X] in
 theorem sign_not (a : Bool) : (if (!a) then (1 : ℝ) else -1) = -(if a then (1 : ℝ) else -1) := by
   cases a <;> simp
 
@@ -325,7 +313,6 @@ theorem sign_of_active {ε R ν : ℝ} (hν : 0 < ν) {x : E} (hx : x ∈ poly (
 
 /-! ## Zero sets of signed functions on a hull -/
 
-omit [FiniteDimensional ℝ E] [Fintype X] [DecidableEq X] in
 /-- A point of a hull where a nonnegative affine function vanishes lies in the hull of the points
 where it vanishes. -/
 theorem mem_convexHull_zero {V : Finset E} (u : E →ᵃ[ℝ] ℝ) (hu : ∀ v ∈ V, 0 ≤ u v) {x : E}
@@ -361,7 +348,6 @@ def cons (ε R ν : ℝ) (S : Finset X) :
     (if p.2.2 then (1 : ℝ) else -1) • (if p.2.1 then D.re p.1.1 else D.im p.1.1) +
       AffineMap.const ℝ E 1
 
-omit [DecidableEq X] in
 theorem mem_poly_cons {ε R ν : ℝ} {S : Finset X} {x : E} :
     x ∈ poly (D.cons ε R ν S) ↔ x ∈ poly (D.P1 ε R ν) ∧ ∀ v ∈ S, D.w v x = 0 := by
   constructor
@@ -382,7 +368,6 @@ theorem mem_poly_cons {ε R ν : ℝ} {S : Finset X} {x : E} :
       simp only [cons, Sum.elim_inr, AffineMap.coe_add, Pi.add_apply, AffineMap.coe_smul,
         Pi.smul_apply, AffineMap.const_apply, h0, smul_zero, zero_add, le_refl]
 
-omit [DecidableEq X] in
 theorem isCompact_cons {ε R ν : ℝ} (hc : IsCompact (poly (D.P1 ε R ν))) (S : Finset X) :
     IsCompact (poly (D.cons ε R ν S)) := by
   refine hc.of_isClosed_subset ?_ fun x hx => (D.mem_poly_cons.1 hx).1
@@ -399,31 +384,28 @@ abbrev PFace (ε R ν : ℝ) (S : Finset X) : Type _ :=
 
 variable {ε R ν : ℝ}
 
-omit [DecidableEq X] in
 theorem hull_face_subset {S : Finset X} (r : D.PFace ε R ν S) :
     convexHull ℝ (r.1.1 : Set E) ⊆ poly (D.cons ε R ν S) :=
   convexHull_min (fun u hu => D.mem_poly_cons.2
     ⟨mem_poly_of_mem_vertices _ (subset_of_isProperFace _ r.1.2 hu), fun v hv => r.2 v hv u hu⟩)
     (convex_poly _)
 
-omit [DecidableEq X] in
 /-- A point of the polytope at which the mean of a face is `1` lies on the face. -/
 theorem mem_hull_of_meanOn (hc : IsCompact (poly (D.P1 ε R ν))) (r : Face (D.P1 ε R ν)) {x : E}
     (hx : x ∈ poly (D.P1 ε R ν)) (h : meanOn (D.P1 ε R ν) r.1 x = 1) :
     x ∈ convexHull ℝ (r.1 : Set E) := by
-  set l := D.P1 ε R ν with hl
-  have hne := activeOn_nonempty l r.2
-  set u : E →ᵃ[ℝ] ℝ := AffineMap.const ℝ E 1 - meanOn l r.1 with hu
-  have hux : ∀ y, u y = 1 - meanOn l r.1 y := fun y => rfl
-  have h1 := mem_convexHull_zero (V := vertices l) u
-    (fun v hv => by rw [hux]; linarith [meanOn_le l hne (mem_poly_of_mem_vertices l hv)])
-    (by rw [convexHull_vertices l hc]; exact hx) (by rw [hux, h, sub_self])
+  have hne := activeOn_nonempty (D.P1 ε R ν) r.2
+  set u : E →ᵃ[ℝ] ℝ := AffineMap.const ℝ E 1 - meanOn (D.P1 ε R ν) r.1 with hu
+  have hux : ∀ y, u y = 1 - meanOn (D.P1 ε R ν) r.1 y := fun y => rfl
+  have h1 := mem_convexHull_zero (V := vertices (D.P1 ε R ν)) u
+    (fun v hv => by rw [hux]; linarith [meanOn_le (D.P1 ε R ν) hne (mem_poly_of_mem_vertices (D.P1 ε R ν) hv)])
+    (by rw [convexHull_vertices (D.P1 ε R ν) hc]; exact hx) (by rw [hux, h, sub_self])
   refine convexHull_mono (fun v hv => ?_) h1
-  have h2 : meanOn l r.1 v = 1 := by
+  have h2 : meanOn (D.P1 ε R ν) r.1 v = 1 := by
     have := hv.2
     rw [hux] at this
     linarith
-  exact ((polyFaces l).eq_iff r v hv.1).1 h2
+  exact ((polyFaces (D.P1 ε R ν)).eq_iff r v hv.1).1 h2
 
 /-- **The faces of the plane cut with the polytope**, as data for the cutting lemma. -/
 def planeFaces (hc : IsCompact (poly (D.P1 ε R ν))) (S : Finset X) (hS : D.Simp S)
@@ -489,72 +471,71 @@ theorem exists_face_on_planes (hν : 0 < ν) (hc : IsCompact (poly (D.P1 ε R ν
       (∀ x ∈ convexHull ℝ (q.1 : Set E), (∀ v ∈ S, D.w v x = 0) → x ∈ convexHull ℝ (R' : Set E)) ∧
       (R'.Nonempty → IsProperFace (D.P1 ε R ν) R') := by
   classical
-  set l := D.P1 ε R ν with hl
   have := Fintype.ofFinite (D.Index × (X → Bool × Bool))
   obtain ⟨⟨T, hT, hqT⟩, -, hp⟩ := q.2
   obtain ⟨⟨c, s⟩, hcr⟩ := activeOn_nonempty _ q.2
   have hcs := (mem_activeOn _).1 hcr
   set T' : Set (D.Index × (X → Bool × Bool)) :=
     T ∪ {j | ∃ u ∈ S, ∃ b : Bool, j = (c, flip u b s)} with hT'
-  have hqP : convexHull ℝ (q.1 : Set E) ⊆ poly l :=
+  have hqP : convexHull ℝ (q.1 : Set E) ⊆ poly (D.P1 ε R ν) :=
     convexHull_min (fun u hu => mem_poly_of_mem_vertices _ (subset_of_isProperFace _ q.2 hu))
       (convex_poly _)
-  have hsub : faceOf l T' ⊆ q.1 := by
+  have hsub : faceOf (D.P1 ε R ν) T' ⊆ q.1 := by
     intro v hv
     rw [hqT]
     rw [mem_faceOf] at hv ⊢
     exact ⟨hv.1, fun j hj => hv.2 j (Or.inl hj)⟩
-  have hplane : ∀ u ∈ S, D.OnPlane u (faceOf l T') := by
+  have hplane : ∀ u ∈ S, D.OnPlane u (faceOf (D.P1 ε R ν) T') := by
     intro u hu x hx
     have hxq : x ∈ q.1 := hsub hx
-    have hxv := (mem_faceOf l).1 hx
-    have hxP := mem_poly_of_mem_vertices l hxv.1
+    have hxv := (mem_faceOf (D.P1 ε R ν)).1 hx
+    have hxP := mem_poly_of_mem_vertices (D.P1 ε R ν) hxv.1
     have key : ∀ b : Bool, (if b then (D.w u x).re else (D.w u x).im) = 0 := by
       intro b
       have h1 := hxv.2 (c, flip u b s) (Or.inr ⟨u, hu, b, rfl⟩)
-      rw [hl, D.P1_flip, D.sign_of_active hν hxP c s (hcs x hxq) u b, ← hl, hcs x hxq] at h1
+      rw [D.P1_flip, D.sign_of_active hν hxP c s (hcs x hxq) u b, hcs x hxq] at h1
       have h2 : ν * |if b then (D.w u x).re else (D.w u x).im| = 0 := by linarith
       exact abs_eq_zero.1 ((mul_eq_zero.1 h2).resolve_left hν.ne')
     exact Complex.ext (key true) (key false)
   have hone : ∀ x ∈ convexHull ℝ (q.1 : Set E), ∀ j : D.Index × (X → Bool × Bool),
-      (∀ v ∈ q.1, l j v = 1) → l j x = 1 := by
+      (∀ v ∈ q.1, (D.P1 ε R ν) j v = 1) → (D.P1 ε R ν) j x = 1 := by
     intro x hx j hj
-    have : (q.1 : Set E) ⊆ l j ⁻¹' {1} := fun u hu => hj u hu
+    have : (q.1 : Set E) ⊆ (D.P1 ε R ν) j ⁻¹' {1} := fun u hu => hj u hu
     exact convexHull_min this ((convex_singleton (1 : ℝ)).affine_preimage _) hx
   have hhull : ∀ x ∈ convexHull ℝ (q.1 : Set E), (∀ v ∈ S, D.w v x = 0) →
-      x ∈ convexHull ℝ (faceOf l T' : Set E) := by
+      x ∈ convexHull ℝ (faceOf (D.P1 ε R ν) T' : Set E) := by
     intro x hx hx0
-    have hT'x : ∀ j ∈ T', l j x = 1 := by
+    have hT'x : ∀ j ∈ T', (D.P1 ε R ν) j x = 1 := by
       rintro j (hj | ⟨u, hu, b, rfl⟩)
       · refine hone x hx j fun v hv => ?_
         rw [hqT] at hv
-        exact ((mem_faceOf l).1 hv).2 j hj
+        exact ((mem_faceOf (D.P1 ε R ν)).1 hv).2 j hj
       · have h0 : (if b then (D.w u x).re else (D.w u x).im) = 0 := by
           cases b <;> simp [hx0 u hu]
-        rw [hl, D.P1_flip, h0, mul_zero, mul_zero, sub_zero, ← hl]
+        rw [D.P1_flip, h0, mul_zero, mul_zero, sub_zero]
         exact hone x hx _ hcs
     set t := T'.toFinite.toFinset with ht
-    set g : E →ᵃ[ℝ] ℝ := ∑ j ∈ t, (AffineMap.const ℝ E 1 - l j) with hg
-    have hgx : ∀ y, g y = ∑ j ∈ t, (1 - l j y) := fun y => by
+    set g : E →ᵃ[ℝ] ℝ := ∑ j ∈ t, (AffineMap.const ℝ E 1 - (D.P1 ε R ν) j) with hg
+    have hgx : ∀ y, g y = ∑ j ∈ t, (1 - (D.P1 ε R ν) j y) := fun y => by
       rw [hg, sum_apply']
       rfl
-    have h1 := mem_convexHull_zero (V := vertices l) g
+    have h1 := mem_convexHull_zero (V := vertices (D.P1 ε R ν)) g
       (fun v hv => by
         rw [hgx]
-        exact Finset.sum_nonneg fun j _ => sub_nonneg.2 (mem_poly_of_mem_vertices l hv j))
-      (by rw [convexHull_vertices l hc]; exact hqP hx)
+        exact Finset.sum_nonneg fun j _ => sub_nonneg.2 (mem_poly_of_mem_vertices (D.P1 ε R ν) hv j))
+      (by rw [convexHull_vertices (D.P1 ε R ν) hc]; exact hqP hx)
       (by
         rw [hgx]
         refine Finset.sum_eq_zero fun j hj => ?_
         rw [hT'x j (T'.toFinite.mem_toFinset.1 hj), sub_self])
     refine convexHull_mono (fun v hv => ?_) h1
-    refine (mem_faceOf l).2 ⟨hv.1, fun j hj => ?_⟩
+    refine (mem_faceOf (D.P1 ε R ν)).2 ⟨hv.1, fun j hj => ?_⟩
     have h2 := hv.2
     rw [hgx] at h2
     have h3 := (Finset.sum_eq_zero_iff_of_nonneg fun j _ =>
-      sub_nonneg.2 (mem_poly_of_mem_vertices l hv.1 j)).1 h2 j (T'.toFinite.mem_toFinset.2 hj)
+      sub_nonneg.2 (mem_poly_of_mem_vertices (D.P1 ε R ν) hv.1 j)).1 h2 j (T'.toFinite.mem_toFinset.2 hj)
     linarith
-  refine ⟨faceOf l T', hsub, hplane, hhull, fun hne => ⟨⟨T', ?_, rfl⟩, hne, fun h => ?_⟩⟩
+  refine ⟨faceOf (D.P1 ε R ν) T', hsub, hplane, hhull, fun hne => ⟨⟨T', ?_, rfl⟩, hne, fun h => ?_⟩⟩
   · exact hT.mono subset_union_left
   · exact hp (h.trans hsub)
 
@@ -566,23 +547,22 @@ theorem eventually_off_plane (hν : 0 < ν)
     ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ x ∈ poly (D.cons ε R ν S),
       (∀ r : D.PFace ε R ν S, 0 ≤ D.gfun t r.1 x) → 0 < D.gfun t q x := by
   classical
-  set l := D.P1 ε R ν with hl
   set V := vertices (D.cons ε R ν S) with hV
-  have hVP : ∀ v ∈ V, v ∈ poly l := fun v hv =>
+  have hVP : ∀ v ∈ V, v ∈ poly (D.P1 ε R ν) := fun v hv =>
     (D.mem_poly_cons.1 (mem_poly_of_mem_vertices _ hv)).1
   have hVS : ∀ v ∈ V, ∀ u ∈ S, D.w u v = 0 := fun v hv =>
     (D.mem_poly_cons.1 (mem_poly_of_mem_vertices _ hv)).2
   have hull : convexHull ℝ (V : Set E) = poly (D.cons ε R ν S) :=
     convexHull_vertices _ (D.isCompact_cons hc S)
-  set d : E →ᵃ[ℝ] ℝ := AffineMap.const ℝ E 1 - meanOn l q.1 with hd
+  set d : E →ᵃ[ℝ] ℝ := AffineMap.const ℝ E 1 - meanOn (D.P1 ε R ν) q.1 with hd
   have hd0 : ∀ v ∈ V, 0 ≤ d v := fun v hv => by
-    change 0 ≤ 1 - meanOn l q.1 v
-    linarith [meanOn_le l (activeOn_nonempty l q.2) (hVP v hv)]
+    change 0 ≤ 1 - meanOn (D.P1 ε R ν) q.1 v
+    linarith [meanOn_le (D.P1 ε R ν) (activeOn_nonempty (D.P1 ε R ν) q.2) (hVP v hv)]
   obtain ⟨R', hR'q, hR'S, hR'hull, hR'face⟩ := D.exists_face_on_planes hν hc S q
   have hdq : ∀ v ∈ V, d v = 0 → v ∈ R' := by
     intro v hv h
-    change 1 - meanOn l q.1 v = 0 at h
-    have h1 := D.mem_hull_of_meanOn hc q (hVP v hv) (by rw [← hl]; linarith)
+    change 1 - meanOn (D.P1 ε R ν) q.1 v = 0 at h
+    have h1 := D.mem_hull_of_meanOn hc q (hVP v hv) (by linarith)
     have h2 := hR'hull v h1 (hVS v hv)
     have h3 : v ∈ (poly (D.cons ε R ν S)).extremePoints ℝ :=
       (finite_extremePoints _).mem_toFinset.1 hv
@@ -602,42 +582,40 @@ theorem eventually_off_plane (hν : 0 < ν)
       (fun _ _ => zero_le_one) hd0 hpos
     filter_upwards [eventually_mul_pow_lt C (a := 0) (b := D.dim q + 1) (by omega)] with t ht x hx _
     have h1 := h x (by rw [hull]; exact hx)
-    change (1 : ℝ) ≤ C * (1 - meanOn l q.1 x) at h1
+    change (1 : ℝ) ≤ C * (1 - meanOn (D.P1 ε R ν) q.1 x) at h1
     rw [pow_zero] at ht
     unfold gfun
-    rw [← hl]
     by_contra hh
-    have : C * (1 - meanOn l q.1 x) ≤ C * t ^ (D.dim q + 1) :=
+    have : C * (1 - meanOn (D.P1 ε R ν) q.1 x) ≤ C * t ^ (D.dim q + 1) :=
       mul_le_mul_of_nonneg_left (by linarith [not_lt.1 hh]) hC.le
     linarith
   · have hface := hR'face hne
     set q' : D.PFace ε R ν S := ⟨⟨R', hface⟩, hR'S⟩ with hq'
     have hlt : D.dim q'.1 < D.dim q := by
-      refine (polyFaces l).dim_lt (Finset.ssubset_iff_subset_ne.2 ⟨hR'q, fun e => hq ?_⟩)
+      refine (polyFaces (D.P1 ε R ν)).dim_lt (Finset.ssubset_iff_subset_ne.2 ⟨hR'q, fun e => hq ?_⟩)
       change R' = q.1 at e
       exact e ▸ hR'S
-    set d' : E →ᵃ[ℝ] ℝ := AffineMap.const ℝ E 1 - meanOn l R' with hd'
+    set d' : E →ᵃ[ℝ] ℝ := AffineMap.const ℝ E 1 - meanOn (D.P1 ε R ν) R' with hd'
     have hd'0 : ∀ v ∈ V, 0 ≤ d' v := fun v hv => by
-      change 0 ≤ 1 - meanOn l R' v
-      linarith [meanOn_le l (activeOn_nonempty l hface) (hVP v hv)]
+      change 0 ≤ 1 - meanOn (D.P1 ε R ν) R' v
+      linarith [meanOn_le (D.P1 ε R ν) (activeOn_nonempty (D.P1 ε R ν) hface) (hVP v hv)]
     have hzero : ∀ v ∈ V, d v = 0 → d' v = 0 := by
       intro v hv h
       have hvR := hdq v hv h
-      change 1 - meanOn l R' v = 0
-      have := ((polyFaces l).eq_iff q'.1 v (subset_of_isProperFace l hface hvR)).2 hvR
-      change meanOn l R' v = 1 at this
+      change 1 - meanOn (D.P1 ε R ν) R' v = 0
+      have := ((polyFaces (D.P1 ε R ν)).eq_iff q'.1 v (subset_of_isProperFace (D.P1 ε R ν) hface hvR)).2 hvR
+      change meanOn (D.P1 ε R ν) R' v = 1 at this
       rw [this, sub_self]
     obtain ⟨C, hC, h⟩ := exists_le_mul_of_zero (V := V) d' d hd'0 hd0 hzero
     filter_upwards [eventually_mul_pow_lt C (a := D.dim q'.1 + 1) (b := D.dim q + 1)
       (by omega)] with t ht x hx hall
     have h1 := h x (by rw [hull]; exact hx)
-    change 1 - meanOn l R' x ≤ C * (1 - meanOn l q.1 x) at h1
+    change 1 - meanOn (D.P1 ε R ν) R' x ≤ C * (1 - meanOn (D.P1 ε R ν) q.1 x) at h1
     have h2 := hall q'
     unfold gfun at h2 ⊢
-    rw [← hl] at h2 ⊢
-    change 0 ≤ 1 - t ^ (D.dim q'.1 + 1) - meanOn l R' x at h2
+    change 0 ≤ 1 - t ^ (D.dim q'.1 + 1) - meanOn (D.P1 ε R ν) R' x at h2
     by_contra hh
-    have : C * (1 - meanOn l q.1 x) ≤ C * t ^ (D.dim q + 1) :=
+    have : C * (1 - meanOn (D.P1 ε R ν) q.1 x) ≤ C * t ^ (D.dim q + 1) :=
       mul_le_mul_of_nonneg_left (by linarith [not_lt.1 hh]) hC.le
     linarith
 
