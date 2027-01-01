@@ -358,3 +358,13 @@ counting lemmas), BlockData, BaseCode, CellCode, BlockCount.
 Main statement: `exists_card_blocks` (BlockCount.lean).
 Next: decorations (sets R) in the count, decorated blocks and weights, then
 L10, rest of L12, L13, L14, L16, L17, S1-S4, section 9, P7 assembly, P8.
+
+## P7: the strip model (S1-S5)
+
+* `Stepped/Decorated.lean` (`Θ♭`, translation invariance, L4), `BlockDeco.lean` (mirror-symmetric
+  `Θ♭`, `x_R`, `q_R`), `BlockWeight.lean` (`X B`, `wt`, mirror invariance), `Defect.lean` (defect
+  blocks, L7 consequences, count), `Model.lean` (`Par`, `strips`, `code`, `isDefect_code`,
+  `exists_count_words`), `ModelSym.lean` (`symm_kinds`), `Weight.lean` (`wt_le`,
+  `exists_small_tail`, `good_kinds`).  CI: see the last `cold-ising box` run.
+* Next: L12 (reference weight; needs the exact x-part of glued fields), L13, L10, L14, L16, L17,
+  §9 points 2 and 3, assembly of P7.

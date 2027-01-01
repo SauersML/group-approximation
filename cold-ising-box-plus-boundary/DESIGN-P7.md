@@ -375,3 +375,10 @@ Atypical classes are added at the end by their probability (9.3).
   straight tails give finitely many finite walls (`few_of_tail`).
 * **Blocks** (section 3): `Block r N₀ s` is (duration, end positions, field); decorations are to be
   added as a separate component.  `attach` and `exists_block` are the two directions of L8.
+* **The strip model** (`Stepped/Decorated.lean` to `Weight.lean`).  A defect block has tails which
+  continue its *first* step (`Block.SymNormal`: the block, or its mirror image according to the
+  first step, is `Normal`), so the set of defects is invariant under the mirror image.  The field
+  does not determine the path of a `Block` at the times inside, so the path of a defect is the
+  canonical one (`canonPath`); `Θ♭` uses it, and `Θ♭` of a block is the mean of the values on the
+  block and on its mirror image.  Count: `exists_card_defects`, `exists_count_words`.  Weights:
+  `wt_le`, `exists_small_tail` (first `c`, depending on `r`, `rm`, then `β`).
