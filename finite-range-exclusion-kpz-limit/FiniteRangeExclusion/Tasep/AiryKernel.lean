@@ -273,4 +273,40 @@ theorem abs_S_le {t x u η : ℝ} (ht : 0 ≤ t) (h : 0 < t ∨ 0 < x) (hη : 0 
   gcongr
   exact (abs_re_le_norm _).trans (norm_lineInt_le hη)
 
+/-- `S t` is continuous in the two variables, for `t > 0`. -/
+theorem continuous_S {t : ℝ} (ht : 0 < t) : Continuous fun q : ℝ × ℝ => S t q.1 q.2 := by
+  refine continuous_iff_continuousAt.2 fun q₀ => ?_
+  set η : ℝ := (|q₀.1| + 2) / t with hη
+  have htη : t * η = |q₀.1| + 2 := by
+    rw [hη]
+    field_simp
+  have hev : ∀ᶠ q : ℝ × ℝ in 𝓝 q₀, 1 ≤ t * η + q.1 ∧ |q.1| ≤ |q₀.1| + 1 ∧
+      |q.2| ≤ |q₀.2| + 1 := by
+    have h1 : ∀ᶠ q : ℝ × ℝ in 𝓝 q₀, dist q q₀ < 1 := Metric.ball_mem_nhds _ one_pos
+    filter_upwards [h1] with q hq
+    rw [Prod.dist_eq, max_lt_iff, Real.dist_eq, Real.dist_eq] at hq
+    have a1 := abs_sub_abs_le_abs_sub q.1 q₀.1
+    have a2 := abs_sub_abs_le_abs_sub q.2 q₀.2
+    have a3 := (abs_lt.1 hq.1).1
+    have a4 := neg_abs_le q₀.1
+    exact ⟨by linarith, by linarith [hq.1], by linarith [hq.2]⟩
+  have hc : ContinuousAt (fun q : ℝ × ℝ => lineInt t q.1 q.2 η) q₀ := by
+    refine continuousAt_of_dominated (bound := fun s => Real.exp (|t| * |η| ^ 3 / 3
+      + (|q₀.1| + 1) * |η| ^ 2 + (|q₀.2| + 1) * |η|) * Real.exp (-1 * s ^ 2))
+      (.of_forall fun q => (continuous_integrand t q.1 q.2 η).aestronglyMeasurable) ?_
+      ((integrable_exp_neg_mul_sq one_pos).const_mul _) (ae_of_all _ fun s => ?_)
+    · filter_upwards [hev] with q hq
+      refine ae_of_all _ fun s => (norm_integrand_le hq.1 le_rfl).trans ?_
+      refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 ?_) (Real.exp_nonneg _)
+      have b1 := mul_le_mul_of_nonneg_right hq.2.1 (sq_nonneg |η|)
+      have b2 := mul_le_mul_of_nonneg_right hq.2.2 (abs_nonneg η)
+      linarith
+    · unfold integrand phase
+      fun_prop
+  have hS : ContinuousAt (fun q : ℝ × ℝ => (lineInt t q.1 q.2 η).re / (2 * π)) q₀ :=
+    (Complex.continuous_re.continuousAt.comp hc).div_const _
+  refine hS.congr (hev.mono fun q hq => ?_)
+  exact (S_eq ht.le (Or.inl ht) (lt_of_lt_of_le one_pos hq.1)).symm
+
+
 end FiniteRangeExclusion.Airy

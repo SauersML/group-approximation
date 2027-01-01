@@ -62,11 +62,11 @@ theorem exponent_eq {p k : ℕ} {t c δ E F : ℝ} (hδ : δ ≠ 0) (hp : (p : �
 
 /-- **Cubic decay.** The constants depend only on the time and on the bounds for the data. -/
 theorem exists_decay {T K C : ℝ} (hT : 0 < T) (hK : 0 ≤ K) (hC : 0 ≤ C) :
-    ∃ M κ δ₀ : ℝ, 0 < M ∧ 0 < κ ∧ 0 < δ₀ ∧ ∀ (p k : ℕ) (t δ σ E F : ℝ),
+    ∃ M κ δ₀ : ℝ, 0 < M ∧ 0 < κ ∧ 0 < δ₀ ∧ ∀ (p k : ℕ) (t δ σ E F e : ℝ), 0 ≤ e →
       0 < δ → δ ≤ δ₀ → 99 / 100 * T ≤ δ ^ 3 * t / 2 → δ ^ 3 * t / 2 ≤ 101 / 100 * T →
       (p : ℝ) = t / 4 - E / δ ^ 2 → (k : ℝ) = t / 2 - p - F / δ → 0 ≤ σ →
-      σ * δ ≤ 51 / 100 * T → δ ^ 3 * k ≤ 51 / 100 * T → E ≤ -σ + K → -σ - K ≤ E →
-      -(C * (1 + σ)) - K ≤ F →
+      σ * δ ≤ 51 / 100 * T → δ ^ 3 * k ≤ 51 / 100 * T → E ≤ -σ + K + δ * e →
+      -σ - K ≤ E → -(C * (1 + σ)) - K + e ≤ F →
       δ⁻¹ * ‖core p (-(k : ℤ)) t (1 - (6 / 5 * min σ (3 * T / (8 * δ)) / T
           + (3 * K / T + 1)) * δ)‖ ≤ M * Real.exp (-(κ * σ ^ 3)) := by
   set c0 : ℝ := 3 * K / T + 1 with hc0
@@ -91,7 +91,7 @@ theorem exists_decay {T K C : ℝ} (hT : 0 < T) (hK : 0 ≤ K) (hC : 0 ≤ C) :
     positivity
   · exact lt_min (div_pos one_pos (by linarith))
       (lt_min (div_pos hT (by linarith)) (by norm_num))
-  intro p k t δ σ E F hδ hδ0 ht1 ht2 hp hk hσ hσδ hkδ hE1 hE2 hF
+  intro p k t δ σ E F e he hδ hδ0 ht1 ht2 hp hk hσ hσδ hkδ hE1 hE2 hF
   set s : ℝ := min σ (3 * T / (8 * δ)) with hs
   set c : ℝ := 6 / 5 * s / T + c0 with hc
   set x : ℝ := c * δ with hx
@@ -213,16 +213,27 @@ theorem exists_decay {T K C : ℝ} (hT : 0 < T) (hK : 0 ≤ K) (hC : 0 ≤ C) :
         rw [mul_assoc, mul_comm T c, hcT]
       rw [h2]
       linarith
-    have h1 : -F * (c * (1 + x / 2 + x ^ 2 / 3)) ≤ (C * (1 + σ) + K) * (7 / 5 * c) := by
+    have h1 : -F * (c * (1 + x / 2 + x ^ 2 / 3))
+        ≤ (C * (1 + σ) + K) * (7 / 5 * c) - e * (c * (1 + x / 2 + x ^ 2 / 3)) := by
       have h2 : 1 + x / 2 + x ^ 2 / 3 ≤ 7 / 5 := by nlinarith
       have h3 : 0 ≤ c * (1 + x / 2 + x ^ 2 / 3) := mul_nonneg hc0' (by positivity)
-      have h4 : -F ≤ C * (1 + σ) + K := by linarith
+      have h4 : -F ≤ C * (1 + σ) + K - e := by linarith
+      have h18 : (C * (1 + σ) + K - e) * (c * (1 + x / 2 + x ^ 2 / 3))
+          = (C * (1 + σ) + K) * (c * (1 + x / 2 + x ^ 2 / 3))
+            - e * (c * (1 + x / 2 + x ^ 2 / 3)) := by ring
       have h5 : 0 ≤ C * (1 + σ) + K := by positivity
-      refine (mul_le_mul_of_nonneg_right h4 h3).trans (mul_le_mul_of_nonneg_left ?_ h5)
+      refine (mul_le_mul_of_nonneg_right h4 h3).trans (h18.le.trans (sub_le_sub_right
+        (mul_le_mul_of_nonneg_left ?_ h5) _))
       have := mul_le_mul_of_nonneg_left h2 hc0'
       linarith
-    have h6 : c ^ 2 * E ≤ c ^ 2 * (K - s) :=
-      mul_le_mul_of_nonneg_left (by linarith) (sq_nonneg c)
+    have h6 : c ^ 2 * E ≤ c ^ 2 * (K - s) + e * (c * x) := by
+      have := mul_le_mul_of_nonneg_left (show E ≤ K - s + δ * e by linarith) (sq_nonneg c)
+      refine this.trans_eq ?_
+      rw [hx]; ring
+    have h19 : e * (c * x) ≤ e * (c * (1 + x / 2 + x ^ 2 / 3)) := by
+      refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ hc0') he
+      have := sq_nonneg x
+      linarith
     have h7 : c ^ 3 * (τ / 3 + δ ^ 3 * k * x / 2) ≤ c ^ 3 * (47 / 100 * T) := by
       refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hc0' 3)
       have h8 : δ ^ 3 * k * x ≤ 51 / 100 * T * (1 / 2) :=

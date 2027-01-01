@@ -20,19 +20,23 @@ set_option autoImplicit false
 
 namespace FiniteRangeExclusion.Tasep
 
-/-- Only the values of `B` beyond the boundary, at the levels used, matter. -/
+/-- Only the values of `B` at the possible points of the first passage matter. -/
 theorem walkSum_congr (y : ℕ → ℤ) {B B' : ℕ → ℤ → ℝ} (N : ℕ)
-    (h : ∀ j v, j < N → y j < v → B j v = B' j v) :
-    ∀ (n j : ℕ), j + n ≤ N → ∀ w : ℤ, walkSum y B n j w = walkSum y B' n j w := by
+    (h : ∀ j v, j < N → y j < v → (0 < j → v < y (j - 1)) → B j v = B' j v) :
+    ∀ (n j : ℕ), j + n ≤ N → ∀ w : ℤ, (0 < j → w < y (j - 1)) →
+      walkSum y B n j w = walkSum y B' n j w := by
   intro n
   induction n with
-  | zero => intro j _ w; rfl
+  | zero => intro j _ w _; rfl
   | succ n ih =>
-    intro j hj w
+    intro j hj w hw'
     rw [walkSum, walkSum]
     split_ifs with hw
-    · exact h j w (by omega) hw
-    · exact tsum_congr fun s => by rw [ih (j + 1) (by omega)]
+    · exact h j w (by omega) hw hw'
+    · refine tsum_congr fun s => ?_
+      rw [ih (j + 1) (by omega) _ fun _ => ?_]
+      rw [Nat.add_sub_cancel]
+      omega
 
 /-- The walk expectation is linear in the values. -/
 theorem walkSum_const_mul (y : ℕ → ℤ) (B : ℕ → ℤ → ℝ) (a : ℝ) :
