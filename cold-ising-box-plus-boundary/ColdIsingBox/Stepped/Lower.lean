@@ -45,7 +45,9 @@ theorem exists_clear_of_sparse (C : Finset ℤ) (hC : ∀ u ∈ C, t < u ∧ u <
     ⟨_, rfl⟩
   have size : ∑ R ∈ D, near_size r ℓ s t R = ((∑ R ∈ N, R.card : ℕ) : ℝ) := by
     rw [hN, Nat.cast_sum, sum_filter]
-    rfl
+    refine sum_congr rfl fun R _ ↦ ?_
+    unfold near_size
+    split_ifs <;> rfl
   have cover : C ⊆ N.biUnion fun R ↦ R.biUnion fun w ↦ Icc (tm s w - r) (tm s w + r) := by
     intro u hu
     have no : ¬Clear r N₀ s a D u := fun c ↦ none ⟨u, (hC u hu).1, (hC u hu).2, c⟩

@@ -382,3 +382,9 @@ times around `R`; `nR_left` was already in `NearWeight.lean`).
 blocks; this is the identity behind L12), `LargeDeco.lean` (`sum_large_le`, exponential Chebyshev,
 for the size bound in L13). L18 is `Typical.lean`. Open in P7: L12 assembly over the word set, L13,
 L10, L14, L16, L17, points 2 and 3 of DESIGN-P7.md section 9.
+
+Update: `WordCut.lean` (`exists_cut`: every decorated field is the chain of its blocks, with
+`short`), `CutWeight.lean` (`prod_wt_of_cut`: the weight of that word is the base weight of the
+field times `∏ qF`), `Lower.lean` (`exists_clear_of_sparse`, `sum_relevance_reach`: the pieces of
+the lower bound in L13). Green: 5da14e7974 (everything up to `WordRef.lean`). Next: the lower
+bound of L13 (relevant sets of a field, union over windows), then L14, L10, L16, L17.
