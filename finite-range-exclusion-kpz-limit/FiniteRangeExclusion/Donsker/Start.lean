@@ -579,7 +579,7 @@ theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
     obtain ⟨η, a, aeven, abound, aconv⟩ :=
       exists_approx_config h₀.continuous (norm_nonneg x) growth
     classical
-    set s' : ℝ → Config × ℤ := fun T =>
+    set s' : ℝ → Config × ℤ := fun T : ℝ =>
       if h : ∃ k, Ts k = T then ss h.choose else (η T, a T) with hs'
     have s'T : ∀ k, s' (Ts k) = ss k := by
       intro k

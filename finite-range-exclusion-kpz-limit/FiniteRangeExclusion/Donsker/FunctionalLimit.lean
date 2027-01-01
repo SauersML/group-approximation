@@ -8,6 +8,7 @@ public import FiniteRangeExclusion.Donsker.Approx
 public import FiniteRangeExclusion.Donsker.Walk
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
 /-!
 # Convergence in law of random continuous functions
@@ -143,8 +144,9 @@ theorem continuous_polygon (m : ℕ) : Continuous (polygon m) := by
     unfold linear
     ring
   rw [Real.dist_eq]
-  change |linear _ _ - linear _ _| < ε
-  rw [sub]
+  have e : ∀ u : nodes m → ℝ, polygon m u x =
+      linear (fun j => u ⟨node m j, node_mem m j⟩) (((m : ℝ) + 1) * x) := fun u => rfl
+  rw [e, e, sub]
   have := abs_linear_sub_le (fun j => v ⟨node m j, node_mem m j⟩ - w ⟨node m j, node_mem m j⟩)
     (((m : ℝ) + 1) * x) 0 (ε / 2) (by simpa using close _) (by simpa using close _)
   rw [sub_zero] at this

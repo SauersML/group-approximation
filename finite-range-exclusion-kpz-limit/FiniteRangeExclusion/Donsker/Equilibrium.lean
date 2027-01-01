@@ -61,12 +61,12 @@ theorem IsBrownianLaw.map_finset {β β' : Measure C(ℝ, ℝ)} (h : IsBrownianL
   obtain ⟨N, hN⟩ : ∃ N, s.card = N + 1 := by
     have : 0 < s.card := Finset.card_pos.2 ⟨0, Finset.mem_insert_self (0 : ℝ) I⟩
     exact ⟨s.card - 1, by omega⟩
-  set τ : Fin (N + 1) → ℝ := s.orderEmbOfFin hN with hτ
-  have mono : Monotone τ := (s.orderEmbOfFin hN).monotone
+  set τ : Fin (N + 1) → ℝ := fun i => s.orderEmbOfFin hN i with hτ
+  have mono : Monotone τ := fun a b h => (s.orderEmbOfFin hN).monotone h
   have inv : ∀ x ∈ s, ∃ k, τ k = x := by
     intro x hx
-    have : x ∈ range τ := by
-      rw [hτ, Finset.range_orderEmbOfFin]
+    have : x ∈ range (s.orderEmbOfFin hN) := by
+      rw [Finset.range_orderEmbOfFin]
       exact hx
     exact this
   obtain ⟨z, hz⟩ := inv 0 (Finset.mem_insert_self _ _)
@@ -112,17 +112,21 @@ theorem IsBrownianLaw.unique {β β' : Measure C(ℝ, ℝ)} (h : IsBrownianLaw �
   set R : C(ℝ, ℝ) → ℚ → ℝ := fun f q => f q with hR
   have mR : Measurable R := measurable_pi_iff.2 fun q => (continuous_eval_const (q : ℝ)).measurable
   -- the values at the rationals generate the measurable sets
-  have gen : @Measurable C(ℝ, ℝ) C(ℝ, ℝ) (MeasurableSpace.comap R inferInstance) _ id := by
-    refine (@ContinuousMap.measurable_iff_eval _ _ _ _ _ _ _ _
-      (MeasurableSpace.comap R inferInstance) id).2 fun x => ?_
+  have ev : ∀ x : ℝ, @Measurable C(ℝ, ℝ) ℝ (MeasurableSpace.comap R inferInstance) _
+      fun f => f x := by
+    intro x
+    letI : MeasurableSpace C(ℝ, ℝ) := MeasurableSpace.comap R inferInstance
     obtain ⟨q, hqr, hq⟩ := mem_closure_iff_seq_limit.1 (Rat.denseRange_cast x)
     choose r hr using hqr
-    refine @measurable_of_tendsto_metrizable C(ℝ, ℝ) ℝ
-      (MeasurableSpace.comap R inferInstance) _ _ _ _ (fun n f => f (r n)) _ (fun n => ?_)
-      (tendsto_pi_nhds.2 fun f => ?_)
+    refine measurable_of_tendsto_metrizable (f := fun n (f : C(ℝ, ℝ)) => f (r n))
+      (fun n => ?_) (tendsto_pi_nhds.2 fun f => ?_)
     · exact (measurable_pi_apply (r n)).comp (comap_measurable R)
     · refine (f.continuous.tendsto x).comp ?_
       simpa only [hr] using hq
+  have gen : (inferInstance : MeasurableSpace C(ℝ, ℝ)) ≤
+      MeasurableSpace.comap R inferInstance := by
+    refine le_of_eq_of_le ContinuousMap.measurableSpace_eq_iSup_comap_eval ?_
+    exact iSup_le fun x => measurable_iff_comap_le.1 (ev x)
   have e : β.map R = β'.map R := by
     have proj : ∀ γ : Measure C(ℝ, ℝ),
         IsProjectiveLimit (γ.map R) fun J : Finset ℚ => (γ.map R).map J.restrict :=
@@ -146,8 +150,8 @@ theorem IsBrownianLaw.unique {β β' : Measure C(ℝ, ℝ)} (h : IsBrownianLaw �
     rw [same]
     exact proj β'
   refine Measure.ext fun S hS => ?_
-  obtain ⟨U, hU, rfl⟩ := gen hS
-  rw [← Measure.map_apply mR hU, ← Measure.map_apply mR hU, e]
+  obtain ⟨U, hU, hUS⟩ := gen S hS
+  rw [← hUS, ← Measure.map_apply mR hU, ← Measure.map_apply mR hU, e]
 
 /-! ## Linear growth of random paths -/
 

@@ -7,6 +7,7 @@ module
 public import FiniteRangeExclusion.Challenge
 public import FiniteRangeExclusion.Donsker.Brownian
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
 /-!
 # The law of two-sided Brownian motion on `C(ℝ, ℝ)`

@@ -273,7 +273,9 @@ theorem measurable_state (R : Rule ι) (hR : ∀ i, Measurable (R.rate i)) (t : 
 theorem measurable_state_comp (R : Rule ι) (hR : ∀ i, Measurable (R.rate i)) (t : ℝ)
     {A : Type*} [MeasurableSpace A] {f : A → Config} {g : A → Marks ι} (hf : Measurable f)
     (hg : Measurable g) : Measurable fun a => state R (g a) t (f a) :=
-  (measurable_state R hR t).comp (hf.prodMk hg)
+  by
+  have h := (measurable_state R hR t).comp (hf.prodMk hg)
+  simpa only [Function.comp_def] using h
 
 theorem measurable_rate_exclusion (p : ℤ →₀ NNReal) (v : ℤ) :
     Measurable ((exclusion p).rate v) := by
