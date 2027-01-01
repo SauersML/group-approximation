@@ -20,18 +20,34 @@ set_option autoImplicit false
 
 namespace FiniteRangeExclusion.Tasep
 
-/-- Only the values of `B` beyond the boundary matter. -/
-theorem walkSum_congr (y : ℕ → ℤ) {B B' : ℕ → ℤ → ℝ} (h : ∀ j v, y j < v → B j v = B' j v) :
-    ∀ (n j : ℕ) (w : ℤ), walkSum y B n j w = walkSum y B' n j w := by
+/-- Only the values of `B` beyond the boundary, at the levels used, matter. -/
+theorem walkSum_congr (y : ℕ → ℤ) {B B' : ℕ → ℤ → ℝ} (N : ℕ)
+    (h : ∀ j v, j < N → y j < v → B j v = B' j v) :
+    ∀ (n j : ℕ), j + n ≤ N → ∀ w : ℤ, walkSum y B n j w = walkSum y B' n j w := by
   intro n
   induction n with
-  | zero => intro j w; rfl
+  | zero => intro j _ w; rfl
+  | succ n ih =>
+    intro j hj w
+    rw [walkSum, walkSum]
+    split_ifs with hw
+    · exact h j w (by omega) hw
+    · exact tsum_congr fun s => by rw [ih (j + 1) (by omega)]
+
+/-- The walk expectation is linear in the values. -/
+theorem walkSum_const_mul (y : ℕ → ℤ) (B : ℕ → ℤ → ℝ) (a : ℝ) :
+    ∀ (n j : ℕ) (w : ℤ),
+      walkSum y (fun j v => a * B j v) n j w = a * walkSum y B n j w := by
+  intro n
+  induction n with
+  | zero => intro j w; simp [walkSum]
   | succ n ih =>
     intro j w
     rw [walkSum, walkSum]
     split_ifs with hw
-    · exact h j w hw
-    · exact tsum_congr fun s => by rw [ih]
+    · rfl
+    · rw [← tsum_mul_left]
+      exact tsum_congr fun s => by rw [ih]; ring
 
 /-- **The majorant principle.** -/
 theorem abs_walkSum_le_majorant (y : ℕ → ℤ) (B Φ : ℕ → ℤ → ℝ) (N : ℕ) (hΦ : ∀ j w, 0 ≤ Φ j w)
