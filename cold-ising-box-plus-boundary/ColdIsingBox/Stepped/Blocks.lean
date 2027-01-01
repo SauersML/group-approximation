@@ -108,7 +108,9 @@ theorem front_attach (room : 7 ≤ r) (load : 27 ≤ N₀) (big : 4 * Real.sqrt 
   refine ⟨_, ⟨J.near, J.tail h.tail Bg.tail, K.isInterface h.interface Bg.interface,
     K.oneGroup big h.group Bg.group, fun t ↦ by
       split_ifs
-      exacts [h.even t, Bg.even t]⟩, (J.clear_iff_right le).2 cl, ?_⟩
+      exacts [h.even t, by
+        have e := Bg.even t
+        rwa [e1, e2] at e]⟩, (J.clear_iff_right le).2 cl, ?_⟩
   refine ⟨atn.1, fun x hx ↦ ?_⟩
   unfold attach
   rw [J.glue_right (by omega)]
