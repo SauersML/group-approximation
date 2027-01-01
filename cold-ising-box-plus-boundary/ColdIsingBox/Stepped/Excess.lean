@@ -183,19 +183,19 @@ theorem AtTime.unique {t u v : ℤ} (hu : AtTime s a t u) (hv : AtTime s a t v) 
     intro u v hu hv lt
     have pu := hu.1
     have pv := hv.1
-    obtain ⟨x, hx⟩ : ∃ x : Cell 2, x = ![(v - 1 + t + s) / 2, (v - 1 - t - s) / 2] := ⟨_, rfl⟩
-    have x0 : x 0 = (v - 1 + t + s) / 2 := by rw [hx]; rfl
-    have x1 : x 1 = (v - 1 - t - s) / 2 := by rw [hx]; rfl
+    obtain ⟨x, hx⟩ : ∃ x : Cell 2, x = ![(v - 2 + t + s) / 2, (v - 2 - t - s) / 2] := ⟨_, rfl⟩
+    have x0 : x 0 = (v - 2 + t + s) / 2 := by rw [hx]; rfl
+    have x1 : x 1 = (v - 2 - t - s) / 2 := by rw [hx]; rfl
     have tx : tm s x = t := by
       unfold tm
       rw [x0, x1]
       omega
-    have mx : sm x = v := by
+    have mx : sm x = v - 1 := by
       unfold sm
       rw [x0, x1]
       omega
     have e := facts.flat_inj ((hu.2 x tx).symm.trans (hv.2 x tx))
-    rw [mx, if_pos lt, if_neg (lt_irrefl v)] at e
+    rw [mx, if_pos (show u < v - 1 by omega), if_neg (show ¬v < v - 1 by omega)] at e
     exact zero_ne_one e
   exact le_antisymm (not_lt.1 (key v u hv hu)) (not_lt.1 (key u v hu hv))
 
@@ -217,7 +217,7 @@ theorem straight_of_texc (h : NearPath s σ a) {t : ℤ} (hz : texc s a t = 0) :
   obtain ⟨d, hd⟩ : ∃ d : ℤ → Fin 2, ∀ k, d k = if k % 2 = 0 then 0 else 1 :=
     ⟨_, fun _ ↦ rfl⟩
   obtain ⟨e, he⟩ : ∃ e : ℤ → Piece 2, ∀ k,
-      e k = if k % 2 = 0 then .face (c k) 0 else .face (c (k + 1)) 1 := ⟨_, fun _ ↦ rfl⟩
+      e k = if k % 2 = 0 then .face (c k) 0 else .face (c k) 1 := ⟨_, fun _ ↦ rfl⟩
   have te : ∀ k, ptime s (e k) = t := fun k ↦ by
     rw [he]
     split_ifs with hk
@@ -225,7 +225,7 @@ theorem straight_of_texc (h : NearPath s σ a) {t : ℤ} (hz : texc s a t = 0) :
     · rw [ptime_one, tc]
       omega
   have nxt : ∀ k, (k % 2 = 0 → c (k + 1) = c k + dir 0) ∧
-      (¬k % 2 = 0 → c k = c (k + 1) + dir 1) := by
+      (¬k % 2 = 0 → c (k + 1) = c k + dir 1) := by
     intro k
     refine ⟨fun hk ↦ ?_, fun hk ↦ ?_⟩
     · rw [hc k, add_dir_zero, hc]
@@ -233,7 +233,7 @@ theorem straight_of_texc (h : NearPath s σ a) {t : ℤ} (hz : texc s a t = 0) :
       · omega
       · congr 1
         omega
-    · rw [hc (k + 1), add_dir_one, hc]
+    · rw [hc k, add_dir_one, hc]
       congr 1
       · omega
       · congr 1
@@ -245,7 +245,7 @@ theorem straight_of_texc (h : NearPath s σ a) {t : ℤ} (hz : texc s a t = 0) :
     · rw [(nxt k).1 hk] at ne
       exact ne
     · rw [(nxt k).2 hk] at ne
-      exact Ne.symm ne
+      exact ne
   have einj : Function.Injective e := by
     intro p q hpq
     rw [he, he] at hpq
@@ -434,14 +434,14 @@ theorem texc_of_straight (h : NearPath s σ a) {t u v : ℤ} (uv : v = u + 1 ∨
       rw [agree x (Or.inl hp)]
     | face x i =>
       change a x ≠ a (x + dir i) ↔ diag s τ x ≠ diag s τ (x + dir i)
-      have e : x = ![x 0, x 1] := cell_eta x
+      have hx' : x = ![x 0, x 1] := cell_eta x
       have two : (tm s x = t ∨ tm s x = t + 1) ∧
           (tm s (x + dir i) = t ∨ tm s (x + dir i) = t + 1) := by
         fin_cases i
         · change ptime s (.face x 0) = t at hp
           rw [ptime_zero] at hp
           have e' : tm s (x + dir 0) = t + 1 := by
-            conv_lhs => rw [e, add_dir_zero]
+            conv_lhs => rw [hx', add_dir_zero]
             simp only [tm, Matrix.cons_val_zero, Matrix.cons_val_one]
             unfold tm at hp
             omega
@@ -449,7 +449,7 @@ theorem texc_of_straight (h : NearPath s σ a) {t u v : ℤ} (uv : v = u + 1 ∨
         · change ptime s (.face x 1) = t at hp
           rw [ptime_one] at hp
           have e' : tm s (x + dir 1) = t := by
-            conv_lhs => rw [e, add_dir_one]
+            conv_lhs => rw [hx', add_dir_one]
             simp only [tm, Matrix.cons_val_zero, Matrix.cons_val_one]
             unfold tm at hp
             omega
@@ -497,12 +497,12 @@ theorem texc_of_straight (h : NearPath s σ a) {t u v : ℤ} (uv : v = u + 1 ∨
       · exact Or.inl rfl
       · exact Or.inr rfl
     have two : a x = diag s τ x ∧ a (x + dir i) = diag s τ (x + dir i) := by
-      have e : x = ![x 0, x 1] := cell_eta x
+      have hx' : x = ![x 0, x 1] := cell_eta x
       fin_cases i
       · change ptime s (.face x 0) = t at hp
         rw [ptime_zero] at hp
         have e' : tm s (x + dir 0) = t + 1 := by
-          conv_lhs => rw [e, add_dir_zero]
+          conv_lhs => rw [hx', add_dir_zero]
           simp only [tm, Matrix.cons_val_zero, Matrix.cons_val_one]
           unfold tm at hp
           omega
@@ -510,7 +510,7 @@ theorem texc_of_straight (h : NearPath s σ a) {t u v : ℤ} (uv : v = u + 1 ∨
       · change ptime s (.face x 1) = t at hp
         rw [ptime_one] at hp
         have e' : tm s (x + dir 1) = t := by
-          conv_lhs => rw [e, add_dir_one]
+          conv_lhs => rw [hx', add_dir_one]
           simp only [tm, Matrix.cons_val_zero, Matrix.cons_val_one]
           unfold tm at hp
           omega
