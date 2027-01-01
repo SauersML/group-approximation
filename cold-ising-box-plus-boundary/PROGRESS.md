@@ -334,3 +334,12 @@ Next, in the order of difficulty:
 * L11 (count of blocks) -- not designed in Lean terms yet; the existing `card_walls_le` does not
   apply to the infinite wall,
 * L10, L12, L13, L14, L16, L17, S1-S4, then section 9 and the assembly.
+
+## Locality at junctions (commits e9859b109b .. 420cb12558)
+`Stepped/ThetaLocal.lean` (`compose_union_congr`, `fC_congr`, `theta_local`: `Θ_R` only sees the
+field next to `R` and the groups permitted in `R`), `Stepped/FarJunction.lean`
+(`farApart_iff_loads`, `Junction.farApart_left/right`), `Stepped/ThetaJunction.lean`
+(`load_of_fat`, `theta_left`, `theta_right`: for `|R| <= N0` well on one side of a junction,
+`Θ_R` of the glued field is that of the side).  Together with `NearWeight.lean` this is the
+locality half of L12; what is left of L12 is translation (`thetas_shift`, and the flipped half
+`ThetaF`, which needs `flip` of a glued field) and the bookkeeping of the weights.
