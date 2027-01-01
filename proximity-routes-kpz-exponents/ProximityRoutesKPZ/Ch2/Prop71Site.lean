@@ -111,7 +111,9 @@ lemma tendsto_loss : Tendsto (fun r : ℕ => loss r / r) atTop (𝓝 0) := by
   have d0 : (0 : ℝ) ≤ d := by linarith
   have d1 : (1 : ℝ) ≤ d := by linarith
   have hm : (mr r : ℝ) ≤ d ^ 4 + 1 := (Nat.ceil_lt_add_one (by positivity : (0 : ℝ) ≤ d ^ 4)).le
-  have p1 : (1 : ℝ) ≤ d ^ 4 := one_le_pow₀ d1
+  have p1 : (2 : ℝ) ≤ d ^ 4 := by
+    have := le_self_pow₀ d1 (show 4 ≠ 0 by norm_num)
+    linarith
   have p0 : 0 ≤ pr r := by unfold pr; rw [← hd]; positivity
   have hp : pr r ≤ 42 * d ^ 5 := by
     have : (2 * (mr r : ℝ) + 5) * (6 * d) ≤ (7 * d ^ 4) * (6 * d) :=
@@ -260,7 +262,7 @@ lemma volume_cellA (z : ℂ) (r : ℕ) (j : Fin (2 * r + 2)) :
     unfold cellA
     split_ifs
     · simp only [mem_preimage, mem_ball, place0]
-    · simp only [mem_preimage, mem_sdiff, c, d]
+    · simp only [mem_preimage, Set.mem_sdiff, c, d]
   rw [e, measure_preimage_add_right]
 
 lemma Sset_eq (z : ℂ) (r : ℕ) : Sset z r
@@ -903,7 +905,7 @@ lemma prob_bad (hQ : IsPoissonProcess Q fun V : Law.Config => V.1) {r : ℕ} (L 
       · rw [indicator_of_mem hb]
         exact (measure_mono fun a ha => ha.2).trans (prob_Chain hQ L z hb)
       · have : Prod.mk b ⁻¹' (swap (corridor z r) ⁻¹' (Sset z r ∩ Chain' z r)) = ∅ :=
-          eq_empty_of_forall_notMem fun a ha => hb ((es a).mp ha.1)
+          Set.eq_empty_of_forall_notMem fun a ha => hb ((es a).mp ha.1)
         rw [this, measure_empty]
         exact zero_le
     refine (lintegral_mono le).trans (le_of_eq ?_)
