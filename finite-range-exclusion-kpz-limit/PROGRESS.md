@@ -81,8 +81,14 @@ Done:
   `WalkLimit.lean`: the walk expectation converges to the Brownian hitting
   expectation (`tendsto_walkSum`, for a.e. level; uses Donsker of track D).
 
-Next: limit of `Kt` (Riemann sum over `w`, dominated), Fredholm limit;
-two sided form with `extKernel`; general starts; tightness; `KPZExists`.
+* `Uniform`, `Decay`: uniform Gaussian bound, cubic decay in the level.
+* `LocalCLT` (heat kernel), `Riemann` (lattice sums), `WalkTail` (majorant
+  bound for the walk), `Fredholm/Step` (determinant of a step kernel).
+* `WalkSide`: scaling limit of the walk side (`tendsto_walk_side`).
+
+Next: bound for the `Afun` side, limit of `Kt`, Fredholm limit; two sided
+form with `extKernel`; general starts; tightness; `KPZExists`,
+`Donsker.EveryStartAt`.
 
 Needed from the process of the Challenge (whoever ports Harris): for finitely
 many TASEP particles the law of `state (exclusion (single 1 1))` is
