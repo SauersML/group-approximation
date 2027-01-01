@@ -33,6 +33,7 @@ structure Good (s : ℤ) (σ : ℤ → ℤ) (a : Cell 2 → Col) : Prop where
   tail : Tail s a
   interface : IsInterface a
   group : OneGroup a
+  even : ∀ t : ℤ, (σ t + t + s) % 2 = 0
 
 theorem Good.few {σ : ℤ → ℤ} {a : Cell 2 → Col} (h : Good s σ a) : FewWalls a :=
   few_of_tail h.near h.tail
@@ -40,7 +41,9 @@ theorem Good.few {σ : ℤ → ℤ} {a : Cell 2 → Col} (h : Good s σ a) : Few
 theorem Good.tr {σ : ℤ → ℤ} {a : Cell 2 → Col} (h : Good s σ a) (w : Cell 2) :
     Good s (fun t ↦ σ (t - (w 0 - w 1)) + (w 0 + w 1)) ((tr w).map a) :=
   ⟨nearPath_tr h.near, tail_tr h.tail, (Stepped.tr w).isInterface_map h.interface,
-    oneGroup_tr h.near h.few h.group⟩
+    oneGroup_tr h.near h.few h.group, fun t ↦ by
+      have := h.even (t - (w 0 - w 1))
+      omega⟩
 
 /-- A field with a clear time `T` at which its position is `Y`. -/
 structure Front (r N₀ : ℕ) (s T Y : ℤ) (σ : ℤ → ℤ) (a : Cell 2 → Col) : Prop
@@ -103,7 +106,10 @@ theorem front_attach (room : 7 ≤ r) (load : 27 ≤ N₀) (big : 4 * Real.sqrt 
   have atn := atTime_tr (w := place T Y B.u) B.at_end
   rw [e1, e2, add_comm, add_comm B.v] at atn
   refine ⟨_, ⟨J.near, J.tail h.tail Bg.tail, K.isInterface h.interface Bg.interface,
-    K.oneGroup big h.group Bg.group⟩, (J.clear_iff_right le).2 cl, ?_⟩
+    K.oneGroup big h.group Bg.group, fun t ↦ by
+      dsimp only
+      split_ifs
+      exacts [h.even t, Bg.even t]⟩, (J.clear_iff_right le).2 cl, ?_⟩
   refine ⟨atn.1, fun x hx ↦ ?_⟩
   unfold attach
   rw [J.glue_right (by omega)]

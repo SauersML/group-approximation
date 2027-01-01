@@ -60,7 +60,7 @@ theorem good_line (h : (y + t + s) % 2 = 0) : Good s (lineP t y) (line s t y) :=
     refine eq_empty_of_forall_notMem fun w hw ↦ ?_
     rw [P.mem_finWalls fw] at hw
     exact infinite_wall_diag (isPath_lineP t y) even w hw.1 hw.2
-  refine ⟨nearPath_line, tail, isInterface_diag, ?_⟩
+  refine ⟨nearPath_line, tail, isInterface_diag, ?_, fun k ↦ by unfold lineP; omega⟩
   rw [oneGroup_iff]
   intro b hb
   unfold family at hb
@@ -129,7 +129,10 @@ theorem front_cutL (big : 4 * Real.sqrt N₀ + 10 < r) :
   have f := front_line (r := r) h.at_time.1 load
   have K := J.joint h.tail f.tail
   refine ⟨_, ⟨J.near, J.tail h.tail f.tail, K.isInterface h.interface f.interface,
-    K.oneGroup big h.group f.group⟩, J.clear_junction, h.at_time.1, fun x hx ↦ ?_⟩
+    K.oneGroup big h.group f.group, fun t ↦ by
+      dsimp only
+      split_ifs
+      exacts [h.even t, f.even t]⟩, J.clear_junction, h.at_time.1, fun x hx ↦ ?_⟩
   unfold cutL
   rw [J.glue_left hx.le]
   exact h.at_time.2 x hx
@@ -140,7 +143,10 @@ theorem front_cutR (big : 4 * Real.sqrt N₀ + 10 < r) :
   have f := front_line (r := r) h.at_time.1 load
   have K := J.joint f.tail h.tail
   refine ⟨_, ⟨J.near, J.tail f.tail h.tail, K.isInterface f.interface h.interface,
-    K.oneGroup big f.group h.group⟩, J.clear_junction, h.at_time.1, fun x hx ↦ ?_⟩
+    K.oneGroup big f.group h.group, fun t ↦ by
+      dsimp only
+      split_ifs
+      exacts [f.even t, h.even t]⟩, J.clear_junction, h.at_time.1, fun x hx ↦ ?_⟩
   unfold cutR
   rw [J.glue_right hx.ge]
   exact h.at_time.2 x hx
