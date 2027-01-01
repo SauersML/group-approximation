@@ -175,8 +175,6 @@ theorem hor_joined (hf : Flat01 s j a) {x y : Cell 2} {h h' : ℤ}
     -- the chosen height of a cell of the stretch
     have val : ∀ t n, j - 5 ≤ t → t ≤ j + 5 → ∃ k : ℤ, (k = 0 ∨ k = 1) ∧ a (c t n) = flat k :=
       fun t n l u ↦ hf _ (by rw [tc]; exact l) (by rw [tc]; exact u)
-    have R : ∀ t n t' n', j - 5 ≤ t → t ≤ j + 5 → j - 5 ≤ t' → t' ≤ j + 5 → Prop :=
-      fun _ _ _ _ _ _ _ _ ↦ True
     -- joined cells
     obtain ⟨J, hJ⟩ : ∃ J : Cell 2 → Cell 2 → Prop, ∀ y z, J y z ↔ ∀ k k', a y = flat k →
         a z = flat k' → Relation.ReflTransGen (PAdj a) (.hor y k) (.hor z k') :=
@@ -361,15 +359,15 @@ theorem isInterface_glue_flat (hf : Flat01 s j f) (hd : IsInterface d) (he : IsI
     induction path using Relation.ReflTransGen.head_induction_on with
     | refl => exact fun _ _ _ ↦ .refl
     | @head p q l _ ih =>
-      intro hp pd gp
+      intro hp gp pd
       by_cases c : j - 4 ≤ qtime s p ∧ qtime s p ≤ j + 4
       · exact near p hp c.1 c.2
       have gq := next p q l.2.2 gp c
       have qf : q ∈ surface f := (mem_surface_congr (agree q gq)).2 l.2.1
-      exact .head ⟨hp, qf, l.2.2⟩ (ih qf l.2.1 gq)
+      exact .head ⟨hp, qf, l.2.2⟩ (ih qf gq l.2.1)
   have q₀ : ∀ c : Cell 2 → Col, f x₀ = c x₀ → Plaq.hor x₀ k ∈ surface c := by
     intro c ec
-    refine (mem_surface_congr (a := f) fun x hx ↦ ?_).1 m₀
+    refine (mem_surface_congr (c := f) fun x hx ↦ ?_).1 m₀
     rw [mem_singleton.1 hx]
     exact ec
   have all : ∀ p ∈ surface f, Relation.ReflTransGen (PAdj f) p (.hor x₀ k) := by
