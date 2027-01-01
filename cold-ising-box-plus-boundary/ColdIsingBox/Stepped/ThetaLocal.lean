@@ -24,6 +24,7 @@ open scoped Classical
 namespace ColdIsing.Stepped
 
 open Walls Walls.Compose GroupGas Finset
+open ColdIsing.Compare (Shifted)
 open Contours (Site Bond bd spins cost contours)
 open ColdIsing.Columns (ground spinsOf)
 open ColdIsing.Frame (cylinder InSlab Sizes IsAllowed groupExcess)
@@ -66,7 +67,7 @@ theorem compose_union_congr (P : Facts k) (h : IsFamily g b₀ (S ∪ U))
       congr 1
       have er : (insert c₀ (W ∪ U)).erase irr.choose = insert c₀ W ∪ U.erase irr.choose := by
         rw [un, erase_union_distrib,
-          erase_of_notMem (fun m ↦ disjoint_left.1 dis m hc)]
+          erase_eq_of_notMem (fun m ↦ disjoint_left.1 dis m hc)]
       rw [er, sum_union (dis.mono_right (erase_subset _ _))]
     · push Not at irr
       obtain ⟨c, hc, reg⟩ : ∃ c ∈ insert c₀ W, ∀ c' ∈ insert c₀ W, c' ≠ c → Regular (c' x) := by
@@ -84,7 +85,7 @@ theorem compose_union_congr (P : Facts k) (h : IsFamily g b₀ (S ∪ U))
       rw [compose_of_mem P hc' reg', compose_of_mem P hc reg, BaseSym.shift_shift]
       congr 1
       have er : (insert c₀ (W ∪ U)).erase c = (insert c₀ W).erase c ∪ U := by
-        rw [un, erase_union_distrib, erase_of_notMem (disjoint_left.1 dis hc)]
+        rw [un, erase_union_distrib, erase_eq_of_notMem (disjoint_left.1 dis hc)]
       rw [er, sum_union (dis.mono_left (erase_subset _ _))]
   rw [main g b₀ S h f d, main g' b₀' S' h' f' d', e]
 
