@@ -139,4 +139,40 @@ theorem near_of_group (B : Finset ι) (n : ι → Cell 2 → ℕ) {b₀ : ι} (h
   rw [all] at prop
   exact prop
 
+/-- Closeness of two walls is symmetric. -/
+theorem link_symm {B : Finset ι} {n : ι → Cell 2 → ℕ} {b c : ι}
+    (h : Groups.Link n (Groups.root 2) B b c) : Groups.Link n (Groups.root 2) B c b := by
+  obtain ⟨hb, hc, u, u', nu, nu', d⟩ := h
+  exact ⟨hc, hb, u', u, nu', nu, by rw [dist_comm, add_comm]; exact d⟩
+
+/-- In a group every wall is reached from every wall. -/
+theorem reach_of_isStd {B : Finset ι} {n : ι → Cell 2 → ℕ}
+    (h : Groups.IsStd n (Groups.root 2) B) {b₀ c : ι} (h₀ : b₀ ∈ B) (hc : c ∈ B) :
+    Relation.ReflTransGen (Groups.Link n (Groups.root 2) B) b₀ c := by
+  obtain ⟨b, -, hB⟩ := h
+  refine Relation.ReflTransGen.trans ?_ ((hB c).1 hc)
+  have p := (hB b₀).1 h₀
+  clear h₀
+  induction p with
+  | refl => exact .refl
+  | tail _ l ih => exact .head (link_symm l) ih
+
+variable {s : ℤ} {σ : ℤ → ℤ} {a : Cell 2 → Col}
+
+/-- **The finite walls of a field are near the infinite one.** -/
+theorem near_rest (g : OneGroup a) (n₀ : rest a ∈ insert (rest a) (family a)) (D M : ℕ)
+    (diam : ∀ c ∈ family a, ∀ u u', Groups.plaqs c u ≠ 0 → Groups.plaqs c u' ≠ 0 →
+      Groups.gap u u' ≤ D)
+    (hM : ∀ u, Groups.root 2 (Groups.load Groups.plaqs (insert (rest a) (family a)) u) ≤ M) :
+    ∀ c ∈ family a, ∀ u, Groups.plaqs c u ≠ 0 → ∃ u₀, Groups.plaqs (rest a) u₀ ≠ 0 ∧
+      Groups.gap u u₀ ≤ (family a).card * (D + 2 * M) := by
+  intro c hc u hu
+  have card : (insert (rest a) (family a)).card - 1 ≤ (family a).card := by
+    have := card_insert_le (rest a) (family a)
+    omega
+  obtain ⟨u₀, n0, g0⟩ := near_of_group (insert (rest a) (family a)) Groups.plaqs n₀
+    (fun c hc ↦ reach_of_isStd g n₀ hc) D M
+    (fun c hc ne ↦ diam c ((mem_insert.1 hc).resolve_left ne)) hM c (mem_insert_of_mem hc) u hu
+  exact ⟨u₀, n0, g0.trans (Nat.mul_le_mul_right _ card)⟩
+
 end ColdIsing.Stepped

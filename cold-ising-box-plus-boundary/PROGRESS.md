@@ -345,3 +345,6 @@ locality half of L12; what is left of L12 is translation (`thetas_shift`, and th
 `ThetaF`, which needs `flip` of a glued field) and the bookkeeping of the weights.
 `Stepped/FlipJunction.lean` (`thetas_left`, `thetas_right`: the symmetric `Θ` of design section 10
 is local at junctions).  GREEN at e8a7c8d28d (run 53128238220).
+`Stepped/Chain.lean` (`chain`, `front_chain`, `sum_texc_chain`: the field of a word, its duration,
+displacement and excess) and `Stepped/Confine.lean` (`abs_sub_lt_card`, `near_of_group`: the two
+facts which confine a block, first step of L11) are GREEN at 87f64d89c9 (run 53130820945).
