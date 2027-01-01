@@ -165,8 +165,11 @@ theorem exists_conical (hF : ContDiff ℝ ∞ F) (hN : IsCompact {x | lvl ≤ F 
     obtain ⟨-, h2, h3, h4⟩ := mv_spec x.1 x.2 h _ hy
     rw [act_out a x h]
     refine ⟨h2, ?_, h3⟩
-    simp only [hq] at h4 ⊢
-    rw [h4, neg_neg, ← sub_eq_add_neg]
+    have h5 : q (mv (a * q x.1) x.1) =
+        hgt (a * q x.1) / (ε - hgt (a * q x.1)) := by
+      change -τ _ / (ε + τ _) = _
+      rw [h4, neg_neg, ← sub_eq_add_neg]
+    rw [h5]
     exact q_hgt _ hy
   have fix : ∀ (a : ℝ≥0) (x : O), lvl ≤ F x.1 → act a x.1 = x.1 := by
     intro a x h
@@ -259,18 +262,18 @@ theorem exists_conical (hF : ContDiff ℝ ∞ F) (hN : IsCompact {x | lvl ≤ F 
     · rw [ρ_in x h]
       exact iff_of_true rfl (not_le.1 h).le
   refine ⟨⟨O, hOo⟩, M, ρ, ?_, ρ0, hNO, ?_⟩
-  · refine ⟨actc.subtype_mk _, ρc.subtype_mk _, fun a x => ?_, fun a x h => ?_, fun s => ?_⟩
+  · refine ⟨actc.subtype_mk _, NNReal.isEmbedding_coe.continuous_iff.2 ρc, fun a x => ?_, fun a x h => ?_, fun s => ?_⟩
     · refine NNReal.eq ?_
       rw [NNReal.coe_mul]
       by_cases h : F x.1 ≤ lvl
       · obtain ⟨h1, h2, -⟩ := q_act a x h
-        rw [ρ_out x h, ρ_out ⟨act a x.1, act_mem a x⟩ h1 |>.symm ▸ rfl]
-        change ρr (act a x.1) = a * q x.1
-        simp only [hρr, if_pos h1, h2]
-      · rw [ρ_in x h, mul_zero]
-        change ρr (act a x.1) = 0
-        rw [act_in a x h]
-        simp only [hρr, if_neg h]
+        have e1 := ρ_out ⟨act a x.1, act_mem a x⟩ h1
+        rw [ρ_out x h]
+        exact e1.trans h2
+      · have e : (⟨act a x.1, act_mem a x⟩ : O) = x := Subtype.ext (act_in a x h)
+        have e' : ρ (⟨act a x.1, act_mem a x⟩ : O) = ρ x := by rw [e]
+        rw [ρ_in x h, mul_zero]
+        exact (congrArg NNReal.toReal e').trans (ρ_in x h)
     · exact Subtype.ext (fix a x ((ρ0 x).1 h))
     · -- compactness
       set S : Set E := {x | lvl ≤ F x} ∪
@@ -307,6 +310,7 @@ theorem exists_conical (hF : ContDiff ℝ ∞ F) (hN : IsCompact {x | lvl ≤ F 
             have h1 := ρ_out ⟨_, hmem⟩ hFle
             have h2 : q (p + (-t) • gradient F p) = t / (ε - t) := by
               simp only [hq, hτ', neg_neg, ← sub_eq_add_neg]
+            change ρ ⟨p + (-t) • gradient F p, hmem⟩ ≤ s
             rw [← NNReal.coe_le_coe]
             refine (h1.trans h2).le.trans ?_
             have h3 : t < ε := ht.2.trans_lt (hgt_mem s s.2).2
@@ -315,8 +319,8 @@ theorem exists_conical (hF : ContDiff ℝ ∞ F) (hN : IsCompact {x | lvl ≤ F 
             simp only [hhgt] at h4
             rw [le_div_iff₀ (by linarith [s.2])] at h4
             nlinarith
-      rw [Subtype.isCompact_iff, eS]
-      exact hScpt
+      rw [Subtype.isCompact_iff]
+      exact (congrArg IsCompact eS).mpr hScpt
   · -- the flip is smooth
     intro x hx
     have hx0 : ¬ lvl ≤ F x.1 := fun h => hx ((ρ0 x).2 h)
@@ -339,8 +343,9 @@ theorem exists_conical (hF : ContDiff ℝ ∞ F) (hN : IsCompact {x | lvl ≤ F 
         exact h4.ne'
       exact h1.add ((contDiffAt_const.div (contDiffAt_const.add h3) hd2).neg.smul
         (hg.contDiffAt.comp x.1 h1))
-    have ev : ∀ᶠ y : O in 𝓝 x, ((ρ y)⁻¹ ^ 2 • y : O).1 = Φ y.1 := by
-      have : ∀ᶠ y : O in 𝓝 x, F y.1 < lvl :=
+    have ev : ∀ᶠ y : (⟨O, hOo⟩ : TopologicalSpace.Opens E) in 𝓝 x,
+        act ((ρ y)⁻¹ ^ 2) y.1 = Φ y.1 := by
+      have : ∀ᶠ y : (⟨O, hOo⟩ : TopologicalSpace.Opens E) in 𝓝 x, F y.1 < lvl :=
         Fc.continuousAt.eventually_lt_const hxlt
       filter_upwards [this] with y hy
       change act ((ρ y)⁻¹ ^ 2) y.1 = Φ y.1
@@ -361,7 +366,8 @@ theorem exists_conical (hF : ContDiff ℝ ∞ F) (hN : IsCompact {x | lvl ≤ F 
         ring
       simp only [hmv, hΦ, h3, h4]
     have h5 : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) ∞
-        (Subtype.val ∘ fun y : O => ((ρ y)⁻¹ ^ 2 • y : O)) x := by
+        (Subtype.val ∘ fun y : (⟨O, hOo⟩ : TopologicalSpace.Opens E) =>
+          (⟨act ((ρ y)⁻¹ ^ 2) y.1, act_mem _ y⟩ : (⟨O, hOo⟩ : TopologicalSpace.Opens E))) x := by
       have h6 : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun y : (⟨O, hOo⟩ : TopologicalSpace.Opens E) =>
           Φ y.1) x := (hΦs.contMDiffAt).comp x contMDiff_subtypeVal.contMDiffAt
       exact h6.congr_of_eventuallyEq ev
