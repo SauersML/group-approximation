@@ -32,7 +32,7 @@ namespace Ch2
 
 universe u
 
-set_option maxHeartbeats 6400000 in
+set_option maxHeartbeats 64000000 in
 /-- **Lemma 3.2**: at large records the cost is often at most `L - c R(L)`. -/
 theorem exists_below (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) (α : ℝ) (hα : 0 < α)
     (hα3 : α ≤ 1 / 3) (μ : ℝ) (hμ : 1 ≤ μ) (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω)
