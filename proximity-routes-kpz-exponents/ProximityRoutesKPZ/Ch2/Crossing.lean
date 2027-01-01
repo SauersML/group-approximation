@@ -358,9 +358,11 @@ theorem exists_fast (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E
       have e2 : 16 * μ * s = 16 * (μ * s) := by ring
       linarith
     have h2 : exp (-σ ^ 2) ≤ exp (-(1 / 2560000) * s ^ α) := by
-      refine exp_le_exp.2 (le_of_eq ?_)
-      rw [← hR0sq, hσ]
-      ring
+      refine exp_le_exp.2 ?_
+      have e : σ ^ 2 = R0 ^ 2 / 10000 := by rw [hσ]; ring
+      rw [← hR0sq, e]
+      have := sq_nonneg R0
+      linarith
     have h3 := pow_le_pow_left₀ (by positivity) h1 2
     have h4 := mul_le_mul h3 (mul_le_mul_of_nonneg_left h2 (show (0 : ℝ) ≤ 41 ^ 2 by positivity))
       (by positivity) (by positivity)
