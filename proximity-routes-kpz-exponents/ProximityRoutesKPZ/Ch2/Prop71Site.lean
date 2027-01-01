@@ -735,7 +735,7 @@ lemma prob_Count (hQ : IsPoissonProcess Q fun V : Law.Config => V.1) {r : ℕ} (
       rw [← Real.exp_nat_mul, ← inv_cube L]
       exact Real.exp_le_exp.2 (by linarith)
     refine (measure_mono fun V hV => ?_).trans (h2.trans (ENNReal.ofReal_le_ofReal h3))
-    exact le_of_lt hV
+    exact le_of_lt (show j < _ from hV)
   have sub : (Count' z r)ᶜ ⊆ ⋃ k ∈ box (nc r), {V : Law.Config |
       j < (V.1 ∩ (closedBall (gp p z k) (3 * p) \ corridor z r)).ncard} := by
     intro V hV
@@ -905,7 +905,10 @@ lemma prob_bad (hQ : IsPoissonProcess Q fun V : Law.Config => V.1) {r : ℕ} (L 
       · rw [indicator_of_mem hb]
         exact (measure_mono fun a ha => ha.2).trans (prob_Chain hQ L z hb)
       · have : Prod.mk b ⁻¹' (swap (corridor z r) ⁻¹' (Sset z r ∩ Chain' z r)) = ∅ :=
-          Set.eq_empty_of_forall_notMem fun a ha => hb ((es a).mp ha.1)
+          by
+            ext a
+            simp only [mem_preimage, mem_inter_iff, mem_empty_iff_false, iff_false, not_and]
+            exact fun h _ => hb ((es a).mp h)
         rw [this, measure_empty]
         exact zero_le
     refine (lintegral_mono le).trans (le_of_eq ?_)
