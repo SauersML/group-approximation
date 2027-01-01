@@ -173,7 +173,9 @@ theorem family_mir (even : ∀ t, (σ t + t + s) % 2 = 0) (h : NearPath s σ a) 
     rw [compose_family P ha fw]
     exact ((mirrorBase (k := 2)).base_map_apply a y).symm
   have back := config_of_family P fam'
-  rw [comp] at back
+  have comp' : compose ((mirrorBase (k := 2)).τ.map (rest a))
+      ((family a).image (mirrorBase (k := 2)).σ.map) = mir.map a := comp
+  rw [comp'] at back
   exact ⟨back.2.2.1, back.2.2.2⟩
 
 /-- The loads do not see the height of the ground. -/
