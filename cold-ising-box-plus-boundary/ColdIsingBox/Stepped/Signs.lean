@@ -75,7 +75,7 @@ theorem line_tpieces (h : (y + t + s) % 2 = 0) (k : ℤ) :
     (mem_toFinset_tpieces near _ p).1 (hp ▸ mem_singleton_self p)
   have set : tpieces s (line s t y) k = {p} := by
     ext q
-    rw [← mem_toFinset_tpieces near, hp, mem_singleton, Set.mem_singleton_iff]
+    rw [← (finite_tpieces near k).mem_toFinset, hp, mem_singleton, Set.mem_singleton_iff]
   cases p with
   | cell x =>
     have := two_le_pexc_cell near mem.1
@@ -171,8 +171,10 @@ theorem signB_xB : (signB (r := r) hs load up).xB rm ρ₀ c = psiV c rm ρ₀ :
         have := plaqs_line (s := s) (t := 0) (y := 0) (by omega) u
         change N₀ < Groups.plaqs (line s 0 0) u at big
         omega
-      rw [n, one, none, sum_empty, add_zero, singleton_biUnion, sum_singleton, b,
-        largeAt_line (by omega) load, finsum_mem_empty, add_zero,
+      have lg : largeAt s N₀ (upBlock (r := r) hs load).b 0 = ∅ :=
+        largeAt_line (by omega) load 0
+      rw [n, one, none, sum_empty, add_zero, singleton_biUnion, sum_singleton,
+        lg, finsum_mem_empty, add_zero,
         finsum_mem_eq_finite_toFinset_sum _ (finite_tpieces (nearPath_line (s := s)) 0)]
     rw [x, n, one, sum_singleton, b, xT_line (by omega) load]
   cases up
@@ -199,8 +201,8 @@ theorem prod_wt (Q₀ : Finset (Contours.Site 2)) (H L M : ℕ) (β : ℝ)
     have x : chainX rm ρ₀ c (p.1 :: l.map Prod.fst) =
         p.1.xB rm ρ₀ c + chainX rm ρ₀ c (l.map Prod.fst) := by
       simp [chainX]
-    rw [List.map_cons, List.prod_cons, List.map_cons, List.prod_cons, List.map_cons, ih,
-      chainExc_cons, x, chainTime_cons]
+    simp only [List.map_cons, List.prod_cons]
+    rw [ih, chainExc_cons, x, chainTime_cons]
     unfold Block.wt
     rw [mul_mul_mul_comm, ← Real.exp_add]
     congr 2

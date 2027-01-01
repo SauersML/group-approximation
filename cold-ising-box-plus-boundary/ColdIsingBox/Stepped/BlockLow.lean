@@ -114,14 +114,15 @@ theorem Block.column_far (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) (x : 
   have column := B.good.near.column x
   have same : ∀ a b : ℤ, a ≤ b → (∀ w, a < w → w ≤ b → B.b x (w - 1) = B.b x w) →
       B.b x a = B.b x b := by
-    intro a b ab
-    induction b, ab using Int.le_induction with
-    | base => intro _; rfl
-    | succ b ab ih =>
-      intro q
-      refine (ih fun w w1 w2 ↦ q w w1 (by omega)).trans ?_
-      have := q (b + 1) (by omega) le_rfl
-      rwa [add_sub_cancel_right] at this
+    intro a b ab q
+    obtain ⟨k, rfl⟩ : ∃ k : ℕ, b = a + k := ⟨(b - a).toNat, by omega⟩
+    clear ab
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      refine (ih fun w w1 w2 ↦ q w w1 (by push_cast; omega)).trans ?_
+      have := q (a + ((k + 1 : ℕ) : ℤ)) (by push_cast; omega) le_rfl
+      rwa [show a + ((k + 1 : ℕ) : ℤ) - 1 = a + (k : ℤ) by push_cast; ring] at this
   have none : ∀ w : ℤ, 2 * (E : ℤ) + 1 < |w| → B.b x (w - 1) = B.b x w := by
     intro w hw
     by_contra ne
