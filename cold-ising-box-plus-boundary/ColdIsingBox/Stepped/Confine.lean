@@ -277,8 +277,11 @@ theorem card_finite_walls_le {r N₀ : ℕ} (B : Block r N₀ s) :
     exact hp.1
   have cast : ∑ w ∈ finWalls B.b, (w.ncard : ℤ) ≤
       ∑ t ∈ range B.n, ((finite_tpieces h t).toFinset.card : ℤ) := by exact_mod_cast total
-  refine cast.trans ((sum_le_sum fun t _ ↦ card_tpieces_le h (t : ℤ)).trans (le_of_eq ?_))
-  rw [sum_add_distrib, sum_const, card_range]
-  simp [Block.exc]
+  have each : ∀ t ∈ range B.n, ((finite_tpieces h (t : ℤ)).toFinset.card : ℤ) ≤
+      texc s B.b (t : ℤ) + 1 := fun t _ ↦ card_tpieces_le h (t : ℤ)
+  have sum : ∑ t ∈ range B.n, (texc s B.b (t : ℤ) + 1) = B.exc + B.n := by
+    rw [sum_add_distrib, sum_const, card_range, nsmul_eq_mul, mul_one]
+    rfl
+  exact cast.trans ((sum_le_sum each).trans_eq sum)
 
 end ColdIsing.Stepped
