@@ -98,7 +98,7 @@ least `1/M`, and (1) gives `p^(1/M) <= H(A)` for every bad prime. []
 
 `G = (sum over j in Z of Z/2) x| Z`. Write `a_j = t^j a t^(-j)`.
 
-*Invertible over C.* `A = 6 + u` with `|u|_1 = 4`, so `A` is invertible in `l^1(G)`. In particular `A x = 0` has no
+*Invertible.* `A = 6 + u` with `|u|_1 = 4`, so `A` is invertible in `l^1(G)`. In particular `A x = 0` has no
 solution `x != 0` in `l^2(G)`, and `rk(A) = 1`.
 
 *p = 2.* Mod 2, `A = t(1+a) + (1+a) t^(-1)`, and `x = (1+a_0)(1+a_1)` is not 0. As `(1+a_j)^2 = 0`, both

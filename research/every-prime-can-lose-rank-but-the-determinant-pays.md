@@ -2,7 +2,7 @@
 rg: 2
 id: every-prime-can-lose-rank-but-the-determinant-pays
 kind: claim
-title: "Over a sofic group the rank lost by an integer matrix mod p, summed over all p with weight log p, is at most the logarithm of its Fuglede-Kadison determinant; an element of the lamplighter group ring that is invertible over C is a zero divisor mod every prime"
+title: "Over a sofic group the rank lost by an integer matrix mod p, summed over all p with weight log p, is at most the logarithm of its Fuglede-Kadison determinant; an element of the lamplighter group ring that is invertible in l^1 is a zero divisor mod every prime"
 ---
 
 **The question.** Take a matrix `A` over the group ring `Z[G]`. It has a rank over `Q` and a rank over each `F_p`,
