@@ -74,6 +74,16 @@ product formula, and `rk_p = rk` if `p > H(A)`.
 
 For a chain complex, `b_n = (number of n-cells) - rk(d_n) - rk(d_(n+1))` in each characteristic. []
 
+## 2b. Theorem 2b
+
+We may take `G` finitely generated. For every field `F` the rank of `B` over `F G` is `lim rank_F(B[T])/|T|` along a
+Følner sequence `T`, where `B[T]` is the finite matrix with both rows and columns cut down to `T` (Linnell, Lück and
+Sauer, arXiv:1003.0434, Theorem 2.2). Cutting down does not increase row norms, so (1) holds for `G`. Restricting to
+`E`, which has index `M`, multiplies the number of rows and columns by `M` and gives `rk_E = M rk_G` in every
+characteristic. `F E` has no zero divisors and is an Ore domain, and the rank over its division ring is the Følner
+limit (same paper, Sections 3 and 5, with Remark 1.1). So `M rk_G` is an integer. Hence `rk(A) - rk_p(A)` is 0 or at
+least `1/M`, and (1) gives `p^(1/M) <= H(A)` for every bad prime. []
+
 ## 3. Theorem 3
 
 `G = (sum over j in Z of Z/2) x| Z`. Write `a_j = t^j a t^(-j)`.

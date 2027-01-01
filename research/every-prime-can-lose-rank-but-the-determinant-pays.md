@@ -39,7 +39,12 @@ where `b_n` are the `L^2`-Betti numbers in that characteristic and `d_n` are the
 (arXiv:2602.04655, Theorem 4.26) proved that `b_n(X; F_p) = b_n(X; Q)` for all primes outside some finite set. Here
 the set is bounded explicitly. The bound is attained: for `G` trivial and `A = (p)` one has `H(A) = p`.
 
-**Theorem 3 (without torsion-freeness every prime can be bad).** Let `G = Z/2 wr Z`, with lamp generator `a` and shift
+**Theorem 2b (virtually torsion-free amenable groups).** Let `G` have a subgroup `E` of finite index `M` that is
+torsion-free elementary amenable, for example `G` virtually polycyclic. Then again
+`product over p of p^(rk(A) - rk_p(A)) <= H(A)`, the ranks lie in `(1/M) Z`, and so **every prime with
+`rk_p(A) != rk(A)` is at most `H(A)^M`**.
+
+**Theorem 3 (with unbounded torsion every prime can be bad).** Let `G = Z/2 wr Z`, with lamp generator `a` and shift
 `t`, and let
 
     A = 6 + t (1 + a) + (1 + a) t^(-1)   in Z[G].
@@ -48,7 +53,7 @@ the set is bounded explicitly. The bound is attained: for `G` trivial and `A = (
 zero divisor in `F_p[G]`**, so `rk_p(A) < 1` for every `p`.
 
 `G` is amenable and residually finite. So for such groups "equal ranks for all but finitely many primes" is false, even
-for an element that is invertible over `C`. Theorem 1 is what remains true: the losses are positive at every prime, but
+for an element that is invertible over `C`. The lamplighter group has no torsion-free subgroup of finite index. Theorem 1 is what remains true: the losses are positive at every prime, but
 `sum_p (1 - rk_p(A)) log p <= log H(A) = log sqrt(40)`.
 
 **Why.** Theorem 1: on a finite approximation the product of the invariant factors is the greatest common divisor of the
