@@ -31,27 +31,27 @@ open Contours (Site)
 variable {s j : ℤ} {σ τ : ℤ → ℤ} {a b c : Cell 2 → Col} {r N₀ : ℕ} {R : Finset (Cell 2)}
 
 /-- The flipped field. -/
-noncomputable abbrev flipF (n : ℤ) (a : Cell 2 → Col) : Cell 2 → Col := (flipB n).τ.map a
+noncomputable abbrev flipField (n : ℤ) (a : Cell 2 → Col) : Cell 2 → Col := (flipB n).τ.map a
 
 theorem flip_tm (n : ℤ) (x : Cell 2) : tm s ((flipB n).σ.ρ x) = tm s x := by
   simp only [tm, flip_rho_apply, show (0 : Fin 2).rev = 1 from rfl,
     show (1 : Fin 2).rev = 0 from rfl]
   ring
 
-theorem flipF_apply (n : ℤ) (x : Cell 2) :
-    flipF n a x = mirrorCol 1 (a ((flipB n).σ.ρ x)) := by
+theorem flipField_apply (n : ℤ) (x : Cell 2) :
+    flipField n a x = mirrorCol 1 (a ((flipB n).σ.ρ x)) := by
   change (flipB (k := 2) n).τ.κ (a ((flipB (k := 2) n).τ.ρ.symm x)) = _
   rw [flip_base_kappa, (flipB (k := 2) n).ρ_eq, flip_rho_symm]
 
-theorem flipF_glue (n : ℤ) : flipF n (glue s j a b) = glue s j (flipF n a) (flipF n b) := by
+theorem flipField_glue (n : ℤ) : flipField n (glue s j a b) = glue s j (flipField n a) (flipField n b) := by
   funext x
   unfold glue
-  rw [flipF_apply, flipF_apply, flipF_apply, flip_tm]
+  rw [flipField_apply, flipField_apply, flipField_apply, flip_tm]
   split_ifs <;> rfl
 
-theorem flipF_eq (n : ℤ) : flipF n a = (tr ![n, n]).map (mir.map a) := by
+theorem flipField_eq (n : ℤ) : flipField n a = (tr ![n, n]).map (mir.map a) := by
   funext x
-  rw [flipF_apply, tr_apply, mir_apply]
+  rw [flipField_apply, tr_apply, mir_apply]
   congr 2
   funext i
   rw [flip_rho_apply, mirrorCell_apply]
@@ -61,27 +61,27 @@ theorem flipF_eq (n : ℤ) : flipF n a = (tr ![n, n]).map (mir.map a) := by
   rw [this]
   ring
 
-theorem good_flipF (n : ℤ) (h : Good s σ a) : ∃ σ', Good s σ' (flipF n a) := by
-  rw [flipF_eq]
+theorem good_flipField (n : ℤ) (h : Good s σ a) : ∃ σ', Good s σ' (flipField n a) := by
+  rw [flipField_eq]
   exact ⟨_, (good_mir h).tr ![n, n]⟩
 
-theorem clear_flipF (n : ℤ) (h : Clear r N₀ s a ∅ j) : Clear r N₀ s (flipF n a) ∅ j := by
-  rw [flipF_eq]
+theorem clear_flipField (n : ℤ) (h : Clear r N₀ s a ∅ j) : Clear r N₀ s (flipField n a) ∅ j := by
+  rw [flipField_eq]
   have c := clear_tr (w := ![n, n]) (clear_mir h)
   have e : (![n, n] : Cell 2) 0 - (![n, n] : Cell 2) 1 = 0 := by simp
   rwa [e, add_zero] at c
 
 /-- The base and the walls of the flipped field. -/
-theorem family_flipF (n : ℤ) (h : NearPath s σ a) (fw : FewWalls a) :
-    rest (flipF n a) = (flipB n).τ.map (rest a) ∧
-      family (flipF n a) = (family a).image (flipB n).σ.map := by
+theorem family_flipField (n : ℤ) (h : NearPath s σ a) (fw : FewWalls a) :
+    rest (flipField n a) = (flipB n).τ.map (rest a) ∧
+      family (flipField n a) = (family a).image (flipB n).σ.map := by
   have P : Facts 2 := facts_of_two_le le_rfl
   have ha : IsConfig (diagH s σ) a := ⟨h.column, h.finite⟩
   have fam := isFamily_family P ha fw
   have fam' := (flipB (k := 2) n).isFamily_map (g' := flipG n (diagH s σ))
     (fun x ↦ flip_base_flat n (diagH s σ) x) fam
   have comp : compose ((flipB n).τ.map (rest a)) ((family a).image (flipB n).σ.map) =
-      flipF n a := by
+      flipField n a := by
     funext x
     obtain ⟨y, rfl⟩ := (flipB (k := 2) n).σ.ρ.surjective x
     rw [(flipB (k := 2) n).compose_map le_rfl fam, compose_family P ha fw,
@@ -91,14 +91,14 @@ theorem family_flipF (n : ℤ) (h : NearPath s σ a) (fw : FewWalls a) :
   exact ⟨back.2.2.1, back.2.2.2⟩
 
 /-- A junction of two good fields flips to a joint. -/
-theorem joint_flipF (n : ℤ) (J : Junction r N₀ s j σ τ a b) (ga : Good s σ a)
-    (gb : Good s τ b) : ∃ σ' τ', Joint r N₀ s j σ' τ' (flipF n a) (flipF n b) := by
-  obtain ⟨σ', ha⟩ := good_flipF n ga
-  obtain ⟨τ', hb⟩ := good_flipF n gb
-  have K : Junction r N₀ s j σ' τ' (flipF n a) (flipF n b) := by
+theorem joint_flipField (n : ℤ) (J : Junction r N₀ s j σ τ a b) (ga : Good s σ a)
+    (gb : Good s τ b) : ∃ σ' τ', Joint r N₀ s j σ' τ' (flipField n a) (flipField n b) := by
+  obtain ⟨σ', ha⟩ := good_flipField n ga
+  obtain ⟨τ', hb⟩ := good_flipField n gb
+  have K : Junction r N₀ s j σ' τ' (flipField n a) (flipField n b) := by
     refine ⟨J.room, J.load, ha.near, hb.near, fun x hx ↦ ?_,
-      clear_flipF n J.clear_left, clear_flipF n J.clear_right⟩
-    rw [flipF_apply, flipF_apply, J.agree _ (by rw [flip_tm]; exact hx)]
+      clear_flipField n J.clear_left, clear_flipField n J.clear_right⟩
+    rw [flipField_apply, flipField_apply, J.agree _ (by rw [flip_tm]; exact hx)]
   exact ⟨σ', τ', K.joint ha.tail hb.tail⟩
 
 variable {g g' : Cell 2 → ℤ} {Q : Finset (Site 2)} {H L M Rm : ℕ} {β : ℝ}
@@ -113,10 +113,10 @@ theorem thetas_left (J : Junction r N₀ s j σ τ a b) (ga : Good s σ a) (gb :
       Thetas g' Q H L M β (rest a) (family a) R := by
   have K := J.joint ga.tail gb.tail
   have first := theta_left (β := β) K h h' big room left card
-  obtain ⟨σ', τ', F⟩ := joint_flipF ((L : ℤ) + 2) J ga gb
-  have e := family_flipF ((L : ℤ) + 2) K.toJunction.near K.few
-  have ea := family_flipF ((L : ℤ) + 2) ga.near ga.few
-  rw [flipF_glue] at e
+  obtain ⟨σ', τ', F⟩ := joint_flipField ((L : ℤ) + 2) J ga gb
+  have e := family_flipField ((L : ℤ) + 2) K.toJunction.near K.few
+  have ea := family_flipField ((L : ℤ) + 2) ga.near ga.few
+  rw [flipField_glue] at e
   have f := flip_env le_rfl h rm
   have f' := flip_env le_rfl h' rm
   rw [← e.1, ← e.2] at f
@@ -140,10 +140,10 @@ theorem thetas_right (J : Junction r N₀ s j σ τ a b) (ga : Good s σ a) (gb 
       Thetas g' Q H L M β (rest b) (family b) R := by
   have K := J.joint ga.tail gb.tail
   have first := theta_right (β := β) K h h' big room right card
-  obtain ⟨σ', τ', F⟩ := joint_flipF ((L : ℤ) + 2) J ga gb
-  have e := family_flipF ((L : ℤ) + 2) K.toJunction.near K.few
-  have eb := family_flipF ((L : ℤ) + 2) gb.near gb.few
-  rw [flipF_glue] at e
+  obtain ⟨σ', τ', F⟩ := joint_flipField ((L : ℤ) + 2) J ga gb
+  have e := family_flipField ((L : ℤ) + 2) K.toJunction.near K.few
+  have eb := family_flipField ((L : ℤ) + 2) gb.near gb.few
+  rw [flipField_glue] at e
   have f := flip_env le_rfl h rm
   have f' := flip_env le_rfl h' rm
   rw [← e.1, ← e.2] at f
