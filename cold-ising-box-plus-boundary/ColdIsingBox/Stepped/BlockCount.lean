@@ -61,8 +61,8 @@ theorem frame_eq (F : Frame B c₁ c₂ K R) (F' : Frame B' c₁' c₂' K' R') (
     have t : tm s (tcell s B.n y) = B.n := tm_tcell _ y
     have a := F.right (tcell s B.n y) t.ge
     have b := F'.right (tcell s B.n y) (by rw [t, en])
-    rw [h.right _ t.ge, en, ev] at a
-    rw [h'.right _ (by rw [t, en])] at b
+    rw [h.right _ t.ge] at a
+    rw [h'.right _ (by rw [t, en]), ← en, ← ev] at b
     exact a.symm.trans b
 
 /-- **The base of a normal block is fixed by its ends and its code.** -/
@@ -82,16 +82,12 @@ theorem rest_eq (h : B.Normal) (h' : B'.Normal) (en : B.n = B'.n) (eu : B.u = B'
     · rw [h.left x c, h'.left x c, eu]
     · rw [h.right x c, h'.right x (by omega), en, ev]
   -- one direction of the plaquettes
-  have one : ∀ (C C' : Block r N₀ s), C.Normal → C'.Normal → Frame C c₁ c₂ K R →
-      Frame C' c₁ c₂ K' R' ∨ Frame C' c₁ c₂ K R → C'.n = C.n → codeP C = codeP C' →
+  have one : ∀ (C C' : Block r N₀ s) (K1 R1 K2 R2 : ℤ), C.Normal → C'.Normal →
+      Frame C c₁ c₂ K1 R1 → Frame C' c₁ c₂ K2 R2 → C'.n = C.n → codeP C = codeP C' →
       (∀ x, tm s x ≤ 0 ∨ (C.n : ℤ) ≤ tm s x → C.b x = C'.b x) →
       ∀ x i z, rest C.b x z ≠ rest C.b (x + dir i) z →
         rest C'.b x z ≠ rest C'.b (x + dir i) z := by
-    intro C C' hC hC' FC FC'' en' code' tails' x i z ne
-    obtain ⟨K2, R2, FC'⟩ : ∃ K2 R2, Frame C' c₁ c₂ K2 R2 := by
-      rcases FC'' with q | q
-      · exact ⟨_, _, q⟩
-      · exact ⟨_, _, q⟩
+    intro C C' K1 R1 K2 R2 hC hC' FC FC' en' code' tails' x i z ne
     have fc : Piece.face x i ∈ bad (rest C.b) := fun e ↦ ne (congrFun e z)
     obtain ⟨W, -, -, -⟩ := base_wall hC FC
     have sub : bad (rest C.b) ⊆ bad C.b := P.subset W
@@ -127,8 +123,8 @@ theorem rest_eq (h : B.Normal) (h' : B'.Normal) (en : B.n = B'.n) (eu : B.u = B'
       exact finish (e ▸ tr m (by rw [en']; exact hm)) (Or.inr (by omega)) (Or.inr (by omega))
   have ver : ∀ x i z, rest B.b x z ≠ rest B.b (x + dir i) z ↔
       rest B'.b x z ≠ rest B'.b (x + dir i) z := fun x i z ↦
-    ⟨one B B' h h' F (Or.inl F') en.symm code tails x i z,
-      one B' B h' h F' (Or.inr F) en code.symm
+    ⟨one B B' _ _ _ _ h h' F F' en.symm code tails x i z,
+      one B' B _ _ _ _ h' h F' F en code.symm
         (fun y c ↦ (tails y (by rw [en]; exact c)).symm) x i z⟩
   -- one column
   obtain ⟨W, -, tl, -⟩ := base_wall h F
@@ -245,7 +241,7 @@ theorem plates_single {w : Set (Piece 2)} (hw : IsWall (bad B.b) w) (fin : w.Fin
   have fit := fits_single P ha hw fin
   have e : bad (single B.b w) = w := P.bad_single ha hw fin
   have pb : p ∈ bad (single B.b w) := e.symm ▸ hp
-  have over : ∀ q : Plaq 2, q.under = p → Over (single B.b w) q := by
+  have hov : ∀ q : Plaq 2, q.under = p → Over (single B.b w) q := by
     intro q hq
     cases q with
     | hor x z =>
@@ -265,9 +261,9 @@ theorem plates_single {w : Set (Piece 2)} (hw : IsWall (bad B.b) w) (fin : w.Fin
       obtain ⟨q', e'⟩ : ∃ q', Walls.lift (level B.b w) q' = q :=
         ⟨_, by rw [← neg_neg (level B.b w)]; simpa using lift_neg_lift (-level B.b w) q⟩
       have hu' : q'.under = p := by rwa [← e', under] at hu
-      exact ⟨q', ⟨(fit.lift_mem P (over q' hu')).1 (e' ▸ hq), hu'⟩, e'⟩
+      exact ⟨q', ⟨(fit.lift_mem P (hov q' hu')).1 (e' ▸ hq), hu'⟩, e'⟩
     · rintro ⟨q', ⟨hq, hu⟩, rfl⟩
-      exact ⟨(fit.lift_mem P (over q' hu)).2 hq, (under _ _).trans hu⟩
+      exact ⟨(fit.lift_mem P (hov q' hu)).2 hq, (under _ _).trans hu⟩
   have inj : Function.Injective (Walls.lift (k := 2) (level B.b w)) :=
     Function.LeftInverse.injective (g := Walls.lift (-level B.b w))
       fun q ↦ by simpa using lift_neg_lift (-level B.b w) q
@@ -392,6 +388,7 @@ theorem family_anchored {E : ℕ} :
     have two : 2 ≤ rad B (Walls.base p) := Nat.le_add_left _ _
     omega
 
+set_option maxHeartbeats 2000000 in
 /-- **The number of normal blocks grows at most exponentially with excess and duration.** -/
 theorem exists_card_blocks : ∃ c : ℝ, 0 ≤ c ∧
     ∀ (r N₀ : ℕ) (s u₀ : ℤ) (E : ℕ) (𝔅 : Finset (Block r N₀ s)),

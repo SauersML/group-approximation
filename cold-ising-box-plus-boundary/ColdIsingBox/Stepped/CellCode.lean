@@ -284,12 +284,18 @@ theorem joined_rest (h : B.Normal) (F : Frame B c₁ c₂ K R) {E : ℕ} {p : Pi
       rcases (by omega : ptime s a ≤ -halfWin E + 4 ∨ (B.n : ℤ) + halfWin E - 5 ≤ ptime s a)
         with t | t
       · obtain ⟨m, -, e⟩ := left_piece F am.1 (by omega)
+        have pe : ptime s a = tm s (Walls.base a) - 1 := by
+          rw [e]
+          rfl
         have y : (Walls.base a) 1 = c₁ - 1 := by
           rw [e]
           rfl
         refine Or.inl ⟨tm s (Walls.base a), Finset.mem_Icc.2 (by omega), ?_⟩
         rw [← y, ← eq_tcell]
       · obtain ⟨m, -, e⟩ := right_piece F am.1 (by omega)
+        have pe : ptime s a = tm s (Walls.base a) - 1 := by
+          rw [e]
+          rfl
         have y : (Walls.base a) 1 = c₂ - 1 := by
           rw [e]
           rfl
