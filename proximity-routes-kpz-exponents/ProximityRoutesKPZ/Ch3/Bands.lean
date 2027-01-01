@@ -121,7 +121,7 @@ lemma lintegral_toRight_law {Ω' : Type u} [MeasurableSpace Ω'] {P' : Measure �
     (Law.measurable_conf h), Law.map_conf_eq h' h]
 
 /-- The σ-algebra of the numbers of points in the bounded parts of `U`. -/
-def inSigma (ω : Ω → Set ℂ) (U : Set ℂ) : MeasurableSpace Ω :=
+noncomputable def inSigma (ω : Ω → Set ℂ) (U : Set ℂ) : MeasurableSpace Ω :=
   MeasurableSpace.comap (fun a (A : Inside U) => (ω a ∩ A.1).ncard) inferInstance
 
 lemma inSigma_le (h : IsPoissonProcess P ω) (U : Set ℂ) :
@@ -131,19 +131,33 @@ lemma inSigma_le (h : IsPoissonProcess P ω) (U : Set ℂ) :
 
 lemma measurable_count_inSigma (U A : Set ℂ) (hA : MeasurableSet A)
     (hAb : Bornology.IsBounded A) (hAU : A ⊆ U) :
-    Measurable[inSigma ω U] fun a => (ω a ∩ A).ncard :=
-  (measurable_pi_apply (⟨A, hA, hAb, hAU⟩ : Inside U)).comp
-    (comap_measurable fun a (A : Inside U) => (ω a ∩ A.1).ncard)
+    Measurable[inSigma ω U] fun a => (ω a ∩ A).ncard := by
+  letI : MeasurableSpace Ω := inSigma ω U
+  have h : Measurable fun a (B : Inside U) => (ω a ∩ B.1).ncard := comap_measurable _
+  exact (measurable_pi_apply (⟨A, hA, hAb, hAU⟩ : Inside U)).comp h
 
 lemma indep_inSigma (h : IsPoissonProcess P ω) {U V : Set ℂ} (hd : Disjoint U V) :
     Indep (inSigma ω U) (inSigma ω V) P := by
   have key := (IndepFun_iff_Indep _ _ _).1 (h.indepFun_counts U)
   refine indep_of_indep_of_le_right key ?_
-  refine measurable_iff_comap_le.1 ?_
-  refine Measurable.of_eval fun A => ?_
-  have sub : A.1 ⊆ Uᶜ := fun z hz hzU => disjoint_left.1 hd hzU (A.2.2.2 hz)
-  exact (measurable_pi_apply (⟨A.1, A.2.1, A.2.2.1, sub⟩ : Inside Uᶜ)).comp
-    (comap_measurable fun a (B : Inside Uᶜ) => (ω a ∩ B.1).ncard)
+  have m : @Measurable Ω (Inside V → ℕ) (inSigma ω Uᶜ) _
+      (fun a (A : Inside V) => (ω a ∩ A.1).ncard) := by
+    letI : MeasurableSpace Ω := inSigma ω Uᶜ
+    refine Measurable.of_eval fun A => ?_
+    have sub : A.1 ⊆ Uᶜ := fun z hz hzU => disjoint_left.1 hd hzU (A.2.2.2 hz)
+    exact measurable_count_inSigma Uᶜ A.1 A.2.1 A.2.2.1 sub
+  exact m.comap_le
+
+lemma measurable_pair (U : Set ℂ) (c : Ω) :
+    @Measurable Ω (Ω × Ω) (inSigma ω U) (@Prod.instMeasurableSpace Ω Ω (inSigma ω U) _)
+      (fun a => (a, c)) := by
+  refine measurable_iff_comap_le.2 ?_
+  change MeasurableSpace.comap (fun a : Ω => (a, c))
+    (MeasurableSpace.comap Prod.fst (inSigma ω U)
+      ⊔ MeasurableSpace.comap Prod.snd (inferInstance : MeasurableSpace Ω)) ≤ inSigma ω U
+  rw [MeasurableSpace.comap_sup, MeasurableSpace.comap_comp, MeasurableSpace.comap_comp]
+  exact sup_le (le_of_eq MeasurableSpace.comap_id)
+    (le_of_eq_of_le (MeasurableSpace.comap_const c) bot_le)
 
 /-- **Functions of two disjoint bands, with separate fresh samples, are uncorrelated.** -/
 lemma integral_mul_disjoint (h : IsPoissonProcess P ω) {U V : Set ℂ} (hd : Disjoint U V)
@@ -160,9 +174,9 @@ lemma integral_mul_disjoint (h : IsPoissonProcess P ω) {U V : Set ℂ} (hd : Di
       = (∫ a, f (a, c.1) ∂P) * ∫ a, g (a, c.2) ∂P := by
     intro c
     have s1 : @Measurable Ω ℝ (inSigma ω U) _ fun a => f (a, c.1) :=
-      mf.comp (@measurable_prodMk_right Ω Ω (inSigma ω U) _ c.1)
+      mf.comp (measurable_pair U c.1)
     have s2 : @Measurable Ω ℝ (inSigma ω V) _ fun a => g (a, c.2) :=
-      mg.comp (@measurable_prodMk_right Ω Ω (inSigma ω V) _ c.2)
+      mg.comp (measurable_pair V c.2)
     have ind : IndepFun (fun a => f (a, c.1)) (fun a => g (a, c.2)) P := by
       rw [IndepFun_iff_Indep]
       exact indep_of_indep_of_le_right (indep_of_indep_of_le_left (indep_inSigma h hd)

@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ProximityRoutesKPZ.Ch2.Scales
+public import ProximityRoutesKPZ.Contacts
 
 /-!
 # Chapter 2, Lemma 5.1: the directions of cheap routes
@@ -584,25 +585,25 @@ lemma dirs_of_good (hE : IsNetworkRule E) {μ K K2 A C1 : ℝ} (hμ : 1 ≤ μ) 
         rpow_le_rpow_of_exponent_le hR01 (by norm_num)
       have h2 : √R0 ≤ (2 : ℝ) ^ k := by rw [sqr_eq]; linarith
       exact ⟨k, k1, k2, h2, hρbig _ (hRρ.trans h2)⟩
+    have netz : ∀ d : ℝ, D0 ≤ d → ∀ k : ℕ, d ≤ (2 : ℝ) ^ k →
+        ∃ i ∈ sqr (4 ^ k + 4), dist (netpt o i) z ≤ 2 := by
+      intro d hd k hk
+      refine exists_netpt ?_
+      have h1 : Y ^ (9 / 10 : ℝ) ≤ (2 : ℝ) ^ k := hd.trans hk
+      have h2 : Y ≤ ((2 : ℝ) ^ k) ^ 2 := by
+        have h3 := pow_le_pow_left₀ (rpow_nonneg Y0.le _) h1 2
+        refine le_trans ?_ h3
+        rw [← rpow_natCast (Y ^ (9 / 10 : ℝ)) 2, ← rpow_mul Y0.le]
+        conv_lhs => rw [← rpow_one Y]
+        exact rpow_le_rpow_of_exponent_le Y1 (by norm_num)
+      have e4 : ((2 : ℝ) ^ k) ^ 2 = (4 : ℝ) ^ k := by
+        rw [← pow_mul, mul_comm, pow_mul]
+        norm_num
+      have h4 : y0 ≤ Y := le_max_left _ _
+      push_cast
+      linarith
     have stab : ∀ i, i0 ≤ i → i ≤ i1 → D0 ≤ ‖q i - z‖ →
         ‖udir (q i - z) - udir (f - z)‖ ≤ Ed * ‖q i - z‖ ^ (-(1 / 50) : ℝ) := by
-      have netz : ∀ d : ℝ, D0 ≤ d → ∀ k : ℕ, d ≤ (2 : ℝ) ^ k →
-          ∃ i ∈ sqr (4 ^ k + 4), dist (netpt o i) z ≤ 2 := by
-        intro d hd k hk
-        refine exists_netpt ?_
-        have h1 : Y ^ (9 / 10 : ℝ) ≤ (2 : ℝ) ^ k := hd.trans hk
-        have h2 : Y ≤ ((2 : ℝ) ^ k) ^ 2 := by
-          have h3 := pow_le_pow_left₀ (rpow_nonneg Y0.le _) h1 2
-          refine le_trans ?_ h3
-          rw [← rpow_natCast (Y ^ (9 / 10 : ℝ)) 2, ← rpow_mul Y0.le]
-          conv_lhs => rw [← rpow_one Y]
-          exact rpow_le_rpow_of_exponent_le Y1 (by norm_num)
-        have e4 : ((2 : ℝ) ^ k) ^ 2 = (4 : ℝ) ^ k := by
-          rw [← pow_mul, mul_comm, pow_mul]
-          norm_num
-        have h4 : y0 ≤ Y := le_max_left _ _
-        push_cast
-        linarith
       refine chain_directions hB0 D01 (fun d hd => (hdbig d (hRd.trans (D054.trans hd))).2.1)
         ?_ ?_
       · intro i j h0 hij h1 d hd hdi hdi3 hdj
