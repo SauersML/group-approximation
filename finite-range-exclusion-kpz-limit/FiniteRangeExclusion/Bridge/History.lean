@@ -82,7 +82,7 @@ theorem measurable_rest (l : List (Fin (n + 1))) :
     refine measurable_cons.comp (f := fun p : ℝ × Waits n =>
       (lower p.1 (p.2 k 0), fun m => p.2 k (m + 1))) ?_
     have h0 : Measurable fun p : ℝ × Waits n => p.2 k 0 :=
-      ((measurable_pi_apply 0).comp (measurable_pi_apply k)).comp measurable_snd
+      (measurable_pi_apply 0).comp ((measurable_pi_apply k).comp measurable_snd)
     refine ((h0.fst.sub measurable_fst).prodMk h0.snd).prodMk ?_
     exact Measurable.of_eval fun m =>
       ((measurable_pi_apply (m + 1)).comp (measurable_pi_apply k)).comp measurable_snd
@@ -152,7 +152,7 @@ theorem lintegral_none {d : ℝ} (hd : 0 ≤ d) {G : Waits n → ℝ≥0∞} (hG
       (Fin (n + 1) → ℕ → ℝ × unitInterval) => H fun j => cons (q.1 j) (q.2 j))
       (hH.comp hc).aemeasurable
   have hr : Measurable fun ω : Waits n => G (rest d [] ω) :=
-    hG.comp ((measurable_rest []).comp (measurable_const.prodMk measurable_id (a := d)))
+    hG.comp ((measurable_rest []).comp (measurable_prodMk_left (x := d)))
   have hS : MeasurableSet {ω : Waits n | ∀ k, d < (ω k 0).1} := measurableSet_histAt d []
   rw [split _ (hr.indicator hS), split G hG,
     ← lintegral_const_mul _ (f := fun t : Fin (n + 1) → ℕ → ℝ × unitInterval =>
@@ -225,11 +225,15 @@ theorem lintegral_hist (l : List (Fin (n + 1))) {d : ℝ} (hd : 0 ≤ d)
         (fun ω => g (marks [] ω) * G (rest d [] ω)) ω =
         g [] * {ω : Waits n | ∀ k, d < (ω k 0).1}.indicator (fun ω => G (rest d [] ω)) ω := by
       intro ω
-      exact indicator_const_mul _ (g []) (fun ω => G (rest d [] ω)) ω
+      by_cases h : ω ∈ {ω : Waits n | Hist d [] ω}
+      · rw [indicator_of_mem h, indicator_of_mem (show ω ∈ {ω : Waits n | ∀ k, d < (ω k 0).1} from h)]
+        rfl
+      · rw [indicator_of_notMem h,
+          indicator_of_notMem (show ω ∉ {ω : Waits n | ∀ k, d < (ω k 0).1} from h), mul_zero]
     have hm : Measurable fun ω : Waits n =>
         {ω : Waits n | ∀ k, d < (ω k 0).1}.indicator (fun ω => G (rest d [] ω)) ω :=
       (hG.comp ((measurable_rest []).comp
-        (measurable_const.prodMk measurable_id (a := d)))).indicator (measurableSet_histAt d [])
+        (measurable_prodMk_left (x := d)))).indicator (measurableSet_histAt d [])
     simp only [hi, List.length_nil, markInt, e]
     rw [lintegral_const_mul _ hm, lintegral_none hd hG]
     ring
@@ -279,10 +283,21 @@ theorem lintegral_hist (l : List (Fin (n + 1))) {d : ℝ} (hd : 0 ≤ d)
         (fun ω => g (marks (k :: l) ω) * G (rest d (k :: l) ω)) ω =
         {ω | FirstIs k ω}.indicator (fun ω => G' ((ω k 0).1, (ω k 0).2, after k ω)) ω := by
       intro ω
-      simp only [hG', indicator, mem_setOf_eq, Hist, marks, rest]
-      by_cases h1 : FirstIs k ω
-      · simp only [h1, true_and, if_true]
-      · simp only [h1, false_and, if_false]
+      by_cases h : ω ∈ {ω : Waits n | Hist d (k :: l) ω}
+      · rw [indicator_of_mem h]
+        obtain ⟨hf, hle, hr⟩ := h
+        rw [indicator_of_mem (show ω ∈ {ω : Waits n | FirstIs k ω} from hf)]
+        simp only [hG']
+        rw [indicator_of_mem (show ((ω k 0).1, (ω k 0).2, after k ω) ∈
+          {q : ℝ × unitInterval × Waits n | q.1 ≤ d ∧ Hist (d - q.1) l q.2.2} from ⟨hle, hr⟩)]
+        rfl
+      · rw [indicator_of_notMem h]
+        by_cases hf : FirstIs k ω
+        · rw [indicator_of_mem (show ω ∈ {ω : Waits n | FirstIs k ω} from hf)]
+          simp only [hG']
+          rw [indicator_of_notMem]
+          exact fun c => h ⟨hf, c.1, c.2⟩
+        · rw [indicator_of_notMem (show ω ∉ {ω : Waits n | FirstIs k ω} from hf)]
     simp only [split]
     rw [lintegral_firstRing k hG'm]
     have inner : ∀ x ∈ Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-((n + 1) * x))) *
@@ -299,7 +314,15 @@ theorem lintegral_hist (l : List (Fin (n + 1))) {d : ℝ} (hd : 0 ≤ d)
           intro u
           rw [← ih hd' (MarkMeasurable.tail (m := m) hg u)]
           refine lintegral_congr fun ω => ?_
-          simp only [hG', indicator, mem_setOf_eq, hx, true_and]
+          simp only [hG']
+          by_cases hh : Hist (d - x) l ω
+          · rw [indicator_of_mem (show (x, u, ω) ∈
+              {q : ℝ × unitInterval × Waits n | q.1 ≤ d ∧ Hist (d - q.1) l q.2.2} from ⟨hx, hh⟩),
+              indicator_of_mem (show ω ∈ {ω : Waits n | Hist (d - x) l ω} from hh)]
+          · rw [indicator_of_notMem (show (x, u, ω) ∉
+              {q : ℝ × unitInterval × Waits n | q.1 ≤ d ∧ Hist (d - q.1) l q.2.2} from
+                fun c => hh c.2),
+              indicator_of_notMem (show ω ∉ {ω : Waits n | Hist (d - x) l ω} from hh)]
         have hmi : Measurable fun u : unitInterval => markInt m fun v => g (u :: v) := by
           have : ∀ (j : ℕ) (H : unitInterval → List unitInterval → ℝ≥0∞),
               Measurable (fun p : unitInterval × (Fin j → unitInterval) =>
@@ -358,7 +381,8 @@ theorem lintegral_hist (l : List (Fin (n + 1))) {d : ℝ} (hd : 0 ≤ d)
           ENNReal.ofReal_mul (Real.exp_pos _).le]
         ring
       · have h0 : ∀ (u : unitInterval) (ω : Waits n), G' (x, u, ω) = 0 := fun u ω =>
-          indicator_of_notMem (fun h => hx h.1) _
+          indicator_of_notMem (fun h : (x, u, ω) ∈ {q : ℝ × unitInterval × Waits n |
+            q.1 ≤ d ∧ Hist (d - q.1) l q.2.2} => hx h.1) _
         simp [h0, indicator_of_notMem (show x ∉ Iic d from hx)]
     rw [setLIntegral_congr_fun measurableSet_Ioi inner]
     have hwm : Measurable fun x : ℝ => (Iic d).indicator (fun x => ENNReal.ofReal

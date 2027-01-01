@@ -75,7 +75,7 @@ theorem measurable_restAt (d : ℝ) : Measurable fun ω : Waits n => restAt d ω
   classical
   intro S hS
   have hr : ∀ l : List (Fin (n + 1)), Measurable fun ω : Waits n => rest d l ω := fun l =>
-    (measurable_rest l).comp (measurable_const.prodMk measurable_id (a := d))
+    (measurable_rest l).comp (measurable_prodMk_left (x := d))
   have e : (fun ω : Waits n => restAt d ω) ⁻¹' S =
       (⋃ l : List (Fin (n + 1)), {ω | Hist d l ω} ∩ (fun ω => rest d l ω) ⁻¹' S) ∪
         ((⋃ l : List (Fin (n + 1)), {ω : Waits n | Hist d l ω})ᶜ ∩ S) := by

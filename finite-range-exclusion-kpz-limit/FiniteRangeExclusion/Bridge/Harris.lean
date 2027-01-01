@@ -369,4 +369,139 @@ noncomputable def damageRate (p : ℤ →₀ ℝ≥0) : ℝ :=
 
 theorem damageRate_pos (p : ℤ →₀ ℝ≥0) : 0 < damageRate p := by unfold damageRate; positivity
 
+theorem card_sites_le (k : Fin (n + 1)) : (sites c k).card ≤ 2 := Finset.card_le_two
+
+theorem card_clocks_le (hinj : Function.Injective c) (hc : ∀ k, (c k).2 ∈ p.support) (y : ℤ) :
+    (Finset.univ.filter fun k => y ∈ sites c k).card ≤ 2 * p.support.card := by
+  classical
+  set E : Finset (ℤ × ℤ) := p.support.image (fun v => (y, v)) ∪
+    p.support.image (fun v => (y - v, v)) with hE
+  have h : (Finset.univ.filter fun k => y ∈ sites c k).card ≤ E.card := by
+    refine Finset.card_le_card_of_injOn c (fun k hk => ?_) hinj.injOn
+    have hk' : y = (c k).1 ∨ y = (c k).1 + (c k).2 := by
+      simpa [sites] using (Finset.mem_filter.1 hk).2
+    rcases hk' with h | h
+    · refine Finset.mem_union_left _ (Finset.mem_image.2 ⟨(c k).2, hc k, ?_⟩)
+      exact Prod.ext h rfl
+    · refine Finset.mem_union_right _ (Finset.mem_image.2 ⟨(c k).2, hc k, ?_⟩)
+      exact Prod.ext (show y - (c k).2 = (c k).1 by omega) rfl
+  refine h.trans ((Finset.card_union_le _ _).trans ?_)
+  have h1 := Finset.card_image_le (s := p.support) (f := fun v => (y, v))
+  have h2 := Finset.card_image_le (s := p.support) (f := fun v => (y - v, v))
+  omega
+
+theorem sites_dist (hc : ∀ k, (c k).2 ∈ p.support) (k : Fin (n + 1)) :
+    ∀ y ∈ sites c k, ∀ z ∈ sites c k, |(y : ℝ) - z| ≤ (range p : ℝ) := by
+  have hv : |((c k).2 : ℝ)| ≤ (range p : ℝ) := by
+    have h : |(c k).2| ≤ (range p : ℤ) := by
+      rw [Int.abs_eq_natAbs]
+      exact_mod_cast natAbs_le_range (hc k)
+    exact_mod_cast h
+  intro y hy z hz
+  simp only [sites, Finset.mem_insert, Finset.mem_singleton] at hy hz
+  rcases hy with rfl | rfl <;> rcases hz with rfl | rfl <;> push_cast
+  · simp
+  · rw [sub_add_cancel_left, abs_neg]; exact hv
+  · rw [add_sub_cancel_left]; exact hv
+  · simp
+
+/-- The box processes `N` and `N + 1` rarely differ on `[-L, L]`. -/
+theorem measure_step_ne (hp : p.support.Nonempty) (η : Config) {t : ℝ} (ht : 0 ≤ t) (L : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, clockLaw ℤ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N t η)
+      (runFinite (exclusion p) ω (N + 1) t η)} ≤ ENNReal.ofReal (C * Real.exp (-(N : ℝ))) := by
+  set r : ℝ := (range p : ℝ) with hr
+  set L' : ℝ := max L r with hL'
+  set K := damageRate p with hK
+  set A : ℝ := 4 * p.support.card * Real.exp r with hA
+  have hK0 : 0 < K := damageRate_pos p
+  have hd : 0 ≤ (exclusion p).bound * t := mul_nonneg (bound_pos hp).le ht
+  have hE : 0 ≤ Real.exp (K * ((exclusion p).bound * t)) - 1 :=
+    sub_nonneg.2 (Real.one_le_exp (mul_nonneg hK0.le hd))
+  refine ⟨Real.exp L' * (A / K * (Real.exp (K * ((exclusion p).bound * t)) - 1)),
+    mul_nonneg (Real.exp_pos _).le (mul_nonneg (div_nonneg (by positivity) hK0.le) hE),
+    fun N => ?_⟩
+  set c := boxClock hp (N + 1) with hc
+  have box := isBox hp (N + 1)
+  have hsupp : ∀ k, (c k).2 ∈ p.support := fun k => ((box.mem (c k)).1 ⟨k, rfl⟩).2
+  set src : Fin ((boxSet p (N + 1)).card - 1 + 1) → Prop := fun k => N < (c k).1.natAbs
+    with hsrc
+  set σ : ℝ := A * Real.exp (-(N : ℝ)) with hσ
+  have hσ0 : 0 ≤ σ := by positivity
+  have hsources : ∑ k ∈ Finset.univ.filter (fun k => src k), siteWeight (sites c k) ≤ σ := by
+    have hcard : (Finset.univ.filter fun k => src k).card ≤ 2 * p.support.card := by
+      set E : Finset (ℤ × ℤ) := p.support.image (fun v => ((N : ℤ) + 1, v)) ∪
+        p.support.image (fun v => (-((N : ℤ) + 1), v)) with hE'
+      have h : (Finset.univ.filter fun k => src k).card ≤ E.card := by
+        refine Finset.card_le_card_of_injOn c (fun k hk => ?_) box.injective.injOn
+        have h1 : N < (c k).1.natAbs := (Finset.mem_filter.1 hk).2
+        have h2 := ((box.mem (c k)).1 ⟨k, rfl⟩).1
+        rcases Int.natAbs_eq (c k).1 with e | e
+        · refine Finset.mem_union_left _ (Finset.mem_image.2 ⟨(c k).2, hsupp k, ?_⟩)
+          exact Prod.ext (show (N : ℤ) + 1 = (c k).1 by omega) rfl
+        · refine Finset.mem_union_right _ (Finset.mem_image.2 ⟨(c k).2, hsupp k, ?_⟩)
+          exact Prod.ext (show -((N : ℤ) + 1) = (c k).1 by omega) rfl
+      refine h.trans ((Finset.card_union_le _ _).trans ?_)
+      have h1 := Finset.card_image_le (s := p.support) (f := fun v => ((N : ℤ) + 1, v))
+      have h2 := Finset.card_image_le (s := p.support) (f := fun v => (-((N : ℤ) + 1), v))
+      omega
+    have hw : ∀ k ∈ Finset.univ.filter (fun k => src k),
+        siteWeight (sites c k) ≤ 2 * (Real.exp r * Real.exp (-(N : ℝ))) := by
+      intro k hk
+      have h1 : N < (c k).1.natAbs := (Finset.mem_filter.1 hk).2
+      have hx : (N : ℝ) ≤ |((c k).1 : ℝ)| := by
+        have : (N : ℤ) ≤ |(c k).1| := by rw [Int.abs_eq_natAbs]; omega
+        exact_mod_cast this
+      have hb : ∀ y ∈ sites c k, Real.exp (-|(y : ℝ)|) ≤ Real.exp r * Real.exp (-(N : ℝ)) := by
+        intro y hy
+        have h2 := sites_dist c hsupp k (c k).1 (Finset.mem_insert_self _ _) y hy
+        have h3 := (abs_sub_abs_le_abs_sub (((c k).1 : ℤ) : ℝ) (y : ℝ)).trans h2
+        rw [← Real.exp_add]
+        exact Real.exp_le_exp.2 (by linarith)
+      refine (Finset.sum_le_card_nsmul _ _ _ hb).trans ?_
+      rw [nsmul_eq_mul]
+      exact mul_le_mul_of_nonneg_right (by exact_mod_cast card_sites_le c k) (by positivity)
+    refine (Finset.sum_le_card_nsmul _ _ _ hw).trans ?_
+    rw [nsmul_eq_mul, hσ, hA]
+    have h2 : ((Finset.univ.filter fun k => src k).card : ℝ) ≤ 2 * p.support.card := by
+      exact_mod_cast hcard
+    refine (mul_le_mul_of_nonneg_right h2 (by positivity)).trans (le_of_eq ?_)
+    ring
+  have hstep : ∀ D, ∑ k, (siteWeight (spoil (sites c) src D k) - siteWeight D) ≤
+      K * siteWeight D + σ := by
+    intro D
+    refine (step_bound (sites c) src r 2 (2 * p.support.card) (card_sites_le c)
+      (fun k _ => sites_dist c hsupp k) (card_clocks_le c box.injective hsupp) D).trans
+      (add_le_add ?_ hsources)
+    refine mul_le_mul_of_nonneg_right ?_ (siteWeight_nonneg _)
+    rw [hK, damageRate, hr]
+    push_cast
+    linarith
+  set bad : Set (Waits ((boxSet p (N + 1)).card - 1)) :=
+    {w | ∃ l, Hist ((exclusion p).bound * t) l w ∧
+      ∃ y ∈ damage (sites c) src l, |(y : ℝ)| ≤ L'} with hbad
+  have hm := measure_damage_le (sites c) src hK0 hσ0 hstep hd L'
+  have hmp := measurePreserving_pick c box.injective
+  have good : ∀ᵐ ω ∂(clockLaw ℤ), ω ∈ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N t η)
+      (runFinite (exclusion p) ω (N + 1) t η)} → ω ∈ pick c ⁻¹' bad := by
+    filter_upwards [hmp.quasiMeasurePreserving.ae ae_positive,
+      hmp.quasiMeasurePreserving.ae (ae_exists_hist hd)] with ω hpos ⟨l, hl⟩ hne
+    refine ⟨l, hl, ?_⟩
+    by_contra hcon
+    push_neg at hcon
+    apply hne
+    have e1 := runFinite_inner c hp (Nat.le_succ N) box ω hpos hl η
+    have e2 := runFinite_eq c hp box ω hpos hl η
+    have h := agree_of_damage c hsupp N (accept c p) l (marks l (pick c ω)) (η, 0)
+      (length_marks l (pick c ω))
+    rw [e1, e2]
+    refine ⟨fun y hy => (h.1 y fun hD => ?_).symm, (h.2 fun y hD => ?_).symm⟩
+    · exact absurd (hy.trans (le_max_left _ _)) (not_le.2 (hcon y hD))
+    · have := (le_max_right L r).trans_lt (hcon y hD)
+      rw [hr] at this
+      exact_mod_cast this
+  refine (measure_mono_ae good).trans ?_
+  refine (hmp.measure_preimage_le bad).trans (hm.trans (ENNReal.ofReal_le_ofReal (le_of_eq ?_)))
+  rw [hσ]
+  ring
+
 end FiniteRangeExclusion.Bridge

@@ -222,7 +222,7 @@ theorem measurable_runW (l : List (Fin (n + 1))) (x : X) (h : X → ℝ≥0∞) 
         ((measurable_pi_apply (0 : Fin (l.length + 1))).comp measurable_snd))).prodMk
         (Measurable.of_eval fun i => (measurable_pi_apply i.succ).comp measurable_snd))
   have := (measurable_from_top (f := h)).comp
-    ((key l).comp (measurable_const.prodMk measurable_id (a := x)))
+    ((key l).comp (measurable_prodMk_left (x := x)))
   exact this
 
 /-- All the lists of a given length together. -/
@@ -340,7 +340,7 @@ theorem lintegral_stateAt (ha : ∀ k, 0 ≤ a k ∧ a k ≤ 1) {β d : ℝ} (h�
   have hFm : ∀ l y, Measurable (F l y) := by
     intro l y
     refine Measurable.indicator (Measurable.mul ?_ ((hΦ y).comp ((measurable_rest l).comp
-      (measurable_const.prodMk measurable_id (a := D))))) (measurableSet_histAt D l)
+      (measurable_prodMk_left (x := D))))) (measurableSet_histAt D l)
     exact measurable_marks l (measurable_runW a move l x
       (fun z => ENNReal.ofReal (({y} : Set X).indicator 1 z)))
   have e1 : ∀ᵐ ω ∂(waitLaw n), Φ (stateAt a move D x ω) (restAt D ω) =
