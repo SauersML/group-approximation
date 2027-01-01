@@ -21,6 +21,9 @@ public import Mathlib.Order.Prod.Lex.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finset.Sort
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Kernel.Composition.CompProd
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Topology.LocallyFinite
 
@@ -38,10 +41,10 @@ points converge to the KPZ fixed point from the limit of the start
 the rules `L + V`, in which several particles may move at once
 (`GeneralEquilibriumStatement`, `GeneralCornerStatement`).
 
-The process is given by its graphical construction (`Rule`, `state`). The KPZ fixed point is given
-by the variational formula (`kpz`) in the directed landscape of Dauvergne, Ortmann and Virág
-(`IsDirectedLandscape`), which is built on the Airy sheet and the Airy line ensemble; that these
-objects exist is part of the statement (`LandscapeExists`).
+The process is given by its graphical construction (`Rule`, `state`). The KPZ fixed point is the
+Markov process of Matetski, Quastel and Remenik, whose transition laws are given by their Fredholm
+determinant of Brownian scattering operators (`IsKPZKernel`); that it exists is part of the
+statement (`KPZExists`).
 -/
 
 @[expose] public section
@@ -245,61 +248,81 @@ noncomputable def airy (x : ℝ) : ℝ :=
   (∫ s : ℝ, Complex.exp (Complex.I * (((s : ℂ) + Complex.I) ^ 3 / 3 +
     (x : ℂ) * ((s : ℂ) + Complex.I)))).re / (2 * Real.pi)
 
-/-- The extended Airy kernel of Prähofer and Spohn. -/
-noncomputable def airyKernel (s x t y : ℝ) : ℝ :=
-  if t ≤ s then ∫ l in Ioi (0 : ℝ), Real.exp (-l * (s - t)) * airy (x + l) * airy (y + l)
-  else - ∫ l in Iic (0 : ℝ), Real.exp (-l * (s - t)) * airy (x + l) * airy (y + l)
+/-! The following is the definition of Matetski, Quastel and Remenik, *The KPZ fixed point*,
+Acta Math. 227 (2021), arXiv:1701.00018: formula (3.10) for the kernel of `exp (x ∂² + t ∂³/3)`,
+(3.11) for Brownian scattering, (3.25)-(3.27) for the extended kernel (written here as one integral,
+using (4.2) at the splitting point `0`), and Definition 3.12. -/
 
-/-- `A ω k` is the line number `k` (counted from `0`) of the parabolic Airy line ensemble: the lines
-are continuous and strictly ordered, and the points `(t, A_k(t) + t^2)`, for finitely many times
-`t`, form the determinantal point process with the extended Airy kernel. -/
-structure IsAiryLineEnsemble {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
-    (A : Ω → ℕ → ℝ → ℝ) : Prop where
-  measurable : ∀ k t, Measurable fun ω => A ω k t
-  continuous : ∀ᵐ ω ∂P, ∀ k, Continuous (A ω k)
-  ordered : ∀ᵐ ω ∂P, ∀ k t, A ω (k + 1) t < A ω k t
-  determinantal : ∀ (m n : ℕ) (t : Fin m → ℝ), Function.Injective t →
-    ∀ φ : (Fin n → Fin m × ℝ) → ℝ≥0∞, Measurable φ →
-      ∫⁻ ω, ∑' q : {q : Fin n → ℕ × Fin m // Function.Injective q},
-          φ (fun a => ((q.1 a).2, A ω (q.1 a).1 (t (q.1 a).2) + t (q.1 a).2 ^ 2)) ∂P =
-        ∑ j : Fin n → Fin m, ∫⁻ x : Fin n → ℝ, φ (fun a => (j a, x a)) *
-          ENNReal.ofReal (Matrix.det (Matrix.of fun a b =>
-            airyKernel (t (j a)) (x a) (t (j b)) (x b)))
+/-- The kernel `S_{t,x}(v, u)` of `exp (x ∂² + t ∂³ / 3)`, for `t > 0`, MQR (3.10). -/
+noncomputable def sKernel (t x v u : ℝ) : ℝ :=
+  t ^ (-(1 / 3 : ℝ)) * Real.exp (2 * x ^ 3 / (3 * t ^ 2) - (v - u) * x / t) *
+    airy (-(t ^ (-(1 / 3 : ℝ))) * (v - u) + t ^ (-(4 / 3 : ℝ)) * x ^ 2)
 
-/-- The last passage value across the lines of `A` from `(x, k - 1)` up to `(z, 0)`. -/
-noncomputable def lastPassage (A : ℕ → ℝ → ℝ) (k : ℕ) (x z : ℝ) : ℝ :=
-  sSup {v | ∃ τ : ℕ → ℝ, Antitone τ ∧ τ 0 = z ∧ τ k = x ∧
-    v = ∑ i ∈ Finset.range k, (A i (τ i) - A i (τ (i + 1)))}
+/-- The kernel of `exp (x ∂²)`, for `x > 0`. -/
+noncomputable def heatKernel (x u u' : ℝ) : ℝ :=
+  Real.exp (-(u - u') ^ 2 / (4 * x)) / Real.sqrt (4 * Real.pi * x)
 
-/-- The Airy sheet, Dauvergne–Ortmann–Virág, Definition 1.2. -/
-structure IsAirySheet {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
-    (S : Ω → ℝ × ℝ → ℝ) : Prop where
-  measurable : ∀ p, Measurable fun ω => S ω p
-  continuous : ∀ᵐ ω ∂P, Continuous (S ω)
-  stationary : ∀ t : ℝ,
-    Measure.map (fun ω p => S ω (p.1 + t, p.2 + t)) P = Measure.map S P
-  coupling : ∃ (Ω' : Type) (_ : MeasurableSpace Ω') (P' : Measure Ω') (S' : Ω' → ℝ × ℝ → ℝ)
-      (A : Ω' → ℕ → ℝ → ℝ),
-    IsProbabilityMeasure P' ∧ IsAiryLineEnsemble P' A ∧ (∀ p, Measurable fun ω => S' ω p) ∧
-    Measure.map S' P' = Measure.map S P ∧
-    ∀ᵐ ω ∂P', Continuous (S' ω) ∧ (∀ y, S' ω (0, y) = A ω 0 y) ∧
-      ∀ x y z : ℚ, 0 < x → ∀ᶠ k : ℕ in atTop,
-        lastPassage (A ω) k (-Real.sqrt ((k : ℝ) / (2 * x))) z -
-            lastPassage (A ω) k (-Real.sqrt ((k : ℝ) / (2 * x))) y =
-          S' ω (x, z) - S' ω (x, y)
+/-- The times `y ≥ 0` at which `v + B(y)` is in the hypograph of `h`, where `B = √2 W` is Brownian
+motion of diffusivity `2`. -/
+def hitTimes (h : ℝ → ℝ) (v : ℝ) (w : ℝ≥0 → ℝ) : Set ℝ≥0 :=
+  {y | v + Real.sqrt 2 * w y ≤ h y}
 
-/-- The directed landscape, Dauvergne–Ortmann–Virág, Definition 1.4. `L ω (x, s, y, t)` is the
-value from `x` at time `s` to `y` at time `t > s`. -/
-structure IsDirectedLandscape {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
-    (L : Ω → ℝ × ℝ × ℝ × ℝ → ℝ) : Prop where
-  measurable : ∀ p, Measurable fun ω => L ω p
-  continuous : ∀ᵐ ω ∂P, ContinuousOn (L ω) {p | p.2.1 < p.2.2.2}
-  independent : ∀ (n : ℕ) (s t : Fin n → ℝ), (∀ i, s i < t i) → (∀ i j, i < j → t i ≤ s j) →
-    iIndepFun (fun i ω (q : ℝ × ℝ) => L ω (q.1, s i, q.2, t i)) P
-  sheet : ∀ (s r : ℝ), 0 < r →
-    IsAirySheet P (fun ω q => r⁻¹ * L ω (q.1 * r ^ 2, s, q.2 * r ^ 2, s + r ^ 3))
-  composition : ∀ᵐ ω ∂P, ∀ x y r s t : ℝ, r < s → s < t →
-    IsGreatest (range fun z => L ω (x, r, z, s) + L ω (z, s, y, t)) (L ω (x, r, y, t))
+open scoped Classical in
+/-- Brownian scattering, MQR (3.11): `E_v [S_{t,x-τ}(B(τ), u) ; τ < ∞]`, where `τ` is the hitting
+time of the hypograph of `h` by the Brownian motion `B = v + √2 W`. -/
+noncomputable def hitKernel {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (W : ℝ≥0 → Ω → ℝ)
+    (h : ℝ → ℝ) (t x v u : ℝ) : ℝ :=
+  ∫ ω, if (hitTimes h v (fun y => W y ω)).Nonempty then
+      sKernel t (x - (sInf (hitTimes h v (fun y => W y ω)) : ℝ≥0))
+        (v + Real.sqrt 2 * W (sInf (hitTimes h v (fun y => W y ω))) ω) u
+    else 0 ∂P
+
+/-- The extended kernel `K^{hypo(h)}_{t,ext}(x, u; x', u')`, MQR (3.26). -/
+noncomputable def extKernel {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (W : ℝ≥0 → Ω → ℝ)
+    (h : ℝ → ℝ) (t x u x' u' : ℝ) : ℝ :=
+  (if x < x' then -heatKernel (x' - x) u u' else 0) +
+    ∫ v, (hitKernel P W (fun y => h (-y)) t (-x) v u * sKernel t x' v u' +
+      sKernel t (-x) v u * hitKernel P W h t x' v u' -
+      hitKernel P W (fun y => h (-y)) t (-x) v u * hitKernel P W h t x' v u')
+
+/-- Fredholm's series for `det (1 - χ_a K χ_a)` on `L² (Fin m × ℝ)`, where `χ_a (i, u)` is the
+indicator of `u > a i`. -/
+noncomputable def fredholm (m : ℕ) (K : Fin m → ℝ → Fin m → ℝ → ℝ) (a : Fin m → ℝ) : ℝ :=
+  ∑' n : ℕ, (-1) ^ n / (n.factorial : ℝ) * ∑ i : Fin n → Fin m,
+    ∫ u in univ.pi (fun p => Ioi (a (i p))),
+      Matrix.det (Matrix.of fun p q => K (i p) (u p) (i q) (u q))
+
+/-- `h` grows at most linearly. -/
+def LinearGrowth (h : ℝ → ℝ) : Prop := ∃ A : ℝ, ∀ x, |h x| ≤ A * (1 + |x|)
+
+/-- `κ` is the transition kernel of the KPZ fixed point for the time `t > 0`, MQR Definition 3.12:
+from every continuous `h` of linear growth, the law of the values at `x 0 < ⋯ < x (m-1)` is given by
+the Fredholm determinant, MQR (3.30). -/
+structure IsKPZKernel (t : ℝ) (κ : Kernel C(ℝ, ℝ) C(ℝ, ℝ)) : Prop where
+  markov : IsMarkovKernel κ
+  fdd : ∀ h : C(ℝ, ℝ), LinearGrowth h →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (W : ℝ≥0 → Ω → ℝ),
+      IsBrownianReal W P →
+    ∀ (m : ℕ) (x : Fin m → ℝ), StrictMono x → ∀ a : Fin m → ℝ,
+      (κ h {g | ∀ i, g (x i) ≤ a i}).toReal =
+        fredholm m (fun i u j u' => extKernel P W h t (x i) u (x j) u') a
+
+/-- The increments of the times `t`, the first one counted from `0`. -/
+def increments {n : ℕ} (t : Fin n → ℝ) (i : Fin n) : ℝ :=
+  t i - (Fin.cons 0 t : Fin (n + 1) → ℝ) i.castSucc
+
+/-- The expectation of `F (h_1, …, h_n)` for the Markov chain that starts at `h` and makes the
+steps of the kernels `κ (d 0)`, …, `κ (d (n-1))`. -/
+noncomputable def chainMean (κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ)) :
+    (n : ℕ) → (Fin n → ℝ) → C(ℝ, ℝ) → ((Fin n → C(ℝ, ℝ)) → ℝ) → ℝ
+  | 0, _, _, F => F Fin.elim0
+  | n + 1, d, h, F =>
+    ∫ g, chainMean κ n (Fin.tail d) g (fun r => F (Fin.cons g r)) ∂(κ (d 0) h)
+
+/-- The same for the chain with its start: `F (h, h_1, …, h_n)` at the times `0, t 0, …`. -/
+noncomputable def pathMeanFrom (κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ)) {n : ℕ} (t : Fin n → ℝ)
+    (h : C(ℝ, ℝ)) (F : (Fin (n + 1) → C(ℝ, ℝ)) → ℝ) : ℝ :=
+  chainMean κ n (increments t) h (fun r => F (Fin.cons h r))
 
 /-- Two-sided Brownian motion of diffusivity `2`. -/
 structure IsBrownian {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (B : Ω → ℝ → ℝ) : Prop where
@@ -311,16 +334,17 @@ structure IsBrownian {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (B : Ω �
   gaussian : ∀ x y : ℝ, x ≤ y →
     Measure.map (fun ω => B ω y - B ω x) P = gaussianReal 0 (2 * (y - x)).toNNReal
 
-/-- The KPZ fixed point from `h₀`, by the variational formula in the directed landscape `L`:
-the value at `y` at time `t > 0`. -/
-noncomputable def kpz (h₀ : ℝ → ℝ) (L : ℝ × ℝ × ℝ × ℝ → ℝ) (t y : ℝ) : ℝ :=
-  ⨆ x : ℝ, h₀ x + L (x, 0, y, t)
+/-- The law on `C(ℝ, ℝ)` of two-sided Brownian motion of diffusivity `2`. -/
+def IsBrownianLaw (β : Measure C(ℝ, ℝ)) : Prop :=
+  IsProbabilityMeasure β ∧ IsBrownian β (fun f x => f x)
 
-/-- A directed landscape and an independent Brownian motion exist. -/
-def LandscapeExists : Prop :=
-  ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (L : Ω → ℝ × ℝ × ℝ × ℝ → ℝ)
-    (B : Ω → ℝ → ℝ), IsProbabilityMeasure P ∧ IsDirectedLandscape P L ∧ IsBrownian P B ∧
-      IndepFun (fun ω p => L ω p) (fun ω x => B ω x) P
+/-- The objects of the statements exist: the transition kernels of the KPZ fixed point, Brownian
+motion, and the law of two-sided Brownian motion. -/
+def KPZExists : Prop :=
+  (∃ κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ), ∀ t > 0, IsKPZKernel t (κ t)) ∧
+    (∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (W : ℝ≥0 → Ω → ℝ),
+      IsProbabilityMeasure P ∧ IsBrownianReal W P) ∧
+    ∃ β : Measure C(ℝ, ℝ), IsBrownianLaw β
 
 /-! ## Convergence from product starts -/
 
@@ -329,23 +353,19 @@ fixed point from Brownian motion: jointly at the times `0, t₁ < ⋯ < tₙ`, i
 compact sets; also with a bounded continuous density of the start against equilibrium. `d` is the
 factor in the time. -/
 def EquilibriumLimit {ι : Type} [LinearOrder ι] (R : Rule ι) (d : ℝ) : Prop :=
-  ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-    (L : Ω → ℝ × ℝ × ℝ × ℝ → ℝ) (B : Ω → ℝ → ℝ),
-    IsDirectedLandscape P L → IsBrownian P B →
-    IndepFun (fun ω p => L ω p) (fun ω x => B ω x) P →
-    ∀ (n : ℕ) (t : Fin n → ℝ), (∀ i, 0 < t i) → StrictMono t →
-    ∃ Y : Ω → Fin (n + 1) → C(ℝ, ℝ),
-      (∀ᵐ ω ∂P, ∀ x, Y ω 0 x = B ω x ∧ ∀ i : Fin n, Y ω i.succ x = kpz (B ω) (L ω) (t i) x) ∧
-      (∀ F : (Fin (n + 1) → C(ℝ, ℝ)) →ᵇ ℝ,
-        Tendsto (fun T => ∫ ω, F (heightVector R d T t ω) ∂(fairLaw.prod (clockLaw ι)))
-          atTop (𝓝 (∫ ω, F (Y ω) ∂P))) ∧
-      ∀ ρ : C(ℝ, ℝ) →ᵇ ℝ, (∀ f, 0 ≤ ρ f) → (∫ ω, ρ (Y ω 0) ∂P) ≠ 0 →
-        ∀ F : (Fin (n + 1) → C(ℝ, ℝ)) →ᵇ ℝ,
-          Tendsto (fun T =>
-              (∫ ω, ρ (heightVector R d T t ω 0) * F (heightVector R d T t ω)
-                  ∂(fairLaw.prod (clockLaw ι))) /
-                ∫ ω, ρ (heightVector R d T t ω 0) ∂(fairLaw.prod (clockLaw ι)))
-            atTop (𝓝 ((∫ ω, ρ (Y ω 0) * F (Y ω) ∂P) / ∫ ω, ρ (Y ω 0) ∂P))
+  ∀ κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ), (∀ t > 0, IsKPZKernel t (κ t)) →
+  ∀ β : Measure C(ℝ, ℝ), IsBrownianLaw β →
+  ∀ (n : ℕ) (t : Fin n → ℝ), (∀ i, 0 < t i) → StrictMono t →
+    (∀ F : (Fin (n + 1) → C(ℝ, ℝ)) →ᵇ ℝ,
+      Tendsto (fun T => ∫ ω, F (heightVector R d T t ω) ∂(fairLaw.prod (clockLaw ι)))
+        atTop (𝓝 (∫ h, pathMeanFrom κ t h F ∂β))) ∧
+    ∀ ρ : C(ℝ, ℝ) →ᵇ ℝ, (∀ f, 0 ≤ ρ f) → (∫ h, ρ h ∂β) ≠ 0 →
+      ∀ F : (Fin (n + 1) → C(ℝ, ℝ)) →ᵇ ℝ,
+        Tendsto (fun T =>
+            (∫ ω, ρ (heightVector R d T t ω 0) * F (heightVector R d T t ω)
+                ∂(fairLaw.prod (clockLaw ι))) /
+              ∫ ω, ρ (heightVector R d T t ω 0) ∂(fairLaw.prod (clockLaw ι)))
+          atTop (𝓝 ((∫ h, ρ h * pathMeanFrom κ t h F ∂β) / ∫ h, ρ h ∂β))
 
 /-! ## Exclusion processes of finite range -/
 
@@ -375,7 +395,7 @@ def Generates (p : ℤ →₀ ℝ≥0) : Prop :=
 /-- **Equilibrium.** Every exclusion process of finite range with drift, whose jumps generate `ℤ`,
 started at density one half, has the KPZ fixed point as its limit. -/
 def ExclusionEquilibriumStatement : Prop :=
-  LandscapeExists ∧
+  KPZExists ∧
     ∀ p : ℤ →₀ ℝ≥0, drift p ≠ 0 → Generates p →
       EquilibriumLimit (exclusion (oriented p)) |drift p|
 
@@ -389,14 +409,17 @@ def ExclusionEveryStartStatement : Prop :=
         |rescale T 0 (heightOf (η T) (a T)) X| ≤ A * (1 + |X|)) →
     ∀ h₀ : C(ℝ, ℝ), (∀ K : ℝ, TendstoUniformlyOn
         (fun T => rescale T 0 (heightOf (η T) (a T))) h₀ atTop (Icc (-K) K)) →
-    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-      (L : Ω → ℝ × ℝ × ℝ × ℝ → ℝ), IsDirectedLandscape P L →
-    ∀ (n : ℕ) (X t : Fin n → ℝ), (∀ i, 0 < t i) →
-    ∀ F : (Fin n → ℝ) →ᵇ ℝ,
+    ∀ κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ), (∀ t > 0, IsKPZKernel t (κ t)) →
+    ∀ (m n : ℕ) (t : Fin m → ℝ), (∀ i, 0 < t i) → StrictMono t →
+    ∀ (τ : Fin n → Fin m) (X : Fin n → ℝ) (F : (Fin n → ℝ) →ᵇ ℝ),
       Tendsto (fun T => ∫ ω, F (fun i =>
-          - scaledHeight (exclusion p) (drift p) T ω (η T) (a T) (t i) (X i))
+          - scaledHeight (exclusion p) (drift p) T ω (η T) (a T) (t (τ i)) (X i))
             ∂(clockLaw ℤ))
-        atTop (𝓝 (∫ ω, F (fun i => kpz (fun x => - h₀ x) (L ω) (t i) (X i)) ∂P))
+        atTop (𝓝 (pathMeanFrom κ t (-h₀) (fun r => F (fun i => r (τ i).succ (X i)))))
+
+/-- The start `-(1 + |x|) g(x)`. -/
+def weightedStart (g : ℝ →ᵇ ℝ) : C(ℝ, ℝ) :=
+  ⟨fun x => -((1 + |x|) * g x), by have := g.continuous; fun_prop⟩
 
 /-- **Random starts**, independent of the clocks, whose rescaled height divided by `1 + |X|`
 converges in law in the uniform norm (with lower integrals, as the functions need not be
@@ -408,19 +431,18 @@ def ExclusionRandomStartStatement : Prop :=
     ∀ W : ℝ → Config × ℤ → (ℝ →ᵇ ℝ),
       (∀ T s X, W T s X = rescale T 0 (heightOf s.1 s.2) X / (1 + |X|)) →
     ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-      (L : Ω → ℝ × ℝ × ℝ × ℝ → ℝ) (G : Ω → (ℝ →ᵇ ℝ)),
-      IsDirectedLandscape P L → AEStronglyMeasurable G P →
-      IndepFun (fun ω p => L ω p) (fun ω x => G ω x) P →
+      (G : Ω → (ℝ →ᵇ ℝ)), AEStronglyMeasurable G P →
       (∀ F : (ℝ →ᵇ ℝ) →ᵇ ℝ≥0,
         Tendsto (fun T => ∫⁻ s, (F (W T s) : ℝ≥0∞) ∂(μ T))
           atTop (𝓝 (∫⁻ ω, (F (G ω) : ℝ≥0∞) ∂P))) →
-    ∀ (n : ℕ) (X t : Fin n → ℝ), (∀ i, 0 < t i) →
-    ∀ F : (Fin n → ℝ) →ᵇ ℝ,
+    ∀ κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ), (∀ t > 0, IsKPZKernel t (κ t)) →
+    ∀ (m n : ℕ) (t : Fin m → ℝ), (∀ i, 0 < t i) → StrictMono t →
+    ∀ (τ : Fin n → Fin m) (X : Fin n → ℝ) (F : (Fin n → ℝ) →ᵇ ℝ),
       Tendsto (fun T => ∫ w, F (fun i =>
-          - scaledHeight (exclusion p) (drift p) T w.2 w.1.1 w.1.2 (t i) (X i))
+          - scaledHeight (exclusion p) (drift p) T w.2 w.1.1 w.1.2 (t (τ i)) (X i))
             ∂((μ T).prod (clockLaw ℤ)))
-        atTop (𝓝 (∫ ω, F (fun i =>
-          kpz (fun x => -((1 + |x|) * G ω x)) (L ω) (t i) (X i)) ∂P))
+        atTop (𝓝 (∫ ω, pathMeanFrom κ t (weightedStart (G ω))
+          (fun r => F (fun i => r (τ i).succ (X i))) ∂P))
 
 /-! ## More general rules `L + V` -/
 
@@ -492,23 +514,26 @@ def GeneralEquilibriumStatement : Prop :=
   ∀ (m : ℕ) (V : Pattern m → Pattern m → ℝ), Admissible m V →
     EquilibriumLimit (generalRule m V) 1
 
+/-- The drift `2^(2/3) (a' x` for `x < 0`, `b' x` for `x ≥ 0)` of the limit of a corner start. -/
+noncomputable def cornerDrift (a' b' : ℝ) : C(ℝ, ℝ) :=
+  ⟨fun x => 2 ^ (2 / 3 : ℝ) * (a' * min x 0 + b' * max x 0), by fun_prop⟩
+
 /-- **More general rules**, from corner starts: drifts `a' T^(-1/3)` left and `b' T^(-1/3)` right
-of `0`. The limit starts from Brownian motion with drift. -/
+of `0`. The limit starts from Brownian motion with drift. The points are `(t (τ i), X i)`, where
+`τ i = 0` stands for the time `0`. -/
 def GeneralCornerStatement : Prop :=
   ∀ (m : ℕ) (V : Pattern m → Pattern m → ℝ), Admissible m V → ∀ a' b' : ℝ, a' ≠ b' →
-    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-      (L : Ω → ℝ × ℝ × ℝ × ℝ → ℝ) (B : Ω → ℝ → ℝ),
-      IsDirectedLandscape P L → IsBrownian P B →
-      IndepFun (fun ω p => L ω p) (fun ω x => B ω x) P →
-    ∀ (n : ℕ) (X t : Fin n → ℝ), (∀ i, 0 ≤ t i) →
-    ∀ F : (Fin n → ℝ) →ᵇ ℝ,
-      let h₀ := fun ω x => B ω x - 2 ^ (2 / 3 : ℝ) * (if x < 0 then a' else b') * x
+    ∀ κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ), (∀ t > 0, IsKPZKernel t (κ t)) →
+    ∀ β : Measure C(ℝ, ℝ), IsBrownianLaw β →
+    ∀ (k n : ℕ) (t : Fin k → ℝ), (∀ i, 0 < t i) → StrictMono t →
+    ∀ (τ : Fin n → Fin (k + 1)) (X : Fin n → ℝ) (F : (Fin n → ℝ) →ᵇ ℝ),
       Tendsto (fun T => ∫ w, F (fun i =>
-          - scaledHeight (generalRule m V) 1 T w.2 w.1 0 (t i) (X i))
+          - scaledHeight (generalRule m V) 1 T w.2 w.1 0
+              ((Fin.cons 0 t : Fin (k + 1) → ℝ) (τ i)) (X i))
             ∂((cornerLaw (a' * T ^ (-(1 / 3 : ℝ))) (b' * T ^ (-(1 / 3 : ℝ)))).prod
               (clockLaw (Lex (Pattern m)))))
-        atTop (𝓝 (∫ ω, F (fun i =>
-          if t i = 0 then h₀ ω (X i) else kpz (h₀ ω) (L ω) (t i) (X i)) ∂P))
+        atTop (𝓝 (∫ h, pathMeanFrom κ t (h - cornerDrift a' b')
+          (fun r => F (fun i => r (τ i) (X i))) ∂β))
 
 -- END SHARED BLOCK
 
