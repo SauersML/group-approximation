@@ -18,8 +18,8 @@ the expectation of `S` at the hitting point of `h` by Brownian motion.
 
 set_option autoImplicit false
 
-open Filter MeasureTheory ProbabilityTheory
-open scoped Topology NNReal
+open Filter MeasureTheory ProbabilityTheory Set
+open scoped Topology NNReal ENNReal
 
 namespace FiniteRangeExclusion.Tasep
 
@@ -62,7 +62,7 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
         ContinuousAt (hit fun σ : ℝ≥0 => twoSided (√2) W ω σ - h σ) (-a)) →
       Tendsto (fun i => (δ i)⁻¹ * walkSum (y i)
           (Bfun (t i) (m' i) (v' i)) (m' i + 1) 0 (w i)) l
-        (𝓝 (∫ ω, limitVal h (fun σ z => clip M (S T (X - σ) (D + z))) a
+        (𝓝 (∫ ω, limitVal h (fun σ z => S T (X - σ) (D + z)) a
           (twoSided (√2) W ω) ∂(P.prod P))) := by
   set K : ℝ := |X| + |D| + C + C * T + 3 with hK
   have hCT : 0 ≤ C * T := mul_nonneg hC hT.le
@@ -317,32 +317,15 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
     linarith
   refine ⟨fun L μ hL hμ => ?_, M, hM.le, fun a w hw => ?_⟩
   · exact exists_walk_bound (X := X) (D := D) hT hC hL hμ hδ h0 htime hX hD hyb
-  intro Ω _ P _ W hW hcont
-  have H : WalkScaling l δ (fun i => m' i + 1) y w c Bt h Bl a M := by
-    refine ⟨hδ, h0, hm2, hw, hy, hBtM', ?_, ?_, hh, ?_, fun σ z => abs_clip_le hM.le _⟩
-    rotate_left
-    · intro e he
-      set L : ℝ := max 1 (M / (e * κ)) with hL
-      refine ⟨L, .of_forall fun i j v _ _ hLj => (hBtM i j v).trans ?_⟩
-      have hL1 : 1 ≤ L := le_max_left _ _
-      have h1 : M ≤ e * (κ * L) := by
-        have := le_max_right 1 (M / (e * κ))
-        rw [← hL, div_le_iff₀ (mul_pos he hκ)] at this
-        linarith
-      have h2 : κ * L ≤ κ * (δ i ^ 2 * j) ^ 3 :=
-        mul_le_mul_of_nonneg_left (hLj.trans (le_self_pow₀ (hL1.trans hLj) three_ne_zero)) hκ.le
-      rw [Real.exp_neg, ← div_eq_mul_inv, div_le_iff₀ (Real.exp_pos _)]
-      refine h1.trans (mul_le_mul_of_nonneg_left ?_ he.le)
-      have := Real.add_one_le_exp (κ * (δ i ^ 2 * j) ^ 3)
-      linarith
-    · exact (continuous_clip M).comp ((continuous_S hT).comp
-        ((continuous_const.sub continuous_fst).prodMk (continuous_const.add continuous_snd)))
-    intro σ z e he
-    set g₁ : α × ℕ × ℤ → ℝ := fun q => δ q.1 ^ 2 * q.2.1 with hg₁
-    set g₂ : α × ℕ × ℤ → ℝ := fun q => δ q.1 * (q.2.2 + 2 * q.2.1 - c q.1) with hg₂
-    set s : Set (α × ℕ × ℤ) := {q | y q.1 q.2.1 < q.2.2} with hs
-    set F : Filter (α × ℕ × ℤ) :=
-      comap Prod.fst l ⊓ comap g₁ (𝓝 σ) ⊓ comap g₂ (𝓝 z) ⊓ 𝓟 s with hF
+  set g₁ : α × ℕ × ℤ → ℝ := fun q => δ q.1 ^ 2 * q.2.1 with hg₁
+  set g₂ : α × ℕ × ℤ → ℝ := fun q => δ q.1 * (q.2.2 + 2 * q.2.1 - c q.1) with hg₂
+  set s : Set (α × ℕ × ℤ) := {q | y q.1 q.2.1 < q.2.2} with hs
+  set Fl : ℝ → ℝ → Filter (α × ℕ × ℤ) := fun σ z =>
+    comap Prod.fst l ⊓ comap g₁ (𝓝 σ) ⊓ comap g₂ (𝓝 z) ⊓ 𝓟 s with hFl
+  have hcv : ∀ σ z : ℝ, Tendsto (fun q => Bt q.1 q.2.1 q.2.2) (Fl σ z)
+      (𝓝 (S T (X - σ) (D + z))) := by
+    intro σ z
+    set F := Fl σ z with hF
     have f1 : Tendsto Prod.fst F l :=
       tendsto_comap.mono_left (inf_le_left.trans (inf_le_left.trans inf_le_left))
     have f2 : Tendsto g₁ F (𝓝 σ) :=
@@ -404,7 +387,6 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
         rw [hq]
         push_cast [Nat.cast_sub a2]
         ring
-    have hlim : Tendsto (fun q => Bt q.1 q.2.1 q.2.2) F (𝓝 (Bl σ z)) := by
       have hS := hsc.tendsto_core_S hT
       have hev : ∀ᶠ q in F, Bt q.1 q.2.1 q.2.2 = (((δ q.1 : ℝ) : ℂ)⁻¹
           * core (v' q.1 - q.2.2 + (m' q.1 - q.2.1 : ℕ)).toNat (-((m' q.1 - q.2.1 : ℕ) : ℤ))
@@ -424,18 +406,106 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
         simp only [hBt]
         rw [if_pos ⟨a2, a3, a4, a5⟩, ← Bfun_eq_core hr0 hr2 _ _ _ _ _ a4, ← Complex.ofReal_inv,
           ← Complex.ofReal_mul, Complex.ofReal_re]
-      have h2 : Tendsto (fun q => Bt q.1 q.2.1 q.2.2) F (𝓝 (S T (X - σ) (D + z))) :=
-        hS.congr' (hev.mono fun q hq => hq.symm)
-      rcases eq_or_neBot F with hbot | hne
+      exact hS.congr' (hev.mono fun q hq => hq.symm)
+  have hne : ∀ σ z : ℝ, 0 ≤ σ → h σ < z → l.NeBot → (Fl σ z).NeBot := by
+    intro σ z hσ hz hl
+    set J : α → ℕ := fun i => ⌊σ / δ i ^ 2⌋₊ with hJ
+    set V : α → ℤ := fun i => c i - 2 * J i + ⌊z / δ i⌋ with hV
+    have hJt : Tendsto (fun i => δ i ^ 2 * J i) l (𝓝 σ) := by
+      have h1 : Tendsto (fun i => σ - δ i ^ 2) l (𝓝 σ) := by
+        have := (h0.pow 2).const_sub σ
+        rwa [zero_pow two_ne_zero, sub_zero] at this
+      refine tendsto_of_tendsto_of_tendsto_of_le_of_le h1 tendsto_const_nhds (fun i => ?_)
+        (fun i => ?_)
+      · have hd2 := pow_pos (hδ i) 2
+        have := Nat.lt_floor_add_one (σ / δ i ^ 2)
+        rw [div_lt_iff₀ hd2] at this
+        simp only [hJ]
+        linarith
+      · have hd2 := pow_pos (hδ i) 2
+        have := Nat.floor_le (div_nonneg hσ hd2.le)
+        rw [le_div_iff₀ hd2] at this
+        simp only [hJ]
+        linarith
+    have hVt : Tendsto (fun i => δ i * (V i + 2 * J i - c i)) l (𝓝 z) := by
+      have h1 : Tendsto (fun i => z - δ i * Int.fract (z / δ i)) l (𝓝 (z - 0)) := by
+        refine tendsto_const_nhds.sub (squeeze_zero (fun i => ?_) (fun i => ?_) h0)
+        · exact mul_nonneg (hδ i).le (Int.fract_nonneg _)
+        · exact mul_le_of_le_one_right (hδ i).le (Int.fract_lt_one _).le
+      rw [sub_zero] at h1
+      refine h1.congr fun i => ?_
+      have e : ((V i : ℤ) : ℝ) + 2 * J i - c i = ⌊z / δ i⌋ := by
+        simp only [hV]
+        push_cast
+        ring
+      rw [e, Int.fract, mul_sub, mul_div_cancel₀ _ (hδ i).ne']
+      ring
+    have hmem : ∀ᶠ i in l, y i (J i) < V i := by
+      set η := (z - h σ) / 4 with hη
+      have hη0 : 0 < η := by rw [hη]; linarith
+      have hhJ : Tendsto (fun i => h (δ i ^ 2 * J i)) l (𝓝 (h σ)) := (hh.tendsto σ).comp hJt
+      filter_upwards [hy (σ + 1) η hη0, hJt.eventually_le_const (lt_add_one σ),
+        hhJ.eventually_le_const (show h σ < h σ + η by linarith),
+        hVt.eventually_const_le (show z - η < z by linarith)] with i h1 h2 h3 h4
+      have h5 := (abs_lt.1 (h1 (J i) h2)).2
+      have h6 : δ i * (y i (J i) + 2 * J i - c i) < δ i * (V i + 2 * J i - c i) := by
+        have : h σ + 2 * η < z - η := by rw [hη]; linarith
+        linarith
+      have h7 := lt_of_mul_lt_mul_left h6 (hδ i).le
+      have h8 : (y i (J i) : ℝ) < V i := by linarith
+      exact_mod_cast h8
+    have hT : Tendsto (fun i => (i, J i, V i)) l (Fl σ z) := by
+      simp only [hFl, tendsto_inf, tendsto_comap_iff, tendsto_principal]
+      exact ⟨⟨⟨tendsto_id, hJt⟩, hVt⟩, hmem⟩
+    exact hT.neBot
+  have hSb : l.NeBot → ∀ σ z : ℝ, 0 ≤ σ → h σ ≤ z → |S T (X - σ) (D + z)| ≤ M := by
+    intro hl σ z hσ hz
+    have hc : Continuous fun z => |S T (X - σ) (D + z)| :=
+      ((continuous_S hT).comp (continuous_const.prodMk (continuous_const.add continuous_id))).abs
+    have h1 : ∀ z, h σ < z → |S T (X - σ) (D + z)| ≤ M := by
+      intro z hz
+      haveI := hne σ z hσ hz hl
+      exact le_of_tendsto (hcv σ z).abs (.of_forall fun q => hBtM' _ _ _)
+    rcases eq_or_lt_of_le hz with rfl | hz
+    · refine le_of_tendsto (hc.continuousWithinAt (s := Ioi (h σ))) ?_
+      exact eventually_nhdsWithin_of_forall fun z hz => h1 z hz
+    · exact h1 z hz
+  intro Ω _ P _ W hW hcont
+  have H : WalkScaling l δ (fun i => m' i + 1) y w c Bt h Bl a M := by
+    refine ⟨hδ, h0, hm2, hw, hy, hBtM', ?_, ?_, hh, ?_, fun σ z => abs_clip_le hM.le _⟩
+    rotate_left
+    · intro e he
+      set L : ℝ := max 1 (M / (e * κ)) with hL
+      refine ⟨L, .of_forall fun i j v _ _ hLj => (hBtM i j v).trans ?_⟩
+      have hL1 : 1 ≤ L := le_max_left _ _
+      have h1 : M ≤ e * (κ * L) := by
+        have := le_max_right 1 (M / (e * κ))
+        rw [← hL, div_le_iff₀ (mul_pos he hκ)] at this
+        linarith
+      have h2 : κ * L ≤ κ * (δ i ^ 2 * j) ^ 3 :=
+        mul_le_mul_of_nonneg_left (hLj.trans (le_self_pow₀ (hL1.trans hLj) three_ne_zero)) hκ.le
+      rw [Real.exp_neg, ← div_eq_mul_inv, div_le_iff₀ (Real.exp_pos _)]
+      refine h1.trans (mul_le_mul_of_nonneg_left ?_ he.le)
+      have := Real.add_one_le_exp (κ * (δ i ^ 2 * j) ^ 3)
+      linarith
+    · exact (continuous_clip M).comp ((continuous_S hT).comp
+        ((continuous_const.sub continuous_fst).prodMk (continuous_const.add continuous_snd)))
+    intro σ z e he
+    have hlim : Tendsto (fun q => Bt q.1 q.2.1 q.2.2) (Fl σ z) (𝓝 (Bl σ z)) := by
+      have h2 := hcv σ z
+      rcases eq_or_neBot (Fl σ z) with hbot | hne'
       · rw [hbot]; exact tendsto_bot
       have hle : |S T (X - σ) (D + z)| ≤ M :=
         le_of_tendsto h2.abs (.of_forall fun q => hBtM' _ _ _)
       simp only [hBl]
       rwa [clip_of_abs_le hle]
+    set F := Fl σ z with hF
     have h5 : ∀ᶠ q in F, |Bt q.1 q.2.1 q.2.2 - Bl σ z| ≤ e := by
       filter_upwards [Metric.tendsto_nhds.1 hlim e he] with q hq
       exact (Real.dist_eq (Bt q.1 q.2.1 q.2.2) (Bl σ z) ▸ hq).le
-    rw [hF, eventually_inf_principal] at h5
+    rw [hF] at h5
+    simp only [hFl] at h5
+    rw [eventually_inf_principal] at h5
     obtain ⟨U, hU, V, hV, hUV⟩ := mem_inf_iff_superset.1 h5
     obtain ⟨U1, hU1, V1, hV1, hUV1⟩ := mem_inf_iff_superset.1 hU
     obtain ⟨A, hA, hAU⟩ := mem_comap.1 hU1
@@ -454,6 +524,40 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
       rw [Metric.mem_ball, Real.dist_eq]
       exact hj2.trans_le (min_le_right _ _)
     exact hUV ⟨q1, q2⟩ hv
+  rcases eq_or_neBot l with hl | hl
+  · rw [hl]; exact tendsto_bot
+  have hclip : ∀ b : ℝ → ℝ, Continuous b →
+      limitVal h Bl a b = limitVal h (fun σ z => S T (X - σ) (D + z)) a b := by
+    intro b hbc
+    unfold limitVal
+    split_ifs with hτ
+    swap
+    · rfl
+    set g : ℝ≥0 → ℝ := fun σ => b σ - h σ with hg
+    have hgc : Continuous g :=
+      (hbc.comp NNReal.continuous_coe).sub (hh.comp NNReal.continuous_coe)
+    have hmem : hit g (-a) ∈ (fun y : ℝ≥0 => (y : ℝ≥0∞)) '' {y | -a ≤ g y} := by
+      have hcl : IsClosed {y : ℝ≥0 | -a ≤ g y} := isClosed_le continuous_const hgc
+      have hne' : {y : ℝ≥0 | -a ≤ g y}.Nonempty := by
+        obtain ⟨u, hu, -⟩ := hit_lt_iff.1 hτ
+        exact ⟨u, hu⟩
+      have hmin := hcl.csInf_mem hne' (OrderBot.bddBelow _)
+      have e : hit g (-a) = ((sInf {y : ℝ≥0 | -a ≤ g y} : ℝ≥0) : ℝ≥0∞) := by
+        rw [ENNReal.coe_sInf hne']
+        unfold hit
+        rw [sInf_image]
+      exact ⟨_, hmin, e.symm⟩
+    obtain ⟨u, hu, hue⟩ := hmem
+    have hu' : (hit g (-a)).toReal = (u : ℝ) := by rw [← hue]; rfl
+    simp only [hBl]
+    rw [hu', clip_of_abs_le]
+    refine hSb hl u _ u.2 ?_
+    have h1 : -a ≤ b u - h u := hu
+    linarith
+  have e : ∫ ω, limitVal h Bl a (twoSided (√2) W ω) ∂(P.prod P)
+      = ∫ ω, limitVal h (fun σ z => S T (X - σ) (D + z)) a (twoSided (√2) W ω) ∂(P.prod P) :=
+    integral_congr_ae (ae_of_all _ fun ω => hclip _ ((isRandomPath_twoSided hW _).continuous ω))
+  rw [← e]
   refine (tendsto_walkSum H hW hcont).congr' ?_
   have hw1 : ∀ᶠ i in l, |δ i * (w i - c i) - a| ≤ 1 := by
     filter_upwards [Metric.tendsto_nhds.1 hw 1 one_pos] with i hi

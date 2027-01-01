@@ -97,19 +97,19 @@ theorem tendsto_kernel_main [l.IsCountablyGenerated] {δ t : α → ℝ} {m m' :
       |(δ i)⁻¹ * ∑' w : ℤ, Afun (t i) (m i) (v i - k - w)
           * walkSum (y i) (Bfun (t i) (m' i) (v' i - k')) (m' i + 1) 0 w|
         ≤ K * Real.exp (-(δ i * k)) * Real.exp (-(δ i * k') / 2)) ∧
-    ∃ M : ℝ, 0 ≤ M ∧ ∀ {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    ∀ {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
         {W : ℝ≥0 → Ω → ℝ}, StandardBM P W →
       Tendsto (fun i => (δ i)⁻¹ * ∑' w : ℤ, Afun (t i) (m i) (v i - w)
           * walkSum (y i) (Bfun (t i) (m' i) (v' i)) (m' i + 1) 0 w) l
         (𝓝 (∫ a : ℝ, S T Xp (U + a)
-          * ∫ ω, limitVal h (fun σ z => clip M (S T (-Xq - σ) (U' + z))) a
+          * ∫ ω, limitVal h (fun σ z => S T (-Xq - σ) (U' + z)) a
               (twoSided (√2) W ω) ∂(P.prod P))) := by
   -- the walk side
   have hXw : Tendsto (fun i => δ i ^ 2 * (t i / 4 - (v' i - c i) - m' i)) l (𝓝 (-Xq)) := by
     have h1 := (h0.mul hU').sub hXq
     rw [zero_mul, zero_sub] at h1
     exact h1.congr fun i => by ring
-  obtain ⟨hwb, Mw, hMw, hwl⟩ := tendsto_walk_side hT hC hδ h0 htime hXw hU' hh hy hyb
+  obtain ⟨hwb, -, -, hwl⟩ := tendsto_walk_side hT hC hδ h0 htime hXw hU' hh hy hyb
   -- the Poisson side
   set cA : ℝ := |Xp| / T + 2 with hcA
   have hcA2 : 2 ≤ cA := by
@@ -226,7 +226,7 @@ theorem tendsto_kernel_main [l.IsCountablyGenerated] {δ t : α → ℝ} {m m' :
     rw [e]
     refine (mul_le_mul_of_nonneg_left h2 (by positivity)).trans_eq ?_
     ring
-  refine ⟨fun L hL => ?_, Mw, hMw, fun {Ω} _ P _ W hW => ?_⟩
+  refine ⟨fun L hL => ?_, fun {Ω} _ P _ W hW => ?_⟩
   · obtain ⟨K, -, hK, -, hd⟩ := hdom L hL
     set I := ∫ a : ℝ, Real.exp (-|a| / 2) with hI
     have hI0 : 0 ≤ I := integral_nonneg fun _ => Real.exp_nonneg _
@@ -266,7 +266,7 @@ theorem tendsto_kernel_main [l.IsCountablyGenerated] {δ t : α → ℝ} {m m' :
       * ((δ i)⁻¹ * walkSum (y i) (Bfun (t i) (m' i) (v' i)) (m' i + 1) 0 w) with hf
     have hlim : Tendsto (fun i => δ i * ∑' w, f i w) l
         (𝓝 (∫ a : ℝ, S T Xp (U + a)
-          * ∫ ω, limitVal h (fun σ z => clip Mw (S T (-Xq - σ) (U' + z))) a
+          * ∫ ω, limitVal h (fun σ z => S T (-Xq - σ) (U' + z)) a
               (twoSided (√2) W ω) ∂(P.prod P))) := by
       refine tendsto_lattice_sum (c := c)
         (G := fun a => K * Real.exp (1 / 2) * Real.exp (-|a| / 2)) (.of_forall hδ)
