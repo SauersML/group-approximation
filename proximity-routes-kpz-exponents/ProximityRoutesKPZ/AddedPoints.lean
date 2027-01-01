@@ -1362,7 +1362,8 @@ theorem exists_added_bound : ∃ M : ℝ, 0 ≤ M ∧ ∀ (Ω : Type u) [Measura
     intro k
     have : S (k + 1) = Bad k := rfl
     rw [this]
-    refine (mul_le_mul_right (PBad k) _).trans (le_of_eq ?_)
+    refine (show _ ≤ ENNReal.ofReal (B ^ 2 * 256 ^ (k + 1))
+        * ENNReal.ofReal (A * Real.exp (-(4 * q ^ k))) by gcongr; exact PBad k).trans (le_of_eq ?_)
     rw [← ENNReal.ofReal_mul (by positivity)]
     congr 1
     rw [hw]
