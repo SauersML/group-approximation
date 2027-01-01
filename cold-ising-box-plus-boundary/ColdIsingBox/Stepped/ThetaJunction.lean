@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
+public import ColdIsingBox.Ising.GroupCount
 public import ColdIsingBox.Stepped.ThetaLocal
 public import ColdIsingBox.Stepped.FarJunction
 
@@ -35,7 +36,7 @@ theorem load_of_fat (hG : ∀ c ∈ G, IsConfig 0 c)
     (sub : Groups.fat Groups.plaqs (Groups.root 2) Groups.support G ⊆ R) (card : R.card ≤ N₀)
     (u : Cell 2) (h : Groups.load Groups.plaqs G u ≠ 0) :
     u ∈ R ∧ Groups.load Groups.plaqs G u ≤ N₀ := by
-  have mem : u ∈ GroupGas.Count.cells G := (GroupGas.Count.mem_cells hG).2 h
+  have mem : u ∈ GroupGas.cells G := (GroupGas.mem_cells hG).2 h
   obtain ⟨c, hc, hu⟩ := mem_biUnion.1 mem
   refine ⟨sub (Groups.subset_fat hc hu), ?_⟩
   obtain ⟨p, hp⟩ : ∃ p, p = ⌊Groups.root 2 (Groups.load Groups.plaqs G u)⌋₊ + 1 := ⟨_, rfl⟩
