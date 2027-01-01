@@ -89,6 +89,46 @@ theorem le_sum_small (hq : ∀ x ∈ S, 0 ≤ q x) (hw : ∀ x ∈ S, 0 ≤ w x)
   rw [sub_mul, one_mul]
   linarith
 
+/-- **Union bound.**  The sets which are small for every one of the sizes `w j` carry at least
+the weight of all sets, up to the sum of the losses. -/
+theorem le_sum_forall_small {ι : Type*} (J : Finset ι) (w : ι → α → ℝ) (m : ι → ℝ)
+    (hq : ∀ x ∈ S, 0 ≤ q x) (hw : ∀ j ∈ J, ∀ x ∈ S, 0 ≤ w j x) (ht : 0 ≤ t) :
+    (1 - ∑ j ∈ J, Real.exp (∑ x ∈ S, q x * (Real.exp (t * w j x) - 1) - t * m j)) *
+        ∏ x ∈ S, (1 + q x) ≤
+      ∑ D ∈ S.powerset.filter (fun D ↦ ∀ j ∈ J, ∑ x ∈ D, w j x < m j), ∏ x ∈ D, q x := by
+  have nn : ∀ D ∈ S.powerset, 0 ≤ ∏ x ∈ D, q x := fun D hD ↦
+    prod_nonneg fun x hx ↦ hq x (mem_powerset.1 hD hx)
+  have split := sum_filter_add_sum_filter_not S.powerset
+    (fun D ↦ ∀ j ∈ J, ∑ x ∈ D, w j x < m j) fun D ↦ ∏ x ∈ D, q x
+  rw [← prod_one_add] at split
+  have union : ∑ D ∈ S.powerset.filter (fun D ↦ ¬∀ j ∈ J, ∑ x ∈ D, w j x < m j),
+        ∏ x ∈ D, q x ≤
+      ∑ j ∈ J, ∑ D ∈ S.powerset.filter (fun D ↦ m j ≤ ∑ x ∈ D, w j x), ∏ x ∈ D, q x := by
+    have each : ∀ D ∈ S.powerset.filter (fun D ↦ ¬∀ j ∈ J, ∑ x ∈ D, w j x < m j),
+        ∏ x ∈ D, q x ≤
+          ∑ j ∈ J, if m j ≤ ∑ x ∈ D, w j x then ∏ x ∈ D, q x else 0 := by
+      intro D hD
+      obtain ⟨sub, bad⟩ := mem_filter.1 hD
+      push Not at bad
+      obtain ⟨j, hj, big⟩ := bad
+      refine le_trans (by rw [if_pos big]) (single_le_sum (f := fun j ↦
+        if m j ≤ ∑ x ∈ D, w j x then ∏ x ∈ D, q x else 0) (fun i _ ↦ ?_) hj)
+      split_ifs
+      · exact nn D sub
+      · exact le_rfl
+    refine (sum_le_sum each).trans ?_
+    rw [sum_comm]
+    refine sum_le_sum fun j _ ↦ ?_
+    rw [sum_filter]
+    refine sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun D hD _ ↦ ?_
+    split_ifs
+    · exact nn D hD
+    · exact le_rfl
+  have each := sum_le_sum fun j (hj : j ∈ J) ↦ sum_large_le hq (hw j hj) ht (m j)
+  rw [← sum_mul] at each
+  rw [sub_mul, one_mul]
+  linarith
+
 /-- **Losses add over the factors of a product.** -/
 theorem le_prod_of_losses {ι : Type*} (l : List ι) (f g e : ι → ℝ) (he : ∀ i ∈ l, 0 ≤ e i)
     (hf : ∀ i ∈ l, 0 ≤ f i) (hg : ∀ i ∈ l, 0 ≤ g i) (h : ∀ i ∈ l, (1 - e i) * f i ≤ g i) :
