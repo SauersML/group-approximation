@@ -47,7 +47,7 @@ theorem maximal_fourth (hm : ∀ i, Measurable (X i)) (hind : iIndepFun X P)
   have mS : ∀ k, Measurable (S k) := fun k => Finset.measurable_fun_sum _ fun i _ => hm i
   set A : ℕ → Set Ω := fun k => {ω | a < |S k ω|} ∩ ⋂ j ∈ range k, {ω | a < |S j ω|}ᶜ with hA
   have mA0 : ∀ j, MeasurableSet {ω | a < |S j ω|} := fun j =>
-    measurableSet_lt measurable_const (mS j).abs
+    measurableSet_lt measurable_const (continuous_abs.measurable.comp (mS j))
   have mA : ∀ k, MeasurableSet (A k) := fun k =>
     (mA0 k).inter (Finset.measurableSet_biInter _ fun j _ => (mA0 j).compl)
   have hdisj : Set.PairwiseDisjoint (range (n + 1) : Set ℕ) A := by
@@ -100,9 +100,9 @@ theorem maximal_fourth (hm : ∀ i, Measurable (X i)) (hind : iIndepFun X P)
           exact measurable_const
       let B : Set (range k → ℝ) := {v | a < |T k v|} ∩ ⋂ j ∈ range k, {v | a < |T j v|}ᶜ
       have mB : MeasurableSet B :=
-        (measurableSet_lt measurable_const (mT k).abs).inter
+        (measurableSet_lt measurable_const (continuous_abs.measurable.comp (mT k))).inter
           (Finset.measurableSet_biInter _ fun j _ =>
-            (measurableSet_lt measurable_const (mT j).abs).compl)
+            (measurableSet_lt measurable_const (continuous_abs.measurable.comp (mT j))).compl)
       have hT : ∀ j ≤ k, ∀ ω, T j (fun i : range k => X i ω) = S j ω := by
         intro j hj ω
         refine sum_congr rfl fun i hi => ?_
@@ -216,7 +216,7 @@ theorem moment_sum_le (hm : ∀ i, Measurable (X i)) (hind : iIndepFun X P)
       have i1 : Integrable (fun ω => 2 * (S ω * Y ω)) P := c11.1.const_mul 2
       have i2 : Integrable (fun ω => S ω ^ 2 + 2 * (S ω * Y ω)) P := iS2.add i1
       rw [integral_add i2 iY2, integral_add iS2 i1, integral_const_mul, c11.2, hS0]
-      simp
+      simp [hY]
     have e4 : ∫ ω, (S ω + Y ω) ^ 4 ∂P = (∫ ω, S ω ^ 4 ∂P) +
         6 * ((∫ ω, S ω ^ 2 ∂P) * ∫ ω, Y ω ^ 2 ∂P) + ∫ ω, Y ω ^ 4 ∂P := by
       have : ∀ ω, (S ω + Y ω) ^ 4 = S ω ^ 4 + 4 * (S ω ^ 3 * Y ω) + 6 * (S ω ^ 2 * Y ω ^ 2) +
