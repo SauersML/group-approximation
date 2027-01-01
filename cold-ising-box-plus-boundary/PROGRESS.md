@@ -288,6 +288,7 @@ Green in the library build (run 53078661940, 1 Jan), no sorry: `ClusterExpansion
 `abs_theta_two_le`); `Stepped/Reverse.lean` (`cutSum_reverse`); `Stepped/Flip.lean` (mirror with
 the same class weight, `sum_stepWeight_flip`); `Stepped/Sym.lean` (`Thetas`, L5: `thetas_flip`,
 `abs_thetas_le`, `exists_sum_thetas`); `Stepped/Local.lean` (L6 identity, `sum_relevance_eq`);
-`Stepped/Diag.lean` (section 1: `bad_diag`, `isWall_diag`, `isFamily_diag`; for L7: `strip_bad`,\n`exists_crossing`, a stretch of `n` times costs `n` faces).
+`Stepped/Diag.lean` (section 1: `bad_diag`, `isWall_diag`, `isFamily_diag`; for L7: `strip_bad`,\n`exists_crossing`, a stretch of `n` times costs `n` faces; `exists_path_of_mono`: a 0/1 field
+without overhangs is a path field), `Stepped/DiagClass.lean` (`env_diag`: the classes of L14).
 Open: L7, L8, L10-L14, L16, L17, S1-S5, assembly, and section 9 (variance between end data,
 short steps, atypical special groups), which has no full design yet.

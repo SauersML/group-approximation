@@ -624,4 +624,127 @@ theorem isInterface_diag : IsInterface (diag s σ) :=
     · exact Or.inl rfl
     · exact Or.inr rfl
 
+/-- **A field of heights `0` and `1` without overhangs is the field of a path**, if it agrees
+with the field of a path at all but finitely many cells. -/
+theorem exists_path_of_mono {h : Cell 2 → ℤ} (h01 : ∀ x, h x = 0 ∨ h x = 1)
+    (mono : ∀ (x : Cell 2) (i : Fin 2), h (x + dir i) ≤ h x)
+    (fin : {x | h x ≠ diagH s σ x}.Finite) :
+    ∃ τ : ℤ → ℤ, IsPath τ ∧ (τ 0 + s) % 2 = 0 ∧ ∀ x, h x = diagH s τ x := by
+  obtain ⟨c, hc⟩ : ∃ c : ℤ → ℤ → Cell 2, ∀ t m, c t m = ![t + s + m, m] :=
+    ⟨_, fun _ _ ↦ rfl⟩
+  have e₀ : ∀ t m, c t m + dir 0 = c (t + 1) m := fun t m ↦ by
+    rw [hc, hc, add_dir_zero]
+    congr 1
+    ring
+  have e₁ : ∀ t m, c (t + 1) m + dir 1 = c t (m + 1) := fun t m ↦ by
+    rw [hc, hc, add_dir_one]
+    congr 1
+    ring
+  have anti : ∀ t, Antitone fun m ↦ h (c t m) := by
+    intro t
+    refine antitone_int_of_succ_le fun m ↦ ?_
+    rw [← e₁, ← e₀]
+    exact (mono _ 1).trans (mono _ 0)
+  have tmc : ∀ t m, tm s (c t m) = t := fun t m ↦ by
+    rw [hc]
+    simp only [tm, Matrix.cons_val_zero, Matrix.cons_val_one]
+    ring
+  have smc : ∀ t m, sm (c t m) = t + s + 2 * m + 1 := fun t m ↦ by
+    rw [hc]
+    simp only [sm, Matrix.cons_val_zero, Matrix.cons_val_one]
+    ring
+  have ends : ∀ t, (∃ m, h (c t m) = 0) ∧ ∃ lb, ∀ m, h (c t m) = 0 → lb ≤ m := by
+    intro t
+    have inj : Function.Injective (c t) := fun p q e ↦ by
+      have := congrFun e 1
+      rw [hc, hc] at this
+      simpa using this
+    have f : (c t ⁻¹' {x | h x ≠ diagH s σ x}).Finite := fin.preimage inj.injOn
+    obtain ⟨hi, hhi⟩ := f.bddAbove
+    obtain ⟨lo, hlo⟩ := f.bddBelow
+    obtain ⟨N, hN⟩ : ∃ N : ℤ, N = |hi| + |lo| + |σ t| + |t| + |s| + 1 := ⟨_, rfl⟩
+    have b₁ := abs_le.1 (le_refl |hi|)
+    have b₂ := abs_le.1 (le_refl |lo|)
+    have b₃ := abs_le.1 (le_refl |σ t|)
+    have b₄ := abs_le.1 (le_refl |t|)
+    have b₅ := abs_le.1 (le_refl |s|)
+    have n₁ := abs_nonneg hi
+    have n₂ := abs_nonneg lo
+    have n₃ := abs_nonneg (σ t)
+    have n₄ := abs_nonneg t
+    have n₅ := abs_nonneg s
+    have far : ∀ m : ℤ, m = N ∨ m = -N → h (c t m) = diagH s σ (c t m) := by
+      intro m hm
+      by_contra ne
+      have u : m ≤ hi := hhi ne
+      have l : lo ≤ m := hlo ne
+      omega
+    have top : h (c t N) = 0 := by
+      rw [far N (Or.inl rfl)]
+      unfold diagH
+      rw [tmc, smc, if_pos (by omega)]
+    have bot : h (c t (-N)) = 1 := by
+      rw [far (-N) (Or.inr rfl)]
+      unfold diagH
+      rw [tmc, smc, if_neg (by omega)]
+    refine ⟨⟨N, top⟩, -N, fun m hm ↦ ?_⟩
+    by_contra lt
+    have le : h (c t (-N)) ≤ h (c t m) := anti t (show m ≤ -N by omega)
+    rw [bot, hm] at le
+    exact absurd le (by decide)
+  have least : ∀ t, ∃ μ, h (c t μ) = 0 ∧ ∀ m, h (c t m) = 0 → μ ≤ m := by
+    intro t
+    obtain ⟨m, hm⟩ := (ends t).1
+    obtain ⟨lb, hlb⟩ := (ends t).2
+    exact Int.exists_least_of_bdd ⟨lb, fun z hz ↦ hlb z hz⟩ ⟨m, hm⟩
+  choose μ hμ hmin using least
+  have zero : ∀ t m, h (c t m) = 0 ↔ μ t ≤ m := by
+    intro t m
+    refine ⟨hmin t m, fun le ↦ ?_⟩
+    have a : h (c t m) ≤ h (c t (μ t)) := anti t le
+    rw [hμ] at a
+    rcases h01 (c t m) with e | e
+    · exact e
+    · omega
+  have step : ∀ t, μ (t + 1) = μ t ∨ μ (t + 1) = μ t - 1 := by
+    intro t
+    have up : μ (t + 1) ≤ μ t := by
+      refine (zero _ _).1 ?_
+      have a := mono (c t (μ t)) 0
+      rw [e₀, hμ] at a
+      rcases h01 (c (t + 1) (μ t)) with e | e
+      · exact e
+      · omega
+    have down : μ t ≤ μ (t + 1) + 1 := by
+      refine (zero _ _).1 ?_
+      have a := mono (c (t + 1) (μ (t + 1))) 1
+      rw [e₁, hμ] at a
+      rcases h01 (c t (μ (t + 1) + 1)) with e | e
+      · exact e
+      · omega
+    omega
+  refine ⟨fun t ↦ t + s + 2 * μ t, fun t ↦ ?_, by omega, fun x ↦ ?_⟩
+  · change t + 1 + s + 2 * μ (t + 1) = t + s + 2 * μ t + 1 ∨
+      t + 1 + s + 2 * μ (t + 1) = t + s + 2 * μ t - 1
+    have := step t
+    omega
+  · have ex : c (tm s x) (x 1) = x := by
+      rw [hc]
+      conv_rhs => rw [cell_eta x]
+      congr 1
+      unfold tm
+      ring
+    have z := zero (tm s x) (x 1)
+    rw [ex] at z
+    have m' : sm x = tm s x + s + 2 * x 1 + 1 := by
+      unfold sm tm
+      ring
+    unfold diagH
+    change h x = if tm s x + s + 2 * μ (tm s x) < sm x then 0 else 1
+    rcases h01 x with e | e
+    · rw [if_pos (by have := z.1 e; omega), e]
+    · rw [if_neg (fun lt ↦ ?_), e]
+      have := z.2 (by omega)
+      omega
+
 end ColdIsing.Stepped
