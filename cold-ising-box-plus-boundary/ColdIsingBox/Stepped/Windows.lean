@@ -93,19 +93,13 @@ theorem load_le (h : NearPath s σ a) {ℓ E : ℕ} (window : ∀ t, wexc s a t 
   have := window (tm s u - 3)
   omega
 
-/-- **A field with little excess in every window has many clear times in every window.** -/
-theorem card_clear_window (h : NearPath s σ a) (hN : 108 ≤ N₀) (t : ℤ) {ℓ E : ℕ}
-    (window : ∀ t, wexc s a t ℓ ≤ E) (reach : r + 8 * E + 4 ≤ ℓ) (len : 7 ≤ ℓ) :
-    ∃ C : Finset ℤ, (∀ u ∈ C, t < u ∧ u < t + ℓ) ∧ (∀ u ∈ C, Clear r N₀ s a ∅ u) ∧
-      (ℓ : ℤ) ≤ C.card + 1 + (2 * r + 1) * (3 * E) + (2 * r + 10) * (72 * E) := by
-  obtain ⟨C, hC⟩ : ∃ C : Finset ℤ, C = (Ioo t (t + ℓ)).filter (Clear r N₀ s a ∅) :=
-    ⟨_, rfl⟩
-  have memC : ∀ u, u ∈ C ↔ (t < u ∧ u < t + ℓ) ∧ Clear r N₀ s a ∅ u := by
-    intro u
-    rw [hC, mem_filter, mem_Ioo]
-  refine ⟨C, fun u hu ↦ ((memC u).1 hu).1, fun u hu ↦ ((memC u).1 hu).2, ?_⟩
-  obtain ⟨T, hT⟩ : ∃ T : Finset ℤ, T = ((range (3 * ℓ)).image
-      (fun i : ℕ ↦ t - r + (i : ℤ))).filter (fun v ↦ texc s a v ≠ 0) := ⟨_, rfl⟩
+/-- The large loads near a window are few. -/
+theorem exists_big_window (h : NearPath s σ a) (hN : 108 ≤ N₀) (t : ℤ) {ℓ E : ℕ}
+    (window : ∀ t, wexc s a t ℓ ≤ E) (len : 7 ≤ ℓ) :
+    ∃ B : Finset (Cell 2),
+      (∀ u, N₀ < Groups.plaqs a u → t - ℓ ≤ tm s u → tm s u ≤ t + 2 * ℓ → u ∈ B) ∧
+      (∀ u ∈ B, N₀ < Groups.plaqs a u ∧ t - ℓ ≤ tm s u ∧ tm s u ≤ t + 2 * ℓ) ∧
+      ∑ u ∈ B, (Groups.plaqs a u : ℤ) ≤ 72 * E := by
   obtain ⟨P, hP⟩ : ∃ P : Finset (Piece 2), P = (range (4 * ℓ)).biUnion
       (fun i : ℕ ↦ (finite_tpieces h (t - ℓ - 3 + i)).toFinset) := ⟨_, rfl⟩
   have memP : ∀ p, p ∈ bad a → t - ℓ - 3 ≤ ptime s p → ptime s p < t - ℓ - 3 + (4 * ℓ : ℕ) →
@@ -176,6 +170,22 @@ theorem card_clear_window (h : NearPath s σ a) (hN : 108 ≤ N₀) (t : ℤ) {�
       have one := sum_xexc_le_window h (t - ℓ - 3) (4 * ℓ) P inP
       have two := wexc_le_mul window 4 (t - ℓ - 3)
       omega
+  exact ⟨B, memB, inB, load⟩
+
+/-- **A field with little excess in every window has many clear times in every window.** -/
+theorem card_clear_window (h : NearPath s σ a) (hN : 108 ≤ N₀) (t : ℤ) {ℓ E : ℕ}
+    (window : ∀ t, wexc s a t ℓ ≤ E) (reach : r + 8 * E + 4 ≤ ℓ) (len : 7 ≤ ℓ) :
+    ∃ C : Finset ℤ, (∀ u ∈ C, t < u ∧ u < t + ℓ) ∧ (∀ u ∈ C, Clear r N₀ s a ∅ u) ∧
+      (ℓ : ℤ) ≤ C.card + 1 + (2 * r + 1) * (3 * E) + (2 * r + 10) * (72 * E) := by
+  obtain ⟨C, hC⟩ : ∃ C : Finset ℤ, C = (Ioo t (t + ℓ)).filter (Clear r N₀ s a ∅) :=
+    ⟨_, rfl⟩
+  have memC : ∀ u, u ∈ C ↔ (t < u ∧ u < t + ℓ) ∧ Clear r N₀ s a ∅ u := by
+    intro u
+    rw [hC, mem_filter, mem_Ioo]
+  refine ⟨C, fun u hu ↦ ((memC u).1 hu).1, fun u hu ↦ ((memC u).1 hu).2, ?_⟩
+  obtain ⟨T, hT⟩ : ∃ T : Finset ℤ, T = ((range (3 * ℓ)).image
+      (fun i : ℕ ↦ t - r + (i : ℤ))).filter (fun v ↦ texc s a v ≠ 0) := ⟨_, rfl⟩
+  obtain ⟨B, memB, inB, load⟩ := exists_big_window h hN t window len
   have cover : Ioo t (t + ℓ) ⊆ C ∪ (T.biUnion fun v ↦ timesNear r v) ∪
       (B.biUnion fun u ↦ timesNear (r + 4 * Nat.sqrt (Groups.plaqs a u) + 4) (tm s u)) := by
     intro j hj
