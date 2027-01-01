@@ -418,6 +418,21 @@ theorem stronglyMeasurable_chainMean (κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ
 
 /-! ## Random starts from fixed starts -/
 
+/-- `ExclusionEveryStartStatement` for the jump law `p` alone. -/
+def EveryStartAt (p : ℤ →₀ ℝ≥0) : Prop :=
+  ∀ (η : ℝ → Config) (a : ℝ → ℤ), (∀ T, Even (a T)) →
+    ∀ (A : ℝ), (∀ᶠ T in atTop, ∀ X,
+        |rescale T 0 (heightOf (η T) (a T)) X| ≤ A * (1 + |X|)) →
+    ∀ h₀ : C(ℝ, ℝ), (∀ K : ℝ, TendstoUniformlyOn
+        (fun T => rescale T 0 (heightOf (η T) (a T))) h₀ atTop (Icc (-K) K)) →
+    ∀ κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ), (∀ t > 0, IsKPZKernel t (κ t)) →
+    ∀ (m n : ℕ) (t : Fin m → ℝ), (∀ i, 0 < t i) → StrictMono t →
+    ∀ (τ : Fin n → Fin m) (X : Fin n → ℝ) (F : (Fin n → ℝ) →ᵇ ℝ),
+      Tendsto (fun T => ∫ ω, F (fun i =>
+          - scaledHeight (exclusion p) (drift p) T ω (η T) (a T) (t (τ i)) (X i))
+            ∂(clockLaw ℤ))
+        atTop (𝓝 (pathMeanFrom κ t (-h₀) (fun r => F (fun i => r (τ i).succ (X i)))))
+
 theorem isProbabilityMeasure_clockLaw (ι : Type) : IsProbabilityMeasure (clockLaw ι) := by
   have := isProbabilityMeasure_expMeasure one_pos
   unfold clockLaw
@@ -457,8 +472,7 @@ theorem measurable_scaledHeight (p : ℤ →₀ ℝ≥0) (d T t X : ℝ) :
 open scoped Classical in
 /-- **Random starts, jointly with finitely many values of the start**, follow from fixed
 starts. -/
-theorem randomStart_joint (H : ExclusionEveryStartStatement) (p : ℤ →₀ ℝ≥0) (hp : 0 < drift p)
-    (hgen : AddSubgroup.closure {v : ℤ | 0 < p v} = ⊤) (μ : ℝ → Measure (Config × ℤ))
+theorem randomStart_joint {p : ℤ →₀ ℝ≥0} (H : EveryStartAt p) (μ : ℝ → Measure (Config × ℤ))
     (hμ : ∀ T, IsProbabilityMeasure (μ T)) (hev : ∀ T, ∀ᵐ s ∂(μ T), Even s.2)
     (W : ℝ → Config × ℤ → (ℝ →ᵇ ℝ))
     (hW : ∀ T s X, W T s X = rescale T 0 (heightOf s.1 s.2) X / (1 + |X|))
@@ -651,7 +665,7 @@ theorem randomStart_joint (H : ExclusionEveryStartStatement) (p : ℤ →₀ ℝ
       intro N
       filter_upwards [eventually_gt_atTop (Ts N)] with T hT k hk
       exact (mono.lt_iff_lt.1 (hk ▸ hT)).le
-    have conv := fun Fo : (Fin n → ℝ) →ᵇ ℝ => H p hp hgen (fun T => (s' T).1) (fun T => (s' T).2) (fun T => by
+    have conv := fun Fo : (Fin n → ℝ) →ᵇ ℝ => H (fun T => (s' T).1) (fun T => (s' T).2) (fun T => by
         rcases s'cases T with ⟨k, -, h⟩ | h
         · rw [h]
           exact (hss k).2.2
@@ -777,7 +791,7 @@ theorem randomStart_joint (H : ExclusionEveryStartStatement) (p : ℤ →₀ ℝ
 theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
     ExclusionRandomStartStatement := by
   intro p hp hgen μ hμ hev W hW Ω _ P _ G hG hlaw κ hκ m n t ht0 htm τ X F
-  exact randomStart_joint H p hp hgen μ hμ hev W hW P G hG hlaw κ hκ m n 0 t ht0 htm τ X
+  exact randomStart_joint (H p hp hgen) μ hμ hev W hW P G hG hlaw κ hκ m n 0 t ht0 htm τ X
     Fin.elim0 (F.compContinuous ⟨Prod.fst, continuous_fst⟩)
 
 end FiniteRangeExclusion.Donsker

@@ -107,4 +107,14 @@ F: to reach `EquilibriumLimit` you need only those two hypotheses of
 `equilibrium_of_fdd`. T: a Skorokhod representation is not needed, use
 `tendsto_integral_of_continuous_convergence` (`Approx`).
 
+* `ChainLaw`: `chainKernel`, the law whose means are `chainMean`.
+* `ExclusionEquilibrium`: `equilibriumLimit_tasep : EveryStartAt (single 1 1)
+  -> EquilibriumLimit (exclusion (single 1 1)) 1` (F's request);
+  `equilibriumStatement_of_everyStart`.
+* `Main`: `equilibriumStatement_of_tasepStarts : KPZExists ->
+  EveryStartAt (single 1 1) -> ExclusionEquilibriumStatement`.
+
+T: the only targets left for the equilibrium theorem are `KPZExists` and
+`Donsker.EveryStartAt (Finsupp.single 1 1)` (`Start.lean`).
+
 F and T: use these, do not redo them.

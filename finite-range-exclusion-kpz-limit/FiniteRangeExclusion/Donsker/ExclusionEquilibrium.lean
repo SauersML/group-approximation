@@ -99,9 +99,9 @@ theorem state_zero {p : ℤ →₀ ℝ≥0} (hp : p.support.Nonempty) {ω : Mark
   simp only [run]
   exact tendsto_const_nhds.limUnder_eq
 
-/-- **The equilibrium limit from fixed starts**, for positive drift. -/
-theorem equilibriumLimit_of_everyStart (H : ExclusionEveryStartStatement) (p : ℤ →₀ ℝ≥0)
-    (hp : 0 < drift p) (hgen : AddSubgroup.closure {v : ℤ | 0 < p v} = ⊤) :
+/-- **The equilibrium limit from fixed starts** of the same process, for positive drift. -/
+theorem equilibriumLimit_of_everyStartAt {p : ℤ →₀ ℝ≥0} (H : EveryStartAt p)
+    (hp : 0 < drift p) :
     EquilibriumLimit (exclusion p) (drift p) := by
   intro κ hκ β hβ n t ht0 htm
   have := isProbabilityMeasure_fairLaw
@@ -174,7 +174,7 @@ theorem equilibriumLimit_of_everyStart (H : ExclusionEveryStartStatement) (p : �
         exact (continuous_apply _).comp continuous_fst
     have even0 : ∀ T : ℝ, ∀ᵐ s ∂(fairLaw.map e), Even s.2 := fun _ =>
       me.ae_map_iff.2 (ae_of_all _ fun _ => Even.zero)
-    have conv := randomStart_joint H p hp hgen (fun _ => fairLaw.map e) (fun _ => prob) even0
+    have conv := randomStart_joint H (fun _ => fairLaw.map e) (fun _ => prob) even0
       startW startW_apply (P.prod P) W₀ mW₀ (tendsto_startW_fair hB) κ hκ n N k t ht0 htm
       (fun a => (ix a).1) (fun a => ((ix a).2 : ℝ)) (fun j => (jx j : ℝ))
       (G.compContinuous ⟨Φ, cΦ⟩)
@@ -271,6 +271,21 @@ theorem equilibriumLimit_of_everyStart (H : ExclusionEveryStartStatement) (p : �
   simp only [e1] at num
   simp only [e2] at den
   exact num.div den hne
+
+/-- **The equilibrium limit from fixed starts**, for positive drift. -/
+theorem equilibriumLimit_of_everyStart (H : ExclusionEveryStartStatement) (p : ℤ →₀ ℝ≥0)
+    (hp : 0 < drift p) (hgen : AddSubgroup.closure {v : ℤ | 0 < p v} = ⊤) :
+    EquilibriumLimit (exclusion p) (drift p) :=
+  equilibriumLimit_of_everyStartAt (H p hp hgen) hp
+
+/-- **TASEP at density one half**, from its fixed starts. -/
+theorem equilibriumLimit_tasep (H : EveryStartAt (Finsupp.single 1 1)) :
+    EquilibriumLimit (exclusion (Finsupp.single 1 1)) 1 := by
+  have d : drift (Finsupp.single 1 1) = 1 := by
+    rw [drift, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.sum_singleton]
+    simp
+  have h := equilibriumLimit_of_everyStartAt H (d ▸ one_pos)
+  rwa [d] at h
 
 theorem closure_oriented {p : ℤ →₀ ℝ≥0} (h : Generates p) :
     AddSubgroup.closure {v : ℤ | 0 < oriented p v} = ⊤ := by
