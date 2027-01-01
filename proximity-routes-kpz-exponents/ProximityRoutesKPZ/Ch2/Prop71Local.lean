@@ -643,9 +643,11 @@ lemma measure_Wbad {α : Type*} [MeasurableSpace α] {μ : Measure α} (bad : �
       intro w _
       by_cases hv : ∀ j < N, ∀ k < N, walk (q, w) j = walk (q, w) k → j = k
       swap
-      · refine (measure_mono_null (t := ∅) (fun a ha => hv ha.1) measure_empty).trans_le zero_le
-      refine (measure_mono fun a ha => ha.2).trans
+      · refine le_of_eq_of_le (measure_mono_null (t := ∅) ?_ measure_empty) zero_le
+        exact fun a ha => (hv ha.1).elim
+      refine le_trans (measure_mono ?_)
         ((measure_many_bad bad p p1 R hind (walk (q, w)) hv _).trans (le_of_eq ?_))
+      · exact fun a ha => ha.2
       rw [Nat.div_div_eq_div_mul, ← hJ, hp, ← ENNReal.ofReal_pow (pow_nonneg c0.le _), ← pow_mul,
         ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_pow (by norm_num),
         ENNReal.ofReal_ofNat]
