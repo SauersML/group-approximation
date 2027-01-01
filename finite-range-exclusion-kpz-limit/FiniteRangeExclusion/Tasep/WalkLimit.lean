@@ -465,4 +465,238 @@ theorem tendsto_walkVal (H : WalkScaling l δ n y w c B h Bl a M) {β : Type*} {
       rw [mul_comm]
       exact (Real.le_coe_toNNReal L).trans h4
 
+theorem hit_le_iff {g : ℝ≥0 → ℝ} (hg : Continuous g) (v : ℝ) (b : ℝ≥0) :
+    hit g v ≤ b ↔ ∃ y ≤ b, v ≤ g y := by
+  constructor
+  · intro h
+    have hne : {y | v ≤ g y}.Nonempty := by
+      by_contra hc
+      rw [Set.not_nonempty_iff_eq_empty] at hc
+      unfold hit at h
+      rw [hc, Set.image_empty, sInf_empty] at h
+      exact absurd h (not_le.2 ENNReal.coe_lt_top)
+    have hmem : sInf {y | v ≤ g y} ∈ {y | v ≤ g y} :=
+      (isClosed_le continuous_const hg).csInf_mem hne (OrderBot.bddBelow _)
+    have e : hit g v = ((sInf {y | v ≤ g y} : ℝ≥0) : ℝ≥0∞) := (ENNReal.coe_sInf hne).symm ▸
+      (by rw [hit, sInf_image])
+    rw [e, ENNReal.coe_le_coe] at h
+    exact ⟨_, h, hmem⟩
+  · rintro ⟨y, hy, hv⟩
+    exact (hit_le hv).trans (ENNReal.coe_le_coe.2 hy)
+
+/-- The hitting time of the path of a weighted function is a measurable function of it. -/
+theorem measurable_hit_path {h : ℝ → ℝ} (hh : Continuous h) (v : ℝ) :
+    Measurable fun x : ℝ →ᵇ ℝ => hit (fun σ : ℝ≥0 => pathOf x σ - h σ) v := by
+  borelize (ℝ →ᵇ ℝ)
+  refine measurable_of_Iic fun b => ?_
+  rcases eq_or_ne b ⊤ with rfl | hb
+  · simp
+  lift b to ℝ≥0 using hb
+  have hg : ∀ x : ℝ →ᵇ ℝ, Continuous fun σ : ℝ≥0 => pathOf x σ - h σ := fun x =>
+    ((continuous_pathOf x).comp NNReal.continuous_coe).sub (hh.comp NNReal.continuous_coe)
+  have hj : Continuous fun q : (ℝ →ᵇ ℝ) × Set.Iic b =>
+      pathOf q.1 (q.2 : ℝ≥0) - h (q.2 : ℝ≥0) := by
+    have h2 : Continuous fun q : (ℝ →ᵇ ℝ) × Set.Iic b => (((q.2 : ℝ≥0)) : ℝ) :=
+      NNReal.continuous_coe.comp (continuous_subtype_val.comp continuous_snd)
+    have h3 : Continuous fun q : (ℝ →ᵇ ℝ) × Set.Iic b => q.1 (((q.2 : ℝ≥0)) : ℝ) :=
+      continuous_eval.comp (continuous_fst.prodMk h2)
+    exact (h3.mul (continuous_const.add h2.abs)).sub (hh.comp h2)
+  have hK : CompactSpace (Set.Iic b) := by
+    refine isCompact_iff_compactSpace.1 ?_
+    rw [← Set.Icc_bot]
+    exact isCompact_Icc
+  have hcl : IsClosed ((fun q : (ℝ →ᵇ ℝ) × Set.Iic b => q.1) ''
+      {q | v ≤ pathOf q.1 (q.2 : ℝ≥0) - h (q.2 : ℝ≥0)}) :=
+    isClosedMap_fst_of_compactSpace _ (isClosed_le continuous_const hj)
+  have e : (fun x : ℝ →ᵇ ℝ => hit (fun σ : ℝ≥0 => pathOf x σ - h σ) v) ⁻¹' Set.Iic (b : ℝ≥0∞)
+      = (fun q : (ℝ →ᵇ ℝ) × Set.Iic b => q.1) ''
+        {q | v ≤ pathOf q.1 (q.2 : ℝ≥0) - h (q.2 : ℝ≥0)} := by
+    ext x
+    simp only [Set.mem_preimage, Set.mem_Iic, hit_le_iff (hg x), Set.mem_image, Set.mem_setOf_eq]
+    constructor
+    · rintro ⟨z, hz, hv⟩
+      exact ⟨(x, ⟨z, hz⟩), hv, rfl⟩
+    · rintro ⟨⟨x', z⟩, hv, rfl⟩
+      exact ⟨z, z.2, hv⟩
+  rw [e]
+  exact hcl.measurableSet
+
+theorem abs_stopVal_le_of_bound {y : ℕ → ℤ} {B : ℕ → ℤ → ℝ} {M : ℝ} (hM : 0 ≤ M)
+    (hB : ∀ j z, |B j z| ≤ M) : ∀ (n j : ℕ) (w : ℤ) (ω : ℕ → ℕ), |stopVal y B n j w ω| ≤ M := by
+  intro n
+  induction n with
+  | zero => intro j w ω; simpa [stopVal] using hM
+  | succ n ih =>
+    intro j w ω
+    unfold stopVal
+    split_ifs
+    · exact hB _ _
+    · exact ih _ _ _
+
+/-- **The walk expectation converges to the Brownian expectation.** -/
+theorem tendsto_walkSum [l.IsCountablyGenerated] (H : WalkScaling l δ n y w c B h Bl a M)
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
+    (hW : StandardBM P W)
+    (hcont : ∀ᵐ ω ∂(P.prod P),
+      ContinuousAt (hit fun σ : ℝ≥0 => twoSided (√2) W ω σ - h σ) (-a)) :
+    Tendsto (fun i => walkSum (y i) (B i) (n i) 0 (w i)) l
+      (𝓝 (∫ ω, limitVal h Bl a (twoSided (√2) W ω) ∂(P.prod P))) := by
+  have hM : 0 ≤ M := (abs_nonneg _).trans (H.boundB 0 0)
+  set f : α → (ℤ → ℕ) → ℝ → ℝ := fun i => scaledWalk xi 1 ((δ i)⁻¹ ^ 2) with hf
+  have hfl : ∀ i, ∀ᵐ u ∂stepsZ, ∀ x, wdiv (f i u) x = f i u x / (1 + |x|) := fun i =>
+    ae_wdiv_apply (isRandomPath_scaledWalk isStep_xi _ _) (walkConst_nonneg _ _ _ _)
+      (fluct_scaledWalk isStep_xi one_pos _)
+  set bad : α → Set (ℤ → ℕ) := fun i =>
+    toMeasurable stepsZ {u | ¬ ∀ x, wdiv (f i u) x = f i u x / (1 + |x|)} with hbad
+  have hbad0 : ∀ i, stepsZ (bad i) = 0 := by
+    intro i
+    simp only [hbad]
+    rw [measure_toMeasurable]
+    exact ae_iff.1 (hfl i)
+  set G : α → Set (ℤ → ℕ) := fun i => (bad i)ᶜ with hG
+  have hGm : ∀ i, MeasurableSet (G i) := fun i => (measurableSet_toMeasurable _ _).compl
+  have hGgood : ∀ i, ∀ u ∈ G i, ∀ x, wdiv (f i u) x = f i u x / (1 + |x|) := by
+    intro i u hu
+    by_contra hc
+    exact hu (subset_toMeasurable _ _ hc)
+  have hGae : ∀ i, stepsZ.restrict (G i) = stepsZ := by
+    intro i
+    refine Measure.restrict_eq_self_of_ae_mem (ae_iff.2 ?_)
+    simp only [hG, Set.mem_compl_iff, not_not, Set.setOf_mem_eq]
+    exact hbad0 i
+  set μ : ∀ i, Measure (G i) := fun i => stepsZ.comap Subtype.val with hμ
+  have hprob : ∀ i, IsProbabilityMeasure (μ i) := by
+    intro i
+    constructor
+    simp only [hμ]
+    rw [comap_subtype_coe_apply (hGm i), Set.image_univ, Subtype.range_coe,
+      ← Measure.restrict_apply_univ, hGae i, measure_univ]
+  set φ : ∀ i, G i → (ℝ →ᵇ ℝ) := fun i u => wdiv (f i u.1) with hφ
+  set g : ∀ i, G i → ℝ := fun i u => walkVal y B n w i u.1 with hg
+  set Z : Ω × Ω → (ℝ →ᵇ ℝ) := fun ω => wdiv (twoSided (√2) W ω) with hZ
+  have path := isRandomPath_twoSided hW (√2)
+  have fl := fluct_twoSided hW (√2)
+  have hC : (0 : ℝ) ≤ 272 * (√2) ^ 4 * (gaussFour + 3) := by
+    have : 0 ≤ gaussFour := gaussFour_nonneg
+    positivity
+  have mZ : AEStronglyMeasurable Z (P.prod P) := aestronglyMeasurable_wdiv path hC fl
+  have hZpath : ∀ᵐ ω ∂(P.prod P), pathOf (Z ω) = twoSided (√2) W ω := by
+    filter_upwards [ae_wdiv_apply path hC fl] with ω hω
+    funext x
+    have : (0 : ℝ) < 1 + |x| := by positivity
+    simp only [pathOf, hZ, hω x]
+    field_simp
+  have hwm : ∀ i, Measurable (walkVal y B n w i) := fun i =>
+    (measurable_stopVal _ _ _ _ _).comp measurePreserving_restrict_steps.measurable
+  have hint : ∀ i, walkSum (y i) (B i) (n i) 0 (w i) = ∫ u, g i u ∂(μ i) := by
+    intro i
+    simp only [hg, hμ]
+    rw [integral_subtype_comap (hGm i) (walkVal y B n w i), hGae i, walkSum_eq_integral]
+    have hmp := measurePreserving_restrict_steps
+    conv_lhs => rw [← hmp.map_eq]
+    rw [integral_map hmp.measurable.aemeasurable
+      (measurable_stopVal _ _ _ _ _).aestronglyMeasurable]
+    rfl
+  set g₀ : (ℝ →ᵇ ℝ) → ℝ := fun x => limitVal h Bl a (pathOf x) with hg₀
+  have hg₀m : Measurable g₀ := by
+    borelize (ℝ →ᵇ ℝ)
+    have hτ := measurable_hit_path H.contH (-a)
+    have hτr : Measurable fun x : ℝ →ᵇ ℝ =>
+        (hit (fun σ : ℝ≥0 => pathOf x σ - h σ) (-a)).toReal := hτ.ennreal_toReal
+    have hev : Continuous fun q : (ℝ →ᵇ ℝ) × ℝ => pathOf q.1 q.2 :=
+      continuous_eval.mul (continuous_const.add continuous_snd.abs)
+    simp only [hg₀, limitVal]
+    refine Measurable.ite (hτ measurableSet_Iio) ?_ measurable_const
+    have h1 : Measurable fun x : ℝ →ᵇ ℝ => pathOf x
+        (hit (fun σ : ℝ≥0 => pathOf x σ - h σ) (-a)).toReal := by
+      have h2 : StronglyMeasurable fun x : ℝ →ᵇ ℝ => pathOf x
+          (hit (fun σ : ℝ≥0 => pathOf x σ - h σ) (-a)).toReal := by
+        refine stronglyMeasurable_uncurry_of_continuous_of_stronglyMeasurable
+          (u := fun (s : ℝ) (x : ℝ →ᵇ ℝ) => pathOf x s) (fun x => continuous_pathOf x)
+          (fun s => ?_) |>.comp_measurable (hτr.prodMk measurable_id)
+        exact (hev.comp (continuous_id.prodMk continuous_const)).stronglyMeasurable
+      exact h2.measurable
+    exact H.contB.measurable.comp (hτr.prodMk (measurable_const.add h1))
+  have hg₀b : ∀ x, |g₀ x| ≤ M := by
+    intro x
+    simp only [hg₀, limitVal]
+    split_ifs
+    · exact H.boundB _ _
+    · simpa using hM
+  have hlim : ∫ ω, g₀ (Z ω) ∂(P.prod P)
+      = ∫ ω, limitVal h Bl a (twoSided (√2) W ω) ∂(P.prod P) := by
+    refine integral_congr_ae (hZpath.mono fun ω hω => ?_)
+    simp only [hg₀, hω]
+  rw [← hlim]
+  simp only [hint]
+  have hδ : Tendsto (fun i => (δ i)⁻¹ ^ 2) l atTop := by
+    have h1 : Tendsto (fun i => (δ i)⁻¹) l atTop := by
+      have : Tendsto δ l (𝓝[>] 0) :=
+        tendsto_nhdsWithin_iff.2 ⟨H.zero, .of_forall H.pos⟩
+      exact this.inv_tendsto_nhdsGT_zero
+    exact (tendsto_pow_atTop two_ne_zero).comp h1
+  refine tendsto_integral_of_ae_convergence (M := M) (μ := μ) (φ := φ) (g := g) (g₀ := g₀)
+    (Z₀ := Z) (fun i u => abs_stopVal_le_of_bound hM (H.bound i) _ _ _ _)
+    (fun i => ((hwm i).comp measurable_subtype_coe).aestronglyMeasurable) (fun Φ => ?_) ?_ mZ
+    (hg₀m.comp_aemeasurable mZ.aemeasurable).aestronglyMeasurable hg₀b
+  · set Ψ : (ℝ →ᵇ ℝ) →ᵇ ℝ := Φ.comp _ (NNReal.isometry_coe.lipschitz) with hΨ
+    have conv := donsker_brownian (P := P) isStep_xi one_pos hδ hW Ψ
+    rw [one_mul] at conv
+    have lint : ∀ {A : Type _} [MeasurableSpace A] (ν : Measure A) [IsProbabilityMeasure ν]
+        (X : A → (ℝ →ᵇ ℝ)), AEStronglyMeasurable X ν →
+        ∫⁻ z, (Φ (X z) : ℝ≥0∞) ∂ν = ENNReal.ofReal (∫ z, Ψ (X z) ∂ν) := by
+      intro A _ ν _ X mX
+      have i : Integrable (fun z => Ψ (X z)) ν :=
+        Integrable.of_bound (Ψ.continuous.comp_aestronglyMeasurable mX) ‖Ψ‖
+          (ae_of_all _ fun z => Ψ.norm_coe_le_norm _)
+      rw [ofReal_integral_eq_lintegral_ofReal i (ae_of_all _ fun z => (Φ (X z)).coe_nonneg)]
+      refine lintegral_congr fun z => ?_
+      change (Φ (X z) : ℝ≥0∞) = ENNReal.ofReal ((Φ (X z) : ℝ≥0) : ℝ)
+      rw [ENNReal.ofReal_coe_nnreal]
+    have mW : ∀ i, AEStronglyMeasurable (fun u => wdiv (f i u)) stepsZ := fun i =>
+      aestronglyMeasurable_wdiv (isRandomPath_scaledWalk isStep_xi _ _)
+        (walkConst_nonneg _ _ _ _) (fluct_scaledWalk isStep_xi one_pos _)
+    have e : ∀ i, ∫⁻ u, (Φ (φ i u) : ℝ≥0∞) ∂(μ i)
+        = ENNReal.ofReal (∫ u, Ψ (wdiv (f i u)) ∂stepsZ) := by
+      intro i
+      simp only [hμ, hφ]
+      rw [lintegral_subtype_comap (hGm i) (fun u => (Φ (wdiv (f i u)) : ℝ≥0∞)), hGae i,
+        lint stepsZ _ (mW i)]
+    rw [lint (P.prod P) Z mZ]
+    simp only [e]
+    exact ENNReal.tendsto_ofReal conv
+  · filter_upwards [hcont, hZpath] with ω hω hp ε hε
+    set x := Z ω with hx
+    set m : Filter (Σ i, G i) := comap Sigma.fst l
+      ⊓ comap (fun q : Σ i, G i => dist (φ q.1 q.2) x) (𝓝 0) with hm
+    have hp' : Tendsto (fun q : Σ i, G i => φ q.1 q.2) m (𝓝 x) := by
+      rw [tendsto_iff_dist_tendsto_zero]
+      exact tendsto_comap.mono_left inf_le_right
+    have hcx : ContinuousAt (hit fun σ : ℝ≥0 => pathOf x σ - h σ) (-a) := by
+      rw [hp]
+      exact hω
+    have ht := tendsto_walkVal H (m := m) (i := Sigma.fst) (u := fun q => q.2.1)
+      (p := fun q => φ q.1 q.2) (x := x) (tendsto_comap.mono_left inf_le_left) hp' (by
+        intro q j
+        have hd := H.pos q.1
+        have h1 := hGgood q.1 q.2.1 q.2.2 (j * δ q.1 ^ 2)
+        have h2 : (0 : ℝ) < 1 + |(j : ℝ) * δ q.1 ^ 2| := by positivity
+        have h3 := scaledWalk_grid q.2.1 hd j
+        simp only [pathOf, hφ, h1, hf] at h3 ⊢
+        rw [h3]
+        field_simp) hcx
+    have hev := Metric.tendsto_nhds.1 ht ε hε
+    have hbas := (l.basis_sets.comap (Sigma.fst : (Σ i, G i) → α)).inf
+      ((Metric.nhds_basis_ball (x := (0 : ℝ))).comap fun q : Σ i, G i => dist (φ q.1 q.2) x)
+    obtain ⟨⟨s, r⟩, ⟨hs, hr⟩, hsub⟩ := hbas.eventually_iff.1 hev
+    refine ⟨r, hr, Filter.mem_of_superset hs fun i hi u hu => ?_⟩
+    have hq : (⟨i, u⟩ : Σ i, G i) ∈ Sigma.fst ⁻¹' s
+        ∩ (fun q : Σ i, G i => dist (φ q.1 q.2) x) ⁻¹' Metric.ball 0 r := by
+      refine ⟨hi, ?_⟩
+      rw [Set.mem_preimage, Metric.mem_ball, Real.dist_0_eq_abs, abs_of_nonneg dist_nonneg]
+      exact hu
+    have := hsub hq
+    rw [Real.dist_eq] at this
+    exact this.le
+
 end FiniteRangeExclusion.Tasep
