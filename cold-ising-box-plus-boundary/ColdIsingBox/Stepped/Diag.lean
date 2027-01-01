@@ -387,4 +387,87 @@ theorem isFamily_diag {g : Cell 2 → ℤ} {σ₀ : ℤ → ℤ} (hg : ∀ x, g 
   apart_base b hb := absurd hb (Finset.notMem_empty b)
   apart b hb := absurd hb (Finset.notMem_empty b)
 
+/-- **The wall crosses every time.**  A field which agrees with that of a path at all but finitely
+many cells changes across some face between the times `t` and `t + 1`. -/
+theorem strip_bad {a : Cell 2 → Col} (ha : {x | a x ≠ diag s σ x}.Finite) (t : ℤ) :
+    ∃ x : Cell 2, tm s x = t ∧ Piece.face x 0 ∈ bad a ∨
+      tm s x = t + 1 ∧ Piece.face x 1 ∈ bad a := by
+  by_contra none
+  obtain ⟨z, hz⟩ : ∃ z : ℤ → Cell 2, ∀ m, z m = ![t + s + m, m] := ⟨_, fun _ ↦ rfl⟩
+  have step : ∀ m, a (z (m + 1)) = a (z m) := by
+    intro m
+    have e₁ : z m + dir 0 = ![t + s + m + 1, m] := by
+      rw [hz]
+      exact add_dir_zero _ _
+    have e₂ : ![t + s + m + 1, m] + dir 1 = z (m + 1) := by
+      rw [add_dir_one, hz, add_assoc (t + s) m 1]
+    have t₁ : tm s (z m) = t := by
+      rw [hz]
+      simp only [tm, Matrix.cons_val_zero, Matrix.cons_val_one]
+      ring
+    have t₂ : tm s ![t + s + m + 1, m] = t + 1 := by
+      simp only [tm, Matrix.cons_val_zero, Matrix.cons_val_one]
+      ring
+    have f₁ : a (z m) = a (z m + dir 0) := by
+      by_contra ne
+      exact none ⟨z m, Or.inl ⟨t₁, ne⟩⟩
+    have f₂ : a ![t + s + m + 1, m] = a (![t + s + m + 1, m] + dir 1) := by
+      by_contra ne
+      exact none ⟨_, Or.inr ⟨t₂, ne⟩⟩
+    rw [e₂] at f₂
+    rw [e₁] at f₁
+    rw [f₁, f₂]
+  have const : ∀ m, a (z m) = a (z 0) := by
+    intro m
+    induction m using Int.induction_on with
+    | zero => rfl
+    | succ n ih => rw [step, ih]
+    | pred n ih =>
+      have := step (-(n : ℤ) - 1)
+      rw [sub_add_cancel] at this
+      rw [← this, ih]
+  have inj : Function.Injective z := fun p q e ↦ by
+    have := congrFun e 1
+    rw [hz, hz] at this
+    simpa using this
+  have fin : (z ⁻¹' {x | a x ≠ diag s σ x}).Finite := ha.preimage inj.injOn
+  obtain ⟨hi, hhi⟩ := fin.bddAbove
+  obtain ⟨lo, hlo⟩ := fin.bddBelow
+  obtain ⟨N, hN⟩ : ∃ N : ℤ, N = |hi| + |lo| + |σ t| + |t| + |s| + 1 := ⟨_, rfl⟩
+  have b₁ := abs_le.1 (le_refl |hi|)
+  have b₂ := abs_le.1 (le_refl |lo|)
+  have b₃ := abs_le.1 (le_refl |σ t|)
+  have b₄ := abs_le.1 (le_refl |t|)
+  have b₅ := abs_le.1 (le_refl |s|)
+  have n₁ := abs_nonneg hi
+  have n₂ := abs_nonneg lo
+  have n₃ := abs_nonneg (σ t)
+  have n₄ := abs_nonneg t
+  have n₅ := abs_nonneg s
+  have far : ∀ m : ℤ, m = N ∨ m = -N → a (z m) = flat (diagH s σ (z m)) := by
+    intro m hm
+    by_contra ne
+    have u : m ≤ hi := hhi ne
+    have l : lo ≤ m := hlo ne
+    omega
+  have val : ∀ m : ℤ, diagH s σ (z m) = if σ t < t + s + 2 * m + 1 then 0 else 1 := by
+    intro m
+    have t₁ : tm s (z m) = t := by
+      rw [hz]
+      simp only [tm, Matrix.cons_val_zero, Matrix.cons_val_one]
+      ring
+    have m₁ : sm (z m) = t + s + 2 * m + 1 := by
+      rw [hz]
+      simp only [sm, Matrix.cons_val_zero, Matrix.cons_val_one]
+      ring
+    unfold diagH
+    rw [t₁, m₁]
+  have top : a (z N) = flat 0 := by
+    rw [far N (Or.inl rfl), val, if_pos (by omega)]
+  have bot : a (z (-N)) = flat 1 := by
+    rw [far (-N) (Or.inr rfl), val, if_neg (by omega)]
+  have : flat 0 = flat 1 := by
+    rw [← top, ← bot, const N, const (-N)]
+  exact zero_ne_one (facts.flat_inj this)
+
 end ColdIsing.Stepped
