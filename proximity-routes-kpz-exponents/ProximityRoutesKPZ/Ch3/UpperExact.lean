@@ -168,7 +168,7 @@ theorem upper_of_variance (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwork
   set s : ℝ := (n : ℝ) with hs
   have s0 : 0 < s := lt_of_lt_of_le (by positivity) hs12
   have s1 : 1 ≤ s := le_trans (one_le_pow₀ (by norm_num)) hs12
-  have n1' : 1 ≤ n := by exact_mod_cast s1
+  have n1' : 1 ≤ n := by exact_mod_cast (show (1 : ℝ) ≤ (n : ℝ) from s1)
   set Q : ℝ := Rq q (1 / 3) s with hQ
   have Qlow : s ^ (1 / 3 : ℝ) ≤ Q := rpow_le_Rq s0.le
   have Q1 : 1 ≤ Q := (one_le_rpow s1 (by norm_num)).trans Qlow
