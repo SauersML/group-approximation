@@ -137,11 +137,11 @@ def cayleyIsomGroup : Subgroup (Equiv.Perm cayleyBall) where
     rw [← hT' (T.symm x) (T.symm y), Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
 /-- The topology of pointwise convergence on the isometry group. -/
-instance cayleyTopology : TopologicalSpace cayleyIsomGroup :=
+noncomputable instance cayleyTopology : TopologicalSpace cayleyIsomGroup :=
   TopologicalSpace.induced (fun T (x : cayleyBall) => (T.1 x).1) inferInstance
 
 /-- The Borel sets of the isometry group. -/
-instance cayleyMeasurableSpace : MeasurableSpace cayleyIsomGroup := borel cayleyIsomGroup
+noncomputable instance cayleyMeasurableSpace : MeasurableSpace cayleyIsomGroup := borel cayleyIsomGroup
 
 end Cayley
 

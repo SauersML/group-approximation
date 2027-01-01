@@ -165,7 +165,7 @@ theorem finite_closedBall_inter_ord (r : ℝ) :
     (Metric.closedBall (0 : ℝ × ℝ) r ∩ (ord : Set (ℝ × ℝ))).Finite := by
   haveI : DiscreteTopology ord.toAddSubgroup := discreteTopology_twist isScalarOrder_int
   exact Metric.finite_isBounded_inter_isClosed ⟨discreteTopology_twist isScalarOrder_int⟩
-    Metric.isBounded_closedBall (AddSubgroup.isClosed_of_discrete (H := ord.toAddSubgroup))
+    Metric.isBounded_closedBall (AddSubgroup.isClosed_of_discreteTopology (U := ord.toAddSubgroup))
 
 theorem sndM_one : sndM (1 : Matrix ι ι (ℝ × ℝ)) = 1 := by
   ext i j
