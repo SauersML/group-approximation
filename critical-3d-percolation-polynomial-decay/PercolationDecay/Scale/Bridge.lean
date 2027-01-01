@@ -39,8 +39,8 @@ theorem finiteLaw_eq_ex (J : Finset E) (p : E → Set.Icc (0 : ℝ) 1) (A : Set 
   rw [← sum_measureReal_singleton]
   unfold ex ind
   rw [sum_filter]
-  exact sum_congr rfl fun ω _ => by
-    rw [single]; split_ifs <;> simp
+  refine sum_congr rfl fun ω _ => ?_
+  by_cases h : ω ∈ A <;> simp [h, single]
 
 /-- The probability of an event that depends only on the edges in `J`. -/
 theorem law_eq_ex (J : Finset E) (p : E → Set.Icc (0 : ℝ) 1) (A : Set (E → Bool))

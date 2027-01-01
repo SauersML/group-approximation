@@ -219,14 +219,14 @@ theorem comparison {p : E → ℝ} (hp : IsProb p) (o : V) (A T : Set V) {c : �
         intro b hb
         induction hb with
         | refl => exact fun j => along ω x.1 x.2 j
-        | tail _ s ih =>
+        | @tail u v _ s ih =>
           intro j
           obtain ⟨e, he, h⟩ := s
-          have step : Adj (gEnds ends) (lift ω) (_, slot e) (_, slot e) := by
+          have step : Adj (gEnds ends) (lift ω) (u, slot e) (v, slot e) := by
             refine ⟨.inl e, he, ?_⟩
             rcases h with h | h
-            · left; show ((_, slot e), (_, slot e)) = _; rw [h]
-            · right; show ((_, slot e), (_, slot e)) = _; rw [h]
+            · left; simp [gEnds, h]
+            · right; simp [gEnds, h]
           exact ((ih (slot e)).tail step).trans (along ω _ _ _)
       exact key y.1 h y.2
   set o' : V × Slot E := (o, 0) with ho'
