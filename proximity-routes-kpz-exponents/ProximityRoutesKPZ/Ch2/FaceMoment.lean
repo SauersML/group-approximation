@@ -142,7 +142,7 @@ theorem exists_face_moment (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwor
     have step : (b k) ^ 4 * e k ≤ (8 * K2) ^ 4 * 13 ^ 4 * Cc
         * (s ^ 8 * exp (-cc * s ^ (1 / 25 : ℝ))) := by
       have h1 := mul_le_mul hb4 (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hns
-        hCc.le) (exp_pos (-cc * s ^ (1 / 25 : ℝ))).le) (by rw [he]; positivity) (by positivity)
+        hCc.le) (exp_pos (-cc * s ^ (1 / 25 : ℝ))).le) (by positivity) (by positivity)
       refine le_trans (le_of_eq (by rw [he])) (h1.trans_eq ?_)
       ring
     have half : exp (-cc * s ^ (1 / 25 : ℝ))
@@ -200,8 +200,7 @@ theorem exists_face_moment (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwor
       ≤ ENNReal.ofReal ((K2 * (2 * n + 2)) ^ 4)
         + ∑' k, (G k).indicator (fun _ => ENNReal.ofReal (b k ^ 4)) a := by
     have : ∀ᵐ a ∂P, a ∉ ⋂ k, G k := by
-      rw [ae_iff]
-      simpa using null
+      exact measure_eq_zero_iff_ae_notMem.1 null
     filter_upwards [this] with a ha
     classical
     have ex : ∃ k, a ∉ G k := by

@@ -235,7 +235,7 @@ lemma face_walk (hE : IsNetworkRule E) {n : ℕ} (hval : Valid ⟨E, V, n, μ, K
       linarith [dist_nonneg (x := f) (y := v j)]
     linarith
   have total : ∑ k ∈ Finset.Ico i j, dist (v k) (v (k + 1)) ≤ pathLength l := by
-    rw [pathLength_eq_sum l]
+    rw [pathLength_eq_sum 0 l]
     refine Finset.sum_le_sum_of_subset_of_nonneg (fun k hk => ?_) fun _ _ _ => dist_nonneg
     have := Finset.mem_Ico.1 hk
     exact Finset.mem_range.2 (by omega)
@@ -351,7 +351,7 @@ lemma walk_core {M : Map} (hval : Valid M) (hn : M.n ≠ 0) {x y : ℂ} {l : Lis
   rw [dz] at c
   refine ⟨z, f, m.take (pre.length + 1), z :: post, l.drop i, a, wr, both, w2.head, w2.last,
     strips, zr, fr, zz, ff, ?_, ?_⟩
-  · rw [← cst_eq, ← dz, c, c1]
+  · rw [← cst_eq, c, c1]
   · intro p hp
     have : p ∈ m ∨ p ∈ l.drop i := by
       rw [← List.take_append_drop (i + 1) l] at hp
@@ -365,9 +365,9 @@ lemma walk_core {M : Map} (hval : Valid M) (hn : M.n ≠ 0) {x y : ℂ} {l : Lis
     · rw [← List.take_append_drop pre.length m] at h
       rcases List.mem_append.1 h with h | h
       · refine Or.inl ?_
-        have e : m.take pre.length = (m.take (pre.length + 1)).take pre.length := by
+        have e : ∀ (t : List ℂ) (k : ℕ), t.take k = (t.take (k + 1)).take k := fun t k => by
           rw [List.take_take, Nat.min_eq_left (Nat.le_succ _)]
-        rw [e] at h
+        rw [e m pre.length] at h
         exact List.mem_of_mem_take h
       · exact Or.inr (Or.inl (dz ▸ h))
     · exact Or.inr (Or.inr h)

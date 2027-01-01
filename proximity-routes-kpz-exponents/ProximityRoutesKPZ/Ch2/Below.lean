@@ -712,8 +712,7 @@ theorem exists_below (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
         have e : 2 * ((Nc : ℝ) + 1) * n = 2 * (Nc * n + n) := by ring
         rw [e, hNR]
         linarith
-      have e : (2 * Cw + 1) * n = 4 * (2 * (Nc + 1) / δ * n) + 9 * n
-          - 0 * (2 * (Nc + 1) / δ * n) := by
+      have e : (2 * Cw + 1) * n = 2 * (2 * (Nc + 1) / δ * n) + 9 * n := by
         rw [hCw]; ring
       have h3 : 0 ≤ 2 * ((Nc : ℝ) + 1) / δ * n := by positivity
       rw [e]
@@ -721,8 +720,10 @@ theorem exists_below (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     have hτm : τ ^ mm ≤ exp (-κ * (K : ℝ) ^ (1 / 20 : ℝ)) := by
       have e : τ ^ mm = exp (-κ * mm) := by
         rw [hκ, neg_neg, mul_comm, exp_nat_mul, exp_log hτ0]
-      rw [e, neg_mul, neg_mul]
-      exact exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_left hmlo hκ0.le))
+      rw [e]
+      refine exp_le_exp.2 ?_
+      have := mul_le_mul_of_nonneg_left hmlo hκ0.le
+      linarith
     have hnK : (n : ℝ) ≤ 2 * b * (K : ℝ) ^ 2 := by
       have h1 : (K : ℝ) ^ (1 / 20 : ℝ) ≤ K := by
         have := rpow_le_rpow_of_exponent_le hK1 (show (1 / 20 : ℝ) ≤ 1 by norm_num)
@@ -1149,6 +1150,7 @@ theorem exists_below (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
           θ ^ 2 * A / 8 ≤ ∑ i ∈ Finset.range nb, (pc (j * nb + i) - Δa (j * nb + i)) := by
         intro i0 hi0 h
         have mem := Finset.mem_range.2 hi0
+        have θA : 0 ≤ θ ^ 2 * A := mul_nonneg (sq_nonneg _) hA0.le
         rw [← Finset.add_sum_erase _ _ mem]
         have rest := Finset.card_nsmul_le_sum ((Finset.range nb).erase i0)
           (fun i => pc (j * nb + i) - Δa (j * nb + i)) (-(ε1 * A))
