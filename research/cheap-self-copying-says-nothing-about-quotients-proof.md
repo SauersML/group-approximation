@@ -2,9 +2,31 @@
 rg: 2
 id: cheap-self-copying-says-nothing-about-quotients-proof
 kind: route
-title: "Copy the product H x B into its labelled Brin factor"
+title: "The exponent cocycle of the area preserving group, and copies of H x B into its labelled Brin factor"
+requires: [cheap-copying-one-way-in-a-sofic-group]
 target: cheap-self-copying-says-nothing-about-quotients
 ---
+
+## 0. Theorem 1
+
+Soficity, simplicity, finite generation and the price are in `cheap-copying-one-way-in-a-sofic-group`; the copies
+there are conjugations by `w_i u^(-k)`, so `p_A(N) = O(log N)`.
+
+Let `R` be the square of pairs `(x,y)` of infinite binary words with the fair coin measure `mu`. An element `g` of `A`
+is given by a table `(px,qy) -> (ax,by)` with `|p| + |q| = |a| + |b|`. It preserves `mu`. Put `c(g,z) = |p| - |a|`
+for `z` in the row. It does not depend on the refinement of the table, and `c(gh,z) = c(g,hz) + c(h,z)`. So with
+`(pi(g) f)(z) = f(g^(-1) z)` and `b(g)(z) = c(g, g^(-1) z)` we get a unitary representation on `L^2(R,mu)` and
+`b(gh) = b(g) + pi(g) b(h)`: an affine isometric action of `A`.
+
+Suppose its orbits are bounded. Then it has a fixed point (the centre of the orbit), so there is `xi` in `L^2` with
+`b(g) = xi - pi(g) xi`, that is `c(g,z) = xi(gz) - xi(z)` almost everywhere. Read `(x,y)` as the two-sided sequence
+`... y_2 y_1 x_1 x_2 ...`. The exchange of two disjoint bricks `(p,q)`, `(a,b)` with `|p| = |a|`, `|q| = |b|` lies in
+`A` (step 3 there), has `c = 0`, and permutes two cylinders of the same window. So `xi` is invariant under all
+permutations of cylinders of any window, hence under all changes of finitely many coordinates. So `xi` is constant
+(Kolmogorov's zero-one law). Then `c = 0` for every `g` in `A`. But the exchange of the bricks `(0, 0)` and
+`(11, empty)`, which have area 1/4 and are disjoint, lies in `A` and has `c = -1` on the first. This is a
+contradiction. So the orbits are unbounded, `A` does not have the fixed point property on Hilbert spaces, and so it
+does not have property (T) (Delorme). []
 
 ## 1. The group `B`
 
@@ -43,7 +65,7 @@ Then
 
 under `Y^k`, `s`, `H_0^(-k)`, `T^k`, `F^(-k)` in turn. So `D_k(s) = F^(-k) T^k H_0^(-k) s Y^k`, of length `O(k)`. []
 
-## 3. The theorem
+## 3. Theorem 2
 
 Define `iota : H x B -> B` by `iota(h,b) = h_(R) f_1(b)`, where `f_1` puts `b` behind the address `1`. The two factors
 have disjoint supports, so `iota` is an injective homomorphism.
