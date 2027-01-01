@@ -239,8 +239,9 @@ lemma upper_of_good (hE : IsNetworkRule E) (hμ : 1 ≤ μ) (hδ : δ ≤ 1 / 2)
     by_contra h
     exact hg ⟨u, uW, v, vW, huz, hvz, not_le.1 h⟩
   rw [abs_le] at sh
-  have ne : (pathLength '' {l | Connects E (near' V z μ r) {u} {v} l}).Nonempty :=
-    (exists_route_of_finite hE (finite_near' hV z μ r) uW vW).image _
+  have ne0 : {l | Connects E (near' V z μ r) {u} {v} l}.Nonempty :=
+    exists_route_of_finite hE (finite_near' hV z μ r) uW vW
+  have ne := ne0.image pathLength
   obtain ⟨_, ⟨l, hl, rfl⟩, hlt⟩ := exists_lt_of_csInf_lt ne
     (show routeDist E (near' V z μ r) {u} {v} < routeDist E (near' V z μ r) {u} {v} + 1 by
       linarith)
