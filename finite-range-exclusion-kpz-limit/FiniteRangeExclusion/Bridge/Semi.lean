@@ -88,7 +88,7 @@ theorem markInt_one (m : ℕ) : markInt m (fun _ => 1) = 1 := by
 /-- Lists of rings, by their length. -/
 theorem tsum_list (F : List (Fin (n + 1)) → ℝ≥0∞) :
     ∑' l, F l = ∑' m : ℕ, ∑ c : Fin m → Fin (n + 1), F (List.ofFn c) := by
-  rw [← (List.equivSigmaTuple (α := Fin (n + 1))).symm.tsum_eq F, ENNReal.tsum_sigma]
+  rw [← (List.equivSigmaTuple (α := Fin (n + 1))).symm.tsum_eq F, ENNReal.tsum_sigma']
   exact tsum_congr fun m => tsum_fintype _
 
 theorem tsum_weight {d : ℝ} (hd : 0 ≤ d) :
@@ -122,7 +122,7 @@ theorem ae_exists_hist {d : ℝ} (hd : 0 ≤ d) :
     intro l
     have h := lintegral_hist l hd (g := fun _ => 1) (G := fun _ => 1)
       (measurable_const : MarkMeasurable l.length fun _ => 1) measurable_const
-    rw [markInt_one, lintegral_one, measure_univ, mul_one, mul_one] at h
+    simp only [markInt_one, lintegral_one, measure_univ, mul_one] at h
     rw [← h, ← lintegral_indicator_one (hm l)]
     simp only [mul_one]
     rfl
@@ -166,7 +166,7 @@ theorem lintegral_step (ha : ∀ k, 0 ≤ a k ∧ a k ≤ 1) {h : X → ℝ} (h0
     unfold step
     by_cases hu : (u : ℝ) < a k
     · rw [if_pos hu, indicator_of_mem (this.2 hu),
-        indicator_of_notMem (fun c => c (this.2 hu)), add_zero]
+        indicator_of_notMem (Set.notMem_compl_iff.2 (this.2 hu)), add_zero]
     · rw [if_neg hu, indicator_of_notMem (fun c => hu (this.1 c)),
         indicator_of_mem (show u ∈ (Iio p)ᶜ from fun c => hu (this.1 c)), zero_add]
   simp only [e]
@@ -208,7 +208,8 @@ theorem measurable_runW (l : List (Fin (n + 1))) (x : X) (h : X → ℝ≥0∞) 
         refine measurable_from_prod_countable_right fun y => ?_
         unfold step
         exact Measurable.ite (measurableSet_lt measurable_subtype_coe measurable_const)
-          measurable_const measurable_const
+          (measurable_const : Measurable fun _ : unitInterval => move k y)
+          (measurable_const : Measurable fun _ : unitInterval => y)
       have e : ∀ p : X × (Fin (k :: l).length → unitInterval),
           runW a move (k :: l) (List.ofFn p.2) p.1 =
             runW a move l (List.ofFn fun i : Fin l.length => p.2 i.succ)
@@ -252,7 +253,7 @@ theorem sum_markInt (ha : ∀ k, 0 ≤ a k ∧ a k ≤ 1) {h : X → ℝ} (h0 : 
           ENNReal.ofReal (a k * (once1 a move ^ m) h (move k x) +
             (1 - a k) * (once1 a move ^ m) h x) := by
       intro k
-      rw [← lintegral_finset_sum]
+      rw [← lintegral_finsetSum]
       · simp only [ih]
         exact lintegral_step a move ha (once1_nonneg a move ha h0 m) k x
       · intro c _
@@ -262,7 +263,8 @@ theorem sum_markInt (ha : ∀ k, 0 ≤ a k ∧ a k ≤ 1) {h : X → ℝ} (h0 : 
         refine hF.comp ?_
         unfold step
         exact Measurable.ite (measurableSet_lt measurable_subtype_coe measurable_const)
-          measurable_const measurable_const
+          (measurable_const : Measurable fun _ : unitInterval => move k y)
+          (measurable_const : Measurable fun _ : unitInterval => y)
     rw [sum_congr rfl fun k _ => e2 k, ← ENNReal.ofReal_sum_of_nonneg]
     · congr 1
       have hc : Commute (once1 a move) (once1 a move ^ m) := Commute.self_pow _ _

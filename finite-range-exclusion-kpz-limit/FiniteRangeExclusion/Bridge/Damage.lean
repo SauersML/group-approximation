@@ -163,7 +163,7 @@ theorem measure_damage_le {K σ : ℝ} (hK : 0 < K) (hσ : 0 ≤ σ)
     intro l
     have h := lintegral_hist l hd (g := fun _ => 1) (G := fun _ => 1)
       (measurable_const : MarkMeasurable l.length fun _ => 1) measurable_const
-    rw [markInt_one, lintegral_one, measure_univ, mul_one, mul_one] at h
+    simp only [markInt_one, lintegral_one, measure_univ, mul_one] at h
     rw [← h, ← lintegral_indicator_one (measurableSet_histAt d l)]
     simp only [mul_one]
     rfl
