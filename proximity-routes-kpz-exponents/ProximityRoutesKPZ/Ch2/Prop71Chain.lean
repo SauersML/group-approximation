@@ -27,42 +27,42 @@ namespace P71
 universe u
 
 /-- The first point and the steps from the anchors. -/
-def shear {n : ℕ} (φ : Fin n → ℂ → ℂ) (y : Fin (n + 1) → ℂ) : ℂ × (Fin n → ℂ) :=
-  (y 0, fun i => y i.succ - φ i (y i.castSucc))
+def shear {n : ℕ} (F : Fin n → ℂ → ℂ) (y : Fin (n + 1) → ℂ) : ℂ × (Fin n → ℂ) :=
+  (y 0, fun i => y i.succ - F i (y i.castSucc))
 
-lemma shear_cons {n : ℕ} (φ : Fin (n + 1) → ℂ → ℂ) (x : ℂ) (g : Fin (n + 1) → ℂ) :
-    (shear φ (Fin.cons x g : Fin (n + 2) → ℂ)).2
-      = Fin.cons (g 0 - φ 0 x) (shear (fun i => φ i.succ) g).2 := by
+lemma shear_cons {n : ℕ} (F : Fin (n + 1) → ℂ → ℂ) (x : ℂ) (g : Fin (n + 1) → ℂ) :
+    (shear F (Fin.cons x g : Fin (n + 2) → ℂ)).2
+      = Fin.cons (g 0 - F 0 x) (shear (fun i => F i.succ) g).2 := by
   funext i
   induction i using Fin.cases with
   | zero => simp [shear]
   | succ i => simp [shear, ← Fin.succ_castSucc]
 
 /-- The shear keeps the volume. -/
-lemma measurePreserving_shear (n : ℕ) (φ : Fin n → ℂ → ℂ) (hφ : ∀ i, Measurable (φ i)) :
-    MeasurePreserving (shear φ) volume volume := by
+lemma measurePreserving_shear (n : ℕ) (F : Fin n → ℂ → ℂ) (hF : ∀ i, Measurable (F i)) :
+    MeasurePreserving (shear F) volume volume := by
   have hsplit : ∀ m : ℕ, MeasurePreserving
       (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 1) => ℂ) 0) volume volume :=
     fun m => volume_preserving_piFinSuccAbove (fun _ : Fin (m + 1) => ℂ) 0
   induction n with
   | zero =>
-    have e : shear φ = MeasurableEquiv.piFinSuccAbove (fun _ : Fin 1 => ℂ) 0 := by
+    have e : shear F = MeasurableEquiv.piFinSuccAbove (fun _ : Fin 1 => ℂ) 0 := by
       funext f
       exact Prod.ext rfl (Subsingleton.elim _ _)
     rw [e]
     exact hsplit 0
   | succ n ih =>
-    have h1 : MeasurePreserving (Prod.map (id : ℂ → ℂ) (shear fun i => φ i.succ)) volume volume :=
-      (MeasurePreserving.id volume).prod (ih _ fun i => hφ _)
+    have h1 : MeasurePreserving (Prod.map (id : ℂ → ℂ) (shear fun i => F i.succ)) volume volume :=
+      (MeasurePreserving.id volume).prod (ih _ fun i => hF _)
     have h2 : MeasurePreserving (MeasurableEquiv.prodAssoc (α := ℂ) (β := ℂ)
         (γ := Fin n → ℂ)).symm volume volume :=
       (volume_preserving_prodAssoc (α₁ := ℂ) (β₁ := ℂ) (γ₁ := Fin n → ℂ)).symm _
-    have h30 : MeasurePreserving (fun z : ℂ × ℂ => (z.1, z.2 - φ 0 z.1)) volume volume := by
-      refine MeasurePreserving.skew_product (g := fun x y => y - φ 0 x)
+    have h30 : MeasurePreserving (fun z : ℂ × ℂ => (z.1, z.2 - F 0 z.1)) volume volume := by
+      refine MeasurePreserving.skew_product (g := fun x y => y - F 0 x)
         (MeasurePreserving.id volume) ?_ (ae_of_all _ fun x => ?_)
-      · exact measurable_snd.sub ((hφ 0).comp measurable_fst)
-      · exact (measurePreserving_sub_right volume (φ 0 x)).map_eq
-    have h3 : MeasurePreserving (Prod.map (fun z : ℂ × ℂ => (z.1, z.2 - φ 0 z.1))
+      · exact measurable_snd.sub ((hF 0).comp measurable_fst)
+      · exact (measurePreserving_sub_right volume (F 0 x)).map_eq
+    have h3 : MeasurePreserving (Prod.map (fun z : ℂ × ℂ => (z.1, z.2 - F 0 z.1))
         (id : (Fin n → ℂ) → Fin n → ℂ)) volume volume := h30.prod (MeasurePreserving.id volume)
     have h4 : MeasurePreserving (MeasurableEquiv.prodAssoc (α := ℂ) (β := ℂ) (γ := Fin n → ℂ))
         volume volume := volume_preserving_prodAssoc
@@ -70,12 +70,12 @@ lemma measurePreserving_shear (n : ℕ) (φ : Fin n → ℂ → ℂ) (hφ : ∀ 
         (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℂ) 0).symm) volume volume :=
       (MeasurePreserving.id volume).prod ((hsplit n).symm _)
     have h := h5.comp (h4.comp (h3.comp (h2.comp (h1.comp (hsplit (n + 1))))))
-    have e : shear φ
+    have e : shear F
         = Prod.map (id : ℂ → ℂ) (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℂ) 0).symm
           ∘ MeasurableEquiv.prodAssoc (α := ℂ) (β := ℂ) (γ := Fin n → ℂ)
-          ∘ Prod.map (fun z : ℂ × ℂ => (z.1, z.2 - φ 0 z.1)) (id : (Fin n → ℂ) → Fin n → ℂ)
+          ∘ Prod.map (fun z : ℂ × ℂ => (z.1, z.2 - F 0 z.1)) (id : (Fin n → ℂ) → Fin n → ℂ)
           ∘ (MeasurableEquiv.prodAssoc (α := ℂ) (β := ℂ) (γ := Fin n → ℂ)).symm
-          ∘ Prod.map (id : ℂ → ℂ) (shear fun i => φ i.succ)
+          ∘ Prod.map (id : ℂ → ℂ) (shear fun i => F i.succ)
           ∘ MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 2) => ℂ) 0 := by
       funext f
       obtain ⟨x, g, rfl⟩ : ∃ x g, f = Fin.cons x g := ⟨f 0, Fin.tail f, (Fin.cons_self_tail f).symm⟩
@@ -90,9 +90,9 @@ lemma measurePreserving_shear (n : ℕ) (φ : Fin n → ℂ → ℂ) (hφ : ∀ 
         intro m y k
         change Fin.insertNth (α := fun _ => ℂ) 0 y k = _
         rw [Fin.insertNth_zero']
-      have e0 : shear φ (Fin.cons x g : Fin (n + 2) → ℂ)
-          = (x, Fin.cons (g 0 - φ 0 x) (shear (fun i => φ i.succ) g).2) :=
-        Prod.ext rfl (shear_cons φ x g)
+      have e0 : shear F (Fin.cons x g : Fin (n + 2) → ℂ)
+          = (x, Fin.cons (g 0 - F 0 x) (shear (fun i => F i.succ) g).2) :=
+        Prod.ext rfl (shear_cons F x g)
       rw [e0]
       simp only [Function.comp_apply, Prod.map_apply, id_eq, ha, Fin.cons_zero, Fin.tail_cons]
       exact Prod.ext rfl (hb n _ _).symm
@@ -155,14 +155,14 @@ theorem measure_wchain_le (h : IsPoissonProcess P ω) (c : ℂ) (D : ℝ) (g : �
     P {w | ∃ V : Set ℂ, V \ H ⊆ ω w ∧ WChain V H D x ρ m}
       ≤ ((2 * reach D + 2 : ℕ) : ℝ≥0∞) ^ m * (volume (closedBall x ρ)
           * (volume (ball (0 : ℂ) D) ^ m / (m ! : ℝ≥0∞))) := by
-  set φ : (Fin m → Option (Fin (2 * reach D + 1))) → Fin m → ℂ → ℂ :=
-    fun σ i => anchor c D g (σ i) with hφ
+  set F : (Fin m → Option (Fin (2 * reach D + 1))) → Fin m → ℂ → ℂ :=
+    fun σ i => anchor c D g (σ i) with hF
   set B : (Fin m → Option (Fin (2 * reach D + 1))) → Set (Fin (m + 1) → ℂ) :=
-    fun σ => shear (φ σ) ⁻¹' (closedBall x ρ ×ˢ descSteps m D) with hB
-  have hm : ∀ σ i, Measurable (φ σ i) := fun σ i => measurable_anchor c D g (σ i)
+    fun σ => shear (F σ) ⁻¹' (closedBall x ρ ×ˢ descSteps m D) with hB
+  have hm : ∀ σ i, Measurable (F σ i) := fun σ i => measurable_anchor c D g (σ i)
   have hBm : ∀ σ, MeasurableSet (B σ) := fun σ =>
     (measurableSet_closedBall.prod (measurableSet_descSteps m D)).preimage
-      (measurePreserving_shear m (φ σ) (hm σ)).measurable
+      (measurePreserving_shear m (F σ) (hm σ)).measurable
   have hsub : {w | ∃ V : Set ℂ, V \ H ⊆ ω w ∧ WChain V H D x ρ m}
       ⊆ ⋃ σ, {w | (tuples (ω w) (m + 1) ∩ B σ).Nonempty} := by
     rintro w ⟨V, hV, y, a, hinj, hy, h0, ha, -, had, hanti⟩
@@ -175,7 +175,7 @@ theorem measure_wchain_le (h : IsPoissonProcess P ω) (c : ℂ) (D : ℝ) (g : �
         exact ⟨some o, ho⟩
     choose σ hσ using key
     refine mem_iUnion.2 ⟨σ, y, ⟨hinj, fun i => hV (hy i)⟩, ?_⟩
-    have e : ∀ i : Fin m, ‖(shear (φ σ) y).2 i‖ = dist (a i) (y i.succ) := by
+    have e : ∀ i : Fin m, ‖(shear (F σ) y).2 i‖ = dist (a i) (y i.succ) := by
       intro i
       change ‖y i.succ - anchor c D g (σ i) (y i.castSucc)‖ = _
       rw [hσ i, dist_comm, dist_eq_norm]
@@ -187,7 +187,7 @@ theorem measure_wchain_le (h : IsPoissonProcess P ω) (c : ℂ) (D : ℝ) (g : �
     intro σ
     rw [hB]
     dsimp only
-    rw [(measurePreserving_shear m (φ σ) (hm σ)).measure_preimage
+    rw [(measurePreserving_shear m (F σ) (hm σ)).measure_preimage
       (measurableSet_closedBall.prod (measurableSet_descSteps m D)).nullMeasurableSet,
       Measure.volume_eq_prod, Measure.prod_prod]
     refine mul_le_mul_right ?_ _

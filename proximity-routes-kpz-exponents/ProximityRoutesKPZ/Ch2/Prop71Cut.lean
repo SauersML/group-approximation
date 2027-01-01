@@ -30,7 +30,7 @@ namespace P71
 noncomputable def place (z : ℂ) (r i : ℕ) : ℂ := z + (((i : ℝ) / 2 - r / 2 : ℝ) : ℂ)
 
 /-- The corridor: the points within `1` of a place of the highway. -/
-def corridor (z : ℂ) (r : ℕ) : Set ℂ := ⋃ i ∈ Iic (2 * r), closedBall (place z r i) 1
+noncomputable def corridor (z : ℂ) (r : ℕ) : Set ℂ := ⋃ i ∈ Iic (2 * r), closedBall (place z r i) 1
 
 /-- The allowed error of a point of the highway. -/
 noncomputable def tol (r : ℕ) : ℝ := 1 / (16 * (r + 1))
@@ -524,14 +524,19 @@ lemma Site.enter (S : Site E w V z r N m D h) {g : List ℂ} {s t : ℂ} (hg : g
           hin _ (by omega) (by omega), hin _ (by omega) (by omega)⟩
         have := tol_le r
         have := S.big
+        change dist (h (i + k)) (h (i + k + 1)) < 6 * D
         linarith [adj.2]
     have within : ∀ j, min a b ≤ j → j ≤ max a b → dist c (h j) ≤ ρ := by
       intro j j1 j2
       have hj : j ≤ 2 * r := j2.trans (max_le ha hb)
+      rcases eq_or_ne j b with hjb | hjb
+      · have := dist_triangle c (h a) (h j)
+        rw [← hjb] at hab
+        linarith
       have d1 := (abs_le.1 (S.dist_h ha hj)).2
       have d2 := (abs_le.1 (S.dist_h ha hb)).1
-      have e : |(a : ℝ) - j| ≤ |(a : ℝ) - b| := by
-        have : |(a : ℤ) - j| ≤ |(a : ℤ) - b| := by
+      have e : |(a : ℝ) - j| + 1 ≤ |(a : ℝ) - b| := by
+        have : |(a : ℤ) - j| + 1 ≤ |(a : ℤ) - b| := by
           rcases le_total a b with h | h
           · rw [min_eq_left h] at j1
             rw [max_eq_right h] at j2
@@ -564,7 +569,7 @@ lemma Site.enter (S : Site E w V z r N m D h) {g : List ℂ} {s t : ℂ} (hg : g
     (k1.imp fun _ _ a => S.rule.of_rngAdj a.2.2.1) h3 h6 k2 k3
   refine ⟨p, i, hi, q1, fun v hv => (q2 v hv).elim (h2 v) (k4 v), q3, q4, ?_⟩
   have hN : (6 * D) * ((V ∩ closedBall c ρ).ncard : ℝ) ≤ 6 * D * N :=
-    mul_le_mul_of_nonneg_left (by exact_mod_cast S.count c cz) (by linarith)
+    mul_le_mul_of_nonneg_left (by rw [hρ]; exact_mod_cast S.count c cz) (by linarith)
   have t1 := dist_triangle (h i) c t
   rw [dist_comm (h i) c] at t1
   rw [q5]
