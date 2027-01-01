@@ -343,3 +343,5 @@ field next to `R` and the groups permitted in `R`), `Stepped/FarJunction.lean`
 `Θ_R` of the glued field is that of the side).  Together with `NearWeight.lean` this is the
 locality half of L12; what is left of L12 is translation (`thetas_shift`, and the flipped half
 `ThetaF`, which needs `flip` of a glued field) and the bookkeeping of the weights.
+`Stepped/FlipJunction.lean` (`thetas_left`, `thetas_right`: the symmetric `Θ` of design section 10
+is local at junctions).  GREEN at e8a7c8d28d (run 53128238220).
