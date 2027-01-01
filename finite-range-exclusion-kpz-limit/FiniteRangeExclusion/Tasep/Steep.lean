@@ -67,7 +67,7 @@ theorem F_eq_core {r : ℝ} (hr : 0 < r) (t : ℝ) (k : ℕ) (x : ℤ) :
 
 /-- `Sbar` over a circle around `0`. -/
 theorem Sbar_eq_zero_circle {r : ℝ} (h0 : 0 < r) (h1 : r < 1) (t : ℝ) (k : ℕ) (w v' : ℤ)
-    (hk : 0 ≤ v' - w + k) :
+ :
     (Sbar t k w v' : ℂ) = (-1) ^ k * avg fun θ => (1 - circleMap 0 r θ) ^ (v' - w + k)
       * circleMap 0 r θ ^ (-(k : ℤ)) * cexp (t * circleMap 0 r θ) := by
   have hne : ∀ θ, (1 : ℂ) - circleMap 0 r θ ≠ 0 := by
@@ -190,26 +190,34 @@ theorem Sbar_eq_zero_circle {r : ℝ} (h0 : 0 < r) (h1 : r < 1) (t : ℝ) (k : �
     rw [e1, e2]
     push_cast
     ring
-  have h00 : ∀ x : ℤ, 0 ≤ x → J 0 x = 1 := by
-    intro x hx
+  have h00 : ∀ x : ℤ, J 0 x = 1 := by
+    intro x
     simp only [hJ, pow_zero, one_mul, Nat.cast_zero, add_zero, neg_zero, zpow_zero, mul_one]
-    have hd : Differentiable ℂ fun u : ℂ => (1 - u) ^ x.toNat * cexp (t * u) := by fun_prop
-    have h := hd.diffContOnCl.circleAverage (c := 0) (R := r)
-    simp only [sub_zero, one_pow, mul_zero, Complex.exp_zero, mul_one] at h
+    have hd : DiffContOnCl ℂ (fun u : ℂ => (1 - u) ^ x * cexp (t * u))
+        (Metric.ball 0 |r|) := by
+      refine DifferentiableOn.diffContOnCl fun u hu => ?_
+      have hu' : ‖u‖ ≤ r := by
+        have := Metric.closure_ball_subset_closedBall hu
+        rwa [mem_closedBall_zero_iff, abs_of_pos h0] at this
+      have h1u : (1 : ℂ) - u ≠ 0 := by
+        intro h
+        rw [sub_eq_zero] at h
+        rw [← h, norm_one] at hu'
+        linarith
+      exact (((differentiableAt_id.const_sub 1).zpow (Or.inl h1u)).mul
+        (differentiableAt_id.const_mul (t : ℂ)).cexp).differentiableWithinAt
+    have h := hd.circleAverage
+    simp only [sub_zero, one_zpow, mul_zero, Complex.exp_zero, mul_one] at h
     rw [Real.circleAverage_def, Complex.real_smul] at h
     unfold avg
-    have e : ∀ θ, (1 - circleMap 0 r θ) ^ x = (1 - circleMap 0 r θ) ^ x.toNat := by
-      intro θ
-      rw [← zpow_natCast, Int.toNat_of_nonneg hx]
-    simp only [e]
     push_cast at h
     exact h
-  have hS : ∀ (k : ℕ) (x : ℤ), -(k : ℤ) ≤ x → J k x = (Sbar t k w (w + x) : ℂ) := by
+  have hS : ∀ (k : ℕ) (x : ℤ), J k x = (Sbar t k w (w + x) : ℂ) := by
     intro k
     induction k with
     | zero =>
-      intro x hx
-      rw [h00 x (by simpa using hx)]
+      intro x
+      rw [h00 x]
       have : Sbar t 0 w (w + x) = 1 := by
         unfold Sbar Rop
         simp only [qb_zero, mul_one]
@@ -232,27 +240,30 @@ theorem Sbar_eq_zero_circle {r : ℝ} (h0 : 0 < r) (h1 : r < 1) (t : ℝ) (k : �
         unfold Sbar
         rw [e]
         exact h
-      have key : ∀ n : ℕ, J (k + 1) (-((k + 1 : ℕ) : ℤ) + n)
-          = (Sbar t (k + 1) w (w + (-((k + 1 : ℕ) : ℤ) + n)) : ℂ) := by
-        intro n
-        induction n with
-        | zero =>
-          rw [Nat.cast_zero, add_zero, hbd]
-          rfl
-        | succ n ihn =>
-          set x : ℤ := -((k + 1 : ℕ) : ℤ) + ((n + 1 : ℕ) : ℤ) with hx
-          have e : x - 1 = -((k + 1 : ℕ) : ℤ) + n := by
-            rw [hx]
-            push_cast
-            ring
-          have h1 := hrec k x
-          rw [e, ihn, ih x (by rw [hx]; push_cast; omega), ← hn x, e, Complex.ofReal_sub] at h1
-          exact sub_left_inj.1 h1
-      intro x hx
-      have := key (x + ((k + 1 : ℕ) : ℤ)).toNat
-      have e : -((k + 1 : ℕ) : ℤ) + ((x + ((k + 1 : ℕ) : ℤ)).toNat : ℤ) = x := by omega
-      rwa [e] at this
-  have := hS k (v' - w) (by omega)
+      intro x
+      set g : ℤ → ℂ := fun x => J (k + 1) x - (Sbar t (k + 1) w (w + x) : ℂ) with hg
+      have hstep : ∀ u, g u = g (u - 1) := by
+        intro u
+        have h1 := hrec k u
+        rw [ih u, ← hn u, Complex.ofReal_sub] at h1
+        simp only [hg]
+        linear_combination h1
+      have hconst : ∀ a b : ℤ, g a = g b := by
+        have h1 : ∀ a : ℤ, g a = g 0 := by
+          intro a
+          induction a using Int.induction_on with
+          | zero => rfl
+          | succ i ih' => rw [hstep (i + 1), add_sub_cancel_right, ih']
+          | pred i ih' => rw [← hstep (-i), ih']
+        intro a b
+        rw [h1 a, h1 b]
+      have h0g : g (-((k + 1 : ℕ) : ℤ)) = 0 := by
+        simp only [hg]
+        rw [hbd (k + 1), sub_eq_zero]
+        rfl
+      have := (hconst x _).trans h0g
+      exact sub_eq_zero.1 this
+  have := hS k (v' - w)
   have e : w + (v' - w) = v' := by ring
   rw [e] at this
   exact this.symm
@@ -261,7 +272,7 @@ theorem Sbar_eq_core {r : ℝ} (h0 : 0 < r) (h2 : r < 2) (t : ℝ) (k : ℕ) (w 
     (hk : 0 ≤ v' - w + k) :
     (Sbar t k w v' : ℂ) = (-1) ^ k * (2 : ℂ) ^ (-(v' - w)) * cexp (t / 2)
       * core (v' - w + k).toNat (-(k : ℤ)) t r := by
-  rw [Sbar_eq_zero_circle (half_pos h0) (by linarith) t k w v' hk, core, mul_assoc, mul_assoc,
+  rw [Sbar_eq_zero_circle (half_pos h0) (by linarith) t k w v', core, mul_assoc, mul_assoc,
     ← avg_const_mul, ← avg_const_mul]
   congr 2
   funext θ
