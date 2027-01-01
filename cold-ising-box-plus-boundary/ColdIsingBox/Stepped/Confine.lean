@@ -9,6 +9,7 @@ public import ColdIsingBox.Stepped.Blocks
 public import ColdIsingBox.Stepped.Chain
 public import ColdIsingBox.Stepped.GlueWalls
 public import ColdIsingBox.Stepped.GlueGroup
+public import ColdIsingBox.Stepped.Relevance
 public import ColdIsingBox.Ising.Walls.Count
 
 /-!
@@ -330,5 +331,80 @@ theorem block_confined {r N₀ : ℕ} (B : Block r N₀ s) (E M : ℕ) (hE : B.e
   intro c hc u hu
   obtain ⟨u₀, n0, g⟩ := near_rest B.good.group n₀ (E + 2) M diam load c hc u hu
   exact ⟨u₀, n0, g.trans (Nat.mul_le_mul_right _ card)⟩
+
+/-- The loads of a block are bounded by its excess. -/
+theorem plaqs_block_le {r N₀ : ℕ} (B : Block r N₀ s) (u : Cell 2) :
+    (Groups.plaqs B.b u : ℤ) ≤ B.exc + 33 := by
+  have h := B.good.near
+  have split : (Groups.plaqs B.b u : ℤ) =
+      ∑ p ∈ badAround B.b u, pexc B.b p + ∑ p ∈ badAround B.b u, flatCount p := by
+    rw [plaqs_eq_sum h, Nat.cast_sum, ← sum_add_distrib]
+    exact sum_congr rfl fun p _ ↦ by unfold pexc; ring
+  have flats : ∑ p ∈ badAround B.b u, flatCount p ≤ 27 := by
+    have c : (badAround B.b u).card ≤ 27 := (card_filter_le _ _).trans (card_around u)
+    refine (sum_le_sum (g := fun _ ↦ (1 : ℤ)) fun p _ ↦ ?_).trans ?_
+    · cases p <;> simp [flatCount]
+    · rw [sum_const, nsmul_eq_mul, mul_one]
+      exact_mod_cast c
+  obtain ⟨I, hI⟩ : ∃ I : Finset ℤ, I = Finset.Icc (tm s u - 3) (tm s u + 2) := ⟨_, rfl⟩
+  have sub : badAround B.b u ⊆ I.biUnion fun t ↦ (finite_tpieces h t).toFinset := by
+    intro p hp
+    rw [mem_badAround] at hp
+    refine mem_biUnion.2 ⟨ptime s p, ?_, (mem_toFinset_tpieces h _ p).2 ⟨hp.1, rfl⟩⟩
+    rw [hI, Finset.mem_Icc]
+    exact ptime_near hp.2
+  have disj : (I : Set ℤ).PairwiseDisjoint fun t ↦ (finite_tpieces h t).toFinset := by
+    intro t _ t' _ ne
+    change Disjoint (finite_tpieces h t).toFinset (finite_tpieces h t').toFinset
+    rw [disjoint_left]
+    intro p hp hp'
+    rw [mem_toFinset_tpieces h _ p] at hp hp'
+    exact ne (hp.2.symm.trans hp'.2)
+  have exc : ∑ p ∈ badAround B.b u, pexc B.b p ≤ ∑ t ∈ I, (texc s B.b t + 1) := by
+    refine (sum_le_sum_of_subset_of_nonneg sub fun p hp _ ↦ ?_).trans_eq ?_
+    · obtain ⟨t, -, hp⟩ := mem_biUnion.1 hp
+      rw [mem_toFinset_tpieces h _ p] at hp
+      exact le_trans zero_le_one (one_le_pexc h hp.1)
+    · rw [sum_biUnion disj]
+      exact sum_congr rfl fun t _ ↦ by rw [texc_eq h, sub_add_cancel]
+  have window : ∑ t ∈ I, texc s B.b t ≤ B.exc := by
+    have e : B.exc = ∑ t ∈ Finset.Ico (0 : ℤ) B.n, texc s B.b t := by
+      unfold Block.exc
+      refine sum_bij (fun (i : ℕ) _ ↦ (i : ℤ)) (fun i hi ↦ ?_) (fun i _ k _ e ↦ ?_)
+        (fun t ht ↦ ?_) fun i _ ↦ rfl
+      · rw [mem_range] at hi
+        rw [Finset.mem_Ico]
+        omega
+      · omega
+      · rw [Finset.mem_Ico] at ht
+        exact ⟨t.toNat, mem_range.2 (by omega), by omega⟩
+    have zero : ∑ t ∈ I, texc s B.b t = ∑ t ∈ I.filter (· ∈ Finset.Ico (0 : ℤ) B.n),
+        texc s B.b t := by
+      refine (sum_subset (filter_subset _ _) fun t ht n ↦ B.straight t ?_).symm
+      rw [mem_filter, Finset.mem_Ico] at n
+      by_contra c
+      exact n ⟨ht, by omega⟩
+    rw [zero, e]
+    exact sum_le_sum_of_subset_of_nonneg (fun t ht ↦ (mem_filter.1 ht).2)
+      fun t _ _ ↦ texc_nonneg h t
+  have six : I.card = 6 := by
+    rw [hI, Int.card_Icc]
+    omega
+  rw [sum_add_distrib, sum_const, six, nsmul_eq_mul, mul_one] at exc
+  push_cast at exc
+  omega
+
+/-- **A block is confined**, with constants which depend on the excess and duration only. -/
+theorem block_confined' {r N₀ : ℕ} (B : Block r N₀ s) (E : ℕ) (hE : B.exc + B.n ≤ E) :
+    ∀ c ∈ family B.b, ∀ u, Groups.plaqs c u ≠ 0 → ∃ u₀, Groups.plaqs (rest B.b) u₀ ≠ 0 ∧
+      Groups.gap u u₀ ≤ E * (E + 2 + 2 * (E + 33)) := by
+  refine block_confined B E (E + 33) hE fun u ↦ ?_
+  rw [root_two]
+  have le : Groups.plaqs B.b u ≤ E + 33 := by
+    have := plaqs_block_le B u
+    omega
+  have sq : Groups.plaqs B.b u ≤ (E + 33) ^ 2 := le.trans (Nat.le_self_pow two_ne_zero _)
+  rw [Real.sqrt_le_left (Nat.cast_nonneg _)]
+  exact_mod_cast sq
 
 end ColdIsing.Stepped
