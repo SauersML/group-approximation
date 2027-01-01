@@ -270,9 +270,14 @@ Done and compiled:
 Also compiled (commit 52df2c7): `Stepped/CellSym.lean` (translations, mirror `mirrorCol c`),
 `Stepped/SymEnv.lean` (`BaseSym.compose_map`, `isFamily_map`), `Stepped/Shift.lean`
 (L5 (i), `theta_shift`). `Stepped/Decor.lean` (probability part of L13): compiled (commit 45f8b75).
+`ClusterExpansion/Perturb.lean` (analytic part of L9: `abs_log_Z_sub_le`,
+`abs_sum_fiber_cluster_sub_le`): compiled. CI green at ce6349e.
 
 L5 (ii) is replaced by symmetrizing `Θ` (DESIGN-P7.md §10).
 
-Open: `Env` of a mirrored or translated class, `Θ♭`, `Θsym`; L6 exact identity; L7 to L14;
-L16, L17; S1 to S5; assembly; §9.
-Next step: L9 (two boxes) or `Stepped/Diag.lean` (path fields) for L7, L8.
+Open: the rest of L9 (apply Perturb to the two boxes: `Q ⊆ Q'`, feet leaving `Q`); `Env` of a
+mirrored or translated class, `Θ♭`, `Θsym`; L6 exact identity; L7, L8, L10, L11, L12, rest of L13,
+L14, L16, L17; S1 to S5; assembly; DESIGN-P7.md §9 (E₃, short steps, atypical groups are not
+designed).
+openai/math (a2bbc6fd79) was searched; nothing ported.
+Next step: finish L9, then `Stepped/Diag.lean` (path fields) for L7, L8.
