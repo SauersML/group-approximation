@@ -102,7 +102,10 @@ theorem summable_pi_prod : ∀ {n : ℕ} (h : Fin n → ℕ → ℝ), (∀ i z, 
     rw [← (Fin.consEquiv fun _ : Fin (n + 1) => ℕ).summable_iff]
     refine ((hs 0).mul_of_nonneg (ih (fun i => h i.succ) (fun i => h0 i.succ) fun i => hs i.succ)
       (h0 0) (fun x => prod_nonneg fun i _ => h0 _ _)).congr fun p => ?_
-    simp [Fin.consEquiv, Fin.prod_univ_succ]
+    change h 0 p.1 * ∏ i : Fin n, h i.succ (p.2 i)
+      = ∏ i : Fin (n + 1), h i ((Fin.cons p.1 p.2 : Fin (n + 1) → ℕ) i)
+    rw [Fin.prod_univ_succ]
+    simp only [Fin.cons_zero, Fin.cons_succ]
 
 /-- The sum of a product over all `x` is the product of the sums. -/
 theorem tsum_pi_prod : ∀ {n : ℕ} (h : Fin n → ℕ → ℝ), (∀ i, Summable fun z => |h i z|) →
@@ -122,6 +125,9 @@ theorem tsum_pi_prod : ∀ {n : ℕ} (h : Fin n → ℕ → ℝ), (∀ i, Summab
       exact summable_pi_prod _ (fun _ _ => abs_nonneg _) fun i => hs i.succ
     rw [tsum_mul_tsum_of_summable_norm h1 h2]
     refine tsum_congr fun p => ?_
-    simp [Fin.consEquiv, Fin.prod_univ_succ]
+    change h 0 p.1 * ∏ i : Fin n, h i.succ (p.2 i)
+      = ∏ i : Fin (n + 1), h i ((Fin.cons p.1 p.2 : Fin (n + 1) → ℕ) i)
+    rw [Fin.prod_univ_succ]
+    simp only [Fin.cons_zero, Fin.cons_succ]
 
 end FiniteRangeExclusion.Tasep
