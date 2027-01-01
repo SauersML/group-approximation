@@ -368,3 +368,10 @@ L10, rest of L12, L13, L14, L16, L17, S1-S4, section 9, P7 assembly, P8.
   `exists_small_tail`, `good_kinds`).  CI: see the last `cold-ising box` run.
 * Next: L12 (reference weight; needs the exact x-part of glued fields), L13, L10, L14, L16, L17,
   §9 points 2 and 3, assembly of P7.
+
+L12 so far: `Window.lean` (x-part additive over a chain), `Signs.lean` (sign blocks, product of
+weights), `BoxEnv.lean` (`env_step`, two-valued step ground), `BlockEnv.lean` (`Block.eq_step`),
+`BlockLow.lean` (`Block.env`: every translate of a normal block has an environment in a large
+cube), `DecoLocal.lean` (`HasEnv`, `thRaw_left`, `thRaw_right`: `Θ♭` ignores the field beyond a
+junction). Next in L12: same for `x_R`, `q_R` of a block inside a word; the decorations of a word
+as a disjoint union; the reference weight identity.
