@@ -52,13 +52,17 @@ theorem exists_isManifold_model {E E' M : Type*} [NormedAddCommGroup E] [NormedS
     contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas hc)
   have h2 : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ c' c'.source :=
     contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas hc')
-  have h3 : ContDiffOn ℝ ∞ (c' ∘ c.symm) (e.symm ⁻¹' U) :=
-    contMDiffOn_iff_contDiffOn.1 (h2.comp (h1.mono fun y hy => hy.1.1) fun y hy => hy.2.1)
+  have h3 : ContDiffOn ℝ ∞ (c' ∘ c.symm) (e ⁻¹' U) :=
+    contMDiffOn_iff_contDiffOn.1 (h2.comp
+      (h1.mono fun y hy => show y ∈ c.target by simpa [h] using hy.1.2)
+      fun y hy => show c.symm y ∈ c'.source by simpa [h] using hy.2.1)
   have h4 : ContDiffOn ℝ ∞ (e ∘ (c' ∘ c.symm) ∘ e.symm) U := by
     refine e.contDiff.comp_contDiffOn (h3.comp e.symm.contDiff.contDiffOn fun y hy => ?_)
-    exact hy
+    change e (e.symm y) ∈ U
+    rwa [e.apply_symm_apply]
   exact h4.congr fun y _ => rfl
 
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_isManifold_prod_circle {n : ℕ} {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
     [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M] :
@@ -156,7 +160,8 @@ theorem not_injective_pi_one_prod (f : C(M, M)) (x : M) (c : C)
     refine congrArg FundamentalGroup.fromPath ((h2 _).trans (Eq.trans ?_ (h2 _).symm))
     rw [hab'])
   have h' := congrArg (fun g => Path.Homotopic.projLeft (FundamentalGroup.toPath g)) h
-  exact (Path.Homotopic.projLeft_prod a.toPath (Path.Homotopic.Quotient.refl c)).symm.trans
-    (h'.trans (Path.Homotopic.projLeft_prod b.toPath (Path.Homotopic.Quotient.refl c)))
+  exact congrArg FundamentalGroup.fromPath
+    ((Path.Homotopic.projLeft_prod a.toPath (Path.Homotopic.Quotient.refl c)).symm.trans
+      (h'.trans (Path.Homotopic.projLeft_prod b.toPath (Path.Homotopic.Quotient.refl c))))
 
 end SmoothAsphericalDimFour.Smooth

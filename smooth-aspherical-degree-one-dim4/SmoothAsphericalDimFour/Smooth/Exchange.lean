@@ -26,10 +26,12 @@ noncomputable section
 
 namespace SmoothAsphericalDimFour.Smooth
 
-open SmoothAsphericalDimFour.Aspherical
+open SmoothAsphericalDimFour.Aspherical SmoothAsphericalDimFour.Aspherical.IsConical
+
+universe u
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {O W T : Type*} [TopologicalSpace O] [MulAction ℝ≥0 O] [TopologicalSpace W] [TopologicalSpace T]
+  {O : Type*} {W T : Type u} [TopologicalSpace O] [MulAction ℝ≥0 O] [TopologicalSpace W] [TopologicalSpace T]
   [ChartedSpace E O] [ChartedSpace E W] [ChartedSpace E T]
   [IsManifold 𝓘(ℝ, E) ∞ W] [IsManifold 𝓘(ℝ, E) ∞ T]
   {ρ : O → ℝ≥0} {i : O → W} {i' : O → T}

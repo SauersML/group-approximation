@@ -68,8 +68,8 @@ theorem mul_nonneg_of_mem_face {I : Type*} [Fintype I] {f : E → ℝ} (hf : Con
     rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
     exact Finset.sum_lt_sum (fun j _ => hle j) ⟨i, Finset.mem_univ _, hlt⟩
   have hfm : f ((1 / 2 : ℝ) • x + (1 / 2 : ℝ) • y) ≤ (1 / 2) * f x + (1 / 2) * f y := by
-    have h := hf.2 (mem_univ x) (mem_univ y) (a := (1 / 2 : ℝ)) (b := 1 / 2) (by norm_num)
-      (by norm_num) (by norm_num)
+    have h := hf.2 (mem_univ x) (mem_univ y) (show (0 : ℝ) ≤ 1 / 2 by norm_num)
+      (show (0 : ℝ) ≤ 1 / 2 by norm_num) (show (1 / 2 : ℝ) + 1 / 2 = 1 by norm_num)
     simpa using h
   nlinarith [mul_lt_mul_of_pos_left hsum hν]
 

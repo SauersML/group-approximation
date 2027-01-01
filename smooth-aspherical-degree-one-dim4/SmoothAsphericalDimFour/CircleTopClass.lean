@@ -157,7 +157,8 @@ theorem not_isZero_homology_prod_circle {n : ℕ} (hn : 1 ≤ n)
       refine ⟨?_, isOpen_lt continuous_const hc⟩
       have e : {p : ↥(U ∩ V) | 0 < (p.1.2 : ℂ).im} = {p | 0 ≤ (p.1.2 : ℂ).im} := by
         ext p
-        exact ⟨fun hp => le_of_lt hp, fun hp => lt_of_le_of_ne hp (him _ p.2.1 p.2.2).symm⟩
+        exact ⟨fun (hp : 0 < (p.1.2 : ℂ).im) => le_of_lt hp,
+          fun (hp : 0 ≤ (p.1.2 : ℂ).im) => lt_of_le_of_ne hp (him _ p.2.1 p.2.2).symm⟩
       rw [e]
       exact isClosed_le continuous_const hc
     classical
