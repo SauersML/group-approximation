@@ -453,6 +453,7 @@ theorem measurable_scaledHeight (p : ℤ →₀ ℝ≥0) (d T t X : ℝ) :
   have m := fun x => measurable_heightOf_state p (t * T / d) x
   exact (((m _).add (((m _).sub (m _)).const_mul _)).sub_const _).const_mul _
 
+open scoped Classical in
 /-- **Random starts follow from fixed starts.** -/
 theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
     ExclusionRandomStartStatement := by
