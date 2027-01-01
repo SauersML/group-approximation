@@ -35,7 +35,7 @@ structure Same (r N₀ : ℕ) (s t₀ t₁ : ℤ) (a b : Cell 2 → Col) : Prop 
   right₂ : Clear r N₀ s b ∅ t₁
 
 /-- The cells of `R` are more than `r` inside. -/
-def Inside (r : ℕ) (s t₀ t₁ : ℤ) (R : Finset (Cell 2)) : Prop :=
+def StripInside (r : ℕ) (s t₀ t₁ : ℤ) (R : Finset (Cell 2)) : Prop :=
   ∀ w ∈ R, t₀ + r < tm s w ∧ tm s w < t₁ - r
 
 /-- A large load does not reach a cell far before a clear time from beyond it. -/
@@ -70,7 +70,7 @@ theorem Same.plaqs (h : Same r N₀ s t₀ t₁ a b) (na : NearPath s σ a) (nb 
   exact sum_congr rfl fun p hp ↦ plates_congr (c p (mem_badAround.1 hp).2)
 
 theorem Same.relBig (h : Same r N₀ s t₀ t₁ a b) (na : NearPath s σ a) (nb : NearPath s τ b)
-    (ins : Inside r s t₀ t₁ R) :
+    (ins : StripInside r s t₀ t₁ R) :
     relBig N₀ R (Groups.plaqs a) = relBig N₀ R (Groups.plaqs b) := by
   have room := h.room
   ext ⟨u, w⟩
@@ -86,7 +86,7 @@ theorem Same.relBig (h : Same r N₀ s t₀ t₁ a b) (na : NearPath s σ a) (nb
   rw [h.plaqs na nb lo hi]
 
 theorem Same.nR (h : Same r N₀ s t₀ t₁ a b) (na : NearPath s σ a) (nb : NearPath s τ b)
-    (wide : 2 * rm + 8 ≤ r) (ins : Inside r s t₀ t₁ R) : nR rm N₀ a R = nR rm N₀ b R := by
+    (wide : 2 * rm + 8 ≤ r) (ins : StripInside r s t₀ t₁ R) : nR rm N₀ a R = nR rm N₀ b R := by
   unfold Stepped.nR
   rw [h.relBig na nb ins]
   congr 2
@@ -120,7 +120,7 @@ theorem Same.far (h : Same r N₀ s t₀ t₁ a b) (na : NearPath s σ a) (nb : 
 theorem Same.theta {g g' : Cell 2 → ℤ} {Rm : ℕ} (h : Same r N₀ s t₀ t₁ a b) (ga : Good s σ a)
     (gb : Good s τ b) (e : Env g Q₀ H L M Rm (rest a) (family a))
     (e' : Env g' Q₀ H L M Rm (rest b) (family b)) (big : 4 * Real.sqrt N₀ + 10 < r)
-    (ins : Inside r s t₀ t₁ R) (card : R.card ≤ N₀) :
+    (ins : StripInside r s t₀ t₁ R) (card : R.card ≤ N₀) :
     Theta g Q₀ H M β (rest a) (family a) R = Theta g' Q₀ H M β (rest b) (family b) R := by
   have P : Facts 2 := facts_of_two_le le_rfl
   have room := h.room
@@ -156,7 +156,7 @@ theorem Same.flip (h : Same r N₀ s t₀ t₁ a b) (n : ℤ) :
 
 theorem Same.thAt (h : Same r N₀ s t₀ t₁ a b) (ga : Good s σ a) (gb : Good s τ b)
     (ea : HasEnv Q₀ H L M a) (eb : HasEnv Q₀ H L M b) (big : 4 * Real.sqrt N₀ + 10 < r)
-    (ins : Inside r s t₀ t₁ R) (card : R.card ≤ N₀) :
+    (ins : StripInside r s t₀ t₁ R) (card : R.card ≤ N₀) :
     thAt Q₀ H L M β a R = thAt Q₀ H L M β b R := by
   obtain ⟨g, Rm, e, rm', eq⟩ := thAt_eq (β := β) ea R
   obtain ⟨g', Rm', e', rm'', eq'⟩ := thAt_eq (β := β) eb R
@@ -232,7 +232,7 @@ theorem Same.mirror (h : Same r N₀ s t₀ t₁ a b) :
 theorem Same.thRaw (h : Same r N₀ s t₀ t₁ a b) (ga : Good s σ a) (gb : Good s τ b)
     (ea : HasEnv Q₀ H L M fun x ↦ a (x + corner R))
     (eb : HasEnv Q₀ H L M fun x ↦ b (x + corner R)) (big : 4 * Real.sqrt N₀ + 10 < r)
-    (ins : Inside r s t₀ t₁ R) (card : R.card ≤ N₀) :
+    (ins : StripInside r s t₀ t₁ R) (card : R.card ≤ N₀) :
     thRaw Q₀ H L M β a R = thRaw Q₀ H L M β b R := by
   have move : ∀ d : Cell 2 → Col, (Stepped.tr (-corner R)).map d = fun x ↦ d (x + corner R) := by
     intro d
@@ -254,7 +254,7 @@ theorem Same.thRaw (h : Same r N₀ s t₀ t₁ a b) (ga : Good s σ a) (gb : Go
 /-- **`q_R` only sees the field between two clear times around `R`.** -/
 theorem Same.qF (h : Same r N₀ s t₀ t₁ a b) (ga : Good s σ a) (gb : Good s τ b)
     (ea : Envs Q₀ H L M a R) (eb : Envs Q₀ H L M b R) (big : 4 * Real.sqrt N₀ + 10 < r)
-    (wide : 2 * rm + 8 ≤ r) (ins : Inside r s t₀ t₁ R) (card : R.card ≤ N₀) :
+    (wide : 2 * rm + 8 ≤ r) (ins : StripInside r s t₀ t₁ R) (card : R.card ≤ N₀) :
     qF Q₀ H L M rm N₀ β c a R = qF Q₀ H L M rm N₀ β c b R := by
   have one := h.thRaw (β := β) ga gb ea.1 eb.1 big ins card
   have two := h.mirror.thRaw (β := β) (good_mir ga) (good_mir gb) ea.2 eb.2 big

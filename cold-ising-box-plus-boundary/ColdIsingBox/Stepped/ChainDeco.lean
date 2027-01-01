@@ -198,7 +198,7 @@ theorem prod_wordSet (wide : 2 * rm + 8 ≤ r)
         ea _ (mem_union_left _ (mem_image_of_mem
           (fun R : Finset (Cell 2) ↦ R.image fun x ↦ x + place T Y p.1.u) hR))
       have eB := (eb p (List.mem_cons_self) R hR).shift ne (place T Y p.1.u)
-      have inside : Inside r s T (T + p.1.n) (R.image fun x ↦ x + place T Y p.1.u) := by
+      have inside : StripInside r s T (T + p.1.n) (R.image fun x ↦ x + place T Y p.1.u) := by
         intro y hy
         obtain ⟨z, hz, rfl⟩ := mem_image.1 hy
         have := ins z hz
