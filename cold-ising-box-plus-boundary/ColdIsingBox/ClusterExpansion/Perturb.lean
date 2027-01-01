@@ -166,4 +166,50 @@ theorem abs_log_Z_sub_le (w w' : P → ℝ) (S : Finset P) (M : P → ℝ)
   have := main S Subset.rfl
   rwa [e] at this
 
+/-! ## The clusters with a given support -/
+
+section Support
+
+variable {X : Type*} [DecidableEq X] (w : P → ℝ) (sp : P → Finset X)
+
+/-- The sum of the clusters with the support `R` is the Möbius inverse, over the supports, of the
+logarithms of the partition functions. -/
+theorem sum_fiber_cluster_eq_mob (S : Finset P) (R : Finset X) :
+    ∑ K ∈ S.powerset.filter (fun K ↦ K.biUnion sp = R), cluster inc w K =
+      mob (fun R' ↦ Real.log (Z inc w (S.filter fun p ↦ sp p ⊆ R'))) R := by
+  refine (eq_mob (G := fun R ↦ ∑ K ∈ S.powerset.filter (fun K ↦ K.biUnion sp = R),
+    cluster inc w K) (fun T ↦ ?_) R).symm
+  rw [← sum_cluster]
+  have e : (S.filter fun p ↦ sp p ⊆ T).powerset =
+      S.powerset.filter fun K ↦ K.biUnion sp ∈ T.powerset := by
+    ext K
+    simp only [mem_filter, mem_powerset, subset_iff (s₁ := K), biUnion_subset]
+    exact ⟨fun h ↦ ⟨fun x hx ↦ (h hx).1, fun x hx ↦ (h hx).2⟩,
+      fun h x hx ↦ ⟨h.1 hx, h.2 x hx⟩⟩
+  rw [e, ← sum_fiberwise_of_maps_to (s := S.powerset.filter fun K ↦ K.biUnion sp ∈ T.powerset)
+    (t := T.powerset) (g := fun K ↦ K.biUnion sp) (fun K hK ↦ (mem_filter.1 hK).2)]
+  refine sum_congr rfl fun R hR ↦ sum_congr ?_ fun _ _ ↦ rfl
+  rw [filter_filter]
+  refine filter_congr fun K _ ↦ ⟨fun h ↦ ⟨h ▸ hR, h⟩, fun h ↦ h.2⟩
+
+/-- The change of the sum over one support is at most the changes of the logarithms. -/
+theorem abs_sum_fiber_cluster_sub_le (w' : P → ℝ) (S : Finset P) (R : Finset X) {ε : ℝ}
+    (h : ∀ R' ⊆ R, |Real.log (Z inc w' (S.filter fun p ↦ sp p ⊆ R')) -
+      Real.log (Z inc w (S.filter fun p ↦ sp p ⊆ R'))| ≤ ε) :
+    |∑ K ∈ S.powerset.filter (fun K ↦ K.biUnion sp = R), cluster inc w' K -
+        ∑ K ∈ S.powerset.filter (fun K ↦ K.biUnion sp = R), cluster inc w K| ≤
+      2 ^ R.card * ε := by
+  rw [sum_fiber_cluster_eq_mob w' sp, sum_fiber_cluster_eq_mob w sp]
+  unfold mob
+  rw [← sum_sub_distrib]
+  refine (abs_sum_le_sum_abs _ _).trans ?_
+  have e : (2 : ℝ) ^ R.card * ε = ∑ _R' ∈ R.powerset, ε := by
+    rw [sum_const, card_powerset, nsmul_eq_mul, Nat.cast_pow, Nat.cast_ofNat]
+  rw [e]
+  refine sum_le_sum fun R' hR' ↦ ?_
+  rw [← mul_sub, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
+  exact h R' (mem_powerset.1 hR')
+
+end Support
+
 end PolymerGas
