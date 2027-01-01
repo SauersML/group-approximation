@@ -470,14 +470,14 @@ theorem tsum_W_det : ∀ (n : ℕ) (a : ℕ → ℕ) (f : Fin n → ℕ → ℝ)
       swap
       · rw [if_neg hsz, zero_mul, sum_eq_zero fun w _ => if_neg fun h => hsz h.1, zero_mul]
       rw [if_pos hsz]
-      unfold V
-      rw [hz0]
+      have hV : V a (n + 1) z = if a n ≤ z 0 then (-1) ^ n * ∑ w ∈ box, V a n w else 0 := by
+        rw [V]
+      rw [hV, hz0]
       by_cases ha : a n ≤ p.1
       swap
       · rw [if_neg ha, zero_mul, sum_eq_zero fun w _ => if_neg fun h => ha h.2.1, zero_mul]
       rw [if_pos ha, sum_congr rfl fun w hw =>
         if_pos (⟨hsz, ha, hw⟩ : StrictMono z ∧ a n ≤ p.1 ∧ w ∈ box), ← hbox]
-      change _ = (∑ x ∈ box, V a n x) * ((-1) ^ n * F z)
       ring
     change _ = ∑' z, Vm a (n + 1) z * F z
     clear_value P F
