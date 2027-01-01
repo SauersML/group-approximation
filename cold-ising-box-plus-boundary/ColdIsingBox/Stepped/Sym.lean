@@ -7,6 +7,7 @@ module
 public import Mathlib
 public import ColdIsingBox.Stepped.Bound
 public import ColdIsingBox.Stepped.Flip
+public import ColdIsingBox.Stepped.Shift
 
 /-!
 # The symmetric `Θ`
@@ -248,5 +249,70 @@ theorem exists_sum_thetas (hk : 2 ≤ k) : ∃ β₀ : ℝ, ∀ β ≥ β₀,
       sum_image (image_injective (flipB (k := k) c).σ.ρ.injective).injOn]
   rw [← sum_div, sum_add_distrib, sum_theta_of_subset _ h₁, img]
   linarith
+
+/-! ## Translations -/
+
+/-- The translation seen in the mirror. -/
+def flipW (w : Cell k) : Cell k := fun i ↦ -w i.rev
+
+theorem flip_rho_shift (c : ℤ) (w x : Cell k) :
+    (flipB c).σ.ρ (x + w) = (flipB c).σ.ρ x + flipW w := by
+  funext i
+  rw [Pi.add_apply, flip_rho_apply, flip_rho_apply, Pi.add_apply]
+  unfold flipW
+  ring
+
+theorem flip_rho_unshift (c : ℤ) (w x : Cell k) :
+    (flipB c).σ.ρ (x + -flipW w) = (flipB c).σ.ρ x + -w := by
+  funext i
+  rw [Pi.add_apply, flip_rho_apply, flip_rho_apply, Pi.add_apply, Pi.neg_apply, Pi.neg_apply]
+  unfold flipW
+  rw [Fin.rev_rev]
+  ring
+
+theorem flip_image_shift (c : ℤ) (w : Cell k) (A : Finset (Cell k)) :
+    (A.image fun x ↦ x + w).image (flipB c).σ.ρ =
+      (A.image (flipB c).σ.ρ).image fun x ↦ x + flipW w := by
+  rw [image_image, image_image]
+  exact image_congr fun x _ ↦ flip_rho_shift c w x
+
+theorem flip_map_shift (c : ℤ) (w : Cell k) (a : Cell k → Col) :
+    (flipB c).σ.map ((CellSym.shiftBy w).map a) =
+      (CellSym.shiftBy (flipW w)).map ((flipB c).σ.map a) := by
+  funext x
+  change mirrorCol 0 (a ((flipB c).σ.ρ.symm x + -w)) =
+    mirrorCol 0 (a ((flipB c).σ.ρ.symm (x + -flipW w)))
+  rw [flip_rho_symm, flip_rho_symm, flip_rho_unshift]
+
+theorem flip_base_map_shift (c : ℤ) (w : Cell k) (a : Cell k → Col) :
+    (flipB c).τ.map ((CellSym.shiftBy w).map a) =
+      (CellSym.shiftBy (flipW w)).map ((flipB c).τ.map a) := by
+  funext x
+  have e : ∀ y : Cell k, (flipB c).τ.ρ.symm y = (flipB c).σ.ρ y := fun y ↦ by
+    rw [(flipB (k := k) c).ρ_eq, flip_rho_symm]
+  change mirrorCol 1 (a ((flipB c).τ.ρ.symm x + -w)) =
+    mirrorCol 1 (a ((flipB c).τ.ρ.symm (x + -flipW w)))
+  rw [e, e, flip_rho_unshift]
+
+/-- **L5 (i).**  `Θsym` is invariant under translations. -/
+theorem thetas_shift (w : Cell k) (hk : 2 ≤ k) {g' : Cell k → ℤ} (h : Env g Q H L M Rm b₀ S)
+    (h' : Env g' (Q.image fun x ↦ x + w) H L M Rm ((CellSym.shiftBy w).map b₀)
+      (S.image (CellSym.shiftBy w).map)) (room : Room H (Rm + 1)) (R : Finset (Site k)) :
+    Thetas g' (Q.image fun x ↦ x + w) H L M β ((CellSym.shiftBy w).map b₀)
+        (S.image (CellSym.shiftBy w).map) (R.image fun x ↦ x + w) =
+      Thetas g Q H L M β b₀ S R := by
+  obtain ⟨c, hc⟩ : ∃ c : ℤ, c = (L : ℤ) + 2 := ⟨_, rfl⟩
+  have f := flip_env hk h room
+  have f' := flip_env hk h' room
+  rw [← hc] at f f'
+  have walls : (S.image (CellSym.shiftBy w).map).image (flipB c).σ.map =
+      (S.image (flipB c).σ.map).image (CellSym.shiftBy (flipW w)).map := by
+    rw [image_image, image_image]
+    exact image_congr fun a _ ↦ flip_map_shift c w a
+  rw [flip_image_shift, flip_base_map_shift, walls] at f'
+  have two := theta_shift (β := β) (flipW w) hk f f' (R.image (flipB c).σ.ρ)
+  unfold Thetas ThetaF
+  rw [← hc, theta_shift w hk h h', flip_image_shift, flip_image_shift, flip_base_map_shift,
+    walls, two]
 
 end ColdIsing.Stepped
