@@ -166,7 +166,7 @@ theorem q_phi (t : P.Tau l) : (P.strips l).q (phi t) = (P.strips l).q t := by
   rw [show (phi t).2 = t.2 from rfl, show (phi t).1 = t.1.flip from rfl, e]
 
 theorem sz_phi (t : P.Tau l) : (P.strips l).sz (phi t) = (P.strips l).sz t := by
-  have e : P.size t.1.flip.1 = P.size t.1.1 := size_flipD _ _
+  have e : P.size t.1.flip.1 = P.size t.1.1 := size_flipD t.1.1 t.1.spec.1.sym
   change ite _ _ _ = ite _ _ _
   rw [show (phi t).2 = t.2 from rfl, show (phi t).1 = t.1.flip from rfl, e]
   rfl

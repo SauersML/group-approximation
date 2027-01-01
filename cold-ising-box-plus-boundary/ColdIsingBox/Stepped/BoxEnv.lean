@@ -7,6 +7,7 @@ module
 public import Mathlib
 public import ColdIsingBox.Stepped.Decorated
 public import ColdIsingBox.Stepped.Field
+public import ColdIsingBox.Stepped.Cut
 public import ColdIsingBox.Stepped.Glue
 
 /-!
@@ -26,6 +27,8 @@ open scoped Classical
 namespace ColdIsing.Stepped
 
 open Walls Walls.Compose Finset
+open Contours (Site Escapes)
+open ColdIsing.Frame (Sizes)
 
 variable {τ c₁ c₂ : ℤ} {K H L M Rm : ℕ}
 
