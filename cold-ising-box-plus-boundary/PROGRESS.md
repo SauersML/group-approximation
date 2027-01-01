@@ -388,3 +388,7 @@ Update: `WordCut.lean` (`exists_cut`: every decorated field is the chain of its 
 field times `∏ qF`), `Lower.lean` (`exists_clear_of_sparse`, `sum_relevance_reach`: the pieces of
 the lower bound in L13). Green: 5da14e7974 (everything up to `WordRef.lean`). Next: the lower
 bound of L13 (relevant sets of a field, union over windows), then L14, L10, L16, L17.
+
+L13 lower bound is written: `Windows.lean`, `Short.lean`, `Cover.lean`, `Allowed.lean`
+(`exists_allowed_cuts`).  Typicality changed to "little excess in every window", see
+DESIGN-P7.md section 10.  Next: L14, L10, L16, L17, then section 9 points 2 and 3, assembly.

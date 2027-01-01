@@ -389,3 +389,15 @@ Atypical classes are added at the end by their probability (9.3).
   path (`|v - u|` may exceed `n`), but for `Normal` blocks it is the two-valued step
   `g x = 0 ↔ h (x 0) ≤ x 1`, `h` taking one value for `x 0 ≤ 0` and one for `x 0 > 0`.  Tameness
   follows from `few_of_tail`, `Escapes` uses the direction `e₁`.
+* **L13 and typicality (changed).**  The sketch "all field blocks `≤ l/2`, then a decorated block
+  larger than `l` needs decorations of size `≥ l/2K`" is false: two field blocks of size `l/2`
+  joined by one small `R` are already too large.  Typicality is now: **every window of `ℓ` times
+  has excess `wexc ≤ E`**, with `ℓ` a fixed multiple of `log L` and `E = ℓ / C` (P8 needs the
+  probability of the complement).  Then every window has at least `ℓ/2` times which are clear
+  with the large radius `D₀ = r + 2N₀ + 2rm + 4` (`Windows.lean`).  Only sets reaching such a time
+  can cover it; they see a straight field, so `n_R ≤ 4 D₀` uniformly and the tilted sum is linear
+  in `ℓ` with factor `e^{-c/4}`.  Other relevant sets near the window are at most a constant times
+  `E` (`Cover.lean`).  So with probability `≥ 1 − (k−j) e^{−ℓ}` every decorated block has
+  duration `≤ ℓ`, excess `≤ E` and decorations of total size `≤ ℓ/(2(2r+1)) + C' E`
+  (`exists_allowed_cuts` in `Allowed.lean`), hence size `≤ l` if `ℓ = l / const`.  The smallness
+  condition on `c` is `48 e^{8 D₀} e^{−c/4} (2rm+5)² + 1 ≤ c / (8(2r+1))`.
