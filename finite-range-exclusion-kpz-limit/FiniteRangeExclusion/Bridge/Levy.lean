@@ -60,7 +60,7 @@ theorem integrable_prod_test {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   refine Integrable.of_bound m.aestronglyMeasurable (2 ^ Fintype.card ι)
     (ae_of_all _ fun ω => ?_)
   rw [Real.norm_of_nonneg (prod_nonneg fun i _ => (hf i).nonneg _), ← card_univ, ← prod_const]
-  exact prod_le_prod (fun i _ => (hf i).nonneg _) fun i _ => (hf i).le _
+  exact prod_le_prod₀ (fun i _ => (hf i).nonneg _) fun i _ => (hf i).le _
 
 /-- The expansion of a product of `g i - 1`. -/
 theorem integral_prod_sub_one {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
@@ -114,6 +114,48 @@ theorem cexp_inner [DecidableEq ι] (v : ι → ℝ) (x : EuclideanSpace ℝ ι)
   rw [e2]
   ring
 
+theorem measurable_toLp' : Measurable fun v : ι → ℝ => (WithLp.toLp 2 v : EuclideanSpace ℝ ι) :=
+  (PiLp.continuous_toLp 2 _).measurable
+
+theorem integral_map_toLp {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (W : Ω → ι → ℝ)
+    (hW : Measurable W) (G : (ι → ℝ) →ᵇ ℝ) :
+    ∫ y : EuclideanSpace ℝ ι, G (WithLp.ofLp y) ∂(μ.map fun ω => WithLp.toLp 2 (W ω)) =
+      ∫ ω, G (W ω) ∂μ := by
+  have hm : Measurable fun ω => (WithLp.toLp 2 (W ω) : EuclideanSpace ℝ ι) :=
+    measurable_toLp'.comp hW
+  exact integral_map hm.aemeasurable
+    (G.continuous.comp (PiLp.continuous_ofLp 2 _)).aestronglyMeasurable
+
+theorem charFun_map_toLp [DecidableEq ι] {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    [IsProbabilityMeasure μ] (W : Ω → ι → ℝ) (hW : Measurable W) (x : EuclideanSpace ℝ ι) :
+    charFun (μ.map fun ω => WithLp.toLp 2 (W ω)) x = ∑ S ∈ (univ : Finset ι).powerset,
+      I ^ (univ \ S).card * ((∫ ω, ∏ i,
+        (if i ∈ S then Real.cos (x i * W ω i) else Real.sin (x i * W ω i)) ∂μ : ℝ) : ℂ) := by
+  have hm : Measurable fun ω => (WithLp.toLp 2 (W ω) : EuclideanSpace ℝ ι) :=
+    measurable_toLp'.comp hW
+  have hc : Continuous fun y : EuclideanSpace ℝ ι => cexp ((⟪y, x⟫ : ℝ) * I) := by fun_prop
+  rw [charFun_apply, integral_map hm.aemeasurable hc.aestronglyMeasurable]
+  simp only [cexp_inner]
+  rw [integral_finsetSum]
+  · refine sum_congr rfl fun S _ => ?_
+    rw [integral_const_mul, integral_complex_ofReal]
+  · intro S _
+    refine (Integrable.ofReal ?_).const_mul _
+    have m : Measurable fun ω => ∏ i,
+        (if i ∈ S then Real.cos (x i * W ω i) else Real.sin (x i * W ω i)) := by
+      refine Finset.measurable_prod _ fun i _ => ?_
+      have mi : Measurable fun ω => x i * W ω i :=
+        ((measurable_pi_apply i).comp hW).const_mul _
+      split
+      · exact Real.continuous_cos.measurable.comp mi
+      · exact Real.continuous_sin.measurable.comp mi
+    refine Integrable.of_bound m.aestronglyMeasurable 1 (ae_of_all _ fun ω => ?_)
+    rw [Real.norm_eq_abs, abs_prod]
+    refine prod_le_one₀ (fun i _ => abs_nonneg _) fun i _ => ?_
+    split
+    · exact Real.abs_cos_le_one _
+    · exact Real.abs_sin_le_one _
+
 /-- **Products of functions of one variable determine convergence in law.** -/
 theorem tendsto_of_products {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     {μ : Measure Ω} {μ' : Measure Ω'} [IsProbabilityMeasure μ] [IsProbabilityMeasure μ']
@@ -128,43 +170,16 @@ theorem tendsto_of_products {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpa
     (PiLp.continuous_toLp 2 _).measurable
   set ν : ℕ → ProbabilityMeasure (EuclideanSpace ℝ ι) := fun k =>
     ⟨μ.map (fun ω => WithLp.toLp 2 (V (u k) ω)),
-      Measure.isProbabilityMeasure_map (hL.comp (hV _)).aemeasurable⟩ with hν
+      (Measure.isProbabilityMeasure_map_iff (hL.comp (hV _)).aemeasurable).2 inferInstance⟩ with hν
   set ν₀ : ProbabilityMeasure (EuclideanSpace ℝ ι) :=
     ⟨μ'.map (fun ω => WithLp.toLp 2 (Z ω)),
-      Measure.isProbabilityMeasure_map (hL.comp hZ).aemeasurable⟩ with hν₀
+      (Measure.isProbabilityMeasure_map_iff (hL.comp hZ).aemeasurable).2 inferInstance⟩ with hν₀
   have lim : Tendsto ν atTop (𝓝 ν₀) := by
     refine ProbabilityMeasure.tendsto_of_tendsto_charFun fun x => ?_
-    have ch : ∀ {Ω : Type _} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
-        (W : Ω → ι → ℝ), Measurable W →
-        charFun (μ.map fun ω => WithLp.toLp 2 (W ω)) x = ∑ S ∈ (univ : Finset ι).powerset,
-          I ^ (univ \ S).card * ((∫ ω, ∏ i,
-            (if i ∈ S then Real.cos (x i * W ω i) else Real.sin (x i * W ω i)) ∂μ : ℝ) : ℂ) := by
-      intro Ω _ μ _ W hW
-      rw [charFun_apply, integral_map (hL.comp hW).aemeasurable (by fun_prop)]
-      simp only [Function.comp_def, cexp_inner]
-      rw [integral_finsetSum]
-      · refine sum_congr rfl fun S _ => ?_
-        rw [integral_const_mul, integral_complex_ofReal]
-      · intro S _
-        refine (Integrable.ofReal ?_).const_mul _
-        have m : Measurable fun ω => ∏ i,
-            (if i ∈ S then Real.cos (x i * W ω i) else Real.sin (x i * W ω i)) := by
-          refine Finset.measurable_prod _ fun i _ => ?_
-          have mi : Measurable fun ω => x i * W ω i :=
-            ((measurable_pi_apply i).comp hW).const_mul _
-          split
-          · exact Real.continuous_cos.measurable.comp mi
-          · exact Real.continuous_sin.measurable.comp mi
-        refine Integrable.of_bound m.aestronglyMeasurable 1 (ae_of_all _ fun ω => ?_)
-        rw [Real.norm_eq_abs, abs_prod]
-        refine prod_le_one (fun i _ => abs_nonneg _) fun i _ => ?_
-        split
-        · exact Real.abs_cos_le_one _
-        · exact Real.abs_sin_le_one _
     change Tendsto (fun k => charFun (μ.map fun ω => WithLp.toLp 2 (V (u k) ω)) x) atTop
       (𝓝 (charFun (μ'.map fun ω => WithLp.toLp 2 (Z ω)) x))
-    rw [ch μ' Z hZ]
-    simp only [ch μ _ (hV _)]
+    rw [charFun_map_toLp μ' Z hZ x]
+    simp only [charFun_map_toLp μ _ (hV _) x]
     refine tendsto_finsetSum _ fun S _ => Tendsto.const_mul _ ?_
     refine (Complex.continuous_ofReal.tendsto _).comp ?_
     set g : ι → ℝ → ℝ := fun i w =>
@@ -187,14 +202,9 @@ theorem tendsto_of_products {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpa
     · exact test_one
   have h := ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.1 lim
     (G.compContinuous ⟨fun y : EuclideanSpace ℝ ι => WithLp.ofLp y, PiLp.continuous_ofLp 2 _⟩)
-  have e : ∀ {Ω : Type _} [MeasurableSpace Ω] (μ : Measure Ω) (W : Ω → ι → ℝ), Measurable W →
-      ∫ y, G (WithLp.ofLp y) ∂(μ.map fun ω => WithLp.toLp 2 (W ω)) = ∫ ω, G (W ω) ∂μ := by
-    intro Ω _ μ W hW
-    exact integral_map (hL.comp hW).aemeasurable
-      (G.continuous.comp (PiLp.continuous_ofLp 2 _)).aestronglyMeasurable
   change Tendsto (fun k => ∫ y, G (WithLp.ofLp y) ∂(μ.map fun ω => WithLp.toLp 2 (V (u k) ω)))
     atTop (𝓝 (∫ y, G (WithLp.ofLp y) ∂(μ'.map fun ω => WithLp.toLp 2 (Z ω)))) at h
-  rw [e μ' Z hZ] at h
-  exact h.congr fun k => e μ _ (hV _)
+  rw [integral_map_toLp μ' Z hZ G] at h
+  exact h.congr fun k => integral_map_toLp μ _ (hV _) G
 
 end FiniteRangeExclusion.Bridge

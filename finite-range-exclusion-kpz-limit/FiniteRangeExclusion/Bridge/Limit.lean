@@ -74,7 +74,7 @@ theorem abs_prod_sub_prod_le' {ι : Type} (s : Finset ι) {a b : ι → ℝ} {B 
     have pb0 : 0 ≤ ∏ i ∈ s, b i := prod_nonneg fun i hi => (hb' i hi).1
     have pb : ∏ i ∈ s, b i ≤ B ^ s.card := by
       rw [← prod_const]
-      exact prod_le_prod (fun i hi => (hb' i hi).1) fun i hi => (hb' i hi).2
+      exact prod_le_prod₀ (fun i hi => (hb' i hi).1) fun i hi => (hb' i hi).2
     have aj := ha j (mem_insert_self _ _)
     rw [prod_insert hj, prod_insert hj, card_insert_of_notMem hj]
     have e1 : a j * ∏ i ∈ s, a i - b j * ∏ i ∈ s, b i =
@@ -233,7 +233,7 @@ theorem tendsto_value_sub_line {p : ℤ →₀ ℝ≥0} (hp : p.support.Nonempty
     have iV : Integrable V (fairLaw.prod (clockLaw ℤ)) := by
       refine Integrable.of_bound mV.aestronglyMeasurable (2 ^ M) (ae_of_all _ fun w => ?_)
       rw [Real.norm_of_nonneg (prod_nonneg fun i _ => (hf i).nonneg _)]
-      refine (prod_le_prod (fun i _ => (hf i).nonneg _) fun i _ => (hf i).le _).trans
+      refine (prod_le_prod₀ (fun i _ => (hf i).nonneg _) fun i _ => (hf i).le _).trans
         (le_of_eq ?_)
       rw [prod_const, card_univ, Fintype.card_fin]
     have iU : Integrable U (fairLaw.prod (clockLaw ℤ)) :=
@@ -390,7 +390,7 @@ theorem tendsto_products {p : ℤ →₀ ℝ≥0} (hd : 0 < drift p) (hgen : Gen
     set F : (Fin (n + 1) → C(ℝ, ℝ)) →ᵇ ℝ := BoundedContinuousFunction.ofNormedAddCommGroup
       _ cont (2 ^ M) (fun r => by
         rw [Real.norm_of_nonneg (prod_nonneg fun i _ => (hf i).nonneg _)]
-        refine (prod_le_prod (fun i _ => (hf i).nonneg _) fun i _ => (hf i).le _).trans
+        refine (prod_le_prod₀ (fun i _ => (hf i).nonneg _) fun i _ => (hf i).le _).trans
           (le_of_eq ?_)
         rw [prod_const, card_univ, Fintype.card_fin]) with hF
     have h := (H κ hκ β hβ n t ht htm).1 F
@@ -546,7 +546,7 @@ theorem equilibriumLimit_of_tasep (H : EquilibriumLimit (exclusion tasep) 1) (p 
       have bF : ∀ r, |F r| ≤ 2 ^ N := by
         intro r
         rw [abs_of_nonneg (prod_nonneg fun i _ => (hf i).nonneg _)]
-        refine (prod_le_prod (fun i _ => (hf i).nonneg _) fun i _ => (hf i).le _).trans
+        refine (prod_le_prod₀ (fun i _ => (hf i).nonneg _) fun i _ => (hf i).le _).trans
           (le_of_eq ?_)
         rw [prod_const, card_univ, Fintype.card_fin]
       have e := limit F mF _ bF

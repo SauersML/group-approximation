@@ -140,10 +140,10 @@ theorem tsum_damage_le {K σ : ℝ} (hK : 0 < K) (hσ : 0 ≤ σ)
     Summable.of_nonneg_of_le h0 hb hS.summable
   rw [← ENNReal.ofReal_tsum_of_nonneg h0 hsum]
   refine ENNReal.ofReal_le_ofReal ((hsum.tsum_le_tsum hb hS.summable).trans (le_of_eq ?_))
-  rw [hS.tsum_eq, mul_assoc, mul_assoc, ← mul_sub, mul_sub E, hE, ← Real.exp_add,
-    ← Real.exp_add]
-  congr 2
-  rw [show -((n + 1 : ℝ) * d) + (n + 1 + K) * d = K * d by ring, neg_add_cancel, Real.exp_zero]
+  have e1 : -((n + 1 : ℝ) * d) + (n + 1 + K) * d = K * d := by ring
+  have e2 : -((n + 1 : ℝ) * d) + (n + 1) * d = 0 := by ring
+  rw [hS.tsum_eq, hE, mul_assoc, mul_assoc, ← mul_sub, ← Real.exp_add, ← Real.exp_add, e1, e2,
+    Real.exp_zero]
 
 /-- **The damage rarely reaches the middle.** -/
 theorem measure_damage_le {K σ : ℝ} (hK : 0 < K) (hσ : 0 ≤ σ)
@@ -173,8 +173,8 @@ theorem measure_damage_le {K σ : ℝ} (hK : 0 < K) (hσ : 0 ≤ σ)
     intro l
     by_cases h : l ∈ T
     · obtain ⟨y, hy, hyL⟩ := h
-      refine (measure_mono (fun ω hω => hω.1 :
-        {ω | Hist d l ω ∧ l ∈ T} ⊆ {ω | Hist d l ω})).trans ?_
+      refine (measure_mono (show {ω : Waits n | Hist d l ω ∧ l ∈ T} ⊆ {ω | Hist d l ω} from
+        fun _ h => h.1)).trans ?_
       rw [hp, ← ENNReal.ofReal_mul (Real.exp_pos _).le]
       refine ENNReal.ofReal_le_ofReal ?_
       have h1 : Real.exp (-L) ≤ siteWeight (damage s src l) :=
@@ -190,10 +190,11 @@ theorem measure_damage_le {K σ : ℝ} (hK : 0 < K) (hσ : 0 ≤ σ)
     · have : {ω : Waits n | Hist d l ω ∧ l ∈ T} = ∅ := by
         ext ω; simp [h]
       rw [this, measure_empty]
-      exact zero_le _
+      exact bot_le
   refine (ENNReal.tsum_le_tsum hb).trans ?_
   rw [ENNReal.tsum_mul_left, ENNReal.ofReal_mul (Real.exp_pos _).le]
-  exact mul_le_mul_left' (tsum_damage_le s src hK hσ hstep hd) _
+  gcongr
+  exact tsum_damage_le s src hK hσ hstep hd
 
 /-! ## The bound for one ring -/
 
@@ -244,7 +245,7 @@ theorem step_bound (r : ℝ) (q Q : ℕ) (hq : ∀ k, (s k).card ≤ q)
     have e : ∀ k, siteWeight (s k ∩ D) =
         ∑ y ∈ D, if y ∈ s k then Real.exp (-|(y : ℝ)|) else 0 := by
       intro k
-      rw [sum_ite_mem, inter_comm]
+      rw [sum_ite_mem, Finset.inter_comm D]
       rfl
     simp only [e]
     rw [sum_comm]

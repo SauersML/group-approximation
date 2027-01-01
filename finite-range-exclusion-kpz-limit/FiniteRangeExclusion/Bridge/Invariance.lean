@@ -428,7 +428,7 @@ theorem map_state_fairLaw (hp : p.support.Nonempty) {t : ℝ} (ht : 0 ≤ t) :
     measurable_fst.comp (Donsker.measurable_state _ (Donsker.measurable_rate_exclusion p) _)
   have prob : IsProbabilityMeasure ((fairLaw.prod (clockLaw ℤ)).map
       (fun x => (state (exclusion p) x.2 t x.1).1)) :=
-    Measure.isProbabilityMeasure_map m.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff m.aemeasurable).2 inferInstance
   -- it is enough to compare the cylinders
   have cyl : ∀ (W : Finset ℤ) (a : ℤ → Bool),
       (fairLaw.prod (clockLaw ℤ)).map (fun x => (state (exclusion p) x.2 t x.1).1)

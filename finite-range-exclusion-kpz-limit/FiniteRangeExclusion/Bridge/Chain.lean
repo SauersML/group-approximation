@@ -213,7 +213,7 @@ theorem semi_eq_tsum (ha : ∀ k, 0 ≤ a k) {β d : ℝ} (hβ : 0 ≤ β) (hd :
     have tame : R.Tame u := Growth.Rings.tame_of_bounded (M := C) fun y =>
       abs_le.2 ⟨by linarith [u0 y, uC y], uC y⟩
     unfold Growth.Rings.semi
-    rw [ENNReal.ofReal_tsum_of_nonneg (fun l => mul_nonneg (hw l) (u0 _)) (tame.summable R d x)]
+    rw [ENNReal.ofReal_tsum_of_nonneg (fun l => mul_nonneg (hw l) (u0 _)) (tame.summable d x)]
     exact tsum_congr fun l => ENNReal.ofReal_mul (hw l)
   have hi : ∀ y z : X, 0 ≤ ({y} : Set X).indicator (1 : X → ℝ) z ∧
       ({y} : Set X).indicator (1 : X → ℝ) z ≤ 1 := fun y z =>
@@ -247,10 +247,10 @@ theorem later_bounds (ha : ∀ k, 0 ≤ a k) {β : ℝ} (hβ : 0 ≤ β) {g : X 
     have tame : ∀ (v : X → ℝ) (D : ℝ), (∀ y, |v y| ≤ D) → R.Tame v := fun v D h =>
       Growth.Rings.tame_of_bounded h
     have su : Summable fun l => R.weight d l * u (R.run x l) :=
-      (tame u C fun y => abs_le.2 ⟨by linarith [u0 y, uC y], uC y⟩).summable R d x
+      (tame u C fun y => abs_le.2 ⟨by linarith [u0 y, uC y], uC y⟩).summable d x
     have C0 : 0 ≤ C := (u0 x).trans (uC x)
     have sC : Summable fun l => R.weight d l * C :=
-      (tame (fun _ => C) C fun _ => (abs_of_nonneg C0).le).summable R d x
+      (tame (fun _ => C) C fun _ => (abs_of_nonneg C0).le).summable d x
     refine ⟨tsum_nonneg fun l => mul_nonneg (hw d hd l) (u0 _), ?_⟩
     have h1 : R.semi d u x ≤ ∑' l, R.weight d l * C :=
       su.tsum_le_tsum (fun l => mul_le_mul_of_nonneg_left (uC _) (hw d hd l)) sC

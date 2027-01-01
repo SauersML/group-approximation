@@ -564,7 +564,8 @@ theorem tendsto_ring_line (hp : p.support.Nonempty) {Φ : (ℝ → Config × ℤ
     refine (measure_biUnion_finset_le _ _).trans ?_
     refine (sum_le_card_nsmul _ _ _ fun t ht => hE t (List.mem_toFinset.1 ht)).trans ?_
     rw [nsmul_eq_mul, hK, ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_natCast]
-    exact mul_le_mul_left (Nat.cast_le.2 (List.toFinset_card_le _)) _
+    gcongr
+    exact List.toFinset_card_le _
   set δ : ℕ → ℝ := fun N => Λ * (K * (C1 * Real.exp (-(N : ℝ) / 2))) with hδ
   set ε : ℕ → ℝ := fun N => Λ * (K * (C2 * Real.exp (-(N : ℝ) / 2))) with hε
   have K0 : 0 ≤ K := Nat.cast_nonneg _
