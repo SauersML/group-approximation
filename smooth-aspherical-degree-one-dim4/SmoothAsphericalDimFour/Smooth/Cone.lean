@@ -167,8 +167,8 @@ theorem exists_conical (hF : ContDiff ℝ ∞ F) (hN : IsCompact {x | lvl ≤ F 
     refine ⟨h2, ?_, h3⟩
     have h5 : q (mv (a * q x.1) x.1) =
         hgt (a * q x.1) / (ε - hgt (a * q x.1)) := by
-      change -τ _ / (ε + τ _) = _
-      rw [h4, neg_neg, ← sub_eq_add_neg]
+      refine (congrArg (fun t => -t / (ε + t)) h4).trans ?_
+      simp only [neg_neg, ← sub_eq_add_neg]
     rw [h5]
     exact q_hgt _ hy
   have fix : ∀ (a : ℝ≥0) (x : O), lvl ≤ F x.1 → act a x.1 = x.1 := by

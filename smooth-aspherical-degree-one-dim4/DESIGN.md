@@ -43,6 +43,13 @@ copied here (namespace renamed) and reused.
    manifolds.
 5. Where B uses flows of vector fields (Lemma `lem:move`), use compositions of maps `id + small smooth
    field`, which are diffeomorphisms for a small Lipschitz constant; no smooth dependence of ODE flows.
+6. **The core is a smooth domain.** The exchange in Lean cuts out a core `{ρ = 0}` of a conical space `O`
+   and glues by the flip `ρ -> 1/ρ`. Take as core not the polyhedron `X` but a smooth compact neighbourhood
+   `N` of it, and as `ρ` the collar coordinate. Then the flip is smooth and the new manifold is smooth with no
+   further work (`Smooth/Cone.lean`, `Smooth/Exchange.lean`). `N = {F >= 1/2}` for the random-cube function
+   `F` of the cubical complex (`Geometry/Thicken.lean`).
+7. **Davis.** The existing files use a collared reflected space; the smooth manifold here is `{u² = g(w)}`.
+   A homeomorphism between the two is needed (topological collars of the mirrors suffice).
 
 ## What exists in Lean and is reused (copied files)
 
