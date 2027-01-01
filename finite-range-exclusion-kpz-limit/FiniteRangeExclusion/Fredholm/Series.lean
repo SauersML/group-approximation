@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.InnerProductSpace.Orientation
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Integral.Pi
@@ -64,7 +65,7 @@ theorem abs_det_le_of_abs_le {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (c : Fin
     calc Real.sqrt (∑ j, (A i j) ^ 2) ≤ Real.sqrt (n * c i ^ 2) := Real.sqrt_le_sqrt hsum
       _ = Real.sqrt n * c i := by rw [Real.sqrt_mul (Nat.cast_nonneg n), Real.sqrt_sq hc]
   calc ∏ i, Real.sqrt (∑ j, (A i j) ^ 2) ≤ ∏ i, Real.sqrt n * c i :=
-        Finset.prod_le_prod (fun i _ => Real.sqrt_nonneg _) (fun i _ => hrow i)
+        Finset.prod_le_prod₀ (fun i _ => Real.sqrt_nonneg _) (fun i _ => hrow i)
     _ = Real.sqrt n ^ n * ∏ i, c i := by
         rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 
@@ -119,14 +120,14 @@ theorem sqrt_succ_pow_le (n : ℕ) :
         ring
       rwa [h3] at h2
     have h4 : Real.exp (1 / n) ^ n = Real.exp 1 := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       field_simp
     calc ((n + 1 : ℕ) : ℝ) ^ n ≤ (n * Real.exp (1 / n)) ^ n := by gcongr
       _ = Real.exp 1 * (n : ℝ) ^ n := by rw [mul_pow, h4, mul_comm]
       _ ≤ 4 * (n : ℝ) ^ n := by
           gcongr
-          exact (Real.exp_one_lt_d9.le).trans (by norm_num)
+          exact Real.exp_one_lt_three.le.trans (by norm_num)
   have hsq : ∀ x : ℝ, 0 ≤ x → (Real.sqrt x ^ n) ^ 2 = x ^ n := by
     intro x hx
     rw [← pow_mul, mul_comm, pow_mul, Real.sq_sqrt hx]
@@ -208,7 +209,9 @@ theorem measurable_det_minor {K : α → α → ℝ} (hK : Measurable (Function.
   simp only [Matrix.det_apply', minor, Matrix.of_apply]
   refine Finset.measurable_sum _ fun σ _ => Measurable.const_mul ?_ _
   refine Finset.measurable_prod _ fun i _ => ?_
-  exact hK.comp ((measurable_pi_apply (σ i)).prodMk (measurable_pi_apply i))
+  have h2 : Measurable fun z : Fin n → α => (z (σ i), z i) :=
+    (measurable_pi_apply _).prodMk (measurable_pi_apply _)
+  exact hK.comp h2
 
 namespace Dominated
 
