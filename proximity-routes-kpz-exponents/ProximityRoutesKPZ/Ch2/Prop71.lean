@@ -30,6 +30,8 @@ open scoped Nat ENNReal Topology
 namespace ProximityRoutesKPZ
 namespace P71
 
+open Ch2 (Rq IsRecord recordScales)
+
 variable {E : Set ℂ → ℂ → ℂ → Prop}
 
 /-! ### Routes as lists -/
