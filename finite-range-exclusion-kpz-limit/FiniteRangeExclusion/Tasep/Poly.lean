@@ -219,7 +219,8 @@ theorem PolyDeg.eq_zero (y : ℕ → ℤ) : ∀ (m : ℕ) (p : ℤ → ℝ), Pol
   | zero =>
     intro p hp h
     funext v
-    rw [eq_of_nabla_eq_zero (by simpa [PolyDeg] using hp) (y 0) v]
+    have h0 : nabla p = 0 := hp
+    rw [eq_of_nabla_eq_zero h0 (y 0) v]
     exact h 0 le_rfl
   | succ m ih =>
     intro p hp h

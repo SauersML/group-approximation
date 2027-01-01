@@ -137,7 +137,7 @@ theorem andreief (g f : Fin n → ℕ → ℝ) (C : ℕ → ℝ) (hC : ∀ z, 0 
         ∏ i, g (σ i) (x i) * f (τ i) (x i) := by
       intro σ τ
       refine Summable.of_norm ?_
-      simp only [norm_prod, Real.norm_eq_abs]
+      simp only [Real.norm_eq_abs, Finset.abs_prod]
       exact summable_pi_prod (fun i z => |g (σ i) z * f (τ i) z|) (fun _ _ => abs_nonneg _)
         fun i => hfg _ _
     have hexp : ∀ x, H x = ∑ σ : Perm (Fin n), ∑ τ : Perm (Fin n),

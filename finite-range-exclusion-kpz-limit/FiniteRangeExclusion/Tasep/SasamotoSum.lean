@@ -133,7 +133,7 @@ theorem det_mixMatrix_eq_tsum (n : ℕ) (f : Fin (n + 1) → ℕ → ℝ) (hf : 
       ∏ i : Fin n, cell w i (u i) * f (σ i.castSucc) (u i) := by
     intro σ
     refine Summable.of_norm ?_
-    simp only [norm_prod, Real.norm_eq_abs]
+    simp only [Real.norm_eq_abs, Finset.abs_prod]
     exact summable_pi_prod (fun i z => |cell w i z * f (σ i.castSucc) z|)
       (fun _ _ => abs_nonneg _) fun i => summable_cell_mul w i (hf _)
   have hrot : ∀ u : Fin n → ℕ,
