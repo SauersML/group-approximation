@@ -2261,10 +2261,12 @@ theorem exists_qdev_lower (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwork
   simp only [e, e']
   exact this
 
-/-- **Corollary 7.2**: there are many record scales. -/
+/-- **Corollary 7.2**: there are many record scales. The limit `q(n) / n → 0` fixes `μ`: it is
+the same constant as in Proposition 7.1. -/
 theorem exists_many_records (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) :
     ∃ μ : ℝ, 1 < μ ∧ ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
       (ω : Ω → Set ℂ), IsPoissonProcess P ω →
+        Tendsto (fun n : ℕ => Ch2.qdev E μ P ω n / n) atTop (𝓝 0) ∧
         ∃ c : ℝ, 0 < c ∧ ∀ᶠ h : ℝ in atTop,
           c * log h ≤ (Ch2.recordScales (fun n : ℕ => Ch2.qdev E μ P ω n) (1 / 100)
               ⌈100 * logb 2 h⌉₊ ⌊4000 * logb 2 h⌋₊).card ∧
@@ -2272,8 +2274,44 @@ theorem exists_many_records (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwo
             h ^ 4 ≤ Rq (fun n : ℕ => Ch2.qdev E μ P ω n) (1 / 100) L := by
   obtain ⟨μ, hμ, h⟩ := exists_qdev_lower.{u} E hE
   refine ⟨μ, hμ, fun Ω _ P _ ω hω => ?_⟩
-  obtain ⟨-, ⟨C, hC, hup⟩, c, hc, hlow⟩ := h Ω P ω hω
-  exact Ch2.many_records hc hC hlow hup
+  obtain ⟨h0, ⟨C, hC, hup⟩, c, hc, hlow⟩ := h Ω P ω hω
+  exact ⟨h0, Ch2.many_records hc hC hlow hup⟩
+
+/-- The lower half of the growth of `R`: it holds for every sequence `q`. -/
+lemma rpow_le_Rq_div (q : ℕ → ℝ) {α s t : ℝ} (hs : 0 < s) (hst : s ≤ t) :
+    (t / s) ^ α ≤ Rq q α t / Rq q α s := by
+  have ht : 0 < t := hs.trans_le hst
+  have hsa : 0 < s ^ α := Real.rpow_pos_of_pos hs α
+  rw [le_div_iff₀ (Ch2.Rq_pos hs), Real.div_rpow ht.le hs.le]
+  unfold Ch2.Rq
+  rw [← mul_assoc, div_mul_cancel₀ _ hsa.ne']
+  exact mul_le_mul_of_nonneg_left (Ch2.Mq_mono hst) (Real.rpow_nonneg ht.le α)
+
+/-- **Proposition 3(c) of the paper** (Propositions 3.3 and 7.1 and Corollary 7.2 of chapter 2),
+with `α = 1 / 100`, all for one `μ`. -/
+theorem exists_record_facts (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule E) :
+    ∃ μ : ℝ, 1 < μ ∧ ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (ω : Ω → Set ℂ), IsPoissonProcess P ω →
+        let q : ℕ → ℝ := fun n => Ch2.qdev E μ P ω n
+        Tendsto (fun n : ℕ => q n / n) atTop (𝓝 0) ∧
+        (∃ C : ℝ, 0 < C ∧ ∀ s t : ℝ, 1 ≤ s → s ≤ t →
+          (t / s) ^ (1 / 100 : ℝ) ≤ Rq q (1 / 100) t / Rq q (1 / 100) s ∧
+          Rq q (1 / 100) t / Rq q (1 / 100) s ≤ C * (t / s) ^ (7 / 10 : ℝ)) ∧
+        (∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, c * (n : ℝ) ^ (1 / 20 : ℝ) ≤ q n) ∧
+        ∃ c : ℝ, 0 < c ∧ ∀ᶠ h : ℝ in atTop,
+          c * log h ≤ (Ch2.recordScales q (1 / 100)
+              ⌈100 * logb 2 h⌉₊ ⌊4000 * logb 2 h⌋₊).card ∧
+          ∀ L : ℕ, Ch2.IsRecord q (1 / 100) L → h ^ 100 ≤ (L : ℝ) →
+            h ^ 4 ≤ Rq q (1 / 100) L := by
+  obtain ⟨μ, hμ, h⟩ := exists_qdev_lower.{u} E hE
+  refine ⟨μ, hμ, fun Ω _ P _ ω hω => ?_⟩
+  obtain ⟨h0, ⟨C, hC, hup⟩, c, hc, hlow⟩ := h Ω P ω hω
+  intro q
+  refine ⟨h0, ⟨C, hC, fun s t hs hst => ?_⟩, ⟨c, hc, hlow⟩, Ch2.many_records hc hC hlow hup⟩
+  have hs0 : 0 < s := one_pos.trans_le hs
+  refine ⟨rpow_le_Rq_div q hs0 hst, ?_⟩
+  rw [div_le_iff₀ (Ch2.Rq_pos hs0)]
+  exact hup s t hs hst
 
 end P71
 end ProximityRoutesKPZ

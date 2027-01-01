@@ -251,6 +251,12 @@ centred "highway" indicators redrawn in a thin corridor.
 * `Prop71.lean`: `P71.exists_qdev_lower` (**Proposition 7.1**: `c n^(1/20) <= q(n)`, with the same
   `mu` as `q(n)/n -> 0` and the ratio bound), `P71.exists_many_records` (**Corollary 7.2**).
 
+CI run 53202917655 (commit 6e04bb3a08) is the first green run of the whole package with these
+files, including the axiom check of every module. Then added to `Ch2/Prop71.lean`:
+`P71.exists_record_facts`, Proposition 3(c) of the paper (`proximity-routes.tex`) for one `mu`:
+`(t/s)^(1/100) <= R(t)/R(s) <= C (t/s)^(7/10)`, `c n^(1/20) <= q(n)`, and the records of
+Corollary 7.2. `exists_many_records` now also gives `q(n)/n -> 0`, which fixes its `mu`.
+
 ### Added points (`AddedPoints.lean`, compiles, same CI runs)
 
 `Added.exists_added_bound`: adding the points `0` and `r` changes the length of a shortest route by
