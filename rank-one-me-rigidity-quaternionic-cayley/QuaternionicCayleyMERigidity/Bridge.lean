@@ -185,32 +185,43 @@ theorem isometry_of_mem_cayley {T : Equiv.Perm cayleyBall} (hT : T ∈ cayleyIso
   rw [cayleyDist_eq, cayleyDist_eq, ballEquiv.apply_symm_apply, ballEquiv.apply_symm_apply] at h1
   exact h1
 
-theorem symm_mem_cayley (S : CayleyIsom) :
-    (ballEquiv.trans (S.toEquiv.trans ballEquiv.symm) : Equiv.Perm cayleyBall) ∈
-      cayleyIsomGroup := by
-  have h : ∀ x y : cayleyBall, cayleyDist (ballEquiv.symm (S (ballEquiv x))).1
-      (ballEquiv.symm (S (ballEquiv y))).1 = cayleyDist x.1 y.1 := fun x y => by
-    rw [cayleyDist_eq, cayleyDist_eq, ballEquiv.apply_symm_apply, ballEquiv.apply_symm_apply,
-      S.dist_eq]
-  exact h
+theorem mem_cayleyIsomGroup {T : Equiv.Perm cayleyBall} : T ∈ cayleyIsomGroup ↔
+    ∀ x y : cayleyBall, cayleyDist (T x).1 (T y).1 = cayleyDist x.1 y.1 := Iff.rfl
+
+/-- The map of the ball that belongs to an isometry of the chart. -/
+noncomputable def ballPerm (S : CayleyIsom) : Equiv.Perm cayleyBall :=
+  ballEquiv.trans (S.toEquiv.trans ballEquiv.symm)
+
+theorem ballPerm_apply (S : CayleyIsom) (x : cayleyBall) :
+    ballPerm S x = ballEquiv.symm (S (ballEquiv x)) := rfl
+
+theorem ballPerm_mem (S : CayleyIsom) : ballPerm S ∈ cayleyIsomGroup := by
+  refine mem_cayleyIsomGroup.2 fun x y => ?_
+  rw [cayleyDist_eq, cayleyDist_eq, ballPerm_apply, ballPerm_apply, ballEquiv.apply_symm_apply,
+    ballEquiv.apply_symm_apply, S.dist_eq]
+
+/-- The isometry of the chart that belongs to an isometry of the ball. -/
+noncomputable def chartIsom (T : cayleyIsomGroup) : CayleyIsom :=
+  ⟨ballEquiv.symm.trans (T.1.trans ballEquiv), isometry_of_mem_cayley T.2⟩
+
+theorem chartIsom_apply (T : cayleyIsomGroup) (p : cayleyModel.Point) :
+    chartIsom T p = ballEquiv (T.1 (ballEquiv.symm p)) := rfl
 
 /-- The group of the isometries of the ball is the isometry group of the plane of the library. -/
 noncomputable def cayleyEquiv : cayleyIsomGroup ≃* CayleyIsom where
-  toFun T := ⟨ballEquiv.symm.trans (T.1.trans ballEquiv), isometry_of_mem_cayley T.2⟩
-  invFun S := ⟨ballEquiv.trans (S.toEquiv.trans ballEquiv.symm), symm_mem_cayley S⟩
+  toFun := chartIsom
+  invFun S := ⟨ballPerm S, ballPerm_mem S⟩
   left_inv T := by
     refine Subtype.ext (Equiv.ext fun x => ?_)
-    change ballEquiv.symm (ballEquiv (T.1 (ballEquiv.symm (ballEquiv x)))) = T.1 x
-    rw [ballEquiv.symm_apply_apply, ballEquiv.symm_apply_apply]
+    rw [ballPerm_apply, chartIsom_apply, ballEquiv.symm_apply_apply, ballEquiv.symm_apply_apply]
   right_inv S := by
     refine IsometryEquiv.ext fun p => ?_
-    change ballEquiv (ballEquiv.symm (S (ballEquiv (ballEquiv.symm p)))) = S p
-    rw [ballEquiv.apply_symm_apply, ballEquiv.apply_symm_apply]
+    rw [chartIsom_apply, ballPerm_apply, ballEquiv.apply_symm_apply, ballEquiv.apply_symm_apply]
   map_mul' S T := by
     refine IsometryEquiv.ext fun p => ?_
-    change ballEquiv (S.1 (T.1 (ballEquiv.symm p))) =
-      ballEquiv (S.1 (ballEquiv.symm (ballEquiv (T.1 (ballEquiv.symm p)))))
-    rw [ballEquiv.symm_apply_apply]
+    change chartIsom (S * T) p = chartIsom S (chartIsom T p)
+    rw [chartIsom_apply, chartIsom_apply, chartIsom_apply, ballEquiv.symm_apply_apply]
+    rfl
 
 theorem continuous_cayleyEquiv : Continuous cayleyEquiv := by
   refine Lib.Taut.IsomGroup.continuous_iff.2 fun p => ?_
