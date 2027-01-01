@@ -175,4 +175,48 @@ theorem near_rest (g : OneGroup a) (n₀ : rest a ∈ insert (rest a) (family a)
     (fun c hc ne ↦ diam c ((mem_insert.1 hc).resolve_left ne)) hM c (mem_insert_of_mem hc) u hu
   exact ⟨u₀, n0, g0.trans (Nat.mul_le_mul_right _ card)⟩
 
+/-- The loaded cells of a standard wall are close to each other. -/
+theorem gap_le_of_standard {c : Cell 2 → Col} (h : IsStandard c) (fin : (bad c).Finite)
+    {u u' : Cell 2} (hu : Groups.plaqs c u ≠ 0) (hu' : Groups.plaqs c u' ≠ 0) :
+    Groups.gap u u' ≤ (bad c).ncard + 2 := by
+  have loaded : ∀ v, Groups.plaqs c v ≠ 0 →
+      ∃ p ∈ bad c, ∀ i, |v i - Walls.base p i| ≤ 1 := by
+    intro v hv
+    obtain ⟨q, -, hb, hn⟩ := Set.nonempty_of_ncard_ne_zero hv
+    obtain ⟨z, ⟨p, hp, hz⟩, hzv⟩ := hn
+    rw [Set.mem_singleton_iff.1 hp] at hz
+    refine ⟨q.under, hb, fun i ↦ ?_⟩
+    have a1 := Walls.base_le hz i
+    have a2 : v i ≤ z i ∧ z i ≤ v i + 1 := hzv i
+    rw [abs_le]
+    omega
+  obtain ⟨p, hp, cp⟩ := loaded u hu
+  obtain ⟨p', hp', cp'⟩ := loaded u' hu'
+  obtain ⟨p₀, -, hw⟩ := h.wall
+  have from₀ : ∀ q ∈ bad c, Relation.ReflTransGen (Walls.Linked (bad c)) p₀ q := by
+    intro q hq
+    have : q ∈ {y | Relation.ReflTransGen (Walls.Linked (bad c)) p₀ y} := hw ▸ hq
+    exact this
+  have symm : ∀ x y : Piece 2, Walls.Linked (bad c) x y → Walls.Linked (bad c) y x := by
+    rintro x y ⟨hx, hy, v, vx, vy⟩
+    exact ⟨hy, hx, v, vy, vx⟩
+  have path : Relation.ReflTransGen (Walls.Linked (bad c)) p p' := by
+    refine Relation.ReflTransGen.trans ?_ (from₀ p' hp')
+    have a := from₀ p hp
+    clear hp cp
+    induction a with
+    | refl => exact .refl
+    | tail _ l ih => exact .head (symm _ _ l) ih
+  have path' : Relation.ReflTransGen
+      (fun x y ↦ Walls.Linked (bad c) x y ∧ y ∈ fin.toFinset) p p' :=
+    Relation.ReflTransGen.mono (fun x y l ↦ ⟨l, fin.mem_toFinset.2 l.2.1⟩) _ _ path
+  refine Groups.gap_le_iff.2 fun i ↦ ?_
+  have d := abs_sub_lt_card fin.toFinset (Walls.Linked (bad c)) (fun q ↦ Walls.base q i)
+    (fun _ _ l ↦ abs_base_sub_le l i) (fin.mem_toFinset.2 hp) path'
+  rw [← Set.ncard_eq_toFinset_card _ fin] at d
+  have a1 := abs_le.1 (cp i)
+  have a2 := abs_le.1 (cp' i)
+  have := abs_cases (Walls.base p i - Walls.base p' i)
+  omega
+
 end ColdIsing.Stepped
