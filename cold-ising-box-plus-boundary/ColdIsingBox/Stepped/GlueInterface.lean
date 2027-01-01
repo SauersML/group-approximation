@@ -25,7 +25,6 @@ namespace ColdIsing.Stepped
 open Walls Walls.Compose Finset
 
 variable {s j : ℤ} {a d e f : Cell 2 → Col} {σ τ : ℤ → ℤ} {b : Cell 2 → Col} {r N₀ : ℕ}
-  {g : Cell 2 → ℤ}
 
 /-- The plaquettes of `a` are joined by a common edge. -/
 def PAdj (a : Cell 2 → Col) (p q : Plaq 2) : Prop := p ∈ surface a ∧ q ∈ surface a ∧ Adjacent p q
@@ -48,19 +47,6 @@ theorem padj_back {p q : Plaq 2} (h : Relation.ReflTransGen (PAdj a) p q) :
 
 /-- The time of a plaquette. -/
 def qtime (s : ℤ) (p : Plaq 2) : ℤ := ptime s p.under
-
-theorem mem_surface_congr {p : Plaq 2} (h : ∀ x ∈ cellsOf p.under, a x = d x) :
-    p ∈ surface a ↔ p ∈ surface d := by
-  cases p with
-  | hor x z =>
-    have ex := h x (mem_singleton_self x)
-    change a x (z - 1) ≠ a x z ↔ d x (z - 1) ≠ d x z
-    rw [ex]
-  | ver x i z =>
-    have ex := h x (mem_insert_self _ _)
-    have ey := h _ (mem_insert_of_mem (mem_singleton_self (x + dir i)))
-    change a x z ≠ a (x + dir i) z ↔ d x z ≠ d (x + dir i) z
-    rw [ex, ey]
 
 /-- Adjacent plaquettes are close in time. -/
 theorem qtime_close {p q : Plaq 2} (h : Adjacent p q) : qtime s q ≤ qtime s p + 3 := by
@@ -412,7 +398,7 @@ theorem isInterface_glue_flat (hf : Flat01 s j f) (hd : IsInterface d) (he : IsI
 
 namespace Joint
 
-variable (h : Joint g r N₀ s j σ τ a b)
+variable (h : Joint r N₀ s j σ τ a b)
 include h
 
 /-- Near the junction a field is its base. -/
@@ -424,8 +410,8 @@ theorem rest_left_self {x : Cell 2} (l : j - r + 1 ≤ tm s x) (u : tm s x ≤ j
     (sum_filter_add_sum_filter_not _ _ _).symm
   rw [split, sum_eq_zero fun w hw ↦ (h.left_data hw).2.2 x l, zero_add, sum_eq_zero, sub_zero]
   intro w hw
-  obtain ⟨w1, fin, side⟩ := h.mem_rwalls_data h.config_left h.left h.clear_left hw
-  exact part_zero_right h.config_left w1 fin side u
+  obtain ⟨w1, fin, side⟩ := h.mem_rwalls_data h.few_left h.left h.clear_left hw
+  exact part_zero_right w1 fin side u
 
 theorem rest_right_self {x : Cell 2} (l : j - r + 1 ≤ tm s x) (u : tm s x ≤ j + r - 1) :
     rest b x = b x := by
@@ -435,19 +421,16 @@ theorem rest_right_self {x : Cell 2} (l : j - r + 1 ≤ tm s x) (u : tm s x ≤ 
     (sum_filter_add_sum_filter_not _ _ _).symm
   rw [split, sum_eq_zero fun w hw ↦ (h.right_data hw).2.2 x u, add_zero, sum_eq_zero, sub_zero]
   intro w hw
-  obtain ⟨w1, fin, side⟩ := h.mem_lwalls_data h.config_right h.right h.clear_right hw
-  exact part_zero_left h.config_right w1 fin side l
+  obtain ⟨w1, fin, side⟩ := h.mem_lwalls_data h.few_right h.right h.clear_right hw
+  exact part_zero_left w1 fin side l
 
 /-- **The glued field of two interfaces is an interface.** -/
 theorem isInterface (ia : IsInterface a) (ib : IsInterface b) : IsInterface (glue s j a b) := by
   have P : Facts 2 := facts_of_two_le le_rfl
   have room := h.room
-  have iff : ∀ c : Cell 2 → Col, IsConfig g c →
-      (IsInterface c ↔ IsInterface (rest c) ∧ ∀ w ∈ family c, IsInterface w) :=
-    fun c hc ↦ isInterface_iff le_rfl P hc (h.tame c hc)
-  have ra := (iff a h.config_left).1 ia
-  have rb := (iff b h.config_right).1 ib
-  refine (iff _ h.config).2 ⟨?_, fun w hw ↦ ?_⟩
+  have ra := (isInterface_iff le_rfl P h.config_left h.few_left).1 ia
+  have rb := (isInterface_iff le_rfl P h.config_right h.few_right).1 ib
+  refine (isInterface_iff le_rfl P h.config h.few).2 ⟨?_, fun w hw ↦ ?_⟩
   swap
   · rw [h.family_glue, mem_union, mem_image, mem_image] at hw
     rcases hw with ⟨v, hv, rfl⟩ | ⟨v, hv, rfl⟩

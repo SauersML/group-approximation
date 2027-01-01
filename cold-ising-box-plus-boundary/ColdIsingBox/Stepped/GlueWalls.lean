@@ -25,7 +25,7 @@ namespace ColdIsing.Stepped
 
 open Walls Walls.Compose Finset
 
-variable {s j : ℤ} {σ τ : ℤ → ℤ} {a b c : Cell 2 → Col} {r N₀ : ℕ} {g : Cell 2 → ℤ}
+variable {s j : ℤ} {σ τ : ℤ → ℤ} {a b c : Cell 2 → Col} {r N₀ : ℕ}
   {D : Finset (Finset (Cell 2))} {w : Set (Piece 2)}
 
 /-- A time without excess has one bad piece. -/
@@ -43,31 +43,27 @@ theorem eq_of_texc (h : NearPath s σ a) {t : ℤ} (hz : texc s a t = 0) {p q : 
   have := one_le_pexc h hq
   omega
 
-/-- The base of a configuration near a path is near a path. -/
-theorem nearPath_rest (hg : Tame g) (ha : IsConfig g a) (h : NearPath s σ a) :
-    NearPath s σ (rest a) := by
+/-- The base of a field near a path is near a path. -/
+theorem nearPath_rest (fw : FewWalls a) (h : NearPath s σ a) : NearPath s σ (rest a) := by
   have P : Facts 2 := facts_of_two_le le_rfl
-  have hr := P.config_rest ha (hg a ha)
-  refine ⟨hr.column, ((ha.finite.union hr.finite).union h.finite).subset fun x hx ↦ ?_⟩
-  by_contra c
-  rw [Set.mem_union, Set.mem_union, not_or, not_or] at c
-  obtain ⟨⟨c1, c2⟩, c3⟩ := c
-  exact hx ((not_not.1 c2).trans ((not_not.1 c1).symm.trans (not_not.1 c3)))
+  have ha : IsConfig (diagH s σ) a := ⟨h.column, h.finite⟩
+  have hr := P.config_rest ha fw
+  exact ⟨hr.column, hr.finite⟩
 
 /-- **A straight time belongs to infinite walls.** -/
-theorem infinite_of_straight (hg : Tame g) (ha : IsConfig g a) (h : NearPath s σ a)
-    (hw : IsWall (bad a) w) {p : Piece 2} (hp : p ∈ w) (hz : texc s a (ptime s p) = 0) :
-    w.Infinite := by
+theorem infinite_of_straight (fw : FewWalls a) (h : NearPath s σ a) (hw : IsWall (bad a) w)
+    {p : Piece 2} (hp : p ∈ w) (hz : texc s a (ptime s p) = 0) : w.Infinite := by
   have P : Facts 2 := facts_of_two_le le_rfl
-  obtain ⟨x, i, hq, tq⟩ := exists_face (nearPath_rest hg ha h) (ptime s p)
+  have ha : IsConfig (diagH s σ) a := ⟨h.column, h.finite⟩
+  obtain ⟨x, i, hq, tq⟩ := exists_face (nearPath_rest fw h) (ptime s p)
   obtain ⟨w', hw', hq'⟩ := P.exists_wall hq
-  obtain ⟨hw'', inf⟩ := (P.wall_rest ha (hg a ha)).1 hw'
+  obtain ⟨hw'', inf⟩ := (P.wall_rest ha fw).1 hw'
   have e : p = .face x i := eq_of_texc h hz (P.subset hw hp) (P.subset hw'' hq') rfl tq
   rw [Decompose.eq_class hw hp, e, ← Decompose.eq_class hw'' hq']
   exact inf
 
 /-- **A finite wall is on one side of a clear time.** -/
-theorem wall_side (hg : Tame g) (ha : IsConfig g a) (h : NearPath s σ a) (room : 3 ≤ r)
+theorem wall_side (fw : FewWalls a) (h : NearPath s σ a) (room : 3 ≤ r)
     (hc : Clear r N₀ s a D j) (hw : IsWall (bad a) w) (fin : w.Finite) :
     (∀ p ∈ w, ptime s p < j - r) ∨ (∀ p ∈ w, j + r ≤ ptime s p) := by
   have P : Facts 2 := facts_of_two_le le_rfl
@@ -75,7 +71,7 @@ theorem wall_side (hg : Tame g) (ha : IsConfig g a) (h : NearPath s σ a) (room 
     intro p hp
     by_contra c
     rw [not_or] at c
-    exact infinite_of_straight hg ha h hw hp (hc.straight _ (by omega) (by omega)) fin
+    exact infinite_of_straight fw h hw hp (hc.straight _ (by omega) (by omega)) fin
   obtain ⟨p₀, hp₀, e⟩ := hw
   have mem : p₀ ∈ w := by
     rw [e]
@@ -204,7 +200,7 @@ theorem single_agree (part_eq : part w c = part w a) (e : ∀ x ∈ Walls.near w
   rw [l, part_eq]
 
 /-- What a wall before `j` contributes does not reach the times after `j - r`. -/
-theorem part_zero_left (ha : IsConfig g a) (hw : IsWall (bad a) w) (fin : w.Finite)
+theorem part_zero_left (hw : IsWall (bad a) w) (fin : w.Finite)
     (side : ∀ p ∈ w, ptime s p < j - r) {x : Cell 2} (hx : j - r + 1 ≤ tm s x) :
     part w a x = 0 := by
   have P : Facts 2 := facts_of_two_le le_rfl
@@ -241,7 +237,7 @@ theorem part_zero_left (ha : IsConfig g a) (hw : IsWall (bad a) w) (fin : w.Fini
   exact not_not.1 hn
 
 /-- What a wall after `j` contributes does not reach the times before `j + r`. -/
-theorem part_zero_right (ha : IsConfig g a) (hw : IsWall (bad a) w) (fin : w.Finite)
+theorem part_zero_right (hw : IsWall (bad a) w) (fin : w.Finite)
     (side : ∀ p ∈ w, j + r ≤ ptime s p) {x : Cell 2} (hx : tm s x ≤ j + r - 1) :
     part w a x = 0 := by
   have P : Facts 2 := facts_of_two_le le_rfl
@@ -279,12 +275,12 @@ theorem part_zero_right (ha : IsConfig g a) (hw : IsWall (bad a) w) (fin : w.Fin
 
 /-! ## The finite walls and the base of the glued field -/
 
-/-- A junction of two configurations with the ground state `g`. -/
-structure Joint (g : Cell 2 → ℤ) (r N₀ : ℕ) (s j : ℤ) (σ τ : ℤ → ℤ) (a b : Cell 2 → Col) : Prop
+/-- A junction of two fields with finitely many finite walls. -/
+structure Joint (r N₀ : ℕ) (s j : ℤ) (σ τ : ℤ → ℤ) (a b : Cell 2 → Col) : Prop
     extends Junction r N₀ s j σ τ a b where
-  tame : Tame g
-  config_left : IsConfig g a
-  config_right : IsConfig g b
+  few_left : FewWalls a
+  few_right : FewWalls b
+  few : FewWalls (glue s j a b)
 
 /-- The finite walls of `a` before `j`. -/
 noncomputable def lwalls (s j : ℤ) (a : Cell 2 → Col) : Finset (Set (Piece 2)) :=
@@ -296,26 +292,23 @@ noncomputable def rwalls (s j : ℤ) (a : Cell 2 → Col) : Finset (Set (Piece 2
 
 namespace Joint
 
-variable (h : Joint g r N₀ s j σ τ a b)
+variable (h : Joint r N₀ s j σ τ a b)
 include h
 
-theorem config : IsConfig g (glue s j a b) := by
-  constructor
-  · exact h.toJunction.near.column
-  · refine (h.config_left.finite.union h.config_right.finite).subset fun x hx ↦ ?_
-    change glue s j a b x ≠ _ at hx
-    unfold glue at hx
-    split_ifs at hx
-    · exact Or.inl hx
-    · exact Or.inr hx
+theorem config : IsConfig (diagH s fun t ↦ if t < j then σ t else τ t) (glue s j a b) :=
+  ⟨h.toJunction.near.column, h.toJunction.near.finite⟩
 
-theorem mem_lwalls_data {c : Cell 2 → Col} {σ : ℤ → ℤ} (hc : IsConfig g c) (hn : NearPath s σ c)
+theorem config_left : IsConfig (diagH s σ) a := ⟨h.left.column, h.left.finite⟩
+
+theorem config_right : IsConfig (diagH s τ) b := ⟨h.right.column, h.right.finite⟩
+
+theorem mem_lwalls_data {c : Cell 2 → Col} {σ : ℤ → ℤ} (fw : FewWalls c) (hn : NearPath s σ c)
     (cl : Clear r N₀ s c ∅ j) {w : Set (Piece 2)} (hw : w ∈ lwalls s j c) :
     IsWall (bad c) w ∧ w.Finite ∧ ∀ p ∈ w, ptime s p < j - r := by
   have P : Facts 2 := facts_of_two_le le_rfl
-  rw [lwalls, mem_filter, P.mem_finWalls (h.tame c hc)] at hw
+  rw [lwalls, mem_filter, P.mem_finWalls fw] at hw
   obtain ⟨⟨hw, fin⟩, lt⟩ := hw
-  refine ⟨hw, fin, (wall_side h.tame hc hn (r := r) (by have := h.room; omega) cl hw
+  refine ⟨hw, fin, (wall_side fw hn (r := r) (by have := h.room; omega) cl hw
     fin).resolve_right fun out ↦ ?_⟩
   obtain ⟨p, hp⟩ := P.nonempty hw
   have := lt p hp
@@ -323,13 +316,13 @@ theorem mem_lwalls_data {c : Cell 2 → Col} {σ : ℤ → ℤ} (hc : IsConfig g
   have := h.room
   omega
 
-theorem mem_rwalls_data {c : Cell 2 → Col} {σ : ℤ → ℤ} (hc : IsConfig g c)
-    (hn : NearPath s σ c) (cl : Clear r N₀ s c ∅ j) {w : Set (Piece 2)} (hw : w ∈ rwalls s j c) :
+theorem mem_rwalls_data {c : Cell 2 → Col} {σ : ℤ → ℤ} (fw : FewWalls c) (hn : NearPath s σ c)
+    (cl : Clear r N₀ s c ∅ j) {w : Set (Piece 2)} (hw : w ∈ rwalls s j c) :
     IsWall (bad c) w ∧ w.Finite ∧ ∀ p ∈ w, j + r ≤ ptime s p := by
   have P : Facts 2 := facts_of_two_le le_rfl
-  rw [rwalls, mem_filter, P.mem_finWalls (h.tame c hc)] at hw
+  rw [rwalls, mem_filter, P.mem_finWalls fw] at hw
   obtain ⟨⟨hw, fin⟩, lt⟩ := hw
-  refine ⟨hw, fin, (wall_side h.tame hc hn (r := r) (by have := h.room; omega) cl hw
+  refine ⟨hw, fin, (wall_side fw hn (r := r) (by have := h.room; omega) cl hw
     fin).resolve_left fun out ↦ ?_⟩
   refine lt fun p hp ↦ ?_
   have := out p hp
@@ -341,15 +334,15 @@ theorem lwalls_glue : lwalls s j (glue s j a b) = lwalls s j a := by
   ext w
   constructor
   · intro hw
-    obtain ⟨w1, fin, side⟩ := h.mem_lwalls_data h.config h.toJunction.near
+    obtain ⟨w1, fin, side⟩ := h.mem_lwalls_data h.few h.toJunction.near
       h.toJunction.clear_junction hw
     have := wall_left (c := a) (r := r) (by omega) (fun x hx ↦ (h.toJunction.glue_left hx).symm) w1 side
-    rw [lwalls, mem_filter, P.mem_finWalls (h.tame a h.config_left)]
+    rw [lwalls, mem_filter, P.mem_finWalls h.few_left]
     exact ⟨⟨this, fin⟩, fun p hp ↦ by have := side p hp; omega⟩
   · intro hw
-    obtain ⟨w1, fin, side⟩ := h.mem_lwalls_data h.config_left h.left h.clear_left hw
+    obtain ⟨w1, fin, side⟩ := h.mem_lwalls_data h.few_left h.left h.clear_left hw
     have := wall_left (c := glue s j a b) (r := r) (by omega) (fun x hx ↦ h.toJunction.glue_left hx) w1 side
-    rw [lwalls, mem_filter, P.mem_finWalls (h.tame _ h.config)]
+    rw [lwalls, mem_filter, P.mem_finWalls h.few]
     exact ⟨⟨this, fin⟩, fun p hp ↦ by have := side p hp; omega⟩
 
 theorem rwalls_glue : rwalls s j (glue s j a b) = rwalls s j b := by
@@ -364,30 +357,30 @@ theorem rwalls_glue : rwalls s j (glue s j a b) = rwalls s j b := by
   ext w
   constructor
   · intro hw
-    obtain ⟨w1, fin, side⟩ := h.mem_rwalls_data h.config h.toJunction.near
+    obtain ⟨w1, fin, side⟩ := h.mem_rwalls_data h.few h.toJunction.near
       h.toJunction.clear_junction hw
     have := wall_right (c := b) (r := r) (by omega) (fun x hx ↦ (h.toJunction.glue_right hx).symm) w1 side
-    rw [rwalls, mem_filter, P.mem_finWalls (h.tame b h.config_right)]
+    rw [rwalls, mem_filter, P.mem_finWalls h.few_right]
     exact ⟨⟨this, fin⟩, ne w (P.nonempty w1) side⟩
   · intro hw
-    obtain ⟨w1, fin, side⟩ := h.mem_rwalls_data h.config_right h.right h.clear_right hw
+    obtain ⟨w1, fin, side⟩ := h.mem_rwalls_data h.few_right h.right h.clear_right hw
     have := wall_right (c := glue s j a b) (r := r) (by omega) (fun x hx ↦ h.toJunction.glue_right hx) w1
       side
-    rw [rwalls, mem_filter, P.mem_finWalls (h.tame _ h.config)]
+    rw [rwalls, mem_filter, P.mem_finWalls h.few]
     exact ⟨⟨this, fin⟩, ne w (P.nonempty w1) side⟩
 
 /-- A wall of `a` before `j` is a wall of the glued field in every respect. -/
 theorem left_data {w : Set (Piece 2)} (hw : w ∈ lwalls s j a) :
     part w (glue s j a b) = part w a ∧ single (glue s j a b) w = single a w ∧
       ∀ x, j - r + 1 ≤ tm s x → part w a x = 0 := by
-  obtain ⟨w1, fin, side⟩ := h.mem_lwalls_data h.config_left h.left h.clear_left hw
+  obtain ⟨w1, fin, side⟩ := h.mem_lwalls_data h.few_left h.left h.clear_left hw
   have room := h.room
   have pe : part w (glue s j a b) = part w a := by
     unfold part
     rw [cut_agree (p := fun t ↦ t < j - r) side fun q hq ↦
       cells_agree_left (fun x hx ↦ h.toJunction.glue_left hx) (by omega)]
   refine ⟨pe, single_agree pe fun x hx ↦ ?_, fun x hx ↦
-    part_zero_left h.config_left w1 fin side hx⟩
+    part_zero_left w1 fin side hx⟩
   obtain ⟨p, hp, t1, t2⟩ := tm_of_near (s := s) hx
   have := side p hp
   exact h.toJunction.glue_left (by omega)
@@ -395,14 +388,14 @@ theorem left_data {w : Set (Piece 2)} (hw : w ∈ lwalls s j a) :
 theorem right_data {w : Set (Piece 2)} (hw : w ∈ rwalls s j b) :
     part w (glue s j a b) = part w b ∧ single (glue s j a b) w = single b w ∧
       ∀ x, tm s x ≤ j + r - 1 → part w b x = 0 := by
-  obtain ⟨w1, fin, side⟩ := h.mem_rwalls_data h.config_right h.right h.clear_right hw
+  obtain ⟨w1, fin, side⟩ := h.mem_rwalls_data h.few_right h.right h.clear_right hw
   have room := h.room
   have pe : part w (glue s j a b) = part w b := by
     unfold part
     rw [cut_agree (p := fun t ↦ j + r ≤ t) side fun q hq ↦
       cells_agree_right (fun x hx ↦ h.toJunction.glue_right hx) (by omega)]
   refine ⟨pe, single_agree pe fun x hx ↦ ?_, fun x hx ↦
-    part_zero_right h.config_right w1 fin side hx⟩
+    part_zero_right w1 fin side hx⟩
   obtain ⟨p, hp, t1, t2⟩ := tm_of_near (s := s) hx
   have := side p hp
   exact h.toJunction.glue_right (by omega)
@@ -445,8 +438,8 @@ theorem rest_glue : rest (glue s j a b) = glue s j (rest a) (rest b) := by
       sum_eq_zero fun w hw ↦ (h.right_data hw).2.2 x (by omega)
     have z2 : ∑ w ∈ rwalls s j a, part w a x = 0 := by
       refine sum_eq_zero fun w hw ↦ ?_
-      obtain ⟨w1, fin, side⟩ := h.mem_rwalls_data h.config_left h.left h.clear_left hw
-      exact part_zero_right h.config_left w1 fin side (by omega)
+      obtain ⟨w1, fin, side⟩ := h.mem_rwalls_data h.few_left h.left h.clear_left hw
+      exact part_zero_right w1 fin side (by omega)
     have e1 : glue s j a b x = a x := if_pos hx
     have e2 : glue s j (rest a) (rest b) x = rest a x := if_pos hx
     rw [e1, e2, z1, add_zero]
@@ -456,8 +449,8 @@ theorem rest_glue : rest (glue s j a b) = glue s j (rest a) (rest b) := by
       sum_eq_zero fun w hw ↦ (h.left_data hw).2.2 x (by omega)
     have z2 : ∑ w ∈ lwalls s j b, part w b x = 0 := by
       refine sum_eq_zero fun w hw ↦ ?_
-      obtain ⟨w1, fin, side⟩ := h.mem_lwalls_data h.config_right h.right h.clear_right hw
-      exact part_zero_left h.config_right w1 fin side (by omega)
+      obtain ⟨w1, fin, side⟩ := h.mem_lwalls_data h.few_right h.right h.clear_right hw
+      exact part_zero_left w1 fin side (by omega)
     have e1 : glue s j a b x = b x := if_neg hx
     have e2 : glue s j (rest a) (rest b) x = rest b x := if_neg hx
     rw [e1, e2, z1, zero_add]

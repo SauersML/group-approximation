@@ -25,10 +25,23 @@ namespace ColdIsing.Stepped
 
 open Walls Walls.Compose Finset
 
-variable {s j : ℤ} {σ τ : ℤ → ℤ} {a b c : Cell 2 → Col} {r N₀ : ℕ} {g : Cell 2 → ℤ}
+variable {s j : ℤ} {σ τ : ℤ → ℤ} {a b c : Cell 2 → Col} {r N₀ : ℕ}
   {D : Finset (Finset (Cell 2))} {F : Finset (Cell 2 → Col)} {b₀ : Cell 2 → Col}
 
 /-! ## The load of the walls is the load of the field -/
+
+theorem mem_surface_congr {p : Plaq 2} (h : ∀ x ∈ cellsOf p.under, c x = a x) :
+    p ∈ surface c ↔ p ∈ surface a := by
+  cases p with
+  | hor x z =>
+    have ex := h x (mem_singleton_self x)
+    change c x (z - 1) ≠ c x z ↔ a x (z - 1) ≠ a x z
+    rw [ex]
+  | ver x i z =>
+    have ex := h x (mem_insert_self _ _)
+    have ey := h _ (mem_insert_of_mem (mem_singleton_self (x + dir i)))
+    change c x z ≠ c (x + dir i) z ↔ a x z ≠ a (x + dir i) z
+    rw [ex, ey]
 
 theorem plaqs_congr {u : Cell 2}
     (h : ∀ p : Piece 2, u ∈ Walls.near {p} → ∀ x ∈ cellsOf p, c x = a x) :
@@ -36,20 +49,11 @@ theorem plaqs_congr {u : Cell 2}
   refine congrArg Set.ncard (Set.ext fun q ↦ ?_)
   change q ∈ surface c ∧ q.under ∈ bad c ∧ u ∈ Walls.near {q.under} ↔
     q ∈ surface a ∧ q.under ∈ bad a ∧ u ∈ Walls.near {q.under}
-  refine ⟨fun ⟨hs, hb, hu⟩ ↦ ⟨?_, (bad_congr (h _ hu)).1 hb, hu⟩,
-    fun ⟨hs, hb, hu⟩ ↦ ⟨?_, (bad_congr (h _ hu)).2 hb, hu⟩⟩
-  all_goals
-    have e := h _ hu
-    cases q with
-    | hor x z =>
-      have ex := e x (mem_singleton_self x)
-      change _ x (z - 1) ≠ _ x z at hs ⊢
-      simpa only [ex] using hs
-    | ver x i z =>
-      have ex := e x (mem_insert_self _ _)
-      have ey := e _ (mem_insert_of_mem (mem_singleton_self (x + dir i)))
-      change _ x z ≠ _ (x + dir i) z at hs ⊢
-      simpa only [ex, ey] using hs
+  constructor
+  · rintro ⟨hs, hb, hu⟩
+    exact ⟨(mem_surface_congr (h _ hu)).1 hs, (bad_congr (h _ hu)).1 hb, hu⟩
+  · rintro ⟨hs, hb, hu⟩
+    exact ⟨(mem_surface_congr (h _ hu)).2 hs, (bad_congr (h _ hu)).2 hb, hu⟩
 
 theorem plaqs_eq_sum' (hc : ∀ x, IsColumn (c x)) (u : Cell 2) :
     Groups.plaqs c u = ∑ p ∈ badAround c u, platesOver c p := by
@@ -90,12 +94,11 @@ theorem sum_plaqs_family (hb : IsFamily g b₀ F) (u : Cell 2) :
     exact notMem_bad_other P hb m m' (Ne.symm ne) hp.1 hp'.1
 
 /-- The load of the base and the standard walls of a configuration. -/
-theorem load_config (hg : Tame g) (ha : IsConfig g a) (u : Cell 2) :
+theorem load_config {g : Cell 2 → ℤ} (ha : IsConfig g a) (fw : FewWalls a) (u : Cell 2) :
     Groups.load Groups.plaqs (insert (rest a) (family a)) u = Groups.plaqs a u := by
   have P : Facts 2 := facts_of_two_le le_rfl
-  have f := family_of_config P hg ha
   unfold Groups.load
-  rw [sum_plaqs_family f.1, f.2]
+  rw [sum_plaqs_family (isFamily_family P ha fw), compose_family P ha fw]
 
 /-! ## No link crosses a clear time -/
 
@@ -123,9 +126,11 @@ theorem no_cross_left (hc : Clear r N₀ s a D j) (room : 7 ≤ r) (big : 4 * Re
     have g' : (Groups.gap u' u : ℝ) ≤ 2 * Real.sqrt (Groups.plaqs a u') := by
       rwa [Groups.gap_comm]
     rcases lt_or_ge (tm s u') j with t | t
-    · have := hc.disc_left (large _ g') t g'
-      omega
-    · have := hc.disc_right (large _ g') t g'
+    · exact hc.quiet u' u' (large _ g) (abs_le.2 (by omega)) (show (Groups.gap u' u' : ℝ) ≤ 2 * Real.sqrt (Groups.plaqs a u') by
+        rw [show Groups.gap u' u' = 0 from Nat.le_zero.1 (Groups.gap_le_iff.2 fun i ↦ by simp),
+          Nat.cast_zero]
+        positivity)
+    · have := hc.disc_right (large _ g) t g'
       omega
 
 theorem no_cross_right (hc : Clear r N₀ s a D j) (room : 7 ≤ r)
@@ -153,10 +158,12 @@ theorem no_cross_right (hc : Clear r N₀ s a D j) (room : 7 ≤ r)
     have g' : (Groups.gap u' u : ℝ) ≤ 2 * Real.sqrt (Groups.plaqs a u') := by
       rwa [Groups.gap_comm]
     rcases lt_or_ge (tm s u') j with t | t
-    · have := hc.disc_left (large _ g') t g'
+    · have := hc.disc_left (large _ g) t g'
       omega
-    · have := hc.disc_right (large _ g') t g'
-      omega
+    · exact hc.quiet u' u' (large _ g) (abs_le.2 (by omega)) (show (Groups.gap u' u' : ℝ) ≤ 2 * Real.sqrt (Groups.plaqs a u') by
+        rw [show Groups.gap u' u' = 0 from Nat.le_zero.1 (Groups.gap_le_iff.2 fun i ↦ by simp),
+          Nat.cast_zero]
+        positivity)
 
 /-! ## Linking in the glued field -/
 
@@ -196,14 +203,14 @@ theorem oneGroup_iff : OneGroup a ↔ ∀ b ∈ family a,
 
 namespace Joint
 
-variable (h : Joint g r N₀ s j σ τ a b)
+variable (h : Joint r N₀ s j σ τ a b)
 include h
 
 /-- The cells of a wall before `j`. -/
 theorem cell_left {w : Set (Piece 2)} (hw : w ∈ lwalls s j a) {u : Cell 2}
     (hu : Groups.plaqs (single a w) u ≠ 0) : tm s u + r - 2 ≤ j := by
   have P : Facts 2 := facts_of_two_le le_rfl
-  obtain ⟨w1, fin, side⟩ := h.mem_lwalls_data h.config_left h.left h.clear_left hw
+  obtain ⟨w1, fin, side⟩ := h.mem_lwalls_data h.few_left h.left h.clear_left hw
   have st := P.standard_single h.config_left w1 fin
   have := (Groups.plaqs_ne_zero st.config).1 hu
   rw [P.bad_single h.config_left w1 fin] at this
@@ -214,7 +221,7 @@ theorem cell_left {w : Set (Piece 2)} (hw : w ∈ lwalls s j a) {u : Cell 2}
 theorem cell_right {w : Set (Piece 2)} (hw : w ∈ rwalls s j b) {u : Cell 2}
     (hu : Groups.plaqs (single b w) u ≠ 0) : j + r - 2 ≤ tm s u := by
   have P : Facts 2 := facts_of_two_le le_rfl
-  obtain ⟨w1, fin, side⟩ := h.mem_rwalls_data h.config_right h.right h.clear_right hw
+  obtain ⟨w1, fin, side⟩ := h.mem_rwalls_data h.few_right h.right h.clear_right hw
   have st := P.standard_single h.config_right w1 fin
   have := (Groups.plaqs_ne_zero st.config).1 hu
   rw [P.bad_single h.config_right w1 fin] at this
@@ -240,9 +247,9 @@ theorem oneGroup (big : 4 * Real.sqrt N₀ + 10 < r) (ga : OneGroup a) (gb : One
   rw [← hC]
   have loadC : ∀ u, Groups.load Groups.plaqs C u = Groups.plaqs (glue s j a b) u := fun u ↦ by
     rw [hC]
-    exact load_config h.tame h.config u
-  have loada := load_config h.tame h.config_left
-  have loadb := load_config h.tame h.config_right
+    exact load_config h.config h.few u
+  have loada := load_config h.config_left h.few_left
+  have loadb := load_config h.config_right h.few_right
   have famL : ∀ w ∈ lwalls s j a, single a w ∈ C := fun w hw ↦ by
     rw [hC, h.family_glue]
     exact mem_insert_of_mem (mem_union_left _ (mem_image_of_mem _ hw))
@@ -271,10 +278,10 @@ theorem oneGroup (big : 4 * Real.sqrt N₀ + 10 < r) (ga : OneGroup a) (gb : One
       induction hy with
       | refl =>
         intro w hw e
-        obtain ⟨w1, fin, -⟩ := h.mem_lwalls_data h.config_left h.left h.clear_left hw
+        obtain ⟨w1, fin, -⟩ := h.mem_lwalls_data h.few_left h.left h.clear_left hw
         have st := P.standard_single h.config_left w1 fin
         have inf : ∀ v, IsWall (bad (rest a)) v → v.Infinite := fun v hv ↦
-          ((P.wall_rest h.config_left (h.tame a h.config_left)).1 hv).2
+          ((P.wall_rest h.config_left h.few_left).1 hv).2
         exact absurd (inf _ (e ▸ st.wall)) (by
           rw [P.bad_single h.config_left w1 fin]
           exact not_not.2 fin)
@@ -314,7 +321,7 @@ theorem oneGroup (big : 4 * Real.sqrt N₀ + 10 < r) (ga : OneGroup a) (gb : One
           · -- no link from a wall on the other side
             exfalso
             have cu : j + r - 2 ≤ tm s u := by
-              obtain ⟨v1, fin, side⟩ := h.mem_rwalls_data h.config_left h.left h.clear_left hv
+              obtain ⟨v1, fin, side⟩ := h.mem_rwalls_data h.few_left h.left h.clear_left hv
               have st := P.standard_single h.config_left v1 fin
               have := (Groups.plaqs_ne_zero st.config).1 (ev.symm ▸ hu :
                 Groups.plaqs (single a v) u ≠ 0)
@@ -339,10 +346,10 @@ theorem oneGroup (big : 4 * Real.sqrt N₀ + 10 < r) (ga : OneGroup a) (gb : One
       induction hy with
       | refl =>
         intro w hw e
-        obtain ⟨w1, fin, -⟩ := h.mem_rwalls_data h.config_right h.right h.clear_right hw
+        obtain ⟨w1, fin, -⟩ := h.mem_rwalls_data h.few_right h.right h.clear_right hw
         have st := P.standard_single h.config_right w1 fin
         have inf : ∀ v, IsWall (bad (rest b)) v → v.Infinite := fun v hv ↦
-          ((P.wall_rest h.config_right (h.tame b h.config_right)).1 hv).2
+          ((P.wall_rest h.config_right h.few_right).1 hv).2
         exact absurd (inf _ (e ▸ st.wall)) (by
           rw [P.bad_single h.config_right w1 fin]
           exact not_not.2 fin)
@@ -376,7 +383,7 @@ theorem oneGroup (big : 4 * Real.sqrt N₀ + 10 < r) (ga : OneGroup a) (gb : One
         · rcases members b x ex with ⟨v, hv, ev⟩ | ⟨v, hv, ev⟩
           · exfalso
             have cu : tm s u + r - 2 ≤ j := by
-              obtain ⟨v1, fin, side⟩ := h.mem_lwalls_data h.config_right h.right h.clear_right hv
+              obtain ⟨v1, fin, side⟩ := h.mem_lwalls_data h.few_right h.right h.clear_right hv
               have st := P.standard_single h.config_right v1 fin
               have := (Groups.plaqs_ne_zero st.config).1 (ev.symm ▸ hu :
                 Groups.plaqs (single b v) u ≠ 0)
