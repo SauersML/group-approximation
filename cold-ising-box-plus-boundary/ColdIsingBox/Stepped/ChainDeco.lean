@@ -150,13 +150,13 @@ theorem tm_wordSet (l : List (Block r N₀ s × Finset (Finset (Cell 2)))) :
       exact ⟨ne, fun y hy ↦ by have := q y hy; omega⟩
 
 /-- **The decorations of a word factor over its blocks**, for any function of the weights. -/
-theorem prod_wordSet (wide : 2 * rm + 8 ≤ r) (f : ℝ → ℝ)
+theorem prod_wordSet (wide : 2 * rm + 8 ≤ r) (φ : ℝ → ℝ)
     (l : List (Block r N₀ s × Finset (Finset (Cell 2)))) :
     ∀ (T Y : ℤ) (σ : ℤ → ℤ) (a : Cell 2 → Col), Front r N₀ s T Y σ a → (∀ p ∈ l, Fine p) →
       (∀ p ∈ l, ∀ R ∈ p.2, Envs Q₀ H L M p.1.b R) →
       (∀ R ∈ wordSet T Y l, Envs Q₀ H L M (chain T Y a (l.map Prod.fst)) R) →
-      ∏ R ∈ wordSet T Y l, f (qF Q₀ H L M rm N₀ β c (chain T Y a (l.map Prod.fst)) R) =
-        (l.map fun p ↦ ∏ R ∈ p.2, f (p.1.qR Q₀ H L M rm β c R)).prod := by
+      ∏ R ∈ wordSet T Y l, φ (qF Q₀ H L M rm N₀ β c (chain T Y a (l.map Prod.fst)) R) =
+        (l.map fun p ↦ ∏ R ∈ p.2, φ (p.1.qR Q₀ H L M rm β c R)).prod := by
   induction l with
   | nil =>
     intro T Y σ a _ _ _ _
@@ -211,7 +211,7 @@ theorem prod_wordSet (wide : 2 * rm + 8 ≤ r) (f : ℝ → ℝ)
           wordSet (T + p.1.n) (Y - p.1.u + p.1.v) l := rfl
     rw [unfold_]
     rw [prod_union disj, prod_image inj, List.map_cons, List.map_cons, List.prod_cons]
-    refine congrArg₂ _ (prod_congr rfl fun R hR ↦ congrArg f (first R hR)) ?_
+    refine congrArg₂ _ (prod_congr rfl fun R hR ↦ congrArg φ (first R hR)) ?_
     exact ih _ _ _ _ f fine' (fun q hq ↦ eb q (List.mem_cons_of_mem _ hq))
       fun R hR ↦ ea R (mem_union_right _ hR)
 
