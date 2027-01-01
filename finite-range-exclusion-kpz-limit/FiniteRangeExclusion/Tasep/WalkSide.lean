@@ -4,8 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import FiniteRangeExclusion.Tasep.Decay
-public import FiniteRangeExclusion.Tasep.WalkTail
+public import FiniteRangeExclusion.Tasep.WalkBound
 public import FiniteRangeExclusion.Tasep.WalkLimit
 
 /-!
@@ -46,52 +45,6 @@ theorem abs_Bfun_eq {r : ℝ} (h0 : 0 < r) (h2 : r < 2) (t : ℝ) (m' : ℕ) (v'
       = ‖core (v' - w + (m' - j : ℕ)).toNat (-((m' - j : ℕ) : ℤ)) t r‖ := by
   rw [← Bfun_eq_core h0 h2 t m' v' j w hk, Complex.norm_real, Real.norm_eq_abs]
 
-/-- Beyond the range of the circle formula the values are at most `1`. -/
-theorem abs_Bfun_le_one {t : ℝ} (ht : 0 ≤ t) (m' : ℕ) (v' : ℤ) (j : ℕ) (w : ℤ)
-    (hk : v' - w + (m' - j : ℕ) < 0) : |Bfun t m' v' j w| ≤ 1 := by
-  set k := m' - j with hkd
-  set N : ℤ := v' - w + k with hN
-  have h := Sbar_eq_zero_circle (r := 1 / 2) (by norm_num) (by norm_num) t k w v'
-  have hS : |Sbar t k w v'| ≤ (2 : ℝ) ^ (-N) * 2 ^ k * Real.exp (t / 2) := by
-    rw [← Real.norm_eq_abs, ← Complex.norm_real, h, norm_mul, norm_pow, norm_neg, norm_one,
-      one_pow, one_mul]
-    refine norm_avg_le fun θ => ?_
-    have hω : ‖circleMap 0 (1 / 2) θ‖ = 1 / 2 := by
-      rw [norm_circleMap_zero, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
-    have h1 : 1 / 2 ≤ ‖1 - circleMap 0 (1 / 2) θ‖ := by
-      have := norm_sub_norm_le (1 : ℂ) (circleMap 0 (1 / 2) θ)
-      rw [norm_one, hω] at this
-      linarith
-    have hre : (circleMap 0 (1 / 2) θ).re ≤ 1 / 2 := by
-      have := Complex.re_le_norm (circleMap 0 (1 / 2) θ)
-      rwa [hω] at this
-    rw [norm_mul, norm_mul, norm_zpow, norm_zpow, hω, Complex.norm_exp, ← hN]
-    refine mul_le_mul (mul_le_mul ?_ (le_of_eq ?_) (by positivity) (by positivity))
-      (Real.exp_le_exp.2 ?_) (Real.exp_nonneg _) (by positivity)
-    · have e : N = -((-N).toNat : ℤ) := by omega
-      have e' : -N = ((-N).toNat : ℤ) := by omega
-      rw [e', zpow_natCast, e, zpow_neg, zpow_natCast, ← inv_pow]
-      have : (- -((-N).toNat : ℤ)).toNat = (-N).toNat := by omega
-      rw [this]
-      refine pow_le_pow_left₀ (inv_nonneg.2 (norm_nonneg _)) ?_ _
-      exact inv_le_of_inv_le₀ (by norm_num) (by rw [inv_eq_one_div]; exact h1)
-    · rw [zpow_neg, zpow_natCast, one_div, inv_pow, inv_inv]
-    · rw [Complex.re_ofReal_mul]
-      have := mul_le_mul_of_nonneg_left hre ht
-      linarith
-  unfold Bfun
-  rw [← hkd, abs_mul, abs_mul, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul,
-    Real.abs_exp, abs_of_pos (zpow_pos two_pos _)]
-  refine (mul_le_mul_of_nonneg_left hS (by positivity)).trans_eq ?_
-  have e1 : (2 : ℝ) ^ (v' - w) * 2 ^ (-N) * 2 ^ k = 1 := by
-    rw [← zpow_natCast (2 : ℝ) k, ← zpow_add₀ two_ne_zero, ← zpow_add₀ two_ne_zero,
-      show v' - w + -N + (k : ℤ) = 0 by omega, zpow_zero]
-  have e2 : Real.exp (-t / 2) * Real.exp (t / 2) = 1 := by
-    rw [← Real.exp_add, show -t / 2 + t / 2 = 0 by ring, Real.exp_zero]
-  calc Real.exp (-t / 2) * 2 ^ (v' - w) * (2 ^ (-N) * 2 ^ k * Real.exp (t / 2))
-      = (Real.exp (-t / 2) * Real.exp (t / 2)) * (2 ^ (v' - w) * 2 ^ (-N) * 2 ^ k) := by ring
-    _ = 1 := by rw [e1, e2, one_mul]
-
 variable {α : Type*} {l : Filter α}
 
 /-- **The walk side.** A bound for all starting points, and the limit from almost every one. -/
@@ -105,10 +58,9 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
     (hy : ∀ b : ℝ, ∀ e > 0, ∀ᶠ i in l, ∀ j : ℕ, δ i ^ 2 * j ≤ b →
       |δ i * (y i j + 2 * j - c i) - h (δ i ^ 2 * j)| < e)
     (hyb : ∀ᶠ i in l, ∀ j ≤ m' i, |δ i * (y i j + 2 * j - c i)| ≤ C * (1 + δ i ^ 2 * j)) :
-    (∀ μ : ℝ, 0 ≤ μ → ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ i in l, ∀ w : ℤ,
-      |(δ i)⁻¹ * walkSum (y i) (Bfun (t i) (m' i) (v' i)) (m' i + 1) 0 w|
-        ≤ K * Real.exp (μ * min (δ i * (w - c i)) 0)
-          + (if T / (8 * δ i ^ 2) < δ i * (w - c i) then (δ i)⁻¹ else 0)) ∧
+    (∀ L μ : ℝ, 0 ≤ L → 0 ≤ μ → ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ i in l, ∀ k : ℤ, -L ≤ δ i * k → ∀ w : ℤ,
+      |(δ i)⁻¹ * walkSum (y i) (Bfun (t i) (m' i) (v' i - k)) (m' i + 1) 0 w|
+        ≤ K * Real.exp (-(δ i * k) / 2) * Real.exp (μ * min (δ i * (w - c i)) 0)) ∧
     ∃ M : ℝ, 0 ≤ M ∧ ∀ (a : ℝ) (w : α → ℤ),
       Tendsto (fun i => δ i * (w i - c i)) l (𝓝 a) →
       ∀ {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
@@ -229,7 +181,8 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
       (by field_simp; ring) (by field_simp; ring) hσ0 hσδ hkδ
       (by rw [hE, hK]; linarith) (by rw [hE, hK]; linarith) (by rw [hF, hK]; linarith)
     rw [abs_mul, abs_inv, abs_of_pos hd, abs_Bfun_eq hr0 hr2 _ _ _ _ _ hp]
-    exact hb
+    refine hb.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hM.le)
+    linarith
   -- positivity of the exponent at the points that the walk can reach
   have hpos : ∀ i, Good i → ∀ (j : ℕ) (v : ℤ), j ≤ m' i →
       δ i ^ 2 * (δ i * (v + 2 * j - c i)) ≤ T / 8 → 0 ≤ v' i - v + (m' i - j : ℕ) := by
@@ -369,81 +322,8 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
     refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)
     push_cast
     linarith
-  refine ⟨fun μ hμ => ?_, M, hM.le, fun a w hw => ?_⟩
-  · set A : ℝ := μ * C + μ ^ 2 with hA
-    set K' : ℝ := M * Real.exp (μ * C + A * Real.sqrt (A / κ) + μ * C) with hK'
-    have hA0 : 0 ≤ A := by positivity
-    have hMK : M * Real.exp (μ * C) ≤ K' := by
-      refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hM.le
-      have h1 : 0 ≤ A * Real.sqrt (A / κ) := mul_nonneg hA0 (Real.sqrt_nonneg _)
-      have h2 : 0 ≤ μ * C := mul_nonneg hμ hC
-      linarith
-    have hμδ : ∀ᶠ i in l, μ * δ i ≤ 1 := by
-      have := h0.const_mul μ
-      rw [mul_zero] at this
-      exact this.eventually_le_const one_pos
-    refine ⟨K', mul_nonneg hM.le (Real.exp_nonneg _), ?_⟩
-    filter_upwards [hgood, hμδ, hsmall 1 zero_le_one] with i hi hμi hs w
-    have hd := hδ i
-    set z : ℝ := δ i * (w - c i) with hz
-    have hy0 := abs_le.1 (hi.2.2.2.2.2.2 0 (Nat.zero_le _))
-    rw [Nat.cast_zero, mul_zero, add_zero, mul_one, mul_zero, add_zero] at hy0
-    rw [← walkSum_const_mul]
-    have hite : (0 : ℝ) ≤ if T / (8 * δ i ^ 2) < z then (δ i)⁻¹ else 0 := by
-      split_ifs
-      · exact inv_nonneg.2 hd.le
-      · exact le_rfl
-    by_cases hw0 : y i 0 < w
-    swap
-    · rw [← heq i hi hs w hw0]
-      have hzC : z ≤ C := by
-        have h1 : (w : ℝ) ≤ y i 0 := by exact_mod_cast not_lt.1 hw0
-        exact (mul_le_mul_of_nonneg_left (by linarith) hd.le).trans hy0.2
-      have hc := abs_walkSum_le_of_cubic (y i) (Bt i) (m' i + 1) (c i) (δ := δ i) (μ := μ)
-        (K := M) (κ := κ) (C := C) hd hμ hμi hM.le hκ hC
-        (fun j hj => neg_le_of_abs_le (hi.2.2.2.2.2.2 j (by omega)))
-        (fun j v _ _ _ => hBtM i j v) w
-      refine hc.trans (le_add_of_le_of_nonneg ?_ hite)
-      rw [← hA, ← hz, hK', mul_assoc, ← Real.exp_add]
-      refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hM.le
-      have h2 : μ * z ≤ μ * min z 0 + μ * C := by
-        rw [← mul_add]
-        refine mul_le_mul_of_nonneg_left ?_ hμ
-        rcases le_total z 0 with h | h
-        · rw [min_eq_left h]; linarith
-        · rw [min_eq_right h]; linarith
-      linarith
-    · rw [walkSum, if_pos hw0]
-      have hzC : -C ≤ z := by
-        have h1 : (y i 0 : ℝ) ≤ w := by exact_mod_cast hw0.le
-        exact hy0.1.trans (mul_le_mul_of_nonneg_left (by linarith) hd.le)
-      by_cases hp : 0 ≤ v' i - w + (m' i - 0 : ℕ)
-      · have h1 := hest i hi 0 w (Nat.zero_le _) hw0 hp
-        rw [Nat.cast_zero, mul_zero, zero_pow three_ne_zero, mul_zero, neg_zero, Real.exp_zero,
-          mul_one] at h1
-        refine h1.trans (le_add_of_le_of_nonneg ?_ hite)
-        have h2 : M ≤ M * Real.exp (μ * C) * Real.exp (μ * min z 0) := by
-          rw [mul_assoc, ← Real.exp_add]
-          refine le_mul_of_one_le_right hM.le (Real.one_le_exp ?_)
-          rw [← mul_add]
-          refine mul_nonneg hμ ?_
-          rcases le_total z 0 with h | h
-          · rw [min_eq_left h]; linarith
-          · rw [min_eq_right h]; linarith
-        exact h2.trans (mul_le_mul_of_nonneg_right hMK (Real.exp_nonneg _))
-      · have hfar : T / (8 * δ i ^ 2) < z := by
-          by_contra hcon
-          refine hp (hpos i hi 0 w (Nat.zero_le _) ?_)
-          rw [Nat.cast_zero, mul_zero, add_zero, ← hz]
-          refine (mul_le_mul_of_nonneg_left (not_lt.1 hcon) (sq_nonneg _)).trans_eq ?_
-          field_simp
-        have ht0 : 0 ≤ t i := by
-          have h1 : 0 < δ i ^ 3 * t i / 2 := lt_of_lt_of_le (by positivity) hi.2.1
-          exact (pos_of_mul_pos_right (by linarith : 0 < δ i ^ 3 * t i) (by positivity)).le
-        rw [if_pos hfar, abs_mul, abs_inv, abs_of_pos hd]
-        refine le_add_of_nonneg_of_le (mul_nonneg (mul_nonneg hM.le (Real.exp_nonneg _))
-          (Real.exp_nonneg _)) (mul_le_of_le_one_right (inv_nonneg.2 hd.le) ?_)
-        exact abs_Bfun_le_one ht0 _ _ _ _ (not_le.1 hp)
+  refine ⟨fun L μ hL hμ => ?_, M, hM.le, fun a w hw => ?_⟩
+  · exact exists_walk_bound (X := X) (D := D) hT hC hL hμ hδ h0 htime hX hD hyb
   intro Ω _ P _ W hW hcont
   have H : WalkScaling l δ (fun i => m' i + 1) y w c Bt h Bl a M := by
     refine ⟨hδ, h0, hm2, hw, hy, hBtM', ?_, ?_, hh, ?_, fun σ z => abs_clip_le hM.le _⟩

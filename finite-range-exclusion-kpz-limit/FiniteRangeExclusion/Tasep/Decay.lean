@@ -68,7 +68,7 @@ theorem exists_decay {T K C : ℝ} (hT : 0 < T) (hK : 0 ≤ K) (hC : 0 ≤ C) :
       σ * δ ≤ 51 / 100 * T → δ ^ 3 * k ≤ 51 / 100 * T → E ≤ -σ + K + δ * e →
       -σ - K ≤ E → -(C * (1 + σ)) - K + e ≤ F →
       ∃ r : ℝ, 0 < r ∧ r < 2 ∧
-        δ⁻¹ * ‖core p (-(k : ℤ)) t r‖ ≤ M * Real.exp (-(κ * σ ^ 3)) := by
+        δ⁻¹ * ‖core p (-(k : ℤ)) t r‖ ≤ M * Real.exp (-(κ * σ ^ 3) - e / 2) := by
   set c0 : ℝ := 3 * K / T + 1 with hc0
   have hc01 : 1 ≤ c0 := by
     have : 0 ≤ 3 * K / T := div_nonneg (by linarith) hT.le
@@ -196,7 +196,7 @@ theorem exists_decay {T K C : ℝ} (hT : 0 < T) (hK : 0 ≤ K) (hC : 0 ≤ C) :
     linarith
   -- the exponent
   have hexp : -x * (t / 2 - p - k) - x ^ 2 * ((p : ℝ) - k) / 2 + x ^ 3 * ((p : ℝ) + k) / 3
-      + k * x ^ 4 / 2 ≤ M0 - T / 10 / (114 / 100 * T) ^ 3 * σ ^ 3 := by
+      + k * x ^ 4 / 2 ≤ M0 - T / 10 / (114 / 100 * T) ^ 3 * σ ^ 3 - e / 2 := by
     rw [hx, exponent_eq hδ.ne' hp hk, ← hx, ← hτ]
     have hc0' : 0 ≤ c := by linarith
     have hσc : σ ≤ 114 / 100 * T * c := by
@@ -230,9 +230,16 @@ theorem exists_decay {T K C : ℝ} (hT : 0 < T) (hK : 0 ≤ K) (hC : 0 ≤ C) :
       have := mul_le_mul_of_nonneg_left (show E ≤ K - s + δ * e by linarith) (sq_nonneg c)
       refine this.trans_eq ?_
       rw [hx]; ring
-    have h19 : e * (c * x) ≤ e * (c * (1 + x / 2 + x ^ 2 / 3)) := by
-      refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ hc0') he
-      have := sq_nonneg x
+    have h19 : e * (c * x) ≤ e * (c * (1 + x / 2 + x ^ 2 / 3)) - e / 2 := by
+      have h20 : 1 / 2 ≤ c * (1 + x / 2 + x ^ 2 / 3 - x) := by
+        have h21 : 1 / 2 ≤ 1 + x / 2 + x ^ 2 / 3 - x := by
+          have := sq_nonneg x
+          linarith
+        have h22 := mul_le_mul hc1 h21 (by norm_num) hc0'
+        rwa [one_mul] at h22
+      have h23 := mul_le_mul_of_nonneg_left h20 he
+      have e23 : e * (c * (1 + x / 2 + x ^ 2 / 3 - x))
+          = e * (c * (1 + x / 2 + x ^ 2 / 3)) - e * (c * x) := by ring
       linarith
     have h7 : c ^ 3 * (τ / 3 + δ ^ 3 * k * x / 2) ≤ c ^ 3 * (47 / 100 * T) := by
       refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hc0' 3)
