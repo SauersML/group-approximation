@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import FiniteRangeExclusion.Challenge
+public import FiniteRangeExclusion.Tasep.Bridge
 public import FiniteRangeExclusion.Tasep.DetLimit
 
 /-!
@@ -24,90 +24,6 @@ open scoped Topology NNReal ENNReal Real
 namespace FiniteRangeExclusion.Tasep
 
 open Donsker Airy
-
-theorem airy_eq_S (x : ℝ) : FiniteRangeExclusion.airy x = S 1 0 x := by
-  have h1 : 0 < (1 : ℝ) * 1 + 0 := by norm_num
-  rw [S_eq zero_le_one (Or.inl one_pos) h1]
-  unfold FiniteRangeExclusion.airy lineInt
-  congr 2
-  rw [← integral_neg_eq_self (integrand 1 0 x 1)]
-  refine integral_congr_ae (ae_of_all _ fun s => ?_)
-  unfold integrand phase
-  dsimp only
-  congr 1
-  have e : (s : ℂ) + Complex.I = Complex.I * (1 - (s : ℂ) * Complex.I) := by
-    linear_combination (s : ℂ) * Complex.I_sq
-  have e' : ((1 : ℝ) : ℂ) + ((-s : ℝ) : ℂ) * Complex.I = 1 - (s : ℂ) * Complex.I := by
-    push_cast
-    ring
-  rw [e, e']
-  generalize (1 : ℂ) - (s : ℂ) * Complex.I = w
-  push_cast
-  linear_combination (w ^ 3 * (Complex.I ^ 2 - 1) / 3 + (x : ℂ) * w) * Complex.I_sq
-
-/-- `sKernel` is the kernel `S`. -/
-theorem sKernel_eq_S {t : ℝ} (ht : 0 < t) (x v u : ℝ) : sKernel t x v u = S t x (u - v) := by
-  set κ : ℝ := t ^ (-(1 / 3 : ℝ)) with hκ
-  have hκ0 : 0 < κ := Real.rpow_pos_of_pos ht _
-  have h4 : t ^ (-(4 / 3 : ℝ)) = κ ^ 4 := by
-    rw [hκ, ← Real.rpow_natCast, ← Real.rpow_mul ht.le]
-    congr 1
-    norm_num
-  have h3 : κ ^ 3 * t = 1 := by
-    have : κ ^ 3 = t⁻¹ := by
-      rw [hκ, ← Real.rpow_natCast, ← Real.rpow_mul ht.le, ← Real.rpow_neg_one]
-      congr 1
-      norm_num
-    rw [this, inv_mul_cancel₀ ht.ne']
-  have htk : t = (κ ^ 3)⁻¹ := eq_inv_of_mul_eq_one_right h3
-  set U : ℝ := u - v with hU
-  set y : ℝ := κ * U + κ ^ 4 * x ^ 2 with hy
-  set c : ℝ := 2 * x ^ 3 / (3 * t ^ 2) + U * x / t with hc
-  have hη : 0 < t * (κ - x / t) + x := by
-    have : t * (κ - x / t) + x = t * κ := by
-      field_simp
-      ring
-    rw [this]
-    exact mul_pos ht hκ0
-  have h1 : 0 < (1 : ℝ) * 1 + 0 := by norm_num
-  have hline : lineInt t x U (κ - x / t)
-      = (κ : ℂ) * (Complex.exp c * lineInt 1 0 y 1) := by
-    unfold lineInt
-    have hs := Measure.integral_comp_mul_left (integrand t x U (κ - x / t)) κ
-    rw [abs_of_pos (inv_pos.2 hκ0), Complex.real_smul, Complex.ofReal_inv] at hs
-    have e : ∀ r : ℝ, integrand t x U (κ - x / t) (κ * r)
-        = Complex.exp c * integrand 1 0 y 1 r := by
-      intro r
-      unfold integrand
-      rw [← Complex.exp_add]
-      congr 1
-      unfold phase
-      have hκc : (κ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hκ0.ne'
-      have hxt : x / t = x * κ ^ 3 := by
-        rw [htk]
-        field_simp
-      have hc' : c = 2 * x ^ 3 * κ ^ 6 / 3 + U * x * κ ^ 3 := by
-        rw [hc, htk]
-        field_simp
-      rw [hxt, hc', hy]
-      conv_lhs => rw [htk]
-      push_cast
-      field_simp
-      ring
-    rw [integral_congr_ae (ae_of_all _ e), integral_const_mul] at hs
-    rw [hs, ← mul_assoc, mul_inv_cancel₀ (Complex.ofReal_ne_zero.2 hκ0.ne'), one_mul]
-  have hS : S t x U = κ * (Real.exp c * S 1 0 y) := by
-    rw [S_eq ht.le (Or.inl ht) hη, hline, S_eq zero_le_one (Or.inl one_pos) h1,
-      Complex.re_ofReal_mul, ← Complex.ofReal_exp, Complex.re_ofReal_mul]
-    ring
-  rw [hS, sKernel, airy_eq_S, h4, ← hκ, mul_assoc]
-  have e1 : 2 * x ^ 3 / (3 * t ^ 2) - (v - u) * x / t = c := by
-    rw [hc, hU]
-    ring
-  have e2 : -κ * (v - u) + κ ^ 4 * x ^ 2 = y := by
-    rw [hy, hU]
-    ring
-  rw [e1, e2]
 
 section Hit
 
