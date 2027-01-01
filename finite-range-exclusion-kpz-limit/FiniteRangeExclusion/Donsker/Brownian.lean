@@ -38,11 +38,11 @@ theorem integral_pow_four_gaussian (v : ℝ≥0) :
   have e : gaussianReal 0 v = (gaussianReal 0 1).map (√(v : ℝ) * ·) := by
     rw [gaussianReal_map_const_mul, mul_zero, mul_one]
     congr 1
-    exact NNReal.eq (Real.sq_sqrt v.2).symm
+    exact NNReal.eq (Real.sq_sqrt (NNReal.coe_nonneg v)).symm
   rw [e, integral_map (by fun_prop) (by fun_prop)]
   have : ∀ x : ℝ, (√(v : ℝ) * x) ^ 4 = (v : ℝ) ^ 2 * x ^ 4 := by
     intro x
-    rw [mul_pow, show (4 : ℕ) = 2 * 2 from rfl, pow_mul (√(v : ℝ)), Real.sq_sqrt v.2]
+    rw [mul_pow, show (4 : ℕ) = 2 * 2 from rfl, pow_mul (√(v : ℝ)), Real.sq_sqrt (NNReal.coe_nonneg v)]
   simp only [this]
   rw [integral_const_mul]
   rfl
@@ -102,10 +102,10 @@ theorem measureReal_gridBad_le [IsProbabilityMeasure P] (hX : IsPreBrownianReal 
     obtain ⟨n, hn⟩ := s.exists_nat_subset_range
     have base := hX.hasIndepIncrements n (fun i : Fin (n + 1) => p i)
       fun i j hij => monotone_gridPoint u L M hij
-    have := base.precomp (g := fun i : s =>
-      (⟨i.1, Finset.mem_range.1 (hn i.2)⟩ : Fin n)) fun i j hij => by
-        simpa [Subtype.ext_iff, Fin.ext_iff] using hij
-    exact this
+    have hg : Function.Injective fun i : s =>
+        (⟨i.1, Finset.mem_range.1 (hn i.2)⟩ : Fin n) :=
+      fun i j hij => Subtype.ext (congrArg Fin.val hij :)
+    exact base.precomp hg
   have m4 : ∀ i, MemLp (Y i) 4 P := by
     intro i
     have h1 : MemLp id 4 (P.map (Y i)) := by
@@ -155,7 +155,7 @@ theorem measureReal_iUnion_gridBad_le [IsProbabilityMeasure P] (hX : IsPreBrowni
   refine ENNReal.toReal_le_of_le_ofReal hc ?_
   rw [(monotone_gridBad u L b).measure_iUnion]
   refine iSup_le fun M => ?_
-  rw [← ofReal_measureReal]
+  rw [← ofReal_measureReal (measure_ne_top P _)]
   exact ENNReal.ofReal_le_ofReal (measureReal_gridBad_le hX mX u L hb M)
 
 /-- The dyadic point of level `m` below `t`. -/
@@ -235,7 +235,7 @@ theorem ae_eventually_blockGood [IsProbabilityMeasure P] (hX : IsPreBrownianReal
     refine ne_top_of_le_ne_top (ENNReal.ofReal_ne_top (r := ∑' m, C * r ^ m)) ?_
     rw [ENNReal.ofReal_tsum_of_nonneg (fun m => mul_nonneg C0 (by positivity)) hs]
     refine ENNReal.tsum_le_tsum fun m => ?_
-    rw [← ofReal_measureReal]
+    rw [← ofReal_measureReal (measure_ne_top P (A m))]
     exact ENNReal.ofReal_le_ofReal (bound m)
   filter_upwards [ae_eventually_notMem hsum] with ω hω
   filter_upwards [hω] with m hm j hj h
@@ -356,7 +356,9 @@ theorem exists_modification [IsProbabilityMeasure P] (hX : IsPreBrownianReal X P
     obtain ⟨m, hm1, hm2⟩ := (((good ω hω).2 K).and
       (geo.eventually_lt_const hε)).exists
     refine ⟨(1 / 2) ^ m, by positivity, fun s hs => ?_⟩
-    have hd : |(s : ℝ) - t| < (1 / 2) ^ m := by rwa [← Real.dist_eq, ← NNReal.dist_eq]
+    have hd : |(s : ℝ) - t| < (1 / 2) ^ m := by
+      rw [← Real.dist_eq]
+      exact hs
     have hp1 : ((1 : ℝ) / 2) ^ m ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
     have hd' := abs_lt.1 hd
     have hsK : s < (K : ℝ≥0) := by
@@ -399,8 +401,7 @@ theorem exists_modification [IsProbabilityMeasure P] (hX : IsPreBrownianReal X P
   have mod : ∀ t, X t =ᵐ[P] B t := by
     intro t
     have hm : TendstoInMeasure P (fun M => X (dyad M t)) atTop (X t) := by
-      refine tendstoInMeasure_of_tendsto_eLpNorm (p := 2) two_ne_zero
-        (fun M => (mX _).aestronglyMeasurable) (mX _).aestronglyMeasurable ?_
+      refine tendstoInMeasure_of_tendsto_eLpNorm (p := 2) two_ne_zero ?_
       have bound : ∀ M, eLpNorm (X (dyad M t) - X t) 2 P ≤
           ENNReal.ofReal ((√(1 / 2)) ^ M) := by
         intro M
@@ -451,12 +452,13 @@ theorem exists_standardBM : ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measur
   have hp := BrownianReal.isProjectiveMeasureFamily_projectiveFamily
   have : ∀ I : Finset ℝ≥0, IsProbabilityMeasure (BrownianReal.projectiveFamily I) :=
     fun I => inferInstance
-  set P := projectiveLimit BrownianReal.projectiveFamily hp with hP
-  have hpre : IsPreBrownianReal (fun (t : ℝ≥0) (ω : ℝ≥0 → ℝ) => ω t) P :=
+  set Q : Measure (ℝ≥0 → ℝ) := projectiveLimit (ι := ℝ≥0) (α := fun _ => ℝ)
+    BrownianReal.projectiveFamily hp with hQ
+  have hpre : IsPreBrownianReal (fun (t : ℝ≥0) (ω : ℝ≥0 → ℝ) => ω t) Q :=
     ⟨fun I => ⟨(Finset.measurable_restrict I).aemeasurable,
       isProjectiveLimit_projectiveLimit hp I⟩⟩
   obtain ⟨B, hB⟩ := exists_modification hpre fun t => measurable_pi_apply t
-  exact ⟨ℝ≥0 → ℝ, inferInstance, P, B, isProbabilityMeasure_projectiveLimit hp, hB⟩
+  exact ⟨ℝ≥0 → ℝ, inferInstance, Q, B, isProbabilityMeasure_projectiveLimit hp, hB⟩
 
 /-! ## The two-sided motion -/
 

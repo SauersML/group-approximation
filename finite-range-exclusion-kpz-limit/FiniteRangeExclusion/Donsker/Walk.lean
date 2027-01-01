@@ -325,12 +325,17 @@ theorem convLaw_of_integral_exp {κ : Type*} [Fintype κ] [IsProbabilityMeasure 
     ⟨P'.map (fun ω => WithLp.toLp 2 (V₀ ω)),
       (Measure.isProbabilityMeasure_map_iff (mL.comp hV₀).aemeasurable).2 inferInstance⟩
   have hμ : Tendsto μs l (𝓝 μ) := by
-    refine ProbabilityMeasure.tendsto_iff_tendsto_charFun.2 fun t => ?_
-    change Tendsto (fun i => charFun (P.map fun ω => WithLp.toLp 2 (V' i ω)) t) l
-      (𝓝 (charFun (P'.map fun ω => WithLp.toLp 2 (V₀ ω)) t))
-    rw [charFun_map_toLp P' hV₀]
-    refine (h fun j => t j).congr' (eV.mono fun i hi => ?_)
-    rw [charFun_map_toLp P (mV' i), hi]
+    have cf : ∀ t : EuclideanSpace ℝ κ,
+        Tendsto (fun i => charFun (P.map fun ω => WithLp.toLp 2 (V' i ω)) t) l
+          (𝓝 (charFun (P'.map fun ω => WithLp.toLp 2 (V₀ ω)) t)) := by
+      intro t
+      rw [charFun_map_toLp P' hV₀]
+      refine (h fun j => t j).congr' (eV.mono fun i hi => ?_)
+      rw [charFun_map_toLp P (mV' i), hi]
+    rw [tendsto_iff_seq_tendsto]
+    intro u hu
+    exact (ProbabilityMeasure.tendsto_iff_tendsto_charFun
+      (E := EuclideanSpace ℝ κ)).2 fun t => (cf t).comp hu
   intro F
   set G : EuclideanSpace ℝ κ →ᵇ ℝ := F.compContinuous ⟨WithLp.ofLp, by fun_prop⟩ with hG
   have := ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.1 hμ G
