@@ -154,9 +154,8 @@ variable {U : ι → Type*} [∀ i, MeasurableSpace (U i)] {μ : ∀ i, Measure 
 theorem eventually_integral_le_of_continuous_convergence [l.IsCountablyGenerated] [l.NeBot]
     [∀ i, IsProbabilityMeasure (μ i)] [IsProbabilityMeasure P']
     (hg : ∀ i u, |g i u| ≤ M) (hgm : ∀ i, AEStronglyMeasurable (g i) (μ i))
-    (hφ : ∀ i, AEStronglyMeasurable (φ i) (μ i))
-    (hlaw : ∀ F : E →ᵇ ℝ,
-      Tendsto (fun i => ∫ u, F (φ i u) ∂(μ i)) l (𝓝 (∫ ω, F (Z₀ ω) ∂P')))
+    (hlaw : ∀ F : E →ᵇ ℝ≥0, Tendsto (fun i => ∫⁻ u, (F (φ i u) : ℝ≥0∞) ∂(μ i)) l
+      (𝓝 (∫⁻ ω, (F (Z₀ ω) : ℝ≥0∞) ∂P')))
     (hcc : ∀ x, ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
       ∀ᶠ i in l, ∀ u, dist (φ i u) x < δ → |g i u - g₀ x| ≤ ε)
     (hZ₀ : AEStronglyMeasurable Z₀ P') (hg₀ : AEStronglyMeasurable (fun ω => g₀ (Z₀ ω)) P')
@@ -263,23 +262,57 @@ theorem eventually_integral_le_of_continuous_convergence [l.IsCountablyGenerated
     (u := (∫ ω, g₀ (Z₀ ω) ∂P') + ε / 2) (by linarith)).exists
   have hk2 : ∫ ω, h k (Z₀ ω) ∂P' ≤ (∫ ω, g₀ (Z₀ ω) ∂P') + ε / 2 :=
     le_trans (integral_mono (intH k) ((intH k).sup intg) fun ω => le_max_left _ _) hk.le
-  have h5 := (hlaw (H k)).eventually_lt_const
-    (u := (∫ ω, g₀ (Z₀ ω) ∂P') + ε) (v := ∫ ω, h k (Z₀ ω) ∂P') (by linarith)
+  -- the shifted envelope is a nonnegative test function
+  let G : E →ᵇ ℝ≥0 := BoundedContinuousFunction.mkOfBound
+    ⟨fun x => (h k x + M).toNNReal,
+      continuous_real_toNNReal.comp ((hlip k).continuous.add continuous_const)⟩ (2 * M)
+    fun x y => by
+      change dist (h k x + M).toNNReal (h k y + M).toNNReal ≤ 2 * M
+      rw [NNReal.dist_eq, Real.coe_toNNReal _ (by linarith [hge k x]),
+        Real.coe_toNNReal _ (by linarith [hge k y]), abs_sub_le_iff]
+      constructor <;> linarith [hle k x, hle k y, hge k x, hge k y]
+  have hG : ∀ x, ((G x : ℝ≥0) : ℝ≥0∞) = ENNReal.ofReal (h k x + M) := fun _ => rfl
+  have shift : ∀ {Ω'' : Type _} [MeasurableSpace Ω''] (Q : Measure Ω'') [IsProbabilityMeasure Q]
+      (f : Ω'' → ℝ), AEStronglyMeasurable f Q → (∀ x, |f x| ≤ M) →
+      ∫⁻ x, ENNReal.ofReal (f x + M) ∂Q = ENNReal.ofReal ((∫ x, f x ∂Q) + M) := by
+    intro Ω'' _ Q _ f mf bf
+    have i : Integrable f Q := Integrable.of_bound mf M (ae_of_all _ bf)
+    have i' : Integrable (fun x => f x + M) Q := i.add (integrable_const M)
+    rw [← ofReal_integral_eq_lintegral_ofReal i'
+      (ae_of_all _ fun x => show (0 : ℝ) ≤ f x + M by linarith [(abs_le.1 (bf x)).1]),
+      integral_add i (integrable_const M), integral_const]
+    simp
+  have lim : ∫⁻ ω, (G (Z₀ ω) : ℝ≥0∞) ∂P' = ENNReal.ofReal ((∫ ω, h k (Z₀ ω) ∂P') + M) := by
+    simp only [hG]
+    exact shift P' _ (intH k).aestronglyMeasurable fun ω => abs_le.2 ⟨hge _ _, hle _ _⟩
+  have pos : 0 < (∫ ω, g₀ (Z₀ ω) ∂P') + ε + M := by
+    have : -M ≤ ∫ ω, g₀ (Z₀ ω) ∂P' := by
+      have := integral_mono (integrable_const (-M)) intg fun ω => (abs_le.1 (hg₀b (Z₀ ω))).1
+      simpa using this
+    linarith
+  have h5 := (hlaw G).eventually_lt_const
+    (u := ENNReal.ofReal ((∫ ω, g₀ (Z₀ ω) ∂P') + ε + M))
+    (by
+      rw [lim, ENNReal.ofReal_lt_ofReal_iff pos]
+      linarith)
   filter_upwards [h5, hs.mem k] with i hi hik
-  refine le_trans ?_ hi.le
-  refine integral_mono (Integrable.of_bound (hgm i) M (ae_of_all _ fun u => hg i u)) ?_
-    (hdom k i hik)
-  exact Integrable.of_bound ((hlip k).continuous.comp_aestronglyMeasurable (hφ i)) M
-    (ae_of_all _ fun ω => abs_le.2 ⟨hge _ _, hle _ _⟩)
+  have h6 : ENNReal.ofReal ((∫ u, g i u ∂(μ i)) + M) ≤
+      ENNReal.ofReal ((∫ ω, g₀ (Z₀ ω) ∂P') + ε + M) := by
+    rw [← shift (μ i) (g i) (hgm i) (hg i)]
+    refine le_trans (lintegral_mono fun u => ?_) hi.le
+    rw [hG]
+    exact ENNReal.ofReal_le_ofReal (by linarith [hdom k i hik u])
+  rw [ENNReal.ofReal_le_ofReal_iff pos.le] at h6
+  linarith
 
-/-- **Extended continuous mapping theorem.** If `φ i` converges in law to `Z₀` and the bounded
+/-- **Extended continuous mapping theorem.** If `φ i` (which need not be measurable; the laws are
+tested with lower integrals) converges in law to `Z₀` and the bounded
 functions `g i` converge continuously to `g₀` along `φ i`, then their integrals converge. -/
 theorem tendsto_integral_of_continuous_convergence [l.IsCountablyGenerated]
     [∀ i, IsProbabilityMeasure (μ i)] [IsProbabilityMeasure P']
     (hg : ∀ i u, |g i u| ≤ M) (hgm : ∀ i, AEStronglyMeasurable (g i) (μ i))
-    (hφ : ∀ i, AEStronglyMeasurable (φ i) (μ i))
-    (hlaw : ∀ F : E →ᵇ ℝ,
-      Tendsto (fun i => ∫ u, F (φ i u) ∂(μ i)) l (𝓝 (∫ ω, F (Z₀ ω) ∂P')))
+    (hlaw : ∀ F : E →ᵇ ℝ≥0, Tendsto (fun i => ∫⁻ u, (F (φ i u) : ℝ≥0∞) ∂(μ i)) l
+      (𝓝 (∫⁻ ω, (F (Z₀ ω) : ℝ≥0∞) ∂P')))
     (hcc : ∀ x, ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
       ∀ᶠ i in l, ∀ u, dist (φ i u) x < δ → |g i u - g₀ x| ≤ ε)
     (hZ₀ : AEStronglyMeasurable Z₀ P') (hg₀ : AEStronglyMeasurable (fun ω => g₀ (Z₀ ω)) P')
@@ -289,11 +322,11 @@ theorem tendsto_integral_of_continuous_convergence [l.IsCountablyGenerated]
   · simp
   rw [Metric.tendsto_nhds]
   intro ε hε
-  have h1 := eventually_integral_le_of_continuous_convergence (M := M) hg hgm hφ hlaw hcc hZ₀
+  have h1 := eventually_integral_le_of_continuous_convergence (M := M) hg hgm hlaw hcc hZ₀
     hg₀ hg₀b (half_pos hε)
   have h2 := eventually_integral_le_of_continuous_convergence (g := fun i u => -g i u)
     (g₀ := fun x => -g₀ x) (M := M) (fun i u => by simpa using hg i u) (fun i => (hgm i).neg)
-    hφ hlaw (fun x η hη => by
+    hlaw (fun x η hη => by
       obtain ⟨δ, hδ, hev⟩ := hcc x η hη
       refine ⟨δ, hδ, hev.mono fun i hi u hu => ?_⟩
       rw [neg_sub_neg, abs_sub_comm]
