@@ -269,8 +269,8 @@ lemma exists_strip_cell {N : ℕ} (hN : 1 ≤ N) {u : ℂ} (h0 : 0 ≤ u.re) (h1
   have hkN : k ≤ (N : ℤ) - 1 := min_le_right _ _
   have hk0' : (0 : ℝ) ≤ k := by exact_mod_cast hk0
   have hkN' : (k : ℝ) ≤ N - 1 := by exact_mod_cast hkN
-  have d1 : (k : ℝ) ≤ u.re :=
-    le_trans (by exact_mod_cast min_le_left ⌊u.re⌋ ((N : ℤ) - 1)) (Int.floor_le _)
+  have hkf : k ≤ ⌊u.re⌋ := min_le_left _ _
+  have d1 : (k : ℝ) ≤ u.re := le_trans (Int.cast_le.2 hkf) (Int.floor_le _)
   have d2 : u.re ≤ k + 1 := by
     rcases le_total ⌊u.re⌋ ((N : ℤ) - 1) with h | h
     · rw [hk, min_eq_left h]
