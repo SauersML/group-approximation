@@ -171,4 +171,41 @@ theorem le_prod_of_losses {ι : Type*} (l : List ι) (f g e : ι → ℝ) (he : 
         mul_nonpos_of_nonpos_of_nonneg (by linarith) (mul_nonneg (hf i hi) F)
       exact z.trans (mul_nonneg (hg i hi) G)
 
+/-- **The weights, tilted by half of their decay, sum to the relevance.** -/
+theorem sum_tilted_le {S : Finset α} {q n k : α → ℝ} {c Y : ℝ} (hc : 0 ≤ c)
+    (hk : ∀ x ∈ S, 0 ≤ k x) (hn : ∀ x ∈ S, 0 ≤ n x)
+    (hq : ∀ x ∈ S, q x ≤ 2 * (Real.exp (-(c / 2) * k x) * n x) *
+      Real.exp (2 * (Real.exp (-(c / 2) * k x) * n x)))
+    (hY : ∑ x ∈ S, Real.exp (-(c / 4) * k x) * n x ≤ Y) :
+    ∑ x ∈ S, q x * Real.exp (c / 4 * k x) ≤ 2 * Y * Real.exp (2 * Y) := by
+  have term : ∀ x ∈ S, 0 ≤ Real.exp (-(c / 4) * k x) * n x := fun x hx ↦
+    mul_nonneg (Real.exp_pos _).le (hn x hx)
+  have each : ∀ x ∈ S, q x * Real.exp (c / 4 * k x) ≤
+      2 * Real.exp (2 * Y) * (Real.exp (-(c / 4) * k x) * n x) := by
+    intro x hx
+    have one := (single_le_sum term hx).trans hY
+    have half : Real.exp (-(c / 2) * k x) * n x ≤ Real.exp (-(c / 4) * k x) * n x := by
+      refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 ?_) (hn x hx)
+      have := mul_nonneg (show 0 ≤ c / 4 by linarith) (hk x hx)
+      linarith
+    have tilt : Real.exp (-(c / 2) * k x) * n x * Real.exp (c / 4 * k x) =
+        Real.exp (-(c / 4) * k x) * n x := by
+      rw [mul_right_comm, ← Real.exp_add]
+      congr 2
+      ring_nf
+    refine (mul_le_mul_of_nonneg_right (hq x hx) (Real.exp_pos _).le).trans ?_
+    have e : Real.exp (2 * (Real.exp (-(c / 2) * k x) * n x)) ≤ Real.exp (2 * Y) :=
+      Real.exp_le_exp.2 (by linarith)
+    calc 2 * (Real.exp (-(c / 2) * k x) * n x) *
+          Real.exp (2 * (Real.exp (-(c / 2) * k x) * n x)) * Real.exp (c / 4 * k x)
+        = 2 * Real.exp (2 * (Real.exp (-(c / 2) * k x) * n x)) *
+            (Real.exp (-(c / 2) * k x) * n x * Real.exp (c / 4 * k x)) := by ring
+      _ ≤ 2 * Real.exp (2 * Y) * (Real.exp (-(c / 4) * k x) * n x) := by
+          rw [tilt]
+          exact mul_le_mul_of_nonneg_right (by linarith) (term x hx)
+  refine (sum_le_sum each).trans ?_
+  rw [← mul_sum]
+  have := mul_le_mul_of_nonneg_left hY (show 0 ≤ 2 * Real.exp (2 * Y) from by positivity)
+  exact this.trans_eq (by ring)
+
 end ColdIsing.Stepped
