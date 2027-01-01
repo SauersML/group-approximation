@@ -89,4 +89,35 @@ theorem theta_left (J : Joint r N₀ s j σ τ a b)
       · omega
       · exact (loads u' n).2
 
+/-- **`Θ_R` after a junction.** -/
+theorem theta_right (J : Joint r N₀ s j σ τ a b)
+    (h : Env g Q H L M Rm (rest (glue s j a b)) (family (glue s j a b)))
+    (h' : Env g' Q H L M Rm (rest b) (family b)) (big : 4 * Real.sqrt N₀ + 10 < r)
+    (room : 4 ≤ r) (right : ∀ w ∈ R, j + r < tm s w) (card : R.card ≤ N₀) :
+    Theta g Q H M β (rest (glue s j a b)) (family (glue s j a b)) R =
+      Theta g' Q H M β (rest b) (family b) R := by
+  have P : Facts 2 := facts_of_two_le le_rfl
+  have whole : compose (rest (glue s j a b)) (family (glue s j a b)) = glue s j a b :=
+    compose_family P J.config J.few
+  have part : compose (rest b) (family b) = b := compose_family P J.config_right J.few_right
+  refine theta_local le_rfl h h' R (fun u hu y hy ↦ ?_) fun G hG fat ↦ ?_
+  · rw [whole, part]
+    refine J.toJunction.glue_right ?_
+    have := right u hu
+    have h0 := abs_le.1 (hy 0)
+    have h1 := abs_le.1 (hy 1)
+    unfold tm at this ⊢
+    omega
+  · have conf : ∀ c ∈ G, IsConfig 0 c := fun c hc ↦ (hG.separate.1 c hc).config
+    have loads := load_of_fat conf fat card
+    have load : Groups.load Groups.plaqs (insert (rest (glue s j a b)) (family (glue s j a b))) =
+        Groups.plaqs (glue s j a b) := funext fun u ↦ load_config J.config J.few u
+    have load' : Groups.load Groups.plaqs (insert (rest b) (family b)) = Groups.plaqs b :=
+      funext fun u ↦ load_config J.config_right J.few_right u
+    rw [farApart_iff_loads, farApart_iff_loads, load, load']
+    exact J.toJunction.farApart_right big room (fun u' n ↦ right u' (loads u' n).1) fun u' ↦ by
+      by_cases n : Groups.load Groups.plaqs G u' = 0
+      · omega
+      · exact (loads u' n).2
+
 end ColdIsing.Stepped

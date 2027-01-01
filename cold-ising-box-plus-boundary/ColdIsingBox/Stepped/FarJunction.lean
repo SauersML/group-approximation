@@ -75,6 +75,33 @@ theorem far_of_beyond (cl : Clear r N₀ s e ∅ j) (big : 4 * Real.sqrt N₀ + 
       · omega
     linarith
 
+/-- A load before the junction is far from a small load beyond it. -/
+theorem far_of_before (cl : Clear r N₀ s e ∅ j) (big : 4 * Real.sqrt N₀ + 10 < r)
+    {u u' : Cell 2} (hu : tm s u ≤ j + 4) (hu' : j + r < tm s u') {m : ℕ} (hm : m ≤ N₀)
+    (r4 : 4 ≤ r) :
+    Groups.root 2 (Groups.plaqs e u) + Groups.root 2 m < dist u u' := by
+  rw [Groups.dist_eq_gap, root_two, root_two]
+  have sm : Real.sqrt m ≤ Real.sqrt N₀ := Real.sqrt_le_sqrt (by exact_mod_cast hm)
+  have s0 := Real.sqrt_nonneg (N₀ : ℝ)
+  have t := abs_tm_sub_le (s := s) u u'
+  have far : (r : ℤ) - 4 ≤ 2 * (Groups.gap u u' : ℤ) := by
+    have := abs_cases (tm s u' - tm s u)
+    omega
+  have far' : (r : ℝ) - 4 ≤ 2 * (Groups.gap u u' : ℝ) := by exact_mod_cast far
+  rcases le_or_gt (Groups.plaqs e u) N₀ with c | c
+  · have : Real.sqrt (Groups.plaqs e u) ≤ Real.sqrt N₀ := Real.sqrt_le_sqrt (by exact_mod_cast c)
+    linarith
+  · have lt : Real.sqrt m < Real.sqrt (Groups.plaqs e u) :=
+      Real.sqrt_lt_sqrt (Nat.cast_nonneg _) (by exact_mod_cast lt_of_le_of_lt hm c)
+    have out : 2 * Real.sqrt (Groups.plaqs e u) < (Groups.gap u u' : ℝ) := by
+      by_contra g
+      rw [not_lt] at g
+      rcases le_or_gt (tm s u) (j + r) with d | d
+      · obtain ⟨v, tv, gv⟩ := exists_mid (s := s) u u' (m := j + r) (Or.inl ⟨d, hu'.le⟩)
+        exact cl.quiet u v c (abs_le.2 (by omega)) (le_trans (by exact_mod_cast gv) g)
+      · omega
+    linarith
+
 namespace Junction
 
 variable (h : Junction r N₀ s j σ τ a b)
@@ -96,6 +123,23 @@ theorem farApart_left (big : 4 * Real.sqrt N₀ + 10 < r) (r4 : 4 ≤ r)
   refine iff_of_true (fun _ n ↦ ?_) (fun _ n ↦ ?_)
   · exact far_of_beyond h.clear_junction big c.le (left u' n) (small u') r4
   · exact far_of_beyond h.clear_left big c.le (left u' n) (small u') r4
+
+/-- **A small group after the junction sees only the field after it.** -/
+theorem farApart_right (big : 4 * Real.sqrt N₀ + 10 < r) (r4 : 4 ≤ r)
+    (left : ∀ u', Groups.load Groups.plaqs G u' ≠ 0 → j + r < tm s u')
+    (small : ∀ u', Groups.load Groups.plaqs G u' ≤ N₀) :
+    (∀ u u', Groups.plaqs (glue s j a b) u ≠ 0 → Groups.load Groups.plaqs G u' ≠ 0 →
+        Groups.root 2 (Groups.plaqs (glue s j a b) u) +
+          Groups.root 2 (Groups.load Groups.plaqs G u') < dist u u') ↔
+      ∀ u u', Groups.plaqs b u ≠ 0 → Groups.load Groups.plaqs G u' ≠ 0 →
+        Groups.root 2 (Groups.plaqs b u) +
+          Groups.root 2 (Groups.load Groups.plaqs G u') < dist u u' := by
+  refine forall₂_congr fun u u' ↦ ?_
+  rcases le_or_gt (j + 4) (tm s u) with c | c
+  · rw [h.plaqs_gt c]
+  refine iff_of_true (fun _ n ↦ ?_) (fun _ n ↦ ?_)
+  · exact far_of_before h.clear_junction big c.le (left u' n) (small u') r4
+  · exact far_of_before h.clear_right big c.le (left u' n) (small u') r4
 
 end Junction
 
