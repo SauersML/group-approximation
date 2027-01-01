@@ -474,7 +474,9 @@ theorem aestronglyMeasurable_wdiv [IsFiniteMeasure P] {f : Ω → ℝ → ℝ} (
       have h5 : (j.1 : ℝ) * δ n ≤ ((j.1 : ℝ) + 1) * δ n :=
         mul_le_mul_of_nonneg_right (by linarith) (δpos n).le
       unfold incr
-      rw [cid m _ (abs_le.2 ⟨by linarith, h4⟩), cid m _ (abs_le.2 ⟨h3, by linarith⟩)]
+      change _ = f ω (c m (((j.1 : ℝ) + 1) * δ n)) - f ω (c m ((j.1 : ℝ) * δ n))
+      rw [cid m (((j.1 : ℝ) + 1) * δ n) (abs_le.2 ⟨by linarith, h4⟩),
+        cid m ((j.1 : ℝ) * δ n) (abs_le.2 ⟨h3, by linarith⟩)]
     have hz : f ω (c m 0) = 0 := by
       rw [cid m 0 (by rw [abs_zero]; positivity), hf.zero]
     have key : dist (wdiv fun y => f ω (c m y))
