@@ -159,7 +159,7 @@ theorem donsker_continuous [IsProbabilityMeasure P] [IsProbabilityMeasure P']
     rw [back _ _ (hω _), hZ]
   · obtain ⟨δ, δ0, hδ⟩ := tight_of_fluct (l := l) w0 fli hh K hη hε
     refine ⟨δ, δ0, hδ.mono fun i hi => le_trans (measureReal_mono ?_ (measure_ne_top P _)) hi⟩
-    rintro ω ⟨-, x, hx, y, hy, hxy, hb⟩
+    rintro ω ⟨_, x, hx, y, hy, hxy, hb⟩
     simp only [hZ] at hb
     exact ⟨x, hx, y, hy, hxy, hb⟩
 
