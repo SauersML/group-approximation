@@ -266,7 +266,7 @@ theorem plates_single {w : Set (Piece 2)} (hw : IsWall (bad B.b) w) (fin : w.Fin
       exact ⟨(fit.lift_mem P (hov q' hu)).2 hq, (under _ _).trans hu⟩
   have inj : Function.Injective (Walls.lift (k := 2) (level B.b w)) :=
     Function.LeftInverse.injective (g := Walls.lift (-level B.b w))
-      fun q ↦ by simpa using lift_neg_lift (-level B.b w) q
+      fun q ↦ by simpa using lift_neg_lift (level B.b w) q
   unfold platesOver
   rw [img, Set.ncard_image_of_injective _ inj]
 
@@ -388,6 +388,11 @@ theorem family_anchored {E : ℕ} :
     have two : 2 ≤ rad B (Walls.base p) := Nat.le_add_left _ _
     omega
 
+theorem pow_le_exp_log {a : ℝ} (ha : 1 ≤ a) {n m : ℕ} (h : n ≤ m) :
+    a ^ n ≤ Real.exp (Real.log a * m) := by
+  refine (pow_le_pow_right₀ ha h).trans_eq ?_
+  rw [mul_comm, Real.exp_nat_mul, Real.exp_log (lt_of_lt_of_le one_pos ha)]
+
 set_option maxHeartbeats 2000000 in
 /-- **The number of normal blocks grows at most exponentially with excess and duration.** -/
 theorem exists_card_blocks : ∃ c : ℝ, 0 ≤ c ∧
@@ -452,29 +457,37 @@ theorem exists_card_blocks : ∃ c : ℝ, 0 ≤ c ∧
       obtain ⟨d₁, d₂, K', R', F⟩ := exists_frame nm
       obtain ⟨a, b⟩ := frame_eq F F₀ nm nm₀ (by rw [en, n₀]) (by rw [eu, u₀']) (by rw [ev, v₀])
       exact ⟨nm, by rw [en, n₀], le, K', R', a ▸ b ▸ F⟩
-    obtain ⟨𝒜, h𝒜⟩ : ∃ 𝒜, 𝒜 = G.image fun B ↦ codeP B := ⟨_, rfl⟩
-    obtain ⟨𝔘, h𝔘⟩ : ∃ 𝔘, 𝔘 = G.image fun B ↦ cellsU B E := ⟨_, rfl⟩
+    obtain ⟨cp, hcp⟩ : ∃ cp : Block r N₀ s → Finset (Plaq 2), ∀ B, cp B = codeP B :=
+      ⟨_, fun _ ↦ rfl⟩
+    obtain ⟨cu, hcu⟩ : ∃ cu : Block r N₀ s → Finset (Cell 2), ∀ B, cu B = cellsU B E :=
+      ⟨_, fun _ ↦ rfl⟩
+    obtain ⟨fm, hfm⟩ : ∃ fm : Block r N₀ s → Finset (Cell 2 → Col), ∀ B, fm B = family B.b :=
+      ⟨_, fun _ ↦ rfl⟩
+    obtain ⟨𝒜, h𝒜⟩ : ∃ 𝒜, 𝒜 = G.image fun B ↦ cp B := ⟨_, rfl⟩
+    obtain ⟨𝔘, h𝔘⟩ : ∃ 𝔘, 𝔘 = G.image fun B ↦ cu B := ⟨_, rfl⟩
     obtain ⟨fam, hfam⟩ : ∃ fam : Finset (Cell 2) → Finset (Finset (Cell 2 → Col)), ∀ U,
-        fam U = (G.filter fun B ↦ cellsU B E = U).image fun B ↦ family B.b :=
+        fam U = (G.filter fun B ↦ cu B = U).image fun B ↦ fm B :=
       ⟨_, fun _ ↦ rfl⟩
     -- the code is injective
     have code : G.card ≤ (𝒜 ×ˢ 𝔘.sigma fam).card := by
-      refine card_le_card_of_injOn (fun B ↦ (codeP B, ⟨cellsU B E, family B.b⟩))
+      refine card_le_card_of_injOn (fun B ↦ (cp B, ⟨cu B, fm B⟩))
         (fun B hB ↦ ?_) fun B hB B' hB' e ↦ ?_
       · rw [mem_coe] at hB
         rw [mem_coe, mem_product, mem_sigma, h𝒜, h𝔘, hfam]
-        exact ⟨mem_image_of_mem (fun B ↦ codeP B) hB,
-          mem_image_of_mem (fun B ↦ cellsU B E) hB,
-          mem_image_of_mem (fun B ↦ family B.b) (mem_filter.2 ⟨hB, rfl⟩)⟩
+        exact ⟨mem_image_of_mem (fun B ↦ cp B) hB,
+          mem_image_of_mem (fun B ↦ cu B) hB,
+          mem_image_of_mem (fun B ↦ fm B) (mem_filter.2 ⟨hB, rfl⟩)⟩
       · rw [mem_coe] at hB hB'
-        have ec : codeP B = codeP B' := congrArg Prod.fst e
-        have ef : family B.b = family B'.b :=
+        have ec : cp B = cp B' := congrArg Prod.fst e
+        have ef : fm B = fm B' :=
           congrArg (fun q : Finset (Plaq 2) × Σ _ : Finset (Cell 2),
             Finset (Cell 2 → Col) ↦ q.2.2) e
         obtain ⟨m, en, ev⟩ := inG B hB
         obtain ⟨m', en', ev'⟩ := inG B' hB'
         have nm := h B m
         have nm' := h B' m'
+        rw [hcp, hcp] at ec
+        rw [hfm, hfm] at ef
         have er : rest B.b = rest B'.b :=
           rest_eq nm.1 nm'.1 (by rw [en, en']) (by rw [nm.2.1, nm'.2.1]) (by rw [ev, ev']) ec
         have P : Facts 2 := facts_of_two_le le_rfl
@@ -494,6 +507,7 @@ theorem exists_card_blocks : ∃ c : ℝ, 0 ≤ c ∧
           rw [h𝒜, mem_image] at hA
           obtain ⟨B, hB, rfl⟩ := hA
           obtain ⟨nm, en, le, K', R', F⟩ := agree B hB
+          rw [hcp]
           refine ⟨?_, fun p hp ↦ en ▸ codeP_anchored nm F p hp⟩
           have := card_codeP_le B
           omega
@@ -501,10 +515,8 @@ theorem exists_card_blocks : ∃ c : ℝ, 0 ≤ c ∧
       have p : (22 * (E + 32) + 1) * (slabP s c₁ c₂ B₀.n).card ≤ 2310 * (705 * (E + 1)) := by
         refine (Nat.mul_le_mul (show 22 * (E + 32) + 1 ≤ 705 * (E + 1) by omega) z).trans_eq ?_
         ring
-      refine c.trans ((pow_le_pow_right₀ (by norm_num) p).trans_eq ?_)
-      rw [hla, show (4 * ((24 : ℕ) : ℝ)) = 4 * 24 by norm_num]
-      conv_lhs => rw [← Real.exp_log (show (0 : ℝ) < 4 * 24 by norm_num)]
-      rw [← Real.exp_nat_mul]
+      refine c.trans ((pow_le_exp_log (by norm_num) p).trans_eq ?_)
+      rw [hla]
       congr 1
       push_cast
       ring
@@ -514,6 +526,7 @@ theorem exists_card_blocks : ∃ c : ℝ, 0 ≤ c ∧
           rw [h𝔘, mem_image] at hU
           obtain ⟨B, hB, rfl⟩ := hU
           obtain ⟨nm, en, le, K', R', F⟩ := agree B hB
+          rw [hcu]
           exact ⟨card_cellsU_le le, fun x hx ↦ en ▸ cellsU_anchored nm F le x hx⟩
       have z := card_slabC_le s c₁ c₂ B₀.n E
       have p : (882 * (9 * E + 332) + 1) * (slabC s c₁ c₂ B₀.n E).card ≤
@@ -521,10 +534,8 @@ theorem exists_card_blocks : ∃ c : ℝ, 0 ≤ c ∧
         refine (Nat.mul_le_mul
           (show 882 * (9 * E + 332) + 1 ≤ (882 * 341 + 1) * (E + 1) by omega) z).trans_eq ?_
         ring
-      refine c.trans ((pow_le_pow_right₀ (by norm_num) p).trans_eq ?_)
-      rw [hlu, show (4 * ((9 : ℕ) : ℝ)) = 4 * 9 by norm_num]
-      conv_lhs => rw [← Real.exp_log (show (0 : ℝ) < 4 * 9 by norm_num)]
-      rw [← Real.exp_nat_mul]
+      refine c.trans ((pow_le_exp_log (by norm_num) p).trans_eq ?_)
+      rw [hlu]
       congr 1
       push_cast
       ring
@@ -534,12 +545,14 @@ theorem exists_card_blocks : ∃ c : ℝ, 0 ≤ c ∧
       rw [h𝔘, mem_image] at hU
       obtain ⟨B₁, hB₁, e₁⟩ := hU
       have size : U.card ≤ 882 * (9 * E + 332) :=
-        e₁ ▸ card_cellsU_le (agree B₁ hB₁).2.2.1
+        e₁ ▸ (hcu B₁).symm ▸ card_cellsU_le (agree B₁ hB₁).2.2.1
       have c := families (fam U) U (2 * E) fun Fm hF ↦ by
         rw [hfam, mem_image] at hF
         obtain ⟨B, hB, rfl⟩ := hF
         rw [mem_filter] at hB
         obtain ⟨hB, eU⟩ := hB
+        rw [hfm]
+        rw [hcu] at eU
         obtain ⟨std, anc⟩ := family_anchored (B := B) (E := E)
         refine ⟨std, ?_, eU ▸ anc⟩
         have a := sum_size_le (B := B)
