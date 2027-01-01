@@ -684,8 +684,8 @@ lemma dist_cellOf (r : ℝ) : dist ((r : ℝ) : ℂ) (xc (cellOf r)) ≤ 1 := by
   rw [dist_eq_norm]
   refine (Complex.norm_le_abs_re_add_abs_im _).trans ?_
   have e1 : (((r : ℝ) : ℂ) - xc (cellOf r)).re = r - ⌊r⌋ - 1 / 2 := by
-    simp [xc, cellOf, Int.fract]
-    try ring
+    change r - (((⌊r⌋ : ℤ) : ℝ) + 1 / 2) = _
+    ring
   have e2 : (((r : ℝ) : ℂ) - xc (cellOf r)).im = -(1 / 2) := by
     simp [xc, cellOf]
   rw [e1, e2]
