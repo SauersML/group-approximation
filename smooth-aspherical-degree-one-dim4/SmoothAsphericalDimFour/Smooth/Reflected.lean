@@ -130,7 +130,7 @@ theorem exists_sliceChart_reflected {g : J → X → ℝ} (hg : ∀ j, ContMDiff
       field_simp
       ring
   obtain ⟨s, hs⟩ := exists_sliceChart hf hdim (x, u) hsur
-  exact ⟨⟨s.e, s.smooth, s.smooth_symm, fun q hq => hZ ▸ s.mem_iff q hq⟩, hs⟩
+  exact ⟨⟨s.e, s.smooth, s.smooth_symm, fun q hq => by rw [hZ]; exact s.mem_iff q hq⟩, hs⟩
 
 /-- **The reflected set is a smooth manifold.** -/
 theorem reflectedSet_isManifold {g : J → X → ℝ} (hg : ∀ j, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ (g j))

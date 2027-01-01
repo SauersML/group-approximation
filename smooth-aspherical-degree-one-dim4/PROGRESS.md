@@ -1,13 +1,24 @@
 # Progress
 
 Resume from `DESIGN.md`. Push with `[library smooth-aspherical-degree-one-dim4]`. Never build on the Mac.
+CI: the step "Show the errors of all files at once" lists the errors of every file.
 
-## Done
+## Done (check CI for the latest green commit)
 * Package skeleton; the Lean files of `aspherical-hopf-question` copied (namespace `SmoothAsphericalDimFour`).
 * `Challenge.lean`: `Statement` (turn into `theorem ... := by sorry` plus Solution at build-only time).
-* `Smooth/Submanifold.lean`: submanifolds from slice charts (manifold structure, smooth inclusion,
-  corestriction). `Smooth/LevelSet.lean`: slice charts of regular zero sets (inverse function theorem).
+* `Smooth/Submanifold.lean`: submanifolds from slice charts.
+* `Smooth/LevelSet.lean`: regular zero sets are submanifolds.
+* `Smooth/Reflected.lean`: `{(x,u) | u_j^2 = g_j x}` is a smooth manifold, compact if `{g >= 0}` is.
+* `Smooth/Glue.lean`: a space covered by open copies of manifolds with smooth changes is a manifold.
+* `Smooth/Exchange.lean`: the exchange (`IsConical.Exchange`) is smooth if both embeddings and the flip are.
+* `Smooth/Collar.lean`: collar coordinates of a compact regular level set.
+* `Smooth/Product.lean`, `CircleTopClass.lean`: dimension raising by circles.
+* `Reduction.lean`: `statement_of_open : OpenDim4 -> (statement for every n >= 4)`.
 
-## Open (DESIGN.md, "from scratch", items 1-9)
-* 1: reflected manifold as a regular zero set; gluing along an open diffeomorphism; torus product.
-* 2-9: everything else.
+## Open: `OpenDim4` (a `Witness 4`)
+DESIGN.md "from scratch" items 2-9, and:
+* `Reflected F ≃ₜ {u^2 = g}` (Davis' files use the collared `Reflected`). Route: flows of a vector field
+  `V` with `dg_1 V = 1`, `dg_k V = 0` near the corner, one mirror at a time (topological collars suffice).
+  Needs continuous local flows on a compact piece of a manifold.
+* the conical structure on the neighbourhood `O`: take the core to be a smooth compact neighbourhood `N`
+  of the polyhedron (`{F >= 1/2}`), `ρ` the collar coordinate (`Smooth/Collar.lean`). Then the flip is smooth.

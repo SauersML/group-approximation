@@ -62,8 +62,6 @@ theorem exists_isManifold_of_cover {K Z : Type*} [TopologicalSpace Z] {M : K →
           rw [inc_target]
           exact ⟨X₀ z, hX z⟩
         have h2 : (inc z).symm z = X₀ z := by
-          conv_lhs => rw [← hX z]
-          rw [hX z]
           have := inc_left z (X₀ z)
           rwa [hX z] at this
         refine ⟨h1, ?_⟩
