@@ -46,39 +46,90 @@ theorem abs_Bfun_eq {r : ℝ} (h0 : 0 < r) (h2 : r < 2) (t : ℝ) (m' : ℕ) (v'
       = ‖core (v' - w + (m' - j : ℕ)).toNat (-((m' - j : ℕ) : ℤ)) t r‖ := by
   rw [← Bfun_eq_core h0 h2 t m' v' j w hk, Complex.norm_real, Real.norm_eq_abs]
 
+/-- Beyond the range of the circle formula the values are at most `1`. -/
+theorem abs_Bfun_le_one {t : ℝ} (ht : 0 ≤ t) (m' : ℕ) (v' : ℤ) (j : ℕ) (w : ℤ)
+    (hk : v' - w + (m' - j : ℕ) < 0) : |Bfun t m' v' j w| ≤ 1 := by
+  set k := m' - j with hkd
+  set N : ℤ := v' - w + k with hN
+  have h := Sbar_eq_zero_circle (r := 1 / 2) (by norm_num) (by norm_num) t k w v'
+  have hS : |Sbar t k w v'| ≤ (2 : ℝ) ^ (-N) * 2 ^ k * Real.exp (t / 2) := by
+    rw [← Real.norm_eq_abs, ← Complex.norm_real, h, norm_mul, norm_pow, norm_neg, norm_one,
+      one_pow, one_mul]
+    refine norm_avg_le fun θ => ?_
+    have hω : ‖circleMap 0 (1 / 2) θ‖ = 1 / 2 := by
+      rw [norm_circleMap_zero, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
+    have h1 : 1 / 2 ≤ ‖1 - circleMap 0 (1 / 2) θ‖ := by
+      have := norm_sub_norm_le (1 : ℂ) (circleMap 0 (1 / 2) θ)
+      rw [norm_one, hω] at this
+      linarith
+    have hre : (circleMap 0 (1 / 2) θ).re ≤ 1 / 2 := by
+      have := Complex.re_le_norm (circleMap 0 (1 / 2) θ)
+      rwa [hω] at this
+    rw [norm_mul, norm_mul, norm_zpow, norm_zpow, hω, Complex.norm_exp, ← hN]
+    refine mul_le_mul (mul_le_mul ?_ (le_of_eq ?_) (by positivity) (by positivity))
+      (Real.exp_le_exp.2 ?_) (Real.exp_nonneg _) (by positivity)
+    · have e : N = -((-N).toNat : ℤ) := by omega
+      have e' : -N = ((-N).toNat : ℤ) := by omega
+      rw [e', zpow_natCast, e, zpow_neg, zpow_natCast, ← inv_pow]
+      have : (- -((-N).toNat : ℤ)).toNat = (-N).toNat := by omega
+      rw [this]
+      refine pow_le_pow_left₀ (inv_nonneg.2 (norm_nonneg _)) ?_ _
+      exact inv_le_of_inv_le₀ (by norm_num) (by rw [inv_eq_one_div]; exact h1)
+    · rw [zpow_neg, zpow_natCast, one_div, inv_pow, inv_inv]
+    · rw [Complex.re_ofReal_mul]
+      have := mul_le_mul_of_nonneg_left hre ht
+      linarith
+  unfold Bfun
+  rw [← hkd, abs_mul, abs_mul, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul,
+    Real.abs_exp, abs_of_pos (zpow_pos two_pos _)]
+  refine (mul_le_mul_of_nonneg_left hS (by positivity)).trans_eq ?_
+  have e1 : (2 : ℝ) ^ (v' - w) * 2 ^ (-N) * 2 ^ k = 1 := by
+    rw [← zpow_natCast (2 : ℝ) k, ← zpow_add₀ two_ne_zero, ← zpow_add₀ two_ne_zero,
+      show v' - w + -N + (k : ℤ) = 0 by omega, zpow_zero]
+  have e2 : Real.exp (-t / 2) * Real.exp (t / 2) = 1 := by
+    rw [← Real.exp_add, show -t / 2 + t / 2 = 0 by ring, Real.exp_zero]
+  calc Real.exp (-t / 2) * 2 ^ (v' - w) * (2 ^ (-N) * 2 ^ k * Real.exp (t / 2))
+      = (Real.exp (-t / 2) * Real.exp (t / 2)) * (2 ^ (v' - w) * 2 ^ (-N) * 2 ^ k) := by ring
+    _ = 1 := by rw [e1, e2, one_mul]
+
 variable {α : Type*} {l : Filter α}
 
-/-- **The walk side.** -/
-theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α → ℕ} {v' w c : α → ℤ}
-    {y : α → ℕ → ℤ} {h : ℝ → ℝ} {T X D a C : ℝ} (hT : 0 < T) (hC : 0 ≤ C)
+/-- **The walk side.** A bound for all starting points, and the limit from almost every one. -/
+theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α → ℕ} {v' c : α → ℤ}
+    {y : α → ℕ → ℤ} {h : ℝ → ℝ} {T X D C : ℝ} (hT : 0 < T) (hC : 0 ≤ C)
     (hδ : ∀ i, 0 < δ i) (h0 : Tendsto δ l (𝓝 0))
     (htime : Tendsto (fun i => δ i ^ 3 * t i) l (𝓝 (2 * T)))
     (hX : Tendsto (fun i => δ i ^ 2 * (t i / 4 - (v' i - c i) - m' i)) l (𝓝 X))
     (hD : Tendsto (fun i => δ i * (t i / 2 - (v' i - c i) - 2 * m' i)) l (𝓝 D))
-    (hw : Tendsto (fun i => δ i * (w i - c i)) l (𝓝 a))
     (hh : Continuous h)
     (hy : ∀ b : ℝ, ∀ e > 0, ∀ᶠ i in l, ∀ j : ℕ, δ i ^ 2 * j ≤ b →
       |δ i * (y i j + 2 * j - c i) - h (δ i ^ 2 * j)| < e)
-    (hyb : ∀ᶠ i in l, ∀ j ≤ m' i, |δ i * (y i j + 2 * j - c i)| ≤ C * (1 + δ i ^ 2 * j))
-    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
-    (hW : StandardBM P W)
-    (hcont : ∀ᵐ ω ∂(P.prod P),
-      ContinuousAt (hit fun σ : ℝ≥0 => twoSided (√2) W ω σ - h σ) (-a)) :
-    ∃ M : ℝ, 0 ≤ M ∧ Tendsto (fun i => (δ i)⁻¹ * walkSum (y i)
-        (Bfun (t i) (m' i) (v' i)) (m' i + 1) 0 (w i)) l
-      (𝓝 (∫ ω, limitVal h (fun σ z => clip M (S T (X - σ) (D + z))) a
-        (twoSided (√2) W ω) ∂(P.prod P))) := by
+    (hyb : ∀ᶠ i in l, ∀ j ≤ m' i, |δ i * (y i j + 2 * j - c i)| ≤ C * (1 + δ i ^ 2 * j)) :
+    (∀ μ : ℝ, 0 ≤ μ → ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ i in l, ∀ w : ℤ,
+      |(δ i)⁻¹ * walkSum (y i) (Bfun (t i) (m' i) (v' i)) (m' i + 1) 0 w|
+        ≤ K * Real.exp (μ * min (δ i * (w - c i)) 0)
+          + (if T / (8 * δ i ^ 2) < δ i * (w - c i) then (δ i)⁻¹ else 0)) ∧
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ (a : ℝ) (w : α → ℤ),
+      Tendsto (fun i => δ i * (w i - c i)) l (𝓝 a) →
+      ∀ {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+        {W : ℝ≥0 → Ω → ℝ}, StandardBM P W →
+      (∀ᵐ ω ∂(P.prod P),
+        ContinuousAt (hit fun σ : ℝ≥0 => twoSided (√2) W ω σ - h σ) (-a)) →
+      Tendsto (fun i => (δ i)⁻¹ * walkSum (y i)
+          (Bfun (t i) (m' i) (v' i)) (m' i + 1) 0 (w i)) l
+        (𝓝 (∫ ω, limitVal h (fun σ z => clip M (S T (X - σ) (D + z))) a
+          (twoSided (√2) W ω) ∂(P.prod P))) := by
   set K : ℝ := |X| + |D| + C + C * T + 3 with hK
   have hCT : 0 ≤ C * T := mul_nonneg hC hT.le
   have hK0 : 0 ≤ K := by positivity
   obtain ⟨M, κ, δ₀, hM, hκ, hδ₀, hdec⟩ := exists_decay (K := K) (C := C) hT hK0 hC
-  set δ₁ : ℝ := min δ₀ (min 1 (T / (4 * (K + |a| + 2)))) with hδ₁
+  set δ₁ : ℝ := min δ₀ (min 1 (T / (4 * (K + 2)))) with hδ₁
   have hδ₁0 : 0 < δ₁ := lt_min hδ₀ (lt_min one_pos (div_pos hT (by positivity)))
   set Good : α → Prop := fun i => δ i ≤ δ₁ ∧ 99 / 100 * T ≤ δ i ^ 3 * t i / 2 ∧
     δ i ^ 3 * t i / 2 ≤ 101 / 100 * T ∧
     |δ i ^ 2 * (t i / 4 - (v' i - c i) - m' i) - X| ≤ 1 ∧
     |δ i * (t i / 2 - (v' i - c i) - 2 * m' i) - D| ≤ 1 ∧
-    δ i ^ 3 * m' i ≤ 51 / 100 * T ∧ |δ i * (w i - c i) - a| ≤ 1 ∧
+    δ i ^ 3 * m' i ≤ 51 / 100 * T ∧
     (∀ j ≤ m' i, |δ i * (y i j + 2 * j - c i)| ≤ C * (1 + δ i ^ 2 * j)) with hGood
   -- the number of levels
   have hm3 : Tendsto (fun i => δ i ^ 3 * m' i) l (𝓝 (T / 2)) := by
@@ -104,14 +155,14 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
       htime'.eventually_le_const (show T < 101 / 100 * T by linarith),
       near1 _ _ hX, near1 _ _ hD,
       hm3.eventually_le_const (show T / 2 < 51 / 100 * T by linarith),
-      near1 _ _ hw, hyb] with i a1 a2 a3 a4 a5 a6 a7 a8
-    exact ⟨a1, a2, a3, a4, a5, a6, a7, a8⟩
+      hyb] with i a1 a2 a3 a4 a5 a6 a8
+    exact ⟨a1, a2, a3, a4, a5, a6, a8⟩
   -- the kernel estimate
   have hest : ∀ i, Good i → ∀ (j : ℕ) (v : ℤ), j ≤ m' i → y i j < v →
       0 ≤ v' i - v + (m' i - j : ℕ) →
       |(δ i)⁻¹ * Bfun (t i) (m' i) (v' i) j v| ≤ M * Real.exp (-(κ * (δ i ^ 2 * j) ^ 3)) := by
     intro i hi j v hj hv hp
-    obtain ⟨a1, a2, a3, a4, a5, a6, -, a8⟩ := hi
+    obtain ⟨a1, a2, a3, a4, a5, a6, a8⟩ := hi
     have hd := hδ i
     have hd1 : δ i ≤ 1 := a1.trans ((min_le_right _ _).trans (min_le_left _ _))
     set σ : ℝ := δ i ^ 2 * j with hσ
@@ -180,50 +231,52 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
     rw [abs_mul, abs_inv, abs_of_pos hd, abs_Bfun_eq hr0 hr2 _ _ _ _ _ hp]
     exact hb
   -- positivity of the exponent at the points that the walk can reach
-  have hpos : ∀ i, Good i → ∀ (j : ℕ) (u : ℝ) (v : ℤ), j ≤ m' i →
-      u = δ i * (v + 2 * j - c i) → δ i * u ≤ C + C * T + |a| + 2 →
-      0 ≤ v' i - v + (m' i - j : ℕ) := by
-    intro i hi j u v hj hu hub
-    obtain ⟨a1, a2, -, a4, -, a6, -, -⟩ := hi
+  have hpos : ∀ i, Good i → ∀ (j : ℕ) (v : ℤ), j ≤ m' i →
+      δ i ^ 2 * (δ i * (v + 2 * j - c i)) ≤ T / 8 → 0 ≤ v' i - v + (m' i - j : ℕ) := by
+    intro i hi j v hj hub
+    obtain ⟨a1, a2, -, a4, -, a6, -⟩ := hi
     have hd := hδ i
-    have hd1 : δ i ≤ 1 := a1.trans ((min_le_right _ _).trans (min_le_left _ _))
-    have hd2 : δ i * (4 * (K + |a| + 2)) ≤ T := by
+    have hd2 : δ i * (4 * (K + 2)) ≤ T := by
       have := a1.trans ((min_le_right _ _).trans (min_le_right _ _))
       rwa [le_div_iff₀ (by positivity)] at this
     set σ : ℝ := δ i ^ 2 * j with hσ
+    set u : ℝ := δ i * (v + 2 * j - c i) with hu
     have hσ0 : 0 ≤ σ := by positivity
-    have hσδ : σ * δ i ≤ 51 / 100 * T := by
-      refine le_trans ?_ a6
-      have e : σ * δ i = δ i ^ 3 * j := by rw [hσ]; ring
-      rw [e]
-      exact mul_le_mul_of_nonneg_left (by exact_mod_cast hj) (pow_nonneg hd.le 3)
     have hpR : ((v' i - v + (m' i - j : ℕ) : ℤ) : ℝ) = v' i - v + (m' i - j) := by
       push_cast [Nat.cast_sub hj]
       ring
     have hE : δ i ^ 2 * (t i / 4 - (v' i - v + (m' i - j)))
         = δ i ^ 2 * (t i / 4 - (v' i - c i) - m' i) - σ + δ i * u := by
       rw [hσ, hu]; ring
-    have hEle : δ i ^ 2 * (t i / 4 - (v' i - v + (m' i - j))) ≤ K + |a| := by
-      rw [hE, hK]
-      have := (abs_le.1 a4).2
-      have := le_abs_self X
-      have := abs_nonneg D
-      linarith
     have hq : 0 ≤ δ i ^ 2 * (v' i - v + (m' i - j)) := by
-      have h5 : K + |a| ≤ δ i ^ 2 * (t i / 4) := by
-        have h6 : 99 / 200 * T ≤ δ i * (δ i ^ 2 * (t i / 4)) := by
-          have e1 : δ i * (δ i ^ 2 * (t i / 4)) = δ i ^ 3 * t i / 2 / 2 := by ring
-          rw [e1]
+      have h6 : 99 / 200 * T ≤ δ i * (δ i ^ 2 * (t i / 4)) := by
+        have e1 : δ i * (δ i ^ 2 * (t i / 4)) = δ i ^ 3 * t i / 2 / 2 := by ring
+        rw [e1]
+        linarith
+      have h7 : δ i * (δ i * u) ≤ T / 8 := le_trans (le_of_eq (by ring)) hub
+      have h8 : δ i * (δ i ^ 2 * (t i / 4 - (v' i - c i) - m' i) - σ + δ i * u)
+          ≤ δ i * (|X| + 1) + T / 8 := by
+        have h9 : δ i ^ 2 * (t i / 4 - (v' i - c i) - m' i) - σ ≤ |X| + 1 := by
+          have := (abs_le.1 a4).2
+          have := le_abs_self X
           linarith
-        have h7 : δ i * (K + |a|) ≤ δ i * (δ i ^ 2 * (t i / 4)) := by
-          refine le_trans ?_ h6
-          have e1 : δ i * (4 * (K + |a| + 2)) = 4 * (δ i * (K + |a|)) + 8 * δ i := by ring
+        have h10 := mul_le_mul_of_nonneg_left h9 hd.le
+        rw [mul_add]
+        linarith
+      have h11 : δ i * (|X| + 1) ≤ T / 4 := by
+        have h12 : |X| + 1 ≤ K + 2 := by
+          have := abs_nonneg D
+          rw [hK]
           linarith
-        exact le_of_mul_le_mul_left h7 hd
-      have e1 : δ i ^ 2 * (v' i - v + (m' i - j))
-          = δ i ^ 2 * (t i / 4) - δ i ^ 2 * (t i / 4 - (v' i - v + (m' i - j))) := by ring
-      rw [e1]
-      linarith
+        have := mul_le_mul_of_nonneg_left h12 hd.le
+        linarith
+      have h13 : 0 ≤ δ i * (δ i ^ 2 * (v' i - v + (m' i - j))) := by
+        have e1 : δ i * (δ i ^ 2 * (v' i - v + (m' i - j)))
+            = δ i * (δ i ^ 2 * (t i / 4))
+              - δ i * (δ i ^ 2 * (t i / 4 - (v' i - v + (m' i - j)))) := by ring
+        rw [e1, hE]
+        linarith
+      exact nonneg_of_mul_nonneg_right h13 hd
     have := nonneg_of_mul_nonneg_right hq (pow_pos hd 2)
     rw [← hpR] at this
     exact_mod_cast this
@@ -238,6 +291,69 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
     split_ifs with hc
     · exact hest i hc.1 j v hc.2.1 hc.2.2.2 hc.2.2.1
     · rw [abs_zero]; positivity
+  -- at the first passage the truncated data are the true ones
+  have hat : ∀ i, Good i → ∀ (j : ℕ) (v : ℤ), j ≤ m' i → y i j < v →
+      δ i ^ 2 * (δ i * (v + 2 * j - c i)) ≤ T / 8 →
+      Bt i j v = (δ i)⁻¹ * Bfun (t i) (m' i) (v' i) j v := by
+    intro i hi j v hj hv hub
+    simp only [hBt]
+    rw [if_pos ⟨hi, hj, hpos i hi j v hj hub, hv⟩]
+  have hsmall : ∀ B : ℝ, 0 ≤ B → ∀ᶠ i in l, ∀ (j : ℕ) (v : ℤ), j ≤ m' i → Good i →
+      δ i * (v + 2 * j - c i) ≤ C * (1 + δ i ^ 2 * j) + B →
+      δ i ^ 2 * (δ i * (v + 2 * j - c i)) ≤ T / 8 := by
+    intro B hB
+    have h1 := h0.mul_const (C + C * T + B)
+    rw [zero_mul] at h1
+    filter_upwards [h1.eventually_le_const (show 0 < T / 8 by linarith)] with i hi j v hj hg hu
+    have hd := hδ i
+    have hd1 : δ i ≤ 1 := hg.1.trans ((min_le_right _ _).trans (min_le_left _ _))
+    have hd3 : δ i ^ 3 * j ≤ 51 / 100 * T :=
+      (mul_le_mul_of_nonneg_left (by exact_mod_cast hj) (pow_nonneg hd.le 3)).trans
+        hg.2.2.2.2.2.1
+    refine (mul_le_mul_of_nonneg_left hu (sq_nonneg _)).trans (le_trans ?_ hi)
+    have e1 : δ i ^ 2 * (C * (1 + δ i ^ 2 * j) + B)
+        = δ i * (C * δ i + C * (δ i ^ 3 * j) + B * δ i) := by ring
+    rw [e1]
+    refine mul_le_mul_of_nonneg_left ?_ hd.le
+    have h2 : C * δ i ≤ C := mul_le_of_le_one_right hC hd1
+    have h3 : C * (δ i ^ 3 * j) ≤ C * T := mul_le_mul_of_nonneg_left (by linarith) hC
+    have h4 : B * δ i ≤ B := mul_le_of_le_one_right hB hd1
+    linarith
+  have hhit : ∀ i, Good i → (∀ (j : ℕ) (v : ℤ), j ≤ m' i → Good i →
+        δ i * (v + 2 * j - c i) ≤ C * (1 + δ i ^ 2 * j) + 1 →
+        δ i ^ 2 * (δ i * (v + 2 * j - c i)) ≤ T / 8) →
+      ∀ (j : ℕ) (v : ℤ), 1 ≤ j → j < m' i + 1 → y i j < v → (0 < j → v < y i (j - 1)) →
+      Bt i j v = (δ i)⁻¹ * Bfun (t i) (m' i) (v' i) j v := by
+    intro i hi hs j v hj1 hj hv hv'
+    refine hat i hi j v (by omega) hv (hs j v (by omega) hi ?_)
+    have hd := hδ i
+    have hd1 : δ i ≤ 1 := hi.1.trans ((min_le_right _ _).trans (min_le_left _ _))
+    have h1 := hv' (by omega)
+    have h2 := (abs_le.1 (hi.2.2.2.2.2.2 (j - 1) (by omega))).2
+    have h3 : (v : ℝ) + 1 ≤ y i (j - 1) := by exact_mod_cast h1
+    have h4 : ((j - 1 : ℕ) : ℝ) = j - 1 := by rw [Nat.cast_sub hj1, Nat.cast_one]
+    rw [h4] at h2
+    have h5 : δ i * (v + 2 * j - c i) ≤ δ i * (y i (j - 1) + 2 * ((j : ℝ) - 1) - c i) + δ i := by
+      have := mul_le_mul_of_nonneg_left
+        (show (v : ℝ) + 2 * j - c i ≤ (y i (j - 1) + 2 * ((j : ℝ) - 1) - c i) + 1 by linarith)
+        hd.le
+      linarith
+    have h6 : C * (1 + δ i ^ 2 * ((j : ℝ) - 1)) ≤ C * (1 + δ i ^ 2 * j) :=
+      mul_le_mul_of_nonneg_left (by nlinarith [sq_nonneg (δ i)]) hC
+    linarith
+  -- below the boundary at level `0` the walk only sees the first passage
+  have heq : ∀ i, Good i → (∀ (j : ℕ) (v : ℤ), j ≤ m' i → Good i →
+        δ i * (v + 2 * j - c i) ≤ C * (1 + δ i ^ 2 * j) + 1 →
+        δ i ^ 2 * (δ i * (v + 2 * j - c i)) ≤ T / 8) → ∀ w : ℤ, ¬ y i 0 < w →
+      walkSum (y i) (Bt i) (m' i + 1) 0 w
+        = walkSum (y i) (fun j v => (δ i)⁻¹ * Bfun (t i) (m' i) (v' i) j v) (m' i + 1) 0 w := by
+    intro i hi hs w hw0
+    rw [walkSum, walkSum, if_neg hw0, if_neg hw0]
+    refine tsum_congr fun q => ?_
+    rw [walkSum_congr (y i) (m' i + 1) 1 (hhit i hi hs) (m' i) (0 + 1) (by omega) (by omega) _
+      fun _ => ?_]
+    simp only [zero_add, Nat.sub_self]
+    omega
   have hBtM' : ∀ i j v, |Bt i j v| ≤ M := by
     intro i j v
     refine (hBtM i j v).trans (mul_le_of_le_one_right hM.le (Real.exp_le_one_iff.2 ?_))
@@ -253,6 +369,82 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
     refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)
     push_cast
     linarith
+  refine ⟨fun μ hμ => ?_, M, hM.le, fun a w hw => ?_⟩
+  · set A : ℝ := μ * C + μ ^ 2 with hA
+    set K' : ℝ := M * Real.exp (μ * C + A * Real.sqrt (A / κ) + μ * C) with hK'
+    have hA0 : 0 ≤ A := by positivity
+    have hMK : M * Real.exp (μ * C) ≤ K' := by
+      refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hM.le
+      have h1 : 0 ≤ A * Real.sqrt (A / κ) := mul_nonneg hA0 (Real.sqrt_nonneg _)
+      have h2 : 0 ≤ μ * C := mul_nonneg hμ hC
+      linarith
+    have hμδ : ∀ᶠ i in l, μ * δ i ≤ 1 := by
+      have := h0.const_mul μ
+      rw [mul_zero] at this
+      exact this.eventually_le_const one_pos
+    refine ⟨K', mul_nonneg hM.le (Real.exp_nonneg _), ?_⟩
+    filter_upwards [hgood, hμδ, hsmall 1 zero_le_one] with i hi hμi hs w
+    have hd := hδ i
+    set z : ℝ := δ i * (w - c i) with hz
+    have hy0 := abs_le.1 (hi.2.2.2.2.2.2 0 (Nat.zero_le _))
+    rw [Nat.cast_zero, mul_zero, add_zero, mul_one, mul_zero, add_zero] at hy0
+    rw [← walkSum_const_mul]
+    have hite : (0 : ℝ) ≤ if T / (8 * δ i ^ 2) < z then (δ i)⁻¹ else 0 := by
+      split_ifs
+      · exact inv_nonneg.2 hd.le
+      · exact le_rfl
+    by_cases hw0 : y i 0 < w
+    swap
+    · rw [← heq i hi hs w hw0]
+      have hzC : z ≤ C := by
+        have h1 : (w : ℝ) ≤ y i 0 := by exact_mod_cast not_lt.1 hw0
+        exact (mul_le_mul_of_nonneg_left (by linarith) hd.le).trans hy0.2
+      have hc := abs_walkSum_le_of_cubic (y i) (Bt i) (m' i + 1) (c i) (δ := δ i) (μ := μ)
+        (K := M) (κ := κ) (C := C) hd hμ hμi hM.le hκ hC
+        (fun j hj => neg_le_of_abs_le (hi.2.2.2.2.2.2 j (by omega)))
+        (fun j v _ _ _ => hBtM i j v) w
+      refine hc.trans (le_add_of_le_of_nonneg ?_ hite)
+      rw [← hA, ← hz, hK', mul_assoc, ← Real.exp_add]
+      refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hM.le
+      have h2 : μ * z ≤ μ * min z 0 + μ * C := by
+        rw [← mul_add]
+        refine mul_le_mul_of_nonneg_left ?_ hμ
+        rcases le_total z 0 with h | h
+        · rw [min_eq_left h]; linarith
+        · rw [min_eq_right h]; linarith
+      linarith
+    · rw [walkSum, if_pos hw0]
+      have hzC : -C ≤ z := by
+        have h1 : (y i 0 : ℝ) ≤ w := by exact_mod_cast hw0.le
+        exact hy0.1.trans (mul_le_mul_of_nonneg_left (by linarith) hd.le)
+      by_cases hp : 0 ≤ v' i - w + (m' i - 0 : ℕ)
+      · have h1 := hest i hi 0 w (Nat.zero_le _) hw0 hp
+        rw [Nat.cast_zero, mul_zero, zero_pow three_ne_zero, mul_zero, neg_zero, Real.exp_zero,
+          mul_one] at h1
+        refine h1.trans (le_add_of_le_of_nonneg ?_ hite)
+        have h2 : M ≤ M * Real.exp (μ * C) * Real.exp (μ * min z 0) := by
+          rw [mul_assoc, ← Real.exp_add]
+          refine le_mul_of_one_le_right hM.le (Real.one_le_exp ?_)
+          rw [← mul_add]
+          refine mul_nonneg hμ ?_
+          rcases le_total z 0 with h | h
+          · rw [min_eq_left h]; linarith
+          · rw [min_eq_right h]; linarith
+        exact h2.trans (mul_le_mul_of_nonneg_right hMK (Real.exp_nonneg _))
+      · have hfar : T / (8 * δ i ^ 2) < z := by
+          by_contra hcon
+          refine hp (hpos i hi 0 w (Nat.zero_le _) ?_)
+          rw [Nat.cast_zero, mul_zero, add_zero, ← hz]
+          refine (mul_le_mul_of_nonneg_left (not_lt.1 hcon) (sq_nonneg _)).trans_eq ?_
+          field_simp
+        have ht0 : 0 ≤ t i := by
+          have h1 : 0 < δ i ^ 3 * t i / 2 := lt_of_lt_of_le (by positivity) hi.2.1
+          exact (pos_of_mul_pos_right (by linarith : 0 < δ i ^ 3 * t i) (by positivity)).le
+        rw [if_pos hfar, abs_mul, abs_inv, abs_of_pos hd]
+        refine le_add_of_nonneg_of_le (mul_nonneg (mul_nonneg hM.le (Real.exp_nonneg _))
+          (Real.exp_nonneg _)) (mul_le_of_le_one_right (inv_nonneg.2 hd.le) ?_)
+        exact abs_Bfun_le_one ht0 _ _ _ _ (not_le.1 hp)
+  intro Ω _ P _ W hW hcont
   have H : WalkScaling l δ (fun i => m' i + 1) y w c Bt h Bl a M := by
     refine ⟨hδ, h0, hm2, hw, hy, hBtM', ?_, ?_, hh, ?_, fun σ z => abs_clip_le hM.le _⟩
     rotate_left
@@ -389,61 +581,26 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
       rw [Metric.mem_ball, Real.dist_eq]
       exact hj2.trans_le (min_le_right _ _)
     exact hUV ⟨q1, q2⟩ hv
-  refine ⟨M, hM.le, (tendsto_walkSum H hW hcont).congr' ?_⟩
-  filter_upwards [hgood] with i hi
+  refine (tendsto_walkSum H hW hcont).congr' ?_
+  have hw1 : ∀ᶠ i in l, |δ i * (w i - c i) - a| ≤ 1 := by
+    filter_upwards [Metric.tendsto_nhds.1 hw 1 one_pos] with i hi
+    exact (Real.dist_eq (δ i * (w i - c i)) a ▸ hi).le
+  filter_upwards [hgood, hw1, hsmall (|a| + 1) (by positivity)] with i hi hwi hs
   rw [← walkSum_const_mul]
-  have hw1 := (abs_le.1 hi.2.2.2.2.2.2.1).2
-  have hd := hδ i
-  have hd1 : δ i ≤ 1 := hi.1.trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hat : ∀ (j : ℕ) (v : ℤ), j ≤ m' i → y i j < v →
-      δ i * (v + 2 * j - c i) ≤ C * (1 + δ i ^ 2 * j) + |a| + 2 →
-      Bt i j v = (δ i)⁻¹ * Bfun (t i) (m' i) (v' i) j v := by
-    intro j v hj hv hub
-    simp only [hBt]
-    have hδu : δ i * (δ i * (v + 2 * j - c i)) ≤ C + C * T + |a| + 2 := by
-      have hd3 : δ i ^ 3 * j ≤ 51 / 100 * T :=
-        (mul_le_mul_of_nonneg_left (by exact_mod_cast hj) (pow_nonneg hd.le 3)).trans
-          hi.2.2.2.2.2.1
-      have h1 := mul_le_mul_of_nonneg_left hub hd.le
-      have e1 : δ i * (C * (1 + δ i ^ 2 * j) + |a| + 2)
-          = C * δ i + C * (δ i ^ 3 * j) + δ i * (|a| + 2) := by ring
-      have h2 : C * δ i ≤ C := mul_le_of_le_one_right hC hd1
-      have h3 : C * (δ i ^ 3 * j) ≤ C * T :=
-        mul_le_mul_of_nonneg_left (by linarith) hC
-      have h4 : δ i * (|a| + 2) ≤ |a| + 2 :=
-        mul_le_of_le_one_left (by positivity) hd1
-      linarith
-    rw [if_pos ⟨hi, hj, hpos i hi j _ v hj rfl hδu, hv⟩]
-  have hhit : ∀ (j : ℕ) (v : ℤ), 1 ≤ j → j < m' i + 1 → y i j < v → (0 < j → v < y i (j - 1)) →
-      Bt i j v = (δ i)⁻¹ * Bfun (t i) (m' i) (v' i) j v := by
-    intro j v hj1 hj hv hv'
-    refine hat j v (by omega) hv ?_
-    have h1 := hv' (by omega)
-    have h2 := (abs_le.1 (hi.2.2.2.2.2.2.2 (j - 1) (by omega))).2
-    have h3 : (v : ℝ) + 1 ≤ y i (j - 1) := by exact_mod_cast h1
-    have h4 : ((j - 1 : ℕ) : ℝ) = j - 1 := by rw [Nat.cast_sub hj1, Nat.cast_one]
-    rw [h4] at h2
-    have h5 : δ i * (v + 2 * j - c i) ≤ δ i * (y i (j - 1) + 2 * ((j : ℝ) - 1) - c i) + δ i := by
-      have := mul_le_mul_of_nonneg_left
-        (show (v : ℝ) + 2 * j - c i ≤ (y i (j - 1) + 2 * ((j : ℝ) - 1) - c i) + 1 by linarith)
-        hd.le
-      linarith
-    have h6 : C * (1 + δ i ^ 2 * ((j : ℝ) - 1)) ≤ C * (1 + δ i ^ 2 * j) :=
-      mul_le_mul_of_nonneg_left (by nlinarith [sq_nonneg (δ i)]) hC
+  have hs1 : ∀ (j : ℕ) (v : ℤ), j ≤ m' i → Good i →
+      δ i * (v + 2 * j - c i) ≤ C * (1 + δ i ^ 2 * j) + 1 →
+      δ i ^ 2 * (δ i * (v + 2 * j - c i)) ≤ T / 8 := by
+    intro j v hj hg hu
     have := abs_nonneg a
+    exact hs j v hj hg (by linarith)
+  by_cases hw0 : y i 0 < w i
+  · change walkSum (y i) (Bt i) (m' i + 1) 0 (w i) = _
+    rw [walkSum, walkSum, if_pos hw0, if_pos hw0]
+    refine hat i hi 0 (w i) (Nat.zero_le _) hw0 (hs 0 (w i) (Nat.zero_le _) hi ?_)
+    have h1 := (abs_le.1 hwi).2
+    have h2 := le_abs_self a
+    rw [Nat.cast_zero, mul_zero, add_zero, mul_zero, add_zero, mul_one]
     linarith
-  change walkSum (y i) (Bt i) (m' i + 1) 0 (w i) = _
-  rw [walkSum, walkSum]
-  split_ifs with hw0
-  · refine hat 0 (w i) (Nat.zero_le _) hw0 ?_
-    have := le_abs_self a
-    have : 0 ≤ C * (1 + δ i ^ 2 * ((0 : ℕ) : ℝ)) := by
-      rw [Nat.cast_zero, mul_zero, add_zero, mul_one]; exact hC
-    rw [Nat.cast_zero (R := ℝ), mul_zero, add_zero] at *
-    linarith
-  · refine tsum_congr fun q => ?_
-    rw [walkSum_congr (y i) (m' i + 1) 1 hhit (m' i) (0 + 1) (by omega) (by omega) _ fun _ => ?_]
-    simp only [zero_add, Nat.sub_self]
-    omega
+  · exact heq i hi hs1 (w i) hw0
 
 end FiniteRangeExclusion.Tasep
