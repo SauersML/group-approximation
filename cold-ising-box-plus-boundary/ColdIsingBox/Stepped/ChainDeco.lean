@@ -203,7 +203,7 @@ theorem prod_wordSet (wide : 2 * rm + 8 ≤ r)
         have := ins z hz
         rw [tme]
         omega
-      rw [same.qF g.good (p.1.good.tr _) eA eB big wide inside (card_image_le.trans card),
+      rw [same.qF g.toGood (p.1.good.tr _) eA eB big wide inside (card_image_le.trans card),
         qF_shift ne, p.1.qR_eq_qF]
     change ∏ R ∈ _ ∪ _, _ = _
     rw [prod_union disj, prod_image inj, List.map_cons, List.map_cons, List.prod_cons]
