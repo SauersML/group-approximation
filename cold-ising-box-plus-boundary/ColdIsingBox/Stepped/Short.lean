@@ -73,7 +73,7 @@ theorem wexc_cutL_le (hk : Front r N₀ s k z σ a) (room : 7 ≤ r) (load : 27 
   refine sum_le_sum fun i _ ↦ ?_
   rw [texc_cutL hk room load]
   split_ifs
-  exacts [le_rfl, texc_nonneg hk.good.near _]
+  exacts [le_rfl, texc_nonneg hk.toGood.near _]
 
 /-- **Most of the weight sits on decorations whose blocks are short and small**, if the field has
 little excess in every window. -/
@@ -95,7 +95,7 @@ theorem exists_small_cuts {q : Finset (Cell 2) → ℝ} {τ : ℝ} (hN : 108 ≤
       (∀ u ∈ C, Clear r N₀ s a ∅ u) ∧
         (ℓ : ℝ) / (2 * (2 * r + 1)) * (2 * r + 1) ≤ C.card := by
     intro t _
-    obtain ⟨C, inC, clC, many⟩ := card_clear_window hk.good.near hN t window reach seven
+    obtain ⟨C, inC, clC, many⟩ := card_clear_window hk.toGood.near hN t window reach seven
     refine ⟨C, inC, clC, ?_⟩
     have half : ℓ ≤ 2 * C.card := by
       have l2 : (2 : ℤ) * ((2 * r + 1) * (3 * E) + (2 * r + 10) * (72 * E) + 1) ≤ ℓ := by
@@ -119,7 +119,7 @@ theorem exists_small_cuts {q : Finset (Cell 2) → ℝ} {τ : ℝ} (hN : 108 ≤
     · rw [exc, cut.field]
       refine (wexc_cutL_le hk room load t p.1.n).trans (le_trans ?_ (window t))
       unfold wexc
-      exact sum_le_sum_of_subset_of_nonneg (range_mono n) fun i _ _ ↦ texc_nonneg hk.good.near _
+      exact sum_le_sum_of_subset_of_nonneg (range_mono n) fun i _ _ ↦ texc_nonneg hk.toGood.near _
     · obtain ⟨t', ht'⟩ : ∃ t' : ℤ, t' = min t (k - ℓ) := ⟨_, rfl⟩
       have mem' : t' ∈ Icc j (k - ℓ) := Finset.mem_Icc.2 ⟨by omega, by omega⟩
       refine lt_of_le_of_lt ?_ (sparse t' mem')

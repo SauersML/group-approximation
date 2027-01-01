@@ -209,7 +209,7 @@ theorem exists_allowed_cuts {q : Finset (Cell 2) → ℝ} {X : ℕ} (hN : 108 �
             (2 * (2 * rm + 5) ^ 2 * (2 * (3 * E + X * (4 * N₀ + 4 * rm + 7))) +
               98 * (72 * E))) := by
   obtain ⟨m, hm⟩ : ∃ m : ℝ, m = ℓ / (2 * (2 * r + 1)) := ⟨_, rfl⟩
-  have near := hk.good.near
+  have near := hk.toGood.near
   have rD : r ≤ D₀ := by omega
   have many : ∀ t, ℓ ≤ (deepTimes D₀ N₀ ℓ s a t).card + 1 + X := by
     intro t
