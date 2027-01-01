@@ -75,6 +75,7 @@ theorem mir_column (even : ∀ t, (σ t + t + s) % 2 = 0) (x : Cell 2) :
     have := even (tm s x)
     unfold sm tm at *
     omega
+  dsimp only
   split_ifs <;> omega
 
 theorem nearPath_mir (even : ∀ t, (σ t + t + s) % 2 = 0) (h : NearPath s σ a) :
@@ -172,11 +173,8 @@ theorem family_mir (even : ∀ t, (σ t + t + s) % 2 = 0) (h : NearPath s σ a) 
     rw [compose_family P ha fw]
     exact ((mirrorBase (k := 2)).base_map_apply a y).symm
   have back := config_of_family P fam'
-  change rest (compose (mir.map (rest a)) ((family a).image (CellSym.mirror 0).map)) = _ ∧
-    family (compose (mir.map (rest a)) ((family a).image (CellSym.mirror 0).map)) = _ at
-    back
   rw [comp] at back
-  exact back
+  exact ⟨back.2.2.1, back.2.2.2⟩
 
 /-- The loads do not see the height of the ground. -/
 theorem plaqs_shift (t : ℤ) (c : Cell 2 → Col) (u : Cell 2) :
@@ -206,7 +204,7 @@ theorem plaqs_shift (t : ℤ) (c : Cell 2 → Col) (u : Cell 2) :
   rw [e, Set.ncard_image_of_injective _ (Function.LeftInverse.injective (lift_neg_lift t))]
 
 /-- A group stays a group under a map which translates the loads. -/
-theorem isStd_image {G : Finset (Cell 2 → Col)} (f : (Cell 2 → Col) → (Cell 2 → Col))
+theorem isStd_image_of {G : Finset (Cell 2 → Col)} (f : (Cell 2 → Col) → (Cell 2 → Col))
     (inj : Set.InjOn f G) (ρ : Cell 2 ≃ Cell 2) (hd : ∀ u v, dist (ρ u) (ρ v) = dist u v)
     (pl : ∀ b ∈ G, ∀ u, Groups.plaqs (f b) (ρ u) = Groups.plaqs b u)
     (h : Groups.IsStd Groups.plaqs (Groups.root 2) G) :
@@ -309,7 +307,7 @@ theorem oneGroup_mir (even : ∀ t, (σ t + t + s) % 2 = 0) (h : NearPath s σ a
     · rw [f₁ b hb, f₁ c hc] at e
       exact (CellSym.mirror 0).map.injective e
   rw [img]
-  exact isStd_image f inj mirrorCell dist_mirrorCell pl g
+  exact isStd_image_of f inj mirrorCell dist_mirrorCell pl g
 
 theorem good_mir (h : Good s σ a) : Good s (fun t ↦ -σ t) (mir.map a) :=
   ⟨nearPath_mir h.even h.near, tail_mir h.tail, mir.isInterface_map h.interface,
