@@ -191,10 +191,15 @@ Tips: `π` is `Real.pi` under `open Real`. Keep large `set` numbers (`m + 600`) 
 
 ### Next
 
-Lemma 5.1 (directions; uses `exists_shape`, `exists_shape_cut` at dyadic radii), Corollary 5.2,
-Lemmas 6.1, 6.2, then Proposition 7.1 and Corollary 7.2. Proposition 7.1 does not need §§5-6:
-it uses Lemma 4.2 item 1, Proposition 3.3, `exists_tube` and the linear bound for a conditioned
-disc. Nothing of these is written yet.
+Done already: **Corollary 7.2** is `many_records` (`Ch2/Records.lean`), taking the bound of
+Proposition 7.1 and the growth of Proposition 3.3 as arguments. `Ch2/Directions.lean` has the plane
+geometry of Lemma 5.1 (stable directions, direction of the end, the cone of item 2).
+
+Open: the rest of Lemma 5.1 (apply `exists_shape`, `exists_shape_cut` at dyadic radii to the walks
+of `M_n`), Corollary 5.2, Lemmas 6.1, 6.2, and Proposition 7.1. Proposition 7.1 does not need
+§§5-6: Lemma 4.2 item 1, Proposition 3.3, `exists_tube`, and the linear bound for a sample with a
+conditioned disc. That last point needs `LinearBound.lean` (and `GoodProb.lean`) restated for a
+general process, since they assume `IsPoissonProcess`.
 
 ## Open
 
