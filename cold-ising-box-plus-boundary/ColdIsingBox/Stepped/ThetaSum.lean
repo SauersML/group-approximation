@@ -432,24 +432,6 @@ noncomputable def rangeC (g : Cell k → ℤ) (Q : Finset (Site k)) (H M : ℕ) 
   Phi Q H ∪ (polyC g Q H M b₀ S).powerset.image (csupp suppC) ∪
     (polyC (fun _ ↦ 0) Q H M (flatB : Cell k → Col) ∅).powerset.image (csupp suppC)
 
-theorem theta_eq_zero_of_notMem (g : Cell k → ℤ) (Q : Finset (Site k)) (H M : ℕ) (β : ℝ)
-    (b₀ : Cell k → Col) (S : Finset (Cell k → Col)) (R : Finset (Site k))
-    (h : R ∉ rangeC g Q H M b₀ S) : Theta g Q H M β b₀ S R = 0 := by
-  have z : ∀ (g' : Cell k → ℤ) (b : Cell k → Col) (W : Finset (Cell k → Col)),
-      (polyC g' Q H M b W).powerset.image (csupp suppC) ⊆ rangeC g Q H M b₀ S →
-      clC g' Q H M β b W R = 0 := by
-    intro g' b W sub
-    unfold clC
-    refine sum_eq_zero fun K hK ↦ absurd (sub ?_) h
-    have m := mem_image_of_mem (csupp suppC) (mem_filter.1 hK).1
-    rwa [(mem_filter.1 hK).2] at m
-  have c₁ : ownC Q H β b₀ S R = 0 := by
-    refine if_neg fun c ↦ h ?_
-    exact (subset_union_left.trans subset_union_left : Phi Q H ⊆ rangeC g Q H M b₀ S) c
-  unfold Theta
-  rw [c₁, z g b₀ S (subset_union_right.trans subset_union_left),
-    z (fun _ ↦ 0) flatB ∅ subset_union_right, zero_add, sub_zero]
-
 /-- The constant, the same for all classes. -/
 noncomputable def constC (Q : Finset (Site k)) (H M : ℕ) (β : ℝ) : ℝ :=
   Real.exp (-∑ F ∈ Phi Q H, fC H Q β (flatB : Cell k → Col) ∅ F ∅) *
@@ -471,6 +453,25 @@ theorem sum_ownC (Q : Finset (Site k)) (H : ℕ) (β : ℝ) (b₀ : Cell k → C
       -∑ F ∈ Phi Q H, (fC H Q β b₀ S F ∅ - fC H Q β flatB ∅ F ∅) := by
   unfold ownC
   rw [sum_ite_mem, inter_eq_right.2 h𝓡, sum_neg_distrib]
+
+theorem theta_eq_zero_of_notMem (g : Cell k → ℤ) (Q : Finset (Site k)) (H M : ℕ) (β : ℝ)
+    (b₀ : Cell k → Col) (S : Finset (Cell k → Col)) (R : Finset (Site k))
+    (h : R ∉ rangeC g Q H M b₀ S) : Theta g Q H M β b₀ S R = 0 := by
+  have z : ∀ (g' : Cell k → ℤ) (b : Cell k → Col) (W : Finset (Cell k → Col)),
+      (polyC g' Q H M b W).powerset.image (csupp suppC) ⊆ rangeC g Q H M b₀ S →
+      clC g' Q H M β b W R = 0 := by
+    intro g' b W sub
+    have n : R ∉ (polyC g' Q H M b W).powerset.image (csupp suppC) := fun c ↦ h (sub c)
+    have e₁ := sum_clC g' Q H M β b W _ (Subset.refl _)
+    have e₂ := sum_clC g' Q H M β b W _ (subset_insert R _)
+    rw [sum_insert n, e₁] at e₂
+    linarith
+  have c₁ : ownC Q H β b₀ S R = 0 := by
+    refine if_neg fun c ↦ h ?_
+    exact (subset_union_left.trans subset_union_left : Phi Q H ⊆ rangeC g Q H M b₀ S) c
+  unfold Theta
+  rw [c₁, z g b₀ S (subset_union_right.trans subset_union_left),
+    z (fun _ ↦ 0) flatB ∅ subset_union_right, zero_add, sub_zero]
 
 theorem suppC_nonempty (hk : 2 ≤ k) (P : Finset (Finset (Cell k → Col)))
     (Φ : Finset (Finset (Site k))) (hP : ∀ G ∈ P, IsAllowed Q M G) (hΦ : ∀ F ∈ Φ, F.Nonempty) :

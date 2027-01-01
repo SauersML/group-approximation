@@ -470,4 +470,22 @@ theorem strip_bad {a : Cell 2 → Col} (ha : {x | a x ≠ diag s σ x}.Finite) (
     rw [← top, ← bot, const N, const (-N)]
   exact zero_ne_one (facts.flat_inj this)
 
+/-- Different times are crossed by different faces: a stretch of `n` times costs `n` faces. -/
+theorem exists_crossing {a : Cell 2 → Col} (ha : {x | a x ≠ diag s σ x}.Finite) :
+    ∃ f : ℤ → Piece 2, Function.Injective f ∧ ∀ t, f t ∈ bad a ∧
+      ∃ x i, f t = .face x i ∧ tm s x = t + if i = 0 then 0 else 1 := by
+  have one : ∀ t, ∃ p : Piece 2, p ∈ bad a ∧
+      ∃ x i, p = .face x i ∧ tm s x = t + if i = 0 then 0 else 1 := by
+    intro t
+    obtain ⟨x, h | h⟩ := strip_bad ha t
+    · exact ⟨_, h.2, x, 0, rfl, by rw [if_pos rfl, add_zero, h.1]⟩
+    · exact ⟨_, h.2, x, 1, rfl, by rw [if_neg (by decide), h.1]⟩
+  choose f hf using one
+  refine ⟨f, fun t u e ↦ ?_, hf⟩
+  obtain ⟨x, i, ex, hx⟩ := (hf t).2
+  obtain ⟨y, j, ey, hy⟩ := (hf u).2
+  rw [e, ey] at ex
+  obtain ⟨rfl, rfl⟩ := Piece.face.inj ex
+  omega
+
 end ColdIsing.Stepped
