@@ -8,8 +8,12 @@ Read `DESIGN.md` for the route. Tracks and files (keep to your own):
   `FiniteRangeExclusion/Tasep/`.
 * D (Donsker): `FiniteRangeExclusion/Donsker/`.
 
-`Challenge.lean`: being switched to the Matetski-Quastel-Remenik definition
-of the KPZ fixed point; wait for the line "Challenge is stable" below.
+**Challenge is stable** (it compiles). The KPZ fixed point is MQR's.
+Targets: track T proves `KPZExists` (`airy`, `sKernel`, `hitKernel`,
+`extKernel`, `fredholm`, `IsKPZKernel`, `IsBrownianLaw` are the definitions to
+use) and TASEP (`exclusion (Finsupp.single 1 1)`) convergence to
+`pathMeanFrom κ`, from fixed starts (`ExclusionEveryStartStatement` shape).
+Track D's consumers: `EquilibriumLimit`, `ExclusionRandomStartStatement`.
 
 Note: there is no `Defs.lean` during `[library]` builds (it would clash with
 `Challenge.lean`); import `FiniteRangeExclusion.Challenge`.

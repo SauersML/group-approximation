@@ -224,6 +224,13 @@ theorem below_cons {a a' : ℤ} {x y : Bool} {l l' : List Bool} :
     | zero => simpa [ht_zero] using ha
     | succ j => simpa [ht_cons] using h.le j
 
+theorem stepOf_true : stepOf true = -1 := rfl
+
+theorem stepOf_false : stepOf false = 1 := rfl
+
+theorem even_stepOf_sub (x y : Bool) : Even (stepOf y - stepOf x) := by
+  cases x <;> cases y <;> decide
+
 /-- A common ring keeps the order. -/
 theorem Below.ring {a a' : ℤ} {l l' : List Bool} (h : Below a l a' l') (b : Bool) (i : ℕ) :
     Below a (ringL b i l) a' (ringL b i l') := by
@@ -257,15 +264,23 @@ theorem Below.ring {a a' : ℤ} {l l' : List Bool} (h : Below a l a' l') (b : Bo
         · convert e using 1; ring
         · omega
       · obtain ⟨rfl, rfl⟩ := c
-        refine goal _ _ _ _ ?_ ?_ (by ring) rfl
-        all_goals
+        refine goal _ _ _ _ ?_ ?_ (by cases x <;> simp [stepOf]) rfl
+        · convert e.add (even_stepOf_sub (!x) y) using 1; ring
+        · obtain ⟨k, hk⟩ := e
           cases x <;> cases y <;> cases y₂ <;>
-            simp_all [stepOf, Int.even_add, Int.even_sub] <;> omega
+            first
+            | exact absurd ⟨rfl, rfl⟩ c'
+            | (simp only [stepOf_true, stepOf_false, Bool.not_true, Bool.not_false] at ha1 ha2 ⊢
+               omega)
       · obtain ⟨rfl, rfl⟩ := c'
-        refine goal _ _ _ _ ?_ ?_ rfl (by ring)
-        all_goals
+        refine goal _ _ _ _ ?_ ?_ rfl (by cases y <;> simp [stepOf])
+        · convert e.add (even_stepOf_sub x (!y)) using 1; ring
+        · obtain ⟨k, hk⟩ := e
           cases y <;> cases x <;> cases x₂ <;>
-            simp_all [stepOf, Int.even_add, Int.even_sub] <;> omega
+            first
+            | exact absurd ⟨rfl, rfl⟩ c
+            | (simp only [stepOf_true, stepOf_false, Bool.not_true, Bool.not_false] at ha1 ha2 ⊢
+               omega)
       · exact h
   | succ i ih =>
     match l, l', h with

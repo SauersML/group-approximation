@@ -8,6 +8,8 @@ public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Order.UpperLower.Basic
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Topology.Algebra.Monoid
@@ -121,7 +123,7 @@ theorem monotone_exp_mulVec (M : Matrix P P ℝ)
     have hφ : Continuous φ := by
       change Continuous fun A : Matrix P P ℝ => ∑ y, A x y * F y
       exact continuous_finsetSum _ fun y _ =>
-        ((continuous_apply y).comp (continuous_apply x)).mul continuous_const
+        (Continuous.matrix_elem continuous_id x y).mul continuous_const
     have := hs.hasSum.map φ hφ
     rw [NormedSpace.exp_eq_tsum ℝ]
     refine this.congr_fun fun n => ?_
