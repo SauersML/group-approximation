@@ -17,7 +17,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Order.PiLex
-public import Mathlib.Data.Prod.Lex
+public import Mathlib.Order.Prod.Lex.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finset.Sort
@@ -168,7 +168,8 @@ theorem continuous_interp (f : ℤ → ℝ) : Continuous (interp f) := by
     rcases eq_or_lt_of_le hz.2 with h | h
     · have h1 : ⌊z⌋ = n + 1 := by
         rw [h, Int.floor_add_one, Int.floor_intCast]
-      simp only [interp, h1, h]
+      unfold interp
+      rw [h1, h]
       push_cast
       ring
     · have h1 : ⌊z⌋ = n := Int.floor_eq_iff.2 ⟨hz.1, h⟩
