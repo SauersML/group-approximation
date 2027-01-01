@@ -33,6 +33,9 @@ the theorem.
 
 The proof is on `hotel-sign-fixes-what-the-programs-fix-in-linear-models-proof`. It was written by an AI agent; no person has checked it.
 
+**Lean.** The theorem (without the sentence about tensor powers) is proved in the package `hotel-sign-linear-models` on the branch
+`palomar-packages`, theorem `HotelSignLinearModels.main_result`, with the three standard axioms; it was compiled on GitHub Actions.
+
 ## Attempts
 
 **Rank healing and doubling, as a road to a group that is not weakly sofic** (1 January 2027). The plan: repeat the proof for unitary matrices with
