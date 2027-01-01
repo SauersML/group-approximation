@@ -78,7 +78,8 @@ theorem ae_eventually_step (hp : p.support.Nonempty) (η : Config) {t : ℝ} (ht
       AgreeOn L (runFinite (exclusion p) ω N t η) (runFinite (exclusion p) ω (N + 1) t η) := by
   rw [ae_all_iff]
   intro L
-  obtain ⟨C, C0, h⟩ := measure_step_ne hp η ht L
+  obtain ⟨C, C0, h⟩ := measure_step_ne hp ht L
+  have h := h η
   have hfin : ∑' N : ℕ, clockLaw ℤ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N t η)
       (runFinite (exclusion p) ω (N + 1) t η)} ≠ ∞ := by
     refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum h)
@@ -90,14 +91,14 @@ theorem ae_eventually_step (hp : p.support.Nonempty) (η : Config) {t : ℝ} (ht
   exact not_not.1 hN
 
 /-- The state differs from the box process `N` only rarely. -/
-theorem measure_state_ne (hp : p.support.Nonempty) (η : Config) {t : ℝ} (ht : 0 ≤ t) (L : ℝ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, clockLaw ℤ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N t η)
+theorem measure_state_ne (hp : p.support.Nonempty) {t : ℝ} (ht : 0 ≤ t) (L : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (η : Config) (N : ℕ), clockLaw ℤ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N t η)
       (state (exclusion p) ω t η)} ≤ ENNReal.ofReal (C * Real.exp (-(N : ℝ))) := by
-  obtain ⟨C, C0, h⟩ := measure_step_ne hp η ht L
+  obtain ⟨C, C0, h⟩ := measure_step_ne hp ht L
   have hs := summable_exp_neg
   set S : ℝ := ∑' M : ℕ, Real.exp (-(M : ℝ)) with hS
   have S0 : 0 ≤ S := tsum_nonneg fun _ => (Real.exp_pos _).le
-  refine ⟨C * S, mul_nonneg C0 S0, fun N => ?_⟩
+  refine ⟨C * S, mul_nonneg C0 S0, fun η N => ?_⟩
   have sub : ∀ᵐ ω ∂(clockLaw ℤ), ω ∈ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N t η)
         (state (exclusion p) ω t η)} →
       ω ∈ ⋃ M : ℕ, {ω | ¬ AgreeOn L (runFinite (exclusion p) ω (N + M) t η)
@@ -110,7 +111,7 @@ theorem measure_state_ne (hp : p.support.Nonempty) (η : Config) {t : ℝ} (ht :
     obtain ⟨M, rfl⟩ := Nat.exists_eq_add_of_le hK
     exact hc M
   refine (measure_mono_ae sub).trans ((measure_iUnion_le _).trans ?_)
-  refine (ENNReal.tsum_le_tsum fun M => h (N + M)).trans ?_
+  refine (ENNReal.tsum_le_tsum fun M => h η (N + M)).trans ?_
   have e : ∀ M : ℕ, C * Real.exp (-((N + M : ℕ) : ℝ)) =
       C * Real.exp (-(N : ℝ)) * Real.exp (-(M : ℝ)) := by
     intro M

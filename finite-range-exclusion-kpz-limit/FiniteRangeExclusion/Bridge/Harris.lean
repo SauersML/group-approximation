@@ -70,27 +70,32 @@ variable {n : ℕ} (c : Fin (n + 1) → ℤ × ℤ)
 noncomputable def innerMove (N : ℕ) (k : Fin (n + 1)) (S : Config × ℤ) : Config × ℤ :=
   if (c k).1.natAbs ≤ N then jumpMove c k S else S
 
-theorem rings_eq_of_hist (hp : p.support.Nonempty) {N : ℕ} (hc : IsBox c p N) (ω : Marks ℤ)
-    (hpos : Positive (pick c ω)) {t : ℝ} {l : List (Fin (n + 1))}
-    (h : Hist ((exclusion p).bound * t) l (pick c ω)) :
-    (rings (exclusion p) ω N t).sort (· ≤ ·) = (positions l).map (ringOf c p ω) := by
+/-- The box process `N`, written with any finite set of clocks that contains those of the box. -/
+theorem runFinite_inner (hp : p.support.Nonempty) {N : ℕ} (hsupp : ∀ k, (c k).2 ∈ p.support)
+    (hcov : ∀ z : ℤ × ℤ, z.1.natAbs ≤ N → z.2 ∈ p.support → ∃ k, c k = z)
+    (ω : Marks ℤ) (hpos : Positive (pick c ω)) {t : ℝ} {l : List (Fin (n + 1))}
+    (h : Hist ((exclusion p).bound * t) l (pick c ω)) (η : Config) :
+    runFinite (exclusion p) ω N t η =
+      runW (accept c p) (innerMove c N) l (marks l (pick c ω)) (η, 0) := by
   classical
   have hB := bound_pos hp
-  set L := (positions l).map (ringOf c p ω) with hL
+  set P := (positions l).filter fun q => (c q.1).1.natAbs ≤ N with hP
+  set L := P.map (ringOf c p ω) with hL
   have hlt : L.Pairwise (· < ·) := by
-    refine List.pairwise_map.2 ((pairwise_positions hpos h).imp fun {q q'} hq => ?_)
+    refine List.pairwise_map.2 (((pairwise_positions hpos h).filter _).imp fun {q q'} hq => ?_)
     refine Prod.Lex.toLex_lt_toLex.2 (Or.inl ?_)
     rw [ringTime_eq, ringTime_eq]
     exact div_lt_div_of_pos_right hq hB
   have hset : ringSet (exclusion p) ω N t = (L.toFinset : Set (Ring ℤ)) := by
     ext e
-    simp only [ringSet, mem_setOf_eq, List.coe_toFinset, hL, List.mem_map]
+    simp only [ringSet, mem_setOf_eq, List.coe_toFinset, hL, List.mem_map, hP, List.mem_filter,
+      decide_eq_true_eq]
     constructor
     · rintro ⟨h1, h2, h3, h4⟩
-      obtain ⟨k, hk⟩ := (hc.mem (e.place, e.type)).2 ⟨h3, h4⟩
+      obtain ⟨k, hk⟩ := hcov (e.place, e.type) h3 h4
       have hk1 : (c k).1 = e.place := by rw [hk]
       have hk2 : (c k).2 = e.type := by rw [hk]
-      refine ⟨(k, e.number), ?_, ?_⟩
+      refine ⟨(k, e.number), ⟨?_, by rw [hk1]; exact h3⟩, ?_⟩
       · rw [mem_positions hpos h]
         rw [h1] at h2
         have := ringTime_eq c p ω (k, e.number)
@@ -101,10 +106,9 @@ theorem rings_eq_of_hist (hp : p.support.Nonempty) {N : ℕ} (hc : IsBox c p N) 
         simp only [hk1, hk2]
         rw [← h1]
         rfl
-    · rintro ⟨q, hq, rfl⟩
+    · rintro ⟨q, ⟨hq, hqN⟩, rfl⟩
       rw [mem_positions hpos h] at hq
-      have hm := (hc.mem (c q.1)).1 ⟨q.1, rfl⟩
-      refine ⟨rfl, ?_, hm.1, hm.2⟩
+      refine ⟨rfl, ?_, hqN, hsupp q.1⟩
       change ringTime (exclusion p) ω (c q.1).1 (c q.1).2 q.2 ≤ t
       rw [ringTime_eq, div_le_iff₀ hB]
       linarith
@@ -115,88 +119,14 @@ theorem rings_eq_of_hist (hp : p.support.Nonempty) {N : ℕ} (hc : IsBox c p N) 
     rw [dif_pos hf]
     apply Finset.coe_injective
     rw [hf.coe_toFinset, hset]
-  rw [hr]
-  exact (List.toFinset_sort (· ≤ ·) (hlt.imp fun h => ne_of_lt h)).2 (hlt.imp fun h => le_of_lt h)
-
-/-- The box process `N`, written with the clocks of a larger box. -/
-theorem runFinite_inner (hp : p.support.Nonempty) {N M : ℕ} (hNM : N ≤ M) (hc : IsBox c p M)
-    (ω : Marks ℤ) (hpos : Positive (pick c ω)) {t : ℝ} {l : List (Fin (n + 1))}
-    (h : Hist ((exclusion p).bound * t) l (pick c ω)) (η : Config) :
-    runFinite (exclusion p) ω N t η =
-      runW (accept c p) (innerMove c N) l (marks l (pick c ω)) (η, 0) := by
-  classical
-  have hM := rings_eq_of_hist c hp hc ω hpos h
-  set L := (positions l).map (ringOf c p ω) with hL
-  have hfin : ∀ K, K ≤ M → rings (exclusion p) ω K t =
-      L.toFinset.filter fun e => e.place.natAbs ≤ K := by
-    intro K hK
-    have hMfin : (ringSet (exclusion p) ω M t).Finite := by
-      have : ringSet (exclusion p) ω M t = (L.toFinset : Set (Ring ℤ)) := by
-        ext e
-        simp only [ringSet, mem_setOf_eq, List.coe_toFinset, hL, List.mem_map]
-        constructor
-        · rintro ⟨h1, h2, h3, h4⟩
-          obtain ⟨k, hk⟩ := (hc.mem (e.place, e.type)).2 ⟨h3, h4⟩
-          have hk1 : (c k).1 = e.place := by rw [hk]
-          have hk2 : (c k).2 = e.type := by rw [hk]
-          refine ⟨(k, e.number), ?_, ?_⟩
-          · rw [mem_positions hpos h]
-            rw [h1] at h2
-            have := ringTime_eq c p ω (k, e.number)
-            simp only [hk1, hk2] at this
-            rw [this, div_le_iff₀ (bound_pos hp)] at h2
-            linarith
-          · unfold ringOf
-            simp only [hk1, hk2]
-            rw [← h1]
-            rfl
-        · rintro ⟨q, hq, rfl⟩
-          rw [mem_positions hpos h] at hq
-          have hm := (hc.mem (c q.1)).1 ⟨q.1, rfl⟩
-          refine ⟨rfl, ?_, hm.1, hm.2⟩
-          change ringTime (exclusion p) ω (c q.1).1 (c q.1).2 q.2 ≤ t
-          rw [ringTime_eq, div_le_iff₀ (bound_pos hp)]
-          linarith
-      rw [this]; exact L.toFinset.finite_toSet
-    have hMset : L.toFinset = hMfin.toFinset := by
-      have : rings (exclusion p) ω M t = hMfin.toFinset := by unfold rings; rw [dif_pos hMfin]
-      rw [← this, ← hM, Finset.sort_toFinset]
-    have hsub : ringSet (exclusion p) ω K t =
-        {e | e ∈ ringSet (exclusion p) ω M t ∧ e.place.natAbs ≤ K} := by
-      ext e
-      simp only [ringSet, mem_setOf_eq]
-      constructor
-      · rintro ⟨h1, h2, h3, h4⟩
-        exact ⟨⟨h1, h2, h3.trans hK, h4⟩, h3⟩
-      · rintro ⟨⟨h1, h2, _, h4⟩, h3⟩
-        exact ⟨h1, h2, h3, h4⟩
-    have hKfin : (ringSet (exclusion p) ω K t).Finite :=
-      hMfin.subset fun e he => (hsub ▸ he).1
-    unfold rings
-    rw [dif_pos hKfin]
-    ext e
-    rw [hKfin.mem_toFinset, Finset.mem_filter, hMset, hMfin.mem_toFinset, hsub]
-    rfl
-  have hsorted : L.Pairwise (· ≤ ·) ∧ L.Nodup := by
-    have := Finset.pairwise_sort (rings (exclusion p) ω M t) (· ≤ ·)
-    have nd := Finset.sort_nodup (rings (exclusion p) ω M t) (· ≤ ·)
-    rw [hM] at this nd
-    exact ⟨this, nd⟩
-  have hsort : (rings (exclusion p) ω N t).sort (· ≤ ·) =
-      L.filter fun e => e.place.natAbs ≤ N := by
-    rw [hfin N hNM]
-    have e : L.toFinset.filter (fun e => e.place.natAbs ≤ N) =
-        (L.filter fun e => e.place.natAbs ≤ N).toFinset := by
-      rw [List.toFinset_filter]
-      simp
-    rw [e]
-    exact (List.toFinset_sort (· ≤ ·) (hsorted.2.filter _)).2 (hsorted.1.filter _)
+  have hsort : (rings (exclusion p) ω N t).sort (· ≤ ·) = L := by
+    rw [hr]
+    exact (List.toFinset_sort (· ≤ ·) (hlt.imp fun h => ne_of_lt h)).2 (hlt.imp fun h => le_of_lt h)
   unfold runFinite
-  rw [hsort, List.foldl_filter, hL, List.foldl_map, ← foldl_positions]
+  rw [hsort, hL, List.foldl_map, hP, List.foldl_filter, ← foldl_positions]
   congr 1
   funext S q
-  have hplace : (ringOf c p ω q).place = (c q.1).1 := rfl
-  simp only [hplace, decide_eq_true_eq]
+  simp only [decide_eq_true_eq]
   rw [ringStep_ringOf c hp]
   unfold step innerMove
   by_cases h1 : (c q.1).1.natAbs ≤ N <;> simp [h1]
@@ -406,8 +336,8 @@ theorem sites_dist (hc : ∀ k, (c k).2 ∈ p.support) (k : Fin (n + 1)) :
   · simp
 
 /-- The box processes `N` and `N + 1` rarely differ on `[-L, L]`. -/
-theorem measure_step_ne (hp : p.support.Nonempty) (η : Config) {t : ℝ} (ht : 0 ≤ t) (L : ℝ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, clockLaw ℤ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N t η)
+theorem measure_step_ne (hp : p.support.Nonempty) {t : ℝ} (ht : 0 ≤ t) (L : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (η : Config) (N : ℕ), clockLaw ℤ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N t η)
       (runFinite (exclusion p) ω (N + 1) t η)} ≤ ENNReal.ofReal (C * Real.exp (-(N : ℝ))) := by
   set r : ℝ := (range p : ℝ) with hr
   set L' : ℝ := max L r with hL'
@@ -419,7 +349,7 @@ theorem measure_step_ne (hp : p.support.Nonempty) (η : Config) {t : ℝ} (ht : 
     sub_nonneg.2 (Real.one_le_exp (mul_nonneg hK0.le hd))
   refine ⟨Real.exp L' * (A / K * (Real.exp (K * ((exclusion p).bound * t)) - 1)),
     mul_nonneg (Real.exp_pos _).le (mul_nonneg (div_nonneg (by positivity) hK0.le) hE),
-    fun N => ?_⟩
+    fun η N => ?_⟩
   set c := boxClock hp (N + 1) with hc
   have box := isBox hp (N + 1)
   have hsupp : ∀ k, (c k).2 ∈ p.support := fun k => ((box.mem (c k)).1 ⟨k, rfl⟩).2
@@ -489,7 +419,8 @@ theorem measure_step_ne (hp : p.support.Nonempty) (η : Config) {t : ℝ} (ht : 
     by_contra hcon
     push_neg at hcon
     apply hne
-    have e1 := runFinite_inner c hp (Nat.le_succ N) box ω hpos hl η
+    have e1 := runFinite_inner c hp (N := N) hsupp
+      (fun z hz hs => (box.mem z).2 ⟨hz.trans (Nat.le_succ N), hs⟩) ω hpos hl η
     have e2 := runFinite_eq c hp box ω hpos hl η
     have h := agree_of_damage c hsupp N (accept c p) l (marks l (pick c ω)) (η, 0)
       (length_marks l (pick c ω))
