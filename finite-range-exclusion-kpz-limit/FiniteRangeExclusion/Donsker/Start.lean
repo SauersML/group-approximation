@@ -418,6 +418,21 @@ theorem stronglyMeasurable_chainMean (κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ
 
 /-! ## Random starts from fixed starts -/
 
+/-- `EveryStartAt` at `m` times. -/
+def EveryStartN (p : ℤ →₀ ℝ≥0) (m : ℕ) : Prop :=
+  ∀ (η : ℝ → Config) (a : ℝ → ℤ), (∀ T, Even (a T)) →
+    ∀ (A : ℝ), (∀ᶠ T in atTop, ∀ X,
+        |rescale T 0 (heightOf (η T) (a T)) X| ≤ A * (1 + |X|)) →
+    ∀ h₀ : C(ℝ, ℝ), (∀ K : ℝ, TendstoUniformlyOn
+        (fun T => rescale T 0 (heightOf (η T) (a T))) h₀ atTop (Icc (-K) K)) →
+    ∀ κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ), (∀ t > 0, IsKPZKernel t (κ t)) →
+    ∀ (n : ℕ) (t : Fin m → ℝ), (∀ i, 0 < t i) → StrictMono t →
+    ∀ (τ : Fin n → Fin m) (X : Fin n → ℝ) (F : (Fin n → ℝ) →ᵇ ℝ),
+      Tendsto (fun T => ∫ ω, F (fun i =>
+          - scaledHeight (exclusion p) (drift p) T ω (η T) (a T) (t (τ i)) (X i))
+            ∂(clockLaw ℤ))
+        atTop (𝓝 (pathMeanFrom κ t (-h₀) (fun r => F (fun i => r (τ i).succ (X i)))))
+
 /-- `ExclusionEveryStartStatement` for the jump law `p` alone. -/
 def EveryStartAt (p : ℤ →₀ ℝ≥0) : Prop :=
   ∀ (η : ℝ → Config) (a : ℝ → ℤ), (∀ T, Even (a T)) →
@@ -472,21 +487,23 @@ theorem measurable_scaledHeight (p : ℤ →₀ ℝ≥0) (d T t X : ℝ) :
 open scoped Classical in
 /-- **Random starts, jointly with finitely many values of the start**, follow from fixed
 starts. -/
-theorem randomStart_joint {p : ℤ →₀ ℝ≥0} (H : EveryStartAt p) (μ : ℝ → Measure (Config × ℤ))
-    (hμ : ∀ T, IsProbabilityMeasure (μ T)) (hev : ∀ T, ∀ᵐ s ∂(μ T), Even s.2)
+theorem randomStart_joint_of {p : ℤ →₀ ℝ≥0} {m : ℕ} (H : EveryStartN p m)
+    {A : Type} [MeasurableSpace A] (μ : ℝ → Measure A) (S : ℝ → A → Config × ℤ)
+    (mS : ∀ T, Measurable (S T))
+    (hμ : ∀ T, IsProbabilityMeasure (μ T)) (hev : ∀ T, ∀ᵐ α ∂(μ T), Even (S T α).2)
     (W : ℝ → Config × ℤ → (ℝ →ᵇ ℝ))
     (hW : ∀ T s X, W T s X = rescale T 0 (heightOf s.1 s.2) X / (1 + |X|))
     {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (G : Ω → (ℝ →ᵇ ℝ)) (hG : AEStronglyMeasurable G P)
     (hlaw : ∀ F : (ℝ →ᵇ ℝ) →ᵇ ℝ≥0,
-      Tendsto (fun T => ∫⁻ s, (F (W T s) : ℝ≥0∞) ∂(μ T)) atTop
+      Tendsto (fun T => ∫⁻ α, (F (W T (S T α)) : ℝ≥0∞) ∂(μ T)) atTop
         (𝓝 (∫⁻ ω, (F (G ω) : ℝ≥0∞) ∂P)))
-    (κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ)) (hκ : ∀ t > 0, IsKPZKernel t (κ t)) (m n k : ℕ)
+    (κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ)) (hκ : ∀ t > 0, IsKPZKernel t (κ t)) (n k : ℕ)
     (t : Fin m → ℝ) (ht0 : ∀ i, 0 < t i) (htm : StrictMono t) (τ : Fin n → Fin m)
     (X : Fin n → ℝ) (y : Fin k → ℝ) (F : ((Fin n → ℝ) × (Fin k → ℝ)) →ᵇ ℝ) :
     Tendsto (fun T => ∫ w, F (fun i =>
-        - scaledHeight (exclusion p) (drift p) T w.2 w.1.1 w.1.2 (t (τ i)) (X i),
-        fun j => W T w.1 (y j)) ∂((μ T).prod (clockLaw ℤ)))
+        - scaledHeight (exclusion p) (drift p) T w.2 (S T w.1).1 (S T w.1).2 (t (τ i)) (X i),
+        fun j => W T (S T w.1) (y j)) ∂((μ T).prod (clockLaw ℤ)))
       atTop (𝓝 (∫ ω, pathMeanFrom κ t (weightedStart (G ω))
         (fun r => F (fun i => r (τ i).succ (X i), fun j => G ω (y j))) ∂P)) := by
   have := isProbabilityMeasure_clockLaw ℤ
@@ -580,22 +597,23 @@ theorem randomStart_joint {p : ℤ →₀ ℝ≥0} (H : EveryStartAt p) (μ : �
     split
     · assumption
     · exact Even.zero
-  have ae_e : ∀ T, ∀ᵐ s ∂(μ T), e s = s := fun T =>
-    (hev T).mono fun s hs => if_pos hs
-  have main : Tendsto (fun T => ∫ s, gT T (e s) ∂(μ T)) atTop
+  have ae_e : ∀ T, ∀ᵐ α ∂(μ T), e (S T α) = S T α := fun T =>
+    (hev T).mono fun α hα => if_pos hα
+  have main : Tendsto (fun T => ∫ α, gT T (e (S T α)) ∂(μ T)) atTop
       (𝓝 (∫ ω, g₀ (G ω) ∂P)) := by
     refine tendsto_integral_of_continuous_convergence (E := ℝ →ᵇ ℝ)
-      (μ := μ) (φ := fun T s => W T (e s)) (g := fun T s => gT T (e s)) (g₀ := g₀)
-      (M := ‖F‖) (fun T s => gTb T _) (fun T => ((mgT T).comp_measurable me).aestronglyMeasurable)
+      (μ := μ) (φ := fun T α => W T (e (S T α))) (g := fun T α => gT T (e (S T α))) (g₀ := g₀)
+      (M := ‖F‖) (fun T s => gTb T _)
+      (fun T => ((mgT T).comp_measurable (me.comp (mS T))).aestronglyMeasurable)
       (fun Φ => ?_) (fun x ε hε => ?_) hG g₀m g₀b
     · refine (hlaw Φ).congr fun T => lintegral_congr_ae ?_
-      filter_upwards [ae_e T] with s hs
-      rw [hs]
+      filter_upwards [ae_e T] with α hα
+      rw [hα]
     -- continuous convergence, by contradiction
     by_contra hcon
     push Not at hcon
-    have bad : ∀ (k : ℕ) (b : ℝ), ∃ T, b ≤ T ∧ ∃ s, dist (W T (e s)) x < 1 / (k + 1) ∧
-        ε < |gT T (e s) - g₀ x| := by
+    have bad : ∀ (k : ℕ) (b : ℝ), ∃ T, b ≤ T ∧ ∃ α, dist (W T (e (S T α))) x < 1 / (k + 1) ∧
+        ε < |gT T (e (S T α)) - g₀ x| := by
       intro k b
       have := hcon (1 / (k + 1)) (by positivity)
       rw [frequently_atTop] at this
@@ -603,7 +621,8 @@ theorem randomStart_joint {p : ℤ →₀ ℝ≥0} (H : EveryStartAt p) (μ : �
     choose Tb hTb sb hsb using bad
     let Ts : ℕ → ℝ := Nat.rec (Tb 0 0) fun k T => Tb (k + 1) (T + 1)
     let ss : ℕ → Config × ℤ := fun k =>
-      Nat.casesOn k (e (sb 0 0)) fun k => e (sb (k + 1) (Ts k + 1))
+      Nat.casesOn k (e (S (Tb 0 0) (sb 0 0))) fun k =>
+        e (S (Tb (k + 1) (Ts k + 1)) (sb (k + 1) (Ts k + 1)))
     have hss : ∀ k, dist (W (Ts k) (ss k)) x < 1 / (k + 1) ∧
         ε < |gT (Ts k) (ss k) - g₀ x| ∧ Even (ss k).2 := by
       intro k
@@ -702,7 +721,7 @@ theorem randomStart_joint {p : ℤ →₀ ℝ≥0} (H : EveryStartAt p) (μ : �
         calc 1 / ((k : ℝ) + 1) * (1 + |y|) ≤ 1 / (N + 1) * (1 + |R|) :=
               mul_le_mul h1 (by linarith) (by positivity) (by positivity)
           _ < d / (1 + |R|) * (1 + |R|) := mul_lt_mul_of_pos_right hN R0
-          _ = d := div_mul_cancel₀ _ R0.ne') κ hκ m n t ht0 htm τ X Fo
+          _ = d := div_mul_cancel₀ _ R0.ne') κ hκ n t ht0 htm τ X Fo
     have neg : -h₀ = weightedStart x := by
       ext y
       rfl
@@ -778,20 +797,25 @@ theorem randomStart_joint {p : ℤ →₀ ℝ≥0} (H : EveryStartAt p) (μ : �
   simp only [g₀eq]
   refine main.congr fun T => ?_
   have := hμ T
-  have iΦ : Integrable (Φ T) ((μ T).prod (clockLaw ℤ)) :=
-    Integrable.of_bound (mΦ T).aestronglyMeasurable ‖F‖
+  have m' : Measurable fun w : A × Marks ℤ => (S T w.1, w.2) :=
+    ((mS T).comp measurable_fst).prodMk measurable_snd
+  have iΦ : Integrable (fun w : A × Marks ℤ => Φ T (S T w.1, w.2))
+      ((μ T).prod (clockLaw ℤ)) :=
+    Integrable.of_bound ((mΦ T).comp m').aestronglyMeasurable ‖F‖
       (ae_of_all _ fun q => F.norm_coe_le_norm _)
-  change _ = ∫ w, Φ T w ∂((μ T).prod (clockLaw ℤ))
+  change _ = ∫ w : A × Marks ℤ, Φ T (S T w.1, w.2) ∂((μ T).prod (clockLaw ℤ))
   rw [integral_prod _ iΦ]
   refine integral_congr_ae ?_
-  filter_upwards [ae_e T] with s hs
-  rw [hs]
+  filter_upwards [ae_e T] with α hα
+  rw [hα]
 
 /-- **Random starts follow from fixed starts.** -/
 theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
     ExclusionRandomStartStatement := by
   intro p hp hgen μ hμ hev W hW Ω _ P _ G hG hlaw κ hκ m n t ht0 htm τ X F
-  exact randomStart_joint (H p hp hgen) μ hμ hev W hW P G hG hlaw κ hκ m n 0 t ht0 htm τ X
+  exact randomStart_joint_of
+    (fun η a ha A hA h₀ hh κ hκ n => H p hp hgen η a ha A hA h₀ hh κ hκ m n)
+    μ (fun _ => id) (fun _ => measurable_id) hμ hev W hW P G hG hlaw κ hκ n 0 t ht0 htm τ X
     Fin.elim0 (F.compContinuous ⟨Prod.fst, continuous_fst⟩)
 
 end FiniteRangeExclusion.Donsker

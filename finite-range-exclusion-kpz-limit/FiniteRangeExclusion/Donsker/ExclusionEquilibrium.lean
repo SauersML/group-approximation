@@ -174,8 +174,10 @@ theorem equilibriumLimit_of_everyStartAt {p : ℤ →₀ ℝ≥0} (H : EveryStar
         exact (continuous_apply _).comp continuous_fst
     have even0 : ∀ T : ℝ, ∀ᵐ s ∂(fairLaw.map e), Even s.2 := fun _ =>
       me.ae_map_iff.2 (ae_of_all _ fun _ => Even.zero)
-    have conv := randomStart_joint H (fun _ => fairLaw.map e) (fun _ => prob) even0
-      startW startW_apply (P.prod P) W₀ mW₀ (tendsto_startW_fair hB) κ hκ n N k t ht0 htm
+    have conv := randomStart_joint_of (m := n)
+      (fun η a ha A hA h₀ hh κ hκ N => H η a ha A hA h₀ hh κ hκ n N)
+      (fun _ => fairLaw.map e) (fun _ => id) (fun _ => measurable_id) (fun _ => prob) even0
+      startW startW_apply (P.prod P) W₀ mW₀ (tendsto_startW_fair hB) κ hκ N k t ht0 htm
       (fun a => (ix a).1) (fun a => ((ix a).2 : ℝ)) (fun j => (jx j : ℝ))
       (G.compContinuous ⟨Φ, cΦ⟩)
     -- the limit

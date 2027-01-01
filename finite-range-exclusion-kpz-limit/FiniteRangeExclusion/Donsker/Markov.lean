@@ -11,9 +11,9 @@ public import FiniteRangeExclusion.Bridge.State
 /-!
 # The Markov property of the process on the line
 
-`lintegral_state_add`: for the exclusion process constructed from the clocks, the state at time
-`s + t` has, given the state at time `s`, the law of the process run for a time `t` from that state,
-with fresh clocks. It is proved for the box processes, which are chains with finitely many clocks,
+`lintegral_state_add_local`: for the exclusion process constructed from the clocks, the states at
+the times `s + u i` have, given the state at time `s`, the law of the process run for the times
+`u i` from that state, with fresh clocks. It is proved for the box processes, which are chains with finitely many clocks,
 and passed to the limit.
 -/
 
@@ -26,7 +26,7 @@ namespace FiniteRangeExclusion.Donsker
 
 open FiniteRangeExclusion FiniteRangeExclusion.Bridge
 
-variable {p : ℤ →₀ ℝ≥0}
+variable {p : ℤ →₀ ℝ≥0} {ι : Type} [Fintype ι]
 
 /-- Add `f` to the flux. -/
 def shiftFlux (f : ℤ) (S : Config × ℤ) : Config × ℤ := (S.1, f + S.2)
@@ -203,13 +203,13 @@ theorem ae_runFinite_eq (hp : p.support.Nonempty) (N : ℕ) {t : ℝ} (ht : 0 �
   rw [stateAt_eq _ _ hl, runFinite_eq hp box ω hpos hl]
 
 /-- **The Markov property of the box process.** -/
-theorem lintegral_box_add (hp : p.support.Nonempty) (N : ℕ) {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t)
-    (η : Config) (F : Config × ℤ → Config × ℤ → ℝ≥0∞) :
-    ∫⁻ ω, F (runFinite (exclusion p) ω N s η) (runFinite (exclusion p) ω N (s + t) η)
-        ∂(clockLaw ℤ) =
+theorem lintegral_box_add (hp : p.support.Nonempty) (N : ℕ) {s : ℝ} (hs : 0 ≤ s) {u : ι → ℝ}
+    (hu : ∀ i, 0 ≤ u i) (η : Config) (F : Config × ℤ → (ι → Config × ℤ) → ℝ≥0∞) :
+    ∫⁻ ω, F (runFinite (exclusion p) ω N s η)
+        (fun i => runFinite (exclusion p) ω N (s + u i) η) ∂(clockLaw ℤ) =
       ∫⁻ ω, (∫⁻ ω', F (runFinite (exclusion p) ω N s η)
-        (shiftFlux (runFinite (exclusion p) ω N s η).2
-          (runFinite (exclusion p) ω' N t (runFinite (exclusion p) ω N s η).1))
+        (fun i => shiftFlux (runFinite (exclusion p) ω N s η).2
+          (runFinite (exclusion p) ω' N (u i) (runFinite (exclusion p) ω N s η).1))
           ∂(clockLaw ℤ)) ∂(clockLaw ℤ) := by
   classical
   set c := boxClock hp N with hc
@@ -227,31 +227,47 @@ theorem lintegral_box_add (hp : p.support.Nonempty) (N : ℕ) {s t : ℝ} (hs : 
   set Z : ℝ → Waits _ → Finset ℤ × ℤ := fun d w => stateAt a (orbMove c η) d z₀ w with hZ
   have mZ : ∀ d, Measurable (Z d) := fun d => measurable_stateAt a (orbMove c η) d z₀
   set Φ : Finset ℤ × ℤ → Waits _ → ℝ≥0∞ :=
-    fun y w => F (orbit η y) (orbit η (stateAt a (orbMove c η) (β * t) y w)) with hΦ
+    fun y w => F (orbit η y) (fun i => orbit η (stateAt a (orbMove c η) (β * u i) y w)) with hΦ
   have mΦ : ∀ y, Measurable (Φ y) := fun y =>
-    (measurable_from_top (f := fun z => F (orbit η y) (orbit η z))).comp
-      (measurable_stateAt a (orbMove c η) (β * t) y)
+    (measurable_of_countable (fun z : ι → Finset ℤ × ℤ =>
+        F (orbit η y) (fun i => orbit η (z i)))).comp
+      (measurable_pi_iff.2 fun i => measurable_stateAt a (orbMove c η) (β * u i) y)
   -- the left side
-  have left : ∫⁻ ω, F (runFinite (exclusion p) ω N s η) (runFinite (exclusion p) ω N (s + t) η)
-        ∂(clockLaw ℤ) = ∫⁻ w, Φ (Z (β * s) w) (restAt (β * s) w) ∂(waitLaw _) := by
-    have m2 : Measurable fun w => F (orbit η (Z (β * s) w)) (orbit η (Z (β * (s + t)) w)) :=
-      (measurable_from_top (f := fun q : (Finset ℤ × ℤ) × (Finset ℤ × ℤ) =>
-        F (orbit η q.1) (orbit η q.2))).comp ((mZ _).prodMk (mZ _))
-    have e1 : ∫⁻ ω, F (runFinite (exclusion p) ω N s η) (runFinite (exclusion p) ω N (s + t) η)
-          ∂(clockLaw ℤ) =
-        ∫⁻ w, F (orbit η (Z (β * s) w)) (orbit η (Z (β * (s + t)) w)) ∂(waitLaw _) := by
+  have left : ∫⁻ ω, F (runFinite (exclusion p) ω N s η)
+        (fun i => runFinite (exclusion p) ω N (s + u i) η) ∂(clockLaw ℤ) =
+      ∫⁻ w, Φ (Z (β * s) w) (restAt (β * s) w) ∂(waitLaw _) := by
+    have m2 : Measurable fun w => F (orbit η (Z (β * s) w))
+        (fun i => orbit η (Z (β * (s + u i)) w)) :=
+      (measurable_of_countable (fun q : (Finset ℤ × ℤ) × (ι → Finset ℤ × ℤ) =>
+        F (orbit η q.1) (fun i => orbit η (q.2 i)))).comp
+        ((mZ _).prodMk (measurable_pi_iff.2 fun i => mZ _))
+    have e1 : ∫⁻ ω, F (runFinite (exclusion p) ω N s η)
+          (fun i => runFinite (exclusion p) ω N (s + u i) η) ∂(clockLaw ℤ) =
+        ∫⁻ w, F (orbit η (Z (β * s) w)) (fun i => orbit η (Z (β * (s + u i)) w))
+          ∂(waitLaw _) := by
       rw [← hmp.lintegral_comp m2]
       refine lintegral_congr_ae ?_
-      filter_upwards [ae_runFinite_eq hp N hs, ae_runFinite_eq hp N (add_nonneg hs ht)]
-        with ω h1 h2
-      rw [h1.2, h2.2]
+      filter_upwards [ae_runFinite_eq hp N hs,
+        ae_all_iff.2 fun i => ae_runFinite_eq hp N (add_nonneg hs (hu i))] with ω h1 h2
+      have e2 : (fun i => runFinite (exclusion p) ω N (s + u i) η) =
+          fun i => orbit η (Z (β * (s + u i)) (pick c ω)) := by
+        funext i
+        rw [(h2 i).2]
+        simp only [hZ, orbit_stateAt, o0, ← hc, ← ha, ← hβ]
+      rw [h1.2, e2]
       simp only [hZ, orbit_stateAt, o0, ← hc, ← ha, ← hβ]
     rw [e1]
     refine lintegral_congr_ae ?_
-    filter_upwards [ae_stateAt_add a (orbMove c η) (mul_nonneg hβ0 hs) (mul_nonneg hβ0 ht) z₀]
-      with w hw
-    simp only [hΦ, hZ, mul_add]
-    rw [hw.1]
+    filter_upwards [ae_all_iff.2 fun i =>
+      ae_stateAt_add a (orbMove c η) (mul_nonneg hβ0 hs) (mul_nonneg hβ0 (hu i)) z₀] with w hw
+    have e3 : (fun i => orbit η (Z (β * (s + u i)) w)) =
+        fun i => orbit η (stateAt a (orbMove c η) (β * u i) (Z (β * s) w)
+          (restAt (β * s) w)) := by
+      funext i
+      simp only [hZ, mul_add]
+      rw [(hw i).1]
+    simp only [hΦ]
+    rw [e3]
   -- the flow of the rings
   have split : ∫⁻ w, Φ (Z (β * s) w) (restAt (β * s) w) ∂(waitLaw _) =
       ∫⁻ w, (∫⁻ w', Φ (Z (β * s) w) w' ∂(waitLaw _)) ∂(waitLaw _) := by
@@ -273,12 +289,17 @@ theorem lintegral_box_add (hp : p.support.Nonempty) (N : ℕ) {s t : ℝ} (hs : 
   have my : Measurable (Φ y) := mΦ y
   rw [← hmp.lintegral_comp my]
   refine lintegral_congr_ae ?_
-  filter_upwards [ae_runFinite_eq hp N ht] with ω' h2
+  filter_upwards [ae_all_iff.2 fun i => ae_runFinite_eq hp N (hu i)] with ω' h2
+  have e4 : (fun i => orbit η (stateAt a (orbMove c η) (β * u i) y (pick c ω'))) =
+      fun i => shiftFlux (runFinite (exclusion p) ω N s η).2
+        (runFinite (exclusion p) ω' N (u i) (runFinite (exclusion p) ω N s η).1) := by
+    funext i
+    rw [orbit_stateAt, X]
+    obtain ⟨l, hl⟩ := (h2 i).1
+    rw [(h2 i).2]
+    exact stateAt_shiftFlux c hl _
   simp only [hΦ]
-  rw [orbit_stateAt, X]
-  obtain ⟨l, hl⟩ := h2.1
-  rw [h2.2]
-  exact congrArg _ (stateAt_shiftFlux c hl _)
+  rw [X, e4]
 
 /-- The box process depends on the start only near the box. -/
 theorem ae_box_agree (hp : p.support.Nonempty) (K : ℕ) {t : ℝ} (ht : 0 ≤ t) {L : ℝ}
@@ -329,67 +350,96 @@ theorem tendsto_ofReal_exp (M : ℝ≥0∞) (hM : M ≠ ∞) (C : ℝ) :
   have := ENNReal.Tendsto.const_mul (ENNReal.tendsto_ofReal h) (Or.inr hM)
   simpa using this
 
+/-- The box processes at finitely many times are close to the limit. -/
+theorem measure_state_ne_times (hp : p.support.Nonempty) {u : ι → ℝ} (hu : ∀ i, 0 ≤ u i)
+    (L : ℝ) : ∃ C : ℝ, ∀ (η : Config) (N : ℕ),
+      clockLaw ℤ {ω | ∃ i, ¬ AgreeOn L (runFinite (exclusion p) ω N (u i) η)
+        (state (exclusion p) ω (u i) η)} ≤ ENNReal.ofReal (C * Real.exp (-(N : ℝ))) := by
+  choose C C0 hC using fun i => measure_state_ne hp (hu i) L
+  refine ⟨∑ i, C i, fun η N => ?_⟩
+  rw [Finset.sum_mul, ENNReal.ofReal_sum_of_nonneg
+    (fun i _ => mul_nonneg (C0 i) (Real.exp_pos _).le)]
+  have e : {ω : Marks ℤ | ∃ i, ¬ AgreeOn L (runFinite (exclusion p) ω N (u i) η)
+        (state (exclusion p) ω (u i) η)} =
+      ⋃ i ∈ Finset.univ, {ω : Marks ℤ | ¬ AgreeOn L (runFinite (exclusion p) ω N (u i) η)
+        (state (exclusion p) ω (u i) η)} := by
+    ext ω
+    simp
+  rw [e]
+  exact (measure_biUnion_finset_le _ _).trans (Finset.sum_le_sum fun i _ => hC i η N)
+
 /-- **The Markov property for local test functions.** -/
-theorem lintegral_state_add_local (hp : p.support.Nonempty) {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t)
-    (η : Config) {L : ℝ} {M : ℝ≥0∞} (hM : M ≠ ∞) (F : Config × ℤ → Config × ℤ → ℝ≥0∞)
-    (mF : Measurable fun q : (Config × ℤ) × (Config × ℤ) => F q.1 q.2) (bF : ∀ S T, F S T ≤ M)
-    (loc : ∀ S S' T T', AgreeOn L S S' → AgreeOn L T T' → F S T = F S' T') :
-    ∫⁻ ω, F (full p s ω η) (full p (s + t) ω η) ∂(clockLaw ℤ) =
+theorem lintegral_state_add_local (hp : p.support.Nonempty) {s : ℝ} (hs : 0 ≤ s) {u : ι → ℝ}
+    (hu : ∀ i, 0 ≤ u i) (η : Config) {L : ℝ} {M : ℝ≥0∞} (hM : M ≠ ∞)
+    (F : Config × ℤ → (ι → Config × ℤ) → ℝ≥0∞)
+    (mF : Measurable fun q : (Config × ℤ) × (ι → Config × ℤ) => F q.1 q.2)
+    (bF : ∀ S T, F S T ≤ M)
+    (loc : ∀ S S' T T', AgreeOn L S S' → (∀ i, AgreeOn L (T i) (T' i)) → F S T = F S' T') :
+    ∫⁻ ω, F (full p s ω η) (fun i => full p (s + u i) ω η) ∂(clockLaw ℤ) =
       ∫⁻ ω, (∫⁻ ω', F (full p s ω η)
-        (shiftFlux (full p s ω η).2 (full p t ω' (full p s ω η).1)) ∂(clockLaw ℤ))
-          ∂(clockLaw ℤ) := by
+        (fun i => shiftFlux (full p s ω η).2 (full p (u i) ω' (full p s ω η).1))
+          ∂(clockLaw ℤ)) ∂(clockLaw ℤ) := by
   have := isProbabilityMeasure_clockLaw ℤ
-  have hst : 0 ≤ s + t := add_nonneg hs ht
+  have hsu : ∀ i, 0 ≤ s + u i := fun i => add_nonneg hs (hu i)
   have mfull : ∀ u, Measurable fun ω => full p u ω η := fun u =>
     (measurable_full u).comp (measurable_const.prodMk measurable_id)
   have mbox : ∀ (N : ℕ) u, Measurable fun ω => runFinite (exclusion p) ω N u η := fun N u =>
     (measurable_runFinite _ (measurable_rate_exclusion p) N u).comp
       (measurable_const.prodMk measurable_id)
   -- the two kernels
-  have mK : ∀ Y : Config → Marks ℤ → Config × ℤ,
-      (Measurable fun q : Config × Marks ℤ => Y q.1 q.2) →
-      Measurable fun X : Config × ℤ => ∫⁻ ω', F X (shiftFlux X.2 (Y X.1 ω')) ∂(clockLaw ℤ) := by
+  have mK : ∀ Y : ι → Config → Marks ℤ → Config × ℤ,
+      (∀ i, Measurable fun q : Config × Marks ℤ => Y i q.1 q.2) →
+      Measurable fun X : Config × ℤ =>
+        ∫⁻ ω', F X (fun i => shiftFlux X.2 (Y i X.1 ω')) ∂(clockLaw ℤ) := by
     intro Y mY
     refine Measurable.lintegral_prod_right'
-      (f := fun q : (Config × ℤ) × Marks ℤ => F q.1 (shiftFlux q.1.2 (Y q.1.1 q.2))) ?_
-    have h1 : Measurable fun q : (Config × ℤ) × Marks ℤ => Y q.1.1 q.2 :=
-      mY.comp (measurable_fst.fst.prodMk measurable_snd)
-    have h2 : Measurable fun q : (Config × ℤ) × Marks ℤ => shiftFlux q.1.2 (Y q.1.1 q.2) :=
-      measurable_shiftFlux.comp (measurable_fst.snd.prodMk h1)
+      (f := fun q : (Config × ℤ) × Marks ℤ =>
+        F q.1 (fun i => shiftFlux q.1.2 (Y i q.1.1 q.2))) ?_
+    have h2 : Measurable fun q : (Config × ℤ) × Marks ℤ =>
+        fun i => shiftFlux q.1.2 (Y i q.1.1 q.2) := by
+      refine measurable_pi_iff.2 fun i => ?_
+      have h1 : Measurable fun q : (Config × ℤ) × Marks ℤ => Y i q.1.1 q.2 :=
+        (mY i).comp (measurable_fst.fst.prodMk measurable_snd)
+      exact measurable_shiftFlux.comp (measurable_fst.snd.prodMk h1)
     exact mF.comp (measurable_fst.prodMk h2)
   set G : Config × ℤ → ℝ≥0∞ := fun X =>
-    ∫⁻ ω', F X (shiftFlux X.2 (full p t ω' X.1)) ∂(clockLaw ℤ) with hG
+    ∫⁻ ω', F X (fun i => shiftFlux X.2 (full p (u i) ω' X.1)) ∂(clockLaw ℤ) with hG
   set H : ℕ → Config × ℤ → ℝ≥0∞ := fun K X =>
-    ∫⁻ ω', F X (shiftFlux X.2 (runFinite (exclusion p) ω' K t X.1)) ∂(clockLaw ℤ) with hH
-  have mG : Measurable G := mK (fun η ω => full p t ω η) (measurable_full t)
+    ∫⁻ ω', F X (fun i => shiftFlux X.2 (runFinite (exclusion p) ω' K (u i) X.1))
+      ∂(clockLaw ℤ) with hH
+  have mG : Measurable G :=
+    mK (fun i η ω => full p (u i) ω η) (fun i => measurable_full (u i))
   have mH : ∀ K, Measurable (H K) := fun K =>
-    mK (fun η ω => runFinite (exclusion p) ω K t η)
-      (measurable_runFinite _ (measurable_rate_exclusion p) K t)
+    mK (fun i η ω => runFinite (exclusion p) ω K (u i) η)
+      (fun i => measurable_runFinite _ (measurable_rate_exclusion p) K (u i))
   have bG : ∀ X, G X ≤ M := fun X =>
     (lintegral_mono fun _ => bF _ _).trans (by simp)
   have bH : ∀ K X, H K X ≤ M := fun K X =>
     (lintegral_mono fun _ => bF _ _).trans (by simp)
   obtain ⟨Cs, -, hCs⟩ := measure_state_ne hp hs L
-  obtain ⟨Cst, -, hCst⟩ := measure_state_ne hp hst L
-  obtain ⟨Ct, -, hCt⟩ := measure_state_ne hp ht L
+  obtain ⟨Cst, hCst⟩ := measure_state_ne_times hp hsu L
+  obtain ⟨Ct, hCt⟩ := measure_state_ne_times hp hu L
   set e : ℝ → ℕ → ℝ≥0∞ := fun C N => M * ENNReal.ofReal (C * Real.exp (-(N : ℝ))) with he
   have e0 : ∀ C, Tendsto (e C) atTop (𝓝 0) := fun C => tendsto_ofReal_exp M hM C
   -- the inner kernels are close, uniformly in the start
   have close : ∀ (K : ℕ) (X : Config × ℤ), G X ≤ H K X + e Ct K ∧ H K X ≤ G X + e Ct K := by
     intro K X
-    have mY : Measurable fun ω' => F X (shiftFlux X.2 (full p t ω' X.1)) :=
-      mF.comp (measurable_const.prodMk (measurable_shiftFlux.comp (measurable_const.prodMk
-        ((measurable_full t).comp (measurable_const.prodMk measurable_id)))))
+    have mY : Measurable fun ω' => F X (fun i => shiftFlux X.2 (full p (u i) ω' X.1)) :=
+      mF.comp (measurable_const.prodMk (measurable_pi_iff.2 fun i =>
+        measurable_shiftFlux.comp (measurable_const.prodMk
+          ((measurable_full (u i)).comp (measurable_const.prodMk measurable_id)))))
     have mY' : Measurable fun ω' =>
-        F X (shiftFlux X.2 (runFinite (exclusion p) ω' K t X.1)) :=
-      mF.comp (measurable_const.prodMk (measurable_shiftFlux.comp (measurable_const.prodMk
-        ((measurable_runFinite _ (measurable_rate_exclusion p) K t).comp
-          (measurable_const.prodMk measurable_id)))))
-    have eq : ∀ ω' : Marks ℤ, ω' ∉ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω K t X.1)
-          (state (exclusion p) ω t X.1)} →
-        F X (shiftFlux X.2 (runFinite (exclusion p) ω' K t X.1)) =
-          F X (shiftFlux X.2 (full p t ω' X.1)) := fun ω' h =>
-      loc _ _ _ _ (agreeOn_refl _ _) (agreeOn_shiftFlux (not_not.1 h) _)
+        F X (fun i => shiftFlux X.2 (runFinite (exclusion p) ω' K (u i) X.1)) :=
+      mF.comp (measurable_const.prodMk (measurable_pi_iff.2 fun i =>
+        measurable_shiftFlux.comp (measurable_const.prodMk
+          ((measurable_runFinite _ (measurable_rate_exclusion p) K (u i)).comp
+            (measurable_const.prodMk measurable_id)))))
+    have eq : ∀ ω' : Marks ℤ, ω' ∉ {ω | ∃ i, ¬ AgreeOn L
+          (runFinite (exclusion p) ω K (u i) X.1) (state (exclusion p) ω (u i) X.1)} →
+        F X (fun i => shiftFlux X.2 (runFinite (exclusion p) ω' K (u i) X.1)) =
+          F X (fun i => shiftFlux X.2 (full p (u i) ω' X.1)) := fun ω' h =>
+      loc _ _ _ _ (agreeOn_refl _ _) fun i =>
+        agreeOn_shiftFlux (not_not.1 (not_exists.1 h i)) _
     exact ⟨lintegral_le_of_ne (fun _ => bF _ _) mY'
         (ae_of_all _ fun ω' h => (eq ω' h).ge) (hCt X.1 K),
       lintegral_le_of_ne (fun _ => bF _ _) mY
@@ -402,7 +452,7 @@ theorem lintegral_state_add_local (hp : p.support.Nonempty) {s t : ℝ} (hs : 0 
   have shiftInt : ∀ (f g : Marks ℤ → ℝ≥0∞) (c : ℝ≥0∞), (∀ ω, f ω ≤ g ω + c) →
       ∫⁻ ω, f ω ∂(clockLaw ℤ) ≤ (∫⁻ ω, g ω ∂(clockLaw ℤ)) + c := fun f g c h =>
     (lintegral_mono h).trans (add g c).le
-  set A := ∫⁻ ω, F (full p s ω η) (full p (s + t) ω η) ∂(clockLaw ℤ) with hA
+  set A := ∫⁻ ω, F (full p s ω η) (fun i => full p (s + u i) ω η) ∂(clockLaw ℤ) with hA
   set B := ∫⁻ ω, G (full p s ω η) ∂(clockLaw ℤ) with hB
   -- the comparison with the box process `N`, through `H K`
   have main : ∀ K : ℕ, ∃ err : ℕ → ℝ≥0∞, Tendsto err atTop (𝓝 0) ∧
@@ -411,39 +461,42 @@ theorem lintegral_state_add_local (hp : p.support.Nonempty) {s t : ℝ} (hs : 0 
     set L' : ℝ := max L ((K : ℝ) + Bridge.range p) with hL'
     obtain ⟨C', -, hC'⟩ := measure_state_ne hp hs L'
     have local' : ∀ᵐ ω' ∂(clockLaw ℤ), ∀ X X' : Config × ℤ, AgreeOn L' X X' →
-        F X (shiftFlux X.2 (runFinite (exclusion p) ω' K t X.1)) =
-          F X' (shiftFlux X'.2 (runFinite (exclusion p) ω' K t X'.1)) := by
-      filter_upwards [ae_box_agree hp K ht (L := L') (le_max_right _ _)] with ω' h X X' hX
+        F X (fun i => shiftFlux X.2 (runFinite (exclusion p) ω' K (u i) X.1)) =
+          F X' (fun i => shiftFlux X'.2 (runFinite (exclusion p) ω' K (u i) X'.1)) := by
+      filter_upwards [ae_all_iff.2 fun i => ae_box_agree hp K (hu i) (L := L')
+        (le_max_right _ _)] with ω' h X X' hX
       have near : AgreeOn L X X' :=
         ⟨fun y hy => hX.1 y (hy.trans (le_max_left _ _)), hX.2⟩
-      have far := h X.1 X'.1 hX.1
-      refine loc _ _ _ _ near ?_
+      refine loc _ _ _ _ near fun i => ?_
+      have far := h i X.1 X'.1 hX.1
       rw [hX.2]
       exact agreeOn_shiftFlux ⟨fun y hy => far.1 y (hy.trans (le_max_left _ _)), far.2⟩ _
     have HL : ∀ X X' : Config × ℤ, AgreeOn L' X X' → H K X = H K X' := fun X X' hX =>
       lintegral_congr_ae (local'.mono fun _ h => h X X' hX)
     refine ⟨fun N => e Cs N + e Cst N + e Ct N + e C' N, ?_, fun N => ?_⟩
     · simpa using (((e0 Cs).add (e0 Cst)).add (e0 Ct)).add (e0 C')
-    set Abox := ∫⁻ ω, F (runFinite (exclusion p) ω N s η) (runFinite (exclusion p) ω N (s + t) η)
-      ∂(clockLaw ℤ) with hAbox
+    set Abox := ∫⁻ ω, F (runFinite (exclusion p) ω N s η)
+      (fun i => runFinite (exclusion p) ω N (s + u i) η) ∂(clockLaw ℤ) with hAbox
     have box : Abox = ∫⁻ ω, H N (runFinite (exclusion p) ω N s η) ∂(clockLaw ℤ) :=
-      lintegral_box_add hp N hs ht η F
+      lintegral_box_add hp N hs hu η F
     set S : Set (Marks ℤ) :=
       {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N s η) (state (exclusion p) ω s η)} ∪
-        {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N (s + t) η)
-          (state (exclusion p) ω (s + t) η)} with hS
+        {ω | ∃ i, ¬ AgreeOn L (runFinite (exclusion p) ω N (s + u i) η)
+          (state (exclusion p) ω (s + u i) η)} with hS
     have mS : clockLaw ℤ S ≤ ENNReal.ofReal (Cs * Real.exp (-(N : ℝ))) +
         ENNReal.ofReal (Cst * Real.exp (-(N : ℝ))) :=
       (measure_union_le _ _).trans (add_le_add (hCs η N) (hCst η N))
     have same : ∀ ω, ω ∉ S → F (runFinite (exclusion p) ω N s η)
-        (runFinite (exclusion p) ω N (s + t) η) = F (full p s ω η) (full p (s + t) ω η) := by
+        (fun i => runFinite (exclusion p) ω N (s + u i) η) =
+          F (full p s ω η) (fun i => full p (s + u i) ω η) := by
       intro ω h
       rw [hS, mem_union, not_or] at h
-      exact loc _ _ _ _ (not_not.1 h.1) (not_not.1 h.2)
-    have m1 : Measurable fun ω => F (full p s ω η) (full p (s + t) ω η) :=
-      mF.comp ((mfull s).prodMk (mfull (s + t)))
+      exact loc _ _ _ _ (not_not.1 h.1) fun i => not_not.1 (not_exists.1 h.2 i)
+    have m1 : Measurable fun ω => F (full p s ω η) (fun i => full p (s + u i) ω η) :=
+      mF.comp ((mfull s).prodMk (measurable_pi_iff.2 fun i => mfull (s + u i)))
     have m2 : Measurable fun ω => F (runFinite (exclusion p) ω N s η)
-        (runFinite (exclusion p) ω N (s + t) η) := mF.comp ((mbox N s).prodMk (mbox N (s + t)))
+        (fun i => runFinite (exclusion p) ω N (s + u i) η) :=
+      mF.comp ((mbox N s).prodMk (measurable_pi_iff.2 fun i => mbox N (s + u i)))
     have a1 : A ≤ Abox + (e Cs N + e Cst N) := by
       have := lintegral_le_of_ne (μ := clockLaw ℤ) (fun ω => bF _ _) m2
         (ae_of_all _ fun ω h => (same ω h).ge) mS
@@ -507,91 +560,5 @@ theorem lintegral_state_add_local (hp : p.support.Nonempty) {s t : ℝ} (hs : 0 
     exact half _ _ err t fun N => (h N).1
   · obtain ⟨err, t, h⟩ := main K
     exact half _ _ err t fun N => (h N).2
-
-/-! ## All test functions -/
-
-/-- The sets of states that are determined by a finite interval and the flux. -/
-def localSets : Set (Set (Config × ℤ)) :=
-  {A | MeasurableSet A ∧ ∃ L : ℝ, ∀ S S', AgreeOn L S S' → (S ∈ A ↔ S' ∈ A)}
-
-theorem isPiSystem_localSets : IsPiSystem localSets := by
-  rintro A ⟨mA, LA, hA⟩ B ⟨mB, LB, hB⟩ -
-  refine ⟨mA.inter mB, max LA LB, fun S S' h => ?_⟩
-  exact and_congr (hA S S' ⟨fun y hy => h.1 y (hy.trans (le_max_left _ _)), h.2⟩)
-    (hB S S' ⟨fun y hy => h.1 y (hy.trans (le_max_right _ _)), h.2⟩)
-
-theorem univ_mem_localSets : univ ∈ localSets :=
-  ⟨MeasurableSet.univ, 0, fun _ _ _ => Iff.rfl⟩
-
-theorem generateFrom_localSets :
-    (inferInstance : MeasurableSpace (Config × ℤ)) = MeasurableSpace.generateFrom localSets := by
-  refine le_antisymm ?_ (MeasurableSpace.generateFrom_le fun A hA => hA.1)
-  have c1 : Measurable[MeasurableSpace.generateFrom localSets]
-      fun S : Config × ℤ => S.1 := by
-    letI : MeasurableSpace (Config × ℤ) := MeasurableSpace.generateFrom localSets
-    refine measurable_pi_iff.2 fun y => measurable_to_countable' fun b => ?_
-    refine MeasurableSpace.measurableSet_generateFrom ⟨?_, |(y : ℝ)|, fun S S' h => ?_⟩
-    · exact (measurableSet_singleton b).preimage ((measurable_pi_apply y).comp
-        (@measurable_fst Config ℤ _ _))
-    · change S.1 y = b ↔ S'.1 y = b
-      rw [h.1 y le_rfl]
-  have c2 : Measurable[MeasurableSpace.generateFrom localSets]
-      fun S : Config × ℤ => S.2 := by
-    letI : MeasurableSpace (Config × ℤ) := MeasurableSpace.generateFrom localSets
-    refine measurable_to_countable' fun f => ?_
-    refine MeasurableSpace.measurableSet_generateFrom ⟨?_, 0, fun S S' h => ?_⟩
-    · exact (measurableSet_singleton f).preimage (@measurable_snd Config ℤ _ _)
-    · change S.2 = f ↔ S'.2 = f
-      rw [h.2]
-  exact measurable_id'' (m := MeasurableSpace.generateFrom localSets) |>.comp_le_comp
-    (c1.prodMk c2)
-
-/-- **The Markov property.** -/
-theorem map_state_add (hp : p.support.Nonempty) {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t)
-    (η : Config) :
-    (clockLaw ℤ).map (fun ω => (full p s ω η, full p (s + t) ω η)) =
-      ((clockLaw ℤ).prod (clockLaw ℤ)).map (fun q => (full p s q.1 η,
-        shiftFlux (full p s q.1 η).2 (full p t q.2 (full p s q.1 η).1))) := by
-  have := isProbabilityMeasure_clockLaw ℤ
-  have mfull : ∀ u, Measurable fun ω => full p u ω η := fun u =>
-    (measurable_full u).comp (measurable_const.prodMk measurable_id)
-  have m1 : Measurable fun ω => (full p s ω η, full p (s + t) ω η) :=
-    (mfull s).prodMk (mfull (s + t))
-  have mX : Measurable fun q : Marks ℤ × Marks ℤ => full p s q.1 η := (mfull s).comp measurable_fst
-  have m2 : Measurable fun q : Marks ℤ × Marks ℤ => (full p s q.1 η,
-      shiftFlux (full p s q.1 η).2 (full p t q.2 (full p s q.1 η).1)) :=
-    mX.prodMk (measurable_shiftFlux.comp (mX.snd.prodMk
-      ((measurable_full t).comp (mX.fst.prodMk measurable_snd))))
-  have : IsProbabilityMeasure ((clockLaw ℤ).map fun ω => (full p s ω η, full p (s + t) ω η)) :=
-    Measure.isProbabilityMeasure_map m1.aemeasurable
-  have gen : (Prod.instMeasurableSpace : MeasurableSpace ((Config × ℤ) × (Config × ℤ))) =
-      MeasurableSpace.generateFrom (image2 (· ×ˢ ·) localSets localSets) := by
-    refine (generateFrom_eq_prod generateFrom_localSets.symm generateFrom_localSets.symm ?_ ?_).symm
-    · exact ⟨fun _ => univ, fun _ => univ_mem_localSets, iUnion_const _⟩
-    · exact ⟨fun _ => univ, fun _ => univ_mem_localSets, iUnion_const _⟩
-  refine ext_of_generate_finite _ gen (isPiSystem_localSets.prod isPiSystem_localSets) ?_ ?_
-  swap
-  · rw [Measure.map_apply m1 MeasurableSet.univ, Measure.map_apply m2 MeasurableSet.univ]
-    simp
-  rintro _ ⟨A, ⟨mA, LA, hA⟩, B, ⟨mB, LB, hB⟩, rfl⟩
-  set F : Config × ℤ → Config × ℤ → ℝ≥0∞ := fun S T => (A ×ˢ B).indicator 1 (S, T) with hF
-  have mF : Measurable fun q : (Config × ℤ) × (Config × ℤ) => F q.1 q.2 :=
-    measurable_one.indicator (mA.prod mB)
-  have loc : ∀ S S' T T', AgreeOn (max LA LB) S S' → AgreeOn (max LA LB) T T' →
-      F S T = F S' T' := by
-    intro S S' T T' h1 h2
-    have e1 := hA S S' ⟨fun y hy => h1.1 y (hy.trans (le_max_left _ _)), h1.2⟩
-    have e2 := hB T T' ⟨fun y hy => h2.1 y (hy.trans (le_max_right _ _)), h2.2⟩
-    have e : (S, T) ∈ A ×ˢ B ↔ (S', T') ∈ A ×ˢ B := and_congr e1 e2
-    simp only [hF, indicator_apply, e, Pi.one_apply]
-  have key := lintegral_state_add_local hp hs ht η (M := 1) ENNReal.one_ne_top F mF
-    (fun S T => indicator_le_self' (fun _ _ => zero_le) (S, T)) loc
-  have ind : ∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) (f : Ω → (Config × ℤ) × (Config × ℤ)),
-      Measurable f → μ.map f (A ×ˢ B) = ∫⁻ x, F (f x).1 (f x).2 ∂μ := by
-    intro Ω _ μ f mf
-    rw [Measure.map_apply mf (mA.prod mB), ← lintegral_indicator_one (mf (mA.prod mB))]
-    rfl
-  rw [ind _ _ m1, ind _ _ m2, key, lintegral_prod]
-  exact (mF.comp m2).aemeasurable
 
 end FiniteRangeExclusion.Donsker
