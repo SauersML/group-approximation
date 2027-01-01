@@ -92,8 +92,8 @@ theorem symm_bond (b : Bond d) : ρ.symm.bond (ρ.bond b) = b := by
 
 theorem square_bond {u : Site d} {i j : Fin d} {b : Bond d} (h : b ∈ square u i j) :
     ρ.bond b ∈ square (ρ.r u - Pi.single (ρ.s i) 1 - Pi.single (ρ.s j) 1) (ρ.s i) (ρ.s j) := by
-  rw [mem_square]
-  rcases mem_square.1 h with e | e | e | e <;> rw [e, bond_apply]
+  rw [Contours.mem_square]
+  rcases Contours.mem_square.1 h with e | e | e | e <;> rw [e, bond_apply]
   · refine Or.inr (Or.inr (Or.inr (Prod.ext ?_ rfl)))
     change ρ.r u - Pi.single (ρ.s i) 1 = _
     abel
@@ -155,9 +155,7 @@ theorem ind_image (V : Finset (Site d)) (x : Site d) : ind (V.image ρ.r) (ρ.r 
 /-- The spins `τ'` on the image have the same differences as `τ`. -/
 theorem bd_bond {τ τ' : Site d → ZMod 2} {c : ZMod 2} (h : ∀ y, τ' (ρ.r y) = τ y + c)
     (b : Bond d) : bd τ' (ρ.bond b) = bd τ b := by
-  have two : c + c = 0 := by
-    revert c
-    decide
+  have two : c + c = 0 := CharTwo.add_self_eq_zero c
   change τ' (ρ.r b.1 - Pi.single (ρ.s b.2) 1) +
       τ' (ρ.r b.1 - Pi.single (ρ.s b.2) 1 + Pi.single (ρ.s b.2) 1) =
     τ b.1 + τ (b.1 + Pi.single b.2 1)

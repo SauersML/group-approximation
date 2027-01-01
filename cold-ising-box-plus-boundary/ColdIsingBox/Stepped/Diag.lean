@@ -145,7 +145,7 @@ theorem gam_injective (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) :
     omega
 
 theorem diag_ne (a b : Cell 2) : diag s σ a ≠ diag s σ b ↔ diagH s σ a ≠ diagH s σ b :=
-  not_congr ⟨fun h ↦ flat_inj h, fun h ↦ congrArg flat h⟩
+  not_congr ⟨fun h ↦ facts.flat_inj h, fun h ↦ congrArg flat h⟩
 
 theorem not_bad_cell (x : Cell 2) : Piece.cell x ∉ bad (diag s σ) :=
   not_not_intro ⟨diagH s σ x, rfl⟩
@@ -306,8 +306,14 @@ theorem isWall_diag (h : IsPath σ) (hs : (σ 0 + s) % 2 = 0) (w : Set (Piece 2)
       rw [bad_diag h hs] at hu
       obtain ⟨t, rfl⟩ := hu
       exact reach_gam h hs t
+    have rev : ∀ a b, Relation.ReflTransGen (Linked (bad (diag s σ))) a b →
+        Relation.ReflTransGen (Linked (bad (diag s σ))) b a := by
+      intro a b hab
+      induction hab with
+      | refl => exact .refl
+      | tail _ l ih => exact .head (sym _ _ l) ih
     have back : Relation.ReflTransGen (Linked (bad (diag s σ))) p (gam s σ 0) :=
-      Relation.ReflTransGen.symmetric (fun a b h ↦ sym a b h) (from0 p hp)
+      rev _ _ (from0 p hp)
     ext q
     refine ⟨fun hq ↦ ?_, fun hq ↦ back.trans (from0 q hq)⟩
     induction hq with
