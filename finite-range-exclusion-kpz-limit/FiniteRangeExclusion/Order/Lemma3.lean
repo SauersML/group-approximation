@@ -119,20 +119,19 @@ theorem count_ofFn {n : ℕ} (w : Fin n → Bool) :
 /-- Finitely many demands that some list of moves meets are all met by lists of one length. -/
 theorem exists_length {D : Type*} [Finite D] (Pr : D → List (Move m) → Prop)
     (hpad : ∀ d l k, Pr d l → Pr d (l ++ List.replicate k none)) :
-    ∃ N : ℕ, ∀ d, (∃ l, Pr d l) → ∃ c : Fin N → Move m, Pr d (List.ofFn c) := by
+    ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ d, (∃ l, Pr d l) → ∃ c : Fin N → Move m, Pr d (List.ofFn c) := by
   classical
   have := Fintype.ofFinite D
   set f : D → List (Move m) := fun d => if h : ∃ l, Pr d l then h.choose else [] with hf
-  refine ⟨univ.sup fun d => (f d).length, fun d h => ?_⟩
-  set N := univ.sup fun d => (f d).length with hN
-  have hle : (f d).length ≤ N := le_sup (f := fun d => (f d).length) (mem_univ d)
+  refine ⟨univ.sup fun d => (f d).length, fun N hN d h => ?_⟩
+  have hle : (f d).length ≤ N := (le_sup (f := fun d => (f d).length) (mem_univ d)).trans hN
   have hPr : Pr d (f d) := by
     simp only [hf, dif_pos h]; exact h.choose_spec
   set l := f d ++ List.replicate (N - (f d).length) none with hl
   have hlen : l.length = N := by simp [hl]; omega
   refine ⟨fun i => l[i.val]'(by rw [hlen]; exact i.isLt), ?_⟩
   have : List.ofFn (fun i : Fin N => l[i.val]'(by rw [hlen]; exact i.isLt)) = l := by
-    refine List.ext_getElem (by simp [hlen]) fun i h1 h2 => by simp
+    refine List.ext_getElem (by simp [hlen]) fun i h1 h2 => by rw [List.getElem_ofFn]
   rw [this]
   exact hpad d (f d) _ hPr
 
@@ -356,19 +355,53 @@ theorem climb_down (a : ℤ) (P : List Bool → Prop) (hP : ∀ v v', Below a v 
 
 /-! ## Lemma 3 -/
 
+/-- The states of the window with a left height in `A`, ordered by their heights. -/
+def WinState (m : ℕ) (A : Finset ℤ) : Type := Pattern m × A
+
+instance (m : ℕ) (A : Finset ℤ) : Fintype (WinState m A) :=
+  inferInstanceAs (Fintype (Pattern m × A))
+
+instance (m : ℕ) (A : Finset ℤ) : DecidableEq (WinState m A) :=
+  inferInstanceAs (DecidableEq (Pattern m × A))
+
+/-- The heights of a state. -/
+def winHeights {A : Finset ℤ} (s : WinState m A) : Fin (m + 2) → ℤ :=
+  fun j => ht s.2.1 (List.ofFn s.1) j.val
+
+theorem winHeights_injective {A : Finset ℤ} :
+    Function.Injective (winHeights (m := m) (A := A)) := by
+  intro s s' h
+  have h0 : s.2.1 = s'.2.1 := by
+    have := congrFun h 0
+    simpa [winHeights, ht_zero] using this
+  have hw : List.ofFn s.1 = List.ofFn s'.1 := by
+    refine List.ext_getElem (by simp) fun j h1 h2 => ?_
+    have hj : j < m + 1 := by simpa using h1
+    have e1 := congrFun h ⟨j, by omega⟩
+    have e2 := congrFun h ⟨j + 1, by omega⟩
+    simp only [winHeights] at e1 e2
+    rw [ht_succ _ _ _ h1, ht_succ _ _ _ h2, e1] at e2
+    have e3 : stepOf (List.ofFn s.1)[j] = stepOf (List.ofFn s'.1)[j] := by omega
+    revert e3
+    cases (List.ofFn s.1)[j] <;> cases (List.ofFn s'.1)[j] <;> simp [stepOf]
+  exact Prod.ext (List.ofFn_injective hw) (Subtype.ext h0)
+
+instance (m : ℕ) (A : Finset ℤ) : PartialOrder (WinState m A) :=
+  PartialOrder.lift winHeights winHeights_injective
+
 /-- **[FR], Lemma 3.** A small perturbation of the strong move keeps order. -/
 theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
     (sameClass : ∀ u v : Pattern m,
       (univ.filter fun i => u i = true).card ≠ (univ.filter fun i => v i = true).card → V u v = 0)
     (rows : ∀ u, ∑ v, V u v = 0) :
-    ∃ (N : ℕ) (k₀ : ℝ), 0 < k₀ ∧ ∀ k, 0 ≤ k → k ≤ k₀ → ∀ t : ℝ, 0 ≤ t →
+    ∃ N₀ : ℕ, ∀ N ≥ N₀, ∃ k₀ : ℝ, 0 < k₀ ∧ ∀ k, 0 ≤ k → k ≤ k₀ → ∀ t : ℝ, 0 ≤ t →
       ∀ F : ℤ → Pattern m → ℝ,
         (∀ a a' w w', Below a (List.ofFn w) a' (List.ofFn w') → F a w ≤ F a' w') →
         ∀ a a' w w', Below a (List.ofFn w) a' (List.ofFn w') →
           (NormedSpace.exp (t • windowGen N k V) *ᵥ F a) w ≤
             (NormedSpace.exp (t • windowGen N k V) *ᵥ F a') w' := by
   classical
-  obtain ⟨N, hN⟩ := exists_length (m := m)
+  obtain ⟨N₀, hN₀⟩ := exists_length (m := m)
     (D := (Pattern m × Pattern m) ⊕
       (Pattern m × Pattern m × Finset (Pattern m) × Finset (Pattern m)))
     (fun d l => match d with
@@ -378,6 +411,8 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
       rintro (⟨w, u⟩ | ⟨w, w', G, G'⟩) l j h
       · simpa only [runM_pad] using h
       · simpa only [runM_pad] using h)
+  refine ⟨N₀, fun N hNN => ?_⟩
+  have hN := hN₀ N hNN
   set c₀ : ℝ := 1 / (Fintype.card (Move m) : ℝ) ^ N with hc₀
   have c₀pos : 0 < c₀ := div_pos one_pos (pow_pos card_move_pos _)
   set M : ℝ := ∑ u, ∑ v, |V u v| with hM
@@ -388,7 +423,7 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
     refine (sum_le_sum_of_subset_of_nonneg (subset_univ G) fun _ _ _ => abs_nonneg _).trans ?_
     exact single_le_sum (f := fun w => ∑ u, |V w u|)
       (fun _ _ => sum_nonneg fun _ _ => abs_nonneg _) (mem_univ w)
-  refine ⟨N, c₀ / (2 * M + 1), div_pos c₀pos (by linarith), ?_⟩
+  refine ⟨c₀ / (2 * M + 1), div_pos c₀pos (by linarith), ?_⟩
   intro k hk0 hk t ht0 F hF a a' w w' hb
   have hkM : k * M + k * M ≤ c₀ := by
     rw [le_div_iff₀ (by linarith)] at hk
@@ -441,8 +476,7 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
     · rw [← neg_sub]; exact e.neg
     · simp
   -- the finite ordered set of states
-  let f : Pattern m × A → Fin (m + 2) → ℤ := fun s j => ht s.2.1 (List.ofFn s.1) j.val
-  have hfle : ∀ s s' : Pattern m × A, f s ≤ f s' ↔
+  have hle : ∀ s s' : WinState m A, s ≤ s' ↔
       Below s.2.1 (List.ofFn s.1) s'.2.1 (List.ofFn s'.1) := by
     intro s s'
     constructor
@@ -451,33 +485,14 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
       by_cases hj : j < m + 2
       · exact h ⟨j, hj⟩
       · have h1 := h ⟨m + 1, by omega⟩
-        simp only [f] at h1
+        simp only [winHeights] at h1
         rw [ht_of_le _ _ j (by simp; omega), ht_of_le s'.2.1 _ j (by simp; omega)]
         simpa using h1
     · intro h j
       exact h.le j.val
-  have hf : Function.Injective f := by
-    intro s s' h
-    have h0 : s.2.1 = s'.2.1 := by
-      have := congrFun h 0
-      simpa [f, ht_zero] using this
-    have hw : List.ofFn s.1 = List.ofFn s'.1 := by
-      refine List.ext_getElem (by simp) fun j h1 h2 => ?_
-      have hj : j < m + 1 := by simpa using h1
-      have e1 := congrFun h ⟨j, by omega⟩
-      have e2 := congrFun h ⟨j + 1, by omega⟩
-      simp only [f] at e1 e2
-      rw [ht_succ _ _ _ h1, ht_succ _ _ _ h2, e1] at e2
-      have e3 : stepOf (List.ofFn s.1)[j] = stepOf (List.ofFn s'.1)[j] := by omega
-      revert e3
-      cases (List.ofFn s.1)[j] <;> cases (List.ofFn s'.1)[j] <;> simp [stepOf]
-    exact Prod.ext (List.ofFn_injective hw) (Subtype.ext h0)
-  letI : PartialOrder (Pattern m × A) := PartialOrder.lift f hf
-  have hle : ∀ s s' : Pattern m × A, s ≤ s' ↔
-      Below s.2.1 (List.ofFn s.1) s'.2.1 (List.ofFn s'.1) := hfle
-  set Q : Matrix (Pattern m × A) (Pattern m × A) ℝ :=
+  set Q : Matrix (WinState m A) (WinState m A) ℝ :=
     Matrix.blockDiagonal (fun _ : A => windowGen N k V) with hQ
-  have hQsum : ∀ (s : Pattern m × A) (Γ : Finset (Pattern m × A)),
+  have hQsum0 : ∀ (s : Pattern m × A) (Γ : Finset (Pattern m × A)),
       ∑ s' ∈ Γ, Q s s' =
         ∑ u ∈ univ.filter (fun u => (u, s.2) ∈ Γ), windowGen N k V s.1 u := by
     intro s Γ
@@ -488,46 +503,50 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
     · intro b _ hbne
       simp [hQ, Matrix.blockDiagonal_apply, Ne.symm hbne]
     · simp
+  have hQsum : ∀ (s : WinState m A) (Γ : Finset (WinState m A)),
+      ∑ s' ∈ Γ, Q s s' =
+        ∑ u ∈ univ.filter (fun u => ((u, s.2) : WinState m A) ∈ Γ), windowGen N k V s.1 u :=
+    fun s Γ => hQsum0 s Γ
   -- increasing sets of states, class by class
-  have up : ∀ (Γ : Finset (Pattern m × A)), IsUpperSet (Γ : Set (Pattern m × A)) →
+  have up : ∀ (Γ : Finset (WinState m A)), IsUpperSet (Γ : Set (WinState m A)) →
       ∀ (x y : A) (u v : Pattern m), Below x.1 (List.ofFn u) y.1 (List.ofFn v) →
-        (u, x) ∈ Γ → (v, y) ∈ Γ := by
+        ((u, x) : WinState m A) ∈ Γ → ((v, y) : WinState m A) ∈ Γ := by
     intro Γ hΓ x y u v h hu
-    exact hΓ (a := (u, x)) (b := (v, y)) ((hle _ _).2 h) hu
-  have lift : ∀ (Γ : Finset (Pattern m × A)), IsUpperSet (Γ : Set (Pattern m × A)) →
+    exact hΓ (a := ((u, x) : WinState m A)) (b := ((v, y) : WinState m A)) ((hle _ _).2 h) hu
+  have lift : ∀ (Γ : Finset (WinState m A)), IsUpperSet (Γ : Set (WinState m A)) →
       ∀ (x : A) (v v' : List Bool), Below x.1 v x.1 v' →
-        (∃ u, List.ofFn u = v ∧ (u, x) ∈ Γ) → ∃ u, List.ofFn u = v' ∧ (u, x) ∈ Γ := by
+        (∃ u, List.ofFn u = v ∧ ((u, x) : WinState m A) ∈ Γ) → ∃ u, List.ofFn u = v' ∧ ((u, x) : WinState m A) ∈ Γ := by
     rintro Γ hΓ x v v' h ⟨u, rfl, hu⟩
     have hlen : v'.length = m + 1 := by rw [← h.length]; simp
     obtain ⟨u', rfl⟩ : ∃ u' : Pattern m, List.ofFn u' = v' := by
       refine ⟨fun i => v'[i.val]'(by rw [hlen]; exact i.isLt), ?_⟩
-      exact List.ext_getElem (by simp [hlen]) fun i h1 h2 => by simp
+      exact List.ext_getElem (by simp [hlen]) fun i h1 h2 => by rw [List.getElem_ofFn]
     exact ⟨u', rfl, up Γ hΓ x x u u' h hu⟩
   -- a word that separates, as a tuple of moves
-  have sep : ∀ (Γ : Finset (Pattern m × A)), IsUpperSet (Γ : Set (Pattern m × A)) →
+  have sep : ∀ (Γ : Finset (WinState m A)), IsUpperSet (Γ : Set (WinState m A)) →
       ∀ (x y : A) (u v : Pattern m) (z : A) (pre post ws) ,
         (∀ r, Below z.1 (List.ofFn r) z.1 (List.ofFn r) → True) →
-        ¬ (∃ r, List.ofFn r = pre ++ true :: false :: post ∧ (r, z) ∈ Γ) →
-        (∃ r, List.ofFn r = pre ++ false :: true :: post ∧ (r, z) ∈ Γ) →
+        ¬ (∃ r, List.ofFn r = pre ++ true :: false :: post ∧ ((r, z) : WinState m A) ∈ Γ) →
+        (∃ r, List.ofFn r = pre ++ false :: true :: post ∧ ((r, z) : WinState m A) ∈ Γ) →
         (pre ++ true :: false :: post).length = m + 1 →
         Below x.1 (runL ws (List.ofFn u)) z.1 (pre ++ true :: false :: post) →
         Below z.1 (pre ++ false :: true :: post) y.1 (runL ws (List.ofFn v)) →
-        ∃ c : Fin N → Move m, (runM (List.ofFn c) u, x) ∉ Γ ∧
-          (runM (List.ofFn c) v, y) ∈ Γ := by
+        ∃ c : Fin N → Move m, ((runM (List.ofFn c) u, x) : WinState m A) ∉ Γ ∧
+          ((runM (List.ofFn c) v, y) : WinState m A) ∈ Γ := by
     intro Γ hΓ x y u v z pre post ws _ hlo hhi hlen h1 h2
     obtain ⟨ms, hms⟩ := exists_moves (m := m) ws
     rw [← hms] at h1 h2
-    have o1 : (runM ms u, x) ∉ Γ := by
+    have o1 : ((runM ms u, x) : WinState m A) ∉ Γ := by
       intro hin
       obtain ⟨r, hr⟩ : ∃ r : Pattern m, List.ofFn r = pre ++ true :: false :: post := by
         refine ⟨fun i => (pre ++ true :: false :: post)[i.val]'(by rw [hlen]; exact i.isLt), ?_⟩
-        exact List.ext_getElem (by rw [List.length_ofFn, hlen]) fun i _ _ => by simp
+        exact List.ext_getElem (by rw [List.length_ofFn, hlen]) fun i _ _ => by rw [List.getElem_ofFn]
       exact hlo ⟨r, hr, up Γ hΓ x z _ r (by rw [hr]; exact h1) hin⟩
-    have o2 : (runM ms v, y) ∈ Γ := by
+    have o2 : ((runM ms v, y) : WinState m A) ∈ Γ := by
       obtain ⟨r, hr, hrΓ⟩ := hhi
       exact up Γ hΓ z y r _ (by rw [hr]; exact h2) hrΓ
-    obtain ⟨c, hc1, hc2⟩ := hN (.inr (u, v, univ.filter (fun r => (r, x) ∈ Γ),
-      univ.filter (fun r => (r, y) ∈ Γ))) ⟨ms, by simpa using o1, by simpa using o2⟩
+    obtain ⟨c, hc1, hc2⟩ := hN (.inr (u, v, univ.filter (fun r => ((r, x) : WinState m A) ∈ Γ),
+      univ.filter (fun r => ((r, y) : WinState m A) ∈ Γ))) ⟨ms, by simpa using o1, by simpa using o2⟩
     exact ⟨c, by simpa using hc1, by simpa using hc2⟩
   have main := massey_keepsOrder Q
     (by
@@ -545,20 +564,20 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
     (by
       -- both outside
       rintro Γ hΓ ⟨w, x⟩ ⟨w', y⟩ hss hs hs'
-      rcases eq_or_ne (⟨w, x⟩ : Pattern m × A) ⟨w', y⟩ with e | hne
+      rcases eq_or_ne ((w, x) : WinState m A) ((w', y) : WinState m A) with e | hne
       · rw [e]
       have hbel := (hle _ _).1 hss
       simp only at hbel
       rw [hQsum, hQsum]
       simp only
-      set G := univ.filter (fun u => (u, x) ∈ Γ) with hG
-      set G' := univ.filter (fun u => (u, y) ∈ Γ) with hG'
+      set G := univ.filter (fun u => ((u, x) : WinState m A) ∈ Γ) with hG
+      set G' := univ.filter (fun u => ((u, y) : WinState m A) ∈ Γ) with hG'
       have hwG : w ∉ G := by simpa [hG] using hs
       have hwG' : w' ∉ G' := by simpa [hG'] using hs'
       by_cases hcl : ∃ u ∈ G, (List.ofFn u).count true = (List.ofFn w).count true
       · obtain ⟨u, huG, huc⟩ := hcl
         obtain ⟨pre, post, hp, hlo, hhi⟩ := climb x.1
-          (fun v => ∃ u, List.ofFn u = v ∧ (u, x) ∈ Γ) (lift Γ hΓ x) (List.ofFn w) (List.ofFn u)
+          (fun v => ∃ u, List.ofFn u = v ∧ ((u, x) : WinState m A) ∈ Γ) (lift Γ hΓ x) (List.ofFn w) (List.ofFn u)
           (by
             rintro ⟨r, hr, hrΓ⟩
             exact hs (List.ofFn_injective hr ▸ hrΓ))
@@ -566,7 +585,7 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
         have hne' : x.1 ≠ y.1 ∨ List.ofFn w ≠ List.ofFn w' := by
           by_contra hc
           rw [not_or, not_not, not_not] at hc
-          exact hne (Prod.ext (List.ofFn_injective hc.2) (Subtype.ext hc.1))
+          exact hne (Prod.ext (α := Pattern m) (β := A) (List.ofFn_injective hc.2) (Subtype.ext hc.1))
         obtain ⟨ws, h1, h2⟩ := separate_low hbel hne' pre post hp
         obtain ⟨c, hc1, hc2⟩ := sep Γ hΓ x y w w' x pre post ws (fun _ _ => trivial) hlo hhi
           (by rw [hp.length_eq]; simp) h1 h2
@@ -599,16 +618,16 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
     (by
       -- both inside
       rintro Γ hΓ ⟨w, x⟩ ⟨w', y⟩ hss hs hs'
-      rcases eq_or_ne (⟨w, x⟩ : Pattern m × A) ⟨w', y⟩ with e | hne
+      rcases eq_or_ne ((w, x) : WinState m A) ((w', y) : WinState m A) with e | hne
       · rw [e]
       have hbel := (hle _ _).1 hss
       simp only at hbel
       rw [hQsum, hQsum]
       simp only [mem_compl]
-      set G := univ.filter (fun u => (u, x) ∈ Γ) with hG
-      set G' := univ.filter (fun u => (u, y) ∈ Γ) with hG'
-      have eG : univ.filter (fun u => (u, x) ∉ Γ) = Gᶜ := by ext; simp [hG]
-      have eG' : univ.filter (fun u => (u, y) ∉ Γ) = G'ᶜ := by ext; simp [hG']
+      set G := univ.filter (fun u => ((u, x) : WinState m A) ∈ Γ) with hG
+      set G' := univ.filter (fun u => ((u, y) : WinState m A) ∈ Γ) with hG'
+      have eG : univ.filter (fun u => ((u, x) : WinState m A) ∉ Γ) = Gᶜ := by ext; simp [hG]
+      have eG' : univ.filter (fun u => ((u, y) : WinState m A) ∉ Γ) = G'ᶜ := by ext; simp [hG']
       rw [eG, eG']
       have hwG : w ∈ G := by simpa [hG] using hs
       have hwG' : w' ∈ G' := by simpa [hG'] using hs'
@@ -624,7 +643,7 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
       by_cases hcl : ∃ u ∈ G'ᶜ, (List.ofFn u).count true = (List.ofFn w').count true
       · obtain ⟨u, huG, huc⟩ := hcl
         obtain ⟨pre, post, hp, hlo, hhi⟩ := climb_down y.1
-          (fun v => ∃ u, List.ofFn u = v ∧ (u, y) ∈ Γ) (lift Γ hΓ y) (List.ofFn w')
+          (fun v => ∃ u, List.ofFn u = v ∧ ((u, y) : WinState m A) ∈ Γ) (lift Γ hΓ y) (List.ofFn w')
           (List.ofFn u) ⟨w', rfl, hs'⟩
           (by
             rintro ⟨r, hr, hrΓ⟩
@@ -634,7 +653,7 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
         have hne' : x.1 ≠ y.1 ∨ List.ofFn w ≠ List.ofFn w' := by
           by_contra hc
           rw [not_or, not_not, not_not] at hc
-          exact hne (Prod.ext (List.ofFn_injective hc.2) (Subtype.ext hc.1))
+          exact hne (Prod.ext (α := Pattern m) (β := A) (List.ofFn_injective hc.2) (Subtype.ext hc.1))
         obtain ⟨ws, h1, h2⟩ := separate_high hbel hne' pre post hp
         obtain ⟨c, hc1, hc2⟩ := sep Γ hΓ x y w w' y pre post ws (fun _ _ => trivial) hlo hhi
           (by rw [hp.length_eq]; simp) h1 h2
@@ -664,12 +683,13 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
         rw [hzero]
         exact sum_nonneg fun u hu => hoffQ w u fun e => (mem_compl.1 hu) (e ▸ hwG))
     t ht0
-  have hFmono : Monotone fun s : Pattern m × A => F s.2.1 s.1 := by
+  have hFmono : Monotone fun s : WinState m A => F s.2.1 s.1 := by
     intro s s' h
     exact hF _ _ _ _ ((hle _ _).1 h)
   have hxa : a ∈ A := by simp [hA]
   have hxa' : a' ∈ A := by simp [hA]
-  have hss : ((w, ⟨a, hxa⟩) : Pattern m × A) ≤ (w', ⟨a', hxa'⟩) := (hle _ _).2 hb
+  have hss : ((w, ⟨a, hxa⟩) : WinState m A) ≤ ((w', ⟨a', hxa'⟩) : WinState m A) :=
+    (hle _ _).2 hb
   have key := main _ hFmono hss
   have hexp : NormedSpace.exp (t • Q) =
       Matrix.blockDiagonal (fun _ : A => NormedSpace.exp (t • windowGen N k V)) := by
@@ -679,7 +699,7 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
     congr 1
     funext i
     rw [Pi.coe_exp]
-  have hval : ∀ (v : Pattern m) (x : A),
+  have hval0 : ∀ (v : Pattern m) (x : A),
       (NormedSpace.exp (t • Q) *ᵥ fun s : Pattern m × A => F s.2.1 s.1) (v, x) =
         (NormedSpace.exp (t • windowGen N k V) *ᵥ F x.1) v := by
     intro v x
@@ -691,6 +711,10 @@ theorem smallPerturbation_keepsOrder (V : Pattern m → Pattern m → ℝ)
     · intro b _ hbne
       simp [Matrix.blockDiagonal_apply, Ne.symm hbne]
     · simp
+  have hval : ∀ (v : Pattern m) (x : A),
+      (NormedSpace.exp (t • Q) *ᵥ fun s : WinState m A => F s.2.1 s.1)
+          ((v, x) : WinState m A) =
+        (NormedSpace.exp (t • windowGen N k V) *ᵥ F x.1) v := fun v x => hval0 v x
   rw [hval, hval] at key
   exact key
 
