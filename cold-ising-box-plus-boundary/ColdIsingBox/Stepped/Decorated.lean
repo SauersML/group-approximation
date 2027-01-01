@@ -59,7 +59,7 @@ theorem corner_shift (h : R.Nonempty) (w : Cell 2) :
   rw [dif_pos h, dif_pos h']
   refine le_antisymm ?_ (le_min' _ _ _ fun y hy ↦ ?_)
   · obtain ⟨x, hx, e⟩ := mem_image.1 (min'_mem _ (h.image fun x : Cell 2 ↦ x i))
-    refine min'_le _ _ (mem_image.2 ⟨x + w, mem_image_of_mem _ hx, ?_⟩)
+    refine min'_le _ _ (mem_image.2 ⟨x + w, mem_image_of_mem (fun y : Cell 2 ↦ y + w) hx, ?_⟩)
     rw [Pi.add_apply, e]
   · obtain ⟨z, hz, rfl⟩ := mem_image.1 hy
     obtain ⟨x, hx, rfl⟩ := mem_image.1 hz
@@ -89,6 +89,7 @@ theorem diagH_moved (s : ℤ) (σ : ℤ → ℤ) (w x : Cell 2) :
     simp only [sm, Pi.sub_apply]
     ring
   unfold diagH
+  dsimp only
   rw [a, b]
   refine if_congr ?_ rfl rfl
   omega
@@ -126,7 +127,7 @@ theorem abs_thRaw_le {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ β ≥ β�
   have e : (fun x ↦ a (x + corner R)) = (tr (-corner R)).map a := by
     funext x
     rw [tr_apply, sub_neg_eq_add]
-  have im : (R.image fun x ↦ x - corner R) = R.image (tr (-corner R)).σ.ρ :=
+  have im : (R.image fun x ↦ x - corner R) = R.image (tr (-corner R)).ρ :=
     image_congr fun x _ ↦ sub_eq_add_neg x (corner R)
   have good' := good.tr (-corner R)
   have count : relevance rm N₀ (rest fun x ↦ a (x + corner R))

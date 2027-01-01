@@ -188,24 +188,25 @@ theorem exists_card_decorated (rm : ℕ) : ∃ c : ℝ, 0 ≤ c ∧
   obtain ⟨key, hkey⟩ : ∃ key : Block r N₀ s × Finset (Finset (Cell 2)) →
       ℕ × ℤ × (Cell 2 → Col), ∀ p, key p = (p.1.n, p.1.v, p.1.b) := ⟨_, fun _ ↦ rfl⟩
   have rep : ∀ k ∈ 𝔅.image key, ∃ p ∈ 𝔅, key p = k := fun k hk ↦ mem_image.1 hk
-  choose! ρ ρm ρk using rep
+  choose ρ ρm ρk using rep
   -- the blocks
   have few : ((𝔅.image key).card : ℝ) ≤ Real.exp (c₀ * (E + 1)) := by
-    have e : ((𝔅.image key).image fun k ↦ (ρ k).1).card = (𝔅.image key).card := by
-      refine card_image_of_injOn fun k hk k' hk' q ↦ ?_
-      rw [← ρk k hk, ← ρk k' hk', hkey, hkey]
-      change (ρ k).1 = (ρ k').1 at q
+    have e : ((𝔅.image key).attach.image fun k ↦ (ρ k.1 k.2).1).card = (𝔅.image key).card := by
+      refine (card_image_of_injOn fun k _ k' _ q ↦ Subtype.ext ?_).trans card_attach
+      rw [← ρk k.1 k.2, ← ρk k'.1 k'.2, hkey, hkey]
+      change (ρ k.1 k.2).1 = (ρ k'.1 k'.2).1 at q
       rw [q]
     rw [← e]
     refine blocks r N₀ s u₀ E _ (fun B hB ↦ ?_) fun B hB B' hB' q ↦ ?_
-    · obtain ⟨k, hk, rfl⟩ := mem_image.1 hB
-      obtain ⟨a, b, c, -⟩ := h _ (ρm k hk)
+    · obtain ⟨k, -, rfl⟩ := mem_image.1 hB
+      obtain ⟨a, b, c, -⟩ := h _ (ρm k.1 k.2)
       exact ⟨a, b, by omega⟩
     · rw [mem_coe] at hB hB'
-      obtain ⟨k, hk, rfl⟩ := mem_image.1 hB
-      obtain ⟨k', hk', rfl⟩ := mem_image.1 hB'
+      obtain ⟨k, -, rfl⟩ := mem_image.1 hB
+      obtain ⟨k', -, rfl⟩ := mem_image.1 hB'
       have : k = k' := by
-        rw [← ρk k hk, ← ρk k' hk', hkey, hkey]
+        refine Subtype.ext ?_
+        rw [← ρk k.1 k.2, ← ρk k'.1 k'.2, hkey, hkey]
         exact q
       rw [this]
   -- the decorations of one block
@@ -213,14 +214,14 @@ theorem exists_card_decorated (rm : ℕ) : ∃ c : ℝ, 0 ≤ c ∧
       Real.exp ((5 + M) * (E + 1)) := by
     intro k hk
     obtain ⟨-, -, le, -⟩ := h _ (ρm k hk)
-    obtain ⟨B, hB⟩ : ∃ B, B = (ρ k).1 := ⟨_, rfl⟩
+    obtain ⟨B, hB⟩ : ∃ B, B = (ρ k hk).1 := ⟨_, rfl⟩
     have leB : B.exc + B.n ≤ E := by
       rw [hB]
       omega
     have same : ∀ p ∈ 𝔅.filter (fun p ↦ key p = k), p.1.n = B.n ∧ p.1.v = B.v ∧
         p.1.b = B.b := by
       intro p hp
-      have e : key p = key (ρ k) := (mem_filter.1 hp).2.trans (ρk k hk).symm
+      have e : key p = key (ρ k hk) := (mem_filter.1 hp).2.trans (ρk k hk).symm
       rw [hkey, hkey, ← hB] at e
       simp only [Prod.mk.injEq] at e
       exact e
