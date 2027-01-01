@@ -2053,5 +2053,20 @@ theorem wanderingOrder_added {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
   · linarith [hl.1]
   · linarith [hl.2]
 
+/-- What remains open concerns only the points nearest to `0` and `r`: the bounds for the
+length and the wandering of almost shortest routes give all of `OpenBounds`. -/
+theorem openBounds_of_nearest
+    (h : ∀ E : Set ℂ → ℂ → ℂ → Prop, IsNetworkRule E → ∀ μ : ℝ, 1 < μ →
+      (∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+        (ω : Ω → Set ℂ), IsPoissonProcess P ω →
+          Filter.Tendsto (fun r => Rate.f P ω E r / r) Filter.atTop (nhds μ)) →
+      ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+        (ω : Ω → Set ℂ), IsPoissonProcess P ω → LengthBounds P μ E ω ∧ WanderingNear P E ω) :
+    OpenBounds.{u} := by
+  intro E hE μ hμ hrate Ω _ P _ ω hω
+  obtain ⟨h1, h2⟩ := h E hE μ hμ hrate Ω P ω hω
+  exact ⟨⟨h1, wanderingOrder_nearest h2⟩, lengthOrder_added hω hE h1,
+    wanderingOrder_added hω hE h2⟩
+
 end Added
 end ProximityRoutesKPZ
