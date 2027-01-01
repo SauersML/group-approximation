@@ -322,6 +322,50 @@ theorem startW_eq_scaledWalk {T : ℝ} (hT : 0 < T) (η : Config) :
 
 /-! ## The equilibrium start -/
 
+/-- The rescaled height of the fair start, divided by `1 + |X|`, converges in law to
+`√2` times two-sided Brownian motion divided by `1 + |X|`. -/
+theorem tendsto_startW_fair {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {B : ℝ≥0 → Ω → ℝ} (hB : StandardBM P B) (Φ : (ℝ →ᵇ ℝ) →ᵇ ℝ≥0) :
+    Tendsto (fun T => ∫⁻ s, (Φ (startW T s) : ℝ≥0∞) ∂(fairLaw.map fun η => (η, (0 : ℤ)))) atTop
+      (𝓝 (∫⁻ ω, (Φ (wdiv (twoSided (√2) B ω)) : ℝ≥0∞) ∂(P.prod P))) := by
+  have := isProbabilityMeasure_fairLaw
+  set e : Config → Config × ℤ := fun η => (η, 0) with he
+  have me : MeasurableEmbedding e := measurableEmbedding_prod_mk_right 0
+  set G : Ω × Ω → (ℝ →ᵇ ℝ) := fun ω => wdiv (twoSided (√2) B ω) with hG
+  have path := isRandomPath_twoSided hB (√2)
+  have fl := fluct_twoSided hB (√2)
+  have hC : (0 : ℝ) ≤ 272 * (√2) ^ 4 * (gaussFour + 3) := by
+    have : 0 ≤ gaussFour := integral_nonneg fun x => by positivity
+    positivity
+  have mG : AEStronglyMeasurable G (P.prod P) := aestronglyMeasurable_wdiv path hC fl
+  change Tendsto (fun T => ∫⁻ s, (Φ (startW T s) : ℝ≥0∞) ∂(fairLaw.map e)) atTop
+    (𝓝 (∫⁻ ω, (Φ (G ω) : ℝ≥0∞) ∂(P.prod P)))
+  set Ψ : (ℝ →ᵇ ℝ) →ᵇ ℝ := Φ.comp _ (NNReal.isometry_coe.lipschitz) with hΨ
+  have conv := donsker_brownian (P := P) isStep_fair two_pos tendsto_scale hB Ψ
+  rw [mul_one] at conv
+  have lint : ∀ {A : Type} [MeasurableSpace A] (ν : Measure A) [IsProbabilityMeasure ν]
+      (Z : A → (ℝ →ᵇ ℝ)), AEStronglyMeasurable Z ν →
+      ∫⁻ a, (Φ (Z a) : ℝ≥0∞) ∂ν = ENNReal.ofReal (∫ a, Ψ (Z a) ∂ν) := by
+    intro A _ ν _ Z mZ
+    have i : Integrable (fun a => Ψ (Z a)) ν :=
+      Integrable.of_bound (Ψ.continuous.comp_aestronglyMeasurable mZ) ‖Ψ‖
+        (ae_of_all _ fun a => Ψ.norm_coe_le_norm _)
+    rw [ofReal_integral_eq_lintegral_ofReal i (ae_of_all _ fun a => (Φ (Z a)).coe_nonneg)]
+    refine lintegral_congr fun a => ?_
+    change (Φ (Z a) : ℝ≥0∞) = ENNReal.ofReal ((Φ (Z a) : ℝ≥0) : ℝ)
+    rw [ENNReal.ofReal_coe_nnreal]
+  have mW : ∀ T : ℝ, AEStronglyMeasurable (fun η : Config =>
+      wdiv (scaledWalk (fun y (η : Config) => (stepOf (η y) : ℝ)) 2 (scale T) η)) fairLaw :=
+    fun T => aestronglyMeasurable_wdiv (isRandomPath_scaledWalk isStep_fair _ _)
+      (walkConst_nonneg _ _ _ _) (fluct_scaledWalk isStep_fair two_pos _)
+  rw [lint (P.prod P) G mG]
+  refine (ENNReal.tendsto_ofReal conv).congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with T hT
+  rw [me.lintegral_map, ← lint fairLaw _ (mW T)]
+  refine lintegral_congr fun η => ?_
+  rw [he]
+  simp only [startW_eq_scaledWalk hT]
+
 /-- **The equilibrium start.** Random starts give, for independent fair steps with height `0` at
 `0`, convergence to the KPZ fixed point from two-sided Brownian motion at finitely many times and
 places. -/
@@ -348,35 +392,7 @@ theorem equilibrium_of_randomStart (H : ExclusionRandomStartStatement) (p : ℤ 
     have : 0 ≤ gaussFour := integral_nonneg fun x => by positivity
     positivity
   have mG : AEStronglyMeasurable G (P.prod P) := aestronglyMeasurable_wdiv path hC fl
-  have law : ∀ Φ : (ℝ →ᵇ ℝ) →ᵇ ℝ≥0,
-      Tendsto (fun T => ∫⁻ s, (Φ (startW T s) : ℝ≥0∞) ∂(fairLaw.map e)) atTop
-        (𝓝 (∫⁻ ω, (Φ (G ω) : ℝ≥0∞) ∂(P.prod P))) := by
-    intro Φ
-    set Ψ : (ℝ →ᵇ ℝ) →ᵇ ℝ := Φ.comp _ (NNReal.isometry_coe.lipschitz) with hΨ
-    have conv := donsker_brownian (P := P) isStep_fair two_pos tendsto_scale hB Ψ
-    rw [mul_one] at conv
-    have lint : ∀ {A : Type} [MeasurableSpace A] (ν : Measure A) [IsProbabilityMeasure ν]
-        (Z : A → (ℝ →ᵇ ℝ)), AEStronglyMeasurable Z ν →
-        ∫⁻ a, (Φ (Z a) : ℝ≥0∞) ∂ν = ENNReal.ofReal (∫ a, Ψ (Z a) ∂ν) := by
-      intro A _ ν _ Z mZ
-      have i : Integrable (fun a => Ψ (Z a)) ν :=
-        Integrable.of_bound (Ψ.continuous.comp_aestronglyMeasurable mZ) ‖Ψ‖
-          (ae_of_all _ fun a => Ψ.norm_coe_le_norm _)
-      rw [ofReal_integral_eq_lintegral_ofReal i (ae_of_all _ fun a => (Φ (Z a)).coe_nonneg)]
-      refine lintegral_congr fun a => ?_
-      change (Φ (Z a) : ℝ≥0∞) = ENNReal.ofReal ((Φ (Z a) : ℝ≥0) : ℝ)
-      rw [ENNReal.ofReal_coe_nnreal]
-    have mW : ∀ T : ℝ, AEStronglyMeasurable (fun η : Config =>
-        wdiv (scaledWalk (fun y (η : Config) => (stepOf (η y) : ℝ)) 2 (scale T) η)) fairLaw :=
-      fun T => aestronglyMeasurable_wdiv (isRandomPath_scaledWalk isStep_fair _ _)
-        (walkConst_nonneg _ _ _ _) (fluct_scaledWalk isStep_fair two_pos _)
-    rw [lint (P.prod P) G mG]
-    refine (ENNReal.tendsto_ofReal conv).congr' ?_
-    filter_upwards [eventually_gt_atTop 0] with T hT
-    rw [me.lintegral_map, ← lint fairLaw _ (mW T)]
-    refine lintegral_congr fun η => ?_
-    rw [he]
-    simp only [startW_eq_scaledWalk hT]
+  have law := tendsto_startW_fair hB
   have even0 : ∀ T : ℝ, ∀ᵐ s ∂(fairLaw.map e), Even s.2 := fun _ =>
     me.ae_map_iff.2 (ae_of_all _ fun _ => Even.zero)
   have conv := H p hp hgen (fun _ => fairLaw.map e) (fun _ => prob) even0 startW startW_apply
