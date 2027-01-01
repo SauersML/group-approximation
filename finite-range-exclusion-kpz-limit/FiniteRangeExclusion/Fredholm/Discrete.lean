@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import FiniteRangeExclusion.Fredholm.Series
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
@@ -148,7 +149,9 @@ theorem fredholmDet_map (μ : Measure α) [SigmaFinite μ] (g : α → β) (hg :
   congr 1
   rw [← Measure.pi_map_pi (fun _ => hg.aemeasurable), integral_map]
   · rfl
-  · exact (measurable_pi_lambda _ fun i => hg.comp (measurable_pi_apply i)).aemeasurable
+  · have h : Measurable fun (z : Fin n → α) (i : Fin n) => g (z i) :=
+      measurable_pi_iff.2 fun i => hg.comp (measurable_pi_apply i)
+    exact h.aemeasurable
   · exact (measurable_det_minor hK n).aestronglyMeasurable
 
 theorem pi_smul_const (μ : Measure α) [SigmaFinite μ] (c : ℝ≥0∞) (hc : c ≠ ⊤) (n : ℕ) :
