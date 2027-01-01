@@ -382,16 +382,6 @@ theorem later_eq_integral [NeZero (2 * m)] (hc : IsLoop c p m) (hp : p.support.N
 
 /-! ## The line -/
 
-/-- The state of the process on the line at the cumulative time `s`. -/
-noncomputable def lineState (p : ℤ →₀ ℝ≥0) (d R : ℝ) (η : Config) (ω : Marks ℤ) (s : ℝ) :
-    Config × ℤ :=
-  state (exclusion p) ω (s * R ^ 3 / d) η
-
-/-- The state of the box at the cumulative time `s`. -/
-noncomputable def boxState (p : ℤ →₀ ℝ≥0) (d R : ℝ) (N : ℕ) (η : Config) (ω : Marks ℤ) (s : ℝ) :
-    Config × ℤ :=
-  runFinite (exclusion p) ω N (s * R ^ 3 / d) η
-
 theorem runFinite_local (p : ℤ →₀ ℝ≥0) (ω : Marks ℤ) (N : ℕ) (t : ℝ) {M : ℕ}
     (hM : N + range p ≤ M) {η η' : Config} (h : ∀ y : ℤ, y.natAbs ≤ M → η y = η' y) :
     (∀ y : ℤ, y.natAbs ≤ M → (runFinite (exclusion p) ω N t η).1 y =
@@ -456,79 +446,105 @@ theorem runFinite_local (p : ℤ →₀ ℝ≥0) (ω : Marks ℤ) (N : ℕ) (t :
         rw [eg, h2]
       · exact h2
 
-theorem measurable_lineState (p : ℤ →₀ ℝ≥0) (d R s : ℝ) :
-    Measurable fun x : Config × Marks ℤ => lineState p d R x.1 x.2 s :=
-  Donsker.measurable_state _ (Donsker.measurable_rate_exclusion p) _
-
-theorem measurable_boxState (p : ℤ →₀ ℝ≥0) (d R : ℝ) (N : ℕ) (s : ℝ) :
-    Measurable fun x : Config × Marks ℤ => boxState p d R N x.1 x.2 s :=
-  Donsker.measurable_runFinite _ (Donsker.measurable_rate_exclusion p) _ _
-
 instance : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure one_pos
 
 instance : IsProbabilityMeasure (clockLaw ℤ) := by unfold clockLaw; infer_instance
 
 instance : IsProbabilityMeasure fairLaw := by unfold fairLaw; infer_instance
 
-/-- **The mean on the line is the mean over the process.** -/
-theorem lineProduct_eq (hp : p.support.Nonempty) {d : ℝ} (hd : 0 < d) {q : ℤ →₀ ℝ}
-    (hq : ∀ v, q v = p v / d) {R B : ℝ} (hR : 0 ≤ R) {P : List Look} (hw : ∀ r ∈ P, 0 ≤ r.wait)
-    (hm : ∀ r ∈ P, Measurable r.test) (hP : ∀ r ∈ P, ∀ u, 0 ≤ r.test u ∧ r.test u ≤ B)
-    (hB : 1 ≤ B) :
-    lineProduct q R P =
-      ∫ x, lookProd R (lineState p d R x.1 x.2) 0 P ∂(fairLaw.prod (clockLaw ℤ)) := by
-  have B0 : 0 ≤ B := zero_le_one.trans hB
-  set Λ : ℝ := B ^ P.length with hΛ
-  have Λ0 : 0 ≤ Λ := pow_nonneg B0 _
-  set L : ℝ := (P.map fun r => |((r.site R : ℤ) : ℝ)|).sum with hL
-  have hLs : ∀ r ∈ P, |((r.site R : ℤ) : ℝ)| ≤ L := by
-    intro r hr
-    refine List.single_le_sum (fun x hx => ?_) _ (List.mem_map_of_mem hr)
-    obtain ⟨y, _, rfl⟩ := List.mem_map.1 hx
-    exact abs_nonneg _
-  have t0 := timesOf_nonneg hw (le_refl (0 : ℝ))
-  have time0 : ∀ s ∈ timesOf 0 P, 0 ≤ s * R ^ 3 / d := fun s hs =>
-    div_nonneg (mul_nonneg (t0 s hs) (pow_nonneg hR 3)) hd.le
+theorem abs_ringAverage_sub_le {m : ℕ} [NeZero (2 * m)] {δ : ℝ} (F G : RingHeight (2 * m) → ℝ)
+    (each : ∀ h : RingHeight (2 * m), h.1 0 = 0 → |F h - G h| ≤ δ) :
+    |ringAverage (2 * m) F - ringAverage (2 * m) G| ≤ δ := by
+  have fin : {h : RingHeight (2 * m) | h.1 0 = 0}.Finite :=
+    (finite_heights (N := 2 * m) 0).subset fun h hh => by
+      change |h.1 0| ≤ 0
+      rw [show h.1 0 = 0 from hh, abs_zero]
+  have sums : ∀ F : RingHeight (2 * m) → ℝ,
+      (∑' h : RingHeight (2 * m), if h.1 0 = 0 then F h else 0) = ∑ h ∈ fin.toFinset, F h := by
+    intro F
+    rw [tsum_eq_sum (s := fin.toFinset) (fun h hh =>
+      if_neg fun a => hh (fin.mem_toFinset.2 a))]
+    exact sum_congr rfl fun h hh => if_pos (fin.mem_toFinset.1 hh)
+  have card : shapes (2 * m) = fin.toFinset.card := by
+    rw [← tsum_shapes, sums, sum_const, nsmul_eq_mul, mul_one]
+  have pos : (0 : ℝ) < shapes (2 * m) := by
+    rw [shapes_eq (N := 2 * m) rfl]
+    exact Nat.cast_pos.2 (Nat.choose_pos (by omega))
+  unfold ringAverage
+  rw [sums, sums, ← mul_sub, ← sum_sub_distrib, abs_mul, abs_inv, abs_of_pos pos,
+    inv_mul_le_iff₀ pos, card, ← nsmul_eq_mul]
+  refine (abs_sum_le_sum_abs _ _).trans (sum_le_card_nsmul _ _ _ fun h hh => ?_)
+  exact each h (fin.mem_toFinset.1 hh)
+
+/-- The state of the ring of length `2 m` at the time `t`, with the clocks of the line. -/
+noncomputable def ringAt (p : ℤ →₀ ℝ≥0) (c : Fin (n + 1) → ℤ × ℤ) (h : RingHeight (2 * m))
+    (ω : Marks ℤ) (t : ℝ) : Config × ℤ :=
+  proj (stateAt (accept c p) (ringMove c m) ((exclusion p).bound * t) h (pick c ω))
+
+theorem measurable_ringAt (p : ℤ →₀ ℝ≥0) (c : Fin (n + 1) → ℤ × ℤ) [NeZero (2 * m)]
+    (h : RingHeight (2 * m)) (t : ℝ) : Measurable fun ω : Marks ℤ => ringAt p c h ω t := by
+  letI : MeasurableSpace (RingHeight (2 * m)) := ⊤
+  exact ((measurable_from_top (f := proj)).comp (measurable_stateAt _ _ _ _)).comp
+    (measurable_pick c)
+
+/-- A bounded quantity that depends on the states at finitely many times, on `[-L, L]` only. -/
+structure LocalFunctional (Φ : (ℝ → Config × ℤ) → ℝ) (T : List ℝ) (L Λ : ℝ) : Prop where
+  nonneg : ∀ S, 0 ≤ Φ S
+  le : ∀ S, Φ S ≤ Λ
+  congr : ∀ S S' : ℝ → Config × ℤ, (∀ t ∈ T, AgreeOn L (S t) (S' t)) → Φ S = Φ S'
+  measurable : ∀ {A : Type} [MeasurableSpace A] (S : ℝ → A → Config × ℤ),
+    (∀ t, Measurable (S t)) → Measurable fun a => Φ fun t => S t a
+  times : ∀ t ∈ T, 0 ≤ t
+
+/-- **From the rings to the line.** -/
+theorem tendsto_ring_line (hp : p.support.Nonempty) {Φ : (ℝ → Config × ℤ) → ℝ} {T : List ℝ}
+    {L Λ : ℝ} (H : LocalFunctional Φ T L Λ) :
+    Tendsto (fun M : ℕ =>
+      haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
+      ringAverage (2 * (M + 1)) (fun h =>
+        ∫ ω, Φ (ringAt p (loopClock hp (Nat.succ_pos M)) h ω) ∂(clockLaw ℤ))) atTop
+      (𝓝 (∫ x, Φ (fun t => state (exclusion p) x.2 t x.1) ∂(fairLaw.prod (clockLaw ℤ)))) := by
+  have Λ0 : 0 ≤ Λ := (H.nonneg fun _ => (fun _ => false, 0)).trans (H.le _)
   -- ring against box
-  obtain ⟨C1, c1, h1⟩ : ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, ∀ s ∈ timesOf 0 P,
+  obtain ⟨C1, c1, h1⟩ : ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, ∀ t ∈ T,
       ∀ (m n : ℕ) (c : Fin (n + 1) → ℤ × ℤ), IsLoop c p m → N + range p + 1 < m → L < m →
         range p < N → ∀ [NeZero (2 * m)] (h : RingHeight (2 * m)), h.1 0 = 0 →
-        clockLaw ℤ {ω | ¬ AgreeOn L (boxState p d R N (proj h).1 ω s)
-          (ringState c p d R h (pick c ω) s)} ≤ ENNReal.ofReal (C * Real.exp (-(N : ℝ) / 2)) := by
-    have one : ∀ s ∈ timesOf 0 P, ∃ C : ℝ, 0 ≤ C ∧ ∀ (N m n : ℕ) (c : Fin (n + 1) → ℤ × ℤ),
+        clockLaw ℤ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N t (proj h).1)
+          (ringAt p c h ω t)} ≤ ENNReal.ofReal (C * Real.exp (-(N : ℝ) / 2)) := by
+    have one : ∀ t ∈ T, ∃ C : ℝ, 0 ≤ C ∧ ∀ (N m n : ℕ) (c : Fin (n + 1) → ℤ × ℤ),
         IsLoop c p m → N + range p + 1 < m → L < m → range p < N → ∀ [NeZero (2 * m)]
         (h : RingHeight (2 * m)), h.1 0 = 0 →
-        clockLaw ℤ {ω | ¬ AgreeOn L (boxState p d R N (proj h).1 ω s)
-          (ringState c p d R h (pick c ω) s)} ≤ ENNReal.ofReal (C * Real.exp (-(N : ℝ) / 2)) := by
-      intro s hs
-      obtain ⟨C, C0, h⟩ := measure_ring_ne hp (time0 s hs) L
+        clockLaw ℤ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N t (proj h).1)
+          (ringAt p c h ω t)} ≤ ENNReal.ofReal (C * Real.exp (-(N : ℝ) / 2)) := by
+      intro t ht
+      obtain ⟨C, C0, h⟩ := measure_ring_ne hp (H.times t ht) L
       exact ⟨C, C0, fun N m n c a b e f _ g g0 => h m N n c a b e f g g0⟩
     choose! C C0 h using one
-    refine ⟨((timesOf 0 P).map C).sum, List.sum_nonneg fun x hx => ?_, ?_⟩
+    refine ⟨(T.map C).sum, List.sum_nonneg fun x hx => ?_, ?_⟩
     · obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hx
       exact C0 y hy
-    intro N s hs m n c a b e f _ g g0
-    refine (h s hs N m n c a b e f g g0).trans (ENNReal.ofReal_le_ofReal
+    intro N t ht m n c a b e f _ g g0
+    refine (h t ht N m n c a b e f g g0).trans (ENNReal.ofReal_le_ofReal
       (mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le))
-    refine List.single_le_sum (fun x hx => ?_) _ (List.mem_map_of_mem hs)
+    refine List.single_le_sum (fun x hx => ?_) _ (List.mem_map_of_mem ht)
     obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hx
     exact C0 y hy
   -- line against box
-  obtain ⟨C2, c2, h2⟩ : ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, ∀ s ∈ timesOf 0 P, ∀ η : Config,
-      clockLaw ℤ {ω | ¬ AgreeOn L (boxState p d R N η ω s) (lineState p d R η ω s)} ≤
-        ENNReal.ofReal (C * Real.exp (-(N : ℝ) / 2)) := by
-    have one : ∀ s ∈ timesOf 0 P, ∃ C : ℝ, 0 ≤ C ∧ ∀ (η : Config) (N : ℕ),
-        clockLaw ℤ {ω | ¬ AgreeOn L (boxState p d R N η ω s) (lineState p d R η ω s)} ≤
-          ENNReal.ofReal (C * Real.exp (-(N : ℝ))) := fun s hs =>
-      measure_state_ne hp (time0 s hs) L
+  obtain ⟨C2, c2, h2⟩ : ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, ∀ t ∈ T, ∀ η : Config,
+      clockLaw ℤ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N t η)
+        (state (exclusion p) ω t η)} ≤ ENNReal.ofReal (C * Real.exp (-(N : ℝ) / 2)) := by
+    have one : ∀ t ∈ T, ∃ C : ℝ, 0 ≤ C ∧ ∀ (η : Config) (N : ℕ),
+        clockLaw ℤ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N t η)
+          (state (exclusion p) ω t η)} ≤ ENNReal.ofReal (C * Real.exp (-(N : ℝ))) := fun t ht =>
+      measure_state_ne hp (H.times t ht) L
     choose! C C0 h using one
-    refine ⟨((timesOf 0 P).map C).sum, List.sum_nonneg fun x hx => ?_, ?_⟩
+    refine ⟨(T.map C).sum, List.sum_nonneg fun x hx => ?_, ?_⟩
     · obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hx
       exact C0 y hy
-    intro N s hs η
-    refine (h s hs η N).trans (ENNReal.ofReal_le_ofReal (mul_le_mul ?_ ?_ (Real.exp_pos _).le
+    intro N t ht η
+    refine (h t ht η N).trans (ENNReal.ofReal_le_ofReal (mul_le_mul ?_ ?_ (Real.exp_pos _).le
       (List.sum_nonneg fun x hx => ?_)))
-    · refine List.single_le_sum (fun x hx => ?_) _ (List.mem_map_of_mem hs)
+    · refine List.single_le_sum (fun x hx => ?_) _ (List.mem_map_of_mem ht)
       obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hx
       exact C0 y hy
     · refine Real.exp_le_exp.2 ?_
@@ -536,49 +552,47 @@ theorem lineProduct_eq (hp : p.support.Nonempty) {d : ℝ} (hd : 0 < d) {q : ℤ
       linarith
     · obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hx
       exact C0 y hy
-  set K : ℝ := (timesOf 0 P).length with hK
+  set K : ℝ := T.length with hK
   have union : ∀ (N : ℕ) (C : ℝ), 0 ≤ C → ∀ E : ℝ → Set (Marks ℤ),
-      (∀ s ∈ timesOf 0 P, clockLaw ℤ (E s) ≤ ENNReal.ofReal (C * Real.exp (-(N : ℝ) / 2))) →
-      clockLaw ℤ {ω | ∃ s ∈ timesOf 0 P, ω ∈ E s} ≤
+      (∀ t ∈ T, clockLaw ℤ (E t) ≤ ENNReal.ofReal (C * Real.exp (-(N : ℝ) / 2))) →
+      clockLaw ℤ {ω | ∃ t ∈ T, ω ∈ E t} ≤
         ENNReal.ofReal (K * (C * Real.exp (-(N : ℝ) / 2))) := by
     intro N C C0 E hE
-    have e : {ω | ∃ s ∈ timesOf 0 P, ω ∈ E s} = ⋃ s ∈ (timesOf 0 P).toFinset, E s := by
+    have e : {ω | ∃ t ∈ T, ω ∈ E t} = ⋃ t ∈ T.toFinset, E t := by
       ext ω; simp
     rw [e]
     refine (measure_biUnion_finset_le _ _).trans ?_
-    refine (sum_le_card_nsmul _ _ _ fun s hs => hE s (List.mem_toFinset.1 hs)).trans ?_
+    refine (sum_le_card_nsmul _ _ _ fun t ht => hE t (List.mem_toFinset.1 ht)).trans ?_
     rw [nsmul_eq_mul, hK, ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_natCast]
     exact mul_le_mul_left (Nat.cast_le.2 (List.toFinset_card_le _)) _
   set δ : ℕ → ℝ := fun N => Λ * (K * (C1 * Real.exp (-(N : ℝ) / 2))) with hδ
   set ε : ℕ → ℝ := fun N => Λ * (K * (C2 * Real.exp (-(N : ℝ) / 2))) with hε
   have K0 : 0 ≤ K := Nat.cast_nonneg _
-  -- the box means
-  set G : ℕ → Config → ℝ := fun N η =>
-    ∫ ω, lookProd R (boxState p d R N η ω) 0 P ∂(clockLaw ℤ) with hG
-  have bm : ∀ N η, Measurable fun ω => lookProd R (boxState p d R N η ω) 0 P := fun N η =>
-    measurable_lookProd hm (fun s => (measurable_boxState p d R N s).comp measurable_prodMk_left) 0
-  have lm : ∀ η, Measurable fun ω => lookProd R (lineState p d R η ω) 0 P := fun η =>
-    measurable_lookProd hm (fun s => (measurable_lineState p d R s).comp measurable_prodMk_left) 0
-  have bj : ∀ N, Measurable fun x : Config × Marks ℤ =>
-      lookProd R (boxState p d R N x.1 x.2) 0 P := fun N =>
-    measurable_lookProd hm (fun s => measurable_boxState p d R N s) 0
-  have lj : Measurable fun x : Config × Marks ℤ => lookProd R (lineState p d R x.1 x.2) 0 P :=
-    measurable_lookProd hm (fun s => measurable_lineState p d R s) 0
-  have bnd : ∀ S : ℝ → Config × ℤ, 0 ≤ lookProd R S 0 P ∧ lookProd R S 0 P ≤ Λ := fun S =>
-    lookProd_bounds hP B0 S 0
+  set box : ℕ → Config → Marks ℤ → ℝ := fun N η ω =>
+    Φ (fun t => runFinite (exclusion p) ω N t η) with hbox
+  set line : Config → Marks ℤ → ℝ := fun η ω => Φ (fun t => state (exclusion p) ω t η) with hline
+  set G : ℕ → Config → ℝ := fun N η => ∫ ω, box N η ω ∂(clockLaw ℤ) with hG
+  have bj : ∀ N, Measurable fun x : Config × Marks ℤ => box N x.1 x.2 := fun N =>
+    H.measurable (fun t (x : Config × Marks ℤ) => runFinite (exclusion p) x.2 N t x.1) fun t =>
+      Donsker.measurable_runFinite _ (Donsker.measurable_rate_exclusion p) _ _
+  have lj : Measurable fun x : Config × Marks ℤ => line x.1 x.2 :=
+    H.measurable (fun t (x : Config × Marks ℤ) => state (exclusion p) x.2 t x.1) fun t =>
+      Donsker.measurable_state _ (Donsker.measurable_rate_exclusion p) _
+  have bm : ∀ N η, Measurable (box N η) := fun N η => (bj N).comp measurable_prodMk_left
+  have lm : ∀ η, Measurable (line η) := fun η => lj.comp measurable_prodMk_left
+  have bnd : ∀ S : ℝ → Config × ℤ, 0 ≤ Φ S ∧ Φ S ≤ Λ := fun S => ⟨H.nonneg S, H.le S⟩
   have ibnd : ∀ {A : Type} [MeasurableSpace A] (μ : Measure A) [IsProbabilityMeasure μ]
       (f : A → ℝ), Measurable f → (∀ a, 0 ≤ f a ∧ f a ≤ Λ) → Integrable f μ := by
     intro A _ μ _ f fm fb
     exact Integrable.of_bound fm.aestronglyMeasurable Λ (ae_of_all _ fun a => by
       rw [Real.norm_of_nonneg (fb a).1]; exact (fb a).2)
-  -- line integral against box integral
-  set I : ℝ := ∫ x, lookProd R (lineState p d R x.1 x.2) 0 P ∂(fairLaw.prod (clockLaw ℤ)) with hI
+  set I : ℝ := ∫ x, line x.1 x.2 ∂(fairLaw.prod (clockLaw ℤ)) with hI
   have line_box : ∀ N, |I - ∫ η, G N η ∂fairLaw| ≤ ε N := by
     intro N
-    have e1 : I = ∫ η, ∫ ω, lookProd R (lineState p d R η ω) 0 P ∂(clockLaw ℤ) ∂fairLaw :=
+    have e1 : I = ∫ η, ∫ ω, line η ω ∂(clockLaw ℤ) ∂fairLaw :=
       integral_prod _ (ibnd _ _ lj fun x => bnd _)
-    have i1 : Integrable (fun η => ∫ ω, lookProd R (lineState p d R η ω) 0 P ∂(clockLaw ℤ))
-        fairLaw := (ibnd (fairLaw.prod (clockLaw ℤ)) _ lj fun x => bnd _).integral_prod_left
+    have i1 : Integrable (fun η => ∫ ω, line η ω ∂(clockLaw ℤ)) fairLaw :=
+      (ibnd (fairLaw.prod (clockLaw ℤ)) _ lj fun x => bnd _).integral_prod_left
     have i2 : Integrable (G N) fairLaw :=
       (ibnd (fairLaw.prod (clockLaw ℤ)) _ (bj N) fun x => bnd _).integral_prod_left
     rw [e1, ← integral_sub i1 i2, ← Real.norm_eq_abs]
@@ -587,104 +601,69 @@ theorem lineProduct_eq (hp : p.support.Nonempty) {d : ℝ} (hd : 0 < d) {q : ℤ
     rw [Real.norm_eq_abs, abs_sub_comm]
     refine abs_integral_sub_le_of_ne (bm N η).aestronglyMeasurable (lm η).aestronglyMeasurable
       (fun ω => bnd _) (fun ω => bnd _) (mul_nonneg K0 (mul_nonneg c2 (Real.exp_pos _).le))
-      {ω | ∃ s ∈ timesOf 0 P,
-        ω ∈ {ω | ¬ AgreeOn L (boxState p d R N η ω s) (lineState p d R η ω s)}}
-      (ae_of_all _ fun ω hω => ?_) (union N C2 c2 _ fun s hs => h2 N s hs η)
-    refine lookProd_congr hLs fun s hs => ?_
+      {ω | ∃ t ∈ T, ω ∈ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N t η)
+        (state (exclusion p) ω t η)}}
+      (ae_of_all _ fun ω hω => ?_) (union N C2 c2 _ fun t ht => h2 N t ht η)
+    refine H.congr _ _ fun t ht => ?_
     by_contra hc
-    exact hω ⟨s, hs, hc⟩
-  -- the ring mean against the box
+    exact hω ⟨t, ht, hc⟩
   obtain ⟨M0, hM0⟩ := exists_nat_gt L
-  have ring_box : ∀ N, range p < N → ∀ m, N + range p + 1 < m → M0 < m → ∀ [NeZero (2 * m)],
-      |ringMean (2 * m) q R P - ringAverage (2 * m) (fun h => G N (proj h).1)| ≤ δ N := by
-    intro N hN m hm1 hm2 _
-    have m0 : 0 < m := by omega
-    have Lm : L < m := hM0.trans (by exact_mod_cast hm2)
-    set c := loopClock hp m0 with hcdef
-    have hc := isLoop hp m0
-    have each : ∀ h : RingHeight (2 * m), h.1 0 = 0 →
-        |(exclusionRings (2 * m) q).later (plan (2 * m) R 0 P) 1 h - G N (proj h).1| ≤ δ N := by
+  have ring_box : ∀ N, range p < N → ∀ M, N + range p + 1 + M0 ≤ M →
+      |(haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
+          ringAverage (2 * (M + 1)) (fun h =>
+            ∫ ω, Φ (ringAt p (loopClock hp (Nat.succ_pos M)) h ω) ∂(clockLaw ℤ))) -
+        (haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
+          ringAverage (2 * (M + 1)) (fun h => G N (proj h).1))| ≤ δ N := by
+    intro N hN M hM
+    haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
+    have hm1 : N + range p + 1 < M + 1 := by omega
+    have Lm : L < ((M + 1 : ℕ) : ℝ) :=
+      hM0.trans (by exact_mod_cast (show M0 < M + 1 by omega))
+    set c := loopClock hp (Nat.succ_pos M) with hcdef
+    have hc : IsLoop c p (M + 1) := isLoop hp (Nat.succ_pos M)
+    have each : ∀ h : RingHeight (2 * (M + 1)), h.1 0 = 0 →
+        |∫ ω, Φ (ringAt p c h ω) ∂(clockLaw ℤ) - G N (proj h).1| ≤ δ N := by
       intro h h0
-      rw [later_eq_integral c hc hp hd hq hR hw hm hP hB h]
-      have rm : Measurable fun ω => lookProd R (ringState c p d R h (pick c ω)) 0 P := by
-        refine measurable_lookProd hm (S := fun s ω => ringState c p d R h (pick c ω) s)
-          (fun s => ?_) 0
-        letI : MeasurableSpace (RingHeight (2 * m)) := ⊤
-        exact ((measurable_from_top (f := proj)).comp (measurable_stateAt _ _ _ _)).comp
-          (measurable_pick c)
+      have rm : Measurable fun ω => Φ (ringAt p c h ω) :=
+        H.measurable (fun t ω => ringAt p c h ω t) fun t => measurable_ringAt p c h t
       rw [abs_sub_comm]
       refine abs_integral_sub_le_of_ne (bm N _).aestronglyMeasurable rm.aestronglyMeasurable
         (fun ω => bnd _) (fun ω => bnd _) (mul_nonneg K0 (mul_nonneg c1 (Real.exp_pos _).le))
-        {ω | ∃ s ∈ timesOf 0 P, ω ∈ {ω | ¬ AgreeOn L (boxState p d R N (proj h).1 ω s)
-          (ringState c p d R h (pick c ω) s)}}
+        {ω | ∃ t ∈ T, ω ∈ {ω | ¬ AgreeOn L (runFinite (exclusion p) ω N t (proj h).1)
+          (ringAt p c h ω t)}}
         (ae_of_all _ fun ω hω => ?_)
-        (union N C1 c1 _ fun s hs => h1 N s hs m _ c hc hm1 Lm hN h h0)
-      refine lookProd_congr hLs fun s hs => ?_
+        (union N C1 c1 _ fun t ht => h1 N t ht _ _ c hc hm1 Lm hN h h0)
+      refine H.congr _ _ fun t ht => ?_
       by_contra hc'
-      exact hω ⟨s, hs, hc'⟩
-    have fin : {h : RingHeight (2 * m) | h.1 0 = 0}.Finite :=
-      (finite_heights (N := 2 * m) 0).subset fun h hh => by
-        change |h.1 0| ≤ 0
-        rw [show h.1 0 = 0 from hh, abs_zero]
-    have sums : ∀ F : RingHeight (2 * m) → ℝ,
-        (∑' h : RingHeight (2 * m), if h.1 0 = 0 then F h else 0) = ∑ h ∈ fin.toFinset, F h := by
-      intro F
-      rw [tsum_eq_sum (s := fin.toFinset) (fun h hh =>
-        if_neg fun a => hh (fin.mem_toFinset.2 a))]
-      exact sum_congr rfl fun h hh => if_pos (fin.mem_toFinset.1 hh)
-    have card : shapes (2 * m) = fin.toFinset.card := by
-      rw [← tsum_shapes, sums, sum_const, nsmul_eq_mul, mul_one]
-    have pos : (0 : ℝ) < shapes (2 * m) := by
-      rw [shapes_eq (N := 2 * m) rfl]
-      exact Nat.cast_pos.2 (Nat.choose_pos (by omega))
-    unfold ringMean ringAverage
-    rw [sums, sums, ← mul_sub, ← sum_sub_distrib, abs_mul, abs_inv, abs_of_pos pos,
-      inv_mul_le_iff₀ pos, card, ← nsmul_eq_mul]
-    refine (abs_sum_le_sum_abs _ _).trans (sum_le_card_nsmul _ _ _ fun h hh => ?_)
-    exact each h (fin.mem_toFinset.1 hh)
-  -- the limit
-  have key : ∀ N, range p < N → |lineProduct q R P - I| ≤ δ N + ε N := by
-    intro N hN
-    have q0 : ∀ v, 0 ≤ q v := fun v => by
-      rw [hq]; exact div_nonneg (NNReal.coe_nonneg _) hd.le
+      exact hω ⟨t, ht, hc'⟩
+    exact abs_ringAverage_sub_le _ _ each
+  have key : ∀ N, range p < N → ∀ e > 0, ∀ᶠ M : ℕ in atTop,
+      |(haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
+          ringAverage (2 * (M + 1)) (fun h =>
+            ∫ ω, Φ (ringAt p (loopClock hp (Nat.succ_pos M)) h ω) ∂(clockLaw ℤ))) - I|
+        ≤ δ N + ε N + e := by
+    intro N hN e he
     have loc : ∀ η η' : Config,
         (∀ y ∈ Finset.Icc (-((N + range p + M0 : ℕ) : ℤ)) (N + range p + M0 : ℕ), η y = η' y) →
         G N η = G N η' := by
-      intro η η' e
+      intro η η' h
       refine integral_congr_ae (ae_of_all _ fun ω => ?_)
-      refine lookProd_congr hLs fun s _ => ?_
-      have h := runFinite_local p ω N (s * R ^ 3 / d) (M := N + range p + M0) (by omega)
-        (η := η) (η' := η') fun y hy => e y (Finset.mem_Icc.2 (by omega))
-      refine ⟨fun y hy => h.1 y ?_, h.2⟩
+      refine H.congr _ _ fun t _ => ?_
+      have r := runFinite_local p ω N t (M := N + range p + M0) (by omega)
+        (η := η) (η' := η') fun y hy => h y (Finset.mem_Icc.2 (by omega))
+      refine ⟨fun y hy => r.1 y ?_, r.2⟩
       have : |(y : ℝ)| < M0 := hy.trans_lt hM0
       have : |y| < (M0 : ℤ) := by exact_mod_cast this
       rw [abs_lt] at this
       omega
-    have t1 := tendsto_ringAverage loc
-    have t2 : Tendsto (fun M : ℕ =>
-        haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
-        ringMean (2 * (M + 1)) q R P) atTop (𝓝 (lineProduct q R P)) := by
-      refine Metric.tendsto_atTop.2 fun e he => ?_
-      obtain ⟨N₀, h⟩ := lineProduct_spec q0 (B := B) (P := P)
-        (fun r hr => ⟨hw r hr, fun u => by
-          rw [abs_of_nonneg (hP r hr u).1]; exact (hP r hr u).2⟩) hR (half_pos he)
-      refine ⟨N₀, fun M hM => ?_⟩
-      haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
-      rw [Real.dist_eq]
-      exact (h (2 * (M + 1)) (by omega) (even_two_mul _)).trans_lt (half_lt_self he)
-    have far : ∀ᶠ M : ℕ in atTop,
-        |(haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
-          ringMean (2 * (M + 1)) q R P) -
-          (haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
-          ringAverage (2 * (M + 1)) (fun h => G N (proj h).1))| ≤ δ N := by
-      filter_upwards [eventually_ge_atTop (N + range p + 1 + M0)] with M hM
-      haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
-      exact ring_box N hN (M + 1) (by omega) (by omega)
-    have lim := le_of_tendsto (t2.sub t1).abs far
-    calc |lineProduct q R P - I|
-        ≤ |lineProduct q R P - ∫ η, G N η ∂fairLaw| + |(∫ η, G N η ∂fairLaw) - I| :=
-          abs_sub_le _ _ _
-      _ ≤ δ N + ε N := add_le_add lim (by rw [abs_sub_comm]; exact line_box N)
+    have t1 := Metric.tendsto_nhds.1 (tendsto_ringAverage loc) e he
+    filter_upwards [t1, eventually_ge_atTop (N + range p + 1 + M0)] with M a hM
+    rw [Real.dist_eq] at a
+    have b := ring_box N hN M hM
+    have d := line_box N
+    rw [abs_sub_comm] at d
+    refine (abs_sub_le _ _ _).trans ((add_le_add b ((abs_sub_le _ (∫ η, G N η ∂fairLaw) _).trans
+      (add_le_add a.le d))).trans (le_of_eq (by ring)))
   have zero : Tendsto (fun N : ℕ => δ N + ε N) atTop (𝓝 0) := by
     have e : Tendsto (fun N : ℕ => Real.exp (-(N : ℝ) / 2)) atTop (𝓝 0) := by
       refine Real.tendsto_exp_atBot.comp ?_
@@ -693,10 +672,61 @@ theorem lineProduct_eq (hp : p.support.Nonempty) {d : ℝ} (hd : 0 < d) {q : ℤ
     have h := (((e.const_mul C1).const_mul K).const_mul Λ).add
       (((e.const_mul C2).const_mul K).const_mul Λ)
     simpa only [mul_zero, add_zero] using h
-  have final : |lineProduct q R P - I| ≤ 0 := by
-    refine ge_of_tendsto zero ?_
-    filter_upwards [eventually_gt_atTop (range p)] with N hN
-    exact key N hN
-  exact sub_eq_zero.1 (abs_nonpos_iff.1 final)
+  refine Metric.tendsto_nhds.2 fun a ha => ?_
+  obtain ⟨N, hN, hs⟩ := ((eventually_gt_atTop (range p)).and
+    (zero.eventually_lt_const (show (0 : ℝ) < a / 2 by positivity))).exists
+  filter_upwards [key N hN (a / 4) (by positivity)] with M hM
+  rw [Real.dist_eq]
+  exact hM.trans_lt (by linarith)
+
+/-- The product of looks is a local functional of the states. -/
+theorem localFunctional_lookProd {d : ℝ} (hd : 0 < d) {R B : ℝ} (hR : 0 ≤ R) {P : List Look}
+    (hw : ∀ r ∈ P, 0 ≤ r.wait) (hm : ∀ r ∈ P, Measurable r.test)
+    (hP : ∀ r ∈ P, ∀ u, 0 ≤ r.test u ∧ r.test u ≤ B) (hB : 0 ≤ B) :
+    LocalFunctional (fun S => lookProd R (fun s => S (s * R ^ 3 / d)) 0 P)
+      ((timesOf 0 P).map fun s => s * R ^ 3 / d)
+      (P.map fun r => |((r.site R : ℤ) : ℝ)|).sum (B ^ P.length) := by
+  have hLs : ∀ r ∈ P, |((r.site R : ℤ) : ℝ)| ≤ (P.map fun r => |((r.site R : ℤ) : ℝ)|).sum := by
+    intro r hr
+    refine List.single_le_sum (fun x hx => ?_) _ (List.mem_map_of_mem hr)
+    obtain ⟨y, _, rfl⟩ := List.mem_map.1 hx
+    exact abs_nonneg _
+  refine ⟨fun S => (lookProd_bounds hP hB _ _).1, fun S => (lookProd_bounds hP hB _ _).2,
+    fun S S' h => ?_, fun S hS => ?_, fun t ht => ?_⟩
+  · exact lookProd_congr hLs fun s hs => h _ (List.mem_map_of_mem hs)
+  · exact measurable_lookProd hm (S := fun s a => S (s * R ^ 3 / d) a) (fun s => hS _) 0
+  · obtain ⟨s, hs, rfl⟩ := List.mem_map.1 ht
+    exact div_nonneg (mul_nonneg (timesOf_nonneg hw le_rfl s hs) (pow_nonneg hR 3)) hd.le
+
+/-- **The mean on the line is the mean over the process.** -/
+theorem lineProduct_eq (hp : p.support.Nonempty) {d : ℝ} (hd : 0 < d) {q : ℤ →₀ ℝ}
+    (hq : ∀ v, q v = p v / d) {R B : ℝ} (hR : 0 ≤ R) {P : List Look} (hw : ∀ r ∈ P, 0 ≤ r.wait)
+    (hm : ∀ r ∈ P, Measurable r.test) (hP : ∀ r ∈ P, ∀ u, 0 ≤ r.test u ∧ r.test u ≤ B)
+    (hB : 1 ≤ B) :
+    lineProduct q R P =
+      ∫ x, lookProd R (fun s => state (exclusion p) x.2 (s * R ^ 3 / d) x.1) 0 P
+        ∂(fairLaw.prod (clockLaw ℤ)) := by
+  have q0 : ∀ v, 0 ≤ q v := fun v => by rw [hq]; exact div_nonneg (NNReal.coe_nonneg _) hd.le
+  have t1 := tendsto_ring_line hp (localFunctional_lookProd hd hR hw hm hP (zero_le_one.trans hB))
+  have t2 : Tendsto (fun M : ℕ =>
+      haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
+      ringMean (2 * (M + 1)) q R P) atTop (𝓝 (lineProduct q R P)) := by
+    refine Metric.tendsto_atTop.2 fun e he => ?_
+    obtain ⟨N₀, h⟩ := lineProduct_spec q0 (B := B) (P := P)
+      (fun r hr => ⟨hw r hr, fun u => by
+        rw [abs_of_nonneg (hP r hr u).1]; exact (hP r hr u).2⟩) hR (half_pos he)
+    refine ⟨N₀, fun M hM => ?_⟩
+    haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
+    rw [Real.dist_eq]
+    exact (h (2 * (M + 1)) (by omega) (even_two_mul _)).trans_lt (half_lt_self he)
+  refine tendsto_nhds_unique t2 (t1.congr fun M => ?_)
+  haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
+  unfold ringMean ringAverage
+  congr 1
+  refine tsum_congr fun h => ?_
+  split
+  · exact (later_eq_integral (loopClock hp (Nat.succ_pos M)) (isLoop hp (Nat.succ_pos M)) hp hd hq
+      hR hw hm hP hB h).symm
+  · rfl
 
 end FiniteRangeExclusion.Bridge
