@@ -7,6 +7,7 @@ module
 public import FiniteRangeExclusion.Bridge.Invariance
 public import FiniteRangeExclusion.Bridge.Levy
 public import FiniteRangeExclusion.Donsker.ExclusionEquilibrium
+public import FiniteRangeExclusion.Donsker.Stationary
 public import FiniteRangeExclusion.Growth.Window.LateHeights
 
 /-!
@@ -464,5 +465,133 @@ theorem tendsto_products {p : ℤ →₀ ℝ≥0} (hd : 0 < drift p) (hgen : Gen
     ∂(fairLaw.prod (clockLaw ℤ)) = _
   rw [e]
   exact congrArg (fun g => ∫ w, g w ∂(fairLaw.prod (clockLaw ℤ))) (vals p (drift p) T).symm
+
+/-- **Every exclusion process of finite range** with positive drift, whose jumps generate `ℤ`,
+has the limit of TASEP. -/
+theorem equilibriumLimit_of_tasep (H : EquilibriumLimit (exclusion tasep) 1) (p : ℤ →₀ ℝ≥0)
+    (hp : 0 < drift p) (hgen : Generates p) : EquilibriumLimit (exclusion p) (drift p) := by
+  intro κ hκ β hβ n t ht0 htm
+  have := hβ.1
+  have supp : p.support.Nonempty := by
+    rw [Finset.nonempty_iff_ne_empty]
+    intro h
+    rw [drift, h, Finset.sum_empty] at hp
+    exact lt_irrefl 0 hp
+  have hd : ∀ i : Fin n, IsMarkovKernel (κ (increments t i)) := by
+    intro i
+    refine (hκ _ ?_).markov
+    unfold increments
+    rcases i with ⟨i, hi⟩
+    rcases i with _ | i
+    · simpa using ht0 ⟨0, hi⟩
+    · have e : (⟨i + 1, hi⟩ : Fin n).castSucc =
+          (⟨i, Nat.lt_of_succ_lt hi⟩ : Fin n).succ := rfl
+      rw [e, Fin.cons_succ]
+      exact sub_pos.2 (htm (Fin.mk_lt_mk.2 (Nat.lt_succ_self i)))
+  have := Donsker.isMarkovKernel_chainKernel κ n (increments t) hd
+  set Q : Measure (C(ℝ, ℝ) × (Fin n → C(ℝ, ℝ))) :=
+    β.compProd (Donsker.chainKernel κ n (increments t)) with hQ
+  set Z₀ : C(ℝ, ℝ) × (Fin n → C(ℝ, ℝ)) → Fin (n + 1) → C(ℝ, ℝ) := fun q => Fin.cons q.1 q.2
+    with hZ₀
+  have mZ : Measurable Z₀ := Donsker.measurable_cons n
+  have limit : ∀ G : (Fin (n + 1) → C(ℝ, ℝ)) → ℝ, Measurable G → ∀ M : ℝ, (∀ r, |G r| ≤ M) →
+      ∫ q, G (Z₀ q) ∂Q = ∫ h, pathMeanFrom κ t h G ∂β := by
+    intro G mG M bG
+    have i : Integrable (fun q => G (Z₀ q)) Q :=
+      Integrable.of_bound (mG.comp mZ).aestronglyMeasurable M (ae_of_all _ fun q => bG _)
+    rw [hQ, Measure.integral_compProd (hQ ▸ i)]
+    refine integral_congr_ae (ae_of_all _ fun h => ?_)
+    exact Donsker.integral_chainKernel κ n (increments t) hd h (fun r => G (Fin.cons h r))
+      (mG.comp (mZ.comp (measurable_const.prodMk measurable_id))) (fun r => bG _)
+  have fdd : ∀ s : Finset ℝ, ∀ G : (Fin (n + 1) × s → ℝ) →ᵇ ℝ,
+      Tendsto (fun T => ∫ ω, G (fun q => heightVector (exclusion p) (drift p) T t ω q.1 q.2)
+        ∂(fairLaw.prod (clockLaw ℤ))) atTop (𝓝 (∫ ω, G (fun q => Z₀ ω q.1 q.2) ∂Q)) := by
+    intro s G
+    set N := Fintype.card (Fin (n + 1) × s) with hN
+    set ix : Fin N ≃ Fin (n + 1) × s := (Fintype.equivFin (Fin (n + 1) × s)).symm with hix
+    set V : ℝ → Config × Marks ℤ → Fin N → ℝ := fun T w i =>
+      heightVector (exclusion p) (drift p) T t w (ix i).1 ((ix i).2 : ℝ) with hV
+    set Z : C(ℝ, ℝ) × (Fin n → C(ℝ, ℝ)) → Fin N → ℝ := fun q i =>
+      Z₀ q (ix i).1 ((ix i).2 : ℝ) with hZ
+    have mV : ∀ T, Measurable (V T) := by
+      intro T
+      refine measurable_pi_iff.2 fun i => ?_
+      simp only [hV, heightVector_apply]
+      exact measurable_value _ _ _ _ _
+    have mZ' : Measurable Z := measurable_pi_iff.2 fun i =>
+      (continuous_eval_const ((ix i).2 : ℝ)).measurable.comp
+        ((measurable_pi_apply (ix i).1).comp mZ)
+    set Φ : (Fin N → ℝ) → (Fin (n + 1) × s → ℝ) := fun a q => a (ix.symm q) with hΦ
+    have cΦ : Continuous Φ := continuous_pi fun q => continuous_apply _
+    have back : ∀ g : Fin (n + 1) × s → ℝ, Φ (fun i => g (ix i)) = g := by
+      intro g
+      funext q
+      simp only [hΦ, Equiv.apply_symm_apply]
+    have h := tendsto_of_products (μ := fairLaw.prod (clockLaw ℤ)) (μ' := Q) (V := V) (Z := Z)
+      mV mZ' (fun f hf => ?_) (G.compContinuous ⟨Φ, cΦ⟩)
+    · change Tendsto (fun T => ∫ ω, G (Φ (V T ω)) ∂(fairLaw.prod (clockLaw ℤ))) atTop
+        (𝓝 (∫ ω, G (Φ (Z ω)) ∂Q)) at h
+      have e1 : ∀ T ω, Φ (V T ω) =
+          fun q => heightVector (exclusion p) (drift p) T t ω q.1 q.2 := fun T ω =>
+        back fun q => heightVector (exclusion p) (drift p) T t ω q.1 q.2
+      have e2 : ∀ ω, Φ (Z ω) = fun q => Z₀ ω q.1 q.2 := fun ω => back fun q => Z₀ ω q.1 q.2
+      simpa only [e1, e2] using h
+    · have conv := tendsto_products hp hgen H κ hκ β hβ n t ht0 htm (fun i => (ix i).1)
+        (fun i => ((ix i).2 : ℝ)) f hf
+      set F : (Fin (n + 1) → C(ℝ, ℝ)) → ℝ := fun r => ∏ i, f i (r (ix i).1 ((ix i).2 : ℝ))
+        with hF
+      have mF : Measurable F := Finset.measurable_prod _ fun i _ =>
+        (hf i).continuous.measurable.comp ((continuous_eval_const ((ix i).2 : ℝ)).measurable.comp
+          (measurable_pi_apply (ix i).1))
+      have bF : ∀ r, |F r| ≤ 2 ^ N := by
+        intro r
+        rw [abs_of_nonneg (prod_nonneg fun i _ => (hf i).nonneg _)]
+        refine (prod_le_prod (fun i _ => (hf i).nonneg _) fun i _ => (hf i).le _).trans
+          (le_of_eq ?_)
+        rw [prod_const, card_univ, Fintype.card_fin]
+      have e := limit F mF _ bF
+      change Tendsto (fun T => ∫ ω, ∏ i, f i (V T ω i) ∂(fairLaw.prod (clockLaw ℤ))) atTop
+        (𝓝 (∫ q, F (Z₀ q) ∂Q))
+      rw [e]
+      exact conv
+  have main : ∀ F : (Fin (n + 1) → C(ℝ, ℝ)) →ᵇ ℝ,
+      Tendsto (fun T => ∫ ω, F (heightVector (exclusion p) (drift p) T t ω)
+        ∂(fairLaw.prod (clockLaw ℤ))) atTop (𝓝 (∫ h, pathMeanFrom κ t h F ∂β)) := by
+    intro F
+    have conv := Donsker.equilibrium_of_fdd (P' := Q) (exclusion p)
+      (Donsker.measurable_rate_exclusion p) hp t
+      (fun i => (ht0 i).le) (fun s hs => map_state_fairLaw supp hs) Z₀
+      (fun k x => (continuous_eval_const x).measurable.comp ((measurable_pi_apply k).comp mZ))
+      fdd F
+    rwa [limit F F.continuous.measurable ‖F‖
+      (fun r => by rw [← Real.norm_eq_abs]; exact F.norm_coe_le_norm _)] at conv
+  refine ⟨main, fun ρ _ hne F => ?_⟩
+  set ρ₀ : (Fin (n + 1) → C(ℝ, ℝ)) →ᵇ ℝ := ρ.compContinuous ⟨fun v => v 0, continuous_apply 0⟩
+    with hρ₀
+  have num := main (ρ₀ * F)
+  have den := main ρ₀
+  have e1 : ∀ h, pathMeanFrom κ t h (ρ₀ * F) = ρ h * pathMeanFrom κ t h F := by
+    intro h
+    unfold pathMeanFrom
+    rw [← Donsker.chainMean_const_mul]
+    rfl
+  have e2 : ∀ h, pathMeanFrom κ t h ρ₀ = ρ h := by
+    intro h
+    exact Donsker.chainMean_const κ (ρ h) n (increments t) hd h
+  simp only [e1] at num
+  simp only [e2] at den
+  exact num.div den hne
+
+/-- **The equilibrium statement** follows from TASEP and the existence of the limit objects. -/
+theorem equilibriumStatement_of_tasep (hK : KPZExists)
+    (H : EquilibriumLimit (exclusion tasep) 1) : ExclusionEquilibriumStatement := by
+  refine ⟨hK, fun p hp hgen => ?_⟩
+  have d := Donsker.drift_oriented hp
+  have g : Generates (oriented p) := by
+    refine top_le_iff.1 ((Donsker.closure_oriented hgen) ▸ (AddSubgroup.closure_le _).2
+      fun v hv => AddSubgroup.subset_closure ?_)
+    exact add_pos_iff.2 (Or.inl hv)
+  rw [← d]
+  exact equilibriumLimit_of_tasep H (oriented p) (d ▸ abs_pos.2 hp) g
 
 end FiniteRangeExclusion.Bridge
