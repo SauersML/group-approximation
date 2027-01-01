@@ -6,6 +6,7 @@ module
 
 public import Mathlib
 public import ColdIsingBox.Ising.Walls.Count
+public import ColdIsingBox.Ising.Walls.Interfaces
 
 /-!
 # Counting sets each of whose components meets a given finite set
@@ -130,7 +131,7 @@ theorem card_anchored_le {Δ : ℕ} (hΔ : ∀ v, (nb v).card ≤ Δ) (hpos : 1 
   rw [Fintype.card_piFinset] at le
   have cast : (𝔘.card : ℝ) ≤ ∏ z : Z, ((𝒜 z.1).card : ℝ) := by exact_mod_cast le
   refine cast.trans ?_
-  refine (prod_le_prod (fun z _ ↦ Nat.cast_nonneg _) fun z _ ↦ one z.1).trans_eq ?_
+  refine (prod_le_prod₀ (fun z _ ↦ Nat.cast_nonneg _) fun z _ ↦ one z.1).trans_eq ?_
   rw [prod_const, card_univ, Fintype.card_coe, ← pow_mul]
 
 end ColdIsing.Stepped

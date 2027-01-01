@@ -6,6 +6,7 @@ module
 
 public import Mathlib
 public import ColdIsingBox.Ising.Walls.Count
+public import ColdIsingBox.Ising.Walls.Interfaces
 
 /-!
 # Counting families of walls with anchors in a given set
@@ -198,7 +199,7 @@ theorem exists_count_families : ∃ c : ℝ, 0 ≤ c ∧
     have d : ∑ g : U → Option W, ∏ y : U, wt y.1 (g y) = ∏ y : U, ∑ o, wt y.1 o :=
       (Fintype.prod_sum fun (y : U) o ↦ wt y.1 o).symm
     have e : ∏ y : U, ∑ o, wt y.1 o ≤ 3 ^ U.card := by
-      refine (prod_le_prod (fun y _ ↦ sum_nonneg fun o _ ↦ wt0 _ _) fun y _ ↦ one y.1).trans_eq ?_
+      refine (prod_le_prod₀ (fun y _ ↦ sum_nonneg fun o _ ↦ wt0 _ _) fun y _ ↦ one y.1).trans_eq ?_
       rw [prod_const, card_univ, Fintype.card_coe]
     rw [sum_const, nsmul_eq_mul] at a
     exact a.trans (b.trans (d.trans_le e))

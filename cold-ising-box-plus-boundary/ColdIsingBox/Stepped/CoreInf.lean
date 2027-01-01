@@ -6,6 +6,7 @@ module
 
 public import Mathlib
 public import ColdIsingBox.Ising.Walls.Count
+public import ColdIsingBox.Ising.Walls.Interfaces
 
 /-!
 # The core of a connected wall is connected, also if the wall is infinite
@@ -25,7 +26,7 @@ namespace ColdIsing.Stepped
 open Walls Finset
 
 /-- A function on the integers has a primitive. -/
-theorem exists_primitive {A : Type*} [AddCommGroup A] (f : ℤ → A) :
+theorem exists_primitive {A : Type} [AddCommGroup A] (f : ℤ → A) :
     ∃ F : ℤ → A, F 0 = 0 ∧ ∀ n, F (n + 1) - F n = f n := by
   refine ⟨fun n ↦ if 0 ≤ n then ∑ k ∈ range n.toNat, f k
     else -∑ k ∈ range (-n).toNat, f (-(k + 1 : ℤ)), by simp, fun n ↦ ?_⟩
@@ -50,7 +51,7 @@ theorem exists_primitive {A : Type*} [AddCommGroup A] (f : ℤ → A) :
     abel
 
 /-- **A closed function on the faces of the plane is a difference.** -/
-theorem exists_potential {A : Type*} [AddCommGroup A] (δ : Cell 2 → Fin 2 → A)
+theorem exists_potential {A : Type} [AddCommGroup A] (δ : Cell 2 → Fin 2 → A)
     (h : Closed δ) : ∃ g : Cell 2 → A, diff g = δ := by
   obtain ⟨F, -, hF⟩ := exists_primitive fun m ↦ δ ![m, 0] 0
   have col := fun m : ℤ ↦ exists_primitive fun n ↦ δ ![m, n] 1
