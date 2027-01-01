@@ -1200,7 +1200,8 @@ lemma reach_fence (hE : IsNetworkRule E) (hV : GeneralPosition V)
   subst x' y'
   have := to_fence (F := ∅) hE (four_le_sc i) hR.1 hV hγ (fun f hf => hf.elim) Set.finite_empty
     (by simp) hVf hcnt hR.2 (Or.inl hx) hxp hl.chain hl.mem hh hlast hw0γ
-  simpa only [union_empty] using this
+  simp only [union_empty] at this
+  exact this
 
 /-- **The added points change the shortest route only near its ends.** For one configuration
 which is regular at all scales from `J` on around both places, and `r` large compared with that
