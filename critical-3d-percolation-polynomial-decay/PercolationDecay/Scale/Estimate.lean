@@ -251,7 +251,7 @@ theorem symmetric_bound (q : Set.Icc (0 : ℝ) 1) {ι : Type} [Fintype ι]
       rw [e, integral_add i2 (iD.const_mul m), integral_sub i1 iDY,
         integral_sub (iY.const_mul d) (integrable_const _), integral_const_mul,
         integral_const_mul, integral_const, probReal_univ, one_smul, EY, EDY,
-        intA D dD.measurable, sum_sub_distrib, ← mul_sum, ← hm, ← hd]
+        integral_const_mul, intA D dD.measurable, sum_sub_distrib, ← mul_sum, ← hm, ← hd]
       ring
     have pt : ∀ ω, (d - D.indicator 1 ω) * (Y ω - m)
         ≤ σ / 2 + (1 / (2 * σ)) * (Y ω - m) ^ 2 := by
