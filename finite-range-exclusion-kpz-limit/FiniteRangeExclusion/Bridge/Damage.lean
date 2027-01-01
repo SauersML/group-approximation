@@ -165,7 +165,6 @@ theorem measure_damage_le {K σ : ℝ} (hK : 0 < K) (hσ : 0 ≤ σ)
       (measurable_const : MarkMeasurable l.length fun _ => 1) measurable_const
     simp only [markInt_one, lintegral_one, measure_univ, mul_one] at h
     rw [← h, ← lintegral_indicator_one (measurableSet_histAt d l)]
-    simp only [mul_one]
     rfl
   have hw : ∀ m, 0 ≤ weightOf n d m := by intro m; unfold weightOf; positivity
   have hb : ∀ l : List (Fin (n + 1)), waitLaw n {ω | Hist d l ω ∧ l ∈ T} ≤

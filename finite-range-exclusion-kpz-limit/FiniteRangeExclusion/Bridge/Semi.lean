@@ -124,7 +124,6 @@ theorem ae_exists_hist {d : ℝ} (hd : 0 ≤ d) :
       (measurable_const : MarkMeasurable l.length fun _ => 1) measurable_const
     simp only [markInt_one, lintegral_one, measure_univ, mul_one] at h
     rw [← h, ← lintegral_indicator_one (hm l)]
-    simp only [mul_one]
     rfl
   have hU : waitLaw n (⋃ l : List (Fin (n + 1)), {ω | Hist d l ω}) = 1 := by
     rw [measure_iUnion _ hm, tsum_congr hp, tsum_weight hd]
@@ -263,8 +262,8 @@ theorem sum_markInt (ha : ∀ k, 0 ≤ a k ∧ a k ≤ 1) {h : X → ℝ} (h0 : 
         refine hF.comp ?_
         unfold step
         exact Measurable.ite (measurableSet_lt measurable_subtype_coe measurable_const)
-          (measurable_const : Measurable fun _ : unitInterval => move k y)
-          (measurable_const : Measurable fun _ : unitInterval => y)
+          (measurable_const : Measurable fun _ : unitInterval => move k x)
+          (measurable_const : Measurable fun _ : unitInterval => x)
     rw [sum_congr rfl fun k _ => e2 k, ← ENNReal.ofReal_sum_of_nonneg]
     · congr 1
       have hc : Commute (once1 a move) (once1 a move ^ m) := Commute.self_pow _ _
