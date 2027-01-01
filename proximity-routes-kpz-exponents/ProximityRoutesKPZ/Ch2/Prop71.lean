@@ -580,7 +580,7 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
         rw [Complex.norm_def, Real.sqrt_le_left (by positivity), Complex.normSq_apply]
         change (Dr r / 16 * (j.1 : ℝ)) * (Dr r / 16 * (j.1 : ℝ))
           + (Dr r / 16 * (j.2 : ℝ)) * (Dr r / 16 * (j.2 : ℝ)) ≤ _
-        nlinarith
+        nlinarith only [a2, b2, sq_nonneg (Dr r / 16 * (ng μ r : ℝ))]
       have := dist_triangle v (gp (Dr r / 16) z j) z
       have := mem_ball.1 hv
       linarith
@@ -768,7 +768,7 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
     rw [Tτ, mul_pow]
     refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)
     have key : ∀ x y : ℝ, x ^ 2 ≤ 2 * (x - y) ^ 2 + 2 * y ^ 2 := fun x y => by
-      nlinarith [sq_nonneg (x - 2 * y)]
+      nlinarith only [sq_nonneg (x - 2 * y)]
     exact key _ _
   have i2 : Integrable (fun V => μ ^ 2 * (2 * (τ V - n) ^ 2 + 2 * n ^ 2)) Q :=
     ((sq.1.const_mul 2).add (integrable_const _)).const_mul _
@@ -1494,10 +1494,8 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
           mem_closedBall.1 ((convex_closedBall (g[i + 1]) _).segment_subset
             (mem_closedBall.2 le_rfl) (mem_closedBall_self dist_nonneg) h4)
         have a2 : dist (curve g τ) (g[i]'(by omega)) ≤ dist (g[i]'(by omega)) (g[i + 1]) := by
-          rw [dist_comm (g[i]'(by omega))]
           exact mem_closedBall.1 ((convex_closedBall (g[i]'(by omega)) _).segment_subset
-            (mem_closedBall_self dist_nonneg)
-            (mem_closedBall.2 (le_of_eq (dist_comm _ _))) h4)
+            (mem_closedBall_self dist_nonneg) (mem_closedBall'.2 le_rfl) h4)
         exact ⟨i, hi, h1, h2, by linarith, by linarith, by linarith⟩
       have sk := srange k hk.le
       have sk' := srange (k + 1) hk
@@ -1552,7 +1550,7 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
         obtain ⟨i, j, hi, hj, -, di, dj, -, -, tl, low⟩ := piece k hk' gk
         have d : (r : ℝ) - 2 * Dr r ≤ dist g[i] g[j] := by
           have h1 := dist_triangle4 (curve g (s (k + 1))) g[j] g[i] (curve g (s k))
-          rw [(sstep k hk').2, dist_comm (curve g (s (k + 1))), dist_comm g[j]] at h1
+          rw [(sstep k hk').2, dist_comm (curve g (s (k + 1))) g[j], dist_comm g[j] g[i]] at h1
           linarith
         have := mul_le_mul_of_nonneg_left d μ0.le
         have e : μ * (r - (2 * Dr r + δ * r)) = μ * (r - 2 * Dr r) - δ * μ * r := by ring
@@ -1840,14 +1838,15 @@ theorem prop71_canon (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetworkRule 
             rw [Complex.sq_norm, Complex.normSq_apply] at h1 ⊢
             simp only [Complex.sub_re, Complex.sub_im, Complex.natCast_re, Complex.natCast_im,
               sub_zero]
-            nlinarith
+            linear_combination h1
           have h2 : ‖c' k - r‖ ^ 2 ≤ (2 * σ) ^ 2 := by
             rw [sqn]
             have h3 := mul_le_mul_of_nonneg_left hfw (show (0 : ℝ) ≤ 2 * r by positivity)
             have e : 2 * (r : ℝ) * (r / (M : ℝ) ^ 2) = 2 * σ ^ 2 := by
               rw [hσ]; field_simp
             have := sq_nonneg σ
-            nlinarith
+            rw [e] at h3
+            nlinarith only [h3, this]
           rw [dist_eq_norm]
           exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 h2
         have center2 : dist (curve g (s (k + 1))) (place z r (2 * r)) ≤ 4 * σ := by
