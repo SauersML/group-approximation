@@ -299,12 +299,11 @@ theorem exists_small_tail (r rm : ℕ) (far : 2 * rm + 8 ≤ r) : ∃ c₀ : ℝ
     (count P hrm hr l) ?_
   · obtain ⟨x, rfl⟩ : ∃ x : P.Small l, b = code x := hb.2.2.2.2
     rw [W_code, bsize_code]
-    have good := x.spec.1.sym
     have bound := wt_le x.spec.1 (by omega) (by rw [hcP]; linarith)
       (fun R ↦ by
         rw [hcP, hβP]
         exact th β ((le_max_left _ _).trans hβ) P.Q₀ P.H P.L P.M P.r P.rm P.N₀ P.s x.1.1
-          (Block.good_canon good) (Block.good_canon (good.mirror P.room1)) (by omega) R)
+          (by omega) R)
       (m := m) (by rw [hβP]; exact (le_max_right _ _).trans hβ) (by rw [hcP]; linarith)
     refine bound.trans_eq ?_
     rw [hr, hrm]

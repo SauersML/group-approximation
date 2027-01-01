@@ -67,43 +67,26 @@ theorem corner_shift (h : R.Nonempty) (w : Cell 2) :
     have := min'_le (R.image fun x ↦ x i) (x i) (mem_image_of_mem _ hx)
     omega
 
-/-- The symmetric `Θ` of the field `a` over the heights `g`, and `0` if these are no
-environment of the reference box. -/
-noncomputable def thAt (Q₀ : Finset (Contours.Site 2)) (H L M : ℕ) (β : ℝ) (g : Cell 2 → ℤ)
-    (a : Cell 2 → Col) (R : Finset (Cell 2)) : ℝ :=
-  if ∃ Rm, Env g Q₀ H L M Rm (rest a) (family a) ∧ Room H (Rm + 1) then
-    Thetas g Q₀ H L M β (rest a) (family a) R else 0
+/-- The symmetric `Θ` of the field `a` in the reference box, over some heights for which this is
+an environment (`Θ` near `R` does not depend on the choice), and `0` if there are none. -/
+noncomputable def thAt (Q₀ : Finset (Contours.Site 2)) (H L M : ℕ) (β : ℝ) (a : Cell 2 → Col)
+    (R : Finset (Cell 2)) : ℝ :=
+  if h : ∃ g : Cell 2 → ℤ, ∃ Rm, Env g Q₀ H L M Rm (rest a) (family a) ∧ Room H (Rm + 1) then
+    Thetas h.choose Q₀ H L M β (rest a) (family a) R else 0
 
 /-- **`Θ♭`**: the value on the field moved to the corner of `R`. -/
-noncomputable def thRaw (Q₀ : Finset (Contours.Site 2)) (H L M : ℕ) (β : ℝ) (s : ℤ) (σ : ℤ → ℤ)
-    (a : Cell 2 → Col) (R : Finset (Cell 2)) : ℝ :=
-  thAt Q₀ H L M β (fun x ↦ diagH s σ (x + corner R)) (fun x ↦ a (x + corner R))
-    (R.image fun x ↦ x - corner R)
-
-theorem diagH_moved (s : ℤ) (σ : ℤ → ℤ) (w x : Cell 2) :
-    diagH s (fun t ↦ σ (t - (w 0 - w 1)) + (w 0 + w 1)) x = diagH s σ (x - w) := by
-  have a : tm s x - (w 0 - w 1) = tm s (x - w) := by
-    simp only [tm, Pi.sub_apply]
-    ring
-  have b : sm (x - w) = sm x - (w 0 + w 1) := by
-    simp only [sm, Pi.sub_apply]
-    ring
-  have key : σ (tm s x - (w 0 - w 1)) + (w 0 + w 1) < sm x ↔ σ (tm s (x - w)) < sm (x - w) := by
-    rw [a, b]
-    omega
-  exact if_congr key rfl rfl
+noncomputable def thRaw (Q₀ : Finset (Contours.Site 2)) (H L M : ℕ) (β : ℝ) (a : Cell 2 → Col)
+    (R : Finset (Cell 2)) : ℝ :=
+  thAt Q₀ H L M β (fun x ↦ a (x + corner R)) (R.image fun x ↦ x - corner R)
 
 /-- `Θ♭` does not change when the field and the set are translated together. -/
 theorem thRaw_shift (h : R.Nonempty) (w : Cell 2) :
-    thRaw Q₀ H L M β s (fun t ↦ σ (t - (w 0 - w 1)) + (w 0 + w 1)) ((tr w).map a)
-        (R.image fun x ↦ x + w) = thRaw Q₀ H L M β s σ a R := by
+    thRaw Q₀ H L M β ((tr w).map a) (R.image fun x ↦ x + w) = thRaw Q₀ H L M β a R := by
   have c := corner_shift h w
   have e : ∀ x : Cell 2, x + (corner R + w) - w = x + corner R := fun x ↦ by abel
   unfold thRaw
   rw [c, image_image]
   congr 1
-  · funext x
-    rw [diagH_moved, e]
   · funext x
     rw [tr_apply, e]
   · exact image_congr fun x _ ↦ by
@@ -114,7 +97,7 @@ theorem thRaw_shift (h : R.Nonempty) (w : Cell 2) :
 theorem abs_thRaw_le {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ β ≥ β₀,
     ∀ (Q₀ : Finset (Contours.Site 2)) (H L M : ℕ) (s : ℤ) (σ : ℤ → ℤ) (a : Cell 2 → Col),
       Good s σ a → ∀ (rm N₀ : ℕ), Nat.sqrt N₀ + 1 ≤ rm → ∀ R : Finset (Cell 2),
-        |thRaw Q₀ H L M β s σ a R| ≤ Real.exp (-(c / 2) * R.card) * nR rm N₀ a R := by
+        |thRaw Q₀ H L M β a R| ≤ Real.exp (-(c / 2) * R.card) * nR rm N₀ a R := by
   obtain ⟨β₀, hθ⟩ := abs_thetas_le hc
   refine ⟨β₀, fun β hβ Q₀ H L M s σ a good rm N₀ hr R ↦ ?_⟩
   unfold thRaw thAt
@@ -122,7 +105,7 @@ theorem abs_thRaw_le {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ β ≥ β�
   swap
   · rw [abs_zero]
     positivity
-  obtain ⟨Rm, env, room⟩ := env
+  obtain ⟨Rm, env', room⟩ := env.choose_spec
   have e : (fun x ↦ a (x + corner R)) = (tr (-corner R)).map a := by
     funext x
     rw [tr_apply, sub_neg_eq_add]
@@ -135,7 +118,7 @@ theorem abs_thRaw_le {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ β ≥ β�
     exact nR_map _ _ _ _ _
   have card : (R.image fun x ↦ x - corner R).card = R.card :=
     card_image_of_injective _ sub_left_injective
-  have t := hθ β hβ _ Q₀ H L M Rm _ _ env room rm N₀ hr (R.image fun x ↦ x - corner R)
+  have t := hθ β hβ _ Q₀ H L M Rm _ _ env' room rm N₀ hr (R.image fun x ↦ x - corner R)
   rwa [count, card] at t
 
 end ColdIsing.Stepped
