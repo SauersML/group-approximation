@@ -322,3 +322,15 @@ field, the other direction of `attach`) and `Stepped/Split.lean` (decorations sp
 times: `side_of_linked`, `before`, `after`).
 All of the above is GREEN in library mode: commit ac95355d85, run 53105442896.
 CI runs of this branch queue for 10-25 minutes; push small batches.
+
+## State at commit ab38fddab4 (library GREEN, run 53112433556)
+Also done: `Stepped/NearWeight.lean` (`nR`, `relevance_eq_nR`, `Junction.nR_left/right`: the
+relevance weight of a set well inside one side of a junction is that side's) and
+`Stepped/Mirror.lean` (`Good.even`, `good_mir`, `Block.mirror`: the reflection needed for S5).
+Next, in the order of difficulty:
+* locality of `Thetas` at a junction (with `theta_congr`: needs a lemma that `fval` only sees the
+  spins near its foot, for literal agreement; `fval_shift` may already give it),
+* decorated blocks and their weights (design section 4; `Split.lean` gives the decorations split),
+* L11 (count of blocks) -- not designed in Lean terms yet; the existing `card_walls_le` does not
+  apply to the infinite wall,
+* L10, L12, L13, L14, L16, L17, S1-S4, then section 9 and the assembly.
