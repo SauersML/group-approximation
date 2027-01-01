@@ -378,8 +378,11 @@ theorem scale_data (q₀ : Set.Icc (0 : ℝ) 1) (hq : 0 < (q₀ : ℝ))
       rw [law_eq_ex G.edges pp]
       swap
       · intro ω ω' e
-        have a := G.meets_determined .bond o {x | B.Contains x} ω ω' e
-        have b := G.meets_determined .bond o T ω ω' e
+        have a : G.Meets .bond ω' o {x | B.Contains x}
+            = G.Meets .bond ω o {x | B.Contains x} :=
+          G.meets_determined .bond o _ ω ω' e
+        have b : G.Meets .bond ω' o T = G.Meets .bond ω o T :=
+          G.meets_determined .bond o _ ω ω' e
         simp only [Set.mem_ofPred_eq, a, b]
       refine ex_congr fun ξ _ => congrArg ind (propext ?_)
       simp only [Set.mem_ofPred_eq, conn]

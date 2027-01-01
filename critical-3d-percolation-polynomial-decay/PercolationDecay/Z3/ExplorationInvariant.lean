@@ -108,8 +108,7 @@ theorem relay_failure (sc : ScaleData m) {s : Exploration m sc.r}
     apply congrArg ENNReal.toReal
     apply measure_congr
     filter_upwards [s.history.ae_freeze sc.q] with ω hω
-    change ((s.history.freeze ω ∈ t.event m) ∧ _) = ((ω ∈ t.event m) ∧ _)
-    rw [hω]
+    exact and_congr (Iff.of_eq (congrArg (· ∈ t.event m) hω)) Iff.rfl
   rw [heq]
   exact (measureReal_mono hi).trans hrelay
 

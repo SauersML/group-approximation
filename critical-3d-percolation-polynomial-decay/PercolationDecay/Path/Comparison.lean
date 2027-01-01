@@ -410,6 +410,7 @@ theorem count_prodC {o : V} (deg : ∀ v, (nbrs ends v).card ≤ 3)
           refine c'.mono fun g hg => ?_
           unfold avoid at hg ⊢
           split_ifs at hg ⊢
+          rw [hω'] at hg
           unfold closeOn at hg
           split_ifs at hg
           exact hg
@@ -450,7 +451,6 @@ theorem count_prodC {o : V} (deg : ∀ v, (nbrs ends v).card ≤ 3)
           exact hhead
         have := card_le_card three
         rw [‹x = o›] at this
-        rw [‹x = o›] at c3
         omega
       have pU : prev ∈ U := by rw [hU, List.mem_toFinset, hpre]; simp
       have i : [prev, x] <:+: l := ⟨s, y :: r, by rw [e, hpre]; simp⟩
@@ -497,7 +497,8 @@ theorem count_prodC {o : V} (deg : ∀ v, (nbrs ends v).card ≤ 3)
       simp
     rw [es] at IH
     rw [show (x :: y :: r).toFinset = insert x S' by rw [hS', List.toFinset_cons],
-      count_insert xS xA, prodC, card, List.length_cons, pow_succ, ← IH, ← hJ]
+      count_insert xS xA, prodC, card, List.length_cons, pow_succ, ← IH]
+    simp only [hJ]
     split_ifs <;> ring
 
 /-- Conditioning a path to be open closes nothing else. -/
@@ -621,7 +622,8 @@ theorem comparison_of_deg {p : E → ℝ} (hp : IsProb p) {o : V}
       have k : [l.1[i], l.1[i + 1]] <:+: l.1 := by
         refine ⟨l.1.take i, l.1.drop (i + 2), ?_⟩
         conv_rhs => rw [← List.take_append_drop i l.1]
-        rw [List.drop_eq_getElem_cons (by omega), List.drop_eq_getElem_cons hi]
+        rw [List.drop_eq_getElem_cons (show i < l.1.length by omega),
+          List.drop_eq_getElem_cons hi]
         simp
       have sadj := List.isChain_iff_getElem.1 path.2.1 i hi
       obtain ⟨e, he⟩ := sadj
@@ -656,8 +658,7 @@ theorem comparison_of_deg {p : E → ℝ} (hp : IsProb p) {o : V}
           ∃ w ∈ S, Reach ends T (closeOn s ω) w := by
         intro u c1
         refine Relation.ReflTransGen.head_induction_on c1
-          (fun q => ⟨v, hv, t, ht, q ▸ .refl _ _ _⟩) fun {a b} st _ _ qa => ?_
-        subst qa
+          (fun q => ⟨v, hv, t, ht, q ▸ .refl _ _ _⟩) fun {a b} st rest _ qa => ?_
         -- walk from `a` until the path is met
         have walk : ∀ u, Conn ends ω u v → Reach ends T (closeOn s ω) u →
             ∃ w ∈ S, Reach ends T (closeOn s ω) w := by
@@ -671,7 +672,8 @@ theorem comparison_of_deg {p : E → ℝ} (hp : IsProb p) {o : V}
           refine ⟨st', fun k => ha' ?_⟩
           rw [hS, List.coe_toFinset]
           exact (consec_mem k).1
-        exact walk a c1' ⟨a, ht, .refl _ _ _⟩
+        exact walk a (Relation.ReflTransGen.head st rest)
+          ⟨t, ht, by rw [qa]; exact .refl _ _ _⟩
       obtain ⟨w, hw, rw'⟩ := this t c' rfl
       exact h w hw rw'
     · intro h v hv ⟨t, ht, c'⟩
@@ -811,7 +813,8 @@ theorem comparison_of_deg {p : E → ℝ} (hp : IsProb p) {o : V}
     rw [e1, e2, mul_left_comm]
     exact mul_le_mul_of_nonneg_left le' (by positivity)
   refine step1.trans ?_
-  rw [ex_open, step2, mul_left_comm]
+  refine le_of_eq_of_le (ex_open s p (fun η => g η * ind (Sep ends T S η))) ?_
+  rw [step2, mul_left_comm]
   exact mul_le_mul_of_nonneg_left main (prod_nonneg fun e _ => (hp e).1)
 
 end PercolationDecay.Net
