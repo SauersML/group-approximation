@@ -1162,7 +1162,8 @@ lemma wandering_le_of {l l' : List ℂ} {a b c d : ℂ} {δ K : ℝ}
   have e4 : l'.getLastD 0 = d := by rw [List.getLastD_eq_getLast?, hd]; rfl
   have w0 := wandering_nonneg' l'
   unfold wandering at w0 ⊢
-  rw [e1, e2, e3, e4] at *
+  rw [e3, e4] at w0
+  rw [e1, e2, e3, e4]
   refine Real.sSup_le ?_ (add_nonneg w0 (hδ.trans hδK))
   rintro _ ⟨v, hv, rfl⟩
   dsimp only
@@ -1190,14 +1191,14 @@ lemma reach_fence (hE : IsNetworkRule E) (hV : GeneralPosition V)
       m.head? = some x ∧ m.getLast? = some w ∧ pathLength m ≤ 13 * sa i ^ 4 := by
   obtain ⟨w0, hw0, -⟩ := hγ.closed
   have hw0γ := List.mem_of_mem_head? hw0
-  obtain ⟨l, hl, -⟩ := hex ∅ finite_empty {x} {w0} (finite_singleton _)
+  obtain ⟨l, hl, -⟩ := hex ∅ Set.finite_empty {x} {w0} (Set.finite_singleton _)
     (by rw [union_empty]; simpa using hx) (by rw [union_empty]; simpa using hγ.mem w0 hw0γ)
-    (singleton_nonempty _) (singleton_nonempty _)
+    (Set.singleton_nonempty _) (Set.singleton_nonempty _)
   obtain ⟨x', hx', hh⟩ := hl.head
   obtain ⟨y', hy', hlast⟩ := hl.last
   rw [mem_singleton_iff] at hx' hy'
   subst x' y'
-  have := to_fence (F := ∅) hE (four_le_sc i) hR.1 hV hγ (fun f hf => hf.elim) finite_empty
+  have := to_fence (F := ∅) hE (four_le_sc i) hR.1 hV hγ (fun f hf => hf.elim) Set.finite_empty
     (by simp) hVf hcnt hR.2 (Or.inl hx) hxp hl.chain hl.mem hh hlast hw0γ
   simpa only [union_empty] using this
 
