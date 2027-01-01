@@ -136,7 +136,7 @@ theorem two_r_lt (h : P.Defect p) : 2 * P.r < p.1.n := by
           rw [e] at m
           exact notMem_empty _ m
         unfold nR
-        rw [a, b, Set.ncard_empty]
+        rw [a, b, Set.ncard_empty, Set.ncard_empty]
       have := d.relevant
       omega
     · have := d.inside w hw
@@ -473,7 +473,7 @@ theorem exists_count_words (rm r : ℕ) : ∃ c₂ : ℝ, 0 ≤ c₂ ∧
   have bound := card_le_of_total (P := P) count e (X.image Subtype.val) fun p hp ↦ by
     obtain ⟨x, hx, rfl⟩ := mem_image.1 hp
     rw [hX, mem_filter] at hx
-    refine ⟨x.spec.1, ?_⟩
+    refine ⟨(Small.spec x).1, ?_⟩
     have a : P.size x.1 = P.Kc * e := hx.2.trans ne
     have b : (x.1.1.ex x.1.2).toNat = e := Nat.eq_of_mul_eq_mul_left Kpos a
     omega
