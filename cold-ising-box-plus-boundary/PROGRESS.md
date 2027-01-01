@@ -378,3 +378,7 @@ as a disjoint union; the reference weight identity.
 `MirrorEnv.lean` (`Block.env_mir`), `FieldDeco.lean` (`qF`, equal to `Block.qR`; `qF_left`,
 `qF_right`, `qF_shift`), `Strip.lean` (`Same.qF`: `q_R` only sees the field between two clear
 times around `R`; `nR_left` was already in `NearWeight.lean`).
+`ChainDeco.lean` (`same_chain`, `prod_wordSet`: the decorations of a word factor into those of its
+blocks; this is the identity behind L12), `LargeDeco.lean` (`sum_large_le`, exponential Chebyshev,
+for the size bound in L13). L18 is `Typical.lean`. Open in P7: L12 assembly over the word set, L13,
+L10, L14, L16, L17, points 2 and 3 of DESIGN-P7.md section 9.
