@@ -50,10 +50,9 @@ noncomputable def pexc (a : Cell 2 → Col) (p : Piece 2) : ℤ :=
 def tpieces (s : ℤ) (a : Cell 2 → Col) (t : ℤ) : Set (Piece 2) :=
   {p | p ∈ bad a ∧ ptime s p = t}
 
-/-- A field with columns which is that of a path at all but finitely many cells. -/
+/-- A field with columns which is that of a function `σ` (a path, far away) at all but finitely
+many cells. -/
 structure NearPath (s : ℤ) (σ : ℤ → ℤ) (a : Cell 2 → Col) : Prop where
-  path : IsPath σ
-  even : (σ 0 + s) % 2 = 0
   column : ∀ x, IsColumn (a x)
   finite : {x | a x ≠ diag s σ x}.Finite
 
@@ -82,43 +81,113 @@ theorem two_le_pexc_cell (h : NearPath s σ a) {x : Cell 2} (hp : Piece.cell x �
   omega
 
 theorem finite_tpieces (h : NearPath s σ a) (t : ℤ) : (tpieces s a t).Finite := by
-  have big : (insert (gam s σ t) (⋃ x ∈ {x | a x ≠ diag s σ x},
-      ({Piece.cell x, Piece.face x 0, Piece.face x 1, Piece.face (x - dir 0) 0,
-        Piece.face (x - dir 1) 1} : Set (Piece 2)))).Finite :=
-    (h.finite.biUnion fun x _ ↦ Set.toFinite _).insert _
-  refine big.subset fun p hp ↦ ?_
+  obtain ⟨c, hc⟩ : ∃ c : ℤ → ℤ → Cell 2, ∀ u m, c u m = ![u + s + m, m] :=
+    ⟨_, fun _ _ ↦ rfl⟩
+  have tc : ∀ u m, tm s (c u m) = u := fun u m ↦ by
+    rw [hc]
+    simp only [tm, Matrix.cons_val_zero, Matrix.cons_val_one]
+    ring
+  have mc : ∀ u m, sm (c u m) = u + s + 2 * m + 1 := fun u m ↦ by
+    rw [hc]
+    simp only [sm, Matrix.cons_val_zero, Matrix.cons_val_one]
+    ring
+  have back : ∀ x u, tm s x = u → x = c u (x 1) := fun x u e ↦ by
+    rw [hc]
+    conv_lhs => rw [cell_eta x]
+    unfold tm at e
+    congr 1
+    omega
+  have c0 : ∀ u m, c u m + dir 0 = c (u + 1) m := fun u m ↦ by
+    rw [hc, hc, add_dir_zero]
+    congr 1
+    ring
+  have c1 : ∀ u m, c (u + 1) m + dir 1 = c u (m + 1) := fun u m ↦ by
+    rw [hc, hc, add_dir_one]
+    congr 1
+    ring
+  have far : ∀ u, ∃ N : ℤ, ∀ m, (N ≤ m → a (c u m) = flat 0) ∧ (m ≤ -N → a (c u m) = flat 1) := by
+    intro u
+    have inj : Function.Injective (c u) := fun p q e ↦ by
+      have := congrFun e 1
+      rw [hc, hc] at this
+      simpa using this
+    have f : (c u ⁻¹' {x | a x ≠ diag s σ x}).Finite := h.finite.preimage inj.injOn
+    obtain ⟨hi, hhi⟩ := f.bddAbove
+    obtain ⟨lo, hlo⟩ := f.bddBelow
+    refine ⟨|hi| + |lo| + |σ u| + |u| + |s| + 2, fun m ↦ ?_⟩
+    have b₁ := abs_le.1 (le_refl |hi|)
+    have b₂ := abs_le.1 (le_refl |lo|)
+    have b₃ := abs_le.1 (le_refl |σ u|)
+    have b₄ := abs_le.1 (le_refl |u|)
+    have b₅ := abs_le.1 (le_refl |s|)
+    have n₁ := abs_nonneg hi
+    have n₂ := abs_nonneg lo
+    have n₃ := abs_nonneg (σ u)
+    have n₄ := abs_nonneg u
+    have n₅ := abs_nonneg s
+    have eq : m < lo ∨ hi < m → a (c u m) = diag s σ (c u m) := by
+      intro o
+      by_contra ne
+      have x : m ≤ hi := hhi ne
+      have y : lo ≤ m := hlo ne
+      omega
+    refine ⟨fun hm ↦ ?_, fun hm ↦ ?_⟩
+    · rw [eq (Or.inr (by omega))]
+      change flat (diagH s σ (c u m)) = _
+      unfold diagH
+      rw [tc, mc, if_pos (by omega)]
+    · rw [eq (Or.inl (by omega))]
+      change flat (diagH s σ (c u m)) = _
+      unfold diagH
+      rw [tc, mc, if_neg (by omega)]
+  obtain ⟨N, hN⟩ := far t
+  obtain ⟨N', hN'⟩ := far (t + 1)
+  obtain ⟨M, hM⟩ : ∃ M : ℤ, M = |N| + |N'| + 1 := ⟨_, rfl⟩
+  have big : (⋃ m ∈ Set.Icc (-M) M, ({Piece.cell (c t m), Piece.face (c t m) 0,
+      Piece.face (c (t + 1) m) 1} : Set (Piece 2))).Finite :=
+    (Set.finite_Icc _ _).biUnion fun m _ ↦ Set.toFinite _
+  refine big.subset fun p hp ↦ Set.mem_iUnion₂.2 ?_
   obtain ⟨hb, ht⟩ := hp
-  by_cases hd : p ∈ bad (diag s σ)
-  · rw [bad_diag h.path h.even] at hd
-    obtain ⟨u, rfl⟩ := hd
-    have e : ptime s (gam s σ u) = u := by
-      have w := wpt_eq h.path h.even u
-      unfold gam
-      split_ifs <;> simp only [ptime_zero, ptime_one, tm, Matrix.cons_val_zero,
-        Matrix.cons_val_one] <;> omega
-    rw [e] at ht
-    subst ht
-    exact Set.mem_insert _ _
-  refine Set.mem_insert_of_mem _ (Set.mem_iUnion₂.2 ?_)
+  have b₁ := abs_le.1 (le_refl |N|)
+  have b₂ := abs_le.1 (le_refl |N'|)
+  have n₁ := abs_nonneg N
+  have n₂ := abs_nonneg N'
   cases p with
   | cell x =>
-    refine ⟨x, fun e ↦ ?_, Set.mem_insert _ _⟩
-    refine hd ?_
-    change ¬ Regular (diag s σ x)
-    rw [← e]
-    exact hb
+    rw [ptime_cell] at ht
+    have ex := back x t ht
+    refine ⟨x 1, ?_, by rw [← ex]; exact Set.mem_insert _ _⟩
+    rw [Set.mem_Icc]
+    by_contra out
+    refine hb ?_
+    rw [ex]
+    rcases le_total 0 (x 1) with sg | sg
+    · exact ⟨0, (hN _).1 (by omega)⟩
+    · exact ⟨1, (hN _).2 (by omega)⟩
   | face x i =>
-    by_cases e : a x = diag s σ x
-    · have e' : a (x + dir i) ≠ diag s σ (x + dir i) := by
-        intro e'
-        refine hd ?_
-        change diag s σ x ≠ diag s σ (x + dir i)
-        rw [← e, ← e']
-        exact hb
-      refine ⟨x + dir i, e', ?_⟩
-      fin_cases i <;> simp
-    · refine ⟨x, e, ?_⟩
-      fin_cases i <;> simp
+    obtain rfl | rfl : i = 0 ∨ i = 1 := by omega
+    · rw [ptime_zero] at ht
+      have ex := back x t ht
+      refine ⟨x 1, ?_, by rw [← ex]; exact Set.mem_insert_of_mem _ (Set.mem_insert _ _)⟩
+      rw [Set.mem_Icc]
+      by_contra out
+      refine hb ?_
+      rw [ex, c0]
+      rcases le_total 0 (x 1) with sg | sg
+      · rw [(hN _).1 (by omega), (hN' _).1 (by omega)]
+      · rw [(hN _).2 (by omega), (hN' _).2 (by omega)]
+    · rw [ptime_one] at ht
+      have ex := back x (t + 1) (by omega)
+      refine ⟨x 1, ?_, by
+        rw [← ex]
+        exact Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)⟩
+      rw [Set.mem_Icc]
+      by_contra out
+      refine hb ?_
+      rw [ex, c1]
+      rcases le_total 0 (x 1) with sg | sg
+      · rw [(hN' _).1 (by omega), (hN _).1 (by omega)]
+      · rw [(hN' _).2 (by omega), (hN _).2 (by omega)]
 
 /-- **The excess at the time `t`.** -/
 noncomputable def texc (s : ℤ) (a : Cell 2 → Col) (t : ℤ) : ℤ :=

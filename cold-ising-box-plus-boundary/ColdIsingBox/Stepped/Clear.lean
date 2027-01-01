@@ -7,6 +7,7 @@ module
 public import Mathlib
 public import ColdIsingBox.Stepped.Drift
 public import ColdIsingBox.Ising.GroupsOfWalls
+public import ColdIsingBox.Stepped.Local
 
 /-!
 # Clear times, and the duration of a defect
@@ -86,7 +87,7 @@ theorem mem_winPieces (h : NearPath s σ a) {n : ℕ} {p : Piece 2} :
   constructor
   · rintro ⟨i, hi, hp⟩
     rw [mem_range] at hi
-    rw [mem_toFinset_tpieces] at hp
+    rw [mem_toFinset_tpieces h] at hp
     exact ⟨hp.1, by omega, by omega⟩
   · rintro ⟨hb, h0, h1⟩
     refine ⟨(ptime s p).toNat, mem_range.2 (by omega), (mem_toFinset_tpieces h _ _).2 ⟨hb, ?_⟩⟩
@@ -103,7 +104,7 @@ theorem sum_xexc_le_wexc (h : NearPath s σ a) (n : ℕ) :
     change Disjoint (finite_tpieces h (i : ℤ)).toFinset (finite_tpieces h (j : ℤ)).toFinset
     rw [disjoint_left]
     intro p hi hj
-    rw [mem_toFinset_tpieces] at hi hj
+    rw [mem_toFinset_tpieces h] at hi hj
     exact ne (by omega)
 
 /-- Outside the window there is no excess beyond the straight faces. -/
@@ -220,10 +221,9 @@ theorem exists_big (h : NearPath s σ a) {n : ℕ}
   refine ⟨B, mem, ?_⟩
   refine (sum_le_sum fun u hu ↦ reduce u ((mem u).1 hu)).trans ?_
   rw [← mul_sum, sum_comm]
-  have one : ∀ p ∈ winPieces h n, (∑ u ∈ B, if u ∈ near {p} then xexc a p else 0) ≤
-      9 * xexc a p := by
-    intro p hp
-    have nn := xexc_nonneg h ((mem_winPieces h).1 hp).1
+  refine (mul_le_mul_of_nonneg_left (sum_le_sum (g := fun p ↦ 9 * xexc a p) fun p hp ↦ ?_)
+    zero_le_two).trans ?_
+  · have nn := xexc_nonneg h ((mem_winPieces h).1 hp).1
     rw [← sum_filter, sum_const, nsmul_eq_mul]
     refine mul_le_mul_of_nonneg_right ?_ nn
     obtain ⟨x, hx⟩ : ∃ x : Cell 2, ∀ u ∈ near {p}, u ∈ Groups.cube x 1 := by
@@ -244,10 +244,9 @@ theorem exists_big (h : NearPath s σ a) {n : ℕ}
       rw [Groups.card_cube]
       norm_num
     exact_mod_cast c
-  have := sum_le_sum one
-  rw [← mul_sum] at this
-  have := sum_xexc_le_wexc h n
-  omega
+  · rw [← mul_sum]
+    have := sum_xexc_le_wexc h n
+    omega
 
 /-! ## The duration -/
 
@@ -279,8 +278,8 @@ theorem duration_le (h : NearPath s σ a) {n : ℕ}
     (n : ℤ) ≤ 1 + (38 * r + 200) * wexc s a 0 n + (2 * r + 1) * ∑ R ∈ D, (R.card : ℤ) := by
   obtain ⟨B, hB, hsum⟩ := exists_big h out hN
   have E0 := wexc_nonneg h 0 n
-  obtain ⟨T, hT⟩ : ∃ T : Finset ℤ, T = (range n).image (Nat.cast : ℕ → ℤ) |>.filter
-      fun t ↦ texc s a t ≠ 0 := ⟨_, rfl⟩
+  obtain ⟨T, hT⟩ : ∃ T : Finset ℤ, T = ((range n).image (Nat.cast : ℕ → ℤ)).filter
+      (fun t ↦ texc s a t ≠ 0) := ⟨_, rfl⟩
   -- every time inside is covered
   obtain ⟨cover, hcover⟩ : ∃ cover : Finset ℤ, cover =
       (T.biUnion fun t ↦ timesNear r t) ∪
