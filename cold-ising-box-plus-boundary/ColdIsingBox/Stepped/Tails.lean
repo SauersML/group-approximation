@@ -156,6 +156,8 @@ theorem tail (ta : Tail s a) (tb : Tail s b) : Tail s (glue s j a b) := by
   obtain ⟨B, hB⟩ := tb
   refine ⟨A + B + j.natAbs + 1, fun t ht ↦ ?_⟩
   push_cast at ht
+  have := abs_cases t
+  have := abs_cases j
   rcases lt_or_ge t j with c | c
   · rw [h.texc_lt c]
     exact hA t (by omega)
