@@ -42,7 +42,7 @@ theorem clear_union : Clear r N₀ s a (D₁ ∪ D₂) j ↔
 
 theorem tm_near_cube {u v : Cell 2} (h : v ∈ Groups.cube u 1) : |tm s v - tm s u| ≤ 2 := by
   rw [Groups.mem_cube] at h
-  have := abs_tm_sub_le s u v
+  have := abs_tm_sub_le (s := s) u v
   omega
 
 /-- **A linked set keeps to one side of a time which it stays away from.** -/

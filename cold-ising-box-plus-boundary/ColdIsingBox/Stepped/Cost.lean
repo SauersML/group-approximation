@@ -34,10 +34,11 @@ theorem sum_time_plates (h : NearPath s σ a) (T : Finset (Piece 2)) (t : ℤ)
   rw [texc_eq h, sub_add_cancel]
   symm
   refine sum_subset (fun p hp ↦ ?_) fun p hp np ↦ ?_
-  · rw [mem_toFinset_tpieces] at hp
+  · rw [mem_toFinset_tpieces h t p] at hp
     exact mem_filter.2 ⟨hT p hp.1 hp.2, hp.2⟩
   · rw [mem_filter] at hp
     have nb : p ∉ bad a := fun c ↦ np ((mem_toFinset_tpieces h t p).2 ⟨c, hp.2⟩)
+    unfold pexc
     rw [over_of_notMem nb, sub_self]
 
 /-- **The difference of the energies of two fields.** -/
