@@ -268,7 +268,9 @@ theorem Block.eq_step (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) {K : ℕ
     refine out (Groups.mem_cube.2 (Groups.gap_le_iff.2 fun i ↦ ?_))
     have a := abs_le.1 (show |x 0| ≤ K by omega)
     have b := abs_le.1 (show |x 1| ≤ K by omega)
-    have t : i = 0 ∨ i = 1 := by omega
+    have t : i = 0 ∨ i = 1 :=
+        (Fin.forall_fin_two (p := fun k : Fin 2 ↦ k = 0 ∨ k = 1)).2
+          ⟨Or.inl rfl, Or.inr rfl⟩ i
     simp only [Pi.zero_apply]
     rcases t with rfl | rfl <;> omega
   unfold Block.side at hK

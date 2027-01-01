@@ -199,7 +199,9 @@ theorem Block.env (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) (w : Cell 2)
     have b1 := Groups.natAbs_le_gap (0 : Cell 2) (x + w) 1
     simp only [Pi.zero_apply, Pi.add_apply] at b0 b1
     refine Groups.mem_cube.2 (Groups.gap_le_iff.2 fun i ↦ ?_)
-    have t : i = 0 ∨ i = 1 := by omega
+    have t : i = 0 ∨ i = 1 :=
+        (Fin.forall_fin_two (p := fun k : Fin 2 ↦ k = 0 ∨ k = 1)).2
+          ⟨Or.inl rfl, Or.inr rfl⟩ i
     simp only [Pi.zero_apply]
     rcases t with rfl | rfl <;> omega
   have config : IsConfig (stepG (-w 0) (B.c₁ - w 1) (B.c₂ - w 1)) (fun x ↦ B.b (x + w)) := by

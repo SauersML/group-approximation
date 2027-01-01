@@ -72,7 +72,9 @@ theorem tame_stepG (τ c₁ c₂ : ℤ) : Tame (stepG τ c₁ c₂) := by
     refine mem_coe.2 (mem_image.2 ⟨(x 0, x 1), ?_, ?_⟩)
     swap
     · funext i
-      have two : i = 0 ∨ i = 1 := by omega
+      have two : i = 0 ∨ i = 1 :=
+        (Fin.forall_fin_two (p := fun k : Fin 2 ↦ k = 0 ∨ k = 1)).2
+          ⟨Or.inl rfl, Or.inr rfl⟩ i
       rcases two with rfl | rfl <;> rfl
     have hx' : ¬((if x 0 ≤ τ then c₁ else c₂) ≤ x 1 ↔
         (if tm s x < 0 then c₁ else c₂) ≤ x 1) := fun q ↦ by
@@ -123,7 +125,9 @@ theorem escapes_stepG (h₁ : |c₁| ≤ K) (h₂ : |c₂| ≤ K) :
   have two : ¬(x 0).natAbs ≤ K ∨ ¬(x 1).natAbs ≤ K := by
     by_contra q
     refine out fun i ↦ ?_
-    have t : i = 0 ∨ i = 1 := by omega
+    have t : i = 0 ∨ i = 1 :=
+        (Fin.forall_fin_two (p := fun k : Fin 2 ↦ k = 0 ∨ k = 1)).2
+          ⟨Or.inl rfl, Or.inr rfl⟩ i
     rcases t with rfl | rfl <;> omega
   have outside : ∀ y : Cell 2, (¬(y 0).natAbs ≤ K ∨ ¬(y 1).natAbs ≤ K) →
       y ∉ Groups.cube (0 : Cell 2) K := by
