@@ -150,8 +150,8 @@ lemma exists_part {R : ℂ → ℂ → Prop} (hR : ∀ a b, R a b → R b a) {l 
   rcases hsplit with h | h
   · obtain ⟨c, d, e'⟩ := List.mem_iff_append.1 h
     have inf : u :: d ++ [w] <:+: l := ⟨c, b, by rw [e, e']; simp⟩
-    refine ⟨(u :: d ++ [w]).reverse, ?_, by simp, by simp, fun v hv =>
-      inf.subset (List.mem_reverse.1 hv), ?_⟩
+    refine ⟨(u :: d ++ [w]).reverse, ?_, by simp, by rw [List.getLast?_reverse]; rfl,
+      fun v hv => inf.subset (List.mem_reverse.1 hv), ?_⟩
     · rw [List.isChain_reverse]
       exact (hl.infix inf).imp fun x y h => hR x y h
     · rw [Rate.pathLength_reverse]
@@ -684,8 +684,8 @@ lemma dist_cellOf (r : ℝ) : dist ((r : ℝ) : ℂ) (xc (cellOf r)) ≤ 1 := by
   rw [dist_eq_norm]
   refine (Complex.norm_le_abs_re_add_abs_im _).trans ?_
   have e1 : (((r : ℝ) : ℂ) - xc (cellOf r)).re = r - ⌊r⌋ - 1 / 2 := by
-    simp [xc, cellOf]
-    ring
+    simp [xc, cellOf, Int.fract]
+    try ring
   have e2 : (((r : ℝ) : ℂ) - xc (cellOf r)).im = -(1 / 2) := by
     simp [xc, cellOf]
   rw [e1, e2]
@@ -1175,7 +1175,9 @@ theorem measurable_added {Ω : Type u} [MeasurableSpace Ω] {ω : Ω → Set ℂ
         obtain ⟨k, x, rfl, hx⟩ := tup a l hl
         exact hn ⟨k, x, hx, hl⟩
       · rintro h0 ⟨k, x, -, hc⟩
-        exact notMem_empty _ (h0 ▸ mem_image_of_mem pathLength hc)
+        have m : pathLength (List.ofFn x) ∈ L := mem_image_of_mem _ hc
+        rw [h0] at m
+        exact notMem_empty _ m
     change sInf L < r ↔ a ∈ R ∨ a ∈ N ∧ 0 < r
     rw [hRa, hNa]
     rcases L.eq_empty_or_nonempty with h0 | hne
@@ -1248,7 +1250,7 @@ theorem exists_added_bound : ∃ M : ℝ, 0 ≤ M ∧ ∀ (Ω : Type u) [Measura
   have hws : Summable w := summable_tail
   have w0 : ∀ k, 0 ≤ w k := fun k => by positivity
   refine ⟨B ^ 2 * (1 + A * ∑' k, w k), by
-    have := tsum_nonneg w0
+    have : 0 ≤ ∑' k, w k := tsum_nonneg w0
     positivity, fun Ω _ P _ ω hω E hE r hr => ?_⟩
   set Bad : ℕ → Set Ω := fun k => ⋃ n : ℕ,
     ({a | ¬ Reg (ω a) (j0 + k + n) (cellOf 0)} ∪ {a | ¬ Reg (ω a) (j0 + k + n) (cellOf r)})
