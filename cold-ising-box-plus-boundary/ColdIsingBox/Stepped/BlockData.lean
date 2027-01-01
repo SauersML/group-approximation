@@ -249,19 +249,12 @@ theorem right_piece (F : Frame B c₁ c₂ K R) {q : Piece 2} (hq : q ∈ bad B.
       rw [e]
       rfl
 
-/-- The cell at the time `t` in the row `y`. -/
-def tcell (s t y : ℤ) : Cell 2 := ![t + y + s, y]
-
-theorem tm_tcell (t y : ℤ) : tm s (tcell s t y) = t := by
-  simp only [tm, tcell, Matrix.cons_val_zero, Matrix.cons_val_one]
-  omega
-
 theorem eq_tcell (x : Cell 2) : x = tcell s (tm s x) (x 1) := by
   funext j
-  fin_cases j
-  · change x 0 = tm s x + x 1 + s
-    unfold tm
-    omega
-  · rfl
+  have two : j = 0 ∨ j = 1 := by omega
+  rcases two with rfl | rfl
+  · simp only [tcell, tm, Matrix.cons_val_zero]
+    ring
+  · simp [tcell]
 
 end ColdIsing.Stepped
