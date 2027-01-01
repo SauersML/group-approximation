@@ -126,7 +126,8 @@ theorem exists_good_cuts {j k y z : ℤ} {σ σ' : ℤ → ℤ} {q : Finset (Cel
       (1 - ∑ t ∈ Icc j (k - ℓ), Real.exp (∑ R ∈ S,
             q R * (Real.exp (τ * near_size r ℓ s t R) - 1) - τ * m)) * ∏ R ∈ S, (1 + q R) ≤
           ∑ D ∈ G, ∏ R ∈ D, q R ∧
-        ∀ D ∈ G, ∃ l, IsCut r N₀ s j k y z a D l ∧ ∀ p ∈ l, p.1.n ≤ ℓ := by
+        ∀ D ∈ G, (∀ t ∈ Icc j (k - ℓ), ∑ R ∈ D, near_size r ℓ s t R < m) ∧
+          ∃ l, IsCut r N₀ s j k y z a D l ∧ ∀ p ∈ l, p.1.n ≤ ℓ := by
   refine ⟨S.powerset.filter fun D ↦ ∀ t ∈ Icc j (k - ℓ),
     ∑ R ∈ D, near_size r ℓ s t R < m, filter_subset _ _,
     le_sum_forall_small (Icc j (k - ℓ)) (fun t ↦ near_size r ℓ s t) (fun _ ↦ m) hq
@@ -135,7 +136,7 @@ theorem exists_good_cuts {j k y z : ℤ} {σ σ' : ℤ → ℤ} {q : Finset (Cel
   rw [mem_powerset] at sub
   obtain ⟨l, cut⟩ := exists_cut room load big hk (k - j).toNat j y σ D hj (by omega)
     fun R hR ↦ hS R (sub hR)
-  refine ⟨l, cut, cut.short ℓ fun t t1 t2 ↦ ?_⟩
+  refine ⟨good, l, cut, cut.short ℓ fun t t1 t2 ↦ ?_⟩
   have mem : t ∈ Icc j (k - ℓ) := Finset.mem_Icc.2 ⟨t1, by omega⟩
   obtain ⟨C, inC, clC, many⟩ := typical t mem
   refine exists_clear_of_sparse C inC clC (lt_of_lt_of_le ?_ many)
