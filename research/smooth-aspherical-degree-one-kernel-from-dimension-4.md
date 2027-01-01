@@ -36,9 +36,11 @@ For all closed manifolds it is Hopf's question, Problem 5.26 of Kirby's list. Fo
 
 **Proof:** `smooth-aspherical-degree-one-kernel-from-dimension-4-proof`.
 
+**A second, different proof:** the paper `papers/aspherical/aspherical.tex`. It proves the same smooth theorem for `m >= 4`, but its group `A` is a group of Baumslag, not a knot group, its complex is made of squares in `Z^4`, and it stays smooth all the way. The steps above and the proof page describe the knot version. The smooth geometry of Sections 4 to 7 of the paper has not had a full independent read yet.
+
 ## What it rests on
 
-- *Theorems that are used and not proved:* completion of simplicial fans (Ewald; Ewald and Ishida; F. Rohrer, [arXiv:1107.2483](https://arxiv.org/abs/1107.2483)); the Poincare conjecture in dimension 3; Hamilton's theorem (1976) on homeomorphisms of 3-manifolds; smooth structures on PL 4-manifolds; triangulation of semialgebraic sets; standard facts on knots. The list is on the proof page.
+- *Theorems that are used and not proved:* completion of simplicial fans (Ewald; Ewald and Ishida; F. Rohrer, [arXiv:1107.2483](https://arxiv.org/abs/1107.2483)); the Poincare conjecture in dimension 3; approximation of homeomorphisms of 3-manifolds by PL ones (Moise, Bing); smooth structures on PL 4-manifolds; triangulation of semialgebraic sets; standard facts on knots. The list is on the proof page.
 - *Ideas of others that carry the proof:* J. H. C. Whitehead (doubles of knots); M. Bestvina and N. Brady (kernels of maps from right-angled Artin groups to `Z`); I. Leary ([arXiv:1512.06609](https://arxiv.org/abs/1512.06609): nested acyclic normal subgroups, indexed by the sets of integers, in groups with a finite classifying space and in groups of closed aspherical manifolds, Theorems 16.5 and 18.1, and the shift for the groups of the first kind); M. Davis (the reflection trick); I. Agol, who suggested in 2010, in an answer to Ivanov's question, to use this trick on a 4-manifold with boundary.
 
 **Who has read it, and what was searched:** see the end of the proof page and the review.
