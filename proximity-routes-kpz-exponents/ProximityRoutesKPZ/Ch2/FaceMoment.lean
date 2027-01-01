@@ -18,7 +18,7 @@ is stretched exponentially small.
 set_option autoImplicit false
 
 open MeasureTheory Set Metric Filter Real
-open ProximityRoutesKPZ.Cells
+open ProximityRoutesKPZ.Cells ProximityRoutesKPZ.Cut
 open scoped ENNReal Topology
 
 namespace ProximityRoutesKPZ

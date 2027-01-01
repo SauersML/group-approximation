@@ -25,7 +25,7 @@ fixed `H` a walk of cost within one of `F` leaves the band `|x₂| ≤ H W` only
 set_option autoImplicit false
 
 open MeasureTheory Set Metric Filter Real
-open ProximityRoutesKPZ.Cells
+open ProximityRoutesKPZ.Cells ProximityRoutesKPZ.Cut
 open scoped ENNReal Topology
 
 namespace ProximityRoutesKPZ
