@@ -1894,5 +1894,164 @@ theorem lengthOrder_added {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
     have z : 0 ≤ (C + M) * t := mul_nonneg (by linarith) (by linarith)
     linarith
 
+/-! ### The wandering with the two points added -/
+
+/-- All scales from some index on are regular around `0` and around `r`, except with small
+probability, uniformly in `r`. -/
+lemma exists_regular_tail : ∃ j0 : ℕ, ∀ ε > (0 : ℝ), ∃ K : ℕ, ∀ (Ω : Type u)
+    [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (ω : Ω → Set ℂ),
+    IsPoissonProcess P ω → ∀ r : ℝ,
+    P {a | ¬ ∀ i, j0 + K ≤ i → Reg (ω a) i (cellOf 0) ∧ Reg (ω a) i (cellOf r)}
+      ≤ ENNReal.ofReal ε := by
+  obtain ⟨C, hC, j0, hreg⟩ := exists_reg_bound.{u}
+  have S0 : Summable fun n : ℕ => Real.exp (-((n : ℝ) / 4)) := by
+    have : (fun n : ℕ => Real.exp (-((n : ℝ) / 4))) = fun n : ℕ => Real.exp (-(1 / 4)) ^ n := by
+      funext n
+      rw [← Real.exp_nat_mul]
+      congr 1
+      ring
+    rw [this]
+    exact summable_geometric_of_lt_one (Real.exp_pos _).le (Real.exp_lt_one_iff.2 (by norm_num))
+  set Z : ℝ := ∑' n : ℕ, Real.exp (-((n : ℝ) / 4)) with hZ
+  have Z0 : 0 ≤ Z := tsum_nonneg fun _ => (Real.exp_pos _).le
+  set A : ℝ := 2 * C * Z with hA
+  set q : ℝ := (2 : ℝ) ^ (1 / 5 : ℝ) with hq
+  have q1 : 1 < q := Real.one_lt_rpow one_lt_two (by norm_num)
+  refine ⟨j0, fun ε hε => ?_⟩
+  have lim : Tendsto (fun k : ℕ => A * Real.exp (-(4 * q ^ k))) atTop (𝓝 0) := by
+    have h1 : Tendsto (fun k : ℕ => (-4 : ℝ) * q ^ k) atTop atBot :=
+      Tendsto.const_mul_atTop_of_neg (by norm_num) (tendsto_pow_atTop_atTop_of_one_lt q1)
+    have h2 := (Real.tendsto_exp_atBot.comp h1).const_mul A
+    rw [mul_zero] at h2
+    refine h2.congr fun k => ?_
+    simp only [Function.comp_apply, neg_mul]
+  obtain ⟨K, hK⟩ := (lim.eventually_le_const hε).exists
+  refine ⟨K, fun Ω _ P _ ω hω r => ?_⟩
+  have scq : 4 * q ^ K ≤ sc (j0 + K) ^ 2 / 4 := by
+    have e : sc (j0 + K) ^ 2 / 4 = 4 * q ^ (j0 + K) := by
+      have : ((2 : ℝ) ^ (((j0 + K : ℕ) : ℝ) / 10)) ^ 2 = q ^ (j0 + K) := by
+        rw [← Real.rpow_mul_natCast zero_le_two, hq, ← Real.rpow_mul_natCast zero_le_two]
+        congr 1
+        push_cast
+        ring
+      unfold sc
+      rw [mul_pow, this]
+      ring
+    rw [e]
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ q1.le (by omega)) (by norm_num)
+  have one : ∀ n : ℕ, P ({a | ¬ Reg (ω a) (j0 + K + n) (cellOf 0)}
+        ∪ {a | ¬ Reg (ω a) (j0 + K + n) (cellOf r)})
+      ≤ ENNReal.ofReal (2 * C * Real.exp (-(4 * q ^ K)) * Real.exp (-((n : ℝ) / 4))) := by
+    intro n
+    have b : C * Real.exp (-(sc (j0 + K + n) ^ 2 / 4))
+        ≤ C * Real.exp (-(4 * q ^ K)) * Real.exp (-((n : ℝ) / 4)) := by
+      rw [mul_assoc, ← Real.exp_add]
+      refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hC.le
+      have := sc_sq_add (j0 + K) n
+      linarith
+    have b0 : 0 ≤ C * Real.exp (-(4 * q ^ K)) * Real.exp (-((n : ℝ) / 4)) := by positivity
+    refine (measure_union_le _ _).trans ?_
+    refine (add_le_add
+      ((hreg _ (by omega) Ω P ω hω _).trans (ENNReal.ofReal_le_ofReal b))
+      ((hreg _ (by omega) Ω P ω hω _).trans (ENNReal.ofReal_le_ofReal b))).trans ?_
+    rw [← ENNReal.ofReal_add b0 b0]
+    exact ENNReal.ofReal_le_ofReal (le_of_eq (by ring))
+  have sub : {a | ¬ ∀ i, j0 + K ≤ i → Reg (ω a) i (cellOf 0) ∧ Reg (ω a) i (cellOf r)}
+      ⊆ ⋃ n : ℕ, ({a | ¬ Reg (ω a) (j0 + K + n) (cellOf 0)}
+        ∪ {a | ¬ Reg (ω a) (j0 + K + n) (cellOf r)}) := by
+    intro a ha
+    by_contra h
+    refine ha fun i hi => ?_
+    obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le hi
+    simp only [mem_iUnion, mem_union, mem_setOf_eq, not_exists, not_or, not_not] at h
+    exact h n
+  refine (measure_mono sub).trans ((measure_iUnion_le _).trans
+    ((ENNReal.tsum_le_tsum one).trans ?_))
+  rw [← ENNReal.ofReal_tsum_of_nonneg (fun n => by positivity) (S0.mul_left _),
+    tsum_mul_left, ← hZ]
+  refine ENNReal.ofReal_le_ofReal (le_trans (le_of_eq ?_) hK)
+  rw [hA]
+  ring
+
+/-- The wandering of all almost shortest routes between the points nearest to `0` and `r`:
+with high probability a route which is longer than a shortest one by at most a constant strays
+neither much less nor much more than `r ^ (2/3)`. -/
+def WanderingNear {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
+    (E : Set ℂ → ℂ → ℂ → Prop) (ω : Ω → Set ℂ) : Prop :=
+  ∀ ε > (0 : ℝ), ∀ L : ℝ, 0 ≤ L → ∃ c C r₀ : ℝ, 0 < c ∧ 0 < C ∧ ∀ r ≥ r₀,
+    P {a | ∃ l, Connects E (ω a) (nearest (ω a) 0) (nearest (ω a) (r : ℂ)) l ∧
+        pathLength l ≤ routeDist E (ω a) (nearest (ω a) 0) (nearest (ω a) (r : ℂ)) + L ∧
+        ¬ (c * r ^ (2 / 3 : ℝ) ≤ wandering l ∧ wandering l ≤ C * r ^ (2 / 3 : ℝ))}
+      ≤ ENNReal.ofReal ε
+
+theorem wanderingOrder_nearest {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
+    {ω : Ω → Set ℂ} {E : Set ℂ → ℂ → ℂ → Prop} (h : WanderingNear P E ω) :
+    WanderingOrder P E (fun _ a => ω a) (fun _ a => nearest (ω a) 0)
+      (fun r a => nearest (ω a) (r : ℂ)) := by
+  intro ε hε
+  obtain ⟨c, C, r₀, hc, hC, h⟩ := h ε hε 0 le_rfl
+  refine ⟨c, C, r₀, hc, hC, fun r hr => (measure_mono ?_).trans (h r hr)⟩
+  rintro a ⟨l, h1, h2, h3⟩
+  exact ⟨l, h1, by rw [add_zero]; exact h2.le, h3⟩
+
+/-- **The wandering of almost shortest routes between the nearest points gives the wandering of
+shortest routes between the two added points.** -/
+theorem wanderingOrder_added {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] {ω : Ω → Set ℂ} (hω : IsPoissonProcess P ω)
+    {E : Set ℂ → ℂ → ℂ → Prop} (hE : IsNetworkRule E) (h : WanderingNear P E ω) :
+    WanderingOrder P E (fun r a => ω a ∪ {0, (r : ℂ)}) (fun _ _ => {0})
+      (fun r _ => {(r : ℂ)}) := by
+  intro ε hε
+  obtain ⟨j0, htail⟩ := exists_regular_tail.{u}
+  obtain ⟨K, hK⟩ := htail (ε / 2) (by linarith)
+  set J : ℕ := j0 + K with hJ
+  set L : ℝ := 60 * sa (J + 6) ^ 4 with hL
+  have L0 : 0 ≤ L := by
+    have := one_le_sa (J + 6)
+    positivity
+  obtain ⟨c, C, r₀, hc, hC, h⟩ := h (ε / 2) (by linarith) L L0
+  have big : ∀ᶠ r : ℝ in atTop, 4 * L / c ≤ r ^ (2 / 3 : ℝ) :=
+    (tendsto_rpow_atTop (by norm_num)).eventually_ge_atTop _
+  obtain ⟨r₁, hr₁⟩ := eventually_atTop.1 big
+  refine ⟨c / 2, C + c, max (max r₀ r₁) (max (8 * sa J) 1), by positivity, by positivity,
+    fun r hr => ?_⟩
+  have hr0 : r₀ ≤ r := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hr
+  have hr1 : r₁ ≤ r := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hr
+  have hr8 : 8 * sa J ≤ r := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hr
+  have r1 : 1 ≤ r := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hr
+  have r0 : (0 : ℝ) < r := by linarith
+  set t : ℝ := r ^ (2 / 3 : ℝ) with ht
+  have t0 : 0 < t := Real.rpow_pos_of_pos r0 _
+  have Lt : 4 * L ≤ c * t := by
+    have := hr₁ r hr1
+    rw [div_le_iff₀ hc] at this
+    linarith
+  set Irr : Set Ω :=
+    {a | ¬ ∀ i, J ≤ i → Reg (ω a) i (cellOf 0) ∧ Reg (ω a) i (cellOf r)} with hIrr
+  set Far : Set Ω :=
+    {a | ∃ l, Connects E (ω a) (nearest (ω a) 0) (nearest (ω a) (r : ℂ)) l ∧
+      pathLength l ≤ routeDist E (ω a) (nearest (ω a) 0) (nearest (ω a) (r : ℂ)) + L ∧
+      ¬ (c * t ≤ wandering l ∧ wandering l ≤ C * t)} with hFar
+  have main : P (Irr ∪ Far) ≤ ENNReal.ofReal ε := by
+    refine (measure_union_le _ _).trans ((add_le_add (hK Ω P ω hω r) (h r hr0)).trans ?_)
+    rw [← ENNReal.ofReal_add (by linarith) (by linarith), add_halves]
+  refine le_trans (measure_mono_ae ?_) main
+  filter_upwards [hω.ae_generalPosition, hω.ae_exists_shortest hE] with a hgp hex
+  rintro ⟨g, gc, ge, bad⟩
+  by_cases hI : a ∈ Irr
+  · exact Or.inl hI
+  refine Or.inr ?_
+  have hreg : ∀ i, J ≤ i → Reg (ω a) i (cellOf 0) ∧ Reg (ω a) i (cellOf r) := not_not.1 hI
+  obtain ⟨l, l1, l2, l3⟩ := wander_change hE (hω.locallyFinite a) hgp hex r0.le hreg hr8 gc ge
+  rw [← hL] at l2 l3
+  refine ⟨l, l1, l2, fun hl => bad ?_⟩
+  obtain ⟨w1, w2⟩ := abs_le.1 l3
+  have p : 0 < c * t := mul_pos hc t0
+  have e1 : c / 2 * t = c * t / 2 := by ring
+  have e2 : (C + c) * t = C * t + c * t := by ring
+  constructor
+  · linarith [hl.1]
+  · linarith [hl.2]
+
 end Added
 end ProximityRoutesKPZ
