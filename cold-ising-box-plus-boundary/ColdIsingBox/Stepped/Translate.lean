@@ -78,6 +78,7 @@ theorem nearPath_tr (h : NearPath s σ a) :
     rw [tm_sub, sm_sub]
     congr 1
     refine if_congr ?_ rfl rfl
+    dsimp only
     omega
 
 theorem plates_tr (p : Piece 2) : platesOver ((tr w).map a) (shiftPiece w p) = platesOver a p := by

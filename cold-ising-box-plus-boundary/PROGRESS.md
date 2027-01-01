@@ -317,3 +317,6 @@ straight field).
 * `Stepped/Cost.lean`: `sum_plates_sub` (energy difference = sum of `texc` differences).
 Still open for L12: extracting the list of blocks of a class field from its clear times, and the
 decorations (which block each `R` belongs to).  Then L10, L11, L13, L14, L16, L17, S1-S5.
+Added after that: `Stepped/Extract.lean` (`exists_block`: the block between two clear times of a
+field, the other direction of `attach`) and `Stepped/Split.lean` (decorations split at clear
+times: `side_of_linked`, `before`, `after`).
