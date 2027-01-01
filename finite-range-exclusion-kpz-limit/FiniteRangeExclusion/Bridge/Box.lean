@@ -78,33 +78,12 @@ theorem measurePreserving_pick (hc : Function.Injective c) :
     Measurable.of_eval fun _ => Measurable.of_eval fun _ => measurable_pi_apply _
   have e : pick c = (fun w : Fin (n + 1) × ℕ → ℝ × unitInterval => fun k m => w (k, m)) ∘
       fun ω q => ω (f q) := rfl
-  rw [e, ← Measure.map_map hm2 hm1, h1]
-  unfold waitLaw
-  symm
-  refine Measure.pi_eq fun s hs => ?_
-  rw [Measure.map_apply hm2 (MeasurableSet.univ_pi hs)]
-  -- independence of the blocks
-  have key : ∀ k : Fin (n + 1), ∀ w : Fin (n + 1) × ℕ → ℝ × unitInterval,
-      (fun m => w (k, m)) = w ∘ fun m => (k, m) := fun _ _ => rfl
-  have hind : iIndepFun (fun (k : Fin (n + 1)) (w : Fin (n + 1) × ℕ → ℝ × unitInterval) =>
-      fun m => w (k, m)) (Measure.infinitePi fun _ : Fin (n + 1) × ℕ => oneLaw) := by
-    have h0 : iIndepFun (fun (q : Fin (n + 1) × ℕ) (w : Fin (n + 1) × ℕ → ℝ × unitInterval) =>
-        w q) (Measure.infinitePi fun _ : Fin (n + 1) × ℕ => oneLaw) :=
-      iIndepFun_infinitePi (P := fun _ : Fin (n + 1) × ℕ => oneLaw)
-        (X := fun _ x => x) fun _ => measurable_id
-    exact iIndepFun.curry (fun q => measurable_pi_apply q) h0
-  have e2 : (fun w : Fin (n + 1) × ℕ → ℝ × unitInterval => fun k m => w (k, m)) ⁻¹'
-      Set.univ.pi s = ⋂ k ∈ (Finset.univ : Finset (Fin (n + 1))),
-        (fun w : Fin (n + 1) × ℕ → ℝ × unitInterval => fun m => w (k, m)) ⁻¹' s k := by
-    ext w; simp [Set.mem_pi]
-  rw [e2, hind.measure_inter_preimage_eq_mul Finset.univ fun k _ => hs k]
-  refine Finset.prod_congr rfl fun k _ => ?_
-  have hmk : Measurable fun w : Fin (n + 1) × ℕ → ℝ × unitInterval => fun m => w (k, m) :=
-    Measurable.of_eval fun _ => measurable_pi_apply _
-  have hk : (Measure.infinitePi fun _ : Fin (n + 1) × ℕ => oneLaw).map
-      (fun w m => w (k, m)) = clockSeq :=
-    map_infinitePi_of_injective oneLaw fun m m' h => (Prod.mk.inj h).2
-  rw [← Measure.map_apply hmk (hs k), hk]
+  have h2 : (Measure.infinitePi fun _ : Fin (n + 1) × ℕ => oneLaw).map
+      (fun w k m => w (k, m)) =
+      Measure.infinitePi fun _ : Fin (n + 1) => Measure.infinitePi fun _ : ℕ => oneLaw :=
+    Measure.infinitePi_map_curry (fun (_ : Fin (n + 1)) (_ : ℕ) => oneLaw)
+  rw [e, ← Measure.map_map hm2 hm1, h1, h2, Measure.infinitePi_eq_pi]
+  rfl
 
 /-! ## The rings of a box -/
 

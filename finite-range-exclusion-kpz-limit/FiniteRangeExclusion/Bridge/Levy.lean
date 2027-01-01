@@ -150,7 +150,7 @@ theorem charFun_map_toLp [DecidableEq ι] {Ω : Type*} [MeasurableSpace Ω] (μ 
       · exact Real.continuous_cos.measurable.comp mi
       · exact Real.continuous_sin.measurable.comp mi
     refine Integrable.of_bound m.aestronglyMeasurable 1 (ae_of_all _ fun ω => ?_)
-    rw [Real.norm_eq_abs, abs_prod]
+    rw [Real.norm_eq_abs, Finset.abs_prod]
     refine prod_le_one₀ (fun i _ => abs_nonneg _) fun i _ => ?_
     split
     · exact Real.abs_cos_le_one _
