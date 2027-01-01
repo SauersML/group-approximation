@@ -39,6 +39,8 @@ lemma common_start {s t u z : ℂ} (h : cross s t u ≠ 0) (h1 : z ∈ segment �
   rw [segment_eq_image'] at h1 h2
   obtain ⟨c, -, e1⟩ := h1
   obtain ⟨d, -, e2⟩ := h2
+  replace e1 : s + c • (t - s) = z := e1
+  replace e2 : s + d • (u - s) = z := e2
   have e : c • (t - s) = d • (u - s) := add_left_cancel (e1.trans e2.symm)
   have er := congrArg Complex.re e
   have ei := congrArg Complex.im e
@@ -184,7 +186,8 @@ lemma lift_walk (hV : GeneralPosition V) (hE : IsNetworkRule E) :
         by_cases hpv : p = v'
         · refine Or.inr ⟨a, b, c, d, v', w, r, ha, hb, e1, x1, hc, hd, e3, y3, hpv ▸ h1, hw,
             hr, ?_⟩
-          rw [← hpv] at hlen ⊢
+          rw [← hpv, dist_self] at hlen
+          rw [← hpv]
           linarith
         have epv : E V p v' := by
           rcases h2 with rfl | rfl <;> rcases hv' with rfl | rfl
