@@ -723,10 +723,12 @@ theorem exists_path_of_mono {h : Cell 2 → ℤ} (h01 : ∀ x, h x = 0 ∨ h x =
       · exact e
       · omega
     omega
-  refine ⟨fun t ↦ t + s + 2 * μ t, fun t ↦ ?_, by omega, fun x ↦ ?_⟩
+  refine ⟨fun t ↦ t + s + 2 * μ t, fun t ↦ ?_, ?_, fun x ↦ ?_⟩
   · change t + 1 + s + 2 * μ (t + 1) = t + s + 2 * μ t + 1 ∨
       t + 1 + s + 2 * μ (t + 1) = t + s + 2 * μ t - 1
     have := step t
+    omega
+  · change (0 + s + 2 * μ 0 + s) % 2 = 0
     omega
   · have ex : c (tm s x) (x 1) = x := by
       rw [hc]
