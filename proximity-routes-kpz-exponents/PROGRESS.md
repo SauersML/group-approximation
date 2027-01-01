@@ -203,16 +203,28 @@ Tips: `π` is `Real.pi` under `open Real`. Keep large `set` numbers (`m + 600`) 
   (`exists_face_moment`), `Flat.lean` `exists_flat`: **Lemma 6.2** (fourth moment, often below at
   records, walks within one of the cheapest stay in `|x2| <= H W` up to `C exp(-c H^2) + o(1)`).
 
-### Chapter 3, first pieces (`Ch3/`; check CI)
+### Chapter 3, pieces (`Ch3/`)
+
+§§5-6 of chapter 2 and the first three files here are green with the axiom check of the whole
+package (CI run 53202917655, commit 6e04bb3a08).
 
 * `NoThree.lean` `no_three`: the planar fact of Lemma 1.1 (three disjoint ways between two places
-  do not exist), by turnings at one end; no `K_(3,3)`. Compiled.
+  do not exist), by turnings at one end; no `K_(3,3)`.
 * `Bands.lean`: costs computed after redrawing the points outside a horizontal band; for disjoint
-  bands they are uncorrelated. Compiled.
+  bands they are uncorrelated.
 * `UpperExact.lean` `upper_of_variance`: Theorem 5.1 (`q(n) <= C n^(1/3)`) from the bound
-  `E (F(0) - F(b))^2 <= C (b + 1)` (Corollary 4.2, still open).
-* Open in chapter 3: §1 (Lemma 1.1 on routes), §2 (the change), §3 (scales), Proposition 4.1,
-  Corollary 4.2, Corollary 5.2.
+  `E (F(0) - F(b))^2 <= C (b + 1)` (Corollary 4.2).
+* `FromContacts.lean` `variance_of_contacts`: Corollary 4.2 from the bound
+  `contactInt <= C (sa L)^k` (Proposition 4.1, still open), by Proposition 8.1 of chapter 1.
+* `Near.lean`: (1.1) `cheap_near`, (1.2) `contact_low`, `contact_delays`.
+* `Trace.lean`: a walk can be cut at any point it passes through (`walk_through`); prefixes, tails,
+  `meet_close`.
+* `Apart.lean`: metric part of Lemma 1.1: prefixes of different types are disjoint (`types_apart`),
+  and a route of one contact near another forces the places together (`prefix_disc`, `tail_disc`).
+* `Separate.lean` `no_three_discs`: planar part of Lemma 1.1: no three disjoint walks between the
+  circles around two places, each with its own way to infinity.
+* Open in chapter 3: Lemma 1.1 assembled (build the walks from the routes of two contacts), §2 (the
+  change), §3 (scales), Proposition 4.1, Corollary 5.2.
 
 ### Next
 
