@@ -149,10 +149,10 @@ theorem initial_seed_event (m : Model) (r a : ℕ) (ha : a ≤ 4*r) (d : Directi
 theorem initial_promise {m : Model} (sc : ScaleData m) (d : Direction) :
     1-sc.δ < (ProductCylinder.law ((initial m sc.r).history.parameter sc.q)).real
       (((rootPacket sc.r).child (outward d)).event m) := by
-  let E := m.SeedReaches (center sc.r (outward d)) sc.seed (10*sc.r)
+  let E := m.SeedReaches (center sc.r (outward d)) (4*sc.r) (10*sc.r)
     (QuarterFace (center sc.r (outward d)) (10*sc.r) (facingFace d))
-  have ha : sc.seed ≤ 4*sc.r := by have := sc.seed_R; have := sc.large_r; omega
-  have hdet := m.seedReaches_determined (center sc.r (outward d)) sc.seed (10*sc.r)
+  have ha : 4*sc.r ≤ 4*sc.r := le_rfl
+  have hdet := m.seedReaches_determined (center sc.r (outward d)) (4*sc.r) (10*sc.r)
     (by omega) (QuarterFace (center sc.r (outward d)) (10*sc.r) (facingFace d))
   have heq : (ProductCylinder.law ((initial m sc.r).history.parameter sc.q)).real E =
       (ProductCylinder.law (fun _ : m.Bit => sc.q)).real E :=
@@ -162,10 +162,10 @@ theorem initial_promise {m : Model} (sc : ScaleData m) (d : Direction) :
         (((rootPacket sc.r).child (outward d)).event m) := by
     apply finite_measureReal_mono_ae
     filter_upwards [ae_fixed_pattern (fun _ : m.Bit => sc.q) (rootBits m sc.r) (fun _ => true)] with ω hω
-    exact fun hE => initial_seed_event m sc.r sc.seed ha d hω hE
-  have hh := sc.faces (10*sc.r) (by simp) (center sc.r (outward d)) (facingFace d)
+    exact fun hE => initial_seed_event m sc.r (4*sc.r) ha d hω hE
+  have hh := sc.root (center sc.r (outward d)) (facingFace d)
   rw [heq] at hle
-  exact (sub_lt_sub_left sc.γδ 1).trans (hh.trans_le hle)
+  exact hh.trans_le hle
 
 @[simp] theorem mem_initial_queue (m : Model) (r : ℕ) (t : Packet r) :
     t ∈ (initial m r).queue ↔ ∃ d : Direction, (rootPacket r).child (outward d) = t := by

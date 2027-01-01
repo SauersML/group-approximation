@@ -6,7 +6,7 @@ system and Mathlib 4.37.0.
 -/
 module
 
-public import PercolationDecay.Z3.Extension
+public import PercolationDecay.Z3.ConditionalQuality
 
 @[expose] public section
 
@@ -46,31 +46,18 @@ theorem contour_budget :
   norm_num
 
 theorem error_budgets {f : ℝ} (hf0 : 0 < f) (hf1 : f < 1) :
-    ∃ δ η τ γ : ℝ,
-      δ ∈ Set.Ioo 0 1 ∧ η ∈ Set.Ioo 0 1 ∧ τ ∈ Set.Ioo 0 1 ∧ γ ∈ Set.Ioo 0 1 ∧
-      δ+52*η/δ < f ∧ τ < η/4 ∧ γ < δ ∧ 2*γ/τ < η/4 := by
+    ∃ δ η : ℝ, δ ∈ Set.Ioo 0 1 ∧ η ∈ Set.Ioo 0 1 ∧ δ+52*η/δ < f := by
   let δ := f/2
   let η := δ*f/208
-  let τ := η/8
-  let γ := min (δ/2) (τ*η/16)
   have hd0 : 0 < δ := by dsimp [δ]; positivity
   have hd1 : δ < 1 := by dsimp [δ]; linarith
   have he0 : 0 < η := by dsimp [η]; positivity
   have he1 : η < 1 := by dsimp [η]; nlinarith
-  have ht0 : 0 < τ := by dsimp [τ]; positivity
-  have ht1 : τ < 1 := by dsimp [τ]; linarith
-  have hg0 : 0 < γ := lt_min (by positivity) (by positivity)
-  have hgd : γ ≤ δ/2 := min_le_left _ _
-  have hge : γ ≤ τ*η/16 := min_le_right _ _
-  refine ⟨δ,η,τ,γ,⟨hd0,hd1⟩,⟨he0,he1⟩,⟨ht0,ht1⟩,⟨hg0,by linarith⟩,?_,?_,?_,?_⟩
-  · have heq : 52*η/δ = f/4 := by dsimp [η]; field_simp; ring
-    rw [heq]
-    dsimp [δ]
-    linarith
-  · dsimp [τ]; linarith
-  · linarith
-  · apply (div_lt_iff₀ ht0).mpr
-    nlinarith
+  refine ⟨δ,η,⟨hd0,hd1⟩,⟨he0,he1⟩,?_⟩
+  have heq : 52*η/δ = f/4 := by dsimp [η]; field_simp; ring
+  rw [heq]
+  dsimp [δ]
+  linarith
 
 end CriticalScales
 
@@ -101,120 +88,50 @@ theorem law_coe_eq_product (m : Model) (q : Set.Icc (0 : ℝ) 1) :
   have h : parameter (q : ℝ) = q := Subtype.ext (parameter_coe q.property)
   rw [h]
 
-theorem exists_seed (m : Model) {p ε : ℝ} (hp : 0 < m.law p (m.InfiniteAt 0)) (hε : 0 < ε) :
-    ∃ r : ℕ, 0 < r ∧ (m.law p).real (m.SeedInfinite 0 r)ᶜ < ε^24 := by
-  cases m
-  · exact exists_bondSeed hp hε
-  · exact exists_siteSeed hp hε
-
-theorem lower_quarterFaces (m : Model) {p γ : ℝ} (hp : 0 < p) (hγ : 0 < γ)
-    {r : ℕ} (hseed : (m.law p).real (m.SeedInfinite 0 r)ᶜ < (γ/2)^24)
-    (s : Finset ℕ) (hs : ∀ n ∈ s, r ≤ n) :
-    ∃ q ∈ Set.Ioo (p/2) p, ∀ n ∈ s, ∀ c f,
-      1-γ < (m.law q).real (m.SeedReaches c r n (QuarterFace c n f)) := by
-  cases m
-  · simpa only [law,seedReaches_bond] using bond_lower_quarterFaces hp hγ hseed s hs
-  · exact site_lower_quarterFaces hp hγ hseed s hs
 end Model
 
+namespace Model
+def Internal : (m : Model) → Set Vertex → m.Bit → Prop
+  | .bond,D,e => e.1 ∈ D ∧ step e.1 e.2 ∈ D
+  | .site,D,x => x ∈ D
+
+def UniformOn (m : Model) (p : m.Bit → Set.Icc (0:ℝ) 1)
+    (q : Set.Icc (0:ℝ) 1) (D : Set Vertex) : Prop := ∀ e, m.Internal D e → p e = q
+
+end Model
+
+namespace LatticeGraph
+variable (G : LatticeGraph)
+def ContainsSet (D : Set Vertex) : Prop :=
+  (∀ x ∈ D, x ∈ G.vertices) ∧ ∀ e : Bond, e.1 ∈ D → step e.1 e.2 ∈ D → e ∈ G.edges
+
+end LatticeGraph
+
+/-- The two estimates at one fixed scale that the block exploration uses. -/
 structure ScaleData (model : Model) where
   p : ℝ
-  p_pos : 0 < p
-  p_lt_one : p < 1
   q : Set.Icc (0 : ℝ) 1
-  q_half : p/2 < (q : ℝ)
+  q_pos : 0 < (q : ℝ)
   q_lt : (q : ℝ) < p
   δ : ℝ
   η : ℝ
-  τ : ℝ
-  γ : ℝ
   δ_range : δ ∈ Set.Ioo 0 1
   η_range : η ∈ Set.Ioo 0 1
-  τ_range : τ ∈ Set.Ioo 0 1
-  γ_range : γ ∈ Set.Ioo 0 1
   failure_budget : δ+52*η/δ < CriticalScales.contourError
-  relay_budget : τ < η/4
-  γδ : γ < δ
-  trial_budget : 2*γ/τ < η/4
-  seed : ℕ
-  K : ℕ
   R : ℕ
   r : ℕ
-  seed_pos : 0 < seed
-  K_pos : 0 < K
-  seed_R : seed < R
+  R_pos : 0 < R
   large_r : 100*(R+1) < r
-  K_budget : 4/((K:ℝ)*(p/2)^(Box.seedCard model seed+1)) < η/4
-  R_budget : 1/((1-p)^(K*(8*seed+5)^3)*(R-seed:ℕ)) < η/4
-  faces : ∀ n ∈ ({2*r,2*r+1,10*r} : Finset ℕ), ∀ c f,
-    1-γ < (ProductCylinder.law (fun _ : model.Bit => q)).real
-      (model.SeedReaches c seed n (QuarterFace c n f))
-
-theorem exists_scales (model : Model) {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
-    (hInf : 0 < model.law p (model.InfiniteAt 0)) : ∃ s : ScaleData model, s.p = p := by
-  obtain ⟨δ,η,τ,γ,hδ,hη,hτ,hγ,hb,hτb,hγδ,hγb⟩ := CriticalScales.error_budgets
-    CriticalScales.contourError_pos (CriticalScales.contourError_lt_half.trans (by norm_num))
-  obtain ⟨a,ha,hseed⟩ := model.exists_seed hInf (show 0 < γ/2 by linarith [hγ.1])
-  let ρ : ℝ := (p/2)^(Box.seedCard model a+1)
-  have hρ : 0 < ρ := pow_pos (by linarith) _
-  obtain ⟨K,hK⟩ := exists_nat_gt (16/(ρ*η))
-  have hK0 : 0 < K := by
-    have : 0 < (K:ℝ) := (div_pos (by norm_num) (mul_pos hρ hη.1)).trans hK
-    exact_mod_cast this
-  have hKb : 4/((K:ℝ)*ρ) < η/4 := by
-    have hh := (div_lt_iff₀ (mul_pos hρ hη.1)).mp hK
-    apply (div_lt_iff₀ (mul_pos (by exact_mod_cast hK0) hρ)).mpr
-    nlinarith
-  let α : ℝ := (1-p)^(K*(8*a+5)^3)
-  have hα : 0 < α := pow_pos (by linarith) _
-  obtain ⟨d,hd⟩ := exists_nat_gt (4/(α*η))
-  have hd0 : 0 < d := by
-    have : 0 < (d:ℝ) := (div_pos (by norm_num) (mul_pos hα hη.1)).trans hd
-    exact_mod_cast this
-  let R := a+d
-  have haR : a < R := by dsimp [R]; omega
-  have hRb : 1/(α*(R-a:ℕ)) < η/4 := by
-    have hh := (div_lt_iff₀ (mul_pos hα hη.1)).mp hd
-    have he : R-a = d := by dsimp [R]; omega
-    rw [he]
-    apply (div_lt_iff₀ (mul_pos hα (by exact_mod_cast hd0))).mpr
-    nlinarith
-  let r := 100*(R+1)+1
-  have hlr : 100*(R+1) < r := by dsimp [r]; omega
-  have har : a ≤ r := by omega
-  obtain ⟨q,hq,hfaces⟩ := model.lower_quarterFaces hp hγ.1 hseed
-    {2*r,2*r+1,10*r} (by intro n hn; simp only [Finset.mem_insert,Finset.mem_singleton] at hn; omega)
-  let q' : Set.Icc (0:ℝ) 1 := ⟨q,⟨by linarith [hq.1],le_of_lt (hq.2.trans hp1)⟩⟩
-  refine ⟨⟨p,hp,hp1,q',hq.1,hq.2,δ,η,τ,γ,hδ,hη,hτ,hγ,hb,hτb,hγδ,hγb,
-    a,K,R,r,ha,hK0,haR,hlr,hKb,hRb,?_⟩,rfl⟩
-  intro n hn c f
-  have hh := hfaces n hn c f
-  rw [show q = (q':ℝ) from rfl,model.law_coe_eq_product q'] at hh
-  exact hh
-
-namespace ScaleData
-variable {model : Model} (s : ScaleData model)
-
-theorem q_pos : 0 < (s.q:ℝ) := (half_pos s.p_pos).trans s.q_half
-
-theorem successCard_le : Box.successCard model s.seed ≤ Box.seedCard model s.seed+1 := by
-  cases model <;> simp [Box.successCard]
-
-theorem success_bound : (s.p/2)^(Box.seedCard model s.seed+1) ≤
-    (s.q:ℝ)^Box.successCard model s.seed := by
-  exact (pow_le_pow_left₀ (by linarith [s.p_pos]) s.q_half.le _).trans
-    (pow_le_pow_of_le_one s.q.property.1 s.q.property.2 s.successCard_le)
-
-theorem extension_budget :
-    1/((1-s.p)^(s.K*(8*s.seed+5)^3)*(s.R-s.seed:ℕ)) +
-      4/((s.K:ℝ)*(s.q:ℝ)^Box.successCard model s.seed)+2*s.γ/s.τ+s.τ < s.η := by
-  have hh : 4/((s.K:ℝ)*(s.q:ℝ)^Box.successCard model s.seed) ≤
-      4/((s.K:ℝ)*(s.p/2)^(Box.seedCard model s.seed+1)) := by
-    apply div_le_div_of_nonneg_left (by norm_num)
-      (mul_pos (by exact_mod_cast s.K_pos) (pow_pos (half_pos s.p_pos) _))
-    exact mul_le_mul_of_nonneg_left s.success_bound (Nat.cast_nonneg _)
-  linarith [s.R_budget,s.K_budget,s.trial_budget,s.relay_budget]
-end ScaleData
+  root : ∀ c f, 1-δ < (ProductCylinder.law (fun _ : model.Bit => q)).real
+    (model.SeedReaches c (4*r) (10*r) (QuarterFace c (10*r) f))
+  extension : ∀ (G : LatticeGraph) (pp : model.Bit → Set.Icc (0:ℝ) 1) (D : Set Vertex),
+    G.ContainsSet D → model.UniformOn pp q D → ∀ o : G.Node, o.1 ∉ D →
+    ∀ (B : Box) (T : Set Vertex), (∀ x, (B.expand R).Contains x → x ∈ D) →
+    (∀ u, (B.expand R).Contains u → ∃ n ∈ ({2*r,2*r+1,10*r}:Finset ℕ),
+      ∃ S : SignedSymmetry, ∃ c : Vertex, ∃ f : FaceIndex, S.vertex c = u ∧
+      (∀ x ∈ cube u n, x ∈ D) ∧ S.vertex '' QuarterFace c n f ⊆ T) →
+    (ProductCylinder.law pp).real {ω | G.Meets model ω o {x | B.Contains x} ∧
+      ¬G.Meets model ω o T} < η
 end CriticalZ3
 
 end OAI

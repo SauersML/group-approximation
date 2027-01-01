@@ -6,7 +6,7 @@ system and Mathlib 4.37.0.
 -/
 module
 
-public import PercolationDecay.Z3.SeedTrials
+public import PercolationDecay.Z3.SeedQuality
 
 @[expose] public section
 
@@ -398,5 +398,23 @@ theorem select_probability_lower (p : E → Set.Icc (0 : ℝ) 1) (J : Finset E)
     exact le_rfl
 
 end InfiniteConditioning
+
+namespace ProductCylinder
+
+open MeasureTheory ProbabilityTheory Classical
+variable {E : Type}
+
+theorem probability_congr_parameters (J : Finset E)
+    (p q : E → Set.Icc (0 : ℝ) 1) (hpq : ∀ e ∈ J, p e = q e)
+    (A : Set (E → Bool)) (hA : DeterminedBy (F := Prop) J (fun ω => ω ∈ A)) :
+    (law p).real A = (law q).real A := by
+  simp only [Measure.real_def,probability_determined J _ A (fun ω ω' h => eq_iff_iff.mp (hA ω ω' h))]
+  congr 2
+  unfold finiteLaw
+  congr 1
+  funext e
+  rw [hpq e e.2]
+
+end ProductCylinder
 
 end OAI

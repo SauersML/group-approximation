@@ -124,15 +124,6 @@ theorem measurableSet_meets (m : Model) (o : G.Node) (T : Set Vertex) :
   ProductCylinder.measurableSet_determined _ _ (fun ω ω' h =>
     eq_iff_iff.mp (G.meets_determined m o T ω ω' h))
 
-theorem failure_comparison (m : Model) (p : m.Bit → Set.Icc (0 : ℝ) 1)
-    (o : G.Node) (A T : Set Vertex) {b : ℝ} (hb0 : 0 ≤ b)
-    (hb : ∀ a : G.Node, a.1 ∈ A →
-      1-b ≤ (ProductCylinder.law p).real {ω | G.Meets m ω a T}) :
-    (ProductCylinder.law p).real {ω | G.Meets m ω o A ∧ ¬G.Meets m ω o T} ≤ b := by
-  cases m
-  · exact G.bond_failure_comparison p o A T hb0 hb
-  · exact G.site_failure_comparison p o A T hb0 hb
-
 def ContainsBox (B : Box) : Prop := B.vertices ⊆ G.vertices ∧ B.bonds ⊆ G.edges
 
 theorem containsBox_node {B : Box} (h : G.ContainsBox B) {x : Vertex}
@@ -193,6 +184,10 @@ theorem open_box_conn (m : Model) {B : Box} (hB : G.ContainsBox B)
       (fun _ _ h => G.containsBox_node hB h.2.2)
       (fun x y h => G.open_box_adj m hB ho h.2.1 h.2.2 h.1)
     exact B.connected hx hy
+
+theorem ContainsBox.mono {B C : Box} (hC : G.ContainsBox C)
+    (h : ∀ x, B.Contains x → C.Contains x) : G.ContainsBox B :=
+  ⟨(Box.bits_mono .site h).trans hC.1,(Box.bits_mono .bond h).trans hC.2⟩
 
 end LatticeGraph
 end CriticalZ3

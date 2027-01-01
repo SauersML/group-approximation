@@ -22,13 +22,6 @@ namespace CriticalZ3
 open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical
 namespace Model
 
-def Internal : (m : Model) → Set Vertex → m.Bit → Prop
-  | .bond,D,e => e.1 ∈ D ∧ step e.1 e.2 ∈ D
-  | .site,D,x => x ∈ D
-
-def UniformOn (m : Model) (p : m.Bit → Set.Icc (0:ℝ) 1)
-    (q : Set.Icc (0:ℝ) 1) (D : Set Vertex) : Prop := ∀ e, m.Internal D e → p e = q
-
 theorem box_internal (m : Model) (B : Box) (e : m.Bit) :
     e ∈ B.bits m ↔ m.Internal {x | B.Contains x} e := by
   cases m <;> simp [Box.bits,Internal]
@@ -73,9 +66,6 @@ end Model
 
 namespace LatticeGraph
 variable (G : LatticeGraph)
-def ContainsSet (D : Set Vertex) : Prop :=
-  (∀ x ∈ D, x ∈ G.vertices) ∧ ∀ e : Bond, e.1 ∈ D → step e.1 e.2 ∈ D → e ∈ G.edges
-
 theorem ContainsSet.box {D : Set Vertex} (h : G.ContainsSet D) (B : Box)
     (hB : ∀ x, B.Contains x → x ∈ D) : G.ContainsBox B := by
   constructor
@@ -138,12 +128,6 @@ end Box
 namespace ScaleData
 variable {model : Model} (s : ScaleData model)
 
-theorem radius_seed {n : ℕ} (hn : n ∈ ({2*s.r,2*s.r+1,10*s.r} : Finset ℕ)) : s.seed ≤ n := by
-  have := s.seed_R
-  have := s.large_r
-  simp only [Finset.mem_insert,Finset.mem_singleton] at hn
-  omega
-
 theorem extension_interface (G : LatticeGraph) (p : model.Bit → Set.Icc (0:ℝ) 1)
     (D : Set Vertex) (hG : G.ContainsSet D) (hp : model.UniformOn p s.q D)
     (o : G.Node) (ho : o.1 ∉ D) (B : Box) (T : Set Vertex)
@@ -152,21 +136,8 @@ theorem extension_interface (G : LatticeGraph) (p : model.Bit → Set.Icc (0:ℝ
       ∃ S : SignedSymmetry, ∃ c : Vertex, ∃ f : FaceIndex, S.vertex c = u ∧
       (∀ x ∈ cube u n, x ∈ D) ∧ S.vertex '' QuarterFace c n f ⊆ T) :
     (ProductCylinder.law p).real {ω | G.Meets model ω o {x | B.Contains x} ∧
-      ¬G.Meets model ω o T} < s.η := by
-  refine (G.extension_bound model p s.q s.q_pos s.q_lt.le s.p_lt_one B s.seed s.K s.R
-    s.K_pos s.seed_R (hG.box G _ hB) o T (fun h => ho (hB _ h))
-    (hp.box model _ hB) s.γ_range.1.le s.τ_range.1 ?_).trans_lt s.extension_budget
-  intro u hu
-  obtain ⟨n,hn,S,c,f,hc,hcube,hface⟩ := hI u hu
-  have hr := s.radius_seed hn
-  refine ⟨n,hr,hG.box G _ (fun x hx => hcube x (Box.contains_cube_iff.mp hx)),?_⟩
-  have he := ProductCylinder.probability_congr_parameters ((Box.cube u n).bits model)
-    p (fun _ => s.q) (hp.box model _ (fun x hx => hcube x (Box.contains_cube_iff.mp hx)))
-    (model.SeedReaches u s.seed n T) (model.seedReaches_determined _ _ _ hr _)
-  rw [he]
-  have hh := s.faces n hn c f
-  rw [←model.seedReaches_image_probability S s.q c s.seed n hr (QuarterFace c n f),hc] at hh
-  exact hh.le.trans (measureReal_mono (model.seedReaches_target_mono _ _ _ hface))
+      ¬G.Meets model ω o T} < s.η :=
+  s.extension G p D hG hp o ho B T hB hI
 end ScaleData
 end CriticalZ3
 
@@ -196,8 +167,6 @@ namespace CriticalZ3
 open _root_.MeasureTheory _root_.OAI.MeasureTheory ProbabilityTheory Classical
 namespace ScaleData
 variable {model : Model} (s : ScaleData model)
-
-theorem R_pos : 0 < s.R := s.seed_pos.trans s.seed_R
 
 theorem route_width_nonneg (i : ℕ) (j : Fin 3) : 0 ≤ LatticeRelay.routeWidths s.r s.R i j := by
   unfold LatticeRelay.routeWidths
