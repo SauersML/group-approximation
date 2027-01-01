@@ -66,7 +66,7 @@ theorem tendsto_hit {ι : Type*} {l : Filter ι} {g : ℝ≥0 → ℝ} {gn : ι 
       intro y hy
       by_contra h
       exact absurd ((hit_le (not_lt.1 h)).trans (ENNReal.coe_le_coe.2 hy)) (not_le.2 hcv)
-    have hne : (Iic c).Nonempty := ⟨0, zero_le c⟩
+    have hne : (Iic c).Nonempty := ⟨0, bot_le⟩
     have hK : IsCompact (Iic c) := by
       rw [← Icc_bot]
       exact isCompact_Icc
