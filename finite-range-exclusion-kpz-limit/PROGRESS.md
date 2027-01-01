@@ -76,7 +76,7 @@ many TASEP particles the law of `state (exclusion (single 1 1))` is
 
 ## Track D status (folder `Donsker/`, namespace `FiniteRangeExclusion.Donsker`)
 
-Written (CI is being made green):
+All green on CI (commit 28c3ab9aa6) except `Stationary`, just added:
 * `Approx`: `ConvLaw`, approximation theorem (Billingsley 3.2), extended
   continuous mapping with bounded conditional expectations.
 * `Maximal`, `Weighted`, `Walk`: `donsker` (two-sided, weighted norm, any iid
@@ -87,5 +87,18 @@ Written (CI is being made green):
 * `Measurable`: `measurable_state` (state is measurable in start and marks).
 * `Start`: `randomStart_of_everyStart :
   ExclusionEveryStartStatement → ExclusionRandomStartStatement`.
+
+* `Equilibrium`: `IsBrownianLaw.unique`; `equilibrium_of_randomStart`
+  (fair start, finitely many times and places, limit from any `β`).
+* `FunctionalLimit`: `convLaw_of_fdd_of_modulus` (values at finitely many
+  points + tight moduli give convergence in law in `κ → C(ℝ, ℝ)`).
+* `Tightness`: `tight_of_fluct`, `donsker_continuous`.
+* `Stationary`: `tight_of_fair` (heights whose configuration has the fair law
+  are tight); `equilibrium_of_fdd` (first part of `EquilibriumLimit` from
+  stationarity of `fairLaw` and convergence at finitely many points).
+
+F: to reach `EquilibriumLimit` you need only those two hypotheses of
+`equilibrium_of_fdd`. T: a Skorokhod representation is not needed, use
+`tendsto_integral_of_continuous_convergence` (`Approx`).
 
 F and T: use these, do not redo them.
