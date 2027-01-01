@@ -52,7 +52,7 @@ theorem prod_wt_of_cut (wide : 2 * rm + 8 ≤ r)
       Envs Q₀ H L M (chain j y (cutL s j y a) (l.map Prod.fst)) R := by
     rw [cut.deco, cut.field]
     exact ea
-  have deco := prod_wordSet room load big wide id l j y τ _ f cut.fine eb ea'
+  have deco := prod_wordSet (β := β) (c := c) room load big wide id l j y τ _ f cut.fine eb ea'
   rw [cut.deco, cut.field] at deco
   have exc := sum_texc_chain room load big (l.map Prod.fst) j y τ _ f
   have xs := sum_xT_chain (rm := rm) (ρ₀ := ρ₀) (c := c) room load big large
