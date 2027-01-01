@@ -66,6 +66,7 @@ theorem Rapid.sumFrom {f : ℕ → ℝ} (h : Rapid f) : Rapid (sumFrom f) := by
   have h2 := (summable_prod_of_nonneg hH0).1 hsum
   refine Summable.of_nonneg_of_le (fun z => by positivity) (fun z => ?_) h2.2
   have h3 : |FiniteRangeExclusion.Tasep.sumFrom f z| ≤ ∑' j, |f (z + j)| := by
+    change |∑' j, f (z + j)| ≤ _
     have := norm_tsum_le_tsum_norm (f := fun j => f (z + j))
       (by simpa only [Real.norm_eq_abs] using (h.summable_shift z).abs)
     simpa only [Real.norm_eq_abs] using this

@@ -7,6 +7,7 @@ module
 public import Mathlib.Analysis.Calculus.SmoothSeries
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
 # The functions of Schütz's formula
@@ -37,6 +38,10 @@ noncomputable def tail (f : ℤ → ℝ) (x : ℤ) : ℝ := ∑' k : ℕ, f (x +
 def diff (f : ℤ → ℝ) (x : ℤ) : ℝ := f x - f (x + 1)
 
 def add2 (f : ℤ → ℝ) (x : ℤ) : ℝ := f x + f (x + 1)
+
+theorem tail_apply (f : ℤ → ℝ) (x : ℤ) : tail f x = ∑' k : ℕ, f (x + k) := rfl
+
+theorem diff_apply (f : ℤ → ℝ) (x : ℤ) : diff f x = f x - f (x + 1) := rfl
 
 /-- Decay to the right faster than every geometric sequence. -/
 def Decays (f : ℤ → ℝ) : Prop :=
@@ -103,6 +108,7 @@ theorem Decays.tail {f : ℤ → ℝ} (h : Decays f) : Decays (tail f) := by
   refine Summable.of_nonneg_of_le (fun k => mul_nonneg (pow_nonneg hc _) (abs_nonneg _))
     (fun k => ?_) ((hgeo.mul_left M).mul_right (∑' j : ℕ, (1 / 4 : ℝ) ^ j))
   have h1 : |FiniteRangeExclusion.Tasep.tail f (x + k)| ≤ ∑' j : ℕ, |f (x + k + j)| := by
+    rw [tail_apply]
     have := norm_tsum_le_tsum_norm (f := fun j : ℕ => f (x + k + j))
       (by simpa only [Real.norm_eq_abs] using h.summable_abs (x + k))
     simpa only [Real.norm_eq_abs] using this
@@ -180,8 +186,10 @@ theorem Good.tail {g b : ℝ → ℤ → ℝ} (h : Good g b) :
       ((h.decays |t| (abs_nonneg t)).summable x)
   refine ⟨fun T t ht x => ?_, fun T hT => (h.decays T hT).tail, fun t x => ?_⟩
   · have hT : 0 ≤ T := (abs_nonneg _).trans ht
+    change |∑' k : ℕ, g t (x + k)| ≤ ∑' k : ℕ, b T (x + k)
+    rw [← Real.norm_eq_abs]
     exact tsum_of_norm_bounded ((h.decays T hT).summable x).hasSum
-      fun k => by simpa only [Real.norm_eq_abs] using h.bound T t ht _
+      fun k => (Real.norm_eq_abs _).le.trans (h.bound T t ht _)
   · set T : ℝ := |t| + 1 with hT
     have hT0 : 0 ≤ T := by positivity
     have hu := ((h.decays T hT0).summable (x - 1)).add ((h.decays T hT0).summable x)
@@ -259,8 +267,7 @@ theorem F_sub_F (n : ℤ) (t : ℝ) (x : ℤ) : F n t x - F n t (x + 1) = F (n -
       change tail^[m + 1] (pois t) x - tail^[m + 1] (pois t) (x + 1) = tail^[m] (pois t) x
       change Summable fun k : ℕ => tail^[m] (pois t) (x + k) at hs
       simp only [Function.iterate_succ', Function.comp_apply]
-      unfold tail
-      rw [hs.tsum_eq_zero_add]
+      rw [tail_apply, tail_apply, hs.tsum_eq_zero_add]
       have : ∀ k : ℕ, x + ((k + 1 : ℕ) : ℤ) = x + 1 + k := fun k => by push_cast; ring
       simp only [this, Nat.cast_zero, add_zero, add_sub_cancel_right]
   | negSucc m =>
@@ -280,8 +287,7 @@ theorem diff_iterate_eq_zero (t : ℝ) (m : ℕ) (x : ℤ) (h : x + m < 0) : dif
     simp [pois, this]
   | succ m ih =>
     rw [Function.iterate_succ', Function.comp_apply]
-    unfold diff
-    rw [ih x (by omega), ih (x + 1) (by omega), sub_zero]
+    rw [diff_apply, ih x (by omega), ih (x + 1) (by omega), sub_zero]
 
 theorem F_eq_zero_of_lt {n : ℤ} (hn : n ≤ 0) (t : ℝ) {x : ℤ} (hx : x < n) : F n t x = 0 := by
   cases n with
@@ -309,9 +315,8 @@ theorem F_zero_of_pos (n : ℤ) {x : ℤ} (hx : 0 < x) : F n 0 x = 0 := by
     | succ m ih =>
       intro x hx
       rw [Function.iterate_succ', Function.comp_apply]
-      unfold tail
       have : ∀ k : ℕ, tail^[m] (pois 0) (x + k) = 0 := fun k => ih _ (by omega)
-      unfold tail at this
+      rw [tail_apply]
       simp only [this, tsum_zero]
   have hdiff : ∀ (m : ℕ) (x : ℤ), 0 < x → diff^[m] (pois 0) x = 0 := by
     intro m
@@ -320,8 +325,7 @@ theorem F_zero_of_pos (n : ℤ) {x : ℤ} (hx : 0 < x) : F n 0 x = 0 := by
     | succ m ih =>
       intro x hx
       rw [Function.iterate_succ', Function.comp_apply]
-      unfold diff
-      rw [ih x hx, ih (x + 1) (by omega), sub_zero]
+      rw [diff_apply, ih x hx, ih (x + 1) (by omega), sub_zero]
   cases n with
   | ofNat m => exact htail m x hx
   | negSucc m => exact hdiff (m + 1) x hx
