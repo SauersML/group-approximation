@@ -93,7 +93,7 @@ theorem measureReal_gridBad_le [IsProbabilityMeasure P] (hX : IsPreBrownianReal 
       refine NNReal.eq ?_
       rw [coe_nnDist, Real.dist_eq]
       change |((p i + h : ℝ≥0) : ℝ) - (p i : ℝ)| = h
-      rw [NNReal.coe_add, add_sub_cancel_left, abs_of_nonneg h.2]
+      rw [NNReal.coe_add, add_sub_cancel_left, abs_of_nonneg (NNReal.coe_nonneg h)]
     rw [e] at this
     exact this
   have hind : iIndepFun Y P := by
@@ -105,7 +105,7 @@ theorem measureReal_gridBad_le [IsProbabilityMeasure P] (hX : IsPreBrownianReal 
     have hg : Function.Injective fun i : s =>
         (⟨i.1, Finset.mem_range.1 (hn i.2)⟩ : Fin n) :=
       fun i j hij => Subtype.ext (congrArg Fin.val hij :)
-    exact base.precomp hg
+    exact (base.precomp hg :)
   have m4 : ∀ i, MemLp (Y i) 4 P := by
     intro i
     have h1 : MemLp id 4 (P.map (Y i)) := by
@@ -430,7 +430,7 @@ theorem exists_modification [IsProbabilityMeasure P] (hX : IsPreBrownianReal X P
           simpa using this
         rw [i2, ENNReal.toReal_ofNat, ← one_div, ← Real.sqrt_eq_rpow]
         refine (Real.sqrt_le_sqrt v).trans_eq ?_
-        rw [← Real.sqrt_eq_iff_mul_self_eq (by positivity) (by positivity), ← mul_pow,
+        rw [Real.sqrt_eq_iff_mul_self_eq (by positivity) (by positivity), ← mul_pow,
           Real.mul_self_sqrt (by norm_num)]
       refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_
         (fun _ => zero_le) bound

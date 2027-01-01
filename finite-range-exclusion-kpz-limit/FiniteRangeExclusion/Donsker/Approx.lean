@@ -23,7 +23,7 @@ functions. The space need not be separable: the maps are a.e. strongly measurabl
 @[expose] public section
 
 open MeasureTheory Filter Topology
-open scoped BoundedContinuousFunction NNReal
+open scoped BoundedContinuousFunction NNReal ENNReal
 
 namespace FiniteRangeExclusion.Donsker
 

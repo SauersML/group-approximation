@@ -331,6 +331,7 @@ theorem convLaw_of_integral_exp {κ : Type*} [Fintype κ] [IsProbabilityMeasure 
       intro t
       rw [charFun_map_toLp P' hV₀]
       refine (h fun j => t j).congr' (eV.mono fun i hi => ?_)
+      change _ = charFun (P.map fun ω => WithLp.toLp 2 (V' i ω)) t
       rw [charFun_map_toLp P (mV' i), hi]
     rw [tendsto_iff_seq_tendsto]
     intro u hu

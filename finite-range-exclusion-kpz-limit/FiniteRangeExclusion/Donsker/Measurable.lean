@@ -135,6 +135,20 @@ theorem measurableSet_mkRing_lt (R : Rule ι) (a b : ℤ × ι × ℕ) :
     ((measurableSet_eq_fun (measurable_ringTime R _ _ _) (measurable_ringTime R _ _ _)).inter
       (MeasurableSet.const _))
 
+theorem measurableSet_pairwise_mkRing (R : Rule ι) (l : List (ℤ × ι × ℕ)) :
+    MeasurableSet {ω : Marks ι | l.Pairwise fun a b => mkRing R ω a < mkRing R ω b} := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+    simp only [List.pairwise_cons]
+    refine MeasurableSet.inter ?_ ih
+    have : {ω : Marks ι | ∀ b ∈ l, mkRing R ω a < mkRing R ω b} =
+        ⋂ b ∈ l.toFinset, {ω | mkRing R ω a < mkRing R ω b} := by
+      ext ω
+      simp
+    rw [this]
+    exact Finset.measurableSet_biInter _ fun b _ => measurableSet_mkRing_lt R a b
+
 variable [Countable ι]
 
 theorem measurableSet_ringList_eq (R : Rule ι) (N : ℕ) (t : ℝ) (l : List (ℤ × ι × ℕ)) :
@@ -176,22 +190,12 @@ theorem measurableSet_ringList_eq (R : Rule ι) (N : ℕ) (t : ℝ) (l : List (�
       exact mem q
     · simp only [h, iff_false]
       exact (mem q).compl
-  · induction l with
-    | nil => simp
-    | cons a l ih =>
-      simp only [List.pairwise_cons, setOf_and]
-      refine MeasurableSet.inter ?_ ih
-      have : {ω : Marks ι | ∀ b ∈ l, mkRing R ω a < mkRing R ω b} =
-          ⋂ b ∈ l.toFinset, {ω | mkRing R ω a < mkRing R ω b} := by
-        ext ω
-        simp
-      rw [this]
-      exact Finset.measurableSet_biInter _ fun b _ => measurableSet_mkRing_lt R a b
+  · exact measurableSet_pairwise_mkRing R l
 
 theorem measurable_gain (s : Finset ℤ) : Measurable fun η : Config => gain η s := by
   unfold gain
   refine Finset.measurable_fun_sum _ fun y _ => ?_
-  exact Measurable.ite (measurable_pi_apply y (measurableSet_singleton true))
+  exact Measurable.ite (measurableSet_eq_fun (measurable_pi_apply y) measurable_const)
     measurable_const measurable_const
 
 theorem measurable_flipSites (s : Finset ℤ) : Measurable fun η : Config => flipSites η s := by
@@ -270,7 +274,8 @@ theorem measurable_rate_exclusion (p : ℤ →₀ NNReal) (v : ℤ) :
       fun η : Config => if η 0 = true ∧ η v = false then (p v : ℝ) else 0 := rfl
   rw [e]
   exact Measurable.ite
-    ((measurable_pi_apply 0 (measurableSet_singleton true)).inter
-      (measurable_pi_apply v (measurableSet_singleton false))) measurable_const measurable_const
+    ((measurableSet_eq_fun (measurable_pi_apply 0) measurable_const).inter
+      (measurableSet_eq_fun (measurable_pi_apply v) measurable_const))
+    measurable_const measurable_const
 
 end FiniteRangeExclusion.Donsker
