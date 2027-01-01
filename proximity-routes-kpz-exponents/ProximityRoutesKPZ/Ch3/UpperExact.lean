@@ -459,7 +459,7 @@ theorem upper_of_variance (E : Set ℂ → ℂ → ℂ → Prop) (hE : IsNetwork
           change toRight ⟨E, V, s, μ, K⟩ 0 < _
           linarith)
       exact ⟨y, ys, yr, h⟩
-    have jy : Joined ⟨E, V, s, μ, K⟩ 0 y := conn 0 y o0 ⟨ys, Or.inr (Or.inr yr)⟩
+    have jy : Cut.Joined ⟨E, V, s, μ, K⟩ 0 y := conn 0 y o0 ⟨ys, Or.inr (Or.inr yr)⟩
     obtain ⟨l, wl, hl⟩ := exists_walk_lt (M := ⟨E, V, s, μ, K⟩) jy (ε := 1 / 2) (by norm_num)
     have band : ∀ z ∈ l, |z.im| ≤ H * W := by
       intro z hz

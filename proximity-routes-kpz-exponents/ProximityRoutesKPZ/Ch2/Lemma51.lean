@@ -283,7 +283,7 @@ lemma dirs_of_good (hE : IsNetworkRule E) {μ K K2 A C1 : ℝ} (hμ : 1 ≤ μ) 
     change o.re ≤ (n : ℝ)
     rw [ore]
     exact Nat.cast_nonneg _
-  have F_le : ∀ z, Joined M o z → z ∈ strip M → z.re = n → F ≤ d M o z := fun z _ hz e =>
+  have F_le : ∀ z, Cut.Joined M o z → z ∈ strip M → z.re = n → F ≤ d M o z := fun z _ hz e =>
     toRight_le hval o hz e
   have gNle : g N ≤ F + √R0 := by rw [gN]; exact hcost
   -- every piece is nearly optimal
@@ -745,8 +745,9 @@ lemma dirs_of_good (hE : IsNetworkRule E) {μ K K2 A C1 : ℝ} (hμ : 1 ≤ μ) 
           refine le_trans ?_ (hdbig d0 (hRd.trans (D054.trans D0y))).2.2
           exact mul_le_mul_of_nonneg_left (rpow_le_rpow (by positivity) k2 (by norm_num))
             (by norm_num)
-        have h5 := norm_sub_le_norm_sub_add_norm_sub (q i) (q (i - 1)) z
-        rw [norm_sub_rev (q i), ← dist_eq_norm (q (i - 1))] at h5
+        have h5 := dist_triangle (q i) (q (i - 1)) z
+        rw [dist_comm (q i) (q (i - 1)), dist_eq_norm (q i) z,
+          dist_eq_norm (q (i - 1)) z] at h5
         linarith
       set D : ℝ := ‖q i - z‖ with hD
       have D0' : 0 < D := d00.trans_le hfar
