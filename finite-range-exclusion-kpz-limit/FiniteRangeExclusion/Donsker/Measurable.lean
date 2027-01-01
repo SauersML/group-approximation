@@ -141,6 +141,8 @@ theorem measurableSet_pairwise_mkRing (R : Rule ι) (l : List (ℤ × ι × ℕ)
   | nil => simp
   | cons a l ih =>
     simp only [List.pairwise_cons]
+    show MeasurableSet ({ω : Marks ι | ∀ b ∈ l, mkRing R ω a < mkRing R ω b} ∩
+      {ω | l.Pairwise fun a b => mkRing R ω a < mkRing R ω b})
     refine MeasurableSet.inter ?_ ih
     have : {ω : Marks ι | ∀ b ∈ l, mkRing R ω a < mkRing R ω b} =
         ⋂ b ∈ l.toFinset, {ω | mkRing R ω a < mkRing R ω b} := by

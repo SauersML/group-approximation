@@ -150,6 +150,17 @@ section Mapping
 variable {U : ι → Type*} [∀ i, MeasurableSpace (U i)] {μ : ∀ i, Measure (U i)}
   {φ : ∀ i, U i → E} {Z₀ : Ω' → E} {g : ∀ i, U i → ℝ} {g₀ : E → ℝ} {M : ℝ}
 
+theorem lintegral_ofReal_add {A : Type*} [MeasurableSpace A] (Q : Measure A)
+    [IsProbabilityMeasure Q] (f : A → ℝ) (mf : AEStronglyMeasurable f Q) {M : ℝ}
+    (bf : ∀ x, |f x| ≤ M) :
+    ∫⁻ x, ENNReal.ofReal (f x + M) ∂Q = ENNReal.ofReal ((∫ x, f x ∂Q) + M) := by
+  have i : Integrable f Q := Integrable.of_bound mf M (ae_of_all _ bf)
+  have i' : Integrable (fun x => f x + M) Q := i.add (integrable_const M)
+  rw [← ofReal_integral_eq_lintegral_ofReal i'
+    (ae_of_all _ fun x => show (0 : ℝ) ≤ f x + M by linarith [(abs_le.1 (bf x)).1]),
+    integral_add i (integrable_const M), integral_const]
+  simp
+
 /-- The upper bound in the extended continuous mapping theorem. -/
 theorem eventually_integral_le_of_continuous_convergence [l.IsCountablyGenerated] [l.NeBot]
     [∀ i, IsProbabilityMeasure (μ i)] [IsProbabilityMeasure P']
@@ -272,19 +283,9 @@ theorem eventually_integral_le_of_continuous_convergence [l.IsCountablyGenerated
         Real.coe_toNNReal _ (by linarith [hge k y]), abs_sub_le_iff]
       constructor <;> linarith [hle k x, hle k y, hge k x, hge k y]
   have hG : ∀ x, ((G x : ℝ≥0) : ℝ≥0∞) = ENNReal.ofReal (h k x + M) := fun _ => rfl
-  have shift : ∀ {Ω'' : Type _} [MeasurableSpace Ω''] (Q : Measure Ω'') [IsProbabilityMeasure Q]
-      (f : Ω'' → ℝ), AEStronglyMeasurable f Q → (∀ x, |f x| ≤ M) →
-      ∫⁻ x, ENNReal.ofReal (f x + M) ∂Q = ENNReal.ofReal ((∫ x, f x ∂Q) + M) := by
-    intro Ω'' _ Q _ f mf bf
-    have i : Integrable f Q := Integrable.of_bound mf M (ae_of_all _ bf)
-    have i' : Integrable (fun x => f x + M) Q := i.add (integrable_const M)
-    rw [← ofReal_integral_eq_lintegral_ofReal i'
-      (ae_of_all _ fun x => show (0 : ℝ) ≤ f x + M by linarith [(abs_le.1 (bf x)).1]),
-      integral_add i (integrable_const M), integral_const]
-    simp
   have lim : ∫⁻ ω, (G (Z₀ ω) : ℝ≥0∞) ∂P' = ENNReal.ofReal ((∫ ω, h k (Z₀ ω) ∂P') + M) := by
     simp only [hG]
-    exact shift P' _ (intH k).aestronglyMeasurable fun ω => abs_le.2 ⟨hge _ _, hle _ _⟩
+    exact lintegral_ofReal_add P' _ (intH k).aestronglyMeasurable fun ω => abs_le.2 ⟨hge _ _, hle _ _⟩
   have pos : 0 < (∫ ω, g₀ (Z₀ ω) ∂P') + ε + M := by
     have : -M ≤ ∫ ω, g₀ (Z₀ ω) ∂P' := by
       have := integral_mono (integrable_const (-M)) intg fun ω => (abs_le.1 (hg₀b (Z₀ ω))).1
@@ -298,7 +299,7 @@ theorem eventually_integral_le_of_continuous_convergence [l.IsCountablyGenerated
   filter_upwards [h5, hs.mem k] with i hi hik
   have h6 : ENNReal.ofReal ((∫ u, g i u ∂(μ i)) + M) ≤
       ENNReal.ofReal ((∫ ω, g₀ (Z₀ ω) ∂P') + ε + M) := by
-    rw [← shift (μ i) (g i) (hgm i) (hg i)]
+    rw [← lintegral_ofReal_add (μ i) (g i) (hgm i) (hg i)]
     refine le_trans (lintegral_mono fun u => ?_) hi.le
     rw [hG]
     exact ENNReal.ofReal_le_ofReal (by linarith [hdom k i hik u])

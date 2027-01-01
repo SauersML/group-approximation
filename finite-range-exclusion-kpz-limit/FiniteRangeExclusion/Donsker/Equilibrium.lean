@@ -380,8 +380,8 @@ theorem equilibrium_of_randomStart (H : ExclusionRandomStartStatement) (p : ℤ 
     · simpa using ht0 ⟨0, hi⟩
     · have e : (⟨i + 1, hi⟩ : Fin m).castSucc =
           (⟨i, Nat.lt_of_succ_lt hi⟩ : Fin m).succ := rfl
-      rw [e, Fin.cons_succ, sub_pos]
-      exact htm (Fin.mk_lt_mk.2 (Nat.lt_succ_self i))
+      rw [e, Fin.cons_succ]
+      exact sub_pos.2 (htm (Fin.mk_lt_mk.2 (Nat.lt_succ_self i)))
   set F' : (Fin (m + 1) → C(ℝ, ℝ)) → ℝ := fun r => F fun i => r (τ i).succ (X i) with hF'
   have mF : Measurable fun q : C(ℝ, ℝ) × (Fin m → C(ℝ, ℝ)) => F' (Fin.cons q.1 q.2) := by
     have mc : Measurable fun q : C(ℝ, ℝ) × (Fin m → C(ℝ, ℝ)) =>
@@ -389,7 +389,8 @@ theorem equilibrium_of_randomStart (H : ExclusionRandomStartStatement) (p : ℤ 
       refine measurable_pi_iff.2 fun i => ?_
       induction i using Fin.cases with
       | zero => simpa only [Fin.cons_zero] using measurable_fst
-      | succ i => simpa only [Fin.cons_succ] using (measurable_pi_apply i).comp measurable_snd
+      | succ i => simp only [Fin.cons_succ]
+        exact (measurable_pi_apply i).comp measurable_snd
     have mF' : Measurable F' :=
       F.continuous.measurable.comp (measurable_pi_iff.2 fun i =>
         (continuous_eval_const (X i)).measurable.comp (measurable_pi_apply _))

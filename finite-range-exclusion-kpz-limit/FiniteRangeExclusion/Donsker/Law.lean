@@ -68,7 +68,7 @@ theorem StandardBM.integral_exp_times_anti [IsProbabilityMeasure P] (hB : Standa
     {τ : Fin (N + 1) → ℝ≥0} (anti : Antitone τ) (r : Fin N → ℝ) :
     ∫ ω, exp ((∑ i, r i * (B (τ i.succ) ω - B (τ i.castSucc) ω) : ℝ) * I) ∂P =
       ∏ i, exp (-((((τ i.castSucc : ℝ) - τ i.succ) * r i ^ 2 / 2 : ℝ) : ℂ)) := by
-  have mono : Monotone fun i => τ i.rev := fun i j h => anti (Fin.rev_le_rev.2 h)
+  have mono : Monotone fun i => τ i.rev := fun i j h => anti ((Fin.rev_strictAnti (n := N + 1)).antitone h)
   have h := hB.integral_exp_times mono fun i => -r i.rev
   have e1 : ∀ i : Fin N, (i.succ).rev = (i.rev).castSucc := Fin.rev_succ
   have e2 : ∀ i : Fin N, (i.castSucc).rev = (i.rev).succ := Fin.rev_castSucc
@@ -183,7 +183,8 @@ theorem isBrownianLaw_brownPath [IsProbabilityMeasure P] (hB : StandardBM P B) :
     have h := cf 1 ![x, y] mono fun _ => u
     simp only [Fin.sum_univ_one, Fin.prod_univ_one, Fin.succ_zero_eq_one, Fin.castSucc_zero,
       Matrix.cons_val_one, Matrix.cons_val_zero] at h
-    rw [charFun_apply_real, integral_map ((mev y).sub (mev x)).aemeasurable (by fun_prop),
+    have mxy : Measurable fun f : C(ℝ, ℝ) => f y - f x := (mev y).sub (mev x)
+    rw [charFun_apply_real, integral_map mxy.aemeasurable (by fun_prop),
       charFun_gaussianReal]
     have e : ∫ f : C(ℝ, ℝ), exp (u * ((f y - f x : ℝ) : ℂ) * I)
         ∂((P.prod P).map (brownPath hB)) =

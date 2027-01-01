@@ -297,6 +297,7 @@ theorem exists_approx_config {h₀ : ℝ → ℝ} (hc : Continuous h₀) {A : �
       rw [KT]
       field_simp
       rw [Real.sq_sqrt n0.le]
+      ring
     have τg : ∀ m : ℤ, τ T m = g m := fun m => rfl
     have τstep : ∀ m, |τ T (m + 1) - τ T m| ≤ 1 / 2 := by
       intro m
@@ -408,7 +409,8 @@ theorem stronglyMeasurable_chainMean (κ : ℝ → Kernel C(ℝ, ℝ) C(ℝ, ℝ
       induction i using Fin.cases with
       | zero => simpa only [Fin.cons_zero] using measurable_fst.snd
       | succ i =>
-        simpa only [Fin.cons_succ] using (measurable_pi_apply i).comp measurable_snd
+        simp only [Fin.cons_succ]
+        exact (measurable_pi_apply i).comp measurable_snd
     have inner := ih (Fin.tail d) (fun i => hd i.succ) (A := A × C(ℝ, ℝ)) Prod.snd
       measurable_snd F' mF'
     exact StronglyMeasurable.integral_kernel_prod_right' (κ := (κ (d 0)).comap H hH) inner
@@ -425,9 +427,11 @@ theorem measurable_heightOf_state (p : ℤ →₀ ℝ≥0) (t : ℝ) (x : ℤ) :
       (heightOf (state (exclusion p) q.2 t q.1.1).1
         (q.1.2 + 2 * (state (exclusion p) q.2 t q.1.1).2) x : ℝ) := by
   have ms : Measurable fun q : (Config × ℤ) × Marks ℤ =>
-      state (exclusion p) q.2 t q.1.1 :=
-    (measurable_state (exclusion p) (measurable_rate_exclusion p) t).comp
-      (measurable_fst.fst.prodMk measurable_snd)
+      state (exclusion p) q.2 t q.1.1 := by
+    have h1 := measurable_state (exclusion p) (measurable_rate_exclusion p) t
+    have h2 : Measurable fun q : (Config × ℤ) × Marks ℤ => (q.1.1, q.2) :=
+      measurable_fst.fst.prodMk measurable_snd
+    exact Measurable.comp (g := fun r : Config × Marks ℤ => state (exclusion p) r.2 t r.1) h1 h2
   have mstep : ∀ y : ℤ, Measurable fun q : (Config × ℤ) × Marks ℤ =>
       (stepOf ((state (exclusion p) q.2 t q.1.1).1 y) : ℝ) := fun y =>
     (measurable_of_finite (fun b : Bool => (stepOf b : ℝ))).comp
@@ -465,8 +469,8 @@ theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
     · simpa using ht0 ⟨0, hi⟩
     · have e : (⟨i + 1, hi⟩ : Fin m).castSucc =
           (⟨i, Nat.lt_of_succ_lt hi⟩ : Fin m).succ := rfl
-      rw [e, Fin.cons_succ, sub_pos]
-      exact htm (Fin.mk_lt_mk.2 (Nat.lt_succ_self i))
+      rw [e, Fin.cons_succ]
+      exact sub_pos.2 (htm (Fin.mk_lt_mk.2 (Nat.lt_succ_self i)))
   set F' : (Fin (m + 1) → C(ℝ, ℝ)) → ℝ := fun r => F fun i => r (τ i).succ (X i) with hF'
   set g₀ : (ℝ →ᵇ ℝ) → ℝ := fun w => pathMeanFrom κ t (weightedStart w) F' with hg₀
   have g₀b : ∀ w, |g₀ w| ≤ ‖F‖ := by
@@ -485,7 +489,8 @@ theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
         refine measurable_pi_iff.2 fun i => ?_
         induction i using Fin.cases with
         | zero => simpa only [Fin.cons_zero] using measurable_fst
-        | succ i => simpa only [Fin.cons_succ] using (measurable_pi_apply i).comp measurable_snd
+        | succ i => simp only [Fin.cons_succ]
+        exact (measurable_pi_apply i).comp measurable_snd
       have mF' : Measurable F' :=
         F.continuous.measurable.comp (measurable_pi_iff.2 fun i =>
           (continuous_eval_const (X i)).measurable.comp (measurable_pi_apply _))
@@ -584,8 +589,8 @@ theorem randomStart_of_everyStart (H : ExclusionEveryStartStatement) :
     have s'cases : ∀ T, (∃ k, Ts k = T ∧ s' T = ss k) ∨ s' T = (η T, a T) := by
       intro T
       by_cases h : ∃ k, Ts k = T
-      · exact Or.inl ⟨h.choose, h.choose_spec, by simp only [hs', dif_pos h]⟩
-      · exact Or.inr (by simp only [hs', dif_neg h])
+      · exact Or.inl ⟨h.choose, h.choose_spec, dif_pos h⟩
+      · exact Or.inr (dif_neg h)
     -- at the chosen times the rescaled height is near `h₀`
     have near : ∀ k y, |rescale (Ts k) 0 (heightOf (ss k).1 (ss k).2) y - h₀ y| ≤
         (1 / (k + 1)) * (1 + |y|) := by
