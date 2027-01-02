@@ -342,11 +342,11 @@ theorem Collapses.universal {S S' : Finset U} {H H' : SimpleGraph U} (h : Collap
     by_cases hu' : u ∈ S'
     swap
     · have key : ∀ (T : Finset U) (c : Collapses S H T H'), T = S' →
-          (γ.pull c.simplicial).IsUniversal := by
-        intro T c e
+          (γ.pull c.simplicial).IsUniversal → (γ.pull h.simplicial).IsUniversal := by
+        intro T c e v
         subst e
-        exact hu
-      exact key _ (Collapses.vertex h u w hw huw ha hd) (Finset.erase_eq_of_notMem hu')
+        exact v
+      exact key _ (Collapses.vertex h u w hw huw ha hd) (Finset.erase_eq_of_notMem hu') hu
     have hwe : w ∈ S'.erase u := Finset.mem_erase.2 ⟨huw.symm, hw⟩
     set ι : ↥(S'.erase u) → ↥S' := fun z => ⟨z.1, Finset.mem_of_mem_erase z.2⟩ with hι
     set r : ↥S' → ↥(S'.erase u) := fun z =>

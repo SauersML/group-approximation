@@ -68,12 +68,22 @@ CI: the step "Show the errors of all files at once" lists the errors of every fi
 
 CI: library run green at c273b7deaf (run 53270553709), no `sorry`.
 
-Next (route for `lem:Theta` + `lem:Y`): `lem:Y` is `Voltage.torus_main` (already in Lean) for the graph of
-`L`, once `L` has a `Voltage` with full and faithful transport and an aspherical clique complex.  That is
-not yet proved for the triangulated squares.  For `lem:Theta` show that the pullback of the covering of
-`XX` along `phi` is simply connected and acyclic (paper: `lem:compl` in each plane, then the union over
-the vertices).
-Still open after that: `lem:torus`, `lem:U`, `lem:V`, the exchange, Davis, the degree argument.
+## Asphericity of `L` and `lem:Y` (check CI; first complete run pending)
+
+`L` is shown aspherical by a history of its graph (1360 vertices): remove dominated vertices and edges,
+and three times cut along a circle, down to a 25-cycle.  The group is the iterated HNN extension
+`<z,b,x,s | b z b^-1 = z^2, x z^-1 x^-1 = b, s (z x) s^-1 = z>`.  Every edge carries a word of at most
+four letters; every triangle multiplies to 1 or to a relator.
+* `Geometry/Collapse.lean`: universality goes back along removals of dominated vertices and edges.
+* `Aspherical/CutStep.lean`: one cut whose wall is a circle gives the HNN extension (`cut_step`).
+* `Aspherical/Timed.lean`, `TimedCut.lean`: Boolean conditions on a history and their soundness.
+* `Geometry/LData.lean` (generated data), `LAsph.lean` (all checks, `universal`), `LPoints.lean`,
+  `LIso.lean` (the history is the graph of `D.graph` on `VertL`; `exists_voltage`).
+* `Geometry/LTorus.lean`: `exists_torus`: `XX D.graph univ` is aspherical (`lem:Y`).
+
+Next: `lem:Theta`: the pullback of the covering of `XX` along `phi` is simply connected and acyclic
+(paper: `lem:compl` in each plane, then the union over the vertices).  Then `lem:torus`, `lem:U`, `lem:V`,
+the exchange, Davis, the degree argument.  Also still needed for `Voltage.IsSub`: `L_1` with `A`.
 
 ## Open: `OpenDim4` (a `Witness 4`)
 DESIGN.md "from scratch" items 2-9, and:
