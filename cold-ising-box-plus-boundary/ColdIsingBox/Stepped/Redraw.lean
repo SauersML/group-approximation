@@ -90,7 +90,7 @@ theorem sq_massMean_sub_le (K K₀ : Finset ι) (φ : ι → ι) (maps : ∀ x �
     unfold massSq
     have sum : (∑ x ∈ K, m x * (g (φ x) - c) ^ 2) * (∑ x ∈ K₀, m x) ≤
         A * (∑ y ∈ K₀, m y * (g y - c) ^ 2) * ∑ x ∈ K, m x := by
-      rw [fibre, sum_mul, mul_sum, sum_mul]
+      rw [fibre, sum_mul, mul_sum (s := K₀) (a := A), sum_mul]
       refine sum_le_sum fun y hy ↦ ?_
       have := mul_le_mul_of_nonneg_right (dens y hy) (sq_nonneg (g y - c))
       linarith
