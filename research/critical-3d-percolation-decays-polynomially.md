@@ -5,7 +5,7 @@ kind: claim
 title: "Critical percolation in dimension three and higher has a one-arm probability that decays at least as a power (a theorem of Demin and of Feng, December 2026; checked and rewritten here)"
 ---
 
-**Status (1 January 2027).** This is not our theorem. Polynomial decay was announced by D. Demin on 13 December 2026 and by Y. Feng on 17 December 2026. This page records it, and `critical-3d-percolation-decays-polynomially-proof` writes out Feng's proof for bond percolation. An AI agent wrote that page and checked each step. No person has checked it. We found no error. We have no Lean proof of our own yet.
+**Status (1 January 2027).** This is not our theorem. Polynomial decay was announced by D. Demin on 13 December 2026 and by Y. Feng on 17 December 2026. This page records it, and `critical-3d-percolation-decays-polynomially-proof` writes out Feng's proof for bond percolation. An AI agent wrote that page and checked each step. No person has checked it. We found no error. Since 2 January 2027 (UTC) there is also a Lean proof of ours for `d = 3`, bond percolation (see "Lean" below).
 
 **In plain words.** Open each edge of the cubic lattice with probability `p`, independently. There is a critical value `p_c` where infinite open paths first appear. At `p_c` there is no infinite path. This page is about how fast the chance of a long path dies: the chance that the origin reaches distance `n` is at most `C n^(-alpha)` for some `alpha > 0`.
 
@@ -28,6 +28,15 @@ Our searches of 1 January 2027 (arXiv, Zenodo, web) found these. So nothing on t
 
 1. **The exponent 1/3 cannot be improved in Feng's Proposition 1.** That proposition bounds a probability under a reweighted measure by the cube root of the ordinary one. The proof page shows, with binary trees, that no exponent above 1/3 holds there. Feng shows that 3 is the least exponent for which the convexity step works; this says that the inequality itself fails below it. It does **not** decide the best exponent in the path comparison itself, which Feng places between 1/3 and 1/2.
 2. **A natural route that cannot work.** One might hope to show that, at `p_c`, the chance of crossing from the box of side `m` to the box of side `2m` stays below 1, or that all crossing clusters join once that chance is close to 1. In high dimensions this is expected to be false and is proved under the two-point estimate: M. Aizenman, [*On the number of incipient spanning clusters*](https://arxiv.org/abs/cond-mat/9609240) (1997), has of order `L^(d-6)` spanning clusters for `d > 6`. We have not checked that paper. So an argument of this kind would have to use that `d ≤ 6`. Demin and Feng go another way: they look at scales where `pi` is nearly constant.
+
+## Lean
+
+Package `critical-3d-percolation-polynomial-decay` on the `palomar-packages` branch, Lean and Mathlib 4.37.0. The registry preflight passes at commit cf884ef04b; it is not submitted to the registry. Only the three standard axioms are used. The two compared theorems are, for bond percolation on `Z^3`:
+
+- `critical_bond_one_arm_polynomial_decay`: `pi(n) ≤ C n^(-a)` at `p_c` for all `n ≥ 1`;
+- `critical_bond_percolation_probability_le_power`: `theta(p) ≤ C (p - p_c)^b` for `p` in `[p_c, 1]`.
+
+The proof follows Feng's paper and reuses the block exploration of OpenAI's Lean proof (Apache-2.0). It is a second formalization: Demin's is earlier and covers more. Site percolation and `d > 3` are not in ours.
 
 ## What is open
 
