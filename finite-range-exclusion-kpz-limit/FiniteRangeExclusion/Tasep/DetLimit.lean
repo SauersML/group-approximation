@@ -479,7 +479,9 @@ theorem tendsto_det_Kent {α : Type*} {l : Filter α} [l.IsCountablyGenerated] {
     set F : Fin k → ℝ → ℝ := fun q =>
       (Ioi (s q - 1)).indicator fun u => B * Real.exp (-(2 * γ) * u) with hF
     have hFi : ∀ q, Integrable (F q) := fun q =>
-      ((exp_neg_integrableOn_Ioi (s q - 1) (by linarith : 0 < 2 * γ)).const_mul B).integrable_indicator
+      IntegrableOn.integrable_indicator (show IntegrableOn
+          (fun u => B * Real.exp (-(2 * γ) * u)) (Ioi (s q - 1)) from
+        (exp_neg_integrableOn_Ioi (s q - 1) (by linarith : 0 < 2 * γ)).const_mul B)
         measurableSet_Ioi
     have h1 : Integrable (fun x : Fin k × ℝ => ∑ q, (if x.1 = q then (1 : ℝ) else 0) * F q x.2) μ :=
       integrable_finsetSum _ fun q _ =>
@@ -885,6 +887,7 @@ theorem tendsto_det_Kent {α : Type*} {l : Filter α} [l.IsCountablyGenerated] {
             refine hdt.congr' (hzpos.mono fun i hi => ?_)
             have : (((Z i x - Z i x').toNat : ℕ) : ℤ) = Z i x - Z i x' :=
               Int.toNat_of_nonneg (by omega)
+            dsimp only
             rw [← Int.cast_natCast (R := ℝ) (Z i x - Z i x').toNat, this])
         have e : Real.exp (-(u' - u) ^ 2 / (4 * (X p - X q)))
             = Real.exp (-(u - u') ^ 2 / (4 * (X p - X q))) := by
@@ -892,6 +895,7 @@ theorem tendsto_det_Kent {α : Type*} {l : Filter α} [l.IsCountablyGenerated] {
           ring
         rw [e] at hloc
         refine hloc.congr' (hzpos.mono fun i hi => ?_)
+        dsimp only
         rw [if_pos ⟨hpq, hi⟩]
       have hAH := hA.sub hH
       refine hAH.congr fun i => ?_

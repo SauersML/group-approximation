@@ -210,7 +210,7 @@ theorem continuousOn_lppTail (r : ℕ) : ∀ {e : Fin n → ℕ}, Valid m e → 
       (f := fun u => Real.exp ((cornerCells m e).card * u) * lppTail m (advance e c.2) u)
       (μ := volume) (a := 0) (b := t + 1)
       (by
-        exact intervalIntegrable_iff'.1 (intervalIntegrable_exp_lppTail _ _ _ _))
+        exact (intervalIntegrable_iff' enorm_ne_top).1 (intervalIntegrable_exp_lppTail _ _ _ _))
     rw [uIcc_of_le (by linarith : (0 : ℝ) ≤ t + 1)] at h
     refine (h t ⟨ht0, by linarith⟩).mono_of_mem_nhdsWithin ?_
     refine mem_nhdsWithin.2 ⟨Iio (t + 1), isOpen_Iio, by simp, fun z hz => ?_⟩
@@ -351,7 +351,16 @@ theorem eOf_move {y x : Fin (n + 1) → ℤ} (hy : StrictAnti y) (hx : StrictAnt
       have h5 : (k : ℕ) ≤ (p : ℕ) := Fin.le_def.1 hkp
       omega
     · intro h k hk
-      have h1 := h k hk
+      have hi0 : 0 < (i : ℕ) := lt_of_le_of_lt (Nat.zero_le _) (Fin.lt_def.1 hk)
+      set p : Fin (n + 1) := ⟨(i : ℕ) - 1, by omega⟩ with hp
+      have hpi : p < i := Fin.lt_def.2 (by simp only [hp]; omega)
+      have hkp : k ≤ p := Fin.le_def.2 (by
+        have := Fin.lt_def.1 hk
+        simp only [hp]; omega)
+      have h1 := h p hpi
+      have h4 := gap_of_strictAnti hx hkp
+      have hpv : (p : ℕ) = (i : ℕ) - 1 := rfl
+      have h5 : x i + ((i : ℕ) : ℤ) < x k + ((k : ℕ) : ℤ) := by omega
       have h2 := h0 i
       have h3 : (i : ℕ) > (k : ℕ) := Fin.lt_def.1 hk
       rw [hXi] at hm ⊢
