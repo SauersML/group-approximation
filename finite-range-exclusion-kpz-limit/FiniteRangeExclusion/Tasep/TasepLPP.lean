@@ -47,7 +47,7 @@ theorem antitone_lppTail (e : Fin n → ℕ) : Antitone (lppTail m e) := by
 theorem ae_gE_nonneg {e : Fin n → ℕ} (he : Valid m e) :
     ∀ᵐ ω ∂weightLaw m n, 0 ≤ gE m e ω m n := by
   filter_upwards [ae_nonneg_weight] with ω hω
-  exact (gE_shift he (le_refl (0 : ℝ)) hω (fun c => by simp) m le_rfl n le_rfl).1
+  exact (gE_shift (ω := ω) (ω' := ω) he (le_refl (0 : ℝ)) hω (fun c => by simp) m le_rfl n le_rfl).1
 
 theorem lppTail_of_neg {e : Fin n → ℕ} (he : Valid m e) {t : ℝ} (ht : t < 0) :
     lppTail m e t = 1 := by
@@ -115,8 +115,9 @@ theorem lppTail_integral {e : Fin n → ℕ} (he : Valid m e) (hA : (cornerCells
     rw [e1, lintegral_indicator_one hs]
     exact (ofReal_measureReal (measure_ne_top _ _)).symm
   have main : lppTail m e t = ∑ c ∈ cornerCells m e, ∫ s in Ioi (0 : ℝ), F c s := by
-    have h := lintegral_gE he (φ := (Ioi t).indicator 1)
-      (measurable_one.indicator measurableSet_Ioi) hA
+    have h := lintegral_gE he
+      (measurable_one.indicator measurableSet_Ioi :
+        Measurable ((Ioi t).indicator (1 : ℝ → ℝ≥0∞))) hA
     rw [hset] at h
     have hterm : ∀ c : Fin m × Fin n, (∫⁻ s in Ioi (0 : ℝ),
         ENNReal.ofReal (Real.exp (-(k * s)))
@@ -209,9 +210,7 @@ theorem continuousOn_lppTail (r : ℕ) : ∀ {e : Fin n → ℕ}, Valid m e → 
       (f := fun u => Real.exp ((cornerCells m e).card * u) * lppTail m (advance e c.2) u)
       (μ := volume) (a := 0) (b := t + 1)
       (by
-        rw [← intervalIntegrable_iff_integrableOn_Icc_of_le (by positivity) |>.trans
-          (by rw [uIcc_of_le (by linarith : (0 : ℝ) ≤ t + 1)])]
-        exact intervalIntegrable_exp_lppTail _ _ _ _)
+        exact intervalIntegrable_iff'.1 (intervalIntegrable_exp_lppTail _ _ _ _))
     rw [uIcc_of_le (by linarith : (0 : ℝ) ≤ t + 1)] at h
     refine (h t ⟨ht0, by linarith⟩).mono_of_mem_nhdsWithin ?_
     refine mem_nhdsWithin.2 ⟨Iio (t + 1), isOpen_Iio, by simp, fun z hz => ?_⟩
@@ -249,8 +248,8 @@ theorem hasDerivAt_lppTail {e : Fin n → ℕ} (he : Valid m e) {t : ℝ} (ht : 
     exact ⟨Set.univ, univ_mem, ((by fun_prop : Measurable fun u : ℝ => Real.exp (k * u)).mul
       (antitone_lppTail _).measurable).aestronglyMeasurable⟩
   have h1 : HasDerivAt (fun t : ℝ => Real.exp (-(k * t))) (Real.exp (-(k * t)) * -k) t := by
-    have := ((hasDerivAt_id t).const_mul k).neg.exp
-    simpa only [id_eq, mul_one] using this
+    have := ((hasDerivAt_id t).const_mul (-k)).exp
+    simpa only [id_eq, mul_one, neg_mul] using this
   have h2 := h1.mul ((HasDerivAt.fun_sum hd).const_add 1)
   have hval : Real.exp (-(k * t)) * -k
         * (1 + ∑ c ∈ cornerCells m e, ∫ u in (0 : ℝ)..t,
@@ -296,7 +295,7 @@ theorem valid_eOf (y : Fin (n + 1) → ℤ) (m : ℕ) {x : Fin (n + 1) → ℤ} 
 theorem nonneg_of_ge {y x : Fin (n + 1) → ℤ} (hy : StrictAnti y) (hyx : y ≤ x)
     (j : Fin (n + 1)) : 0 ≤ x j + ((j : ℕ) : ℤ) - (y (Fin.last n) + n) := by
   have := gap_of_strictAnti hy (Fin.le_last j)
-  have := hyx j
+  have : y j ≤ x j := hyx j
   rw [Fin.val_last] at *
   omega
 
@@ -325,7 +324,7 @@ theorem eOf_move {y x : Fin (n + 1) → ℤ} (hy : StrictAnti y) (hx : StrictAnt
   have hcorner : i ∈ corners m (eOf y m x)
       ↔ StrictAnti (Function.update x i (x i + 1)) ∧ eOf y m x i < m := by
     rw [hfree]
-    simp only [corners, mem_filter, mem_univ, true_and]
+    simp only [corners, Finset.mem_filter, Finset.mem_univ, true_and]
     rw [and_comm]
     refine and_congr_left fun hm => ?_
     have hXi : eOf y m x i = (x i + ((i : ℕ) : ℤ) - c).toNat := by
@@ -425,7 +424,7 @@ theorem semi_tasep_eq_lppTail {y : Fin (n + 1) → ℤ} (hy : StrictAnti y) (m :
       = f x + ∫ v in (0 : ℝ)..u, Real.exp (N * v) * ∑ i, R.semi v f (R.move i x) := by
     intro x u hu
     have hcont : ∀ z, Continuous fun v => R.semi v f z := fun z =>
-      continuous_iff_continuousAt.2 fun v => (Rings.hasDerivAt_semi R hft v z).continuousAt
+      continuous_iff_continuousAt.2 fun v => (Rings.hasDerivAt_semi hft v z).continuousAt
     have hder : ∀ v ∈ uIcc 0 u, HasDerivAt (fun v => Real.exp (N * v) * R.semi v f x)
         (Real.exp (N * v) * ∑ i, R.semi v f (R.move i x)) v := by
       intro v hv
@@ -434,7 +433,7 @@ theorem semi_tasep_eq_lppTail {y : Fin (n + 1) → ℤ} (hy : StrictAnti y) (m :
         Rings.abs_semi_le (nonneg_tasepRings _) hv.1 hfb z
       have htm : R.Tame (R.semi v f) := Rings.tame_of_bounded hbd
       have h1 : HasDerivAt (fun h => R.semi h (R.semi v f) x) (R.gen (R.semi v f) x) 0 := by
-        have h := Rings.hasDerivAt_semi R htm 0 x
+        have h := Rings.hasDerivAt_semi htm 0 x
         have hgt : R.Tame (R.gen (R.semi v f)) := by
           refine Rings.tame_of_bounded (M := (n + 1 : ℕ) * 1 + (n + 1 : ℕ) * 1) fun z => ?_
           rw [hR, gen_tasepRings]
@@ -444,14 +443,14 @@ theorem semi_tasep_eq_lppTail {y : Fin (n + 1) → ℤ} (hy : StrictAnti y) (m :
             simp
           · rw [abs_mul, Nat.abs_cast]
             exact mul_le_mul_of_nonneg_left (hbd z) (Nat.cast_nonneg _)
-        rwa [Rings.semi_zero R hgt] at h
+        rwa [Rings.semi_zero hgt] at h
       have h2 : HasDerivAt (fun s => R.semi s f x) (R.gen (R.semi v f) x) v := by
         have h3 : HasDerivAt (fun s : ℝ => s - v) 1 v := (hasDerivAt_id v).sub_const v
         have h4 := HasDerivAt.comp v (h₂ := fun h => R.semi h (R.semi v f) x)
           (by rwa [sub_self]) h3
         rw [mul_one] at h4
         refine h4.congr_of_eventuallyEq (Eventually.of_forall fun s => ?_)
-        have := congrFun (Rings.semi_add R hft (s - v) v) x
+        have := congrFun (Rings.semi_add hft (s - v) v) x
         rw [sub_add_cancel] at this
         exact this
       have h5 : HasDerivAt (fun v : ℝ => Real.exp (N * v)) (Real.exp (N * v) * N) v := by
@@ -465,7 +464,7 @@ theorem semi_tasep_eq_lppTail {y : Fin (n + 1) → ℤ} (hy : StrictAnti y) (m :
       ((by fun_prop : Continuous fun v : ℝ => Real.exp (N * v)).mul
         (continuous_finsetSum _ fun i _ => hcont _)).intervalIntegrable _ _
     have h := intervalIntegral.integral_eq_sub_of_hasDerivAt hder hint
-    rw [h, mul_zero, Real.exp_zero, one_mul, Rings.semi_zero R hft]
+    rw [h, mul_zero, Real.exp_zero, one_mul, Rings.semi_zero hft]
     ring
   -- the last passage model
   have hv : ∀ x ∈ S, ∀ i, Valid m (eOf y m (R.move i x)) := fun x hx i =>
@@ -477,7 +476,7 @@ theorem semi_tasep_eq_lppTail {y : Fin (n + 1) → ℤ} (hy : StrictAnti y) (m :
     have hex := valid_eOf y m hx.1
     have h0 : lppTail m (eOf y m x) 0 = f x := by
       have hlast : eOf y m x (Fin.last n) = m ↔ ¬ x (Fin.last n) < y (Fin.last n) + m := by
-        have := hx.2 (Fin.last n)
+        have : y (Fin.last n) ≤ x (Fin.last n) := hx.2 (Fin.last n)
         unfold eOf
         rw [Fin.val_last]
         omega
@@ -489,7 +488,7 @@ theorem semi_tasep_eq_lppTail {y : Fin (n + 1) → ℤ} (hy : StrictAnti y) (m :
         have : x (Fin.last n) < y (Fin.last n) + m := by
           by_contra hc
           refine hdone fun j => le_antisymm (hex.2 j) ?_
-          exact (hlast.2 hc) ▸ hex.1 (Fin.le_last j)
+          exact le_of_eq_of_le (hlast.2 hc).symm (hex.1 (Fin.le_last j))
         simp [hf, this]
     have hsum : ∀ v, ∑ j ∈ corners m (eOf y m x),
           (lppTail m (advance (eOf y m x) j) v - lppTail m (eOf y m x) v)
@@ -506,7 +505,7 @@ theorem semi_tasep_eq_lppTail {y : Fin (n + 1) → ℤ} (hy : StrictAnti y) (m :
         rw [sum_sub_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
       rw [e2]
       simp only [e1]
-      rw [sum_ite_mem, univ_inter]
+      rw [sum_ite_mem, Finset.univ_inter]
     have hder : ∀ v ∈ Ioo 0 u, HasDerivAt
         (fun v => Real.exp (N * v) * lppTail m (eOf y m x) v)
         (Real.exp (N * v) * ∑ i, lppTail m (eOf y m (R.move i x)) v) v := by
@@ -542,7 +541,7 @@ theorem semi_tasep_eq_lppTail {y : Fin (n + 1) → ℤ} (hy : StrictAnti y) (m :
         (fun v => Real.exp (N * v) * ∑ i, R.semi v f (R.move i x)) volume 0 u :=
       ((by fun_prop : Continuous fun v : ℝ => Real.exp (N * v)).mul
         (continuous_finsetSum _ fun i _ => continuous_iff_continuousAt.2 fun v =>
-          (Rings.hasDerivAt_semi R hft v _).continuousAt)).intervalIntegrable _ _
+          (Rings.hasDerivAt_semi hft v _).continuousAt)).intervalIntegrable _ _
     have i2 : IntervalIntegrable
         (fun v => Real.exp (N * v) * ∑ i, lppTail m (eOf y m (R.move i x)) v) volume 0 u := by
       have : ContinuousOn (fun v => Real.exp (N * v)

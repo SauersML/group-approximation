@@ -78,7 +78,7 @@ theorem above_induction {b : ℕ → ℕ} (hb : Antitone b) {P : ℕ → ℕ →
   induction i with
   | zero => exact fun j h _ => hpath 0 j ⟨h, Or.inl rfl⟩
   | succ i ih =>
-    intro j h _
+    rintro j h -
     induction j, h using Nat.le_induction with
     | base =>
       exact hpath _ _ ⟨le_rfl, Or.inr (by simpa using hb (Nat.le_succ i))⟩
@@ -101,9 +101,9 @@ theorem lppB_le_max {b : ℕ → ℕ} (hb : Antitone b) {β β₁ β₂ ω : ℕ
     simpa only [e] using h i j hp
   · simp only [lppB_interior _ _ _ _ _ hc]
     rw [max_add_add_right]
-    gcongr
-    exact max_le (h1.trans (max_le_max (le_max_left _ _) (le_max_left _ _)))
-      (h2.trans (max_le_max (le_max_right _ _) (le_max_right _ _)))
+    refine add_le_add (max_le ?_ ?_) le_rfl
+    exacts [h1.trans (max_le_max (le_max_left _ _) (le_max_left _ _)),
+      h2.trans (max_le_max (le_max_right _ _) (le_max_right _ _))]
 
 theorem lppB_mono {b : ℕ → ℕ} (hb : Antitone b) {β β' ω : ℕ → ℕ → ℝ}
     (h : ∀ i j, OnPath b i j → β i j ≤ β' i j) {i j : ℕ} (hij : b i ≤ j) :
@@ -320,6 +320,7 @@ theorem maximal_exp_sum {r θ c : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ)
     refine (lintegral_mono (g := fun y => ENNReal.ofReal (Real.exp (-θ * x) * M ^ n
       * Real.exp (θ * c)) * ENNReal.ofReal (Real.exp (-θ * y))) fun y => ?_).trans ?_
     · refine (measure_mono fun s hs => hmem y s hs).trans ((ih (x - (c - y))).trans_eq ?_)
+      beta_reduce
       rw [← ENNReal.ofReal_mul (by positivity)]
       congr 1
       have e : Real.exp (-θ * (x - (c - y)))

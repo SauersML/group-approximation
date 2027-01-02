@@ -1505,12 +1505,14 @@ theorem le_integral_flux (K : ℕ) (hK : 0 < K) {t : ℝ} (ht : 0 ≤ t) :
       (f := fun ω => cutFlux K (runFinite (exclusion jumpOne) ω N t η)) (C := (K : ℝ) + 1)
       (ae_of_all _ fun ω => by rw [Real.norm_eq_abs]; exact cB _)
     simpa using this
+  have i3' : Integrable (fun η => ∫ s in Ioc 0 t, configMean atBond N (max s 0) η)
+      (productLaw ν) := i3.integral_prod_left
   have i4 : Integrable (fun η => (∫ s in Ioc 0 t, configMean atBond N (max s 0) η) - t ^ 2 / K)
-      (productLaw ν) := i3.integral_prod_left.sub (integrable_const _)
+      (productLaw ν) := i3'.sub (integrable_const _)
   have pt : ∀ η, (∫ s in Ioc 0 t, configMean atBond N (max s 0) η) - t ^ 2 / K
       ≤ boxMean N (cutFlux K) t (η, 0) := fun η => le_boxMean_cutFlux K N hK hN ht η
   have := integral_mono i4 il pt
-  rwa [integral_sub i3.integral_prod_left (integrable_const _), integral_const, probReal_univ,
+  rwa [integral_sub i3' (integrable_const _), integral_const, probReal_univ,
     one_smul, integral_integral_swap i3] at this
 
 end FiniteRangeExclusion.Tasep

@@ -92,7 +92,7 @@ theorem levelMap_bijective (hm : Function.Injective m) :
     subst this
     have h3 := eq_of_heq h2
     rw [Fin.mk.injEq] at h3
-    rw [Fin.ext h3]
+    exact congrArg (Sigma.mk p) (Fin.ext h3)
   · rintro ⟨j, z⟩
     have hz : 0 < levelFun m a j := lt_of_le_of_lt (Nat.zero_le _) z.isLt
     unfold levelFun at hz
@@ -102,9 +102,7 @@ theorem levelMap_bijective (hm : Function.Injective m) :
       exact hp (if_neg h)
     have hj : m p = j := Fin.ext hpj
     subst hj
-    refine ⟨⟨p, ⟨z, ?_⟩⟩, rfl⟩
-    have := z.isLt
-    rwa [levelFun_apply m a hm] at this
+    exact ⟨⟨p, ⟨z, lt_of_lt_of_eq z.isLt (levelFun_apply m a hm p)⟩⟩, rfl⟩
 
 theorem det_Kt_levels (hm : Function.Injective m) (y : Fin (n + 1) → ℤ) (t : ℝ) :
     (1 - Matrix.of (Kt y t (levelFun m a))).det
@@ -135,7 +133,7 @@ theorem fredholmDet_cells {k : ℕ} (a : Fin k → ℕ) (b : Fin k → ℝ) {δ 
   set s : Set (Fin k × ℝ) := {x | 0 ≤ Z x ∧ Z x < a x.1} with hs
   have hZm : Measurable Z := by
     refine measurable_from_prod_countable_right fun p => ?_
-    exact Int.measurable_floor.comp ((measurable_const.sub measurable_id).div_const _)
+    exact Int.measurable_floor.comp (by fun_prop : Measurable fun y : ℝ => (b p - y) / δ)
   have hsm : MeasurableSet s := by
     have ha : Measurable fun x : Fin k × ℝ => (a x.1 : ℤ) :=
       (measurable_of_countable fun p : Fin k => (a p : ℤ)).comp measurable_fst
@@ -179,8 +177,9 @@ theorem fredholmDet_cells {k : ℕ} (a : Fin k → ℕ) (b : Fin k → ℝ) {δ 
       omega⟩⟩ with hg
   set ν : Measure s := Measure.comap Subtype.val μ with hν
   have hmap : ν.map Subtype.val = μ.restrict s := map_comap_subtype_coe hsm μ
-  have : SigmaFinite ν := (MeasurableEmbedding.subtype_coe hsm).sigmaFinite_comap μ
   have : SigmaFinite (ν.map Subtype.val) := by rw [hmap]; infer_instance
+  have : SigmaFinite ν :=
+    SigmaFinite.of_map ν measurable_subtype_coe.aemeasurable this
   rw [← hmap, fredholmDet_map ν Subtype.val measurable_subtype_coe K' hK'm]
   letI : MeasurableSpace (Σ p : Fin k, Fin (a p)) := ⊤
   have : MeasurableSingletonClass (Σ p : Fin k, Fin (a p)) := ⟨fun _ => trivial⟩
@@ -259,6 +258,7 @@ theorem measurable_cut {α : Type*} [MeasurableSpace α] {s : Set α} {K : α �
   classical
   exact Measurable.ite ((measurable_fst hs).inter (measurable_snd hs)) hK measurable_const
 
+set_option maxHeartbeats 2000000 in
 /-- **The limit of the determinant for finitely many particles.** -/
 theorem tendsto_det_Kent {α : Type*} {l : Filter α} [l.IsCountablyGenerated] {k : ℕ}
     {T C : ℝ} (hT : 0 < T) (hC : 0 ≤ C) {δ t : α → ℝ} {c : α → ℤ} {n : α → ℕ}
@@ -337,7 +337,7 @@ theorem tendsto_det_Kent {α : Type*} {l : Filter α} [l.IsCountablyGenerated] {
   have hVm : MeasurableSet V := measurableSet_lt hsm measurable_snd
   have hZm : ∀ i, Measurable (Z i) := fun i => by
     refine measurable_from_prod_countable_right fun p => ?_
-    exact Int.measurable_floor.comp ((measurable_const.sub measurable_id).div_const _)
+    exact Int.measurable_floor.comp (by fun_prop : Measurable fun y : ℝ => (b i p - y) / δ i)
   have hSm : ∀ i, MeasurableSet (S i) := fun i => by
     have ha : Measurable fun x : Fin k × ℝ => (a i x.1 : ℤ) :=
       (measurable_of_countable fun p : Fin k => (a i p : ℤ)).comp measurable_fst
@@ -346,9 +346,16 @@ theorem tendsto_det_Kent {α : Type*} {l : Filter α} [l.IsCountablyGenerated] {
     intro i
     have h1 : Measurable fun q : (Fin k × ℤ) × (Fin k × ℤ) =>
         (δ i)⁻¹ * K i q.1.1 q.1.2 q.2.1 q.2.2 := measurable_of_countable _
-    exact h1.comp (((measurable_fst.comp measurable_fst).prodMk
-      ((hZm i).comp measurable_fst)).prodMk ((measurable_fst.comp measurable_snd).prodMk
-      ((hZm i).comp measurable_snd)))
+    have h2 : Measurable fun x : (Fin k × ℝ) × (Fin k × ℝ) =>
+        ((x.1.1, Z i x.1), (x.2.1, Z i x.2)) :=
+      ((measurable_fst.comp measurable_fst).prodMk ((hZm i).comp measurable_fst)).prodMk
+        ((measurable_fst.comp measurable_snd).prodMk ((hZm i).comp measurable_snd))
+    have e : Function.uncurry (K' i)
+        = (fun q : (Fin k × ℤ) × (Fin k × ℤ) => (δ i)⁻¹ * K i q.1.1 q.1.2 q.2.1 q.2.2)
+          ∘ fun x : (Fin k × ℝ) × (Fin k × ℝ) =>
+            ((x.1.1, Z i x.1), (x.2.1, Z i x.2)) := rfl
+    rw [e]
+    exact h1.comp h2
   have hJm : ∀ i, Measurable (Function.uncurry (J i)) := fun i =>
     ((hwm.comp measurable_fst).mul (hK'm i)).div (hwm.comp measurable_snd)
   -- both sides after conjugation
