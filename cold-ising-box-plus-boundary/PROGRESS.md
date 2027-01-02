@@ -461,3 +461,23 @@ Fixed two hypotheses which were asked for all sets `R` and so could not be met:
 distance hypotheses of `exists_log_mass_cells` (now only for `R ∈ 𝒦`).  Watch for this in the
 assembly: `Envs Q₀ … b R` can only hold for `R` near the block, and the step has infinitely many
 bad plaquettes.
+
+## After L10 (assembly pieces, newest)
+
+* `BlockBoxes.lean`: `Block.boxes`, every box L10 asks for, for a normal block.
+* `LogSub.lean`, `Cancel.lean`, `LogDiff.lean`: two fields with the same ends; sets away from
+  the difference cancel (`exists_log_mass_diff`).
+* `XSum.lean`: x-parts of a window against `psi n_R` of the sets inside (`sum_xT_sub_congr`).
+* `CostDiff.lean`: costs of two classes are sums of excesses (`cost_sub_eq`).
+* `LogRatio.lean`: **L14** (`exists_log_ratio`): `log mass - log baseField - sum over middle
+  sets` is the same for two fields with the same ends, up to the L10 errors.  Junction times
+  must be clear with a deep radius `Rw` (block radius `r`, `A = j+r+1`, `B = k-r-1`).
+* `Inner.lean`, `BlockInner.lean`: `Theta`, `n_R`, x-parts and the block weight depend on the
+  field between two clear times only.
+* `SymBlock.lean`, `DefectOf.lean`: a normal block of a cut becomes a defect block of the strip
+  model (`exists_defect_block`): moved to position 0, symmetric tails, same weight.  Needs
+  `s` even, `r` large against `rm`.
+
+Next: code a cut as a strip word (signs are `signB`, defects `Model.code`), so that
+`exists_words_ge` gives `mass_le` of `exists_wordModel_of_strips`; `rho` from `LogRatio`;
+then L16 (`CellLetters` + `cellSum_le_cost2`), L17, atypical words and end data (DESIGN 11).
