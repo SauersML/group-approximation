@@ -92,9 +92,16 @@ Done:
   finite determinant, Fredholm determinant of `limitKernel`).
 * `ProbLimit`: `tendsto_tasep_prob` (finitely many particles, one-sided data).
 
-Next: match `limitKernel` with `hitKernel` / `extKernel` (`v = -a`,
-`W -> -W`); general two sided starts; tightness; `KPZExists`;
-`Donsker.EveryStartAt`.
+* `Identify`: `limitKernel_eq`, the limit kernel is the MQR kernel for data
+  on `[0, oo)`. `Semigroup`: `integral_S_gaussian`.
+
+Next, two sided starts. For data shifted by `L`, the one sided kernel equals
+`int (H^- S^+ + S^- H^+ - H^- H^+)` with `H^-` the hit before time `L`,
+exactly: split Brownian motion from `(-L, v)` at time `0`, reverse the first
+part (symmetry of the heat kernel), use that `S_{t,x-s}(B_s)` is a martingale
+(`integral_S_gaussian`). Prove on a dyadic grid by telescoping, then refine.
+Then `L -> oo` under the determinant, removal of far particles,
+several times, tightness, `KPZExists`, `Donsker.EveryStartAt`.
 
 Needed from the process of the Challenge (whoever ports Harris): for finitely
 many TASEP particles the law of `state (exclusion (single 1 1))` is
