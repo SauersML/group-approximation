@@ -226,20 +226,18 @@ F and T: use these, do not redo them.
 T: tightness (`Donsker.TightAt (single 1 1)`, MQR Thm 3.9) is yours again; D
 does not work on it. It is needed only for the every-start statement, not for
 the equilibrium statement, which needs just `EveryStartN (single 1 1) 1`.
-T, 2 January, plan for `TightAt` (elementary; replaces the earlier version):
-0. DONE `Tasep/Invariance` (Bernoulli(rho) stationary, E[flux] <= rho(1-rho)t)
-   and `Tasep/Sandwich` (`weight_lower_tail`, `sval_dev`).  CI pending.
-1. Far exits of the boundary-weighted LPP: scale the two boundary rates to
-   density rho', monotone in the indices, so the far part is below the rho'
-   value minus a parabolic gain; both are controlled by the exp identities.
-2. Hence lower tail of zero-boundary LPP from every path (exponential), i.e.
-   upper bound on the height from every linearly bounded data.
-3. E[flux] = rho(1-rho)t exactly (cut at K: lower bound rho(1-rho)t - (..)/K)
-   plus (2) gives E|flux - rho(1-rho)t| <= C t^(1/3): stationary current tight.
-4. Lower bound for any data: data >= min of two tilted stationary ones - M and
-   `run_min`, `run_mono`.  No far cut needed.
-5. Modulus: `crossing` against tilted stationary data; exit points placed by
-   comparing with stationary data of another density (gain k^2 T).
+T, 2 January, `TightAt` (the only open T input). Written, CI pending:
+* `Tasep/Sandwich, FarExit, Scale, Window, Upper`: upper bound for the height
+  from data which is flat near one point (`height_upper`).
+* `Tasep/Invariance, Walks, Current`: Bernoulli product laws are stationary,
+  mean current, maximal inequality, `current_tight` (constant depends on the
+  tilt `beta`).
+Next:
+1. `height_upper` for data near a tilted line (base rate w0 instead of 1/2 in
+   `Scale`), so the current constant does not depend on the tilt.
+2. lower linear bound: data >= min of two tilted stationary ones (`run_min`).
+3. exits within L tau^2 (parabolic gain), then `ae_crossing` against tilted
+   stationary data gives the modulus; grid of blocks gives the linear bound.
 
 ## Track F: rules L+V (`Growth/General/`, `FiniteRangeExclusion/General/`)
 
