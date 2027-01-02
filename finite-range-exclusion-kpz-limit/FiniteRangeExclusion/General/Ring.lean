@@ -118,7 +118,7 @@ theorem proj_moveH [NeZero (2 * M)] (hmM : 4 * m + 4 < 2 * M) {x : ℤ} (hx1 : -
         (proj h).2 + gain (proj h).1 (flipSet x w)) := by
   classical
   obtain ⟨ho, hb⟩ := occ_moveH hmM b
-  have conf : (proj (moveH (x : ZMod (2 * M)) w h)).1 = fun y =>
+  have conf : (proj (moveH (x : ZMod (2 * M)) w h)).1 = fun y : ℤ =>
       if (y : ZMod (2 * M)) ∈ (flipSet x w).image (fun z : ℤ => (z : ZMod (2 * M)))
         then !(proj h).1 y else (proj h).1 y := by
     funext y
@@ -182,11 +182,11 @@ theorem proj_moveH [NeZero (2 * M)] (hmM : 4 * m + 4 < 2 * M) {x : ℤ} (hx1 : -
         have f : (Finset.Ico 0 e).filter (fun y => y ∈ flipSet x w) =
             (flipSet x w).filter (fun y => 0 ≤ y) := by
           ext y
-          rw [mem_filter, mem_filter, mem_Ico]
+          rw [mem_filter, mem_filter, Finset.mem_Ico]
           exact ⟨fun a => ⟨a.2, a.1.1⟩, fun a => ⟨⟨a.2, (flips y a.1).2⟩, a.1⟩⟩
         rw [← f, sum_filter, ← sum_add_distrib]
         refine sum_congr rfl fun y hy => ?_
-        rw [mem_Ico] at hy
+        rw [Finset.mem_Ico] at hy
         rw [same y (by omega) (by omega)]
         exact diff y
       have s2 : ∑ y ∈ (flipSet x w).filter (fun y => 0 ≤ y),
@@ -202,7 +202,7 @@ theorem proj_moveH [NeZero (2 * M)] (hmM : 4 * m + 4 < 2 * M) {x : ℤ} (hx1 : -
       have s1 : ∑ y ∈ Finset.Ico e 0, stepOf ((proj h').1 y) =
           ∑ y ∈ Finset.Ico e 0, stepOf ((proj h).1 y) := by
         refine sum_congr rfl fun y hy => ?_
-        rw [mem_Ico] at hy
+        rw [Finset.mem_Ico] at hy
         rw [same y (by omega) (by omega), if_neg fun a => by
           have := (flips y a).2
           omega]
