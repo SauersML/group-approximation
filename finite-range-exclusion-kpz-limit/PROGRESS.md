@@ -255,3 +255,9 @@ Also (F, for `NOASEP.md` and the corner theorem): `Tasep.tasep_cornerStarts`
 
 See NOASEP.md (unreviewed). Next: Lean for the sum bound, then port
 main's Growth/Law and Growth/Starts relative to ExclusionLimit.
+
+Lean: `Growth/OneSided/Ring.lean` has the core inequality on the ring with a
+tilted weight (`sum_product_le`: summed over all sites, the product of the
+two influences is at most twice the backward one; exact, every `c`).  CI
+pending.  Next: the Duhamel formula between the asymmetries `0` and `c`
+under the tilted weight, the balance `sum over y`, and `ExclusionsAgree`.
