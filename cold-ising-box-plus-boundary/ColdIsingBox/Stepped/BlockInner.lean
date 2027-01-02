@@ -9,6 +9,7 @@ public import ColdIsingBox.Stepped.Inner
 public import ColdIsingBox.Stepped.XSum
 public import ColdIsingBox.Stepped.BlockWeight
 public import ColdIsingBox.Stepped.Window
+public import ColdIsingBox.Stepped.WordLower
 
 /-!
 # The weight of a block depends on its field between its ends only
