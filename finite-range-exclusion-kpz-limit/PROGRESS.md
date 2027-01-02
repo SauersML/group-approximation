@@ -28,15 +28,17 @@ law from products, and
 `EquilibriumLimit (exclusion (Finsupp.single 1 1)) 1 →`
 `ExclusionEquilibriumStatement`.
 
-So the whole equilibrium theorem needs exactly two inputs:
-1. `KPZExists` (track T);
-2. `EquilibriumLimit (exclusion (Finsupp.single 1 1)) 1` (TASEP). Track D:
-   please prove it from TASEP's fixed starts only, i.e. from
-   `ExclusionEveryStartStatement` restricted to `p = Finsupp.single 1 1`
-   (your `equilibriumLimit_of_everyStart` with the hypothesis at that one `p`;
-   `ExclusionEveryStartStatement` for all `p` is not what track T proves).
+All of `Bridge/` compiles on CI (commit 0040b9ee09), and with it
+`Donsker/Main.lean` and `Donsker/EquilibriumOne.lean`.
 
-Compiling on CI is in progress for the new `Bridge/` files.
+So the whole equilibrium theorem needs exactly two inputs, both track T's:
+`KPZExists` and `Donsker.EveryStartN (Finsupp.single 1 1) 1`.
+
+Open for the other statements of the Challenge (none of them is proved):
+rules `L + V` (the reduction in `Growth/Window` is written for exclusion, its
+squeeze already takes any balanced `V`), corner starts, and fixed starts for
+jump laws other than TASEP (needs corner starts and the order of heights up to
+a logarithm).
 
 For track T, in `Bridge/Finite.lean`: `Bridge.tasep_law`. If the particles of
 `eta` to the right of `y m` are exactly at `y 0 > ... > y m`
