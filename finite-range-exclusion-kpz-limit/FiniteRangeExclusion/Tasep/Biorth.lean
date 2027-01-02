@@ -93,7 +93,7 @@ theorem Rop_zero (t : ℝ) : Rop t 0 = 0 := by
 
 theorem PolyDeg.Rop {m : ℕ} {p : ℤ → ℝ} (hp : PolyDeg m p) (t : ℝ) : PolyDeg m (Rop t p) := by
   unfold PolyDeg
-  rw [(nabla_iterate_Rop hp t (m + 1)).1, show nabla^[m + 1] p = 0 from hp, Rop_zero]
+  rw [(nabla_iterate_Rop hp t (m + 1)).1, show Tasep.nabla^[m + 1] p = 0 from hp, Rop_zero]
 
 /-- `Rop t` undoes `Rop (-t)`. -/
 theorem Rop_Rop_neg {m : ℕ} {p : ℤ → ℝ} (hp : PolyDeg m p) (t : ℝ) :
@@ -131,12 +131,15 @@ theorem Rop_Rop_neg {m : ℕ} {p : ℤ → ℝ} (hp : PolyDeg m p) (t : ℝ) :
     simp only [hG, Rop]
     rw [tsum_mul_left]
   have e2 : ∑' q, G q = p v := by
-    rw [← (HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).tsum_eq G,
-      ((HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).summable_iff.2 hsum).tsum_sigma,
-      tsum_eq_single 0]
-    · rw [tsum_fintype, sum_coe_sort (antidiagonal 0) fun q => G q]
+    rw [← (HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).tsum_eq G]
+    refine (((HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).summable_iff.2
+      hsum).tsum_sigma).trans ?_
+    rw [tsum_eq_single 0]
+    · change ∑' q : antidiagonal 0, G q = p v
+      rw [tsum_fintype, sum_coe_sort (antidiagonal 0) fun q => G q]
       simp [hG, pois]
     · intro n hn
+      change ∑' q : antidiagonal n, G q = 0
       rw [tsum_fintype, sum_coe_sort (antidiagonal n) fun q => G q]
       have h1 : ∀ q ∈ antidiagonal n, G q
           = (t ^ q.1 * (-t) ^ q.2 * (n.choose q.1 : ℝ)) * (p (v + n) / (n ! : ℝ)) := by
@@ -204,7 +207,10 @@ theorem tsum_F_mul_poly (t : ℝ) (M c : ℤ) {m : ℕ} : ∀ (k : ℕ) (p : ℤ
         simp [nabla_apply]
       rw [this]
       unfold PolyDeg at *
-      rw [nabla_iterate_sub, hp, show nabla^[m + 1] (nabla p) = 0 from hp.nabla, sub_zero])
+      have hn : nabla^[m + 1] (nabla p) = 0 := by
+        rw [← Function.iterate_succ_apply, Function.iterate_succ_apply', hp, nabla_zero]
+      rw [nabla_iterate_sub, hp, hn, sub_zero])
+    have hpn : PolyDeg m (nabla p) := PolyDeg.nabla hp
     have hstep : ∀ z : ℕ, F (-((k + 1 : ℕ) : ℤ)) t (M + z - c) * p (M + z)
         = F (-(k : ℤ)) t (M - c + z) * p (M + z)
           - F (-(k : ℤ)) t (M - c + 1 + z) * p (M + z) := by
@@ -227,7 +233,7 @@ theorem tsum_F_mul_poly (t : ℝ) (M c : ℤ) {m : ℕ} : ∀ (k : ℕ) (p : ℤ
       · push_cast
         ring
     rw [tsum_congr hstep, hA.tsum_sub hB, hshift, ← hA.tsum_sub hC, Function.iterate_succ_apply,
-      ← ih (nabla p) hp.nabla (by push_cast at hc ⊢; omega)]
+      ← ih (nabla p) hpn (by push_cast at hc ⊢; omega)]
     refine tsum_congr fun z => ?_
     rw [e0, nabla_apply, mul_sub]
 
@@ -244,6 +250,7 @@ theorem tsum_pois_mul (t : ℝ) (M c : ℤ) (hc : M ≤ c) (h : ℤ → ℝ) :
       have : F 0 t (M + z - c) = 0 := by
         change pois t _ = 0
         rw [pois, if_neg (by omega)]
+      change F 0 t (M + z - c) * h (M + z) = 0
       rw [this, zero_mul]
   rw [← (add_right_injective d).tsum_eq hsupp]
   refine tsum_congr fun s => ?_

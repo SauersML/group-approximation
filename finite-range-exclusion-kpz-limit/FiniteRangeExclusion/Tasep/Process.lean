@@ -54,7 +54,7 @@ theorem tasep_move_le (i : Fin N) (x : Fin N → ℤ) : x ≤ (tasepRings N).mov
     rw [Function.update_apply]
     split_ifs with h
     · rw [h]
-      omega
+      exact (lt_add_one _).le
     · exact le_rfl
   · exact le_rfl
 
@@ -140,7 +140,7 @@ theorem gen_point {x z : Fin N → ℤ} (hx : StrictAnti x) (hz : StrictAnti z) 
 theorem summable_weight_mul (y : Fin N → ℤ) (t : ℝ) {f : (Fin N → ℤ) → ℝ} {M : ℝ}
     (hf : ∀ z, |f z| ≤ M) :
     Summable fun l => (tasepRings N).weight t l * f ((tasepRings N).run y l) :=
-  (Rings.tame_of_bounded hf : (tasepRings N).Tame f).summable _ t y
+  (Rings.tame_of_bounded hf : (tasepRings N).Tame f).summable t y
 
 open scoped Classical in
 /-- **The forward equation.** -/
@@ -206,7 +206,7 @@ theorem transP_eq_zero_of_last_lt {m : ℕ} {y : Fin (m + 1) → ℤ} (hy : Stri
   have : (tasepRings (m + 1)).run y l ≠ x := by
     intro e
     rw [e] at hr
-    omega
+    exact absurd h (not_lt.2 hr)
   rw [point, if_neg this, mul_zero]
 
 /-- **Schütz's formula for the Markov chain.** -/
