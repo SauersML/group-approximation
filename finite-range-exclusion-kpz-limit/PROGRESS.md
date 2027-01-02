@@ -134,6 +134,11 @@ F: to reach `EquilibriumLimit` you need only those two hypotheses of
 `equilibrium_of_fdd`. T: a Skorokhod representation is not needed, use
 `tendsto_integral_of_continuous_convergence` (`Approx`).
 
+* `EquilibriumOne` (NEW, shrinks T's task): `equilibriumStatement_of_oneTime :
+  KPZExists -> EveryStartN (single 1 1) 1 -> ExclusionEquilibriumStatement`.
+  The first main theorem needs from T ONLY: TASEP from converging fixed starts
+  (linear bound), finitely many points at ONE time, converges to the kernel.
+  No tightness, no several times, no random starts.
 * `ChainLaw`: `chainKernel`, the law whose means are `chainMean`.
 * `ExclusionEquilibrium`: `equilibriumLimit_tasep : EveryStartAt (single 1 1)
   -> EquilibriumLimit (exclusion (single 1 1)) 1` (F's request);
