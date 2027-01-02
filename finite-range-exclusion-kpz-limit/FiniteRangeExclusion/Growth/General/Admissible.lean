@@ -322,49 +322,53 @@ theorem bal_window {k : ℕ} (w : Lex (Pattern m)) (c : Config) (u M : Steps k) 
     have e1 : ((((j : ℕ) + e).toNat : ℕ) : ℤ) - e = (j : ℕ) := by omega
     rw [e1]
 
+theorem moveBal_jump (hm : 1 ≤ m) {w : Lex (Pattern m)} {c : Config}
+    (h01 : moveSites m w = {0, 1}) (h0 : c 0 = true) (h1 : c 1 = false) : moveBal w c = 0 := by
+  classical
+  have key : ∀ j : Fin (m + 1), ofLex w j = true ↔ (j : ℕ) = 0 ∨ (j : ℕ) = 1 := by
+    intro j
+    have a : ofLex w j = true ↔ ((j : ℕ) : ℤ) ∈ moveSites m w := by
+      rw [mem_moveSites]
+      refine ⟨fun h => ⟨j, h, rfl⟩, fun ⟨i, hi, e⟩ => ?_⟩
+      have : i = j := Fin.ext (by exact_mod_cast e)
+      rw [← this]; exact hi
+    rw [a, h01, mem_insert, mem_singleton]
+    omega
+  unfold moveBal
+  have e : ∀ j : Fin (m + 1), (if ofLex w j then (if c (j : ℕ) then (-1 : ℤ) else 1) else 0) =
+      (if j = ⟨0, by omega⟩ then (-1 : ℤ) else 0) +
+        (if j = ⟨1, by omega⟩ then 1 else 0) := by
+    intro j
+    by_cases h0 : (j : ℕ) = 0
+    · have e0 : j = ⟨0, by omega⟩ := Fin.ext h0
+      have t := (key j).2 (Or.inl h0)
+      have c0 : c ((j : ℕ) : ℤ) = true := by rw [h0]; exact h0
+      rw [if_pos t, if_pos c0, if_pos e0, if_neg (by rw [e0]; simp [Fin.ext_iff]), add_zero]
+    · have n0 : j ≠ ⟨0, by omega⟩ := fun e => h0 (by rw [e])
+      by_cases h1 : (j : ℕ) = 1
+      · have e1 : j = ⟨1, by omega⟩ := Fin.ext h1
+        have t := (key j).2 (Or.inr h1)
+        have c1 : ¬ c ((j : ℕ) : ℤ) = true := by
+          rw [h1]
+          have : c 1 = false := h1
+          simp [this]
+        rw [if_pos t, if_neg c1, if_neg n0, if_pos e1, zero_add]
+      · have t : ¬ ofLex w j = true := fun t => by
+          rcases (key j).1 t with a | a
+          · exact h0 a
+          · exact h1 a
+        rw [if_neg t, if_neg n0, if_neg (fun e => h1 (by rw [e])), add_zero]
+  rw [sum_congr rfl fun j _ => e j, sum_add_distrib, sum_ite_eq' univ, sum_ite_eq' univ,
+    if_pos (mem_univ _), if_pos (mem_univ _)]
+  rfl
+
 /-- A move with a nonzero rate keeps the number of particles. -/
 theorem moveBal_eq_zero (hV : Admissible m V) {w : Lex (Pattern m)} (hw : w ∈ moveTypes m)
     {c : Config} (h : generalRate m V w c ≠ 0) : moveBal w c = 0 := by
   classical
   unfold generalRate at h
   by_cases hL : moveSites m w = {0, 1} ∧ c 0 = true ∧ c 1 = false
-  · have hm := hV.one_le
-    have key : ∀ j : Fin (m + 1), ofLex w j = true ↔ (j : ℕ) = 0 ∨ (j : ℕ) = 1 := by
-      intro j
-      have a : ofLex w j = true ↔ ((j : ℕ) : ℤ) ∈ moveSites m w := by
-        rw [mem_moveSites]
-        refine ⟨fun h => ⟨j, h, rfl⟩, fun ⟨i, hi, e⟩ => ?_⟩
-        have : i = j := Fin.ext (by exact_mod_cast e)
-        rw [← this]; exact hi
-      rw [a, hL.1, mem_insert, mem_singleton]
-      omega
-    unfold moveBal
-    have e : ∀ j : Fin (m + 1), (if ofLex w j then (if c (j : ℕ) then (-1 : ℤ) else 1) else 0) =
-        (if j = ⟨0, by omega⟩ then (-1 : ℤ) else 0) +
-          (if j = ⟨1, by omega⟩ then 1 else 0) := by
-      intro j
-      by_cases h0 : (j : ℕ) = 0
-      · have e0 : j = ⟨0, by omega⟩ := Fin.ext h0
-        have t := (key j).2 (Or.inl h0)
-        have c0 : c ((j : ℕ) : ℤ) = true := by rw [h0]; exact hL.2.1
-        rw [if_pos t, if_pos c0, if_pos e0, if_neg (by rw [e0]; simp [Fin.ext_iff]), add_zero]
-      · have n0 : j ≠ ⟨0, by omega⟩ := fun e => h0 (by rw [e])
-        by_cases h1 : (j : ℕ) = 1
-        · have e1 : j = ⟨1, by omega⟩ := Fin.ext h1
-          have t := (key j).2 (Or.inr h1)
-          have c1 : ¬ c ((j : ℕ) : ℤ) = true := by
-            rw [h1]
-            have : c 1 = false := hL.2.2
-            simp [this]
-          rw [if_pos t, if_neg c1, if_neg n0, if_pos e1, zero_add]
-        · have t : ¬ ofLex w j = true := fun t => by
-            rcases (key j).1 t with a | a
-            · exact h0 a
-            · exact h1 a
-          rw [if_neg t, if_neg n0, if_neg (fun e => h1 (by rw [e])), add_zero]
-    rw [sum_congr rfl fun j _ => e j, sum_add_distrib, sum_ite_eq' univ, sum_ite_eq' univ,
-      if_pos (mem_univ _), if_pos (mem_univ _)]
-    rfl
+  · exact moveBal_jump hV.one_le hL.1 hL.2.1 hL.2.2
   · rw [if_neg hL, zero_add] at h
     obtain ⟨y, hy, h1⟩ := exists_ne_zero_of_sum_ne_zero h
     split_ifs at h1 with h2
