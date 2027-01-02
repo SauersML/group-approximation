@@ -172,7 +172,7 @@ def Lsh (Q : Finset X → Prop) : Set (Fin 4 → ℝ) :=
 theorem isCompact_Lsh (Q : Finset X → Prop) : IsCompact (Lsh D Q) := by
   unfold Lsh
   refine isCompact_iUnion fun C => isCompact_iUnion fun _ => ?_
-  exact (C.image fun S => (D.pt S).1).finite_toSet.isCompact_convexHull
+  exact (C.image fun S => (D.pt S).1).finite_toSet.isCompact_convexHull (𝕜 := ℝ)
 
 theorem Dv_sum {ι : Type*} (s : Finset ι) (c : ι → ℝ) (a : ι → Fin 4 → ℝ) (hc : ∑ i ∈ s, c i = 1)
     (n : Fin 4 → ℤ) : Dv κ η n (∑ i ∈ s, c i • a i) = ∑ i ∈ s, c i • Dv κ η n (a i) := by
@@ -356,7 +356,6 @@ theorem exists_place (hκ : 0 ≤ κ) (hμ : 0 < μ) (hX : ∀ n ∈ X, IsVertex
     have e : chi r (D.w u (overPt κ η v.1 a q)) = chi r (-(D.w u (overPt κ η v.1 a q))) := by
       rw [chi, chi, Complex.normSq_neg]
     rw [e, hZw]
-    rfl
   have harg : ∀ (v : X) (a : Fin 4 → ℝ), (∀ u : X, 0 ≤ (delta κ η u.1 v.1 a).re ∧
       |(delta κ η u.1 v.1 a).im| ≤ 16 * |η| * (1 + 2 / μ) * (delta κ η u.1 v.1 a).re) →
       ∀ u : X, |(delta κ η u.1 v.1 a).arg| ≤ κ' := by
