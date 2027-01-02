@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import FiniteRangeExclusion.Tasep.FarBound
+public import FiniteRangeExclusion.Tasep.TasepLPP
 
 /-!
 # Cutting off the far part of the data
@@ -302,15 +303,14 @@ theorem measurable_lppValue {m n : ℕ} (b : ℕ → ℕ) (i j : ℕ) :
 
 /-- **One block of far paths**. The block consists of the vertices of the path strictly inside
 the corner `(i₁, j₁)` with row at most `jh`. -/
-theorem measure_block_le {m n : ℕ} {b : ℕ → ℕ} (hb : Antitone b) {i₁ j₁ jh m'' n'' : ℕ}
+theorem measure_block_le {m n : ℕ} {b : ℕ → ℕ} (hb : Antitone b) {i₁ j₁ jh : ℕ}
     (hi₁ : i₁ ≤ m) (hj₁ : j₁ ≤ n) {w z q x t : ℝ} (hz : 0 < z) (hzw : z < w) (hw : w < 1)
+    {c₁ c₂ : ℝ}
     (hsize : ∀ i j, OnPath b i j → i ≤ m → j ≤ n → (j₁ = 0 ∨ j₁ < j) → j ≤ jh →
-      (i₁ = 0 ∨ i₁ < i) ∧ i - i₁ ≤ m'' ∧ j - j₁ ≤ n'' ∧
-        q + 2 * x ≤ (i - i₁ : ℕ) / w + (j - j₁ : ℕ) / (1 - z))
-    (hm'' : m'' ≤ m - i₁) (hn'' : n'' ≤ n - j₁)
+      (i₁ = 0 ∨ i₁ < i) ∧ q + 2 * x ≤ (i - i₁ : ℕ) * c₁ + (j - j₁ : ℕ) * c₂)
     (β : LWeights m n → ℕ → ℕ → ℝ) (M : LWeights m n → ℝ)
     (hM : ∀ ω : LWeights m n, (∑ a ∈ range m, ∑ c ∈ range n, wext ω a c) + q ≤ M ω)
-    (hq : 0 ≤ q) (ht0 : 0 ≤ t)
+    (htq : 0 ≤ t + q)
     (hβ : ∀ ω i j, β ω i j
       = if i ≤ m ∧ j ≤ n ∧ (j₁ = 0 ∨ j₁ < j) ∧ j ≤ jh then 0 else -M ω)
     (hbn : ∀ i, b i ≤ n) :
@@ -318,9 +318,9 @@ theorem measure_block_le {m n : ℕ} {b : ℕ → ℕ} (hb : Antitone b) {i₁ j
       ≤ ENNReal.ofReal (Real.exp (-((w - z) * (t + q)))
           * ((w / z) ^ (m - i₁) * ((1 - z) / (1 - w)) ^ (n - j₁)))
         + (Measure.pi fun _ : Fin (m - i₁) => expMeasure w)
-            {s | ∃ k ≤ m'', x ≤ ∑ t ∈ range k, (1 / w - extZero s t)}
+            {s | ∃ k ≤ m - i₁, x ≤ ∑ t ∈ range k, (c₁ - extZero s t)}
         + (Measure.pi fun _ : Fin (n - j₁) => expMeasure (1 - z))
-            {s | ∃ k ≤ n'', x ≤ ∑ t ∈ range k, (1 / (1 - z) - extZero s t)} := by
+            {s | ∃ k ≤ n - j₁, x ≤ ∑ t ∈ range k, (c₂ - extZero s t)} := by
   have hw0 : 0 < w := hz.trans hzw
   have hz1 : 0 < 1 - z := by linarith
   have e1 : IsProbabilityMeasure (expMeasure w) := isProbabilityMeasure_expMeasure hw0
@@ -346,9 +346,9 @@ theorem measure_block_le {m n : ℕ} {b : ℕ → ℕ} (hb : Antitone b) {i₁ j
     measurableSet_lt measurable_const (measurable_lppValue b' m' n')
   set f : LWeights m' n' → ℝ≥0∞ := fun ω => ν (Prod.mk ω ⁻¹' E) with hf
   have hfm : Measurable f := measurable_measure_prodMk_left hEm
-  set D1 : Set (Fin m' → ℝ) := {s | ∃ k ≤ m'', x ≤ ∑ t ∈ range k, (1 / w - extZero s t)}
+  set D1 : Set (Fin m' → ℝ) := {s | ∃ k ≤ m', x ≤ ∑ t ∈ range k, (c₁ - extZero s t)}
   set D2 : Set (Fin n' → ℝ)
-    := {s | ∃ k ≤ n'', x ≤ ∑ t ∈ range k, (1 / (1 - z) - extZero s t)}
+    := {s | ∃ k ≤ n', x ≤ ∑ t ∈ range k, (c₂ - extZero s t)}
   set c : ℝ≥0∞ := (Measure.pi fun _ : Fin m' => expMeasure w) D1
     + (Measure.pi fun _ : Fin n' => expMeasure (1 - z)) D2 with hc
   have hbad : ν ((D1 ×ˢ Set.univ) ∪ (Set.univ ×ˢ D2)) ≤ c := by
@@ -394,14 +394,16 @@ theorem measure_block_le {m n : ℕ} {b : ℕ → ℕ} (hb : Antitone b) {i₁ j
         have hAB : ∀ i j, OnPath b i j → (i₁ = 0 ∨ i₁ < i) → (j₁ = 0 ∨ j₁ < j) →
             i ≤ m → j ≤ n → j ≤ jh → q ≤ A (i - i₁) + B (j - j₁) := by
           intro i j hp _ hj him hjn hjh
-          obtain ⟨_, a1, a2, a3⟩ := hsize i j hp him hjn hj hjh
-          have c1 : ∑ t ∈ range (i - i₁), (1 / w - extZero s.1 t) < x := by
+          obtain ⟨_, a3⟩ := hsize i j hp him hjn hj hjh
+          have a1 : i - i₁ ≤ m' := Nat.sub_le_sub_right him _
+          have a2 : j - j₁ ≤ n' := Nat.sub_le_sub_right hjn _
+          have c1 : ∑ t ∈ range (i - i₁), (c₁ - extZero s.1 t) < x := by
             by_contra h
             exact h1 ⟨_, a1, not_lt.1 h⟩
-          have c2 : ∑ t ∈ range (j - j₁), (1 / (1 - z) - extZero s.2 t) < x := by
+          have c2 : ∑ t ∈ range (j - j₁), (c₂ - extZero s.2 t) < x := by
             by_contra h
             exact h2 ⟨_, a2, not_lt.1 h⟩
-          rw [sum_sub_distrib, sum_const, card_range, nsmul_eq_mul, mul_one_div] at c1 c2
+          rw [sum_sub_distrib, sum_const, card_range, nsmul_eq_mul] at c1 c2
           simp only [hA, hB]
           linarith
         have hshift := lppB_le_shift hb (β := β ω) (β' := β') (ω := wext ω) (i₁ := i₁)
@@ -506,5 +508,163 @@ theorem measure_block_le {m n : ℕ} {b : ℕ → ℕ} (hb : Antitone b) {i₁ j
   refine this.trans_eq ?_
   rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← mul_assoc, ← Real.exp_add, add_neg_cancel,
     Real.exp_zero, one_mul]
+
+/-! ### The union over blocks -/
+
+/-- Rows which are done from the start do not matter. -/
+theorem lppB_drop (b : ℕ → ℕ) (ω : ℕ → ℕ → ℝ) (J m : ℕ) (hJ : ∀ i < m, J ≤ b i) :
+    ∀ i ≤ m, ∀ j, lppB b (fun _ _ => 0) ω i (j + J)
+      = lppB (fun k => b k - J) (fun _ _ => 0) (fun a c => ω a (c + J)) i j := by
+  intro i
+  induction i with
+  | zero => intro _ j; rw [lppB_zero, lppB_zero]
+  | succ i ih =>
+    intro hi j
+    have hJi := hJ i (by omega)
+    induction j with
+    | zero =>
+      rw [lppB_bottom, zero_add, lppB_boundary _ _ _ _ _ hJi]
+    | succ j ihj =>
+      by_cases h : b i - J ≤ j
+      · have h' : b i ≤ j + J := by omega
+        rw [lppB_interior (fun k => b k - J) _ _ _ _ h,
+          show j + 1 + J = j + J + 1 by omega, lppB_interior _ _ _ _ _ h', ← ihj]
+        have a := ih (by omega) (j + 1)
+        rw [show j + 1 + J = j + J + 1 by omega] at a
+        rw [a]
+      · rw [lppB_boundary (fun k => b k - J) _ _ _ _ (by omega),
+          lppB_boundary _ _ _ _ _ (by omega)]
+
+theorem gE_eq_lppB {m n : ℕ} (e : Fin n → ℕ) (ω : LWeights m n) (i j : ℕ) :
+    gE m e ω i j = lppB (bOf e) (fun _ _ => 0) (wext ω) i j := by
+  unfold gE
+  rw [lpp_eq_lppB]
+  simp only [add_zero]
+
+theorem bOf_drop {n J : ℕ} {e : Fin n → ℕ} (he : Antitone e) (hJ : J ≤ n) (i : ℕ) :
+    bOf (fun j : Fin (n - J) => e ⟨j + J, by omega⟩) i = bOf e i - J := by
+  set e' : Fin (n - J) → ℕ := fun j => e ⟨j + J, by omega⟩ with he'
+  have ha : Antitone e' := fun a c h => he (Fin.le_def.2 (Nat.add_le_add_right (Fin.le_def.1 h) J))
+  refine eq_of_forall_ge_iff fun k => ?_
+  by_cases hk : k < n - J
+  · have h1 : bOf e' i ≤ (⟨k, hk⟩ : Fin (n - J)) ↔ e' ⟨k, hk⟩ ≤ i := bOf_le_iff ha i _
+    have h2 : bOf e i ≤ (⟨k + J, by omega⟩ : Fin n) ↔ e ⟨k + J, by omega⟩ ≤ i :=
+      bOf_le_iff he i _
+    simp only at h1 h2
+    rw [h1, Nat.sub_le_iff_le_add, h2]
+  · have h1 := bOf_le e' i
+    have h2 := bOf_le e i
+    constructor <;> intro _ <;> omega
+
+theorem lppTail_eq_lppB {m n : ℕ} (e : Fin n → ℕ) (t : ℝ) :
+    lppTail m e t
+      = (weightLaw m n).real {ω | t < lppB (bOf e) (fun _ _ => 0) (wext ω) m n} := by
+  unfold lppTail
+  simp only [gE_eq_lppB]
+
+/-- The law of the cut model inside the full one. -/
+theorem lppTail_drop {m n J : ℕ} {e : Fin n → ℕ} (he : Antitone e) (hJ : J ≤ n) (t : ℝ) :
+    lppTail m (fun j : Fin (n - J) => e ⟨j + J, by omega⟩) t
+      = (weightLaw m n).real {ω | t < lppB (fun k => bOf e k - J) (fun _ _ => 0)
+          (fun a c => wext ω a (c + J)) m (n - J)} := by
+  set ι : Fin m × Fin (n - J) → Fin m × Fin n := fun c => (c.1, ⟨c.2 + J, by omega⟩) with hι
+  have hιi : Function.Injective ι := by
+    intro a c h
+    simp only [hι, Prod.mk.injEq, Fin.mk.injEq] at h
+    exact Prod.ext h.1 (Fin.ext (by omega))
+  have hrp := measurePreserving_restrict_weights ι hιi
+  rw [lppTail_eq_lppB]
+  have hm : MeasurableSet {ω : LWeights m (n - J) | t < lppB
+      (bOf fun j : Fin (n - J) => e ⟨j + J, by omega⟩) (fun _ _ => 0) (wext ω) m (n - J)} := by
+    refine measurableSet_lt measurable_const ?_
+    simp only [← gE_eq_lppB]
+    exact measurable_gE _ _ _
+  rw [← hrp.measureReal_preimage hm.nullMeasurableSet]
+  refine congrArg _ (Set.ext fun ω => ?_)
+  simp only [Set.mem_preimage, Set.mem_ofPred_eq]
+  have hbe : bOf (fun j : Fin (n - J) => e ⟨j + J, by omega⟩) = fun k => bOf e k - J :=
+    funext fun i => bOf_drop he hJ i
+  rw [hbe]
+  have : lppB (fun k => bOf e k - J) (fun _ _ => 0) (wext fun c => ω (ι c)) m (n - J)
+      = lppB (fun k => bOf e k - J) (fun _ _ => 0) (fun a c => wext ω a (c + J)) m (n - J) := by
+    refine lppB_congr _ (i₀ := m) (j₀ := n - J) (fun _ _ _ _ => rfl) (fun a c ha hc => ?_)
+      m (n - J) le_rfl le_rfl
+    unfold wext
+    rw [dif_pos (⟨ha, hc⟩ : a < m ∧ c < n - J),
+      dif_pos (⟨ha, by omega⟩ : a < m ∧ c + J < n)]
+  rw [this]
+
+/-- The probability for the full model is at most the one for the cut model plus the sum of
+those of the far blocks. -/
+theorem lppTail_le_cut {κ : Type*} {m n J : ℕ} {e : Fin n → ℕ} (he : Antitone e)
+    (hJ : J ≤ n) (t : ℝ) (S : Finset κ) (j₁ jh : κ → ℕ)
+    (cover : ∀ i j, OnPath (bOf e) i j → i ≤ m → j ≤ n → j ≤ J →
+      ∃ k ∈ S, (j₁ k = 0 ∨ j₁ k < j) ∧ j ≤ jh k)
+    (M : LWeights m n → ℝ) (hM : ∀ ω : LWeights m n,
+      (∑ a ∈ range m, ∑ c ∈ range n, wext ω a c) ≤ M ω)
+    (β : κ → LWeights m n → ℕ → ℕ → ℝ)
+    (hβ : ∀ k ω i j, β k ω i j
+      = if i ≤ m ∧ j ≤ n ∧ (j₁ k = 0 ∨ j₁ k < j) ∧ j ≤ jh k then 0 else -M ω)
+    (hn : J = 0 ∨ J < n) :
+    lppTail m e t
+      ≤ lppTail m (fun j : Fin (n - J) => e ⟨j + J, by omega⟩) t
+        + ∑ k ∈ S, (weightLaw m n).real
+            {ω | t < lppB (bOf e) (β k ω) (wext ω) m n} := by
+  have hP := isProbabilityMeasure_weightLaw m n
+  have hb := antitone_bOf e
+  rw [lppTail_drop he hJ, lppTail_eq_lppB]
+  refine le_trans ?_ (add_le_add le_rfl (measureReal_biUnion_finset_le S _))
+  refine le_trans (ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae ?_))
+    (measureReal_union_le _ _)
+  filter_upwards [ae_nonneg_weight] with ω hω
+  intro ht
+  have ht' : t < lppB (bOf e) (fun _ _ => 0) (wext ω) m n := ht
+  have hw' : ∀ i j, 0 ≤ wext ω i j := by
+    intro i j
+    unfold wext
+    split_ifs
+    · exact hω _
+    · exact le_rfl
+  set β₀ : ℕ → ℕ → ℝ :=
+    fun i j => if i ≤ m ∧ j ≤ n ∧ (J = 0 ∨ J < j) then 0 else -M ω with hβ₀
+  set βf : ℕ → ℕ → ℝ := fun i j => if i ≤ m ∧ j ≤ n then 0 else -M ω with hβf
+  have e1 : lppB (bOf e) (fun _ _ => 0) (wext ω) m n = lppB (bOf e) βf (wext ω) m n :=
+    lppB_congr _ (i₀ := m) (j₀ := n) (fun i j hi hj => by simp only [hβf, if_pos (And.intro hi hj)])
+      (fun _ _ _ _ => rfl) m n le_rfl le_rfl
+  have hM0 : 0 ≤ M ω :=
+    (sum_nonneg fun a _ => sum_nonneg fun c _ => hw' a c).trans (hM ω)
+  have split : ∀ i j, OnPath (bOf e) i j →
+      βf i j ≤ β₀ i j ∨ ∃ k ∈ S, βf i j ≤ β k ω i j := by
+    intro i j hp
+    by_cases h : i ≤ m ∧ j ≤ n
+    swap
+    · refine Or.inl ?_
+      simp only [hβf, if_neg h, hβ₀]
+      rw [if_neg (fun h' => h ⟨h'.1, h'.2.1⟩)]
+    by_cases hJj : J = 0 ∨ J < j
+    · refine Or.inl ?_
+      simp only [hβf, if_pos h, hβ₀, if_pos (And.intro h.1 (And.intro h.2 hJj)), le_refl]
+    · obtain ⟨k, hk, hk'⟩ := cover i j hp h.1 h.2 (by omega)
+      refine Or.inr ⟨k, hk, ?_⟩
+      rw [hβ, if_pos ⟨h.1, h.2, hk'⟩]
+      simp only [hβf, if_pos h, le_refl]
+  rcases lppB_le_finset hb S split (bOf_le e m) (e1 ▸ ht') with h | ⟨k, hk, h⟩
+  swap
+  · exact Or.inr (Set.mem_iUnion₂.2 ⟨k, hk, h⟩)
+  refine Or.inl ?_
+  have hshift := lppB_le_shift hb (β := β₀) (β' := fun _ _ => 0) (ω := wext ω) (i₁ := 0)
+    (j₁ := J) (q := 0) (M := M ω) (S := ∑ a ∈ range m, ∑ c ∈ range n, wext ω a c) hw'
+    (fun i j _ => sum_wext_le hω _ i j) (by rw [add_zero]; exact hM ω) (fun _ _ => le_rfl)
+    (fun i j _ _ hj => by
+      simp only [hβ₀, sub_zero]
+      split_ifs
+      · exact le_rfl
+      · linarith)
+    (fun i j _ hn' => by
+      simp only [hβ₀]
+      rw [if_neg (fun h' => hn' ⟨Or.inl rfl, h'.2.2⟩)])
+    (i := m) (j := n) (bOf_le e m) (Or.inl rfl) hn
+  simp only [Nat.add_zero, Nat.sub_zero, sub_zero] at hshift
+  exact h.trans_le hshift
 
 end FiniteRangeExclusion.Tasep
