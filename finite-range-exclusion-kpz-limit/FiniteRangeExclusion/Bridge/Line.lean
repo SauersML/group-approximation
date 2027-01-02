@@ -499,6 +499,8 @@ structure LocalFunctional (Φ : (ℝ → Config × ℤ) → ℝ) (T : List ℝ) 
     (∀ t, Measurable (S t)) → Measurable fun a => Φ fun t => S t a
   times : ∀ t ∈ T, 0 ≤ t
 
+set_option maxHeartbeats 2000000 in
+-- one long estimate with many local definitions
 /-- **From the rings to the line.** -/
 theorem tendsto_ring_line (hp : p.support.Nonempty) {Φ : (ℝ → Config × ℤ) → ℝ} {T : List ℝ}
     {L Λ : ℝ} (H : LocalFunctional Φ T L Λ) :
