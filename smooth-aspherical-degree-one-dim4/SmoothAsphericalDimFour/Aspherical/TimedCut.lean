@@ -62,7 +62,7 @@ def cutSide (c : ℕ) (a b : List ℕ) (i : ℕ) : Bool :=
     (!(b.contains e.v) || (decide (e.d ≤ c) && (!(decide (c ≤ e.d)) ||
       (a.zip b).contains (a.getD i 0, e.v)))) &&
     (!(adjb X c (a.getD i 0) e.v && adjb X c e.v (b.getD i 0)) || a.contains e.v ||
-      b.contains e.v)
+      b.contains e.v || decide (X.vt e.v ≤ c))
 
 /-- The conditions on the pairs of cut edges with the first one the `i`-th. -/
 def cutPairs (c : ℕ) (a b : List ℕ) (i : ℕ) : Bool :=
@@ -96,7 +96,7 @@ theorem U_cut (gen : ℕ → Γ) (c : ℕ) (hc : c < X.M) (hcut : X.mv c = .cut)
     (eA : eval gen (along (X := X) a) = A) (eB : eval gen (along (X := X) b) = B)
     (gen' : ℕ → Letter hb ha)
     (hr : ∀ r ∈ X.rels, c ≤ r.1 → eval gen' r.2 = 1)
-    (old : ∀ u < X.N, ∀ e ∈ X.nb u, c + 1 ≤ e.d →
+    (old : ∀ u < X.N, ∀ e ∈ X.nb u, c + 1 ≤ e.d → c + 1 ≤ X.vt u → c + 1 ≤ X.vt e.v →
       eval gen' e.w = (HNNExtension.of : Γ →* Letter hb ha) (eval gen e.w))
     (new : eval gen' (lab X (pick a 0) (pick b 0)) = (HNNExtension.t : Letter hb ha))
     (u : U X gen (c + 1) (verts X (c + 1))) : U X gen' c (verts X c) := by
@@ -153,7 +153,7 @@ theorem U_cut (gen : ℕ → Γ) (c : ℕ) (hc : c < X.M) (hcut : X.mv c = .cut)
   have sideAt : ∀ i < m, ∀ e ∈ X.nb (a.getD i 0),
       (e.v ∈ b → e.d ≤ c ∧ (c ≤ e.d → (a.getD i 0, e.v) ∈ a.zip b)) ∧
       (adjb X c (a.getD i 0) e.v = true → adjb X c e.v (b.getD i 0) = true →
-        e.v ∈ a ∨ e.v ∈ b) := by
+        e.v ∈ a ∨ e.v ∈ b ∨ X.vt e.v ≤ c) := by
     intro i hi e he
     have h := List.all_eq_true.1 (side i hi) e he
     rw [Bool.and_eq_true] at h
@@ -168,7 +168,7 @@ theorem U_cut (gen : ℕ → Γ) (c : ℕ) (hc : c < X.M) (hcut : X.mv c = .cut)
       simpa using this
     · intro x y
       rw [x, y] at h2
-      simpa using h2
+      simpa [or_assoc] using h2
   have hidx : ∀ x : S, x.1.1 ∈ a → ∃ i < m, a.getD i 0 = x.1.1 := fun x hx ↦ by
     obtain ⟨i, hi, e⟩ := List.getElem_of_mem hx
     exact ⟨i, hi, by rw [List.getD_eq_getElem a 0 hi, e]⟩
@@ -220,7 +220,11 @@ theorem U_cut (gen : ℕ → Γ) (c : ℕ) (hc : c < X.M) (hcut : X.mv c = .cut)
       rw [← e] at hen
       have := (sideAt i hi en hen).2
       rw [hev, e, e'] at this
-      exact this q1 q2
+      have hz := (mem_verts X).1 z.2
+      rcases this q1 q2 with h | h | h
+      · exact Or.inl h
+      · exact Or.inr h
+      · omega
   have pairAt : ∀ i j : Fin m,
       (ringb m i.1 j.1 = true ↔ (a.getD i.1 0 = a.getD j.1 0 ∨ b.getD i.1 0 = b.getD j.1 0) ∧
         closeb X c (a.getD i.1 0) (a.getD j.1 0) = true ∧
@@ -277,7 +281,6 @@ theorem U_cut (gen : ℕ → Γ) (c : ℕ) (hc : c < X.M) (hcut : X.mv c = .cut)
       exact Prod.ext qa qb
     · intro i j
       rw [close_ring hm, (pairAt i j).1, ev, ev, ← cl, ← cl]
-      rfl
     · intro i j k1 k2
       have q1 : adjb X c (a.getD i.1 0) (b.getD j.1 0) = true := k1.2.1
       have q2 : adjb X c (a.getD j.1 0) (b.getD i.1 0) = true := k2.2.1
@@ -317,7 +320,7 @@ theorem U_cut (gen : ℕ → Γ) (c : ℕ) (hc : c < X.M) (hcut : X.mv c = .cut)
       rw [hκ]
       change eval gen' (lab X x.1 y.1) = _
       rw [e1]
-      exact old x.1.1 x.1.2 en hen hed
+      exact old x.1.1 x.1.2 en hen hed ((mem_verts X).1 x.2) (hev ▸ (mem_verts X).1 y.2)
     · change eval gen' (lab X (cyc pa 0).1.1 (cyc pb 0).1.1) = _
       rw [c0 pa a hmdef.symm fun _ ↦ rfl, c0 pb b elen.symm fun _ ↦ rfl]
       exact new

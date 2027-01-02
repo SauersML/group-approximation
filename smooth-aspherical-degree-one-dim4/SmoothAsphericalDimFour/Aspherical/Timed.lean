@@ -65,7 +65,7 @@ theorem eval_red (gen : ℕ → Γ) (w : List ℕ) : eval gen (red w) = eval gen
       cases s with
       | nil => simp [cons, eval]
       | cons y t =>
-        unfold cons
+        change eval gen (if y = inv x then t else x :: y :: t) = _
         split_ifs with h
         · rw [h, eval_cons, val_inv, mul_inv_cancel_left]
         · rw [eval_cons]
@@ -103,6 +103,19 @@ theorem eval_of_strip (gen : ℕ → Γ) (n : ℕ) (w : List ℕ) (h : eval gen 
         · exact h
 
 end Words
+
+theorem eval_reverse_inv (gen : ℕ → Γ) (w : List ℕ) :
+    eval gen (w.map inv).reverse = (eval gen w)⁻¹ := by
+  induction w with
+  | nil => simp [eval]
+  | cons x w ih =>
+    rw [List.map_cons, List.reverse_cons, eval_append, ih, eval_cons, eval_cons, eval_nil,
+      mul_one, val_inv, mul_inv_rev]
+
+theorem eval_rotate (gen : ℕ → Γ) (w : List ℕ) (k : ℕ) (h : eval gen w = 1) :
+    eval gen (w.rotate k) = 1 := by
+  rw [List.rotate_eq_drop_append_take_mod, eval_append, mul_eq_one_comm, ← eval_append,
+    List.take_append_drop, h]
 
 /-! ## The history -/
 
@@ -142,7 +155,7 @@ def closeb (t u v : ℕ) : Bool := u == v || adjb X t u v
 /-- The graph at time `t`. -/
 def graph (t : ℕ) : SimpleGraph (Fin X.N) where
   Adj u v := u ≠ v ∧ adjb X t u v = true ∧ adjb X t v u = true
-  symm := fun _ _ h ↦ ⟨h.1.symm, h.2.2, h.2.1⟩
+  symm := ⟨fun _ _ h ↦ ⟨h.1.symm, h.2.2, h.2.1⟩⟩
   loopless := ⟨fun _ h ↦ h.1 rfl⟩
 
 /-- The vertices at time `t`. -/
@@ -173,12 +186,15 @@ def vertexOk (u : ℕ) : Bool :=
 /-- The word of a triangle is trivial, or a relator of a cut that happens late enough. -/
 def okWord (d : ℕ) (w : List ℕ) : Bool :=
   let c := strip w.length (red w)
-  c == [] || X.rels.any fun r ↦ decide (d ≤ r.1) && r.2 == c
+  c == [] || X.rels.any fun r ↦ decide (d ≤ r.1) &&
+    (List.range r.2.length).any fun k ↦
+      c == r.2.rotate k || c == ((r.2.rotate k).map inv).reverse
 
 def triOk (u : ℕ) : Bool :=
   (X.nb u).all fun e ↦ (X.nb u).all fun f ↦
     !(adjb X 0 e.v f.v) ||
-      okWord X (min e.d (min f.d (death X e.v f.v))) (lab X u e.v ++ lab X e.v f.v ++ lab X f.v u)
+      okWord X (min (min (X.vt u) (min (X.vt e.v) (X.vt f.v)))
+        (min e.d (min f.d (death X e.v f.v)))) (lab X u e.v ++ lab X e.v f.v ++ lab X f.v u)
 
 /-- The conditions on a collapsing step. -/
 def moveOk (k : ℕ) : Bool :=
@@ -474,13 +490,7 @@ def voltage (gen : ℕ → Γ) (t : ℕ) (hr : ∀ r ∈ X.rels, t ≤ r.1 → e
     rw [hv] at hf
     have e1 : lab X a.1 b.1 = e.w := by simp [lab, ← hv, find_of_mem G a.1 he]
     have e2 : lab X b.1 a.1 = f.w := by simp [lab, ← f1, find_of_mem G b.1 hf]
-    rw [e1, e2, f3]
-    generalize e.w = w
-    induction w with
-    | nil => simp [eval]
-    | cons x w ih =>
-      rw [List.map_cons, List.reverse_cons, eval_append, ih, eval_cons, eval_cons, eval_nil,
-        mul_one, val_inv, mul_inv_rev]
+    rw [e1, e2, f3, eval_reverse_inv]
   tri x y z hxy hyz hxz := by
     have a1 : adjb X t x.1 y.1 = true := hxy.2.1
     have a2 : adjb X t y.1 z.1 = true := hyz.2.1
@@ -497,7 +507,12 @@ def voltage (gen : ℕ → Γ) (t : ℕ) (hr : ∀ r ∈ X.rels, t ≤ r.1 → e
       rw [ev, fv]
       exact List.any_eq_true.2 ⟨m, hm, by simp [mv]⟩
     rw [a0, Bool.not_true, Bool.false_or, dm, ev, fv] at h'
-    have hd : t ≤ min e.d (min f.d m.d) := le_min ed (le_min fd md)
+    have vx := (mem_verts X).1 x.2
+    have vy := (mem_verts X).1 y.2
+    have vz := (mem_verts X).1 z.2
+    have hd : t ≤ min (min (X.vt x.1.1) (min (X.vt e.v) (X.vt f.v))) (min e.d (min f.d m.d)) := by
+      rw [ev, fv]
+      exact le_min (le_min vx (le_min vy vz)) (le_min ed (le_min fd md))
     have one : eval gen (lab X x.1 y.1 ++ lab X y.1 z.1 ++ lab X z.1 x.1) = 1 := by
       refine (eval_red gen _).symm.trans (eval_of_strip gen
         (lab X x.1 y.1 ++ lab X y.1 z.1 ++ lab X z.1 x.1).length _ ?_)
@@ -507,21 +522,19 @@ def voltage (gen : ℕ → Γ) (t : ℕ) (hr : ∀ r ∈ X.rels, t ≤ r.1 → e
       · rw [beq_iff_eq] at h'
         rw [h', eval_nil]
       · obtain ⟨r, hr1, hr2⟩ := List.any_eq_true.1 h'
-        rw [Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hr2
-        rw [← hr2.2]
-        exact hr r hr1 (hd.trans hr2.1)
+        rw [Bool.and_eq_true, decide_eq_true_eq] at hr2
+        obtain ⟨k, -, hk⟩ := List.any_eq_true.1 hr2.2
+        have one := eval_rotate gen r.2 k (hr r hr1 (hd.trans hr2.1))
+        rw [Bool.or_eq_true, beq_iff_eq, beq_iff_eq] at hk
+        rcases hk with hk | hk
+        · rw [hk, one]
+        · rw [hk, eval_reverse_inv, one, inv_one]
     have inv3 : eval gen (lab X z.1 x.1) = (eval gen (lab X x.1 z.1))⁻¹ := by
       obtain ⟨-, -, -, ⟨g, hg, g1, -, g3⟩, -⟩ := entry_spec G x.1 hf
       rw [fv] at hg
       have e1 : lab X x.1 z.1 = f.w := by simp [lab, ← fv, find_of_mem G x.1 hf]
       have e2 : lab X z.1 x.1 = g.w := by simp [lab, ← g1, find_of_mem G z.1 hg]
-      rw [e1, e2, g3]
-      generalize f.w = w
-      induction w with
-      | nil => simp [eval]
-      | cons c w ih =>
-        rw [List.map_cons, List.reverse_cons, eval_append, ih, eval_cons, eval_cons, eval_nil,
-          mul_one, val_inv, mul_inv_rev]
+      rw [e1, e2, g3, eval_reverse_inv]
     rw [eval_append, eval_append, inv3, mul_inv_eq_one] at one
     exact one
 
