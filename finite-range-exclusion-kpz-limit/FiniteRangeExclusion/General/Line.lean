@@ -63,7 +63,7 @@ theorem later_eq_integral [NeZero (2 * M)] (hc : IsLoop c M) (hV : Admissible m 
   set β := (generalRule m V).bound with hβ
   have β0 : 0 ≤ β := bpos.le
   have ha : ∀ k q, 0 ≤ accept V c k q ∧ accept V c k q ≤ 1 := fun k q =>
-    accept_mem V c hV (fun k => ((hc.mem (c k)).1 ⟨k, rfl⟩).2) k q
+    accept_mem c hV (fun k => ((hc.mem (c k)).1 ⟨k, rfl⟩).2) k q
   have hl : ∀ x ∈ plan (2 * M) R 0 P, 0 ≤ x.1 ∧ ∀ y, 0 ≤ x.2 y ∧ x.2 y ≤ B := by
     intro x hx
     obtain ⟨r, hr, s', rfl⟩ := mem_plan hx
@@ -401,6 +401,7 @@ theorem localFunctional_looks {R B : ℝ} (hR : 0 ≤ R) {P : List Look}
 
 /-! ## Comparison with the generator on the ring -/
 
+set_option maxHeartbeats 2000000 in
 /-- Rings with the same generator have the same semigroup. -/
 theorem semi_of_gen {Ω I J : Type*} [Fintype I] [Fintype J] (A : Rings Ω I) (B : Rings Ω J)
     (hg : A.gen = B.gen) {f : Ω → ℝ} {K : ℝ} (hf : ∀ x, |f x| ≤ K) (t : ℝ) :
@@ -472,7 +473,7 @@ theorem meanOf_eq [NeZero (2 * M)] (hc : IsLoop c M) (hV : Admissible m V)
     intro x hx
     obtain ⟨r, hr, s', rfl⟩ := mem_plan hx
     exact ⟨mul_nonneg (hw r hr) (pow_nonneg hR 3), fun y => hP r hr _⟩
-  have ha : ∀ k q, 0 ≤ accept V c k q := fun k q => (accept_mem V c hV (fun k => ((hc.mem (c k)).1 ⟨k, rfl⟩).2) k q).1
+  have ha : ∀ k q, 0 ≤ accept V c k q := fun k q => (accept_mem c hV (fun k => ((hc.mem (c k)).1 ⟨k, rfl⟩).2) k q).1
   have same : ∀ l : List (ℝ × (RingHeight (2 * M) → ℝ)),
       (∀ x ∈ l, 0 ≤ x.1 ∧ ∀ y, 0 ≤ x.2 y ∧ x.2 y ≤ B) → A.later l 1 = T.later l 1 := by
     intro l
