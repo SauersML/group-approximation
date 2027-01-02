@@ -64,8 +64,8 @@ theorem exists_sliceChart_of_local {S U : Set E} (hU : IsOpen U) {z : E} (hz : z
   obtain ⟨s, hs⟩ := exists_sliceChart (E := E) (X := E) (f := g) hgs.contMDiff hd z hsur
   have hsrc : (s.e.restrOpen V isOpen_ball).source = s.e.source ∩ V :=
     s.e.restrOpen_source V isOpen_ball
-  refine ⟨⟨s.e.restrOpen V isOpen_ball, s.smooth.mono (hsrc ▸ inter_subset_left),
-    s.smooth_symm.mono fun y hy => hy.1, fun x hx => ?_⟩, hsrc ▸ ⟨hs, hzV⟩⟩
+  refine ⟨⟨s.e.restrOpen V isOpen_ball, s.smooth.mono (by rw [hsrc]; exact inter_subset_left),
+    s.smooth_symm.mono fun y hy => hy.1, fun x hx => ?_⟩, by rw [hsrc]; exact ⟨hs, hzV⟩⟩
   rw [hsrc] at hx
   change x ∈ S ↔ (s.e x).2 = 0
   rw [← s.mem_iff x hx.1, hS x (hVU hx.2), mem_preimage, mem_singleton_iff, hgf x hx.2]
