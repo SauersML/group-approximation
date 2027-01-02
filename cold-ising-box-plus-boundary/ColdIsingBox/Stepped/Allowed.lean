@@ -218,8 +218,13 @@ theorem exists_allowed_cuts {q : Finset (Cell 2) → ℝ} {X : ℕ} (hN : 108 �
       mem_deepTimes.2 ⟨inC u hu, clC u hu⟩
     have le' := card_le_card sub
     have card' : ℓ ≤ C.card + 1 + X := by
-      rw [hX]
-      exact_mod_cast card.trans (le_of_eq (by push_cast; ring))
+      have e : ((C.card + 1 + X : ℕ) : ℤ) =
+          C.card + 1 + (2 * D₀ + 1) * (3 * E) + (2 * D₀ + 10) * (72 * E) := by
+        rw [hX]
+        push_cast
+        ring
+      rw [← e] at card
+      exact_mod_cast card
     omega
   have half : ∀ t, m * (2 * r + 1) ≤ (deepTimes D₀ N₀ ℓ s a t).card := by
     intro t
