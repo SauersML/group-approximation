@@ -432,3 +432,11 @@ L10 status: `LogSmall.exists_log_mass_small` (log mass = box constant - beta*cos
 plumbing which needs the box geometry of the assembly: the boxes `Q₁`, `Q₂` and `Envs` for
 each small set, and the plaquette set `Pl`, cells `U` for the sets of `𝒦`.  Then L14 is the
 definition of `Λ_e` from one reference word, L16 is `cellSum_le_cost2`.
+
+Correction (important): `Frame.Sizes` asks the box to lie in `{1..L}^2`, so no box around `0`
+has sizes.  The environment lemmas of blocks had such a hypothesis and `Θ♭` moved the corner of
+`R` to `0`, so no environment could exist.  Fixed: `pin Q₀ R = corner R - mid Q₀` moves `R` to
+the centre of the reference box (`Decorated.lean`), `Block.env`, `Block.env_mir` take the centre
+`z` of the box, and `BlockEnvs.mid_cube`, `Block.envs`, `Block.env_at` are for translated cubes.
+Take `Q₀ = cube 0 K` moved by `z = (K+1, K+1)`.  In the assembly the word fields too must be
+placed in the positive quadrant.
