@@ -571,7 +571,9 @@ theorem tendsto_ring_line (hp : p.support.Nonempty) {Φ : (ℝ → Config × ℤ
     exact List.toFinset_card_le _
   set δ : ℕ → ℝ := fun N => Λ * (K * (C1 * Real.exp (-(N : ℝ) / 2))) with hδ
   set ε : ℕ → ℝ := fun N => Λ * (K * (C2 * Real.exp (-(N : ℝ) / 2))) with hε
-  have K0 : 0 ≤ K := Nat.cast_nonneg _
+  have K0 : 0 ≤ K := by
+    rw [hK]
+    exact Nat.cast_nonneg _
   set box : ℕ → Config → Marks ℤ → ℝ := fun N η ω =>
     Φ (fun t => runFinite (exclusion p) ω N t η) with hbox
   set line : Config → Marks ℤ → ℝ := fun η ω => Φ (fun t => state (exclusion p) ω t η) with hline
