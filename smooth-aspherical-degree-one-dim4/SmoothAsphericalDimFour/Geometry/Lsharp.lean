@@ -134,17 +134,7 @@ theorem delta_point (hκ : 0 ≤ κ) (hμ : 0 < μ) {S : Finset (Fin 4 → ℤ)}
     linarith [(ha v hv).2 u hu huS]
   refine ⟨hμ.le.trans hre, fun _ => hre, ?_⟩
   have hv1 := sq_dist_le_one hκ hμ.le ha hv
-  have hkv : kap κ v ≤ kap κ u + 1 ∨ 0 ≤ kap κ u := by
-    right
-    unfold kap
-    split
-    · exact le_rfl
-    · exact hκ
   set R := (delta κ η u v a).re with hR
-  have hu1 : ∑ l, (a l - pos u l) ^ 2 ≤ R + 1 + kap κ v - kap κ u := by
-    have e : R = (∑ l, (a l - pos u l) ^ 2 + kap κ u) - (∑ l, (a l - pos v l) ^ 2 + kap κ v) :=
-      rfl
-    linarith
   have hw : ∑ l, (a l - pos v l) ^ 2 + kap κ v ≤ 1 := by
     set z : Fin 4 → ℤ := fun l => 2 * round (a l) with hz
     have hz2 : ∑ l, (a l - pos z l) ^ 2 ≤ 1 := by
@@ -169,7 +159,10 @@ theorem delta_point (hκ : 0 ≤ κ) (hμ : 0 < μ) {S : Finset (Fin 4 → ℤ)}
     split
     · exact le_rfl
     · exact hκ
-  have hu2 : ∑ l, (a l - pos u l) ^ 2 ≤ R + 1 := by linarith
+  have hu2 : ∑ l, (a l - pos u l) ^ 2 ≤ R + 1 := by
+    have e : R = (∑ l, (a l - pos u l) ^ 2 + kap κ u) - (∑ l, (a l - pos v l) ^ 2 + kap κ v) :=
+      rfl
+    linarith
   have him : (delta κ η u v a).im = G η (a - pos u) - G η (a - pos v) := rfl
   have h1 := abs_G_le (η := η) (a - pos u)
   have h2 := abs_G_le (η := η) (a - pos v)
