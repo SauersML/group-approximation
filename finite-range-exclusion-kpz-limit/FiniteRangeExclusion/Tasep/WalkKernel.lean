@@ -216,7 +216,7 @@ theorem Kfin_eq_conj (hy : StrictAnti y) (p q : Pts a (n + 1)) :
   have e2 : v - v' = (d : ℤ) := by
     rw [hv, hv']
     omega
-  rw [e1, qb_neg, e2, zpow_natCast]
+  rw [e1, qb_neg, ← sub_eq_add_neg v v', e2, zpow_natCast]
   have e3 : (2 : ℝ) ^ d * (1 / 2) ^ d = 1 := by
     rw [← mul_pow]
     norm_num

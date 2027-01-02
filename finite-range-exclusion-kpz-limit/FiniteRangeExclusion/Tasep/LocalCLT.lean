@@ -143,9 +143,10 @@ theorem integral_geoChar (j d : ℕ) (hd : 1 ≤ d) :
         rw [geoChar, hz]
         have := two_sub_exp_ne_zero θ
         field_simp
+      have key : ∀ a b E : ℂ, a ^ (j + 1) * E * (1 / b ^ (j + 1))
+          = a ^ (j + 1) / b ^ (j + 1) * E := fun a b E => by ring
       rw [this, div_pow]
-      clear_value z
-      ring
+      exact key _ _ _
     rw [e1] at h
     refine h.congr_fun fun n => ?_
     have e2 : cexp (((n + j + 1 : ℕ) - (d : ℕ) : ℤ) * I * θ)
