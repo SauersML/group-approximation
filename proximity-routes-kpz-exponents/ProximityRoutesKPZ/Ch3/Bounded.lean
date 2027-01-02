@@ -175,7 +175,7 @@ theorem contactInt_bounded (hE : IsNetworkRule E) (μ1 : 1 ≤ μ) (K1 : 1 ≤ K
         linarith
       have sum : (∑' q : ℤ × ℤ, (Bq q).indicator (1 : Contents → ℝ≥0∞) c)
           ≤ ENNReal.ofReal ((2 * (D c + 1) + 1) ^ 2) := by
-        refine ENNReal.tsum_le_of_sum_le fun s => ?_
+        refine ENNReal.summable.tsum_le_of_sum_le fun s => ?_
         classical
         have c1 : ∑ q ∈ s, (Bq q).indicator (1 : Contents → ℝ≥0∞) c
             = ((s.filter fun q => c ∈ Bq q).card : ℝ≥0∞) := by
