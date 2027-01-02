@@ -810,8 +810,9 @@ theorem exists_unique_graph (N : ℕ) : ∃ θ₁ κ : ℝ, 0 < θ₁ ∧ 0 < κ
       filter_upwards [Icc_mem_nhds hz.1 hz.2] with θ h
       exact (hmm θ (abs_le.2 h)).2
     exact h8.unique h9
+  have H' : HasDerivAt (gang r δ ∘ fun θ => (θ, mm θ)) d θz := H
   have h10 : fderiv ℝ (gang r δ) (θz, mm θz) (1, m') = d :=
-    (hdiff.hasFDerivAt.comp_hasDerivAt θz hcurve).unique H
+    (hdiff.hasFDerivAt.comp_hasDerivAt θz hcurve).unique H'
   have hV : V = V.1 • ((1 : ℝ), m') + (V.2 - V.1 * m') • ((0 : ℝ), (1 : ℝ)) := by
     ext <;> simp
   rw [hV, map_add, map_smul, map_smul, h7, smul_zero, zero_add, smul_eq_mul] at h5
