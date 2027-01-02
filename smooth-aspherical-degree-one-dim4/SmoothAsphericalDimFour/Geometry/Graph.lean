@@ -195,7 +195,9 @@ theorem exists_unique_graph (N : ℕ) : ∃ θ₁ κ : ℝ, 0 < θ₁ ∧ 0 < κ
       (∀ u, δ u = 0 ∨ |(δ u).arg| ≤ κ) → ∀ r : ℝ, 0 < r →
       (∃! p : ℝ × ℝ, |p.1| ≤ θ₁ ∧ 0 ≤ p.2 ∧ gsum r δ p = 1 ∧ gang r δ p = 0) ∧
         ∀ p : ℝ × ℝ, |p.1| ≤ θ₁ → 0 ≤ p.2 → gsum r δ p = 1 → gang r δ p = 0 →
-          |p.1| < θ₁ ∧ 0 < p.2 ∧ p.2 < r := by
+          |p.1| < θ₁ ∧ 0 < p.2 ∧ p.2 < r ∧ DifferentiableAt ℝ (gang r δ) p ∧
+            ContDiffAt ℝ ∞ (gang r δ) p ∧ ∀ V : ℝ × ℝ, fderiv ℝ (gsum r δ) p V = 0 →
+              fderiv ℝ (gang r δ) p V = 0 → V = 0 := by
   obtain ⟨M, hM0, hM⟩ := exists_bound_deriv_smoothTransition
   set n : ℝ := N + 1 with hn
   have hn1 : 1 ≤ n := by
@@ -337,7 +339,8 @@ theorem exists_unique_graph (N : ℕ) : ∃ θ₁ κ : ℝ, 0 < θ₁ ∧ 0 < κ
         linarith [(abs_le.1 hθ).1, (abs_le.1 hθ).2, Real.pi_gt_three]
     have := mul_pos (mpos θ hθ).1 h2
     linarith
-  have deriv_pos : ∀ θ ∈ Ioo (-θ₁) θ₁, ∃ d > 0, HasDerivAt Hf d θ := by
+  have deriv_pos : ∀ θ ∈ Ioo (-θ₁) θ₁, ∃ d > 0, HasDerivAt Hf d θ ∧
+      fderiv ℝ (gsum r δ) (θ, mm θ) (0, 1) ≠ 0 ∧ HasDerivAt mm (deriv mm θ) θ := by
     intro θ hθm
     have hθ : |θ| ≤ θ₁ := abs_le.2 ⟨hθm.1.le, hθm.2.le⟩
     have hIcc : Icc (-θ₁) θ₁ ∈ 𝓝 θ := Icc_mem_nhds hθm.1 hθm.2
@@ -523,7 +526,7 @@ theorem exists_unique_graph (N : ℕ) : ∃ θ₁ κ : ℝ, 0 < θ₁ ∧ 0 < κ
       have h := hchi.mul harg
       rw [← hm] at h
       exact h
-    refine ⟨∑ u, (C' u * ϑ u + c u * A' u), ?_, HasDerivAt.fun_sum fun u _ => hterm u⟩
+    refine ⟨∑ u, (C' u * ϑ u + c u * A' u), ?_, HasDerivAt.fun_sum fun u _ => hterm u, hLm, hm'd⟩
     have hc0 : ∀ u, 0 ≤ c u := fun u => Real.smoothTransition.nonneg _
     have hA'0 : ∀ u, 0 ≤ A' u := by
       intro u
@@ -639,7 +642,7 @@ theorem exists_unique_graph (N : ℕ) : ∃ θ₁ κ : ℝ, 0 < θ₁ ∧ 0 < κ
   have Hmono : StrictMonoOn Hf (Icc (-θ₁) θ₁) := by
     refine strictMonoOn_of_deriv_pos (convex_Icc _ _) Hcont fun θ hθ => ?_
     rw [interior_Icc] at hθ
-    obtain ⟨d, hd, H⟩ := deriv_pos θ hθ
+    obtain ⟨d, hd, H, -⟩ := deriv_pos θ hθ
     rw [H.deriv]
     exact hd
   -- the signs at the ends
@@ -784,7 +787,38 @@ theorem exists_unique_graph (N : ℕ) : ∃ θ₁ κ : ℝ, 0 < θ₁ ∧ 0 < κ
   refine ⟨⟨(θz, mm θz), ⟨hzabs, (mpos θz hzabs).1.le, (hmm θz hzabs).2, hHz⟩,
     fun p ⟨h1, h2, h3, h4⟩ => only p h1 h2 h3 h4⟩, fun p h1 h2 h3 h4 => ?_⟩
   rw [only p h1 h2 h3 h4]
-  exact ⟨abs_lt.2 hz, mpos θz hzabs⟩
+  have hsm : ContDiffAt ℝ ∞ (gang r δ) (θz, mm θz) := by
+    refine ContDiffAt.sum fun u _ => ?_
+    have hw : ContDiffAt ℝ ∞ (fun q : ℝ × ℝ => wpt δ u q.1 q.2) (θz, mm θz) :=
+      (contDiff_normSq_wpt δ u).contDiffAt
+    have hslit : wpt δ u θz (mm θz) ∈ Complex.slitPlane := Or.inl (wre θz hzabs u)
+    have h5 : ContDiffAt ℝ ∞ Complex.arg (wpt δ u θz (mm θz)) := contDiffAt_arg hslit
+    exact ((contDiff_chi r).contDiffAt.comp (θz, mm θz) hw).mul
+      (ContDiffAt.comp (θz, mm θz) (g := Complex.arg) h5 hw)
+  have hdiff : DifferentiableAt ℝ (gang r δ) (θz, mm θz) := hsm.differentiableAt (by simp)
+  refine ⟨abs_lt.2 hz, (mpos θz hzabs).1, (mpos θz hzabs).2, hdiff, hsm, fun V h5 h6 => ?_⟩
+  obtain ⟨d, hd, H, hLm, hm'⟩ := deriv_pos θz hz
+  set m' := deriv mm θz with hm'def
+  have hcurve : HasDerivAt (fun θ => (θ, mm θ)) ((1 : ℝ), m') θz :=
+    (hasDerivAt_id θz).prodMk hm'
+  have hg : HasFDerivAt (gsum r δ) (fderiv ℝ (gsum r δ) (θz, mm θz)) (θz, mm θz) :=
+    (((contDiff_gsum r δ).differentiable (by simp)) _).hasFDerivAt
+  have h7 : fderiv ℝ (gsum r δ) (θz, mm θz) (1, m') = 0 := by
+    have h8 := hg.comp_hasDerivAt θz hcurve
+    have h9 : HasDerivAt (fun θ => gsum r δ (θ, mm θ)) 0 θz := by
+      refine (hasDerivAt_const θz (1 : ℝ)).congr_of_eventuallyEq ?_
+      filter_upwards [Icc_mem_nhds hz.1 hz.2] with θ h
+      exact (hmm θ (abs_le.2 h)).2
+    exact h8.unique h9
+  have h10 : fderiv ℝ (gang r δ) (θz, mm θz) (1, m') = d :=
+    (hdiff.hasFDerivAt.comp_hasDerivAt θz hcurve).unique H
+  have hV : V = V.1 • ((1 : ℝ), m') + (V.2 - V.1 * m') • ((0 : ℝ), (1 : ℝ)) := by
+    ext <;> simp
+  rw [hV, map_add, map_smul, map_smul, h7, smul_zero, zero_add, smul_eq_mul] at h5
+  have h11 : V.2 - V.1 * m' = 0 := (mul_eq_zero.1 h5).resolve_right hLm
+  rw [hV, h11, zero_smul, add_zero, map_smul, h10, smul_eq_mul] at h6
+  have h12 : V.1 = 0 := (mul_eq_zero.1 h6).resolve_right hd.ne'
+  rw [hV, h11, h12, zero_smul, zero_smul, add_zero]
 
 end Graph
 
