@@ -245,3 +245,8 @@ Track F: the TASEP inputs for the compared theorems are the three names above.
   `Equilibrium`: `generalEquilibriumStatement_of_tasep` (a step only).
 * Status: written, CI pending.  Next: fixed and corner starts for L+V and
   the every-start statements (the compared theorems).
+
+## Full theorem without ASEP input (2 January 2027)
+
+See NOASEP.md (unreviewed). Next: Lean for the sum bound, then port
+main's Growth/Law and Growth/Starts relative to ExclusionLimit.
