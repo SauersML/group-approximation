@@ -71,7 +71,7 @@ theorem sum_exp_dyadic_le {L : ℝ} (hL : 1 ≤ L) (S : Finset ℕ) :
   refine (sum_le_sum fun k _ => h1 k).trans ?_
   rw [← mul_sum, mul_comm]
   refine mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le
-  exact sum_le_tsum S (fun _ _ => by positivity) summable_geometric_two |>.trans_eq
+  exact (summable_geometric_two.sum_le_tsum S fun _ _ => by positivity).trans_eq
     tsum_geometric_two
 
 /-- Rows which are done from the start can be dropped. -/
@@ -169,7 +169,6 @@ theorem block_estimate {m n : ℕ} {e : Fin n → ℕ} (he : Antitone e) {jh j�
           exact this.ne'
         rw [div_eq_div_iff ‹r - 1 / T ≠ 0› this, hs]
         field_simp
-        ring
       have hpos : 0 < (1 + s) / (1 - s) := div_pos (by linarith) (by linarith)
       rw [e1, ← Real.exp_log hpos]
       refine Real.exp_le_exp.2 ((log_ratio_le hs0 hs1).trans ?_)
@@ -227,6 +226,7 @@ theorem block_estimate {m n : ℕ} {e : Fin n → ℕ} (he : Antitone e) {jh j�
 /-- The constant of the cut-off. -/
 noncomputable def cutConst : ℝ := 2 * (Real.exp 100 + 2)
 
+set_option maxHeartbeats 2000000 in
 /-- **Cut-off**, when no row is done from the start. The rows are counted from the front, so
 `n - 1 - j` is the number of rows between `j` and the observed particle. -/
 theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)

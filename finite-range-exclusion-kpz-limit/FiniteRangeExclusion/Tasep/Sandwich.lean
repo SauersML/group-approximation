@@ -387,7 +387,7 @@ theorem walk_dev {r θ x : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ) (hθr : θ ≤ r /
     exact (ENNReal.mul_le_mul_iff_right a0 ENNReal.ofReal_ne_top).1 (mk.trans le)
   -- the sums from the end
   have back : μ {s | ∃ l ≤ k, x / 2 ≤ ∑ t ∈ range l,
-        (1 / r - extZero (fun i => s i.rev) t)}
+        (1 / r - extZero (fun i : Fin k => s i.rev) t)}
       ≤ ENNReal.ofReal (Real.exp (-(θ * (x / 2)) + k * θ ^ 2 / r ^ 2)) := by
     have mp : MeasurePreserving (fun s : Fin k → ℝ => fun i => s i.rev) μ μ := by
       have m : Measurable fun s : Fin k → ℝ => fun i => s i.rev :=
@@ -423,7 +423,7 @@ theorem walk_dev {r θ x : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ) (hθr : θ ≤ r /
   have sub : {s : Fin k → ℝ | ∃ l ≤ k, x ≤ |∑ t ∈ range l, extZero s t - l / r|}
       ⊆ {s | ∃ l ≤ k, x ≤ ∑ t ∈ range l, (1 / r - extZero s t)}
         ∪ ({s | x / 2 ≤ ∑ t, s t - k / r}
-          ∪ {s | ∃ l ≤ k, x / 2 ≤ ∑ t ∈ range l, (1 / r - extZero (fun i => s i.rev) t)}) := by
+          ∪ {s | ∃ l ≤ k, x / 2 ≤ ∑ t ∈ range l, (1 / r - extZero (fun i : Fin k => s i.rev) t)}) := by
     rintro s ⟨l, hl, h⟩
     have sum_const : ∀ l : ℕ, ∑ t ∈ range l, (1 / r - extZero s t)
         = l / r - ∑ t ∈ range l, extZero s t := by
@@ -435,7 +435,7 @@ theorem walk_dev {r θ x : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ) (hθr : θ ≤ r /
         rw [← Fin.sum_univ_eq_sum_range]
         exact Finset.sum_congr rfl fun i _ => extZero_val s i
       have split : ∑ t ∈ range l, extZero s t
-          + ∑ t ∈ range (k - l), extZero (fun i => s i.rev) t = ∑ t, s t := by
+          + ∑ t ∈ range (k - l), extZero (fun i : Fin k => s i.rev) t = ∑ t, s t := by
         rw [← all, ← Finset.sum_range_add_sum_Ico _ hl]
         congr 1
         rw [Finset.sum_Ico_eq_sum_range, ← Finset.sum_range_reflect
@@ -447,14 +447,18 @@ theorem walk_dev {r θ x : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ) (hθr : θ ≤ r /
         unfold extZero
         rw [dif_pos tk, dif_pos t2]
         congr 1
-        exact Fin.ext (by simp only [Fin.val_rev]; omega)
+        exact Fin.ext (by
+          first
+            | omega
+            | (simp only [Fin.val_rev]; omega)
+            | (simp [Fin.rev] <;> omega))
       have cast : ((k - l : ℕ) : ℝ) = k - l := Nat.cast_sub hl
-      have rest : ∑ t ∈ range (k - l), (1 / r - extZero (fun i => s i.rev) t)
-          = ((k - l : ℕ) : ℝ) / r - ∑ t ∈ range (k - l), extZero (fun i => s i.rev) t := by
+      have rest : ∑ t ∈ range (k - l), (1 / r - extZero (fun i : Fin k => s i.rev) t)
+          = ((k - l : ℕ) : ℝ) / r - ∑ t ∈ range (k - l), extZero (fun i : Fin k => s i.rev) t := by
         rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
           mul_one_div]
       have key : x ≤ (∑ t, s t - k / r)
-          + ∑ t ∈ range (k - l), (1 / r - extZero (fun i => s i.rev) t) := by
+          + ∑ t ∈ range (k - l), (1 / r - extZero (fun i : Fin k => s i.rev) t) := by
         rw [rest, cast, sub_div, ← split]
         linarith
       by_cases c : x / 2 ≤ ∑ t, s t - k / r
@@ -478,7 +482,7 @@ theorem walk_dev {r θ x : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ) (hθr : θ ≤ r /
     · refine (low x).trans (ENNReal.ofReal_le_ofReal (Real.exp_le_exp.2 ?_))
       have : 0 ≤ θ * x := mul_nonneg hθ c.le
       linarith
-  have bb : μ {s | ∃ l ≤ k, x / 2 ≤ ∑ t ∈ range l, (1 / r - extZero (fun i => s i.rev) t)}
+  have bb : μ {s | ∃ l ≤ k, x / 2 ≤ ∑ t ∈ range l, (1 / r - extZero (fun i : Fin k => s i.rev) t)}
       ≤ ENNReal.ofReal (Real.exp (-(θ * x) / 2 + k * θ ^ 2 / r ^ 2)) := by
     refine back.trans (le_of_eq ?_)
     congr 2

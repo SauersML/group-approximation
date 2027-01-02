@@ -555,6 +555,7 @@ theorem continuous_frontMain [IsProbabilityMeasure P] (hW : StandardBM P B) {t :
       (continuous_id.sub continuous_const) : Continuous fun u => (-x - (L : ℝ), u - v))).tendsto
       q₀.1
     exact this.comp h1
+  unfold scatterInf
   refine tendsto_integral_of_dominated_convergence (fun _ => C) hv (integrable_const C)
     (fun n => ae_of_all _ fun ω => ?_) (ae_of_all _ fun ω => ?_)
   · rw [Real.norm_eq_abs]
@@ -883,8 +884,8 @@ theorem front_fredholm_aux [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
           + frontMain P B h t (x q.1.1) (x q.1.2) (L i) q.2.1 q.2.2 with hG
       have hGm : Measurable G := by
         refine measurable_from_prod_countable_right fun p => ?_
-        refine Measurable.add ?_ (continuous_frontMain hW ht _ _ hh hA (hL0 i)).measurable
         dsimp only
+        refine Measurable.add ?_ (continuous_frontMain hW ht _ _ hh hA (hL0 i)).measurable
         split_ifs
         swap
         · exact measurable_const
@@ -902,6 +903,7 @@ theorem front_fredholm_aux [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
     · rw [abs_zero]
       exact mul_nonneg (mul_nonneg hBd0 (hg0 z)) (hg0 z')
     obtain ⟨hz, hz'⟩ := hz
+    dsimp only
     have g1 : g z = Real.exp (-(γ * z.2)) := if_pos hz
     have g2 : g z' = Real.exp (-(γ * z'.2)) := if_pos hz'
     have u1 := haM z hz
@@ -959,8 +961,7 @@ theorem front_fredholm_aux [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
       unfold heatKernel
       rw [abs_of_nonneg (div_nonneg (Real.exp_nonneg _) (Real.sqrt_nonneg _))]
       simp only [hHc, ← hd, hdabs]
-      rw [← mul_div_assoc, div_mul_eq_mul_div, ← Real.exp_add, hG, ← Real.exp_add,
-        ← Real.exp_add]
+      simp only [hG, ← mul_div_assoc, div_mul_eq_mul_div, ← Real.exp_add]
       refine div_le_div_of_nonneg_right (Real.exp_le_exp.2 ?_) (Real.sqrt_nonneg _)
       have h1 := hθγ p q hpq
       have h2 := mul_le_mul_of_nonneg_left (show -u' ≤ M by linarith)
