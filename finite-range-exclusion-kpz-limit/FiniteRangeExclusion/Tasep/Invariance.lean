@@ -1204,4 +1204,306 @@ theorem integral_flux_le (K : ℕ) {t : ℝ} (ht : 0 ≤ t) :
     simpa using this
   exact integral_mono il i3.integral_prod_left fun η => boxMean_cutFlux_le K N ht η
 
+/-- The flux of the box process never becomes negative, and one ring at the bond `(-1, 0)`
+raises the cut flux by one while it is below `K`. -/
+theorem flux_run_nonneg (N : ℕ) (η : Config) (l : List (Fin (boxSize N + 1))) :
+    0 ≤ ((boxRings N η).run (∅, 0) l).2 := by
+  have step : ∀ (k : Fin (boxSize N + 1)) (z : Finset ℤ × ℤ), z.2 ≤ (orbMove (clk N) η k z).2 := by
+    intro k z
+    unfold orbMove
+    split_ifs with h
+    swap
+    · exact le_rfl
+    refine le_add_of_nonneg_right ?_
+    rw [clk_snd] at h ⊢
+    set x := (clk N k).1
+    unfold gain
+    rcases le_or_gt 0 x with c | c
+    · have : ({x, x + 1} : Finset ℤ).filter (fun y => 0 ≤ y) = {x, x + 1} := by
+        refine Finset.filter_true_of_mem fun y hy => ?_
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+        omega
+      rw [this, Finset.sum_pair (by omega), h.1, h.2]
+      decide
+    · refine Finset.sum_nonneg fun y hy => ?_
+      rw [Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton] at hy
+      have e : y = x + 1 := by omega
+      rw [e, h.2]
+      decide
+  have run : ∀ (l : List (Fin (boxSize N + 1))) (z : Finset ℤ × ℤ),
+      z.2 ≤ ((boxRings N η).run z l).2 := by
+    intro l
+    induction l with
+    | nil => exact fun z => le_rfl
+    | cons k l ih =>
+      intro z
+      have mv : (boxRings N η).move k z = orbMove (clk N) η k z := by
+        change (if (k : Fin (boxSize N + 1)) = k then orbMove (clk N) η k z else z) = _
+        exact if_pos rfl
+      change z.2 ≤ ((boxRings N η).run ((boxRings N η).move k z) l).2
+      rw [mv]
+      exact (step k z).trans (ih _)
+  exact run l (∅, 0)
+
+theorem le_gen_cutFlux (K N : ℕ) (hK0 : 0 < K) (hN : 1 ≤ N) (η : Config) (z : Finset ℤ × ℤ) (h0 : 0 ≤ z.2) :
+    atBond (flipSites η z.1) - cutFlux K (orbit η z) / K
+      ≤ (boxRings N η).gen (fun z => cutFlux K (orbit η z)) z := by
+  have b0 : 0 ≤ cutFlux K (orbit η z) / K := div_nonneg (cutFlux_mem _ _).1 (Nat.cast_nonneg K)
+  have mono : ∀ k : Fin (boxSize N + 1),
+      cutFlux K (orbit η z) ≤ cutFlux K (orbit η (orbMove (clk N) η k z)) := by
+    intro k
+    have le : z.2 ≤ (orbMove (clk N) η k z).2 := by
+      unfold orbMove
+      split_ifs with h
+      swap
+      · exact le_rfl
+      refine le_add_of_nonneg_right ?_
+      rw [clk_snd] at h ⊢
+      set x := (clk N k).1
+      unfold gain
+      rcases le_or_gt 0 x with c | c
+      · have : ({x, x + 1} : Finset ℤ).filter (fun y => 0 ≤ y) = {x, x + 1} := by
+          refine Finset.filter_true_of_mem fun y hy => ?_
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+          omega
+        rw [this, Finset.sum_pair (by omega), h.1, h.2]
+        decide
+      · refine Finset.sum_nonneg fun y hy => ?_
+        rw [Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton] at hy
+        have e : y = x + 1 := by omega
+        rw [e, h.2]
+        decide
+    unfold cutFlux orbit
+    have c : (z.2 : ℝ) ≤ ((orbMove (clk N) η k z).2 : ℝ) := by exact_mod_cast le
+    exact max_le_max le_rfl (min_le_min c le_rfl)
+  have mv : ∀ k : Fin (boxSize N + 1), (boxRings N η).move k z = orbMove (clk N) η k z := by
+    intro k
+    change (if (k : Fin (boxSize N + 1)) = k then orbMove (clk N) η k z else z) = _
+    exact if_pos rfl
+  rw [Rings.gen_apply]
+  simp only [boxRings_rate, one_mul, mv]
+  have terms : ∀ k ∈ (Finset.univ : Finset (Fin (boxSize N + 1))),
+      0 ≤ cutFlux K (orbit η (orbMove (clk N) η k z)) - cutFlux K (orbit η z) := fun k _ =>
+    sub_nonneg.2 (mono k)
+  by_cases hb : atBond (flipSites η z.1) = 1
+  swap
+  · have z0 : atBond (flipSites η z.1) = 0 := by
+      unfold atBond at hb ⊢
+      split_ifs at hb ⊢
+      exacts [absurd rfl hb, rfl]
+    rw [z0]
+    exact le_trans (by linarith) (Finset.sum_nonneg terms)
+  by_cases hK : (K : ℤ) ≤ z.2
+  · have one : cutFlux K (orbit η z) = K := by
+      unfold cutFlux orbit
+      have : (K : ℝ) ≤ (z.2 : ℝ) := by exact_mod_cast hK
+      rw [min_eq_right this, max_eq_right (Nat.cast_nonneg K)]
+    have le1 : atBond (flipSites η z.1) - cutFlux K (orbit η z) / K ≤ 0 := by
+      rw [hb, one]
+      rw [div_self (Nat.cast_ne_zero.2 hK0.ne'), sub_self]
+    exact le1.trans (Finset.sum_nonneg terms)
+  · obtain ⟨k, hk⟩ := ((isBox jumpOne_nonempty N).mem (-1, 1)).2 ⟨by
+      change (-1 : ℤ).natAbs ≤ N
+      simpa using hN, by rw [jumpOne_support]; exact Finset.mem_singleton_self _⟩
+    have k1 : (clk N k).1 = -1 := by rw [show clk N k = (-1, 1) from hk]
+    have one : cutFlux K (orbit η (orbMove (clk N) η k z)) - cutFlux K (orbit η z) = 1 := by
+      have cond : flipSites η z.1 (-1) = true ∧ flipSites η z.1 0 = false := by
+        unfold atBond at hb
+        split_ifs at hb with h
+        exacts [h, absurd hb zero_ne_one]
+      have g : (orbMove (clk N) η k z).2 = z.2 + 1 := by
+        unfold orbMove
+        rw [clk_snd, k1]
+        have a : flipSites η z.1 (-1) = true ∧ flipSites η z.1 (-1 + 1) = false := cond
+        rw [if_pos a]
+        change z.2 + gain (flipSites η z.1) {-1, -1 + 1} = z.2 + 1
+        unfold gain
+        have : ({-1, -1 + 1} : Finset ℤ).filter (fun y => 0 ≤ y) = {0} := by decide
+        rw [this, Finset.sum_singleton, cond.2]
+        rfl
+      unfold cutFlux orbit
+      have c0 : (0 : ℝ) ≤ (z.2 : ℝ) := by exact_mod_cast h0
+      have c1 : (z.2 : ℝ) + 1 ≤ K := by exact_mod_cast (show z.2 + 1 ≤ (K : ℤ) by omega)
+      change max 0 (min (((orbMove (clk N) η k z).2 : ℤ) : ℝ) K) - max 0 (min (z.2 : ℝ) K) = 1
+      rw [g, Int.cast_add, Int.cast_one, min_eq_left c1, min_eq_left (by linarith),
+        max_eq_right (by linarith), max_eq_right c0]
+      ring
+    refine le_trans ?_ (Finset.single_le_sum terms (Finset.mem_univ k))
+    rw [one, hb]
+    linarith
+
+theorem le_boxMean_cutFlux (K N : ℕ) (hK : 0 < K) (hN : 1 ≤ N) {t : ℝ} (ht : 0 ≤ t)
+    (η : Config) :
+    (∫ s in Ioc 0 t, configMean atBond N (max s 0) η) - t ^ 2 / K
+      ≤ boxMean N (cutFlux K) t (η, 0) := by
+  set G : Finset ℤ × ℤ → ℝ := fun z => cutFlux K (orbit η z) with hG
+  have B1 : (1 : ℝ) ≤ K + 1 := le_add_of_nonneg_left (Nat.cast_nonneg K)
+  have tm : (boxRings N η).Tame G := Rings.tame_of_bounded (M := K + 1) fun z => by
+    rw [abs_of_nonneg (cutFlux_mem _ _).1]; exact (cutFlux_mem _ _).2
+  have b01 : ∀ ξ : Config, 0 ≤ atBond ξ ∧ atBond ξ ≤ 1 := by
+    intro ξ
+    unfold atBond
+    split_ifs <;> norm_num
+  have tb := tame_config (f := atBond) b01 N η
+  have o : orbit η (∅, 0) = (η, 0) := by
+    unfold orbit
+    refine Prod.ext (funext fun y => ?_) rfl
+    simp [flipSites]
+  have val : ∀ s : ℝ, 0 ≤ s → (boxRings N η).semi s G (∅, 0) = boxMean N (cutFlux K) s (η, 0) := by
+    intro s hs
+    have := semi_boxRings N (cutFlux_mem K) B1 η hs (∅, 0)
+    rwa [o] at this
+  have z0 : (boxRings N η).semi 0 G (∅, 0) = 0 := by
+    rw [Rings.semi_zero tm]
+    change cutFlux K (orbit η (∅, 0)) = 0
+    rw [o]
+    unfold cutFlux
+    rw [Int.cast_zero, min_eq_left (Nat.cast_nonneg K), max_self]
+  have d : ∀ s ∈ uIcc 0 t, HasDerivAt (fun u => (boxRings N η).semi u G (∅, 0))
+      ((boxRings N η).semi s ((boxRings N η).gen G) (∅, 0)) s := fun s _ =>
+    Rings.hasDerivAt_semi tm s _
+  have cont : ∀ F : Finset ℤ × ℤ → ℝ, (boxRings N η).Tame F →
+      Continuous fun s => (boxRings N η).semi s F (∅, 0) := fun F hF =>
+    continuous_iff_continuousAt.2 fun u => (Rings.hasDerivAt_semi hF u _).continuousAt
+  have ii : IntervalIntegrable
+      (fun s => (boxRings N η).semi s ((boxRings N η).gen G) (∅, 0)) volume 0 t :=
+    (cont _ tm.gen).intervalIntegrable _ _
+  have key := intervalIntegral.integral_eq_sub_of_hasDerivAt d ii
+  rw [intervalIntegral.integral_of_le ht, z0, sub_zero, val t ht] at key
+  rw [← key]
+  have c2 : Continuous fun s => configMean atBond N (max s 0) η :=
+    (cont _ tb).comp (continuous_id.max continuous_const)
+  -- the mean cut flux at time `s` is at most `s`
+  have le_s : ∀ s : ℝ, 0 ≤ s → boxMean N (cutFlux K) s (η, 0) ≤ s := by
+    intro s hs
+    refine (boxMean_cutFlux_le K N hs η).trans ?_
+    have : ∫ u in Ioc 0 s, configMean atBond N (max u 0) η ≤ ∫ _u in Ioc 0 s, (1 : ℝ) := by
+      have c3 : Continuous fun u => configMean atBond N (max u 0) η :=
+        (cont _ tb).comp (continuous_id.max continuous_const)
+      refine setIntegral_mono_on c3.integrableOn_Ioc (integrableOn_const (by simp))
+        measurableSet_Ioc fun u _ => ?_
+      exact (le_abs_self _).trans (abs_configMean_le b01 N (le_max_right _ _) η)
+    rwa [setIntegral_const, Real.volume_real_Ioc_of_le hs, sub_zero, smul_eq_mul, mul_one] at this
+  have main : ∀ s ∈ Ioc 0 t, configMean atBond N (max s 0) η - t / K
+      ≤ (boxRings N η).semi s ((boxRings N η).gen G) (∅, 0) := by
+    intro s hs
+    have s0 := hs.1.le
+    rw [max_eq_left s0]
+    set H : Finset ℤ × ℤ → ℝ := fun z => atBond (flipSites η z.1) + (-(1 / K : ℝ)) * G z with hH
+    have th : (boxRings N η).Tame H := by
+      refine Rings.tame_of_bounded (M := 1 + 1 / K * (K + 1)) fun z => ?_
+      refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
+      · rw [abs_of_nonneg (b01 _).1]; exact (b01 _).2
+      · rw [abs_mul, abs_neg, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 1 / K),
+          abs_of_nonneg (cutFlux_mem _ _).1]
+        exact mul_le_mul_of_nonneg_left (cutFlux_mem _ _).2 (by positivity)
+    have le := Rings.semi_le_semi_of_run (boxRings_nonneg N η) s0 th tm.gen
+      (x := (∅, 0)) (y := (∅, 0)) fun l => by
+        have := le_gen_cutFlux K N hK hN η _ (flux_run_nonneg N η l)
+        refine le_trans (le_of_eq ?_) this
+        simp only [hH, hG]
+        ring
+    refine le_trans ?_ le
+    have lin : (boxRings N η).semi s H (∅, 0)
+        = configMean atBond N s η + (-(1 / K : ℝ)) * boxMean N (cutFlux K) s (η, 0) := by
+      have h1 := (tb.summable s (∅, 0)).hasSum
+      have h2 := (tm.summable s (∅, 0)).hasSum
+      have h3 := h1.add (h2.mul_left (-(1 / K : ℝ)))
+      rw [← val s s0]
+      unfold configMean Rings.semi
+      refine HasSum.tsum_eq (h3.congr_fun fun l => ?_)
+      simp only [hH]
+      ring
+    rw [lin]
+    have k0 : (0 : ℝ) ≤ 1 / K := by positivity
+    have := mul_le_mul_of_nonneg_left ((le_s s s0).trans hs.2) k0
+    have e : t / K = 1 / K * t := by ring
+    rw [e]
+    linarith
+  have i1 : IntegrableOn (fun s => configMean atBond N (max s 0) η - t / K) (Ioc 0 t) :=
+    (c2.sub continuous_const).integrableOn_Ioc
+  have := setIntegral_mono_on i1 (cont _ tm.gen).integrableOn_Ioc measurableSet_Ioc main
+  rw [integral_sub c2.integrableOn_Ioc (integrableOn_const (by simp)), setIntegral_const,
+    Real.volume_real_Ioc_of_le ht, sub_zero, smul_eq_mul] at this
+  have e : t * (t / K) = t ^ 2 / K := by ring
+  rwa [e] at this
+
+/-- **The mean flux** is at least `ρ (1 - ρ) t`, up to the cut. -/
+theorem le_integral_flux (K : ℕ) (hK : 0 < K) {t : ℝ} (ht : 0 ≤ t) :
+    density ν * (1 - density ν) * t - t ^ 2 / K
+      ≤ ∫ η, ∫ ω, cutFlux K (state (exclusion jumpOne) ω t η) ∂(clockLaw ℤ) ∂(productLaw ν) := by
+  have := isProbabilityMeasure_clockLaw ℤ
+  have b01 : ∀ ξ : Config, 0 ≤ atBond ξ ∧ atBond ξ ≤ 1 := by
+    intro ξ
+    unfold atBond
+    split_ifs <;> norm_num
+  have am : Measurable atBond := Measurable.ite measurableSet_atBond measurable_const
+    measurable_const
+  have aloc : ∀ η η' : Config, (∀ y : ℤ, |(y : ℝ)| ≤ 1 → η y = η' y) →
+      atBond η = atBond η' := by
+    intro η η' h
+    unfold atBond
+    rw [h (-1) (by simp), h 0 (by simp)]
+  have cB : ∀ S, |cutFlux K S| ≤ (K : ℝ) + 1 := fun S => by
+    rw [abs_of_nonneg (cutFlux_mem _ _).1]; exact (cutFlux_mem _ _).2
+  have cloc : ∀ S S' : Config × ℤ, AgreeOn 0 S S' → cutFlux K S = cutFlux K S' := by
+    intro S S' h
+    unfold cutFlux
+    rw [h.2]
+  have bm : ∀ N : ℕ, Measurable fun η => boxMean N (cutFlux K) t (η, 0) := by
+    intro N
+    have e : (fun η => boxMean N (cutFlux K) t (η, 0))
+        = fun η => ∫ ω, cutFlux K (runFinite (exclusion jumpOne) ω N t η) ∂(clockLaw ℤ) := by
+      funext η
+      exact boxMean_eq_runFinite N (measurable_cutFlux K) ht η
+    rw [e]
+    have m : Measurable fun q : Config × Marks ℤ =>
+        cutFlux K (runFinite (exclusion jumpOne) q.2 N t q.1) :=
+      (measurable_cutFlux K).comp
+        (measurable_runFinite _ (measurable_rate_exclusion jumpOne) N t)
+    exact (m.stronglyMeasurable.integral_prod_right' (ν := clockLaw ℤ)).measurable
+  have a := tendsto_integral_boxMean ν (measurable_cutFlux K) cB cloc ht bm
+  set F : ℕ → ℝ → ℝ := fun N s => ∫ η, configMean atBond N (max s 0) η ∂(productLaw ν) with hF
+  have GM := fun N => stronglyMeasurable_configMean (f := atBond) am b01 le_rfl N
+  have GB : ∀ (N : ℕ) (s : ℝ) (η : Config), ‖configMean atBond N (max s 0) η‖ ≤ 1 :=
+    fun N s η => by
+      rw [Real.norm_eq_abs]
+      exact abs_configMean_le b01 N (le_max_right _ _) η
+  have FB : ∀ N s, ‖F N s‖ ≤ 1 := by
+    intro N s
+    have := norm_integral_le_of_norm_le_const (μ := productLaw ν) (ae_of_all _ (GB N s))
+    simpa using this
+  have Fm : ∀ N, AEStronglyMeasurable (F N) (volume.restrict (Ioc 0 t)) := fun N =>
+    ((GM N).integral_prod_right' (ν := productLaw ν)).aestronglyMeasurable
+  have Ft : Tendsto (fun N => (∫ s in Ioc 0 t, F N s) - t ^ 2 / K) atTop
+      (𝓝 ((∫ _s in Ioc 0 t, density ν * (1 - density ν)) - t ^ 2 / K)) := by
+    refine Tendsto.sub_const ?_ _
+    refine tendsto_integral_of_dominated_convergence (fun _ => 1) Fm (integrable_const _)
+      (fun N => ae_of_all _ fun s => FB N s) ?_
+    refine (ae_restrict_iff' measurableSet_Ioc).2 (ae_of_all _ fun s hs => ?_)
+    rw [← integral_atBond ν]
+    simp only [hF, max_eq_left hs.1.le]
+    exact tendsto_integral_configMean ν am b01 le_rfl aloc hs.1.le
+  rw [setIntegral_const, Real.volume_real_Ioc_of_le ht, sub_zero, smul_eq_mul, mul_comm] at Ft
+  refine le_of_tendsto_of_tendsto Ft a ?_
+  filter_upwards [eventually_ge_atTop 1] with N hN
+  have i3 : Integrable (Function.uncurry fun (η : Config) (s : ℝ) =>
+      configMean atBond N (max s 0) η) ((productLaw ν).prod (volume.restrict (Ioc 0 t))) :=
+    Integrable.of_bound ((GM N).measurable.comp measurable_swap).aestronglyMeasurable 1
+      (ae_of_all _ fun q => GB N q.2 q.1)
+  have il : Integrable (fun η => boxMean N (cutFlux K) t (η, 0)) (productLaw ν) := by
+    refine Integrable.of_bound (bm N).aestronglyMeasurable (K + 1) (ae_of_all _ fun η => ?_)
+    rw [boxMean_eq_runFinite N (measurable_cutFlux K) ht]
+    have := norm_integral_le_of_norm_le_const (μ := clockLaw ℤ)
+      (f := fun ω => cutFlux K (runFinite (exclusion jumpOne) ω N t η)) (C := (K : ℝ) + 1)
+      (ae_of_all _ fun ω => by rw [Real.norm_eq_abs]; exact cB _)
+    simpa using this
+  have i4 : Integrable (fun η => (∫ s in Ioc 0 t, configMean atBond N (max s 0) η) - t ^ 2 / K)
+      (productLaw ν) := i3.integral_prod_left.sub (integrable_const _)
+  have pt : ∀ η, (∫ s in Ioc 0 t, configMean atBond N (max s 0) η) - t ^ 2 / K
+      ≤ boxMean N (cutFlux K) t (η, 0) := fun η => le_boxMean_cutFlux K N hK hN ht η
+  have := integral_mono i4 il pt
+  rwa [integral_sub i3.integral_prod_left (integrable_const _), integral_const, probReal_univ,
+    one_smul, integral_integral_swap i3] at this
+
 end FiniteRangeExclusion.Tasep
