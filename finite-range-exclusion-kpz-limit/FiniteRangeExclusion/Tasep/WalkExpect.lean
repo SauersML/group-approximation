@@ -113,8 +113,10 @@ theorem measurable_stopVal : ∀ (n j : ℕ) (w : ℤ), Measurable (stopVal y B 
     · exact measurable_const
     have h : Measurable fun q : ℕ × (ℕ → ℕ) => stopVal y B n (j + 1) (w - 1 - q.1) q.2 :=
       measurable_from_prod_countable_right fun s => ih (j + 1) (w - 1 - s)
-    exact h.comp ((measurable_pi_apply 0).prodMk
-      (measurable_pi_iff.2 fun i => measurable_pi_apply (i + 1)))
+    have hf : Measurable fun ω : ℕ → ℕ => (ω 0, fun i => ω (i + 1)) :=
+      (measurable_pi_apply 0).prodMk
+        (measurable_pi_iff.2 fun i => measurable_pi_apply (i + 1))
+    exact h.comp hf
 
 theorem exists_abs_stopVal_le : ∀ (n j : ℕ) (w : ℤ), ∃ M : ℝ, ∀ w' ≤ w, ∀ ω,
     |stopVal y B n j w' ω| ≤ M := by
