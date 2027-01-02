@@ -42,150 +42,205 @@ instance isProbabilityMeasure_jointLaw : IsProbabilityMeasure (jointLaw ν) := b
   unfold jointLaw
   infer_instance
 
-/-- The constants of the choice of scales. -/
-theorem current_scales {β τ : ℝ} {M k h D : ℕ} (hβ : 0 ≤ β) (hτ : 1000 + 8 * (2 + 7 * β) ≤ τ)
-    (hM : 1000 + 100 * (2 + 7 * β) ≤ (M : ℝ)) (hMτ : (M : ℝ) ≤ τ / 48)
-    (hk1 : (τ ^ 3 + M ^ 2 * τ) / 4 ≤ k) (hk2 : (k : ℝ) ≤ (τ ^ 3 + M ^ 2 * τ) / 4 + 1)
-    (hh1 : (M : ℝ) * τ ^ 2 ≤ h) (hh2 : (h : ℝ) ≤ M * τ ^ 2 + 1)
-    (hD1 : (1 + 7 * β) * M * τ ≤ D) (hD2 : (D : ℝ) ≤ (2 + 7 * β) * M * τ) :
-    ((k : ℝ) + 2 * h) + (k + 2 * h) ≤ τ ^ 3 ∧ D + 1 ≤ 2 * h ∧ 6 * h ≤ k ∧
-      11 * ((M : ℝ) / (8 * τ)) ^ 2 * ((k + 2 * h) + (k + 2 * h)) + 2 * ((M : ℝ) ^ 2 / 8 * τ)
-        ≤ 4 * ((M : ℝ) / (8 * τ)) * (2 * h - D - 1) - 4 * (1 / τ) * (4 * h + D + 1)
-          - 2 * ((M : ℝ) ^ 2 * τ / 16) ∧
-      τ ^ 3 < 4 * k - 2 * D - 2 - (M : ℝ) ^ 2 / 8 * τ - 4 * (1 / τ) * (4 * h + D + 1)
-        - 2 * ((M : ℝ) ^ 2 * τ / 16) := by
-  set c : ℝ := 2 + 7 * β with hc
-  have c2 : 2 ≤ c := by linarith
+/-- The numbers used in the upper tail of the current. -/
+theorem current_scales {τ M K h k₁ k₂ w : ℝ} (hτ : 400000 ≤ τ) (hM : 8000 ≤ M)
+    (hMτ : M ≤ τ / 48) (hK : K = τ ^ 3 + M ^ 2 * τ / 64) (hw1 : 31 / 64 ≤ w) (hw2 : w ≤ 33 / 64)
+    (a1 : w ^ 2 * K ≤ k₁) (a2 : k₁ ≤ w ^ 2 * K + 1) (b1 : (1 - w) ^ 2 * K ≤ k₂)
+    (b2 : k₂ ≤ (1 - w) ^ 2 * K + 1) (h1 : M * τ ^ 2 ≤ h) (h2 : h ≤ M * τ ^ 2 + 1) :
+    (k₁ + 2 * h) + (k₂ + 2 * h) ≤ τ ^ 3 ∧ 3 * (M * τ) ≤ h ∧ h ≤ k₁ ∧ 6 * h ≤ k₂ ∧
+      M / (64 * τ) * |k₁ / w ^ 2 - k₂ / (1 - w) ^ 2|
+          + 64 * (M / (64 * τ)) ^ 2 * ((k₁ + 2 * h) + (k₂ + 2 * h)) + 2 * (M ^ 2 / 512 * τ)
+          + 30 * (1 / τ) * h + 2 * (M ^ 2 * τ / 512) ≤ 2 * (M / (64 * τ)) * h ∧
+      τ ^ 3 < k₁ / w + k₂ / (1 - w) - 3 * (M * τ) - 3 - M ^ 2 / 512 * τ - 40 * (1 / τ) * h
+        - 2 * (M ^ 2 * τ / 512) := by
   have τ0 : 0 < τ := by linarith
-  have τ1 : 1000 ≤ τ := by linarith
-  have M1 : 1000 ≤ (M : ℝ) := by linarith
-  have M0 : 0 ≤ (M : ℝ) := Nat.cast_nonneg _
-  have tau2 : 1000 * τ ≤ τ ^ 2 := by nlinarith
-  have Mτ : 1000 * τ ≤ M * τ := mul_le_mul_of_nonneg_right M1 τ0.le
-  have Mτ2 : (M : ℝ) * τ ^ 2 ≤ τ ^ 3 / 48 := by
+  have M0 : 0 ≤ M := by linarith
+  have w0 : 0 < w := by linarith
+  have v0 : 0 < 1 - w := by linarith
+  have Mτ : 8000 * τ ≤ M * τ := mul_le_mul_of_nonneg_right hM τ0.le
+  have M2τ : 8000 * (M * τ) ≤ M ^ 2 * τ := by
+    have := mul_le_mul_of_nonneg_right hM (mul_nonneg M0 τ0.le)
+    nlinarith
+  have Mτ2 : M * τ ^ 2 ≤ τ ^ 3 / 48 := by
     have := mul_le_mul_of_nonneg_right hMτ (sq_nonneg τ)
     nlinarith
-  have M2τ : (M : ℝ) ^ 2 * τ ≤ τ ^ 3 / 2304 := by
+  have M2τ3 : M ^ 2 * τ ≤ τ ^ 3 / 2304 := by
     have a := pow_le_pow_left₀ M0 hMτ 2
     have := mul_le_mul_of_nonneg_right a τ0.le
     nlinarith
-  have tau3 : 1000000 ≤ τ ^ 3 := by nlinarith
-  have hbox : ((k : ℝ) + 2 * h) + (k + 2 * h) ≤ τ ^ 3 := by linarith
-  have DR : (D : ℝ) + 1 ≤ (M : ℝ) * τ ^ 2 := by
-    have a : c ≤ τ / 8 := by linarith
-    have b := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right a M0) τ0.le
-    nlinarith
-  have DN : D + 1 ≤ 2 * h := by
-    have : (D : ℝ) + 1 ≤ 2 * h := by
-      have : (0 : ℝ) ≤ M * τ ^ 2 := mul_nonneg M0 (sq_nonneg τ)
+  have M2τ0 : 0 ≤ M ^ 2 * τ := by positivity
+  have tau3 : 1000000000 ≤ τ ^ 3 := by
+    have := pow_le_pow_left₀ (by norm_num) hτ 3
+    norm_num at this
+    linarith
+  have Mτ2big : 1000000 ≤ M * τ ^ 2 := by
+    have a : (1000000 : ℝ) ≤ τ ^ 2 := by nlinarith
+    have := mul_le_mul (show (1 : ℝ) ≤ M by linarith) a (by norm_num) M0
+    linarith
+  have K1 : τ ^ 3 ≤ K := by rw [hK]; linarith
+  have K2 : K ≤ 1001 / 1000 * τ ^ 3 := by rw [hK]; linarith
+  have K0 : 0 ≤ K := by linarith
+  have sq1 : 1 / 5 ≤ w ^ 2 := by nlinarith
+  have sq2 : 1 / 5 ≤ (1 - w) ^ 2 := by nlinarith
+  have sq : w ^ 2 + (1 - w) ^ 2 ≤ 51 / 100 := by nlinarith
+  have c1 := mul_le_mul sq1 K1 (by positivity) (sq_nonneg w)
+  have c2 := mul_le_mul sq2 K1 (by positivity) (sq_nonneg (1 - w))
+  have c3 := mul_le_mul_of_nonneg_right sq K0
+  have hbox : (k₁ + 2 * h) + (k₂ + 2 * h) ≤ τ ^ 3 := by linarith
+  have hE : 3 * (M * τ) ≤ h := by
+    have : 3 * (M * τ) ≤ M * τ ^ 2 := by
+      have := mul_le_mul_of_nonneg_left (show (3 : ℝ) ≤ τ by linarith) (mul_nonneg M0 τ0.le)
+      nlinarith
+    linarith
+  have hhτ : 30 * (1 / τ) * h ≤ 31 * (M * τ) := by
+    have := mul_le_mul_of_nonneg_left h2 (show 0 ≤ 30 * (1 / τ) by positivity)
+    refine this.trans ?_
+    have e : 30 * (1 / τ) * (M * τ ^ 2 + 1) = 30 * (M * τ) + 30 / τ := by
+      field_simp
+    have : 30 / τ ≤ 1 := by
+      rw [div_le_one τ0]
       linarith
-    exact_mod_cast this
-  have kN : 6 * h ≤ k := by
-    have : (6 : ℝ) * h ≤ k := by linarith
-    exact_mod_cast this
-  -- the small terms
-  have small : 4 * (1 / τ) * (4 * h + D + 1) ≤ 17 * (M * τ) := by
-    have a : (4 * (h : ℝ) + D + 1) ≤ 17 / 4 * (M * τ ^ 2) := by
-      have : (M : ℝ) * τ ^ 2 ≥ 1000000 := by
-        have := mul_le_mul M1 (show (1000000 : ℝ) ≤ τ ^ 2 by nlinarith) (by norm_num) M0
+    linarith
+  refine ⟨hbox, hE, by linarith, by linarith, ?_, ?_⟩
+  · have Δ : |k₁ / w ^ 2 - k₂ / (1 - w) ^ 2| ≤ 10 := by
+      have x : ∀ v k : ℝ, 1 / 5 ≤ v ^ 2 → v ^ 2 * K ≤ k → k ≤ v ^ 2 * K + 1 →
+          K ≤ k / v ^ 2 ∧ k / v ^ 2 ≤ K + 5 := by
+        intro v k hv l u
+        have p : 0 < v ^ 2 := by linarith
+        constructor
+        · rw [le_div_iff₀ p]
+          linarith
+        · rw [div_le_iff₀ p]
+          linarith
+      obtain ⟨p1, p2⟩ := x w k₁ sq1 a1 a2
+      obtain ⟨q1, q2⟩ := x (1 - w) k₂ sq2 b1 b2
+      exact abs_le.2 ⟨by linarith, by linarith⟩
+    have L1 : M / (64 * τ) * |k₁ / w ^ 2 - k₂ / (1 - w) ^ 2| ≤ M := by
+      refine (mul_le_mul_of_nonneg_left Δ (by positivity)).trans ?_
+      have e : M / (64 * τ) * 10 = M * (10 / (64 * τ)) := by ring
+      have : 10 / (64 * τ) ≤ 1 := by
+        rw [div_le_one (by positivity)]
         linarith
-      have d2 : (D : ℝ) + 1 ≤ (M : ℝ) * τ ^ 2 / 8 := by
-        have x : c ≤ τ / 16 - 1 := by linarith
-        have y := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right x M0) τ0.le
-        have z : 1 ≤ (M : ℝ) * τ := by nlinarith
-        nlinarith
+      have := mul_le_mul_of_nonneg_left this M0
       linarith
-    have := mul_le_mul_of_nonneg_left a (show 0 ≤ 4 * (1 / τ) by positivity)
-    refine this.trans_eq ?_
-    field_simp
-    ring
-  have big : 2000 * c * M ≤ (M : ℝ) ^ 2 * 20 := by
-    have : 100 * c ≤ (M : ℝ) := by linarith
-    have := mul_le_mul_of_nonneg_right this M0
-    nlinarith
-  have bigτ : 2000 * c * M * τ ≤ 20 * ((M : ℝ) ^ 2 * τ) := by
-    have := mul_le_mul_of_nonneg_right big τ0.le
-    nlinarith
-  have M2big : 1000 * (M * τ) ≤ (M : ℝ) ^ 2 * τ := by
-    have := mul_le_mul_of_nonneg_left M1 (mul_nonneg M0 τ0.le)
-    nlinarith
-  refine ⟨hbox, DN, kN, ?_, ?_⟩
-  · have L : 11 * ((M : ℝ) / (8 * τ)) ^ 2 * ((k + 2 * h) + (k + 2 * h))
-        ≤ 11 / 64 * ((M : ℝ) ^ 2 * τ) := by
+    have L2 : 64 * (M / (64 * τ)) ^ 2 * ((k₁ + 2 * h) + (k₂ + 2 * h)) ≤ M ^ 2 * τ / 64 := by
       refine (mul_le_mul_of_nonneg_left hbox (by positivity)).trans_eq ?_
       field_simp
       ring
-    have gain : 4 * ((M : ℝ) / (8 * τ)) * (2 * h - D - 1)
-        ≥ (M : ℝ) ^ 2 * τ - (M : ℝ) ^ 2 * τ / 8 := by
-      have e : 4 * ((M : ℝ) / (8 * τ)) * (2 * h - D - 1)
-          = M / τ * h - M / τ * ((D + 1) / 2) := by
-        field_simp
-        ring
-      have g1 : (M : ℝ) ^ 2 * τ ≤ M / τ * h := by
-        have := mul_le_mul_of_nonneg_left hh1 (show 0 ≤ (M : ℝ) / τ by positivity)
-        refine le_trans (le_of_eq ?_) this
-        field_simp
-        ring
-      have g2 : M / τ * ((D + 1) / 2) ≤ (M : ℝ) ^ 2 * τ / 8 := by
-        have d : ((D : ℝ) + 1) / 2 ≤ M * τ ^ 2 / 8 := by
-          have x : c ≤ τ / 8 := by linarith
-          have y := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right x M0) τ0.le
-          have z : 4 ≤ (M : ℝ) * τ := by nlinarith
-          have w : 8 * c ≤ τ := by linarith
-          have v := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right w M0) τ0.le
-          have u : 8 ≤ (M : ℝ) * τ ^ 2 := by nlinarith
-          nlinarith
-        have := mul_le_mul_of_nonneg_left d (show 0 ≤ (M : ℝ) / τ by positivity)
-        refine this.trans_eq ?_
-        field_simp
-        ring
-      rw [e]
+    have R : M ^ 2 * τ / 32 ≤ 2 * (M / (64 * τ)) * h := by
+      have := mul_le_mul_of_nonneg_left h1 (show 0 ≤ 2 * (M / (64 * τ)) by positivity)
+      refine le_trans (le_of_eq ?_) this
+      field_simp
+      ring
+    have : M ≤ M * τ := le_mul_of_one_le_right M0 (by linarith)
+    linarith
+  · have a : w * K ≤ k₁ / w := by
+      rw [le_div_iff₀ w0]
       linarith
-    nlinarith
-  · have : 2 * (D : ℝ) ≤ 2 * (c * M * τ) := by linarith
-    have c1 : (c * M * τ) * 1000 ≤ 10 * ((M : ℝ) ^ 2 * τ) := by nlinarith
+    have b : (1 - w) * K ≤ k₂ / (1 - w) := by
+      rw [le_div_iff₀ v0]
+      linarith
+    have : w * K + (1 - w) * K = K := by ring
+    have h40 : 40 * (1 / τ) * h ≤ 42 * (M * τ) := by linarith
+    have Mτbig : 1000 ≤ M * τ := by linarith
     linarith
 
-/-- **The upper tail** of the current. -/
-theorem current_upper {β τ : ℝ} {M : ℕ} (hβ : 0 ≤ β) (hτ : 1000 + 8 * (2 + 7 * β) ≤ τ)
-    (hM : 1000 + 100 * (2 + 7 * β) ≤ (M : ℝ)) (hMτ : (M : ℝ) ≤ τ / 48)
-    (hm : |meanStep ν| ≤ β / τ) {K : ℕ} (hK : (τ ^ 3 + M ^ 2 * τ) / 4 + 1 ≤ K) :
-    (jointLaw ν).real {p | (K : ℤ) ≤ current (τ ^ 3) p.1 p.2}
+/-- The range of the walk in the upper tail. -/
+noncomputable def walkRange (β τ : ℝ) : ℕ := ⌈2 * β * τ ^ 2⌉₊ + 2
+
+/-- **The upper tail** of the current, corrected by the initial walk. The constants do not depend
+on the density. -/
+theorem current_upper {β τ : ℝ} {M : ℕ} (hβ : 0 ≤ β) (hτ : 400000 + 32 * β ≤ τ)
+    (hM : 8000 ≤ (M : ℝ)) (hMτ : (M : ℝ) ≤ τ / 48) (hm : |meanStep ν| ≤ β / τ) :
+    (jointLaw ν).real {p | density ν * (1 - density ν) * (τ ^ 3 + (M : ℝ) ^ 2 * τ / 64)
+        + walkSup ν (walkRange β τ) p.1 / 2 + 2 ≤ (current (τ ^ 3) p.1 p.2 : ℝ)}
       ≤ 25 * Real.exp (-((M : ℝ) / 48)) := by
   have := isProbabilityMeasure_clockLaw ℤ
   have τ0 : 0 < τ := by linarith
-  have τ1 : 1000 ≤ τ := by linarith
-  have M1 : 1000 ≤ (M : ℝ) := by linarith
+  have τ1 : 400000 ≤ τ := by linarith
   have M0 : 0 ≤ (M : ℝ) := Nat.cast_nonneg _
-  set k : ℕ := ⌈(τ ^ 3 + M ^ 2 * τ) / 4⌉₊ with hk
-  set h : ℕ := ⌈(M : ℝ) * τ ^ 2⌉₊ with hh
-  set D : ℕ := ⌈(1 + 7 * β) * M * τ⌉₊ with hD
-  have kK : k ≤ K := Nat.ceil_le.2 (by linarith)
-  have k1 : (τ ^ 3 + M ^ 2 * τ) / 4 ≤ k := Nat.le_ceil _
-  have k2 : (k : ℝ) ≤ (τ ^ 3 + M ^ 2 * τ) / 4 + 1 :=
-    (Nat.ceil_lt_add_one (by positivity)).le
-  have h1 : (M : ℝ) * τ ^ 2 ≤ h := Nat.le_ceil _
-  have h2 : (h : ℝ) ≤ M * τ ^ 2 + 1 := (Nat.ceil_lt_add_one (by positivity)).le
-  have D1 : (1 + 7 * β) * M * τ ≤ D := Nat.le_ceil _
-  have Mτ : 1 ≤ (M : ℝ) * τ := by nlinarith
-  have D2 : (D : ℝ) ≤ (2 + 7 * β) * M * τ := by
-    have := (Nat.ceil_lt_add_one (show 0 ≤ (1 + 7 * β) * M * τ by positivity)).le
-    rw [← hD] at this
-    nlinarith
-  obtain ⟨hbox, DN, kN, gain, time⟩ :=
-    current_scales hβ hτ hM hMτ k1 k2 h1 h2 D1 D2
-  have k0 : 0 < k := by
-    have : (0 : ℝ) < k := lt_of_lt_of_le (by positivity) k1
-    exact_mod_cast this
-  have hm2 : |meanStep ν| ≤ 1 / 2 := by
+  set ρ : ℝ := density ν with hρ
+  set w : ℝ := 1 - ρ with hw
+  have mw : meanStep ν = 2 * w - 1 := by
+    unfold meanStep
+    rw [← hρ, hw]
+    ring
+  have small : |meanStep ν| ≤ 1 / 32 := by
     refine hm.trans ?_
     rw [div_le_iff₀ τ0]
     linarith
+  have hw1 : 31 / 64 ≤ w := by
+    have := (abs_le.1 small).1
+    linarith
+  have hw2 : w ≤ 33 / 64 := by
+    have := (abs_le.1 small).2
+    linarith
+  set K : ℝ := τ ^ 3 + (M : ℝ) ^ 2 * τ / 64 with hK
+  have K0 : 0 ≤ K := by positivity
+  set k₁ : ℕ := ⌈w ^ 2 * K⌉₊ with hk1
+  set k₂ : ℕ := ⌈(1 - w) ^ 2 * K⌉₊ with hk2
+  set h : ℕ := ⌈(M : ℝ) * τ ^ 2⌉₊ with hh
+  have a1 : w ^ 2 * K ≤ k₁ := Nat.le_ceil _
+  have a2 : (k₁ : ℝ) ≤ w ^ 2 * K + 1 :=
+    (Nat.ceil_lt_add_one (mul_nonneg (sq_nonneg _) K0)).le
+  have b1 : (1 - w) ^ 2 * K ≤ k₂ := Nat.le_ceil _
+  have b2 : (k₂ : ℝ) ≤ (1 - w) ^ 2 * K + 1 :=
+    (Nat.ceil_lt_add_one (mul_nonneg (sq_nonneg _) K0)).le
+  have h1 : (M : ℝ) * τ ^ 2 ≤ h := Nat.le_ceil _
+  have h2 : (h : ℝ) ≤ M * τ ^ 2 + 1 := (Nat.ceil_lt_add_one (by positivity)).le
+  obtain ⟨hbox, hE, hk1h, hk2h, gain, time⟩ :=
+    current_scales (M := (M : ℝ)) (K := K) (h := (h : ℝ)) (k₁ := (k₁ : ℝ)) (k₂ := (k₂ : ℝ))
+      τ1 hM hMτ hK hw1 hw2 a1 a2 b1 b2 h1 h2
+  have hk1n : h ≤ k₁ := by exact_mod_cast hk1h
+  have hk2n : 6 * h ≤ k₂ := by exact_mod_cast hk2h
+  have h16 : 16 ≤ h := by
+    have : (16 : ℝ) ≤ h := by
+      refine le_trans ?_ h1
+      have a : (16 : ℝ) ≤ τ ^ 2 := by nlinarith
+      have := mul_le_mul (show (1 : ℝ) ≤ M by linarith) a (by norm_num) M0
+      linarith
+    exact_mod_cast this
+  have k0 : 0 < k₂ := by omega
+  set d : ℤ := (k₁ : ℤ) - k₂ with hd
+  set c : ℤ := -d with hc
+  set R : ℕ := walkRange β τ with hR
+  have dR : d.natAbs ≤ R := by
+    have Kup : K ≤ 2 * τ ^ 3 := by
+      have a := pow_le_pow_left₀ M0 hMτ 2
+      have := mul_le_mul_of_nonneg_right a τ0.le
+      have : 0 ≤ τ ^ 3 := by positivity
+      rw [hK]
+      nlinarith
+    have e : w ^ 2 * K - (1 - w) ^ 2 * K = meanStep ν * K := by
+      rw [mw]
+      ring
+    have mK : |meanStep ν * K| ≤ 2 * β * τ ^ 2 := by
+      rw [abs_mul, abs_of_nonneg K0]
+      refine (mul_le_mul hm Kup K0 (by positivity)).trans_eq ?_
+      field_simp
+    have dr : |(d : ℝ)| ≤ 2 * β * τ ^ 2 + 1 := by
+      have x := abs_le.1 mK
+      have ed : (d : ℝ) = k₁ - k₂ := by
+        rw [hd]
+        push_cast
+        ring
+      rw [ed]
+      exact abs_le.2 ⟨by linarith, by linarith⟩
+    have : (d.natAbs : ℝ) ≤ (R : ℝ) := by
+      rw [Nat.cast_natAbs, Int.cast_abs, hR]
+      unfold walkRange
+      push_cast
+      have := Nat.le_ceil (2 * β * τ ^ 2)
+      linarith
+    exact_mod_cast this
   -- the sites where the data are good
-  set Bad : Set Config := {η | (∃ j ≤ 6 * h, (M : ℝ) * τ ≤ |dev ν η 0 j|)
-    ∨ ∃ j ≤ 6 * h, (M : ℝ) * τ ≤ |devBack ν η 0 j|} with hBad
-  have hR : (6 * h : ℝ) ≤ 12 * (M * τ ^ 2) := by
-    have : 1 ≤ (M : ℝ) * τ ^ 2 := by nlinarith
+  set Bad : Set Config := {η | (∃ j ≤ 6 * h, (M : ℝ) * τ ≤ |dev ν η c j|)
+    ∨ ∃ j ≤ 6 * h, (M : ℝ) * τ ≤ |devBack ν η c j|} with hBad
+  have hR6 : (6 * h : ℝ) ≤ 12 * (M * τ ^ 2) := by
+    have : 1 ≤ (M : ℝ) * τ ^ 2 := by
+      have a : (1 : ℝ) ≤ τ ^ 2 := by nlinarith
+      have := mul_le_mul (show (1 : ℝ) ≤ M by linarith) a zero_le_one M0
+      linarith
     linarith
   have badP : (productLaw ν) Bad ≤ ENNReal.ofReal (4 * Real.exp (-((M : ℝ) / 48))) := by
     set θ : ℝ := 1 / (24 * τ) with hθ
@@ -194,7 +249,7 @@ theorem current_upper {β τ : ℝ} {M : ℕ} (hβ : 0 ≤ β) (hτ : 1000 + 8 *
       rw [hθ, div_le_div_iff₀ (by positivity) (by norm_num)]
       linarith
     have ex : -θ * ((M : ℝ) * τ) + ((6 * h : ℕ) : ℝ) * θ ^ 2 ≤ -((M : ℝ) / 48) := by
-      have a := mul_le_mul_of_nonneg_right hR (sq_nonneg θ)
+      have a := mul_le_mul_of_nonneg_right hR6 (sq_nonneg θ)
       have e1 : θ * ((M : ℝ) * τ) = M / 24 := by
         rw [hθ]
         field_simp
@@ -207,126 +262,187 @@ theorem current_upper {β τ : ℝ} {M : ℕ} (hβ : 0 ≤ β) (hτ : 1000 + 8 *
       linarith
     have b := ENNReal.ofReal_le_ofReal
       (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ex) (by norm_num : (0 : ℝ) ≤ 2))
-    have r := (walk_right ν 0 (6 * h) (y := (M : ℝ) * τ) θ0 θ1).trans b
-    have l := (walk_left ν 0 (6 * h) (y := (M : ℝ) * τ) θ0 θ1).trans b
+    have r := (walk_right ν c (6 * h) (y := (M : ℝ) * τ) θ0 θ1).trans b
+    have l := (walk_left ν c (6 * h) (y := (M : ℝ) * τ) θ0 θ1).trans b
     have e : (4 : ℝ) * Real.exp (-((M : ℝ) / 48))
         = 2 * Real.exp (-((M : ℝ) / 48)) + 2 * Real.exp (-((M : ℝ) / 48)) := by ring
     rw [e, ENNReal.ofReal_add (by positivity) (by positivity)]
     exact (measure_union_le _ _).trans (add_le_add r l)
-  have data : ∀ η ∉ Bad, ∀ w : ℤ, |w - 0| ≤ 6 * h →
-      |heightAt 0 (η, 0) w - heightAt 0 (η, 0) 0| ≤ D := by
-    intro η hη w hw
-    rw [sub_zero] at hw
+  have data : ∀ η ∉ Bad, ∀ u : ℤ, |u - c| ≤ 6 * h →
+      |(heightAt 0 (η, 0) u : ℝ) - heightAt 0 (η, 0) c - (2 * w - 1) * (u - c)|
+        ≤ (M : ℝ) * τ := by
+    intro η hη u hu
     simp only [hBad, Set.mem_ofPred_eq, not_or, not_exists, not_and, not_le] at hη
-    have drift : ∀ j : ℕ, j ≤ 6 * h → |(j : ℝ) * meanStep ν| ≤ 6 * β * M * τ + β := by
-      intro j hj
-      rw [abs_mul, Nat.abs_cast]
-      have a : (j : ℝ) ≤ 6 * (M * τ ^ 2 + 1) := by
-        have : (j : ℝ) ≤ 6 * h := by exact_mod_cast hj
-        linarith
-      refine (mul_le_mul a hm (abs_nonneg _) (by positivity)).trans ?_
-      have e : 6 * ((M : ℝ) * τ ^ 2 + 1) * (β / τ) = 6 * β * M * τ + 6 * β / τ := by
-        field_simp
+    rw [← mw]
+    rcases le_total c u with s | s
+    · obtain ⟨j, hj⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ u - c by omega)
+      have eu : u = c + (j : ℤ) := by omega
+      have jh : j ≤ 6 * h := by
+        rw [hj, Nat.abs_cast] at hu
+        exact_mod_cast hu
+      have e := heightAt_right ν 0 η c j
+      rw [← eu] at e
+      have cj : (u : ℝ) - c = j := by
+        rw [eu]
+        push_cast
         ring
-      have : 6 * β / τ ≤ β := by
-        rw [div_le_iff₀ τ0]
-        nlinarith
+      rw [e, cj, mul_comm (meanStep ν), add_sub_cancel_right]
+      exact (hη.1 j jh).le
+    · obtain ⟨j, hj⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ c - u by omega)
+      have eu : u = c - (j : ℤ) := by omega
+      have jh : j ≤ 6 * h := by
+        rw [abs_sub_comm, hj, Nat.abs_cast] at hu
+        exact_mod_cast hu
+      have e := heightAt_left ν 0 η c j
+      rw [← eu] at e
+      have cj : (u : ℝ) - c = -j := by
+        rw [eu]
+        push_cast
+        ring
+      have : (heightAt 0 (η, 0) u : ℝ) - heightAt 0 (η, 0) c - meanStep ν * (u - c)
+          = -devBack ν η c j := by
+        rw [cj]
+        linarith
+      rw [this, abs_neg]
+      exact (hη.2 j jh).le
+  -- the height at `c`
+  have atc : ∀ η : Config, (heightAt 0 (η, 0) c : ℝ) ≤ c * meanStep ν + walkSup ν R η := by
+    intro η
+    have z : heightAt 0 (η, 0) 0 = 0 := by
+      rw [heightAt_zero]
+      simp
+    rcases le_total 0 c with s | s
+    · obtain ⟨j, hj⟩ := Int.eq_ofNat_of_zero_le s
+      have jR : j ≤ R := by omega
+      have e := heightAt_right ν 0 η 0 j
+      rw [zero_add, z, Int.cast_zero, sub_zero, ← hj] at e
+      have cj : (c : ℝ) = j := by rw [hj, Int.cast_natCast]
+      rw [e, cj]
+      have := (abs_le.1 (le_walkSup ν jR η).1).2
       linarith
-    have tot : ∀ d : ℝ, |d| < M * τ → ∀ j : ℕ, j ≤ 6 * h →
-        |d + j * meanStep ν| ≤ (D : ℝ) := by
-      intro d hd j hj
-      refine (abs_add_le _ _).trans (le_trans (add_le_add hd.le (drift j hj)) ?_)
-      have : β ≤ β * M * τ := by
-        have := mul_le_mul_of_nonneg_left Mτ hβ
-        nlinarith
-      nlinarith
-    have real : |(heightAt 0 (η, 0) w : ℝ) - heightAt 0 (η, 0) 0| ≤ D := by
-      rcases le_total 0 w with s | s
-      · obtain ⟨j, rfl⟩ := Int.eq_ofNat_of_zero_le s
-        have jh : j ≤ 6 * h := by
-          rw [Nat.abs_cast] at hw
-          exact_mod_cast hw
-        have e := heightAt_right ν 0 η 0 j
-        rw [zero_add] at e
-        rw [e]
-        exact tot _ (hη.1 j jh) j jh
-      · obtain ⟨j, hj⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ -w by omega)
-        have ew : w = 0 - (j : ℤ) := by omega
-        have jh : j ≤ 6 * h := by
-          rw [abs_of_nonpos s, hj] at hw
-          exact_mod_cast hw
-        have e := heightAt_left ν 0 η 0 j
-        rw [ew, abs_sub_comm, e]
-        exact tot _ (hη.2 j jh) j jh
-    exact_mod_cast real
+    · obtain ⟨j, hj⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ -c by omega)
+      have jR : j ≤ R := by omega
+      have e := heightAt_left ν 0 η 0 j
+      have ec : (0 : ℤ) - j = c := by omega
+      rw [ec, z, Int.cast_zero, zero_sub] at e
+      have cj : (c : ℝ) = -j := by
+        have : c = -(j : ℤ) := by omega
+        rw [this]
+        push_cast
+        ring
+      rw [cj]
+      have := (abs_le.1 (le_walkSup ν jR η).2).1
+      linarith
   -- the clocks, for good sites
-  set E : Set (Config × Marks ℤ) := {p | (K : ℤ) ≤ current (τ ^ 3) p.1 p.2} with hE
-  have Em : MeasurableSet E := measurableSet_le measurable_const (measurable_current _)
-  have good : ∀ᵐ η ∂(productLaw ν), (clockLaw ℤ) (Prod.mk η ⁻¹' E)
+  set Ev : Set (Config × Marks ℤ) := {p | ρ * (1 - ρ) * K + walkSup ν R p.1 / 2 + 2
+    ≤ (current (τ ^ 3) p.1 p.2 : ℝ)} with hEv
+  have Em : MeasurableSet Ev := by
+    refine measurableSet_le ?_ ?_
+    · exact ((((measurable_walkSup ν R).comp measurable_fst).div_const 2).const_add _).add_const 2
+    · exact (measurable_of_countable (fun z : ℤ => (z : ℝ))).comp (measurable_current _)
+  have good : ∀ᵐ η ∂(productLaw ν), (clockLaw ℤ) (Prod.mk η ⁻¹' Ev)
       ≤ Bad.indicator 1 η + ENNReal.ofReal (21 * Real.exp (-((M : ℝ) / 48))) := by
-    filter_upwards [ae_exists_parts ν hm2 k0] with η ex
+    filter_upwards [ae_exists_parts ν (small.trans (by norm_num)) c k0] with η ex
     by_cases bad : η ∈ Bad
     · rw [Set.indicator_of_mem bad, Pi.one_apply]
       exact le_trans prob_le_one le_self_add
     rw [Set.indicator_of_notMem bad, zero_add]
-    set θ : ℝ := M / (6144 * τ) with hθ
+    set θ : ℝ := M / (262144 * τ) with hθ
     have θ0 : 0 ≤ θ := by positivity
     have θ1 : θ ≤ 1 / 8 := by
       rw [hθ, div_le_div_iff₀ (by positivity) (by norm_num)]
       linarith
-    have e1 : 1 / τ ≤ (M : ℝ) / (8 * τ) := by
+    have e1 : 1 / τ ≤ (M : ℝ) / (64 * τ) := by
       rw [div_le_div_iff₀ τ0 (by positivity)]
-      nlinarith
-    have e2 : (M : ℝ) / (8 * τ) ≤ 1 / 8 := by
+      have := mul_le_mul_of_nonneg_right (show (64 : ℝ) ≤ M by linarith) τ0.le
+      linarith
+    have e2 : (M : ℝ) / (64 * τ) ≤ 1 / 8 := by
       rw [div_le_div_iff₀ (by positivity) (by norm_num)]
       linarith
-    have key := height_upper η 0 0 (h := h) (D := D) (k := k) (T := τ)
-      (e := (M : ℝ) / (8 * τ)) (s := (M : ℝ) ^ 2 / 8) (X := (M : ℝ) ^ 2 * τ / 16) (θ := θ)
-      (t := τ ^ 3) (by positivity) (by linarith) (by positivity) e1 e2 θ0 θ1 (by positivity)
-      hbox DN kN ex (data η bad) gain time
-    have sub : Prod.mk η ⁻¹' E ⊆ {ω | heightAt 0 (η, 0) 0 + 2 * (k : ℤ)
+    have key := height_upper η 0 c (h := h) (k₁ := k₁) (k₂ := k₂) (T := τ)
+      (e := (M : ℝ) / (64 * τ)) (s := (M : ℝ) ^ 2 / 512) (X := (M : ℝ) ^ 2 * τ / 512) (θ := θ)
+      (t := τ ^ 3) (w := w) (E := (M : ℝ) * τ) (by positivity) (by linarith) (by positivity)
+      e1 e2 θ0 θ1 (by positivity) hw1 hw2 hbox (by positivity) hE h16 hk1n hk2n ex
+      (data η bad) gain time
+    have x0 : c + ((k₁ : ℤ) - k₂) = 0 := by omega
+    rw [x0] at key
+    have sub : Prod.mk η ⁻¹' Ev ⊆ {ω | heightAt 0 (η, 0) c + ((k₁ : ℤ) - k₂) + 2 * k₂
         ≤ heightAt 0 (full jumpOne (τ ^ 3) ω η) 0} := by
       intro ω hω
-      have hω' : (K : ℤ) ≤ (full jumpOne (τ ^ 3) ω η).2 := hω
-      change heightAt 0 (η, 0) 0 + 2 * (k : ℤ) ≤ heightAt 0 (full jumpOne (τ ^ 3) ω η) 0
-      rw [heightAt_zero, heightAt_zero]
-      have : (k : ℤ) ≤ K := by exact_mod_cast kK
-      change 0 + 2 * (0 : ℤ) + 2 * (k : ℤ) ≤ 0 + 2 * (full jumpOne (τ ^ 3) ω η).2
-      omega
-    have bound : Real.exp (-((M : ℝ) ^ 2 / 8)) + 2 * Real.exp (22 - (M : ℝ) ^ 2 / 8)
-        + 18 * Real.exp (-(θ * ((M : ℝ) ^ 2 * τ / 16)) / 2 + 16 * (3 * h : ℕ) * θ ^ 2)
+      have hω' : ρ * (1 - ρ) * K + walkSup ν R η / 2 + 2
+          ≤ ((full jumpOne (τ ^ 3) ω η).2 : ℝ) := hω
+      change heightAt 0 (η, 0) c + ((k₁ : ℤ) - k₂) + 2 * k₂
+        ≤ heightAt 0 (full jumpOne (τ ^ 3) ω η) 0
+      have z : heightAt 0 (full jumpOne (τ ^ 3) ω η) 0
+          = 2 * (full jumpOne (τ ^ 3) ω η).2 := by
+        rw [heightAt_zero]
+        ring
+      rw [z]
+      have main : (heightAt 0 (η, 0) c : ℝ) + ((k₁ : ℝ) - k₂) + 2 * k₂
+          ≤ 2 * ((full jumpOne (τ ^ 3) ω η).2 : ℝ) := by
+        have cm : (c : ℝ) * meanStep ν = -((k₁ : ℝ) - k₂) * (1 - 2 * ρ) := by
+          have : (c : ℝ) = -((k₁ : ℝ) - k₂) := by
+            rw [hc, hd]
+            push_cast
+            ring
+          rw [this]
+          unfold meanStep
+          rw [← hρ]
+        have r0 : 0 ≤ ρ := by
+          rw [hρ]
+          exact density_nonneg ν
+        have r1 : 0 ≤ 1 - ρ := by linarith
+        have u1 : (k₁ : ℝ) ≤ (1 - ρ) ^ 2 * K + 1 := hw ▸ a2
+        have u2 : (k₂ : ℝ) ≤ ρ ^ 2 * K + 1 := by
+          have e : 1 - w = ρ := by rw [hw]; ring
+          rwa [e] at b2
+        have m1 := mul_le_mul_of_nonneg_left u1 r0
+        have m2 := mul_le_mul_of_nonneg_left u2 r1
+        have id : ρ * ((1 - ρ) ^ 2 * K + 1) + (1 - ρ) * (ρ ^ 2 * K + 1)
+            = ρ * (1 - ρ) * K + 1 := by ring
+        have := atc η
+        linarith
+      exact_mod_cast main
+    have bound : Real.exp (-((M : ℝ) ^ 2 / 512)) + 2 * Real.exp (22 - (M : ℝ) ^ 2 / 512)
+        + 18 * Real.exp (-(θ * ((M : ℝ) ^ 2 * τ / 512)) / 2 + 16 * (3 * h : ℕ) * θ ^ 2)
         ≤ 21 * Real.exp (-((M : ℝ) / 48)) := by
-      have sq : 1000 * (M : ℝ) ≤ M ^ 2 := by nlinarith
-      have a : Real.exp (-((M : ℝ) ^ 2 / 8)) ≤ Real.exp (-((M : ℝ) / 48)) :=
+      have sq : 8000 * (M : ℝ) ≤ M ^ 2 := by nlinarith
+      have a : Real.exp (-((M : ℝ) ^ 2 / 512)) ≤ Real.exp (-((M : ℝ) / 48)) :=
         Real.exp_le_exp.2 (by linarith)
-      have b : Real.exp (22 - (M : ℝ) ^ 2 / 8) ≤ Real.exp (-((M : ℝ) / 48)) :=
-        Real.exp_le_exp.2 (by linarith)
-      have c : Real.exp (-(θ * ((M : ℝ) ^ 2 * τ / 16)) / 2 + 16 * (3 * h : ℕ) * θ ^ 2)
+      have b : Real.exp (22 - (M : ℝ) ^ 2 / 512) ≤ Real.exp (-((M : ℝ) / 48)) :=
+        Real.exp_le_exp.2 (by nlinarith)
+      have c' : Real.exp (-(θ * ((M : ℝ) ^ 2 * τ / 512)) / 2 + 16 * (3 * h : ℕ) * θ ^ 2)
           ≤ Real.exp (-((M : ℝ) / 48)) := by
         refine Real.exp_le_exp.2 ?_
-        have x : θ * ((M : ℝ) ^ 2 * τ / 16) = M ^ 3 / 98304 := by
+        have x : θ * ((M : ℝ) ^ 2 * τ / 512) = M ^ 3 / 134217728 := by
           rw [hθ]
           field_simp
           ring
-        have hh' : (h : ℝ) ≤ 2 * (M * τ ^ 2) := by
-          have : 1 ≤ (M : ℝ) * τ ^ 2 := by nlinarith
-          linarith
-        have y : 16 * ((3 * h : ℕ) : ℝ) * θ ^ 2 ≤ M ^ 3 / 393216 := by
+        have hh' : (h : ℝ) ≤ 2 * (M * τ ^ 2) := by linarith
+        have y : 16 * ((3 * h : ℕ) : ℝ) * θ ^ 2 ≤ M ^ 3 / 671088640 := by
           have := mul_le_mul_of_nonneg_right hh' (show 0 ≤ 48 * θ ^ 2 by positivity)
           push_cast
-          refine le_trans (le_of_eq (by ring)) (this.trans_eq ?_)
-          rw [hθ]
-          field_simp
-          ring
-        have z : 1000000 * (M : ℝ) ≤ M ^ 3 := by
-          have := mul_le_mul_of_nonneg_right (show (1000000 : ℝ) ≤ M ^ 2 by nlinarith) M0
+          refine le_trans (le_of_eq (by ring)) (this.trans ?_)
+          have e : 2 * ((M : ℝ) * τ ^ 2) * (48 * θ ^ 2) = M ^ 3 * (96 / 68719476736) := by
+            rw [hθ]
+            field_simp
+            ring
+          rw [e]
+          have : 0 ≤ (M : ℝ) ^ 3 := by positivity
+          have := mul_le_mul_of_nonneg_left
+            (show (96 : ℝ) / 68719476736 ≤ 1 / 671088640 by norm_num) this
+          linarith
+        have z : 64000000 * (M : ℝ) ≤ M ^ 3 := by
+          have := mul_le_mul_of_nonneg_right (show (64000000 : ℝ) ≤ M ^ 2 by nlinarith) M0
           nlinarith
-        rw [x] at *
+        have n0 : -(θ * ((M : ℝ) ^ 2 * τ / 512)) / 2 = -(M ^ 3 / 268435456) := by
+          rw [x]
+          ring
         linarith
       linarith
     have := (measureReal_mono (μ := clockLaw ℤ) sub).trans (key.trans bound)
     exact (ENNReal.le_ofReal_iff_toReal_le (measure_ne_top _ _) (by positivity)).2 this
-  have total : (jointLaw ν) E ≤ ENNReal.ofReal (25 * Real.exp (-((M : ℝ) / 48))) := by
+  have total : (jointLaw ν) Ev ≤ ENNReal.ofReal (25 * Real.exp (-((M : ℝ) / 48))) := by
     unfold jointLaw
     rw [Measure.prod_apply Em]
     refine (lintegral_mono_ae good).trans ?_
@@ -378,24 +494,27 @@ noncomputable def cutCurrent (K : ℕ) (t : ℝ) (p : Config × Marks ℤ) : ℝ
 theorem cutCurrent_eq (K : ℕ) (t : ℝ) (p : Config × Marks ℤ) :
     cutCurrent K t p = max 0 (min (current t p.1 p.2 : ℝ) K) := rfl
 
-/-- **The stationary current fluctuates by at most a multiple of `t ^ (1/3)`.** -/
-theorem current_tight {β ε : ℝ} (hβ : 0 ≤ β) (hε : 0 < ε) :
-    ∃ C : ℝ, ∀ᶠ τ : ℝ in atTop, ∀ (ν : Measure Bool) [IsProbabilityMeasure ν],
-      |meanStep ν| ≤ β / τ →
-        (jointLaw ν).real
-            {p | C * τ ≤ |(current (τ ^ 3) p.1 p.2 : ℝ)
-              - density ν * (1 - density ν) * τ ^ 3|} ≤ ε := by
+/-- **The stationary current fluctuates by at most a multiple of `t ^ (1/3)`**, and the multiple
+grows at most linearly in the tilt. -/
+theorem current_tight :
+    ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ β ε : ℝ, 0 ≤ β → 0 < ε →
+      ∀ᶠ τ : ℝ in atTop, ∀ (ν : Measure Bool) [IsProbabilityMeasure ν],
+        |meanStep ν| ≤ β / τ →
+          (jointLaw ν).real
+              {p | C₀ * (β + 1) / ε * τ ≤ |(current (τ ^ 3) p.1 p.2 : ℝ)
+                - density ν * (1 - density ν) * τ ^ 3|} ≤ ε := by
   set g : ℕ → ℝ := fun n => (n : ℝ) ^ 2 * Real.exp (-(1 / 48) * n) with hg
   have gs : Summable g := Real.summable_pow_mul_exp_neg_nat_mul 2 (by norm_num)
   have g0 : ∀ n, 0 ≤ g n := fun n => mul_nonneg (sq_nonneg _) (Real.exp_pos _).le
   set S : ℝ := ∑' n, g n with hS
   have S0 : 0 ≤ S := tsum_nonneg g0
-  set M0 : ℕ := ⌈1000 + 100 * (2 + 7 * β) + β⌉₊ with hM0
+  set M0 : ℕ := 8000 with hM0
   set B : ℝ := (M0 : ℝ) ^ 2 + 100 * S + 1 with hB
   have B0 : 0 ≤ B := by positivity
-  set C : ℝ := (2 * B + 1) / ε with hC
-  have C0 : 0 < C := div_pos (by linarith) hε
-  refine ⟨C, ?_⟩
+  refine ⟨2 * B + 40, by linarith, ?_⟩
+  intro β ε hβ hε
+  set C : ℝ := (2 * B + 40) * (β + 1) / ε with hC
+  have C0 : 0 < C := div_pos (mul_pos (by linarith) (by linarith)) hε
   have tail : ∀ᶠ τ : ℝ in atTop, τ ^ 4 * Real.exp (-(τ / 2304)) ≤ 1 / 200 := by
     have h1 := (Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 4).comp
       (tendsto_id.atTop_div_const (show (0 : ℝ) < 2304 by norm_num))
@@ -405,13 +524,13 @@ theorem current_tight {β ε : ℝ} (hβ : 0 ≤ β) (hε : 0 < ε) :
     refine le_trans (le_of_eq ?_) h
     simp only [Function.comp, id_eq]
     field_simp
-  filter_upwards [tail, eventually_ge_atTop (48 * ((M0 : ℝ) + 2)),
-    eventually_ge_atTop (1000 + 8 * (2 + 7 * β)), eventually_ge_atTop C] with τ htail hτM hτ hτC
+  filter_upwards [tail, eventually_ge_atTop (400000 + 32 * β),
+    eventually_ge_atTop C] with τ htail hτ hτC
   intro ν _ hm
   have := isProbabilityMeasure_clockLaw ℤ
   have τ0 : 0 < τ := by linarith
-  have τ1 : 1000 ≤ τ := by linarith
-  have M0r : 1000 + 100 * (2 + 7 * β) + β ≤ M0 := Nat.le_ceil _
+  have τ1 : 400000 ≤ τ := by linarith
+  have M0r : (M0 : ℝ) = 8000 := by rw [hM0]; norm_num
   set K : ℕ := ⌈τ ^ 5⌉₊ with hK
   have K1 : τ ^ 5 ≤ K := Nat.le_ceil _
   have tau5 : 1 ≤ τ ^ 5 := one_le_pow₀ (by linarith)
@@ -429,19 +548,6 @@ theorem current_tight {β ε : ℝ} (hβ : 0 ≤ β) (hε : 0 < ε) :
   have μhigh : μ ≤ t / 4 := by
     have : ρ * (1 - ρ) ≤ 1 / 4 := by nlinarith [sq_nonneg (1 - 2 * ρ)]
     have := mul_le_mul_of_nonneg_right this t0
-    linarith
-  have μlow : t / 4 - β ^ 2 * τ / 4 ≤ μ := by
-    have m2 : meanStep ν ^ 2 ≤ (β / τ) ^ 2 := by
-      rw [← sq_abs]
-      exact pow_le_pow_left₀ (abs_nonneg _) hm 2
-    have e : μ = t / 4 - meanStep ν ^ 2 * t / 4 := by
-      rw [hμ, hρ]
-      unfold meanStep
-      ring
-    have x : meanStep ν ^ 2 * t ≤ β ^ 2 * τ := by
-      refine (mul_le_mul_of_nonneg_right m2 t0).trans_eq ?_
-      rw [ht]
-      field_simp
     linarith
   set Y : Config × Marks ℤ → ℝ := cutCurrent K t with hY
   have Ym : Measurable Y :=
@@ -470,49 +576,77 @@ theorem current_tight {β ε : ℝ} (hβ : 0 ≤ β) (hε : 0 < ε) :
       linarith
     rw [EY]
     linarith
+  have μ0 : 0 ≤ μ := by
+    have h0 := density_nonneg ν
+    have h1 := density_le_one ν
+    rw [← hρ] at h0 h1
+    exact mul_nonneg (mul_nonneg h0 (by linarith)) t0
+  have rr : ρ * (1 - ρ) ≤ 1 / 4 := by nlinarith [sq_nonneg (1 - 2 * ρ)]
+  -- the initial walk
+  set R : ℕ := walkRange β τ with hR
+  set W : Config × Marks ℤ → ℝ := fun p => walkSup ν R p.1 with hW
+  have Wm : Measurable W := (measurable_walkSup ν R).comp measurable_fst
+  have W0 : ∀ p, 0 ≤ W p := fun p => walkSup_nonneg ν R p.1
+  have Wi : Integrable W (jointLaw ν) :=
+    Integrable.of_bound Wm.aestronglyMeasurable (2 * R) (ae_of_all _ fun p => by
+      rw [Real.norm_of_nonneg (W0 p)]; exact walkSup_le ν R p.1)
+  have EW : ∫ p, W p ∂(jointLaw ν) ≤ 36 * (β + 1) * τ := by
+    have e : ∫ p, W p ∂(jointLaw ν) = ∫ η, walkSup ν R η ∂(productLaw ν) := by
+      unfold jointLaw
+      rw [integral_fun_fst (walkSup ν R), probReal_univ, one_smul]
+    rw [e]
+    refine (integral_walkSup_le ν R).trans ?_
+    have Rr : (R : ℝ) ≤ 2 * β * τ ^ 2 + 3 := by
+      rw [hR]
+      unfold walkRange
+      push_cast
+      have := (Nat.ceil_lt_add_one (show 0 ≤ 2 * β * τ ^ 2 by positivity)).le
+      linarith
+    have sq : Real.sqrt R ≤ (β + 1) * τ := by
+      have p : 0 ≤ (β + 1) * τ := mul_nonneg (by linarith) τ0.le
+      rw [Real.sqrt_le_left p]
+      have a : 3 ≤ τ ^ 2 := by nlinarith
+      have b : 0 ≤ β ^ 2 * τ ^ 2 := by positivity
+      nlinarith
+    have : 1 ≤ (β + 1) * τ := by
+      have := mul_le_mul_of_nonneg_right (show 1 ≤ β + 1 by linarith) τ0.le
+      linarith
+    linarith
   -- the positive part
   set Mx : ℕ := ⌊τ / 48⌋₊ with hMx
   have Mx1 : (Mx : ℝ) ≤ τ / 48 := Nat.floor_le (by positivity)
   have Mx2 : τ / 48 < Mx + 1 := Nat.lt_floor_add_one _
   have M0x : M0 ≤ Mx := by
-    have : (M0 : ℝ) < Mx := by linarith
+    have : (M0 : ℝ) < Mx := by
+      rw [M0r]
+      linarith
     exact_mod_cast this.le
-  set A : ℕ → Set (Config × Marks ℤ) := fun M => {p | (M : ℝ) ^ 2 * τ ≤ Y p - μ} with hA
-  have Am : ∀ M, MeasurableSet (A M) := fun M =>
-    measurableSet_le measurable_const (Ym.sub measurable_const)
+  set Z : Config × Marks ℤ → ℝ := fun p => Y p - μ - W p / 2 - 2 with hZ
+  set A : ℕ → Set (Config × Marks ℤ) := fun M => {p | (M : ℝ) ^ 2 * τ / 256 ≤ Z p} with hA
+  have Zm : Measurable Z := ((Ym.sub measurable_const).sub (Wm.div_const 2)).sub
+    measurable_const
+  have Am : ∀ M, MeasurableSet (A M) := fun M => measurableSet_le measurable_const Zm
   have AP : ∀ M, M0 ≤ M → M ≤ Mx → (jointLaw ν).real (A M) ≤ 25 * Real.exp (-((M : ℝ) / 48)) := by
     intro M h1 h2
-    have m1 : (M0 : ℝ) ≤ M := by exact_mod_cast h1
+    have m1 : (8000 : ℝ) ≤ M := by
+      rw [← M0r]
+      exact_mod_cast h1
     have m2 : (M : ℝ) ≤ τ / 48 := le_trans (by exact_mod_cast h2) Mx1
-    set k : ℕ := ⌈(τ ^ 3 + (M : ℝ) ^ 2 * τ) / 4 + 1⌉₊ with hk
-    have up := current_upper ν (β := β) (τ := τ) (M := M) (K := k) hβ hτ (by linarith) m2 hm
-      (Nat.le_ceil _)
+    have up := current_upper ν (β := β) (τ := τ) (M := M) hβ hτ m1 m2 hm
     refine le_trans (ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae ?_)) up
     filter_upwards [nn] with p hp h
-    have h' : (M : ℝ) ^ 2 * τ ≤ Y p - μ := h
+    have h' : (M : ℝ) ^ 2 * τ / 256 ≤ Y p - μ - W p / 2 - 2 := h
     have le : Y p ≤ (current t p.1 p.2 : ℝ) := by
       rw [hY, cutCurrent_eq]
       exact max_le (by exact_mod_cast hp) (min_le_left _ _)
-    have m3 : β ≤ (M : ℝ) := by linarith
-    have m4 : 1000 ≤ (M : ℝ) := by linarith
-    have x : β ^ 2 * τ ≤ (M : ℝ) ^ 2 * τ :=
-      mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hβ m3 2) τ0.le
-    have y : 1000000 ≤ (M : ℝ) ^ 2 * τ := by
-      have := mul_le_mul (show (1000000 : ℝ) ≤ M ^ 2 by nlinarith) (show 1 ≤ τ by linarith)
-        zero_le_one (sq_nonneg _)
-      linarith
-    have J : (τ ^ 3 + (M : ℝ) ^ 2 * τ) / 4 + 1 ≤ (current t p.1 p.2 : ℝ) := by
-      rw [← ht]
-      linarith
-    have c : (k : ℤ) ≤ current t p.1 p.2 := by
-      have : k ≤ (current t p.1 p.2).toNat := by
-        refine Nat.ceil_le.2 ?_
-        have e : (((current t p.1 p.2).toNat : ℕ) : ℝ) = (current t p.1 p.2 : ℝ) := by
-          exact_mod_cast Int.toNat_of_nonneg hp
-        rw [e]
-        exact J
-      omega
-    exact c
+    change ρ * (1 - ρ) * (τ ^ 3 + (M : ℝ) ^ 2 * τ / 64) + W p / 2 + 2
+      ≤ (current t p.1 p.2 : ℝ)
+    have q := mul_le_mul_of_nonneg_right rr (show 0 ≤ (M : ℝ) ^ 2 * τ / 64 by positivity)
+    have e : ρ * (1 - ρ) * (τ ^ 3 + (M : ℝ) ^ 2 * τ / 64)
+        = μ + ρ * (1 - ρ) * ((M : ℝ) ^ 2 * τ / 64) := by
+      rw [hμ, ht]
+      ring
+    linarith
   set G : Config × Marks ℤ → ℝ := fun p => (M0 : ℝ) ^ 2 * τ
       + (∑ M ∈ Finset.Icc M0 Mx, (A M).indicator (fun _ => ((M : ℝ) + 1) ^ 2 * τ) p)
       + (A Mx).indicator (fun _ => (K : ℝ) + 1) p with hG
@@ -520,7 +654,7 @@ theorem current_tight {β ε : ℝ} (hβ : 0 ≤ β) (hε : 0 < ε) :
     (integrable_const c).indicator (Am M)
   have Gi : Integrable G (jointLaw ν) :=
     ((integrable_const _).add (integrable_finsetSum _ fun M _ => ind M _)).add (ind Mx _)
-  have pos : ∀ p, max (Y p - μ) 0 ≤ G p := by
+  have pos : ∀ p, max (Z p) 0 ≤ G p := by
     intro p
     have s0 : ∀ M ∈ Finset.Icc M0 Mx,
         0 ≤ (A M).indicator (fun _ => ((M : ℝ) + 1) ^ 2 * τ) p := fun M _ =>
@@ -534,17 +668,16 @@ theorem current_tight {β ε : ℝ} (hβ : 0 ≤ β) (hε : 0 < ε) :
     by_cases c : p ∈ A Mx
     · rw [Set.indicator_of_mem c (fun _ => (K : ℝ) + 1)]
       have := (Yb p).2
-      have : 0 ≤ μ := by
-        have h0 := density_nonneg ν
-        have h1 := density_le_one ν
-        rw [← hρ] at h0 h1
-        exact mul_nonneg (mul_nonneg h0 (by linarith)) t0
+      have := W0 p
+      have : Z p ≤ K + 1 := by
+        simp only [hZ]
+        linarith
       linarith
-    by_cases d : Y p - μ < (M0 : ℝ) ^ 2 * τ
+    by_cases d : Z p < (M0 : ℝ) ^ 2 * τ / 256
     · linarith
     rw [not_lt] at d
-    have ex : ∃ M ∈ Finset.Icc M0 Mx, p ∈ A M ∧ Y p - μ < ((M : ℝ) + 1) ^ 2 * τ := by
-      set F := (Finset.Icc M0 Mx).filter fun M : ℕ => (M : ℝ) ^ 2 * τ ≤ Y p - μ with hF
+    have ex : ∃ M ∈ Finset.Icc M0 Mx, p ∈ A M ∧ Z p < ((M : ℝ) + 1) ^ 2 * τ / 256 := by
+      set F := (Finset.Icc M0 Mx).filter fun M : ℕ => (M : ℝ) ^ 2 * τ / 256 ≤ Z p with hF
       have ne : F.Nonempty := ⟨M0, Finset.mem_filter.2 ⟨Finset.left_mem_Icc.2 M0x, d⟩⟩
       obtain ⟨hmem, hle⟩ := Finset.mem_filter.1 (F.max'_mem ne)
       refine ⟨F.max' ne, hmem, hle, ?_⟩
@@ -562,6 +695,7 @@ theorem current_tight {β ε : ℝ} (hβ : 0 ≤ β) (hε : 0 < ε) :
     obtain ⟨M, hM, hp, hlt⟩ := ex
     have one := Finset.single_le_sum s0 hM
     rw [Set.indicator_of_mem hp (fun _ => ((M : ℝ) + 1) ^ 2 * τ)] at one
+    have : 0 ≤ ((M : ℝ) + 1) ^ 2 * τ := by positivity
     linarith
   have IG : ∫ p, G p ∂(jointLaw ν) ≤ B * τ := by
     have e : ∫ p, G p ∂(jointLaw ν) = (M0 : ℝ) ^ 2 * τ
@@ -588,6 +722,7 @@ theorem current_tight {β ε : ℝ} (hβ : 0 ≤ β) (hε : 0 < ε) :
         obtain ⟨h1, h2⟩ := Finset.mem_Icc.1 hM
         have m1 : (1 : ℝ) ≤ M := by
           have : (M0 : ℝ) ≤ M := by exact_mod_cast h1
+          rw [M0r] at this
           linarith
         have sq : ((M : ℝ) + 1) ^ 2 ≤ 4 * M ^ 2 := by nlinarith
         refine (mul_le_mul (AP M h1 h2) (mul_le_mul_of_nonneg_right sq τ0.le) (by positivity)
@@ -626,9 +761,31 @@ theorem current_tight {β ε : ℝ} (hβ : 0 ≤ β) (hε : 0 < ε) :
       rw [hB]
       ring
     linarith
-  have Pi' : Integrable (fun p => max (Y p - μ) 0) (jointLaw ν) :=
+  have Zi : Integrable Z (jointLaw ν) :=
+    ((Yi.sub (integrable_const _)).sub (Wi.div_const 2)).sub (integrable_const _)
+  have Pi' : Integrable (fun p => max (Z p) 0) (jointLaw ν) := Zi.pos_part
+  have Pos : Integrable (fun p => max (Y p - μ) 0) (jointLaw ν) :=
     (Yi.sub (integrable_const _)).pos_part
-  have absY : ∫ p, |Y p - μ| ∂(jointLaw ν) ≤ (2 * B + 1) * τ := by
+  have i0 : Integrable (fun p => max (Z p) 0 + W p / 2) (jointLaw ν) :=
+    Pi'.add (Wi.div_const 2)
+  have i3 : Integrable (fun p => max (Z p) 0 + W p / 2 + 2) (jointLaw ν) :=
+    i0.add (integrable_const _)
+  have EP : ∫ p, max (Y p - μ) 0 ∂(jointLaw ν) ≤ B * τ + 18 * (β + 1) * τ + 2 := by
+    have le : ∀ p, max (Y p - μ) 0 ≤ max (Z p) 0 + W p / 2 + 2 := by
+      intro p
+      have a := le_max_left (Z p) 0
+      have b := le_max_right (Z p) 0
+      have c := W0 p
+      have e : Y p - μ = Z p + W p / 2 + 2 := by
+        simp only [hZ]
+        ring
+      exact max_le (by linarith) (by linarith)
+    refine (integral_mono Pos i3 le).trans ?_
+    rw [integral_add i0 (integrable_const _), integral_add Pi' (Wi.div_const 2),
+      integral_div, integral_const, probReal_univ, one_smul]
+    have := (integral_mono Pi' Gi pos).trans IG
+    linarith
+  have absY : ∫ p, |Y p - μ| ∂(jointLaw ν) ≤ (2 * B + 40) * (β + 1) * τ := by
     have e : (fun p => |Y p - μ|) = fun p => 2 * max (Y p - μ) 0 - (Y p - μ) := by
       funext p
       rcases le_total (Y p - μ) 0 with h | h
@@ -637,9 +794,12 @@ theorem current_tight {β ε : ℝ} (hβ : 0 ≤ β) (hε : 0 < ε) :
       · rw [abs_of_nonneg h, max_eq_left h]
         ring
     have i1 : Integrable (fun p => Y p - μ) (jointLaw ν) := Yi.sub (integrable_const _)
-    rw [e, integral_sub (Pi'.const_mul 2) i1, integral_const_mul,
+    rw [e, integral_sub (Pos.const_mul 2) i1, integral_const_mul,
       integral_sub Yi (integrable_const _), integral_const, probReal_univ, one_smul]
-    have := (integral_mono Pi' Gi pos).trans IG
+    have a : B * τ ≤ B * (β + 1) * τ := by
+      have := mul_le_mul_of_nonneg_left (show 1 ≤ β + 1 by linarith) (mul_nonneg B0 τ0.le)
+      linarith
+    have b : τ ≤ (β + 1) * τ := le_mul_of_one_le_left τ0.le (by linarith)
     linarith
   have markov := mul_meas_ge_le_integral_of_nonneg (μ := jointLaw ν)
     (f := fun p => |Y p - μ|) (ae_of_all _ fun p => abs_nonneg _)
@@ -676,7 +836,7 @@ theorem current_tight {β ε : ℝ} (hβ : 0 ≤ β) (hε : 0 < ε) :
       linarith
   refine le.trans ?_
   have Cτ : 0 < C * τ := mul_pos C0 τ0
-  have last : (2 * B + 1) * τ = C * τ * ε := by
+  have last : (2 * B + 40) * (β + 1) * τ = C * τ * ε := by
     rw [hC]
     field_simp
   have := markov.trans (absY.trans_eq last)

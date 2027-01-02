@@ -142,25 +142,73 @@ theorem exists_hole (η : Config) {y0 u v : ℤ} (h0 : y0 ≤ u) (huv : u ≤ v)
   · rw [if_neg c] at next
     omega
 
-/-- **The height rarely grows much faster than `t / 2`.** -/
-theorem height_upper (η : Config) (a x : ℤ) {h D k : ℕ} {T e s X θ t : ℝ} (ht : 0 ≤ t)
+/-- **Upper bound for the height**, from data which is close to a line of slope `2 w - 1` near
+the site `c`. -/
+theorem height_upper (η : Config) (a c : ℤ) {h k₁ k₂ : ℕ} {T e s X θ t w E : ℝ} (ht : 0 ≤ t)
     (hT : 16 ≤ T) (hs : 0 ≤ s) (he : 1 / T ≤ e) (he8 : e ≤ 1 / 8) (hθ : 0 ≤ θ)
-    (hθ1 : θ ≤ 1 / 8) (hX : 0 ≤ X) (hbox : ((k : ℝ) + 2 * h) + (k + 2 * h) ≤ T ^ 3)
-    (hD : D + 1 ≤ 2 * h) (hk : 6 * h ≤ k) (ex : ∃ y < x, parts η y x = k)
-    (data : ∀ w : ℤ, |w - x| ≤ 6 * h →
-      |heightAt a (η, 0) w - heightAt a (η, 0) x| ≤ D)
-    (gain : 11 * e ^ 2 * ((k + 2 * h) + (k + 2 * h)) + 2 * (s * T)
-      ≤ 4 * e * (2 * h - D - 1) - 4 * (1 / T) * (4 * h + D + 1) - 2 * X)
-    (time : t < 4 * k - 2 * D - 2 - s * T - 4 * (1 / T) * (4 * h + D + 1) - 2 * X) :
+    (hθ1 : θ ≤ 1 / 8) (hX : 0 ≤ X) (hw1 : 31 / 64 ≤ w) (hw2 : w ≤ 33 / 64)
+    (hbox : ((k₁ : ℝ) + 2 * h) + (k₂ + 2 * h) ≤ T ^ 3) (E0 : 0 ≤ E) (hE : 3 * E ≤ h)
+    (h16 : 16 ≤ h) (hk1 : h ≤ k₁) (hk : 6 * h ≤ k₂) (ex : ∃ y < c, parts η y c = k₂)
+    (data : ∀ u : ℤ, |u - c| ≤ 6 * h →
+      |(heightAt a (η, 0) u : ℝ) - heightAt a (η, 0) c - (2 * w - 1) * (u - c)| ≤ E)
+    (gain : e * |(k₁ : ℝ) / w ^ 2 - k₂ / (1 - w) ^ 2|
+        + 64 * e ^ 2 * ((k₁ + 2 * h) + (k₂ + 2 * h)) + 2 * (s * T) + 30 * (1 / T) * h + 2 * X
+      ≤ 2 * e * h)
+    (time : t < k₁ / w + k₂ / (1 - w) - 3 * E - 3 - s * T - 40 * (1 / T) * h - 2 * X) :
     (clockLaw ℤ).real
-        {ω | heightAt a (η, 0) x + 2 * k ≤ heightAt a (full jumpOne t ω η) x}
+        {ω | heightAt a (η, 0) c + ((k₁ : ℤ) - k₂) + 2 * k₂
+          ≤ heightAt a (full jumpOne t ω η) (c + ((k₁ : ℤ) - k₂))}
       ≤ Real.exp (-s) + 2 * Real.exp (22 - s)
           + 18 * Real.exp (-(θ * X) / 2 + 16 * (3 * h : ℕ) * θ ^ 2) := by
   have h0 : 0 < h := by omega
-  have k0 : 0 < k := by omega
+  have k0 : 0 < k₂ := by omega
+  set x : ℤ := c + ((k₁ : ℤ) - k₂) with hx
+  have w0 : 0 < w := by linarith
+  have v0 : 0 < 1 - w := by linarith
+  have hr : (16 : ℝ) ≤ h := by exact_mod_cast h16
+  have Eh : E ≤ h := by linarith
+  have dat : ∀ u : ℤ, |u - c| ≤ 6 * h →
+      |((heightAt a (η, 0) u - heightAt a (η, 0) c : ℤ) : ℝ) - (2 * w - 1) * ((u - c : ℤ) : ℝ)|
+        ≤ E := fun u hu => by
+    have := data u hu
+    push_cast
+    exact this
+  -- numbers of holes and of particles on the two sides of `c`
+  have side : ∀ u v : ℤ, u ≤ v → v - u = 6 * h → (u = c ∨ v = c) →
+      2 * h ≤ holes η u v ∧ 2 * h ≤ parts η u v := by
+    intro u v uv len or
+    have d := heightAt_sub a (η, 0) uv
+    have tot := parts_add_holes η uv
+    have key : |((heightAt a (η, 0) v - heightAt a (η, 0) u : ℤ) : ℝ) - (2 * w - 1) * (6 * h)|
+        ≤ E := by
+      have lr : ((v : ℤ) : ℝ) - u = 6 * h := by exact_mod_cast len
+      rcases or with rfl | rfl
+      · have := dat v (abs_le.2 ⟨by omega, by omega⟩)
+        rw [Int.cast_sub v u, lr] at this
+        exact this
+      · have := dat u (abs_le.2 ⟨by omega, by omega⟩)
+        rw [abs_sub_comm] at this
+        refine le_trans (le_of_eq (congrArg _ ?_)) this
+        rw [Int.cast_sub u v, show ((u : ℤ) : ℝ) - v = -(6 * h) by linarith]
+        push_cast
+        ring
+    have tilt : |(2 * w - 1) * (6 * h)| ≤ h / 4 := by
+      rw [abs_mul, abs_of_nonneg (show (0 : ℝ) ≤ 6 * h by positivity)]
+      have : |2 * w - 1| ≤ 1 / 32 := abs_le.2 ⟨by linarith, by linarith⟩
+      have := mul_le_mul_of_nonneg_right this (show (0 : ℝ) ≤ 6 * h by positivity)
+      linarith
+    have big : |((heightAt a (η, 0) v - heightAt a (η, 0) u : ℤ) : ℝ)| ≤ 2 * h := by
+      have t1 := abs_le.1 key
+      have t2 := abs_le.1 tilt
+      exact abs_le.2 ⟨by linarith, by linarith⟩
+    have bigZ : |heightAt a (η, 0) v - heightAt a (η, 0) u| ≤ 2 * (h : ℤ) := by
+      exact_mod_cast big
+    have := abs_le.1 bigZ
+    change _ = (holes η u v : ℤ) - parts η u v at d
+    omega
   have := isProbabilityMeasure_clockLaw ℤ
-  obtain ⟨y0, y0x, cnt, occ0⟩ := exists_kth η k0 ex
-  set z : ℤ := x + 6 * h with hz
+  obtain ⟨y0, y0c, cnt, occ0⟩ := exists_kth η k0 ex
+  set z : ℤ := c + 6 * h with hz
   set η' : Config := cutLeft η z with hη'
   have same : ∀ u < z, η' u = η u := fun u hu => by
     rw [hη']
@@ -171,17 +219,17 @@ theorem height_upper (η : Config) (a x : ℤ) {h D k : ℕ} {T e s X θ t : ℝ
     congr 1
     refine filter_congr fun u hu => ?_
     rw [same u (lt_of_lt_of_le (Finset.mem_Ico.1 hu).2 hw)]
-  have far : y0 ≤ x - 6 * h := by
-    by_contra c
-    have := parts_le η y0x.le
+  have far : y0 ≤ c - 6 * h := by
+    by_contra con
+    have := parts_le η y0c.le
     omega
   -- the particles
-  set R : ℕ := parts η x z with hR
+  set R : ℕ := parts η c z with hR
   set U : Finset ℤ := (Finset.Ico y0 z).filter fun u => η u = true with hU
-  have Ucard : U.card = k + R := by
-    change parts η y0 z = k + R
-    rw [parts_split η y0x.le (by omega : x ≤ z), cnt]
-  set n : ℕ := k + R - 1 with hn
+  have Ucard : U.card = k₂ + R := by
+    change parts η y0 z = k₂ + R
+    rw [parts_split η y0c.le (by omega : c ≤ z), cnt]
+  set n : ℕ := k₂ + R - 1 with hn
   have Un : U.card = n + 1 := by omega
   set y : Fin (n + 1) → ℤ := fun i => U.orderEmbOfFin Un (Fin.rev i) with hy
   have ya : StrictAnti y := fun i j hij =>
@@ -223,40 +271,41 @@ theorem height_upper (η : Config) (a x : ℤ) {h D k : ℕ} {T e s X θ t : ℝ
       rw [hU, mem_filter, Finset.mem_Ico] at this
       rw [same _ this.1.2]
       exact this.2
-  set m : ℕ := (x - y0).toNat with hm
+  set H : ℕ := holes η y0 c with hH
+  have cy : (c : ℤ) - y0 = H + k₂ := by
+    have := parts_add_holes η y0c.le
+    omega
+  set m : ℕ := H + k₁ with hm
   have mx : y0 + (m : ℤ) = x := by omega
   set B : Set (Fin (n + 1) → ℤ) := {p | p (Fin.last n) < y (Fin.last n) + m} with hB
   obtain ⟨Xp, mX, law, ae⟩ := Bridge.tasep_law ya tagged ht B
-  set H : ℕ := holes η y0 x with hH
-  have mH : m = H + k := by
-    have := parts_add_holes η y0x.le
-    omega
-  have nR : n + 1 = R + k := by omega
+  have nR : n + 1 = R + k₂ := by omega
   -- the flux
   set b' : ℤ := leftPart (heightAt a (η, 0)) z 0 with hb'
   have incl : ∀ᵐ ω ∂(clockLaw ℤ),
-      ω ∈ {ω | heightAt a (η, 0) x + 2 * k ≤ heightAt a (full jumpOne t ω η) x}
+      ω ∈ {ω | heightAt a (η, 0) c + ((k₁ : ℤ) - k₂) + 2 * k₂
+          ≤ heightAt a (full jumpOne t ω η) x}
         → ω ∈ (Xp ⁻¹' B)ᶜ := by
     filter_upwards [ae_envelope ht η a z, ae] with ω env tc hω
     intro inB
     have le : heightAt a (full jumpOne t ω η) x ≤ heightAt b' (full jumpOne t ω η') x := by
       rw [env x]
       exact min_le_left _ _
-    have start : heightAt b' (η', 0) x = heightAt a (η, 0) x := by
+    have start : heightAt b' (η', 0) c = heightAt a (η, 0) c := by
       rw [hb', hη', heightAt_cutLeft]
       unfold leftPart
-      rw [if_pos (by omega : x ≤ z)]
+      rw [if_pos (by omega : c ≤ z)]
     obtain ⟨tg, ct⟩ := tc
     have eq1 : full jumpOne t ω η' = state (exclusion Bridge.tasep) ω t η' := rfl
     rw [eq1] at le
     set S := state (exclusion Bridge.tasep) ω t η' with hS
     set c0 : ℤ := ({u : ℤ | 0 ≤ u ∧ η' u = true}.ncard : ℤ) with hc0
-    -- particles from `x` on
-    have count : ∀ (S : Config × ℤ) (c : ℤ), Bridge.Counted c S →
+    -- particles from a site on
+    have count : ∀ (x : ℤ) (S : Config × ℤ) (c : ℤ), Bridge.Counted c S →
         ∃ N : ℕ, {u : ℤ | x ≤ u ∧ S.1 u = true}.Finite ∧
           {u : ℤ | x ≤ u ∧ S.1 u = true}.ncard = N ∧
           ∀ b : ℤ, heightAt b S x = b + x - 2 * c + 2 * N := by
-      intro S c hc
+      intro x S c hc
       set P : Set ℤ := {u : ℤ | 0 ≤ u ∧ S.1 u = true} with hP
       set Q : Set ℤ := {u : ℤ | x ≤ u ∧ S.1 u = true} with hQ
       have Pf : P.Finite := hc.1
@@ -315,7 +364,7 @@ theorem height_upper (η : Config) (a x : ℤ) {h D k : ℕ} {T e s X θ t : ℝ
         have Fp : F.card = parts S.1 x 0 := rfl
         rw [hx0] at d
         omega
-    obtain ⟨N1, f1, n1, h1⟩ := count S c0 ct
+    obtain ⟨N1, f1, n1, h1⟩ := count x S c0 ct
     have ct0 : Bridge.Counted c0 (η', 0) := by
       refine ⟨?_, by rw [add_zero]⟩
       refine (Set.finite_Ico (0 : ℤ) z).subset fun u hu => ⟨hu.1, ?_⟩
@@ -325,10 +374,10 @@ theorem height_upper (η : Config) (a x : ℤ) {h D k : ℕ} {T e s X θ t : ℝ
       unfold cutLeft at c
       rw [if_neg d] at c
       exact Bool.false_ne_true c
-    obtain ⟨N0, f0, n0, h00⟩ := count (η', 0) c0 ct0
+    obtain ⟨N0, f0, n0, h00⟩ := count c (η', 0) c0 ct0
     have N0R : N0 = R := by
-      have e : {u : ℤ | x ≤ u ∧ η' u = true}
-          = (((Finset.Ico x z).filter fun u => η u = true) : Set ℤ) := by
+      have e : {u : ℤ | c ≤ u ∧ η' u = true}
+          = (((Finset.Ico c z).filter fun u => η u = true) : Set ℤ) := by
         ext u
         simp only [Set.mem_ofPred_eq, coe_filter, Finset.mem_Ico]
         constructor
@@ -349,7 +398,8 @@ theorem height_upper (η : Config) (a x : ℤ) {h D k : ℕ} {T e s X θ t : ℝ
       have w0 := h00 b'
       rw [start] at w0
       have := hω
-      change heightAt a (η, 0) x + 2 * k ≤ heightAt a (full jumpOne t ω η) x at this
+      change heightAt a (η, 0) c + ((k₁ : ℤ) - k₂) + 2 * k₂
+        ≤ heightAt a (full jumpOne t ω η) x at this
       omega
     have Xlt : Xp ω (Fin.last n) < x := by
       have : Xp ω (Fin.last n) < y (Fin.last n) + m := inB
@@ -365,9 +415,9 @@ theorem height_upper (η : Config) (a x : ℤ) {h D k : ℕ} {T e s X θ t : ℝ
       rw [coe_image]
       refine ⟨i, ?_, hi⟩
       rw [coe_erase]
-      refine ⟨Finset.mem_univ _, fun c => ?_⟩
-      rw [Set.mem_singleton_iff] at c
-      rw [c] at hi
+      refine ⟨Finset.mem_univ _, fun con => ?_⟩
+      rw [Set.mem_singleton_iff] at con
+      rw [con] at hi
       have := hu.1
       omega
     have le2 := Set.ncard_le_ncard sub (Finset.finite_toSet _)
@@ -379,10 +429,12 @@ theorem height_upper (η : Config) (a x : ℤ) {h D k : ℕ} {T e s X θ t : ℝ
   have mB : MeasurableSet B :=
     (measurable_pi_apply (Fin.last n)) (measurableSet_Iio (a := y (Fin.last n) + m))
   have le1 : (clockLaw ℤ).real
-        {ω | heightAt a (η, 0) x + 2 * k ≤ heightAt a (full jumpOne t ω η) x}
+        {ω | heightAt a (η, 0) c + ((k₁ : ℤ) - k₂) + 2 * k₂
+          ≤ heightAt a (full jumpOne t ω η) x}
       ≤ 1 - lppTail m (eOf y m y) t := by
     have s1 : (clockLaw ℤ).real
-        {ω | heightAt a (η, 0) x + 2 * k ≤ heightAt a (full jumpOne t ω η) x}
+        {ω | heightAt a (η, 0) c + ((k₁ : ℤ) - k₂) + 2 * k₂
+          ≤ heightAt a (full jumpOne t ω η) x}
         ≤ (clockLaw ℤ).real (Xp ⁻¹' B)ᶜ :=
       ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae incl)
     have s2 : (clockLaw ℤ).real (Xp ⁻¹' B) = lppTail m (eOf y m y) t := by
@@ -425,59 +477,51 @@ theorem height_upper (η : Config) (a x : ℤ) {h D k : ℕ} {T e s X θ t : ℝ
   rw [le4] at le1
   refine le1.trans ?_
   -- the path near the reference point
-  have path : ∀ i, H - 2 * h ≤ i → i ≤ H + h → i + bOf en i ≤ H + R + D := by
+  have Hbig : 2 * h ≤ H := by
+    have s1 := holes_split η far (show c - 6 * h ≤ c by omega)
+    have := (side (c - 6 * h) c (by omega) (by omega) (Or.inr rfl)).1
+    omega
+  have Rbig : 2 * h ≤ R := (side c z (by omega) (by omega) (Or.inl rfl)).2
+  have path : ∀ i, H - 2 * h ≤ i → i ≤ H + h →
+      (i : ℝ) / w + (bOf en i : ℝ) / (1 - w) ≤ H / w + R / (1 - w) + 3 * E := by
     intro i i1 i2
-    have dat : ∀ w : ℤ, x - 6 * h ≤ w → w ≤ x + 6 * h →
-        -(D : ℤ) ≤ heightAt a (η, 0) w - heightAt a (η, 0) x ∧
-          heightAt a (η, 0) w - heightAt a (η, 0) x ≤ D := fun w w1 w2 =>
-      abs_le.1 (data w (abs_le.2 ⟨by omega, by omega⟩))
-    have Hlow : 2 * h ≤ holes η (x - 6 * h) x := by
-      have d := heightAt_sub a (η, 0) (show x - 6 * h ≤ x by omega)
-      have tot := parts_add_holes η (show x - 6 * h ≤ x by omega)
-      have := dat (x - 6 * h) le_rfl (by omega)
-      change _ = (holes η (x - 6 * h) x : ℤ) - parts η (x - 6 * h) x at d
-      omega
-    have Hhigh : 2 * h ≤ holes η x z := by
-      have d := heightAt_sub a (η, 0) (show x ≤ z by omega)
-      have tot := parts_add_holes η (show x ≤ z by omega)
-      have := dat z (by omega) le_rfl
-      change _ = (holes η x z : ℤ) - parts η x z at d
-      omega
-    have s1 := holes_split η far (show x - 6 * h ≤ x by omega)
-    have s2 := holes_split η y0x.le (show x ≤ z by omega)
-    have low : holes η y0 (x - 6 * h) ≤ i := by omega
+    have s1 := holes_split η far (show c - 6 * h ≤ c by omega)
+    have s2 := holes_split η y0c.le (show c ≤ z by omega)
+    have q1 := (side (c - 6 * h) c (by omega) (by omega) (Or.inr rfl)).1
+    have q2 := (side c z (by omega) (by omega) (Or.inl rfl)).1
+    have low : holes η y0 (c - 6 * h) ≤ i := by omega
     have high : i < holes η y0 z := by omega
-    obtain ⟨w, w1, w2, wi, wf⟩ := exists_hole η far (by omega : x - 6 * h ≤ z) low high
-    have y0w : y0 ≤ w := far.trans w1
-    have wz : w ≤ z := w2.le
-    have card : bOf en i ≤ parts η w z := by
+    obtain ⟨u, u1, u2, ui, uf⟩ := exists_hole η far (by omega : c - 6 * h ≤ z) low high
+    have y0u : y0 ≤ u := far.trans u1
+    have uz : u ≤ z := u2.le
+    have card : bOf en i ≤ parts η u z := by
       set J : Finset (Fin (n + 1)) := Finset.univ.filter fun j => i < en j with hJ
       have inj : Set.InjOn y (J : Set (Fin (n + 1))) := ya.injective.injOn
-      have sub : J.image y ⊆ (Finset.Ico w z).filter fun u => η u = true := by
-        intro u hu
-        obtain ⟨j, hj, rfl⟩ := mem_image.1 hu
+      have sub : J.image y ⊆ (Finset.Ico u z).filter fun v => η v = true := by
+        intro v hv
+        obtain ⟨j, hj, rfl⟩ := mem_image.1 hv
         rw [hJ, mem_filter] at hj
         have mj := ymem j
         rw [hU, mem_filter, Finset.mem_Ico] at mj
         rw [mem_filter, Finset.mem_Ico]
         refine ⟨⟨?_, mj.1.2⟩, mj.2⟩
-        by_contra c
+        by_contra con
         -- the holes before particle `j`
         have count : (holes η y0 (y j) : ℤ) = y j + (j : ℕ) - (y0 + n) := by
           have tot := parts_add_holes η mj.1.1
           have pj : parts η y0 (y j) = n - (j : ℕ) := by
-            have e : (Finset.Ico y0 (y j)).filter (fun u => η u = true)
+            have e : (Finset.Ico y0 (y j)).filter (fun v => η v = true)
                 = (Finset.Ioi j).image y := by
-              ext u
+              ext v
               rw [mem_filter, Finset.mem_Ico, mem_image]
               constructor
-              · rintro ⟨⟨u1, u2⟩, o⟩
-                obtain ⟨i', hi'⟩ := ysur u (by
+              · rintro ⟨⟨v1, v2⟩, o⟩
+                obtain ⟨i', hi'⟩ := ysur v (by
                   rw [hU, mem_filter, Finset.mem_Ico]
-                  exact ⟨⟨u1, u2.trans mj.1.2⟩, o⟩)
+                  exact ⟨⟨v1, v2.trans mj.1.2⟩, o⟩)
                 refine ⟨i', Finset.mem_Ioi.2 ?_, hi'⟩
-                rw [← hi'] at u2
-                exact ya.lt_iff_gt.1 u2
+                rw [← hi'] at v2
+                exact ya.lt_iff_gt.1 v2
               · rintro ⟨i', hi', rfl⟩
                 have mi := ymem i'
                 rw [hU, mem_filter, Finset.mem_Ico] at mi
@@ -487,8 +531,8 @@ theorem height_upper (η : Config) (a x : ℤ) {h D k : ℕ} {T e s X θ t : ℝ
             omega
           have := j.isLt
           omega
-        have le' : holes η y0 (y j) ≤ holes η y0 w := by
-          have := holes_split η mj.1.1 (show y j ≤ w by omega)
+        have le' : holes η y0 (y j) ≤ holes η y0 u := by
+          have := holes_split η mj.1.1 (show y j ≤ u by omega)
           omega
         have ej : i < en j := hj.2
         have : en j ≤ (y j + (j : ℕ) - (y (Fin.last n) + n)).toNat := min_le_right _ _
@@ -497,42 +541,57 @@ theorem height_upper (η : Config) (a x : ℤ) {h D k : ℕ} {T e s X θ t : ℝ
       have := card_le_card sub
       rw [card_image_of_injOn inj] at this
       exact this
-    have d : heightAt a (η, 0) w - heightAt a (η, 0) x
-        = (i : ℤ) - H - R + parts η w z := by
-      have e1 := heightAt_sub a (η, 0) y0w
-      have e2 := heightAt_sub a (η, 0) y0x.le
-      change _ = (holes η y0 w : ℤ) - parts η y0 w at e1
-      change _ = (holes η y0 x : ℤ) - parts η y0 x at e2
-      have p1 := parts_split η y0w wz
-      have p2 := parts_split η y0x.le (show x ≤ z by omega)
+    -- signed counts from `c` to `u`
+    have key : ((i : ℤ) - H) + ((parts η u z : ℤ) - R) = u - c ∧
+        heightAt a (η, 0) u - heightAt a (η, 0) c = ((i : ℤ) - H) - ((parts η u z : ℤ) - R) := by
+      have e1 := heightAt_sub a (η, 0) y0u
+      have e2 := heightAt_sub a (η, 0) y0c.le
+      change _ = (holes η y0 u : ℤ) - parts η y0 u at e1
+      change _ = (holes η y0 c : ℤ) - parts η y0 c at e2
+      have t1 := parts_add_holes η y0u
+      have p1 := parts_split η y0u uz
+      have p2 := parts_split η y0c.le (show c ≤ z by omega)
       omega
-    have := (dat w w1 (by omega)).2
-    omega
-  have Hbig : 2 * h ≤ H := by
-    have d := heightAt_sub a (η, 0) (show x - 6 * h ≤ x by omega)
-    have tot := parts_add_holes η (show x - 6 * h ≤ x by omega)
-    have := abs_le.1 (data (x - 6 * h) (abs_le.2 ⟨by omega, by omega⟩))
-    change _ = (holes η (x - 6 * h) x : ℤ) - parts η (x - 6 * h) x at d
-    have s1 := holes_split η far (show x - 6 * h ≤ x by omega)
-    omega
-  have Rbig : 2 * h ≤ R := by
-    have d := heightAt_sub a (η, 0) (show x ≤ z by omega)
-    have tot := parts_add_holes η (show x ≤ z by omega)
-    have := abs_le.1 (data z (abs_le.2 ⟨by omega, by omega⟩))
-    change _ = (holes η x z : ℤ) - parts η x z at d
-    omega
+    have du := dat u (abs_le.2 ⟨by omega, by omega⟩)
+    set di : ℤ := (i : ℤ) - H with hdi
+    set dj : ℤ := (parts η u z : ℤ) - R with hdj
+    rw [key.2, ← key.1] at du
+    push_cast at du
+    have q : (di : ℝ) / w + (dj : ℝ) / (1 - w) ≤ 3 * E := by
+      have id : (di : ℝ) / w + (dj : ℝ) / (1 - w)
+          = ((di : ℝ) - dj - (2 * w - 1) * (di + dj)) / (2 * (w * (1 - w))) := by
+        have := w0.ne'
+        have := v0.ne'
+        field_simp
+        ring
+      have p : 1 / 6 ≤ w * (1 - w) := by nlinarith
+      rw [id, div_le_iff₀ (by positivity)]
+      have := (abs_le.1 du).2
+      have := mul_le_mul_of_nonneg_left p (show 0 ≤ 6 * E by positivity)
+      linarith
+    have ci : (i : ℝ) = H + (di : ℝ) := by
+      rw [hdi]
+      push_cast
+      ring
+    have cj : (bOf en i : ℝ) ≤ R + (dj : ℝ) := by
+      have : (bOf en i : ℝ) ≤ (parts η u z : ℝ) := by exact_mod_cast card
+      rw [hdj]
+      push_cast
+      linarith
+    have := div_le_div_of_nonneg_right cj v0.le
+    rw [ci, add_div]
+    rw [add_div] at this
+    linarith
   have main := weight_lower_tail_window (b := bOf en) (antitone_bOf en) (i0 := H) (j0 := R)
-    (k₁ := k) (k₂ := k) (h := h) (D := D) (T := T) (e := e) (s := s) (x := X) (θ := θ) hT hs he
-    he8 hθ hθ1 hX hbox hD Hbig Rbig (by omega) (by omega) path (by
-      rw [sub_self, abs_zero, mul_zero, zero_add]
-      exact gain)
-  rw [← mH, ← nR] at main
+    (k₁ := k₁) (k₂ := k₂) (h := h) (T := T) (e := e) (s := s) (x := X) (θ := θ) (w := w)
+    (D := 3 * E) hT hs he he8 hθ hθ1 hX hw1 hw2 hbox (by positivity) hE h16 Hbig Rbig hk1
+    (by omega) path gain
+  rw [← hm, ← nR] at main
   have bound : 0 ≤ Real.exp (-s) + 2 * Real.exp (22 - s)
       + 18 * Real.exp (-(θ * X) / 2 + 16 * (3 * h : ℕ) * θ ^ 2) := by positivity
   refine ENNReal.toReal_le_of_le_ofReal bound (le_trans (measure_mono fun ω hω => ?_) main)
   have hω' : lppB (bOf en) (fun _ _ => 0) (wext ω) m (n + 1) ≤ t := hω
   change lppB (bOf en) (fun _ _ => 0) (wext ω) m (n + 1) < _
-  refine lt_of_le_of_lt hω' (lt_of_lt_of_le time (le_of_eq ?_))
-  ring
+  exact lt_of_le_of_lt hω' time
 
 end FiniteRangeExclusion.Tasep

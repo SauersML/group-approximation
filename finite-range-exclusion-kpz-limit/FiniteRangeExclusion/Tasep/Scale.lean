@@ -10,9 +10,9 @@ public import FiniteRangeExclusion.Tasep.CutEst
 /-!
 # The lower tail of the last passage value at the scale `T`
 
-`weight_lower_tail_scaled`: for a box of size of order `T ^ 3` and a path which stays near one
-antidiagonal around the middle, the zero-boundary value is rarely smaller than twice the distance
-from the antidiagonal to the far corner, by more than a multiple of `T`.
+`weight_lower_tail_scaled`: for a box of size of order `T ^ 3` and a path which stays near the
+line `i / w₀ + j / (1 - w₀) = C`, the zero-boundary value at `(m, n)` is rarely smaller than
+`m / w₀ + n / (1 - w₀) - C` by more than a multiple of `T`.
 -/
 
 @[expose] public section
@@ -150,14 +150,14 @@ theorem state_walk_dev {r₁ r₂ θ x : ℝ} (h1 : 1 / 4 ≤ r₁) (h2 : 1 / 4 
   · exact (walk_dev_le r2 hθ (by linarith) hk2).trans
       (ENNReal.ofReal_le_ofReal (bound r₂ k₂ h2 hP2))
 
-/-- The exponent of a far term. -/
-theorem far_exponent {T e s y0 y V : ℝ} {m n : ℕ} (hT : 16 ≤ T) (he : 1 / T ≤ e)
-    (he8 : e ≤ 1 / 8) (hs : y0 = s * T) (hV : V = 2 * (m + n) - y0)
-    (hbox : (m : ℝ) + n ≤ T ^ 3) {d : ℝ} (hd : d = (m : ℝ) - n)
-    (hy : 4 * e * d + 11 * e ^ 2 * (m + n) + y0 + s * T ≤ y) :
-    ((1 / 2 - e + 1 / T / 2) / (1 / 2 - e - 1 / T / 2)) ^ m
-        * ((1 - (1 / 2 - e - 1 / T / 2)) / (1 - (1 / 2 - e + 1 / T / 2))) ^ n
-        * Real.exp (-(((1 / 2 - e + 1 / T / 2) - (1 / 2 - e - 1 / T / 2)) * (V + y)))
+/-- The exponent of a far term, at the base rate `w₀`. -/
+theorem far_exponent {T e s y V w₀ : ℝ} {m n : ℕ} (hT : 16 ≤ T) (he : 1 / T ≤ e)
+    (he8 : e ≤ 1 / 8) (hw1 : 7 / 16 ≤ w₀) (hw2 : w₀ ≤ 9 / 16)
+    (hV : V = m / w₀ + n / (1 - w₀) - s * T) (hbox : (m : ℝ) + n ≤ T ^ 3)
+    (hy : e * (m / w₀ ^ 2 - n / (1 - w₀) ^ 2) + 64 * e ^ 2 * (m + n) + s * T + s * T ≤ y) :
+    ((w₀ - e + 1 / T / 2) / (w₀ - e - 1 / T / 2)) ^ m
+        * ((1 - (w₀ - e - 1 / T / 2)) / (1 - (w₀ - e + 1 / T / 2))) ^ n
+        * Real.exp (-(((w₀ - e + 1 / T / 2) - (w₀ - e - 1 / T / 2)) * (V + y)))
       ≤ Real.exp (22 - s) := by
   have hT0 : 0 < T := by linarith
   set ε := 1 / T with hε
@@ -166,109 +166,154 @@ theorem far_exponent {T e s y0 y V : ℝ} {m n : ℕ} (hT : 16 ≤ T) (he : 1 / 
     rw [hε]
     exact one_div_le_one_div_of_le (by norm_num) hT
   have e0 : 0 ≤ e := ε0.le.trans he
-  set a := ε / (1 - 2 * e) with ha
-  set a' := ε / (1 + 2 * e) with ha'
-  have p1 : 0 < 1 - 2 * e := by linarith
-  have p2 : 0 < 1 + 2 * e := by linarith
+  set p : ℝ := w₀ - e with hp
+  set q : ℝ := 1 - w₀ + e with hq
+  have p0 : 5 / 16 ≤ p := by linarith
+  have q0 : 7 / 16 ≤ q := by linarith
+  set a := ε / (2 * p) with ha
+  set a' := ε / (2 * q) with ha'
   have a0 : 0 ≤ a := by positivity
   have a'0 : 0 ≤ a' := by positivity
-  have a2 : a ≤ 2 * ε := by
-    rw [ha, div_le_iff₀ p1]
+  have a2 : a ≤ 8 / 5 * ε := by
+    rw [ha, div_le_iff₀ (by linarith)]
     nlinarith
-  have a'2 : a' ≤ 2 * ε := by
-    rw [ha', div_le_iff₀ p2]
+  have a'2 : a' ≤ 8 / 5 * ε := by
+    rw [ha', div_le_iff₀ (by linarith)]
     nlinarith
   have a1 : a ≤ 1 / 2 := by linarith
   have a'1 : a' ≤ 1 / 2 := by linarith
-  have q1 : (1 / 2 - e + ε / 2) / (1 / 2 - e - ε / 2) = (1 + a) / (1 - a) := by
-    have d1 : (1 / 2 - e - ε / 2) ≠ 0 := by
-      have : 0 < 1 / 2 - e - ε / 2 := by linarith
+  have q1 : (p + ε / 2) / (p - ε / 2) = (1 + a) / (1 - a) := by
+    have d1 : p - ε / 2 ≠ 0 := by
+      have : 0 < p - ε / 2 := by linarith
       exact this.ne'
     have d2 : 1 - a ≠ 0 := by
       have : 0 < 1 - a := by linarith
       exact this.ne'
+    have p1 : p ≠ 0 := by linarith
     rw [div_eq_div_iff d1 d2, ha]
     field_simp
     ring
-  have q2 : (1 - (1 / 2 - e - ε / 2)) / (1 - (1 / 2 - e + ε / 2)) = (1 + a') / (1 - a') := by
-    have d1 : (1 - (1 / 2 - e + ε / 2)) ≠ 0 := by
-      have : 0 < 1 - (1 / 2 - e + ε / 2) := by linarith
+  have q2 : (1 - (p - ε / 2)) / (1 - (p + ε / 2)) = (1 + a') / (1 - a') := by
+    have e1 : 1 - (p - ε / 2) = q + ε / 2 := by rw [hp, hq]; ring
+    have e2 : 1 - (p + ε / 2) = q - ε / 2 := by rw [hp, hq]; ring
+    have d1 : q - ε / 2 ≠ 0 := by
+      have : 0 < q - ε / 2 := by linarith
       exact this.ne'
     have d2 : 1 - a' ≠ 0 := by
       have : 0 < 1 - a' := by linarith
       exact this.ne'
-    rw [div_eq_div_iff d1 d2, ha']
+    have q1' : q ≠ 0 := by linarith
+    rw [e1, e2, div_eq_div_iff d1 d2, ha']
     field_simp
     ring
   have h1 : 0 < (1 + a) / (1 - a) := div_pos (by linarith) (by linarith)
   have h2 : 0 < (1 + a') / (1 - a') := div_pos (by linarith) (by linarith)
-  have width : (1 / 2 - e + ε / 2) - (1 / 2 - e - ε / 2) = ε := by ring
+  have width : (p + ε / 2) - (p - ε / 2) = ε := by ring
   rw [q1, q2, width, ← Real.exp_log h1, ← Real.exp_log h2, ← Real.exp_nat_mul,
     ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]
   refine Real.exp_le_exp.2 ?_
-  have l1 := mul_le_mul_of_nonneg_left (log_ratio_le a0 a1) (Nat.cast_nonneg (α := ℝ) m)
-  have l2 := mul_le_mul_of_nonneg_left (log_ratio_le a'0 a'1) (Nat.cast_nonneg (α := ℝ) n)
   have m0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   have n0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-  have cube : ∀ b : ℝ, 0 ≤ b → b ≤ 2 * ε → 8 / 3 * b ^ 3 ≤ 22 * ε ^ 3 := by
+  have l1 := mul_le_mul_of_nonneg_left (log_ratio_le a0 a1) m0
+  have l2 := mul_le_mul_of_nonneg_left (log_ratio_le a'0 a'1) n0
+  have cube : ∀ b : ℝ, 0 ≤ b → b ≤ 8 / 5 * ε → 8 / 3 * b ^ 3 ≤ 11 * ε ^ 3 := by
     intro b b0 b2
     have := pow_le_pow_left₀ b0 b2 3
     have e3 : (0 : ℝ) ≤ ε ^ 3 := by positivity
     rw [mul_pow] at this
     nlinarith
-  have main : ∀ (k : ℕ) (f : ℝ), 0 < f → 3 / 4 ≤ f → ∀ g : ℝ, g = 2 - f →
-      (k : ℝ) * (2 * (ε / f)) ≤ ε * (k : ℝ) * (2 + 2 * (1 - f) + 11 / 4 * (1 - f) ^ 2) := by
-    intro k f f0 f34 g _
-    have k0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-    have inv : 2 / f ≤ 2 + 2 * (1 - f) + 11 / 4 * (1 - f) ^ 2 := by
-      rw [div_le_iff₀ f0]
-      nlinarith [mul_nonneg (sq_nonneg (1 - f)) (by linarith : (0 : ℝ) ≤ f - 3 / 4)]
-    have e1 : (k : ℝ) * (2 * (ε / f)) = ε * k * (2 / f) := by ring
-    rw [e1]
-    exact mul_le_mul_of_nonneg_left inv (mul_nonneg ε0.le k0)
-  have m1 := main m (1 - 2 * e) p1 (by linarith) _ rfl
-  have m2 := main n (1 + 2 * e) p2 (by linarith) _ rfl
-  rw [← ha] at m1
-  rw [← ha'] at m2
   have c1 := mul_le_mul_of_nonneg_left (cube a a0 a2) m0
   have c2 := mul_le_mul_of_nonneg_left (cube a' a'0 a'2) n0
-  have csum : ((m : ℝ) + n) * (22 * ε ^ 3) ≤ 22 := by
-    refine (mul_le_mul_of_nonneg_right hbox (by positivity)).trans_eq ?_
-    rw [hε]
-    field_simp
-  have goal : ε * (2 * (m + n) + 4 * e * d + 11 * e ^ 2 * (m + n)) - ε * (V + y) ≤ -s := by
-    have : 2 * ((m : ℝ) + n) + 4 * e * d + 11 * e ^ 2 * (m + n) - (V + y) ≤ -(s * T) := by
-      rw [hV]
+  have csum : ((m : ℝ) + n) * (11 * ε ^ 3) ≤ 22 := by
+    refine (mul_le_mul_of_nonneg_right hbox (by positivity)).trans ?_
+    have : T ^ 3 * (11 * ε ^ 3) = 11 := by
+      rw [hε]
+      field_simp
+    linarith
+  -- the expansion around the base rate
+  have w0 : (0 : ℝ) < w₀ := by linarith
+  have w1 : (0 : ℝ) < 1 - w₀ := by linarith
+  have x1 : 1 / p ≤ 1 / w₀ + e / w₀ ^ 2 + 64 * e ^ 2 := by
+    have id : 1 / p = 1 / w₀ + e / w₀ ^ 2 + e ^ 2 / (w₀ ^ 2 * p) := by
+      have : p ≠ 0 := by linarith
+      field_simp
+      rw [hp]
+      ring
+    have : e ^ 2 / (w₀ ^ 2 * p) ≤ 64 * e ^ 2 := by
+      rw [div_le_iff₀ (mul_pos (pow_pos w0 2) (by linarith))]
+      have a : 1 / 64 ≤ w₀ ^ 2 * p := by
+        have := mul_le_mul (pow_le_pow_left₀ (by norm_num) hw1 2) p0 (by norm_num) (sq_nonneg _)
+        norm_num at this
+        linarith
+      have := mul_le_mul_of_nonneg_left a (show 0 ≤ 64 * e ^ 2 by positivity)
       linarith
-    have := mul_le_mul_of_nonneg_left this ε0.le
+    linarith
+  have x2 : 1 / q ≤ 1 / (1 - w₀) - e / (1 - w₀) ^ 2 + 64 * e ^ 2 := by
+    have id : 1 / q = 1 / (1 - w₀) - e / (1 - w₀) ^ 2 + e ^ 2 / ((1 - w₀) ^ 2 * q) := by
+      have : q ≠ 0 := by linarith
+      have : 1 - w₀ ≠ 0 := w1.ne'
+      field_simp
+      rw [hq]
+      ring
+    have : e ^ 2 / ((1 - w₀) ^ 2 * q) ≤ 64 * e ^ 2 := by
+      rw [div_le_iff₀ (mul_pos (pow_pos w1 2) (by linarith))]
+      have a : 1 / 64 ≤ (1 - w₀) ^ 2 * q := by
+        have := mul_le_mul (pow_le_pow_left₀ (by norm_num) (show 7 / 16 ≤ 1 - w₀ by linarith) 2)
+          q0 (by norm_num) (sq_nonneg _)
+        norm_num at this
+        linarith
+      have := mul_le_mul_of_nonneg_left a (show 0 ≤ 64 * e ^ 2 by positivity)
+      linarith
+    linarith
+  have m1 : (m : ℝ) * (2 * a) ≤ ε * (m * (1 / w₀ + e / w₀ ^ 2 + 64 * e ^ 2)) := by
+    have e1 : (m : ℝ) * (2 * a) = ε * (m * (1 / p)) := by
+      have : p ≠ 0 := by linarith
+      rw [ha]
+      field_simp
+    rw [e1]
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left x1 m0) ε0.le
+  have m2 : (n : ℝ) * (2 * a') ≤ ε * (n * (1 / (1 - w₀) - e / (1 - w₀) ^ 2 + 64 * e ^ 2)) := by
+    have e1 : (n : ℝ) * (2 * a') = ε * (n * (1 / q)) := by
+      have : q ≠ 0 := by linarith
+      rw [ha']
+      field_simp
+    rw [e1]
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left x2 n0) ε0.le
+  have goal : ε * (m * (1 / w₀ + e / w₀ ^ 2 + 64 * e ^ 2))
+      + ε * (n * (1 / (1 - w₀) - e / (1 - w₀) ^ 2 + 64 * e ^ 2)) - ε * (V + y) ≤ -s := by
+    have inner : (m : ℝ) * (1 / w₀ + e / w₀ ^ 2 + 64 * e ^ 2)
+        + n * (1 / (1 - w₀) - e / (1 - w₀) ^ 2 + 64 * e ^ 2) - (V + y) ≤ -(s * T) := by
+      have id : (m : ℝ) * (1 / w₀ + e / w₀ ^ 2 + 64 * e ^ 2)
+          + n * (1 / (1 - w₀) - e / (1 - w₀) ^ 2 + 64 * e ^ 2)
+          = m / w₀ + n / (1 - w₀) + e * (m / w₀ ^ 2 - n / (1 - w₀) ^ 2)
+            + 64 * e ^ 2 * (m + n) := by ring
+      rw [id, hV]
+      linarith
+    have := mul_le_mul_of_nonneg_left inner ε0.le
     have es : ε * -(s * T) = -s := by
       rw [hε]
       field_simp
     linarith
-  have collect : ε * (m : ℝ) * (2 + 2 * (1 - (1 - 2 * e)) + 11 / 4 * (1 - (1 - 2 * e)) ^ 2)
-      + ε * (n : ℝ) * (2 + 2 * (1 - (1 + 2 * e)) + 11 / 4 * (1 - (1 + 2 * e)) ^ 2)
-      = ε * (2 * (m + n) + 4 * e * d + 11 * e ^ 2 * (m + n)) := by
-    rw [hd]
-    ring
-  have t1 : (m : ℝ) * Real.log ((1 + a) / (1 - a)) + n * Real.log ((1 + a') / (1 - a'))
-      ≤ ε * (2 * (m + n) + 4 * e * d + 11 * e ^ 2 * (m + n)) + 22 := by
-    rw [mul_add] at l1 l2
-    rw [add_mul] at csum
-    linarith
+  rw [mul_add] at l1 l2
+  rw [add_mul] at csum
   linarith
 
-/-- **Lower tail at the scale `T`.** -/
+/-- **Lower tail at the scale `T`**, at the base rate `w₀`. -/
 theorem weight_lower_tail_scaled {b : ℕ → ℕ} (hb : Antitone b) (hbn : ∀ i, b i ≤ n)
-    {T e s x θ C : ℝ} {P Q : ℕ} (hT : 16 ≤ T) (hs : 0 ≤ s) (he : 1 / T ≤ e) (he8 : e ≤ 1 / 8)
-    (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1 / 8) (hx : 0 ≤ x) (hC : 0 ≤ C)
-    (hbox : (m : ℝ) + n ≤ T ^ 3) (hQP : Q ≤ P) (hPm : P ≤ m) (hPn : P ≤ n)
-    (near : ∀ i j, i ≤ m → j ≤ n → OnPath b i j → i < P → j < P → (i : ℝ) + j ≤ C)
-    (farI : ∀ i j, i ≤ m → j ≤ n → OnPath b i j → P ≤ i → j ≤ Q)
-    (farJ : ∀ i j, i ≤ m → j ≤ n → OnPath b i j → P ≤ j → i ≤ Q)
-    (gain : 4 * e * |(m : ℝ) - n| + 11 * e ^ 2 * (m + n) + 2 * (s * T)
-      ≤ 4 * e * ((P : ℝ) - Q) - 4 * (1 / T) * (P + Q) - 2 * x) :
+    {T e s x θ C w₀ : ℝ} {P Q₁ Q₂ : ℕ} (hT : 16 ≤ T) (hs : 0 ≤ s) (he : 1 / T ≤ e)
+    (he8 : e ≤ 1 / 8) (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1 / 8) (hx : 0 ≤ x) (hC : 0 ≤ C)
+    (hw1 : 7 / 16 ≤ w₀) (hw2 : w₀ ≤ 9 / 16)
+    (hbox : (m : ℝ) + n ≤ T ^ 3) (hQ1 : Q₁ ≤ P) (hQ2 : Q₂ ≤ P) (hPm : P ≤ m) (hPn : P ≤ n)
+    (near : ∀ i j, i ≤ m → j ≤ n → OnPath b i j → i < P → j < P →
+      (i : ℝ) / w₀ + j / (1 - w₀) ≤ C)
+    (farI : ∀ i j, i ≤ m → j ≤ n → OnPath b i j → P ≤ i → j ≤ Q₁)
+    (farJ : ∀ i j, i ≤ m → j ≤ n → OnPath b i j → P ≤ j → i ≤ Q₂)
+    (gain₁ : e * (m / w₀ ^ 2 - n / (1 - w₀) ^ 2) + 64 * e ^ 2 * (m + n) + 2 * (s * T)
+      ≤ e * (P / w₀ ^ 2 - Q₁ / (1 - w₀) ^ 2) - 6 * (1 / T) * (P + Q₁) - 2 * x)
+    (gain₂ : e * (n / (1 - w₀) ^ 2 - m / w₀ ^ 2) + 64 * e ^ 2 * (m + n) + 2 * (s * T)
+      ≤ e * (P / (1 - w₀) ^ 2 - Q₂ / w₀ ^ 2) - 6 * (1 / T) * (P + Q₂) - 2 * x) :
     weightLaw m n {ω | lppB b (fun _ _ => 0) (wext ω) m n
-        < 2 * ((m : ℝ) + n) - s * T - (2 * (1 + 2 * (1 / T)) * C + 2 * x)}
+        < m / w₀ + n / (1 - w₀) - s * T - ((1 + 4 * (1 / T)) * C + 2 * x)}
       ≤ ENNReal.ofReal (Real.exp (-s) + 2 * Real.exp (22 - s)
           + 18 * Real.exp (-(θ * x) / 2 + 16 * P * θ ^ 2)) := by
   have hT0 : 0 < T := by linarith
@@ -278,21 +323,23 @@ theorem weight_lower_tail_scaled {b : ℕ → ℕ} (hb : Antitone b) (hbn : ∀ 
     rw [hε]
     exact one_div_le_one_div_of_le (by norm_num) hT
   have e0 : 0 ≤ e := ε0.le.trans he
-  set z : ℝ := 1 / 2 - ε / 2 with hz
-  set w : ℝ := 1 / 2 + ε / 2 with hw
-  set w₁ : ℝ := 1 / 2 - e + ε / 2 with hw₁
-  set z₁ : ℝ := 1 / 2 - e - ε / 2 with hz₁
-  set w₂ : ℝ := 1 / 2 + e + ε / 2 with hw₂
-  set z₂ : ℝ := 1 / 2 + e - ε / 2 with hz₂
+  have v0 : (0 : ℝ) < w₀ := by linarith
+  have v1 : (0 : ℝ) < 1 - w₀ := by linarith
+  set z : ℝ := w₀ - ε / 2 with hz
+  set w : ℝ := w₀ + ε / 2 with hw
+  set w₁ : ℝ := w₀ - e + ε / 2 with hw₁
+  set z₁ : ℝ := w₀ - e - ε / 2 with hz₁
+  set w₂ : ℝ := w₀ + e + ε / 2 with hw₂
+  set z₂ : ℝ := w₀ + e - ε / 2 with hz₂
   set l : ℝ := z / w₁ with hl
   set u : ℝ := (1 - w) / (1 - z₁) with hu
   set l' : ℝ := z / w₂ with hl'
   set u' : ℝ := (1 - w) / (1 - z₂) with hu'
-  have z0 : 7 / 16 ≤ z := by linarith
+  have z0 : 13 / 32 ≤ z := by linarith
   have w10 : 5 / 16 ≤ w₁ := by linarith
-  have w20 : 1 / 2 ≤ w₂ := by linarith
-  have oneu : 1 - w = z := by rw [hw, hz]; ring
-  have p1 : 1 / 2 ≤ 1 - z₁ := by linarith
+  have w20 : 7 / 16 ≤ w₂ := by linarith
+  have oneu : 13 / 32 ≤ 1 - w := by linarith
+  have p1 : 7 / 16 ≤ 1 - z₁ := by linarith
   have p2 : 5 / 16 ≤ 1 - z₂ := by linarith
   have hl1 : 1 ≤ l := by
     rw [hl, one_le_div (by linarith)]
@@ -316,16 +363,17 @@ theorem weight_lower_tail_scaled {b : ℕ → ℕ} (hb : Antitone b) (hbn : ∀ 
     rw [hl', div_div_cancel₀ (by linarith : z ≠ 0)]
   have r2' : (1 - w) / u' = 1 - z₂ := by
     rw [hu', div_div_cancel₀ (by linarith : 1 - w ≠ 0)]
-  set c : ℝ := 2 * (1 + 2 * ε) * C + 2 * x with hc
-  set y : ℝ := 4 * e * ((P : ℝ) - Q) - 4 * ε * (P + Q) - 2 * x with hy
-  set V : ℝ := 2 * ((m : ℝ) + n) - s * T with hV
+  set c : ℝ := (1 + 4 * ε) * C + 2 * x with hc
+  set y : ℝ := e * (P / w₀ ^ 2 - Q₁ / (1 - w₀) ^ 2) - 6 * ε * (P + Q₁) - 2 * x with hy
+  set y' : ℝ := e * (P / (1 - w₀) ^ 2 - Q₂ / w₀ ^ 2) - 6 * ε * (P + Q₂) - 2 * x with hy'
+  set V : ℝ := m / w₀ + n / (1 - w₀) - s * T with hV
   have c0 : 0 ≤ c := by
-    have : 0 ≤ (1 + 2 * ε) * C := mul_nonneg (by linarith) hC
+    have : 0 ≤ (1 + 4 * ε) * C := mul_nonneg (by linarith) hC
     rw [hc]
     linarith
   have main := weight_lower_tail_far (m := m) (n := n) (w := w) (z := z) (by linarith)
     (by linarith) (by linarith) hb hbn (l := l) (u := u) (l' := l') (u' := u') (c := c)
-    (V := V) (y := y) (y' := y) (iu := P) (ju := Q) (iv := Q) (jv := P) c0 hl1 hu0 hu1 hl'0
+    (V := V) (y := y) (y' := y') (iu := P) (ju := Q₁) (iv := Q₂) (jv := P) c0 hl1 hu0 hu1 hl'0
     hl'1 hu'1 farI farJ (w₁ := w₁) (z₁ := z₁) (w₂ := w₂) (z₂ := z₂) (by linarith)
     (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) r1 r2 r1' r2'
   refine main.trans ?_
@@ -334,67 +382,87 @@ theorem weight_lower_tail_scaled {b : ℕ → ℕ} (hb : Antitone b) (hbn : ∀ 
   set W := Real.exp (-(θ * x) / 2 + 16 * P * θ ^ 2) with hW
   have W0 : 0 ≤ W := (Real.exp_pos _).le
   -- the first term
+  have half : ∀ v : ℝ, 7 / 16 ≤ v → (v - ε / 2) / (v + ε / 2) ≤ Real.exp (-(ε / v)) := by
+    intro v hv
+    have v0 : 0 < v := by linarith
+    set d : ℝ := ε / (2 * v) with hd
+    have d0 : 0 ≤ d := by positivity
+    have d1 : d < 1 := by
+      rw [hd, div_lt_one (by positivity)]
+      linarith
+    have q : (v - ε / 2) / (v + ε / 2) = (1 - d) / (1 + d) := by
+      have a : v + ε / 2 ≠ 0 := by
+        have : 0 < v + ε / 2 := by linarith
+        exact this.ne'
+      have b : 1 + d ≠ 0 := by
+        have : 0 < 1 + d := by linarith
+        exact this.ne'
+      have v1 : v ≠ 0 := v0.ne'
+      rw [div_eq_div_iff a b, hd]
+      field_simp
+      ring
+    have ev : ε / v = 2 * d := by
+      rw [hd]
+      field_simp
+    rw [q, ev, Real.exp_neg, inv_eq_one_div, div_le_div_iff₀ (by linarith) (Real.exp_pos _),
+      one_mul]
+    have a : Real.exp (2 * d) ≤ (1 + d) / (1 - d) := by
+      have p : 0 < (1 + d) / (1 - d) := div_pos (by linarith) (by linarith)
+      rw [← Real.exp_log p]
+      refine Real.exp_le_exp.2 ?_
+      rw [Real.log_div (by linarith) (by linarith)]
+      have := Real.sum_range_le_log_div d0 d1 1
+      rw [Finset.sum_range_one, Real.log_div (by linarith) (by linarith)] at this
+      simp only [Nat.cast_zero, mul_zero, zero_add, pow_one, div_one] at this
+      linarith
+    have := mul_le_mul_of_nonneg_left a (by linarith : (0 : ℝ) ≤ 1 - d)
+    rwa [mul_div_cancel₀ _ (by linarith : 1 - d ≠ 0)] at this
   have t0 : (z / w) ^ m * ((1 - w) / (1 - z)) ^ n * Real.exp ((w - z) * V)
       ≤ Real.exp (-s) := by
-    have ez : 1 - z = w := by rw [hw, hz]; ring
-    rw [oneu, ez, ← pow_add]
-    have q : z / w = (1 - ε) / (1 + ε) := by
-      rw [div_eq_div_iff (by linarith) (by linarith), hz, hw]
+    have e1 : (1 - w) / (1 - z) = (1 - w₀ - ε / 2) / (1 - w₀ + ε / 2) := by
+      rw [hw, hz]
       ring
-    have le : z / w ≤ Real.exp (-(2 * ε)) := by
-      rw [q, Real.exp_neg, inv_eq_one_div, div_le_div_iff₀ (by linarith) (Real.exp_pos _),
-        one_mul]
-      have a : Real.exp (2 * ε) ≤ (1 + ε) / (1 - ε) := by
-        have p : 0 < (1 + ε) / (1 - ε) := div_pos (by linarith) (by linarith)
-        rw [← Real.exp_log p]
-        refine Real.exp_le_exp.2 ?_
-        rw [Real.log_div (by linarith) (by linarith)]
-        have := Real.sum_range_le_log_div ε0.le (by linarith : ε < 1) 1
-        rw [Finset.sum_range_one, Real.log_div (by linarith) (by linarith)] at this
-        simp only [Nat.cast_zero, mul_zero, zero_add, pow_one, div_one] at this
-        linarith
-      have := mul_le_mul_of_nonneg_left a (by linarith : (0 : ℝ) ≤ 1 - ε)
-      rwa [mul_div_cancel₀ _ (by linarith : 1 - ε ≠ 0)] at this
-    have pw := pow_le_pow_left₀ (div_nonneg (by linarith) (by linarith) : 0 ≤ z / w) le (m + n)
-    refine (mul_le_mul_of_nonneg_right pw (Real.exp_pos _).le).trans_eq ?_
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    have a := pow_le_pow_left₀ (div_nonneg (by linarith) (by linarith) : 0 ≤ z / w)
+      (half w₀ hw1) m
+    have b := pow_le_pow_left₀ (div_nonneg (by linarith) (by linarith) : 0 ≤ (1 - w) / (1 - z))
+      (e1.le.trans (half (1 - w₀) (by linarith))) n
+    refine (mul_le_mul_of_nonneg_right (mul_le_mul a b (pow_nonneg
+      (div_nonneg (by linarith) (by linarith)) _) (pow_nonneg (Real.exp_pos _).le _))
+      (Real.exp_pos _).le).trans_eq ?_
+    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]
     congr 1
     have wz : w - z = ε := by rw [hw, hz]; ring
     have es : ε * (s * T) = s := by
       rw [hε]
       field_simp
-    rw [wz, hV, Nat.cast_add]
-    linear_combination -es
-  have dm : (m : ℝ) - n ≤ |(m : ℝ) - n| := le_abs_self _
-  have dm' : (n : ℝ) - m ≤ |(m : ℝ) - n| := by
-    rw [abs_sub_comm]
-    exact le_abs_self _
-  have hy1 : 4 * e * ((m : ℝ) - n) + 11 * e ^ 2 * (m + n) + s * T + s * T ≤ y := by
-    have := mul_le_mul_of_nonneg_left dm (by linarith : (0 : ℝ) ≤ 4 * e)
+    have v2 : w₀ ≠ 0 := v0.ne'
+    have v3 : 1 - w₀ ≠ 0 := v1.ne'
+    rw [wz, hV]
+    have id : (m : ℝ) * -(ε / w₀) + n * -(ε / (1 - w₀))
+        + ε * (m / w₀ + n / (1 - w₀) - s * T) = -(ε * (s * T)) := by ring
+    rw [id, es]
+  have hy1 : e * (m / w₀ ^ 2 - n / (1 - w₀) ^ 2) + 64 * e ^ 2 * (m + n) + s * T + s * T ≤ y := by
+    rw [hy]
     linarith
-  have hy2 : 4 * e * ((n : ℝ) - m) + 11 * e ^ 2 * (n + m) + s * T + s * T ≤ y := by
-    have := mul_le_mul_of_nonneg_left dm' (by linarith : (0 : ℝ) ≤ 4 * e)
-    rw [add_comm (n : ℝ) m]
+  have hy2 : e * (n / (1 - w₀) ^ 2 - m / (1 - (1 - w₀)) ^ 2) + 64 * e ^ 2 * (n + m) + s * T
+      + s * T ≤ y' := by
+    rw [hy', show 1 - (1 - w₀) = w₀ by ring, add_comm (n : ℝ) m]
     linarith
-  have t1 := far_exponent (m := m) (n := n) (T := T) (e := e) (s := s) (y0 := s * T) (y := y)
-    (V := V) hT (hε ▸ he) he8 rfl hV hbox rfl hy1
+  have t1 := far_exponent (m := m) (n := n) (T := T) (e := e) (s := s) (y := y) (V := V)
+    (w₀ := w₀) hT (hε ▸ he) he8 hw1 hw2 hV hbox hy1
   -- the second far term is the first one with the two sides exchanged
-  have t2 := far_exponent (m := n) (n := m) (T := T) (e := e) (s := s) (y0 := s * T) (y := y)
-    (V := V) hT (hε ▸ he) he8 rfl (by rw [hV, add_comm (m : ℝ)]) (by rwa [add_comm]) rfl hy2
+  have t2 := far_exponent (m := n) (n := m) (T := T) (e := e) (s := s) (y := y') (V := V)
+    (w₀ := 1 - w₀) hT (hε ▸ he) he8 (by linarith) (by linarith)
+    (by rw [hV, show 1 - (1 - w₀) = w₀ by ring]; ring) (by rwa [add_comm]) hy2
   rw [← hε] at t1 t2
-  rw [← hw₁, ← hz₁] at t1 t2
-  have t2' : (w₂ / z₂) ^ m * ((1 - z₂) / (1 - w₂)) ^ n * Real.exp (-((w₂ - z₂) * (V + y)))
+  rw [← hw₁, ← hz₁] at t1
+  have t2' : (w₂ / z₂) ^ m * ((1 - z₂) / (1 - w₂)) ^ n * Real.exp (-((w₂ - z₂) * (V + y')))
       ≤ Real.exp (22 - s) := by
-    have a : w₂ / z₂ = (1 - z₁) / (1 - w₁) := by
-      have e1 : 1 - z₁ = w₂ := by rw [hz₁, hw₂]; ring
-      have e2 : 1 - w₁ = z₂ := by rw [hw₁, hz₂]; ring
-      rw [e1, e2]
-    have b' : (1 - z₂) / (1 - w₂) = w₁ / z₁ := by
-      have e1 : 1 - z₂ = w₁ := by rw [hz₂, hw₁]; ring
-      have e2 : 1 - w₂ = z₁ := by rw [hw₂, hz₁]; ring
-      rw [e1, e2]
-    have d' : w₂ - z₂ = w₁ - z₁ := by rw [hw₂, hz₂, hw₁, hz₁]; ring
-    rw [a, b', d', mul_comm (((1 - z₁) / (1 - w₁)) ^ m)]
+    have e1 : 1 - w₀ - e + ε / 2 = 1 - z₂ := by rw [hz₂]; ring
+    have e2 : 1 - w₀ - e - ε / 2 = 1 - w₂ := by rw [hw₂]; ring
+    rw [e1, e2, sub_sub_cancel, sub_sub_cancel] at t2
+    have d' : (1 - z₂) - (1 - w₂) = w₂ - z₂ := by ring
+    rw [d', mul_comm (((1 - z₂) / (1 - w₂)) ^ n)] at t2
     exact t2
   -- the walks
   have near' : stateLaw m n z (1 - w)
@@ -407,18 +475,23 @@ theorem weight_lower_tail_scaled {b : ℕ → ℕ} (hb : Antitone b) (hbn : ∀ 
     have a := (abs_lt.1 (con.1 i iP.le)).2
     have bb := (abs_lt.1 (con.2 j jP.le)).2
     have ij := near i j hi hj hp iP jP
-    have k : ∀ i : ℕ, (i : ℝ) / z ≤ 2 * (1 + 2 * ε) * i := by
-      intro i
-      rw [div_le_iff₀ (by linarith)]
+    have k : ∀ v d : ℝ, 13 / 32 ≤ d → d = v - ε / 2 → 7 / 16 ≤ v → ∀ i : ℕ,
+        (i : ℝ) / d ≤ (1 + 4 * ε) * (i / v) := by
+      intro v d hd hdv hv i
       have i0 : (0 : ℝ) ≤ i := Nat.cast_nonneg i
-      have : 1 ≤ 2 * (1 + 2 * ε) * z := by
-        rw [hz]
-        nlinarith
-      nlinarith [mul_le_mul_of_nonneg_left this i0]
-    have ki := k i
-    have kj := k j
-    have tot := mul_le_mul_of_nonneg_left ij (by linarith : (0 : ℝ) ≤ 2 * (1 + 2 * ε))
-    rw [oneu] at bb
+      have v0 : 0 < v := by linarith
+      rw [show (1 + 4 * ε) * ((i : ℝ) / v) = (1 + 4 * ε) * i / v by ring,
+        div_le_div_iff₀ (by linarith) v0]
+      have : v ≤ (1 + 4 * ε) * d := by
+        have := mul_le_mul_of_nonneg_left hv ε0.le
+        have := mul_le_mul_of_nonneg_left ε1 ε0.le
+        rw [hdv]
+        linarith
+      have := mul_le_mul_of_nonneg_left this i0
+      linarith
+    have ki := k w₀ z z0 rfl hw1 i
+    have kj := k (1 - w₀) (1 - w) oneu (by rw [hw]; ring) (by linarith) j
+    have tot := mul_le_mul_of_nonneg_left ij (by linarith : (0 : ℝ) ≤ 1 + 4 * ε)
     rw [sval_eq_sums, hc] at h
     linarith
   have gainW : ∀ (k₁ k₂ : ℕ), k₁ ≤ m → k₂ ≤ n → k₁ ≤ P → k₂ ≤ P →
@@ -426,123 +499,135 @@ theorem weight_lower_tail_scaled {b : ℕ → ℕ} (hb : Antitone b) (hbn : ∀ 
       (S ⊆ {s' | (∃ l ≤ k₁, x ≤ |sum₁ s' l - l / z|) ∨ ∃ l ≤ k₂, x ≤ |sum₂ s' l - l / (1 - w)|}) →
       stateLaw m n z (1 - w) S ≤ ENNReal.ofReal (6 * W) := fun k₁ k₂ h1 h2 h3 h4 S hS =>
     (measure_mono hS).trans (state_walk_dev rz rw' hθ hθ1 h1 h2 h3 h4)
-  have g1 : stateLaw m n z (1 - w) {s' | (l - 1) * sum₁ s' P - (1 - u) * sum₂ s' Q < y}
+  -- the means of the gains
+  have sq : ∀ v a b : ℝ, 7 / 16 ≤ v → 0 < a → 0 < b → a * b ≤ v ^ 2 → ∀ (d : ℝ), 0 ≤ d →
+      ∀ k : ℕ, d * (k / v ^ 2) ≤ d / b * (k / a) := by
+    intro v a b hv a0 b0 hab d d0 k
+    have e1 : d / b * ((k : ℝ) / a) = d * (k / (a * b)) := by
+      field_simp
+    rw [e1]
+    exact mul_le_mul_of_nonneg_left
+      (div_le_div_of_nonneg_left (Nat.cast_nonneg k) (mul_pos a0 b0) hab) d0
+  have sq' : ∀ v a b : ℝ, 7 / 16 ≤ v → 0 < a → 0 < b → v ^ 2 ≤ a * b → ∀ (d : ℝ), 0 ≤ d →
+      ∀ k : ℕ, d / b * (k / a) ≤ d * (k / v ^ 2) := by
+    intro v a b hv a0 b0 hab d d0 k
+    have e1 : d / b * ((k : ℝ) / a) = d * (k / (a * b)) := by
+      field_simp
+    rw [e1]
+    have v0 : 0 < v := by linarith
+    exact mul_le_mul_of_nonneg_left
+      (div_le_div_of_nonneg_left (Nat.cast_nonneg k) (pow_pos v0 2) hab) d0
+  have six : ∀ v : ℝ, 7 / 16 ≤ v → ∀ k : ℕ, ε * (k / v ^ 2) ≤ 6 * ε * k := by
+    intro v hv k
+    have k0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+    have : (k : ℝ) / v ^ 2 ≤ 6 * k := by
+      rw [div_le_iff₀ (pow_pos (by linarith) 2)]
+      have a := pow_le_pow_left₀ (by norm_num) hv 2
+      have := mul_le_mul_of_nonneg_left a k0
+      nlinarith
+    have := mul_le_mul_of_nonneg_left this ε0.le
+    linarith
+  have gains : ∀ (lo hi d₁ d₂ x₁ x₂ a b : ℝ), 0 ≤ lo → lo ≤ 1 → 0 ≤ hi → hi ≤ 1 →
+      a - x ≤ x₁ → x₂ ≤ b + x → lo * x₁ - hi * x₂ < d₁ → d₁ + d₂ ≤ lo * a - hi * b →
+      d₂ + 2 * x ≤ 0 → False := by
+    intro lo hi d₁ d₂ x₁ x₂ a b l0 l1 h0 h1 ha hb' hlt hsum h2
+    have A := mul_le_mul_of_nonneg_left ha l0
+    have B := mul_le_mul_of_nonneg_left hb' h0
+    have c1 := mul_le_mul_of_nonneg_right l1 hx
+    have c2 := mul_le_mul_of_nonneg_right h1 hx
+    rw [mul_sub] at A
+    rw [mul_add] at B
+    linarith
+  have g1 : stateLaw m n z (1 - w) {s' | (l - 1) * sum₁ s' P - (1 - u) * sum₂ s' Q₁ < y}
       ≤ ENNReal.ofReal (6 * W) := by
-    refine gainW P Q hPm (hQP.trans hPn) le_rfl hQP _ fun s' h => ?_
+    refine gainW P Q₁ hPm (hQ1.trans hPn) le_rfl hQ1 _ fun s' h => ?_
     by_contra con
     simp only [Set.mem_ofPred_eq, not_or, not_exists, not_and, not_le] at con
     have a := (abs_lt.1 (con.1 P le_rfl)).1
-    have bb := (abs_lt.1 (con.2 Q le_rfl)).2
-    have l0 : 0 ≤ l - 1 := by linarith
-    have u0 : 0 ≤ 1 - u := by linarith
-    have l2 : l - 1 ≤ 1 := by
-      have : l ≤ 2 := by
-        rw [hl, div_le_iff₀ (by linarith)]
-        linarith
+    have bb := (abs_lt.1 (con.2 Q₁ le_rfl)).2
+    have el : l - 1 = (e - ε) / w₁ := by
+      have : w₁ ≠ 0 := by linarith
+      rw [hl, div_sub_one this]
+      congr 1
+      rw [hz, hw₁]
+      ring
+    have eu : 1 - u = (e + ε) / (1 - z₁) := by
+      have : 1 - z₁ ≠ 0 := by linarith
+      rw [hu, one_sub_div this]
+      congr 1
+      rw [hw, hz₁]
+      ring
+    have lo1 : l - 1 ≤ 1 := by
+      rw [el, div_le_one (by linarith)]
       linarith
-    have u2 : 1 - u ≤ 1 := by linarith
-    have A1 := mul_le_mul_of_nonneg_left (show (P : ℝ) / z - x ≤ sum₁ s' P by linarith) l0
-    have B1 := mul_le_mul_of_nonneg_left (show sum₂ s' Q ≤ Q / (1 - w) + x by linarith) u0
-    have mean1 : 4 * (e - ε) * P ≤ (l - 1) * (P / z) := by
-      have q : (l - 1) * (P / z) = (e - ε) / (w₁ * z) * P := by
-        have w1 : w₁ ≠ 0 := by linarith
-        have z1 : z ≠ 0 := by linarith
-        rw [hl]
-        field_simp
-        rw [hz, hw₁]
-        ring
-      rw [q]
-      refine mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg P)
-      rw [le_div_iff₀ (mul_pos (by linarith) (by linarith))]
-      have : w₁ * z ≤ 1 / 4 := by
-        have a1 : w₁ ≤ 1 / 2 := by linarith
-        have a2 : z ≤ 1 / 2 := by linarith
-        have := mul_le_mul a1 a2 (by linarith) (by norm_num)
-        linarith
-      have := mul_le_mul_of_nonneg_left this (by linarith : (0 : ℝ) ≤ 4 * (e - ε))
-      linarith
-    have mean2 : (1 - u) * (Q / (1 - w)) ≤ 4 * (e + ε) * Q := by
-      have q : (1 - u) * (Q / (1 - w)) = (e + ε) / ((1 - z₁) * z) * Q := by
-        have w1 : 1 - z₁ ≠ 0 := by linarith
-        have z1 : z ≠ 0 := by linarith
-        rw [hu, oneu]
-        field_simp
-        rw [hz, hz₁]
-        ring
-      rw [q]
-      refine mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg Q)
-      rw [div_le_iff₀ (mul_pos (by linarith) (by linarith))]
-      have : 1 / 4 ≤ (1 - z₁) * z := by
-        rw [hz₁, hz]
-        nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ e - ε / 2) (by linarith : (0 : ℝ) ≤ 1 - ε)]
-      have := mul_le_mul_of_nonneg_left this (by linarith : (0 : ℝ) ≤ 4 * (e + ε))
-      linarith
-    have x1 := mul_le_mul_of_nonneg_right l2 hx
-    have x2 := mul_le_mul_of_nonneg_right u2 hx
-    rw [mul_sub] at A1
-    rw [mul_add] at B1
-    have hh : (l - 1) * sum₁ s' P - (1 - u) * sum₂ s' Q < y := h
-    rw [hy] at hh
+    have hi1 : 1 - u ≤ 1 := by linarith
+    have m1 := sq w₀ z w₁ hw1 (by linarith) (by linarith)
+      (by
+        rw [pow_two]
+        exact mul_le_mul (by linarith) (by linarith) (by linarith) v0.le)
+      (e - ε) (by linarith) P
+    have m2 := sq' (1 - w₀) (1 - w) (1 - z₁) (by linarith) (by linarith) (by linarith)
+      (by
+        have e1 : 1 - w = 1 - w₀ - ε / 2 := by rw [hw]; ring
+        have e2 : 1 - z₁ = 1 - w₀ + e + ε / 2 := by rw [hz₁]; ring
+        rw [e1, e2]
+        have a1 := mul_le_mul_of_nonneg_left (show ε ≤ 1 - w₀ by linarith) e0
+        have a2 := mul_le_mul_of_nonneg_right (show ε ≤ e from he) v1.le
+        have a3 := mul_le_mul_of_nonneg_left (show ε ≤ e from he) ε0.le
+        nlinarith)
+      (e + ε) (by linarith) Q₁
+    rw [← el] at m1
+    rw [← eu] at m2
+    have s1 := six w₀ hw1 P
+    have s2 := six (1 - w₀) (by linarith) Q₁
+    refine gains (l - 1) (1 - u) y (-2 * x) (sum₁ s' P) (sum₂ s' Q₁) (P / z) (Q₁ / (1 - w))
+      (by linarith) lo1 (by linarith) hi1 (by linarith) (by linarith) h ?_ (by linarith)
+    rw [hy]
     linarith
-  have g2 : stateLaw m n z (1 - w) {s' | (u' - 1) * sum₂ s' P - (1 - l') * sum₁ s' Q < y}
+  have g2 : stateLaw m n z (1 - w) {s' | (u' - 1) * sum₂ s' P - (1 - l') * sum₁ s' Q₂ < y'}
       ≤ ENNReal.ofReal (6 * W) := by
-    refine gainW Q P (hQP.trans hPm) hPn hQP le_rfl _ fun s' h => ?_
+    refine gainW Q₂ P (hQ2.trans hPm) hPn hQ2 le_rfl _ fun s' h => ?_
     by_contra con
     simp only [Set.mem_ofPred_eq, not_or, not_exists, not_and, not_le] at con
     have a := (abs_lt.1 (con.2 P le_rfl)).1
-    have bb := (abs_lt.1 (con.1 Q le_rfl)).2
-    have l0 : 0 ≤ u' - 1 := by linarith
-    have u0 : 0 ≤ 1 - l' := by linarith
-    have l2 : u' - 1 ≤ 1 := by
-      have : u' ≤ 2 := by
-        rw [hu', div_le_iff₀ (by linarith), oneu]
-        linarith
+    have bb := (abs_lt.1 (con.1 Q₂ le_rfl)).2
+    have el : u' - 1 = (e - ε) / (1 - z₂) := by
+      have : 1 - z₂ ≠ 0 := by linarith
+      rw [hu', div_sub_one this]
+      congr 1
+      rw [hw, hz₂]
+      ring
+    have eu : 1 - l' = (e + ε) / w₂ := by
+      have : w₂ ≠ 0 := by linarith
+      rw [hl', one_sub_div this]
+      congr 1
+      rw [hz, hw₂]
+      ring
+    have lo1 : u' - 1 ≤ 1 := by
+      rw [el, div_le_one (by linarith)]
       linarith
-    have u2 : 1 - l' ≤ 1 := by linarith
-    have A1 := mul_le_mul_of_nonneg_left (show (P : ℝ) / (1 - w) - x ≤ sum₂ s' P by linarith) l0
-    have B1 := mul_le_mul_of_nonneg_left (show sum₁ s' Q ≤ Q / z + x by linarith) u0
-    have e1 : 1 - z₂ = w₁ := by rw [hz₂, hw₁]; ring
-    have e2 : w₂ = 1 - z₁ := by rw [hz₁, hw₂]; ring
-    have mean1 : 4 * (e - ε) * P ≤ (u' - 1) * (P / (1 - w)) := by
-      have q : (u' - 1) * (P / (1 - w)) = (e - ε) / (w₁ * z) * P := by
-        have w1 : w₁ ≠ 0 := by linarith
-        have z1 : z ≠ 0 := by linarith
-        rw [hu', oneu, e1]
-        field_simp
-        rw [hz, hw₁]
-        ring
-      rw [q]
-      refine mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg P)
-      rw [le_div_iff₀ (mul_pos (by linarith) (by linarith))]
-      have : w₁ * z ≤ 1 / 4 := by
-        have a1 : w₁ ≤ 1 / 2 := by linarith
-        have a2 : z ≤ 1 / 2 := by linarith
-        have := mul_le_mul a1 a2 (by linarith) (by norm_num)
-        linarith
-      have := mul_le_mul_of_nonneg_left this (by linarith : (0 : ℝ) ≤ 4 * (e - ε))
-      linarith
-    have mean2 : (1 - l') * (Q / z) ≤ 4 * (e + ε) * Q := by
-      have q : (1 - l') * (Q / z) = (e + ε) / ((1 - z₁) * z) * Q := by
-        have w1 : 1 - z₁ ≠ 0 := by linarith
-        have z1 : z ≠ 0 := by linarith
-        rw [hl', e2]
-        field_simp
-        rw [hz, hz₁]
-        ring
-      rw [q]
-      refine mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg Q)
-      rw [div_le_iff₀ (mul_pos (by linarith) (by linarith))]
-      have : 1 / 4 ≤ (1 - z₁) * z := by
-        rw [hz₁, hz]
-        nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ e - ε / 2) (by linarith : (0 : ℝ) ≤ 1 - ε)]
-      have := mul_le_mul_of_nonneg_left this (by linarith : (0 : ℝ) ≤ 4 * (e + ε))
-      linarith
-    have x1 := mul_le_mul_of_nonneg_right l2 hx
-    have x2 := mul_le_mul_of_nonneg_right u2 hx
-    rw [mul_sub] at A1
-    rw [mul_add] at B1
-    have hh : (u' - 1) * sum₂ s' P - (1 - l') * sum₁ s' Q < y := h
-    rw [hy] at hh
+    have hi1 : 1 - l' ≤ 1 := by linarith
+    have m1 := sq (1 - w₀) (1 - w) (1 - z₂) (by linarith) (by linarith) (by linarith)
+      (by
+        rw [pow_two]
+        exact mul_le_mul (by linarith) (by linarith) (by linarith) v1.le)
+      (e - ε) (by linarith) P
+    have m2 := sq' w₀ z w₂ hw1 (by linarith) (by linarith)
+      (by
+        have e2 : w₂ = w₀ + e + ε / 2 := hw₂
+        rw [hz, e2]
+        have a1 := mul_le_mul_of_nonneg_left (show ε ≤ w₀ by linarith) e0
+        have a2 := mul_le_mul_of_nonneg_right (show ε ≤ e from he) v0.le
+        have a3 := mul_le_mul_of_nonneg_left (show ε ≤ e from he) ε0.le
+        nlinarith)
+      (e + ε) (by linarith) Q₂
+    rw [← el] at m1
+    rw [← eu] at m2
+    have s1 := six (1 - w₀) (by linarith) P
+    have s2 := six w₀ hw1 Q₂
+    refine gains (u' - 1) (1 - l') y' (-2 * x) (sum₂ s' P) (sum₁ s' Q₂) (P / (1 - w)) (Q₂ / z)
+      (by linarith) lo1 (by linarith) hi1 (by linarith) (by linarith) h ?_ (by linarith)
+    rw [hy']
     linarith
   have s6 : (0 : ℝ) ≤ 6 * W := by positivity
   have total : Real.exp (-s) + 2 * Real.exp (22 - s) + 18 * W

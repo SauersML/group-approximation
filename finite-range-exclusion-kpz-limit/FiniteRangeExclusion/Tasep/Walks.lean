@@ -322,36 +322,154 @@ theorem heightAt_left (a : ℤ) (η : Config) (v : ℤ) (k : ℕ) :
     push_cast at ih ⊢
     linarith
 
-/-- Almost surely there are `k` particles in a bounded stretch below `0`. -/
-theorem ae_exists_parts (hm : |meanStep ν| ≤ 1 / 2) {k : ℕ} (hk : 0 < k) :
-    ∀ᵐ η ∂(productLaw ν), ∃ y < (0 : ℤ), parts η y 0 = k := by
-  have main : ∀ᵐ η ∂(productLaw ν), ∃ N : ℕ, k ≤ parts η (-N) 0 := by
+/-- The largest deviation of the walk within distance `R` of the origin. -/
+noncomputable def walkSup (R : ℕ) (η : Config) : ℝ :=
+  (range (R + 1)).sup' nonempty_range_add_one
+    fun j => max |dev ν η 0 j| |devBack ν η 0 j|
+
+theorem le_walkSup {R j : ℕ} (h : j ≤ R) (η : Config) :
+    |dev ν η 0 j| ≤ walkSup ν R η ∧ |devBack ν η 0 j| ≤ walkSup ν R η := by
+  have m : j ∈ range (R + 1) := mem_range.2 (Nat.lt_succ_of_le h)
+  have := le_sup' (fun j => max |dev ν η 0 j| |devBack ν η 0 j|) m
+  exact ⟨(le_max_left _ _).trans this, (le_max_right _ _).trans this⟩
+
+theorem walkSup_nonneg (R : ℕ) (η : Config) : 0 ≤ walkSup ν R η :=
+  (abs_nonneg _).trans (le_walkSup ν (Nat.zero_le R) η).1
+
+theorem walkSup_le (R : ℕ) (η : Config) : walkSup ν R η ≤ 2 * R := by
+  have step : ∀ y : ℤ, |(stepOf (η y) : ℝ) - meanStep ν| ≤ 2 := by
+    intro y
+    have a := abs_le.1 (abs_meanStep_le ν)
+    have b : |(stepOf (η y) : ℝ)| ≤ 1 := by
+      unfold stepOf
+      split_ifs <;> norm_num
+    have b' := abs_le.1 b
+    exact abs_le.2 ⟨by linarith, by linarith⟩
+  have sum : ∀ (f : ℕ → ℤ) (j : ℕ), j ≤ R →
+      |∑ t ∈ range j, ((stepOf (η (f t)) : ℝ) - meanStep ν)| ≤ 2 * R := by
+    intro f j hj
+    refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun t _ => step (f t)).trans ?_)
+    rw [sum_const, card_range, nsmul_eq_mul, mul_comm]
+    exact mul_le_mul_of_nonneg_left (by exact_mod_cast hj) (by norm_num)
+  refine sup'_le _ _ fun j hj => ?_
+  have h : j ≤ R := Nat.le_of_lt_succ (mem_range.1 hj)
+  exact max_le (sum (fun t => 0 + (t : ℤ)) j h) (sum (fun t => 0 - 1 - (t : ℤ)) j h)
+
+theorem measurable_walkSup (R : ℕ) : Measurable (walkSup ν R) := by
+  have one : ∀ y : ℤ, Measurable fun η : Config => (stepOf (η y) : ℝ) - meanStep ν := by
+    intro y
+    have : Measurable fun b : Bool => (stepOf b : ℝ) - meanStep ν := measurable_of_finite _
+    exact this.comp (measurable_pi_apply y)
+  have e : walkSup ν R = (range (R + 1)).sup' nonempty_range_add_one
+      (fun j η => max |dev ν η 0 j| |devBack ν η 0 j|) := by
+    funext η
+    rw [sup'_apply]
+    rfl
+  rw [e]
+  refine measurable_sup' _ fun j _ => ?_
+  refine Measurable.max ?_ ?_
+  · exact (Finset.measurable_sum _ fun t _ => one _).abs
+  · exact (Finset.measurable_sum _ fun t _ => one _).abs
+
+theorem walkSup_tail (R : ℕ) {θ y : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1 / 2) :
+    (productLaw ν).real {η | y ≤ walkSup ν R η} ≤ 4 * Real.exp (-θ * y + R * θ ^ 2) := by
+  have sub : {η | y ≤ walkSup ν R η}
+      ⊆ {η | ∃ k ≤ R, y ≤ |dev ν η 0 k|} ∪ {η | ∃ k ≤ R, y ≤ |devBack ν η 0 k|} := by
+    intro η h
+    obtain ⟨j, hj, c⟩ := (le_sup'_iff _).1 h
+    have h' : j ≤ R := Nat.le_of_lt_succ (mem_range.1 hj)
+    rcases le_max_iff.1 c with c | c
+    · exact Or.inl ⟨j, h', c⟩
+    · exact Or.inr ⟨j, h', c⟩
+  have b := (measure_mono (μ := productLaw ν) sub).trans ((measure_union_le _ _).trans
+    (add_le_add (walk_right ν 0 R (y := y) hθ hθ1) (walk_left ν 0 R (y := y) hθ hθ1)))
+  rw [← ENNReal.ofReal_add (by positivity) (by positivity)] at b
+  refine ENNReal.toReal_le_of_le_ofReal (by positivity) (b.trans_eq ?_)
+  congr 1
+  ring
+
+theorem integrable_walkSup (R : ℕ) : Integrable (walkSup ν R) (productLaw ν) :=
+  Integrable.of_bound (measurable_walkSup ν R).aestronglyMeasurable (2 * R)
+    (ae_of_all _ fun η => by
+      rw [Real.norm_of_nonneg (walkSup_nonneg ν R η)]
+      exact walkSup_le ν R η)
+
+theorem integral_walkSup_le (R : ℕ) :
+    ∫ η, walkSup ν R η ∂(productLaw ν) ≤ 12 * (Real.sqrt R + 1) := by
+  set r : ℝ := Real.sqrt R with hr
+  have r0 : 0 ≤ r := Real.sqrt_nonneg _
+  set θ : ℝ := 1 / (2 * (r + 1)) with hθ
+  have θ0 : 0 < θ := by positivity
+  have θ1 : θ ≤ 1 / 2 := by
+    rw [hθ, div_le_div_iff₀ (by positivity) (by norm_num)]
+    linarith
+  have sq : (R : ℝ) * θ ^ 2 ≤ 1 / 4 := by
+    have e : (R : ℝ) = r ^ 2 := by
+      rw [hr, Real.sq_sqrt (Nat.cast_nonneg R)]
+    have a : r ^ 2 ≤ (r + 1) ^ 2 := pow_le_pow_left₀ r0 (by linarith) 2
+    have b := mul_le_mul_of_nonneg_right a (sq_nonneg θ)
+    have c : (r + 1) ^ 2 * θ ^ 2 = 1 / 4 := by
+      rw [hθ]
+      field_simp
+      ring
+    rw [e]
+    linarith
+  have tail : ∀ y : ℝ, (productLaw ν).real {η | y ≤ walkSup ν R η}
+      ≤ 6 * Real.exp (-θ * y) := by
+    intro y
+    refine (walkSup_tail ν R θ0.le θ1).trans ?_
+    rw [Real.exp_add]
+    have a : Real.exp ((R : ℝ) * θ ^ 2) ≤ 3 / 2 := by
+      refine (Real.exp_le_exp.2 sq).trans ?_
+      have := Real.abs_exp_sub_one_sub_id_le (x := 1 / 4) (by norm_num)
+      have := (abs_le.1 this).2
+      norm_num at this ⊢
+      linarith
+    have := mul_le_mul_of_nonneg_left a (Real.exp_pos (-θ * y)).le
+    linarith
+  have neg : -θ < 0 := by linarith
+  have int : IntegrableOn (fun y => 6 * Real.exp (-θ * y)) (Set.Ioi 0) :=
+    (integrableOn_exp_mul_Ioi neg 0).const_mul 6
+  rw [(integrable_walkSup ν R).integral_eq_integral_meas_le
+    (ae_of_all _ fun η => walkSup_nonneg ν R η)]
+  refine (integral_mono_of_nonneg (ae_of_all _ fun y => measureReal_nonneg) int
+    (ae_of_all _ tail)).trans ?_
+  rw [integral_const_mul, integral_exp_mul_Ioi neg 0, mul_zero, Real.exp_zero]
+  have e : 6 * (-1 / -θ) = 12 * (r + 1) := by
+    rw [neg_div_neg_eq, hθ]
+    field_simp
+    ring
+  exact e.le
+
+/-- Almost surely there are `k` particles in a bounded stretch below `v`. -/
+theorem ae_exists_parts (hm : |meanStep ν| ≤ 1 / 2) (v : ℤ) {k : ℕ} (hk : 0 < k) :
+    ∀ᵐ η ∂(productLaw ν), ∃ y < v, parts η y v = k := by
+  have main : ∀ᵐ η ∂(productLaw ν), ∃ N : ℕ, k ≤ parts η (v - N) v := by
     rw [ae_iff]
-    have bound : ∀ N : ℕ, (productLaw ν) {η | ¬ ∃ N : ℕ, k ≤ parts η (-N) 0}
+    have bound : ∀ N : ℕ, (productLaw ν) {η | ¬ ∃ N : ℕ, k ≤ parts η (v - N) v}
         ≤ ENNReal.ofReal (2 * Real.exp (k / 2) * Real.exp (-(1 / 16)) ^ N) := by
       intro N
-      have sub : {η : Config | ¬ ∃ N : ℕ, k ≤ parts η (-N) 0}
-          ⊆ {η | ∃ j ≤ N, (N : ℝ) / 2 - 2 * k ≤ |devBack ν η 0 j|} := by
+      have sub : {η : Config | ¬ ∃ N : ℕ, k ≤ parts η (v - N) v}
+          ⊆ {η | ∃ j ≤ N, (N : ℝ) / 2 - 2 * k ≤ |devBack ν η v j|} := by
         intro η h
         refine ⟨N, le_rfl, ?_⟩
-        have p : parts η (-N) 0 < k := not_le.1 fun c => h ⟨N, c⟩
-        have le : -(N : ℤ) ≤ 0 := by omega
+        have p : parts η (v - N) v < k := not_le.1 fun c => h ⟨N, c⟩
+        have le : v - (N : ℤ) ≤ v := by omega
         have d := heightAt_sub 0 (η, 0) le
         have tot := parts_add_holes η le
-        have l := heightAt_left ν 0 η 0 N
-        rw [zero_sub] at l
-        have dz : (heightAt 0 (η, 0) 0 : ℝ) - heightAt 0 (η, 0) (-N)
-            = N - 2 * parts η (-N) 0 := by
-          have : heightAt 0 (η, 0) 0 - heightAt 0 (η, 0) (-N)
-              = (N : ℤ) - 2 * parts η (-N) 0 := by
-            change _ = (holes η (-N) 0 : ℤ) - parts η (-N) 0 at d
+        have l := heightAt_left ν 0 η v N
+        have dz : (heightAt 0 (η, 0) v : ℝ) - heightAt 0 (η, 0) (v - N)
+            = N - 2 * parts η (v - N) v := by
+          have : heightAt 0 (η, 0) v - heightAt 0 (η, 0) (v - N)
+              = (N : ℤ) - 2 * parts η (v - N) v := by
+            change _ = (holes η (v - N) v : ℤ) - parts η (v - N) v at d
             omega
           exact_mod_cast this
-        have pr : (parts η (-N) 0 : ℝ) ≤ k := by exact_mod_cast p.le
+        have pr : (parts η (v - N) v : ℝ) ≤ k := by exact_mod_cast p.le
         have mm := mul_le_mul_of_nonneg_left (abs_le.1 hm).2 (Nat.cast_nonneg (α := ℝ) N)
         refine le_trans ?_ (le_abs_self _)
         linarith
-      refine (measure_mono sub).trans ((walk_left ν 0 N (θ := 1 / 4) (by norm_num)
+      refine (measure_mono sub).trans ((walk_left ν v N (θ := 1 / 4) (by norm_num)
         (by norm_num)).trans_eq ?_)
       rw [← Real.exp_nat_mul, mul_assoc, ← Real.exp_add]
       congr 3
@@ -367,8 +485,8 @@ theorem ae_exists_parts (hm : |meanStep ν| ≤ 1 / 2) {k : ℕ} (hk : 0 < k) :
     exact le_antisymm (ge_of_tendsto' lim bound) zero_le
   filter_upwards [main] with η h
   obtain ⟨N, hN⟩ := h
-  obtain ⟨y, hy, hb⟩ := Int.exists_greatest_of_bdd (P := fun y => y < 0 ∧ k ≤ parts η y 0)
-    ⟨0, fun z hz => hz.1.le⟩ ⟨-N, by
+  obtain ⟨y, hy, hb⟩ := Int.exists_greatest_of_bdd (P := fun y => y < v ∧ k ≤ parts η y v)
+    ⟨v, fun z hz => hz.1.le⟩ ⟨v - N, by
       refine ⟨?_, hN⟩
       rcases Nat.eq_zero_or_pos N with c | c
       · subst c
@@ -376,15 +494,15 @@ theorem ae_exists_parts (hm : |meanStep ν| ≤ 1 / 2) {k : ℕ} (hk : 0 < k) :
         omega
       · omega, hN⟩
   refine ⟨y, hy.1, le_antisymm ?_ hy.2⟩
-  have step : parts η y 0 = parts η y (y + 1) + parts η (y + 1) 0 :=
+  have step : parts η y v = parts η y (y + 1) + parts η (y + 1) v :=
     parts_split η (by omega) (by omega)
   have one : parts η y (y + 1) ≤ 1 := by
     have := parts_le η (show y ≤ y + 1 by omega)
     omega
-  have next : parts η (y + 1) 0 < k := by
+  have next : parts η (y + 1) v < k := by
     by_contra c
     rw [not_lt] at c
-    rcases eq_or_lt_of_le (show y + 1 ≤ 0 by omega) with h | h
+    rcases eq_or_lt_of_le (show y + 1 ≤ v by omega) with h | h
     · rw [h] at c
       simp [parts] at c
       omega
