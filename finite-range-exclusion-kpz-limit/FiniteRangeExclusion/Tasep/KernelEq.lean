@@ -39,8 +39,6 @@ theorem Am_eq (k : Fin (n + 1)) (q : Pts a (n + 1)) :
       = if (k : ℕ) ≤ q.1 then qb ((q.1 : ℕ) - k) (q.2 : ℕ) else 0 := by
   rw [Am, Matrix.of_apply]
   refine if_congr Iff.rfl ?_ rfl
-  have h := congrFun (sumFrom_iterate_delta q.2 ((q.1 : ℕ) - k) 0) 0
-  clear h
   have e := sumFrom_iterate_delta q.2 ((q.1 : ℕ) - k) 0
   rw [if_pos (Nat.zero_le _), Nat.cast_zero, sub_zero, Function.iterate_succ',
     Function.comp_apply] at e
@@ -64,6 +62,7 @@ theorem Bm_eq (p : Pts a (n + 1)) (l : Fin (n + 1)) :
       = F ((l : ℤ) - (p.1 : ℕ)) t (y (Fin.last n) + (p.2 : ℕ) - y l) := by
   have hp : (p.1 : ℕ) ≤ n := Nat.lt_succ_iff.1 p.1.isLt
   rw [Bm, Matrix.of_apply, sumFrom_ftas]
+  change F _ t _ = _
   congr 1
   · omega
   · ring
@@ -202,7 +201,9 @@ theorem sum_inv_Am (hy : StrictAnti y) (l : Fin (n + 1)) (q : Pts a (n + 1)) :
     exact fun k hk => key k k rfl hk
   rw [hexp]
   refine sum_congr rfl fun k _ => ?_
-  rw [Am_eq, ← hm']
+  rw [Am_eq]
+  change _ = c k * (if (k : ℕ) ≤ m' then qb (m' - k) (q.2 : ℕ) else 0)
+  change M⁻¹ l k * (if (k : ℕ) ≤ m' then qb (m' - k) (q.2 : ℕ) else 0) = _
   split_ifs with hk
   · rw [sub_eq_zero.1 (hd k hk)]
   · rw [mul_zero, mul_zero]
@@ -239,7 +240,7 @@ theorem Kfin_eq (hy : StrictAnti y) (p q : Pts a (n + 1)) :
     ext l
     simp only [mem_filter, mem_range]
     omega
-  rw [Kfin, Matrix.sub_apply, h1, sum_F_Phi, sum_Hpair_Phi, Lm_eq, add_sub_assoc, ← hm, ← hm']
+  rw [Kfin, Matrix.sub_apply, h1, sum_F_Phi, sum_Hpair_Phi, Lm_eq, add_sub_assoc]
   congr 1
   have e : v' - v = ((q.2 : ℕ) : ℤ) - ((p.2 : ℕ) : ℤ) := by
     rw [hv, hv']

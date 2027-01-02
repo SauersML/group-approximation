@@ -267,7 +267,9 @@ theorem qb_eq_avg (k : ℕ) (x : ℤ) :
       have him : nabla (fun x => (I' (k + 1) x).im) = 0 := by
         funext u
         have := congrArg Complex.im (hd u)
-        simpa only [Complex.sub_im, Complex.ofReal_im, sub_self] using this
+        simp only [Complex.sub_im, Complex.ofReal_im, sub_self] at this
+        simp only [nabla_apply, Pi.zero_apply]
+        exact this
       have e1 := h hre (-1) x
       have e2 := h' him (-1) x
       simp only [hbd, qb_neg_one, Complex.zero_re, Complex.zero_im, sub_zero] at e1 e2
