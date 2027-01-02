@@ -277,7 +277,7 @@ theorem isCompact_KS (hc : IsCompact (poly (D.P1 ε R ν))) (S : Finset X) :
   rw [e]
   exact isClosed_iInter fun q => isClosed_le continuous_const (D.continuous_gfun q)
 
-theorem KS_inter [DecidableEq X] (S T : Finset X) :
+theorem KS_inter (S T : Finset X) :
     D.KS ε R ν t S ∩ D.KS ε R ν t T = D.KS ε R ν t (S ∪ T) := by
   ext x
   simp only [mem_inter_iff, D.mem_KS, Finset.mem_union]
@@ -287,25 +287,27 @@ theorem KS_inter [DecidableEq X] (S T : Finset X) :
   · rintro ⟨⟨h1, h2⟩, h3⟩
     exact ⟨⟨⟨h1, fun v hv => h2 v (Or.inl hv)⟩, h3⟩, ⟨⟨h1, fun v hv => h2 v (Or.inr hv)⟩, h3⟩⟩
 
+theorem flag' (S : Finset X) (h : ∀ v ∈ S, ∀ u ∈ S, D.Simp {v, u}) : D.Simp S :=
+  D.flag S fun v hv u hu => by
+    intro _
+    convert h v hv u hu
+
 /-- Two simplices whose planes meet in the polytope span a simplex. -/
 theorem simp_union (hε : 0 < ε) (hν : 0 ≤ ν) {S T : Finset X} (hS : D.Simp S) (hT : D.Simp T)
     {x : E} (hx : x ∈ D.KS ε R ν t (S ∪ T)) : D.Simp (S ∪ T) := by
   obtain ⟨⟨hP, h0⟩, -⟩ := D.mem_KS.1 hx
-  refine D.flag _ fun v hv u hu => ?_
-  intro inst
-  have goal : D.Simp {v, u} := by
-    by_cases hvu : v = u
-    · subst hvu
-      rcases Finset.mem_union.1 hv with h | h
-      · exact D.mono _ S (by simpa using h) hS
-      · exact D.mono _ T (by simpa using h) hT
-    · by_contra h
-      refine D.not_both_nonneg hε hν hP hvu h ⟨?_, ?_⟩
-      · rw [h0 v hv]
-        exact le_rfl
-      · rw [h0 u hu]
-        exact le_rfl
-  convert goal
+  refine D.flag' _ fun v hv u hu => ?_
+  by_cases hvu : v = u
+  · subst hvu
+    rcases Finset.mem_union.1 hv with h | h
+    · exact D.mono _ S (by simpa using h) hS
+    · exact D.mono _ T (by simpa using h) hT
+  · by_contra h
+    refine D.not_both_nonneg hε hν hP hvu h ⟨?_, ?_⟩
+    · rw [h0 v hv]
+      exact le_rfl
+    · rw [h0 u hu]
+      exact le_rfl
 
 /-- The compatible families on a set of simplices, with the radius `r`. -/
 structure Good (ε R ν t : ℝ) (𝒯 : Finset (Finset X))

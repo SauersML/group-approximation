@@ -309,19 +309,16 @@ theorem exists_tubeSystem (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D
     obtain ⟨y, hy⟩ := hK
     have hS : D.Simp S := by
       obtain ⟨⟨hP, h0⟩, -⟩ := D.mem_KS.1 hy
-      refine D.flag _ fun v hv u hu => ?_
-      intro inst
-      have goal : D.Simp {v, u} := by
-        by_cases hvu : v = u
-        · subst hvu
-          simpa using hvert v
-        · by_contra h
-          refine D.not_both_nonneg hε hν.le hP hvu h ⟨?_, ?_⟩
-          · rw [h0 v hv]
-            exact le_rfl
-          · rw [h0 u hu]
-            exact le_rfl
-      convert goal
+      refine D.flag' _ fun v hv u hu => ?_
+      by_cases hvu : v = u
+      · subst hvu
+        simpa using hvert v
+      · by_contra h
+        refine D.not_both_nonneg hε hν.le hP hvu h ⟨?_, ?_⟩
+        · rw [h0 v hv]
+          exact le_rfl
+        · rw [h0 u hu]
+          exact le_rfl
     obtain ⟨hpW, he, heA, hx⟩ := L5 S hS p (thickening_subset_cthickening _ _ hth)
     have heK : π S p ∈ D.KS ε R ν t S := by
       have h2 := (memP S hS _ he _ (hA.trans hρ0')).1 (by rwa [hx])
