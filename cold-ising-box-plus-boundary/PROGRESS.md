@@ -455,3 +455,9 @@ plaquette and cell sums to letters (`CellLetters`: `sum_cells_le_cellSum`, `cell
 
 Green: 22886f50ff (run 53260825130), everything above, including `LogCells`, `CellLetters`,
 `Redraw`.  `CellLetters.sum_plaq_le_sum_cells` turns plaquette terms into cell terms.
+
+Fixed two hypotheses which were asked for all sets `R` and so could not be met:
+`exists_words_ge.eb` (now only for decorations of cuts of `D ⊆ S`) and the box, plaquette and
+distance hypotheses of `exists_log_mass_cells` (now only for `R ∈ 𝒦`).  Watch for this in the
+assembly: `Envs Q₀ … b R` can only hold for `R` near the block, and the step has infinitely many
+bad plaquettes.
