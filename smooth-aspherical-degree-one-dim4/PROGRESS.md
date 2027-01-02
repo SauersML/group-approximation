@@ -34,10 +34,20 @@ CI: the step "Show the errors of all files at once" lists the errors of every fi
 * `Geometry/Tubes.lean`: for each simplex, the directions of its tube, killed by `dg` near the mirrors.
 * `Geometry/TubeMap.lean`: the tube `e + sigma(e) z` is a diffeomorphism near a compact piece of the plane.
 
-Next: compatibility (2) of `lem:tubes` by induction down on the size of the simplex, feeding
-`exists_smooth_rightInverse` with the prescriptions `sigma_T (pi_T x)` on the tubes of larger simplices
-(`exists_tube` gives `pi_T`); then (4) by compactness, the circle actions, `Theta`.  Also open: `lem:compl`,
-`lem:Y`, `lem:torus`, `lem:h`, the flow, `lem:graph`, `lem:incl`, `lem:U`, `lem:V`, the exchange and Davis.
+* `Geometry/Compat.lean`: compatible tubes of all simplices (`lem:tubes` (1), (2), `dg ∘ σ = 0`), by induction
+  down on the simplex; projections of tubes; the mirrors may be moved out by a small `δ` (`exists_tubes`).
+* `Geometry/TubeSystem.lean`: `TubeSystem` with all properties (1)-(4) (`exists_tubeSystem`).
+* `Geometry/Circles.lean`: `split`, `far` (equation (far)), the circle actions `rot`.
+* `Geometry/Level.lean`: `τ`, `Θ`, the flow. `Geometry/Regular.lean`: `Θ` is a regular level set transverse
+  to the mirrors. `Geometry/Flow.lean`: the flow is a flow, smooth, keeps `Θ`, mirrors, small `g`.
+* `Geometry/Dir.lean`, `Geometry/Height.lean`: `lem:h` (the map `h`, smooth, `h (flow s p) = h p + s`).
+
+Green CI has to be checked for the newest of these files.
+
+Next: `W = h⁻¹(0) ⊂ Θ` as a regular level set (`Regular.lean` + the flow), `β = flow 1`, `lem:graph`
+(uses `Lsharp.lean`, `Bump.existsUnique_level`). Also open: `lem:compl`, `lem:Y`, `lem:Theta`, `lem:torus`
+(the existing `Aspherical/Theta*.lean`, `TorusSpace.lean` do these for a fan model), the class `n` on `L`,
+`lem:incl`, `lem:U`, `lem:V`, the exchange and Davis.
 
 ## Open: `OpenDim4` (a `Witness 4`)
 DESIGN.md "from scratch" items 2-9, and:
