@@ -118,6 +118,15 @@ scattering), `Splice` (`integral_mul_scatterBM`: barrier split at time 0),
 (`tendsto_integral_twoSided`). Next: Fredholm domination of that kernel in
 (u,u'), matching it with `Challenge` `extKernel`, far-particle removal.
 
+Open step for `EveryStartN (single 1 1) 1` (T): the cut-off lemma. Done in the
+limit (`Full`) but not before the limit: data on both sides need either a
+uniform-in-shift bound on the prelimit kernel, or a tail bound showing that
+particles beyond distance L (KPZ scale) do not matter, uniformly in delta.
+Note: the naive discrete split at time 0 fails (the pairing with the level-N
+walk values is not summable). Envelope property (for any start, one step is
+`h'(x) = min(h(x-1), h(x+1)) + 1`, so runs commute with `min` of starts)
+reduces the cut-off to a one-point lower tail for explicit block data.
+
 ## Track D status (folder `Donsker/`, namespace `FiniteRangeExclusion.Donsker`)
 
 CI run 53232212501 (commit "fix equilibrium limit measurability"): no errors
