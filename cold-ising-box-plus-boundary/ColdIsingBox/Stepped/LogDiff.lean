@@ -89,15 +89,13 @@ theorem exists_log_mass_diff : ∃ β₀ : ℝ, ∀ β ≥ β₀,
   have h₃ : β₃ ≤ β := (le_max_right _ _).trans ((le_max_right _ _).trans hβ)
   obtain ⟨𝒦, h⟩ := sub β h₁ g Q H L M Rm Rm' _ _ _ _ env env' room room' hH hQ V hV e V' hV' e'
   refine ⟨𝒦, fun 𝒲 hW ↦ ?_⟩
-  have tall : Room H (max Rm Rm' + 1) := by
-    rcases max_choice Rm Rm' with m | m <;> rw [m] <;> assumption
-  have low' : Room H (max Rm Rm') := by
-    have := room.pos
-    have := room.room
-    have := room'.room
-    exact ⟨by omega, by omega⟩
-  have up := env.raise (le_max_left Rm Rm') low'
-  have up' := env'.raise (le_max_right Rm Rm') low'
+  obtain ⟨N, hN⟩ : ∃ N, N = max (max Rm Rm') 1 := ⟨_, rfl⟩
+  have := room.room
+  have := room'.room
+  have tall : Room H (N + 1) := ⟨by omega, by omega⟩
+  have low' : Room H N := ⟨by omega, by omega⟩
+  have up := env.raise (show Rm ≤ N by omega) low'
+  have up' := env'.raise (show Rm' ≤ N by omega) low'
   have one := h 𝒲 hW
   have two := abs_sum_sub_sub_le 𝒲 (midSets s A B rm N₀ a a' 𝒲) (filter_subset _ _)
     (Thetas g Q H L M β (rest a) (family a)) (Thetas g Q H L M β (rest a') (family a'))
