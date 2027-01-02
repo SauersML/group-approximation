@@ -8,6 +8,7 @@ public import Mathlib
 public import ColdIsingBox.Stepped.ThetaBox
 public import ColdIsingBox.Stepped.Mirror
 public import ColdIsingBox.Stepped.Sym
+public import ColdIsingBox.Stepped.FieldDeco
 
 /-!
 # The mirror half of `Θ♭` (P7 L10)
@@ -104,5 +105,35 @@ theorem thRaw_mir_eq_box (good : Good s σ a) {g : Cell 2 → ℤ}
   rw [← thRaw_shift (Q₀ := Q₀) (H := H) (L := L) (M := M) (β := β) (a := mir.map a) ne' w,
     move, main, base, walls, hc]
   exact thetas_flip R
+
+/-- **`Θ♭` against `Θ` in the box of the field, both halves.** -/
+theorem abs_thetas_sub_thMean_le {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ β ≥ β₀,
+    ∀ (Q₀ Q Q₁ Q₂ : Finset (Site 2)) (H L M Rm Rm' Rm'' r N₀ : ℕ) (s : ℤ) (σ : ℤ → ℤ)
+      (a : Cell 2 → Col) (g : Cell 2 → ℤ) (R : Finset (Cell 2)) (d : ℕ),
+      Good s σ a → Env g Q H L M Rm (rest a) (family a) → Room H (Rm + 1) →
+      Env g Q₁ H L M Rm' (rest a) (family a) → Room H (Rm' + 1) → Q ⊆ Q₁ →
+      Env g Q₂ H L M Rm'' (rest a) (family a) → Room H (Rm'' + 2) → Q ⊆ Q₂ →
+      Q₁.image (fun x ↦ x + -corner R) = Q₀ →
+      Q₂.image mirrorCell = Q₀.image (fun x ↦ x + corner (R.image mirrorCell)) →
+      Envs Q₀ H L M a R → R.Nonempty → Nat.sqrt N₀ + 1 ≤ r → 1 ≤ d →
+      (∀ y ∈ R, ∀ z ∉ Q, d ≤ Groups.gap y z) →
+      |Thetas g Q H L M β (rest a) (family a) R - thMean Q₀ H L M β a R| ≤
+        Real.exp (-(c / 8) * R.card) * relevance r N₀ (rest a) (family a) R *
+          Real.exp (-(β * d / 32)) := by
+  obtain ⟨β₀, h⟩ := abs_thetas_two_le hc
+  refine ⟨β₀, fun β hβ Q₀ Q Q₁ Q₂ H L M Rm Rm' Rm'' r N₀ s σ a g R d good env room env₁
+    room₁ sub₁ env₂ room₂ sub₂ hQ₁ hQ₂ ha ne hr hd far ↦ ?_⟩
+  have room₂' : Room H (Rm'' + 1) := ⟨by omega, by
+    have := room₂.room
+    omega⟩
+  have e₁ := thRaw_eq_box (β := β) good env₁ room₁ hQ₁ ha.1
+  have e₂ := thRaw_mir_eq_box (β := β) good env₂ room₂ ne hQ₂ ha.2
+  have b₁ := h β hβ g Q Q₁ H L M Rm Rm' _ _ env env₁ sub₁ room room₁ r N₀ hr R d hd far
+  have b₂ := h β hβ g Q Q₂ H L M Rm Rm'' _ _ env env₂ sub₂ room room₂' r N₀ hr R d hd far
+  rw [← e₁] at b₁
+  rw [← e₂] at b₂
+  unfold thMean
+  rw [abs_le] at b₁ b₂ ⊢
+  constructor <;> linarith [b₁.1, b₁.2, b₂.1, b₂.2]
 
 end ColdIsing.Stepped
