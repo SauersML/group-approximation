@@ -235,16 +235,21 @@ theorem check_sub : ∀ s ∈ squaresL₁, s ∈ squaresL := by
   rw [eq_of_cellEq h]
   exact ht
 
+-- the elaborator must never evaluate the lists
+seal SmoothAsphericalDimFour.Squares.squaresL SmoothAsphericalDimFour.Squares.squaresL₁
+
+theorem biUnion_centres_subset {S T : List (Thicken.Cell 4)} (h : ∀ s ∈ S, s ∈ T) :
+    S.toFinset.biUnion centres ⊆ T.toFinset.biUnion centres := by
+  refine Finset.biUnion_subset_biUnion_of_subset_left _ fun s hs => ?_
+  rw [List.mem_toFinset] at hs ⊢
+  exact h s hs
+
 /-- The centres of the squares of `L₁`. -/
 def centresL₁ : Finset (Fin 4 → ℤ) := squaresL₁.toFinset.biUnion centres
 
 theorem centresL₁_subset : centresL₁ ⊆ centresL := by
-  intro c hc
-  unfold centresL₁ at hc
-  unfold centresL
-  rw [Finset.mem_biUnion] at hc
-  obtain ⟨sq, hsq, h⟩ := hc
-  exact Finset.mem_biUnion.2 ⟨sq, List.mem_toFinset.2 (check_sub sq (List.mem_toFinset.1 hsq)), h⟩
+  unfold centresL₁ centresL
+  exact biUnion_centres_subset check_sub
 
 theorem code_add_unit (v : Fin 4 → ℤ) (i : Fin 4) (a : ℤ) :
     code (v + unit i a) = code v + a * wt i := by

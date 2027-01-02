@@ -117,7 +117,7 @@ theorem phiFun_mem (hε : 0 < ε) (hν : 0 ≤ ν) (hr : 0 < r) (hrε : r ≤ ε
       change (D.w y p).re + (D.w z p).re + (ε + 1) ≤ 1 at h3
       linarith
     rcases key y h.1 with hy | hy <;> rcases key z h.2 with hz | hz
-    · refine hS (D.mono _ _ ?_ (D.simp_supp T hrρ hp.1))
+    · refine hS (D.mono _ _ ?_ (T.simp_supp hrρ hp.1))
       intro a ha
       rcases Finset.mem_insert.1 ha with rfl | ha
       · exact hy
