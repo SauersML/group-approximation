@@ -68,7 +68,7 @@ theorem mul_H (hr : r ≤ T.ρ) {m : X → ℂ} {U : Finset X} (hU : D.Simp U) {
   change T.H S (T.H U e (z - ext S U (res hsub z))) y = _
   rw [H, h4, H, ← e1, H]
   change e + T.σ U e _ + T.σ U e _ = e + T.σ U e _
-  rw [add_assoc, ← map_add]
+  rw [add_assoc, ← map_add] <;> rfl
 
 /-- The multiplier that squeezes all tubes but the one of `u`. -/
 def squeeze (_T : D.TubeSystem ε R ν t δ) (r : ℝ) (u : X) (p : E) (v : X) : ℂ :=
