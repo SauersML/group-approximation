@@ -73,4 +73,44 @@ theorem sum_cells_le_cellSum {ι : Type*} [DecidableEq ι] (n : ℕ) (C : ℕ �
   exact sum_cells_le_cellTerm (C j) m dist (fun u _ ↦ m0 u) (d0 j)
     fun u hu ↦ near j (mem_range.1 hj) u hu
 
+/-- A distance which is short by a constant `K` is paid for by a larger mass. -/
+theorem cellTerm_shift_le {M d d' K : ℝ} (M1 : 1 ≤ M) (dpos : 0 ≤ d) (d0 : 0 ≤ d')
+    (K0 : 0 ≤ K) (low : d - K ≤ d') :
+    cellTerm M d' ≤ Real.exp (K / 4) * cellTerm ((1 + K / 4) ^ 2 * M) d := by
+  have M0 : 0 ≤ M := le_trans zero_le_one M1
+  have grow : M ≤ (1 + K / 4) ^ 2 * M :=
+    le_mul_of_one_le_left M0 (one_le_pow₀ (by linarith))
+  have one : (1 : ℝ) ≤ Real.exp (K / 4) := Real.one_le_exp (by linarith)
+  have nn : (0 : ℝ) ≤ (if d ^ 2 / 16 ≤ (1 + K / 4) ^ 2 * M then 1 else 0) := by
+    split_ifs <;> norm_num
+  have main : Real.exp (-d' / 4) + (if d' ^ 2 / 16 ≤ M then (1 : ℝ) else 0) ≤
+      Real.exp (K / 4) *
+        (Real.exp (-d / 4) + if d ^ 2 / 16 ≤ (1 + K / 4) ^ 2 * M then 1 else 0) := by
+    rw [mul_add, ← Real.exp_add]
+    refine add_le_add (Real.exp_le_exp.2 (by linarith)) ?_
+    by_cases h : d' ^ 2 / 16 ≤ M
+    · have root : 1 ≤ Real.sqrt M := Real.one_le_sqrt.2 M1
+      have sq : Real.sqrt M ^ 2 = M := Real.sq_sqrt M0
+      have d4 : d' ≤ 4 * Real.sqrt M := by
+        refine le_of_pow_le_pow_left₀ two_ne_zero (by positivity) ?_
+        rw [mul_pow, sq]
+        linarith
+      have dd : d ≤ (1 + K / 4) * (4 * Real.sqrt M) := by
+        have := mul_le_mul_of_nonneg_left root K0
+        nlinarith
+      have sq2 : d ^ 2 ≤ ((1 + K / 4) * (4 * Real.sqrt M)) ^ 2 := pow_le_pow_left₀ dpos dd 2
+      rw [mul_pow, mul_pow, sq] at sq2
+      rw [if_pos h, if_pos (by linarith), mul_one]
+      exact one
+    · rw [if_neg h]
+      exact mul_nonneg (Real.exp_pos _).le nn
+  unfold cellTerm
+  have e : Real.exp (K / 4) * ((1 + K / 4) ^ 2 * M *
+      (Real.exp (-d / 4) + if d ^ 2 / 16 ≤ (1 + K / 4) ^ 2 * M then 1 else 0)) =
+      (1 + K / 4) ^ 2 * M * (Real.exp (K / 4) *
+        (Real.exp (-d / 4) + if d ^ 2 / 16 ≤ (1 + K / 4) ^ 2 * M then 1 else 0)) := by ring
+  rw [e]
+  refine mul_le_mul grow main (add_nonneg (Real.exp_pos _).le ?_) (le_trans M0 grow)
+  split_ifs <;> norm_num
+
 end ColdIsing.Stepped
