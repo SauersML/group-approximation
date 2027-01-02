@@ -162,4 +162,53 @@ theorem sm_tail {B : Block r N₀ s} (h : B.Normal) {q : Piece 2} (hq : q ∈ ba
       rw [abs_le]
       omega
 
+/-- **The normal block between two clear times.** -/
+theorem exists_block_normal {j k y z : ℤ} {σ σ' : ℤ → ℤ} {a : Cell 2 → Col}
+    (hj : Front r N₀ s j y σ a) (hk : Front r N₀ s k z σ' a) (le : j ≤ k) (room : 7 ≤ r)
+    (load : 27 ≤ N₀) (big : 4 * Real.sqrt N₀ + 10 < r) :
+    ∃ B : Block r N₀ s, B.Normal ∧ (B.n : ℤ) = k - j ∧
+      attach j y (cutL s j y a) B = cutL s k z a ∧
+      (∀ t : ℤ, 0 ≤ t → t < B.n → texc s B.b t = texc s a (t + j)) ∧ B.v - B.u = z - y := by
+  obtain ⟨B, Bn, Bat, Bx, Bv⟩ := exists_block hj hk le room load big
+  obtain ⟨B', normal, n, u, v, same⟩ := exists_normal room load big B
+  obtain ⟨τ, f⟩ := front_cutL hj room load big
+  obtain ⟨e1, e2⟩ := place_spec f.at_time.1 B.at_start.1
+  have glued : attach j y (cutL s j y a) B' = attach j y (cutL s j y a) B := by
+    funext x
+    unfold attach glue
+    rw [u]
+    split_ifs with c
+    · rfl
+    rw [tr_apply, tr_apply]
+    have tx : tm s (x - place j y B.u) = tm s x - j := by
+      unfold tm
+      simp only [Pi.sub_apply]
+      omega
+    have sx : sm (x - place j y B.u) = sm x - (y - B.u) := by
+      unfold sm
+      simp only [Pi.sub_apply]
+      omega
+    rcases le_or_gt (tm s (x - place j y B.u)) B.n with low | high
+    · exact same _ (by omega) low
+    · rw [normal.right _ (by omega)]
+      have here := congrFun Bat x
+      unfold attach glue at here
+      rw [if_neg c, tr_apply] at here
+      have far : cutL s k z a x = line s k z x := by
+        unfold cutL glue
+        rw [if_neg (by omega)]
+      rw [here, far, v, n]
+      unfold line diag
+      refine congrArg flat ?_
+      unfold diagH lineP
+      refine if_congr ?_ rfl rfl
+      rw [tx, sx]
+      omega
+  refine ⟨B', normal, by rw [n]; exact Bn, glued.trans Bat, fun t t0 tn ↦ ?_, by omega⟩
+  have one := texc_attach room load f B' (t + j)
+  have two := texc_attach room load f B (t + j)
+  rw [if_neg (by omega), add_sub_cancel_right] at one two
+  rw [← one, glued, two]
+  exact Bx t t0 (by omega)
+
 end ColdIsing.Stepped

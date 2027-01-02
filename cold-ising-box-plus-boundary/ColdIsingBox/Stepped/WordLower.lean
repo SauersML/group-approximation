@@ -93,8 +93,8 @@ theorem exists_words_ge {X : ℕ} (hN : 108 ≤ N₀) (hc : 20 ≤ c) (wide : 2 
     (reach : D₀ + 8 * E + 4 ≤ ℓ) (len : 2 * (X + 1) ≤ ℓ) (seven : 7 ≤ ℓ)
     (cold : 48 * Real.exp (8 * D₀) * Real.exp (-(c / 4)) * (2 * rm + 5) ^ 2 + 1 ≤
       c / (8 * (2 * r + 1)))
-    (eb : ∀ D l, IsCut r N₀ s j k y z a D l → ∀ p ∈ l, p.1.n ≤ ℓ → ∀ R : Finset (Cell 2),
-      FootLinked R → R.card ≤ N₀ → Envs Q₀ H L M p.1.b R)
+    (eb : ∀ B : Block r N₀ s, B.Normal → B.n ≤ ℓ → ∀ R : Finset (Cell 2),
+      FootLinked R → R.card ≤ N₀ → Envs Q₀ H L M B.b R)
     (ea : ∀ R ∈ S, Envs Q₀ H L M a R) :
     ∃ G ⊆ S.powerset,
       ∃ word : Finset (Finset (Cell 2)) → List (Block r N₀ s × Finset (Finset (Cell 2))),
@@ -135,7 +135,7 @@ theorem exists_words_ge {X : ℕ} (hN : 108 ≤ N₀) (hc : 20 ≤ c) (wide : 2 
       (β := β) (c := c) room load big wide
       (fun B u h _ _ ↦ mem_large_block room load B h) hj c1
       (fun p hp R hR ↦ by
-        refine eb D _ c1 p hp (c2 p hp).1 R (c1.linked p hp R hR) ?_
+        refine eb p.1 (c1.normal p hp) (c2 p hp).1 R (c1.linked p hp R hR) ?_
         exact (c1.fine p hp R hR).2.1)
       (fun R hR ↦ by
         rw [straight]

@@ -7,6 +7,7 @@ module
 public import Mathlib
 public import ColdIsingBox.Stepped.ChainDeco
 public import ColdIsingBox.Stepped.Extract
+public import ColdIsingBox.Stepped.Normal
 public import ColdIsingBox.Stepped.Split
 public import ColdIsingBox.Stepped.ThetaBounds
 
@@ -67,6 +68,7 @@ structure IsCut (r N₀ : ℕ) (s j k y z : ℤ) (a : Cell 2 → Col) (D : Finse
   deco : wordSet j y l = D
   fine : ∀ p ∈ l, Fine p
   linked : ∀ p ∈ l, ∀ R ∈ p.2, FootLinked R
+  normal : ∀ p ∈ l, p.1.Normal
   nc : ∀ p ∈ l, 0 < p.1.n ∧ ∀ t : ℤ, 0 < t → t < p.1.n → ¬Clear r N₀ s p.1.b p.2 t
   short : ∀ ℓ : ℕ, (∀ t : ℤ, j ≤ t → t + ℓ ≤ k → ∃ u, t < u ∧ u < t + ℓ ∧ Clear r N₀ s a D u) →
     ∀ p ∈ l, p.1.n ≤ ℓ
@@ -94,7 +96,7 @@ theorem exists_cut (hk : Front r N₀ s k z σ' a) : ∀ (n : ℕ) (j y : ℤ) (
         obtain ⟨-, ⟨w, hw⟩, -, ins⟩ := hD R hR
         have := ins w hw
         omega
-      refine ⟨[], ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+      refine ⟨[], ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       rotate_right
       · exact fun _ _ p hp ↦ absurd hp List.not_mem_nil
       · simp [chainTime, jk]
@@ -126,7 +128,7 @@ theorem exists_cut (hk : Front r N₀ s k z σ' a) : ∀ (n : ℕ) (j y : ℤ) (
     have k'k : k' ≤ k := by omega
     obtain ⟨cl0, apart⟩ := clear_iff_apart.1 cl
     obtain ⟨z', f'⟩ := exists_front hk.toGood cl0 room
-    obtain ⟨B, Bn, Bat, -, Bv⟩ := exists_block hj f' jk'.le room load big
+    obtain ⟨B, Bnormal, Bn, Bat, -, Bv⟩ := exists_block_normal hj f' jk'.le room load big
     obtain ⟨τ, fj⟩ := front_cutL hj room load big
     have J := junction_attach room load fj B
     obtain ⟨e1, e2⟩ := place_spec fj.at_time.1 B.at_start.1
@@ -272,7 +274,7 @@ theorem exists_cut (hk : Front r N₀ s k z σ' a) : ∀ (n : ℕ) (j y : ℤ) (
         refine ⟨u, u1, u2, clear_iff_apart.2 ⟨(clear_iff_apart.1 cu).1, fun R hR ↦ ?_⟩⟩
         rw [h₂] at hR
         exact (clear_iff_apart.1 cu).2 R (mem_filter.1 hR).1
-    refine ⟨(B, E) :: l, ?_, ?_, ?_, ?_, ?_, ?_, short⟩
+    refine ⟨(B, E) :: l, ?_, ?_, ?_, ?_, ?_, ?_, ?_, short⟩
     · rw [List.map_cons, chainTime_cons, cut.time, Bn]
       ring
     · rw [List.map_cons]
@@ -295,6 +297,10 @@ theorem exists_cut (hk : Front r N₀ s k z σ' a) : ∀ (n : ℕ) (j y : ℤ) (
       rcases List.mem_cons.1 hp with rfl | hp
       · exact first.2
       · exact cut.linked p hp
+    · intro p hp
+      rcases List.mem_cons.1 hp with rfl | hp
+      · exact Bnormal
+      · exact cut.normal p hp
     · intro p hp
       rcases List.mem_cons.1 hp with rfl | hp
       · refine ⟨?_, noclear⟩
