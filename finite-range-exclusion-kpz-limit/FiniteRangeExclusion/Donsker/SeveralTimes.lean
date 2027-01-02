@@ -514,11 +514,15 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : EveryStartN p 1) (Ht : TightAt 
         exact (continuous_apply i).comp continuous_snd
       · simp only [hΨ, if_neg h]
         exact (continuous_apply i).comp continuous_fst
+    have c2 : Continuous fun z : (Fin 0 → ℝ) × ((Fin n → ℝ) × (Fin n → ℝ)) => Ψ z.2 :=
+      cΨ.comp continuous_snd
+    set Ψ2 : C((Fin 0 → ℝ) × ((Fin n → ℝ) × (Fin n → ℝ)), Fin n → ℝ) := ⟨_, c2⟩ with hΨ2
     set ν₀ : Measure ((Fin 0 → ℝ) × C(ℝ, ℝ)) :=
       (κ (t 0) (-h₀)).map (fun g => (Fin.elim0, g)) with hν₀
     have me : Measurable fun g : C(ℝ, ℝ) => ((Fin.elim0 : Fin 0 → ℝ), g) :=
       measurable_const.prodMk measurable_id
-    have : IsProbabilityMeasure ν₀ := Measure.isProbabilityMeasure_map me.aemeasurable
+    have : IsProbabilityMeasure ν₀ :=
+      (Measure.isProbabilityMeasure_map_iff me.aemeasurable).2 inferInstance
     have hlaw0 : ∀ G : (Fin 0 → ℝ) × C(ℝ, ℝ) →ᵇ ℝ,
         Tendsto (fun T => ∫ ω, G (Fin.elim0, -prof T (S T ω)) ∂(clockLaw ℤ)) atTop
           (𝓝 (∫ z, G z ∂ν₀)) := by
@@ -528,9 +532,9 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : EveryStartN p 1) (Ht : TightAt 
         continuous_const.prodMk continuous_id⟩)
     have conv := randomStart_compact IH (clockLaw ℤ) S mS even_S
       (fun _ _ => (Fin.elim0 : Fin 0 → ℝ)) (fun _ => measurable_const) ν₀ hlaw0 hlin
-      κ hκ n n u u0 um τ' X X (Fb.compContinuous ⟨fun z => Ψ z.2, cΨ.comp continuous_snd⟩)
+      κ hκ n n u u0 um τ' X X (Fb.compContinuous Ψ2)
     have lim : ∫ z, chainMean κ (m + 1) (increments u) z.2
-          (fun r => (Fb.compContinuous ⟨fun z => Ψ z.2, cΨ.comp continuous_snd⟩)
+          (fun r => (Fb.compContinuous Ψ2)
             (z.1, (fun i => r (τ' i) (X i), fun j => z.2 (X j)))) ∂ν₀ =
         ∫ r, Fl (π r) ∂(chainKernel κ (m + 2) (increments t) (-h₀)) := by
       have bπ : ∀ r, |Fl (π r)| ≤ ‖Fl 0‖ + C := fun r => by
@@ -570,10 +574,10 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : EveryStartN p 1) (Ht : TightAt 
           measurable_id _ mcons
       have sm' : AEStronglyMeasurable (fun z : (Fin 0 → ℝ) × C(ℝ, ℝ) =>
           chainMean κ (m + 1) (increments u) z.2
-            (fun r => (Fb.compContinuous ⟨fun z => Ψ z.2, cΨ.comp continuous_snd⟩)
+            (fun r => (Fb.compContinuous Ψ2)
               (z.1, (fun i => r (τ' i) (X i), fun j => z.2 (X j))))) ν₀ := by
         have e : (fun z : (Fin 0 → ℝ) × C(ℝ, ℝ) => chainMean κ (m + 1) (increments u) z.2
-            (fun r => (Fb.compContinuous ⟨fun z => Ψ z.2, cΨ.comp continuous_snd⟩)
+            (fun r => (Fb.compContinuous Ψ2)
               (z.1, (fun i => r (τ' i) (X i), fun j => z.2 (X j))))) =
             fun z => chainMean κ (m + 1) (increments u) z.2
               (fun r => Fl (Ψ (fun i => r (τ' i) (X i), fun j => z.2 (X j)))) := rfl
@@ -598,7 +602,7 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : EveryStartN p 1) (Ht : TightAt 
       · simp only [hΨ, hπ, if_neg h]
         rw [← succτ i h, Fin.cons_succ]
     rw [lim] at conv
-    have iZ : ∀ T, ∫ w, (Fb.compContinuous ⟨fun z => Ψ z.2, cΨ.comp continuous_snd⟩)
+    have iZ : ∀ T, ∫ w, (Fb.compContinuous Ψ2)
           ((Fin.elim0 : Fin 0 → ℝ), (fun i =>
           -scaledHeight (exclusion p) (drift p) T w.2 (S T w.1).1 (S T w.1).2 (u (τ' i)) (X i),
           fun j => -prof T (S T w.1) (X j))) ∂((clockLaw ℤ).prod (clockLaw ℤ)) =

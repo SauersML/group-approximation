@@ -69,11 +69,14 @@ theorem ae_marks_lt_one :
   have := isProbabilityMeasure_expMeasure one_pos
   have h : ∀ᵐ x ∂((expMeasure 1).prod (volume : Measure unitInterval)), (x.2 : ℝ) < 1 := by
     have v : ∀ᵐ u ∂(volume : Measure unitInterval), (u : ℝ) < 1 := by
-      have h1 : ∀ᵐ u ∂(volume : Measure unitInterval), (u : ℝ) ≠ 1 :=
-        unitInterval.measurePreserving_coe.quasiMeasurePreserving.ae
-          (ae_restrict_of_ae ((volume : Measure ℝ).ae_ne (1 : ℝ)))
-      filter_upwards [h1] with u hu
-      exact lt_of_le_of_ne (unitInterval.le_one u) hu
+      rw [ae_iff]
+      refine measure_mono_null (t := ((↑) : unitInterval → ℝ) ⁻¹' {1}) ?_ ?_
+      · intro u hu
+        exact le_antisymm (unitInterval.le_one u) (not_lt.1 hu)
+      · rw [unitInterval.measurePreserving_coe.measure_preimage
+          (measurableSet_singleton _).nullMeasurableSet]
+        exact nonpos_iff_eq_zero.1 ((Measure.restrict_apply_le _ _).trans
+          (by rw [Real.volume_singleton]))
     exact Measure.quasiMeasurePreserving_snd.ae v
   have mp : MeasurePreserving (fun ω : Marks ℤ => ω i) (clockLaw ℤ)
       ((expMeasure 1).prod (volume : Measure unitInterval)) :=

@@ -188,7 +188,7 @@ theorem tail_fair {ε : ℝ} (hε : 0 < ε) : ∃ N : ℝ, 0 ≤ N ∧ ∀ᶠ T 
     by_cases h : η ∈ bad
     swap
     · rw [indicator_of_notMem h]
-      exact zero_le _
+      exact zero_le
     rw [indicator_of_mem h]
     obtain ⟨q, hq⟩ := h
     have w : (0 : ℝ) < 1 + |(q : ℝ)| := by positivity
@@ -324,12 +324,12 @@ theorem tail_increments {m : ℕ} (u : Fin (m + 1) → ℝ) :
     Fin.tail (increments u) = increments (fun i : Fin m => u i.succ - u 0) := by
   funext i
   unfold Fin.tail increments
-  induction i using Fin.cases with
-  | zero =>
-    rw [← Fin.succ_castSucc, Fin.cons_succ]
-    simp
-  | succ j =>
-    rw [← Fin.succ_castSucc, Fin.cons_succ, ← Fin.succ_castSucc, Fin.cons_succ]
+  rcases i with ⟨i, hi⟩
+  rcases i with _ | i
+  · change u (Fin.succ ⟨0, hi⟩) - u 0 = u (Fin.succ ⟨0, hi⟩) - u 0 - 0
+    ring
+  · change u (Fin.succ ⟨i + 1, hi⟩) - u (Fin.succ ⟨i, Nat.lt_of_succ_lt hi⟩) =
+      u (Fin.succ ⟨i + 1, hi⟩) - u 0 - (u (Fin.succ ⟨i, Nat.lt_of_succ_lt hi⟩) - u 0)
     ring
 
 /-- Errors that vanish do not change the limit of a bounded Lipschitz function. -/
@@ -496,7 +496,8 @@ theorem tendsto_heights_of_oneTime (hd : 0 < drift p) (H : EveryStartN p 1)
         (continuous_eval_const (F := C(ℝ, ℝ)) (x : ℝ)).measurable.comp measurable_fst.snd))
     have mΦ : Measurable Φ := mΦ1.prodMk measurable_snd
     set ν' : Measure ((Fin d' → ℝ) × C(ℝ, ℝ)) := Q.map Φ with hν'
-    have : IsProbabilityMeasure ν' := Measure.isProbabilityMeasure_map mΦ.aemeasurable
+    have : IsProbabilityMeasure ν' :=
+      (Measure.isProbabilityMeasure_map_iff mΦ.aemeasurable).2 inferInstance
     have lawev : ∀ᶠ T in atTop, μ.map (fun α => (S T α).1) = fairLaw :=
       (eventually_ge_atTop 0).mono hfair
     have hlin := linear_bound_of_fair μ S mS hev lawev (origin_tight μ S mS V mV ν hlaw)
@@ -532,7 +533,7 @@ theorem tendsto_heights_of_oneTime (hd : 0 < drift p) (H : EveryStartN p 1)
           (T := fun T => T) tendsto_id (fun T w => (S' T w).2) (fun _ => 0) K hη hε
         refine ⟨δ, δ0, h.mono fun T hT => le_trans
           (measureReal_mono ?_ (measure_ne_top _ _)) hT⟩
-        rintro w ⟨-, x, hx, y, hy, hxy, hb⟩
+        rintro w ⟨_, x, hx, y, hy, hxy, hb⟩
         refine ⟨x, hx, y, hy, hxy, ?_⟩
         change η < |-(prof T (S' T w) x) - -(prof T (S' T w) y)| at hb
         rw [neg_sub_neg, abs_sub_comm] at hb
@@ -643,7 +644,9 @@ theorem tendsto_heights_of_oneTime (hd : 0 < drift p) (H : EveryStartN p 1)
         have m3 : (-prof T (S' T w)) (x : ℝ) =
             -scaledHeight (exclusion p) (drift p) T w.2 (S T w.1).1 (S T w.1).2 (u 0) x -
               err T := restart_eq T w x
-        rw [m2, Real.dist_eq, m3, sub_sub_cancel_left, abs_neg]
+        rw [Real.dist_eq]
+        change |(-prof T (S' T w)) (x : ℝ) - (M (obs w)).2 x| ≤ |err T|
+        rw [m2, m3, sub_sub_cancel_left, abs_neg]
       exact conv G'
     -- the induction
     have cG : Continuous fun a : (Fin d' → ℝ) × (Fin (n + 1) × s → ℝ) =>
@@ -1069,7 +1072,8 @@ theorem equilibriumLimit_of_oneTime (H : EveryStartN p 1) (hp : 0 < drift p) :
   set ν : Measure ((Fin 0 → ℝ) × C(ℝ, ℝ)) := β.map (fun g => (Fin.elim0, g)) with hν
   have me0 : Measurable fun g : C(ℝ, ℝ) => ((Fin.elim0 : Fin 0 → ℝ), g) :=
     measurable_const.prodMk measurable_id
-  have : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map me0.aemeasurable
+  have : IsProbabilityMeasure ν :=
+      (Measure.isProbabilityMeasure_map_iff me0.aemeasurable).2 inferInstance
   have start : ∀ G : (Fin 0 → ℝ) × C(ℝ, ℝ) →ᵇ ℝ,
       Tendsto (fun T => ∫ η, G (V T η, -prof T (S T η)) ∂fairLaw) atTop
         (𝓝 (∫ z, G z ∂ν)) := by
@@ -1090,7 +1094,7 @@ theorem equilibriumLimit_of_oneTime (H : EveryStartN p 1) (hp : 0 < drift p) :
         (fun _ _ => 0) (fun _ => 0) K hη hε
       refine ⟨δ, δ0, h.mono fun T hT => le_trans
         (measureReal_mono ?_ (measure_ne_top _ _)) hT⟩
-      rintro ω ⟨-, x, hx, y, hy, hxy, hb⟩
+      rintro ω ⟨_, x, hx, y, hy, hxy, hb⟩
       refine ⟨x, hx, y, hy, hxy, ?_⟩
       change η < |-(prof T (S T ω) x) - -(prof T (S T ω) y)| at hb
       rw [neg_sub_neg, abs_sub_comm] at hb
@@ -1108,7 +1112,7 @@ theorem equilibriumLimit_of_oneTime (H : EveryStartN p 1) (hp : 0 < drift p) :
         ((Fin.elim0 : Fin 0 → ℝ), fun x : s => -((1 + |(x : ℝ)|) * f x))
       rw [Real.norm_eq_abs] at h
       have := (abs_le.1 h).1
-      change 0 ≤ G' _ + C
+      change 0 ≤ G' ((Fin.elim0 : Fin 0 → ℝ), fun x : s => -((1 + |(x : ℝ)|) * f x)) + C
       linarith
     have cΦ : Continuous fun f => (G1 f + C).toNNReal :=
       continuous_real_toNNReal.comp (G1.continuous.add continuous_const)
