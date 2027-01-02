@@ -63,6 +63,7 @@ theorem sum_dist_le (g : ℕ → ℝ) (hg : ∀ l, 0 ≤ g l) (R i : ℕ) (hi : 
     rw [dist]
     omega
 
+set_option maxHeartbeats 2000000 in
 /-- The sum of the covariances at a regular scale. -/
 theorem variance_bound (q : Set.Icc (0 : ℝ) 1) (hq : 0 < (q : ℝ)) {s : ℝ} (hs : 0 < s) :
     ∃ ε > (0 : ℝ), ∃ L, ∀ m, Regular q ε L m →
@@ -76,7 +77,7 @@ theorem variance_bound (q : Set.Icc (0 : ℝ) 1) (hq : 0 < (q : ℝ)) {s : ℝ} 
   set p1 := arm_prob q 1 with hp1
   have p1pos : 0 < p1 := lt_of_lt_of_le (pow_pos hq 1) (pow_le_arm_prob q 1)
   -- the separation `b`, then the regularity `ε`, then the scale
-  obtain ⟨b, hb⟩ : ∃ b : ℕ, 30000 / (s ^ 2) < (2 : ℝ) ^ b :=
+  obtain ⟨b, hb⟩ : ∃ b : ℕ, 60000 / (s ^ 2) < (2 : ℝ) ^ b :=
     pow_unbounded_of_one_lt _ one_lt_two
   have cont : Filter.Tendsto (fun ε : ℝ => (2 : ℝ) ^ (ε * (2 * (2 * (b : ℝ) + 6))) - 1)
       (nhds 0) (nhds 0) := by
@@ -370,13 +371,13 @@ theorem variance_bound (q : Set.Icc (0 : ℝ) 1) (hq : 0 < (q : ℝ)) {s : ℝ} 
     have : r ≤ 300 * (R + 1) := by omega
     rw [hN]
     exact_mod_cast this
-  have B : (30000 : ℝ) ≤ s ^ 2 * 2 ^ b := by
+  have B : (60000 : ℝ) ≤ s ^ 2 * 2 ^ b := by
     have := (div_lt_iff₀ (pow_pos hs 2)).1 hb
     linarith
   -- `r * Q` is large
   have rQ : (30000 : ℝ) ≤ s ^ 2 * ((r : ℝ) * Q) := by
     have reg0 := (reg 0 (Nat.zero_le _)).1
-    rw [pow_zero, ← hp1, ← hr, ← hP] at reg0
+    rw [pow_zero, ← hp1] at reg0
     have e : |((0 : ℕ) : ℝ) - m| = m := by
       rw [Nat.cast_zero, zero_sub, abs_neg, abs_of_nonneg (Nat.cast_nonneg _)]
     rw [e] at reg0
@@ -406,23 +407,23 @@ theorem variance_bound (q : Set.Icc (0 : ℝ) 1) (hq : 0 < (q : ℝ)) {s : ℝ} 
       linarith
     have := mul_le_mul_of_nonneg_left (low.trans rPQ) (sq_nonneg s)
     rw [pow_succ] at this
-    nlinarith
+    linarith only [this, n0']
   have t1 : 16 * Q ≤ s ^ 2 / 3 * (N * Q ^ 2) := by
     have : s ^ 2 * ((r : ℝ) * Q) ≤ s ^ 2 * (300 * N * Q) :=
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right rN Qpos.le) (sq_nonneg s)
-    have : 48 ≤ s ^ 2 * (N * Q) := by nlinarith
+    have : 48 ≤ s ^ 2 * (N * Q) := by linarith only [rQ, this]
     have := mul_le_mul_of_nonneg_right this Qpos.le
-    nlinarith
+    linarith only [this]
   have t2 : 64 * Q ^ 2 * ((r : ℝ) / 2 ^ b) ≤ s ^ 2 / 3 * (N * Q ^ 2) := by
     have : 64 * ((r : ℝ) / 2 ^ b) ≤ s ^ 2 / 3 * N := by
       rw [← mul_div_assoc, div_le_iff₀ (by positivity)]
       have := mul_le_mul_of_nonneg_right B Npos.le
-      nlinarith
+      linarith only [this, rN, Npos]
     have := mul_le_mul_of_nonneg_right this (sq_nonneg Q)
-    nlinarith
+    linarith only [this]
   have t3 : N * (Q ^ 2 * κ) ≤ s ^ 2 / 3 * (N * Q ^ 2) := by
     have := mul_le_mul_of_nonneg_left κle (mul_nonneg Npos.le (sq_nonneg Q))
-    nlinarith
+    linarith only [this]
   have := mul_le_mul_of_nonneg_left (add_le_add (add_le_add t1 t2) t3) Npos.le
   refine this.trans_eq ?_
   ring
