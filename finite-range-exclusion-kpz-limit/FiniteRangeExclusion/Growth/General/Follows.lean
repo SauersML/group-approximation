@@ -53,11 +53,11 @@ theorem squeeze_of_balanced {m : ℕ} {V : Matrix (Steps m) (Steps m) ℝ} (hV :
 
 /-- **A window rule and growth with strong moves are comparable**, uniformly in the size of the
 ring. -/
-theorem comparable_rule {m : ℕ} (W : WindowRule m) :
+theorem comparable_rule {μ m : ℕ} (W : WindowRule μ m) :
     ∃ (N₀ : ℕ) (ε C C' k₁ : ℝ), 0 < ε ∧ 0 < C ∧ 0 < C' ∧ 0 < k₁ ∧
       ∀ (N : ℕ) [NeZero N], N₀ < N →
         Rings.IsAdjoint (fun _ ↦ 1) (strongRule N m) (strongBack N m) 0 ∧
-        Rings.IsAdjoint (fun _ ↦ 1) (windowRings N W.K) (windowRings N W.Kb) 0 ∧
+        Rings.IsAdjoint (fun _ ↦ 1) (windowRings N W.K) (windowRings N W.Kᵀ) 0 ∧
         (∀ G : RingHeight N → ℂ, (Summable fun h ↦ ‖G h‖ ^ 2) →
           ε * raiseEnergy N G ≤ 1 / 2 * ∑' e : RingHeight N × RingHeight N,
               (strongRule N m).kernel e.1 e.2 * ‖G e.2 - G e.1‖ ^ 2 ∧
@@ -79,15 +79,15 @@ theorem comparable_rule {m : ℕ} (W : WindowRule m) :
   obtain ⟨n', ε', hε', h4⟩ := strong_energy
   obtain ⟨C, hC, h5⟩ := changed_holds m (W.V - (strong m - 1))
     (hV.sub (balanced_strong_sub_one m))
-  refine ⟨2 * m + 2 + n + n', min ε ε', C * (2 * m) + 1, C', k₁, lt_min hε hε', by positivity,
+  refine ⟨W.N₀ + m + 2 + n + n', min ε ε', C * (2 * m) + 1, C', k₁, lt_min hε hε', by positivity,
     hC', hk₁, ?_⟩
   intro N _ hN
   have hN1 : m + 1 < N := by omega
   have hN2 : 2 < N := by omega
-  have hN3 : 2 * m + 2 < N := by omega
+  have hN3 : W.N₀ < N := by omega
   have g1 := gen_strongRule (N := N) hN1 hN2
   have g2 := W.gen N hN3
-  refine ⟨isAdjoint_strongRule hN1 hN2, W.adjoint N hN3, fun G hG ↦ ⟨?_, ?_, ?_⟩, ?_⟩
+  refine ⟨isAdjoint_strongRule hN1 hN2, W.isAdjoint hN3, fun G hG ↦ ⟨?_, ?_, ?_⟩, ?_⟩
   · exact (mul_le_mul_of_nonneg_right (min_le_right _ _) (raiseEnergy_nonneg G)).trans
       (h4 m N hN1 (by omega) G hG)
   · exact (mul_le_mul_of_nonneg_right (min_le_left _ _) (raiseEnergy_nonneg G)).trans
@@ -118,7 +118,7 @@ theorem comparable_rule {m : ℕ} (W : WindowRule m) :
 
 /-- **If window moves do not matter in the limit, the window rule follows growth.**  The
 hypotheses are those of `exclusion_follows_growth`. -/
-theorem rule_follows_growth {m : ℕ} (W : WindowRule m) :
+theorem rule_follows_growth {μ m : ℕ} (W : WindowRule μ m) :
     ∃ N₀ : ℕ, ∀ {ι : Type*} {l : Filter ι} [l.NeBot] {size : ι → ℕ} [∀ i, NeZero (size i)]
       {n : ℕ} {c : ι → ℝ} {M : ℝ} {H H' : ∀ i, RingHeight (size i) → ℝ} {t : ι → ℝ}
       {L : ∀ i, List ((RingHeight (size i) → ℝ) × (RingHeight (size i) → ℝ) × ℝ)}
@@ -185,7 +185,7 @@ theorem rule_follows_growth {m : ℕ} (W : WindowRule m) :
   have hmain := Rings.tendsto_sub_of_small_tests (l := l)
     (A := fun i ↦ strongRule (size i) m) (A' := fun i ↦ strongBack (size i) m)
     (B := fun i ↦ windowRings (size i) W.K)
-    (B' := fun i ↦ windowRings (size i) W.Kb)
+    (B' := fun i ↦ windowRings (size i) W.Kᵀ)
     (R := fun i ↦ exclusionRings (size i) (Finsupp.single 1 1))
     (R' := fun i ↦ exclusionBack (size i) (Finsupp.single 1 1))
     (D := fun i ↦ raiseEnergy (size i)) (M := M)
@@ -198,7 +198,7 @@ theorem rule_follows_growth {m : ℕ} (W : WindowRule m) :
     (fun i ↦ exclusionRings_nonneg single_nonneg) hε hC
     (fun i F hF ↦ ((h i).2.2.1 F hF).1) (fun i F hF ↦ ((h i).2.2.1 F hF).2.1)
     (fun i F hF ↦ ((h i).2.2.1 F hF).2.2) (fun i k ↦ summable_blend_rule W.K k)
-    (fun i ↦ summable_gen_front _ (c := 2 * ((m : ℤ) + 1))
+    (fun i ↦ summable_gen_front _ (c := 2 * ((μ : ℤ) + 1))
       fun e g ↦ abs_move_window_sub_le W.K e g 0) hn
     (fun i ↦ (hL i _ List.mem_cons_self).2)
     (fun i e he ↦ ⟨(hL i e (List.mem_cons_of_mem _ he)).2,
