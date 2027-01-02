@@ -39,8 +39,7 @@ theorem exists_deriv_smoothTransition {x : ℝ} (h0 : 0 < x) (h1 : x < 1) :
   obtain ⟨a, ha, Ha⟩ := key x h0
   obtain ⟨b, hb, Hb⟩ := key (1 - x) (by linarith)
   have Hb' : HasDerivAt (fun y => expNegInvGlue (1 - y)) (-b) x := by
-    have := Hb.comp x ((hasDerivAt_id x).const_sub 1)
-    simpa using this
+    exact HasDerivAt.comp_const_sub 1 x Hb
   have fx := expNegInvGlue.pos_of_pos h0
   have fy := expNegInvGlue.pos_of_pos (show 0 < 1 - x by linarith)
   have hden : expNegInvGlue x + expNegInvGlue (1 - x) ≠ 0 := (add_pos fx fy).ne'
@@ -242,7 +241,7 @@ theorem exists_direction_g (hδ : 0 < δ) (hr0 : 0 < r) (hr : r < T.ρ) (ht : 0 
 /-- **A direction that moves the sum of the `τ` and keeps the mirrors at the point.** -/
 theorem exists_direction_tau (hδ : 0 ≤ δ) (hr0 : 0 < r) (hr : r < T.ρ) {p : E}
     (hp : p ∈ D.PP ε R ν t 0) (hsum : D.tauSum r p = 1) :
-    ∃ u : E, (∀ q, D.gfun t q p = 0 → D.dm q u = 0) ∧ fderiv ℝ (D.tauSum r) p u ≠ 0 := by
+    ∃ u : E, (∀ q : Face (D.P1 ε R ν), D.gfun t q p = 0 → D.dm q u = 0) ∧ fderiv ℝ (D.tauSum r) p u ≠ 0 := by
   classical
   have hpT : p ∈ D.Theta ε R ν t 0 r := ⟨hp, hsum⟩
   obtain ⟨U, e, z, hU, heK, hz, heq, hmem, -, hge⟩ := T.exists_chart hδ hp
@@ -346,7 +345,10 @@ theorem exists_direction_tau (hδ : 0 ≤ δ) (hr0 : 0 < r) (hr : r < T.ρ) {p :
       simpa using this
     have hb : HasDerivAt (fun s : ℝ => bump r ((1 + s) ^ 2 * a)) (d * (2 * a)) 0 := by
       have h1 : (1 + (0 : ℝ)) ^ 2 * a = a := by ring
-      exact HasDerivAt.comp (0 : ℝ) (h1.symm ▸ Hd) hinner
+      have h2 : HasDerivAt (bump r) d ((1 + (0 : ℝ)) ^ 2 * a) := by
+        rw [h1]
+        exact Hd
+      exact HasDerivAt.comp (0 : ℝ) h2 hinner
     have htot : HasDerivAt (fun s => D.tauSum r (c s)) (2 * (d * (2 * a))) 0 :=
       ((hb.const_mul 2).const_add (D.tauSum r p - D.tau r v p)).congr_of_eventuallyEq heq1
     have h := D.fderiv_tauSum_eq hcd htot
