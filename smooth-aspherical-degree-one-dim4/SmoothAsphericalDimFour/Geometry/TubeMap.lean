@@ -94,8 +94,8 @@ theorem exists_equiv_fderiv (hσ : ContDiff ℝ ∞ σ)
   have h := hb.add h2
   have hz : A y - a = 0 := by rw [hy, sub_self]
   rw [hz, map_zero, add_zero, base_of_eq hy] at h
-  rw [show tubeMap A σ a = fun x => base A σ a x + σ (base A σ a x) (A x - a) from rfl,
-    h.fderiv]
+  have h' : HasFDerivAt (tubeMap A σ a) _ y := h
+  rw [h'.fderiv]
   refine ContinuousLinearMap.ext fun v => ?_
   change v + (σ y (A v) - σ 0 (A v)) = (v - σ 0 (A v)) + σ y (A v)
   abel
@@ -115,7 +115,8 @@ theorem exists_tube (hσ : ContDiff ℝ ∞ σ) (hA : ∀ x, A.comp (σ x) = Con
     rintro y ⟨e, he⟩
     refine ⟨e, ?_⟩
     rw [he]
-    exact hf.contDiffAt.hasStrictFDerivAt (by simp)
+    exact hf.contDiffAt.hasStrictFDerivAt (hf.differentiable (by simp) y).hasFDerivAt
+      (by simp)
   have linj : ∀ y ∈ K, ∃ u ∈ 𝓝 y, InjOn (tubeMap A σ a) u := by
     intro y hy
     obtain ⟨e, he⟩ := strict y (hKV hy)
@@ -138,7 +139,8 @@ theorem exists_tube (hσ : ContDiff ℝ ∞ σ) (hA : ∀ x, A.comp (σ x) = Con
     rw [show U.restrict (tubeMap A σ a) = tubeMap A σ a ∘ Subtype.val from rfl, ← Filter.map_map,
       hUo.isOpenEmbedding_subtypeVal.map_nhds_eq, h1]
     rfl
-  set Φ := OpenPartialHomeomorph.ofContinuousOpen P hf.continuous.continuousOn hopen hUo with hΦ
+  set Φ := OpenPartialHomeomorph.ofContinuousOpenRestrict P hf.continuous.continuousOn
+    (by exact hopen) hUo with hΦ
   have hKU : K ⊆ U := fun y hy => ⟨hKV hy, hKW hy⟩
   refine ⟨Φ, fun y => rfl, hKU, fun y hy => ?_, fun z hz => ?_⟩
   · exact ⟨y, hKU hy, tubeMap_of_eq (hKa y hy)⟩

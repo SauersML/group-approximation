@@ -30,7 +30,14 @@ CI: the step "Show the errors of all files at once" lists the errors of every fi
 
 * `Geometry/Bump.lean`: the bump `psi` and the one point of a ray where the `tau` add up to `1`.
 
-Next: `lem:tubes` (smooth right inverses `sigma_e`, compatible on the tubes), `Theta`, `lem:compl`, `lem:h`.
+* `Geometry/Sections.lean`: smooth right inverses with prescribed values (induction step of `lem:tubes`).
+* `Geometry/Tubes.lean`: for each simplex, the directions of its tube, killed by `dg` near the mirrors.
+* `Geometry/TubeMap.lean`: the tube `e + sigma(e) z` is a diffeomorphism near a compact piece of the plane.
+
+Next: compatibility (2) of `lem:tubes` by induction down on the size of the simplex, feeding
+`exists_smooth_rightInverse` with the prescriptions `sigma_T (pi_T x)` on the tubes of larger simplices
+(`exists_tube` gives `pi_T`); then (4) by compactness, the circle actions, `Theta`.  Also open: `lem:compl`,
+`lem:Y`, `lem:torus`, `lem:h`, the flow, `lem:graph`, `lem:incl`, `lem:U`, `lem:V`, the exchange and Davis.
 
 ## Open: `OpenDim4` (a `Witness 4`)
 DESIGN.md "from scratch" items 2-9, and:
