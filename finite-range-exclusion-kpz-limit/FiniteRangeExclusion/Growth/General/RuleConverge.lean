@@ -102,7 +102,7 @@ theorem chain_congr (R : Rings (RingHeight N) (ZMod N × Steps m × Steps m)) {G
     rw [onFronts_semi, onFronts_semi, funext ih]
 
 /-- **The correlations on two large rings are close**, uniformly in the functions and the times. -/
-theorem cauchy (hq : ∀ s t, 0 ≤ K s t) {r : ℕ} (hr : ∀ v, q v ≠ 0 → v.natAbs ≤ r) (t₀ : ℝ) (n : ℕ) :
+theorem cauchy (hq : ∀ s t, 0 ≤ K s t) (t₀ : ℝ) (n : ℕ) :
     ∀ (L D : ℕ) (B ε : ℝ), 0 ≤ B → 0 < ε → ∃ N₀ : ℕ, ∀ (N N' : ℕ) [NeZero N] [NeZero N'],
       N₀ ≤ N → N₀ ≤ N' → Even N → Even N' → ∀ (F₀ G : Front → ℝ) (l : List ((Front → ℝ) × ℝ)),
         l.length = n →
