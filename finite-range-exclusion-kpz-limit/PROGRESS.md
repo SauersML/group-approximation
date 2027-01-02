@@ -145,6 +145,12 @@ T priorities for the fixed-start claims (F: say here if `L + V` needs another
 TASEP input): (1) the existing `Tasep/` chain green, (2) `KPZExists`,
 (3) `EveryStartN (single 1 1) 1` (cut-off lemma), (4) `TightAt (single 1 1)`.
 
+T route for the cut-off and for tightness (replaces the block union bound):
+`Tasep/Burke.lean` (Burke property), `Tasep/LPP.lean` (last passage above a
+down-right path; exact exponential moment `lintegral_exp_lppValue`). Next: the
+finite TASEP is this last passage model; far data then cost only a tail
+bound from `lintegral_exp_lppValue`.
+
 ## Track D status (folder `Donsker/`, namespace `FiniteRangeExclusion.Donsker`)
 
 CI run 53232212501 (commit "fix equilibrium limit measurability"): no errors
