@@ -263,7 +263,7 @@ theorem tendsto_value_sub_line {p : ℤ →₀ ℝ≥0} (hp : p.support.Nonempty
         rw [rpow_scale R0, zero_add]
       have es : site i R = ⌊z⌋ := rfl
       refine (hΛL i _ _).trans ?_
-      rw [mul_div_assoc]
+      rw [mul_div_assoc L c R]
       refine mul_le_mul_of_nonneg_left ?_ L0
       rw [ev, es]
       have e : -(c / R * (interp (fun y => (h y : ℝ)) z - time i * R ^ 3 / 2)) -
@@ -320,7 +320,7 @@ theorem symmIrreducible_realLaw {p : ℤ →₀ ℝ≥0} (h : Generates p) :
       change 0 < realLaw p (a + u - a) + realLaw p (a - (a + u))
       rw [add_sub_cancel_left, sub_add_cancel_left, realLaw_apply, realLaw_apply]
       exact_mod_cast hu
-    | zero => intro a; rw [add_zero]; exact .refl
+    | zero => intro a; rw [add_zero]
     | add u w _ _ hu hw =>
       intro a
       rw [← add_assoc]
@@ -337,7 +337,7 @@ theorem symmIrreducible_realLaw {p : ℤ →₀ ℝ≥0} (h : Generates p) :
 /-- TASEP: particles jump one step to the right at rate one. -/
 noncomputable def tasep : ℤ →₀ ℝ≥0 := Finsupp.single 1 1
 
-theorem tasep_support : tasep.support = {1} := Finsupp.support_single_ne_zero _ one_ne_zero
+theorem tasep_support : tasep.support = {1} := Finsupp.support_single 1 one_ne_zero
 
 theorem drift_tasep : drift tasep = 1 := by
   unfold drift
@@ -570,7 +570,7 @@ theorem equilibriumLimit_of_tasep (H : EquilibriumLimit (exclusion tasep) 1) (p 
     with hρ₀
   have num := main (ρ₀ * F)
   have den := main ρ₀
-  have e1 : ∀ h, pathMeanFrom κ t h (ρ₀ * F) = ρ h * pathMeanFrom κ t h F := by
+  have e1 : ∀ h, pathMeanFrom κ t h ⇑(ρ₀ * F) = ρ h * pathMeanFrom κ t h F := by
     intro h
     unfold pathMeanFrom
     rw [← Donsker.chainMean_const_mul]
@@ -590,7 +590,7 @@ theorem equilibriumStatement_of_tasep (hK : KPZExists)
   have g : Generates (oriented p) := by
     refine top_le_iff.1 ((Donsker.closure_oriented hgen) ▸ (AddSubgroup.closure_le _).2
       fun v hv => AddSubgroup.subset_closure ?_)
-    exact add_pos_iff.2 (Or.inl hv)
+    exact show 0 < oriented p v + oriented p (-v) from add_pos_of_pos_of_nonneg hv bot_le
   rw [← d]
   exact equilibriumLimit_of_tasep H (oriented p) (d ▸ abs_pos.2 hp) g
 
