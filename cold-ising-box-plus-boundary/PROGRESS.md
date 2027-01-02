@@ -392,3 +392,8 @@ bound of L13 (relevant sets of a field, union over windows), then L14, L10, L16,
 L13 lower bound is written: `Windows.lean`, `Short.lean`, `Cover.lean`, `Allowed.lean`
 (`exists_allowed_cuts`).  Typicality changed to "little excess in every window", see
 DESIGN-P7.md section 10.  Next: L14, L10, L16, L17, then section 9 points 2 and 3, assembly.
+
+L13 is green at a4ea7f1dd8 (`Windows`, `Short`, `Cover`, `Allowed`, `WordLower`, `FarSum`).
+`exists_words_ge` still carries hypotheses `eb`, `ea` (environments of block fields and of the
+field in the reference box) and `large` (true by `mem_large`); discharge them in the assembly.
+L10 so far: `FarSum.sum_far_le`, `ThetaBox.abs_thetas_sub_thRaw_le`.
