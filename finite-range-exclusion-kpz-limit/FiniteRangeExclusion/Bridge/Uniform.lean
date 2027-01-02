@@ -103,17 +103,17 @@ theorem integral_fairLaw {W : Finset ℤ} {G : Config → ℝ}
     · intro P _ hP
       exact indicator_of_notMem (show η ∉ {η' : Config | emptySites W η' = P} from Ne.symm hP) _
     · intro h
-      exact absurd (mem_powerset.2 (Finset.filter_subset _ _)) h
+      exact absurd (Finset.mem_powerset.2 (Finset.filter_subset _ _)) h
   haveI : IsProbabilityMeasure fairLaw := by unfold fairLaw; infer_instance
   conv_lhs => rw [e]
   rw [integral_finsetSum]
   · refine sum_congr rfl fun P hP => ?_
-    rw [mem_powerset] at hP
+    rw [Finset.mem_powerset] at hP
     rw [integral_indicator_const _ (measurableSet_emptySites hP), measureReal_def,
       fairLaw_emptySites hP, ENNReal.toReal_pow, ENNReal.toReal_inv, ENNReal.toReal_ofNat,
       smul_eq_mul, one_div]
   · intro P hP
-    rw [mem_powerset] at hP
+    rw [Finset.mem_powerset] at hP
     exact (integrable_const _).indicator (measurableSet_emptySites hP)
 
 /-- The mean over the closed paths with the height `0` at `0`. -/
@@ -173,13 +173,15 @@ theorem ringAverage_config {m : ℕ} [NeZero (2 * m)] {W : Finset ℤ}
       change |h.1 0| ≤ 0
       rw [show h.1 0 = 0 from hh, abs_zero]
   unfold ringAverage
-  rw [tsum_eq_sum (s := fin.toFinset) (fun h hh =>
-    if_neg fun a => hh (fin.mem_toFinset.2 a))]
+  dsimp only
+  rw [tsum_eq_sum (s := fin.toFinset)
+    (f := fun h : RingHeight (2 * m) => if h.1 0 = 0 then G (proj h).1 else 0)
+    (fun h hh => if_neg fun a => hh (fin.mem_toFinset.2 a))]
   rw [sum_congr rfl fun h hh => if_pos (fin.mem_toFinset.1 hh)]
   rw [← sum_fiberwise_of_maps_to (g := Q) (t := W.powerset)
-    (fun h _ => mem_powerset.2 (Finset.filter_subset _ _)), mul_sum]
+    (fun h _ => Finset.mem_powerset.2 (Finset.filter_subset _ _)), mul_sum]
   refine sum_congr rfl fun P hP => ?_
-  rw [mem_powerset] at hP
+  rw [Finset.mem_powerset] at hP
   have e1 : ∀ h ∈ fin.toFinset.filter (fun h => Q h = P), G (proj h).1 = G (emptyOn P) := by
     intro h hh
     refine hG _ _ fun y hy => ?_
@@ -209,7 +211,7 @@ theorem tendsto_ringAverage {W : Finset ℤ} {G : Config → ℝ}
       (((2 * M - W.card).choose (M - P.card) : ℕ) : ℝ) * G (emptyOn P)) atTop
       (𝓝 ((1 / 2) ^ W.card * G (emptyOn P))) := by
     intro P hP
-    exact (tendsto_ratio (Finset.card_le_card (mem_powerset.1 hP))).mul_const _
+    exact (tendsto_ratio (Finset.card_le_card (Finset.mem_powerset.1 hP))).mul_const _
   have h := (tendsto_finsetSum _ lim).comp (tendsto_add_atTop_nat 1)
   refine h.congr' ?_
   have far : ∀ᶠ M : ℕ in atTop, (∀ y ∈ W, -((M + 1 : ℕ) : ℤ) ≤ y ∧ y < (M + 1 : ℕ)) ∧
