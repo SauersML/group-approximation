@@ -235,7 +235,7 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
     (hm : (m : ℝ) = 2 * N - 1 + D₀) (ham : ∀ j, a j < m)
     (hdev : ∀ j : Fin n, |(a j : ℝ) - ((n - 1 - j : ℕ) : ℝ) - D₀|
       ≤ A * (T + |((n - j : ℕ) : ℝ) - N| / T))
-    {J : ℕ} (hJ : J = n - 1 - ⌈N + L * T ^ 2⌉₊) :
+    {J : ℕ} (hJ : J ≤ n - 1 - ⌈N + L * T ^ 2⌉₊) :
     lppTail m a (T ^ 3)
       ≤ lppTail m (fun j : Fin (n - J) => a ⟨j + J, by omega⟩) (T ^ 3)
         + cutConst * Real.exp (-L) := by
@@ -250,8 +250,9 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
     exact this.le.trans (le_add_of_nonneg_right hC)
   have hJn : J < n := by omega
   set lo : ℕ → ℕ := fun k => ⌈N + 2 ^ k * L * T ^ 2⌉₊ with hlo
-  have hJlo : J = n - 1 - lo 0 := by
-    rw [hJ, hlo]
+  have hJlo : J ≤ n - 1 - lo 0 := by
+    refine hJ.trans_eq ?_
+    rw [hlo]
     simp only [pow_zero, one_mul]
   have hBT : B * T ≤ T ^ 2 / 10 := by nlinarith
   obtain ⟨hN1, hN2⟩ := abs_le.1 hN
