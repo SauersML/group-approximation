@@ -63,7 +63,7 @@ theorem later_eq_integral [NeZero (2 * M)] (hc : IsLoop c M) (hV : Admissible m 
   set β := (generalRule m V).bound with hβ
   have β0 : 0 ≤ β := bpos.le
   have ha : ∀ k q, 0 ≤ accept V c k q ∧ accept V c k q ≤ 1 := fun k q =>
-    accept_mem V c hV k q
+    accept_mem V c hV (fun k => ((hc.mem (c k)).1 ⟨k, rfl⟩).2) k q
   have hl : ∀ x ∈ plan (2 * M) R 0 P, 0 ≤ x.1 ∧ ∀ y, 0 ≤ x.2 y ∧ x.2 y ≤ B := by
     intro x hx
     obtain ⟨r, hr, s', rfl⟩ := mem_plan hx
@@ -411,10 +411,10 @@ theorem semi_of_gen {Ω I J : Type*} [Fintype I] [Fintype J] (A : Rings Ω I) (B
     rw [A.gen_eq, B.gen_eq] at h
     calc A.once = A.total • (1 : Module.End ℝ (Ω → ℝ)) +
           ((-A.total) • (1 : Module.End ℝ (Ω → ℝ)) + A.once) := by
-            rw [neg_smul, add_neg_cancel_left]
+            module
       _ = (A.total - B.total) • (1 : Module.End ℝ (Ω → ℝ)) + B.once := by
-            rw [h, sub_smul, neg_smul]
-            abel
+            rw [h]
+            module
   have tameA : A.Tame f := Rings.tame_of_bounded hf
   have tameB : B.Tame f := Rings.tame_of_bounded hf
   have series : ∀ {L : Type*} [Fintype L] (C : Rings Ω L), C.Tame f →
@@ -472,7 +472,7 @@ theorem meanOf_eq [NeZero (2 * M)] (hc : IsLoop c M) (hV : Admissible m V)
     intro x hx
     obtain ⟨r, hr, s', rfl⟩ := mem_plan hx
     exact ⟨mul_nonneg (hw r hr) (pow_nonneg hR 3), fun y => hP r hr _⟩
-  have ha : ∀ k q, 0 ≤ accept V c k q := fun k q => (accept_mem V c hV k q).1
+  have ha : ∀ k q, 0 ≤ accept V c k q := fun k q => (accept_mem V c hV (fun k => ((hc.mem (c k)).1 ⟨k, rfl⟩).2) k q).1
   have same : ∀ l : List (ℝ × (RingHeight (2 * M) → ℝ)),
       (∀ x ∈ l, 0 ≤ x.1 ∧ ∀ y, 0 ≤ x.2 y ∧ x.2 y ≤ B) → A.later l 1 = T.later l 1 := by
     intro l
