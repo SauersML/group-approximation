@@ -488,6 +488,7 @@ theorem product_le {c' p q : ℝ} {v : (ℤ → ℤ) → ℝ} (hu : Valley c u) 
         ∑ a ∈ segs M y hy hy', weight M p q a * (infl y u (fun x ↦ -a x) * infl y v a) ≤
       (∑ a ∈ segs M y hy hy', weight M p q a * infl y u fun x ↦ -a x) *
         ∑ a ∈ segs M y hy hy', infl y v a := by
+  classical
   obtain ⟨P, hP⟩ : ∃ P, P = segs M y hy hy' := ⟨_, rfl⟩
   rw [← hP] at pos ⊢
   have mem : ∀ a, a ∈ P ↔ IsSeg M y a := fun a ↦ by

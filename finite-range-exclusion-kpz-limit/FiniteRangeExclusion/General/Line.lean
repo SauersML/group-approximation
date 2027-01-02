@@ -33,7 +33,7 @@ noncomputable def ringState (V : Pattern m → Pattern m → ℝ) (R : ℝ) (h :
 
 theorem prodAt_plan (R : ℝ) (h : RingHeight (2 * M)) (w : Waits n) {P : List Look}
     (hP : ∀ r ∈ P, ∀ u, 0 ≤ r.test u) (s : ℝ) :
-    prodAt (accept V c) (ringMove c M) (ringSeen c M) (generalRule m V).bound h (plan (2 * m) R s P)
+    prodAt (accept V c) (ringMove c M) (ringSeen c M) (generalRule m V).bound h (plan (2 * M) R s P)
         (s * R ^ 3) w =
       ENNReal.ofReal (lookProd R (ringState c V R h w) s P) := by
   induction P generalizing s with
@@ -64,16 +64,16 @@ theorem later_eq_integral [NeZero (2 * M)] (hc : IsLoop c M) (hV : Admissible m 
   have β0 : 0 ≤ β := bpos.le
   have ha : ∀ k q, 0 ≤ accept V c k q ∧ accept V c k q ≤ 1 := fun k q =>
     accept_mem V c hV k q
-  have hl : ∀ x ∈ plan (2 * m) R 0 P, 0 ≤ x.1 ∧ ∀ y, 0 ≤ x.2 y ∧ x.2 y ≤ B := by
+  have hl : ∀ x ∈ plan (2 * M) R 0 P, 0 ≤ x.1 ∧ ∀ y, 0 ≤ x.2 y ∧ x.2 y ≤ B := by
     intro x hx
     obtain ⟨r, hr, s', rfl⟩ := mem_plan hx
     exact ⟨mul_nonneg (hw r hr) (pow_nonneg hR 3), fun y => hP r hr _⟩
   have i := lintegral_walk (accept V c) (ringMove c M) (ringSeen c M) ha β0 hB (g := 1)
     (fun _ => ⟨zero_le_one, hB⟩) _ hl h
-  have a := ae_walk_eq_prodAt (accept V c) (ringMove c M) (ringSeen c M) β0 h (plan (2 * m) R 0 P)
+  have a := ae_walk_eq_prodAt (accept V c) (ringMove c M) (ringSeen c M) β0 h (plan (2 * M) R 0 P)
     (fun x hx => (hl x hx).1)
   have key : ∫⁻ w, ENNReal.ofReal (lookProd R (ringState c V R h w) 0 P) ∂(waitLaw n) =
-      ENNReal.ofReal ((rulesOf (accept V c) (ringMove c M) (ringSeen c M) β).later (plan (2 * m) R 0 P) 1 h) := by
+      ENNReal.ofReal ((rulesOf (accept V c) (ringMove c M) (ringSeen c M) β).later (plan (2 * M) R 0 P) 1 h) := by
     rw [← i]
     refine lintegral_congr_ae ?_
     filter_upwards [a] with w hw'
@@ -91,7 +91,7 @@ theorem later_eq_integral [NeZero (2 * M)] (hc : IsLoop c M) (hV : Admissible m 
   have later0 := (later_bounds (accept V c) (ringMove c M) (ringSeen c M) (fun k q => (ha k q).1) β0 hB
     (g := 1) (fun _ => ⟨zero_le_one, hB⟩) _ hl h).1
   have e1 : ∫ w, lookProd R (ringState c V R h w) 0 P ∂(waitLaw n) =
-      (rulesOf (accept V c) (ringMove c M) (ringSeen c M) β).later (plan (2 * m) R 0 P) 1 h := by
+      (rulesOf (accept V c) (ringMove c M) (ringSeen c M) β).later (plan (2 * M) R 0 P) 1 h := by
     rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ nn) Fm.aestronglyMeasurable, key,
       ENNReal.toReal_ofReal later0]
   have mp := measurePreserving_pick c hc.injective
