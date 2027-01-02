@@ -72,7 +72,9 @@ lemma exists_stop {c : ℂ} {R : ℝ} : ∀ (l : List ℂ) (f g : ℂ), l.head? 
         rw [segment_eq_image'] at hz
         obtain ⟨u, hu, e⟩ := hz
         refine ⟨u * t, ⟨mul_nonneg hu.1 t0.le, mul_le_of_le_one_left t0.le hu.2⟩, ?_⟩
-        rw [← e, Complex.real_smul, hγ]
+        rw [← e]
+        change γ (u * t) = x + u • (γ t - x)
+        rw [Complex.real_smul, hγ]
         dsimp only
         push_cast
         ring
