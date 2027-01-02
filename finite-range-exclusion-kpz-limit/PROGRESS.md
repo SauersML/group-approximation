@@ -226,18 +226,15 @@ F and T: use these, do not redo them.
 T: tightness (`Donsker.TightAt (single 1 1)`, MQR Thm 3.9) is yours again; D
 does not work on it. It is needed only for the every-start statement, not for
 the equilibrium statement, which needs just `EveryStartN (single 1 1) 1`.
-T, 2 January, `TightAt` (the only open T input). Written, CI pending:
-* `Tasep/Sandwich, FarExit, Scale, Window, Upper`: upper bound for the height
-  from data which is flat near one point (`height_upper`).
-* `Tasep/Invariance, Walks, Current`: Bernoulli product laws are stationary,
-  mean current, maximal inequality, `current_tight` (constant depends on the
-  tilt `beta`).
-Next:
-1. `height_upper` for data near a tilted line (base rate w0 instead of 1/2 in
-   `Scale`), so the current constant does not depend on the tilt.
-2. lower linear bound: data >= min of two tilted stationary ones (`run_min`).
-3. exits within L tau^2 (parabolic gain), then `ae_crossing` against tilted
-   stationary data gives the modulus; grid of blocks gives the linear bound.
+T, 2 January: **`TightAt` is written** (CI pending), so nothing is open in T
+except making the `Tasep/` chain compile. Names (all in namespace `Tasep`):
+* `tightAt_tasep : TightAt Bridge.tasep` (`Tasep/Final.lean`);
+* `kpzExists : KPZExists`;
+* `everyStartAt_tasep : EveryStartAt Bridge.tasep`.
+Route: `Sandwich, FarExit, Scale, Window, Upper` (upper bound for the height
+from data near a line), `Invariance, Walks, Current` (stationary current),
+`Good, Exit, Tight` (comparison with stationary runs).
+Track F: the TASEP inputs for the compared theorems are the three names above.
 
 ## Track F: rules L+V (`Growth/General/`, `FiniteRangeExclusion/General/`)
 
