@@ -186,6 +186,7 @@ theorem flow_H (hr0 : 0 < r) (hr : r ≤ T.ρ) {U : Finset X} (hU : D.Simp U) {e
   rw [H, h4, H, ← e1, H]
   change e + T.σ U e _ + T.σ U e _ = e + T.σ U e _
   rw [add_assoc, ← map_add]
+  rfl
 
 end TubeSystem
 
