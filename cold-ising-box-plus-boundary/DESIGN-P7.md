@@ -441,3 +441,29 @@ or a fast beginning at depth `m`.  Each has free weight `≤ L^{−c}` by the ex
 letters (`sum_bad_le`, `sum_weight_fast_le`), and the tilt `e^{ε Σ size}` is absorbed by half of
 the decay of the weights.  The lower bound for the total is `free_mass_ge` for `e₀`, at a cost
 `L^{c'}` with `c'` independent of `β`, so `c` is chosen larger than `c'`.
+
+## 12. OPEN FLAW: sets with more than `N₀` cells (found while assembling L14 with L16)
+
+`exists_log_ratio` bounds the sets with `card > N₀` crudely, by `sum_large_thetas_le`:
+`e^{-c N₀/4} (C |Pl| + 98 sum plaqs)`.  `Pl` grows like the duration `T` of the word (up to `L`),
+while `N₀` is a constant (`4 √N₀ + 10 < r₀`).  So this is NOT bounded by `C0 + ε cost2`, and `rho`
+cannot be estimated from it as the code stands.  Section 5 (L10) needs the card cutoff
+`ρ₀ ≈ C log L`, but the Lean code uses `card ≤ N₀` for every decoration (`midSets`, cuts,
+`Codable.dec`, the locality lemmas).  The two parameters must be separated.
+
+Why `card ≤ N₀` is used: `load_of_fat` (a group inside `R` has loads `≤ card R / 4`), which gives
+exact locality of `Θ_R` at a clear time only if these loads are small against `r₀`.
+
+Proposed repair:
+1. `Clear.apart`: `∀ R ∈ D, ∀ w ∈ R, r + R.card < |tm s w - j|` (margin growing with the set).
+   A group inside `R` has loads `≤ card R / 4`, so its reach is `≤ card R`, and `theta_left`,
+   `Same.theta`, `thAt_inner`, the cancellations and `thMean_inner` hold with no bound on `card R`
+   (the field loads are still handled by the large cells).
+2. Everywhere "inside `(r, n - r)`" becomes "inside `(r + card R, n - r - card R)`", and `midSets`,
+   `exists_cut`, `Codable.dec` take `card ≤ ρ₀` with `ρ₀` independent of `N₀`.
+3. `Allowed.lean`/`Cover.lean`: the cover of a set has length `O(r + card R)`, so the tilt must be
+   `c/32` instead of `c/4`; the counting of relevant sets near a window must use the weights
+   `e^{-c card/2}` (`sum_exp_linked_le`), not `e^{5 N₀}`.
+4. `tm_le_of_linked`, `abs_tm_linked`: replace `2 N₀` by `2 card R`.
+Unaffected: the confinement and cell estimates (`LinearConfine` to `SquareDepth`), `Words/`,
+the strip model (the size `Kc * ex` already counts `sum card R`), the weights `q_R`.

@@ -498,3 +498,6 @@ then L16 (`CellLetters` + `cellSum_le_cost2`), L17, atypical words and end data 
   `sum_theta_mean_cells_small`, `sum_square` (reference = a word of signs); then
   `exists_wordModel_of_strips` (mass_le from `exists_sum_words_ge`), `variance_le_wordBound`,
   L17 (regular words fit), atypical groups, end data, P7 assembly.
+
+**Read DESIGN-P7.md section 12 first**: the card cutoff of decorations is `N₀` in the code but must
+be `≈ log L`; `exists_log_ratio`'s large-set term is not bounded otherwise.  This blocks `rho`.
