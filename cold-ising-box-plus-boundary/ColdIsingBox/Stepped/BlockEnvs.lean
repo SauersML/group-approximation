@@ -22,6 +22,7 @@ namespace ColdIsing.Stepped
 
 open Walls Walls.Compose Finset
 open Contours (Site)
+open ColdIsing.Frame (Sizes)
 
 variable {s : ℤ} {r N₀ : ℕ}
 
