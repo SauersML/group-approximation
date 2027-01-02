@@ -39,10 +39,6 @@ theorem integrable_exp_neg_abs_half' : Integrable fun a : ℝ => Real.exp (-|a| 
   rw [← integrableOn_univ, ← Iic_union_Ioi (a := (0 : ℝ))]
   exact h1.union h2
 
-theorem abs_Afun_eq {r : ℝ} (hr : 0 < r) (t : ℝ) (m : ℕ) (x : ℤ) :
-    |Afun t m x| = ‖core (m + 1) (-x - (m + 1 : ℕ)) t r‖ := by
-  rw [← Afun_eq_core hr t m x, Complex.norm_real, Real.norm_eq_abs]
-
 /-- At most exponential growth. -/
 structure ExpGrowth (f : ℝ → ℝ) : Prop where
   measurable : Measurable f
