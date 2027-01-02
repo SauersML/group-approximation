@@ -106,7 +106,7 @@ theorem contacts_close (h : Regular M L q) (h' : Regular M L q') (hJ : Regular M
   have tl : ∀ x : ℂ, OnMap M x → ∃ e l, Walk M x e l ∧ e ∈ strip M ∧ e.re = M.n ∧
       cost M l ≤ toRight M x + ε := by
     intro x mx
-    obtain ⟨e, l, w, ee, lt⟩ := exists_near_opt hv conn mx ε0
+    obtain ⟨e, l, w, ee, lt⟩ := Ch2.exists_near_opt hv conn mx ε0
     exact ⟨e, l, w, (onMap_of_walk w.reverse mx).1, ee, lt.le⟩
   obtain ⟨P1, w1, n1⟩ := pre _ _ m1 ty.map₁
   obtain ⟨P2, w2, n2⟩ := pre _ _ m2 ty.map₂
