@@ -424,3 +424,11 @@ a normal block in a large cube.  Mirror half of `thMean` is done without new equ
 of the mirrored one and `thetas_flip` applies.  `LogMass.exists_log_mass` is the passage from
 `log mass` to a sum over cell sets with explicit error sums.  Remaining in L10: combine with
 `sum_theta_diff_le` (with `thMean`) and `sum_large_sets_le` into the bound on `log rho`.
+
+L10 status: `LogSmall.exists_log_mass_small` (log mass = box constant - beta*cost + sum of
+`thMean` over small relevant sets, error = small differences + large sets),
+`ThetaCells.sum_theta_mean_cells` (small differences by `exp(-d/4)` per plaquette and
+`cellTerm` per large cell), `LogTail.sum_large_thetas_le` (large sets).  What is left is
+plumbing which needs the box geometry of the assembly: the boxes `Q₁`, `Q₂` and `Envs` for
+each small set, and the plaquette set `Pl`, cells `U` for the sets of `𝒦`.  Then L14 is the
+definition of `Λ_e` from one reference word, L16 is `cellSum_le_cost2`.
