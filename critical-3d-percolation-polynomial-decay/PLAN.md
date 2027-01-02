@@ -1,6 +1,6 @@
 # Plan
 
-Compared theorem: polynomial decay of the critical one-arm probability, bond
+Compared theorems: the power bound for theta above p_c, and polynomial decay of the critical one-arm probability, bond
 percolation on Z^3 (`PercolationDecay.critical_bond_one_arm_polynomial_decay`).
 
 Route: Yu Feng, arXiv:2612.24674, on top of OpenAI's block exploration.

@@ -112,7 +112,7 @@ alignment:
       module: PercolationDecay.Challenge
       status: "proved"
       note: "Feng states the bound for all d >= 3; here d = 3."
-    - source: "Consequence of the one-arm bound (stated by Demin and by Feng)"
+    - source: "Standard consequence of the one-arm bound"
       lean: PercolationDecay.critical_bond_percolation_probability_le_power
       module: PercolationDecay.Challenge
       status: "proved"
