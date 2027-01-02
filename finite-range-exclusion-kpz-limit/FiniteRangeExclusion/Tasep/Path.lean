@@ -38,9 +38,8 @@ theorem measurable_pathVal (hB : ∀ j, Measurable (B j)) (n j : ℕ) :
   | zero => exact ((hB j).indicator measurableSet_Iic).comp measurable_fst
   | succ n ih =>
     have h : Measurable fun p : ℝ × (Fin (n + 1) → ℝ) => (p.1 + c * p.2 0, Fin.tail p.2) := by
-      refine (measurable_fst.add (measurable_const.mul
-        ((measurable_pi_apply 0).comp measurable_snd))).prodMk ?_
-      exact measurable_pi_lambda _ fun i => (measurable_pi_apply i.succ).comp measurable_snd
+      unfold Fin.tail
+      fun_prop
     exact Measurable.ite (measurable_fst measurableSet_Iic) ((hB j).comp measurable_fst)
       ((ih (j + 1)).comp h)
 
@@ -115,7 +114,8 @@ theorem scatter_eq_integral_pi (hB : ∀ j, ExpGrowth (B j)) (n j : ℕ) (v : �
       (fun _ : Fin (n + 1) => gaussianReal 0 s) 0).symm
     have hi := integrable_pathVal s c (b := b) hB (n + 1) j v
     have hi' := (mp.integrable_comp_emb (MeasurableEquiv.measurableEmbedding _)).2 hi
-    rw [← mp.integral_comp' (g := pathVal c b B (n + 1) j v), integral_prod _ hi']
+    rw [← mp.integral_comp' (g := pathVal c b B (n + 1) j v)]
+    refine Eq.trans ?_ (integral_prod _ hi').symm
     have e : ∀ (a : ℝ) (t : Fin n → ℝ), pathVal c b B (n + 1) j v
         ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0).symm (a, t))
         = if v ≤ b j then B j v else pathVal c b B n (j + 1) (v + c * a) t := by
@@ -126,7 +126,7 @@ theorem scatter_eq_integral_pi (hB : ∀ j, ExpGrowth (B j)) (n j : ℕ) (v : �
         rw [Fin.insertNth_zero']
       rw [h1]
       simp only [pathVal, Fin.cons_zero, Fin.tail_cons]
-    simp only [e, scatter]
+    simp only [Function.comp_apply, e, scatter]
     by_cases hv : v ≤ b j
     · rw [indicator_of_mem (mem_Iic.2 hv), indicator_of_notMem (notMem_Ioi.2 hv), add_zero]
       simp [if_pos hv]
@@ -174,7 +174,7 @@ theorem scatter_eq_integral_bm {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
       = ∫ ω, pathVal c b B n j v
           (fun i => W (((i : ℕ) + 1 : ℕ) * s) ω - W ((i : ℕ) * s) ω) ∂P := by
   have m : Measurable fun ω (i : Fin n) => W (((i : ℕ) + 1 : ℕ) * s) ω - W ((i : ℕ) * s) ω :=
-    measurable_pi_lambda _ fun i => (hW.measurable _).sub (hW.measurable _)
+    measurable_pi_iff.2 fun i => (hW.measurable _).sub (hW.measurable _)
   have hm : AEStronglyMeasurable (pathVal c b B n j v)
       (P.map fun ω (i : Fin n) => W (((i : ℕ) + 1 : ℕ) * s) ω - W ((i : ℕ) * s) ω) := by
     rw [map_increments s hW n]

@@ -138,6 +138,7 @@ theorem Rop_Rop_neg {m : ℕ} {p : ℤ → ℝ} (hp : PolyDeg m p) (t : ℝ) :
     · change ∑' q : antidiagonal 0, G q = p v
       rw [tsum_fintype, sum_coe_sort (antidiagonal 0) fun q => G q]
       simp [hG, pois]
+      rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
     · intro n hn
       change ∑' q : antidiagonal n, G q = 0
       rw [tsum_fintype, sum_coe_sort (antidiagonal n) fun q => G q]
