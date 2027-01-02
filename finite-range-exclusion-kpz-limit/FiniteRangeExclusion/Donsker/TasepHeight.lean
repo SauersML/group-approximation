@@ -68,7 +68,7 @@ theorem ae_marks_lt_one :
   intro i
   have := isProbabilityMeasure_expMeasure one_pos
   have h : ∀ᵐ x ∂((expMeasure 1).prod (volume : Measure unitInterval)), (x.2 : ℝ) < 1 := by
-    have v : ∀ᵐ u ∂(volume : Measure unitInterval), (u : ℝ) < 1 := by
+    have v : ∀ᵐ u : unitInterval, (u : ℝ) < 1 := by
       rw [ae_iff]
       refine measure_mono_null (t := ((↑) : unitInterval → ℝ) ⁻¹' {1}) ?_ ?_
       · intro u hu

@@ -583,7 +583,9 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : EveryStartN p 1) (Ht : TightAt 
               (fun r => Fl (Ψ (fun i => r (τ' i) (X i), fun j => z.2 (X j)))) := rfl
         rw [e]
         refine (stronglyMeasurable_chainMean κ (m + 1) (increments u) mku
-          (A := (Fin 0 → ℝ) × C(ℝ, ℝ)) Prod.snd measurable_snd _ ?_).aestronglyMeasurable
+          (A := (Fin 0 → ℝ) × C(ℝ, ℝ)) Prod.snd measurable_snd
+          (fun q => Fl (Ψ (fun i => q.2 (τ' i) (X i), fun j => q.1.2 (X j))))
+          ?_).aestronglyMeasurable
         refine (hK.continuous.comp cΨ).measurable.comp ((measurable_pi_iff.2 fun i => ?_).prodMk
           (measurable_pi_iff.2 fun j => ?_))
         · exact (continuous_eval_const (X i)).measurable.comp

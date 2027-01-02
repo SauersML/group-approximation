@@ -665,8 +665,6 @@ theorem tendsto_heights_of_oneTime (hd : 0 < drift p) (H : EveryStartN p 1)
     have next := IH u' u0' um' (A × Marks ℤ) (μ.prod (clockLaw ℤ)) S' mS' hev' hfair' d' V' mV'
       ν' hlaw' s (F.compContinuous ⟨_, cG⟩)
     -- the limit
-    have : IsMarkovKernel ((chainKernel κ (n + 1) (increments u)).comap
-        (Prod.snd : (Fin d → ℝ) × C(ℝ, ℝ) → C(ℝ, ℝ)) measurable_snd) := inferInstance
     set R : Measure (((Fin d → ℝ) × C(ℝ, ℝ)) × (Fin (n + 1) → C(ℝ, ℝ))) :=
       ν.compProd ((chainKernel κ (n + 1) (increments u)).comap Prod.snd measurable_snd) with hR
     set J₀ : ((Fin d → ℝ) × C(ℝ, ℝ)) × (Fin (n + 1) → C(ℝ, ℝ)) →
