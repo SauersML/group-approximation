@@ -121,8 +121,8 @@ theorem scatter_eq_integral_pi (hB : ∀ j, ExpGrowth (B j)) (n j : ℕ) (v : �
         = if v ≤ b j then B j v else pathVal c b B n (j + 1) (v + c * a) t := by
       intro a t
       have h1 : (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0).symm (a, t)
-          = Fin.cons a t := by
-        change Fin.insertNth 0 a t = Fin.cons a t
+          = (Fin.cons a t : Fin (n + 1) → ℝ) := by
+        change Fin.insertNth 0 a t = (Fin.cons a t : Fin (n + 1) → ℝ)
         rw [Fin.insertNth_zero']
       rw [h1]
       simp only [pathVal, Fin.cons_zero, Fin.tail_cons]

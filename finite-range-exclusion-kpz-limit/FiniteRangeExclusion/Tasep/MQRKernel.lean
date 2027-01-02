@@ -37,7 +37,7 @@ theorem sumFrom_iterate_delta (w r : ℕ) (z : ℕ) :
       rw [if_neg (by omega)]
   | succ r ih =>
     rw [Function.iterate_succ', Function.comp_apply]
-    unfold sumFrom
+    change ∑' j : ℕ, sumFrom^[r + 1] (delta w) (z + j) = _
     rw [tsum_congr fun j => ih (z + j)]
     split_ifs with h
     swap
@@ -94,8 +94,6 @@ theorem tsum_qb_mul (r : ℕ) {f : ℕ → ℝ} (hf : Rapid f) :
     rw [Function.iterate_succ_apply, ← ih hf.sumFrom, ← tsum_sum_range_mul hg hf]
     refine tsum_congr fun u => ?_
     congr 1
-    have h := congrFun (sumFrom_iterate_delta u (r + 1) 0) 0
-    clear h
     induction u with
     | zero =>
       have h1 := qb_sub r 0
@@ -276,7 +274,7 @@ theorem sum_F_Phi (y : ℕ → ℤ) (t : ℝ) (m m' : ℕ) (v v' : ℤ) :
         + (if m < m' then qb (m' - m - 1) (v' - v) else 0) := by
   set c : ℕ → ℝ := fun l => if m < l then
     Rop t (fun u => qb (l - m - 1) (u - v)) (y l) else 0 with hc
-  have h1 : ∀ l, F ((l : ℤ) - m) t (v - y l) = Hpair t l (m + 1) (v - y l) + c l := by
+  have h1 : ∀ l : ℕ, F ((l : ℤ) - m) t (v - y l) = Hpair t l (m + 1) (v - y l) + c l := by
     intro l
     by_cases h : m < l
     swap
