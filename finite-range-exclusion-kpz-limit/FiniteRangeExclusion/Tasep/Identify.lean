@@ -81,8 +81,14 @@ theorem limitKernel_eq [IsProbabilityMeasure P] (hW : StandardBM P W) {T : ℝ} 
     congr 1
     unfold hitKernel
     classical
-    rw [integral_congr_ae (ae_of_all _ fun ω : Ω × Ω => limitVal_eq hW hT h (-X y.1) a y.2 ω),
-      integral_fun_fst, probReal_univ, one_smul]
+    rw [integral_congr_ae (ae_of_all _ fun ω : Ω × Ω => limitVal_eq hW hT h (-X y.1) a y.2 ω)]
+    symm
+    refine (integral_fun_fst (μ := P) (ν := P) (fun ω : Ω =>
+      if (hitTimes (fun z => -h z) (-a) fun y => -W y ω).Nonempty then
+        sKernel T (-X y.1 - ↑(sInf (hitTimes (fun z => -h z) (-a) fun y => -W y ω)))
+          (-a + √2 * -W (sInf (hitTimes (fun z => -h z) (-a) fun y => -W y ω)) ω) y.2
+      else 0)).trans ?_
+    rw [probReal_univ, one_smul]
   rw [hint]
   unfold limitKernel heatKernel
   have hlt : -X x.1 < -X y.1 ↔ x.1 < y.1 := by rw [neg_lt_neg_iff, hX.lt_iff_gt]

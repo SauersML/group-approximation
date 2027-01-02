@@ -203,7 +203,7 @@ theorem abs_twoSided_le [IsProbabilityMeasure P] (hW : StandardBM P B) {t : ℝ}
   set βp : ℝ≥0 → ℝ := fun y => h y with hβp
   set Vm : ℝ≥0 → ℝ → ℝ := fun y p => S t (-x - y) (u - p) with hVm
   set Vp : ℝ≥0 → ℝ → ℝ := fun y p => S t (x' - y) (u' - p) with hVp
-  have dm : Decays t βm (fun y p => Real.exp (lam * u) * Vm y p) A C1 := by
+  have dm : FarDecay t βm (fun y p => Real.exp (lam * u) * Vm y p) A C1 := by
     have le : ∀ y : ℝ≥0, βm y ≤ A * (1 + y) := by
       intro y
       have := hA (-(y : ℝ))
@@ -218,7 +218,7 @@ theorem abs_twoSided_le [IsProbabilityMeasure P] (hW : StandardBM P B) {t : ℝ}
     refine (mul_le_mul_of_nonneg_left b (Real.exp_pos _).le).trans_eq ?_
     rw [Real.exp_neg (lam * u)]
     field_simp
-  have dp : Decays t βp (fun y p => Real.exp (lam * u') * Vp y p) A C2 := by
+  have dp : FarDecay t βp (fun y p => Real.exp (lam * u') * Vp y p) A C2 := by
     have le : ∀ y : ℝ≥0, βp y ≤ A * (1 + y) := by
       intro y
       have := hA (y : ℝ)
@@ -319,7 +319,7 @@ noncomputable def frontMain (P : Measure Ω) (B : ℝ≥0 → Ω → ℝ) (h : �
     * scatterInf P B (fun y => h ((y : ℝ) - L))
         (fun y p => S t (x' - ((y : ℝ) - L)) (u' - p)) v
 
-theorem abs_hitValueInf_le {t A C : ℝ} {β : ℝ≥0 → ℝ} {V : ℝ≥0 → ℝ → ℝ} (h : Decays t β V A C)
+theorem abs_hitValueInf_le {t A C : ℝ} {β : ℝ≥0 → ℝ} {V : ℝ≥0 → ℝ → ℝ} (h : FarDecay t β V A C)
     {w : ℝ≥0 → ℝ} (hw : Continuous w) (v : ℝ) : |hitValueInf β V w v| ≤ C := by
   unfold hitValueInf
   split_ifs with hl
@@ -351,7 +351,7 @@ theorem tendsto_hitValue_hitValueInf (β : ℝ≥0 → ℝ) (V : ℝ≥0 → ℝ
     exact fun hc => hf (hc.trans ENNReal.coe_lt_top)
 
 theorem ae_measurable_hitValueInf [IsProbabilityMeasure P] (hW : StandardBM P B)
-    {t A C : ℝ} {β : ℝ≥0 → ℝ} {V : ℝ≥0 → ℝ → ℝ} (h : Decays t β V A C) :
+    {t A C : ℝ} {β : ℝ≥0 → ℝ} {V : ℝ≥0 → ℝ → ℝ} (h : FarDecay t β V A C) :
     ∀ᵐ v : ℝ, AEStronglyMeasurable (fun ω => hitValueInf β V (fun y => B y ω) v) P := by
   have hT : Tendsto (fun i : ℕ => (i : ℝ≥0) + 1) atTop atTop :=
     tendsto_atTop_mono (fun i => le_add_of_nonneg_right zero_le_one) tendsto_natCast_atTop_atTop
@@ -367,7 +367,7 @@ theorem exists_front_data [IsProbabilityMeasure P] (hW : StandardBM P B) {t : �
     (x' : ℝ) {h : ℝ → ℝ} (hh : Continuous h) {A : ℝ} (hA : ∀ y, |h y| ≤ A * (1 + |y|))
     (L : ℝ≥0) (M : ℝ) {lam : ℝ} (hlam : 0 ≤ lam) :
     ∃ A' C K : ℝ, 0 ≤ C ∧ 0 ≤ K ∧
-      (∀ u' : ℝ, -M ≤ u' → Decays t (fun y => h ((y : ℝ) - L))
+      (∀ u' : ℝ, -M ≤ u' → FarDecay t (fun y => h ((y : ℝ) - L))
         (fun y p => S t (x' - ((y : ℝ) - L)) (u' - p)) A' C) ∧
       ∀ u' : ℝ, -M ≤ u' → ∀ R : ℝ≥0, 0 < R → ∀ᵐ v : ℝ,
         |scatterBM P B (fun y => h ((y : ℝ) - L))
@@ -379,7 +379,7 @@ theorem exists_front_data [IsProbabilityMeasure P] (hW : StandardBM P B) {t : �
   set A' : ℝ := A * (1 + L) with hA'
   have hA'0 : 0 ≤ A' := mul_nonneg hA0 (by positivity)
   obtain ⟨C, hC, b⟩ := exists_abs_S_shift_le ht (x' + L) A' M 0 hA'0 le_rfl
-  have dec : ∀ u' : ℝ, -M ≤ u' → Decays t (fun y => h ((y : ℝ) - L))
+  have dec : ∀ u' : ℝ, -M ≤ u' → FarDecay t (fun y => h ((y : ℝ) - L))
       (fun y p => S t (x' - ((y : ℝ) - L)) (u' - p)) A' C := by
     intro u' hu'
     have le : ∀ y : ℝ≥0, h ((y : ℝ) - L) ≤ A' * (1 + y) := by
@@ -411,7 +411,7 @@ theorem exists_front_majorant [IsProbabilityMeasure P] (hW : StandardBM P B) {t 
     (x x' : ℝ) {h : ℝ → ℝ} (hh : Continuous h) {A : ℝ} (hA : ∀ y, |h y| ≤ A * (1 + |y|))
     (L : ℝ≥0) (M : ℝ) :
     ∃ A' C : ℝ, ∃ D : ℝ → ℝ, Integrable D ∧
-      (∀ u' : ℝ, -M ≤ u' → Decays t (fun y => h ((y : ℝ) - L))
+      (∀ u' : ℝ, -M ≤ u' → FarDecay t (fun y => h ((y : ℝ) - L))
         (fun y p => S t (x' - ((y : ℝ) - L)) (u' - p)) A' C) ∧
       ∀ u u' : ℝ, -M ≤ u → -M ≤ u' → ∀ R : ℝ≥0, 0 < R → ∀ᵐ v : ℝ,
         |S t (-x - L) (u - v) * scatterBM P B (fun y => h ((y : ℝ) - L))

@@ -248,7 +248,10 @@ theorem measurePreserving_restrict_weights {m n m' n' : ℕ} (e : Fin m' × Fin 
       · obtain ⟨c, rfl⟩ := hd
         rw [hs'e]
         exact h c
-      · simp [hs', dif_neg hd]
+      · rw [hs']
+        dsimp only
+        rw [dif_neg hd]
+        trivial
     · intro h c
       rw [← hs'e]
       exact h (e c)
@@ -259,7 +262,10 @@ theorem measurePreserving_restrict_weights {m n m' n' : ℕ} (e : Fin m' × Fin 
   · rw [prod_image he.injOn]
     exact prod_congr rfl fun c _ => by rw [hs'e]
   · have : ¬ ∃ c, e c = d := fun ⟨c, hc⟩ => hd (mem_image.2 ⟨c, mem_univ _, hc⟩)
-    simp [hs', dif_neg this]
+    rw [hs']
+    dsimp only
+    rw [dif_neg this]
+    exact measure_univ
 
 theorem measurable_lppValue {m n : ℕ} (b : ℕ → ℕ) (i j : ℕ) :
     Measurable fun p : LWeights m n × LState m n => lppValue b p.2 p.1 i j := by
@@ -463,7 +469,8 @@ theorem measure_block_le {m n : ℕ} {b : ℕ → ℕ} (hb : Antitone b) {i₁ j
           rw [lpp_eq_lppB]
           refine lppB_congr b' (i₀ := m') (j₀ := n') (fun i j _ _ => ?_) (fun a c ha hc => ?_)
             m' n' le_rfl le_rfl
-          · simp only [hβ', max_eq_left (hpos i j), hA, hB]
+          · simp only [hβ']
+            exact max_eq_left (hpos i j)
           · unfold wext
             rw [dif_pos (⟨by omega, by omega⟩ : a + i₁ < m ∧ c + j₁ < n),
               dif_pos (⟨ha, hc⟩ : a < m' ∧ c < n')]

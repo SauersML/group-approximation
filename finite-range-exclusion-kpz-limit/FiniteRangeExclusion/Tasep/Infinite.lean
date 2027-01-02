@@ -137,7 +137,7 @@ noncomputable def scatterInf (β : ℝ≥0 → ℝ) (V : ℝ≥0 → ℝ → ℝ
   ∫ ω, hitValueInf β V (fun y => W y ω) v ∂P
 
 /-- The hypotheses on a barrier of linear growth and values of cubic decay. -/
-structure Decays (t : ℝ) (β : ℝ≥0 → ℝ) (V : ℝ≥0 → ℝ → ℝ) (A C : ℝ) : Prop where
+structure FarDecay (t : ℝ) (β : ℝ≥0 → ℝ) (V : ℝ≥0 → ℝ → ℝ) (A C : ℝ) : Prop where
   cont_barrier : Continuous β
   cont_value : Continuous (Function.uncurry V)
   nonneg_slope : 0 ≤ A
@@ -148,14 +148,14 @@ structure Decays (t : ℝ) (β : ℝ≥0 → ℝ) (V : ℝ≥0 → ℝ → ℝ) 
 
 variable {t A C : ℝ} {β : ℝ≥0 → ℝ} {V : ℝ≥0 → ℝ → ℝ}
 
-theorem Decays.bounded (h : Decays t β V A C) (y : ℝ≥0) (p : ℝ) (hp : p ≤ β y) :
+theorem FarDecay.bounded (h : FarDecay t β V A C) (y : ℝ≥0) (p : ℝ) (hp : p ≤ β y) :
     |V y p| ≤ C := by
   refine (h.value_le y p hp).trans (mul_le_of_le_one_right h.nonneg_const
     (Real.exp_le_one_iff.2 ?_))
   have : 0 ≤ (y : ℝ) ^ 3 / (3 * t ^ 2) := by positivity
   linarith
 
-theorem Decays.abs_hitValue_le (h : Decays t β V A C) {w : ℝ≥0 → ℝ} (hw : Continuous w)
+theorem FarDecay.abs_hitValue_le (h : FarDecay t β V A C) {w : ℝ≥0 → ℝ} (hw : Continuous w)
     (T : ℝ≥0) (v : ℝ) : |hitValue β V T w v| ≤ C := by
   unfold hitValue
   split_ifs with hl
@@ -169,7 +169,7 @@ theorem Decays.abs_hitValue_le (h : Decays t β V A C) {w : ℝ≥0 → ℝ} (hw
   exact h.bounded _ _ (by linarith)
 
 theorem ae_aestronglyMeasurable_hitValue [IsProbabilityMeasure P] (hW : StandardBM P W)
-    (h : Decays t β V A C) {T : ℝ≥0} (hT : 0 < T) :
+    (h : FarDecay t β V A C) {T : ℝ≥0} (hT : 0 < T) :
     ∀ᵐ v : ℝ, AEStronglyMeasurable (fun ω => hitValue β V T (fun y => W y ω) v) P := by
   set g : Ω → ℝ≥0 → ℝ := fun ω y => β y - √2 * W y ω with hg
   have hgc : ∀ ω, Continuous (g ω) := fun ω =>
@@ -215,7 +215,7 @@ theorem ae_aestronglyMeasurable_hitValue [IsProbabilityMeasure P] (hW : Standard
 /-- A bound for scattering that depends only on the constants of the decay. -/
 theorem exists_uniform_scatterBM_bound [IsProbabilityMeasure P] (hW : StandardBM P W)
     (ht : 0 < t) {A C : ℝ} (hA : 0 ≤ A) (hC : 0 ≤ C) {lam : ℝ} (hlam : 0 ≤ lam) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ (β : ℝ≥0 → ℝ) (V : ℝ≥0 → ℝ → ℝ), Decays t β V A C → ∀ T : ℝ≥0, 0 < T →
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (β : ℝ≥0 → ℝ) (V : ℝ≥0 → ℝ → ℝ), FarDecay t β V A C → ∀ T : ℝ≥0, 0 < T →
       ∀ᵐ v : ℝ, |scatterBM P W β V T v| ≤ K * Real.exp (-(lam * v)) := by
   set c : ℝ := lam * A + lam ^ 2 with hc
   have hc0 : 0 ≤ c := by positivity
@@ -267,8 +267,8 @@ theorem exists_uniform_scatterBM_bound [IsProbabilityMeasure P] (hW : StandardBM
   linarith
 
 /-- A bound for scattering that does not depend on the time horizon. -/
-theorem Decays.exists_bound [IsProbabilityMeasure P] (hW : StandardBM P W) (ht : 0 < t)
-    (h : Decays t β V A C) {lam : ℝ} (hlam : 0 ≤ lam) :
+theorem FarDecay.exists_bound [IsProbabilityMeasure P] (hW : StandardBM P W) (ht : 0 < t)
+    (h : FarDecay t β V A C) {lam : ℝ} (hlam : 0 ≤ lam) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ T : ℝ≥0, 0 < T →
       ∀ᵐ v : ℝ, |scatterBM P W β V T v| ≤ K * Real.exp (-(lam * v)) := by
   obtain ⟨K, hK, b⟩ := exists_uniform_scatterBM_bound hW ht h.nonneg_slope h.nonneg_const hlam
@@ -276,7 +276,7 @@ theorem Decays.exists_bound [IsProbabilityMeasure P] (hW : StandardBM P W) (ht :
 
 /-- Scattering up to a horizon converges as the horizon goes to infinity. -/
 theorem ae_tendsto_scatterBM [IsProbabilityMeasure P] (hW : StandardBM P W)
-    (h : Decays t β V A C) {T : ℕ → ℝ≥0} (hT0 : ∀ i, 0 < T i) (hT : Tendsto T atTop atTop) :
+    (h : FarDecay t β V A C) {T : ℕ → ℝ≥0} (hT0 : ∀ i, 0 < T i) (hT : Tendsto T atTop atTop) :
     ∀ᵐ v : ℝ, Tendsto (fun i => scatterBM P W β V (T i) v) atTop
       (𝓝 (scatterInf P W β V v)) := by
   have hm : ∀ᵐ v : ℝ, ∀ i,

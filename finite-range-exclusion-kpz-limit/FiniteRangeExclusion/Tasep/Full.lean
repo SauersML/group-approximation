@@ -25,7 +25,7 @@ open Airy Donsker
 /-- The Airy values along a barrier of linear growth decay. -/
 theorem decays_S {t : ℝ} (ht : 0 < t) (x u : ℝ) {β : ℝ≥0 → ℝ} (hβ : Continuous β) {A : ℝ}
     (hA0 : 0 ≤ A) (hA : ∀ y : ℝ≥0, |β y| ≤ A * (1 + y)) :
-    ∃ C : ℝ, Decays t β (fun y p => S t (x - y) (u - p)) A C := by
+    ∃ C : ℝ, FarDecay t β (fun y p => S t (x - y) (u - p)) A C := by
   obtain ⟨C, hC, b⟩ := exists_abs_S_le_cubic ht x (A := |u| + A) (by positivity)
   refine ⟨C, hβ, ?_, hA0, hC, fun y => (le_abs_self _).trans (hA y), fun y p hp => ?_⟩
   · have := continuous_airyValue ht x u 0
@@ -59,8 +59,8 @@ theorem scatterBM_of_le [IsProbabilityMeasure P] (hW : StandardBM P W)
   simp only [e]
   rw [integral_const, probReal_univ, one_smul]
 
-theorem Decays.aestronglyMeasurable_scatterBM [IsProbabilityMeasure P] (hW : StandardBM P W)
-    (h : Decays t β V A C) {T : ℝ≥0} (hT : 0 < T) :
+theorem FarDecay.aestronglyMeasurable_scatterBM [IsProbabilityMeasure P] (hW : StandardBM P W)
+    (h : FarDecay t β V A C) {T : ℝ≥0} (hT : 0 < T) :
     AEStronglyMeasurable (scatterBM P W β V T) volume := by
   set s : ℕ → ℝ≥0 := fun i => T / (i + 1) with hs
   have hs0 : ∀ i, 0 < s i := fun i => div_pos hT (by positivity)
@@ -110,11 +110,11 @@ theorem tendsto_integral_twoSided [IsProbabilityMeasure P] (hW : StandardBM P W)
   set βp : ℝ≥0 → ℝ := fun y => h y with hβp
   set Vm : ℝ≥0 → ℝ → ℝ := fun y p => S t (-x - y) (u - p) with hVm
   set Vp : ℝ≥0 → ℝ → ℝ := fun y p => S t (x' - y) (u' - p) with hVp
-  obtain ⟨Cm, dm⟩ : ∃ C, Decays t βm Vm A C := by
+  obtain ⟨Cm, dm⟩ : ∃ C, FarDecay t βm Vm A C := by
     refine decays_S ht (-x) u (hh.comp NNReal.continuous_coe.neg) hA0 fun y => ?_
     have := hA (-(y : ℝ))
     rwa [abs_neg, NNReal.abs_eq] at this
-  obtain ⟨Cp, dp⟩ : ∃ C, Decays t βp Vp A C := by
+  obtain ⟨Cp, dp⟩ : ∃ C, FarDecay t βp Vp A C := by
     refine decays_S ht x' u' (hh.comp NNReal.continuous_coe) hA0 fun y => ?_
     have := hA (y : ℝ)
     rwa [NNReal.abs_eq] at this
