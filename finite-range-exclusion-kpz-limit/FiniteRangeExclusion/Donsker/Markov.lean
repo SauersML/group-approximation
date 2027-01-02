@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import FiniteRangeExclusion.Donsker.Start
-public import FiniteRangeExclusion.Bridge.Chain
+public import FiniteRangeExclusion.Bridge.Walk
 public import FiniteRangeExclusion.Bridge.State
 
 /-!
@@ -202,6 +202,7 @@ theorem ae_runFinite_eq (hp : p.support.Nonempty) (N : ℕ) {t : ℝ} (ht : 0 �
   refine ⟨⟨l, hl⟩, fun η => ?_⟩
   rw [stateAt_eq _ _ hl, runFinite_eq _ hp box ω hpos hl]
 
+set_option maxHeartbeats 1600000 in
 /-- **The Markov property of the box process.** -/
 theorem lintegral_box_add (hp : p.support.Nonempty) (N : ℕ) {s : ℝ} (hs : 0 ≤ s) {u : ι → ℝ}
     (hu : ∀ i, 0 ≤ u i) (η : Config) (F : Config × ℤ → (ι → Config × ℤ) → ℝ≥0∞) :
@@ -369,6 +370,7 @@ theorem measure_state_ne_times (hp : p.support.Nonempty) {u : ι → ℝ} (hu : 
   rw [e]
   exact (measure_biUnion_finset_le _ _).trans (Finset.sum_le_sum fun i _ => hC i η N)
 
+set_option maxHeartbeats 1600000 in
 /-- **The Markov property for local test functions.** -/
 theorem lintegral_state_add_local (hp : p.support.Nonempty) {s : ℝ} (hs : 0 ≤ s) {u : ι → ℝ}
     (hu : ∀ i, 0 ≤ u i) (η : Config) {L : ℝ} {M : ℝ≥0∞} (hM : M ≠ ∞)

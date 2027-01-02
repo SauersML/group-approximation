@@ -115,7 +115,7 @@ theorem rescale_congr {η η' : Config} {T c X N : ℝ}
       rw [Int.cast_add, Int.cast_one]
       exact abs_le.2 ⟨by linarith, by linarith⟩)
   unfold rescale interp
-  rw [← hz, e1, e2]
+  simp only [← hz, e1, e2]
 
 theorem rescale_shift (T c c' : ℝ) (η : Config) (b k : ℤ) (X : ℝ) :
     rescale T c (heightOf η (b - 2 * k)) X =
@@ -185,6 +185,7 @@ theorem measurable_restart (p : ℤ →₀ ℝ≥0) (T t : ℝ) (η : Config) (a
   exact m.fst.prodMk
     ((measurable_of_countable fun f : ℤ => a + 2 * f - 2 * ⌊t * T / 4⌋).comp m.snd)
 
+set_option maxHeartbeats 1600000 in
 /-- The state at one time converges in law, as a random start. -/
 theorem tendsto_restart (H : EveryStartN p 1) (Ht : TightAt p) (η : ℝ → Config) (a : ℝ → ℤ)
     (ha : ∀ T, Even (a T)) (A : ℝ) (hA : ∀ᶠ T in atTop, ∀ X,
@@ -233,7 +234,8 @@ theorem tendsto_restart (H : EveryStartN p 1) (Ht : TightAt p) (η : ℝ → Con
         -scaledHeight (exclusion p) (drift p) T ω (η T) (a T) t0 (X i) with hobs
       have mobs : ∀ T, Measurable (obs T) := fun T => measurable_pi_iff.2 fun i =>
         ((measurable_scaledHeight p _ _ _ _).comp
-          (measurable_const.prodMk measurable_id (x := (η T, a T)))).neg
+          (measurable_const.prodMk measurable_id :
+          Measurable fun ω : Marks ℤ => ((η T, a T), ω))).neg
       have conv : Tendsto (fun T => ∫ ω, Fb (obs T ω) ∂(clockLaw ℤ)) atTop
           (𝓝 (pathMeanFrom κ (fun _ : Fin 1 => t0) (-h₀)
             (fun r => Fb (fun i => r (Fin.succ 0) (X i))))) :=
@@ -301,6 +303,7 @@ theorem tendsto_restart (H : EveryStartN p 1) (Ht : TightAt p) (η : ℝ → Con
     (G.compContinuous ⟨fun z : Unit → C(ℝ, ℝ) => z (), continuous_apply ()⟩)
   exact main
 
+set_option maxHeartbeats 1600000 in
 /-- One more time. -/
 theorem everyStartN_succ (hd : 0 < drift p) (H : EveryStartN p 1) (Ht : TightAt p) {m : ℕ}
     (IH : EveryStartN p (m + 1)) : EveryStartN p (m + 2) := by
@@ -348,7 +351,8 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : EveryStartN p 1) (Ht : TightAt 
     -scaledHeight (exclusion p) (drift p) T ω (η T) (a T) (t (τ i)) (X i) with hobs
   have mobs : ∀ T, Measurable (obs T) := fun T => measurable_pi_iff.2 fun i =>
     ((measurable_scaledHeight p _ _ _ _).comp
-      (measurable_const.prodMk measurable_id (x := (η T, a T)))).neg
+      (measurable_const.prodMk measurable_id :
+          Measurable fun ω : Marks ℤ => ((η T, a T), ω))).neg
   set Z : ℝ → Marks ℤ × Marks ℤ → (Fin n → ℝ) := fun T w i =>
     if τ i = 0 then -prof T (S T w.1) (X i)
     else -scaledHeight (exclusion p) (drift p) T w.2 (S T w.1).1 (S T w.1).2 (u (τ' i)) (X i)

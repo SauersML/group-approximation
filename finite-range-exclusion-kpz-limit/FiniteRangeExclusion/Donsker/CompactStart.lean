@@ -82,6 +82,7 @@ theorem clip_eq {M : ℝ} {f : C(ℝ, ℝ)} (h : f ∈ bounded M) : clip M f = f
   change max (-(M * (1 + |X|))) (min (f X) (M * (1 + |X|))) = f X
   rw [min_eq_left h2, max_eq_right h1]
 
+set_option maxHeartbeats 1600000 in
 /-- **Random starts, uniformly on compact sets.** -/
 theorem randomStart_compact {p : ℤ →₀ ℝ≥0} {m : ℕ} (H : EveryStartN p m)
     {A : Type} [MeasurableSpace A] (μ : Measure A) [IsProbabilityMeasure μ]
@@ -389,7 +390,9 @@ theorem randomStart_compact {p : ℤ →₀ ℝ≥0} {m : ℕ} (H : EveryStartN 
     (hf X).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))
   have bad : ∀ᶠ T in atTop, μ.real {α | prof T (S T α) ∉ bounded M} ≤ e := by
     filter_upwards [hM₀] with T hT
-    exact (measureReal_mono (fun α h c => h (sub c)) (measure_ne_top _ _)).trans hT
+    have le : {α | prof T (S T α) ∉ bounded M} ⊆ {α | prof T (S T α) ∉ bounded M₀} :=
+      fun α (h : prof T (S T α) ∉ bounded M) (c : prof T (S T α) ∈ bounded M₀) => h (sub c)
+    exact (measureReal_mono le (measure_ne_top _ _)).trans hT
   -- the same for the limit
   have negb : ∀ f : C(ℝ, ℝ), f ∈ bounded M → -f ∈ bounded M := fun f hf X => by
     rw [ContinuousMap.neg_apply, abs_neg]
@@ -497,7 +500,7 @@ theorem randomStart_compact {p : ℤ →₀ ℝ≥0} {m : ℕ} (H : EveryStartN 
             tendsto_one_div_add_atTop_nhds_zero_nat
         have bd : ∀ j, prof (Ts j) (S (Ts j) (αs j)) ∈ bounded (M + 3) := fun j X =>
           (h4 j X).trans (mul_le_mul_of_nonneg_right (by linarith) (by positivity))
-        obtain ⟨ms, h⟩ := cc M M0 x hx Ts (fun j => S (Ts j) (αs j)) Tsinf
+        obtain ⟨ms, -, h⟩ := cc M M0 x hx Ts (fun j => S (Ts j) (αs j)) Tsinf
           (fun j => hev _ _) bd conv
         obtain ⟨j, hj⟩ := (Metric.tendsto_nhds.1 h ε' hε').exists
         rw [Real.dist_eq] at hj

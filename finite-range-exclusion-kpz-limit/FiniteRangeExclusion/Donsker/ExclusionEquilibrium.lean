@@ -302,9 +302,13 @@ theorem closure_oriented {p : ℤ →₀ ℝ≥0} (h : Generates p) :
       · have c' : -u ∈ {v : ℤ | 0 < q v} := c
         have := AddSubgroup.neg_mem _ (AddSubgroup.subset_closure c')
         rwa [neg_neg] at this
-    rcases add_pos_iff.1 hv with c | c
+    have hv' : 0 < p v + p (-v) := hv
+    by_cases c : 0 < p v
     · exact key v c
-    · have := AddSubgroup.neg_mem _ (key (-v) c)
+    · have c' : 0 < p (-v) := by
+        rw [nonpos_iff_eq_zero.1 (not_lt.1 c), zero_add] at hv'
+        exact hv'
+      have := AddSubgroup.neg_mem _ (key (-v) c')
       rwa [neg_neg] at this
   unfold oriented
   split
