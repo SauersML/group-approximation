@@ -348,7 +348,8 @@ theorem exists_direction_tau (hδ : 0 ≤ δ) (hr0 : 0 < r) (hr : r < T.ρ) {p :
       have h2 : HasDerivAt (bump r) d ((1 + (0 : ℝ)) ^ 2 * a) := by
         rw [h1]
         exact Hd
-      exact HasDerivAt.comp (0 : ℝ) h2 hinner
+      have h3 := h2.comp (0 : ℝ) hinner
+      exact h3
     have htot : HasDerivAt (fun s => D.tauSum r (c s)) (2 * (d * (2 * a))) 0 :=
       ((hb.const_mul 2).const_add (D.tauSum r p - D.tau r v p)).congr_of_eventuallyEq heq1
     have h := D.fderiv_tauSum_eq hcd htot
