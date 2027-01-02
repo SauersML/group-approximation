@@ -177,7 +177,10 @@ theorem ringAverage_config {m : ℕ} [NeZero (2 * m)] {W : Finset ℤ}
   rw [tsum_eq_sum (s := fin.toFinset)
     (f := fun h : RingHeight (2 * m) => if h.1 0 = 0 then G (proj h).1 else 0)
     (fun h hh => if_neg fun a => hh (fin.mem_toFinset.2 a))]
-  rw [sum_congr rfl fun h hh => if_pos (fin.mem_toFinset.1 hh)]
+  have e0 : ∀ h ∈ fin.toFinset,
+      (if h.1 0 = 0 then G (proj h).1 else 0) = G (proj h).1 :=
+    fun h hh => if_pos (show h.1 0 = 0 from fin.mem_toFinset.1 hh)
+  rw [sum_congr rfl e0]
   rw [← sum_fiberwise_of_maps_to (g := Q) (t := W.powerset)
     (fun h _ => Finset.mem_powerset.2 (Finset.filter_subset _ _)), mul_sum]
   refine sum_congr rfl fun P hP => ?_
