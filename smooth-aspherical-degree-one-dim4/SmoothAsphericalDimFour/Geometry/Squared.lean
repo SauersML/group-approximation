@@ -376,6 +376,6 @@ theorem exists_squares_planeData {κ η : ℝ} (hκ : 0 < κ) (hκ' : κ ≤ 1 /
       · exact absurd h0 (hne.map).ne_empty
       · exact ⟨t.v, t.i, t.j, t.σ, t.ς, t.even, t.ne, t.hσ, t.hς,
           fun d hd => t.sub_mem_tri (hs hd)⟩)
-  exact ⟨D, fun S => by rw [hD], hw, fun S hS => hpt S (hD ▸ hS)⟩
+  exact ⟨D, fun S => by rw [hD], hw, fun S hS => hpt S (by rwa [hD] at hS)⟩
 
 end SmoothAsphericalDimFour.Planes
