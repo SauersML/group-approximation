@@ -41,13 +41,14 @@ theorem exists_log_mass_cells {c : ℝ} (hc : 160 ≤ c) : ∃ β₀ : ℝ, ∀ 
           Q ⊆ Q₁ ∧ Q₁.image (fun x ↦ x + -pin Q₀ R) = Q₀) ∧
         ∃ Q₂ Rm'', Env g Q₂ H L M Rm'' (rest a) (family a) ∧ Room H (Rm'' + 2) ∧ Q ⊆ Q₂ ∧
           Q₂.image mirrorCell = Q₀.image fun x ↦ x + pin Q₀ (R.image mirrorCell)) →
-      ∀ (D : Finset (Cell 2) → ℕ), (∀ R ∈ 𝒦, ∀ y ∈ R, ∀ z ∉ Q, D R ≤ Groups.gap y z) →
+      ∀ (D : Finset (Cell 2) → ℕ), (∀ R ∈ smallSets r N₀ ρ₀ a 𝒦, ∀ y ∈ R, ∀ z ∉ Q, D R ≤ Groups.gap y z) →
       ∀ (Pl : Finset (Plaq 2)), (∀ R ∈ 𝒦, ∀ q ∈ relPlaq r R a, q ∈ Pl) →
       ∀ (U : Finset (Cell 2)), (∀ R ∈ 𝒦, ∀ p ∈ relBig N₀ R (Groups.plaqs a), p.1 ∈ U) →
       (∀ u ∈ U, 1 ≤ Groups.plaqs a u) → ∀ B : ℕ, (∀ u, Groups.plaqs a u ≤ B) →
-      ∀ (dP : Plaq 2 → ℕ), (∀ R ∈ 𝒦, ∀ q ∈ relPlaq r R a, dP q ≤ R.card + (r + 1) + D R) →
-      ∀ (dU : Cell 2 → ℕ), (∀ R ∈ 𝒦, ∀ p ∈ relBig N₀ R (Groups.plaqs a),
-        dU p.1 ≤ R.card + (2 * Nat.sqrt (Groups.plaqs a p.1) + 2) + D R) →
+      ∀ (dP : Plaq 2 → ℕ), (∀ R ∈ smallSets r N₀ ρ₀ a 𝒦,
+        ∀ q ∈ relPlaq r R a, dP q ≤ R.card + (r + 1) + D R) →
+      ∀ (dU : Cell 2 → ℕ), (∀ R ∈ smallSets r N₀ ρ₀ a 𝒦,
+        ∀ p ∈ relBig N₀ R (Groups.plaqs a), dU p.1 ≤ R.card + (2 * Nat.sqrt (Groups.plaqs a p.1) + 2) + D R) →
         |Real.log (∑ U ∈ stepClass g Q H M (rest a) (family a),
               Bubbles.massOf β (ground g) (cylinder Q H H) U) -
             (Real.log (InterfaceWeight.scale β (ground g) (cylinder Q H H)) +
@@ -75,9 +76,9 @@ theorem exists_log_mass_cells {c : ℝ} (hc : 160 ≤ c) : ∃ β₀ : ℝ, ∀ 
   · have mem : ∀ R ∈ smallSets r N₀ ρ₀ a 𝒦, R ∈ 𝒦 ∧ R.Nonempty ∧ FootLinked R := fun R hR ↦
       ⟨(mem_filter.1 hR).1, (mem_filter.1 hR).2.1⟩
     exact near β h₂ Q₀ Q H L M Rm r N₀ s σ a g _ good env room hr (fun R hR ↦ (mem R hR).2.2)
-      (fun R hR ↦ ⟨(mem R hR).2.1, boxes R hR⟩) D (fun R hR ↦ far R (mem R hR).1) Pl
+      (fun R hR ↦ ⟨(mem R hR).2.1, boxes R hR⟩) D far Pl
       (fun R hR ↦ hP R (mem R hR).1) U (fun R hR ↦ hU R (mem R hR).1) load dP
-      (fun R hR ↦ hdP R (mem R hR).1) dU (fun R hR ↦ hdU R (mem R hR).1)
+      hdP dU hdU
   · exact large β h₃ Q H L M Rm r N₀ s σ a g good env room hr 𝒦 ρ₀ Pl hP B hB U hU
 
 end ColdIsing.Stepped
