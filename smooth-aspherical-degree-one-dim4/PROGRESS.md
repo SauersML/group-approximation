@@ -48,12 +48,15 @@ CI: the step "Show the errors of all files at once" lists the errors of every fi
 * `Geometry/Graph.lean`: the analytic core of `lem:graph` (`exists_unique_graph`: exactly one `(θ, m)`
   with `Στ = 1` and angle sum `0`, uniformly in the simplex).
 
-CI: everything up to `Beta.lean` is green (run 53240864859, where only `Graph.lean` failed).
+* `Geometry/GraphL.lean`: `exists_unique_over`, the same for the planes of `L` over a point of `L_#`.
+* `Geometry/GraphSmooth.lean`: `contDiffAt_graph`, the point depends smoothly on the data.
 
-Next: apply `exists_unique_graph` to the planes of `L` (`Lsharp.exists_planeData_L`,
-`Lsharp.delta_subdivision` gives its hypotheses), then `lem:incl`. Still open: `lem:compl`, `lem:Y`,
-`lem:Theta`, `lem:torus` (the existing `Aspherical/Theta*.lean`, `TorusSpace.lean` do these for a fan
-model), the class `n` on `L`, `lem:U`, `lem:V`, the exchange, Davis, the degree argument.
+CI: library run green at 4a272ede83 (run 53245828210), no `sorry`.
+
+Next: assemble `z : O -> C` smooth near `L_#` and `lambda : O -> W` (`exists_unique_over` +
+`contDiffAt_graph`), then `lem:incl`, which needs `lem:Theta` and `lem:Y`. Still open: `lem:compl`,
+`lem:Y`, `lem:Theta`, `lem:torus` (the existing `Aspherical/Theta*.lean`, `TorusSpace.lean` do these for
+a fan model), the class `n` on `L`, `lem:U`, `lem:V`, the exchange, Davis, the degree argument.
 
 ## Open: `OpenDim4` (a `Witness 4`)
 DESIGN.md "from scratch" items 2-9, and:
