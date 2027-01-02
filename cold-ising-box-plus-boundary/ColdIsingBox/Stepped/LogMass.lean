@@ -24,7 +24,7 @@ open scoped Classical
 namespace ColdIsing.Stepped
 
 open Walls Walls.Compose Finset
-open Contours (Site)
+open Contours (Site cost)
 open ColdIsing.Columns (ground)
 open ColdIsing.Frame (cylinder)
 
