@@ -227,7 +227,7 @@ theorem tendsto_kernel_main [l.IsCountablyGenerated] {δ t : α → ℝ} {m m' :
     refine (mul_le_mul_of_nonneg_left h2 (by positivity)).trans_eq ?_
     ring
   refine ⟨fun L hL => ?_, fun {Ω} _ P _ W hW => ?_⟩
-  · obtain ⟨K, -, hK, -, hd⟩ := hdom L hL
+  · obtain ⟨K, K', hK, -, hd⟩ := hdom L hL
     set I := ∫ a : ℝ, Real.exp (-|a| / 2) with hI
     have hI0 : 0 ≤ I := integral_nonneg fun _ => Real.exp_nonneg _
     refine ⟨K * (Real.exp (1 / 2) * I), by positivity, ?_⟩
@@ -253,7 +253,7 @@ theorem tendsto_kernel_main [l.IsCountablyGenerated] {δ t : α → ℝ} {m m' :
     refine (mul_le_mul_of_nonneg_left hlb hE0).trans_eq ?_
     rw [hE]
     ring
-  · obtain ⟨K, -, hK, -, hd⟩ := hdom 0 le_rfl
+  · obtain ⟨K, K', hK, -, hd⟩ := hdom 0 le_rfl
     have hae := ae_ae_continuousAt_hit (P := P.prod P)
       (g := fun ω (σ : ℝ≥0) => twoSided (√2) W ω σ - h σ)
       (fun σ => by

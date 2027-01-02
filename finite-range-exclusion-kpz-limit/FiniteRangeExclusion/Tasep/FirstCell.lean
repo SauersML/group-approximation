@@ -393,7 +393,7 @@ theorem measurable_shiftW (S : Finset (Fin m × Fin n)) (s : ℝ) :
   refine Measurable.of_eval fun a => ?_
   unfold shiftW
   split_ifs
-  · exact (measurable_pi_apply a).add_const s
+  · exact (measurable_pi_apply a).add measurable_const
   · exact measurable_pi_apply a
 
 /-- The weights of the cells of `S` are all larger than `s`. -/
