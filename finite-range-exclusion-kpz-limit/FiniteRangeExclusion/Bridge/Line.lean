@@ -96,9 +96,9 @@ theorem lookProd_congr {R L : ℝ} {P : List Look} (hL : ∀ r ∈ P, |((r.site 
 theorem measurable_heightOf (x : ℤ) :
     Measurable fun S : Config × ℤ => (heightOf S.1 (2 * S.2) x : ℝ) := by
   have hs : ∀ y : ℤ, Measurable fun S : Config × ℤ => stepOf (S.1 y) := fun y =>
-    (measurable_of_countable (α := Bool) _).comp ((measurable_pi_apply y).comp measurable_fst)
+    (measurable_of_countable (fun b : Bool => stepOf b)).comp ((measurable_pi_apply y).comp measurable_fst)
   have ha : Measurable fun S : Config × ℤ => 2 * S.2 :=
-    (measurable_of_countable (α := ℤ) _).comp measurable_snd
+    (measurable_of_countable (fun z : ℤ => 2 * z)).comp measurable_snd
   refine (measurable_of_countable (α := ℤ) (fun z : ℤ => (z : ℝ))).comp ?_
   unfold heightOf
   split
@@ -212,12 +212,12 @@ theorem proj_height {m : ℕ} (y : RingHeight (2 * m)) (x : ℤ) :
   have step : ∀ z : ℤ, unroll y (z + 1) = unroll y z + stepOf ((proj y).1 z) := by
     intro z
     have h := y.2.2 (z : ZMod (2 * m))
-    simp only [unroll_apply, proj, Int.cast_add, Int.cast_one, stepOf]
+    simp only [unroll_apply, proj, Int.cast_add, Int.cast_one, stepOf, decide_eq_true_eq]
     by_cases d : Loops.Down y.1 (z : ZMod (2 * m))
-    · rw [decide_eq_true d, if_pos rfl]
+    · rw [if_pos d]
       unfold Loops.Down at d
       omega
-    · rw [decide_eq_false d, if_neg Bool.false_ne_true]
+    · rw [if_neg d]
       unfold Loops.Down at d
       omega
   have up : ∀ n : ℕ, unroll y n = unroll y 0 + ∑ z ∈ Finset.Ico (0 : ℤ) n, stepOf ((proj y).1 z) := by
@@ -462,9 +462,12 @@ theorem abs_ringAverage_sub_le {m : ℕ} [NeZero (2 * m)] {δ : ℝ} (F G : Ring
   have sums : ∀ F : RingHeight (2 * m) → ℝ,
       (∑' h : RingHeight (2 * m), if h.1 0 = 0 then F h else 0) = ∑ h ∈ fin.toFinset, F h := by
     intro F
-    rw [tsum_eq_sum (s := fin.toFinset) (fun h hh =>
-      if_neg fun a => hh (fin.mem_toFinset.2 a))]
-    exact sum_congr rfl fun h hh => if_pos (fin.mem_toFinset.1 hh)
+    rw [tsum_eq_sum (s := fin.toFinset)
+      (f := fun h : RingHeight (2 * m) => if h.1 0 = 0 then F h else 0)
+      (fun h hh => if_neg fun a => hh (fin.mem_toFinset.2 a))]
+    have e0 : ∀ h ∈ fin.toFinset, (if h.1 0 = 0 then F h else 0) = F h :=
+      fun h hh => if_pos (show h.1 0 = 0 from fin.mem_toFinset.1 hh)
+    exact sum_congr rfl e0
   have card : shapes (2 * m) = fin.toFinset.card := by
     rw [← tsum_shapes, sums, sum_const, nsmul_eq_mul, mul_one]
   have pos : (0 : ℝ) < shapes (2 * m) := by
@@ -610,11 +613,9 @@ theorem tendsto_ring_line (hp : p.support.Nonempty) {Φ : (ℝ → Config × ℤ
     exact hω ⟨t, ht, hc⟩
   obtain ⟨M0, hM0⟩ := exists_nat_gt L
   have ring_box : ∀ N, range p < N → ∀ M, N + range p + 1 + M0 ≤ M →
-      |(haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
-          ringAverage (2 * (M + 1)) (fun h =>
-            ∫ ω, Φ (ringAt p (loopClock hp (Nat.succ_pos M)) h ω) ∂(clockLaw ℤ))) -
-        (haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
-          ringAverage (2 * (M + 1)) (fun h => G N (proj h).1))| ≤ δ N := by
+      |ringAverage (2 * (M + 1)) (fun h =>
+            ∫ ω, Φ (ringAt p (loopClock hp (Nat.succ_pos M)) h ω) ∂(clockLaw ℤ)) -
+        ringAverage (2 * (M + 1)) (fun h => G N (proj h).1)| ≤ δ N := by
     intro N hN M hM
     haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
     have hm1 : N + range p + 1 < M + 1 := by omega
@@ -639,9 +640,8 @@ theorem tendsto_ring_line (hp : p.support.Nonempty) {Φ : (ℝ → Config × ℤ
       exact hω ⟨t, ht, hc'⟩
     exact abs_ringAverage_sub_le _ _ each
   have key : ∀ N, range p < N → ∀ e > 0, ∀ᶠ M : ℕ in atTop,
-      |(haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
-          ringAverage (2 * (M + 1)) (fun h =>
-            ∫ ω, Φ (ringAt p (loopClock hp (Nat.succ_pos M)) h ω) ∂(clockLaw ℤ))) - I|
+      |ringAverage (2 * (M + 1)) (fun h =>
+            ∫ ω, Φ (ringAt p (loopClock hp (Nat.succ_pos M)) h ω) ∂(clockLaw ℤ)) - I|
         ≤ δ N + ε N + e := by
     intro N hN e he
     have loc : ∀ η η' : Config,
