@@ -137,8 +137,7 @@ theorem isPointOf_translate (κ η μ : ℝ) (S : Finset (Fin 4 → ℤ)) (v : F
     (h : IsPointOf κ η μ (S.image fun d => d - v) a) : IsPointOf κ η μ S (a + pos v) := by
   have om : ∀ n : Fin 4 → ℤ, omega κ η n (a + pos v) = omega κ η (n - v) a := by
     intro n
-    have := omega_add κ η (n := n - v) hv a
-    rwa [add_sub_cancel] at this
+    exact omega_add κ η hv a
   intro d hd
   obtain ⟨h1, h2⟩ := h (d - v) (Finset.mem_image_of_mem _ hd)
   refine ⟨fun e he => ?_, fun u hu hus => ?_⟩
@@ -199,7 +198,7 @@ theorem two_le_sq {n m : Fin 4 → ℤ} (hn : IsVertex n) (hm : IsVertex m) (h :
       rw [Finset.sum_sub_distrib]
       exact (even_sum_of_isVertex n hn).sub (even_sum_of_isVertex m hm)
     have h2 : Even (∑ l, ((n l - m l) ^ 2 - (n l - m l))) := by
-      refine Finset.even_sum _ _ fun l _ => ?_
+      refine Finset.even_sum _ fun l _ => ?_
       have := Int.even_mul_pred_self (n l - m l)
       have e : (n l - m l) ^ 2 - (n l - m l) = (n l - m l) * (n l - m l - 1) := by ring
       rwa [e]
@@ -458,7 +457,9 @@ theorem surj_w {κ η : ℝ} (hη : η ≠ 0) {S : Finset (Fin 4 → ℤ)} (hS :
   set q : (Fin 4 → ℝ) → ℂ := fun x => ⟨∑ l, x l ^ 2, G η x⟩ with hq
   refine ⟨(a + pos v, z + q a - q (a + pos v)), fun d hd => ?_⟩
   have shift : ∀ n : Fin 4 → ℤ, omega κ η (v + n) (a + pos v) = omega κ η n a :=
-    fun n => omega_add κ η hv a
+    fun n => by
+      have := omega_add κ η (n := v + n) hv a
+      rwa [add_sub_cancel_left] at this
   have e : w κ η d (a + pos v, z + q a - q (a + pos v)) = w κ η (d - v) (a, z) := by
     have hs := shift (d - v)
     rw [add_sub_cancel] at hs

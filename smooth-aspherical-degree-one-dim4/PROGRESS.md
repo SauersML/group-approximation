@@ -28,6 +28,8 @@ CI: the step "Show the errors of all files at once" lists the errors of every fi
 * `Geometry/Lsharp.lean`: `lem:Lsharp` (a), and `PlaneData` of the complex `L` (`exists_planeData_L`).
   (Check CI for which of these are green.)
 
+* `Geometry/Bump.lean`: the bump `psi` and the one point of a ray where the `tau` add up to `1`.
+
 Next: `lem:tubes` (smooth right inverses `sigma_e`, compatible on the tubes), `Theta`, `lem:compl`, `lem:h`.
 
 ## Open: `OpenDim4` (a `Witness 4`)
