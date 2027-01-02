@@ -6,6 +6,8 @@ module
 
 public import Mathlib
 public import ColdIsingBox.Stepped.Flip
+public import ColdIsingBox.Stepped.BoxEnv
+public import ColdIsingBox.Stepped.Blocks
 
 /-!
 # Environments of a translated class (P7 L10)
@@ -104,5 +106,28 @@ theorem env_shift (hk : 2 ≤ k) (h : Env g Q H L M Rm b₀ S)
     rwa [sub_add_cancel] at c
   rw [e]
   exact h.low (y - w) z hz
+
+/-- **The environment of a translated field**, from the parts of the untranslated one.  The box
+sizes are only asked of the translated box. -/
+theorem env_step_at {g : Cell 2 → ℤ} {Q : Finset (Site 2)} {a : Cell 2 → Col} {s : ℤ}
+    {σ : ℤ → ℤ} (data : StepData g Q H) (good : Good s σ a)
+    (hout : ∀ x, x ∉ Q → a x = flat (g x)) (low : Low g Rm a) (z : Cell 2)
+    (sizes : Sizes 2 L H M (Q.image fun x ↦ x + z)) (room : Room H Rm) :
+    Env (fun x ↦ g (x - z)) (Q.image fun x ↦ x + z) H L M Rm (rest ((tr z).map a))
+      (family ((tr z).map a)) := by
+  have good' := good.tr z
+  have out' : ∀ x : Cell 2, x ∉ Q.image (fun x ↦ x + z) →
+      (tr z).map a x = flat (g (x - z)) := by
+    intro x hx
+    rw [tr_apply]
+    exact hout _ fun c ↦ hx (mem_image.2 ⟨_, c, sub_add_cancel x z⟩)
+  have config : IsConfig (fun x ↦ g (x - z)) ((tr z).map a) := by
+    refine ⟨good'.near.column, (Q.image fun x ↦ x + z).finite_toSet.subset fun x hx ↦ ?_⟩
+    by_contra c
+    exact hx (out' x c)
+  refine env_step (stepData_shift z data) sizes room config good'.interface out'
+    (fun y c hc ↦ ?_) good'.group
+  rw [tr_apply]
+  exact low (y - z) c hc
 
 end ColdIsing.Stepped

@@ -6,6 +6,7 @@ module
 
 public import Mathlib
 public import ColdIsingBox.Stepped.BlockEnv
+public import ColdIsingBox.Stepped.EnvShift
 public import ColdIsingBox.Ising.Heights
 
 /-!
@@ -213,21 +214,17 @@ theorem Block.translate (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) (w : C
 /-- **The environment of a translated normal block.** -/
 theorem Block.env (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) (w : Cell 2) {K H L M Rm : ℕ}
     (hK : B.side E + |w 0| + |w 1| ≤ K) (hH : 8 ≤ H) (low : 2 * E + 3 ≤ Rm)
-    (room : Room H Rm) (sizes : Sizes 2 L H M (Groups.cube (0 : Cell 2) K)) :
-    Env (stepG (-w 0) (B.c₁ - w 1) (B.c₂ - w 1)) (Groups.cube (0 : Cell 2) K) H L M Rm
-      (rest fun x ↦ B.b (x + w)) (family fun x ↦ B.b (x + w)) := by
+    (room : Room H Rm) (z : Cell 2)
+    (sizes : Sizes 2 L H M ((Groups.cube (0 : Cell 2) K).image fun x ↦ x + z)) :
+    Env (fun x ↦ stepG (-w 0) (B.c₁ - w 1) (B.c₂ - w 1) (x - z))
+      ((Groups.cube (0 : Cell 2) K).image fun x ↦ x + z) H L M Rm
+      (rest ((tr z).map fun x ↦ B.b (x + w))) (family ((tr z).map fun x ↦ B.b (x + w))) := by
   obtain ⟨c1, c2, out, col⟩ := B.translate h hE w hK
   have e : (fun x ↦ B.b (x + w)) = (tr (-w)).map B.b := by
     funext x
     rw [tr_apply, sub_neg_eq_add]
   have good := B.good.tr (-w)
-  have config : IsConfig (stepG (-w 0) (B.c₁ - w 1) (B.c₂ - w 1)) (fun x ↦ B.b (x + w)) := by
-    refine ⟨fun x ↦ B.good.near.column _, (Groups.cube (0 : Cell 2) K).finite_toSet.subset
-      fun x hx ↦ ?_⟩
-    by_contra c
-    exact hx (out x c)
-  refine env_step (stepData_stepG c1 c2 hH) sizes room config (e ▸ good.interface) out ?_
-    (e ▸ good.group)
+  refine env_step_at (stepData_stepG c1 c2 hH) (e ▸ good) out ?_ z sizes room
   intro x z hz
   have far : ((2 * E + 3 : ℕ) : ℤ) ≤ z ∨ z < -((2 * E + 3 : ℕ) : ℤ) := by
     rcases hz with q | q

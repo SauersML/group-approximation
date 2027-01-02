@@ -125,10 +125,12 @@ theorem stepData_mirG (h₁ : |c₁| ≤ K) (h₂ : |c₂| ≤ K) (hH : 8 ≤ H)
 /-- **The environment of the mirror image of a translated normal block.** -/
 theorem Block.env_mir (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) (w : Cell 2)
     {H L M Rm : ℕ} (hK : B.side E + |w 0| + |w 1| + 1 ≤ K) (hH : 8 ≤ H)
-    (low : 2 * E + 4 ≤ Rm) (room : Room H Rm)
-    (sizes : Sizes 2 L H M (Groups.cube (0 : Cell 2) K)) :
-    Env (mirG (stepG (-w 0) (B.c₁ - w 1) (B.c₂ - w 1))) (Groups.cube (0 : Cell 2) K) H L M Rm
-      (rest (mir.map fun x ↦ B.b (x + w))) (family (mir.map fun x ↦ B.b (x + w))) := by
+    (low : 2 * E + 4 ≤ Rm) (room : Room H Rm) (z : Cell 2)
+    (sizes : Sizes 2 L H M ((Groups.cube (0 : Cell 2) K).image fun x ↦ x + z)) :
+    Env (fun x ↦ mirG (stepG (-w 0) (B.c₁ - w 1) (B.c₂ - w 1)) (x - z))
+      ((Groups.cube (0 : Cell 2) K).image fun x ↦ x + z) H L M Rm
+      (rest ((tr z).map (mir.map fun x ↦ B.b (x + w))))
+      (family ((tr z).map (mir.map fun x ↦ B.b (x + w)))) := by
   obtain ⟨K', hK'⟩ : ∃ K' : ℕ, K = K' + 1 := by
     have nn : (0 : ℤ) ≤ B.side E := by
       unfold Block.side Block.bd
@@ -156,14 +158,7 @@ theorem Block.env_mir (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) (w : Cel
       omega
     rw [mir_apply, out _ far, mirrorCol_flat]
     rfl
-  have config : IsConfig (mirG (stepG (-w 0) (B.c₁ - w 1) (B.c₂ - w 1)))
-      (mir.map fun x ↦ B.b (x + w)) := by
-    refine ⟨good.near.column, (Groups.cube (0 : Cell 2) K).finite_toSet.subset fun x hx ↦ ?_⟩
-    by_contra c
-    exact hx (outm x c)
-  have c1' : |B.c₁ - w 1| ≤ (K : ℤ) := le_trans c1 (by omega)
-  have c2' : |B.c₂ - w 1| ≤ (K : ℤ) := le_trans c2 (by omega)
-  refine env_step (stepData_mirG c1' c2' hH) sizes room config good.interface outm ?_ good.group
+  refine env_step_at (stepData_mirG c1' c2' hH) good outm ?_ z sizes room
   intro x z hz
   have far : ((2 * E + 3 : ℕ) : ℤ) ≤ -z ∨ -z < -((2 * E + 3 : ℕ) : ℤ) := by
     rcases hz with q | q
