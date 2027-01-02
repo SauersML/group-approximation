@@ -54,7 +54,6 @@ theorem sum_large_thetas_le {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ β 
   refine sum_large_sets_le (rm := r) (N₀ := N₀) (c := c) (by linarith) good.near.column
     (fun R hR ↦ (mem R hR).2.2) (fun R hR ↦ (mem R hR).2.1) _ (fun R _ ↦ ?_) Pl
     (fun R hR ↦ hP R (mem R hR).1) hB U fun R hR ↦ hU R (mem R hR).1
-  rw [abs_abs]
   have one := bound β h₂ g Q H L M Rm _ _ env room r N₀ hr R
   rwa [relevance_eq_nR ⟨good.near.column, good.near.finite⟩ good.few] at one
 

@@ -158,6 +158,8 @@ theorem Block.env_mir (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E) (w : Cel
       omega
     rw [mir_apply, out _ far, mirrorCol_flat]
     rfl
+  have c1' : |B.c₁ - w 1| ≤ (K : ℤ) := le_trans c1 (by omega)
+  have c2' : |B.c₂ - w 1| ≤ (K : ℤ) := le_trans c2 (by omega)
   refine env_step_at (stepData_mirG c1' c2' hH) good outm ?_ z sizes room
   intro x z hz
   have far : ((2 * E + 3 : ℕ) : ℤ) ≤ -z ∨ -z < -((2 * E + 3 : ℕ) : ℤ) := by

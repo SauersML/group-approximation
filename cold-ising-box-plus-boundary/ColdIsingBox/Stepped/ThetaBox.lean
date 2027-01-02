@@ -31,13 +31,15 @@ theorem thRaw_eq_box (good : Good s σ a) {g : Cell 2 → ℤ}
     (hQ : Q₁.image (fun x ↦ x + -pin Q₀ R) = Q₀)
     (ha : HasEnv Q₀ H L M fun x ↦ a (x + pin Q₀ R)) :
     thRaw Q₀ H L M β a R = Thetas g Q₁ H L M β (rest a) (family a) R := by
-  have e : (fun x ↦ a (x + pin Q₀ R)) = (tr (-pin Q₀ R)).map a := by
+  obtain ⟨v, hv⟩ : ∃ v, v = pin Q₀ R := ⟨_, rfl⟩
+  rw [← hv] at hQ ha
+  have e : (fun x ↦ a (x + v)) = (tr (-v)).map a := by
     funext x
     rw [tr_apply, sub_neg_eq_add]
-  have im : (R.image fun x ↦ x - pin Q₀ R) = R.image fun x ↦ x + -pin Q₀ R :=
-    image_congr fun x _ ↦ sub_eq_add_neg x (pin Q₀ R)
-  obtain ⟨g', Rm', env', room', eq⟩ := thAt_eq (β := β) ha (R.image fun x ↦ x - pin Q₀ R)
-  obtain ⟨cls1, cls2⟩ := family_tr (w := -pin Q₀ R) good.near good.few
+  have im : (R.image fun x ↦ x - v) = R.image fun x ↦ x + -v :=
+    image_congr fun x _ ↦ sub_eq_add_neg x (v)
+  obtain ⟨g', Rm', env', room', eq⟩ := thAt_eq (β := β) ha (R.image fun x ↦ x - v)
+  obtain ⟨cls1, cls2⟩ := family_tr (w := -v) good.near good.few
   rw [← e] at cls1 cls2
   rw [cls1, cls2] at env' eq
   have R1 : Room H (max Rm Rm' + 1) := by
@@ -53,10 +55,10 @@ theorem thRaw_eq_box (good : Good s σ a) {g : Cell 2 → ℤ}
   have one := env.raise (le_max_left Rm Rm') R0
   have two := env'.raise (le_max_right Rm Rm') R0
   rw [← hQ] at two
-  have main := thetas_shift (β := β) (-pin Q₀ R) (le_refl 2) one two R1 R
+  have main := thetas_shift (β := β) (-v) (le_refl 2) one two R1 R
   rw [hQ] at main
   unfold thRaw
-  rw [eq, im]
+  rw [← hv, eq, im]
   exact main
 
 /-- **`Θ♭` against `Θ` in the box of the field**: they differ only by what is far from the set. -/
