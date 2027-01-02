@@ -7,6 +7,7 @@ module
 public import PercolationDecay.Scale.Variance
 public import PercolationDecay.Scale.Covering
 public import PercolationDecay.Z3.Subunit
+public import PercolationDecay.Path.Gadget
 
 /-!
 # Polynomial decay of the critical one-arm probability on the cubic lattice
@@ -548,8 +549,9 @@ theorem bond_one_arm_decay : ∃ C α : ℝ, 0 < α ∧ ∀ n : ℕ, 1 ≤ n →
       exact ⟨y, hy, connected_of_within c⟩
   rcases eq_or_lt_of_le bondCritical_mem.1 with h0 | h0
   · refine ⟨0, 1, one_pos, fun n hn => ?_⟩
+    have hm : MeasurableSet (arm 0 n) := measurable_reach _ _ _
     rw [zero_mul, ← h0, bondLaw_zero, set_eq, measureReal_def,
-      Measure.dirac_apply' _ (measurable_reach _ _ _ : MeasurableSet (arm 0 n)),
+      Measure.dirac_apply' _ hm,
       Set.indicator_of_notMem, ENNReal.toReal_zero]
     intro h
     obtain ⟨y, hy, c⟩ := mem_reach.1 h
