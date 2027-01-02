@@ -513,7 +513,7 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
             have h6 : 4 ≤ U k := by linarith
             have h7 : 100 * A * U k ≤ T * U k := mul_le_mul_of_nonneg_right h4 hU0
             have h8 : 2 * U k + 2 ≤ 5 / 2 * U k := by linarith
-              nlinarith only [h5, h7, mul_le_mul_of_nonneg_left h8 hA, hT0, hU0]
+            nlinarith only [h5, h7, mul_le_mul_of_nonneg_left h8 hA, hT0, hU0]
           refine ⟨key u hu2, key uh ?_⟩
           have : uh ≤ u := by simp only [huh, hu]; linarith
           linarith

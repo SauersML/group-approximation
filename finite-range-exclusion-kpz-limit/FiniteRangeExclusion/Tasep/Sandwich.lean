@@ -394,7 +394,8 @@ theorem walk_dev {r θ x : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ) (hθr : θ ≤ r /
       have m : Measurable fun s : Fin k → ℝ => fun i : Fin k => s i.rev :=
         Measurable.of_eval fun _ => measurable_pi_apply _
       refine ⟨m, ?_⟩
-      refine (Measure.pi_eq fun a ha => ?_).symm.symm
+      conv_rhs => rw [hμ]
+      refine (Measure.pi_eq fun a ha => ?_).symm
       rw [Measure.map_apply m (MeasurableSet.univ_pi ha)]
       have e : (fun s : Fin k → ℝ => fun i : Fin k => s i.rev) ⁻¹' Set.pi Set.univ a
           = Set.pi Set.univ fun i : Fin k => a i.rev := by
