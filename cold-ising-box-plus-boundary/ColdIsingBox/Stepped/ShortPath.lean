@@ -49,7 +49,7 @@ theorem root_le_self (m : ℕ) : Groups.root 2 m ≤ m := by
 theorem link_of_common {b c : ι} (hb : b ∈ B) (hc : c ∈ B) {u : Walls.Cell 2} (nb : n b u ≠ 0)
     (nc : n c u ≠ 0) : Groups.Link n (Groups.root 2) B b c := by
   refine ⟨hb, hc, u, u, nb, nc, ?_⟩
-  rw [dist_self, root_two, root_two]
+  rw [dist_self, root_two]
   positivity
 
 /-- **The walls of a group are near the first one**, linearly. -/
@@ -130,6 +130,7 @@ theorem near_along (D : ι → ℕ)
           simp only [Groups.dist_eq_gap] at this
           exact_mod_cast this
         rw [erase_singleton, sum_empty, add_zero]
+        dsimp only
         omega
       obtain ⟨u₀, n0, P, sub, f, g, bP, prop, gs, inj, bound⟩ := ih b bB hb lb' zero
       have cP : c ∉ P := fun m ↦ by
