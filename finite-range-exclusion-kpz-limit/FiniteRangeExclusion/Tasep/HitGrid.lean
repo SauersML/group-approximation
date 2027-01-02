@@ -144,12 +144,13 @@ theorem tendsto_pathVal {ι : Type*} {l : Filter ι} {c v : ℝ} {w β : ℝ≥0
       hT.eventually_const_lt (ENNReal.coe_lt_coe.1 hdT)] with i h1 h2
     exact h1.trans (ENNReal.coe_lt_coe.2 h2)
   -- the first grid time at which the walk is below the barrier
-  have key : ∀ᶠ i in l, ∃ k : ℕ,
-      pathVal c (fun k => β (k * s i)) (fun k => V (k * s i)) (n i) 0 v
+  set Q : ι → ℕ → Prop := fun i k =>
+    pathVal c (fun k => β (k * s i)) (fun k => V (k * s i)) (n i) 0 v
         (fun k => w (((k : ℕ) + 1 : ℕ) * s i) - w ((k : ℕ) * s i))
         = V (k * s i) (v + c * w (k * s i))
       ∧ hit g v ≤ ((k : ℝ≥0) * s i : ℝ≥0)
-      ∧ (((k : ℝ≥0) * s i : ℝ≥0) : ℝ≥0∞) ≤ hitOn (S i) g v := by
+      ∧ (((k : ℝ≥0) * s i : ℝ≥0) : ℝ≥0∞) ≤ hitOn (S i) g v with hQ
+  have key : ∀ᶠ i in l, ∃ k : ℕ, Q i k := by
     filter_upwards [hev] with i hi
     obtain ⟨y, ⟨k0, rfl⟩, hy, hyn⟩ := hitOn_lt_iff.1 hi
     classical
@@ -172,16 +173,23 @@ theorem tendsto_pathVal {ι : Type*} {l : Filter ι} {c v : ℝ} {w β : ℝ≥0
       rintro _ ⟨z, ⟨⟨k, rfl⟩, hz⟩, rfl⟩
       exact ENNReal.coe_le_coe.2 (mul_le_mul_of_nonneg_right
         (by exact_mod_cast Nat.find_min' hex hz.le) zero_le)
-  choose! k hk1 hk2 hk3 using fun i (h : ∃ k : ℕ, _) => h
+  have hsk : ∀ i, ∃ k : ℕ, (∃ k', Q i k') → Q i k := by
+    intro i
+    by_cases h : ∃ k', Q i k'
+    · obtain ⟨k, hk⟩ := h
+      exact ⟨k, fun _ => hk⟩
+    · exact ⟨0, fun h' => absurd h' h⟩
+  choose k hk using hsk
+  have hk' : ∀ᶠ i in l, Q i (k i) := key.mono fun i hi => hk i hi
   have htime : Tendsto (fun i => ((k i : ℝ≥0) * s i : ℝ≥0)) l (𝓝 (hit g v).toNNReal) := by
     rw [← ENNReal.tendsto_coe, ENNReal.coe_toNNReal hfin]
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hgrid
-      (key.mono fun i hi => hk2 i hi) (key.mono fun i hi => hk3 i hi)
+      (hk'.mono fun i hi => hi.2.1) (hk'.mono fun i hi => hi.2.2)
   have hval : Tendsto (fun i => V (k i * s i) (v + c * w (k i * s i))) l
       (𝓝 (V (hit g v).toNNReal (v + c * w (hit g v).toNNReal))) := by
     have hF : Continuous fun y : ℝ≥0 => V y (v + c * w y) :=
       hV.comp (continuous_id.prodMk (continuous_const.add (continuous_const.mul hw)))
     exact (hF.tendsto _).comp htime
-  exact hval.congr' (key.mono fun i hi => (hk1 i hi).symm)
+  exact hval.congr' (hk'.mono fun i hi => hi.1.symm)
 
 end FiniteRangeExclusion.Tasep
