@@ -224,8 +224,13 @@ package (CI run 53202917655, commit 6e04bb3a08).
 * `Separate.lean` `no_three_discs`: planar part of Lemma 1.1: no three disjoint walks between the
   circles around two places, each with its own way to infinity.
 * `Truncate.lean` `no_two_places`, `Lemma11.lean` `routes_false`, `Lemma11Contacts.lean`
-  `contacts_close`: **Lemma 1.1** for contacts (check CI: these were pushed unbuilt).
-* Open in chapter 3: counting contacts from Lemma 1.1, §2 (the change), §3 (scales),
+  `contacts_close`: **Lemma 1.1** for contacts (green in run 53258637183).
+* Green in run 53258637183: `Linear.lean` (2.7), `Recursion.lean` (the iteration of (4.1)),
+  `Classes.lean` (the independence count of Lemma 3.3).
+* `Count.lean` (number of contacts with values in an interval), `Reach.lean` (contacts lie near
+  the source), `Bounded.lean` (`contactInt_bounded`, statement (1.3)), `Face.lean` and
+  `LeftFace.lean` (the two face cases of Proposition 4.1): check CI.
+* Open in chapter 3: the rest of §2 (the change), §3 (Lemmas 3.1, 3.2), the assembly of
   Proposition 4.1, Corollary 5.2.
 
 ### Next
