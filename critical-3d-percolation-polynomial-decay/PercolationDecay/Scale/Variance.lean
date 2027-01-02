@@ -90,7 +90,7 @@ theorem variance_bound (q : Set.Icc (0 : ℝ) 1) (hq : 0 < (q : ℝ)) {s : ℝ} 
   have ε4 : ε ≤ 1 / 4 := min_le_right _ _
   set κ := (2 : ℝ) ^ (ε * (2 * (2 * (b : ℝ) + 6))) - 1 with hκ
   have κle : κ ≤ s ^ 2 / 3 := by
-    have : dist (α := ℝ) ε 0 < δ := by
+    have : Dist.dist (α := ℝ) ε 0 < δ := by
       rw [Real.dist_eq, sub_zero, abs_of_pos εpos]
       exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self δpos)
     have := hδ this
@@ -112,8 +112,8 @@ theorem variance_bound (q : Set.Icc (0 : ℝ) 1) (hq : 0 < (q : ℝ)) {s : ℝ} 
   set r := 2 ^ m with hr
   have r300 : 300 ≤ r :=
     le_trans (by norm_num) (Nat.pow_le_pow_right (by norm_num : 1 ≤ 2) m10)
-  refine ⟨r300, fun x h sep hh => ?_⟩
   set R := r / 300 with hR
+  refine ⟨r300, fun x h sep hh => ?_⟩
   set P := arm_prob q r with hP
   set Q := arm_prob q (2 ^ (m + 4)) with hQ
   set c := 2 ^ (m - 2 * b) with hc
