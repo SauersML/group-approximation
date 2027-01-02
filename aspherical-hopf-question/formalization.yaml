@@ -23,7 +23,9 @@ project:
     homeomorphism that keeps every face. A neighbourhood of a subcomplex is exchanged for the rest of a
     circle times a sphere, which kills the commutator subgroup; then the homeomorphism becomes a self-map
     that forgets a loop. Davis' reflection trick makes the manifold closed. The number 630 comes from a graph
-    with 314 vertices and is not claimed to be the best one. Nothing is said about smooth manifolds. For
+    with 314 vertices and is not claimed to be the best one. Written proofs, not formalized, for smooth
+    manifolds in every dimension from 4 on came before the Lean proof (see sources); the formal statements
+    say nothing about smooth manifolds. For
     all closed manifolds, not aspherical ones, A. Henriksson answered Hopf's question before us
     (26 November 2026). The formal proof uses Mathlib and Lean's three standard axioms only. AI agents,
     directed by Sauers, found the argument and wrote the Lean proof and all text, this abstract included.
@@ -37,32 +39,58 @@ classification:
   msc2020: ["57N65", "57M07", "55M25", "20F65", "20F34"]
 
 sources:
-  - title: A closed aspherical manifold with a self-map of degree one that is onto and not injective on the fundamental group
-    type: original-proof
-    relationship: other
+  - title: A closed aspherical manifold with a degree one self-map that is not injective on the fundamental group
+    authors: [Sauers]
+    year: "2026"
+    type: website
+    id: "https://github.com/SauersML/group-approximation/blob/fb13e7f1bd6d4c238aa29cee562477484b69059a/papers/aspherical/aspherical.tex"
+    location: >-
+      Main theorem, and the proof through Baumslag's group (commit fb13e7f1bd6, 17 December 2026, 04:57 UTC)
+    relationship: adapts
     contributors:
       - name: AI agents
         role: >-
-          found the argument, wrote the Lean proof, the metadata and all text, under the author's
-          direction
+          found the argument, wrote the written proof, the Lean proof, the metadata and all text, under the
+          author's direction
     note: >-
-      The Lean proof was first committed to the public repository SauersML/group-approximation on
-      17 December 2026: at 11:32 UTC for a map that is not injective, in every sufficiently large dimension, and
-      at 11:44 UTC for every dimension from 630 on, with a map that is also onto. On the same day AI agents that
-      had no part in the proof searched separately for an earlier answer and for earlier work on the steps:
-      arXiv, zbMATH, Crossref, OpenAlex, the DataCite register, HAL, GitHub, the titles and abstracts of all
-      works at Hexagon since September 2026, MathOverflow, public lists of results found with AI, the papers that cite
-      the ones below, and about fifty web searches. No earlier answer was found; the two newest papers on the
-      question, of 11 November and 8 December 2026, treat it as open. A newer paper on aspherical spaces was
-      also opened: L. Bartholdi, V. Ionin, A. Kuzminskiy and R. Mikhailov, On the Whitehead asphericity
-      conjecture (arXiv:2612.22493, version 1, 14 December 2026), which has a Lean proof of its main theorem. It
-      is about subcomplexes of aspherical two-dimensional complexes and says nothing about manifolds, maps of
-      degree one or Hopfian groups. Not searched: MathSciNet, Google Scholar, aiXiv and Zenodo's own search.
-      Not seen: the text of Hausmann's paper of 1987. A search can miss work, and this is not a certification of
-      priority. The same repository has a written proof, not formalized, for smooth manifolds in every
-      dimension from 4 on (first committed on 16 December 2026, 21:24 UTC). Another theorem
-      there, also in Lean, has closed smooth manifolds, not aspherical, in every dimension from 10 on, with a
-      self-map of degree one that is not injective on the fundamental group.
+      The written theorem: "For every n >= 4 there are a closed orientable aspherical smooth n-manifold M and a
+      map f : M -> M of degree 1 that is onto and not injective on pi_1(M). The kernel is acyclic." It implies
+      the results stated in this package. The Lean proof follows its route (a row of copies of Baumslag's group,
+      a shift, an exchange of a piece, Davis' reflection trick), with another complex and other manifolds. The
+      written proof is not formalized. As of the Lean commit it had been read only by AI agents of the same
+      project, not by a human expert. What the Lean work adds is a machine-checked proof for topological
+      manifolds in every dimension from 630 on that assumes no published theorem. The Lean proof was first
+      committed to the public repository SauersML/group-approximation on 17 December 2026: at 11:32 UTC for a
+      map that is not injective, in every sufficiently large dimension, and at 11:44 UTC for every dimension
+      from 630 on, with a map that is also onto. On the same day AI agents that had no part in the proof searched
+      separately for an earlier answer and for earlier work on the steps: arXiv, zbMATH, Crossref, OpenAlex, the
+      DataCite register, HAL, GitHub, the titles and abstracts of all works at Hexagon since September 2026,
+      MathOverflow, public lists of results found with AI, the papers that cite the ones below, and about fifty
+      web searches. No earlier answer was found outside this repository; the two newest papers on the question,
+      of 11 November and 8 December 2026, treat it as open. A newer paper on aspherical spaces was also opened:
+      L. Bartholdi, V. Ionin, A. Kuzminskiy and R. Mikhailov, On the Whitehead asphericity conjecture
+      (arXiv:2612.22493, version 1, 14 December 2026), which has a Lean proof of its main theorem. It is about
+      subcomplexes of aspherical two-dimensional complexes and says nothing about manifolds, maps of degree one
+      or Hopfian groups. Not searched: MathSciNet, Google Scholar, aiXiv and Zenodo's own search. Not seen: the
+      text of Hausmann's paper of 1987. A search can miss work, and this is not a certification of priority.
+      Another theorem in the same repository, also in Lean, has closed smooth manifolds, not aspherical, in
+      every dimension from 10 on, with a self-map of degree one that is not injective on the fundamental group.
+
+  - title: >-
+      Closed aspherical manifolds with a map of degree one to themselves that is not injective on the
+      fundamental group: smooth ones in every dimension from 4 on, none below
+    authors: [Sauers]
+    year: "2026"
+    type: website
+    id: "https://github.com/SauersML/group-approximation/blob/29517ee4fa0a45a63c967812c9e20702785d50dc/research/smooth-aspherical-degree-one-kernel-from-dimension-4.md"
+    location: "Theorem, part 1 (commit 29517ee4fa0, 16 December 2026, 21:24 UTC)"
+    relationship: background
+    note: >-
+      The theorem: "For every m >= 4 there are a closed orientable aspherical smooth m-manifold M and a map
+      f: M -> M of degree 1 that is onto and not injective on pi_1(M). Its kernel K is acyclic." Its proof, on
+      the page with the suffix -proof, uses knot groups. It is not formalized, and as of the Lean commit it had
+      been read only by AI agents of the same project. An earlier written theorem, for every
+      dimension from 14 on, is in commit 519ae9f7e1 (16 December 2026, 20:08 UTC).
 
   - title: >-
       On a problem of Hopf for circle bundles over aspherical manifolds with hyperbolic fundamental groups

@@ -34,8 +34,11 @@ classification:
 
 sources:
   - title: "Every number above 0 and up to 1 is the spectral radius of a group"
-    type: original-proof
-    relationship: other
+    authors: [Sauers]
+    year: "2026"
+    type: website
+    id: "https://github.com/SauersML/group-approximation/blob/5ee3fdcd45cbf1cec1a03b064f1234ed949a40e5/research/every-number-is-a-spectral-radius.md"
+    relationship: adapts
     contributors:
       - name: AI agents
         role: >-
