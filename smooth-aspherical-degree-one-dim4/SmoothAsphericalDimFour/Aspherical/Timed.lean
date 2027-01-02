@@ -102,8 +102,6 @@ theorem eval_of_strip (gen : ℕ → Γ) (n : ℕ) (w : List ℕ) (h : eval gen 
           simp [eval, val_inv]
         · exact h
 
-end Words
-
 theorem eval_reverse_inv (gen : ℕ → Γ) (w : List ℕ) :
     eval gen (w.map inv).reverse = (eval gen w)⁻¹ := by
   induction w with
@@ -116,6 +114,8 @@ theorem eval_rotate (gen : ℕ → Γ) (w : List ℕ) (k : ℕ) (h : eval gen w 
     eval gen (w.rotate k) = 1 := by
   rw [List.rotate_eq_drop_append_take_mod, eval_append, mul_eq_one_comm, ← eval_append,
     List.take_append_drop, h]
+
+end Words
 
 /-! ## The history -/
 
@@ -510,9 +510,9 @@ def voltage (gen : ℕ → Γ) (t : ℕ) (hr : ∀ r ∈ X.rels, t ≤ r.1 → e
     have vx := (mem_verts X).1 x.2
     have vy := (mem_verts X).1 y.2
     have vz := (mem_verts X).1 z.2
-    have hd : t ≤ min (min (X.vt x.1.1) (min (X.vt e.v) (X.vt f.v))) (min e.d (min f.d m.d)) := by
-      rw [ev, fv]
-      exact le_min (le_min vx (le_min vy vz)) (le_min ed (le_min fd md))
+    have hd : t ≤ min (min (X.vt x.1.1) (min (X.vt y.1.1) (X.vt z.1.1)))
+        (min e.d (min f.d m.d)) :=
+      le_min (le_min vx (le_min vy vz)) (le_min ed (le_min fd md))
     have one : eval gen (lab X x.1 y.1 ++ lab X y.1 z.1 ++ lab X z.1 x.1) = 1 := by
       refine (eval_red gen _).symm.trans (eval_of_strip gen
         (lab X x.1 y.1 ++ lab X y.1 z.1 ++ lab X z.1 x.1).length _ ?_)
