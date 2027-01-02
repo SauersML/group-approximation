@@ -1,5 +1,8 @@
 # Design
 
+Compared theorems: fixed and random starts of linear growth, and the rules
+`L + V` (equilibrium and corner). Exclusion in equilibrium is only a step.
+
 ## First: the steps the audit depends on (owner priority)
 
 1. Massey's criterion, `Order/Massey.lean` (`massey_keepsOrder`).

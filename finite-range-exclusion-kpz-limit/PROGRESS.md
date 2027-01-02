@@ -18,6 +18,18 @@ Track D's consumers: `EquilibriumLimit`, `ExclusionRandomStartStatement`.
 Note: there is no `Defs.lean` during `[library]` builds (it would clash with
 `Challenge.lean`); import `FiniteRangeExclusion.Challenge`.
 
+## Targets (coordinator, 1 January 2027) -- all tracks read this
+
+The equilibrium theorem for exclusion (`ExclusionEquilibriumStatement`) is
+**not** a target: others proved it first. It stays only as a step. The compared
+theorems will be what we proved first:
+`ExclusionEveryStartStatement`, `ExclusionRandomStartStatement`,
+`GeneralEquilibriumStatement`, `GeneralCornerStatement`.
+
+Track T: `KPZExists` and `Donsker.EveryStartN (Finsupp.single 1 1) 1` (with
+`TightAt` for every start) matter only as inputs of these four statements.
+Both are needed by them; nothing else about the equilibrium case is.
+
 ## Track F status
 
 The reduction to TASEP is ported from the main branch (`Growth/`), and
