@@ -346,7 +346,8 @@ theorem spread {m v ρ K : ℝ} (h3 : Integrable (fun a => |a - m| ^ 3) ν)
       swap
       · have le : ∫ x, H (x, p) ∂Pm ≤ ∫ _x, (1 : ℝ) ∂Pm := by
           refine integral_mono ?_ (integrable_const _) fun x => cos_le_one _
-          exact integrable_cos_comp ((mt.div_const w).mul_const _)
+          exact integrable_cos_comp (X := fun x => total x / w * (p.1 - p.2))
+            ((mt.div_const w).mul_const _)
         simpa using le
       rename_i d
       set t : ℝ := (p.1 - p.2) / w with ht
