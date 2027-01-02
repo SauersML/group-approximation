@@ -449,7 +449,7 @@ theorem gen_rulesOf [NeZero (2 * M)] (hc : IsLoop c M) (hV : Admissible m V)
   · intro q _ hq
     change _ * (G (if ringSeen c M k h = q then ringMove c M k h else h) - G h) = 0
     rw [if_neg (Ne.symm hq), sub_self, mul_zero]
-  · exact fun x => absurd (mem_univ _) x
+  · exact fun x => absurd (Finset.mem_univ _) x
 
 /-- **A mean of looks on the ring is an integral over the clocks.** -/
 theorem meanOf_eq [NeZero (2 * M)] (hc : IsLoop c M) (hV : Admissible m V)

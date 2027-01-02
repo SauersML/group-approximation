@@ -154,7 +154,7 @@ theorem card_false_flipOcc [NeZero (2 * M)] (hmM : 4 * m + 4 < 2 * M) (k : Fin (
       cases τ z <;> simp
     · rw [decide_eq_false d, if_neg d, Bool.xor_false, add_zero]
   have zero : ∑ z, (if z ∈ ringFlips c M k then (if τ z then (-1 : ℤ) else 1) else 0) = 0 := by
-    rw [sum_ite_mem, univ_inter, sum_ringFlips c hmM]
+    rw [sum_ite_mem, Finset.univ_inter, sum_ringFlips c hmM]
     exact b
   have : ((univ.filter fun i => flipOcc c M k τ i = false).card : ℤ) =
       ((univ.filter fun i => τ i = false).card : ℤ) := by
@@ -172,7 +172,7 @@ theorem sum_loop (hc : IsLoop c M) [NeZero (2 * M)]
   have hclock := fun k => (hc.mem (c k)).1 ⟨k, rfl⟩
   rw [← sum_product' univ (moveTypes m) F]
   refine sum_bij (fun k _ => ((((c k).1 : ℤ) : ZMod (2 * M)), (c k).2))
-    (fun k _ => mem_product.2 ⟨mem_univ _, (hclock k).2⟩) (fun a _ b _ e => ?_)
+    (fun k _ => mem_product.2 ⟨Finset.mem_univ _, (hclock k).2⟩) (fun a _ b _ e => ?_)
     (fun z hz => ?_) (fun _ _ => rfl)
   · rw [Prod.mk.injEq] at e
     have h := rep_congr e.1
@@ -187,7 +187,7 @@ theorem sum_loop (hc : IsLoop c M) [NeZero (2 * M)]
       have h2 := Int.emod_lt_of_pos (y + M) (b := ((2 * M : ℕ) : ℤ)) (by omega)
       omega
     obtain ⟨k, hk⟩ := (hc.mem (rep M y, w)).2 ⟨bounds, (mem_product.1 hz).2⟩
-    refine ⟨k, mem_univ _, ?_⟩
+    refine ⟨k, Finset.mem_univ _, ?_⟩
     rw [hk]
     exact Prod.ext ((rep_cast y).trans hy) rfl
 
@@ -214,7 +214,7 @@ theorem sum_occRings (hV : Admissible m V) (f : (ZMod (2 * M) → Bool) → ℝ)
   · intro q _ hq
     change _ * (f (if occSeen c M k τ = q then flipOcc c M k τ else τ) - f τ) = 0
     rw [if_neg (Ne.symm hq), sub_self, mul_zero]
-  · exact fun h => absurd (mem_univ _) h
+  · exact fun h => absurd (Finset.mem_univ _) h
 
 /-- **The uniform law on closed paths is invariant.** -/
 theorem ringAverage_semi [NeZero (2 * M)] (hV : Admissible m V) (hc : IsLoop c M)
@@ -229,7 +229,7 @@ theorem ringAverage_semi [NeZero (2 * M)] (hV : Admissible m V) (hc : IsLoop c M
   set T := occRings c V M with hT
   obtain ⟨B, hB⟩ : ∃ B : ℝ, ∀ τ, |obs τ| ≤ B := by
     refine ⟨∑ τ, |obs τ|, fun τ => ?_⟩
-    exact single_le_sum (f := fun y => |obs y|) (fun _ _ => abs_nonneg _) (mem_univ τ)
+    exact single_le_sum (f := fun y => |obs y|) (fun _ _ => abs_nonneg _) (Finset.mem_univ τ)
   have semi : ∀ h, R.semi t (fun h => obs (occupation h)) h = T.semi t obs (occupation h) := by
     intro h
     refine semi_comp R T occupation (fun _ => rfl) (fun e g ne => ?_) hB t h
@@ -332,7 +332,7 @@ theorem ringAverage_semi [NeZero (2 * M)] (hV : Admissible m V) (hc : IsLoop c M
         (if h.1 0 = 0 then ψ (occupation h) else 0) = ψ (occupation h) :=
       fun h hh => if_pos (show h.1 0 = 0 from fin.mem_toFinset.1 hh)
     rw [sum_congr rfl e0,
-      ← sum_fiberwise_of_maps_to (g := fun h => occupation h) (t := univ) (fun h _ => mem_univ _)]
+      ← sum_fiberwise_of_maps_to (g := fun h => occupation h) (t := univ) (fun h _ => Finset.mem_univ _)]
     refine sum_congr rfl fun τ _ => ?_
     rw [sum_congr rfl fun h hh => congrArg ψ (Finset.mem_filter.1 hh).2, sum_const, nsmul_eq_mul,
       count]

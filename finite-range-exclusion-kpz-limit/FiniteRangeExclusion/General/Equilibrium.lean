@@ -223,7 +223,7 @@ theorem tendsto_value_sub_line (hV : Admissible m V) (time x : Fin J → ℝ) (t
   have L0 : 0 ≤ L := sum_nonneg fun i _ => Λ0 i
   have hΛL : ∀ i u v, |f i u - f i v| ≤ L * |u - v| := fun i u v =>
     (hΛ i u v).trans (mul_le_mul_of_nonneg_right
-      (single_le_sum (fun j _ => Λ0 j) (mem_univ i)) (abs_nonneg _))
+      (single_le_sum (fun j _ => Λ0 j) (Finset.mem_univ i)) (abs_nonneg _))
   set c : ℝ := 2 ^ (1 / 3 : ℝ) with hc
   have c0 : 0 ≤ c := Real.rpow_nonneg (by norm_num) _
   set K : ℝ := (univ : Finset (Fin J)).card * 2 ^ (univ : Finset (Fin J)).card * (L * c) with hK
@@ -407,14 +407,14 @@ theorem tendsto_products (hV : Admissible m V)
       rw [n1, ← mul_assoc]
       refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right ?_ c0) (abs_nonneg _)
       exact single_le_sum (f := fun j => Classical.choose (hf j).lipschitz)
-        (fun j _ => (Classical.choose_spec (hf j).lipschitz).1) (mem_univ i)
+        (fun j _ => (Classical.choose_spec (hf j).lipschitz).1) (Finset.mem_univ i)
   have sites : ∀ r ∈ P, ∀ R : ℝ, 1 ≤ R →
       |((r.site R : ℤ) : ℝ)| ≤ (∑ i, (2 * |x i| + 1)) * R ^ 2 := by
     intro r hr R hR
     obtain ⟨_, i, e, _⟩ := mem_looksAt time site test l 0 sorted (fun i _ => t0 i) r hr
     rw [e]
     refine (abs_site_le (x i) hR).trans (mul_le_mul_of_nonneg_right ?_ (sq_nonneg _))
-    exact single_le_sum (f := fun j => 2 * |x j| + 1) (fun j _ => by positivity) (mem_univ i)
+    exact single_le_sum (f := fun j => 2 * |x j| + 1) (fun j _ => by positivity) (Finset.mem_univ i)
   have line := Window.Local.late_limit (admissibleRule hV) tame sites tasLine
   have diff := tendsto_value_sub_line hV time x t0 f hf l sorted all
   have h := diff.add line
