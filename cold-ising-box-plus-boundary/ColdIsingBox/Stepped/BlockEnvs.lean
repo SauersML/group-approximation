@@ -30,9 +30,9 @@ variable {s : ℤ} {r N₀ : ℕ}
 /-- **A normal block has the environments of every nearby set**, in a large enough cube. -/
 theorem Block.envs {B : Block r N₀ s} (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E)
     {R : Finset (Cell 2)} {K H L M : ℕ}
-    (k1 : B.side E + |corner R 0| + |corner R 1| + 1 ≤ K)
-    (k2 : B.side E + |corner (R.image mirrorCell) 0| +
-      |corner (R.image mirrorCell) 1| + 1 ≤ K)
+    (k1 : B.side E + |pin Q₀ R 0| + |pin Q₀ R 1| + 1 ≤ K)
+    (k2 : B.side E + |pin Q₀ (R.image mirrorCell) 0| +
+      |pin Q₀ (R.image mirrorCell) 1| + 1 ≤ K)
     (hH : 8 ≤ H) (room : Room H (2 * E + 5))
     (sizes : Sizes 2 L H M (Groups.cube (0 : Cell 2) K)) :
     Envs (Groups.cube (0 : Cell 2) K) H L M B.b R := by
@@ -40,8 +40,8 @@ theorem Block.envs {B : Block r N₀ s} (h : B.Normal) {E : ℕ} (hE : B.exc + B
   constructor
   · have r3 : Room H (2 * E + 3) := ⟨by omega, by omega⟩
     have r4 : Room H (2 * E + 3 + 1) := ⟨by omega, by omega⟩
-    exact ⟨_, 2 * E + 3, B.env h hE (corner R) (by omega) hH le_rfl r3 sizes, r4⟩
-  · obtain ⟨c, hc⟩ : ∃ c, c = corner (R.image mirrorCell) := ⟨_, rfl⟩
+    exact ⟨_, 2 * E + 3, B.env h hE (pin Q₀ R) (by omega) hH le_rfl r3 sizes, r4⟩
+  · obtain ⟨c, hc⟩ : ∃ c, c = pin Q₀ (R.image mirrorCell) := ⟨_, rfl⟩
     obtain ⟨w, hw⟩ : ∃ w : Cell 2, w = fun i ↦ -c i.rev := ⟨_, rfl⟩
     have w0 : w 0 = -c 1 := by
       rw [hw]

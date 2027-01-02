@@ -107,9 +107,9 @@ theorem sum_theta_mean_cells {c : ℝ} (hc : 160 ≤ c) : ∃ β₀ : ℝ, ∀ �
       Nat.sqrt N₀ + 1 ≤ r → (∀ R ∈ S, FootLinked R) →
       (∀ R ∈ S, R.Nonempty ∧ Envs Q₀ H L M a R ∧
         (∃ Q₁ Rm', Env g Q₁ H L M Rm' (rest a) (family a) ∧ Room H (Rm' + 1) ∧
-          Q ⊆ Q₁ ∧ Q₁.image (fun x ↦ x + -corner R) = Q₀) ∧
+          Q ⊆ Q₁ ∧ Q₁.image (fun x ↦ x + -pin Q₀ R) = Q₀) ∧
         ∃ Q₂ Rm'', Env g Q₂ H L M Rm'' (rest a) (family a) ∧ Room H (Rm'' + 2) ∧ Q ⊆ Q₂ ∧
-          Q₂.image mirrorCell = Q₀.image fun x ↦ x + corner (R.image mirrorCell)) →
+          Q₂.image mirrorCell = Q₀.image fun x ↦ x + pin Q₀ (R.image mirrorCell)) →
       ∀ (D : Finset (Cell 2) → ℕ), (∀ R ∈ S, ∀ y ∈ R, ∀ z ∉ Q, D R ≤ Groups.gap y z) →
       ∀ (Pl : Finset (Plaq 2)), (∀ R ∈ S, ∀ q ∈ relPlaq r R a, q ∈ Pl) →
       ∀ (U : Finset (Cell 2)), (∀ R ∈ S, ∀ p ∈ relBig N₀ R (Groups.plaqs a), p.1 ∈ U) →

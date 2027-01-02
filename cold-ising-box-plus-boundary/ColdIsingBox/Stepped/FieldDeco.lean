@@ -43,8 +43,8 @@ theorem Junction.mirror (J : Junction r N₀ s j σ τ a b) (ga : Good s σ a) (
 
 /-- The field and its mirror image have environments in the box `Q₀`, moved to `w`. -/
 def Envs (Q₀ : Finset (Site 2)) (H L M : ℕ) (a : Cell 2 → Col) (R : Finset (Cell 2)) : Prop :=
-  HasEnv Q₀ H L M (fun x ↦ a (x + corner R)) ∧
-    HasEnv Q₀ H L M fun x ↦ mir.map a (x + corner (R.image mirrorCell))
+  HasEnv Q₀ H L M (fun x ↦ a (x + pin Q₀ R)) ∧
+    HasEnv Q₀ H L M fun x ↦ mir.map a (x + pin Q₀ (R.image mirrorCell))
 
 /-- The symmetric `Θ♭` of a field. -/
 noncomputable def thMean (Q₀ : Finset (Site 2)) (H L M : ℕ) (β : ℝ) (a : Cell 2 → Col)

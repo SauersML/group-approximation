@@ -51,8 +51,8 @@ theorem flip_base_tr (c : ℤ) (a : Cell 2 → Col) :
 theorem thRaw_mir_eq_box (good : Good s σ a) {g : Cell 2 → ℤ}
     (env : Env g Q₁ H L M Rm (rest a) (family a)) (room : Room H (Rm + 2))
     (ne : R.Nonempty)
-    (hQ : Q₁.image mirrorCell = Q₀.image fun x ↦ x + corner (R.image mirrorCell))
-    (ha : HasEnv Q₀ H L M fun x ↦ mir.map a (x + corner (R.image mirrorCell))) :
+    (hQ : Q₁.image mirrorCell = Q₀.image fun x ↦ x + pin Q₀ (R.image mirrorCell))
+    (ha : HasEnv Q₀ H L M fun x ↦ mir.map a (x + pin Q₀ (R.image mirrorCell))) :
     thRaw Q₀ H L M β (mir.map a) (R.image mirrorCell) =
       Thetas g Q₁ H L M β (rest a) (family a) R := by
   obtain ⟨c, hc⟩ : ∃ c : ℤ, c = (L : ℤ) + 2 := ⟨_, rfl⟩
@@ -79,9 +79,9 @@ theorem thRaw_mir_eq_box (good : Good s σ a) {g : Cell 2 → ℤ}
     rw [hw]
     exact (flip_walls_tr c b).symm
   rw [← base, ← walls] at env'
-  have corner' : corner (R.image (flipB c).σ.ρ) = corner (R.image mirrorCell) + w := by
-    rw [← move, corner_shift ne']
-  have box : (Q₁.image (flipB c).σ.ρ).image (fun x ↦ x + -corner (R.image (flipB c).σ.ρ))
+  have corner' : pin Q₀ (R.image (flipB c).σ.ρ) = pin Q₀ (R.image mirrorCell) + w := by
+    rw [← move, pin_shift (Q₀ := Q₀) ne']
+  have box : (Q₁.image (flipB c).σ.ρ).image (fun x ↦ x + -pin Q₀ (R.image (flipB c).σ.ρ))
       = Q₀ := by
     have e : Q₁.image (flipB c).σ.ρ = (Q₁.image mirrorCell).image fun x ↦ x + w := by
       rw [image_image]
@@ -91,9 +91,9 @@ theorem thRaw_mir_eq_box (good : Good s σ a) {g : Cell 2 → ℤ}
     simp only [Function.comp, id]
     abel
   have ha' : HasEnv Q₀ H L M fun x ↦
-      (tr w).map (mir.map a) (x + corner (R.image (flipB c).σ.ρ)) := by
-    have e : (fun x ↦ (tr w).map (mir.map a) (x + corner (R.image (flipB c).σ.ρ))) =
-        fun x ↦ mir.map a (x + corner (R.image mirrorCell)) := by
+      (tr w).map (mir.map a) (x + pin Q₀ (R.image (flipB c).σ.ρ)) := by
+    have e : (fun x ↦ (tr w).map (mir.map a) (x + pin Q₀ (R.image (flipB c).σ.ρ))) =
+        fun x ↦ mir.map a (x + pin Q₀ (R.image mirrorCell)) := by
       funext x
       rw [tr_apply, corner', ← add_assoc, add_sub_cancel_right]
     rw [e]
@@ -113,8 +113,8 @@ theorem abs_thetas_sub_thMean_le {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, �
       Good s σ a → Env g Q H L M Rm (rest a) (family a) → Room H (Rm + 1) →
       Env g Q₁ H L M Rm' (rest a) (family a) → Room H (Rm' + 1) → Q ⊆ Q₁ →
       Env g Q₂ H L M Rm'' (rest a) (family a) → Room H (Rm'' + 2) → Q ⊆ Q₂ →
-      Q₁.image (fun x ↦ x + -corner R) = Q₀ →
-      Q₂.image mirrorCell = Q₀.image (fun x ↦ x + corner (R.image mirrorCell)) →
+      Q₁.image (fun x ↦ x + -pin Q₀ R) = Q₀ →
+      Q₂.image mirrorCell = Q₀.image (fun x ↦ x + pin Q₀ (R.image mirrorCell)) →
       Envs Q₀ H L M a R → R.Nonempty → Nat.sqrt N₀ + 1 ≤ r → 1 ≤ d →
       (∀ y ∈ R, ∀ z ∉ Q, d ≤ Groups.gap y z) →
       |Thetas g Q H L M β (rest a) (family a) R - thMean Q₀ H L M β a R| ≤

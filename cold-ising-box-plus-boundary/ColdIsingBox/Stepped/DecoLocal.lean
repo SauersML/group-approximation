@@ -162,18 +162,18 @@ theorem thAt_right (J : Junction r N₀ s j σ τ a b) (ga : Good s σ a) (gb : 
 
 /-- **`Θ♭` before a junction.** -/
 theorem thRaw_left (J : Junction r N₀ s j σ τ a b) (ga : Good s σ a) (gb : Good s τ b)
-    (h : HasEnv Q₀ H L M fun x ↦ glue s j a b (x + corner R))
-    (h' : HasEnv Q₀ H L M fun x ↦ a (x + corner R))
+    (h : HasEnv Q₀ H L M fun x ↦ glue s j a b (x + pin Q₀ R))
+    (h' : HasEnv Q₀ H L M fun x ↦ a (x + pin Q₀ R))
     (big : 4 * Real.sqrt N₀ + 10 < r) (room : 4 ≤ r) (left : ∀ w ∈ R, tm s w < j - r)
     (card : R.card ≤ N₀) :
     thRaw Q₀ H L M β (glue s j a b) R = thRaw Q₀ H L M β a R := by
-  obtain ⟨σ', τ', J', ga', gb'⟩ := J.tr ga gb (-corner R)
-  have move : ∀ c : Cell 2 → Col, (Stepped.tr (-corner R)).map c = fun x ↦ c (x + corner R) := by
+  obtain ⟨σ', τ', J', ga', gb'⟩ := J.tr ga gb (-pin Q₀ R)
+  have move : ∀ c : Cell 2 → Col, (Stepped.tr (-pin Q₀ R)).map c = fun x ↦ c (x + pin Q₀ R) := by
     intro c
     funext x
     rw [tr_apply, sub_neg_eq_add]
-  have whole : glue s (j + ((-corner R) 0 - (-corner R) 1)) (fun x ↦ a (x + corner R))
-      (fun x ↦ b (x + corner R)) = fun x ↦ glue s j a b (x + corner R) := by
+  have whole : glue s (j + ((-pin Q₀ R) 0 - (-pin Q₀ R) 1)) (fun x ↦ a (x + pin Q₀ R))
+      (fun x ↦ b (x + pin Q₀ R)) = fun x ↦ glue s j a b (x + pin Q₀ R) := by
     rw [← move a, ← move b, glue_tr, move]
   rw [move, move] at J'
   rw [move] at ga' gb'
@@ -188,18 +188,18 @@ theorem thRaw_left (J : Junction r N₀ s j σ τ a b) (ga : Good s σ a) (gb : 
 
 /-- **`Θ♭` after a junction.** -/
 theorem thRaw_right (J : Junction r N₀ s j σ τ a b) (ga : Good s σ a) (gb : Good s τ b)
-    (h : HasEnv Q₀ H L M fun x ↦ glue s j a b (x + corner R))
-    (h' : HasEnv Q₀ H L M fun x ↦ b (x + corner R))
+    (h : HasEnv Q₀ H L M fun x ↦ glue s j a b (x + pin Q₀ R))
+    (h' : HasEnv Q₀ H L M fun x ↦ b (x + pin Q₀ R))
     (big : 4 * Real.sqrt N₀ + 10 < r) (room : 4 ≤ r) (right : ∀ w ∈ R, j + r < tm s w)
     (card : R.card ≤ N₀) :
     thRaw Q₀ H L M β (glue s j a b) R = thRaw Q₀ H L M β b R := by
-  obtain ⟨σ', τ', J', ga', gb'⟩ := J.tr ga gb (-corner R)
-  have move : ∀ c : Cell 2 → Col, (Stepped.tr (-corner R)).map c = fun x ↦ c (x + corner R) := by
+  obtain ⟨σ', τ', J', ga', gb'⟩ := J.tr ga gb (-pin Q₀ R)
+  have move : ∀ c : Cell 2 → Col, (Stepped.tr (-pin Q₀ R)).map c = fun x ↦ c (x + pin Q₀ R) := by
     intro c
     funext x
     rw [tr_apply, sub_neg_eq_add]
-  have whole : glue s (j + ((-corner R) 0 - (-corner R) 1)) (fun x ↦ a (x + corner R))
-      (fun x ↦ b (x + corner R)) = fun x ↦ glue s j a b (x + corner R) := by
+  have whole : glue s (j + ((-pin Q₀ R) 0 - (-pin Q₀ R) 1)) (fun x ↦ a (x + pin Q₀ R))
+      (fun x ↦ b (x + pin Q₀ R)) = fun x ↦ glue s j a b (x + pin Q₀ R) := by
     rw [← move a, ← move b, glue_tr, move]
   rw [move, move] at J'
   rw [move] at ga' gb'

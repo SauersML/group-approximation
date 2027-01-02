@@ -230,17 +230,17 @@ theorem Same.mirror (h : Same r N₀ s t₀ t₁ a b) :
     (by rw [tm_mirrorCell]; exact u)]
 
 theorem Same.thRaw (h : Same r N₀ s t₀ t₁ a b) (ga : Good s σ a) (gb : Good s τ b)
-    (ea : HasEnv Q₀ H L M fun x ↦ a (x + corner R))
-    (eb : HasEnv Q₀ H L M fun x ↦ b (x + corner R)) (big : 4 * Real.sqrt N₀ + 10 < r)
+    (ea : HasEnv Q₀ H L M fun x ↦ a (x + pin Q₀ R))
+    (eb : HasEnv Q₀ H L M fun x ↦ b (x + pin Q₀ R)) (big : 4 * Real.sqrt N₀ + 10 < r)
     (ins : StripInside r s t₀ t₁ R) (card : R.card ≤ N₀) :
     thRaw Q₀ H L M β a R = thRaw Q₀ H L M β b R := by
-  have move : ∀ d : Cell 2 → Col, (Stepped.tr (-corner R)).map d = fun x ↦ d (x + corner R) := by
+  have move : ∀ d : Cell 2 → Col, (Stepped.tr (-pin Q₀ R)).map d = fun x ↦ d (x + pin Q₀ R) := by
     intro d
     funext x
     rw [tr_apply, sub_neg_eq_add]
-  have h' := h.tr (-corner R)
-  have ga' := ga.tr (-corner R)
-  have gb' := gb.tr (-corner R)
+  have h' := h.tr (-pin Q₀ R)
+  have ga' := ga.tr (-pin Q₀ R)
+  have gb' := gb.tr (-pin Q₀ R)
   rw [move, move] at h'
   rw [move] at ga' gb'
   unfold Stepped.thRaw

@@ -89,17 +89,17 @@ theorem Envs.shift {b : Cell 2 → Col} (h : Envs Q₀ H L M b R) (ne : R.Nonemp
       (R.image mirrorCell).image fun x ↦ x + w' := by
     rw [image_image, image_image]
     exact image_congr fun x _ ↦ hw' x
-  have one : (fun x ↦ (tr w).map b (x + corner (R.image fun x ↦ x + w))) =
-      fun x ↦ b (x + corner R) := by
+  have one : (fun x ↦ (tr w).map b (x + pin Q₀ (R.image fun x ↦ x + w))) =
+      fun x ↦ b (x + pin Q₀ R) := by
     funext x
-    rw [tr_apply, corner_shift ne, ← add_assoc, add_sub_cancel_right]
+    rw [tr_apply, pin_shift (Q₀ := Q₀) ne, ← add_assoc, add_sub_cancel_right]
   have two : (fun x ↦ mir.map ((tr w).map b)
-        (x + corner ((R.image fun x ↦ x + w).image mirrorCell))) =
-      fun x ↦ mir.map b (x + corner (R.image mirrorCell)) := by
+        (x + pin Q₀ ((R.image fun x ↦ x + w).image mirrorCell))) =
+      fun x ↦ mir.map b (x + pin Q₀ (R.image mirrorCell)) := by
     funext x
-    rw [set, corner_shift (ne.image _), ← add_assoc, mir_apply, mir_apply, tr_apply]
+    rw [set, pin_shift (Q₀ := Q₀) (ne.image _), ← add_assoc, mir_apply, mir_apply, tr_apply]
     refine congrArg (fun y ↦ mirrorCol 1 (b y)) ?_
-    have e := hw' (mirrorCell (x + corner (R.image mirrorCell)))
+    have e := hw' (mirrorCell (x + pin Q₀ (R.image mirrorCell)))
     rw [mirrorCell_mirrorCell] at e
     rw [← e, mirrorCell_mirrorCell, add_sub_cancel_right]
   unfold Envs

@@ -28,16 +28,16 @@ variable {s : ℤ} {σ : ℤ → ℤ} {a : Cell 2 → Col} {Q₀ Q Q₁ : Finset
 /-- **`Θ♭` is `Θ` in a translate of the reference box**, over any heights. -/
 theorem thRaw_eq_box (good : Good s σ a) {g : Cell 2 → ℤ}
     (env : Env g Q₁ H L M Rm (rest a) (family a)) (room : Room H (Rm + 1))
-    (hQ : Q₁.image (fun x ↦ x + -corner R) = Q₀)
-    (ha : HasEnv Q₀ H L M fun x ↦ a (x + corner R)) :
+    (hQ : Q₁.image (fun x ↦ x + -pin Q₀ R) = Q₀)
+    (ha : HasEnv Q₀ H L M fun x ↦ a (x + pin Q₀ R)) :
     thRaw Q₀ H L M β a R = Thetas g Q₁ H L M β (rest a) (family a) R := by
-  have e : (fun x ↦ a (x + corner R)) = (tr (-corner R)).map a := by
+  have e : (fun x ↦ a (x + pin Q₀ R)) = (tr (-pin Q₀ R)).map a := by
     funext x
     rw [tr_apply, sub_neg_eq_add]
-  have im : (R.image fun x ↦ x - corner R) = R.image fun x ↦ x + -corner R :=
-    image_congr fun x _ ↦ sub_eq_add_neg x (corner R)
-  obtain ⟨g', Rm', env', room', eq⟩ := thAt_eq (β := β) ha (R.image fun x ↦ x - corner R)
-  obtain ⟨cls1, cls2⟩ := family_tr (w := -corner R) good.near good.few
+  have im : (R.image fun x ↦ x - pin Q₀ R) = R.image fun x ↦ x + -pin Q₀ R :=
+    image_congr fun x _ ↦ sub_eq_add_neg x (pin Q₀ R)
+  obtain ⟨g', Rm', env', room', eq⟩ := thAt_eq (β := β) ha (R.image fun x ↦ x - pin Q₀ R)
+  obtain ⟨cls1, cls2⟩ := family_tr (w := -pin Q₀ R) good.near good.few
   rw [← e] at cls1 cls2
   rw [cls1, cls2] at env' eq
   have R1 : Room H (max Rm Rm' + 1) := by
@@ -53,7 +53,7 @@ theorem thRaw_eq_box (good : Good s σ a) {g : Cell 2 → ℤ}
   have one := env.raise (le_max_left Rm Rm') R0
   have two := env'.raise (le_max_right Rm Rm') R0
   rw [← hQ] at two
-  have main := thetas_shift (β := β) (-corner R) (le_refl 2) one two R1 R
+  have main := thetas_shift (β := β) (-pin Q₀ R) (le_refl 2) one two R1 R
   rw [hQ] at main
   unfold thRaw
   rw [eq, im]
@@ -65,8 +65,8 @@ theorem abs_thetas_sub_thRaw_le {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀
       (a : Cell 2 → Col) (g : Cell 2 → ℤ) (R : Finset (Cell 2)) (d : ℕ),
       Good s σ a → Env g Q H L M Rm (rest a) (family a) → Room H (Rm + 1) →
       Env g Q₁ H L M Rm' (rest a) (family a) → Room H (Rm' + 1) → Q ⊆ Q₁ →
-      Q₁.image (fun x ↦ x + -corner R) = Q₀ →
-      HasEnv Q₀ H L M (fun x ↦ a (x + corner R)) → Nat.sqrt N₀ + 1 ≤ r → 1 ≤ d →
+      Q₁.image (fun x ↦ x + -pin Q₀ R) = Q₀ →
+      HasEnv Q₀ H L M (fun x ↦ a (x + pin Q₀ R)) → Nat.sqrt N₀ + 1 ≤ r → 1 ≤ d →
       (∀ y ∈ R, ∀ z ∉ Q, d ≤ Groups.gap y z) →
       |Thetas g Q H L M β (rest a) (family a) R - thRaw Q₀ H L M β a R| ≤
         Real.exp (-(c / 8) * R.card) * relevance r N₀ (rest a) (family a) R *

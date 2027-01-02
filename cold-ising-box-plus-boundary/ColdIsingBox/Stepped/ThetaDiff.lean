@@ -31,8 +31,8 @@ theorem sum_theta_diff_le {c : ℝ} (hc : 160 ≤ c) : ∃ β₀ : ℝ, ∀ β �
       Good s σ a → Env g Q H L M Rm (rest a) (family a) → Room H (Rm + 1) →
       Nat.sqrt N₀ + 1 ≤ r → (∀ R ∈ S, FootLinked R) →
       (∀ R ∈ S, ∃ Q₁ Rm', Env g Q₁ H L M Rm' (rest a) (family a) ∧ Room H (Rm' + 1) ∧
-        Q ⊆ Q₁ ∧ Q₁.image (fun x ↦ x + -corner R) = Q₀ ∧
-        HasEnv Q₀ H L M fun x ↦ a (x + corner R)) →
+        Q ⊆ Q₁ ∧ Q₁.image (fun x ↦ x + -pin Q₀ R) = Q₀ ∧
+        HasEnv Q₀ H L M fun x ↦ a (x + pin Q₀ R)) →
       ∀ (D : Finset (Cell 2) → ℕ), (∀ R ∈ S, ∀ y ∈ R, ∀ z ∉ Q, D R ≤ Groups.gap y z) →
       ∀ (Pl : Finset (Plaq 2)), (∀ R ∈ S, ∀ q ∈ relPlaq r R a, q ∈ Pl) →
       ∀ (U : Finset (Cell 2)), (∀ R ∈ S, ∀ p ∈ relBig N₀ R (Groups.plaqs a), p.1 ∈ U) →
