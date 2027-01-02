@@ -95,6 +95,11 @@ Done:
 * `Identify`: `limitKernel_eq`, the limit kernel is the MQR kernel for data
   on `[0, oo)`. `Semigroup`: `integral_S_gaussian`.
 
+* Two sided starts, the splitting identity: `ShiftAdjoint`, `Splitting`
+  (`integral_mul_scatterLeft`), `Scattering` (`leftSmall_S`, `shift_S`),
+  `Grid` (`scatterLeft_eq_scatter`, `absorbed_eq_shift_scatter`), `Path`
+  (`scatter_eq_integral_bm`), `HitGrid` (`tendsto_pathVal`).
+
 Next, two sided starts. For data shifted by `L`, the one sided kernel equals
 `int (H^- S^+ + S^- H^+ - H^- H^+)` with `H^-` the hit before time `L`,
 exactly: split Brownian motion from `(-L, v)` at time `0`, reverse the first
