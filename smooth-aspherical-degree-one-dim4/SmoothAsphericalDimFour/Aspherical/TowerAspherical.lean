@@ -251,15 +251,23 @@ theorem cylinder_isLine [NeZero n] (hn : 2 ≤ n)
     have := ec hj hk e
     have := em hj hk e'
     exact Fin.ext (by omega)
-  · exact share
-  · intro j k e
-    have := ec j.2 k.2 e
-    exact close_spot hm (v := (j.1 + 1) / 2) (w := (k.1 + 1) / 2) (by omega)
-  · intro j k e
-    have hj := j.2
-    have hk := k.2
-    have := em hj hk e
-    exact close_spot hc (v := j.1 / 2) (w := k.1 / 2) (by omega)
+  · have back : ∀ j k : Fin (4 * n), spot c₀ c₁ (j.1 / 2) = (spot c₀ c₁ (k.1 / 2) : Cyl V n) →
+        Close (cylinder G f g) (spot m₀ m₁ ((j.1 + 1) / 2)) (spot m₀ m₁ ((k.1 + 1) / 2)) := by
+      intro j k e
+      have := ec j.2 k.2 e
+      exact close_spot hm (v := (j.1 + 1) / 2) (w := (k.1 + 1) / 2) (by omega)
+    have front : ∀ j k : Fin (4 * n),
+        spot m₀ m₁ ((j.1 + 1) / 2) = (spot m₀ m₁ ((k.1 + 1) / 2) : Cyl V n) →
+        Close (cylinder G f g) (spot c₀ c₁ (j.1 / 2)) (spot c₀ c₁ (k.1 / 2)) := by
+      intro j k e
+      have hj := j.2
+      have hk := k.2
+      have := em hj hk e
+      exact close_spot hc (v := j.1 / 2) (w := k.1 / 2) (by omega)
+    intro j k
+    refine (share j k).trans ⟨fun h ↦ ⟨h, ?_, ?_⟩, fun h ↦ h.1⟩
+    · exact h.elim (fun e ↦ Or.inl e) (front j k)
+    · exact h.elim (back j k) (fun e ↦ Or.inl e)
   · intro j k e e'
     have hj := j.2
     have hk := k.2

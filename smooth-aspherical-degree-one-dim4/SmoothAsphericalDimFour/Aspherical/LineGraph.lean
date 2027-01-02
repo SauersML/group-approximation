@@ -44,10 +44,8 @@ structure IsLine {U E : Type} (H : SimpleGraph U) (R R' : Set U) (C : SimpleGrap
   adj : ∀ k, H.Adj (a k) (b k)
   onto : ∀ u ∈ R, ∀ u' ∈ R', H.Adj u u' → ∃ k, a k = u ∧ b k = u'
   inj : ∀ j k, a j = a k → b j = b k → j = k
-  /-- Two edges are joined if they have a common end. -/
-  share : ∀ j k, Close C j k ↔ a j = a k ∨ b j = b k
-  back : ∀ j k, a j = a k → Close H (b j) (b k)
-  front : ∀ j k, b j = b k → Close H (a j) (a k)
+  /-- Two edges are joined if they have a common end and their ends are joined. -/
+  share : ∀ j k, Close C j k ↔ (a j = a k ∨ b j = b k) ∧ Close H (a j) (a k) ∧ Close H (b j) (b k)
   /-- Two edges in a clique have a common end. -/
   thin : ∀ j k, H.Adj (a j) (b k) → H.Adj (a k) (b j) → a j = a k ∨ b j = b k
 
@@ -58,7 +56,7 @@ variable {U E : Type} [Fintype U] [Fintype E] {H K : SimpleGraph U} {R R' : Set 
 
 omit [Fintype U] [Fintype E] in
 theorem close_ab (l : IsLine H R R' C a b) {j k : E} (e : Close C j k) : Close H (a j) (b k) := by
-  rcases (l.share j k).1 e with e | e
+  rcases ((l.share j k).1 e).1 with e | e
   · rw [e]
     exact Or.inr (l.adj k)
   · rw [← e]
@@ -66,11 +64,11 @@ theorem close_ab (l : IsLine H R R' C a b) {j k : E} (e : Close C j k) : Close H
 
 omit [Fintype U] [Fintype E] in
 theorem close_aa (l : IsLine H R R' C a b) : IsSimplicial C H a := fun j k e ↦
-  ((l.share j k).1 e).elim Or.inl (l.front j k)
+  ((l.share j k).1 e).2.1
 
 omit [Fintype U] [Fintype E] in
 theorem close_bb (l : IsLine H R R' C a b) : IsSimplicial C H b := fun j k e ↦
-  ((l.share j k).1 e).elim (l.back j k) Or.inl
+  ((l.share j k).1 e).2.2
 
 /-! ### From the wall to the line graph -/
 
@@ -146,7 +144,9 @@ theorem pairUp_mem (x : seamSet H R R') : pairUp a b x.1.1 ∈ Realization C := 
     have c := l.thin j k
       (cross h x (l.left j) (l.right k) (left_ne_zero_of_mul ej) (right_ne_zero_of_mul ek))
       (cross h x (l.left k) (l.right j) (left_ne_zero_of_mul ek) (right_ne_zero_of_mul ej))
-    exact ((l.share j k).2 c).elim hne hadj
+    refine ((l.share j k).2 ⟨c, ?_, ?_⟩).elim hne hadj
+    · exact close_of_ne_zero x.1.2.1 (left_ne_zero_of_mul ej) (left_ne_zero_of_mul ek)
+    · exact close_of_ne_zero x.1.2.1 (right_ne_zero_of_mul ej) (right_ne_zero_of_mul ek)
   · have e := sum_left h l x fun _ ↦ 1
     simp only [one_mul] at e
     refine e.trans ?_
@@ -277,7 +277,7 @@ include l in
 theorem push_mul_push (y : Realization C) (k : E) :
     pushFun a y.1 (a k) * pushFun b y.1 (b k) = y.1 k := by
   have near : ∀ {i j : E}, y.1 i ≠ 0 → y.1 j ≠ 0 → a i = a j ∨ b i = b j := fun {i j} hi hj ↦
-    (l.share i j).1 (close_of_ne_zero y.2.1 hi hj)
+    ((l.share i j).1 (close_of_ne_zero y.2.1 hi hj)).1
   have one : ∀ {c : E → U}, (∀ j, y.1 j ≠ 0 → c j = c k) → pushFun c y.1 (c k) = 1 := by
     intro c hc
     refine (Finset.sum_congr rfl fun j _ ↦ ?_).trans (sum_eq_one y.2)

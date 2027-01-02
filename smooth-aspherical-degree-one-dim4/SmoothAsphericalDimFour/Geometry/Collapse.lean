@@ -344,11 +344,11 @@ theorem Collapses.universal {S S' : Finset U} {H H' : SimpleGraph U} (h : Collap
     · revert hu
       generalize (Collapses.vertex h u w hw huw ha hd).simplicial = hs
       revert hs
-      rw [Finset.erase_of_notMem hu']
+      rw [Finset.erase_eq_of_notMem hu']
       exact fun _ hu => hu
     have hwe : w ∈ S'.erase u := Finset.mem_erase.2 ⟨huw.symm, hw⟩
-    set ι : (S'.erase u : Finset U) → S' := fun z => ⟨z.1, Finset.mem_of_mem_erase z.2⟩ with hι
-    set r : S' → (S'.erase u : Finset U) := fun z =>
+    set ι : ↥(S'.erase u) → ↥S' := fun z => ⟨z.1, Finset.mem_of_mem_erase z.2⟩ with hι
+    set r : ↥S' → ↥(S'.erase u) := fun z =>
       if hz : z.1 = u then ⟨w, hwe⟩ else ⟨z.1, Finset.mem_erase.2 ⟨hz, z.2⟩⟩ with hr
     have rval : ∀ z : S', (r z).1 = if z.1 = u then w else z.1 := by
       intro z
@@ -356,10 +356,10 @@ theorem Collapses.universal {S S' : Finset U} {H H' : SimpleGraph U} (h : Collap
       split_ifs <;> rfl
     have hclose : ∀ a b : S', Close (H'.induce S') a b ↔ a.1 = b.1 ∨ H'.Adj a.1 b.1 :=
       fun a b => or_congr Subtype.ext_iff Iff.rfl
-    have hclose' : ∀ a b : (S'.erase u : Finset U),
-        Close (H'.induce (S'.erase u : Finset U)) a b ↔ a.1 = b.1 ∨ H'.Adj a.1 b.1 :=
+    have hclose' : ∀ a b : ↥(S'.erase u),
+        Close (H'.induce ↑(S'.erase u)) a b ↔ a.1 = b.1 ∨ H'.Adj a.1 b.1 :=
       fun a b => or_congr Subtype.ext_iff Iff.rfl
-    have hf : IsFold (H'.induce S') (H'.induce (S'.erase u : Finset U)) ι r := by
+    have hf : IsFold (H'.induce S') (H'.induce ↑(S'.erase u)) ι r := by
       refine ⟨fun v => ?_, fun a b k => ?_, fun a b k => ?_, fun a b k => ?_⟩
       · refine Subtype.ext ?_
         rw [rval]
