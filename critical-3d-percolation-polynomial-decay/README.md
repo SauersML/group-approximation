@@ -18,7 +18,9 @@ follows Feng's paper. We did not build or check Demin's Lean code, and no code
 of it is used here.
 
 * **Main theorems.** `PercolationDecay.critical_bond_one_arm_polynomial_decay` and
-  `PercolationDecay.critical_bond_percolation_probability_le_power`.
+  `PercolationDecay.critical_bond_percolation_probability_le_power`. The third
+  compared theorem, `PercolationDecay.bond_critical_point_nontrivial`, says 0 < p_c < 1.
+  It is classical.
 
 ## The idea
 

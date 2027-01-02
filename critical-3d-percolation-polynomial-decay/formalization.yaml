@@ -87,6 +87,12 @@ status:
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator-critical-3d-percolation-polynomial-decay.json
 
+    - declaration: PercolationDecay.bond_critical_point_nontrivial
+      file: PercolationDecay/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-critical-3d-percolation-polynomial-decay.json
+
 automation:
   methods:
     - method: agent
@@ -117,6 +123,11 @@ alignment:
       module: PercolationDecay.Challenge
       status: "proved"
       note: "For p in [p_c, 1]; the exponent is not computed."
+    - source: "Classical (Broadbent and Hammersley)"
+      lean: PercolationDecay.bond_critical_point_nontrivial
+      module: PercolationDecay.Challenge
+      status: "proved"
+      note: "Stated so that the other two theorems are seen to be non-degenerate."
 
 acknowledgements: >-
   The theorem is due to D. Demin and Yu Feng. The block exploration and much of

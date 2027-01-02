@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import PercolationDecay.Z3.Basic
-import PercolationDecay.Scale.Theta
+import PercolationDecay.Scale.Positive
 
 /-!
 # Proof of the compared theorem
@@ -31,5 +31,10 @@ theorem critical_bond_percolation_probability_le_power :
     ∃ C β : ℝ, 0 < β ∧ ∀ p ∈ Set.Icc bondCritical 1,
       (bondLaw p).real (bondInfiniteAt 0) ≤ C * (p - bondCritical) ^ β :=
   bond_theta_le_power
+
+/-- The critical point is neither 0 nor 1, so the two theorems above are about a
+genuine phase transition. -/
+theorem bond_critical_point_nontrivial : 0 < bondCritical ∧ bondCritical < 1 :=
+  ⟨bondCritical_pos, bondCritical_lt_one⟩
 
 end PercolationDecay

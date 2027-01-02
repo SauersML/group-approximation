@@ -3,7 +3,8 @@
   "solution_module": "PercolationDecay.Solution",
   "theorem_names": [
     "PercolationDecay.critical_bond_one_arm_polynomial_decay",
-    "PercolationDecay.critical_bond_percolation_probability_le_power"
+    "PercolationDecay.critical_bond_percolation_probability_le_power",
+    "PercolationDecay.bond_critical_point_nontrivial"
   ],
   "permitted_axioms": [
     "propext",
