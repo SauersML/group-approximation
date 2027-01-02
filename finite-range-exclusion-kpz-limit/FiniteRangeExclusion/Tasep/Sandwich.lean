@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import FiniteRangeExclusion.Tasep.CutOff
+public import Mathlib.Analysis.Complex.Exponential
 
 /-!
 # One-point tails of the last passage value from any down-right path
@@ -282,5 +283,241 @@ theorem weight_lower_tail {w z : ℝ} (hz : 0 < z) (hzw : z < w) (hw : w < 1)
       div_inv_eq_mul]
   rw [e, ENNReal.le_div_iff_mul_le (Or.inl a0) (Or.inl atop), mul_comm]
   exact mk
+
+/-! ## The boundary increments along the path -/
+
+/-- The sum of the first `k` of `n` exponentials of rate `r` deviates by `x` from `k / r` for
+some `k ≤ n` only rarely. -/
+theorem walk_dev {r θ x : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ) (hθr : θ ≤ r / 2) (k : ℕ) :
+    (Measure.pi fun _ : Fin k => expMeasure r)
+        {s | ∃ l ≤ k, x ≤ |∑ t ∈ range l, extZero s t - l / r|}
+      ≤ ENNReal.ofReal (3 * Real.exp (-(θ * x) / 2 + k * θ ^ 2 / r ^ 2)) := by
+  have hP := isProbabilityMeasure_expMeasure hr
+  set μ := Measure.pi fun _ : Fin k => expMeasure r with hμ
+  have hθlt : θ < r := by linarith
+  have hrθ : 0 < r - θ := by linarith
+  set M := Real.exp (θ * (1 / r)) * (r / (r + θ)) with hM
+  have M1 : 1 ≤ M := by
+    have e : r / (r + θ) = (1 + θ / r)⁻¹ := by field_simp
+    rw [hM, e, ← div_eq_mul_inv, one_le_div (by positivity), mul_one_div, add_comm]
+    exact Real.add_one_le_exp _
+  have Mle : M ≤ Real.exp (θ ^ 2 / r ^ 2) := by
+    have h1 : r / (r + θ) ≤ Real.exp (-(θ / r) + θ ^ 2 / r ^ 2) := by
+      have u0 : 0 ≤ θ / r := div_nonneg hθ hr.le
+      have e : r / (r + θ) = (1 + θ / r)⁻¹ := by field_simp
+      have e2 : θ ^ 2 / r ^ 2 = (θ / r) ^ 2 := by rw [div_pow]
+      rw [e, e2]
+      refine (inv_le_iff_one_le_mul₀ (by positivity)).2 ?_
+      set u := θ / r with hu
+      have u1 : u ≤ 1 / 2 := by
+        rw [hu, div_le_iff₀ hr]
+        linarith
+      have a : 1 + (-u + u ^ 2) ≤ Real.exp (-u + u ^ 2) := by
+        rw [add_comm]
+        exact Real.add_one_le_exp _
+      have b : 1 ≤ (1 + (-u + u ^ 2)) * (1 + u) := by
+        nlinarith [pow_nonneg u0 3]
+      exact b.trans (mul_le_mul_of_nonneg_right a (by positivity))
+    rw [hM]
+    refine (mul_le_mul_of_nonneg_left h1 (Real.exp_pos _).le).trans_eq ?_
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  have Mpow : M ^ k ≤ Real.exp (k * θ ^ 2 / r ^ 2) := by
+    refine (pow_le_pow_left₀ (zero_le_one.trans M1) Mle k).trans_eq ?_
+    rw [← Real.exp_nat_mul, mul_div_assoc]
+  -- the lower deviations
+  have low : ∀ y : ℝ, μ {s | ∃ l ≤ k, y ≤ ∑ t ∈ range l, (1 / r - extZero s t)}
+      ≤ ENNReal.ofReal (Real.exp (-(θ * y) + k * θ ^ 2 / r ^ 2)) := by
+    intro y
+    refine (maximal_exp_sum hr hθ M1 k y).trans (ENNReal.ofReal_le_ofReal ?_)
+    rw [Real.exp_add, neg_mul]
+    exact mul_le_mul_of_nonneg_left Mpow (Real.exp_pos _).le
+  -- the whole sum
+  have whole : μ {s | x / 2 ≤ ∑ t, s t - k / r}
+      ≤ ENNReal.ofReal (Real.exp (-(θ * x) / 2 + k * θ ^ 2 / r ^ 2)) := by
+    have mF : Measurable fun s : Fin k → ℝ => ENNReal.ofReal (Real.exp (θ * ∑ t, s t)) := by
+      fun_prop
+    set a : ℝ≥0∞ := ENNReal.ofReal (Real.exp (θ * (x / 2 + k / r))) with ha
+    have a0 : a ≠ 0 := (ENNReal.ofReal_pos.2 (Real.exp_pos _)).ne'
+    have sub : {s : Fin k → ℝ | x / 2 ≤ ∑ t, s t - k / r}
+        ⊆ {s | a ≤ ENNReal.ofReal (Real.exp (θ * ∑ t, s t))} := by
+      intro s hs
+      refine ENNReal.ofReal_le_ofReal (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left ?_ hθ))
+      have : x / 2 ≤ ∑ t, s t - k / r := hs
+      linarith
+    have total : ∫⁻ s, ENNReal.ofReal (Real.exp (θ * ∑ t, s t)) ∂μ
+        = ENNReal.ofReal (r / (r - θ)) ^ k := by
+      have hT := withDensity_exp_pi (k := k) (t := θ) hr hθlt
+      have P2 := isProbabilityMeasure_expMeasure hrθ
+      have := lintegral_withDensity_eq_lintegral_mul μ mF
+        (measurable_const (a := (1 : ℝ≥0∞)))
+      simp only [Pi.mul_apply, mul_one] at this
+      rw [← this, hμ, hT, lintegral_smul_measure, smul_eq_mul, lintegral_one, measure_univ,
+        mul_one]
+    have mk := mul_meas_ge_le_lintegral (μ := μ) mF a
+    rw [total] at mk
+    have le : ENNReal.ofReal (r / (r - θ)) ^ k
+        ≤ a * ENNReal.ofReal (Real.exp (-(θ * x) / 2 + k * θ ^ 2 / r ^ 2)) := by
+      have u0 : 0 ≤ θ / r := div_nonneg hθ hr.le
+      have u1 : θ / r ≤ 1 / 2 := by
+        rw [div_le_iff₀ hr]
+        linarith
+      have h1 : r / (r - θ) ≤ Real.exp (θ / r + θ ^ 2 / r ^ 2 * 1) := by
+        have e : r / (r - θ) = (1 - θ / r)⁻¹ := by field_simp
+        have e2 : θ ^ 2 / r ^ 2 = (θ / r) ^ 2 := by rw [div_pow]
+        rw [e, e2, mul_one]
+        set u := θ / r with hu
+        refine (inv_le_iff_one_le_mul₀ (by linarith)).2 ?_
+        have a' : 1 + (u + u ^ 2) + (u + u ^ 2) ^ 2 / 2 ≤ Real.exp (u + u ^ 2) :=
+          Real.quadratic_le_exp_of_nonneg (by positivity)
+        have b : 1 ≤ (1 + (u + u ^ 2) + (u + u ^ 2) ^ 2 / 2) * (1 - u) := by
+          have u2 : 0 ≤ u ^ 2 := sq_nonneg u
+          nlinarith [mul_nonneg u2 u0, mul_nonneg (mul_nonneg u2 u0) u0,
+            mul_nonneg u2 (by linarith : (0 : ℝ) ≤ 1 / 2 - u)]
+        exact b.trans (mul_le_mul_of_nonneg_right a' (by linarith))
+      have h0 : 0 ≤ r / (r - θ) := div_nonneg hr.le hrθ.le
+      rw [← ENNReal.ofReal_pow h0, ha, ← ENNReal.ofReal_mul (Real.exp_pos _).le,
+        ← Real.exp_add]
+      refine ENNReal.ofReal_le_ofReal ((pow_le_pow_left₀ h0 h1 k).trans_eq ?_)
+      rw [← Real.exp_nat_mul]
+      congr 1
+      ring
+    refine (measure_mono sub).trans ?_
+    exact (ENNReal.mul_le_mul_iff_right a0 ENNReal.ofReal_ne_top).1 (mk.trans le)
+  -- the sums from the end
+  have back : μ {s | ∃ l ≤ k, x / 2 ≤ ∑ t ∈ range l,
+        (1 / r - extZero (fun i => s i.rev) t)}
+      ≤ ENNReal.ofReal (Real.exp (-(θ * (x / 2)) + k * θ ^ 2 / r ^ 2)) := by
+    have mp : MeasurePreserving (fun s : Fin k → ℝ => fun i => s i.rev) μ μ := by
+      have m : Measurable fun s : Fin k → ℝ => fun i => s i.rev :=
+        Measurable.of_eval fun _ => measurable_pi_apply _
+      refine ⟨m, ?_⟩
+      refine (Measure.pi_eq fun a ha => ?_).symm.symm
+      rw [Measure.map_apply m (MeasurableSet.univ_pi ha)]
+      have e : (fun s : Fin k → ℝ => fun i => s i.rev) ⁻¹' Set.pi Set.univ a
+          = Set.pi Set.univ fun i => a i.rev := by
+        ext s
+        simp only [Set.mem_preimage, Set.mem_univ_pi]
+        constructor
+        · intro h i
+          simpa using h i.rev
+        · intro h i
+          simpa using h i.rev
+      rw [e, hμ, Measure.pi_pi]
+      exact Equiv.prod_comp Fin.revPerm (fun i => expMeasure r (a i))
+    set E : Set (Fin k → ℝ) := {s | ∃ l ≤ k, x / 2 ≤ ∑ t ∈ range l, (1 / r - extZero s t)}
+      with hE
+    have Em : MeasurableSet E := by
+      have : E = ⋃ l ∈ Finset.Iic k, {s | x / 2 ≤ ∑ t ∈ range l, (1 / r - extZero s t)} := by
+        ext s
+        simp [hE]
+      rw [this]
+      refine (Finset.Iic k).measurableSet_biUnion fun l _ => ?_
+      exact measurableSet_le measurable_const (Finset.measurable_sum _ fun t _ =>
+        measurable_const.sub (measurable_extZero t))
+    have := mp.measure_preimage Em.nullMeasurableSet
+    change μ ((fun s : Fin k → ℝ => fun i => s i.rev) ⁻¹' E) ≤ _
+    rw [this]
+    exact low (x / 2)
+  have sub : {s : Fin k → ℝ | ∃ l ≤ k, x ≤ |∑ t ∈ range l, extZero s t - l / r|}
+      ⊆ {s | ∃ l ≤ k, x ≤ ∑ t ∈ range l, (1 / r - extZero s t)}
+        ∪ ({s | x / 2 ≤ ∑ t, s t - k / r}
+          ∪ {s | ∃ l ≤ k, x / 2 ≤ ∑ t ∈ range l, (1 / r - extZero (fun i => s i.rev) t)}) := by
+    rintro s ⟨l, hl, h⟩
+    have sum_const : ∀ l : ℕ, ∑ t ∈ range l, (1 / r - extZero s t)
+        = l / r - ∑ t ∈ range l, extZero s t := by
+      intro l
+      rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one_div]
+    rcases le_abs.1 h with h | h
+    · refine Or.inr ?_
+      have all : ∑ t ∈ range k, extZero s t = ∑ t, s t := by
+        rw [← Fin.sum_univ_eq_sum_range]
+        exact Finset.sum_congr rfl fun i _ => extZero_val s i
+      have split : ∑ t ∈ range l, extZero s t
+          + ∑ t ∈ range (k - l), extZero (fun i => s i.rev) t = ∑ t, s t := by
+        rw [← all, ← Finset.sum_range_add_sum_Ico _ hl]
+        congr 1
+        rw [Finset.sum_Ico_eq_sum_range, ← Finset.sum_range_reflect
+          (fun t => extZero s (l + t))]
+        refine Finset.sum_congr rfl fun t ht => ?_
+        have tl := Finset.mem_range.1 ht
+        have tk : t < k := by omega
+        have t2 : l + (k - l - 1 - t) < k := by omega
+        unfold extZero
+        rw [dif_pos tk, dif_pos t2]
+        congr 1
+        exact Fin.ext (by simp only [Fin.val_rev]; omega)
+      have cast : ((k - l : ℕ) : ℝ) = k - l := Nat.cast_sub hl
+      have rest : ∑ t ∈ range (k - l), (1 / r - extZero (fun i => s i.rev) t)
+          = ((k - l : ℕ) : ℝ) / r - ∑ t ∈ range (k - l), extZero (fun i => s i.rev) t := by
+        rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+          mul_one_div]
+      have key : x ≤ (∑ t, s t - k / r)
+          + ∑ t ∈ range (k - l), (1 / r - extZero (fun i => s i.rev) t) := by
+        rw [rest, cast, sub_div, ← split]
+        linarith
+      by_cases c : x / 2 ≤ ∑ t, s t - k / r
+      · exact Or.inl c
+      · exact Or.inr ⟨k - l, Nat.sub_le _ _, by linarith⟩
+    · refine Or.inl ⟨l, hl, ?_⟩
+      rw [sum_const]
+      linarith
+  have e0 : 0 ≤ (k : ℝ) * θ ^ 2 / r ^ 2 := by positivity
+  refine (measure_mono sub).trans ((measure_union_le _ _).trans ?_)
+  refine (add_le_add le_rfl (measure_union_le _ _)).trans ?_
+  have bx : μ {s | ∃ l ≤ k, x ≤ ∑ t ∈ range l, (1 / r - extZero s t)}
+      ≤ ENNReal.ofReal (Real.exp (-(θ * x) / 2 + k * θ ^ 2 / r ^ 2)) := by
+    rcases le_or_gt x 0 with c | c
+    · have P : IsProbabilityMeasure μ := by rw [hμ]; infer_instance
+      refine prob_le_one.trans ?_
+      rw [ENNReal.one_le_ofReal]
+      refine Real.one_le_exp ?_
+      have : θ * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hθ c
+      linarith
+    · refine (low x).trans (ENNReal.ofReal_le_ofReal (Real.exp_le_exp.2 ?_))
+      have : 0 ≤ θ * x := mul_nonneg hθ c.le
+      linarith
+  have bb : μ {s | ∃ l ≤ k, x / 2 ≤ ∑ t ∈ range l, (1 / r - extZero (fun i => s i.rev) t)}
+      ≤ ENNReal.ofReal (Real.exp (-(θ * x) / 2 + k * θ ^ 2 / r ^ 2)) := by
+    refine back.trans (le_of_eq ?_)
+    congr 2
+    ring
+  refine (add_le_add bx (add_le_add whole bb)).trans (le_of_eq ?_)
+  have p := (Real.exp_pos (-(θ * x) / 2 + k * θ ^ 2 / r ^ 2)).le
+  rw [← ENNReal.ofReal_add p p, ← ENNReal.ofReal_add p (add_nonneg p p)]
+  congr 1
+  ring
+
+/-- The boundary value along the path deviates from its mean only rarely. -/
+theorem sval_dev {r₁ r₂ θ x : ℝ} (h1 : 0 < r₁) (h2 : 0 < r₂) (hθ : 0 ≤ θ)
+    (hθ1 : θ ≤ r₁ / 2) (hθ2 : θ ≤ r₂ / 2) :
+    stateLaw m n r₁ r₂ {s | ∃ i j, i ≤ m ∧ j ≤ n ∧ 2 * x ≤ |sval s i j - (i / r₁ + j / r₂)|}
+      ≤ ENNReal.ofReal (3 * Real.exp (-(θ * x) / 2 + m * θ ^ 2 / r₁ ^ 2)
+          + 3 * Real.exp (-(θ * x) / 2 + n * θ ^ 2 / r₂ ^ 2)) := by
+  have P1 := isProbabilityMeasure_expMeasure h1
+  have P2 := isProbabilityMeasure_expMeasure h2
+  set A : Set (Fin m → ℝ) := {s | ∃ l ≤ m, x ≤ |∑ t ∈ range l, extZero s t - l / r₁|} with hA
+  set B : Set (Fin n → ℝ) := {s | ∃ l ≤ n, x ≤ |∑ t ∈ range l, extZero s t - l / r₂|} with hB
+  have sub : {s : LState m n | ∃ i j, i ≤ m ∧ j ≤ n ∧ 2 * x ≤ |sval s i j - (i / r₁ + j / r₂)|}
+      ⊆ A ×ˢ Set.univ ∪ Set.univ ×ˢ B := by
+    rintro s ⟨i, j, hi, hj, h⟩
+    by_cases c : x ≤ |∑ t ∈ range i, extZero s.1 t - i / r₁|
+    · exact Or.inl ⟨⟨i, hi, c⟩, Set.mem_univ _⟩
+    refine Or.inr ⟨Set.mem_univ _, j, hj, ?_⟩
+    have e : sval s i j - (i / r₁ + j / r₂)
+        = (∑ t ∈ range i, extZero s.1 t - i / r₁) + (∑ t ∈ range j, extZero s.2 t - j / r₂) := by
+      unfold sval
+      ring
+    rw [e] at h
+    have := abs_add_le (∑ t ∈ range i, extZero s.1 t - i / r₁)
+      (∑ t ∈ range j, extZero s.2 t - j / r₂)
+    have c' := not_le.1 c
+    linarith
+  unfold stateLaw
+  refine (measure_mono sub).trans ((measure_union_le _ _).trans ?_)
+  rw [Measure.prod_prod, Measure.prod_prod, measure_univ, mul_one, measure_univ, one_mul,
+    ENNReal.ofReal_add (by positivity) (by positivity)]
+  exact add_le_add (walk_dev h1 hθ hθ1 m) (walk_dev h2 hθ hθ2 n)
 
 end FiniteRangeExclusion.Tasep
