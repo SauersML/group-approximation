@@ -32,21 +32,17 @@ lemma cos_le_cubic (y : ℝ) : cos y ≤ 1 - y ^ 2 / 2 + |y| ^ 3 / 6 := by
         (hasDerivAt_sin y)
       refine h.congr_deriv ?_
       norm_num
-    have m2 : Monotone fun y : ℝ => -y + y ^ 2 / 2 + sin y := by
-      refine monotone_of_hasDerivAt_nonneg d2 fun y => ?_
+    have m2 : MonotoneOn (fun y : ℝ => -y + y ^ 2 / 2 + sin y) (Ici 0) := by
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0)
+        (fun x _ => (d2 x).continuousAt.continuousWithinAt)
+        (fun x _ => (d2 x).hasDerivWithinAt) fun y hy => ?_
+      rw [interior_Ici] at hy
+      have p : 0 ≤ y := le_of_lt hy
       have h := lipschitzWith_cos.dist_le_mul 0 y
-      rw [cos_zero, dist_eq, dist_eq, NNReal.coe_one, one_mul, zero_sub, abs_neg] at h
+      rw [cos_zero, dist_eq, dist_eq, NNReal.coe_one, one_mul, zero_sub, abs_neg,
+        abs_of_nonneg p] at h
       have h1 := (le_abs_self _).trans h
-      change (0 : ℝ) ≤ -1 + y + cos y
-      rcases le_total 0 y with p | p
-      · rw [abs_of_nonneg p] at h1
-        linarith
-      · rcases le_total (-2) y with q | q
-        · have := one_sub_sq_div_two_le_cos (x := y)
-          rw [abs_of_nonpos p] at h1
-          nlinarith [cos_le_one y, sin_sq_add_cos_sq y]
-        · have := neg_one_le_cos y
-          nlinarith
+      linarith
     intro y hy
     have d1 : ∀ y : ℝ, HasDerivAt (fun y => 1 - y ^ 2 / 2 + y ^ 3 / 6 - cos y)
         (-y + y ^ 2 / 2 + sin y) y := by
@@ -61,7 +57,7 @@ lemma cos_le_cubic (y : ℝ) : cos y ≤ 1 - y ^ 2 / 2 + |y| ^ 3 / 6 := by
         (fun x _ => (d1 x).continuousAt.continuousWithinAt)
         (fun x _ => (d1 x).hasDerivWithinAt) fun x hx => ?_
       rw [interior_Ici] at hx
-      have k := m2 (le_of_lt hx)
+      have k := m2 self_mem_Ici (le_of_lt hx : (0 : ℝ) ≤ x) (le_of_lt hx)
       simp only [neg_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_div,
         add_zero, sin_zero] at k
       exact k
