@@ -27,7 +27,7 @@ open FiniteRangeExclusion FiniteRangeExclusion.Bridge
 /-- The totally asymmetric jump law. -/
 noncomputable abbrev jumpOne : ℤ →₀ ℝ≥0 := Finsupp.single 1 1
 
-theorem jumpOne_support : jumpOne.support = {1} := Finsupp.support_single_ne_zero _ one_ne_zero
+theorem jumpOne_support : jumpOne.support = {1} := Finsupp.support_single _ one_ne_zero
 
 theorem jumpOne_nonempty : jumpOne.support.Nonempty := by
   rw [jumpOne_support]
@@ -69,8 +69,11 @@ theorem ae_marks_lt_one :
   have := isProbabilityMeasure_expMeasure one_pos
   have h : ∀ᵐ x ∂((expMeasure 1).prod (volume : Measure unitInterval)), (x.2 : ℝ) < 1 := by
     have v : ∀ᵐ u ∂(volume : Measure unitInterval), (u : ℝ) < 1 := by
-      filter_upwards [volume.ae_ne (1 : unitInterval)] with u hu
-      exact lt_of_le_of_ne u.2.2 fun h => hu (Subtype.ext h)
+      have h1 : ∀ᵐ u ∂(volume : Measure unitInterval), (u : ℝ) ≠ 1 :=
+        unitInterval.measurePreserving_coe.quasiMeasurePreserving.ae
+          (ae_restrict_of_ae (volume.ae_ne (1 : ℝ)))
+      filter_upwards [h1] with u hu
+      exact lt_of_le_of_ne u.2.2 hu
     exact Measure.quasiMeasurePreserving_snd.ae v
   have mp : MeasurePreserving (fun ω : Marks ℤ => ω i) (clockLaw ℤ)
       ((expMeasure 1).prod (volume : Measure unitInterval)) :=
@@ -115,7 +118,7 @@ theorem ae_box_run {t : ℝ} (ht : 0 ≤ t) :
     rw [c2, b]
     simp
   refine ⟨l.map fun k => (c k).1, fun η a => ?_⟩
-  rw [e η, stateAt_eq _ _ hl, runW_small _ a1 _ l _ (fun k m => hm _),
+  rw [e η, stateAt_eq _ _ hl, runW_small _ a1 _ l (pick c ω) (fun k m => hm _),
     foldl_heightAt c c2]
 
 theorem heightAt_congr {L : ℝ} {S T : Config × ℤ} (h : AgreeOn L S T) (a : ℤ) {y : ℤ}

@@ -118,6 +118,7 @@ theorem isHeight_min {f g : ℤ → ℤ} (hf : IsHeight f) (hg : IsHeight g) (h 
   have g1 := hg x
   have p1 := h x
   have p2 := h (x + 1)
+  dsimp only
   omega
 
 /-- **The envelope property.** -/
@@ -169,10 +170,15 @@ theorem stepsLe_run (l : List ℤ) : ∀ {f g : ℤ → ℤ}, IsHeight f → IsH
 
 theorem StepsLe.incr {f g : ℤ → ℤ} (h : StepsLe g f) {x y : ℤ} (hxy : x ≤ y) :
     g y - g x ≤ f y - f x := by
-  refine Int.le_induction (m := x) (motive := fun y _ => g y - g x ≤ f y - f x)
-    (by simp) (fun n _ ih => ?_) y hxy
-  have := h n
-  omega
+  obtain ⟨n, rfl⟩ := Int.le.dest hxy
+  clear hxy
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have := h (x + n)
+    have e : x + ((n + 1 : ℕ) : ℤ) = x + n + 1 := by push_cast; ring
+    rw [e]
+    omega
 
 /-- `f` up to `z`, then rising as fast as possible. -/
 def leftPart (f : ℤ → ℤ) (z y : ℤ) : ℤ := if y ≤ z then f y else f z + (y - z)
@@ -207,11 +213,15 @@ theorem isHeight_rightPart {f : ℤ → ℤ} (hf : IsHeight f) (z : ℤ) :
 
 theorem abs_sub_le_of_isHeight {f : ℤ → ℤ} (hf : IsHeight f) {x y : ℤ} (h : x ≤ y) :
     f y - f x ≤ y - x ∧ x - y ≤ f y - f x ∧ (f y - f x - (y - x)) % 2 = 0 := by
-  refine Int.le_induction (m := x)
-    (motive := fun y _ => f y - f x ≤ y - x ∧ x - y ≤ f y - f x ∧ (f y - f x - (y - x)) % 2 = 0)
-    (by simp) (fun n _ ih => ?_) y h
-  have := hf n
-  omega
+  obtain ⟨n, rfl⟩ := Int.le.dest h
+  clear h
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have := hf (x + n)
+    have e : x + ((n + 1 : ℕ) : ℤ) = x + n + 1 := by push_cast; ring
+    rw [e]
+    omega
 
 theorem le_leftPart {f : ℤ → ℤ} (hf : IsHeight f) (z y : ℤ) : f y ≤ leftPart f z y := by
   unfold leftPart
