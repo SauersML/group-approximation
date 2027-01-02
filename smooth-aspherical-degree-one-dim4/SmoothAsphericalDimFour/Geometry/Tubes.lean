@@ -37,7 +37,7 @@ theorem exists_delta_near {E Q : Type*} [NormedAddCommGroup E] [ProperSpace E] [
     set f : E → ℝ := fun x => Metric.infDist x K + ∑ q ∈ R.toFinite.toFinset, max (g q x) 0 with hf
     have hfc : Continuous f :=
       (Metric.continuous_infDist_pt K).add
-        (continuous_finset_sum _ fun q _ => (hg q).max continuous_const)
+        (continuous_finsetSum _ fun q _ => (hg q).max continuous_const)
     set N : Set E := Metric.cthickening 1 K with hN
     have hNc : IsCompact N := hK.cthickening
     have hKN : K ⊆ N := Metric.self_subset_cthickening K
@@ -132,7 +132,7 @@ theorem exists_directions (hν : 0 < ν) (hc : IsCompact (poly (D.P1 ε R ν)))
     (hpt : ∀ S, D.Simp S → ∀ c, D.P1 ε R ν c (D.pt S) < 1) :
     ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ S, D.Simp S → ∃ δ > 0, ∃ σ : E → (S → ℂ) →L[ℝ] E,
       ContDiff ℝ ∞ σ ∧ (∀ x, (D.wS S).comp (σ x) = ContinuousLinearMap.id ℝ (S → ℂ)) ∧
-        ∀ x, Metric.infDist x (poly (D.cons ε R ν S) ∩ {y | ∀ q, 0 ≤ D.gfun t q y}) ≤ δ →
+        ∀ x, Metric.infDist x (poly (D.cons ε R ν S) ∩ {y | ∀ q : Face (D.P1 ε R ν), 0 ≤ D.gfun t q y}) ≤ δ →
           ∀ q : Face (D.P1 ε R ν), D.gfun t q x ≤ δ → (D.dm q).comp (σ x) = 0 := by
   classical
   have hF : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ S, D.Simp S → ∀ x ∈ poly (D.cons ε R ν S),
