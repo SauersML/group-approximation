@@ -6,6 +6,7 @@ module
 
 public import Mathlib
 public import ColdIsingBox.Stepped.Allowed
+public import ColdIsingBox.Stepped.Weight
 
 /-!
 # The words of a field carry the weight of its special group (P7 L13)
@@ -24,6 +25,31 @@ open Contours (Site)
 
 variable {s j k y z : ℤ} {σ σ' : ℤ → ℤ} {a : Cell 2 → Col} {r rm N₀ ρ₀ ℓ E D₀ : ℕ}
   {Q₀ : Finset (Site 2)} {H L M : ℕ} {β c : ℝ} {S : Finset (Finset (Cell 2))}
+
+/-- Every large load of a block is among its large cells. -/
+theorem mem_large_block (room : 7 ≤ r) (load : 27 ≤ N₀) (B : Block r N₀ s) {u : Cell 2}
+    (h : N₀ < Groups.plaqs B.b u) :
+    u ∈ B.large := by
+  have window : ((r : ℤ) - 3) < tm s u ∧ tm s u < B.n - r + 3 := by
+    by_contra c
+    have few : Groups.plaqs B.b u ≤ 27 := by
+      refine straight_plaqs_le B.good.near fun t t1 t2 ↦ ?_
+      by_cases a : t < r
+      · by_cases z : t < 0
+        · exact B.straight t (Or.inl z)
+        · exact B.clear_start.straight t (by omega) (by omega)
+      · by_cases z : (B.n : ℤ) ≤ t
+        · exact B.straight t (Or.inr z)
+        · exact B.clear_end.straight t (by omega) (by omega)
+    omega
+  have ne : Groups.plaqs B.b u ≠ 0 := by omega
+  unfold Groups.plaqs at ne
+  obtain ⟨q, -, qb, near⟩ := Set.nonempty_of_ncard_ne_zero ne
+  have t := ptime_near (s := s) near
+  unfold Block.large
+  rw [mem_filter, mem_biUnion]
+  refine ⟨⟨q.under, mem_winP.2 ⟨qb, by omega, by omega⟩, mem_pcells.2 near⟩,
+    h, by omega, by omega⟩
 
 /-- **L4** for the symmetric `Θ♭` of a field. -/
 theorem abs_thMean_le (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ β ≥ β₀,
@@ -55,8 +81,6 @@ include room load big
 least the base weight times the weight `exp (∑ Θ♭ + x_R)` of the decorations, up to a loss which
 is exponentially small in the window. -/
 theorem exists_words_ge {X : ℕ} (hN : 108 ≤ N₀) (hc : 20 ≤ c) (wide : 2 * rm + 8 ≤ r)
-    (large : ∀ (B : Block r N₀ s) (u : Cell 2), N₀ < Groups.plaqs B.b u →
-      0 ≤ tm s u → tm s u < B.n → u ∈ B.large)
     (hj : Front r N₀ s j y σ a) (hk : Front r N₀ s k z σ' a) (le : j + ℓ ≤ k)
     (straight : cutL s k z a = a)
     (hS : ∀ R ∈ S, FootLinked R ∧ R.Nonempty ∧ R.card ≤ N₀ ∧
@@ -108,7 +132,8 @@ theorem exists_words_ge {X : ℕ} (hN : 108 ≤ N₀) (hc : 20 ≤ c) (wide : 2 
     obtain ⟨c1, c2⟩ := cut D hD
     have DS := mem_powerset.1 (sub hD)
     have main := prod_wt_of_cut (rm := rm) (ρ₀ := ρ₀) (Q₀ := Q₀) (H := H) (L := L) (M := M)
-      (β := β) (c := c) room load big wide large hj c1
+      (β := β) (c := c) room load big wide
+      (fun B u h _ _ ↦ mem_large_block room load B h) hj c1
       (fun p hp R hR ↦ by
         refine eb p.1 (c2 p hp).1 R (c1.linked p hp R hR) ?_
         exact (c1.fine p hp R hR).2.1)
