@@ -20,6 +20,16 @@ CI: the step "Show the errors of all files at once" lists the errors of every fi
 * `Geometry/Move.lean`: `lem:move` by Euler steps, no flows.
 * `Geometry/Thicken.lean`: the smooth neighbourhood of a cubical complex, no critical points.
 
+* `Geometry/Polytope.lean`: a compact `{l_j <= 1}` is the hull of its vertices; its faces are `Faces`.
+* `Geometry/PlanePolytope.lean`: `PlaneData`, the polytope `P1`, property (B), `lem:faces`, statement (F)
+  (`eventually_point_of_chain`, `eventually_chain_on_planes`, `surjective_chain_planes`).
+* `Geometry/LatticePlanes.lean`: `lem:planes` for every simplex, and `PlaneData` of a flag subcomplex.
+* `Geometry/Squared.lean`: any set of unit squares cut from the centres is flag and has `PlaneData`.
+* `Geometry/Lsharp.lean`: `lem:Lsharp` (a), and `PlaneData` of the complex `L` (`exists_planeData_L`).
+  (Check CI for which of these are green.)
+
+Next: `lem:tubes` (smooth right inverses `sigma_e`, compatible on the tubes), `Theta`, `lem:compl`, `lem:h`.
+
 ## Open: `OpenDim4` (a `Witness 4`)
 DESIGN.md "from scratch" items 2-9, and:
 * `Reflected F ≃ₜ {u^2 = g}` (Davis' files use the collared `Reflected`). Route: flows of a vector field

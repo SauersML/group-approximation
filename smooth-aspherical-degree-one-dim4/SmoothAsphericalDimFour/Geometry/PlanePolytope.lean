@@ -126,8 +126,12 @@ theorem P1_signs (ε R ν : ℝ) (c : D.Index) (x : E) :
   rw [D.P1_apply]
   congr 2
   exact Finset.sum_congr rfl fun v _ => by
-    simp only [signs]
-    rw [sign_mul_eq, sign_mul_eq]
+    simp only [signs, decide_eq_true_eq]
+    congr 1 <;> split_ifs with h
+    · rw [one_mul, abs_of_nonneg h]
+    · rw [neg_one_mul, abs_of_neg (not_le.1 h)]
+    · rw [one_mul, abs_of_nonneg h]
+    · rw [neg_one_mul, abs_of_neg (not_le.1 h)]
 
 theorem mem_poly_P1 {ε R ν : ℝ} (hν : 0 ≤ ν) {x : E} :
     x ∈ poly (D.P1 ε R ν) ↔ ∀ c, D.f ε R c x + ν * D.absSum x ≤ 1 := by
@@ -682,9 +686,11 @@ theorem eventually_point_of_chain (hν : 0 < ν) (hc : IsCompact (poly (D.P1 ε 
 (statement (F), the converse). -/
 theorem eventually_chain_on_planes (hν : 0 < ν) (hc : IsCompact (poly (D.P1 ε R ν)))
     (S : Finset X) (hS : D.Simp S) (hpt : ∀ c, D.P1 ε R ν c (D.pt S) < 1) :
-    ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ x ∈ poly (D.cons ε R ν S), (∀ q, 0 ≤ D.gfun t q x) →
-      (∀ q, D.gfun t q x = 0 → ∀ v ∈ S, D.OnPlane v q.1) ∧
-        ∀ q q', D.gfun t q x = 0 → D.gfun t q' x = 0 → q.1 ⊆ q'.1 ∨ q'.1 ⊆ q.1 := by
+    ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ x ∈ poly (D.cons ε R ν S),
+      (∀ q : Face (D.P1 ε R ν), 0 ≤ D.gfun t q x) →
+      (∀ q : Face (D.P1 ε R ν), D.gfun t q x = 0 → ∀ v ∈ S, D.OnPlane v q.1) ∧
+        ∀ q q' : Face (D.P1 ε R ν), D.gfun t q x = 0 → D.gfun t q' x = 0 →
+          q.1 ⊆ q'.1 ∨ q'.1 ⊆ q.1 := by
   classical
   have h1 := (polyFaces (D.P1 ε R ν)).eventually_chain
   have h2 : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ q : Face (D.P1 ε R ν), (¬ ∀ v ∈ S, D.OnPlane v q.1) →

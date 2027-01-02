@@ -190,7 +190,7 @@ theorem continuous_squash (h0 : 0 < ε) (h1 : ε < 1 / 8) : Continuous (squash �
     rfl
   rw [e]
   have key : Continuous fun x : ℝ => g (Int.fract x) - Int.fract x := by
-    refine ContinuousOn.comp_fract (f := fun t => g t - t)
+    refine ContinuousOn.comp_fract'' (f := fun t => g t - t)
       (hgc.sub continuous_id).continuousOn ?_
     rw [g0, g1]
     ring
@@ -316,20 +316,22 @@ theorem F_le_moveAll (h0 : 0 < ε) (h1 : ε < 1 / 8) (hK : IsComplex K) {l : ℝ
       · exact m1
       · exact m2
       · exact m3
-  simpa [moveAll] using key Finset.univ
+  have e : moveAll ε l a = fun i => move ε l (a i) := rfl
+  rw [e]
+  simpa using key Finset.univ
 
 /-- The polyhedron of the complex. -/
-def space (K : Finset (Cell d)) : Set (Fin d → ℝ) := {a | ∃ σ ∈ K, InCell a σ}
+def space (K : Finset (Cell d)) : Set (Fin d → ℝ) := {a | ∃ c ∈ K, InCell a c}
 
 theorem moveAll_mem_space (h0 : 0 < ε) (h1 : ε < 1 / 8) {l : ℝ} (hl : l ∈ Icc (0 : ℝ) 1)
     {a : Fin d → ℝ} (ha : a ∈ space K) : moveAll ε l a ∈ space K := by
-  obtain ⟨σ, hσ, h⟩ := ha
-  refine ⟨σ, hσ, fun i => ?_⟩
+  obtain ⟨c, hc, h⟩ := ha
+  refine ⟨c, hc, fun i => ?_⟩
   have hi := h i
   obtain ⟨A, B⟩ := move_spec h0 h1 hl (a i)
   have h2 := Int.floor_le (a i)
   have h3 := Int.lt_floor_add_one (a i)
-  rcases hc : σ i with ⟨k, b⟩
+  rcases hc : c i with ⟨k, b⟩
   rw [hc] at hi
   have fix : ∀ m : ℤ, a i = m → moveAll ε l a i = m := by
     intro m hm
@@ -359,15 +361,15 @@ theorem moveAll_mem_space (h0 : 0 < ε) (h1 : ε < 1 / 8) {l : ℝ} (hl : l ∈ 
 /-- At the end of the movement the neighbourhood is in the complex. -/
 theorem moveAll_one_mem (h0 : 0 < ε) (h1 : ε < 1 / 8) (hK : IsComplex K) {a : Fin d → ℝ}
     (ha : F ε K a ≠ 0) : moveAll ε 1 a ∈ space K := by
-  obtain ⟨σ, hσ, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero ha
+  obtain ⟨c, hc, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero ha
   have hd : (0 : ℝ) < 1 - 4 * ε := by linarith
-  have hw : ∀ i, weight ε (σ i) (a i) ≠ 0 := fun i h =>
+  have hw : ∀ i, weight ε (c i) (a i) ≠ 0 := fun i h =>
     hne (Finset.prod_eq_zero (Finset.mem_univ i) h)
-  -- the face of `σ` that contains the image
+  -- the face of `c` that contains the image
   set τ : Cell d := fun i =>
-    if squash ε (a i) = ⌊squash ε (a i)⌋ then (⌊squash ε (a i)⌋, false) else σ i with hτ
-  have main : ∀ i, (τ i = σ i ∨ ((σ i).2 = true ∧
-      (τ i = ((σ i).1, false) ∨ τ i = ((σ i).1 + 1, false)))) ∧
+    if squash ε (a i) = ⌊squash ε (a i)⌋ then (⌊squash ε (a i)⌋, false) else c i with hτ
+  have main : ∀ i, (τ i = c i ∨ ((c i).2 = true ∧
+      (τ i = ((c i).1, false) ∨ τ i = ((c i).1 + 1, false)))) ∧
       (if (τ i).2 then ((τ i).1 : ℝ) ≤ squash ε (a i) ∧ squash ε (a i) ≤ (τ i).1 + 1
         else squash ε (a i) = (τ i).1) := by
     intro i
@@ -377,7 +379,7 @@ theorem moveAll_one_mem (h0 : 0 < ε) (h1 : ε < 1 / 8) (hK : IsComplex K) {a : 
     have m0 : (⌊a i⌋ : ℝ) ≤ squash ε (a i) := le_add_of_nonneg_right (le_max_left _ _)
     have m1 : squash ε (a i) ≤ ⌊a i⌋ + 1 :=
       add_le_add_right (max_le zero_le_one (min_le_left _ _)) _
-    rcases hc : σ i with ⟨k, b⟩
+    rcases hc : c i with ⟨k, b⟩
     rw [hc] at hi
     cases b
     · -- a point: `a i` is within `2ε` of it and is sent to it
@@ -427,7 +429,7 @@ theorem moveAll_one_mem (h0 : 0 < ε) (h1 : ε < 1 / 8) (hK : IsComplex K) {a : 
       · have e : τ i = (k, true) := by simp only [hτ, if_neg hz, hc]
         rw [e]
         exact ⟨Or.inl rfl, by simpa using And.intro m0 m1⟩
-  refine ⟨τ, mem_of_faces hK hσ fun i => (main i).1, fun i => ?_⟩
+  refine ⟨τ, mem_of_faces hK hc fun i => (main i).1, fun i => ?_⟩
   have e : moveAll ε 1 a i = squash ε (a i) := by
     simp only [moveAll, move, sub_self, zero_mul, one_mul, zero_add]
   rw [e]
@@ -444,9 +446,9 @@ theorem continuous_moveAll (h0 : 0 < ε) (h1 : ε < 1 / 8) :
 theorem homotopyEquiv_domain (h0 : 0 < ε) (h1 : ε < 1 / 8) (hK : IsComplex K) :
     Nonempty (space K ≃ₕ {a : Fin d → ℝ | 1 / 2 ≤ F ε K a}) := by
   have incl : ∀ a ∈ space K, a ∈ {a : Fin d → ℝ | 1 / 2 ≤ F ε K a} := by
-    rintro a ⟨σ, hσ, h⟩
+    rintro a ⟨c, hc, h⟩
     change 1 / 2 ≤ F ε K a
-    rw [F_eq_one h0 h1 hK hσ h]
+    rw [F_eq_one h0 h1 hK hc h]
     norm_num
   have one : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
   have back : ∀ a : {a : Fin d → ℝ | 1 / 2 ≤ F ε K a}, moveAll ε 1 a.1 ∈ space K := fun a => by
