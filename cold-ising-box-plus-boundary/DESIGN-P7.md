@@ -401,3 +401,43 @@ Atypical classes are added at the end by their probability (9.3).
   duration `≤ ℓ`, excess `≤ E` and decorations of total size `≤ ℓ/(2(2r+1)) + C' E`
   (`exists_allowed_cuts` in `Allowed.lean`), hence size `≤ l` if `ℓ = l / const`.  The smallness
   condition on `c` is `48 e^{8 D₀} e^{−c/4} (2rm+5)² + 1 ≤ c / (8(2r+1))`.
+
+## 11. Section 9, points 2 and 3: design
+
+### 11.1 End data (point 2, `E₃`)
+Let `K_e` be the classes with end data `e`, `m` the mass, `g` the conditional mean of `F`,
+`e₀` the **reference end data**: both end stretches are straight (monotone paths of signs), with
+`T_{e₀}`, `Y_{e₀}` fixed by the reference.  For `κ ∈ K_e` let `φ κ ∈ K_{e₀}` be obtained by
+cutting at the junctions (`exists_cut`) and gluing the same middle blocks to straight ends; the
+stretch of length `O(log L)` which was removed is replaced by a sign stretch with the same
+duration and displacement (possible since `t + s` is even and `|s| ≤ t` for the straight part;
+where `|s| > t` the end data is atypical).
+**Redraw lemma** (`Stepped/Redraw.lean`, abstract): if for every `κ' ∈ K_{e₀}`
+`(Σ_{κ ∈ K_e, φκ = κ'} m κ) · m(K_{e₀}) ≤ A · m κ' · m(K_e)`, then
+`(mean_e g − mean_{e₀} g)² ≤ 2 E_e (g − g∘φ)² + 2 A Var_{e₀} g`.
+Summing over `e` with weights `m(K_e)` gives `E₃` (the variance around `mean_{e₀}` is an upper
+bound for the variance around the total mean).
+* `A` must **not** depend on `β`, because `Var_{e₀}` carries the word error `L^{−90}`.  It does
+  not: in the word model `φ` only prepends and appends signs, of weight `≥ 1/3` each, and `rho`
+  changes by at most `e^{C₀ + ε cost}` (L16).  So `A ≤ L^{c C}` with `C` from the length of the
+  end stretches; the error exponent of the word bound is chosen larger.
+* `E_e (g − g∘φ)²` is a move which changes two stretches of `O(log L)` plaquettes: it is the
+  comparison of section 6 of the paper (P8, cube by cube), and may cost `L^{cβ}` times the
+  Dirichlet form.
+* `Var_{e₀} g` is bounded by the word model of `e₀` alone (L13, L18).  So the word model, L13
+  and L16 are needed **only for `e₀`** on the lower side; for other `e` only the upper bound of L13.
+
+### 11.2 Short steps
+`T ≤ C₃ log L`: no word model.  The same lemma with `K_{e₀}` a single class (the straight
+field): `Var g ≤ 2 E (g − g(ref))² `, a move over the whole step.  Classes with more than
+`4 C₃ log L` plaquettes have probability `≤ L^{−β}` (energy against the count L11).
+
+### 11.3 Atypical special groups (point 3)
+They are handled by their probability: they contribute `≤ 2 P · Osc(F)²` to the variance.
+Needed: `P (atypical) ≤ L^{−c}`.  Route: the upper bound `mass κ ≤ Λ_e e^{C} Σ_{x over κ} W x ρ x`
+holds for every class (L10 and L13 upper), with `ρ x ≤ e^{C₀ + ε Σ size}`.  Each atypical event is
+an event on the word: a window of `ℓ` times with excess `> E`, no clear time within `m` of an end,
+or a fast beginning at depth `m`.  Each has free weight `≤ L^{−c}` by the exponential tail of the
+letters (`sum_bad_le`, `sum_weight_fast_le`), and the tilt `e^{ε Σ size}` is absorbed by half of
+the decay of the weights.  The lower bound for the total is `free_mass_ge` for `e₀`, at a cost
+`L^{c'}` with `c'` independent of `β`, so `c` is chosen larger than `c'`.
