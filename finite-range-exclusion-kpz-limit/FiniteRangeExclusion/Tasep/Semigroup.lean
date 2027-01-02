@@ -23,21 +23,6 @@ open scoped Real NNReal
 
 namespace FiniteRangeExclusion.Airy
 
-theorem norm_integrand (t x u η s : ℝ) :
-    ‖integrand t x u η s‖
-      = Real.exp (t * η ^ 3 / 3 + x * η ^ 2 - u * η - s ^ 2 * (t * η + x)) := by
-  unfold integrand phase
-  rw [Complex.norm_exp]
-  congr 1
-  have e : (t : ℂ) * (η + s * I) ^ 3 / 3 + x * (η + s * I) ^ 2 - u * (η + s * I)
-      = ((t * η ^ 3 / 3 + x * η ^ 2 - u * η - s ^ 2 * (t * η + x) : ℝ) : ℂ)
-        + ((t * η ^ 2 * s - t * s ^ 3 / 3 + 2 * x * η * s - u * s : ℝ) : ℂ) * I := by
-    push_cast
-    linear_combination ((t : ℂ) * η * (s : ℂ) ^ 2 + (x : ℂ) * (s : ℂ) ^ 2
-      + (t : ℂ) * (s : ℂ) ^ 3 * I / 3) * I_sq
-  rw [e, add_re, mul_re, ofReal_re, ofReal_re, ofReal_im, I_re, I_im]
-  ring
-
 /-- **The heat semigroup**: `exp (L ∂²) S t (x - L) = S t x`. -/
 theorem integral_S_gaussian {t : ℝ} (ht : 0 < t) (x U : ℝ) (L : ℝ≥0) :
     ∫ g, S t (x - L) (U + √2 * g) ∂(gaussianReal 0 L) = S t x U := by
@@ -64,7 +49,8 @@ theorem integral_S_gaussian {t : ℝ} (ht : 0 < t) (x U : ℝ) (L : ℝ≥0) :
       simp only [hF, Function.uncurry_def, integrand, phase]
       fun_prop
     · simp only [hF, Function.uncurry_apply_pair, Function.uncurry_def]
-      rw [norm_integrand, h1, hC, ← Real.exp_add, ← Real.exp_add]
+      rw [norm_integrand, h1]
+      simp only [hC, ← Real.exp_add]
       congr 1
       ring
   have hinner : ∀ s : ℝ, ∫ g, F g s ∂(gaussianReal 0 L) = integrand t x U η s := by

@@ -113,7 +113,7 @@ theorem F_one_of_nonpos (t : ℝ) {x : ℤ} (hx : x ≤ 0) : F 1 t x = 1 := by
         push_cast
         ring
       have e2 : F (1 - 1) t (-((d + 1 : ℕ) : ℤ)) = 0 := by
-        rw [sub_self]
+        rw [show (1 : ℤ) - 1 = Int.ofNat 0 from rfl]
         change pois t _ = 0
         rw [pois, if_neg]
         omega
