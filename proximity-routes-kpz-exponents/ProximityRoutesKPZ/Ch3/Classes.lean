@@ -46,7 +46,7 @@ lemma tail_indep {ι : Type*} {s : Finset ι} {N : ι → Ω → ℝ} (meas : �
   refine mk.trans (mul_le_mul_of_nonneg_left ?_ (exp_pos _).le)
   rw [ind.mgf_sum mM]
   have le : ∏ i : s, mgf (M i) P θ ≤ ∏ _i : s, (1 + ε) :=
-    Finset.prod_le_prod (fun i _ => mgf_nonneg) fun i _ => mom i i.2
+    Finset.prod_le_prod₀ (fun i _ => mgf_nonneg) fun i _ => mom i i.2
   rwa [Finset.prod_const, Finset.card_univ, Fintype.card_coe] at le
 
 /-- Failures over all rings, where the rings of one class are independent. -/

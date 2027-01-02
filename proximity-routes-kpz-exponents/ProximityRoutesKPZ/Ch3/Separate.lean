@@ -90,7 +90,9 @@ lemma mem_radius {c a x : ℂ} (h : x ∈ segment ℝ c a) :
   rw [segment_eq_image'] at h
   obtain ⟨t, ht, e⟩ := h
   refine ⟨t, ht.1, ht.2, ?_⟩
-  rw [← e, Complex.real_smul]
+  rw [← e]
+  change c + t • (a - c) = _
+  rw [Complex.real_smul]
 
 /-- Only the end of a radius is on the circle, and radii to different points meet only at the
 centre. -/
@@ -204,7 +206,9 @@ theorem no_three_discs {c c' : ℂ} {R : ℝ} (R0 : 0 < R) (far : 2 * R < dist c
       exact mul_le_of_le_one_left R0.le he.2.le
     have xa : x ∈ segment ℝ c (a k) := by
       rw [segment_eq_image']
-      exact ⟨e, ⟨he.1.le, he.2.le⟩, by rw [hx, Complex.real_smul]⟩
+      exact ⟨e, ⟨he.1.le, he.2.le⟩, by
+        change c + e • (a k - c) = x
+        rw [hx, Complex.real_smul]⟩
     set S : Set ℂ := segment ℝ x (a k) ∪ Trace (w k) ∪ X k with hS
     have sub : segment ℝ x (a k) ⊆ segment ℝ c (a k) :=
       (convex_segment c (a k)).segment_subset xa (right_mem_segment ℝ c (a k))
@@ -259,7 +263,6 @@ theorem no_three_discs {c c' : ℂ} {R : ℝ} (R0 : 0 < R) (far : 2 * R < dist c
     have lt : ∀ m, (c :: (w m ++ [c'])).getLast? = some c' := by
       intro m
       rw [← List.cons_append, List.getLast?_concat]
-    dsimp only
     rw [full i, full j]
     refine turn_eq_of_escape (hd i) (hd j) (lt i) (lt j) Sc (fun ρ => ?_)
       (fun y hy => ⟨(av i ik y hy).1, (av j jk y hy).1, (av i ik y hy).2⟩)
