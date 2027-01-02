@@ -8,6 +8,7 @@ public import Mathlib
 public import SmoothAsphericalDimFour.Geometry.Cocycle
 public import SmoothAsphericalDimFour.Geometry.Embed
 public import SmoothAsphericalDimFour.Geometry.Lsharp
+public import SmoothAsphericalDimFour.Geometry.Phi
 
 /-!
 # All constants at once
@@ -77,7 +78,7 @@ theorem exists_setup (Q : Finset VertL → Prop)
       (hc : ∀ w : W, (w : (Fin 4 → ℝ) × ℂ) ∈ (c w).e.source) (O : Set (Fin 4 → ℝ))
       (hO : IsOpen O),
       (∀ S, D.Simp S ↔ SqSimp centresL (S.map (Function.Embedding.subtype _))) ∧
-      0 < δ ∧ 0 < r ∧ 8 * r ≤ T.ρ ∧ IsCompact (poly (D.P1 ε R ν)) ∧
+      0 < δ ∧ 0 < r ∧ 8 * r ≤ T.ρ ∧ 0 < ε ∧ 0 ≤ ν ∧ r ≤ ε ∧ IsCompact (poly (D.P1 ε R ν)) ∧
       T.W₀ r n ⊆ W ∧ W ⊆ T.WW r n ∧ IsCompact (T.W₀ r n) ∧
       Lsh D Q ⊆ O ∧
       (letI := Smooth.SliceChart.chartedSpace c hc
@@ -153,8 +154,10 @@ theorem exists_setup (Q : Finset VertL → Prop)
   have eP := Hplace η (abs_of_pos hη0).le D hw (fun S hS hne => hpt S hS hne) Q hQ' n hn0
     ε R ν t hc β hβ0 hβ δ hδ0.le T
   have e8 : ∀ᶠ r : ℝ in 𝓝[>] 0, 8 * r < T.ρ := eventually_mul_lt 8 T.ρ_pos
-  obtain ⟨r, ⟨⟨⟨O, z, hO, hLO, hzs, hz, -⟩, h8⟩, hr0 : 0 < r⟩⟩ :=
-    ((eP.and e8).and self_mem_nhdsWithin).exists
+  have e9 : ∀ᶠ r : ℝ in 𝓝[>] 0, r ≤ ε :=
+    (eventually_le_nhds hε0).filter_mono nhdsWithin_le_nhds
+  obtain ⟨r, ⟨⟨⟨⟨O, z, hO, hLO, hzs, hz, -⟩, h8⟩, hrε⟩, hr0 : 0 < r⟩⟩ :=
+    (((eP.and e8).and e9).and self_mem_nhdsWithin).exists
   have hd : 4 + 2 = Module.finrank ℝ ((Fin 4 → ℝ) × ℂ) := by
     rw [Module.finrank_prod, Module.finrank_fin_fun, Complex.finrank_real_complex]
   obtain ⟨W, c, hcc, hW0, hWW, hreg⟩ :=
@@ -168,7 +171,7 @@ theorem exists_setup (Q : Finset VertL → Prop)
     linarith
   obtain ⟨l, hl, hls, hle⟩ := exists_embedding c hcc hWW hO hzs hmem
     (fun a ha => (hz a ha).2.2.2.2)
-  refine ⟨D, ε, R, ν, t, δ, T, r, W, c, hcc, O, hO, hD, hδ0, hr0, h8.le, hc, hW0, hWW,
+  refine ⟨D, ε, R, ν, t, δ, T, r, W, c, hcc, O, hO, hD, hδ0, hr0, h8.le, hε0, hν.le, hrε, hc, hW0, hWW,
     T.isCompact_W₀ hc hδ0.le hr0 h8.le hn', hLO, hreg, l, hls, hle, fun a => ?_, fun a q => ?_,
     fun a u => ?_⟩
   · rw [hl]
