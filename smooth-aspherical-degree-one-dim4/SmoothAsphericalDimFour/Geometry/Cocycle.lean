@@ -72,12 +72,148 @@ def allTri (S : List (Thicken.Cell 4)) (P : ℤ → ℤ → ℤ → Bool) : Bool
     i == j || [(1 : ℤ), -1].all fun a => [(1 : ℤ), -1].all fun b =>
       P (c - a * wt i - b * wt j) (c + a * wt i - b * wt j) c
 
+theorem allTri_split (S : List (Thicken.Cell 4)) (n : ℕ) (P : ℤ → ℤ → ℤ → Bool)
+    (h1 : allTri (S.take n) P = true) (h2 : allTri (S.drop n) P = true) : allTri S P = true := by
+  unfold allTri at h1 h2 ⊢
+  conv_lhs => rw [← List.take_append_drop n S]
+  rw [List.all_append, h1, h2, Bool.and_self]
+
+private theorem check_cocycle_0 : allTri ((squaresL.drop 0).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_1 : allTri ((squaresL.drop 10).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_2 : allTri ((squaresL.drop 20).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_3 : allTri ((squaresL.drop 30).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_4 : allTri ((squaresL.drop 40).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_5 : allTri ((squaresL.drop 50).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_6 : allTri ((squaresL.drop 60).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_7 : allTri ((squaresL.drop 70).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_8 : allTri ((squaresL.drop 80).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_9 : allTri ((squaresL.drop 90).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_10 : allTri ((squaresL.drop 100).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_11 : allTri ((squaresL.drop 110).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_12 : allTri ((squaresL.drop 120).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_13 : allTri ((squaresL.drop 130).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_14 : allTri ((squaresL.drop 140).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_15 : allTri ((squaresL.drop 150).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_16 : allTri ((squaresL.drop 160).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
+private theorem check_cocycle_17 : allTri ((squaresL.drop 170).take 10)
+    (fun v u c => nc v c == nc v u + nc u c) = true := by
+  decide +kernel
+
 theorem check_cocycle :
     allTri squaresL (fun v u c => nc v c == nc v u + nc u c) = true := by
+  refine allTri_split squaresL 10 _ check_cocycle_0 ?_
+  refine allTri_split (squaresL.drop 10) 10 _ check_cocycle_1 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 20) 10 _ check_cocycle_2 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 30) 10 _ check_cocycle_3 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 40) 10 _ check_cocycle_4 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 50) 10 _ check_cocycle_5 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 60) 10 _ check_cocycle_6 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 70) 10 _ check_cocycle_7 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 80) 10 _ check_cocycle_8 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 90) 10 _ check_cocycle_9 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 100) 10 _ check_cocycle_10 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 110) 10 _ check_cocycle_11 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 120) 10 _ check_cocycle_12 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 130) 10 _ check_cocycle_13 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 140) 10 _ check_cocycle_14 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 150) 10 _ check_cocycle_15 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 160) 10 _ check_cocycle_16 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL.drop 170) 10 _ check_cocycle_17 ?_
+  rw [List.drop_drop]
+  decide +kernel
+
+private theorem check_zero_0 : allTri ((squaresL₁.drop 0).take 10)
+    (fun v u c => nc v c == 0 && nc v u == 0 && nc u c == 0) = true := by
+  decide +kernel
+
+private theorem check_zero_1 : allTri ((squaresL₁.drop 10).take 10)
+    (fun v u c => nc v c == 0 && nc v u == 0 && nc u c == 0) = true := by
+  decide +kernel
+
+private theorem check_zero_2 : allTri ((squaresL₁.drop 20).take 10)
+    (fun v u c => nc v c == 0 && nc v u == 0 && nc u c == 0) = true := by
+  decide +kernel
+
+private theorem check_zero_3 : allTri ((squaresL₁.drop 30).take 10)
+    (fun v u c => nc v c == 0 && nc v u == 0 && nc u c == 0) = true := by
   decide +kernel
 
 theorem check_zero :
     allTri squaresL₁ (fun v u c => nc v c == 0 && nc v u == 0 && nc u c == 0) = true := by
+  refine allTri_split squaresL₁ 10 _ check_zero_0 ?_
+  refine allTri_split (squaresL₁.drop 10) 10 _ check_zero_1 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL₁.drop 20) 10 _ check_zero_2 ?_
+  rw [List.drop_drop]
+  refine allTri_split (squaresL₁.drop 30) 10 _ check_zero_3 ?_
+  rw [List.drop_drop]
   decide +kernel
 
 theorem check_sub : ∀ s ∈ squaresL₁, s ∈ squaresL := by
