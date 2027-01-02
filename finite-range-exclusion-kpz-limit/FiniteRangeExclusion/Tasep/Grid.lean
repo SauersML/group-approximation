@@ -124,7 +124,6 @@ theorem scatter_peel {a : ℝ → ℝ} (ha : LeftSmall a) (n : ℕ) (b : ℕ →
             = fun k => (shift s c)^[n + 1 - k] a :=
           funext fun k => by rw [show n + 2 - (k + 1) = n + 1 - k by omega]
         rw [e]
-        rfl
       rw [← h1]
       rfl
     have e2 : scatter s c b (fun k => (shift s c)^[n + 1 - k] a2) (n + 1) 0 v
@@ -138,7 +137,6 @@ theorem scatter_peel {a : ℝ → ℝ} (ha : LeftSmall a) (n : ℕ) (b : ℕ →
             = fun k => (shift s c)^[n - k] a2 :=
           funext fun k => by rw [show n + 1 - (k + 1) = n - k by omega]
         rw [e]
-        rfl
       rw [← h1]
       rfl
     have e3 : shift s c (scatter s c b' (fun k => (shift s c)^[n + 1 - k] a) (n + 1) 0) v
