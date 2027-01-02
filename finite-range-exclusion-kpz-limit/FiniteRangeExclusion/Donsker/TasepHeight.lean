@@ -71,9 +71,9 @@ theorem ae_marks_lt_one :
     have v : ∀ᵐ u ∂(volume : Measure unitInterval), (u : ℝ) < 1 := by
       have h1 : ∀ᵐ u ∂(volume : Measure unitInterval), (u : ℝ) ≠ 1 :=
         unitInterval.measurePreserving_coe.quasiMeasurePreserving.ae
-          (ae_restrict_of_ae (volume.ae_ne (1 : ℝ)))
+          (ae_restrict_of_ae ((volume : Measure ℝ).ae_ne (1 : ℝ)))
       filter_upwards [h1] with u hu
-      exact lt_of_le_of_ne u.2.2 hu
+      exact lt_of_le_of_ne (unitInterval.le_one u) hu
     exact Measure.quasiMeasurePreserving_snd.ae v
   have mp : MeasurePreserving (fun ω : Marks ℤ => ω i) (clockLaw ℤ)
       ((expMeasure 1).prod (volume : Measure unitInterval)) :=
