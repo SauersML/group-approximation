@@ -159,7 +159,8 @@ theorem sum_xT_sub_eq (h : NearPath s σ a)
           (Prod.mk u)) := by
     intro R hR
     ext ⟨u, w⟩
-    simp only [coe_biUnion, coe_image, coe_filter, Set.mem_iUnion, Set.mem_image,
+    rw [coe_biUnion]
+    simp only [coe_image, coe_filter, Set.mem_iUnion, Set.mem_image,
       Set.mem_setOf_eq, Prod.mk.injEq]
     constructor
     · rintro ⟨hw, big, g⟩
