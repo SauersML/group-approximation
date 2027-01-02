@@ -6,6 +6,7 @@ module
 
 public import Mathlib
 public import ColdIsingBox.Stepped.FarSum
+public import ColdIsingBox.Stepped.NearWeight
 
 /-!
 # The relevant sets which go far, plaquette by plaquette (P7 L10)
