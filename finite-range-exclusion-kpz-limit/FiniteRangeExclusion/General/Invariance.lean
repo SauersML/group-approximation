@@ -122,7 +122,7 @@ theorem sum_ringFlips (hmM : 4 * m + 4 < 2 * M) (k : Fin (n + 1)) (g : ZMod (2 *
   have e : ringFlips c M k = (univ.filter fun i => ofLex (c k).2 i = true).image
       fun i : Fin (m + 1) => (((c k).1 + ((i : ℕ) : ℤ) : ℤ) : ZMod (2 * M)) := by
     unfold ringFlips flipSet moveSites
-    rw [image_image, image_image]
+    rw [Finset.image_image, Finset.image_image]
     rfl
   rw [e, sum_image, sum_filter]
   intro i _ j _ h
