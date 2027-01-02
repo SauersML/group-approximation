@@ -42,12 +42,18 @@ CI: the step "Show the errors of all files at once" lists the errors of every fi
   to the mirrors. `Geometry/Flow.lean`: the flow is a flow, smooth, keeps `Θ`, mirrors, small `g`.
 * `Geometry/Dir.lean`, `Geometry/Height.lean`: `lem:h` (the map `h`, smooth, `h (flow s p) = h p + s`).
 
-Green CI has to be checked for the newest of these files.
+* `Geometry/WLevel.lean`: at a point of `Θ ∩ P`, the sum of the `τ`, a smooth lift of `h` and the
+  mirrors there have independent differentials (`W` is cut out transversely).
+* `Geometry/Beta.lean`: `W = h⁻¹(0) ⊂ Θ`, and `flow 1` maps `W` bijectively to itself.
+* `Geometry/Graph.lean`: the analytic core of `lem:graph` (`exists_unique_graph`: exactly one `(θ, m)`
+  with `Στ = 1` and angle sum `0`, uniformly in the simplex).
 
-Next: `W = h⁻¹(0) ⊂ Θ` as a regular level set (`Regular.lean` + the flow), `β = flow 1`, `lem:graph`
-(uses `Lsharp.lean`, `Bump.existsUnique_level`). Also open: `lem:compl`, `lem:Y`, `lem:Theta`, `lem:torus`
-(the existing `Aspherical/Theta*.lean`, `TorusSpace.lean` do these for a fan model), the class `n` on `L`,
-`lem:incl`, `lem:U`, `lem:V`, the exchange and Davis.
+CI: everything up to `Beta.lean` is green (run 53240864859, where only `Graph.lean` failed).
+
+Next: apply `exists_unique_graph` to the planes of `L` (`Lsharp.exists_planeData_L`,
+`Lsharp.delta_subdivision` gives its hypotheses), then `lem:incl`. Still open: `lem:compl`, `lem:Y`,
+`lem:Theta`, `lem:torus` (the existing `Aspherical/Theta*.lean`, `TorusSpace.lean` do these for a fan
+model), the class `n` on `L`, `lem:U`, `lem:V`, the exchange, Davis, the degree argument.
 
 ## Open: `OpenDim4` (a `Witness 4`)
 DESIGN.md "from scratch" items 2-9, and:
