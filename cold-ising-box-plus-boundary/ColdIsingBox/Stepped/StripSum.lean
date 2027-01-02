@@ -27,7 +27,7 @@ field of the strip words in `X`, which carry at least its base weight times
 theorem exists_sum_words_ge {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ P : Par, P.c = c → β₀ ≤ P.β →
     ∀ (l ℓ E D₀ X : ℕ) (j k y z : ℤ) (σ σ' : ℤ → ℤ) (a : Cell 2 → Col)
       (S : Finset (Finset (Cell 2))),
-      P.s % 2 = 0 → 4 * Real.sqrt P.N₀ + 10 < P.r → 2 * P.rm + 8 ≤ P.r →
+      ∀ hs : P.s % 2 = 0, 4 * Real.sqrt P.N₀ + 10 < P.r → 2 * P.rm + 8 ≤ P.r →
       Nat.sqrt P.N₀ + 1 ≤ P.rm → P.N₀ ≤ P.ρ₀ →
       Front P.r P.N₀ P.s j y σ a → Front P.r P.N₀ P.s k z σ' a → j + ℓ ≤ k →
       cutL P.s k z a = a →
@@ -55,7 +55,7 @@ theorem exists_sum_words_ge {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ P :
         (∀ x ∈ 𝒳, ∃ w : List (P.Alpha l), (P.strips l).expand 1 l w = x ∧
           (x.length : ℤ) = k - j ∧ (P.strips l).bdisp x = z - y ∧
           ∀ v, tm P.s v < k →
-            chain j y (cutL P.s j y a) ((w.map (Par.dec ‹_›)).map Prod.fst) v = a v) ∧
+            chain j y (cutL P.s j y a) ((w.map (Par.dec hs)).map Prod.fst) v = a v) ∧
         baseField P.rm P.ρ₀ P.N₀ P.β c P.s j k a * ((1 - (k - j : ℤ) * Real.exp (-ℓ)) *
             Real.exp (∑ R ∈ S, (thMean P.Q₀ P.H P.L P.M P.β a R +
               Real.exp (-(c / 2) * R.card) * nR P.rm P.N₀ a R))) ≤
