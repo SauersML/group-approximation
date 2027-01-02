@@ -69,7 +69,7 @@ theorem hasSum_geo_sq : HasSum (fun n : ℕ => (1 / 2 : ℝ) ^ (n + 1) * (n : �
 
 theorem integral_geo {f : ℕ → ℝ} (hf : Integrable f geo) {s : ℝ}
     (h : HasSum (fun n : ℕ => (1 / 2 : ℝ) ^ (n + 1) * f n) s) : ∫ n, f n ∂geo = s := by
-  rw [integral_countable' hf, ← h.tsum_eq]
+  rw [integral_countable hf, ← h.tsum_eq]
   exact tsum_congr fun n => by rw [geo_real_singleton, smul_eq_mul]
 
 theorem integrable_geo_pow (k : ℕ) : Integrable (fun n : ℕ => (1 - (n : ℝ)) ^ k) geo := by
@@ -130,7 +130,8 @@ theorem isStep_xi : IsStep stepsZ xi 2 := by
     rw [e, e]
   · have h4 : MemLp f 4 geo := by
       rw [← integrable_norm_rpow_iff hfm.aestronglyMeasurable (by norm_num) (by norm_num)]
-      have e : (fun n => ‖f n‖ ^ (4 : ℝ≥0∞).toReal) = fun n => (1 - (n : ℝ)) ^ 4 := by
+      have e : (fun n : ℕ => ‖f n‖ ^ (4 : ℝ≥0∞).toReal)
+          = fun n : ℕ => (1 - (n : ℝ)) ^ 4 := by
         funext n
         rw [ENNReal.toReal_ofNat, Real.rpow_ofNat, Real.norm_eq_abs,
           (show Even 4 by decide).pow_abs]
@@ -138,7 +139,6 @@ theorem isStep_xi : IsStep stepsZ xi 2 := by
       exact integrable_geo_pow 4
     exact h4.comp_measurePreserving (hmp 0)
   · have h := hint 1
-    simp only [pow_one] at h
     rw [h]
     refine integral_geo (by simpa using integrable_geo_pow 1) ?_
     have h2 := hasSum_geo_one.sub hasSum_geo_id
@@ -160,7 +160,7 @@ theorem measurePreserving_restrict_steps :
   have hpre : (fun (u : ℤ → ℕ) (k : ℕ) => u k) ⁻¹' Set.pi s t
       = Set.pi (s.map e) fun z => t z.toNat := by
     ext u
-    simp only [Set.mem_preimage, Set.mem_pi, mem_coe, mem_map]
+    simp only [Set.mem_preimage, Set.mem_pi, Finset.mem_coe, Finset.mem_map]
     constructor
     · rintro h z ⟨k, hk, rfl⟩
       simpa [he] using h k hk
@@ -170,7 +170,7 @@ theorem measurePreserving_restrict_steps :
     Measure.infinitePi_pi, prod_map]
   · simp [he]
   · intro z hz
-    obtain ⟨k, hk, rfl⟩ := mem_map.1 hz
+    obtain ⟨k, hk, rfl⟩ := Finset.mem_map.1 hz
     simpa [he] using ht k hk
 
 theorem pos_eq_walk (w : ℤ) (u : ℤ → ℕ) (j : ℕ) :
@@ -251,6 +251,18 @@ noncomputable def walkVal (y : α → ℕ → ℤ) (B : α → ℕ → ℤ → �
     (i : α) (u : ℤ → ℕ) : ℝ :=
   stopVal (y i) (B i) (n i) 0 (w i) fun k : ℕ => u k
 
+theorem lintegral_coe_bcf {A E : Type*} [MeasurableSpace A] [TopologicalSpace E]
+    (ν : Measure A) [IsProbabilityMeasure ν] (Φ : E →ᵇ ℝ≥0) (Ψ : E →ᵇ ℝ)
+    (hΨ : ∀ x, Ψ x = (Φ x : ℝ)) (X : A → E) (mX : AEStronglyMeasurable X ν) :
+    ∫⁻ z, (Φ (X z) : ℝ≥0∞) ∂ν = ENNReal.ofReal (∫ z, Ψ (X z) ∂ν) := by
+  have i : Integrable (fun z => Ψ (X z)) ν :=
+    Integrable.of_bound (Ψ.continuous.comp_aestronglyMeasurable mX) ‖Ψ‖
+      (ae_of_all _ fun z => Ψ.norm_coe_le_norm _)
+  have h0 : ∀ z, 0 ≤ Ψ (X z) := fun z => by rw [hΨ]; exact NNReal.coe_nonneg _
+  rw [ofReal_integral_eq_lintegral_ofReal i (ae_of_all _ h0)]
+  refine lintegral_congr fun z => ?_
+  rw [hΨ, ENNReal.ofReal_coe_nnreal]
+
 /-- **Continuous convergence of the stopped values.** -/
 theorem tendsto_walkVal (H : WalkScaling l δ n y w c B h Bl a M) {β : Type*} {m : Filter β}
     {i : β → α} (hi : Tendsto i m l) {u : β → ℤ → ℕ} {x : ℝ →ᵇ ℝ} {p : β → ℝ →ᵇ ℝ}
@@ -269,7 +281,8 @@ theorem tendsto_walkVal (H : WalkScaling l δ n y w c B h Bl a M) {β : Type*} {
   set v : β → ℝ := fun b => -(δ (i b) * (w (i b) - c (i b))) with hv
   have hcoe : ∀ b j, ((grid b j : ℝ≥0) : ℝ) = j * δ (i b) ^ 2 := by
     intro b j
-    simp only [hgrid, hδ', NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_pow, NNReal.coe_mk]
+    simp only [hgrid, NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_pow]
+    rfl
   have hδ0 : Tendsto (fun b => δ (i b)) m (𝓝 0) := H.zero.comp hi
   have hfloor : ∀ b (j : ℕ), ⌊((grid b j : ℝ≥0) : ℝ) / δ (i b) ^ 2⌋₊ = j := by
     intro b j
@@ -360,7 +373,7 @@ theorem tendsto_walkVal (H : WalkScaling l δ n y w c B h Bl a M) {β : Type*} {
       have : j0 ≤ k := Nat.find_min' hex ((hPiff b k).2 hz)
       refine ENNReal.coe_le_coe.2 ?_
       simp only [hgrid]
-      exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 this) (zero_le _)
+      exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 this) zero_le
   have hval : ∀ b j, j < n (i b) → P b j → (∀ k < j, ¬ P b k) →
       walkVal y B n w (i b) (u b)
         = B (i b) j (pos (w (i b)) (fun k : ℕ => u b k) j) := by
@@ -485,7 +498,8 @@ theorem hit_le_iff {g : ℝ≥0 → ℝ} (hg : Continuous g) (v : ℝ) (b : ℝ�
     exact (hit_le hv).trans (ENNReal.coe_le_coe.2 hy)
 
 /-- The hitting time of the path of a weighted function is a measurable function of it. -/
-theorem measurable_hit_path {h : ℝ → ℝ} (hh : Continuous h) (v : ℝ) :
+theorem measurable_hit_path [MeasurableSpace (ℝ →ᵇ ℝ)] [BorelSpace (ℝ →ᵇ ℝ)]
+    {h : ℝ → ℝ} (hh : Continuous h) (v : ℝ) :
     Measurable fun x : ℝ →ᵇ ℝ => hit (fun σ : ℝ≥0 => pathOf x σ - h σ) v := by
   borelize (ℝ →ᵇ ℝ)
   refine measurable_of_Iic fun b => ?_
@@ -597,9 +611,9 @@ theorem tendsto_walkSum [l.IsCountablyGenerated] (H : WalkScaling l δ n y w c B
     rw [integral_map hmp.measurable.aemeasurable
       (measurable_stopVal _ _ _ _ _).aestronglyMeasurable]
     rfl
+  borelize (ℝ →ᵇ ℝ)
   set g₀ : (ℝ →ᵇ ℝ) → ℝ := fun x => limitVal h Bl a (pathOf x) with hg₀
   have hg₀m : Measurable g₀ := by
-    borelize (ℝ →ᵇ ℝ)
     have hτ := measurable_hit_path H.contH (-a)
     have hτr : Measurable fun x : ℝ →ᵇ ℝ =>
         (hit (fun σ : ℝ≥0 => pathOf x σ - h σ) (-a)).toReal := hτ.ennreal_toReal
@@ -642,17 +656,6 @@ theorem tendsto_walkSum [l.IsCountablyGenerated] (H : WalkScaling l δ n y w c B
   · set Ψ : (ℝ →ᵇ ℝ) →ᵇ ℝ := Φ.comp _ (NNReal.isometry_coe.lipschitz) with hΨ
     have conv := donsker_brownian (P := P) isStep_xi one_pos hδ hW Ψ
     rw [one_mul] at conv
-    have lint : ∀ {A : Type _} [MeasurableSpace A] (ν : Measure A) [IsProbabilityMeasure ν]
-        (X : A → (ℝ →ᵇ ℝ)), AEStronglyMeasurable X ν →
-        ∫⁻ z, (Φ (X z) : ℝ≥0∞) ∂ν = ENNReal.ofReal (∫ z, Ψ (X z) ∂ν) := by
-      intro A _ ν _ X mX
-      have i : Integrable (fun z => Ψ (X z)) ν :=
-        Integrable.of_bound (Ψ.continuous.comp_aestronglyMeasurable mX) ‖Ψ‖
-          (ae_of_all _ fun z => Ψ.norm_coe_le_norm _)
-      rw [ofReal_integral_eq_lintegral_ofReal i (ae_of_all _ fun z => (Φ (X z)).coe_nonneg)]
-      refine lintegral_congr fun z => ?_
-      change (Φ (X z) : ℝ≥0∞) = ENNReal.ofReal ((Φ (X z) : ℝ≥0) : ℝ)
-      rw [ENNReal.ofReal_coe_nnreal]
     have mW : ∀ i, AEStronglyMeasurable (fun u => wdiv (f i u)) stepsZ := fun i =>
       aestronglyMeasurable_wdiv (isRandomPath_scaledWalk isStep_xi _ _)
         (walkConst_nonneg _ _ _ _) (fluct_scaledWalk isStep_xi one_pos _)
@@ -661,8 +664,8 @@ theorem tendsto_walkSum [l.IsCountablyGenerated] (H : WalkScaling l δ n y w c B
       intro i
       simp only [hμ, hφ]
       rw [lintegral_subtype_comap (hGm i) (fun u => (Φ (wdiv (f i u)) : ℝ≥0∞)), hGae i,
-        lint stepsZ _ (mW i)]
-    rw [lint (P.prod P) Z mZ]
+        lintegral_coe_bcf stepsZ Φ Ψ (fun _ => rfl) _ (mW i)]
+    rw [lintegral_coe_bcf (P.prod P) Φ Ψ (fun _ => rfl) Z mZ]
     simp only [e]
     exact ENNReal.tendsto_ofReal conv
   · filter_upwards [hcont, hZpath] with ω hω hp ε hε
