@@ -226,6 +226,19 @@ F and T: use these, do not redo them.
 T: tightness (`Donsker.TightAt (single 1 1)`, MQR Thm 3.9) is yours again; D
 does not work on it. It is needed only for the every-start statement, not for
 the equilibrium statement, which needs just `EveryStartN (single 1 1) 1`.
+T, 2 January, plan for `TightAt` (all elementary, no new analysis):
+1. Bernoulli(rho) is invariant on the line; E[flux] <= rho(1-rho) t (split
+   time into steps d: one step gives <= rho(1-rho) d + 3 d^2, then stationarity).
+2. Lower bounds on the height (upper tail of last passage) from every data
+   with a linear bound: `block_estimate` + `single_cut_bound`.  So far-away
+   data never matters.
+3. Mean (1) + integrable lower tail (2) give both tails of the stationary
+   current at scale T (t = T^3), at density 1/2 + k/T.
+4. Monotonicity in the data (`run_mono`): fixed start <= stationary tilted
+   start + M near 0, hence upper bound; (2) is the lower bound.
+5. Modulus: `crossing` against tilted stationary starts, whose exit points are
+   placed by (2) and (3); their modulus is `tight_of_fair` type.
+
 ## Track F: rules L+V (`Growth/General/`, `FiniteRangeExclusion/General/`)
 
 * `Growth/General/`: L+V on large rings is a `WindowRule`; comparison with
