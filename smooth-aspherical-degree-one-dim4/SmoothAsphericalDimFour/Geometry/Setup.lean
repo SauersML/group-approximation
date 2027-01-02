@@ -97,7 +97,11 @@ theorem exists_setup (Q : Finset VertL → Prop)
           ContMDiff 𝓘(ℝ, Fin 4 → ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 4)) ∞ l ∧ IsOpenEmbedding l ∧
           (∀ a, (l a : (Fin 4 → ℝ) × ℂ).1 = a.1) ∧
           (∀ a (q : Face (D.P1 ε R ν)), T.ρ ≤ D.gfun t q (l a : (Fin 4 → ℝ) × ℂ)) ∧
-          ∀ a u, (D.w u (l a : (Fin 4 → ℝ) × ℂ)).re < 0) := by
+          (∀ a u, (D.w u (l a : (Fin 4 → ℝ) × ℂ)).re < 0) ∧
+          ∀ (C : Finset (Finset VertL)) (U : Finset VertL), Q U → (∀ S ∈ C, S ⊆ U) →
+            ∀ v, (∀ S ∈ C, v ∈ S) → ∀ a : (⟨O, hO⟩ : TopologicalSpace.Opens (Fin 4 → ℝ)),
+              a.1 ∈ convexHull ℝ ((C.image fun S => (D.pt S).1 : Finset (Fin 4 → ℝ)) :
+                Set (Fin 4 → ℝ)) → D.supp r (l a : (Fin 4 → ℝ) × ℂ) ⊆ U) := by
   classical
   have hκ : (0 : ℝ) < 1 / 12 := by norm_num
   have hμ : (0 : ℝ) < 1 / 12 / 82 := by norm_num
@@ -158,7 +162,7 @@ theorem exists_setup (Q : Finset VertL → Prop)
   have e8 : ∀ᶠ r : ℝ in 𝓝[>] 0, 8 * r < T.ρ := eventually_mul_lt 8 T.ρ_pos
   have e9 : ∀ᶠ r : ℝ in 𝓝[>] 0, r ≤ ε :=
     (eventually_le_nhds hε0).filter_mono nhdsWithin_le_nhds
-  obtain ⟨r, ⟨⟨⟨⟨O, z, hO, hLO, hzs, hz, -⟩, h8⟩, hrε⟩, hr0 : 0 < r⟩⟩ :=
+  obtain ⟨r, ⟨⟨⟨⟨O, z, hO, hLO, hzs, hz, hsupp⟩, h8⟩, hrε⟩, hr0 : 0 < r⟩⟩ :=
     (((eP.and e8).and e9).and self_mem_nhdsWithin).exists
   have hd : 4 + 2 = Module.finrank ℝ ((Fin 4 → ℝ) × ℂ) := by
     rw [Module.finrank_prod, Module.finrank_fin_fun, Complex.finrank_real_complex]
@@ -175,7 +179,8 @@ theorem exists_setup (Q : Finset VertL → Prop)
     (fun a ha => (hz a ha).2.2.2.2)
   refine ⟨D, ε, R, ν, t, δ, T, r, W, c, hcc, O, hO, hD, hδ0, hr0, h8.le, hε0, hν.le, hrε, hc, hW0, hWW,
     T.isCompact_W₀ hc hδ0.le hr0 h8.le hn', hLO, hreg, l, hls, hle, fun a => ?_, fun a q => ?_,
-    fun a u => ?_⟩
+    fun a u => ?_,
+    fun C U hU hCU v hv a ha => ?_⟩
   · rw [hl]
   · rw [hl]
     have := (hz a.1 a.2).2.2.1 q
@@ -184,6 +189,8 @@ theorem exists_setup (Q : Finset VertL → Prop)
     have h := (hz a.1 a.2).2.2.2.1 u
     have := abs_nonneg (D.w u (a.1, z a.1)).im
     linarith
+  · rw [hl]
+    exact hsupp C U hU hCU v hv a.1 ha
 
 /-- `exists_setup` applies to `L₁` and the cocycle `nL`. -/
 example : True := by
