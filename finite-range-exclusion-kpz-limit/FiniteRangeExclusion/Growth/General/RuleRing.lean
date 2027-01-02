@@ -724,40 +724,12 @@ theorem sum_rate_total [NeZero N] (hV : Admissible m V) (h : RingHeight N)
     exact Equiv.sum_comp (xorEquiv (pat m h z)) fun v => U (pat m h z) v
   rw [r, zero_sub]
 
-theorem balance_ruleK [NeZero N] (hV : Admissible m V) (hN : 4 * m + 4 < N) (h : RingHeight N) :
-    ∑ x : ZMod N, ∑ t, ruleK V (stepsAt (2 * m) x h) t =
-      ∑ x : ZMod N, ∑ t, ruleK V t (stepsAt (2 * m) x h) := by
+/-- The rates out of a closed path and into it have the same sum. -/
+theorem balance_rates [NeZero N] (hV : Admissible m V) (h : RingHeight N) :
+    ∑ p : ZMod N, ∑ w ∈ moveTypes m, generalRate m V w (seen h p) =
+      ∑ p : ZMod N, ∑ w ∈ moveTypes m,
+        generalRate m V w (flipSites (seen h p) (moveSites m w)) := by
   have hm := hV.one_le
-  rw [← Equiv.sum_comp (Equiv.subRight (m : ZMod N)),
-    ← Equiv.sum_comp (Equiv.subRight (m : ZMod N))
-      (fun x => ∑ t, ruleK V t (stepsAt (2 * m) x h))]
-  change ∑ p : ZMod N, ∑ t, ruleK V (stepsAt (2 * m) (p - (m : ZMod N)) h) t =
-    ∑ p : ZMod N, ∑ t, ruleK V t (stepsAt (2 * m) (p - (m : ZMod N)) h)
-  have out : ∀ p : ZMod N, ∑ t, ruleK V (stepsAt (2 * m) (p - (m : ZMod N)) h) t =
-      ∑ w ∈ moveTypes m, generalRate m V w (seen h p) := by
-    intro p
-    have e := sum_ruleK (V := V) (stepsAt (2 * m) (p - (m : ZMod N)) h) (fun _ => 1)
-    simp only [mul_one] at e
-    rw [e]
-    exact sum_congr rfl fun w _ =>
-      generalRate_congr hm fun y a b => cfg_stepsAt p h ⟨a, b⟩
-  have inn : ∀ p : ZMod N, ∑ t, ruleK V t (stepsAt (2 * m) (p - (m : ZMod N)) h) =
-      ∑ w ∈ moveTypes m, generalRate m V w (flipSites (seen h p) (moveSites m w)) := by
-    intro p
-    rw [sum_ruleK_col]
-    refine sum_congr rfl fun w _ => generalRate_congr hm fun y a b => ?_
-    have hi : 0 ≤ y + m ∧ (y + m).toNat < 2 * m + 1 := by omega
-    have c := cfg_stepsAt p h (m := m) (y := y) ⟨a, b⟩
-    unfold cfg at c ⊢
-    rw [dif_pos hi] at c ⊢
-    unfold flipAt flipSites
-    have ey : (((y + m).toNat : ℕ) : ℤ) - m = y := by omega
-    simp only [ey]
-    rw [← c]
-    by_cases d : y ∈ moveSites m w
-    · rw [decide_eq_true d, if_pos d, Bool.xor_true]
-    · rw [decide_eq_false d, if_neg d, Bool.xor_false]
-  rw [sum_congr rfl fun p _ => out p, sum_congr rfl fun p _ => inn p]
   have splitO : ∀ p : ZMod N, ∑ w ∈ moveTypes m, generalRate m V w (seen h p) =
       (if occ h p = true ∧ occ h (p + 1) = false then 1 else 0) +
         ∑ w ∈ moveTypes m, ∑ j : Fin (m + 1), (if Fits w j then
@@ -829,6 +801,42 @@ theorem balance_ruleK [NeZero N] (hV : Admissible m V) (hN : 4 * m + 4 < N) (h :
       fun p => if occ h p then (1 : ℝ) else 0).symm
   rw [← sum_congr rfl fun p _ => one p, sum_sub_distrib, sub_eq_zero] at z
   exact z
+
+theorem balance_ruleK [NeZero N] (hV : Admissible m V) (hN : 4 * m + 4 < N) (h : RingHeight N) :
+    ∑ x : ZMod N, ∑ t, ruleK V (stepsAt (2 * m) x h) t =
+      ∑ x : ZMod N, ∑ t, ruleK V t (stepsAt (2 * m) x h) := by
+  have hm := hV.one_le
+  rw [← Equiv.sum_comp (Equiv.subRight (m : ZMod N)),
+    ← Equiv.sum_comp (Equiv.subRight (m : ZMod N))
+      (fun x => ∑ t, ruleK V t (stepsAt (2 * m) x h))]
+  change ∑ p : ZMod N, ∑ t, ruleK V (stepsAt (2 * m) (p - (m : ZMod N)) h) t =
+    ∑ p : ZMod N, ∑ t, ruleK V t (stepsAt (2 * m) (p - (m : ZMod N)) h)
+  have out : ∀ p : ZMod N, ∑ t, ruleK V (stepsAt (2 * m) (p - (m : ZMod N)) h) t =
+      ∑ w ∈ moveTypes m, generalRate m V w (seen h p) := by
+    intro p
+    have e := sum_ruleK (V := V) (stepsAt (2 * m) (p - (m : ZMod N)) h) (fun _ => 1)
+    simp only [mul_one] at e
+    rw [e]
+    exact sum_congr rfl fun w _ =>
+      generalRate_congr hm fun y a b => cfg_stepsAt p h ⟨a, b⟩
+  have inn : ∀ p : ZMod N, ∑ t, ruleK V t (stepsAt (2 * m) (p - (m : ZMod N)) h) =
+      ∑ w ∈ moveTypes m, generalRate m V w (flipSites (seen h p) (moveSites m w)) := by
+    intro p
+    rw [sum_ruleK_col]
+    refine sum_congr rfl fun w _ => generalRate_congr hm fun y a b => ?_
+    have hi : 0 ≤ y + m ∧ (y + m).toNat < 2 * m + 1 := by omega
+    have c := cfg_stepsAt p h (m := m) (y := y) ⟨a, b⟩
+    unfold cfg at c ⊢
+    rw [dif_pos hi] at c ⊢
+    unfold flipAt flipSites
+    have ey : (((y + m).toNat : ℕ) : ℤ) - m = y := by omega
+    simp only [ey]
+    rw [← c]
+    by_cases d : y ∈ moveSites m w
+    · rw [decide_eq_true d, if_pos d, Bool.xor_true]
+    · rw [decide_eq_false d, if_neg d, Bool.xor_false]
+  rw [sum_congr rfl fun p _ => out p, sum_congr rfl fun p _ => inn p]
+  exact balance_rates hV h
 
 /-- The rule `L + V` on large rings, given the lower bound for its energy. -/
 noncomputable def windowRule (hV : Admissible m V)
