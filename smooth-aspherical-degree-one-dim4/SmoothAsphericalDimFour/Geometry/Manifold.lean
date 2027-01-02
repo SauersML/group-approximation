@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
+public import SmoothAsphericalDimFour.Geometry.Beta
 public import SmoothAsphericalDimFour.Geometry.WLevel
 public import SmoothAsphericalDimFour.Smooth.Local
 public import SmoothAsphericalDimFour.Smooth.Reflected
@@ -189,7 +190,7 @@ theorem exists_manifold (hδ : 0 < δ) (hr0 : 0 < r) (hr : 8 * r ≤ T.ρ) {n : 
       rw [hh'p, abs_zero]
       exact one_pos
     have hall := (e1.and (e2.and (e3.and (e4.and (e5.and (hh's.and hh'e))))))
-    obtain ⟨V, hV, hVo, hpV⟩ := eventually_nhds_iff.1 hall
+    obtain ⟨V, hV, hVo, hpV⟩ := _root_.eventually_nhds_iff.1 hall
     refine ⟨V, f, hVo, hpV, fun x hx => hfs x (hV x hx).2.2.2.2.2.1, fun x hx => ?_,
       fun x hx a cq => ?_⟩
     · obtain ⟨-, h2, h3, -, h5, -, h7⟩ := hV x hx
@@ -235,7 +236,7 @@ theorem exists_manifold (hδ : 0 < δ) (hr0 : 0 < r) (hr : 8 * r ≤ T.ρ) {n : 
   choose c hz using hchart
   refine ⟨W, c, hz, fun p hp => ⟨hW0raw hp, p, hp, hpV p hp⟩, fun x hx => ?_, ?_⟩
   · refine ⟨⟨⟨fun c => (hx.1.1 c).le, fun q => (hx.1.2.1 q).le⟩, hx.1.2.2.1⟩, hx.1.2.2.2⟩
-  intro _ x cq
+  intro x cq
   set s := c x with hs
   set y₀ := (s.e x.1).1 with hy₀
   set cq' : Face (D.P1 ε R ν) → ℝ :=
