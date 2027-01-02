@@ -107,7 +107,7 @@ theorem measurable_stopVal : ∀ (n j : ℕ) (w : ℤ), Measurable (stopVal y B 
   | zero => exact fun _ _ => measurable_const
   | succ n ih =>
     intro j w
-    change Measurable fun ω => if y j < w then B j w
+    change Measurable fun ω : ℕ → ℕ => if y j < w then B j w
       else stopVal y B n (j + 1) (w - 1 - ω 0) (fun i => ω (i + 1))
     split_ifs
     · exact measurable_const

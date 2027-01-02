@@ -91,8 +91,8 @@ theorem tendsto_levels {δ t : α → ℝ} {m : α → ℕ} {e : α → ℝ} {T 
     (hX : Tendsto (fun i => δ i ^ 2 * (t i / 4 - e i - m i)) l (𝓝 X))
     (hD : Tendsto (fun i => δ i * (t i / 2 - e i - 2 * m i)) l (𝓝 D)) :
     Tendsto (fun i => δ i ^ 3 * m i) l (𝓝 (T / 2)) := by
-  have h := ((htime.div_const 4).sub (h0.mul hD)).add (h0.mul hX)
-  have e0 : 2 * T / 4 - 0 * D + 0 * X = T / 2 := by ring
+  have h := ((htime.div_const 4).sub ((h0.pow 2).mul hD)).add (h0.mul hX)
+  have e0 : 2 * T / 4 - 0 ^ 2 * D + 0 * X = T / 2 := by ring
   rw [e0] at h
   exact h.congr fun i => by ring
 
