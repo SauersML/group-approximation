@@ -24,7 +24,7 @@ open scoped ENNReal NNReal
 
 namespace FiniteRangeExclusion.Bridge.Dep
 
-open Growth.Window (moveBal moveBal_eq_zero generalRate_congr)
+open Growth.General (moveBal moveBal_eq_zero generalRate_congr)
 
 variable {m : ℕ} {V : Pattern m → Pattern m → ℝ} {n : ℕ}
   (c : Fin (n + 1) → ℤ × Lex (Pattern m))

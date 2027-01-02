@@ -21,7 +21,7 @@ open scoped ENNReal NNReal Topology
 
 namespace FiniteRangeExclusion.Bridge.Dep
 
-open Growth.Window (wJump wJump_mem)
+open Growth.General (wJump wJump_mem)
 
 variable {m : ℕ} {V : Pattern m → Pattern m → ℝ}
 

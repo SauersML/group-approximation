@@ -17,6 +17,7 @@ set_option autoImplicit false
 
 open MeasureTheory ProbabilityTheory Set Filter Finset
 open FiniteRangeExclusion.Growth FiniteRangeExclusion.Growth.Window
+open FiniteRangeExclusion.Growth.General
 open scoped ENNReal NNReal Topology
 
 namespace FiniteRangeExclusion.Bridge.Dep
