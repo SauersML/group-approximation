@@ -325,7 +325,7 @@ theorem move_eq [NeZero N] (hV : Admissible m V) (hN : 4 * m + 4 < N) {p : ZMod 
       refine hk ?_
       rw [ei, val_sub_sub p (by omega)]
       omega
-  exact L.trans (occ_flip hN p w h z)
+  exact L.trans (occ_flip hN p w h z).symm
 
 /-! ### The sum over all moves is the sum over all windows -/
 
@@ -434,7 +434,7 @@ theorem generalRate_congr (hm : 1 ≤ m) {w : Lex (Pattern m)} {c c' : Config}
 def wJump (m : ℕ) : Lex (Pattern m) := toLex fun i => decide ((i : ℕ) ≤ 1)
 
 theorem wJump_mem : wJump m ∈ moveTypes m :=
-  (mem_moveTypes _).2 (decide_eq_true (by simp))
+  (mem_moveTypes _).2 (decide_eq_true (Nat.zero_le _))
 
 theorem moveSites_jump (hm : 1 ≤ m) {w : Lex (Pattern m)} :
     moveSites m w = {0, 1} ↔ w = wJump m := by
@@ -446,8 +446,8 @@ theorem moveSites_jump (hm : 1 ≤ m) {w : Lex (Pattern m)} :
       have : (i : ℕ) ≤ 1 := of_decide_eq_true hi
       omega
     · rintro (rfl | rfl)
-      · exact ⟨0, decide_eq_true (by simp), by simp⟩
-      · exact ⟨⟨1, by omega⟩, decide_eq_true le_rfl, rfl⟩
+      · exact ⟨0, decide_eq_true (Nat.zero_le _), by simp⟩
+      · exact ⟨⟨1, by omega⟩, decide_eq_true (Nat.le_refl 1), rfl⟩
   refine ⟨fun h => ?_, fun h => h ▸ base⟩
   have : ofLex w = ofLex (wJump m) := by
     funext i
@@ -567,8 +567,8 @@ theorem moveH_jump [NeZero N] (hm : 1 ≤ m) (hN : 4 * m + 4 < N) {p : ZMod N}
       · left; rw [e, k, Nat.cast_zero, add_zero]
       · right; rw [e, k, Nat.cast_one]
     · rintro (e | e)
-      · exact ⟨0, decide_eq_true (by simp), by simpa using e⟩
-      · exact ⟨⟨1, by omega⟩, decide_eq_true le_rfl, by simpa using e⟩
+      · exact ⟨0, decide_eq_true (Nat.zero_le _), by simpa using e⟩
+      · exact ⟨⟨1, by omega⟩, decide_eq_true (Nat.le_refl 1), by simpa using e⟩
   rw [d]
   have u1 : h.1 (p + 1) = h.1 p - 1 := a.1
   have u2 : h.1 (p + 1 + 1) = h.1 (p + 1) + 1 := by
@@ -673,7 +673,7 @@ theorem gen_ruleK [NeZero N] (hV : Admissible m V) (hN : 4 * m + 4 < N) :
     rw [window_seen, Int.cast_neg, Int.cast_natCast, ← sub_eq_add_neg]
   rw [sum_congr rfl fun p _ => split p, sum_add_distrib]
   congr 1
-  · rw [grow_apply (by omega)]
+  · rw [grow_apply (N := N) (by omega)]
     refine sum_congr rfl fun p _ => ?_
     rw [sum_rate_split hm (fun _ => seen h p)]
     have e0 : seen h p 0 = occ h p := by unfold seen; rw [Int.cast_zero, add_zero]
@@ -697,7 +697,9 @@ theorem gen_ruleK [NeZero N] (hV : Admissible m V) (hN : 4 * m + 4 < N) :
       rw [← hV.rows (pat m h z)]
       exact Equiv.sum_comp (xorEquiv (pat m h z)) fun v => V (pat m h z) v
     simp only [mul_sub]
-    rw [sum_sub_distrib, ← sum_mul, rows, zero_mul, sub_zero, stepsAt_eq_compl]
+    rw [sum_sub_distrib, ← sum_mul, rows, zero_mul, sub_zero]
+    change _ = ∑ s, pathMat V (stepsAt m z h) s * G (insertPath z s h)
+    rw [stepsAt_eq_compl]
     symm
     rw [← Equiv.sum_comp ((xorEquiv (pat m h z)).trans (complEquiv m))]
     refine sum_congr rfl fun D _ => ?_

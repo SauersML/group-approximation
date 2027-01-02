@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import FiniteRangeExclusion.Growth.Window.RingsConverge
+public import FiniteRangeExclusion.Growth.Window.WindowNear
 public import FiniteRangeExclusion.Growth.General.Rule
 
 /-!
@@ -78,19 +79,19 @@ noncomputable def lineWindow (B : ℕ) :
   move e f := if stepsOf m e.1.1 f = e.2.1 then lineInsert e.1.1 e.2.2 f else f
 
 /-- The sum of the entries of `K`. -/
-def mass : ℝ := ∑ s, ∑ t, K s t
+def rowMass : ℝ := ∑ s, ∑ t, K s t
 
 /-- The number of clocks that can change one height. -/
 def nearCount (m : ℕ) : ℕ := (m + 1) * Fintype.card (Steps m × Steps m)
 
 variable {K}
 
-theorem le_mass (hK : ∀ s t, 0 ≤ K s t) (s t : Steps m) : K s t ≤ mass K :=
+theorem le_rowMass (hK : ∀ s t, 0 ≤ K s t) (s t : Steps m) : K s t ≤ rowMass K :=
   (single_le_sum (f := fun t => K s t) (fun t _ => hK s t) (mem_univ t)).trans
     (single_le_sum (f := fun s => ∑ t, K s t) (fun s _ => sum_nonneg fun t _ => hK s t)
       (mem_univ s))
 
-theorem mass_nonneg (hK : ∀ s t, 0 ≤ K s t) : 0 ≤ mass K :=
+theorem rowMass_nonneg (hK : ∀ s t, 0 ≤ K s t) : 0 ≤ rowMass K :=
   sum_nonneg fun s _ => sum_nonneg fun t _ => hK s t
 
 theorem lineWindow_move_congr {B : ℕ} (e : Icc (-(B : ℤ)) B × Steps m × Steps m) {f g : Front}
@@ -112,18 +113,18 @@ theorem lineWindow_move_unseen {B : ℕ} (e : Icc (-(B : ℤ)) B × Steps m × S
   · rfl
 
 theorem lineWindow_short (hK : ∀ s t, 0 ≤ K s t) (B : ℕ) :
-    IsShort (lineWindow K B) (nearCount m) (m + 2) (mass K) where
-  nonneg := mass_nonneg hK
+    IsShort (lineWindow K B) (nearCount m) (m + 2) (rowMass K) where
+  nonneg := rowMass_nonneg hK
   rate_nonneg := fun e => by
     change 0 ≤ if e.2.1 = e.2.2 then 0 else K e.2.1 e.2.2
     split_ifs
     · exact le_rfl
     · exact hK _ _
   rate_le := fun e => by
-    change (if e.2.1 = e.2.2 then 0 else K e.2.1 e.2.2) ≤ mass K
+    change (if e.2.1 = e.2.2 then 0 else K e.2.1 e.2.2) ≤ rowMass K
     split_ifs
-    · exact mass_nonneg hK
-    · exact le_mass hK _ _
+    · exact rowMass_nonneg hK
+    · exact le_rowMass hK _ _
   near := by
     refine ⟨fun x => univ.filter fun e => x - m ≤ e.1.1 ∧ e.1.1 ≤ x, fun x => ?_, ?_⟩
     · have h1 : #(Icc (x - m) x ×ˢ (univ : Finset (Steps m × Steps m))) = nearCount m := by
@@ -268,11 +269,11 @@ theorem window_gen_pow_agree {L B : ℕ} (hN : 2 * B + m + 1 < N) {F : Front →
 
 /-- The number that bounds the growth of the powers of the generator. -/
 noncomputable def windowGrowth (K : Matrix (Steps m) (Steps m) ℝ) (L : ℕ) : ℝ :=
-  (nearCount m : ℝ) * (2 * mass K) * ((#(Icc (-(L : ℤ)) L) : ℝ) + ((m + 2 : ℕ) : ℝ))
+  (nearCount m : ℝ) * (2 * rowMass K) * ((#(Icc (-(L : ℤ)) L) : ℝ) + ((m + 2 : ℕ) : ℝ))
 
 omit [NeZero N] in
 theorem windowGrowth_nonneg (hK : ∀ s t, 0 ≤ K s t) (L : ℕ) : 0 ≤ windowGrowth K L := by
-  have := mass_nonneg hK
+  have := rowMass_nonneg hK
   unfold windowGrowth
   positivity
 
