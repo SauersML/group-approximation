@@ -233,6 +233,7 @@ theorem rot_H {U : Finset X} (hU : D.Simp U) {e : E} (he : e ∈ D.KS ε R ν t 
   rw [rot, h2, h3, H, h4, ← e1]
   change e + T.σ U e _ + T.σ U e _ = e + T.σ U e _
   rw [add_assoc, ← map_add]
+  rfl
 
 section Rot
 
