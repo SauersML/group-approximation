@@ -338,7 +338,7 @@ theorem height_linear {A ε : ℝ} (hA : 0 ≤ A) (hε : 0 < ε) :
       · have ex := (xR 0 x).1 e0 s
         have u := upR x
         change heightAt a (full jumpOne (τ ^ 3) ω η) x
-          ≤ hR (τ ^ 3) ω 0 (ζ 0) zR x + c₂ at u
+          ≤ rightHeight (τ ^ 3) ω 0 (ζ 0) zR x + c₂ at u
         rw [← ex] at u
         have u' : (heightAt a (full jumpOne (τ ^ 3) ω η) x : ℝ)
             ≤ heightAt 0 (full jumpOne (τ ^ 3) ω (ζ 0)) x + c₂ := by exact_mod_cast u
@@ -348,7 +348,7 @@ theorem height_linear {A ε : ℝ} (hA : 0 ≤ A) (hε : 0 < ε) :
       · have ex := (xL 0 x).2 e1 s
         have u := upL x
         change heightAt a (full jumpOne (τ ^ 3) ω η) x
-          ≤ hL (τ ^ 3) ω 0 (ζ 1) zL x + c₂ at u
+          ≤ leftHeight (τ ^ 3) ω 0 (ζ 1) zL x + c₂ at u
         rw [← ex] at u
         have u' : (heightAt a (full jumpOne (τ ^ 3) ω η) x : ℝ)
             ≤ heightAt 0 (full jumpOne (τ ^ 3) ω (ζ 1)) x + c₂ := by exact_mod_cast u
@@ -657,10 +657,10 @@ theorem height_modulus {A ε L e : ℝ} (hA : 0 ≤ A) (hε : 0 < ε) (hL : 0 < 
         linarith
       rw [hw]
       exact_mod_cast main
-    have hR0 : heightAt a (full jumpOne (τ ^ 3) ω η) X < hR (τ ^ 3) ω a η Z X := by
+    have hR0 : heightAt a (full jumpOne (τ ^ 3) ω η) X < rightHeight (τ ^ 3) ω a η Z X := by
       refine strict _ _ X 0 (-1) C0 (by rw [ms, v0]; ring) (by norm_num) (by ring) (Or.inl rfl)
         (mR' X) rfl
-    have hL0 : heightAt a (full jumpOne (τ ^ 3) ω η) (-X) < hL (τ ^ 3) ω a η Z' (-X) := by
+    have hL0 : heightAt a (full jumpOne (τ ^ 3) ω η) (-X) < leftHeight (τ ^ 3) ω a η Z' (-X) := by
       refine strict _ _ (-X) 1 1 C1 (by rw [ms, v1, one_mul]) (by norm_num)
         (by push_cast; ring) (Or.inr rfl) (mL' (-X)) rfl
     have e2 := el (good 2) (good 3)

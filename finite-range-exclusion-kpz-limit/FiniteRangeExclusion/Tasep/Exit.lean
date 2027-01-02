@@ -97,20 +97,20 @@ theorem ae_min {t : ℝ} (ht : 0 ≤ t) (a₁ a₂ a : ℤ) (η₁ η₂ η : Co
   rwa [run_add] at this
 
 /-- The height at time `t` from the data of `η` kept on the left of `z`. -/
-noncomputable def hL (t : ℝ) (ω : Marks ℤ) (a : ℤ) (η : Config) (z y : ℤ) : ℤ :=
+noncomputable def leftHeight (t : ℝ) (ω : Marks ℤ) (a : ℤ) (η : Config) (z y : ℤ) : ℤ :=
   heightAt (leftPart (heightAt a (η, 0)) z 0) (full jumpOne t ω (cutLeft η z)) y
 
 /-- The height at time `t` from the data of `η` kept from `z` on. -/
-noncomputable def hR (t : ℝ) (ω : Marks ℤ) (a : ℤ) (η : Config) (z y : ℤ) : ℤ :=
+noncomputable def rightHeight (t : ℝ) (ω : Marks ℤ) (a : ℤ) (η : Config) (z y : ℤ) : ℤ :=
   heightAt (rightPart (heightAt a (η, 0)) z 0) (full jumpOne t ω (cutRight η z)) y
 
 /-- **Exits are ordered.** -/
 theorem ae_exit {t : ℝ} (ht : 0 ≤ t) (a : ℤ) (η : Config) (z : ℤ) :
     ∀ᵐ ω ∂(clockLaw ℤ), ∀ x y : ℤ,
-      (heightAt a (full jumpOne t ω η) x < hL t ω a η z x → x ≤ y →
-        heightAt a (full jumpOne t ω η) y = hR t ω a η z y) ∧
-      (heightAt a (full jumpOne t ω η) x < hR t ω a η z x → y ≤ x →
-        heightAt a (full jumpOne t ω η) y = hL t ω a η z y) := by
+      (heightAt a (full jumpOne t ω η) x < leftHeight t ω a η z x → x ≤ y →
+        heightAt a (full jumpOne t ω η) y = rightHeight t ω a η z y) ∧
+      (heightAt a (full jumpOne t ω η) x < rightHeight t ω a η z x → y ≤ x →
+        heightAt a (full jumpOne t ω η) y = leftHeight t ω a η z y) := by
   have hl := isHeight_leftPart (isHeight_heightAt a ((η, 0) : Config × ℤ)) z
   have hr := isHeight_rightPart (isHeight_heightAt a ((η, 0) : Config × ℤ)) z
   have order : StepsLe (rightPart (heightAt a (η, 0)) z) (leftPart (heightAt a (η, 0)) z) := by
@@ -135,7 +135,7 @@ theorem ae_exit {t : ℝ} (ht : 0 ≤ t) (a : ℤ) (η : Config) (z : ℤ) :
   have steps := stepsLe_run l hl hr order
   have ex := env x
   have ey := env y
-  unfold hL hR
+  unfold leftHeight rightHeight
   rw [← e1, ← e3] at ex
   rw [← e2, ← e4] at ey
   rw [← e1, ← e2, ← e3, ← e4]
@@ -212,7 +212,7 @@ theorem exit_right (ν' : Measure Bool) [IsProbabilityMeasure ν'] {τ M β L a 
     (big : 2 * (C + C') + 2 * M * (2 + |a| + |L|) + 1 < (L - β) ^ 2 / 2 + (L - β) * a)
     (τbig : 2 * (L - β) + 4 * M + 2 ≤ τ) :
     ∀ᵐ ω ∂(clockLaw ℤ), (ζ, ω) ∈ good ν C M e W δ τ → (ζ', ω) ∈ good ν' C' M e' W' δ' τ →
-      heightAt 0 (full jumpOne (τ ^ 3) ω ζ) x < hL (τ ^ 3) ω 0 ζ ⌊-L * τ ^ 2⌋ x := by
+      heightAt 0 (full jumpOne (τ ^ 3) ω ζ) x < leftHeight (τ ^ 3) ω 0 ζ ⌊-L * τ ^ 2⌋ x := by
   have τ0 : 0 < τ := by linarith
   set z : ℤ := ⌊-L * τ ^ 2⌋ with hz
   set d : ℝ := L - β with hd
@@ -324,7 +324,7 @@ theorem exit_right (ν' : Measure Bool) [IsProbabilityMeasure ν'] {τ M β L a 
     nlinarith
   have : heightAt 0 (full jumpOne (τ ^ 3) ω ζ) x + c
       < heightAt 0 (full jumpOne (τ ^ 3) ω ζ') x := by exact_mod_cast goal
-  unfold hL
+  unfold leftHeight
   omega
 
 /-- **The height of a stationary run comes from the left of `-L τ ^ 2`** if the tilt is much
@@ -335,7 +335,7 @@ theorem exit_left (ν' : Measure Bool) [IsProbabilityMeasure ν'] {τ M β L a C
     (big : 2 * (C + C') + 2 * M * (2 + |a| + |L|) + 1 < (β - L) ^ 2 / 2 - (β - L) * a)
     (τbig : 4 * (β - L) + 8 * M + 2 ≤ τ) :
     ∀ᵐ ω ∂(clockLaw ℤ), (ζ, ω) ∈ good ν C M e W δ τ → (ζ', ω) ∈ good ν' C' M e' W' δ' τ →
-      heightAt 0 (full jumpOne (τ ^ 3) ω ζ) x < hR (τ ^ 3) ω 0 ζ ⌊-L * τ ^ 2⌋ x := by
+      heightAt 0 (full jumpOne (τ ^ 3) ω ζ) x < rightHeight (τ ^ 3) ω 0 ζ ⌊-L * τ ^ 2⌋ x := by
   have τ0 : 0 < τ := by linarith
   set z : ℤ := ⌊-L * τ ^ 2⌋ with hz
   set d : ℝ := β - L with hd
@@ -460,7 +460,7 @@ theorem exit_left (ν' : Measure Bool) [IsProbabilityMeasure ν'] {τ M β L a C
     nlinarith
   have : heightAt 0 (full jumpOne (τ ^ 3) ω ζ) x + c
       < heightAt 0 (full jumpOne (τ ^ 3) ω ζ') x := by exact_mod_cast goal
-  unfold hR
+  unfold rightHeight
   omega
 
 end FiniteRangeExclusion.Tasep
