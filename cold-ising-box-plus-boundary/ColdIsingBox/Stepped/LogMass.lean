@@ -8,6 +8,8 @@ public import Mathlib
 public import ColdIsingBox.Stepped.WordMass
 public import ColdIsingBox.Stepped.ClassMass
 public import ColdIsingBox.Stepped.Sym
+public import ColdIsingBox.Stepped.Support
+public import ColdIsingBox.Stepped.BlockWeight
 
 /-!
 # The logarithm of the weight of a class against any sum over cell sets (P7 L10)
@@ -32,8 +34,8 @@ theorem exists_log_mass : ∃ β₀ : ℝ, ∀ β ≥ β₀,
     ∀ (g : Cell 2 → ℤ) (Q : Finset (Site 2)) (H L M Rm : ℕ) (b₀ : Cell 2 → Col)
       (S : Finset (Cell 2 → Col)), Env g Q H L M Rm b₀ S → Room H (Rm + 1) → 384 ≤ H →
       24 * Q.card ≤ H → ∀ V₀ ∈ stepClass g Q H M b₀ S, stdGroups g V₀ = ∅ →
-      ∀ 𝓡 : Finset (Finset (Site 2)), ∃ 𝓡' : Finset (Finset (Site 2)), 𝓡 ⊆ 𝓡' ∧
-      ∀ f : Finset (Site 2) → ℝ,
+      ∃ 𝒦 : Finset (Finset (Site 2)),
+      ∀ (𝓡 : Finset (Finset (Site 2))) (f : Finset (Site 2) → ℝ),
         |Real.log (∑ U ∈ stepClass g Q H M b₀ S,
               Bubbles.massOf β (ground g) (cylinder Q H H) U) -
             (Real.log (InterfaceWeight.scale β (ground g) (cylinder Q H H)) +
@@ -42,34 +44,38 @@ theorem exists_log_mass : ∃ β₀ : ℝ, ∀ β ≥ β₀,
               β * ((cost (ground g) (cylinder Q H H) V₀ : ℝ) -
                 cost (ground g) (cylinder Q H H) ∅) + ∑ R ∈ 𝓡, f R)| ≤
           1 + ∑ R ∈ 𝓡, |Thetas g Q H L M β b₀ S R - f R| +
-            ∑ R ∈ 𝓡' \ 𝓡, |Thetas g Q H L M β b₀ S R| := by
+            ∑ R ∈ 𝒦 \ 𝓡, |Thetas g Q H L M β b₀ S R| := by
   obtain ⟨β₁, upper⟩ := exists_class_mass_le (k := 2) le_rfl
   obtain ⟨β₂, lower⟩ := exists_class_mass_ge (k := 2) le_rfl
   obtain ⟨β₃, total⟩ := exists_sum_thetas (k := 2) le_rfl
   obtain ⟨β₄, theta⟩ := exists_theta (k := 2) (c := 0) le_rfl le_rfl
-  refine ⟨max (max β₁ β₂) (max β₃ β₄), fun β hβ g Q H L M Rm b₀ S env room hH hQ V₀ hV₀ e₀ 𝓡 ↦ ?_⟩
+  refine ⟨max (max β₁ β₂) (max β₃ β₄), fun β hβ g Q H L M Rm b₀ S env room hH hQ V₀ hV₀ e₀ ↦ ?_⟩
   have h₁ : β₁ ≤ β := ((le_max_left _ _).trans (le_max_left _ _)).trans hβ
   have h₂ : β₂ ≤ β := ((le_max_right _ _).trans (le_max_left _ _)).trans hβ
   have h₃ : β₃ ≤ β := ((le_max_left _ _).trans (le_max_right _ _)).trans hβ
   have h₄ : β₄ ≤ β := ((le_max_right _ _).trans (le_max_right _ _)).trans hβ
   obtain ⟨c, hc⟩ : ∃ c : ℤ, c = (L : ℤ) + 2 := ⟨_, rfl⟩
   rw [← hc]
-  obtain ⟨𝓡', h𝓡⟩ : ∃ 𝓡' : Finset (Finset (Site 2)), 𝓡' = 𝓡 ∪ rangeC g Q H M b₀ S ∪
+  obtain ⟨𝒦, h𝒦⟩ : ∃ 𝒦 : Finset (Finset (Site 2)), 𝒦 = rangeC g Q H M b₀ S ∪
       (rangeC (flipG c g) (Q.image (flipB c).σ.ρ) H M ((flipB c).τ.map b₀)
         (S.image (flipB c).σ.map)).image (image (flipB c).σ.ρ) := ⟨_, rfl⟩
+  refine ⟨𝒦, fun 𝓡 f ↦ ?_⟩
+  obtain ⟨𝓡', h𝓡⟩ : ∃ 𝓡' : Finset (Finset (Site 2)), 𝓡' = 𝓡 ∪ 𝒦 := ⟨_, rfl⟩
   have sub : 𝓡 ⊆ 𝓡' := by
     rw [h𝓡]
-    exact subset_union_left.trans subset_union_left
-  refine ⟨𝓡', sub, fun f ↦ ?_⟩
+    exact subset_union_left
+  have rest' : 𝓡' \ 𝓡 = 𝒦 \ 𝓡 := by
+    rw [h𝓡, union_sdiff_left]
+  rw [← rest']
   have r₁ : rangeC g Q H M b₀ S ⊆ 𝓡' := by
-    rw [h𝓡]
-    exact subset_union_right.trans subset_union_left
+    rw [h𝓡, h𝒦]
+    exact subset_union_left.trans subset_union_right
   have r₂ : rangeC (flipG c g) (Q.image (flipB c).σ.ρ) H M ((flipB c).τ.map b₀)
       (S.image (flipB c).σ.map) ⊆ 𝓡'.image (image (flipB c).σ.ρ) := by
     intro T hT
     refine mem_image.2 ⟨T.image (flipB c).σ.ρ, ?_, flip_image_image c T⟩
-    rw [h𝓡]
-    exact mem_union_right _ (mem_image_of_mem _ hT)
+    rw [h𝓡, h𝒦]
+    exact mem_union_right _ (mem_union_right _ (mem_image_of_mem _ hT))
   have sum := total β h₃ g Q H L M Rm b₀ S env room (by omega) 𝓡'
   rw [← hc] at sum
   replace sum := sum r₁ r₂
@@ -107,5 +113,22 @@ theorem exists_log_mass : ∃ β₀ : ℝ, ∀ β ≥ β₀,
   rw [sum_sub_distrib] at e₁
   rw [abs_le] at e₁ e₂ ⊢
   constructor <;> linarith [e₁.1, e₁.2, e₂.1, e₂.2]
+
+/-- **`Θsym` vanishes** on sets which are empty or not connected. -/
+theorem thetas_support : ∃ β₀ : ℝ, ∀ β ≥ β₀,
+    ∀ (g : Cell 2 → ℤ) (Q : Finset (Site 2)) (H L M Rm : ℕ) (b₀ : Cell 2 → Col)
+      (S : Finset (Cell 2 → Col)), Env g Q H L M Rm b₀ S → Room H (Rm + 1) →
+      ∀ R : Finset (Site 2), Thetas g Q H L M β b₀ S R ≠ 0 → R.Nonempty ∧ FootLinked R := by
+  obtain ⟨β₀, h⟩ := theta_support (k := 2) le_rfl
+  refine ⟨β₀, fun β hβ g Q H L M Rm b₀ S env room R h0 ↦ ?_⟩
+  by_cases one : Theta g Q H M β b₀ S R = 0
+  · have two : ThetaF g Q H L M β b₀ S R ≠ 0 := fun two ↦ h0 (by
+      unfold Thetas
+      rw [one, two, add_zero, zero_div])
+    obtain ⟨ne, li⟩ := h β hβ _ _ H L M (Rm + 1) _ _ (flip_env le_rfl env room) _ two
+    have back := footLinked_map (flipB (k := 2) ((L : ℤ) + 2)).σ li
+    rw [flip_image_image] at back
+    exact ⟨image_nonempty.1 ne, back⟩
+  · exact h β hβ g Q H L M Rm b₀ S env R one
 
 end ColdIsing.Stepped
