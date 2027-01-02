@@ -24,7 +24,7 @@ open Sign (Bdd Factor J)
 
 namespace FiniteRangeExclusion.Growth.Window.Local
 
-open FiniteRangeExclusion.Growth.Window.Line (Sees)
+open FiniteRangeExclusion.Growth.Line (Sees)
 
 /-- The comparison with growth for a window rule. -/
 theorem late_tests {μ m : ℕ} (U : WindowRule μ m) {A : ℝ} (hA : 0 < A) {γ₀ : ℝ} {Γ : List ℝ} (h0 : 0 ≤ γ₀)

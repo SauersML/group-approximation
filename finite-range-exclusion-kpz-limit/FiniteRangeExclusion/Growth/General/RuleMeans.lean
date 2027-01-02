@@ -18,7 +18,7 @@ set_option autoImplicit false
 open Finset Filter Topology
 namespace FiniteRangeExclusion.Growth.Window.Local
 
-open FiniteRangeExclusion.Growth.Window.Line (Sees)
+open FiniteRangeExclusion.Growth.Line (Sees)
 
 variable {N : ℕ}
 

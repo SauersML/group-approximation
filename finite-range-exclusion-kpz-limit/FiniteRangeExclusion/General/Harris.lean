@@ -33,7 +33,7 @@ def boxSet (m N : ℕ) : Finset (ℤ × Lex (Pattern m)) := Finset.Icc (-(N : �
 theorem boxSet_card (m N : ℕ) :
     (boxSet m N).card = (boxSet m N).card - 1 + 1 := by
   have : 0 < (boxSet m N).card :=
-    Finset.card_pos.2 ((Finset.nonempty_Icc.2 (by omega)).product ⟨_, wJump_mem m⟩)
+    Finset.card_pos.2 ((Finset.nonempty_Icc.2 (by omega)).product ⟨_, wJump_mem⟩)
   omega
 
 /-- A numbering of the clocks of the box. -/
@@ -82,10 +82,10 @@ theorem agree_of_damage (N : ℕ) (a : Fin (n + 1) → Seen m → ℝ)
       hST y (flipSet_subset_sites c k hy)
     have keep : Keeps (c k).1 (c k).2 S.1 ↔ Keeps (c k).1 (c k).2 T.1 := by
       unfold Keeps
-      rw [sum_congr rfl fun y hy => by rw [hs y hy]]
+      rw [Finset.sum_congr rfl fun y hy => by rw [hs y hy]]
     have eg : gain S.1 (flipSet (c k).1 (c k).2) = gain T.1 (flipSet (c k).1 (c k).2) := by
       unfold gain
-      exact sum_congr rfl fun y hy => by rw [hs y (mem_filter.1 hy).1]
+      exact Finset.sum_congr rfl fun y hy => by rw [hs y (Finset.mem_filter.1 hy).1]
     unfold move
     by_cases d : Keeps (c k).1 (c k).2 S.1
     · rw [if_pos d, if_pos (keep.1 d)]

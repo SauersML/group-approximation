@@ -57,7 +57,7 @@ def loopSet (m M : ℕ) : Finset (ℤ × Lex (Pattern m)) := Finset.Ico (-(M : �
 
 theorem loopSet_card (hM : 0 < M) : (loopSet m M).card = (loopSet m M).card - 1 + 1 := by
   have : 0 < (loopSet m M).card :=
-    Finset.card_pos.2 ((Finset.nonempty_Ico.2 (by omega)).product ⟨_, wJump_mem m⟩)
+    Finset.card_pos.2 ((Finset.nonempty_Ico.2 (by omega)).product ⟨_, wJump_mem⟩)
   omega
 
 /-- A numbering of the clocks of the ring. -/

@@ -127,6 +127,7 @@ theorem count_box (hV : Admissible m V) {R : ℕ} {q : ℤ} {w : Lex (Pattern m)
       rw [mem_shifted, mem_moveSites]
       exact ⟨fun ⟨i, hi, e⟩ => ⟨i, hi, by omega⟩, fun ⟨i, hi, e⟩ => ⟨i, hi, by omega⟩⟩
     unfold boxPat xorP flipSites
+    dsimp only
     by_cases c : ((a : ℕ) : ℤ) - (R + q) ∈ moveSites m w
     · rw [if_pos (mem.2 c), decide_eq_true c, Bool.xor_true]
     · rw [if_neg fun d => c (mem.1 d), decide_eq_false c, Bool.xor_false]
@@ -315,7 +316,9 @@ theorem moveRate_le_kernel [NeZero N] (hV : Admissible m V) {R n₂ : ℕ} (hR :
         rw [hs, cfg_stepsAt p a ⟨y1, y2⟩]
         exact local_ y y1 y2
     rw [er, ← c, ruleK_apply]
-    refine le_trans (le_of_eq (if_pos rfl).symm) (single_le_sum (fun w' hw' => ?_) hw)
+    refine le_trans (le_of_eq (if_pos rfl).symm) (single_le_sum
+      (f := fun w' => if flipAt w s = flipAt w' s then generalRate m V w' (cfg s) else 0)
+      (fun w' hw' => ?_) hw)
     split_ifs
     · exact hV.nonneg w' hw' _
     · exact le_rfl
@@ -541,7 +544,8 @@ theorem energy_ruleK (hV : Admissible m V) :
         (fun y c => near k kl y (Ne.symm c)) (Ne.symm ne)
       linarith
     · by_contra out
-      exact c (occ_putBox_out (by omega) (cm k) z (by omega))
+      exact c (occ_putBox_out (by omega) (cm k) z
+        (by change 2 * R + 1 ≤ (z - (i - (R : ZMod N))).val; omega))
   choose γ hends hstep hnear hheight using ex
   have hk0 : ∀ a b : RingHeight N, a ≠ b → 0 ≤ (windowRings N (ruleK V)).kernel a b := by
     intro a b hab
@@ -585,7 +589,7 @@ theorem energy_ruleK (hV : Admissible m V) :
         exact sub_left_injective this
       refine Prod.ext ei (ext_occ (fun z => ?_) (a := e.1 + ((R + 1 : ℕ) : ZMod N)) ?_)
       swap
-      · rw [← hheight e k, (hS' e he).1, ← (hS' e' he').1, hheight e' k, ei]
+      · rw [← hheight e k, (hS' e he).1, ← (hS' e' he').1, ei, hheight e' k]
       by_cases hz : (z - (e.1 - (R : ZMod N))).val < 2 * R + 1
       · have p := congrFun (show pat (2 * R) e.2 (e.1 - (R : ZMod N)) =
             pat (2 * R) e'.2 (e'.1 - (R : ZMod N)) by rw [← c2, ← c2', ec]) ⟨_, hz⟩
