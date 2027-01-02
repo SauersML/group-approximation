@@ -24,22 +24,6 @@ noncomputable section
 
 namespace SmoothAsphericalDimFour.Geometry
 
-/-- On a compact set, where `f` is small one is near the zeros of `f`. -/
-theorem eventually_mem_of_small {E : Type*} [TopologicalSpace E] [T2Space E] {P V : Set E}
-    (hP : IsCompact P) (hV : IsOpen V) {f : E → ℝ} (hf : Continuous f) (hf0 : ∀ x, 0 ≤ f x)
-    (h : ∀ x ∈ P, f x = 0 → x ∈ V) : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ x ∈ P, f x ≤ s → x ∈ V := by
-  rcases (P \ V).eq_empty_or_nonempty with e | n
-  · refine Eventually.of_forall fun s x hx _ => by_contra fun hxV => ?_
-    have : x ∈ P \ V := ⟨hx, hxV⟩
-    rw [e] at this
-    exact this
-  obtain ⟨z, hz, hmin⟩ := (hP.diff hV).exists_isMinOn n hf.continuousOn
-  have hpos : 0 < f z := (hf0 z).lt_of_ne fun e => hz.2 (h z hz.1 e.symm)
-  filter_upwards [(eventually_lt_nhds hpos).filter_mono nhdsWithin_le_nhds] with s hs x hx hfx
-  by_contra hxV
-  have h1 : f z ≤ f x := hmin ⟨hx, hxV⟩
-  linarith
-
 /-- A neighbourhood of `K × 0` contains all `(e, z)` with `e` near `K` and `z` small. -/
 theorem eventually_pair {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -61,29 +45,30 @@ namespace PlaneData
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fintype X] [DecidableEq X] (D : PlaneData E X)
-variable {ε R ν t : ℝ}
+variable {ε R ν t δ : ℝ}
 
-variable (ε R ν t) in
-/-- The polytope with all faces cut off. -/
-def PP : Set E := poly (D.P1 ε R ν) ∩ {y | ∀ q : Face (D.P1 ε R ν), 0 ≤ D.gfun t q y}
+variable (ε R ν t δ) in
+/-- The polytope with all faces cut off (with the mirrors moved out by `δ`). -/
+def PP : Set E := poly (D.P1 ε R ν) ∩ {y | ∀ q : Face (D.P1 ε R ν), -δ ≤ D.gfun t q y}
 
-theorem isCompact_PP (hc : IsCompact (poly (D.P1 ε R ν))) : IsCompact (D.PP ε R ν t) := by
+theorem isCompact_PP (hc : IsCompact (poly (D.P1 ε R ν))) : IsCompact (D.PP ε R ν t δ) := by
   refine hc.inter_right ?_
-  have e : {y | ∀ q : Face (D.P1 ε R ν), 0 ≤ D.gfun t q y}
-      = ⋂ q : Face (D.P1 ε R ν), {y | 0 ≤ D.gfun t q y} := by
+  have e : {y | ∀ q : Face (D.P1 ε R ν), -δ ≤ D.gfun t q y}
+      = ⋂ q : Face (D.P1 ε R ν), {y | -δ ≤ D.gfun t q y} := by
     ext y
     simp
   rw [e]
   exact isClosed_iInter fun q => isClosed_le continuous_const (D.continuous_gfun q)
 
 theorem mem_KS_iff_PP {S : Finset X} {x : E} :
-    x ∈ D.KS ε R ν t S ↔ x ∈ D.PP ε R ν t ∧ ∀ v ∈ S, D.w v x = 0 := by
+    x ∈ D.KS ε R ν t δ S ↔ x ∈ D.PP ε R ν t δ ∧ ∀ v ∈ S, D.w v x = 0 := by
   rw [D.mem_KS]
   exact ⟨fun ⟨⟨h1, h2⟩, h3⟩ => ⟨⟨h1, h3⟩, h2⟩, fun ⟨⟨h1, h3⟩, h2⟩ => ⟨⟨h1, h2⟩, h3⟩⟩
 
 /-- `P` is inside the interior of the first polytope. -/
-theorem lt_one_of_mem_PP (ht : 0 < t) (hc : IsCompact (poly (D.P1 ε R ν)))
-    (hpt : ∀ c, D.P1 ε R ν c (D.pt ∅) < 1) {x : E} (hx : x ∈ D.PP ε R ν t)
+theorem lt_one_of_mem_PP (ht : 0 < t) (ht1 : t ≤ 1) (hδ : δ < t ^ (Module.finrank ℝ E + 1))
+    (hc : IsCompact (poly (D.P1 ε R ν)))
+    (hpt : ∀ c, D.P1 ε R ν c (D.pt ∅) < 1) {x : E} (hx : x ∈ D.PP ε R ν t δ)
     (c : D.Index × (X → Bool × Bool)) : D.P1 ε R ν c x < 1 := by
   refine (hx.1 c).lt_of_ne fun h => ?_
   set u : E →ᵃ[ℝ] ℝ := AffineMap.const ℝ E 1 - D.P1 ε R ν c with hu
@@ -124,8 +109,9 @@ theorem lt_one_of_mem_PP (ht : 0 < t) (hc : IsCompact (poly (D.P1 ε R ν)))
     linarith
   have h1 := hx.2 ⟨F, hface⟩
   unfold gfun at h1
-  change 0 ≤ 1 - t ^ (D.dim ⟨F, hface⟩ + 1) - meanOn (D.P1 ε R ν) F x at h1
-  have := pow_pos ht (D.dim ⟨F, hface⟩ + 1)
+  change -δ ≤ 1 - t ^ (D.dim ⟨F, hface⟩ + 1) - meanOn (D.P1 ε R ν) F x at h1
+  have h2 : D.dim ⟨F, hface⟩ ≤ Module.finrank ℝ E := Submodule.finrank_le _
+  have := pow_le_pow_of_le_one ht.le ht1 (Nat.add_le_add_right h2 1)
   linarith
 
 theorem gfun_add (q : Face (D.P1 ε R ν)) (x v : E) :
@@ -137,7 +123,7 @@ theorem gfun_add (q : Face (D.P1 ε R ν)) (x v : E) :
   linarith
 
 /-- The system of tubes. -/
-structure TubeSystem (ε R ν t : ℝ) where
+structure TubeSystem (ε R ν t δ : ℝ) where
   σ : ∀ S : Finset X, E → (S → ℂ) →L[ℝ] E
   π : Finset X → E → E
   U : Finset X → Set E
@@ -147,48 +133,53 @@ structure TubeSystem (ε R ν t : ℝ) where
   rinv : ∀ S, D.Simp S → ∀ x, (D.wS S).comp (σ S x) = ContinuousLinearMap.id ℝ (S → ℂ)
   isOpen : ∀ S, IsOpen (U S)
   smooth_π : ∀ S, D.Simp S → ContDiffOn ℝ ∞ (π S) (U S)
-  proj : ∀ S, D.Simp S → ∀ e ∈ cthickening ρ (D.KS ε R ν t S), D.wS S e = D.aS S →
+  proj : ∀ S, D.Simp S → ∀ e ∈ cthickening ρ (D.KS ε R ν t δ S), D.wS S e = D.aS S →
     ∀ z : S → ℂ, ‖z‖ ≤ ρ → e + σ S e z ∈ U S ∧ π S (e + σ S e z) = e
-  compat : ∀ S T, D.Simp T → S ⊂ T → ∀ e ∈ cthickening ρ (D.KS ε R ν t T), D.wS T e = D.aS T →
+  compat : ∀ S T, D.Simp T → S ⊂ T → ∀ e ∈ cthickening ρ (D.KS ε R ν t δ T), D.wS T e = D.aS T →
     ∀ z : T → ℂ, ‖z‖ ≤ ρ → σ S (e + σ T e z) = (σ T e).comp (ext S T)
-  keep : ∀ S, D.Simp S → ∀ e ∈ cthickening ρ (D.KS ε R ν t S), D.wS S e = D.aS S →
+  keep : ∀ S, D.Simp S → ∀ e ∈ cthickening ρ (D.KS ε R ν t δ S), D.wS S e = D.aS S →
     ∀ z : S → ℂ, ‖z‖ ≤ ρ → ∀ q : Face (D.P1 ε R ν),
       D.gfun t q e < ρ ∨ D.gfun t q (e + σ S e z) < ρ →
         D.gfun t q (e + σ S e z) = D.gfun t q e
-  mem_iff : ∀ S, D.Simp S → ∀ e ∈ cthickening ρ (D.KS ε R ν t S), D.wS S e = D.aS S →
-    ∀ z : S → ℂ, ‖z‖ ≤ ρ → (e + σ S e z ∈ D.PP ε R ν t ↔ e ∈ D.PP ε R ν t)
-  image : ∀ S, ∀ p ∈ D.PP ε R ν t, ‖D.wS S p - D.aS S‖ ≤ ρ →
-    D.Simp S ∧ p ∈ U S ∧ π S p ∈ D.KS ε R ν t S ∧ π S p + σ S (π S p) (D.wS S p - D.aS S) = p
+  mem_iff : ∀ S, D.Simp S → ∀ e ∈ cthickening ρ (D.KS ε R ν t δ S), D.wS S e = D.aS S →
+    ∀ z : S → ℂ, ‖z‖ ≤ ρ → (e + σ S e z ∈ D.PP ε R ν t δ ↔ e ∈ D.PP ε R ν t δ)
+  image : ∀ S, ∀ p ∈ D.PP ε R ν t δ, ‖D.wS S p - D.aS S‖ ≤ ρ →
+    D.Simp S ∧ p ∈ U S ∧ π S p ∈ D.KS ε R ν t δ S ∧ π S p + σ S (π S p) (D.wS S p - D.aS S) = p
 
 /-- **The tubes exist.** -/
 theorem exists_tubeSystem (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D.P1 ε R ν)))
     (hpt : ∀ S, D.Simp S → ∀ c, D.P1 ε R ν c (D.pt S) < 1) (hvert : ∀ v, D.Simp {v}) :
-    ∀ᶠ t : ℝ in 𝓝[>] 0, Nonempty (D.TubeSystem ε R ν t) := by
+    ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ᶠ δ : ℝ in 𝓝[>] 0, Nonempty (D.TubeSystem ε R ν t δ) := by
   classical
   have pick : ∀ p : ℝ → Prop, (∀ᶠ s : ℝ in 𝓝[>] 0, p s) → ∃ s, 0 < s ∧ p s := fun p h => by
     obtain ⟨s, h1, h2⟩ := (h.and self_mem_nhdsWithin).exists
     exact ⟨s, h2, h1⟩
   have below : ∀ δ : ℝ, 0 < δ → ∀ᶠ s : ℝ in 𝓝[>] 0, s ≤ δ := fun δ hδ =>
     (eventually_le_nhds hδ).filter_mono nhdsWithin_le_nhds
-  filter_upwards [D.exists_tubes hε hν hc hpt, self_mem_nhdsWithin] with t ht (ht0 : 0 < t)
-  obtain ⟨σ, r, hr, hsm, hri, hkill, hcomp⟩ := ht
+  filter_upwards [D.exists_tubes hε hν hc hpt, self_mem_nhdsWithin,
+    (eventually_le_nhds (one_pos : (0 : ℝ) < 1)).filter_mono nhdsWithin_le_nhds]
+    with t ht (ht0 : 0 < t) ht1
+  filter_upwards [ht, self_mem_nhdsWithin,
+    (eventually_lt_nhds (pow_pos ht0 (Module.finrank ℝ E + 1))).filter_mono nhdsWithin_le_nhds]
+    with δ hd (hδ0 : 0 < δ) hδt
+  obtain ⟨σ, r, hr, hsm, hri, hkill, hcomp⟩ := hd
   have := Fintype.ofFinite (Face (D.P1 ε R ν))
   have facts : ∀ S : Finset X, ∃ π : E → E, ∃ W : Set E, IsOpen W ∧
       (D.Simp S → ContDiffOn ℝ ∞ π W ∧ ∀ ρ : ℝ, 0 < ρ → ∀ᶠ s : ℝ in 𝓝[>] 0,
-        (∀ x ∈ cthickening s (D.KS ε R ν t S), x ∈ W ∧ π x ∈ cthickening ρ (D.KS ε R ν t S) ∧
+        (∀ x ∈ cthickening s (D.KS ε R ν t δ S), x ∈ W ∧ π x ∈ cthickening ρ (D.KS ε R ν t δ S) ∧
           D.wS S (π x) = D.aS S ∧ ‖π x - x‖ ≤ ρ ∧ ‖D.wS S x - D.aS S‖ ≤ ρ ∧
           π x + σ S (π x) (D.wS S x - D.aS S) = x) ∧
-        ∀ e ∈ cthickening s (D.KS ε R ν t S), D.wS S e = D.aS S → ∀ z : S → ℂ, ‖z‖ ≤ s →
-          e + σ S e z ∈ cthickening ρ (D.KS ε R ν t S) ∧ π (e + σ S e z) = e) := by
+        ∀ e ∈ cthickening s (D.KS ε R ν t δ S), D.wS S e = D.aS S → ∀ z : S → ℂ, ‖z‖ ≤ s →
+          e + σ S e z ∈ cthickening ρ (D.KS ε R ν t δ S) ∧ π (e + σ S e z) = e) := by
     intro S
     by_cases hS : D.Simp S
     · obtain ⟨π, W, h1, -, h3, h4⟩ := exists_tube_facts (a := D.aS S) (hsm S hS) (hri S hS)
-        (D.isCompact_KS (t := t) hc S) (fun y hy => (D.wS_eq_aS S y).2 (D.mem_KS.1 hy).1.2)
+        (D.isCompact_KS (t := t) (δ := δ) hc S) (fun y hy => (D.wS_eq_aS S y).2 (D.mem_KS.1 hy).1.2)
       exact ⟨π, W, h1, fun _ => ⟨h3, h4⟩⟩
     · exact ⟨id, univ, isOpen_univ, fun h => absurd h hS⟩
   choose π W hW hπ using facts
   -- projections of points near the tubes
-  have L2 : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ S, D.Simp S → ∀ e ∈ cthickening s (D.KS ε R ν t S),
+  have L2 : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ S, D.Simp S → ∀ e ∈ cthickening s (D.KS ε R ν t δ S),
       D.wS S e = D.aS S → ∀ z : S → ℂ, ‖z‖ ≤ s → e + σ S e z ∈ W S ∧ π S (e + σ S e z) = e := by
     refine eventually_all.2 fun S => ?_
     by_cases hS : D.Simp S
@@ -198,8 +189,8 @@ theorem exists_tubeSystem (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D
     filter_upwards [(hπ S hS).2 s hs] with u hu _ e he hAe z hz
     have h1 := hu.2 e he hAe z hz
     exact ⟨(h.1 _ h1.1).1, h1.2⟩
-  have L3 : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ S, D.Simp S → ∀ e ∈ cthickening s (D.KS ε R ν t S),
-      ∀ z : S → ℂ, ‖z‖ ≤ s → (infDist e (D.KS ε R ν t S) < r ∧
+  have L3 : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ S, D.Simp S → ∀ e ∈ cthickening s (D.KS ε R ν t δ S),
+      ∀ z : S → ℂ, ‖z‖ ≤ s → (infDist e (D.KS ε R ν t δ S) < r ∧
         (∀ c, D.P1 ε R ν c e < 1) ∧ (∀ c, D.P1 ε R ν c (e + σ S e z) < 1) ∧
         ∀ q : Face (D.P1 ε R ν), ‖D.dm q‖ * ‖σ S e z‖ < r / 2) := by
     refine eventually_all.2 fun S => ?_
@@ -208,7 +199,7 @@ theorem exists_tubeSystem (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D
     · exact Eventually.of_forall fun _ h => absurd h hS
     have hsz : Continuous fun p : E × (S → ℂ) => σ S p.1 p.2 :=
       ((hsm S hS).continuous.comp continuous_fst).clm_apply continuous_snd
-    set V : Set (E × (S → ℂ)) := {p | infDist p.1 (D.KS ε R ν t S) < r} ∩
+    set V : Set (E × (S → ℂ)) := {p | infDist p.1 (D.KS ε R ν t δ S) < r} ∩
       ((⋂ c, {p | D.P1 ε R ν c p.1 < 1}) ∩ ((⋂ c, {p | D.P1 ε R ν c (p.1 + σ S p.1 p.2) < 1}) ∩
         ⋂ q : Face (D.P1 ε R ν), {p | ‖D.dm q‖ * ‖σ S p.1 p.2‖ < r / 2})) with hV
     have hVo : IsOpen V := by
@@ -222,14 +213,14 @@ theorem exists_tubeSystem (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D
           continuous_const
       · exact isOpen_iInter_of_finite fun q => isOpen_lt (continuous_const.mul hsz.norm)
           continuous_const
-    have hKV : D.KS ε R ν t S ×ˢ ({0} : Set (S → ℂ)) ⊆ V := by
+    have hKV : D.KS ε R ν t δ S ×ˢ ({0} : Set (S → ℂ)) ⊆ V := by
       rintro ⟨e, z⟩ ⟨he, hz⟩
       rw [mem_singleton_iff] at hz
       subst hz
       have hP := (D.mem_KS_iff_PP.1 he).1
-      have h1 := D.lt_one_of_mem_PP ht0 hc (hpt ∅ D.empty) hP
+      have h1 := D.lt_one_of_mem_PP ht0 ht1 hδt hc (hpt ∅ D.empty) hP
       refine ⟨?_, mem_iInter.2 h1, mem_iInter.2 fun c => ?_, mem_iInter.2 fun q => ?_⟩
-      · change infDist e (D.KS ε R ν t S) < r
+      · change infDist e (D.KS ε R ν t δ S) < r
         rwa [infDist_zero_of_mem he]
       · change D.P1 ε R ν c (e + σ S e 0) < 1
         rw [map_zero, add_zero]
@@ -242,8 +233,8 @@ theorem exists_tubeSystem (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D
     exact ⟨h1, mem_iInter.1 h2, mem_iInter.1 h3, mem_iInter.1 h4⟩
   obtain ⟨ρ0, hρ0, ⟨⟨hρr, M2⟩, M3⟩⟩ := pick _ (((below (r / 2) (by linarith)).and L2).and L3)
   -- points of `P` near the planes
-  have L5 : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ S, D.Simp S → ∀ x ∈ cthickening s (D.KS ε R ν t S),
-      x ∈ W S ∧ π S x ∈ cthickening ρ0 (D.KS ε R ν t S) ∧ D.wS S (π S x) = D.aS S ∧
+  have L5 : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ S, D.Simp S → ∀ x ∈ cthickening s (D.KS ε R ν t δ S),
+      x ∈ W S ∧ π S x ∈ cthickening ρ0 (D.KS ε R ν t δ S) ∧ D.wS S (π S x) = D.aS S ∧
         π S x + σ S (π S x) (D.wS S x - D.aS S) = x := by
     refine eventually_all.2 fun S => ?_
     by_cases hS : D.Simp S
@@ -251,8 +242,8 @@ theorem exists_tubeSystem (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D
         ⟨(h.1 x hx).1, (h.1 x hx).2.1, (h.1 x hx).2.2.1, (h.1 x hx).2.2.2.2.2⟩
     · exact Eventually.of_forall fun _ h => absurd h hS
   obtain ⟨s5, hs5, L5⟩ := pick _ L5
-  have L4 : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ S, ∀ p ∈ D.PP ε R ν t, ‖D.wS S p - D.aS S‖ ≤ s →
-      p ∈ thickening s5 (D.KS ε R ν t S) := by
+  have L4 : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ S, ∀ p ∈ D.PP ε R ν t δ, ‖D.wS S p - D.aS S‖ ≤ s →
+      p ∈ thickening s5 (D.KS ε R ν t δ S) := by
     refine eventually_all.2 fun S => ?_
     refine eventually_mem_of_small (D.isCompact_PP hc) isOpen_thickening
       (f := fun p => ‖D.wS S p - D.aS S‖) ((D.wS S).continuous.sub continuous_const).norm
@@ -260,7 +251,7 @@ theorem exists_tubeSystem (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D
     rw [norm_eq_zero, sub_eq_zero, D.wS_eq_aS] at h
     exact D.mem_KS_iff_PP.2 ⟨hx, h⟩
   obtain ⟨ρ, hρ, hρ0', M4⟩ := pick _ ((below ρ0 hρ0).and L4)
-  have keep : ∀ S, D.Simp S → ∀ e ∈ cthickening ρ0 (D.KS ε R ν t S), ∀ z : S → ℂ, ‖z‖ ≤ ρ0 →
+  have keep : ∀ S, D.Simp S → ∀ e ∈ cthickening ρ0 (D.KS ε R ν t δ S), ∀ z : S → ℂ, ‖z‖ ≤ ρ0 →
       ∀ q : Face (D.P1 ε R ν),
         (D.gfun t q e ≤ r → D.gfun t q (e + σ S e z) = D.gfun t q e) ∧
         |D.gfun t q (e + σ S e z) - D.gfun t q e| ≤ r / 2 := by
@@ -272,11 +263,12 @@ theorem exists_tubeSystem (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D
       rw [D.gfun_add, h5, sub_zero]
     · rw [D.gfun_add, sub_sub_cancel_left, abs_neg, ← Real.norm_eq_abs]
       exact ((D.dm q).le_opNorm _).trans (h4 q).le
-  have memP : ∀ S, D.Simp S → ∀ e ∈ cthickening ρ0 (D.KS ε R ν t S), ∀ z : S → ℂ, ‖z‖ ≤ ρ0 →
-      (e + σ S e z ∈ D.PP ε R ν t ↔ e ∈ D.PP ε R ν t) := by
+  have memP : ∀ S, D.Simp S → ∀ e ∈ cthickening ρ0 (D.KS ε R ν t δ S), ∀ z : S → ℂ, ‖z‖ ≤ ρ0 →
+      (e + σ S e z ∈ D.PP ε R ν t δ ↔ e ∈ D.PP ε R ν t δ) := by
     intro S hS e he z hz
     obtain ⟨-, h2, h3, -⟩ := M3 S hS e he z hz
-    have hg : ∀ q : Face (D.P1 ε R ν), (0 ≤ D.gfun t q (e + σ S e z) ↔ 0 ≤ D.gfun t q e) := by
+    have hg : ∀ q : Face (D.P1 ε R ν),
+        (-δ ≤ D.gfun t q (e + σ S e z) ↔ -δ ≤ D.gfun t q e) := by
       intro q
       obtain ⟨k1, k2⟩ := keep S hS e he z hz q
       by_cases h : D.gfun t q e ≤ r
@@ -285,7 +277,7 @@ theorem exists_tubeSystem (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D
         exact ⟨fun _ => by linarith, fun _ => by linarith⟩
     exact ⟨fun h => ⟨fun c => (h2 c).le, fun q => (hg q).1 (h.2 q)⟩,
       fun h => ⟨fun c => (h3 c).le, fun q => (hg q).2 (h.2 q)⟩⟩
-  have up : ∀ S : Finset X, cthickening ρ (D.KS ε R ν t S) ⊆ cthickening ρ0 (D.KS ε R ν t S) :=
+  have up : ∀ S : Finset X, cthickening ρ (D.KS ε R ν t δ S) ⊆ cthickening ρ0 (D.KS ε R ν t δ S) :=
     fun S => cthickening_mono hρ0' _
   have hρρ : ρ ≤ r := hρ0'.trans (hρr.trans (by linarith))
   refine ⟨⟨σ, π, W, ρ, hρ, hsm, hri, hW, fun S hS => (hπ S hS).1, ?_, ?_, ?_, ?_, ?_⟩⟩
@@ -303,7 +295,7 @@ theorem exists_tubeSystem (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D
   · exact fun S hS e he _ z hz => memP S hS e (up S he) z (hz.trans hρ0')
   · intro S p hp hA
     have hth := M4 S p hp hA
-    have hK : (D.KS ε R ν t S).Nonempty := by
+    have hK : (D.KS ε R ν t δ S).Nonempty := by
       obtain ⟨y, hy, -⟩ := mem_thickening_iff.1 hth
       exact ⟨y, hy⟩
     obtain ⟨y, hy⟩ := hK
@@ -320,7 +312,7 @@ theorem exists_tubeSystem (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D
         · rw [h0 u hu]
           exact le_rfl
     obtain ⟨hpW, he, heA, hx⟩ := L5 S hS p (thickening_subset_cthickening _ _ hth)
-    have heK : π S p ∈ D.KS ε R ν t S := by
+    have heK : π S p ∈ D.KS ε R ν t δ S := by
       have h2 := (memP S hS _ he _ (hA.trans hρ0')).1 (by rwa [hx])
       exact D.mem_KS_iff_PP.2 ⟨h2, (D.wS_eq_aS S _).1 heA⟩
     exact ⟨hS, hpW, heK, hx⟩

@@ -29,7 +29,7 @@ namespace PlaneData
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fintype X] [DecidableEq X] (D : PlaneData E X)
-variable {ε R ν t : ℝ}
+variable {ε R ν t δ : ℝ}
 
 /-- The values `w v`, `v ∈ S`, as a vector. -/
 def val (S : Finset X) (x : E) : S → ℂ := fun v => D.w v.1 x
@@ -46,7 +46,7 @@ theorem val_eq_zero {S : Finset X} {x : E} : D.val S x = 0 ↔ ∀ v ∈ S, D.w 
 
 namespace TubeSystem
 
-variable {D} (T : D.TubeSystem ε R ν t)
+variable {D} (T : D.TubeSystem ε R ν t δ)
 
 /-- The tube of `S`. -/
 def H (S : Finset X) (e : E) (z : S → ℂ) : E := e + T.σ S e z
@@ -60,32 +60,32 @@ theorem val_H {S : Finset X} (hS : D.Simp S) (e : E) (z : S → ℂ) :
     show D.wS S (T.σ S e z) = z from DFunLike.congr_fun (T.rinv S hS e) z]
   abel
 
-theorem wS_eq_of_mem {S : Finset X} {e : E} (he : e ∈ D.KS ε R ν t S) : D.wS S e = D.aS S :=
+theorem wS_eq_of_mem {S : Finset X} {e : E} (he : e ∈ D.KS ε R ν t δ S) : D.wS S e = D.aS S :=
   (D.wS_eq_aS S e).2 (D.mem_KS.1 he).1.2
 
-theorem near_of_mem {S : Finset X} {e : E} (he : e ∈ D.KS ε R ν t S) :
-    e ∈ cthickening T.ρ (D.KS ε R ν t S) := self_subset_cthickening _ he
+theorem near_of_mem {S : Finset X} {e : E} (he : e ∈ D.KS ε R ν t δ S) :
+    e ∈ cthickening T.ρ (D.KS ε R ν t δ S) := self_subset_cthickening _ he
 
-theorem H_mem_PP {S : Finset X} (hS : D.Simp S) {e : E} (he : e ∈ D.KS ε R ν t S) {z : S → ℂ}
-    (hz : ‖z‖ ≤ T.ρ) : T.H S e z ∈ D.PP ε R ν t :=
+theorem H_mem_PP {S : Finset X} (hS : D.Simp S) {e : E} (he : e ∈ D.KS ε R ν t δ S) {z : S → ℂ}
+    (hz : ‖z‖ ≤ T.ρ) : T.H S e z ∈ D.PP ε R ν t δ :=
   (T.mem_iff S hS e (T.near_of_mem he) (wS_eq_of_mem he) z hz).2 (D.mem_KS_iff_PP.1 he).1
 
-theorem π_H {S : Finset X} (hS : D.Simp S) {e : E} (he : e ∈ D.KS ε R ν t S) {z : S → ℂ}
+theorem π_H {S : Finset X} (hS : D.Simp S) {e : E} (he : e ∈ D.KS ε R ν t δ S) {z : S → ℂ}
     (hz : ‖z‖ ≤ T.ρ) : T.π S (T.H S e z) = e :=
   (T.proj S hS e (T.near_of_mem he) (wS_eq_of_mem he) z hz).2
 
 /-- A point of `P` near the plane of `S` is a point of the tube of `S`. -/
-theorem of_near {S : Finset X} {p : E} (hp : p ∈ D.PP ε R ν t) (h : ‖D.val S p‖ ≤ T.ρ) :
-    D.Simp S ∧ T.π S p ∈ D.KS ε R ν t S ∧ T.H S (T.π S p) (D.val S p) = p := by
+theorem of_near {S : Finset X} {p : E} (hp : p ∈ D.PP ε R ν t δ) (h : ‖D.val S p‖ ≤ T.ρ) :
+    D.Simp S ∧ T.π S p ∈ D.KS ε R ν t δ S ∧ T.H S (T.π S p) (D.val S p) = p := by
   rw [← D.wS_sub_aS_eq] at h
   obtain ⟨h1, -, h2, h3⟩ := T.image S p hp h
   rw [D.wS_sub_aS_eq] at h3
   exact ⟨h1, h2, h3⟩
 
 /-- **A point of the tube of `U` is a point of the tube of each smaller `S`.** -/
-theorem split {S U : Finset X} (h : S ⊆ U) (hU : D.Simp U) {e : E} (he : e ∈ D.KS ε R ν t U)
+theorem split {S U : Finset X} (h : S ⊆ U) (hU : D.Simp U) {e : E} (he : e ∈ D.KS ε R ν t δ U)
     {z : U → ℂ} (hz : ‖z‖ ≤ T.ρ) :
-    T.H U e (z - ext S U (res h z)) ∈ D.KS ε R ν t S ∧
+    T.H U e (z - ext S U (res h z)) ∈ D.KS ε R ν t δ S ∧
       T.π S (T.H U e z) = T.H U e (z - ext S U (res h z)) ∧
       D.val S (T.H U e z) = res h z ∧
       T.σ S (T.H U e (z - ext S U (res h z))) = (T.σ U e).comp (ext S U) := by
@@ -103,7 +103,7 @@ theorem split {S U : Finset X} (h : S ⊆ U) (hU : D.Simp U) {e : E} (he : e ∈
       simp only [ext, ContinuousLinearMap.coe_pi', hv, dif_pos]
       rfl
     rw [h1, hz', Pi.sub_apply, h2, sub_self]
-  have hqK : q ∈ D.KS ε R ν t S :=
+  have hqK : q ∈ D.KS ε R ν t δ S :=
     D.mem_KS_iff_PP.2 ⟨T.H_mem_PP hU he hz'n, hq0⟩
   have hσ : T.σ S q = (T.σ U e).comp (ext S U) := by
     rcases h.eq_or_ssubset with e1 | h1
@@ -133,7 +133,7 @@ theorem split {S U : Finset X} (h : S ⊆ U) (hU : D.Simp U) {e : E} (he : e ∈
   · rw [← hsum, T.val_H hS, D.val_eq_zero.2 hq0, zero_add]
 
 /-- **A small `w u` is the same at the projection** (equation (far) of the written proof). -/
-theorem far {S : Finset X} {p : E} (hp : p ∈ D.PP ε R ν t) (h : ‖D.val S p‖ ≤ T.ρ) {u : X}
+theorem far {S : Finset X} {p : E} (hp : p ∈ D.PP ε R ν t δ) (h : ‖D.val S p‖ ≤ T.ρ) {u : X}
     (hu : u ∉ S) :
     (‖D.w u p‖ ≤ T.ρ ↔ ‖D.w u (T.π S p)‖ ≤ T.ρ) ∧
       (‖D.w u p‖ ≤ T.ρ → D.w u (T.π S p) = D.w u p) := by
@@ -209,7 +209,7 @@ theorem norm_val_singleton {v : X} {p : E} (h : ‖D.w v p‖ ≤ T.ρ) : ‖D.v
   (D.norm_val_le T.ρ_pos.le).2 fun u hu => by rwa [Finset.mem_singleton.1 hu]
 
 /-- The rotation in the coordinates of the tube of a larger simplex. -/
-theorem rot_H {U : Finset X} (hU : D.Simp U) {e : E} (he : e ∈ D.KS ε R ν t U) {z : U → ℂ}
+theorem rot_H {U : Finset X} (hU : D.Simp U) {e : E} (he : e ∈ D.KS ε R ν t δ U) {z : U → ℂ}
     (hz : ‖z‖ ≤ T.ρ) {v : X} (hv : v ∈ U) (c : ℂ) :
     T.rot v c (T.H U e z) = T.H U e (Function.update z ⟨v, hv⟩ (c * z ⟨v, hv⟩)) := by
   have sub : ({v} : Finset X) ⊆ U := Finset.singleton_subset_iff.2 hv
@@ -236,7 +236,7 @@ theorem rot_H {U : Finset X} (hU : D.Simp U) {e : E} (he : e ∈ D.KS ε R ν t 
 
 section Rot
 
-variable {v : X} {p : E} (hp : p ∈ D.PP ε R ν t) (h : ‖D.w v p‖ ≤ T.ρ) {c : ℂ} (hc : ‖c‖ = 1)
+variable {v : X} {p : E} (hp : p ∈ D.PP ε R ν t δ) (h : ‖D.w v p‖ ≤ T.ρ) {c : ℂ} (hc : ‖c‖ = 1)
 
 include h hc in
 theorem norm_smul_val : ‖c • D.val {v} p‖ ≤ T.ρ := by
@@ -244,7 +244,7 @@ theorem norm_smul_val : ‖c • D.val {v} p‖ ≤ T.ρ := by
   exact T.norm_val_singleton h
 
 include hp h hc in
-theorem rot_mem : T.rot v c p ∈ D.PP ε R ν t := by
+theorem rot_mem : T.rot v c p ∈ D.PP ε R ν t δ := by
   obtain ⟨hS, heK, -⟩ := T.of_near hp (T.norm_val_singleton h)
   exact T.H_mem_PP hS heK (T.norm_smul_val h hc)
 

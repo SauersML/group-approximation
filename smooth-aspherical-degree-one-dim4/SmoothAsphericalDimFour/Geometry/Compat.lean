@@ -75,6 +75,22 @@ theorem eventually_cthickening_inter {K₁ K₂ V : Set E} (h₁ : IsCompact K�
   simp only [hf] at h3 hs2
   linarith
 
+/-- On a compact set, where `f` is small one is near the zeros of `f`. -/
+theorem eventually_mem_of_small {E : Type*} [TopologicalSpace E] [T2Space E] {P V : Set E}
+    (hP : IsCompact P) (hV : IsOpen V) {f : E → ℝ} (hf : Continuous f) (hf0 : ∀ x, 0 ≤ f x)
+    (h : ∀ x ∈ P, f x = 0 → x ∈ V) : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ x ∈ P, f x ≤ s → x ∈ V := by
+  rcases (P \ V).eq_empty_or_nonempty with e | n
+  · refine Eventually.of_forall fun s x hx _ => by_contra fun hxV => ?_
+    have : x ∈ P \ V := ⟨hx, hxV⟩
+    rw [e] at this
+    exact this
+  obtain ⟨z, hz, hmin⟩ := (hP.diff hV).exists_isMinOn n hf.continuousOn
+  have hpos : 0 < f z := (hf0 z).lt_of_ne fun e => hz.2 (h z hz.1 e.symm)
+  filter_upwards [(eventually_lt_nhds hpos).filter_mono nhdsWithin_le_nhds] with s hs x hx hfx
+  by_contra hxV
+  have h1 : f z ≤ f x := hmin ⟨hx, hxV⟩
+  linarith
+
 variable {A : E →L[ℝ] F} {σ : E → F →L[ℝ] E} {a : F}
 
 /-- **The projection of the tube.** -/
@@ -180,7 +196,7 @@ namespace PlaneData
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fintype X] [DecidableEq X] (D : PlaneData E X)
-variable {ε R ν t : ℝ}
+variable {ε R ν t δ : ℝ}
 
 /-- Extension by zero. -/
 def ext (S T : Finset X) : (S → ℂ) →L[ℝ] (T → ℂ) :=
@@ -240,14 +256,14 @@ theorem wS_eq_aS (S : Finset X) (x : E) : D.wS S x = D.aS S ↔ ∀ v ∈ S, D.w
     rw [D.wS_sub_aS]
     exact h v.1 v.2
 
-variable (ε R ν t) in
-/-- The compact piece `E_S ∩ P` of the plane of `S`. -/
+variable (ε R ν t δ) in
+/-- The compact piece `E_S ∩ P` of the plane of `S`, with the mirrors moved out by `δ`. -/
 def KS (S : Finset X) : Set E :=
-  poly (D.cons ε R ν S) ∩ {y | ∀ q : Face (D.P1 ε R ν), 0 ≤ D.gfun t q y}
+  poly (D.cons ε R ν S) ∩ {y | ∀ q : Face (D.P1 ε R ν), -δ ≤ D.gfun t q y}
 
-theorem mem_KS {S : Finset X} {x : E} : x ∈ D.KS ε R ν t S ↔
+theorem mem_KS {S : Finset X} {x : E} : x ∈ D.KS ε R ν t δ S ↔
     (x ∈ poly (D.P1 ε R ν) ∧ ∀ v ∈ S, D.w v x = 0) ∧
-      ∀ q : Face (D.P1 ε R ν), 0 ≤ D.gfun t q x := by
+      ∀ q : Face (D.P1 ε R ν), -δ ≤ D.gfun t q x := by
   rw [KS, mem_inter_iff, D.mem_poly_cons]
   rfl
 
@@ -268,17 +284,17 @@ theorem gfun_le_add (q : Face (D.P1 ε R ν)) (x y : E) :
   linarith
 
 theorem isCompact_KS (hc : IsCompact (poly (D.P1 ε R ν))) (S : Finset X) :
-    IsCompact (D.KS ε R ν t S) := by
+    IsCompact (D.KS ε R ν t δ S) := by
   refine (D.isCompact_cons hc S).inter_right ?_
-  have e : {y | ∀ q : Face (D.P1 ε R ν), 0 ≤ D.gfun t q y}
-      = ⋂ q : Face (D.P1 ε R ν), {y | 0 ≤ D.gfun t q y} := by
+  have e : {y | ∀ q : Face (D.P1 ε R ν), -δ ≤ D.gfun t q y}
+      = ⋂ q : Face (D.P1 ε R ν), {y | -δ ≤ D.gfun t q y} := by
     ext y
     simp
   rw [e]
   exact isClosed_iInter fun q => isClosed_le continuous_const (D.continuous_gfun q)
 
 theorem KS_inter (S T : Finset X) :
-    D.KS ε R ν t S ∩ D.KS ε R ν t T = D.KS ε R ν t (S ∪ T) := by
+    D.KS ε R ν t δ S ∩ D.KS ε R ν t δ T = D.KS ε R ν t δ (S ∪ T) := by
   ext x
   simp only [mem_inter_iff, D.mem_KS, Finset.mem_union]
   constructor
@@ -294,7 +310,7 @@ theorem flag' (S : Finset X) (h : ∀ v ∈ S, ∀ u ∈ S, D.Simp {v, u}) : D.S
 
 /-- Two simplices whose planes meet in the polytope span a simplex. -/
 theorem simp_union (hε : 0 < ε) (hν : 0 ≤ ν) {S T : Finset X} (hS : D.Simp S) (hT : D.Simp T)
-    {x : E} (hx : x ∈ D.KS ε R ν t (S ∪ T)) : D.Simp (S ∪ T) := by
+    {x : E} (hx : x ∈ D.KS ε R ν t δ (S ∪ T)) : D.Simp (S ∪ T) := by
   obtain ⟨⟨hP, h0⟩, -⟩ := D.mem_KS.1 hx
   refine D.flag' _ fun v hv u hu => ?_
   by_cases hvu : v = u
@@ -310,26 +326,26 @@ theorem simp_union (hε : 0 < ε) (hν : 0 ≤ ν) {S T : Finset X} (hS : D.Simp
       exact le_rfl
 
 /-- The compatible families on a set of simplices, with the radius `r`. -/
-structure Good (ε R ν t : ℝ) (𝒯 : Finset (Finset X))
+structure Good (ε R ν t δ : ℝ) (𝒯 : Finset (Finset X))
     (σ : ∀ S : Finset X, E → (S → ℂ) →L[ℝ] E) (r : ℝ) : Prop where
   smooth : ∀ S ∈ 𝒯, ContDiff ℝ ∞ (σ S)
   rinv : ∀ S ∈ 𝒯, ∀ x, (D.wS S).comp (σ S x) = ContinuousLinearMap.id ℝ (S → ℂ)
-  kill : ∀ S ∈ 𝒯, ∀ x, infDist x (D.KS ε R ν t S) ≤ r → ∀ q : Face (D.P1 ε R ν),
+  kill : ∀ S ∈ 𝒯, ∀ x, infDist x (D.KS ε R ν t δ S) ≤ r → ∀ q : Face (D.P1 ε R ν),
     D.gfun t q x ≤ r → (D.dm q).comp (σ S x) = 0
-  compat : ∀ S ∈ 𝒯, ∀ T ∈ 𝒯, S ⊂ T → ∀ e ∈ cthickening r (D.KS ε R ν t T),
+  compat : ∀ S ∈ 𝒯, ∀ T ∈ 𝒯, S ⊂ T → ∀ e ∈ cthickening r (D.KS ε R ν t δ T),
     D.wS T e = D.aS T → ∀ z : T → ℂ, ‖z‖ ≤ r → σ S (e + σ T e z) = (σ T e).comp (ext S T)
 
 /-- **The induction step**: one more simplex, all larger ones being done. -/
 theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly (D.P1 ε R ν)))
     (hdir : ∀ S, D.Simp S → ∃ δ > 0, ∃ σ : E → (S → ℂ) →L[ℝ] E,
       ContDiff ℝ ∞ σ ∧ (∀ x, (D.wS S).comp (σ x) = ContinuousLinearMap.id ℝ (S → ℂ)) ∧
-        ∀ x, infDist x (D.KS ε R ν t S) ≤ δ →
+        ∀ x, infDist x (D.KS ε R ν t δ S) ≤ δ →
           ∀ q : Face (D.P1 ε R ν), D.gfun t q x ≤ δ → (D.dm q).comp (σ x) = 0)
     (𝒯 : Finset (Finset X)) (σ : ∀ S : Finset X, E → (S → ℂ) →L[ℝ] E) (r : ℝ) (hr : 0 < r)
-    (hG : D.Good ε R ν t 𝒯 σ r) (S : Finset X) (hS : D.Simp S) (hS𝒯 : S ∉ 𝒯)
+    (hG : D.Good ε R ν t δ 𝒯 σ r) (S : Finset X) (hS : D.Simp S) (hS𝒯 : S ∉ 𝒯)
     (hsimp : ∀ T ∈ 𝒯, D.Simp T) (hup : ∀ T ∈ 𝒯, ¬ T ⊆ S)
     (hbig : ∀ T, D.Simp T → S ⊂ T → T ∈ 𝒯) :
-    ∃ σ' r', 0 < r' ∧ D.Good ε R ν t (insert S 𝒯) σ' r' := by
+    ∃ σ' r', 0 < r' ∧ D.Good ε R ν t δ (insert S 𝒯) σ' r' := by
   classical
   have := Fintype.ofFinite (Face (D.P1 ε R ν))
   have below : ∀ δ : ℝ, 0 < δ → ∀ᶠ s : ℝ in 𝓝[>] 0, s ≤ δ := fun δ hδ =>
@@ -339,13 +355,13 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
     exact ⟨s, h2, h1⟩
   obtain ⟨δ0, hδ0, σ0, hσ0, hσ0A, hσ0k⟩ := hdir S hS
   -- the projections of the tubes of the simplices done
-  have facts : ∀ T : Finset X, ∃ π : E → E, ∃ W : Set E, IsOpen W ∧ D.KS ε R ν t T ⊆ W ∧
+  have facts : ∀ T : Finset X, ∃ π : E → E, ∃ W : Set E, IsOpen W ∧ D.KS ε R ν t δ T ⊆ W ∧
       (T ∈ 𝒯 → ContDiffOn ℝ ∞ π W ∧ ∀ ρ : ℝ, 0 < ρ → ∀ᶠ s : ℝ in 𝓝[>] 0,
-        (∀ x ∈ cthickening s (D.KS ε R ν t T), x ∈ W ∧ π x ∈ cthickening ρ (D.KS ε R ν t T) ∧
+        (∀ x ∈ cthickening s (D.KS ε R ν t δ T), x ∈ W ∧ π x ∈ cthickening ρ (D.KS ε R ν t δ T) ∧
           D.wS T (π x) = D.aS T ∧ ‖π x - x‖ ≤ ρ ∧ ‖D.wS T x - D.aS T‖ ≤ ρ ∧
           π x + σ T (π x) (D.wS T x - D.aS T) = x) ∧
-        ∀ e ∈ cthickening s (D.KS ε R ν t T), D.wS T e = D.aS T → ∀ z : T → ℂ, ‖z‖ ≤ s →
-          e + σ T e z ∈ cthickening ρ (D.KS ε R ν t T) ∧ π (e + σ T e z) = e) := by
+        ∀ e ∈ cthickening s (D.KS ε R ν t δ T), D.wS T e = D.aS T → ∀ z : T → ℂ, ‖z‖ ≤ s →
+          e + σ T e z ∈ cthickening ρ (D.KS ε R ν t δ T) ∧ π (e + σ T e z) = e) := by
     intro T
     by_cases hT : T ∈ 𝒯
     · obtain ⟨π, W, h1, h2, h3, h4⟩ := exists_tube_facts (a := D.aS T) (hG.smooth T hT)
@@ -356,11 +372,11 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
   choose π W _ _ hπ using facts
   -- the radii
   have level : ∀ ρ : ℝ, 0 < ρ → ∃ s, 0 < s ∧ s ≤ ρ ∧ ∀ T ∈ 𝒯,
-      (∀ x ∈ cthickening s (D.KS ε R ν t T), x ∈ W T ∧ π T x ∈ cthickening ρ (D.KS ε R ν t T) ∧
+      (∀ x ∈ cthickening s (D.KS ε R ν t δ T), x ∈ W T ∧ π T x ∈ cthickening ρ (D.KS ε R ν t δ T) ∧
         D.wS T (π T x) = D.aS T ∧ ‖π T x - x‖ ≤ ρ ∧ ‖D.wS T x - D.aS T‖ ≤ ρ ∧
         π T x + σ T (π T x) (D.wS T x - D.aS T) = x) ∧
-      ∀ e ∈ cthickening s (D.KS ε R ν t T), D.wS T e = D.aS T → ∀ z : T → ℂ, ‖z‖ ≤ s →
-        e + σ T e z ∈ cthickening ρ (D.KS ε R ν t T) ∧ π T (e + σ T e z) = e := by
+      ∀ e ∈ cthickening s (D.KS ε R ν t δ T), D.wS T e = D.aS T → ∀ z : T → ℂ, ‖z‖ ≤ s →
+        e + σ T e z ∈ cthickening ρ (D.KS ε R ν t δ T) ∧ π T (e + σ T e z) = e := by
     intro ρ hρ
     refine (pick (fun s => s ≤ ρ ∧ ∀ T ∈ 𝒯, _) ((below ρ hρ).and
       ((eventually_all_finset 𝒯).2 fun T hT => (hπ T hT).2 ρ hρ))).imp fun s h => ?_
@@ -381,11 +397,11 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
   obtain ⟨s2, hs2, hs21, L2⟩ := level s1 hs1
   obtain ⟨s3, hs3, hs32, L3⟩ := level s2 hs2
   obtain ⟨s4, hs4, hs43, hint⟩ : ∃ s4, 0 < s4 ∧ s4 ≤ s3 ∧ ∀ T ∈ 𝒯, ∀ T' ∈ 𝒯,
-      cthickening s4 (D.KS ε R ν t T) ∩ cthickening s4 (D.KS ε R ν t T')
-        ⊆ thickening s3 (D.KS ε R ν t (T ∪ T')) := by
+      cthickening s4 (D.KS ε R ν t δ T) ∩ cthickening s4 (D.KS ε R ν t δ T')
+        ⊆ thickening s3 (D.KS ε R ν t δ (T ∪ T')) := by
     have h : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ T ∈ 𝒯, ∀ T' ∈ 𝒯,
-        cthickening s (D.KS ε R ν t T) ∩ cthickening s (D.KS ε R ν t T')
-          ⊆ thickening s3 (D.KS ε R ν t (T ∪ T')) := by
+        cthickening s (D.KS ε R ν t δ T) ∩ cthickening s (D.KS ε R ν t δ T')
+          ⊆ thickening s3 (D.KS ε R ν t δ (T ∪ T')) := by
       refine (eventually_all_finset 𝒯).2 fun T _ => (eventually_all_finset 𝒯).2 fun T' _ => ?_
       refine eventually_cthickening_inter (D.isCompact_KS hc T) (D.isCompact_KS hc T')
         isOpen_thickening ?_
@@ -397,11 +413,11 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
   -- the prescriptions
   set I := {T : Finset X // T ∈ 𝒯 ∧ S ⊂ T} with hI
   set τ : I → E → (S → ℂ) →L[ℝ] E := fun i x => (σ i.1 (π i.1 x)).comp (ext S i.1) with hτ
-  have hsubW : ∀ T ∈ 𝒯, thickening s4 (D.KS ε R ν t T) ⊆ W T := fun T hT x hx =>
+  have hsubW : ∀ T ∈ 𝒯, thickening s4 (D.KS ε R ν t δ T) ⊆ W T := fun T hT x hx =>
     ((L1 T hT).1 x (cthickening_mono (hs43.trans (hs32.trans hs21)) _
       (thickening_subset_cthickening _ _ hx))).1
   have agree : ∀ T ∈ 𝒯, ∀ U ∈ 𝒯, S ⊂ T → T ⊆ U → ∀ x,
-      x ∈ cthickening s4 (D.KS ε R ν t T) → x ∈ thickening s3 (D.KS ε R ν t U) →
+      x ∈ cthickening s4 (D.KS ε R ν t δ T) → x ∈ thickening s3 (D.KS ε R ν t δ U) →
       (σ T (π T x)).comp (ext S T) = (σ U (π U x)).comp (ext S U) := by
     intro T hT U hU hST hTU x _ hxU
     rcases hTU.eq_or_ssubset with h | h
@@ -414,11 +430,11 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
     set z'' := z - ext T U (res hTU z) with hz''
     have hz''le : ‖z''‖ ≤ s2 := (norm_sub_ext_res_le hTU z).trans hz
     set p := e + σ U e z'' with hp
-    have hpK : p ∈ cthickening s1 (D.KS ε R ν t U) := ((L2 U hU).2 e he heA z'' hz''le).1
-    have hsubK : D.KS ε R ν t U ⊆ D.KS ε R ν t T := fun y hy => by
+    have hpK : p ∈ cthickening s1 (D.KS ε R ν t δ U) := ((L2 U hU).2 e he heA z'' hz''le).1
+    have hsubK : D.KS ε R ν t δ U ⊆ D.KS ε R ν t δ T := fun y hy => by
       obtain ⟨⟨h1, h2⟩, h3⟩ := D.mem_KS.1 hy
       exact D.mem_KS.2 ⟨⟨h1, fun v hv => h2 v (hTU hv)⟩, h3⟩
-    have hpT : p ∈ cthickening s1 (D.KS ε R ν t T) := cthickening_subset_of_subset _ hsubK hpK
+    have hpT : p ∈ cthickening s1 (D.KS ε R ν t δ T) := cthickening_subset_of_subset _ hsubK hpK
     have hσp : σ T p = (σ U e).comp (ext T U) :=
       hG.compat T hT U hU h e (cthickening_mono (hs21.trans (hs1ρ.trans hρ0r)) _ he) heA z''
         (hz''le.trans (hs21.trans (hs1ρ.trans hρ0r)))
@@ -448,7 +464,7 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
     rw [ext_ext hST.subset hTU]
   have hloc : ∀ x, ∃ σ1 : (S → ℂ) →L[ℝ] E,
       (D.wS S).comp σ1 = ContinuousLinearMap.id ℝ (S → ℂ) ∧
-        ∀ q : Face (D.P1 ε R ν), max (D.gfun t q x) (infDist x (D.KS ε R ν t S))
+        ∀ q : Face (D.P1 ε R ν), max (D.gfun t q x) (infDist x (D.KS ε R ν t δ S))
           ≤ min δ0 (r / 2) → (D.dm q).comp σ1 = 0 := by
     intro x
     refine ⟨σ0 x, hσ0A x, fun q hq => hσ0k x ?_ q ?_⟩
@@ -457,14 +473,14 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
   set δ := min δ0 (r / 2) with hδ
   have hδpos : 0 < δ := lt_min hδ0 (by linarith)
   obtain ⟨σS, h1, h2, h3, h4⟩ := exists_smooth_rightInverse (ι := I) (D.wS S) (fun q => D.dm q)
-    (fun (q : Face (D.P1 ε R ν)) x => max (D.gfun t q x) (infDist x (D.KS ε R ν t S)))
+    (fun (q : Face (D.P1 ε R ν)) x => max (D.gfun t q x) (infDist x (D.KS ε R ν t δ S)))
     (fun q => (D.continuous_gfun q).max (continuous_infDist_pt _)) δ
-    (fun i => thickening s4 (D.KS ε R ν t i.1))
-    (fun i => cthickening (s4 / 2) (D.KS ε R ν t i.1)) (fun _ => isOpen_thickening)
+    (fun i => thickening s4 (D.KS ε R ν t δ i.1))
+    (fun i => cthickening (s4 / 2) (D.KS ε R ν t δ i.1)) (fun _ => isOpen_thickening)
     (fun _ => isClosed_cthickening)
     (fun i => cthickening_subset_thickening' hs4 (by linarith) _) τ
     (fun i => by
-      have hπs : ContDiffOn ℝ ∞ (π i.1) (thickening s4 (D.KS ε R ν t i.1)) :=
+      have hπs : ContDiffOn ℝ ∞ (π i.1) (thickening s4 (D.KS ε R ν t δ i.1)) :=
         (hπ i.1 i.2.1).1.mono (hsubW i.1 i.2.1)
       exact (((hG.smooth i.1 i.2.1).comp_contDiffOn hπs).clm_comp contDiffOn_const))
     (fun i x _ => by
@@ -474,7 +490,7 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
       refine this.trans ?_
       exact congrFun (res_ext i.2.2.subset y) v)
     (fun i x hx q hq => by
-      have hx1 : x ∈ cthickening s1 (D.KS ε R ν t i.1) :=
+      have hx1 : x ∈ cthickening s1 (D.KS ε R ν t δ i.1) :=
         cthickening_mono (hs43.trans (hs32.trans hs21)) _ (thickening_subset_cthickening _ _ hx)
       obtain ⟨-, he, -, hd, -, -⟩ := (L1 i.1 i.2.1).1 x hx1
       have hg : D.gfun t q (π i.1 x) ≤ r := by
@@ -483,8 +499,8 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
           (mul_le_mul_of_nonneg_left hd (norm_nonneg _)).trans (hρ0q q)
         have h7 : D.gfun t q x ≤ r / 2 := (le_max_left _ _).trans (hq.trans (min_le_right _ _))
         linarith
-      have hK : infDist (π i.1 x) (D.KS ε R ν t i.1) ≤ r := by
-        have h5 : infDist (π i.1 x) (D.KS ε R ν t i.1) ≤ ρ0 :=
+      have hK : infDist (π i.1 x) (D.KS ε R ν t δ i.1) ≤ r := by
+        have h5 : infDist (π i.1 x) (D.KS ε R ν t δ i.1) ≤ ρ0 :=
           ENNReal.toReal_le_of_le_ofReal hρ0.le (mem_cthickening_iff.1 he)
         exact h5.trans hρ0r
       have h8 := hG.kill i.1 i.2.1 (π i.1 x) hK q hg
@@ -494,7 +510,7 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
       have hxi := thickening_subset_cthickening _ _ hx
       have hxj := thickening_subset_cthickening _ _ hx'
       have hU := hint i.1 i.2.1 j.1 j.2.1 ⟨hxi, hxj⟩
-      have hne : (D.KS ε R ν t (i.1 ∪ j.1)).Nonempty := by
+      have hne : (D.KS ε R ν t δ (i.1 ∪ j.1)).Nonempty := by
         obtain ⟨y, hy, -⟩ := mem_thickening_iff.1 hU
         exact ⟨y, hy⟩
       obtain ⟨y, hy⟩ := hne
@@ -506,8 +522,8 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
     hloc
   -- the new family
   obtain ⟨r', hr', hr'1, hr'2, hr'3⟩ : ∃ r', 0 < r' ∧ r' ≤ δ ∧ r' ≤ r ∧ ∀ T ∈ 𝒯,
-      ∀ e ∈ cthickening r' (D.KS ε R ν t T), D.wS T e = D.aS T → ∀ z : T → ℂ, ‖z‖ ≤ r' →
-        e + σ T e z ∈ cthickening (s4 / 2) (D.KS ε R ν t T) ∧ π T (e + σ T e z) = e := by
+      ∀ e ∈ cthickening r' (D.KS ε R ν t δ T), D.wS T e = D.aS T → ∀ z : T → ℂ, ‖z‖ ≤ r' →
+        e + σ T e z ∈ cthickening (s4 / 2) (D.KS ε R ν t δ T) ∧ π T (e + σ T e z) = e := by
     obtain ⟨s5, hs5, -, L5⟩ := level (s4 / 2) (by linarith)
     refine ⟨min s5 (min δ r), lt_min hs5 (lt_min hδpos hr),
       (min_le_right _ _).trans (min_le_left _ _), (min_le_right _ _).trans (min_le_right _ _),
@@ -557,11 +573,11 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
 theorem exists_good (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly (D.P1 ε R ν)))
     (hdir : ∀ S, D.Simp S → ∃ δ > 0, ∃ σ : E → (S → ℂ) →L[ℝ] E,
       ContDiff ℝ ∞ σ ∧ (∀ x, (D.wS S).comp (σ x) = ContinuousLinearMap.id ℝ (S → ℂ)) ∧
-        ∀ x, infDist x (D.KS ε R ν t S) ≤ δ →
+        ∀ x, infDist x (D.KS ε R ν t δ S) ≤ δ →
           ∀ q : Face (D.P1 ε R ν), D.gfun t q x ≤ δ → (D.dm q).comp (σ x) = 0) :
     ∀ 𝒯 : Finset (Finset X), (∀ T ∈ 𝒯, D.Simp T) →
       (∀ S ∈ 𝒯, ∀ T, D.Simp T → S ⊆ T → T ∈ 𝒯) →
-      ∃ σ r, 0 < r ∧ D.Good ε R ν t 𝒯 σ r := by
+      ∃ σ r, 0 < r ∧ D.Good ε R ν t δ 𝒯 σ r := by
   classical
   intro 𝒯
   induction 𝒯 using Finset.strongInduction with
@@ -585,23 +601,124 @@ theorem exists_good (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly (D.P1 
     rw [Finset.insert_erase hS] at hG'
     exact ⟨σ', r', hr', hG'⟩
 
+/-- For a small offset the directions of `exists_directions` still work. -/
+theorem eventually_directions {S : Finset X} (hS : D.Simp S) (hν : 0 ≤ ν)
+    (hc : IsCompact (poly (D.P1 ε R ν))) (hpt : ∀ c, D.P1 ε R ν c (D.pt S) < 1)
+    (hint : ∀ q : Face (D.P1 ε R ν), 0 < D.gfun t q (D.pt S))
+    (hdir : ∃ r > 0, ∃ σ : E → (S → ℂ) →L[ℝ] E,
+      ContDiff ℝ ∞ σ ∧ (∀ x, (D.wS S).comp (σ x) = ContinuousLinearMap.id ℝ (S → ℂ)) ∧
+        ∀ x, infDist x (D.KS ε R ν t 0 S) ≤ r →
+          ∀ q : Face (D.P1 ε R ν), D.gfun t q x ≤ r → (D.dm q).comp (σ x) = 0) :
+    ∀ᶠ δ : ℝ in 𝓝[>] 0, ∃ r > 0, ∃ σ : E → (S → ℂ) →L[ℝ] E,
+      ContDiff ℝ ∞ σ ∧ (∀ x, (D.wS S).comp (σ x) = ContinuousLinearMap.id ℝ (S → ℂ)) ∧
+        ∀ x, infDist x (D.KS ε R ν t δ S) ≤ r →
+          ∀ q : Face (D.P1 ε R ν), D.gfun t q x ≤ r → (D.dm q).comp (σ x) = 0 := by
+  classical
+  have := Fintype.ofFinite (Face (D.P1 ε R ν))
+  obtain ⟨r, hr, σ, h1, h2, h3⟩ := hdir
+  set f : E → ℝ := fun x => ∑ q : Face (D.P1 ε R ν), max (-D.gfun t q x) 0 with hf
+  have hfc : Continuous f :=
+    continuous_finsetSum _ fun q _ => (D.continuous_gfun q).neg.max continuous_const
+  have hf0 : ∀ x, 0 ≤ f x := fun x => Finset.sum_nonneg fun _ _ => le_max_right _ _
+  have hpt0 : D.pt S ∈ D.KS ε R ν t 0 S := D.mem_KS.2
+    ⟨⟨fun c => (hpt c).le, D.w_pt S hS⟩, fun q => by rw [neg_zero]; exact (hint q).le⟩
+  have h4 : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ x ∈ poly (D.cons ε R ν S), f x ≤ s →
+      x ∈ thickening (r / 2) (D.KS ε R ν t 0 S) := by
+    refine eventually_mem_of_small (D.isCompact_cons hc S) isOpen_thickening hfc hf0
+      fun x hx h => self_subset_thickening (by linarith) _ ?_
+    refine D.mem_KS.2 ⟨D.mem_poly_cons.1 hx, fun q => ?_⟩
+    have h5 := (Finset.sum_eq_zero_iff_of_nonneg fun q _ => le_max_right _ _).1 h q
+      (Finset.mem_univ q)
+    have h6 := le_max_left (-D.gfun t q x) 0
+    rw [h5] at h6
+    linarith
+  obtain ⟨s, h4, hs : 0 < s⟩ := (h4.and self_mem_nhdsWithin).exists
+  set n : ℝ := Fintype.card (Face (D.P1 ε R ν)) + 1 with hn
+  have hn0 : 0 < n := by positivity
+  filter_upwards [(eventually_le_nhds (div_pos hs hn0)).filter_mono nhdsWithin_le_nhds,
+    self_mem_nhdsWithin] with δ hδ (hδ0 : 0 < δ)
+  refine ⟨r / 2, by linarith, σ, h1, h2, fun x hx q hq => h3 x ?_ q (hq.trans (by linarith))⟩
+  have hsub : D.KS ε R ν t δ S ⊆ thickening (r / 2) (D.KS ε R ν t 0 S) := by
+    intro y hy
+    obtain ⟨h5, h6⟩ := D.mem_KS.1 hy
+    refine h4 y (D.mem_poly_cons.2 h5) ?_
+    have h7 : f y ≤ Fintype.card (Face (D.P1 ε R ν)) * δ := by
+      rw [← nsmul_eq_mul]
+      refine Finset.sum_le_card_nsmul _ _ _ fun q _ => max_le ?_ hδ0.le
+      linarith [h6 q]
+    refine h7.trans ?_
+    have h8 : δ * n ≤ s := (le_div_iff₀ hn0).1 hδ
+    rw [hn] at h8
+    nlinarith
+  have hne : (D.KS ε R ν t δ S).Nonempty := ⟨D.pt S, D.mem_KS.2
+    ⟨⟨fun c => (hpt c).le, D.w_pt S hS⟩, fun q => by linarith [hint q]⟩⟩
+  have h9 : infDist x (D.KS ε R ν t 0 S) ≤ infDist x (D.KS ε R ν t δ S) + r / 2 := by
+    refine le_of_forall_pos_le_add fun η hη => ?_
+    obtain ⟨y, hy, hxy⟩ := (infDist_lt_iff hne).1 (lt_add_of_pos_right (infDist x _) hη)
+    obtain ⟨z, hz, hyz⟩ := mem_thickening_iff.1 (hsub hy)
+    have h10 := infDist_le_dist_of_mem (x := x) hz
+    have h11 := dist_triangle x y z
+    linarith
+  linarith
+
 /-- **The tubes of all simplices** (`lem:tubes`, properties (1) and (2), and `dg ∘ σ = 0` near the
 mirrors). -/
 theorem exists_tubes (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D.P1 ε R ν)))
     (hpt : ∀ S, D.Simp S → ∀ c, D.P1 ε R ν c (D.pt S) < 1) :
-    ∀ᶠ t : ℝ in 𝓝[>] 0, ∃ σ : ∀ S : Finset X, E → (S → ℂ) →L[ℝ] E, ∃ r > 0,
+    ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ᶠ δ : ℝ in 𝓝[>] 0,
+      ∃ σ : ∀ S : Finset X, E → (S → ℂ) →L[ℝ] E, ∃ r > 0,
       (∀ S, D.Simp S → ContDiff ℝ ∞ (σ S)) ∧
       (∀ S, D.Simp S → ∀ x, (D.wS S).comp (σ S x) = ContinuousLinearMap.id ℝ (S → ℂ)) ∧
-      (∀ S, D.Simp S → ∀ x, infDist x (D.KS ε R ν t S) ≤ r → ∀ q : Face (D.P1 ε R ν),
+      (∀ S, D.Simp S → ∀ x, infDist x (D.KS ε R ν t δ S) ≤ r → ∀ q : Face (D.P1 ε R ν),
         D.gfun t q x ≤ r → (D.dm q).comp (σ S x) = 0) ∧
-      ∀ S T, D.Simp T → S ⊂ T → ∀ e ∈ cthickening r (D.KS ε R ν t T), D.wS T e = D.aS T →
+      ∀ S T, D.Simp T → S ⊂ T → ∀ e ∈ cthickening r (D.KS ε R ν t δ T), D.wS T e = D.aS T →
         ∀ z : T → ℂ, ‖z‖ ≤ r → σ S (e + σ T e z) = (σ T e).comp (ext S T) := by
   classical
-  filter_upwards [D.exists_directions hν hc hpt] with t ht
+  have hI : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ S, D.Simp S → ∀ q : Face (D.P1 ε R ν),
+      0 < D.gfun t q (D.pt S) := by
+    refine eventually_all.2 fun S => ?_
+    by_cases hS : D.Simp S
+    swap
+    · exact Eventually.of_forall fun _ h => absurd h hS
+    have := Fintype.ofFinite (Face (D.P1 ε R ν))
+    have h : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ q : Face (D.P1 ε R ν), 0 < D.gfun t q (D.pt S) := by
+      refine eventually_all.2 fun q => ?_
+      have hne := activeOn_nonempty _ q.2
+      have hlt : meanOn (D.P1 ε R ν) q.1 (D.pt S) < 1 := by
+        have h1 := one_sub_meanOn (D.P1 ε R ν) hne (D.pt S)
+        have h2 : 0 < ((activeOn (D.P1 ε R ν) q.1).card : ℝ)⁻¹ *
+            ∑ j ∈ activeOn (D.P1 ε R ν) q.1, (1 - D.P1 ε R ν j (D.pt S)) :=
+          mul_pos (inv_pos.2 (by exact_mod_cast hne.card_pos))
+            (Finset.sum_pos (fun j _ => sub_pos.2 (hpt S hS j)) hne)
+        linarith
+      have hsm := (tendsto_pow_zero (n := D.dim q + 1) (by omega)).eventually_lt_const
+        (sub_pos.2 hlt)
+      filter_upwards [hsm] with t ht
+      unfold gfun
+      linarith
+    filter_upwards [h] with t ht _
+    exact ht
+  filter_upwards [D.exists_directions hν hc hpt, hI] with t ht hint
   set 𝒯 : Finset (Finset X) := Finset.univ.filter fun S => D.Simp S with h𝒯
   have mem : ∀ S, S ∈ 𝒯 ↔ D.Simp S := fun S => by simp [h𝒯]
-  obtain ⟨σ, r, hr, hG⟩ := D.exists_good (t := t) hε hν.le hc ht 𝒯 (fun T hT => (mem T).1 hT)
-    (fun _ _ T hT _ => (mem T).2 hT)
+  have hd : ∀ᶠ δ : ℝ in 𝓝[>] 0, ∀ S, D.Simp S → ∃ r > 0, ∃ σ : E → (S → ℂ) →L[ℝ] E,
+      ContDiff ℝ ∞ σ ∧ (∀ x, (D.wS S).comp (σ x) = ContinuousLinearMap.id ℝ (S → ℂ)) ∧
+        ∀ x, infDist x (D.KS ε R ν t δ S) ≤ r →
+          ∀ q : Face (D.P1 ε R ν), D.gfun t q x ≤ r → (D.dm q).comp (σ x) = 0 := by
+    refine eventually_all.2 fun S => ?_
+    by_cases hS : D.Simp S
+    swap
+    · exact Eventually.of_forall fun _ h => absurd h hS
+    refine (D.eventually_directions (t := t) hS hν.le hc (hpt S hS) (hint S hS) ?_).mono
+      fun _ h _ => h
+    have e : D.KS ε R ν t 0 S = poly (D.cons ε R ν S) ∩
+        {y | ∀ q : Face (D.P1 ε R ν), 0 ≤ D.gfun t q y} := by
+      rw [KS, neg_zero]
+    rw [e]
+    exact ht S hS
+  filter_upwards [hd] with δ hd
+  obtain ⟨σ, r, hr, hG⟩ := D.exists_good (t := t) (δ := δ) hε hν.le hc hd 𝒯
+    (fun T hT => (mem T).1 hT) (fun _ _ T hT _ => (mem T).2 hT)
   exact ⟨σ, r, hr, fun S hS => hG.smooth S ((mem S).2 hS), fun S hS => hG.rinv S ((mem S).2 hS),
     fun S hS => hG.kill S ((mem S).2 hS), fun S T hT h => hG.compat S
       ((mem S).2 (D.mono S T h.subset hT)) T ((mem T).2 hT) h⟩
