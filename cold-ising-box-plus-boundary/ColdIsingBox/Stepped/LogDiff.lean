@@ -81,7 +81,7 @@ theorem exists_log_mass_diff : ∃ β₀ : ℝ, ∀ β ≥ β₀,
   obtain ⟨β₁, sub⟩ := exists_log_mass_sub
   obtain ⟨β₂, support⟩ := thetas_support
   obtain ⟨β₃, bound⟩ := abs_thetas_le (c := 24) le_rfl
-  refine ⟨max β₁ (max β₂ β₃), fun β hβ Q₀ Q g H L M Rm Rm' r N₀ s σ σ' a a' ga ga' env env'
+  refine ⟨max β₁ (max β₂ β₃), fun β hβ Q₀ Q g H L M Rm Rm' r rm N₀ s σ σ' a a' ga ga' env env'
     room room' hH hQ r7 n27 big hr A B J₁ J₂ hA hB agree₁ agree₂ c1 c1' c2 c2' V hV e V' hV'
     e' ↦ ?_⟩
   have h₁ : β₁ ≤ β := (le_max_left _ _).trans hβ

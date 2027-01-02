@@ -35,7 +35,7 @@ theorem cols_of_bare (hg : Tame g) (ha : IsConfig g a) (fw : FewWalls a)
     (hV : V ∈ stepClass g Q H M (rest a) (family a)) (e : stdGroups g V = ∅) : cols g V = a := by
   obtain ⟨-, base, walls', -⟩ := mem_stepClass.1 hV
   rw [e, biUnion_empty, sdiff_empty] at walls'
-  rw [cols_eq_compose le_rfl hg V, base, walls']
+  rw [← cols_eq_compose le_rfl hg V, base, walls']
   exact compose_family (facts_of_two_le le_rfl) ha fw
 
 /-- **The costs of two classes.** -/
