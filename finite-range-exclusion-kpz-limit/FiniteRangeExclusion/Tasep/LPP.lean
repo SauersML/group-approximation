@@ -62,7 +62,9 @@ theorem lintegral_update_pi {ι : Type*} [Fintype ι] [DecidableEq ι]
     ∫⁻ x, f x ∂Measure.pi μ
       = ∫⁻ x, ∫⁻ y, f (Function.update x i y) ∂μ i ∂Measure.pi μ := by
   have h := measurePreserving_update_pi μ i
-  rw [← h.lintegral_comp hf, lintegral_prod _ (hf.comp h.measurable).aemeasurable]
+  rw [← h.lintegral_comp hf]
+  exact lintegral_prod (fun p : (ι → ℝ) × ℝ => f (Function.update p.1 i p.2))
+    (hf.comp h.measurable).aemeasurable
 
 variable {m n : ℕ}
 
@@ -154,7 +156,9 @@ theorem lintegral_cellStep (hα : 0 < α) (hβ : 0 < β) (h : α + β = 1) (c : 
       hG.comp (hv1.prodMk hu2)
     have hK' := hK.lintegral_prod_right' (ν := (expMeasure α).prod (expMeasure β))
     unfold stateLaw
-    rw [← hμ1, ← hμ2, lintegral_prod _ hG.aemeasurable, lintegral_prod _ hK'.aemeasurable]
+    rw [← hμ1, ← hμ2, lintegral_prod _ hG.aemeasurable,
+      lintegral_prod (fun s : LState m n => ∫⁻ p, G (Function.update s.1 c.1 p.1,
+        Function.update s.2 c.2 p.2) ∂(expMeasure α).prod (expMeasure β)) hK'.aemeasurable]
     have a : ∫⁻ x, ∫⁻ y, G (x, y) ∂μ2 ∂μ1
         = ∫⁻ x, ∫⁻ p, ∫⁻ y, G (Function.update x c.1 p, y) ∂μ2 ∂expMeasure α ∂μ1 :=
       lintegral_update_pi (fun _ : Fin m => expMeasure α) c.1 hG.lintegral_prod_right'
@@ -193,6 +197,7 @@ theorem lintegral_cellStep (hα : 0 < α) (hβ : 0 < β) (h : α + β = 1) (c : 
     simp only [hg, cellStep, cellMap, Function.update_self, Function.update_idem]
   simp only [e]
   have hsf : SFinite (stateLaw m n α β) := by unfold stateLaw; infer_instance
+  have hsf' : SFinite ((expMeasure α).prod (expMeasure β)) := inferInstance
   have hj : Measurable fun q : (ℝ × LState m n) × (ℝ × ℝ) => g q.1.2 (cellMap q.2 q.1.1) :=
     hgm.comp (f := fun q : (ℝ × LState m n) × (ℝ × ℝ) => (q.1.2, cellMap q.2 q.1.1))
       ((measurable_snd.comp measurable_fst).prodMk
@@ -209,6 +214,9 @@ theorem lintegral_runCells (hα : 0 < α) (hβ : 0 < β) (h : α + β = 1)
     ∫⁻ ω, ∫⁻ s, F (runCells L s ω) ∂stateLaw m n α β ∂weightLaw m n
       = ∫⁻ s, F s ∂stateLaw m n α β := by
   have h1 : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure one_pos
+  have h2 : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
+  have h3 : IsProbabilityMeasure (expMeasure β) := isProbabilityMeasure_expMeasure hβ
+  have hw : IsProbabilityMeasure (weightLaw m n) := by unfold weightLaw; infer_instance
   have hsf : SFinite (stateLaw m n α β) := by unfold stateLaw; infer_instance
   induction L using List.reverseRecOn generalizing F with
   | nil =>
@@ -251,7 +259,8 @@ end Law
 /-- The cells of the row `j` are the columns `i` with `b i ≤ j`. -/
 def regionCells (m n : ℕ) (b : ℕ → ℕ) : List (Fin m × Fin n) :=
   (List.finRange n).flatMap fun j =>
-    ((List.finRange m).filter fun i => b i ≤ (j : ℕ)).map fun i => (i, j)
+    ((List.finRange m).filter fun i : Fin m => b (i : ℕ) ≤ (j : ℕ)).map
+      fun i => (i, j)
 
 theorem nodup_regionCells (b : ℕ → ℕ) : (regionCells m n b).Nodup := by
   refine List.nodup_flatMap.2 ⟨fun j _ => ?_, ?_⟩
@@ -306,7 +315,7 @@ noncomputable def lppValue (b : ℕ → ℕ) (s : LState m n) (ω : LWeights m n
 theorem runCells_regionCells (b : ℕ → ℕ) (s : LState m n) (ω : LWeights m n) :
     runCells (regionCells m n b) s ω
       = (List.finRange n).foldl (fun s j => (List.finRange m).foldl
-          (fun s i => if b i ≤ (j : ℕ) then cellStep (i, j) s (ω (i, j)) else s) s) s := by
+          (fun s (i : Fin m) => if b (i : ℕ) ≤ (j : ℕ) then cellStep (i, j) s (ω (i, j)) else s) s) s := by
   unfold runCells regionCells
   rw [List.foldl_flatMap]
   congr 1
@@ -406,7 +415,8 @@ theorem lppValue_eq_sum {b : ℕ → ℕ} (hb : Antitone b) (hbn : ∀ i, b i �
           · by_cases hk : k = c'
             · subst hk
               simp only [cellStep, Function.update_self, ite_eq_left hself]
-              have e : max (b (c' : ℕ)) ((j : ℕ) + 1) = j + 1 := max_eq_right (by omega)
+              have e : max (b (c' : ℕ)) ((j : ℕ) + 1) = j + 1 :=
+                max_eq_right (Nat.le_succ_of_le hbc)
               rw [e, hx]
             · simp only [cellStep, Function.update_of_ne hk, hlev k hk]
               exact i1 k

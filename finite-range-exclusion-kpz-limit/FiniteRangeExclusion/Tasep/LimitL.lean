@@ -178,12 +178,13 @@ theorem abs_twoSided_le [IsProbabilityMeasure P] (hW : StandardBM P B) {t : ℝ}
   set D2 : ℝ → ℝ := (Ioi (h 0)).indicator fun w =>
     (K1 * E2 + E1 * K2) * Real.exp (-lam * w) + K1 * K2 * Real.exp (-(4 * lam) * w) with hD2
   have hD1i : Integrable D1 :=
-    ((integrableOn_exp_mul_Iic (by positivity : 0 < 2 * lam) (h 0)).const_mul
-      (E1 * E2)).integrable_indicator measurableSet_Iic
+    (integrable_indicator_iff measurableSet_Iic).2
+      ((integrableOn_exp_mul_Iic (by positivity : 0 < 2 * lam) (h 0)).const_mul (E1 * E2))
   have hD2i : Integrable D2 :=
-    (((exp_neg_integrableOn_Ioi (h 0) hlam).const_mul (K1 * E2 + E1 * K2)).add
-      ((exp_neg_integrableOn_Ioi (h 0) (by positivity : 0 < 4 * lam)).const_mul
-        (K1 * K2))).integrable_indicator measurableSet_Ioi
+    (integrable_indicator_iff measurableSet_Ioi).2
+      (Integrable.add
+        ((exp_neg_integrableOn_Ioi (h 0) hlam).const_mul (K1 * E2 + E1 * K2))
+        ((exp_neg_integrableOn_Ioi (h 0) (by positivity : 0 < 4 * lam)).const_mul (K1 * K2)))
   have hD10 : ∀ w, 0 ≤ D1 w := fun w =>
     indicator_nonneg (fun _ _ => by positivity) _
   have hD20 : ∀ w, 0 ≤ D2 w := fun w =>
@@ -259,17 +260,17 @@ theorem abs_twoSided_le [IsProbabilityMeasure P] (hW : StandardBM P B) {t : ℝ}
         simp [hVp]
       rw [e1, e2, add_sub_cancel_right, abs_mul]
       refine (mul_le_mul aA aB (abs_nonneg _) (by positivity)).trans ?_
-      have e3 : D2 w = 0 := indicator_of_notMem (notMem_Ioi.2 hw) _
-      have e4 : D1 w = E1 * E2 * Real.exp (2 * lam * w) := indicator_of_mem (mem_Iic.2 hw) _
+      have e3 : D2 w = 0 := indicator_of_notMem (Set.notMem_Ioi.2 hw) _
+      have e4 : D1 w = E1 * E2 * Real.exp (2 * lam * w) := indicator_of_mem (Set.mem_Iic.2 hw) _
       have e5 : Real.exp (2 * lam * w) = Real.exp (lam * w) * Real.exp (lam * w) := by
         rw [← Real.exp_add]
         congr 1
         ring
       rw [e3, e4, e5, add_zero, hF]
       exact le_of_eq (by ring)
-    · have e3 : D1 w = 0 := indicator_of_notMem (notMem_Iic.2 hw) _
+    · have e3 : D1 w = 0 := indicator_of_notMem (Set.notMem_Iic.2 hw) _
       have e4 : D2 w = (K1 * E2 + E1 * K2) * Real.exp (-lam * w)
-          + K1 * K2 * Real.exp (-(4 * lam) * w) := indicator_of_mem (mem_Ioi.2 hw) _
+          + K1 * K2 * Real.exp (-(4 * lam) * w) := indicator_of_mem (Set.mem_Ioi.2 hw) _
       have x1 : Real.exp (-(2 * lam * w)) * Real.exp (lam * w) = Real.exp (-lam * w) := by
         rw [← Real.exp_add]
         congr 1
@@ -428,10 +429,11 @@ theorem exists_front_majorant [IsProbabilityMeasure P] (hW : StandardBM P B) {t 
   set D : ℝ → ℝ := fun v => (Iic (0 : ℝ)).indicator (fun v => F * K0 * Real.exp (η * v)) v
     + (Ioi (0 : ℝ)).indicator (fun v => F * K * Real.exp (-η * v)) v with hD
   have hDi : Integrable D :=
-    (((integrableOn_exp_mul_Iic hη0 0).const_mul (F * K0)).integrable_indicator
-      measurableSet_Iic).add
-      (((exp_neg_integrableOn_Ioi 0 hη0).const_mul (F * K)).integrable_indicator
-        measurableSet_Ioi)
+    Integrable.add
+      ((integrable_indicator_iff measurableSet_Iic).2
+        ((integrableOn_exp_mul_Iic hη0 0).const_mul (F * K0)))
+      ((integrable_indicator_iff measurableSet_Ioi).2
+        ((exp_neg_integrableOn_Ioi 0 hη0).const_mul (F * K)))
   refine ⟨A', C, D, hDi, dec, fun u u' hu hu' R hR => ?_⟩
   filter_upwards [k0 u' hu' R hR, k u' hu' R hR] with v a0 a1
   have aS : |S t (-x - L) (u - v)| ≤ F * Real.exp (η * v) := by
@@ -445,14 +447,14 @@ theorem exists_front_majorant [IsProbabilityMeasure P] (hW : StandardBM P B) {t 
   rcases le_or_gt v 0 with hv | hv
   · have e1 : D v = F * K0 * Real.exp (η * v) := by
       simp only [hD]
-      rw [indicator_of_mem (mem_Iic.2 hv), indicator_of_notMem (notMem_Ioi.2 hv), add_zero]
+      rw [indicator_of_mem (Set.mem_Iic.2 hv), indicator_of_notMem (Set.notMem_Ioi.2 hv), add_zero]
     rw [zero_mul, neg_zero, Real.exp_zero, mul_one] at a0
     rw [e1]
     refine (mul_le_mul aS a0 (abs_nonneg _) (by positivity)).trans_eq ?_
     ring
   · have e1 : D v = F * K * Real.exp (-η * v) := by
       simp only [hD]
-      rw [indicator_of_notMem (notMem_Iic.2 hv), indicator_of_mem (mem_Ioi.2 hv), zero_add]
+      rw [indicator_of_notMem (Set.notMem_Iic.2 hv), indicator_of_mem (Set.mem_Ioi.2 hv), zero_add]
     have e2 : Real.exp (η * v) * Real.exp (-(2 * η * v)) = Real.exp (-η * v) := by
       rw [← Real.exp_add]
       congr 1
@@ -461,6 +463,7 @@ theorem exists_front_majorant [IsProbabilityMeasure P] (hW : StandardBM P B) {t 
     refine (mul_le_mul aS a1 (abs_nonneg _) (by positivity)).trans_eq ?_
     ring
 
+set_option maxHeartbeats 1600000 in
 /-- The horizon can be taken to infinity in the one sided kernel. -/
 theorem tendsto_frontMain [IsProbabilityMeasure P] (hW : StandardBM P B) {t : ℝ} (ht : 0 < t)
     (x x' u u' : ℝ) {h : ℝ → ℝ} (hh : Continuous h) {A : ℝ} (hA : ∀ y, |h y| ≤ A * (1 + |y|))
@@ -483,6 +486,7 @@ theorem tendsto_frontMain [IsProbabilityMeasure P] (hW : StandardBM P B) {t : �
   · filter_upwards [ae_tendsto_scatterBM hW (dec u' hu') hLR hT] with v hv
     exact hv.const_mul _
 
+set_option maxHeartbeats 1600000 in
 /-- The one sided kernel depends continuously on the two levels. -/
 theorem continuous_frontMain [IsProbabilityMeasure P] (hW : StandardBM P B) {t : ℝ}
     (ht : 0 < t) (x x' : ℝ) {h : ℝ → ℝ} (hh : Continuous h) {A : ℝ}
@@ -734,6 +738,7 @@ theorem tendsto_fredholm_right {m : ℕ} (E' : Fin m → ℝ → Fin m → ℝ �
   rw [fredholm_of_dominated E' a w hw0 hLd] at main
   exact main.congr e1
 
+set_option maxHeartbeats 1600000 in
 /-- **The front goes to infinity.** The Fredholm determinants of the one sided kernels converge
 to Fredholm's series of the extended kernel in `Challenge`. -/
 theorem front_fredholm_aux [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
@@ -839,15 +844,15 @@ theorem front_fredholm_aux [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
     set F : Fin m → ℝ → ℝ := fun q =>
       (Ioi (a q)).indicator fun u => Bd * Real.exp (-(2 * γ) * u) with hF
     have hFi : ∀ q, Integrable (F q) := fun q =>
-      ((exp_neg_integrableOn_Ioi (a q) (by linarith : 0 < 2 * γ)).const_mul Bd).integrable_indicator
-        measurableSet_Ioi
+      (integrable_indicator_iff measurableSet_Ioi).2
+        ((exp_neg_integrableOn_Ioi (a q) (by linarith : 0 < 2 * γ)).const_mul Bd)
     have h1 : Integrable (fun z : Fin m × ℝ => ∑ q, (if z.1 = q then (1 : ℝ) else 0) * F q z.2) μ :=
       integrable_finsetSum _ fun q _ =>
         Integrable.mul_prod (f := fun p : Fin m => if p = q then (1 : ℝ) else 0) (g := F q)
           Integrable.of_finite (hFi q)
     refine h1.congr (ae_of_all _ fun z => ?_)
     simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true, hF, hf, hg,
-      indicator_apply, mem_Ioi]
+      indicator_apply, Set.mem_Ioi]
     split_ifs
     · rw [mul_assoc, ← Real.exp_add]
       congr 2

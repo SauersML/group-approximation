@@ -301,6 +301,7 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
     intro i j v
     refine (hBtM i j v).trans (mul_le_of_le_one_right hM.le (Real.exp_le_one_iff.2 ?_))
     exact neg_nonpos.2 (mul_nonneg hκ.le (pow_nonneg (by positivity) 3))
+  clear_value Bt
   have hm2 : Tendsto (fun i => δ i ^ 2 * ((m' i + 1 : ℕ) : ℝ)) l atTop := by
     have h1 : Tendsto (fun i => (δ i)⁻¹) l atTop :=
       (tendsto_nhdsWithin_iff.2 ⟨h0, .of_forall hδ⟩ : Tendsto δ l (𝓝[>] 0)).inv_tendsto_nhdsGT_zero
@@ -384,26 +385,26 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
         rw [hq]
         push_cast [Nat.cast_sub a2]
         ring
-      have hS := hsc.tendsto_core_S hT
-      have hev : ∀ᶠ q in F, Bt q.1 q.2.1 q.2.2 = (((δ q.1 : ℝ) : ℂ)⁻¹
-          * core (v' q.1 - q.2.2 + (m' q.1 - q.2.1 : ℕ)).toNat (-((m' q.1 - q.2.1 : ℕ) : ℤ))
-            (t q.1) (1 - line T (X - σ) * δ q.1)).re := by
-        have h1 : ∀ᶠ q in F, line T (X - σ) * δ q.1 < 1 := by
-          have := hδF.const_mul (line T (X - σ))
-          rw [mul_zero] at this
-          exact this.eventually_lt_const one_pos
-        filter_upwards [h1, hG, hjm, hp0, f4] with q a1 a2 a3 a4 a5
-        have hline : 0 ≤ line T (X - σ) := by
-          rw [line, if_neg hT.ne']
-          positivity
-        have hr0 : 0 < 1 - line T (X - σ) * δ q.1 := by linarith
-        have hr2 : 1 - line T (X - σ) * δ q.1 < 2 := by
-          have := mul_nonneg hline (hδ q.1).le
-          linarith
-        simp only [hBt]
-        rw [if_pos ⟨a2, a3, a4, a5⟩, ← Bfun_eq_core hr0 hr2 _ _ _ _ _ a4, ← Complex.ofReal_inv,
-          ← Complex.ofReal_mul, Complex.ofReal_re]
-      exact hS.congr' (hev.mono fun q hq => hq.symm)
+    have hS := hsc.tendsto_core_S hT
+    have hev : ∀ᶠ q in F, Bt q.1 q.2.1 q.2.2 = (((δ q.1 : ℝ) : ℂ)⁻¹
+        * core (v' q.1 - q.2.2 + (m' q.1 - q.2.1 : ℕ)).toNat (-((m' q.1 - q.2.1 : ℕ) : ℤ))
+          (t q.1) (1 - line T (X - σ) * δ q.1)).re := by
+      have h1 : ∀ᶠ q in F, line T (X - σ) * δ q.1 < 1 := by
+        have := hδF.const_mul (line T (X - σ))
+        rw [mul_zero] at this
+        exact this.eventually_lt_const one_pos
+      filter_upwards [h1, hG, hjm, hp0, f4] with q a1 a2 a3 a4 a5
+      have hline : 0 ≤ line T (X - σ) := by
+        rw [line, if_neg hT.ne']
+        positivity
+      have hr0 : 0 < 1 - line T (X - σ) * δ q.1 := by linarith
+      have hr2 : 1 - line T (X - σ) * δ q.1 < 2 := by
+        have := mul_nonneg hline (hδ q.1).le
+        linarith
+      simp only [hBt]
+      rw [if_pos ⟨a2, a3, a4, a5⟩, ← Bfun_eq_core hr0 hr2 _ _ _ _ _ a4, ← Complex.ofReal_inv,
+        ← Complex.ofReal_mul, Complex.ofReal_re]
+    exact hS.congr' (hev.mono fun q hq => hq.symm)
   have hne : ∀ σ z : ℝ, 0 ≤ σ → h σ < z → l.NeBot → (Fl σ z).NeBot := by
     intro σ z hσ hz hl
     set J : α → ℕ := fun i => ⌊σ / δ i ^ 2⌋₊ with hJ
@@ -493,7 +494,8 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
       rcases eq_or_neBot (Fl σ z) with hbot | hne'
       · rw [hbot]; exact tendsto_bot
       have hle : |S T (X - σ) (D + z)| ≤ M :=
-        le_of_tendsto h2.abs (.of_forall fun q => hBtM' q.1 q.2.1 q.2.2)
+        le_of_tendsto (f := fun q : α × ℕ × ℤ => |Bt q.1 q.2.1 q.2.2|) h2.abs
+          (Eventually.of_forall fun q : α × ℕ × ℤ => hBtM' q.1 q.2.1 q.2.2)
       simp only [hBl]
       rwa [clip_of_abs_le hle]
     set F := Fl σ z with hF
