@@ -258,7 +258,7 @@ end Law
 
 /-- The cells of the row `j` are the columns `i` with `b i ≤ j`. -/
 def regionCells (m n : ℕ) (b : ℕ → ℕ) : List (Fin m × Fin n) :=
-  (List.finRange n).flatMap fun j =>
+  (List.finRange n).flatMap fun j : Fin n =>
     ((List.finRange m).filter fun i : Fin m => b (i : ℕ) ≤ (j : ℕ)).map
       fun i => (i, j)
 
@@ -314,7 +314,7 @@ noncomputable def lppValue (b : ℕ → ℕ) (s : LState m n) (ω : LWeights m n
 
 theorem runCells_regionCells (b : ℕ → ℕ) (s : LState m n) (ω : LWeights m n) :
     runCells (regionCells m n b) s ω
-      = (List.finRange n).foldl (fun s j => (List.finRange m).foldl
+      = (List.finRange n).foldl (fun s (j : Fin n) => (List.finRange m).foldl
           (fun s (i : Fin m) => if b (i : ℕ) ≤ (j : ℕ) then cellStep (i, j) s (ω (i, j)) else s) s) s := by
   unfold runCells regionCells
   rw [List.foldl_flatMap]

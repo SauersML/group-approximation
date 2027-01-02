@@ -151,6 +151,22 @@ down-right path; exact exponential moment `lintegral_exp_lppValue`). Next: the
 finite TASEP is this last passage model; far data then cost only a tail
 bound from `lintegral_exp_lppValue`.
 
+### T, 2 January: what is written after the route above
+
+* `LPP`, `FirstCell`, `TasepLPP`, `FarBound`, `CutOff`, `CutEst`, `Couple`,
+  `CutData`: the uniform cut-off estimate. `LimitL`, `Front`: the two sided
+  one time limit (`tendsto_front_prob`).
+* `EveryStart`: `everyStartN_one : EveryStartN Bridge.tasep 1`.
+* `Exists`: `kpzExists_of_tightAt : TightAt Bridge.tasep -> KPZExists`.
+* So the only open T input is `Donsker.TightAt (single 1 1)`. It is NOT
+  proved. Compiling of the files above is in progress on CI.
+* Idea for `TightAt`: a start with density `1/2 + k T^(-1/3)` on a window of
+  length `R T^(2/3)` has a bounded L^2 density against `fairLaw`, so by
+  Cauchy-Schwarz and stationarity (`map_state_fairLaw`, `tight_of_fair`) its
+  height at time `tT` is tight with no invariance at other densities. Then the
+  crossing lemma (`Donsker/TasepHeight.lean`) gives the modulus for fixed
+  starts, provided the exit points are placed (left open).
+
 ## Track D status (folder `Donsker/`, namespace `FiniteRangeExclusion.Donsker`)
 
 CI run 53232212501 (commit "fix equilibrium limit measurability"): no errors

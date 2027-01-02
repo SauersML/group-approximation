@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import FiniteRangeExclusion.Tasep.Match
+public import FiniteRangeExclusion.Tasep.DetLimit
 public import FiniteRangeExclusion.Fredholm.Product
 
 /-!
@@ -22,6 +23,9 @@ open MeasureTheory ProbabilityTheory Filter Set Finset
 open scoped ENNReal NNReal Topology Nat
 
 namespace FiniteRangeExclusion.Tasep
+
+-- unfolding these integrals in a unification never ends
+attribute [local irreducible] S scatterBM scatterInf hitValue hitValueInf
 
 open Airy Donsker Fredholm
 
@@ -304,7 +308,8 @@ theorem abs_twoSided_le [IsProbabilityMeasure P] (hW : StandardBM P B) {t : ℝ}
       ring
   rw [← Real.norm_eq_abs]
   refine (norm_integral_le_of_norm_le ((hD1i.add hD2i).mul_const F) hbound).trans_eq ?_
-  rw [integral_mul_const, hF, mul_assoc]
+  rw [integral_mul_const, hF]
+  simp only [Pi.add_apply, mul_assoc]
 
 /-- The one sided kernel of the data cut at distance `L`, without its heat part. -/
 noncomputable def frontMain (P : Measure Ω) (B : ℝ≥0 → Ω → ℝ) (h : ℝ → ℝ) (t x x' : ℝ)

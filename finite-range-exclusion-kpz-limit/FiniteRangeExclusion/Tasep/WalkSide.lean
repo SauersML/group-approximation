@@ -23,6 +23,8 @@ open scoped Topology NNReal ENNReal
 
 namespace FiniteRangeExclusion.Tasep
 
+attribute [local irreducible] S
+
 open Donsker Airy
 
 /-- Truncation to `[-M, M]`. -/
@@ -486,8 +488,11 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
       refine h1.trans (mul_le_mul_of_nonneg_left ?_ he.le)
       have := Real.add_one_le_exp (κ * (δ i ^ 2 * j) ^ 3)
       all_goals linarith
-    · exact (continuous_clip M).comp ((continuous_S hT).comp
-        ((continuous_const.sub continuous_fst).prodMk (continuous_const.add continuous_snd)))
+    · have hS2 : Continuous fun p : ℝ × ℝ => S T (X - p.1) (D + p.2) :=
+        (continuous_S hT).comp (f := fun p : ℝ × ℝ => (X - p.1, D + p.2))
+          ((continuous_const.sub continuous_fst).prodMk (continuous_const.add continuous_snd))
+      simp only [hBl]
+      exact (continuous_clip M).comp hS2
     intro σ z e he
     have hlim : Tendsto (fun q => Bt q.1 q.2.1 q.2.2) (Fl σ z) (𝓝 (Bl σ z)) := by
       have h2 := hcv σ z
