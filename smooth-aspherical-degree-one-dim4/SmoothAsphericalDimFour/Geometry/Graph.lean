@@ -29,7 +29,7 @@ namespace SmoothAsphericalDimFour.Geometry
 theorem exists_bound_deriv_smoothTransition :
     ∃ M > 0, ∀ x, |deriv Real.smoothTransition x| ≤ M := by
   have hc : Continuous (deriv Real.smoothTransition) :=
-    (Real.smoothTransition.contDiff (n := ∞)).continuous_deriv (by simp)
+    (Real.smoothTransition.contDiff (n := 1)).continuous_deriv le_rfl
   obtain ⟨M, hM⟩ := (isCompact_Icc (a := (-1 : ℝ)) (b := 2)).exists_bound_of_continuousOn
     hc.continuousOn
   refine ⟨|M| + 1, by positivity, fun x => ?_⟩
@@ -53,7 +53,7 @@ theorem exists_bound_deriv_smoothTransition :
 
 theorem hasDerivAt_smoothTransition (x : ℝ) :
     HasDerivAt Real.smoothTransition (deriv Real.smoothTransition x) x :=
-  (((Real.smoothTransition.contDiff (n := ∞)).differentiable (by simp)) x).hasDerivAt
+  (((Real.smoothTransition.contDiff (n := 1)).differentiable one_ne_zero) x).hasDerivAt
 
 /-- A continuous solution of `F (θ, m θ) = const` is differentiable if `∂F/∂m ≠ 0`. -/
 theorem differentiableAt_of_level {F : ℝ × ℝ → ℝ} {m : ℝ → ℝ} {θ₀ : ℝ} {L : ℝ × ℝ →L[ℝ] ℝ}
@@ -79,7 +79,7 @@ theorem differentiableAt_of_level {F : ℝ × ℝ → ℝ} {m : ℝ → ℝ} {θ
     rw [h, sub_self, zero_sub, neg_neg, Prod.mk_sub_mk, hLv]
   have h3 : (fun θ => (θ, m θ) - (θ₀, m θ₀)) =O[𝓝 θ₀] fun θ => θ - θ₀ := by
     have hbpos : 0 < |b| := abs_pos.2 hL
-    refine IsBigO.of_bound (1 + 2 * |a| / |b|) ?_
+    refine IsBigO.of_bound (2 + 2 * |a| / |b|) ?_
     filter_upwards [h2.bound (show 0 < |b| / 2 by positivity)] with θ h
     rw [Real.norm_eq_abs] at h
     set N := ‖(θ, m θ) - (θ₀, m θ₀)‖ with hN
@@ -103,7 +103,7 @@ theorem differentiableAt_of_level {F : ℝ × ℝ → ℝ} {m : ℝ → ℝ} {θ
       refine max_le ?_ ?_
       · linarith
       · linarith [abs_nonneg (θ - θ₀)]
-    have e : (1 + 2 * |a| / |b|) * |θ - θ₀| = |θ - θ₀| + 2 * (|a| / |b| * |θ - θ₀|) := by ring
+    have e : (2 + 2 * |a| / |b|) * |θ - θ₀| = 2 * |θ - θ₀| + 2 * (|a| / |b| * |θ - θ₀|) := by ring
     rw [e]
     linarith [abs_nonneg (θ - θ₀)]
   have h4 := h2.trans_isBigO h3
@@ -350,7 +350,8 @@ theorem exists_unique_graph (N : ℕ) : ∃ θ₁ κ : ℝ, 0 < θ₁ ∧ 0 < κ
       rw [(hmm θ' (abs_le.2 h')).2, (hmm θ hθ).2]
     -- the partial derivative in `m`
     have hF : HasStrictFDerivAt (gsum r δ) (fderiv ℝ (gsum r δ) (θ, m)) (θ, m) :=
-      (contDiff_gsum r δ).contDiffAt.hasStrictFDerivAt (by simp)
+      (contDiff_gsum r δ).contDiffAt.hasStrictFDerivAt
+        (((contDiff_gsum r δ).differentiable (by simp)) (θ, m)).hasFDerivAt (by simp)
     have dm : ∀ u, HasDerivAt (fun m' => Complex.normSq (wpt δ u θ m'))
         (2 * ((δ u * e θ).re + m)) m := by
       intro u
@@ -634,7 +635,7 @@ theorem exists_unique_graph (N : ℕ) : ∃ θ₁ κ : ℝ, 0 < θ₁ ∧ 0 < κ
       (contDiff_normSq_wpt δ u).continuous.comp_continuousOn (continuousOn_id.prodMk mcont)
     refine ((contDiff_chi r).continuous.comp_continuousOn hw).mul fun θ hθ => ?_
     have hslit : wpt δ u θ (mm θ) ∈ Complex.slitPlane := Or.inl (wre θ (abs_le.2 hθ) u)
-    exact (Complex.continuousAt_arg hslit).comp_continuousWithinAt (hw θ hθ)
+    exact Filter.Tendsto.comp (Complex.continuousAt_arg hslit) (hw θ hθ)
   have Hmono : StrictMonoOn Hf (Icc (-θ₁) θ₁) := by
     refine strictMonoOn_of_deriv_pos (convex_Icc _ _) Hcont fun θ hθ => ?_
     rw [interior_Icc] at hθ
@@ -725,8 +726,8 @@ theorem exists_unique_graph (N : ℕ) : ∃ θ₁ κ : ℝ, 0 < θ₁ ∧ 0 < κ
         have := Real.pi_gt_three
         by_contra hc
         rcases hσ with h' | h'
-        · rw [h', mul_one] at h6
-          rw [h', one_mul] at hc h6
+        · rw [h', mul_one, one_mul] at h6
+          rw [h', one_mul] at hc
           exact absurd h6 (not_le.2 (Real.sin_neg_of_neg_of_neg_pi_lt
             (by linarith [not_le.1 hc]) (by linarith)))
         · rw [h'] at h6 hc
