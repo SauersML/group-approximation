@@ -555,7 +555,7 @@ theorem tendsto_ring_line (hp : p.support.Nonempty) {Φ : (ℝ → Config × ℤ
       linarith
     · obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hx
       exact C0 y hy
-  set K : ℝ := T.length with hK
+  obtain ⟨K, hK⟩ : ∃ K : ℝ, K = (T.length : ℝ) := ⟨_, rfl⟩
   have union : ∀ (N : ℕ) (C : ℝ), 0 ≤ C → ∀ E : ℝ → Set (Marks ℤ),
       (∀ t ∈ T, clockLaw ℤ (E t) ≤ ENNReal.ofReal (C * Real.exp (-(N : ℝ) / 2))) →
       clockLaw ℤ {ω | ∃ t ∈ T, ω ∈ E t} ≤
