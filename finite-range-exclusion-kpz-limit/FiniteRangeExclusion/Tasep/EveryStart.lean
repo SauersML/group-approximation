@@ -1518,9 +1518,9 @@ theorem everyStartN_one : EveryStartN Bridge.tasep 1 := by
   have hEm : Measurable E :=
     Measurable.of_eval fun p => (continuous_eval_const (Z p)).measurable
   set μ : ℝ → ProbabilityMeasure (Fin (k + 1) → ℝ) := fun T =>
-    ⟨(clockLaw ℤ).map (V T), Measure.isProbabilityMeasure_map (hVm T).aemeasurable⟩ with hμ
+    ⟨(clockLaw ℤ).map (V T), (Measure.isProbabilityMeasure_map_iff (hVm T).aemeasurable).2 inferInstance⟩ with hμ
   set ν : ProbabilityMeasure (Fin (k + 1) → ℝ) :=
-    ⟨(κ (t 0) g).map E, Measure.isProbabilityMeasure_map hEm.aemeasurable⟩ with hν
+    ⟨(κ (t 0) g).map E, (Measure.isProbabilityMeasure_map_iff hEm.aemeasurable).2 inferInstance⟩ with hν
   have weak : Tendsto μ atTop (𝓝 ν) := by
     refine tendsto_of_cdf μ ν fun s => ?_
     have hm : MeasurableSet {x : Fin (k + 1) → ℝ | ∀ p, x p ≤ s p} := by
@@ -1572,7 +1572,7 @@ theorem everyStartN_one : EveryStartN Bridge.tasep 1 := by
     unfold scaledHeight rescale interp
     exact (((hc _).add (measurable_const.mul ((hc _).sub (hc _)))).sub measurable_const).const_mul _
   set μ' : ℝ → ProbabilityMeasure (Fin (k + 1) → ℝ) := fun T =>
-    ⟨(clockLaw ℤ).map (H T), Measure.isProbabilityMeasure_map (hHm T).aemeasurable⟩ with hμ'
+    ⟨(clockLaw ℤ).map (H T), (Measure.isProbabilityMeasure_map_iff (hHm T).aemeasurable).2 inferInstance⟩ with hμ'
   have weak' : Tendsto μ' atTop (𝓝 ν) := by
     refine tendsto_iff_forall_lipschitz_integral_tendsto.2 fun f ⟨C, hC⟩ ⟨K, hK⟩ => ?_
     have h1 := (tendsto_iff_forall_lipschitz_integral_tendsto.1 weak) f ⟨C, hC⟩ ⟨K, hK⟩

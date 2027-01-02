@@ -395,10 +395,10 @@ theorem hasFdd_of_tendsto {η : ℝ → Config} {a : ℝ → ℤ} {A : ℝ}
   have hVm : ∀ n, Measurable (V n) := fun n =>
     Measurable.of_eval fun p => measurable_gridHeight η a (Ts n) t (x p)
   set μ : ℕ → ProbabilityMeasure (Fin (k + 1) → ℝ) := fun n =>
-    ⟨(clockLaw ℤ).map (V n), Measure.isProbabilityMeasure_map (hVm n).aemeasurable⟩ with hμ
+    ⟨(clockLaw ℤ).map (V n), (Measure.isProbabilityMeasure_map_iff (hVm n).aemeasurable).2 inferInstance⟩ with hμ
   have Em : Measurable (evalAt x) := (continuous_evalAt x).measurable
   set νx : ProbabilityMeasure (Fin (k + 1) → ℝ) :=
-    ⟨(ν : Measure C(ℝ, ℝ)).map (evalAt x), Measure.isProbabilityMeasure_map Em.aemeasurable⟩
+    ⟨(ν : Measure C(ℝ, ℝ)).map (evalAt x), (Measure.isProbabilityMeasure_map_iff Em.aemeasurable).2 inferInstance⟩
     with hνx
   have weak : Tendsto μ 𝒰 (𝓝 νx) := by
     refine tendsto_iff_forall_lipschitz_integral_tendsto.2 fun f ⟨C, hC⟩ ⟨L, hL⟩ => ?_
@@ -558,9 +558,9 @@ theorem eq_of_below {μ ν : Measure C(ℝ, ℝ)} [IsProbabilityMeasure μ] [IsP
     have same : μ.map (evalAt x) = ν.map (evalAt x) := by
       have Em : Measurable (evalAt x) := (continuous_evalAt x).measurable
       have : IsProbabilityMeasure (μ.map (evalAt x)) :=
-        Measure.isProbabilityMeasure_map Em.aemeasurable
+        (Measure.isProbabilityMeasure_map_iff Em.aemeasurable).2 inferInstance
       have : IsProbabilityMeasure (ν.map (evalAt x)) :=
-        Measure.isProbabilityMeasure_map Em.aemeasurable
+        (Measure.isProbabilityMeasure_map_iff Em.aemeasurable).2 inferInstance
       have hm : ∀ c : Fin s.card → ℝ, MeasurableSet (univ.pi fun i => Iic (c i)) := fun c =>
         MeasurableSet.univ_pi fun _ => measurableSet_Iic
       have key : ∀ c : Fin s.card → ℝ,
@@ -679,7 +679,7 @@ theorem exists_limitLaw (htight : TightAt Bridge.tasep) {h : ℝ → ℝ} (hh : 
   have hTsl : Tendsto Ts atTop atTop := tendsto_natCast_atTop_atTop
   set ρ : ℕ → ProbabilityMeasure C(ℝ, ℝ) := fun n =>
     ⟨(clockLaw ℤ).map (profileAt η a t (Ts n)),
-      Measure.isProbabilityMeasure_map (measurable_profileAt η a t (Ts n)).aemeasurable⟩ with hρ
+      (Measure.isProbabilityMeasure_map_iff (measurable_profileAt η a t (Ts n)).aemeasurable).2 inferInstance⟩ with hρ
   have tight : IsTightMeasureSet
       {((μ : ProbabilityMeasure C(ℝ, ℝ)) : Measure C(ℝ, ℝ)) | μ ∈ Set.range ρ} := by
     refine isTightMeasureSet_iff_exists_isCompact_measure_compl_le.2 fun ε hε => ?_
@@ -725,7 +725,7 @@ theorem tendsto_profiles (htight : TightAt Bridge.tasep) {η : ℝ → Config} {
   have hclock : IsProbabilityMeasure (clockLaw ℤ) := by unfold clockLaw; infer_instance
   set ρ : ℕ → ProbabilityMeasure C(ℝ, ℝ) := fun n =>
     ⟨(clockLaw ℤ).map (profileAt η a t (Ts n)),
-      Measure.isProbabilityMeasure_map (measurable_profileAt η a t (Ts n)).aemeasurable⟩ with hρ
+      (Measure.isProbabilityMeasure_map_iff (measurable_profileAt η a t (Ts n)).aemeasurable).2 inferInstance⟩ with hρ
   have e : ∀ n, ∫ ω, f (profileAt η a t (Ts n) ω) ∂(clockLaw ℤ)
       = ∫ g, f g ∂(ρ n : Measure C(ℝ, ℝ)) := by
     intro n
