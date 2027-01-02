@@ -660,7 +660,7 @@ theorem convLaw_cornerW {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsPro
     have d := donsker_brownian (c := 2) isStep_fair two_pos tendsto_scale hB
     have e : √(2 * 1) = √2 := by rw [mul_one]
     rw [e] at d
-    have h := d (F.compContinuous ⟨fun g => g + c, continuous_add_const c⟩)
+    have h := d (F.compContinuous ⟨fun g => g + c, continuous_id.add continuous_const⟩)
     refine h.congr fun T => ?_
     have m : AEStronglyMeasurable (fun η => F (wdiv (scaledWalk ξ 2 (scale T) η) + c))
         fairLaw := F.continuous.comp_aestronglyMeasurable
