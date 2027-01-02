@@ -746,7 +746,7 @@ theorem tendsto_fredholm_right {m : ℕ} (E' : Fin m → ℝ → Fin m → ℝ �
   rw [fredholm_of_dominated E' a w hw0 hLd] at main
   exact main.congr e1
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 6000000 in
 /-- **The front goes to infinity.** The Fredholm determinants of the one sided kernels converge
 to Fredholm's series of the extended kernel in `Challenge`. -/
 theorem front_fredholm_aux [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}

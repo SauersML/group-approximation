@@ -69,7 +69,7 @@ theorem interp_near {h : ℤ → ℝ} (hs : ∀ n : ℤ, |h (n + 1) - h n| ≤ 1
   rw [e, abs_mul, abs_of_nonneg (by linarith : 0 ≤ z - ⌊z⌋)]
   exact mul_le_one₀ (by linarith) (abs_nonneg _) (hs _)
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 6000000 in
 /-- **TASEP is tight at one time.** -/
 theorem tightAt_tasep : TightAt Bridge.tasep := by
   intro η a ha A hA h₀ _ t ht

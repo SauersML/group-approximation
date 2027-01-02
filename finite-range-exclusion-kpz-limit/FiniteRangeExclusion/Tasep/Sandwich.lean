@@ -286,7 +286,7 @@ theorem weight_lower_tail {w z : ℝ} (hz : 0 < z) (hzw : z < w) (hw : w < 1)
 
 /-! ## The boundary increments along the path -/
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 6000000 in
 /-- The sum of the first `k` of `n` exponentials of rate `r` deviates by `x` from `k / r` for
 some `k ≤ n` only rarely. -/
 theorem walk_dev {r θ x : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ) (hθr : θ ≤ r / 2) (k : ℕ) :

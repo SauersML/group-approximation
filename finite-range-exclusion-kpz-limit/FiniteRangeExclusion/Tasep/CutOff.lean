@@ -309,7 +309,7 @@ theorem measurable_lppValue {m n : ℕ} (b : ℕ → ℕ) (i j : ℕ) :
         simp only [lpp_boundary _ _ _ _ _ _ hle]
         exact (hA _).add (hB _)
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 6000000 in
 /-- **One block of far paths**. The block consists of the vertices of the path strictly inside
 the corner `(i₁, j₁)` with row at most `jh`. -/
 theorem measure_block_le {m n : ℕ} {b : ℕ → ℕ} (hb : Antitone b) {i₁ j₁ jh : ℕ}

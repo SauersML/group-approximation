@@ -461,7 +461,7 @@ theorem abs_scaledHeight_sub_gridHeight {T : ℝ} (hT : 0 < T) (t X : ℝ) (ω :
 
 end
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 6000000 in
 /-- **The distribution function of the heights at one time.** -/
 theorem tendsto_cdf_heights {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ} (hW : IsBrownianReal W P)

@@ -66,7 +66,7 @@ theorem F_eq_core {r : ℝ} (hr : 0 < r) (t : ℝ) (k : ℕ) (x : ℤ) :
   rw [e1, e2, e3]
   field_simp
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 6000000 in
 /-- `Sbar` over a circle around `0`. -/
 theorem Sbar_eq_zero_circle {r : ℝ} (h0 : 0 < r) (h1 : r < 1) (t : ℝ) (k : ℕ) (w v' : ℤ)
  :

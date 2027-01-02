@@ -259,7 +259,7 @@ theorem measurable_cut {α : Type*} [MeasurableSpace α] {s : Set α} {K : α �
   classical
   exact Measurable.ite ((measurable_fst hs).inter (measurable_snd hs)) hK measurable_const
 
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 6000000 in
 /-- **The limit of the determinant for finitely many particles.** -/
 theorem tendsto_det_Kent {α : Type*} {l : Filter α} [l.IsCountablyGenerated] {k : ℕ}
     {T C : ℝ} (hT : 0 < T) (hC : 0 ≤ C) {δ t : α → ℝ} {c : α → ℤ} {n : α → ℕ}

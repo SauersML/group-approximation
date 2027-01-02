@@ -299,7 +299,7 @@ theorem far_exponent {T e s y V w₀ : ℝ} {m n : ℕ} (hT : 16 ≤ T) (he : 1 
   rw [add_mul] at csum
   linarith
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 6000000 in
 /-- **Lower tail at the scale `T`**, at the base rate `w₀`. -/
 theorem weight_lower_tail_scaled {b : ℕ → ℕ} (hb : Antitone b) (hbn : ∀ i, b i ≤ n)
     {T e s x θ C w₀ : ℝ} {P Q₁ Q₂ : ℕ} (hT : 16 ≤ T) (hs : 0 ≤ s) (he : 1 / T ≤ e)

@@ -813,7 +813,7 @@ theorem startW_cfg (a' b' : ℝ) {T : ℝ} (hT : 0 < T) (U : ℤ → ℝ) :
 
 /-! ## The process from the corner start -/
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 6000000 in
 /-- **TASEP from corner starts.** The points are `(t (τ i), X i)`, where `τ i = 0` stands for the
 time `0`. -/
 theorem tasep_cornerStarts (a' b' : ℝ)

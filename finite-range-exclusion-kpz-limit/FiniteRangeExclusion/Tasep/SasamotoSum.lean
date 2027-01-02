@@ -287,7 +287,7 @@ theorem interlace_eq (a : ℕ → ℕ) (n t : ℕ) (w u : Fin n → ℕ) :
     all_goals simp
 
 open scoped Classical in
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 6000000 in
 /-- **Sasamoto's identity.** -/
 theorem tsum_W_det : ∀ (n : ℕ) (a : ℕ → ℕ) (f : Fin n → ℕ → ℝ), (∀ l, Rapid (f l)) →
     ∑' x, W a n x * (tailMatrix n f x).det

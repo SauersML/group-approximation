@@ -43,7 +43,7 @@ theorem continuous_clip (M : ℝ) : Continuous (clip M) :=
 
 variable {α : Type*} {l : Filter α}
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 6000000 in
 /-- **The walk side.** A bound for all starting points, and the limit from almost every one. -/
 theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α → ℕ} {v' c : α → ℤ}
     {y : α → ℕ → ℤ} {h : ℝ → ℝ} {T X D C : ℝ} (hT : 0 < T) (hC : 0 ≤ C)

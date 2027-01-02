@@ -411,7 +411,7 @@ theorem gen_tasepRings {N : ℕ} (g : (Fin N → ℤ) → ℝ) (x : Fin N → �
   have e : ∀ i, (tasepRings N).rate i = 1 := fun _ => rfl
   simp only [e, one_mul, sum_sub_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 6000000 in
 /-- **TASEP is last passage percolation**. -/
 theorem semi_tasep_eq_lppTail {y : Fin (n + 1) → ℤ} (hy : StrictAnti y) (m : ℕ) {t : ℝ}
     (ht : 0 ≤ t) :

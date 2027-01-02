@@ -227,7 +227,7 @@ theorem block_estimate {m n : ℕ} {e : Fin n → ℕ} (he : Antitone e) {jh j�
 /-- The constant of the cut-off. -/
 noncomputable def cutConst : ℝ := 2 * (Real.exp 100 + 2)
 
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 6000000 in
 /-- **Cut-off**, when no row is done from the start. The rows are counted from the front, so
 `n - 1 - j` is the number of rows between `j` and the observed particle. -/
 theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
