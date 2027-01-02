@@ -55,24 +55,24 @@ CI: the step "Show the errors of all files at once" lists the errors of every fi
   `(a, z a) ∈ W`, off all mirrors (`gfun > β/2`), cone condition `4 |im w| < -re w`, and the vertices with
   `τ ≠ 0` over a point of `L_#` are in its simplex.  So `lambda : O -> W` is done.
 
-CI: library run green at 851e6da36d (run 53250910095), no `sorry`.
-
-Added after that (check CI):
 * `Smooth/Local.lean`: slice charts of sets that are locally regular zero sets; tangent vectors of the slice.
 * `Geometry/Manifold.lean`: `exists_manifold`: the smooth 4-manifold `W⁺ ⊇ W₀ = {g ≥ 0, Στ = 1, h = 0}`,
   `W₀` compact, the `g` of the faces a regular family on `W⁺` (`Smooth/Reflected.lean` applies).
 * `Geometry/Embed.lean`: `exists_embedding`: `lambda` is a smooth open embedding of `O` into `W⁺`.
-* `Geometry/Setup.lean`: `exists_setup`: all constants at once for the complex `L`, given the cocycle `n`.
+* `Geometry/Setup.lean`: `exists_setup`: all constants at once for the complex `L`.
+* `Geometry/Cocycle.lean`: the cocycle `n` on `L` (`nL`, zero on `L₁`), by `decide +kernel` in blocks of
+  10 squares.  One block for all of `L` ran the CI machine out of memory; keep the `seal` of the lists.
+* `Geometry/Phi.lean`: `phi : Θ -> XX D.graph univ`, the map to the space of tori (no Salvetti complex).
+* `Geometry/Incl.lean`, `Geometry/InclL.lean`: `lem:incl` (`exists_incl`): `J` is the formula `bary`, and
+  `phi ∘ lambda ∘ J` is homotopic to the inclusion of `L₁` into the space of tori of `L`.
 
-* `Geometry/Cocycle.lean`: the cocycle `n` on `L` (`nL`, zero on `L₁`), checked by `decide +kernel`.
-* `Geometry/Phi.lean`: the map `phi : Θ -> XX D.graph univ` to the space of tori (no Salvetti complex).
-  `exists_setup` gives `r ≤ ε`, which `phi` needs.
+CI: library run green at c273b7deaf (run 53270553709), no `sorry`.
 
 Next (route for `lem:Theta` + `lem:Y`): `lem:Y` is `Voltage.torus_main` (already in Lean) for the graph of
-`L`, once `L` has a `Voltage` with full and faithful transport and an aspherical clique complex.  For
-`lem:Theta` show that the pullback of the covering of `XX` along `phi` is simply connected and acyclic
-(paper: `lem:compl` in each plane, then the union over the vertices).  Then `lem:incl` is a straight-line
-homotopy in the depths, as all circles are idle on `lambda(L_#)` (`phiFun_of_neg`).
+`L`, once `L` has a `Voltage` with full and faithful transport and an aspherical clique complex.  That is
+not yet proved for the triangulated squares.  For `lem:Theta` show that the pullback of the covering of
+`XX` along `phi` is simply connected and acyclic (paper: `lem:compl` in each plane, then the union over
+the vertices).
 Still open after that: `lem:torus`, `lem:U`, `lem:V`, the exchange, Davis, the degree argument.
 
 ## Open: `OpenDim4` (a `Witness 4`)
