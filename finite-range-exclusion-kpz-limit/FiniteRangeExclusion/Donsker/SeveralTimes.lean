@@ -178,10 +178,15 @@ theorem everyStartN_zero (p : ℤ →₀ ℝ≥0) : EveryStartN p 0 := by
   rw [l, r]
   exact tendsto_const_nhds
 
+theorem measurable_full_at (p : ℤ →₀ ℝ≥0) (v : ℝ) (η : Config) :
+    Measurable fun ω => full p v ω η :=
+  measurable_state_comp (exclusion p) (measurable_rate_exclusion p) v
+    (f := fun _ : Marks ℤ => η) (g := fun ω => ω) measurable_const measurable_id
+
 theorem measurable_restart (p : ℤ →₀ ℝ≥0) (T t : ℝ) (η : Config) (a : ℤ) :
     Measurable fun ω => restart p T t ω η a := by
   have m : Measurable fun ω => full p (t * T / drift p) ω η :=
-    (measurable_full _).comp (measurable_const.prodMk measurable_id)
+    measurable_full_at p (t * T / drift p) η
   exact m.fst.prodMk
     ((measurable_of_countable fun f : ℤ => a + 2 * f - 2 * ⌊t * T / 4⌋).comp m.snd)
 
@@ -325,7 +330,7 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : EveryStartN p 1) (Ht : TightAt 
     simp only [hτ', dif_neg h, Fin.succ_pred]
   set S : ℝ → Marks ℤ → Config × ℤ := fun T ω => restart p T (t 0) ω (η T) (a T) with hS
   have mfull : ∀ (v : ℝ) (η : Config), Measurable fun ω => full p v ω η := fun v η =>
-    (measurable_full v).comp (measurable_const.prodMk measurable_id)
+    measurable_full_at p v η
   have mS : ∀ T, Measurable (S T) := by
     intro T
     exact (mfull _ _).fst.prodMk
