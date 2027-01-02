@@ -1,6 +1,8 @@
-import SmoothAsphericalDimFour.Geometry.LAsph
-import SmoothAsphericalDimFour.Geometry.LPoints
-import SmoothAsphericalDimFour.Geometry.Lsharp
+module
+
+public import SmoothAsphericalDimFour.Geometry.LAsph
+public import SmoothAsphericalDimFour.Geometry.LPoints
+public import SmoothAsphericalDimFour.Geometry.Lsharp
 
 /-!
 # The history is a history of the graph of `L`
@@ -9,6 +11,8 @@ The vertices of the history are the vertices of the triangulated complex `L`, an
 joined at time `0` exactly if they lie in a common triangle.  So the graph of the complex of `L` has
 a universal voltage with values in an iterated HNN extension of `ℤ`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

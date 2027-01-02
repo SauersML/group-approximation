@@ -1,4 +1,6 @@
-import SmoothAsphericalDimFour.Aspherical.TimedCut
+module
+
+public import SmoothAsphericalDimFour.Aspherical.TimedCut
 
 /-!
 # The history of the complex `L`
@@ -7,6 +9,8 @@ Generated data: the neighbours of the 1360 vertices with the times at which the 
 their words, the times of the vertices, and the 3467 steps.  Nothing here is trusted: `LAsph.lean`
 checks every condition by evaluation.
 -/
+
+@[expose] public section
 
 namespace SmoothAsphericalDimFour.Aspherical.LData
 

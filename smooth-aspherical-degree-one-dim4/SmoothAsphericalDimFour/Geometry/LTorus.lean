@@ -1,5 +1,7 @@
-import SmoothAsphericalDimFour.Geometry.LIso
-import SmoothAsphericalDimFour.Aspherical.TorusInduction
+module
+
+public import SmoothAsphericalDimFour.Geometry.LIso
+public import SmoothAsphericalDimFour.Aspherical.TorusInduction
 
 /-!
 # The space of tori of `L` is aspherical (`lem:Y`)
@@ -8,6 +10,8 @@ The graph of `L` has a universal voltage (`LIso.lean`), so the space of tori ove
 its fundamental group is the semidirect product of the right angled Artin group of the universal cover
 of `L` with the group of `L`.
 -/
+
+@[expose] public section
 
 namespace SmoothAsphericalDimFour.Aspherical.LData
 

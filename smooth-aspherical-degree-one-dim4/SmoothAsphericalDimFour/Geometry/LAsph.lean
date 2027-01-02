@@ -1,5 +1,7 @@
-import SmoothAsphericalDimFour.Geometry.LData
-import SmoothAsphericalDimFour.Aspherical.Congr
+module
+
+public import SmoothAsphericalDimFour.Geometry.LData
+public import SmoothAsphericalDimFour.Aspherical.Congr
 
 /-!
 # The complex `L` is aspherical
@@ -9,6 +11,8 @@ cliques is aspherical: the history goes down to a circle by three cuts along cir
 dominated vertices and edges.  The fundamental group is an iterated HNN extension of `ℤ`,
 `⟨z, b, x, s | b z b⁻¹ = z², x z⁻¹ x⁻¹ = b, s (z x) s⁻¹ = z⟩`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

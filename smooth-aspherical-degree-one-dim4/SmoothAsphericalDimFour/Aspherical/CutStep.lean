@@ -1,6 +1,8 @@
-import SmoothAsphericalDimFour.Aspherical.Interface
-import SmoothAsphericalDimFour.Aspherical.LineGraph
-import SmoothAsphericalDimFour.Aspherical.TowerAspherical
+module
+
+public import SmoothAsphericalDimFour.Aspherical.Interface
+public import SmoothAsphericalDimFour.Aspherical.LineGraph
+public import SmoothAsphericalDimFour.Aspherical.TowerAspherical
 
 /-!
 # One cut with a circle as its wall
@@ -10,6 +12,8 @@ cut is aspherical with the fundamental group `Γ`, and the two closed walks alon
 wall have the elements `A` and `B` of infinite order.  Then the complex before the cut is aspherical,
 and its fundamental group is `⟨Γ, t | t B t⁻¹ = A⟩`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

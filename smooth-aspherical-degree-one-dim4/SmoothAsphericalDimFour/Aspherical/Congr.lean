@@ -1,8 +1,12 @@
-import SmoothAsphericalDimFour.Aspherical.Interface
+module
+
+public import SmoothAsphericalDimFour.Aspherical.Interface
 
 /-!
 # Only the elements on the edges matter
 -/
+
+@[expose] public section
 
 namespace SmoothAsphericalDimFour.Aspherical
 

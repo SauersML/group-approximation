@@ -1,4 +1,6 @@
-import SmoothAsphericalDimFour.Geometry.LData
+module
+
+public import SmoothAsphericalDimFour.Geometry.LData
 
 /-!
 # The points of the vertices of the history of `L`
@@ -6,6 +8,8 @@ import SmoothAsphericalDimFour.Geometry.LData
 Generated data: the point of every vertex, the search tree of the inverse map, and for every edge a
 triangle which contains it.  `LIso.lean` checks all of it by evaluation.
 -/
+
+@[expose] public section
 
 namespace SmoothAsphericalDimFour.Aspherical.LData
 

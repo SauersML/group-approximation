@@ -1,4 +1,6 @@
-import SmoothAsphericalDimFour.Aspherical.Timed
+module
+
+public import SmoothAsphericalDimFour.Aspherical.Timed
 
 /-!
 # Runs and cuts of a checkable history
@@ -6,6 +8,8 @@ import SmoothAsphericalDimFour.Aspherical.Timed
 `U` says that the words of the edges at a time give a universal complex.  It goes back along runs of
 collapsing steps, and along a cut whose wall is a circle, where the group becomes an HNN extension.
 -/
+
+@[expose] public section
 
 namespace SmoothAsphericalDimFour.Aspherical.Timed
 

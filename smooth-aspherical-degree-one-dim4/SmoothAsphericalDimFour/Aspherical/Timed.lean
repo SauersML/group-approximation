@@ -1,5 +1,7 @@
-import SmoothAsphericalDimFour.Geometry.Collapse
-import SmoothAsphericalDimFour.Aspherical.CutStep
+module
+
+public import SmoothAsphericalDimFour.Geometry.Collapse
+public import SmoothAsphericalDimFour.Aspherical.CutStep
 
 /-!
 # A checkable history of a complex of cliques
@@ -10,6 +12,8 @@ edges whose wall is a circle.  Every edge also carries a word in a free group, s
 the edges of every triangle multiply to `1` or to a relator.  All the conditions are Boolean and are
 checked by evaluation.
 -/
+
+@[expose] public section
 
 namespace SmoothAsphericalDimFour.Aspherical.Timed
 
