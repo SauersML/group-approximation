@@ -220,7 +220,6 @@ theorem ringAverage_semi [NeZero (2 * m)] (hc : IsLoop c p m) (hr : range p < m)
         unfold occupation
         rw [decide_eq_false_iff_not, ← h.2.not_up, not_not]
         simp only [ups, Finset.mem_filter, Finset.mem_univ, true_and]
-        rfl
       constructor
       · rintro rfl
         ext i
@@ -236,7 +235,7 @@ theorem ringAverage_semi [NeZero (2 * m)] (hc : IsLoop c p m) (hr : range p < m)
     have card : (fin.toFinset.filter fun h => occupation h = τ).card =
         Nat.card {h : RingHeight (2 * m) // h.1 0 = 0 ∧ ups h ∩ univ = U} := by
       refine (Nat.subtype_card _ fun h => ?_).symm
-      rw [Finset.mem_filter, fin.mem_toFinset, mem_setOf_eq, ups_eq, inter_univ]
+      rw [Finset.mem_filter, fin.mem_toFinset, mem_setOf_eq, ups_eq, Finset.inter_univ]
     rw [card]
     by_cases hb : U.card = m
     · rw [hw]
@@ -249,7 +248,7 @@ theorem ringAverage_semi [NeZero (2 * m)] (hc : IsLoop c p m) (hr : range p < m)
       have : IsEmpty {h : RingHeight (2 * m) // h.1 0 = 0 ∧ ups h ∩ univ = U} := by
         refine ⟨fun h => hb ?_⟩
         have e := h.2.2
-        rw [inter_univ] at e
+        rw [Finset.inter_univ] at e
         have := card_ups h.1
         rw [e] at this
         omega
@@ -326,7 +325,7 @@ theorem ringAverage_semi [NeZero (2 * m)] (hc : IsLoop c p m) (hr : range p < m)
     simp only [← mul_sum, sum_sub_distrib]
     have shift : ∑ x : ZMod (2 * m), (if τ (x + ((v : ℤ) : ZMod (2 * m))) = true then (1 : ℝ) else 0)
         = ∑ x : ZMod (2 * m), (if τ x = true then 1 else 0) :=
-      (Equiv.addRight ((v : ℤ) : ZMod (2 * m))).sum_comp
+      Equiv.sum_comp (Equiv.addRight ((v : ℤ) : ZMod (2 * m)))
         (fun x => if τ x = true then (1 : ℝ) else 0)
     rw [shift, sub_self, mul_zero, mul_zero]
   unfold ringAverage
@@ -496,6 +495,6 @@ theorem map_state_fairLaw (hp : p.support.Nonempty) {t : ℝ} (ht : 0 ≤ t) :
   have v := measure_biUnion_finset (μ := (Measure.prod (Measure.infinitePi fun _ : ℤ => siteLaw 0)
     (clockLaw ℤ)).map (fun x => (state (exclusion p) x.2 t x.1).1)) disj meas
   rw [← split] at v
-  rw [v, sum_congr rfl fun a _ => eq a, ← u, Measure.infinitePi_pi _ fun y _ => hs y]
+  rw [v, sum_congr rfl fun a _ => eq a, ← u, Measure.infinitePi_pi _ fun y hy => hs y hy]
 
 end FiniteRangeExclusion.Bridge
