@@ -235,6 +235,11 @@ Route: `Sandwich, FarExit, Scale, Window, Upper` (upper bound for the height
 from data near a line), `Invariance, Walks, Current` (stationary current),
 `Good, Exit, Tight` (comparison with stationary runs).
 Track F: the TASEP inputs for the compared theorems are the three names above.
+Also (F, for `NOASEP.md` and the corner theorem): `Tasep.tasep_cornerStarts`
+(`Tasep/Corner.lean`, CI pending): TASEP from `cornerLaw (a' T^(-1/3))
+(b' T^(-1/3))`, all `a' b'`, times including `0`, in exactly the shape of
+`GeneralCornerStatement` with `exclusion Bridge.tasep` in place of
+`generalRule m V`. T takes no other files of F.
 
 ## Track F: rules L+V (`Growth/General/`, `FiniteRangeExclusion/General/`)
 
