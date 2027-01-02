@@ -145,7 +145,7 @@ theorem integral_geoChar (j d : ℕ) (hd : 1 ≤ d) :
         field_simp
       have key : ∀ a b E : ℂ, a ^ (j + 1) * E * (1 / b ^ (j + 1))
           = a ^ (j + 1) / b ^ (j + 1) * E := fun a b E => by ring
-      rw [this, div_pow]
+      rw [this, div_pow z (1 - z)]
       exact key _ _ _
     rw [e1] at h
     refine h.congr_fun fun n => ?_

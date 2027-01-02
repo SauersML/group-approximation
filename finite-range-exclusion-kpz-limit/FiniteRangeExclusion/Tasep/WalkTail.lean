@@ -96,15 +96,9 @@ theorem exp_div_le_exp_sq {a : ℝ} (h0 : 0 ≤ a) (h1 : a ≤ 1) :
   set x : ℝ := a - a ^ 2 / 2 with hx
   have hx0 : 0 ≤ x := by rw [hx]; nlinarith
   have hlog : a - a ^ 2 ≤ Real.log (1 + x) := by
-    have h := Real.one_sub_inv_le_log_of_pos (show 0 < 1 + x by linarith)
-    refine le_trans ?_ h
-    have e : 1 - (1 + x)⁻¹ = x / (1 + x) := by
-      have : (1 + x) ≠ 0 := by positivity
-      field_simp
-      ring
-    rw [e, le_div_iff₀ (by linarith)]
-    rw [hx]
-    nlinarith [pow_nonneg h0 3, pow_nonneg h0 4, mul_nonneg (pow_nonneg h0 3) (sub_nonneg.2 h1)]
+    refine le_trans ?_ (Real.le_log_one_add_of_nonneg hx0)
+    rw [le_div_iff₀ (by linarith), hx]
+    nlinarith [pow_nonneg h0 3, mul_nonneg (pow_nonneg h0 3) (sub_nonneg.2 h1)]
   have h2 : 1 + x ≤ 2 - Real.exp (-a) := by rw [hx]; linarith
   have h3 : Real.exp (a - a ^ 2) ≤ 2 - Real.exp (-a) := by
     refine le_trans ?_ h2
@@ -135,7 +129,8 @@ theorem hasSum_half_pow_exp {a : ℝ} (h0 : 0 ≤ a) :
     rw [← Real.exp_nat_mul, ← Real.exp_add]
     congr 1
     ring
-  rw [this, pow_succ, div_pow, one_div_pow]
+  rw [this, pow_succ]
+  simp only [div_pow, one_pow]
   ring
 
 /-- **Exponential bound for the walk.** -/

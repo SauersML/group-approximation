@@ -24,7 +24,7 @@ open Finset MeasureTheory ProbabilityTheory
 namespace FiniteRangeExclusion.Tasep
 
 /-- The parameter one half. -/
-def halfI : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
+noncomputable def halfI : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
 
 /-- The law of one step beyond `1`. -/
 noncomputable def geo : Measure ℕ := geometricMeasure halfI
@@ -91,7 +91,7 @@ theorem map_consStep : (geo.prod steps).map consStep = steps := by
   rw [h1, hA]
   split_ifs with h0
   · exact mul_prod_erase s (fun n => geo (t n)) h0
-  · rw [measure_univ, one_mul, erase_of_notMem h0]
+  · rw [measure_univ, one_mul, erase_eq_of_notMem h0]
 
 variable (y : ℕ → ℤ) (B : ℕ → ℤ → ℝ)
 
@@ -107,7 +107,8 @@ theorem measurable_stopVal : ∀ (n j : ℕ) (w : ℤ), Measurable (stopVal y B 
   | zero => exact fun _ _ => measurable_const
   | succ n ih =>
     intro j w
-    unfold stopVal
+    change Measurable fun ω => if y j < w then B j w
+      else stopVal y B n (j + 1) (w - 1 - ω 0) (fun i => ω (i + 1))
     split_ifs
     · exact measurable_const
     have h : Measurable fun q : ℕ × (ℕ → ℕ) => stopVal y B n (j + 1) (w - 1 - q.1) q.2 :=
@@ -165,7 +166,7 @@ theorem walkSum_eq_integral : ∀ (n j : ℕ) (w : ℤ),
       rw [integral_map measurable_consStep.aemeasurable
         (measurable_stopVal y B _ _ _).aestronglyMeasurable]
       exact integral_congr_ae (.of_forall hcomp)
-    rw [e, integral_prod _ hint2, integral_countable' hint2.integral_prod_left, walkSum, if_neg h]
+    rw [e, integral_prod _ hint2, integral_countable hint2.integral_prod_left, walkSum, if_neg h]
     refine tsum_congr fun s => ?_
     rw [geo_real_singleton, smul_eq_mul, ih]
 
@@ -193,13 +194,13 @@ theorem stopVal_eq_of_first : ∀ (n j : ℕ) (w : ℤ) (ω : ℕ → ℕ) (i : 
     cases i with
     | zero =>
       rw [pos_zero, Nat.add_zero] at hlt ⊢
-      simp only [stopVal, if_pos hlt]
+      simp only [stopVal, if_pos hlt, Nat.add_zero]
     | succ i =>
       have h0 := hall 0 (Nat.succ_pos i)
       rw [pos_zero, Nat.add_zero] at h0
       have e : ∀ k, j + (k + 1) = j + 1 + k := fun k => by omega
       simp only [stopVal, if_neg (not_lt.2 h0)]
-      rw [pos_succ, e]
+      rw [pos_succ, e i]
       refine ih (j + 1) _ _ i (by omega) ?_ fun k hk => ?_
       · rwa [← pos_succ, ← e]
       · rw [← pos_succ, ← e]
