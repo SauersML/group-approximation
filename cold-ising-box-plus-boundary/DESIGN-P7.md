@@ -467,3 +467,13 @@ Proposed repair:
 4. `tm_le_of_linked`, `abs_tm_linked`: replace `2 N₀` by `2 card R`.
 Unaffected: the confinement and cell estimates (`LinearConfine` to `SquareDepth`), `Words/`,
 the strip model (the size `Kc * ex` already counts `sum card R`), the weights `q_R`.
+
+### 12.1 The counting of section 12, solved
+
+A large set can be near a deep clear time `u` where the straightness radius `D₀` says nothing.
+Take deep times which are also **light** (`MaxTimes.lean`): every `[u-d, u+d]`, `d >= D₀`, carries
+excess `<= d`.  Then a set of `n` cells within `r + n` of `u` has `nR = O(n + rm)^{O(1)}`, so
+`x_R = e^{-c n/2} nR` is bounded by a constant for every `n`.  By `card_not_light` only `8` times
+the total excess of times are lost, which is the same order as the times already excluded.  The
+cover count stays linear in `n` (`(2r+7) n` for a linked set of `n` cells), so the tilt `c/4`
+is unchanged.
