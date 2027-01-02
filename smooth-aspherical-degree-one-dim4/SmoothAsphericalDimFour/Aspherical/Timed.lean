@@ -52,6 +52,20 @@ theorem eval_append (gen : ℕ → Γ) (v w : List ℕ) :
     eval gen (v ++ w) = eval gen v * eval gen w := by
   simp [eval]
 
+theorem eval1 (gen : ℕ → Γ) (a : ℕ) : eval gen [a] = val gen a := by
+  rw [eval_cons, eval_nil, mul_one]
+
+theorem eval2 (gen : ℕ → Γ) (a b : ℕ) : eval gen [a, b] = val gen a * val gen b := by
+  rw [eval_cons, eval1]
+
+theorem eval4 (gen : ℕ → Γ) (a b c d : ℕ) :
+    eval gen [a, b, c, d] = val gen a * val gen b * val gen c * val gen d := by
+  rw [eval_cons, eval_cons, eval2, mul_assoc, mul_assoc]
+
+theorem eval5 (gen : ℕ → Γ) (a b c d e : ℕ) :
+    eval gen [a, b, c, d, e] = val gen a * val gen b * val gen c * val gen d * val gen e := by
+  rw [eval_cons, eval4, ← mul_assoc, ← mul_assoc, ← mul_assoc]
+
 /-- Put a letter before a reduced word. -/
 def cons (x : ℕ) : List ℕ → List ℕ
   | [] => [x]
@@ -135,6 +149,7 @@ inductive Move
   | edge (u v w : ℕ)
   | vert (u w : ℕ)
   | cut
+  deriving DecidableEq
 
 /-- A history of `N` vertices with `M` steps. -/
 structure Data where

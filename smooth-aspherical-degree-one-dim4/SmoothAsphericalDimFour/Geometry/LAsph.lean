@@ -663,14 +663,15 @@ def g1 : ℕ → G1 := fun i ↦ if i = 3 then HNNExtension.t else HNNExtension.
 
 theorem inf1A : Function.Injective (zpowersHom G1 (eval g1 [1])) := by
   have e : eval g1 [1] = HNNExtension.of (Multiplicative.ofAdd (-1 : ℤ)) := by
-    simp [List.prod_cons, List.prod_nil, mul_one, eval, val, g1, g0]
-    rw [← map_inv]
-    rfl
+    rw [eval1]
+    exact (map_inv (HNNExtension.of : _ →* G1) (Multiplicative.ofAdd (1 : ℤ))).symm
   rw [e]
   exact zpowers_of (HNNExtension.of_injective _) (zpowers_int (by norm_num))
 
 theorem inf1B : Function.Injective (zpowersHom G1 (eval g1 [6])) := by
-  have e : eval g1 [6] = (HNNExtension.t : G1) := by simp [List.prod_cons, List.prod_nil, mul_one, eval, val, g1]
+  have e : eval g1 [6] = (HNNExtension.t : G1) := by
+    rw [eval1]
+    rfl
   rw [e]
   exact zpowers_t _ _
 
@@ -679,8 +680,10 @@ abbrev G2 : Type := Letter inf1B inf1A
 def g2 : ℕ → G2 := fun i ↦ if i = 2 then HNNExtension.t else HNNExtension.of (g1 i)
 
 theorem inf2A : Function.Injective (zpowersHom G2 (eval g2 [0])) := by
-  have e : eval g2 [0] = HNNExtension.of (HNNExtension.of (Multiplicative.ofAdd (1 : ℤ)) : G1) := by
-    simp [List.prod_cons, List.prod_nil, mul_one, eval, val, g2, g1, g0]
+  have e : eval g2 [0] =
+      HNNExtension.of (HNNExtension.of (Multiplicative.ofAdd (1 : ℤ)) : G1) := by
+    rw [eval1]
+    rfl
   rw [e]
   exact zpowers_of (HNNExtension.of_injective _)
     (zpowers_of (HNNExtension.of_injective _) (zpowers_int one_ne_zero))
@@ -691,7 +694,8 @@ theorem inf2B : Function.Injective (zpowersHom G2 (eval g2 [0, 4])) := by
       rw [MonoidHom.one_apply, MonoidHom.one_apply, one_mul, mul_one]
   refine zpowers_count F ?_
   have e : eval g2 [0, 4] = HNNExtension.of (g1 0) * (HNNExtension.t : G2) := by
-    simp [List.prod_cons, List.prod_nil, mul_one, eval, val, g2]
+    rw [eval2]
+    rfl
   have o : F (HNNExtension.of (g1 0)) = 1 := by
     rw [← MonoidHom.comp_apply, hF, MonoidHom.one_apply]
   rw [e, map_mul, o, ht, one_mul]
@@ -746,13 +750,8 @@ theorem lift3 (w : List ℕ) (hw : (w.all fun x ↦ x / 2 != 1) = true) :
 theorem rel1 : eval g1 [6, 1, 7, 0, 0] = 1 := by
   have h := letter_conj inf0A inf0B
   have a : eval g0 [0, 0] = Multiplicative.ofAdd (1 : ℤ) * Multiplicative.ofAdd 1 := by
-    simp [List.prod_cons, List.prod_nil, mul_one, eval, val, g0]
-  have b : eval g0 [0] = Multiplicative.ofAdd (1 : ℤ) := by simp [List.prod_cons, List.prod_nil, mul_one, eval, val, g0]
-  have e : eval g1 [6, 1, 7, 0, 0] =
-      (HNNExtension.t : G1) * (HNNExtension.of (Multiplicative.ofAdd (1 : ℤ)))⁻¹ *
-        (HNNExtension.t : G1)⁻¹ * (HNNExtension.of (Multiplicative.ofAdd (1 : ℤ)) *
-          HNNExtension.of (Multiplicative.ofAdd (1 : ℤ))) := by
-    simp [List.prod_cons, List.prod_nil, mul_one, eval, val, g1, g0, mul_assoc]
+    rw [eval5]
+    exact mul_assoc _ _ _
   have h' : (HNNExtension.t : G1) * HNNExtension.of (Multiplicative.ofAdd (1 : ℤ)) *
       (HNNExtension.t : G1)⁻¹ = HNNExtension.of (Multiplicative.ofAdd (1 : ℤ)) *
         HNNExtension.of (Multiplicative.ofAdd (1 : ℤ)) := by
@@ -766,7 +765,8 @@ theorem rel2 : eval g2 [0, 4, 6, 5] = 1 := by
   have h := letter_conj' inf1A inf1B a b
   have e : eval g2 [0, 4, 6, 5] = HNNExtension.of (g1 0) *
       ((HNNExtension.t : G2) * HNNExtension.of (g1 3)) * (HNNExtension.t : G2)⁻¹ := by
-    simp [List.prod_cons, List.prod_nil, mul_one, eval, val, g2, mul_assoc]
+    rw [eval4]
+    exact congrArg (· * _) (mul_assoc _ _ _)
   rw [e, h, map_inv]
   group
 
@@ -776,7 +776,8 @@ theorem rel3 : eval g3 [2, 5, 1, 3, 0] = 1 := by
   have h := letter_conj' inf2A inf2B a b
   have e : eval g3 [2, 5, 1, 3, 0] = (HNNExtension.t : G3) * (HNNExtension.of (g2 0 * g2 2))⁻¹ *
       (HNNExtension.t : G3)⁻¹ * HNNExtension.of (g2 0) := by
-    simp [List.prod_cons, List.prod_nil, mul_one, eval, val, g3, mul_assoc]
+    rw [eval5, map_mul, mul_inv_rev, ← mul_assoc]
+    rfl
   have h' : (HNNExtension.t : G3) * HNNExtension.of (g2 0 * g2 2) * (HNNExtension.t : G3)⁻¹ =
       HNNExtension.of (g2 0) := by
     rw [h, mul_inv_cancel_right]
@@ -951,7 +952,7 @@ theorem universal : U data g3 0 (verts data 0) := by
         have k := List.all_eq_true.1 (old2 u (Nat.zero_le _) h) e he
         simp only [Bool.or_eq_true, decide_eq_true_eq, or_assoc] at k
         exact lift1 _ (((k.resolve_left (by omega)).resolve_left (by omega)).resolve_left (by omega)))
-      (by rw [new0]; simp [List.prod_cons, List.prod_nil, mul_one, eval, val, g1]) u3
+      (by rw [new0, eval1]; rfl) u3
   have u2 : U data g1 828 (verts data 828) :=
     U_run good g1 (b := 1827) (by norm_num) (by decide +kernel)
       (fun k h1 h2 ↦ mok2 k h1 h2) (hr1 (by norm_num)) c2
@@ -965,7 +966,7 @@ theorem universal : U data g3 0 (verts data 0) := by
         have k := List.all_eq_true.1 (old1 u (Nat.zero_le _) h) e he
         simp only [Bool.or_eq_true, decide_eq_true_eq, or_assoc] at k
         exact lift2 _ (((k.resolve_left (by omega)).resolve_left (by omega)).resolve_left (by omega)))
-      (by rw [new1]; simp [List.prod_cons, List.prod_nil, mul_one, eval, val, g2]) u2
+      (by rw [new1, eval1]; rfl) u2
   have u1 : U data g2 1 (verts data 1) :=
     U_run good g2 (b := 827) (by norm_num) (by decide +kernel)
       (fun k h1 h2 ↦ mok1 k h1 h2) (hr2 (by norm_num)) c1
@@ -978,6 +979,6 @@ theorem universal : U data g3 0 (verts data 0) := by
       have k := List.all_eq_true.1 (old0 u (Nat.zero_le _) h) e he
       simp only [Bool.or_eq_true, decide_eq_true_eq, or_assoc] at k
       exact lift3 _ (((k.resolve_left (by omega)).resolve_left (by omega)).resolve_left (by omega)))
-    (by rw [new2]; simp [List.prod_cons, List.prod_nil, mul_one, eval, val, g3]) u1
+    (by rw [new2, eval1]; rfl) u1
 
 end SmoothAsphericalDimFour.Aspherical.LData
