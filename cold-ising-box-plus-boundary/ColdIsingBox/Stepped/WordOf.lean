@@ -127,7 +127,7 @@ theorem exists_word (hs : P.s % 2 = 0) (big : 4 * Real.sqrt P.N₀ + 10 < P.r)
           omega
         rw [codes.u, tr_apply, tr_apply, ← same _ (by omega) (by omega), moved,
           show y - (place T Y 0 + ![d, d]) = y - place T Y 0 - ![d, d] by abel]
-        exact tr_apply _ _ _
+        exact tr_apply _
       · rw [List.map_cons, chainTime_cons] at hx
         omega
 

@@ -179,7 +179,6 @@ theorem exists_log_ratio : ∃ β₀ : ℝ, ∀ β ≥ β₀,
     intro b
     unfold baseField
     rw [Real.log_exp]
-    push_cast <;> ring
   have cost'' : (cost (ground g) (cylinder Q H H) V : ℝ) - cost (ground g) (cylinder Q H H) V' =
       ((∑ t ∈ Ico j k, texc s a t : ℤ) : ℝ) - ((∑ t ∈ Ico j k, texc s a' t : ℤ) : ℝ) := by
     exact_mod_cast cost'.trans window
