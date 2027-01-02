@@ -403,3 +403,10 @@ L10: `FarSum.sum_far_le`, `FarRel.sum_far_nR`, `ThetaBox.thRaw_eq_box` green (0a
 is the last push.  Still open in L10: large `R` (`|R| > ρ₀`, by L4 and total load), `R` not
 inside `Q` (bound both terms by L4), cancellation of `R` with no relevant middle cell, and the
 passage from `log mass` to the sum (`true_mass_near`, `exists_theta`).
+
+L10 analytic parts are written: `ThetaDiff.sum_theta_diff_le` (small sets, inside or leaving the
+box), `LargeSets.sum_large_sets_le`, `ClassMass.exists_class_mass_ge` (with `exists_class_mass_le`).
+Sets with `n_R = 0` need no cancellation argument: L4 makes both terms vanish.  Open in L10: the
+mirror half of `thMean` (needs: the sum of `Θ` of the mirrored class in the mirrored box equals
+that of the class, i.e. equivariance of the partition function), then the assembly into
+`log rho`.  Then L14, L16, L17, section 9, assembly, P8.
