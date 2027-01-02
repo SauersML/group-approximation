@@ -179,10 +179,15 @@ theorem measurable_rate_general (hV : Admissible m V) (w : Lex (Pattern m)) :
     funext η
     refine Growth.General.generalRate_congr hV.one_le fun y a b => ?_
     have h := localCfg_seenAt (fun _ : Fin 1 => ((0 : ℤ), w)) 0 (η, 0) a b
-    rw [zero_add] at h
-    rw [← h]
-    unfold seenAt
-    simp only [zero_add]
+    have h2 : seenAt (fun _ : Fin 1 => ((0 : ℤ), w)) 0 (η, 0) =
+        fun j : Fin (2 * m + 1) => η (((j : ℕ) : ℤ) - m) := by
+      funext j
+      unfold seenAt
+      simp only [zero_add]
+    rw [h2] at h
+    first
+      | exact (congrArg η (zero_add y)).symm.trans h.symm
+      | exact h.trans (congrArg η (zero_add y))
   rw [e]
   exact (measurable_of_countable _).comp
     (measurable_pi_iff.2 fun j => measurable_pi_apply _)
@@ -276,6 +281,8 @@ theorem tendsto_ring_line (hV : Admissible m V) {Φ : (ℝ → Config × ℤ) �
       Donsker.measurable_state _ (measurable_rate_general hV) _
   have bm : ∀ N η, Measurable (box N η) := fun N η => (bj N).comp measurable_prodMk_left
   have lm : ∀ η, Measurable (line η) := fun η => lj.comp measurable_prodMk_left
+  have := Donsker.isProbabilityMeasure_fairLaw
+  have := Donsker.isProbabilityMeasure_clockLaw (Lex (Pattern m))
   have bnd : ∀ S : ℝ → Config × ℤ, 0 ≤ Φ S ∧ Φ S ≤ Λ := fun S => ⟨H.nonneg S, H.le S⟩
   have ibnd : ∀ {A : Type} [MeasurableSpace A] (μ : Measure A) [IsProbabilityMeasure μ]
       (f : A → ℝ), Measurable f → (∀ a, 0 ≤ f a ∧ f a ≤ Λ) → Integrable f μ := by
