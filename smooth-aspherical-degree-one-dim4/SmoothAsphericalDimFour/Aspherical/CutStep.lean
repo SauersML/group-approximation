@@ -45,7 +45,7 @@ theorem cut_step {m : ℕ} [NeZero m] (hm : 4 ≤ m) {a b : Fin m → U}
   have joined : ∀ x y : seamSet H R R', Joined x y := by
     intro x y
     obtain ⟨p, -⟩ := cfull (W.r x) (W.r y) 1
-    have e : ∀ z : seamSet H R R', W.i (W.r z) = z := fun z ↦ spread_collect h l z
+    have e : ∀ z : seamSet H R R', W.i (W.r z) = z := fun z ↦ IsLine.spread_collect h l z
     have q : Joined (W.i (W.r x)) (W.i (W.r y)) := ⟨p.map W.i.continuous⟩
     rwa [e, e] at q
   -- the middles of the edges of the wall

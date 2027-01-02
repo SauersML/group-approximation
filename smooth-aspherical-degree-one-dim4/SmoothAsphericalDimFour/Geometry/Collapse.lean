@@ -341,11 +341,12 @@ theorem Collapses.universal {S S' : Finset U} {H H' : SimpleGraph U} (h : Collap
     refine ih ?_
     by_cases hu' : u ∈ S'
     swap
-    · revert hu
-      generalize (Collapses.vertex h u w hw huw ha hd).simplicial = hs
-      revert hs
-      rw [Finset.erase_eq_of_notMem hu']
-      exact fun _ hu => hu
+    · have key : ∀ (T : Finset U) (c : Collapses S H T H'), T = S' →
+          (γ.pull c.simplicial).IsUniversal := by
+        intro T c e
+        subst e
+        exact hu
+      exact key _ (Collapses.vertex h u w hw huw ha hd) (Finset.erase_eq_of_notMem hu')
     have hwe : w ∈ S'.erase u := Finset.mem_erase.2 ⟨huw.symm, hw⟩
     set ι : ↥(S'.erase u) → ↥S' := fun z => ⟨z.1, Finset.mem_of_mem_erase z.2⟩ with hι
     set r : ↥S' → ↥(S'.erase u) := fun z =>
@@ -371,8 +372,8 @@ theorem Collapses.universal {S S' : Finset U} {H H' : SimpleGraph U} (h : Collap
         rw [rval, rval]
         split_ifs with h1 h2 h2
         · exact Or.inl rfl
-        · have := hd b.1 b.2 (k.symm.imp (fun e => e.symm.trans h1) fun e => h1 ▸ e.symm)
-          exact this.imp Eq.symm fun e => e.symm
+        · have := hd b.1 b.2 (k.imp (fun e => e.symm.trans h1) fun e => h1 ▸ H'.adj_symm e)
+          exact this.imp Eq.symm fun e => H'.adj_symm e
         · exact hd a.1 a.2 (k.imp (fun e => e.trans h2) fun e => h2 ▸ e)
         · exact k
       · rw [hclose] at k ⊢
