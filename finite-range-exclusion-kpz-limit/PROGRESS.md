@@ -141,6 +141,10 @@ walk values is not summable). Envelope property (for any start, one step is
 `h'(x) = min(h(x-1), h(x+1)) + 1`, so runs commute with `min` of starts)
 reduces the cut-off to a one-point lower tail for explicit block data.
 
+T priorities for the fixed-start claims (F: say here if `L + V` needs another
+TASEP input): (1) the existing `Tasep/` chain green, (2) `KPZExists`,
+(3) `EveryStartN (single 1 1) 1` (cut-off lemma), (4) `TightAt (single 1 1)`.
+
 ## Track D status (folder `Donsker/`, namespace `FiniteRangeExclusion.Donsker`)
 
 CI run 53232212501 (commit "fix equilibrium limit measurability"): no errors
