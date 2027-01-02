@@ -337,10 +337,10 @@ structure Good (ε R ν t δ : ℝ) (𝒯 : Finset (Finset X))
 
 /-- **The induction step**: one more simplex, all larger ones being done. -/
 theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly (D.P1 ε R ν)))
-    (hdir : ∀ S, D.Simp S → ∃ δ > 0, ∃ σ : E → (S → ℂ) →L[ℝ] E,
+    (hdir : ∀ S, D.Simp S → ∃ r0 > 0, ∃ σ : E → (S → ℂ) →L[ℝ] E,
       ContDiff ℝ ∞ σ ∧ (∀ x, (D.wS S).comp (σ x) = ContinuousLinearMap.id ℝ (S → ℂ)) ∧
-        ∀ x, infDist x (D.KS ε R ν t δ S) ≤ δ →
-          ∀ q : Face (D.P1 ε R ν), D.gfun t q x ≤ δ → (D.dm q).comp (σ x) = 0)
+        ∀ x, infDist x (D.KS ε R ν t δ S) ≤ r0 →
+          ∀ q : Face (D.P1 ε R ν), D.gfun t q x ≤ r0 → (D.dm q).comp (σ x) = 0)
     (𝒯 : Finset (Finset X)) (σ : ∀ S : Finset X, E → (S → ℂ) →L[ℝ] E) (r : ℝ) (hr : 0 < r)
     (hG : D.Good ε R ν t δ 𝒯 σ r) (S : Finset X) (hS : D.Simp S) (hS𝒯 : S ∉ 𝒯)
     (hsimp : ∀ T ∈ 𝒯, D.Simp T) (hup : ∀ T ∈ 𝒯, ¬ T ⊆ S)
@@ -470,11 +470,11 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
     refine ⟨σ0 x, hσ0A x, fun q hq => hσ0k x ?_ q ?_⟩
     · exact (le_max_right _ _).trans (hq.trans (min_le_left _ _))
     · exact (le_max_left _ _).trans (hq.trans (min_le_left _ _))
-  set δ := min δ0 (r / 2) with hδ
-  have hδpos : 0 < δ := lt_min hδ0 (by linarith)
+  set δm := min δ0 (r / 2) with hδ
+  have hδpos : 0 < δm := lt_min hδ0 (by linarith)
   obtain ⟨σS, h1, h2, h3, h4⟩ := exists_smooth_rightInverse (ι := I) (D.wS S) (fun q => D.dm q)
     (fun (q : Face (D.P1 ε R ν)) x => max (D.gfun t q x) (infDist x (D.KS ε R ν t δ S)))
-    (fun q => (D.continuous_gfun q).max (continuous_infDist_pt _)) δ
+    (fun q => (D.continuous_gfun q).max (continuous_infDist_pt _)) δm
     (fun i => thickening s4 (D.KS ε R ν t δ i.1))
     (fun i => cthickening (s4 / 2) (D.KS ε R ν t δ i.1)) (fun _ => isOpen_thickening)
     (fun _ => isClosed_cthickening)
@@ -521,11 +521,11 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
         (agree j.1 j.2.1 _ hUmem j.2.2 Finset.subset_union_right x hxj hU).symm)
     hloc
   -- the new family
-  obtain ⟨r', hr', hr'1, hr'2, hr'3⟩ : ∃ r', 0 < r' ∧ r' ≤ δ ∧ r' ≤ r ∧ ∀ T ∈ 𝒯,
+  obtain ⟨r', hr', hr'1, hr'2, hr'3⟩ : ∃ r', 0 < r' ∧ r' ≤ δm ∧ r' ≤ r ∧ ∀ T ∈ 𝒯,
       ∀ e ∈ cthickening r' (D.KS ε R ν t δ T), D.wS T e = D.aS T → ∀ z : T → ℂ, ‖z‖ ≤ r' →
         e + σ T e z ∈ cthickening (s4 / 2) (D.KS ε R ν t δ T) ∧ π T (e + σ T e z) = e := by
     obtain ⟨s5, hs5, -, L5⟩ := level (s4 / 2) (by linarith)
-    refine ⟨min s5 (min δ r), lt_min hs5 (lt_min hδpos hr),
+    refine ⟨min s5 (min δm r), lt_min hs5 (lt_min hδpos hr),
       (min_le_right _ _).trans (min_le_left _ _), (min_le_right _ _).trans (min_le_right _ _),
       fun T hT e he heA z hz => ?_⟩
     exact (L5 T hT).2 e (cthickening_mono (min_le_left _ _) _ he) heA z (hz.trans (min_le_left _ _))
@@ -571,10 +571,10 @@ theorem exists_good_insert (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly
 
 /-- **Compatible tubes of all simplices.** -/
 theorem exists_good (hε : 0 < ε) (hν : 0 ≤ ν) (hc : IsCompact (poly (D.P1 ε R ν)))
-    (hdir : ∀ S, D.Simp S → ∃ δ > 0, ∃ σ : E → (S → ℂ) →L[ℝ] E,
+    (hdir : ∀ S, D.Simp S → ∃ r0 > 0, ∃ σ : E → (S → ℂ) →L[ℝ] E,
       ContDiff ℝ ∞ σ ∧ (∀ x, (D.wS S).comp (σ x) = ContinuousLinearMap.id ℝ (S → ℂ)) ∧
-        ∀ x, infDist x (D.KS ε R ν t δ S) ≤ δ →
-          ∀ q : Face (D.P1 ε R ν), D.gfun t q x ≤ δ → (D.dm q).comp (σ x) = 0) :
+        ∀ x, infDist x (D.KS ε R ν t δ S) ≤ r0 →
+          ∀ q : Face (D.P1 ε R ν), D.gfun t q x ≤ r0 → (D.dm q).comp (σ x) = 0) :
     ∀ 𝒯 : Finset (Finset X), (∀ T ∈ 𝒯, D.Simp T) →
       (∀ S ∈ 𝒯, ∀ T, D.Simp T → S ⊆ T → T ∈ 𝒯) →
       ∃ σ r, 0 < r ∧ D.Good ε R ν t δ 𝒯 σ r := by
