@@ -96,8 +96,9 @@ theorem exists_smooth_rightInverse (A : E →L[ℝ] F) (B : Q → E →L[ℝ] �
           by_contra h
           exact h1 j h hj
         exact hττ i j y h3 (h2 j hxj)
+      have hsub : {y | y ∈ O i ∧ τ i y ∈ t y} ⊆ O i := fun _ h => And.left h
       exact ⟨{y | y ∈ O i ∧ τ i y ∈ t y}, hU, τ i,
-        ((hτ i).mono fun y hy => hy.1).contMDiffOn, fun y hy => hy.2⟩
+        ((hτ i).mono hsub).contMDiffOn, fun y hy => And.right hy⟩
     · obtain ⟨σ, h1, h2⟩ := hloc x
       have hg' : ∀ᶠ y in 𝓝 x, ∀ q, g q y ≤ δ → g q x ≤ δ := by
         refine eventually_all.2 fun q => ?_
