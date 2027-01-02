@@ -16,9 +16,9 @@ public import FiniteRangeExclusion.Growth.Window.OnLine
 set_option autoImplicit false
 
 open Finset Filter Topology
-open Line (Sees)
-
 namespace FiniteRangeExclusion.Growth.Window.Local
+
+open FiniteRangeExclusion.Growth.Window.Line (Sees)
 
 variable {N : ℕ}
 
@@ -57,7 +57,6 @@ theorem window_lift {N m : ℕ} (K : Matrix (Steps m) (Steps m) ℝ) (e : ZMod N
   swap
   · rfl
   unfold insertPath
-  rw [st]
   have ih : Loops.IsHeight (Loops.put e.1 e.2.2 (lifted c hc g).1) ↔
       Loops.IsHeight (Loops.put e.1 e.2.2 g.1) := by
     refine ⟨fun a => ?_, fun a => ?_⟩
@@ -65,11 +64,11 @@ theorem window_lift {N m : ℕ} (K : Matrix (Steps m) (Steps m) ℝ) (e : ZMod N
         rw [congrFun pt i]; ring) a
     · exact isHeight_of_add (c := c) hc (fun i => congrFun pt i) a
   by_cases d : SameEnds (stepsAt m e.1 g) e.2.2 ∧ Loops.IsHeight (Loops.put e.1 e.2.2 g.1)
-  · rw [dif_pos (⟨d.1, ih.2 d.2⟩ : _ ∧ _), dif_pos d]
+  · rw [dif_pos (⟨st.symm ▸ d.1, ih.2 d.2⟩ : _ ∧ _), dif_pos d]
     refine Subtype.ext (funext fun j => ?_)
     rw [lifted_apply]
     exact congrFun pt j
-  · rw [dif_neg (fun a => d ⟨a.1, ih.1 a.2⟩), dif_neg d]
+  · rw [dif_neg (fun a => d ⟨st ▸ a.1, ih.1 a.2⟩), dif_neg d]
 
 section
 
@@ -305,7 +304,8 @@ theorem meanOf_single {I : Type} [Fintype I] {A : Rings (RingHeight N) I} (R : �
     exact mul_one _
   have e2 : ∀ h : RingHeight N, (A).later (plan N R 0 [e]) 1 h = oneOf N A R e h := by
     intro h
-    rw [oneMean, ← e1]
+    unfold oneOf
+    rw [← e1]
     rfl
   unfold meanOf
   exact congrArg ((shapes N)⁻¹ * ·) (tsum_congr fun h ↦ by rw [e2])

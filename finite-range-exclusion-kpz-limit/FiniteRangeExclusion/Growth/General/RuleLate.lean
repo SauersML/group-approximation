@@ -21,9 +21,10 @@ set_option autoImplicit false
 open Finset Filter Matrix Topology
 open Rings (diff pick words)
 open Sign (Bdd Factor J)
-open Line (Sees)
 
 namespace FiniteRangeExclusion.Growth.Window.Local
+
+open FiniteRangeExclusion.Growth.Window.Line (Sees)
 
 /-- The comparison with growth for a window rule. -/
 theorem late_tests {μ m : ℕ} (U : WindowRule μ m) {A : ℝ} (hA : 0 < A) {γ₀ : ℝ} {Γ : List ℝ} (h0 : 0 ≤ γ₀)

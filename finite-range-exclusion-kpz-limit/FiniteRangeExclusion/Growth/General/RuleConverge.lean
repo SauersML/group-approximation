@@ -19,7 +19,8 @@ open scoped Nat
 
 namespace FiniteRangeExclusion.Growth.Window.Local
 
-open Line (Sees)
+open FiniteRangeExclusion.Growth.Window.Line (Sees)
+
 
 variable {N m : ℕ} [NeZero N] {K : Matrix (Steps m) (Steps m) ℝ}
 

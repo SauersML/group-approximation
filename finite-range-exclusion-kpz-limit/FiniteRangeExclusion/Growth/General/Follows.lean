@@ -200,8 +200,8 @@ theorem rule_follows_growth {μ m : ℕ} (W : WindowRule μ m) :
     (fun i ↦ exclusionRings_nonneg single_nonneg) hε hC
     (fun i F hF ↦ ((h i).2.2.1 F hF).1) (fun i F hF ↦ ((h i).2.2.1 F hF).2.1)
     (fun i F hF ↦ ((h i).2.2.1 F hF).2.2) (fun i k ↦ summable_blend_rule (N := size i) (m := m) W.K k)
-    (fun i ↦ summable_gen_front (windowRings (size i) W.K) (c := 2 * ((μ : ℤ) + 1))
-      fun e g ↦ abs_move_window_sub_le W.K e g 0) hn
+    (fun i ↦ summable_gen_front (exclusionRings (size i) (Finsupp.single 1 1)) (c := 2)
+      fun e g ↦ (abs_jumpPath_sub_le e.1 e.2.1 g 0).trans (by omega)) hn
     (fun i ↦ (hL i _ List.mem_cons_self).2)
     (fun i e he ↦ ⟨(hL i e (List.mem_cons_of_mem _ he)).2,
       (hL i e (List.mem_cons_of_mem _ he)).1.1.abs_sub_le

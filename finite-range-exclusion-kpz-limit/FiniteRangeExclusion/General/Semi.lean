@@ -42,9 +42,6 @@ open Classical in
 noncomputable def stateAt (d : ℝ) (x : X) (ω : Waits n) : X :=
   if h : ∃ l : List (Fin (n + 1)), Hist d l ω then runW a move pat h.choose (marks h.choose ω) x else x
 
-noncomputable def restAt (d : ℝ) (ω : Waits n) : Waits n :=
-  if h : ∃ l : List (Fin (n + 1)), Hist d l ω then rest d h.choose ω else ω
-
 theorem stateAt_eq {d : ℝ} {l : List (Fin (n + 1))} {ω : Waits n} (h : Hist d l ω) (x : X) :
     stateAt a move pat d x ω = runW a move pat l (marks l ω) x := by
   have e : ∃ l : List (Fin (n + 1)), Hist d l ω := ⟨l, h⟩
@@ -149,7 +146,8 @@ theorem measurable_runW (l : List (Fin (n + 1))) (x : X) (h : X → ℝ≥0∞) 
       have hs : Measurable fun p : X × unitInterval => step a move pat k p.2 p.1 := by
         refine measurable_from_prod_countable_right fun y => ?_
         unfold step
-        exact Measurable.ite (measurableSet_lt measurable_subtype_coe measurable_const)
+        exact Measurable.ite (measurableSet_lt measurable_subtype_coe
+            (measurable_const : Measurable fun _ : unitInterval => a k (pat k y)))
           (measurable_const : Measurable fun _ : unitInterval => move k y)
           (measurable_const : Measurable fun _ : unitInterval => y)
       have e : ∀ p : X × (Fin (k :: l).length → unitInterval),
@@ -245,7 +243,7 @@ theorem semi_eq_once1 {β d : ℝ} {h : X → ℝ} {M : ℝ} (hM : ∀ x, |h x| 
           β * a k q * f y + if pat k y = q then β * a k q * (f (move k y) - f y) else 0 := by
         intro q
         split_ifs <;> ring
-      rw [sum_congr rfl fun q _ => h1 q, sum_add_distrib, sum_ite_eq, if_pos (mem_univ _),
+      rw [sum_congr rfl fun q _ => h1 q, sum_add_distrib, sum_ite_eq, if_pos (Finset.mem_univ _),
         sum_mul]
     simp only [LinearMap.smul_apply, LinearMap.add_apply, Pi.smul_apply, Pi.add_apply,
       Module.End.one_apply, smul_eq_mul, once1_apply]

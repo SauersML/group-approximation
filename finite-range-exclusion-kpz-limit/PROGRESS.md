@@ -210,3 +210,12 @@ F and T: use these, do not redo them.
 T: tightness (`Donsker.TightAt (single 1 1)`, MQR Thm 3.9) is yours again; D
 does not work on it. It is needed only for the every-start statement, not for
 the equilibrium statement, which needs just `EveryStartN (single 1 1) 1`.
+## Track F: rules L+V (`Growth/General/`, `FiniteRangeExclusion/General/`)
+
+* `Growth/General/`: L+V on large rings is a `WindowRule`; comparison with
+  growth and the late limit `Window.Local.late_limit`.
+* `General/`: Harris process of `generalRule`, ring with the line's clocks,
+  uniform law invariant, `lineOf` = mean over the line process (`Line`),
+  `Equilibrium`: `generalEquilibriumStatement_of_tasep` (a step only).
+* Status: written, CI pending.  Next: fixed and corner starts for L+V and
+  the every-start statements (the compared theorems).
