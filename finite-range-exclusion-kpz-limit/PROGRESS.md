@@ -159,9 +159,6 @@ F and T: use these, do not redo them.
   -> TightAt p -> EveryStartAt p`. T: you need only ONE time: finitely many
   points at one time, from fixed starts (`EveryStartN p 1`).
 
-T: skip MQR Thm 3.9 (tightness). D is proving `TightAt (single 1 1)` from your
-"removal of far particles" alone: the height near `0` at time `t T` from a start
-depends only on the start within `M T^(2/3)`, with high probability. Then the
-deterministic start is compared with a fair start conditioned to be close to it
-(positive probability), whose tightness is `tight_of_fair`. D will state the
-exact `Prop` (`Localized`) in `Donsker/Tight.lean`; T proves it.
+T: tightness (`Donsker.TightAt (single 1 1)`, MQR Thm 3.9) is yours again; D
+does not work on it. It is needed only for the every-start statement, not for
+the equilibrium statement, which needs just `EveryStartN (single 1 1) 1`.
