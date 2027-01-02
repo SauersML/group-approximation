@@ -276,7 +276,8 @@ theorem exists_place (hκ : 0 ≤ κ) (hμ : 0 < μ) (hX : ∀ n ∈ X, IsVertex
         ContDiffOn ℝ ∞ z O ∧
         (∀ a ∈ O, (a, z a) ∈ T.WW r n ∧ (∀ c, D.P1 ε R ν c (a, z a) < 1) ∧
           (∀ q : Face (D.P1 ε R ν), β / 2 < D.gfun t q (a, z a)) ∧
-          ∀ u, 4 * |(D.w u (a, z a)).im| < -(D.w u (a, z a)).re) ∧
+          (∀ u, 4 * |(D.w u (a, z a)).im| < -(D.w u (a, z a)).re) ∧
+          ∀ᶠ p in 𝓝 (a, z a), p ∈ T.WW r n → p.2 = z p.1) ∧
         ∀ (C : Finset (Finset X)) (U : Finset X), Q U → (∀ S ∈ C, S ⊆ U) →
           ∀ v : X, (∀ S ∈ C, v ∈ S) → ∀ a ∈ convexHull ℝ
             ((C.image fun S => (D.pt S).1 : Finset (Fin 4 → ℝ)) : Set (Fin 4 → ℝ)),
@@ -750,56 +751,10 @@ theorem exists_place (hκ : 0 ≤ κ) (hμ : 0 < μ) (hX : ∀ n ∈ X, IsVertex
       rw [map_zero, h5]
       exact Prod.ext rfl hV
     exact congrArg Prod.snd (hinj h6)
-  -- the domain and the function
-  set O : Set (Fin 4 → ℝ) := (fun a => (a, (1 : ℂ))) ⁻¹' (Φ '' N) with hO
-  have hOo : IsOpen O := by
-    refine (isOpen_iff_mem_nhds.2 ?_ : IsOpen (Φ '' N)).preimage
-      (continuous_id.prodMk continuous_const)
-    rintro y ⟨p, hp, rfl⟩
-    obtain ⟨e, he⟩ := hstr p (hgoodF p (hNgood p hp)) (hNd p hp)
-    rw [← he.map_nhds_eq_of_equiv]
-    exact image_mem_map (hNo.mem_nhds hp)
-  have hOex : ∀ a ∈ O, ∃ z : ℂ, (a, z) ∈ N ∧ F (a, z) = 1 := by
-    rintro a ⟨p, hp, h⟩
-    have h1 : p.1 = a := congrArg Prod.fst h
-    have h2 : F p = 1 := congrArg Prod.snd h
-    have h3 : (a, p.2) = p := Prod.ext h1.symm rfl
-    exact ⟨p.2, h3.symm ▸ hp, h3.symm ▸ h2⟩
-  have hNO : ∀ a z, (a, z) ∈ N → F (a, z) = 1 → a ∈ O := fun a z h1 h2 =>
-    ⟨(a, z), h1, Prod.ext rfl h2⟩
-  choose! z hzN hzF using hOex
-  have hzu : ∀ a ∈ O, ∀ q, (a, q) ∈ N → F (a, q) = 1 → q = z a := by
-    intro a ha q hq hqF
-    have h : Φ (a, q) = Φ (a, z a) := Prod.ext rfl (hqF.trans (hzF a ha).symm)
-    exact congrArg Prod.snd (hNinj hq (hzN a ha) h)
-  have hΓz : ∀ a ∈ K, a ∈ O ∧ (a, z a) ∈ Γ := by
-    intro a ha
-    obtain ⟨γ, hγ, rfl⟩ := hΓex a ha
-    have hF : F γ = 1 := (hF1 γ).2 ⟨hγ.2.1.1, hγ.2.2⟩
-    have hO1 : γ.1 ∈ O := hNO γ.1 γ.2 (hΓN hγ) hF
-    have h := hzu γ.1 hO1 γ.2 (hΓN hγ) hF
-    exact ⟨hO1, h ▸ hγ⟩
-  have hzs : ContDiffOn ℝ ∞ z O := by
-    intro a0 ha0
-    refine ContDiffAt.contDiffWithinAt ?_
-    have h0 := hzN a0 ha0
-    obtain ⟨A, B, hA, hB, haA, hzB, hAB⟩ := isOpen_prod_iff.1 hNo a0 (z a0) h0
-    refine contDiffAt_of_unique_solution F a0 (z a0) (hgoodF _ (hNgood _ h0)) (hNd _ h0) z B hB
-      hzB ?_
-    filter_upwards [hA.mem_nhds haA, hOo.mem_nhds ha0] with a h1 h2 q hq hqF
-    exact hzu a h2 q (hAB ⟨h1, hq⟩) (hqF.trans (hzF a0 ha0))
-  refine ⟨O, z, hOo, fun a ha => (hΓz a ha).1, hzs, fun a ha => ?_, ?_⟩
-  · have hg := hNgood _ (hzN a ha)
-    obtain ⟨g1, g2, g3, ⟨U, hU, hsupp⟩, -⟩ := hg
-    obtain ⟨f1, f2⟩ := (hF1 _).1 (hzF a ha)
-    set p : (Fin 4 → ℝ) × ℂ := (a, z a) with hp
-    have hP : p ∈ D.PP ε R ν t δ :=
-      ⟨fun c => (g1 c).le, fun q => le_trans (by linarith) (g2 q).le⟩
-    have hΘ : p ∈ D.Theta ε R ν t δ r := ⟨hP, f1⟩
-    have him : ∀ u, 4 * |(D.w u p).im| < -(D.w u p).re := fun u => by
-      have := g3 u
-      rwa [Complex.neg_im, Complex.neg_re, abs_neg] at this
-    refine ⟨⟨hΘ, ?_⟩, g1, g2, him⟩
+  have hheight : ∀ p ∈ Good, p ∈ D.PP ε R ν t δ →
+      T.height r n p = ((Gf p / (2 * π) : ℝ) : AddCircle (1 : ℝ)) := by
+    intro p hg hP
+    obtain ⟨-, -, g3, ⟨U, hU, hsupp⟩, -⟩ := hg
     have hlam : T.lam r n p = 0 := by
       unfold PlaneData.TubeSystem.lam
       split_ifs with h
@@ -861,11 +816,89 @@ theorem exists_place (hκ : 0 ≤ κ) (hμ : 0 < μ) (hX : ∀ n ∈ X, IsVertex
     have hs := map_sum (QuotientAddGroup.mk' (AddSubgroup.zmultiples (1 : ℝ)))
       (fun u => chi r (D.w u p) * (-(D.w u p)).arg / (2 * π)) Finset.univ
     refine hs.symm.trans ?_
-    have h0 : ∑ u, chi r (D.w u p) * (-(D.w u p)).arg / (2 * π) = 0 := by
-      rw [← Finset.sum_div]
-      change Gf p / (2 * π) = 0
-      rw [f2, zero_div]
-    rw [h0, map_zero]
+    rw [← Finset.sum_div]
+    rfl
+  -- the domain and the function
+  set O : Set (Fin 4 → ℝ) := (fun a => (a, (1 : ℂ))) ⁻¹' (Φ '' N) with hO
+  have hOo : IsOpen O := by
+    refine (isOpen_iff_mem_nhds.2 ?_ : IsOpen (Φ '' N)).preimage
+      (continuous_id.prodMk continuous_const)
+    rintro y ⟨p, hp, rfl⟩
+    obtain ⟨e, he⟩ := hstr p (hgoodF p (hNgood p hp)) (hNd p hp)
+    rw [← he.map_nhds_eq_of_equiv]
+    exact image_mem_map (hNo.mem_nhds hp)
+  have hOex : ∀ a ∈ O, ∃ z : ℂ, (a, z) ∈ N ∧ F (a, z) = 1 := by
+    rintro a ⟨p, hp, h⟩
+    have h1 : p.1 = a := congrArg Prod.fst h
+    have h2 : F p = 1 := congrArg Prod.snd h
+    have h3 : (a, p.2) = p := Prod.ext h1.symm rfl
+    exact ⟨p.2, h3.symm ▸ hp, h3.symm ▸ h2⟩
+  have hNO : ∀ a z, (a, z) ∈ N → F (a, z) = 1 → a ∈ O := fun a z h1 h2 =>
+    ⟨(a, z), h1, Prod.ext rfl h2⟩
+  choose! z hzN hzF using hOex
+  have hzu : ∀ a ∈ O, ∀ q, (a, q) ∈ N → F (a, q) = 1 → q = z a := by
+    intro a ha q hq hqF
+    have h : Φ (a, q) = Φ (a, z a) := Prod.ext rfl (hqF.trans (hzF a ha).symm)
+    exact congrArg Prod.snd (hNinj hq (hzN a ha) h)
+  have hΓz : ∀ a ∈ K, a ∈ O ∧ (a, z a) ∈ Γ := by
+    intro a ha
+    obtain ⟨γ, hγ, rfl⟩ := hΓex a ha
+    have hF : F γ = 1 := (hF1 γ).2 ⟨hγ.2.1.1, hγ.2.2⟩
+    have hO1 : γ.1 ∈ O := hNO γ.1 γ.2 (hΓN hγ) hF
+    have h := hzu γ.1 hO1 γ.2 (hΓN hγ) hF
+    exact ⟨hO1, h ▸ hγ⟩
+  have hzs : ContDiffOn ℝ ∞ z O := by
+    intro a0 ha0
+    refine ContDiffAt.contDiffWithinAt ?_
+    have h0 := hzN a0 ha0
+    obtain ⟨A, B, hA, hB, haA, hzB, hAB⟩ := isOpen_prod_iff.1 hNo a0 (z a0) h0
+    refine contDiffAt_of_unique_solution F a0 (z a0) (hgoodF _ (hNgood _ h0)) (hNd _ h0) z B hB
+      hzB ?_
+    filter_upwards [hA.mem_nhds haA, hOo.mem_nhds ha0] with a h1 h2 q hq hqF
+    exact hzu a h2 q (hAB ⟨h1, hq⟩) (hqF.trans (hzF a0 ha0))
+  refine ⟨O, z, hOo, fun a ha => (hΓz a ha).1, hzs, fun a ha => ?_, ?_⟩
+  · have hg := hNgood _ (hzN a ha)
+    obtain ⟨g1, g2, g3, ⟨U, hU, hsupp⟩, -⟩ := hg
+    obtain ⟨f1, f2⟩ := (hF1 _).1 (hzF a ha)
+    set p : (Fin 4 → ℝ) × ℂ := (a, z a) with hp
+    have hP : p ∈ D.PP ε R ν t δ :=
+      ⟨fun c => (g1 c).le, fun q => le_trans (by linarith) (g2 q).le⟩
+    have hΘ : p ∈ D.Theta ε R ν t δ r := ⟨hP, f1⟩
+    have him : ∀ u, 4 * |(D.w u p).im| < -(D.w u p).re := fun u => by
+      have := g3 u
+      rwa [Complex.neg_im, Complex.neg_re, abs_neg] at this
+    refine ⟨⟨hΘ, ?_⟩, g1, g2, him, ?_⟩
+    · rw [hheight p (hNgood _ (hzN a ha)) hP, f2, zero_div, AddCircle.coe_zero]
+    have hpN : p ∈ N := hzN a ha
+    have hGc : ContinuousAt (fun q => |Gf q|) p := by
+      have h := (hgoodF p (hNgood p hpN)).continuousAt
+      have e : Gf = fun q => (F q).im := by
+        funext q
+        simp [hF]
+      rw [e]
+      exact (Complex.continuous_im.continuousAt.comp h).abs
+    have hsmallG : ∀ᶠ q in 𝓝 p, |Gf q| < 1 := by
+      refine hGc.tendsto.eventually_lt_const ?_
+      rw [f2, abs_zero]
+      exact one_pos
+    filter_upwards [hNo.mem_nhds hpN, hsmallG] with q hqN hqG hqW
+    have h1 := hqW.1.2
+    have h2 := hqW.2
+    rw [hheight q (hNgood q hqN) hqW.1.1] at h2
+    obtain ⟨m, hm⟩ := (AddCircle.coe_eq_zero_iff 1).1 h2
+    rw [zsmul_eq_mul, mul_one, eq_div_iff (by positivity)] at hm
+    have hm0 : m = 0 := by
+      by_contra h
+      have h3 : (1 : ℝ) ≤ |(m : ℝ)| := by exact_mod_cast Int.one_le_abs h
+      have h4 : |(m : ℝ) * (2 * π)| < 1 := hm ▸ hqG
+      rw [abs_mul, abs_of_pos (show 0 < 2 * π by positivity)] at h4
+      have := mul_le_mul_of_nonneg_right h3 (show 0 ≤ 2 * π by positivity)
+      linarith [Real.pi_gt_three]
+    rw [hm0, Int.cast_zero, zero_mul] at hm
+    have hqF : F q = 1 := (hF1 q).2 ⟨h1, hm.symm⟩
+    have hqN' : (q.1, q.2) ∈ N := hqN
+    have hqF' : F (q.1, q.2) = 1 := hqF
+    exact hzu q.1 (hNO _ _ hqN' hqF') q.2 hqN' hqF'
   · intro C U hU hCU v hv a ha u hu
     have haK : a ∈ K := by
       simp only [hK, Lsh, mem_iUnion]
