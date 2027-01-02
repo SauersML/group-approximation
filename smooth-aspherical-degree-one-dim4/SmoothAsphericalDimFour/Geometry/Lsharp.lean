@@ -233,7 +233,8 @@ abbrev VertL : Type := sqVerts centresL
 theorem exists_planeData_L {κ η : ℝ} (hκ : 0 < κ) (hκ' : κ ≤ 1 / 12) (hη : η ≠ 0) :
     ∃ D : Geometry.PlaneData ((Fin 4 → ℝ) × ℂ) VertL,
       (∀ S, D.Simp S ↔ SqSimp centresL (S.map (Function.Embedding.subtype _))) ∧
-        ∀ v, D.w v = wA κ η v.1 :=
+        (∀ v, D.w v = wA κ η v.1) ∧ ∀ S, D.Simp S → S.Nonempty →
+          IsPointOf κ η (κ / 82) (S.map (Function.Embedding.subtype _)) (D.pt S).1 :=
   exists_squares_planeData centresL hκ hκ' hη
 
 end SmoothAsphericalDimFour.Planes

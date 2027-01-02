@@ -502,16 +502,20 @@ theorem exists_planeData {κ η : ℝ} (hκ : 0 < κ) (hκ' : κ ≤ 1 / 12) (h�
     (hflag : ∀ S : Finset X, (∀ v ∈ S, ∀ u ∈ S, ∀ [DecidableEq X], Simp {v, u}) → Simp S)
     (hlat : ∀ S : Finset X, Simp S → S.Nonempty →
       LatticeSimp (S.map (Function.Embedding.subtype _))) :
-    ∃ D : Geometry.PlaneData ((Fin 4 → ℝ) × ℂ) X, D.Simp = Simp ∧ ∀ v, D.w v = wA κ η v.1 := by
+    ∃ D : Geometry.PlaneData ((Fin 4 → ℝ) × ℂ) X, D.Simp = Simp ∧ (∀ v, D.w v = wA κ η v.1) ∧
+      ∀ S, Simp S → S.Nonempty →
+        IsPointOf κ η (κ / 82) (S.map (Function.Embedding.subtype _)) (D.pt S).1 := by
   classical
   have key : ∀ S : Finset X, ∃ p : (Fin 4 → ℝ) × ℂ, Simp S →
-      (∀ v ∈ S, w κ η v.1 p = 0) ∧ ∀ u ∉ S, (w κ η u.1 p).re ≤ -(κ / 82) := by
+      (∀ v ∈ S, w κ η v.1 p = 0) ∧ (∀ u ∉ S, (w κ η u.1 p).re ≤ -(κ / 82)) ∧
+        (S.Nonempty → IsPointOf κ η (κ / 82) (S.map (Function.Embedding.subtype _)) p.1) := by
     intro S
     by_cases hS : Simp S
     swap
     · exact ⟨0, fun h => absurd h hS⟩
     rcases S.eq_empty_or_nonempty with h0 | h0
-    · refine ⟨(0, -1), fun _ => ⟨fun v hv => ?_, fun u _ => ?_⟩⟩
+    · refine ⟨(0, -1), fun _ => ⟨fun v hv => ?_, fun u _ => ?_,
+        fun h => absurd h0 h.ne_empty⟩⟩
       · rw [h0] at hv
         exact absurd hv (Finset.notMem_empty v)
       · have hk : 0 ≤ kap κ u.1 := by
@@ -539,7 +543,7 @@ theorem exists_planeData {κ η : ℝ} (hκ : 0 < κ) (hκ' : κ ≤ 1 / 12) (h�
         change z + ⟨∑ l, a l ^ 2, G η a⟩ - omega κ η n a = _
         rw [hz]
         ring
-      refine ⟨(a, z), fun _ => ⟨fun v hv => ?_, fun u hu => ?_⟩⟩
+      refine ⟨(a, z), fun _ => ⟨fun v hv => ?_, fun u hu => ?_, fun _ => ha⟩⟩
       · rw [hw, h.1 v.1 ((hmem v).2 hv), sub_self]
       · rw [hw, Complex.sub_re]
         have := h.2 u.1 (hX _ u.2) fun h => hu ((hmem u).1 h)
@@ -555,7 +559,8 @@ theorem exists_planeData {κ η : ℝ} (hκ : 0 < κ) (hκ' : κ ≤ 1 / 12) (h�
             μ := κ / 82
             μ_pos := by positivity
             w_pt := fun S hS v hv => (hpt S hS).1 v hv
-            re_pt := fun S hS u hu => (hpt S hS).2 u hu }, rfl, fun _ => rfl⟩
+            re_pt := fun S hS u hu => (hpt S hS).2.1 u hu }, rfl, fun _ => rfl,
+      fun S hS hne => (hpt S hS).2.2 hne⟩
   intro S hS c
   rcases S.eq_empty_or_nonempty with h0 | h0
   · refine ⟨0, fun v hv => ?_⟩

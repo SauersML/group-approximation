@@ -661,6 +661,33 @@ theorem eventually_directions {S : Finset X} (hS : D.Simp S) (hν : 0 ≤ ν)
     linarith
   linarith
 
+/-- For small `t` the points of the simplices are off all mirrors. -/
+theorem eventually_gfun_pt_pos (hpt : ∀ S, D.Simp S → ∀ c, D.P1 ε R ν c (D.pt S) < 1) :
+    ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ S, D.Simp S → ∀ q : Face (D.P1 ε R ν), 0 < D.gfun t q (D.pt S) := by
+  classical
+  refine eventually_all.2 fun S => ?_
+  by_cases hS : D.Simp S
+  swap
+  · exact Eventually.of_forall fun _ h => absurd h hS
+  have := Fintype.ofFinite (Face (D.P1 ε R ν))
+  have h : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ q : Face (D.P1 ε R ν), 0 < D.gfun t q (D.pt S) := by
+    refine eventually_all.2 fun q => ?_
+    have hne := activeOn_nonempty _ q.2
+    have hlt : meanOn (D.P1 ε R ν) q.1 (D.pt S) < 1 := by
+      have h1 := one_sub_meanOn (D.P1 ε R ν) hne (D.pt S)
+      have h2 : 0 < ((activeOn (D.P1 ε R ν) q.1).card : ℝ)⁻¹ *
+          ∑ j ∈ activeOn (D.P1 ε R ν) q.1, (1 - D.P1 ε R ν j (D.pt S)) :=
+        mul_pos (inv_pos.2 (by exact_mod_cast hne.card_pos))
+          (Finset.sum_pos (fun j _ => sub_pos.2 (hpt S hS j)) hne)
+      linarith
+    have hsm := (tendsto_pow_zero (n := D.dim q + 1) (by omega)).eventually_lt_const
+      (sub_pos.2 hlt)
+    filter_upwards [hsm] with t ht
+    unfold gfun
+    linarith
+  filter_upwards [h] with t ht _
+  exact ht
+
 /-- **The tubes of all simplices** (`lem:tubes`, properties (1) and (2), and `dg ∘ σ = 0` near the
 mirrors). -/
 theorem exists_tubes (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D.P1 ε R ν)))
@@ -674,30 +701,7 @@ theorem exists_tubes (hε : 0 < ε) (hν : 0 < ν) (hc : IsCompact (poly (D.P1 �
       ∀ S T, D.Simp T → S ⊂ T → ∀ e ∈ cthickening r (D.KS ε R ν t δ T), D.wS T e = D.aS T →
         ∀ z : T → ℂ, ‖z‖ ≤ r → σ S (e + σ T e z) = (σ T e).comp (ext S T) := by
   classical
-  have hI : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ S, D.Simp S → ∀ q : Face (D.P1 ε R ν),
-      0 < D.gfun t q (D.pt S) := by
-    refine eventually_all.2 fun S => ?_
-    by_cases hS : D.Simp S
-    swap
-    · exact Eventually.of_forall fun _ h => absurd h hS
-    have := Fintype.ofFinite (Face (D.P1 ε R ν))
-    have h : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ q : Face (D.P1 ε R ν), 0 < D.gfun t q (D.pt S) := by
-      refine eventually_all.2 fun q => ?_
-      have hne := activeOn_nonempty _ q.2
-      have hlt : meanOn (D.P1 ε R ν) q.1 (D.pt S) < 1 := by
-        have h1 := one_sub_meanOn (D.P1 ε R ν) hne (D.pt S)
-        have h2 : 0 < ((activeOn (D.P1 ε R ν) q.1).card : ℝ)⁻¹ *
-            ∑ j ∈ activeOn (D.P1 ε R ν) q.1, (1 - D.P1 ε R ν j (D.pt S)) :=
-          mul_pos (inv_pos.2 (by exact_mod_cast hne.card_pos))
-            (Finset.sum_pos (fun j _ => sub_pos.2 (hpt S hS j)) hne)
-        linarith
-      have hsm := (tendsto_pow_zero (n := D.dim q + 1) (by omega)).eventually_lt_const
-        (sub_pos.2 hlt)
-      filter_upwards [hsm] with t ht
-      unfold gfun
-      linarith
-    filter_upwards [h] with t ht _
-    exact ht
+  have hI := D.eventually_gfun_pt_pos hpt
   filter_upwards [D.exists_directions hν hc hpt, hI] with t ht hint
   set 𝒯 : Finset (Finset X) := Finset.univ.filter fun S => D.Simp S with h𝒯
   have mem : ∀ S, S ∈ 𝒯 ↔ D.Simp S := fun S => by simp [h𝒯]

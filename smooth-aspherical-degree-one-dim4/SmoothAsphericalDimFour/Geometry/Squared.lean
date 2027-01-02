@@ -356,12 +356,13 @@ theorem mem_sqVerts {d : Fin 4 → ℤ} :
 theorem exists_squares_planeData {κ η : ℝ} (hκ : 0 < κ) (hκ' : κ ≤ 1 / 12) (hη : η ≠ 0) :
     ∃ D : Geometry.PlaneData ((Fin 4 → ℝ) × ℂ) (sqVerts Q),
       (∀ S, D.Simp S ↔ SqSimp Q (S.map (Function.Embedding.subtype _))) ∧
-        ∀ v, D.w v = wA κ η v.1 := by
+        (∀ v, D.w v = wA κ η v.1) ∧ ∀ S, D.Simp S → S.Nonempty →
+          IsPointOf κ η (κ / 82) (S.map (Function.Embedding.subtype _)) (D.pt S).1 := by
   classical
   have hX : ∀ n ∈ sqVerts Q, IsVertex n := fun n hn => by
     obtain ⟨t, -, ht⟩ := (mem_sqVerts Q).1 hn
     exact t.isVertex_of_mem ht
-  obtain ⟨D, hD, hw⟩ := exists_planeData hκ hκ' hη (sqVerts Q) hX
+  obtain ⟨D, hD, hw, hpt⟩ := exists_planeData hκ hκ' hη (sqVerts Q) hX
     (fun S => SqSimp Q (S.map (Function.Embedding.subtype _))) (Or.inl (Finset.map_empty _))
     (fun S T h hT => sqSimp_mono Q (Finset.map_subset_map.2 h) hT)
     (fun S h => by
@@ -375,6 +376,6 @@ theorem exists_squares_planeData {κ η : ℝ} (hκ : 0 < κ) (hκ' : κ ≤ 1 /
       · exact absurd h0 (hne.map).ne_empty
       · exact ⟨t.v, t.i, t.j, t.σ, t.ς, t.even, t.ne, t.hσ, t.hς,
           fun d hd => t.sub_mem_tri (hs hd)⟩)
-  exact ⟨D, fun S => by rw [hD], hw⟩
+  exact ⟨D, fun S => by rw [hD], hw, fun S hS => hpt S (hD ▸ hS)⟩
 
 end SmoothAsphericalDimFour.Planes
