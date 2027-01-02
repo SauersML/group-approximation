@@ -141,8 +141,7 @@ theorem sum_half {κ b : ℕ} (hκ₁ : 16 * b ≤ κ) (hκ₂ : 4096 * 36 ≤ �
       (fun j ↦ if h : j < u.length then (K.sz u[j] : ℝ) else 0) fun j hj ↦ by
         have l : j < u.length := by omega
         rw [dif_pos l]
-        unfold head
-        rw [List.getElem_take]
+        exact congrArg (fun b ↦ (K.sz b : ℝ)) (List.getElem_take (xs := u) (h := hj)).symm
     rw [len] at z
     rw [← sum_filter, sub, ← mul_sum, z]
   have tail : (u.length : ℝ) * F ≤ 36 * 131072 := by
