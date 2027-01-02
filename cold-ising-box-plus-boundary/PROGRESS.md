@@ -445,3 +445,10 @@ Green: 23e4443cc6 (run 53254851168): all of L10's lemmas with the box correction
 After it: `CellLetters.lean` (L16: cells of a word letter by letter), DESIGN-P7.md section 11
 (section 9 points 2 and 3: only one reference end data needs the lower bounds) and
 `Redraw.lean` (the abstract lemma for it).
+
+`LogCells.exists_log_mass_cells` is L10 in one statement (error = 1 + plaquette terms + cell
+terms + large sets); it built in run 53258667226.  Open for the assembly: choose the boxes
+(`Q₀ = cube` moved to the positive quadrant, `Q₁`, `Q₂`), `Pl`, `U`, `D`, `dP`, `dU`; then
+`log rho` is a difference of two applications (the box constants cancel, L14), and L16 moves the
+plaquette and cell sums to letters (`CellLetters`: `sum_cells_le_cellSum`, `cellTerm_min_le`,
+`cellTerm_shift_le`) and applies `cellSum_le_cost2`.
