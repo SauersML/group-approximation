@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
-public import SmoothAsphericalDimFour.Geometry.Regular
+public import SmoothAsphericalDimFour.Geometry.Bump
 public import SmoothAsphericalDimFour.Geometry.Dir
 
 /-!

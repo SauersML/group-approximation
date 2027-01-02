@@ -24,43 +24,6 @@ noncomputable section
 
 namespace SmoothAsphericalDimFour.Geometry
 
-/-- The derivative of the transition function is positive inside. -/
-theorem exists_deriv_smoothTransition {x : ℝ} (h0 : 0 < x) (h1 : x < 1) :
-    ∃ d > 0, HasDerivAt Real.smoothTransition d x := by
-  have key : ∀ y : ℝ, 0 < y → ∃ d > 0, HasDerivAt expNegInvGlue d y := by
-    intro y hy
-    refine ⟨Real.exp (-y⁻¹) * (y ^ 2)⁻¹, mul_pos (Real.exp_pos _) (by positivity), ?_⟩
-    have h : HasDerivAt (fun y : ℝ => Real.exp (-y⁻¹)) (Real.exp (-y⁻¹) * (y ^ 2)⁻¹) y := by
-      have := ((hasDerivAt_inv hy.ne').neg).exp
-      simpa using this
-    refine h.congr_of_eventuallyEq ?_
-    filter_upwards [eventually_gt_nhds hy] with z hz
-    simp [expNegInvGlue, not_le.2 hz]
-  obtain ⟨a, ha, Ha⟩ := key x h0
-  obtain ⟨b, hb, Hb⟩ := key (1 - x) (by linarith)
-  have Hb' : HasDerivAt (fun y => expNegInvGlue (1 - y)) (-b) x := by
-    exact HasDerivAt.comp_const_sub 1 x Hb
-  have fx := expNegInvGlue.pos_of_pos h0
-  have fy := expNegInvGlue.pos_of_pos (show 0 < 1 - x by linarith)
-  have hden : expNegInvGlue x + expNegInvGlue (1 - x) ≠ 0 := (add_pos fx fy).ne'
-  have H : HasDerivAt (fun y => expNegInvGlue y / (expNegInvGlue y + expNegInvGlue (1 - y)))
-      ((a * (expNegInvGlue x + expNegInvGlue (1 - x)) - expNegInvGlue x * (a + -b)) /
-        (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2) x := Ha.div (Ha.add Hb') hden
-  refine ⟨_, div_pos ?_ (pow_pos (add_pos fx fy) 2), H⟩
-  have := mul_pos ha fy
-  have := mul_pos fx hb
-  nlinarith
-
-theorem exists_deriv_bump {ρ q : ℝ} (hρ : 0 < ρ) (h0 : 0 < q) (h1 : q < ρ ^ 2) :
-    ∃ d < 0, HasDerivAt (bump ρ) d q := by
-  have hρ2 : 0 < ρ ^ 2 := by positivity
-  have hq : q / ρ ^ 2 < 1 := (div_lt_one hρ2).2 h1
-  have hq0 : 0 < q / ρ ^ 2 := div_pos h0 hρ2
-  obtain ⟨d, hd, H⟩ := exists_deriv_smoothTransition (x := 1 - q / ρ ^ 2) (by linarith)
-    (by linarith)
-  refine ⟨d * -(1 / ρ ^ 2), mul_neg_of_pos_of_neg hd (neg_neg_of_pos (by positivity)), ?_⟩
-  exact H.comp q (((hasDerivAt_id q).div_const (ρ ^ 2)).const_sub 1)
-
 namespace PlaneData
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
