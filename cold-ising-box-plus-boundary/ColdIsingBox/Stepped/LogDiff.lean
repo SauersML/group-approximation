@@ -95,6 +95,15 @@ theorem exists_log_mass_diff : ∃ β₀ : ℝ, ∀ β ≥ β₀,
     exact_mod_cast two
   obtain ⟨𝒦, h⟩ := sub β h₁ g Q H L M Rm Rm' _ _ _ _ env env' room room' hH hQ V hV e V' hV' e'
   refine ⟨𝒦, fun 𝒲 hW ↦ ?_⟩
+  have tall : Room H (max Rm Rm' + 1) := by
+    rcases max_choice Rm Rm' with m | m <;> rw [m] <;> assumption
+  have low' : Room H (max Rm Rm') := by
+    have := room.pos
+    have := room.room
+    have := room'.room
+    exact ⟨by omega, by omega⟩
+  have up := env.raise (le_max_left Rm Rm') low'
+  have up' := env'.raise (le_max_right Rm Rm') low'
   have one := h 𝒲 hW
   have two := abs_sum_sub_sub_le 𝒲 (midSets s A B r N₀ a a' 𝒲) (filter_subset _ _)
     (Thetas g Q H L M β (rest a) (family a)) (Thetas g Q H L M β (rest a') (family a'))
@@ -146,12 +155,12 @@ theorem exists_log_mass_diff : ∃ β₀ : ℝ, ∀ β ≥ β₀,
     obtain ⟨w, hw, out'⟩ := mid
     have cardz : (R.card : ℤ) ≤ N₀ := by exact_mod_cast card
     rcases not_and_or.1 out' with low | high
-    · refine (thetas_eq_of_agree_left r7 n27 ga' ga (fun x hx ↦ (agree₁ x hx).symm) c1' c1 env
-        env' room' big (fun y hy ↦ ?_) card)
+    · refine (thetas_eq_of_agree_left r7 n27 ga' ga (fun x hx ↦ (agree₁ x hx).symm) c1' c1 up
+        up' tall big (fun y hy ↦ ?_) card)
       have := tm_le_of_linked (s := s) linked.2 hw hy
       omega
-    · refine (thetas_eq_of_agree_right r7 n27 ga' ga (fun x hx ↦ (agree₂ x hx).symm) c2' c2 env
-        env' room' big (fun y hy ↦ ?_) card)
+    · refine (thetas_eq_of_agree_right r7 n27 ga' ga (fun x hx ↦ (agree₂ x hx).symm) c2' c2 up
+        up' tall big (fun y hy ↦ ?_) card)
       have := tm_le_of_linked (s := s) linked.2 hy hw
       omega
   have a1 := abs_le.1 one
