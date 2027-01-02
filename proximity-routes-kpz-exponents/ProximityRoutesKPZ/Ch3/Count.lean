@@ -78,10 +78,10 @@ lemma gap_le : ∃ C : ℝ, 0 ≤ C ∧ ∀ L : ℕ, gap L ≤ C * sa L ^ 35 := 
   refine ⟨(A * 2 ^ 173) ^ 5, by positivity, fun L => ?_⟩
   have w : sa (wide L) ≤ A * 2 ^ 173 * sa L ^ 7 := by
     have e1 : sa (wide L) = A * 2 ^ 173 * (2 ^ L) ^ 7 := by
-      rw [sa_eq, ← hA, ← pow_mul, mul_assoc A, ← pow_add]
+      rw [sa_eq, ← hA]
       unfold wide
-      congr 2
-      omega
+      rw [pow_add, mul_comm 7 L, pow_mul]
+      ring
     have l : (2 : ℝ) ^ L ≤ sa L := by
       rw [sa_eq, ← hA]
       exact le_mul_of_one_le_left (by positivity) A1
