@@ -481,3 +481,20 @@ bad plaquettes.
 Next: code a cut as a strip word (signs are `signB`, defects `Model.code`), so that
 `exists_words_ge` gives `mass_le` of `exists_wordModel_of_strips`; `rho` from `LogRatio`;
 then L16 (`CellLetters` + `cellSum_le_cost2`), L17, atypical words and end data (DESIGN 11).
+
+## L16 pieces (newest)
+
+* Done in code, CI pending for the last ones:
+  - `Coding.lean`, `WordOf.lean`, `CutWord.lean`, `LowerWords.lean`, `StripSum.lean`: a cut is a
+    strip word; the words of a field carry its weight (`exists_sum_words_ge`, L12 + L13 below).
+  - `ThetaSmall.lean`: `sum |Theta - Theta-flat| <= 2 e^{-c/16} (plaquette and cell terms)`.
+  - `ShortPath.lean`, `LinearConfine.lean`: blocks are confined LINEARLY in their excess
+    (the old bound was quadratic and too weak for the far condition).
+  - `BlockCounts.lean`, `CellBlocks.lean`, `WindowCells.lean`, `ChainTimes.lean`,
+    `BlockNear.lean`, `LetterSum.lean`: the error terms of a chain, block by block.
+  - `Words/Depth.lean`, `SquareDepth.lean`: in the square they add up to `216 cost2 + const`
+    (`sum_square`), with `kappa >= 4096 * 36`.
+* Next: `rho` = mass / (Lambda * baseField * exp(sum theta + x)); its bounds from `exists_log_ratio`,
+  `sum_theta_mean_cells_small`, `sum_square` (reference = a word of signs); then
+  `exists_wordModel_of_strips` (mass_le from `exists_sum_words_ge`), `variance_le_wordBound`,
+  L17 (regular words fit), atypical groups, end data, P7 assembly.
