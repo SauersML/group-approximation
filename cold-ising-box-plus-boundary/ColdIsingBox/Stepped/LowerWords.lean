@@ -48,7 +48,7 @@ theorem exists_codable {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ (P : Par
   have pos : ∀ R ∈ D, 0 < qF P.Q₀ P.H P.L P.M P.rm P.N₀ P.β P.c a R := by
     intro R hR
     have n : (0 : ℝ) < nR P.rm P.N₀ a R := by exact_mod_cast (ea R hR).1
-    have one := mean P.β h₁ P.Q₀ P.H P.L P.M P.s σ a hj.good P.rm P.N₀ hrm R
+    have one := mean P.β h₁ P.Q₀ P.H P.L P.M P.s σ a hj.toGood P.rm P.N₀ hrm R
     have card : (0 : ℝ) ≤ R.card := Nat.cast_nonneg _
     have lt : Real.exp (-((c + 1) / 2) * R.card) * nR P.rm P.N₀ a R ≤
         Real.exp (-(c / 2) * R.card) * nR P.rm P.N₀ a R :=

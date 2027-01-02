@@ -71,7 +71,7 @@ theorem exists_sum_words_ge {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ P :
   obtain ⟨G, sub, word, cut, inj, mass⟩ := exists_words_ge (Q₀ := P.Q₀) (H := P.H)
     (L := P.L) (M := P.M) (β := P.β) (c := c) (rm := P.rm) (ρ₀ := P.ρ₀) (S := S) room load
     big P.load (by linarith) wide hj hk le straight hS hn
-    (fun R _ ↦ mean P.β h₂ P.Q₀ P.H P.L P.M P.s σ a hj.good P.rm P.N₀ hrm R)
+    (fun R _ ↦ mean P.β h₂ P.Q₀ P.H P.L P.M P.s σ a hj.toGood P.rm P.N₀ hrm R)
     window hD₀ hX reach len seven cold eb ea
   have good : ∀ D ∈ G, ∃ w : List (P.Alpha l),
       (((P.strips l).expand 1 l w).length : ℤ) = k - j ∧
