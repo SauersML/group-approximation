@@ -93,7 +93,8 @@ theorem lintegral_expPair {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (h : �
   have hG2m : Measurable (Function.uncurry G2) :=
     Measurable.ite (measurableSet_lt measurable_fst measurable_snd) hFm measurable_const
   have h1 : ∫⁻ x, ∫⁻ y, F x y = (∫⁻ x, ∫⁻ y, G1 x y) + ∫⁻ x, ∫⁻ y, G2 x y := by
-    rw [← lintegral_add_left hG1m.lintegral_prod_right']
+    have m1 : Measurable fun x => ∫⁻ y, G1 x y := hG1m.lintegral_prod_right'
+    rw [← lintegral_add_left m1]
     refine lintegral_congr fun x => ?_
     rw [← lintegral_add_left (f := fun y => G1 x y) (hG1m.comp measurable_prodMk_left)]
     refine lintegral_congr fun y => ?_
@@ -104,9 +105,11 @@ theorem lintegral_expPair {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (h : �
   have h2 : ∫⁻ x, ∫⁻ y, G1 x y
       = ENNReal.ofReal β * ∫⁻ u, ∫⁻ d, f (u + d, u) ∂expMeasure α ∂expMeasure 1 := by
     have hk : Measurable fun q : ℝ × ℝ => f (q.1 + q.2, q.1) := by fun_prop
-    rw [lintegral_lintegral_swap hG1m.aemeasurable,
-      lintegral_expMeasure 1 hk.lintegral_prod_right',
-      ← lintegral_const_mul _ ((pm 1).mul hk.lintegral_prod_right')]
+    have mk : Measurable fun u => ∫⁻ d, f (u + d, u) ∂expMeasure α := hk.lintegral_prod_right'
+    have mk' : Measurable fun u => exponentialPDF 1 u * ∫⁻ d, f (u + d, u) ∂expMeasure α :=
+      (pm 1).mul mk
+    rw [lintegral_lintegral_swap hG1m.aemeasurable, lintegral_expMeasure 1 mk,
+      ← lintegral_const_mul _ mk']
     refine lintegral_congr fun y => ?_
     have hky : Measurable fun d : ℝ => f (y + d, y) := by fun_prop
     rw [← lintegral_add_left_eq_self (fun x => G1 x y) y, lintegral_expMeasure α hky,
@@ -123,8 +126,10 @@ theorem lintegral_expPair {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (h : �
   have h3 : ∫⁻ x, ∫⁻ y, G2 x y
       = ENNReal.ofReal α * ∫⁻ u, ∫⁻ d, f (u, u + d) ∂expMeasure β ∂expMeasure 1 := by
     have hk : Measurable fun q : ℝ × ℝ => f (q.1, q.1 + q.2) := by fun_prop
-    rw [lintegral_expMeasure 1 hk.lintegral_prod_right',
-      ← lintegral_const_mul _ ((pm 1).mul hk.lintegral_prod_right')]
+    have mk : Measurable fun u => ∫⁻ d, f (u, u + d) ∂expMeasure β := hk.lintegral_prod_right'
+    have mk' : Measurable fun u => exponentialPDF 1 u * ∫⁻ d, f (u, u + d) ∂expMeasure β :=
+      (pm 1).mul mk
+    rw [lintegral_expMeasure 1 mk, ← lintegral_const_mul _ mk']
     refine lintegral_congr fun x => ?_
     have hkx : Measurable fun d : ℝ => f (x, x + d) := by fun_prop
     rw [← lintegral_add_left_eq_self (fun y => G2 x y) x, lintegral_expMeasure β hkx,
@@ -183,8 +188,11 @@ theorem lintegral_burke {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (h : α 
       simp only [cellMap, a, b, max_eq_left hd, max_eq_right (neg_nonpos.2 hd), add_zero]
     simp only [e1, e2, lintegral_const, measure_univ, mul_one]
   simp only [key]
-  rw [lintegral_add_left (hA.lintegral_prod_right'.const_mul _),
-    lintegral_const_mul _ hA.lintegral_prod_right',
-    lintegral_const_mul _ hB.lintegral_prod_right', lintegral_expPair hα hβ h hg]
+  have mA : Measurable fun w => ∫⁻ d, g (w + d, w) ∂expMeasure α := hA.lintegral_prod_right'
+  have mB : Measurable fun w => ∫⁻ d, g (w, w + d) ∂expMeasure β := hB.lintegral_prod_right'
+  have mA' : Measurable fun w => ENNReal.ofReal β * ∫⁻ d, g (w + d, w) ∂expMeasure α :=
+    mA.const_mul _
+  rw [lintegral_add_left mA', lintegral_const_mul _ mA, lintegral_const_mul _ mB,
+    lintegral_expPair hα hβ h hg]
 
 end FiniteRangeExclusion.Tasep

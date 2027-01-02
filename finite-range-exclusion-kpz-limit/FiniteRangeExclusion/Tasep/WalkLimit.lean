@@ -138,18 +138,21 @@ theorem isStep_xi : IsStep stepsZ xi 2 := by
       rw [e]
       exact integrable_geo_pow 4
     exact h4.comp_measurePreserving (hmp 0)
-  · have h := hint 1
-    rw [h]
+  · rw [show (∫ u, xi 0 u ∂stepsZ) = ∫ n, f n ∂geo by simpa only [pow_one] using hint 1]
     refine integral_geo (by simpa using integrable_geo_pow 1) ?_
     have h2 := hasSum_geo_one.sub hasSum_geo_id
     rw [sub_self] at h2
-    exact h2.congr_fun fun n => by simp only [hf]; ring
+    refine h2.congr_fun fun n => ?_
+    change (1 / 2 : ℝ) ^ (n + 1) * (1 - (n : ℝ)) = _
+    ring
   · rw [hint 2]
     refine integral_geo (integrable_geo_pow 2) ?_
     have h2 := (hasSum_geo_one.sub (hasSum_geo_id.mul_left 2)).add hasSum_geo_sq
     have e : (1 : ℝ) - 2 * 1 + 3 = 2 := by norm_num
     rw [e] at h2
-    exact h2.congr_fun fun n => by simp only [hf]; ring
+    refine h2.congr_fun fun n => ?_
+    change (1 / 2 : ℝ) ^ (n + 1) * (1 - (n : ℝ)) ^ 2 = _
+    ring
 
 theorem measurePreserving_restrict_steps :
     MeasurePreserving (fun (u : ℤ → ℕ) (k : ℕ) => u k) stepsZ steps := by
@@ -685,9 +688,9 @@ theorem tendsto_walkSum [l.IsCountablyGenerated] (H : WalkScaling l δ n y w c B
         have h1 := hGgood q.1 q.2.1 q.2.2 (j * δ q.1 ^ 2)
         have h2 : (0 : ℝ) < 1 + |(j : ℝ) * δ q.1 ^ 2| := by positivity
         have h3 := scaledWalk_grid q.2.1 hd j
-        simp only [pathOf, hφ, h1, hf] at h3 ⊢
-        rw [h3]
-        field_simp) hcx
+        simp only [pathOf, hφ, hf] at h1 h3 ⊢
+        rw [h1, div_mul_cancel₀ _ h2.ne']
+        exact h3) hcx
     have hev := Metric.tendsto_nhds.1 ht ε hε
     have hbas := (l.basis_sets.comap (Sigma.fst : (Σ i, G i) → α)).inf
       ((Metric.nhds_basis_ball (x := (0 : ℝ))).comap fun q : Σ i, G i => dist (φ q.1 q.2) x)
