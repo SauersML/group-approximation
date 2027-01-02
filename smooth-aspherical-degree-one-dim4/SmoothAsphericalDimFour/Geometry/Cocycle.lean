@@ -216,8 +216,24 @@ theorem check_zero :
   rw [List.drop_drop]
   decide +kernel
 
-theorem check_sub : ∀ s ∈ squaresL₁, s ∈ squaresL := by
+/-- A cheap equality test of squares. -/
+def cellEq (s t : Thicken.Cell 4) : Bool :=
+  [(0 : Fin 4), 1, 2, 3].all fun i => (s i).1 == (t i).1 && (s i).2 == (t i).2
+
+theorem eq_of_cellEq {s t : Thicken.Cell 4} (h : cellEq s t = true) : s = t := by
+  funext i
+  have := List.all_eq_true.1 h i (by fin_cases i <;> simp)
+  rw [Bool.and_eq_true, beq_iff_eq, beq_iff_eq] at this
+  exact Prod.ext this.1 this.2
+
+theorem check_subB : (squaresL₁.all fun s => squaresL.any (cellEq s)) = true := by
   decide +kernel
+
+theorem check_sub : ∀ s ∈ squaresL₁, s ∈ squaresL := by
+  intro s hs
+  obtain ⟨t, ht, h⟩ := List.any_eq_true.1 (List.all_eq_true.1 check_subB s hs)
+  rw [eq_of_cellEq h]
+  exact ht
 
 /-- The centres of the squares of `L₁`. -/
 def centresL₁ : Finset (Fin 4 → ℤ) := squaresL₁.toFinset.biUnion centres
