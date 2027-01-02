@@ -141,7 +141,7 @@ theorem sum_texc_le_three (h : NearPath s σ a) (window : ∀ t, wexc s a t ℓ 
 
 /-- **Few relevant sets reach a given set of times.** -/
 theorem card_reach (h : NearPath s σ a) (hN : 108 ≤ N₀) (t : ℤ)
-    (window : ∀ t, wexc s a t ℓ ≤ E) (len : 7 ≤ ℓ) (loadE : 8 * E + 4 ≤ ℓ)
+    (window : ∀ t, wexc s a t ℓ ≤ E) (len : 7 ≤ ℓ) (loadE : 8 * E + 4 + 2 * N₀ ≤ ℓ)
     (deep : 2 * N₀ + 2 * rm + 4 ≤ ℓ) (Z : Finset ℤ) (hZ : ∀ v ∈ Z, t < v ∧ v < t + ℓ)
     (hS : ∀ R ∈ S, FootLinked R ∧ R.card ≤ N₀ ∧ 0 < nR rm N₀ a R ∧ ∃ w ∈ R, tm s w ∈ Z) :
     (S.card : ℝ) ≤ Real.exp (5 * N₀) * (2 * (2 * rm + 5) ^ 2 *
