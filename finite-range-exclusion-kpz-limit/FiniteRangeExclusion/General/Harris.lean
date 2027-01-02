@@ -70,7 +70,7 @@ theorem agree_of_damage (N : ℕ) (a : Fin (n + 1) → Seen m → ℝ)
   have h := agree_general (sites c) (fun k => N < (c k).1.natAbs) (move c) (innerMove c N)
     Set.univ (m : ℤ) (fun _ _ _ _ => Set.mem_univ _) (fun k S y _ hy => move_config c k S hy)
     (fun k S y _ hy => ?_) (fun k hk S T hST => ?_) (fun k S far => move_flux c k S far)
-    (fun k S far => ?_) a (seenAt c) (seenAt_congr c) l v x hl
+    (fun k S far => ?_) a (seenAt c) (fun k _ => seenAt_congr c k) l v x hl
   · exact ⟨fun y hy => h.1 y (Set.mem_univ _) hy, h.2⟩
   · unfold innerMove
     split_ifs

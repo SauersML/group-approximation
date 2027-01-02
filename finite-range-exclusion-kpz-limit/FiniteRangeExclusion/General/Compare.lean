@@ -30,7 +30,7 @@ theorem agree_general (s : Fin (n + 1) → Finset ℤ) (src : Fin (n + 1) → Pr
     (hμf : ∀ k S, (∀ y ∈ s k, r < |y|) → (μ k S).2 = S.2)
     (hνf : ∀ k S, (∀ y ∈ s k, r < |y|) → (ν k S).2 = S.2)
     (a : Fin (n + 1) → Q → ℝ) (pat : Fin (n + 1) → Config × ℤ → Q)
-    (hpat : ∀ k S T, (∀ y ∈ s k, S.1 y = T.1 y) → pat k S = pat k T) (l : List (Fin (n + 1))) (v : List unitInterval) (x : Config × ℤ)
+    (hpat : ∀ k, ¬ src k → ∀ S T : Config × ℤ, (∀ y ∈ s k, S.1 y = T.1 y) → pat k S = pat k T) (l : List (Fin (n + 1))) (v : List unitInterval) (x : Config × ℤ)
     (hl : v.length = l.length) :
     (∀ y ∈ W, y ∉ damage s src l → (runW a μ pat l v x).1 y = (runW a ν pat l v x).1 y) ∧
       ((∀ y ∈ damage s src l, r < |y|) → (runW a μ pat l v x).2 = (runW a ν pat l v x).2) := by
@@ -71,7 +71,7 @@ theorem agree_general (s : Fin (n + 1) → Finset ℤ) (src : Fin (n + 1) → Pr
         have hag : ∀ y ∈ s k, S.1 y = T.1 y := fun y hy =>
           h1 y (hsW k hs.1 y hy) (Finset.disjoint_left.1 hs.2 hy)
         intro y hW hy
-        rw [hpat k S T hag]
+        rw [hpat k hs.1 S T hag]
         split
         · by_cases hk : y ∈ s k
           · exact (hin k hs.1 S T hag).1 y hk
@@ -95,7 +95,7 @@ theorem agree_general (s : Fin (n + 1) → Finset ℤ) (src : Fin (n + 1) → Pr
         have hag : ∀ y ∈ s k, S.1 y = T.1 y := fun y hy =>
           h1 y (hsW k hs.1 y hy) (Finset.disjoint_left.1 hs.2 hy)
         have e := h2 hD
-        rw [hpat k S T hag]
+        rw [hpat k hs.1 S T hag]
         split
         · have := (hin k hs.1 S T hag).2
           omega
