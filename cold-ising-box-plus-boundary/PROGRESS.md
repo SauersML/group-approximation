@@ -410,3 +410,9 @@ Sets with `n_R = 0` need no cancellation argument: L4 makes both terms vanish.  
 mirror half of `thMean` (needs: the sum of `Θ` of the mirrored class in the mirrored box equals
 that of the class, i.e. equivariance of the partition function), then the assembly into
 `log rho`.  Then L14, L16, L17, section 9, assembly, P8.
+
+Green through 48814a7d26 (`large` discharged).  Caution for the assembly: `exists_words_ge` needs
+environments (`eb`) for the block fields of cuts.  Blocks produced by `exists_cut` are not known to
+be `Normal`, and `BlockLow.env` is only for normal blocks; either add normality to `IsCut` (check
+`exists_block`) or prove environments for cut blocks directly.  Mirror equivariance of the class
+sum needs an analogue of `Flip.lean` (`sum_stepWeight_flip`) for `mir`.
