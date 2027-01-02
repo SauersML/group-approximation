@@ -116,6 +116,8 @@ theorem comparable_rule {μ m : ℕ} (W : WindowRule μ m) :
     rw [Rings.blend_gen, g1, g2]
     exact h6
 
+set_option maxHeartbeats 1000000 in
+-- a long application with many implicit functions
 /-- **If window moves do not matter in the limit, the window rule follows growth.**  The
 hypotheses are those of `exclusion_follows_growth`. -/
 theorem rule_follows_growth {μ m : ℕ} (W : WindowRule μ m) :

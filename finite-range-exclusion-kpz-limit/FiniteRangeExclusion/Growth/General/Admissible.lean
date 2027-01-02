@@ -112,11 +112,19 @@ instance (w : Lex (Pattern m)) (j : Fin (m + 1)) : Decidable (Fits w j) :=
   inferInstanceAs (Decidable (∀ i, ofLex w i = true → (i : ℕ) + j ≤ m))
 
 theorem mem_moveTypes (w : Lex (Pattern m)) : w ∈ moveTypes m ↔ ofLex w 0 = true := by
-  simp [moveTypes]
+  unfold moveTypes
+  rw [Finset.mem_filter]
+  simp only [Finset.mem_univ, true_and]
 
 theorem mem_moveSites (w : Lex (Pattern m)) (d : ℤ) :
     d ∈ moveSites m w ↔ ∃ i : Fin (m + 1), ofLex w i = true ∧ ((i : ℕ) : ℤ) = d := by
-  simp [moveSites]
+  unfold moveSites
+  rw [Finset.mem_image]
+  constructor
+  · rintro ⟨a, ha, e⟩
+    exact ⟨a, (Finset.mem_filter.1 ha).2, e⟩
+  · rintro ⟨a, ha, e⟩
+    exact ⟨a, Finset.mem_filter.2 ⟨Finset.mem_univ _, ha⟩, e⟩
 
 theorem shiftP_add {w : Lex (Pattern m)} {j : Fin (m + 1)} (hf : Fits w j) (i : Fin (m + 1))
     (hi : ofLex w i = true) :
@@ -190,7 +198,8 @@ theorem sum_shift (F : Steps m → ℝ) :
     have hjD : D j = true := by
       rw [hj]; exact (mem_filter.1 (min'_mem _ ne)).2
     have hmin : ∀ i, D i = true → j ≤ i := fun i hi => by
-      rw [hj]; exact min'_le _ _ (mem_filter.2 ⟨mem_univ _, hi⟩)
+      rw [hj]
+      exact min'_le (univ.filter fun i => D i = true) i (mem_filter.2 ⟨mem_univ _, hi⟩)
     obtain ⟨w, hw⟩ : ∃ w : Lex (Pattern m), ∀ i : Fin (m + 1),
         ofLex w i = if h : (i : ℕ) + j < m + 1 then D ⟨i + j, h⟩ else false :=
       ⟨toLex fun i => if h : (i : ℕ) + j < m + 1 then D ⟨i + j, h⟩ else false, fun i => rfl⟩
@@ -199,7 +208,10 @@ theorem sum_shift (F : Steps m → ℝ) :
       split_ifs at hi with h
       omega
     have hw0 : ofLex w 0 = true := by
-      have h0 : ((0 : Fin (m + 1)) : ℕ) + j < m + 1 := by simp
+      have h0 : ((0 : Fin (m + 1)) : ℕ) + j < m + 1 := by
+        have := j.isLt
+        simp only [Fin.val_zero]
+        omega
       rw [hw, dif_pos h0]
       have e : (⟨((0 : Fin (m + 1)) : ℕ) + j, h0⟩ : Fin (m + 1)) = j := Fin.ext (by simp)
       rw [e]; exact hjD
@@ -277,7 +289,8 @@ theorem window_flipSites (w : Lex (Pattern m)) (c : Config) (y : ℤ) :
     window m y (flipSites c (moveSites m w)) =
       xorP (window m y c) (fun i => decide (y + (i : ℕ) ∈ moveSites m w)) := by
   funext i
-  unfold window flipSites xorP
+  change (if y + (i : ℕ) ∈ moveSites m w then !c (y + (i : ℕ)) else c (y + (i : ℕ))) =
+    xor (c (y + (i : ℕ))) (decide (y + (i : ℕ) ∈ moveSites m w))
   by_cases h : y + (i : ℕ) ∈ moveSites m w
   · rw [if_pos h, decide_eq_true h, Bool.xor_true]
   · rw [if_neg h, decide_eq_false h, Bool.xor_false]
@@ -300,30 +313,31 @@ theorem bal_window {k : ℕ} (w : Lex (Pattern m)) (c : Config) (u M : Steps k) 
     refine mem_filter.2 ⟨mem_univ _, ?_⟩
     rw [hM]
     refine decide_eq_true ((mem_moveSites w _).2 ⟨j, h, ?_⟩)
-    simp only
+    change ((j : ℕ) : ℤ) = ((((j : ℕ) : ℤ) + e).toNat : ℤ) - e
     omega
   · intro a ha b hb hab
     have fa := hfit a (mem_filter.1 ha).2
     have fb := hfit b (mem_filter.1 hb).2
-    have := congrArg Fin.val hab
-    simp only at this
+    have : (((a : ℕ) : ℤ) + e).toNat = (((b : ℕ) : ℤ) + e).toNat := congrArg Fin.val hab
     exact Fin.ext (by omega)
   · intro i hi
     have h := (mem_filter.1 hi).2
     rw [hM] at h
     obtain ⟨j, hj, ej⟩ := (mem_moveSites w _).1 (of_decide_eq_true h)
     refine ⟨j, mem_filter.2 ⟨mem_univ _, hj⟩, Fin.ext ?_⟩
-    simp only
+    change (((j : ℕ) : ℤ) + e).toNat = (i : ℕ)
     omega
   · intro j hj
     have hf := hfit j (mem_filter.1 hj).2
-    simp only
+    change _ = (if u ⟨(((j : ℕ) : ℤ) + e).toNat, by have := hfit j (mem_filter.1 hj).2; omega⟩
+      then (-1 : ℤ) else 1)
     rw [hu]
+    change _ = (if c (((((j : ℕ) : ℤ) + e).toNat : ℤ) - e) then (-1 : ℤ) else 1)
     have e1 : ((((j : ℕ) + e).toNat : ℕ) : ℤ) - e = (j : ℕ) := by omega
     rw [e1]
 
 theorem moveBal_jump (hm : 1 ≤ m) {w : Lex (Pattern m)} {c : Config}
-    (h01 : moveSites m w = {0, 1}) (h0 : c 0 = true) (h1 : c 1 = false) : moveBal w c = 0 := by
+    (h01 : moveSites m w = {0, 1}) (hc0 : c 0 = true) (hc1 : c 1 = false) : moveBal w c = 0 := by
   classical
   have key : ∀ j : Fin (m + 1), ofLex w j = true ↔ (j : ℕ) = 0 ∨ (j : ℕ) = 1 := by
     intro j
@@ -342,7 +356,7 @@ theorem moveBal_jump (hm : 1 ≤ m) {w : Lex (Pattern m)} {c : Config}
     by_cases h0 : (j : ℕ) = 0
     · have e0 : j = ⟨0, by omega⟩ := Fin.ext h0
       have t := (key j).2 (Or.inl h0)
-      have c0 : c ((j : ℕ) : ℤ) = true := by rw [h0]; exact h0
+      have c0 : c ((j : ℕ) : ℤ) = true := by rw [h0]; exact hc0
       rw [if_pos t, if_pos c0, if_pos e0, if_neg (by rw [e0]; simp [Fin.ext_iff]), add_zero]
     · have n0 : j ≠ ⟨0, by omega⟩ := fun e => h0 (by rw [e])
       by_cases h1 : (j : ℕ) = 1
@@ -350,7 +364,7 @@ theorem moveBal_jump (hm : 1 ≤ m) {w : Lex (Pattern m)} {c : Config}
         have t := (key j).2 (Or.inr h1)
         have c1 : ¬ c ((j : ℕ) : ℤ) = true := by
           rw [h1]
-          have : c 1 = false := h1
+          have : c 1 = false := hc1
           simp [this]
         rw [if_pos t, if_neg c1, if_neg n0, if_pos e1, zero_add]
       · have t : ¬ ofLex w j = true := fun t => by
