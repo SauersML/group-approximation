@@ -64,10 +64,16 @@ Added after that (check CI):
 * `Geometry/Embed.lean`: `exists_embedding`: `lambda` is a smooth open embedding of `O` into `W⁺`.
 * `Geometry/Setup.lean`: `exists_setup`: all constants at once for the complex `L`, given the cocycle `n`.
 
-Next: `lem:incl`, which needs `lem:Theta` and `lem:Y`.  Still open: `lem:compl`, `lem:Y`, `lem:Theta`,
-`lem:torus` (the existing `Aspherical/Theta*.lean`, `TorusSpace.lean` do these for a fan model), the cocycle
-`n` on `L` (finite: integers on the edges of the triangulated `L`, `0` on `L₁`, check by `decide`), `lem:U`,
-`lem:V`, the exchange, Davis, the degree argument.
+* `Geometry/Cocycle.lean`: the cocycle `n` on `L` (`nL`, zero on `L₁`), checked by `decide +kernel`.
+* `Geometry/Phi.lean`: the map `phi : Θ -> XX D.graph univ` to the space of tori (no Salvetti complex).
+  `exists_setup` gives `r ≤ ε`, which `phi` needs.
+
+Next (route for `lem:Theta` + `lem:Y`): `lem:Y` is `Voltage.torus_main` (already in Lean) for the graph of
+`L`, once `L` has a `Voltage` with full and faithful transport and an aspherical clique complex.  For
+`lem:Theta` show that the pullback of the covering of `XX` along `phi` is simply connected and acyclic
+(paper: `lem:compl` in each plane, then the union over the vertices).  Then `lem:incl` is a straight-line
+homotopy in the depths, as all circles are idle on `lambda(L_#)` (`phiFun_of_neg`).
+Still open after that: `lem:torus`, `lem:U`, `lem:V`, the exchange, Davis, the degree argument.
 
 ## Open: `OpenDim4` (a `Witness 4`)
 DESIGN.md "from scratch" items 2-9, and:

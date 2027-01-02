@@ -65,6 +65,15 @@ namespace SmoothAsphericalDimFour.Planes
 
 open SmoothAsphericalDimFour.Geometry
 
+/-- A vertex is a simplex. -/
+theorem sqSimp_vertex (C : Finset (Fin 4 → ℤ)) (v : sqVerts C) :
+    SqSimp C (({v} : Finset (sqVerts C)).map (Function.Embedding.subtype _)) := by
+  obtain ⟨s, hs, hsv⟩ := (mem_sqVerts C).1 v.2
+  refine Or.inr ⟨s, hs, fun y hy => ?_⟩
+  rw [Finset.map_singleton, Finset.mem_singleton] at hy
+  rw [hy]
+  exact hsv
+
 /-- **All constants, `W⁺` and `λ`.** -/
 theorem exists_setup (Q : Finset VertL → Prop)
     (hQ : ∀ U, Q U → SqSimp centresL (U.map (Function.Embedding.subtype _)))
@@ -102,14 +111,7 @@ theorem exists_setup (Q : Finset VertL → Prop)
   have hε0 : 0 < ε := half_pos D.μ_pos
   obtain ⟨R, ν, hR, hν, hP1⟩ := D.exists_constants hε0 (half_lt_self D.μ_pos)
   have hc : IsCompact (poly (D.P1 ε R ν)) := D.isCompact_poly hν.le hR
-  have hvert : ∀ v : VertL, D.Simp {v} := by
-    intro v
-    rw [hD]
-    obtain ⟨s, hs, hsv⟩ := (mem_sqVerts centresL).1 v.2
-    refine Or.inr ⟨s, hs, fun y hy => ?_⟩
-    rw [Finset.map_singleton, Finset.mem_singleton] at hy
-    rw [hy]
-    exact hsv
+  have hvert : ∀ v : VertL, D.Simp {v} := fun v => (hD _).2 (sqSimp_vertex centresL v)
   have e1 := D.eventually_gfun_pt_pos hP1
   have e2 : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ S, D.Simp S → ∀ x ∈ poly (D.cons ε R ν S),
       (∀ q : Face (D.P1 ε R ν), 0 ≤ D.gfun t q x) →
