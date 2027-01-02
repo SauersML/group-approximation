@@ -397,3 +397,9 @@ L13 is green at a4ea7f1dd8 (`Windows`, `Short`, `Cover`, `Allowed`, `WordLower`,
 `exists_words_ge` still carries hypotheses `eb`, `ea` (environments of block fields and of the
 field in the reference box) and `large` (true by `mem_large`); discharge them in the assembly.
 L10 so far: `FarSum.sum_far_le`, `ThetaBox.abs_thetas_sub_thRaw_le`.
+
+L10: `FarSum.sum_far_le`, `FarRel.sum_far_nR`, `ThetaBox.thRaw_eq_box` green (0ab27b66e2);
+`ThetaDiff.sum_theta_diff_le` (sum over small R of `|Θ^Q - Θ♭|` by plaquettes and large cells)
+is the last push.  Still open in L10: large `R` (`|R| > ρ₀`, by L4 and total load), `R` not
+inside `Q` (bound both terms by L4), cancellation of `R` with no relevant middle cell, and the
+passage from `log mass` to the sum (`true_mass_near`, `exists_theta`).
