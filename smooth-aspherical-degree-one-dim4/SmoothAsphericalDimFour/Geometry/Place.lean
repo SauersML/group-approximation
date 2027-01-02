@@ -139,7 +139,7 @@ theorem exists_norm_hat_sub_le (hc : IsCompact (poly (D.P1 ε R ν))) : ∃ C : 
       (mul_le_mul hσ hyv (norm_nonneg _) hMs0)
   have hw : T.hat r u p - D.w u p
       = (D.w u).linear.toContinuousLinearMap (T.sqz r u p - p) := by
-    have h := (D.w u).linearMap_vsub (T.sqz r u p) p
+    have h := (D.w u).linear_apply_vsub (T.sqz r u p) p
     rw [vsub_eq_sub, vsub_eq_sub] at h
     exact h.symm
   rw [hw]
@@ -171,12 +171,8 @@ def Lsh (Q : Finset X → Prop) : Set (Fin 4 → ℝ) :=
 
 theorem isCompact_Lsh (Q : Finset X → Prop) : IsCompact (Lsh D Q) := by
   unfold Lsh
-  refine isCompact_iUnion fun C => ?_
-  by_cases h : (∃ U, Q U ∧ ∀ S ∈ C, S ⊆ U) ∧ ∃ v, ∀ S ∈ C, v ∈ S
-  · rw [iUnion_pos h]
-    exact (C.image fun S => (D.pt S).1).finite_toSet.isCompact_convexHull
-  · rw [iUnion_neg h]
-    exact isCompact_empty
+  refine isCompact_iUnion fun C => isCompact_iUnion fun _ => ?_
+  exact (C.image fun S => (D.pt S).1).finite_toSet.isCompact_convexHull
 
 theorem Dv_sum {ι : Type*} (s : Finset ι) (c : ι → ℝ) (a : ι → Fin 4 → ℝ) (hc : ∑ i ∈ s, c i = 1)
     (n : Fin 4 → ℤ) : Dv κ η n (∑ i ∈ s, c i • a i) = ∑ i ∈ s, c i • Dv κ η n (a i) := by
@@ -306,10 +302,10 @@ theorem exists_place (hκ : 0 ≤ κ) (hμ : 0 < μ) (hX : ∀ n ∈ X, IsVertex
   rw [one_mul] at hrμ
   have hr2 : 2 * r ≤ T.ρ := by linarith
   -- the equations
-  set G : (Fin 4 → ℝ) × ℂ → ℝ := fun p => ∑ u, chi r (D.w u p) * (-(D.w u p)).arg with hG
-  set F : (Fin 4 → ℝ) × ℂ → ℂ := fun p => (D.tauSum r p : ℂ) + (G p : ℂ) * Complex.I with hF
+  set Gf : (Fin 4 → ℝ) × ℂ → ℝ := fun p => ∑ u, chi r (D.w u p) * (-(D.w u p)).arg with hGf
+  set F : (Fin 4 → ℝ) × ℂ → ℂ := fun p => (D.tauSum r p : ℂ) + (Gf p : ℂ) * Complex.I with hF
   set Φ : (Fin 4 → ℝ) × ℂ → (Fin 4 → ℝ) × ℂ := fun p => (p.1, F p) with hΦ
-  have hF1 : ∀ p, F p = 1 ↔ D.tauSum r p = 1 ∧ G p = 0 := by
+  have hF1 : ∀ p, F p = 1 ↔ D.tauSum r p = 1 ∧ Gf p = 0 := by
     intro p
     rw [Complex.ext_iff]
     simp [hF]
@@ -328,7 +324,7 @@ theorem exists_place (hκ : 0 ≤ κ) (hμ : 0 < μ) (hX : ∀ n ∈ X, IsVertex
   have hFs : ∀ p, (∀ u, 0 < (-(D.w u p)).re) → ContDiffAt ℝ ∞ F p := by
     intro p hp
     have h1 : ContDiffAt ℝ ∞ (D.tauSum r) p := (D.contDiff_tauSum r).contDiffAt
-    have h2 : ContDiffAt ℝ ∞ G p := by
+    have h2 : ContDiffAt ℝ ∞ Gf p := by
       refine ContDiffAt.sum fun u _ => ?_
       have hwu : ContDiffAt ℝ ∞ (fun p => D.w u p) p := (D.contDiff_w u).contDiffAt
       have h5 : ContDiffAt ℝ ∞ Complex.arg (-(D.w u p)) := contDiffAt_arg (Or.inl (hp u))
@@ -351,10 +347,10 @@ theorem exists_place (hκ : 0 ≤ κ) (hμ : 0 < μ) (hX : ∀ n ∈ X, IsVertex
       D.tauSum r (overPt κ η v.1 a q) = gsum r (fun u : X => delta κ η u.1 v.1 a) q := by
     intro v a q
     refine Finset.sum_congr rfl fun u _ => ?_
-    rw [tau, hDw, w_overPt, Complex.normSq_neg]
+    rw [PlaneData.tau, hDw, w_overPt, Complex.normSq_neg]
     rfl
   have hZg : ∀ (v : X) (a : Fin 4 → ℝ) (q : ℝ × ℝ),
-      G (overPt κ η v.1 a q) = gang r (fun u : X => delta κ η u.1 v.1 a) q := by
+      Gf (overPt κ η v.1 a q) = gang r (fun u : X => delta κ η u.1 v.1 a) q := by
     intro v a q
     refine Finset.sum_congr rfl fun u _ => ?_
     have e : chi r (D.w u (overPt κ η v.1 a q)) = chi r (-(D.w u (overPt κ η v.1 a q))) := by
@@ -407,7 +403,7 @@ theorem exists_place (hκ : 0 ≤ κ) (hμ : 0 < μ) (hX : ∀ n ∈ X, IsVertex
     fun C U hU hCU v hv a ha =>
       data_of_mem_Lsh D (κ := κ) (η := η) (μ := μ) (ε := ε) (R := R) (ν := ν) (t := t) (β := β)
         hκ hμ hX hw hpt hQ hβ hU hCU v hv ha
-  set Γ : Set ((Fin 4 → ℝ) × ℂ) := {p | p.1 ∈ K ∧ p ∈ Cn ∧ G p = 0} with hΓ
+  set Γ : Set ((Fin 4 → ℝ) × ℂ) := {p | p.1 ∈ K ∧ p ∈ Cn ∧ Gf p = 0} with hΓ
   have hrep : ∀ γ ∈ Γ, ∀ v : X, ∃ q : ℝ × ℝ, γ = overPt κ η v.1 γ.1 q ∧ |q.1| ≤ θ₁ ∧ 0 ≤ q.2 ∧
       gsum r (fun u : X => delta κ η u.1 v.1 γ.1) q = 1 ∧
       gang r (fun u : X => delta κ η u.1 v.1 γ.1) q = 0 := by
@@ -420,7 +416,7 @@ theorem exists_place (hκ : 0 ≤ κ) (hμ : 0 < μ) (hX : ∀ n ∈ X, IsVertex
       exact hγ.2.2
   have hΓinj : InjOn Φ Γ := by
     intro p hp p' hp' h
-    have h1 : p.1 = p'.1 := congrArg Prod.fst h
+    have h1 : p.1 = p'.1 := (congrArg Prod.fst h :)
     obtain ⟨C, U, hU, hCU, v, hv, ha⟩ := hmem p.1 hp.1
     obtain ⟨hd, -⟩ := hdata C U hU hCU v hv p.1 ha
     obtain ⟨hex, -⟩ := hsol v p.1 (harg v p.1 hd)
@@ -571,7 +567,7 @@ theorem exists_place (hκ : 0 ≤ κ) (hμ : 0 < μ) (hX : ∀ n ∈ X, IsVertex
               * Complex.I := by
         funext q'
         change (D.tauSum r (overPt κ η v.1 a q') : ℂ)
-          + (G (overPt κ η v.1 a q') : ℂ) * Complex.I = _
+          + (Gf (overPt κ η v.1 a q') : ℂ) * Complex.I = _
         rw [hZs, hZg]
         rfl
       rw [heq] at hc
@@ -636,7 +632,7 @@ theorem exists_place (hκ : 0 ≤ κ) (hμ : 0 < μ) (hX : ∀ n ∈ X, IsVertex
   have hΓc : IsCompact Γ := by
     have e : Γ = (Prod.fst ⁻¹' K) ∩ (Cn ∩ F ⁻¹' {1}) := by
       ext p
-      change p.1 ∈ K ∧ p ∈ Cn ∧ G p = 0 ↔ p.1 ∈ K ∧ p ∈ Cn ∧ F p = 1
+      change p.1 ∈ K ∧ p ∈ Cn ∧ Gf p = 0 ↔ p.1 ∈ K ∧ p ∈ Cn ∧ F p = 1
       rw [hF1]
       exact ⟨fun h => ⟨h.1, h.2.1, h.2.1.1, h.2.2⟩, fun h => ⟨h.1, h.2.1, h.2.2.2⟩⟩
     have hKc : IsCompact K := isCompact_Lsh D Q
@@ -868,7 +864,7 @@ theorem exists_place (hκ : 0 ≤ κ) (hμ : 0 < μ) (hX : ∀ n ∈ X, IsVertex
     refine hs.symm.trans ?_
     have h0 : ∑ u, chi r (D.w u p) * (-(D.w u p)).arg / (2 * π) = 0 := by
       rw [← Finset.sum_div]
-      change G p / (2 * π) = 0
+      change Gf p / (2 * π) = 0
       rw [f2, zero_div]
     rw [h0, map_zero]
   · intro C U hU hCU v hv a ha u hu
