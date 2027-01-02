@@ -53,13 +53,13 @@ theorem abs_arg_le_of_abs_im_le {z : ℂ} {C : ℝ} (hC : 0 ≤ C) (hre : 0 ≤ 
   linarith
 
 /-- The point over `a` with polar coordinates `(m, θ)` around `omega v a`. -/
-def over (κ η : ℝ) (v : Fin 4 → ℤ) (a : Fin 4 → ℝ) (p : ℝ × ℝ) : (Fin 4 → ℝ) × ℂ :=
+def overPt (κ η : ℝ) (v : Fin 4 → ℤ) (a : Fin 4 → ℝ) (p : ℝ × ℝ) : (Fin 4 → ℝ) × ℂ :=
   (a, omega κ η v a - ⟨∑ l, a l ^ 2, G η a⟩ - (p.2 : ℂ) * Complex.exp ((p.1 : ℂ) * Complex.I))
 
-theorem w_over (κ η : ℝ) (u v : Fin 4 → ℤ) (a : Fin 4 → ℝ) (p : ℝ × ℝ) :
-    w κ η u (over κ η v a p)
+theorem w_overPt (κ η : ℝ) (u v : Fin 4 → ℤ) (a : Fin 4 → ℝ) (p : ℝ × ℝ) :
+    w κ η u (overPt κ η v a p)
       = -(delta κ η u v a + (p.2 : ℂ) * Complex.exp ((p.1 : ℂ) * Complex.I)) := by
-  simp only [w, over, delta]
+  simp only [w, overPt, delta]
   ring
 
 /-- **Exactly one point of `W` over a point of `L_#`.** -/
@@ -71,9 +71,9 @@ theorem exists_unique_over {κ μ : ℝ} (hκ : 0 ≤ κ) (hμ : 0 < μ) (X : Fi
           ∀ v ∈ X, (∀ i ∈ s, v ∈ S i) → ∀ r : ℝ, 0 < r →
             ∃! p : ℝ × ℝ, |p.1| ≤ θ₁ ∧ 0 ≤ p.2 ∧
               ∑ u : X, 2 * bump r (Complex.normSq (w κ η u.1
-                (over κ η v (∑ i ∈ s, c i • a i) p))) = 1 ∧
-              ∑ u : X, chi r (-w κ η u.1 (over κ η v (∑ i ∈ s, c i • a i) p))
-                * (-w κ η u.1 (over κ η v (∑ i ∈ s, c i • a i) p)).arg = 0 := by
+                (overPt κ η v (∑ i ∈ s, c i • a i) p))) = 1 ∧
+              ∑ u : X, chi r (-w κ η u.1 (overPt κ η v (∑ i ∈ s, c i • a i) p))
+                * (-w κ η u.1 (overPt κ η v (∑ i ∈ s, c i • a i) p)).arg = 0 := by
   obtain ⟨θ₁, κ', hθ, hκ', -, hθ20, H⟩ := exists_unique_graph X.card
   have hμ' : 0 < 1 + 2 / μ := by positivity
   set η₀ : ℝ := κ' / (32 * (1 + 2 / μ)) with hη₀
@@ -95,15 +95,15 @@ theorem exists_unique_over {κ μ : ℝ} (hκ : 0 ≤ κ) (hμ : 0 < μ) (X : Fi
     linarith
   have hcard : Fintype.card X ≤ X.card := (Fintype.card_coe X).le
   obtain ⟨h1, -⟩ := H X hcard (fun u => delta κ η u.1 v b) ⟨v, hv⟩ hδ0 hδ r hr
-  have e1 : ∀ p : ℝ × ℝ, ∑ u : X, 2 * bump r (Complex.normSq (w κ η u.1 (over κ η v b p)))
+  have e1 : ∀ p : ℝ × ℝ, ∑ u : X, 2 * bump r (Complex.normSq (w κ η u.1 (overPt κ η v b p)))
       = gsum r (fun u : X => delta κ η u.1 v b) p := fun p => by
     refine Finset.sum_congr rfl fun u _ => ?_
-    rw [w_over, Complex.normSq_neg]
+    rw [w_overPt, Complex.normSq_neg]
     rfl
-  have e2 : ∀ p : ℝ × ℝ, ∑ u : X, chi r (-w κ η u.1 (over κ η v b p))
-      * (-w κ η u.1 (over κ η v b p)).arg = gang r (fun u : X => delta κ η u.1 v b) p := fun p => by
+  have e2 : ∀ p : ℝ × ℝ, ∑ u : X, chi r (-w κ η u.1 (overPt κ η v b p))
+      * (-w κ η u.1 (overPt κ η v b p)).arg = gang r (fun u : X => delta κ η u.1 v b) p := fun p => by
     refine Finset.sum_congr rfl fun u _ => ?_
-    rw [w_over, neg_neg]
+    rw [w_overPt, neg_neg]
     rfl
   simpa only [e1, e2] using h1
 
