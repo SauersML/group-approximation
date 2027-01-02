@@ -50,12 +50,17 @@ theorem exists_cut_word (hs : P.s % 2 = 0) (big : 4 * Real.sqrt P.N₀ + 10 < P.
       (P.strips l).bdisp ((P.strips l).expand 1 l w) = z - y ∧
       (P.strips l).W ((P.strips l).expand 1 l w) =
         (bs.map fun p ↦ p.1.wt p.2 P.Q₀ P.H P.L P.M P.rm P.ρ₀ P.β P.c).prod ∧
-      wordSet j y (w.map (dec hs)) = D := by
-  obtain ⟨w, len, disp, weight, deco⟩ := exists_word hs big wide bs h
+      wordSet j y (w.map (dec hs)) = D ∧
+      glue P.s k (chain j y (cutL P.s j y a) ((w.map (dec hs)).map Prod.fst)) a = a := by
+  obtain ⟨w, len, disp, weight, deco, field⟩ := exists_word hs big wide bs h
   refine ⟨w, len.trans cut.time, disp.trans (chainDisp_cut big hj hk cut), weight, ?_⟩
-  rw [deco j y ?_, cut.deco]
-  have := hj.at_time.1
-  omega
+  refine ⟨by rw [deco j y ?_, cut.deco]; have := hj.at_time.1; omega, ?_⟩
+  funext x
+  unfold glue
+  split_ifs with before
+  · rw [field j y _ (cutL P.s j y a) (fun _ _ ↦ rfl) x (by rw [cut.time]; omega), cut.field]
+    exact if_pos before
+  · rfl
 
 end Par
 

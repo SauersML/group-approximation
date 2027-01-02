@@ -79,7 +79,8 @@ structure Codes (P : Par) (l : ℕ) (hs : P.s % 2 = 0) (p : P.DBlock) (a : P.Alp
   n : (dec hs a).1.n = p.1.n
   u : (dec hs a).1.u = 0
   v : (dec hs a).1.v = p.1.v - p.1.u
-  deco : ∃ d : ℤ, p.1.u + (d + d) = 0 ∧ (dec hs a).2 = p.2.image (image fun x ↦ x + ![d, d])
+  deco : ∃ d : ℤ, p.1.u + (d + d) = 0 ∧ (dec hs a).2 = p.2.image (image fun x ↦ x + ![d, d]) ∧
+    ∀ x, 0 ≤ tm P.s x → tm P.s x ≤ p.1.n → (p.1.shift d).b x = (dec hs a).1.b x
 
 /-- The last position of a block of one step. -/
 theorem sign_step {p : P.DBlock} (one : p.1.n = 1) :
@@ -172,15 +173,17 @@ theorem codes_sign (hs : P.s % 2 = 0) (big : 4 * Real.sqrt P.N₀ + 10 < P.r)
     rw [← hS, Su]
   · change (signB (r := P.r) hs load up).v = _
     rw [← hS, Sv]
-  · change ∅ = _
-    rw [none, image_empty]
+  · refine ⟨by change ∅ = _; rw [none, image_empty], fun x x0 x1 ↦ ?_⟩
+    change _ = (signB (r := P.r) hs load up).b x
+    rw [← hS]
+    exact agree x x0 x1
 
 theorem codes_defect (hs : P.s % 2 = 0) (big : 4 * Real.sqrt P.N₀ + 10 < P.r)
     (wide : 2 * P.rm + 8 ≤ P.r) {p : P.DBlock} (h : Codable P l p) (long : 2 ≤ p.1.n) :
     ∃ a : P.Alpha l, Codes P l hs p a := by
   have room := P.room
   have load := P.load27
-  obtain ⟨d, B', def', len, v, exc, half, wt, -⟩ := exists_defect_block (Q₀ := P.Q₀) (H := P.H)
+  obtain ⟨d, B', def', len, v, exc, half, wt, agree⟩ := exists_defect_block (Q₀ := P.Q₀) (H := P.H)
     (L := P.L) (M := P.M) (rm := P.rm) (ρ₀ := P.ρ₀) (β := P.β) (c := P.c) room load big wide
     hs h.normal long h.nc.2 h.dec h.envs h.oracle
   obtain ⟨D', hD'⟩ : ∃ D', D' = p.2.image (image fun x ↦ x + ![d, d]) := ⟨_, rfl⟩
@@ -209,7 +212,9 @@ theorem codes_defect (hs : P.s % 2 = 0) (big : 4 * Real.sqrt P.N₀ + 10 < P.r)
   · rw [dec_letter, x1, len]
   · rw [dec_letter, x1, u0]
   · rw [dec_letter, x1, v]
-  · rw [dec_letter, x2, hD']
+  · refine ⟨by rw [dec_letter, x2, hD'], fun y y0 y1 ↦ ?_⟩
+    rw [dec_letter, x1]
+    exact agree y y0 y1
 
 end Par
 
