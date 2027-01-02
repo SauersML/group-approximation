@@ -182,11 +182,11 @@ noncomputable def swapRings (p : ℤ →₀ ℝ≥0) (m : ℕ) (c : Fin (n + 1) 
 theorem ringAverage_semi [NeZero (2 * m)] (hc : IsLoop c p m) (hr : range p < m)
     (hm : range p + 1 < 2 * m) (R : Rings (RingHeight (2 * m)) (Fin (n + 1)))
     (hR : ∀ k, R.rate k = (p (c k).2 : ℝ)) (hR' : ∀ k, R.move k = ringMove c m k)
-    (t : ℝ) (φ : (ZMod (2 * m) → Bool) → ℝ) :
-    ringAverage (2 * m) (R.semi t (φ ∘ occupation)) = ringAverage (2 * m) (φ ∘ occupation) := by
+    (t : ℝ) (obs : (ZMod (2 * m) → Bool) → ℝ) :
+    ringAverage (2 * m) (R.semi t (obs ∘ occupation)) = ringAverage (2 * m) (obs ∘ occupation) := by
   classical
   set T := swapRings p m c with hT
-  have semi : ∀ h, R.semi t (φ ∘ occupation) h = T.semi t φ (occupation h) := by
+  have semi : ∀ h, R.semi t (obs ∘ occupation) h = T.semi t obs (occupation h) := by
     intro h
     unfold Rings.semi
     refine tsum_congr fun l => ?_
@@ -202,7 +202,7 @@ theorem ringAverage_semi [NeZero (2 * m)] (hc : IsLoop c p m) (hr : range p < m)
     have rates : l.map R.rate = l.map T.rate := List.map_congr_left fun k _ => hR k
     unfold Rings.weight
     rw [tot, rates]
-    exact congrArg (_ * ·) (congrArg φ run)
+    exact congrArg (_ * ·) (congrArg obs run)
   have fin : {h : RingHeight (2 * m) | h.1 0 = 0}.Finite :=
     (finite_heights (N := 2 * m) 0).subset fun h hh => by
       change |h.1 0| ≤ 0
@@ -331,13 +331,13 @@ theorem ringAverage_semi [NeZero (2 * m)] (hc : IsLoop c p m) (hr : range p < m)
     rw [shift, sub_self, mul_zero, mul_zero]
   unfold ringAverage
   congr 1
-  have a := sums (T.semi t φ)
-  have b := sums φ
-  have l : (∑' h : RingHeight (2 * m), if h.1 0 = 0 then R.semi t (φ ∘ occupation) h else 0) =
-      ∑' h : RingHeight (2 * m), if h.1 0 = 0 then T.semi t φ (occupation h) else 0 :=
+  have a := sums (T.semi t obs)
+  have b := sums obs
+  have l : (∑' h : RingHeight (2 * m), if h.1 0 = 0 then R.semi t (obs ∘ occupation) h else 0) =
+      ∑' h : RingHeight (2 * m), if h.1 0 = 0 then T.semi t obs (occupation h) else 0 :=
     tsum_congr fun h => by rw [semi]
   rw [l, a]
-  exact (sum_semi_eq T w gen t φ).trans b.symm
+  exact (sum_semi_eq T w gen t obs).trans b.symm
 
 /-! ## The line -/
 
@@ -403,23 +403,23 @@ theorem integral_state_fair (hp : p.support.Nonempty) {t : ℝ} (ht : 0 ≤ t) {
   haveI : NeZero (2 * (M + 1)) := ⟨by omega⟩
   set c := loopClock hp (Nat.succ_pos M) with hcdef
   have hc : IsLoop c p (M + 1) := isLoop hp (Nat.succ_pos M)
-  set φ : (ZMod (2 * (M + 1)) → Bool) → ℝ :=
-    fun τ => G (fun y => τ (y : ZMod (2 * (M + 1)))) with hφ
-  have e0 : (fun h : RingHeight (2 * (M + 1)) => G (proj h).1) = φ ∘ occupation := rfl
+  set obs : (ZMod (2 * (M + 1)) → Bool) → ℝ :=
+    fun τ => G (fun y => τ (y : ZMod (2 * (M + 1)))) with hobs
+  have e0 : (fun h : RingHeight (2 * (M + 1)) => G (proj h).1) = obs ∘ occupation := rfl
   have e1 : (fun h : RingHeight (2 * (M + 1)) =>
       ∫ ω, G (ringAt p c h ω t).1 ∂(clockLaw ℤ)) =
-      (rulesOf (accept c p) (ringMove c (M + 1)) (exclusion p).bound).semi t (φ ∘ occupation) := by
+      (rulesOf (accept c p) (ringMove c (M + 1)) (exclusion p).bound).semi t (obs ∘ occupation) := by
     funext h
-    rw [← integral_ringAt c hc hp ht (φ ∘ occupation) hB (fun _ => hGb _) h]
+    rw [← integral_ringAt c hc hp ht (obs ∘ occupation) hB (fun _ => hGb _) h]
     have mp := measurePreserving_pick c hc.injective
-    have m1 : Measurable fun w : Waits ((loopSet p (M + 1)).card - 1) => (φ ∘ occupation)
+    have m1 : Measurable fun w : Waits ((loopSet p (M + 1)).card - 1) => (obs ∘ occupation)
         (stateAt (accept c p) (ringMove c (M + 1)) ((exclusion p).bound * t) h w) := by
       letI : MeasurableSpace (RingHeight (2 * (M + 1))) := ⊤
-      exact (measurable_from_top (f := φ ∘ occupation)).comp (measurable_stateAt _ _ _ _)
+      exact (measurable_from_top (f := obs ∘ occupation)).comp (measurable_stateAt _ _ _ _)
     rw [← mp.map_eq, integral_map mp.measurable.aemeasurable m1.aestronglyMeasurable]
     rfl
   rw [e1, e0]
-  refine (ringAverage_semi c hc (by omega) (by omega) _ (fun k => ?_) (fun k => rfl) t φ).symm
+  refine (ringAverage_semi c hc (by omega) (by omega) _ (fun k => ?_) (fun k => rfl) t obs).symm
   change (exclusion p).bound * accept c p k = _
   unfold accept
   have := (bound_pos hp).ne'
@@ -485,12 +485,12 @@ theorem map_state_fairLaw (hp : p.support.Nonempty) {t : ℝ} (ht : 0 ≤ t) :
     funext y hy
     have h1 := ha y hy
     have h2 := hb y hy
-    rw [dif_pos hy, Set.mem_singleton_iff] at h1 h2
+    simp only [dif_pos hy, Set.mem_singleton_iff] at h1 h2
     exact h1.symm.trans h2
   have meas : ∀ a ∈ W.pi (fun y => univ.filter fun b => b ∈ s y), MeasurableSet
       (Set.pi (W : Set ℤ) fun y => ({if h : y ∈ W then a y h else false} : Set Bool)) :=
     fun a _ => MeasurableSet.pi W.countable_toSet fun _ _ => measurableSet_singleton _
-  have eq := fun a => cyl W (fun y => if h : y ∈ W then a y h else false)
+  have eq := fun a : ∀ y ∈ W, Bool => cyl W (fun y => if h : y ∈ W then a y h else false)
   have u := measure_biUnion_finset (μ := Measure.infinitePi fun _ : ℤ => siteLaw 0) disj meas
   rw [← split] at u
   have v := measure_biUnion_finset (μ := (Measure.prod (Measure.infinitePi fun _ : ℤ => siteLaw 0)
