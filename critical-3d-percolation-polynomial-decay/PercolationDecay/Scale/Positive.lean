@@ -153,7 +153,7 @@ theorem arm_subset_walks (n : ℕ) :
 
 theorem arm_prob_le_count (q : Set.Icc (0 : ℝ) 1) (n : ℕ) :
     arm_prob q n ≤ (6 * (q : ℝ)) ^ n := by
-  refine (measureReal_mono (arm_subset_walks n)).trans ?_
+  refine (measureReal_mono (arm_subset_walks n) (measure_ne_top _ _)).trans ?_
   refine (measureReal_biUnion_finset_le _ _).trans ?_
   have each : ∀ s ∈ univ.filter (fun s : Fin n → Fin 3 × Bool => (walkBonds s).card = n),
       (ProductCylinder.law fun _ : Bond => q).real
