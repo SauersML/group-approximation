@@ -303,7 +303,7 @@ theorem height_flow (hr0 : 0 < r) (hr : 2 * r ≤ T.ρ) {n : X → X → ℤ} {p
 theorem height_smooth (hr0 : 0 < r) (hr : 8 * r ≤ T.ρ) {n : X → X → ℤ}
     (hn : ∀ a b c, D.Simp {a, b, c} → n a c = n a b + n b c) {p₀ : E}
     (hp₀ : p₀ ∈ D.Theta ε R ν t δ r) :
-    ∃ f : E → ℝ, ContDiffAt ℝ ∞ f p₀ ∧ ∀ᶠ p in 𝓝 p₀, p ∈ D.Theta ε R ν t δ r →
+    ∃ f : E → ℝ, (∀ᶠ p in 𝓝 p₀, ContDiffAt ℝ ∞ f p) ∧ ∀ᶠ p in 𝓝 p₀, p ∈ D.Theta ε R ν t δ r →
       T.height r n p = (f p : AddCircle (1 : ℝ)) := by
   classical
   have hρ := T.ρ_pos
@@ -342,11 +342,12 @@ theorem height_smooth (hr0 : 0 < r) (hr : 8 * r ≤ T.ρ) {n : X → X → ℤ}
     · simp only [if_neg h]
       exact Complex.ofRealCLM.contDiff.comp
         (contDiff_const.sub ((contDiff_chi r).comp (hw a.1)))
-  have hQs : ∀ u, ContDiffAt ℝ ∞ (Q u) p₀ := by
-    intro u
-    have hπ : ContDiffAt ℝ ∞ (T.π U) p₀ :=
-      (T.smooth_π U hU).contDiffAt ((T.isOpen U).mem_nhds hp₀U)
-    exact hπ.add ((((T.smooth U hU).contDiffAt).comp p₀ hπ).clm_apply (hzs u).contDiffAt)
+  have hQs' : ∀ u, ∀ p ∈ T.U U, ContDiffAt ℝ ∞ (Q u) p := by
+    intro u p hp
+    have hπ : ContDiffAt ℝ ∞ (T.π U) p :=
+      (T.smooth_π U hU).contDiffAt ((T.isOpen U).mem_nhds hp)
+    exact hπ.add ((((T.smooth U hU).contDiffAt).comp p hπ).clm_apply (hzs u).contDiffAt)
+  have hQs : ∀ u, ContDiffAt ℝ ∞ (Q u) p₀ := fun u => hQs' u p₀ hp₀U
   have near : ∀ᶠ p in 𝓝 p₀, (∀ a ∈ U, ‖D.w a p‖ ≤ T.ρ) ∧
       (∀ a ∉ U, 2 * r < ‖D.w a p‖) ∧ ‖D.w v p‖ < r := by
     refine Filter.Eventually.and ?_ (Filter.Eventually.and ?_ ?_)
@@ -380,14 +381,19 @@ theorem height_smooth (hr0 : 0 < r) (hr : 8 * r ≤ T.ρ) {n : X → X → ℤ}
     obtain ⟨h1, h2, -⟩ := near.self_of_nhds
     rw [← hQ_eq p₀ hp₀ h1 h2 u]
     exact T.hat_ne_zero hr0 hr2 hp₀
-  have hd : ∀ u, ∃ f : ℂ → ℝ, ContDiffAt ℝ ∞ f (D.w u (Q u p₀)) ∧
+  have hd : ∀ u, ∃ f : ℂ → ℝ, (∀ᶠ w in 𝓝 (D.w u (Q u p₀)), ContDiffAt ℝ ∞ f w) ∧
       ∀ᶠ w in 𝓝 (D.w u (Q u p₀)), dir r w = (f w : AddCircle (1 : ℝ)) :=
     fun u => dir_smooth r (hne0 u)
   choose f hf hfe using hd
   refine ⟨fun p => (∑ u, D.tau r u p * n v u) + ∑ u, f u (D.w u (Q u p)), ?_, ?_⟩
-  · refine ContDiffAt.add (ContDiffAt.sum fun u _ => ?_) (ContDiffAt.sum fun u _ => ?_)
+  · have hc : ∀ u, ContinuousAt (fun p => D.w u (Q u p)) p₀ := fun u =>
+      (hw u).continuous.continuousAt.comp (hQs u).continuousAt
+    have h1 : ∀ᶠ p in 𝓝 p₀, ∀ u, ContDiffAt ℝ ∞ (f u) (D.w u (Q u p)) :=
+      eventually_all.2 fun u => (hc u).tendsto.eventually (hf u)
+    filter_upwards [h1, (T.isOpen U).eventually_mem hp₀U] with p h1 h2
+    refine ContDiffAt.add (ContDiffAt.sum fun u _ => ?_) (ContDiffAt.sum fun u _ => ?_)
     · exact (D.contDiff_tau r u).contDiffAt.mul contDiffAt_const
-    · exact (hf u).comp p₀ ((hw u).contDiffAt.comp p₀ (hQs u))
+    · exact (h1 u).comp p ((hw u).contDiffAt.comp p (hQs' u p h2))
   · have hev : ∀ᶠ p in 𝓝 p₀, ∀ u,
         dir r (D.w u (Q u p)) = (f u (D.w u (Q u p)) : AddCircle (1 : ℝ)) := by
       refine eventually_all.2 fun u => ?_

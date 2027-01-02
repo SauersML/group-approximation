@@ -122,14 +122,18 @@ theorem contDiffAt_arg {z : ℂ} (hz : z ∈ Complex.slitPlane) : ContDiffAt ℝ
 
 /-- **The direction is smooth away from `0`**: near each point it has a smooth lift. -/
 theorem dir_smooth (r : ℝ) {w₀ : ℂ} (hw : w₀ ≠ 0) :
-    ∃ f : ℂ → ℝ, ContDiffAt ℝ ∞ f w₀ ∧ ∀ᶠ w in 𝓝 w₀, dir r w = (f w : AddCircle (1 : ℝ)) := by
+    ∃ f : ℂ → ℝ, (∀ᶠ w in 𝓝 w₀, ContDiffAt ℝ ∞ f w) ∧
+      ∀ᶠ w in 𝓝 w₀, dir r w = (f w : AddCircle (1 : ℝ)) := by
   by_cases h : -w₀ ∈ Complex.slitPlane
   · refine ⟨fun w => dirVal r w (-w).arg, ?_, Eventually.of_forall fun _ => rfl⟩
-    have ha : ContDiffAt ℝ ∞ (fun w : ℂ => (-w).arg) w₀ :=
-      (contDiffAt_arg h).comp w₀ contDiff_neg.contDiffAt
-    have hc := (contDiff_chi r).contDiffAt (x := w₀)
+    have ho : ∀ᶠ w in 𝓝 w₀, -w ∈ Complex.slitPlane :=
+      (Complex.isOpen_slitPlane.preimage continuous_neg).mem_nhds h
+    refine ho.mono fun w hw => ?_
+    have ha : ContDiffAt ℝ ∞ (fun w : ℂ => (-w).arg) w :=
+      (contDiffAt_arg hw).comp w contDiff_neg.contDiffAt
+    have hc := (contDiff_chi r).contDiffAt (x := w)
     exact (hc.mul (ha.div_const _)).add
-      ((contDiffAt_const.sub hc).mul (contDiff_jay.contDiffAt.comp w₀ ha))
+      ((contDiffAt_const.sub hc).mul (contDiff_jay.contDiffAt.comp w ha))
   · have hpos : w₀ ∈ Complex.slitPlane := by
       rw [Complex.mem_slitPlane_iff] at h ⊢
       rw [not_or, not_lt, Ne, not_not, Complex.neg_re, Complex.neg_im, neg_eq_zero] at h
@@ -141,7 +145,8 @@ theorem dir_smooth (r : ℝ) {w₀ : ℂ} (hw : w₀ ≠ 0) :
       rw [not_or, not_lt, Ne, not_not, Complex.neg_re, Complex.neg_im, neg_eq_zero] at h
       exact ⟨by linarith [h.1], h.2⟩
     refine ⟨fun w => w.arg / (2 * π) + 1 / 2,
-      ((contDiffAt_arg hpos).div_const _).add contDiffAt_const, ?_⟩
+      (Complex.isOpen_slitPlane.eventually_mem hpos).mono fun w hw =>
+        ((contDiffAt_arg hw).div_const _).add contDiffAt_const, ?_⟩
     have hsmall : ∀ᶠ w in 𝓝 w₀, |w.arg| < π / 4 := by
       have := (contDiffAt_arg hpos).continuousAt.abs
       refine this.tendsto.eventually_lt_const ?_

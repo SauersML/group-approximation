@@ -51,12 +51,17 @@ CI: the step "Show the errors of all files at once" lists the errors of every fi
 * `Geometry/GraphL.lean`: `exists_unique_over`, the same for the planes of `L` over a point of `L_#`.
 * `Geometry/GraphSmooth.lean`: `contDiffAt_graph`, the point depends smoothly on the data.
 
-CI: library run green at 4a272ede83 (run 53245828210), no `sorry`.
+* `Geometry/Place.lean`: `exists_place`: an open `O ⊇ L_#` (`Lsh`) and a smooth `z` on `O` with
+  `(a, z a) ∈ W`, off all mirrors (`gfun > β/2`), cone condition `4 |im w| < -re w`, and the vertices with
+  `τ ≠ 0` over a point of `L_#` are in its simplex.  So `lambda : O -> W` is done.
 
-Next: assemble `z : O -> C` smooth near `L_#` and `lambda : O -> W` (`exists_unique_over` +
-`contDiffAt_graph`), then `lem:incl`, which needs `lem:Theta` and `lem:Y`. Still open: `lem:compl`,
-`lem:Y`, `lem:Theta`, `lem:torus` (the existing `Aspherical/Theta*.lean`, `TorusSpace.lean` do these for
-a fan model), the class `n` on `L`, `lem:U`, `lem:V`, the exchange, Davis, the degree argument.
+CI: library run green at 851e6da36d (run 53250910095), no `sorry`.
+
+Next: the smooth 4-manifold `W⁺` (regular level set of `(tauSum, h)`, `Smooth/LevelSet.lean`,
+`Geometry/WLevel.lean`) with `lambda` a smooth open embedding; then `lem:incl`, which needs `lem:Theta` and
+`lem:Y`. Still open: `lem:compl`, `lem:Y`, `lem:Theta`, `lem:torus` (the existing `Aspherical/Theta*.lean`,
+`TorusSpace.lean` do these for a fan model), the class `n` on `L`, `lem:U`, `lem:V`, the exchange, Davis,
+the degree argument.
 
 ## Open: `OpenDim4` (a `Witness 4`)
 DESIGN.md "from scratch" items 2-9, and:
