@@ -234,7 +234,9 @@ theorem gE_shift {e : Fin n → ℕ} (he : Valid m e) {ω ω' : LWeights m n} {s
       rw [p1, q1, h1 c]
       simp only [hP, hQ, hcorner]
       by_cases hA : e ⟨j, hjn⟩ < i
-      · rw [ite_eq_left hA, ite_eq_right (fun h => h.1 hA), add_zero]
+      · have hnc : ¬ (¬ e ⟨j, hjn⟩ < i
+            ∧ ¬ ∃ h : j ≠ 0, e ⟨j - 1, by omega⟩ ≤ i) := fun h => h.1 hA
+        rw [ite_eq_left hA, ite_eq_right hnc, add_zero]
         by_cases hB : ∃ h : j ≠ 0, e ⟨j - 1, by omega⟩ ≤ i
         · rw [ite_eq_left hB, max_add_add_right]; ring
         · rw [ite_eq_right hB, add_zero]
@@ -388,7 +390,7 @@ def shiftW (ω : LWeights m n) (S : Finset (Fin m × Fin n)) (s : ℝ) : LWeight
 
 theorem measurable_shiftW (S : Finset (Fin m × Fin n)) (s : ℝ) :
     Measurable fun ω : LWeights m n => shiftW ω S s := by
-  refine measurable_pi_lambda _ fun a => ?_
+  refine Measurable.of_eval fun a => ?_
   unfold shiftW
   split_ifs
   · exact (measurable_pi_apply a).add_const s
@@ -441,7 +443,7 @@ theorem lintegral_above {s : ℝ} (hs : 0 ≤ s) (S : Finset (Fin m × Fin n))
         ↔ s < y ∧ ω ∈ above S s := by
       intro ω y
       have hb : ∀ b ∈ S, Function.update ω a y b = ω b := fun b hb =>
-        Function.update_of_ne (fun h => ha (h ▸ hb)) _ _
+        Function.update_of_ne (fun h => ha (by rwa [h] at hb)) _ _
       simp only [above, Set.mem_ofPred_eq, forall_mem_insert, Function.update_self]
       exact and_congr_right fun _ => forall₂_congr fun b hb' => by rw [hb b hb']
     have hin : ∀ ω : LWeights m n,
@@ -502,7 +504,7 @@ theorem ae_ne_weight {a c : Fin m × Fin n} (hac : a ≠ c) :
   rw [ae_iff]
   simp only [ne_eq, not_not]
   rw [← lintegral_indicator_one hs,
-    lintegral_weight_update a (measurable_const.indicator hs)]
+    lintegral_weight_update a (measurable_one.indicator hs)]
   have : ∀ ω : LWeights m n, ∫⁻ y, ({ω : LWeights m n | ω a = ω c}.indicator 1)
       (Function.update ω a y) ∂expMeasure 1 = 0 := by
     intro ω
@@ -565,6 +567,7 @@ theorem exists_corner {e : Fin n → ℕ} (he : Valid m e) (h : ¬ ∀ j, e j = 
   have hk' : ¬ e k < m := fun hc =>
     absurd (hmin k (mem_filter.2 ⟨mem_univ _, hc⟩)) (not_le.2 hk)
   have := he.2 k
+  show e j < e k
   omega
 
 /-- **The first cell**: the law of the last passage value from the laws after one corner. -/
@@ -663,9 +666,10 @@ theorem lintegral_gE {e : Fin n → ℕ} (he : Valid m e) {φ : ℝ → ℝ≥0�
       · rw [Function.update_of_ne h, hω', Function.update_of_ne h]
         unfold shiftW
         by_cases ha : IsCorner e a
-        · rw [ite_eq_left (mem_erase.2 ⟨h, mem_filter.2 ⟨mem_univ _, ha⟩⟩), ite_eq_left ha]
-        · rw [ite_eq_right (fun h' => ha (mem_filter.1 (mem_of_mem_erase h')).2),
-            ite_eq_right ha, add_zero]
+        · have hm : a ∈ C.erase c := mem_erase.2 ⟨h, mem_filter.2 ⟨mem_univ _, ha⟩⟩
+          rw [ite_eq_left hm, ite_eq_left ha]
+        · have hm : a ∉ C.erase c := fun h' => ha (mem_filter.1 (mem_of_mem_erase h')).2
+          rw [ite_eq_right hm, ite_eq_right ha, add_zero]
     have hm0 : m ≠ 0 := by omega
     have hn0 : n ≠ 0 := by have := c.2.isLt; omega
     have hb : bOf e (m - 1) < n :=

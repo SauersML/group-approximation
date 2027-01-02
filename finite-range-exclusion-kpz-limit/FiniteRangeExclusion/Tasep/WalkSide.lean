@@ -23,9 +23,10 @@ open scoped Topology NNReal ENNReal
 
 namespace FiniteRangeExclusion.Tasep
 
-attribute [local irreducible] S
 
 open Donsker Airy
+
+attribute [local irreducible] S
 
 /-- Truncation to `[-M, M]`. -/
 noncomputable def clip (M x : ℝ) : ℝ := max (-M) (min x M)

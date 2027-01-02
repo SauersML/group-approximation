@@ -228,7 +228,7 @@ theorem measurePreserving_restrict_weights {m n m' n' : ℕ} (e : Fin m' × Fin 
   classical
   have h1 : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure one_pos
   have hm : Measurable fun (ω : LWeights m n) c => ω (e c) :=
-    measurable_pi_lambda _ fun c => measurable_pi_apply _
+    Measurable.of_eval fun c => measurable_pi_apply _
   refine ⟨hm, (Measure.pi_eq fun s hs => ?_)⟩
   set s' : Fin m × Fin n → Set ℝ := fun d =>
     if h : ∃ c, e c = d then s h.choose else Set.univ with hs'

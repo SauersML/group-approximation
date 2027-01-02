@@ -390,7 +390,7 @@ theorem hasFdd_of_tendsto {η : ℝ → Config} {a : ℝ → ℤ} {A : ℝ}
   -- the laws of the values and of the grid values
   set V : ℕ → Marks ℤ → Fin (k + 1) → ℝ := fun n ω p => gridHeight η a (Ts n) t (x p) ω with hV
   have hVm : ∀ n, Measurable (V n) := fun n =>
-    measurable_pi_lambda _ fun p => measurable_gridHeight η a (Ts n) t (x p)
+    Measurable.of_eval fun p => measurable_gridHeight η a (Ts n) t (x p)
   set μ : ℕ → ProbabilityMeasure (Fin (k + 1) → ℝ) := fun n =>
     ⟨(clockLaw ℤ).map (V n), Measure.isProbabilityMeasure_map (hVm n).aemeasurable⟩ with hμ
   have Em : Measurable (evalAt x) := (continuous_evalAt x).measurable
@@ -614,7 +614,7 @@ theorem eq_of_below {μ ν : Measure C(ℝ, ℝ)} [IsProbabilityMeasure μ] [IsP
         rw [e]
         exact key c
     set R : (Fin s.card → ℝ) → (s → ℝ) := fun v y => v ((s.orderIsoOfFin rfl).symm y) with hR
-    have Rm : Measurable R := measurable_pi_lambda _ fun y => measurable_pi_apply _
+    have Rm : Measurable R := Measurable.of_eval fun y => measurable_pi_apply _
     have e : (fun g : C(ℝ, ℝ) => fun y : s => g y) = R ∘ evalAt x := by
       funext g y
       change g y = g (x ((s.orderIsoOfFin rfl).symm y))
@@ -633,9 +633,9 @@ theorem eq_of_below {μ ν : Measure C(ℝ, ℝ)} [IsProbabilityMeasure μ] [IsP
     set s' : Finset ℝ := s.image fun q : ℚ => (q : ℝ) with hs'
     set R : (s' → ℝ) → (s → ℝ) := fun v q =>
       v ⟨((q : ℚ) : ℝ), mem_image_of_mem _ q.2⟩ with hR
-    have Rm : Measurable R := measurable_pi_lambda _ fun q => measurable_pi_apply _
+    have Rm : Measurable R := Measurable.of_eval fun q => measurable_pi_apply _
     have mr : Measurable fun (g : C(ℝ, ℝ)) (y : s') => g y :=
-      measurable_pi_lambda _ fun y => (continuous_eval_const (y : ℝ)).measurable
+      Measurable.of_eval fun y => (continuous_eval_const (y : ℝ)).measurable
     have e : (fun (g : C(ℝ, ℝ)) (q : s) => g ((q : ℚ) : ℝ))
         = R ∘ fun (g : C(ℝ, ℝ)) (y : s') => g y := rfl
     rw [e, ← Measure.map_map Rm mr, ← Measure.map_map Rm mr, fin s']

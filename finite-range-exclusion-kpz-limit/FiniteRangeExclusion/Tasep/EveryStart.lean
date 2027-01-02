@@ -1509,10 +1509,10 @@ theorem everyStartN_one : EveryStartN Bridge.tasep 1 := by
   -- the laws
   set V : ℝ → Marks ℤ → Fin (k + 1) → ℝ := fun T ω p => gridHeight η a T (t 0) (Z p) ω with hV
   have hVm : ∀ T, Measurable (V T) := fun T =>
-    measurable_pi_lambda _ fun p => measurable_gridHeight η a T (t 0) (Z p)
+    Measurable.of_eval fun p => measurable_gridHeight η a T (t 0) (Z p)
   set E : C(ℝ, ℝ) → Fin (k + 1) → ℝ := fun f p => f (Z p) with hE
   have hEm : Measurable E :=
-    measurable_pi_lambda _ fun p => (continuous_eval_const (Z p)).measurable
+    Measurable.of_eval fun p => (continuous_eval_const (Z p)).measurable
   set μ : ℝ → ProbabilityMeasure (Fin (k + 1) → ℝ) := fun T =>
     ⟨(clockLaw ℤ).map (V T), Measure.isProbabilityMeasure_map (hVm T).aemeasurable⟩ with hμ
   set ν : ProbabilityMeasure (Fin (k + 1) → ℝ) :=
@@ -1557,7 +1557,7 @@ theorem everyStartN_one : EveryStartN Bridge.tasep 1 := by
     -scaledHeight (exclusion Bridge.tasep) (drift Bridge.tasep) T ω (η T) (a T) (t 0) (Z p) with hH
   have hHm : ∀ T, Measurable (H T) := by
     intro T
-    refine measurable_pi_lambda _ fun p => Measurable.neg ?_
+    refine Measurable.of_eval fun p => Measurable.neg ?_
     have hc : ∀ x : ℤ, Measurable fun ω : Marks ℤ =>
         (heightOf (state (exclusion Bridge.tasep) ω (t 0 * T / drift Bridge.tasep) (η T)).1
           (a T + 2 * (state (exclusion Bridge.tasep) ω (t 0 * T / drift Bridge.tasep)

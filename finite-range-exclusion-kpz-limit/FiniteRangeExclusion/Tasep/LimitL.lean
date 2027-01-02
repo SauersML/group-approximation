@@ -25,9 +25,10 @@ open scoped ENNReal NNReal Topology Nat
 namespace FiniteRangeExclusion.Tasep
 
 -- unfolding these integrals in a unification never ends
-attribute [local irreducible] S scatterBM scatterInf hitValue hitValueInf
 
 open Airy Donsker Fredholm
+
+attribute [local irreducible] S scatterBM scatterInf hitValue hitValueInf
 
 theorem exists_le_cubic (k a b : ℝ) (hk : 0 < k) :
     ∃ C : ℝ, ∀ y : ℝ, 0 ≤ y → -(2 * k) * y ^ 3 + a * y ^ 2 + b * y ≤ -(k * y ^ 3) + C := by
