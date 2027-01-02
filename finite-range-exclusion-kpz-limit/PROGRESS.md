@@ -112,6 +112,12 @@ Needed from the process of the Challenge (whoever ports Harris): for finitely
 many TASEP particles the law of `state (exclusion (single 1 1))` is
 `Tasep.tasepRings` (semigroup of `Growth.Rings`).
 
+Two-sided limit written (T): `Continuum` (grid scattering -> Brownian
+scattering), `Splice` (`integral_mul_scatterBM`: barrier split at time 0),
+`Infinite` (horizon-uniform bounds, infinite horizon), `Full`
+(`tendsto_integral_twoSided`). Next: Fredholm domination of that kernel in
+(u,u'), matching it with `Challenge` `extKernel`, far-particle removal.
+
 ## Track D status (folder `Donsker/`, namespace `FiniteRangeExclusion.Donsker`)
 
 CI run 53232212501 (commit "fix equilibrium limit measurability"): no errors
