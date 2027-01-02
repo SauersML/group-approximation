@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
+public import SmoothAsphericalDimFour.Geometry.Cocycle
 public import SmoothAsphericalDimFour.Geometry.Embed
 public import SmoothAsphericalDimFour.Geometry.Lsharp
 
@@ -178,5 +179,10 @@ theorem exists_setup (Q : Finset VertL → Prop)
     have h := (hz a.1 a.2).2.2.2.1 u
     have := abs_nonneg (D.w u (a.1, z a.1)).im
     linarith
+
+/-- `exists_setup` applies to `L₁` and the cocycle `nL`. -/
+example : True := by
+  have := exists_setup SimpL₁ simpL₁_L nL nL_zero fun a b c h => nL_cocycle a b c h
+  trivial
 
 end SmoothAsphericalDimFour.Planes
