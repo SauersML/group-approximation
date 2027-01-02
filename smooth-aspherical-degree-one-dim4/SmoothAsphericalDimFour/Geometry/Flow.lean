@@ -185,7 +185,7 @@ theorem contDiffOn_flowFormula {U : Finset X} (hU : D.Simp U) :
   exact hπ.add ((((T.smooth U hU).comp_contDiffOn hπ)).clm_apply hz.contDiffOn)
 
 /-- **Near a point the flow is given by one smooth formula.** -/
-theorem flow_eq_formula (hr0 : 0 < r) (hr : r < T.ρ) {p0 p : E}
+theorem flow_eq_formula (hr0 : 0 < r) (hr : r < T.ρ) {p : E}
     (hp : p ∈ D.PP ε R ν t δ) (U : Finset X) (hU : ‖D.val U p‖ ≤ T.ρ)
     (hsub : D.supp r p ⊆ U) (s : ℝ) : T.flow r s p = T.flowFormula r U (s, p) := by
   obtain ⟨hS, heK, heq⟩ := T.of_near hp hU
