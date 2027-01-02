@@ -673,7 +673,8 @@ theorem tendsto_heights_of_oneTime (hd : 0 < drift p) (H : EveryStartN p 1)
     have mJ₀ : Measurable J₀ :=
       measurable_fst.fst.prodMk (measurable_pi_iff.2 fun a =>
         (continuous_eval_const (F := C(ℝ, ℝ)) (a.2 : ℝ)).measurable.comp
-          ((measurable_pi_apply a.1).comp (measurable_cons (n + 1))))
+          ((measurable_pi_apply a.1).comp ((measurable_cons (n + 1)).comp
+            (measurable_fst.snd.prodMk measurable_snd))))
     set J : ℝ → A × Marks ℤ → (Fin d → ℝ) × (Fin (n + 1 + 1) × s → ℝ) := fun T w =>
       (V T w.1, fun q => Fin.cases (motive := fun _ => ℝ) (-prof T (S T w.1) q.2)
         (fun i => -scaledHeight (exclusion p) (drift p) T w.2 (S T w.1).1 (S T w.1).2 (u i) q.2)
@@ -977,7 +978,6 @@ theorem tendsto_heights_of_oneTime (hd : 0 < drift p) (H : EveryStartN p 1)
               exact comb_r _ _ x
             | succ i =>
               simp only [Fin.cases_succ]
-              rfl
         simp only [eL, eR]
         exact fin
       have i2 : Integrable G2 ((μ.prod (clockLaw ℤ)).prod (clockLaw ℤ)) :=
