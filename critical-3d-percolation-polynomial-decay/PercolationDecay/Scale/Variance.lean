@@ -406,7 +406,7 @@ theorem variance_bound (q : Set.Icc (0 : ℝ) 1) (hq : 0 < (q : ℝ)) {s : ℝ} 
       have := mul_le_mul_of_nonneg_left PQ2 (Nat.cast_nonneg (α := ℝ) r)
       linarith
     have := mul_le_mul_of_nonneg_left (low.trans rPQ) (sq_nonneg s)
-    rw [pow_succ] at this
+    rw [pow_succ (2 : ℝ) n0] at this
     linarith only [this, n0']
   have t1 : 16 * Q ≤ s ^ 2 / 3 * (N * Q ^ 2) := by
     have : s ^ 2 * ((r : ℝ) * Q) ≤ s ^ 2 * (300 * N * Q) :=
