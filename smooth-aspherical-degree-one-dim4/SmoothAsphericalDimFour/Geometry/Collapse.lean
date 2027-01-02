@@ -278,3 +278,109 @@ theorem universal_of_edge (huv : u ≠ v) (huw : u ≠ w) (hvw : v ≠ w)
 end Edge
 
 end SmoothAsphericalDimFour.Aspherical
+
+/-! ## Sequences of moves -/
+
+namespace SmoothAsphericalDimFour.Aspherical
+
+variable {U : Type} [Fintype U] [DecidableEq U]
+
+/-- `(S', H')` is reached from `(S, H)` by removing dominated edges and dominated vertices.  The graph
+of the pair is the one induced by `H` on `S`. -/
+inductive Collapses (S : Finset U) (H : SimpleGraph U) : Finset U → SimpleGraph U → Prop
+  | refl : Collapses S H S H
+  | edge {S' : Finset U} {H' : SimpleGraph U} (h : Collapses S H S' H') (u v w : S')
+      (huv : u ≠ v) (huw : u ≠ w) (hvw : v ≠ w)
+      (hd : ∀ z : S', Close (H'.induce S') z u → Close (H'.induce S') z v →
+        Close (H'.induce S') z w) :
+      Collapses S H S' (delEdge H' u v)
+  | vertex {S' : Finset U} {H' : SimpleGraph U} (h : Collapses S H S' H') (u w : U)
+      (hw : w ∈ S') (huw : u ≠ w) (ha : H'.Adj u w)
+      (hd : ∀ z ∈ S', (z = u ∨ H'.Adj z u) → (z = w ∨ H'.Adj z w)) :
+      Collapses S H (S'.erase u) H'
+
+theorem Collapses.subset {S S' : Finset U} {H H' : SimpleGraph U} (h : Collapses S H S' H') :
+    S' ⊆ S := by
+  induction h with
+  | refl => exact subset_rfl
+  | edge _ _ _ _ _ _ _ _ ih => exact ih
+  | vertex _ _ _ _ _ _ _ ih => exact (Finset.erase_subset _ _).trans ih
+
+theorem Collapses.le {S S' : Finset U} {H H' : SimpleGraph U} (h : Collapses S H S' H') :
+    H' ≤ H := by
+  induction h with
+  | refl => exact le_rfl
+  | edge _ _ _ _ _ _ _ _ ih => exact (SimpleGraph.deleteEdges_le _).trans ih
+  | vertex _ _ _ _ _ _ _ ih => exact ih
+
+/-- The inclusion of the smaller complex. -/
+theorem Collapses.simplicial {S S' : Finset U} {H H' : SimpleGraph U} (h : Collapses S H S' H') :
+    IsSimplicial (H'.induce S') (H.induce S) (fun z : S' => ⟨z.1, h.subset z.2⟩) := by
+  rintro a b (rfl | hab)
+  · exact Or.inl rfl
+  · exact Or.inr (h.le hab)
+
+/-- **Universality goes up along a sequence of moves.** -/
+theorem Collapses.universal {S S' : Finset U} {H H' : SimpleGraph U} (h : Collapses S H S' H')
+    {Γ : Type} [Group Γ] (γ : Voltage (H.induce S) Γ) (hu : (γ.pull h.simplicial).IsUniversal) :
+    γ.IsUniversal := by
+  induction h with
+  | refl => exact hu
+  | @edge S' H' h u v w huv huw hvw hd ih =>
+    refine ih (universal_of_edge (H := H'.induce S') huv huw hvw hd (γ.pull h.simplicial) ?_)
+    have e : (delEdge H' (u : U) v).induce S' = delEdge (H'.induce S') u v := by
+      ext a b
+      simp only [delEdge, SimpleGraph.induce_adj, SimpleGraph.deleteEdges_adj,
+        Set.mem_singleton_iff, Sym2.eq_iff, Subtype.ext_iff]
+    revert hu
+    generalize (Collapses.edge h u v w huv huw hvw hd).simplicial = hs
+    revert hs
+    rw [e]
+    exact fun _ hu => hu
+  | @vertex S' H' h u w hw huw ha hd ih =>
+    refine ih ?_
+    by_cases hu' : u ∈ S'
+    swap
+    · revert hu
+      generalize (Collapses.vertex h u w hw huw ha hd).simplicial = hs
+      revert hs
+      rw [Finset.erase_of_notMem hu']
+      exact fun _ hu => hu
+    have hwe : w ∈ S'.erase u := Finset.mem_erase.2 ⟨huw.symm, hw⟩
+    set ι : (S'.erase u : Finset U) → S' := fun z => ⟨z.1, Finset.mem_of_mem_erase z.2⟩ with hι
+    set r : S' → (S'.erase u : Finset U) := fun z =>
+      if hz : z.1 = u then ⟨w, hwe⟩ else ⟨z.1, Finset.mem_erase.2 ⟨hz, z.2⟩⟩ with hr
+    have rval : ∀ z : S', (r z).1 = if z.1 = u then w else z.1 := by
+      intro z
+      simp only [hr]
+      split_ifs <;> rfl
+    have hclose : ∀ a b : S', Close (H'.induce S') a b ↔ a.1 = b.1 ∨ H'.Adj a.1 b.1 :=
+      fun a b => or_congr Subtype.ext_iff Iff.rfl
+    have hclose' : ∀ a b : (S'.erase u : Finset U),
+        Close (H'.induce (S'.erase u : Finset U)) a b ↔ a.1 = b.1 ∨ H'.Adj a.1 b.1 :=
+      fun a b => or_congr Subtype.ext_iff Iff.rfl
+    have hf : IsFold (H'.induce S') (H'.induce (S'.erase u : Finset U)) ι r := by
+      refine ⟨fun v => ?_, fun a b k => ?_, fun a b k => ?_, fun a b k => ?_⟩
+      · refine Subtype.ext ?_
+        rw [rval]
+        exact if_neg (Finset.mem_erase.1 v.2).1
+      · rw [hclose]
+        exact (hclose' a b).1 k
+      · rw [hclose']
+        rw [hclose] at k
+        rw [rval, rval]
+        split_ifs with h1 h2 h2
+        · exact Or.inl rfl
+        · have := hd b.1 b.2 (k.symm.imp (fun e => e.symm.trans h1) fun e => h1 ▸ e.symm)
+          exact this.imp Eq.symm fun e => e.symm
+        · exact hd a.1 a.2 (k.imp (fun e => e.trans h2) fun e => h2 ▸ e)
+        · exact k
+      · rw [hclose] at k ⊢
+        change a.1 = (r b).1 ∨ H'.Adj a.1 (r b).1
+        rw [rval]
+        split_ifs with h2
+        · exact hd a.1 a.2 (k.imp (fun e => e.trans h2) fun e => h2 ▸ e)
+        · exact k
+    exact universal_of_fold hf (γ.pull h.simplicial) hu
+
+end SmoothAsphericalDimFour.Aspherical
