@@ -161,11 +161,11 @@ theorem lppB_le_finset {κ : Type*} {b : ℕ → ℕ} (hb : Antitone b) (S : Fin
       · simp only [hγ, ite_eq_left hc]
         exact Or.inl le_rfl
       · simp only [hγ, ite_eq_right hc]
-        rcases h i j hp with h | ⟨k, hk, h⟩
-        · exact Or.inl h
-        rcases mem_insert.1 hk with rfl | hk
-        · exact absurd h hc
-        · exact Or.inr ⟨k, hk, h⟩
+        rcases h i j hp with h' | ⟨k, hk, h'⟩
+        · exact Or.inl h'
+        rcases mem_insert.1 hk with hka | hk
+        · exact absurd (hka ▸ h') hc
+        · exact Or.inr ⟨k, hk, h'⟩
     rcases ih h3 h2 with h | ⟨k, hk, h⟩
     · exact Or.inl h
     · exact Or.inr ⟨k, mem_insert_of_mem hk, h⟩
@@ -229,7 +229,9 @@ theorem measurePreserving_restrict_weights {m n m' n' : ℕ} (e : Fin m' × Fin 
   have h1 : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure one_pos
   have hm : Measurable fun (ω : LWeights m n) c => ω (e c) :=
     Measurable.of_eval fun c => measurable_pi_apply _
-  refine ⟨hm, (Measure.pi_eq fun s hs => ?_)⟩
+  refine ⟨hm, ?_⟩
+  conv_rhs => unfold weightLaw
+  refine (Measure.pi_eq fun s hs => ?_).symm
   set s' : Fin m × Fin n → Set ℝ := fun d =>
     if h : ∃ c, e c = d then s h.choose else Set.univ with hs'
   have hs'e : ∀ c, s' (e c) = s c := by
@@ -407,7 +409,7 @@ theorem measure_block_le {m n : ℕ} {b : ℕ → ℕ} (hb : Antitone b) {i₁ j
           simp only [hA, hB]
           linarith
         have hshift := lppB_le_shift hb (β := β ω) (β' := β') (ω := wext ω) (i₁ := i₁)
-          (j₁ := j₁) (q := q) (M := M ω)
+          (j₁ := j₁) (q := q) (M := M ω) (i := m) (j := n)
           (S := ∑ a ∈ range m, ∑ c ∈ range n, wext ω a c) hw'
           (fun i j _ => sum_wext_le hω b i j)
           (hM ω) (fun i j => le_max_right _ _)

@@ -479,10 +479,8 @@ theorem tendsto_det_Kent {α : Type*} {l : Filter α} [l.IsCountablyGenerated] {
     set F : Fin k → ℝ → ℝ := fun q =>
       (Ioi (s q - 1)).indicator fun u => B * Real.exp (-(2 * γ) * u) with hF
     have hFi : ∀ q, Integrable (F q) := fun q =>
-      IntegrableOn.integrable_indicator (show IntegrableOn
-          (fun u => B * Real.exp (-(2 * γ) * u)) (Ioi (s q - 1)) from
-        (exp_neg_integrableOn_Ioi (s q - 1) (by linarith : 0 < 2 * γ)).const_mul B)
-        measurableSet_Ioi
+      (integrable_indicator_iff measurableSet_Ioi).2
+        ((exp_neg_integrableOn_Ioi (s q - 1) (by linarith : 0 < 2 * γ)).const_mul B)
     have h1 : Integrable (fun x : Fin k × ℝ => ∑ q, (if x.1 = q then (1 : ℝ) else 0) * F q x.2) μ :=
       integrable_finsetSum _ fun q _ =>
         Integrable.mul_prod (f := fun p : Fin k => if p = q then (1 : ℝ) else 0) (g := F q)
