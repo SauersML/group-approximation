@@ -114,7 +114,11 @@ many TASEP particles the law of `state (exclusion (single 1 1))` is
 
 ## Track D status (folder `Donsker/`, namespace `FiniteRangeExclusion.Donsker`)
 
-Files (all up to `ChainLaw` and `Stationary` green on CI; newer ones in CI):
+CI run 53232212501 (commit "fix equilibrium limit measurability"): no errors
+in any `Donsker/` file. `ExclusionEquilibrium`, `EquilibriumOne`, `Main` were
+only checked file by file, as `Bridge/` files they import had errors (F).
+
+Files:
 * `Approx`: `ConvLaw`, approximation theorem (Billingsley 3.2), extended
   continuous mapping with bounded conditional expectations.
 * `Maximal`, `Weighted`, `Walk`: `donsker` (two-sided, weighted norm, any iid
