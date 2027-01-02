@@ -40,6 +40,7 @@ theorem continuous_clip (M : ℝ) : Continuous (clip M) :=
 
 variable {α : Type*} {l : Filter α}
 
+set_option maxHeartbeats 1600000 in
 /-- **The walk side.** A bound for all starting points, and the limit from almost every one. -/
 theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α → ℕ} {v' c : α → ℤ}
     {y : α → ℕ → ℤ} {h : ℝ → ℝ} {T X D C : ℝ} (hT : 0 < T) (hC : 0 ≤ C)
@@ -78,12 +79,8 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
     (∀ j ≤ m' i, |δ i * (y i j + 2 * j - c i)| ≤ C * (1 + δ i ^ 2 * j)) with hGood
   -- the number of levels
   have hm3 : Tendsto (fun i => δ i ^ 3 * m' i) l (𝓝 (T / 2)) := by
-    have h1 := ((htime.div_const 4).sub (h0.mul hD)).add (h0.mul (h0.mul hX) |>.congr
-      fun i => rfl)
-    have e : 2 * T / 4 - 0 * D + 0 * (0 * X) = T / 2 := by ring
-    rw [e] at h1
-    have h2 := ((htime.div_const 4).sub (h0.mul hD)).add ((h0.mul hX))
-    have e2 : 2 * T / 4 - 0 * D + 0 * X = T / 2 := by ring
+    have h2 := ((htime.div_const 4).sub (h0.mul (h0.mul hD))).add (h0.mul hX)
+    have e2 : 2 * T / 4 - 0 * (0 * D) + 0 * X = T / 2 := by ring
     rw [e2] at h2
     refine h2.congr fun i => ?_
     ring
@@ -350,12 +347,12 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
       exact_mod_cast le_of_mul_le_mul_left h5 (pow_pos hd 2)
     have hp0 : ∀ᶠ q in F, 0 ≤ v' q.1 - q.2.2 + (m' q.1 - q.2.1 : ℕ) := by
       filter_upwards [hG, hjm,
-        (hδF.mul f3).eventually_le_const (show 0 * z < 2 by rw [zero_mul]; norm_num)]
+        ((hδF.pow 2).mul f3).eventually_le_const
+          (show (0 : ℝ) ^ 2 * z < T / 8 by
+            rw [zero_pow two_ne_zero, zero_mul]; positivity)]
         with q a1 a2 a4
-      refine hpos q.1 a1 q.2.1 (g₂ q) q.2.2 a2 rfl ?_
-      have := abs_nonneg a
-      simp only [Function.comp] at a4
-      linarith
+      refine hpos q.1 a1 q.2.1 q.2.2 a2 ?_
+      exact a4
     have hsc : Scaling F (fun q => δ q.1) (fun q => (v' q.1 - q.2.2 + (m' q.1 - q.2.1 : ℕ)).toNat)
         (fun q => -((m' q.1 - q.2.1 : ℕ) : ℤ)) (fun q => t q.1) T (X - σ) (D + z) := by
       have e1 : ∀ᶠ q in F, (((v' q.1 - q.2.2 + (m' q.1 - q.2.1 : ℕ)).toNat : ℕ) : ℝ)
@@ -465,7 +462,7 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
     have h1 : ∀ z, h σ < z → |S T (X - σ) (D + z)| ≤ M := by
       intro z hz
       haveI := hne σ z hσ hz hl
-      exact le_of_tendsto (hcv σ z).abs (.of_forall fun q => hBtM' _ _ _)
+      exact le_of_tendsto (hcv σ z).abs (.of_forall fun q => hBtM' q.1 q.2.1 q.2.2)
     rcases eq_or_lt_of_le hz with rfl | hz
     · refine le_of_tendsto (hc.continuousWithinAt (s := Ioi (h σ))) ?_
       exact eventually_nhdsWithin_of_forall fun z hz => h1 z hz
@@ -487,7 +484,7 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
       rw [Real.exp_neg, ← div_eq_mul_inv, div_le_iff₀ (Real.exp_pos _)]
       refine h1.trans (mul_le_mul_of_nonneg_left ?_ he.le)
       have := Real.add_one_le_exp (κ * (δ i ^ 2 * j) ^ 3)
-      linarith
+      all_goals linarith
     · exact (continuous_clip M).comp ((continuous_S hT).comp
         ((continuous_const.sub continuous_fst).prodMk (continuous_const.add continuous_snd)))
     intro σ z e he
@@ -496,7 +493,7 @@ theorem tendsto_walk_side [l.IsCountablyGenerated] {δ t : α → ℝ} {m' : α 
       rcases eq_or_neBot (Fl σ z) with hbot | hne'
       · rw [hbot]; exact tendsto_bot
       have hle : |S T (X - σ) (D + z)| ≤ M :=
-        le_of_tendsto h2.abs (.of_forall fun q => hBtM' _ _ _)
+        le_of_tendsto h2.abs (.of_forall fun q => hBtM' q.1 q.2.1 q.2.2)
       simp only [hBl]
       rwa [clip_of_abs_le hle]
     set F := Fl σ z with hF

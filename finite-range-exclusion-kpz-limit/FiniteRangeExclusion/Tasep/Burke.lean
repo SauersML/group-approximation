@@ -112,10 +112,9 @@ theorem lintegral_expPair {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (h : �
       ← lintegral_const_mul _ mk']
     refine lintegral_congr fun y => ?_
     have hky : Measurable fun d : ℝ => f (y + d, y) := by fun_prop
+    have mm : Measurable fun d => exponentialPDF α d * f (y + d, y) := (pm α).mul hky
     rw [← lintegral_add_left_eq_self (fun x => G1 x y) y, lintegral_expMeasure α hky,
-      ← lintegral_const_mul _ ((pm α).mul hky), ← lintegral_const_mul]
-    swap
-    · exact (pm α).mul hky
+      ← lintegral_const_mul _ mm, ← lintegral_const_mul _ (mm.const_mul (exponentialPDF 1 y))]
     refine lintegral_congr fun d => ?_
     simp only [hG1, hF]
     by_cases hd : 0 ≤ d
@@ -132,10 +131,9 @@ theorem lintegral_expPair {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (h : �
     rw [lintegral_expMeasure 1 mk, ← lintegral_const_mul _ mk']
     refine lintegral_congr fun x => ?_
     have hkx : Measurable fun d : ℝ => f (x, x + d) := by fun_prop
+    have mm : Measurable fun d => exponentialPDF β d * f (x, x + d) := (pm β).mul hkx
     rw [← lintegral_add_left_eq_self (fun y => G2 x y) x, lintegral_expMeasure β hkx,
-      ← lintegral_const_mul _ ((pm β).mul hkx), ← lintegral_const_mul]
-    swap
-    · exact (pm β).mul hkx
+      ← lintegral_const_mul _ mm, ← lintegral_const_mul _ (mm.const_mul (exponentialPDF 1 x))]
     refine lintegral_congr_ae ?_
     filter_upwards [Measure.ae_ne volume (0 : ℝ)] with d hd0
     simp only [hG2, hF]
