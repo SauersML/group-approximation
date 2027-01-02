@@ -56,11 +56,18 @@ theorem LeftSmall.exists_integrable_mul_exp {a : ℝ → ℝ} (ha : LeftSmall a)
     have := mul_le_mul_of_nonneg_right (show M + 1 ≤ l from hl) hv.le
     linarith
 
+theorem tendsto_div_succ (T : ℝ≥0) :
+    Tendsto (fun i : ℕ => T / ((i : ℝ≥0) + 1)) atTop (𝓝 0) := by
+  have h : Tendsto (fun i : ℕ => (T : ℝ) / ((i : ℝ) + 1)) atTop (𝓝 0) :=
+    (tendsto_atTop_add_const_right _ (1 : ℝ) tendsto_natCast_atTop_atTop).const_div_atTop _
+  rw [← NNReal.tendsto_coe]
+  simpa only [NNReal.coe_div, NNReal.coe_add, NNReal.coe_natCast, NNReal.coe_one,
+    NNReal.coe_zero] using h
+
 theorem continuous_airyValue {t : ℝ} (ht : 0 < t) (y u c : ℝ) :
-    Continuous (Function.uncurry fun (τ : ℝ≥0) (p : ℝ) => S t (y - ((τ : ℝ) - c)) (u - p)) :=
-  (continuous_S ht).comp ((continuous_const.sub
-    ((NNReal.continuous_coe.comp continuous_fst).sub continuous_const)).prodMk
-    (continuous_const.sub continuous_snd))
+    Continuous (Function.uncurry fun (τ : ℝ≥0) (p : ℝ) => S t (y - ((τ : ℝ) - c)) (u - p)) := by
+  have h1 : Continuous fun q : ℝ≥0 × ℝ => (y - ((q.1 : ℝ) - c), u - q.2) := by fun_prop
+  exact (continuous_S ht).comp h1
 
 theorem measurable_scatter (s : ℝ≥0) (c : ℝ) {b : ℕ → ℝ} {B : ℕ → ℝ → ℝ}
     (hB : ∀ j, Measurable (B j)) (n j : ℕ) : Measurable (scatter s c b B n j) := by
@@ -118,9 +125,7 @@ theorem integral_mul_scatterBM {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   set M : ℕ → ℕ := fun i => ⌊R / s i⌋₊ with hM
   have hs0 : ∀ i, 0 < s i := fun i => div_pos hL (by positivity)
   have hsz : Tendsto s atTop (𝓝 0) := by
-    have h1 : Tendsto (fun i : ℕ => (i : ℝ≥0) + 1) atTop atTop :=
-      tendsto_atTop_mono (fun i => le_self_add) tendsto_natCast_atTop_atTop
-    exact Tendsto.const_div_atTop h1 L
+    exact tendsto_div_succ L
   have hNs : ∀ i, (N i : ℝ≥0) * s i = L := by
     intro i
     simp only [hN, hs, Nat.cast_add_one]
@@ -245,7 +250,7 @@ theorem integral_mul_scatterBM {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   have hgrid : ∀ i, ∫ v, a v * Gi i v
       = ∫ w, (Mi i w * Bw w + Aw w * Pi i w - Mi i w * Pi i w) := by
     intro i
-    have h1 := integral_mul_scatter_twoSided (s i) ht x x' u u' h (M i) (N i)
+    have h1 := integral_mul_scatter_twoSided (s := s i) ht x x' u u' h (M i) (N i)
     have c1 : ∀ k : ℕ, ((k : ℝ) - (N i)) * (s i : ℝ) = (((k : ℝ≥0) * s i : ℝ≥0) : ℝ) - L := by
       intro k
       rw [sub_mul, hNsR, NNReal.coe_mul, NNReal.coe_natCast]

@@ -65,9 +65,7 @@ theorem Decays.aestronglyMeasurable_scatterBM [IsProbabilityMeasure P] (hW : Sta
   set s : ℕ → ℝ≥0 := fun i => T / (i + 1) with hs
   have hs0 : ∀ i, 0 < s i := fun i => div_pos hT (by positivity)
   have hsz : Tendsto s atTop (𝓝 0) := by
-    have hh : Tendsto (fun i : ℕ => (i : ℝ≥0) + 1) atTop atTop :=
-      tendsto_atTop_mono (fun i => le_self_add) tendsto_natCast_atTop_atTop
-    exact Tendsto.const_div_atTop hh T
+    exact tendsto_div_succ T
   have hns : ∀ i, ((i + 1 : ℕ) : ℝ≥0) * s i = T := by
     intro i
     simp only [hs, Nat.cast_add_one]
@@ -75,9 +73,9 @@ theorem Decays.aestronglyMeasurable_scatterBM [IsProbabilityMeasure P] (hW : Sta
   have hn : Tendsto (fun i => ((i + 1 : ℕ) : ℝ≥0) * s i) atTop (𝓝 T) := by
     simp only [hns]
     exact tendsto_const_nhds
-  have hk : ∀ i k, k ≤ i + 1 → (k : ℝ≥0) * s i ≤ T := fun i k hk =>
+  have hk : ∀ (i k : ℕ), k ≤ i + 1 → (k : ℝ≥0) * s i ≤ T := fun i k hk =>
     (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hk) zero_le).trans_eq (hns i)
-  have hH : ∀ i k, k ≤ i + 1 → β (k * s i) ≤ A * (1 + T) := by
+  have hH : ∀ (i k : ℕ), k ≤ i + 1 → β (k * s i) ≤ A * (1 + T) := by
     intro i k hki
     refine (h.barrier_le _).trans (mul_le_mul_of_nonneg_left (add_le_add le_rfl ?_)
       h.nonneg_slope)

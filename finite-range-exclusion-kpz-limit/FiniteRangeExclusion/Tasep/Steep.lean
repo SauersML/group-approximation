@@ -273,9 +273,8 @@ theorem Sbar_eq_core {r : ℝ} (h0 : 0 < r) (h2 : r < 2) (t : ℝ) (k : ℕ) (w 
     (Sbar t k w v' : ℂ) = (-1) ^ k * (2 : ℂ) ^ (-(v' - w)) * cexp (t / 2)
       * core (v' - w + k).toNat (-(k : ℤ)) t r := by
   rw [Sbar_eq_zero_circle (half_pos h0) (by linarith) t k w v', core, mul_assoc, mul_assoc,
-    ← avg_const_mul, ← avg_const_mul]
-  congr 2
-  funext θ
+    ← avg_const_mul, ← avg_const_mul, ← avg_const_mul, ← avg_const_mul]
+  refine congrArg avg (funext fun θ => ?_)
   have e0 : circleMap 0 (r / 2) θ = circleMap 0 r θ / 2 := by
     simp only [circleMap_zero]
     push_cast
@@ -491,7 +490,7 @@ theorem core_div_eq (p : ℕ) (q : ℤ) (t r : ℝ) {δ : ℝ} (hδ : 0 < δ) :
     rw [periodic_circleMap 0 r θ]
   have h1 : ∫ θ in (0 : ℝ)..2 * π, coreFun p q t r θ
       = ∫ θ in (-π)..π, coreFun p q t r θ := by
-    have h := hper.intervalIntegral_add_eq 0 (-π)
+    have h := Function.Periodic.intervalIntegral_add_eq hper 0 (-π)
     have e : -π + 2 * π = π := by ring
     rwa [zero_add, e] at h
   have hπ : -(π / δ) ≤ π / δ := by
@@ -761,6 +760,7 @@ theorem Scaling.tendsto_core [l.IsCountablyGenerated] (h : Scaling l δ p q t T 
     rw [neg_mul, ← sub_eq_add_neg]
   rw [hline] at hdct
   refine (hdct.const_mul (2 * π : ℂ)⁻¹).congr' (h.pos.mono fun i hp => ?_)
+  dsimp only
   rw [core_div_eq _ _ _ _ hp, integral_indicator measurableSet_Ioc]
 
 /-- The limit is the kernel `S`. -/

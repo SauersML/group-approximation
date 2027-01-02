@@ -60,7 +60,7 @@ theorem abs_scatter_le_exp (s : ℝ≥0) {b : ℕ → ℝ} {B : ℕ → ℝ → 
       intro z
       rw [Real.norm_eq_abs]
       refine (ih (i + 1) (by omega) (by omega) _).trans_eq ?_
-      rw [hC, mul_assoc, ← Real.exp_add]
+      rw [hC, mul_assoc K, ← Real.exp_add]
       congr 2
       ring
     have h3 : |shift s (√2) (scatter s (√2) b B m (i + 1)) w|
@@ -77,7 +77,7 @@ theorem abs_scatter_le_exp (s : ℝ≥0) {b : ℕ → ℝ} {B : ℕ → ℝ → 
       congr 1
       rw [neg_sq, mul_pow, Real.sq_sqrt zero_le_two]
       ring
-    rw [h4, hC, mul_assoc, ← Real.exp_add]
+    rw [h4, hC, mul_assoc K, ← Real.exp_add]
     congr 2
     push_cast
     ring
@@ -192,9 +192,7 @@ theorem ae_aestronglyMeasurable_hitValue [IsProbabilityMeasure P] (hW : Standard
   set s : ℕ → ℝ≥0 := fun i => T / (i + 1) with hs
   have hs0 : ∀ i, 0 < s i := fun i => div_pos hT (by positivity)
   have hsz : Tendsto s atTop (𝓝 0) := by
-    have hh : Tendsto (fun i : ℕ => (i : ℝ≥0) + 1) atTop atTop :=
-      tendsto_atTop_mono (fun i => le_self_add) tendsto_natCast_atTop_atTop
-    exact Tendsto.const_div_atTop hh T
+    exact tendsto_div_succ T
   have hn : Tendsto (fun i => ((i + 1 : ℕ) : ℝ≥0) * s i) atTop (𝓝 T) := by
     refine tendsto_const_nhds.congr fun i => ?_
     simp only [hs, Nat.cast_add_one]
@@ -211,7 +209,7 @@ theorem ae_aestronglyMeasurable_hitValue [IsProbabilityMeasure P] (hW : Standard
       (fun k => (h.cont_value.comp (continuous_const.prodMk continuous_id)).measurable) (i + 1) 0
     exact (hp.comp (measurable_const.prodMk m)).aestronglyMeasurable
   filter_upwards [hv1, hv2] with ω a1 a2
-  exact tendsto_pathVal (hW.continuous ω) (hW.zero ω) h.cont_barrier h.cont_value hs hs0 hn a1
+  exact tendsto_pathVal (hW.continuous ω) (hW.zero ω) h.cont_barrier h.cont_value hs0 hsz hn a1
     fun hh => a2 (eq_of_hit_eq (hgc ω) hT hh)
 
 /-- A bound for scattering that does not depend on the time horizon. -/
@@ -229,9 +227,7 @@ theorem Decays.exists_bound [IsProbabilityMeasure P] (hW : StandardBM P W) (ht :
   set s : ℕ → ℝ≥0 := fun i => T / (i + 1) with hs
   have hs0 : ∀ i, 0 < s i := fun i => div_pos hT (by positivity)
   have hsz : Tendsto s atTop (𝓝 0) := by
-    have hh : Tendsto (fun i : ℕ => (i : ℝ≥0) + 1) atTop atTop :=
-      tendsto_atTop_mono (fun i => le_self_add) tendsto_natCast_atTop_atTop
-    exact Tendsto.const_div_atTop hh T
+    exact tendsto_div_succ T
   have hns : ∀ i, ((i + 1 : ℕ) : ℝ≥0) * s i = T := by
     intro i
     simp only [hs, Nat.cast_add_one]
@@ -239,9 +235,9 @@ theorem Decays.exists_bound [IsProbabilityMeasure P] (hW : StandardBM P W) (ht :
   have hn : Tendsto (fun i => ((i + 1 : ℕ) : ℝ≥0) * s i) atTop (𝓝 T) := by
     simp only [hns]
     exact tendsto_const_nhds
-  have hk : ∀ i k, k ≤ i + 1 → (k : ℝ≥0) * s i ≤ T := fun i k hk =>
+  have hk : ∀ (i k : ℕ), k ≤ i + 1 → (k : ℝ≥0) * s i ≤ T := fun i k hk =>
     (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hk) zero_le).trans_eq (hns i)
-  have hH : ∀ i k, k ≤ i + 1 → β (k * s i) ≤ A * (1 + T) := by
+  have hH : ∀ (i k : ℕ), k ≤ i + 1 → β (k * s i) ≤ A * (1 + T) := by
     intro i k hki
     refine (h.barrier_le _).trans (mul_le_mul_of_nonneg_left (add_le_add le_rfl ?_) hA)
     exact_mod_cast hk i k hki
