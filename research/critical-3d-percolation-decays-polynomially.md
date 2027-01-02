@@ -31,10 +31,11 @@ Our searches of 1 January 2027 (arXiv, Zenodo, web) found these. So nothing on t
 
 ## Lean
 
-Package `critical-3d-percolation-polynomial-decay` on the `palomar-packages` branch, Lean and Mathlib 4.37.0. The registry preflight passes at commit cf884ef04b; it is not submitted to the registry. Only the three standard axioms are used. The two compared theorems are, for bond percolation on `Z^3`:
+Package `critical-3d-percolation-polynomial-decay` on the `palomar-packages` branch, Lean and Mathlib 4.37.0. The registry preflight passes at commit 4a4952303b; it is not submitted to the registry. Only the three standard axioms are used. The compared theorems are, for bond percolation on `Z^3`:
 
 - `critical_bond_one_arm_polynomial_decay`: `pi(n) ≤ C n^(-a)` at `p_c` for all `n ≥ 1`;
-- `critical_bond_percolation_probability_le_power`: `theta(p) ≤ C (p - p_c)^b` for `p` in `[p_c, 1]`.
+- `critical_bond_percolation_probability_le_power`: `theta(p) ≤ C (p - p_c)^b` for `p` in `[p_c, 1]`;
+- `bond_critical_point_nontrivial`: `0 < p_c < 1` (classical).
 
 The proof follows Feng's paper and reuses the block exploration of OpenAI's Lean proof (Apache-2.0). It is a second formalization: Demin's is earlier and covers more. Site percolation and `d > 3` are not in ours.
 
