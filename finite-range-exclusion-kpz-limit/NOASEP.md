@@ -77,7 +77,10 @@ drifted height (`v t` added at time `t`), so that their masses stay of order
 `Exact/Loss` (Newman's covers; `P` keeps covers; the loss over a part of the
 time is at most the loss over all of it).  The slopes `a<0<b` follow by time
 reversal (reverse time and turn upside down: `F` and `G` change places).
-This last step has not been checked by the second reader.
+(Checked by the author, not by the second reader: the adjoint of `R_c` upside
+down is `R_c`; `k = -h` turns the slopes `(a, b)` into `(-a, -b)`; decreasing
+functions of `h` are increasing in `k`; the shift of the weight by the drift
+`v T` cancels `e^(lam T)` up to `O(T^-2)` in the exponent.)
 
 So the corner limit of every asymmetric exclusion process follows from that of
 TASEP.  Then `Growth/Law` and `Growth/Starts` of main (relative to
