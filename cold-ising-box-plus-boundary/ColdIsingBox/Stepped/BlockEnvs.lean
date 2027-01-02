@@ -7,6 +7,7 @@ module
 public import Mathlib
 public import ColdIsingBox.Stepped.MirrorEnv
 public import ColdIsingBox.Stepped.FieldDeco
+public import ColdIsingBox.Stepped.EnvShift
 
 /-!
 # Environments of a normal block in a large cube (P7 L12)
@@ -65,5 +66,42 @@ theorem Block.envs {B : Block r N₀ s} (h : B.Normal) {E : ℕ} (hE : B.exc + B
       omega
     rw [← hc, e]
     exact ⟨_, 2 * E + 4, B.env_mir h hE w bound hH le_rfl r4 sizes, r5⟩
+
+/-- **The environment of a normal block in a translated cube**, with the step of the block. -/
+theorem Block.env_at {B : Block r N₀ s} (h : B.Normal) {E : ℕ} (hE : B.exc + B.n ≤ E)
+    (w : Cell 2) {K H L M : ℕ} (hK : B.side E + |w 0| + |w 1| ≤ K) (hH : 8 ≤ H)
+    (room : Room H (2 * E + 4)) (sizes : Sizes 2 L H M (Groups.cube (0 : Cell 2) K))
+    (sizes' : Sizes 2 L H M ((Groups.cube (0 : Cell 2) K).image fun x ↦ x + w)) :
+    Env (stepG 0 B.c₁ B.c₂) ((Groups.cube (0 : Cell 2) K).image fun x ↦ x + w) H L M (2 * E + 3)
+      (rest B.b) (family B.b) := by
+  have tall : 4 * (2 * E + 4) ≤ H := room.room
+  have r3 : Room H (2 * E + 3) := ⟨by omega, by omega⟩
+  have moved := env_shift w le_rfl (B.env h hE w hK hH le_rfl r3 sizes) sizes'
+  have e : (fun x ↦ B.b (x + w)) = (tr (-w)).map B.b := by
+    funext x
+    rw [tr_apply, sub_neg_eq_add]
+  have good := B.good
+  obtain ⟨t1, t2⟩ := family_tr (w := -w) good.near good.few
+  have g : (fun x ↦ stepG (-w 0) (B.c₁ - w 1) (B.c₂ - w 1) (x - w)) = stepG 0 B.c₁ B.c₂ := by
+    funext x
+    unfold stepG
+    simp only [Pi.sub_apply]
+    refine if_congr ?_ rfl rfl
+    by_cases c : x 0 ≤ 0
+    · rw [if_pos c, if_pos (by omega)]
+      omega
+    · rw [if_neg c, if_neg (by omega)]
+      omega
+  have back : ∀ a : Cell 2 → Col, (tr w).map ((tr (-w)).map a) = a := fun a ↦ by
+    funext x
+    rw [tr_apply, tr_apply, sub_neg_eq_add, sub_add_cancel]
+  have base : (tr w).map (rest fun x ↦ B.b (x + w)) = rest B.b := by
+    rw [e, t1, back]
+  have walls : (family fun x ↦ B.b (x + w)).image (tr w).map = family B.b := by
+    rw [e, t2, image_image]
+    conv_rhs => rw [← image_id (s := family B.b)]
+    exact image_congr fun a _ ↦ back a
+  rw [g, base, walls] at moved
+  exact moved
 
 end ColdIsing.Stepped
