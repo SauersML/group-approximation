@@ -416,3 +416,11 @@ environments (`eb`) for the block fields of cuts.  Blocks produced by `exists_cu
 be `Normal`, and `BlockLow.env` is only for normal blocks; either add normality to `IsCut` (check
 `exists_block`) or prove environments for cut blocks directly.  Mirror equivariance of the class
 sum needs an analogue of `Flip.lean` (`sum_stepWeight_flip`) for `mir`.
+
+Cut blocks are now `Block.Normal` (`IsCut.normal`, `exists_block_normal`), so `eb` of
+`exists_words_ge` asks only for normal blocks; `BlockEnvs.lean` (`Block.envs`) gives `Envs` for
+a normal block in a large cube.  Mirror half of `thMean` is done without new equivariance
+(`ThetaMirror.thRaw_mir_eq_box`, `abs_thetas_sub_thMean_le`): the flipped class is a translate
+of the mirrored one and `thetas_flip` applies.  `LogMass.exists_log_mass` is the passage from
+`log mass` to a sum over cell sets with explicit error sums.  Remaining in L10: combine with
+`sum_theta_diff_le` (with `thMean`) and `sum_large_sets_le` into the bound on `log rho`.
