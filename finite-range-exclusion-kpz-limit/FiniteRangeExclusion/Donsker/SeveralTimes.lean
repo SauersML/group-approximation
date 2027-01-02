@@ -514,11 +514,24 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : EveryStartN p 1) (Ht : TightAt 
         exact (continuous_apply i).comp continuous_snd
       · simp only [hΨ, if_neg h]
         exact (continuous_apply i).comp continuous_fst
-    have conv := randomStart_compact IH (clockLaw ℤ) S mS even_S (κ (t 0) (-h₀)) hlaw hlin
-      κ hκ n n u u0 um τ' X X (Fb.compContinuous ⟨Ψ, cΨ⟩)
-    have lim : ∫ g, chainMean κ (m + 1) (increments u) g
-          (fun r => (Fb.compContinuous ⟨Ψ, cΨ⟩)
-            (fun i => r (τ' i) (X i), fun j => g (X j))) ∂(κ (t 0) (-h₀)) =
+    set ν₀ : Measure ((Fin 0 → ℝ) × C(ℝ, ℝ)) :=
+      (κ (t 0) (-h₀)).map (fun g => (Fin.elim0, g)) with hν₀
+    have me : Measurable fun g : C(ℝ, ℝ) => ((Fin.elim0 : Fin 0 → ℝ), g) :=
+      measurable_const.prodMk measurable_id
+    have : IsProbabilityMeasure ν₀ := Measure.isProbabilityMeasure_map me.aemeasurable
+    have hlaw0 : ∀ G : (Fin 0 → ℝ) × C(ℝ, ℝ) →ᵇ ℝ,
+        Tendsto (fun T => ∫ ω, G (Fin.elim0, -prof T (S T ω)) ∂(clockLaw ℤ)) atTop
+          (𝓝 (∫ z, G z ∂ν₀)) := by
+      intro G
+      rw [hν₀, integral_map me.aemeasurable G.continuous.aestronglyMeasurable]
+      exact hlaw (G.compContinuous ⟨fun g => (Fin.elim0, g),
+        continuous_const.prodMk continuous_id⟩)
+    have conv := randomStart_compact IH (clockLaw ℤ) S mS even_S
+      (fun _ _ => (Fin.elim0 : Fin 0 → ℝ)) (fun _ => measurable_const) ν₀ hlaw0 hlin
+      κ hκ n n u u0 um τ' X X (Fb.compContinuous ⟨fun z => Ψ z.2, cΨ.comp continuous_snd⟩)
+    have lim : ∫ z, chainMean κ (m + 1) (increments u) z.2
+          (fun r => (Fb.compContinuous ⟨fun z => Ψ z.2, cΨ.comp continuous_snd⟩)
+            (z.1, (fun i => r (τ' i) (X i), fun j => z.2 (X j)))) ∂ν₀ =
         ∫ r, Fl (π r) ∂(chainKernel κ (m + 2) (increments t) (-h₀)) := by
       have bπ : ∀ r, |Fl (π r)| ≤ ‖Fl 0‖ + C := fun r => by
         rw [← Real.norm_eq_abs]
@@ -555,7 +568,25 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : EveryStartN p 1) (Ht : TightAt 
       have sm : StronglyMeasurable M :=
         stronglyMeasurable_chainMean κ (m + 1) (increments u) mku (A := C(ℝ, ℝ)) id
           measurable_id _ mcons
-      rw [r]
+      have sm' : AEStronglyMeasurable (fun z : (Fin 0 → ℝ) × C(ℝ, ℝ) =>
+          chainMean κ (m + 1) (increments u) z.2
+            (fun r => (Fb.compContinuous ⟨fun z => Ψ z.2, cΨ.comp continuous_snd⟩)
+              (z.1, (fun i => r (τ' i) (X i), fun j => z.2 (X j))))) ν₀ := by
+        have e : (fun z : (Fin 0 → ℝ) × C(ℝ, ℝ) => chainMean κ (m + 1) (increments u) z.2
+            (fun r => (Fb.compContinuous ⟨fun z => Ψ z.2, cΨ.comp continuous_snd⟩)
+              (z.1, (fun i => r (τ' i) (X i), fun j => z.2 (X j))))) =
+            fun z => chainMean κ (m + 1) (increments u) z.2
+              (fun r => Fl (Ψ (fun i => r (τ' i) (X i), fun j => z.2 (X j)))) := rfl
+        rw [e]
+        refine (stronglyMeasurable_chainMean κ (m + 1) (increments u) mku
+          (A := (Fin 0 → ℝ) × C(ℝ, ℝ)) Prod.snd measurable_snd _ ?_).aestronglyMeasurable
+        refine (hK.continuous.comp cΨ).measurable.comp ((measurable_pi_iff.2 fun i => ?_).prodMk
+          (measurable_pi_iff.2 fun j => ?_))
+        · exact (continuous_eval_const (X i)).measurable.comp
+            ((measurable_pi_apply _).comp measurable_snd)
+        · exact (continuous_eval_const (F := C(ℝ, ℝ)) (X j)).measurable.comp
+            measurable_fst.snd
+      rw [r, hν₀, integral_map me.aemeasurable (hν₀ ▸ sm')]
       refine integral_congr_ae (ae_of_all _ fun g => ?_)
       change chainMean κ (m + 1) (increments u) g _ = chainMean κ (m + 1) (increments u) g _
       congr 1
@@ -567,9 +598,10 @@ theorem everyStartN_succ (hd : 0 < drift p) (H : EveryStartN p 1) (Ht : TightAt 
       · simp only [hΨ, hπ, if_neg h]
         rw [← succτ i h, Fin.cons_succ]
     rw [lim] at conv
-    have iZ : ∀ T, ∫ w, (Fb.compContinuous ⟨Ψ, cΨ⟩) (fun i =>
+    have iZ : ∀ T, ∫ w, (Fb.compContinuous ⟨fun z => Ψ z.2, cΨ.comp continuous_snd⟩)
+          ((Fin.elim0 : Fin 0 → ℝ), (fun i =>
           -scaledHeight (exclusion p) (drift p) T w.2 (S T w.1).1 (S T w.1).2 (u (τ' i)) (X i),
-          fun j => -prof T (S T w.1) (X j)) ∂((clockLaw ℤ).prod (clockLaw ℤ)) =
+          fun j => -prof T (S T w.1) (X j))) ∂((clockLaw ℤ).prod (clockLaw ℤ)) =
         ∫ w, Fl (Z T w) ∂((clockLaw ℤ).prod (clockLaw ℤ)) := by
       intro T
       refine integral_congr_ae (ae_of_all _ fun w => ?_)
