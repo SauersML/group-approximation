@@ -21,11 +21,13 @@ set_option autoImplicit false
 
 open MeasureTheory Set Metric Filter Real
 open ProximityRoutesKPZ.Cut ProximityRoutesKPZ.Irregular ProximityRoutesKPZ.Law
-open ProximityRoutesKPZ.Explore PoissonContent
+open ProximityRoutesKPZ.Explore
 open scoped ENNReal Topology
 
 namespace ProximityRoutesKPZ
 namespace Ch3
+
+open PoissonContent
 
 /-- The weights of Proposition 8.1 beat every power of the radius. -/
 lemma summable_scale (m : ℕ) :

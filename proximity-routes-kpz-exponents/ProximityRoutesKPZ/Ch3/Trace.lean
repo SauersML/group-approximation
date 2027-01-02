@@ -28,7 +28,7 @@ open Cut
 variable {M : Map}
 
 /-- The points which a walk passes through. -/
-def Trace : List ℂ → Set ℂ
+noncomputable def Trace : List ℂ → Set ℂ
   | [] => ∅
   | [a] => {a}
   | a :: b :: r => segment ℝ a b ∪ Trace (b :: r)
