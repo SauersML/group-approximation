@@ -81,7 +81,8 @@ lemma segment_ray {a f : ℂ} {T σ : ℝ} (T0 : 0 ≤ T) (e : f = a + ((σ * T 
   obtain ⟨u, hu, ez⟩ := hz
   refine ⟨u * T, mul_nonneg hu.1 T0, ?_⟩
   dsimp only
-  rw [← ez, e, Complex.real_smul]
+  change _ = a + u • (f - a)
+  rw [e, Complex.real_smul]
   push_cast
   ring
 
@@ -262,6 +263,7 @@ lemma routes_false (h : Valid M) {p p' : ℂ} {R : ℝ} (R0 : 0 < R) (far : 2 * 
       z ∈ Ray a (σ k) ∧ (z.re < 0 ∨ M.n < z.re) := by
     intro k a z ha hz
     obtain ⟨s, s0, e⟩ := hz
+    replace s0 : 0 ≤ s := s0
     refine ⟨⟨T + s, add_nonneg T0 s0, ?_⟩, ?_⟩
     · dsimp only at e ⊢
       rw [← e]
