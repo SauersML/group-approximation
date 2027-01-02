@@ -132,12 +132,12 @@ theorem proj_jumpPath [NeZero (2 * m)] {r : ℕ} (hr : r < m) (hm : r + 1 < 2 * 
         exact hA.1
       rw [e]
       simpa only [Bool.not_true, decide_eq_false_iff_not] using (hI.not_up _).not_right.1
-        (not_not.2 hU')
+        hU'
     by_cases h2 : (y : ZMod (2 * m)) = (x : ZMod (2 * m)) + (v : ZMod (2 * m))
     · rw [if_pos (Or.inr h2), h2]
       have e : (proj h).1 y = false := by
         simp only [proj, decide_eq_false_iff_not, h2]
-        exact (h.2.not_up _).not_right.1 (not_not.2 hA.2)
+        exact (h.2.not_up _).not_right.1 hA.2
       rw [e]
       simpa only [Bool.not_false, decide_eq_true_eq] using hD'
     · rw [if_neg (not_or.2 ⟨h1, h2⟩)]
