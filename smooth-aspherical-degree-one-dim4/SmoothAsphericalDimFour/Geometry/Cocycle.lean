@@ -240,7 +240,10 @@ def centresL₁ : Finset (Fin 4 → ℤ) := squaresL₁.toFinset.biUnion centres
 
 theorem centresL₁_subset : centresL₁ ⊆ centresL := by
   intro c hc
-  obtain ⟨sq, hsq, h⟩ := Finset.mem_biUnion.1 hc
+  unfold centresL₁ at hc
+  unfold centresL
+  rw [Finset.mem_biUnion] at hc
+  obtain ⟨sq, hsq, h⟩ := hc
   exact Finset.mem_biUnion.2 ⟨sq, List.mem_toFinset.2 (check_sub sq (List.mem_toFinset.1 hsq)), h⟩
 
 theorem code_add_unit (v : Fin 4 → ℤ) (i : Fin 4) (a : ℤ) :
@@ -327,6 +330,7 @@ theorem nL_cocycle (a b c : VertL)
     nL a c = nL a b + nL b c := by
   rcases h with h | ⟨t, ht, hs⟩
   · exact absurd h (Finset.Nonempty.map (Finset.insert_nonempty _ _)).ne_empty
+  unfold centresL at ht
   have key := of_allTri check_cocycle t ht
   rw [beq_iff_eq] at key
   have mem : ∀ x : VertL, x ∈ ({a, b, c} : Finset VertL) →
@@ -357,6 +361,7 @@ theorem nL_zero (U : Finset VertL)
   · rw [Finset.map_eq_empty] at h
     rw [h] at ha
     exact absurd ha (Finset.notMem_empty a)
+  unfold centresL₁ at ht
   have key := of_allTri check_zero t ht
   simp only [Bool.and_eq_true, beq_iff_eq] at key
   obtain ⟨⟨k1, k2⟩, k3⟩ := key

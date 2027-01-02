@@ -28,7 +28,7 @@ namespace SmoothAsphericalDimFour.Geometry
 
 namespace PlaneData
 
-open SmoothAsphericalDimFour
+open SmoothAsphericalDimFour.Aspherical
 
 variable {E : Type*} {X : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fintype X] [DecidableEq X] [Nonempty X] (D : PlaneData E X)
