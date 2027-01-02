@@ -144,6 +144,7 @@ theorem integral_geoChar (j d : ℕ) (hd : 1 ≤ d) :
         have := two_sub_exp_ne_zero θ
         field_simp
       rw [this, div_pow]
+      clear_value z
       ring
     rw [e1] at h
     refine h.congr_fun fun n => ?_
@@ -154,7 +155,7 @@ theorem integral_geoChar (j d : ℕ) (hd : 1 ≤ d) :
       push_cast
       ring
     simp only [hF]
-    rw [e2, hz, div_pow, div_pow, one_div, inv_pow]
+    rw [e2, hz]
     ring
   have h := intervalIntegral.hasSum_integral_of_dominated_convergence (μ := volume)
     (a := -π) (b := π) (F := F)
