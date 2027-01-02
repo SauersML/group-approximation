@@ -119,6 +119,7 @@ theorem det_Kt_levels (hm : Function.Injective m) (y : Fin (n + 1) → ℤ) (t :
 
 end Level
 
+set_option maxHeartbeats 1600000 in
 /-- A finite determinant as a Fredholm determinant on a union of cells of `Fin k × ℝ`. -/
 theorem fredholmDet_cells {k : ℕ} (a : Fin k → ℕ) (b : Fin k → ℝ) {δ : ℝ} (hδ : 0 < δ)
     (K : Fin k → ℤ → Fin k → ℤ → ℝ) :

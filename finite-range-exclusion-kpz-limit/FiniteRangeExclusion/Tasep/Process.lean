@@ -286,6 +286,7 @@ theorem transP_eq_D {m : ℕ} {y x : Fin (m + 1) → ℤ} (hy : StrictAnti y) (h
   exact sub_eq_zero.1 (key _ x hx rfl t)
 
 open scoped Classical in
+set_option maxHeartbeats 1600000 in
 /-- **The determinantal formula for TASEP.** The probability that for every `k` the particle `k`
 is at least `a k` to the right of the start of the last particle. -/
 theorem tasep_prob_eq_det {m : ℕ} {y : Fin (m + 1) → ℤ} (hy : StrictAnti y) (a : ℕ → ℕ) {t : ℝ}

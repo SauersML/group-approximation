@@ -115,6 +115,7 @@ theorem h0_zero (ζ : Config) : h0 ζ 0 = 0 := by
   rw [heightAt_zero]
   simp
 
+set_option maxHeartbeats 1600000 in
 /-- The height is near the line everywhere. -/
 theorem offLine_small {ε : ℝ} (hε : 0 < ε) : ∃ M : ℝ, 0 ≤ M ∧ ∀ τ : ℝ, 1 ≤ τ →
     ∀ (ν : Measure Bool) [IsProbabilityMeasure ν],
@@ -239,6 +240,7 @@ theorem offLine_small {ε : ℝ} (hε : 0 < ε) : ∃ M : ℝ, 0 ≤ M ∧ ∀ �
     linarith
   exact ENNReal.toReal_le_of_le_ofReal hε.le total
 
+set_option maxHeartbeats 1600000 in
 /-- The height has a small modulus of continuity. -/
 theorem rough_small {ε e L : ℝ} (hε : 0 < ε) (he : 0 < e) (hL : 0 < L) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ τ : ℝ in atTop, ∀ (ν : Measure Bool) [IsProbabilityMeasure ν],

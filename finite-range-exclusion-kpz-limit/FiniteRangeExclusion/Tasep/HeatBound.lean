@@ -96,6 +96,7 @@ theorem integral_negBinomial {r : ℝ} (h0 : 0 < r) (h1 : r < 1) (j d : ℕ) (hd
     have : ∀ n : ℕ, ((n + j + 1 : ℕ) - (d : ℕ) : ℤ) ≠ 0 := fun n => by omega
     simp only [if_neg (this _), mul_zero, tsum_zero]
 
+set_option maxHeartbeats 1600000 in
 theorem choose_mul_pow_le {r : ℝ} (h0 : 1 / 3 ≤ r) (h1 : r ≤ 2 / 3) (j d : ℕ) (hd : 1 ≤ d) :
     ((d - 1).choose j : ℝ) * r ^ d
       ≤ (r / (1 - r)) ^ (j + 1) * (5 / Real.sqrt (j + 1)) := by

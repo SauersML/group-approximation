@@ -568,6 +568,7 @@ theorem hasDerivAt_configMean (hf : Measurable f) (hB : ∀ η, 0 ≤ f η ∧ f
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [boxRings_rate, one_mul, each k, base]
 
+set_option maxHeartbeats 1600000 in
 /-- The generator against the product measure leaves the two boundary terms. -/
 theorem integral_generator {H : Config → ℝ} (hH : Measurable H) (hHB : ∀ η, |H η| ≤ B) (N : ℕ) :
     ∫ η, ∑ x ∈ Finset.Icc (-(N : ℤ)) N,
@@ -682,6 +683,7 @@ theorem stronglyMeasurable_configMean (hf : Measurable f) (hB : ∀ η, 0 ≤ f 
       (Rings.hasDerivAt_semi (tame_config hB N η) u _).continuousAt
   exact c.comp (continuous_id.max continuous_const)
 
+set_option maxHeartbeats 1600000 in
 /-- The box mean against the product measure hardly moves. -/
 theorem tendsto_integral_configMean (hf : Measurable f) (hB : ∀ η, 0 ≤ f η ∧ f η ≤ B)
     (hB1 : 1 ≤ B)
@@ -1339,6 +1341,7 @@ theorem le_gen_cutFlux (K N : ℕ) (hK0 : 0 < K) (hN : 1 ≤ N) (η : Config) (z
     rw [one, hb]
     linarith
 
+set_option maxHeartbeats 1600000 in
 theorem le_boxMean_cutFlux (K N : ℕ) (hK : 0 < K) (hN : 1 ≤ N) {t : ℝ} (ht : 0 ≤ t)
     (η : Config) :
     (∫ s in Ioc 0 t, configMean atBond N (max s 0) η) - t ^ 2 / K

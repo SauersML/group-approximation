@@ -266,6 +266,7 @@ theorem lintegral_coe_bcf {A E : Type*} [MeasurableSpace A] [TopologicalSpace E]
   refine lintegral_congr fun z => ?_
   rw [hΨ, ENNReal.ofReal_coe_nnreal]
 
+set_option maxHeartbeats 1600000 in
 /-- **Continuous convergence of the stopped values.** -/
 theorem tendsto_walkVal (H : WalkScaling l δ n y w c B h Bl a M) {β : Type*} {m : Filter β}
     {i : β → α} (hi : Tendsto i m l) {u : β → ℤ → ℕ} {x : ℝ →ᵇ ℝ} {p : β → ℝ →ᵇ ℝ}
@@ -550,6 +551,7 @@ theorem abs_stopVal_le_of_bound {y : ℕ → ℤ} {B : ℕ → ℤ → ℝ} {M :
     · exact hB _ _
     · exact ih _ _ _
 
+set_option maxHeartbeats 1600000 in
 /-- **The walk expectation converges to the Brownian expectation.** -/
 theorem tendsto_walkSum [l.IsCountablyGenerated] (H : WalkScaling l δ n y w c B h Bl a M)
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}

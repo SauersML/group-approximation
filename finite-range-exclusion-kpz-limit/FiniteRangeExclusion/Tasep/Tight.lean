@@ -39,6 +39,7 @@ theorem ev_bern (β : ℝ) : ∀ᶠ τ : ℝ in atTop, |β / τ| ≤ 1 ∧ meanS
     linarith
   exact ⟨this, meanStep_bern this⟩
 
+set_option maxHeartbeats 1600000 in
 /-- **The linear bound.** -/
 theorem height_linear {A ε : ℝ} (hA : 0 ≤ A) (hε : 0 < ε) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ᶠ τ : ℝ in atTop, ∀ (η : Config) (a : ℤ), Even a →
@@ -385,6 +386,7 @@ theorem good_incr (ν : Measure Bool) [IsProbabilityMeasure ν] {C M e W δ τ :
   refine le_trans (le_of_eq (congrArg _ ?_)) this
   ring
 
+set_option maxHeartbeats 1600000 in
 /-- **The modulus of continuity.** -/
 theorem height_modulus {A ε L e : ℝ} (hA : 0 ≤ A) (hε : 0 < ε) (hL : 0 < L) (he : 0 < e) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ τ : ℝ in atTop, ∀ (η : Config) (a : ℤ), Even a →

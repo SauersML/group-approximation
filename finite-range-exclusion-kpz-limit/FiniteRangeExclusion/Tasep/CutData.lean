@@ -176,6 +176,7 @@ theorem semi_lastPassed_eq {M : ℕ} {y : Fin (M + 1) → ℤ} (hy : StrictAnti 
   · rw [if_pos h, if_neg (not_lt.2 h), add_zero]
   · rw [if_neg (not_le.2 h), if_pos h, zero_add]
 
+set_option maxHeartbeats 1600000 in
 /-- The change of the probability for one particle when the front is removed. -/
 theorem single_cut_bound {A B L T N : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
     (hL : 100 + B + 10 * A ≤ L) (hT : 100 + 10 * A + 10 * B + 10 * L ≤ T)

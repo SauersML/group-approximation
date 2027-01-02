@@ -28,6 +28,7 @@ variable {ι Ω' E : Type*} {l : Filter ι} [MeasurableSpace Ω'] [PseudoMetricS
 
 section Mapping
 
+set_option maxHeartbeats 1600000 in
 /-- The upper bound in the extended continuous mapping theorem. -/
 theorem eventually_integral_le_of_ae_convergence [l.IsCountablyGenerated] [l.NeBot]
     [∀ i, IsProbabilityMeasure (μ i)] [IsProbabilityMeasure P']

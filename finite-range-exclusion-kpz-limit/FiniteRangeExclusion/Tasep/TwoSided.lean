@@ -80,6 +80,7 @@ theorem iterate_shift_S {t : ℝ} (ht : 0 < t) (y U : ℝ) (k : ℕ) :
       ring
     rwa [e] at this
 
+set_option maxHeartbeats 1600000 in
 /-- **The two sided kernel on a grid.** -/
 theorem integral_mul_scatter_twoSided {t : ℝ} (ht : 0 < t) (x x' u u' : ℝ) (h : ℝ → ℝ)
     (M N : ℕ) :

@@ -150,6 +150,7 @@ theorem state_walk_dev {r₁ r₂ θ x : ℝ} (h1 : 1 / 4 ≤ r₁) (h2 : 1 / 4 
   · exact (walk_dev_le r2 hθ (by linarith) hk2).trans
       (ENNReal.ofReal_le_ofReal (bound r₂ k₂ h2 hP2))
 
+set_option maxHeartbeats 1600000 in
 /-- The exponent of a far term, at the base rate `w₀`. -/
 theorem far_exponent {T e s y V w₀ : ℝ} {m n : ℕ} (hT : 16 ≤ T) (he : 1 / T ≤ e)
     (he8 : e ≤ 1 / 8) (hw1 : 7 / 16 ≤ w₀) (hw2 : w₀ ≤ 9 / 16)
@@ -298,6 +299,7 @@ theorem far_exponent {T e s y V w₀ : ℝ} {m n : ℕ} (hT : 16 ≤ T) (he : 1 
   rw [add_mul] at csum
   linarith
 
+set_option maxHeartbeats 1600000 in
 /-- **Lower tail at the scale `T`**, at the base rate `w₀`. -/
 theorem weight_lower_tail_scaled {b : ℕ → ℕ} (hb : Antitone b) (hbn : ∀ i, b i ≤ n)
     {T e s x θ C w₀ : ℝ} {P Q₁ Q₂ : ℕ} (hT : 16 ≤ T) (hs : 0 ≤ s) (he : 1 / T ≤ e)

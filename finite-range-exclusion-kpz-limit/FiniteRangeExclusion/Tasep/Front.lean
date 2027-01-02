@@ -74,6 +74,7 @@ section
 
 variable {α : Type*} {l : Filter α} [l.IsCountablyGenerated] {k : ℕ}
 
+set_option maxHeartbeats 1600000 in
 /-- **Two sided data, one time**, when the observed particles are ordered for every index. -/
 theorem tendsto_front_prob_of_mono {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ} (hW : IsBrownianReal W P)

@@ -87,6 +87,7 @@ theorem FarDecay.aestronglyMeasurable_scatterBM [IsProbabilityMeasure P] (hW : S
   exact ae_tendsto_scatter hW h.cont_barrier h.cont_value h.nonneg_const hs0 hsz
     (n := fun i => i + 1) hT hn hH (fun i k _ p hp => h.bounded _ p hp)
 
+set_option maxHeartbeats 1600000 in
 /-- **The limit of the two sided kernel.** -/
 theorem tendsto_integral_twoSided [IsProbabilityMeasure P] (hW : StandardBM P W) (ht : 0 < t)
     (x x' u u' : ℝ) {h : ℝ → ℝ} (hh : Continuous h) (hA : ∀ y, |h y| ≤ A * (1 + |y|))

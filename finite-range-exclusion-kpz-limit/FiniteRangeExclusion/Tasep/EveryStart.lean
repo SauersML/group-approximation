@@ -70,6 +70,7 @@ theorem extKernel_mirror {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) (W : 
 
 /-! ## Convergence of distribution functions -/
 
+set_option maxHeartbeats 1600000 in
 theorem tendsto_of_cdf {α : Type*} {l : Filter α} [l.IsCountablyGenerated] {d : ℕ}
     (μ : α → ProbabilityMeasure (Fin d → ℝ)) (ν : ProbabilityMeasure (Fin d → ℝ))
     (h : ∀ s : Fin d → ℝ, Tendsto (fun i => (μ i : Measure (Fin d → ℝ)).real
@@ -292,6 +293,7 @@ theorem card_positions_filter (η : Config) (M : ℕ) (z : ℤ) :
     obtain ⟨j, hj⟩ := exists_positions h1
     exact ⟨j, mem_filter.2 ⟨mem_univ _, hj.symm ▸ h2⟩, hj⟩
 
+set_option maxHeartbeats 1600000 in
 /-- A free clock does not carry the last particle far. -/
 theorem semi_far_le {m : ℕ} {y : Fin (m + 1) → ℤ} (hy : StrictAnti y) (K : ℕ) {t : ℝ}
     (ht : 0 ≤ t) :
@@ -459,6 +461,7 @@ theorem abs_scaledHeight_sub_gridHeight {T : ℝ} (hT : 0 < T) (t X : ℝ) (ω :
 
 end
 
+set_option maxHeartbeats 1600000 in
 /-- **The distribution function of the heights at one time.** -/
 theorem tendsto_cdf_heights {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ} (hW : IsBrownianReal W P)
@@ -1447,6 +1450,7 @@ theorem tendsto_cdf_heights {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   simp only [Function.comp]
   ring
 
+set_option maxHeartbeats 1600000 in
 /-- **TASEP from every converging start, finitely many points, one time.** -/
 theorem everyStartN_one : EveryStartN Bridge.tasep 1 := by
   intro η a _ A hA h₀ hconv κ hκ n t ht _ τ X F

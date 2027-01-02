@@ -80,6 +80,7 @@ theorem card_cornerCells (e : Fin n → ℕ) (f : Fin n → ℝ) :
     have hm : e j < m := (mem_filter.1 hj').2.1
     exact ⟨(⟨e j, hm⟩, j), mem_filter.2 ⟨mem_univ _, hj', rfl⟩, rfl⟩
 
+set_option maxHeartbeats 1600000 in
 theorem lppTail_integral {e : Fin n → ℕ} (he : Valid m e) (hA : (cornerCells m e).Nonempty)
     {t : ℝ} (ht : 0 ≤ t) :
     lppTail m e t = Real.exp (-((cornerCells m e).card * t))
@@ -299,6 +300,7 @@ theorem nonneg_of_ge {y x : Fin (n + 1) → ℤ} (hy : StrictAnti y) (hyx : y �
   rw [Fin.val_last] at *
   omega
 
+set_option maxHeartbeats 1600000 in
 theorem eOf_move {y x : Fin (n + 1) → ℤ} (hy : StrictAnti y) (hx : StrictAnti x)
     (hyx : y ≤ x) (m : ℕ) (i : Fin (n + 1)) :
     eOf y m ((tasepRings (n + 1)).move i x)
@@ -409,6 +411,7 @@ theorem gen_tasepRings {N : ℕ} (g : (Fin N → ℤ) → ℝ) (x : Fin N → �
   have e : ∀ i, (tasepRings N).rate i = 1 := fun _ => rfl
   simp only [e, one_mul, sum_sub_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
 
+set_option maxHeartbeats 1600000 in
 /-- **TASEP is last passage percolation**. -/
 theorem semi_tasep_eq_lppTail {y : Fin (n + 1) → ℤ} (hy : StrictAnti y) (m : ℕ) {t : ℝ}
     (ht : 0 ≤ t) :

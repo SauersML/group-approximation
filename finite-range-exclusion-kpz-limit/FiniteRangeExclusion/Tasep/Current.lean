@@ -42,6 +42,7 @@ instance isProbabilityMeasure_jointLaw : IsProbabilityMeasure (jointLaw ν) := b
   unfold jointLaw
   infer_instance
 
+set_option maxHeartbeats 1600000 in
 /-- The numbers used in the upper tail of the current. -/
 theorem current_scales {τ M K h k₁ k₂ w : ℝ} (hτ : 400000 ≤ τ) (hM : 8000 ≤ M)
     (hMτ : M ≤ τ / 48) (hK : K = τ ^ 3 + M ^ 2 * τ / 64) (hw1 : 31 / 64 ≤ w) (hw2 : w ≤ 33 / 64)
@@ -148,6 +149,7 @@ theorem current_scales {τ M K h k₁ k₂ w : ℝ} (hτ : 400000 ≤ τ) (hM : 
 /-- The range of the walk in the upper tail. -/
 noncomputable def walkRange (β τ : ℝ) : ℕ := ⌈2 * β * τ ^ 2⌉₊ + 2
 
+set_option maxHeartbeats 1600000 in
 /-- **The upper tail** of the current, corrected by the initial walk. The constants do not depend
 on the density. -/
 theorem current_upper {β τ : ℝ} {M : ℕ} (hβ : 0 ≤ β) (hτ : 400000 + 32 * β ≤ τ)
@@ -494,6 +496,7 @@ noncomputable def cutCurrent (K : ℕ) (t : ℝ) (p : Config × Marks ℤ) : ℝ
 theorem cutCurrent_eq (K : ℕ) (t : ℝ) (p : Config × Marks ℤ) :
     cutCurrent K t p = max 0 (min (current t p.1 p.2 : ℝ) K) := rfl
 
+set_option maxHeartbeats 1600000 in
 /-- **The stationary current fluctuates by at most a multiple of `t ^ (1/3)`**, and the multiple
 grows at most linearly in the tilt. -/
 theorem current_tight :

@@ -79,6 +79,7 @@ theorem kernel_product_bound {c L y z : ℝ} (hc : 2 ≤ c) (hL : 0 ≤ L) (hy :
 
 variable {α : Type*} {l : Filter α}
 
+set_option maxHeartbeats 1600000 in
 /-- **The scaling limit of the main term of the kernel**, with its domination. -/
 theorem tendsto_kernel_main [l.IsCountablyGenerated] {δ t : α → ℝ} {m m' : α → ℕ}
     {v v' c : α → ℤ} {y : α → ℕ → ℤ} {h : ℝ → ℝ} {T Xp U Xq U' C : ℝ} (hT : 0 < T) (hC : 0 ≤ C)

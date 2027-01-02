@@ -79,6 +79,7 @@ theorem lppB_shift_le {b b' : ℕ → ℕ} (hb : Antitone b) {ω : ℕ → ℕ �
       rw [e]
       exact add_le_add (max_le_max (ih (by omega) (j + 1)) ih') le_rfl
 
+set_option maxHeartbeats 1600000 in
 /-- The lower tail from a line. -/
 theorem weight_lower_tail_line {M N h : ℕ} {T e s x θ w D : ℝ} (hT : 16 ≤ T) (hs : 0 ≤ s)
     (he : 1 / T ≤ e) (he8 : e ≤ 1 / 8) (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1 / 8) (hx : 0 ≤ x)
@@ -265,6 +266,7 @@ theorem weight_lower_tail_line {M N h : ℕ} {T e s x θ w D : ℝ} (hT : 16 ≤
       eP', eQ, ePQ]
     linarith
 
+set_option maxHeartbeats 1600000 in
 /-- **The lower tail from the boundary near one point.** -/
 theorem weight_lower_tail_window {b : ℕ → ℕ} (hb : Antitone b) {i0 j0 k₁ k₂ h : ℕ}
     {T e s x θ w D : ℝ} (hT : 16 ≤ T) (hs : 0 ≤ s) (he : 1 / T ≤ e) (he8 : e ≤ 1 / 8)

@@ -88,6 +88,7 @@ theorem value_le_exp_int (p : ℕ) (q : ℤ) (t : ℝ) {x : ℝ} (hx : 0 ≤ x) 
   rw [e3]
   linarith
 
+set_option maxHeartbeats 1600000 in
 /-- **The exponential bound.** -/
 theorem exists_bound_core_exp {α : Type*} {l : Filter α} {δ t : α → ℝ} {p : α → ℕ}
     {q : α → ℤ} {T X D c : ℝ} (h : Scaling l δ p q t T X D) (hT : 0 < T) (hc1 : 1 ≤ c)

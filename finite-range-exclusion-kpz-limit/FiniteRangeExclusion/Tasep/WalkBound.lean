@@ -96,6 +96,7 @@ theorem tendsto_levels {δ t : α → ℝ} {m : α → ℕ} {e : α → ℝ} {T 
   rw [e0] at h
   exact h.congr fun i => by ring
 
+set_option maxHeartbeats 1600000 in
 /-- **The uniform bound for the walk side.** -/
 theorem exists_walk_bound {δ t : α → ℝ} {m' : α → ℕ} {v' c : α → ℤ} {y : α → ℕ → ℤ}
     {T X D C L μ : ℝ} (hT : 0 < T) (hC : 0 ≤ C) (hL : 0 ≤ L) (hμ : 0 ≤ μ)

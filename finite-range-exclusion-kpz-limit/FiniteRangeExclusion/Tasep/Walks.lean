@@ -29,6 +29,7 @@ open FiniteRangeExclusion FiniteRangeExclusion.Donsker
 noncomputable def extF (f : Bool → ℝ) {n : ℕ} (s : Fin n → Bool) (t : ℕ) : ℝ :=
   if h : t < n then f (s ⟨t, h⟩) else 0
 
+set_option maxHeartbeats 1600000 in
 /-- **A maximal inequality** for independent terms. -/
 theorem max_walk (ν : Measure Bool) [IsProbabilityMeasure ν] (f : Bool → ℝ) {θ M : ℝ}
     (hθ : 0 ≤ θ) (hM1 : 1 ≤ M)

@@ -95,6 +95,7 @@ theorem lppTail_drop_done {m n J : ℕ} {e : Fin n → ℕ} (he : Antitone e) (h
   rw [Nat.sub_add_cancel hJ] at h
   simp only [Set.mem_ofPred_eq, h]
 
+set_option maxHeartbeats 1600000 in
 /-- The bound for one dyadic block. -/
 theorem block_estimate {m n : ℕ} {e : Fin n → ℕ} (he : Antitone e) {jh j₁ i₁ : ℕ}
     {T U N δ ρ t q : ℝ} (hT : 100 ≤ T) (hi₁ : i₁ ≤ m) (hj₁ : j₁ ≤ n)

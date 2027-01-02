@@ -151,6 +151,7 @@ variable (P W) in
 noncomputable def scatterBM (β : ℝ≥0 → ℝ) (V : ℝ≥0 → ℝ → ℝ) (T : ℝ≥0) (v : ℝ) : ℝ :=
   ∫ ω, hitValue β V T (fun y => W y ω) v ∂P
 
+set_option maxHeartbeats 1600000 in
 /-- Grid scattering converges to Brownian scattering, for almost every starting point. -/
 theorem ae_tendsto_scatter [IsProbabilityMeasure P] (hW : StandardBM P W) {β : ℝ≥0 → ℝ}
     (hβ : Continuous β) {V : ℝ≥0 → ℝ → ℝ} (hV : Continuous (Function.uncurry V)) {K H : ℝ}

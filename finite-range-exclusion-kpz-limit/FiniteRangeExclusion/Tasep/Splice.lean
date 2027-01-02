@@ -71,6 +71,7 @@ theorem measurable_scatter (s : ℝ≥0) (c : ℝ) {b : ℕ → ℝ} {B : ℕ �
     exact ((hB j).indicator measurableSet_Iic).add
       ((measurable_shift (ih (j + 1))).indicator measurableSet_Ioi)
 
+set_option maxHeartbeats 1600000 in
 /-- **Splitting the barrier at the time `0`.** -/
 theorem integral_mul_scatterBM {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ} (hW : StandardBM P W) {t : ℝ} (ht : 0 < t)

@@ -76,6 +76,7 @@ theorem tsum_symm_eq (H : (Fin n → ℕ) → ℝ) (hsum : Summable H)
     nsmul_eq_mul]
 
 open scoped Classical in
+set_option maxHeartbeats 1600000 in
 /-- **Andreief's identity.** -/
 theorem andreief (g f : Fin n → ℕ → ℝ) (C : ℕ → ℝ) (hC : ∀ z, 0 ≤ C z)
     (hg : ∀ k z, |g k z| ≤ C z) (hf : ∀ l, Summable fun z => C z * |f l z|) :

@@ -67,6 +67,7 @@ theorem Bm_eq (p : Pts a (n + 1)) (l : Fin (n + 1)) :
   · omega
   · ring
 
+set_option maxHeartbeats 1600000 in
 /-- `Φ m' l` expanded in the free sums below level `m'`, and `M0⁻¹`. -/
 theorem sum_inv_Am (hy : StrictAnti y) (l : Fin (n + 1)) (q : Pts a (n + 1)) :
     ∑ k, (M0 (n + 1) (ftas y t))⁻¹ l k * Am a (n + 1) k q

@@ -76,6 +76,7 @@ theorem pathVal_of_not (c : ℝ) (b : ℕ → ℝ) (B : ℕ → ℝ → ℝ) (x 
     have := h (m + 1) (by omega)
     rwa [show j + (m + 1) = j + 1 + m by omega] at this
 
+set_option maxHeartbeats 1600000 in
 /-- Scattering along a continuous path on finer and finer grids converges to the scattering at the
 hitting time. -/
 theorem tendsto_pathVal {ι : Type*} {l : Filter ι} {c v : ℝ} {w β : ℝ≥0 → ℝ}

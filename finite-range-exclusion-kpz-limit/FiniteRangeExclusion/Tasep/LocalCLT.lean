@@ -185,6 +185,7 @@ theorem integral_geoChar (j d : ℕ) (hd : 1 ≤ d) :
     have : ∀ n : ℕ, ((n + j + 1 : ℕ) - (d : ℕ) : ℤ) ≠ 0 := fun n => by omega
     simp only [if_neg (this _), mul_zero, tsum_zero]
 
+set_option maxHeartbeats 1600000 in
 /-- **The local limit theorem.** -/
 theorem tendsto_choose_heat {α : Type*} {l : Filter α} [l.IsCountablyGenerated]
     {δ : α → ℝ} {j d : α → ℕ} {σ u : ℝ} (hσ : 0 < σ) (hpos : ∀ᶠ i in l, 0 < δ i)

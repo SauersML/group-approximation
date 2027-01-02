@@ -113,6 +113,7 @@ theorem lppB_mono {b : ℕ → ℕ} (hb : Antitone b) {β β' ω : ℕ → ℕ �
 
 /-! ### Sub-rectangles -/
 
+set_option maxHeartbeats 1600000 in
 /-- The paths which start strictly inside a corner stay in it. -/
 theorem lppB_le_shift {b : ℕ → ℕ} (hb : Antitone b) {β β' ω : ℕ → ℕ → ℝ} {i₁ j₁ : ℕ}
     {q M S : ℝ} (hω : ∀ i j, 0 ≤ ω i j)
@@ -233,6 +234,7 @@ theorem lintegral_exp_neg_expMeasure {r θ : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ) 
   simpa only [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
     Measure.smul_apply, measure_univ, smul_eq_mul, mul_one] using this
 
+set_option maxHeartbeats 1600000 in
 /-- **Maximal inequality**: the sum of the first `k` exponentials falls `x` below `k c` for some
 `k ≤ n` with probability at most `exp (-θ x) (E exp (θ (c - X)))ⁿ`. -/
 theorem maximal_exp_sum {r θ c : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ)

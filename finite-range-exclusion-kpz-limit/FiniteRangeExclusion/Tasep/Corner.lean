@@ -615,6 +615,7 @@ theorem small_side (a : ℝ) (c : ℝ → ℝ) (cc : Continuous c) (c0 : c 0 = 0
   have : (scale T)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hT
   linarith
 
+set_option maxHeartbeats 1600000 in
 /-- **The corner start converges**, in the weighted uniform norm. -/
 theorem convLaw_cornerW {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {B : ℝ≥0 → Ω → ℝ} (hB : StandardBM P B) (a' b' : ℝ) :
@@ -708,6 +709,7 @@ theorem convLaw_cornerW {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsPro
     rw [e, measureReal_empty]
     exact hε.le
 
+set_option maxHeartbeats 1600000 in
 /-- The weighted height of the corner start is `cornerW`. -/
 theorem startW_cfg (a' b' : ℝ) {T : ℝ} (hT : 0 < T) (U : ℤ → ℝ) :
     startW T (cfg (fun y => if y < 0 then a' * T ^ (-(1 / 3 : ℝ))
@@ -811,6 +813,7 @@ theorem startW_cfg (a' b' : ℝ) {T : ℝ} (hT : 0 < T) (U : ℤ → ℝ) :
 
 /-! ## The process from the corner start -/
 
+set_option maxHeartbeats 1600000 in
 /-- **TASEP from corner starts.** The points are `(t (τ i), X i)`, where `τ i = 0` stands for the
 time `0`. -/
 theorem tasep_cornerStarts (a' b' : ℝ)

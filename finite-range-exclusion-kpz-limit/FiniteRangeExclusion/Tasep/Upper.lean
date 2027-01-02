@@ -142,6 +142,7 @@ theorem exists_hole (η : Config) {y0 u v : ℤ} (h0 : y0 ≤ u) (huv : u ≤ v)
   · rw [if_neg c] at next
     omega
 
+set_option maxHeartbeats 1600000 in
 /-- **Upper bound for the height**, from data which is close to a line of slope `2 w - 1` near
 the site `c`. -/
 theorem height_upper (η : Config) (a c : ℤ) {h k₁ k₂ : ℕ} {T e s X θ t w E : ℝ} (ht : 0 ≤ t)

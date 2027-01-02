@@ -153,6 +153,7 @@ theorem scatterBM_const_mul (β : ℝ≥0 → ℝ) (V : ℝ≥0 → ℝ → ℝ)
   · rfl
   · rw [mul_zero]
 
+set_option maxHeartbeats 1600000 in
 /-- The two sided kernel at a finite horizon is bounded, uniformly in the shift. -/
 theorem abs_twoSided_le [IsProbabilityMeasure P] (hW : StandardBM P B) {t : ℝ} (ht : 0 < t)
     {x x' lam : ℝ} (hlam : 0 < lam) (hx : |x| < t * lam) (hx' : |x'| < t * lam)

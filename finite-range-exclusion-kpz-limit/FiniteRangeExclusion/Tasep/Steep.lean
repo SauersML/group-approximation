@@ -66,6 +66,7 @@ theorem F_eq_core {r : ℝ} (hr : 0 < r) (t : ℝ) (k : ℕ) (x : ℤ) :
   rw [e1, e2, e3]
   field_simp
 
+set_option maxHeartbeats 1600000 in
 /-- `Sbar` over a circle around `0`. -/
 theorem Sbar_eq_zero_circle {r : ℝ} (h0 : 0 < r) (h1 : r < 1) (t : ℝ) (k : ℕ) (w v' : ℤ)
  :
@@ -302,6 +303,7 @@ theorem Sbar_eq_core {r : ℝ} (h0 : 0 < r) (h2 : r < 2) (t : ℝ) (k : ℕ) (w 
 
 /-! ## The limit -/
 
+set_option maxHeartbeats 1600000 in
 theorem norm_log_two_sub_exp {η : ℂ} (hη : ‖η‖ ≤ 1 / 8) :
     ‖Complex.log (2 - cexp η) + η + η ^ 2 + η ^ 3‖ ≤ 10 * ‖η‖ ^ 4 := by
   set n := ‖η‖ with hn
@@ -619,6 +621,7 @@ theorem Scaling.tendsto_expo (h : Scaling l δ p q t T X D) (c s : ℝ) :
   push_cast
   ring
 
+set_option maxHeartbeats 1600000 in
 /-- **Steepest descent.** -/
 theorem Scaling.tendsto_core [l.IsCountablyGenerated] (h : Scaling l δ p q t T X D) (hT : 0 < T)
     {c : ℝ} (hc : T ≤ T * c + X) (hc0 : 0 < c) :

@@ -33,6 +33,7 @@ def moduli (M : ℝ) (δ : ℕ → ℝ) : Set C(ℝ, ℝ) :=
   {f | |f 0| ≤ M ∧ ∀ k : ℕ, ∀ x ∈ Icc (-(k : ℝ)) k, ∀ y ∈ Icc (-(k : ℝ)) k,
     |x - y| ≤ δ k → |f x - f y| ≤ 1 / ((k : ℝ) + 1)}
 
+set_option maxHeartbeats 1600000 in
 theorem isCompact_moduli (M : ℝ) {δ : ℕ → ℝ} (hδ : ∀ k, 0 < δ k) : IsCompact (moduli M δ) := by
   set S : Set (ℝ → ℝ) := {g | |g 0| ≤ M ∧ ∀ k : ℕ, ∀ x ∈ Icc (-(k : ℝ)) k,
     ∀ y ∈ Icc (-(k : ℝ)) k, |x - y| ≤ δ k → |g x - g y| ≤ 1 / ((k : ℝ) + 1)} with hS
@@ -207,6 +208,7 @@ theorem abs_profileAt_sub_gridHeight {T : ℝ} (hT : 0 < T) (X : ℝ) (ω : Mark
 
 end
 
+set_option maxHeartbeats 1600000 in
 /-- **Tightness of the laws of the profiles** along any sequence of times going to infinity. -/
 theorem exists_compact_profiles (htight : TightAt Bridge.tasep) {η : ℝ → Config} {a : ℝ → ℤ}
     (ha : ∀ T, Even (a T)) {A : ℝ}
@@ -365,6 +367,7 @@ theorem fredholm_zero (K : Fin 0 → ℝ → Fin 0 → ℝ → ℝ) (c : Fin 0 �
     have : IsEmpty (Fin n → Fin 0) := ⟨fun f => (f ⟨0, Nat.pos_of_ne_zero hn⟩).elim0⟩
     simp
 
+set_option maxHeartbeats 1600000 in
 /-- **A weak limit of the profiles along an ultrafilter has the distribution functions.** -/
 theorem hasFdd_of_tendsto {η : ℝ → Config} {a : ℝ → ℤ} {A : ℝ}
     (hA : ∀ᶠ T in atTop, ∀ X, |rescale T 0 (heightOf (η T) (a T)) X| ≤ A * (1 + |X|))
@@ -542,6 +545,7 @@ theorem hasFdd_of_tendsto {η : ℝ → Config} {a : ℝ → ℤ} {A : ℝ}
   rw [map_measureReal_apply Em hm] at goal
   exact goal
 
+set_option maxHeartbeats 1600000 in
 /-- The distribution functions determine the law. -/
 theorem eq_of_below {μ ν : Measure C(ℝ, ℝ)} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (h : ∀ (m : ℕ) (x : Fin m → ℝ), StrictMono x → ∀ c, μ.real (below x c) = ν.real (below x c)) :
@@ -787,6 +791,7 @@ theorem hasFdd_kpzLaw (htight : TightAt Bridge.tasep) {t : ℝ} (ht : 0 < t) {h 
   rw [dif_pos H]
   exact H.choose_spec.2
 
+set_option maxHeartbeats 1600000 in
 /-- The law depends continuously on the start, as long as the growth is bounded. -/
 theorem continuous_kpzLaw (htight : TightAt Bridge.tasep) {t : ℝ} (ht : 0 < t) {A : ℝ}
     (hA : 0 ≤ A) (f : C(ℝ, ℝ) →ᵇ ℝ) :

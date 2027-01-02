@@ -204,6 +204,7 @@ theorem clock_transfer {n : ℕ} (μ : Fin n → Measure Bool) [∀ i, IsProbabi
     exact total
   · exact fun i _ => (fm i).comp (measurable_pi_apply i)
 
+set_option maxHeartbeats 1600000 in
 /-- **The height of a stationary run comes from the right of `-L τ ^ 2`** if the tilt is much
 smaller than `L`. -/
 theorem exit_right (ν' : Measure Bool) [IsProbabilityMeasure ν'] {τ M β L a C C' e e' W W' δ δ' : ℝ}
@@ -327,6 +328,7 @@ theorem exit_right (ν' : Measure Bool) [IsProbabilityMeasure ν'] {τ M β L a 
   unfold leftHeight
   omega
 
+set_option maxHeartbeats 1600000 in
 /-- **The height of a stationary run comes from the left of `-L τ ^ 2`** if the tilt is much
 larger than `L`. -/
 theorem exit_left (ν' : Measure Bool) [IsProbabilityMeasure ν'] {τ M β L a C C' e e' W W' δ δ' : ℝ}

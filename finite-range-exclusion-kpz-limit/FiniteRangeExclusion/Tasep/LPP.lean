@@ -328,6 +328,7 @@ theorem take_finRange_succ {k c : ℕ} (hc : c < k) :
   rw [List.take_succ_eq_append_getElem (by simpa using hc), List.getElem_finRange]
   rfl
 
+set_option maxHeartbeats 1600000 in
 theorem lppValue_eq_sum {b : ℕ → ℕ} (hb : Antitone b) (hbn : ∀ i, b i ≤ n) (s0 : LState m n)
     (ω : LWeights m n) :
     lppValue b s0 ω m n

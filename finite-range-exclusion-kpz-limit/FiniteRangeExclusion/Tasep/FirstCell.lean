@@ -136,6 +136,7 @@ instance (e : Fin n → ℕ) (c : Fin m × Fin n) : Decidable (IsCorner e c) := 
 def cornerCells (m : ℕ) (e : Fin n → ℕ) : Finset (Fin m × Fin n) :=
   univ.filter fun c => IsCorner e c
 
+set_option maxHeartbeats 1600000 in
 theorem gE_shift {e : Fin n → ℕ} (he : Valid m e) {ω ω' : LWeights m n} {s : ℝ} (hs : 0 ≤ s)
     (h0 : ∀ c, 0 ≤ ω' c) (h1 : ∀ c, ω c = ω' c + if IsCorner e c then s else 0) :
     ∀ i ≤ m, ∀ j ≤ n, 0 ≤ gE m e ω' i j ∧
@@ -570,6 +571,7 @@ theorem exists_corner {e : Fin n → ℕ} (he : Valid m e) (h : ¬ ∀ j, e j = 
   show e j < e k
   omega
 
+set_option maxHeartbeats 1600000 in
 /-- **The first cell**: the law of the last passage value from the laws after one corner. -/
 theorem lintegral_gE {e : Fin n → ℕ} (he : Valid m e) {φ : ℝ → ℝ≥0∞} (hφ : Measurable φ)
     (hA : (cornerCells m e).Nonempty) :

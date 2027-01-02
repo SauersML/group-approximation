@@ -196,6 +196,7 @@ theorem lppB_sval_le {b : ℕ → ℕ} (hb : Antitone b) {s : LState m n} (h1 : 
     exact lt_of_le_of_lt step2 (max_lt (lt_of_le_of_lt step3 (max_lt f1 f2)) zeroc)
   exact con all
 
+set_option maxHeartbeats 1600000 in
 /-- **Lower tail** of the value with zero boundary values, from the increments near one point of
 the path. -/
 theorem weight_lower_tail_far {w z : ℝ} (hz : 0 < z) (hzw : z < w) (hw : w < 1)
