@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import FiniteRangeExclusion.Donsker.TasepHeight
+public import FiniteRangeExclusion.Growth.Rings.Order
 
 /-!
 # Independent sites are stationary for TASEP on the line, at every density
@@ -108,7 +109,7 @@ theorem measurePreserving_updateAt (e : ℤ) :
   by_cases he : e ∈ s
   · rw [if_pos he]
     exact Finset.mul_prod_erase s (fun y => ν (t y)) he
-  · rw [if_neg he, measure_univ, one_mul, Finset.erase_of_notMem he]
+  · rw [if_neg he, measure_univ, one_mul, Finset.erase_eq_of_notMem he]
 
 /-- The indicator of a particle at `x`. -/
 noncomputable def occ (x : ℤ) (η : Config) : ℝ := if η x = true then 1 else 0
@@ -135,7 +136,7 @@ theorem density_nonneg : 0 ≤ density ν := measureReal_nonneg
 theorem density_le_one : density ν ≤ 1 := measureReal_le_one
 
 /-- A function which hardly depends on the site `e` is almost uncorrelated with it. -/
-theorem abs_integral_mul_occ_le {H : Config → ℝ} (hH : Measurable H) {B D : ℝ}
+theorem abs_integral_mul_occ_le (e : ℤ) {H : Config → ℝ} (hH : Measurable H) {B D : ℝ}
     (hB : ∀ η, |H η| ≤ B)
     (hD : ∀ η b, |H (Function.update η e b) - H (Function.update η e false)| ≤ D) :
     |∫ η, H η * (occ e η - density ν) ∂(productLaw ν)| ≤ D := by
@@ -199,7 +200,7 @@ section Box
 variable (N : ℕ)
 
 /-- The number of clocks of the box, less one. -/
-abbrev boxSize : ℕ := (boxSet jumpOne N).card - 1
+noncomputable abbrev boxSize : ℕ := (boxSet jumpOne N).card - 1
 
 /-- The clocks of the box. -/
 noncomputable abbrev clk : Fin (boxSize N + 1) → ℤ × ℤ := boxClock jumpOne_nonempty N
@@ -319,9 +320,9 @@ theorem boxMean_eq_runFinite {g : Config × ℤ → ℝ} (hg : Measurable g) {s 
       intro w
       rw [orbit_stateAt]
       congr 2
-      unfold orbit
-      refine Prod.ext (funext fun y => ?_) rfl
-      simp [flipSites]
+      all_goals
+        unfold orbit
+        exact Prod.ext (funext fun y => by simp [flipSites]) rfl
     simp only [key]
     letI : MeasurableSpace (Finset ℤ × ℤ) := ⊤
     exact (measurable_from_top (f := fun z => g (orbit η z))).comp (measurable_stateAt _ _ _ _)
@@ -335,6 +336,7 @@ end Box
 
 /-! ## Convergence of the box processes -/
 
+set_option maxHeartbeats 1000000 in
 /-- The box process and the process on the line have almost the same mean. -/
 theorem abs_boxMean_sub_le {g : Config × ℤ → ℝ} (hg : Measurable g) {B L : ℝ}
     (hB : ∀ S, |g S| ≤ B) (loc : ∀ S S' : Config × ℤ, AgreeOn L S S' → g S = g S') {s : ℝ}
@@ -497,9 +499,9 @@ theorem flipSites_orbMove (N : ℕ) (η : Config) (k : Fin (boxSize N + 1)) :
   have e : (orbit η (orbMove (clk N) η k (∅, 0))).1 = (jumpMove (clk N) k (η, 0)).1 := by
     rw [orbit_orbMove]
     congr 2
-    unfold orbit
-    refine Prod.ext (funext fun y => ?_) rfl
-    simp [flipSites]
+    all_goals
+      unfold orbit
+      exact Prod.ext (funext fun y => by simp [flipSites]) rfl
   change flipSites η (orbMove (clk N) η k (∅, 0)).1 = _ at e
   rw [e]
   unfold jumpMove
@@ -540,8 +542,7 @@ theorem hasDerivAt_configMean (hf : Measurable f) (hB : ∀ η, 0 ≤ f η ∧ f
           else configMean f N s η) := by
     intro k
     have mv : (boxRings N η).move k (∅, 0) = orbMove (clk N) η k (∅, 0) := by
-      change (if (k : Fin (boxSize N + 1)) = k then orbMove (clk N) η k (∅, 0) else (∅, 0)) = _
-      exact if_pos rfl
+      rfl
     have := semi_boxRings N (g := fun S => f S.1) (fun S => hB S.1) hB1 η hs
       (orbMove (clk N) η k (∅, 0))
     rw [mv]
@@ -713,9 +714,14 @@ theorem tendsto_integral_configMean (hf : Measurable f) (hB : ∀ η, 0 ≤ f η
         G N q.1 (fun y => q.2 (Equiv.swap x (x + 1) y)) :=
       m0.comp (measurable_fst.prodMk
         (Measurable.of_eval fun y => (measurable_pi_apply _).comp measurable_snd))
-    have ms : MeasurableSet {q : ℝ × Config | q.2 x = true ∧ q.2 (x + 1) = false} :=
-      (((measurable_pi_apply x).comp measurable_snd) (measurableSet_singleton true)).inter
-        (((measurable_pi_apply (x + 1)).comp measurable_snd) (measurableSet_singleton false))
+    have ms : MeasurableSet {q : ℝ × Config | q.2 x = true ∧ q.2 (x + 1) = false} := by
+      have a : MeasurableSet {q : ℝ × Config | q.2 x = true} :=
+        MeasurableSet.preimage (measurableSet_singleton true)
+          ((measurable_pi_apply x).comp measurable_snd)
+      have b : MeasurableSet {q : ℝ × Config | q.2 (x + 1) = false} :=
+        MeasurableSet.preimage (measurableSet_singleton false)
+          ((measurable_pi_apply (x + 1)).comp measurable_snd)
+      exact a.inter b
     exact (Measurable.ite ms msw m0).sub m0
   have H'B : ∀ N s η, |H' N s η| ≤ (Finset.Icc (-(N : ℤ)) N).card * (2 * B) := by
     intro N s η
@@ -750,8 +756,7 @@ theorem tendsto_integral_configMean (hf : Measurable f) (hB : ∀ η, 0 ≤ f η
         unfold configMean
         rw [Rings.semi_zero (tame_config hB N η)]
         congr 1
-        funext y
-        simp [flipSites]
+        all_goals exact funext fun y => by simp [flipSites]
       rw [key, z]
     have i1 : Integrable (fun η => configMean f N t η) (productLaw ν) :=
       Integrable.of_bound (measurable_configMean hf hB hB1 N ht).aestronglyMeasurable B
@@ -969,9 +974,12 @@ theorem map_state_product {t : ℝ} (ht : 0 ≤ t) :
 noncomputable def atBond (η : Config) : ℝ :=
   if η (-1) = true ∧ η 0 = false then 1 else 0
 
-theorem measurableSet_atBond : MeasurableSet {η : Config | η (-1) = true ∧ η 0 = false} :=
-  ((measurable_pi_apply (-1)) (measurableSet_singleton true)).inter
-    ((measurable_pi_apply 0) (measurableSet_singleton false))
+theorem measurableSet_atBond : MeasurableSet {η : Config | η (-1) = true ∧ η 0 = false} := by
+  have a : MeasurableSet {η : Config | η (-1) = true} :=
+    MeasurableSet.preimage (measurableSet_singleton true) (measurable_pi_apply (-1))
+  have b : MeasurableSet {η : Config | η 0 = false} :=
+    MeasurableSet.preimage (measurableSet_singleton false) (measurable_pi_apply 0)
+  exact a.inter b
 
 theorem integral_atBond : ∫ η, atBond η ∂(productLaw ν) = density ν * (1 - density ν) := by
   have e : atBond = {η : Config | η (-1) = true ∧ η 0 = false}.indicator 1 := by
@@ -1068,7 +1076,9 @@ theorem cutFlux_orbMove_le (K N : ℕ) (η : Config) (z : Finset ℤ × ℤ)
       rw [z0, add_zero]
     rw [this, sub_self]
   · rw [sub_self]
+    try exact nn
   · rw [sub_self]
+    try exact nn
 
 /-- The mean cut flux of the box process is at most the time integral of the mean number of
 particles ready to cross. -/
@@ -1105,8 +1115,7 @@ theorem boxMean_cutFlux_le (K N : ℕ) {t : ℝ} (ht : 0 ≤ t) (η : Config) :
           ≤ if (clk N k).1 = -1 then atBond (flipSites η z.1) else 0 := by
       intro k
       have mv : (boxRings N η).move k z = orbMove (clk N) η k z := by
-        change (if (k : Fin (boxSize N + 1)) = k then orbMove (clk N) η k z else z) = _
-        exact if_pos rfl
+        rfl
       rw [boxRings_rate, one_mul, mv]
       exact cutFlux_orbMove_le K N η z k
     refine (Finset.sum_le_sum fun k _ => each k).trans ?_
@@ -1238,8 +1247,7 @@ theorem flux_run_nonneg (N : ℕ) (η : Config) (l : List (Fin (boxSize N + 1)))
     | cons k l ih =>
       intro z
       have mv : (boxRings N η).move k z = orbMove (clk N) η k z := by
-        change (if (k : Fin (boxSize N + 1)) = k then orbMove (clk N) η k z else z) = _
-        exact if_pos rfl
+        rfl
       change z.2 ≤ ((boxRings N η).run ((boxRings N η).move k z) l).2
       rw [mv]
       exact (step k z).trans (ih _)
@@ -1278,8 +1286,7 @@ theorem le_gen_cutFlux (K N : ℕ) (hK0 : 0 < K) (hN : 1 ≤ N) (η : Config) (z
     exact max_le_max le_rfl (min_le_min c le_rfl)
   have mv : ∀ k : Fin (boxSize N + 1), (boxRings N η).move k z = orbMove (clk N) η k z := by
     intro k
-    change (if (k : Fin (boxSize N + 1)) = k then orbMove (clk N) η k z else z) = _
-    exact if_pos rfl
+    rfl
   rw [Rings.gen_apply]
   simp only [boxRings_rate, one_mul, mv]
   have terms : ∀ k ∈ (Finset.univ : Finset (Fin (boxSize N + 1))),
