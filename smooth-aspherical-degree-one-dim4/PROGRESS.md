@@ -57,11 +57,17 @@ CI: the step "Show the errors of all files at once" lists the errors of every fi
 
 CI: library run green at 851e6da36d (run 53250910095), no `sorry`.
 
-Next: the smooth 4-manifold `W⁺` (regular level set of `(tauSum, h)`, `Smooth/LevelSet.lean`,
-`Geometry/WLevel.lean`) with `lambda` a smooth open embedding; then `lem:incl`, which needs `lem:Theta` and
-`lem:Y`. Still open: `lem:compl`, `lem:Y`, `lem:Theta`, `lem:torus` (the existing `Aspherical/Theta*.lean`,
-`TorusSpace.lean` do these for a fan model), the class `n` on `L`, `lem:U`, `lem:V`, the exchange, Davis,
-the degree argument.
+Added after that (check CI):
+* `Smooth/Local.lean`: slice charts of sets that are locally regular zero sets; tangent vectors of the slice.
+* `Geometry/Manifold.lean`: `exists_manifold`: the smooth 4-manifold `W⁺ ⊇ W₀ = {g ≥ 0, Στ = 1, h = 0}`,
+  `W₀` compact, the `g` of the faces a regular family on `W⁺` (`Smooth/Reflected.lean` applies).
+* `Geometry/Embed.lean`: `exists_embedding`: `lambda` is a smooth open embedding of `O` into `W⁺`.
+* `Geometry/Setup.lean`: `exists_setup`: all constants at once for the complex `L`, given the cocycle `n`.
+
+Next: `lem:incl`, which needs `lem:Theta` and `lem:Y`.  Still open: `lem:compl`, `lem:Y`, `lem:Theta`,
+`lem:torus` (the existing `Aspherical/Theta*.lean`, `TorusSpace.lean` do these for a fan model), the cocycle
+`n` on `L` (finite: integers on the edges of the triangulated `L`, `0` on `L₁`, check by `decide`), `lem:U`,
+`lem:V`, the exchange, Davis, the degree argument.
 
 ## Open: `OpenDim4` (a `Witness 4`)
 DESIGN.md "from scratch" items 2-9, and:
