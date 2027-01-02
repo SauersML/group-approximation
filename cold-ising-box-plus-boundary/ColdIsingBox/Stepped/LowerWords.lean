@@ -64,7 +64,7 @@ theorem exists_codable {c : ℝ} (hc : 24 ≤ c) : ∃ β₀ : ℝ, ∀ (P : Par
           Set.eq_empty_of_forall_notMem fun q hq ↦ notMem_empty q.2 hq.1
         have := (ea R hR).1
         unfold nR at this
-        rw [e, x, y', Set.ncard_empty, Set.ncard_empty] at this
+        simp only [e, x, y', Set.ncard_empty] at this
         omega
       have size : (1 : ℝ) ≤ R.card := by exact_mod_cast card_pos.2 ne
       have strictly : Real.exp (-((c + 1) / 2) * R.card) * nR P.rm P.N₀ a R <

@@ -93,6 +93,7 @@ theorem exists_log_ratio : ∃ β₀ : ℝ, ∀ β ≥ β₀,
       Clear Rw N₀ s a ∅ j → Clear Rw N₀ s a' ∅ j → Clear Rw N₀ s a ∅ k →
       Clear Rw N₀ s a' ∅ k → Clear Rw N₀ s a ∅ J₁ → Clear Rw N₀ s a' ∅ J₁ →
       Clear Rw N₀ s a ∅ J₂ → Clear Rw N₀ s a' ∅ J₂ →
+      IsConfig g a → IsConfig g a' →
       ∀ V ∈ stepClass g Q H M (rest a) (family a), stdGroups g V = ∅ →
       ∀ V' ∈ stepClass g Q H M (rest a') (family a'), stdGroups g V' = ∅ →
       ∃ 𝒦 : Finset (Finset (Site 2)), ∀ 𝒲 : Finset (Finset (Site 2)), 𝒦 ⊆ 𝒲 →
@@ -117,7 +118,7 @@ theorem exists_log_ratio : ∃ β₀ : ℝ, ∀ β ≥ β₀,
   obtain ⟨β₀, diff⟩ := exists_log_mass_diff
   refine ⟨β₀, fun β hβ Q₀ Q g H L M Rm Rm' rm N₀ Rw c s σ σ' a a' ga ga' env env' room room'
     hH hQ r7 n27 big hrm j k A B J₁ J₂ δ o₁ o₂ i₁ i₂ w₁ w₂ hA hB d₁ d₂ e₁ e₂ agree₁ agree₂
-    cj cj' ck ck' c1 c1' c2 c2' V hV e V' hV' e' ↦ ?_⟩
+    cj cj' ck ck' c1 c1' c2 c2' ia ia' V hV e V' hV' e' ↦ ?_⟩
   obtain ⟨𝒦, h⟩ := diff β hβ Q₀ Q g H L M Rm Rm' Rw rm N₀ s σ σ' a a' ga ga' env env' room
     room' hH hQ r7 n27 big hrm A B J₁ J₂ hA hB agree₁ agree₂ c1 c1' c2 c2' V hV e V' hV' e'
   obtain ⟨𝒩, n⟩ := exists_relevant_sets ga.near o₁ o₂ cj ck (by omega : 1 ≤ N₀)
@@ -140,7 +141,7 @@ theorem exists_log_ratio : ∃ β₀ : ℝ, ∀ β ≥ β₀,
     have y : relBig N₀ ∅ (Groups.plaqs b) = ∅ :=
       Set.eq_empty_of_forall_notMem fun p hp ↦ notMem_empty p.2 hp.1
     unfold nR at pos
-    rw [x, y, Set.ncard_empty] at pos
+    simp only [x, y, Set.ncard_empty] at pos
     omega
   have full : ∀ R : Finset (Cell 2), FootLinked R → R.card ≤ N₀ →
       (∀ w ∈ R, A ≤ tm s w ∧ tm s w ≤ B) → 0 < nR rm N₀ a R → R ∈ S := by
@@ -156,8 +157,7 @@ theorem exists_log_ratio : ∃ β₀ : ℝ, ∀ β ≥ β₀,
       nonempty a' R pos, linked, card, Or.inr pos, inside⟩
   have x := sum_xT_sub_congr (c := c) ga.near ga'.near hS full full' o₁ o₂ i₁ i₂ cj ck cj' ck'
     w₁ w₂ (fun y hy ↦ agree₁ y (by omega)) (fun y hy ↦ agree₂ y (by omega))
-  have cost' := cost_sub_eq env.data.tame ⟨ga.near.column, ga.near.finite⟩ ga.few
-    ⟨ga'.near.column, ga'.near.finite⟩ ga'.few ga.near ga'.near hV e hV' e'
+  have cost' := cost_sub_eq env.data.tame ia ga.few ia' ga'.few ga.near ga'.near hV e hV' e'
     (A := J₁ + 1) (B := J₂ - 1) (fun y hy ↦ by
       rcases hy with q | q
       · exact agree₁ y (by omega)
@@ -179,8 +179,7 @@ theorem exists_log_ratio : ∃ β₀ : ℝ, ∀ β ≥ β₀,
     intro b
     unfold baseField
     rw [Real.log_exp]
-    push_cast
-    ring
+    push_cast <;> ring
   have cost'' : (cost (ground g) (cylinder Q H H) V : ℝ) - cost (ground g) (cylinder Q H H) V' =
       ((∑ t ∈ Ico j k, texc s a t : ℤ) : ℝ) - ((∑ t ∈ Ico j k, texc s a' t : ℤ) : ℝ) := by
     exact_mod_cast cost'.trans window

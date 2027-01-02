@@ -35,7 +35,7 @@ theorem footLinked_add {R : Finset (Cell 2)} (h : FootLinked R) (v : Cell 2) :
   omega
 
 /-- Clear times between the ends only depend on the field between the ends. -/
-theorem clear_inner (h : NearPath s σ a) (h' : NearPath s σ' a')
+theorem clear_inner (room : 7 ≤ r) (h : NearPath s σ a) (h' : NearPath s σ' a')
     (st : ∀ t : ℤ, t < 0 ∨ (n : ℤ) ≤ t → texc s a t = 0)
     (st' : ∀ t : ℤ, t < 0 ∨ (n : ℤ) ≤ t → texc s a' t = 0)
     (c1 : Clear r N₀ s a ∅ 0) (c2 : Clear r N₀ s a ∅ n)
@@ -126,7 +126,9 @@ theorem exists_symNormal (room : 7 ≤ r) (load : 27 ≤ N₀) (big : 4 * Real.s
     rw [back]
     exact Cn
   obtain ⟨B', sym, u, len, v, agree⟩ := main
-  refine ⟨d, { B' with σ := B'.canon, good := B'.good_canon sym }, sym, u, len, v, rfl,
+  refine ⟨d, { B' with σ := B'.canon, good := B'.good_canon sym },
+    sym.imp (fun ⟨q, n⟩ ↦ ⟨q, ⟨n.left, n.right⟩⟩) (fun ⟨q, n⟩ ↦ ⟨q, ⟨n.left, n.right⟩⟩),
+    u, len, v, rfl,
     by omega, ?_⟩
   rw [← hS]
   exact agree
@@ -211,7 +213,7 @@ theorem exists_defect_block (room : 7 ≤ r) (load : 27 ≤ N₀) (big : 4 * Rea
     exact inside' R₀ hR₀ w hw
   · rw [len] at jn
     have cS : Clear r N₀ s (B.shift d).b (D.image (image fun x ↦ x + ![d, d])) j :=
-      clear_inner (B.shift d).good.near B'.good.near (B.shift d).straight
+      clear_inner room (B.shift d).good.near B'.good.near (B.shift d).straight
         (fun t ht ↦ B'.straight t (by rwa [len])) (B.shift d).clear_start
         (B.shift d).clear_end agree j0.le jn.le cl
     have c0 : Clear r N₀ s (B.shift d).b ∅ j :=
