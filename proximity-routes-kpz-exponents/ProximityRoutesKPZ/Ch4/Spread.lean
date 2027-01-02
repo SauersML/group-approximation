@@ -156,13 +156,13 @@ lemma measurable_total : Measurable (total (k := k)) :=
 lemma cos_total_le (t : ℝ) :
     ∫ x, cos (t * total x) ∂(Measure.pi fun _ : Fin k => ν)
       ≤ √((∫ a, cos (t * a) ∂ν) ^ 2 + (∫ a, sin (t * a) ∂ν) ^ 2) ^ k := by
-  set π : Measure (Fin k → ℝ) := Measure.pi fun _ : Fin k => ν with hπ
+  set Pm : Measure (Fin k → ℝ) := Measure.pi fun _ : Fin k => ν with hPm
   set f : ℝ → ℂ := fun a => Complex.exp ((t * a : ℝ) * Complex.I) with hf
   have nf : ∀ y : ℝ, ‖Complex.exp ((y : ℂ) * Complex.I)‖ = 1 := Complex.norm_exp_ofReal_mul_I
   have fi : Integrable f ν := by
     refine Integrable.of_bound (by fun_prop) 1 (Filter.Eventually.of_forall fun a => ?_)
     exact (nf _).le
-  have Fi : Integrable (fun x : Fin k → ℝ => ∏ i, f (x i)) π := by
+  have Fi : Integrable (fun x : Fin k → ℝ => ∏ i, f (x i)) Pm := by
     refine Integrable.of_bound ?_ 1 (Filter.Eventually.of_forall fun x => ?_)
     · refine Measurable.aestronglyMeasurable (Finset.measurable_prod _ fun i _ => ?_)
       have : Measurable f := by fun_prop
@@ -177,13 +177,13 @@ lemma cos_total_le (t : ℝ) :
     unfold total
     push_cast
     rw [Finset.mul_sum]
-  have re : ∫ x, cos (t * total x) ∂π = (∫ x, ∏ i, f (x i) ∂π).re := by
+  have re : ∫ x, cos (t * total x) ∂Pm = (∫ x, ∏ i, f (x i) ∂Pm).re := by
     have h := integral_re Fi
     simp only [RCLike.re_to_complex] at h
     rw [← h]
     refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
     simp only [prod, Complex.exp_ofReal_mul_I_re]
-  have pw : ∫ x, ∏ i, f (x i) ∂π = (∫ a, f a ∂ν) ^ k := by
+  have pw : ∫ x, ∏ i, f (x i) ∂Pm = (∫ a, f a ∂ν) ^ k := by
     have h := integral_fintype_prod_eq_pow (ι := Fin k) (μ := ν) f
     rw [Fintype.card_fin] at h
     exact h
@@ -234,26 +234,26 @@ lemma transform_sq_le {m v ρ : ℝ} (h3 : Integrable (fun a => |a - m| ^ 3) ν)
       simp
     rw [integral_sub ia (integrable_const m), hm, integral_const, probReal_univ, one_smul,
       sub_self]
-  set π := ν.prod ν with hπ
-  have q1 : Integrable (fun p : ℝ × ℝ => (p.1 - m) ^ 2) π := i2.comp_fst ν
-  have q2 : Integrable (fun p : ℝ × ℝ => (p.2 - m) ^ 2) π := i2.comp_snd ν
-  have q3 : Integrable (fun p : ℝ × ℝ => (p.1 - m) * (p.2 - m)) π := i1.mul_prod i1
-  have r1 : Integrable (fun p : ℝ × ℝ => |p.1 - m| ^ 3) π := h3.comp_fst ν
-  have r2 : Integrable (fun p : ℝ × ℝ => |p.2 - m| ^ 3) π := h3.comp_snd ν
-  have c0 : Integrable (fun p : ℝ × ℝ => cos (t * (p.1 - p.2))) π :=
+  set Pm := ν.prod ν with hPm
+  have q1 : Integrable (fun p : ℝ × ℝ => (p.1 - m) ^ 2) Pm := i2.comp_fst ν
+  have q2 : Integrable (fun p : ℝ × ℝ => (p.2 - m) ^ 2) Pm := i2.comp_snd ν
+  have q3 : Integrable (fun p : ℝ × ℝ => (p.1 - m) * (p.2 - m)) Pm := i1.mul_prod i1
+  have r1 : Integrable (fun p : ℝ × ℝ => |p.1 - m| ^ 3) Pm := h3.comp_fst ν
+  have r2 : Integrable (fun p : ℝ × ℝ => |p.2 - m| ^ 3) Pm := h3.comp_snd ν
+  have c0 : Integrable (fun p : ℝ × ℝ => cos (t * (p.1 - p.2))) Pm :=
     integrable_cos_comp (by fun_prop)
   set G : ℝ × ℝ → ℝ := fun p => 1
     - t ^ 2 / 2 * ((p.1 - m) ^ 2 + (p.2 - m) ^ 2 - 2 * ((p.1 - m) * (p.2 - m)))
     + |t| ^ 3 * (2 / 3) * (|p.1 - m| ^ 3 + |p.2 - m| ^ 3) with hG
   have qq : Integrable (fun p : ℝ × ℝ =>
-      (p.1 - m) ^ 2 + (p.2 - m) ^ 2 - 2 * ((p.1 - m) * (p.2 - m))) π :=
+      (p.1 - m) ^ 2 + (p.2 - m) ^ 2 - 2 * ((p.1 - m) * (p.2 - m))) Pm :=
     (q1.add q2).sub (q3.const_mul 2)
   have Gi1 : Integrable (fun p : ℝ × ℝ => 1
-      - t ^ 2 / 2 * ((p.1 - m) ^ 2 + (p.2 - m) ^ 2 - 2 * ((p.1 - m) * (p.2 - m)))) π :=
+      - t ^ 2 / 2 * ((p.1 - m) ^ 2 + (p.2 - m) ^ 2 - 2 * ((p.1 - m) * (p.2 - m)))) Pm :=
     (integrable_const 1).sub (qq.const_mul _)
   have Gi2 : Integrable (fun p : ℝ × ℝ =>
-      |t| ^ 3 * (2 / 3) * (|p.1 - m| ^ 3 + |p.2 - m| ^ 3)) π := (r1.add r2).const_mul _
-  have Gi : Integrable G π := Gi1.add Gi2
+      |t| ^ 3 * (2 / 3) * (|p.1 - m| ^ 3 + |p.2 - m| ^ 3)) Pm := (r1.add r2).const_mul _
+  have Gi : Integrable G Pm := Gi1.add Gi2
   have le : ∀ p : ℝ × ℝ, cos (t * (p.1 - p.2)) ≤ G p := by
     intro p
     have k := cos_le_cubic (t * (p.1 - p.2))
@@ -278,18 +278,18 @@ lemma transform_sq_le {m v ρ : ℝ} (h3 : Integrable (fun a => |a - m| ^ 3) ν)
   have mono := integral_mono c0 Gi le
   rw [cos_diff (ν := ν) (X := fun a => a) measurable_id] at mono
   refine mono.trans (le_of_eq ?_)
-  have e1 : ∫ p, (p.1 - m) ^ 2 ∂π = v := by
-    rw [hπ, integral_fun_fst (fun a : ℝ => (a - m) ^ 2), probReal_univ, one_smul, hv]
-  have e2 : ∫ p, (p.2 - m) ^ 2 ∂π = v := by
-    rw [hπ, integral_fun_snd (fun a : ℝ => (a - m) ^ 2), probReal_univ, one_smul, hv]
-  have e3 : ∫ p, (p.1 - m) * (p.2 - m) ∂π = 0 := by
-    rw [hπ, integral_prod_mul (fun a : ℝ => a - m) (fun a : ℝ => a - m), z, mul_zero]
-  have e4 : ∫ p, |p.1 - m| ^ 3 ∂π = ρ := by
-    rw [hπ, integral_fun_fst (fun a : ℝ => |a - m| ^ 3), probReal_univ, one_smul, hρ]
-  have e5 : ∫ p, |p.2 - m| ^ 3 ∂π = ρ := by
-    rw [hπ, integral_fun_snd (fun a : ℝ => |a - m| ^ 3), probReal_univ, one_smul, hρ]
-  have q12 : Integrable (fun p : ℝ × ℝ => (p.1 - m) ^ 2 + (p.2 - m) ^ 2) π := q1.add q2
-  have q32 : Integrable (fun p : ℝ × ℝ => 2 * ((p.1 - m) * (p.2 - m))) π := q3.const_mul 2
+  have e1 : ∫ p, (p.1 - m) ^ 2 ∂Pm = v := by
+    rw [hPm, integral_fun_fst (fun a : ℝ => (a - m) ^ 2), probReal_univ, one_smul, hv]
+  have e2 : ∫ p, (p.2 - m) ^ 2 ∂Pm = v := by
+    rw [hPm, integral_fun_snd (fun a : ℝ => (a - m) ^ 2), probReal_univ, one_smul, hv]
+  have e3 : ∫ p, (p.1 - m) * (p.2 - m) ∂Pm = 0 := by
+    rw [hPm, integral_prod_mul (fun a : ℝ => a - m) (fun a : ℝ => a - m), z, mul_zero]
+  have e4 : ∫ p, |p.1 - m| ^ 3 ∂Pm = ρ := by
+    rw [hPm, integral_fun_fst (fun a : ℝ => |a - m| ^ 3), probReal_univ, one_smul, hρ]
+  have e5 : ∫ p, |p.2 - m| ^ 3 ∂Pm = ρ := by
+    rw [hPm, integral_fun_snd (fun a : ℝ => |a - m| ^ 3), probReal_univ, one_smul, hρ]
+  have q12 : Integrable (fun p : ℝ × ℝ => (p.1 - m) ^ 2 + (p.2 - m) ^ 2) Pm := q1.add q2
+  have q32 : Integrable (fun p : ℝ × ℝ => 2 * ((p.1 - m) * (p.2 - m))) Pm := q3.const_mul 2
   rw [hG]
   rw [integral_add Gi1 Gi2, integral_sub (integrable_const 1) (qq.const_mul _),
     integral_const_mul, integral_const_mul, integral_sub q12 q32, integral_add q1 q2,
@@ -303,7 +303,7 @@ theorem spread {m v ρ K : ℝ} (h3 : Integrable (fun a => |a - m| ^ 3) ν)
     (v0 : 0 < v) (ρ0 : 0 < ρ) (k0 : 0 < k) :
     (Measure.pi fun _ : Fin k => ν).real {x | |total x| ≤ K}
       ≤ 4 * √π * max K (8 * ρ / (3 * v)) / √(k * v) := by
-  set π : Measure (Fin k → ℝ) := Measure.pi fun _ : Fin k => ν with hπ
+  set Pm : Measure (Fin k → ℝ) := Measure.pi fun _ : Fin k => ν with hPm
   set w : ℝ := max K (8 * ρ / (3 * v)) with hw
   have w0 : 0 < w := lt_of_lt_of_le (by positivity) (le_max_right _ _)
   have kR : (0 : ℝ) < k := by exact_mod_cast k0
@@ -315,16 +315,16 @@ theorem spread {m v ρ K : ℝ} (h3 : Integrable (fun a => |a - m| ^ 3) ν)
   have Hm : Measurable H := by
     refine continuous_cos.measurable.comp (((mt.comp measurable_fst).div_const w).mul ?_)
     exact (measurable_fst.comp measurable_snd).sub (measurable_snd.comp measurable_snd)
-  have Hi : Integrable H (π.prod U) := integrable_cos_comp (by
+  have Hi : Integrable H (Pm.prod U) := integrable_cos_comp (by
     refine ((mt.comp measurable_fst).div_const w).mul ?_
     exact (measurable_fst.comp measurable_snd).sub (measurable_snd.comp measurable_snd))
-  have gi : Integrable (fun x => kern (total x / w)) π := Hi.integral_prod_left
+  have gi : Integrable (fun x => kern (total x / w)) Pm := Hi.integral_prod_left
   -- the probability is at most twice the mean of the kernel
-  have step1 : π.real {x | |total x| ≤ K} ≤ 2 * ∫ x, kern (total x / w) ∂π := by
+  have step1 : Pm.real {x | |total x| ≤ K} ≤ 2 * ∫ x, kern (total x / w) ∂Pm := by
     have S : MeasurableSet {x : Fin k → ℝ | |total x| ≤ K} :=
       measurableSet_le mt.abs measurable_const
-    have le : ∫ x, Set.indicator {x : Fin k → ℝ | |total x| ≤ K} (fun _ => (1 / 2 : ℝ)) x ∂π
-        ≤ ∫ x, kern (total x / w) ∂π := by
+    have le : ∫ x, Set.indicator {x : Fin k → ℝ | |total x| ≤ K} (fun _ => (1 / 2 : ℝ)) x ∂Pm
+        ≤ ∫ x, kern (total x / w) ∂Pm := by
       refine integral_mono ((integrable_const _).indicator S) gi fun x => ?_
       by_cases h : x ∈ {x : Fin k → ℝ | |total x| ≤ K}
       · rw [indicator_of_mem h]
@@ -336,15 +336,15 @@ theorem spread {m v ρ K : ℝ} (h3 : Integrable (fun a => |a - m| ^ 3) ν)
     rw [integral_indicator_const _ S, smul_eq_mul] at le
     linarith
   -- the mean of the kernel
-  have step2 : ∫ x, kern (total x / w) ∂π ≤ √(π / c) := by
-    have swap : ∫ x, kern (total x / w) ∂π = ∫ p, ∫ x, H (x, p) ∂π ∂U :=
+  have step2 : ∫ x, kern (total x / w) ∂Pm ≤ √(π / c) := by
+    have swap : ∫ x, kern (total x / w) ∂Pm = ∫ p, ∫ x, H (x, p) ∂Pm ∂U :=
       integral_integral_swap (f := fun x p => H (x, p)) Hi
-    have inner : ∀ p : ℝ × ℝ, ∫ x, H (x, p) ∂π
+    have inner : ∀ p : ℝ × ℝ, ∫ x, H (x, p) ∂Pm
         ≤ (if |p.1 - p.2| ≤ 1 then exp (-c * (p.2 - p.1) ^ 2) else 1) := by
       intro p
       split
       swap
-      · have le : ∫ x, H (x, p) ∂π ≤ ∫ _x, (1 : ℝ) ∂π := by
+      · have le : ∫ x, H (x, p) ∂Pm ≤ ∫ _x, (1 : ℝ) ∂Pm := by
           refine integral_mono ?_ (integrable_const _) fun x => cos_le_one _
           exact integrable_cos_comp ((mt.div_const w).mul_const _)
         simpa using le
@@ -397,9 +397,9 @@ theorem spread {m v ρ K : ℝ} (h3 : Integrable (fun a => |a - m| ^ 3) ν)
       refine Integrable.of_bound (by fun_prop) 1 (Filter.Eventually.of_forall fun p => ?_)
       rw [norm_eq_abs, abs_of_pos (exp_pos _), exp_le_one_iff, neg_mul, neg_nonpos]
       positivity
-    have i1 : Integrable (fun p => ∫ x, H (x, p) ∂π) U := Hi.integral_prod_right
+    have i1 : Integrable (fun p => ∫ x, H (x, p) ∂Pm) U := Hi.integral_prod_right
     rw [swap]
-    have le : ∫ p, ∫ x, H (x, p) ∂π ∂U ≤ ∫ p, exp (-c * (p.2 - p.1) ^ 2) ∂U := by
+    have le : ∫ p, ∫ x, H (x, p) ∂Pm ∂U ≤ ∫ p, exp (-c * (p.2 - p.1) ^ 2) ∂U := by
       refine integral_mono_ae i1 gauss ?_
       have a := (Measure.quasiMeasurePreserving_fst (μ := unif) (ν := unif)).ae m
       have b := (Measure.quasiMeasurePreserving_snd (μ := unif) (ν := unif)).ae m

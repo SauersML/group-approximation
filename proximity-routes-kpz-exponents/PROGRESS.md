@@ -234,6 +234,8 @@ package (CI run 53202917655, commit 6e04bb3a08).
 * `Refill.lean` (the change of a region), `Parity.lean` and `Sides.lean` (`no_passage`: the
   "which sign" claim of Proposition 2.1, by turning angles), `Ch4/Spread.lean` (`spread`: the
   anticoncentration used in Theorem 7.1, without Berry-Esseen): check CI.
+* Run 53276148749: every `Ch3/` file is green (also `LeftProb.lean`); only `Ch4/Spread.lean`
+  failed (the name `π`), fixed after it.
 * Open in chapter 3: the rest of §2 (the change), §3 (Lemmas 3.1, 3.2), the assembly of
   Proposition 4.1, Corollary 5.2.
 
