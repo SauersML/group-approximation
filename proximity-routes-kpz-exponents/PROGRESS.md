@@ -239,6 +239,16 @@ package (CI run 53202917655, commit 6e04bb3a08).
 * Open in chapter 3: the rest of §2 (the change), §3 (Lemmas 3.1, 3.2), the assembly of
   Proposition 4.1, Corollary 5.2.
 
+### Chapter 4, pieces (`Ch4/`)
+
+* `Spread.lean`, `Chain.lean`: the anticoncentration which ends Theorem 7.1 (`Ch4.spread`,
+  `Ch4.not_chain`), without Berry-Esseen.
+* `Butterfly.lean`: Reimer's butterfly theorem (`Ch4.butterfly`), by linear algebra.
+* `Reimer.lean`: `2^n |A box B| <= |A| |B|` on the cube (`Ch4.reimer`).
+* `ReimerProduct.lean`, `ReimerMeasure.lean`: the same for finite products (`Ch4.reimer_pi`) and for
+  events of finitely many types in a product measure (`Ch4.reimer_types`), as needed in Lemma 5.2.
+  Check CI for these four.
+
 ### Next
 
 Done already: **Corollary 7.2** is `many_records` (`Ch2/Records.lean`), taking the bound of
