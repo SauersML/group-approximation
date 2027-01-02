@@ -617,13 +617,134 @@ theorem det_minor_conj {α : Type*} [MeasurableSpace α] (K : α → α → ℝ)
     Finset.prod_inv_distrib, mul_right_comm, mul_inv_cancel₀, one_mul]
   exact Finset.prod_ne_zero_iff.2 fun i _ => hw _
 
+theorem cut_conj {α : Type*} (V : Set α) (w : α → ℝ) (J : α → α → ℝ) :
+    (Fredholm.cut V fun z z' => w z * J z z' / w z')
+      = fun z z' => w z * Fredholm.cut V J z z' / w z' := by
+  funext z z'
+  unfold Fredholm.cut
+  split_ifs
+  · rfl
+  · rw [mul_zero, zero_div]
+
+/-- The series of `Challenge` is the Fredholm determinant on `Fin m × ℝ`, after any
+conjugation that makes the kernel dominated. -/
+theorem fredholm_of_dominated {m : ℕ} (E' : Fin m → ℝ → Fin m → ℝ → ℝ) (a : Fin m → ℝ)
+    (w : Fin m × ℝ → ℝ) (hw0 : ∀ z, w z ≠ 0) {f g : Fin m × ℝ → ℝ}
+    (hLd : Dominated ((Measure.count : Measure (Fin m)).prod volume)
+      (Fredholm.cut {z : Fin m × ℝ | a z.1 < z.2} fun z z' =>
+        w z * E' z.1 z.2 z'.1 z'.2 / w z') f g) :
+    fredholmDet ((Measure.count : Measure (Fin m)).prod volume)
+        (Fredholm.cut {z : Fin m × ℝ | a z.1 < z.2} fun z z' =>
+          w z * E' z.1 z.2 z'.1 z'.2 / w z')
+      = fredholm m E' a := by
+  set μ := (Measure.count : Measure (Fin m)).prod (volume : Measure ℝ) with hμ
+  set V : Set (Fin m × ℝ) := {z | a z.1 < z.2} with hV
+  set E : Fin m × ℝ → Fin m × ℝ → ℝ := fun z z' => E' z.1 z.2 z'.1 z'.2 with hE
+  unfold fredholmDet fredholm
+  refine tsum_congr fun n => ?_
+  unfold fredholmTerm
+  congr 1
+  have det : ∀ z : Fin n → Fin m × ℝ,
+      (minor (Fredholm.cut V fun z z' => w z * E z z' / w z') z).det
+        = (minor (Fredholm.cut V E) z).det := by
+    intro z
+    rw [cut_conj, det_minor_conj _ w hw0]
+  have int : Integrable (fun z : Fin n → Fin m × ℝ => (minor (Fredholm.cut V E) z).det)
+      (Measure.pi fun _ => μ) := by
+    simp only [← det]
+    exact hLd.integrable_det n
+  change ∫ z : Fin n → Fin m × ℝ, (minor (Fredholm.cut V fun z z' => w z * E z z' / w z') z).det
+    ∂(Measure.pi fun _ => μ) = _
+  simp only [det]
+  rw [fredholmTerm_count_prod _ n int]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [← integral_indicator (MeasurableSet.univ_pi fun _ => measurableSet_Ioi)]
+  refine integral_congr_ae (ae_of_all _ fun u => ?_)
+  dsimp only
+  rw [det_minor_cut V E]
+  by_cases hu : u ∈ univ.pi fun p => Ioi (a (i p))
+  · rw [indicator_of_mem hu, indicator_of_mem]
+    · rfl
+    · exact fun p _ => hu p (mem_univ p)
+  · rw [indicator_of_notMem hu, indicator_of_notMem]
+    exact fun hc => hu fun p _ => hc p (mem_univ p)
+
+/-- The series is continuous from the right in the thresholds. -/
+theorem tendsto_fredholm_right {m : ℕ} (E' : Fin m → ℝ → Fin m → ℝ → ℝ) (a : Fin m → ℝ)
+    (w : Fin m × ℝ → ℝ) (hw0 : ∀ z, w z ≠ 0) {f g : Fin m × ℝ → ℝ}
+    (hLd : Dominated ((Measure.count : Measure (Fin m)).prod volume)
+      (Fredholm.cut {z : Fin m × ℝ | a z.1 < z.2} fun z z' =>
+        w z * E' z.1 z.2 z'.1 z'.2 / w z') f g) :
+    Tendsto (fun k : ℕ => fredholm m E' (fun p => a p + 1 / ((k : ℝ) + 1))) atTop
+      (𝓝 (fredholm m E' a)) := by
+  set K : Fin m × ℝ → Fin m × ℝ → ℝ := fun z z' => w z * E' z.1 z.2 z'.1 z'.2 / w z' with hK
+  set V : ℕ → Set (Fin m × ℝ) := fun k => {z | a z.1 + 1 / ((k : ℝ) + 1) < z.2} with hV
+  set V0 : Set (Fin m × ℝ) := {z | a z.1 < z.2} with hV0
+  have sub : ∀ k, V k ⊆ V0 := by
+    intro k z hz
+    have : (0 : ℝ) < 1 / ((k : ℝ) + 1) := by positivity
+    simp only [hV, hV0, mem_ofPred_eq] at hz ⊢
+    linarith
+  have dom : ∀ k, Dominated ((Measure.count : Measure (Fin m)).prod volume)
+      (Fredholm.cut (V k) K) f g := by
+    intro k
+    have e : Fredholm.cut (V k) K = Fredholm.cut (V k) (Fredholm.cut V0 K) := by
+      funext z z'
+      unfold Fredholm.cut
+      split_ifs with h1 h2
+      · rfl
+      · exact absurd ⟨sub k h1.1, sub k h1.2⟩ h2
+      · rfl
+    have hVm : MeasurableSet (V k) :=
+      measurableSet_lt (((measurable_of_countable a).comp measurable_fst).add_const _)
+        measurable_snd
+    refine ⟨?_, hLd.left_nonneg, hLd.right_nonneg, hLd.integrable, fun z z' => ?_⟩
+    · rw [e]
+      exact measurable_cut hVm hLd.measurable
+    rw [e]
+    unfold Fredholm.cut
+    split_ifs with h1 h2
+    · have := hLd.bound z z'
+      unfold Fredholm.cut at this
+      rwa [if_pos h2] at this
+    · rw [abs_zero]
+      exact mul_nonneg (hLd.left_nonneg z) (hLd.right_nonneg z')
+    · rw [abs_zero]
+      exact mul_nonneg (hLd.left_nonneg z) (hLd.right_nonneg z')
+  have lim : ∀ z z', Tendsto (fun k => Fredholm.cut (V k) K z z') atTop
+      (𝓝 (Fredholm.cut V0 K z z')) := by
+    intro z z'
+    refine tendsto_const_nhds.congr' ?_
+    have ev : ∀ y : Fin m × ℝ, ∀ᶠ k : ℕ in atTop, (y ∈ V k ↔ y ∈ V0) := by
+      intro y
+      by_cases hy : y ∈ V0
+      · have h0 : Tendsto (fun k : ℕ => a y.1 + 1 / ((k : ℝ) + 1)) atTop (𝓝 (a y.1)) := by
+          simpa using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_add (a y.1)
+        filter_upwards [h0.eventually_lt_const (show a y.1 < y.2 from hy)] with k hk
+        exact ⟨fun _ => hy, fun _ => hk⟩
+      · exact .of_forall fun k => ⟨fun h => sub k h, fun h => absurd h hy⟩
+    filter_upwards [ev z, ev z'] with k h1 h2
+    unfold Fredholm.cut
+    simp only [h1, h2]
+  have main := tendsto_fredholmDet (.of_forall dom) hLd lim
+  have e1 : ∀ k, fredholmDet ((Measure.count : Measure (Fin m)).prod volume)
+      (Fredholm.cut (V k) K) = fredholm m E' (fun p => a p + 1 / ((k : ℝ) + 1)) := by
+    intro k
+    exact fredholm_of_dominated E' (fun p => a p + 1 / ((k : ℝ) + 1)) w hw0 (dom k)
+  rw [fredholm_of_dominated E' a w hw0 hLd] at main
+  exact main.congr e1
+
 /-- **The front goes to infinity.** The Fredholm determinants of the one sided kernels converge
 to Fredholm's series of the extended kernel in `Challenge`. -/
-theorem tendsto_front_fredholm [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
+theorem front_fredholm_aux [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
     (hW : StandardBM P B) (eq : ∀ᵐ ω ∂P, ∀ s, B s ω = W s ω) {t : ℝ} (ht : 0 < t) {m : ℕ}
     {x : Fin m → ℝ} (hx : StrictMono x) (a : Fin m → ℝ) {h : ℝ → ℝ} (hh : Continuous h) {A : ℝ}
     (hA : ∀ y, |h y| ≤ A * (1 + |y|)) {L : ℕ → ℝ≥0} (hL0 : ∀ i, 0 < L i)
     (hL : Tendsto L atTop atTop) :
+    (∃ w : Fin m × ℝ → ℝ, (∀ z, w z ≠ 0) ∧ ∃ f g : Fin m × ℝ → ℝ,
+      Dominated ((Measure.count : Measure (Fin m)).prod volume)
+        (Fredholm.cut {z : Fin m × ℝ | a z.1 < z.2} fun z z' =>
+          w z * extKernel P W h t (x z.1) z.2 (x z'.1) z'.2 / w z') f g) ∧
     Tendsto (fun i => fredholmDet ((Measure.count : Measure (Fin m)).prod volume)
         (Fredholm.cut {z : Fin m × ℝ | a z.1 < z.2} (fun z z' =>
           (if x z.1 < x z'.1 then -heatKernel (x z'.1 - x z.1) z.2 z'.2 else 0)
@@ -905,34 +1026,22 @@ theorem tendsto_front_fredholm [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → 
     intro i
     rw [conj, fredholmDet_conj μ _ w hw0]
   have e2 : fredholmDet μ (Fredholm.cut V fun z z' => w z * E z z' / w z')
-      = fredholm m (fun i u j u' => extKernel P W h t (x i) u (x j) u') a := by
-    unfold fredholmDet fredholm
-    refine tsum_congr fun n => ?_
-    unfold fredholmTerm
-    congr 1
-    have det : ∀ z : Fin n → Fin m × ℝ,
-        (minor (Fredholm.cut V fun z z' => w z * E z z' / w z') z).det
-          = (minor (Fredholm.cut V E) z).det := by
-      intro z
-      rw [conj, det_minor_conj _ w hw0]
-    have int : Integrable (fun z : Fin n → Fin m × ℝ => (minor (Fredholm.cut V E) z).det)
-        (Measure.pi fun _ => μ) := by
-      simp only [← det]
-      exact hLd.integrable_det n
-    simp only [det]
-    rw [fredholmTerm_count_prod _ n int]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← integral_indicator (MeasurableSet.univ_pi fun _ => measurableSet_Ioi)]
-    refine integral_congr_ae (ae_of_all _ fun u => ?_)
-    dsimp only
-    rw [det_minor_cut V E]
-    by_cases hu : u ∈ univ.pi fun p => Ioi (a (i p))
-    · rw [indicator_of_mem hu, indicator_of_mem]
-      · rfl
-      · exact fun p _ => hu p (mem_univ p)
-    · rw [indicator_of_notMem hu, indicator_of_notMem]
-      exact fun hc => hu fun p _ => hc p (mem_univ p)
+      = fredholm m (fun i u j u' => extKernel P W h t (x i) u (x j) u') a :=
+    fredholm_of_dominated (fun i u j u' => extKernel P W h t (x i) u (x j) u') a w hw0 hLd
+  refine ⟨⟨w, hw0, f, g, hLd⟩, ?_⟩
   rw [← e2]
   exact main.congr e1
+
+theorem tendsto_front_fredholm [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
+    (hW : StandardBM P B) (eq : ∀ᵐ ω ∂P, ∀ s, B s ω = W s ω) {t : ℝ} (ht : 0 < t) {m : ℕ}
+    {x : Fin m → ℝ} (hx : StrictMono x) (a : Fin m → ℝ) {h : ℝ → ℝ} (hh : Continuous h) {A : ℝ}
+    (hA : ∀ y, |h y| ≤ A * (1 + |y|)) {L : ℕ → ℝ≥0} (hL0 : ∀ i, 0 < L i)
+    (hL : Tendsto L atTop atTop) :
+    Tendsto (fun i => fredholmDet ((Measure.count : Measure (Fin m)).prod volume)
+        (Fredholm.cut {z : Fin m × ℝ | a z.1 < z.2} (fun z z' =>
+          (if x z.1 < x z'.1 then -heatKernel (x z'.1 - x z.1) z.2 z'.2 else 0)
+            + frontMain P B h t (x z.1) (x z'.1) (L i) z.2 z'.2))) atTop
+      (𝓝 (fredholm m (fun i u j u' => extKernel P W h t (x i) u (x j) u') a)) :=
+  (front_fredholm_aux hW eq ht hx a hh hA hL0 hL).2
 
 end FiniteRangeExclusion.Tasep
