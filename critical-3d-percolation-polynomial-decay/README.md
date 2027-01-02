@@ -5,7 +5,9 @@ let p_c be the infimum of the p at which the origin lies in an infinite open
 cluster with positive probability. At p = p_c the probability that the origin
 is joined to a point at sup-distance n is at most C n^(-a) for some a > 0.
 
-This implies that there is no infinite cluster at p_c. The exponent a is not
+As a consequence, for p >= p_c the probability that the origin lies in an
+infinite cluster is at most C (p - p_c)^b for some b > 0; so there is no
+infinite cluster at p_c. The exponents are not
 computed, and site percolation and dimensions above 3 are not covered.
 
 **This is not a new theorem.** D. Demin posted a proof for all d >= 3, bond and
@@ -15,7 +17,8 @@ December 2026). This package is a second formalization, made after both. It
 follows Feng's paper. We did not build or check Demin's Lean code, and no code
 of it is used here.
 
-* **Main theorems.** `PercolationDecay.critical_bond_one_arm_polynomial_decay`.
+* **Main theorems.** `PercolationDecay.critical_bond_one_arm_polynomial_decay` and
+  `PercolationDecay.critical_bond_percolation_probability_le_power`.
 
 ## The idea
 

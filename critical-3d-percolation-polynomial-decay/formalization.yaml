@@ -9,7 +9,9 @@ project:
     p at which the origin lies in an infinite open cluster with positive
     probability. Compared theorem: there are C and a > 0 such that for all n >= 1
     the probability that the origin is joined by open edges to a point at
-    sup-distance n is at most C n^(-a). No value of a is computed.
+    sup-distance n is at most C n^(-a). Second compared theorem: for p >= p_c the
+    probability that the origin lies in an infinite cluster is at most
+    C (p - p_c)^b for some b > 0. No value of a or b is computed.
 
     The theorem is due to D. Demin (Zenodo, December 2026) and to Yu Feng
     (arXiv, December 2026). Demin also published a Lean formalization before
@@ -68,12 +70,18 @@ related_formalizations:
 status:
   scope: >-
     Bond percolation on Z^3 only: polynomial decay of the one-arm probability at
-    p_c. Not covered: site percolation, d > 3, any value of the exponent.
+    p_c, and the power bound above p_c that follows. Not covered: site percolation, d > 3, any value of the exponent.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
     - declaration: PercolationDecay.critical_bond_one_arm_polynomial_decay
+      file: PercolationDecay/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-critical-3d-percolation-polynomial-decay.json
+
+    - declaration: PercolationDecay.critical_bond_percolation_probability_le_power
       file: PercolationDecay/Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -104,6 +112,11 @@ alignment:
       module: PercolationDecay.Challenge
       status: "proved"
       note: "Feng states the bound for all d >= 3; here d = 3."
+    - source: "Consequence of the one-arm bound (stated by Demin and by Feng)"
+      lean: PercolationDecay.critical_bond_percolation_probability_le_power
+      module: PercolationDecay.Challenge
+      status: "proved"
+      note: "For p in [p_c, 1]; the exponent is not computed."
 
 acknowledgements: >-
   The theorem is due to D. Demin and Yu Feng. The block exploration and much of

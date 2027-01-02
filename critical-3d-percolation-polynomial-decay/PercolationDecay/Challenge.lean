@@ -17,6 +17,9 @@ The theorem: at `p = bondCritical` the probability that the origin is joined by
 open edges to a point at sup-distance `n` is at most `C * n ^ (-α)` for some
 `α > 0`.
 
+A second theorem: for `p >= p_c` the probability that the origin lies in an
+infinite open cluster is at most `C * (p - p_c) ^ β` for some `β > 0`.
+
 The theorem is due to D. Demin (Zenodo 25143778, December 2026) and Yu Feng
 (arXiv:2612.24674, December 2026). The definitions are those of OpenAI's
 formalization that critical percolation on `Z^3` has no infinite cluster
@@ -79,6 +82,13 @@ theorem critical_bond_one_arm_polynomial_decay :
     ∃ C α : ℝ, 0 < α ∧ ∀ n : ℕ, 1 ≤ n →
       (bondLaw bondCritical).real {ω | ∃ y ∈ cubeBoundary 0 n, BondConnected ω 0 y}
         ≤ C * (n : ℝ) ^ (-α) := by
+  sorry
+
+/-- The percolation probability grows at most like a power of `p - p_c` above the
+critical point. In particular it vanishes at `p_c`. -/
+theorem critical_bond_percolation_probability_le_power :
+    ∃ C β : ℝ, 0 < β ∧ ∀ p ∈ Set.Icc bondCritical 1,
+      (bondLaw p).real (bondInfiniteAt 0) ≤ C * (p - bondCritical) ^ β := by
   sorry
 
 end PercolationDecay
