@@ -6,6 +6,7 @@ module
 
 public import Mathlib
 public import SmoothAsphericalDimFour.Geometry.Phi
+public import SmoothAsphericalDimFour.Aspherical.CliqueComplex
 
 /-!
 # `lem:incl` in the space of tori
@@ -91,21 +92,21 @@ theorem mem_iff_of_level {S : Finset X} {hS : S.Nonempty} {ξ : X → ℝ} {s : 
 theorem sum_wgt_of_mem {ξ : X → ℝ} (h0 : ∀ u, 0 ≤ ξ u) (v : X) :
     ∑ S ∈ Finset.univ.filter (fun S : Finset X => v ∈ S), wgt S ξ = ξ v := by
   set F := Finset.univ.filter (fun S : Finset X => v ∈ S) with hF
-  set I : Finset X → Set ℝ := fun S =>
+  set Iv : Finset X → Set ℝ := fun S =>
     if hS : S.Nonempty then Ico (hi S ξ) (lo S hS ξ) else ∅ with hI
   have hne : ∀ S ∈ F, S.Nonempty := fun S hS => ⟨v, (Finset.mem_filter.1 hS).2⟩
-  have hvol : ∀ S ∈ F, volume (I S) = ENNReal.ofReal (wgt S ξ) := by
+  have hvol : ∀ S ∈ F, volume (Iv S) = ENNReal.ofReal (wgt S ξ) := by
     intro S hS
     simp only [hI, wgt, dif_pos (hne S hS), Real.volume_Ico]
     rw [ENNReal.ofReal_max, ENNReal.ofReal_zero, max_eq_left zero_le]
-  have hdisj : (F : Set (Finset X)).PairwiseDisjoint I := by
+  have hdisj : (F : Set (Finset X)).PairwiseDisjoint Iv := by
     intro S hS T hT hne'
     rw [Function.onFun, Set.disjoint_left]
     intro s h1 h2
     simp only [hI, dif_pos (hne S hS), dif_pos (hne T hT)] at h1 h2
     refine hne' (Finset.ext fun u => ?_)
     rw [mem_iff_of_level h1.1 h1.2, mem_iff_of_level h2.1 h2.2]
-  have hun : ⋃ S ∈ F, I S = Ico 0 (ξ v) := by
+  have hun : ⋃ S ∈ F, Iv S = Ico 0 (ξ v) := by
     ext s
     simp only [mem_iUnion, exists_prop]
     constructor
@@ -125,7 +126,7 @@ theorem sum_wgt_of_mem {ξ : X → ℝ} (h0 : ∀ u, 0 ≤ ξ u) (v : X) :
         · exact hs.1
         · exact not_lt.1 fun h' => h (Finset.mem_filter.2 ⟨Finset.mem_univ _, h'⟩)
       · exact (Finset.lt_inf'_iff _).2 fun u hu => (Finset.mem_filter.1 hu).2
-  have hm : ∀ S ∈ F, MeasurableSet (I S) := by
+  have hm : ∀ S ∈ F, MeasurableSet (Iv S) := by
     intro S hS
     simp only [hI, dif_pos (hne S hS)]
     exact measurableSet_Ico
