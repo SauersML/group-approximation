@@ -104,7 +104,8 @@ noncomputable def perMove (M : ℕ) (k : Fin (n + 1)) (S : Config × ℤ) : Conf
 
 theorem seen_eq_proj (h : RingHeight (2 * M)) (x y : ℤ) :
     seen h (x : ZMod (2 * M)) y = (proj h).1 (x + y) := by
-  unfold seen occ proj
+  change decide (Loops.Down h.1 ((x : ZMod (2 * M)) + (y : ZMod (2 * M)))) =
+    decide (Loops.Down h.1 ((x + y : ℤ) : ZMod (2 * M)))
   rw [Int.cast_add]
 
 /-- **A move on the ring is the periodic move.** -/
@@ -112,7 +113,7 @@ theorem proj_moveH [NeZero (2 * M)] (hmM : 4 * m + 4 < 2 * M) {x : ℤ} (hx1 : -
     (hx2 : x < M) {w : Lex (Pattern m)} (h : RingHeight (2 * M))
     (b : moveBal w (seen h (x : ZMod (2 * M))) = 0) :
     proj (moveH (x : ZMod (2 * M)) w h) =
-      (fun y => if (y : ZMod (2 * M)) ∈ (flipSet x w).image (fun z : ℤ => (z : ZMod (2 * M)))
+      (fun y : ℤ => if (y : ZMod (2 * M)) ∈ (flipSet x w).image (fun z : ℤ => (z : ZMod (2 * M)))
           then !(proj h).1 y else (proj h).1 y,
         (proj h).2 + gain (proj h).1 (flipSet x w)) := by
   classical
@@ -284,7 +285,7 @@ theorem measure_ring_ne (hV : Admissible m V) {t : ℝ} (ht : 0 ≤ t) (L : ℝ)
   have hins : ∀ k, ¬ src k → s k = sites c k := by
     intro k hk
     have h1 : (c k).1.natAbs ≤ N := not_lt.1 hk
-    refine (image_congr fun z hz => ?_).trans image_id
+    refine (Finset.image_congr fun z hz => ?_).trans Finset.image_id
     have h2 := mem_Icc.1 hz
     exact rep_of_mem (by omega) (by omega)
   -- the sites of a clock are far if the clock is

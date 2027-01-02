@@ -545,7 +545,7 @@ theorem energy_ruleK (hV : Admissible m V) :
       linarith
     · by_contra out
       exact c (occ_putBox_out (by omega) (cm k) z
-        (by change 2 * R + 1 ≤ (z - (i - (R : ZMod N))).val; omega))
+        (Nat.le_of_not_lt out))
   choose γ hends hstep hnear hheight using ex
   have hk0 : ∀ a b : RingHeight N, a ≠ b → 0 ≤ (windowRings N (ruleK V)).kernel a b := by
     intro a b hab

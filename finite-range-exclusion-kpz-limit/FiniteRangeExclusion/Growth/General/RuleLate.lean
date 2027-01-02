@@ -19,10 +19,11 @@ public import FiniteRangeExclusion.Growth.Window.LateHeights
 set_option autoImplicit false
 
 open Finset Filter Matrix Topology
-open Rings (diff pick words)
-open Sign (Bdd Factor J)
 
 namespace FiniteRangeExclusion.Growth.Window.Local
+
+open Rings (diff pick words)
+open Sign (Bdd Factor J)
 
 open FiniteRangeExclusion.Growth.Line (Sees)
 
