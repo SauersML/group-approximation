@@ -463,8 +463,8 @@ theorem measure_ring_ne (hV : Admissible m V) {t : ℝ} (ht : 0 ≤ t) (L : ℝ)
       have eg : gain S.1 (flipSet (c k).1 (c k).2) = gain T.1 (flipSet (c k).1 (c k).2) := by
         unfold gain
         exact sum_congr rfl fun y hy => by rw [hF y (mem_filter.1 hy).1]
-      have mem : ∀ y ∈ sites c k, ((y : ZMod (2 * M)) ∈ (flipSet (c k).1 (c k).2).image
-          (fun z : ℤ => (z : ZMod (2 * M)))) ↔ y ∈ flipSet (c k).1 (c k).2 := by
+      have mem : ∀ y : ℤ, y ∈ sites c k → (((y : ZMod (2 * M)) ∈ (flipSet (c k).1 (c k).2).image
+          (fun z : ℤ => (z : ZMod (2 * M)))) ↔ y ∈ flipSet (c k).1 (c k).2) := by
         intro y hy
         refine ⟨fun e => ?_, fun e => mem_image_of_mem _ e⟩
         obtain ⟨z, hz, e'⟩ := mem_image.1 e
@@ -472,7 +472,8 @@ theorem measure_ring_ne (hV : Admissible m V) {t : ℝ} (ht : 0 ≤ t) (L : ℝ)
         have h3 := mem_flipSet_bounds hz
         have h4 : (y : ZMod (2 * M)) = (z : ZMod (2 * M)) := e'.symm
         have h5 := rep_congr h4
-        rwa [rep_of_mem (by omega) (by omega), rep_of_mem (by omega) (by omega)] at h5 ▸ hz
+        rw [rep_of_mem (by omega) (by omega), rep_of_mem (by omega) (by omega)] at h5
+        exact h5 ▸ hz
       unfold innerMove
       rw [if_pos h1]
       unfold perMove move
