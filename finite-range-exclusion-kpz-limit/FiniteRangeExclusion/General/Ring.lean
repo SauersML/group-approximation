@@ -273,11 +273,8 @@ theorem measure_ring_ne (hV : Admissible m V) {t : ℝ} (ht : 0 ≤ t) (L : ℝ)
     sub_nonneg.2 (Real.one_le_exp (mul_nonneg hK0.le hd))
   refine ⟨Real.exp L' * (A / K * (Real.exp (K * ((generalRule m V).bound * t)) - 1)),
     mul_nonneg (Real.exp_pos _).le (mul_nonneg (div_nonneg hA0 hK0.le) hE),
-    fun m N n c hc hNm hLm hrN _ h h0 => ?_⟩
-  have hclock : ∀ k, (-(m : ℤ) ≤ (c k).1 ∧ (c k).1 < m) ∧ (c k).2 ∈ p.support := fun k =>
-    (hc.mem (c k)).1 ⟨k, rfl⟩
-  have hv : ∀ k, -(range p : ℤ) ≤ (c k).2 ∧ (c k).2 ≤ range p := by
-    intro M N n c hc hNm hLm hmM _ h h0
+    ?_⟩
+  intro M N n c hc hNm hLm hmM _ h h0
   have hclock : ∀ k, (-(M : ℤ) ≤ (c k).1 ∧ (c k).1 < M) ∧ (c k).2 ∈ moveTypes m := fun k =>
     (hc.mem (c k)).1 ⟨k, rfl⟩
   have hx : ∀ k, rep M (c k).1 = (c k).1 := fun k => rep_of_mem (hclock k).1.1 (hclock k).1.2
