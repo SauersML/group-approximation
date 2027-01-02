@@ -104,7 +104,8 @@ theorem hitKernel_eq_scatterInf {B : ℝ≥0 → Ω → ℝ} (eq : ∀ᵐ ω ∂
       = sInf ((fun y : ℝ≥0 => (y : ℝ≥0∞)) '' A) := rfl
   rw [eh]
   rcases A.eq_empty_or_nonempty with he | hne
-  · rw [he, image_empty, sInf_empty, if_neg (not_nonempty_empty), if_neg (lt_irrefl _)]
+  · rw [he, image_empty, sInf_empty (α := ℝ≥0∞),
+      if_neg Set.not_nonempty_empty, if_neg (lt_irrefl _)]
   have ei : sInf ((fun y : ℝ≥0 => (y : ℝ≥0∞)) '' A) = ((sInf A : ℝ≥0) : ℝ≥0∞) := by
     rw [ENNReal.coe_sInf hne, sInf_image]
   rw [ei, if_pos hne, if_pos ENNReal.coe_lt_top, ENNReal.toNNReal_coe, sKernel_eq_S ht]

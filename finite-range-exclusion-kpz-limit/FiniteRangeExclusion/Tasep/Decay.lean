@@ -60,6 +60,7 @@ theorem exponent_eq {p k : ℕ} {t c δ E F : ℝ} (hδ : δ ≠ 0) (hp : (p : �
   field_simp
   ring
 
+set_option maxHeartbeats 2000000 in
 /-- **Cubic decay.** The constants depend only on the time and on the bounds for the data. -/
 theorem exists_decay {T K C : ℝ} (hT : 0 < T) (hK : 0 ≤ K) (hC : 0 ≤ C) :
     ∃ M κ δ₀ : ℝ, 0 < M ∧ 0 < κ ∧ 0 < δ₀ ∧ ∀ (p k : ℕ) (t δ σ E F e : ℝ), 0 ≤ e →

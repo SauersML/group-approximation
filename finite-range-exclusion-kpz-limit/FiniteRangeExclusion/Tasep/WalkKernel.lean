@@ -176,13 +176,16 @@ theorem Kfin_eq_conj (hy : StrictAnti y) (p q : Pts a (n + 1)) :
   set v' : ℤ := y (Fin.last n) + (q.2 : ℕ) with hv'
   have hc : conjFactor y a p * (conjFactor y a q)⁻¹ = (-1) ^ m * (-1) ^ m' * (2 : ℝ) ^ (v - v') := by
     unfold conjFactor
-    rw [← hm, ← hm', ← hv, ← hv', mul_inv, zpow_sub₀ two_ne_zero, div_eq_mul_inv]
+    try simp only [← hm, ← hm', ← hv, ← hv']
+    rw [mul_inv, zpow_sub₀ two_ne_zero, div_eq_mul_inv]
     have : ((-1 : ℝ) ^ m')⁻¹ = (-1) ^ m' := by
       rw [← inv_pow, inv_neg_one]
     rw [this]
     ring
-  rw [mul_right_comm, hc, Kfin_eq y t a hy, ← hm, ← hm', ← hv, ← hv', Kt, ← hm, ← hm', ← hv,
-    ← hv', mul_sub]
+  rw [mul_right_comm, hc, Kfin_eq y t a hy]
+  unfold Kt
+  try simp only [← hm, ← hm', ← hv, ← hv']
+  rw [mul_sub]
   have hanti : ∀ a b, a ≤ b → b ≤ m' → yNat y b ≤ yNat y a := fun _ _ h _ => yNat_antitone hy h
   have hmain : (∑' w : ℤ, F (-((m + 1 : ℕ) : ℤ)) t (v - w) * Gw (yNat y) t m' 0 w v')
       = (-1) ^ m * (-1) ^ m' * (2 : ℝ) ^ (v - v') * ∑' w : ℤ, Afun t m (v - w)
