@@ -440,3 +440,8 @@ the centre of the reference box (`Decorated.lean`), `Block.env`, `Block.env_mir`
 `z` of the box, and `BlockEnvs.mid_cube`, `Block.envs`, `Block.env_at` are for translated cubes.
 Take `Q₀ = cube 0 K` moved by `z = (K+1, K+1)`.  In the assembly the word fields too must be
 placed in the positive quadrant.
+
+Green: 23e4443cc6 (run 53254851168): all of L10's lemmas with the box correction.
+After it: `CellLetters.lean` (L16: cells of a word letter by letter), DESIGN-P7.md section 11
+(section 9 points 2 and 3: only one reference end data needs the lower bounds) and
+`Redraw.lean` (the abstract lemma for it).
