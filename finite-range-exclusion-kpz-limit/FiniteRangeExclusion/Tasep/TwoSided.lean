@@ -149,7 +149,7 @@ theorem integral_mul_scatter_twoSided {t : ℝ} (ht : 0 < t) (x x' u u' : ℝ) (
         rw [indicator_of_notMem (mt mem_Iic.1 (not_le.2 hw)), indicator_of_mem (mem_Ioi.2 hw),
           zero_add]
       rw [e1, absorbed_eq_shift_scatter d N ha, scatter_succ_index]
-      congr 2
+      refine congrArg (fun G => shift s (√2) G w) ?_
       refine scatter_congr _ _ _ _ (fun k _ _ => rfl) (fun k _ hk => ?_)
       rw [hA]
       funext v
