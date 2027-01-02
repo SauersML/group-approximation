@@ -56,17 +56,11 @@ theorem LeftSmall.exists_integrable_mul_exp {a : ℝ → ℝ} (ha : LeftSmall a)
     have := mul_le_mul_of_nonneg_right (show M + 1 ≤ l from hl) hv.le
     linarith
 
-theorem tendsto_div_succ (T : ℝ≥0) :
-    Tendsto (fun i : ℕ => T / ((i : ℝ≥0) + 1)) atTop (𝓝 0) := by
-  have h : Tendsto (fun i : ℕ => (T : ℝ) / ((i : ℝ) + 1)) atTop (𝓝 0) :=
-    (tendsto_atTop_add_const_right _ (1 : ℝ) tendsto_natCast_atTop_atTop).const_div_atTop _
-  rw [← NNReal.tendsto_coe]
-  simpa only [NNReal.coe_div, NNReal.coe_add, NNReal.coe_natCast, NNReal.coe_one,
-    NNReal.coe_zero] using h
-
 theorem continuous_airyValue {t : ℝ} (ht : 0 < t) (y u c : ℝ) :
     Continuous (Function.uncurry fun (τ : ℝ≥0) (p : ℝ) => S t (y - ((τ : ℝ) - c)) (u - p)) := by
   have h1 : Continuous fun q : ℝ≥0 × ℝ => (y - ((q.1 : ℝ) - c), u - q.2) := by fun_prop
+  show Continuous fun q : ℝ≥0 × ℝ => (fun r : ℝ × ℝ => S t r.1 r.2)
+    (y - ((q.1 : ℝ) - c), u - q.2)
   exact (continuous_S ht).comp h1
 
 theorem measurable_scatter (s : ℝ≥0) (c : ℝ) {b : ℕ → ℝ} {B : ℕ → ℝ → ℝ}

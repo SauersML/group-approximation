@@ -22,6 +22,14 @@ namespace FiniteRangeExclusion.Tasep
 
 open Donsker
 
+theorem tendsto_div_succ (T : ℝ≥0) :
+    Tendsto (fun i : ℕ => T / ((i : ℝ≥0) + 1)) atTop (𝓝 0) := by
+  have h : Tendsto (fun i : ℕ => (T : ℝ) / ((i : ℝ) + 1)) atTop (𝓝 0) :=
+    (tendsto_atTop_add_const_right _ (1 : ℝ) tendsto_natCast_atTop_atTop).const_div_atTop _
+  rw [← NNReal.tendsto_coe]
+  simpa only [NNReal.coe_div, NNReal.coe_add, NNReal.coe_natCast, NNReal.coe_one,
+    NNReal.coe_zero] using h
+
 /-- A uniform bound for scattering, from the exponential martingale of the walk. -/
 theorem abs_scatter_le (s : ℝ≥0) {b : ℕ → ℝ} {B : ℕ → ℝ → ℝ} {K H lam : ℝ} (hK : 0 ≤ K)
     (hlam : 0 ≤ lam) (n j : ℕ) (hb : ∀ k, j ≤ k → k ≤ j + n → b k ≤ H)
