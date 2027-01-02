@@ -258,9 +258,13 @@ theorem ringAverage_semi [NeZero (2 * m)] (hc : IsLoop c p m) (hr : range p < m)
       (∑' h : RingHeight (2 * m), if h.1 0 = 0 then ψ (occupation h) else 0) =
         ∑ τ, w τ * ψ τ := by
     intro ψ
-    rw [tsum_eq_sum (s := fin.toFinset) (fun h hh =>
-      if_neg fun a => hh (fin.mem_toFinset.2 a))]
-    rw [sum_congr rfl fun h hh => if_pos (fin.mem_toFinset.1 hh),
+    rw [tsum_eq_sum (s := fin.toFinset)
+      (f := fun h : RingHeight (2 * m) => if h.1 0 = 0 then ψ (occupation h) else 0)
+      (fun h hh => if_neg fun a => hh (fin.mem_toFinset.2 a))]
+    have e0 : ∀ h ∈ fin.toFinset,
+        (if h.1 0 = 0 then ψ (occupation h) else 0) = ψ (occupation h) :=
+      fun h hh => if_pos (show h.1 0 = 0 from fin.mem_toFinset.1 hh)
+    rw [sum_congr rfl e0,
       ← sum_fiberwise_of_maps_to (g := fun h => occupation h) (t := univ) (fun h _ => mem_univ _)]
     refine sum_congr rfl fun τ _ => ?_
     rw [sum_congr rfl fun h hh => congrArg ψ (Finset.mem_filter.1 hh).2, sum_const, nsmul_eq_mul,
