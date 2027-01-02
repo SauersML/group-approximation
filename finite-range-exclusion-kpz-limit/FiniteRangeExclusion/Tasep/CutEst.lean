@@ -255,18 +255,21 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
     refine hJ.trans_eq ?_
     rw [hlo]
     simp only [pow_zero, one_mul]
-  have hBT : B * T ≤ T ^ 2 / 10 := by nlinarith
+  have hBT : B * T ≤ T ^ 2 / 10 := by
+    have h10 : 10 * B ≤ T := by linarith
+    nlinarith only [mul_le_mul_of_nonneg_right h10 hT0.le]
   obtain ⟨hN1, hN2⟩ := abs_le.1 hN
-  have hT2 : 10000 ≤ T ^ 2 := by nlinarith
-  have hT3 : 100 * T ^ 2 ≤ T ^ 3 := by nlinarith [sq_nonneg T]
+  have hT2 : 10000 ≤ T ^ 2 := by nlinarith only [hT100]
+  have hT3 : 100 * T ^ 2 ≤ T ^ 3 := by
+    nlinarith only [mul_le_mul_of_nonneg_right hT100 (sq_nonneg T)]
   have hNlo : 24 / 100 * T ^ 3 ≤ N := by linarith
   have hNhi : N ≤ 251 / 1000 * T ^ 3 := by linarith
-  have hN0 : 0 < N := by nlinarith [pow_pos hT0 3]
+  have hN0 : 0 < N := by linarith only [hNlo, pow_pos hT0 3]
   have hU : ∀ k : ℕ, L * T ^ 2 ≤ 2 ^ k * L * T ^ 2 := by
     intro k
     have : (1 : ℝ) ≤ 2 ^ k := one_le_pow₀ (by norm_num)
     have h0 : 0 ≤ L * T ^ 2 := by positivity
-    nlinarith
+    nlinarith only [this, h0]
   have hlo1 : ∀ k, N + 2 ^ k * L * T ^ 2 ≤ lo k := fun k => Nat.le_ceil _
   have hlo2 : ∀ k, (lo k : ℝ) < N + 2 ^ k * L * T ^ 2 + 1 := by
     intro k
@@ -276,8 +279,8 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
     have h1 : (k : ℝ) ≤ lo k := by
       have h2 : (k : ℝ) + 1 ≤ 2 ^ k := by exact_mod_cast Nat.lt_two_pow_self
       have h3 : (2 : ℝ) ^ k ≤ 2 ^ k * L * T ^ 2 := by
-        have : 1 ≤ L * T ^ 2 := by nlinarith
-        nlinarith [pow_pos (two_pos : (0 : ℝ) < 2) k]
+        have : 1 ≤ L * T ^ 2 := by nlinarith only [hL100, hT2]
+        nlinarith only [this, pow_pos (two_pos : (0 : ℝ) < 2) k]
       have := hlo1 k
       linarith
     exact_mod_cast h1
@@ -332,7 +335,8 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
     have hUk := hU k
     have hU0 : 0 ≤ U k := by simp only [hUd]; positivity
     have hUL : L * T ^ 2 ≤ U k := hUk
-    have hLT : 100 * T ^ 2 ≤ L * T ^ 2 := by nlinarith
+    have hLT : 100 * T ^ 2 ≤ L * T ^ 2 := by
+      exact mul_le_mul_of_nonneg_right hL100 (sq_nonneg T)
     -- the row nearest to the observed particle
     have hjhv : ((n - 1 - jh k : ℕ) : ℝ) = lo k := by
       have : n - 1 - jh k = lo k := by simp only [hjh]; omega
@@ -365,12 +369,14 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
     have hdh := hd ⟨jh k, hjhn k⟩ uh (by simp only [huh]; rw [← hjhv']) huh0
     simp only at hdh
     rw [hjhv] at hdh
-    have hAT : A * T ≤ T ^ 2 / 10 := by nlinarith
+    have hAT : A * T ≤ T ^ 2 / 10 := by
+      have h10 : 10 * A ≤ T := by linarith
+      nlinarith only [mul_le_mul_of_nonneg_right h10 hT0.le]
     have hAu : ∀ u : ℝ, 0 ≤ u → A * u / T ≤ u / 10 := by
       intro u hu
       rw [div_le_iff₀ hT0]
       have : 10 * A ≤ T := by linarith
-      nlinarith
+      nlinarith only [mul_le_mul_of_nonneg_right this hu]
     have huhN : uh ≤ 112 / 100 * N := by
       have h1 := hrow ⟨jh k, hjhn k⟩
       have h2 := (abs_le.1 hdh).1
@@ -432,11 +438,14 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
       have b1 : ((m - i₁ k : ℕ) : ℝ) / ρ k ≤ 4 * m := by
         rw [div_le_iff₀ hρ0]
         have : ((m - i₁ k : ℕ) : ℝ) ≤ m := by exact_mod_cast Nat.sub_le _ _
-        nlinarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
+        nlinarith only [this, (Nat.cast_nonneg m : (0 : ℝ) ≤ m),
+          mul_le_mul_of_nonneg_left hρ1 (Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
       have b2 : ((n - j₁ k : ℕ) : ℝ) / (1 - ρ k) ≤ 4 * n := by
         rw [div_le_iff₀ h1ρ]
         have : ((n - j₁ k : ℕ) : ℝ) ≤ n := by exact_mod_cast Nat.sub_le _ _
-        nlinarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
+        have h5 : 36 / 100 ≤ 1 - ρ k := by linarith
+        nlinarith only [this, (Nat.cast_nonneg n : (0 : ℝ) ≤ n),
+          mul_le_mul_of_nonneg_left h5 (Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
       have b3 : U k / T ≤ 2 ^ n * L * T := by
         have e1 : U k / T = 2 ^ k * L * T := by
           simp only [hUd]
@@ -444,7 +453,7 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
         rw [e1]
         have : (2 : ℝ) ^ k ≤ 2 ^ n := pow_le_pow_right₀ (by norm_num) hkr.le
         have h0 : 0 ≤ L * T := by positivity
-        nlinarith
+        nlinarith only [this, h0]
       simp only [hqd]
       have : 0 ≤ T ^ 3 := by positivity
       linarith
@@ -499,17 +508,20 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
           have key : ∀ v : ℝ, v ≤ 2 * U k + 2 → A * v / T ≤ U k / 20 := by
             intro v hv
             rw [div_le_iff₀ hT0]
-            have h4 : 100 * A ≤ T := by nlinarith
+            have h4 : 100 * A ≤ T := by linarith only [hT, hL, hB, hA]
             have h5 : A * v ≤ A * (2 * U k + 2) := mul_le_mul_of_nonneg_left hv hA
             have h6 : 4 ≤ U k := by linarith
             have h7 : 100 * A * U k ≤ T * U k := mul_le_mul_of_nonneg_right h4 hU0
-            nlinarith
+            have h8 : 2 * U k + 2 ≤ 5 / 2 * U k := by linarith
+              nlinarith only [h5, h7, mul_le_mul_of_nonneg_left h8 hA, hT0, hU0]
           refine ⟨key u hu2, key uh ?_⟩
           have : uh ≤ u := by simp only [huh, hu]; linarith
           linarith
         have h4 : A * T ≤ U k / 20 := by
-          have : 20 * A ≤ L * T := by nlinarith
-          have : 20 * A * T ≤ L * T ^ 2 := by nlinarith
+          have : 20 * A ≤ L * T := by
+            have h0 : 0 ≤ L := by linarith
+            nlinarith only [mul_le_mul_of_nonneg_left hT100 h0, hL, hB, hA]
+          have : 20 * A * T ≤ L * T ^ 2 := by nlinarith only [mul_le_mul_of_nonneg_right this hT0.le]
           linarith
         have h5 : (lo (k + 1) : ℝ) - lo k ≤ U k + 1 := by
           have := hlo1 k
@@ -533,7 +545,7 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
             have h2 : 16 * N * (24 / 100) ≤ T ^ 3 * (99 / 100) := by linarith
             have h3 : L * T ^ 2 * T ≤ U k * T := mul_le_mul_of_nonneg_right hUL hT0.le
             have h4 : 0 ≤ L * u := by positivity
-            nlinarith [mul_le_mul_of_nonneg_left h2 h4, mul_le_mul_of_nonneg_right h3 hu0]
+            nlinarith only [h4, hT0, hu0, hU0, mul_le_mul_of_nonneg_left h2 h4, mul_le_mul_of_nonneg_right h3 hu0]
           have h5 : A * u / T ≤ 10 / 100 * L * u / T := by
             refine div_le_div_of_nonneg_right ?_ hT0.le
             have : A ≤ 10 / 100 * L := by linarith
@@ -546,13 +558,15 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
             have h10 : A * T ^ 2 ≤ 10 / 100 * L * T ^ 2 :=
               mul_le_mul_of_nonneg_right h8 (sq_nonneg T)
             have h11 : T ^ 2 ≤ u := le_trans (le_mul_of_one_le_left (sq_nonneg T) h9) h7
-            nlinarith
+            calc A * T * T = A * T ^ 2 := by ring
+              _ ≤ 10 / 100 * L * T ^ 2 := h10
+              _ ≤ 10 / 100 * L * u := mul_le_mul_of_nonneg_left h11 (by linarith)
           have h12 : 0 ≤ L * u / T := by positivity
           have e3 : ∀ c : ℝ, c / 100 * L * u / T = c / 100 * (L * u / T) := fun c => by ring
           rw [e3] at h1 h5 h6
           linarith
         have hρρ : 0 < ρ k * (1 - ρ k) := mul_pos hρ0 h1ρ
-        have hρρ4 : ρ k * (1 - ρ k) ≤ 1 / 4 := by nlinarith [sq_nonneg (ρ k - 1 / 2)]
+        have hρρ4 : ρ k * (1 - ρ k) ≤ 1 / 4 := by nlinarith only [sq_nonneg (ρ k - 1 / 2)]
         have e4 : (N - u - d) / ρ k + (N + u) / (1 - ρ k) - 4 * N
             = (4 * δ ^ 2 * N - 2 * δ * u - d * (1 / 2 + δ)) / (ρ k * (1 - ρ k)) := by
           rw [hρk] at hρ0 h1ρ ⊢
@@ -598,7 +612,7 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
         have h1 : L * T ^ 2 * T ≤ U k * T := mul_le_mul_of_nonneg_right hUL hT0.le
         have h2 : 19 / 10 * (2 * N) ≤ T ^ 3 * (96 / 100) := by linarith
         have h3 : 0 ≤ U k * L := mul_nonneg hU0 (by linarith)
-        nlinarith [mul_le_mul_of_nonneg_left h2 h3, mul_le_mul_of_nonneg_left h1 hU0,
+        nlinarith only [h3, hT0, mul_le_mul_of_nonneg_left h2 h3, mul_le_mul_of_nonneg_left h1 hU0,
           pow_pos hT0 3]
       -- the slopes
       have hc1 : 1 / ρ k - 14 / T ≤ T * Real.log (1 + 1 / (T * (ρ k + 1 / T))) := by
@@ -612,7 +626,7 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
             ring
           rw [e1, one_mul]
           have : 0 ≤ ρ k / T := by positivity
-          nlinarith
+          nlinarith only [this]
         have h2 : 1 / (2 * T * (ρ k + 1 / T) ^ 2) ≤ 1 / (2 * T * ρ k ^ 2) :=
           one_div_le_one_div_of_le (by positivity)
             (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hρ0.le
@@ -624,7 +638,7 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
           rw [e1]
           refine div_le_div_of_nonneg_right ?_ hT0.le
           rw [div_le_iff₀ (by positivity)]
-          nlinarith
+          nlinarith only [mul_le_mul hρ1 hρ1 (by norm_num) hρ0.le]
         linarith
       have hc2 : 1 / (1 - ρ k) - 14 / T
           ≤ T * Real.log (1 + 1 / (T * (1 - (ρ k - 1 / T)))) := by
@@ -642,7 +656,7 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
             ring
           rw [e1, one_mul]
           have : 0 ≤ ρ' / T := by positivity
-          nlinarith
+          nlinarith only [this]
         have h2 : 1 / (2 * T * (ρ' + 1 / T) ^ 2) ≤ 1 / (2 * T * ρ' ^ 2) :=
           one_div_le_one_div_of_le (by positivity)
             (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hρp.le
@@ -654,7 +668,7 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
           rw [e1]
           refine div_le_div_of_nonneg_right ?_ hT0.le
           rw [div_le_iff₀ (by positivity)]
-          nlinarith
+          nlinarith only [mul_le_mul hρ'0 hρ'0 (by norm_num) hρp.le]
         linarith
       have hslope : 0 ≤ 1 / ρ k - 14 / T ∧ 0 ≤ 1 / (1 - ρ k) - 14 / T := by
         have h1 : 14 / T ≤ 14 / 100 := div_le_div_of_nonneg_left (by norm_num) (by norm_num) hT100
@@ -685,8 +699,10 @@ theorem lppTail_cut_core {A B L T N D₀ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
         have h1 : B * T ≤ U k * L / T / 10 := by
           rw [le_div_iff₀ (by norm_num), le_div_iff₀ hT0]
           have h2 : L * T ^ 2 * L ≤ U k * L := mul_le_mul_of_nonneg_right hUL (by linarith)
-          have h3 : 10 * B ≤ L * L := by nlinarith
-          nlinarith [mul_le_mul_of_nonneg_right h3 (sq_nonneg T)]
+          have h3 : 10 * B ≤ L * L := by
+            have h0 : 0 ≤ L := by linarith
+            nlinarith only [mul_le_mul_of_nonneg_left hL100 h0, hL, hA, hB]
+          nlinarith only [h2, mul_le_mul_of_nonneg_right h3 (sq_nonneg T)]
         have h4 : 31 * (U k / T) ≤ 18 / 10 * (U k * L / T) := by
           have e1 : 18 / 10 * (U k * L / T) = (18 / 10 * L) * (U k / T) := by ring
           rw [e1]

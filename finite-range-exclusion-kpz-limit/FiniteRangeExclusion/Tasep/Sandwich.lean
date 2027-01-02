@@ -390,14 +390,14 @@ theorem walk_dev {r θ x : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ) (hθr : θ ≤ r /
   have back : μ {s | ∃ l ≤ k, x / 2 ≤ ∑ t ∈ range l,
         (1 / r - extZero (fun i : Fin k => s i.rev) t)}
       ≤ ENNReal.ofReal (Real.exp (-(θ * (x / 2)) + k * θ ^ 2 / r ^ 2)) := by
-    have mp : MeasurePreserving (fun s : Fin k → ℝ => fun i => s i.rev) μ μ := by
-      have m : Measurable fun s : Fin k → ℝ => fun i => s i.rev :=
+    have mp : MeasurePreserving (fun s : Fin k → ℝ => fun i : Fin k => s i.rev) μ μ := by
+      have m : Measurable fun s : Fin k → ℝ => fun i : Fin k => s i.rev :=
         Measurable.of_eval fun _ => measurable_pi_apply _
       refine ⟨m, ?_⟩
       refine (Measure.pi_eq fun a ha => ?_).symm.symm
       rw [Measure.map_apply m (MeasurableSet.univ_pi ha)]
-      have e : (fun s : Fin k → ℝ => fun i => s i.rev) ⁻¹' Set.pi Set.univ a
-          = Set.pi Set.univ fun i => a i.rev := by
+      have e : (fun s : Fin k → ℝ => fun i : Fin k => s i.rev) ⁻¹' Set.pi Set.univ a
+          = Set.pi Set.univ fun i : Fin k => a i.rev := by
         ext s
         simp only [Set.mem_preimage, Set.mem_univ_pi]
         constructor
@@ -418,7 +418,7 @@ theorem walk_dev {r θ x : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ) (hθr : θ ≤ r /
       exact measurableSet_le measurable_const (Finset.measurable_sum _ fun t _ =>
         measurable_const.sub (measurable_extZero t))
     have := mp.measure_preimage Em.nullMeasurableSet
-    change μ ((fun s : Fin k → ℝ => fun i => s i.rev) ⁻¹' E) ≤ _
+    change μ ((fun s : Fin k → ℝ => fun i : Fin k => s i.rev) ⁻¹' E) ≤ _
     rw [this]
     exact low (x / 2)
   have sub : {s : Fin k → ℝ | ∃ l ≤ k, x ≤ |∑ t ∈ range l, extZero s t - l / r|}
@@ -447,12 +447,7 @@ theorem walk_dev {r θ x : ℝ} (hr : 0 < r) (hθ : 0 ≤ θ) (hθr : θ ≤ r /
         have t2 : l + (k - l - 1 - t) < k := by omega
         unfold extZero
         rw [dif_pos tk, dif_pos t2]
-        congr 1
-        exact Fin.ext (by
-          first
-            | omega
-            | (simp only [Fin.val_rev]; omega)
-            | (simp [Fin.rev] <;> omega))
+        exact congrArg s (Fin.ext (by simp only [Fin.val_rev]; omega))
       have cast : ((k - l : ℕ) : ℝ) = k - l := Nat.cast_sub hl
       have rest : ∑ t ∈ range (k - l), (1 / r - extZero (fun i : Fin k => s i.rev) t)
           = ((k - l : ℕ) : ℝ) / r - ∑ t ∈ range (k - l), extZero (fun i : Fin k => s i.rev) t := by

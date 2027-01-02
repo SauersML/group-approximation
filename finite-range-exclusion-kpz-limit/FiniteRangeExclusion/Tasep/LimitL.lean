@@ -885,7 +885,9 @@ theorem front_fredholm_aux [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
           + frontMain P B h t (x q.1.1) (x q.1.2) (L i) q.2.1 q.2.2 with hG
       have hGm : Measurable G := by
         refine measurable_from_prod_countable_right fun p => ?_
-        dsimp only
+        change Measurable fun y : ℝ × ℝ =>
+          (if x p.1 < x p.2 then -heatKernel (x p.2 - x p.1) y.1 y.2 else 0)
+            + frontMain P B h t (x p.1) (x p.2) (L i) y.1 y.2
         refine Measurable.add ?_ (continuous_frontMain hW ht _ _ hh hA (hL0 i)).measurable
         split_ifs
         swap
@@ -1000,7 +1002,7 @@ theorem front_fredholm_aux [IsProbabilityMeasure P] {W : ℝ≥0 → Ω → ℝ}
     have s1 := hsum2 _ (fun p q => mul_nonneg (hC0 p q) (Real.exp_nonneg ((2 * lam + 1) * M))) p q
     have s2 := hsum2 _ hHc0 p q
     simp only [hf]
-    rw [g1, g2, mul_assoc, ← hG, ← add_mul]
+    rw [g1, g2, mul_assoc Bd, ← hG, ← add_mul]
     refine mul_le_mul_of_nonneg_right ?_ hG0
     rw [hBd]
     linarith
