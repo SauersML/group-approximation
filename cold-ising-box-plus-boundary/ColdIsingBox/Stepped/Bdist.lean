@@ -48,27 +48,6 @@ theorem bdist_le_add {n : ℕ} (h : Groups.gap x y ≤ n) : bdist Q x ≤ n + bd
   push_cast
   omega
 
-/-- A connected set of cells is not wider than its number of cells. -/
-theorem gap_le_card (h : FootLinked R) (hx : x ∈ R) (hy : y ∈ R) : Groups.gap x y ≤ R.card := by
-  refine Groups.gap_le_iff.2 fun j ↦ ?_
-  have key : ∀ u ∈ R, ∀ v ∈ R, v j - u j ≤ R.card := by
-    intro u hu v hv
-    rcases le_total (u j) (v j) with le | le
-    swap
-    · have := Nat.cast_nonneg (α := ℤ) R.card
-      omega
-    have sub : Finset.Icc (u j) (v j) ⊆ R.image fun w ↦ w j := by
-      intro c hc
-      obtain ⟨h₁, h₂⟩ := Finset.mem_Icc.1 hc
-      obtain ⟨w, hw, e⟩ := exists_coord_eq h hu hv j h₁ h₂
-      exact mem_image.2 ⟨w, hw, e⟩
-    have card := (card_le_card sub).trans card_image_le
-    rw [Int.card_Icc] at card
-    omega
-  have one := key x hx y hy
-  have two := key y hy x hx
-  omega
-
 /-- The distance of the set `R` from the complement of `Q`. -/
 noncomputable def sdist (Q R : Finset (Cell 2)) : ℕ := sInf ((fun y ↦ bdist Q y) '' ↑R)
 
