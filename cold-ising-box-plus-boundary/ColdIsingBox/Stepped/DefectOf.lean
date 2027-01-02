@@ -71,7 +71,7 @@ theorem clear_inner (h : NearPath s σ a) (h' : NearPath s σ' a')
 theorem exists_symNormal (room : 7 ≤ r) (load : 27 ≤ N₀) (big : 4 * Real.sqrt N₀ + 10 < r)
     (hs : s % 2 = 0) {B : Block r N₀ s} (h : B.Normal) (long : 2 ≤ B.n) :
     ∃ d : ℤ, ∃ B' : Block r N₀ s, B'.SymNormal ∧ B'.u = 0 ∧ B'.n = B.n ∧
-      B'.v = B.v - B.u ∧ B'.σ = B'.canon ∧
+      B'.v = B.v - B.u ∧ B'.σ = B'.canon ∧ B.u + (d + d) = 0 ∧
       ∀ x, 0 ≤ tm s x → tm s x ≤ B.n → (B.shift d).b x = B'.b x := by
   have even : B.u % 2 = 0 := by
     have := B.at_start.1
@@ -126,7 +126,8 @@ theorem exists_symNormal (room : 7 ≤ r) (load : 27 ≤ N₀) (big : 4 * Real.s
     rw [back]
     exact Cn
   obtain ⟨B', sym, u, len, v, agree⟩ := main
-  refine ⟨d, { B' with σ := B'.canon, good := B'.good_canon sym }, sym, u, len, v, rfl, ?_⟩
+  refine ⟨d, { B' with σ := B'.canon, good := B'.good_canon sym }, sym, u, len, v, rfl,
+    by omega, ?_⟩
   rw [← hS]
   exact agree
 
@@ -143,11 +144,11 @@ theorem exists_defect_block (room : 7 ≤ r) (load : 27 ≤ N₀) (big : 4 * Rea
       Envs Q₀ H L M X.b (R.image fun x ↦ x + ![d, d])) :
     ∃ d : ℤ, ∃ B' : Block r N₀ s,
       B'.IsDefect (D.image (image fun x ↦ x + ![d, d])) Q₀ H L M rm ρ₀ β c ∧
-      B'.n = B.n ∧ B'.v = B.v - B.u ∧ B'.exc = B.exc ∧
+      B'.n = B.n ∧ B'.v = B.v - B.u ∧ B'.exc = B.exc ∧ B.u + (d + d) = 0 ∧
       B'.wt (D.image (image fun x ↦ x + ![d, d])) Q₀ H L M rm ρ₀ β c =
         B.wt D Q₀ H L M rm ρ₀ β c ∧
       ∀ x, 0 ≤ tm s x → tm s x ≤ B.n → (B.shift d).b x = B'.b x := by
-  obtain ⟨d, B', sym, u0, len, v, path, agree⟩ := exists_symNormal room load big hs h long
+  obtain ⟨d, B', sym, u0, len, v, path, half, agree⟩ := exists_symNormal room load big hs h long
   have lenS : B'.n = (B.shift d).n := len
   have e2 : Clear r N₀ s B'.b ∅ B.n := by
     rw [← len]
@@ -201,7 +202,7 @@ theorem exists_defect_block (room : 7 ≤ r) (load : 27 ≤ N₀) (big : 4 * Rea
     · obtain ⟨R₀, hR₀, rfl⟩ := mem_image.1 hR
       exact envs B' sym len exc d R₀ hR₀
   refine ⟨d, B', ⟨sym, u0, path, by omega, fun R hR ↦ ?_, fun j j0 jn cl ↦ ?_⟩, len, v, exc,
-    wt, agree⟩
+    half, wt, agree⟩
   · obtain ⟨R₀, hR₀, rfl⟩ := mem_image.1 hR
     obtain ⟨linked, -, -, small, rel, -, pos⟩ := dec R₀ hR₀
     refine ⟨footLinked_add linked _, (card R₀).le.trans small, (count R₀ hR₀).symm ▸ rel,
