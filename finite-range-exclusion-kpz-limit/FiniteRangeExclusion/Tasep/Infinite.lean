@@ -212,18 +212,16 @@ theorem ae_aestronglyMeasurable_hitValue [IsProbabilityMeasure P] (hW : Standard
   exact tendsto_pathVal (hW.continuous ω) (hW.zero ω) h.cont_barrier h.cont_value hs0 hsz hn a1
     fun hh => a2 (eq_of_hit_eq (hgc ω) hT hh)
 
-/-- A bound for scattering that does not depend on the time horizon. -/
-theorem Decays.exists_bound [IsProbabilityMeasure P] (hW : StandardBM P W) (ht : 0 < t)
-    (h : Decays t β V A C) {lam : ℝ} (hlam : 0 ≤ lam) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ T : ℝ≥0, 0 < T →
+/-- A bound for scattering that depends only on the constants of the decay. -/
+theorem exists_uniform_scatterBM_bound [IsProbabilityMeasure P] (hW : StandardBM P W)
+    (ht : 0 < t) {A C : ℝ} (hA : 0 ≤ A) (hC : 0 ≤ C) {lam : ℝ} (hlam : 0 ≤ lam) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (β : ℝ≥0 → ℝ) (V : ℝ≥0 → ℝ → ℝ), Decays t β V A C → ∀ T : ℝ≥0, 0 < T →
       ∀ᵐ v : ℝ, |scatterBM P W β V T v| ≤ K * Real.exp (-(lam * v)) := by
   set c : ℝ := lam * A + lam ^ 2 with hc
-  have hA := h.nonneg_slope
   have hc0 : 0 ≤ c := by positivity
   set K : ℝ := C * Real.exp (lam * A) * Real.exp (c * (1 + 3 * t ^ 2 * c)) with hK
-  have hK0 : 0 ≤ K := mul_nonneg (mul_nonneg h.nonneg_const (Real.exp_nonneg _))
-    (Real.exp_nonneg _)
-  refine ⟨K, hK0, fun T hT => ?_⟩
+  have hK0 : 0 ≤ K := mul_nonneg (mul_nonneg hC (Real.exp_nonneg _)) (Real.exp_nonneg _)
+  refine ⟨K, hK0, fun β V h T hT => ?_⟩
   set s : ℕ → ℝ≥0 := fun i => T / (i + 1) with hs
   have hs0 : ∀ i, 0 < s i := fun i => div_pos hT (by positivity)
   have hsz : Tendsto s atTop (𝓝 0) := by
@@ -267,6 +265,14 @@ theorem Decays.exists_bound [IsProbabilityMeasure P] (hW : StandardBM P W) (ht :
     rw [hc]
     ring
   linarith
+
+/-- A bound for scattering that does not depend on the time horizon. -/
+theorem Decays.exists_bound [IsProbabilityMeasure P] (hW : StandardBM P W) (ht : 0 < t)
+    (h : Decays t β V A C) {lam : ℝ} (hlam : 0 ≤ lam) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ T : ℝ≥0, 0 < T →
+      ∀ᵐ v : ℝ, |scatterBM P W β V T v| ≤ K * Real.exp (-(lam * v)) := by
+  obtain ⟨K, hK, b⟩ := exists_uniform_scatterBM_bound hW ht h.nonneg_slope h.nonneg_const hlam
+  exact ⟨K, hK, b β V h⟩
 
 /-- Scattering up to a horizon converges as the horizon goes to infinity. -/
 theorem ae_tendsto_scatterBM [IsProbabilityMeasure P] (hW : StandardBM P W)
