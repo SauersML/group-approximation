@@ -61,7 +61,9 @@ theorem semi_const_one {Ω I : Type*} [Fintype I] (R : Rings Ω I) (t : ℝ) (x 
   have z : ∀ n : ℕ, n ≠ 0 → t ^ n / (n ! : ℝ) * (R.gen ^ n) (fun _ => (1 : ℝ)) x = 0 := by
     intro n hn
     obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
-    rw [pow_succ, Module.End.mul_apply, g0, map_zero, Pi.zero_apply, mul_zero]
+    rw [pow_succ]
+    change t ^ (k + 1) / ((k + 1) ! : ℝ) * (R.gen ^ k) (R.gen fun _ => 1) x = 0
+    rw [g0, map_zero, Pi.zero_apply, mul_zero]
   have h1 := hasSum_single (f := fun n : ℕ => t ^ n / (n ! : ℝ) * (R.gen ^ n) (fun _ => (1 : ℝ)) x)
     0 z
   have e := h.unique h1
@@ -406,7 +408,7 @@ theorem tasep_nonempty : tasep.support.Nonempty := by
 theorem box_type {N : ℕ} (k : Fin ((boxSet tasep N).card - 1 + 1)) :
     (boxClock tasep_nonempty N k).2 = 1 ∧ (boxClock tasep_nonempty N k).1.natAbs ≤ N := by
   have h := ((isBox tasep_nonempty N).mem (boxClock tasep_nonempty N k)).1 ⟨k, rfl⟩
-  rw [tasep_support, mem_singleton] at h
+  rw [tasep_support, Finset.mem_singleton] at h
   exact ⟨h.2, h.1⟩
 
 theorem accept_tasep {N : ℕ} (k : Fin ((boxSet tasep N).card - 1 + 1)) :
@@ -439,7 +441,7 @@ theorem measure_tagged {N K : ℕ} (hKN : K ≤ N) {y : Fin (m + 1) → ℤ} (hy
   have rate : ∀ k, R.rate k = 1 := fun k => by
     change (exclusion tasep).bound * a k = 1
     rw [tasep_bound, a1, one_mul]
-  have f1 : ∀ x, 0 ≤ A.indicator (1 : _ → ℝ) x ∧ A.indicator (1 : _ → ℝ) x ≤ 1 := by
+  have f1 : ∀ x, 0 ≤ A.indicator (1 : (Fin (m + 1) → ℤ) → ℝ) x ∧ A.indicator (1 : (Fin (m + 1) → ℤ) → ℝ) x ≤ 1 := by
     intro x
     by_cases h : x ∈ A <;> simp [h]
   have bf : ∀ x, |A.indicator (1 : (Fin (m + 1) → ℤ) → ℝ) x| ≤ 1 := fun x => by
@@ -493,10 +495,10 @@ theorem measure_tagged {N K : ℕ} (hKN : K ≤ N) {y : Fin (m + 1) → ℤ} (hy
           intro i
           have h1 : z (Fin.last m) ≤ z i := hz.antitone (Fin.le_last i)
           have h2 : z i ≤ z 0 := hz.antitone (Fin.zero_le i)
-          have h3 := hyz (Fin.last m)
+          have h3 : y (Fin.last m) ≤ z (Fin.last m) := hyz (Fin.last m)
           have h4 : (z i).natAbs ≤ N := by omega
           obtain ⟨k, hk⟩ := ((isBox tasep_nonempty N).mem (z i, 1)).2
-            ⟨h4, by rw [tasep_support]; exact mem_singleton_self _⟩
+            ⟨h4, by rw [tasep_support]; exact Finset.mem_singleton_self _⟩
           exact ⟨k, by rw [hc, hk]⟩
         choose κ hκ using inbox
         have κinj : Function.Injective κ := fun i i' e =>
@@ -546,10 +548,8 @@ theorem measure_tagged {N K : ℕ} (hKN : K ≤ N) {y : Fin (m + 1) → ℤ} (hy
   rw [mp.measure_preimage mS.nullMeasurableSet, ← i, ← lintegral_indicator_one mS]
   refine lintegral_congr fun w => ?_
   by_cases h : stateAt a (tagMove c) ((exclusion tasep).bound * t) y w ∈ A
-  · rw [indicator_of_mem (show w ∈ {w | _} from h)]
-    simp [walk, h]
-  · rw [indicator_of_notMem (show w ∉ {w | _} from h)]
-    simp [walk, h]
+  · simp [walk, Set.indicator_apply, h]
+  · simp [walk, Set.indicator_apply, h]
 
 /-- The finite system rarely goes far. -/
 theorem tendsto_semi_cut {y : Fin (m + 1) → ℤ} {t : ℝ} (ht : 0 ≤ t) (A : Set (Fin (m + 1) → ℤ)) :
@@ -575,8 +575,8 @@ theorem tendsto_semi_cut {y : Fin (m + 1) → ℤ} {t : ℝ} (ht : 0 ≤ t) (A :
     by_cases c : R.run y l ∈ A
     · rw [indicator_of_mem c, indicator_of_mem (show R.run y l ∈ A ∩ {x | x 0 ≤ (K : ℤ)}
         from ⟨c, h⟩)]
-      rfl
-    · rw [indicator_of_notMem c, indicator_of_notMem fun d => c d.1]
+    · rw [indicator_of_notMem c,
+        indicator_of_notMem (show R.run y l ∉ A ∩ {x | x 0 ≤ (K : ℤ)} from fun d => c d.1)]
   · have w0 := weight_nonneg_tasep ht l
     rw [norm_mul, Real.norm_of_nonneg w0]
     refine mul_le_of_le_one_right w0 ?_
@@ -608,7 +608,7 @@ theorem tasep_law {y : Fin (m + 1) → ℤ} (hy : StrictAnti y) {η : Config} (h
       rw [indicator_univ]
       exact semi_const_one _ _ _
     rw [one] at lim
-    have le : ∀ K, ENNReal.ofReal ((tasepRings (m + 1)).semi t
+    have le : ∀ K : ℕ, ENNReal.ofReal ((tasepRings (m + 1)).semi t
         ((univ ∩ {x : Fin (m + 1) → ℤ | x 0 ≤ (K : ℤ)}).indicator 1) y) ≤
         clockLaw ℤ (⋃ K, good K) := by
       intro K
@@ -636,8 +636,8 @@ theorem tasep_law {y : Fin (m + 1) → ℤ} (hy : StrictAnti y) {η : Config} (h
       ext ω
       by_cases h : ∃ K, ω ∈ good K
       · have v : X ω = tagged (Nat.find h + B) y t ω := dif_pos h
-        simp only [mem_preimage, mem_singleton_iff, mem_union, mem_iUnion, mem_inter_iff,
-          mem_iInter, mem_compl_iff, mem_setOf_eq, v]
+        simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff,
+          Set.mem_iInter, Set.mem_compl_iff, Set.mem_setOf_eq, v]
         constructor
         · intro e
           exact Or.inl ⟨Nat.find h, ⟨Nat.find_spec h, fun j hj => Nat.find_min h hj⟩, e⟩
@@ -646,8 +646,8 @@ theorem tasep_law {y : Fin (m + 1) → ℤ} (hy : StrictAnti y) {η : Config} (h
             rw [this]; exact e
           · exact absurd h hn
       · have v : X ω = y := dif_neg h
-        simp only [mem_preimage, mem_singleton_iff, mem_union, mem_iUnion, mem_inter_iff,
-          mem_compl_iff, mem_setOf_eq, v]
+        simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff,
+          Set.mem_compl_iff, Set.mem_setOf_eq, v]
         constructor
         · exact fun e => Or.inr ⟨h, e⟩
         · rintro (⟨K, ⟨hK, _⟩, _⟩ | ⟨_, e⟩)
@@ -692,7 +692,7 @@ theorem tasep_law {y : Fin (m + 1) → ℤ} (hy : StrictAnti y) {η : Config} (h
       intro N M hNM l hl
       refine runFinite_inner _ tasep_nonempty (N := N) (fun k => ?_) (fun z hz hs => ?_) ω
         (hω M).1 hl η
-      · rw [(box_type k).1, tasep_support]; exact mem_singleton_self _
+      · rw [(box_type k).1, tasep_support]; exact Finset.mem_singleton_self _
       · exact ((isBox tasep_nonempty M).mem z).2 ⟨hz.trans hNM, hs⟩
     refine ⟨fun K hK M hM => ?_, fun M => ?_⟩
     swap
@@ -790,7 +790,7 @@ theorem tasep_law {y : Fin (m + 1) → ℤ} (hy : StrictAnti y) {η : Config} (h
     rw [v]
     exact tagged_unique (hl K hK).1 (hl _ (Nat.find_spec h)).1
   have mAX : MeasurableSet {ω | X ω ∈ A} := mX (Set.to_countable A).measurableSet
-  have lower : ∀ K, ENNReal.ofReal ((tasepRings (m + 1)).semi t
+  have lower : ∀ K : ℕ, ENNReal.ofReal ((tasepRings (m + 1)).semi t
       ((A ∩ {x | x 0 ≤ (K : ℤ)}).indicator 1) y) ≤ clockLaw ℤ {ω | X ω ∈ A} := by
     intro K
     rw [← prob K A]
@@ -799,7 +799,7 @@ theorem tasep_law {y : Fin (m + 1) → ℤ} (hy : StrictAnti y) {η : Config} (h
     change X ω ∈ A
     rw [← h K hω.2]
     exact hω.1
-  have lowerc : ∀ K, ENNReal.ofReal ((tasepRings (m + 1)).semi t
+  have lowerc : ∀ K : ℕ, ENNReal.ofReal ((tasepRings (m + 1)).semi t
       ((Aᶜ ∩ {x | x 0 ≤ (K : ℤ)}).indicator 1) y) ≤ clockLaw ℤ {ω | X ω ∈ A}ᶜ := by
     intro K
     rw [← prob K Aᶜ]
@@ -809,7 +809,7 @@ theorem tasep_law {y : Fin (m + 1) → ℤ} (hy : StrictAnti y) {η : Config} (h
     rw [← h K hω.2]
     exact hω.1
   have low1 : ∀ S : Set (Fin (m + 1) → ℤ), ∀ E : Set (Marks ℤ),
-      (∀ K, ENNReal.ofReal ((tasepRings (m + 1)).semi t
+      (∀ K : ℕ, ENNReal.ofReal ((tasepRings (m + 1)).semi t
         ((S ∩ {x | x 0 ≤ (K : ℤ)}).indicator 1) y) ≤ clockLaw ℤ E) →
       ENNReal.ofReal ((tasepRings (m + 1)).semi t (S.indicator 1) y) ≤ clockLaw ℤ E :=
     fun S E h => le_of_tendsto (ENNReal.tendsto_ofReal (tendsto_semi_cut ht S))
@@ -821,7 +821,7 @@ theorem tasep_law {y : Fin (m + 1) → ℤ} (hy : StrictAnti y) {η : Config} (h
     by_cases c' : (tasepRings (m + 1)).run y l ∈ S <;> simp [c']
   have sum1 : (tasepRings (m + 1)).semi t (A.indicator 1) y +
       (tasepRings (m + 1)).semi t (Aᶜ.indicator 1) y = 1 := by
-    have bnd : ∀ (S : Set (Fin (m + 1) → ℤ)) x, |S.indicator (1 : _ → ℝ) x| ≤ 1 := by
+    have bnd : ∀ (S : Set (Fin (m + 1) → ℤ)) x, |S.indicator (1 : (Fin (m + 1) → ℤ) → ℝ) x| ≤ 1 := by
       intro S x
       by_cases c' : x ∈ S <;> simp [c']
     have h1 := hasSum_semi_gen (tasepRings (m + 1)) (bnd A) t y
