@@ -813,7 +813,7 @@ theorem tendsto_integral_configMean (hf : Measurable f) (hB : ∀ η, 0 ≤ f η
     have osc : ∀ e : ℤ, (N : ℤ) ≤ e.natAbs →
         |∫ η, G N s η * (occ e η - density ν) ∂(productLaw ν)| ≤ D N := by
       intro e he
-      refine abs_integral_mul_occ_le ν (Gm N s) (GB N s) fun η b => ?_
+      refine abs_integral_mul_occ_le ν e (Gm N s) (GB N s) fun η b => ?_
       have := h N N2 NL e he η b
       simp only [hG, max_eq_left hs]
       rwa [configMean_eq hB hB1 N hs, configMean_eq hB hB1 N hs]
