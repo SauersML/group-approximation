@@ -452,3 +452,6 @@ terms + large sets); it built in run 53258667226.  Open for the assembly: choose
 `log rho` is a difference of two applications (the box constants cancel, L14), and L16 moves the
 plaquette and cell sums to letters (`CellLetters`: `sum_cells_le_cellSum`, `cellTerm_min_le`,
 `cellTerm_shift_le`) and applies `cellSum_le_cost2`.
+
+Green: 22886f50ff (run 53260825130), everything above, including `LogCells`, `CellLetters`,
+`Redraw`.  `CellLetters.sum_plaq_le_sum_cells` turns plaquette terms into cell terms.

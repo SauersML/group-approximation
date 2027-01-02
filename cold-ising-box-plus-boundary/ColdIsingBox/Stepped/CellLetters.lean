@@ -113,4 +113,34 @@ theorem cellTerm_shift_le {M d d' K : ℝ} (M1 : 1 ≤ M) (dpos : 0 ≤ d) (d0 :
   refine mul_le_mul grow main (add_nonneg (Real.exp_pos _).le ?_) (le_trans M0 grow)
   split_ifs <;> norm_num
 
+/-- **Plaquettes by cells.**  If every plaquette `q` lies over the cell `f q`, no farther from the
+boundary than `d q + K`, and a cell carries at most `n u` plaquettes, then the plaquette terms
+are cell terms. -/
+theorem sum_plaq_le_sum_cells {P ι : Type*} [DecidableEq ι] (Pl : Finset P) (f : P → ι)
+    (d : P → ℝ) (dist n : ι → ℝ) {K : ℝ} (low : ∀ q ∈ Pl, dist (f q) - K ≤ d q)
+    (few : ∀ u ∈ Pl.image f, ((Pl.filter fun q ↦ f q = u).card : ℝ) ≤ n u) :
+    ∑ q ∈ Pl, Real.exp (-(d q) / 4) ≤
+      Real.exp (K / 4) * ∑ u ∈ Pl.image f, cellTerm (n u) (dist u) := by
+  rw [← sum_fiberwise_of_maps_to (fun q hq ↦ mem_image_of_mem f hq), mul_sum]
+  refine sum_le_sum fun u hu ↦ ?_
+  have n0 : 0 ≤ n u := le_trans (Nat.cast_nonneg _) (few u hu)
+  have each : ∀ q ∈ Pl.filter (fun q ↦ f q = u),
+      Real.exp (-(d q) / 4) ≤ Real.exp (K / 4) * Real.exp (-(dist u) / 4) := by
+    intro q hq
+    obtain ⟨hq, e⟩ := mem_filter.1 hq
+    rw [← Real.exp_add]
+    refine Real.exp_le_exp.2 ?_
+    have := low q hq
+    rw [e] at this
+    linarith
+  refine (sum_le_sum each).trans ?_
+  rw [sum_const, nsmul_eq_mul]
+  have one := mul_le_mul_of_nonneg_right (few u hu)
+    (mul_nonneg (Real.exp_pos (K / 4)).le (Real.exp_pos (-(dist u) / 4)).le)
+  refine one.trans ?_
+  unfold cellTerm
+  rw [mul_left_comm]
+  refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ n0) (Real.exp_pos _).le
+  exact le_add_of_nonneg_right (by split_ifs <;> norm_num)
+
 end ColdIsing.Stepped
