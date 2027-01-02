@@ -348,12 +348,12 @@ noncomputable def absorbed (d : ℕ → ℝ) : ℕ → (ℝ → ℝ) → ℝ →
   | i + 1, a => fun w => (shift s c)^[i + 1] ((Iic (d (i + 1))).indicator a) w
       + absorbed d i (shift s c ((Ioi (d (i + 1))).indicator a)) w
 
-/-- Scattering with barriers `d i` at the times `-i` and `b j` at the times `j`, the values being
-those of the martingale that is `B₀` at the time `0`. -/
-noncomputable def scatterLeft (d b : ℕ → ℝ) (B₀ : ℝ → ℝ) (M : ℕ) : ℕ → ℝ → ℝ
-  | 0 => scatter s c b (fun j => (shift s c)^[0] B₀) M 0
-  | i + 1 => fun v => (Iic (d (i + 1))).indicator ((shift s c)^[i + 1] B₀) v
-      + (Ioi (d (i + 1))).indicator (shift s c (scatterLeft d b B₀ M i)) v
+/-- Scattering with barriers `d i` at the times `-i` and `b j` at the times `j`. The value at the
+time `j ≥ 0` is `B j`; at the time `-i` it is the martingale that is `B 0` at the time `0`. -/
+noncomputable def scatterLeft (d b : ℕ → ℝ) (B : ℕ → ℝ → ℝ) (M : ℕ) : ℕ → ℝ → ℝ
+  | 0 => scatter s c b B M 0
+  | i + 1 => fun v => (Iic (d (i + 1))).indicator ((shift s c)^[i + 1] (B 0)) v
+      + (Ioi (d (i + 1))).indicator (shift s c (scatterLeft d b B M i)) v
 
 variable {s c}
 
@@ -393,12 +393,13 @@ theorem leftSmall_survive (d : ℕ → ℝ) (i : ℕ) {a : ℝ → ℝ} (ha : Le
   | zero => exact ha
   | succ i ih => exact ih (ha.indicator measurableSet_Ioi).shift
 
-theorem expSmall_scatterLeft (d b : ℕ → ℝ) {B₀ : ℝ → ℝ} (hB : LeftSmall B₀) (M i : ℕ) :
-    ExpSmall (scatterLeft s c d b B₀ M i) := by
+theorem expSmall_scatterLeft (d b : ℕ → ℝ) {B : ℕ → ℝ → ℝ} (hB : ∀ j, LeftSmall (B j))
+    (M i : ℕ) : ExpSmall (scatterLeft s c d b B M i) := by
   induction i with
-  | zero => exact expSmall_scatter (fun _ => hB) _ _
+  | zero => exact expSmall_scatter hB _ _
   | succ i ih =>
-    exact ((hB.iterate_shift (i + 1)).indicator_Iic _).add (ih.shift.indicator measurableSet_Ioi)
+    exact (((hB 0).iterate_shift (i + 1)).indicator_Iic _).add
+      (ih.shift.indicator measurableSet_Ioi)
 
 theorem integral_mul_iterate_shift {f g : ℝ → ℝ} (hf : ExpSmall f) (hg : ExpGrowth g) (k : ℕ) :
     ∫ v, f v * (shift s c)^[k] g v = ∫ w, (shift s c)^[k] f w * g w := by
@@ -415,11 +416,12 @@ theorem integral_mul_indicator_comm (a f : ℝ → ℝ) (t : Set ℝ) :
   by_cases h : v ∈ t <;> simp [h]
 
 /-- **Splitting at the time `0`.** The part before `0` is reversed. -/
-theorem integral_mul_scatterLeft (d b : ℕ → ℝ) {B₀ : ℝ → ℝ} (hB : LeftSmall B₀) (M i : ℕ)
+theorem integral_mul_scatterLeft (d b : ℕ → ℝ) {B : ℕ → ℝ → ℝ} (hB : ∀ j, LeftSmall (B j))
+    (M i : ℕ)
     {a : ℝ → ℝ} (ha : LeftSmall a) :
-    ∫ v, a v * scatterLeft s c d b B₀ M i v
-      = (∫ w, absorbed s c d i a w * B₀ w)
-        + ∫ w, survive s c d i a w * scatter s c b (fun _ => B₀) M 0 w := by
+    ∫ v, a v * scatterLeft s c d b B M i v
+      = (∫ w, absorbed s c d i a w * (B 0) w)
+        + ∫ w, survive s c d i a w * scatter s c b B M 0 w := by
   induction i generalizing a with
   | zero => simp [scatterLeft, absorbed, survive]
   | succ i ih =>
@@ -427,37 +429,37 @@ theorem integral_mul_scatterLeft (d b : ℕ → ℝ) {B₀ : ℝ → ℝ} (hB : 
     have ha1 : LeftSmall (shift s c ((Ioi (d (i + 1))).indicator a)) :=
       (ha.indicator measurableSet_Ioi).shift
     have ha2 : ExpSmall ((Iic (d (i + 1))).indicator a) := ha.indicator_Iic _
-    have hQ : ExpSmall ((Iic (d (i + 1))).indicator ((shift s c)^[i + 1] B₀)) :=
-      (hB.iterate_shift (i + 1)).indicator_Iic _
-    have i1 : Integrable fun v => a v * (Iic (d (i + 1))).indicator ((shift s c)^[i + 1] B₀) v :=
+    have hQ : ExpSmall ((Iic (d (i + 1))).indicator ((shift s c)^[i + 1] (B 0))) :=
+      ((hB 0).iterate_shift (i + 1)).indicator_Iic _
+    have i1 : Integrable fun v => a v * (Iic (d (i + 1))).indicator ((shift s c)^[i + 1] (B 0)) v :=
       (hQ.integrable_mul ha.toExpGrowth).congr (ae_of_all _ fun v => mul_comm _ _)
     have i2 : Integrable fun v => a v
-        * (Ioi (d (i + 1))).indicator (shift s c (scatterLeft s c d b B₀ M i)) v :=
+        * (Ioi (d (i + 1))).indicator (shift s c (scatterLeft s c d b B M i)) v :=
       ((hS.shift.indicator measurableSet_Ioi).integrable_mul ha.toExpGrowth).congr
         (ae_of_all _ fun v => mul_comm _ _)
-    have i3 : Integrable fun w => (shift s c)^[i + 1] ((Iic (d (i + 1))).indicator a) w * B₀ w :=
-      (ha2.iterate_shift (i + 1)).integrable_mul hB.toExpGrowth
+    have i3 : Integrable fun w => (shift s c)^[i + 1] ((Iic (d (i + 1))).indicator a) w * (B 0) w :=
+      (ha2.iterate_shift (i + 1)).integrable_mul (hB 0).toExpGrowth
     have i4 : Integrable fun w =>
-        absorbed s c d i (shift s c ((Ioi (d (i + 1))).indicator a)) w * B₀ w :=
-      (expSmall_absorbed d i ha1).integrable_mul hB.toExpGrowth
-    have e1 : ∫ v, a v * (Iic (d (i + 1))).indicator ((shift s c)^[i + 1] B₀) v
-        = ∫ w, (shift s c)^[i + 1] ((Iic (d (i + 1))).indicator a) w * B₀ w := by
+        absorbed s c d i (shift s c ((Ioi (d (i + 1))).indicator a)) w * (B 0) w :=
+      (expSmall_absorbed d i ha1).integrable_mul (hB 0).toExpGrowth
+    have e1 : ∫ v, a v * (Iic (d (i + 1))).indicator ((shift s c)^[i + 1] (B 0)) v
+        = ∫ w, (shift s c)^[i + 1] ((Iic (d (i + 1))).indicator a) w * (B 0) w := by
       rw [integral_mul_indicator_comm]
-      exact integral_mul_iterate_shift ha2 hB.toExpGrowth (i + 1)
-    have e2 : ∫ v, a v * (Ioi (d (i + 1))).indicator (shift s c (scatterLeft s c d b B₀ M i)) v
-        = ∫ v, shift s c ((Ioi (d (i + 1))).indicator a) v * scatterLeft s c d b B₀ M i v := by
+      exact integral_mul_iterate_shift ha2 (hB 0).toExpGrowth (i + 1)
+    have e2 : ∫ v, a v * (Ioi (d (i + 1))).indicator (shift s c (scatterLeft s c d b B M i)) v
+        = ∫ v, shift s c ((Ioi (d (i + 1))).indicator a) v * scatterLeft s c d b B M i v := by
       rw [integral_mul_indicator_comm]
       exact integral_mul_shift (ha.toExpGrowth.indicator measurableSet_Ioi) hS.expGrowth
         (Or.inr hS)
-    have e3 : ∫ v, a v * scatterLeft s c d b B₀ M (i + 1) v
-        = (∫ v, a v * (Iic (d (i + 1))).indicator ((shift s c)^[i + 1] B₀) v)
+    have e3 : ∫ v, a v * scatterLeft s c d b B M (i + 1) v
+        = (∫ v, a v * (Iic (d (i + 1))).indicator ((shift s c)^[i + 1] (B 0)) v)
           + ∫ v, a v
-            * (Ioi (d (i + 1))).indicator (shift s c (scatterLeft s c d b B₀ M i)) v := by
+            * (Ioi (d (i + 1))).indicator (shift s c (scatterLeft s c d b B M i)) v := by
       rw [← integral_add i1 i2]
       exact integral_congr_ae (ae_of_all _ fun v => mul_add _ _ _)
-    have e4 : ∫ w, absorbed s c d (i + 1) a w * B₀ w
-        = (∫ w, (shift s c)^[i + 1] ((Iic (d (i + 1))).indicator a) w * B₀ w)
-          + ∫ w, absorbed s c d i (shift s c ((Ioi (d (i + 1))).indicator a)) w * B₀ w := by
+    have e4 : ∫ w, absorbed s c d (i + 1) a w * (B 0) w
+        = (∫ w, (shift s c)^[i + 1] ((Iic (d (i + 1))).indicator a) w * (B 0) w)
+          + ∫ w, absorbed s c d i (shift s c ((Ioi (d (i + 1))).indicator a)) w * (B 0) w := by
       rw [← integral_add i3 i4]
       exact integral_congr_ae (ae_of_all _ fun w => add_mul _ _ _)
     rw [e3, e1, e2, ih ha1, e4, add_assoc]
